@@ -1,0 +1,170 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-orange-dieline.json",
+   "sha256": "8aae2f60c9941c9506703be28a312d70543b0c787d91ab326fec18aa0c46519a"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-orange.svg",
+   "sha256": "2b7fc36a2d3802c6775ef58351c60c9a3c4d9e1cbcd7fe3e2bde00cf8579fc89",
+   "note": "art layer rendered at 6 px/mm; raster not kept"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face-3.png",
+   "sha256": "6f0f115bc100eb0f32f618cf57d0542eaf92028c48162d5d3e8620a1b3bf95cf"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f5c01250a5a8b46b4289d1d03a3c9aba51c13313733f02797e4b4fcaae65528f"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas-orange.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "8df1bb866c62c8a14670474f8131e2df8003790a30610dd1694cbb615f3326b3",
+  "gpu_bytes_rgba8_with_mips": 5592405
+ },
+ "px_per_mm": 2.8534,
+ "gutter_px": 8,
+ "max": 1024,
+ "texel_budget": "1024x1024 RGBA8, 2.853 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.74,
+    174.0
+   ],
+   "uv": [
+    0.007812,
+    0.007812,
+    0.254883,
+    0.492188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.507812,
+    0.254883,
+    0.992188
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    277,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.0
+   ],
+   "uv": [
+    0.270508,
+    0.007812,
+    0.517578,
+    0.492188
+   ],
+   "uv_gl": [
+    0.270508,
+    0.507812,
+    0.517578,
+    0.992188
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    546,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.0
+   ],
+   "uv": [
+    0.533203,
+    0.007812,
+    0.780273,
+    0.492188
+   ],
+   "uv_gl": [
+    0.533203,
+    0.507812,
+    0.780273,
+    0.992188
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    520,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.0
+   ],
+   "uv": [
+    0.007812,
+    0.507812,
+    0.254883,
+    0.992188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.007812,
+    0.254883,
+    0.492188
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 355.0,
+   "H": 174.0,
+   "dia": 113.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-orange-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-orange.svg (art layer, 6 px/mm)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas-orange.png",
+   "--max",
+   "1024",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:51:28Z"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py (see dimensions.md)"
+}

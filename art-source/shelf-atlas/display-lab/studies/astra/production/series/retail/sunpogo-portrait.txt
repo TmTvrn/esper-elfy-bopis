@@ -1,0 +1,15 @@
+ChatGPT Images · original generation
+Job · retail/sunpogo-portrait
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-mist.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-home.png
+art-source/shelf-atlas/display-lab/casting/refs/bubble_wisp.jpg
+
+Prompt
+A single unlettered horizontal 3:2 campaign portrait, edge to edge finished flat artwork. Imagine a glossy studio fashion shoot inside a wavy paper window. First reference for the humorous sideways glance, pose and bottle placement. Second for the exuberant dimensional shapes only. Ignore all the logos, copy, drinks and human anatomy. Third reference for luminous poured-glass skin, soft fine reflections and the way the three-pronged grip works. This model is an original young alien resident of an off-world city. She is caught at exactly the instant she notices something hilarious offstage.
+
+Crop very close. Her whole broad crescent-shaped turquoise face stays completely front-on, the pupils of all THREE bright warm apricot eyes glance sharply to the viewer's RIGHT, toward the bottle. A raised little circular sipping valve puckers into a funny O. Dust a fine sparse trail of tiny freckles between the eyes. Each upswept tip of the crescent grows a broad translucent blue-green sensory ribbon twisted high into a loose, sculptural spiral, held with candy-colored enamel clips and a few flyaway tendrils. Make them look like functioning scent-catching coils. No terrestrial hair, animals, human features, generic gray alien or wings. Fit a chunky hand-knit coral ruff around the creature's broad base, individual loops of wool. From below at viewer’s right, one turquoise hand with exactly three delicate rounded prongs grasps one tiny pink glass perfume atomizer by its base, held beside her cheek, with a little strip of pink air between her and the bottle. Round mirror-finish magenta cap, unmarked bottle. No other product.
+
+A saturated pink studio wall behind the creature with a broad real soft-edged shadow and subtle gel reflections. Enclose that image in a large gently undulating cutout on a deep indigo field. Keep the left quarter calm blank indigo for later type. One giant glossy violet six-lobed pop flower clipped at the right edge, one small empty lime starburst at upper right, a hot pink oblique sweep along the bottom. Beautiful clean catchlights and tactile depth. Zero letters, words, text, logo, badge copy, shopping UI, border or inset.
+
+Original master · 1536 × 1024 px · native, no upscaling

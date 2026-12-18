@@ -1,0 +1,64 @@
+{
+ "job_id": "gear/ravine-club-trail-pack",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "hang tag",
+ "carrier_reason": "Hanging daypack: die-cut hang tag on the top loop, face poster on the front.",
+ "package_format_spec": "hang 350x450x150",
+ "carrier_mm": {
+  "W": 64,
+  "H": 100
+ },
+ "provisional_size": true,
+ "holes": [
+  "hang tag: Ø5 mm punched hole centred 32,7 mm and a 10 × 1.6 mm string slot centred 32,13 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#0b1822",
+ "back_copy": {
+  "text": "A canyon daypack where one bright blue zipper runs like a river through stepped banks.",
+  "words": 15,
+  "source": "astra/production/series/gear/ravine-club-trail-pack.txt: blue zipper meanders like a river across stepped canyon panels",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "sha256": "2c75bac79cae9a6aa9a2cd64996640b219b4e171b16c1e27dec5c0e5f77afc8f"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "sha256": "c14ece569f3d0d7ceb27528afe2880dc11931bcf5534569fa079e5f7cce366df"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

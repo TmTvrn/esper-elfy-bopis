@@ -1,0 +1,385 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 282.74,
+  "H": 48.0,
+  "dia": 90.0,
+  "overlap": 10.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -29.0,
+  322.74,
+  118.17
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    35.34,
+    48.0
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    41.34,
+    54.0
+   ],
+   "safe_rect": [
+    3,
+    3,
+    29.34,
+    42.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    35.34,
+    0,
+    70.69,
+    48.0
+   ],
+   "bleed_rect": [
+    32.34,
+    -3,
+    76.69,
+    54.0
+   ],
+   "safe_rect": [
+    38.34,
+    3,
+    64.69,
+    42.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    106.03,
+    0,
+    70.69,
+    48.0
+   ],
+   "bleed_rect": [
+    103.03,
+    -3,
+    76.69,
+    54.0
+   ],
+   "safe_rect": [
+    109.03,
+    3,
+    64.69,
+    42.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    176.71,
+    0,
+    70.69,
+    48.0
+   ],
+   "bleed_rect": [
+    173.71,
+    -3,
+    76.69,
+    54.0
+   ],
+   "safe_rect": [
+    179.71,
+    3,
+    64.69,
+    42.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    247.4,
+    0,
+    35.34,
+    48.0
+   ],
+   "bleed_rect": [
+    244.4,
+    -3,
+    41.34,
+    54.0
+   ],
+   "safe_rect": [
+    250.4,
+    3,
+    29.34,
+    42.0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "panel": "front",
+   "shape": "rrect",
+   "kind": "die-cut",
+   "bbox": [
+    106.37,
+    8.0,
+    70.0,
+    32.0
+   ],
+   "points": [
+    [
+     170.37,
+     8.0
+    ],
+    [
+     171.92,
+     8.2
+    ],
+    [
+     173.37,
+     8.8
+    ],
+    [
+     174.61,
+     9.76
+    ],
+    [
+     175.57,
+     11.0
+    ],
+    [
+     176.17,
+     12.45
+    ],
+    [
+     176.37,
+     14.0
+    ],
+    [
+     176.37,
+     34.0
+    ],
+    [
+     176.17,
+     35.55
+    ],
+    [
+     175.57,
+     37.0
+    ],
+    [
+     174.61,
+     38.24
+    ],
+    [
+     173.37,
+     39.2
+    ],
+    [
+     171.92,
+     39.8
+    ],
+    [
+     170.37,
+     40.0
+    ],
+    [
+     112.37,
+     40.0
+    ],
+    [
+     110.82,
+     39.8
+    ],
+    [
+     109.37,
+     39.2
+    ],
+    [
+     108.13,
+     38.24
+    ],
+    [
+     107.18,
+     37.0
+    ],
+    [
+     106.58,
+     35.55
+    ],
+    [
+     106.37,
+     34.0
+    ],
+    [
+     106.37,
+     14.0
+    ],
+    [
+     106.58,
+     12.45
+    ],
+    [
+     107.18,
+     11.0
+    ],
+    [
+     108.13,
+     9.76
+    ],
+    [
+     109.37,
+     8.8
+    ],
+    [
+     110.82,
+     8.2
+    ],
+    [
+     112.37,
+     8.0
+    ]
+   ]
+  }
+ ],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    282.74,
+    0,
+    10.0,
+    48.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    35.34,
+    0,
+    0.0,
+    48.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    106.03,
+    0,
+    0.0,
+    48.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    176.71,
+    0,
+    0.0,
+    48.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    247.4,
+    0,
+    0.0,
+    48.0
+   ]
+  },
+  {
+   "name": "seal_strip",
+   "bbox": [
+    132.37,
+    -14,
+    18.0,
+    26
+   ]
+  }
+ ],
+ "cut_length_mm": 875.08,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/forest-gut/forest-gut-logo.png",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "768a8aad00debf2123ea06bb6515feee0c810b039a3a6a12ecbd54d89aeb5db7",
+   "bytes": 1557639
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/forest-curlcrop.txt",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "8edfc5d37d5042d5fd6913aa7f35191179ec9db4f7506e475b7590294706e8d2",
+   "bytes": 578
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/snacks/curlcrop-jar-label.svg",
+  "width_mm": 322.7433388230814,
+  "height_mm": 118.17145867644258
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preset": "snacks",
+   "file": "curlcrop-jar-label.svg"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:31:16Z"
+ },
+ "pack": "low jar",
+ "assumed_real_mm": {
+  "diameter": 90.0,
+  "height": 75,
+  "lid_height": 14,
+  "band_height": 48,
+  "window": [
+   70,
+   32
+  ]
+ },
+ "suggested_game_scale": 2.5,
+ "assumed_game_mm": {
+  "diameter": 225.0,
+  "height": 187.5,
+  "lid_height": 35.0,
+  "band_height": 120.0,
+  "window": [
+   175.0,
+   80.0
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small-outlined.svg",
+  "output_size": [
+    622.77,
+    364.61
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "FUZZY",
+    "THEORY"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small-spec.json",
+  "spec_sha256": "ae34c1c3ba5eee883edf2c0988dcd348b3dc53e964a3fee21580c5f6722956f9",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "2878fd9e9d141dfa8e9f7d6f425a6b87224b08f55c14f6a0bbba1d0f04cdcb47",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "b8c81f50931a24739adf781380c972ee52dfa94d682b99f0aaf35f46ce478750",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Fuzzy Theory",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Mark was the yellow clip twin only; the brand never shows at one facing."
+}

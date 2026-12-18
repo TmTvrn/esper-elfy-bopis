@@ -1,0 +1,26 @@
+{
+ "job_id": "retail/icespore-nectar",
+ "kind": "face",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+ "faces": {
+  "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+  "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
+  "face-3.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+   "sha256": "93367a99aafa2ba0b054a2d2fe108e22016772c7197a4872d6013e8ef6d7d437"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
+   "sha256": "311a3baeb3f719b4e47589cd3af72ccea31284c7de66b5c6af35b4ef605f7af1"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png",
+   "sha256": "30e5d95002f460b1c4091f414d287163ed33d8c534072694e08c3aad2e14039d"
+  }
+ ],
+ "note": "extracted faces on a proxy matching the face form (see size_basis)",
+ "reason": null
+}

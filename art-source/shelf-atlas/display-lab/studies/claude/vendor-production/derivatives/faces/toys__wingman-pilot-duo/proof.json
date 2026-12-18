@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/wingman-pilot-duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    1730,
+    798
+  ],
+  "tool": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W1"
+}

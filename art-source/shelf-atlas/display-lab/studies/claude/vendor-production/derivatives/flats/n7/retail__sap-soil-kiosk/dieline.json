@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 283.0,
+  "H": 62.0,
+  "dia": 90.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  321.0,
+  118.06
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    35.38,
+    62.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    41.38,
+    68.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    25.38,
+    52.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    35.38,
+    0,
+    70.75,
+    62.0
+   ],
+   "bleed_rect": [
+    32.38,
+    -3.0,
+    76.75,
+    68.0
+   ],
+   "safe_rect": [
+    40.38,
+    5.0,
+    60.75,
+    52.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    106.12,
+    0,
+    70.75,
+    62.0
+   ],
+   "bleed_rect": [
+    103.12,
+    -3.0,
+    76.75,
+    68.0
+   ],
+   "safe_rect": [
+    111.12,
+    5.0,
+    60.75,
+    52.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    176.88,
+    0,
+    70.75,
+    62.0
+   ],
+   "bleed_rect": [
+    173.88,
+    -3.0,
+    76.75,
+    68.0
+   ],
+   "safe_rect": [
+    181.88,
+    5.0,
+    60.75,
+    52.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    247.62,
+    0,
+    35.38,
+    62.0
+   ],
+   "bleed_rect": [
+    244.62,
+    -3.0,
+    41.38,
+    68.0
+   ],
+   "safe_rect": [
+    252.62,
+    5.0,
+    25.38,
+    52.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    283.0,
+    0,
+    8.0,
+    62.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    35.38,
+    0,
+    0.0,
+    62.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    106.12,
+    0,
+    0.0,
+    62.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    176.88,
+    0,
+    0.0,
+    62.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    247.62,
+    0,
+    0.0,
+    62.0
+   ]
+  }
+ ],
+ "cut_length_mm": 706.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "283",
+   "--h",
+   "62",
+   "--dia",
+   "90",
+   "--title",
+   "Sapstone broth \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sap-soil-kiosk/dieline.svg"
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/dieline.json",
+   "sha256": "79eef93ba981aa1e056a89b07029b14e5a675e2b78156cfabbbe7a7a37d9fa1d",
+   "branch": "claude/vendor-production",
+   "note": "dieline panels (windows dropped for the atlas: no product model)"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/flat.svg",
+   "sha256": "65b2962ac64d642190d7adc7a087d8e96561774d035325113768986d25095dbe",
+   "branch": "claude/vendor-production",
+   "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a6a76c7739fb14f320e752ff6a628f905aeeacfc90a19ba8604c2f14f0b28aef",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.3079,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.308 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    677,
+    1008
+   ],
+   "size_mm": [
+    127.5,
+    190
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.334473,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.334473,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    701,
+    8,
+    677,
+    1008
+   ],
+   "size_mm": [
+    127.5,
+    190
+   ],
+   "uv": [
+    0.342285,
+    0.003906,
+    0.672852,
+    0.496094
+   ],
+   "uv_gl": [
+    0.342285,
+    0.503906,
+    0.672852,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    677,
+    1008
+   ],
+   "size_mm": [
+    127.5,
+    190
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.334473,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.334473,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    701,
+    1032,
+    677,
+    1008
+   ],
+   "size_mm": [
+    127.5,
+    190
+   ],
+   "uv": [
+    0.342285,
+    0.503906,
+    0.672852,
+    0.996094
+   ],
+   "uv_gl": [
+    0.342285,
+    0.003906,
+    0.672852,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 510,
+   "H": 190,
+   "dia": null,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/flat.svg",
+   "--px-per-mm",
+   "3",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/atlas.png",
+   "--max",
+   "2048"
+  ],
+  "note": "run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/jobs_n7c.py retail/mycobucha-kiosk",
+ "regenerate_note": "Rebuilds the N7-C face kit and carrier flat for this job (kit.py is the library). Verified for retail/petalfast-kiosk in derivatives/REGEN-CHECK.md."
+}

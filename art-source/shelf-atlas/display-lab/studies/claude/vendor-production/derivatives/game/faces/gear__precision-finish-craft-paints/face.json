@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "PRECISION FINISH MODEL PAINTS",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.png",
+    "commit": null,
+    "sha256": "73203d9a7dacb32ca316bdafde25d6fbb724b567b205f9567c03d797da55f9e8",
+    "bytes": 2348897,
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:48Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 175244,
+      "sha256": "7362d73e7959cf54bfe5b55aad69ae1279dde032c6fbf58667151cd766d40fa4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1004940,
+      "sha256": "4fc62ae63a72c564f2faa0a20f2b976d135098033a731746fa18587b90c7f7b3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 55062,
+      "sha256": "2618ef9115522ec40d3403e5b774df17da988eb5da24994ade8b61206ca361fb",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        85,
+        512,
+        341
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666016
+    }
+  ],
+  "job_id": "gear/precision-finish-craft-paints",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2b8d9a2de1f65d55a6da99522f4cb0c2444c86f7c6e7564b6942bbb9b82164a4",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Model paint set"
+  }
+}

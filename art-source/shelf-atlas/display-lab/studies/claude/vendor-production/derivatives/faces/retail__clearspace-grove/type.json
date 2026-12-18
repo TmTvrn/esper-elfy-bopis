@@ -1,0 +1,75 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/type.svg",
+  "output_size": [
+    631.37,
+    168.03
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 400,
+      "italic": false,
+      "file": "InterDisplay-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "HALO STACK",
+    "COLOR MOBILE"
+  ],
+  "spec": {
+    "name": "halo-stack",
+    "lines": [
+      {
+        "text": "Halo Stack",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 80,
+        "tracking": 0.12,
+        "case": "upper",
+        "fill": "#4a3c32"
+      },
+      {
+        "text": "Color mobile",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 30,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#7b8fb8"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Plain sans capitals as engraved on the plinth; product line from the queue title.",
+      "job": "retail/clearspace-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#e9dcc6",
+      "stroke": "#c4ab86",
+      "stroke_width": 3,
+      "rx": 6
+    }
+  },
+  "spec_sha256": "026476df1d377cab7dd1d0ba59e38b6476e6603accc1459b1ceaf1718e6d1db6",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Plain sans capitals as engraved on the plinth; product line from the queue title.",
+  "job_id": "retail/clearspace-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8"
+}

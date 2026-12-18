@@ -1,0 +1,516 @@
+{
+  "asset": "gutterwick",
+  "display_name": "Gutterwick",
+  "gallery_source": 183,
+  "department": "Marionettes",
+  "model": "gutterwick",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "gutterwick",
+  "expected_assemblies": 1,
+  "triangles": 1746,
+  "raw_gltf_vertices": 1892,
+  "welded_1e5_vertices": 933,
+  "welded_1e5_connected_shells": 30,
+  "materials": 1,
+  "material_names": [
+    "M_Gutterwick"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_bleed_px": 6,
+  "gltf_node_extras": {
+    "model": "gutterwick",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.2895,
+    -0.297129,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.2895,
+    0.297129,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.579001,
+    0.594259,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 933,
+    "welded_shells": 30,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.763338,
+    "min_dot_corner": 0.51366,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1125744,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gutterwick/gutterwick.glb",
+      "  1746 triangles, 1892 positions, 1892 normals, 1892 UV0",
+      "  Mesh-local XYZ [-0.2895, 0, -0.297129] to [0.2895, 1, 0.297129], size [0.579001, 1, 0.594259]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS gutterwick 1746 triangles 30 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "attic.glb",
+    "original_raw_triangles": 2699,
+    "new_triangles": 1746,
+    "raw_triangle_reduction_pct": 35.31,
+    "original_dims_blender_xyz": [
+      0.6358,
+      0.6546,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.579001,
+      0.594259,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "torso_overalls",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.005904,
+      "rect": [
+        0.695,
+        0.545,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "strap",
+      "role": "overall_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001566,
+      "rect": [
+        0.288,
+        0.275,
+        0.365,
+        0.39
+      ]
+    },
+    {
+      "name": "buckle",
+      "role": "brass_buckle",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.7e-05,
+      "rect": [
+        0.383,
+        0.41,
+        0.46,
+        0.525
+      ]
+    },
+    {
+      "name": "head",
+      "role": "urchin_head",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.0034192,
+      "rect": [
+        0.01,
+        0.545,
+        0.345,
+        0.99
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "urchin_eye",
+      "verts": 34,
+      "tris": 64,
+      "vol": 6.94e-05,
+      "rect": [
+        0.193,
+        0.275,
+        0.27,
+        0.39
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "urchin_eye",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001141,
+      "rect": [
+        0.193,
+        0.41,
+        0.27,
+        0.525
+      ]
+    },
+    {
+      "name": "ear_small",
+      "role": "urchin_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 3.65e-05,
+      "rect": [
+        0.288,
+        0.41,
+        0.365,
+        0.525
+      ]
+    },
+    {
+      "name": "ear_giant",
+      "role": "giant_ear",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0016223,
+      "rect": [
+        0.365,
+        0.545,
+        0.675,
+        0.99
+      ]
+    },
+    {
+      "name": "trunk",
+      "role": "ringed_trunk",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0006567,
+      "rect": [
+        0.01,
+        0.275,
+        0.175,
+        0.525
+      ]
+    },
+    {
+      "name": "arm_r_up",
+      "role": "urchin_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0002228,
+      "rect": [
+        0.306,
+        0.14,
+        0.405,
+        0.255
+      ]
+    },
+    {
+      "name": "arm_r_lo",
+      "role": "urchin_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0002059,
+      "rect": [
+        0.306,
+        0.01,
+        0.405,
+        0.122
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "knit_glove",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.000175,
+      "rect": [
+        0.54,
+        0.14,
+        0.65,
+        0.255
+      ]
+    },
+    {
+      "name": "finger_r0",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.73e-05,
+      "rect": [
+        0.668,
+        0.01,
+        0.734,
+        0.122
+      ]
+    },
+    {
+      "name": "finger_r1",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.98e-05,
+      "rect": [
+        0.75,
+        0.01,
+        0.816,
+        0.122
+      ]
+    },
+    {
+      "name": "finger_r2",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.95e-05,
+      "rect": [
+        0.832,
+        0.01,
+        0.898,
+        0.122
+      ]
+    },
+    {
+      "name": "finger_r3",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.73e-05,
+      "rect": [
+        0.914,
+        0.01,
+        0.98,
+        0.122
+      ]
+    },
+    {
+      "name": "arm_l_up",
+      "role": "urchin_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0003451,
+      "rect": [
+        0.423,
+        0.14,
+        0.522,
+        0.255
+      ]
+    },
+    {
+      "name": "arm_l_lo",
+      "role": "urchin_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0002364,
+      "rect": [
+        0.423,
+        0.01,
+        0.522,
+        0.122
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "knit_glove",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001761,
+      "rect": [
+        0.54,
+        0.01,
+        0.65,
+        0.122
+      ]
+    },
+    {
+      "name": "finger_l0",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.54e-05,
+      "rect": [
+        0.668,
+        0.14,
+        0.734,
+        0.252
+      ]
+    },
+    {
+      "name": "finger_l1",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.8e-05,
+      "rect": [
+        0.75,
+        0.14,
+        0.816,
+        0.252
+      ]
+    },
+    {
+      "name": "finger_l2",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.82e-05,
+      "rect": [
+        0.832,
+        0.14,
+        0.898,
+        0.252
+      ]
+    },
+    {
+      "name": "finger_l3",
+      "role": "urchin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.73e-05,
+      "rect": [
+        0.914,
+        0.14,
+        0.98,
+        0.252
+      ]
+    },
+    {
+      "name": "leg_r_up",
+      "role": "overall_pant",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0015266,
+      "rect": [
+        0.478,
+        0.275,
+        0.592,
+        0.525
+      ]
+    },
+    {
+      "name": "leg_r_cuff",
+      "role": "overall_pant_cuff",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008934,
+      "rect": [
+        0.61,
+        0.275,
+        0.724,
+        0.525
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "urchin_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.00026,
+      "rect": [
+        0.383,
+        0.275,
+        0.46,
+        0.39
+      ]
+    },
+    {
+      "name": "boot_r",
+      "role": "leather_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003709,
+      "rect": [
+        0.01,
+        0.01,
+        0.14,
+        0.255
+      ]
+    },
+    {
+      "name": "leg_l_up",
+      "role": "overall_pant",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0011165,
+      "rect": [
+        0.742,
+        0.275,
+        0.856,
+        0.525
+      ]
+    },
+    {
+      "name": "leg_l_lo",
+      "role": "overall_pant_cuff",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006572,
+      "rect": [
+        0.874,
+        0.275,
+        0.99,
+        0.525
+      ]
+    },
+    {
+      "name": "boot_l",
+      "role": "leather_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003507,
+      "rect": [
+        0.158,
+        0.01,
+        0.288,
+        0.255
+      ]
+    }
+  ]
+}

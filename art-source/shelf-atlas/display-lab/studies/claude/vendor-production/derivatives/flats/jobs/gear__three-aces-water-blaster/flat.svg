@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1345.00mm" height="749.75mm" viewBox="-15.00 -15.00 1345.00 749.75">
+<title>gear/three-aces-water-blaster · Three-jet blaster</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1345.00" height="749.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 662.03,187.00 663.03,82.00 758.79,82.00 816.96,162.73 814.77,178.00 812.00,36.98 813.50,36.99 813.50,31.85 814.16,25.17 816.15,18.60 819.39,12.55 823.74,7.24 829.05,2.89 835.10,-0.35 841.67,-2.34 848.35,-3.00 1281.65,-3.00 1288.33,-2.34 1294.90,-0.35 1300.95,2.89 1306.26,7.24 1310.61,12.55 1313.85,18.60 1315.84,25.17 1316.50,31.85 1316.50,37.00 1318.00,37.00 1318.00,493.00 817.97,493.00 816.97,598.00 721.21,598.00 663.04,517.27 665.23,502.00 668.00,643.00 666.50,643.00 666.50,648.15 665.84,654.83 663.85,661.40 660.61,667.45 656.26,672.76 650.95,677.11 644.90,680.35 638.33,682.34 631.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6725" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="150.00" height="300.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="500.00" height="300.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="150.00" height="300.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="500.00" height="300.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="500.00" height="150.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="497.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="500.00" height="150.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="497.00" height="40.00" /></clipPath></defs>
+<polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 662.03,187.00 663.03,82.00 758.79,82.00 816.96,162.73 814.77,178.00 812.00,36.98 813.50,36.99 813.50,31.85 814.16,25.17 816.15,18.60 819.39,12.55 823.74,7.24 829.05,2.89 835.10,-0.35 841.67,-2.34 848.35,-3.00 1281.65,-3.00 1288.33,-2.34 1294.90,-0.35 1300.95,2.89 1306.26,7.24 1310.61,12.55 1313.85,18.60 1315.84,25.17 1316.50,31.85 1316.50,37.00 1318.00,37.00 1318.00,493.00 817.97,493.00 816.97,598.00 721.21,598.00 663.04,517.27 665.23,502.00 668.00,643.00 666.50,643.00 666.50,648.15 665.84,654.83 663.85,661.40 660.61,667.45 656.26,672.76 650.95,677.11 644.90,680.35 638.33,682.34 631.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" fill="#1f70a5" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(90.000 340.000) rotate(0) translate(-75.000 -150.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="150.00" height="300.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(415.000 340.000) rotate(0) translate(-250.000 -150.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="500.00" height="300.00" fill="#1f70a5" data-role="flood" /><g data-role="face" data-fit="cover"><image href="../../../faces/gear__three-aces-water-blaster/face.png" xlink:href="../../../faces/gear__three-aces-water-blaster/face.png" x="-16.67" y="0.00" width="533.33" height="300.00" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(740.000 340.000) rotate(0) translate(-75.000 -150.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="150.00" height="300.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1065.000 340.000) rotate(0) translate(-250.000 -150.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="500.00" height="300.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1065.000 115.000) rotate(180) translate(-250.000 -75.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="500.00" height="150.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1065.000 20.000) rotate(180) translate(-248.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="497.00" height="40.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(415.000 565.000) rotate(0) translate(-250.000 -75.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="500.00" height="150.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(415.000 660.000) rotate(0) translate(-248.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="497.00" height="40.00" fill="#1f70a5" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(740.00 340.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="1.80 1.80 524.35 294.69" x="-99.64" y="-56.00" width="199.29" height="112.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-water-blaster/type.svg">
+
+
+<defs>
+<text id="bc129-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="bc129-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+<text id="bc129-type-line-3" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="4.08" x="263.98" y="243.88" text-anchor="middle" xml:space="preserve">TRIPLE SPRAY</text>
+</defs>
+<rect id="bc129-badge" x="14" y="14" width="499.96" height="270.28" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round" />
+<g id="bc129-type-line-1-layers"><use xlink:href="#bc129-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc129-type-line-1" fill="#ffffff" /></g>
+<g id="bc129-type-line-2-layers"><use xlink:href="#bc129-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round" /><use xlink:href="#bc129-type-line-2" fill="#8fd933" /></g>
+<g id="bc129-type-line-3-layers"><use xlink:href="#bc129-type-line-3" fill="#d7dde6" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1065.00 115.00) rotate(180)" data-role="back_copy top"><svg viewBox="1.80 1.80 524.35 294.69" x="-87.19" y="-49.00" width="174.38" height="98.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-water-blaster/type.svg">
+
+
+<defs>
+<text id="bc130-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="bc130-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+<text id="bc130-type-line-3" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="4.08" x="263.98" y="243.88" text-anchor="middle" xml:space="preserve">TRIPLE SPRAY</text>
+</defs>
+<rect id="bc130-badge" x="14" y="14" width="499.96" height="270.28" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round" />
+<g id="bc130-type-line-1-layers"><use xlink:href="#bc130-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc130-type-line-1" fill="#ffffff" /></g>
+<g id="bc130-type-line-2-layers"><use xlink:href="#bc130-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round" /><use xlink:href="#bc130-type-line-2" fill="#8fd933" /></g>
+<g id="bc130-type-line-3-layers"><use xlink:href="#bc130-type-line-3" fill="#d7dde6" /></g>
+</svg></g><g id="copy-bottom" transform="translate(415.00 565.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="1.80 1.80 524.35 294.69" x="-68.50" y="-65.10" width="137.01" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-water-blaster/type.svg">
+
+
+<defs>
+<text id="bc131-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="bc131-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+<text id="bc131-type-line-3" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="4.08" x="263.98" y="243.88" text-anchor="middle" xml:space="preserve">TRIPLE SPRAY</text>
+</defs>
+<rect id="bc131-badge" x="14" y="14" width="499.96" height="270.28" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round" />
+<g id="bc131-type-line-1-layers"><use xlink:href="#bc131-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc131-type-line-1" fill="#ffffff" /></g>
+<g id="bc131-type-line-2-layers"><use xlink:href="#bc131-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round" /><use xlink:href="#bc131-type-line-2" fill="#8fd933" /></g>
+<g id="bc131-type-line-3-layers"><use xlink:href="#bc131-type-line-3" fill="#d7dde6" /></g>
+</svg><text x="0.00" y="62.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 500×300×150 game mm</tspan></text></g><g id="copy-back" transform="translate(1065.00 340.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc132-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc132-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc132-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc132-study-mark-line-1-layers"><use xlink:href="#bc132-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc132-study-mark-line-2-layers"><use xlink:href="#bc132-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="1.80 1.80 524.35 294.69" x="-77.40" y="-140.65" width="154.80" height="87.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-water-blaster/type.svg">
+
+
+<defs>
+<text id="bc133-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="bc133-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+<text id="bc133-type-line-3" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="4.08" x="263.98" y="243.88" text-anchor="middle" xml:space="preserve">TRIPLE SPRAY</text>
+</defs>
+<rect id="bc133-badge" x="14" y="14" width="499.96" height="270.28" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round" />
+<g id="bc133-type-line-1-layers"><use xlink:href="#bc133-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc133-type-line-1" fill="#ffffff" /></g>
+<g id="bc133-type-line-2-layers"><use xlink:href="#bc133-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round" /><use xlink:href="#bc133-type-line-2" fill="#8fd933" /></g>
+<g id="bc133-type-line-3-layers"><use xlink:href="#bc133-type-line-3" fill="#d7dde6" /></g>
+</svg><text x="0.00" y="28.90" text-anchor="middle" font-family="Inter, sans-serif" font-size="18.85" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Pump it up and fire all three jets at</tspan><tspan x="0.00" dy="23.56">once. Turn the head to aim each spray.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="170.00" y="195.00" width="490.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="670.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="820.00" y="195.00" width="490.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="820.00" y="45.00" width="490.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="821.50" y="5.00" width="487.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="170.00" y="495.00" width="490.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+  <rect x="171.50" y="645.00" width="487.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.807;stroke-dasharray:4.035 4.035" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,490.00 0.00,476.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.807" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M665.00,640.00 L165.00,640.00 M815.00,40.00 L1315.00,40.00 M165.00,490.00 L15.00,490.00 L15.00,190.00 L165.00,190.00 L165.00,490.00 L665.00,490.00 L665.00,190.00 L1315.00,190.00 M815.00,190.00 L815.00,490.00 L665.00,490.00" style="fill:none;stroke:#00a651;stroke-width:1.345;stroke-dasharray:10.76 5.38" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,640.00 L165.00,490.00 L164.00,516.25 L107.25,595.00 L16.00,595.00 L15.00,490.00 L0.00,476.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L665.00,190.00 L666.00,85.00 L757.25,85.00 L814.00,163.75 L815.00,190.00 L815.00,40.00 L816.50,40.01 L816.50,32.00 L817.11,25.76 L818.94,19.75 L821.89,14.22 L825.87,9.37 L830.72,5.39 L836.25,2.44 L842.26,0.61 L848.50,0.00 L1281.50,0.00 L1287.74,0.61 L1293.75,2.44 L1299.28,5.39 L1304.13,9.37 L1308.11,14.22 L1311.06,19.75 L1312.89,25.76 L1313.50,32.00 L1313.50,40.00 L1315.00,40.00 L1315.00,490.00 L815.00,490.00 L814.00,595.00 L722.75,595.00 L666.00,516.25 L665.00,490.00 L665.00,640.00 L663.50,640.00 L663.50,648.00 L662.89,654.24 L661.06,660.25 L658.11,665.78 L654.13,670.63 L649.28,674.61 L643.75,677.56 L637.74,679.39 L631.50,680.00 L198.50,680.00 L192.26,679.39 L186.25,677.56 L180.72,674.61 L175.87,670.63 L171.89,665.78 L168.94,660.25 L167.11,654.24 L166.50,648.00 L166.50,640.00 L165.00,640.00 M815.00,40.00 L816.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.345" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="708.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/three-aces-water-blaster · Three-jet blaster</text>
+  <text x="-11.00" y="719.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=500.0 H=300.0 D=150.0 glue=15.0 tuck=40.0 dust=105.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="730.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

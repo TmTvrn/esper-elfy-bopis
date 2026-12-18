@@ -1,0 +1,21 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "fuzzy-theory-plush-and-clip",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/fuzzy-theory-plush-and-clip.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fuzzy-theory/fuzzy-theory-scene-plush.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fuzzy-theory/fuzzy-theory-scene-clip.png",
+    "art-source/shelf-atlas/display-lab/casting/refs/gloamstitch.jpg"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 606635,
+  "sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Studio side-lit dark violet ground pairing both sizes cleanly: left plush ribbon-wrapped creature sitting upright in low open-front matte-black card cradle with tactile cobalt corduroy, orange curly pile, blackberry long pile, pink velvet tip, believable inset seams, and cream face with glossy black star-highlighted eyes peering between overlapping loops; right lemon-lime vinyl bag charm (~1/3 height) on narrow matte-black hanging card with brushed clasp through reinforced loop and single fuzzy blue tuck patch. Contrasting pile 'FUZZY THEORY' in two crisp rows on both cards; zero animal ears/tails, zero humans, zero extra words or UI.",
+  "prompt": "Create one 3:2 studio photograph of two sizes of the same strange, endearing collectible. On the left, a big soft toy rests in an open-front folded card cradle. On the right, show its miniature vinyl bag charm attached to a narrow hanging card, the charm body one third the height of the plush. Show both full silhouettes on one dark violet ground. Use low side light to catch individual fibers, rounded edges and the brushed clasp.\n\nInvent a creature that winds a very long plush ribbon around its body to stay warm. Borrow the wrapping gesture of the gallery tailor. A cream face with two glossy black eyes and tiny, mismatched star highlights peers between the overlapping loops. A broad lower loop lets the toy sit upright. The loops themselves make the entire silhouette. Follow cobalt corduroy into orange curls, blackberry long pile and a short pink velvet tip, with believable inset seams where the fabrics meet. On the smaller clip preserve the same loop opening, wrapped pose and star eyes in lemon-lime vinyl, with a single fuzzy blue patch where the ribbon tucks under itself. Show the clasp attached through a reinforced loop.\n\nPrint “FUZZY THEORY” in two sturdy rows on each card, each letter made from a contrasting pile visible against matte black. Keep the fabric away from the eyes and the cradle low enough for a shopper to reach the long pile. No animal ears, tails, human figures, extra words, web controls or collaged photos."
+}

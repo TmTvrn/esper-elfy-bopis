@@ -67,9 +67,12 @@ export function orchestra(kit){
       post(u,1.335+h/2,.089,.071,h,i%2?brass:gold)
       post(u,1.335+h,.089,.081,.046,cream)
     }
-    box(x,1.316,.345,.806,.056,.54,brass)
-    box(x,1.329,.613,.802,.035,.035,gold)
-    for(const t of [-1,1])post(x+t*.36,1.067,.224,.044,.453,brass)
+    // Room for Stave Rumble's cask between the gallery and the curtain.
+    // Thin the right shelf from below, leaving room for the ninth bell.
+    const underside=s<0?1.288:1.313
+    box(x,(1.344+underside)/2,.345,.77,1.344-underside,.54,brass)
+    box(x,1.329,.613,.768,.035,.035,gold)
+    for(const t of [-1,1])post(x+t*.36,(.8405+underside)/2,.224,.044,underside-.8405,brass)
     if(s<0){
       for(const t of [-1,1]){
         post(x+t*.144,1.244,.378,.018,.125,gold)
@@ -80,6 +83,7 @@ export function orchestra(kit){
     }else{
       put('rod',x,2.292,.368,.027,.435,.027,gold)
       figure('thunderbell_3d',x,1.367,.368,.758,-.06)
+      pad(x,.84475,.369,.664,.0085,.495,wine)
       figure('hark_ninefold',x,.849,.381,.602,-1.221)
     }
   }
@@ -125,7 +129,7 @@ export function orchestra(kit){
   for(const s of [-1,1]){
     box(2.887*s,1.667,.298,.086,1.851,.576,ink)
     for(let i=0;i<3;i++){
-      const x=s*(2.582+i*.119)
+      const x=s*(2.614+i*.103)
       oval(x,1.693,.414,.187,1.82,.261,i%2?wine:red,s*(i-1)*.043)
       pad(x,1.422,.414,.198,.088,.282,gold)
     }
@@ -204,7 +208,7 @@ export function robotShop(kit){
     for(const k of [-1,1])box(x+k*.502,y+.34,.332,.073,.686,.527,c)
     box(x,y+.679,.338,1.067,.065,.566,steel)
     box(x,y+.681,.618,.811,.04,.027,c)
-    pad(x+s*.151,y+.022,.391,.536,.044,.41,ink)
+    pad(x+s*.151,y+.0225,.391,.536,.045,.41,ink)
     figure(id,x+s*.151,y+.045,.39,i ? .523 : .595,i ? .121 : -.27)
     if(!i)figure('pilot_quib_3d',-2.491,1.777,.395,.055,-.12)
     const u=x-s*.282
@@ -235,11 +239,13 @@ export function robotShop(kit){
     box(x,1.802,.083,.055,1.057,.023,ink)
     ball(x,2.211+i*.048,.116,.071,i===3?orange:aqua)
   }
-  pad(.673,1.253,.341,.751,.079,.497,teal)
-  pad(.673,1.308,.341,.738,.032,.505,aqua)
+  // The forward boot of the packed Verdigris sits left of centre.
+  pad(.637,1.253,.341,.751,.079,.497,teal)
+  pad(.637,1.308,.341,.738,.032,.505,aqua)
   figure('verdigris',.673,1.325,.378,.804,-.28)
   box(-.327,2.663,.332,2.868,.093,.582,iron)
-  box(-.545,2.39,.287,2.365,.487,.451,red)
+  // Match the lower border to the ink panel and leave room for Pilot Mite's dome.
+  box(-.545,2.395,.287,2.365,.477,.451,red)
   box(-.54,2.394,.532,2.224,.445,.057,ink)
   logo('botwall',-.54,2.404,.593,1.962,.574)
   stripe(.852,2.521,.559,gold)

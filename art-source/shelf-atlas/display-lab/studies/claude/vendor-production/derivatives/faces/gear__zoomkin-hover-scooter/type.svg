@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 230" width="760" height="230">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="30" y="130" text-anchor="start" xml:space="preserve">Zoom</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="452.4" y="130" text-anchor="start" xml:space="preserve">kin</text>
+<text id="type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="11.52" x="34" y="200" text-anchor="start" xml:space="preserve">HOVER SCOOTER</text>
+</defs>
+<rect id="artboard" width="760" height="230" fill="#03060f"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#2f86ff"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#ff6a12"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#b9c8e8"/></g>
+</svg>

@@ -1,0 +1,22 @@
+Slug: sunclub-splash-stencils
+Job ID: retail/sunclub-splash-stencils
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sunclub-splash-stencils.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg
+Aspect Ratio: 3:4
+Dimensions: 864x1152
+Format: JPEG
+Bytes: 829678
+SHA-256: f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036
+Would Benefit From 2K: false
+
+Input References (2):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunclub/sunclub-logo.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunclub/sunclub-scene.png
+
+QA Status: approved_with_minor_note
+QA Note: Passed visual QA with minor notes (optional regeneration attempt blocked by gemini-nano-banana-3 quota exhaustion). Zero people, Earth animals, SPF/sunscreen claims, or web buttons. Strong aisle-readable layout: bright yellow beaded storage tube with cobalt wave lying diagonally on peach play mat, pink sponge-side-up cap beside stencil stack, sun stencil lifting halfway off newly revealed turquoise sun print with wet edge droplets, grinning sun in pink glasses over crisp white italic "Sunclub" wordmark edged in navy, giant pink "30" beside "SPLASH STENCILS". Minor notes: (1) a pink cap remains on the tube alongside the detached sponge cap, (2) a small palm motif appears on the top stencil card and inside the "b" inherited from sunclub-logo.png, and (3) a clean descriptor line "OUTDOOR WATER STENCIL KIT" sits below "30 SPLASH STENCILS".
+
+Verbatim Prompt:
+Design a vertical 4:5 package front for a Sunclub outdoor water stencil kit. A bright yellow storage tube lies diagonally on a peach play mat. Keep its cobalt wave, beaded water and broad pink cap. Set the detached cap sponge-side up beside a short stack of thin stencils. Place a sun stencil halfway over a newly revealed turquoise sun print, with wet dots around its edge. Put the grinning sun in pink glasses above the white italic “Sunclub” wordmark edged in navy. Below it set a giant pink “30” beside “SPLASH STENCILS”. Make the count and the sponge readable from the aisle. Omit sunscreen claims, foliage, people, web buttons and extra copy.

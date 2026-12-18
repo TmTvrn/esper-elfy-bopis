@@ -1,0 +1,50 @@
+{
+  "job_id": "retail/nutricoven-embercup",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "label",
+  "template": "label --w 298 --h 87 --dia 95",
+  "provisional_size": "Provisional size: tin 95 mm across, wrap 87 mm tall (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "master_sha256": "e21ce95d1aba3a5f22e481c8214d3bfa17ed1cfd7d7d48ceb5778df0e996b198",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/face.png",
+      "sha256": "f6b6427abb69de8eed21839ff7139de03714b6faead3629cf9ad94e0f786a792",
+      "px": [
+        480,
+        438
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/type-outlined.svg",
+  "colours": {
+    "paper": "#5a2418",
+    "ink": "#f2dcb6"
+  },
+  "copy": {
+    "blurb": "Spiced cocoa for a stargazing family's pantry. Stir a spoonful into a warm mug.",
+    "words": 14,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "front art spans 116 deg of the wrap (95.3 mm) centred on FRONT"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

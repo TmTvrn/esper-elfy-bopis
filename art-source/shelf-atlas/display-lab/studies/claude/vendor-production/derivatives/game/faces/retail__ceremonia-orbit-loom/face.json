@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "ORBIT LOOM CORD KIT",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "e974618d7cd9741039ea8b2ab62520b400027810c336829d20198506b9d59669",
+    "bytes": 1256642,
+    "width": 646,
+    "height": 729,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:56Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 376912,
+      "sha256": "4af442004aa2ae288cf4d9f017024c90733a2bbe49aa3e6547430ed74ad2638b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        58,
+        0,
+        907,
+        1024
+      ],
+      "uv": [
+        0.056641,
+        0.0,
+        0.942383,
+        1.0
+      ],
+      "aspect_h_over_w": 1.128997
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1779181,
+      "sha256": "8f7638de2e6d61e4a201a351196f072ece8b61eae2f697ac17d50c961a61f1ed",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        58,
+        0,
+        907,
+        1024
+      ],
+      "uv": [
+        0.056641,
+        0.0,
+        0.942383,
+        1.0
+      ],
+      "aspect_h_over_w": 1.128997
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 117712,
+      "sha256": "e94569f04ff1346a25ad9ae247dbdf06a981a96eabecaf4c04ce99a944f1c8e8",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        29,
+        0,
+        454,
+        512
+      ],
+      "uv": [
+        0.056641,
+        0.0,
+        0.943359,
+        1.0
+      ],
+      "aspect_h_over_w": 1.127753
+    }
+  ],
+  "job_id": "retail/ceremonia-orbit-loom",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "vendors",
+    "note": "Weave kit on the aisle shelf and behind the moving bead wheel.",
+    "title": "Orbit Loom · cord kit"
+  }
+}

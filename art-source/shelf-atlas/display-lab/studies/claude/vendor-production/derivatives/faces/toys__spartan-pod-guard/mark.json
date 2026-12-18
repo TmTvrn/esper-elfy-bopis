@@ -1,0 +1,365 @@
+{
+ "job_id": "toys/spartan-pod-guard",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+ "master_size": [
+  1152,
+  864
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/mark.png",
+ "output_size": [
+  300,
+  291
+ ],
+ "alpha": true,
+ "crop_quad": [
+  [
+   0,
+   0
+  ],
+  [
+   1152,
+   0
+  ],
+  [
+   1152,
+   864
+  ],
+  [
+   0,
+   864
+  ]
+ ],
+ "face": "Pod Guard defender (single eye, shield, spring limb); a little slate remains under the tray edge",
+ "method": "cv2.grabCut seeded from a hand-traced polygon (GC_INIT_WITH_MASK: outside dilated polygon = bg, inside eroded polygon = sure fg, 4 px band probable), 1 px choke, 0.7 px feather",
+ "seed_poly": [
+  [
+   393,
+   413
+  ],
+  [
+   410,
+   383
+  ],
+  [
+   433,
+   366
+  ],
+  [
+   430,
+   347
+  ],
+  [
+   443,
+   290
+  ],
+  [
+   447,
+   286
+  ],
+  [
+   470,
+   287
+  ],
+  [
+   497,
+   261
+  ],
+  [
+   520,
+   276
+  ],
+  [
+   557,
+   272
+  ],
+  [
+   570,
+   297
+  ],
+  [
+   583,
+   310
+  ],
+  [
+   595,
+   333
+  ],
+  [
+   600,
+   349
+  ],
+  [
+   630,
+   334
+  ],
+  [
+   653,
+   332
+  ],
+  [
+   668,
+   350
+  ],
+  [
+   664,
+   369
+  ],
+  [
+   654,
+   371
+  ],
+  [
+   649,
+   358
+  ],
+  [
+   633,
+   356
+  ],
+  [
+   604,
+   374
+  ],
+  [
+   612,
+   392
+  ],
+  [
+   633,
+   406
+  ],
+  [
+   660,
+   394
+  ],
+  [
+   678,
+   400
+  ],
+  [
+   683,
+   414
+  ],
+  [
+   664,
+   451
+  ],
+  [
+   643,
+   459
+  ],
+  [
+   632,
+   441
+  ],
+  [
+   631,
+   428
+  ],
+  [
+   603,
+   434
+  ],
+  [
+   581,
+   438
+  ],
+  [
+   578,
+   447
+  ],
+  [
+   589,
+   457
+  ],
+  [
+   588,
+   493
+  ],
+  [
+   608,
+   513
+  ],
+  [
+   601,
+   521
+  ],
+  [
+   562,
+   521
+  ],
+  [
+   557,
+   507
+  ],
+  [
+   566,
+   497
+  ],
+  [
+   561,
+   473
+  ],
+  [
+   550,
+   458
+  ],
+  [
+   537,
+   454
+  ],
+  [
+   531,
+   487
+  ],
+  [
+   528,
+   513
+  ],
+  [
+   538,
+   534
+  ],
+  [
+   489,
+   534
+  ],
+  [
+   486,
+   523
+  ],
+  [
+   501,
+   507
+  ],
+  [
+   501,
+   480
+  ],
+  [
+   499,
+   454
+  ],
+  [
+   481,
+   453
+  ],
+  [
+   471,
+   487
+  ],
+  [
+   471,
+   507
+  ],
+  [
+   464,
+   521
+  ],
+  [
+   429,
+   521
+  ],
+  [
+   427,
+   513
+  ],
+  [
+   446,
+   500
+  ],
+  [
+   449,
+   473
+  ],
+  [
+   453,
+   469
+  ],
+  [
+   433,
+   471
+  ],
+  [
+   403,
+   451
+  ]
+ ],
+ "placement": {
+  "board": "nursery",
+  "note": null,
+  "title": "Pod Guard · Seed Duty"
+ },
+ "status": "ready",
+ "worker": "W7",
+ "seed_band_px": 4,
+ "seed_holes": null,
+ "force_fg": null,
+ "force_bg": null,
+ "crop_box_xywh": [
+  390,
+  253,
+  300,
+  291
+ ],
+ "cleanup": {
+  "worker": "W14",
+  "tool": "tools/workers/w14/fix.py",
+  "note": "Retraced the figure down to its feet so the slate between the legs and under the tray edge is excluded; spring arm curl restored.",
+  "previous": {
+   "method": "cv2.grabCut seeded from hand polygon (source px)",
+   "seed_poly": [
+    [
+     392,
+     300
+    ],
+    [
+     480,
+     258
+    ],
+    [
+     565,
+     268
+    ],
+    [
+     640,
+     328
+    ],
+    [
+     690,
+     388
+    ],
+    [
+     690,
+     445
+    ],
+    [
+     605,
+     452
+    ],
+    [
+     600,
+     522
+    ],
+    [
+     418,
+     528
+    ],
+    [
+     392,
+     450
+    ]
+   ],
+   "status": "ready"
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/fix.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+ }
+}

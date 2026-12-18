@@ -1,0 +1,1099 @@
+{
+  "name": "plush",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:42Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "plush.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 428012,
+      "sha256": "44ace59a0ba55bd4dc203d747fa7499c8003ea0778994db27476003c57fca2cb",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "plush.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 2159504,
+      "sha256": "ff931fbb1e7a4d51cd508585f14f25b3c31aca8bce2fcf5145eb53cbe984c743",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.301587,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "919921c66b4158a2394b26ce96feb955b442432f66b7ec07fc6ffad9e0e7aa1d",
+        "bytes": 519030,
+        "width": 870,
+        "height": 378,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/basement-ufo-star-jacket",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__basement-ufo-star-jacket",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6e0ba2e3cbd2eff4c26f65b8fbf1320857c592ce533cdda300f11f358008e447"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "f37734db4e8e5136bc9d078966aa3caf74803a25dfaa76d8c1f4a86bb2fff705",
+        "bytes": 2790756,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/basement-ufo-star-jacket",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__basement-ufo-star-jacket",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6e0ba2e3cbd2eff4c26f65b8fbf1320857c592ce533cdda300f11f358008e447"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 3.921569,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "701ae6f3c84bf3c34392ad18067620e4be04a2e1486829b1a4d93770ffccdeb3",
+        "bytes": 246680,
+        "width": 800,
+        "height": 204,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/blinkcase-orbit-charm",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blinkcase-orbit-charm",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5",
+        "bytes": 2299868,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/blinkcase-orbit-charm",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blinkcase-orbit-charm",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.475,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "d813c244c1ecaf6b4de6a78d40d49a17a8b3a130ed14764dae1a07c60918f792",
+        "bytes": 308940,
+        "width": 590,
+        "height": 400,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/bloblight-lamp-pair",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bloblight-lamp-pair",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.581081,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "9415ad09844c53cafbde0f1c7d4e6a4b7525c0f824812055b5ed0fab7425d956",
+        "bytes": 419610,
+        "width": 955,
+        "height": 370,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/bloblight-lamp-pair",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bloblight-lamp-pair",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "827ce97fcb5b0e7be57173bb200d37a21dbd0a7f36e25c5d4946a7b3e56d5681",
+        "bytes": 3503961,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/charmstorm-letter-studio",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__charmstorm-letter-studio",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4bae039bc2a7721f45aab67b8c4a1fd1979e812189e562e6346b30f9d0c8ffe7"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.919463,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "77204e8c74e54460cccdfb48549d00e11674d374117494bdc09e37eaa5a05711",
+        "bytes": 2538750,
+        "width": 1096,
+        "height": 1192,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/clink-club-chime-bracelet",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__clink-club-chime-bracelet",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "62d60a64f924f35cba17dde0a3f0d908c1cc40448d09532d9276ac806aabca95"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.393939,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "3f992435072e980c26d1aa09b478599467c24d7c449251a5797859f079183133",
+        "bytes": 303362,
+        "width": 790,
+        "height": 330,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/cloudberry-rain-loop-cape",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__cloudberry-rain-loop-cape",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4e6f85ed29903ecc4cb4ed8fadcd420afcb15b4e3905ddc8b77341a6c860956b"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "0f6e0f2c76bc5be8aebfe0bde3397171a7431a06b8ce2c4186cf9726b7533962",
+        "bytes": 2394011,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/cloudberry-rain-loop-cape",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__cloudberry-rain-loop-cape",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4e6f85ed29903ecc4cb4ed8fadcd420afcb15b4e3905ddc8b77341a6c860956b"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.777778,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "7e2af1a7e738bd2bf13d391fcb262163a2cbcc32eb148bca499e2e8edec48a1b",
+        "bytes": 1593228,
+        "width": 1344,
+        "height": 756,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/pogoform-play-furniture",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__pogoform-play-furniture",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.700212,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "3585a9eb18ba7e25e122f03452a272afa1d943d17c1a0162eabfd550e03484ff",
+        "bytes": 1169688,
+        "width": 661,
+        "height": 944,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/bohemian-blends-hangtag",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bohemian-blends-hangtag",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4d9226f5d5c29457adbad5a83d65cdf34cabf10fe36fc45febc5123d95015c59"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.044223,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "1e64ca05b1603d7f50da6ad3416efca23d656a9b51dfeb2b6e0a528803e03fcb",
+        "bytes": 914841,
+        "width": 732,
+        "height": 701,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/odd-orchid-apparel",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__odd-orchid-apparel",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.777778,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "78ca6b3077d1c453add0ce9da5aab385c8037f14de1d17e369a5ba8a0202bc88",
+        "bytes": 1547471,
+        "width": 1344,
+        "height": 756,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/odd-orchid-apparel",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__odd-orchid-apparel",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.983696,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "b92c0229a84d0c52f561325beb89bef5cb7443a8aa66271180945d737937a1d9",
+        "bytes": 461995,
+        "width": 730,
+        "height": 368,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-comet-orbit-pouch",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-comet-orbit-pouch",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd",
+        "bytes": 2886054,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-comet-orbit-pouch",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-comet-orbit-pouch",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.694581,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "f3227af61dee6323ba93805d7fd8fad00118b0605a08a902cc0679172aa6acb5",
+        "bytes": 671260,
+        "width": 688,
+        "height": 406,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-zip-letter-pockets",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-zip-letter-pockets",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "888586eb117d2171c5240e13d62fecdaf5aaed1021d3a5dc8f2be1f6e5b5ccf6",
+        "bytes": 3643833,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-zip-letter-pockets",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-zip-letter-pockets",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 5.268817,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "fa0048852d3a41f53a087934abc701144e9aa10e6db977be859dac1b310491ad",
+        "bytes": 386865,
+        "width": 980,
+        "height": 186,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/snugbug-nook",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__snugbug-nook",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.549563,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "c5c2e2d04bc574550e36e6258afa5e450abb432ff60cf44d971e076938aa1536",
+        "bytes": 1400482,
+        "width": 1063,
+        "height": 686,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/snugbug-nook",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__snugbug-nook",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "10754bba9c62736b0108f8d94ddc29fd0a6b738afa75e5c01e8fba6d0fbabf17",
+        "bytes": 2880603,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/static-bloom-ear-cuffs",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__static-bloom-ear-cuffs",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f"
+    },
+    {
+      "index": 21,
+      "col": 5,
+      "row": 2,
+      "crop_px": [
+        964,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.748315,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "7252147014ba9e2bbf431e3994e0ffcd79351c6f1f62ea63378bd695a1df356e",
+        "bytes": 798455,
+        "width": 666,
+        "height": 890,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/baby-muscles-grip-rattle",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__baby-muscles-grip-rattle",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60"
+    },
+    {
+      "index": 22,
+      "col": 6,
+      "row": 2,
+      "crop_px": [
+        1156,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.452899,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "fedbbb00d7cb933a96878febff8b3c01c79e66af68d701c1b3af2757ad4c9b6c",
+        "bytes": 203249,
+        "width": 250,
+        "height": 552,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/fuzzy-theory-plush-and-clip",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzzy-theory-plush-and-clip",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a"
+    },
+    {
+      "index": 23,
+      "col": 7,
+      "row": 2,
+      "crop_px": [
+        1348,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.818942,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "2878fd9e9d141dfa8e9f7d6f425a6b87224b08f55c14f6a0bbba1d0f04cdcb47",
+        "bytes": 652271,
+        "width": 588,
+        "height": 718,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/fuzzy-theory-plush-and-clip",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzzy-theory-plush-and-clip",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a"
+    },
+    {
+      "index": 24,
+      "col": 0,
+      "row": 3,
+      "crop_px": [
+        4,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.792359,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "e7487acc4a5207262f9c7d3d664084878fcebc20225f0f75381ede7fc81dbe99",
+        "bytes": 2272435,
+        "width": 954,
+        "height": 1204,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/loopie-charm-stand",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__loopie-charm-stand",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef"
+    },
+    {
+      "index": 25,
+      "col": 1,
+      "row": 3,
+      "crop_px": [
+        196,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 5.654321,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "690871f7bd0846ead8c5e4d461950a2fd90a7b04e1a3ecb2f18b2153e9fee2d3",
+        "bytes": 194848,
+        "width": 916,
+        "height": 162,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/nibbin-letter-board",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__nibbin-letter-board",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25"
+    },
+    {
+      "index": 26,
+      "col": 2,
+      "row": 3,
+      "crop_px": [
+        388,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.389985,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "3c6d365706d87f451ae99f7a629912f61620d2f3b9e7d90eff34e0927e5829aa",
+        "bytes": 797431,
+        "width": 916,
+        "height": 659,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/nibbin-letter-board",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__nibbin-letter-board",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25"
+    },
+    {
+      "index": 27,
+      "col": 3,
+      "row": 3,
+      "crop_px": [
+        580,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.962963,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "e6046c18924d1c49b4c5be4fc83b817b1d22b9123a58e6db66562bf2847b0126",
+        "bytes": 1108377,
+        "width": 1272,
+        "height": 648,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/oddbean-learning-goods-slider-panel",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__oddbean-learning-goods-slider-panel",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b"
+    },
+    {
+      "index": 28,
+      "col": 4,
+      "row": 3,
+      "crop_px": [
+        772,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.22774,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "8f710e60981ed8f5038ae729009a55004b246eb6368a621897922577d14d17f2",
+        "bytes": 1037467,
+        "width": 717,
+        "height": 584,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/oddsock-club-letter-drawer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__oddsock-club-letter-drawer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e3aa7c46ce122755907d3166d4fcd2680f47b14ccfe4fcad88e3ba46d9482689"
+    },
+    {
+      "index": 29,
+      "col": 5,
+      "row": 3,
+      "crop_px": [
+        964,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.299065,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "5aa249140d928c67dd54f54740ccc1c373efea1fd069967788caa7f059bbf214",
+        "bytes": 208229,
+        "width": 492,
+        "height": 214,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/peppermoon-crescent-light",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__peppermoon-crescent-light",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd"
+    },
+    {
+      "index": 30,
+      "col": 6,
+      "row": 3,
+      "crop_px": [
+        1156,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.506173,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "80a47e880f375c6164dbd99baf82386f350480e2f4071bc44f64a853458216d4",
+        "bytes": 778980,
+        "width": 492,
+        "height": 972,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/peppermoon-crescent-light",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__peppermoon-crescent-light",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd"
+    },
+    {
+      "index": 31,
+      "col": 7,
+      "row": 3,
+      "crop_px": [
+        1348,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 13.279412,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "b0753cb4bb5bf700295b2b336b640c8c5afe488611b4f66346a333260d097d3d",
+        "bytes": 67133,
+        "width": 903,
+        "height": 68,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/phantom-picnic-pouch",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__phantom-picnic-pouch",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691"
+    },
+    {
+      "index": 32,
+      "col": 0,
+      "row": 4,
+      "crop_px": [
+        4,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.386018,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62",
+        "bytes": 965585,
+        "width": 912,
+        "height": 658,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/phantom-picnic-pouch",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__phantom-picnic-pouch",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691"
+    },
+    {
+      "index": 33,
+      "col": 1,
+      "row": 4,
+      "crop_px": [
+        196,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.367089,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face-2.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "60ed4fb5d39e01b0af3176e4298c01513fd7f1b9b63b128a9d47d2ebb228d85f",
+        "bytes": 1392627,
+        "width": 1080,
+        "height": 790,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/plushtosh-pillow-wrap",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__plushtosh-pillow-wrap",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88"
+    },
+    {
+      "index": 34,
+      "col": 2,
+      "row": 4,
+      "crop_px": [
+        388,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 7.106667,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "991d477541177c0414893f3b341b4db46827984f8db09ec5498b4f8acc0a6345",
+        "bytes": 235622,
+        "width": 1066,
+        "height": 150,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/plushtosh-pillow-wrap",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__plushtosh-pillow-wrap",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88"
+    },
+    {
+      "index": 35,
+      "col": 3,
+      "row": 4,
+      "crop_px": [
+        580,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.805226,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/face.png",
+        "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+        "sha256": "ecb646ba9893ebb75e885b7baf0d22bc091457c6ffcbe0854516b8e7273cc232",
+        "bytes": 2617144,
+        "width": 1520,
+        "height": 842,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/soft-apocalypse-blocks",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__soft-apocalypse-blocks",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a"
+    }
+  ],
+  "family": "plush",
+  "wired": false
+}

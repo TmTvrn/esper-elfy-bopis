@@ -1,0 +1,112 @@
+{
+  "id": "tolling_hollow_3d",
+  "name": "The Tolling Hollow",
+  "family": "hollow",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "th": 0,
+    "lag": -0.25,
+    "sq": 1.0117805937873106,
+    "glow": 0.45,
+    "eye": {
+      "look": [
+        0.62,
+        -0.24,
+        0.66
+      ]
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -41.104225414410784,
+      -9.13101097335229,
+      -39.86152386341643
+    ],
+    "hi": [
+      39.04017640311501,
+      63.983108586906404,
+      39.86152386341643
+    ],
+    "origin": [
+      -1.032024505647886,
+      -9.13101097335229,
+      0
+    ],
+    "scale": 80.14440181752579
+  },
+  "nodes": [
+    {
+      "name": "tolling_hollow_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "tolling_hollow_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.49736014893032626
+    ],
+    "max": [
+      0.500015259254738,
+      0.9122898037659841,
+      0.49736014893032626
+    ],
+    "dimensions": [
+      1,
+      0.9122898037659841,
+      0.9947202978606525
+    ]
+  },
+  "sites": [
+    {
+      "key": "orchestraKits",
+      "name": "Noise Parade • Orchestra Kits",
+      "level": 0,
+      "department": "17",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.464
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "aba7579f95ee76c0c03dacbba27671ed77fcce0aaf9920858c8345b395076776",
+    "bytes": 148696,
+    "vertices": 8662,
+    "triangles": 7264,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "884f8a7d63e3b8edf5f5ab4a928384b5ec130ec3fd1e782634ef97ce595e3032",
+    "bytes": 199276,
+    "vertices": 11576,
+    "triangles": 9861,
+    "shellTriangles": 0
+  },
+  "shared": true,
+  "shelf": {
+    "sha256": "884f8a7d63e3b8edf5f5ab4a928384b5ec130ec3fd1e782634ef97ce595e3032",
+    "bytes": 199276,
+    "vertices": 11576,
+    "triangles": 9861,
+    "shellTriangles": 0
+  },
+  "packedSource": {
+    "vertices": 8670,
+    "indices": 21990,
+    "triangles": 7330
+  },
+  "archiveCleanup": {
+    "collapsedRemoved": 66,
+    "duplicateFacesRemoved": 0,
+    "reversePairsKept": 0,
+    "verticesReleased": 8
+  }
+}

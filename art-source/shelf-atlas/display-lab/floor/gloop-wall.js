@@ -1,5 +1,8 @@
 // Scene 020. The tipped flask feeds the mixing bench. The results range
 // from the little clip-on specimens to a monster outgrowing its bell jar.
+import {gooSteps} from './goowells-feature.js'
+import {makerShelf} from './monster-feature.js'
+
 const {PI:pi,sin,cos}=Math, half=pi/2
 const black='#180f32', plum='#361954', grape='#59269a', violet='#9264e8'
 const slime='#a7eb14', lemon='#dbff46', green='#55b819', mint='#45ead3'
@@ -50,7 +53,8 @@ function gloopLab({put,box,ball,label,art,logo}) {
   // A cartoon bell jar. Narrow highlights describe curved glass while the
   // middle stays completely open, including the view of the shelf lip.
   const cx=-4.209
-  stock(cx,.164,1.322,3.765,.579,[4,4,4,4])
+  stock(-5.618,.164,1.322,.943,.579,[4])
+  makerShelf({box,put,label})
   stock(cx,.852,1.29,3.765,.468,[5,5,1,1,1,2,2,3,3,3])
   deck(cx,1.547,1.493,3.829,.197,black)
   sign('MONSTER  MAKER',cx,1.447,1.504,2.685,.175,black,mint)
@@ -187,8 +191,11 @@ function gloopLab({put,box,ball,label,art,logo}) {
     oval(x,1.782,z,.124,.356+.121*cos(j*4),.119,slime,0,0,-.379*cos(a))
     pearl(x+.042*cos(a),2+.078*cos(j*4),z,.144,lemon)
   }
-  for(let j=0;j<2;j++)for(let i=0;i<5;i++){
-    const x=3.945+i*.446,z=1.234-.56*j,y=1.326+.238*j,c=samples[(i+j)%5]
+  // Keep the loose pair beside the basin. The two new samples and
+  // twelve twin-well kits share the rest of this same mixing bench.
+  gooSteps({put,box,label})
+  for(let j=0;j<2;j++){
+    const x=3.945,z=1.234-.56*j,y=1.326+.238*j,c=samples[j]
     if(j)box(x,y-.121,z,.441,.239,.584,grape)
     rod(x,y+.152,z,.359,.303,.353,c)
     rod(x,y+.324,z,.397,.068,.388,glass)

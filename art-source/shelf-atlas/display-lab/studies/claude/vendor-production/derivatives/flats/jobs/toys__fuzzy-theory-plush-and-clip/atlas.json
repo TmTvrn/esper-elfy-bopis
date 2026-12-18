@@ -1,0 +1,233 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/dieline.json",
+   "sha256": "e95ce37e49c8d627c1e0c62dc2a58609abd85d9feeb26527310e7d543756ade9",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/flat.svg",
+   "sha256": "1c22f678e0b8ac2c0057239cbc53512831ec5760a49beb49a909feff4b687164",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face-2.png",
+   "sha256": "fedbbb00d7cb933a96878febff8b3c01c79e66af68d701c1b3af2757ad4c9b6c",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+   "sha256": "2878fd9e9d141dfa8e9f7d6f425a6b87224b08f55c14f6a0bbba1d0f04cdcb47",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8f1774111c2a98f57b4d2cb8d6f933e0338a5c5c976feab5726d70c5ea593812",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.2561,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.256 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    512,
+    744
+   ],
+   "size_mm": [
+    227,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.253906,
+    0.367188
+   ],
+   "uv_gl": [
+    0.003906,
+    0.632812,
+    0.253906,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    536,
+    8,
+    742,
+    744
+   ],
+   "size_mm": [
+    329,
+    330
+   ],
+   "uv": [
+    0.261719,
+    0.003906,
+    0.624023,
+    0.367188
+   ],
+   "uv_gl": [
+    0.261719,
+    0.632812,
+    0.624023,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1294,
+    8,
+    512,
+    744
+   ],
+   "size_mm": [
+    227,
+    330
+   ],
+   "uv": [
+    0.631836,
+    0.003906,
+    0.881836,
+    0.367188
+   ],
+   "uv_gl": [
+    0.631836,
+    0.632812,
+    0.881836,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    768,
+    742,
+    744
+   ],
+   "size_mm": [
+    329,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.375,
+    0.366211,
+    0.738281
+   ],
+   "uv_gl": [
+    0.003906,
+    0.261719,
+    0.366211,
+    0.625
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    766,
+    768,
+    742,
+    512
+   ],
+   "size_mm": [
+    329,
+    227
+   ],
+   "uv": [
+    0.374023,
+    0.375,
+    0.736328,
+    0.625
+   ],
+   "uv_gl": [
+    0.374023,
+    0.375,
+    0.736328,
+    0.625
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1528,
+    742,
+    512
+   ],
+   "size_mm": [
+    329,
+    227
+   ],
+   "uv": [
+    0.003906,
+    0.746094,
+    0.366211,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.366211,
+    0.253906
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 329,
+   "H": 330,
+   "D": 227,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 148.05,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:18Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

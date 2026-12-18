@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "Sprout RIOT PLANT BURGERS House Stack   Crunch Double SIDES Twist Fries   Loaded Twists DRINKS Cloud Fizz   Blue Pop",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "d64982549303b6bc381d1962a080e958c2bf2cd7b3b9e7bd24c064cd520be78c",
+    "bytes": 1454993,
+    "width": 1344,
+    "height": 756,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:41Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 121540,
+      "sha256": "2c4a9efd5c7856f1c695cac78f30215ee75bf5d9f506591b3aaf82f305a28503",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 852556,
+      "sha256": "80007fd2de41fc6867c7066147838d9283789e7449e33b0aced15bae02237ea5",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 42110,
+      "sha256": "f14d115a9658bce3b8712e12ddd468b1eb23734f17ee35fb5b3982a11ea9a25f",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        112,
+        512,
+        288
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    }
+  ],
+  "job_id": "retail/sprout-riot-menu",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/sprout-riot-menu/sprout-riot-menu_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "45bf2b38cf422f98132a3d3354f3a01c4c1f1c74bd1bc5013cf35a9a241f967a",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "food",
+    "title": "Plant burger menu",
+    "note": null
+  }
+}

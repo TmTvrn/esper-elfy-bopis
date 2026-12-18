@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/yard-solutions-turning-tree",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
+  "output_size": [
+    860,
+    864
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      146,
+      0
+    ],
+    [
+      1006,
+      0
+    ],
+    [
+      1006,
+      864
+    ],
+    [
+      146,
+      864
+    ]
+  ],
+  "face": "square box front, flat print art; white page margins trimmed",
+  "method": "cv2.getPerspectiveTransform on four face corners",
+  "earth_motif_note": "Faint Earth-like ivy and shrubs on the backdrop stone walls (x 180-290 and 870-975, y 230-600); background only, soft focus.",
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Stillgrove · Turning Tree"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

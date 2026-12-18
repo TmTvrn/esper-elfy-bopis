@@ -1,0 +1,405 @@
+{
+ "title": "N7 game signs, sheet two: small lockups on provisional 630 x 100 rails",
+ "status": "ready",
+ "sheet": {
+  "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/sheet-2-2k.png",
+  "webp": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/sheet-2-2k.webp",
+  "size_px": [
+   2048,
+   2048
+  ],
+  "px_per_mm": 2.12,
+  "mm_per_px": 0.4717,
+  "ruler": "top, mm"
+ },
+ "rules": "Astra issue #1 00:33: a mark that is itself a wordmark appears alone at the cap target, never followed by the typed name; icons keep icon + one name. 23:21 and 23:28: group facings of one SKU under one sign, never span another brand, pictogram above the name on narrow rails, prices separate (empty dashed price zone), 35 mm caps on the roomier shelves, original printed marks unaltered",
+ "masters": "the 40 mm studies in derivatives/shelf/n7/strip-labels/ stay the masters",
+ "cells": [
+  {
+   "job_id": "retail/zoomchews-nectar",
+   "brand": "Zoomchews",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__zoomchews-nectar.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__zoomchews-nectar.png",
+   "png_px_per_mm": 4.0,
+   "text": "ZOOMCHEWS",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    181.8,
+    88.0
+   ],
+   "name": "ZOOMCHEWS",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark-small.png",
+    "sha256": "58455ad74d01e87d0c0a0469d2f6cef4946bb9f89c70115064ec134e8588d250",
+    "commit": "3baad2fd52f745fbe01e5b3a98c3b6df93e825b1",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 86,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    94,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/sunpogo-cooler-cans",
+   "brand": "Sunpogo",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__sunpogo-cooler-cans.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__sunpogo-cooler-cans.png",
+   "png_px_per_mm": 4.0,
+   "text": "SUNPOGO",
+   "text_source": "lettering inside the lockup: type-outlined.svg (brand lettering; no mark-small.png)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    308.7,
+    88.0
+   ],
+   "name": "SUNPOGO",
+   "lockup_source": "type-outlined.svg (brand lettering; no mark-small.png)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/type-outlined.svg",
+    "sha256": "1006061f1b80cc96ebc13aeecf7eec9b564414444ebee21ac036b6f56fe4665c",
+    "commit": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 326,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    334,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/rare-candy-nectar",
+   "brand": "Spark Twist",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__rare-candy-nectar.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__rare-candy-nectar.png",
+   "png_px_per_mm": 4.0,
+   "text": "SPARK TWIST",
+   "text_source": "lettering inside the lockup: type-outlined.svg (brand lettering; no mark-small.png)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    412.8,
+    88.0
+   ],
+   "name": "SPARK TWIST",
+   "lockup_source": "type-outlined.svg (brand lettering; no mark-small.png)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/type-outlined.svg",
+    "sha256": "19913f1e076670e697d7be56c5bf7f985c8b9f34f21c8d387fdc085d3211f556",
+    "commit": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 566,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    574,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/solthread-sunbraid",
+   "brand": "Sunbraid",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__solthread-sunbraid.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__solthread-sunbraid.png",
+   "png_px_per_mm": 4.0,
+   "text": "SUNBRAID",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    115.1,
+    88.0
+   ],
+   "name": "SUNBRAID",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/mark-small.png",
+    "sha256": "5763108365bd10c3b4ee58e7cb7e7d2e3e1654bee9c85b40702804bbeae00d58",
+    "commit": "6b3fc0a1014bbbfa3816e9b6d5334ffefd88008f",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 806,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    814,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/forest-curlcrop",
+   "brand": "Curlcrop",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__forest-curlcrop.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__forest-curlcrop.png",
+   "png_px_per_mm": 4.0,
+   "text": "CURLCROP",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    134.3,
+    88.0
+   ],
+   "name": "CURLCROP",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/mark-small.png",
+    "sha256": "3bc714d6a426de8b7cee6d4f6c24470d4e0526df22956bd7ee4369489f8c93cc",
+    "commit": "6b3fc0a1014bbbfa3816e9b6d5334ffefd88008f",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 1046,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    1054,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/flowstate-tideglass",
+   "brand": "Tideglass",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__flowstate-tideglass.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__flowstate-tideglass.png",
+   "png_px_per_mm": 4.0,
+   "text": "TIDEGLASS",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    140.6,
+    88.0
+   ],
+   "name": "TIDEGLASS",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/mark-small.png",
+    "sha256": "1a7a13c3aeb1f626767bb65b7ca58a1f76d91fe90edc711c270fe9b6eb30975d",
+    "commit": "6b3fc0a1014bbbfa3816e9b6d5334ffefd88008f",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 1286,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    1294,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/sweet-mycelia-kiosk",
+   "brand": "Veinlight",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__sweet-mycelia-kiosk.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__sweet-mycelia-kiosk.png",
+   "png_px_per_mm": 4.0,
+   "text": "VEINLIGHT",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    271.0,
+    88.0
+   ],
+   "name": "VEINLIGHT",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/mark-small.png",
+    "sha256": "c3947a4634b5a6181a603165333e58394bb7bab49038ff1995dd8b375fb40887",
+    "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 1526,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    1534,
+    216,
+    195
+   ]
+  },
+  {
+   "job_id": "retail/petalfast-kiosk",
+   "brand": "Petalwhip",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__petalfast-kiosk.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/retail__petalfast-kiosk.png",
+   "png_px_per_mm": 4.0,
+   "text": "PETALWHIP",
+   "text_source": "lettering inside the lockup: mark-small.png (small lockup)",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
+   "lockup_mm": [
+    348.0,
+    88.0
+   ],
+   "name": "PETALWHIP",
+   "lockup_source": "mark-small.png (small lockup)",
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark-small.png",
+    "sha256": "e3372d41b7e45ff13075f612bc2852ccea6788ad601d5a539871a560282d7903",
+    "commit": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 1766,
+    "w": 1336,
+    "h": 212
+   },
+   "price_zone_px": [
+    1127,
+    1774,
+    216,
+    195
+   ]
+  }
+ ],
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/strip-labels/game.py",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/strip-labels/game.py"
+}

@@ -1,0 +1,115 @@
+{
+  "name": "mark",
+  "title": "Moonmilk · night shakes",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/mark.png",
+    "commit": null,
+    "sha256": "738e69553001ee9aee3c8efc3aea221e3434d51cf54b025b5fe3c6a06295556e",
+    "bytes": 161908,
+    "width": 335,
+    "height": 335,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:51:44Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 136200,
+      "sha256": "a61f0e97ceda8c880ff889d47a49d529851366bd49b3935c0a78625c66ef6e2f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 847827,
+      "sha256": "38e597400a221c193240c629dc8eb9031eed9cc96fd8f340c5948577764b516b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 60580,
+      "sha256": "bb54433495be084d5a73b7dc6ad183b0b8234b33136858a53af9c3016d679002",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    335,
+    335
+  ],
+  "wired": false
+}

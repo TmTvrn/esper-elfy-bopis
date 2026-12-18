@@ -1,0 +1,42 @@
+{
+ "canvas": [
+  1254,
+  1254
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "italic": false,
+ "lines": [
+  {
+   "text": "Wildflower",
+   "x": 627,
+   "y": 205,
+   "size": 178.81705639614856,
+   "fill": "#17432a",
+   "outline": {
+    "color": "#f4ead2",
+    "width": 16
+   },
+   "round": 8,
+   "fit": 900,
+   "tracking": -0.02
+  },
+  {
+   "text": "FREQUENCY",
+   "x": 627,
+   "y": 256,
+   "size": 38.514442916093536,
+   "fill": "#17432a",
+   "weight": 700,
+   "tracking": 0.28,
+   "case": "upper"
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/wildflower-frequency-sound-vase",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildflower-frequency-sound-vase.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a1ce604f5c191c46efa0c18e2cfe0174c375ffbfac86407eda51ea831ac2d30f"
+ }
+}

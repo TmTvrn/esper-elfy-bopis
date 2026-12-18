@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Sludge Wink",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__sludge-bunny-local-creature/mark.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "11d4dfbae35da03fd625c881b389064522936916851c765a67e3b9ad8b240574",
+    "bytes": 229526,
+    "width": 409,
+    "height": 264,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:22Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 106224,
+      "sha256": "d76b90929db06aec5c6c0490d0208bb04708a0c834acced6f744c55bb3611530",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        181,
+        1024,
+        661
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.823242
+      ],
+      "aspect_h_over_w": 0.645508
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 750588,
+      "sha256": "50a374f55a678e32f30637aa871d781a54823b3e5bc922b1db776f1b691fc646",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        181,
+        1024,
+        661
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.823242
+      ],
+      "aspect_h_over_w": 0.645508
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 48974,
+      "sha256": "d9df770bd1fad462aa86b8fcc8fd5d7266ffa332b792a1d6b4e31006bccc2423",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        91,
+        512,
+        330
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.822266
+      ],
+      "aspect_h_over_w": 0.644531
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    409,
+    264
+  ],
+  "job_id": "toys/sludge-bunny-local-creature",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__sludge-bunny-local-creature/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__sludge-bunny-local-creature/mark.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b8db669e31e93c780f8508ab7005fa6fe12a6bd09bf5221dce2f435b889d1f79",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "hideout",
+    "note": "Editable wink, hanger and three tear seals. Stock trial pending."
+  }
+}

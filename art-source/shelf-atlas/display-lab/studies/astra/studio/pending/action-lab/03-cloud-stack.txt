@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 03-cloud-stack
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+An exuberant late-century airbrush painting for “POP OPS”. The upper silhouette is a rising cloud of lobed cherry-red foam, telescoping out of a short concertina bellows on a charcoal star-shaped base. A big white star on the crown is about to catch one translucent yellow throwing hoop. The hoop is aimed over the star, shown an instant before it hits. Repeat the star shape on an orange gear axle at lower left, built into a curving little ramp. Brilliant rim light on rubber, projected red and amber arcs on deep space blue, big simple forms, palpable mechanical compression. Across the base read “POP OPS” in one row of blocky off-white and red letters with dark extrusion. A small black tab under that says “CLOUD STACK”. No actual explosion, smoke, branding seals or small print.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-burst.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-cloud-stack.txt

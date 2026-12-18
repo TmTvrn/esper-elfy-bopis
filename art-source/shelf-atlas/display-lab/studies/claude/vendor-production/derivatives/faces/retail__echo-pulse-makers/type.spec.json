@@ -1,0 +1,26 @@
+{
+ "canvas": [
+  644,
+  644
+ ],
+ "font": "Inter",
+ "weight": 500,
+ "lines": [
+  {
+   "text": "ECHO PULSE",
+   "x": 322,
+   "y": 224,
+   "size": 46.76753782668501,
+   "fill": "#3b2a20",
+   "tracking": 0.02,
+   "fit": 260
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/echo-pulse-makers",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239"
+ }
+}

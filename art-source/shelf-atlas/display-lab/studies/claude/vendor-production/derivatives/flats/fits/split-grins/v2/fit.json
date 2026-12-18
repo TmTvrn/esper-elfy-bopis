@@ -1,0 +1,1686 @@
+{
+ "version": "v2",
+ "decisions": "Astra, issue #1 20:33 and 20:37: keep the 735 card (upper shelf 959, next board underside 1714); keep the 10 mm bubble clearance; display-edition openings and centred depths for Hushlurk, Mirebelly, Madame Devoura and Gorehusk; Mab and Tallowgob kept; names on the free shoulder left of the head where the head hides the header; shelf-lip strip as the second reading position; cabinet geometry untouched.",
+ "units": "game mm. origin \"top\" = die layout (y down from the panel top). origin \"base\" = shelf (y up from the local carton base, x from the carton centre line, z forward from the carton front datum).",
+ "fail_rule": "any clearance under 5 mm",
+ "occlusion_test": "pixel masks from the renders: each probe (logo, front name, lip name) is drawn white with the figure and plinth as black depth occluders, from eyes at 0.95 m and 1.62 m, 1.4 m out; hidden_fraction = occluded probe pixels / probe pixels; v2.1 adds the bubble walls and the 10 mm PET flange as a second, clear occluder class: behind_plastic_fraction = probe pixels seen only through clear PET (readable, but behind plastic), reported apart from opaque hidden_fraction",
+ "shelves_m": {
+  "upper": 0.959,
+  "lower": 0.179
+ },
+ "renderer": "three.js + headless Chromium (SwiftShader), 1400x1050",
+ "sources": {
+  "figures": "scenery/loop.glb @ 3fc7db0 (original editions; the neon3 display casts are absent from this checkout, so Astra's measured display-edition extremes are applied as numbers)",
+  "measure": "studies/astra-kit/measure.mjs @ 3fc7db0",
+  "lettering": "derivatives/lettering/split-grins/<fig>/*-outlined.svg",
+  "grins_mark": "studies/astra/finishing/grins/split-grins.svg @ 3fc7db0"
+ },
+ "figures": {
+  "Mab Milktooth": {
+   "model": "mab_milktooth",
+   "row": "upper",
+   "H": 735.0,
+   "D": 190,
+   "base": 123,
+   "note": "kept from v1 (recessed glazing + 190 centred carton clear both casts)",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      -173.17
+     ],
+     "max": [
+      211.43,
+      633,
+      -16.83
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 121.82,
+     "wall_right": 117.91,
+     "wall_top": 102,
+     "wall_front": 16.83,
+     "wall_back": 16.83,
+     "window_left": 15.92,
+     "window_right": 12,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 22483,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 63244,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 30708,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47882,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      59.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mab/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      10
+     ],
+     "max": [
+      211.43,
+      633,
+      166.34
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 121.82,
+     "card_right": 117.91,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 7310,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 1926,
+       "behind_plastic_fraction": 0.263,
+       "clear_fraction": 0.737
+      },
+      "name_front_plate": {
+       "probe_px": 61760,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9338,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47482,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 176.34,
+    "placement_v3": "derivatives/flats/split-grins/mab-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      59.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mab/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -176.34"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      105.9,
+      90.0,
+      446.86,
+      550.0
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -223.43,
+     "x1": 223.43,
+     "y_sill": 95.0,
+     "y_top": 645.0
+    }
+   },
+   "name_source": "front plate"
+  },
+  "Hushlurk": {
+   "model": "seam_stalker",
+   "row": "upper",
+   "H": 735.0,
+   "D": 335,
+   "base": 158,
+   "note": "Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      -306.34
+     ],
+     "max": [
+      236.96,
+      633,
+      -28.66
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 130.67,
+     "wall_right": 92.38,
+     "wall_top": 102,
+     "wall_front": 28.66,
+     "wall_back": 28.66,
+     "window_left": 58.84,
+     "window_right": 20.54,
+     "window_top": 12,
+     "window_right_display_edition": 15.0
+    },
+    "min_clearance": {
+     "where": "window_top",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21862,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 61008,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29519,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47340,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "hushlurk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      10
+     ],
+     "max": [
+      236.96,
+      633,
+      287.68
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 130.67,
+     "card_right": 92.38,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4975,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 151,
+       "behind_plastic_fraction": 0.03,
+       "clear_fraction": 0.97
+      },
+      "name_front_plate": {
+       "probe_px": 48490,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6222,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38610,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 297.68,
+    "placement_v3": "derivatives/flats/split-grins/hushlurk-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "hushlurk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -297.68"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      71.83,
+      90,
+      515,
+      522
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -257.5,
+     "x1": 257.5,
+     "y_sill": 123.0,
+     "y_top": 645.0
+    }
+   },
+   "name_source": "front plate"
+  },
+  "Tallowgob": {
+   "model": "apron_ghoul",
+   "row": "upper",
+   "H": 735.0,
+   "D": 290,
+   "base": 158,
+   "note": "kept from v1",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      -274.82
+     ],
+     "max": [
+      172.97,
+      633,
+      -15.18
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 124.95,
+     "wall_right": 156.36,
+     "wall_top": 102,
+     "wall_front": 15.18,
+     "wall_back": 15.18,
+     "window_left": 12,
+     "window_right": 43.4,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_left",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21256,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 59618,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 28812,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45548,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "tallowgob/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      10
+     ],
+     "max": [
+      172.97,
+      633,
+      269.65
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 124.95,
+     "card_right": 156.36,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5116,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 2329,
+       "behind_plastic_fraction": 0.455,
+       "clear_fraction": 0.545
+      },
+      "name_front_plate": {
+       "probe_px": 47456,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6237,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 37682,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 279.65,
+    "placement_v3": "derivatives/flats/split-grins/tallowgob-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "tallowgob/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -279.65"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      112.95,
+      90.0,
+      432.76,
+      522.0
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -216.38,
+     "x1": 216.38,
+     "y_sill": 123.0,
+     "y_top": 645.0
+    }
+   },
+   "name_source": "front plate"
+  },
+  "Mirebelly": {
+   "model": "frill_gulper",
+   "row": "lower",
+   "H": 667.0,
+   "D": 455,
+   "base": 123,
+   "note": "Astra display edition: 446x478, centred depth 455, foremost z -2.45",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -144.85,
+      123,
+      -437.58
+     ],
+     "max": [
+      208.36,
+      500.55,
+      -17.42
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 184.49,
+     "wall_right": 120.98,
+     "wall_top": 166.45,
+     "wall_front": 17.42,
+     "wall_back": 17.42,
+     "window_left": 78.15,
+     "window_right": 14.64,
+     "window_top": 72.45
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 14.64
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33955,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50692,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29252,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 33504,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mirebelly/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -144.85,
+      123,
+      10
+     ],
+     "max": [
+      208.36,
+      500.55,
+      430.16
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.98,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 184.49,
+     "card_right": 120.98,
+     "card_top": 166.45
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.98
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6121,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 40164,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4681,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 19884,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 440.16,
+    "placement_v3": "derivatives/flats/split-grins/mirebelly-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mirebelly/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -440.16"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      106.33,
+      94,
+      446,
+      478
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -223.0,
+     "x1": 223.0,
+     "y_sill": 95.0,
+     "y_top": 573.0
+    }
+   },
+   "name_source": "front plate"
+  },
+  "Madame Devoura": {
+   "model": "maw_maiden",
+   "row": "lower",
+   "H": 667.0,
+   "D": 425,
+   "base": 158,
+   "note": "Astra display edition: 430x450, centred depth 425, foremost z +1.39",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -200.74,
+      158,
+      -408.8
+     ],
+     "max": [
+      193.28,
+      565,
+      -16.2
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 128.6,
+     "wall_right": 136.06,
+     "wall_top": 102,
+     "wall_front": 16.2,
+     "wall_back": 16.2,
+     "window_left": 14.26,
+     "window_right": 21.72,
+     "window_top": 8
+    },
+    "min_clearance": {
+     "where": "window_top",
+     "mm": 8
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33338,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50222,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29422,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 32726,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "madame-devoura/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -200.74,
+      158,
+      10
+     ],
+     "max": [
+      193.28,
+      565,
+      402.6
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.98,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 128.6,
+     "card_right": 136.06,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.98
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6126,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 39030,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5268,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 22186,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 412.6,
+    "placement_v3": "derivatives/flats/split-grins/madame-devoura-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "madame-devoura/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -412.6"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      114.33,
+      94,
+      430,
+      450
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -215.0,
+     "x1": 215.0,
+     "y_sill": 123.0,
+     "y_top": 573.0
+    }
+   },
+   "name_source": "front plate"
+  },
+  "Gorehusk": {
+   "model": "ribcage_brute",
+   "row": "lower",
+   "H": 667.0,
+   "D": 485,
+   "base": 123,
+   "note": "Astra display edition: 514x478, centred depth 485, foremost z +20.87",
+   "carton": {
+    "renders": [
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/sheet-gray.jpg",
+     "carton/renders/sheet.jpg",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/top_cutaway.png"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -216.07,
+      123,
+      -468.1
+     ],
+     "max": [
+      241.03,
+      382.55,
+      -16.9
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "wall_left": 113.27,
+     "wall_right": 88.3,
+     "wall_top": 284.45,
+     "wall_front": 16.9,
+     "wall_back": 16.9,
+     "window_left": 40.93,
+     "window_right": 15.97,
+     "window_top": 190.45
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 15.97
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 30549,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45864,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 26384,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 30226,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "gorehusk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
+    },
+    "printed_name": "removed; the vacated band below the window keeps the plum board (the fronts carry no illustrated scene to extend), and the front plate covers it"
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/sheet-gray.jpg",
+     "blister/renders/sheet.jpg",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/top_cutaway.png"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -216.07,
+      123,
+      10
+     ],
+     "max": [
+      241.03,
+      382.55,
+      461.21
+     ],
+     "origin": "base"
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 113.27,
+     "card_right": 88.3,
+     "card_top": 284.45
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5324,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 36902,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4676,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 20604,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 471.21,
+    "placement_v3": "derivatives/flats/split-grins/gorehusk-blister-placement-v3.json",
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "gorehusk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -471.21"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia",
+    "hook_rail_check": {
+     "renders": [
+      "blister-hook-rail/renders/front_cart_950-gray.png",
+      "blister-hook-rail/renders/front_cart_950.png",
+      "blister-hook-rail/renders/front_eye_1620-gray.png",
+      "blister-hook-rail/renders/front_eye_1620.png",
+      "blister-hook-rail/renders/sheet-gray.jpg",
+      "blister-hook-rail/renders/sheet.jpg",
+      "blister-hook-rail/renders/three_quarter-gray.png",
+      "blister-hook-rail/renders/three_quarter.png",
+      "blister-hook-rail/renders/top_cutaway-gray.png",
+      "blister-hook-rail/renders/top_cutaway.png"
+     ],
+     "rod": {
+      "origin": "top",
+      "frame": "die: card panel",
+      "through_slot_xywh": [
+       309.33,
+       15.2,
+       40.0,
+       14.3
+      ],
+      "diameter_mm": 6,
+      "note": "no hook-rail fixture in measure.mjs or the cabinet notes; a plain rod on a back rail stands in"
+     }
+    }
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      72.33,
+      94,
+      514,
+      478
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -257.0,
+     "x1": 257.0,
+     "y_sill": 95.0,
+     "y_top": 573.0
+    }
+   },
+   "name_source": "front plate"
+  }
+ },
+ "revision": "v2b (Astra 20:53/20:57): the plinth-lip strip is removed and the name goes on the separate vertical front plate (515 x 105 print, centred y 57 above the local carton base, z +63 from the carton front; Mab keeps +59). The blister renders use Astra's round plinth (centred -209, foremost +50) without extension, with the bubble front on the carton datum. Every coordinate states origin top (die) or base (shelf). Atlas provenance is repo-relative and reproducible with tools/workers/fits/render_art.py (pixel-identical).",
+ "revision_naming": "Astra 23:21: printed names removed from every carton front and blister card; the front plate is the one naming treatment visible from the front. Hang hole and clear window untouched. Atlases rebuilt with tools/workers/fits/render_art.py.",
+ "game_view_check": "game-view-check.jpg (colour) and game-view-check-gray.jpg"
+}

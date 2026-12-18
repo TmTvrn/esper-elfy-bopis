@@ -1,0 +1,19 @@
+Campoodle outdoors
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Campoodle outdoors (gear/campoodle-nesting-flask), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Lane: 05-adventure-tools-music
+Job ID: gear/campoodle-nesting-flask
+Slug: campoodle-nesting-flask
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/campoodle-nesting-flask.txt
+AspectRatio: 3:4
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-scene.png
+
+Prompt
+Create a portrait 4:5 campaign print for “Campoodle Outdoors”. Give the rounded multicolor wordmark room to breathe on warm ivory paper. Keep the nested contour lines inside the C and O. Photograph one teal trail flask with a violet loop cap and a speckled cream mug nested around its base. A bright orange route curves down the flask, meets a small alignment mark on the mug rim and continues across the mug to a striped tent. Mold a short turning arrow into the rim to show the map puzzle. Echo the scene’s colored bands along the lower edge. Let the handle cast a crisp morning shadow. No models, terrestrial wildlife, other text or navigation.

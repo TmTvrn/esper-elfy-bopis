@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/rare-candy-nectar",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__rare-candy-nectar.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/atlas.png",
+   "sha256": "23ab2fcc2086066ac69d0901014b4462d39c24c3355d80a179b07da4f064db33"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/atlas.json",
+   "sha256": "3e279e5adeb154390f6d1fc610e1a4d618e19ccf88294a0f4deda86fefc4db71"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

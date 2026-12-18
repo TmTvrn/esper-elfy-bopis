@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 549.55 292.1" width="549.55" height="292.1">
+<!-- mark-small · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "mark-small", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="mark-small-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="150" font-weight="700" letter-spacing="3" x="274.77" y="126.05" text-anchor="middle" xml:space="preserve">EMBER</text>
+<text id="mark-small-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="150" font-weight="700" letter-spacing="3" x="274.77" y="248.1" text-anchor="middle" xml:space="preserve">CUP</text>
+</defs>
+<rect id="badge" x="8" y="8" width="533.55" height="276.1" rx="12" fill="#4a1c16" stroke="#e9b07a" stroke-width="8" stroke-linejoin="round"/>
+<g id="mark-small-line-1-layers"><use xlink:href="#mark-small-line-1" fill="#f6e2bf"/></g>
+<g id="mark-small-line-2-layers"><use xlink:href="#mark-small-line-2" fill="#f6e2bf"/></g>
+</svg>

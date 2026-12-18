@@ -1,0 +1,40 @@
+{
+ "job_id": "retail/petalfast-kiosk",
+ "title": "Petalwhip",
+ "brand": "Petalwhip",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark.png",
+ "output_size": [
+  644,
+  402
+ ],
+ "output_sha256": "484de3b8daa29338f3331e0c0186e713fd25ccc570cc4871a7c8e56852d66972",
+ "kind": "mark",
+ "face": "white screen print: three branching petals and the Petalwhip wordmark",
+ "crop_rect_xyxy": [
+  420,
+  528,
+  1078,
+  938
+ ],
+ "method": "ink alpha from the green channel (white print high, pink mousse low), ramp 130..205, recoloured white"
+}

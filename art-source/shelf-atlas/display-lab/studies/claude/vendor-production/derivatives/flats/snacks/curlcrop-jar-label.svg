@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="322.74mm" height="118.17mm" viewBox="-15.00 -29.00 322.74 118.17">
+<title>Curlcrop spiral crisps · jar band with clear window · real mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-29.00" width="322.74" height="118.17" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="295.74,51.00 -3.00,51.00 -3.00,-3.00 295.74,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="35.34" height="48.00" style="fill:#f3ead7;stroke:none"/><text x="17.67" y="24.00" transform="rotate(0 17.67 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:4.24px;fill:#6b5a43">BACK</text><text x="17.67" y="27.82" transform="rotate(0 17.67 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.70px;fill:#8c7a60">35.3 × 48.0</text></g>
+  <g id="art-left"><rect x="35.34" y="0.00" width="70.69" height="48.00" style="fill:#f3ead7;stroke:none"/><text x="70.69" y="24.00" transform="rotate(0 70.69 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.76px;fill:#6b5a43">LEFT</text><text x="70.69" y="29.18" transform="rotate(0 70.69 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.30px;fill:#8c7a60">70.7 × 48.0</text></g>
+  <g id="art-front"><rect x="106.03" y="0.00" width="70.69" height="48.00" style="fill:#f3ead7;stroke:none"/><text x="141.37" y="24.00" transform="rotate(0 141.37 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.76px;fill:#6b5a43">FRONT</text><text x="141.37" y="29.18" transform="rotate(0 141.37 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.30px;fill:#8c7a60">70.7 × 48.0</text></g>
+  <g id="art-right"><rect x="176.71" y="0.00" width="70.69" height="48.00" style="fill:#f3ead7;stroke:none"/><text x="212.06" y="24.00" transform="rotate(0 212.06 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.76px;fill:#6b5a43">RIGHT</text><text x="212.06" y="29.18" transform="rotate(0 212.06 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.30px;fill:#8c7a60">70.7 × 48.0</text></g>
+  <g id="art-back_b"><rect x="247.40" y="0.00" width="35.34" height="48.00" style="fill:#f3ead7;stroke:none"/><text x="265.07" y="24.00" transform="rotate(0 265.07 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:4.24px;fill:#6b5a43">BACK</text><text x="265.07" y="27.82" transform="rotate(0 265.07 24.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.70px;fill:#8c7a60">35.3 × 48.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="3.00" y="3.00" width="29.34" height="42.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="38.34" y="3.00" width="64.69" height="42.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="109.03" y="3.00" width="64.69" height="42.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="179.71" y="3.00" width="64.69" height="42.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="250.40" y="3.00" width="29.34" height="42.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="282.74,0.00 292.74,0.00 292.74,48.00 282.74,48.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M292.74,48.00 L0.00,48.00 L0.00,0.00 L292.74,0.00 L292.74,48.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="170.37,8.00 171.92,8.20 173.37,8.80 174.61,9.76 175.57,11.00 176.17,12.45 176.37,14.00 176.37,34.00 176.17,35.55 175.57,37.00 174.61,38.24 173.37,39.20 171.92,39.80 170.37,40.00 112.37,40.00 110.82,39.80 109.37,39.20 108.13,38.24 107.18,37.00 106.58,35.55 106.37,34.00 106.37,14.00 106.58,12.45 107.18,11.00 108.13,9.76 109.37,8.80 110.82,8.20 112.37,8.00" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:0.6" data-panel="front"/>
+  <polygon points="170.18,11.00 171.14,11.13 171.86,11.42 172.47,11.90 172.95,12.51 173.24,13.23 173.37,14.20 173.37,33.80 173.24,34.77 172.95,35.49 172.47,36.10 171.86,36.58 171.14,36.87 170.18,37.00 112.57,37.00 111.60,36.87 110.88,36.58 110.27,36.10 109.80,35.49 109.50,34.77 109.37,33.80 109.37,14.20 109.50,13.23 109.80,12.51 110.27,11.90 110.88,11.42 111.60,11.13 112.57,11.00" style="fill:none;stroke:#f7941d;stroke-width:0.25;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="35.34,0.00 35.34,48.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="106.03,0.00 106.03,48.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="176.71,0.00 176.71,48.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="247.40,0.00 247.40,48.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polygon points="132.37,-14.00 150.37,-14.00 150.37,12.00 132.37,12.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <text x="153.37" y="-6.00" style="font-family:sans-serif;font-size:3.5px;fill:#4b2c69">seal strip (sleeve template, 18 × 60) crosses the lid seam here</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="73.84" style="font-family:sans-serif;font-size:4.53px;fill:#333">Curlcrop spiral crisps · jar band with clear window · real mm</text>
+  <text x="-11.00" y="79.51" style="font-family:sans-serif;font-size:4.53px;fill:#333">circumference=282.74 H=48.0 dia=90.0 overlap=10.0 shape=rect · mm</text>
+  <text x="-11.00" y="85.17" style="font-family:sans-serif;font-size:4.53px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 3 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

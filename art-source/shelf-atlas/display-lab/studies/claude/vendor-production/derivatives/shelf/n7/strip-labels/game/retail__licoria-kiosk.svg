@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150mm" height="40mm" viewBox="0 0 150 40">
+<title>retail/licoria-kiosk shelf sign 150 x 40 mm</title>
+<rect id="sign" x="0" y="0" width="150" height="40" fill="#fbf6ec"/>
+<image id="mark" href="../../../../faces/retail__licoria-kiosk/mark.png" xlink:href="../../../../faces/retail__licoria-kiosk/mark.png" x="6.00" y="10.94" width="44.57" height="18.11" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="56.57" y="28.00" font-family="Inter Display" font-weight="800" font-size="21.992" fill="#1d1b1f">LICORIA</text>
+</svg>

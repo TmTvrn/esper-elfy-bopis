@@ -1,0 +1,50 @@
+{
+  "job_id": "studies/red-mill-counter-tin",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    818,
+    722
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "vector emblem (mark.svg): split ember-red seed with a round hole, curling spice plume and a small aperture ring repeating the hole, over ochre rays",
+  "placement": {
+    "board": "food",
+    "note": null,
+    "title": "House seasoning tin"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip.py",
+  "source_reference": {
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+    "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+    "sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a"
+  },
+  "visible_name_replaced": "The master's printed brand name was replaced with CINDERPIP (Astra, issue #1, 23:02). No master pixels are reused; the label is redrawn as vector art following the master's tin layout.",
+  "vendor_name": "Cinderpip",
+  "palette": {
+    "near_black": "#1b0b05",
+    "umber": "#362310",
+    "olive": "#4b4528",
+    "brick": "#8a1c0c",
+    "brick_dark": "#540903",
+    "ember": "#b43f10",
+    "ochre": "#de8321",
+    "gold": "#e2a640",
+    "ivory": "#f4c684",
+    "paper_ivory": "#f1e2c4"
+  },
+  "palette_source": "sampled from the master label (k-means); no separate palette-study file exists for this job",
+  "archive": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__red-mill-counter-tin__source-name/",
+  "editable": "mark.svg"
+}

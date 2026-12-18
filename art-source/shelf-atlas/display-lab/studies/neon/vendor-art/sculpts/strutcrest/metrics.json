@@ -1,0 +1,490 @@
+{
+  "asset": "strutcrest",
+  "model": "strutcrest",
+  "gallery_id": 172,
+  "home": "flick",
+  "collection": "Orbit League",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "strutcrest",
+  "expected_assemblies": 1,
+  "triangles": 2016,
+  "raw_gltf_vertices": 5014,
+  "welded_1e5_vertices": 1064,
+  "welded_1e5_connected_shells": 28,
+  "materials": 1,
+  "material_names": [
+    "M_Strutcrest"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "strutcrest",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.381878,
+    -0.296643,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.381878,
+    0.296643,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.763756,
+    0.593286,
+    1.0
+  ],
+  "shelf_max_m": 0.462,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1064,
+    "welded_shells": 28,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.964856,
+    "min_dot_corner": 0.831061,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1513540,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/strutcrest/strutcrest.glb",
+      "  2016 triangles, 5014 positions, 5014 normals, 5014 UV0",
+      "  Mesh-local XYZ [-0.381878, 0, -0.296643] to [0.381878, 1, 0.296643], size [0.763756, 1, 0.593286]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS strutcrest 2016 triangles 28 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1224,
+    "new_triangles": 2016,
+    "delta_pct": 64.71,
+    "original_dims_blender_xyz": [
+      0.68227,
+      0.70504,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.763756,
+      0.593286,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "crest_fan",
+      "role": "crest_fan",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0112603,
+      "rect": [
+        0.012,
+        0.6,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "head",
+      "role": "bird_head",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0033187,
+      "rect": [
+        0.466,
+        0.3,
+        0.78,
+        0.584
+      ]
+    },
+    {
+      "name": "beak",
+      "role": "bird_beak",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005979,
+      "rect": [
+        0.796,
+        0.45,
+        0.988,
+        0.584
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "snooty_eye",
+      "verts": 52,
+      "tris": 100,
+      "vol": 7.93e-05,
+      "rect": [
+        0.012,
+        0.156,
+        0.14,
+        0.284
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "snooty_eye",
+      "verts": 52,
+      "tris": 100,
+      "vol": 7.93e-05,
+      "rect": [
+        0.156,
+        0.156,
+        0.284,
+        0.284
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "bird_neck",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0009162,
+      "rect": [
+        0.796,
+        0.3,
+        0.988,
+        0.434
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "bird_torso",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.010648,
+      "rect": [
+        0.012,
+        0.3,
+        0.45,
+        0.584
+      ]
+    },
+    {
+      "name": "wing_l",
+      "role": "bird_wing",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0009376,
+      "rect": [
+        0.3,
+        0.156,
+        0.472,
+        0.284
+      ]
+    },
+    {
+      "name": "wing_r",
+      "role": "bird_wing",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0009376,
+      "rect": [
+        0.488,
+        0.156,
+        0.66,
+        0.284
+      ]
+    },
+    {
+      "name": "tail_0",
+      "role": "tail_plume",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002904,
+      "rect": [
+        0.6832,
+        0.1632,
+        0.7312,
+        0.2768
+      ]
+    },
+    {
+      "name": "tail_1",
+      "role": "tail_plume",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000238,
+      "rect": [
+        0.7456,
+        0.1632,
+        0.7936,
+        0.2768
+      ]
+    },
+    {
+      "name": "tail_2",
+      "role": "tail_plume",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000238,
+      "rect": [
+        0.808,
+        0.1632,
+        0.856,
+        0.2768
+      ]
+    },
+    {
+      "name": "tail_3",
+      "role": "tail_plume",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001903,
+      "rect": [
+        0.8704,
+        0.1632,
+        0.9184,
+        0.2768
+      ]
+    },
+    {
+      "name": "tail_4",
+      "role": "tail_plume",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001903,
+      "rect": [
+        0.9328,
+        0.1632,
+        0.9808,
+        0.2768
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "cobalt_thigh",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0010353,
+      "rect": [
+        0.0192,
+        0.0192,
+        0.0938,
+        0.1328
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "gold_shin",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0005314,
+      "rect": [
+        0.2132,
+        0.0192,
+        0.3108,
+        0.1328
+      ]
+    },
+    {
+      "name": "foot_hub_r",
+      "role": "foot_hub",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.61e-05,
+      "rect": [
+        0.4532,
+        0.0192,
+        0.5058,
+        0.1328
+      ]
+    },
+    {
+      "name": "toe_r0",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 5.89e-05,
+      "rect": [
+        0.6032,
+        0.0832,
+        0.6868,
+        0.1328
+      ]
+    },
+    {
+      "name": "toe_r1",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.22e-05,
+      "rect": [
+        0.7012,
+        0.0832,
+        0.7848,
+        0.1328
+      ]
+    },
+    {
+      "name": "toe_r2",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.22e-05,
+      "rect": [
+        0.7992,
+        0.0832,
+        0.8828,
+        0.1328
+      ]
+    },
+    {
+      "name": "toe_r3",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.09e-05,
+      "rect": [
+        0.8972,
+        0.0832,
+        0.9808,
+        0.1328
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "cobalt_thigh",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.000834,
+      "rect": [
+        0.1082,
+        0.0192,
+        0.1828,
+        0.1328
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "gold_shin",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0004948,
+      "rect": [
+        0.3252,
+        0.0192,
+        0.4228,
+        0.1328
+      ]
+    },
+    {
+      "name": "foot_hub_l",
+      "role": "foot_hub",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001089,
+      "rect": [
+        0.5202,
+        0.0192,
+        0.5728,
+        0.1328
+      ]
+    },
+    {
+      "name": "toe_l0",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 5.29e-05,
+      "rect": [
+        0.6032,
+        0.0192,
+        0.6868,
+        0.0688
+      ]
+    },
+    {
+      "name": "toe_l1",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.98e-05,
+      "rect": [
+        0.7012,
+        0.0192,
+        0.7848,
+        0.0688
+      ]
+    },
+    {
+      "name": "toe_l2",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.98e-05,
+      "rect": [
+        0.7992,
+        0.0192,
+        0.8828,
+        0.0688
+      ]
+    },
+    {
+      "name": "toe_l3",
+      "role": "bird_toe",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.89e-05,
+      "rect": [
+        0.8972,
+        0.0192,
+        0.9808,
+        0.0688
+      ]
+    }
+  ]
+}

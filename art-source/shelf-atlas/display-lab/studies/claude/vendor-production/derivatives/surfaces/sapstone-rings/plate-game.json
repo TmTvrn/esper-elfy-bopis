@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "sapstone-rings Mug coaster",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-sapstone-rings-face.png",
+  "commit": null,
+  "sha256": "e7473ec295f5197ee345b6a15d669702a0e8f6f588873d4b446b211f81074c9c",
+  "bytes": 1031585,
+  "width": 768,
+  "height": 768,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:25:12Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 271868,
+   "sha256": "5e922652e764adfbdadf62bbc63174767455c24a67f22f9a8ecab69988982199",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1724626,
+   "sha256": "e5ef869f4b43294fa40e0f27f82e3f10e9b55baa6269c55065e2979d4f112341",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 237788,
+   "sha256": "22047e22a533e46bf1753500a9ca605adf5a6a58276a3998597086b2e4b510fd",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 110390,
+   "sha256": "82ef3d0aa3b60af3bed2e681e7b232e14509c86b39823febaa999d5c8f5296ef",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  768,
+  768
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

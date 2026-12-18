@@ -1,0 +1,45 @@
+{
+  "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    448,
+    626
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      1069,
+      216
+    ],
+    [
+      1497,
+      226
+    ],
+    [
+      1468,
+      850
+    ],
+    [
+      1030,
+      830
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the card corners (virtual sharp corners), output at the 63x88 mm card proportion, 26 px rounded-corner mask",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Rotten Glitch Arcade"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "uncaptioned trading card (two-ink screenprint)",
+  "aspect_source": "prompt: 63 x 88 mm card"
+}

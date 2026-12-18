@@ -6,6 +6,28 @@ Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../
 
 For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor plan revisions](bopis-floor-plan-revisions.md). The checklist keeps the Steven Casteel material studies separate so each can find a use.
 
+## Browse by department
+
+[Open the local boards](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html) or [read the linked department guide](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/README.md) on GitHub. Use the arrows to move between boards, select a source to inspect it and open the prompt for the proposed transformation. Original client logos and early generated mockups are visual references. Replace broken labels and invented claims. The source index preserves the original paths.
+
+**Keep the store mostly toys.** Steven likes the range of a destination roadside market, warehouse stacks and furnished room displays. Give the big sightlines to the toy demos. Put adult discoveries on short side trips, each with a view back to play. A caregiver looking at a woven throw can see the wall puzzle. A collector browsing the workshop can see the maze table. Borrow the scale and ease of shopping, with original brands and creatures throughout.
+
+**Design for neighbors.** A one-off product can have a memorable identity on a [shared shelf](bopis-floor-plan-revisions.md#shared-shelves-at-checkout). Check the front at the size a shopper sees among competing packs, with the bottom partly hidden by the shelf lip. Give the brand a distinctive cue on the pack itself. Save dedicated kiosks for ranges, demonstrations and services that need the space.
+
+### Three first passes
+
+1. **[Snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market).** Set a row of Sunspill drops next to a bag of Chromabyte crisps. Test whether the silhouette and the real color of the food can sell each one from across the aisle. Use independent vendor names, materials and signs on a common counter footprint. Reserve one adjustable shelf for a possible supplement vendor. No formulations or benefits are established by the reference art.
+2. **[The bohemian room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#grove).** Combine an assembled room with stock directly below it. A playable light or puzzle gives a child something to explore. A full-size lamp or textile gives an adult a reason to linger. Let a brass-and-amber Thrum pollinator carry the eye from the Stillgrove plant demo to the nectar stall.
+3. **[Salvage yard](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#salvage).** Prototype a single folding scrap bundle before styling the machines. Test the hook, the clear press, the pallet slots and the reset as one repeatable game. Check the Veyr Scout on the ride side after dimming the display. Only the two eyes should cast headlight beams.
+
+### Aster Duet and Calyx Orbit
+
+Steven saw premium wands in the Core Pulse references. My first prototype would pair [the reversible wand](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#duet) with [the six-petal flower](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#orbit). Set it at the turn from the music toys into the furnished room.
+
+**Try it without a sign.** Leave two petals glowing and a third softly blinking. Touch violet to the blinking petal to add a note. Turn the outer ring to hear the three notes in sequence. Flip the wand and touch pearl to the middle petal. On the next pass, the gap should sound like a rest. Watch whether a second player can repeat the trick after seeing it once. The other five wand studies are alternatives or later additions.
+
+Across the table, show a pair of the same flower pins. Fasten one to a cloak and clip the second into a little turning orrery on the desk. A shopper can see both uses at once. Carry the copper curve and cloudy stone from the toy into the jewelry. Give the children's instrument broad, rounded petals and reserve the delicate enamel and metalwork for the adult case.
+
 ## What the store should feel like
 
 **Toys that children would desperately want and adults would proudly display on their shelves.** A child should recognize what they can do with a toy before they read the label. Up close, give an adult a reason to linger, such as a real seam, a working latch or a tiny character doing something inside a letter.
@@ -18,7 +40,11 @@ For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor
 
 ## Who lives here
 
-Elfy is the exception to the human-like casting rule. Give new residents original nonhuman bodies. Use the [Save Sparky gray-background gallery](../art-source/shelf-atlas/display-lab/casting/refs/) alongside the corresponding brand image. Borrow how an inhabitant sees, moves or grasps. Change pose, expression, color, scale, clothes and accessories for the assignment. Preserve a pose or outfit when Steven specifically singled it out, as with Dead Battery Society. For a package featuring a named existing collectible, keep that toy identifiable.
+**Steven’s character reference is the [blue SipZip water creature](../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png).** He especially likes how appealing and unmistakably alien she feels even with a humanoid silhouette. You recognize the casual sip at once. Then you notice the wave that catches rain, the wink in the middle of three lenses and the three soft pads curled around the bottle. The turquoise body, coral visor, chartreuse knit and fuchsia bottle each read clearly against one another.
+
+Use that balance in new characters. Start with an expressive gesture, invent the anatomy that makes it possible and choose colors that make the action easy to read. Vary the body plan and palette from one resident to the next. Elfy remains the exception for human features.
+
+Use the [Save Sparky gray-background gallery](../art-source/shelf-atlas/display-lab/casting/refs/) alongside the corresponding brand image. Borrow how an inhabitant sees, moves or grasps. Change pose, expression, color, scale, clothes and accessories for the assignment. Preserve a pose or outfit when Steven specifically singled it out, as with Dead Battery Society. For a package featuring a named existing collectible, keep that toy identifiable.
 
 Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids, generic gray aliens and familiar folklore silhouettes. Give a local cryptid local evidence. Check the tiny details too, including seals, footprints, hanging charms, reflections and background foliage. **Bad Apple is an explicit exception for the fruit.** Replace cherries, berries and fern motifs where requested. See [Living in the Wonder Wheel](../art-source/shelf-atlas/display-lab/casting/local-life.md).
 
@@ -37,7 +63,7 @@ Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids,
 | Construction and water play | Try C&B’s twin arms on the existing yellow Bolt Crew crane and NoCo’s white and lime skip as its companion. Adapt the three 3 Aces sprays into a toy water blaster. |
 | Collector corner | Explore an immersive passage into darker collectibles and goo. Treat Mike’s rock entrance as full-size architecture and try Matt’s peaked badge as a miniature playable hideout. |
 | Proposed food row | A plant-based quick-service burger restaurant needs a new name and a full menu sign. Keep Secret Menu’s visual language. Put Melt House next door and The Daily Pour beside it. Jelly Milk goes on the burger side menu and potentially on a sandwich board beside the restaurant register line. Allow for this in a future floor plan. |
-| Store checkout | Sunpogo cans go in the refrigerated endcaps. SipZip is a separate reusable bottle range. The Jelly Milk queue belongs to the burger restaurant. |
+| Store checkout | Mix several brands on the same snack shelf. Try Quantum Cookies beside Licoria ribbon chews and Void Snacks puffs. Sunpogo cans go in the refrigerated endcaps. SipZip is a separate reusable bottle range. The Jelly Milk queue belongs to the burger restaurant. |
 
 ## From references to physical packs
 

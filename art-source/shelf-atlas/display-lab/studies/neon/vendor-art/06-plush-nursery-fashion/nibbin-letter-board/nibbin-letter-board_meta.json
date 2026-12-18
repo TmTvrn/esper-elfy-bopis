@@ -1,0 +1,23 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "nibbin-letter-board",
+  "job_id": "toys/nibbin-letter-board",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/nibbin-letter-board.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nibbin/nibbin-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nibbin/nibbin-scene.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 557964,
+  "sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Front-facing studio photo of complete horizontal open-front warm ivory carton wrapped with rounded cobalt, coral, and deep teal corner fields. Top panel preserves the full multicolored 'Nibbin' mark with cream wells and contrasting dots; bottom rail prints crisp dark green 'ROCK & ROLL'. Curved laminated rocker sits in two fitted cardboard stops holding three soft-edged tactile letter toys: yellow N on teal foot with coral and cream captive sliding rings, coral i with cream push pad and teal dot on ribbed compressible neck, and teal b with ivory recess under a reflective clear dome containing a cobalt ball. Fine rubber grain under upper-left light; zero detached parts, people, printed photos, or stray copy.",
+  "prompt": "Make a front-facing studio photograph of one open-front carton containing a tactile activity board. Fit the complete horizontal package into the image. Use warm ivory board with the rounded cobalt, coral and deep teal fields of the scene wrapping the corners. Keep the entire multicolored “Nibbin” mark clear across the top panel, including the cream wells and contrasting dots. Set “ROCK & ROLL” in small dark green capitals on the bottom rail.\n\nThree big, soft-edged letter toys sit on a shallow rocker inside the box, in the same order and colors as the photograph. On the left, the golden yellow N stands on a teal foot. Two thick captive rings, coral and cream, slide along a short post under its left leg. In the middle, the rounded coral i holds a cream push pad. Give it a teal dot on a visible compressible neck. On the right, the low teal b has a deep ivory circular recess sealed under a clear dome. A cobalt ball rests against the lower rim inside.\n\nShow the curved rocker base seated in two fitted cardboard stops. Light from the upper left should reveal fine rubber grain, generous radiused corners, a narrow reflection on the dome and a small shadow under each sliding ring. No detached parts, people, photography printed on the pack, extra copy or website elements."
+}

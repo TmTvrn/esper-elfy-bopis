@@ -1,0 +1,664 @@
+{
+  "name": "botany",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:36Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "botany.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 275728,
+      "sha256": "2843e5e3003d9177b30761f5235659c651c87f31e43e3702b912770f33dfc3fb",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "botany.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1350772,
+      "sha256": "c4b618af8cfcce94ef1f5153322e6c4fd9246aacd67e5cb1c99e4bacf89ac32d",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "51d88105febe915bf762a3c984fbc03543967994e5c254e0c22817ccc6631085",
+        "bytes": 3391422,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/abes-habitat-tiles",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__abes-habitat-tiles",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "23741a5caab541f88e438ef7801c9889576fef3fbefbaff0e8b7b3423ec5fd15",
+        "bytes": 2923773,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/elk-and-bear-garden-kit",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__elk-and-bear-garden-kit",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "88cebe6dafb9638713f5cb2b130fd426075638e34fb99e9f036cd5a7ea36cbde"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face-2.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "1c74c12c0b618213ef813d90de1e7512cd405d4dd50ce66b4b4e1ccc9e350109",
+        "bytes": 167096,
+        "width": 290,
+        "height": 290,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/garden-eden",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__garden-eden",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 4.883721,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "375ed291f923c7ee5e4348ab58ead732fe983e699fae3c1212e706064315e9eb",
+        "bytes": 441304,
+        "width": 1050,
+        "height": 215,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/garden-eden",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__garden-eden",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "03b09090850c941a7fd13595c55975edc41f1c357684fbad822007f65d201ab9",
+        "bytes": 3128480,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/hanson-field-cart",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__hanson-field-cart",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "2aa90edb6e211c99b54222070b31d2d5cbd4d487b6559ffe8b8fc9dd6d29a28c",
+        "bytes": 3160419,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/mudberry-garden-club-clay-letters",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__mudberry-garden-club-clay-letters",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "73541c546730f154cb5cd90a8ade4625941e455eb73e03d21ec9f30b5cb8fef1"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__neat-and-green-flock-roller/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "7a63d511622d8c72c77478d93631625448175f27a49b7aa5f62e37c0c379bd2d",
+        "bytes": 3496423,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/neat-and-green-flock-roller",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__neat-and-green-flock-roller",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.8,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/face-2.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "a6e12e5e787d46b92dc5a607ef7fa830f4271ce73f1d9f4153d2c077b643c0cb",
+        "bytes": 37939,
+        "width": 112,
+        "height": 140,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/plant-room-trail-display",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__plant-room-trail-display",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.75,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "79dbbd21647465a7953ce7b408981be5e79a533cc32b3499d8c178e18f224326",
+        "bytes": 1556302,
+        "width": 864,
+        "height": 1152,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/plant-room-trail-display",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__plant-room-trail-display",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 6.5625,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/face-2.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "8ed5b12400b257c2c526322715c227340f77192ead1b86a0dc9dbbc66d2a3927",
+        "bytes": 26783,
+        "width": 315,
+        "height": 48,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/tom-neff-tile-mist-alcove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__tom-neff-tile-mist-alcove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8804d1d987ee100dd668318b1cfb916587a02ff6d6611c055ee60ed869432e2b"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.125217,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "77c40394af3a2beedb35f6e8230740e454a9bc41df80e49942d846d9d32ae8ee",
+        "bytes": 714017,
+        "width": 647,
+        "height": 575,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/tom-neff-tile-mist-alcove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__tom-neff-tile-mist-alcove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8804d1d987ee100dd668318b1cfb916587a02ff6d6611c055ee60ed869432e2b"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "f48471ffa19176afb1ee5ed63042a2148006195374343f130c91a3eb1f0d5a3b",
+        "bytes": 2213621,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/vibrance-balance-tree",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__vibrance-balance-tree",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "7a28c490635ef7d9368bc9ac678ff136af601f3b6d3ce9f0542b1bf92c0d0730"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.99537,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "1b15d0e1040b9bb98a2f56751cd88b05d4180cbdd11aa538a5a413791fbbb006",
+        "bytes": 1348844,
+        "width": 860,
+        "height": 864,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/yard-solutions-turning-tree",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__yard-solutions-turning-tree",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.520325,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face-2.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "b35c187f26ac90ce6289a87d85e8e1cace311dafb83fc45a40afc05518253938",
+        "bytes": 48540,
+        "width": 187,
+        "height": 123,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/stem-soil-canopy",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__stem-soil-canopy",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.576623,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "797b54cba7f0624426a524761a34873318ee7f84070c7c002fa1ed41955b8682",
+        "bytes": 163365,
+        "width": 222,
+        "height": 385,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/stem-soil-canopy",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__stem-soil-canopy",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "590a0fe7d1e9fcf67ee49a737580faee105a569a84fc4745547f831ff59c3dd1",
+        "bytes": 2624525,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/tulip-turbo-seed-race",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__tulip-turbo-seed-race",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.731282,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
+        "bytes": 1328652,
+        "width": 713,
+        "height": 975,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/earth-love-rootlight",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__earth-love-rootlight",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.004545,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "ce94275d05297a2aebce8241f185bb3bcebff54dedfca04dcb0601be963f986c",
+        "bytes": 175191,
+        "width": 441,
+        "height": 220,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/juanitos-furrow",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__juanitos-furrow",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.489899,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "da63da979cadf7c5902adbd4a26f17b4320f46080b3e40c2a2a1f9dfe4f73e1a",
+        "bytes": 121005,
+        "width": 295,
+        "height": 198,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/noahs-ark-terrace",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__noahs-ark-terrace",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.235897,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "449b4197d86ace2f809f5e73a2bb00f727f6a53fa7131dd469ad44b8a7acd2cc",
+        "bytes": 1086670,
+        "width": 964,
+        "height": 780,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/relax-ripple",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__relax-ripple",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.884864,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+        "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+        "sha256": "1a01c29587f810f9b933fc93243a3f2e8918f3e9042101f7b8588aa6ff467079",
+        "bytes": 1194429,
+        "width": 684,
+        "height": 773,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/spartan-pod-guard",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__spartan-pod-guard",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3"
+    }
+  ],
+  "family": "botany",
+  "wired": false
+}

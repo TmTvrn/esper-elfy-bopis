@@ -1,0 +1,33 @@
+{
+  "name": "cap-fizz",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 3,
+    "reference": "mycobucha/mycobucha-pack.png",
+    "prompt": "retail/mycobucha-kiosk.txt",
+    "proposed_use": "Cap Fizz",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "banner",
+    "fill": "#b0621a",
+    "stroke": "#f6e8c8",
+    "stroke_width": 4
+  },
+  "lines": [
+    {
+      "text": "Cap Fizz",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 118,
+      "tracking": 0.03,
+      "case": "upper",
+      "fill": "#f6e8c8",
+      "round": 9,
+      "outline": {
+        "color": "#5c2b07",
+        "width": 4
+      }
+    }
+  ]
+}

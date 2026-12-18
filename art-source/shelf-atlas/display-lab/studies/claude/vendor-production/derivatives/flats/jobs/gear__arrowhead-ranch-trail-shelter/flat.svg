@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2045.00mm" height="1199.75mm" viewBox="-15.00 -15.00 2045.00 1199.75">
+<title>gear/arrowhead-ranch-trail-shelter flat · gear/arrowhead-ranch-trail-shelter · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="2045.00" height="1199.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="312.00,1093.00 314.89,802.00 316.98,843.50 201.03,1003.00 13.01,1003.00 12.01,791.34 -3.00,777.84 -3.00,352.16 12.03,338.64 13.02,286.50 128.97,127.00 316.99,127.00 317.99,337.00 1012.01,337.00 1013.01,127.00 1201.03,127.00 1316.98,286.50 1314.89,328.00 1312.00,36.98 1313.50,36.99 1313.50,31.85 1314.16,25.17 1316.15,18.60 1319.39,12.55 1323.74,7.24 1329.05,2.89 1335.10,-0.35 1341.67,-2.34 1348.35,-3.00 1981.65,-3.00 1988.33,-2.34 1994.90,-0.35 2000.95,2.89 2006.26,7.24 2010.61,12.55 2013.85,18.60 2015.84,25.17 2016.50,31.85 2016.50,37.00 2018.00,37.00 2018.00,793.00 1317.99,793.00 1316.99,1003.00 1128.97,1003.00 1013.02,843.50 1015.11,802.00 1018.00,1093.00 1016.50,1093.00 1016.50,1098.15 1015.84,1104.83 1013.85,1111.40 1010.61,1117.45 1006.26,1122.76 1000.95,1127.11 994.90,1130.35 988.33,1132.34 981.65,1133.00 348.35,1133.00 341.67,1132.34 335.10,1130.35 329.05,1127.11 323.74,1122.76 319.39,1117.45 316.15,1111.40 314.16,1104.83 313.50,1098.15 313.50,1093.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:1.0225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="337.0" width="306" height="456" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(165.00 565.00) rotate(0) translate(-150.00 -225.00)"><rect x="-3" y="-3" width="306" height="456" fill="#25161f" /></g></g>
+<clipPath id="clip-front"><rect x="312.0" y="337.0" width="706" height="456" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(665.00 565.00) rotate(0) translate(-350.00 -225.00)"><rect x="-3" y="-3" width="706" height="456" fill="#25161f" /><image href="../../../faces/gear__arrowhead-ranch-trail-shelter/face.png" xlink:href="../../../faces/gear__arrowhead-ranch-trail-shelter/face.png" x="-3.00" y="-39.75" width="706.00" height="529.50" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="1012.0" y="337.0" width="306" height="456" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(1165.00 565.00) rotate(0) translate(-150.00 -225.00)"><rect x="-3" y="-3" width="306" height="456" fill="#25161f" /></g></g>
+<clipPath id="clip-back"><rect x="1312.0" y="337.0" width="706" height="456" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(1665.00 565.00) rotate(0) translate(-350.00 -225.00)"><rect x="-3" y="-3" width="706" height="456" fill="#25161f" /></g></g>
+<clipPath id="clip-top"><rect x="1312.0" y="37.0" width="706" height="306" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(1665.00 190.00) rotate(180) translate(-350.00 -150.00)"><rect x="-3" y="-3" width="706" height="306" fill="#25161f" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="1313.5" y="-3.0" width="703" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(1665.00 20.00) rotate(180) translate(-348.50 -20.00)"><rect x="-3" y="-3" width="703" height="46.0" fill="#25161f" /></g></g>
+<clipPath id="clip-bottom"><rect x="312.0" y="787.0" width="706" height="306" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(665.00 940.00) rotate(0) translate(-350.00 -150.00)"><rect x="-3" y="-3" width="706" height="306" fill="#25161f" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="313.5" y="1087.0" width="703" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(665.00 1110.00) rotate(0) translate(-348.50 -20.00)"><rect x="-3" y="-3" width="703" height="46.0" fill="#25161f" /></g></g>
+<g id="copy-right" transform="translate(1165.00 565.00) rotate(0)" data-role="back_copy spine"><svg viewBox="74.98 488.74 445.25 100.61" x="-123.25" y="-27.85" width="246.50" height="55.70" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__arrowhead-ranch-trail-shelter/type.svg">
+
+
+<defs>
+<text id="bc11-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="74.44" font-weight="400" x="298" y="548" text-anchor="middle" xml:space="preserve">ARROWHEAD</text>
+<text id="bc11-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="36.36" font-weight="400" letter-spacing="12.73" x="298" y="580" text-anchor="middle" xml:space="preserve">RANCH</text>
+</defs>
+
+<g id="bc11-type-line-1-layers"><use xlink:href="#bc11-type-line-1" fill="#eee3cf" /></g>
+<g id="bc11-type-line-2-layers"><use xlink:href="#bc11-type-line-2" fill="#c79a4c" /></g>
+</svg></g><g id="copy-top" transform="translate(1665.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="74.98 488.74 445.25 100.61" x="-276.00" y="-62.36" width="552.00" height="124.73" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__arrowhead-ranch-trail-shelter/type.svg">
+
+
+<defs>
+<text id="bc12-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="74.44" font-weight="400" x="298" y="548" text-anchor="middle" xml:space="preserve">ARROWHEAD</text>
+<text id="bc12-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="36.36" font-weight="400" letter-spacing="12.73" x="298" y="580" text-anchor="middle" xml:space="preserve">RANCH</text>
+</defs>
+
+<g id="bc12-type-line-1-layers"><use xlink:href="#bc12-type-line-1" fill="#eee3cf" /></g>
+<g id="bc12-type-line-2-layers"><use xlink:href="#bc12-type-line-2" fill="#c79a4c" /></g>
+</svg></g><g id="copy-bottom" transform="translate(665.00 940.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="74.98 488.74 445.25 100.61" x="-241.50" y="-109.67" width="483.00" height="109.14" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__arrowhead-ranch-trail-shelter/type.svg">
+
+
+<defs>
+<text id="bc13-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="74.44" font-weight="400" x="298" y="548" text-anchor="middle" xml:space="preserve">ARROWHEAD</text>
+<text id="bc13-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="36.36" font-weight="400" letter-spacing="12.73" x="298" y="580" text-anchor="middle" xml:space="preserve">RANCH</text>
+</defs>
+
+<g id="bc13-type-line-1-layers"><use xlink:href="#bc13-type-line-1" fill="#eee3cf" /></g>
+<g id="bc13-type-line-2-layers"><use xlink:href="#bc13-type-line-2" fill="#c79a4c" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 700×450×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1665.00 565.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-101.64" y="181.60" width="203.29" height="37.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc14-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc14-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc14-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc14-study-mark-line-1-layers"><use xlink:href="#bc14-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc14-study-mark-line-2-layers"><use xlink:href="#bc14-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="74.98 488.74 445.25 100.61" x="-233.67" y="-213.40" width="467.34" height="105.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__arrowhead-ranch-trail-shelter/type.svg">
+
+
+<defs>
+<text id="bc15-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="74.44" font-weight="400" x="298" y="548" text-anchor="middle" xml:space="preserve">ARROWHEAD</text>
+<text id="bc15-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="36.36" font-weight="400" letter-spacing="12.73" x="298" y="580" text-anchor="middle" xml:space="preserve">RANCH</text>
+</defs>
+
+<g id="bc15-type-line-1-layers"><use xlink:href="#bc15-type-line-1" fill="#eee3cf" /></g>
+<g id="bc15-type-line-2-layers"><use xlink:href="#bc15-type-line-2" fill="#c79a4c" /></g>
+</svg><text x="0.00" y="14.99" text-anchor="middle" font-family="Inter, sans-serif" font-size="26.54" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">A trail shelter that folds into its own</tspan><tspan x="0.00" dy="33.17">pocket. Pitch it at the turn of the path</tspan><tspan x="0.00" dy="33.17">and watch the evening come in.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="320.00" y="345.00" width="690.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1020.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1320.00" y="345.00" width="690.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1320.00" y="45.00" width="690.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1321.50" y="5.00" width="687.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="320.00" y="795.00" width="690.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="321.50" y="1095.00" width="687.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,353.50 15.00,340.00 15.00,790.00 0.00,776.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.227" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M1015.00,1090.00 L315.00,1090.00 M1315.00,40.00 L2015.00,40.00 M315.00,790.00 L15.00,790.00 L15.00,340.00 L315.00,340.00 L315.00,790.00 L1015.00,790.00 L1015.00,340.00 L2015.00,340.00 M1315.00,340.00 L1315.00,790.00 L1015.00,790.00" style="fill:none;stroke:#00a651;stroke-width:2.045;stroke-dasharray:16.36 8.18" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M315.00,1090.00 L315.00,790.00 L314.00,842.50 L199.50,1000.00 L16.00,1000.00 L15.00,790.00 L0.00,776.50 L0.00,353.50 L15.00,340.00 L16.00,287.50 L130.50,130.00 L314.00,130.00 L315.00,340.00 L1015.00,340.00 L1016.00,130.00 L1199.50,130.00 L1314.00,287.50 L1315.00,340.00 L1315.00,40.00 L1316.50,40.01 L1316.50,32.00 L1317.11,25.76 L1318.94,19.75 L1321.89,14.22 L1325.87,9.37 L1330.72,5.39 L1336.25,2.44 L1342.26,0.61 L1348.50,0.00 L1981.50,0.00 L1987.74,0.61 L1993.75,2.44 L1999.28,5.39 L2004.13,9.37 L2008.11,14.22 L2011.06,19.75 L2012.89,25.76 L2013.50,32.00 L2013.50,40.00 L2015.00,40.00 L2015.00,790.00 L1315.00,790.00 L1314.00,1000.00 L1130.50,1000.00 L1016.00,842.50 L1015.00,790.00 L1015.00,1090.00 L1013.50,1090.00 L1013.50,1098.00 L1012.89,1104.24 L1011.06,1110.25 L1008.11,1115.78 L1004.13,1120.63 L999.28,1124.61 L993.75,1127.56 L987.74,1129.39 L981.50,1130.00 L348.50,1130.00 L342.26,1129.39 L336.25,1127.56 L330.72,1124.61 L325.87,1120.63 L321.89,1115.78 L318.94,1110.25 L317.11,1104.24 L316.50,1098.00 L316.50,1090.00 L315.00,1090.00 M1315.00,40.00 L1316.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:2.045" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1158.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/arrowhead-ranch-trail-shelter · </text>
+  <text x="-11.00" y="1169.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=700 H=450 D=300 glue=15.0 tuck=40.0 dust=210.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1180.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+job_id	status	carrier	carrier_mm	spec	flags
+gear/basement-ufo-star-jacket	ready	hang tag	64x100	hang 600x1000x100	provisional-size
+gear/cloudberry-rain-loop-cape	ready	hang tag	64x100	hang 600x1100x100	provisional-size
+gear/pogoform-play-furniture	ready	base label	180x128	loose 1800x600x900	provisional-size
+gear/ponderosa-trail-ride	ready	swing tag	124x80	loose 1500x900x500	provisional-size
+gear/ravine-club-trail-pack	ready	hang tag	64x100	hang 350x450x150	provisional-size
+retail/bohemian-blends-hangtag	ready	hang tag	56x98	hang 500x900x80	provisional-size
+retail/eclipse-atelier-grove	ready	hang tag	60x130	hang 600x1100x100	provisional-size
+retail/odd-orchid-apparel	ready	swing tag	70x112	loose 2400x3000x50	provisional-size,held:face.png,face-2.png
+retail/root-rising-grove	ready	wrap band	518x100 (circ 503)	loose 500x500x1400 (rolled rug)	provisional-size
+retail/velvet-comet-orbit-pouch	ready	hang tag	64x100	hang 200x300x40	provisional-size
+retail/velvet-zip-letter-pockets	ready	header card	110x60	hang 500x900x80	provisional-size
+retail/windveil-makers	ready	hang tag	60x112	hang 200x480x40	provisional-size
+toys/loopie-charm-stand	ready	base label	120x74	loose 300x400x200	provisional-size

@@ -1,0 +1,362 @@
+{
+ "job_id": "gear/blueberry-current-sail-racer",
+ "title": "Split-hull sail racer",
+ "board": "water",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  468.0,
+  400.0,
+  200.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 468.0,
+   "H": 400.0,
+   "D": 200.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 140.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1381.0,
+   949.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     240.0,
+     200.0,
+     400.0
+    ],
+    "bleed_rect": [
+     12.0,
+     237.0,
+     206.0,
+     406.0
+    ],
+    "safe_rect": [
+     20.0,
+     245.0,
+     190.0,
+     390.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     215.0,
+     240.0,
+     468.0,
+     400.0
+    ],
+    "bleed_rect": [
+     212.0,
+     237.0,
+     474.0,
+     406.0
+    ],
+    "safe_rect": [
+     220.0,
+     245.0,
+     458.0,
+     390.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     683.0,
+     240.0,
+     200.0,
+     400.0
+    ],
+    "bleed_rect": [
+     680.0,
+     237.0,
+     206.0,
+     406.0
+    ],
+    "safe_rect": [
+     688.0,
+     245.0,
+     190.0,
+     390.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     883.0,
+     240.0,
+     468.0,
+     400.0
+    ],
+    "bleed_rect": [
+     880.0,
+     237.0,
+     474.0,
+     406.0
+    ],
+    "safe_rect": [
+     888.0,
+     245.0,
+     458.0,
+     390.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     883.0,
+     40.0,
+     468.0,
+     200.0
+    ],
+    "bleed_rect": [
+     880.0,
+     37.0,
+     474.0,
+     206.0
+    ],
+    "safe_rect": [
+     888.0,
+     45.0,
+     458.0,
+     190.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     884.5,
+     0.0,
+     465.0,
+     40.0
+    ],
+    "bleed_rect": [
+     881.5,
+     -3.0,
+     471.0,
+     46.0
+    ],
+    "safe_rect": [
+     889.5,
+     5.0,
+     455.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     215.0,
+     640.0,
+     468.0,
+     200.0
+    ],
+    "bleed_rect": [
+     212.0,
+     637.0,
+     474.0,
+     206.0
+    ],
+    "safe_rect": [
+     220.0,
+     645.0,
+     458.0,
+     190.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     216.5,
+     840.0,
+     465.0,
+     40.0
+    ],
+    "bleed_rect": [
+     213.5,
+     837.0,
+     471.0,
+     46.0
+    ],
+    "safe_rect": [
+     221.5,
+     845.0,
+     455.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     240.0,
+     15.0,
+     400.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 5298.16,
+  "crease_length_mm": 4272.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(468.0,400.0,200.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "cover",
+  "mode": "front",
+  "flood": null
+ },
+ "dominant_colour": "#eeebe3",
+ "edge_colour": "#8375c6",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+   "sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+   "px": [
+    832,
+    695
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/type.svg",
+  "sha256": "dc30af198511465e284b5f1f8039c09661cd493e4692dfd847b0bbaa32bf379e",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1381 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [],
+ "copy": {
+  "blurb": "A twin-hull racer with a yellow steering fin. Catch the current and let the little sail carry it across.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 468×400×200 game mm",
+  "report": {
+   "job_id": "gear/blueberry-current-sail-racer",
+   "template": "carton",
+   "removed": 51,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 190.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 458.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 458.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 458.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.0012,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

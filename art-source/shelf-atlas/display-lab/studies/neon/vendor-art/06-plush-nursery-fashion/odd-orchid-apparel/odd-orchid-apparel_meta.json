@@ -1,0 +1,21 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "odd-orchid-apparel",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/odd-orchid-apparel.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/odd-orchid/odd-orchid-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/odd-orchid/odd-orchid-scene-apparel.png",
+    "art-source/shelf-atlas/display-lab/casting/refs/bubble_wisp.jpg"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 691073,
+  "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Approved v1 over v2 regeneration (v2 introduced human braided scalp hair and shifted the chime behind the head; v1 keeps both figures completely hairless with translucent iridescent glass-like skin, organic open brow listening loops with hanging soundstones and cords threaded directly through the loops on left, and right face floating directly inside the broad hollow faceted lilac crystal chime). Used 16:9 (closest supported wide aspect to Astra's explicit 'wide 2:1 apparel department graphic' spec with left logo + right two-thirds rounded pink field, avoiding 3:4 portrait conflict). Passed 3 of 4 refs due to 3-image tool cap (odd-orchid-logo, odd-orchid-scene-apparel, bubble_wisp; vitreel omitted in v1, tested in v2). Crisp exact 'Odd Orchid' mark + cropped velvet O on near-black, rich tactile sorbet pink/lime striped knit and cobalt ribbed heart-cutout knit with ivory backing, split collar fastenings, and bead strands; zero Earth animals or extra UI text. Softly humanoid facial proportions follow Astra's 'two nonhuman girls... half-smile' prompt wording.",
+  "prompt": "Create one wide 2:1 apparel department graphic for the Wonder Wheel store. Deliver the flat artwork edge to edge. Borrow the close, confident pose of the two friends in the reference. Cast two original nonhuman girls in an all-ages studio knitwear campaign. Show enough of their torsos to sell the clothes. Their shoulders touch, but each has a distinct silhouette against the pink.\n\nOn the left, a girl with two open listening loops set at different angles above her brow lifts her gaze slightly. A polished soundstone hangs free inside each loop. Long braided cords threaded through the loops fall across a fluffy striped sweater in sorbet pink and lime. On the right, her friend tilts toward her, meeting the lens with a quiet half-smile. Her face floats inside a broad hollow lilac crystal chime. Her cobalt ribbed sweater has a heart-shaped opening backed in ivory knit and a split collar that neatly fits around the chime. Show the tiny fastenings and matching strands of beads. Use the gray-background references for the way light travels through glass and curves around living forms. Invent both faces and bodies from scratch.\n\nGive the pair the right two thirds of the frame in a rounded pink field. Set the supplied two-line “Odd Orchid” mark large and complete at left on near-black. Match its colors, grain and curling letter terminals. A huge cropped velvet O at the outer edge echoes the listening loops. Use soft directional studio light and crisp fiber detail. Keep the clothes, faces and mark clearly separated at aisle distance. Only text is “Odd Orchid”. Exclude humans, Earth animals, gray space aliens, retail chain logos, navigation, buttons and store mockups."
+}

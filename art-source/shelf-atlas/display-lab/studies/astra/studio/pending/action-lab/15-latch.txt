@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 15-latch
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A fold-up pocket workshop hidden in a pearly slate rock, with its peaked red-edged door outline in the shape of a small sign. Four warm little amber panes are cut into a short white rolling shutter. The red thumb lever along the lower edge has traveled far enough to raise the door about one third. A miniature lime pressure buggy and a tiny molded tool wall are visible through the opening. Clear hinge and one larger side latch, orange projection from the amber windows on the ribbed ramp. A bright red and charcoal lower gate plate spells “LATCH”, cleanly, once. Round toy edges, charming physical scale. No terrestrial car, real garage logos, sales language or floating add-ons.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/matts-garage/matts-garage-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/matts-latch-hideout.txt

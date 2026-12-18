@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 340" width="680" height="340">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="66.67" font-weight="400" letter-spacing="2" x="340" y="262" text-anchor="middle" xml:space="preserve">CURLCROP</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="36.36" font-weight="400" x="340" y="300" text-anchor="middle" xml:space="preserve">Spiral crisps</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#c9a24a"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#c9a24a"/></g>
+</svg>

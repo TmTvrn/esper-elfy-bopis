@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/type-outlined.svg",
+ "output_size": [
+  858.37,
+  274.91
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "Peppermoon",
+  "CRESCENT BEDSIDE LIGHT"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/type.spec.json",
+ "spec_sha256": "630ad418184d338f701fbb3835ca5ab715c433ba28afe0386de11fb8f1f78cc6",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+   "pixels": [
+    864,
+    1152
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4c35ef62fa9a6a573331cf97ab7ad472bd9c4b6bd0760d3b7e351772c82859ed"
+  }
+ ],
+ "proposed_use": "Pack lettering for Pull the little star (toys/peppermoon-crescent-light)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/peppermoon-crescent-light",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Swash serifs approximated with Caladea Bold; product line from the prompt, no claims."
+}

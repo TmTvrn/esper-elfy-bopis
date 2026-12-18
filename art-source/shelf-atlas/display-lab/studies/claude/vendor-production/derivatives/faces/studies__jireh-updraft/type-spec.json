@@ -1,0 +1,39 @@
+{
+  "name": "jireh-updraft",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/jireh-updraft.txt",
+    "proposed_use": "Updraft · Sky Seeds",
+    "notes": "Raised orange UPDRAFT on the lid band; SKY SEEDS in navy on the ivory base."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#1f2a44"
+  },
+  "lines": [
+    {
+      "text": "UPDRAFT",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.0,
+      "case": "upper",
+      "fill": "#ec6a2c",
+      "shadow": {
+        "type": "drop",
+        "dx": 0,
+        "dy": 6,
+        "color": "#9a3a12"
+      }
+    },
+    {
+      "text": "SKY SEEDS",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 46,
+      "tracking": 0.08,
+      "case": "upper",
+      "fill": "#efe8d6"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+job_id	status	outputs	face_px	note
+toys/c-and-b-bolt-crew-claws	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	918x675	flat front of a window carton; mark is the Bolt Crew lockup with the TWIN CLAWS strip
+toys/bedrock-structural-bridge	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	908x444	front panel with chamfered top corners, polygon alpha; mark is the stone B pier, hand-traced polygon, so its holes keep the card behind
+toys/romeos-cut-grade	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1054x816	no carton: whole display object from the master source alpha; mark is the Bolt Crew lockup
+toys/lift-load-stack-shift	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	742x742	rectified on the window plane, header card included, background keyed out; a sliver of side panel shows at left
+toys/men-over-boys-cargo-sling	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	203x102 497x562	crate front plus face-2 name plate; mark is an opaque plate crop (logo is 180 px wide); the handle monogram is cropped out
+toys/recycling-ron-scrap-snap	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1448x1086	Astra illustrated carton used (flat, no warp); Neon store-demo master has Earth shoppers and was not used, see notes.md
+toys/to-gt-loop-hauler	partial	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	261x149	no carton: only the side emblem panel (261x149) is printed; opaque mark crop; see notes.md
+gear/break-form-block-wall	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1248x832	full-bleed flat front; type keeps the printed DROP WALL (queue title is Breakaway wall); mark is an opaque crop of the BF monogram
+toys/clickle-lab-grabber	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	592x138 630x725	die-cut clear C package (cutout) plus face-2 card cradle; mark is an opaque crop of the lettering
+toys/lk-automotive-link-kit	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	780x900	shield lid by cutout, case body below kept; mark is an opaque crop of the LK monogram
+toys/mobile-mechanic-bench	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1407x814	carton front without the handle; the printed nameplate says MOBILE MECHANIC (reference name) and the type re-sets FOLD-OUT SERVICE BAY, see notes.md
+toys/noco-salvage-truck	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	919x694	flat front of a window carton; a faint navy fleck remains at the lower-left edge of the mark

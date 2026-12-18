@@ -1,0 +1,912 @@
+{
+  "asset": "porthole_golem",
+  "display_name": "Groundkeep",
+  "gallery_source": 30,
+  "category": "existing",
+  "department": "Abyss Club",
+  "model": "porthole_golem",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "porthole_golem",
+  "expected_assemblies": 1,
+  "triangles": 2256,
+  "raw_gltf_vertices": 4167,
+  "welded_1e5_vertices": 1238,
+  "welded_1e5_connected_shells": 61,
+  "materials": 1,
+  "material_names": [
+    "M_PortholeGolem"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "porthole_golem",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.424746,
+    -0.385543,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.424746,
+    0.385543,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.849492,
+    0.771086,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1238,
+    "welded_shells": 61,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.880411,
+    "min_dot_corner": 0.621344,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2599328,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/porthole_golem/porthole_golem.glb",
+      "  2256 triangles, 4167 positions, 4167 normals, 4167 UV0",
+      "  Mesh-local XYZ [-0.424746, 0, -0.385543] to [0.424746, 1, 0.385543], size [0.849492, 1, 0.771086]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3685,
+    "new_triangles": 2256,
+    "triangle_reduction_pct": 38.78,
+    "original_dims_blender_xyz": [
+      0.82354,
+      0.88583,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.849492,
+      0.771086,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "hull_torso",
+      "role": "hull_stone",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.059615,
+      "rect": [
+        0.008,
+        0.645,
+        0.42,
+        0.992
+      ]
+    },
+    {
+      "name": "back_shell",
+      "role": "moss_shell",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0450484,
+      "rect": [
+        0.43,
+        0.645,
+        0.72,
+        0.992
+      ]
+    },
+    {
+      "name": "neck_collar",
+      "role": "moss_armor",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0026808,
+      "rect": [
+        0.49,
+        0.362,
+        0.68,
+        0.488
+      ]
+    },
+    {
+      "name": "helmet_snout",
+      "role": "hull_stone",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0077586,
+      "rect": [
+        0.73,
+        0.79,
+        0.992,
+        0.992
+      ]
+    },
+    {
+      "name": "helmet_grille",
+      "role": "grille",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000714,
+      "rect": [
+        0.73,
+        0.645,
+        0.992,
+        0.782
+      ]
+    },
+    {
+      "name": "eyestalk_l",
+      "role": "moss_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0003357,
+      "rect": [
+        0.69,
+        0.362,
+        0.835,
+        0.488
+      ]
+    },
+    {
+      "name": "eye_pod_l",
+      "role": "eye_hood",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0027668,
+      "rect": [
+        0.49,
+        0.495,
+        0.63,
+        0.635
+      ]
+    },
+    {
+      "name": "eye_lens_l",
+      "role": "eye_lens",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003184,
+      "rect": [
+        0.79,
+        0.495,
+        0.888,
+        0.635
+      ]
+    },
+    {
+      "name": "eye_lid_l",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003222,
+      "rect": [
+        0.798,
+        0.082,
+        0.892,
+        0.154
+      ]
+    },
+    {
+      "name": "eyestalk_r",
+      "role": "moss_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000261,
+      "rect": [
+        0.845,
+        0.362,
+        0.992,
+        0.488
+      ]
+    },
+    {
+      "name": "eye_pod_r",
+      "role": "eye_hood",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0017243,
+      "rect": [
+        0.64,
+        0.495,
+        0.78,
+        0.635
+      ]
+    },
+    {
+      "name": "eye_lens_r",
+      "role": "eye_lens",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001984,
+      "rect": [
+        0.896,
+        0.495,
+        0.992,
+        0.635
+      ]
+    },
+    {
+      "name": "eye_lid_r",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002008,
+      "rect": [
+        0.9,
+        0.082,
+        0.994,
+        0.154
+      ]
+    },
+    {
+      "name": "porthole_bezel_center",
+      "role": "brass_bezel",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0006235,
+      "rect": [
+        0.011,
+        0.367,
+        0.159,
+        0.483
+      ]
+    },
+    {
+      "name": "porthole_lens_center",
+      "role": "porthole_lens",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006008,
+      "rect": [
+        0.011,
+        0.5,
+        0.159,
+        0.63
+      ]
+    },
+    {
+      "name": "rivet_center_0",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.652,
+        0.044,
+        0.6862,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_1",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.6902,
+        0.044,
+        0.7244,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_2",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.7284,
+        0.044,
+        0.7627,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_3",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.7667,
+        0.044,
+        0.8009,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_4",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.8049,
+        0.044,
+        0.8391,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_5",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.8431,
+        0.044,
+        0.8773,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_6",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.8813,
+        0.044,
+        0.9156,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_center_7",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.8e-06,
+      "rect": [
+        0.9196,
+        0.044,
+        0.9538,
+        0.074
+      ]
+    },
+    {
+      "name": "porthole_bezel_left",
+      "role": "brass_bezel",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0003106,
+      "rect": [
+        0.169,
+        0.367,
+        0.317,
+        0.483
+      ]
+    },
+    {
+      "name": "porthole_lens_left",
+      "role": "porthole_lens",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002476,
+      "rect": [
+        0.169,
+        0.5,
+        0.317,
+        0.63
+      ]
+    },
+    {
+      "name": "rivet_left_0",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1e-06,
+      "rect": [
+        0.9578,
+        0.044,
+        0.992,
+        0.074
+      ]
+    },
+    {
+      "name": "rivet_left_1",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1e-06,
+      "rect": [
+        0.652,
+        0.01,
+        0.6862,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_left_2",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1e-06,
+      "rect": [
+        0.6902,
+        0.01,
+        0.7244,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_left_3",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1e-06,
+      "rect": [
+        0.7284,
+        0.01,
+        0.7627,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_left_4",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1e-06,
+      "rect": [
+        0.7667,
+        0.01,
+        0.8009,
+        0.04
+      ]
+    },
+    {
+      "name": "porthole_bezel_right",
+      "role": "brass_bezel",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0002147,
+      "rect": [
+        0.327,
+        0.367,
+        0.475,
+        0.483
+      ]
+    },
+    {
+      "name": "porthole_lens_right",
+      "role": "porthole_lens",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001659,
+      "rect": [
+        0.327,
+        0.5,
+        0.475,
+        0.63
+      ]
+    },
+    {
+      "name": "rivet_right_0",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 7e-07,
+      "rect": [
+        0.8049,
+        0.01,
+        0.8391,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_right_1",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 7e-07,
+      "rect": [
+        0.8431,
+        0.01,
+        0.8773,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_right_2",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 7e-07,
+      "rect": [
+        0.8813,
+        0.01,
+        0.9156,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_right_3",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 7e-07,
+      "rect": [
+        0.9196,
+        0.01,
+        0.9538,
+        0.04
+      ]
+    },
+    {
+      "name": "rivet_right_4",
+      "role": "brass_rivet",
+      "verts": 8,
+      "tris": 12,
+      "vol": 7e-07,
+      "rect": [
+        0.9578,
+        0.01,
+        0.992,
+        0.04
+      ]
+    },
+    {
+      "name": "utility_belt",
+      "role": "moss_armor",
+      "verts": 70,
+      "tris": 140,
+      "vol": 0.0037109,
+      "rect": [
+        0.65,
+        0.165,
+        0.818,
+        0.25
+      ]
+    },
+    {
+      "name": "pouch_front",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010445,
+      "rect": [
+        0.368,
+        0.086,
+        0.43,
+        0.15
+      ]
+    },
+    {
+      "name": "pouch_left",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0009114,
+      "rect": [
+        0.438,
+        0.086,
+        0.5,
+        0.15
+      ]
+    },
+    {
+      "name": "pouch_right",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005959,
+      "rect": [
+        0.508,
+        0.086,
+        0.57,
+        0.15
+      ]
+    },
+    {
+      "name": "pouch_back",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010502,
+      "rect": [
+        0.578,
+        0.086,
+        0.64,
+        0.15
+      ]
+    },
+    {
+      "name": "pauldron_r",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0024143,
+      "rect": [
+        0.826,
+        0.165,
+        0.906,
+        0.25
+      ]
+    },
+    {
+      "name": "arm_right",
+      "role": "hull_stone",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0016716,
+      "rect": [
+        0.008,
+        0.165,
+        0.165,
+        0.352
+      ]
+    },
+    {
+      "name": "wrist_cuff_r",
+      "role": "moss_armor",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001439,
+      "rect": [
+        0.366,
+        0.008,
+        0.448,
+        0.076
+      ]
+    },
+    {
+      "name": "hand_right",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002055,
+      "rect": [
+        0.456,
+        0.008,
+        0.532,
+        0.076
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.73e-05,
+      "rect": [
+        0.653,
+        0.085,
+        0.6937,
+        0.151
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.73e-05,
+      "rect": [
+        0.6997,
+        0.085,
+        0.7403,
+        0.151
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.73e-05,
+      "rect": [
+        0.7463,
+        0.085,
+        0.787,
+        0.151
+      ]
+    },
+    {
+      "name": "pauldron_l",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0023328,
+      "rect": [
+        0.914,
+        0.165,
+        0.992,
+        0.25
+      ]
+    },
+    {
+      "name": "arm_left",
+      "role": "rake_arm",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.004252,
+      "rect": [
+        0.175,
+        0.165,
+        0.35,
+        0.352
+      ]
+    },
+    {
+      "name": "rake_palm",
+      "role": "rake_palm",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0014016,
+      "rect": [
+        0.54,
+        0.008,
+        0.642,
+        0.076
+      ]
+    },
+    {
+      "name": "rake_prong_0",
+      "role": "rake_prong",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001302,
+      "rect": [
+        0.01,
+        0.012,
+        0.072,
+        0.15
+      ]
+    },
+    {
+      "name": "rake_prong_1",
+      "role": "rake_prong",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001302,
+      "rect": [
+        0.08,
+        0.012,
+        0.142,
+        0.15
+      ]
+    },
+    {
+      "name": "rake_prong_2",
+      "role": "rake_prong",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001302,
+      "rect": [
+        0.15,
+        0.012,
+        0.212,
+        0.15
+      ]
+    },
+    {
+      "name": "rake_prong_3",
+      "role": "rake_prong",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001302,
+      "rect": [
+        0.22,
+        0.012,
+        0.282,
+        0.15
+      ]
+    },
+    {
+      "name": "rake_prong_4",
+      "role": "rake_prong",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001302,
+      "rect": [
+        0.29,
+        0.012,
+        0.352,
+        0.15
+      ]
+    },
+    {
+      "name": "leg_front",
+      "role": "hull_stone",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0031855,
+      "rect": [
+        0.36,
+        0.165,
+        0.495,
+        0.352
+      ]
+    },
+    {
+      "name": "boot_front",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0031361,
+      "rect": [
+        0.65,
+        0.258,
+        0.818,
+        0.352
+      ]
+    },
+    {
+      "name": "leg_back",
+      "role": "hull_stone",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0035426,
+      "rect": [
+        0.505,
+        0.165,
+        0.64,
+        0.352
+      ]
+    },
+    {
+      "name": "boot_back",
+      "role": "moss_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0028657,
+      "rect": [
+        0.826,
+        0.258,
+        0.992,
+        0.352
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1224 @@
+{
+  "asset": "tail_twins",
+  "display_name": "Gemini Rakk",
+  "gallery_source": 42,
+  "shelf_context": "Two Player / Island-Gamepad (scenery/loop.glb, up to 0.818 m)",
+  "model": "tail_twins",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tail_twins",
+  "expected_assemblies": 1,
+  "triangles": 3608,
+  "raw_gltf_vertices": 2962,
+  "welded_1e5_vertices": 1946,
+  "welded_1e5_connected_shells": 85,
+  "materials": 1,
+  "material_names": [
+    "M_TailTwins"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "tail_twins",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.254718,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.254718,
+    0.918154
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.509437,
+    0.918154
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1946,
+    "welded_shells": 85,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.772492,
+    "min_dot_corner": 0.419923,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2720024,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tail_twins/tail_twins.glb",
+      "  3608 triangles, 2962 positions, 2962 normals, 2962 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.254718] to [0.5, 0.918154, 0.254718], size [1, 0.918154, 0.509437]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_packed_inventory_triangles": 13431,
+    "original_loop_glb_triangles": 13303,
+    "new_triangles": 3608,
+    "triangle_reduction_pct_vs_packed": 73.14,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.6711,
+      0.9964
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.509437,
+      0.918154
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "red_head",
+      "role": "mask_red",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0017926,
+      "rect": [
+        0.01,
+        0.785,
+        0.247,
+        0.99
+      ]
+    },
+    {
+      "name": "red_eye_0",
+      "role": "eye_red",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.78e-05,
+      "rect": [
+        0.012,
+        0.737,
+        0.1265,
+        0.778
+      ]
+    },
+    {
+      "name": "red_eye_1",
+      "role": "eye_red",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.78e-05,
+      "rect": [
+        0.1305,
+        0.737,
+        0.245,
+        0.778
+      ]
+    },
+    {
+      "name": "red_crest_0",
+      "role": "crest_red",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0003042,
+      "rect": [
+        0.258,
+        0.8655,
+        0.3705,
+        0.987
+      ]
+    },
+    {
+      "name": "red_crest_1",
+      "role": "crest_red",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0002281,
+      "rect": [
+        0.3765,
+        0.8655,
+        0.489,
+        0.987
+      ]
+    },
+    {
+      "name": "red_crest_2",
+      "role": "crest_red",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001289,
+      "rect": [
+        0.258,
+        0.738,
+        0.3705,
+        0.8595
+      ]
+    },
+    {
+      "name": "red_crest_3",
+      "role": "crest_red",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001305,
+      "rect": [
+        0.3765,
+        0.738,
+        0.489,
+        0.8595
+      ]
+    },
+    {
+      "name": "red_neck",
+      "role": "body_red",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003764,
+      "rect": [
+        0.0125,
+        0.6612,
+        0.128,
+        0.7225
+      ]
+    },
+    {
+      "name": "red_torso",
+      "role": "body_red",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0021524,
+      "rect": [
+        0.133,
+        0.6612,
+        0.2485,
+        0.7225
+      ]
+    },
+    {
+      "name": "red_shldr_l",
+      "role": "body_red",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003342,
+      "rect": [
+        0.2535,
+        0.6612,
+        0.369,
+        0.7225
+      ]
+    },
+    {
+      "name": "red_shldr_r",
+      "role": "body_red",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003342,
+      "rect": [
+        0.374,
+        0.6612,
+        0.4895,
+        0.7225
+      ]
+    },
+    {
+      "name": "red_strap_l",
+      "role": "bronze",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001001,
+      "rect": [
+        0.013,
+        0.3985,
+        0.203,
+        0.445
+      ]
+    },
+    {
+      "name": "red_strap_r",
+      "role": "bronze",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001001,
+      "rect": [
+        0.209,
+        0.3985,
+        0.399,
+        0.445
+      ]
+    },
+    {
+      "name": "red_chest_ring",
+      "role": "bronze",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.57e-05,
+      "rect": [
+        0.405,
+        0.3985,
+        0.595,
+        0.445
+      ]
+    },
+    {
+      "name": "red_waist_belt",
+      "role": "bronze",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001623,
+      "rect": [
+        0.601,
+        0.3985,
+        0.791,
+        0.445
+      ]
+    },
+    {
+      "name": "red_arm_hi",
+      "role": "body_red",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005532,
+      "rect": [
+        0.0125,
+        0.595,
+        0.128,
+        0.6562
+      ]
+    },
+    {
+      "name": "red_arm_hi_cuff",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 2.31e-05,
+      "rect": [
+        0.797,
+        0.3985,
+        0.987,
+        0.445
+      ]
+    },
+    {
+      "name": "red_arm_hi_palm",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.42e-05,
+      "rect": [
+        0.133,
+        0.595,
+        0.2485,
+        0.6562
+      ]
+    },
+    {
+      "name": "red_arm_hi_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.06e-05,
+      "rect": [
+        0.4375,
+        0.1738,
+        0.525,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_arm_hi_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1e-05,
+      "rect": [
+        0.53,
+        0.1738,
+        0.6175,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_arm_hi_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.9e-06,
+      "rect": [
+        0.6225,
+        0.1738,
+        0.71,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_arm_lo",
+      "role": "body_red",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006081,
+      "rect": [
+        0.2535,
+        0.595,
+        0.369,
+        0.6562
+      ]
+    },
+    {
+      "name": "red_arm_lo_cuff",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 2.31e-05,
+      "rect": [
+        0.013,
+        0.346,
+        0.203,
+        0.3925
+      ]
+    },
+    {
+      "name": "red_arm_lo_palm",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.42e-05,
+      "rect": [
+        0.374,
+        0.595,
+        0.4895,
+        0.6562
+      ]
+    },
+    {
+      "name": "red_arm_lo_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.07e-05,
+      "rect": [
+        0.715,
+        0.1738,
+        0.8025,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_arm_lo_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.03e-05,
+      "rect": [
+        0.8075,
+        0.1738,
+        0.895,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_arm_lo_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.9e-06,
+      "rect": [
+        0.9,
+        0.1738,
+        0.9875,
+        0.2225
+      ]
+    },
+    {
+      "name": "red_leg_front",
+      "role": "body_red",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0016031,
+      "rect": [
+        0.0125,
+        0.5287,
+        0.128,
+        0.59
+      ]
+    },
+    {
+      "name": "red_leg_front_knee",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001989,
+      "rect": [
+        0.133,
+        0.5287,
+        0.2485,
+        0.59
+      ]
+    },
+    {
+      "name": "red_leg_front_ank",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 3.17e-05,
+      "rect": [
+        0.209,
+        0.346,
+        0.399,
+        0.3925
+      ]
+    },
+    {
+      "name": "red_leg_front_foot",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.92e-05,
+      "rect": [
+        0.2535,
+        0.5287,
+        0.369,
+        0.59
+      ]
+    },
+    {
+      "name": "red_leg_front_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.39e-05,
+      "rect": [
+        0.4375,
+        0.12,
+        0.525,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_leg_front_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.51e-05,
+      "rect": [
+        0.53,
+        0.12,
+        0.6175,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_leg_front_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.37e-05,
+      "rect": [
+        0.6225,
+        0.12,
+        0.71,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_leg_rear",
+      "role": "body_red",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0013452,
+      "rect": [
+        0.374,
+        0.5287,
+        0.4895,
+        0.59
+      ]
+    },
+    {
+      "name": "red_leg_rear_knee",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001989,
+      "rect": [
+        0.0125,
+        0.4625,
+        0.128,
+        0.5238
+      ]
+    },
+    {
+      "name": "red_leg_rear_ank",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 3.17e-05,
+      "rect": [
+        0.405,
+        0.346,
+        0.595,
+        0.3925
+      ]
+    },
+    {
+      "name": "red_leg_rear_foot",
+      "role": "body_red",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.92e-05,
+      "rect": [
+        0.133,
+        0.4625,
+        0.2485,
+        0.5238
+      ]
+    },
+    {
+      "name": "red_leg_rear_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.21e-05,
+      "rect": [
+        0.715,
+        0.12,
+        0.8025,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_leg_rear_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.32e-05,
+      "rect": [
+        0.8075,
+        0.12,
+        0.895,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_leg_rear_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.21e-05,
+      "rect": [
+        0.9,
+        0.12,
+        0.9875,
+        0.1688
+      ]
+    },
+    {
+      "name": "red_thigh_ring",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.25e-05,
+      "rect": [
+        0.601,
+        0.346,
+        0.791,
+        0.3925
+      ]
+    },
+    {
+      "name": "jade_head",
+      "role": "mask_jade",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0017926,
+      "rect": [
+        0.508,
+        0.785,
+        0.745,
+        0.99
+      ]
+    },
+    {
+      "name": "jade_eye_0",
+      "role": "eye_jade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.78e-05,
+      "rect": [
+        0.51,
+        0.737,
+        0.6245,
+        0.778
+      ]
+    },
+    {
+      "name": "jade_eye_1",
+      "role": "eye_jade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.78e-05,
+      "rect": [
+        0.6285,
+        0.737,
+        0.743,
+        0.778
+      ]
+    },
+    {
+      "name": "jade_crest_0",
+      "role": "crest_jade",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0003042,
+      "rect": [
+        0.756,
+        0.8655,
+        0.8685,
+        0.987
+      ]
+    },
+    {
+      "name": "jade_crest_1",
+      "role": "crest_jade",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0002281,
+      "rect": [
+        0.8745,
+        0.8655,
+        0.987,
+        0.987
+      ]
+    },
+    {
+      "name": "jade_crest_2",
+      "role": "crest_jade",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001289,
+      "rect": [
+        0.756,
+        0.738,
+        0.8685,
+        0.8595
+      ]
+    },
+    {
+      "name": "jade_crest_3",
+      "role": "crest_jade",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001305,
+      "rect": [
+        0.8745,
+        0.738,
+        0.987,
+        0.8595
+      ]
+    },
+    {
+      "name": "jade_neck",
+      "role": "body_jade",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003764,
+      "rect": [
+        0.5105,
+        0.6612,
+        0.626,
+        0.7225
+      ]
+    },
+    {
+      "name": "jade_torso",
+      "role": "body_jade",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0021524,
+      "rect": [
+        0.631,
+        0.6612,
+        0.7465,
+        0.7225
+      ]
+    },
+    {
+      "name": "jade_shldr_l",
+      "role": "body_jade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003342,
+      "rect": [
+        0.7515,
+        0.6612,
+        0.867,
+        0.7225
+      ]
+    },
+    {
+      "name": "jade_shldr_r",
+      "role": "body_jade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003342,
+      "rect": [
+        0.872,
+        0.6612,
+        0.9875,
+        0.7225
+      ]
+    },
+    {
+      "name": "jade_strap_l",
+      "role": "bronze",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001001,
+      "rect": [
+        0.797,
+        0.346,
+        0.987,
+        0.3925
+      ]
+    },
+    {
+      "name": "jade_strap_r",
+      "role": "bronze",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001001,
+      "rect": [
+        0.013,
+        0.2935,
+        0.203,
+        0.34
+      ]
+    },
+    {
+      "name": "jade_chest_ring",
+      "role": "bronze",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.57e-05,
+      "rect": [
+        0.209,
+        0.2935,
+        0.399,
+        0.34
+      ]
+    },
+    {
+      "name": "jade_waist_belt",
+      "role": "bronze",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001623,
+      "rect": [
+        0.405,
+        0.2935,
+        0.595,
+        0.34
+      ]
+    },
+    {
+      "name": "jade_arm_hi",
+      "role": "body_jade",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005532,
+      "rect": [
+        0.5105,
+        0.595,
+        0.626,
+        0.6562
+      ]
+    },
+    {
+      "name": "jade_arm_hi_cuff",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 2.31e-05,
+      "rect": [
+        0.601,
+        0.2935,
+        0.791,
+        0.34
+      ]
+    },
+    {
+      "name": "jade_arm_hi_palm",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.42e-05,
+      "rect": [
+        0.631,
+        0.595,
+        0.7465,
+        0.6562
+      ]
+    },
+    {
+      "name": "jade_arm_hi_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.06e-05,
+      "rect": [
+        0.4375,
+        0.0663,
+        0.525,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_arm_hi_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.01e-05,
+      "rect": [
+        0.53,
+        0.0663,
+        0.6175,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_arm_hi_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.9e-06,
+      "rect": [
+        0.6225,
+        0.0663,
+        0.71,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_arm_lo",
+      "role": "body_jade",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006081,
+      "rect": [
+        0.7515,
+        0.595,
+        0.867,
+        0.6562
+      ]
+    },
+    {
+      "name": "jade_arm_lo_cuff",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 2.31e-05,
+      "rect": [
+        0.797,
+        0.2935,
+        0.987,
+        0.34
+      ]
+    },
+    {
+      "name": "jade_arm_lo_palm",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.42e-05,
+      "rect": [
+        0.872,
+        0.595,
+        0.9875,
+        0.6562
+      ]
+    },
+    {
+      "name": "jade_arm_lo_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.07e-05,
+      "rect": [
+        0.715,
+        0.0663,
+        0.8025,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_arm_lo_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.03e-05,
+      "rect": [
+        0.8075,
+        0.0663,
+        0.895,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_arm_lo_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.9e-06,
+      "rect": [
+        0.9,
+        0.0663,
+        0.9875,
+        0.115
+      ]
+    },
+    {
+      "name": "jade_leg_front",
+      "role": "body_jade",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0016031,
+      "rect": [
+        0.5105,
+        0.5287,
+        0.626,
+        0.59
+      ]
+    },
+    {
+      "name": "jade_leg_front_knee",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001989,
+      "rect": [
+        0.631,
+        0.5287,
+        0.7465,
+        0.59
+      ]
+    },
+    {
+      "name": "jade_leg_front_ank",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 3.17e-05,
+      "rect": [
+        0.013,
+        0.241,
+        0.203,
+        0.2875
+      ]
+    },
+    {
+      "name": "jade_leg_front_foot",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.92e-05,
+      "rect": [
+        0.7515,
+        0.5287,
+        0.867,
+        0.59
+      ]
+    },
+    {
+      "name": "jade_leg_front_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.39e-05,
+      "rect": [
+        0.4375,
+        0.0125,
+        0.525,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_leg_front_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.51e-05,
+      "rect": [
+        0.53,
+        0.0125,
+        0.6175,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_leg_front_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.37e-05,
+      "rect": [
+        0.6225,
+        0.0125,
+        0.71,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_leg_rear",
+      "role": "body_jade",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0013452,
+      "rect": [
+        0.872,
+        0.5287,
+        0.9875,
+        0.59
+      ]
+    },
+    {
+      "name": "jade_leg_rear_knee",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001989,
+      "rect": [
+        0.5105,
+        0.4625,
+        0.626,
+        0.5238
+      ]
+    },
+    {
+      "name": "jade_leg_rear_ank",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 3.17e-05,
+      "rect": [
+        0.209,
+        0.241,
+        0.399,
+        0.2875
+      ]
+    },
+    {
+      "name": "jade_leg_rear_foot",
+      "role": "body_jade",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.92e-05,
+      "rect": [
+        0.631,
+        0.4625,
+        0.7465,
+        0.5238
+      ]
+    },
+    {
+      "name": "jade_leg_rear_claw_0",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.21e-05,
+      "rect": [
+        0.715,
+        0.0125,
+        0.8025,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_leg_rear_claw_1",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.32e-05,
+      "rect": [
+        0.8075,
+        0.0125,
+        0.895,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_leg_rear_claw_2",
+      "role": "talon",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.21e-05,
+      "rect": [
+        0.9,
+        0.0125,
+        0.9875,
+        0.0612
+      ]
+    },
+    {
+      "name": "jade_thigh_ring",
+      "role": "bronze",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.25e-05,
+      "rect": [
+        0.405,
+        0.241,
+        0.595,
+        0.2875
+      ]
+    },
+    {
+      "name": "shared_tail",
+      "role": "shared_tail",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0021691,
+      "rect": [
+        0.01,
+        0.01,
+        0.42,
+        0.225
+      ]
+    }
+  ]
+}

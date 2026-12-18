@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 534.51 286.58" width="534.51" height="286.58">
+<!-- sector-13 · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sector-13", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="sector-13-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="sector-13-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round"/>
+<g id="sector-13-line-1-layers"><use xlink:href="#sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="sector-13-line-2-layers"><use xlink:href="#sector-13-line-2" fill="#f2b21c"/></g>
+</svg>

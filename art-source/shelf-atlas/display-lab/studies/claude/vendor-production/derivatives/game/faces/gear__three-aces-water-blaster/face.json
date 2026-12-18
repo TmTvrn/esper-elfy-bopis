@@ -1,0 +1,143 @@
+{
+  "name": "face",
+  "title": "3 ACES SPLASH TRIPLE SPRAY",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "4fb873579998db0f9cd12a1432d97ee3213c21e44147060ea334085a2ac60910",
+    "bytes": 2064746,
+    "width": 1344,
+    "height": 756,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:20Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 208138,
+      "sha256": "016f606851739119a58d5b3eabe8334fb4e5c43d09f86056ecb4437311d22c36",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1127385,
+      "sha256": "87b662146926d2ae005975d0f2886dc5424ecf3e00e4d6c2e47e352ed7bdc631",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 69596,
+      "sha256": "b2f739097492358750cd6f6c27efdb416bc251f2ca9d467c2987a2c5d4da0044",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        112,
+        512,
+        288
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    }
+  ],
+  "job_id": "gear/three-aces-water-blaster",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": [
+      [
+        0,
+        0
+      ],
+      [
+        1344,
+        0
+      ],
+      [
+        1344,
+        756
+      ],
+      [
+        0,
+        756
+      ]
+    ]
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

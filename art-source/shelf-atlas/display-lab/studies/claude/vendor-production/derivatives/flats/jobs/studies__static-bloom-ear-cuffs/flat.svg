@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="304.40mm" height="291.02mm" viewBox="-15.00 -51.00 304.40 291.02">
+<title>studies/static-bloom-ear-cuffs flat · studies/static-bloom-ear-cuffs · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-51.00" width="304.40" height="291.02" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="151.51,197.69 151.40,196.55 151.40,3.45 151.51,2.31 151.89,1.07 152.50,-0.07 153.32,-1.08 154.33,-1.90 155.47,-2.51 156.71,-2.89 157.85,-3.00 187.74,-3.00 191.02,-30.33 191.16,-31.76 191.67,-33.45 192.50,-35.01 193.63,-36.37 194.99,-37.50 196.55,-38.33 198.24,-38.84 199.85,-39.00 228.95,-39.00 230.56,-38.84 232.25,-38.33 233.81,-37.50 235.17,-36.37 236.30,-35.01 237.13,-33.45 237.64,-31.76 237.78,-30.33 241.06,-3.00 270.95,-3.00 272.09,-2.89 273.33,-2.51 274.47,-1.90 275.48,-1.08 276.30,-0.07 276.91,1.07 277.29,2.31 277.40,3.45 277.40,196.55 277.29,197.69 276.91,198.93 276.30,200.07 275.48,201.08 274.47,201.90 273.33,202.51 272.09,202.89 270.95,203.00 157.85,203.00 156.71,202.89 155.47,202.51 154.33,201.90 153.32,201.08 152.50,200.07 151.89,198.93" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+  <polygon points="-2.89,197.69 -3.00,196.55 -3.00,3.45 -2.89,2.31 -2.51,1.07 -1.90,-0.07 -1.08,-1.08 -0.07,-1.90 1.07,-2.51 2.31,-2.89 3.45,-3.00 33.34,-3.00 36.62,-30.33 36.76,-31.76 37.27,-33.45 38.10,-35.01 39.23,-36.37 40.59,-37.50 42.15,-38.33 43.84,-38.84 45.45,-39.00 74.55,-39.00 76.16,-38.84 77.85,-38.33 79.41,-37.50 80.77,-36.37 81.90,-35.01 82.73,-33.45 83.24,-31.76 83.38,-30.33 86.66,-3.00 116.55,-3.00 117.69,-2.89 118.93,-2.51 120.07,-1.90 121.08,-1.08 121.90,-0.07 122.51,1.07 122.89,2.31 123.00,3.45 123.00,196.55 122.89,197.69 122.51,198.93 121.90,200.07 121.08,201.08 120.07,201.90 118.93,202.51 117.69,202.89 116.55,203.00 3.45,203.00 2.31,202.89 1.07,202.51 -0.07,201.90 -1.08,201.08 -1.90,200.07 -2.51,198.93" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-front"><rect x="-3" y="-3" width="126" height="206" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(60.00 100.00) rotate(0) translate(-60.00 -100.00)"><rect x="-3" y="-3" width="126" height="206" fill="#131840" /><image href="../../../faces/studies__static-bloom-ear-cuffs/face.png" xlink:href="../../../faces/studies__static-bloom-ear-cuffs/face.png" x="0.00" y="25.03" width="120.00" height="149.95" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-back"><rect x="151.4" y="-3" width="126" height="206" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(214.40 100.00) rotate(0) translate(-60.00 -100.00)"><rect x="-3" y="-3" width="126" height="206" fill="#0d1125" /></g></g>
+<g id="copy-back" transform="translate(214.40 100.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-30.25" y="78.96" width="60.50" height="11.13" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc313-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc313-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc313-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc313-study-mark-line-1-layers"><use xlink:href="#bc313-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc313-study-mark-line-2-layers"><use xlink:href="#bc313-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="93.14" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.44" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 120×200×30 game mm</tspan></text><svg viewBox="48.58 33.69 543.54 318.63" x="-38.50" y="-92.15" width="77.00" height="45.14" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__static-bloom-ear-cuffs/type.svg">
+
+
+<defs>
+<text id="bc314-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" font-style="italic" x="319.02" y="156.86" text-anchor="middle" xml:space="preserve">STATIC</text>
+<text id="bc314-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" font-style="italic" x="319.02" y="329.91" text-anchor="middle" xml:space="preserve">Bloom</text>
+</defs>
+
+<g id="bc314-type-line-1-layers"><use xlink:href="#bc314-type-line-1" fill="#ff5a5a" stroke="#ff5a5a" stroke-width="18" stroke-linejoin="round" /><use xlink:href="#bc314-type-line-1" fill="#cfd3d8" stroke="#cfd3d8" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc314-type-line-2-layers"><use xlink:href="#bc314-type-line-2" fill="#2a1a4a" stroke="#2a1a4a" stroke-width="20" stroke-linejoin="round" /><use xlink:href="#bc314-type-line-2" fill="#d8f52a" stroke="#d8f52a" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="16.02" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.23" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Clip on a Static Bloom cuff and light it</tspan><tspan x="0.00" dy="5.29">up. Wear one, or wear the pair.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="110.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="159.40" y="5.00" width="110.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M154.47,197.10 L154.40,196.40 L154.40,3.60 L154.47,2.90 L154.67,2.22 L155.01,1.60 L155.45,1.05 L156.00,0.61 L156.62,0.27 L157.30,0.07 L158.00,0.00 L190.40,0.00 L194.00,-30.00 L194.12,-31.17 L194.46,-32.30 L195.01,-33.33 L195.76,-34.24 L196.67,-34.99 L197.70,-35.54 L198.83,-35.88 L200.00,-36.00 L228.80,-36.00 L229.97,-35.88 L231.10,-35.54 L232.13,-34.99 L233.04,-34.24 L233.79,-33.33 L234.34,-32.30 L234.68,-31.17 L234.80,-30.00 L238.40,0.00 L270.80,0.00 L271.50,0.07 L272.18,0.27 L272.80,0.61 L273.35,1.05 L273.79,1.60 L274.13,2.22 L274.33,2.90 L274.40,3.60 L274.40,196.40 L274.33,197.10 L274.13,197.78 L273.79,198.40 L273.35,198.95 L272.80,199.39 L272.18,199.73 L271.50,199.93 L270.80,200.00 L158.00,200.00 L157.30,199.93 L156.62,199.73 L156.00,199.39 L155.45,198.95 L155.01,198.40 L154.67,197.78 L154.47,197.10 M0.07,197.10 L0.00,196.40 L0.00,3.60 L0.07,2.90 L0.27,2.22 L0.61,1.60 L1.05,1.05 L1.60,0.61 L2.22,0.27 L2.90,0.07 L3.60,0.00 L36.00,0.00 L39.60,-30.00 L39.72,-31.17 L40.06,-32.30 L40.61,-33.33 L41.36,-34.24 L42.27,-34.99 L43.30,-35.54 L44.43,-35.88 L45.60,-36.00 L74.40,-36.00 L75.57,-35.88 L76.70,-35.54 L77.73,-34.99 L78.64,-34.24 L79.39,-33.33 L79.94,-32.30 L80.28,-31.17 L80.40,-30.00 L84.00,0.00 L116.40,0.00 L117.10,0.07 L117.78,0.27 L118.40,0.61 L118.95,1.05 L119.39,1.60 L119.73,2.22 L119.93,2.90 L120.00,3.60 L120.00,196.40 L119.93,197.10 L119.73,197.78 L119.39,198.40 L118.95,198.95 L118.40,199.39 L117.78,199.73 L117.10,199.93 L116.40,200.00 L3.60,200.00 L2.90,199.93 L2.22,199.73 L1.60,199.39 L1.05,198.95 L0.61,198.40 L0.27,197.78 L0.07,197.10" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="71.50,-22.50 73.22,-22.16 74.68,-21.18 75.66,-19.72 76.00,-18.00 75.66,-16.28 74.68,-14.82 73.22,-13.84 71.50,-13.50 48.50,-13.50 46.78,-13.84 45.32,-14.82 44.34,-16.28 44.00,-18.00 44.34,-19.72 45.32,-21.18 46.78,-22.16 48.50,-22.50 54.38,-22.50 55.27,-23.43 56.31,-24.19 57.48,-24.74 58.72,-25.08 60.00,-25.20 61.28,-25.08 62.52,-24.74 63.69,-24.19 64.73,-23.43 65.62,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot" />
+  <polygon points="225.90,-22.50 227.62,-22.16 229.08,-21.18 230.06,-19.72 230.40,-18.00 230.06,-16.28 229.08,-14.82 227.62,-13.84 225.90,-13.50 202.90,-13.50 201.18,-13.84 199.72,-14.82 198.74,-16.28 198.40,-18.00 198.74,-19.72 199.72,-21.18 201.18,-22.16 202.90,-22.50 208.78,-22.50 209.67,-23.43 210.71,-24.19 211.88,-24.74 213.12,-25.08 214.40,-25.20 215.68,-25.08 216.92,-24.74 218.09,-24.19 219.13,-23.43 220.02,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot_back" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="225.35" style="font-family:sans-serif;font-size:4.27px;fill:#333">studies/static-bloom-ear-cuffs · </text>
+  <text x="-11.00" y="230.69" style="font-family:sans-serif;font-size:4.27px;fill:#333">W=120 H=200 bubble_depth=30 flange=8.0 hang=tab · mm</text>
+  <text x="-11.00" y="236.02" style="font-family:sans-serif;font-size:4.27px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

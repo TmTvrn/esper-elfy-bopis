@@ -1,0 +1,57 @@
+{
+ "job_id": "gear/pogoform-play-furniture",
+ "title": "Sofa to hideout",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+ "master_size": [
+  1344,
+  756
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/mark.png",
+ "output_size": [
+  966,
+  311
+ ],
+ "kind": "mark",
+ "mark": "plush Pogoform wordmark",
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+ "source_rect_xywh": [
+  190,
+  60,
+  970,
+  300
+ ],
+ "method": "tools/cutout.py grabcut",
+ "cutout_report": {
+  "mode": "grabcut",
+  "alpha_coverage_pct": 52.65,
+  "halo_ratio": 0.143,
+  "confidence": 0.614
+ },
+ "cutout_params": {
+  "feather": 0.7,
+  "pad": 16,
+  "rect": null,
+  "holes": "auto",
+  "tol": 0.0,
+  "min_speck": 48,
+  "shadow": "drop",
+  "choke": 0
+ },
+ "tool": "tools/workers/w9/facekit.py",
+ "notes": null,
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

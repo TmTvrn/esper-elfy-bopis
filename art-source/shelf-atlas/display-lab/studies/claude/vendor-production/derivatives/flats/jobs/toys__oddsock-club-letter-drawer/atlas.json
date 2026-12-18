@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/dieline.json",
+   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/flat.svg",
+   "sha256": "29410e3896b8c6a05ce4a3b1efdf451098182414dc16ef9f4879b369211e5e3f",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.png",
+   "sha256": "8f710e60981ed8f5038ae729009a55004b246eb6368a621897922577d14d17f2",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e3aa7c46ce122755907d3166d4fcd2680f47b14ccfe4fcad88e3ba46d9482689",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "b33259469c6a232a48e55fe799e1da1f6ea869f8dac961ed8d59822bb254b7ec",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5983,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.598 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.181152,
+    0.423828
+   ],
+   "uv_gl": [
+    0.003906,
+    0.576172,
+    0.181152,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    387,
+    8,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.188965,
+    0.003906,
+    0.51416,
+    0.423828
+   ],
+   "uv_gl": [
+    0.188965,
+    0.576172,
+    0.51416,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1069,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.521973,
+    0.003906,
+    0.699219,
+    0.423828
+   ],
+   "uv_gl": [
+    0.521973,
+    0.576172,
+    0.699219,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    884,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.431641,
+    0.329102,
+    0.851562
+   ],
+   "uv_gl": [
+    0.003906,
+    0.148438,
+    0.329102,
+    0.568359
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.336914,
+    0.431641,
+    0.662109,
+    0.608887
+   ],
+   "uv_gl": [
+    0.336914,
+    0.391113,
+    0.662109,
+    0.568359
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.669922,
+    0.431641,
+    0.995117,
+    0.608887
+   ],
+   "uv_gl": [
+    0.669922,
+    0.391113,
+    0.995117,
+    0.568359
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 417,
+   "H": 538,
+   "D": 227,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 158.9,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:39:25Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddsock-club-letter-drawer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

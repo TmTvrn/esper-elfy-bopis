@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "FOAM LINE ROLL TRACK",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
+    "bytes": 2052417,
+    "width": 957,
+    "height": 1243,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:42Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 194924,
+      "sha256": "758a73f6c37891c26ddbb23100a97b3e66b7590e1624e9a9e7e67eaf9c9440f9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        118,
+        0,
+        788,
+        1024
+      ],
+      "uv": [
+        0.115234,
+        0.0,
+        0.884766,
+        1.0
+      ],
+      "aspect_h_over_w": 1.299492
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1301101,
+      "sha256": "5bc6a854f1f6fdeaaabbf01cc401f43d1769d37b2a487586af8e09a6e11e2e94",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        118,
+        0,
+        788,
+        1024
+      ],
+      "uv": [
+        0.115234,
+        0.0,
+        0.884766,
+        1.0
+      ],
+      "aspect_h_over_w": 1.299492
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51716,
+      "sha256": "6634273cc831b38f12878ecb5aee21334e2318ac8775f38e763bbc2d18420b36",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        59,
+        0,
+        394,
+        512
+      ],
+      "uv": [
+        0.115234,
+        0.0,
+        0.884766,
+        1.0
+      ],
+      "aspect_h_over_w": 1.299492
+    }
+  ],
+  "job_id": "gear/foamline-foam-track",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "note": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "job_id": "studies/junk-ops-cloud-stack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+  "neighbors": [
+    "derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
+    "derivatives/faces/gear__bloblight-lamp-pair/face.png"
+  ],
+  "neighbor_source": "other-jobs",
+  "output_px": [
+    1730,
+    798
+  ],
+  "status": "ready",
+  "worker": "W2"
+}

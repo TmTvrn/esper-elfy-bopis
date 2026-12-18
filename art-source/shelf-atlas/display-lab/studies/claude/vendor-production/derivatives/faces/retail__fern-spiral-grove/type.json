@@ -1,0 +1,82 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/type.svg",
+  "output_size": [
+    461.88,
+    183.81
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 500,
+      "italic": false,
+      "file": "InterDisplay-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Glowcurl",
+    "WALL PUZZLE"
+  ],
+  "spec": {
+    "name": "glowcurl",
+    "lines": [
+      {
+        "text": "Glowcurl",
+        "font": "Inter Display",
+        "weight": 700,
+        "size": 96,
+        "tracking": 0.0,
+        "case": "as-is",
+        "fill": "#3e3226"
+      },
+      {
+        "text": "Wall puzzle",
+        "font": "Inter Display",
+        "weight": 500,
+        "size": 32,
+        "tracking": 0.25,
+        "case": "upper",
+        "fill": "#5c8a3a"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Bold sans as printed on the kraft box; product line from the queue title.",
+      "job": "retail/fern-spiral-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#c9a77c",
+      "stroke": "#8d6b45",
+      "stroke_width": 3,
+      "rx": 6
+    }
+  },
+  "spec_sha256": "08991d4bd3d2b9666920b2bd0a868c3785b1df6a58e19199c2d5aac9253607b3",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Bold sans as printed on the kraft box; product line from the queue title.",
+  "job_id": "retail/fern-spiral-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+}

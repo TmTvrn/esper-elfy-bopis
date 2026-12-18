@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="336.0mm" height="144.0mm" viewBox="-15.0 -15.0 336.0 144.0">
+<title>Embercup · everyday tin · flat · provisional size · game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.0" y="-15.0" width="336.0" height="144.0" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <rect x="-3.00" y="-3.00" width="43.25" height="93.00" fill="#5a2418"/>
+  <rect x="34.25" y="-3.00" width="80.50" height="93.00" fill="#5a2418"/>
+  <rect x="108.75" y="-3.00" width="80.50" height="93.00" fill="#5a2418"/>
+  <rect x="183.25" y="-3.00" width="80.50" height="93.00" fill="#5a2418"/>
+  <rect x="257.75" y="-3.00" width="43.25" height="93.00" fill="#5a2418"/>
+  <image id="face" x="101.33" y="0.00" width="95.34" height="87.00" preserveAspectRatio="none" href="../../../faces/retail__nutricoven-embercup/face.png"/>
+  <image id="type" x="40.25" y="34.27" width="59.08" height="18.46" href="../../../faces/retail__nutricoven-embercup/type-outlined.svg"/>
+  <text id="copy" x="228.21" y="13.00" font-family="Inter, sans-serif" font-size="5.00" fill="#f2dcb6" text-anchor="middle"><tspan x="228.21" dy="0.00">Spiced cocoa for a</tspan><tspan x="228.21" dy="6.25">stargazing family&#x27;s</tspan><tspan x="228.21" dy="6.25">pantry. Stir a</tspan><tspan x="228.21" dy="6.25">spoonful into a warm</tspan><tspan x="228.21" dy="6.25">mug.</tspan></text>
+  <text id="size" x="228.21" y="78.00" font-family="Inter, sans-serif" font-size="3.00" fill="#f2dcb6" text-anchor="middle">Provisional size: tin 95 mm across, wrap 87 mm tall (game mm)</text>
+</g>
+<g id="dieline-layers">
+
+
+
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="309.00,90.00 -3.00,90.00 -3.00,-3.00 309.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="27.25" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="42.25" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="116.75" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="191.25" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="265.75" y="5.00" width="27.25" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="298.00,0.00 306.00,0.00 306.00,87.00 298.00,87.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M306.00,87.00 L0.00,87.00 L0.00,0.00 L306.00,0.00 L306.00,87.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="37.25,0.00 37.25,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="111.75,0.00 111.75,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="186.25,0.00 186.25,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="260.75,0.00 260.75,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="113.56" style="font-family:sans-serif;font-size:4.58px;fill:#333">Embercup · everyday tin · provisional</text>
+  <text x="-11.00" y="119.28" style="font-family:sans-serif;font-size:4.58px;fill:#333">circumference=298.0 H=87.0 dia=95.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="125.00" style="font-family:sans-serif;font-size:4.58px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</g>
+</svg>

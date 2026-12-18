@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Cryptid DEPARTMENT",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/mark.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "0e5bdae49dcbd73e6fee0074428ba5db9fbc32d45ba58c9c495ede1fc899eed2",
+    "bytes": 136738,
+    "width": 233,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:46Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 316970,
+      "sha256": "2262842747d65d2df4e08a5d35cf78aeb758df44998978a7487f3d2433896804",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        33,
+        1024,
+        958
+      ],
+      "uv": [
+        0.0,
+        0.032227,
+        1.0,
+        0.967773
+      ],
+      "aspect_h_over_w": 0.935547
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1039443,
+      "sha256": "bf5a720effae3c2fe397de846a405c9edc38a33a0f1d5557b92a7945af63e7c6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        33,
+        1024,
+        958
+      ],
+      "uv": [
+        0.0,
+        0.032227,
+        1.0,
+        0.967773
+      ],
+      "aspect_h_over_w": 0.935547
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 131432,
+      "sha256": "b4f419c328b10890cbadbb15e5c071994b32f97d3493d554a9a74751950c4478",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        16,
+        512,
+        479
+      ],
+      "uv": [
+        0.0,
+        0.033203,
+        1.0,
+        0.96875
+      ],
+      "aspect_h_over_w": 0.935547
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    233,
+    218
+  ],
+  "job_id": "toys/cryptid-department-evidence",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "A case of missing footprints"
+  }
+}

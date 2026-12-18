@@ -78,7 +78,7 @@ function build({put,box,figure,art,logo,label}){
     box(u,1.143,1.258,.084,.597,.051,ink)
     baton(u,1.136,1.319,.354,0)
     for(const s of [-1,1])box(u,1.136+s*.06,1.31,.091,.022,.103,edge)
-    const offset=model==='hollow_dray'?.036:model==='maul_granite'?-.024:-side*.052
+    const offset=model==='hollow_dray'?.023:model==='maul_granite'?-.024:-side*.052
     figure(model,x+offset,.86,model==='hollow_dray'?1.058:1.145,size,angle)
   })
   shelf(1.71,.171,white)

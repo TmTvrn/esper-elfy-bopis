@@ -1,0 +1,25 @@
+{
+ "font": "Inter Display",
+ "weight": 800,
+ "case": "as-is",
+ "fill": "#1a181e",
+ "tracking": -0.01,
+ "lines": [
+  {
+   "text": "Ghost",
+   "size": 120
+  },
+  {
+   "text": "Cream",
+   "size": 120,
+   "gap": 6
+  }
+ ],
+ "name": "type",
+ "source": {
+  "board": "treats",
+  "proposed_use": "Ghost Cream",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.txt",
+  "notes": "Heavy friendly grotesk, two stacked lines, black on the white cup, as printed. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png."
+ }
+}

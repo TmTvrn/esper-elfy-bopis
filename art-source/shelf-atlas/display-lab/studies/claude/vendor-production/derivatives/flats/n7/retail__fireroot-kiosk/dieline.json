@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 377.0,
+  "H": 77.0,
+  "dia": 120.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  415.0,
+  138.94
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    47.12,
+    77.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    53.12,
+    83.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    37.12,
+    67.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    47.12,
+    0,
+    94.25,
+    77.0
+   ],
+   "bleed_rect": [
+    44.12,
+    -3.0,
+    100.25,
+    83.0
+   ],
+   "safe_rect": [
+    52.12,
+    5.0,
+    84.25,
+    67.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    141.38,
+    0,
+    94.25,
+    77.0
+   ],
+   "bleed_rect": [
+    138.38,
+    -3.0,
+    100.25,
+    83.0
+   ],
+   "safe_rect": [
+    146.38,
+    5.0,
+    84.25,
+    67.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    235.62,
+    0,
+    94.25,
+    77.0
+   ],
+   "bleed_rect": [
+    232.62,
+    -3.0,
+    100.25,
+    83.0
+   ],
+   "safe_rect": [
+    240.62,
+    5.0,
+    84.25,
+    67.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    329.88,
+    0,
+    47.12,
+    77.0
+   ],
+   "bleed_rect": [
+    326.88,
+    -3.0,
+    53.12,
+    83.0
+   ],
+   "safe_rect": [
+    334.88,
+    5.0,
+    37.12,
+    67.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    377.0,
+    0,
+    8.0,
+    77.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    47.12,
+    0,
+    0.0,
+    77.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    141.38,
+    0,
+    0.0,
+    77.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    235.62,
+    0,
+    0.0,
+    77.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    329.88,
+    0,
+    0.0,
+    77.0
+   ]
+  }
+ ],
+ "cut_length_mm": 924.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "377",
+   "--h",
+   "77",
+   "--dia",
+   "120",
+   "--title",
+   "Fireroot pickles \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__fireroot-kiosk/dieline.svg"
+  ]
+ }
+}

@@ -1,0 +1,725 @@
+{
+  "asset": "antennarch",
+  "display_name": "Antennarch",
+  "gallery_source": 337,
+  "category": "Marionettes",
+  "home": "marionettes",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.577,
+  "glass_nodes": 0,
+  "model": "antennarch",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "antennarch",
+  "expected_assemblies": 1,
+  "triangles": 1380,
+  "raw_gltf_vertices": 3521,
+  "welded_1e5_vertices": 782,
+  "welded_1e5_connected_shells": 46,
+  "materials": 1,
+  "material_names": [
+    "M_Antennarch"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "antennarch",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.426654,
+    -0.128336,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.426654,
+    0.128336,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.853309,
+    0.256671,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 782,
+    "welded_shells": 46,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.934099,
+    "min_dot_corner": 0.67254,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1635740,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/antennarch/antennarch.glb",
+      "  1380 triangles, 3521 positions, 3521 normals, 3521 UV0",
+      "  Mesh-local XYZ [-0.426654, 0, -0.128336] to [0.426654, 1, 0.128336], size [0.853309, 1, 0.256671]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS antennarch 1380 triangles 46 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3198,
+    "new_triangles": 1380,
+    "triangle_reduction_pct": 56.85,
+    "original_dims_blender_xyz": [
+      0.8408,
+      0.4052,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.853309,
+      0.256671,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_dome",
+      "role": "parchment_dome",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0024731,
+      "rect": [
+        0.014,
+        0.7662,
+        0.2136,
+        0.986
+      ]
+    },
+    {
+      "name": "head_face",
+      "role": "plum_burgundy",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0014944,
+      "rect": [
+        0.2291,
+        0.7662,
+        0.3967,
+        0.986
+      ]
+    },
+    {
+      "name": "eye_0",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.2e-06,
+      "rect": [
+        0.014,
+        0.014,
+        0.1352,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_1",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.4e-06,
+      "rect": [
+        0.1507,
+        0.014,
+        0.272,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_2",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.8e-06,
+      "rect": [
+        0.2875,
+        0.014,
+        0.4087,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_3",
+      "role": "glow_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.44e-05,
+      "rect": [
+        0.4242,
+        0.014,
+        0.5758,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_4",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.8e-06,
+      "rect": [
+        0.5913,
+        0.014,
+        0.7125,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_5",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.4e-06,
+      "rect": [
+        0.728,
+        0.014,
+        0.8493,
+        0.1059
+      ]
+    },
+    {
+      "name": "eye_6",
+      "role": "glow_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.2e-06,
+      "rect": [
+        0.8648,
+        0.014,
+        0.986,
+        0.1059
+      ]
+    },
+    {
+      "name": "ant_0",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.07e-05,
+      "rect": [
+        0.014,
+        0.1215,
+        0.1082,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_1",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.11e-05,
+      "rect": [
+        0.1237,
+        0.1215,
+        0.2179,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_2",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.15e-05,
+      "rect": [
+        0.2334,
+        0.1215,
+        0.3277,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_3",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.19e-05,
+      "rect": [
+        0.3432,
+        0.1215,
+        0.4374,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_4",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.21e-05,
+      "rect": [
+        0.4529,
+        0.1215,
+        0.5471,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_5",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.19e-05,
+      "rect": [
+        0.5626,
+        0.1215,
+        0.6568,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_6",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.15e-05,
+      "rect": [
+        0.6723,
+        0.1215,
+        0.7666,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_7",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.11e-05,
+      "rect": [
+        0.7821,
+        0.1215,
+        0.8763,
+        0.2464
+      ]
+    },
+    {
+      "name": "ant_8",
+      "role": "antenna_crown",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.07e-05,
+      "rect": [
+        0.8918,
+        0.1215,
+        0.986,
+        0.2464
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "plum_burgundy",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.14e-05,
+      "rect": [
+        0.9002,
+        0.262,
+        0.986,
+        0.3968
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "torso_cuirass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0016196,
+      "rect": [
+        0.014,
+        0.5858,
+        0.1366,
+        0.7506
+      ]
+    },
+    {
+      "name": "collar_r",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001328,
+      "rect": [
+        0.2902,
+        0.5858,
+        0.3915,
+        0.7506
+      ]
+    },
+    {
+      "name": "collar_l",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001177,
+      "rect": [
+        0.407,
+        0.5858,
+        0.5082,
+        0.7506
+      ]
+    },
+    {
+      "name": "pauldron_r",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002419,
+      "rect": [
+        0.5237,
+        0.5858,
+        0.6303,
+        0.7506
+      ]
+    },
+    {
+      "name": "pauldron_l",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002602,
+      "rect": [
+        0.6458,
+        0.5858,
+        0.7525,
+        0.7506
+      ]
+    },
+    {
+      "name": "tabard",
+      "role": "royal_tabard",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002336,
+      "rect": [
+        0.1521,
+        0.5858,
+        0.2747,
+        0.7506
+      ]
+    },
+    {
+      "name": "fauld_r",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001684,
+      "rect": [
+        0.768,
+        0.5858,
+        0.8692,
+        0.7506
+      ]
+    },
+    {
+      "name": "fauld_l",
+      "role": "parchment_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001755,
+      "rect": [
+        0.8847,
+        0.5858,
+        0.986,
+        0.7506
+      ]
+    },
+    {
+      "name": "cloak_r",
+      "role": "cloak_panel",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0014662,
+      "rect": [
+        0.4122,
+        0.7662,
+        0.5958,
+        0.986
+      ]
+    },
+    {
+      "name": "cloak_l",
+      "role": "cloak_panel",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0015133,
+      "rect": [
+        0.6113,
+        0.7662,
+        0.7949,
+        0.986
+      ]
+    },
+    {
+      "name": "cloak_back",
+      "role": "cloak_panel",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0025655,
+      "rect": [
+        0.8104,
+        0.7662,
+        0.986,
+        0.986
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "arm_cuffed",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002267,
+      "rect": [
+        0.014,
+        0.4124,
+        0.1233,
+        0.5702
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "plum_burgundy",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001514,
+      "rect": [
+        0.2636,
+        0.4124,
+        0.3784,
+        0.5702
+      ]
+    },
+    {
+      "name": "fin_r0",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.77e-05,
+      "rect": [
+        0.014,
+        0.262,
+        0.1093,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_r1",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.1e-05,
+      "rect": [
+        0.1248,
+        0.262,
+        0.2201,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_r2",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.91e-05,
+      "rect": [
+        0.2356,
+        0.262,
+        0.3308,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_r3",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.82e-05,
+      "rect": [
+        0.3463,
+        0.262,
+        0.4416,
+        0.3968
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "arm_cuffed",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001971,
+      "rect": [
+        0.1388,
+        0.4124,
+        0.2481,
+        0.5702
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "plum_burgundy",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001862,
+      "rect": [
+        0.3939,
+        0.4124,
+        0.5086,
+        0.5702
+      ]
+    },
+    {
+      "name": "fin_l0",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.88e-05,
+      "rect": [
+        0.4571,
+        0.262,
+        0.5524,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_l1",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.15e-05,
+      "rect": [
+        0.5679,
+        0.262,
+        0.6632,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_l2",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.4e-05,
+      "rect": [
+        0.6787,
+        0.262,
+        0.774,
+        0.3968
+      ]
+    },
+    {
+      "name": "fin_l3",
+      "role": "finger_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.16e-05,
+      "rect": [
+        0.7895,
+        0.262,
+        0.8847,
+        0.3968
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "leg_needle",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0004203,
+      "rect": [
+        0.5241,
+        0.4124,
+        0.6334,
+        0.5702
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "parchment_armor",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001042,
+      "rect": [
+        0.7738,
+        0.4124,
+        0.8721,
+        0.5702
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "leg_needle",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0004264,
+      "rect": [
+        0.6489,
+        0.4124,
+        0.7583,
+        0.5702
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "parchment_armor",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001091,
+      "rect": [
+        0.8876,
+        0.4124,
+        0.986,
+        0.5702
+      ]
+    }
+  ]
+}

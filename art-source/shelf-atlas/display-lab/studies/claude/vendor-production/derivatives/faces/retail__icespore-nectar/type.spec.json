@@ -1,0 +1,18 @@
+{
+ "font": "Inter",
+ "weight": 700,
+ "fill": "#eef3ff",
+ "outline": {
+  "color": "#3a1f7a",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "ICESPORE",
+   "case": "upper",
+   "size": 110,
+   "tracking": 0.28
+  }
+ ],
+ "name": "type"
+}

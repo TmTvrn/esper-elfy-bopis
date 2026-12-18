@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "Jelly milk Jelly Drink Pudding Cup",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "e6d796d9fa4230f9263839dd059b437e86fd7ec8eed6ec5c9a0a8b61ac2c0ac2",
+    "bytes": 275909,
+    "width": 557,
+    "height": 277,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:21Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 129110,
+      "sha256": "17aeb2c2ab7f40ce736d8211bfd32e239107a969d77ea31df353547581059655",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        1,
+        1024,
+        509
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        0.998047
+      ],
+      "aspect_h_over_w": 0.49707
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 710749,
+      "sha256": "1e0dcef3d31f02fd84d62ef5b82401a3af6da58dda695af98b1f5c63ac4bf6fb",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        1,
+        1024,
+        509
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        0.998047
+      ],
+      "aspect_h_over_w": 0.49707
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 56110,
+      "sha256": "c103344fcb1c5d34a147309884f5b05c952ef34d632af5d45df4fa161ee5bace",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        0,
+        512,
+        255
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.498047
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    557,
+    277
+  ],
+  "job_id": "retail/jelly-milk-side-menu",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e09da821077b2273354bf0a0b88c7c73c9c2f0e37963bb4c5fbaa767ff7db97f",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "food",
+    "title": "Drink and pudding menu",
+    "note": null
+  }
+}

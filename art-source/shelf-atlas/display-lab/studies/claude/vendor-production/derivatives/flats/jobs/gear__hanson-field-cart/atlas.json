@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/dieline.json",
+   "sha256": "faf03095d06a9dfe5fcd78ffeb9552e10f025b4a3b00fee81cffbae87f2ce609",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/flat.svg",
+   "sha256": "e184785b3295cd12c708031e159fd998fb9ec0be9c662ab34aec3d08fc4af8eb",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/face.png",
+   "sha256": "03b09090850c941a7fd13595c55975edc41f1c357684fbad822007f65d201ab9",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "3604038c28942738e805f45a3e594fe9e3aaec56acc099257e7afd9d18f3f792",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.354,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.354 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    588,
+    706
+   ],
+   "size_mm": [
+    250.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.291016,
+    0.348633
+   ],
+   "uv_gl": [
+    0.003906,
+    0.651367,
+    0.291016,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    612,
+    8,
+    942,
+    706
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.298828,
+    0.003906,
+    0.758789,
+    0.348633
+   ],
+   "uv_gl": [
+    0.298828,
+    0.651367,
+    0.758789,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    730,
+    588,
+    706
+   ],
+   "size_mm": [
+    250.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.356445,
+    0.291016,
+    0.701172
+   ],
+   "uv_gl": [
+    0.003906,
+    0.298828,
+    0.291016,
+    0.643555
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    612,
+    730,
+    942,
+    706
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.298828,
+    0.356445,
+    0.758789,
+    0.701172
+   ],
+   "uv_gl": [
+    0.298828,
+    0.298828,
+    0.758789,
+    0.643555
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1452,
+    942,
+    588
+   ],
+   "size_mm": [
+    400.0,
+    250.0
+   ],
+   "uv": [
+    0.003906,
+    0.708984,
+    0.463867,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.463867,
+    0.291016
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    966,
+    1452,
+    942,
+    588
+   ],
+   "size_mm": [
+    400.0,
+    250.0
+   ],
+   "uv": [
+    0.47168,
+    0.708984,
+    0.931641,
+    0.996094
+   ],
+   "uv_gl": [
+    0.47168,
+    0.003906,
+    0.931641,
+    0.291016
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 300.0,
+   "D": 250.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 175.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:09Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

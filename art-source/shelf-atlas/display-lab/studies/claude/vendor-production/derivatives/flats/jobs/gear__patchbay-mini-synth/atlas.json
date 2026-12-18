@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/dieline.json",
+   "sha256": "e822df5524c881a750647e56060b3e8806dd1a69dbbed30558e5042f816037d6",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/flat.svg",
+   "sha256": "c53f41afaf817c034c64dc3ec399fd088329cc2916d683b4366e5e48f75d9e3e",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+   "sha256": "0da44d1795f42ad7cb474ddc513706adbc5034fd3b770c009f25f1c507b01408",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "f0bd8c4686869106f2fc66b30f4459c65151cf8495823d2bba8ba49e67b7516c",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.7783,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.778 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    120,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.166504,
+    0.410645
+   ],
+   "uv_gl": [
+    0.003906,
+    0.589355,
+    0.166504,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    357,
+    8,
+    1000,
+    833
+   ],
+   "size_mm": [
+    360,
+    300
+   ],
+   "uv": [
+    0.174316,
+    0.003906,
+    0.662598,
+    0.410645
+   ],
+   "uv_gl": [
+    0.174316,
+    0.589355,
+    0.662598,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1373,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    120,
+    300
+   ],
+   "uv": [
+    0.67041,
+    0.003906,
+    0.833008,
+    0.410645
+   ],
+   "uv_gl": [
+    0.67041,
+    0.589355,
+    0.833008,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    857,
+    1000,
+    833
+   ],
+   "size_mm": [
+    360,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.418457,
+    0.492188,
+    0.825195
+   ],
+   "uv_gl": [
+    0.003906,
+    0.174805,
+    0.492188,
+    0.581543
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1024,
+    857,
+    1000,
+    333
+   ],
+   "size_mm": [
+    360,
+    120
+   ],
+   "uv": [
+    0.5,
+    0.418457,
+    0.988281,
+    0.581055
+   ],
+   "uv_gl": [
+    0.5,
+    0.418945,
+    0.988281,
+    0.581543
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1706,
+    1000,
+    333
+   ],
+   "size_mm": [
+    360,
+    120
+   ],
+   "uv": [
+    0.003906,
+    0.833008,
+    0.492188,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.492188,
+    0.166992
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 360,
+   "H": 300,
+   "D": 120,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:20Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

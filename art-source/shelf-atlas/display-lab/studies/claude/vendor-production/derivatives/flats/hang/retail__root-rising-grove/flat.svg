@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="524.00mm" height="116.00mm" viewBox="0 0 524.00 116.00">
+<title>retail/root-rising-grove · wrap band · Provisional size 518 × 100 mm band on a 160 mm roll</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="bleed-wrap"><path transform="translate(3.00 3.00)" d="M-3.00 -3.00 L521.00 -3.00 L521.00 103.00 L-3.00 103.00 Z"/></clipPath><g id="art-wrap" clip-path="url(#bleed-wrap)"><rect x="0.00" y="0.00" width="524.00" height="106.00" fill="#6f6a3c"/><g transform="translate(262.00 53.00) rotate(0) translate(-259.00 -50.00)"><rect x="203.50" y="0" width="96.00" height="100" fill="#efe6d2"/><image href="../../../faces/retail__root-rising-grove/face.png" xlink:href="../../../faces/retail__root-rising-grove/face.png" x="210.88" y="4.00" width="81.24" height="92.00" preserveAspectRatio="none"/><svg x="75.50" y="15.57" width="118.00" height="28.86" viewBox="1.77 0.58 712.23 174.21">
+
+
+<defs>
+<text id="t2-root-rising-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="84" font-weight="500" letter-spacing="5.04" x="357.88" y="94.61" text-anchor="middle" xml:space="preserve">ROOT &amp; RISING</text>
+<text id="t2-root-rising-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="34" font-weight="400" letter-spacing="10.2" x="357.88" y="132.27" text-anchor="middle" xml:space="preserve">PLAY RUG</text>
+</defs>
+<rect id="t2-badge" x="5.5" y="5.5" width="704.77" height="164.85" rx="6" fill="#efe6d6" stroke="#c9b79a" stroke-width="3" stroke-linejoin="round"/>
+<g id="t2-root-rising-line-1-layers"><use xlink:href="#t2-root-rising-line-1" fill="#3b332e"/></g>
+<g id="t2-root-rising-line-2-layers"><use xlink:href="#t2-root-rising-line-2" fill="#a45a3c"/></g>
+</svg><image href="../../../faces/retail__root-rising-grove/mark.png" xlink:href="../../../faces/retail__root-rising-grove/mark.png" x="119.18" y="54.00" width="28.65" height="40.00" preserveAspectRatio="none"/><text id="copy" x="368.50" y="22.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.40" font-weight="500" font-style="italic" fill="#f6f0e4"><tspan x="368.50" dy="0">A reversible rug that doubles as a path game: follow a</tspan><tspan x="368.50" dy="4.49">branching root to its matching leaf.</tspan></text><text x="368.50" y="82.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.30" font-weight="600" fill="#f6f0e4"><tspan x="368.50" dy="0">Provisional size 518 × 100 mm band on a 160 mm roll</tspan></text><svg x="345.50" y="85.00" width="46.00" height="7.75" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="sm4-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="sm4-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="sm4-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="sm4-study-mark-line-1-layers"><use xlink:href="#sm4-study-mark-line-1" fill="#c02c46"/></g>
+<g id="sm4-study-mark-line-2-layers"><use xlink:href="#sm4-study-mark-line-2" fill="#c02c46"/></g>
+</svg><rect x="503.00" y="0" width="15.00" height="100" fill="#ffffff" opacity="0.0"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe">
+<rect x="6.00" y="6.00" width="512.00" height="94.00" style="fill:none;stroke:#2e3192;stroke-width:0.2;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+<path id="cut-wrap" style="fill:none;stroke:#e4002b;stroke-width:0.35" transform="translate(3.00 3.00)" d="M0.00 0.00 L518.00 0.00 L518.00 100.00 L0.00 100.00 Z"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info">
+<text x="2.00" y="112.00" text-anchor="start" font-family="Inter, sans-serif" font-size="2.60" font-weight="400" fill="#555555"><tspan x="2.00" dy="0">retail/root-rising-grove · wrap band · Provisional size 518 × 100 mm band on a 160 mm roll</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+{
+  "job_id": "retail/calyx-orbit-rings",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__calyx-orbit-rings/hoop.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-rings.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "082d6866f59ed04da725e2699837d2b7c52de09ed673b0e3fd62885d50cd49fe",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1184,
+    1279
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "orbit",
+    "note": "Two Phases box centered on the lower shelf.",
+    "title": "Two phases · ring pair"
+  },
+  "status": "ready",
+  "method": "rose-gold and enamel key (G>80, R>140) inside an annulus around the hoop, excluding the cream wedge; small holes closed; the part hidden behind the wedge is completed by point reflection of the visible hoop through the best self-matching centre (scratch hoop.py)",
+  "params": {
+    "reflection_centre": [
+      621.0,
+      565.0
+    ],
+    "reflection_overlap_score": 0.7477520524738283,
+    "ellipse_center": [
+      621.0,
+      565.0
+    ],
+    "ellipse_axes": [
+      1070.0,
+      1070.0
+    ],
+    "ellipse_angle": 0,
+    "wedge_polygon": [
+      [
+        395,
+        640
+      ],
+      [
+        852,
+        640
+      ],
+      [
+        1254,
+        1236
+      ],
+      [
+        1254,
+        1254
+      ],
+      [
+        0,
+        1254
+      ],
+      [
+        0,
+        1232
+      ]
+    ],
+    "bbox": [
+      63,
+      29,
+      1166,
+      1101
+    ],
+    "canvas": [
+      1184,
+      1279
+    ]
+  },
+  "face": "large enamel-inset hoop from Two Phases, closed, on transparency; canvas matches hoop-shadow.png"
+}

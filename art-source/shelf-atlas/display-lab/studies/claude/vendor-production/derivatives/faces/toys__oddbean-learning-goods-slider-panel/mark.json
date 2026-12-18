@@ -1,0 +1,55 @@
+{
+ "job_id": "toys/oddbean-learning-goods-slider-panel",
+ "title": "Letter sliders",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+ "master_size": [
+  1344,
+  756
+ ],
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/mark.png",
+ "output_size": [
+  1205,
+  330
+ ],
+ "kind": "mark",
+ "mark": "Oddbean letter toys",
+ "mark_params": {
+  "rect": [
+   70,
+   185,
+   1205,
+   330
+  ],
+  "mode": "sat",
+  "s_min": 95,
+  "keep_frac": 0.02,
+  "hole_max": 0.01
+ },
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+ "source_rect_xywh": [
+  70,
+  185,
+  1205,
+  330
+ ],
+ "method": "HSV saturation mask, holes filled, largest components",
+ "cutout_report": null,
+ "cutout_params": null,
+ "tool": "tools/workers/w9/facekit.py",
+ "notes": null,
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

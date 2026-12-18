@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-bloblight
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-suspended-blobs.png
+
+Prompt
+A solitary experimental BlobLight table lamp, photographed on warm chalky cream plaster with a softly defocused aubergine wall. Square luminous still life, low 3/4 view, the entire lamp filling 80% of the height. In the first reference isolate the left lamp only and retain its exact slightly lopsided, squat pear-shaped loop, generous punched-through circular hole, and compact cylindrical bronze foot. The third image also shows its silhouette. Through the open middle you must clearly see the same dark aubergine wall as behind the lamp.
+Change the loop to colorless, water-clear, seamless blown glass, whose hollow wall is filled with a perfectly clear suspension. Inside that chamber place exactly three big, smooth translucent drops. One low large plump tangerine bean nestled on our left, one medium deep cobalt oval on the right, one smaller blue oval climbing above it on the right. Leave broad transparent gaps, including the whole crown with only a handful of barely visible pinprick air bubbles. All colored drops are enclosed within the glass wall. Study just the LAST reference for the convincing fluid lensing and inversion of the far wall through these drops. Nothing crossing the central opening. Skim a very thin unbroken rim of warm light around the inside of the hole. Accurately restrained white strip reflections on the outer glass, soft golden pool on the cream surface, just one small reflected cobalt patch by the foot. Place a tiny precision inlay of the second reference's colorful rounded lettering reading exactly "BlobLight" on the bronze base, uppercase L. No giant logo, no initials or artist text, no web design, room props, people or more lamps.
+
+Original master · 1254 × 1254 px · native, no upscaling

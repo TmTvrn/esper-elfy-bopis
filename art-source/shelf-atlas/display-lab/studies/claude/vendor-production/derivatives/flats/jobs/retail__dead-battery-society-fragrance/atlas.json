@@ -1,0 +1,173 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/dieline.json",
+   "sha256": "2057ec70cfff7f60fe703a2f876cb98a95e762b413864e37d30b9393b4dbf09d",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/flat.svg",
+   "sha256": "349edfcecf49e57f4b0d8261493befdc21312dec459e0236490bfbcb3dda8fb9",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/face.png",
+   "sha256": "fe379bf3b3329359706075f2608076e9c9c105ef1899ca726c73b4495e38d339",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "5238d89656dfbf91adc5a6ab694796e5b7f9657b8a158b5f963f855fd80e42a3",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 12.9295,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 12.929 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    938,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    938,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 78.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:36:06Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

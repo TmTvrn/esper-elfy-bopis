@@ -1,0 +1,70 @@
+{
+  "job_id": "toys/relax-ripple",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/mark.png",
+  "output_size": [
+    106,
+    162
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "face": "transparent cyan teardrop press control",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      568,
+      95
+    ],
+    [
+      618,
+      38
+    ],
+    [
+      668,
+      100
+    ],
+    [
+      662,
+      180
+    ],
+    [
+      620,
+      198
+    ],
+    [
+      574,
+      182
+    ]
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Ripple"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

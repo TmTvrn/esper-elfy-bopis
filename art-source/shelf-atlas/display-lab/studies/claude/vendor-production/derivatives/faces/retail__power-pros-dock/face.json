@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/power-pros-dock",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf",
+  "master_px": [
+    1344,
+    756
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.txt",
+  "output_px": [
+    533,
+    491
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "ride",
+    "title": "Charging cradle",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      420,
+      0
+    ],
+    [
+      952,
+      0
+    ],
+    [
+      952,
+      508
+    ],
+    [
+      420,
+      474
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on four visible corners; aspect from measured edge lengths. Charcoal back panel; the parked scooter and cradle forks occlude its lower left."
+}

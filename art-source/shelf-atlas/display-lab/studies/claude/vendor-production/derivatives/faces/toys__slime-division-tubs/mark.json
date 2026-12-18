@@ -1,0 +1,38 @@
+{
+ "job_id": "toys/slime-division-tubs",
+ "title": "Ready-made slime",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/mark.png",
+ "output_sha256": "217d4cc610b917164cf2feaaa5caf1a30780e54f2ce6a0b3e80bee3056989df8",
+ "output_size": [
+  317,
+  173
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/slime-division-tubs/slime-division-tubs_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "SLIME DIVISION lockup with the JELLYKEEP tab, from face.png: silhouette mask (L>42 or chroma>30, opened, closed 13 px, holes filled, largest component, dilated 3 px to keep the dark keyline, 1 px feather); Jellykeep gel pixels at the right edge painted out first",
+ "placement": {
+  "board": "hideout",
+  "note": "Three twin-tub packs below the specimen line."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "from": "face.png",
+ "face_crop": [
+  20,
+  15,
+  338,
+  205
+ ],
+ "bbox_in_crop": [
+  0,
+  12,
+  317,
+  185
+ ]
+}

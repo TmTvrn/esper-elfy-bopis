@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Mudberry GARDEN CLUB",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "8830334dcf163e533f92c25938b994c6b3ccfebbcfc712f04251d4b936260bdb",
+    "bytes": 287856,
+    "width": 816,
+    "height": 198,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:59Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 97200,
+      "sha256": "7db93e66406609dda7d40e9f960735eab2cd31d918c339855da5b77a66dc4ea8",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        4,
+        1024,
+        248
+      ],
+      "uv": [
+        0.0,
+        0.015625,
+        1.0,
+        0.984375
+      ],
+      "aspect_h_over_w": 0.242188
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 457250,
+      "sha256": "9528383800d6a927cf8024121a9b5ea21e3d7c353bf131d0a0951e447a2ee1eb",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        4,
+        1024,
+        248
+      ],
+      "uv": [
+        0.0,
+        0.015625,
+        1.0,
+        0.984375
+      ],
+      "aspect_h_over_w": 0.242188
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 36222,
+      "sha256": "b73454d0fe93d78f2b16c6ce96abaea9ceacc98359a9fb8651b35defb4423089",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        2,
+        512,
+        124
+      ],
+      "uv": [
+        0.0,
+        0.015625,
+        1.0,
+        0.984375
+      ],
+      "aspect_h_over_w": 0.242188
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    816,
+    198
+  ],
+  "job_id": "gear/mudberry-garden-club-clay-letters",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "73541c546730f154cb5cd90a8ade4625941e455eb73e03d21ec9f30b5cb8fef1",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Clay letter bed"
+  }
+}

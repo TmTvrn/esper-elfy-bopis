@@ -1,0 +1,14 @@
+ChatGPT Images · original generation
+Job · gear/arc-forge-hoverboard
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arc-forge/arc-forge-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arc-forge/arc-forge-scene.png
+
+Prompt
+Produce final full-bleed flat artwork for a very wide 2:1 ride-on toy department banner. One audacious sports photograph and one custom mark at the upper left. The central subject is a single wheel-free, riderless carving hoverboard captured as it banks LEFT just above a graphite test track. Very low wide lens right beside the board; curved painted track sweeps away in the distance, ghosted by panning speed. The board itself is razor sharp with its broad front facing us down toward lower left and its tail lifting away to upper right. See a sliver of the whole underside, then clean empty air, then a distinct curved shadow underneath. Keep breathing room all around the board. Left side closer to ground than right. Show the top plane with two separate flame orange textured rubber grip pads molded over a dark carbon shell.
+
+Most important detail: a very large sharp FOUR-POINTED metal glint sculpted into the front of the board exactly like the giant exaggerated star from reference 2. Stroke it with a crisp specular edge. Its left-pointing arm is a luminous acid-lime turn signal casting a little bounce light. The other three arms are visibly OFF in smoked glass. Blind-deboss matching little four-point grip grooves into the orange pads. Silver exposed fasteners and machined edges, no gauges.
+
+Use reference 1 as the guide for a single clearly legible split “ARC FORGE” wordmark at upper left: a little lime glint, racing italic lime ARC, a swordlike slash of edged silver, ivory FORGE and narrow speed underline. Keep faithful to the source. No other words or marks. Cool late dusk with blazing warm slice of light along one rail of the curve, gritty black and burnished metallic textures with selective acid lime. Exciting, graphic, readable at store scale. No human, rider, foot, vehicle, wheels, trucks, motorcycle, road traffic, sparks, website, graphic boxes, borders or mockup.
+
+Original master · 1774 × 887 px · native, no upscaling

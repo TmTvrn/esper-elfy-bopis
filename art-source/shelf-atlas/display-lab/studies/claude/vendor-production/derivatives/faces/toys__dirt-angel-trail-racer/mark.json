@@ -1,0 +1,45 @@
+{
+ "job_id": "toys/dirt-angel-trail-racer",
+ "title": "Number 14 trail racer",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "track",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/mark.png",
+ "output_size": [
+  1125,
+  219
+ ],
+ "kind": "mark",
+ "face": "Dirt Angel candy-pink and silver script logo with fins",
+ "crop_rect_xywh": [
+  215,
+  14,
+  1125,
+  222
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 72.5,
+  "source": [
+   "gc"
+  ]
+ },
+ "alpha_params": {
+  "cv2.grabCut_rect_inset": 3,
+  "iters": 8,
+  "edge_replicate_pad": 24
+ },
+ "method": "axis-aligned crop of master, alpha by gc",
+ "tool": "scratch w6/run.py"
+}

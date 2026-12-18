@@ -1,0 +1,31 @@
+{
+ "job_id": "toys/spartan-pod-guard",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+ "master_size": [
+  1152,
+  864
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "alpha": false,
+ "method": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__radbug-remote-runner/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face.png"
+ ],
+ "placement": {
+  "board": "nursery",
+  "note": null,
+  "title": "Pod Guard · Seed Duty"
+ },
+ "status": "ready",
+ "worker": "W7",
+ "regenerated_by": "W14 mark cleanup"
+}

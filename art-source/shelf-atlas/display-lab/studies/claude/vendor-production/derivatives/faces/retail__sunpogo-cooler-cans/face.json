@@ -1,0 +1,29 @@
+{
+ "job_id": "retail/sunpogo-cooler-cans",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "f5c01250a5a8b46b4289d1d03a3c9aba51c13313733f02797e4b4fcaae65528f",
+ "master_size": [
+  1774,
+  887
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face.png",
+ "output_size": [
+  461,
+  657
+ ],
+ "alpha": false,
+ "method": "cylinder unwrap of the visible front (orthographic, ±62°), x0,x1,y0,y1 per part: [[672, 1098, 95, 752, 62]]",
+ "face": "turquoise can, golden coil: front unwrap (the forward can)",
+ "placement": {
+  "board": "food",
+  "note": "Three printed can designs wrapped onto twelve cans. The old rejected mark remains excluded.",
+  "title": "Checkout cooler cans",
+  "form": "three printed can wraps (12 cans in the cooler: 4 of each design)"
+ },
+ "status": "ready",
+ "worker": "N7-A",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+}

@@ -1,0 +1,113 @@
+{
+ "name": "plate-game",
+ "title": "lantern-delta Little Wild canopy frieze",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/lantern-delta/plate.png",
+  "commit": null,
+  "sha256": "34259e1d96bd263b305f77a778648059b2fea1f32e10b2ccedebbb392d6927e4",
+  "bytes": 1700054,
+  "width": 1344,
+  "height": 672,
+  "mode": "RGB"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+  "made": "2026-12-18T00:26:41Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 188250,
+   "sha256": "b27b37feb82a998536074c2e40a6028a7be04914cfab4c71063f461981f01ab9",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 1049071,
+   "sha256": "addd1d236fa63239db88477b6ec5f0815e444c99f572a52fc3014dd86d143e7d",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 55286,
+   "sha256": "86b8dba16af07a2aac4492f0f2abdf8f8dbd175f796c017eb5c11c332ec3bb63",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    0,
+    512,
+    256
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  }
+ ],
+ "input": "plate.png",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is plate.png"
+}

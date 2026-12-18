@@ -1,0 +1,108 @@
+{
+  "name": "face-2",
+  "title": "Bluebellion flakes",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/face-2.png",
+    "commit": null,
+    "sha256": "6683f14ba7f79a12980b4b255d98a1d9c1eff5d630484e62a167abd52caf4379",
+    "bytes": 109103,
+    "width": 320,
+    "height": 178,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:51:54Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 64092,
+      "sha256": "0ba3cc3b0eb86844679d7962d75dcad3e4678d5e309fb2535c2f5ef6435bd5b1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        227,
+        1024,
+        570
+      ],
+      "uv": [
+        0.0,
+        0.22168,
+        1.0,
+        0.77832
+      ],
+      "aspect_h_over_w": 0.556641
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 552020,
+      "sha256": "36781d81bfcdb7ce51ff3a8f1e4541c957def5c12d7061807119bef78265a451",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        227,
+        1024,
+        570
+      ],
+      "uv": [
+        0.0,
+        0.22168,
+        1.0,
+        0.77832
+      ],
+      "aspect_h_over_w": 0.556641
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 29534,
+      "sha256": "ed1463502209022777dee5cda4291b1f3dce0a1bb69c34589cbcac900c4b9b53",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        113,
+        512,
+        285
+      ],
+      "uv": [
+        0.0,
+        0.222656,
+        1.0,
+        0.779297
+      ],
+      "aspect_h_over_w": 0.556641
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

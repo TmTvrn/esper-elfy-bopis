@@ -1,0 +1,34 @@
+{
+  "job_id": "retail/root-rising-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    212,
+    296
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [0, 70, 272, 402]); alpha keyed (sat, {'t0': 45, 't1': 85, 'min_area': 60, 'fill': True, 'hull': 3000})",
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Root & Rising · play rug"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "tree-and-roots emblem",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    0,
+    70,
+    272,
+    402
+  ]
+}

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Packier" width="126mm" height="66mm" viewBox="-39 -39 1638 858">
+<title>Packier</title>
+<desc>Flat orange product card. Center trim to 120 × 60 mm with 3 mm bleed on each side.</desc>
+<defs>
+  <linearGradient id="cobalt" x1=".1" x2=".55" y1="0" y2="1">
+    <stop stop-color="#488eff"/><stop offset=".25" stop-color="#0661fe"/><stop offset=".72" stop-color="#004adc"/><stop offset="1" stop-color="#042da5"/>
+  </linearGradient>
+  <linearGradient id="tangerine" x2="0" y2="1">
+    <stop stop-color="#ffab3f"/><stop offset=".22" stop-color="#ff7905"/><stop offset=".72" stop-color="#ff6300"/><stop offset="1" stop-color="#cb3904"/>
+  </linearGradient>
+  <linearGradient id="citron" x2=".5" y2="1">
+    <stop stop-color="#f6ff67"/><stop offset=".35" stop-color="#d7fb04"/><stop offset=".78" stop-color="#acd900"/><stop offset="1" stop-color="#72a80d"/>
+  </linearGradient>
+  <linearGradient id="pool" x2=".4" y2="1">
+    <stop stop-color="#7cf9ff"/><stop offset=".22" stop-color="#00cff2"/><stop offset=".77" stop-color="#009edc"/><stop offset="1" stop-color="#007fb3"/>
+  </linearGradient>
+  <linearGradient id="plum" x2=".36" y2="1">
+    <stop stop-color="#df91ff"/><stop offset=".26" stop-color="#b135ff"/><stop offset=".65" stop-color="#8b18e5"/><stop offset="1" stop-color="#5313a7"/>
+  </linearGradient>
+  <linearGradient id="nylon" x2=".13" y2="1">
+    <stop stop-color="#455069"/><stop offset=".42" stop-color="#202b3c"/><stop offset="1" stop-color="#0a1020"/>
+  </linearGradient>
+  <linearGradient id="metal" x2="1" y2=".3">
+    <stop stop-color="#8693a8"/><stop offset=".27" stop-color="#f9fdff"/><stop offset=".54" stop-color="#bac2d3"/><stop offset=".8" stop-color="#ffffff"/><stop offset="1" stop-color="#718097"/>
+  </linearGradient>
+  <pattern id="net" width="11" height="11" patternUnits="userSpaceOnUse">
+    <path d="m0 0 11 11m0-11L0 11" fill="none" stroke="#425066" stroke-width="2.2"/>
+  </pattern>
+  <style>
+    .edge {stroke:#091221;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+    .tab {stroke:#091221;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .shine {fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:4;stroke-linecap:round}
+    .stitch {fill:none;stroke:#fffbc9;stroke-opacity:.8;stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round}
+    .track {fill:none;stroke:#0a1422;stroke-width:15;stroke-linecap:round}
+    .teeth {fill:none;stroke:#b6c0d5;stroke-width:5.8;stroke-dasharray:1.9 3}
+  </style>
+  <g id="clasp">
+    <rect x="-15" y="-21" width="30" height="50" rx="6" fill="url(#nylon)" class="tab"/>
+    <path d="M-16-14Q0-9 16-14L12-7Q8 2 17 8V20H-17V8Q-8 2-12-7Z" fill="#222a39" stroke="#090e1a" stroke-width="4"/>
+    <path d="M-11-13Q0-9 11-13M-11 21H11" stroke="url(#metal)" fill="none" stroke-width="3"/>
+  </g>
+  <g id="pull">
+    <rect x="-7" y="-9" width="14" height="24" rx="6" stroke="#0a1320" stroke-width="3" fill="url(#metal)"/>
+    <rect x="-2.2" y="-5" width="4.4" height="15" rx="2" fill="#101425"/>
+    <path d="M-5 6-9 36C-10 49 10 49 9 36L5 6Z" stroke="#111322" stroke-width="3"/>
+    <path d="M-2 11-4 35" stroke="#fff" stroke-width="2.6" opacity=".62"/>
+  </g>
+  <g id="handle">
+    <path d="M-34 0C-34-37 34-37 34 0" stroke="#0a1221" fill="none" stroke-width="16" stroke-linecap="round"/>
+    <path d="M-38-2C-38-43 38-43 38-2" stroke="#4e5a70" fill="none" stroke-width="3"/>
+  </g>
+</defs>
+<rect id="bleed" x="-39" y="-39" width="1638" height="858" fill="#ff7a0d"/>
+<g id="card-mark" transform="translate(104 182)">
+<g id="Packier" aria-label="Packier" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+  <g id="P" inkscape:label="P · expedition bag" transform="translate(14)">
+    <use xlink:href="#handle" transform="translate(113 57) scale(1.21)"/>
+    <path id="P-shell" fill-rule="evenodd" d="M6 365V132Q6 55 80 55H147C231 55 268 95 268 163C268 236 211 268 160 268H110L110 364Q110 392 81 392H35Q6 392 6 365ZM103 126V202H144Q184 202 184 164Q184 126 144 126Z" class="edge" fill="url(#cobalt)"/>
+    <path d="M8 364Q8 393 36 393H91Q113 393 113 367" stroke="#091221" stroke-width="13" fill="none"/>
+    <path d="M98 128V209H144Q186 209 186 161" fill="none" stroke="#0d2857" stroke-width="12" stroke-linecap="round"/>
+    <path d="M28 231V132Q28 72 80 72H145Q235 72 244 146" class="track"/>
+    <path d="M28 231V132Q28 72 80 72H145Q235 72 244 146" class="teeth"/>
+    <path d="M57 105Q73 86 128 88L166 90M54 128V210" class="shine"/>
+    <path d="M62 106Q75 116 105 116H155M60 133V215M155 246Q227 237 238 173" class="stitch"/>
+    <path d="M195 83 222 113Q226 121 219 123L175 115Q164 113 170 104L183 83Q189 77 195 83Z" fill="url(#citron)" stroke="#0b3163" stroke-width="4"/>
+    <path d="M189 89 213 114 177 109Z" class="stitch"/>
+    <use xlink:href="#pull" transform="translate(28 125)" fill="url(#tangerine)"/>
+    <use xlink:href="#pull" transform="translate(243 135) rotate(-16)" fill="url(#tangerine)"/>
+    <rect x="16" y="229" width="124" height="155" rx="29" fill="url(#tangerine)" class="tab"/>
+    <path d="M16 344H140V358Q140 386 112 386H44Q16 386 16 358Z" class="tab" fill="url(#nylon)"/>
+    <rect x="14" y="226" width="127" height="63" rx="22" fill="url(#tangerine)" class="tab"/>
+    <path d="M23 255Q23 281 44 281H106Q132 281 132 254" class="stitch"/>
+    <path d="M26 246Q30 236 47 236H108" class="shine"/>
+    <rect x="73" y="255" width="29" height="114" rx="4" fill="#101826"/>
+    <path d="M78 316V364M96 316V364" stroke="#455069" stroke-width="2.5" stroke-dasharray="3 4"/>
+    <use xlink:href="#clasp" transform="translate(87 286) scale(1.14)"/>
+  </g>
+  <g id="a" inkscape:label="a · trail pouch" transform="translate(188)">
+    <use xlink:href="#handle" transform="translate(93 160) scale(.81)"/>
+    <path id="a-shell" fill-rule="evenodd" d="M203 374Q203 392 188 392H155Q133 392 133 370Q112 390 78 390C27 390 3 351 3 280C3 202 41 155 106 155C172 155 203 196 203 256ZM70 271C70 305 82 319 102 319C123 319 132 302 132 271C132 237 124 220 102 220C80 220 70 240 70 271Z" fill="url(#tangerine)" class="edge"/>
+    <path d="M18 251Q27 169 107 169Q181 170 188 246" class="track"/>
+    <path d="M18 251Q27 169 107 169Q181 170 188 246" class="teeth"/>
+    <path d="M35 248Q45 186 102 186" class="shine"/>
+    <path d="M150 203Q173 231 173 260V356Q173 374 191 374" class="stitch"/>
+    <use xlink:href="#pull" transform="translate(186 230) rotate(-3)" fill="url(#citron)"/>
+    <path d="M30 320Q31 302 52 302Q96 324 123 305Q141 298 142 319V351Q142 391 89 391Q30 391 30 346Z" fill="url(#pool)" class="tab"/>
+    <path d="M39 332Q78 349 131 332" class="track"/>
+    <path d="M39 332Q78 349 131 332" class="teeth"/>
+    <path d="M45 316Q80 332 124 316" class="shine"/>
+    <use xlink:href="#pull" transform="translate(53 338) scale(.84)" fill="url(#citron)"/>
+  </g>
+  <g id="c" inkscape:label="c · accessory sling" transform="translate(406)">
+    <path d="M180 203Q190 218 176 231L157 244Q145 254 132 241Q121 225 106 225Q69 225 69 277Q69 329 106 329Q126 329 139 311Q151 296 163 307L179 324Q192 337 178 353Q154 392 99 392C38 392 3 353 3 276C3 196 45 155 106 155Q154 155 180 203Z" fill="url(#citron)" class="edge"/>
+    <path d="M19 279C19 216 42 169 107 169Q143 169 167 205" class="track"/>
+    <path d="M19 279C19 216 42 169 107 169Q143 169 167 205" class="teeth"/>
+    <path d="M34 246Q43 186 100 186" class="shine"/>
+    <path d="M51 341Q73 380 114 378M77 232Q95 204 134 225" class="stitch"/>
+    <circle cx="71" cy="176" r="10.5" fill="url(#metal)" stroke="#0a1422" stroke-width="4"/>
+    <circle cx="71" cy="176" r="4.5" fill="#0a1422"/>
+    <rect x="-2" y="260" width="61" height="77" rx="19" class="tab" fill="url(#plum)"/>
+    <rect x="-4" y="257" width="65" height="28" rx="10" fill="url(#plum)" class="tab"/>
+    <path d="M6 294V310Q6 328 23 328H32Q50 328 50 310V294" class="stitch"/>
+    <path d="M155 198 143 236M149 323 134 381" stroke="#101827" stroke-width="23"/>
+    <use xlink:href="#clasp" transform="translate(149 214) rotate(14) scale(.72)"/>
+    <use xlink:href="#clasp" transform="translate(143 353) rotate(14) scale(.8)"/>
+  </g>
+  <g id="k" inkscape:label="k · cross strap" transform="translate(605)">
+    <use xlink:href="#handle" transform="translate(42 87) scale(.86 1.22)"/>
+    <rect x="2" y="78" width="82" height="314" rx="25" fill="url(#cobalt)" class="edge"/>
+    <path d="M13 234V114Q12 89 35 89" class="shine"/>
+    <path d="M25 98V369M59 98V188M59 319V373" class="stitch"/>
+    <path d="M42 86V385" class="track"/>
+    <path d="M42 86V385" class="teeth"/>
+    <use xlink:href="#pull" transform="translate(42 98)" fill="url(#tangerine)"/>
+    <path d="M55 243 144 158Q151 151 161 151H195Q214 152 210 171Q209 177 202 185L104 286Q96 298 81 291L54 265Q47 254 55 243Z" class="edge" fill="url(#tangerine)"/>
+    <path d="M82 236 153 165Q160 161 173 161H193" class="shine"/>
+    <path d="M113 263 196 175" class="stitch"/>
+    <path d="M54 269Q46 258 56 247L85 221Q96 213 106 223L206 362Q221 390 197 392H153Q140 392 132 383Z" fill="url(#pool)" class="edge"/>
+    <path d="M61 258 90 232M143 322 182 376" class="shine"/>
+    <path d="M74 265 149 376Q151 381 165 381H197" class="stitch"/>
+    <g transform="translate(115 292) rotate(-35)">
+      <rect x="-42" y="-15" width="82" height="30" rx="3" fill="url(#nylon)" stroke="#091120" stroke-width="4"/>
+      <rect x="-14" y="-17" width="33" height="34" rx="4" fill="none" stroke="#091120" stroke-width="11"/>
+      <rect x="-14" y="-17" width="33" height="34" rx="4" fill="none" stroke="url(#metal)" stroke-width="5.5"/>
+      <path d="M3-18V19" stroke="#091120" stroke-width="14"/>
+    </g>
+  </g>
+  <g id="i" inkscape:label="i · signal patch" transform="translate(838)">
+    <rect x="3" y="165" width="82" height="227" rx="27" fill="url(#pool)" class="edge"/>
+    <path d="M15 242V196Q15 177 35 177" class="shine"/>
+    <path d="M74 192V360Q74 380 57 380H32Q14 380 14 360V333" class="stitch"/>
+    <path d="M44 166V389" stroke="#081324" stroke-width="26"/>
+    <rect x="6" y="247" width="76" height="56" rx="15" fill="url(#pool)" class="tab"/>
+    <path d="M14 264V276Q14 294 32 294H57Q74 294 74 276V264" class="stitch"/>
+    <use xlink:href="#clasp" transform="translate(44 301) scale(.85)"/>
+    <use xlink:href="#handle" transform="translate(44 90) scale(.5 .72)"/>
+    <circle cx="44" cy="112" r="38" fill="url(#citron)" class="edge"/>
+    <path d="M16 113Q18 86 44 85" class="shine"/>
+    <path d="M44 90 65 112 44 134 23 112Z" fill="url(#nylon)" class="tab"/>
+    <path d="M41 105V119M48 105V119" stroke="#8caa11" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g id="e" inkscape:label="e · harness flap" transform="translate(942)">
+    <path fill-rule="evenodd" d="M195 270Q195 292 173 292H67Q67 335 112 335Q142 335 157 317Q167 305 180 319L190 335Q199 347 187 359Q159 392 103 392C36 392 1 356 1 274C1 199 42 155 103 155C166 155 195 199 195 260ZM67 246H132Q131 207 100 207Q69 207 67 246Z" class="edge" fill="url(#plum)"/>
+    <path d="M15 286Q15 169 104 169Q164 169 178 236" class="track"/>
+    <path d="M15 286Q15 169 104 169Q164 169 178 236" class="teeth"/>
+    <path d="M47 214Q73 178 117 186" class="shine"/>
+    <path d="M46 327Q65 376 113 376Q153 376 181 340" class="stitch"/>
+    <path d="M59 242H148Q158 242 158 254V277Q157 301 131 302H75Q49 302 49 278V253Q49 242 59 242Z" fill="url(#citron)" class="tab"/>
+    <path d="M59 253H143" class="shine"/>
+    <path d="M58 267Q58 293 79 293H130Q149 293 149 269" class="stitch"/>
+    <path d="M30 328Q95 363 174 328L182 348C150 401 46 409 30 328Z" fill="#142134" class="tab"/>
+    <path d="M30 328Q95 363 174 328L182 348C150 401 46 409 30 328Z" fill="url(#net)"/>
+    <path d="M103 271V345" stroke="#0d1623" stroke-width="26"/>
+    <use xlink:href="#clasp" transform="translate(103 300) scale(.94)"/>
+    <use xlink:href="#pull" transform="translate(23 221) rotate(9)" fill="url(#tangerine)"/>
+  </g>
+  <g id="r" inkscape:label="r · utility zip" transform="translate(1154)">
+    <use xlink:href="#handle" transform="translate(46 169) scale(.7 .89)"/>
+    <path d="M3 368V186Q3 159 27 159H48Q68 159 73 180Q96 153 137 153Q179 153 179 184V211Q179 238 152 232Q118 224 99 244Q83 261 83 293V368Q83 392 61 392H26Q3 392 3 368Z" fill="url(#tangerine)" class="edge"/>
+    <path d="M15 228V186Q15 170 35 170M79 193Q107 159 154 167" class="shine"/>
+    <path d="M35 179V381M85 224Q114 183 167 197" class="track"/>
+    <path d="M35 179V381M85 224Q114 183 167 197" class="teeth"/>
+    <path d="M67 181V212M65 250V308M13 255V367" class="stitch"/>
+    <use xlink:href="#pull" transform="translate(35 213)" fill="url(#citron)"/>
+    <path d="M47 306H82V362Q82 393 53 393H47Z" fill="#101826" class="tab"/>
+    <path d="M47 306H82V362Q82 393 53 393H47Z" fill="url(#net)"/>
+    <path d="M43 305H84" stroke="#091221" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</g>
+</g>
+</svg>

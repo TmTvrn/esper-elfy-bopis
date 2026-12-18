@@ -1,0 +1,11 @@
+ChatGPT Images · original generation
+Job · retail/prismmilk-nectar
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/prismmilk/prismmilk-line.png
+
+Prompt
+Design one original BOPIS retail study. The white caps and fine white droplet unite four saturated gradients. Nest four returnable mini bottles in a stepped tasting carrier. Line up blue, violet, apricot and rose. Distinguish flavors by the number of nested loops as well as hue. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “PRISMMILK”. Remove source taglines, stray type, service copy, Earth mascots and health claims.
+
+Landscape 3:2 hero card for an alien taste lab at a giant toy store. Real product photography, low oblique tilt to show four translucent nested-glass steps of a return tray rising to the right. Each mini vessel is its own plump shape with a subtle indented waist, thick crystalline bead of glass at bottom, plain white ceramic twist cap and a fine dust of condensation. Let each opaque gradient glow from within. Different numbers of very bright white nested teardrop outlines on each front. One white outline at left, two on the second, three on the third, four on the fourth. Only print “PRISMMILK” once, in spaced white uppercase on a dark teal plaque on the bottom edge of the icy blue punch-card carrier. No other letters or numbers anywhere. Give it a single long clear handle overhead with four hollow fingertip wells, like a strange toy instrument. Beautiful colored caustics, aqua kiosk countertop, shimmering pastel aqua and gold store bokeh with no visible cast or props. Nothing cropped.
+
+Original master · 1536 × 1024 px · native, no upscaling

@@ -1,0 +1,114 @@
+{
+  "name": "mark",
+  "title": "Zoomchews \u00b7 spiral sours",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark.png",
+    "commit": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "sha256": "e1dd4cdf79ecf43a353817cfdc98c8da6d96ad11e03385df537447737f7414db",
+    "bytes": 107077,
+    "width": 1200,
+    "height": 581,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "0497b00bb7ad03894bea7ab3b684240a4c3311c7",
+    "made": "2026-12-17T23:52:34Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 101970,
+      "sha256": "42e27b9f646a8be739a641dca3cdb12ac902c6f67dc1da13f34fbf3cf94098a6",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        46,
+        1024,
+        420
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.410156
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 241168,
+      "sha256": "e353183952b4f7c27f250f60d9f29993a3170982cc9f32f4339c7997f0784ba8",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        46,
+        1024,
+        420
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.410156
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 43240,
+      "sha256": "dbcdeaf75f0d14423556e18019c7db888df46593d0b3932ed0e18d9d71d0af45",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        23,
+        512,
+        210
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.410156
+    }
+  ],
+  "trim_box_px": [
+    24,
+    24,
+    1152,
+    472
+  ]
+}

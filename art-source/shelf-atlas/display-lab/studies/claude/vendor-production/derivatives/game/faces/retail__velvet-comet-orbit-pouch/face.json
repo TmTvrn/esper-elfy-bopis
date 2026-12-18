@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Velvet Comet",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png",
+    "commit": null,
+    "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd",
+    "bytes": 2886054,
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:51Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 238158,
+      "sha256": "958e9f6fd96dcdf5e33e26df9eea0c41451ded9f1d5f488e02e851672f6df1d0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        102,
+        0,
+        819,
+        1024
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.899414,
+        1.0
+      ],
+      "aspect_h_over_w": 1.250305
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1444836,
+      "sha256": "efb76c7f6512a3826a0784009ff5e2142ea52d53a9e323832fd997c0526dacba",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        102,
+        0,
+        819,
+        1024
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.899414,
+        1.0
+      ],
+      "aspect_h_over_w": 1.250305
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 60054,
+      "sha256": "1fa7e4368dfbfae64aaeae655a72ef3de0842f5134c13658a1e399772f062d79",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        51,
+        0,
+        410,
+        512
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.900391,
+        1.0
+      ],
+      "aspect_h_over_w": 1.24878
+    }
+  ],
+  "job_id": "retail/velvet-comet-orbit-pouch",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "charms",
+    "note": null
+  }
+}

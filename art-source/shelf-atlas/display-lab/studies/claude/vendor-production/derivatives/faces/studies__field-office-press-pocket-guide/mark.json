@@ -1,0 +1,30 @@
+{
+  "job_id": "studies/field-office-press-pocket-guide",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+  "master_size": [
+    1024,
+    1536
+  ],
+  "output_size": [
+    507,
+    717
+  ],
+  "alpha": true,
+  "crop_rect": [
+    205,
+    380,
+    600,
+    720
+  ],
+  "method": "crop + tools/cutout.py --mode grabcut --rect 10,8,580,700: Vitreel, the stained-glass resident with falling shards; the VITREEL word (src 230-440 x 1015-1090) was filled with parchment colour in the working crop so it drops out",
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Vitreel pocket guide"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

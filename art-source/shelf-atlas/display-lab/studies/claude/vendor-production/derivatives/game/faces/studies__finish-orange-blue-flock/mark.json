@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "FUZZY THEORY",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "7ca1febe93efaefbd1d7dee85a0241d563b221d4cbfae1308069cd47d92ecc0b",
+    "bytes": 245999,
+    "width": 486,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:25Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 178954,
+      "sha256": "c945a24c391e072f0194158d69c2e774d90eb9d89ad4d1e14fdbf7486e4a048a",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        26,
+        1024,
+        459
+      ],
+      "uv": [
+        0.0,
+        0.052734,
+        1.0,
+        0.949219
+      ],
+      "aspect_h_over_w": 0.448242
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 746178,
+      "sha256": "186ab692424753cfc9c82d4f88e1630f13647791be3511bbfc0f94b1391b4725",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        26,
+        1024,
+        459
+      ],
+      "uv": [
+        0.0,
+        0.052734,
+        1.0,
+        0.949219
+      ],
+      "aspect_h_over_w": 0.448242
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 74080,
+      "sha256": "21049756a3d70f047cd60d7ec1852da3b1a29afe2d3b5fe31ca9689ddc05b090",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        13,
+        512,
+        230
+      ],
+      "uv": [
+        0.0,
+        0.050781,
+        1.0,
+        0.949219
+      ],
+      "aspect_h_over_w": 0.449219
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    486,
+    218
+  ],
+  "job_id": "studies/finish-orange-blue-flock",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f",
+    "master_px": [
+      1312,
+      1199
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Fuzzy Theory",
+    "note": null
+  }
+}

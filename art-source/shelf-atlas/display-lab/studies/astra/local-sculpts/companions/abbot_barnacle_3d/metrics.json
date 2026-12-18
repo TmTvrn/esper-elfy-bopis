@@ -1,0 +1,116 @@
+{
+  "id": "abbot_barnacle_3d",
+  "name": "Brinekeeper Barnacle",
+  "family": "tide",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "rise": 0,
+    "sy": 1,
+    "sx": 1,
+    "gape": 0.06,
+    "sway": -0.033559787702294216,
+    "whip": [
+      -0.10097651817694758,
+      -0.11825396759861521
+    ],
+    "baton": [
+      40,
+      65.41587248653703
+    ],
+    "claw": {
+      "at": [
+        74,
+        12
+      ],
+      "ang": 0,
+      "open": 0.3
+    },
+    "quiver": 0.25,
+    "flut": 0,
+    "feel": 0,
+    "t": 0,
+    "look": -25,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -104.33502942440522,
+      -4.705245411182084,
+      -33.99202397107503
+    ],
+    "hi": [
+      68.59968857795627,
+      133.8665338169493,
+      61.83050038207769
+    ],
+    "origin": [
+      -17.867670423224475,
+      -4.705245411182084,
+      13.91923820550133
+    ],
+    "scale": 172.93471800236148
+  },
+  "nodes": [
+    {
+      "name": "abbot_barnacle_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "abbot_barnacle_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.2770470290231025
+    ],
+    "max": [
+      0.500015259254738,
+      0.8012939848017823,
+      0.2770470290231025
+    ],
+    "dimensions": [
+      1,
+      0.8012939848017823,
+      0.554094058046205
+    ]
+  },
+  "sites": [
+    {
+      "key": "organ",
+      "name": "Noise Parade • Pipe organ",
+      "level": 0,
+      "department": "17",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.979
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "c7035d51ed9e709c7e7fe0e09f9dd1ba7816f89c8f947f9e98c132f1810726cb",
+    "bytes": 237544,
+    "vertices": 12206,
+    "triangles": 14984,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "de7759134a1d1f061a48f1b6ecfb9e6f64ac65ef2126ad58178e34c7c3992081",
+    "bytes": 274564,
+    "vertices": 13867,
+    "triangles": 17828,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "a0bdabb276bb1e7331be920dd696aa1963b7e2fc01fe87444315815a8aa211e1",
+    "bytes": 273280,
+    "vertices": 13858,
+    "triangles": 17632,
+    "shellTriangles": 0
+  }
+}

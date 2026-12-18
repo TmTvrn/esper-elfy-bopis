@@ -1,0 +1,47 @@
+{
+ "status": "ready",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 18.6667,
+ "gutter_px": 8,
+ "faces": {
+  "round": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    54.0,
+    54.0
+   ],
+   "uv": [
+    0.0078125,
+    0.0078125,
+    0.9921875,
+    0.9921875
+   ],
+   "uv_gl": [
+    0.0078125,
+    0.0078125,
+    0.9921875,
+    0.9921875
+   ]
+  }
+ },
+ "game_atlas": true,
+ "source_px": [
+  922,
+  922
+ ],
+ "source_px_per_mm": 17.0741,
+ "note": "upscaled from 922x922 source px for the 1024 game texture; the source-resolution art is plate.png / round.png",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/soft-portal/round.png"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py"
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 601.61 233.72" width="601.61" height="233.72">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Caladea", "weight": 400, "italic": true, "file": "Caladea-Italic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
+</defs>
+<rect id="artboard" width="601.61" height="233.72" fill="#1f3127"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#efe3c8"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#efe3c8"/></g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 591.5 647.18" width="591.5" height="647.18">
+<!-- sprout-riot · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sprout-riot", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="sprout-riot-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="295.75" y="124.53" text-anchor="middle" xml:space="preserve">Sprout</text>
+<text id="sprout-riot-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90" font-weight="900" letter-spacing="18" x="295.75" y="258.21" text-anchor="middle" xml:space="preserve">RIOT</text>
+<text id="sprout-riot-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="800" x="295.75" y="348.04" text-anchor="middle" xml:space="preserve">PLANT BURGERS</text>
+<text id="sprout-riot-line-4" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="38" font-weight="600" x="295.75" y="390.13" text-anchor="middle" xml:space="preserve">House Stack   Crunch Double</text>
+<text id="sprout-riot-line-5" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="800" x="295.75" y="447.72" text-anchor="middle" xml:space="preserve">SIDES</text>
+<text id="sprout-riot-line-6" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="38" font-weight="600" x="295.75" y="489.8" text-anchor="middle" xml:space="preserve">Twist Fries   Loaded Twists</text>
+<text id="sprout-riot-line-7" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="800" x="295.75" y="547.4" text-anchor="middle" xml:space="preserve">DRINKS</text>
+<text id="sprout-riot-line-8" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="38" font-weight="600" x="295.75" y="589.48" text-anchor="middle" xml:space="preserve">Cloud Fizz   Blue Pop</text>
+</defs>
+<rect id="badge" x="6" y="6" width="579.5" height="635.18" rx="18" fill="#2a1233"/>
+<g id="sprout-riot-line-1-layers"><use xlink:href="#sprout-riot-line-1" fill="#ff4fa8" stroke="#ff4fa8" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#sprout-riot-line-1" fill="#151515"/></g>
+<g id="sprout-riot-line-2-layers"><use xlink:href="#sprout-riot-line-2" fill="#f6efe0" stroke="#f6efe0" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#sprout-riot-line-2" fill="#151515"/></g>
+<g id="sprout-riot-line-3-layers"><use xlink:href="#sprout-riot-line-3" fill="#f3ead6"/></g>
+<g id="sprout-riot-line-4-layers"><use xlink:href="#sprout-riot-line-4" fill="#f3ead6"/></g>
+<g id="sprout-riot-line-5-layers"><use xlink:href="#sprout-riot-line-5" fill="#f3ead6"/></g>
+<g id="sprout-riot-line-6-layers"><use xlink:href="#sprout-riot-line-6" fill="#f3ead6"/></g>
+<g id="sprout-riot-line-7-layers"><use xlink:href="#sprout-riot-line-7" fill="#f3ead6"/></g>
+<g id="sprout-riot-line-8-layers"><use xlink:href="#sprout-riot-line-8" fill="#f3ead6"/></g>
+</svg>

@@ -1,0 +1,96 @@
+{
+  "status": "ready",
+  "figure": "Gorehusk",
+  "kind": "blister-card placement revision (F1 fit pass, header-band rule applied by W15)",
+  "supersedes": "derivatives/lettering/split-grins/gorehusk/gorehusk-placement.json → packaging.blister-card (front items only)",
+  "reason": "Same rule as the upper-row v2 files: the Cabinet 13 plinth stands in front of the card bottom, so the name plate moves to the header band beside the grins mark. Front geometry copied from mab/hushlurk/tallowgob v2 (identical in all three).",
+  "geometry_source": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-blister-placement-v2.json",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-blister-placement-v2.json",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-blister-placement-v2.json"
+  ],
+  "panel": "derived 658.67 x 667.0 game mm card (no lower-row dieline yet); back panel offset 757.7099999999999 mm as on the upper cards",
+  "header_band_mm_from_card_top": [
+    33.5,
+    80.0
+  ],
+  "bubble_top_mm_from_card_top": 92.0,
+  "fit_notes": "derivatives/flats/fits/split-grins/fit.md",
+  "coords": "box = [x, y, w, h] in the panel's own frame (origin top-left of the panel rect, y down); sheet_box = the same in the dieline SVG user units",
+  "items": [
+    {
+      "element": "split-grins mark (Astra, referenced)",
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+      "panel": "front",
+      "box": [
+        82.00083333333332,
+        33.5,
+        165.33333333333334,
+        46.5
+      ],
+      "sheet_box": [
+        82.00083333333332,
+        33.5,
+        165.33333333333334,
+        46.5
+      ]
+    },
+    {
+      "element": "front name plate",
+      "file": "gorehusk/gorehusk-name-outlined.svg",
+      "panel": "front",
+      "box": [
+        349.335,
+        36.5,
+        269.335,
+        40.5
+      ],
+      "sheet_box": [
+        349.335,
+        36.5,
+        269.335,
+        40.5
+      ]
+    },
+    {
+      "element": "side line (header strip on the back, blister cards have no side panel)",
+      "file": "gorehusk/gorehusk-side-outlined.svg",
+      "panel": "back",
+      "box": [
+        218.08,
+        33.5,
+        222.52,
+        46
+      ],
+      "sheet_box": [
+        975.79,
+        33.5,
+        222.52,
+        46
+      ]
+    },
+    {
+      "element": "back panel: name + {{BLURB}}",
+      "file": "gorehusk/gorehusk-back-live.svg",
+      "panel": "back",
+      "box": [
+        40.0,
+        106.77,
+        578.67,
+        203.45
+      ],
+      "blurb_area": [
+        50,
+        343.5,
+        558.67,
+        283.5
+      ],
+      "sheet_box": [
+        797.71,
+        106.77,
+        578.67,
+        203.45
+      ]
+    }
+  ]
+}

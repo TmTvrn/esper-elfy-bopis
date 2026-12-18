@@ -1,0 +1,85 @@
+{
+ "job_id": "retail/forest-curlcrop",
+ "status": "ready",
+ "worker": "N7-B",
+ "carrier": "jar wrap band with die-cut window, plus a seal strip",
+ "carrier_reason": "A clear low jar: the print is the moss-green paper band with a hand-width window, and a narrow strip across the cap seam.",
+ "jar_mm": {
+  "dia": 150.0,
+  "h": 200
+ },
+ "band_mm": {
+  "length": 481.24,
+  "circumference": 471.24,
+  "height": 90.0,
+  "overlap": 10.0
+ },
+ "window_mm": {
+  "x0": 209.23,
+  "x1": 261.44,
+  "depth_from_top": 54.0,
+  "note": "open at the band top, as on the master"
+ },
+ "seal_strip_mm": {
+  "w": 48.4,
+  "l": 120.0,
+  "crease_at": 48,
+  "note": "crease where it turns from the lid top down the lid side"
+ },
+ "provisional_size": true,
+ "flood_colour": "#35432a",
+ "back_copy": {
+  "text": "A narrow strip crosses the cap seam; its gold spiral matches the curl in every crisp.",
+  "words": 16,
+  "source": "forest-curlcrop_master.txt (codex/vendor-production@3fc7db0): narrow strip crosses the cap seam, gold spiral; same curl in the food itself",
+  "claims": "none"
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+  "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01"
+ },
+ "notes": "The band print is re-set as vector: flat moss green, live CURLCROP / Spiral crisps centred under the window as on the master (face.png, the 144° unwrap, is the colour and layout reference and the runtime face), brand lettering and the gold spiral on the back, seam at the back.",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "825e8e6fb384df6d6afa86d766c0036bc000057b7aa6933d4cdcc45ae5e7b121"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "286af43265d80a9b01e143602ca0d3864f23964b4d102159da884e9dca421615"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "3413c2bdb4b2a5a35e4ca56fe88a9f1cb7e138781de7826f2e66f7f1db5638ea"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "15330af5535058eb57ebc6a91b397b9d0e9fed8d35f2a195878492d993db2082"
+  }
+ },
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7carrier.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "branch": "claude/vendor-production",
+  "renderer": "cairosvg"
+ },
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ]
+}

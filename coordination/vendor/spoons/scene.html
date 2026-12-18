@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042c36">
+<title>Six Spoons · Sipfruit’s tasting room</title>
+<!--LICENSE-->
+<style>
+  *{box-sizing:border-box}
+  :root{color-scheme:dark;--gold:#ffcb64;--ivory:#fff2ce;--dim:#b8d6cd;--line:#cdad5960;--ink:#042c36;font:16px Georgia,'Times New Roman',serif}
+  body{margin:0;background-color:var(--ink);color:var(--ivory);background-image:
+      radial-gradient(ellipse 55% 82% at 25% 44%,#0c5960 0%,#06414b 55%,transparent 100%),linear-gradient(112deg,#093a43,#051f2e)}
+  body,button{ -webkit-tap-highlight-color:transparent }
+  .number,kbd,button,small,.ticket,.mark,#msg,.info{font:600 13px/1.35 'Trebuchet MS',Verdana,Arial,sans-serif}
+  button{cursor:pointer;border:0;color:inherit;background:none;padding:0;touch-action:manipulation}
+  button:focus-visible,canvas:focus-visible{outline:3px solid #fff2ce;outline-offset:3px}
+  button:hover{color:white}
+  main{min-height:100svh;max-width:1490px;padding:22px clamp(30px,5vw,88px);margin:auto;display:flex;flex-direction:column}
+  header,nav,.foot,.mark,.actions{display:flex;align-items:center}
+  header,.foot{justify-content:space-between;color:var(--gold);gap:10px}
+  header{border-bottom:1px solid var(--line);padding-bottom:15px}
+  .mark{gap:12px;letter-spacing:.21em;font-size:11px;font-weight:bold;text-transform:uppercase}
+  .compass{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .spark{fill:currentColor;stroke:none}
+  nav{gap:9px}
+  nav button,.actions button{border-radius:44px;border:1px solid var(--line);padding:9px 16px}
+  nav button[aria-pressed=true]{background:#ffca6724;border-color:var(--gold)}
+  .art{position:relative;aspect-ratio:1.05;width:min(100%,78svh);margin:0 auto;align-self:center}
+  .art svg,.art canvas,.art img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .art svg{fill:none;stroke:#d8b768;stroke-width:1.4;pointer-events:none;color:#ffcd69}
+  .art .dots{stroke-dasharray:1.4 12;stroke-width:3;stroke-linecap:round}
+  .art canvas{touch-action:none;cursor:grab}
+  .art canvas:active{cursor:grabbing}
+  .art img{pointer-events:none;left:19%;top:70%;width:62%;height:auto;filter:drop-shadow(0 6px 5px #00141b75)}
+  .art .glow{position:absolute;left:43%;width:14%;height:2.2%;top:69%;filter:blur(9px);background:#ffb83335;border-radius:50%}
+  .stage{display:flex;flex-direction:column;align-items:center}
+  .tip{color:var(--dim);text-align:center;margin:4px 0 0}
+  .split{display:grid;grid-template-columns:minmax(0, 1.28fr) minmax(355px,1fr);gap:clamp(38px,5vw,90px);flex:auto;align-items:center;padding:22px 0}
+  .ticket{letter-spacing:.23em;color:var(--gold);text-transform:uppercase;font-size:11px}
+  h1{margin:.21em 0 .2em;font-weight:normal;line-height:1.13;font-size:clamp(38px,4vw,60px);letter-spacing:-.045em}
+  h1 i{color:var(--gold)}
+  #msg{color:var(--dim);margin:0 0 1.4em;line-height:1.5;font-weight:400;font-size:15px;min-height:1.5em}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pick{display:flex;position:relative;align-items:center;gap:12px;text-align:left;padding:13px 10px 13px 13px;border:1px solid color-mix(in srgb,var(--flavor) 43%,transparent);border-radius:34px 10px 10px 34px;background:linear-gradient(100deg,color-mix(in srgb,var(--flavor) 11%,transparent),#0214211a);min-height:68px}
+  .pick .brand{color:var(--dim);font-size:12px;display:block;letter-spacing:.03em;margin-top:3px;font-weight:400}
+  .pick b{display:block;font:normal clamp(17px,1.6vw,25px)/1.1 Georgia,serif}
+  .number{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:100%;color:#0e1b29;background:radial-gradient(ellipse at 40% 18%,#fff9f0 0%,var(--flavor) 46%,color-mix(in srgb,var(--flavor) 48%,#290023));box-shadow:0 0 0 1px #061721,0 0 0 2px var(--flavor);font-weight:bold;font-size:16px}
+  .pick.lit{background:color-mix(in srgb,var(--flavor) 32%,#031f28);border-color:var(--flavor);box-shadow:0 0 20px color-mix(in srgb,var(--flavor) 22%,transparent),inset 0 0 0 1px var(--flavor)}
+  .pick:disabled{cursor:default}
+  .pick:enabled:hover{border-color:var(--flavor)}
+  #order{display:flex;align-items:center;gap:9px;min-height:30px;padding:15px 0;color:var(--gold)}
+  #order .bead{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font:600 13px/22px Verdana,sans-serif;text-align:center;color:#142331}
+  #order .bead.lit{border-color:var(--ivory);background:var(--flavor)}
+  #order:empty:before,#order:empty:after{display:block;content:'';height:1px;width:50%;background:var(--line)}
+  #order:empty{min-height:54px;gap:0}
+  .actions{gap:13px}
+  .actions button{padding:12px 20px;min-height:46px}
+  #primary{background:var(--gold);color:#33200e;border-color:#ffd88c;min-width:148px}
+  #primary:enabled:hover{background:#ffdf91}
+  #primary:disabled{cursor:auto;background:transparent;border-color:var(--line);color:var(--dim)}
+  #again[hidden]{display:none}
+  .foot{border-top:1px solid var(--line);padding:16px 0 0}
+  .foot button{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+  .foot .info{font-size:11px;text-transform:uppercase;letter-spacing:.14em}
+  dialog{background:#003c45;position:relative;border:1px solid var(--gold);padding:0;max-width:min(92vw,83svh,800px);border-radius:12px}
+  dialog img{display:block;width:100%;height:auto}
+  dialog::backdrop{background:#00121bd9}
+  #close{position:absolute;top:9px;right:9px;background:#062833;border-radius:24px;padding:10px 14px;border:1px solid var(--gold)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #flat{margin:auto;width:90%;border-radius:50%;display:block}
+  #flat[hidden],.art[hidden]{display:none}
+  @media(max-width:960px){main{padding:16px 26px}.split{grid-template-columns:minmax(0,1fr) minmax(349px,1fr);gap:28px}.pick{gap:10px;padding:11px 8px 11px 11px}.number{flex-basis:32px;height:32px}}
+  @media(max-width:748px){
+    main{padding:12px max(15px,4vw) 22px}.split{width:min(100%,500px);margin:auto;display:flex;gap:21px;flex-direction:column;padding:12px 0 24px}
+    .art,#flat{width:min(84vw,43svh,380px)}header{padding-bottom:10px}nav{gap:6px}nav button{font-size:12px;padding:8px 11px}
+    .mark{font-size:9px;gap:6px;letter-spacing:.1em}.compass{width:23px}h1{font-size:36px;margin:.13em 0 .15em}.ticket{font-size:10px}
+    .tastes{width:100%}#msg{min-height:2.8em;margin-bottom:9px;font-size:14px}.pick{min-height:54px;padding:10px 6px 10px 10px;gap:10px}
+    .pick b{font-size:clamp(15px,4.15vw,19px)}.pick .brand{font-size:11px;margin-top:2px}.number{height:27px;flex-basis:27px;font-size:14px}.choices{gap:8px}
+    .tip,.foot .info{font-size:11px}.foot .info{letter-spacing:.07em}.foot button,.actions button{font-size:12px}.actions button{padding:10px 15px;min-height:42px}
+    #order{padding:10px 0}#order:empty{min-height:26px}
+  }
+  @media(max-height:780px) and (max-width:748px){
+    .art,#flat{width:min(80vw,35svh)}.split{gap:12px;padding:7px 0 13px}
+    #msg{margin-bottom:5px}header{padding-bottom:6px}.pick{min-height:48px;padding-block:7px}
+    .foot{padding-top:10px}
+  }
+  @media(max-width:355px){.mark{letter-spacing:0}.compass{display:none}.pick{gap:7px}.number{height:24px;flex-basis:24px}.choices{gap:6px}.pick b{font-size:14px}.actions{gap:7px}}
+</style>
+<main>
+  <header>
+    <div class="mark"><svg class="compass" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path class="spark" d="M18 0Q19 17 36 18Q19 19 18 36Q17 19 0 18Q17 17 18 0"/></svg>Wonder Wheel</div>
+    <nav aria-label="Playback"><button id="audio" aria-pressed="false">Sound off</button><button id="still" aria-pressed="false">Motion on</button></nav>
+  </header>
+  <section class="split">
+    <div class="stage">
+      <div class="art">
+        <svg viewBox="0 0 630 600" aria-hidden="true">
+          <defs>
+            <path id="star" class="spark" d="M0-20Q1 0 15 0Q1 1 0 20Q-1 1-15 0Q-1 0 0-20"/>
+            <path id="rhomb" class="spark" d="M-6 0L0-9L6 0L0 9Z"/>
+          </defs>
+          <circle cx="315" cy="295" r="280" opacity=".82"/>
+          <circle cx="315" cy="295" r="274" stroke-width=".65" opacity=".6"/>
+          <circle cx="315" cy="295" r="290" class="dots" opacity=".55"/>
+          <path d="M56 295A259 259 0 0 1 574 295M70 365Q95 427 157 451M560 365Q535 427 473 451" opacity=".38"/>
+          <use href="#star" x="315" y="76"/><use href="#star" x="160" y="341"/><use href="#star" x="470" y="365"/>
+          <use href="#rhomb" x="315" y="575"/><use href="#rhomb" x="35" y="295"/><use href="#rhomb" x="595" y="295"/>
+        </svg>
+        <div class="glow"></div>
+        <canvas id="toy" tabindex="0" role="img" aria-label="Sipfruit, a three-eyed golden fruit with six jeweled spoons. Drag or use arrow keys to rotate."></canvas>
+        <img src="@@SIGN@@" alt="Six Spoons">
+      </div>
+      <img id="flat" hidden alt="Six Spoons, an amber fruit with three eyes and six spoons">
+      <small class="tip" id="hint">Drag to turn Sipfruit · Tap a spoon or use keys 1–6</small>
+    </div>
+    <div class="tastes">
+      <div class="ticket" id="ticket">The tasting room</div>
+      <h1 id="title">A bite of <i>starlight</i></h1>
+      <p id="msg" role="status">Try a spoon, or see if you can remember Sipfruit’s order.</p>
+      <div class="choices" role="group" aria-label="Six flavors"></div>
+      <div id="order" aria-hidden="true"></div>
+      <div class="actions"><button id="primary">Play a round</button><button id="again" hidden>Hear it again</button><button id="exit" hidden>Free play</button></div>
+    </div>
+  </section>
+  <div class="foot"><span class="info">Night Market · The Loop</span><button id="badge">See the illustrated emblem</button></div>
+</main>
+<dialog aria-label="The original Six Spoons emblem"><img src="@@ART@@" alt="The illustrated gold Sipfruit, six jeweled spoons and an amber drip"><button id="close">Close</button></dialog>
+<script>/*TOY*/</script>
+</html>

@@ -1,0 +1,44 @@
+{
+  "job_id": "toys/hazard-berry-charm-set",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    403,
+    280
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      175,
+      645
+    ],
+    [
+      578,
+      645
+    ],
+    [
+      578,
+      925
+    ],
+    [
+      175,
+      925
+    ]
+  ],
+  "method": "die-cut sticker: largest white-border component keyed (min RGB > 120, chroma < 55), enclosed area filled; lies flat on the satin and is NOT rectified; used as the brand mark (the coil character)",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Hazard Pulse"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "sticker, scrunched coil"
+}

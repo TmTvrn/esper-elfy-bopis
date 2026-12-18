@@ -1,0 +1,59 @@
+{
+ "job_id": "gear/bloblight-lamp-pair",
+ "title": "Two pools of light",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face-2.png",
+ "output_size": [
+  590,
+  400
+ ],
+ "kind": "face",
+ "face": "lamp pair on table (product art)",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   300,
+   360
+  ],
+  [
+   890,
+   360
+  ],
+  [
+   890,
+   760
+  ],
+  [
+   300,
+   760
+  ]
+ ],
+ "alpha": {
+  "present": false,
+  "coverage_pct": 100.0,
+  "source": null
+ },
+ "alpha_params": null,
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+ "aspect_basis": "measured edge lengths",
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Opaque crop of the two lamps on the walnut table, for a shelf-edge or catalog tile.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

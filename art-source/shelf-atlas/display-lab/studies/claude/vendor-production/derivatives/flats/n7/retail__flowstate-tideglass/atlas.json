@@ -1,0 +1,60 @@
+{
+ "job_id": "retail/flowstate-tideglass",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 2.6526,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    367,
+    316
+   ],
+   "size_mm": [
+    138.2300767579509,
+    119.0594821710818
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.36621,
+    0.31641
+   ],
+   "uv_gl": [
+    0.00781,
+    0.68359,
+    0.36621,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    383,
+    8,
+    633,
+    316
+   ],
+   "size_mm": [
+    238.76104167282423,
+    119.0594821710818
+   ],
+   "uv": [
+    0.37402,
+    0.00781,
+    0.99219,
+    0.31641
+   ],
+   "uv_gl": [
+    0.37402,
+    0.68359,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up; faces upright as seen on the shelf",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__flowstate-tideglass/flat.svg"
+}

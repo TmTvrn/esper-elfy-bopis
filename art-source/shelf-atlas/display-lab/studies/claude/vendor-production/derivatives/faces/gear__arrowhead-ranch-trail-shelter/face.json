@@ -1,0 +1,43 @@
+{
+  "job_id": "gear/arrowhead-ranch-trail-shelter",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    1152,
+    864
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1152.0,
+      0.0
+    ],
+    [
+      1152.0,
+      864.0
+    ],
+    [
+      0.0,
+      864.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); full-bleed landscape sign/box face, already straight-on; identity warp",
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Fold-out shelter"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

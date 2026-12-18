@@ -1,0 +1,76 @@
+{
+ "job_id": "toys/swamp-club-local-life",
+ "title": "Four small discoveries",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/type.svg",
+ "output_sha256": "5137788d49f414092734a4212dc409d7e0f5e2e65d96179b8a5af0ab61d2e9f8",
+ "output_size": null,
+ "alpha": null,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "live <text> (Inter family), tools/lettering.py build",
+ "placement": {
+  "board": "plants",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W3",
+ "lettering_spec": {
+  "name": "swamp-club",
+  "source": {
+   "job": "toys/swamp-club-local-life",
+   "notes": "Stacked SWAMP over CLUB as on the master (text is correct): mossy green over a mud-brown plaque with ivory letters. Product line from the queue title."
+  },
+  "lines": [
+   {
+    "text": "SWAMP",
+    "font": "Inter Display",
+    "weight": 900,
+    "size": 124,
+    "tracking": 0.03,
+    "case": "upper",
+    "fill": "#e9e1c8",
+    "round": 6,
+    "outline": {
+     "color": "#3f6b1e",
+     "width": 16
+    },
+    "shadow": {
+     "type": "drop",
+     "dx": 0,
+     "dy": 6,
+     "color": "#2a3512"
+    }
+   },
+   {
+    "text": "CLUB",
+    "font": "Inter Display",
+    "weight": 900,
+    "size": 84,
+    "tracking": 0.06,
+    "case": "upper",
+    "fill": "#efe6cf",
+    "round": 6,
+    "outline": {
+     "color": "#5a3618",
+     "width": 16
+    },
+    "gap": 18
+   },
+   {
+    "text": "Four small discoveries",
+    "font": "Inter",
+    "weight": 700,
+    "size": 30,
+    "tracking": 0.03,
+    "case": "as-is",
+    "fill": "#e2742a"
+   }
+  ]
+ },
+ "note": "SWAMP / CLUB as printed (master text is correct); product line from queue title."
+}

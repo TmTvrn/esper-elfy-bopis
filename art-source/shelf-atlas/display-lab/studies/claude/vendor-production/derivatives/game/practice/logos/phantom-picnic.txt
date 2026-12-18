@@ -1,0 +1,8 @@
+Phantom Picnic
+BOPIS game derivative · Transparent background · Logo · Practice
+
+Practice run. Source carries a faint baked checkerboard at alpha 1-36, removed with --alpha-floor 40.
+
+Exact original generation prompt
+
+None recorded. The source is an archival reference, not a generated master.

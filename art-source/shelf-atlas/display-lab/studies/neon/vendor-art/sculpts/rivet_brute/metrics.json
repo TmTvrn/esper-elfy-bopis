@@ -1,0 +1,847 @@
+{
+  "asset": "rivet_brute",
+  "display_name": "Coverbreaker",
+  "gallery_source": 12,
+  "brand": "Rampart",
+  "model": "rivet_brute",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "rivet_brute",
+  "expected_assemblies": 1,
+  "triangles": 3632,
+  "raw_gltf_vertices": 2920,
+  "welded_1e5_vertices": 1928,
+  "welded_1e5_connected_shells": 56,
+  "materials": 1,
+  "material_names": [
+    "M_RivetBrute"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "rivet_brute",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.300079,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.300079,
+    0.733094
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.600158,
+    0.733094
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1928,
+    "welded_shells": 56,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.590268,
+    "min_dot_corner": 0.124294,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2779556,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rivet_brute/rivet_brute.glb",
+      "  3632 triangles, 2920 positions, 2920 normals, 2920 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.300079] to [0.5, 0.733094, 0.300079], size [1, 0.733094, 0.600158]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_packed": {
+    "packed_triangles": 11708,
+    "new_triangles": 3632,
+    "triangle_reduction_pct": 68.98,
+    "packed_dims_blender_xyz": [
+      1.0,
+      0.6171,
+      0.7444
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.600158,
+      0.733094
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "boot_base_l",
+      "role": "iron_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0021694,
+      "rect": [
+        0.008,
+        0.27,
+        0.0856,
+        0.406
+      ]
+    },
+    {
+      "name": "boot_toe_l_0",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002151,
+      "rect": [
+        0.008,
+        0.008,
+        0.0781,
+        0.121
+      ]
+    },
+    {
+      "name": "boot_toe_l_1",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002338,
+      "rect": [
+        0.0911,
+        0.008,
+        0.1612,
+        0.121
+      ]
+    },
+    {
+      "name": "boot_toe_l_2",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002151,
+      "rect": [
+        0.1742,
+        0.008,
+        0.2442,
+        0.121
+      ]
+    },
+    {
+      "name": "shin_cuff_l",
+      "role": "iron_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0008758,
+      "rect": [
+        0.3705,
+        0.27,
+        0.4482,
+        0.406
+      ]
+    },
+    {
+      "name": "boot_base_r",
+      "role": "iron_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0021694,
+      "rect": [
+        0.0986,
+        0.27,
+        0.1763,
+        0.406
+      ]
+    },
+    {
+      "name": "boot_toe_r_0",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002151,
+      "rect": [
+        0.2572,
+        0.008,
+        0.3273,
+        0.121
+      ]
+    },
+    {
+      "name": "boot_toe_r_1",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002338,
+      "rect": [
+        0.3403,
+        0.008,
+        0.4104,
+        0.121
+      ]
+    },
+    {
+      "name": "boot_toe_r_2",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002151,
+      "rect": [
+        0.4234,
+        0.008,
+        0.4935,
+        0.121
+      ]
+    },
+    {
+      "name": "shin_cuff_r",
+      "role": "iron_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0008758,
+      "rect": [
+        0.4612,
+        0.27,
+        0.5388,
+        0.406
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0041643,
+      "rect": [
+        0.4511,
+        0.42,
+        0.5489,
+        0.571
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0038369,
+      "rect": [
+        0.5619,
+        0.42,
+        0.6597,
+        0.571
+      ]
+    },
+    {
+      "name": "knee_guard_l",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007413,
+      "rect": [
+        0.1893,
+        0.27,
+        0.2669,
+        0.406
+      ]
+    },
+    {
+      "name": "knee_guard_r",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007413,
+      "rect": [
+        0.2799,
+        0.27,
+        0.3575,
+        0.406
+      ]
+    },
+    {
+      "name": "pelvis_belt",
+      "role": "iron_armor",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0077762,
+      "rect": [
+        0.6727,
+        0.42,
+        0.7704,
+        0.571
+      ]
+    },
+    {
+      "name": "torso_core",
+      "role": "brute_skin",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0426486,
+      "rect": [
+        0.58,
+        0.775,
+        0.815,
+        0.99
+      ]
+    },
+    {
+      "name": "chest_yoke",
+      "role": "iron_armor",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0035531,
+      "rect": [
+        0.8825,
+        0.585,
+        0.992,
+        0.761
+      ]
+    },
+    {
+      "name": "chest_ab_0",
+      "role": "iron_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0011653,
+      "rect": [
+        0.7331,
+        0.27,
+        0.8107,
+        0.406
+      ]
+    },
+    {
+      "name": "chest_ab_1",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007722,
+      "rect": [
+        0.8237,
+        0.27,
+        0.9014,
+        0.406
+      ]
+    },
+    {
+      "name": "back_plate",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0052229,
+      "rect": [
+        0.829,
+        0.775,
+        0.992,
+        0.99
+      ]
+    },
+    {
+      "name": "pauldron_l",
+      "role": "iron_pauldron_chev",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.0052054,
+      "rect": [
+        0.008,
+        0.775,
+        0.28,
+        0.99
+      ]
+    },
+    {
+      "name": "pauldron_rim_l",
+      "role": "iron_dark",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0009654,
+      "rect": [
+        0.5518,
+        0.27,
+        0.6295,
+        0.406
+      ]
+    },
+    {
+      "name": "pauldron_r",
+      "role": "iron_pauldron",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.0045615,
+      "rect": [
+        0.294,
+        0.775,
+        0.566,
+        0.99
+      ]
+    },
+    {
+      "name": "pauldron_rim_r",
+      "role": "iron_dark",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0009453,
+      "rect": [
+        0.6425,
+        0.27,
+        0.7201,
+        0.406
+      ]
+    },
+    {
+      "name": "head_jaw",
+      "role": "brute_skin",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0028463,
+      "rect": [
+        0.7834,
+        0.42,
+        0.8812,
+        0.571
+      ]
+    },
+    {
+      "name": "helm_dome",
+      "role": "iron_dark",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0011048,
+      "rect": [
+        0.8942,
+        0.42,
+        0.992,
+        0.571
+      ]
+    },
+    {
+      "name": "helm_brow",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0002414,
+      "rect": [
+        0.7749,
+        0.135,
+        0.8386,
+        0.256
+      ]
+    },
+    {
+      "name": "ear_bolt_l",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.67e-05,
+      "rect": [
+        0.8388,
+        0.008,
+        0.9089,
+        0.121
+      ]
+    },
+    {
+      "name": "ear_bolt_r",
+      "role": "iron_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.67e-05,
+      "rect": [
+        0.9219,
+        0.008,
+        0.992,
+        0.121
+      ]
+    },
+    {
+      "name": "orange_visor",
+      "role": "orange_visor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 6.34e-05,
+      "rect": [
+        0.9144,
+        0.27,
+        0.992,
+        0.406
+      ]
+    },
+    {
+      "name": "mouth_cavity",
+      "role": "mouth_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0002596,
+      "rect": [
+        0.8516,
+        0.135,
+        0.9153,
+        0.256
+      ]
+    },
+    {
+      "name": "lower_lip",
+      "role": "brute_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001883,
+      "rect": [
+        0.9283,
+        0.135,
+        0.992,
+        0.256
+      ]
+    },
+    {
+      "name": "fang_0",
+      "role": "ivory_fang",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.79e-05,
+      "rect": [
+        0.5065,
+        0.008,
+        0.5766,
+        0.121
+      ]
+    },
+    {
+      "name": "fang_1",
+      "role": "ivory_fang",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.6e-06,
+      "rect": [
+        0.5896,
+        0.008,
+        0.6597,
+        0.121
+      ]
+    },
+    {
+      "name": "fang_2",
+      "role": "ivory_fang",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.6e-06,
+      "rect": [
+        0.6727,
+        0.008,
+        0.7427,
+        0.121
+      ]
+    },
+    {
+      "name": "fang_3",
+      "role": "ivory_fang",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.79e-05,
+      "rect": [
+        0.7557,
+        0.008,
+        0.8258,
+        0.121
+      ]
+    },
+    {
+      "name": "bicep_l",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0054433,
+      "rect": [
+        0.008,
+        0.42,
+        0.1058,
+        0.571
+      ]
+    },
+    {
+      "name": "forearm_l",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0041886,
+      "rect": [
+        0.2296,
+        0.42,
+        0.3273,
+        0.571
+      ]
+    },
+    {
+      "name": "wrist_cuff_l",
+      "role": "iron_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0030781,
+      "rect": [
+        0.6375,
+        0.585,
+        0.747,
+        0.761
+      ]
+    },
+    {
+      "name": "fist_core_l",
+      "role": "iron_gauntlet",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0082787,
+      "rect": [
+        0.008,
+        0.585,
+        0.1673,
+        0.761
+      ]
+    },
+    {
+      "name": "gauntlet_shield_l",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0032933,
+      "rect": [
+        0.3526,
+        0.585,
+        0.482,
+        0.761
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003658,
+      "rect": [
+        0.008,
+        0.135,
+        0.0717,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003844,
+      "rect": [
+        0.0847,
+        0.135,
+        0.1484,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000375,
+      "rect": [
+        0.1614,
+        0.135,
+        0.2251,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003569,
+      "rect": [
+        0.2381,
+        0.135,
+        0.3018,
+        0.256
+      ]
+    },
+    {
+      "name": "thumb_l",
+      "role": "iron_armor",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004435,
+      "rect": [
+        0.3148,
+        0.135,
+        0.3785,
+        0.256
+      ]
+    },
+    {
+      "name": "bicep_r",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0053945,
+      "rect": [
+        0.1188,
+        0.42,
+        0.2166,
+        0.571
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "role": "brute_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0047001,
+      "rect": [
+        0.3403,
+        0.42,
+        0.4381,
+        0.571
+      ]
+    },
+    {
+      "name": "wrist_cuff_r",
+      "role": "iron_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0030781,
+      "rect": [
+        0.76,
+        0.585,
+        0.8695,
+        0.761
+      ]
+    },
+    {
+      "name": "fist_core_r",
+      "role": "iron_gauntlet",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0082787,
+      "rect": [
+        0.1803,
+        0.585,
+        0.3396,
+        0.761
+      ]
+    },
+    {
+      "name": "gauntlet_shield_r",
+      "role": "iron_armor",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0032933,
+      "rect": [
+        0.495,
+        0.585,
+        0.6245,
+        0.761
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003658,
+      "rect": [
+        0.3915,
+        0.135,
+        0.4552,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003844,
+      "rect": [
+        0.4682,
+        0.135,
+        0.5318,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000375,
+      "rect": [
+        0.5448,
+        0.135,
+        0.6085,
+        0.256
+      ]
+    },
+    {
+      "name": "finger_r_3",
+      "role": "iron_gauntlet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003569,
+      "rect": [
+        0.6215,
+        0.135,
+        0.6852,
+        0.256
+      ]
+    },
+    {
+      "name": "thumb_r",
+      "role": "iron_armor",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004436,
+      "rect": [
+        0.6982,
+        0.135,
+        0.7619,
+        0.256
+      ]
+    }
+  ]
+}

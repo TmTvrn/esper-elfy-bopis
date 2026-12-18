@@ -1,3 +1,4 @@
+import { fashionEnd } from './atomizers-feature.js'
 import { buildWindow } from './show-windows.js'
 import { mountEnd } from './endcaps.js'
 import { rearShelf } from './rear-shelves.js'
@@ -105,11 +106,11 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   }
 
   boltCrew({fixture,solid,details,source,accents})
-  // From 003, keep synths with the keyboard and the mechanical orchestra
-  // with the glass case. Repeat the front-facing packs at hand height.
+  // Reserve the two lower keyboard rows for the playable ensemble.
+  // Keep all nine original 003 fronts in Noise Parade.
   for(const sign of [-1,1]) {
     const {face}=fixture(17,sign*5.3,31.2,0,pi,'Noise Parade')
-    const rows=sign>0?[[1,2,3,1,2],[4,5,6,4],[7,1,3,7,1]]:[[8,8,9,8]]
+    const rows=sign>0?[[],[],[4,5,6,7]]:[[8,1,2,3,9]]
     rows.forEach((row,j)=>row.forEach((id,i)=>{
       const dx=3.08/row.length
       face((i+.5-row.length/2)*dx,.263+j*.66,0,dx-.02,sign>0?.54:.667,.24,0,'kit',source('003-0'+id))
@@ -119,8 +120,8 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   for(const side of [-1,1]){
     const x0=side*5
     const {face}=fixture(10,x0,31,1,0,'Video Games')
-    for(const [x,y,z,ry,w,h,i] of cases)if(Math.sign(x)===side){
-      const p=games[i%games.length]
+    for(const [x,y,z,ry,w,h,i,cover] of cases)if(Math.sign(x)===side){
+      const p=cover??games[i%games.length]
       face(x-x0,y-STEP-h*.5-.012,z-31,w,h,.01,ry,'kit',{...p,w,h})
     }
   }
@@ -131,7 +132,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   for(const [id,x,y,z,ry,w,h] of art){
     const scene=id.slice(0,3)
     if(!arrangements.has(scene)){
-      const [num,title]=({'025':[41,'Soft Studio'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],
+      const [num,title]=({'025':[41,'Soft Studio'],'040':[40,'Pillow Forts'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],
         '047':[44,'Game Night'],'134':[43,'Starline'],'011':[43,'Starline']})[scene]
       const level=Math.floor(y/STEP)
       const {face}=fixture(num,x,z,level,0,title)
@@ -154,7 +155,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
     const n=+b.id, h=b.rear, kit=fixture(n,b.x,b.z,b.level,b.ry,b.title)
     const {box,run,base,pop,trim,type}=kit
     box(0,.12,-h-.04,6.09,2.68,.08,base)
-    if(!b.wall&&!rearShelf(ctx,b)){
+    if(!b.wall&&n!==40&&n!==38&&!rearShelf(ctx,b)){
       const top=run(0,-b.back,5.98,pi,4,.56)
       box(0,top,-b.back+.12,6,.122,.14,base)
       box(0,top+.122,-b.back+.12,6,.043,.139,trim)
@@ -166,6 +167,11 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       if(!end){
         box(sign*3.057,0,z,.038,2.035,width,base)
         endSign(b,kit,sign,z,width,2.035,3.078)
+        continue
+      }
+      if(n===6&&sign===1){
+        const top=fashionEnd(kit,end,z,width)
+        endSign(b,kit,sign,z,width,top,end)
         continue
       }
       const high=(n%2?1:-1)===sign

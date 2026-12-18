@@ -1,0 +1,61 @@
+{
+ "job_id": "retail/velvet-zip-letter-pockets",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 4.5455,
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    273
+   ],
+   "size_mm": [
+    110,
+    60
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.49609,
+    0.27441
+   ],
+   "uv_gl": [
+    0.00781,
+    0.72559,
+    0.49609,
+    0.99219
+   ]
+  },
+  "front": {
+   "rect_px": [
+    516,
+    8,
+    500,
+    273
+   ],
+   "size_mm": [
+    110,
+    60
+   ],
+   "uv": [
+    0.50391,
+    0.00781,
+    0.99219,
+    0.27441
+   ],
+   "uv_gl": [
+    0.50391,
+    0.72559,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/retail__velvet-zip-letter-pockets/flat.svg"
+}

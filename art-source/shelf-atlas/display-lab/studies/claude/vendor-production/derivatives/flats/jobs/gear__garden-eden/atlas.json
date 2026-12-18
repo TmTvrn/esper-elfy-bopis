@@ -1,0 +1,233 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/dieline.json",
+   "sha256": "3566d97b11b188deffb09ad65543277a1f6fac745fccdec70d87bb972c3382e9",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/flat.svg",
+   "sha256": "675f06c9a8e2b2f51a15a9f361a75e076e11582b7fec17302c2c46ce6e66a6e4",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face-2.png",
+   "sha256": "1c74c12c0b618213ef813d90de1e7512cd405d4dd50ce66b4b4e1ccc9e350109",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.png",
+   "sha256": "375ed291f923c7ee5e4348ab58ead732fe983e699fae3c1212e706064315e9eb",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "7af45d64bb3b8bfba12f44394051c1fa4e3faa42e941d9ce06834b9174a8897c",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.0012,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.001 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    800,
+    800
+   ],
+   "size_mm": [
+    400.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.394531,
+    0.394531
+   ],
+   "uv_gl": [
+    0.003906,
+    0.605469,
+    0.394531,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    824,
+    8,
+    800,
+    800
+   ],
+   "size_mm": [
+    400.0,
+    400.0
+   ],
+   "uv": [
+    0.402344,
+    0.003906,
+    0.792969,
+    0.394531
+   ],
+   "uv_gl": [
+    0.402344,
+    0.605469,
+    0.792969,
+    0.996094
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    824,
+    800,
+    600
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.402344,
+    0.394531,
+    0.695312
+   ],
+   "uv_gl": [
+    0.003906,
+    0.304688,
+    0.394531,
+    0.597656
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    824,
+    824,
+    800,
+    600
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.402344,
+    0.402344,
+    0.792969,
+    0.695312
+   ],
+   "uv_gl": [
+    0.402344,
+    0.304688,
+    0.792969,
+    0.597656
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1440,
+    800,
+    600
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.703125,
+    0.394531,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.394531,
+    0.296875
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    824,
+    1440,
+    800,
+    600
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.402344,
+    0.703125,
+    0.792969,
+    0.996094
+   ],
+   "uv_gl": [
+    0.402344,
+    0.003906,
+    0.792969,
+    0.296875
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 300.0,
+   "D": 400.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 180.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:05Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "stitched_seraph_3d",
+  "name": "The Stitched Sentinel",
+  "family": "gale",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "hip": [
+      0,
+      36
+    ],
+    "lean": 5,
+    "nod": 3,
+    "breathe": 1,
+    "heart": 0,
+    "fN": [
+      13,
+      37,
+      13
+    ],
+    "fF": [
+      -8,
+      37.39524973137652,
+      -15
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -25.063032324314445,
+      0,
+      -24.33671878062983
+    ],
+    "hi": [
+      13.70972950605414,
+      86.76474517091498,
+      22.585067594364148
+    ],
+    "origin": [
+      -5.6766514091301525,
+      0,
+      -0.8758255931328414
+    ],
+    "scale": 86.76474517091498
+  },
+  "nodes": [
+    {
+      "name": "stitched_seraph_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "stitched_seraph_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.22342600787377545,
+      0,
+      -0.2703939939573351
+    ],
+    "max": [
+      0.22342600787377545,
+      1,
+      0.2703939939573351
+    ],
+    "dimensions": [
+      0.4468520157475509,
+      1,
+      0.5407879879146702
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.539
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "dec17573738ae88297f0b7e276433b52efab3caf43829bd32e154e39d6654c05",
+    "bytes": 85632,
+    "vertices": 5058,
+    "triangles": 3962,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "14eb53e25338cc1c04eaf7fe6c6505eb2ca750d88405bd7232b453ed9a3f81fb",
+    "bytes": 101556,
+    "vertices": 5994,
+    "triangles": 4740,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "090a95fc848bed1290a5340f2432cd8cda38f6ce337614232c4e27fa6f9e6aa8",
+    "bytes": 95456,
+    "vertices": 5632,
+    "triangles": 4447,
+    "shellTriangles": 0
+  }
+}

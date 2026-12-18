@@ -1,0 +1,162 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/dieline.json",
+      "commit": null,
+      "sha256": "cc12522a367e148d24985b069db1d484193571036ee56784980c5a888ce35421"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg",
+      "commit": null,
+      "sha256": "4257cd0e45318e1908fbc261331db5dc85089cac9e1e0aac5fe85ff8f3e81c0a",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "b19f5ea818d4880addc375d2ce13fdc9faad1de55ad4d866a17cf316a1309bf5",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 12.1506,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 12.151 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "back": {
+      "rect_px": [
+        8,
+        8,
+        610,
+        1008
+      ],
+      "size_mm": [
+        50.24,
+        83.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.301758,
+        0.496094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.503906,
+        0.301758,
+        0.996094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    },
+    "left": {
+      "rect_px": [
+        634,
+        8,
+        611,
+        1008
+      ],
+      "size_mm": [
+        50.25,
+        83.0
+      ],
+      "uv": [
+        0.30957,
+        0.003906,
+        0.60791,
+        0.496094
+      ],
+      "uv_gl": [
+        0.30957,
+        0.503906,
+        0.60791,
+        0.996094
+      ],
+      "box_group": 1,
+      "has_alpha_hole": false
+    },
+    "front": {
+      "rect_px": [
+        1261,
+        8,
+        611,
+        1008
+      ],
+      "size_mm": [
+        50.25,
+        83.0
+      ],
+      "uv": [
+        0.615723,
+        0.003906,
+        0.914062,
+        0.496094
+      ],
+      "uv_gl": [
+        0.615723,
+        0.503906,
+        0.914062,
+        0.996094
+      ],
+      "box_group": 4,
+      "has_alpha_hole": false
+    },
+    "right": {
+      "rect_px": [
+        8,
+        1032,
+        611,
+        1008
+      ],
+      "size_mm": [
+        50.25,
+        83.0
+      ],
+      "uv": [
+        0.003906,
+        0.503906,
+        0.302246,
+        0.996094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.003906,
+        0.302246,
+        0.496094
+      ],
+      "box_group": 0,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "label",
+    "params": {
+      "circumference": 201.0,
+      "H": 83.0,
+      "dia": 64.0,
+      "overlap": 8.0,
+      "shape": "rect"
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.png",
+      "--max",
+      "2048",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T22:51:44Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
+  }
+}

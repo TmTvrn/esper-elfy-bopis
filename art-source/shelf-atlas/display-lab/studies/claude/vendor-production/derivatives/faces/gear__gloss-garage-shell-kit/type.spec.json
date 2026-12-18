@@ -1,0 +1,59 @@
+{
+ "canvas": [
+  820,
+  330
+ ],
+ "lines": [
+  {
+   "text": "GLOSS",
+   "x": 30,
+   "y": 120,
+   "size": 140,
+   "fill": "#e3e7ec",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#1a2a6c",
+    "width": 6
+   }
+  },
+  {
+   "text": "GARAGE",
+   "x": 120,
+   "y": 190,
+   "size": 64,
+   "fill": "#ff7a1a",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "tracking": 0.14
+  },
+  {
+   "text": "GLIDE SHELLS",
+   "x": 30,
+   "y": 300,
+   "size": 86,
+   "fill": "#ffffff",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "tracking": 0.02
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Inclined silver GLOSS over orange GARAGE as on the badge; white GLIDE SHELLS from the bottom sill. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Clip-on deck guards",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.txt"
+ },
+ "background": "#07090d",
+ "name": "type"
+}

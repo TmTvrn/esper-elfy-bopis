@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Velvet CHAINSAW",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "4ec4edab8cede2ee1bf15ef592efcfbd6490ad1aa2b2016bc5cce64adc3d8e8f",
+    "bytes": 1069048,
+    "width": 873,
+    "height": 490,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:49Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 256144,
+      "sha256": "94a728afb5847b92f9f10fcc15e3953f458715b6ae92836f55b319a1b515d740",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        575
+      ],
+      "uv": [
+        0.0,
+        0.219727,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.561523
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1248060,
+      "sha256": "d04091adec178a94d83e63f1db90a4096e3c2890b9f071a783c70837904ae44f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        575
+      ],
+      "uv": [
+        0.0,
+        0.219727,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.561523
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 78132,
+      "sha256": "3fb042551609788c1da8ed659fff1592b81be0a345ae29889286da6180709433",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        112,
+        512,
+        287
+      ],
+      "uv": [
+        0.0,
+        0.220703,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.560547
+    }
+  ],
+  "job_id": "retail/velvet-chainsaw-scent-trio",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Heart-pull scent trio"
+  }
+}

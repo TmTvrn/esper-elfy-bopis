@@ -1,0 +1,30 @@
+{
+  "job_id": "retail/tulip-turbo-seed-race",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/proof.jpg",
+  "output_size": [
+    1730,
+    798
+  ],
+  "alpha": false,
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/face.png"
+  ],
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Bloom Turbo"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

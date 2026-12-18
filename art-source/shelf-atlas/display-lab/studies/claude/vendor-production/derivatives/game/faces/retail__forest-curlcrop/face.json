@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Curlcrop · spiral crisps",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/face.png",
+    "commit": null,
+    "sha256": "286af43265d80a9b01e143602ca0d3864f23964b4d102159da884e9dca421615",
+    "bytes": 441090,
+    "width": 800,
+    "height": 332,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:41Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 62620,
+      "sha256": "7b3d8853a2e82648bdb806a4677366407f17fdd2cfdacc9652f6d67ec87518e4",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        43,
+        1024,
+        425
+      ],
+      "uv": [
+        0.0,
+        0.085938,
+        1.0,
+        0.916016
+      ],
+      "aspect_h_over_w": 0.415039
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 477225,
+      "sha256": "40231261f4c915c3801b74e48faa629226ffb46d2d55f9fe1453f2ab495a557b",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        43,
+        1024,
+        425
+      ],
+      "uv": [
+        0.0,
+        0.085938,
+        1.0,
+        0.916016
+      ],
+      "aspect_h_over_w": 0.415039
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 22888,
+      "sha256": "b4b73d0e2388bf92cd8066af914e766db7ddcc1cbc48ef4ff0e6054d1d60c92a",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        22,
+        512,
+        212
+      ],
+      "uv": [
+        0.0,
+        0.085938,
+        1.0,
+        0.914062
+      ],
+      "aspect_h_over_w": 0.414062
+    }
+  ],
+  "wired": false
+}

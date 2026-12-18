@@ -1,0 +1,661 @@
+{
+  "asset": "bijou_elytra",
+  "display_name": "Bijou Elytra",
+  "model": "bijou_elytra",
+  "gallery_id": 665,
+  "collection": "Charms",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "bijou_elytra",
+  "expected_assemblies": 1,
+  "triangles": 2760,
+  "raw_gltf_vertices": 3284,
+  "welded_1e5_vertices": 1458,
+  "welded_1e5_connected_shells": 41,
+  "materials": 1,
+  "material_names": [
+    "M_BijouElytra"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "bijou_elytra",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.317431,
+    -0.136154,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.317431,
+    0.136154,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.634862,
+    0.272307,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.688,
+  "welded_topology": {
+    "welded_verts": 1458,
+    "welded_shells": 41,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.610228,
+    "min_dot_corner": 0.351397,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1876020,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/bijou_elytra/bijou_elytra.glb",
+      "  2760 triangles, 3284 positions, 3284 normals, 3284 UV0",
+      "  Mesh-local XYZ [-0.317431, 0, -0.136154] to [0.317431, 1, 0.136154], size [0.634862, 1, 0.272307]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS bijou_elytra 2760 triangles 41 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/attic.glb",
+    "original_raw_triangles": 8579,
+    "new_triangles": 2760,
+    "triangle_delta": -5819,
+    "reduction_vs_raw_pct": 67.83,
+    "original_dims_blender_xyz": [
+      0.6663,
+      0.3402,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.634862,
+      0.272307,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "fairy_head",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0020418,
+      "rect": [
+        0.012,
+        0.72,
+        0.29,
+        0.988
+      ]
+    },
+    {
+      "name": "hair_l",
+      "role": "elytra_hair",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0020098,
+      "rect": [
+        0.306,
+        0.72,
+        0.436,
+        0.988
+      ]
+    },
+    {
+      "name": "hair_r",
+      "role": "elytra_hair",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0020098,
+      "rect": [
+        0.452,
+        0.72,
+        0.582,
+        0.988
+      ]
+    },
+    {
+      "name": "hair_back",
+      "role": "elytra_hair",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0025052,
+      "rect": [
+        0.598,
+        0.72,
+        0.716,
+        0.988
+      ]
+    },
+    {
+      "name": "ant_l",
+      "role": "purple_skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 1.21e-05,
+      "rect": [
+        0.019,
+        0.145,
+        0.1026,
+        0.257
+      ]
+    },
+    {
+      "name": "ant_orb_l",
+      "role": "amber_orb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.72e-05,
+      "rect": [
+        0.2142,
+        0.145,
+        0.2978,
+        0.257
+      ]
+    },
+    {
+      "name": "ant_r",
+      "role": "purple_skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 1.21e-05,
+      "rect": [
+        0.1166,
+        0.145,
+        0.2002,
+        0.257
+      ]
+    },
+    {
+      "name": "ant_orb_r",
+      "role": "amber_orb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.72e-05,
+      "rect": [
+        0.3118,
+        0.145,
+        0.3954,
+        0.257
+      ]
+    },
+    {
+      "name": "choker",
+      "role": "black_leather",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.45e-05,
+      "rect": [
+        0.4094,
+        0.145,
+        0.493,
+        0.257
+      ]
+    },
+    {
+      "name": "choker_gem",
+      "role": "amber_orb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.1e-06,
+      "rect": [
+        0.507,
+        0.145,
+        0.5906,
+        0.257
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "purple_skin",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0040659,
+      "rect": [
+        0.019,
+        0.497,
+        0.1444,
+        0.697
+      ]
+    },
+    {
+      "name": "sweater_body",
+      "role": "cream_knit",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0022882,
+      "rect": [
+        0.87,
+        0.72,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "sweater_collar",
+      "role": "cream_knit",
+      "verts": 70,
+      "tris": 140,
+      "vol": 0.0014835,
+      "rect": [
+        0.732,
+        0.72,
+        0.854,
+        0.988
+      ]
+    },
+    {
+      "name": "shorts",
+      "role": "black_leather",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0031107,
+      "rect": [
+        0.1584,
+        0.497,
+        0.2839,
+        0.697
+      ]
+    },
+    {
+      "name": "sleeve_ul",
+      "role": "cream_knit",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0003784,
+      "rect": [
+        0.019,
+        0.287,
+        0.1026,
+        0.467
+      ]
+    },
+    {
+      "name": "hand_cheek",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.06e-05,
+      "rect": [
+        0.6046,
+        0.145,
+        0.6882,
+        0.257
+      ]
+    },
+    {
+      "name": "sleeve_ur",
+      "role": "cream_knit",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0006713,
+      "rect": [
+        0.1166,
+        0.287,
+        0.2002,
+        0.467
+      ]
+    },
+    {
+      "name": "hand_kiss",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.95e-05,
+      "rect": [
+        0.7022,
+        0.145,
+        0.7858,
+        0.257
+      ]
+    },
+    {
+      "name": "sleeve_ll",
+      "role": "cream_knit",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0005718,
+      "rect": [
+        0.2142,
+        0.287,
+        0.2978,
+        0.467
+      ]
+    },
+    {
+      "name": "hand_hip_l",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.85e-05,
+      "rect": [
+        0.7998,
+        0.145,
+        0.8834,
+        0.257
+      ]
+    },
+    {
+      "name": "sleeve_lr",
+      "role": "cream_knit",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0004787,
+      "rect": [
+        0.3118,
+        0.287,
+        0.3954,
+        0.467
+      ]
+    },
+    {
+      "name": "hand_hip_r",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.41e-05,
+      "rect": [
+        0.8974,
+        0.145,
+        0.981,
+        0.257
+      ]
+    },
+    {
+      "name": "wing_ul",
+      "role": "fairy_wing",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001526,
+      "rect": [
+        0.4094,
+        0.287,
+        0.493,
+        0.467
+      ]
+    },
+    {
+      "name": "wing_ll",
+      "role": "fairy_wing",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001,
+      "rect": [
+        0.6046,
+        0.287,
+        0.6882,
+        0.467
+      ]
+    },
+    {
+      "name": "wing_ur",
+      "role": "fairy_wing",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001362,
+      "rect": [
+        0.507,
+        0.287,
+        0.5906,
+        0.467
+      ]
+    },
+    {
+      "name": "wing_lr",
+      "role": "fairy_wing",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.11e-05,
+      "rect": [
+        0.7022,
+        0.287,
+        0.7858,
+        0.467
+      ]
+    },
+    {
+      "name": "tail",
+      "role": "purple_skin",
+      "verts": 22,
+      "tris": 40,
+      "vol": 6.98e-05,
+      "rect": [
+        0.019,
+        0.019,
+        0.1026,
+        0.131
+      ]
+    },
+    {
+      "name": "tail_orb",
+      "role": "amber_orb",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001016,
+      "rect": [
+        0.1166,
+        0.019,
+        0.2002,
+        0.131
+      ]
+    },
+    {
+      "name": "leg_stand",
+      "role": "magenta_tights",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0019723,
+      "rect": [
+        0.2979,
+        0.497,
+        0.4233,
+        0.697
+      ]
+    },
+    {
+      "name": "boot_shaft_s",
+      "role": "white_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004489,
+      "rect": [
+        0.7998,
+        0.287,
+        0.8834,
+        0.467
+      ]
+    },
+    {
+      "name": "boot_foot_s",
+      "role": "white_boot",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004876,
+      "rect": [
+        0.7161,
+        0.497,
+        0.8416,
+        0.697
+      ]
+    },
+    {
+      "name": "thigh_kick",
+      "role": "magenta_tights",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0014144,
+      "rect": [
+        0.4373,
+        0.497,
+        0.5627,
+        0.697
+      ]
+    },
+    {
+      "name": "calf_kick",
+      "role": "magenta_tights",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004121,
+      "rect": [
+        0.5767,
+        0.497,
+        0.7021,
+        0.697
+      ]
+    },
+    {
+      "name": "boot_shaft_k",
+      "role": "white_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002977,
+      "rect": [
+        0.8974,
+        0.287,
+        0.981,
+        0.467
+      ]
+    },
+    {
+      "name": "boot_foot_k",
+      "role": "white_boot",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004876,
+      "rect": [
+        0.8556,
+        0.497,
+        0.981,
+        0.697
+      ]
+    },
+    {
+      "name": "heart_0",
+      "role": "pink_heart",
+      "verts": 38,
+      "tris": 72,
+      "vol": 5e-06,
+      "rect": [
+        0.2142,
+        0.019,
+        0.2978,
+        0.131
+      ]
+    },
+    {
+      "name": "heart_1",
+      "role": "pink_heart",
+      "verts": 38,
+      "tris": 72,
+      "vol": 1.51e-05,
+      "rect": [
+        0.3118,
+        0.019,
+        0.3954,
+        0.131
+      ]
+    },
+    {
+      "name": "heart_2",
+      "role": "pink_heart",
+      "verts": 38,
+      "tris": 72,
+      "vol": 3.35e-05,
+      "rect": [
+        0.4094,
+        0.019,
+        0.493,
+        0.131
+      ]
+    },
+    {
+      "name": "heart_3",
+      "role": "pink_heart",
+      "verts": 38,
+      "tris": 72,
+      "vol": 6.6e-05,
+      "rect": [
+        0.507,
+        0.019,
+        0.5906,
+        0.131
+      ]
+    },
+    {
+      "name": "heart_4",
+      "role": "pink_heart",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0001298,
+      "rect": [
+        0.6046,
+        0.019,
+        0.6882,
+        0.131
+      ]
+    },
+    {
+      "name": "heart_trail",
+      "role": "pink_ribbon",
+      "verts": 26,
+      "tris": 48,
+      "vol": 6.2e-06,
+      "rect": [
+        0.7022,
+        0.019,
+        0.7858,
+        0.131
+      ]
+    }
+  ]
+}

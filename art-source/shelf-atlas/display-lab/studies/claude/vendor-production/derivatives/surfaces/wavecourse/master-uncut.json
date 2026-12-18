@@ -1,0 +1,15 @@
+{
+ "slug": "wavecourse",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/wavecourse/wavecourse.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "813c2ae9e467304c7eb771850c83ba5f79e01d07",
+  "sha256": "e07edffee55ae9fa0b6e766ecdba079f14ef356b74e217a37b7f8a660fb2883a",
+  "pixels": [
+   1344,
+   756
+  ]
+ }
+}

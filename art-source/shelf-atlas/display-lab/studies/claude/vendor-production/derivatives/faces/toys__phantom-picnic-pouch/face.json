@@ -1,0 +1,98 @@
+{
+ "job_id": "toys/phantom-picnic-pouch",
+ "title": "Guests for Two",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+ "output_size": [
+  912,
+  658
+ ],
+ "kind": "face",
+ "face": "open-front carton, top-down",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   124,
+   104
+  ],
+  [
+   1036,
+   104
+  ],
+  [
+   1036,
+   762
+  ],
+  [
+   124,
+   762
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 92.7,
+  "source": [
+   "poly"
+  ]
+ },
+ "alpha_params": {
+  "poly": [
+   [
+    [
+     172,
+     108
+    ],
+    [
+     984,
+     108
+    ],
+    [
+     986,
+     292
+    ],
+    [
+     1034,
+     690
+    ],
+    [
+     1034,
+     757
+    ],
+    [
+     126,
+     760
+    ],
+    [
+     126,
+     690
+    ],
+    [
+     170,
+     292
+    ]
+   ]
+  ]
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Carton seen slightly from above; near frontal, so the silhouette is masked inside its bounding box rather than warped.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "job_id": "retail/chromabyte-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-pouch.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "2fca7e271d843731e6a3518e035d191a5f3bc182d932f839e53736b1f28bdff6",
+  "master_size": [
+    1448,
+    1086
+  ],
+  "output_size": [
+    745,
+    863
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "tasting",
+    "note": "Seven printed pouches and an overhead sign. The stepped window carries the bite. Cut the B for larger type.",
+    "title": "Chromabyte"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      122,
+      22
+    ],
+    [
+      872,
+      22
+    ],
+    [
+      868,
+      885
+    ],
+    [
+      128,
+      885
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective; rounded top corners masked; the pedestal edge cuts the bottom",
+  "face": "photographed stand-up pouch front (window shows real crisps)"
+}

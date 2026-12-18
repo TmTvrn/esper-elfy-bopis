@@ -54,7 +54,7 @@ export function buildIslands(ctx,exhibits){
     const hero=(u,h,v,size,a=0,motion='still')=>poses.push({name,...kit.point(u,h,v,a),size,motion})
     // Merchandise on every exposed face. A high side rack can meet a low
     // bench, and the bridge supports can split to leave a walk-through.
-    function rack(u,v,w,d,rows,dy,ids,base,trim,cols=3){
+    function rack(u,v,w,d,rows,dy,ids,base,trim,cols=3,reserveBack=false){
       const top=.18+rows*dy
       foot(u,v,w,d,top)
       box(u,.077,v,w,.154,d,base)
@@ -72,6 +72,9 @@ export function buildIslands(ctx,exhibits){
         for(let row=0;row<rows;row++){
           const upper=row>0 && row===rows-1
           const n=style==='card'&&upper?count+1:style==='books'&&row===0?Math.max(1,count-1):count
+          // The working charms use the three existing rear ledges.
+          // Keep the print order on the remaining returns unchanged.
+          if(j===2&&reserveBack){k+=n;continue}
           const pitch=span/n, y=.15+row*dy
           for(let i=0;i<n;i++){
             const t=(i+.5-n/2)*pitch, h=y+.5*dy, id=ids[k++%ids.length]
@@ -398,7 +401,9 @@ function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
   for(let i=0;i<3;i++){
     const x=-.468+i*.806,z=.64+.105*Math.cos(3*i),rise=.071+i*i*.084
     disk(x,h+.062,z,.279,.045,.244,blue)
-    disk(x,h+.105+.5*rise,z,.032,.097+rise,.032,sky)
+    // The blue flight cradle catches the forward keel on both casts.
+    disk(x,h+.059+.5*rise,z,.032,rise,.032,sky)
+    disk(x,h+.065+rise,z+.069,.206,.012,.281,sky)
     figure('chromadrift',x,h+.071+rise,z,.51,.265-i*.129)
   }
   const x=-1.481
@@ -412,7 +417,10 @@ function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
   airMail({box,disk,bead,logo})
   for(const s of [-1,1]){
     bead(x+s*.271,3.523,-.258,.566,.211,.482,paper)
-    disk(x+s*.227,4.43,.145,.017,.93,.017,ink)
+    // Stagger the two hangers to follow the swept wings at this angle.
+    const mount=x+(s<0 ? -.115 : .105)
+    box(mount,4.857,.139,.045,.02,.152,ink)
+    disk(mount,4.4975,s<0 ? .095 : .185,.017,.699,.017,ink)
   }
   box(-.137,4.901,.139,3.337,.068,.079,blue)
   figure('chromadrift',x,3.627,.166,1.09,.193)
@@ -679,7 +687,7 @@ function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){
 
 function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
   const ids=inventory(36,3,4,5,6,8,13,14)
-  const y=rack(-.267,-.355,2.766,1.366,3,.513,ids,berry,gold,4)
+  const y=rack(-.267,-.355,2.766,1.366,3,.513,ids,berry,gold,4,true)
   hero(-.514,y,-.291,2.143,-.222)
   // The pearl drop hangs clear of the open locket from the ramp. Its
   // brass stand also supports the crest seen on either side of the aisle.
@@ -707,9 +715,9 @@ function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
     }
     put('gem',u,h+.123,.83,.343,.294,.36,pop[j])
     if(j===1){
-      // A tiny pearl stand seats Nacrelle over the centre bracelet.
-      disk(u,h+.223,.83,.354,.059,.349,gold)
-      disk(u,h+.26,.83,.306,.028,.311,paper)
+      // The pearl stand catches Nacrelle’s curled ribbon over the bracelet.
+      disk(u,h+.223,.83,.408,.059,.406,gold)
+      disk(u,h+.26,.83,.37,.028,.366,paper)
       figure('nacrelle',u,h+.274,.83,.584,-.49)
     }
   }
@@ -754,6 +762,7 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure,label}){
   }
   // A tasselled squeeze bulb like the one in Gallery 504. The little
   // fitted case opposite repeats the three samplers on the window tray.
+  // Leave the back ledge open for the working fragrance bar.
   const bulb=-.201
   disk(bulb,h+.03,.621,.347,.06,.301,gold)
   put('gem',bulb,h+.196,.621,.383,.362,.308,'#d4afff')
@@ -763,9 +772,6 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure,label}){
   ball(bulb+.194,h+.409,.67,.053,pink)
   for(let i=-1;i<=1;i++){
     bead(bulb+.222+.019*i,h+.278,.644,.028,.161,.028,i?berry:pink,0,0,.181*i)
-    const u=.587+.924*i
-    disk(u,h+.087,-.974,.217,.173,.197,[pink,mint,cherry][i+1])
-    disk(u,h+.199,-.974,.195,.058,.18,gold)
   }
   box(1.401,h+.044,.741,.557,.088,.283,plum)
   box(1.401,h+.078,.741,.565,.028,.295,gold)
@@ -885,8 +891,8 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
     const u=1.047+(i-1)*.474
     disk(u,shelf+.059,1.022,.427,.117,.427,wood)
     if(i===1){
-      // The pink egg is opening. Nest the small visitor in its shell,
-      // with a low jagged edge so the eyes are visible from either side.
+      // Halfway between the sealed mint egg and Cinderling's empty
+      // crown. Two little horns have pushed the pink lid back on its rim.
       bead(u,shelf+.196,1.022,.451,.256,.423,pink)
       disk(u,shelf+.276,1.022,.442,.036,.431,berry)
       for(let j=0;j<7;j++){
@@ -894,7 +900,16 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
         put('gem',u+.191*Math.cos(a),shelf+.289,1.022+.189*Math.sin(a),
           .184,j%2?.184:.126,.081,pink,0,half-a)
       }
-      figure('garden_sentry',u,shelf+.294,1.022,.589,-.19)
+      bead(u,shelf+.304,1.02,.33,.13,.299,plum)
+      bead(u,shelf+.445,.865,.381,.188,.362,pink,-1.268)
+      disk(u,shelf+.431,.915,.374,.027,.356,berry,-1.268)
+      disk(u,shelf+.426,.93,.335,.015,.322,'#ffbbbe',-1.268)
+      put('gem',u,shelf+.508,.975,.064,.081,.027,paper,-.301)
+      for(const s of [-1,1]){
+        bead(u+.071*s,shelf+.361,1.068,.138,.094,.15,jade)
+        put('spire',u+.099*s,shelf+.436,1.067,.109,.178,.112,gold,-.184,0,-.292*s)
+        disk(u+.085*s,shelf+.39,1.077,.116,.023,.118,paper,-.184,0,-.292*s)
+      }
     }else if(i===2){
       // A second hatchling has kicked the top away. Lower the opening
       // on the front so Cinderling's ash trail clears the shell.

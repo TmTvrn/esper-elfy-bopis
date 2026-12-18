@@ -1,0 +1,121 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/dieline.json",
+   "sha256": "8d9387f8885b62f2ba6131ba7d1d51c43e2d98533958be194bdae4dfb3e95fe0",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/flat.svg",
+   "sha256": "d94089edeecf5051d8c01565642c1729e76edbd5955de8043b77121f4fc08e77",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/face.png",
+   "sha256": "77204e8c74e54460cccdfb48549d00e11674d374117494bdc09e37eaa5a05711",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "62d60a64f924f35cba17dde0a3f0d908c1cc40448d09532d9276ac806aabca95",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/atlas.png",
+  "width": 1024,
+  "height": 2048,
+  "sha256": "1792e1133b68fc31f364a8afe0f0b90aa9a71cfa9b3a3cb5ba165bb4ed4f59be",
+  "gpu_bytes_rgba8_with_mips": 11184810
+ },
+ "px_per_mm": 5.0425,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "1024x2048 RGBA8, 5.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    200,
+    200
+   ],
+   "uv": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    200,
+    200
+   ],
+   "uv": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 200,
+   "H": 200,
+   "bubble_depth": 80,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:34:48Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

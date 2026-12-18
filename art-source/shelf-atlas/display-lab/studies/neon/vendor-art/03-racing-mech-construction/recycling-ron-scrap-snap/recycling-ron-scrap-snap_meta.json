@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/recycling-ron-scrap-snap",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "lane": "03-racing-mech-construction",
+  "slug": "recycling-ron-scrap-snap",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/recycling-ron-scrap-snap/recycling-ron-scrap-snap_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/recycling-ron-scrap-snap/recycling-ron-scrap-snap_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/recycling-ron-scrap-snap.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/recycling-ron/recycling-ron-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 853138,
+  "sha256": "5e95092f480a8049744a9fdb7a724300a0d9536e3ff046de8600c2ce25487aa0",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Believable waist-high interactive toy store demonstration island at child eye level showing all three connected stages: left suspended circular lime-and-steel pickup head with retracting hook holding the violet loop on a tangle of hinged silver toy panels; center clear enclosed press with broad yellow lever, vertical guides, spring, and half-folded sample; right folded silver cube with matching violet corner and loop sitting on a yellow slotted pallet beside a toy forklift. Three brushed lime-inlaid physical arrows curve along the front lip above intact BOLT CREW mark and SCRAP SNAP lettering. Soft molded rounded edges; zero real scrap, sharp debris, floating arrows, or glowing magic. Would benefit from 2K for finer hinge/press clarity across the wide 3-stage layout.",
+  "prompt": "Photograph one interactive toy store demonstration on a waist-high island at child eye level. At left a suspended circular lime and steel pickup head with a retracting hook holds a large loop on a tangle of connected silver toy panels. Center a clear enclosed press with a broad yellow lever, visible guides and a half-folded sample. At the exit a folded cube sits on a slotted pallet ready for a toy forklift. Give each sample the same violet corner and loop to connect the three stages. Bend three brushed, lime-inlaid arrows along the physical front lip around to the start. Supplied Bolt Crew mark and the name “SCRAP SNAP” only. Use soft molded metal-effect surfaces with rounded edges. No actual scrap, sharp debris, floating arrows or glowing magic. Keep all three steps in a single believable display."
+}

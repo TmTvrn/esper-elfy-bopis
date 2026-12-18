@@ -1,0 +1,208 @@
+{
+ "version": "v2 (real packed meshes); v1 proxy kept in ../fit.json",
+ "product": "Gunkworks \u00b7 Make your own goo",
+ "units": "game mm, origin front-bottom-centre of the carton, +Z toward the shopper (origin: base)",
+ "source": {
+  "branch": "codex/vendor-production",
+  "commit": "6d1b0a1570e13268d5fa072ebc5e93792f5d5ce5",
+  "glb": "art-source/shelf-atlas/display-lab/studies/astra/production/gunkworks/gunkworks-packed.glb",
+  "glb_sha256": "88c0170bebb285e469ded42da907c9b31dd13a3712e65e02e202aa57c28a6237",
+  "measurements": "art-source/shelf-atlas/display-lab/studies/astra/production/gunkworks/measurements.json"
+ },
+ "carton": {
+  "mm": [
+   420,
+   320,
+   200
+  ],
+  "atlas": "derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png",
+  "window_base_origin": [
+   -177.8,
+   21.8,
+   179.6,
+   144.3
+  ]
+ },
+ "display": {
+  "shelf_y_m": 0.223,
+  "front_row_out_from_wall_m": 0.615,
+  "eyes_m": [
+   1.62,
+   0.95
+  ],
+  "view_distance_m": 1.65
+ },
+ "insert": "tray proxy (black PET 410 x 18 x 190) kept from v1: the packed assembly rests at y = 18",
+ "parts": {
+  "tray (proxy, black PET)": {
+   "min": [
+    -205,
+    0,
+    -195
+   ],
+   "max": [
+    205,
+    18,
+    -5
+   ],
+   "walls": {
+    "left": 5,
+    "right": 5,
+    "top": 302,
+    "bottom": 0,
+    "front": 5,
+    "back": 5
+   }
+  },
+  "body": {
+   "min": [
+    -141,
+    18,
+    -170
+   ],
+   "max": [
+    69,
+    156,
+    -8
+   ],
+   "walls": {
+    "left": 69,
+    "right": 141,
+    "top": 164,
+    "bottom": 18,
+    "front": 8,
+    "back": 30
+   }
+  },
+  "cup": {
+   "min": [
+    67,
+    18,
+    -152
+   ],
+   "max": [
+    171,
+    124.3,
+    -48
+   ],
+   "walls": {
+    "left": 277,
+    "right": 39,
+    "top": 195.7,
+    "bottom": 18,
+    "front": 48,
+    "back": 48
+   }
+  },
+  "whisk": {
+   "min": [
+    95.37,
+    28,
+    -107.76
+   ],
+   "max": [
+    154.8,
+    158,
+    -92.24
+   ],
+   "walls": {
+    "left": 305.37,
+    "right": 55.2,
+    "top": 162,
+    "bottom": 28,
+    "front": 92.24,
+    "back": 92.24
+   }
+  },
+  "collars": {
+   "min": [
+    26.35,
+    68.26,
+    -81.87
+   ],
+   "max": [
+    99.36,
+    110.02,
+    -37.91
+   ],
+   "walls": {
+    "left": 236.35,
+    "right": 110.64,
+    "top": 209.98,
+    "bottom": 68.26,
+    "front": 37.91,
+    "back": 118.13
+   }
+  },
+  "clear": {
+   "min": [
+    32.16,
+    25,
+    -147
+   ],
+   "max": [
+    166,
+    113,
+    -12.25
+   ],
+   "walls": {
+    "left": 242.16,
+    "right": 44,
+    "top": 207,
+    "bottom": 25,
+    "front": 12.25,
+    "back": 53
+   }
+  }
+ },
+ "clearances_mm": {
+  "front": 8,
+  "back": 30,
+  "left": 69,
+  "right": 39,
+  "top": 162
+ },
+ "astra_reported": {
+  "left": 69,
+  "right": 39,
+  "bottom": 18,
+  "top": 162,
+  "front": 8,
+  "back": 30
+ },
+ "window_match": {
+  "printed_pump_x": [
+   -142.8,
+   69.7
+  ],
+  "mesh_pump_x": [
+   -141,
+   69
+  ],
+  "printed_cup_x": [
+   66.7,
+   172.4
+  ],
+  "mesh_cup_x": [
+   67,
+   171
+  ],
+  "pump_crown_above_window_top_mm": 11.7,
+  "verdict": "matches the printed window art: pump and cup sit within 2 mm of the printed positions; the crown rises 11.7 mm above the window top, as the print crops it"
+ },
+ "renders": [
+  "renders/front_eye_1620.png",
+  "renders/front_eye_1620-gray.png",
+  "renders/front_cart_950.png",
+  "renders/front_cart_950-gray.png",
+  "renders/three_quarter.png",
+  "renders/three_quarter-gray.png",
+  "renders/top_cutaway.png",
+  "renders/top_cutaway-gray.png",
+  "renders/front_cutaway.png",
+  "renders/front_cutaway-gray.png",
+  "renders/sheet.jpg",
+  "renders/sheet-gray.jpg"
+ ],
+ "pass": true
+}

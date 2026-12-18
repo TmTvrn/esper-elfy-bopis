@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Bad Apple RESEARCH LAB",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "b5c532500f09f67842c84696723744a3fe01ab81b01f712d04b33cfe1702b1fc",
+    "bytes": 240549,
+    "width": 469,
+    "height": 264,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:55Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 204096,
+      "sha256": "878fbabee5601cf099b08348459e3870c5e08502caded8a05a0a9665bace79c0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 884081,
+      "sha256": "60b21c077dc45fdc1db5493d43313b1be9d610d8190175b8aec44a38a9d4029f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        224,
+        1024,
+        576
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 79668,
+      "sha256": "9f5c82234ad245bd8fb267a391249f6ee7e1da0bea3583d598a7c6ce70975ce2",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        112,
+        512,
+        288
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.5625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    469,
+    264
+  ],
+  "job_id": "retail/bad-apple-fragrance",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "The bitten bottle"
+  }
+}

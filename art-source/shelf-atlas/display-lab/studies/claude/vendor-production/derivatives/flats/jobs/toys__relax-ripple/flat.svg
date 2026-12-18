@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1165.00mm" height="849.75mm" viewBox="-15.00 -15.00 1165.00 849.75">
+<title>toys/relax-ripple</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1165.00" height="849.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="212.00,743.00 214.83,552.00 216.97,576.01 139.53,683.00 13.02,683.00 12.01,541.34 -3.00,527.84 -3.00,252.16 12.04,238.63 13.03,203.99 90.47,97.00 216.98,97.00 217.98,237.00 572.02,237.00 573.02,97.00 699.53,97.00 776.97,203.99 774.83,228.00 772.00,36.98 773.50,36.99 773.50,31.85 774.16,25.17 776.15,18.60 779.39,12.55 783.74,7.24 789.05,2.89 795.10,-0.35 801.67,-2.34 808.35,-3.00 1101.65,-3.00 1108.33,-2.34 1114.90,-0.35 1120.95,2.89 1126.26,7.24 1130.61,12.55 1133.85,18.60 1135.84,25.17 1136.50,31.85 1136.50,37.00 1138.00,37.00 1138.00,543.00 777.98,543.00 776.98,683.00 650.47,683.00 573.03,576.01 575.17,552.00 578.00,743.00 576.50,743.00 576.50,748.15 575.84,754.83 573.85,761.40 570.61,767.45 566.26,772.76 560.95,777.11 554.90,780.35 548.33,782.34 541.65,783.00 248.35,783.00 241.67,782.34 235.10,780.35 229.05,777.11 223.74,772.76 219.39,767.45 216.15,761.40 214.16,754.83 213.50,748.15 213.50,743.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5825" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-103.00" y="-153.00" width="206.00" height="306.00" /></clipPath><clipPath id="clip-front"><rect x="-183.00" y="-153.00" width="366.00" height="306.00" /></clipPath><clipPath id="clip-right"><rect x="-103.00" y="-153.00" width="206.00" height="306.00" /></clipPath><clipPath id="clip-back"><rect x="-183.00" y="-153.00" width="366.00" height="306.00" /></clipPath><clipPath id="clip-top"><rect x="-183.00" y="-103.00" width="366.00" height="206.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-183.00" y="-103.00" width="366.00" height="206.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(115.00 390.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-103.00" y="-153.00" width="206.00" height="306.00" fill="#273d31" /></g>
+<g id="art-front" transform="translate(395.00 390.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-183.00" y="-153.00" width="366.00" height="306.00" fill="#273d31" /><svg x="-40.20" y="-130.55" width="80.41" height="34.78" viewBox="0 0 516.02 223.18" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i35-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="140" font-weight="700" font-style="italic" x="258.01" y="147.38" text-anchor="middle" xml:space="preserve">Ripple</text>
+</defs>
+
+<g id="i35-type-line-1-layers"><use xlink:href="#i35-type-line-1" fill="#1d4d40" stroke="#1d4d40" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#i35-type-line-1" fill="#e3e6e8" /></g>
+</svg><image xlink:href="../../../faces/toys__relax-ripple/face.png" x="-168.00" y="-88.32" width="336.00" height="226.32" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(675.00 390.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-103.00" y="-153.00" width="206.00" height="306.00" fill="#273d31" /></g>
+<g id="art-back" transform="translate(955.00 390.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-183.00" y="-153.00" width="366.00" height="306.00" fill="#273d31" /></g>
+<g id="art-top" transform="translate(955.00 140.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-183.00" y="-103.00" width="366.00" height="206.00" fill="#273d31" /></g>
+<g id="art-tuck_top" transform="translate(955.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#273d31" /></g>
+<g id="art-bottom" transform="translate(395.00 640.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-183.00" y="-103.00" width="366.00" height="206.00" fill="#273d31" /></g>
+<g id="art-tuck_bottom" transform="translate(395.00 760.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#273d31" /></g>
+<g id="copy-right" transform="translate(675.00 390.00) rotate(0)" data-role="back_copy spine"><svg viewBox="45.14 36.11 425.73 154.82" x="-80.75" y="-29.37" width="161.50" height="58.73" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__relax-ripple/type.svg">
+
+
+<defs>
+<text id="bc465-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="140" font-weight="700" font-style="italic" x="258.01" y="147.38" text-anchor="middle" xml:space="preserve">Ripple</text>
+</defs>
+
+<g id="bc465-type-line-1-layers"><use xlink:href="#bc465-type-line-1" fill="#1d4d40" stroke="#1d4d40" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc465-type-line-1" fill="#e3e6e8" /></g>
+</svg></g><g id="copy-top" transform="translate(955.00 140.00) rotate(180)" data-role="back_copy top"><svg viewBox="45.14 36.11 425.73 154.82" x="-140.00" y="-50.91" width="280.00" height="101.83" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__relax-ripple/type.svg">
+
+
+<defs>
+<text id="bc466-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="140" font-weight="700" font-style="italic" x="258.01" y="147.38" text-anchor="middle" xml:space="preserve">Ripple</text>
+</defs>
+
+<g id="bc466-type-line-1-layers"><use xlink:href="#bc466-type-line-1" fill="#1d4d40" stroke="#1d4d40" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc466-type-line-1" fill="#e3e6e8" /></g>
+</svg></g><g id="copy-bottom" transform="translate(395.00 640.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="45.14 36.11 425.73 154.82" x="-122.50" y="-80.65" width="245.00" height="89.10" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__relax-ripple/type.svg">
+
+
+<defs>
+<text id="bc467-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="140" font-weight="700" font-style="italic" x="258.01" y="147.38" text-anchor="middle" xml:space="preserve">Ripple</text>
+</defs>
+
+<g id="bc467-type-line-1-layers"><use xlink:href="#bc467-type-line-1" fill="#1d4d40" stroke="#1d4d40" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc467-type-line-1" fill="#e3e6e8" /></g>
+</svg><text x="0.00" y="87.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 360×300×200 game mm</tspan></text></g><g id="copy-back" transform="translate(955.00 390.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc468-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc468-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc468-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc468-study-mark-line-1-layers"><use xlink:href="#bc468-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc468-study-mark-line-2-layers"><use xlink:href="#bc468-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="45.14 36.11 425.73 154.82" x="-95.69" y="-140.65" width="191.39" height="69.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__relax-ripple/type.svg">
+
+
+<defs>
+<text id="bc469-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="140" font-weight="700" font-style="italic" x="258.01" y="147.38" text-anchor="middle" xml:space="preserve">Ripple</text>
+</defs>
+
+<g id="bc469-type-line-1-layers"><use xlink:href="#bc469-type-line-1" fill="#1d4d40" stroke="#1d4d40" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc469-type-line-1" fill="#e3e6e8" /></g>
+</svg><text x="0.00" y="13.54" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.46" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Slide the spout over a seed and press the</tspan><tspan x="0.00" dy="16.83">blue drop. Three curled leaves rise from</tspan><tspan x="0.00" dy="16.83">the cup.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="245.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="220.00" y="245.00" width="350.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="580.00" y="245.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="780.00" y="245.00" width="350.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="780.00" y="45.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="781.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="220.00" y="545.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+  <rect x="221.50" y="745.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.699;stroke-dasharray:3.495 3.495" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,253.50 15.00,240.00 15.00,540.00 0.00,526.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.699" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M575.00,740.00 L215.00,740.00 M775.00,40.00 L1135.00,40.00 M215.00,540.00 L15.00,540.00 L15.00,240.00 L215.00,240.00 L215.00,540.00 L575.00,540.00 L575.00,240.00 L1135.00,240.00 M775.00,240.00 L775.00,540.00 L575.00,540.00" style="fill:none;stroke:#00a651;stroke-width:1.165;stroke-dasharray:9.32 4.66" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M215.00,740.00 L215.00,540.00 L214.00,575.00 L138.00,680.00 L16.00,680.00 L15.00,540.00 L0.00,526.50 L0.00,253.50 L15.00,240.00 L16.00,205.00 L92.00,100.00 L214.00,100.00 L215.00,240.00 L575.00,240.00 L576.00,100.00 L698.00,100.00 L774.00,205.00 L775.00,240.00 L775.00,40.00 L776.50,40.01 L776.50,32.00 L777.11,25.76 L778.94,19.75 L781.89,14.22 L785.87,9.37 L790.72,5.39 L796.25,2.44 L802.26,0.61 L808.50,0.00 L1101.50,0.00 L1107.74,0.61 L1113.75,2.44 L1119.28,5.39 L1124.13,9.37 L1128.11,14.22 L1131.06,19.75 L1132.89,25.76 L1133.50,32.00 L1133.50,40.00 L1135.00,40.00 L1135.00,540.00 L775.00,540.00 L774.00,680.00 L652.00,680.00 L576.00,575.00 L575.00,540.00 L575.00,740.00 L573.50,740.00 L573.50,748.00 L572.89,754.24 L571.06,760.25 L568.11,765.78 L564.13,770.63 L559.28,774.61 L553.75,777.56 L547.74,779.39 L541.50,780.00 L248.50,780.00 L242.26,779.39 L236.25,777.56 L230.72,774.61 L225.87,770.63 L221.89,765.78 L218.94,760.25 L217.11,754.24 L216.50,748.00 L216.50,740.00 L215.00,740.00 M775.00,40.00 L776.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.165" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="808.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/relax-ripple</text>
+  <text x="-11.00" y="819.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=360.0 H=300.0 D=200.0 glue=15.0 tuck=40.0 dust=140.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="830.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

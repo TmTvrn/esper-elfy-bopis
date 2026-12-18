@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Licoria",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/mark.png",
+  "commit": null,
+  "sha256": "1fd144c17bddbea5b935022a4d2f0646b08ef12ef7be76f3e2640d0fbca16b0c",
+  "bytes": 63000,
+  "width": 251,
+  "height": 102,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+  "made": "2026-12-17T22:57:45Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 112924,
+   "sha256": "78c5397b4414327311dd4c7e4c771c8a85556458a73f8081732953d30cfa2324",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    48,
+    1024,
+    416
+   ],
+   "uv": [
+    0.0,
+    0.09375,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.40625
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 371975,
+   "sha256": "9f4fc33f541ec6aad29ee13bfe516e674d147277765173902c8f313d5d350a7a",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    48,
+    1024,
+    416
+   ],
+   "uv": [
+    0.0,
+    0.09375,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.40625
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 47344,
+   "sha256": "5fc47c5065cbbdac63098dce3d4bd151116b0c66a9a87beed43b1ebfe0b9d374",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    24,
+    512,
+    208
+   ],
+   "uv": [
+    0.0,
+    0.09375,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.40625
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  251,
+  102
+ ]
+}

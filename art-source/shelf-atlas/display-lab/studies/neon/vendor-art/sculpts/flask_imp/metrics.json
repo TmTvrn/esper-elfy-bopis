@@ -1,0 +1,925 @@
+{
+  "asset": "flask_imp",
+  "display_name": "Vesselwraith (Flask Imp)",
+  "gallery_source": "#15",
+  "scale_tier": "mini",
+  "department": "Gloop Lab",
+  "model": "flask_imp",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "flask_imp",
+  "expected_assemblies": 1,
+  "triangles": 3348,
+  "raw_gltf_vertices": 2628,
+  "welded_1e5_vertices": 1784,
+  "welded_1e5_connected_shells": 62,
+  "materials": 1,
+  "material_names": [
+    "M_FlaskImp"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "flask_imp",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.352431,
+    -0.30366,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.352431,
+    0.30366,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.704863,
+    0.607319,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1784,
+    "welded_shells": 62,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.831402,
+    "min_dot_corner": 0.497571,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2204464,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/flask_imp/flask_imp.glb",
+      "  3348 triangles, 2628 positions, 2628 normals, 2628 UV0",
+      "  Mesh-local XYZ [-0.352431, 0, -0.30366] to [0.352431, 1, 0.30366], size [0.704863, 1, 0.607319]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_station_glb": {
+    "original_triangles": 6530,
+    "new_triangles": 3348,
+    "triangle_reduction_pct": 48.73,
+    "original_dims_blender_xyz": [
+      0.6934,
+      0.5303,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.704863,
+      0.607319,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "flask_belly",
+      "role": "flask_glass",
+      "verts": 164,
+      "tris": 324,
+      "vol": 0.0499162,
+      "rect": [
+        0.01,
+        0.51,
+        0.495,
+        0.99
+      ]
+    },
+    {
+      "name": "brass_waist_ring",
+      "role": "brass",
+      "verts": 64,
+      "tris": 128,
+      "vol": 0.0009458,
+      "rect": [
+        0.288,
+        0.4263,
+        0.3478,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_0",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.3538,
+        0.4263,
+        0.4137,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_1",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.4197,
+        0.4263,
+        0.4795,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_2",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.4855,
+        0.4263,
+        0.5453,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_3",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.5513,
+        0.4263,
+        0.6112,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_4",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.6172,
+        0.4263,
+        0.677,
+        0.492
+      ]
+    },
+    {
+      "name": "waist_rivet_5",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-06,
+      "rect": [
+        0.288,
+        0.3547,
+        0.3478,
+        0.4203
+      ]
+    },
+    {
+      "name": "base_bowl",
+      "role": "ceramic_bowl",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0092788,
+      "rect": [
+        0.01,
+        0.28,
+        0.275,
+        0.495
+      ]
+    },
+    {
+      "name": "bottom_finial",
+      "role": "brass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.000337,
+      "rect": [
+        0.3538,
+        0.3547,
+        0.4137,
+        0.4203
+      ]
+    },
+    {
+      "name": "brass_neck_collar",
+      "role": "brass",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0007322,
+      "rect": [
+        0.4197,
+        0.3547,
+        0.4795,
+        0.4203
+      ]
+    },
+    {
+      "name": "neck_rivet_0",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-06,
+      "rect": [
+        0.4855,
+        0.3547,
+        0.5453,
+        0.4203
+      ]
+    },
+    {
+      "name": "neck_rivet_1",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-06,
+      "rect": [
+        0.5513,
+        0.3547,
+        0.6112,
+        0.4203
+      ]
+    },
+    {
+      "name": "neck_rivet_2",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-06,
+      "rect": [
+        0.6172,
+        0.3547,
+        0.677,
+        0.4203
+      ]
+    },
+    {
+      "name": "neck_rivet_3",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-06,
+      "rect": [
+        0.288,
+        0.283,
+        0.3478,
+        0.3487
+      ]
+    },
+    {
+      "name": "neck_rivet_4",
+      "role": "brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-06,
+      "rect": [
+        0.3538,
+        0.283,
+        0.4137,
+        0.3487
+      ]
+    },
+    {
+      "name": "head_neck_glass",
+      "role": "neck_glass",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0108067,
+      "rect": [
+        0.752,
+        0.51,
+        0.99,
+        0.678
+      ]
+    },
+    {
+      "name": "brass_top_ring",
+      "role": "brass",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.000196,
+      "rect": [
+        0.4197,
+        0.283,
+        0.4795,
+        0.3487
+      ]
+    },
+    {
+      "name": "cork_stopper",
+      "role": "cork",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0007599,
+      "rect": [
+        0.51,
+        0.51,
+        0.74,
+        0.678
+      ]
+    },
+    {
+      "name": "imp_face",
+      "role": "skin_face",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0085579,
+      "rect": [
+        0.51,
+        0.69,
+        0.835,
+        0.99
+      ]
+    },
+    {
+      "name": "imp_jaw",
+      "role": "skin_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003771,
+      "rect": [
+        0.848,
+        0.4263,
+        0.9145,
+        0.492
+      ]
+    },
+    {
+      "name": "imp_nose",
+      "role": "skin_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.9205,
+        0.4263,
+        0.987,
+        0.492
+      ]
+    },
+    {
+      "name": "eye_left",
+      "role": "eye",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0009061,
+      "rect": [
+        0.848,
+        0.845,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "eyelid_l",
+      "role": "skin_limb",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002004,
+      "rect": [
+        0.848,
+        0.3547,
+        0.9145,
+        0.4203
+      ]
+    },
+    {
+      "name": "eye_right",
+      "role": "eye",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0003114,
+      "rect": [
+        0.848,
+        0.69,
+        0.99,
+        0.835
+      ]
+    },
+    {
+      "name": "eyelid_r",
+      "role": "skin_limb",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001023,
+      "rect": [
+        0.9205,
+        0.3547,
+        0.987,
+        0.4203
+      ]
+    },
+    {
+      "name": "brow_r",
+      "role": "skin_limb",
+      "verts": 32,
+      "tris": 60,
+      "vol": 8.27e-05,
+      "rect": [
+        0.848,
+        0.283,
+        0.9145,
+        0.3487
+      ]
+    },
+    {
+      "name": "imp_tongue",
+      "role": "tongue",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0002944,
+      "rect": [
+        0.69,
+        0.28,
+        0.835,
+        0.495
+      ]
+    },
+    {
+      "name": "upper_arm_l",
+      "role": "skin_limb",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0003834,
+      "rect": [
+        0.013,
+        0.2065,
+        0.1283,
+        0.265
+      ]
+    },
+    {
+      "name": "elbow_l",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.1343,
+        0.2065,
+        0.2495,
+        0.265
+      ]
+    },
+    {
+      "name": "forearm_l",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001577,
+      "rect": [
+        0.2555,
+        0.2065,
+        0.3708,
+        0.265
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.29e-05,
+      "rect": [
+        0.3768,
+        0.2065,
+        0.492,
+        0.265
+      ]
+    },
+    {
+      "name": "upper_arm_r",
+      "role": "skin_limb",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0003833,
+      "rect": [
+        0.013,
+        0.142,
+        0.1283,
+        0.2005
+      ]
+    },
+    {
+      "name": "elbow_r",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.1343,
+        0.142,
+        0.2495,
+        0.2005
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001577,
+      "rect": [
+        0.2555,
+        0.142,
+        0.3708,
+        0.2005
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.29e-05,
+      "rect": [
+        0.3768,
+        0.142,
+        0.492,
+        0.2005
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.9e-06,
+      "rect": [
+        0.508,
+        0.2095,
+        0.6232,
+        0.265
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.1e-06,
+      "rect": [
+        0.6292,
+        0.2095,
+        0.7445,
+        0.265
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.7e-06,
+      "rect": [
+        0.7505,
+        0.2095,
+        0.8658,
+        0.265
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.1e-06,
+      "rect": [
+        0.8718,
+        0.2095,
+        0.987,
+        0.265
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.9e-06,
+      "rect": [
+        0.508,
+        0.148,
+        0.6232,
+        0.2035
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.1e-06,
+      "rect": [
+        0.6292,
+        0.148,
+        0.7445,
+        0.2035
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.7e-06,
+      "rect": [
+        0.7505,
+        0.148,
+        0.8658,
+        0.2035
+      ]
+    },
+    {
+      "name": "finger_r_3",
+      "role": "skin_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.1e-06,
+      "rect": [
+        0.8718,
+        0.148,
+        0.987,
+        0.2035
+      ]
+    },
+    {
+      "name": "hip_socket_l",
+      "role": "brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 3.74e-05,
+      "rect": [
+        0.4855,
+        0.283,
+        0.5453,
+        0.3487
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0002631,
+      "rect": [
+        0.013,
+        0.0775,
+        0.1283,
+        0.136
+      ]
+    },
+    {
+      "name": "knee_l",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.8e-05,
+      "rect": [
+        0.1343,
+        0.0775,
+        0.2495,
+        0.136
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001475,
+      "rect": [
+        0.2555,
+        0.0775,
+        0.3708,
+        0.136
+      ]
+    },
+    {
+      "name": "foot_pad_l",
+      "role": "skin_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001622,
+      "rect": [
+        0.3768,
+        0.0775,
+        0.492,
+        0.136
+      ]
+    },
+    {
+      "name": "toe_l_0",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.65e-05,
+      "rect": [
+        0.508,
+        0.0755,
+        0.6232,
+        0.132
+      ]
+    },
+    {
+      "name": "toe_l_1",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.24e-05,
+      "rect": [
+        0.6292,
+        0.0755,
+        0.7445,
+        0.132
+      ]
+    },
+    {
+      "name": "toe_l_2",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.08e-05,
+      "rect": [
+        0.7505,
+        0.0755,
+        0.8658,
+        0.132
+      ]
+    },
+    {
+      "name": "toe_l_3",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.49e-05,
+      "rect": [
+        0.8718,
+        0.0755,
+        0.987,
+        0.132
+      ]
+    },
+    {
+      "name": "hip_socket_r",
+      "role": "brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 3.74e-05,
+      "rect": [
+        0.5513,
+        0.283,
+        0.6112,
+        0.3487
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0002568,
+      "rect": [
+        0.013,
+        0.013,
+        0.1283,
+        0.0715
+      ]
+    },
+    {
+      "name": "knee_r",
+      "role": "skin_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.8e-05,
+      "rect": [
+        0.1343,
+        0.013,
+        0.2495,
+        0.0715
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "skin_limb",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001509,
+      "rect": [
+        0.2555,
+        0.013,
+        0.3708,
+        0.0715
+      ]
+    },
+    {
+      "name": "foot_pad_r",
+      "role": "skin_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001622,
+      "rect": [
+        0.3768,
+        0.013,
+        0.492,
+        0.0715
+      ]
+    },
+    {
+      "name": "toe_r_0",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.65e-05,
+      "rect": [
+        0.508,
+        0.013,
+        0.6232,
+        0.0695
+      ]
+    },
+    {
+      "name": "toe_r_1",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.24e-05,
+      "rect": [
+        0.6292,
+        0.013,
+        0.7445,
+        0.0695
+      ]
+    },
+    {
+      "name": "toe_r_2",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.08e-05,
+      "rect": [
+        0.7505,
+        0.013,
+        0.8658,
+        0.0695
+      ]
+    },
+    {
+      "name": "toe_r_3",
+      "role": "toe_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.49e-05,
+      "rect": [
+        0.8718,
+        0.013,
+        0.987,
+        0.0695
+      ]
+    }
+  ]
+}

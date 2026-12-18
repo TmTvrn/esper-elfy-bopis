@@ -106,14 +106,16 @@ export function curios(kit){
       box(x,y+.057,z-.226,w,.114,.451,paper)
       box(x,y+h-.055,z-.226,w,.109,.451,ebony)
       box(x,y+h-.102,z+.004,w-.017,.013,.013,gold)
-      oval(x,y+.121,z-.216,w*.874,.031,.419,gold)
-      oval(x,y+.141,z-.216,w*.822,.022,.395,ink)
+      // Widen Mimeograph's oval to support the far corner of the stamp.
+      const wide=id==='mimeograph'
+      oval(x,y+.121,z-.216,w*(wide ? .938 : .874),.031,.419,gold)
+      oval(x,y+(wide ? .144 : .141),z-.216,w*(wide ? .89 : .822),.022,.395,ink)
       const serial=String(index+1).padStart(2,'0')
       disk(x-w*.338,y+h-.05,z+.021,.083,wax)
       label(serial,x-w*.338,y+h-.05,z+.031,0,.062,.054,wax,ivory)
       logo('curios',x+w*.063,y+h-.053,z+.019,w*.612,.093)
       label(name.toUpperCase(),x,y+.061,z+.017,0,w-.033,.087,paper,ivory)
-      figure(id,x,y+.155,z-.207,size,yaw)
+      figure(id,x,y+(id==='quillon_hush'?.152:.155),z-.207,size,yaw)
       if(id==='stitched_seraph_3d')figure('acolyte_nil_3d',x-.149,y+.155,z-.148,.246,-.5)
     }
   }

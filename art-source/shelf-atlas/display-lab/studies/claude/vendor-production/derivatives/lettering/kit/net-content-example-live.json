@@ -1,0 +1,49 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/net-content-example-live.svg",
+  "output_size": [
+    360,
+    36
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {
+      "QTY": "120",
+      "UNIT": "g"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false,
+      "file": "Inter-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Net 120 g"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/specs/net-content.json",
+  "spec_sha256": "a2a3b7e1d3b6abd587a4100191837ae35bc0b25a6db9e312e2ab717b0312272a",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/floor/game-shelf.js",
+      "commit": "3a24560c935f37217e0152ac8f64e5a17188ac79",
+      "sha256": "557f0c8d35d5da8a6410ab895952e5a1ccd8d57eb56bd81046c4596157b74cc4",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/lab/labels.js",
+      "commit": "437a671ca8efbf299503863ebbef7e5da8155dca",
+      "sha256": "a21b6462d112860523039b63e527ab1f3df5f15544efd2852c8b68a156ee26aa",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Net-content line for the lower front panel",
+  "board": null,
+  "prompt": null,
+  "notes": "Plain quantity only. No health, origin or benefit wording."
+}

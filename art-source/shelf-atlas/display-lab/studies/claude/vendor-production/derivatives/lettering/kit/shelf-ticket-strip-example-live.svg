@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 48" width="480" height="48">
+<!-- shelf-ticket-strip · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "shelf-ticket-strip", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="shelf-ticket-strip-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="26.84" font-weight="600" x="240" y="36.6" text-anchor="middle" xml:space="preserve">CURLCROP SPIRAL CRISPS  $3.99</text>
+</defs>
+<rect id="badge" x="0" y="0" width="480" height="48" rx="0" fill="#211934"/>
+<g id="shelf-ticket-strip-line-1-layers"><use xlink:href="#shelf-ticket-strip-line-1" fill="#fff1cb"/></g>
+</svg>

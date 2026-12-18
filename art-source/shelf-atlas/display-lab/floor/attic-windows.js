@@ -65,7 +65,7 @@ export function friendsWindow(kit){
     join(.751*s,.13,.107*s,1.373,.39,.18,.032,'#ffae9c')
     join(.675*s,.112,-.035*s,1.552,.426,.038,.042,sun)
     for(let i=0;i<5;i++){
-      const x=.665-i*.096,y=.302+.187*i
+      const x=.681-i*.09,y=.302+.187*i
       box(s*x,y,.414,.17,.07,.022,i%2?ivory:'#fc7887',0,0,s*.481)
       ball((x-.09)*s,y-.035,.446,.06,i%2?mint:sun)
     }
@@ -75,8 +75,11 @@ export function friendsWindow(kit){
   // Two plump cushions with a piped edge and a knitted bolster.
   cap(0,.175,.338,1.245,.18,.524,lilac)
   pad(0,.173,.338,1.256,.023,.53,ivory)
-  cap(-.394,.261,.349,.36,.133,.444,'#ffc17b',0,0,-.27)
-  figure('dozer',-.028,.266,.355,.801,.211)
+  cap(-.464,.261,.349,.287,.133,.444,'#ffc17b',0,0,-.27)
+  // Flatten the padded seat beneath the toes. The dream bubble
+  // needs room to the right of the sleeper under the sloping roof.
+  pad(-.105,.25,.361,.593,.032,.438,lilac)
+  figure('dozer',-.105,.266,.355,.801,.211)
   // Star-shaped bedside light sits just outside the opening.
   pad(.599,.113,.507,.164,.062,.158,blue)
   pad(.599,.164,.507,.117,.051,.118,gold)
@@ -185,8 +188,9 @@ export function puzzleWindow(kit){
   box(0,.253,.572,1.297,.282,.021,wine)
   box(0,.451,.333,1.399,.066,.498,gold)
   box(0,.53,.332,.852,.095,.453,violet)
-  box(0,.584,.332,.693,.036,.381,gold)
-  figure('palmseer',.029,.602,.362,.844,-.235)
+  // Carry the low ribbon out from the arch on the deeper gilt step.
+  box(0,.584,.354,.693,.036,.445,gold)
+  figure('palmseer',.029,.602,.397,.844,-.235)
   for(const [j,c] of [mint,pink,'#ff6846'].entries()){
     for(const row of [0,1]){
       const x=(j-1)*(row?.393:.432),y=row?1.505-.13*Math.abs(j-1):.249

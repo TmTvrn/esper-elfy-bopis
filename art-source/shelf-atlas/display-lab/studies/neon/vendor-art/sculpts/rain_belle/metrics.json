@@ -1,0 +1,839 @@
+{
+  "asset": "rain_belle",
+  "display_name": "Pluvia Grey",
+  "gallery_source": 81,
+  "choir_shelf": "Choir / scenery/attic.glb",
+  "model": "rain_belle",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "rain_belle",
+  "expected_assemblies": 1,
+  "replaces_transparent_shell": true,
+  "replaces_shell_id": "rain_belle_shell",
+  "triangles": 3488,
+  "raw_gltf_vertices": 2953,
+  "welded_1e5_vertices": 1846,
+  "welded_1e5_connected_shells": 55,
+  "materials": 1,
+  "material_names": [
+    "M_RainBelle"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "rain_belle",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1,
+    "replaces_transparent_shell": true,
+    "replaces_shell_id": "rain_belle_shell"
+  },
+  "bbox_min_blender_xyz": [
+    -0.318736,
+    -0.220792,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.318736,
+    0.220792,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.637472,
+    0.441584,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1846,
+    "welded_shells": 55,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.80301,
+    "min_dot_corner": 0.358764,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2062120,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rain_belle/rain_belle.glb",
+      "  3488 triangles, 2953 positions, 2953 normals, 2953 UV0",
+      "  Mesh-local XYZ [-0.318736, 0, -0.220792] to [0.318736, 1, 0.220792], size [0.637472, 1, 0.441584]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_combined_triangles": 19683,
+    "original_rain_belle_triangles": 18535,
+    "original_rain_belle_shell_triangles": 1148,
+    "new_triangles": 3488,
+    "triangle_reduction_pct": 82.28,
+    "original_dims_blender_xyz": [
+      0.679,
+      0.389,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.637472,
+      0.441584,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "face",
+      "verts": 146,
+      "tris": 288,
+      "vol": 0.0014724,
+      "rect": [
+        0.01,
+        0.585,
+        0.38,
+        0.99
+      ]
+    },
+    {
+      "name": "fin_ear_left",
+      "role": "fin_ear",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.23e-05,
+      "rect": [
+        0.682,
+        0.365,
+        0.785,
+        0.485
+      ]
+    },
+    {
+      "name": "fin_ear_right",
+      "role": "fin_ear",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.23e-05,
+      "rect": [
+        0.568,
+        0.24,
+        0.675,
+        0.355
+      ]
+    },
+    {
+      "name": "neck_chest",
+      "role": "skin",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0004163,
+      "rect": [
+        0.568,
+        0.365,
+        0.675,
+        0.485
+      ]
+    },
+    {
+      "name": "choker",
+      "role": "choker",
+      "verts": 40,
+      "tris": 80,
+      "vol": 1.44e-05,
+      "rect": [
+        0.568,
+        0.125,
+        0.675,
+        0.23
+      ]
+    },
+    {
+      "name": "pendant",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.1e-06,
+      "rect": [
+        0.682,
+        0.125,
+        0.785,
+        0.23
+      ]
+    },
+    {
+      "name": "sweater_dress",
+      "role": "knit",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.004183,
+      "rect": [
+        0.73,
+        0.73,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "leg_right",
+      "role": "tights",
+      "verts": 51,
+      "tris": 98,
+      "vol": 0.0013564,
+      "rect": [
+        0.865,
+        0.585,
+        0.99,
+        0.72
+      ]
+    },
+    {
+      "name": "leg_left",
+      "role": "tights",
+      "verts": 51,
+      "tris": 98,
+      "vol": 0.0011633,
+      "rect": [
+        0.73,
+        0.585,
+        0.855,
+        0.72
+      ]
+    },
+    {
+      "name": "boot_front_shaft",
+      "role": "boot_lace",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0003873,
+      "rect": [
+        0.01,
+        0.498,
+        0.2,
+        0.575
+      ]
+    },
+    {
+      "name": "boot_front_foot",
+      "role": "boot_sole",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004318,
+      "rect": [
+        0.21,
+        0.498,
+        0.4,
+        0.575
+      ]
+    },
+    {
+      "name": "boot_back_shaft",
+      "role": "boot_lace",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0003243,
+      "rect": [
+        0.41,
+        0.498,
+        0.6,
+        0.575
+      ]
+    },
+    {
+      "name": "boot_back_foot",
+      "role": "boot_sole",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003594,
+      "rect": [
+        0.61,
+        0.498,
+        0.8,
+        0.575
+      ]
+    },
+    {
+      "name": "coat_left_skirt",
+      "role": "coat",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0021068,
+      "rect": [
+        0.39,
+        0.79,
+        0.55,
+        0.99
+      ]
+    },
+    {
+      "name": "coat_right_skirt",
+      "role": "coat",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0018289,
+      "rect": [
+        0.56,
+        0.79,
+        0.72,
+        0.99
+      ]
+    },
+    {
+      "name": "coat_back_cape",
+      "role": "coat",
+      "verts": 40,
+      "tris": 76,
+      "vol": 0.0015764,
+      "rect": [
+        0.39,
+        0.585,
+        0.55,
+        0.78
+      ]
+    },
+    {
+      "name": "coat_hood",
+      "role": "coat",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0009539,
+      "rect": [
+        0.56,
+        0.69,
+        0.72,
+        0.78
+      ]
+    },
+    {
+      "name": "coat_pocket",
+      "role": "coat_pocket",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000228,
+      "rect": [
+        0.81,
+        0.498,
+        0.99,
+        0.575
+      ]
+    },
+    {
+      "name": "sleeve_left",
+      "role": "coat",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0011799,
+      "rect": [
+        0.56,
+        0.585,
+        0.635,
+        0.68
+      ]
+    },
+    {
+      "name": "cuff_left",
+      "role": "coat",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.54e-05,
+      "rect": [
+        0.568,
+        0.01,
+        0.675,
+        0.115
+      ]
+    },
+    {
+      "name": "sleeve_right",
+      "role": "coat",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0006311,
+      "rect": [
+        0.642,
+        0.585,
+        0.72,
+        0.68
+      ]
+    },
+    {
+      "name": "cuff_right",
+      "role": "coat",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.87e-05,
+      "rect": [
+        0.682,
+        0.01,
+        0.785,
+        0.115
+      ]
+    },
+    {
+      "name": "hand_left_tucked",
+      "role": "skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.53e-05,
+      "rect": [
+        0.6845,
+        0.3,
+        0.7138,
+        0.3525
+      ]
+    },
+    {
+      "name": "forearm_right",
+      "role": "skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001199,
+      "rect": [
+        0.7188,
+        0.3,
+        0.7482,
+        0.3525
+      ]
+    },
+    {
+      "name": "hand_right_palm",
+      "role": "skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.59e-05,
+      "rect": [
+        0.7532,
+        0.3,
+        0.7825,
+        0.3525
+      ]
+    },
+    {
+      "name": "hand_right_thumb",
+      "role": "skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.5e-06,
+      "rect": [
+        0.6845,
+        0.2425,
+        0.7138,
+        0.295
+      ]
+    },
+    {
+      "name": "hand_right_curled",
+      "role": "skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.7e-06,
+      "rect": [
+        0.7188,
+        0.2425,
+        0.7482,
+        0.295
+      ]
+    },
+    {
+      "name": "finger_right_index",
+      "role": "skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 1.1e-05,
+      "rect": [
+        0.7532,
+        0.2425,
+        0.7825,
+        0.295
+      ]
+    },
+    {
+      "name": "water_halo_ring",
+      "role": "water_ring",
+      "verts": 64,
+      "tris": 128,
+      "vol": 6.5e-06,
+      "rect": [
+        0.798,
+        0.36,
+        0.99,
+        0.485
+      ]
+    },
+    {
+      "name": "raindrop_0",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.801,
+        0.268,
+        0.891,
+        0.347
+      ]
+    },
+    {
+      "name": "raindrop_1",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.897,
+        0.268,
+        0.987,
+        0.347
+      ]
+    },
+    {
+      "name": "raindrop_2",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.801,
+        0.183,
+        0.891,
+        0.262
+      ]
+    },
+    {
+      "name": "raindrop_3",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.897,
+        0.183,
+        0.987,
+        0.262
+      ]
+    },
+    {
+      "name": "raindrop_4",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.801,
+        0.098,
+        0.891,
+        0.177
+      ]
+    },
+    {
+      "name": "raindrop_5",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.897,
+        0.098,
+        0.987,
+        0.177
+      ]
+    },
+    {
+      "name": "raindrop_6",
+      "role": "crystal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 1.9e-05,
+      "rect": [
+        0.801,
+        0.013,
+        0.891,
+        0.092
+      ]
+    },
+    {
+      "name": "hair_bang_front",
+      "role": "hair",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0002809,
+      "rect": [
+        0.013,
+        0.4,
+        0.1887,
+        0.485
+      ]
+    },
+    {
+      "name": "hair_curl_right",
+      "role": "hair",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0005464,
+      "rect": [
+        0.1947,
+        0.4,
+        0.3703,
+        0.485
+      ]
+    },
+    {
+      "name": "hair_wave_0",
+      "role": "hair",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0019188,
+      "rect": [
+        0.3763,
+        0.4,
+        0.552,
+        0.485
+      ]
+    },
+    {
+      "name": "hair_wave_1",
+      "role": "hair",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0012727,
+      "rect": [
+        0.013,
+        0.309,
+        0.1887,
+        0.394
+      ]
+    },
+    {
+      "name": "hair_wave_2",
+      "role": "hair",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0029011,
+      "rect": [
+        0.1947,
+        0.309,
+        0.3703,
+        0.394
+      ]
+    },
+    {
+      "name": "hair_wave_3",
+      "role": "hair",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0023621,
+      "rect": [
+        0.3763,
+        0.309,
+        0.552,
+        0.394
+      ]
+    },
+    {
+      "name": "hair_wave_4",
+      "role": "hair",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.001891,
+      "rect": [
+        0.013,
+        0.218,
+        0.1887,
+        0.303
+      ]
+    },
+    {
+      "name": "hair_wave_5",
+      "role": "hair",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0024802,
+      "rect": [
+        0.1947,
+        0.218,
+        0.3703,
+        0.303
+      ]
+    },
+    {
+      "name": "hair_crown_bridge",
+      "role": "hair",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.000306,
+      "rect": [
+        0.3763,
+        0.218,
+        0.552,
+        0.303
+      ]
+    },
+    {
+      "name": "cloud_puff_0",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002608,
+      "rect": [
+        0.013,
+        0.1105,
+        0.116,
+        0.202
+      ]
+    },
+    {
+      "name": "cloud_puff_1",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001874,
+      "rect": [
+        0.122,
+        0.1105,
+        0.225,
+        0.202
+      ]
+    },
+    {
+      "name": "cloud_puff_2",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001535,
+      "rect": [
+        0.231,
+        0.1105,
+        0.334,
+        0.202
+      ]
+    },
+    {
+      "name": "cloud_puff_3",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001194,
+      "rect": [
+        0.34,
+        0.1105,
+        0.443,
+        0.202
+      ]
+    },
+    {
+      "name": "cloud_puff_4",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.08e-05,
+      "rect": [
+        0.449,
+        0.1105,
+        0.552,
+        0.202
+      ]
+    },
+    {
+      "name": "cloud_puff_5",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.73e-05,
+      "rect": [
+        0.013,
+        0.013,
+        0.116,
+        0.1045
+      ]
+    },
+    {
+      "name": "cloud_puff_6",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.84e-05,
+      "rect": [
+        0.122,
+        0.013,
+        0.225,
+        0.1045
+      ]
+    },
+    {
+      "name": "cloud_puff_7",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.46e-05,
+      "rect": [
+        0.231,
+        0.013,
+        0.334,
+        0.1045
+      ]
+    },
+    {
+      "name": "cloud_puff_8",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001183,
+      "rect": [
+        0.34,
+        0.013,
+        0.443,
+        0.1045
+      ]
+    },
+    {
+      "name": "cloud_puff_9",
+      "role": "cloud",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.49e-05,
+      "rect": [
+        0.449,
+        0.013,
+        0.552,
+        0.1045
+      ]
+    }
+  ]
+}

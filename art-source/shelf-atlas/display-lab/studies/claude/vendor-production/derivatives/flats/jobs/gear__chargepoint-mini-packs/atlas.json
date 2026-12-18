@@ -1,0 +1,96 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "72421c4bc2a2c8fd7e9dbec60738c767bd10edd56d227327df4afcfd792cb4cb",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 5.6028,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 5.603 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "front": {
+      "rect_px": [
+        8,
+        8,
+        1008,
+        1457
+      ],
+      "size_mm": [
+        180.0,
+        260.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.496094,
+        0.715332
+      ],
+      "uv_gl": [
+        0.003906,
+        0.284668,
+        0.496094,
+        0.996094
+      ],
+      "box_group": 4,
+      "has_alpha_hole": true
+    },
+    "back": {
+      "rect_px": [
+        1032,
+        8,
+        1008,
+        1457
+      ],
+      "size_mm": [
+        180.0,
+        260.0
+      ],
+      "uv": [
+        0.503906,
+        0.003906,
+        0.996094,
+        0.715332
+      ],
+      "uv_gl": [
+        0.503906,
+        0.284668,
+        0.996094,
+        0.996094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "blister",
+    "params": {
+      "W": 180.0,
+      "H": 260.0,
+      "bubble_depth": null,
+      "flange": 8.0,
+      "hang": "hole"
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.json#dieline",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-18T00:27:01Z"
+  },
+  "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept."
+}

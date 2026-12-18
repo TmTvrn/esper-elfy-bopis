@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/bad-apple-fragrance",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    469,
+    264
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      28,
+      148
+    ],
+    [
+      497,
+      148
+    ],
+    [
+      497,
+      412
+    ],
+    [
+      28,
+      412
+    ]
+  ],
+  "method": "axis-aligned crop; alpha keyed (bg, {'col': (0, 0, 0), 't0': 40, 't1': 80, 'min_area': 300, 'fill': True})",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "The bitten bottle"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "Bad Apple Research Lab logo"
+}

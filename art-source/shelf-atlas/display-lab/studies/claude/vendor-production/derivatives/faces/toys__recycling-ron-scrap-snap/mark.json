@@ -1,0 +1,106 @@
+{
+ "job_id": "toys/recycling-ron-scrap-snap",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/mark.png",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
+ "master_size": [
+  1448,
+  1086
+ ],
+ "output_size": [
+  735,
+  230
+ ],
+ "alpha": true,
+ "placement": {
+  "board": "salvage",
+  "note": "Working press with a new illustrated Astra carton. Keep the real-store background study off the shelf.",
+  "title": "Scrap Snap"
+ },
+ "status": "ready",
+ "crop_box_xywh": [
+  38,
+  8,
+  700,
+  205
+ ],
+ "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [14, 0, 762, 237], params {'open_': 41}, clipped boxes [[0, 0, 378, 44], [0, 0, 42, 80], [500, 0, 760, 46]]; W14 local fix: cv2.grabCut seeded from a hand-traced polygon in box [358, 0, 540, 58] (master px), alpha = grabCut (replaces previous in box), 1 px choke; W14 local fix: cv2.grabCut seeded from a hand-traced polygon in box [628, 0, 775, 124] (master px), alpha = min(previous, grabCut), 1 px choke",
+ "face": "Bolt Crew wordmark",
+ "cleanup": {
+  "worker": "W14",
+  "tool": "tools/workers/w14/local.py",
+  "box": [
+   628,
+   0,
+   775,
+   124
+  ],
+  "seed_poly": [
+   [
+    600,
+    54
+   ],
+   [
+    655,
+    58
+   ],
+   [
+    697,
+    58
+   ],
+   [
+    706,
+    67
+   ],
+   [
+    708,
+    80
+   ],
+   [
+    705,
+    100
+   ],
+   [
+    698,
+    110
+   ],
+   [
+    706,
+    115
+   ],
+   [
+    716,
+    122
+   ],
+   [
+    721,
+    135
+   ],
+   [
+    721,
+    160
+   ],
+   [
+    600,
+    160
+   ]
+  ],
+  "band_px": 3,
+  "mark_origin_in_master": [
+   27,
+   0
+  ],
+  "note": "Second sky wedge beside the W and the sky strip above the right hazard band removed.",
+  "previous": {
+   "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [14, 0, 762, 237], params {'open_': 41}, clipped boxes [[0, 0, 378, 44], [0, 0, 42, 80], [500, 0, 760, 46]]; W14 local fix: cv2.grabCut seeded from a hand-traced polygon in box [358, 0, 540, 58] (master px), alpha = grabCut (replaces previous in box), 1 px choke",
+   "status": "ready"
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/local.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+ }
+}

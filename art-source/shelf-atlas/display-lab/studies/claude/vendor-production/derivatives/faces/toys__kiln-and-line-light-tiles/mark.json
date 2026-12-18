@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/kiln-and-line-light-tiles",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    275,
+    805
+  ],
+  "alpha": true,
+  "crop_rect": [
+    119,
+    231,
+    275,
+    805
+  ],
+  "method": "colour distance from the teal board (>45), opened 5, closed 15, largest outer contour filled: the poured-glass Kiln & Line plaque",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Turning light tiles"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

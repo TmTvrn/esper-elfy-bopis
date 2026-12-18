@@ -60,3 +60,17 @@ test('original mode returns the imported mesh and Skewshade retains its packed c
   toy.userData.model='stripe_grinner'
   assert.equal(castGeometry(toy),toy.geometry)
 })
+
+test('a painted cast replaces both parts only in the custom edition, independent of pack order',()=>{
+  const model='wax_wailer'
+  const shell={userData:{model,glass:true},geometry:{}}
+  const body={userData:{model},geometry:{}}
+  for(const pair of [[body,shell],[shell,body]]){
+    const sculpt=pair.map(part=>castGeometry(part)).filter(Boolean)
+    assert.equal(sculpt.length,1)
+    assert.equal(sculpt[0].index.count,g.index.count)
+    for(const part of pair)assert.equal(castGeometry(part,true),part.geometry)
+  }
+  const untouched={userData:{model:'uncast',glass:true},geometry:{}}
+  assert.equal(castGeometry(untouched),untouched.geometry)
+})

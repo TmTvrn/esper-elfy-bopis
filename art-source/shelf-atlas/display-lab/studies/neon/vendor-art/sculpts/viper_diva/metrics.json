@@ -1,0 +1,782 @@
+{
+  "asset": "viper_diva",
+  "display_name": "Miss Venin",
+  "gallery_source": 78,
+  "category": "figure",
+  "department": "Dress Circle",
+  "model": "viper_diva",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "viper_diva",
+  "expected_assemblies": 1,
+  "triangles": 3424,
+  "raw_gltf_vertices": 2588,
+  "welded_1e5_vertices": 1790,
+  "welded_1e5_connected_shells": 51,
+  "materials": 1,
+  "material_names": [
+    "M_ViperDiva"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "viper_diva",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.328456,
+    -0.103359,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.328456,
+    0.103359,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.656912,
+    0.206717,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1790,
+    "welded_shells": 51,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.671482,
+    "min_dot_corner": 0.256795,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2711220,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/viper_diva/viper_diva.glb",
+      "  3424 triangles, 2588 positions, 2588 normals, 2588 UV0",
+      "  Mesh-local XYZ [-0.328456, 0, -0.103359] to [0.328456, 1, 0.103359], size [0.656912, 1, 0.206717]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 9126,
+    "new_triangles": 3424,
+    "triangle_reduction_pct": 62.48,
+    "original_dims_blender_xyz": [
+      0.71682,
+      0.31837,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.656912,
+      0.206717,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "trouser_waist",
+      "role": "satin_magenta",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0019416,
+      "rect": [
+        0.008,
+        0.365,
+        0.165,
+        0.616
+      ]
+    },
+    {
+      "name": "trouser_r",
+      "role": "satin_magenta",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0093641,
+      "rect": [
+        0.008,
+        0.625,
+        0.28,
+        0.992
+      ]
+    },
+    {
+      "name": "trouser_l",
+      "role": "satin_magenta",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0098032,
+      "rect": [
+        0.288,
+        0.625,
+        0.56,
+        0.992
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "emerald_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0002456,
+      "rect": [
+        0.476,
+        0.165,
+        0.562,
+        0.254
+      ]
+    },
+    {
+      "name": "heel_r",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.63e-05,
+      "rect": [
+        0.894,
+        0.262,
+        0.992,
+        0.356
+      ]
+    },
+    {
+      "name": "sole_r",
+      "role": "gold_metal",
+      "verts": 38,
+      "tris": 72,
+      "vol": 6.1e-05,
+      "rect": [
+        0.009,
+        0.011,
+        0.0953,
+        0.073
+      ]
+    },
+    {
+      "name": "strap_ankle_r",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 8.9e-06,
+      "rect": [
+        0.1013,
+        0.011,
+        0.1877,
+        0.073
+      ]
+    },
+    {
+      "name": "strap_toe_r",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.7e-06,
+      "rect": [
+        0.1937,
+        0.011,
+        0.28,
+        0.073
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "emerald_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0002457,
+      "rect": [
+        0.569,
+        0.165,
+        0.655,
+        0.254
+      ]
+    },
+    {
+      "name": "heel_l",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.63e-05,
+      "rect": [
+        0.894,
+        0.165,
+        0.992,
+        0.254
+      ]
+    },
+    {
+      "name": "sole_l",
+      "role": "gold_metal",
+      "verts": 38,
+      "tris": 72,
+      "vol": 6.1e-05,
+      "rect": [
+        0.286,
+        0.011,
+        0.3723,
+        0.073
+      ]
+    },
+    {
+      "name": "strap_ankle_l",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 8.9e-06,
+      "rect": [
+        0.3783,
+        0.011,
+        0.4647,
+        0.073
+      ]
+    },
+    {
+      "name": "strap_toe_l",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.7e-06,
+      "rect": [
+        0.4707,
+        0.011,
+        0.557,
+        0.073
+      ]
+    },
+    {
+      "name": "halter_top",
+      "role": "gold_chainmail",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0016396,
+      "rect": [
+        0.813,
+        0.625,
+        0.992,
+        0.992
+      ]
+    },
+    {
+      "name": "viper_neck",
+      "role": "emerald_skin",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002465,
+      "rect": [
+        0.738,
+        0.49,
+        0.86,
+        0.616
+      ]
+    },
+    {
+      "name": "viper_head",
+      "role": "viper_head",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0011282,
+      "rect": [
+        0.568,
+        0.625,
+        0.805,
+        0.992
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "cat_eye",
+      "verts": 23,
+      "tris": 42,
+      "vol": 1.77e-05,
+      "rect": [
+        0.662,
+        0.262,
+        0.77,
+        0.356
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "cat_eye",
+      "verts": 23,
+      "tris": 42,
+      "vol": 1.77e-05,
+      "rect": [
+        0.778,
+        0.262,
+        0.886,
+        0.356
+      ]
+    },
+    {
+      "name": "fang_r",
+      "role": "ivory_fang",
+      "verts": 27,
+      "tris": 50,
+      "vol": 1.6e-06,
+      "rect": [
+        0.662,
+        0.165,
+        0.77,
+        0.254
+      ]
+    },
+    {
+      "name": "fang_l",
+      "role": "ivory_fang",
+      "verts": 27,
+      "tris": 50,
+      "vol": 1.6e-06,
+      "rect": [
+        0.778,
+        0.165,
+        0.886,
+        0.254
+      ]
+    },
+    {
+      "name": "crown_stud_0",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 9e-07,
+      "rect": [
+        0.572,
+        0.012,
+        0.6488,
+        0.15
+      ]
+    },
+    {
+      "name": "crown_stud_1",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 9e-07,
+      "rect": [
+        0.6568,
+        0.012,
+        0.7336,
+        0.15
+      ]
+    },
+    {
+      "name": "crown_stud_2",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 9e-07,
+      "rect": [
+        0.7416,
+        0.012,
+        0.8184,
+        0.15
+      ]
+    },
+    {
+      "name": "crown_stud_3",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 9e-07,
+      "rect": [
+        0.8264,
+        0.012,
+        0.9032,
+        0.15
+      ]
+    },
+    {
+      "name": "crown_stud_4",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 9e-07,
+      "rect": [
+        0.9112,
+        0.012,
+        0.988,
+        0.15
+      ]
+    },
+    {
+      "name": "frill_0",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 9.89e-05,
+      "rect": [
+        0.176,
+        0.369,
+        0.2377,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_1",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001227,
+      "rect": [
+        0.2457,
+        0.369,
+        0.3075,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_2",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001268,
+      "rect": [
+        0.3155,
+        0.369,
+        0.3772,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_3",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001411,
+      "rect": [
+        0.3852,
+        0.369,
+        0.447,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_4",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001364,
+      "rect": [
+        0.455,
+        0.369,
+        0.5168,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_5",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001354,
+      "rect": [
+        0.5248,
+        0.369,
+        0.5865,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_6",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001159,
+      "rect": [
+        0.5945,
+        0.369,
+        0.6562,
+        0.612
+      ]
+    },
+    {
+      "name": "frill_7",
+      "role": "cobra_frill",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001076,
+      "rect": [
+        0.6643,
+        0.369,
+        0.726,
+        0.612
+      ]
+    },
+    {
+      "name": "arm_upper_r",
+      "role": "emerald_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002769,
+      "rect": [
+        0.008,
+        0.165,
+        0.118,
+        0.356
+      ]
+    },
+    {
+      "name": "arm_fore_r",
+      "role": "emerald_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001393,
+      "rect": [
+        0.125,
+        0.165,
+        0.235,
+        0.356
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "emerald_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 3.84e-05,
+      "rect": [
+        0.476,
+        0.262,
+        0.562,
+        0.356
+      ]
+    },
+    {
+      "name": "bangle_r_0",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.8e-06,
+      "rect": [
+        0.009,
+        0.085,
+        0.0723,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_r_1",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.8e-06,
+      "rect": [
+        0.0783,
+        0.085,
+        0.1415,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_r_2",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.8e-06,
+      "rect": [
+        0.1475,
+        0.085,
+        0.2108,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_r_3",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.8e-06,
+      "rect": [
+        0.2168,
+        0.085,
+        0.28,
+        0.151
+      ]
+    },
+    {
+      "name": "arm_upper_l",
+      "role": "emerald_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001776,
+      "rect": [
+        0.242,
+        0.165,
+        0.352,
+        0.356
+      ]
+    },
+    {
+      "name": "arm_fore_l",
+      "role": "emerald_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001382,
+      "rect": [
+        0.359,
+        0.165,
+        0.469,
+        0.356
+      ]
+    },
+    {
+      "name": "bangle_l_0",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.5e-06,
+      "rect": [
+        0.286,
+        0.085,
+        0.3493,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_l_1",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.5e-06,
+      "rect": [
+        0.3553,
+        0.085,
+        0.4185,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_l_2",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.5e-06,
+      "rect": [
+        0.4245,
+        0.085,
+        0.4878,
+        0.151
+      ]
+    },
+    {
+      "name": "bangle_l_3",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 7.5e-06,
+      "rect": [
+        0.4938,
+        0.085,
+        0.557,
+        0.151
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "emerald_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.46e-05,
+      "rect": [
+        0.569,
+        0.262,
+        0.655,
+        0.356
+      ]
+    },
+    {
+      "name": "kiss_stream",
+      "role": "venom_kiss",
+      "verts": 38,
+      "tris": 72,
+      "vol": 1.09e-05,
+      "rect": [
+        0.868,
+        0.49,
+        0.992,
+        0.616
+      ]
+    },
+    {
+      "name": "kiss_pearl_0",
+      "role": "venom_kiss",
+      "verts": 23,
+      "tris": 42,
+      "vol": 4.8e-06,
+      "rect": [
+        0.742,
+        0.369,
+        0.8187,
+        0.478
+      ]
+    },
+    {
+      "name": "kiss_pearl_1",
+      "role": "venom_kiss",
+      "verts": 23,
+      "tris": 42,
+      "vol": 1.53e-05,
+      "rect": [
+        0.8267,
+        0.369,
+        0.9033,
+        0.478
+      ]
+    },
+    {
+      "name": "kiss_pearl_2",
+      "role": "venom_kiss",
+      "verts": 23,
+      "tris": 42,
+      "vol": 3.57e-05,
+      "rect": [
+        0.9113,
+        0.369,
+        0.988,
+        0.478
+      ]
+    }
+  ]
+}

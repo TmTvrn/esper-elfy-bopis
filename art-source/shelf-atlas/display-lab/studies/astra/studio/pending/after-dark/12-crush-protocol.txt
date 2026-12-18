@@ -1,0 +1,15 @@
+BOPIS • After Dark • 12-crush-protocol
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+An exuberant rhythm game packaged face-on against a dark navy die-cut card under a distinct fitted blister. The top lettering “Crush” has a liquid fuchsia face and a silver-tipped capital C, above the word “PROTOCOL” set into a polished chrome underline. A heart-shaped device has two large pink concave tap pads with offset pulsing rings. A row of mint lights crosses a dark grid from pad to pad, three tiny illuminated hearts across the top edge. Beneath the fully lit third heart an open latch has just released a red enamel heart charm with a single raised ivory lightning stroke on a short chain. Keep its outline distinct from the pads and its weight pulling the chain straight down inside the blister. Precise blister rim, a single controlled highlight along the folded lip. No extra cards, price tags or words.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/crush-protocol/crush-protocol-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/crush-protocol-heart-lock.txt

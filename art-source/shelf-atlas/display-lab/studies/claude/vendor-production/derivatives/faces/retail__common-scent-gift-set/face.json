@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/common-scent-gift-set",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    224,
+    417
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      378,
+      244
+    ],
+    [
+      602,
+      262
+    ],
+    [
+      602,
+      668
+    ],
+    [
+      378,
+      672
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Amber and stone"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "aubergine carton front with copper arcs (no wordmark, by direction)"
+}

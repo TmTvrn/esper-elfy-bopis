@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "EMBER GLASS LANTERN",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/mark.png",
+    "commit": null,
+    "sha256": "e0cc23ff878e6c61d6198f3350b96841171406617f4935444bd518b9e373ee04",
+    "bytes": 10454,
+    "width": 56,
+    "height": 83,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:55Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 150698,
+      "sha256": "1d1a6ea1dd238463aba4e87728d4a836d509a3776817f013c2fa011001b0f146",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        177,
+        0,
+        670,
+        1024
+      ],
+      "uv": [
+        0.172852,
+        0.0,
+        0.827148,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 510407,
+      "sha256": "cb924550d63f5ad76e5a7fc2e4cee52e75292c8a094fb33956342e22af5d1cd4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        177,
+        0,
+        670,
+        1024
+      ],
+      "uv": [
+        0.172852,
+        0.0,
+        0.827148,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62230,
+      "sha256": "0c4a699b72eaee1198f11404c00053cc40cebbc3a586b3e84048aa3b3733787a",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        88,
+        0,
+        335,
+        512
+      ],
+      "uv": [
+        0.171875,
+        0.0,
+        0.826172,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    }
+  ],
+  "trim_box_px": [
+    1,
+    1,
+    53,
+    81
+  ],
+  "job_id": "retail/ember-glass-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Ember Glass · lantern"
+  }
+}

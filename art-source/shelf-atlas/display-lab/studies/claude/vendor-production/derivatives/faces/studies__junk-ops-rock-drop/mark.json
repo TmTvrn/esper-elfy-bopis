@@ -1,0 +1,33 @@
+{
+  "job_id": "studies/junk-ops-rock-drop",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.txt",
+  "output_px": [
+    711,
+    202
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Rock Drop",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "bbox": [
+    72,
+    738,
+    711,
+    202
+  ],
+  "method": "OpenCV GrabCut of the POP OPS / ROCK DROP lockup with its winged rail"
+}

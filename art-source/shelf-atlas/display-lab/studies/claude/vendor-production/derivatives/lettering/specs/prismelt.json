@@ -1,0 +1,44 @@
+{
+  "name": "prismelt",
+  "source": {
+    "board": "The snack market",
+    "order": 5,
+    "reference": "lumnal/lumnal-logo.png",
+    "prompt": "retail/lumnal-prismelt.txt",
+    "proposed_use": "Prismelt · twin ice"
+  },
+  "badge": {
+    "shape": "rect",
+    "fill": "#111014",
+    "stroke": "#3a3846",
+    "stroke_width": 3,
+    "rx": 10
+  },
+  "lines": [
+    {
+      "text": "Prismelt",
+      "font": "Inter Display",
+      "weight": 600,
+      "size": 104,
+      "tracking": 0.16,
+      "case": "upper",
+      "fill": "#f7c1d0",
+      "shadow": {
+        "type": "drop",
+        "dx": 0,
+        "dy": 4,
+        "color": "#6fa6ef"
+      }
+    },
+    {
+      "text": "Twin ice",
+      "font": "Inter",
+      "weight": 500,
+      "size": 40,
+      "tracking": 0.3,
+      "case": "upper",
+      "fill": "#9cc6ff",
+      "round": 0
+    }
+  ]
+}

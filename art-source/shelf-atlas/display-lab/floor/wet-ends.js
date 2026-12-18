@@ -127,7 +127,7 @@ export function quarryEnd(kit){
   }
   box(-.09,.919,.278,.634,.103,.465,gold)
   for(let j=-2;j<=2;j++)box(-.09+j*.109,.92,.519,.051,.082,.018,black,0,0,-.476)
-  figure('slate_porter',-.638,.596,.268,.43,.165)
+  figure('slate_porter',-.638,.595,.268,.43,.165)
   figure('shalegrin',.544,.596,.259,.442,-.257)
 
   // A shallow die-cut wheel and bright hub behind the dark excavator.

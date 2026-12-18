@@ -1,0 +1,16 @@
+BOPIS • Expedition • 05 Vitreel Pocket Guide
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 4:5 • Opaque • images only • search off
+
+Prompt
+Produce the finished flat full-bleed front artwork for one exquisite pocket field guide. The portrait print itself fills the frame. A small-press naturalist's guide in vermilion, black, ivory and ultramarine spot inks with one luminous stained-glass specimen. Top left masthead on a black rectangle, stack Field over Office in substantial ivory high-contrast serif lettering. Directly beside it italic black Press on a red block under a small grayscale printing strip and one registration cross. Make this compact publisher's mark precise. On warm uncoated paper below center a large and very specific alien. Vitreel is a suspended geometric figure made entirely of translucent faceted stained glass banded by dark purple leading. A tall pointed arch of orange, scarlet and cobalt panes frames a single horizontal amber almond eye with one vertical slit pupil. Two lower floating tapered side panes each point down at a different angle. The central spindle ends in a narrow red diamond and a descending trail of tiny detached yellow, blue and red rhombus shards. No other anatomy. Glints of real sunlight and the partial red-blue caustic print of its silhouette fall on the paper. A folded lower right corner reveals a bold cobalt route diagram between two open mineral arches with one upward ribbon of water. A narrow red VITREEL in upright capitals on the lower left. Only the publisher mark and species name. Visible pulp fibers, tiny ink offset on the map, embossed central crease, ample undisturbed margins, no Earth moth or bird silhouette, scales, measurements, specimens in jars, people, collection numbers, extra copy, interface or exterior scene.
+
+Source note
+Use the existing Vitreel study as the named subject. Preserve the single amber eye, blue side panes, red lower diamond and detached shards.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/field-office-press-pocket-guide.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/vitreel.jpg

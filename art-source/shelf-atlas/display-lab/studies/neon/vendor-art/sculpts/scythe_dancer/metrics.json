@@ -1,0 +1,592 @@
+{
+  "asset": "scythe_dancer",
+  "display_name": "Hairsbreadth",
+  "gallery_source": 57,
+  "collection": "Heroes",
+  "source_scenery": "scenery/loop.glb",
+  "model": "scythe_dancer",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "scythe_dancer",
+  "expected_assemblies": 1,
+  "triangles": 2540,
+  "raw_gltf_vertices": 7214,
+  "welded_1e5_vertices": 1338,
+  "welded_1e5_connected_shells": 36,
+  "materials": 1,
+  "material_names": [
+    "M_ScytheDancer"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "scythe_dancer",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.091228,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.091228,
+    0.94662
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.182456,
+    0.94662
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1338,
+    "welded_shells": 36,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1274300,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/scythe_dancer/scythe_dancer.glb",
+      "  2540 triangles, 7214 positions, 7214 normals, 7214 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.091228] to [0.5, 0.94662, 0.091228], size [1, 0.94662, 0.182456]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_loop_glb": {
+    "original_packed_triangles": 3662,
+    "new_triangles": 2540,
+    "triangle_reduction_pct": 30.64,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.3386,
+      0.9416
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.182456,
+      0.94662
+    ],
+    "dims_abs_delta": [
+      0.0,
+      0.1561,
+      0.005
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "metal_dark",
+      "verts": 134,
+      "tris": 264,
+      "vol": 0.0017789,
+      "rect": [
+        0.009,
+        0.009,
+        0.3127,
+        0.2557
+      ]
+    },
+    {
+      "name": "head_blade",
+      "role": "metal_dark",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0012812,
+      "rect": [
+        0.3217,
+        0.009,
+        0.6253,
+        0.2557
+      ]
+    },
+    {
+      "name": "head_eye",
+      "role": "gold_eye",
+      "verts": 32,
+      "tris": 60,
+      "vol": 5.74e-05,
+      "rect": [
+        0.8231,
+        0.4635,
+        0.956,
+        0.5964
+      ]
+    },
+    {
+      "name": "bead_cord",
+      "role": "metal_dark",
+      "verts": 56,
+      "tris": 112,
+      "vol": 2.55e-05,
+      "rect": [
+        0.8231,
+        0.6243,
+        0.9275,
+        0.7097
+      ]
+    },
+    {
+      "name": "prayer_bead_0",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.2358,
+        0.8416,
+        0.3117,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_1",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.3207,
+        0.8416,
+        0.3966,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_2",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.4056,
+        0.8416,
+        0.4815,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_3",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.4905,
+        0.8416,
+        0.5664,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_4",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.5754,
+        0.8416,
+        0.6513,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_5",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.6603,
+        0.8416,
+        0.7363,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_6",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.7453,
+        0.8416,
+        0.8212,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_7",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.8302,
+        0.8416,
+        0.9061,
+        0.9175
+      ]
+    },
+    {
+      "name": "prayer_bead_8",
+      "role": "bead",
+      "verts": 16,
+      "tris": 28,
+      "vol": 7.2e-06,
+      "rect": [
+        0.9151,
+        0.8416,
+        0.991,
+        0.9175
+      ]
+    },
+    {
+      "name": "waist_sash_belt",
+      "role": "linen_sash",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0001596,
+      "rect": [
+        0.009,
+        0.7472,
+        0.1134,
+        0.8326
+      ]
+    },
+    {
+      "name": "sash_tail_upper",
+      "role": "linen_sash",
+      "verts": 90,
+      "tris": 176,
+      "vol": 0.0005881,
+      "rect": [
+        0.6343,
+        0.009,
+        0.919,
+        0.1988
+      ]
+    },
+    {
+      "name": "sash_tail_lower",
+      "role": "linen_sash",
+      "verts": 90,
+      "tris": 176,
+      "vol": 0.0005088,
+      "rect": [
+        0.009,
+        0.2647,
+        0.2937,
+        0.4545
+      ]
+    },
+    {
+      "name": "arm_R_upper",
+      "role": "metal_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004194,
+      "rect": [
+        0.2647,
+        0.6243,
+        0.4166,
+        0.7382
+      ]
+    },
+    {
+      "name": "wrap_R",
+      "role": "linen_wrap",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0005875,
+      "rect": [
+        0.3027,
+        0.2647,
+        0.5304,
+        0.4355
+      ]
+    },
+    {
+      "name": "hand_R_palm",
+      "role": "metal_dark",
+      "verts": 16,
+      "tris": 28,
+      "vol": 2.6e-05,
+      "rect": [
+        0.1224,
+        0.7472,
+        0.2268,
+        0.8326
+      ]
+    },
+    {
+      "name": "finger_R_top",
+      "role": "metal_dark",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.44e-05,
+      "rect": [
+        0.2358,
+        0.7472,
+        0.3401,
+        0.8326
+      ]
+    },
+    {
+      "name": "finger_R_bot",
+      "role": "metal_dark",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.35e-05,
+      "rect": [
+        0.3491,
+        0.7472,
+        0.4535,
+        0.8326
+      ]
+    },
+    {
+      "name": "gold_blade",
+      "role": "gold_blade",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.78e-05,
+      "rect": [
+        0.2268,
+        0.4635,
+        0.4545,
+        0.5964
+      ]
+    },
+    {
+      "name": "slash_arc_1",
+      "role": "gold_arc",
+      "verts": 57,
+      "tris": 110,
+      "vol": 4.63e-05,
+      "rect": [
+        0.009,
+        0.6243,
+        0.2557,
+        0.7382
+      ]
+    },
+    {
+      "name": "slash_arc_2",
+      "role": "gold_arc",
+      "verts": 52,
+      "tris": 100,
+      "vol": 3.04e-05,
+      "rect": [
+        0.5864,
+        0.6243,
+        0.8141,
+        0.7287
+      ]
+    },
+    {
+      "name": "slash_arc_3",
+      "role": "gold_arc",
+      "verts": 47,
+      "tris": 90,
+      "vol": 1.96e-05,
+      "rect": [
+        0.4625,
+        0.7472,
+        0.5669,
+        0.8326
+      ]
+    },
+    {
+      "name": "arm_L_upper",
+      "role": "metal_dark",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003061,
+      "rect": [
+        0.4256,
+        0.6243,
+        0.5774,
+        0.7382
+      ]
+    },
+    {
+      "name": "wrap_L",
+      "role": "linen_wrap",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002495,
+      "rect": [
+        0.5394,
+        0.2647,
+        0.7482,
+        0.4166
+      ]
+    },
+    {
+      "name": "hand_L_palm",
+      "role": "metal_dark",
+      "verts": 16,
+      "tris": 28,
+      "vol": 1.73e-05,
+      "rect": [
+        0.5759,
+        0.7472,
+        0.6803,
+        0.8326
+      ]
+    },
+    {
+      "name": "finger_L_top",
+      "role": "metal_dark",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.94e-05,
+      "rect": [
+        0.6893,
+        0.7472,
+        0.7937,
+        0.8326
+      ]
+    },
+    {
+      "name": "finger_L_bot",
+      "role": "metal_dark",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.61e-05,
+      "rect": [
+        0.8027,
+        0.7472,
+        0.9071,
+        0.8326
+      ]
+    },
+    {
+      "name": "leg_R_thigh",
+      "role": "metal_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0009026,
+      "rect": [
+        0.4635,
+        0.4635,
+        0.6343,
+        0.5964
+      ]
+    },
+    {
+      "name": "leg_R_shin",
+      "role": "metal_dark",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0010404,
+      "rect": [
+        0.7572,
+        0.2647,
+        0.966,
+        0.4166
+      ]
+    },
+    {
+      "name": "foot_R",
+      "role": "metal_dark",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.42e-05,
+      "rect": [
+        0.009,
+        0.8416,
+        0.1134,
+        0.927
+      ]
+    },
+    {
+      "name": "leg_L_thigh",
+      "role": "metal_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008539,
+      "rect": [
+        0.6433,
+        0.4635,
+        0.8141,
+        0.5964
+      ]
+    },
+    {
+      "name": "leg_L_shin",
+      "role": "metal_dark",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0007319,
+      "rect": [
+        0.009,
+        0.4635,
+        0.2178,
+        0.6153
+      ]
+    },
+    {
+      "name": "foot_L",
+      "role": "metal_dark",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.97e-05,
+      "rect": [
+        0.1224,
+        0.8416,
+        0.2268,
+        0.927
+      ]
+    }
+  ]
+}

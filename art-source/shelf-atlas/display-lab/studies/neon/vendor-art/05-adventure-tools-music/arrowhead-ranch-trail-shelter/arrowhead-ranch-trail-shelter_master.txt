@@ -1,0 +1,13 @@
+Lane: 05-adventure-tools-music
+Job ID: gear/arrowhead-ranch-trail-shelter
+Slug: arrowhead-ranch-trail-shelter
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/arrowhead-ranch-trail-shelter.txt
+AspectRatio: 4:3
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arrowhead-ranch/arrowhead-ranch-scene.png
+
+Prompt
+Create a single flat 2:1 horizontal advertising sign for a packable trail shelter. Match the rich, almost black plum surface of the supplied reference, with delicate old-gold rules and bone-colored serif lettering. On the right, cut one huge irregular knapped arrowhead opening in the plum paper. Give its chipped edges a thin warm glint. Through that opening show a low amber tent held taut by one split arch, its entrance glowing in the last light. A rolled olive carry sleeve with two brass toggles rests beside the entrance. Behind it, a canyon of naturally perforated stone spans recedes into violet haze under two small moons. Keep every piece of the landscape inside the arrowhead aperture.
+
+At left repeat the shape as a small ivory crest with the split arch of the tent cut out of the center in plum. Keep the open doorway readable in the negative space. Under it set “ARROWHEAD” above the smaller, widely spaced “RANCH”. Leave quiet plum margins around the crest. Broad light, subtle paper tooth and foil grain. Exclude horses, animal profiles, tracks, trees, riders, humans, service wording, buttons and any other text.

@@ -1,0 +1,118 @@
+{
+ "job_id": "toys/mutation-station-letter-kit",
+ "title": "Build the A",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "417x538x227",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "417",
+  "--h",
+  "538",
+  "--d",
+  "227",
+  "--window",
+  "16.1,233.7,387.4,279.8",
+  "--window-r",
+  "30"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png",
+ "master_sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/type.svg": {
+   "sha256": "22e1e8aaf858106e6c24c9f2996f5175b98fad71c9587b3b9e0f5fe057279e66",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/face.png": {
+   "sha256": "659ced62771164711296f11a42131a13051ee05f35900f4c350ea509ada0f0e4",
+   "size": [
+    975,
+    1258
+   ]
+  }
+ },
+ "dominant_colour": "#110f13",
+ "front_fit": {
+  "mode": "fill and trim to bleed",
+  "mm_per_px": 0.4338461538461538,
+  "x0_mm": -3.0,
+  "y0_mm": -3.889230769230778
+ },
+ "flags": [],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 1.5983,
+ "window_note": "Window measured on face.png (PET flange px x 44-937, y 550-1195, r ~70 px) through the FRONT fill fit (0.4338 mm/px, origin -3.0, -4.86 mm).",
+ "copy": {
+  "blurb": "Snap the creature pieces together and build the letter A. Then pull it apart and make a new one.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 417×538×227 game mm",
+  "report": {
+   "job_id": "toys/mutation-station-letter-kit",
+   "template": "carton",
+   "removed": 6,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 217.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 407.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 407.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 407.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

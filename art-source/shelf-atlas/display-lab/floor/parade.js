@@ -1,5 +1,6 @@
 // Two flanking departments from study 003, built with the hall's shared batches.
 // The packages face -Z. The hanging instruments face the walk to the stage.
+import {ensembleShelves} from './pocketjam-feature.js'
 const pi = Math.PI, half = pi / 2
 const ink = '#171833', grape = '#392867', blue = '#3052a0', cherry = '#e53b42'
 const gold = '#ffb840', brass = '#c37533', shell = '#fff0cb', ice = '#76f2eb'
@@ -80,6 +81,7 @@ export function addParade({ box, ball, put, label, solid, logo, figure }) {
 
   const keys=5.3
   cabinet(keys,true)
+  ensembleShelves({box,label})
   // The giant keyboard has the familiar groups of two and three black keys.
   box(keys,2.561,31.71,3.111,.157,1.09,black,-.746)
   for (let i=0;i<21;i++) {

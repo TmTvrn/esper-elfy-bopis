@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2179.00mm" height="1530.75mm" viewBox="-15.00 -15.00 2179.00 1530.75">
+<title>toys/noco-salvage-truck · Bolt Crew · Salvage Truck</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="2179.00" height="1530.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="372.00,1424.00 374.90,1073.00 376.98,1125.00 237.93,1316.00 13.01,1316.00 12.01,1062.34 -3.00,1048.84 -3.00,412.16 12.02,398.64 13.02,336.00 152.07,145.00 376.99,145.00 377.99,397.00 1079.01,397.00 1080.01,145.00 1304.93,145.00 1443.98,336.00 1441.90,388.00 1439.00,36.98 1440.50,36.99 1440.50,31.85 1441.16,25.17 1443.15,18.60 1446.39,12.55 1450.74,7.24 1456.05,2.89 1462.10,-0.35 1468.67,-2.34 1475.35,-3.00 2115.65,-3.00 2122.33,-2.34 2128.90,-0.35 2134.95,2.89 2140.26,7.24 2144.61,12.55 2147.85,18.60 2149.84,25.17 2150.50,31.85 2150.50,37.00 2152.00,37.00 2152.00,1064.00 1444.99,1064.00 1443.99,1316.00 1219.07,1316.00 1080.02,1125.00 1082.10,1073.00 1085.00,1424.00 1083.50,1424.00 1083.50,1429.15 1082.84,1435.83 1080.85,1442.40 1077.61,1448.45 1073.26,1453.76 1067.95,1458.11 1061.90,1461.35 1055.33,1463.34 1048.65,1464.00 408.35,1464.00 401.67,1463.34 395.10,1461.35 389.05,1458.11 383.74,1453.76 379.39,1448.45 376.15,1442.40 374.16,1435.83 373.50,1429.15 373.50,1424.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:1.0895" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="360.00" height="661.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="707.00" height="661.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="360.00" height="661.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="707.00" height="661.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="707.00" height="360.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="704.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="707.00" height="360.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="704.00" height="40.00" /></clipPath></defs>
+<polygon points="372.00,1424.00 374.90,1073.00 376.98,1125.00 237.93,1316.00 13.01,1316.00 12.01,1062.34 -3.00,1048.84 -3.00,412.16 12.02,398.64 13.02,336.00 152.07,145.00 376.99,145.00 377.99,397.00 1079.01,397.00 1080.01,145.00 1304.93,145.00 1443.98,336.00 1441.90,388.00 1439.00,36.98 1440.50,36.99 1440.50,31.85 1441.16,25.17 1443.15,18.60 1446.39,12.55 1450.74,7.24 1456.05,2.89 1462.10,-0.35 1468.67,-2.34 1475.35,-3.00 2115.65,-3.00 2122.33,-2.34 2128.90,-0.35 2134.95,2.89 2140.26,7.24 2144.61,12.55 2147.85,18.60 2149.84,25.17 2150.50,31.85 2150.50,37.00 2152.00,37.00 2152.00,1064.00 1444.99,1064.00 1443.99,1316.00 1219.07,1316.00 1080.02,1125.00 1082.10,1073.00 1085.00,1424.00 1083.50,1424.00 1083.50,1429.15 1082.84,1435.83 1080.85,1442.40 1077.61,1448.45 1073.26,1453.76 1067.95,1458.11 1061.90,1461.35 1055.33,1463.34 1048.65,1464.00 408.35,1464.00 401.67,1463.34 395.10,1461.35 389.05,1458.11 383.74,1453.76 379.39,1448.45 376.15,1442.40 374.16,1435.83 373.50,1429.15 373.50,1424.00" fill="#2c3f4e" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(195.000 730.500) rotate(0) translate(-180.000 -330.500)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="360.00" height="661.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(728.500 730.500) rotate(0) translate(-353.500 -330.500)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="707.00" height="661.00" fill="#71614f" data-role="flood" /><g data-role="face" data-fit="contain"><image href="../../../faces/toys__noco-salvage-truck/face.png" xlink:href="../../../faces/toys__noco-salvage-truck/face.png" x="0.00" y="63.55" width="707.00" height="533.90" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(1262.000 730.500) rotate(0) translate(-180.000 -330.500)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="360.00" height="661.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1795.500 730.500) rotate(0) translate(-353.500 -330.500)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="707.00" height="661.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1795.500 220.000) rotate(180) translate(-353.500 -180.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="707.00" height="360.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1795.500 20.000) rotate(180) translate(-352.000 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="704.00" height="40.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(728.500 1241.000) rotate(0) translate(-353.500 -180.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="707.00" height="360.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(728.500 1441.000) rotate(0) translate(-352.000 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="704.00" height="40.00" fill="#2c3f4e" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(1262.00 730.50) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="44.60 25.61 754.32 240.04" x="-260.40" y="-82.87" width="520.80" height="165.73" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noco-salvage-truck/type.svg">
+
+
+<defs>
+<text id="bc428-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="422.11" y="143.3" text-anchor="middle" xml:space="preserve">BOLT CREW</text>
+<text id="bc428-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="2.56" x="422.11" y="242.19" text-anchor="middle" xml:space="preserve">SALVAGE TRUCK</text>
+</defs>
+
+<g id="bc428-type-line-1-layers"><use xlink:href="#bc428-type-line-1" fill="#1f3fae" stroke="#1f3fae" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc428-type-line-1" fill="#f6c612" /></g>
+<g id="bc428-type-line-2-layers"><use xlink:href="#bc428-type-line-2" fill="#1b2a5c" stroke="#1b2a5c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc428-type-line-2" fill="#f6c612" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1795.50 220.00) rotate(180)" data-role="back_copy top"><svg viewBox="44.60 25.61 754.32 240.04" x="-278.80" y="-88.72" width="557.60" height="177.44" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noco-salvage-truck/type.svg">
+
+
+<defs>
+<text id="bc429-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="422.11" y="143.3" text-anchor="middle" xml:space="preserve">BOLT CREW</text>
+<text id="bc429-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="2.56" x="422.11" y="242.19" text-anchor="middle" xml:space="preserve">SALVAGE TRUCK</text>
+</defs>
+
+<g id="bc429-type-line-1-layers"><use xlink:href="#bc429-type-line-1" fill="#1f3fae" stroke="#1f3fae" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc429-type-line-1" fill="#f6c612" /></g>
+<g id="bc429-type-line-2-layers"><use xlink:href="#bc429-type-line-2" fill="#1b2a5c" stroke="#1b2a5c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc429-type-line-2" fill="#f6c612" /></g>
+</svg></g><g id="copy-bottom" transform="translate(728.50 1241.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="44.60 25.61 754.32 240.04" x="-243.95" y="-144.13" width="487.90" height="155.26" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noco-salvage-truck/type.svg">
+
+
+<defs>
+<text id="bc430-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="422.11" y="143.3" text-anchor="middle" xml:space="preserve">BOLT CREW</text>
+<text id="bc430-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="2.56" x="422.11" y="242.19" text-anchor="middle" xml:space="preserve">SALVAGE TRUCK</text>
+</defs>
+
+<g id="bc430-type-line-1-layers"><use xlink:href="#bc430-type-line-1" fill="#1f3fae" stroke="#1f3fae" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc430-type-line-1" fill="#f6c612" /></g>
+<g id="bc430-type-line-2-layers"><use xlink:href="#bc430-type-line-2" fill="#1b2a5c" stroke="#1b2a5c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc430-type-line-2" fill="#f6c612" /></g>
+</svg><text x="0.00" y="167.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 707×661×360 game mm</tspan></text></g><g id="copy-back" transform="translate(1795.50 730.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-150.39" y="269.17" width="300.78" height="55.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc431-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc431-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc431-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc431-study-mark-line-1-layers"><use xlink:href="#bc431-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc431-study-mark-line-2-layers"><use xlink:href="#bc431-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="44.60 25.61 754.32 240.04" x="-243.95" y="-315.74" width="487.90" height="155.26" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noco-salvage-truck/type.svg">
+
+
+<defs>
+<text id="bc432-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="422.11" y="143.3" text-anchor="middle" xml:space="preserve">BOLT CREW</text>
+<text id="bc432-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="2.56" x="422.11" y="242.19" text-anchor="middle" xml:space="preserve">SALVAGE TRUCK</text>
+</defs>
+
+<g id="bc432-type-line-1-layers"><use xlink:href="#bc432-type-line-1" fill="#1f3fae" stroke="#1f3fae" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc432-type-line-1" fill="#f6c612" /></g>
+<g id="bc432-type-line-2-layers"><use xlink:href="#bc432-type-line-2" fill="#1b2a5c" stroke="#1b2a5c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc432-type-line-2" fill="#f6c612" /></g>
+</svg><text x="0.00" y="33.76" text-anchor="middle" font-family="Inter, sans-serif" font-size="26.81" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Load the salvage, cover it up and haul it</tspan><tspan x="0.00" dy="33.51">back to base. The Bolt Crew truck never</tspan><tspan x="0.00" dy="33.51">leaves a part behind.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="405.00" width="350.00" height="651.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="380.00" y="405.00" width="697.00" height="651.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="1087.00" y="405.00" width="350.00" height="651.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="1447.00" y="405.00" width="697.00" height="651.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="1447.00" y="45.00" width="697.00" height="350.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="1448.50" y="5.00" width="694.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="380.00" y="1066.00" width="697.00" height="350.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+  <rect x="381.50" y="1426.00" width="694.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.3074;stroke-dasharray:6.537 6.537" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,413.50 15.00,400.00 15.00,1061.00 0.00,1047.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.3074" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M1082.00,1421.00 L375.00,1421.00 M1442.00,40.00 L2149.00,40.00 M375.00,1061.00 L15.00,1061.00 L15.00,400.00 L375.00,400.00 L375.00,1061.00 L1082.00,1061.00 L1082.00,400.00 L2149.00,400.00 M1442.00,400.00 L1442.00,1061.00 L1082.00,1061.00" style="fill:none;stroke:#00a651;stroke-width:2.179;stroke-dasharray:17.432 8.716" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M375.00,1421.00 L375.00,1061.00 L374.00,1124.00 L236.40,1313.00 L16.00,1313.00 L15.00,1061.00 L0.00,1047.50 L0.00,413.50 L15.00,400.00 L16.00,337.00 L153.60,148.00 L374.00,148.00 L375.00,400.00 L1082.00,400.00 L1083.00,148.00 L1303.40,148.00 L1441.00,337.00 L1442.00,400.00 L1442.00,40.00 L1443.50,40.01 L1443.50,32.00 L1444.11,25.76 L1445.94,19.75 L1448.89,14.22 L1452.87,9.37 L1457.72,5.39 L1463.25,2.44 L1469.26,0.61 L1475.50,0.00 L2115.50,0.00 L2121.74,0.61 L2127.75,2.44 L2133.28,5.39 L2138.13,9.37 L2142.11,14.22 L2145.06,19.75 L2146.89,25.76 L2147.50,32.00 L2147.50,40.00 L2149.00,40.00 L2149.00,1061.00 L1442.00,1061.00 L1441.00,1313.00 L1220.60,1313.00 L1083.00,1124.00 L1082.00,1061.00 L1082.00,1421.00 L1080.50,1421.00 L1080.50,1429.00 L1079.89,1435.24 L1078.06,1441.25 L1075.11,1446.78 L1071.13,1451.63 L1066.28,1455.61 L1060.75,1458.56 L1054.74,1460.39 L1048.50,1461.00 L408.50,1461.00 L402.26,1460.39 L396.25,1458.56 L390.72,1455.61 L385.87,1451.63 L381.89,1446.78 L378.94,1441.25 L377.11,1435.24 L376.50,1429.00 L376.50,1421.00 L375.00,1421.00 M1442.00,40.00 L1443.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:2.179" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="1028.44,597.00 1033.17,597.62 1037.57,599.45 1041.35,602.35 1044.25,606.13 1046.08,610.53 1046.70,615.26 1046.70,883.04 1046.08,887.77 1044.25,892.17 1041.35,895.95 1037.57,898.85 1033.17,900.68 1028.44,901.30 428.66,901.30 423.93,900.68 419.53,898.85 415.75,895.95 412.85,892.17 411.02,887.77 410.40,883.04 410.40,615.26 411.02,610.53 412.85,606.13 415.75,602.35 419.53,599.45 423.93,597.62 428.66,597.00" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:2.6148" data-panel="front" />
+  <polygon points="1028.25,600.00 1032.38,600.54 1036.06,602.07 1039.21,604.49 1041.63,607.64 1043.16,611.32 1043.70,615.45 1043.70,882.85 1043.16,886.98 1041.63,890.66 1039.21,893.81 1036.06,896.23 1032.38,897.76 1028.25,898.30 428.85,898.30 424.72,897.76 421.04,896.23 417.89,893.81 415.47,890.66 413.94,886.98 413.40,882.85 413.40,615.45 413.94,611.32 415.47,607.64 417.89,604.49 421.04,602.07 424.72,600.54 428.85,600.00" style="fill:none;stroke:#f7941d;stroke-width:1.0895;stroke-dasharray:4.358 4.358" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1489.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/noco-salvage-truck · Bolt Crew · Salvage Truck</text>
+  <text x="-11.00" y="1500.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=707.0 H=661.0 D=360.0 glue=15.0 tuck=40.0 dust=252.0 window=35.4,197.0,636.3,304.3 hang=None · mm</text>
+  <text x="-11.00" y="1511.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

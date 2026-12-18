@@ -1,0 +1,65 @@
+{
+  "name": "junk-ops-logo-burst",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, white",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-burst.png",
+    "commit": "73026f1466363394caa8ac631dd4ec4959af4fdf",
+    "sha256": "1f369996d6fe57ed4a65701078808e96c464ff82004718343a8813ad85303b39",
+    "width": 1254,
+    "height": 1254
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/junk-ops-logo-burst.png",
+    "width": 1255,
+    "height": 1279,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16"
+    ]
+  },
+  "report": {
+    "bbox": [
+      22,
+      7,
+      1223,
+      1247
+    ],
+    "background": {
+      "rgb": [
+        253,
+        253,
+        253
+      ],
+      "noise_p90": 4.1,
+      "ring_px": 19,
+      "ring_outlier_fraction": 0.066
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 94,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 64.58,
+    "fringe_score": 200.61,
+    "halo_ratio": 0.232,
+    "soft_edge_ratio": 1.58,
+    "touches_border": false,
+    "confidence": 0.75
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

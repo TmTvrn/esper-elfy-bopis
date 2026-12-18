@@ -1,0 +1,252 @@
+{
+ "template": "carton",
+ "params": {
+  "W": 300.0,
+  "H": 330.0,
+  "D": 100.0,
+  "glue": 15.0,
+  "tuck": 35.0,
+  "dust": 70.0,
+  "window": null,
+  "hang": null
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  845.0,
+  669.75
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    15.0,
+    135.0,
+    100.0,
+    330.0
+   ],
+   "bleed_rect": [
+    12.0,
+    132.0,
+    106.0,
+    336.0
+   ],
+   "safe_rect": [
+    20.0,
+    140.0,
+    90.0,
+    320.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    115.0,
+    135.0,
+    300.0,
+    330.0
+   ],
+   "bleed_rect": [
+    112.0,
+    132.0,
+    306.0,
+    336.0
+   ],
+   "safe_rect": [
+    120.0,
+    140.0,
+    290.0,
+    320.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    415.0,
+    135.0,
+    100.0,
+    330.0
+   ],
+   "bleed_rect": [
+    412.0,
+    132.0,
+    106.0,
+    336.0
+   ],
+   "safe_rect": [
+    420.0,
+    140.0,
+    90.0,
+    320.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    515.0,
+    135.0,
+    300.0,
+    330.0
+   ],
+   "bleed_rect": [
+    512.0,
+    132.0,
+    306.0,
+    336.0
+   ],
+   "safe_rect": [
+    520.0,
+    140.0,
+    290.0,
+    320.0
+   ]
+  },
+  {
+   "name": "top",
+   "label": "TOP",
+   "face": "top",
+   "rot": 180,
+   "rect": [
+    515.0,
+    35.0,
+    300.0,
+    100.0
+   ],
+   "bleed_rect": [
+    512.0,
+    32.0,
+    306.0,
+    106.0
+   ],
+   "safe_rect": [
+    520.0,
+    40.0,
+    290.0,
+    90.0
+   ]
+  },
+  {
+   "name": "tuck_top",
+   "label": "TUCK",
+   "face": null,
+   "rot": 180,
+   "rect": [
+    516.5,
+    0.0,
+    297.0,
+    35.0
+   ],
+   "bleed_rect": [
+    513.5,
+    -3.0,
+    303.0,
+    41.0
+   ],
+   "safe_rect": [
+    521.5,
+    5.0,
+    287.0,
+    25.0
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    115.0,
+    465.0,
+    300.0,
+    100.0
+   ],
+   "bleed_rect": [
+    112.0,
+    462.0,
+    306.0,
+    106.0
+   ],
+   "safe_rect": [
+    120.0,
+    470.0,
+    290.0,
+    90.0
+   ]
+  },
+  {
+   "name": "tuck_bottom",
+   "label": "TUCK",
+   "face": null,
+   "rot": 0,
+   "rect": [
+    116.5,
+    565.0,
+    297.0,
+    35.0
+   ],
+   "bleed_rect": [
+    113.5,
+    562.0,
+    303.0,
+    41.0
+   ],
+   "safe_rect": [
+    121.5,
+    570.0,
+    287.0,
+    25.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "glue_flap",
+   "bbox": [
+    0,
+    135.0,
+    15.0,
+    330.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [],
+ "cut_length_mm": 3216.73,
+ "crease_length_mm": 2920.0,
+ "notes": [
+  "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "carton",
+   "--w",
+   "300",
+   "--h",
+   "330",
+   "--d",
+   "100",
+   "--title",
+   "toys/rotten-cherry-arcade-mystery-pack · Rotten Glitch Arcade",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat-dieline.svg"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "job_id": "retail/tideform-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    323,
+    248
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      381.0,
+      460.0
+    ],
+    [
+      681.0,
+      445.0
+    ],
+    [
+      842.0,
+      628.0
+    ],
+    [
+      501.0,
+      681.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); tilted tryout panel with the three rune wheels in the solved state, perspective-corrected (measured edge aspect)",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Tideform · rune wheel"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

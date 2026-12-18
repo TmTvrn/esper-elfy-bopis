@@ -66,7 +66,7 @@ export function tinyBatch(kit){
     for(let j=-3;j<=3;j++)box(x+j*.094,.226,z+.009,.094,.033,.023,j%2?milk:tint)
     label(nameplate(id),x,.17,z+.025,0,.617,.081,c,milk)
     logo('tiny-batch',x,.832,z+.026,.494,.123)
-    figure(id,x,.231,z-.204,size,a)
+    figure(id,x,id==='proof'||id==='dinner_server'?.227:.231,z-.204,size,a)
   }
 
   // A cherry-red bread oven frames Proof. Two adjustable dials and
@@ -95,7 +95,7 @@ export function tinyBatch(kit){
   box(oven,1.157,.349,1.414,.205,.592,jam)
   box(oven,1.251,.348,1.342,.04,.588,butter)
   label('BREAD  KIT',oven,1.15,.653,0,.913,.131,jam,milk)
-  figure('proof',oven,1.273,.409,.918,.08)
+  figure('proof',oven,1.271,.409,.918,.08)
   for(const k of [-1,1]){
     const x=oven+.522*k
     bean(x,1.347,.528,.223,.151,.216,honey)
@@ -130,9 +130,12 @@ export function tinyBatch(kit){
   figure('curdle',-.993,1.261,.383,.565,-.1)
   pastry(-.254,1.201,.358,.859)
   figure('brittle',-.254,1.459,.362,.598,-.18)
-  figure('dinner_server',.642,1.2,.349,.881,-.117)
-  pastry(.856,1.692,.475,.385)
-  ball(.856,1.836,.475,.07,red)
+  figure('dinner_server',.642,1.199,.349,.881,-.117)
+  // Stand the tart on its own brass foot below the outstretched hand.
+  oval(.988,1.217,.49,.229,.038,.204,honey)
+  oval(.988,1.314,.49,.048,.156,.048,honey)
+  pastry(.988,1.391,.49,.385)
+  ball(.988,1.535,.49,.07,red)
 
   // The fruit stall serves one grape and one lime shake. The cup lids
   // are the figure bases, with striped straws behind the little dolls.
@@ -162,7 +165,7 @@ export function tinyBatch(kit){
     }else{
       for(const j of [-1,0,1])ball(x+j*.035,1.197+Math.abs(j)*.047,.586,.063,plum)
     }
-    figure(lime?'pith':'must',x,1.408,.361,lime?.855:.818,lime?-.18:-.48)
+    figure(lime?'pith':'must',x,1.408,lime?.4:.361,lime?.855:.818,lime?-.18:-.48)
   }
 }
 
@@ -221,7 +224,8 @@ export function dressCircle(kit){
     const x=2.454*k,c=k<0?purple:jade
     box(x,1.841,.062,.889,1.609,.053,c)
     box(x,1.661,.308,.879,.071,.537,gold)
-    box(x,1.681,.331,.84,.041,.554,velvet)
+    // The perfume train extends 14 mm past the old velvet lip.
+    box(x,1.681,k<0?.342:.331,.84,.041,k<0?.576:.554,velvet)
     for(const j of [-1,1]){
       const u=x+j*.211
       const id=k<0?(j<0?'036-04':'036-05'):(j<0?'036-13':'036-14')
@@ -302,7 +306,7 @@ export function dressCircle(kit){
     if(h>.227){
       jewel(x,1.026+(h-.058)/2,.596,.11,tint)
     }
-    figure(id,x,y+.005,z,d,yaw)
+    figure(id,x,y+(id==='prisma_donna'?.002:.005),z,d,yaw)
   }
   riser(1,-1.614,1.169,.722,.841,.378)
   riser(2,-.807,1.259,.723,.793,.407)

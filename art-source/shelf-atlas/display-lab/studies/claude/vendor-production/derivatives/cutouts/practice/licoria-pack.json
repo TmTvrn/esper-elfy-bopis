@@ -1,0 +1,72 @@
+{
+  "name": "licoria-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "foil pouch, marble",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/licoria/licoria-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "df8b86f9e72c7edc55ae8b4b96f45335b36a9b7d6f96a67f79a51a46c8b14441",
+    "width": 1280,
+    "height": 896
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/licoria-pack.png",
+    "width": 414,
+    "height": 645,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "700,90,410,660"
+    ]
+  },
+  "report": {
+    "bbox": [
+      729,
+      114,
+      382,
+      613
+    ],
+    "background": {
+      "rgb": [
+        207,
+        209,
+        206
+      ],
+      "noise_p90": 14.13,
+      "ring_px": 14,
+      "ring_outlier_fraction": 0.069
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        700,
+        90,
+        410,
+        660
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 68,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 19.1,
+    "fringe_score": 163.93,
+    "halo_ratio": 0.122,
+    "soft_edge_ratio": 1.94,
+    "touches_border": false,
+    "confidence": 0.653
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

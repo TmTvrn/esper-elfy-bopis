@@ -1,0 +1,101 @@
+{
+  "job_id": "gear/three-aces-water-blaster",
+  "title": "Three-jet blaster",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
+  "master_px": [
+    1344,
+    756
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/mark.png",
+  "method": "hand-traced badge outline refined with cv2.grabCut (GC_INIT_WITH_MASK, 5 iters), largest blob, holes filled, 1 px feather",
+  "outline_px": [
+    [
+      52,
+      527
+    ],
+    [
+      65,
+      520
+    ],
+    [
+      150,
+      522
+    ],
+    [
+      160,
+      537
+    ],
+    [
+      430,
+      537
+    ],
+    [
+      472,
+      550
+    ],
+    [
+      477,
+      620
+    ],
+    [
+      420,
+      655
+    ],
+    [
+      415,
+      695
+    ],
+    [
+      370,
+      715
+    ],
+    [
+      255,
+      725
+    ],
+    [
+      145,
+      715
+    ],
+    [
+      95,
+      690
+    ],
+    [
+      90,
+      655
+    ],
+    [
+      40,
+      630
+    ],
+    [
+      35,
+      605
+    ],
+    [
+      40,
+      550
+    ]
+  ],
+  "crop_origin_px": [
+    26,
+    512
+  ],
+  "mark": "3 ACES SPLASH badge including its navy shield and rim",
+  "output_px": [
+    458,
+    222
+  ],
+  "alpha": true
+}

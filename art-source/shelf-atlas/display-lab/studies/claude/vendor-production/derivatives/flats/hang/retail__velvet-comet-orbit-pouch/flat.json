@@ -1,0 +1,69 @@
+{
+ "job_id": "retail/velvet-comet-orbit-pouch",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "hang tag",
+ "carrier_reason": "Hanging purse: die-cut hang tag, display-card face on the front.",
+ "package_format_spec": "hang 200x300x40",
+ "carrier_mm": {
+  "W": 64,
+  "H": 100
+ },
+ "provisional_size": true,
+ "holes": [
+  "hang tag: Ø5 mm punched hole centred 32,7 mm and a 10 × 1.6 mm string slot centred 32,13 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#0a062b",
+ "back_copy": {
+  "text": "A little rounded purse with a secret orbit pocket and a star-shaped pull.",
+  "words": 13,
+  "source": "astra/production/series/retail/velvet-comet-orbit-pouch.txt: luxurious little purse with a secret, star-shaped terminal",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "b92c0229a84d0c52f561325beb89bef5cb7443a8aa66271180945d737937a1d9"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "ad521795410d450542b330eae3e2e5f6524fd6c231a53e87bb1cbfcca276a628"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

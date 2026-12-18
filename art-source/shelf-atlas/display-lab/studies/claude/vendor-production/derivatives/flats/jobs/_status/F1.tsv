@@ -1,0 +1,23 @@
+job_id	status	template	package_mm	flags
+studies/matts-latch-hideout	ready	tuck carton	carton 300x300x150	aspect
+toys/cryptid-department-evidence	ready	tuck carton	carton 300x250x150	
+toys/hazard-berry-charm-set	ready	blister card	blister 250x330x40	
+toys/parasite-picnic-pack-comparison	ready	stand-up pouch	pouch 130x181x25	front-is-face-2
+toys/rotten-cherry-arcade-mystery-pack	ready	tuck carton	carton 300x330x100	aspect
+toys/wingman-pilot-duo	ready	blister card	blister 292x278x30	
+retail/sector-13-puzzle-vault	ready	tuck carton	carton 300x300x120	aspect
+studies/fort-collins-turn-gate	ready	tuck carton	carton 300x330x200	
+studies/jireh-updraft	ready	tuck carton	carton 258x330x250	
+studies/junk-ops-cloud-stack	ready	tuck carton	carton 258x330x250	aspect
+studies/junk-ops-rock-drop	ready	tuck carton	carton 258x330x250	aspect
+toys/crush-protocol-heart-lock	ready	tuck carton	carton 200x200x80	aspect,face-is-card
+toys/ghoul-patrol-searchlight	ready	tuck carton	carton 300x300x100	aspect,face-is-card
+toys/renewal-portal	ready	tuck carton	carton 300x330x200	
+toys/black-lagoon-ooze-tin	ready	label wrap + lid disc	can 200x120x200	
+toys/gunkworks-mixing-kit	ready	tuck carton + window	carton 420x320x200	
+toys/slime-division-tubs	ready	label wrap + lid disc (2 SKUs: flat, flat-quiver-glop)	jar 428x300x428	
+toys/sludge-bunny-local-creature	ready	label wrap + lid disc	jar 300x300x300	aspect,no-type
+toys/swamp-club-local-life	ready	stand-up pouch	pouch 120x160x40	
+toys/mondomold-spiral-mold	ready	tuck carton	carton 300x300x150	aspect,wrap-on-carton
+toys/mutation-station-letter-kit	ready	tuck carton + window	carton 417x538x227	
+_neon-crystal-cradle	ready	Neon crystal cradle dressed (Ghoul Patrol)	carton 116x156x116	neon@82bc214

@@ -1,0 +1,41 @@
+{
+  "job_id": "toys/phantom-picnic-pouch",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small.png",
+  "output_px": [
+    512,
+    251
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Phantom Picnic",
+  "reason": "Busy gingham lettering turned to noise below about 80 px.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small-spec.json",
+  "spec_sha256": "04939541aec7a8619ef8c206698e78a3cc833e5b4c0caadde5d5618edf64ed1f",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    29,
+    247
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "2e4dfd04131092cc0929216e2eb26887062abb5017dbd3072d40b6b8e4d357f8"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

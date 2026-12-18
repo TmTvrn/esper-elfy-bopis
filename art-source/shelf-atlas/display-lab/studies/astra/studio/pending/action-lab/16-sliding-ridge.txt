@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 16-sliding-ridge
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A tactile slider puzzle depicting a tiny mountain range on a stepped wooden base. Three interleaved slates are distinct layers on separate tracks, one dark blue, one iron gray and one almost ivory, each with a small embedded brass diamond as a thumb pull. The tallest peak is shifted sideways, opening an irregular cutout through which we glimpse a secret cave with turquoise and amber strata. A quarter-circle of aged brass rails frames the back of the terrain, open above. Low oblique view clear enough to see three tiny parallel runners, engraved topographic grain, hand painted edges, satisfying parts that interlock. No text, no Earth trees, cabins, maps or path labels.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dream-works/dream-works-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/mikes-hidden-workshop.txt

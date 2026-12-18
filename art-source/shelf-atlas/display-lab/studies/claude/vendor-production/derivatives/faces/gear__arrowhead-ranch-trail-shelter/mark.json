@@ -1,0 +1,41 @@
+{
+  "job_id": "gear/arrowhead-ranch-trail-shelter",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    175,
+    201
+  ],
+  "alpha": true,
+  "crop_rect": [
+    215,
+    275,
+    175,
+    200
+  ],
+  "method": "crop + tools/cutout.py --mode flat --pad 8 stone arrowhead emblem with tent window",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.764,
+    "halo_ratio": 0.234,
+    "bbox": [
+      7,
+      7,
+      159,
+      185
+    ]
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Fold-out shelter"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

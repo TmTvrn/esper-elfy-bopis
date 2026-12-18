@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 661.51 286.74" width="661.51" height="286.74">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="700" letter-spacing="2.2" x="330.75" y="115.87" text-anchor="middle" xml:space="preserve">BOHEMIAN</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="700" letter-spacing="2.2" x="330.75" y="231.04" text-anchor="middle" xml:space="preserve">BLENDS</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#dcc43c"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#dcc43c"/></g>
+</svg>

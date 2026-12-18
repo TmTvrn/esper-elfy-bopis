@@ -1,0 +1,15 @@
+BOPIS • After Dark • 14-opal-imp
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A luxurious, wordless panoramic painting for the dark interior of a toy theater. A tiny hovering inky imp in the right third rests in the crook of an illuminated opal path. Its silhouette has two rounded halves with a cleft in the top, a miniature lavender horn on each side and ONE vertical white zipper grin from chin to cleft. No eyes, no nose, no additional features. One opalescent ribbon of enamel sweeps from deep marine blue through turquoise and amber into pale pink, a single continuous curve catching the light. A fine gold orbit passes behind the imp then in front of its grin, with a single tiny gold bead at the far right. Other than a suggestion of heavy dark theater drapery in the distance, the left half is predominantly quiet aubergine and blue-black negative space. Broad shapes, fine ink texture, extremely selective gold glints. No letterforms at all.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumina-dental/lumina-dental-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/03-mab-lumina-orbit.txt

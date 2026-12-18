@@ -65,9 +65,16 @@ function expedition({box,put,ball,art,figure,logo,label}){
     if(i>=4&&i<=10)put('spire',x,y-.241,.392,.167,.408+.226*(i%3),.122,ice,Math.PI)
     if(i%2)ball(x,y,.572,.079,white)
   }
-  for(let i=0;i<13;i++)snow(.096+.228*i,1.939+.048*Math.sin(i*1.74),1.279,.378)
+  // The bank curls behind Isolde to leave both skates in view.
+  for(let i=0;i<13;i++){
+    const z=i<7 ? 1.279 : i===7 ? 1.052 : .777
+    snow(.096+.228*i,1.939+.048*Math.sin(i*1.74),z,.378)
+  }
+  // Low disc of blue ice reaches the boots behind the bank of snow.
+  put('rod',.987,1.94475,.974,1,.0365,.64,lake)
   figure(cloud,.987,1.963,.974,1.574,.049)
-  figure(skater,2.208,1.928,1.202,1.294,-.101)
+  put('rod',2.208,1.94475,1.202,.973,.0365,.637,lake)
+  figure(skater,2.208,1.963,1.202,1.294,-.101)
   for(const [x,y] of [[.274,3.114],[1.816,3.446],[2.622,2.983],[2.698,2.484]]){
     put('gem',x,y,1.066,.054,.273,.049,white)
     put('gem',x,y,1.066,.049,.188,.047,white,0,0,half)

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="132mm" height="132mm" viewBox="0 0 132 132" role="img">
+<title>The Daily Pour · base</title>
+<defs>
+
+</defs>
+<g id="base">
+<path fill="#113ba0" d="M0 0h132v132H0Z"/><ellipse cx="66" cy="66" rx="36" ry="36" fill="#b3d9e9"/><ellipse cx="66" cy="66" rx="20" ry="20" fill="#113ba0"/><g aria-label="ONE CUP" fill="none" stroke="#fff2cf" stroke-width="1.45" stroke-linecap="square" transform="translate(51.6 110) scale(0.36)">
+<path transform="translate(0 0)" d="M0 5A4 5 0 1 0 8 5A4 5 0 1 0 0 5"/><path transform="translate(13 0)" d="M.5 10V0L7.5 10V0"/><path transform="translate(26 0)" d="M7 0H1V10H7M1 5H6"/><path transform="translate(46 0)" d="M7.4 1.5C6 -.8 0 -1 0 5C0 11 6 10.8 7.4 8.5"/><path transform="translate(59 0)" d="M.5 0V6.4C.5 11.3 7.5 11.3 7.5 6.4V0"/><path transform="translate(72 0)" d="M1 10V0H4C8.2 0 8.2 5.5 4 5.5H1"/>
+</g>
+</g>
+</svg>

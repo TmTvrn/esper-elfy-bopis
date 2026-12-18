@@ -1,0 +1,362 @@
+{
+ "job_id": "gear/gloss-garage-shell-kit",
+ "title": "Clip-on deck guards",
+ "board": "ride",
+ "status": "ready",
+ "worker": "F2",
+ "template": "blister",
+ "package_format": "blister",
+ "package_mm": [
+  220.0,
+  300.0,
+  40.0
+ ],
+ "dieline": {
+  "template": "blister",
+  "params": {
+   "W": 220.0,
+   "H": 300.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   516.4,
+   368.27
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     0,
+     0,
+     220.0,
+     300.0
+    ],
+    "bleed_rect": [
+     -3,
+     -3,
+     226.0,
+     306.0
+    ],
+    "safe_rect": [
+     5,
+     5,
+     210.0,
+     290.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     266.4,
+     0,
+     220.0,
+     300.0
+    ],
+    "bleed_rect": [
+     263.4,
+     -3,
+     226.0,
+     306.0
+    ],
+    "safe_rect": [
+     271.4,
+     5,
+     210.0,
+     290.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "bubble",
+    "kind": "die-cut",
+    "bbox": [
+     39.6,
+     115.8,
+     147.4,
+     68.3
+    ],
+    "points": [
+     [
+      182.9,
+      115.8
+     ],
+     [
+      183.96,
+      115.94
+     ],
+     [
+      184.95,
+      116.35
+     ],
+     [
+      185.8,
+      117.0
+     ],
+     [
+      186.45,
+      117.85
+     ],
+     [
+      186.86,
+      118.84
+     ],
+     [
+      187.0,
+      119.9
+     ],
+     [
+      187.0,
+      180.0
+     ],
+     [
+      186.86,
+      181.06
+     ],
+     [
+      186.45,
+      182.05
+     ],
+     [
+      185.8,
+      182.9
+     ],
+     [
+      184.95,
+      183.55
+     ],
+     [
+      183.96,
+      183.96
+     ],
+     [
+      182.9,
+      184.1
+     ],
+     [
+      43.7,
+      184.1
+     ],
+     [
+      42.64,
+      183.96
+     ],
+     [
+      41.65,
+      183.55
+     ],
+     [
+      40.8,
+      182.9
+     ],
+     [
+      40.15,
+      182.05
+     ],
+     [
+      39.74,
+      181.06
+     ],
+     [
+      39.6,
+      180.0
+     ],
+     [
+      39.6,
+      119.9
+     ],
+     [
+      39.74,
+      118.84
+     ],
+     [
+      40.15,
+      117.85
+     ],
+     [
+      40.8,
+      117.0
+     ],
+     [
+      41.65,
+      116.35
+     ],
+     [
+      42.64,
+      115.94
+     ],
+     [
+      43.7,
+      115.8
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "heat_seal_flange",
+    "bbox": [
+     31.6,
+     107.8,
+     163.4,
+     84.3
+    ]
+   }
+  ],
+  "hang": [
+   {
+    "name": "euro_slot",
+    "bbox": [
+     94.0,
+     6.8,
+     32.0,
+     11.7
+    ]
+   },
+   {
+    "name": "euro_slot_back",
+    "bbox": [
+     360.4,
+     6.8,
+     32.0,
+     11.7
+    ]
+   }
+  ],
+  "guides": [
+   {
+    "name": "formed_bubble_plan",
+    "bbox": [
+     39.6,
+     115.8,
+     147.4,
+     68.3
+    ]
+   },
+   {
+    "name": "bubble_through_back",
+    "bbox": [
+     299.4,
+     115.8,
+     147.4,
+     68.3
+    ]
+   }
+  ],
+  "cut_length_mm": 2632.86,
+  "crease_length_mm": 0,
+  "notes": [
+   "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+   "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "blister(220.0,300.0,40.0, window='39.6,115.8,147.4,68.3')"
+  }
+ },
+ "window_spec": "39.6,115.8,147.4,68.3",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#0a0b11"
+ },
+ "dominant_colour": "#0c0d13",
+ "edge_colour": "#0a0b11",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/face.png",
+   "sha256": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
+   "px": [
+    1365,
+    757
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/type.svg",
+  "sha256": "50d85603f3e1e07d09d89745557766d2cf5655ac86c2f2eb25be238f5d65a800",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "516 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "window-approx-G",
+  "atlas-window-filled"
+ ],
+ "copy": {
+  "blurb": "Clip the glide shells onto your deck and roll out shining. Swap them over whenever you like.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 220×300×40 game mm",
+  "report": {
+   "job_id": "gear/gloss-garage-shell-kit",
+   "template": "blister",
+   "removed": 14,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "bubble",
+      "hang"
+     ],
+     "column_mm": 210.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 4.5841,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__gloss-garage-shell-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

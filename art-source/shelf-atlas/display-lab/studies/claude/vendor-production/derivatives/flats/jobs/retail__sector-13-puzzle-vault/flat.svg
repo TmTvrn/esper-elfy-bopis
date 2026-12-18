@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="885.00mm" height="689.75mm" viewBox="-15.00 -15.00 885.00 689.75">
+<title>retail/sector-13-puzzle-vault · Vault 13</title>
+<defs><symbol id="brand-type" viewBox="0 0 534.51 286.58" overflow="visible">
+
+
+<defs>
+<text id="brand-type-sector-13-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="brand-type-sector-13-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="brand-type-badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round" />
+<g id="brand-type-sector-13-line-1-layers"><use xlink:href="#brand-type-sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round" /><use xlink:href="#brand-type-sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round" /></g>
+<g id="brand-type-sector-13-line-2-layers"><use xlink:href="#brand-type-sector-13-line-2" fill="#f2b21c" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="306.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="885.00" height="689.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="132.00,583.00 134.71,472.00 136.95,482.03 90.34,547.00 13.04,547.00 12.02,461.35 -3.00,447.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 432.04,157.00 433.04,73.00 510.34,73.00 556.95,137.97 554.71,148.00 552.00,36.98 553.50,36.99 553.50,31.85 554.16,25.17 556.15,18.60 559.39,12.55 563.74,7.24 569.05,2.89 575.10,-0.35 581.67,-2.34 588.35,-3.00 821.65,-3.00 828.33,-2.34 834.90,-0.35 840.95,2.89 846.26,7.24 850.61,12.55 853.85,18.60 855.84,25.17 856.50,31.85 856.50,37.00 858.00,37.00 858.00,463.00 557.96,463.00 556.96,547.00 479.66,547.00 433.05,482.03 435.29,472.00 438.00,583.00 436.50,583.00 436.50,588.15 435.84,594.83 433.85,601.40 430.61,607.45 426.26,612.76 420.95,617.11 414.90,620.35 408.33,622.34 401.65,623.00 168.35,623.00 161.67,622.34 155.10,620.35 149.05,617.11 143.74,612.76 139.39,607.45 136.15,601.40 134.16,594.83 133.50,588.15 133.50,583.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4425" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="132.00,583.00 134.71,472.00 136.95,482.03 90.34,547.00 13.04,547.00 12.02,461.35 -3.00,447.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 432.04,157.00 433.04,73.00 510.34,73.00 556.95,137.97 554.71,148.00 552.00,36.98 553.50,36.99 553.50,31.85 554.16,25.17 556.15,18.60 559.39,12.55 563.74,7.24 569.05,2.89 575.10,-0.35 581.67,-2.34 588.35,-3.00 821.65,-3.00 828.33,-2.34 834.90,-0.35 840.95,2.89 846.26,7.24 850.61,12.55 853.85,18.60 855.84,25.17 856.50,31.85 856.50,37.00 858.00,37.00 858.00,463.00 557.96,463.00 556.96,547.00 479.66,547.00 433.05,482.03 435.29,472.00 438.00,583.00 436.50,583.00 436.50,588.15 435.84,594.83 433.85,601.40 430.61,607.45 426.26,612.76 420.95,617.11 414.90,620.35 408.33,622.34 401.65,623.00 168.35,623.00 161.67,622.34 155.10,620.35 149.05,617.11 143.74,612.76 139.39,607.45 136.15,601.40 134.16,594.83 133.50,588.15 133.50,583.00" fill="#352f2c" /></g>
+<g id="art-front-1" transform="translate(285.000,310.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="306.000" fill="#232323" /><image href="../../../faces/retail__sector-13-puzzle-vault/face.png" xlink:href="../../../faces/retail__sector-13-puzzle-vault/face.png" x="15.000" y="36.985" width="276.000" height="232.031" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right-2" transform="translate(495.000,310.000) rotate(0) translate(-63.000,-153.000)" />
+<g id="art-left-3" transform="translate(75.000,310.000) rotate(0) translate(-63.000,-153.000)" />
+<g id="art-top-4" transform="translate(705.000,100.000) rotate(180) translate(-153.000,-63.000)" />
+<g id="art-back-5" transform="translate(705.000,310.000) rotate(0) translate(-153.000,-153.000)" />
+<g id="copy-right" transform="translate(495.00 310.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-0.49 -0.49 535.49 287.39" x="-81.99" y="-44.00" width="163.97" height="88.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sector-13-puzzle-vault/type.svg">
+
+
+<defs>
+<text id="bc210-sector-13-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="bc210-sector-13-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="bc210-badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round" />
+<g id="bc210-sector-13-line-1-layers"><use xlink:href="#bc210-sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round" /><use xlink:href="#bc210-sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round" /></g>
+<g id="bc210-sector-13-line-2-layers"><use xlink:href="#bc210-sector-13-line-2" fill="#f2b21c" /></g>
+</svg></g></g><g id="copy-top" transform="translate(705.00 100.00) rotate(180)" data-role="back_copy top"><svg viewBox="-0.49 -0.49 535.49 287.39" x="-71.74" y="-38.50" width="143.47" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sector-13-puzzle-vault/type.svg">
+
+
+<defs>
+<text id="bc211-sector-13-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="bc211-sector-13-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="bc211-badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round" />
+<g id="bc211-sector-13-line-1-layers"><use xlink:href="#bc211-sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round" /><use xlink:href="#bc211-sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round" /></g>
+<g id="bc211-sector-13-line-2-layers"><use xlink:href="#bc211-sector-13-line-2" fill="#f2b21c" /></g>
+</svg></g><g id="copy-bottom" transform="translate(285.00 520.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-0.49 -0.49 535.49 287.39" x="-56.36" y="-51.15" width="112.73" height="60.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sector-13-puzzle-vault/type.svg">
+
+
+<defs>
+<text id="bc212-sector-13-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="bc212-sector-13-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="bc212-badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round" />
+<g id="bc212-sector-13-line-1-layers"><use xlink:href="#bc212-sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round" /><use xlink:href="#bc212-sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round" /></g>
+<g id="bc212-sector-13-line-2-layers"><use xlink:href="#bc212-sector-13-line-2" fill="#f2b21c" /></g>
+</svg><text x="0.00" y="47.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×300×120 game mm</tspan></text></g><g id="copy-back" transform="translate(705.00 310.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc213-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc213-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc213-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc213-study-mark-line-1-layers"><use xlink:href="#bc213-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc213-study-mark-line-2-layers"><use xlink:href="#bc213-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-0.49 -0.49 535.49 287.39" x="-81.05" y="-140.65" width="162.11" height="87.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sector-13-puzzle-vault/type.svg">
+
+
+<defs>
+<text id="bc214-sector-13-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="1.2" x="267.26" y="141.3" text-anchor="middle" xml:space="preserve">Sector</text>
+<text id="bc214-sector-13-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="9" x="267.26" y="218.18" text-anchor="middle" xml:space="preserve">VAULT 13</text>
+</defs>
+<rect id="bc214-badge" x="12" y="12" width="510.51" height="262.58" rx="18" fill="#2b2d31" stroke="#e2562b" stroke-width="4" stroke-linejoin="round" />
+<g id="bc214-sector-13-line-1-layers"><use xlink:href="#bc214-sector-13-line-1" fill="#17181b" stroke="#17181b" stroke-width="23" stroke-linejoin="round" /><use xlink:href="#bc214-sector-13-line-1" fill="#ece5d3" stroke="#ece5d3" stroke-width="3" stroke-linejoin="round" /></g>
+<g id="bc214-sector-13-line-2-layers"><use xlink:href="#bc214-sector-13-line-2" fill="#f2b21c" /></g>
+</svg><text x="0.00" y="24.43" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Spin the 1 and the 3 until the door of</tspan><tspan x="0.00" dy="13.94">Vault 13 swings open. What is inside is up</tspan><tspan x="0.00" dy="13.94">to you.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="165.00" width="110.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="140.00" y="165.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="440.00" y="165.00" width="110.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="560.00" y="165.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="560.00" y="45.00" width="290.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="561.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="140.00" y="465.00" width="290.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+  <rect x="141.50" y="585.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,173.50 15.00,160.00 15.00,460.00 0.00,446.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.531" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M435.00,580.00 L135.00,580.00 M555.00,40.00 L855.00,40.00 M135.00,460.00 L15.00,460.00 L15.00,160.00 L135.00,160.00 L135.00,460.00 L435.00,460.00 L435.00,160.00 L855.00,160.00 M555.00,160.00 L555.00,460.00 L435.00,460.00" style="fill:none;stroke:#00a651;stroke-width:0.885;stroke-dasharray:7.08 3.54" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M135.00,580.00 L135.00,460.00 L134.00,481.00 L88.80,544.00 L16.00,544.00 L15.00,460.00 L0.00,446.50 L0.00,173.50 L15.00,160.00 L16.00,139.00 L61.20,76.00 L134.00,76.00 L135.00,160.00 L435.00,160.00 L436.00,76.00 L508.80,76.00 L554.00,139.00 L555.00,160.00 L555.00,40.00 L556.50,40.01 L556.50,32.00 L557.11,25.76 L558.94,19.75 L561.89,14.22 L565.87,9.37 L570.72,5.39 L576.25,2.44 L582.26,0.61 L588.50,0.00 L821.50,0.00 L827.74,0.61 L833.75,2.44 L839.28,5.39 L844.13,9.37 L848.11,14.22 L851.06,19.75 L852.89,25.76 L853.50,32.00 L853.50,40.00 L855.00,40.00 L855.00,460.00 L555.00,460.00 L554.00,544.00 L481.20,544.00 L436.00,481.00 L435.00,460.00 L435.00,580.00 L433.50,580.00 L433.50,588.00 L432.89,594.24 L431.06,600.25 L428.11,605.78 L424.13,610.63 L419.28,614.61 L413.75,617.56 L407.74,619.39 L401.50,620.00 L168.50,620.00 L162.26,619.39 L156.25,617.56 L150.72,614.61 L145.87,610.63 L141.89,605.78 L138.94,600.25 L137.11,594.24 L136.50,588.00 L136.50,580.00 L135.00,580.00 M555.00,40.00 L556.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.885" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="648.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/sector-13-puzzle-vault · Vault 13</text>
+  <text x="-11.00" y="659.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=300.0 D=120.0 glue=15.0 tuck=40.0 dust=84.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="670.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

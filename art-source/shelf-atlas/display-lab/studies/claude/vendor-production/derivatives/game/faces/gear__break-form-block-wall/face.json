@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BREAK / FORM DROP WALL",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "3c34dd8c42cd39a934169a71ceae8a59609b94ba2bd7b4e31bcec1b5659cc402",
+    "bytes": 1578482,
+    "width": 1248,
+    "height": 832,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:58:19Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 152648,
+      "sha256": "c13bf2d0e33b0a04e92d4961540c65e21fb9546f7e372f557cd1e78ab7543edd",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1067919,
+      "sha256": "755f3871c5c13f06d7de84cd17c186d6a4f21542d93d36cc5f1ee047b9cab4a9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 42744,
+      "sha256": "7769b94f84a584d5cce6ec47b5b3e6fef8180a08ce5a75eb1d4b7a1824dcffcb",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        85,
+        512,
+        341
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666016
+    }
+  ],
+  "job_id": "gear/break-form-block-wall",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Breakaway wall"
+  }
+}

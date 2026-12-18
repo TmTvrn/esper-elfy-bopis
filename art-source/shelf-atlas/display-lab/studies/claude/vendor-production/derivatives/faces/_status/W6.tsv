@@ -1,0 +1,13 @@
+job_id	status	outputs	face_px	note
+gear/arc-forge-hoverboard	ready	face,mark,type,type-outlined,proof	1774x887	Full-bleed banner, so the face is the whole master. The mark is the split ARC FORGE wordmark (grabcut). The gray ring behind the glint is partly lost.
+gear/chargepoint-mini-packs	ready	face,mark,type,type-outlined,proof	1009x1354	Straight-on die-cut peg card cut from the gray backdrop with the peg slot punched. The mark is the ring icon plus wordmark.
+gear/gloss-garage-shell-kit	ready	face,mark,type,type-outlined,proof,notes	1365x757	Carton front perspective-corrected. The mark is the chrome badge. notes.md covers the DELIVERY guard review: guards aren't a matched pair, the sill drawing reads as wheeled, the G window reads as a 7.
+gear/ponderosa-trail-ride	ready	face,mark,type,type-outlined,proof	1536x1024	Full-bleed sign. The mark is the LOOPWOOD cog crest and wordmark, chroma-keyed with counters punched.
+gear/zoomkin-hover-scooter	ready	face,mark,type,type-outlined,proof	1774x887	Full-bleed banner. The mark is the Zoomkin script (grabcut).
+studies/reset-game-counter	ready	face,mark,type,type-outlined,proof,notes	953x850	Dock panel with rounded corners. The mark is the RESET wordmark. notes.md covers the DELIVERY latch review: latch end is outside the slot and the groove direction is reversed.
+gear/asphalt-jelly-splat-course	ready	face,mark,type,type-outlined,proof	1536x1024	Full-bleed box front. The mark is the ASPHALT JELLY logo (grabcut).
+gear/bramblepop-step-trail	ready	face,mark,type,type-outlined,proof	1536x1024	Full-bleed box front. The Bramblepop mark is grabcut with the moss shadow band trimmed. Some dark texture in the B is lost and a faint frame sliver remains at the bottom.
+gear/foamline-foam-track	ready	face,mark,type,type-outlined,proof,notes	957x1243	Carton front perspective-corrected. The mark is the F shield (polygon). notes.md covers the DELIVERY rim review: rims don't continue across the dovetail.
+gear/radbug-remote-runner	ready	face,mark,type,type-outlined,proof	1379x974	Carton front plus die-cut header, warped with the header extended upward and cut from the backdrop. The mark is the RADBUG header taken from the face alpha.
+retail/turbo-slug-pocket-racer	ready	face,mark,type,type-outlined,proof	1088x1342	Cloud die-cut card cut from charcoal. The TURBO PUFF mark (grabcut) keeps some flame strokes at the left.
+toys/dirt-angel-trail-racer	ready	face,mark,type,type-outlined,proof	1362x953	Carton front including the logo flap, with a polygon alpha and the side wall excluded. The logo still shows wing-like fins (brief asked for machined fins, no feathers) and spells lowercase dirt. type.svg sets Dirt Angel and 14.

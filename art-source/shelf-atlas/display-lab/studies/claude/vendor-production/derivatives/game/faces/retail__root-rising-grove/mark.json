@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "ROOT & RISING PLAY RUG",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/mark.png",
+    "commit": null,
+    "sha256": "1db9f0d264854070e16d4891932a6b7698736afedcced4f9f44d7fbcf7842e31",
+    "bytes": 121820,
+    "width": 212,
+    "height": 296,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:16Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 231002,
+      "sha256": "53bca0a057c06c92d7aa8d51c84c59843949d9f36649f06c8891e2d7f54857b9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        145,
+        0,
+        733,
+        1024
+      ],
+      "uv": [
+        0.141602,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.396999
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 885691,
+      "sha256": "2fb2275939a33e42e7f4a6634fa1519fa13a7f56215f615349bd865f624b68bf",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        145,
+        0,
+        733,
+        1024
+      ],
+      "uv": [
+        0.141602,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.396999
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 88554,
+      "sha256": "add45997e37b132620545574ee3dbe59983b96556310024a0c049d847bddebc6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        72,
+        0,
+        367,
+        512
+      ],
+      "uv": [
+        0.140625,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.395095
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    212,
+    296
+  ],
+  "job_id": "retail/root-rising-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Root & Rising · play rug"
+  }
+}

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1221.00mm" height="933.75mm" viewBox="-15.00 -15.00 1221.00 933.75">
+<title>gear/radbug-remote-runner · Remote stunt buggy</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1221.00" height="933.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="239.00,827.00 241.85,609.00 243.98,637.73 156.14,758.90 13.02,758.90 12.01,598.34 -3.00,584.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 600.02,264.00 601.02,105.10 744.14,105.10 831.98,226.27 829.85,255.00 827.00,36.98 828.50,36.99 828.50,31.85 829.16,25.17 831.15,18.60 834.39,12.55 838.74,7.24 844.05,2.89 850.10,-0.35 856.67,-2.34 863.35,-3.00 1157.65,-3.00 1164.33,-2.34 1170.90,-0.35 1176.95,2.89 1182.26,7.24 1186.61,12.55 1189.85,18.60 1191.84,25.17 1192.50,31.85 1192.50,37.00 1194.00,37.00 1194.00,600.00 832.98,600.00 831.98,758.90 688.86,758.90 601.02,637.73 603.15,609.00 606.00,827.00 604.50,827.00 604.50,832.15 603.84,838.83 601.85,845.40 598.61,851.45 594.26,856.76 588.95,861.11 582.90,864.35 576.33,866.34 569.65,867.00 275.35,867.00 268.67,866.34 262.10,864.35 256.05,861.11 250.74,856.76 246.39,851.45 243.15,845.40 241.16,838.83 240.50,832.15 240.50,827.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6105" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="227.00" height="330.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="361.00" height="330.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="227.00" height="330.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="361.00" height="330.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="361.00" height="227.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="358.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="361.00" height="227.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="358.00" height="40.00" /></clipPath></defs>
+<polygon points="239.00,827.00 241.85,609.00 243.98,637.73 156.14,758.90 13.02,758.90 12.01,598.34 -3.00,584.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 600.02,264.00 601.02,105.10 744.14,105.10 831.98,226.27 829.85,255.00 827.00,36.98 828.50,36.99 828.50,31.85 829.16,25.17 831.15,18.60 834.39,12.55 838.74,7.24 844.05,2.89 850.10,-0.35 856.67,-2.34 863.35,-3.00 1157.65,-3.00 1164.33,-2.34 1170.90,-0.35 1176.95,2.89 1182.26,7.24 1186.61,12.55 1189.85,18.60 1191.84,25.17 1192.50,31.85 1192.50,37.00 1194.00,37.00 1194.00,600.00 832.98,600.00 831.98,758.90 688.86,758.90 601.02,637.73 603.15,609.00 606.00,827.00 604.50,827.00 604.50,832.15 603.84,838.83 601.85,845.40 598.61,851.45 594.26,856.76 588.95,861.11 582.90,864.35 576.33,866.34 569.65,867.00 275.35,867.00 268.67,866.34 262.10,864.35 256.05,861.11 250.74,856.76 246.39,851.45 243.15,845.40 241.16,838.83 240.50,832.15 240.50,827.00" fill="#151216" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(128.500 432.000) rotate(0) translate(-113.500 -165.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="227.00" height="330.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(422.500 432.000) rotate(0) translate(-180.500 -165.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="361.00" height="330.00" fill="#151216" data-role="flood" /><g data-role="face" data-fit="contain"><image href="../../../faces/gear__radbug-remote-runner/face.png" xlink:href="../../../faces/gear__radbug-remote-runner/face.png" x="0.00" y="37.51" width="361.00" height="254.98" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(716.500 432.000) rotate(0) translate(-113.500 -165.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="227.00" height="330.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1010.500 432.000) rotate(0) translate(-180.500 -165.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="361.00" height="330.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1010.500 153.500) rotate(180) translate(-180.500 -113.500)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="361.00" height="227.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1010.500 20.000) rotate(180) translate(-179.000 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="358.00" height="40.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(422.500 710.500) rotate(0) translate(-180.500 -113.500)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="361.00" height="227.00" fill="#151216" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(422.500 844.000) rotate(0) translate(-179.000 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="358.00" height="40.00" fill="#151216" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(716.50 432.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-17.99 -17.99 935.97 315.72" x="-92.22" y="-31.11" width="184.45" height="62.22" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__radbug-remote-runner/type.svg">
+
+
+<defs>
+<text id="bc119-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="81.4" y="170" text-anchor="start" xml:space="preserve">R</text>
+<text id="bc119-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="198" y="170" text-anchor="start" xml:space="preserve">A</text>
+<text id="bc119-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="331.3" y="170" text-anchor="start" xml:space="preserve">D</text>
+<text id="bc119-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="455.5" y="170" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc119-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="569.4" y="170" text-anchor="start" xml:space="preserve">U</text>
+<text id="bc119-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="692.7" y="170" text-anchor="start" xml:space="preserve">G</text>
+<text id="bc119-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="9.6" x="450" y="250" text-anchor="middle" xml:space="preserve">REMOTE STUNT BUGGY</text>
+</defs>
+<rect id="bc119-artboard" width="900" height="280" fill="#2a2c30" />
+
+<g id="bc119-type-line-1-layers"><use xlink:href="#bc119-type-line-1" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-1" fill="#e8231e" /></g>
+<g id="bc119-type-line-2-layers"><use xlink:href="#bc119-type-line-2" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-2" fill="#f7d21a" /></g>
+<g id="bc119-type-line-3-layers"><use xlink:href="#bc119-type-line-3" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-3" fill="#1f5fe0" /></g>
+<g id="bc119-type-line-4-layers"><use xlink:href="#bc119-type-line-4" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-4" fill="#f2f2f2" /></g>
+<g id="bc119-type-line-5-layers"><use xlink:href="#bc119-type-line-5" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-5" fill="#3cc21e" /></g>
+<g id="bc119-type-line-6-layers"><use xlink:href="#bc119-type-line-6" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc119-type-line-6" fill="#ff6f12" /></g>
+<g id="bc119-type-line-7-layers"><use xlink:href="#bc119-type-line-7" fill="#d8dde2" /></g>
+</svg></g><g id="copy-top" transform="translate(1010.50 153.50) rotate(180)" data-role="back_copy top"><svg viewBox="-17.99 -17.99 935.97 315.72" x="-140.40" y="-47.36" width="280.80" height="94.72" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__radbug-remote-runner/type.svg">
+
+
+<defs>
+<text id="bc120-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="81.4" y="170" text-anchor="start" xml:space="preserve">R</text>
+<text id="bc120-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="198" y="170" text-anchor="start" xml:space="preserve">A</text>
+<text id="bc120-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="331.3" y="170" text-anchor="start" xml:space="preserve">D</text>
+<text id="bc120-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="455.5" y="170" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc120-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="569.4" y="170" text-anchor="start" xml:space="preserve">U</text>
+<text id="bc120-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="692.7" y="170" text-anchor="start" xml:space="preserve">G</text>
+<text id="bc120-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="9.6" x="450" y="250" text-anchor="middle" xml:space="preserve">REMOTE STUNT BUGGY</text>
+</defs>
+<rect id="bc120-artboard" width="900" height="280" fill="#2a2c30" />
+
+<g id="bc120-type-line-1-layers"><use xlink:href="#bc120-type-line-1" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-1" fill="#e8231e" /></g>
+<g id="bc120-type-line-2-layers"><use xlink:href="#bc120-type-line-2" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-2" fill="#f7d21a" /></g>
+<g id="bc120-type-line-3-layers"><use xlink:href="#bc120-type-line-3" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-3" fill="#1f5fe0" /></g>
+<g id="bc120-type-line-4-layers"><use xlink:href="#bc120-type-line-4" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-4" fill="#f2f2f2" /></g>
+<g id="bc120-type-line-5-layers"><use xlink:href="#bc120-type-line-5" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-5" fill="#3cc21e" /></g>
+<g id="bc120-type-line-6-layers"><use xlink:href="#bc120-type-line-6" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc120-type-line-6" fill="#ff6f12" /></g>
+<g id="bc120-type-line-7-layers"><use xlink:href="#bc120-type-line-7" fill="#d8dde2" /></g>
+</svg></g><g id="copy-bottom" transform="translate(422.50 710.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="-17.99 -17.99 935.97 315.72" x="-122.85" y="-82.67" width="245.70" height="82.88" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__radbug-remote-runner/type.svg">
+
+
+<defs>
+<text id="bc121-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="81.4" y="170" text-anchor="start" xml:space="preserve">R</text>
+<text id="bc121-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="198" y="170" text-anchor="start" xml:space="preserve">A</text>
+<text id="bc121-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="331.3" y="170" text-anchor="start" xml:space="preserve">D</text>
+<text id="bc121-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="455.5" y="170" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc121-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="569.4" y="170" text-anchor="start" xml:space="preserve">U</text>
+<text id="bc121-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="692.7" y="170" text-anchor="start" xml:space="preserve">G</text>
+<text id="bc121-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="9.6" x="450" y="250" text-anchor="middle" xml:space="preserve">REMOTE STUNT BUGGY</text>
+</defs>
+<rect id="bc121-artboard" width="900" height="280" fill="#2a2c30" />
+
+<g id="bc121-type-line-1-layers"><use xlink:href="#bc121-type-line-1" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-1" fill="#e8231e" /></g>
+<g id="bc121-type-line-2-layers"><use xlink:href="#bc121-type-line-2" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-2" fill="#f7d21a" /></g>
+<g id="bc121-type-line-3-layers"><use xlink:href="#bc121-type-line-3" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-3" fill="#1f5fe0" /></g>
+<g id="bc121-type-line-4-layers"><use xlink:href="#bc121-type-line-4" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-4" fill="#f2f2f2" /></g>
+<g id="bc121-type-line-5-layers"><use xlink:href="#bc121-type-line-5" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-5" fill="#3cc21e" /></g>
+<g id="bc121-type-line-6-layers"><use xlink:href="#bc121-type-line-6" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc121-type-line-6" fill="#ff6f12" /></g>
+<g id="bc121-type-line-7-layers"><use xlink:href="#bc121-type-line-7" fill="#d8dde2" /></g>
+</svg><text x="0.00" y="101.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 361×330×227 game mm</tspan></text></g><g id="copy-back" transform="translate(1010.50 432.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-73.92" y="131.80" width="147.85" height="27.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc122-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc122-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc122-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc122-study-mark-line-1-layers"><use xlink:href="#bc122-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc122-study-mark-line-2-layers"><use xlink:href="#bc122-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-17.99 -17.99 935.97 315.72" x="-113.84" y="-155.20" width="227.68" height="76.80" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__radbug-remote-runner/type.svg">
+
+
+<defs>
+<text id="bc123-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="81.4" y="170" text-anchor="start" xml:space="preserve">R</text>
+<text id="bc123-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="198" y="170" text-anchor="start" xml:space="preserve">A</text>
+<text id="bc123-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="331.3" y="170" text-anchor="start" xml:space="preserve">D</text>
+<text id="bc123-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="455.5" y="170" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc123-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="569.4" y="170" text-anchor="start" xml:space="preserve">U</text>
+<text id="bc123-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="692.7" y="170" text-anchor="start" xml:space="preserve">G</text>
+<text id="bc123-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="9.6" x="450" y="250" text-anchor="middle" xml:space="preserve">REMOTE STUNT BUGGY</text>
+</defs>
+<rect id="bc123-artboard" width="900" height="280" fill="#2a2c30" />
+
+<g id="bc123-type-line-1-layers"><use xlink:href="#bc123-type-line-1" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-1" fill="#e8231e" /></g>
+<g id="bc123-type-line-2-layers"><use xlink:href="#bc123-type-line-2" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-2" fill="#f7d21a" /></g>
+<g id="bc123-type-line-3-layers"><use xlink:href="#bc123-type-line-3" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-3" fill="#1f5fe0" /></g>
+<g id="bc123-type-line-4-layers"><use xlink:href="#bc123-type-line-4" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-4" fill="#f2f2f2" /></g>
+<g id="bc123-type-line-5-layers"><use xlink:href="#bc123-type-line-5" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-5" fill="#3cc21e" /></g>
+<g id="bc123-type-line-6-layers"><use xlink:href="#bc123-type-line-6" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc123-type-line-6" fill="#ff6f12" /></g>
+<g id="bc123-type-line-7-layers"><use xlink:href="#bc123-type-line-7" fill="#d8dde2" /></g>
+</svg><text x="0.00" y="16.28" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.50" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Take the controls and send Radbug flipping</tspan><tspan x="0.00" dy="16.88">over every bump. Steer right to make it</tspan><tspan x="0.00" dy="16.88">race.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="272.00" width="217.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="247.00" y="272.00" width="351.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="608.00" y="272.00" width="217.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="835.00" y="272.00" width="351.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="835.00" y="45.00" width="351.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="836.50" y="5.00" width="348.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="247.00" y="602.00" width="351.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+  <rect x="248.50" y="829.00" width="348.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7326;stroke-dasharray:3.663 3.663" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,280.50 15.00,267.00 15.00,597.00 0.00,583.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.7326" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M603.00,824.00 L242.00,824.00 M830.00,40.00 L1191.00,40.00 M242.00,597.00 L15.00,597.00 L15.00,267.00 L242.00,267.00 L242.00,597.00 L603.00,597.00 L603.00,267.00 L1191.00,267.00 M830.00,267.00 L830.00,597.00 L603.00,597.00" style="fill:none;stroke:#00a651;stroke-width:1.221;stroke-dasharray:9.768 4.884" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M242.00,824.00 L242.00,597.00 L241.00,636.73 L154.61,755.90 L16.00,755.90 L15.00,597.00 L0.00,583.50 L0.00,280.50 L15.00,267.00 L16.00,227.28 L102.39,108.10 L241.00,108.10 L242.00,267.00 L603.00,267.00 L604.00,108.10 L742.61,108.10 L829.00,227.28 L830.00,267.00 L830.00,40.00 L831.50,40.01 L831.50,32.00 L832.11,25.76 L833.94,19.75 L836.89,14.22 L840.87,9.37 L845.72,5.39 L851.25,2.44 L857.26,0.61 L863.50,0.00 L1157.50,0.00 L1163.74,0.61 L1169.75,2.44 L1175.28,5.39 L1180.13,9.37 L1184.11,14.22 L1187.06,19.75 L1188.89,25.76 L1189.50,32.00 L1189.50,40.00 L1191.00,40.00 L1191.00,597.00 L830.00,597.00 L829.00,755.90 L690.39,755.90 L604.00,636.73 L603.00,597.00 L603.00,824.00 L601.50,824.00 L601.50,832.00 L600.89,838.24 L599.06,844.25 L596.11,849.78 L592.13,854.63 L587.28,858.61 L581.75,861.56 L575.74,863.39 L569.50,864.00 L275.50,864.00 L269.26,863.39 L263.25,861.56 L257.72,858.61 L252.87,854.63 L248.89,849.78 L245.94,844.25 L244.11,838.24 L243.50,832.00 L243.50,824.00 L242.00,824.00 M830.00,40.00 L831.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.221" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="580.85,406.50 582.83,406.76 584.67,407.52 586.26,408.74 587.48,410.33 588.24,412.17 588.50,414.15 588.50,526.35 588.24,528.33 587.48,530.17 586.26,531.76 584.67,532.98 582.83,533.74 580.85,534.00 260.45,534.00 258.47,533.74 256.62,532.98 255.04,531.76 253.82,530.17 253.06,528.33 252.80,526.35 252.80,414.15 253.06,412.17 253.82,410.33 255.04,408.74 256.62,407.52 258.47,406.76 260.45,406.50" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.4652" data-panel="front" />
+  <polygon points="580.65,409.50 582.05,409.68 583.16,410.15 584.12,410.88 584.85,411.84 585.32,412.95 585.50,414.35 585.50,526.15 585.32,527.55 584.85,528.66 584.12,529.62 583.16,530.35 582.05,530.82 580.65,531.00 260.65,531.00 259.25,530.82 258.14,530.35 257.18,529.62 256.45,528.66 255.98,527.55 255.80,526.15 255.80,414.35 255.98,412.95 256.45,411.84 257.18,410.88 258.14,410.15 259.25,409.68 260.65,409.50" style="fill:none;stroke:#f7941d;stroke-width:0.6105;stroke-dasharray:2.442 2.442" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="892.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/radbug-remote-runner · Remote stunt buggy</text>
+  <text x="-11.00" y="903.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=361.0 H=330.0 D=227.0 glue=15.0 tuck=40.0 dust=158.9 window=10.8,139.5,335.7,127.5 hang=None · mm</text>
+  <text x="-11.00" y="914.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "job_id": "toys/clickle-lab-grabber",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    630,
+    725
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Build a grabber"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; tools/cutout.py cutout() rect=[250, 72, 650, 730] {}",
+  "face": "whole clear C package on its card cradle (die-cut)",
+  "cutout_report": {
+    "mode": "grabcut",
+    "alpha_coverage_pct": 31.45,
+    "fringe_score": 101.95,
+    "halo_ratio": 0.128,
+    "confidence": 0.666,
+    "bbox": [
+      253,
+      77,
+      630,
+      725
+    ]
+  }
+}

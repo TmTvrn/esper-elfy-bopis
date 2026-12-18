@@ -1,0 +1,372 @@
+{
+ "job_id": "toys/to-gt-loop-hauler",
+ "title": "Loop Hauler",
+ "board": "salvage",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  480.0,
+  360.0,
+  240.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 480.0,
+   "H": 360.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1485.0,
+   989.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     12.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     20.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     255.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     252.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     260.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     735.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     732.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     740.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     975.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     972.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     980.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     975.0,
+     40.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     972.0,
+     37.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     980.0,
+     45.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     976.5,
+     0.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     973.5,
+     -3.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     981.5,
+     5.0,
+     467.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     255.0,
+     640.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     252.0,
+     637.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     260.0,
+     645.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     256.5,
+     880.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     253.5,
+     877.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     261.5,
+     885.0,
+     467.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     280.0,
+     15.0,
+     360.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 5768.71,
+  "crease_length_mm": 4320.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(480.0,360.0,240.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "detail",
+  "flood": "#383c52"
+ },
+ "dominant_colour": "#20242c",
+ "edge_colour": "#383c52",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.png",
+   "sha256": "3dca60b800419442dc950c4c48b8c04078b30db434b35397ec0d9a13e62c40ab",
+   "px": [
+    261,
+    149
+   ],
+   "role": "detail"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/mark.png",
+   "sha256": "8978f875b74073e036f6789dbdbc562c92d186e981b048a970a278bec032649e",
+   "px": [
+    262,
+    130
+   ],
+   "role": "mark"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/type.svg",
+  "sha256": "249936e86b662430cb1397846c897ba530f1cfc6460995329158f3b150ec93ca",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1485 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [],
+ "copy": {
+  "blurb": "Roll the cargo up the ramp and onto the top deck. The Loop Hauler moves the whole load.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 480×360×240 game mm",
+  "report": {
+   "job_id": "toys/to-gt-loop-hauler",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 230.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 470.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 470.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 470.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.0847,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__to-gt-loop-hauler --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

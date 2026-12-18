@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="516.40mm" height="404.27mm" viewBox="-15.00 -51.00 516.40 404.27">
+<title>retail/plume-shard-kiosk</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-51.00" width="516.40" height="404.27" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="263.57,295.28 263.40,293.55 263.40,6.45 263.57,4.72 264.12,2.92 265.01,1.26 266.20,-0.20 267.66,-1.39 269.32,-2.28 271.12,-2.83 272.85,-3.00 329.99,-3.00 336.03,-30.47 336.16,-31.76 336.67,-33.45 337.50,-35.01 338.63,-36.37 339.99,-37.50 341.55,-38.33 343.24,-38.84 344.85,-39.00 407.95,-39.00 409.56,-38.84 411.25,-38.33 412.81,-37.50 414.17,-36.37 415.30,-35.01 416.13,-33.45 416.64,-31.76 416.77,-30.47 422.81,-3.00 479.95,-3.00 481.68,-2.83 483.48,-2.28 485.14,-1.39 486.60,-0.20 487.79,1.26 488.68,2.92 489.23,4.72 489.40,6.45 489.40,293.55 489.23,295.28 488.68,297.08 487.79,298.74 486.60,300.20 485.14,301.39 483.48,302.28 481.68,302.83 479.95,303.00 272.85,303.00 271.12,302.83 269.32,302.28 267.66,301.39 266.20,300.20 265.01,298.74 264.12,297.08" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582" />
+  <polygon points="-2.83,295.28 -3.00,293.55 -3.00,6.45 -2.83,4.72 -2.28,2.92 -1.39,1.26 -0.20,-0.20 1.26,-1.39 2.92,-2.28 4.72,-2.83 6.45,-3.00 63.59,-3.00 69.63,-30.47 69.76,-31.76 70.27,-33.45 71.10,-35.01 72.23,-36.37 73.59,-37.50 75.15,-38.33 76.84,-38.84 78.45,-39.00 141.55,-39.00 143.16,-38.84 144.85,-38.33 146.41,-37.50 147.77,-36.37 148.90,-35.01 149.73,-33.45 150.24,-31.76 150.37,-30.47 156.41,-3.00 213.55,-3.00 215.28,-2.83 217.08,-2.28 218.74,-1.39 220.20,-0.20 221.39,1.26 222.28,2.92 222.83,4.72 223.00,6.45 223.00,293.55 222.83,295.28 222.28,297.08 221.39,298.74 220.20,300.20 218.74,301.39 217.08,302.28 215.28,302.83 213.55,303.00 6.45,303.00 4.72,302.83 2.92,302.28 1.26,301.39 -0.20,300.20 -1.39,298.74 -2.28,297.08" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-front"><rect x="-113.00" y="-153.00" width="226.00" height="306.00" /></clipPath><clipPath id="clip-back"><rect x="-113.00" y="-153.00" width="226.00" height="306.00" /></clipPath></defs>
+<g id="art-front" transform="translate(110.00 150.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-113.00" y="-153.00" width="226.00" height="306.00" fill="#42332c" /><image xlink:href="../../../faces/retail__plume-shard-kiosk/face.png" x="-104.00" y="-144.00" width="208.00" height="137.00" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back" transform="translate(376.40 150.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-113.00" y="-153.00" width="226.00" height="306.00" fill="#1c1b1c" /></g>
+<g id="copy-back" transform="translate(376.40 150.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-57.75" y="-22.22" width="115.50" height="21.25" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc201-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc201-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc201-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc201-study-mark-line-1-layers"><use xlink:href="#bc201-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc201-study-mark-line-2-layers"><use xlink:href="#bc201-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="4.87" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.67" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 220×300×40 game mm</tspan></text><svg viewBox="-16.84 -16.84 1052.95 171.27" x="-73.50" y="-140.65" width="147.00" height="23.91" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__plume-shard-kiosk/type.svg">
+
+
+<defs>
+<text id="bc202-plume-shard-card-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="84" font-weight="200" letter-spacing="25.2" x="509.64" y="94.11" text-anchor="middle" xml:space="preserve">PLUME ◆ SHARD</text>
+</defs>
+<rect id="bc202-badge" x="5" y="5" width="1009.28" height="127.19" rx="2" fill="#151517" stroke="#77777f" stroke-width="2" stroke-linejoin="round" />
+<g id="bc202-plume-shard-card-line-1-layers"><use xlink:href="#bc202-plume-shard-card-line-1" fill="#c9c9cf" /></g>
+</svg><text x="0.00" y="-69.93" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.08" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Turn the gem and the vanes fan open across</tspan><tspan x="0.00" dy="10.10">the clasp. Pair it with the finished cord.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492" />
+  <rect x="271.40" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="164.92,151.00 168.35,151.45 172.03,152.98 175.20,155.40 177.62,158.57 179.15,162.25 179.60,165.68 179.60,272.32 179.15,275.75 177.62,279.43 175.20,282.60 172.03,285.02 168.35,286.55 164.92,287.00 55.08,287.00 51.65,286.55 47.97,285.02 44.80,282.60 42.38,279.43 40.85,275.75 40.40,272.32 40.40,165.68 40.85,162.25 42.38,158.57 44.80,155.40 47.97,152.98 51.65,151.45 55.08,151.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.30984" data-name="heat_seal_flange" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M266.53,294.69 L266.40,293.40 L266.40,6.60 L266.53,5.31 L266.90,4.07 L267.51,2.93 L268.33,1.93 L269.33,1.11 L270.47,0.50 L271.71,0.13 L273.00,0.00 L332.40,0.00 L339.00,-30.00 L339.12,-31.17 L339.46,-32.30 L340.01,-33.33 L340.76,-34.24 L341.67,-34.99 L342.70,-35.54 L343.83,-35.88 L345.00,-36.00 L407.80,-36.00 L408.97,-35.88 L410.10,-35.54 L411.13,-34.99 L412.04,-34.24 L412.79,-33.33 L413.34,-32.30 L413.68,-31.17 L413.80,-30.00 L420.40,0.00 L479.80,0.00 L481.09,0.13 L482.33,0.50 L483.47,1.11 L484.47,1.93 L485.29,2.93 L485.90,4.07 L486.27,5.31 L486.40,6.60 L486.40,293.40 L486.27,294.69 L485.90,295.93 L485.29,297.07 L484.47,298.07 L483.47,298.89 L482.33,299.50 L481.09,299.87 L479.80,300.00 L273.00,300.00 L271.71,299.87 L270.47,299.50 L269.33,298.89 L268.33,298.07 L267.51,297.07 L266.90,295.93 L266.53,294.69 M0.13,294.69 L0.00,293.40 L0.00,6.60 L0.13,5.31 L0.50,4.07 L1.11,2.93 L1.93,1.93 L2.93,1.11 L4.07,0.50 L5.31,0.13 L6.60,0.00 L66.00,0.00 L72.60,-30.00 L72.72,-31.17 L73.06,-32.30 L73.61,-33.33 L74.36,-34.24 L75.27,-34.99 L76.30,-35.54 L77.43,-35.88 L78.60,-36.00 L141.40,-36.00 L142.57,-35.88 L143.70,-35.54 L144.73,-34.99 L145.64,-34.24 L146.39,-33.33 L146.94,-32.30 L147.28,-31.17 L147.40,-30.00 L154.00,0.00 L213.40,0.00 L214.69,0.13 L215.93,0.50 L217.07,1.11 L218.07,1.93 L218.89,2.93 L219.50,4.07 L219.87,5.31 L220.00,6.60 L220.00,293.40 L219.87,294.69 L219.50,295.93 L218.89,297.07 L218.07,298.07 L217.07,298.89 L215.93,299.50 L214.69,299.87 L213.40,300.00 L6.60,300.00 L5.31,299.87 L4.07,299.50 L2.93,298.89 L1.93,298.07 L1.11,297.07 L0.50,295.93 L0.13,294.69" style="fill:none;stroke:#e4002b;stroke-width:0.5164" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="164.40,159.00 166.26,159.25 168.00,159.96 169.49,161.11 170.64,162.60 171.35,164.34 171.60,166.20 171.60,271.80 171.35,273.66 170.64,275.40 169.49,276.89 168.00,278.04 166.26,278.75 164.40,279.00 55.60,279.00 53.74,278.75 52.00,278.04 50.51,276.89 49.36,275.40 48.65,273.66 48.40,271.80 48.40,166.20 48.65,164.34 49.36,162.60 50.51,161.11 52.00,159.96 53.74,159.25 55.60,159.00" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:0.61968" data-panel="front" />
+  <polygon points="164.40,159.00 166.26,159.25 168.00,159.96 169.49,161.11 170.64,162.60 171.35,164.34 171.60,166.20 171.60,271.80 171.35,273.66 170.64,275.40 169.49,276.89 168.00,278.04 166.26,278.75 164.40,279.00 55.60,279.00 53.74,278.75 52.00,278.04 50.51,276.89 49.36,275.40 48.65,273.66 48.40,271.80 48.40,166.20 48.65,164.34 49.36,162.60 50.51,161.11 52.00,159.96 53.74,159.25 55.60,159.00" style="fill:none;stroke:#f7941d;stroke-width:0.2582;stroke-dasharray:1.0328 1.0328" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="121.50,-22.50 123.22,-22.16 124.68,-21.18 125.66,-19.72 126.00,-18.00 125.66,-16.28 124.68,-14.82 123.22,-13.84 121.50,-13.50 98.50,-13.50 96.78,-13.84 95.32,-14.82 94.34,-16.28 94.00,-18.00 94.34,-19.72 95.32,-21.18 96.78,-22.16 98.50,-22.50 104.38,-22.50 105.27,-23.43 106.31,-24.19 107.48,-24.74 108.72,-25.08 110.00,-25.20 111.28,-25.08 112.52,-24.74 113.69,-24.19 114.73,-23.43 115.62,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot" />
+  <polygon points="387.90,-22.50 389.62,-22.16 391.08,-21.18 392.06,-19.72 392.40,-18.00 392.06,-16.28 391.08,-14.82 389.62,-13.84 387.90,-13.50 364.90,-13.50 363.18,-13.84 361.72,-14.82 360.74,-16.28 360.40,-18.00 360.74,-19.72 361.72,-21.18 363.18,-22.16 364.90,-22.50 370.78,-22.50 371.67,-23.43 372.71,-24.19 373.88,-24.74 375.12,-25.08 376.40,-25.20 377.68,-25.08 378.92,-24.74 380.09,-24.19 381.13,-23.43 382.02,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot_back" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polygon points="164.40,159.00 166.26,159.25 168.00,159.96 169.49,161.11 170.64,162.60 171.35,164.34 171.60,166.20 171.60,271.80 171.35,273.66 170.64,275.40 169.49,276.89 168.00,278.04 166.26,278.75 164.40,279.00 55.60,279.00 53.74,278.75 52.00,278.04 50.51,276.89 49.36,275.40 48.65,273.66 48.40,271.80 48.40,166.20 48.65,164.34 49.36,162.60 50.51,161.11 52.00,159.96 53.74,159.25 55.60,159.00" style="fill:#9fe3ff;fill-opacity:0.25;stroke:#0071bc;stroke-width:0.82624" />
+  <text x="48.40" y="155.00" style="font-family:sans-serif;font-size:4px;fill:#4b2c69">formed bubble · depth 40</text>
+  <polygon points="322.00,159.00 320.14,159.25 318.40,159.96 316.91,161.11 315.76,162.60 315.05,164.34 314.80,166.20 314.80,271.80 315.05,273.66 315.76,275.40 316.91,276.89 318.40,278.04 320.14,278.75 322.00,279.00 430.80,279.00 432.66,278.75 434.40,278.04 435.89,276.89 437.04,275.40 437.75,273.66 438.00,271.80 438.00,166.20 437.75,164.34 437.04,162.60 435.89,161.11 434.40,159.96 432.66,159.25 430.80,159.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5164;stroke-dasharray:6.1968 3.0984" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="331.54" style="font-family:sans-serif;font-size:7.09px;fill:#333">retail/plume-shard-kiosk</text>
+  <text x="-11.00" y="340.41" style="font-family:sans-serif;font-size:7.09px;fill:#333">W=220.0 H=300.0 bubble_depth=40.0 flange=8.0 hang=tab · mm</text>
+  <text x="-11.00" y="349.27" style="font-family:sans-serif;font-size:7.09px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

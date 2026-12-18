@@ -1,0 +1,490 @@
+{
+ "job_id": "toys/c-and-b-bolt-crew-claws",
+ "title": "Bolt Crew · Twin Claws",
+ "board": "construction",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton (window)",
+ "package_format": "carton",
+ "package_mm": [
+  707.0,
+  661.0,
+  360.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 707.0,
+   "H": 661.0,
+   "D": 360.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 252.0,
+   "window": "106.0,226.5,494.9,259.9",
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   2179.0,
+   1530.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     400.0,
+     360.0,
+     661.0
+    ],
+    "bleed_rect": [
+     12.0,
+     397.0,
+     366.0,
+     667.0
+    ],
+    "safe_rect": [
+     20.0,
+     405.0,
+     350.0,
+     651.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     375.0,
+     400.0,
+     707.0,
+     661.0
+    ],
+    "bleed_rect": [
+     372.0,
+     397.0,
+     713.0,
+     667.0
+    ],
+    "safe_rect": [
+     380.0,
+     405.0,
+     697.0,
+     651.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     1082.0,
+     400.0,
+     360.0,
+     661.0
+    ],
+    "bleed_rect": [
+     1079.0,
+     397.0,
+     366.0,
+     667.0
+    ],
+    "safe_rect": [
+     1087.0,
+     405.0,
+     350.0,
+     651.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     1442.0,
+     400.0,
+     707.0,
+     661.0
+    ],
+    "bleed_rect": [
+     1439.0,
+     397.0,
+     713.0,
+     667.0
+    ],
+    "safe_rect": [
+     1447.0,
+     405.0,
+     697.0,
+     651.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     1442.0,
+     40.0,
+     707.0,
+     360.0
+    ],
+    "bleed_rect": [
+     1439.0,
+     37.0,
+     713.0,
+     366.0
+    ],
+    "safe_rect": [
+     1447.0,
+     45.0,
+     697.0,
+     350.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     1443.5,
+     0.0,
+     704.0,
+     40.0
+    ],
+    "bleed_rect": [
+     1440.5,
+     -3.0,
+     710.0,
+     46.0
+    ],
+    "safe_rect": [
+     1448.5,
+     5.0,
+     694.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     375.0,
+     1061.0,
+     707.0,
+     360.0
+    ],
+    "bleed_rect": [
+     372.0,
+     1058.0,
+     713.0,
+     366.0
+    ],
+    "safe_rect": [
+     380.0,
+     1066.0,
+     697.0,
+     350.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     376.5,
+     1421.0,
+     704.0,
+     40.0
+    ],
+    "bleed_rect": [
+     373.5,
+     1418.0,
+     710.0,
+     46.0
+    ],
+    "safe_rect": [
+     381.5,
+     1426.0,
+     694.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "rrect",
+    "kind": "die-cut",
+    "bbox": [
+     481.0,
+     626.5,
+     494.9,
+     259.9
+    ],
+    "points": [
+     [
+      960.31,
+      626.5
+     ],
+     [
+      964.34,
+      627.03
+     ],
+     [
+      968.1,
+      628.59
+     ],
+     [
+      971.33,
+      631.07
+     ],
+     [
+      973.81,
+      634.3
+     ],
+     [
+      975.37,
+      638.06
+     ],
+     [
+      975.9,
+      642.09
+     ],
+     [
+      975.9,
+      870.81
+     ],
+     [
+      975.37,
+      874.84
+     ],
+     [
+      973.81,
+      878.6
+     ],
+     [
+      971.33,
+      881.83
+     ],
+     [
+      968.1,
+      884.31
+     ],
+     [
+      964.34,
+      885.87
+     ],
+     [
+      960.31,
+      886.4
+     ],
+     [
+      496.59,
+      886.4
+     ],
+     [
+      492.56,
+      885.87
+     ],
+     [
+      488.8,
+      884.31
+     ],
+     [
+      485.57,
+      881.83
+     ],
+     [
+      483.09,
+      878.6
+     ],
+     [
+      481.53,
+      874.84
+     ],
+     [
+      481.0,
+      870.81
+     ],
+     [
+      481.0,
+      642.09
+     ],
+     [
+      481.53,
+      638.06
+     ],
+     [
+      483.09,
+      634.3
+     ],
+     [
+      485.57,
+      631.07
+     ],
+     [
+      488.8,
+      628.59
+     ],
+     [
+      492.56,
+      627.03
+     ],
+     [
+      496.59,
+      626.5
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     400.0,
+     15.0,
+     661.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 10268.93,
+  "crease_length_mm": 6912.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(707.0,661.0,360.0, window='106.0,226.5,494.9,259.9')"
+  }
+ },
+ "window_spec": "106.0,226.5,494.9,259.9",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#5c6575"
+ },
+ "dominant_colour": "#676e82",
+ "edge_colour": "#5c6575",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
+   "sha256": "5342790ebb509d11fbe941b1b98dc3be68ffa94467c97708c6cb66032e25e43b",
+   "px": [
+    918,
+    675
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/type.svg",
+  "sha256": "b0a086ed98f044a479811786b270f823330070ec67f2e024d3c83bf6ba4c0a8d",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "2179 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ],
+ "copy": {
+  "blurb": "Two claws, one crew. Grab the parts at the salvage bench and sort them into piles.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 707×661×360 game mm",
+  "report": {
+   "job_id": "toys/c-and-b-bolt-crew-claws",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 350.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 1.1899,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

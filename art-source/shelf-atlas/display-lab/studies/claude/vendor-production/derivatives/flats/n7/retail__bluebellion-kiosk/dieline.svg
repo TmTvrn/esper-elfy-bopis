@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="289.00mm" height="100.06mm" viewBox="-15.00 -15.00 289.00 100.06">
+<title>Bluebellion flakes · provisional</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="289.00" height="100.06" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="262.00,49.00 -3.00,49.00 -3.00,-3.00 262.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="31.38" height="46.00" style="fill:#f3ead7;stroke:none"/><text x="15.69" y="23.00" transform="rotate(0 15.69 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:3.76px;fill:#6b5a43">BACK</text><text x="15.69" y="26.39" transform="rotate(0 15.69 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.51px;fill:#8c7a60">31.4 × 46.0</text></g>
+  <g id="art-left"><rect x="31.38" y="0.00" width="62.75" height="46.00" style="fill:#f3ead7;stroke:none"/><text x="62.75" y="23.00" transform="rotate(0 62.75 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.52px;fill:#6b5a43">LEFT</text><text x="62.75" y="27.97" transform="rotate(0 62.75 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.21px;fill:#8c7a60">62.8 × 46.0</text></g>
+  <g id="art-front"><rect x="94.12" y="0.00" width="62.75" height="46.00" style="fill:#f3ead7;stroke:none"/><text x="125.50" y="23.00" transform="rotate(0 125.50 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.52px;fill:#6b5a43">FRONT</text><text x="125.50" y="27.97" transform="rotate(0 125.50 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.21px;fill:#8c7a60">62.8 × 46.0</text></g>
+  <g id="art-right"><rect x="156.88" y="0.00" width="62.75" height="46.00" style="fill:#f3ead7;stroke:none"/><text x="188.25" y="23.00" transform="rotate(0 188.25 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:5.52px;fill:#6b5a43">RIGHT</text><text x="188.25" y="27.97" transform="rotate(0 188.25 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.21px;fill:#8c7a60">62.8 × 46.0</text></g>
+  <g id="art-back_b"><rect x="219.62" y="0.00" width="31.38" height="46.00" style="fill:#f3ead7;stroke:none"/><text x="235.31" y="23.00" transform="rotate(0 235.31 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:3.76px;fill:#6b5a43">BACK</text><text x="235.31" y="26.39" transform="rotate(0 235.31 23.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.51px;fill:#8c7a60">31.4 × 46.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="21.38" height="36.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="36.38" y="5.00" width="52.75" height="36.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="99.12" y="5.00" width="52.75" height="36.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="161.88" y="5.00" width="52.75" height="36.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="224.62" y="5.00" width="21.38" height="36.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="251.00,0.00 259.00,0.00 259.00,46.00 251.00,46.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M259.00,46.00 L0.00,46.00 L0.00,0.00 L259.00,0.00 L259.00,46.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="31.38,0.00 31.38,46.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="94.12,0.00 94.12,46.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="156.88,0.00 156.88,46.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="219.62,0.00 219.62,46.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="71.26" style="font-family:sans-serif;font-size:3.92px;fill:#333">Bluebellion flakes · provisional</text>
+  <text x="-11.00" y="76.16" style="font-family:sans-serif;font-size:3.92px;fill:#333">circumference=251.0 H=46.0 dia=80.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="81.06" style="font-family:sans-serif;font-size:3.92px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

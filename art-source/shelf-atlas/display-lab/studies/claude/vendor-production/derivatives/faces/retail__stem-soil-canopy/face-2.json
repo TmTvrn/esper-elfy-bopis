@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/stem-soil-canopy",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+  "master_size": [
+    1344,
+    756
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face-2.png",
+  "output_size": [
+    187,
+    123
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      165,
+      600
+    ],
+    [
+      355,
+      590
+    ],
+    [
+      352,
+      710
+    ],
+    [
+      168,
+      725
+    ]
+  ],
+  "face": "soil cutaway window under the plinth (pale roots in clay-red soil)",
+  "method": "cv2.getPerspectiveTransform on four face corners",
+  "placement": {
+    "board": "plants",
+    "note": "Branching structure with opening seed chambers and a hand-scale matching sample at Little Wild.",
+    "title": "Root to canopy"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

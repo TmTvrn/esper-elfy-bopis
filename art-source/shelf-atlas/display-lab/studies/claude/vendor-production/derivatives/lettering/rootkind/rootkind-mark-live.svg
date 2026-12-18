@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 648.53 152.14" width="648.53" height="152.14">
+<!-- rootkind · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "rootkind", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="rootkind-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="112" font-weight="700" letter-spacing="2.24" x="324.26" y="106.7" text-anchor="middle" xml:space="preserve">Rootkind</text>
+</defs>
+<path id="badge" d="M6,6H642.53L597.68,76.07L642.53,146.14H6L50.85,76.07Z" fill="#f4ead6" stroke="#c99a3a" stroke-width="4" stroke-linejoin="round"/>
+<g id="rootkind-line-1-layers"><use xlink:href="#rootkind-line-1" fill="#5a2346"/></g>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "job_id": "toys/lift-load-stack-shift",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    742,
+    742
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "salvage",
+    "note": "Forklift at the end of the press.",
+    "title": "Stack Shift"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      285,
+      320
+    ],
+    [
+      943,
+      298
+    ],
+    [
+      932,
+      749
+    ],
+    [
+      280,
+      817
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0.12,
+    0.66,
+    0.08,
+    0.08
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; tools/cutout.py cutout() rect=None {'mode': 'flat'}",
+  "face": "window carton front with header card, rectified on the window plane",
+  "cutout_report": {
+    "mode": "flat",
+    "alpha_coverage_pct": 73.07,
+    "fringe_score": 156.56,
+    "halo_ratio": 0.258,
+    "confidence": 0.533,
+    "bbox": [
+      0,
+      52,
+      742,
+      742
+    ]
+  }
+}

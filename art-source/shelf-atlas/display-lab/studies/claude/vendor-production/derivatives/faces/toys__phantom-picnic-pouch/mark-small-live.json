@@ -1,0 +1,47 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small-live.svg",
+  "output_size": [
+    677.75,
+    332.06
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "PHANTOM",
+    "PICNIC"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark-small-spec.json",
+  "spec_sha256": "04939541aec7a8619ef8c206698e78a3cc833e5b4c0caadde5d5618edf64ed1f",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "2e4dfd04131092cc0929216e2eb26887062abb5017dbd3072d40b6b8e4d357f8",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Phantom Picnic",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Busy gingham lettering turned to noise below about 80 px."
+}

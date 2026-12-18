@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "GHOUL PATROL NIGHT SWEEP",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/mark.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "0925b1aa3dcbd5ec0ff956684b1f005f1a16d6d7c79ea8505d320551b8af74fd",
+    "bytes": 894289,
+    "width": 815,
+    "height": 477,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:59Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 245734,
+      "sha256": "64c9590fd824039a81f9b5fcc1d436578925639b52f2b745e5f392e097159b18",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        212,
+        1024,
+        599
+      ],
+      "uv": [
+        0.0,
+        0.208008,
+        1.0,
+        0.792969
+      ],
+      "aspect_h_over_w": 0.584961
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 971174,
+      "sha256": "9c7543e1d5410ea846c348f74345048e14e0e6abe6a0da58a62da1ba2a805d62",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        212,
+        1024,
+        599
+      ],
+      "uv": [
+        0.0,
+        0.208008,
+        1.0,
+        0.792969
+      ],
+      "aspect_h_over_w": 0.584961
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 90150,
+      "sha256": "4adf6b1d130436cb2817e6066608d53b145fd363efa9135b7ca2878ee4e663b2",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        106,
+        512,
+        300
+      ],
+      "uv": [
+        0.0,
+        0.207031,
+        1.0,
+        0.792969
+      ],
+      "aspect_h_over_w": 0.585938
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    815,
+    477
+  ],
+  "job_id": "toys/ghoul-patrol-searchlight",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+    "master_px": [
+      1122,
+      1402
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Ghoul Patrol",
+    "note": null
+  }
+}

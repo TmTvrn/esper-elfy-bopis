@@ -1,0 +1,72 @@
+{
+  "name": "petalfast-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "glossy jar, pink sweep",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/petalfast/petalfast-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "4ae6715300e7773f4db2db535e1fd3c251e290aab262cf4f8f354885647882ba",
+    "width": 1280,
+    "height": 896
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/petalfast-pack.png",
+    "width": 363,
+    "height": 607,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "460,160,360,610"
+    ]
+  },
+  "report": {
+    "bbox": [
+      490,
+      182,
+      331,
+      575
+    ],
+    "background": {
+      "rgb": [
+        202,
+        154,
+        153
+      ],
+      "noise_p90": 20.02,
+      "ring_px": 14,
+      "ring_outlier_fraction": 0.042
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        460,
+        160,
+        360,
+        610
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 68,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 13.84,
+    "fringe_score": 55.17,
+    "halo_ratio": 0.174,
+    "soft_edge_ratio": 1.68,
+    "touches_border": false,
+    "confidence": 0.646
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

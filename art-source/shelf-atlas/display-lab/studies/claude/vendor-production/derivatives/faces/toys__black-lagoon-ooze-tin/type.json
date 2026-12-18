@@ -1,0 +1,68 @@
+{
+ "job_id": "toys/black-lagoon-ooze-tin",
+ "title": "Black Lagoon tin",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/type.svg",
+ "output_sha256": "e304c2fc14c1c0259e1540e2009aed15d44bf88f3990b6bb74f362730628b303",
+ "output_size": null,
+ "alpha": null,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "live <text> (Inter family), tools/lettering.py build",
+ "placement": {
+  "board": "hideout",
+  "note": "Two sleeves at the far end of the translucent canopy."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "lettering_spec": {
+  "name": "black-lagoon",
+  "source": {
+   "job": "toys/black-lagoon-ooze-tin",
+   "notes": "Two lines BLACK over LAGOON as printed on the lid (master text is correct). The lid carries no product line by brief; the queue title is 'Black Lagoon tin', so none is added."
+  },
+  "badge": {
+   "shape": "roundel",
+   "fill": "#111214",
+   "stroke": "#a9adb2",
+   "stroke_width": 8
+  },
+  "padding": 40,
+  "lines": [
+   {
+    "text": "BLACK",
+    "font": "Inter Display",
+    "weight": 900,
+    "size": 104,
+    "tracking": 0.03,
+    "case": "upper",
+    "fill": "#f1ead0",
+    "round": 10,
+    "outline": {
+     "color": "#1f9e9a",
+     "width": 12
+    }
+   },
+   {
+    "text": "LAGOON",
+    "font": "Inter Display",
+    "weight": 900,
+    "size": 104,
+    "tracking": 0.03,
+    "case": "upper",
+    "fill": "#f1ead0",
+    "round": 10,
+    "outline": {
+     "color": "#1f9e9a",
+     "width": 12
+    },
+    "gap": 14
+   }
+  ]
+ },
+ "note": "BLACK / LAGOON as printed on the lid; lid roundel matches the enamel and brushed rim. No product line (lid has none; the prompt forbids extra type)."
+}

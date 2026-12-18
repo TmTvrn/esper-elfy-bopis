@@ -133,10 +133,13 @@ export function treasureGame(kit){
     put('rod',x,y,z,.177,.025,.177,gold,pitch+pi/2)
     const pawn=pawns.get(i)
     if(pawn){
-      coin(x,y+.047,z,.104,.098,ink)
-      coin(x,y+.108,z,.233,.036,pool)
-      coin(x,y+.135,z,.22,.02,teal)
-      figure(pawn[0],x,y+.145,z,pawn[1])
+      // Taller stems keep the two wide coins above the rear tile.
+      const [width,rise]=pawn[0]==='hivelancer' ? [.38,.083] :
+        pawn[0]==='voidwell' ? [.287,.043] : [.22,0]
+      coin(x,y+.047+rise/2,z,.104,.098+rise,ink)
+      coin(x,y+.108+rise,z,width+.013,.036,pool)
+      coin(x,y+.135+rise,z,width,.02,teal)
+      figure(pawn[0],x,y+.145+rise,z,pawn[1])
     }else{
       put('rod',x,...xy(v,.099),.135,.014,.135,i%3?pearl:teal,pitch+pi/2)
     }

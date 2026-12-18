@@ -1,0 +1,768 @@
+{
+  "asset": "petal_piper",
+  "display_name": "Tally Bloom",
+  "gallery_source": 56,
+  "brand": "Thimble",
+  "model": "petal_piper",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "petal_piper",
+  "expected_assemblies": 1,
+  "triangles": 3452,
+  "raw_gltf_vertices": 2692,
+  "welded_1e5_vertices": 1820,
+  "welded_1e5_connected_shells": 50,
+  "materials": 1,
+  "material_names": [
+    "M_PetalPiper"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "petal_piper",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.3493,
+    -0.228294,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.3493,
+    0.228294,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.698601,
+    0.456588,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1820,
+    "welded_shells": 50,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.727601,
+    "min_dot_corner": 0.210268,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1342876,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/petal_piper/petal_piper.glb",
+      "  3452 triangles, 2692 positions, 2692 normals, 2692 UV0",
+      "  Mesh-local XYZ [-0.3493, 0, -0.228294] to [0.3493, 1, 0.228294], size [0.698601, 1, 0.456588]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_packed": {
+    "packed_triangles": 6467,
+    "new_triangles": 3452,
+    "triangle_reduction_pct": 46.62,
+    "packed_dims_blender_xyz": [
+      0.7627,
+      0.4756,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.698601,
+      0.456588,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "bulb_body",
+      "role": "olive_body",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0346019,
+      "rect": [
+        0.006,
+        0.745,
+        0.474,
+        0.994
+      ]
+    },
+    {
+      "name": "leg_0",
+      "role": "olive_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004796,
+      "rect": [
+        0.0055,
+        0.4435,
+        0.103,
+        0.5525
+      ]
+    },
+    {
+      "name": "leg_1",
+      "role": "olive_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005181,
+      "rect": [
+        0.11,
+        0.4435,
+        0.2075,
+        0.5525
+      ]
+    },
+    {
+      "name": "leg_2",
+      "role": "olive_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005128,
+      "rect": [
+        0.2145,
+        0.4435,
+        0.312,
+        0.5525
+      ]
+    },
+    {
+      "name": "leg_3",
+      "role": "olive_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005027,
+      "rect": [
+        0.319,
+        0.4435,
+        0.4165,
+        0.5525
+      ]
+    },
+    {
+      "name": "linen_sash",
+      "role": "linen_sash",
+      "verts": 90,
+      "tris": 180,
+      "vol": 0.0009794,
+      "rect": [
+        0.748,
+        0.665,
+        0.994,
+        0.756
+      ]
+    },
+    {
+      "name": "peg_0",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.005,
+        0.249,
+        0.102,
+        0.331
+      ]
+    },
+    {
+      "name": "peg_1",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.108,
+        0.249,
+        0.205,
+        0.331
+      ]
+    },
+    {
+      "name": "peg_2",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.211,
+        0.249,
+        0.308,
+        0.331
+      ]
+    },
+    {
+      "name": "peg_3",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.314,
+        0.249,
+        0.411,
+        0.331
+      ]
+    },
+    {
+      "name": "peg_4",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.417,
+        0.249,
+        0.514,
+        0.331
+      ]
+    },
+    {
+      "name": "peg_5",
+      "role": "wood_peg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.31e-05,
+      "rect": [
+        0.52,
+        0.249,
+        0.617,
+        0.331
+      ]
+    },
+    {
+      "name": "plum_cape",
+      "role": "plum_wool",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0108999,
+      "rect": [
+        0.486,
+        0.765,
+        0.994,
+        0.994
+      ]
+    },
+    {
+      "name": "plum_collar",
+      "role": "plum_wool",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0013249,
+      "rect": [
+        0.486,
+        0.665,
+        0.74,
+        0.756
+      ]
+    },
+    {
+      "name": "brass_clasp",
+      "role": "brass_metal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 5.88e-05,
+      "rect": [
+        0.728,
+        0.566,
+        0.81,
+        0.656
+      ]
+    },
+    {
+      "name": "olive_neck",
+      "role": "olive_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.000819,
+      "rect": [
+        0.426,
+        0.444,
+        0.52,
+        0.552
+      ]
+    },
+    {
+      "name": "saucer_head",
+      "role": "olive_head",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.002412,
+      "rect": [
+        0.006,
+        0.566,
+        0.474,
+        0.736
+      ]
+    },
+    {
+      "name": "brass_bezel_l",
+      "role": "brass_metal",
+      "verts": 80,
+      "tris": 160,
+      "vol": 0.0002833,
+      "rect": [
+        0.486,
+        0.566,
+        0.61,
+        0.656
+      ]
+    },
+    {
+      "name": "glass_lens_l",
+      "role": "glass_lens",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0003716,
+      "rect": [
+        0.818,
+        0.566,
+        0.91,
+        0.656
+      ]
+    },
+    {
+      "name": "brass_bezel_r",
+      "role": "brass_metal",
+      "verts": 60,
+      "tris": 120,
+      "vol": 5.39e-05,
+      "rect": [
+        0.618,
+        0.566,
+        0.72,
+        0.656
+      ]
+    },
+    {
+      "name": "glass_lens_r",
+      "role": "glass_lens",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.72e-05,
+      "rect": [
+        0.916,
+        0.566,
+        0.994,
+        0.656
+      ]
+    },
+    {
+      "name": "arm_left",
+      "role": "olive_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0004191,
+      "rect": [
+        0.5295,
+        0.4435,
+        0.6295,
+        0.5525
+      ]
+    },
+    {
+      "name": "cuff_left",
+      "role": "plum_wool",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001362,
+      "rect": [
+        0.7495,
+        0.4435,
+        0.8675,
+        0.5525
+      ]
+    },
+    {
+      "name": "palm_left",
+      "role": "olive_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 5.6e-05,
+      "rect": [
+        0.005,
+        0.343,
+        0.088,
+        0.431
+      ]
+    },
+    {
+      "name": "l_finger_0",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.9e-06,
+      "rect": [
+        0.187,
+        0.343,
+        0.2503,
+        0.431
+      ]
+    },
+    {
+      "name": "l_finger_1",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.1e-06,
+      "rect": [
+        0.2563,
+        0.343,
+        0.3197,
+        0.431
+      ]
+    },
+    {
+      "name": "l_finger_2",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.4e-06,
+      "rect": [
+        0.3257,
+        0.343,
+        0.389,
+        0.431
+      ]
+    },
+    {
+      "name": "tally_wand",
+      "role": "tally_wood",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001993,
+      "rect": [
+        0.606,
+        0.344,
+        0.994,
+        0.43
+      ]
+    },
+    {
+      "name": "arm_right",
+      "role": "olive_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0003113,
+      "rect": [
+        0.6365,
+        0.4435,
+        0.7365,
+        0.5525
+      ]
+    },
+    {
+      "name": "cuff_right",
+      "role": "plum_wool",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0001362,
+      "rect": [
+        0.8745,
+        0.4435,
+        0.9925,
+        0.5525
+      ]
+    },
+    {
+      "name": "palm_right",
+      "role": "olive_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 5.28e-05,
+      "rect": [
+        0.094,
+        0.343,
+        0.177,
+        0.431
+      ]
+    },
+    {
+      "name": "r_finger_0",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.1e-06,
+      "rect": [
+        0.395,
+        0.343,
+        0.4583,
+        0.431
+      ]
+    },
+    {
+      "name": "r_finger_1",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9e-06,
+      "rect": [
+        0.4643,
+        0.343,
+        0.5277,
+        0.431
+      ]
+    },
+    {
+      "name": "r_finger_2",
+      "role": "olive_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.8e-06,
+      "rect": [
+        0.5337,
+        0.343,
+        0.597,
+        0.431
+      ]
+    },
+    {
+      "name": "breeze_ribbon",
+      "role": "petal_breeze",
+      "verts": 110,
+      "tris": 216,
+      "vol": 1.27e-05,
+      "rect": [
+        0.628,
+        0.25,
+        0.994,
+        0.33
+      ]
+    },
+    {
+      "name": "petal_0",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.82e-05,
+      "rect": [
+        0.0055,
+        0.1635,
+        0.1977,
+        0.2345
+      ]
+    },
+    {
+      "name": "petal_1",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.87e-05,
+      "rect": [
+        0.2047,
+        0.1635,
+        0.3969,
+        0.2345
+      ]
+    },
+    {
+      "name": "petal_2",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.37e-05,
+      "rect": [
+        0.4039,
+        0.1635,
+        0.5961,
+        0.2345
+      ]
+    },
+    {
+      "name": "petal_3",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.1e-05,
+      "rect": [
+        0.6031,
+        0.1635,
+        0.7953,
+        0.2345
+      ]
+    },
+    {
+      "name": "petal_4",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.22e-05,
+      "rect": [
+        0.8023,
+        0.1635,
+        0.9945,
+        0.2345
+      ]
+    },
+    {
+      "name": "petal_5",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.32e-05,
+      "rect": [
+        0.0055,
+        0.0855,
+        0.1977,
+        0.1565
+      ]
+    },
+    {
+      "name": "petal_6",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.28e-05,
+      "rect": [
+        0.2047,
+        0.0855,
+        0.3969,
+        0.1565
+      ]
+    },
+    {
+      "name": "petal_7",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.13e-05,
+      "rect": [
+        0.4039,
+        0.0855,
+        0.5961,
+        0.1565
+      ]
+    },
+    {
+      "name": "petal_8",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.18e-05,
+      "rect": [
+        0.6031,
+        0.0855,
+        0.7953,
+        0.1565
+      ]
+    },
+    {
+      "name": "petal_9",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.66e-05,
+      "rect": [
+        0.8023,
+        0.0855,
+        0.9945,
+        0.1565
+      ]
+    },
+    {
+      "name": "petal_10",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.94e-05,
+      "rect": [
+        0.0055,
+        0.0075,
+        0.1977,
+        0.0785
+      ]
+    },
+    {
+      "name": "petal_11",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.51e-05,
+      "rect": [
+        0.2047,
+        0.0075,
+        0.3969,
+        0.0785
+      ]
+    },
+    {
+      "name": "petal_12",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.86e-05,
+      "rect": [
+        0.4039,
+        0.0075,
+        0.5961,
+        0.0785
+      ]
+    },
+    {
+      "name": "petal_13",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.66e-05,
+      "rect": [
+        0.6031,
+        0.0075,
+        0.7953,
+        0.0785
+      ]
+    },
+    {
+      "name": "petal_14",
+      "role": "pink_petal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.16e-05,
+      "rect": [
+        0.8023,
+        0.0075,
+        0.9945,
+        0.0785
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "asset": "maestro",
+  "model": "maestro",
+  "gallery_id": 45,
+  "collection": "Orchestra Kits / Noise Parade",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "maestro",
+  "expected_assemblies": 1,
+  "triangles": 3312,
+  "raw_gltf_vertices": 4465,
+  "welded_1e5_vertices": 1728,
+  "welded_1e5_connected_shells": 36,
+  "materials": 1,
+  "material_names": [
+    "M_Maestro"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "maestro",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.37697,
+    -0.136486,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.37697,
+    0.136486,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.75394,
+    0.272972,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1728,
+    "welded_shells": 36,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.730657,
+    "min_dot_corner": 0.412873,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2147452,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maestro/maestro.glb",
+      "  3312 triangles, 4465 positions, 4465 normals, 4465 UV0",
+      "  Mesh-local XYZ [-0.37697, 0, -0.136486] to [0.37697, 1, 0.136486], size [0.75394, 1, 0.272972]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 14438,
+    "new_triangles": 3312,
+    "triangle_reduction_pct": 77.06,
+    "original_dims_blender_xyz": [
+      0.6631,
+      0.5176,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.75394,
+      0.272972,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_base",
+      "role": "porcelain",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0001962,
+      "rect": [
+        0.34,
+        0.38,
+        0.485,
+        0.515
+      ]
+    },
+    {
+      "name": "fork_prong_l",
+      "role": "porcelain",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0001204,
+      "rect": [
+        0.015,
+        0.2503,
+        0.131,
+        0.362
+      ]
+    },
+    {
+      "name": "fork_prong_r",
+      "role": "porcelain",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0001195,
+      "rect": [
+        0.137,
+        0.2503,
+        0.253,
+        0.362
+      ]
+    },
+    {
+      "name": "ruby_eye",
+      "role": "ruby_eye",
+      "verts": 34,
+      "tris": 64,
+      "vol": 2.15e-05,
+      "rect": [
+        0.498,
+        0.525,
+        0.648,
+        0.665
+      ]
+    },
+    {
+      "name": "wing_0",
+      "role": "porcelain_wing",
+      "verts": 56,
+      "tris": 108,
+      "vol": 8.42e-05,
+      "rect": [
+        0.663,
+        0.528,
+        0.7226,
+        0.662
+      ]
+    },
+    {
+      "name": "wing_1",
+      "role": "porcelain_wing",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.000112,
+      "rect": [
+        0.7286,
+        0.528,
+        0.7882,
+        0.662
+      ]
+    },
+    {
+      "name": "wing_2",
+      "role": "porcelain_wing",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0001927,
+      "rect": [
+        0.7942,
+        0.528,
+        0.8538,
+        0.662
+      ]
+    },
+    {
+      "name": "wing_3",
+      "role": "porcelain_wing",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0001967,
+      "rect": [
+        0.8598,
+        0.528,
+        0.9194,
+        0.662
+      ]
+    },
+    {
+      "name": "wing_4",
+      "role": "porcelain_wing",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.000159,
+      "rect": [
+        0.9254,
+        0.528,
+        0.985,
+        0.662
+      ]
+    },
+    {
+      "name": "torso_coat",
+      "role": "velvet_torso",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0017067,
+      "rect": [
+        0.012,
+        0.68,
+        0.3,
+        0.988
+      ]
+    },
+    {
+      "name": "chest_porcelain",
+      "role": "porcelain",
+      "verts": 34,
+      "tris": 64,
+      "vol": 3.12e-05,
+      "rect": [
+        0.259,
+        0.2503,
+        0.375,
+        0.362
+      ]
+    },
+    {
+      "name": "lapel_l",
+      "role": "velvet_lapel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 9.15e-05,
+      "rect": [
+        0.381,
+        0.2503,
+        0.497,
+        0.362
+      ]
+    },
+    {
+      "name": "lapel_r",
+      "role": "velvet_lapel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 9.12e-05,
+      "rect": [
+        0.503,
+        0.2503,
+        0.619,
+        0.362
+      ]
+    },
+    {
+      "name": "rose_core",
+      "role": "crimson_rose",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.03e-05,
+      "rect": [
+        0.498,
+        0.38,
+        0.648,
+        0.515
+      ]
+    },
+    {
+      "name": "rose_petal_0",
+      "role": "crimson_rose",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.37e-05,
+      "rect": [
+        0.625,
+        0.2503,
+        0.741,
+        0.362
+      ]
+    },
+    {
+      "name": "rose_petal_1",
+      "role": "crimson_rose",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.37e-05,
+      "rect": [
+        0.747,
+        0.2503,
+        0.863,
+        0.362
+      ]
+    },
+    {
+      "name": "rose_petal_2",
+      "role": "crimson_rose",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.37e-05,
+      "rect": [
+        0.869,
+        0.2503,
+        0.985,
+        0.362
+      ]
+    },
+    {
+      "name": "rose_petal_3",
+      "role": "crimson_rose",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.37e-05,
+      "rect": [
+        0.015,
+        0.1327,
+        0.131,
+        0.2443
+      ]
+    },
+    {
+      "name": "coattail_l",
+      "role": "velvet_coat",
+      "verts": 88,
+      "tris": 172,
+      "vol": 0.000512,
+      "rect": [
+        0.312,
+        0.68,
+        0.545,
+        0.988
+      ]
+    },
+    {
+      "name": "coattail_r",
+      "role": "velvet_coat",
+      "verts": 88,
+      "tris": 172,
+      "vol": 0.000512,
+      "rect": [
+        0.558,
+        0.68,
+        0.79,
+        0.988
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "velvet_coat",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0003937,
+      "rect": [
+        0.802,
+        0.84,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "white_cuff",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0001129,
+      "rect": [
+        0.137,
+        0.1327,
+        0.253,
+        0.2443
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "porcelain",
+      "verts": 34,
+      "tris": 64,
+      "vol": 2.86e-05,
+      "rect": [
+        0.259,
+        0.1327,
+        0.375,
+        0.2443
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 5.3e-06,
+      "rect": [
+        0.381,
+        0.1327,
+        0.497,
+        0.2443
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 3.9e-06,
+      "rect": [
+        0.503,
+        0.1327,
+        0.619,
+        0.2443
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 2.9e-06,
+      "rect": [
+        0.625,
+        0.1327,
+        0.741,
+        0.2443
+      ]
+    },
+    {
+      "name": "baton",
+      "role": "baton",
+      "verts": 32,
+      "tris": 60,
+      "vol": 9.9e-06,
+      "rect": [
+        0.747,
+        0.1327,
+        0.863,
+        0.2443
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "velvet_coat",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0004377,
+      "rect": [
+        0.802,
+        0.68,
+        0.988,
+        0.828
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "white_cuff",
+      "verts": 42,
+      "tris": 80,
+      "vol": 9.93e-05,
+      "rect": [
+        0.869,
+        0.1327,
+        0.985,
+        0.2443
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "porcelain",
+      "verts": 34,
+      "tris": 64,
+      "vol": 1.98e-05,
+      "rect": [
+        0.015,
+        0.015,
+        0.131,
+        0.1267
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.7e-06,
+      "rect": [
+        0.137,
+        0.015,
+        0.253,
+        0.1267
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.6e-06,
+      "rect": [
+        0.259,
+        0.015,
+        0.375,
+        0.1267
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "porcelain",
+      "verts": 32,
+      "tris": 60,
+      "vol": 3.7e-06,
+      "rect": [
+        0.381,
+        0.015,
+        0.497,
+        0.1267
+      ]
+    },
+    {
+      "name": "pelvis",
+      "role": "porcelain",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0006559,
+      "rect": [
+        0.34,
+        0.525,
+        0.485,
+        0.665
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "porcelain",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0009335,
+      "rect": [
+        0.012,
+        0.38,
+        0.165,
+        0.665
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "porcelain",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0008492,
+      "rect": [
+        0.175,
+        0.38,
+        0.328,
+        0.665
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "job_id": "retail/citralore-kiosk",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "label",
+  "template": "label --w 346 --h 57 --dia 110",
+  "provisional_size": "Provisional size: jar 110 mm across, band 57 mm tall (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "master_sha256": "8330bf004217adc110dd116428075bc864a9b1184c881fb9878f489c123777be",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/face.png",
+      "sha256": "ed32c1c22f72e2a505d39448950a7fd29078db32e374969fdd280684d0af7492",
+      "px": [
+        680,
+        372
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/type-outlined.svg",
+  "colours": {
+    "paper": "#efe2cc",
+    "ink": "#4a1a34"
+  },
+  "copy": {
+    "blurb": "Amber peel ribbon in orange jelly. Lift the wire clasp, spoon from the spiral.",
+    "words": 14,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "front art spans 112 deg of the wrap (104.2 mm) centred on FRONT"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

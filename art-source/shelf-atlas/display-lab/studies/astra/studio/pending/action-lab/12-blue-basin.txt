@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 12-blue-basin
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+Within an ivory capsule-shaped frame, a sealed handheld maze filled with bright blue water. A transparent face, three short stair-like channels at the left, a deep stepped indentation at one side, rounded ends. One coral-red diamond floats just uphill from the recess of the same shape, a trail of three tiny captured air bubbles indicating how to tilt. Keep water caustics and ripples entirely inside the toy. Slate blue rubber grip around the perimeter, engraved “BLUE BASIN” in only one row of strong blue slab capitals. A fine blue inset edge catches the light. No swimming pool scene, swimmers, numbers or pool tools.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blue-basin/blue-basin-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/blue-basin-tide-puzzle.txt

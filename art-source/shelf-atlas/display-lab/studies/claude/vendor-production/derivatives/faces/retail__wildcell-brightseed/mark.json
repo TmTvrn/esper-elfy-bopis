@@ -1,0 +1,40 @@
+{
+  "job_id": "retail/wildcell-brightseed",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "84ea57a0cf70d2e2ba4954a27920fa84cc7ac9f8bfd9cd9209ae0123934795a7",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    436,
+    75
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t); alpha keyed (lum, {'t0': 80, 't1': 130, 'dark': True, 'min_area': 60}); orange splash and red seed edges dropped (saturation above 110 and value above 100; the black letters stay)",
+  "placement": {
+    "board": "vendors",
+    "note": null,
+    "title": "Brightseed · tart mixer"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/fix_brightseed_mark.py",
+  "face": "BRIGHTSEED wordmark (own wider unwrap, 66 deg, so the final D is whole)",
+  "unwrap": {
+    "cx": 612,
+    "R": 222,
+    "b": 4,
+    "deg": 66,
+    "band": [
+      588,
+      668
+    ]
+  },
+  "revision": "Re-extracted with its own 66 deg unwrap of the master (band 588-668 px) so the final D of BRIGHTSEED is whole; the 58 deg face unwrap clipped it. Bright splash bits dropped. face.png is unchanged."
+}

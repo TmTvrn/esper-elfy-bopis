@@ -1,0 +1,212 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 314.16,
+  "H": 73.2,
+  "dia": 100.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  352.16,
+  131.21
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    39.27,
+    73.2
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    45.27,
+    79.2
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    29.27,
+    63.2
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    39.27,
+    0,
+    78.54,
+    73.2
+   ],
+   "bleed_rect": [
+    36.27,
+    -3.0,
+    84.54,
+    79.2
+   ],
+   "safe_rect": [
+    44.27,
+    5.0,
+    68.54,
+    63.2
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    117.81,
+    0,
+    78.54,
+    73.2
+   ],
+   "bleed_rect": [
+    114.81,
+    -3.0,
+    84.54,
+    79.2
+   ],
+   "safe_rect": [
+    122.81,
+    5.0,
+    68.54,
+    63.2
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    196.35,
+    0,
+    78.54,
+    73.2
+   ],
+   "bleed_rect": [
+    193.35,
+    -3.0,
+    84.54,
+    79.2
+   ],
+   "safe_rect": [
+    201.35,
+    5.0,
+    68.54,
+    63.2
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    274.89,
+    0,
+    39.27,
+    73.2
+   ],
+   "bleed_rect": [
+    271.89,
+    -3.0,
+    45.27,
+    79.2
+   ],
+   "safe_rect": [
+    279.89,
+    5.0,
+    29.27,
+    63.2
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    314.16,
+    0,
+    8.0,
+    73.2
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    39.27,
+    0,
+    0.0,
+    73.2
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    117.81,
+    0,
+    0.0,
+    73.2
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    196.35,
+    0,
+    0.0,
+    73.2
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    274.89,
+    0,
+    0.0,
+    73.2
+   ]
+  }
+ ],
+ "cut_length_mm": 790.72,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--dia",
+   "100.0",
+   "--h",
+   "73.2",
+   "--title",
+   "retail/rare-candy-nectar · Spark Twist · sour centers",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/flat-dieline.svg"
+  ]
+ }
+}

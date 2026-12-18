@@ -1,0 +1,219 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/dieline.json",
+   "sha256": "2d1625f779c7d5f0ec6c54f74239b12c48be6418d8639d541814210f5c278f14",
+   "branch": "claude/vendor-production",
+   "note": "dieline panels (windows dropped for the atlas: no product model)"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/flat.svg",
+   "sha256": "6d0e97cebd222fbc8cd1f8107500ce8c17f6b99d003ecb6749842742df318d2e",
+   "branch": "claude/vendor-production",
+   "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "d405f232d8df08b7ac71f822840bec3c9b5c675475d9ab8117ec4248b7a0214d",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.042,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    204,
+    898
+   ],
+   "size_mm": [
+    100,
+    440
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.103516,
+    0.442383
+   ],
+   "uv_gl": [
+    0.003906,
+    0.557617,
+    0.103516,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    228,
+    8,
+    817,
+    898
+   ],
+   "size_mm": [
+    400,
+    440
+   ],
+   "uv": [
+    0.111328,
+    0.003906,
+    0.510254,
+    0.442383
+   ],
+   "uv_gl": [
+    0.111328,
+    0.557617,
+    0.510254,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1061,
+    8,
+    204,
+    898
+   ],
+   "size_mm": [
+    100,
+    440
+   ],
+   "uv": [
+    0.518066,
+    0.003906,
+    0.617676,
+    0.442383
+   ],
+   "uv_gl": [
+    0.518066,
+    0.557617,
+    0.617676,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    922,
+    817,
+    898
+   ],
+   "size_mm": [
+    400,
+    440
+   ],
+   "uv": [
+    0.003906,
+    0.450195,
+    0.402832,
+    0.888672
+   ],
+   "uv_gl": [
+    0.003906,
+    0.111328,
+    0.402832,
+    0.549805
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    841,
+    922,
+    817,
+    204
+   ],
+   "size_mm": [
+    400,
+    100
+   ],
+   "uv": [
+    0.410645,
+    0.450195,
+    0.80957,
+    0.549805
+   ],
+   "uv_gl": [
+    0.410645,
+    0.450195,
+    0.80957,
+    0.549805
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1836,
+    817,
+    204
+   ],
+   "size_mm": [
+    400,
+    100
+   ],
+   "uv": [
+    0.003906,
+    0.896484,
+    0.402832,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.402832,
+    0.103516
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400,
+   "H": 440,
+   "D": 100,
+   "glue": 15.0,
+   "tuck": 35.0,
+   "dust": 70.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/flat.svg",
+   "--px-per-mm",
+   "3",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/atlas.png",
+   "--max",
+   "2048"
+  ],
+  "note": "run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/jobs_n7c.py retail/sweet-mycelia-kiosk",
+ "regenerate_note": "Rebuilds the N7-C face kit and carrier flat for this job (kit.py is the library). Verified for retail/petalfast-kiosk in derivatives/REGEN-CHECK.md."
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="658.00mm" height="319.75mm" viewBox="-15.00 -15.00 658.00 319.75">
+<title>retail/ghost-cream-kiosk · Ghost Cream · provisional size, game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="658.00" height="319.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="631.00,253.00 -3.00,253.00 -3.00,-3.00 631.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.329"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-back_a"><rect x="0" y="0" width="77.50" height="250.00"/></clipPath><clipPath id="clip-left"><rect x="0" y="0" width="155.00" height="250.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="155.00" height="250.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="155.00" height="250.00"/></clipPath><clipPath id="clip-back_b"><rect x="0" y="0" width="77.50" height="250.00"/></clipPath><clipPath id="clip-wrap"><rect x="0" y="0" width="620.0" height="250"/></clipPath></defs>
+<polygon points="631.00,253.00 -3.00,253.00 -3.00,-3.00 631.00,-3.00" fill="#f5f2f4" data-role="bleed-flood"/>
+<g id="art-back_a" data-face="back" data-rot="0" transform="translate(38.750 125.000) rotate(0) translate(-38.750 -125.000)"><g clip-path="url(#clip-back_a)"><rect x="0" y="0" width="77.50" height="250.00" fill="#f5f2f4" data-role="flood"/></g></g>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(155.000 125.000) rotate(0) translate(-77.500 -125.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="155.00" height="250.00" fill="#f5f2f4" data-role="flood"/><g data-role="mark"><image href="../../../faces/retail__ghost-cream-kiosk/mark.png" xlink:href="../../../faces/retail__ghost-cream-kiosk/mark.png" x="3.00" y="73.95" width="85.25" height="102.10" preserveAspectRatio="none"/></g></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(310.000 125.000) rotate(0) translate(-77.500 -125.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="155.00" height="250.00" fill="#f5f2f4" data-role="flood"/></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(465.000 125.000) rotate(0) translate(-77.500 -125.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="155.00" height="250.00" fill="#f5f2f4" data-role="flood"/><text x="102.30" y="80.00" text-anchor="middle" data-role="back-copy" style="font-family:Inter;font-weight:500;font-size:9.50px;fill:#1a181e"><tspan x="102.30" dy="0.00">Swirled fresh at</tspan><tspan x="102.30" dy="12.35">the Melt House</tspan><tspan x="102.30" dy="12.35">counter. The cup</tspan><tspan x="102.30" dy="12.35">prints the ghost;</tspan><tspan x="102.30" dy="12.35">the soft serve</tspan><tspan x="102.30" dy="12.35">finishes its</tspan><tspan x="102.30" dy="12.35">head.</tspan></text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="67.30" y="233.21" width="70.00" height="11.79" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i1-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i1-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i1-study-mark-line-1-layers"><use xlink:href="#i1-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i1-study-mark-line-2-layers"><use xlink:href="#i1-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-back_b" data-face="back" data-rot="0" transform="translate(581.250 125.000) rotate(0) translate(-38.750 -125.000)"><g clip-path="url(#clip-back_b)"><rect x="0" y="0" width="77.50" height="250.00" fill="#f5f2f4" data-role="flood"/></g></g>
+<g clip-path="url(#clip-wrap)"><g data-role="face-wrap" data-arc-mm="241.0"><image href="../../../faces/retail__ghost-cream-kiosk/face.png" xlink:href="../../../faces/retail__ghost-cream-kiosk/face.png" x="189.50" y="7.58" width="241.00" height="234.84" preserveAspectRatio="none"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="3.00" y="3.00" width="71.50" height="244.00" style="fill:none;stroke:#2e3192;stroke-width:0.3948;stroke-dasharray:1.974 1.974"/>
+  <rect x="80.50" y="3.00" width="149.00" height="244.00" style="fill:none;stroke:#2e3192;stroke-width:0.3948;stroke-dasharray:1.974 1.974"/>
+  <rect x="235.50" y="3.00" width="149.00" height="244.00" style="fill:none;stroke:#2e3192;stroke-width:0.3948;stroke-dasharray:1.974 1.974"/>
+  <rect x="390.50" y="3.00" width="149.00" height="244.00" style="fill:none;stroke:#2e3192;stroke-width:0.3948;stroke-dasharray:1.974 1.974"/>
+  <rect x="545.50" y="3.00" width="71.50" height="244.00" style="fill:none;stroke:#2e3192;stroke-width:0.3948;stroke-dasharray:1.974 1.974"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="620.00,0.00 628.00,0.00 628.00,250.00 620.00,250.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3948" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M628.00,250.00 L0.00,250.00 L0.00,0.00 L628.00,0.00 L628.00,250.00" style="fill:none;stroke:#e4002b;stroke-width:0.658"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="77.50,0.00 77.50,250.00" style="fill:none;stroke:#4b2c69;stroke-width:0.658;stroke-dasharray:7.896 3.948"/>
+  <polyline points="232.50,0.00 232.50,250.00" style="fill:none;stroke:#4b2c69;stroke-width:0.658;stroke-dasharray:7.896 3.948"/>
+  <polyline points="387.50,0.00 387.50,250.00" style="fill:none;stroke:#4b2c69;stroke-width:0.658;stroke-dasharray:7.896 3.948"/>
+  <polyline points="542.50,0.00 542.50,250.00" style="fill:none;stroke:#4b2c69;stroke-width:0.658;stroke-dasharray:7.896 3.948"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="278.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/ghost-cream-kiosk · Ghost Cream · provisional size, game mm</text>
+  <text x="-11.00" y="289.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=620 H=250 dia=None overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="300.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 3 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

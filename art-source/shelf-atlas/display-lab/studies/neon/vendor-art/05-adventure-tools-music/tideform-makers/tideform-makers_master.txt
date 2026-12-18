@@ -1,0 +1,11 @@
+Lane: 05-adventure-tools-music
+Job ID: retail/tideform-makers
+Slug: tideform-makers
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/tideform-makers.txt
+AspectRatio: 4:3
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tideform/tideform-sign.png
+
+Prompt
+Design one original BOPIS retail study. A cyan spiral inside a drop has the presence of a lighted shop window. Rotate three transparent wheels to align symbols into one glowing vortex. The blade sign over the tryout table depicts the solved state. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “TIDEFORM”. Remove source taglines, stray type, service copy, Earth mascots and health claims.

@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/vibrance-balance-tree",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "7a28c490635ef7d9368bc9ac678ff136af601f3b6d3ce9f0542b1bf92c0d0730",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/face.png",
+  "output_size": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "face": "square front, flat full-bleed artwork",
+  "method": "full-bleed flat artwork, whole frame",
+  "earth_motif_note": "Each enamel cup carries a jade leaf-shaped inlay with a midrib (cups at x 200-420 y 310-680 and x 880-1150 y 370-540). The prompt asked to omit the original leaves; flag for Neon if the cups are reused as a motif.",
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Balance tree"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

@@ -1,0 +1,372 @@
+{
+ "job_id": "toys/men-over-boys-cargo-sling",
+ "title": "Cargo Sling",
+ "board": "salvage",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  480.0,
+  360.0,
+  240.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 480.0,
+   "H": 360.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1485.0,
+   989.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     12.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     20.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     255.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     252.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     260.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     735.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     732.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     740.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     975.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     972.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     980.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     975.0,
+     40.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     972.0,
+     37.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     980.0,
+     45.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     976.5,
+     0.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     973.5,
+     -3.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     981.5,
+     5.0,
+     467.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     255.0,
+     640.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     252.0,
+     637.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     260.0,
+     645.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     256.5,
+     880.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     253.5,
+     877.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     261.5,
+     885.0,
+     467.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     280.0,
+     15.0,
+     360.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 5768.71,
+  "crease_length_mm": 4320.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(480.0,360.0,240.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#97795f"
+ },
+ "dominant_colour": "#785e45",
+ "edge_colour": "#97795f",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face.png",
+   "sha256": "c347ceea13f7430e7ffcba9b7e99a42c82d7720a6b1b4bfea4a32f998f123740",
+   "px": [
+    497,
+    562
+   ],
+   "role": "front"
+  },
+  {
+   "file": "face-2.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
+   "sha256": "7bea3cba0bac8feab3ee52eda4cfe2c8e186486f723558fd0538afd261e13c83",
+   "px": [
+    203,
+    102
+   ],
+   "role": "detail"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/type.svg",
+  "sha256": "8daf041b79aa57f7e66dcf750a86329d646984d07910bbfbc27e7def8782f3be",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1485 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [],
+ "copy": {
+  "blurb": "Strap the cargo in and lift it by the handle. The Bolt Crew sling carries the load.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 480×360×240 game mm",
+  "report": {
+   "job_id": "toys/men-over-boys-cargo-sling",
+   "template": "carton",
+   "removed": 34,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 230.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 470.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 470.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 470.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.0847,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

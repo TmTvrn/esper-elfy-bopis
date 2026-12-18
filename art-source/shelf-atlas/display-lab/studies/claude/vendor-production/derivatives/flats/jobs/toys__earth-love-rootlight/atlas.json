@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/dieline.json",
+   "sha256": "831832c6282f2bdd6c11294f058ce51467ba52fa0269e64d5506f6ad9bcbc3f9",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/flat.svg",
+   "sha256": "3d8c32a71b25598e7301d4c0a18d2ccb2f1d010fe6a64dd46fc876507ebb8dd0",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/face.png",
+   "sha256": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "6e8614552ea7048cfd6a55b20ba80396eb0f7abfbd3ce8bf02167760626fd5f1",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.2736,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.274 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    364,
+    818
+   ],
+   "size_mm": [
+    160.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.181641,
+    0.40332
+   ],
+   "uv_gl": [
+    0.003906,
+    0.59668,
+    0.181641,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    388,
+    8,
+    682,
+    818
+   ],
+   "size_mm": [
+    300.0,
+    360.0
+   ],
+   "uv": [
+    0.189453,
+    0.003906,
+    0.522461,
+    0.40332
+   ],
+   "uv_gl": [
+    0.189453,
+    0.59668,
+    0.522461,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1086,
+    8,
+    364,
+    818
+   ],
+   "size_mm": [
+    160.0,
+    360.0
+   ],
+   "uv": [
+    0.530273,
+    0.003906,
+    0.708008,
+    0.40332
+   ],
+   "uv_gl": [
+    0.530273,
+    0.59668,
+    0.708008,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    842,
+    682,
+    818
+   ],
+   "size_mm": [
+    300.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.411133,
+    0.336914,
+    0.810547
+   ],
+   "uv_gl": [
+    0.003906,
+    0.189453,
+    0.336914,
+    0.588867
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    706,
+    842,
+    682,
+    364
+   ],
+   "size_mm": [
+    300.0,
+    160.0
+   ],
+   "uv": [
+    0.344727,
+    0.411133,
+    0.677734,
+    0.588867
+   ],
+   "uv_gl": [
+    0.344727,
+    0.411133,
+    0.677734,
+    0.588867
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1676,
+    682,
+    364
+   ],
+   "size_mm": [
+    300.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.818359,
+    0.336914,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.336914,
+    0.181641
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 360.0,
+   "D": 160.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 112.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:12Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

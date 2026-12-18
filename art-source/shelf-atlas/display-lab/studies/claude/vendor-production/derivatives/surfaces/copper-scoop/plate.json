@@ -1,0 +1,95 @@
+{
+ "slug": "copper-scoop",
+ "status": "ready",
+ "mode": "keepsake",
+ "keepsake_kind": "square",
+ "pair": {
+  "id": "worlds-keepsakes-04",
+  "scene": "tide-in-a-tin",
+  "collectible": "copper-scoop",
+  "parent": "toys/gunkworks-mixing-kit",
+  "lane": "4"
+ },
+ "brief": {
+  "wave": "06-keepsakes",
+  "lane": "4",
+  "slug": "copper-scoop",
+  "parent": "toys/gunkworks-mixing-kit",
+  "aspect": "1:1",
+  "application": "Gunkworks lid prize",
+  "illustration": "A single three-hole copper paddle steeped in a spectacular tilted droplet of chartreuse slime. One bright bubble magnifies the middle hole. Glossy translucent soft vinyl relief graphic for a collectible. Powerful silhouette inside the center 78 percent circle on a flat ink-blue field."
+ },
+ "parent_job": "toys/gunkworks-mixing-kit",
+ "template": "keepsake-square",
+ "size_mm": [
+  60,
+  60
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/copper-scoop/copper-scoop.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f",
+  "sha256": "3ef075f79bba9c0c438c018b19e0d1274016d536468aac0902b9e834dbf84443",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/copper-scoop/master-uncut.jpg",
+  "sha256": "3ef075f79bba9c0c438c018b19e0d1274016d536468aac0902b9e834dbf84443",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1024,
+  1024
+ ],
+ "px_per_mm": [
+  17.0667,
+  17.0667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  1024,
+  1024
+ ],
+ "plate_note": "pixel crop of the master [0, 0, 1024, 1024] (x, y, w, h), no resampling; full square",
+ "round": {
+  "path": "round.png",
+  "px": [
+   922,
+   922
+  ],
+  "diameter_px": 921.6,
+  "diameter_frac_of_side": 0.9,
+  "crop_in_plate_px": [
+   51,
+   51,
+   922,
+   922
+  ],
+  "diameter_mm": 54.0,
+  "edge": "anti-aliased, 4x4 supersampled coverage; alpha 0 outside the circle"
+ },
+ "subject_safe_circle_frac": 0.78,
+ "role": null,
+ "typography": "none (Astra 00:17: no typography or overlaid packaging)",
+ "pairing": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/06-keepsakes/copper-scoop/copper-scoop.jpg",
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py copper-scoop --keepsake --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/copper-scoop/copper-scoop.jpg --branch neon/vendor-art --commit 5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/copper-scoop/copper-scoop.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1024x1024 px at source resolution, identical, no lettering",
+  "round.png": "922 px circle, 90% of the side, alpha outside",
+  "plate.svg": "art (linked master, clip only), guide (78 % safe circle), cut",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), face round",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px game texture",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:34:45Z"
+}

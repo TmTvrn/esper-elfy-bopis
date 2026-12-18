@@ -1,0 +1,237 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 942.48,
+  "H": 200.0,
+  "dia": 300.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  1306.48,
+  341.0
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    117.81,
+    200.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    123.81,
+    206.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    107.81,
+    190.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    117.81,
+    0,
+    235.62,
+    200.0
+   ],
+   "bleed_rect": [
+    114.81,
+    -3.0,
+    241.62,
+    206.0
+   ],
+   "safe_rect": [
+    122.81,
+    5.0,
+    225.62,
+    190.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    353.43,
+    0,
+    235.62,
+    200.0
+   ],
+   "bleed_rect": [
+    350.43,
+    -3.0,
+    241.62,
+    206.0
+   ],
+   "safe_rect": [
+    358.43,
+    5.0,
+    225.62,
+    190.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    589.05,
+    0,
+    235.62,
+    200.0
+   ],
+   "bleed_rect": [
+    586.05,
+    -3.0,
+    241.62,
+    206.0
+   ],
+   "safe_rect": [
+    594.05,
+    5.0,
+    225.62,
+    190.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    824.67,
+    0,
+    117.81,
+    200.0
+   ],
+   "bleed_rect": [
+    821.67,
+    -3.0,
+    123.81,
+    206.0
+   ],
+   "safe_rect": [
+    829.67,
+    5.0,
+    107.81,
+    190.0
+   ]
+  },
+  {
+   "name": "top",
+   "label": "TOP (lid)",
+   "face": "top",
+   "rot": 0,
+   "rect": [
+    970.48,
+    0,
+    300,
+    300
+   ],
+   "bleed_rect": [
+    967.48,
+    -3.0,
+    306.0,
+    306.0
+   ],
+   "safe_rect": [
+    975.48,
+    5,
+    290,
+    290
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    942.48,
+    0,
+    8.0,
+    200.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    117.81,
+    0,
+    0.0,
+    200.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    353.43,
+    0,
+    0.0,
+    200.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    589.05,
+    0,
+    0.0,
+    200.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    824.67,
+    0,
+    0.0,
+    200.0
+   ]
+  }
+ ],
+ "cut_length_mm": 2300.96,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start.",
+  "F1: TOP (lid) disc added beside the label by the flat builder; its square rect is the texture face."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--dia",
+   "300",
+   "--h",
+   "200",
+   "--title",
+   "toys/sludge-bunny-local-creature · Sludge Wink",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__sludge-bunny-local-creature/flat-dieline.svg"
+  ]
+ }
+}

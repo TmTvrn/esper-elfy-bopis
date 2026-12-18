@@ -1,0 +1,25 @@
+ChatGPT Images · original generation
+Job · retail/buck-wild-camp-kitchen
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-spoon.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-coffee-jar.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-loaf.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-skillet.png
+art-source/shelf-atlas/display-lab/casting/refs/kettle_sen.jpg
+
+Prompt
+A square 1:1 presentation sheet. FOUR highly crafted, die-cut raised sign emblems for one imaginary toy camp kitchen in a clean 2 × 2 arrangement on warm white. Leave a generous white gutter between the four independent designs and white space on all sides. Each emblem is a different endearing visual gag featuring the very same small, overconfident alien stone cook and a different oversized prop. Use the first FOUR supplied examples only for how the prop shapes both the silhouette and the joke, and their skillful sign painting and Western letter carving. REMOVE THE DOG COMPLETELY. Use the last image's idea of balanced stones and tiny lit sockets to invent the new cook. 
+
+Character design fixed in all four poses: a wide dark porous pumice donut with a visible hole, surmounted by a pivoting triangular wedge of smooth cream limestone, three ember-lit amber eye sockets carved in a line, expressive by tilt alone, NO nose or mouth. Two curved slate slabs hinge out of the ring like gripping tongs. Tie a tiny vivid vermilion kerchief to one side. No fur, ears, tails, muzzles, paws, animals, human body, hands or hat. Show character scale and attitude through the contrasting poses.
+
+Top left: cook tips backwards balancing an absurdly long wooden spoon threaded horizontally through the pumice ring. Wide handle carved with the name, bowl on right. 
+Top right: grips a clear squat toy jar full of coffee beans, all three eyes gazing up at one blue bean perched on its brow. Letter the jar directly.
+Bottom left: hugs a huge golden toy loaf so broad the tips of its slab tongs barely meet across the scored crust. Press lettering into the browned front curve.
+Bottom right: now exhausted, curled up inside the cold black skillet, three eyes gently dimmed, head tipped sideways on a rolled striped cloth, one slab hooked limply over the edge. Letter the curved skillet wall.
+
+Repeat EXACTLY on EACH prop, on two readable lines:
+“FLIPSTONE”
+“CAMP KITCHEN”
+First line big cream carved slab serifs, second line smaller, set into a near-black inset in the object itself. Finish with thin vermilion pinstripe, fine brass bevel, hand-painted wood grain and soft relief shadows. Use each object's own outline, no common shield or separate nameplates. No extra text, no labels outside the objects, no original names. Equal authority for all four.
+
+Original master · 1254 × 1254 px · native, no upscaling

@@ -1,0 +1,43 @@
+{
+  "name": "black-lagoon",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-liquid-chrome.txt",
+    "proposed_use": "Black Lagoon",
+    "notes": "Pale mint drippy BLACK LAGOON on black."
+  },
+  "lines": [
+    {
+      "text": "BLACK",
+      "size": 110,
+      "fill": "#cfeede",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#1aa38c",
+        "width": 6
+      },
+      "round": 4
+    },
+    {
+      "text": "LAGOON",
+      "size": 110,
+      "fill": "#cfeede",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#1aa38c",
+        "width": 6
+      },
+      "round": 4
+    }
+  ],
+  "badge": {
+    "shape": "roundel",
+    "fill": "#0c0c0e",
+    "stroke": "#b8bcc4",
+    "stroke_width": 6
+  }
+}

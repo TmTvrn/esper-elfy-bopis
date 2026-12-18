@@ -1,0 +1,110 @@
+collection	number	title	setting	aspect	brief
+First Toys	01	Pogoform	8K	16:9	pending/first-toys/01-pogoform.txt
+First Toys	02	Snugbug Home	4K	1:1	pending/first-toys/02-snugbug-home.txt
+First Toys	03	Plushtosh	4K	1:1	pending/first-toys/03-plushtosh.txt
+First Toys	04	Phantom Picnic	8K	3:2	pending/first-toys/04-phantom-picnic.txt
+First Toys	05	Peppermoon	4K	4:5	pending/first-toys/05-peppermoon.txt
+First Toys	06	Bloblight	8K	3:2	pending/first-toys/06-bloblight.txt
+First Toys	07	Baby Muscles	4K	1:1	pending/first-toys/07-baby-muscles.txt
+First Toys	08	Soft Apocalypse	8K	3:2	pending/first-toys/08-soft-apocalypse.txt
+First Toys	09	Nibbin	4K	3:2	pending/first-toys/09-nibbin.txt
+First Toys	10	Oddbean	4K	3:2	pending/first-toys/10-oddbean.txt
+First Toys	11	Oddsock Club	4K	1:1	pending/first-toys/11-oddsock-club.txt
+First Toys	12	Mutation Station	8K	4:5	pending/first-toys/12-mutation-station.txt
+Playsets	20	Zoomkin	8K	3:2	pending/playsets/20-zoomkin.txt
+Playsets	21	Blueberry Current	8K	3:2	pending/playsets/21-blueberry-current.txt
+Playsets	22	Three Aces Targets	8K	3:2	pending/playsets/22-three-aces-targets.txt
+Playsets	23	Three Aces Triple Spray	8K	3:2	pending/playsets/23-three-aces-triple-spray.txt
+Playsets	24	Veyr Phase Core	8K	3:2	pending/playsets/24-veyr-phase-core.txt
+Moon Garden	22	The Plant Room	8K	4:5	pending/moon-garden/22-the-plant-room.txt
+Moon Garden	23	Twill	4K	4:5	pending/moon-garden/23-twill.txt
+Moon Garden	24	Chimepuff	4K	4:5	pending/moon-garden/24-chimepuff.txt
+Expedition	01	Arrowhead Ranch	8K	3:2	pending/expedition/01-arrowhead-ranch.txt
+Expedition	02	Flipstone Camp Kitchen	8K	3:2	pending/expedition/02-flipstone-camp-kitchen.txt
+Expedition	03	Bunker Boy	4K	4:5	pending/expedition/03-bunker-boy.txt
+Expedition	04	Campoodle Map Flask	4K	4:5	pending/expedition/04-campoodle-map-flask.txt
+Expedition	05	Vitreel Pocket Guide	8K	4:5	pending/expedition/05-vitreel-pocket-guide.txt
+Expedition	06	Nightcrawler Club	4K	4:5	pending/expedition/06-nightcrawler-club.txt
+Expedition	07	Ravine Club	8K	4:5	pending/expedition/07-ravine-club.txt
+Expedition	08	Zipzap Campsite	8K	3:2	pending/expedition/08-zipzap-campsite.txt
+Expedition	09	Coat Field Folding Room	8K	3:2	pending/expedition/09-coat-field-folding-room.txt
+Expedition	10	Doodlevolt Strokes	4K	4:3	pending/expedition/10-doodlevolt-strokes.txt
+Expedition	11	Kiln Line Light Tiles	4K	4:3	pending/expedition/11-kiln-line-light-tiles.txt
+Expedition	12	Paintpuddle Roller Pods	4K	1:1	pending/expedition/12-paintpuddle-roller-pods.txt
+Expedition	13	Precision Finish	8K	3:2	pending/expedition/13-precision-finish.txt
+Expedition	14	Scribblepop Wax Stars	4K	4:3	pending/expedition/14-scribblepop-wax-stars.txt
+House of Motion	01	Echo Pulse	4K	3:2	pending/house-of-motion/01-echo-pulse.txt
+House of Motion	02	Windveil	4K	3:2	pending/house-of-motion/02-windveil.txt
+House of Motion	03	Plume Shard	4K	3:2	pending/house-of-motion/03-plume-shard.txt
+House of Motion	04	Think Drip	4K	1:1	pending/house-of-motion/04-think-drip.txt
+House of Motion	05	Tideform	4K	1:1	pending/house-of-motion/05-tideform.txt
+House of Motion	06	Root And Rising	8K	3:2	pending/house-of-motion/06-root-and-rising.txt
+House of Motion	07	Solweft	8K	3:2	pending/house-of-motion/07-solweft.txt
+House of Motion	08	Halo Stack	4K	3:2	pending/house-of-motion/08-halo-stack.txt
+House of Motion	09	Lunar Vine	4K	3:2	pending/house-of-motion/09-lunar-vine.txt
+House of Motion	10	Virelight	4K	4:5	pending/house-of-motion/10-virelight.txt
+House of Motion	11	Eclipse Atelier	4K	4:5	pending/house-of-motion/11-eclipse-atelier.txt
+House of Motion	12	Ember Glass	8K	16:9	pending/house-of-motion/12-ember-glass.txt
+After Dark	01	Gunkworks	8K	3:2	pending/after-dark/01-gunkworks.txt
+After Dark	02	Slime Division	4K	3:2	pending/after-dark/02-slime-division.txt
+After Dark	03	Black Lagoon	4K	4:3	pending/after-dark/03-black-lagoon.txt
+After Dark	04	Sludge Wink	4K	3:2	pending/after-dark/04-sludge-wink.txt
+After Dark	05	Hazard Pulse	4K	3:2	pending/after-dark/05-hazard-pulse.txt
+After Dark	06	Parasite Picnic	8K	3:2	pending/after-dark/06-parasite-picnic.txt
+After Dark	07	Rotten Glitch Arcade	4K	3:2	pending/after-dark/07-rotten-glitch-arcade.txt
+After Dark	08	Wingman	8K	16:9	pending/after-dark/08-wingman.txt
+After Dark	09	Cryptid Department	4K	3:2	pending/after-dark/09-cryptid-department.txt
+After Dark	10	Sector Thirteen	4K	1:1	pending/after-dark/10-sector-thirteen.txt
+After Dark	11	Ghoul Patrol	8K	4:3	pending/after-dark/11-ghoul-patrol.txt
+After Dark	12	Crush Protocol	4K	4:3	pending/after-dark/12-crush-protocol.txt
+After Dark	13	Split Grins Enamel	4K	3:2	pending/after-dark/13-split-grins-enamel.txt
+After Dark	14	Opal Imp	8K	16:9	pending/after-dark/14-opal-imp.txt
+Action Lab	01	Cargo Sling	4K	4:3	pending/action-lab/01-cargo-sling.txt
+Action Lab	02	Drop Wall	4K	3:2	pending/action-lab/02-drop-wall.txt
+Action Lab	03	Cloud Stack	8K	3:2	pending/action-lab/03-cloud-stack.txt
+Action Lab	04	Asphalt Jelly	4K	3:2	pending/action-lab/04-asphalt-jelly.txt
+Action Lab	05	Bramblepop	4K	3:2	pending/action-lab/05-bramblepop.txt
+Action Lab	06	Turbo Shift	4K	3:2	pending/action-lab/06-turbo-shift.txt
+Action Lab	07	Loopwood	8K	16:9	pending/action-lab/07-loopwood.txt
+Action Lab	08	Turn Tile	4K	3:2	pending/action-lab/08-turn-tile.txt
+Action Lab	09	Power Duo	4K	4:5	pending/action-lab/09-power-duo.txt
+Action Lab	10	Zoomkin Dock	4K	3:2	pending/action-lab/10-zoomkin-dock.txt
+Action Lab	11	Reset	4K	4:3	pending/action-lab/11-reset.txt
+Action Lab	12	Blue Basin	4K	3:2	pending/action-lab/12-blue-basin.txt
+Action Lab	13	Sunclub	4K	4:5	pending/action-lab/13-sunclub.txt
+Action Lab	14	Tumbletub	8K	1:1	pending/action-lab/14-tumbletub.txt
+Action Lab	15	Latch	4K	3:2	pending/action-lab/15-latch.txt
+Action Lab	16	Sliding Ridge	4K	3:2	pending/action-lab/16-sliding-ridge.txt
+Action Lab	17	Turn Gate	4K	4:3	pending/action-lab/17-turn-gate.txt
+Action Lab	18	The Crossing	8K	16:9	pending/action-lab/18-the-crossing.txt
+Pocket Counter	01	Sporesip	4K	3:2	pending/pocket-counter/01-sporesip.txt
+Pocket Counter	02	Icespore	4K	4:5	pending/pocket-counter/02-icespore.txt
+Pocket Counter	03	Zoomchews	8K	16:9	pending/pocket-counter/03-zoomchews.txt
+Pocket Counter	04	Spark Twist	4K	4:5	pending/pocket-counter/04-spark-twist.txt
+Pocket Counter	05	Sunspill	4K	1:1	pending/pocket-counter/05-sunspill.txt
+Pocket Counter	06	Sunbraid	4K	4:5	pending/pocket-counter/06-sunbraid.txt
+Pocket Counter	07	Curlcrop	4K	3:2	pending/pocket-counter/07-curlcrop.txt
+Pocket Counter	08	Tideglass	8K	16:9	pending/pocket-counter/08-tideglass.txt
+Pocket Counter	09	Prismelt	4K	4:5	pending/pocket-counter/09-prismelt.txt
+Pocket Counter	10	Moonmilk Night	8K	16:9	pending/pocket-counter/10-moonmilk-night.txt
+Pocket Counter	11	Moonmilk Sky Map	4K	3:2	pending/pocket-counter/11-moonmilk-sky-map.txt
+Pocket Counter	12	Ghost Cream	4K	4:5	pending/pocket-counter/12-ghost-cream.txt
+Pocket Counter	13	Cap Fizz	4K	3:2	pending/pocket-counter/13-cap-fizz.txt
+Pocket Counter	14	Petalwhip	4K	1:1	pending/pocket-counter/14-petalwhip.txt
+Pocket Counter	15	Veinlight	8K	1:1	pending/pocket-counter/15-veinlight.txt
+Pocket Counter	16	Licoria	4K	4:5	pending/pocket-counter/16-licoria.txt
+Pocket Counter	17	Solarchew	4K	3:2	pending/pocket-counter/17-solarchew.txt
+Pocket Counter	18	Mintkind	4K	3:2	pending/pocket-counter/18-mintkind.txt
+Little Wardrobe	01	Odd Orchid	8K	4:5	pending/little-wardrobe/01-odd-orchid.txt
+Little Wardrobe	02	Bohemian Blends	4K	4:5	pending/little-wardrobe/02-bohemian-blends.txt
+Little Wardrobe	03	Basement Ufo	4K	4:3	pending/little-wardrobe/03-basement-ufo.txt
+Little Wardrobe	04	Cloudberry Rain	8K	3:2	pending/little-wardrobe/04-cloudberry-rain.txt
+Little Wardrobe	05	Packier	4K	4:5	pending/little-wardrobe/05-packier.txt
+Little Wardrobe	06	Velvet Zip	4K	3:2	pending/little-wardrobe/06-velvet-zip.txt
+Little Wardrobe	07	Charmstorm	8K	3:2	pending/little-wardrobe/07-charmstorm.txt
+Little Wardrobe	08	Loopie	4K	1:1	pending/little-wardrobe/08-loopie.txt
+Little Wardrobe	09	Static Bloom	8K	4:5	pending/little-wardrobe/09-static-bloom.txt
+Little Wardrobe	10	Blinkcase	4K	4:5	pending/little-wardrobe/10-blinkcase.txt
+Little Wardrobe	11	Velvet Comet	4K	3:2	pending/little-wardrobe/11-velvet-comet.txt
+Little Wardrobe	12	Orbit Loom	4K	3:2	pending/little-wardrobe/12-orbit-loom.txt
+Little Wardrobe	13	Solweft	8K	16:9	pending/little-wardrobe/13-solweft.txt

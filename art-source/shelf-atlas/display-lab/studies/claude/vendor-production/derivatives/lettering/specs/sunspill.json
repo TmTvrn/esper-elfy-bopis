@@ -1,0 +1,45 @@
+{
+  "name": "sunspill",
+  "source": {
+    "board": "The snack market",
+    "order": 1,
+    "reference": "solghee/solghee-drop.png",
+    "prompt": "retail/solghee-sunspill.txt",
+    "proposed_use": "Sunspill · popcorn drizzle"
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#fff3dc",
+    "stroke": "#ffc21a",
+    "stroke_width": 14
+  },
+  "lines": [
+    {
+      "text": "Sunspill",
+      "arc": 520,
+      "shadow": {
+        "type": "drop",
+        "dx": 0,
+        "dy": 5,
+        "color": "#f3a21c"
+      },
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 116,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#e2551b",
+      "round": 9
+    },
+    {
+      "text": "popcorn drizzle",
+      "font": "Inter",
+      "weight": 700,
+      "size": 50,
+      "tracking": 0.06,
+      "case": "as-is",
+      "fill": "#7a3a12",
+      "round": 0
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Dipper · Moonmilk</title>
+<!--LICENSE-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--milk:#ffefcd;--rose:#ffb09e;--gold:#fbc779;--back:#170e34}
+html{background:#0c0a26}
+body{margin:0;color:var(--milk);font:16px/1.46 system-ui,sans-serif;background:radial-gradient(ellipse at 82% 35%,#462457 0,#23153f 38%,#100d2c 84%);letter-spacing:.004em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+main{max-width:1580px;min-height:100svh;margin:auto;padding:clamp(14px,3.4vw,58px) clamp(20px,5vw,88px);display:grid;grid-template-rows:auto 1fr auto}
+header,footer,.options,.brand,.act,.steps{display:flex;align-items:center;justify-content:space-between}
+header,footer{position:relative;gap:12px;z-index:2}
+header{padding-bottom:17px;border-bottom:1px solid #edbd9630}
+.brand{font:600 clamp(16px,2.3vw,30px) Georgia,serif;letter-spacing:.09em;gap:.48em}
+.brand svg{width:1.39em;height:1.42em}
+.options{gap:clamp(12px,2.3vw,33px)}
+.options button,footer button{font-size:14px;padding:9px 0;color:#d9cfed;min-height:38px}
+.options button::before{content:'○';font-size:14px;margin-right:7px;color:var(--rose)}
+.options [aria-pressed=true]::before{content:'●';color:var(--gold)}
+.options button:hover,footer button:hover{color:white;text-decoration:underline}
+article{display:grid;grid-template-columns:minmax(308px,.89fr) 1.38fr;align-items:center;position:relative;padding:24px 0}
+aside{position:relative;padding-left:3.3vw;z-index:1}
+.kicker,footer span,.index{font:600 clamp(10px,.88vw,13px)/1.4 system-ui,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.21em}
+.kicker{display:flex;gap:13px;align-items:center}
+.kicker::before{content:'';width:33px;height:1px;background:currentColor}
+h1{margin:.153em 0 .21em -.028em;font:400 clamp(68px,8.7vw,142px)/.83 Georgia,serif;letter-spacing:-.06em}
+h1 em{font-size:1.06em;color:var(--rose);padding-left:.09em}
+#help{font-size:clamp(15px,1.23vw,19px);min-height:3.2em;max-width:24em;margin:1.73em 0 1.55em;color:#e4d9f7;text-wrap:pretty}
+#main{font-weight:700;font-size:clamp(16px,1.18vw,20px);border-radius:60px;background:var(--milk);color:#26123a;padding:14px 25px;min-height:55px;box-shadow:inset 0 -4px #e5aa7c8f,0 13px 35px #0d092b35;display:flex;align-items:center;gap:19px}
+#main::after{content:'✦';color:#a54344;font-size:20px;line-height:1}
+#main:hover{background:white}
+#main:active{transform:translateY(2px)}
+#main:disabled{background:#ddd2e7}
+.act{justify-content:flex-start;gap:24px;flex-wrap:wrap}
+#again{font-size:14px;border-bottom:1px solid #f4b59198;line-height:1.85}
+#stage{position:relative;isolation:isolate;aspect-ratio:1.04;width:min(100%,81svh);min-height:275px;justify-self:center}
+#stage::before{content:'';position:absolute;inset:5% 7% 10% 11%;border-radius:50%;background:radial-gradient(ellipse at 37% 17%,#786ab2,#4a428c 48%,#30295b 78%,#28204d);box-shadow:0 0 100px #915ecc2e,inset 0 0 0 1px #ffceb936;z-index:-1}
+#stage::after{content:'';position:absolute;inset:2.7% 4.8% 7.7% 8.8%;border:1px solid #ffdfab52;border-radius:50%;z-index:-2}
+#scene,#sky{position:absolute;width:100%;height:100%;inset:0}
+#scene{touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#sky{overflow:visible;z-index:-1;fill:#ffefce}
+#poster{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;border-radius:10px}
+#panel{max-width:398px;margin:12px 0 16px}
+#chart{height:122px;position:relative;isolation:isolate;touch-action:manipulation;margin:2px 0 4px}
+#chart svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#chart button{position:absolute;transform:translate(-50%,-50%);width:clamp(43px,4.1vw,54px);aspect-ratio:1;border:1px solid #77618b;background:#26173e;border-radius:50%;color:#ffcc79;font:24px/1 Georgia,serif;box-shadow:0 0 0 4px #1f1131}
+#chart button.lit{color:#401b38;background:#ffba8f;box-shadow:0 0 18px #ff9258b8}
+#chart button.active{background:var(--gold);color:#280e35;box-shadow:0 0 0 6px #ffc5532e}
+#chart button span{font:11px system-ui;position:absolute;bottom:-21px;left:0;width:100%;color:#cbbce2}
+#chart button:disabled{opacity:.68}
+#vol{font-size:13px;color:#d5c8ec}
+#score{color:var(--milk);min-width:62px;text-align:right;letter-spacing:.12em}
+#feedback{min-height:1.42em;display:block;color:#ffc891;font-size:14px}
+footer{padding-top:14px;border-top:1px solid #edbd9630;color:#cfc0de}
+footer span{color:#dbc2e5}
+footer span b{color:var(--rose);margin:0 9px}
+footer .tools{display:flex;gap:24px;align-items:center}
+#fail{position:absolute;bottom:0;background:#1b1433;padding:14px;z-index:4}
+body.printing #stage::before,body.printing #stage::after,body.printing #scene,body.printing #sky{display:none}
+@media(max-width:790px),(max-height:540px) and (orientation:portrait){
+ main{padding:16px max(18px,5vw)}
+ header{padding-bottom:9px}
+ .brand{font-size:clamp(13px,4.25vw,21px);letter-spacing:.05em}
+ .options{gap:13px}
+ .options button,.options button::before{font-size:12px}
+ .options button::before{margin-right:4px}
+ article{display:flex;flex-direction:column;padding:13px 0 22px;justify-content:center}
+ #stage{order:-1;width:min(94%,49svh);min-height:0;flex:none;aspect-ratio:1.055}
+ aside{padding:0;text-align:center;margin-top:5px;width:100%}
+ h1{font-size:clamp(43px,12.2vw,75px);margin:.1em 0}
+ h1 br{display:none}h1 em{padding:0}
+ #help{margin:.86em auto 1em;font-size:15px;min-height:2.9em}
+ .act,.kicker{justify-content:center}.kicker{font-size:10px;margin:6px 0 13px}
+ .kicker::before{display:none}
+ #panel{margin:10px auto 14px}
+ #chart{height:95px}
+ #main{padding:11px 24px;min-height:48px}
+ footer{padding-top:7px}footer span{font-size:9px;letter-spacing:.12em}
+ footer button{font-size:13px}.tools{gap:13px!important}
+ body.open #stage{width:min(72%,32svh)}
+}
+@media (min-width:791px) and (max-height:800px){
+ main{padding-block:20px}
+ h1{font-size:clamp(74px,12svh,100px)}
+ #stage{width:min(100%,73svh)}
+ #help{margin:1.1em 0;min-height:3em}
+ aside{padding-left:2.25vw}
+}
+@media (max-width:365px){.options{gap:8px}.options button{font-size:11px} .brand svg{display:none}footer span b,footer span strong{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42"><path fill="#ffb398" d="M39 26A19 19 0 1 1 16 2A17 17 0 0 0 39 26Z"/><path fill="#fbd082" d="M29 1Q29 13 40 14Q29 15 29 27Q28 15 17 14Q28 13 29 1Z"/></svg>MOONMILK</div>
+ <div class="options"><button id="audio" aria-pressed="false">Sound</button><button id="still" aria-pressed="false">Still</button></div>
+</header>
+<article>
+ <aside>
+  <div class="kicker" id="kicker">Night shakes</div>
+  <h1>Little<br> <em>Dipper</em></h1>
+  <p id="help" aria-live="polite">Tip the pitcher. A pocket star chart opens on the cup when the shake is full.</p>
+  <div id="panel" hidden>
+   <div class="steps"><span class="index" id="task">Follow the stars</span><span id="score"></span></div>
+   <div id="chart" role="group" aria-label="Five musical stars"><svg aria-hidden="true" viewBox="0 0 384 132" preserveAspectRatio="none"><polyline id="trail" fill="none" stroke="#ba91ac" stroke-width="1.4" stroke-dasharray="4 6"/></svg></div>
+   <span role="status" id="feedback"></span>
+  </div>
+  <div class="act"><button id="main">Pour a shake</button><button id="again" hidden>Start over</button></div>
+ </aside>
+ <div id="stage">
+  <svg viewBox="0 0 650 625" aria-hidden="true" id="sky"></svg>
+  <canvas id="scene" tabindex="0" aria-label="Model of a living rose pitcher. Drag or use left and right arrows to rotate. Enter to pour."></canvas>
+  <img id="poster" hidden alt="Original Little Dipper illustration. A crescent-eyed living pitcher pours into a tiny paper cup." src="@@PRINT@@">
+  <div id="fail" role="status" hidden></div>
+ </div>
+</article>
+<footer>
+ <span>Wonder Wheel <b>✦</b> <strong>The Loop</strong></span>
+ <div class="tools"><button id="home">Center</button><button id="print" aria-pressed="false">See artwork</button></div>
+</footer>
+</main>
+<script>/*TOY*/</script>
+</body>
+</html>

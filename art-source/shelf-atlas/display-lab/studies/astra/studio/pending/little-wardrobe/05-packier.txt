@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 05-packier
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A padded backpack toy whose entire silhouette is an oversized cobalt blue uppercase P. Center the open loop of the P at upper right. Heavy textile piping, black coil zipper along its exterior, two orange rubber zip pulls and a lime triangular inset at the upper corner. A tiny square black pouch with a wide orange flap and a small tab can be detached. Show it hanging by a short adjustable orange strap threaded precisely through the open loop of the P. A little matching enamel zipper jewel and hand-scale stitch detail. Embroider only the playful arcs of the word “Packier” on a small black label at the lower left of the stem, no badges elsewhere.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/packier/packier-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/packier-expedition-pack.txt

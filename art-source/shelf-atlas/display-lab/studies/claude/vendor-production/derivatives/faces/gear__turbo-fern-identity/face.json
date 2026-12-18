@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/turbo-fern-identity",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.txt",
+  "output_px": [
+    1082,
+    504
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "track",
+    "title": "Speed badge trial",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      33,
+      176
+    ],
+    [
+      1115,
+      176
+    ],
+    [
+      1115,
+      680
+    ],
+    [
+      33,
+      680
+    ]
+  ],
+  "method": "flat logo artwork on uniform black, cropped to the logo plus 24 px; identity warp"
+}

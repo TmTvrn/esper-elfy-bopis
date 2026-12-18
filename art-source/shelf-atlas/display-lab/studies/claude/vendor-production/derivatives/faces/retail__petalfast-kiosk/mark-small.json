@@ -1,0 +1,40 @@
+{
+ "job_id": "retail/petalfast-kiosk",
+ "title": "Petalwhip",
+ "brand": "Petalwhip",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark-small.png",
+ "output_size": [
+  613,
+  155
+ ],
+ "output_sha256": "e3372d41b7e45ff13075f612bc2852ccea6788ad601d5a539871a560282d7903",
+ "kind": "mark-small",
+ "face": "Petalwhip wordmark alone, for one-facing shelf labels (the petals thin out below 96 px)",
+ "crop_rect_xyxy": [
+  425,
+  775,
+  1040,
+  935
+ ],
+ "method": "ink alpha from the green channel, ramp 130..205"
+}

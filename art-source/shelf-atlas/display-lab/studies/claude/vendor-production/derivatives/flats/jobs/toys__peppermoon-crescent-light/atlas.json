@@ -1,0 +1,233 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light/dieline.json",
+   "sha256": "358fb88735db971b54c6fb6be36ca1f65ab12fc79497378cc9d8f769c536705d",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light/flat.svg",
+   "sha256": "47bf6dea4c0a290766750047d97bb9f21844163f24bb6ee35c9a8e8e129860b0",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face-2.png",
+   "sha256": "5aa249140d928c67dd54f54740ccc1c373efea1fd069967788caa7f059bbf214",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.png",
+   "sha256": "80a47e880f375c6164dbd99baf82386f350480e2f4071bc44f64a853458216d4",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "25a0db46b921dea433dd0f3cc435125d9f5c68a40a85931ea3546851cfef5d8c",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.3638,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.364 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    473,
+    763
+   ],
+   "size_mm": [
+    200,
+    323
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.234863,
+    0.376465
+   ],
+   "uv_gl": [
+    0.003906,
+    0.623535,
+    0.234863,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    497,
+    8,
+    946,
+    763
+   ],
+   "size_mm": [
+    400,
+    323
+   ],
+   "uv": [
+    0.242676,
+    0.003906,
+    0.70459,
+    0.376465
+   ],
+   "uv_gl": [
+    0.242676,
+    0.623535,
+    0.70459,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1459,
+    8,
+    473,
+    763
+   ],
+   "size_mm": [
+    200,
+    323
+   ],
+   "uv": [
+    0.712402,
+    0.003906,
+    0.943359,
+    0.376465
+   ],
+   "uv_gl": [
+    0.712402,
+    0.623535,
+    0.943359,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    787,
+    946,
+    763
+   ],
+   "size_mm": [
+    400,
+    323
+   ],
+   "uv": [
+    0.003906,
+    0.384277,
+    0.46582,
+    0.756836
+   ],
+   "uv_gl": [
+    0.003906,
+    0.243164,
+    0.46582,
+    0.615723
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    970,
+    787,
+    946,
+    473
+   ],
+   "size_mm": [
+    400,
+    200
+   ],
+   "uv": [
+    0.473633,
+    0.384277,
+    0.935547,
+    0.615234
+   ],
+   "uv_gl": [
+    0.473633,
+    0.384766,
+    0.935547,
+    0.615723
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1566,
+    946,
+    473
+   ],
+   "size_mm": [
+    400,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.764648,
+    0.46582,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.46582,
+    0.235352
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400,
+   "H": 323,
+   "D": 200,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 140.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "derivatives/flats/jobs/toys__peppermoon-crescent-light/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "derivatives/flats/jobs/toys__peppermoon-crescent-light/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:42:44Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

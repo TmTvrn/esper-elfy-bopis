@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#19122e">
+<link rel="icon" href="data:,">
+<title>After Hours • The Wonder Wheel</title>
+<style>/*SKIN*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="sprite"><defs>
+<symbol id="spark" viewBox="0 0 32 32"><path d="M16 0q2.1 13.8 16 16Q18.1 18.3 16 32 13.9 18.3 0 16 13.9 13.8 16 0" fill="currentColor"/></symbol>
+<symbol id="wheel" viewBox="0 0 52 52">
+<circle cx="26" cy="26" r="19" stroke="currentColor" stroke-width="2" fill="none"/>
+<path d="M26 10q1.8 14.5 16 16-14.2 1.6-16 16-1.7-14.4-16-16 14.3-1.5 16-16" fill="currentColor"/>
+<circle cx="26" cy="7" r="4"/><circle cx="9.55" cy="16.5" r="4"/><circle cx="9.55" cy="35.5" r="4"/>
+<circle cx="26" cy="45" r="4"/><circle cx="42.45" cy="16.5" r="4"/><circle cx="42.45" cy="35.5" r="4"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<main id="home">
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#wheel"/></svg><span>The Wonder Wheel</span></div>
+<div class="ticket"><i></i>After Hours</div>
+</header>
+<article>
+<div id="screen">
+<div class="glass">
+<img id="still" alt="">
+<video id="movie" muted playsinline loop preload="metadata" aria-label="SipZip catches five drops of rain in a blue visor and winks."></video>
+<button id="pause" type="button" aria-label="Pause film"></button>
+</div>
+<svg class="glint one" aria-hidden="true"><use href="#spark"/></svg>
+<svg class="glint two" aria-hidden="true"><use href="#spark"/></svg>
+</div>
+<div class="caption" aria-live="polite">
+<div id="eyebrow"><b id="number"></b><span id="subtitle"></span></div>
+<h1 id="title"></h1>
+<p id="detail"></p>
+<div class="cta"><button id="open"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button id="alternate" hidden></button></div>
+</div>
+</article>
+<section id="shelf" aria-labelledby="browse">
+<div class="row"><h2 id="browse">Tonight’s toys</h2><span class="rule"></span><button id="all" aria-haspopup="dialog">All toys</button><div class="pair">
+<button data-step="-1" aria-label="Previous toy"><svg><use href="#arrow"/></svg></button>
+<button data-step="1" aria-label="Next toy"><svg><use href="#arrow"/></svg></button>
+</div></div>
+<div id="choices"></div>
+</section>
+</main>
+<dialog id="library" aria-labelledby="choose">
+<div class="row"><h2 id="choose">Pick an exhibit</h2><button id="dismiss">Close</button></div>
+<div id="menu"></div>
+</dialog>
+<div id="room" hidden>
+<div class="bar">
+<button id="leave"><svg aria-hidden="true"><use href="#arrow"/></svg>Collection</button>
+<strong id="active"></strong>
+<div class="pair">
+<button data-step="-1" aria-label="Play previous toy"><svg><use href="#arrow"/></svg></button>
+<button data-step="1" aria-label="Play next toy"><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<div id="viewer"></div>
+</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*SHOW*/</script>
+</body>
+</html>

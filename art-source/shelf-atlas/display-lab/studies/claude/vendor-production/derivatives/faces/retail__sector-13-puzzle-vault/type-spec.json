@@ -1,0 +1,42 @@
+{
+  "name": "sector-13",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sector-13-puzzle-vault.txt",
+    "proposed_use": "Vault 13",
+    "notes": "Re-sets the bolted ivory badge wordmark; the 1 and 3 drum digits are set as the product line with the queue title Vault 13."
+  },
+  "badge": {
+    "shape": "rect",
+    "fill": "#2b2d31",
+    "stroke": "#e2562b",
+    "stroke_width": 4,
+    "rx": 18
+  },
+  "lines": [
+    {
+      "text": "Sector",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.01,
+      "case": "as-is",
+      "fill": "#ece5d3",
+      "outline": {
+        "color": "#17181b",
+        "width": 10
+      },
+      "round": 3
+    },
+    {
+      "text": "VAULT 13",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 50,
+      "tracking": 0.18,
+      "case": "upper",
+      "fill": "#f2b21c"
+    }
+  ],
+  "mark_lines": 1
+}

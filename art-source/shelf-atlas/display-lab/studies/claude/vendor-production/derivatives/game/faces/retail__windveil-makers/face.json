@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "WINDVEIL FOLDING FAN",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "aa011d19e94ca1b1caa02ecd8b2a7437440c89f1c06f9730f145ff0692d514c2",
+    "bytes": 1028090,
+    "width": 869,
+    "height": 638,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:57Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 151844,
+      "sha256": "18b89f0d14a9c65295f285ca22e197479a1f28a99ff0fd8c43d90634796b9242",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        136,
+        1024,
+        752
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.867188
+      ],
+      "aspect_h_over_w": 0.734375
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 866725,
+      "sha256": "2877602b7bc49d73e87e75fc9c887ba64ccf6a256a0d4c1267eb3844ca2408bc",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        136,
+        1024,
+        752
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.867188
+      ],
+      "aspect_h_over_w": 0.734375
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 46572,
+      "sha256": "94d821ca3f8a898e43fed7ba80d9af4d04908fa7cb9f43842d9cbc9a471c2646",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        68,
+        512,
+        376
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.867188
+      ],
+      "aspect_h_over_w": 0.734375
+    }
+  ],
+  "job_id": "retail/windveil-makers",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Windveil · folding fan"
+  }
+}

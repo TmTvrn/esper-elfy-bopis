@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Four small discoveries",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+    "bytes": 1649616,
+    "width": 1081,
+    "height": 716,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:27Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 248222,
+      "sha256": "30aa0669d5db82fcd7bd82972983927767e6bff530c531295f5380dc225afbc2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        678
+      ],
+      "uv": [
+        0.0,
+        0.168945,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.662109
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1067188,
+      "sha256": "01ca5e3da2634ef8f14e2996953f5fe4f199d377ab6408ed3d8f2f0b22bf490c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        678
+      ],
+      "uv": [
+        0.0,
+        0.168945,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.662109
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 76304,
+      "sha256": "c7a4e676f51eaeedd21032083829652f7544ae2be1f8a34fc749520cc97d47dc",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        86,
+        512,
+        339
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.832031
+      ],
+      "aspect_h_over_w": 0.662109
+    }
+  ],
+  "job_id": "toys/swamp-club-local-life",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null
+  }
+}

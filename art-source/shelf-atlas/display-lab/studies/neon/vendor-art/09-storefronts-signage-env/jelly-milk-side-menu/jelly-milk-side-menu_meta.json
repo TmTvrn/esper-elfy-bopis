@@ -1,0 +1,24 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "job_id": "retail/jelly-milk-side-menu",
+  "slug": "jelly-milk-side-menu",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/jelly-milk-side-menu.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-menu.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-cup.png"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 526965,
+  "sha256": "e09da821077b2273354bf0a0b88c7c73c9c2f0e37963bb4c5fbaa767ff7db97f",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Clean flat side-menu panel with centered 'Jellymilk' mark on solid plum header featuring hollow ruby coil and open coral seed pod with three floating gold seeds; sweeping S-seam dividing pale apricot and light turquoise panels; distinct tall domed drink silhouette ('Jelly Drink') on left and broad fluted silky golden pudding cup with glossy coral heart ('Pudding Cup') on right, both cleanly labeled in bold dark plum type with zero prices, extra words, Earth fruit, animals, or UI controls.",
+  "prompt": "Create one wide 3:2 side-menu panel for a plant burger counter. Output the flat printed artwork, seen squarely, with no fixture, people or surrounding restaurant. It needs to read in a small space next to a much larger burger menu.\n\nCenter the standalone “Jellymilk” mark in a solid plum header. Preserve its rounded contours, twin tall l stems and sweeping y. Keep “Jelly” jewel-clear pink, amber, violet, pink and turquoise in sequence, and “milk” opaque cream. Retain the pink heart and gold star. In the same spots as the cherry and strawberry, substitute two local fruits, a hollow ruby coil and a coral pod with three floating gold seeds. At this small size simplify the reflections and peripheral bubbles so the letter openings stay clear. Below, show two clearly separated choices at a consistent three-quarter angle. On the left show the signature clear domed cup, lavender straw, narrow teal band, pale pink milk and translucent coral jelly cubes with golden jelly stars. On the right show a matching low fluted cup of silky golden pudding with one glossy coral jelly heart set in the top. Show the rims, bases and believable contact shadows of both. Make the drink taller and the pudding broader so the pair is identifiable by silhouette alone.\n\nA single sweeping seam divides two soft fields of pale apricot and light turquoise. Set “Jelly Drink” and “Pudding Cup” directly beneath their own products in bold dark plum type. Keep these labels and the brand name as the only words. Do not invent prices, toppings lists, menu controls, people, recognizable Earth fruit or a second logo. Keep both items and their labels away from the crop."
+}

@@ -1,0 +1,20 @@
+{
+  "job_id": "studies/finish-double-slime",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-double-slime/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-double-slime.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "db3f5bddd1fdc3ec3d1bedf2237f49651c80bb2871fd103e21c1ff12be214746",
+  "face_in_proof": "face.png",
+  "neighbors": [
+    "gear__abes-habitat-tiles/face.png",
+    "gear__arc-forge-hoverboard/face.png",
+    "gear__arrowhead-ranch-trail-shelter/face.png",
+    "gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W11"
+}

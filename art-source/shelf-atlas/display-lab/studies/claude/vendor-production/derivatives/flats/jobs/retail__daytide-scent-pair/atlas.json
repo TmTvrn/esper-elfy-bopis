@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/dieline.json",
+   "sha256": "5784660b7015eb0e0edc9ae2cd77d9f3f83441c99797e2f502ad6d0d22c9fc38",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/flat.svg",
+   "sha256": "c4fa72e5242437192311e848195d6bf73ee34a80a18dba5257972cd7f6b1d9c5",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/face.png",
+   "sha256": "233b8e0e9fea1a35275a1b59083909de9e37f4a4a5cf0e13cb64ec37e158cd4e",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8d14e348fd1a29fa80b0ab2273f7c21a7a957e8f2ba0a2db4886372b34ce009f",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.0425,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    454,
+    605
+   ],
+   "size_mm": [
+    90.0,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.225586,
+    0.299316
+   ],
+   "uv_gl": [
+    0.003906,
+    0.700684,
+    0.225586,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    478,
+    8,
+    1008,
+    605
+   ],
+   "size_mm": [
+    200.0,
+    120.0
+   ],
+   "uv": [
+    0.233398,
+    0.003906,
+    0.725586,
+    0.299316
+   ],
+   "uv_gl": [
+    0.233398,
+    0.700684,
+    0.725586,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1502,
+    8,
+    454,
+    605
+   ],
+   "size_mm": [
+    90.0,
+    120.0
+   ],
+   "uv": [
+    0.733398,
+    0.003906,
+    0.955078,
+    0.299316
+   ],
+   "uv_gl": [
+    0.733398,
+    0.700684,
+    0.955078,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    629,
+    1008,
+    605
+   ],
+   "size_mm": [
+    200.0,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.307129,
+    0.496094,
+    0.602539
+   ],
+   "uv_gl": [
+    0.003906,
+    0.397461,
+    0.496094,
+    0.692871
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    629,
+    1008,
+    454
+   ],
+   "size_mm": [
+    200.0,
+    90.0
+   ],
+   "uv": [
+    0.503906,
+    0.307129,
+    0.996094,
+    0.528809
+   ],
+   "uv_gl": [
+    0.503906,
+    0.471191,
+    0.996094,
+    0.692871
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1250,
+    1008,
+    454
+   ],
+   "size_mm": [
+    200.0,
+    90.0
+   ],
+   "uv": [
+    0.003906,
+    0.610352,
+    0.496094,
+    0.832031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.167969,
+    0.496094,
+    0.389648
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 200.0,
+   "H": 120.0,
+   "D": 90.0,
+   "glue": 15.0,
+   "tuck": 31.5,
+   "dust": 63.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:36:04Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

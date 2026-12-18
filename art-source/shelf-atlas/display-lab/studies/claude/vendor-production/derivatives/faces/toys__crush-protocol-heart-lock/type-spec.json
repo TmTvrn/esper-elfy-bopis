@@ -1,0 +1,42 @@
+{
+  "name": "crush-protocol-heart-lock",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/crush-protocol-heart-lock.txt",
+    "proposed_use": "Heart lock",
+    "notes": "Domed red-to-pink Crush over a silver PROTOCOL capsule. Queue title Heart lock is the product name; the pack prints only the brand."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#1a1840",
+    "stroke": "#ff3d9a",
+    "stroke_width": 5
+  },
+  "lines": [
+    {
+      "text": "Crush",
+      "font": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "size": 130,
+      "tracking": -0.02,
+      "case": "as-is",
+      "fill": "#ff2f6d",
+      "outline": {
+        "color": "#5c0a2a",
+        "width": 8
+      },
+      "round": 4
+    },
+    {
+      "text": "PROTOCOL",
+      "font": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "size": 46,
+      "tracking": 0.12,
+      "case": "upper",
+      "fill": "#dfe2ea"
+    }
+  ]
+}

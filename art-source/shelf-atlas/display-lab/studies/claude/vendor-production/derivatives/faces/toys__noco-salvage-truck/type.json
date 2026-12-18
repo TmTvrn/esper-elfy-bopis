@@ -1,0 +1,48 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/type.svg",
+  "output_size": [
+    844.23,
+    320.59
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BOLT CREW",
+    "SALVAGE TRUCK"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/type.spec.json",
+  "spec_sha256": "de83317fcf33cc69aed45a8e0e58a7544c8b81e4044f059b8c77ab98637a514a",
+  "sources": [],
+  "proposed_use": "Bolt Crew · Salvage Truck",
+  "board": "construction",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/noco-salvage-truck",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
+}

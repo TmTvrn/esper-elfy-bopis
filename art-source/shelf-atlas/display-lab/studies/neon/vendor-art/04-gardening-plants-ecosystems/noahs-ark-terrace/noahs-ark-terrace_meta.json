@@ -1,0 +1,22 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "noahs-ark-terrace",
+  "job_id": "toys/noahs-ark-terrace",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/noahs-ark-terrace.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/noahs-ark/noahs-ark-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 734462,
+  "sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Unfolding carry-garden play structure reads immediately: deep green crescent hull sweeping up on the right to a turned wooden handle, front stone-tiled wall hinged open toward the viewer on twin brass hinge barrels with cornerstone clip detail, clay-red oval bowl with triangular locating tab at left holding the sculpted alien hollow-loop tree with hanging amber droplets, and three closed seed pods seated in fitted stone pockets below. Crisp cream dimensional 'STILLGROVE' over 'Drifting Terrace' on the rising side panel; zero ship, zero animal pairs, zero familiar Earth trees, zero landscaping copy.",
+  "prompt": "Studio product view of an open miniature landscape case, a deep green crescent sweeping high on the right to form a handle. A hinged wall of warm, irregular stone tiles unfolds down toward the viewer to become a level stepped planting bed. Set a clay-red oval bowl with a triangular locating tab at the left end. Its small sculpted tree has three hollow looping ribbon boughs with amber droplets. Three closed pods rest in fitted pockets below. Show brass hinge barrels and a clip disguised as a cornerstone. Borrow the rising hull contour and cream dimensional letters of the supplied mark. Set “STILLGROVE” on the side with “Drifting Terrace” below. No ship, familiar trees, animal pairs or landscaping copy."
+}

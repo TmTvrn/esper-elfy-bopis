@@ -1,0 +1,28 @@
+{
+ "status": "ready",
+ "kind": "front plate print (second reading position)",
+ "size_mm": [
+  515.0,
+  105.0
+ ],
+ "png_px_per_mm": 2,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-name-outlined.svg",
+   "sha256": "0b1dc573c1473c174706c7e9a08f88d596914a28cb5b548212b270620b72dee4"
+  }
+ ],
+ "svg": "front-plate.svg",
+ "png": "front-plate.png",
+ "placement": {
+  "origin": "base",
+  "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+  "center_mm": [
+   0,
+   57.0,
+   63.0
+  ],
+  "note": "new surround plate per Astra"
+ },
+ "tool": "tools/workers/fits/v2b.py"
+}

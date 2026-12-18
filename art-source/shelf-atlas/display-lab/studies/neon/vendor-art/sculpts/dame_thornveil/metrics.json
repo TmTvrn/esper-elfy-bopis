@@ -1,0 +1,893 @@
+{
+  "asset": "dame_thornveil",
+  "model": "dame_thornveil",
+  "gallery_id": 666,
+  "home": "runway",
+  "collection": "Dress Circle",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "dame_thornveil",
+  "expected_assemblies": 1,
+  "triangles": 2800,
+  "raw_gltf_vertices": 6749,
+  "welded_1e5_vertices": 1518,
+  "welded_1e5_connected_shells": 59,
+  "materials": 1,
+  "material_names": [
+    "M_DameThornveil"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "dame_thornveil",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.445388,
+    -0.237785,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.445388,
+    0.237785,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.890775,
+    0.475571,
+    1.0
+  ],
+  "shelf_max_m": 0.772,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1518,
+    "welded_shells": 59,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.809333,
+    "min_dot_corner": 0.54802,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2213388,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_thornveil/dame_thornveil.glb",
+      "  2800 triangles, 6749 positions, 6749 normals, 6749 UV0",
+      "  Mesh-local XYZ [-0.445388, 0, -0.237785] to [0.445388, 1, 0.237785], size [0.890775, 1, 0.475571]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS dame_thornveil 2800 triangles 59 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 8573,
+    "new_triangles": 2800,
+    "reduction_vs_raw_pct": 67.34,
+    "original_dims_blender_xyz": [
+      0.96646,
+      0.61684,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.890775,
+      0.475571,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "botanical_face",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0006159,
+      "rect": [
+        0.012,
+        0.62,
+        0.28,
+        0.988
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "collar_neck",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002303,
+      "rect": [
+        0.836,
+        0.49,
+        0.988,
+        0.604
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "corset_torso",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0036363,
+      "rect": [
+        0.296,
+        0.62,
+        0.64,
+        0.988
+      ]
+    },
+    {
+      "name": "hood_calyx",
+      "role": "moss_calyx",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010954,
+      "rect": [
+        0.836,
+        0.36,
+        0.988,
+        0.474
+      ]
+    },
+    {
+      "name": "hood_petal_0",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005167,
+      "rect": [
+        0.0188,
+        0.4888,
+        0.1322,
+        0.5972
+      ]
+    },
+    {
+      "name": "hood_petal_1",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005115,
+      "rect": [
+        0.1458,
+        0.4888,
+        0.2592,
+        0.5972
+      ]
+    },
+    {
+      "name": "hood_petal_2",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004844,
+      "rect": [
+        0.2728,
+        0.4888,
+        0.3862,
+        0.5972
+      ]
+    },
+    {
+      "name": "hood_petal_3",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004788,
+      "rect": [
+        0.3998,
+        0.4888,
+        0.5132,
+        0.5972
+      ]
+    },
+    {
+      "name": "hood_petal_4",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000264,
+      "rect": [
+        0.0188,
+        0.3668,
+        0.1322,
+        0.4752
+      ]
+    },
+    {
+      "name": "hood_petal_5",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004788,
+      "rect": [
+        0.1458,
+        0.3668,
+        0.2592,
+        0.4752
+      ]
+    },
+    {
+      "name": "hood_petal_6",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004844,
+      "rect": [
+        0.2728,
+        0.3668,
+        0.3862,
+        0.4752
+      ]
+    },
+    {
+      "name": "hood_petal_7",
+      "role": "hood_petal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005115,
+      "rect": [
+        0.3998,
+        0.3668,
+        0.5132,
+        0.4752
+      ]
+    },
+    {
+      "name": "arm_0",
+      "role": "vine_arm",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0003149,
+      "rect": [
+        0.1615,
+        0.0188,
+        0.2192,
+        0.1372
+      ]
+    },
+    {
+      "name": "palm_0",
+      "role": "sage_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 3.41e-05,
+      "rect": [
+        0.3041,
+        0.0188,
+        0.3619,
+        0.1372
+      ]
+    },
+    {
+      "name": "finger_0_0",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 6.5e-06,
+      "rect": [
+        0.4628,
+        0.0848,
+        0.5152,
+        0.1372
+      ]
+    },
+    {
+      "name": "finger_0_1",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.2e-06,
+      "rect": [
+        0.5288,
+        0.0848,
+        0.5812,
+        0.1372
+      ]
+    },
+    {
+      "name": "finger_0_2",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.5e-06,
+      "rect": [
+        0.5948,
+        0.0848,
+        0.6472,
+        0.1372
+      ]
+    },
+    {
+      "name": "finger_0_3",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 5.4e-06,
+      "rect": [
+        0.6608,
+        0.0848,
+        0.7132,
+        0.1372
+      ]
+    },
+    {
+      "name": "arm_1",
+      "role": "vine_arm",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0003149,
+      "rect": [
+        0.2328,
+        0.0188,
+        0.2905,
+        0.1372
+      ]
+    },
+    {
+      "name": "palm_1",
+      "role": "sage_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 3.41e-05,
+      "rect": [
+        0.3755,
+        0.0188,
+        0.4332,
+        0.1372
+      ]
+    },
+    {
+      "name": "finger_1_0",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 6.5e-06,
+      "rect": [
+        0.4628,
+        0.0188,
+        0.5152,
+        0.0712
+      ]
+    },
+    {
+      "name": "finger_1_1",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.2e-06,
+      "rect": [
+        0.5288,
+        0.0188,
+        0.5812,
+        0.0712
+      ]
+    },
+    {
+      "name": "finger_1_2",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.5e-06,
+      "rect": [
+        0.5948,
+        0.0188,
+        0.6472,
+        0.0712
+      ]
+    },
+    {
+      "name": "finger_1_3",
+      "role": "claw_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 5.4e-06,
+      "rect": [
+        0.6608,
+        0.0188,
+        0.7132,
+        0.0712
+      ]
+    },
+    {
+      "name": "vine_0",
+      "role": "thorny_vine",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0004631,
+      "rect": [
+        0.0188,
+        0.0188,
+        0.0765,
+        0.1372
+      ]
+    },
+    {
+      "name": "thorn_0",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.7425,
+        0.0845,
+        0.7715,
+        0.1375
+      ]
+    },
+    {
+      "name": "thorn_1",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.7845,
+        0.0845,
+        0.8135,
+        0.1375
+      ]
+    },
+    {
+      "name": "thorn_2",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.8265,
+        0.0845,
+        0.8555,
+        0.1375
+      ]
+    },
+    {
+      "name": "thorn_3",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.8685,
+        0.0845,
+        0.8975,
+        0.1375
+      ]
+    },
+    {
+      "name": "thorn_4",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.9105,
+        0.0845,
+        0.9395,
+        0.1375
+      ]
+    },
+    {
+      "name": "thorn_5",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.9525,
+        0.0845,
+        0.9815,
+        0.1375
+      ]
+    },
+    {
+      "name": "bud_maw_0",
+      "role": "bud_maw",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0006368,
+      "rect": [
+        0.543,
+        0.367,
+        0.671,
+        0.597
+      ]
+    },
+    {
+      "name": "vine_1",
+      "role": "thorny_vine",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0004626,
+      "rect": [
+        0.0901,
+        0.0188,
+        0.1479,
+        0.1372
+      ]
+    },
+    {
+      "name": "thorn_6",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.7425,
+        0.0185,
+        0.7715,
+        0.0715
+      ]
+    },
+    {
+      "name": "thorn_7",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.7845,
+        0.0185,
+        0.8135,
+        0.0715
+      ]
+    },
+    {
+      "name": "thorn_8",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.8265,
+        0.0185,
+        0.8555,
+        0.0715
+      ]
+    },
+    {
+      "name": "thorn_9",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.8685,
+        0.0185,
+        0.8975,
+        0.0715
+      ]
+    },
+    {
+      "name": "thorn_10",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.9105,
+        0.0185,
+        0.9395,
+        0.0715
+      ]
+    },
+    {
+      "name": "thorn_11",
+      "role": "dark_thorn",
+      "verts": 6,
+      "tris": 8,
+      "vol": 2e-06,
+      "rect": [
+        0.9525,
+        0.0185,
+        0.9815,
+        0.0715
+      ]
+    },
+    {
+      "name": "bud_maw_1",
+      "role": "bud_maw",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0006368,
+      "rect": [
+        0.685,
+        0.367,
+        0.813,
+        0.597
+      ]
+    },
+    {
+      "name": "skirt_core",
+      "role": "gown_bell",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0188819,
+      "rect": [
+        0.656,
+        0.62,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "skirt_petal_0",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.000559,
+      "rect": [
+        0.0188,
+        0.2588,
+        0.1148,
+        0.3372
+      ]
+    },
+    {
+      "name": "skirt_petal_1",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005235,
+      "rect": [
+        0.1284,
+        0.2588,
+        0.2244,
+        0.3372
+      ]
+    },
+    {
+      "name": "skirt_petal_2",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005772,
+      "rect": [
+        0.238,
+        0.2588,
+        0.334,
+        0.3372
+      ]
+    },
+    {
+      "name": "skirt_petal_3",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005234,
+      "rect": [
+        0.3476,
+        0.2588,
+        0.4436,
+        0.3372
+      ]
+    },
+    {
+      "name": "skirt_petal_4",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.000559,
+      "rect": [
+        0.4572,
+        0.2588,
+        0.5532,
+        0.3372
+      ]
+    },
+    {
+      "name": "skirt_petal_5",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005139,
+      "rect": [
+        0.0188,
+        0.1668,
+        0.1148,
+        0.2452
+      ]
+    },
+    {
+      "name": "skirt_petal_6",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005703,
+      "rect": [
+        0.1284,
+        0.1668,
+        0.2244,
+        0.2452
+      ]
+    },
+    {
+      "name": "skirt_petal_7",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005293,
+      "rect": [
+        0.238,
+        0.1668,
+        0.334,
+        0.2452
+      ]
+    },
+    {
+      "name": "skirt_petal_8",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005703,
+      "rect": [
+        0.3476,
+        0.1668,
+        0.4436,
+        0.2452
+      ]
+    },
+    {
+      "name": "skirt_petal_9",
+      "role": "gown_petal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0005139,
+      "rect": [
+        0.4572,
+        0.1668,
+        0.5532,
+        0.2452
+      ]
+    },
+    {
+      "name": "root_leg_0",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0004617,
+      "rect": [
+        0.5828,
+        0.2588,
+        0.6722,
+        0.3372
+      ]
+    },
+    {
+      "name": "root_leg_1",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0004623,
+      "rect": [
+        0.6858,
+        0.2588,
+        0.7752,
+        0.3372
+      ]
+    },
+    {
+      "name": "root_leg_2",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0004969,
+      "rect": [
+        0.7888,
+        0.2588,
+        0.8782,
+        0.3372
+      ]
+    },
+    {
+      "name": "root_leg_3",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0004974,
+      "rect": [
+        0.8918,
+        0.2588,
+        0.9812,
+        0.3372
+      ]
+    },
+    {
+      "name": "root_leg_4",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0005214,
+      "rect": [
+        0.5828,
+        0.1668,
+        0.6722,
+        0.2452
+      ]
+    },
+    {
+      "name": "root_leg_5",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.000522,
+      "rect": [
+        0.6858,
+        0.1668,
+        0.7752,
+        0.2452
+      ]
+    },
+    {
+      "name": "root_leg_6",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0005161,
+      "rect": [
+        0.7888,
+        0.1668,
+        0.8782,
+        0.2452
+      ]
+    },
+    {
+      "name": "root_leg_7",
+      "role": "root_leg",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0005163,
+      "rect": [
+        0.8918,
+        0.1668,
+        0.9812,
+        0.2452
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 355.0,
+  "H": 174.0,
+  "dia": 113.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  393.0,
+  234.56
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    44.37,
+    174.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    50.37,
+    180.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    34.37,
+    164.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    44.37,
+    0,
+    88.75,
+    174.0
+   ],
+   "bleed_rect": [
+    41.37,
+    -3.0,
+    94.75,
+    180.0
+   ],
+   "safe_rect": [
+    49.37,
+    5.0,
+    78.75,
+    164.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    133.12,
+    0,
+    88.75,
+    174.0
+   ],
+   "bleed_rect": [
+    130.12,
+    -3.0,
+    94.75,
+    180.0
+   ],
+   "safe_rect": [
+    138.12,
+    5.0,
+    78.75,
+    164.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    221.87,
+    0,
+    88.75,
+    174.0
+   ],
+   "bleed_rect": [
+    218.87,
+    -3.0,
+    94.75,
+    180.0
+   ],
+   "safe_rect": [
+    226.87,
+    5.0,
+    78.75,
+    164.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    310.62,
+    0,
+    44.37,
+    174.0
+   ],
+   "bleed_rect": [
+    307.62,
+    -3.0,
+    50.37,
+    180.0
+   ],
+   "safe_rect": [
+    315.62,
+    5.0,
+    34.37,
+    164.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    355.0,
+    0,
+    8.0,
+    174.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    44.37,
+    0,
+    0.0,
+    174.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    133.12,
+    0,
+    0.0,
+    174.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    221.87,
+    0,
+    0.0,
+    174.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    310.62,
+    0,
+    0.0,
+    174.0
+   ]
+  }
+ ],
+ "cut_length_mm": 1074.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--dia",
+   "113.0",
+   "--h",
+   "174.0",
+   "--title",
+   "retail/sunpogo-cooler-cans · Checkout cooler cans",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-orange-dieline.svg"
+  ]
+ }
+}

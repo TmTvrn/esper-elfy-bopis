@@ -1,0 +1,490 @@
+{
+ "job_id": "retail/turbo-slug-pocket-racer",
+ "title": "Turbo Puff racer",
+ "board": "track",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton (window)",
+ "package_format": "carton",
+ "package_mm": [
+  300.0,
+  250.0,
+  150.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 250.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": "64.9,132.5,166.2,100.0",
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   945.0,
+   699.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     190.0,
+     150.0,
+     250.0
+    ],
+    "bleed_rect": [
+     12.0,
+     187.0,
+     156.0,
+     256.0
+    ],
+    "safe_rect": [
+     20.0,
+     195.0,
+     140.0,
+     240.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     165.0,
+     190.0,
+     300.0,
+     250.0
+    ],
+    "bleed_rect": [
+     162.0,
+     187.0,
+     306.0,
+     256.0
+    ],
+    "safe_rect": [
+     170.0,
+     195.0,
+     290.0,
+     240.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     465.0,
+     190.0,
+     150.0,
+     250.0
+    ],
+    "bleed_rect": [
+     462.0,
+     187.0,
+     156.0,
+     256.0
+    ],
+    "safe_rect": [
+     470.0,
+     195.0,
+     140.0,
+     240.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     615.0,
+     190.0,
+     300.0,
+     250.0
+    ],
+    "bleed_rect": [
+     612.0,
+     187.0,
+     306.0,
+     256.0
+    ],
+    "safe_rect": [
+     620.0,
+     195.0,
+     290.0,
+     240.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     615.0,
+     40.0,
+     300.0,
+     150.0
+    ],
+    "bleed_rect": [
+     612.0,
+     37.0,
+     306.0,
+     156.0
+    ],
+    "safe_rect": [
+     620.0,
+     45.0,
+     290.0,
+     140.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     616.5,
+     0.0,
+     297.0,
+     40.0
+    ],
+    "bleed_rect": [
+     613.5,
+     -3.0,
+     303.0,
+     46.0
+    ],
+    "safe_rect": [
+     621.5,
+     5.0,
+     287.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     165.0,
+     440.0,
+     300.0,
+     150.0
+    ],
+    "bleed_rect": [
+     162.0,
+     437.0,
+     306.0,
+     156.0
+    ],
+    "safe_rect": [
+     170.0,
+     445.0,
+     290.0,
+     140.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     166.5,
+     590.0,
+     297.0,
+     40.0
+    ],
+    "bleed_rect": [
+     163.5,
+     587.0,
+     303.0,
+     46.0
+    ],
+    "safe_rect": [
+     171.5,
+     595.0,
+     287.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "rrect",
+    "kind": "die-cut",
+    "bbox": [
+     229.9,
+     322.5,
+     166.2,
+     100.0
+    ],
+    "points": [
+     [
+      390.1,
+      322.5
+     ],
+     [
+      391.65,
+      322.7
+     ],
+     [
+      393.1,
+      323.3
+     ],
+     [
+      394.34,
+      324.26
+     ],
+     [
+      395.3,
+      325.5
+     ],
+     [
+      395.9,
+      326.95
+     ],
+     [
+      396.1,
+      328.5
+     ],
+     [
+      396.1,
+      416.5
+     ],
+     [
+      395.9,
+      418.05
+     ],
+     [
+      395.3,
+      419.5
+     ],
+     [
+      394.34,
+      420.74
+     ],
+     [
+      393.1,
+      421.7
+     ],
+     [
+      391.65,
+      422.3
+     ],
+     [
+      390.1,
+      422.5
+     ],
+     [
+      235.9,
+      422.5
+     ],
+     [
+      234.35,
+      422.3
+     ],
+     [
+      232.9,
+      421.7
+     ],
+     [
+      231.66,
+      420.74
+     ],
+     [
+      230.7,
+      419.5
+     ],
+     [
+      230.1,
+      418.05
+     ],
+     [
+      229.9,
+      416.5
+     ],
+     [
+      229.9,
+      328.5
+     ],
+     [
+      230.1,
+      326.95
+     ],
+     [
+      230.7,
+      325.5
+     ],
+     [
+      231.66,
+      324.26
+     ],
+     [
+      232.9,
+      323.3
+     ],
+     [
+      234.35,
+      322.7
+     ],
+     [
+      235.9,
+      322.5
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     190.0,
+     15.0,
+     250.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 4219.97,
+  "crease_length_mm": 2800.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(300.0,250.0,150.0, window='64.9,132.5,166.2,100.0')"
+  }
+ },
+ "window_spec": "64.9,132.5,166.2,100.0",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#1d0d0c"
+ },
+ "dominant_colour": "#1d0d0c",
+ "edge_colour": "#1d0d0c",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/face.png",
+   "sha256": "cf85efaf2b6c85dca6ec966b266fc1f9f909c7290ef3e6be8f8a52fe9c5308a5",
+   "px": [
+    1088,
+    1342
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/type.svg",
+  "sha256": "a39528a9016ddb5490baca5bedecf996c2a65525b47fdf2b3252b9b2c056cb5f",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "945 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ],
+ "copy": {
+  "blurb": "A pocket racer with a puff of speed. Step left and Turbo Puff takes off.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×250×150 game mm",
+  "report": {
+   "job_id": "retail/turbo-slug-pocket-racer",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.078,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

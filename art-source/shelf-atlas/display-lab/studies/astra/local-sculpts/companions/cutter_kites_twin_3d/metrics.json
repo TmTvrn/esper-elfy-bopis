@@ -1,0 +1,147 @@
+{
+  "id": "cutter_kites_twin_3d",
+  "name": "The Cutter Kites · Violet Eye",
+  "family": "gale",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "kites": [
+      {
+        "eye": "v",
+        "at": [
+          0,
+          10.203388449411927,
+          0
+        ],
+        "roll": 96.4562048180957,
+        "yaw": 35,
+        "twist": 0,
+        "blade": {
+          "d": [
+            0.8937007903129088,
+            0.38670565315041316,
+            -0.22750304440950775
+          ],
+          "n": [
+            -0.12616410881077073,
+            0.7032120683696013,
+            0.6996966518051457
+          ],
+          "root": [
+            4.6,
+            0,
+            0
+          ],
+          "knuckle": 0.6,
+          "curve": 6,
+          "twist": 18,
+          "ghosts": [
+            [
+              [
+                0.7494427621283275,
+                0.4584398262438507,
+                -0.47766983577254585
+              ],
+              [
+                0.027955801612417674,
+                0.6989246208746375,
+                0.7146487581262921
+              ],
+              7
+            ]
+          ]
+        }
+      }
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -5.266775996418923,
+      -1.5442658113331245,
+      -12.967119569969437
+    ],
+    "hi": [
+      30.05114530197732,
+      24.730216758838097,
+      6.335414226266976
+    ],
+    "origin": [
+      12.3921846527792,
+      -1.5442658113331245,
+      -3.3158526718512307
+    ],
+    "scale": 35.31792129839624
+  },
+  "nodes": [
+    {
+      "name": "cutter_kites_twin_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "cutter_kites_twin_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "cutter_kites_twin_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "cutter_kites_twin_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.27326273384807886
+    ],
+    "max": [
+      0.500015259254738,
+      0.7439497054963835,
+      0.27326273384807886
+    ],
+    "dimensions": [
+      1,
+      0.7439497054963835,
+      0.5465254676961577
+    ]
+  },
+  "sites": [
+    {
+      "key": "kite",
+      "name": "Jet Kites",
+      "level": 0,
+      "department": "26",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.905
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "3b2f1e4e438d6f5c2381d634d749e648892c3f1c2454027f3e195361147f1bf4",
+    "bytes": 14092,
+    "vertices": 680,
+    "triangles": 748,
+    "shellTriangles": 120
+  },
+  "full": {
+    "sha256": "f4665c82a6272b4c60a0a2b7196b0b602f568d38ff4155b9a7cba82c37d49481",
+    "bytes": 40752,
+    "vertices": 1864,
+    "triangles": 2878,
+    "shellTriangles": 240
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "80e8dbdb9540c3eaf620224756ff5270b85871ba0abad39782836c9fa80d403e",
+    "bytes": 38520,
+    "vertices": 1778,
+    "triangles": 2678,
+    "shellTriangles": 240
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/type.svg",
+  "output_size": [
+    449.24,
+    449.24
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Melt",
+    "House",
+    "ICE CREAM"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/type-spec.json",
+  "spec_sha256": "39c618d7f898626308d0897184b9776dca35f4b906eb2eb4a792fda8925cc90e",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b",
+      "pixels": [
+        1344,
+        756
+      ]
+    }
+  ],
+  "proposed_use": "Ice cream counter",
+  "board": "food",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/melt-house-counter.txt",
+  "notes": "Chocolate script Melt House on ivory with the red ICE CREAM plaque line. Script approximated with Caladea bold italic.",
+  "job_id": "retail/melt-house-counter",
+  "placement": {
+    "board": "food",
+    "title": "Ice cream counter",
+    "note": null
+  }
+}

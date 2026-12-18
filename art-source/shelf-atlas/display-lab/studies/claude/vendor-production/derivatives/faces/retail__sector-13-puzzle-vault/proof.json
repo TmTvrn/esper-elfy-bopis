@@ -1,0 +1,24 @@
+{
+  "job_id": "retail/sector-13-puzzle-vault",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+  "neighbors": [
+    "derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
+    "derivatives/faces/gear__bloblight-lamp-pair/face.png"
+  ],
+  "neighbor_source": "other-jobs",
+  "output_px": [
+    1730,
+    798
+  ],
+  "status": "ready",
+  "worker": "W2"
+}

@@ -1,0 +1,33 @@
+job_id	status	template	package_mm	flags
+gear/arc-forge-hoverboard	ready	carton	800x300x280	face-is-banner
+gear/asphalt-jelly-splat-course	ready	blister	300x280x30	
+gear/blue-basin-tide-puzzle	ready	carton	200x200x60	
+gear/blueberry-current-sail-racer	ready	carton	468x400x200	
+gear/bramblepop-step-trail	ready	carton	417x538x227	
+gear/break-form-block-wall	ready	carton	323x271x370	
+gear/chargepoint-mini-packs	ready	blister	180x260x40	atlas-window-filled
+gear/foamline-foam-track	ready	carton (window)	300x271x370	atlas-window-filled
+gear/gloss-garage-shell-kit	ready	blister	220x300x40	window-approx-G,atlas-window-filled
+gear/ponderosa-trail-ride	skip-not-boxed		1500x900x500	format-loose
+gear/radbug-remote-runner	ready	carton (window)	361x330x227	atlas-window-filled
+gear/three-aces-splash-targets	ready	carton	400x400x150	
+gear/three-aces-water-blaster	ready	carton	500x300x150	
+gear/zoomkin-hover-scooter	ready	carton	1000x400x300	face-is-banner
+retail/sunclub-splash-stencils	ready	blister	220x300x40	
+retail/tumbletub-floating-rings	ready	carton	399x453x150	
+retail/turbo-slug-pocket-racer	ready	carton (window)	300x250x150	atlas-window-filled
+studies/reset-game-counter	ready	carton	900x350x290	
+toys/bedrock-structural-bridge	ready	carton (window)	323x271x370	atlas-window-filled
+toys/c-and-b-bolt-crew-claws	ready	carton (window)	707x661x360	atlas-window-filled
+toys/clickle-lab-grabber	ready	carton	242x330x227	
+toys/dirt-angel-trail-racer	ready	blister	300x280x30	atlas-window-filled
+toys/fuzion-phase-core	ready	blister	290x280x30	face-role-back
+toys/lift-load-stack-shift	ready	carton (window)	480x360x240	atlas-window-filled
+toys/lk-automotive-link-kit	ready	carton	170x300x110	
+toys/men-over-boys-cargo-sling	ready	carton	480x360x240	
+toys/mobile-mechanic-bench	ready	carton (window)	400x300x160	atlas-window-filled
+toys/night-owl-veyr-scout	ready	carton	600x345x400	
+toys/noco-salvage-truck	ready	carton (window)	707x661x360	atlas-window-filled
+toys/recycling-ron-scrap-snap	ready	carton	480x360x240	
+toys/romeos-cut-grade	ready	carton	480x360x240	
+toys/to-gt-loop-hauler	ready	carton	480x360x240	

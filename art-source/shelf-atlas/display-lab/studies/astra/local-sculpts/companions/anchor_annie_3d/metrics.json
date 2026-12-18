@@ -1,0 +1,154 @@
+{
+  "id": "anchor_annie_3d",
+  "name": "Anchor Annie",
+  "family": "tide",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "sq": 1,
+    "lean": 2,
+    "nod": 4,
+    "turn": -14,
+    "tilt": 2.2585698935801415,
+    "hands": {
+      "R": [
+        -13.5,
+        15.5,
+        4
+      ],
+      "L": [
+        13.5,
+        15.5,
+        3.5
+      ]
+    },
+    "hook": {
+      "R": [
+        -0.35,
+        -1,
+        -0.25
+      ],
+      "L": [
+        0.35,
+        -1,
+        -0.25
+      ]
+    },
+    "flukes": {
+      "R": [
+        0,
+        0,
+        1
+      ],
+      "L": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eyes": "cross",
+    "look": [
+      -0.6,
+      0.15
+    ],
+    "mouth": "pout",
+    "blush": 0.8,
+    "frill": 0.25,
+    "wave": 0,
+    "anem": 0,
+    "tail": 0,
+    "feet": {
+      "R": [
+        -7,
+        0,
+        0.5
+      ],
+      "L": [
+        7,
+        0,
+        -0.5
+      ]
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -25.91622470950527,
+      -1.3204187624284118,
+      -18.744710369827263
+    ],
+    "hi": [
+      25.91622470950527,
+      45.03289195844851,
+      13.9234181234178
+    ],
+    "origin": [
+      0,
+      -1.3204187624284118,
+      -2.4106461232047316
+    ],
+    "scale": 51.83244941901054
+  },
+  "nodes": [
+    {
+      "name": "anchor_annie_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "anchor_annie_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.315134128849147
+    ],
+    "max": [
+      0.500015259254738,
+      0.8942838831751457,
+      0.315134128849147
+    ],
+    "dimensions": [
+      1,
+      0.8942838831751457,
+      0.630268257698294
+    ]
+  },
+  "sites": [
+    {
+      "key": "divers",
+      "name": "Wreck Divers",
+      "level": 1,
+      "department": "02",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.79
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "22e79bde75d7d9191010b68bc51f435f74cf3b6ebd8588729d93a08f425f0330",
+    "bytes": 141944,
+    "vertices": 7921,
+    "triangles": 7622,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "26315a0bc10998f26f3d4803041b0628616e6261e8052ada3cab35a385e81105",
+    "bytes": 169544,
+    "vertices": 9517,
+    "triangles": 9025,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "f60b9cda812975b5b2b9a823a0e38e0339546873dc2ca9e9f2717521f0c77cff",
+    "bytes": 167528,
+    "vertices": 9408,
+    "triangles": 8907,
+    "shellTriangles": 0
+  }
+}

@@ -1,0 +1,118 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dieline.json",
+   "sha256": "44240ad4fbd5334b47d27c883d6577ba27530a5b1dd81bd511257285e754375c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dressed.svg",
+   "sha256": "2cebaa25e902a4562bb9004ba64a6cba1a50ef4fc9892fcb4df3197f2907c43f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-side-outlined.svg",
+   "sha256": "bcb3016dd21d47d6e2fafff243feeaa6591a0042156e466a8108aff209c28ee3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-back-live.svg",
+   "sha256": "0b3d0f41c1dc23efe1ac63cf4fdd55cf89ebb1ae530d7877a44b56770327cc06"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "59b013f1ba4139a18cd57324bc937f0c0c5daec8cda616e63087c73592155fb8",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5311,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.531 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.003906,
+    0.446777,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.503906,
+    0.446777,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": true
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "bubble_depth": 279.65,
+   "flange": 10.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dressed.svg (art layer only, rasterised at 3 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-atlas.png",
+   "--status",
+   "ready"
+  ],
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-atlas.png"
+}

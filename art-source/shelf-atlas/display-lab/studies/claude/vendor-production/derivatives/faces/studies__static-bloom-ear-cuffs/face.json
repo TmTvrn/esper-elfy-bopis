@@ -1,0 +1,55 @@
+{
+  "job_id": "studies/static-bloom-ear-cuffs",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+  "master": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "branch": "codex/vendor-production",
+    "commit": "de2c979f",
+    "ref": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "sha256": "dacc55e9b8e7e21b4c774a385a5f3252f8c9c942558baedc0f459b587c432cd9",
+    "size": [
+      1122,
+      1402
+    ],
+    "prompt": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt",
+    "record": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.json"
+  },
+  "edition": "Comet (approved; replaces the four-petal edition, archived at art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__static-bloom-ear-cuffs__four-petal/)",
+  "status": "ready",
+  "worker": "static-bloom-comet",
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py",
+    "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py"
+  },
+  "output_size": [
+    1096,
+    617
+  ],
+  "alpha": true,
+  "face": "Comet badge (title patch, top of the master)",
+  "crop_rect": [
+    0,
+    0,
+    1122,
+    640
+  ],
+  "method": "crop above the clear gap at y≈630, then tools/cutout.py --mode flat --pad 8 (navy cyclorama keyed out; the badge is enclosed by its neon rim so the dark plate stays); straight alpha",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.748,
+    "fringe": null,
+    "halo_ratio": 0.33,
+    "alpha_coverage": null,
+    "bbox": [
+      19,
+      23,
+      1080,
+      601
+    ]
+  },
+  "placement": {
+    "board": "charms",
+    "fixture": "Charmbar shared charm rail",
+    "title": "Light-up ear cuffs"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<!--LICENSE-->
+<title>Sludge Wink · The Wonder Wheel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:540 16px/1.5 system-ui,sans-serif;background:#170d25;color:#fff2d8}
+button{font:inherit;cursor:pointer;border:0;background:#412157;color:#f6deff;border:1px solid #ffdcf62d;white-space:nowrap;
+ font-size:clamp(13px,1vw,23px);font-weight:725;letter-spacing:-.018em;padding:.77em 1.62em;border-radius:90px}
+button:hover:not([disabled]){filter:brightness(1.19)}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff7f0;outline-offset:4px}
+button[aria-pressed=true]{color:#270834;background:#ff87ca}
+button[disabled]{cursor:default;opacity:.71}
+main{isolation:isolate;position:relative;overflow:hidden;height:100svh;min-height:670px;display:grid;align-items:center;
+ background:radial-gradient(ellipse at 69% 53%,#a72f89,#521356 34%,#2c103e 66%,#1d0d2f)}
+header{position:absolute;top:5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;z-index:3}
+header div,nav{display:flex;gap:9px;align-items:center}
+header div{text-transform:uppercase;letter-spacing:.145em;font-size:clamp(11px,.83vw,19px);font-weight:820;color:#fbd8ff}
+b{color:#d1ff32}
+section{margin-left:6vw;width:30vw;position:relative;z-index:2;padding-top:.8vw}
+img{width:min(22vw,36vh);margin-left:-.55vw;display:block;filter:drop-shadow(0 .55em .68em #16042166)}
+h1{font-size:clamp(26px,2.74vw,78px);line-height:1.04;letter-spacing:-.063em;font-weight:920;margin:.76em 0 .42em}
+p{max-width:31ch;min-height:4.5em;margin:0 0 1.31em;font-size:clamp(16px,1.385vw,39px);color:#ffdeff}
+#toy{position:absolute;top:13%;right:1.1%;width:63%;height:69%;touch-action:none;cursor:grab;z-index:1}
+#toy:active{cursor:grabbing}
+footer{position:absolute;right:4%;bottom:6%;width:57%;display:flex;justify-content:center;gap:6px}
+footer button{background:#240634a6}
+footer button:first-child,footer button:last-child{width:3.35em;padding:.72em 0}
+#swap,#actions button{background:#cbfc22;box-shadow:0 5px #739719,0 10px 24px #0c08197d;color:#271133;
+ font-weight:820;font-size:clamp(15px,1.28vw,26px);display:inline-flex;align-items:center;gap:2em;padding:.84em 1.49em}
+#swap span{font-size:1.4em;line-height:.9}
+#actions{display:flex;gap:.7em}
+#actions button{gap:.7em;padding:.84em 1.14em}
+#pour{background:#ff63b9!important;box-shadow:0 5px #b61b75,0 10px 24px #0c08197d!important}
+aside{display:flex;gap:2.12em;margin-bottom:clamp(21px,2.1vw,59px)}
+aside span{display:grid;font-size:clamp(11px,1vw,22px);color:#ffdfec;letter-spacing:.12em;text-transform:uppercase}
+strong{font-size:1.53em;letter-spacing:-.045em;text-transform:none;color:#d7ff1e;font-weight:900}
+aside span+span strong{color:#ff7ac5}
+main.play #swap{display:inline-flex;margin-top:1.1em;background:none;box-shadow:none;color:#ffccf9;padding:.42em .15em;text-decoration:underline;text-underline-offset:5px}
+main.play aside,main:not(.play) #actions{display:none}
+main.play #swap span{display:none}
+kbd{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;color:inherit;background:#2e0b2924;border-radius:6px;font:inherit;font-size:.82em}
+@media(max-width:990px) and (min-aspect-ratio:11/10){
+ section{width:34vw}#actions button{font-size:13px}#toy{right:0;width:61%}
+ h1{font-size:3vw}p{font-size:15px}
+}
+@media(max-aspect-ratio:11/10){
+ main{min-height:654px;display:block;text-align:center;background:radial-gradient(ellipse at 49% 36%,#a72f89,#521356 37%,#331141 67%,#1d0d2f)}
+ header{inset:2% 4% auto}header div{font-size:10px;gap:4px}
+ header div span,header b{display:none}
+ nav{gap:4px}nav button{font-size:12px;padding:.73em 1em}
+ section{display:contents}
+ img{position:absolute;top:8%;left:50%;height:12.7%;width:auto;transform:translateX(-50%);margin:0}
+ #toy{top:20.8%;right:0;left:0;width:100%;height:34%}
+ footer{top:56%;bottom:auto;left:0;width:100%;gap:5px}
+ footer button{font-size:13px;padding:.65em 1.14em}
+ footer button:first-child,footer button:last-child{width:2.6em}
+ .details{position:absolute;top:63%;width:100%;padding:0 3%;display:flex;flex-direction:column;align-items:center}
+ h1{font-size:clamp(24px,6.4vw,50px);margin:.32em 0}
+ p{font-size:clamp(14px,3.4vw,24px);min-height:2.8em;max-width:39ch;margin-bottom:1em}
+ aside{margin-bottom:1.27em}
+ #actions{justify-content:center}
+ #swap,#actions button{font-size:clamp(14px,3.7vw,22px)}
+}
+@media(max-height:610px) and (min-aspect-ratio:11/10){
+ main{min-height:360px}
+ header{top:3%;left:4%;right:4%}header div{font-size:10px}
+ footer{bottom:3%}
+ footer button,nav button{padding:.5em .93em;font-size:12px}
+ section{margin-left:4%;width:35%;padding-top:7%}
+ section img{height:21vh;width:auto}
+ h1{margin:.28em 0;font-size:23px}
+ p{font-size:13px;min-height:0;margin-bottom:8px}
+ aside{gap:1.32em;margin-bottom:10px}
+ aside span{font-size:9px}aside strong{font-size:13px}
+ #swap,#actions button{font-size:12px;padding:.62em 1.12em}
+ main.play #swap{margin-top:.78em}
+}
+@media(max-height:710px) and (max-aspect-ratio:11/10){
+ .details{top:62.6%}aside{margin-bottom:.92em}p{margin-bottom:.76em}
+ #swap,#actions button{padding:.72em 1.2em}
+}
+</style>
+</head><body><main>
+<header><div>Gloop Lab <b>✦</b><span>The Wonder Wheel</span></div>
+<nav aria-label="Audio and motion"><button id="sound" aria-pressed="false">Sound off</button>
+<button id="motion">Motion on</button></nav></header>
+<canvas id="toy" tabindex="0" aria-label="Drag the toy or use arrow keys to turn it"></canvas>
+<section><img src="LOGO" alt="Sludge Wink"><div class="details">
+<h1>Twin-Well Goo Kit</h1>
+<p role="status">Turn the kit to see the two windows and follow each tear strip over the lid.</p>
+<aside><span><strong>110 mL</strong>Wet ooze</span><span><strong>75 g</strong>Dry mix</span></aside>
+<div id="actions" role="group" aria-label="Try the wells"><button id="pop">Wet · Pop <kbd>1</kbd></button><button id="pour">Dry · Pour <kbd>2</kbd></button></div>
+<button id="swap"><span>→</span> Try the wells</button></div></section>
+<footer aria-label="Turntable"><button id="prev" aria-label="Turn left">←</button>
+<button id="front">Front</button><button id="top">Above</button>
+<button id="next" aria-label="Turn right">→</button></footer>
+</main><script>/*TOY*/</script></body></html>

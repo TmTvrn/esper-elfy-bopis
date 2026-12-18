@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "COAT / FIELD",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/mark.png",
+    "commit": null,
+    "sha256": "cde9406d0ce1c45d63e92e967bf634b0303d07b1f6006ea94712241082827226",
+    "bytes": 866224,
+    "width": 595,
+    "height": 682,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:47Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 223992,
+      "sha256": "161b938b7f61eff003099b8a492400170cdff27173ac6355406464eb93949493",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        65,
+        0,
+        893,
+        1024
+      ],
+      "uv": [
+        0.063477,
+        0.0,
+        0.935547,
+        1.0
+      ],
+      "aspect_h_over_w": 1.146697
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1533004,
+      "sha256": "e30396a93beeb7611c0f2e52fcadb06dcf7c95b63035cc2bcee1fde0b868dac0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        65,
+        0,
+        893,
+        1024
+      ],
+      "uv": [
+        0.063477,
+        0.0,
+        0.935547,
+        1.0
+      ],
+      "aspect_h_over_w": 1.146697
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 79196,
+      "sha256": "19403dd26bdf9e6f490df21d2a7cff0371af23f3e9f03b1aae9860ca074cd399",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        32,
+        0,
+        447,
+        512
+      ],
+      "uv": [
+        0.0625,
+        0.0,
+        0.935547,
+        1.0
+      ],
+      "aspect_h_over_w": 1.145414
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    595,
+    682
+  ],
+  "job_id": "gear/coat-field-folding-room",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Folding paint room"
+  }
+}

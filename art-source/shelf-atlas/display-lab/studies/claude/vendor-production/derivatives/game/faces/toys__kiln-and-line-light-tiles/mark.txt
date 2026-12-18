@@ -1,0 +1,21 @@
+Kiln & Line
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Kiln & Line (toys/kiln-and-line-light-tiles), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/kiln-and-line-light-tiles
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-scene.png
+
+Prompt
+Photograph one serenely luminous boxed lantern craft kit against a charcoal sweep. Square composition, viewpoint just slightly above and to one side so the whole deep carton and its fine edge folds show, with a quiet margin on every side. Borrow the undulating window contour from image two, the amber and cobalt glass from both references. No humans or website.
+
+Exceptional understated dark teal fiberboard, one enormous organic rippling die-cut window occupying the right two thirds of the carton. The window edge is like the outline of a pool from above, its narrow burnished brass inner line catching light. On the left, a narrow, tall ivory enamel plaque with a rippling silhouette dressed in narrow flares of amber and cobalt. Match image one's remarkable tapering, stretched, ink-black hand-lettering tipped with glass droplets. Just three successive lines “Kiln” / “&” / “Line”, with the ampersand in luminous amber and no other descriptor or print. 
+
+Behind the opening, a working tabletop lantern. Two translucent rounded-square resin tiles stand nearly upright in successive, separate, circular rotating sockets just above a warm slit of light in a low walnut oval base. Slim brass knurled rims are slightly offset and independently accessible. Front tile: one sweeping transparent cobalt wave captured in water-clear resin. Rear tile: a slow honey-amber spiral. Angle them slightly apart so you can trace the full beveled edge of each. Let the light shine through both colors to project one enchanting intersection of blue and amber bands onto the warm ivory interior backing card. Focus on those refracted ribbons, soft caustics, polished clear edges and subtle thickness, with a few minuscule air bubbles catching pinpoints of light. Refined editorial product photography. No extra components, hands, animal shapes, people, showroom scene, slogan, button, other text or iconography.
+
+Original master · 1254 × 1254 px · native, no upscaling

@@ -1,0 +1,20 @@
+{
+  "job_id": "studies/gritvow-sweepvolt",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077",
+  "face_in_proof": "face.png",
+  "neighbors": [
+    "gear__abes-habitat-tiles/face.png",
+    "gear__arc-forge-hoverboard/face.png",
+    "gear__arrowhead-ranch-trail-shelter/face.png",
+    "gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W11"
+}

@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/type-outlined.svg",
+  "output_size": [
+    551.85,
+    172.95
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "DAYTIDE",
+    "Twin scents"
+  ],
+  "spec": {
+    "name": "daytide",
+    "lines": [
+      {
+        "text": "Daytide",
+        "size": 88,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#123a4a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Twin scents",
+        "size": 36,
+        "tracking": 0.04,
+        "case": "as-is",
+        "fill": "#123a4a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Tide-blue serif capitals over a small serif line, as hot-stamped on the sleeve.",
+      "job": "retail/daytide-scent-pair",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "vendors"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#c99a62",
+      "stroke": "#a77a46",
+      "stroke_width": 2,
+      "rx": 4
+    }
+  },
+  "spec_sha256": "883940c68822ef305d6cde4084aa6e68dea81685ff4a5be8237f5549ca1bf36f",
+  "sources": [],
+  "proposed_use": null,
+  "board": "vendors",
+  "prompt": null,
+  "notes": "Tide-blue serif capitals over a small serif line, as hot-stamped on the sleeve.",
+  "job_id": "retail/daytide-scent-pair",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99"
+}

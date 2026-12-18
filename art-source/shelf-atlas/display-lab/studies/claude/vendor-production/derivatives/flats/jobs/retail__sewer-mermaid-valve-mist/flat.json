@@ -1,0 +1,106 @@
+{
+ "job_id": "retail/sewer-mermaid-valve-mist",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "bottle",
+ "package_mm_WxHxD": [
+  90.0,
+  160.0,
+  90.0
+ ],
+ "template": "label --dia 90.0 --w 282.74 --h 80",
+ "label_height_mm": 80,
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face-2.png",
+   "sha256": "1386293db2ac72c4b02f139e30b33c5e505b9976d46a1db756269f01f34d5922",
+   "px": [
+    653,
+    729
+   ],
+   "role": "front",
+   "panel": "right (label back-of-pack copy panel)"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face.png",
+   "sha256": "379c90337d1089d77236f2a5afc67a1bed864d5b9fc5558740d6d2a3aa33659a",
+   "px": [
+    915,
+    318
+   ],
+   "role": "wrap",
+   "panel": "front"
+  }
+ ],
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/type.svg",
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#162423",
+  "front_letterbox_edge": "#22252d",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 14.07,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "front: lettering band above the face (name kept out of the lower third)",
+  "label: back-of-pack copy on the RIGHT quadrant; the two BACK halves carry the seam flood"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Turn the little orange valve and a fine Drainlight mist drifts out. Pipe dreams, bottled.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 90×160×90 game mm",
+  "report": {
+   "job_id": "retail/sewer-mermaid-valve-mist",
+   "template": "label",
+   "removed": 14,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 60.7
+    },
+    "left": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 60.7
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 12.6062,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

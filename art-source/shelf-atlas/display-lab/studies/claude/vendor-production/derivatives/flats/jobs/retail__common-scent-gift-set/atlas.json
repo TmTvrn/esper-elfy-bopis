@@ -1,0 +1,178 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/dieline.json",
+   "sha256": "7003feca41af7903f3511dced569fa97552c06acb8c154e538c5ae79d202a8bd",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/flat.svg",
+   "sha256": "2eb2558620b87497e0e423af3827ab606a6a46e7d65904f0c432371b740a42cf",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face-2.png",
+   "sha256": "568e984bdc9ccbdc73d42c521631ab8ce7ca7c375a003b103ce06cdd1abb2ce0",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face.png",
+   "sha256": "e9ecce8abae8f300d266041a58c10322ce86a1b75f1b7c874d70f7a632a7ba62",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "08a3ef3f57b744e2fe16afbf3f7d7ee8f965cc115e9649c0d1a69dbce294ccf3",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 13.4467,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 13.447 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    950,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    75.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.467773,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.467773,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    974,
+    8,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.475586,
+    0.003906,
+    0.939941,
+    0.496094
+   ],
+   "uv_gl": [
+    0.475586,
+    0.503906,
+    0.939941,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.468262,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.468262,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    975,
+    1032,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.476074,
+    0.503906,
+    0.94043,
+    0.996094
+   ],
+   "uv_gl": [
+    0.476074,
+    0.003906,
+    0.94043,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 75.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:36:03Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

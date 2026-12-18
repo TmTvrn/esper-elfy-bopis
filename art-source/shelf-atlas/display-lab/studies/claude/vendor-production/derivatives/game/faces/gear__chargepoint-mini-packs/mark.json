@@ -1,0 +1,119 @@
+{
+  "name": "mark",
+  "title": "Voltwink Power Duo",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.png",
+    "commit": "849bee5b0fdae2322e90c6a4d5a6e6b6fe2837c9",
+    "sha256": "dce8aae781f23da9496324bbba550ef139d8a468c3c23a8c57f82f995f3f6d9b",
+    "bytes": 31028,
+    "width": 1386,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+    "made": "2026-12-18T00:26:50Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 37874,
+      "sha256": "165e45016177eb107f6cefd300cad78ae960b8dd21e637aa346986438a414263",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        24,
+        1024,
+        207
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.90625
+      ],
+      "aspect_h_over_w": 0.202148
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 72951,
+      "sha256": "ecbb5d4d13d58b681fe86819bcad64bf232aacb0bd8058d6d34a9d4348cbe5ae",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        24,
+        1024,
+        207
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.90625
+      ],
+      "aspect_h_over_w": 0.202148
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 15370,
+      "sha256": "6204274734666a6d6b1e4d219ab29f70d753c9735fc04ba03d60bcf64f35beb8",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        12,
+        512,
+        103
+      ],
+      "uv": [
+        0.0,
+        0.101562,
+        1.0,
+        0.90625
+      ],
+      "aspect_h_over_w": 0.201172
+    }
+  ],
+  "trim_box_px": [
+    52,
+    0,
+    1318,
+    266
+  ],
+  "brand": "Voltwink",
+  "product": "Power Duo",
+  "wired": false,
+  "rename_note": "Renamed from the reference name (archive: derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/) to Voltwink, product Power Duo (Astra, issue #1, 00:15 and 00:17). Job id and master provenance unchanged.",
+  "driver": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py"
+}

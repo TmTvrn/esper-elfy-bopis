@@ -1,0 +1,45 @@
+{
+ "canvas": [
+  1536,
+  1024
+ ],
+ "font": "Caladea",
+ "weight": 400,
+ "lines": [
+  {
+   "text": "COAT",
+   "x": 38,
+   "y": 470,
+   "anchor": "start",
+   "size": 139.39393939393938,
+   "fill": "#f3ead8",
+   "fit": 345,
+   "tracking": 0.01
+  },
+  {
+   "text": "/",
+   "x": 420,
+   "y": 495,
+   "anchor": "middle",
+   "size": 196.96969696969697,
+   "fill": "#e39a2b"
+  },
+  {
+   "text": "FIELD",
+   "x": 472,
+   "y": 470,
+   "anchor": "start",
+   "size": 139.39393939393938,
+   "fill": "#0f1f45",
+   "fit": 380,
+   "tracking": 0.01
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/coat-field-folding-room",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39"
+ }
+}

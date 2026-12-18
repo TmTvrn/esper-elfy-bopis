@@ -1,0 +1,74 @@
+{
+ "job_id": "retail/windveil-makers",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "hang tag",
+ "carrier_reason": "Folding fan in a sleeve, hung: hang tag with the vortex mark and plaque; the fan face goes on the back.",
+ "package_format_spec": "hang 200x480x40",
+ "carrier_mm": {
+  "W": 60,
+  "H": 112
+ },
+ "provisional_size": true,
+ "holes": [
+  "hang tag: Ø5 mm punched hole centred 30,7 mm and a 10 × 1.6 mm string slot centred 30,13 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#202429",
+ "back_copy": {
+  "text": "Open the dark pleats all the way and a turquoise vortex appears at full spread.",
+  "words": 15,
+  "source": "windveil-makers_master.txt (Neon, codex/vendor-production@3fc7db0): pleated charcoal fabric, turquoise vortex only at full spread",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "60675453568c9cf30d0997b7e725bf4e2ac67699768ce56b10a171fb7aeb1043"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "6ac71302780e924072680327eeab7bec12a263c617ea70246b144dec15747ae2"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "aa011d19e94ca1b1caa02ecd8b2a7437440c89f1c06f9730f145ff0692d514c2"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "44e33ebfff824f37574bfd42a8c5bf8ccd3ee776f123e7560ee4ee99a19e460a"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

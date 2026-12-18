@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "milktooth-shadow Inside the coral carton",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-milktooth-shadow-face.png",
+  "commit": null,
+  "sha256": "ecc5fab693ca431bb99de47a58c420f26122afe9ee2ce3384d749a4bc04c301a",
+  "bytes": 8408597,
+  "width": 3976,
+  "height": 2006,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:11:59Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 152456,
+   "sha256": "0304d73134a5ebdf159f95049e27742fa264187e01711120b8a4d4643a230177",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    253,
+    1024,
+    517
+   ],
+   "uv": [
+    0.0,
+    0.248047,
+    1.0,
+    0.75293
+   ],
+   "aspect_h_over_w": 0.504883
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1029637,
+   "sha256": "59696e43bbf62277661c83d7f58682ee9706c8f392961884a3a81e76be7c3843",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    253,
+    1024,
+    517
+   ],
+   "uv": [
+    0.0,
+    0.248047,
+    1.0,
+    0.75293
+   ],
+   "aspect_h_over_w": 0.504883
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 150408,
+   "sha256": "b84a6652c99c9f77f39e6e56680fdd2cba57878681e8a4baaa9e87582dc7baae",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    253,
+    1024,
+    517
+   ],
+   "uv": [
+    0.0,
+    0.248047,
+    1.0,
+    0.75293
+   ],
+   "aspect_h_over_w": 0.504883
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 53336,
+   "sha256": "b3da7e4f648d7b6aae47d04a63d7ecbc17efaab7e6f6f63d5a198bb36864185d",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    127,
+    512,
+    258
+   ],
+   "uv": [
+    0.0,
+    0.248047,
+    1.0,
+    0.751953
+   ],
+   "aspect_h_over_w": 0.503906
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  3976,
+  2006
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

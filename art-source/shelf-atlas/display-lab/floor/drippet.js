@@ -1,3 +1,4 @@
+import {packedCube} from './packed-cube.js'
 // Drippet, Gallery 14. A private cast study based on casting/refs/wax_wailer.jpg.
 // Dimensions here are millimetres. In the lab a cast spans one unit, stands
 // on y=0 and faces +Z. The original cast stays in scenery/loop.glb.
@@ -13,6 +14,96 @@ import { thumbCast } from './thumb-cast.js'
 import { voltCast } from './volt-cast.js'
 import { eddyCast } from './eddy-cast.js'
 import { patinaCast } from './patina-cast.js'
+import { sulkstoneCast } from './sulkstone-cast.js'
+import { quakebellyCast } from './quakebelly-cast.js'
+import { coronaCast } from './corona-cast.js'
+import { gazestoneCast } from './gazestone-cast.js'
+import { bubblepoxCast } from './bubblepox-cast.js'
+import { mittBolideCast } from './mitt-bolide-cast.js'
+import { nacreCast } from './nacre-cast.js'
+import { twinsproutCast } from './twinsprout-cast.js'
+import { ragebarkCast } from './ragebark-cast.js'
+import { dewdropMinnowCast } from './dewdrop-minnow-cast.js'
+import { kettleSenCast } from './kettle-sen-cast.js'
+import { lodeBristleCast } from './lode-bristle-cast.js'
+import { lustreWaneCast } from './lustre-wane-cast.js'
+import { gardenSentryCast } from './garden-sentry-cast.js'
+import { potbloomCast } from './potbloom-cast.js'
+import { seedsageCast } from './seedsage-cast.js'
+import { mendmossCast } from './mendmoss-cast.js'
+import { countessCarbuncleCast } from './countess-carbuncle-cast.js'
+import { thunderbudCast } from './thunderbud-cast.js'
+import { overchargeCast } from './overcharge-cast.js'
+import { buslingCast } from './busling-cast.js'
+import { ladyAloftCast } from './lady-aloft-cast.js'
+import { stringfellowCast } from './stringfellow-cast.js'
+import { keybratCast } from './keybrat-cast.js'
+import { stumbleshanksCast } from './stumbleshanks-cast.js'
+import { twitchbitCast } from './twitchbit-cast.js'
+import { gloamingDaubCast } from './gloaming-daub-cast.js'
+import { mountainPellCast } from './mountain-pell-cast.js'
+import { springjeerCast } from './springjeer-cast.js'
+import { valetSineCast } from './valet-sine-cast.js'
+import { mirrorwightCast } from './mirrorwight-cast.js'
+import { huskwingCast } from './huskwing-cast.js'
+import { sidelongCast } from './sidelong-cast.js'
+import { vugCast } from './vug-cast.js'
+import { comethornCast } from './comethorn-cast.js'
+import { windupEnvoyCast } from './windup-envoy-cast.js'
+import { luckySevenfoldCast } from './lucky-sevenfold-cast.js'
+import { amberSpileCast } from './amber-spile-cast.js'
+import { meridianAskCast } from './meridian-ask-cast.js'
+import { gatemawCast } from './gatemaw-cast.js'
+import { papierCast } from './papier-cast.js'
+import { fleeceCumulaCast } from './fleece-cumula-cast.js'
+import { aegisMaruCast } from './aegis-maru-cast.js'
+import { blushCast } from './blush-cast.js'
+import { rimeCast } from './rime-cast.js'
+import { wrackCast } from './wrack-cast.js'
+import { pithCast } from './pith-cast.js'
+import { puffclockCast } from './puffclock-cast.js'
+import { mustCast } from './must-cast.js'
+import { verdigrisCast } from './verdigris-cast.js'
+import { chrysalisCast } from './chrysalis-cast.js'
+import { puddleCast } from './puddle-cast.js'
+import { veilCast } from './veil-cast.js'
+import { polypCast } from './polyp-cast.js'
+import { comaCast } from './coma-cast.js'
+import { geyserCast } from './geyser-cast.js'
+import { silicaCast } from './silica-cast.js'
+import { lumenCast } from './lumen-cast.js'
+import { opalineCast } from './opaline-cast.js'
+import { resinCast } from './resin-cast.js'
+import { vitraCast } from './vitra-cast.js'
+import { brittleCast } from './brittle-cast.js'
+import { mistralCast } from './mistral-cast.js'
+import { brineCast } from './brine-cast.js'
+import { curdleCast } from './curdle-cast.js'
+import { fulgurCast } from './fulgur-cast.js'
+import { lagoonCast } from './lagoon-cast.js'
+import { lacCast } from './lac-cast.js'
+import { plasmoCast } from './plasmo-cast.js'
+import { globuleCast } from './globule-cast.js'
+import { chewCast } from './chew-cast.js'
+import { emberWickCast } from './ember-wick-cast.js'
+import { spumeCast } from './spume-cast.js'
+import { seleneCast } from './selene-cast.js'
+import { glimCast } from './glim-cast.js'
+import { foxfireCast } from './foxfire-cast.js'
+import { fumeCast } from './fume-cast.js'
+import { nebulaCast } from './nebula-cast.js'
+import { cinderlingCast } from './cinderling-cast.js'
+import { stamenCast } from './stamen-cast.js'
+import { blotCast } from './blot-cast.js'
+import { dribbleCast } from './dribble-cast.js'
+import { cinderMaudCast } from './cinder-maud-cast.js'
+import { sniffleCast } from './sniffle-cast.js'
+import { phialCast } from './phial-cast.js'
+import { mirageleafCast } from './mirageleaf-cast.js'
+import { hypniaLullCast } from './hypnia-lull-cast.js'
+import { sillageCast } from './sillage-cast.js'
+import { dozerCast } from './dozer-cast.js'
+import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
 const {sin,cos,PI}=Math
@@ -214,21 +305,121 @@ export function drippet(){
   return g
 }
 
-// The selector belongs to this study so render and aiming tests use the
-// identical cast while the source loader keeps its full original pack.
+// One complete sculpt per Gallery model. Keep the factories lazy. In
+// particular, looking up a glass node must never build a second copy.
+const molds=Object.freeze({
+  bell_crawler:bellCast,
+  peony:peonyCast,
+  brack:brackCast,
+  magma_ladler:scoriaCast,
+  gauge_boiler:gaugeCast,
+  settee_snarl:setteeCast,
+  wave_sprite:waveCast,
+  thumbsquish:thumbCast,
+  voltkin:voltCast,
+  galaxy_stirrer:eddyCast,
+  patinaut:patinaCast,
+  sulkstone:sulkstoneCast,
+  quakebelly:quakebellyCast,
+  corona:coronaCast,
+  gazestone:gazestoneCast,
+  bubblepox:bubblepoxCast,
+  mitt_bolide:mittBolideCast,
+  nacre:nacreCast,
+  twinsprout:twinsproutCast,
+  ragebark:ragebarkCast,
+  dewdrop_minnow:dewdropMinnowCast,
+  kettle_sen:kettleSenCast,
+  lode_bristle:lodeBristleCast,
+  lustre_wane:lustreWaneCast,
+  garden_sentry:gardenSentryCast,
+  potbloom:potbloomCast,
+  seedsage:seedsageCast,
+  mendmoss:mendmossCast,
+  countess_carbuncle:countessCarbuncleCast,
+  thunderbud:thunderbudCast,
+  overcharge:overchargeCast,
+  busling:buslingCast,
+  lady_aloft:ladyAloftCast,
+  stringfellow:stringfellowCast,
+  keybrat:keybratCast,
+  stumbleshanks:stumbleshanksCast,
+  twitchbit:twitchbitCast,
+  gloaming_daub:gloamingDaubCast,
+  mountain_pell:mountainPellCast,
+  springjeer:springjeerCast,
+  valet_sine:valetSineCast,
+  mirrorwight:mirrorwightCast,
+  huskwing:huskwingCast,
+  sidelong:sidelongCast,
+  vug:vugCast,
+  comethorn:comethornCast,
+  windup_envoy:windupEnvoyCast,
+  lucky_sevenfold:luckySevenfoldCast,
+  amber_spile:amberSpileCast,
+  meridian_ask:meridianAskCast,
+  gatemaw:gatemawCast,
+  papier:papierCast,
+  fleece_cumula:fleeceCumulaCast,
+  aegis_maru:aegisMaruCast,
+  blush:blushCast,
+  rime:rimeCast,
+  wrack:wrackCast,
+  pith:pithCast,
+  puffclock:puffclockCast,
+  must:mustCast,
+  verdigris:verdigrisCast,
+  chrysalis:chrysalisCast,
+  puddle:puddleCast,
+  veil:veilCast,
+  polyp:polypCast,
+  coma:comaCast,
+  geyser:geyserCast,
+  silica:silicaCast,
+  lumen:lumenCast,
+  opaline:opalineCast,
+  resin:resinCast,
+  vitra:vitraCast,
+  brittle:brittleCast,
+  mistral:mistralCast,
+  brine:brineCast,
+  curdle:curdleCast,
+  fulgur:fulgurCast,
+  lagoon:lagoonCast,
+  lac:lacCast,
+  plasmo:plasmoCast,
+  globule:globuleCast,
+  chew:chewCast,
+  ember_wick:emberWickCast,
+  spume:spumeCast,
+  selene:seleneCast,
+  glim:glimCast,
+  foxfire:foxfireCast,
+  fume:fumeCast,
+  nebula:nebulaCast,
+  cinderling:cinderlingCast,
+  stamen:stamenCast,
+  blot:blotCast,
+  dribble:dribbleCast,
+  cinder_maud:cinderMaudCast,
+  sniffle:sniffleCast,
+  phial:phialCast,
+  mirageleaf:mirageleafCast,
+  hypnia_lull:hypniaLullCast,
+  sillage:sillageCast,
+  dozer:dozerCast,
+  fangvial:fangvialCast,
+  globbo_prime:globboCast,
+  wax_wailer:drippet,
+})
+export const hasSculpt=model=>Object.hasOwn(molds,model)
+
+// Each packed body may have a separate clear shell. Original mode restores
+// every part. A custom sculpt includes the shell's silhouette in its body.
 export function castGeometry(toy,original=false){
   if(original)return toy.geometry
-  if(toy.userData.model==='bell_crawler')return bellCast()
-  if(toy.userData.model==='peony')return peonyCast()
-  if(toy.userData.model==='brack')return brackCast()
-  if(toy.userData.model==='magma_ladler')return scoriaCast()
-  if(toy.userData.model==='gauge_boiler')return gaugeCast()
-  if(toy.userData.model==='settee_snarl')return setteeCast()
-  if(toy.userData.model==='wave_sprite')return waveCast()
-  if(toy.userData.model==='thumbsquish')return thumbCast()
-  if(toy.userData.model==='voltkin')return voltCast()
-  if(toy.userData.model==='galaxy_stirrer')return eddyCast()
-  if(toy.userData.model==='patinaut')return patinaCast()
-  if(toy.userData.model==='globbo_prime')return globboCast()
-  return toy.userData.model==='wax_wailer'?drippet():toy.geometry
+  const {model,glass}=toy.userData
+  if(toy.geometry&&model==='cube_savant')return packedCube(toy.geometry)
+  if(!hasSculpt(model))return toy.geometry
+  return glass?null:molds[model]()
 }

@@ -49,12 +49,14 @@ function odd(api){
   for(const s of [-1,1])for(let i=0;i<7;i++)
     ball(-1.58+s*(2.78+.082*Math.sin(i*1.6)),3.52+i*.14,.387,.084,i%2?lime:aqua)
   logo('odd',-1.58,3.978,.5,4.874,1.555)
-  const pairs=[['springjeer',-3.55,1.207],['boggleflop',-1.43,1.111],['springjeer',.457,1.058]]
+  const pairs=[['springjeer',-3.55,1.207],['boggleflop',-1.43,1.111],['quillbreach',.457,1.058]]
   for(const [i,[model,u,size]] of pairs.entries()){
     const y=1.932+i*.058
     deck(u,y,1.919,1.335,i===1?orange:purple)
-    put('rod',u,y+.062,.923,1.131,.124,.944,lime)
-    figure(model,u,y+.124,.913,size,.214-i*.251)
+    // The tripod needs a wider stance behind its two front claws.
+    const tripod=model==='quillbreach'
+    put('rod',u,y+.062,tripod?.799:.923,1.131,.124,tripod?1.067:.944,lime)
+    figure(model,u,y+.124,tripod?.881:.913,size,tripod?-.389:.214-i*.251)
     for(let j=-1;j<=1;j++){
       const v=u+j*.6,c=[aqua,lime,orange][j+1]
       box(v,1.406,.49,.566,.753,.073,c)
@@ -82,7 +84,8 @@ function vault(api){
   for(const y of [1.818,3.441])put('rod',-4.376,y,.771,.361,.536,.361,gold)
   put('rod',cx,1.494,.972,2.146,.953,1.057,tomato)
   put('rod',cx,1.96,.972,2.253,.089,1.142,gold)
-  figure('chalkfiend',cx,2.007,1.063,2.404,.211)
+  // Keep the chalkboard's back clear of the dial and both feet on the oval.
+  figure('chalkfiend',cx,2.007,1.063,2.404,.08)
   tag('CHALKFIEND',cx,1.538,1.521,1.422,.268,tomato,cream)
   box(1.717,3.703,.334,5.768,1.283,.233,ivory)
   box(1.717,3.703,.478,5.641,1.149,.097,teal)

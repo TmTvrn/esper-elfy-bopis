@@ -36,7 +36,7 @@ function nursery({put,box,ball,logo,art,label,figure}){
         box(u,y+h-.035,1.021,pitch-.026,.07,.558,ivory)
         tag('NOD CORKER',u,y+.054,1.308,pitch-.051,.098,ink,ivory)
         logo('oddle',u,y+h-.035,1.31,.221,.066)
-        figure('nod_corker',u,y+.108,1.08,.377,-.111)
+        figure('nod_corker',u,y+.106,1.08,.377,-.111)
         continue
       }
       box(u,y+h/2,.997,pitch-.016,h,.578,ivory)

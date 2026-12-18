@@ -1,0 +1,43 @@
+{
+  "job_id": "toys/wingman-pilot-duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    1264,
+    545
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      340,
+      0
+    ],
+    [
+      1620,
+      0
+    ],
+    [
+      1620,
+      548
+    ],
+    [
+      340,
+      548
+    ]
+  ],
+  "method": "pilot duo cropped above the script line (y < 548); alpha from the cleaned master alpha. Jackets tuck behind the script, so the bottom edge is a straight cut",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Wingman pilots"
+  },
+  "status": "ready",
+  "worker": "W1"
+}

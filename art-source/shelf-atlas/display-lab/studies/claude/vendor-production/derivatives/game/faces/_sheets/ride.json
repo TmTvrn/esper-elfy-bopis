@@ -1,0 +1,399 @@
+{
+  "name": "ride",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "13d505129c4f4968cfbbc98891688ba2af97b528",
+    "made": "2026-12-18T00:28:04Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "ride.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 167718,
+      "sha256": "26d06aa7cc40a4c576e2c93d095d0adb3319ca3f221ebccae7dad465deed9c95",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "0084168f0248588a2bd16f831d81ad2a4823249ebd8b033636a9331fb22e2311",
+        "bytes": 2353613,
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/arc-forge-hoverboard",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__arc-forge-hoverboard",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "aaa991d71b4f23894a051d7f8dbf317c39d9e73d1e7fe5db53b03d2907ddda62"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "2f529a4ed0bb9491020ee6c9c46b8450b3a5e57ad7e9c2d8833f6be9fd64c5c9",
+        "bytes": 3626494,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/asphalt-jelly-splat-course",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__asphalt-jelly-splat-course",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "fe56b82c2d0981512dc50c52a1e4c6d538bf8e0a8b1f0a342e1a138f552923b3",
+        "bytes": 3200797,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/bramblepop-step-trail",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bramblepop-step-trail",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1b2dd22f36a694031bc0ef266de05c6fad0f5c31b06f1bf0841168ffcc478b8c"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.745199,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
+        "commit": "849bee5b0fdae2322e90c6a4d5a6e6b6fe2837c9",
+        "sha256": "7b88fa4987849d9c7a7a21533b259308672bfb783097031472c6c0beec4d707a",
+        "bytes": 2217909,
+        "width": 1009,
+        "height": 1354,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/chargepoint-mini-packs",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__chargepoint-mini-packs",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+      "brand": "Voltwink",
+      "product": "Power Duo",
+      "rename_note": "Cell now shows the Voltwink face (Astra, issue #1, 00:15); job id unchanged."
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.769912,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
+        "bytes": 2052417,
+        "width": 957,
+        "height": 1243,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/foamline-foam-track",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__foamline-foam-track",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.80317,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
+        "bytes": 1389088,
+        "width": 1365,
+        "height": 757,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/gloss-garage-shell-kit",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__gloss-garage-shell-kit",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "97cc402035bc81efed359ab6a6e1c812639682eefc6be599490cb0462fa1233c",
+        "bytes": 2257259,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/ponderosa-trail-ride",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__ponderosa-trail-ride",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.415811,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__radbug-remote-runner/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "50ef948d6f7557d66b5a6a0d2b9535c7f076f64fa1d8ff303bfb5dab99e322a8",
+        "bytes": 2296942,
+        "width": 1379,
+        "height": 974,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/radbug-remote-runner",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__radbug-remote-runner",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "0666cde08170257ff2950a54f31d58dfe61944ff6cb153d8b81302395fff838e"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "ce76e54a8d367bfd15600b9c669f588744e6fccc42a16a36547435e9ae3dc96f",
+        "bytes": 2267069,
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/zoomkin-hover-scooter",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__zoomkin-hover-scooter",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.81073,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "cf85efaf2b6c85dca6ec966b266fc1f9f909c7290ef3e6be8f8a52fe9c5308a5",
+        "bytes": 2248184,
+        "width": 1088,
+        "height": 1342,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/turbo-slug-pocket-racer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__turbo-slug-pocket-racer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.121176,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "63a1363d96679559657792596888a4047a9cf60a72f325743d2bbfed2ffa485a",
+        "bytes": 1350989,
+        "width": 953,
+        "height": 850,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/reset-game-counter",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__reset-game-counter",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.429171,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/face.png",
+        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+        "sha256": "ebb2f478c4d2e66e11f750c7be4dc116ea8d60a0d20cb3f0c96ec58298765250",
+        "bytes": 2807446,
+        "width": 1362,
+        "height": 953,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/dirt-angel-trail-racer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__dirt-angel-trail-racer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452"
+    }
+  ],
+  "family": "ride",
+  "wired": false,
+  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/ride_sheet.py"
+}

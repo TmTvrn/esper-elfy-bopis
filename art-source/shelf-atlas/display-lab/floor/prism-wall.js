@@ -79,7 +79,8 @@ function gallery({put,box,art,logo,figure,ball,rotor,label}){
     box(1.118-1.029*sin(a),2.637+1.029*cos(a),.331,.166,1.494,.068,colors[i],0,0,a)
   }
   for(const [x,d,y] of [[.731,1.576,1.91],[2.211,1.099,2.337]]){
-    cylinder(x,(1.69+y)/2,.848,d*.915,y-1.69,violet)
+    // Stop the pedestal inside the colored band, below the ivory surface.
+    cylinder(x,(1.69+y-.114)/2,.848,d*.915,y-1.69-.114,violet)
     cylinder(x,y-.039,.848,d,.078,paper)
     cylinder(x,y-.128,.848,d*.985,.079,x<1?colors[4]:colors[6])
   }

@@ -1,0 +1,227 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/flat.svg",
+   "sha256": "5c8300e4a74106cf3daabefa1cf6c37afd6248d1c4eb5bba67c2489a1d1de5bd",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
+   "sha256": "5342790ebb509d11fbe941b1b98dc3be68ffa94467c97708c6cb66032e25e43b",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "6e5c46481aa8d1749f2625fbc1a3ca4315c2c07e4631a9a22434c1f91e6eafe8",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.1899,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.190 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    428,
+    786
+   ],
+   "size_mm": [
+    360.0,
+    661.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.212891,
+    0.387695
+   ],
+   "uv_gl": [
+    0.003906,
+    0.612305,
+    0.212891,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    452,
+    8,
+    841,
+    786
+   ],
+   "size_mm": [
+    707.0,
+    661.0
+   ],
+   "uv": [
+    0.220703,
+    0.003906,
+    0.631348,
+    0.387695
+   ],
+   "uv_gl": [
+    0.220703,
+    0.612305,
+    0.631348,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1309,
+    8,
+    428,
+    786
+   ],
+   "size_mm": [
+    360.0,
+    661.0
+   ],
+   "uv": [
+    0.63916,
+    0.003906,
+    0.848145,
+    0.387695
+   ],
+   "uv_gl": [
+    0.63916,
+    0.612305,
+    0.848145,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    810,
+    841,
+    786
+   ],
+   "size_mm": [
+    707.0,
+    661.0
+   ],
+   "uv": [
+    0.003906,
+    0.395508,
+    0.414551,
+    0.779297
+   ],
+   "uv_gl": [
+    0.003906,
+    0.220703,
+    0.414551,
+    0.604492
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    865,
+    810,
+    841,
+    428
+   ],
+   "size_mm": [
+    707.0,
+    360.0
+   ],
+   "uv": [
+    0.422363,
+    0.395508,
+    0.833008,
+    0.604492
+   ],
+   "uv_gl": [
+    0.422363,
+    0.395508,
+    0.833008,
+    0.604492
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1612,
+    841,
+    428
+   ],
+   "size_mm": [
+    707.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.787109,
+    0.414551,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.414551,
+    0.212891
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 707.0,
+   "H": 661.0,
+   "D": 360.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 252.0,
+   "window": "106.0,226.5,494.9,259.9",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/flat.json#dieline",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:00Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 3.21 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__c-and-b-bolt-crew-claws --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

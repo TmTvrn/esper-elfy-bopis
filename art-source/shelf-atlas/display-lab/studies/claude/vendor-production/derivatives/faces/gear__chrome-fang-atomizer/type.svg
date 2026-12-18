@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 944.5 207.23" width="944.5" height="207.23">
+<!-- chrome-fang · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "chrome-fang", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="chrome-fang-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="472.25" y="131.03" text-anchor="middle" xml:space="preserve">CHROME FANG</text>
+</defs>
+
+<g id="chrome-fang-line-1-layers"><use xlink:href="#chrome-fang-line-1" fill="#d81f26" transform="translate(5 6)" stroke="#d81f26" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#chrome-fang-line-1" fill="#1336c8" stroke="#1336c8" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#chrome-fang-line-1" fill="#eef1f6" stroke="#eef1f6" stroke-width="4" stroke-linejoin="round"/></g>
+</svg>

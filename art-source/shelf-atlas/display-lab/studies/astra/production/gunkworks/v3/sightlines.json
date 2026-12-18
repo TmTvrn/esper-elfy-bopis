@@ -1,0 +1,401 @@
+{
+  "glb_sha256": "88c0170bebb285e469ded42da907c9b31dd13a3712e65e02e202aa57c28a6237",
+  "units": "mm from carton front base. Eye heights from finished floor.",
+  "old_opening": [
+    -177.8,
+    21.8,
+    179.6,
+    144.3
+  ],
+  "new_opening": [
+    -183,
+    21.8,
+    183,
+    252
+  ],
+  "corner_radius_mm": 20,
+  "measured_at_z_mm": [
+    0,
+    -1.73
+  ],
+  "shelf_mm": 223,
+  "referenced_vertices": 6469,
+  "frontal": [
+    {
+      "eye_mm": 950,
+      "x_mm": 0,
+      "distance_mm": 1650,
+      "parts": {
+        "body": {
+          "highest_mm": 180.187,
+          "cut_clearance_mm": 6.81
+        },
+        "cup": {
+          "highest_mm": 174.25,
+          "cut_clearance_mm": 21.541
+        },
+        "whisk": {
+          "highest_mm": 190.514,
+          "cut_clearance_mm": 36.83
+        },
+        "collars": {
+          "highest_mm": 136.678,
+          "cut_clearance_mm": 62.82
+        },
+        "clear": {
+          "highest_mm": 163.227,
+          "cut_clearance_mm": 26.26
+        }
+      },
+      "old_outside": 1582,
+      "new_outside": 0,
+      "vertical_clearance_mm": 61.486,
+      "minimum_clearance_mm": 6.81
+    },
+    {
+      "eye_mm": 1620,
+      "x_mm": 0,
+      "distance_mm": 1650,
+      "parts": {
+        "body": {
+          "highest_mm": 229.954,
+          "cut_clearance_mm": 16.895
+        },
+        "cup": {
+          "highest_mm": 230.083,
+          "cut_clearance_mm": 21.541
+        },
+        "whisk": {
+          "highest_mm": 229.493,
+          "cut_clearance_mm": 22.445
+        },
+        "collars": {
+          "highest_mm": 165.624,
+          "cut_clearance_mm": 78.629
+        },
+        "clear": {
+          "highest_mm": 218.035,
+          "cut_clearance_mm": 26.26
+        }
+      },
+      "old_outside": 2636,
+      "new_outside": 0,
+      "vertical_clearance_mm": 21.917,
+      "minimum_clearance_mm": 16.895
+    },
+    {
+      "eye_mm": 1650,
+      "x_mm": 0,
+      "distance_mm": 1650,
+      "parts": {
+        "body": {
+          "highest_mm": 232.532,
+          "cut_clearance_mm": 17.346
+        },
+        "cup": {
+          "highest_mm": 232.583,
+          "cut_clearance_mm": 19.355
+        },
+        "whisk": {
+          "highest_mm": 231.253,
+          "cut_clearance_mm": 20.686
+        },
+        "collars": {
+          "highest_mm": 166.921,
+          "cut_clearance_mm": 79.337
+        },
+        "clear": {
+          "highest_mm": 220.489,
+          "cut_clearance_mm": 26.26
+        }
+      },
+      "old_outside": 2683,
+      "new_outside": 0,
+      "vertical_clearance_mm": 19.417,
+      "minimum_clearance_mm": 17.346
+    }
+  ],
+  "between_both_front_boxes": [
+    {
+      "eye_mm": 950,
+      "x_mm": 229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 182.123,
+          "cut_clearance_mm": 7.625
+        },
+        "cup": {
+          "highest_mm": 177.807,
+          "cut_clearance_mm": 8.382
+        },
+        "whisk": {
+          "highest_mm": 192.887,
+          "cut_clearance_mm": 23.588
+        },
+        "collars": {
+          "highest_mm": 138.654,
+          "cut_clearance_mm": 63.994
+        },
+        "clear": {
+          "highest_mm": 166.789,
+          "cut_clearance_mm": 13.076
+        }
+      },
+      "old_outside": 1679,
+      "new_outside": 0,
+      "vertical_clearance_mm": 59.113,
+      "minimum_clearance_mm": 7.625
+    },
+    {
+      "eye_mm": 950,
+      "x_mm": -229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 182.123,
+          "cut_clearance_mm": 7.625
+        },
+        "cup": {
+          "highest_mm": 177.807,
+          "cut_clearance_mm": 23.818
+        },
+        "whisk": {
+          "highest_mm": 192.887,
+          "cut_clearance_mm": 47.649
+        },
+        "collars": {
+          "highest_mm": 138.654,
+          "cut_clearance_mm": 63.994
+        },
+        "clear": {
+          "highest_mm": 166.789,
+          "cut_clearance_mm": 29.698
+        }
+      },
+      "old_outside": 1674,
+      "new_outside": 0,
+      "vertical_clearance_mm": 59.113,
+      "minimum_clearance_mm": 7.625
+    },
+    {
+      "eye_mm": 1620,
+      "x_mm": 229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 237.697,
+          "cut_clearance_mm": 14.242
+        },
+        "cup": {
+          "highest_mm": 237.593,
+          "cut_clearance_mm": 8.382
+        },
+        "whisk": {
+          "highest_mm": 234.792,
+          "cut_clearance_mm": 17.146
+        },
+        "collars": {
+          "highest_mm": 169.746,
+          "cut_clearance_mm": 77.431
+        },
+        "clear": {
+          "highest_mm": 225.484,
+          "cut_clearance_mm": 13.076
+        }
+      },
+      "old_outside": 2838,
+      "new_outside": 0,
+      "vertical_clearance_mm": 14.303,
+      "minimum_clearance_mm": 8.382
+    },
+    {
+      "eye_mm": 1620,
+      "x_mm": -229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 237.697,
+          "cut_clearance_mm": 14.242
+        },
+        "cup": {
+          "highest_mm": 237.593,
+          "cut_clearance_mm": 14.345
+        },
+        "whisk": {
+          "highest_mm": 234.792,
+          "cut_clearance_mm": 17.146
+        },
+        "collars": {
+          "highest_mm": 169.746,
+          "cut_clearance_mm": 81
+        },
+        "clear": {
+          "highest_mm": 225.484,
+          "cut_clearance_mm": 26.454
+        }
+      },
+      "old_outside": 2838,
+      "new_outside": 0,
+      "vertical_clearance_mm": 14.303,
+      "minimum_clearance_mm": 14.242
+    },
+    {
+      "eye_mm": 1650,
+      "x_mm": 229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 240.456,
+          "cut_clearance_mm": 11.482
+        },
+        "cup": {
+          "highest_mm": 240.27,
+          "cut_clearance_mm": 8.382
+        },
+        "whisk": {
+          "highest_mm": 236.68,
+          "cut_clearance_mm": 15.259
+        },
+        "collars": {
+          "highest_mm": 171.138,
+          "cut_clearance_mm": 77.431
+        },
+        "clear": {
+          "highest_mm": 228.112,
+          "cut_clearance_mm": 13.076
+        }
+      },
+      "old_outside": 2915,
+      "new_outside": 0,
+      "vertical_clearance_mm": 11.544,
+      "minimum_clearance_mm": 8.382
+    },
+    {
+      "eye_mm": 1650,
+      "x_mm": -229,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 240.456,
+          "cut_clearance_mm": 11.482
+        },
+        "cup": {
+          "highest_mm": 240.27,
+          "cut_clearance_mm": 11.668
+        },
+        "whisk": {
+          "highest_mm": 236.68,
+          "cut_clearance_mm": 15.259
+        },
+        "collars": {
+          "highest_mm": 171.138,
+          "cut_clearance_mm": 80.8
+        },
+        "clear": {
+          "highest_mm": 228.112,
+          "cut_clearance_mm": 23.826
+        }
+      },
+      "old_outside": 2915,
+      "new_outside": 0,
+      "vertical_clearance_mm": 11.544,
+      "minimum_clearance_mm": 11.482
+    }
+  ],
+  "nearest_box_from_pump": [
+    {
+      "eye_mm": 950,
+      "x_mm": -603,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 182.123,
+          "cut_clearance_mm": 7.625
+        },
+        "cup": {
+          "highest_mm": 177.807,
+          "cut_clearance_mm": 23.818
+        },
+        "whisk": {
+          "highest_mm": 192.887,
+          "cut_clearance_mm": 47.649
+        },
+        "collars": {
+          "highest_mm": 138.654,
+          "cut_clearance_mm": 63.994
+        },
+        "clear": {
+          "highest_mm": 166.789,
+          "cut_clearance_mm": 29.698
+        }
+      },
+      "old_outside": 1681,
+      "new_outside": 0,
+      "vertical_clearance_mm": 59.113,
+      "minimum_clearance_mm": 7.625
+    },
+    {
+      "eye_mm": 1620,
+      "x_mm": -603,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 237.697,
+          "cut_clearance_mm": 14.242
+        },
+        "cup": {
+          "highest_mm": 237.593,
+          "cut_clearance_mm": 14.345
+        },
+        "whisk": {
+          "highest_mm": 234.792,
+          "cut_clearance_mm": 17.146
+        },
+        "collars": {
+          "highest_mm": 169.746,
+          "cut_clearance_mm": 81
+        },
+        "clear": {
+          "highest_mm": 225.484,
+          "cut_clearance_mm": 26.454
+        }
+      },
+      "old_outside": 2840,
+      "new_outside": 0,
+      "vertical_clearance_mm": 14.303,
+      "minimum_clearance_mm": 14.242
+    },
+    {
+      "eye_mm": 1650,
+      "x_mm": -603,
+      "distance_mm": 1531,
+      "parts": {
+        "body": {
+          "highest_mm": 240.456,
+          "cut_clearance_mm": 11.482
+        },
+        "cup": {
+          "highest_mm": 240.27,
+          "cut_clearance_mm": 11.668
+        },
+        "whisk": {
+          "highest_mm": 236.68,
+          "cut_clearance_mm": 15.259
+        },
+        "collars": {
+          "highest_mm": 171.138,
+          "cut_clearance_mm": 80.8
+        },
+        "clear": {
+          "highest_mm": 228.112,
+          "cut_clearance_mm": 23.826
+        }
+      },
+      "old_outside": 2917,
+      "new_outside": 0,
+      "vertical_clearance_mm": 11.544,
+      "minimum_clearance_mm": 11.482
+    }
+  ]
+}

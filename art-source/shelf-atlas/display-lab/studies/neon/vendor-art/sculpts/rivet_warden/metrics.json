@@ -1,0 +1,802 @@
+{
+  "asset": "rivet_warden",
+  "display_name": "Rivet Warden",
+  "gallery_source": 49,
+  "brand": "robotShop",
+  "model": "rivet_warden",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "rivet_warden",
+  "expected_assemblies": 1,
+  "triangles": 1792,
+  "raw_gltf_vertices": 3477,
+  "welded_1e5_vertices": 1000,
+  "welded_1e5_connected_shells": 52,
+  "materials": 1,
+  "material_names": [
+    "M_RivetWarden"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "rivet_warden",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.376201,
+    -0.307032,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.376201,
+    0.307032,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.752402,
+    0.614064,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1000,
+    "welded_shells": 52,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.981133,
+    "min_dot_corner": 0.900688,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1785560,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rivet_warden/rivet_warden.glb",
+      "  1792 triangles, 3477 positions, 3477 normals, 3477 UV0",
+      "  Mesh-local XYZ [-0.376201, 0, -0.307032] to [0.376201, 1, 0.307032], size [0.752402, 1, 0.614064]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS rivet_warden 1792 triangles 52 outward shells"
+    ]
+  },
+  "comparison_vs_packed": {
+    "raw_inventory_triangles": 1375,
+    "packed_triangles": 1375,
+    "new_triangles": 1792,
+    "triangle_delta_pct_vs_raw": 30.33,
+    "packed_dims_blender_xyz": [
+      0.7301,
+      0.6872,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.752402,
+      0.614064,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "chassis_hull",
+      "role": "olive_hull",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0999142,
+      "rect": [
+        0.008,
+        0.675,
+        0.57,
+        0.99
+      ]
+    },
+    {
+      "name": "top_hatch",
+      "role": "orange_hatch",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0010361,
+      "rect": [
+        0.5065,
+        0.455,
+        0.6597,
+        0.661
+      ]
+    },
+    {
+      "name": "handle_base_f",
+      "role": "gunmetal_dark",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001463,
+      "rect": [
+        0.2926,
+        0.165,
+        0.3517,
+        0.262
+      ]
+    },
+    {
+      "name": "handle_post_f",
+      "role": "gunmetal_steel",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.61e-05,
+      "rect": [
+        0.3637,
+        0.165,
+        0.4229,
+        0.262
+      ]
+    },
+    {
+      "name": "handle_post_b",
+      "role": "gunmetal_steel",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001107,
+      "rect": [
+        0.4349,
+        0.165,
+        0.494,
+        0.262
+      ]
+    },
+    {
+      "name": "handle_bar_top",
+      "role": "gunmetal_steel",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001037,
+      "rect": [
+        0.506,
+        0.165,
+        0.5651,
+        0.262
+      ]
+    },
+    {
+      "name": "eye_bezel",
+      "role": "gunmetal_bezel",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0033714,
+      "rect": [
+        0.1742,
+        0.455,
+        0.3273,
+        0.661
+      ]
+    },
+    {
+      "name": "eye_lens",
+      "role": "red_optic",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0014419,
+      "rect": [
+        0.008,
+        0.455,
+        0.1612,
+        0.661
+      ]
+    },
+    {
+      "name": "eye_hood",
+      "role": "olive_hood",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0016038,
+      "rect": [
+        0.3403,
+        0.455,
+        0.4935,
+        0.661
+      ]
+    },
+    {
+      "name": "grille_frame",
+      "role": "gunmetal_grille",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0013828,
+      "rect": [
+        0.1503,
+        0.165,
+        0.2094,
+        0.262
+      ]
+    },
+    {
+      "name": "grille_back",
+      "role": "grille_void",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002963,
+      "rect": [
+        0.2214,
+        0.165,
+        0.2806,
+        0.262
+      ]
+    },
+    {
+      "name": "grille_bar_0",
+      "role": "gunmetal_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.37e-05,
+      "rect": [
+        0.008,
+        0.084,
+        0.0956,
+        0.151
+      ]
+    },
+    {
+      "name": "grille_bar_1",
+      "role": "gunmetal_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.37e-05,
+      "rect": [
+        0.1076,
+        0.084,
+        0.1952,
+        0.151
+      ]
+    },
+    {
+      "name": "grille_bar_2",
+      "role": "gunmetal_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.37e-05,
+      "rect": [
+        0.2072,
+        0.084,
+        0.2948,
+        0.151
+      ]
+    },
+    {
+      "name": "grille_bar_3",
+      "role": "gunmetal_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.37e-05,
+      "rect": [
+        0.3068,
+        0.084,
+        0.3944,
+        0.151
+      ]
+    },
+    {
+      "name": "grille_bar_4",
+      "role": "gunmetal_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.37e-05,
+      "rect": [
+        0.4064,
+        0.084,
+        0.494,
+        0.151
+      ]
+    },
+    {
+      "name": "pod_l",
+      "role": "orange_pod",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0053757,
+      "rect": [
+        0.584,
+        0.675,
+        0.781,
+        0.99
+      ]
+    },
+    {
+      "name": "barrel_l",
+      "role": "gunmetal_barrel",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0020541,
+      "rect": [
+        0.6727,
+        0.455,
+        0.8258,
+        0.661
+      ]
+    },
+    {
+      "name": "pod_r",
+      "role": "orange_pod",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0053757,
+      "rect": [
+        0.795,
+        0.675,
+        0.992,
+        0.99
+      ]
+    },
+    {
+      "name": "barrel_r",
+      "role": "gunmetal_barrel",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0020541,
+      "rect": [
+        0.8388,
+        0.455,
+        0.992,
+        0.661
+      ]
+    },
+    {
+      "name": "hip_l",
+      "role": "gunmetal_dark",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0005508,
+      "rect": [
+        0.008,
+        0.165,
+        0.0671,
+        0.262
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "olive_orange_leg",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0010141,
+      "rect": [
+        0.008,
+        0.275,
+        0.0947,
+        0.441
+      ]
+    },
+    {
+      "name": "knee_l",
+      "role": "gunmetal_drum",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0011181,
+      "rect": [
+        0.8056,
+        0.275,
+        0.8923,
+        0.441
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "olive_shin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0012526,
+      "rect": [
+        0.2074,
+        0.275,
+        0.2941,
+        0.441
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "orange_foot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.002023,
+      "rect": [
+        0.4068,
+        0.275,
+        0.4935,
+        0.441
+      ]
+    },
+    {
+      "name": "heel_l",
+      "role": "orange_heel",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000637,
+      "rect": [
+        0.6062,
+        0.275,
+        0.6929,
+        0.441
+      ]
+    },
+    {
+      "name": "hip_r",
+      "role": "gunmetal_dark",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0005508,
+      "rect": [
+        0.0791,
+        0.165,
+        0.1383,
+        0.262
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "olive_orange_leg",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0010141,
+      "rect": [
+        0.1077,
+        0.275,
+        0.1944,
+        0.441
+      ]
+    },
+    {
+      "name": "knee_r",
+      "role": "gunmetal_drum",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0011181,
+      "rect": [
+        0.9053,
+        0.275,
+        0.992,
+        0.441
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "olive_shin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0012526,
+      "rect": [
+        0.3071,
+        0.275,
+        0.3938,
+        0.441
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "orange_foot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.002023,
+      "rect": [
+        0.5065,
+        0.275,
+        0.5932,
+        0.441
+      ]
+    },
+    {
+      "name": "heel_r",
+      "role": "orange_heel",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000637,
+      "rect": [
+        0.7059,
+        0.275,
+        0.7926,
+        0.441
+      ]
+    },
+    {
+      "name": "stripe_l_0",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.5771,
+        0.165,
+        0.6363,
+        0.262
+      ]
+    },
+    {
+      "name": "stripe_l_1",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.6483,
+        0.165,
+        0.7074,
+        0.262
+      ]
+    },
+    {
+      "name": "stripe_l_2",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.7194,
+        0.165,
+        0.7786,
+        0.262
+      ]
+    },
+    {
+      "name": "stripe_r_0",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.7906,
+        0.165,
+        0.8497,
+        0.262
+      ]
+    },
+    {
+      "name": "stripe_r_1",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.8617,
+        0.165,
+        0.9209,
+        0.262
+      ]
+    },
+    {
+      "name": "stripe_r_2",
+      "role": "cream_stripe",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.19e-05,
+      "rect": [
+        0.9329,
+        0.165,
+        0.992,
+        0.262
+      ]
+    },
+    {
+      "name": "rivet_0",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.03e-05,
+      "rect": [
+        0.506,
+        0.084,
+        0.5936,
+        0.151
+      ]
+    },
+    {
+      "name": "rivet_1",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.03e-05,
+      "rect": [
+        0.6056,
+        0.084,
+        0.6932,
+        0.151
+      ]
+    },
+    {
+      "name": "rivet_2",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.79e-05,
+      "rect": [
+        0.7052,
+        0.084,
+        0.7928,
+        0.151
+      ]
+    },
+    {
+      "name": "rivet_3",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.79e-05,
+      "rect": [
+        0.8048,
+        0.084,
+        0.8924,
+        0.151
+      ]
+    },
+    {
+      "name": "rivet_4",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.79e-05,
+      "rect": [
+        0.9044,
+        0.084,
+        0.992,
+        0.151
+      ]
+    },
+    {
+      "name": "rivet_5",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.58e-05,
+      "rect": [
+        0.008,
+        0.008,
+        0.1067,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_6",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.58e-05,
+      "rect": [
+        0.1187,
+        0.008,
+        0.2173,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_7",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.58e-05,
+      "rect": [
+        0.2293,
+        0.008,
+        0.328,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_8",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.19e-05,
+      "rect": [
+        0.34,
+        0.008,
+        0.4387,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_9",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.19e-05,
+      "rect": [
+        0.4507,
+        0.008,
+        0.5493,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_10",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.19e-05,
+      "rect": [
+        0.5613,
+        0.008,
+        0.66,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_11",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.18e-05,
+      "rect": [
+        0.672,
+        0.008,
+        0.7707,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_12",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.18e-05,
+      "rect": [
+        0.7827,
+        0.008,
+        0.8813,
+        0.071
+      ]
+    },
+    {
+      "name": "rivet_13",
+      "role": "steel_rivet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.18e-05,
+      "rect": [
+        0.8933,
+        0.008,
+        0.992,
+        0.071
+      ]
+    }
+  ]
+}

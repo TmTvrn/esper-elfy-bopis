@@ -1,0 +1,53 @@
+{
+ "canvas": [
+  820,
+  330
+ ],
+ "lines": [
+  {
+   "text": "FOAM",
+   "x": 18.6,
+   "y": 130,
+   "size": 150,
+   "fill": "#efe6d0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "LINE",
+   "x": 467.6,
+   "y": 130,
+   "size": 150,
+   "fill": "#f26a12",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "ROLL TRACK",
+   "x": 410,
+   "y": 290,
+   "size": 110,
+   "fill": "#f3eadb",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "middle",
+   "case": "as-is"
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Ivory FOAM and orange LINE as one word; warm-white ROLL TRACK under the window. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png @ 3fc7db0.",
+  "board": "track",
+  "proposed_use": "Snap-together ball run",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.txt"
+ },
+ "background": "#14223a",
+ "name": "type"
+}

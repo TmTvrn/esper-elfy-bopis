@@ -1,0 +1,589 @@
+{
+  "asset": "collarvent",
+  "display_name": "Collarvent",
+  "gallery_source": 333,
+  "category": "Metal",
+  "home": "metal",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.575,
+  "glass_nodes": 0,
+  "model": "collarvent",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "collarvent",
+  "expected_assemblies": 1,
+  "triangles": 1056,
+  "raw_gltf_vertices": 2414,
+  "welded_1e5_vertices": 592,
+  "welded_1e5_connected_shells": 33,
+  "materials": 1,
+  "material_names": [
+    "M_Collarvent"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "collarvent",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.484969,
+    -0.299845,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.484969,
+    0.299845,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.969938,
+    0.59969,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 592,
+    "welded_shells": 33,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1536484,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/collarvent/collarvent.glb",
+      "  1056 triangles, 2414 positions, 2414 normals, 2414 UV0",
+      "  Mesh-local XYZ [-0.484969, 0, -0.299845] to [0.484969, 1, 0.299845], size [0.969938, 1, 0.59969]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS collarvent 1056 triangles 33 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1908,
+    "new_triangles": 1056,
+    "triangle_reduction_pct": 44.65,
+    "original_dims_blender_xyz": [
+      0.950407,
+      0.588519,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.969938,
+      0.59969,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "verdigris_head",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.02481208,
+      "rect": [
+        0.012,
+        0.64,
+        0.376,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar",
+      "role": "collar_ring",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.01229606,
+      "rect": [
+        0.392,
+        0.64,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_0",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.12217,
+        0.012,
+        0.21683,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_1",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.23233,
+        0.012,
+        0.327,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_2",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.3425,
+        0.012,
+        0.43717,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_3",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.45267,
+        0.012,
+        0.54733,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_4",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.56283,
+        0.012,
+        0.6575,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_5",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.673,
+        0.012,
+        0.76767,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_6",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.78317,
+        0.012,
+        0.87783,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_post_7",
+      "role": "collar_post",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00029175,
+      "rect": [
+        0.89333,
+        0.012,
+        0.988,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "torso_core",
+      "role": "dark_iron",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.02449702,
+      "rect": [
+        0.508,
+        0.415,
+        0.65733,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "shoulder_yoke",
+      "role": "verdigris_metal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00927107,
+      "rect": [
+        0.67333,
+        0.415,
+        0.82267,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coat_back",
+      "role": "coat_back",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.01908395,
+      "rect": [
+        0.34267,
+        0.415,
+        0.492,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coat_r",
+      "role": "coat_panel",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00714138,
+      "rect": [
+        0.012,
+        0.415,
+        0.16133,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "placket_r",
+      "role": "riveted_placket",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0010492,
+      "rect": [
+        0.012,
+        0.22,
+        0.12,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coat_l",
+      "role": "coat_panel",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0068099,
+      "rect": [
+        0.17733,
+        0.415,
+        0.32667,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "placket_l",
+      "role": "riveted_placket",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00104921,
+      "rect": [
+        0.136,
+        0.22,
+        0.244,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pocket_r",
+      "role": "verdigris_riveted",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00102258,
+      "rect": [
+        0.26,
+        0.22,
+        0.368,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "dark_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00182025,
+      "rect": [
+        0.756,
+        0.22,
+        0.864,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "dark_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.001262,
+      "rect": [
+        0.88,
+        0.22,
+        0.988,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cuff_r",
+      "role": "verdigris_riveted",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00103771,
+      "rect": [
+        0.632,
+        0.22,
+        0.74,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r",
+      "role": "dark_iron",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00050782,
+      "rect": [
+        0.26,
+        0.108,
+        0.368,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "dark_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00130629,
+      "rect": [
+        0.384,
+        0.108,
+        0.492,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sleeve_l",
+      "role": "coat_panel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0025768,
+      "rect": [
+        0.83867,
+        0.415,
+        0.988,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "palm_l",
+      "role": "verdigris_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00072025,
+      "rect": [
+        0.508,
+        0.108,
+        0.616,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "finger_v1",
+      "role": "verdigris_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00015268,
+      "rect": [
+        0.632,
+        0.108,
+        0.74,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "finger_v2",
+      "role": "verdigris_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00012763,
+      "rect": [
+        0.756,
+        0.108,
+        0.864,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "finger_curled",
+      "role": "verdigris_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00014746,
+      "rect": [
+        0.88,
+        0.108,
+        0.988,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thumb_l",
+      "role": "verdigris_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.642e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.10667,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_r",
+      "role": "dark_iron",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00347055,
+      "rect": [
+        0.012,
+        0.108,
+        0.12,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_l",
+      "role": "dark_iron",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00296812,
+      "rect": [
+        0.136,
+        0.108,
+        0.244,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "boot_r",
+      "role": "verdigris_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00243906,
+      "rect": [
+        0.384,
+        0.22,
+        0.492,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "boot_l",
+      "role": "verdigris_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00243906,
+      "rect": [
+        0.508,
+        0.22,
+        0.616,
+        0.399
+      ],
+      "meta": {}
+    }
+  ]
+}

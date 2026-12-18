@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/type.svg",
+  "output_size": [
+    606.7,
+    170.8
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "EMBER GLASS",
+    "LANTERN"
+  ],
+  "spec": {
+    "name": "ember-glass",
+    "lines": [
+      {
+        "text": "Ember Glass",
+        "size": 84,
+        "tracking": 0.05,
+        "case": "upper",
+        "fill": "#d9946a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Lantern",
+        "size": 36,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#e8c4a8",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Copper serif capitals as on the fascia; product line from the queue title.",
+      "job": "retail/ember-glass-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#2b2b30",
+      "stroke": "#b77a55",
+      "stroke_width": 3,
+      "rx": 4
+    }
+  },
+  "spec_sha256": "af105b5d2274da06b1dee4d2cb376f844a9f1f0fa1f3223c1303752e701cc1fc",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Copper serif capitals as on the fascia; product line from the queue title.",
+  "job_id": "retail/ember-glass-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+}

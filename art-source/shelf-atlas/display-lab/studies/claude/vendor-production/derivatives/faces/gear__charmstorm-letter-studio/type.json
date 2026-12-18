@@ -1,0 +1,64 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/type.svg",
+ "output_size": [
+  940.2,
+  299.47
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Charmstorm",
+  "studio"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/type.spec.json",
+ "spec_sha256": "c95475fc963a91598c9a29014db6150bc30de385e4d36ee7065d1efed3554e7c",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4bae039bc2a7721f45aab67b8c4a1fd1979e812189e562e6346b30f9d0c8ffe7",
+   "pixels": [
+    1536,
+    1024
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "df53205f00f989010d4bd9e1046232b9b36c5b20b57cb97a5bf3a082e33f6aad"
+  }
+ ],
+ "proposed_use": "Pack lettering for Letter bead studio (gear/charmstorm-letter-studio)",
+ "board": "charms",
+ "prompt": null,
+ "notes": null,
+ "job_id": "gear/charmstorm-letter-studio",
+ "kind": "type",
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Master reads \"Charmsiorm\": the t is a bead stack. Re-set correctly as Charmstorm; studio from the bead tiles."
+}

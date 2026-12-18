@@ -1,0 +1,37 @@
+{
+  "job_id": "studies/gritvow-plate",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8",
+  "master_px": [
+    1224,
+    1285
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.txt",
+  "output_px": [
+    522,
+    242
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "facilities",
+    "title": "SV maker’s plate",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    278,
+    500,
+    524,
+    244
+  ],
+  "keys_hsv_opencv": [
+    "(S < 70) & (V > 105)",
+    "(H >= 18) & (H <= 34) & (S > 120) & (V > 120)"
+  ],
+  "method": "HSV colour key inside rect [268, 500, 800, 742], closed 7 px, enclosed holes filled=True, 0.9 px blur. Brushed silver S nested in the signal-yellow V on the tank (stripe trimmed at the rect)."
+}

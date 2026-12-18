@@ -1,0 +1,37 @@
+{
+  "job_id": "studies/finish-orange-blue-flock",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f",
+  "master_px": [
+    1312,
+    1199
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.txt",
+  "output_px": [
+    486,
+    218
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "Fuzzy Theory",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    418,
+    120,
+    488,
+    218
+  ],
+  "keys_hsv_opencv": [
+    "(S > 90) & (V > 80)",
+    "(S < 60) & (V > 170)"
+  ],
+  "method": "HSV colour key inside rect [418, 110, 904, 340], closed 7 px, enclosed holes filled=False, 0.9 px blur. Fuzzy multicolour FUZZY THEORY lettering against the dark card."
+}

@@ -1,0 +1,48 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type-outlined.svg",
+  "output_size": [
+    844.23,
+    320.59
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "file": "InterDisplay-ExtraBoldItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BOLT CREW",
+    "CUT & GRADE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.spec.json",
+  "spec_sha256": "dc11371c4970603180e8af58d911f67d653d0fa673c493318b77bc59c793504e",
+  "sources": [],
+  "proposed_use": "Cut & Grade",
+  "board": "salvage",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/romeos-cut-grade",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
+}

@@ -1,0 +1,98 @@
+{
+ "template": "sleeve",
+ "params": {
+  "W": 18.0,
+  "H": 60.0,
+  "D": 0.0,
+  "glue": 0.0
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  160.0,
+  106.0
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    18.0,
+    60.0
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    24.0,
+    66.0
+   ],
+   "safe_rect": [
+    3,
+    3,
+    12.0,
+    54.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "adhesive",
+   "bbox": [
+    0,
+    0,
+    18,
+    60
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [],
+ "cut_length_mm": 156.0,
+ "crease_length_mm": 18.0,
+ "notes": [
+  "Single tamper strip: 22 mm over the lid top, crease at the lid edge, 38 mm down across the seam onto the band. The gold spiral is printed across the crease."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/forest-curlcrop.txt",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "8edfc5d37d5042d5fd6913aa7f35191179ec9db4f7506e475b7590294706e8d2",
+   "bytes": 578
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/snacks/curlcrop-seal-strip.svg",
+  "width_mm": 160.0,
+  "height_mm": 106.0
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preset": "snacks",
+   "file": "curlcrop-seal-strip.svg"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:31:16Z"
+ },
+ "pack": "tamper strip",
+ "assumed_real_mm": {
+  "width": 18,
+  "length": 60
+ },
+ "suggested_game_scale": 2.5,
+ "assumed_game_mm": {
+  "width": 45.0,
+  "length": 150.0
+ }
+}

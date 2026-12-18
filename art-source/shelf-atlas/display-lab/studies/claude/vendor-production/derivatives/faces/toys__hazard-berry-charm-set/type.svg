@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 603.84 277.59" width="603.84" height="277.59">
+<!-- hazard-pulse · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "hazard-pulse", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="hazard-pulse-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112" font-weight="900" font-style="italic" x="301.92" y="123.98" text-anchor="middle" xml:space="preserve">HAZARD</text>
+<text id="hazard-pulse-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="2.08" x="301.92" y="213.65" text-anchor="middle" xml:space="preserve">PULSE</text>
+</defs>
+<rect id="badge" x="12.5" y="12.5" width="578.84" height="252.59" rx="20" fill="#16081f" stroke="#f2c21b" stroke-width="5" stroke-linejoin="round" stroke-dasharray="18 12" stroke-linecap="round"/>
+<g id="hazard-pulse-line-1-layers"><use xlink:href="#hazard-pulse-line-1" fill="#3b0a2c" stroke="#3b0a2c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#hazard-pulse-line-1" fill="#ff2e9e" stroke="#ff2e9e" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="hazard-pulse-line-2-layers"><use xlink:href="#hazard-pulse-line-2" fill="#efe3ff" stroke="#efe3ff" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#hazard-pulse-line-2" fill="#8b2be2" stroke="#8b2be2" stroke-width="8" stroke-linejoin="round"/></g>
+</svg>

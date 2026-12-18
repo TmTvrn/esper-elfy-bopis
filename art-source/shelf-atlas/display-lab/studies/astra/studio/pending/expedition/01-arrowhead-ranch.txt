@@ -1,0 +1,14 @@
+BOPIS • Expedition • 01 Arrowhead Ranch
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One magnificent full-bleed landscape print for a packable trail shelter toy. Flat carton front only, all four edges painted. A thick field of dry, nearly black plum paper. One enormous knapped arrowhead opening cuts into the right two thirds. Its chipped bevel catches a disappearing line of warm gold. Through that cutout, in glowing gouache illustration, reveal the entire hero product. A compact translucent amber tent taut over a single ivory arch which splits into TWO curved arms at the doorway. A broad triangular mouth stands invitingly open, its folded flap rolled at the side. Real visible fabric seams, thick toy-sized toggle fasteners, neatly rolled olive carry sleeve with two brass catches tucked beside it. It rests on a small sandstone shelf. Beyond it great floating reefs of plum stone riddled with natural windows recede into violet haze. A cobalt stream spills UP through one ring-shaped arch toward two small moons. Keep every bit of scenery strictly within the aperture. In generous clear plum space at left, set one small warm ivory arrowhead crest with a split arch doorway cut in negative space. Beneath it spell ARROWHEAD in tall bone-white carved serif capitals over smaller, generously spaced old-gold RANCH between two thin gold rules. Make those words the only lettering and visible at aisle distance. Thin paper grain, fine foil and one saturated pool of light inside the tent. No people, animals, Earth trees, tipis, horses, tracks, ranch buildings, badges, claims, mockup or frame.
+
+Source note
+The original plum aperture and gold crest frame the miniature shelter. A rising cobalt stream establishes the expedition route.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/arrowhead-ranch-trail-shelter.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arrowhead-ranch/arrowhead-ranch-scene.png

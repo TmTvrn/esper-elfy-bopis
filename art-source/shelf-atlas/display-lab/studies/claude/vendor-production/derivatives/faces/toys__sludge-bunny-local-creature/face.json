@@ -1,0 +1,31 @@
+{
+ "job_id": "toys/sludge-bunny-local-creature",
+ "title": "Sludge Wink",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__sludge-bunny-local-creature/face.png",
+ "output_sha256": "dca203d30d07adf72e4ab69b03f017d8a9458a7bbbf7e3d3ffb1ceca043e5e00",
+ "output_size": [
+  962,
+  691
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sludge-bunny-local-creature/sludge-bunny-local-creature_master.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "b8db669e31e93c780f8508ab7005fa6fe12a6bd09bf5221dce2f435b889d1f79",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Raster die-cut of the full Sludge Wink logo, native 1:1 from the master (already a true RGBA die-cut; alpha < 8 zeroed, trimmed to alpha > 32 bbox + 8 px). Complements, does not replace, Astra's vector redraw (studies/astra/finishing/wink/: wink.svg, wink-card.svg, wink-seals.svg, wink-front.webp); use Astra's files for the card, seals and print.",
+ "placement": {
+  "board": "hideout",
+  "note": "Editable wink, hanger and three tear seals. Stock trial pending."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "bbox_src": [
+  95,
+  102,
+  1057,
+  793
+ ]
+}

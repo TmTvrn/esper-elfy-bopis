@@ -27,9 +27,10 @@ function copyPixels(pixels,image){
 
 export function createPreview(renderer){
   const casts=new Map(), scene=new Scene(), figure=new Group()
+  const details=new Map()
   const camera=new OrthographicCamera(-1,1,1,-1,.1,10)
   const bounds=new Box3()
-  let target,pixels,image,lights
+  let target,pixels,image,lights,active
   scene.add(figure)
 
   // Multiple displays and sizes share a single casting. Glass has its own
@@ -92,8 +93,20 @@ export function createPreview(renderer){
     image??=context.createImageData(size,size)
     copyPixels(pixels,image)
     context.putImageData(image,0,0)
+    // Show the shelf pose immediately. Resolve the hand-held tier only
+    // once, preserving turns made while loading and never overwriting a
+    // different figure or package on the shared canvas.
+    active={model,canvas,quarterTurns}
+    const load=details.get(model)
+    if(load){
+      details.delete(model)
+      load().then(parts=>{
+        casts.set(model,new Map(parts))
+        if(active?.model===model)draw(active.canvas,model,active.quarterTurns)
+      }).catch(error=>console.warn('Using shelf view for '+model,error))
+    }
     return true
   }
 
-  return {register,draw}
+  return {register,draw,detail:(model,load)=>details.set(model,load),dismiss:()=>{active=null}}
 }

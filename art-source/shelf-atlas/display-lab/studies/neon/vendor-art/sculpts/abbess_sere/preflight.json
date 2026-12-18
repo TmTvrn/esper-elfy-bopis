@@ -1,0 +1,92 @@
+{
+  "file": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/abbess_sere/abbess_sere.glb",
+  "expected_model": "abbess_sere",
+  "checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "check_sculpt_exit": 0,
+  "file_size_bytes": 3577424,
+  "root_node_name": "abbess_sere",
+  "extras": {
+    "model": "abbess_sere",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "scene_counts": {
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "materials": 1
+  },
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "triangles": 1382,
+  "raw_vertices": 2029,
+  "bbox_min_blender": [
+    -0.4678,
+    -0.273177,
+    0.0
+  ],
+  "bbox_max_blender": [
+    0.4678,
+    0.273177,
+    1.0
+  ],
+  "dims_blender": [
+    0.935601,
+    0.546353,
+    1.0
+  ],
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.750712,
+    "min_dot_corner": 0.564285,
+    "degenerate_faces": 0
+  },
+  "welded_topology": {
+    "welded_verts": 747,
+    "welded_shells": 28,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "expanded_animal_checklist_categories": [
+    "birds",
+    "cats",
+    "ears",
+    "paws",
+    "wings_unplanned",
+    "animal_faces",
+    "shells_nautilus_ammonite",
+    "sea_life_aquatic",
+    "insects_spiders_extra_legs",
+    "big_cat_manes_walrus_muzzles"
+  ],
+  "all_passed": true
+}

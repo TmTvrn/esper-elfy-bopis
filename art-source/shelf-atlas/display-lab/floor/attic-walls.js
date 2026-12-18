@@ -26,6 +26,44 @@ function stock(api,ids,x,y,w,h,v,color) {
 function rooms({box,put,ball,figure}) {
   function disk(x,y,z,w,h,c) { put('rod',x,y,z,w,.059,h,c,half) }
   function spindle(x,y,z,d,h,c) { put('rod',x,y,z,d,h,d,c) }
+  // The usher at the night mirror has a matching punch on the landing.
+  // A paper tongue unwinds past the brass jaws below one winking lens.
+  function ticketPunch(x,base,z){
+    const y=base+.16 // hold the bottom ticket above the handrail
+    spindle(x,base+.148,z,.194,.296,glass)
+    spindle(x,base+.028,z,.279,.056,gold)
+    spindle(x,y+.103,z,.253,.033,gold)
+    put('spire',x,y+.182,z,.356,.149,.339,teal,pi)
+    spindle(x,y+.242,z,.398,.044,gold)
+    spindle(x,y+.385,z,.367,.254,ink)
+    spindle(x,y+.468,z,.343,.198,teal)
+    // A roll of ivory paper and its hub, opposite the punch lever.
+    put('rod',x-.194,y+.338,z,.14,.113,.14,ivory,0,0,half)
+    put('rod',x-.246,y+.338,z,.08,.033,.08,honey,0,0,half)
+    box(x+.192,y+.484,z,.05,.329,.058,gold,0,0,-.366)
+    disk(x+.151,y+.355,z+.038,.092,.092,honey)
+    ball(x+.251,y+.634,z,.098,rose)
+    // Two glowing portholes and a tapered cap with a jewel finial.
+    for(const s of [-1,1]){
+      const u=x+.084*s,h=y+.48,v=z+.166
+      disk(u,h,v,.155,.157,gold)
+      disk(u,h,v+.024,.118,.118,glass)
+      if(s<0){
+        disk(u,h,v+.03,.086,.099,pearl)
+        ball(u+.011,h,v+.069,.043,ink)
+      }else for(const k of [-1,1])box(u+.019*k,h,v+.061,.05,.017,.019,ice,0,0,-k*.41)
+    }
+    spindle(x,y+.578,z,.419,.053,gold)
+    put('spire',x,y+.648,z,.352,.137,.352,teal)
+    put('gem',x,y+.722,z,.078,.119,.078,rose)
+    // The strip turns down over the lip. Five holes separate the tickets.
+    box(x,y+.329,z+.174,.249,.066,.056,gold)
+    box(x,y+.329,z+.203,.215,.038,.016,ink)
+    box(x,y+.323,z+.217,.151,.011,.072,ivory)
+    box(x,y+.222,z+.254,.151,.212,.012,ivory)
+    for(const h of [.17,.272])put('gem',x,y+h,z+.264,.052,.06,.013,rose)
+    for(let i=-2;i<=2;i++)box(x+i*.032,y+.221,z+.263,i===0?.016:.013,.01,.009,bark)
+  }
   function window(x,y,w) {
     for(const [z,t,c] of [[.214,.14,grape],[.278,.074,gold],[.323,0,glass]]) {
       box(x,y+.457,z,w+t,.845,.043,c)
@@ -98,10 +136,10 @@ function rooms({box,put,ball,figure}) {
     }
   }
   box(0,low+1.318,1.174,2.357,.067,.059,gold,0,0,.791)
-  // The visiting usher guards the landing with a tiny ticket lantern.
+  // The ticket punch sits on a brass step beside the hanging lantern.
   spindle(-.482,low+.575,.832,.482,.133,teal)
   spindle(-.482,low+.645,.832,.486,.038,gold)
-  figure('hushkeeper',-.482,low+.666,.832,.849,.208)
+  ticketPunch(-.482,low+.664,.832)
   for(const y of [2.566,2.832]) spindle(-.861,y,.673,.203,.062,gold)
   put('bulb',-.861,2.7,.673,.17,.248,.167,pearl)
   spindle(-.861,3.035,.673,.021,.389,gold)
@@ -127,7 +165,7 @@ function rooms({box,put,ball,figure}) {
     ball(x,high+1.755,z,.149,pearl)
     put('spire',x,high+1.24,z,.239,.73,.214,blush,pi)
   }
-  figure('hypnia_lull',-2.236,high+.667,1.081,.884,.161)
+  figure('hypnia_lull',-2.236,high+.662,1.081,.884,.161)
   for(let i=-2;i<=2;i++){
     ball(-2.24+.271*i,high+1.648,1.526,.061,pearl)
     put('gem',-2.24+.271*i,high+1.557,1.516,.082,.131,.06,gold)
@@ -163,7 +201,12 @@ function rooms({box,put,ball,figure}) {
       put('gem',x,high+.657,1.131,.097,.235,.102,gold)
     }else{
       box(x,high+.896,.769,.506,1.241,.051,i<0?grape:teal)
-      figure(i<0?'huskwing':'sidelong',x,high+.342,i<0?1.056:1.098,1.132,i<0?-.161:-.723)
+      // Sit each cloak on its own gilt-edged velvet stand. The drawer
+      // top is at +.319 and the hems land exactly 23 mm above it.
+      const front=i<0?1.056:1.098, support=front-(i<0?0:.085)
+      put('rod',x,high+.324,support,.504,.01,.504,gold)
+      put('rod',x,high+.3355,support,.491,.013,.491,i<0?grape:teal)
+      figure(i<0?'huskwing':'sidelong',x,high+.342,front,1.132,i<0?-.161:-.723)
     }
   }
   box(2.24,high+.164,.83,1.754,.31,.745,rose)
@@ -254,10 +297,13 @@ function manorSets({box,put,figure,label,logo},side) {
     box(x,.263,z-.22,.446,.151,.44,base)
     box(x,.951,z-.22,.446,.147,.44,base)
     const y=wide?.434:.364
-    put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
+    // The two reclining poses brace on opposite corners of the pad.
+    const reclined=id==='hypnia_lull'
+    if(reclined)box(x,(y+.337)/2,z-.215,.426,y-.337,.426,c)
+    else put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
     logo('dollhouse',x,.952,z+.017,.403,.117)
     label(nameplate(id),x,.266,z+.017,0,.417,.109,base,ivory)
-    figure(id,x,y,z-.151,wide?.393:.492,turns[id]??-.127*x)
+    figure(id,x,y,z-(reclined?.215:.151),wide?.393:.492,turns[id]??-.127*x)
   }
 }
 

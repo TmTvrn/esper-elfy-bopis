@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 10-blinkcase
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+One frosted lilac travel case at the moment the zipper begins to turn a rounded corner. A solid chrome zipper pull carries a transparent oval pendant like a tiny pocket snow globe. Two dozen foil stars have settled to one side of a hot pink ringed planet, a few still suspended in clear liquid under an obvious air pocket. A fine chrome orbit etched in the face of the charm continues onto the surface of the case exactly where they overlap. Satin violet piping, shell embossed with the little iridescent word “Blinkcase” and a four-point star, no additional ornament. Large bright reflections inside the clear lens, dark material edges on the zipper. No phone or hands.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blinkcase/blinkcase-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/blinkcase-orbit-charm.txt

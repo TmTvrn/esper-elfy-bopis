@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "FUZZY THEORY",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "b8c81f50931a24739adf781380c972ee52dfa94d682b99f0aaf35f46ce478750",
+    "bytes": 77200,
+    "width": 224,
+    "height": 361,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:56Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 91728,
+      "sha256": "d4a102f48f6f401a1cffe9ecc11bc2cb17598593c210a7b9bb388728bbcad5eb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        204,
+        0,
+        615,
+        1024
+      ],
+      "uv": [
+        0.199219,
+        0.0,
+        0.799805,
+        1.0
+      ],
+      "aspect_h_over_w": 1.665041
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 449499,
+      "sha256": "64ccd0b894b5fcb61de7b521d8ab21319872c0b0877d24873cfafb78b12b240a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        204,
+        0,
+        615,
+        1024
+      ],
+      "uv": [
+        0.199219,
+        0.0,
+        0.799805,
+        1.0
+      ],
+      "aspect_h_over_w": 1.665041
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 41208,
+      "sha256": "702151bd1a53c2331ce58370ef0b56e8841201e4b35ab9543c1f9affbcad96dd",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        102,
+        0,
+        307,
+        512
+      ],
+      "uv": [
+        0.199219,
+        0.0,
+        0.798828,
+        1.0
+      ],
+      "aspect_h_over_w": 1.667752
+    }
+  ],
+  "trim_box_px": [
+    9,
+    9,
+    206,
+    343
+  ],
+  "job_id": "toys/fuzzy-theory-plush-and-clip",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

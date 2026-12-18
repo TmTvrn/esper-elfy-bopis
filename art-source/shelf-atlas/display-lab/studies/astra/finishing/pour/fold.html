@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Daily Pour · Folding room</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#12342e;--cream:#fff4d6;--peach:#ffb774;--blue:#123897}
+body{background:#f5eddc;color:var(--pine);font:500 16px/1.45 system-ui,sans-serif;margin:0}
+main{width:min(94%,1300px);margin:0 auto 28px}
+header,article,footer,nav,.links{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid #15382f50;padding:22px 0 16px}
+h1,h2,p{margin:0} h1{font:900 clamp(30px,4vw,56px)/1 Georgia,serif;letter-spacing:-.06em}
+header span,small,.serial,output{font:bold 12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}
+header span{font-size:14px;color:var(--blue)}
+article{align-items:stretch;gap:0;border-radius:26px;overflow:hidden;margin:22px 0}
+#studio{width:68%;min-height:520px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 43% 46%,#fff5d7 0%,#ffcc95 56%,#f8af7e 94%)}
+#studio canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;filter:drop-shadow(3px 13px 10px #642e1644)}
+#studio canvas:active{cursor:grabbing}
+#stage{position:absolute;bottom:14px;left:19px;background:#fff9e7db;border-radius:30px;letter-spacing:.02em;padding:6px 16px;color:#482b15;font-weight:800;pointer-events:none;font-size:13px}
+#step{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--peach);color:var(--pine);font-weight:900}
+aside{display:flex;flex-direction:column;justify-content:center;gap:20px;width:32%;min-width:322px;background:var(--pine);color:var(--cream);padding:clamp(22px,3vw,45px)}
+.serial{color:var(--peach)}
+h2{font:900 35px/1 Georgia,serif;letter-spacing:-.045em}
+#desc{min-height:4.4em;margin-top:10px;color:#fceacf}
+input{accent-color:var(--peach);cursor:pointer}
+input[type=range]{width:100%;margin:0;display:block}
+nav{gap:8px;flex-wrap:wrap}
+button,a{background:none;color:inherit;cursor:pointer;font:700 14px system-ui;text-decoration:none;border:1px solid #afcbbb96;border-radius:24px;padding:8px 14px}
+nav button{flex:1}
+button:hover,button[aria-pressed=true]{background:#e6ecff;color:#262e58}
+#play{background:var(--peach);border:none;color:var(--pine);padding:14px 20px;font-size:17px}
+#play:hover{background:var(--cream)}
+label{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:15px}
+footer{flex-wrap:wrap;font-size:14px}
+.links{gap:8px;flex-wrap:wrap}
+a{background:var(--blue);color:white;padding:10px 16px}
+:focus-visible{outline:3px solid #cc5fff;outline-offset:3px}
+#notice{position:absolute;max-width:80%;margin:32px}
+@media(max-width:800px){
+ article{flex-direction:column;margin:12px 0}
+ #studio{min-height:0;height:48vh;width:100%}
+ aside{width:100%;min-width:0;gap:14px}
+ #desc{min-height:0}
+ header span{max-width:9.7em;text-align:right;font-size:11px}
+ h2{font-size:29px}
+ #stage{font-size:12px;padding:4px 10px;bottom:7px;left:9px}
+}
+</style></head>
+<body>
+<main>
+<header><h1>The Daily Pour</h1><span>The Wonder Wheel &nbsp; / &nbsp; Folding room</span></header>
+<article>
+<div id="studio"><canvas aria-label="Drag the carton to rotate it" tabindex="0"></canvas><p id="notice">Build the standalone review with build.mjs.</p><div id="stage">Ring cup &nbsp; / &nbsp; 132 × 132 × 154 mm</div></div>
+<aside>
+<div class="links"><span id="step"></span><span class="serial">Reverse tuck carton</span></div>
+<div><h2 id="title"></h2><p id="desc"></p></div>
+<nav><button id="flat">Flat</button><button id="open">Sleeve</button><button id="close">Folded</button></nav>
+<input type="range" min="0" max="1000" value="1000" aria-label="Assembly progress" id="fold">
+<button id="play">Watch it fold</button>
+<div class="links"><label><input type="checkbox" id="guides">Cut and score</label><button id="reset">Reset view</button></div>
+</aside></article>
+<footer><div>Drag to turn, or use the arrow keys on the carton.<br>Proposed measurements. Confirm stock thickness and fit on a sample.</div>
+<div class="links"><a id="save" download="cup-carton.svg">Editable net ↓</a><a id="ink" download="cup-print.svg">Ink only ↓</a></div></footer>
+</main>
+<script id="data" type="application/json"><!--SHEET--></script>
+<script type="module"><!--SCENE--></script>
+</body></html>

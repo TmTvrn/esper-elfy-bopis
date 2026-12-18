@@ -59,11 +59,13 @@ export function consoles(kit){
     for(const j of sides){
       for(let i=0;i<3;i++)box(j*(.166+i*.031),1.688,.232,.019,.039+i*.029,.018,i===2?light:trim)
       // Mirrored lightning bolts kick out to either side of the socket.
-      box(j*.263,2.058,-.172,.022,.022,.21,ink)
+      // Leave room for the curl of Tracewalker's copper tail.
+      const bolt=distance=>j*(distance+(left ? .017 : 0))
+      box(bolt(.263),2.058,-.172,.022,.022,.21,ink)
       for(const [z,w,d,c] of [[-.067,.072,.113,ink],[-.002,.04,.027,gold]]){
-        line(j*.35,2.201,j*.254,2.047,z,w,d,c)
-        line(j*.254,2.047,j*.35,2.078,z,w,d,c)
-        line(j*.35,2.078,j*.251,1.895,z,w,d,c)
+        line(bolt(.35),2.201,bolt(.254),2.047,z,w,d,c)
+        line(bolt(.254),2.047,bolt(.35),2.078,z,w,d,c)
+        line(bolt(.35),2.078,bolt(.251),1.895,z,w,d,c)
       }
     }
     for(const j of [-2,-1,0,1,2]){
@@ -128,10 +130,11 @@ export function videoGames(kit){
         box(j*r*cos(a),2.102+r*sin(a),-.026,2*r,.021,.315,i===0?leather:i===1?pages:cream,0,0,j*a)
       }
     }
-    // The raised seal keeps both bosses above the turned pages.
-    put('rod',0,2.166,.129,.238,.128,.196,gold)
-    put('rod',0,2.237,.129,.276,.03,.223,leather)
-    figure(mage?'keening_slab':'redline_lurker',0,2.253,.129,mage?.465:.419)
+    // The larger seal seats all four hooves above the page corners.
+    const rise=mage ? .033 : 0
+    put('rod',0,2.166+rise/2,.129,.238,.128+rise,.196,gold)
+    put('rod',0,mage ? 2.271 : 2.237,.129,mage ? .356 : .276,.03,mage ? .352 : .223,leather)
+    figure(mage?'keening_slab':'redline_lurker',0,2.253+rise,.129,mage?.465:.419)
   }
 }
 

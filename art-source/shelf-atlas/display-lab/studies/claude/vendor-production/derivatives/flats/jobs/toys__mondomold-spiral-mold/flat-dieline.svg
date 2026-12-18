@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="980.48mm" height="229.75mm" viewBox="-15.00 -15.00 980.48 229.75">
+<title>toys/mondomold-spiral-mold · Spiral press</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="980.48" height="229.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="953.48,163.00 -3.00,163.00 -3.00,-3.00 953.48,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.490239"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="117.81" height="160.00" style="fill:#f3ead7;stroke:none"/><text x="58.90" y="80.00" transform="rotate(0 58.90 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.14px;fill:#6b5a43">BACK</text><text x="58.90" y="92.72" transform="rotate(0 58.90 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.65px;fill:#8c7a60">117.8 × 160.0</text></g>
+  <g id="art-left"><rect x="117.81" y="0.00" width="235.62" height="160.00" style="fill:#f3ead7;stroke:none"/><text x="235.62" y="80.00" transform="rotate(0 235.62 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:19.20px;fill:#6b5a43">LEFT</text><text x="235.62" y="97.28" transform="rotate(0 235.62 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:7.68px;fill:#8c7a60">235.6 × 160.0</text></g>
+  <g id="art-front"><rect x="353.43" y="0.00" width="235.62" height="160.00" style="fill:#f3ead7;stroke:none"/><text x="471.24" y="80.00" transform="rotate(0 471.24 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:19.20px;fill:#6b5a43">FRONT</text><text x="471.24" y="97.28" transform="rotate(0 471.24 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:7.68px;fill:#8c7a60">235.6 × 160.0</text></g>
+  <g id="art-right"><rect x="589.05" y="0.00" width="235.62" height="160.00" style="fill:#f3ead7;stroke:none"/><text x="706.86" y="80.00" transform="rotate(0 706.86 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:19.20px;fill:#6b5a43">RIGHT</text><text x="706.86" y="97.28" transform="rotate(0 706.86 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:7.68px;fill:#8c7a60">235.6 × 160.0</text></g>
+  <g id="art-back_b"><rect x="824.67" y="0.00" width="117.81" height="160.00" style="fill:#f3ead7;stroke:none"/><text x="883.57" y="80.00" transform="rotate(0 883.57 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.14px;fill:#6b5a43">BACK</text><text x="883.57" y="92.72" transform="rotate(0 883.57 80.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.65px;fill:#8c7a60">117.8 × 160.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="107.81" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="122.81" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="358.43" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="594.05" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="829.67" y="5.00" width="107.81" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="942.48,0.00 950.48,0.00 950.48,160.00 942.48,160.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.588287" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M950.48,160.00 L0.00,160.00 L0.00,0.00 L950.48,0.00 L950.48,160.00" style="fill:none;stroke:#e4002b;stroke-width:0.980478"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="117.81,0.00 117.81,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="353.43,0.00 353.43,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="589.05,0.00 589.05,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="824.67,0.00 824.67,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="188.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/mondomold-spiral-mold · Spiral press</text>
+  <text x="-11.00" y="199.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=942.48 H=160.0 dia=300.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="210.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

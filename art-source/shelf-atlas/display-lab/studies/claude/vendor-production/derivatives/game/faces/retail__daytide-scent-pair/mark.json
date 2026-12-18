@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "DAYTIDE Twin scents",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "ac339a17a2b48cd0ff314087eb39b858614592d00200ebad0e6a2899a9dd6b83",
+    "bytes": 90535,
+    "width": 318,
+    "height": 99,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:08Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 133598,
+      "sha256": "f22ba245e6fcc2365bc0dc6f572cc1d3395c6c8c4725673cb5fe4e316a729ef7",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        96,
+        1024,
+        319
+      ],
+      "uv": [
+        0.0,
+        0.189453,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.311523
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 291981,
+      "sha256": "b12dc88216678307b3e6e32eaba1524ba387ed5ee6563586b7009d1908fa7d78",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        96,
+        1024,
+        319
+      ],
+      "uv": [
+        0.0,
+        0.189453,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.311523
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 52324,
+      "sha256": "f47006b2ed32655d7d0e69173079aaa6e01d6c2f7ad1599920c09f59835dd894",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        48,
+        512,
+        159
+      ],
+      "uv": [
+        0.0,
+        0.191406,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.310547
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    318,
+    99
+  ],
+  "job_id": "retail/daytide-scent-pair",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "vendors",
+    "note": null,
+    "title": "Daytide · travel scents"
+  }
+}

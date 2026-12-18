@@ -1,0 +1,809 @@
+{
+ "retail/stem-soil-canopy": {
+  "faces": [
+   {
+    "quad": [
+     [
+      142,
+      175
+     ],
+     [
+      348,
+      145
+     ],
+     [
+      355,
+      540
+     ],
+     [
+      120,
+      550
+     ]
+    ],
+    "desc": "ivory plinth sign face (Stem & Soil lettering under the bloom), perspective-corrected",
+    "crop_earth": "The plinth bloom is an Earth poppy (yellow petals, dark stamen boss) on a stem with two Earth lanceolate leaves (x 140-370, y 115-330). The brand note says to replace the flower with an original local form. Use this face for lettering placement only until Neon swaps the bloom."
+   },
+   {
+    "quad": [
+     [
+      165,
+      600
+     ],
+     [
+      355,
+      590
+     ],
+     [
+      352,
+      710
+     ],
+     [
+      168,
+      725
+     ]
+    ],
+    "desc": "soil cutaway window under the plinth (pale roots in clay-red soil)"
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "split faceted coral lantern (Potbloom plates) from the canopy",
+   "poly": [
+    [
+     948,
+     175
+    ],
+    [
+     1000,
+     128
+    ],
+    [
+     1052,
+     138
+    ],
+    [
+     1097,
+     188
+    ],
+    [
+     1102,
+     242
+    ],
+    [
+     1062,
+     292
+    ],
+    [
+     1000,
+     302
+    ],
+    [
+     953,
+     262
+    ]
+   ],
+   "fg": [
+    [
+     [
+      985,
+      180
+     ],
+     [
+      1060,
+      180
+     ],
+     [
+      1060,
+      260
+     ],
+     [
+      985,
+      260
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#24322b",
+   "case": "as-is",
+   "lines": [
+    {
+     "text": "Stem",
+     "size": 130
+    },
+    {
+     "text": "&",
+     "size": 70,
+     "gap": 14
+    },
+    {
+     "text": "Soil",
+     "size": 130,
+     "gap": 14
+    }
+   ]
+  },
+  "notes": "## retail/stem-soil-canopy\n\nEnvironment concept, not a pack. Two usable flat faces: the plinth sign face and the soil window. Mark is the split coral lantern from the canopy, an original form.\n\n**Earth-plant watch (W7):**\n- The plinth bloom is an Earth poppy on a stem with two Earth lanceolate leaves. The brand note asks to replace it with an original local form. face.png is partial and good for lettering and layout only.\n- Background cases and shelves hold recognizable Earth plants: bromeliads (red bracts, x 440-560 y 380-520), orchid sprays (x 0-90 y 220-300, 610-660 y 400-470), succulents and aloe (x 520-560 y 540-600), trailing ivy or fern in the greenhouse roof, and potted Earth plants on the right foreground shelf (x 960-1330 y 640-750). None of this is used in the derivatives, but don't reuse the frame as is.\n- The backpack at x 830-930 y 590-725 is a reference to the Ravine Club pack.\n"
+ },
+ "toys/juanitos-furrow": {
+  "faces": [
+   {
+    "quad": [
+     [
+      365,
+      80
+     ],
+     [
+      815,
+      48
+     ],
+     [
+      828,
+      262
+     ],
+     [
+      400,
+      302
+     ]
+    ],
+    "desc": "front of the curved pillow carton behind the toy (pillow curvature flattened by a planar warp); lower right partly hidden by a cup, lower left by the push bar",
+    "crop_earth": "Blurred houseplant at top center of the room background (x 330-470, y 0-60), outside the carton crop."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "red Furrow tiller with crescent paddles",
+   "poly": [
+    [
+     122,
+     205
+    ],
+    [
+     160,
+     185
+    ],
+    [
+     300,
+     240
+    ],
+    [
+     420,
+     300
+    ],
+    [
+     530,
+     350
+    ],
+    [
+     585,
+     420
+    ],
+    [
+     590,
+     510
+    ],
+    [
+     520,
+     560
+    ],
+    [
+     420,
+     590
+    ],
+    [
+     330,
+     610
+    ],
+    [
+     300,
+     665
+    ],
+    [
+     250,
+     665
+    ],
+    [
+     160,
+     590
+    ],
+    [
+     130,
+     480
+    ],
+    [
+     125,
+     420
+    ],
+    [
+     175,
+     380
+    ],
+    [
+     230,
+     360
+    ],
+    [
+     150,
+     260
+    ]
+   ],
+   "fg": [
+    [
+     [
+      300,
+      300
+     ],
+     [
+      450,
+      300
+     ],
+     [
+      450,
+      420
+     ],
+     [
+      300,
+      420
+     ]
+    ],
+    [
+     [
+      330,
+      500
+     ],
+     [
+      420,
+      500
+     ],
+     [
+      420,
+      560
+     ],
+     [
+      330,
+      560
+     ]
+    ],
+    [
+     [
+      150,
+      200
+     ],
+     [
+      280,
+      200
+     ],
+     [
+      280,
+      250
+     ],
+     [
+      150,
+      250
+     ]
+    ]
+   ],
+   "bg": [
+    [
+     [
+      350,
+      215
+     ],
+     [
+      470,
+      240
+     ],
+     [
+      560,
+      330
+     ],
+     [
+      540,
+      340
+     ],
+     [
+      440,
+      300
+     ],
+     [
+      350,
+      265
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "fill": "#f3e6c2",
+   "outline": {
+    "color": "#2a5a35",
+    "width": 6
+   },
+   "lines": [
+    {
+     "text": "Furrow",
+     "case": "as-is",
+     "size": 140,
+     "tracking": 0.0
+    }
+   ]
+  },
+  "type_note": "Script swash under the word is not reproduced; the master's lettering itself is legible and correct."
+ },
+ "toys/noahs-ark-terrace": {
+  "faces": [
+   {
+    "quad": [
+     [
+      705,
+      385
+     ],
+     [
+      1000,
+      315
+     ],
+     [
+      985,
+      505
+     ],
+     [
+      712,
+      590
+     ]
+    ],
+    "desc": "Stillgrove hull side panel with the STILLGROVE / Drifting Terrace plaque, rectified to the slant of the lettering",
+    "crop_earth": "Planting bed is filled with Earth-looking succulent rosettes (x 745-800, y 270-300), clumps of moss, grass tufts and shrubs (x 790-870, y 240-300; x 300-760 y 300-760). The prompt excluded familiar trees only; flag if Neon wants alien flock cushions here."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "looped wooden tree in the tabbed clay bowl",
+   "poly": [
+    [
+     198,
+     250
+    ],
+    [
+     228,
+     148
+    ],
+    [
+     300,
+     118
+    ],
+    [
+     382,
+     128
+    ],
+    [
+     442,
+     168
+    ],
+    [
+     472,
+     222
+    ],
+    [
+     462,
+     300
+    ],
+    [
+     478,
+     370
+    ],
+    [
+     472,
+     420
+    ],
+    [
+     442,
+     472
+    ],
+    [
+     262,
+     492
+    ],
+    [
+     148,
+     422
+    ],
+    [
+     148,
+     398
+    ],
+    [
+     218,
+     360
+    ]
+   ],
+   "fg": [
+    [
+     [
+      300,
+      250
+     ],
+     [
+      350,
+      250
+     ],
+     [
+      360,
+      380
+     ],
+     [
+      300,
+      380
+     ]
+    ],
+    [
+     [
+      200,
+      410
+     ],
+     [
+      440,
+      410
+     ],
+     [
+      440,
+      460
+     ],
+     [
+      200,
+      460
+     ]
+    ],
+    [
+     [
+      230,
+      372
+     ],
+     [
+      430,
+      372
+     ],
+     [
+      430,
+      410
+     ],
+     [
+      230,
+      410
+     ]
+    ]
+   ],
+   "bg": [
+    [
+     [
+      400,
+      300
+     ],
+     [
+      470,
+      300
+     ],
+     [
+      470,
+      352
+     ],
+     [
+      400,
+      348
+     ]
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     [
+      228,
+      300
+     ],
+     [
+      228,
+      358
+     ],
+     [
+      150,
+      358
+     ]
+    ],
+    [
+     [
+      262,
+      182
+     ],
+     [
+      288,
+      182
+     ],
+     [
+      288,
+      215
+     ],
+     [
+      262,
+      215
+     ]
+    ]
+   ],
+   "post": {
+    "key": [
+     196,
+     184,
+     167
+    ],
+    "lo": 12,
+    "hi": 26,
+    "ymax_frac": 0.62
+   }
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#efe3c4",
+   "outline": {
+    "color": "#5a4426",
+    "width": 3
+   },
+   "badge": {
+    "shape": "pill",
+    "fill": "#1e4433",
+    "stroke": "#c9a24a",
+    "stroke_width": 4
+   },
+   "padding": 30,
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "case": "upper",
+     "size": 110,
+     "tracking": 0.02
+    },
+    {
+     "text": "Drifting Terrace",
+     "case": "as-is",
+     "size": 52,
+     "tracking": 0.04,
+     "weight": 400
+    }
+   ]
+  }
+ },
+ "gear/garden-eden": {
+  "faces": [
+   {
+    "quad": [
+     [
+      52,
+      590
+     ],
+     [
+      1102,
+      590
+     ],
+     [
+      1102,
+      805
+     ],
+     [
+      52,
+      805
+     ]
+    ],
+    "desc": "front of the curved stone terrace with the GARDEN EDEN badge (frontal, axis-aligned crop)",
+    "crop_earth": "A large Earth leaf with a midrib sits behind the final letters (x 735-860, y 580-690). The prompt asked for a single long ribbon and no real-world leaves; flag for Neon. Blurred toy boxes on the background shelves are cropped out."
+   },
+   {
+    "alpha": "poly",
+    "poly": "CIRCLE:316,247,143",
+    "desc": "GE crest roundel"
+   }
+  ],
+  "mark": {
+   "alpha": "poly",
+   "poly": "CIRCLE:316,247,143",
+   "desc": "GE crest roundel, interlocked ivory GE with stepping-stone path"
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#f1e7cc",
+   "outline": {
+    "color": "#1f4a2c",
+    "width": 6
+   },
+   "lines": [
+    {
+     "text": "Garden Eden",
+     "case": "upper",
+     "size": 120,
+     "tracking": 0.02
+    }
+   ]
+  }
+ },
+ "gear/tom-neff-tile-mist-alcove": {
+  "faces": [
+   {
+    "alpha": "poly",
+    "poly": [
+     [
+      303,
+      602
+     ],
+     [
+      303,
+      262
+     ],
+     [
+      352,
+      262
+     ],
+     [
+      386,
+      172
+     ],
+     [
+      468,
+      80
+     ],
+     [
+      620,
+      30
+     ],
+     [
+      772,
+      80
+     ],
+     [
+      858,
+      172
+     ],
+     [
+      897,
+      262
+     ],
+     [
+      947,
+      262
+     ],
+     [
+      947,
+      602
+     ]
+    ],
+    "desc": "misting alcove front (copper arch, teal and ivory diamond tiles, terrarium), cut from the store background",
+    "crop_earth": "Background shelves hold Earth toy houses, dollhouses and building-set boxes (x 0-300 and 950-1248, full height) plus a tiny model tree (x 1185-1205, y 410-440). All cropped out by the arch polygon. No Earth plants inside the alcove."
+   },
+   {
+    "quad": [
+     [
+      470,
+      748
+     ],
+     [
+      785,
+      748
+     ],
+     [
+      785,
+      796
+     ],
+     [
+      470,
+      796
+     ]
+    ],
+    "desc": "STILLGROVE nameplate on the tray rim"
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "miniature arch kit with its loose ivory diamond",
+   "poly": [
+    [
+     322,
+     692
+    ],
+    [
+     328,
+     558
+    ],
+    [
+     348,
+     500
+    ],
+    [
+     400,
+     468
+    ],
+    [
+     452,
+     460
+    ],
+    [
+     512,
+     478
+    ],
+    [
+     556,
+     540
+    ],
+    [
+     560,
+     620
+    ],
+    [
+     602,
+     628
+    ],
+    [
+     650,
+     705
+    ],
+    [
+     600,
+     728
+    ],
+    [
+     540,
+     735
+    ],
+    [
+     400,
+     742
+    ]
+   ],
+   "fg": [
+    [
+     [
+      380,
+      520
+     ],
+     [
+      520,
+      520
+     ],
+     [
+      520,
+      660
+     ],
+     [
+      380,
+      660
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#d9b25a",
+   "outline": {
+    "color": "#3b2a12",
+    "width": 2
+   },
+   "badge": {
+    "shape": "rect",
+    "fill": "#173c37",
+    "stroke": "#c9a24a",
+    "stroke_width": 4
+   },
+   "padding": 24,
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "case": "upper",
+     "size": 100,
+     "tracking": 0.06
+    }
+   ]
+  }
+ }
+}

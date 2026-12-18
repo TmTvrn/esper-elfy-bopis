@@ -1,0 +1,40 @@
+{
+  "name": "mutation-station",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-rainbow-panels.txt",
+    "proposed_use": "Mutation Station",
+    "notes": "Each letter built from a different creature part; set here in heavy rounded capitals."
+  },
+  "lines": [
+    {
+      "text": "MUTATION",
+      "size": 100,
+      "fill": "#f08a2a",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "outline": {
+        "color": "#2b1b55",
+        "width": 6
+      }
+    },
+    {
+      "text": "STATION",
+      "size": 100,
+      "fill": "#2f6fe0",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "outline": {
+        "color": "#2b1b55",
+        "width": 6
+      }
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#111216",
+    "rx": 14
+  }
+}

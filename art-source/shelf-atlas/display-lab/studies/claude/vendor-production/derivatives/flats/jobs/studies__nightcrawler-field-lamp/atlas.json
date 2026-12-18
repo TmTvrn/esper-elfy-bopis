@@ -1,0 +1,121 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/dieline.json",
+   "sha256": "1da42fcc7ca9e44dbdbb360cca6e7f94cdc73e892c12c813d72cf64ffe43c28a",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/flat.svg",
+   "sha256": "6a097e8727c35f781a81caf8b5201286f963aea057f6a8c1565e36bf7b26992a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/face.png",
+   "sha256": "bbc830ab2b376e25f89d82e9e7d91c0d6bc7f58c629d2d0cc48916927f316f5d",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "011eb274339889dfeda8d2d843e001971576aa5d69de3c027ce4bac461f941b2",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.0425,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1588
+   ],
+   "size_mm": [
+    200,
+    315
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.779297
+   ],
+   "uv_gl": [
+    0.003906,
+    0.220703,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1588
+   ],
+   "size_mm": [
+    200,
+    315
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.779297
+   ],
+   "uv_gl": [
+    0.503906,
+    0.220703,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 200,
+   "H": 315,
+   "bubble_depth": 200,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:37:35Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

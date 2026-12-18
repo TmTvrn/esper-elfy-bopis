@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "TURBO PUFF",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "e68f8bcd9d63038f258593b787024352a52a9133af38ea7139e9ff23363b6084",
+    "bytes": 579181,
+    "width": 800,
+    "height": 480,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:49Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 127152,
+      "sha256": "3012048e5e30b5b02d495503719b5b4fcfa8f1ebdb6440760b2056a743ae9a35",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        205,
+        1024,
+        614
+      ],
+      "uv": [
+        0.0,
+        0.200195,
+        1.0,
+        0.799805
+      ],
+      "aspect_h_over_w": 0.599609
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 714258,
+      "sha256": "282e55509492769fcc10067c8ae3ddb37872c81228cbbd3676e23c3979496ca7",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        205,
+        1024,
+        614
+      ],
+      "uv": [
+        0.0,
+        0.200195,
+        1.0,
+        0.799805
+      ],
+      "aspect_h_over_w": 0.599609
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56320,
+      "sha256": "04ee3047d2f3e2c7d9abb0433549e1af7b5c4b09e549a44d2ec71d1178d3f48d",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        102,
+        512,
+        307
+      ],
+      "uv": [
+        0.0,
+        0.201172,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.599609
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    800,
+    480
+  ],
+  "job_id": "retail/turbo-slug-pocket-racer",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "note": "Step left to accelerate Turbo Puff."
+  }
+}

@@ -164,6 +164,15 @@ export function vinylRing(kit){
     for(const s of sides)box(x+.423*s,top+.023,.446,.061,.009,.01,ice)
     label(name,x,base+.064,front+.009,0,.656,.092,card,cream)
     for(const [id,dx,lift,z,size,yaw] of figures){
+      // Turn the foot of the Ricketback card into a shallow shoe tray.
+      if(id==='ricketback'){
+        box(x,base+.057,fold,.589,.075,.033,card)
+        box(x,base+lift-.009,fold,.59,.018,.277,glint)
+      }
+      if(id==='tonguesling'){
+        box(x,base+.058,fold,.719,.076,.033,card)
+        box(x,base+lift-.009,.39,.72,.018,.504,glint)
+      }
       figure(id,x+dx,base+lift,z,size,yaw)
     }
   }
@@ -208,7 +217,8 @@ export function vinylRing(kit){
   ])
   for(const s of sides){
     const x=2.351+(s<0?-.208:.191),h=s<0?.314:.49
-    box(x,(h+.218)/2,.367,.381,h-.218,.299,navy)
+    const riser=h-.044
+    box(x,(riser+.218)/2,.367,.381,riser-.218,.299,navy)
     box(x,h-.022,.367,.385,.044,.334,s<0?mint:pink)
   }
 }

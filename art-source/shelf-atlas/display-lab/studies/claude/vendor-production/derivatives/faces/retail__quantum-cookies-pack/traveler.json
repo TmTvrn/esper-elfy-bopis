@@ -1,0 +1,30 @@
+{
+  "job_id": "retail/quantum-cookies-pack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/traveler.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "144bb5f8a0d35703c8eed2e0c6590ed2da9ffd5c85bcb0eb787e52fc650e7bc9",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    891,
+    640
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "treats",
+    "note": "Startled traveler on the sign and pouches. The companion photograph shows the rotating cookie flap.",
+    "title": "Quantum Cookies · complete the portal"
+  },
+  "status": "ready",
+  "method": "hand-traced outline polygon (scratch trav.py) as the GrabCut seed (inside eroded 41 px = FG, polygon = probable FG, 41 px outer band = probable BG); largest component, holes filled; dark background pockets that touch the edge removed; cookie crumb under the left tentacle cleared",
+  "bbox_in_master_x0y0x1y1": [
+    129,
+    178,
+    971,
+    769
+  ],
+  "face": "startled traveler (the cookie it holds is excluded; its tentacle tips stay)"
+}

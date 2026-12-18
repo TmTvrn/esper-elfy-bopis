@@ -1,0 +1,140 @@
+{
+ "status": "ready",
+ "figure": "Madame Devoura",
+ "figure_id": "maw_maiden",
+ "row": "lower",
+ "card_mm": [
+  658.67,
+  667.0
+ ],
+ "units": "game mm",
+ "coords": "Every position states its origin. origin \"top\" = die layout (card panel, y down from the card top). origin \"base\" = shelf (y up from the local carton base, z forward from the carton front datum).",
+ "rule": "name sits on the free card shoulder LEFT of the head, 10 mm clear of the opaque figure as projected from the 0.95 m and 1.62 m eyes 1.4 m out and orthographically, above the plinth line and below the euro slot",
+ "head_bbox_mm": {
+  "origin": "base",
+  "x_min": -69.14,
+  "y_min": 516.19,
+  "x_max": 43.53,
+  "y_max": 565
+ },
+ "logo_projected_overlap_fraction": 0.0,
+ "items": [
+  {
+   "element": "split-grins mark (Astra, referenced)",
+   "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "panel": "front",
+   "box": [
+    82.0,
+    33.5,
+    165.33,
+    46.5
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
+  },
+  {
+   "element": "second reading: separate vertical front plate (Astra cabinet surround)",
+   "file": "derivatives/flats/fits/split-grins/v2/madame-devoura/front-plate.svg",
+   "panel": "front plate",
+   "size_mm": [
+    515.0,
+    105.0
+   ],
+   "origin": "base",
+   "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+   "center_mm": [
+    0,
+    57.0,
+    63.0
+   ]
+  },
+  {
+   "element": "side line (header strip on the back, blister cards have no side panel)",
+   "file": "madame-devoura/madame-devoura-side-outlined.svg",
+   "panel": "back",
+   "box": [
+    142.12,
+    33.5,
+    374.44,
+    46
+   ],
+   "sheet_box": [
+    899.83,
+    33.5,
+    374.44,
+    46
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
+  },
+  {
+   "element": "back panel: name + {{BLURB}}",
+   "file": "madame-devoura/madame-devoura-back-live.svg",
+   "panel": "back",
+   "box": [
+    40.0,
+    145.61,
+    578.67,
+    125.78
+   ],
+   "blurb_area": [
+    50,
+    343.5,
+    558.67,
+    283.5
+   ],
+   "sheet_box": [
+    797.71,
+    145.61,
+    578.67,
+    125.78
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
+  }
+ ],
+ "supersedes": [
+  "v3 (kept)"
+ ],
+ "plinth_occlusion_line": {
+  "origin": "top",
+  "mm_from_card_top": 509.0,
+  "mm_above_card_base": 158.0
+ },
+ "bubble_top": {
+  "origin": "top",
+  "mm_from_card_top": 92.0,
+  "mm_above_card_base": 575.0
+ },
+ "blister_status": "provisional: needs continuous fascia",
+ "blister_status_reason": "The blister card hides only what is behind its bubble. With the bubble front on the carton datum, the round plinth (foremost +50) and the gap down to the front plate at +63 stay exposed beside and below the bubble, so the blister alternative needs a continuous fascia from card to plate. The open live display (lower row and Hushlurk) and the cartons do not.",
+ "name_source": "front plate",
+ "naming": "One naming treatment visible from the front: the separate front plate. The printed card name was removed (Astra, issue #1, 23:21); the hang hole and the clear bubble window are unchanged.",
+ "version": "v4",
+ "source": "local Astra proposal, issue #1 00:38",
+ "carton": {
+  "origin": "top",
+  "frame": "die: carton FRONT panel",
+  "opening_xywh": [
+   114.33,
+   74.0,
+   430.0,
+   470.0
+  ],
+  "corner_r": 12.0,
+  "mark_xywh": [
+   233.33,
+   10.0,
+   192.0,
+   54.0
+  ],
+  "figure": {
+   "origin": "base",
+   "yaw": 0.0,
+   "centred_x": true,
+   "z_centre_from_front": -212.5,
+   "base": 158,
+   "headroom_mm": 28
+  }
+ }
+}

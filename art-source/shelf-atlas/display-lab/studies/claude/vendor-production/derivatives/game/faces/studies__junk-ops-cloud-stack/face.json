@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "POP OPS CLOUD STACK",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "69ef7a762bd5114f86f3f120181423183252ca3bb8a30ea5c8acb28178beb7d0",
+    "bytes": 1070537,
+    "width": 532,
+    "height": 1062,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:13Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 146352,
+      "sha256": "1f2d9aae0949aad2b76b4db4008319f2e5f63839536aeaaa241f97b9e203b69b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        255,
+        0,
+        513,
+        1024
+      ],
+      "uv": [
+        0.249023,
+        0.0,
+        0.75,
+        1.0
+      ],
+      "aspect_h_over_w": 1.996101
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 924742,
+      "sha256": "03b4540e86b2e409ca947f771c1a9a00501059557caa2167b2478acf07a6c48b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        255,
+        0,
+        513,
+        1024
+      ],
+      "uv": [
+        0.249023,
+        0.0,
+        0.75,
+        1.0
+      ],
+      "aspect_h_over_w": 1.996101
+    },
+    {
+      "file": "face-512.webp",
+      "width": 256,
+      "height": 512,
+      "bytes": 50016,
+      "sha256": "40e0d758944b6195d133ca99f3ccfc684aebdd73239eb954d722e8284c195593",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        0,
+        256,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 2.0
+    }
+  ],
+  "job_id": "studies/junk-ops-cloud-stack",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+    "master_px": [
+      864,
+      1152
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Cloud Stack",
+    "note": null
+  }
+}

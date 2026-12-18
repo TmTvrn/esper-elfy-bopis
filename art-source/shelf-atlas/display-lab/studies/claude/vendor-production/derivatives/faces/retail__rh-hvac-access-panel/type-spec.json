@@ -1,0 +1,38 @@
+{
+  "name": "rh-hvac",
+  "source": {
+    "board": "plants",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/rh-hvac-access-panel.txt",
+    "proposed_use": "Service wall",
+    "notes": "Orange R, blue H over a dark HVAC bar, as the plate. Plate is tiny in the master, so the vector lockup is the usable version."
+  },
+  "lines": [
+    {
+      "text": "RH",
+      "size": 120,
+      "fill": "#f08a1c",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#1f4fa0",
+        "width": 0
+      }
+    },
+    {
+      "text": "HVAC",
+      "size": 40,
+      "fill": "#ffffff",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper",
+      "tracking": 0.25
+    }
+  ],
+  "badge": {
+    "shape": "shield",
+    "fill": "#16243f",
+    "stroke": "#c9ced6",
+    "stroke_width": 5
+  }
+}

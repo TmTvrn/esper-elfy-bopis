@@ -1,0 +1,88 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/type.svg",
+  "output_size": [
+    600.4,
+    187.58
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "EMBERCUP",
+    "Spiced cocoa"
+  ],
+  "spec": {
+    "name": "embercup",
+    "lines": [
+      {
+        "text": "Embercup",
+        "size": 100,
+        "weight": 700,
+        "tracking": 0.04,
+        "case": "upper",
+        "fill": "#f2dcb6",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Spiced cocoa",
+        "size": 40,
+        "weight": 400,
+        "tracking": 0.2,
+        "case": "as-is",
+        "fill": "#e9b07a",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Cream serif capitals over a spaced serif line, as on both tins.",
+      "job": "retail/nutricoven-embercup",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "vendors"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#4a1c16",
+      "stroke": "#c99a52",
+      "stroke_width": 3,
+      "rx": 8
+    }
+  },
+  "spec_sha256": "42d4b8bffd58a68998d9c36fe6adceb6a1236650d9bbff1587f12016146391b5",
+  "sources": [],
+  "proposed_use": null,
+  "board": "vendors",
+  "prompt": null,
+  "notes": "Cream serif capitals over a spaced serif line, as on both tins.",
+  "job_id": "retail/nutricoven-embercup",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e21ce95d1aba3a5f22e481c8214d3bfa17ed1cfd7d7d48ceb5778df0e996b198"
+}

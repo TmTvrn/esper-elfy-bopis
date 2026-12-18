@@ -1,0 +1,139 @@
+{
+  "name": "face-2",
+  "title": "Make your own goo",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "3370c3c34785e4deb0127f696b389eb8b6eff418e49ec1d565c482e81f905baf",
+    "bytes": 62702,
+    "width": 107,
+    "height": 540,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:59Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 256,
+      "height": 1024,
+      "bytes": 11914,
+      "sha256": "d2c0b610cc97bb7f738d6f0415d17dfed143da52551877bd953d5d484d218da3",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        26,
+        0,
+        203,
+        1024
+      ],
+      "uv": [
+        0.101562,
+        0.0,
+        0.894531,
+        1.0
+      ],
+      "aspect_h_over_w": 5.044335
+    },
+    {
+      "file": "face-2.png",
+      "width": 256,
+      "height": 1024,
+      "bytes": 132700,
+      "sha256": "fcb7639ec18dc05b3b636edae315fc0a73d6aa4084fcf1ace79cd7cf86544e6a",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        26,
+        0,
+        203,
+        1024
+      ],
+      "uv": [
+        0.101562,
+        0.0,
+        0.894531,
+        1.0
+      ],
+      "aspect_h_over_w": 5.044335
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 128,
+      "height": 512,
+      "bytes": 4780,
+      "sha256": "ec8eab39e269af327cef8ec9ed70a8188faec994613d443d90d210815f89f75c",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        13,
+        0,
+        101,
+        512
+      ],
+      "uv": [
+        0.101562,
+        0.0,
+        0.890625,
+        1.0
+      ],
+      "aspect_h_over_w": 5.069307
+    }
+  ],
+  "job_id": "toys/gunkworks-mixing-kit",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+    "master_px": null,
+    "quad": [
+      [
+        744,
+        371
+      ],
+      [
+        790,
+        350
+      ],
+      [
+        786,
+        900
+      ],
+      [
+        739,
+        934
+      ]
+    ]
+  },
+  "placement": {
+    "board": "hideout",
+    "note": "Four mixing kits below the Squish Press."
+  }
+}

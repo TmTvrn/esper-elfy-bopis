@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="903.00mm" height="764.75mm" viewBox="-15.00 -15.00 903.00 764.75">
+<title>retail/buck-wild-camp-kitchen flat · retail/buck-wild-camp-kitchen · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="903.00" height="764.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,658.00 164.77,517.00 166.96,532.27 108.79,613.00 13.03,613.00 12.01,506.35 -3.00,492.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 441.03,187.00 442.03,82.00 537.79,82.00 595.96,162.73 593.77,178.00 591.00,36.98 592.50,36.99 592.50,31.85 593.16,25.17 595.15,18.60 598.39,12.55 602.74,7.24 608.05,2.89 614.10,-0.35 620.67,-2.34 627.35,-3.00 839.65,-3.00 846.33,-2.34 852.90,-0.35 858.95,2.89 864.26,7.24 868.61,12.55 871.85,18.60 873.84,25.17 874.50,31.85 874.50,37.00 876.00,37.00 876.00,508.00 596.97,508.00 595.97,613.00 500.21,613.00 442.04,532.27 444.23,517.00 447.00,658.00 445.50,658.00 445.50,663.15 444.84,669.83 442.85,676.40 439.61,682.45 435.26,687.76 429.95,692.11 423.90,695.35 417.33,697.34 410.65,698.00 198.35,698.00 191.67,697.34 185.10,695.35 179.05,692.11 173.74,687.76 169.39,682.45 166.15,676.40 164.16,669.83 163.50,663.15 163.50,658.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4515" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="187.0" width="156" height="321" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(90.00 347.50) rotate(0) translate(-75.00 -157.50)"><rect x="-3" y="-3" width="156" height="321" fill="#2f1b11" /></g></g>
+<clipPath id="clip-front"><rect x="162.0" y="187.0" width="285" height="321" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(304.50 347.50) rotate(0) translate(-139.50 -157.50)"><rect x="-3" y="-3" width="285" height="321" fill="#2f1b11" /><image href="../../../faces/retail__buck-wild-camp-kitchen/face.png" xlink:href="../../../faces/retail__buck-wild-camp-kitchen/face.png" x="0.00" y="21.33" width="279.00" height="272.33" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="441.0" y="187.0" width="156" height="321" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(519.00 347.50) rotate(0) translate(-75.00 -157.50)"><rect x="-3" y="-3" width="156" height="321" fill="#2f1b11" /><image href="../../../faces/retail__buck-wild-camp-kitchen/face-2.png" xlink:href="../../../faces/retail__buck-wild-camp-kitchen/face-2.png" x="5.00" y="106.19" width="140.00" height="102.62" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-back"><rect x="591.0" y="187.0" width="285" height="321" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(733.50 347.50) rotate(0) translate(-139.50 -157.50)"><rect x="-3" y="-3" width="285" height="321" fill="#2f1b11" /><image href="../../../faces/retail__buck-wild-camp-kitchen/face-3.png" xlink:href="../../../faces/retail__buck-wild-camp-kitchen/face-3.png" x="123.09" y="69.30" width="32.82" height="50.40" preserveAspectRatio="none" /><image href="../../../faces/retail__buck-wild-camp-kitchen/face-4.png" xlink:href="../../../faces/retail__buck-wild-camp-kitchen/face-4.png" x="114.43" y="119.70" width="50.14" height="50.40" preserveAspectRatio="none" /><image href="../../../faces/retail__buck-wild-camp-kitchen/face-5.png" xlink:href="../../../faces/retail__buck-wild-camp-kitchen/face-5.png" x="109.40" y="170.10" width="60.19" height="50.40" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-top"><rect x="591.0" y="37.0" width="285" height="156" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(733.50 115.00) rotate(180) translate(-139.50 -75.00)"><rect x="-3" y="-3" width="285" height="156" fill="#2f1b11" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="592.5" y="-3.0" width="282" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(733.50 20.00) rotate(180) translate(-138.00 -20.00)"><rect x="-3" y="-3" width="282" height="46.0" fill="#2f1b11" /></g></g>
+<clipPath id="clip-bottom"><rect x="162.0" y="502.0" width="285" height="156" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(304.50 580.00) rotate(0) translate(-139.50 -75.00)"><rect x="-3" y="-3" width="285" height="156" fill="#2f1b11" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="163.5" y="652.0" width="282" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(304.50 675.00) rotate(0) translate(-138.00 -20.00)"><rect x="-3" y="-3" width="282" height="46.0" fill="#2f1b11" /></g></g>
+<g id="copy-right" transform="translate(519.00 347.50) rotate(0)" data-role="back_copy spine"><svg viewBox="54.90 995.40 515.10 157.71" x="-59.50" y="-120.87" width="119.00" height="36.43" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__buck-wild-camp-kitchen/type.svg">
+
+
+<defs>
+<text id="bc1-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="97.4" font-weight="700" x="312" y="1080" text-anchor="middle" xml:space="preserve">FLIPSTONE</text>
+<text id="bc1-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="44.51" font-weight="700" letter-spacing="1.78" x="312" y="1142" text-anchor="middle" xml:space="preserve">CAMP KITCHEN</text>
+</defs>
+
+<g id="bc1-type-line-1-layers"><use xlink:href="#bc1-type-line-1" fill="#3a2414" stroke="#3a2414" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc1-type-line-1" fill="#ead7b0" /></g>
+<g id="bc1-type-line-2-layers"><use xlink:href="#bc1-type-line-2" fill="#f1e2c3" /></g>
+</svg></g><g id="copy-top" transform="translate(733.50 115.00) rotate(180)" data-role="back_copy top"><svg viewBox="54.90 995.40 515.10 157.71" x="-107.60" y="-32.94" width="215.20" height="65.89" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__buck-wild-camp-kitchen/type.svg">
+
+
+<defs>
+<text id="bc2-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="97.4" font-weight="700" x="312" y="1080" text-anchor="middle" xml:space="preserve">FLIPSTONE</text>
+<text id="bc2-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="44.51" font-weight="700" letter-spacing="1.78" x="312" y="1142" text-anchor="middle" xml:space="preserve">CAMP KITCHEN</text>
+</defs>
+
+<g id="bc2-type-line-1-layers"><use xlink:href="#bc2-type-line-1" fill="#3a2414" stroke="#3a2414" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc2-type-line-1" fill="#ead7b0" /></g>
+<g id="bc2-type-line-2-layers"><use xlink:href="#bc2-type-line-2" fill="#f1e2c3" /></g>
+</svg></g><g id="copy-bottom" transform="translate(304.50 580.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="54.90 995.40 515.10 157.71" x="-94.15" y="-55.43" width="188.30" height="57.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__buck-wild-camp-kitchen/type.svg">
+
+
+<defs>
+<text id="bc3-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="97.4" font-weight="700" x="312" y="1080" text-anchor="middle" xml:space="preserve">FLIPSTONE</text>
+<text id="bc3-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="44.51" font-weight="700" letter-spacing="1.78" x="312" y="1142" text-anchor="middle" xml:space="preserve">CAMP KITCHEN</text>
+</defs>
+
+<g id="bc3-type-line-1-layers"><use xlink:href="#bc3-type-line-1" fill="#3a2414" stroke="#3a2414" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc3-type-line-1" fill="#ead7b0" /></g>
+<g id="bc3-type-line-2-layers"><use xlink:href="#bc3-type-line-2" fill="#f1e2c3" /></g>
+</svg><text x="0.00" y="62.83" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.98" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 279×315×150 game mm</tspan></text></g><g id="copy-back" transform="translate(733.50 347.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-70.46" y="125.58" width="140.92" height="25.93" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc4-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc4-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc4-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc4-study-mark-line-1-layers"><use xlink:href="#bc4-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc4-study-mark-line-2-layers"><use xlink:href="#bc4-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="-130.93" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.35" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">The Flipstone cook has a new prop for</tspan><tspan x="0.00" dy="12.93">every meal. Find the spoon, the jar, the</tspan><tspan x="0.00" dy="12.93">loaf and the skillet.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="170.00" y="195.00" width="269.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="449.00" y="195.00" width="140.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="599.00" y="195.00" width="269.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="599.00" y="45.00" width="269.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="600.50" y="5.00" width="266.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="170.00" y="510.00" width="269.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+  <rect x="171.50" y="660.00" width="266.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.5418;stroke-dasharray:2.709 2.709" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,505.00 0.00,491.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5418" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M444.00,655.00 L165.00,655.00 M594.00,40.00 L873.00,40.00 M165.00,505.00 L15.00,505.00 L15.00,190.00 L165.00,190.00 L165.00,505.00 L444.00,505.00 L444.00,190.00 L873.00,190.00 M594.00,190.00 L594.00,505.00 L444.00,505.00" style="fill:none;stroke:#00a651;stroke-width:0.903;stroke-dasharray:7.224 3.612" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,655.00 L165.00,505.00 L164.00,531.25 L107.25,610.00 L16.00,610.00 L15.00,505.00 L0.00,491.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L444.00,190.00 L445.00,85.00 L536.25,85.00 L593.00,163.75 L594.00,190.00 L594.00,40.00 L595.50,40.01 L595.50,32.00 L596.11,25.76 L597.94,19.75 L600.89,14.22 L604.87,9.37 L609.72,5.39 L615.25,2.44 L621.26,0.61 L627.50,0.00 L839.50,0.00 L845.74,0.61 L851.75,2.44 L857.28,5.39 L862.13,9.37 L866.11,14.22 L869.06,19.75 L870.89,25.76 L871.50,32.00 L871.50,40.00 L873.00,40.00 L873.00,505.00 L594.00,505.00 L593.00,610.00 L501.75,610.00 L445.00,531.25 L444.00,505.00 L444.00,655.00 L442.50,655.00 L442.50,663.00 L441.89,669.24 L440.06,675.25 L437.11,680.78 L433.13,685.63 L428.28,689.61 L422.75,692.56 L416.74,694.39 L410.50,695.00 L198.50,695.00 L192.26,694.39 L186.25,692.56 L180.72,689.61 L175.87,685.63 L171.89,680.78 L168.94,675.25 L167.11,669.24 L166.50,663.00 L166.50,655.00 L165.00,655.00 M594.00,40.00 L595.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.903" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="723.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/buck-wild-camp-kitchen · </text>
+  <text x="-11.00" y="734.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=279 H=315 D=150 glue=15.0 tuck=40.0 dust=105.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="745.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

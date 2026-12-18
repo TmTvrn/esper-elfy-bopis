@@ -1,0 +1,56 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.svg",
+  "output_size": [
+    669.22,
+    323.84
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 600,
+      "italic": false,
+      "file": "Inter-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 600,
+      "italic": false,
+      "file": "InterDisplay-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BEDROCK",
+    "STRUCTURAL",
+    "LIFT BRIDGE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.spec.json",
+  "spec_sha256": "bbf061315de9b6f72ce03bf278965c64153814782170dcd3910f53bdc65a11c2",
+  "sources": [],
+  "proposed_use": "Lift Bridge",
+  "board": "construction",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/bedrock-structural-bridge",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
+}

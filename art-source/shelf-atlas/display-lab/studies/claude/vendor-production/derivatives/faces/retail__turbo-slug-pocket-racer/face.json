@@ -1,0 +1,65 @@
+{
+ "job_id": "retail/turbo-slug-pocket-racer",
+ "title": "Turbo Puff racer",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "track",
+  "note": "Step left to accelerate Turbo Puff."
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/face.png",
+ "output_size": [
+  1088,
+  1342
+ ],
+ "kind": "face",
+ "face": "TURBO PUFF cloud die-cut peg card with racer blister",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   0,
+   0
+  ],
+  [
+   1122,
+   0
+  ],
+  [
+   1122,
+   1402
+  ],
+  [
+   0,
+   1402
+  ]
+ ],
+ "extend_top_px": 0,
+ "alpha": {
+  "present": true,
+  "coverage_pct": 78.1,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": {
+   "args": [
+    "--mode",
+    "flat"
+   ],
+   "pad": 0,
+   "mode": "flat",
+   "confidence": 0.723
+  }
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos4), native resolution, no upscale; full-bleed flat artwork, identity quad",
+ "tool": "scratch w6/run.py using tools/cutout.py",
+ "notes": null
+}

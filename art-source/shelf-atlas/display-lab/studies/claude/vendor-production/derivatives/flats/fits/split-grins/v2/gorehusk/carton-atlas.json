@@ -1,0 +1,225 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dieline.json",
+   "sha256": "a15291a4e6226031a3385ca026df2a2d3b667d3865287ac514bc2c5b7b5a4df8"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dressed.svg",
+   "sha256": "3b8aa0defb04b69e8d37bf5db8783094644c2819a292f6267a6677033dc671ea"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/gorehusk/gorehusk-side-outlined.svg",
+   "sha256": "a8100f0af7257ff96bc609f5b4c079cac44face45b0367fcb4f7b75f05500e19"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/gorehusk/gorehusk-back-outlined.svg",
+   "sha256": "3a754317a598d5d9838114ee4bbbc8d086ae347b938851db268119069a4866a5"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "046234606d6a172dfeab36fa0d3f65c0bc21d0e2466c43e4dc560ccb56047552",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.0997,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.100 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    533,
+    733
+   ],
+   "size_mm": [
+    485,
+    667.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.26416,
+    0.361816
+   ],
+   "uv_gl": [
+    0.003906,
+    0.638184,
+    0.26416,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    557,
+    8,
+    724,
+    733
+   ],
+   "size_mm": [
+    658.67,
+    667.0
+   ],
+   "uv": [
+    0.271973,
+    0.003906,
+    0.625488,
+    0.361816
+   ],
+   "uv_gl": [
+    0.271973,
+    0.638184,
+    0.625488,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1297,
+    8,
+    533,
+    733
+   ],
+   "size_mm": [
+    485,
+    667.0
+   ],
+   "uv": [
+    0.633301,
+    0.003906,
+    0.893555,
+    0.361816
+   ],
+   "uv_gl": [
+    0.633301,
+    0.638184,
+    0.893555,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    757,
+    724,
+    733
+   ],
+   "size_mm": [
+    658.67,
+    667.0
+   ],
+   "uv": [
+    0.003906,
+    0.369629,
+    0.357422,
+    0.727539
+   ],
+   "uv_gl": [
+    0.003906,
+    0.272461,
+    0.357422,
+    0.630371
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    748,
+    757,
+    724,
+    533
+   ],
+   "size_mm": [
+    658.67,
+    485
+   ],
+   "uv": [
+    0.365234,
+    0.369629,
+    0.71875,
+    0.629883
+   ],
+   "uv_gl": [
+    0.365234,
+    0.370117,
+    0.71875,
+    0.630371
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1506,
+    724,
+    533
+   ],
+   "size_mm": [
+    658.67,
+    485
+   ],
+   "uv": [
+    0.003906,
+    0.735352,
+    0.357422,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.357422,
+    0.264648
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 658.67,
+   "H": 667.0,
+   "D": 485,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 296.4,
+   "window": "rect",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dressed.svg (art layer only, rasterised at 2.57252 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-atlas.png",
+   "--status",
+   "ready"
+  ],
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dieline.json --px-per-mm 2.57252 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dieline.json --px-per-mm 2.57252 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-atlas.png"
+}

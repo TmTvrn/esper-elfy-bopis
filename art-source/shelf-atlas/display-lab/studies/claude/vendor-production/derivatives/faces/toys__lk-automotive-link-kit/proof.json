@@ -1,0 +1,28 @@
+{
+  "job_id": "toys/lk-automotive-link-kit",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+  "master_size": [
+    1024,
+    1024
+  ],
+  "output_size": [
+    1730,
+    798
+  ],
+  "alpha": false,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Link Kit"
+  },
+  "status": "ready",
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png"
+  ]
+}

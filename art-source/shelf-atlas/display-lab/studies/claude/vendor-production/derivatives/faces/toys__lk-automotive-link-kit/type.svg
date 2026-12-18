@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" width="651" height="188.23">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#c9a47a"/></g>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "job_id": "toys/doodlevolt-stroke-kit",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60",
+  "master_size": [
+    1671,
+    941
+  ],
+  "output_size": [
+    1257,
+    400
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      209.0,
+      26.0
+    ],
+    [
+      1461.0,
+      26.0
+    ],
+    [
+      1466.0,
+      426.0
+    ],
+    [
+      204.0,
+      426.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); printed lid-interior panel of the open case (logo panel), straightened",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Three-stroke drawing kit"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

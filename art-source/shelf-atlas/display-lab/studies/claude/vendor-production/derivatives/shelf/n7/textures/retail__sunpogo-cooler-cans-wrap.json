@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/sunpogo-cooler-cans",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sunpogo-cooler-cans.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas.png",
+   "sha256": "09789dd88c5be618a613f63bec78ae7e04133835c78969d99fe6ae7961d37858"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas.json",
+   "sha256": "c0ca19d3a51defee26489bf62b57dd505b6776d12f5392a808bf89ac4ccd5792"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

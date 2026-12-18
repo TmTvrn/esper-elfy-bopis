@@ -1,0 +1,121 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/dieline.json",
+   "sha256": "7c13a5a97b796a7b9a7eaf9bc2c0edeed491fc2e6fc72735ec2904505b0a5192",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/flat.svg",
+   "sha256": "568a3bcc39244e6402b0aa6756fdf74677cf61f5a66d2c880cd284c3dfe54cb4",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+   "sha256": "0d0a8e91661b118c5ce85c9baddd029f508cd1d7616ef14bb6532ac67dd5eff4",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/atlas.png",
+  "width": 1024,
+  "height": 2048,
+  "sha256": "790e964f9c3e104d00427dea995dd2873558c3fdc4d857a81ecb736197de56d0",
+  "gpu_bytes_rgba8_with_mips": 11184810
+ },
+ "px_per_mm": 3.3617,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "1024x2048 RGBA8, 3.362 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 300,
+   "H": 300,
+   "bubble_depth": 120,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:34:58Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

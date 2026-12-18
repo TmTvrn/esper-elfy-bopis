@@ -1,0 +1,15 @@
+BOPIS • Expedition • 07 Ravine Club
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 4:5 • Opaque • images only • search off
+
+Prompt
+Make a full-bleed vertical illustrated product front for the expedition daypack RAVINE CLUB. A single complete real pack dominates the image, centered just beneath a wonderfully dimensional wordmark. Camera slightly above its front left corner so one can see the padded straps curving behind, a closed chest buckle and an expandable olive side pocket. Its construction IS a canyon. Build stepped curving burnt-orange canvas panels like opposing sandstone cliffs. Between them a sinuous waterproof cobalt zipper river descends into a broad front pocket. The zipper has distinct real teeth and one brushed silver pull on a short cream cord. A small woven olive patch above the base reproduces the winding blue route passing under a hovering, perforated orange stone. Ribbed canvas grain, reinforced ochre bar tacks and broad sturdy handle. Preserve the dramatic valley silhouette. Deep navy bookcloth ground with blind-embossed contours visible only in raking light. Above the pack, custom lettering reading Ravine like a series of cut orange sandstone letters, Club beneath in moss green fluted layers. A fine bright blue stream descends through the counter of the capital R, passes underneath the other letters, then visually meets the pack zipper. Replace trees with tiny pierced mineral spires. Tactile naturalist print with a hand-cut linocut masthead and a sharply rendered, beautifully lit product. Keep every edge clear. No people, Earth plants, animals, locations, badges beyond the one small patch, sales lines, mockup, border or words besides the name.
+
+Source note
+The blue river in the sandstone wordmark continues into a real zipper. The reef is a small embroidered destination.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/ravine-club-trail-pack.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-scene.png

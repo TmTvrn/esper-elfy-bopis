@@ -1,0 +1,919 @@
+{
+ "gear/yard-solutions-turning-tree": {
+  "faces": [
+   {
+    "quad": [
+     [
+      146,
+      0
+     ],
+     [
+      1006,
+      0
+     ],
+     [
+      1006,
+      864
+     ],
+     [
+      146,
+      864
+     ]
+    ],
+    "desc": "square box front, flat print art; white page margins trimmed",
+    "crop_earth": "Faint Earth-like ivy and shrubs on the backdrop stone walls (x 180-290 and 870-975, y 230-600); background only, soft focus."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "Turning Tree hero: tree, bowl and tray",
+   "poly": [
+    [
+     255,
+     370
+    ],
+    [
+     300,
+     345
+    ],
+    [
+     420,
+     330
+    ],
+    [
+     415,
+     265
+    ],
+    [
+     470,
+     220
+    ],
+    [
+     570,
+     222
+    ],
+    [
+     700,
+     262
+    ],
+    [
+     765,
+     300
+    ],
+    [
+     745,
+     345
+    ],
+    [
+     850,
+     348
+    ],
+    [
+     900,
+     390
+    ],
+    [
+     900,
+     440
+    ],
+    [
+     855,
+     475
+    ],
+    [
+     700,
+     475
+    ],
+    [
+     660,
+     530
+    ],
+    [
+     700,
+     595
+    ],
+    [
+     765,
+     615
+    ],
+    [
+     765,
+     662
+    ],
+    [
+     885,
+     690
+    ],
+    [
+     890,
+     760
+    ],
+    [
+     740,
+     790
+    ],
+    [
+     400,
+     792
+    ],
+    [
+     262,
+     760
+    ],
+    [
+     262,
+     700
+    ],
+    [
+     385,
+     665
+    ],
+    [
+     385,
+     615
+    ],
+    [
+     470,
+     585
+    ],
+    [
+     520,
+     520
+    ],
+    [
+     480,
+     460
+    ],
+    [
+     400,
+     450
+    ],
+    [
+     300,
+     460
+    ],
+    [
+     255,
+     420
+    ]
+   ],
+   "fg": [
+    [
+     [
+      540,
+      380
+     ],
+     [
+      620,
+      380
+     ],
+     [
+      640,
+      600
+     ],
+     [
+      520,
+      600
+     ]
+    ],
+    [
+     [
+      400,
+      620
+     ],
+     [
+      760,
+      620
+     ],
+     [
+      740,
+      710
+     ],
+     [
+      420,
+      710
+     ]
+    ],
+    [
+     [
+      280,
+      700
+     ],
+     [
+      880,
+      700
+     ],
+     [
+      880,
+      750
+     ],
+     [
+      280,
+      750
+     ]
+    ]
+   ],
+   "bg": [
+    [
+     [
+      507,
+      270
+     ],
+     [
+      538,
+      270
+     ],
+     [
+      538,
+      294
+     ],
+     [
+      507,
+      294
+     ]
+    ],
+    [
+     [
+      602,
+      330
+     ],
+     [
+      638,
+      330
+     ],
+     [
+      638,
+      343
+     ],
+     [
+      602,
+      343
+     ]
+    ],
+    [
+     [
+      300,
+      560
+     ],
+     [
+      380,
+      560
+     ],
+     [
+      380,
+      620
+     ],
+     [
+      300,
+      620
+     ]
+    ],
+    [
+     [
+      780,
+      560
+     ],
+     [
+      860,
+      560
+     ],
+     [
+      860,
+      640
+     ],
+     [
+      780,
+      640
+     ]
+    ],
+    [
+     [
+      622,
+      365
+     ],
+     [
+      655,
+      365
+     ],
+     [
+      655,
+      412
+     ],
+     [
+      622,
+      412
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#d9b25a",
+   "outline": {
+    "color": "#3b2a12",
+    "width": 3
+   },
+   "badge": {
+    "shape": "banner",
+    "fill": "#1f3d2b",
+    "stroke": "#d9b25a",
+    "stroke_width": 4
+   },
+   "padding": 28,
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "case": "upper",
+     "size": 120,
+     "tracking": 0.02
+    },
+    {
+     "text": "Turning Tree",
+     "case": "upper",
+     "size": 48,
+     "tracking": 0.08,
+     "weight": 400
+    }
+   ]
+  }
+ },
+ "gear/vibrance-balance-tree": {
+  "faces": [
+   {
+    "desc": "square front, flat full-bleed artwork",
+    "crop_earth": "Each enamel cup carries a jade leaf-shaped inlay with a midrib (cups at x 200-420 y 310-680 and x 880-1150 y 370-540). The prompt asked to omit the original leaves; flag for Neon if the cups are reused as a motif."
+   }
+  ],
+  "mark": {
+   "alpha": "cutout",
+   "cut": [
+    "--mode",
+    "flat",
+    "--pad",
+    "8"
+   ],
+   "post": "vibrance",
+   "desc": "the balance toy with its VIBRANCE plinth, off the ivory sweep; enclosed ivory above the plinth keyed out"
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#f4ead2",
+   "outline": {
+    "color": "#c9a24a",
+    "width": 3
+   },
+   "badge": {
+    "shape": "banner",
+    "fill": "#11454a",
+    "stroke": "#c9a24a",
+    "stroke_width": 5
+   },
+   "padding": 30,
+   "lines": [
+    {
+     "text": "Vibrance",
+     "case": "upper",
+     "size": 130,
+     "tracking": 0.04
+    }
+   ]
+  }
+ },
+ "retail/tulip-turbo-seed-race": {
+  "faces": [
+   {
+    "desc": "square box front, flat full-bleed artwork"
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "Bloom TURBO lettering lockup",
+   "poly": [
+    [
+     560,
+     760
+    ],
+    [
+     650,
+     700
+    ],
+    [
+     1245,
+     690
+    ],
+    [
+     1245,
+     1100
+    ],
+    [
+     1150,
+     1175
+    ],
+    [
+     700,
+     1215
+    ],
+    [
+     375,
+     1215
+    ],
+    [
+     375,
+     1085
+    ],
+    [
+     455,
+     990
+    ],
+    [
+     470,
+     880
+    ]
+   ],
+   "fg": [
+    [
+     [
+      640,
+      780
+     ],
+     [
+      1150,
+      780
+     ],
+     [
+      1150,
+      960
+     ],
+     [
+      640,
+      960
+     ]
+    ],
+    [
+     [
+      560,
+      980
+     ],
+     [
+      1180,
+      980
+     ],
+     [
+      1180,
+      1060
+     ],
+     [
+      560,
+      1060
+     ]
+    ]
+   ],
+   "bg": [
+    [
+     [
+      380,
+      700
+     ],
+     [
+      540,
+      700
+     ],
+     [
+      540,
+      760
+     ],
+     [
+      380,
+      760
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "fill": "#ff3fa4",
+   "outline": {
+    "color": "#2a0a2a",
+    "width": 6
+   },
+   "lines": [
+    {
+     "text": "Bloom",
+     "case": "as-is",
+     "size": 130,
+     "tracking": 0.0
+    },
+    {
+     "text": "Turbo",
+     "case": "upper",
+     "size": 110,
+     "tracking": 0.04,
+     "fill": "#b9d4f0"
+    }
+   ]
+  }
+ },
+ "gear/abes-habitat-tiles": {
+  "faces": [
+   {
+    "desc": "3:2 front print, flat full-bleed artwork",
+    "crop_earth": "Green banks read close to Earth lawn turf rather than plush flock (prompt excluded lawn); no foliage or Earth plants otherwise."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "stone A arch with its moss",
+   "poly": [
+    [
+     130,
+     450
+    ],
+    [
+     410,
+     10
+    ],
+    [
+     715,
+     10
+    ],
+    [
+     995,
+     460
+    ],
+    [
+     860,
+     470
+    ],
+    [
+     520,
+     470
+    ],
+    [
+     250,
+     470
+    ]
+   ],
+   "fg": [
+    [
+     [
+      440,
+      40
+     ],
+     [
+      690,
+      40
+     ],
+     [
+      660,
+      90
+     ],
+     [
+      470,
+      90
+     ]
+    ],
+    [
+     [
+      260,
+      360
+     ],
+     [
+      400,
+      360
+     ],
+     [
+      400,
+      420
+     ],
+     [
+      260,
+      420
+     ]
+    ],
+    [
+     [
+      730,
+      330
+     ],
+     [
+      870,
+      330
+     ],
+     [
+      900,
+      420
+     ],
+     [
+      760,
+      420
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "fill": "#b6d62e",
+   "outline": {
+    "color": "#2b2d30",
+    "width": 8
+   },
+   "lines": [
+    {
+     "text": "Archways",
+     "case": "upper",
+     "size": 150,
+     "tracking": 0.02
+    }
+   ]
+  }
+ },
+ "gear/elk-and-bear-garden-kit": {
+  "faces": [
+   {
+    "desc": "square box front, flat full-bleed artwork"
+   }
+  ],
+  "mark": {
+   "alpha": "cutout",
+   "cut": [
+    "--rect",
+    "120,925,1015,255",
+    "--pad",
+    "6"
+   ],
+   "desc": "arched STILLGROVE / LANTERN TERRACE nameplate"
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#d9b25a",
+   "outline": {
+    "color": "#3b2a12",
+    "width": 3
+   },
+   "badge": {
+    "shape": "banner",
+    "fill": "#1d4a2c",
+    "stroke": "#d9b25a",
+    "stroke_width": 4
+   },
+   "padding": 28,
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "case": "upper",
+     "size": 120,
+     "tracking": 0.03
+    },
+    {
+     "text": "Lantern Terrace",
+     "case": "upper",
+     "size": 44,
+     "tracking": 0.18,
+     "weight": 400
+    }
+   ]
+  }
+ },
+ "gear/hanson-field-cart": {
+  "faces": [
+   {
+    "desc": "3:2 front print, flat full-bleed artwork"
+   }
+  ],
+  "mark": {
+   "alpha": "cutout",
+   "cut": [
+    "--rect",
+    "25,662,1495,350",
+    "--pad",
+    "6"
+   ],
+   "desc": "STILLGROVE / FIELD CART silver lockup"
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#d8dde2",
+   "outline": {
+    "color": "#1b5a2a",
+    "width": 8
+   },
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "case": "upper",
+     "size": 130,
+     "tracking": 0.02
+    },
+    {
+     "text": "Field Cart",
+     "font": "Inter Display",
+     "weight": 900,
+     "case": "upper",
+     "size": 56,
+     "tracking": 0.3,
+     "fill": "#123d22",
+     "outline": {
+      "color": "#c9ced3",
+      "width": 4
+     }
+    }
+   ]
+  },
+  "type_note": "Second line set on a plain silver keyline rather than the master's curved strip."
+ },
+ "gear/mudberry-garden-club-clay-letters": {
+  "faces": [
+   {
+    "desc": "square craft kit front, flat full-bleed artwork"
+   }
+  ],
+  "mark": {
+   "alpha": "cutout",
+   "cut": [
+    "--rect",
+    "165,640,925,200",
+    "--pad",
+    "6"
+   ],
+   "desc": "GARDEN CLUB clay slab"
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "round": 6,
+   "outline": {
+    "color": "#5a3a1c",
+    "width": 5
+   },
+   "fill": "#7a8f2a",
+   "lines": [
+    {
+     "text": "Mudberry",
+     "case": "as-is",
+     "size": 130,
+     "tracking": 0.0
+    },
+    {
+     "text": "Garden Club",
+     "case": "upper",
+     "size": 56,
+     "tracking": 0.08,
+     "fill": "#2a54c4",
+     "outline": {
+      "color": "#f3e6c8",
+      "width": 0
+     },
+     "round": 0,
+     "weight": 800
+    }
+   ]
+  },
+  "type_note": "Master's first letter is malformed and reads as 'W' ('Wudberry'); corrected to 'Mudberry'. Multicolour per-letter sequence not reproduced (single fill per line)."
+ },
+ "gear/neat-and-green-flock-roller": {
+  "faces": [
+   {
+    "desc": "square box front, flat full-bleed artwork",
+    "crop_earth": "Flock reads as Earth lawn turf; acceptable as velour per prompt."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "STILLGROVE / FLOCK ROLLER lockup",
+   "poly": [
+    [
+     35,
+     1000
+    ],
+    [
+     290,
+     895
+    ],
+    [
+     310,
+     845
+    ],
+    [
+     930,
+     825
+    ],
+    [
+     1215,
+     860
+    ],
+    [
+     1222,
+     1085
+    ],
+    [
+     700,
+     1125
+    ],
+    [
+     150,
+     1198
+    ],
+    [
+     35,
+     1195
+    ]
+   ],
+   "fg": [
+    [
+     [
+      330,
+      865
+     ],
+     [
+      910,
+      850
+     ],
+     [
+      910,
+      905
+     ],
+     [
+      330,
+      915
+     ]
+    ],
+    [
+     [
+      90,
+      960
+     ],
+     [
+      590,
+      960
+     ],
+     [
+      590,
+      1140
+     ],
+     [
+      90,
+      1140
+     ]
+    ],
+    [
+     [
+      630,
+      910
+     ],
+     [
+      1190,
+      910
+     ],
+     [
+      1190,
+      1060
+     ],
+     [
+      630,
+      1060
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "fill": "#f2e6c0",
+   "outline": {
+    "color": "#1c2a1a",
+    "width": 6
+   },
+   "lines": [
+    {
+     "text": "Stillgrove",
+     "font": "Caladea",
+     "weight": 700,
+     "italic": false,
+     "case": "upper",
+     "size": 48,
+     "tracking": 0.12,
+     "fill": "#d9a93f",
+     "outline": {
+      "color": "#1c2a1a",
+      "width": 0
+     }
+    },
+    {
+     "text": "Flock Roller",
+     "case": "upper",
+     "size": 120,
+     "tracking": 0.0
+    }
+   ]
+  },
+  "type_note": "Two-colour FLOCK/ROLLER split not reproduced in one line; ROLLER is #8fd62a on the master."
+ }
+}

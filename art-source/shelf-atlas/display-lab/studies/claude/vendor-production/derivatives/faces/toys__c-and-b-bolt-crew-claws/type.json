@@ -1,0 +1,48 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/type.svg",
+  "output_size": [
+    844.23,
+    320.59
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BOLT CREW",
+    "TWIN CLAWS"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/type.spec.json",
+  "spec_sha256": "20a6e65a20eafc39a09e3eac6b65036b5e885a0f013dc70985aa9eb2815b0a88",
+  "sources": [],
+  "proposed_use": "Bolt Crew · Twin Claws",
+  "board": "construction",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/c-and-b-bolt-crew-claws",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
+}

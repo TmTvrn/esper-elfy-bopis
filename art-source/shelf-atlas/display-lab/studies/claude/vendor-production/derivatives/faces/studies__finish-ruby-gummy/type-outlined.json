@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/type-outlined.svg",
+  "output_size": [
+    437.47,
+    393.01
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Jelly",
+    "milk"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/type-spec.json",
+  "spec_sha256": "602e3b959fa5398ccb3d0c82c24f9cf41ea6bf20bca27866aba550445314123f",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "93dc530f31ef4d2470ab18c41b8f9e96818e966f0622950d374b2431339b57c1",
+      "pixels": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "proposed_use": "Jelly Milk",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-ruby-gummy.txt",
+  "notes": "Jewel-pink Jelly over opaque cream milk on plum. The master logo is one word, Jellymilk; it is set here on two lines for an editable lockup.",
+  "job_id": "studies/finish-ruby-gummy",
+  "placement": {
+    "board": "materials",
+    "title": "Jelly Milk",
+    "note": "Jelly Milk pudding packs below the counter."
+  }
+}

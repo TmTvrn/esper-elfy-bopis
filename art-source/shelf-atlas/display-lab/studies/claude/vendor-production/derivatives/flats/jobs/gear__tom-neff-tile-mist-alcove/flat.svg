@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1205.00mm" height="1074.75mm" viewBox="-15.00 -15.00 1205.00 1074.75">
+<title>gear/tom-neff-tile-mist-alcove</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1205.00" height="1074.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="262.00,968.00 264.84,727.00 266.97,753.13 184.86,866.50 13.02,866.50 12.01,716.34 -3.00,702.84 -3.00,302.16 12.04,288.63 13.03,251.87 95.14,138.50 266.98,138.50 267.98,287.00 592.02,287.00 593.02,138.50 764.86,138.50 846.97,251.87 844.84,278.00 842.00,36.98 843.50,36.99 843.50,31.85 844.16,25.17 846.15,18.60 849.39,12.55 853.74,7.24 859.05,2.89 865.10,-0.35 871.67,-2.34 878.35,-3.00 1141.65,-3.00 1148.33,-2.34 1154.90,-0.35 1160.95,2.89 1166.26,7.24 1170.61,12.55 1173.85,18.60 1175.84,25.17 1176.50,31.85 1176.50,37.00 1178.00,37.00 1178.00,718.00 847.98,718.00 846.98,866.50 675.14,866.50 593.03,753.13 595.16,727.00 598.00,968.00 596.50,968.00 596.50,973.15 595.84,979.83 593.85,986.40 590.61,992.45 586.26,997.76 580.95,1002.11 574.90,1005.35 568.33,1007.34 561.65,1008.00 298.35,1008.00 291.67,1007.34 285.10,1005.35 279.05,1002.11 273.74,997.76 269.39,992.45 266.15,986.40 264.16,979.83 263.50,973.15 263.50,968.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6025" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-128.00" y="-215.50" width="256.00" height="431.00" /></clipPath><clipPath id="clip-front"><rect x="-168.00" y="-215.50" width="336.00" height="431.00" /></clipPath><clipPath id="clip-right"><rect x="-128.00" y="-215.50" width="256.00" height="431.00" /></clipPath><clipPath id="clip-back"><rect x="-168.00" y="-215.50" width="336.00" height="431.00" /></clipPath><clipPath id="clip-top"><rect x="-168.00" y="-128.00" width="336.00" height="256.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-166.50" y="-23.00" width="333.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-168.00" y="-128.00" width="336.00" height="256.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-166.50" y="-23.00" width="333.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(140.00 502.50) rotate(0)" clip-path="url(#clip-left)"><rect x="-128.00" y="-215.50" width="256.00" height="431.00" fill="#745d47" /></g>
+<g id="art-front" transform="translate(430.00 502.50) rotate(0)" clip-path="url(#clip-front)"><rect x="-168.00" y="-215.50" width="336.00" height="431.00" fill="#745d47" /><svg x="-136.00" y="-168.25" width="272.00" height="57.48" viewBox="0 0 665.8 140.7" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i62-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="i62-badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="i62-type-line-1-layers"><use xlink:href="#i62-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round" /><use xlink:href="#i62-type-line-1" fill="#d9b25a" /></g>
+</svg><image xlink:href="../../../faces/gear__tom-neff-tile-mist-alcove/face.png" x="-151.80" y="-79.72" width="303.60" height="279.02" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(720.00 502.50) rotate(0)" clip-path="url(#clip-right)"><rect x="-128.00" y="-215.50" width="256.00" height="431.00" fill="#745d47" /></g>
+<g id="art-back" transform="translate(1010.00 502.50) rotate(0)" clip-path="url(#clip-back)"><rect x="-168.00" y="-215.50" width="336.00" height="431.00" fill="#745d47" /><image xlink:href="../../../faces/gear__tom-neff-tile-mist-alcove/face-2.png" x="-160.00" y="-143.56" width="320.00" height="157.70" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-top" transform="translate(1010.00 165.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-168.00" y="-128.00" width="336.00" height="256.00" fill="#745d47" /></g>
+<g id="art-tuck_top" transform="translate(1010.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-166.50" y="-23.00" width="333.00" height="46.00" fill="#745d47" /></g>
+<g id="art-bottom" transform="translate(430.00 840.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-168.00" y="-128.00" width="336.00" height="256.00" fill="#745d47" /></g>
+<g id="art-tuck_bottom" transform="translate(430.00 985.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-166.50" y="-23.00" width="333.00" height="46.00" fill="#745d47" /></g>
+<g id="copy-right" transform="translate(720.00 502.50) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-9.27 -9.27 684.33 159.46" x="-166.00" y="-38.68" width="332.00" height="77.36" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__tom-neff-tile-mist-alcove/type.svg">
+
+
+<defs>
+<text id="bc134-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="bc134-badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc134-type-line-1-layers"><use xlink:href="#bc134-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round" /><use xlink:href="#bc134-type-line-1" fill="#d9b25a" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1010.00 165.00) rotate(180)" data-role="back_copy top"><svg viewBox="-9.27 -9.27 684.33 159.46" x="-128.00" y="-29.83" width="256.00" height="59.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__tom-neff-tile-mist-alcove/type.svg">
+
+
+<defs>
+<text id="bc135-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="bc135-badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc135-type-line-1-layers"><use xlink:href="#bc135-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round" /><use xlink:href="#bc135-type-line-1" fill="#d9b25a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(430.00 840.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-9.27 -9.27 684.33 159.46" x="-112.00" y="-71.70" width="224.00" height="52.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__tom-neff-tile-mist-alcove/type.svg">
+
+
+<defs>
+<text id="bc136-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="bc136-badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc136-type-line-1-layers"><use xlink:href="#bc136-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round" /><use xlink:href="#bc136-type-line-1" fill="#d9b25a" /></g>
+</svg><text x="0.00" y="112.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 330×425×250 game mm</tspan></text></g><g id="copy-back" transform="translate(1010.00 502.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-88.00" y="174.12" width="176.00" height="32.38" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc137-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc137-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc137-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc137-study-mark-line-1-layers"><use xlink:href="#bc137-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc137-study-mark-line-2-layers"><use xlink:href="#bc137-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-9.27 -9.27 684.33 159.46" x="-108.18" y="21.86" width="216.36" height="50.41" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__tom-neff-tile-mist-alcove/type.svg">
+
+
+<defs>
+<text id="bc138-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="bc138-badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc138-type-line-1-layers"><use xlink:href="#bc138-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round" /><use xlink:href="#bc138-type-line-1" fill="#d9b25a" /></g>
+</svg><text x="0.00" y="114.62" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.31" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Build a little misting alcove, diamond by</tspan><tspan x="0.00" dy="15.38">diamond. The last ivory tile shows you</tspan><tspan x="0.00" dy="15.38">where it goes.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="295.00" width="240.00" height="415.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="270.00" y="295.00" width="320.00" height="415.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="600.00" y="295.00" width="240.00" height="415.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="850.00" y="295.00" width="320.00" height="415.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="850.00" y="45.00" width="320.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="851.50" y="5.00" width="317.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="270.00" y="720.00" width="320.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+  <rect x="271.50" y="970.00" width="317.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.723;stroke-dasharray:3.615 3.615" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,303.50 15.00,290.00 15.00,715.00 0.00,701.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.723" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M595.00,965.00 L265.00,965.00 M845.00,40.00 L1175.00,40.00 M265.00,715.00 L15.00,715.00 L15.00,290.00 L265.00,290.00 L265.00,715.00 L595.00,715.00 L595.00,290.00 L1175.00,290.00 M845.00,290.00 L845.00,715.00 L595.00,715.00" style="fill:none;stroke:#00a651;stroke-width:1.205;stroke-dasharray:9.64 4.82" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M265.00,965.00 L265.00,715.00 L264.00,752.12 L183.32,863.50 L16.00,863.50 L15.00,715.00 L0.00,701.50 L0.00,303.50 L15.00,290.00 L16.00,252.88 L96.68,141.50 L264.00,141.50 L265.00,290.00 L595.00,290.00 L596.00,141.50 L763.33,141.50 L844.00,252.88 L845.00,290.00 L845.00,40.00 L846.50,40.01 L846.50,32.00 L847.11,25.76 L848.94,19.75 L851.89,14.22 L855.87,9.37 L860.72,5.39 L866.25,2.44 L872.26,0.61 L878.50,0.00 L1141.50,0.00 L1147.74,0.61 L1153.75,2.44 L1159.28,5.39 L1164.13,9.37 L1168.11,14.22 L1171.06,19.75 L1172.89,25.76 L1173.50,32.00 L1173.50,40.00 L1175.00,40.00 L1175.00,715.00 L845.00,715.00 L844.00,863.50 L676.67,863.50 L596.00,752.12 L595.00,715.00 L595.00,965.00 L593.50,965.00 L593.50,973.00 L592.89,979.24 L591.06,985.25 L588.11,990.78 L584.13,995.63 L579.28,999.61 L573.75,1002.56 L567.74,1004.39 L561.50,1005.00 L298.50,1005.00 L292.26,1004.39 L286.25,1002.56 L280.72,999.61 L275.87,995.63 L271.89,990.78 L268.94,985.25 L267.11,979.24 L266.50,973.00 L266.50,965.00 L265.00,965.00 M845.00,40.00 L846.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.205" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1033.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/tom-neff-tile-mist-alcove</text>
+  <text x="-11.00" y="1044.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=330.0 H=425.0 D=250.0 glue=15.0 tuck=40.0 dust=148.5 window=None hang=None · mm</text>
+  <text x="-11.00" y="1055.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+{
+ "status": "practice",
+ "kind": "flat preview",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.svg",
+   "commit": null,
+   "sha256": "b5309ca54fabf9dc3d85f7ffe34a74d8df7274c55d5fa1dedca5d0006a2ea23b",
+   "bytes": 12932
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-blister-card.svg",
+   "commit": null,
+   "sha256": "3cc8a3ea2beb70ef1fe6cd5d6ce8022561151d325b6f7f761eff59d1edc29f43",
+   "bytes": 14941
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-pair-preview.png",
+  "width": 1307,
+  "height": 1553,
+  "px_per_mm": 0.75
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preview": [
+    "mab-window-carton.svg",
+    "mab-blister-card.svg"
+   ],
+   "scale": 0.75
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:30:51Z"
+ }
+}

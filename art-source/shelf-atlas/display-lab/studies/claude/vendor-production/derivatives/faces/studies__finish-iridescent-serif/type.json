@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/type.svg",
+  "output_size": [
+    698.69,
+    251.26
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "BOHEMIAN",
+    "BLENDS"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/type-spec.json",
+  "spec_sha256": "3a8762ec57bd01a570080511ff00eadf839a968d77a1e144130fb95db03d625b",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568",
+      "pixels": [
+        1122,
+        1402
+      ]
+    }
+  ],
+  "proposed_use": "Bohemian Blends",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-iridescent-serif.txt",
+  "notes": "Soft iridescent serif lettering approximated with Caladea bold; gold-to-violet in the master.",
+  "job_id": "studies/finish-iridescent-serif",
+  "placement": {
+    "board": "materials",
+    "title": "Bohemian Blends",
+    "note": null
+  }
+}

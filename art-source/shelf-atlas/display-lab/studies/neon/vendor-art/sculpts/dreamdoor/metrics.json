@@ -1,0 +1,538 @@
+{
+  "asset": "dreamdoor",
+  "display_name": "Dreamdoor",
+  "gallery_source": "#123",
+  "department": "Afterlight",
+  "model": "dreamdoor",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "dreamdoor",
+  "expected_assemblies": 1,
+  "triangles": 2608,
+  "raw_gltf_vertices": 2937,
+  "welded_1e5_vertices": 1368,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_Dreamdoor"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "dreamdoor",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.357679,
+    -0.311233,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.357679,
+    0.311233,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.715358,
+    0.622467,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1368,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.534962,
+    "min_dot_corner": 0.192965,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1241856,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dreamdoor/dreamdoor.glb",
+      "  2608 triangles, 2937 positions, 2937 normals, 2937 UV0",
+      "  Mesh-local XYZ [-0.357679, 0, -0.311233] to [0.357679, 1, 0.311233], size [0.715358, 1, 0.622467]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS dreamdoor 2608 triangles 32 outward shells"
+  },
+  "comparison_vs_attic_glb": {
+    "original_triangles": 4266,
+    "new_triangles": 2608,
+    "triangle_reduction_pct": 38.87,
+    "original_dims_blender_xyz": [
+      0.7089,
+      0.5602,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.715358,
+      0.622467,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "egg_shell_body",
+      "role": "sky_egg",
+      "verts": 478,
+      "tris": 952,
+      "vol": 0.0504034,
+      "rect": [
+        0.012,
+        0.56,
+        0.56,
+        0.988
+      ]
+    },
+    {
+      "name": "door_frame_arch",
+      "role": "oak_wood",
+      "verts": 80,
+      "tris": 156,
+      "vol": 0.000672,
+      "rect": [
+        0.27,
+        0.34,
+        0.505,
+        0.545
+      ]
+    },
+    {
+      "name": "door_sill_bot",
+      "role": "oak_wood",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003162,
+      "rect": [
+        0.766,
+        0.4485,
+        0.8307,
+        0.539
+      ]
+    },
+    {
+      "name": "wooden_door_slab",
+      "role": "oak_door",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0006715,
+      "rect": [
+        0.575,
+        0.56,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "door_knob_out",
+      "role": "brass",
+      "verts": 34,
+      "tris": 64,
+      "vol": 1.4e-05,
+      "rect": [
+        0.8427,
+        0.4485,
+        0.9073,
+        0.539
+      ]
+    },
+    {
+      "name": "door_knob_in",
+      "role": "brass",
+      "verts": 34,
+      "tris": 64,
+      "vol": 1.4e-05,
+      "rect": [
+        0.9193,
+        0.4485,
+        0.984,
+        0.539
+      ]
+    },
+    {
+      "name": "door_knob_stem",
+      "role": "brass",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.5e-06,
+      "rect": [
+        0.766,
+        0.346,
+        0.8307,
+        0.4365
+      ]
+    },
+    {
+      "name": "door_hinge_top",
+      "role": "brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.13e-05,
+      "rect": [
+        0.8427,
+        0.346,
+        0.9073,
+        0.4365
+      ]
+    },
+    {
+      "name": "door_hinge_bot",
+      "role": "brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.13e-05,
+      "rect": [
+        0.9193,
+        0.346,
+        0.984,
+        0.4365
+      ]
+    },
+    {
+      "name": "peering_eyeball",
+      "role": "human_eye",
+      "verts": 130,
+      "tris": 256,
+      "vol": 0.0008229,
+      "rect": [
+        0.012,
+        0.34,
+        0.255,
+        0.545
+      ]
+    },
+    {
+      "name": "peering_lid_upper",
+      "role": "eye_skin",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0001986,
+      "rect": [
+        0.526,
+        0.4485,
+        0.6265,
+        0.539
+      ]
+    },
+    {
+      "name": "peering_lid_lower",
+      "role": "eye_skin",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0001319,
+      "rect": [
+        0.6385,
+        0.4485,
+        0.739,
+        0.539
+      ]
+    },
+    {
+      "name": "r_leg_upper",
+      "role": "sky_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002361,
+      "rect": [
+        0.0155,
+        0.2205,
+        0.1678,
+        0.3225
+      ]
+    },
+    {
+      "name": "r_leg_lower",
+      "role": "sky_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001054,
+      "rect": [
+        0.1788,
+        0.2205,
+        0.3312,
+        0.3225
+      ]
+    },
+    {
+      "name": "r_foot",
+      "role": "sky_limb",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.28e-05,
+      "rect": [
+        0.3422,
+        0.2205,
+        0.4945,
+        0.3225
+      ]
+    },
+    {
+      "name": "l_leg_upper",
+      "role": "sky_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002273,
+      "rect": [
+        0.5055,
+        0.2205,
+        0.6578,
+        0.3225
+      ]
+    },
+    {
+      "name": "l_leg_lower",
+      "role": "sky_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001087,
+      "rect": [
+        0.6688,
+        0.2205,
+        0.8212,
+        0.3225
+      ]
+    },
+    {
+      "name": "l_foot",
+      "role": "sky_limb",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.28e-05,
+      "rect": [
+        0.8322,
+        0.2205,
+        0.9845,
+        0.3225
+      ]
+    },
+    {
+      "name": "r_arm_upper",
+      "role": "sky_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001491,
+      "rect": [
+        0.0155,
+        0.113,
+        0.127,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_arm_lower",
+      "role": "sky_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.5e-05,
+      "rect": [
+        0.138,
+        0.113,
+        0.2495,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_palm",
+      "role": "sky_drip",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.24e-05,
+      "rect": [
+        0.2605,
+        0.113,
+        0.372,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_fin_0",
+      "role": "sky_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.38e-05,
+      "rect": [
+        0.383,
+        0.113,
+        0.4945,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_fin_1",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3e-05,
+      "rect": [
+        0.5055,
+        0.113,
+        0.617,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_fin_2",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.49e-05,
+      "rect": [
+        0.628,
+        0.113,
+        0.7395,
+        0.1995
+      ]
+    },
+    {
+      "name": "r_fin_3",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.03e-05,
+      "rect": [
+        0.7505,
+        0.113,
+        0.862,
+        0.1995
+      ]
+    },
+    {
+      "name": "l_arm_upper",
+      "role": "sky_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001475,
+      "rect": [
+        0.873,
+        0.113,
+        0.9845,
+        0.1995
+      ]
+    },
+    {
+      "name": "l_arm_lower",
+      "role": "sky_limb",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.5e-05,
+      "rect": [
+        0.0155,
+        0.0155,
+        0.127,
+        0.102
+      ]
+    },
+    {
+      "name": "l_palm",
+      "role": "sky_drip",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.24e-05,
+      "rect": [
+        0.138,
+        0.0155,
+        0.2495,
+        0.102
+      ]
+    },
+    {
+      "name": "l_fin_0",
+      "role": "sky_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.38e-05,
+      "rect": [
+        0.2605,
+        0.0155,
+        0.372,
+        0.102
+      ]
+    },
+    {
+      "name": "l_fin_1",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3e-05,
+      "rect": [
+        0.383,
+        0.0155,
+        0.4945,
+        0.102
+      ]
+    },
+    {
+      "name": "l_fin_2",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.49e-05,
+      "rect": [
+        0.5055,
+        0.0155,
+        0.617,
+        0.102
+      ]
+    },
+    {
+      "name": "l_fin_3",
+      "role": "sky_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.03e-05,
+      "rect": [
+        0.628,
+        0.0155,
+        0.7395,
+        0.102
+      ]
+    }
+  ]
+}

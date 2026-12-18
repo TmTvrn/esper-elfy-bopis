@@ -1,0 +1,23 @@
+{
+  "lane": "07-food-drink",
+  "slug": "bluebellion-kiosk",
+  "job_id": "retail/bluebellion-kiosk",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bluebellion-kiosk.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-flakes.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-spread.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 644787,
+  "sha256": "f619ef37cdb19c23867c6b01428f556e304fd0a1c9336d18b00c5eda313199d1",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Stacked two-texture fictional fruit jar pair at counter height in a softly lit off-world toy store (antenna aliens and vintage-styled robots on background shelves, zero Earth animals). Top jar pairs a pale sky-blue band and yellow bolt cap seal over dry cobalt star flakes; bottom jar pairs a saturated indigo paper band and tied raw linen collar over glossy dark berry spread. Both jars feature the wooden spoon + curling swirl mark and clean 'BLUEBELLION' lettering with zero microtext or health claims.",
+  "prompt": "Photograph one finished retail product concept at a specialty snack stall in an off-world toy store. Use this aspect of the reference. Compare pale blue labels and a yellow bolt seal with the second study’s saturated indigo paper and linen collar. Design the following product. Pair two textures of the same fictional fruit. A pale band identifies dry star flakes. A deep band identifies a glossy spread. Use a curling spoon mark on both. Show the entire product at counter height with tactile details, a clear focal point and a falloff into a softly lit store interior. Label only “Bluebellion”. Remove all source microtext, health claims and unrelated props."
+}

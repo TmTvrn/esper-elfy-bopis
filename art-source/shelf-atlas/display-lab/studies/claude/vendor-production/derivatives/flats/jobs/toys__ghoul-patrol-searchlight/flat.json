@@ -1,0 +1,116 @@
+{
+ "job_id": "toys/ghoul-patrol-searchlight",
+ "title": "Ghoul Patrol",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x300x100",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "300",
+  "--d",
+  "100"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+ "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/type.svg": {
+   "sha256": "c9f057b709bc1678650f7b465c7406e3a60d28b6845f217fa9a55ad6c2e0bd3e",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png": {
+   "sha256": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93",
+   "size": [
+    1070,
+    1376
+   ]
+  }
+ },
+ "dominant_colour": "#251824",
+ "front_fit": {
+  "mode": "letterbox on #251824",
+  "mm_per_px": 0.2005813953488372,
+  "x0_mm": 42.68895348837209,
+  "y0_mm": 12.0
+ },
+ "flags": [
+  "aspect",
+  "face-is-card"
+ ],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.8583,
+ "copy": {
+  "blurb": "Sweep the searchlight across the night and see who turns up. The Ghoul Patrol is on watch.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×300×100 game mm",
+  "report": {
+   "job_id": "toys/ghoul-patrol-searchlight",
+   "template": "carton",
+   "removed": 6,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 90.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

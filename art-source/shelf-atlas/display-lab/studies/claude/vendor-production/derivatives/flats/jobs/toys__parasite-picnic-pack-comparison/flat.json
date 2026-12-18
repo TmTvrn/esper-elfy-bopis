@@ -1,0 +1,110 @@
+{
+ "job_id": "toys/parasite-picnic-pack-comparison",
+ "title": "Blind bag or blister",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "pouch",
+ "package_mm_WxHxD": "130x181x25",
+ "template": "pouch",
+ "dieline_args": [
+  "--w",
+  "130",
+  "--h",
+  "181",
+  "--d",
+  "25"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+ "master_sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/type.svg": {
+   "sha256": "ec11608d6abfeafbb2eb975598501acd44e72e9d2ba21d9b7fa7cc914b202426",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face-2.png": {
+   "sha256": "8846fa10783a9033f3cc2de621318605c2e56b7e0713067b2a3c7d7fab7a7360",
+   "size": [
+    675,
+    915
+   ]
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png": {
+   "sha256": "5398c9212aacdc07045611e36a316f0c6b0b59f5faa54043f6f35fb89beea752",
+   "size": [
+    643,
+    911
+   ]
+  }
+ },
+ "dominant_colour": "#250b17",
+ "front_fit": {
+  "mode": "letterbox on #250b17",
+  "mm_per_px": 0.1771851851851852,
+  "x0_mm": 5.199999999999999,
+  "y0_mm": 9.437777777777773
+ },
+ "flags": [
+  "front-is-face-2"
+ ],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 7.7577,
+ "front_note": "face.png is the blister-card comparison; the plan format is a pouch, so FRONT carries face-2.png (the foil pouch) and the blister card goes on BACK.",
+ "copy": {
+  "blurb": "Who is coming to the Parasite Picnic? Open the pack and find out.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 130×181×25 game mm",
+  "report": {
+   "job_id": "toys/parasite-picnic-pack-comparison",
+   "template": "pouch",
+   "removed": 3,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "blurb"
+     ],
+     "avoided": [
+      "image",
+      "seam/glue"
+     ],
+     "column_mm": 111.0
+    },
+    "bottom": {
+     "role": "gusset",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 82.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

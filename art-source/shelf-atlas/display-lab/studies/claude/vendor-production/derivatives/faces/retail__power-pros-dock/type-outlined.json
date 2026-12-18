@@ -1,0 +1,57 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/type-outlined.svg",
+  "output_size": [
+    676.19,
+    231.63
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Power Pro’s",
+    "CHARGING CRADLE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/type-spec.json",
+  "spec_sha256": "5f8de972b1deb47f949905fd0e014a3ba82a4b24d634b8b71394e7ac3810f117",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf",
+      "pixels": [
+        1344,
+        756
+      ]
+    }
+  ],
+  "proposed_use": "Charging cradle",
+  "board": "ride",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/power-pros-dock.txt",
+  "notes": "The medallion carries only the PP monogram; this sets the name from the prompt with the queue title as the line below.",
+  "job_id": "retail/power-pros-dock",
+  "placement": {
+    "board": "ride",
+    "title": "Charging cradle",
+    "note": null
+  }
+}

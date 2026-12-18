@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/finish-red-lacquer",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.txt",
+  "output_px": [
+    1190,
+    1082
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "Melt House",
+    "note": "Melt House crest above the cones."
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      21,
+      11
+    ],
+    [
+      1211,
+      11
+    ],
+    [
+      1211,
+      1093
+    ],
+    [
+      21,
+      1093
+    ]
+  ],
+  "method": "crest sign, frontal; axis-aligned crop incl. cup backdrop at corners (use mark.png for the die-cut)"
+}

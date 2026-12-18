@@ -1,0 +1,93 @@
+{
+  "brand": "BlobLight",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "73123db0f4892dea3d4d4e75b8b7b4cb1c082075df18bafc4864b8bc6a9c031e",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/bloblight.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#EFBC8B",
+      "name": "orange",
+      "share": 0.134,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 424,
+      "y": 665,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#FED768",
+      "name": "bright amber",
+      "share": 0.093,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 324,
+      "y": 164,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#7562DF",
+      "name": "indigo",
+      "share": 0.068,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 823,
+      "y": 698,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#E66132",
+      "name": "orange",
+      "share": 0.206,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 1344,
+      "y": 653,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#EF961B",
+      "name": "bright orange",
+      "share": 0.117,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 50,
+      "y": 577,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#2D30BA",
+      "name": "indigo",
+      "share": 0.103,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png",
+      "x": 1282,
+      "y": 772,
+      "sample": "5x5 median"
+    }
+  ]
+}

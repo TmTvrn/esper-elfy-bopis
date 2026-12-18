@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1005.00mm" height="689.75mm" viewBox="-15.00 -15.00 1005.00 689.75">
+<title>gear/patchbay-mini-synth flat · gear/patchbay-mini-synth · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1005.00" height="689.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="132.00,583.00 134.71,472.00 136.95,482.03 90.34,547.00 13.04,547.00 12.02,461.35 -3.00,447.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 492.04,157.00 493.04,73.00 570.34,73.00 616.95,137.97 614.71,148.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 941.65,-3.00 948.33,-2.34 954.90,-0.35 960.95,2.89 966.26,7.24 970.61,12.55 973.85,18.60 975.84,25.17 976.50,31.85 976.50,37.00 978.00,37.00 978.00,463.00 617.96,463.00 616.96,547.00 539.66,547.00 493.05,482.03 495.29,472.00 498.00,583.00 496.50,583.00 496.50,588.15 495.84,594.83 493.85,601.40 490.61,607.45 486.26,612.76 480.95,617.11 474.90,620.35 468.33,622.34 461.65,623.00 168.35,623.00 161.67,622.34 155.10,620.35 149.05,617.11 143.74,612.76 139.39,607.45 136.15,601.40 134.16,594.83 133.50,588.15 133.50,583.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5025" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="157.0" width="126" height="306" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(75.00 310.00) rotate(0) translate(-60.00 -150.00)"><rect x="-3" y="-3" width="126" height="306" fill="#13161b" /></g></g>
+<clipPath id="clip-front"><rect x="132.0" y="157.0" width="366" height="306" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(315.00 310.00) rotate(0) translate(-180.00 -150.00)"><rect x="-3" y="-3" width="366" height="306" fill="#13161b" /><image href="../../../faces/gear__patchbay-mini-synth/face.png" xlink:href="../../../faces/gear__patchbay-mini-synth/face.png" x="-24.00" y="-3.00" width="408.00" height="306.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="492.0" y="157.0" width="126" height="306" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(555.00 310.00) rotate(0) translate(-60.00 -150.00)"><rect x="-3" y="-3" width="126" height="306" fill="#13161b" /></g></g>
+<clipPath id="clip-back"><rect x="612.0" y="157.0" width="366" height="306" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(795.00 310.00) rotate(0) translate(-180.00 -150.00)"><rect x="-3" y="-3" width="366" height="306" fill="#13161b" /></g></g>
+<clipPath id="clip-top"><rect x="612.0" y="37.0" width="366" height="126" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(795.00 100.00) rotate(180) translate(-180.00 -60.00)"><rect x="-3" y="-3" width="366" height="126" fill="#13161b" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="613.5" y="-3.0" width="363" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(795.00 20.00) rotate(180) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#13161b" /></g></g>
+<clipPath id="clip-bottom"><rect x="132.0" y="457.0" width="366" height="126" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(315.00 520.00) rotate(0) translate(-180.00 -60.00)"><rect x="-3" y="-3" width="366" height="126" fill="#13161b" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="133.5" y="577.0" width="363" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(315.00 600.00) rotate(0) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#13161b" /></g></g>
+<g id="copy-right" transform="translate(555.00 310.00) rotate(0)" data-role="back_copy spine"><svg viewBox="47.96 175.64 467.60 502.16" x="-46.75" y="-50.21" width="93.50" height="100.41" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__patchbay-mini-synth/type.svg">
+
+
+<defs>
+<text id="bc104-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="332" y="250" text-anchor="end" xml:space="preserve">PATCH</text>
+<text id="bc104-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="336" y="250" text-anchor="start" xml:space="preserve">BAY</text>
+<text id="bc104-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="435" text-anchor="start" xml:space="preserve">BEND</text>
+<text id="bc104-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="542" text-anchor="start" xml:space="preserve">THE</text>
+<text id="bc104-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="668" text-anchor="start" xml:space="preserve">BEAT</text>
+</defs>
+
+<g id="bc104-type-line-1-layers"><use xlink:href="#bc104-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc104-type-line-1" fill="#c9ccd2" /></g>
+<g id="bc104-type-line-2-layers"><use xlink:href="#bc104-type-line-2" fill="#1f3a0a" stroke="#1f3a0a" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc104-type-line-2" fill="#7ee81f" /></g>
+<g id="bc104-type-line-3-layers"><use xlink:href="#bc104-type-line-3" fill="#8a2be2" /></g>
+<g id="bc104-type-line-4-layers"><use xlink:href="#bc104-type-line-4" fill="#7ed321" /></g>
+<g id="bc104-type-line-5-layers"><use xlink:href="#bc104-type-line-5" fill="#c8c9cc" /></g>
+</svg></g><g id="copy-top" transform="translate(795.00 100.00) rotate(180)" data-role="back_copy top"><svg viewBox="47.96 175.64 467.60 502.16" x="-35.85" y="-38.50" width="71.70" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__patchbay-mini-synth/type.svg">
+
+
+<defs>
+<text id="bc105-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="332" y="250" text-anchor="end" xml:space="preserve">PATCH</text>
+<text id="bc105-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="336" y="250" text-anchor="start" xml:space="preserve">BAY</text>
+<text id="bc105-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="435" text-anchor="start" xml:space="preserve">BEND</text>
+<text id="bc105-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="542" text-anchor="start" xml:space="preserve">THE</text>
+<text id="bc105-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="668" text-anchor="start" xml:space="preserve">BEAT</text>
+</defs>
+
+<g id="bc105-type-line-1-layers"><use xlink:href="#bc105-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc105-type-line-1" fill="#c9ccd2" /></g>
+<g id="bc105-type-line-2-layers"><use xlink:href="#bc105-type-line-2" fill="#1f3a0a" stroke="#1f3a0a" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc105-type-line-2" fill="#7ee81f" /></g>
+<g id="bc105-type-line-3-layers"><use xlink:href="#bc105-type-line-3" fill="#8a2be2" /></g>
+<g id="bc105-type-line-4-layers"><use xlink:href="#bc105-type-line-4" fill="#7ed321" /></g>
+<g id="bc105-type-line-5-layers"><use xlink:href="#bc105-type-line-5" fill="#c8c9cc" /></g>
+</svg></g><g id="copy-bottom" transform="translate(315.00 520.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="47.96 175.64 467.60 502.16" x="-28.17" y="-51.15" width="56.34" height="60.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__patchbay-mini-synth/type.svg">
+
+
+<defs>
+<text id="bc106-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="332" y="250" text-anchor="end" xml:space="preserve">PATCH</text>
+<text id="bc106-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="336" y="250" text-anchor="start" xml:space="preserve">BAY</text>
+<text id="bc106-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="435" text-anchor="start" xml:space="preserve">BEND</text>
+<text id="bc106-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="542" text-anchor="start" xml:space="preserve">THE</text>
+<text id="bc106-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="668" text-anchor="start" xml:space="preserve">BEAT</text>
+</defs>
+
+<g id="bc106-type-line-1-layers"><use xlink:href="#bc106-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc106-type-line-1" fill="#c9ccd2" /></g>
+<g id="bc106-type-line-2-layers"><use xlink:href="#bc106-type-line-2" fill="#1f3a0a" stroke="#1f3a0a" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc106-type-line-2" fill="#7ee81f" /></g>
+<g id="bc106-type-line-3-layers"><use xlink:href="#bc106-type-line-3" fill="#8a2be2" /></g>
+<g id="bc106-type-line-4-layers"><use xlink:href="#bc106-type-line-4" fill="#7ed321" /></g>
+<g id="bc106-type-line-5-layers"><use xlink:href="#bc106-type-line-5" fill="#c8c9cc" /></g>
+</svg><text x="0.00" y="47.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 360×300×120 game mm</tspan></text></g><g id="copy-back" transform="translate(795.00 310.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc107-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc107-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc107-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc107-study-mark-line-1-layers"><use xlink:href="#bc107-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc107-study-mark-line-2-layers"><use xlink:href="#bc107-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="47.96 175.64 467.60 502.16" x="-40.51" y="-140.65" width="81.01" height="87.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__patchbay-mini-synth/type.svg">
+
+
+<defs>
+<text id="bc108-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="332" y="250" text-anchor="end" xml:space="preserve">PATCH</text>
+<text id="bc108-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="82.53" font-weight="800" letter-spacing="-0.83" x="336" y="250" text-anchor="start" xml:space="preserve">BAY</text>
+<text id="bc108-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="435" text-anchor="start" xml:space="preserve">BEND</text>
+<text id="bc108-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="542" text-anchor="start" xml:space="preserve">THE</text>
+<text id="bc108-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="130.67" font-weight="900" x="62" y="668" text-anchor="start" xml:space="preserve">BEAT</text>
+</defs>
+
+<g id="bc108-type-line-1-layers"><use xlink:href="#bc108-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc108-type-line-1" fill="#c9ccd2" /></g>
+<g id="bc108-type-line-2-layers"><use xlink:href="#bc108-type-line-2" fill="#1f3a0a" stroke="#1f3a0a" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc108-type-line-2" fill="#7ee81f" /></g>
+<g id="bc108-type-line-3-layers"><use xlink:href="#bc108-type-line-3" fill="#8a2be2" /></g>
+<g id="bc108-type-line-4-layers"><use xlink:href="#bc108-type-line-4" fill="#7ed321" /></g>
+<g id="bc108-type-line-5-layers"><use xlink:href="#bc108-type-line-5" fill="#c8c9cc" /></g>
+</svg><text x="0.00" y="22.24" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.46" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Sixteen sockets, one patch cord and a lot</tspan><tspan x="0.00" dy="16.83">of new sounds. Join two corners and bend</tspan><tspan x="0.00" dy="16.83">the beat.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="165.00" width="110.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="140.00" y="165.00" width="350.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="500.00" y="165.00" width="110.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="620.00" y="165.00" width="350.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="620.00" y="45.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="621.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="140.00" y="465.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="141.50" y="585.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,173.50 15.00,160.00 15.00,460.00 0.00,446.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.603" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M495.00,580.00 L135.00,580.00 M615.00,40.00 L975.00,40.00 M135.00,460.00 L15.00,460.00 L15.00,160.00 L135.00,160.00 L135.00,460.00 L495.00,460.00 L495.00,160.00 L975.00,160.00 M615.00,160.00 L615.00,460.00 L495.00,460.00" style="fill:none;stroke:#00a651;stroke-width:1.005;stroke-dasharray:8.04 4.02" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M135.00,580.00 L135.00,460.00 L134.00,481.00 L88.80,544.00 L16.00,544.00 L15.00,460.00 L0.00,446.50 L0.00,173.50 L15.00,160.00 L16.00,139.00 L61.20,76.00 L134.00,76.00 L135.00,160.00 L495.00,160.00 L496.00,76.00 L568.80,76.00 L614.00,139.00 L615.00,160.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L941.50,0.00 L947.74,0.61 L953.75,2.44 L959.28,5.39 L964.13,9.37 L968.11,14.22 L971.06,19.75 L972.89,25.76 L973.50,32.00 L973.50,40.00 L975.00,40.00 L975.00,460.00 L615.00,460.00 L614.00,544.00 L541.20,544.00 L496.00,481.00 L495.00,460.00 L495.00,580.00 L493.50,580.00 L493.50,588.00 L492.89,594.24 L491.06,600.25 L488.11,605.78 L484.13,610.63 L479.28,614.61 L473.75,617.56 L467.74,619.39 L461.50,620.00 L168.50,620.00 L162.26,619.39 L156.25,617.56 L150.72,614.61 L145.87,610.63 L141.89,605.78 L138.94,600.25 L137.11,594.24 L136.50,588.00 L136.50,580.00 L135.00,580.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.005" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="648.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/patchbay-mini-synth · </text>
+  <text x="-11.00" y="659.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=360 H=300 D=120 glue=15.0 tuck=40.0 dust=84.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="670.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

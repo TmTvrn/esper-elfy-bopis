@@ -1,0 +1,42 @@
+{
+ "job_id": "toys/mutation-station-letter-kit",
+ "title": "Build the A",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/mark.png",
+ "output_sha256": "c00c2c37ddf15814ed9da65f33cb08efd55c6740183891b27ebee1562283e0af",
+ "output_size": [
+  935,
+  473
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "method": "Title lettering (MUTATION STATION built from kit parts) keyed off the matte black board: Lab distance to a fitted quadratic board surface, t0=14 t1=32, specks <60 px removed, holes <400 px filled",
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W3",
+ "face_crop": [
+  20,
+  40,
+  955,
+  520
+ ],
+ "bbox_in_crop": [
+  0,
+  0,
+  935,
+  473
+ ],
+ "board_lab": [
+  15.0,
+  130.0,
+  126.0
+ ]
+}

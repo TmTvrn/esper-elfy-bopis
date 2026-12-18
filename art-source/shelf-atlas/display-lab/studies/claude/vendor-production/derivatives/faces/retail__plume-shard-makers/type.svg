@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 712.53 167.03" width="712.53" height="167.03">
+<!-- plume-shard · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "plume-shard", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 300, "italic": false, "file": "InterDisplay-Light.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 400, "italic": false, "file": "InterDisplay-Regular.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="plume-shard-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="300" letter-spacing="11.2" x="356.27" y="91.2" text-anchor="middle" xml:space="preserve">PLUME SHARD</text>
+<text id="plume-shard-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="356.27" y="124.43" text-anchor="middle" xml:space="preserve">SHOULDER CLASP</text>
+</defs>
+<rect id="badge" x="5" y="5" width="702.53" height="157.03" rx="2" fill="#2a2b2e" stroke="#55565c" stroke-width="2" stroke-linejoin="round"/>
+<g id="plume-shard-line-1-layers"><use xlink:href="#plume-shard-line-1" fill="#d8d8dc"/></g>
+<g id="plume-shard-line-2-layers"><use xlink:href="#plume-shard-line-2" fill="#9fd4c4"/></g>
+</svg>

@@ -1,0 +1,15 @@
+BOPIS • After Dark • 09-cryptid-department
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A miniature naturalist detective file, corners darkened with use, held at top by a heavy brass clip. Beside it are three small overlapping transparent evidence cards, each printed with one suspended jade droplet. The three drops now climb upward in size across a seam of stone. The cards are slightly offset to show how they align. A copper evidence tag on its string has three matching holes. The lid carries a big tactile word “Cryptid”. Its letters are successively made of lime resin with two parted stone slabs inside, burnt-orange mineral threads, pebbled turquoise, pumice, pleated olive cloth, a violet fluid column and pale blue ice. Underneath, “DEPARTMENT” in bold navy stencil. No claws, footprints, visible creature, seals, globe, terrestrial landscape or extra lettering.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cryptid-department/cryptid-department-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/cryptid-department-evidence.txt

@@ -1,0 +1,18 @@
+PLUME ◆ SHARD
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for PLUME ◆ SHARD (retail/plume-shard-kiosk), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/plume-shard-kiosk
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plume-shard/plume-shard-pack.png
+
+Prompt
+One front three-quarter product photograph of a wearable maker's piece, at counter height in the accessories stall of an off-world toy emporium. A tall black presentation card sits upright in a low brushed pewter slot. Show ONE clasp in its fully opened position mounted to the card, complete within the frame. Use the supplied graphic solely as silhouette, jewel and material reference. Translate the dark teal layered fans into moving, cast metal and translucent enamel with a slight widthwise curl. Clear separation between the dimensional article and the matte near-black paper, cast shadows behind each vane. The softly lit shelves in the distance lose focus quickly. Portrait 4:5.
+
+The hinge is a small azalea pink triangular cabochon high on the card in a ridged silver collar. Beneath, the vanes fan out and down in a clean triangular sweep, slightly asymmetrical, teal through bottle-green to ink at the edges. Broad, subtly fluted scales of iridescent alien nacre in silver channels with small drilled pivot pins, a warm opalescent center vane. Avoid bird parts or actual feathers. Show a short curved slot and stop pin next to the jewel, one short silver hook peeking from behind. Twist that stone and the interlocked vanes slide over each other into a tight vertical stack. The black card carries a single hairline silver foil triangle around the open clasp. Inside it a faint blind-embossed contour just visible in grazing light records the narrow closed shape, no second specimen. Beneath, the only type reads exactly “Plume Shard”, tall, delicate, hand-engraved silver lettering with diamond-shaped cuts, ample spacing. Crisp edge glints, precise macro detail and strong silhouette. No extra words, pictorial insets, distractions, hands or people.
+
+Original master · 1122 × 1402 px · native, no upscaling

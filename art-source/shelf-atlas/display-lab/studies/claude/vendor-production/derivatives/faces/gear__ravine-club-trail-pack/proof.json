@@ -1,0 +1,25 @@
+{
+  "job_id": "gear/ravine-club-trail-pack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Canyon daypack"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

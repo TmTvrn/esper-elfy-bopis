@@ -1,0 +1,32 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "italic": true,
+ "case": "as-is",
+ "fill": "#ec3d8f",
+ "lines": [
+  {
+   "text": "Loopie",
+   "size": 150
+  },
+  {
+   "text": "chain & spiral stand",
+   "size": 40,
+   "italic": false,
+   "fill": "#b07a1e",
+   "font": "Inter",
+   "weight": 600
+  }
+ ],
+ "corrections": "Multicolour tube script set in one pink; product line from the queue title.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Chain and spiral stand (toys/loopie-charm-stand)",
+  "board": "charms",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.txt"
+  ],
+  "notes": null
+ }
+}

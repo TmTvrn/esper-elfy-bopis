@@ -1,13 +1,15 @@
 // Level two, flanking the ramp landing. Shelf atlas 045 provides the kiosk
 // rhythm, 030 the tabletop cabinets, and 067 the Z-PIX 64 hardware.
 import { STEP } from './levels.js'
+import {gameCases} from './arcade-cases.js'
+import {powerRail} from './powerbay-feature.js'
 
 const ink='#201c42', black='#121329', navy='#353364', violet='#7347ce', rose='#df4375'
 const gold='#ffb92e', white='#fff5da', aqua='#60efdb', blue='#347ae9', mint='#36c288'
 const accents=[blue,violet,mint], buttons=[gold,rose,blue,mint]
 const pi=Math.PI
 
-export function addArcade({box,ball,put,label,solid,face,figure}) {
+export function addArcade({box,ball,put,label,solid,face,figure,opaqueBack=box}) {
   const block=(x,y,z,...args)=>box(x,STEP+y,z,...args)
   const oval=(x,y,z,...args)=>put('bead',x,STEP+y,z,...args)
   const lamp=(x,y,z,r,c)=>ball(x,STEP+y,z,r,c)
@@ -66,19 +68,7 @@ export function addArcade({box,ball,put,label,solid,face,figure}) {
     for(let i=0;i<4;i++) pixel(-.428+i*.064,.295,.049,.043,gold)
   }
 
-  function cases(x,y,z,count,w,h,index,dir) {
-    for(let i=0;i<count;i++) {
-      const id=index+i, a=x+(i-(count-1)/2)*w
-      const c=[violet,rose,blue,mint,navy,gold][id%6]
-      block(a,y,z,w*.94,h,.074,ink)
-      if(face) face(a,STEP+y,z+dir*.039,dir<0?pi:0,w*.90,h*.97,id)
-      else {
-        block(a,y,z+dir*.04,w*.86,h*.91,.009,c)
-        block(a,y+h*.31,z+dir*.047,w*.86,h*.19,.009,white)
-        put('gem',a,STEP+y-.04,z+dir*.053,w*.65,h*.48,.016,buttons[(id+2)%4])
-      }
-    }
-  }
+  const cases=gameCases({block,face,sign})
   // Two plinths, two distinct silhouettes. All four viewing sides open
   // onto a circulation lane. The lane between x = -2.5 and 2.5 stays clear.
   for(const x of [-4.75,4.75]) {
@@ -86,7 +76,9 @@ export function addArcade({box,ball,put,label,solid,face,figure}) {
     solid('Game kiosks',x-2.08,x+2.08,front,back,STEP,STEP+3.9)
     block(x,.097,(front+back)/2,4.16,.194,back-front,ink)
     block(x,.172,(front+back)/2,4.18,.043,back-front+.02,gold)
-    block(x,1.397,31.26,4.09,2.412,.61,navy)
+    // Only the solid back spans the kiosk. Leave the spaces between
+    // cartridge podiums and the aisle past the end trim open.
+    opaqueBack(x,STEP+1.397,31.26,4.09,2.412,.61,navy)
     for(const s of [-1,1]) {
       block(x+s*2.02,1.452,31.26,.116,2.52,1.05,ink)
       for(const t of [-1,1]) block(x+s*2.02,1.47,31.26+t*.538,.084,2.41,.034,x>0?aqua:rose)
@@ -115,7 +107,7 @@ export function addArcade({box,ball,put,label,solid,face,figure}) {
     for(let row=0;row<2;row++) {
       const y=.221+row*.355
       block(x,y,z-.208,1.207,.043,.467,c)
-      cases(x,y+.181,z-.37,5,.229,.307,10*k+row*5,-1)
+      cases.kiosk(k,row,x,y,z)
     }
   }
   // Three cartridge podiums above the demos. Each cartridge shares the
@@ -148,8 +140,8 @@ export function addArcade({box,ball,put,label,solid,face,figure}) {
     const y=.231+row*.48
     block(4.75,y,31.753,3.936,.055,.367,ink)
     block(4.75,y,31.943,3.925,.026,.014,blue)
-    cases(4.75,y+.232,31.828,13,.289,.401,30+row*13,1)
-    for(let i=-1;i<=1;i++) block(4.75+i*1.147,y,31.957,.169,.06,.014,white)
+    cases.reverse(row,y)
+    if(row===1)powerRail(block,sign)
   }
 
   // The giant pad crowns a stepped rainbow of clamshells. A separate
@@ -162,7 +154,7 @@ export function addArcade({box,ball,put,label,solid,face,figure}) {
     const y=.244+.422*i
     block(-4.75,y,30.205,3.929,.059,.389,navy)
     block(-4.75,y,30.005,3.922,.034,.012,rose)
-    cases(-4.75,y+.211,30.105,11,.34,.353,82+11*i,-1)
+    cases.handheld(i,y)
   }
   for(let row=0;row<2;row++){
     const y=1.101+row*.561

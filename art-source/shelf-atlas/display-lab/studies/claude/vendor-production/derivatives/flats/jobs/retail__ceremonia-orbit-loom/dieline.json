@@ -1,0 +1,203 @@
+{
+ "template": "pouch",
+ "params": {
+  "W": 180.0,
+  "H": 260.0,
+  "gusset": 40.0,
+  "seal": 8.0,
+  "top_seal": 10.0,
+  "loop": false
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  210.0,
+  649.12
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0,
+    0.0,
+    180.0,
+    260.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    186.0,
+    266.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    170.0,
+    250.0
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    0,
+    260.0,
+    180.0,
+    80.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    257.0,
+    186.0,
+    86.0
+   ],
+   "safe_rect": [
+    5.0,
+    265.0,
+    170.0,
+    70.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 180,
+   "rect": [
+    0,
+    340.0,
+    180.0,
+    260.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    337.0,
+    186.0,
+    266.0
+   ],
+   "safe_rect": [
+    5.0,
+    345.0,
+    170.0,
+    250.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "top_seal",
+   "bbox": [
+    0,
+    0.0,
+    180.0,
+    10.0
+   ]
+  },
+  {
+   "name": "top_seal",
+   "bbox": [
+    0,
+    590.0,
+    180.0,
+    10.0
+   ]
+  },
+  {
+   "name": "side_seal_left",
+   "bbox": [
+    0,
+    10.0,
+    8.0,
+    250.0
+   ]
+  },
+  {
+   "name": "side_seal_right",
+   "bbox": [
+    172.0,
+    10.0,
+    8.0,
+    250.0
+   ]
+  },
+  {
+   "name": "side_seal_left_back",
+   "bbox": [
+    0,
+    340.0,
+    8.0,
+    250.0
+   ]
+  },
+  {
+   "name": "side_seal_right_back",
+   "bbox": [
+    172.0,
+    340.0,
+    8.0,
+    250.0
+   ]
+  },
+  {
+   "name": "gusset_seal",
+   "bbox": [
+    0,
+    236.0,
+    36.0,
+    128.0
+   ]
+  },
+  {
+   "name": "gusset_seal",
+   "bbox": [
+    144.0,
+    236.0,
+    36.0,
+    128.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "tear_line",
+   "bbox": [
+    4.0,
+    16.0,
+    172.0,
+    0.0
+   ]
+  }
+ ],
+ "cut_length_mm": 1571.21,
+ "crease_length_mm": 540.0,
+ "notes": [
+  "Rollstock view: FRONT, gusset folded on its centre crease, BACK upside down. Tear notches on both sides."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "pouch",
+   "--w",
+   "180.0",
+   "--h",
+   "260.0",
+   "--d",
+   "40.0",
+   "--title",
+   "retail/ceremonia-orbit-loom",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/dieline.json (its SVG layers are merged into flat.svg)"
+  ]
+ }
+}

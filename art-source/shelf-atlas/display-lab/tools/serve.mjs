@@ -1,16 +1,179 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
+import {layeredCasts} from '../floor/companion-casts.js'
+import {files as huntFiles} from '../floor/finders-pages.js'
+import {files as workshopFiles} from '../floor/riftwick-lock.js'
+import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
-import {cabinetCasts,batch2,batch3,gallery,polished,approved} from '../floor/cabinet-casts.js'
+import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved,studyPath} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
-const study=file=>lab+'studies/neon/'+file
+const study=file=>lab+studyPath(file)
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
-for(const series of [batch2,batch3,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
+for(const series of [batch2,batch3,batch5,gallery,polished,approved])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
+for(const {shelf,full} of Object.values(layeredCasts)){
+  cabinetFiles.add(lab+shelf)
+  if(full)cabinetFiles.add(lab+full)
+}
+const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
+const vendorFiles=new Set(printIds.map(vendorPrint))
+const rainfilm=lab+'prints/motion/sipzip.webm'
+vendorFiles.add(rainfilm)
+const sailfilm=lab+'prints/motion/blueberry.webm'
+vendorFiles.add(sailfilm)
+const moonfilm=lab+'prints/motion/moonmilk.webm'
+vendorFiles.add(moonfilm)
+vendorFiles.add(vendorPrint('moon-sign'))
+vendorFiles.add(vendorPrint('goowells-kit'))
+vendorFiles.add(vendorPrint('gunkworks-kit'))
+vendorFiles.add(vendorPrint('monster-maker'))
+vendorFiles.add(vendorPrint('gearbench'))
+vendorFiles.add(vendorPrint('traildeck'))
+vendorFiles.add(vendorPrint('powerbay'))
+vendorFiles.add(vendorPrint('softcourse'))
+vendorFiles.add(vendorPrint('glidebay'))
+vendorFiles.add(vendorPrint('patchjam'))
+vendorFiles.add(vendorPrint('pocketjam'))
+vendorFiles.add(vendorPrint('ridecharge'))
+vendorFiles.add(vendorPrint('foodline'))
+const jobFace=(key,plate='face')=>vendorFiles.add(lab+
+  'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
+for(const key of ['studies__matts-latch-hideout','retail__sector-13-puzzle-vault',
+  'studies__fort-collins-turn-gate','toys__renewal-portal'])jobFace(key)
+jobFace('studies__matts-latch-hideout','face-2')
+jobFace('studies__jireh-updraft')
+jobFace('studies__jireh-updraft','face-2')
+jobFace('toys__wingman-pilot-duo')
+for(const id of ['studies__junk-ops-cloud-stack','studies__junk-ops-rock-drop']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+for(const id of ['daytide-scent-pair','sewer-mermaid-valve-mist','velvet-chainsaw-scent-trio'])
+  jobFace('retail__'+id)
+jobFace('retail__velvet-chainsaw-scent-trio','face-2')
+for(const id of ['retail__bad-apple-fragrance','retail__dead-battery-society-fragrance','gear__chrome-fang-atomizer']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+jobFace('retail__common-scent-gift-set')
+jobFace('retail__common-scent-gift-set','face-2')
+for(const id of ['lunar-vine','root-rising','ember-glass','fern-spiral','clearspace','glass-grove','prana-pulse']){
+  const name='retail__'+id+'-grove'
+  jobFace(name)
+  jobFace(name,'mark')
+  if(['ember-glass','fern-spiral','prana-pulse'].includes(id))jobFace(name,'face-2')
+  if(id==='fern-spiral')jobFace(name,'face-3')
+}
+const toyFace=(toy,plate)=>jobFace('toys__'+toy,plate)
+for(const id of ['toys__juanitos-furrow','toys__noahs-ark-terrace']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+for(const id of ['mudberry-garden-club-clay-letters','neat-and-green-flock-roller',
+  'vibrance-balance-tree','garden-eden','yard-solutions-turning-tree',
+  'plant-room-trail-display','tom-neff-tile-mist-alcove'])jobFace('gear__'+id)
+jobFace('gear__garden-eden','face-2')
+jobFace('retail__tulip-turbo-seed-race')
+for(const id of ['gear__arrowhead-ranch-trail-shelter','gear__campoodle-nesting-flask',
+  'gear__bunker-boy-trail-beacon','gear__ravine-club-trail-pack','retail__buck-wild-camp-kitchen',
+  'studies__field-office-press-pocket-guide','studies__nightcrawler-field-lamp'])jobFace(id)
+for(const id of ['gear__pogoform-play-furniture','gear__bloblight-lamp-pair','studies__snugbug-nook',
+  'toys__peppermoon-crescent-light','toys__phantom-picnic-pouch','toys__plushtosh-pillow-wrap']){
+  jobFace(id)
+  jobFace(id,'mark')
+  if(id!=='gear__pogoform-play-furniture')jobFace(id,'face-2')
+}
+for(const id of ['gear__basement-ufo-star-jacket','gear__cloudberry-rain-loop-cape',
+  'retail__velvet-zip-letter-pockets','gear__blinkcase-orbit-charm','retail__velvet-comet-orbit-pouch']){
+  jobFace(id)
+  jobFace(id,'face-2')
+  jobFace(id,'mark')
+}
+for(const id of ['retail__bohemian-blends-hangtag','gear__clink-club-chime-bracelet','toys__loopie-charm-stand']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+jobFace('retail__odd-orchid-apparel','mark')
+jobFace('gear__charmstorm-letter-studio')
+jobFace('studies__static-bloom-ear-cuffs')
+jobFace('studies__static-bloom-ear-cuffs','face-2')
+vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark-small-outlined.svg')
+for(const key of ['packier','packier-card'])vendorFiles.add(lab+'studies/astra/finishing/packier/'+key+'.webp')
+for(const id of ['gear__coat-field-folding-room','gear__precision-finish-craft-paints','toys__kiln-and-line-light-tiles',
+  'toys__doodlevolt-stroke-kit','toys__paintpuddle-studio-roller-pods','toys__scribblepop-star-stamps'])jobFace(id)
+jobFace('toys__doodlevolt-stroke-kit','face-2')
+jobFace('toys__scribblepop-star-stamps','face-2')
+for(const id of ['retail__windveil-makers','retail__virelight-grove']){
+  jobFace(id)
+  jobFace(id,'face-2')
+  jobFace(id,'mark')
+}
+jobFace('retail__sunpogo-portrait','face-2')
+jobFace('retail__think-drip-makers')
+jobFace('retail__think-drip-makers','mark')
+jobFace('retail__tideform-makers')
+jobFace('retail__tideform-makers','face-2')
+jobFace('studies__finish-iridescent-serif')
+jobFace('studies__finish-orange-blue-flock')
+jobFace('studies__finish-orange-blue-flock','face-2')
+jobFace('studies__finish-double-slime')
+jobFace('studies__finish-bloblight')
+jobFace('studies__finish-bloblight','mark')
+vendorFiles.add(vendorPrint('jarbar'))
+vendorFiles.add(vendorPrint('personal-gifts'))
+vendorFiles.add(vendorPrint('three-trails'))
+vendorFiles.add(vendorPrint('glideprints'))
+vendorFiles.add(vendorPrint('duetprints'))
+vendorFiles.add(vendorPrint('enamel-tide'))
+vendorFiles.add(vendorPrint('forecourt-post'))
+vendorFiles.add(vendorPrint('lobby-post'))
+vendorFiles.add(vendorPrint('crew-post'))
+vendorFiles.add(vendorPrint('grins-fit'))
+vendorFiles.add(vendorPrint('finders-shelf'))
+vendorFiles.add(vendorPrint('sky-nectar'))
+vendorFiles.add(vendorPrint('night-labels'))
+vendorFiles.add(vendorPrint('keepsakes'))
+vendorFiles.add(vendorPrint('keepsake-scenes'))
+for(const sheet of ['hidden-folds','boatyard-currents','counter-paper'])vendorFiles.add(vendorPrint(sheet))
+for(const sheet of [...workshopFiles,'bench'])vendorFiles.add(vendorPrint('riftwick/'+sheet))
+for(const sheet of ['windows','textiles','shelf'])vendorFiles.add(vendorPrint('reelroom/'+sheet))
+for(const key of huntFiles)vendorFiles.add(vendorPrint('finders/'+key))
+vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/surfaces/workshop-threshold/plate-game.webp')
+vendorFiles.add(vendorPrint('rideprints'))
+vendorFiles.add(vendorPrint('first-play'))
+jobFace('studies__gritvow-plate')
+jobFace('studies__gritvow-sweepvolt','mark')
+jobFace('retail__rh-hvac-access-panel','mark')
+jobFace('retail__vitra-floor-track-tiles')
+jobFace('retail__vitra-floor-track-tiles','mark')
+vendorFiles.add(vendorPrint('moonmilk'))
+vendorFiles.add(vendorPrint('dipper'))
+for(const id of ['earth-love-rootlight','spartan-pod-guard','relax-ripple'])toyFace(id)
+toyFace('spartan-pod-guard','mark')
+toyFace('nibbin-letter-board','face-2')
+toyFace('fuzzy-theory-plush-and-clip','face-2')
+for(const toy of ['fuzzy-theory-plush-and-clip','baby-muscles-grip-rattle','nibbin-letter-board','oddbean-learning-goods-slider-panel',
+  'crush-protocol-heart-lock','ghoul-patrol-searchlight']){
+  toyFace(toy)
+  toyFace(toy,'mark')
+}
+for(const toy of ['parasite-picnic-pack-comparison','rotten-cherry-arcade-mystery-pack']){
+  toyFace(toy)
+  toyFace(toy,'face-2')
+}
+toyFace('cryptid-department-evidence')
+toyFace('hazard-berry-charm-set')
+vendorFiles.add(vendorPrint('tide-stock'))
+vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/game/faces/retail__plume-shard-makers/face-512.webp')
+vendorFiles.add(study('vendor-art/structural/crystal-cradle/crystal-cradle-front.webp'))
+for(const key of ['mab','hushlurk','tallowgob','mirebelly','madame-devoura','gorehusk'])
+  vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/lettering/split-grins/'+key+'/'+key+'-name-outlined.svg')
 const allow = [
+  /^art-source\/shelf-atlas\/display-lab\/rally\/(?:index\.html|rally\.(?:css|js)|cards\.js|cards\/[a-z]+-[123]\.webp)$/,
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
@@ -34,18 +197,27 @@ function floorPage(html) {
     .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
     .map(entry=>entry.name.slice(0,3)) : []
   function installed(file){
-    const name=path.join(root,study(file))
+    const name=path.join(root,file)
     // A Git LFS pointer is a short text file, even when it ends in .glb.
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
   }
-  const toys=Object.keys(approved).filter(id=>installed(approved[id]))
-  const pair=Object.values(cabinetCasts.neon3).every(installed)
+  const companions=Object.keys(layeredCasts).filter(id=>{
+    const {shelf,full}=layeredCasts[id]
+    return installed(lab+shelf)&&(!full||installed(lab+full))
+  })
+  const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
+  const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))
   return html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
-    ${installed(stageFile)?'<meta name="lab-jawbox" content="installed">':''}
+    ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
+    ${installed(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
+    ${installed(moonfilm)?'<meta name="lab-moonfilm" content="installed">':''}
+    ${installed(sailfilm)?'<meta name="lab-sailfilm" content="installed">':''}
+    <meta name="lab-companions" content="${companions.join(',')}">
     <meta name="lab-toys" content="${toys.join(',')}">
+    <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
@@ -53,7 +225,7 @@ function floorPage(html) {
     .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
-const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
+const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 // Build only on the first guide request. Other pages still work when
 // the optional casting study is absent or the placements need review.
 let homes
@@ -67,6 +239,7 @@ async function castingGuide(){
   return Buffer.from(JSON.stringify({summary,ledger,substitutions,roster}))
 }
 
+const serveCachedModel=openModelCache(process.env.BOPIS_MODEL_CACHE)
 const port = +process.argv[2] || 5199
 http.createServer(async (req, res) => {
   function miss() { res.writeHead(404); res.end('not found') }
@@ -75,7 +248,7 @@ http.createServer(async (req, res) => {
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
+  if (rel === lab || rel === lab + 'rally/' || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
   if (rel === lab + 'casting/homes.json') {
     if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
@@ -96,14 +269,40 @@ http.createServer(async (req, res) => {
   const floor = rel === lab + 'floor/'
   const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'
-  else if (!cabinetFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+  else if (!cabinetFiles.has(rel) && !vendorFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
   const file = path.join(root, rel)
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
+  if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
+  if(rel===rainfilm||rel===sailfilm||rel===moonfilm){
+    const {size}=fs.statSync(file)
+    const range=req.headers.range
+    let start=0,end=size-1
+    res.setHeader('accept-ranges','bytes')
+    if(range){
+      const match=/^bytes=(\d*)-(\d*)$/.exec(range)
+      if(match){
+        start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2]))
+        if(match[1]&&match[2])end=Math.min(end,Number(match[2]))
+      }
+      if(!match||start>end){
+        res.writeHead(416,{'content-range':'bytes */'+size})
+        return res.end()
+      }
+      res.setHeader('content-range','bytes '+start+'-'+end+'/'+size)
+    }
+    res.writeHead(range?206:200,{'content-type':'video/webm','content-length':end-start+1,'cache-control':'private, max-age=300'})
+    if(req.method==='HEAD')return res.end()
+    const stream=fs.createReadStream(file,{start,end})
+    stream.on('error',()=>res.destroy())
+    res.on('close',()=>stream.destroy())
+    return stream.pipe(res)
+  }
   // Cast packs get rebuilt between reviews. Validate the file on refresh
   // and stream large meshes directly, including their exact byte length.
   if (rel.endsWith('.glb')) {
+    if(serveCachedModel(req,res,file))return
     const info=fs.statSync(file)
     const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
     res.setHeader('cache-control','private, no-cache')

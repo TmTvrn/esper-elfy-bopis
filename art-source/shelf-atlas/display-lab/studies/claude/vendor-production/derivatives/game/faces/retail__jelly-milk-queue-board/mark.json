@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "Jelly milk",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "07a83a34dece41caa63049389066e9477247b77ba0e978c0835274ff070236fe",
+    "bytes": 509048,
+    "width": 780,
+    "height": 387,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:18Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 142026,
+      "sha256": "ca01775b37a9b99f192e20c917408493e779e97f7fbd4e565d22a35895990ecf",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        2,
+        1024,
+        508
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        0.996094
+      ],
+      "aspect_h_over_w": 0.496094
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 769802,
+      "sha256": "a158b247cf954773005184a443c69394986904cf4709c407e2b8f682d0d7184f",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        2,
+        1024,
+        508
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        0.996094
+      ],
+      "aspect_h_over_w": 0.496094
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 52520,
+      "sha256": "75370702c572cf17dda6dcf421f59954e4f6f05070bd17ac63e23163eb93afe0",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        1,
+        512,
+        254
+      ],
+      "uv": [
+        0.0,
+        0.003906,
+        1.0,
+        0.996094
+      ],
+      "aspect_h_over_w": 0.496094
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    780,
+    387
+  ],
+  "job_id": "retail/jelly-milk-queue-board",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "55d5cef3615dbd1c7572ac4ac4945272a166ca599614b31114f227666980d6a0",
+    "master_px": [
+      864,
+      1152
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "food",
+    "title": "Queue sandwich board",
+    "note": null
+  }
+}

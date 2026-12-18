@@ -1,0 +1,32 @@
+{
+  "job_id": "retail/flowstate-tideglass",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/mark-small.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17",
+  "master_size": [
+    1344,
+    756
+  ],
+  "output_size": [
+    690,
+    432
+  ],
+  "alpha": true,
+  "method": "compact one-facing lockup: mark.png above the outlined lettering (type-outlined.svg rendered at 900 px wide), stacked and trimmed, for legibility at a single 96 px shelf facing; on a #e3e9ea rounded backing (the pack colour) for contrast",
+  "sources": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/mark.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/type-outlined.svg"
+  ],
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Tideglass · sparkling water"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/small.py",
+  "regenerate": "(cd art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B && python small.py retail/flowstate-tideglass 0.8 '#e3e9ea')"
+}

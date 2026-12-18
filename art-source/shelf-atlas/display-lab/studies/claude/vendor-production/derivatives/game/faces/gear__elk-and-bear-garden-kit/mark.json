@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "STILLGROVE LANTERN TERRACE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "186b73b5708edb8b25ae8598f975a9d8ec3bc6a1d41648c681dc7c7a2577faf0",
+    "bytes": 387418,
+    "width": 1005,
+    "height": 251,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:40Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 90000,
+      "sha256": "09a580b0e5544fbc59571739c7304e4e31f0253e7b9df0f32235277635393e34",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.25
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 434677,
+      "sha256": "90ba2d7e1cb581648960bebd48b882efc740d2cd588d50cd2e13f6f201cb8e1e",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.25
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 33236,
+      "sha256": "ac068547568173f04794c3cac2ae334025e38bc49bb9af3749992c02bbbbe4c4",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        0,
+        512,
+        128
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.25
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1005,
+    251
+  ],
+  "job_id": "gear/elk-and-bear-garden-kit",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "88cebe6dafb9638713f5cb2b130fd426075638e34fb99e9f036cd5a7ea36cbde",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": "Lantern Terrace pack underneath the grove.",
+    "title": "Stillgrove · Lantern Terrace"
+  }
+}

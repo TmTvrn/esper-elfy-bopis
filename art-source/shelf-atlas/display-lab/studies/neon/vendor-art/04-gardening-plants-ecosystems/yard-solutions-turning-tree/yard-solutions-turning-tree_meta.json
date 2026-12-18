@@ -1,0 +1,22 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "yard-solutions-turning-tree",
+  "job_id": "gear/yard-solutions-turning-tree",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/yard-solutions-turning-tree.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/yard-solutions/yard-solutions-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 659273,
+  "sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (kept pass 1 over 1-shot retry; retry introduced Earth-style bonsai leaves and extra 'MINIATURE LANDSCAPING TOYS' copy). Pass 1 preserves pure alien folded green ribbon loops with amber mist beads, deeply carved golden twisted trunk, clear slim brass swivel collars plus ridged turning ring with engraved position marks on the front branch, clay-red bowl seated in a deep green oval tray with brass rim stripe, dusk curved stone wall with four warm lamps, and exact 'STILLGROVE / TURNING TREE' raised gold serif lettering. Minor framing note: Astra's prompt asks for a 'square box front' inside the 4:3 frame, leaving clean white left/right margins and repeating 'TURNING TREE' on the bottom plaque; zero saws, logs, Earth animals, people, or service copy.",
+  "prompt": "Create one square box front for “STILLGROVE” miniature landscaping toys. Set “TURNING TREE” as the smaller second line. Preserve the supplied reference’s broad, low crown, strong flared base and deeply carved golden wood grain. Reimagine the tree as a miniature alien specimen that a child can shape like a bonsai. Three articulated boughs fan out from a gently twisted trunk. Each carries a broad green ribbon folded back on itself into one hollow loop. Keep all three openings visible and give their inner edges tiny amber beads of collected mist. Arrange the loops at different heights within one sweeping crown.\n\nPlace a slim brass swivel collar at the base of each bough. Turn the front branch toward the viewer to reveal a ridged turning ring and a short arc of engraved position marks. Show the roots gripping dark growing medium inside a shallow, circular clay-red bowl with a little triangular tab at the front. Seat it in a matching recess one third the width of a deep green oval tray with a single brass rim stripe. Keep the bowl seam and fitted tab visible. Behind it, soften the curved stone wall and four warm lamps into a quiet dusk backdrop.\n\nMake the tree the unmistakable hero. Finish with raised gold serif lettering on a gently arched dark green plaque below the bowl. Exclude saws, cut logs, Earth foliage, animals, people, service copy, extra text and web elements. Deliver flat, edge-to-edge print artwork."
+}

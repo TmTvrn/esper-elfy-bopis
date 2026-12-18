@@ -1,0 +1,193 @@
+{
+  "id": "ozeki_kappa_3d",
+  "name": "The Brimdish Brawler",
+  "family": "tide",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "at": [
+      0,
+      -2.5,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 0,
+    "roll": 0,
+    "lean": -2,
+    "twist": 0,
+    "side": 0,
+    "nod": -6,
+    "hturn": 0,
+    "tilt": 0,
+    "armL": {
+      "h": [
+        31,
+        27,
+        7
+      ],
+      "pole": [
+        1,
+        -0.1,
+        -0.8
+      ],
+      "fd": [
+        0.25,
+        -1,
+        0.25
+      ],
+      "pn": [
+        -1,
+        0,
+        0.15
+      ],
+      "curl": 0.35
+    },
+    "armR": {
+      "h": [
+        -31,
+        27,
+        7
+      ],
+      "pole": [
+        -1,
+        -0.1,
+        -0.8
+      ],
+      "fd": [
+        -0.25,
+        -1,
+        0.25
+      ],
+      "pn": [
+        1,
+        0,
+        0.15
+      ],
+      "curl": 0.35
+    },
+    "footL": [
+      17,
+      2,
+      0
+    ],
+    "footR": [
+      -17,
+      2,
+      0
+    ],
+    "tipL": 0,
+    "tipR": 0,
+    "turnL": 18,
+    "turnR": 18,
+    "kneeL": [
+      1,
+      0,
+      0.9
+    ],
+    "kneeR": [
+      -1,
+      0,
+      0.9
+    ],
+    "blink": 0,
+    "brow": -0.3,
+    "smile": 0.7,
+    "gape": 0,
+    "look": 0,
+    "dizzy": -1,
+    "acid": 1,
+    "swing": 0,
+    "salt": 0,
+    "spray": 0,
+    "sprayDir": [
+      0,
+      0.35,
+      1
+    ],
+    "scoop": 0,
+    "sq": [
+      1,
+      1
+    ]
+  },
+  "pivot": {
+    "lo": [
+      -42.260918706064345,
+      -1.4384642994889512,
+      -54.24958229266667
+    ],
+    "hi": [
+      31.53966865197574,
+      98.62836694425866,
+      21.69612970206832
+    ],
+    "origin": [
+      -5.360625027044302,
+      -1.4384642994889512,
+      -16.276726295299177
+    ],
+    "scale": 100.06683124374761
+  },
+  "nodes": [
+    {
+      "name": "ozeki_kappa_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ozeki_kappa_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3687551499984741,
+      0,
+      -0.3794671468245491
+    ],
+    "max": [
+      0.3687551499984741,
+      1,
+      0.3794671468245491
+    ],
+    "dimensions": [
+      0.7375102999969482,
+      1,
+      0.7589342936490981
+    ]
+  },
+  "sites": [
+    {
+      "key": "flick",
+      "name": "Orbit League • Flick court",
+      "level": 1,
+      "department": "36",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.489
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "c7fb73dc1bcabfaa30d2be7bfd9290a9c7853cc787e79dffdbe657064ef97b59",
+    "bytes": 138388,
+    "vertices": 8035,
+    "triangles": 6801,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "6b7d40b9fb0e0eeffeb2777ea31496abfdb3c4650327d05d81dfa7e41a1918b6",
+    "bytes": 167320,
+    "vertices": 9687,
+    "triangles": 8315,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "3f2b393caf654dae66649664dc49eaeea3318193cdab22eea5342c804cfe6e8c",
+    "bytes": 167624,
+    "vertices": 9721,
+    "triangles": 8298,
+    "shellTriangles": 0
+  }
+}

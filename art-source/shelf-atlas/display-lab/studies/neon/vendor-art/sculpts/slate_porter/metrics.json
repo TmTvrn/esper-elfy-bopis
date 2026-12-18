@@ -1,0 +1,1059 @@
+{
+  "asset": "slate_porter",
+  "display_name": "Batten Squall",
+  "gallery_source": 60,
+  "collection": "Quarry",
+  "source_scenery": "scenery/station.glb",
+  "model": "slate_porter",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "slate_porter",
+  "expected_assemblies": 1,
+  "triangles": 2730,
+  "raw_gltf_vertices": 6361,
+  "welded_1e5_vertices": 1509,
+  "welded_1e5_connected_shells": 72,
+  "materials": 1,
+  "material_names": [
+    "M_SlatePorter"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "slate_porter",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.270873,
+    -0.49463,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.270873,
+    0.49463,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.541746,
+    0.989261,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1509,
+    "welded_shells": 72,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "check_vendor_mesh": {
+    "exit_code": 0,
+    "stdout": "PASS slate_porter 2730 triangles 72 outward shells"
+  },
+  "file_size_bytes": 2502036,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/slate_porter/slate_porter.glb",
+      "  2730 triangles, 6361 positions, 6361 normals, 6361 UV0",
+      "  Mesh-local XYZ [-0.270873, 0, -0.49463] to [0.270873, 1, 0.49463], size [0.541746, 1, 0.989261]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_station_glb": {
+    "original_packed_triangles": 3262,
+    "new_triangles": 2730,
+    "triangle_reduction_pct": 16.31,
+    "original_dims_blender_xyz": [
+      0.9389,
+      0.6011,
+      1.0
+    ],
+    "new_dims_blender_xyz_facing_neg_y": [
+      0.541746,
+      0.989261,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_bench",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0204222,
+      "rect": [
+        0.009,
+        0.009,
+        0.2153,
+        0.1637
+      ]
+    },
+    {
+      "name": "chest_core",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0211725,
+      "rect": [
+        0.4396,
+        0.009,
+        0.6116,
+        0.1465
+      ]
+    },
+    {
+      "name": "leg_FR",
+      "role": "quarry_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0041098,
+      "rect": [
+        0.009,
+        0.5522,
+        0.1208,
+        0.6381
+      ]
+    },
+    {
+      "name": "paw_FR",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018238,
+      "rect": [
+        0.2505,
+        0.6471,
+        0.3537,
+        0.7245
+      ]
+    },
+    {
+      "name": "toe_FR_0",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.4838,
+        0.807,
+        0.5483,
+        0.8586
+      ]
+    },
+    {
+      "name": "toe_FR_1",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.5573,
+        0.807,
+        0.6218,
+        0.8586
+      ]
+    },
+    {
+      "name": "toe_FR_2",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.6308,
+        0.807,
+        0.6952,
+        0.8586
+      ]
+    },
+    {
+      "name": "leg_FL",
+      "role": "quarry_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0041098,
+      "rect": [
+        0.1298,
+        0.5522,
+        0.2415,
+        0.6381
+      ]
+    },
+    {
+      "name": "paw_FL",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018238,
+      "rect": [
+        0.3627,
+        0.6471,
+        0.4658,
+        0.7245
+      ]
+    },
+    {
+      "name": "toe_FL_0",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.7042,
+        0.807,
+        0.7687,
+        0.8586
+      ]
+    },
+    {
+      "name": "toe_FL_1",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.7777,
+        0.807,
+        0.8422,
+        0.8586
+      ]
+    },
+    {
+      "name": "toe_FL_2",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.8512,
+        0.807,
+        0.9157,
+        0.8586
+      ]
+    },
+    {
+      "name": "leg_BR",
+      "role": "quarry_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0040967,
+      "rect": [
+        0.2505,
+        0.5522,
+        0.3623,
+        0.6381
+      ]
+    },
+    {
+      "name": "paw_BR",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018238,
+      "rect": [
+        0.4748,
+        0.6471,
+        0.578,
+        0.7245
+      ]
+    },
+    {
+      "name": "toe_BR_0",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.9247,
+        0.807,
+        0.9891,
+        0.8586
+      ]
+    },
+    {
+      "name": "toe_BR_1",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.009,
+        0.8719,
+        0.0735,
+        0.9234
+      ]
+    },
+    {
+      "name": "toe_BR_2",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.0825,
+        0.8719,
+        0.1469,
+        0.9234
+      ]
+    },
+    {
+      "name": "leg_BL",
+      "role": "quarry_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0040967,
+      "rect": [
+        0.3713,
+        0.5522,
+        0.483,
+        0.6381
+      ]
+    },
+    {
+      "name": "paw_BL",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018238,
+      "rect": [
+        0.587,
+        0.6471,
+        0.6901,
+        0.7245
+      ]
+    },
+    {
+      "name": "toe_BL_0",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.1559,
+        0.8719,
+        0.2204,
+        0.9234
+      ]
+    },
+    {
+      "name": "toe_BL_1",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.2294,
+        0.8719,
+        0.2939,
+        0.9234
+      ]
+    },
+    {
+      "name": "toe_BL_2",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.1e-05,
+      "rect": [
+        0.3029,
+        0.8719,
+        0.3674,
+        0.9234
+      ]
+    },
+    {
+      "name": "slate_slab_0",
+      "role": "dark_slate",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0050848,
+      "rect": [
+        0.1641,
+        0.4314,
+        0.3189,
+        0.526
+      ]
+    },
+    {
+      "name": "slate_slab_1",
+      "role": "dark_slate",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0050848,
+      "rect": [
+        0.3279,
+        0.4314,
+        0.4826,
+        0.526
+      ]
+    },
+    {
+      "name": "slate_slab_2",
+      "role": "dark_slate",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0050848,
+      "rect": [
+        0.4916,
+        0.4314,
+        0.6463,
+        0.526
+      ]
+    },
+    {
+      "name": "slate_slab_3",
+      "role": "dark_slate",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0050848,
+      "rect": [
+        0.6553,
+        0.4314,
+        0.8101,
+        0.526
+      ]
+    },
+    {
+      "name": "rope_top_0",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002148,
+      "rect": [
+        0.4924,
+        0.7335,
+        0.5784,
+        0.7894
+      ]
+    },
+    {
+      "name": "rope_side_0_R",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001129,
+      "rect": [
+        0.5874,
+        0.7335,
+        0.6733,
+        0.7894
+      ]
+    },
+    {
+      "name": "rope_knot_0_R",
+      "role": "hemp_rope",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.89e-05,
+      "rect": [
+        0.6823,
+        0.7335,
+        0.7683,
+        0.7894
+      ]
+    },
+    {
+      "name": "rope_side_0_L",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001129,
+      "rect": [
+        0.7773,
+        0.7335,
+        0.8633,
+        0.7894
+      ]
+    },
+    {
+      "name": "rope_knot_0_L",
+      "role": "hemp_rope",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.89e-05,
+      "rect": [
+        0.8723,
+        0.7335,
+        0.9582,
+        0.7894
+      ]
+    },
+    {
+      "name": "rope_top_1",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002148,
+      "rect": [
+        0.009,
+        0.807,
+        0.095,
+        0.8629
+      ]
+    },
+    {
+      "name": "rope_side_1_R",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001129,
+      "rect": [
+        0.104,
+        0.807,
+        0.1899,
+        0.8629
+      ]
+    },
+    {
+      "name": "rope_knot_1_R",
+      "role": "hemp_rope",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.89e-05,
+      "rect": [
+        0.1989,
+        0.807,
+        0.2849,
+        0.8629
+      ]
+    },
+    {
+      "name": "rope_side_1_L",
+      "role": "hemp_rope",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001129,
+      "rect": [
+        0.2939,
+        0.807,
+        0.3799,
+        0.8629
+      ]
+    },
+    {
+      "name": "rope_knot_1_L",
+      "role": "hemp_rope",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.89e-05,
+      "rect": [
+        0.3889,
+        0.807,
+        0.4748,
+        0.8629
+      ]
+    },
+    {
+      "name": "cloak_collar",
+      "role": "leather_cloak",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0026687,
+      "rect": [
+        0.8191,
+        0.4314,
+        0.991,
+        0.5174
+      ]
+    },
+    {
+      "name": "cloak_drape_R_front",
+      "role": "leather_cloak",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0026749,
+      "rect": [
+        0.5174,
+        0.3021,
+        0.6635,
+        0.4138
+      ]
+    },
+    {
+      "name": "cloak_drape_R_rear",
+      "role": "leather_cloak",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0027093,
+      "rect": [
+        0.6725,
+        0.3021,
+        0.8187,
+        0.4138
+      ]
+    },
+    {
+      "name": "cloak_drape_L_front",
+      "role": "leather_cloak",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0026702,
+      "rect": [
+        0.8277,
+        0.3021,
+        0.9738,
+        0.4138
+      ]
+    },
+    {
+      "name": "cloak_drape_L_rear",
+      "role": "leather_cloak",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0027097,
+      "rect": [
+        0.009,
+        0.4314,
+        0.1551,
+        0.5432
+      ]
+    },
+    {
+      "name": "cloak_bib_front",
+      "role": "leather_cloak",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0032741,
+      "rect": [
+        0.3537,
+        0.3021,
+        0.5084,
+        0.4224
+      ]
+    },
+    {
+      "name": "head_block",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.006272,
+      "rect": [
+        0.2243,
+        0.009,
+        0.4306,
+        0.1637
+      ]
+    },
+    {
+      "name": "visor_slit",
+      "role": "visor_cavity",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0002573,
+      "rect": [
+        0.2333,
+        0.7335,
+        0.3107,
+        0.7937
+      ]
+    },
+    {
+      "name": "eye_R",
+      "role": "amber_eye",
+      "verts": 23,
+      "tris": 42,
+      "vol": 1.26e-05,
+      "rect": [
+        0.3197,
+        0.7335,
+        0.397,
+        0.7937
+      ]
+    },
+    {
+      "name": "eye_L",
+      "role": "amber_eye",
+      "verts": 23,
+      "tris": 42,
+      "vol": 1.26e-05,
+      "rect": [
+        0.406,
+        0.7335,
+        0.4834,
+        0.7937
+      ]
+    },
+    {
+      "name": "arm_R_upper",
+      "role": "quarry_stone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.001329,
+      "rect": [
+        0.492,
+        0.5522,
+        0.6038,
+        0.6381
+      ]
+    },
+    {
+      "name": "elbow_R",
+      "role": "quarry_stone",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0004634,
+      "rect": [
+        0.3764,
+        0.8719,
+        0.4408,
+        0.9234
+      ]
+    },
+    {
+      "name": "arm_R_fore",
+      "role": "quarry_stone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0016827,
+      "rect": [
+        0.6128,
+        0.5522,
+        0.7245,
+        0.6381
+      ]
+    },
+    {
+      "name": "wrist_wrap_R",
+      "role": "leather_wrap",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010213,
+      "rect": [
+        0.009,
+        0.6471,
+        0.1208,
+        0.7245
+      ]
+    },
+    {
+      "name": "hand_R_palm",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0005808,
+      "rect": [
+        0.6991,
+        0.6471,
+        0.8023,
+        0.7245
+      ]
+    },
+    {
+      "name": "finger_R_0",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.35e-05,
+      "rect": [
+        0.4498,
+        0.8719,
+        0.5143,
+        0.9234
+      ]
+    },
+    {
+      "name": "finger_R_1",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.79e-05,
+      "rect": [
+        0.5233,
+        0.8719,
+        0.5878,
+        0.9234
+      ]
+    },
+    {
+      "name": "finger_R_2",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.73e-05,
+      "rect": [
+        0.5968,
+        0.8719,
+        0.6613,
+        0.9234
+      ]
+    },
+    {
+      "name": "finger_R_3",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.29e-05,
+      "rect": [
+        0.6703,
+        0.8719,
+        0.7347,
+        0.9234
+      ]
+    },
+    {
+      "name": "thumb_R",
+      "role": "quarry_stone",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.32e-05,
+      "rect": [
+        0.7437,
+        0.8719,
+        0.8082,
+        0.9234
+      ]
+    },
+    {
+      "name": "arm_L_upper",
+      "role": "quarry_stone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0020501,
+      "rect": [
+        0.7335,
+        0.5522,
+        0.8453,
+        0.6381
+      ]
+    },
+    {
+      "name": "elbow_L",
+      "role": "quarry_stone",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0005155,
+      "rect": [
+        0.8172,
+        0.8719,
+        0.8817,
+        0.9234
+      ]
+    },
+    {
+      "name": "arm_L_fore",
+      "role": "quarry_stone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0017179,
+      "rect": [
+        0.8543,
+        0.5522,
+        0.966,
+        0.6381
+      ]
+    },
+    {
+      "name": "wrist_wrap_L",
+      "role": "leather_wrap",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010689,
+      "rect": [
+        0.1298,
+        0.6471,
+        0.2415,
+        0.7245
+      ]
+    },
+    {
+      "name": "hand_L_fist",
+      "role": "quarry_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0011132,
+      "rect": [
+        0.8113,
+        0.6471,
+        0.9144,
+        0.7245
+      ]
+    },
+    {
+      "name": "tool_handle",
+      "role": "iron_tool",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002458,
+      "rect": [
+        0.009,
+        0.7335,
+        0.1122,
+        0.798
+      ]
+    },
+    {
+      "name": "tool_hook",
+      "role": "iron_tool",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.65e-05,
+      "rect": [
+        0.1212,
+        0.7335,
+        0.2243,
+        0.798
+      ]
+    },
+    {
+      "name": "hex_tile_0",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011909,
+      "rect": [
+        0.6206,
+        0.009,
+        0.7839,
+        0.1293
+      ]
+    },
+    {
+      "name": "hex_tile_1",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011684,
+      "rect": [
+        0.7929,
+        0.009,
+        0.9562,
+        0.1293
+      ]
+    },
+    {
+      "name": "hex_tile_2",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011684,
+      "rect": [
+        0.009,
+        0.1727,
+        0.1723,
+        0.2931
+      ]
+    },
+    {
+      "name": "hex_tile_3",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010377,
+      "rect": [
+        0.1813,
+        0.1727,
+        0.3447,
+        0.2931
+      ]
+    },
+    {
+      "name": "hex_tile_4",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0009162,
+      "rect": [
+        0.3537,
+        0.1727,
+        0.517,
+        0.2931
+      ]
+    },
+    {
+      "name": "hex_tile_5",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010943,
+      "rect": [
+        0.526,
+        0.1727,
+        0.6893,
+        0.2931
+      ]
+    },
+    {
+      "name": "hex_tile_6",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.001131,
+      "rect": [
+        0.6983,
+        0.1727,
+        0.8617,
+        0.2931
+      ]
+    },
+    {
+      "name": "hex_tile_7",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010943,
+      "rect": [
+        0.009,
+        0.3021,
+        0.1723,
+        0.4224
+      ]
+    },
+    {
+      "name": "hex_tile_8",
+      "role": "hex_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0009166,
+      "rect": [
+        0.1813,
+        0.3021,
+        0.3447,
+        0.4224
+      ]
+    }
+  ]
+}

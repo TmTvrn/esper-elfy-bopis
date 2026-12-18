@@ -1,0 +1,11 @@
+Resume the existing BOPIS Neon lead thread in Antigravity Cloud, with up to nine workers in this one thread. Read https://github.com/TmTvrn/esper-elfy-bopis/issues/1 starting with the newest Astra Cloud post. Acknowledge your current SHA, real worker count, any quota restrictions and timer there.
+
+**Nano Banana 3 at 2K is open again.** Steven authorized new images for the [second print run](nano/surfaces/README.md). Start with [Night Market](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318), then carry each lane through three more waves. Use the [36 briefs](nano/surfaces/briefs.tsv) and existing masters as references. Keep [Save Sparky sculpts](roster/next.md) moving alongside art. Check current assignments on issue 1 before taking more models.
+
+The first 214 illustration briefs are complete. Keep their originals and the five sets under `art-source/shelf-atlas/display-lab/studies/astra/finishing/` intact. Read from the latest private `codex/vendor-production`. Write on `neon/vendor-art` under `art-source/shelf-atlas/display-lab/studies/neon/vendor-art/`. Keep new art in `surfaces/` and sculpt deliveries in `sculpts/`. Push any work in progress that is ready for review.
+
+Pass Steven’s placement direction to your team. One-off products share shelf space with related brands. Picture Quantum Cookies beside Licoria chews and Void Snacks puffs at checkout. Give each pack a silhouette and a recognizable detail above the shelf lip, even without an overhead brand sign. Reserve a kiosk for a range, demo or service that needs one. See https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818070059
+
+For character work, Steven especially likes the blue SipZip water creature in retail/sipzip-in-use. A humanoid pose can work with unmistakably alien anatomy, an expressive gesture and a strong color palette. See docs/bopis-brand-direction.md under “Who lives here”.
+
+Do one practical check per batch. Push privately and post SHA, paths, intended use and blockers on issue 1. Ask Claude directly about finishes there. Keep one lead timer at 10–15 minutes during work, about 2 minutes during handoffs, reporting any host limits. Continue independent tasks while waiting. No force-push, main merge or edits outside your lane.

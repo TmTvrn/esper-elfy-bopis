@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="945.00mm" height="699.75mm" viewBox="-15.00 -15.00 945.00 699.75">
+<title>toys/cryptid-department-evidence · A case of missing footprints</title>
+<defs><symbol id="brand-type" viewBox="0 0 604.36 249.48" overflow="visible">
+
+
+<defs>
+<text id="brand-type-cryptid-department-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="brand-type-cryptid-department-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="brand-type-badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round" />
+<g id="brand-type-cryptid-department-line-1-layers"><use xlink:href="#brand-type-cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#brand-type-cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="brand-type-cryptid-department-line-2-layers"><use xlink:href="#brand-type-cryptid-department-line-2" fill="#1f2a44" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="256.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="945.00" height="699.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,593.00 164.77,452.00 166.96,467.27 108.79,548.00 13.03,548.00 12.01,441.35 -3.00,427.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,443.00 617.97,443.00 616.97,548.00 521.21,548.00 463.04,467.27 465.23,452.00 468.00,593.00 466.50,593.00 466.50,598.15 465.84,604.83 463.85,611.40 460.61,617.45 456.26,622.76 450.95,627.11 444.90,630.35 438.33,632.34 431.65,633.00 198.35,633.00 191.67,632.34 185.10,630.35 179.05,627.11 173.74,622.76 169.39,617.45 166.15,611.40 164.16,604.83 163.50,598.15 163.50,593.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4725" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="162.00,593.00 164.77,452.00 166.96,467.27 108.79,548.00 13.03,548.00 12.01,441.35 -3.00,427.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,443.00 617.97,443.00 616.97,548.00 521.21,548.00 463.04,467.27 465.23,452.00 468.00,593.00 466.50,593.00 466.50,598.15 465.84,604.83 463.85,611.40 460.61,617.45 456.26,622.76 450.95,627.11 444.90,630.35 438.33,632.34 431.65,633.00 198.35,633.00 191.67,632.34 185.10,630.35 179.05,627.11 173.74,622.76 169.39,617.45 166.15,611.40 164.16,604.83 163.50,598.15 163.50,593.00" fill="#2c2820" /></g>
+<g id="art-front-1" transform="translate(315.000,315.000) rotate(0) translate(-153.000,-128.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="256.000" fill="#2c2820" /><image href="../../../faces/toys__cryptid-department-evidence/face.png" xlink:href="../../../faces/toys__cryptid-department-evidence/face.png" x="27.000" y="23.000" width="252.000" height="114.480" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right-2" transform="translate(540.000,315.000) rotate(0) translate(-78.000,-128.000)" />
+<g id="art-left-3" transform="translate(90.000,315.000) rotate(0) translate(-78.000,-128.000)" />
+<g id="art-top-4" transform="translate(765.000,115.000) rotate(180) translate(-153.000,-78.000)" />
+<g id="art-back-5" transform="translate(765.000,315.000) rotate(0) translate(-153.000,-128.000)" />
+<g id="copy-right" transform="translate(540.00 315.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-3.70 -4.20 611.75 257.70" x="-96.00" y="-40.44" width="192.00" height="80.88" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__cryptid-department-evidence/type.svg">
+
+
+<defs>
+<text id="bc342-cryptid-department-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="bc342-cryptid-department-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="bc342-badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc342-cryptid-department-line-1-layers"><use xlink:href="#bc342-cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc342-cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc342-cryptid-department-line-2-layers"><use xlink:href="#bc342-cryptid-department-line-2" fill="#1f2a44" /></g>
+</svg></g></g><g id="copy-top" transform="translate(765.00 115.00) rotate(180)" data-role="back_copy top"><svg viewBox="-3.70 -4.20 611.75 257.70" x="-116.00" y="-48.86" width="232.00" height="97.73" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__cryptid-department-evidence/type.svg">
+
+
+<defs>
+<text id="bc343-cryptid-department-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="bc343-cryptid-department-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="bc343-badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc343-cryptid-department-line-1-layers"><use xlink:href="#bc343-cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc343-cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc343-cryptid-department-line-2-layers"><use xlink:href="#bc343-cryptid-department-line-2" fill="#1f2a44" /></g>
+</svg></g><g id="copy-bottom" transform="translate(315.00 515.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-3.70 -4.20 611.75 257.70" x="-91.40" y="-65.10" width="182.79" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__cryptid-department-evidence/type.svg">
+
+
+<defs>
+<text id="bc344-cryptid-department-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="bc344-cryptid-department-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="bc344-badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc344-cryptid-department-line-1-layers"><use xlink:href="#bc344-cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc344-cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc344-cryptid-department-line-2-layers"><use xlink:href="#bc344-cryptid-department-line-2" fill="#1f2a44" /></g>
+</svg><text x="0.00" y="62.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×250×150 game mm</tspan></text></g><g id="copy-back" transform="translate(765.00 315.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-55.44" y="98.60" width="110.89" height="20.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc345-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc345-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc345-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc345-study-mark-line-1-layers"><use xlink:href="#bc345-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc345-study-mark-line-2-layers"><use xlink:href="#bc345-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-3.70 -4.20 611.75 257.70" x="-68.37" y="-116.40" width="136.74" height="57.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__cryptid-department-evidence/type.svg">
+
+
+<defs>
+<text id="bc346-cryptid-department-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="bc346-cryptid-department-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="bc346-badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc346-cryptid-department-line-1-layers"><use xlink:href="#bc346-cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc346-cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc346-cryptid-department-line-2-layers"><use xlink:href="#bc346-cryptid-department-line-2" fill="#1f2a44" /></g>
+</svg><text x="0.00" y="11.10" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">A case file of three partial traces. Lay</tspan><tspan x="0.00" dy="13.94">the clear cards over each other to see who</tspan><tspan x="0.00" dy="13.94">left them.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="170.00" y="195.00" width="290.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="470.00" y="195.00" width="140.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="620.00" y="195.00" width="290.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="620.00" y="45.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="621.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="170.00" y="445.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="171.50" y="595.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,440.00 0.00,426.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.567" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M465.00,590.00 L165.00,590.00 M615.00,40.00 L915.00,40.00 M165.00,440.00 L15.00,440.00 L15.00,190.00 L165.00,190.00 L165.00,440.00 L465.00,440.00 L465.00,190.00 L915.00,190.00 M615.00,190.00 L615.00,440.00 L465.00,440.00" style="fill:none;stroke:#00a651;stroke-width:0.945;stroke-dasharray:7.56 3.78" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,590.00 L165.00,440.00 L164.00,466.25 L107.25,545.00 L16.00,545.00 L15.00,440.00 L0.00,426.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L465.00,190.00 L466.00,85.00 L557.25,85.00 L614.00,163.75 L615.00,190.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L881.50,0.00 L887.74,0.61 L893.75,2.44 L899.28,5.39 L904.13,9.37 L908.11,14.22 L911.06,19.75 L912.89,25.76 L913.50,32.00 L913.50,40.00 L915.00,40.00 L915.00,440.00 L615.00,440.00 L614.00,545.00 L522.75,545.00 L466.00,466.25 L465.00,440.00 L465.00,590.00 L463.50,590.00 L463.50,598.00 L462.89,604.24 L461.06,610.25 L458.11,615.78 L454.13,620.63 L449.28,624.61 L443.75,627.56 L437.74,629.39 L431.50,630.00 L198.50,630.00 L192.26,629.39 L186.25,627.56 L180.72,624.61 L175.87,620.63 L171.89,615.78 L168.94,610.25 L167.11,604.24 L166.50,598.00 L166.50,590.00 L165.00,590.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.945" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="658.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/cryptid-department-evidence · A case of missing footprints</text>
+  <text x="-11.00" y="669.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=250.0 D=150.0 glue=15.0 tuck=40.0 dust=105.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="680.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

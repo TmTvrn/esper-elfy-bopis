@@ -1,0 +1,869 @@
+{
+  "asset": "dispensary_kiosk",
+  "model": "dispensary_kiosk",
+  "gallery_id": 316,
+  "home": "caps",
+  "collection": "Pocket Toys",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "dispensary_kiosk",
+  "expected_assemblies": 1,
+  "triangles": 2412,
+  "raw_gltf_vertices": 4184,
+  "welded_1e5_vertices": 1320,
+  "welded_1e5_connected_shells": 57,
+  "materials": 1,
+  "material_names": [
+    "M_DispensaryKiosk"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "dispensary_kiosk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.331972,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.331972,
+    0.886772
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.663943,
+    0.886772
+  ],
+  "shelf_max_m": 0.601,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1320,
+    "welded_shells": 57,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.987987,
+    "min_dot_corner": 0.936981,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1995948,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dispensary_kiosk/dispensary_kiosk.glb",
+      "  2412 triangles, 4184 positions, 4184 normals, 4184 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.331972] to [0.5, 0.886772, 0.331972], size [1, 0.886772, 0.663943]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS dispensary_kiosk 2412 triangles 57 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 9880,
+    "original_packed_triangles": 8330,
+    "new_triangles": 2412,
+    "reduction_vs_raw_pct": 75.59,
+    "reduction_vs_packed_pct": 71.04,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.70894,
+      0.92367
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.663943,
+      0.886772
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "kiosk_body",
+      "role": "kiosk_body",
+      "verts": 130,
+      "tris": 256,
+      "vol": 0.0786428,
+      "rect": [
+        0.476,
+        0.56,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "screen_panel",
+      "role": "led_screen",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0023239,
+      "rect": [
+        0.012,
+        0.3,
+        0.34,
+        0.544
+      ]
+    },
+    {
+      "name": "scr_frame_top",
+      "role": "pink_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005833,
+      "rect": [
+        0.5428,
+        0.2228,
+        0.6045,
+        0.2772
+      ]
+    },
+    {
+      "name": "scr_frame_bot",
+      "role": "pink_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005749,
+      "rect": [
+        0.6181,
+        0.2228,
+        0.6799,
+        0.2772
+      ]
+    },
+    {
+      "name": "scr_frame_l",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004128,
+      "rect": [
+        0.6935,
+        0.2228,
+        0.7552,
+        0.2772
+      ]
+    },
+    {
+      "name": "scr_frame_r",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004128,
+      "rect": [
+        0.7688,
+        0.2228,
+        0.8305,
+        0.2772
+      ]
+    },
+    {
+      "name": "capsule_bay",
+      "role": "capsule_bay",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.002231,
+      "rect": [
+        0.356,
+        0.3,
+        0.5,
+        0.544
+      ]
+    },
+    {
+      "name": "bay_trim_l",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000668,
+      "rect": [
+        0.8441,
+        0.2228,
+        0.9059,
+        0.2772
+      ]
+    },
+    {
+      "name": "bay_trim_r",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000668,
+      "rect": [
+        0.9195,
+        0.2228,
+        0.9812,
+        0.2772
+      ]
+    },
+    {
+      "name": "capsule_0",
+      "role": "green_capsule",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.0001392,
+      "rect": [
+        0.5228,
+        0.3068,
+        0.6036,
+        0.5372
+      ]
+    },
+    {
+      "name": "capsule_1",
+      "role": "green_capsule",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.0001392,
+      "rect": [
+        0.6172,
+        0.3068,
+        0.698,
+        0.5372
+      ]
+    },
+    {
+      "name": "capsule_2",
+      "role": "green_capsule",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.0001392,
+      "rect": [
+        0.7116,
+        0.3068,
+        0.7924,
+        0.5372
+      ]
+    },
+    {
+      "name": "capsule_3",
+      "role": "green_capsule",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.0001392,
+      "rect": [
+        0.806,
+        0.3068,
+        0.8868,
+        0.5372
+      ]
+    },
+    {
+      "name": "capsule_4",
+      "role": "green_capsule",
+      "verts": 102,
+      "tris": 200,
+      "vol": 0.0001392,
+      "rect": [
+        0.9004,
+        0.3068,
+        0.9812,
+        0.5372
+      ]
+    },
+    {
+      "name": "chute_top",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003387,
+      "rect": [
+        0.5428,
+        0.1548,
+        0.6045,
+        0.2092
+      ]
+    },
+    {
+      "name": "chute_bot",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003481,
+      "rect": [
+        0.6181,
+        0.1548,
+        0.6799,
+        0.2092
+      ]
+    },
+    {
+      "name": "chute_l",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001659,
+      "rect": [
+        0.6935,
+        0.1548,
+        0.7552,
+        0.2092
+      ]
+    },
+    {
+      "name": "chute_r",
+      "role": "cream_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001659,
+      "rect": [
+        0.7688,
+        0.1548,
+        0.8305,
+        0.2092
+      ]
+    },
+    {
+      "name": "chute_back",
+      "role": "chute_dark",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004838,
+      "rect": [
+        0.8441,
+        0.1548,
+        0.9059,
+        0.2092
+      ]
+    },
+    {
+      "name": "canopy_roof",
+      "role": "canopy_roof",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0334624,
+      "rect": [
+        0.012,
+        0.56,
+        0.46,
+        0.988
+      ]
+    },
+    {
+      "name": "canopy_finial",
+      "role": "pink_finial",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0023713,
+      "rect": [
+        0.9195,
+        0.1548,
+        0.9812,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_0",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003432,
+      "rect": [
+        0.0188,
+        0.2228,
+        0.0899,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_1",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003609,
+      "rect": [
+        0.1035,
+        0.2228,
+        0.1745,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_2",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003695,
+      "rect": [
+        0.1881,
+        0.2228,
+        0.2592,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_3",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003609,
+      "rect": [
+        0.2728,
+        0.2228,
+        0.3439,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_4",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003432,
+      "rect": [
+        0.3575,
+        0.2228,
+        0.4285,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_5",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003339,
+      "rect": [
+        0.4421,
+        0.2228,
+        0.5132,
+        0.2772
+      ]
+    },
+    {
+      "name": "valance_6",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003432,
+      "rect": [
+        0.0188,
+        0.1548,
+        0.0899,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_7",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003609,
+      "rect": [
+        0.1035,
+        0.1548,
+        0.1745,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_8",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003695,
+      "rect": [
+        0.1881,
+        0.1548,
+        0.2592,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_9",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003609,
+      "rect": [
+        0.2728,
+        0.1548,
+        0.3439,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_10",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003432,
+      "rect": [
+        0.3575,
+        0.1548,
+        0.4285,
+        0.2092
+      ]
+    },
+    {
+      "name": "valance_11",
+      "role": "canopy_valance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0003339,
+      "rect": [
+        0.4421,
+        0.1548,
+        0.5132,
+        0.2092
+      ]
+    },
+    {
+      "name": "shoulder_r",
+      "role": "cream_pink",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004171,
+      "rect": [
+        0.0188,
+        0.0788,
+        0.0949,
+        0.1252
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "pink_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003786,
+      "rect": [
+        0.1982,
+        0.0788,
+        0.2743,
+        0.1252
+      ]
+    },
+    {
+      "name": "elbow_r",
+      "role": "pink_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.15e-05,
+      "rect": [
+        0.3777,
+        0.0788,
+        0.4538,
+        0.1252
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "pink_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.79e-05,
+      "rect": [
+        0.5571,
+        0.0788,
+        0.6332,
+        0.1252
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001602,
+      "rect": [
+        0.1085,
+        0.0188,
+        0.1846,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_r0",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.56e-05,
+      "rect": [
+        0.6628,
+        0.0788,
+        0.7156,
+        0.1252
+      ]
+    },
+    {
+      "name": "finger_r1",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.89e-05,
+      "rect": [
+        0.7292,
+        0.0788,
+        0.782,
+        0.1252
+      ]
+    },
+    {
+      "name": "finger_r2",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 2.1e-05,
+      "rect": [
+        0.7956,
+        0.0788,
+        0.8484,
+        0.1252
+      ]
+    },
+    {
+      "name": "finger_r3",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.94e-05,
+      "rect": [
+        0.862,
+        0.0788,
+        0.9148,
+        0.1252
+      ]
+    },
+    {
+      "name": "finger_r4",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.48e-05,
+      "rect": [
+        0.9284,
+        0.0788,
+        0.9812,
+        0.1252
+      ]
+    },
+    {
+      "name": "shoulder_l",
+      "role": "cream_pink",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004171,
+      "rect": [
+        0.1085,
+        0.0788,
+        0.1846,
+        0.1252
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "pink_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003644,
+      "rect": [
+        0.2879,
+        0.0788,
+        0.3641,
+        0.1252
+      ]
+    },
+    {
+      "name": "elbow_l",
+      "role": "pink_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.15e-05,
+      "rect": [
+        0.4674,
+        0.0788,
+        0.5435,
+        0.1252
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "pink_trim",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.79e-05,
+      "rect": [
+        0.0188,
+        0.0188,
+        0.0949,
+        0.0652
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001602,
+      "rect": [
+        0.1982,
+        0.0188,
+        0.2743,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_l0",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.56e-05,
+      "rect": [
+        0.6628,
+        0.0188,
+        0.7156,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_l1",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.94e-05,
+      "rect": [
+        0.7292,
+        0.0188,
+        0.782,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_l2",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 2.15e-05,
+      "rect": [
+        0.7956,
+        0.0188,
+        0.8484,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_l3",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.99e-05,
+      "rect": [
+        0.862,
+        0.0188,
+        0.9148,
+        0.0652
+      ]
+    },
+    {
+      "name": "finger_l4",
+      "role": "cream_hand",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.53e-05,
+      "rect": [
+        0.9284,
+        0.0188,
+        0.9812,
+        0.0652
+      ]
+    },
+    {
+      "name": "leg_0",
+      "role": "pink_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003267,
+      "rect": [
+        0.2879,
+        0.0188,
+        0.3641,
+        0.0652
+      ]
+    },
+    {
+      "name": "foot_0",
+      "role": "cream_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008703,
+      "rect": [
+        0.4674,
+        0.0188,
+        0.5435,
+        0.0652
+      ]
+    },
+    {
+      "name": "leg_1",
+      "role": "pink_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003267,
+      "rect": [
+        0.3777,
+        0.0188,
+        0.4538,
+        0.0652
+      ]
+    },
+    {
+      "name": "foot_1",
+      "role": "cream_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008703,
+      "rect": [
+        0.5571,
+        0.0188,
+        0.6332,
+        0.0652
+      ]
+    }
+  ]
+}

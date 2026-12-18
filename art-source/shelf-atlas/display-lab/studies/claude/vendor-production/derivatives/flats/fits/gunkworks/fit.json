@@ -1,0 +1,233 @@
+{
+ "product": "Gunkworks \u00b7 Make your own goo (toys/gunkworks-mixing-kit)",
+ "units": "game mm; package frame origin = bottom centre of FRONT, x right, y up, z toward shoppers",
+ "package": {
+  "carton_mm": [
+   420,
+   320,
+   200
+  ],
+  "window_front_local_xywh": [
+   32.2,
+   175.7,
+   357.4,
+   122.5
+  ],
+  "window_package_frame": [
+   -177.8,
+   21.8,
+   179.6,
+   144.3
+  ],
+  "atlas": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png",
+  "atlas_sha256": "f18ed8ad7bf7b943bede28b7a29d0e99a00ab8050dafb629833bfb955917a81c",
+  "flat": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg"
+ },
+ "shelf_y_m": 0.9,
+ "shelf_note": "nominal; the Gloop Lab wall row height is not fixed in the plan",
+ "renderer": "three.js + headless Chromium (SwiftShader), 1400x1050",
+ "decision": "Primary fit = proxy tray from the printed window art. Neon goo-wells-kit fits physically, but it is a Sludge Wink product (dimensions.json product_name) and fills only 40% of the window width, so it does not match the Gunkworks window art. It is rendered as the alternate.",
+ "proxy_tray": {
+  "renders": [
+   "proxy-tray/renders/front_eye_1620.png",
+   "proxy-tray/renders/front_eye_1620-gray.png",
+   "proxy-tray/renders/front_cart_950.png",
+   "proxy-tray/renders/front_cart_950-gray.png",
+   "proxy-tray/renders/three_quarter.png",
+   "proxy-tray/renders/three_quarter-gray.png",
+   "proxy-tray/renders/top_cutaway.png",
+   "proxy-tray/renders/top_cutaway-gray.png",
+   "proxy-tray/renders/sheet.jpg",
+   "proxy-tray/renders/sheet-gray.jpg"
+  ],
+  "items": {
+   "tray (proxy, black PET)": {
+    "min": [
+     -205,
+     0,
+     -195
+    ],
+    "max": [
+     205,
+     18,
+     -5
+    ],
+    "size": [
+     410,
+     18,
+     190
+    ],
+    "walls": {
+     "left": 5,
+     "right": 5,
+     "top": 302,
+     "bottom": 0,
+     "front": 5,
+     "back": 5
+    }
+   },
+   "Bubblepox squeeze pump (proxy)": {
+    "min": [
+     -141,
+     18,
+     -170
+    ],
+    "max": [
+     69,
+     156,
+     -8
+    ],
+    "size": [
+     210,
+     138,
+     162
+    ],
+    "walls": {
+     "left": 69,
+     "right": 141,
+     "top": 164,
+     "bottom": 18,
+     "front": 8,
+     "back": 30
+    }
+   },
+   "clear hose (proxy)": {
+    "min": [
+     63.85,
+     74.4,
+     -97.22
+    ],
+    "max": [
+     86.21,
+     97.85,
+     -63.96
+    ],
+    "size": [
+     22.36,
+     23.45,
+     33.26
+    ],
+    "walls": {
+     "left": 273.85,
+     "right": 123.79,
+     "top": 222.15,
+     "bottom": 74.4,
+     "front": 63.96,
+     "back": 102.78
+    }
+   },
+   "lime mixing cup + paddle (proxy)": {
+    "min": [
+     67,
+     18,
+     -152
+    ],
+    "max": [
+     171,
+     158,
+     -48
+    ],
+    "size": [
+     104,
+     140,
+     104
+    ],
+    "walls": {
+     "left": 277,
+     "right": 39,
+     "top": 162,
+     "bottom": 18,
+     "front": 48,
+     "back": 48
+    }
+   }
+  },
+  "min_product_clearance_mm": {
+   "where": "pump front to carton front (cheeks)",
+   "mm": 8
+  },
+  "insert_note": "the tray is a full-width insert, 5 mm inside each wall by design",
+  "window_match": {
+   "printed_art_mm": {
+    "pump": {
+     "x": [
+      -142.8,
+      69.7
+     ],
+     "y": [
+      21.8,
+      "cut by window top 144.3"
+     ]
+    },
+    "cup": {
+     "x": [
+      66.7,
+      172.4
+     ],
+     "y": [
+      26,
+      124
+     ]
+    }
+   },
+   "proxy_pump_x": [
+    -141,
+    69
+   ],
+   "proxy_cup_x": [
+    67,
+    171
+   ],
+   "pump_top_vs_window_top_mm": 11.7,
+   "verdict": "matches: pump and cup x-extents within 2 mm of the printed window art; the pump crown rises 11.7 mm above the window top, as the printed art crops it"
+  }
+ },
+ "neon_goo_wells": {
+  "source": {
+   "branch": "neon/vendor-art",
+   "commit": "208a0bb",
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/goo-wells-kit/goo-wells-kit.glb",
+   "sha256": "789a786087fbc8d0ae9f827831784613088b074d668cc19ffdaf43f258e36143",
+   "stated_mm": [
+    142,
+    80,
+    104
+   ]
+  },
+  "measured_mm": [
+   142.4,
+   104,
+   80
+  ],
+  "renders": [
+   "neon-goo-wells/renders/front_eye_1620.png",
+   "neon-goo-wells/renders/front_eye_1620-gray.png",
+   "neon-goo-wells/renders/front_cart_950.png",
+   "neon-goo-wells/renders/front_cart_950-gray.png",
+   "neon-goo-wells/renders/three_quarter.png",
+   "neon-goo-wells/renders/three_quarter-gray.png",
+   "neon-goo-wells/renders/top_cutaway.png",
+   "neon-goo-wells/renders/top_cutaway-gray.png",
+   "neon-goo-wells/renders/sheet.jpg",
+   "neon-goo-wells/renders/sheet-gray.jpg"
+  ],
+  "walls": {
+   "left": 138.8,
+   "right": 138.8,
+   "top": 198,
+   "bottom": 18,
+   "front": 60,
+   "back": 60
+  },
+  "window": {
+   "left": 106.6,
+   "right": 108.4,
+   "top": 22.3,
+   "visible_fraction_of_window_width": 0.4
+  },
+  "fits": true,
+  "window_match": "no: brand is Sludge Wink, and it leaves 107 mm of empty window either side"
+ },
+ "fail_rule": "under 5 mm",
+ "pass": true
+}

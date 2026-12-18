@@ -1,0 +1,287 @@
+{
+  "name": "water",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:46Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "water.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 115604,
+      "sha256": "8485b3cc2143553fe3be8c83ce2014f570bf0ef6e15ad9b2b99247d2ffe9939b",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "water.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 540460,
+      "sha256": "07ab065bd6f0bc6abab66d753aa82b30f2fc725a1316136768b09c85a3e5b97c",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.488136,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "a4ae3fd4cdefbd167bf0a44ed5740aa57f9c7d2c6fb13a97a20460416c84c239",
+        "bytes": 891302,
+        "width": 878,
+        "height": 590,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/blue-basin-tide-puzzle",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blue-basin-tide-puzzle",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.197122,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+        "bytes": 960079,
+        "width": 832,
+        "height": 695,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/blueberry-current-sail-racer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blueberry-current-sail-racer",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "ebc56a0869d84e585e8d8bcb921293a76c20dcbdd49e078826429de991a8cb7a",
+        "bytes": 1717534,
+        "width": 1248,
+        "height": 832,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/three-aces-splash-targets",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__three-aces-splash-targets",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.777778,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "4fb873579998db0f9cd12a1432d97ee3213c21e44147060ea334085a2ac60910",
+        "bytes": 2064746,
+        "width": 1344,
+        "height": 756,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/three-aces-water-blaster",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__three-aces-water-blaster",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.75,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+        "bytes": 1647375,
+        "width": 864,
+        "height": 1152,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sunclub-splash-stencils",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sunclub-splash-stencils",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "a0db37bd61d99f1d6c1a3b3c951ac417a7736eba0dad13cd12defc6da6ec2ee4",
+        "bytes": 2317754,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/tumbletub-floating-rings",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__tumbletub-floating-rings",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 8.787879,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face-2.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "b1c49215a0f6e564308f91941af64e81806a679759bfda11e3adf6ec1be7cf37",
+        "bytes": 234514,
+        "width": 1160,
+        "height": 132,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/fuzion-phase-core",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzion-phase-core",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.png",
+        "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+        "sha256": "1e71afd7443f77374eb04c7003bd7e0dd2652df3ce7d2026ccd0d8e29e301c48",
+        "bytes": 2719015,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/fuzion-phase-core",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzion-phase-core",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7"
+    }
+  ],
+  "family": "water",
+  "wired": false
+}

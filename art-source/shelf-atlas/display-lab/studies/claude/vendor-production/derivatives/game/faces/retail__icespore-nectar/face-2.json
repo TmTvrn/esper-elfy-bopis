@@ -1,0 +1,136 @@
+{
+ "name": "face-2",
+ "title": "Icespore · crushed ice",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
+  "commit": null,
+  "sha256": "311a3baeb3f719b4e47589cd3af72ccea31284c7de66b5c6af35b4ef605f7af1",
+  "bytes": 1846889,
+  "width": 782,
+  "height": 1229,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "149f68da7caa08690174b0f15f79a480f10f7f09",
+  "made": "2026-12-17T22:53:58Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face-2.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 218650,
+   "sha256": "d294865be7e568f4177129135c9b7d629af8f4a61938aed0d8d5e176bbfbe514",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    186,
+    0,
+    652,
+    1024
+   ],
+   "uv": [
+    0.181641,
+    0.0,
+    0.818359,
+    1.0
+   ],
+   "aspect_h_over_w": 1.570552
+  },
+  {
+   "file": "face-2.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1125299,
+   "sha256": "d7a939f980f8cf639537dd8a0a4b98bc73832359dd9f4819a4cd4fff71dc4e6e",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    186,
+    0,
+    652,
+    1024
+   ],
+   "uv": [
+    0.181641,
+    0.0,
+    0.818359,
+    1.0
+   ],
+   "aspect_h_over_w": 1.570552
+  },
+  {
+   "file": "face-2.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 181260,
+   "sha256": "65ccc52f434c739b1606aeaaa20f44c3b5af7c0833ffa0dc426cbd49714c2013",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    186,
+    0,
+    652,
+    1024
+   ],
+   "uv": [
+    0.181641,
+    0.0,
+    0.818359,
+    1.0
+   ],
+   "aspect_h_over_w": 1.570552
+  },
+  {
+   "file": "face-2-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 73566,
+   "sha256": "2a2c6f688af49adabd86207f6013a16c2fd181c9dbeadfe405159ad3c6b807aa",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    93,
+    0,
+    326,
+    512
+   ],
+   "uv": [
+    0.181641,
+    0.0,
+    0.818359,
+    1.0
+   ],
+   "aspect_h_over_w": 1.570552
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  782,
+  1229
+ ]
+}

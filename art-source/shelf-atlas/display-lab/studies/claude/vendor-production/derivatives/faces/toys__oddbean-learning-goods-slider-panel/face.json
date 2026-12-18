@@ -1,0 +1,98 @@
+{
+ "job_id": "toys/oddbean-learning-goods-slider-panel",
+ "title": "Letter sliders",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+ "master_size": [
+  1344,
+  756
+ ],
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/face.png",
+ "output_size": [
+  1272,
+  648
+ ],
+ "kind": "face",
+ "face": "activity panel in open tray",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   36,
+   56
+  ],
+  [
+   1308,
+   56
+  ],
+  [
+   1308,
+   704
+  ],
+  [
+   36,
+   704
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 99.9,
+  "source": [
+   "poly"
+  ]
+ },
+ "alpha_params": {
+  "poly": [
+   [
+    [
+     60,
+     56
+    ],
+    [
+     1284,
+     56
+    ],
+    [
+     1308,
+     80
+    ],
+    [
+     1308,
+     680
+    ],
+    [
+     1284,
+     704
+    ],
+    [
+     60,
+     704
+    ],
+    [
+     36,
+     680
+    ],
+    [
+     36,
+     80
+    ]
+   ]
+  ]
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Tray is square to camera; corners chamfered to drop the wood table.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

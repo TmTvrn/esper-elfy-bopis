@@ -227,11 +227,14 @@ export function napEnd(kit){
     oval(u,.671,.467,.139,.181,.096,i%2?lilac:haze)
     if(i%2===0)sparkle(u,.678,.505,.082,glow)
   }
-  // Dots of luminous dust trace the comet's path across the duvet.
+  // A little moon pillow carries the toe of either comet above the
+  // duvet. Dots of luminous dust trail away towards the reading chair.
   const comet=.235
+  oval(.095,.802,.307,.203,.084,.26,haze)
+  put('rod',.095,.835,.307,.188,.018,.248,mint)
   figure('coma',comet,.844,.323,.679,.383)
   for(let i=0;i<7;i++){
     const t=i/6
-    ball(.084-.283*t,.901+.041*t+.298*t*t,.258,.042-.022*t,i%2?mint:pearl)
+    ball(.084-.283*t,.901+.041*t+.298*t*t,.416,.042-.022*t,i%2?mint:pearl)
   }
 }

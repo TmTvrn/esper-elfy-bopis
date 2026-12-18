@@ -1,0 +1,48 @@
+{
+  "job_id": "retail/solghee-sunspill",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/type.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+  "master_size": [
+    864,
+    1152
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Inter",
+      "weight": 400,
+      "italic": false,
+      "file": "Inter-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "SUNSPILL",
+    "Popcorn drizzle"
+  ],
+  "output_size": [
+    290,
+    330
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Sunspill · popcorn drizzle"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

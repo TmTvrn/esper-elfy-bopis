@@ -1,0 +1,39 @@
+{
+  "job_id": "toys/kiln-and-line-light-tiles",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/type-outlined.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Kiln",
+    "&",
+    "Line"
+  ],
+  "output_size": [
+    1084,
+    950
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Turning light tiles"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

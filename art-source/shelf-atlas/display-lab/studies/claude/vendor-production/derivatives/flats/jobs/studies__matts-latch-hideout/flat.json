@@ -1,0 +1,124 @@
+{
+ "job_id": "studies/matts-latch-hideout",
+ "title": "Latch pocket hideout",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x300x150",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "300",
+  "--d",
+  "150"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+ "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/type.svg": {
+   "sha256": "a37e496b35e428054a430c5af15f3a9186a3470b4de2a893a6c861fb023bbd15",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png": {
+   "sha256": "07f1b2f8ca9b5806c50adaa6b2b2cf33042838227a1aee07110bad258dd1563a",
+   "size": [
+    519,
+    669
+   ]
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face-2.png": {
+   "sha256": "285f807f9938df7055aac3433769320e4f21b78d1fbd5447dcf6711614b15837",
+   "size": [
+    523,
+    668
+   ]
+  }
+ },
+ "dominant_colour": "#292121",
+ "front_fit": {
+  "mode": "letterbox on #292121",
+  "mm_per_px": 0.4125560538116592,
+  "x0_mm": 42.94170403587444,
+  "y0_mm": 12.0
+ },
+ "flags": [
+  "aspect"
+ ],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.6683,
+ "copy": {
+  "blurb": "Flip the latch and the little house opens into a stage. Close it up and carry it anywhere.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×300×150 game mm",
+  "report": {
+   "job_id": "studies/matts-latch-hideout",
+   "template": "carton",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

@@ -205,7 +205,8 @@ export function arcade(kit){
   ball(moon+.091,2.819,-.081,.026,paper)
   drum(0,2.489,-.181,.485,.086,.397,plum)
   drum(0,2.535,-.181,.383,.035,.326,lilac)
-  drum(0,2.569,-.181,.108,.041,.104,sky)
+  // Catch both curls of the tail above the orbit.
+  drum(0,2.569,-.181,.32,.04,.264,sky)
   figure('nebulurk',0,2.589,-.181,.709,-.13)
   // The slanted hoop passes under the near wing and over the far one.
   // Its two short stanchions support the ends at different elevations.

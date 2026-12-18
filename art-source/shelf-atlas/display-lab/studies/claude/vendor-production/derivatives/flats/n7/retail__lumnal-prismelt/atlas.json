@@ -1,0 +1,60 @@
+{
+ "job_id": "retail/lumnal-prismelt",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 3.8769,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    349,
+    1008
+   ],
+   "size_mm": [
+    90,
+    260
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.34863,
+    0.99219
+   ],
+   "uv_gl": [
+    0.00781,
+    0.00781,
+    0.34863,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    365,
+    8,
+    349,
+    1008
+   ],
+   "size_mm": [
+    90,
+    260
+   ],
+   "uv": [
+    0.35645,
+    0.00781,
+    0.69727,
+    0.99219
+   ],
+   "uv_gl": [
+    0.35645,
+    0.00781,
+    0.69727,
+    0.99219
+   ]
+  }
+ },
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up; faces upright as seen on the shelf",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__lumnal-prismelt/flat.svg"
+}

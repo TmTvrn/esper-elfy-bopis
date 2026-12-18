@@ -1,0 +1,67 @@
+{
+  "name": "quantum-cookies-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "pack, white sweep",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/quantum-cookies/quantum-cookies-pack.jpg",
+    "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+    "sha256": "4ca65db4bec3b06ba05cf6989eee05377b28060dff88a240fd192d007175f627",
+    "width": 4800,
+    "height": 4000
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/quantum-cookies-pack.png",
+    "width": 2421,
+    "height": 3752,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--shadow",
+      "drop"
+    ]
+  },
+  "report": {
+    "bbox": [
+      1219,
+      162,
+      2389,
+      3720
+    ],
+    "background": {
+      "rgb": [
+        247,
+        245,
+        246
+      ],
+      "noise_p90": 2.19,
+      "ring_px": 62,
+      "ring_outlier_fraction": 0.014
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 1152,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 42.05,
+    "fringe_score": 209.19,
+    "halo_ratio": 0.175,
+    "soft_edge_ratio": 1.97,
+    "touches_border": false,
+    "confidence": 0.87
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

@@ -39,11 +39,35 @@ Keep a bright alternate approach, a view back out and an unobstructed cart turn 
 - **Apparel.** Give the large Odd Orchid portraits a long sightline. Set Bohemian Blends on a fixture where its orange and magenta tags are visible up close. Leave room for charms, beauty and fragrance nearby.
 - **Small fixtures.** Place compact ChargePoint packs near Video Games, Patchbay with Noise Parade and Gunkworks in the goo section. Test a separate ready-made slime assortment alongside the kit.
 
+## Shared shelves at checkout
+
+[Steven’s direction for the floor and packaging teams](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818070059) applies throughout the store. Stock a one-off product alongside related items on an existing shelf. Reserve a kiosk for a range, demonstration or service that gives shoppers a reason to stop. A brand name, a piece of key art or a prompt called “kiosk” doesn’t allocate floor space.
+
+**At Star Post**, try Quantum Cookies, Licoria ribbon chews and Void Snacks puffs without moving the cart. The two existing 65 cm shelves hold six snack brands next to the Sunpogo cooler. One shelf edge carries the prices. Each wrapper carries its own name and character.
+
+![Playable checkout shelf with six snack brands and three cold drinks](../art-source/shelf-atlas/display-lab/studies/astra/production/store/assortment.webp)
+
+[From the original placement study](../coordination/vendor/star-post-shared-shelf.webp) to [the working rack](../art-source/shelf-atlas/display-lab/floor/chill-feature.js). The [shopping trial](../coordination/vendor/FLOOR.md) uses 36 pieces of stock, play money, a return key and itemized receipts. Keep the register signs visible and the cart turn clear.
+
+**Elsewhere**, a single charm can hang beside the accessory range. A working instrument that shoppers can play together can earn a table. Choose the space by what people do there.
+
+## Vendor kiosks and adult shopping
+
+Keep the main path through toys. Give rotating vendors a common counter depth, rear stock space and a small projecting sign visible from the side. Allow each maker to choose its own materials. Use the scale of a warehouse store for stock, the furnished examples of a home showroom and the variety of a travel stop. Keep a direct path past every demonstration.
+
+- **Food side.** Add a [snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market) beside the counters without changing their order. Stock Chromabyte crisps alongside Rootkind dip and other snacks. Try a yellow Sunspill dispenser by the popcorn and a shared tasting counter with the Thrum nectar demonstration. Leave a gap for a future pantry or supplement vendor. Place the Moonmilk tasting cups away from the pickup queue.
+- **Garden side.** Look through the Lunar Vine crescent toward the [nursery game](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#nursery). The Thrum pollinator fits the three looping blooms. A [furnished room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#grove) facing the game holds textiles, an interactive wall spiral and warm reading lights. Stock flat boxes and rolled rugs directly beneath their samples. A short route back to toys keeps the room optional.
+- **Ride side.** Set the [Veyr Scout](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#veyr) in a recessed demonstration bay beside the bikes and boards. Aim both amber beams onto the plinth. At the [Bolt Crew yard](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#salvage), set the digging tray, pickup head, clear press and forklift within reach of the same side of the table. Route the return carrier along the back.
+
 ## Building details
 
 Steven suggested making the HVAC system visible for realism. Give one or two genuine access panels a small [RH HVAC badge](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rh-hvac/). The orange R, blue H, sun and snowflake should look like a manufacturer’s plate. Omit the landscape, quote button and contact details.
 
 A proposed location is a service wall where a return grille and a short duct run explain what the panel serves. Check the placement against the canopy in section. Keep it visually quieter than wayfinding. A separate [Power Pro’s](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/power-pros/) emblem could mark the charging dock at the ride-on demo.
+
+### Employee docking area
+
+Set the [SweepVolt SV-42](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gritvow/) in a marked recess beside a low mop sink, wall-mounted hose, wringer bucket and clips for drying mops. Keep the aisle to staging open. Angle the tank side toward the aisle so the silver S and yellow V are visible during an ordinary pickup run. The V extends into a stripe around the body. Repeat the small maker plate at the handle. A single curved drying mark on the floor is enough to suggest the machine was just used.
 
 ## Check the revised plan
 

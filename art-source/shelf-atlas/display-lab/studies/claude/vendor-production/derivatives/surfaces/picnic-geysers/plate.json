@@ -1,0 +1,75 @@
+{
+ "slug": "picnic-geysers",
+ "status": "ready",
+ "mode": "postcard",
+ "brief": {
+  "wave": "07-luna-line",
+  "lane": "6",
+  "slug": "picnic-geysers",
+  "parent": "visit/terrace",
+  "aspect": "2:1",
+  "application": "Chimepuff Picnic · whistle country",
+  "illustration": "One friendly Chimepuff above a picnic laid on a turquoise basalt shelf. Its anatomy is a single brass-rimmed eye in an apricot pleated steam bell, three unequal pipes above and a little float ring under it, without limbs. The three pipes sound a chord of steam rings rising over the far geysers. Black plum shadows, soft apricot noon and a crescent of tart on checked cloth."
+ },
+ "parent_job": "visit/terrace",
+ "template": "postcard-front",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/picnic-geysers/picnic-geysers.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "53f86e9fd9644b0a4c84b964c7fc6b8cebd7e7bb",
+  "sha256": "11396a8cc8a28a226f8cdbd46f5ef75787fdef94fe15cb854f132c90e0b4a797",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/picnic-geysers/master-uncut.jpg",
+  "sha256": "11396a8cc8a28a226f8cdbd46f5ef75787fdef94fe15cb854f132c90e0b4a797",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "preview": {
+  "path": "preview.webp",
+  "px": [
+   512,
+   256
+  ],
+  "webp_quality": 88,
+  "game_atlas": false,
+  "note": "small game preview, downscaled from plate.png"
+ },
+ "card_back": "Astra (captioned back); not made here",
+ "typography": "none",
+ "pairing": null,
+ "role": null,
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py picnic-geysers --postcard --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/picnic-geysers/picnic-geysers.jpg --branch neon/vendor-art --commit 53f86e9fd9644b0a4c84b964c7fc6b8cebd7e7bb --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/picnic-geysers/picnic-geysers.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, text-free",
+  "preview.webp": "512x256 game preview",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:44:26Z"
+}

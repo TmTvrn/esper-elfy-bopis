@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
+   "sha256": "313064a42c7c5eabffb38d03fef4e0aef26888afa1a2c206ec3a729d8bdf8f3e",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/flat.svg",
+   "sha256": "2c6228e046fec14ef8c47d7986dab32e0f159377c138d1560dc819c7e420463a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__neat-and-green-flock-roller/face.png",
+   "sha256": "7a63d511622d8c72c77478d93631625448175f27a49b7aa5f62e37c0c379bd2d",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "ffbfbd5e70bb8912ff9629c95c6377502e051581b1df401e9d9161ee7a39c445",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.31,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.310 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.246094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.349609,
+    0.246094,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    520,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.253906,
+    0.003906,
+    0.496094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.253906,
+    0.349609,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.746094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.503906,
+    0.349609,
+    0.746094,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1544,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.753906,
+    0.003906,
+    0.996094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.753906,
+    0.349609,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1348,
+    496,
+    496
+   ],
+   "size_mm": [
+    150.0,
+    150.0
+   ],
+   "uv": [
+    0.003906,
+    0.658203,
+    0.246094,
+    0.900391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.099609,
+    0.246094,
+    0.341797
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    520,
+    1348,
+    496,
+    496
+   ],
+   "size_mm": [
+    150.0,
+    150.0
+   ],
+   "uv": [
+    0.253906,
+    0.658203,
+    0.496094,
+    0.900391
+   ],
+   "uv_gl": [
+    0.253906,
+    0.099609,
+    0.496094,
+    0.341797
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 150.0,
+   "H": 400.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 67.5,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:17Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

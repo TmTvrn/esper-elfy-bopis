@@ -1,0 +1,48 @@
+{
+  "job_id": "toys/c-and-b-bolt-crew-claws",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    918,
+    675
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": "Twin grabber at the salvage bench.",
+    "title": "Bolt Crew · Twin Claws"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      114,
+      104
+    ],
+    [
+      1035,
+      103
+    ],
+    [
+      1033,
+      778
+    ],
+    [
+      118,
+      778
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
+  "face": "front panel"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "sunbraid",
+  "source": {
+    "board": "The snack market",
+    "order": 2,
+    "reference": "solthread/solthread-logo.png",
+    "prompt": "retail/solthread-sunbraid.txt",
+    "proposed_use": "Sunbraid · toasted twists",
+    "notes": "Dashed badge stroke stands in for the rust stitching."
+  },
+  "badge": {
+    "shape": "banner",
+    "fill": "#f6b47c",
+    "stroke": "#9c3b1b",
+    "stroke_width": 4,
+    "dash": "10 8"
+  },
+  "lines": [
+    {
+      "text": "Sunbraid",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 108,
+      "tracking": 0.04,
+      "case": "upper",
+      "fill": "#9c3b1b",
+      "round": 9
+    },
+    {
+      "text": "Toasted twists",
+      "font": "Inter",
+      "weight": 600,
+      "size": 42,
+      "tracking": 0.1,
+      "case": "as-is",
+      "fill": "#9c3b1b",
+      "round": 0
+    }
+  ]
+}

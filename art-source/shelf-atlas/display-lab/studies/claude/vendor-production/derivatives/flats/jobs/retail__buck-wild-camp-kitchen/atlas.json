@@ -1,0 +1,248 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/dieline.json",
+   "sha256": "04d0703549aa0138348dca588b5b070d446661187efde377f8e5f299d8fae34f",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/flat.svg",
+   "sha256": "129cbbca902a22334a4e4a9e6f1ba5d191d87bb3bbed0f45df117835be4962ba",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-2.png",
+   "sha256": "28b05fb59b0e90f66237f5e97d8f3116cb9fe6536a985b37424b41295bf87326",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.png",
+   "sha256": "c1c16a436751dae969f423300abfb5eb4b4697a5b01e668b52afc83f9acfcd42",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-4.png",
+   "sha256": "3d2653c81d9f9fe0e01765855bd1965b4bb7def9f050e75840a67a0c1169aa0e",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-5.png",
+   "sha256": "f9e0988987e630595f5f700818d1f0210cb1de75b52d8a618e60e6bc3112fdc4",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png",
+   "sha256": "7d891963dab2c77c784a5f25e77e5021ac40d4bda21763711f6eef7913a4149a",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "660ed1e8165456f53ff1d6599bfaa8a8bac4447935ad831bc45737d25d4e2dad",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.5635,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.563 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    385,
+    807
+   ],
+   "size_mm": [
+    150,
+    315
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.191895,
+    0.397949
+   ],
+   "uv_gl": [
+    0.003906,
+    0.602051,
+    0.191895,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    409,
+    8,
+    715,
+    807
+   ],
+   "size_mm": [
+    279,
+    315
+   ],
+   "uv": [
+    0.199707,
+    0.003906,
+    0.548828,
+    0.397949
+   ],
+   "uv_gl": [
+    0.199707,
+    0.602051,
+    0.548828,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1140,
+    8,
+    385,
+    807
+   ],
+   "size_mm": [
+    150,
+    315
+   ],
+   "uv": [
+    0.556641,
+    0.003906,
+    0.744629,
+    0.397949
+   ],
+   "uv_gl": [
+    0.556641,
+    0.602051,
+    0.744629,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    831,
+    715,
+    807
+   ],
+   "size_mm": [
+    279,
+    315
+   ],
+   "uv": [
+    0.003906,
+    0.405762,
+    0.353027,
+    0.799805
+   ],
+   "uv_gl": [
+    0.003906,
+    0.200195,
+    0.353027,
+    0.594238
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    739,
+    831,
+    715,
+    385
+   ],
+   "size_mm": [
+    279,
+    150
+   ],
+   "uv": [
+    0.36084,
+    0.405762,
+    0.709961,
+    0.59375
+   ],
+   "uv_gl": [
+    0.36084,
+    0.40625,
+    0.709961,
+    0.594238
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1654,
+    715,
+    385
+   ],
+   "size_mm": [
+    279,
+    150
+   ],
+   "uv": [
+    0.003906,
+    0.807617,
+    0.353027,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.353027,
+    0.192383
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 279,
+   "H": 315,
+   "D": 150,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "derivatives/flats/jobs/retail__buck-wild-camp-kitchen/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "derivatives/flats/jobs/retail__buck-wild-camp-kitchen/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:42:33Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

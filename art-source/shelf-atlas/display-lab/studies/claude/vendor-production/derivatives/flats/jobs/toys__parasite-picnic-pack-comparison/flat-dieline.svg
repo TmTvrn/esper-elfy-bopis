@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="160.00mm" height="458.00mm" viewBox="-15.00 -15.00 160.00 458.00">
+<title>toys/parasite-picnic-pack-comparison · Blind bag or blister</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="458.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,409.37 -3.00,408.15 -3.00,396.70 -1.83,396.00 -3.00,395.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,395.30 131.83,396.00 133.00,396.70 133.00,408.15 132.88,409.37 132.48,410.68 131.83,411.90 130.96,412.96 129.90,413.83 128.68,414.48 127.37,414.88 126.15,415.00 3.85,415.00 2.63,414.88 1.32,414.48 0.10,413.83 -0.96,412.96 -1.83,411.90 -2.48,410.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-front"><rect x="0.00" y="0.00" width="130.00" height="181.00" style="fill:#f3ead7;stroke:none"/><text x="65.00" y="90.50" transform="rotate(0 65.00 90.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:15.60px;fill:#6b5a43">FRONT</text><text x="65.00" y="104.54" transform="rotate(0 65.00 90.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:6.24px;fill:#8c7a60">130.0 × 181.0</text></g>
+  <g id="art-bottom"><rect x="0.00" y="181.00" width="130.00" height="50.00" style="fill:#f3ead7;stroke:none"/><text x="65.00" y="206.00" transform="rotate(0 65.00 206.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:6.00px;fill:#6b5a43">BOTTOM</text><text x="65.00" y="211.40" transform="rotate(0 65.00 206.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.40px;fill:#8c7a60">130.0 × 50.0</text></g>
+  <g id="art-back"><rect x="0.00" y="231.00" width="130.00" height="181.00" style="fill:#f3ead7;stroke:none"/><text x="65.00" y="321.50" transform="rotate(180 65.00 321.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:15.60px;fill:#6b5a43">BACK</text><text x="65.00" y="335.54" transform="rotate(180 65.00 321.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:6.24px;fill:#8c7a60">130.0 × 181.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="186.00" width="120.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="236.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 130.00,0.00 130.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,402.00 130.00,402.00 130.00,412.00 0.00,412.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,10.00 8.00,10.00 8.00,181.00 0.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left"/>
+  <polygon points="122.00,10.00 130.00,10.00 130.00,181.00 122.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right"/>
+  <polygon points="0.00,231.00 8.00,231.00 8.00,402.00 0.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left_back"/>
+  <polygon points="122.00,231.00 130.00,231.00 130.00,402.00 122.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right_back"/>
+  <polygon points="0.00,166.00 8.00,166.00 22.50,206.00 8.00,246.00 0.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+  <polygon points="130.00,166.00 122.00,166.00 107.50,206.00 122.00,246.00 130.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,206.00 L130.00,206.00 M130.00,231.00 L0.00,231.00 M130.00,181.00 L0.00,181.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,408.78 L0.00,408.00 L0.00,398.40 L4.00,396.00 L0.00,393.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L126.00,0.00 L126.78,0.08 L127.53,0.30 L128.22,0.67 L128.83,1.17 L129.33,1.78 L129.70,2.47 L129.92,3.22 L130.00,4.00 L130.00,13.60 L126.00,16.00 L130.00,18.40 L130.00,393.60 L126.00,396.00 L130.00,398.40 L130.00,408.00 L129.92,408.78 L129.70,409.53 L129.33,410.22 L128.83,410.83 L128.22,411.33 L127.53,411.70 L126.78,411.92 L126.00,412.00 L4.00,412.00 L3.22,411.92 L2.47,411.70 L1.78,411.33 L1.17,410.83 L0.67,410.22 L0.30,409.53 L0.08,408.78" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 126.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <text x="52.00" y="14.50" style="font-family:sans-serif;font-size:3.25px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="433.70" style="font-family:sans-serif;font-size:2.12px;fill:#333">toys/parasite-picnic-pack-comparison · Blind bag or blister</text>
+  <text x="-11.00" y="436.35" style="font-family:sans-serif;font-size:2.12px;fill:#333">W=130.0 H=181.0 gusset=25.0 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="439.00" style="font-family:sans-serif;font-size:2.12px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

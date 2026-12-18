@@ -1,0 +1,15 @@
+BOPIS • 03 Twin Claws • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Photograph one physical collectible crane truck for a toy store in the Wonder Wheel, an original alien world. Low three-quarter product view, whole miniature on true transparency. Its silhouette reads as a low, squashy yellow all-terrain carrier under two vast jointed arms holding a single vivid piece of cargo above it. Three chunky black axles with yellow hubs, volcanic tread, low faceted wraparound blue-black cockpit visor, orange boom on a rotating top socket and a single crossbar. At either end a yellow arm rises and bends inward to form an arch with the other arm. Show the mechanical hinge pins and their thumb tabs large enough for a child. The matching graphite jaws have yellow pads marked with a single orange stripe. Each grips a different opposing orange tab on a thick violet hexagonal toy ring with a cyan inner lip and a small triangular notch in its top edge. Clear open hole through the middle. Ring hangs freely above cab. Each clasp visibly contacts its own orange tab. Cobalt outline around a little BOLT CREW emblem on the side, tire for the O, BOLT yellow and CREW ivory. Include TWIN CLAWS once in silver inset type. Beautifully separated molded ABS panels, frosted metal pins, soft rubber, controlled rim reflections, no rust or dirt. No loose parts, humans, familiar creatures, scenery, labels, extra lettering, background, or border. Keep 7 percent breathing room all around.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/c-and-b/c-and-b-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/pack-study/study-02/05/023-02.png
+
+Production note
+The main arms attach to the hull directly. The short orange boom is a separate part.

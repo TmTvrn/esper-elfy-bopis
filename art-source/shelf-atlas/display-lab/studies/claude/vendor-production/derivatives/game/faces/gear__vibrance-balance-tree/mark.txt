@@ -1,0 +1,20 @@
+VIBRANCE
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for VIBRANCE (gear/vibrance-balance-tree), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/vibrance-balance-tree
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/vibrance/vibrance-logo.png
+
+Prompt
+Shoot a tangible miniature balance game for a square 1:1 package front, a photograph on warm ivory vellum swept up to infinity. Camera very slightly above table level, long lens, tactile focus and crisp silhouettes. Use the supplied emblem's arcing proportions, deep petrol lacquer, warm gold and flared ivory lettering to design an exquisite working toy. Omit the original leaves, anatomy and subtitle.
+
+Imagine a little clockmaker invented an alien orchard. A flattened oval dark teal plinth inlaid with thin branching streams of brass. On a visible brass ball pivot a stacked tower of five chunky, rounded satin gold segments leans left by eight degrees. From these joints, two left arms and one longer right arm unfurl like rolled ribbons into open hemispherical cups of deep peacock enamel with brighter jade inlays. Two glossy heavy orange-red glass marbles nest in the left cups. The extended right cup is conspicuously empty, with a third matching marble waiting in a round rest on the front right lip of the plinth. Legible cause and effect. Give the cups rolled lips, leave ivory gaps between all the arms. Behind the tower, a separate, thin fixed hoop of brushed brass rises from the plinth. A small gold disc at the tower tip points slightly left of the hoop’s single upright top-center index. Fine engraved tick marks, no numerals. Window softbox reflections, soft grounded shadows, persuasive heft and real part seams. 
+
+Below the action set “VIBRANCE” once, in generous ivory flared serif capitals set flush into a gently scalloped dark teal cartouche piped in gold, as in reference. Lettering fills the width of the base. Just this one name, clean for shelf legibility. No other text, faces, characters, Earth plants, anatomical symbols, packaging mockup, hands, UI or border. Deliver the flat full-bleed front artwork.
+
+Original master · 1254 × 1254 px · native, no upscaling

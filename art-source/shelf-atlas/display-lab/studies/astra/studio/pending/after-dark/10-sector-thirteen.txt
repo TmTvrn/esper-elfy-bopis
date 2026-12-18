@@ -1,0 +1,15 @@
+BOPIS • After Dark • 10-sector-thirteen
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 1:1 • Transparent • images only • search off
+
+Prompt
+One 1:1 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+One palm-sized industrial puzzle vault. Its oddly shaped door is the chunky die-cut iron nameplate itself. Oversized bolted ivory lettering reads “Sector” and below it two adjacent mechanical drums display an orange “1” and a yellow “3”. A narrow recess around the freshly aligned digits shows two striped thumb tabs, a bevel and two newly illuminated amber lamps. Angle the object slightly for depth. The sprung lid is cracked open only a few millimeters at one side. A single dome of polished amber sunk into the top lip reveals a tiny faceted prize under a pitted basalt rind. Cool gunmetal gray body, spark of tangerine rim light, just two short black and yellow diagonal strips. Every joint is finger-sized and satisfying. No magenta, padlock, external dial or companion toy.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sector-13/sector-13-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sector-13-puzzle-vault.txt

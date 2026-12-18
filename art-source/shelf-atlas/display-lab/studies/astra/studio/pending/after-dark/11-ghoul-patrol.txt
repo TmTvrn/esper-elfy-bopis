@@ -1,0 +1,15 @@
+BOPIS • After Dark • 11-ghoul-patrol
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 4:3 • Opaque • images only • search off
+
+Prompt
+One 4:3 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A stunning ultraviolet hobby-kit package painting of a tiny tabletop searchlight game. Large hollow white dripping letters spelling “GHOUL” and a strong angled orange brush “PATROL” crowd the top quarter. Form the O of PATROL from an actual dark ridged dial, with a green iris at its center and a triangular notch pointing down and left. A theatrical cone of brilliant acid green light throws that same angle across a smoked purple map of stacked transit platforms and looping rails below. Inside the cone only, a secret ribbon of white folded paper with three dark eye holes cuts through the wall. Its tail disappears sharply at the light boundary. Three little droplets rise out of a stone in its wake. Unlit platforms are almost black, just slivers of raised varnish visible in the darkness. No bones or ordinary ghosts, no brand seals, only this title.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ghoul-patrol/ghoul-patrol-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/ghoul-patrol-searchlight.txt

@@ -1,0 +1,43 @@
+{
+ "job_id": "retail/mintkind-kiosk",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "4784fd3fabcd41ad5584c3bb366b5410efea61d997ebae785f96cbe6a0b641f8",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/type.svg",
+ "output_size": [
+  580.61,
+  165.7
+ ],
+ "output_units": "SVG px",
+ "alpha": true,
+ "method": "tools/lettering.py build (live) from type.spec.json",
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Mintkind"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/type.spec.json",
+ "type_note": "",
+ "placement": {
+  "board": "treats",
+  "note": null,
+  "title": "Mintkind",
+  "form": "slide-top mint tin (printed metal): lid top as the face; no dieline"
+ },
+ "status": "ready",
+ "worker": "N7-A",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+}

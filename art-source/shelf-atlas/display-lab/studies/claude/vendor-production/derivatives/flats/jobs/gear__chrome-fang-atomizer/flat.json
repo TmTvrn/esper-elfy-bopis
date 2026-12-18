@@ -1,0 +1,93 @@
+{
+ "job_id": "gear/chrome-fang-atomizer",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "bottle",
+ "package_mm_WxHxD": [
+  80.0,
+  160.0,
+  80.0
+ ],
+ "template": "label --dia 80.0 --w 251.33 --h 80",
+ "label_height_mm": 80,
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/face.png",
+   "sha256": "0b95f493b109123b541df6e8161e83f8a9a0dfb5f3ddbb52edc92c6746ffeb97",
+   "px": [
+    1032,
+    1344
+   ],
+   "role": "front",
+   "panel": "front"
+  }
+ ],
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/type.svg",
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#1d1325",
+  "front_letterbox_edge": "#1d1325",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 17.93,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "label: back-of-pack copy on the RIGHT quadrant; the two BACK halves carry the seam flood"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Twist the collar until all three blue openings line up. One turn, one bright little cloud.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 80×160×80 game mm",
+  "report": {
+   "job_id": "gear/chrome-fang-atomizer",
+   "template": "label",
+   "removed": 16,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 52.8
+    },
+    "left": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 52.8
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 12.6062,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

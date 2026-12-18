@@ -1,0 +1,48 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#14122a",
+    "stroke": "#ff3b6b",
+    "stroke_width": 6,
+    "rx": 20
+  },
+  "lines": [
+    {
+      "text": "STATIC",
+      "size": 120,
+      "fill": "#eef1f6",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "italic": true,
+      "outline": {
+        "color": "#14122a",
+        "width": 6
+      }
+    },
+    {
+      "text": "BLOOM",
+      "size": 120,
+      "fill": "#c8ff2e",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "italic": true,
+      "outline": {
+        "color": "#14122a",
+        "width": 6
+      }
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Static Bloom",
+    "notes": "Simplified high-contrast shelf lockup. Mark was the cuffs, whose four-petal flower reads as a luxury monogram motif; the brand name was absent.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/mark.png"
+    ]
+  }
+}

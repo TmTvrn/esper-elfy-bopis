@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/type.svg",
+  "output_size": [
+    502.3,
+    279.51
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "FUZZY",
+    "THEORY"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/type-spec.json",
+  "spec_sha256": "9386624a9a8c51ac726f78244917f208f24ff5bfb4f25725f51701a89574ce7b",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f",
+      "pixels": [
+        1312,
+        1199
+      ]
+    }
+  ],
+  "proposed_use": "Fuzzy Theory",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-orange-blue-flock.txt",
+  "notes": "Fuzzy rainbow capitals.",
+  "job_id": "studies/finish-orange-blue-flock",
+  "placement": {
+    "board": "materials",
+    "title": "Fuzzy Theory",
+    "note": null
+  }
+}

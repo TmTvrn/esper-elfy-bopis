@@ -1,0 +1,115 @@
+{
+ "job_id": "retail/sector-13-puzzle-vault",
+ "title": "Vault 13",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x300x120",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "300",
+  "--d",
+  "120"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+ "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/type.svg": {
+   "sha256": "9c62df842f1575305dec62fe854771ce5a3c71392af89532d1a60494a99f8cc9",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/face.png": {
+   "sha256": "cd4877d4426f2dd6f65109e752a712d63c422169a6b517c61853e9e7fed51a0e",
+   "size": [
+    521,
+    438
+   ]
+  }
+ },
+ "dominant_colour": "#352f2c",
+ "front_fit": {
+  "mode": "letterbox on #232323",
+  "mm_per_px": 0.5297504798464492,
+  "x0_mm": 12.0,
+  "y0_mm": 33.98464491362763
+ },
+ "flags": [
+  "aspect"
+ ],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.7783,
+ "copy": {
+  "blurb": "Spin the 1 and the 3 until the door of Vault 13 swings open. What is inside is up to you.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×300×120 game mm",
+  "report": {
+   "job_id": "retail/sector-13-puzzle-vault",
+   "template": "carton",
+   "removed": 6,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 110.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "licoria",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 6,
+    "reference": "licoria/licoria-pack.png",
+    "prompt": "retail/licoria-kiosk.txt",
+    "proposed_use": "Licoria",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#121214",
+    "stroke": "#d9a640",
+    "stroke_width": 4
+  },
+  "lines": [
+    {
+      "text": "Licoria",
+      "font": "Inter Display",
+      "weight": 300,
+      "size": 104,
+      "tracking": 0.18,
+      "case": "lower",
+      "fill": "#ffffff"
+    }
+  ]
+}

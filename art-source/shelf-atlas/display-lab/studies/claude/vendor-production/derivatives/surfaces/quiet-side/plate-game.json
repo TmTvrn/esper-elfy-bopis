@@ -1,0 +1,113 @@
+{
+ "name": "plate-game",
+ "title": "quiet-side Core Pulse listening shell",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/quiet-side/plate.png",
+  "commit": null,
+  "sha256": "2ecb8fa126c8ad401331a0f5e2cac24c900082b722e7756f52f49cbac542db0d",
+  "bytes": 1558616,
+  "width": 1344,
+  "height": 672,
+  "mode": "RGB"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "e42811f45d21b6d8c2cc600e77facddac7d07425",
+  "made": "2026-12-18T00:34:30Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 167292,
+   "sha256": "4b3f6d7d9634f62058bf0054c82740279eb941d404b60d3e526694c51de5c301",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 962838,
+   "sha256": "b3ea84898f5a3d1789ede687b88b28ec30791d7bf7d4adbc141a12a78f158b7a",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 55098,
+   "sha256": "37d69083b5d3fb2a8344ade69b13519ac6abeddf73cecbd842afa284f7411266",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    0,
+    512,
+    256
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  }
+ ],
+ "input": "plate.png",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is plate.png"
+}

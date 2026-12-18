@@ -1,0 +1,41 @@
+{
+  "job_id": "gear/fix-flow-effects-dial",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    976,
+    174
+  ],
+  "alpha": true,
+  "crop_rect": [
+    140,
+    175,
+    975,
+    185
+  ],
+  "method": "crop + tools/cutout.py --mode grabcut --rect 8,8,960,170 --pad 8 Fix & Flow wordmark",
+  "cutout_report": {
+    "mode": "grabcut",
+    "confidence": 0.555,
+    "halo_ratio": 0.127,
+    "bbox": [
+      9,
+      15,
+      960,
+      158
+    ]
+  },
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Effects dial"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

@@ -1,0 +1,71 @@
+{
+  "brand": "Rootkind",
+  "slug": "rootkind",
+  "board": "The tasting counter",
+  "proposed_use": "Rootkind dip",
+  "status": "practice",
+  "case": "name kept; reference is an early generated mockup, emblem rebuilt from the cue",
+  "cue_preserved": "Plum on cream; a curled root divides a plain crisp from the same crisp dipped.",
+  "references": [
+    {
+      "id": "rootkind/rootkind-pack.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rootkind/rootkind-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "f8f1260ef4490962b01e3b9e1b404fcf27b48af7aa092d110b3ccf0c7e7bff18",
+      "pixels": "1280×896",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/rootkind-kiosk.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Bold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"ROOTKIND\", outlined to paths, tracking 0.06 em"
+    }
+  ],
+  "palette": {
+    "plum": "#6b1f45",
+    "gold": "#c9a548",
+    "ink": "#6b1f45"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#f4ecda",
+    "plum": "#b65b88"
+  },
+  "mono_colour": "#6b1f45",
+  "files": {
+    "rootkind-mark.svg": {
+      "bytes": 4417,
+      "viewBox": "0 0 1024 1024"
+    },
+    "rootkind-mark-reverse.svg": {
+      "bytes": 4425,
+      "viewBox": "0 0 1024 1024"
+    },
+    "rootkind-mark-mono.svg": {
+      "bytes": 4019,
+      "viewBox": "0 0 1024 1024"
+    },
+    "rootkind-emblem.svg": {
+      "bytes": 2641,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "rootkind-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

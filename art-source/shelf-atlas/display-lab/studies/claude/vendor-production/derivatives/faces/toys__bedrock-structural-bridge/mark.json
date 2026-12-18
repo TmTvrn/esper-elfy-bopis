@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/bedrock-structural-bridge",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    287,
+    321
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": "Lift bridge on lower shelf.",
+    "title": "Lift Bridge"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    216,
+    318,
+    276,
+    312
+  ],
+  "method": "hand-traced polygon mask in source pixels: [[222, 336], [246, 322], [440, 324], [466, 350], [474, 405], [462, 452], [480, 472], [489, 530], [482, 592], [462, 622], [226, 626], [219, 566], [226, 505], [230, 445], [221, 400]]",
+  "face": "layered stone B pier (hero toy element)"
+}

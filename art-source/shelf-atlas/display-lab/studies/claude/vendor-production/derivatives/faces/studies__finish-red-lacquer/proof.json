@@ -1,0 +1,20 @@
+{
+  "job_id": "studies/finish-red-lacquer",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb",
+  "face_in_proof": "face.png",
+  "neighbors": [
+    "gear__abes-habitat-tiles/face.png",
+    "gear__arc-forge-hoverboard/face.png",
+    "gear__arrowhead-ranch-trail-shelter/face.png",
+    "gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W11"
+}

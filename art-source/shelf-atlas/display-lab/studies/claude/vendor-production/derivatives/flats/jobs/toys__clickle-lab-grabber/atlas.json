@@ -1,0 +1,232 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.svg",
+   "sha256": "fa108b517e14783aaedb1f7e32ac2ec15d4fa9eb1faf275dc3561959a0a2b072",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face-2.png",
+   "sha256": "5438bc610bd99c56adbdbcdcc070a3b0b3d612619045c8573c844915c65b3fbf",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+   "sha256": "0deb5e47d8a428d1d3f09e0c71a86be14b3150047775988ba83d82a874ee5320",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "27cb8f7c94b454083f36cd305b826a7ab06f88351d3256b6f7869c466870c88a",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.7541,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.754 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    625,
+    909
+   ],
+   "size_mm": [
+    227.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.309082,
+    0.447754
+   ],
+   "uv_gl": [
+    0.003906,
+    0.552246,
+    0.309082,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    649,
+    8,
+    666,
+    909
+   ],
+   "size_mm": [
+    242.0,
+    330.0
+   ],
+   "uv": [
+    0.316895,
+    0.003906,
+    0.64209,
+    0.447754
+   ],
+   "uv_gl": [
+    0.316895,
+    0.552246,
+    0.64209,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1331,
+    8,
+    625,
+    909
+   ],
+   "size_mm": [
+    227.0,
+    330.0
+   ],
+   "uv": [
+    0.649902,
+    0.003906,
+    0.955078,
+    0.447754
+   ],
+   "uv_gl": [
+    0.649902,
+    0.552246,
+    0.955078,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    933,
+    666,
+    909
+   ],
+   "size_mm": [
+    242.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.455566,
+    0.329102,
+    0.899414
+   ],
+   "uv_gl": [
+    0.003906,
+    0.100586,
+    0.329102,
+    0.544434
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    933,
+    666,
+    625
+   ],
+   "size_mm": [
+    242.0,
+    227.0
+   ],
+   "uv": [
+    0.336914,
+    0.455566,
+    0.662109,
+    0.760742
+   ],
+   "uv_gl": [
+    0.336914,
+    0.239258,
+    0.662109,
+    0.544434
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    933,
+    666,
+    625
+   ],
+   "size_mm": [
+    242.0,
+    227.0
+   ],
+   "uv": [
+    0.669922,
+    0.455566,
+    0.995117,
+    0.760742
+   ],
+   "uv_gl": [
+    0.669922,
+    0.239258,
+    0.995117,
+    0.544434
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 242.0,
+   "H": 330.0,
+   "D": 227.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 108.9,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.json#dieline",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:03Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

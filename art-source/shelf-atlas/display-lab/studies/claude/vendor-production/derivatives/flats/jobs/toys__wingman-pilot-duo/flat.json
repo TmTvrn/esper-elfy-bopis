@@ -1,0 +1,93 @@
+{
+ "job_id": "toys/wingman-pilot-duo",
+ "title": "Wingman pilots",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "blister",
+ "package_mm_WxHxD": "292x278x30",
+ "template": "blister",
+ "dieline_args": [
+  "--w",
+  "292",
+  "--h",
+  "278",
+  "--bubble",
+  "80x50%@50,70",
+  "--depth",
+  "30"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+ "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/type.svg": {
+   "sha256": "63406d43d2fea2fe88f9335f7a6e790d3175cb6886c0d4516a194bd536f0fb29",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png": {
+   "sha256": "89c3569ed103a55cc6bac79603257579f0c730779d56cb75fbee27f8dedb2433",
+   "size": [
+    1570,
+    885
+   ]
+  }
+ },
+ "dominant_colour": "#1f1823",
+ "front_fit": {
+  "mode": "letterbox on #1f1823",
+  "mm_per_px": 0.11622598870056498,
+  "x0_mm": 54.762598870056486,
+  "y0_mm": 8.34
+ },
+ "flags": [],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.6277,
+ "copy": {
+  "blurb": "Two test pilots, back to back. Wingman never flies alone.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 292×278×30 game mm",
+  "report": {
+   "job_id": "toys/wingman-pilot-duo",
+   "template": "blister",
+   "removed": 3,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "bubble"
+     ],
+     "column_mm": 282.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

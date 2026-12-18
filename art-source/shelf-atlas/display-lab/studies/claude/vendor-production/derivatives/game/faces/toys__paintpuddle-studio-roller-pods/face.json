@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Paintpuddle STUDIO",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png",
+    "commit": null,
+    "sha256": "0b7f147342bec9658050297f5349c2475cfaa9a17506b49512c6494085457cf7",
+    "bytes": 2155875,
+    "width": 1139,
+    "height": 1148,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:02Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 199502,
+      "sha256": "ea842aef8fd13958fe7ffdc1b31c50f3689df748d70052903b196dd24016ff6c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        4,
+        0,
+        1016,
+        1024
+      ],
+      "uv": [
+        0.003906,
+        0.0,
+        0.996094,
+        1.0
+      ],
+      "aspect_h_over_w": 1.007874
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1571346,
+      "sha256": "9f769faec7e233a8c98d8624309aff62a7f47ef05f767e0368d5c2c90aae0da9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        4,
+        0,
+        1016,
+        1024
+      ],
+      "uv": [
+        0.003906,
+        0.0,
+        0.996094,
+        1.0
+      ],
+      "aspect_h_over_w": 1.007874
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56100,
+      "sha256": "cabbf0d7124b853d962d40e8304e623e4c299e104b8e18fd12aa67006d29831b",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        2,
+        0,
+        508,
+        512
+      ],
+      "uv": [
+        0.003906,
+        0.0,
+        0.996094,
+        1.0
+      ],
+      "aspect_h_over_w": 1.007874
+    }
+  ],
+  "job_id": "toys/paintpuddle-studio-roller-pods",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Roller paint pods"
+  }
+}

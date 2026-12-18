@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 02-icespore
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+An exquisite toy slush dispenser shaped like a tall tapered frozen droplet. Pearl white base. A translucent tank holds coarse, jewel-like teal and lavender chips. A small violet lever ends in an icy blue raindrop with the silhouette of a single bioluminescent parasol canopy cut through its middle, radiating lines like gills. This pierced lever casts the matching shape on a little frosted cup right below the nozzle. The lever is pulled halfway. Let a narrow tongue of translucent cyan slush descend into the cup. Chrome trim around the catch tray, satiny blue tablet on the front with only “ICESPORE” in spacious white capitals. Toy-like oversized controls, real sprue seams. No background glow or tiny labels.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/icespore/icespore-drop.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/icespore-nectar.txt

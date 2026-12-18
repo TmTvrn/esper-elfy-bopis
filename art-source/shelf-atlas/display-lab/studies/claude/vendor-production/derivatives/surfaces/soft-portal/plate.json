@@ -1,0 +1,95 @@
+{
+ "slug": "soft-portal",
+ "status": "ready",
+ "mode": "keepsake",
+ "keepsake_kind": "square",
+ "pair": {
+  "id": "worlds-keepsakes-08",
+  "scene": "quilt-fault",
+  "collectible": "soft-portal",
+  "parent": "gear/pogoform-play-furniture",
+  "lane": "8"
+ },
+ "brief": {
+  "wave": "06-keepsakes",
+  "lane": "8",
+  "slug": "soft-portal",
+  "parent": "gear/pogoform-play-furniture",
+  "aspect": "1:1",
+  "application": "Pogoform sew-on patch",
+  "illustration": "Pillowy indigo arch held aloft by two turquoise triangular cushions in plump corduroy. Hide a tiny golden arch inside the large one. Chunky white stitching and coral piping, charming tactile embroidered silhouette on deep plum soft fabric. Center inside a 78 percent circle."
+ },
+ "parent_job": "gear/pogoform-play-furniture",
+ "template": "keepsake-square",
+ "size_mm": [
+  60,
+  60
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/soft-portal/soft-portal.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "6aefecf0139dfa41b9f620570e4c4b5de241754a",
+  "sha256": "3a7b5587beaa3777ef6334fa00c467713916acc37ab7be5cc4ed851fc4b54676",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/soft-portal/master-uncut.jpg",
+  "sha256": "3a7b5587beaa3777ef6334fa00c467713916acc37ab7be5cc4ed851fc4b54676",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1024,
+  1024
+ ],
+ "px_per_mm": [
+  17.0667,
+  17.0667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  1024,
+  1024
+ ],
+ "plate_note": "pixel crop of the master [0, 0, 1024, 1024] (x, y, w, h), no resampling; full square",
+ "round": {
+  "path": "round.png",
+  "px": [
+   922,
+   922
+  ],
+  "diameter_px": 921.6,
+  "diameter_frac_of_side": 0.9,
+  "crop_in_plate_px": [
+   51,
+   51,
+   922,
+   922
+  ],
+  "diameter_mm": 54.0,
+  "edge": "anti-aliased, 4x4 supersampled coverage; alpha 0 outside the circle"
+ },
+ "subject_safe_circle_frac": 0.78,
+ "role": null,
+ "typography": "none (Astra 00:17: no typography or overlaid packaging)",
+ "pairing": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/06-keepsakes/soft-portal/soft-portal.jpg",
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py soft-portal --keepsake --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/soft-portal/soft-portal.jpg --branch neon/vendor-art --commit 6aefecf0139dfa41b9f620570e4c4b5de241754a --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/soft-portal/soft-portal.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1024x1024 px at source resolution, identical, no lettering",
+  "round.png": "922 px circle, 90% of the side, alpha outside",
+  "plate.svg": "art (linked master, clip only), guide (78 % safe circle), cut",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), face round",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px game texture",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:35:00Z"
+}

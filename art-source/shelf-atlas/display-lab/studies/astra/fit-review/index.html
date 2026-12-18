@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mab Milktooth · Cabinet 13</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--line:#503946;--ink:#211423;--rose:#ff987e;--parch:#fff2da;--pale:#dfc3cd;--mint:#88edcf}
+body{margin:0;background:#180f1b;color:var(--parch);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:0 clamp(16px,3.8vw,58px) 52px}
+header,.row,.tools,.group,.keys,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.tools{justify-content:space-between}
+header{padding:24px 0 22px}
+header img{height:76px;width:76px;object-fit:contain;border-radius:50%}
+h1,h2,h3,p,figure{margin:0} h1{font:normal clamp(32px,3.4vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font:normal 28px/1.3 Georgia,serif} h3{font-size:16px} p,small{font-size:14px;color:var(--pale)}
+.eyebrow,.key,legend{font:bold 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.10em;color:var(--rose)}
+button,a,select{color:inherit;background:#352037;border:1px solid #724b64;font:600 14px system-ui;padding:9px 15px;border-radius:7px;cursor:pointer;text-decoration:none}
+button:hover,select:hover,a:hover{border-color:var(--parch)}
+button[aria-pressed=true],a{background:var(--parch);color:var(--ink);border-color:var(--parch)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.tools{border-block:1px solid var(--line);padding:14px 0;gap:14px}
+.keys{gap:16px}.key{color:var(--pale);letter-spacing:.055em}
+.choices{gap:5px}.choices button{padding:8px 13px}.choices button[aria-pressed=true]{background:var(--rose);border-color:var(--rose)}
+.choices button[data-mark=coral]::before,.choices button[data-mark=orbit]::before{content:'';display:inline-block;vertical-align:-1px;border-radius:50%;width:.86em;height:.86em;background:#f14461;border:1px solid #7d233b;margin-right:6px}
+.choices button[data-mark=orbit]::before{background:linear-gradient(120deg,#6c5bea,#6be8f4,#ffd686,#fe827a)}
+.board{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 240px;background:var(--ink);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.sample{min-width:0;background:radial-gradient(ellipse 58% 67% at 50% 52%,#fff2d9 38%,#e3c8c1 100%);color:var(--ink);position:relative}
+.sample:first-child{border-right:1px solid #b89595}
+.sample canvas{cursor:ew-resize;display:block;width:100%;height:clamp(330px,35vw,486px);touch-action:pan-y}
+.sample canvas:active{cursor:grabbing}
+figcaption{font:bold 14px/1.6 ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;text-align:center;padding:14px 5px 0}
+.sample p{text-align:center;color:#653a49;padding:0 7px 16px;font-size:13px}
+aside{padding:24px 19px;display:grid;gap:18px;align-content:center}
+aside p{font-size:13px}
+#gap{font:normal 45px/1.1 Georgia,serif;color:var(--mint);font-variant-numeric:tabular-nums}
+output{color:var(--parch);font-weight:650;font-variant-numeric:tabular-nums}
+#clear{color:var(--mint);font-size:13px}
+input{display:block;accent-color:var(--rose);width:100%;margin:9px 0}
+dl{margin:0}dt{font-size:13px;color:var(--pale)}dd{margin:1px 0 7px;font:bold 15px ui-monospace,monospace}
+#reset{padding:6px 10px;font-size:13px;margin-top:7px}
+section{margin-top:27px}
+.tips{padding:16px 0;border-bottom:1px solid var(--line)}
+.note{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.note p{font-size:15px;margin-top:7px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:6px 0;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--pale)}
+.bad{color:var(--rose)}.good{color:var(--mint)}
+.proposals{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.proposals img{width:100%;height:auto;display:block}
+.proposals a{background:transparent;border:none;display:block;padding:0;overflow:hidden}
+.proposals a:hover{outline:2px solid var(--rose)}
+.proposals .crest{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.crest a{position:relative;background:var(--ink);min-height:82px}
+.crest img{position:absolute;left:6%;width:88%;height:auto;top:50%;transform:translateY(-50%)}
+.foot{font-size:13px;color:var(--pale);margin:12px 0}
+details{margin-top:26px;border-block:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;color:var(--rose)}
+details p{margin:10px 0} #error{margin:24px 0;color:var(--rose)}
+.gray canvas{filter:grayscale(1)}
+@media(max-width:1040px){
+.board{grid-template-columns:1fr 1fr}aside{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center;padding:16px}
+#gap{font-size:36px}.sample canvas{height:41vw}
+}
+@media(max-width:720px){
+.note,.proposals{grid-template-columns:1fr}.sample canvas{height:51vw}.group img{width:55px;height:55px}
+main{padding-inline:12px}header{gap:14px}.keys{gap:7px}aside{grid-template-columns:1fr 1fr}.sample p{font-size:11px}figcaption{font-size:11px}
+header .group{gap:7px}.choices button,select,button,a{font-size:12px;padding:8px}
+.proposals .crest{grid-template-columns:1fr 1fr;grid-template-rows:auto}.row{gap:12px}.tips p{font-size:13px}
+}
+</style>
+<main>
+<header>
+<div class="group"><img id="portrait" alt="Save Sparky portrait of Mab"><div><div class="eyebrow">Cabinet 13 · Split Grins</div><h1>Mab Milktooth</h1></div></div>
+<div class="group"><select id="edition" aria-label="Choose figure edition"><option value="neon3">Neon · round 3</option><option value="original">Original cast</option></select><a id="guide">Save orthographic pair ↓</a></div>
+</header>
+<p id="setup">Build this private page with <code>node studies/astra/fit-review/build.mjs &gt; /tmp/mab.html</code> from the Display Lab. Open the generated file.</p>
+<p id="error" hidden></p>
+<div id="studio" hidden>
+<div class="tools">
+<div class="keys"><span class="key">Mark</span><div class="choices" role="group" aria-label="Package mark">
+<button data-mark="aisle">Aisle</button><button data-mark="coral" aria-pressed="true">Coral</button><button data-mark="orbit">Lumina</button><button data-mark="none">Blank</button></div></div>
+<div class="keys"><span class="key">Camera</span><div class="choices" role="group" aria-label="Camera angle">
+<button data-angle="0">Front</button><button data-angle="24" aria-pressed="true">Turn</button><button data-angle="90">Profile</button></div>
+<button id="gray" aria-pressed="false">Grayscale</button></div>
+</div>
+<div class="board" id="board">
+<figure class="sample"><figcaption>A &nbsp; Formed blister</figcaption><canvas aria-label="Clear blister and plum backer"></canvas><p>Free edges around the hands</p></figure>
+<figure class="sample"><figcaption>B &nbsp; Window carton</figcaption><canvas aria-label="Folded carton and pull tray"></canvas><p>Side rails and removable stage</p></figure>
+<aside>
+<div aria-live="polite"><div class="eyebrow">Front gap</div><div id="gap"></div><div id="clear"></div></div>
+<div><label class="row" for="plane"><span class="key">Cover</span><output id="offset" for="plane"></output></label>
+<input type="range" id="plane" min="-150" max="35" step="1" value="-68">
+<p>Slide toward the aisle to increase clearance.</p></div>
+<dl><dt>Figure · W × H × D</dt><dd id="dims"></dd><dt>Rear gaps · A / B</dt><dd id="backs"></dd><dt>Side gaps · A / B</dt><dd id="sides"></dd></dl>
+<div><p>All distances use game millimetres.</p><button id="reset">Reset view and cover</button></div>
+</aside>
+</div>
+<div class="row tips"><p>Drag either model to turn both. The orthographic guide uses the original shelf datum.</p><p id="angle"></p></div>
+<section class="note">
+<div><div class="eyebrow">Fit decision</div><h2>Keep the window carton for the first shelf trial.</h2>
+<p>Its rails protect the ring and fingers. A removable tray gives the figure room to come out upright. The blister gives a better view from the aisle. Test the shine on its curved shoulders before adopting it.</p>
+<p>At the proposed −68 cover plane, Mab has room in both editions. Hushlurk needs a shallower recess. Give each figure its own window depth.</p></div>
+<div><div class="eyebrow">Same plane across the shelf</div><table>
+<thead><tr><th>Figure</th><th>Edition</th><th>Gap</th></tr></thead><tbody id="family"></tbody></table></div>
+</section>
+<section><div class="eyebrow">Neon · source proposals</div><h2>Construction and enamel finishes</h2>
+<p class="foot">Select a proposal to save the full native file. The sheet shows the visual idea. Use the matched 3D views above to judge the actual pose and scale.</p>
+<div class="proposals">
+<a id="sheet"><img alt="Neon’s formed blister and window carton concept sheet"></a>
+<div class="crest"><a id="coral"><img alt="Coral enamel proposal"></a><a id="orbit"><img alt="Lumina orbit proposal"></a></div>
+</div></section>
+<details><summary>How the fit is measured</summary>
+<p>Both figures use the Cabinet 13 pose and pivot. Change the edition to compare the installed Neon round 3 mesh and the original Loop mesh. The 658.67 × 735 board, 123 plinth and 102 header follow the current upper shelf. The reference cap runs from −602 to +8. Positive Z points toward the aisle.</p>
+<p>These are new package shapes. The rear faces sit at −336 and −392. Straight side walls sit 279 and 292 from center. The carton roof starts at 663. The curved shell reaches 663 at its center. The cover slider moves the clear plane above the plinth. The table subtracts the foremost vertex of each mesh from that plane. Negative numbers indicate intrusion. Figures without a second cast use the original.</p>
+<p>The preview tests nominal planes and visibility. The illustrated shell shoulders, hanger, tray pull and folds still need a collision check in the finished shelf scene. The virtual dimensions do not specify physical tooling.</p>
+</details>
+</div>
+</main>
+<script type="application/json" id="data"><!--DATA--></script>
+<script><!--VIEW--></script>
+</html>

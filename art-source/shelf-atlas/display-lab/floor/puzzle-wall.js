@@ -16,6 +16,9 @@ function palace({box,put,ball,art,label,logo,figure}){
     ledge(x,y,w)
     const pitch=(w-.054)/ids.length
     ids.forEach((id,i)=>{
+      // The five middle facings under Keepers of the Vault carry the
+      // working book and its collector editions. Both end pairs stay.
+      if(!id)return
       const u=x+pitch*(i-(ids.length-1)/2),v=1.461-(i%3)*.044
       box(u,y+h/2,v-.261,pitch-.025,h,.516,tint)
       art(id,u,y+h/2,v,0,pitch-.054,h-.03)
@@ -80,7 +83,7 @@ function palace({box,put,ball,art,label,logo,figure}){
   figure('keybrat',door,2.845,1.176,1.447,.12)
   for(const k of [-1,1])for(const h of [2.531,4.514])ball(door+k*1.193,h,.694,.132,gold)
 
-  row(safe,.24,3.336,.935,['019-10','019-10','019-11','019-10','019-11','019-11','019-10','019-11','019-10'],rim)
+  row(safe,.24,3.336,.935,['019-10','019-10',null,null,null,null,null,'019-11','019-10'],rim)
   ledge(safe,1.334,3.336)
   for(let i=-2;i<=2;i++){
     const x=safe+i*.622
@@ -88,8 +91,13 @@ function palace({box,put,ball,art,label,logo,figure}){
     box(x,1.681,.832,.512,.578,.051,ink)
     if(i%2){
       box(x,1.963,1.015,.044,.051,.337,gold)
-      figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
-    }else figure('maw_chest',x,1.349,1.18,.544,-.12*i)
+      if(i===1){
+        box(x,1.354,1.122,.512,.04,.424,lagoon)
+        box(x,1.379,1.122,.494,.01,.406,gold)
+        // Let visitors see the mask between the palms.
+        figure('palmseer',x,1.384,1.139,.546,-.283)
+      }else figure('keybrat',x,1.384,1.139,.546,-.091)
+    }else figure('maw_chest',x,1.334,1.164,.544,-.12*i)
     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
   }
   ledge(safe,2.157,3.336)
@@ -100,7 +108,7 @@ function palace({box,put,ball,art,label,logo,figure}){
     const a=j*.215
     box(safe+1.05*sin(a),2.864+1.05*cos(a),.139,.135,1.119,.049,j%2?rim:red,0,0,-a)
   }
-  figure('maw_chest',safe,2.166,.862,1.795,-.023)
+  figure('maw_chest',safe,2.157,.862,1.795,-.023)
   for(let i=0;i<10;i++){
     const k=i<5?-1:1,x=safe+k*(1.039+.12*(i%5))
     for(let j=0;j<1+(i*3)%5;j++)put('rod',x,2.19+j*.065,1.253-.143*(i%3),.229,.064,.229,j%2?rim:gold)

@@ -1,0 +1,25 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "kind": "box6",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-front.png",
+ "faces": {
+  "right": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-right.png",
+  "left": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-left.png",
+  "top": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-top.png",
+  "bottom": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-bottom.png",
+  "front": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-front.png",
+  "back": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sweet-mycelia-kiosk-back.png"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/atlas.png",
+   "sha256": "d405f232d8df08b7ac71f822840bec3c9b5c675475d9ab8117ec4248b7a0214d"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/atlas.json",
+   "sha256": "c2c2c34af13a21a90cce3abbbeabd2407a398e95fbc19079674d2aa68aeab427"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

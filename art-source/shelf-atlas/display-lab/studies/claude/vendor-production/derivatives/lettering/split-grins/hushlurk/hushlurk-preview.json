@@ -1,0 +1,36 @@
+{
+  "status": "ready",
+  "kind": "composite preview",
+  "figure": "Hushlurk",
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-preview.png",
+    "width": 1487,
+    "height": 1773,
+    "px_per_mm": 0.75
+  },
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
+      "sha256": "4782632787112f31f6dc4a95a8b0c03249d26da610a65fbc57c7dd07e392f1da"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-blister-card.json",
+      "sha256": "84bdaa6e3e6c82daea1cae45edb0651941007b451392485d780e87e477705308"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.webp",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "c64042d0fcfba730e92ff824a529f1f18513e7e14dfcbe29aa15e3332cd35776",
+      "use": "referenced for preview only, not copied"
+    }
+  ],
+  "note": "Plum tint on printable panels is a preview aid only.",
+  "tool": "tools/workers/w15/grins_type.py",
+  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d",
+  "tool_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w15/grins_type.py",
+    "branch": "claude/vendor-production",
+    "commit": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+}

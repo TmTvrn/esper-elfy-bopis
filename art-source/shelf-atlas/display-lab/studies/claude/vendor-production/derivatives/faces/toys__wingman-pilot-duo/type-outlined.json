@@ -1,0 +1,71 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/type-outlined.svg",
+  "output_size": [
+    850.11,
+    237.13
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Wingman"
+  ],
+  "spec": {
+    "name": "wingman",
+    "source": {
+      "board": "cabinet",
+      "job": "toys/wingman-pilot-duo",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "proposed_use": "Wingman",
+      "notes": "Re-set of the chrome script: no script face installed, so a heavy italic stands in, silver with deep cobalt bevel and orange keyline. Crown, shooting star and wing stabilisers stay as art in face.png."
+    },
+    "padding": 24,
+    "lines": [
+      {
+        "text": "Wingman",
+        "font": "Inter Display",
+        "weight": 900,
+        "italic": true,
+        "size": 150,
+        "tracking": 0.0,
+        "case": "as-is",
+        "fill": "#e9edf2",
+        "round": 8,
+        "outline": {
+          "color": "#1d3fae",
+          "width": 16
+        },
+        "shadow": {
+          "type": "drop",
+          "dx": 0,
+          "dy": 7,
+          "color": "#f28a1c"
+        }
+      }
+    ]
+  },
+  "spec_sha256": "402bddbb705f7ad15b1622c4fc2152bd5b5c758aac73c74ee3611885e8d9a5e8",
+  "sources": [],
+  "proposed_use": "Wingman",
+  "board": "cabinet",
+  "prompt": null,
+  "notes": "Re-set of the chrome script: no script face installed, so a heavy italic stands in, silver with deep cobalt bevel and orange keyline. Crown, shooting star and wing stabilisers stay as art in face.png.",
+  "job_id": "toys/wingman-pilot-duo",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2"
+}

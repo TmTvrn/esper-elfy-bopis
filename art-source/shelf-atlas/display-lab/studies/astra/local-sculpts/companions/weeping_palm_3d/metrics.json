@@ -1,0 +1,113 @@
+{
+  "id": "weeping_palm_3d",
+  "name": "The Weeping Frond",
+  "family": "tide",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "tip": 3,
+    "bend": 12.801436153489492,
+    "sq": 1,
+    "bole": [
+      0,
+      21
+    ],
+    "sway": -6.238451520430048,
+    "flut": 0,
+    "spread": -4.956349189965381,
+    "blink": 0,
+    "bow": {
+      "grip": [
+        22,
+        35.54828602128397
+      ],
+      "aim": -8.34998072888245
+    },
+    "hand": [
+      -5,
+      41.70447979333866,
+      -4
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -32.893280550005,
+      0.10578733945177538,
+      -28.90204181408067
+    ],
+    "hi": [
+      41.80925441871192,
+      111.70361850492513,
+      32.60581054230088
+    ],
+    "origin": [
+      4.45798693435346,
+      0.10578733945177538,
+      1.8518843641101057
+    ],
+    "scale": 111.59783116547335
+  },
+  "nodes": [
+    {
+      "name": "weeping_palm_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "weeping_palm_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3346964934232612,
+      0,
+      -0.27558214056825464
+    ],
+    "max": [
+      0.3346964934232612,
+      1,
+      0.27558214056825464
+    ],
+    "dimensions": [
+      0.6693929868465224,
+      1,
+      0.5511642811365093
+    ]
+  },
+  "sites": [
+    {
+      "key": "paper",
+      "name": "Paper Works",
+      "level": 0,
+      "department": "15",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.868
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "2dcad23302800e0dc42e43448370b1248954c815c13ed71777a9ce52657419ee",
+    "bytes": 208884,
+    "vertices": 11591,
+    "triangles": 11438,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "a2a74747b0c005659b2f633755adc7e10eef56d149f52c5a9e73fd4213868f67",
+    "bytes": 216416,
+    "vertices": 12021,
+    "triangles": 11829,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "1ef18bd4130991534ded846f099f37031b97af81997035a009e11a2a1e3fa4ef",
+    "bytes": 215756,
+    "vertices": 11984,
+    "triangles": 11793,
+    "shellTriangles": 0
+  }
+}

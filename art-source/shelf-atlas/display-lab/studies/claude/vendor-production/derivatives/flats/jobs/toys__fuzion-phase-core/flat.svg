@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="664.80mm" height="349.75mm" viewBox="-15.00 -15.00 664.80 349.75">
+<title>toys/fuzion-phase-core · Phase Core</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="664.80" height="349.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="350.24,-2.64 353.00,-3.00 626.60,-3.00 629.36,-2.64 632.11,-1.50 634.48,0.32 636.30,2.69 637.44,5.44 637.80,8.20 637.80,271.80 637.44,274.56 636.30,277.31 634.48,279.68 632.11,281.50 629.36,282.64 626.60,283.00 353.00,283.00 350.24,282.64 347.49,281.50 345.12,279.68 343.30,277.31 342.16,274.56 341.80,271.80 341.80,8.20 342.16,5.44 343.30,2.69 345.12,0.32 347.49,-1.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3324" />
+  <polygon points="5.44,-2.64 8.20,-3.00 281.80,-3.00 284.56,-2.64 287.31,-1.50 289.68,0.32 291.50,2.69 292.64,5.44 293.00,8.20 293.00,271.80 292.64,274.56 291.50,277.31 289.68,279.68 287.31,281.50 284.56,282.64 281.80,283.00 8.20,283.00 5.44,282.64 2.69,281.50 0.32,279.68 -1.50,277.31 -2.64,274.56 -3.00,271.80 -3.00,8.20 -2.64,5.44 -1.50,2.69 0.32,0.32 2.69,-1.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3324" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-front"><rect x="0" y="0" width="290.00" height="280.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="290.00" height="280.00" /></clipPath></defs>
+<polygon points="350.24,-2.64 353.00,-3.00 626.60,-3.00 629.36,-2.64 632.11,-1.50 634.48,0.32 636.30,2.69 637.44,5.44 637.80,8.20 637.80,271.80 637.44,274.56 636.30,277.31 634.48,279.68 632.11,281.50 629.36,282.64 626.60,283.00 353.00,283.00 350.24,282.64 347.49,281.50 345.12,279.68 343.30,277.31 342.16,274.56 341.80,271.80 341.80,8.20 342.16,5.44 343.30,2.69 345.12,0.32 347.49,-1.50" fill="#16110e" data-role="bleed-flood" />
+<polygon points="5.44,-2.64 8.20,-3.00 281.80,-3.00 284.56,-2.64 287.31,-1.50 289.68,0.32 291.50,2.69 292.64,5.44 293.00,8.20 293.00,271.80 292.64,274.56 291.50,277.31 289.68,279.68 287.31,281.50 284.56,282.64 281.80,283.00 8.20,283.00 5.44,282.64 2.69,281.50 0.32,279.68 -1.50,277.31 -2.64,274.56 -3.00,271.80 -3.00,8.20 -2.64,5.44 -1.50,2.69 0.32,0.32 2.69,-1.50" fill="#16110e" data-role="bleed-flood" />
+<g id="art-front" data-face="front" data-rot="0" transform="translate(145.000 140.000) rotate(0) translate(-145.000 -140.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="290.00" height="280.00" fill="#16110e" data-role="flood" /><g data-role="detail"><image href="../../../faces/toys__fuzion-phase-core/face-2.png" xlink:href="../../../faces/toys__fuzion-phase-core/face-2.png" x="5.00" y="31.07" width="280.00" height="31.86" preserveAspectRatio="none" /></g><g data-role="mark"><image href="../../../faces/toys__fuzion-phase-core/mark.png" xlink:href="../../../faces/toys__fuzion-phase-core/mark.png" x="5.00" y="106.23" width="280.00" height="157.15" preserveAspectRatio="none" /></g></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(489.800 140.000) rotate(0) translate(-145.000 -140.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="290.00" height="280.00" fill="#16110e" data-role="flood" /><g data-role="face"><image href="../../../faces/toys__fuzion-phase-core/face.png" xlink:href="../../../faces/toys__fuzion-phase-core/face.png" x="0.00" y="43.33" width="290.00" height="193.33" preserveAspectRatio="none" /></g></g></g>
+<g id="copy-back" transform="translate(489.80 140.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-62.37" y="101.09" width="124.75" height="22.95" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc357-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc357-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc357-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc357-study-mark-line-1-layers"><use xlink:href="#bc357-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc357-study-mark-line-2-layers"><use xlink:href="#bc357-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="131.82" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.22" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 290×280×30 game mm</tspan></text><text x="0.00" y="-111.61" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.78" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">The Phase Core rides on the rear deck of the hover rover.</tspan><tspan x="0.00" dy="9.73">Lift the cover and watch it turn.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="280.00" height="270.00" style="fill:none;stroke:#2e3192;stroke-width:0.39888;stroke-dasharray:1.9944 1.9944" />
+  <rect x="349.80" y="5.00" width="280.00" height="270.00" style="fill:none;stroke:#2e3192;stroke-width:0.39888;stroke-dasharray:1.9944 1.9944" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M351.03,0.29 L353.20,0.00 L626.40,0.00 L628.57,0.29 L630.60,1.13 L632.34,2.46 L633.67,4.20 L634.51,6.23 L634.80,8.40 L634.80,271.60 L634.51,273.77 L633.67,275.80 L632.34,277.54 L630.60,278.87 L628.57,279.71 L626.40,280.00 L353.20,280.00 L351.03,279.71 L349.00,278.87 L347.26,277.54 L345.93,275.80 L345.09,273.77 L344.80,271.60 L344.80,8.40 L345.09,6.23 L345.93,4.20 L347.26,2.46 L349.00,1.13 L351.03,0.29 M6.23,0.29 L8.40,0.00 L281.60,0.00 L283.77,0.29 L285.80,1.13 L287.54,2.46 L288.87,4.20 L289.71,6.23 L290.00,8.40 L290.00,271.60 L289.71,273.77 L288.87,275.80 L287.54,277.54 L285.80,278.87 L283.77,279.71 L281.60,280.00 L8.40,280.00 L6.23,279.71 L4.20,278.87 L2.46,277.54 L1.13,275.80 L0.29,273.77 L0.00,271.60 L0.00,8.40 L0.29,6.23 L1.13,4.20 L2.46,2.46 L4.20,1.13 L6.23,0.29" style="fill:none;stroke:#e4002b;stroke-width:0.6648" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="156.50,9.50 158.22,9.84 159.68,10.82 160.66,12.28 161.00,14.00 160.66,15.72 159.68,17.18 158.22,18.16 156.50,18.50 133.50,18.50 131.78,18.16 130.32,17.18 129.34,15.72 129.00,14.00 129.34,12.28 130.32,10.82 131.78,9.84 133.50,9.50 139.38,9.50 140.27,8.57 141.31,7.81 142.48,7.26 143.72,6.92 145.00,6.80 146.28,6.92 147.52,7.26 148.69,7.81 149.73,8.57 150.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.79776" data-name="euro_slot" />
+  <polygon points="501.30,9.50 503.02,9.84 504.48,10.82 505.46,12.28 505.80,14.00 505.46,15.72 504.48,17.18 503.02,18.16 501.30,18.50 478.30,18.50 476.58,18.16 475.12,17.18 474.14,15.72 473.80,14.00 474.14,12.28 475.12,10.82 476.58,9.84 478.30,9.50 484.18,9.50 485.07,8.57 486.11,7.81 487.28,7.26 488.52,6.92 489.80,6.80 491.08,6.92 492.32,7.26 493.49,7.81 494.53,8.57 495.42,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.79776" data-name="euro_slot_back" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="308.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/fuzion-phase-core · Phase Core</text>
+  <text x="-11.00" y="319.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=290.0 H=280.0 bubble_depth=None flange=8.0 hang=hole · mm</text>
+  <text x="-11.00" y="330.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+{
+  "id": "ouroboros_engine_3d",
+  "name": "The Tailbiter Engine",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "ouroboros_engine_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ouroboros_engine_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0.0,
+      -0.16995757927182836
+    ],
+    "max": [
+      0.500015259254738,
+      0.7818231757560961,
+      0.16995757927182836
+    ],
+    "dimensions": [
+      1.0,
+      0.7818231757560961,
+      0.3399151585436567
+    ]
+  },
+  "sites": [
+    {
+      "key": "rally",
+      "name": "Rail Rally",
+      "level": 0,
+      "department": "27",
+      "count": 3,
+      "pickable": 2,
+      "max": 0.694
+    }
+  ],
+  "original": {
+    "sha256": "f6e6a9da322c5c838af15e8db9fa42624c8ea7d7381f1a245214ce195bbf86b7",
+    "bytes": 29352,
+    "triangles": 1690,
+    "vertices": 1504,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "a05df04234362e9b5f92e1ad7df7ad025ed586d0efe2a710a3f0b571fdaa3687",
+    "bytes": 34936,
+    "triangles": 2008,
+    "vertices": 1811,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "8e49645d821fcee7001881054862d082380458faac9733a05b67d017d830a0fa",
+    "bytes": 33424,
+    "triangles": 1918,
+    "vertices": 1730,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

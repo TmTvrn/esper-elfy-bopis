@@ -79,6 +79,8 @@ export function brickWindow(kit){
   brick(x,.511,3,blue)
   brick(-.184,.084,6,red)
   brick(-.183,.218,6,gold)
+  // A cap tile bridges the studs under the stack and both boots.
+  box(-.184,.362,.336,.9,.026,.478,lemon)
   figure('silt_mender',-.204,.375,.346,.824,.045)
   // Safety-yellow press at the right freezes with a brick on the plunger.
   box(.463,1.135,.143,.135,.432,.139,gold)
@@ -106,7 +108,9 @@ export function marbleWindow(kit){
   }
   for(const i of [0,3,6,10,14,17]){
     const [x,y]=rail[i]
-    disk(x,y-.042,.253,.158,blue,.39)
+    // The bottom pin of the turn sits beneath Plumb's gold platform.
+    if(i===10)disk(x,y-.082,.253,.082,blue,.39)
+    else disk(x,y-.042,.253,.158,blue,.39)
     ball(x,y-.042,.563,.053,lemon)
   }
   disk(.323,1.168,.066,.803,jade)
@@ -199,7 +203,7 @@ export function bubbleWindow(kit){
     ball(x,y,.36,.084,i%2?mint:sky)
     ball(x-.011,y+.017,.397,.021,paper)
   }
-  figure('tidebauble',.446,.187,.353,.497,-.34)
+  figure('tidebauble',.446,.1835,.385,.497,-.34)
   logo('bubbles',.417,.988,.509,1.206,.458)
 }
 
@@ -223,10 +227,12 @@ export function keyWindow(kit){
     }
   }
   box(0,1.228,.173,.087,.324,.081,gold)
-  put('rod',0,.235,.36,.787,.305,.486,red)
-  for(const y of [.113,.376])put('rod',0,y,.36,.846,.055,.5,gold)
-  for(let i=-3;i<=3;i++)box(i*.083,.248,.581-.008*i*i,.029,.219,.03,paper,0,0,i%2?.41:-.41)
-  figure('windup_envoy',0,.404,.341,.636,-.211)
+  // Clear the clock behind both versions of the winding key.
+  const drum=.373
+  put('rod',0,.235,drum,.787,.305,.438,red)
+  for(const y of [.113,.376])put('rod',0,y,drum,.846,.055,.458,gold)
+  for(let i=-3;i<=3;i++)box(i*.083,.248,drum+.204-.008*i*i,.029,.219,.03,paper,0,0,i%2?.41:-.41)
+  figure('windup_envoy',0,.404,drum-.007,.46,-.211)
   logo('clockshop',0,1.807,.397,1.466,.483)
 }
 
@@ -268,7 +274,7 @@ export function bedtimeWindow(kit){
   put('rod',0,.146,.306,1.285,.128,.488,plum)
   put('rod',0,.21,.306,1.307,.045,.511,gold)
   for(let i=-2;i<=2;i++){
-    const x=i*.238,y=.247+.021*(i%2)
+    const x=i*.238,y=.236+.012*(i%2)
     put('bead',x,y,.309,.39,.178,.462,pink)
     put('bead',x,y+.044,.328,.384,.148,.456,paper)
   }
@@ -277,6 +283,7 @@ export function bedtimeWindow(kit){
   disk(0,.174,.605,.083,lemon)
   // Angle the single eye to the right-hand approach and bring the
   // flask forward enough to clear the back of the miniature night sky.
+  put('rod',-.011,.356,.351,.68,.026,.462,lilac)
   figure('nod_corker',-.011,.369,.381,.699,-.111)
   logo('cuddle',0,1.805,.421,1.522,.482)
 }

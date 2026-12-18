@@ -1,0 +1,19 @@
+ChatGPT Images · original generation
+Job · retail/sipzip-in-use
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene-bottles.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/bubble_wisp.jpg
+art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-bottle-lineup.png
+
+Prompt
+Create a single landscape 3:2 studio campaign image for SipZip reusable bottles. Borrow the confident side glance, coral sunglasses, chartreuse rib knit and pink bottle held to the mouth from the saturated bottle scene. Use the wavy ivory portrait opening from the other scene. Cast an original nonhuman resident of the Wonder Wheel.
+
+She gathers rain in the high open curl of her turquoise crest. A central viewing lens sits between two smaller pressure lenses, all protected by a single curved translucent coral visor with three distinct openings. The knit collar wraps around the base of her crest. One hand with three flexible pads curls around a broad frosted grip running diagonally across a transparent fuchsia bottle. Show the bent spout actually touching the little sipping valve just below her central lens. Keep a clear gap between the bottle and the visor. Let the waterline catch the warm light. Use the gray-background study to understand the lively reflections and curved grip. Invent a distinct resident with a confident silhouette, free of human facial anatomy, Earth animal features or gray alien clichés.
+
+Give the portrait the right two thirds of the frame. Show the full bottle from spout to rounded base. Match the supplied tubular “SipZip” wordmark closely at upper left on deep plum. Let a large glossy blue zigzag tube run into the bottom edge. Keep the face, grip and brand readable at a distance. Output the flat sign face, with no extra text, interface, claims, price badges or physical frame.
+
+The fifth image is the ACTUAL same brand bottle family sign just released. Keep the middle pink flask, frosted ribbed diagonal grip, fuchsia lid, water and curled nozzle from this final image. The figure takes after the shimmering flexible bubble anatomy in image 4, a living current, with three floating pink spherical pressure lenses behind her salmon visor, and flexible turquoise arm. Leafy green rim lighting on the lower edges of the knit. Great attitude expressed through a precise tilt of the head, a wink of a lens, a flare in the knit. The resident only has those three lenses coming off a crest of luminous wet turquoise. The whole campaign lives in the confident otherworldly culture of BOPIS. Polished, rich, glossy studio print.
+
+Original master · 1536 × 1024 px · native, no upscaling

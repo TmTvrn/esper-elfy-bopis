@@ -1,0 +1,64 @@
+{
+  "name": "junk-ops-cloud-stack",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-cloud-stack.txt",
+    "proposed_use": "Pop Ops · Cloud Stack",
+    "notes": "Cracked ivory POP, red OPS (the star counter is a die detail left to the art), cream CLOUD STACK rail."
+  },
+  "canvas": [
+    760,
+    300
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#24262b",
+    "rx": 22
+  },
+  "lines": [
+    {
+      "text": "POP",
+      "x": 372,
+      "y": 170,
+      "anchor": "end",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 168,
+      "tracking": -0.01,
+      "case": "upper",
+      "fill": "#eee4cc",
+      "outline": {
+        "color": "#16171a",
+        "width": 10
+      }
+    },
+    {
+      "text": "OPS",
+      "x": 392,
+      "y": 170,
+      "anchor": "start",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 168,
+      "tracking": -0.01,
+      "case": "upper",
+      "fill": "#d8261e",
+      "outline": {
+        "color": "#16171a",
+        "width": 10
+      }
+    },
+    {
+      "text": "Cloud Stack",
+      "x": 380,
+      "y": 258,
+      "anchor": "middle",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 54,
+      "tracking": 0.12,
+      "case": "upper",
+      "fill": "#efe4c8"
+    }
+  ]
+}

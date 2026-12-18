@@ -1,0 +1,44 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#24182f",
+    "rx": 24
+  },
+  "lines": [
+    {
+      "text": "PHANTOM",
+      "size": 110,
+      "fill": "#fbf3ff",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "outline": {
+        "color": "#5b2370",
+        "width": 8
+      }
+    },
+    {
+      "text": "PICNIC",
+      "size": 110,
+      "fill": "#ff6f91",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "outline": {
+        "color": "#3a1238",
+        "width": 8
+      }
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Phantom Picnic",
+    "notes": "Simplified high-contrast shelf lockup. Busy gingham lettering turned to noise below about 80 px.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark.png"
+    ]
+  }
+}

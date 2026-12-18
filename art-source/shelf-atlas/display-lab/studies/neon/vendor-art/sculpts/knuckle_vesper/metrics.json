@@ -1,0 +1,672 @@
+{
+  "asset": "knuckle_vesper",
+  "display_name": "Knuckle Vesper",
+  "gallery_source": 534,
+  "category": "titans",
+  "model": "knuckle_vesper",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "knuckle_vesper",
+  "expected_assemblies": 1,
+  "triangles": 2182,
+  "raw_gltf_vertices": 2100,
+  "welded_1e5_vertices": 1173,
+  "welded_1e5_connected_shells": 42,
+  "materials": 1,
+  "material_names": [
+    "M_KnuckleVesper"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "knuckle_vesper",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.29849,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.29849,
+    0.888503
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.596981,
+    0.888503
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shelf_max_m": 0.986,
+  "welded_topology": {
+    "welded_verts": 1173,
+    "welded_shells": 42,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.623521,
+    "min_dot_corner": 0.136918,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2080928,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/knuckle_vesper/knuckle_vesper.glb",
+      "  2182 triangles, 2100 positions, 2100 normals, 2100 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.29849] to [0.5, 0.888503, 0.29849], size [1, 0.888503, 0.596981]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS knuckle_vesper 2182 triangles 42 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_loop_triangles": 5488,
+    "new_triangles": 2182,
+    "triangle_reduction_pct": 60.24,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.5051,
+      0.7676
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.596981,
+      0.888503
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "stone_head_mask",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0031468,
+      "rect": [
+        0.01,
+        0.76,
+        0.244,
+        0.99
+      ]
+    },
+    {
+      "name": "horn_c",
+      "role": "stone_horn",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002433,
+      "rect": [
+        0.011,
+        0.6723,
+        0.12,
+        0.739
+      ]
+    },
+    {
+      "name": "horn_l",
+      "role": "stone_horn",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002125,
+      "rect": [
+        0.134,
+        0.6723,
+        0.243,
+        0.739
+      ]
+    },
+    {
+      "name": "horn_r",
+      "role": "stone_horn",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001907,
+      "rect": [
+        0.257,
+        0.6723,
+        0.366,
+        0.739
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "stone_body",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0286438,
+      "rect": [
+        0.258,
+        0.76,
+        0.49,
+        0.99
+      ]
+    },
+    {
+      "name": "trap_l",
+      "role": "stone_body",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0039092,
+      "rect": [
+        0.38,
+        0.6723,
+        0.489,
+        0.739
+      ]
+    },
+    {
+      "name": "trap_r",
+      "role": "stone_body",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.002381,
+      "rect": [
+        0.011,
+        0.5917,
+        0.12,
+        0.6583
+      ]
+    },
+    {
+      "name": "neck_rope",
+      "role": "hemp_rope",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0003696,
+      "rect": [
+        0.134,
+        0.5917,
+        0.243,
+        0.6583
+      ]
+    },
+    {
+      "name": "pouch_0",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.257,
+        0.5917,
+        0.366,
+        0.6583
+      ]
+    },
+    {
+      "name": "pouch_1",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.38,
+        0.5917,
+        0.489,
+        0.6583
+      ]
+    },
+    {
+      "name": "pouch_2",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.011,
+        0.511,
+        0.12,
+        0.5777
+      ]
+    },
+    {
+      "name": "pouch_3",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.134,
+        0.511,
+        0.243,
+        0.5777
+      ]
+    },
+    {
+      "name": "pouch_4",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.257,
+        0.511,
+        0.366,
+        0.5777
+      ]
+    },
+    {
+      "name": "pouch_5",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000128,
+      "rect": [
+        0.38,
+        0.511,
+        0.489,
+        0.5777
+      ]
+    },
+    {
+      "name": "arm_r_up",
+      "role": "stone_body",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.007506,
+      "rect": [
+        0.511,
+        0.882,
+        0.62,
+        0.989
+      ]
+    },
+    {
+      "name": "fist_r",
+      "role": "bandage_wrap",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0089065,
+      "rect": [
+        0.757,
+        0.882,
+        0.866,
+        0.989
+      ]
+    },
+    {
+      "name": "knuck_r0",
+      "role": "stone_knuckle",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006065,
+      "rect": [
+        0.511,
+        0.761,
+        0.62,
+        0.868
+      ]
+    },
+    {
+      "name": "knuck_r1",
+      "role": "stone_knuckle",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005212,
+      "rect": [
+        0.634,
+        0.761,
+        0.743,
+        0.868
+      ]
+    },
+    {
+      "name": "knuck_r2",
+      "role": "stone_knuckle",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003353,
+      "rect": [
+        0.757,
+        0.761,
+        0.866,
+        0.868
+      ]
+    },
+    {
+      "name": "flame_0",
+      "role": "crimson_flame",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.000642,
+      "rect": [
+        0.511,
+        0.632,
+        0.62,
+        0.739
+      ]
+    },
+    {
+      "name": "flame_1",
+      "role": "crimson_flame",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.000797,
+      "rect": [
+        0.634,
+        0.632,
+        0.743,
+        0.739
+      ]
+    },
+    {
+      "name": "flame_2",
+      "role": "crimson_flame",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0005758,
+      "rect": [
+        0.757,
+        0.632,
+        0.866,
+        0.739
+      ]
+    },
+    {
+      "name": "flame_3",
+      "role": "crimson_flame",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0004402,
+      "rect": [
+        0.88,
+        0.632,
+        0.989,
+        0.739
+      ]
+    },
+    {
+      "name": "arm_l_up",
+      "role": "stone_body",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0049594,
+      "rect": [
+        0.634,
+        0.882,
+        0.743,
+        0.989
+      ]
+    },
+    {
+      "name": "fist_l",
+      "role": "bandage_wrap",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0040725,
+      "rect": [
+        0.88,
+        0.882,
+        0.989,
+        0.989
+      ]
+    },
+    {
+      "name": "knuck_l0",
+      "role": "stone_knuckle",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002727,
+      "rect": [
+        0.88,
+        0.761,
+        0.989,
+        0.868
+      ]
+    },
+    {
+      "name": "knuck_l1",
+      "role": "stone_knuckle",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002228,
+      "rect": [
+        0.88,
+        0.511,
+        0.989,
+        0.618
+      ]
+    },
+    {
+      "name": "flame_4",
+      "role": "crimson_flame",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0007103,
+      "rect": [
+        0.511,
+        0.511,
+        0.62,
+        0.618
+      ]
+    },
+    {
+      "name": "flame_5",
+      "role": "crimson_flame",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.000388,
+      "rect": [
+        0.634,
+        0.511,
+        0.743,
+        0.618
+      ]
+    },
+    {
+      "name": "flame_6",
+      "role": "crimson_flame",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002722,
+      "rect": [
+        0.757,
+        0.511,
+        0.866,
+        0.618
+      ]
+    },
+    {
+      "name": "sash_belt",
+      "role": "cream_sash",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0031788,
+      "rect": [
+        0.258,
+        0.258,
+        0.49,
+        0.49
+      ]
+    },
+    {
+      "name": "sash_knot",
+      "role": "cream_sash",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0005276,
+      "rect": [
+        0.011,
+        0.132,
+        0.243,
+        0.239
+      ]
+    },
+    {
+      "name": "sash_front",
+      "role": "cream_sash",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.000717,
+      "rect": [
+        0.257,
+        0.132,
+        0.489,
+        0.239
+      ]
+    },
+    {
+      "name": "sash_tail_0",
+      "role": "cream_sash",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0005406,
+      "rect": [
+        0.011,
+        0.011,
+        0.243,
+        0.118
+      ]
+    },
+    {
+      "name": "sash_tail_1",
+      "role": "cream_sash",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0007011,
+      "rect": [
+        0.257,
+        0.011,
+        0.489,
+        0.118
+      ]
+    },
+    {
+      "name": "hip_sack",
+      "role": "relic_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0059814,
+      "rect": [
+        0.01,
+        0.258,
+        0.244,
+        0.49
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "stone_body",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0057735,
+      "rect": [
+        0.511,
+        0.257,
+        0.661,
+        0.489
+      ]
+    },
+    {
+      "name": "hoof_r0",
+      "role": "stone_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003099,
+      "rect": [
+        0.839,
+        0.257,
+        0.989,
+        0.489
+      ]
+    },
+    {
+      "name": "hoof_r1",
+      "role": "stone_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003099,
+      "rect": [
+        0.511,
+        0.011,
+        0.661,
+        0.243
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "stone_body",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0048249,
+      "rect": [
+        0.675,
+        0.257,
+        0.825,
+        0.489
+      ]
+    },
+    {
+      "name": "hoof_l0",
+      "role": "stone_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003099,
+      "rect": [
+        0.675,
+        0.011,
+        0.825,
+        0.243
+      ]
+    },
+    {
+      "name": "hoof_l1",
+      "role": "stone_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003099,
+      "rect": [
+        0.839,
+        0.011,
+        0.989,
+        0.243
+      ]
+    }
+  ]
+}

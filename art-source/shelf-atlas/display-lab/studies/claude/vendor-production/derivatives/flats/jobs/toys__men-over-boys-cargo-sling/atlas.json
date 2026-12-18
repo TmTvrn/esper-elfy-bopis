@@ -1,0 +1,232 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.svg",
+   "sha256": "bfe65c00d0c0a02a95aa451666fc09ce616054224830f7a6004b18e8fd62e41d",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
+   "sha256": "7bea3cba0bac8feab3ee52eda4cfe2c8e186486f723558fd0538afd261e13c83",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face.png",
+   "sha256": "c347ceea13f7430e7ffcba9b7e99a42c82d7720a6b1b4bfea4a32f998f123740",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "0a3d9e26200c7088b90dbfff22de9c1646bbfee290e3bf981f681be23ed056c3",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.0847,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.085 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    750
+   ],
+   "size_mm": [
+    240.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.248047,
+    0.370117
+   ],
+   "uv_gl": [
+    0.003906,
+    0.629883,
+    0.248047,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    524,
+    8,
+    1001,
+    750
+   ],
+   "size_mm": [
+    480.0,
+    360.0
+   ],
+   "uv": [
+    0.255859,
+    0.003906,
+    0.744629,
+    0.370117
+   ],
+   "uv_gl": [
+    0.255859,
+    0.629883,
+    0.744629,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    774,
+    500,
+    750
+   ],
+   "size_mm": [
+    240.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.37793,
+    0.248047,
+    0.744141
+   ],
+   "uv_gl": [
+    0.003906,
+    0.255859,
+    0.248047,
+    0.62207
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    524,
+    774,
+    1001,
+    750
+   ],
+   "size_mm": [
+    480.0,
+    360.0
+   ],
+   "uv": [
+    0.255859,
+    0.37793,
+    0.744629,
+    0.744141
+   ],
+   "uv_gl": [
+    0.255859,
+    0.255859,
+    0.744629,
+    0.62207
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1540,
+    1001,
+    500
+   ],
+   "size_mm": [
+    480.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.751953,
+    0.492676,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.492676,
+    0.248047
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1025,
+    1540,
+    1001,
+    500
+   ],
+   "size_mm": [
+    480.0,
+    240.0
+   ],
+   "uv": [
+    0.500488,
+    0.751953,
+    0.989258,
+    0.996094
+   ],
+   "uv_gl": [
+    0.500488,
+    0.003906,
+    0.989258,
+    0.248047
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 480.0,
+   "H": 360.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json#dieline",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:46Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

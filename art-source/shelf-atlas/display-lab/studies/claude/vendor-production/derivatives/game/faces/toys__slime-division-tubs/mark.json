@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Ready-made slime",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/mark.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "217d4cc610b917164cf2feaaa5caf1a30780e54f2ce6a0b3e80bee3056989df8",
+    "bytes": 120482,
+    "width": 317,
+    "height": 173,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 113592,
+      "sha256": "583349226d717d7176d1c86b8e9eaafce80b2fadc934c943d424c30fe2f4514e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        232,
+        1024,
+        559
+      ],
+      "uv": [
+        0.0,
+        0.227539,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.545898
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 709822,
+      "sha256": "5f75fb122901990ccaedea04efde5c5367c683c74366c4c3074ca33686fc5e56",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        232,
+        1024,
+        559
+      ],
+      "uv": [
+        0.0,
+        0.227539,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.545898
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 52394,
+      "sha256": "43f41f4caef88f71c7dce9d35572eb38168638ab92bde49f76173debb61581ff",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        116,
+        512,
+        279
+      ],
+      "uv": [
+        0.0,
+        0.228516,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.544922
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    317,
+    173
+  ],
+  "job_id": "toys/slime-division-tubs",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/mark.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "hideout",
+    "note": "Three twin-tub packs below the specimen line."
+  }
+}

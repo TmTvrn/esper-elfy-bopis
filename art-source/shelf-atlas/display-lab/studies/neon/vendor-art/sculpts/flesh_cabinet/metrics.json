@@ -1,0 +1,542 @@
+{
+  "asset": "flesh_cabinet",
+  "model": "flesh_cabinet",
+  "gallery_id": 1,
+  "collection": "Cabinet",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "flesh_cabinet",
+  "expected_assemblies": 1,
+  "triangles": 2540,
+  "raw_gltf_vertices": 2169,
+  "welded_1e5_vertices": 1332,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_FleshCabinet"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "flesh_cabinet",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.201278,
+    -0.182952,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.201278,
+    0.182952,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.402556,
+    0.365905,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1332,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.866113,
+    "min_dot_corner": 0.733175,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3139804,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/flesh_cabinet/flesh_cabinet.glb",
+      "  2540 triangles, 2169 positions, 2169 normals, 2169 UV0",
+      "  Mesh-local XYZ [-0.201278, 0, -0.182952] to [0.201278, 1, 0.182952], size [0.402556, 1, 0.365905]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS flesh_cabinet 2540 triangles 32 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3801,
+    "original_packed_triangles": 3801,
+    "new_triangles": 2540,
+    "reduction_vs_raw_pct": 33.18,
+    "reduction_vs_packed_pct": 33.18,
+    "original_dims_blender_xyz": [
+      0.3904,
+      0.3818,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.402556,
+      0.365905,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "cabinet_back",
+      "role": "flesh_back",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.0499278,
+      "rect": [
+        0.012,
+        0.62,
+        0.342,
+        0.988
+      ]
+    },
+    {
+      "name": "cabinet_door_l",
+      "role": "flesh_door",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0175032,
+      "rect": [
+        0.358,
+        0.62,
+        0.665,
+        0.988
+      ]
+    },
+    {
+      "name": "cabinet_door_r",
+      "role": "flesh_door",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0175028,
+      "rect": [
+        0.681,
+        0.62,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "gullet_meat",
+      "role": "gullet_wet",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0058257,
+      "rect": [
+        0.23,
+        0.388,
+        0.376,
+        0.482
+      ]
+    },
+    {
+      "name": "gum_ridge_l",
+      "role": "raw_gum",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0006672,
+      "rect": [
+        0.392,
+        0.498,
+        0.514,
+        0.604
+      ]
+    },
+    {
+      "name": "gum_ridge_r",
+      "role": "raw_gum",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0006672,
+      "rect": [
+        0.392,
+        0.388,
+        0.514,
+        0.482
+      ]
+    },
+    {
+      "name": "eye_socket",
+      "role": "raw_gum",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.0004834,
+      "rect": [
+        0.23,
+        0.498,
+        0.376,
+        0.604
+      ]
+    },
+    {
+      "name": "eyeball",
+      "role": "bloodshot_eye",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0004583,
+      "rect": [
+        0.012,
+        0.388,
+        0.214,
+        0.604
+      ]
+    },
+    {
+      "name": "tooth_l0",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.37e-05,
+      "rect": [
+        0.019,
+        0.289,
+        0.1677,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l1",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.19e-05,
+      "rect": [
+        0.1817,
+        0.289,
+        0.3303,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l2",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.07e-05,
+      "rect": [
+        0.3443,
+        0.289,
+        0.493,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l3",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.83e-05,
+      "rect": [
+        0.507,
+        0.289,
+        0.6557,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l4",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.3e-05,
+      "rect": [
+        0.6697,
+        0.289,
+        0.8183,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l5",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.37e-05,
+      "rect": [
+        0.8323,
+        0.289,
+        0.981,
+        0.365
+      ]
+    },
+    {
+      "name": "tooth_l6",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.01e-05,
+      "rect": [
+        0.019,
+        0.199,
+        0.1677,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_l7",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.3e-05,
+      "rect": [
+        0.1817,
+        0.199,
+        0.3303,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_l8",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.44e-05,
+      "rect": [
+        0.3443,
+        0.199,
+        0.493,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_l9",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.63e-05,
+      "rect": [
+        0.507,
+        0.199,
+        0.6557,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_r0",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.59e-05,
+      "rect": [
+        0.6697,
+        0.199,
+        0.8183,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_r1",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.46e-05,
+      "rect": [
+        0.8323,
+        0.199,
+        0.981,
+        0.275
+      ]
+    },
+    {
+      "name": "tooth_r2",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.33e-05,
+      "rect": [
+        0.019,
+        0.109,
+        0.1677,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r3",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.01e-05,
+      "rect": [
+        0.1817,
+        0.109,
+        0.3303,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r4",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.37e-05,
+      "rect": [
+        0.3443,
+        0.109,
+        0.493,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r5",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.3e-05,
+      "rect": [
+        0.507,
+        0.109,
+        0.6557,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r6",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.83e-05,
+      "rect": [
+        0.6697,
+        0.109,
+        0.8183,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r7",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.05e-05,
+      "rect": [
+        0.8323,
+        0.109,
+        0.981,
+        0.185
+      ]
+    },
+    {
+      "name": "tooth_r8",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.16e-05,
+      "rect": [
+        0.019,
+        0.019,
+        0.1677,
+        0.095
+      ]
+    },
+    {
+      "name": "tooth_r9",
+      "role": "molar_tooth",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.38e-05,
+      "rect": [
+        0.1817,
+        0.019,
+        0.3303,
+        0.095
+      ]
+    },
+    {
+      "name": "leg_0",
+      "role": "flesh_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007645,
+      "rect": [
+        0.53,
+        0.498,
+        0.748,
+        0.604
+      ]
+    },
+    {
+      "name": "leg_1",
+      "role": "flesh_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007645,
+      "rect": [
+        0.764,
+        0.498,
+        0.982,
+        0.604
+      ]
+    },
+    {
+      "name": "leg_2",
+      "role": "flesh_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007645,
+      "rect": [
+        0.53,
+        0.388,
+        0.748,
+        0.482
+      ]
+    },
+    {
+      "name": "leg_3",
+      "role": "flesh_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007645,
+      "rect": [
+        0.764,
+        0.388,
+        0.982,
+        0.482
+      ]
+    }
+  ]
+}

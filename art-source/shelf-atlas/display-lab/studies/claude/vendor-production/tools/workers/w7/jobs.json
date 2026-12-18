@@ -1,0 +1,476 @@
+{
+ "retail/stem-soil-canopy": {
+  "id": "retail/stem-soil-canopy",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Root to canopy",
+  "cards": [
+   "plants/stem-soil-logo.png/retail/stem-soil-canopy"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/stem-soil-canopy.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/stem-soil/stem-soil-logo.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-logo.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-scene.png",
+   "art-source/shelf-atlas/display-lab/casting/refs/potbloom.jpg",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-scene.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "09-storefronts-signage-env",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_meta.json",
+    "width": 1344,
+    "height": 756,
+    "qa": "approved"
+   }
+  ],
+  "stage": "placed",
+  "evidence": "?shot=canopy",
+  "note": "Branching structure with opening seed chambers and a hand-scale matching sample at Little Wild.",
+  "position": 1,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg"
+ },
+ "gear/yard-solutions-turning-tree": {
+  "id": "gear/yard-solutions-turning-tree",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Stillgrove \u00b7 Turning Tree",
+  "cards": [
+   "garden/yard-solutions-logo.png/gear/yard-solutions-turning-tree"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/yard-solutions-turning-tree.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/yard-solutions/yard-solutions-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 2,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg"
+ },
+ "toys/earth-love-rootlight": {
+  "id": "toys/earth-love-rootlight",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "nursery",
+  "title": "Rootlight",
+  "cards": [
+   "nursery/earth-love-logo.png/toys/earth-love-rootlight"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/earth-love-rootlight.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/earth-love/earth-love-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_meta.json",
+    "width": 864,
+    "height": 1152,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 3,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg"
+ },
+ "toys/juanitos-furrow": {
+  "id": "toys/juanitos-furrow",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "nursery",
+  "title": "Stillgrove \u00b7 Furrow",
+  "cards": [
+   "nursery/juanitos-logo.png/toys/juanitos-furrow"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/juanitos-furrow.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/juanitos/juanitos-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 4,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg"
+ },
+ "toys/noahs-ark-terrace": {
+  "id": "toys/noahs-ark-terrace",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "nursery",
+  "title": "Drifting Terrace",
+  "cards": [
+   "nursery/noahs-ark-logo.png/toys/noahs-ark-terrace"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/noahs-ark-terrace.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/noahs-ark/noahs-ark-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 5,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg"
+ },
+ "toys/relax-ripple": {
+  "id": "toys/relax-ripple",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "nursery",
+  "title": "Stillgrove \u00b7 Ripple",
+  "cards": [
+   "nursery/relax-plumbing-logo.png/toys/relax-ripple"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/relax-ripple.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/relax-plumbing/relax-plumbing-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 6,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg"
+ },
+ "toys/spartan-pod-guard": {
+  "id": "toys/spartan-pod-guard",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "nursery",
+  "title": "Pod Guard \u00b7 Seed Duty",
+  "cards": [
+   "nursery/spartan-logo.png/toys/spartan-pod-guard"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/spartan-pod-guard.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/spartan/spartan-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 7,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg"
+ },
+ "gear/garden-eden": {
+  "id": "gear/garden-eden",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Garden Eden terrace",
+  "cards": [
+   "plants/garden-eden-logo-path.png/gear/garden-eden"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/garden-eden.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/garden-eden/garden-eden-logo-path.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/garden-eden/garden-eden-logo-bed.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_meta.json",
+    "width": 1152,
+    "height": 864,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 8,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg"
+ },
+ "gear/plant-room-trail-display": {
+  "id": "gear/plant-room-trail-display",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Specimen window",
+  "cards": [
+   "plants/plant-room-scene.png/gear/plant-room-trail-display"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/plant-room-trail-display.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-logo.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-scene.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zipzap-camp-goods/zipzap-camp-goods-scene.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_meta.json",
+    "width": 864,
+    "height": 1152,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 9,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg"
+ },
+ "gear/tom-neff-tile-mist-alcove": {
+  "id": "gear/tom-neff-tile-mist-alcove",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Misting alcove",
+  "cards": [
+   "plants/tom-neff-tile-logo.png/gear/tom-neff-tile-mist-alcove"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/tom-neff-tile-mist-alcove.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tom-neff-tile/tom-neff-tile-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Neon",
+    "lane": "04-gardening-plants-ecosystems",
+    "image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.txt",
+    "meta": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_meta.json",
+    "width": 1248,
+    "height": 832,
+    "qa": "approved"
+   }
+  ],
+  "stage": "master",
+  "position": 10,
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg"
+ },
+ "gear/vibrance-balance-tree": {
+  "id": "gear/vibrance-balance-tree",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Balance tree",
+  "cards": [
+   "plants/vibrance-logo.png/gear/vibrance-balance-tree"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/vibrance-balance-tree.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/vibrance/vibrance-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.txt"
+   }
+  ],
+  "stage": "master",
+  "position": 11,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png"
+ },
+ "retail/tulip-turbo-seed-race": {
+  "id": "retail/tulip-turbo-seed-race",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "plants",
+  "title": "Bloom Turbo",
+  "cards": [
+   "plants/tulip-turbo-scene.png/retail/tulip-turbo-seed-race"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/tulip-turbo-seed-race.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tulip-turbo/tulip-turbo-logo.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tulip-turbo/tulip-turbo-scene.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.txt"
+   }
+  ],
+  "stage": "master",
+  "position": 12,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png"
+ },
+ "gear/abes-habitat-tiles": {
+  "id": "gear/abes-habitat-tiles",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Archways tiles",
+  "cards": [
+   "garden/abes-logo.png/gear/abes-habitat-tiles"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/abes-habitat-tiles.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/abes/abes-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.txt"
+   }
+  ],
+  "stage": "placed",
+  "evidence": "?shot=terrain",
+  "note": "Tiles and an arch above the two paths of the orange scout.",
+  "position": 13,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png"
+ },
+ "gear/elk-and-bear-garden-kit": {
+  "id": "gear/elk-and-bear-garden-kit",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Stillgrove \u00b7 Lantern Terrace",
+  "cards": [
+   "garden/elk-and-bear-logo.png/gear/elk-and-bear-garden-kit"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/elk-and-bear-garden-kit.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/elk-and-bear/elk-and-bear-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.txt"
+   }
+  ],
+  "stage": "placed",
+  "evidence": "?shot=terrain",
+  "note": "Lantern Terrace pack underneath the grove.",
+  "position": 14,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png"
+ },
+ "gear/hanson-field-cart": {
+  "id": "gear/hanson-field-cart",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Field cart",
+  "cards": [
+   "garden/hanson-logo.png/gear/hanson-field-cart"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/hanson-field-cart.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hanson/hanson-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.txt"
+   }
+  ],
+  "stage": "placed",
+  "evidence": "?shot=terrain",
+  "note": "Field Cart on the right side of the adventure case.",
+  "position": 15,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png"
+ },
+ "gear/mudberry-garden-club-clay-letters": {
+  "id": "gear/mudberry-garden-club-clay-letters",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Clay letter bed",
+  "cards": [
+   "garden/mudberry-garden-club-logo.png/gear/mudberry-garden-club-clay-letters"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/mudberry-garden-club-clay-letters.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mudberry-garden-club/mudberry-garden-club-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.txt"
+   }
+  ],
+  "stage": "master",
+  "position": 16,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png"
+ },
+ "gear/neat-and-green-flock-roller": {
+  "id": "gear/neat-and-green-flock-roller",
+  "owner": "N4",
+  "processor": "Claude",
+  "board": "garden",
+  "title": "Reversible flock roller",
+  "cards": [
+   "garden/neat-and-green-logo.png/gear/neat-and-green-flock-roller"
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/neat-and-green-flock-roller.txt",
+  "inputs": [
+   "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/neat-and-green/neat-and-green-logo.png"
+  ],
+  "masters": [
+   {
+    "studio": "Astra",
+    "image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.txt"
+   }
+  ],
+  "stage": "master",
+  "position": 17,
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png"
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "retail/lunar-vine-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "tool": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png"
+  ],
+  "status": "ready",
+  "worker": "W10"
+}

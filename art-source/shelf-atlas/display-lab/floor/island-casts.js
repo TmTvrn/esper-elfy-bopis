@@ -35,7 +35,8 @@ function mixers({box,disk,bead,ball,figure}){
   disk(.754,4.146,-.347,.089,.731,.089,mint,half)
   disk(.754,4.058,.013,.101,.225,.101,jade)
   disk(.754,3.955,.013,.162,.085,.162,plum)
-  for(let i=0;i<3;i++)bead(.754,3.898-i*.126,.013,.072,.114-i*.018,.072,lime)
+  // Leave daylight between the last drop and Vesselwraith's stopper.
+  for(let i=0;i<3;i++)bead(.754,3.898-i*.098,.013,.072,.084-i*.018,.072,lime)
   box(.893,y-.06,-.374,1.696,.12,1.39,plum)
   box(.893,y-.015,-.374,1.7,.031,1.391,mint)
   disk(.316,y+.04,-.244,.478,.08,.416,jade)
@@ -46,7 +47,7 @@ function mixers({box,disk,bead,ball,figure}){
   disk(.754,y+.116,.016,.511,.232,.512,jade)
   disk(.754,y+.223,.016,.563,.082,.563,plum)
   disk(.754,y+.268,.016,.499,.045,.499,lime)
-  figure('flask_imp',.754,y+.289,.016,.442,.09)
+  figure('flask_imp',.754,y+.291,.016,.442,.09)
   for(let i=0;i<7;i++){
     const a=(i-3)*.469,x=.754+Math.sin(a)*.233,z=.016+Math.cos(a)*.233
     const drop=[.168,.312,.182,.436,.257,.191,.374][i]
@@ -54,7 +55,9 @@ function mixers({box,disk,bead,ball,figure}){
     if(i%2===0)ball(x,y+.361+.062*(i%3),z,.047,mint)
   }
   // Chew's enormous cherry fist has hitched a ride on the jar's hand.
-  bead(-.192,3.939,.078,.457,.128,.356,lime)
+  // A flat pool on the rounded palm seats both sets of gummy feet.
+  bead(-.192,3.924,.078,.457,.107,.356,lime)
+  disk(-.192,3.974,.078,.419,.024,.343,lime)
   figure('chew',-.192,3.986,.078,.473,.146)
   // Loose samples sit on coloured puddles beside the take-home jars.
   for(const [id,x,z,s,a,c,lift] of [
@@ -63,7 +66,9 @@ function mixers({box,disk,bead,ball,figure}){
   ]){
     disk(x,h+lift*.5,z,.411,lift,.381,jade)
     bead(x,h+lift+.039,z,.483,.075,.364,plum)
-    bead(x,h+lift+.063,z,.449,.054,.321,c)
+    // Keep a lip of rounded slime below the flat landing.
+    bead(x,h+lift+.057,z,.449,.045,.321,c)
+    disk(x,h+lift+.077,z,.406,.022,.312,c)
     ball(x-.087,h+lift+.044,z+.157,.054,c)
     figure(id,x,h+lift+.088,z,s,a)
   }
@@ -119,7 +124,9 @@ function swatches(kit){
     for(let i=0;i<stack;i++)
       box(x,h+.069+i*.033,z,w-.014,.031,depth-.019,i%2?gold:paper,0,i%2 ? .082 : 0)
     const top=h+.052+stack*.033
-    box(x,top+.011,z,w-.043,.022,depth-.041,c)
+    // The long foot in Blot’s packed edition reaches 180 mm from
+    // the pivot. The mint swatch still leaves a narrow paper border.
+    box(x,top+.011,z,w-(id==='blot'?.024:.043),.022,depth-.041,c)
     if(id){
       // Swatch cards separate each silhouette from the giant pencil
       // pot. Five register marks pick up the lights in Level Dawn's ruler.
@@ -217,9 +224,12 @@ function troupe({box,disk,bead,ball,figure}){
       bead(x,h+.375,z,.324,.31,.324,cherry)
       disk(x,h+.376,z,.33,.068,.33,paper)
       disk(x,h+.376,z,.335,.025,.335,blue)
-      disk(x,h+.529,z,.152,.031,.152,gold)
+      // The herald needs room for a wide step on the balancing ball.
+      const cap=id==='trice_fulgur' ? .212 : .284
+      disk(x,h+.529,z,cap,.031,cap,gold)
     }
-    figure(id,x,h+(balance ? .544 : .241),z,size,yaw)
+    const base=balance ? .5445 : .2415
+    figure(id,x,h+base,z,size,yaw)
   }
   // Light bulbs climbing out of the drum beside the juggler.
   for(let j=0;j<6;j++){
@@ -253,8 +263,10 @@ function versus({box,figure,disk}){
     // Match Vertex Bruiser's triangular chest to its collector carton.
     if(side<0)figure('cram_yearn',x,1.812,.814,.537,.336)
     else {
-      box(x,1.866,.582,.169,.11,.032,jade)
-      insert(x,1.921,.582)
+      // Leave the raised blue glove clear of the insert, including in
+      // the original Neon stance used for comparison.
+      box(x,1.866,.536,.169,.11,.032,jade)
+      insert(x,1.921,.536)
       for(const [h,d,t] of [[1.828,.514,plum],[1.851,.46,mint]])
         disk(x,h,.799,d,.032,.41,t)
       figure('vertex_bruiser',x,1.867,.821,.552,-.343)

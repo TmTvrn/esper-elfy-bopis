@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="845.00mm" height="669.75mm" viewBox="-15.00 -15.00 845.00 669.75">
+<title>toys/rotten-cherry-arcade-mystery-pack · Rotten Glitch Arcade</title>
+<defs><symbol id="brand-type" viewBox="0 0 614.19 329.48" overflow="visible">
+
+
+<defs>
+<text id="brand-type-rotten-glitch-arcade-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="brand-type-rotten-glitch-arcade-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="brand-type-rotten-glitch-arcade-line-3" font-family="'DejaVu Sans Mono', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="brand-type-badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round" />
+<g id="brand-type-rotten-glitch-arcade-line-1-layers"><use xlink:href="#brand-type-rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#brand-type-rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="brand-type-rotten-glitch-arcade-line-2-layers"><use xlink:href="#brand-type-rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round" /><use xlink:href="#brand-type-rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="brand-type-rotten-glitch-arcade-line-3-layers"><use xlink:href="#brand-type-rotten-glitch-arcade-line-3" fill="#ff2f9a" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="336.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="845.00" height="669.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="112.00,568.00 114.66,477.00 116.95,483.54 78.04,538.00 13.04,538.00 12.02,466.35 -3.00,452.84 -3.00,147.16 12.08,133.60 13.05,116.46 51.96,62.00 116.96,62.00 117.96,132.00 412.04,132.00 413.04,62.00 478.04,62.00 516.95,116.46 514.66,123.00 512.00,31.98 513.50,31.99 513.50,27.85 514.08,21.95 515.85,16.13 518.71,10.77 522.57,6.07 527.27,2.21 532.63,-0.65 538.45,-2.42 544.35,-3.00 785.65,-3.00 791.55,-2.42 797.37,-0.65 802.73,2.21 807.43,6.07 811.29,10.77 814.15,16.13 815.92,21.95 816.50,27.85 816.50,32.00 818.00,32.00 818.00,468.00 517.96,468.00 516.96,538.00 451.96,538.00 413.05,483.54 415.34,477.00 418.00,568.00 416.50,568.00 416.50,572.15 415.92,578.05 414.15,583.87 411.29,589.23 407.43,593.93 402.73,597.79 397.37,600.65 391.55,602.42 385.65,603.00 144.35,603.00 138.45,602.42 132.63,600.65 127.27,597.79 122.57,593.93 118.71,589.23 115.85,583.87 114.08,578.05 113.50,572.15 113.50,568.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="112.00,568.00 114.66,477.00 116.95,483.54 78.04,538.00 13.04,538.00 12.02,466.35 -3.00,452.84 -3.00,147.16 12.08,133.60 13.05,116.46 51.96,62.00 116.96,62.00 117.96,132.00 412.04,132.00 413.04,62.00 478.04,62.00 516.95,116.46 514.66,123.00 512.00,31.98 513.50,31.99 513.50,27.85 514.08,21.95 515.85,16.13 518.71,10.77 522.57,6.07 527.27,2.21 532.63,-0.65 538.45,-2.42 544.35,-3.00 785.65,-3.00 791.55,-2.42 797.37,-0.65 802.73,2.21 807.43,6.07 811.29,10.77 814.15,16.13 815.92,21.95 816.50,27.85 816.50,32.00 818.00,32.00 818.00,468.00 517.96,468.00 516.96,538.00 451.96,538.00 413.05,483.54 415.34,477.00 418.00,568.00 416.50,568.00 416.50,572.15 415.92,578.05 414.15,583.87 411.29,589.23 407.43,593.93 402.73,597.79 397.37,600.65 391.55,602.42 385.65,603.00 144.35,603.00 138.45,602.42 132.63,600.65 127.27,597.79 122.57,593.93 118.71,589.23 115.85,583.87 114.08,578.05 113.50,572.15 113.50,568.00" fill="#0b0509" /></g>
+<g id="art-front-1" transform="translate(265.000,300.000) rotate(0) translate(-153.000,-168.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="336.000" fill="#0b0509" /><image href="../../../faces/toys__rotten-cherry-arcade-mystery-pack/face.png" xlink:href="../../../faces/toys__rotten-cherry-arcade-mystery-pack/face.png" x="43.681" y="16.200" width="218.639" height="303.600" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right-2" transform="translate(465.000,300.000) rotate(0) translate(-53.000,-168.000)" />
+<g id="art-left-3" transform="translate(65.000,300.000) rotate(0) translate(-53.000,-168.000)" />
+<g id="art-top-4" transform="translate(665.000,85.000) rotate(180) translate(-153.000,-53.000)" />
+<g id="art-back-5" transform="translate(665.000,300.000) rotate(0) translate(-153.000,-168.000)"><image href="../../../faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png" xlink:href="../../../faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png" x="121.500" y="66.400" width="63.000" height="88.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back-6" transform="translate(665.000,300.000) rotate(0) translate(-153.000,-168.000)" />
+<g id="copy-right" transform="translate(465.00 300.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-4.29 -4.29 622.77 338.19" x="-66.29" y="-36.00" width="132.58" height="72.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type.svg">
+
+
+<defs>
+<text id="bc480-rotten-glitch-arcade-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="bc480-rotten-glitch-arcade-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="bc480-rotten-glitch-arcade-line-3" font-family="'DejaVu Sans Mono', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="bc480-badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round" />
+<g id="bc480-rotten-glitch-arcade-line-1-layers"><use xlink:href="#bc480-rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc480-rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc480-rotten-glitch-arcade-line-2-layers"><use xlink:href="#bc480-rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round" /><use xlink:href="#bc480-rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc480-rotten-glitch-arcade-line-3-layers"><use xlink:href="#bc480-rotten-glitch-arcade-line-3" fill="#ff2f9a" /></g>
+</svg></g></g><g id="copy-top" transform="translate(665.00 85.00) rotate(180)" data-role="back_copy top"><svg viewBox="-4.29 -4.29 622.77 338.19" x="-58.01" y="-31.50" width="116.01" height="63.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type.svg">
+
+
+<defs>
+<text id="bc481-rotten-glitch-arcade-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="bc481-rotten-glitch-arcade-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="bc481-rotten-glitch-arcade-line-3" font-family="'DejaVu Sans Mono', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="bc481-badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round" />
+<g id="bc481-rotten-glitch-arcade-line-1-layers"><use xlink:href="#bc481-rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc481-rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc481-rotten-glitch-arcade-line-2-layers"><use xlink:href="#bc481-rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round" /><use xlink:href="#bc481-rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc481-rotten-glitch-arcade-line-3-layers"><use xlink:href="#bc481-rotten-glitch-arcade-line-3" fill="#ff2f9a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(265.00 515.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-4.29 -4.29 622.77 338.19" x="-45.58" y="-41.85" width="91.15" height="49.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type.svg">
+
+
+<defs>
+<text id="bc482-rotten-glitch-arcade-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="bc482-rotten-glitch-arcade-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="bc482-rotten-glitch-arcade-line-3" font-family="'DejaVu Sans Mono', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="bc482-badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round" />
+<g id="bc482-rotten-glitch-arcade-line-1-layers"><use xlink:href="#bc482-rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc482-rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc482-rotten-glitch-arcade-line-2-layers"><use xlink:href="#bc482-rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round" /><use xlink:href="#bc482-rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc482-rotten-glitch-arcade-line-3-layers"><use xlink:href="#bc482-rotten-glitch-arcade-line-3" fill="#ff2f9a" /></g>
+</svg><text x="0.00" y="37.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×330×100 game mm</tspan></text></g><g id="copy-back" transform="translate(665.00 300.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-73.92" y="131.80" width="147.85" height="27.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc483-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc483-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc483-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc483-study-mark-line-1-layers"><use xlink:href="#bc483-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc483-study-mark-line-2-layers"><use xlink:href="#bc483-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-4.29 -4.29 622.77 338.19" x="-47.63" y="-7.30" width="95.25" height="51.73" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type.svg">
+
+
+<defs>
+<text id="bc484-rotten-glitch-arcade-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="bc484-rotten-glitch-arcade-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="bc484-rotten-glitch-arcade-line-3" font-family="'DejaVu Sans Mono', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="bc484-badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round" />
+<g id="bc484-rotten-glitch-arcade-line-1-layers"><use xlink:href="#bc484-rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc484-rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc484-rotten-glitch-arcade-line-2-layers"><use xlink:href="#bc484-rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round" /><use xlink:href="#bc484-rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc484-rotten-glitch-arcade-line-3-layers"><use xlink:href="#bc484-rotten-glitch-arcade-line-3" fill="#ff2f9a" /></g>
+</svg><text x="0.00" y="86.89" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">A mystery pack from the Rotten Glitch</tspan><tspan x="0.00" dy="13.94">Arcade. Which card will you pull?</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="140.00" width="90.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="120.00" y="140.00" width="290.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="420.00" y="140.00" width="90.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="520.00" y="140.00" width="290.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="520.00" y="40.00" width="290.00" height="90.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="521.50" y="5.00" width="287.00" height="25.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="120.00" y="470.00" width="290.00" height="90.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="121.50" y="570.00" width="287.00" height="25.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,148.50 15.00,135.00 15.00,465.00 0.00,451.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.507" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M415.00,565.00 L115.00,565.00 M515.00,35.00 L815.00,35.00 M115.00,465.00 L15.00,465.00 L15.00,135.00 L115.00,135.00 L115.00,465.00 L415.00,465.00 L415.00,135.00 L815.00,135.00 M515.00,135.00 L515.00,465.00 L415.00,465.00" style="fill:none;stroke:#00a651;stroke-width:0.845;stroke-dasharray:6.76 3.38" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M115.00,565.00 L115.00,465.00 L114.00,482.50 L76.50,535.00 L16.00,535.00 L15.00,465.00 L0.00,451.50 L0.00,148.50 L15.00,135.00 L16.00,117.50 L53.50,65.00 L114.00,65.00 L115.00,135.00 L415.00,135.00 L416.00,65.00 L476.50,65.00 L514.00,117.50 L515.00,135.00 L515.00,35.00 L516.50,35.01 L516.50,28.00 L517.04,22.54 L518.63,17.28 L521.22,12.44 L524.70,8.20 L528.94,4.72 L533.78,2.13 L539.04,0.54 L544.50,0.00 L785.50,0.00 L790.96,0.54 L796.22,2.13 L801.06,4.72 L805.30,8.20 L808.78,12.44 L811.37,17.28 L812.96,22.54 L813.50,28.00 L813.50,35.00 L815.00,35.00 L815.00,465.00 L515.00,465.00 L514.00,535.00 L453.50,535.00 L416.00,482.50 L415.00,465.00 L415.00,565.00 L413.50,565.00 L413.50,572.00 L412.96,577.46 L411.37,582.72 L408.78,587.56 L405.30,591.80 L401.06,595.28 L396.22,597.87 L390.96,599.46 L385.50,600.00 L144.50,600.00 L139.04,599.46 L133.78,597.87 L128.94,595.28 L124.70,591.80 L121.22,587.56 L118.63,582.72 L117.04,577.46 L116.50,572.00 L116.50,565.00 L115.00,565.00 M515.00,35.00 L516.50,35.00" style="fill:none;stroke:#e4002b;stroke-width:0.845" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="628.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/rotten-cherry-arcade-mystery-pack · Rotten Glitch Arcade</text>
+  <text x="-11.00" y="639.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=330.0 D=100.0 glue=15.0 tuck=35.0 dust=70.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="650.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

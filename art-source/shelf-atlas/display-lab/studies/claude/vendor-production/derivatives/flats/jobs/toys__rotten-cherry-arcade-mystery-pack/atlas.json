@@ -1,0 +1,233 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat-dieline.json",
+   "sha256": "8a75db131377e1b6d43a853cf88974da363522ce20a84ef4316697a77108553a",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat.svg",
+   "sha256": "39db4fe97c6f1c3ce2c10a2e06708c34b981cb107a81d377c45d4194e855fc3b",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png",
+   "sha256": "07aa4e1d4f1f500cd0a2709dbc8518183de7cada56534b30e3fbd53b9061aa0d",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face.png",
+   "sha256": "a55ffecee16dccd818db89ac9a254c0b006af50c2c1b620e0905afcfd246dc8d",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "c3f5fd0b696113aadff5667ac093f835a7264e50d002780e263d81fbe490867a",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.6318,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.632 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    263,
+    868
+   ],
+   "size_mm": [
+    100.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.132324,
+    0.427734
+   ],
+   "uv_gl": [
+    0.003906,
+    0.572266,
+    0.132324,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    287,
+    8,
+    790,
+    868
+   ],
+   "size_mm": [
+    300.0,
+    330.0
+   ],
+   "uv": [
+    0.140137,
+    0.003906,
+    0.525879,
+    0.427734
+   ],
+   "uv_gl": [
+    0.140137,
+    0.572266,
+    0.525879,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1093,
+    8,
+    263,
+    868
+   ],
+   "size_mm": [
+    100.0,
+    330.0
+   ],
+   "uv": [
+    0.533691,
+    0.003906,
+    0.662109,
+    0.427734
+   ],
+   "uv_gl": [
+    0.533691,
+    0.572266,
+    0.662109,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    892,
+    790,
+    868
+   ],
+   "size_mm": [
+    300.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.435547,
+    0.389648,
+    0.859375
+   ],
+   "uv_gl": [
+    0.003906,
+    0.140625,
+    0.389648,
+    0.564453
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    814,
+    892,
+    790,
+    263
+   ],
+   "size_mm": [
+    300.0,
+    100.0
+   ],
+   "uv": [
+    0.397461,
+    0.435547,
+    0.783203,
+    0.563965
+   ],
+   "uv_gl": [
+    0.397461,
+    0.436035,
+    0.783203,
+    0.564453
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1776,
+    790,
+    263
+   ],
+   "size_mm": [
+    300.0,
+    100.0
+   ],
+   "uv": [
+    0.003906,
+    0.867188,
+    0.389648,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.389648,
+    0.132812
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 330.0,
+   "D": 100.0,
+   "glue": 15.0,
+   "tuck": 35.0,
+   "dust": 70.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:39:56Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

@@ -1,0 +1,451 @@
+{
+  "asset": "nacrelle",
+  "display_name": "Nacrelle",
+  "gallery_source_id": 144,
+  "department": "Front8",
+  "model": "nacrelle",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "nacrelle",
+  "expected_assemblies": 1,
+  "triangles": 2684,
+  "raw_gltf_vertices": 1909,
+  "welded_1e5_vertices": 1390,
+  "welded_1e5_connected_shells": 25,
+  "materials": 1,
+  "material_names": [
+    "M_Nacrelle"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "nacrelle",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.380503,
+    -0.242336,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.380503,
+    0.242336,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.761006,
+    0.484672,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1390,
+    "welded_shells": 25,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.598815,
+    "min_dot_corner": 0.024266,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2025424,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nacrelle/nacrelle.glb",
+      "  2684 triangles, 1909 positions, 1909 normals, 1909 UV0",
+      "  Mesh-local XYZ [-0.380503, 0, -0.242336] to [0.380503, 1, 0.242336], size [0.761006, 1, 0.484672]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS nacrelle 2684 triangles 25 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_attic_glb_raw_triangles": 6708,
+    "original_attic_glb_note": "Original attic.glb nacrelle was 6,708 raw tris vertex-color-only with 0 UVs and glass_nodes=0 (no nacrelle_shell).",
+    "new_triangles": 2684,
+    "raw_reduction_pct": 59.99,
+    "original_dims_blender_xyz": [
+      0.77877,
+      0.65352,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.761006,
+      0.484672,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_orb",
+      "role": "black_lacquer",
+      "verts": 222,
+      "tris": 440,
+      "vol": 0.0061019,
+      "rect": [
+        0.576,
+        0.762,
+        0.806,
+        0.986
+      ]
+    },
+    {
+      "name": "body_core",
+      "role": "black_lacquer",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0012888,
+      "rect": [
+        0.818,
+        0.762,
+        0.988,
+        0.986
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "pearl",
+      "verts": 52,
+      "tris": 100,
+      "vol": 4.83e-05,
+      "rect": [
+        0.7197,
+        0.64,
+        0.8443,
+        0.745
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "pearl",
+      "verts": 52,
+      "tris": 100,
+      "vol": 4.83e-05,
+      "rect": [
+        0.8583,
+        0.64,
+        0.983,
+        0.745
+      ]
+    },
+    {
+      "name": "gold_smile",
+      "role": "gold_metal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 8.5e-06,
+      "rect": [
+        0.7197,
+        0.521,
+        0.8443,
+        0.626
+      ]
+    },
+    {
+      "name": "forehead_pearl",
+      "role": "pearl",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0004285,
+      "rect": [
+        0.581,
+        0.64,
+        0.7057,
+        0.745
+      ]
+    },
+    {
+      "name": "pearl_bezel",
+      "role": "gold_metal",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.000144,
+      "rect": [
+        0.581,
+        0.521,
+        0.7057,
+        0.626
+      ]
+    },
+    {
+      "name": "crest_petal_0",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0012541,
+      "rect": [
+        0.017,
+        0.759,
+        0.142,
+        0.983
+      ]
+    },
+    {
+      "name": "crest_petal_1",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0016435,
+      "rect": [
+        0.156,
+        0.759,
+        0.281,
+        0.983
+      ]
+    },
+    {
+      "name": "crest_petal_2",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0019611,
+      "rect": [
+        0.295,
+        0.759,
+        0.42,
+        0.983
+      ]
+    },
+    {
+      "name": "crest_petal_3",
+      "role": "lacquer_crest_center",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0022696,
+      "rect": [
+        0.434,
+        0.759,
+        0.559,
+        0.983
+      ]
+    },
+    {
+      "name": "crest_petal_4",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0018602,
+      "rect": [
+        0.017,
+        0.521,
+        0.142,
+        0.745
+      ]
+    },
+    {
+      "name": "crest_petal_5",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0014387,
+      "rect": [
+        0.156,
+        0.521,
+        0.281,
+        0.745
+      ]
+    },
+    {
+      "name": "crest_petal_6",
+      "role": "nacre_crest",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0010028,
+      "rect": [
+        0.295,
+        0.521,
+        0.42,
+        0.745
+      ]
+    },
+    {
+      "name": "collar_petal_0",
+      "role": "nacre_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000164,
+      "rect": [
+        0.017,
+        0.017,
+        0.199,
+        0.207
+      ]
+    },
+    {
+      "name": "collar_petal_1",
+      "role": "nacre_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000168,
+      "rect": [
+        0.213,
+        0.017,
+        0.395,
+        0.207
+      ]
+    },
+    {
+      "name": "collar_petal_2",
+      "role": "nacre_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001848,
+      "rect": [
+        0.409,
+        0.017,
+        0.591,
+        0.207
+      ]
+    },
+    {
+      "name": "collar_petal_3",
+      "role": "nacre_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001552,
+      "rect": [
+        0.605,
+        0.017,
+        0.787,
+        0.207
+      ]
+    },
+    {
+      "name": "collar_petal_4",
+      "role": "nacre_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001658,
+      "rect": [
+        0.801,
+        0.017,
+        0.983,
+        0.207
+      ]
+    },
+    {
+      "name": "ribbon_0_hero_low",
+      "role": "lacquer_ribbon",
+      "verts": 66,
+      "tris": 128,
+      "vol": 0.0008878,
+      "rect": [
+        0.017,
+        0.231,
+        0.1663,
+        0.497
+      ]
+    },
+    {
+      "name": "ribbon_1_nacre_low",
+      "role": "nacre_ribbon",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007987,
+      "rect": [
+        0.1803,
+        0.231,
+        0.3297,
+        0.497
+      ]
+    },
+    {
+      "name": "ribbon_2_sweep_mid",
+      "role": "nacre_ribbon",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.000868,
+      "rect": [
+        0.3437,
+        0.231,
+        0.493,
+        0.497
+      ]
+    },
+    {
+      "name": "ribbon_3_upper_curl",
+      "role": "nacre_ribbon",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0006348,
+      "rect": [
+        0.507,
+        0.231,
+        0.6563,
+        0.497
+      ]
+    },
+    {
+      "name": "ribbon_4_inner_fin",
+      "role": "nacre_ribbon",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0007432,
+      "rect": [
+        0.6703,
+        0.231,
+        0.8197,
+        0.497
+      ]
+    },
+    {
+      "name": "ribbon_5_right_curl",
+      "role": "lacquer_ribbon",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002357,
+      "rect": [
+        0.8337,
+        0.231,
+        0.983,
+        0.497
+      ]
+    }
+  ]
+}

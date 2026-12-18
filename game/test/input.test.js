@@ -163,3 +163,39 @@ test('sensitivity stays within bounds and persists across sessions', () => {
   for (let i = 0; i < 20; i++) press('Minus');
   assert.equal(rig(storage).pointer.percent, 40);
 });
+
+test('opting into touch leaves the pointer free and skips synthetic scans', () => {
+  const { pointer, controls, canvas, doc, win, active, moves, actions, press } = rig();
+  let locks = 0;
+  canvas.requestPointerLock = () => { locks++; fire(doc, 'pointerlockerror'); };
+  pointer.preferTouch = true;
+  pointer.capture();
+  pointer.capture();
+  assert.equal(pointer.mode, 'touch');
+  assert.equal(controls.active, true);
+  fire(canvas, 'mousedown', { button: 0 });
+  fire(doc, 'mousemove', { movementX: 6, movementY: 5 });
+  pointer.look(32, -9);
+  assert.deepEqual(moves, [{ dx: 32, dy: -9 }]);
+  assert.deepEqual(actions, []);
+  controls.stick.x = .2;
+  controls.stick.z = -.7;
+  assert.equal(controls.intent().x, .2);
+  assert.equal(controls.intent().z, -.7);
+  press('KeyW');
+  assert.equal(controls.intent().x, 0);
+  assert.equal(controls.intent().z, -1);
+  assert.equal(locks, 0);
+  fire(win, 'blur');
+  assert.equal(controls.intent().z, 0);
+  assert.deepEqual(active, [true, false]);
+
+  // A subsequent order starts on the regular control path.
+  pointer.preferTouch = false;
+  pointer.capture();
+  assert.equal(locks, 1);
+  assert.equal(pointer.mode, 'free');
+  assert.equal(controls.intent().x, 0);
+  fire(canvas, 'mousedown', { button: 0 });
+  assert.deepEqual(actions, ['scan']);
+});

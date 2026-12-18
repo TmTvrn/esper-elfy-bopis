@@ -1,0 +1,34 @@
+{
+  "name": "citralore",
+  "source": {
+    "board": "The tasting counter",
+    "order": 6,
+    "reference": "citralore/citralore-pack.png",
+    "prompt": "retail/citralore-kiosk.txt",
+    "proposed_use": "Citralore",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "banner",
+    "fill": "#16a3a5"
+  },
+  "lines": [
+    {
+      "text": "Citralore",
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 700,
+      "italic": true,
+      "size": 112,
+      "tracking": 0.03,
+      "case": "as-is",
+      "fill": "#e0583f",
+      "outline": {
+        "color": "#fff6e6",
+        "width": 3
+      }
+    }
+  ]
+}

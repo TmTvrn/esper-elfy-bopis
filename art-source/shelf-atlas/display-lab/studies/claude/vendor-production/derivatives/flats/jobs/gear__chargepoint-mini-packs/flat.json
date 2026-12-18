@@ -1,0 +1,368 @@
+{
+ "job_id": "gear/chargepoint-mini-packs",
+ "title": "Pocket power pair",
+ "board": "ride",
+ "status": "ready",
+ "worker": "F2",
+ "template": "blister",
+ "package_format": "blister",
+ "package_mm": [
+  180.0,
+  260.0,
+  40.0
+ ],
+ "dieline": {
+  "template": "blister",
+  "params": {
+   "W": 180.0,
+   "H": 260.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   431.6,
+   322.98
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     0,
+     0,
+     180.0,
+     260.0
+    ],
+    "bleed_rect": [
+     -3,
+     -3,
+     186.0,
+     266.0
+    ],
+    "safe_rect": [
+     5,
+     5,
+     170.0,
+     250.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     221.6,
+     0,
+     180.0,
+     260.0
+    ],
+    "bleed_rect": [
+     218.6,
+     -3,
+     186.0,
+     266.0
+    ],
+    "safe_rect": [
+     226.6,
+     5,
+     170.0,
+     250.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "bubble",
+    "kind": "die-cut",
+    "bbox": [
+     18.0,
+     64.8,
+     144.0,
+     132.9
+    ],
+    "points": [
+     [
+      154.03,
+      64.8
+     ],
+     [
+      156.09,
+      65.07
+     ],
+     [
+      158.01,
+      65.87
+     ],
+     [
+      159.66,
+      67.14
+     ],
+     [
+      160.93,
+      68.79
+     ],
+     [
+      161.73,
+      70.71
+     ],
+     [
+      162.0,
+      72.77
+     ],
+     [
+      162.0,
+      189.73
+     ],
+     [
+      161.73,
+      191.79
+     ],
+     [
+      160.93,
+      193.71
+     ],
+     [
+      159.66,
+      195.36
+     ],
+     [
+      158.01,
+      196.63
+     ],
+     [
+      156.09,
+      197.43
+     ],
+     [
+      154.03,
+      197.7
+     ],
+     [
+      25.97,
+      197.7
+     ],
+     [
+      23.91,
+      197.43
+     ],
+     [
+      21.99,
+      196.63
+     ],
+     [
+      20.34,
+      195.36
+     ],
+     [
+      19.07,
+      193.71
+     ],
+     [
+      18.27,
+      191.79
+     ],
+     [
+      18.0,
+      189.73
+     ],
+     [
+      18.0,
+      72.77
+     ],
+     [
+      18.27,
+      70.71
+     ],
+     [
+      19.07,
+      68.79
+     ],
+     [
+      20.34,
+      67.14
+     ],
+     [
+      21.99,
+      65.87
+     ],
+     [
+      23.91,
+      65.07
+     ],
+     [
+      25.97,
+      64.8
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "heat_seal_flange",
+    "bbox": [
+     10.0,
+     56.8,
+     160.0,
+     148.9
+    ]
+   }
+  ],
+  "hang": [
+   {
+    "name": "euro_slot",
+    "bbox": [
+     74.0,
+     6.8,
+     32.0,
+     11.7
+    ]
+   },
+   {
+    "name": "euro_slot_back",
+    "bbox": [
+     295.6,
+     6.8,
+     32.0,
+     11.7
+    ]
+   }
+  ],
+  "guides": [
+   {
+    "name": "formed_bubble_plan",
+    "bbox": [
+     18.0,
+     64.8,
+     144.0,
+     132.9
+    ]
+   },
+   {
+    "name": "bubble_through_back",
+    "bbox": [
+     239.6,
+     64.8,
+     144.0,
+     132.9
+    ]
+   }
+  ],
+  "cut_length_mm": 2432.7,
+  "crease_length_mm": 0,
+  "notes": [
+   "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+   "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "blister(180.0,260.0,40.0, window='18.0,64.8,144.0,132.9')"
+  }
+ },
+ "window_spec": "18.0,64.8,144.0,132.9",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#082421"
+ },
+ "dominant_colour": "#082421",
+ "edge_colour": "#082421",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
+   "sha256": "7b88fa4987849d9c7a7a21533b259308672bfb783097031472c6c0beec4d707a",
+   "px": [
+    1009,
+    1354
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.svg",
+  "sha256": "47b0fbc1c1d3dc8ef3e9236218ef97a8d236c6545ac9d563254526e79b74454c",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance",
+  "note": "Voltwink type.svg (live text); the blister flat carries no side or spine type, the front shows the rebuilt face"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "432 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ],
+ "copy": {
+  "blurb": "Two pocket power packs for your favourite games. One in play, one ready to swap in.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 180×260×40 game mm",
+  "report": {
+   "job_id": "gear/chargepoint-mini-packs",
+   "template": "blister",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "blurb"
+     ],
+     "avoided": [
+      "bubble",
+      "hang"
+     ],
+     "column_mm": 170.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 5.6028,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.svg",
+ "brand": "Voltwink",
+ "product": "Power Duo",
+ "rename_note": "Renamed from the reference name to Voltwink / Power Duo (Astra, issue #1, 00:15 and 00:17); the front links the rebuilt face.png. This blister card has no side or spine panels, so there is no side type to replace. Job id unchanged.",
+ "notes": [
+  "Voltwink: front re-rendered from the rebuilt face (tools/workers/voltwink/voltwink.py, then the back_copy.py regenerate command)"
+ ]
+}

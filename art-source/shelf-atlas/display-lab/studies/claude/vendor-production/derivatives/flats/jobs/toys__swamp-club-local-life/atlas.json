@@ -1,0 +1,148 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/flat-dieline.json",
+   "sha256": "0bfd1c888162230b116937923cac3338cf89a87a9b04245825c344d7f2f68743",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/flat.svg",
+   "sha256": "519e14b034134353948cd0348b51df8b07409c6ec50467e45840fcc08db69471",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png",
+   "sha256": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "52b30df711eaa90c4a381f8b6aad577eefda437a2313be55c8b893918df53484",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 8.4031,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 8.403 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1344
+   ],
+   "size_mm": [
+    120.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.660156
+   ],
+   "uv_gl": [
+    0.003906,
+    0.339844,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1344
+   ],
+   "size_mm": [
+    120.0,
+    160.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.660156
+   ],
+   "uv_gl": [
+    0.503906,
+    0.339844,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1368,
+    1008,
+    672
+   ],
+   "size_mm": [
+    120.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.667969,
+    0.496094,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.332031
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 120.0,
+   "H": 160.0,
+   "gusset": 40.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:40:10Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "dirt-angel-track Race track insert",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-dirt-angel-track-face.png",
+  "commit": null,
+  "sha256": "3488efdc69a41c1fb8341cf50ed691ec625f52d6616a66892a52649241ba845c",
+  "bytes": 3793196,
+  "width": 2128,
+  "height": 1088,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:09:48Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 176276,
+   "sha256": "731dfbb45ed771c75fcb236cba8bdfdb53f31b7b78205d9f993f9d495f13b2d3",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    250,
+    1024,
+    524
+   ],
+   "uv": [
+    0.0,
+    0.244141,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.511719
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1132170,
+   "sha256": "7f460702f3651fab85ed63ca14171b9b784e346870de62b41e1a17688c2c64e2",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    250,
+    1024,
+    524
+   ],
+   "uv": [
+    0.0,
+    0.244141,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.511719
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 174318,
+   "sha256": "7a61d9cde37a3c5d862bc611fec5e349491f6452dbbe002a119c8e7e4b10b0ef",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    250,
+    1024,
+    524
+   ],
+   "uv": [
+    0.0,
+    0.244141,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.511719
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 53406,
+   "sha256": "1b2c3583cd7f73dae58e3eecba0fc80db44a7be8b39c20bbc41b08b8fd0a59f4",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    125,
+    512,
+    262
+   ],
+   "uv": [
+    0.0,
+    0.244141,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.511719
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  2128,
+  1088
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1333.00mm" height="1141.75mm" viewBox="-15.00 -15.00 1333.00 1141.75">
+<title>gear/bramblepop-step-trail · Stepping stone trail</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1333.00" height="1141.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6665" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="227.00" height="538.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="417.00" height="538.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="227.00" height="538.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="417.00" height="538.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="417.00" height="227.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="414.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="417.00" height="227.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="414.00" height="40.00" /></clipPath></defs>
+<polygon points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" fill="#162811" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(128.500 536.000) rotate(0) translate(-113.500 -269.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="227.00" height="538.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(450.500 536.000) rotate(0) translate(-208.500 -269.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="417.00" height="538.00" fill="#18320a" data-role="flood" /><g data-role="face" data-fit="contain"><image href="../../../faces/gear__bramblepop-step-trail/face.png" xlink:href="../../../faces/gear__bramblepop-step-trail/face.png" x="0.00" y="130.00" width="417.00" height="278.00" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(772.500 536.000) rotate(0) translate(-113.500 -269.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="227.00" height="538.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1094.500 536.000) rotate(0) translate(-208.500 -269.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="417.00" height="538.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1094.500 153.500) rotate(180) translate(-208.500 -113.500)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="417.00" height="227.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1094.500 20.000) rotate(180) translate(-207.000 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="414.00" height="40.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(450.500 918.500) rotate(0) translate(-208.500 -113.500)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="417.00" height="227.00" fill="#162811" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(450.500 1052.000) rotate(0) translate(-207.000 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="414.00" height="40.00" fill="#162811" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(772.50 536.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-19.18 -19.18 998.37 238.37" x="-211.20" y="-50.43" width="422.40" height="100.85" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__bramblepop-step-trail/type.svg">
+
+
+<defs>
+<text id="bc35-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="107.6" y="150" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc35-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="189.5" y="150" text-anchor="start" xml:space="preserve">r</text>
+<text id="bc35-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="242.3" y="150" text-anchor="start" xml:space="preserve">a</text>
+<text id="bc35-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="315.8" y="150" text-anchor="start" xml:space="preserve">m</text>
+<text id="bc35-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="431.4" y="150" text-anchor="start" xml:space="preserve">b</text>
+<text id="bc35-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="510.1" y="150" text-anchor="start" xml:space="preserve">l</text>
+<text id="bc35-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="546" y="150" text-anchor="start" xml:space="preserve">e</text>
+<text id="bc35-type-line-8" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="619.6" y="150" text-anchor="start" xml:space="preserve">p</text>
+<text id="bc35-type-line-9" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="698.3" y="150" text-anchor="start" xml:space="preserve">o</text>
+<text id="bc35-type-line-10" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="774.9" y="150" text-anchor="start" xml:space="preserve">p</text>
+</defs>
+<rect id="bc35-artboard" width="960" height="200" fill="#1d3a14" />
+
+<g id="bc35-type-line-1-layers"><use xlink:href="#bc35-type-line-1" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-1" fill="#5f8a2a" /></g>
+<g id="bc35-type-line-2-layers"><use xlink:href="#bc35-type-line-2" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-2" fill="#ef5a2c" /></g>
+<g id="bc35-type-line-3-layers"><use xlink:href="#bc35-type-line-3" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-3" fill="#2f5fd0" /></g>
+<g id="bc35-type-line-4-layers"><use xlink:href="#bc35-type-line-4" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-4" fill="#f2b61c" /></g>
+<g id="bc35-type-line-5-layers"><use xlink:href="#bc35-type-line-5" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-5" fill="#2bb0b0" /></g>
+<g id="bc35-type-line-6-layers"><use xlink:href="#bc35-type-line-6" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-6" fill="#8a4fd0" /></g>
+<g id="bc35-type-line-7-layers"><use xlink:href="#bc35-type-line-7" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-7" fill="#f2b61c" /></g>
+<g id="bc35-type-line-8-layers"><use xlink:href="#bc35-type-line-8" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-8" fill="#ef5a2c" /></g>
+<g id="bc35-type-line-9-layers"><use xlink:href="#bc35-type-line-9" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-9" fill="#2f5fd0" /></g>
+<g id="bc35-type-line-10-layers"><use xlink:href="#bc35-type-line-10" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc35-type-line-10" fill="#8a4fd0" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1094.50 153.50) rotate(180)" data-role="back_copy top"><svg viewBox="-19.18 -19.18 998.37 238.37" x="-162.80" y="-38.87" width="325.60" height="77.74" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__bramblepop-step-trail/type.svg">
+
+
+<defs>
+<text id="bc36-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="107.6" y="150" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc36-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="189.5" y="150" text-anchor="start" xml:space="preserve">r</text>
+<text id="bc36-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="242.3" y="150" text-anchor="start" xml:space="preserve">a</text>
+<text id="bc36-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="315.8" y="150" text-anchor="start" xml:space="preserve">m</text>
+<text id="bc36-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="431.4" y="150" text-anchor="start" xml:space="preserve">b</text>
+<text id="bc36-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="510.1" y="150" text-anchor="start" xml:space="preserve">l</text>
+<text id="bc36-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="546" y="150" text-anchor="start" xml:space="preserve">e</text>
+<text id="bc36-type-line-8" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="619.6" y="150" text-anchor="start" xml:space="preserve">p</text>
+<text id="bc36-type-line-9" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="698.3" y="150" text-anchor="start" xml:space="preserve">o</text>
+<text id="bc36-type-line-10" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="774.9" y="150" text-anchor="start" xml:space="preserve">p</text>
+</defs>
+<rect id="bc36-artboard" width="960" height="200" fill="#1d3a14" />
+
+<g id="bc36-type-line-1-layers"><use xlink:href="#bc36-type-line-1" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-1" fill="#5f8a2a" /></g>
+<g id="bc36-type-line-2-layers"><use xlink:href="#bc36-type-line-2" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-2" fill="#ef5a2c" /></g>
+<g id="bc36-type-line-3-layers"><use xlink:href="#bc36-type-line-3" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-3" fill="#2f5fd0" /></g>
+<g id="bc36-type-line-4-layers"><use xlink:href="#bc36-type-line-4" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-4" fill="#f2b61c" /></g>
+<g id="bc36-type-line-5-layers"><use xlink:href="#bc36-type-line-5" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-5" fill="#2bb0b0" /></g>
+<g id="bc36-type-line-6-layers"><use xlink:href="#bc36-type-line-6" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-6" fill="#8a4fd0" /></g>
+<g id="bc36-type-line-7-layers"><use xlink:href="#bc36-type-line-7" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-7" fill="#f2b61c" /></g>
+<g id="bc36-type-line-8-layers"><use xlink:href="#bc36-type-line-8" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-8" fill="#ef5a2c" /></g>
+<g id="bc36-type-line-9-layers"><use xlink:href="#bc36-type-line-9" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-9" fill="#2f5fd0" /></g>
+<g id="bc36-type-line-10-layers"><use xlink:href="#bc36-type-line-10" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc36-type-line-10" fill="#8a4fd0" /></g>
+</svg></g><g id="copy-bottom" transform="translate(450.50 918.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="-19.18 -19.18 998.37 238.37" x="-142.45" y="-75.24" width="284.90" height="68.02" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__bramblepop-step-trail/type.svg">
+
+
+<defs>
+<text id="bc37-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="107.6" y="150" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc37-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="189.5" y="150" text-anchor="start" xml:space="preserve">r</text>
+<text id="bc37-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="242.3" y="150" text-anchor="start" xml:space="preserve">a</text>
+<text id="bc37-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="315.8" y="150" text-anchor="start" xml:space="preserve">m</text>
+<text id="bc37-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="431.4" y="150" text-anchor="start" xml:space="preserve">b</text>
+<text id="bc37-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="510.1" y="150" text-anchor="start" xml:space="preserve">l</text>
+<text id="bc37-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="546" y="150" text-anchor="start" xml:space="preserve">e</text>
+<text id="bc37-type-line-8" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="619.6" y="150" text-anchor="start" xml:space="preserve">p</text>
+<text id="bc37-type-line-9" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="698.3" y="150" text-anchor="start" xml:space="preserve">o</text>
+<text id="bc37-type-line-10" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="774.9" y="150" text-anchor="start" xml:space="preserve">p</text>
+</defs>
+<rect id="bc37-artboard" width="960" height="200" fill="#1d3a14" />
+
+<g id="bc37-type-line-1-layers"><use xlink:href="#bc37-type-line-1" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-1" fill="#5f8a2a" /></g>
+<g id="bc37-type-line-2-layers"><use xlink:href="#bc37-type-line-2" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-2" fill="#ef5a2c" /></g>
+<g id="bc37-type-line-3-layers"><use xlink:href="#bc37-type-line-3" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-3" fill="#2f5fd0" /></g>
+<g id="bc37-type-line-4-layers"><use xlink:href="#bc37-type-line-4" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-4" fill="#f2b61c" /></g>
+<g id="bc37-type-line-5-layers"><use xlink:href="#bc37-type-line-5" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-5" fill="#2bb0b0" /></g>
+<g id="bc37-type-line-6-layers"><use xlink:href="#bc37-type-line-6" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-6" fill="#8a4fd0" /></g>
+<g id="bc37-type-line-7-layers"><use xlink:href="#bc37-type-line-7" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-7" fill="#f2b61c" /></g>
+<g id="bc37-type-line-8-layers"><use xlink:href="#bc37-type-line-8" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-8" fill="#ef5a2c" /></g>
+<g id="bc37-type-line-9-layers"><use xlink:href="#bc37-type-line-9" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-9" fill="#2f5fd0" /></g>
+<g id="bc37-type-line-10-layers"><use xlink:href="#bc37-type-line-10" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc37-type-line-10" fill="#8a4fd0" /></g>
+</svg><text x="0.00" y="101.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 417×538×227 game mm</tspan></text></g><g id="copy-back" transform="translate(1094.50 536.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-111.93" y="221.82" width="223.85" height="41.18" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc38-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc38-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc38-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc38-study-mark-line-1-layers"><use xlink:href="#bc38-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc38-study-mark-line-2-layers"><use xlink:href="#bc38-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-19.18 -19.18 998.37 238.37" x="-142.45" y="-256.08" width="284.90" height="68.02" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__bramblepop-step-trail/type.svg">
+
+
+<defs>
+<text id="bc39-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="107.6" y="150" text-anchor="start" xml:space="preserve">B</text>
+<text id="bc39-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="189.5" y="150" text-anchor="start" xml:space="preserve">r</text>
+<text id="bc39-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="242.3" y="150" text-anchor="start" xml:space="preserve">a</text>
+<text id="bc39-type-line-4" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="315.8" y="150" text-anchor="start" xml:space="preserve">m</text>
+<text id="bc39-type-line-5" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="431.4" y="150" text-anchor="start" xml:space="preserve">b</text>
+<text id="bc39-type-line-6" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="510.1" y="150" text-anchor="start" xml:space="preserve">l</text>
+<text id="bc39-type-line-7" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="546" y="150" text-anchor="start" xml:space="preserve">e</text>
+<text id="bc39-type-line-8" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="619.6" y="150" text-anchor="start" xml:space="preserve">p</text>
+<text id="bc39-type-line-9" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="698.3" y="150" text-anchor="start" xml:space="preserve">o</text>
+<text id="bc39-type-line-10" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" x="774.9" y="150" text-anchor="start" xml:space="preserve">p</text>
+</defs>
+<rect id="bc39-artboard" width="960" height="200" fill="#1d3a14" />
+
+<g id="bc39-type-line-1-layers"><use xlink:href="#bc39-type-line-1" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-1" fill="#5f8a2a" /></g>
+<g id="bc39-type-line-2-layers"><use xlink:href="#bc39-type-line-2" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-2" fill="#ef5a2c" /></g>
+<g id="bc39-type-line-3-layers"><use xlink:href="#bc39-type-line-3" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-3" fill="#2f5fd0" /></g>
+<g id="bc39-type-line-4-layers"><use xlink:href="#bc39-type-line-4" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-4" fill="#f2b61c" /></g>
+<g id="bc39-type-line-5-layers"><use xlink:href="#bc39-type-line-5" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-5" fill="#2bb0b0" /></g>
+<g id="bc39-type-line-6-layers"><use xlink:href="#bc39-type-line-6" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-6" fill="#8a4fd0" /></g>
+<g id="bc39-type-line-7-layers"><use xlink:href="#bc39-type-line-7" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-7" fill="#f2b61c" /></g>
+<g id="bc39-type-line-8-layers"><use xlink:href="#bc39-type-line-8" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-8" fill="#ef5a2c" /></g>
+<g id="bc39-type-line-9-layers"><use xlink:href="#bc39-type-line-9" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-9" fill="#2f5fd0" /></g>
+<g id="bc39-type-line-10-layers"><use xlink:href="#bc39-type-line-10" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc39-type-line-10" fill="#8a4fd0" /></g>
+</svg><text x="0.00" y="5.97" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.65" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Lay the stepping stones, balance your way</tspan><tspan x="0.00" dy="19.57">along and try not to wobble. The trail</tspan><tspan x="0.00" dy="19.57">changes every time you build it.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="664.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="45.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="892.50" y="5.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="810.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="248.50" y="1037.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,280.50 15.00,267.00 15.00,805.00 0.00,791.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.7998" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M659.00,1032.00 L242.00,1032.00 M886.00,40.00 L1303.00,40.00 M242.00,805.00 L15.00,805.00 L15.00,267.00 L242.00,267.00 L242.00,805.00 L659.00,805.00 L659.00,267.00 L1303.00,267.00 M886.00,267.00 L886.00,805.00 L659.00,805.00" style="fill:none;stroke:#00a651;stroke-width:1.333;stroke-dasharray:10.664 5.332" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M242.00,1032.00 L242.00,805.00 L241.00,844.73 L154.61,963.90 L16.00,963.90 L15.00,805.00 L0.00,791.50 L0.00,280.50 L15.00,267.00 L16.00,227.28 L102.39,108.10 L241.00,108.10 L242.00,267.00 L659.00,267.00 L660.00,108.10 L798.61,108.10 L885.00,227.28 L886.00,267.00 L886.00,40.00 L887.50,40.01 L887.50,32.00 L888.11,25.76 L889.94,19.75 L892.89,14.22 L896.87,9.37 L901.72,5.39 L907.25,2.44 L913.26,0.61 L919.50,0.00 L1269.50,0.00 L1275.74,0.61 L1281.75,2.44 L1287.28,5.39 L1292.13,9.37 L1296.11,14.22 L1299.06,19.75 L1300.89,25.76 L1301.50,32.00 L1301.50,40.00 L1303.00,40.00 L1303.00,805.00 L886.00,805.00 L885.00,963.90 L746.39,963.90 L660.00,844.73 L659.00,805.00 L659.00,1032.00 L657.50,1032.00 L657.50,1040.00 L656.89,1046.24 L655.06,1052.25 L652.11,1057.78 L648.13,1062.63 L643.28,1066.61 L637.75,1069.56 L631.74,1071.39 L625.50,1072.00 L275.50,1072.00 L269.26,1071.39 L263.25,1069.56 L257.72,1066.61 L252.87,1062.63 L248.89,1057.78 L245.94,1052.25 L244.11,1046.24 L243.50,1040.00 L243.50,1032.00 L242.00,1032.00 M886.00,40.00 L887.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.333" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1100.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/bramblepop-step-trail · Stepping stone trail</text>
+  <text x="-11.00" y="1111.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=417.0 H=538.0 D=227.0 glue=15.0 tuck=40.0 dust=158.9 window=None hang=None · mm</text>
+  <text x="-11.00" y="1122.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

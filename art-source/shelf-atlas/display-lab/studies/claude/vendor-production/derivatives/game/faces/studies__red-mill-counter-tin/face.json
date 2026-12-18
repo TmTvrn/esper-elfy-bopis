@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "House seasoning tin",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/face.png",
+    "commit": "1b84255ed33ad364968347d2e0691ebc78340bf2",
+    "sha256": "b5844ca7826d1fd0883d9ed50b7a4aaeb517aaad3e798bc4c4c4c1ba6b858ce1",
+    "bytes": 828688,
+    "width": 1256,
+    "height": 1080,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "7cfa94b53abf00a4d8402f47c5b2729f8c40d4b1",
+    "made": "2026-12-17T23:55:02Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 53908,
+      "sha256": "ae70fca322744476a45200b1b0b80b1d69577026724eb21cc1db14b636c2919f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        881
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.860352
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 629492,
+      "sha256": "2735bc16db0235ed7a1a93be87dda7c97300c9ee78a920041b18b39981047f7e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        881
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.860352
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 21832,
+      "sha256": "1cf0ed9c900c7dc9b39fef547a8362f9f65494606b8530574cf7a45d44ba6ee6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        36,
+        512,
+        440
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.859375
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

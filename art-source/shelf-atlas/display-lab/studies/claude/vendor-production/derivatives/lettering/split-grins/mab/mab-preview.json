@@ -1,0 +1,36 @@
+{
+  "status": "ready",
+  "kind": "composite preview",
+  "figure": "Mab Milktooth",
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mab/mab-preview.png",
+    "width": 1307,
+    "height": 1593,
+    "px_per_mm": 0.75
+  },
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.json",
+      "sha256": "641641381875ee8e2670a3cb37c649c317aeff343bf8ea8d5c4ced77017709c1"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-blister-card.json",
+      "sha256": "bb740e7f3a07dc758bdfe3c86b02a6c91a92489a2cb238e2d78b5dccda6ad5cf"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.webp",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "c64042d0fcfba730e92ff824a529f1f18513e7e14dfcbe29aa15e3332cd35776",
+      "use": "referenced for preview only, not copied"
+    }
+  ],
+  "note": "Plum tint on printable panels is a preview aid only.",
+  "tool": "tools/workers/w15/grins_type.py",
+  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d",
+  "tool_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w15/grins_type.py",
+    "branch": "claude/vendor-production",
+    "commit": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+}

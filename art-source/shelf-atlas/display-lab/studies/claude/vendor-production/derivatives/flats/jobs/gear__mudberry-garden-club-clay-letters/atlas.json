@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
+   "sha256": "21b209428593726ded5edb46f5e775d5909c85285b9e478ddd212552dae68a6b",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/flat.svg",
+   "sha256": "30e6a06c05b10437256bb4bc2ae66ce9e53de68a707eb3ab404519541aeef77e",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/face.png",
+   "sha256": "2aa90edb6e211c99b54222070b31d2d5cbd4d487b6559ffe8b8fc9dd6d29a28c",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "73541c546730f154cb5cd90a8ade4625941e455eb73e03d21ec9f30b5cb8fef1",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "1bfef47ff745ac3715822e08e565920e9fda2a648c9d9eaad2ab2180db827c3f",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.8014,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.801 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    120.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.167969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.667969,
+    0.167969,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    360,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    360.0,
+    240.0
+   ],
+   "uv": [
+    0.175781,
+    0.003906,
+    0.667969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.175781,
+    0.667969,
+    0.667969,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1384,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    120.0,
+    240.0
+   ],
+   "uv": [
+    0.675781,
+    0.003906,
+    0.839844,
+    0.332031
+   ],
+   "uv_gl": [
+    0.675781,
+    0.667969,
+    0.839844,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    696,
+    1008,
+    672
+   ],
+   "size_mm": [
+    360.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.339844,
+    0.496094,
+    0.667969
+   ],
+   "uv_gl": [
+    0.003906,
+    0.332031,
+    0.496094,
+    0.660156
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    696,
+    1008,
+    336
+   ],
+   "size_mm": [
+    360.0,
+    120.0
+   ],
+   "uv": [
+    0.503906,
+    0.339844,
+    0.996094,
+    0.503906
+   ],
+   "uv_gl": [
+    0.503906,
+    0.496094,
+    0.996094,
+    0.660156
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1384,
+    1008,
+    336
+   ],
+   "size_mm": [
+    360.0,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.675781,
+    0.496094,
+    0.839844
+   ],
+   "uv_gl": [
+    0.003906,
+    0.160156,
+    0.496094,
+    0.324219
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 360.0,
+   "H": 240.0,
+   "D": 120.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:15Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

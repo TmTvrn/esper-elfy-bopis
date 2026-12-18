@@ -1,0 +1,12 @@
+ChatGPT Images · original generation
+Job · studies/static-bloom-ear-cuffs
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/static-bloom/static-bloom-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene.png
+
+Prompt
+Single high impact portrait 4:5 merchandiser's photograph for Static Bloom. Build an exaggerated full-bleed backdrop on the virtual wall of the studio with the wordmark from image 1, scaled all the way out to the edges. Read “Static” above “Bloom”, once only and fully understandable. Rake the oblique heavy silver top lettering with brushed grain, distinctive electric cuts and coral gleams. Below, keep the molten chartreuse B and paired O's with their four-lobed rosettes and bright pivot centers, curved chunky terminal m. Deep ink blue ground. Crop the exterior ornaments at the frame edges as in the second reference so lettering feels huge. The second reference provides only the composition of giant letters framing a smaller physical product in immediate foreground. Never include any other brand, human, food, fruit, foliage, labels or web layout.
+
+Fill the bottom half with a pair of unmistakable wearable light-up cuffs, neatly separated in an extreme close-up. They hug a pocket-sized counter stand of matte midnight-blue flock. The stand curves upward to two different thin swept-back fin blades, like a double crest, sized for a species with flexible hearing fins. Each jewel clips over an outer edge in a polished, slender C-shaped chrome spring channel with a visible sliding adjustment point, one inset coral-red lightning flash and one lime rosette wheel. Both wheels echo the exact four-lobed pattern of the O centers, with a central rivet and a little ridged thumb tab on the circumference where it can turn. Let translucent chartreuse segments carry moving light. The left wheel is glowing intensely only along the TOP arc. The right wheel is turned, glowing intensely just along the BOTTOM arc. Local reflections tint the adjacent silver. Crisp flash highlights on machined edges and tiny knurling with rich velour shadows and hard graphic color separation. Keep the cuffs sharp and distinct against the lighter, slightly softer backdrop. No wearer, overlay, callouts, arrows or stray letters.
+
+Original master · 1122 × 1402 px · native, no upscaling

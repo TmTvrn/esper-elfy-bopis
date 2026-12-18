@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/type-outlined.svg",
+  "output_size": [
+    587.63,
+    168.71
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "GLASS GROVE",
+    "LIGHT TREE"
+  ],
+  "spec": {
+    "name": "glass-grove",
+    "lines": [
+      {
+        "text": "Glass Grove",
+        "size": 84,
+        "tracking": 0.06,
+        "case": "upper",
+        "fill": "#6c5a3a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Light tree",
+        "size": 34,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#a8894f",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Serif capitals as on the window and case; product line from the queue title.",
+      "job": "retail/glass-grove-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#cfe3e6",
+      "stroke": "#b7975a",
+      "stroke_width": 3,
+      "rx": 2
+    }
+  },
+  "spec_sha256": "f7e3a707670636b29aa5bf7aaa5b663c53c792510934bff8377ce6e1163c9ccd",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Serif capitals as on the window and case; product line from the queue title.",
+  "job_id": "retail/glass-grove-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa"
+}

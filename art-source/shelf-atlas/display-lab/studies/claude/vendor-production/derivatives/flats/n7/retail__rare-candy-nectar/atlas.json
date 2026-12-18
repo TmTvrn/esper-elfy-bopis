@@ -1,0 +1,171 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/flat-dieline.json",
+   "sha256": "fd1128c096c7ed61fadd12dd4bf1c6f8dd0feac6c5b2dd8d24f00f4977ea0e4d"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/flat.svg",
+   "sha256": "62a3d0d9c391b8d06e01571581c8c93fb4a3d589dcf4e7a92dae9ce85d201c91",
+   "note": "art layer rendered at 6 px/mm; raster not kept"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/face.png",
+   "sha256": "df7326a471ae74c6af787fc74e33f530b61cab24be8ac21d1affcee4c0a1c4c9"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rare-candy-nectar.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "55088f557450df85159206548820310a740c75416c41e9648b4ab0aca0c6e36c"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/atlas.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "23ab2fcc2086066ac69d0901014b4462d39c24c3355d80a179b07da4f064db33",
+  "gpu_bytes_rgba8_with_mips": 5592405
+ },
+ "px_per_mm": 6.3216,
+ "gutter_px": 8,
+ "max": 1024,
+ "texel_budget": "1024x1024 RGBA8, 6.322 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    496,
+    463
+   ],
+   "size_mm": [
+    78.54,
+    73.2
+   ],
+   "uv": [
+    0.007812,
+    0.007812,
+    0.492188,
+    0.459961
+   ],
+   "uv_gl": [
+    0.007812,
+    0.540039,
+    0.492188,
+    0.992188
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    520,
+    8,
+    496,
+    463
+   ],
+   "size_mm": [
+    78.54,
+    73.2
+   ],
+   "uv": [
+    0.507812,
+    0.007812,
+    0.992188,
+    0.459961
+   ],
+   "uv_gl": [
+    0.507812,
+    0.540039,
+    0.992188,
+    0.992188
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    487,
+    496,
+    463
+   ],
+   "size_mm": [
+    78.54,
+    73.2
+   ],
+   "uv": [
+    0.007812,
+    0.475586,
+    0.492188,
+    0.927734
+   ],
+   "uv_gl": [
+    0.007812,
+    0.072266,
+    0.492188,
+    0.524414
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    520,
+    487,
+    496,
+    463
+   ],
+   "size_mm": [
+    78.54,
+    73.2
+   ],
+   "uv": [
+    0.507812,
+    0.475586,
+    0.992188,
+    0.927734
+   ],
+   "uv_gl": [
+    0.507812,
+    0.072266,
+    0.992188,
+    0.524414
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 314.16,
+   "H": 73.2,
+   "dia": 100.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/flat.svg (art layer, 6 px/mm)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/atlas.png",
+   "--max",
+   "1024",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:51:31Z"
+ },
+ "regenerate": "N7_FLOOD='#e97a38' python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py retail/rare-candy-nectar flat face 100 120 jar 'Turn the lid until the flame meets the sweet. Every twist hides a tart red center.' 73.2",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
+}

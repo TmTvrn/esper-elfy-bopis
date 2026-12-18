@@ -1,0 +1,109 @@
+{
+ "template": "blister",
+ "params": {
+  "W": 220,
+  "H": 315,
+  "bubble_depth": 90,
+  "flange": 8.0,
+  "hang": "tab"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -51.0,
+  516.4,
+  419.27
+ ],
+ "bleed": 3,
+ "safe": 5,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    220,
+    315
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    226,
+    321
+   ],
+   "safe_rect": [
+    5,
+    5,
+    210,
+    305
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    266.4,
+    0,
+    220,
+    315
+   ],
+   "bleed_rect": [
+    263.4,
+    -3,
+    226,
+    321
+   ],
+   "safe_rect": [
+    271.4,
+    5,
+    210,
+    305
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [],
+ "hang": [
+  {
+   "name": "euro_slot",
+   "bbox": [
+    94.0,
+    -25.2,
+    32.0,
+    11.7
+   ]
+  },
+  {
+   "name": "euro_slot_back",
+   "bbox": [
+    360.4,
+    -25.2,
+    32.0,
+    11.7
+   ]
+  }
+ ],
+ "guides": [],
+ "cut_length_mm": 2378.78,
+ "crease_length_mm": 0,
+ "notes": [
+  "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+  "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "called_from": "f4/build.py",
+  "template": "blister",
+  "W": 220,
+  "H": 315,
+  "D": 90,
+  "windows": [],
+  "hang": "tab"
+ }
+}

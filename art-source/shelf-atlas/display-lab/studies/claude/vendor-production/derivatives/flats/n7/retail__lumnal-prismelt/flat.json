@@ -1,0 +1,64 @@
+{
+ "job_id": "retail/lumnal-prismelt",
+ "status": "ready",
+ "worker": "N7-B",
+ "carrier": "flow wrapper (ice-pop film)",
+ "carrier_reason": "Freezer item: the master shows the pops in satin black wrappers in the cart, so the carrier is a flow-wrap film for one twin-ice pop.",
+ "product_mm": [
+  90,
+  30,
+  260
+ ],
+ "web_mm": [
+  260.0,
+  310
+ ],
+ "crimp_mm": 25,
+ "fin_mm": 10,
+ "provisional_size": true,
+ "flood_colour": "#121214",
+ "back_copy": {
+  "text": "A printed bite shows both colours on a broad stick: blush at the top, blue at the base.",
+  "words": 18,
+  "source": "lumnal-prismelt_master.txt (codex/vendor-production@3fc7db0): \"A printed bite reveals both colors on a broad wooden stick\", blush at top, blue at the base",
+  "claims": "none"
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+  "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab"
+ },
+ "notes": "Satin black film with a thin gold rule, the prism emblem (mark.png) and live PRISMELT / Twin ice lettering (type.svg).",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lumnal-prismelt/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "2258fa51e31dd5541332174eccaa7e4b1062e1bc2ab4b8824f35cb8ca8790df9"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lumnal-prismelt/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "44d64dbd3bee863d653e21767829268af05984754274f9be503574a5f6cda365"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7carrier.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "branch": "claude/vendor-production",
+  "renderer": "cairosvg"
+ },
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ]
+}

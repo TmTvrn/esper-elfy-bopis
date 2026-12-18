@@ -1,0 +1,48 @@
+{
+  "job_id": "retail/moonmilk-night-shakes",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/type-outlined.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "MOONMILK",
+    "Night shakes"
+  ],
+  "output_size": [
+    682,
+    164
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Moonmilk · night shakes"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="300.00mm" height="954.75mm" viewBox="-15.00 -15.00 300.00 954.75">
+<title>retail/solarchew-kiosk · Solarchew · provisional size, game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="300.00" height="954.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,897.37 -3.00,896.15 -3.00,884.70 -1.83,884.00 -3.00,883.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 266.15,-3.00 267.37,-2.88 268.68,-2.48 269.90,-1.83 270.96,-0.96 271.83,0.10 272.48,1.32 272.88,2.63 273.00,3.85 273.00,15.30 271.83,16.00 273.00,16.70 273.00,883.30 271.83,884.00 273.00,884.70 273.00,896.15 272.88,897.37 272.48,898.68 271.83,899.90 270.96,900.96 269.90,901.83 268.68,902.48 267.37,902.88 266.15,903.00 3.85,903.00 2.63,902.88 1.32,902.48 0.10,901.83 -0.96,900.96 -1.83,899.90 -2.48,898.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.477375"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-front"><rect x="0" y="0" width="270.00" height="360.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="270.00" height="180.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="270.00" height="360.00"/></clipPath></defs>
+<polygon points="-2.88,897.37 -3.00,896.15 -3.00,884.70 -1.83,884.00 -3.00,883.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 266.15,-3.00 267.37,-2.88 268.68,-2.48 269.90,-1.83 270.96,-0.96 271.83,0.10 272.48,1.32 272.88,2.63 273.00,3.85 273.00,15.30 271.83,16.00 273.00,16.70 273.00,883.30 271.83,884.00 273.00,884.70 273.00,896.15 272.88,897.37 272.48,898.68 271.83,899.90 270.96,900.96 269.90,901.83 268.68,902.48 267.37,902.88 266.15,903.00 3.85,903.00 2.63,902.88 1.32,902.48 0.10,901.83 -0.96,900.96 -1.83,899.90 -2.48,898.68" fill="#e0196e" data-role="bleed-flood"/>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(135.000 180.000) rotate(0) translate(-135.000 -180.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="270.00" height="360.00" fill="#e0196e" data-role="flood"/><g data-role="face.png"><image href="../../../faces/retail__solarchew-kiosk/face.png" xlink:href="../../../faces/retail__solarchew-kiosk/face.png" x="10.11" y="0.00" width="249.78" height="360.00" preserveAspectRatio="none"/></g></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(135.000 450.000) rotate(0) translate(-135.000 -90.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="270.00" height="180.00" fill="#e0196e" data-role="flood"/><g data-role="mark-2.png"><image href="../../../faces/retail__solarchew-kiosk/mark-2.png" xlink:href="../../../faces/retail__solarchew-kiosk/mark-2.png" x="81.00" y="48.75" width="108.00" height="82.49" preserveAspectRatio="none"/></g></g></g>
+<g id="art-back" data-face="back" data-rot="180" transform="translate(135.000 720.000) rotate(180) translate(-135.000 -180.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="270.00" height="360.00" fill="#e0196e" data-role="flood"/><g data-role="mark"><image href="../../../faces/retail__solarchew-kiosk/mark.png" xlink:href="../../../faces/retail__solarchew-kiosk/mark.png" x="6.43" y="23.00" width="257.14" height="108.00" preserveAspectRatio="none"/></g><text x="135.00" y="180.00" text-anchor="middle" data-role="back-copy" style="font-family:Inter;font-weight:500;font-size:13.00px;fill:#fbf1df"><tspan x="135.00" dy="0.00">Tear the strip to wake the</tspan><tspan x="135.00" dy="16.90">sun. Sugar-dusted jewel cubes</tspan><tspan x="135.00" dy="16.90">inside.</tspan></text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="100.00" y="341.21" width="70.00" height="11.79" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i3-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i3-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i3-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i3-study-mark-line-1-layers"><use xlink:href="#i3-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i3-study-mark-line-2-layers"><use xlink:href="#i3-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="260.00" height="350.00" style="fill:none;stroke:#2e3192;stroke-width:0.57285;stroke-dasharray:2.86425 2.86425"/>
+  <rect x="5.00" y="365.00" width="260.00" height="170.00" style="fill:none;stroke:#2e3192;stroke-width:0.57285;stroke-dasharray:2.86425 2.86425"/>
+  <rect x="5.00" y="545.00" width="260.00" height="350.00" style="fill:none;stroke:#2e3192;stroke-width:0.57285;stroke-dasharray:2.86425 2.86425"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 270.00,0.00 270.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="top_seal"/>
+  <polygon points="0.00,890.00 270.00,890.00 270.00,900.00 0.00,900.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="top_seal"/>
+  <polygon points="0.00,10.00 8.00,10.00 8.00,360.00 0.00,360.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="side_seal_left"/>
+  <polygon points="262.00,10.00 270.00,10.00 270.00,360.00 262.00,360.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="side_seal_right"/>
+  <polygon points="0.00,540.00 8.00,540.00 8.00,890.00 0.00,890.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="side_seal_left_back"/>
+  <polygon points="262.00,540.00 270.00,540.00 270.00,890.00 262.00,890.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="side_seal_right_back"/>
+  <polygon points="0.00,306.00 8.00,306.00 81.00,450.00 8.00,594.00 0.00,594.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="gusset_seal"/>
+  <polygon points="270.00,306.00 262.00,306.00 189.00,450.00 262.00,594.00 270.00,594.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.57285" data-name="gusset_seal"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,450.00 L270.00,450.00 M270.00,540.00 L0.00,540.00 M270.00,360.00 L0.00,360.00" style="fill:none;stroke:#00a651;stroke-width:0.95475;stroke-dasharray:7.638 3.819"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,896.78 L0.00,896.00 L0.00,886.40 L4.00,884.00 L0.00,881.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L266.00,0.00 L266.78,0.08 L267.53,0.30 L268.22,0.67 L268.83,1.17 L269.33,1.78 L269.70,2.47 L269.92,3.22 L270.00,4.00 L270.00,13.60 L266.00,16.00 L270.00,18.40 L270.00,881.60 L266.00,884.00 L270.00,886.40 L270.00,896.00 L269.92,896.78 L269.70,897.53 L269.33,898.22 L268.83,898.83 L268.22,899.33 L267.53,899.70 L266.78,899.92 L266.00,900.00 L4.00,900.00 L3.22,899.92 L2.47,899.70 L1.78,899.33 L1.17,898.83 L0.67,898.22 L0.30,897.53 L0.08,896.78" style="fill:none;stroke:#e4002b;stroke-width:0.95475"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 266.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.95475;stroke-dasharray:11.457 5.7285"/>
+  <text x="108.00" y="14.50" style="font-family:sans-serif;font-size:6.75px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="925.24" style="font-family:sans-serif;font-size:4.21px;fill:#333">retail/solarchew-kiosk · Solarchew · provisional size, game mm</text>
+  <text x="-11.00" y="930.49" style="font-family:sans-serif;font-size:4.21px;fill:#333">W=270 H=360 gusset=90 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="935.75" style="font-family:sans-serif;font-size:4.21px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

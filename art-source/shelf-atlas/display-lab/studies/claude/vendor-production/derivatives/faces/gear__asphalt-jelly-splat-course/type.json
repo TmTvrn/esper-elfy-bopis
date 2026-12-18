@@ -1,0 +1,54 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/type.svg",
+ "output_size": [
+  700,
+  330
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "ASPHALT",
+  "J",
+  "E",
+  "L",
+  "L",
+  "Y"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/type.spec.json",
+ "spec_sha256": "b647822fe2d921776d924a813c1d9cd4142ff869ff242533b4ba714528c63cb7",
+ "sources": [],
+ "proposed_use": "Peel-up course",
+ "board": "track",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.txt",
+ "notes": "Two rows as on the logo: asphalt ASPHALT with traffic-yellow edge, multicolour gel JELLY (pink, amber, lime, cyan, violet). Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png @ 3fc7db0.",
+ "job_id": "gear/asphalt-jelly-splat-course",
+ "title": "Peel-up course",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "track",
+  "note": null
+ },
+ "worker": "W6",
+ "kind": "type"
+}

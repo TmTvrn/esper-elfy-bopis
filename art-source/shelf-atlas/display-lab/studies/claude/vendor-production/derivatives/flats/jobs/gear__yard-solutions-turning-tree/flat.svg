@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1445.00mm" height="1149.75mm" viewBox="-15.00 -15.00 1445.00 1149.75">
+<title>gear/yard-solutions-turning-tree</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1445.00" height="1149.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="312.00,1043.00 314.87,752.00 316.98,786.00 217.53,923.00 13.02,923.00 12.01,741.34 -3.00,727.84 -3.00,352.16 12.03,338.64 13.02,294.00 112.47,157.00 316.98,157.00 317.98,337.00 712.02,337.00 713.02,157.00 917.53,157.00 1016.98,294.00 1014.87,328.00 1012.00,36.98 1013.50,36.99 1013.50,31.85 1014.16,25.17 1016.15,18.60 1019.39,12.55 1023.74,7.24 1029.05,2.89 1035.10,-0.35 1041.67,-2.34 1048.35,-3.00 1381.65,-3.00 1388.33,-2.34 1394.90,-0.35 1400.95,2.89 1406.26,7.24 1410.61,12.55 1413.85,18.60 1415.84,25.17 1416.50,31.85 1416.50,37.00 1418.00,37.00 1418.00,743.00 1017.98,743.00 1016.98,923.00 812.47,923.00 713.02,786.00 715.13,752.00 718.00,1043.00 716.50,1043.00 716.50,1048.15 715.84,1054.83 713.85,1061.40 710.61,1067.45 706.26,1072.76 700.95,1077.11 694.90,1080.35 688.33,1082.34 681.65,1083.00 348.35,1083.00 341.67,1082.34 335.10,1080.35 329.05,1077.11 323.74,1072.76 319.39,1067.45 316.15,1061.40 314.16,1054.83 313.50,1048.15 313.50,1043.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.7225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-153.00" y="-203.00" width="306.00" height="406.00" /></clipPath><clipPath id="clip-front"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-203.00" width="306.00" height="406.00" /></clipPath><clipPath id="clip-back"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-top"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(165.00 540.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-203.00" width="306.00" height="406.00" fill="#2a3322" /></g>
+<g id="art-front" transform="translate(515.00 540.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#293827" /><image xlink:href="../../../faces/gear__yard-solutions-turning-tree/face.png" x="-203.00" y="-203.00" width="406.00" height="406.00" preserveAspectRatio="xMidYMid slice" /></g>
+<g id="art-right" transform="translate(865.00 540.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-203.00" width="306.00" height="406.00" fill="#2a3322" /></g>
+<g id="art-back" transform="translate(1215.00 540.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#2a3322" /></g>
+<g id="art-top" transform="translate(1215.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#2a3322" /></g>
+<g id="art-tuck_top" transform="translate(1215.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#2a3322" /></g>
+<g id="art-bottom" transform="translate(515.00 890.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#2a3322" /></g>
+<g id="art-tuck_bottom" transform="translate(515.00 1060.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#2a3322" /></g>
+<g id="copy-right" transform="translate(865.00 540.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-14.30 -14.30 942.62 250.26" x="-123.25" y="-32.72" width="246.50" height="65.44" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__yard-solutions-turning-tree/type.svg">
+
+
+<defs>
+<text id="bc144-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="457" y="114.04" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc144-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="400" letter-spacing="3.84" x="457" y="170.3" text-anchor="middle" xml:space="preserve">TURNING TREE</text>
+</defs>
+<path id="bc144-badge" d="M6,6H908.01L840.9,110.85L908.01,215.7H6L73.1,110.85Z" fill="#1f3d2b" stroke="#d9b25a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc144-type-line-1-layers"><use xlink:href="#bc144-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc144-type-line-1" fill="#d9b25a" /></g>
+<g id="bc144-type-line-2-layers"><use xlink:href="#bc144-type-line-2" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc144-type-line-2" fill="#d9b25a" /></g>
+</svg></g><g id="copy-top" transform="translate(1215.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="-14.30 -14.30 942.62 250.26" x="-156.00" y="-41.42" width="312.00" height="82.83" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__yard-solutions-turning-tree/type.svg">
+
+
+<defs>
+<text id="bc145-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="457" y="114.04" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc145-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="400" letter-spacing="3.84" x="457" y="170.3" text-anchor="middle" xml:space="preserve">TURNING TREE</text>
+</defs>
+<path id="bc145-badge" d="M6,6H908.01L840.9,110.85L908.01,215.7H6L73.1,110.85Z" fill="#1f3d2b" stroke="#d9b25a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc145-type-line-1-layers"><use xlink:href="#bc145-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc145-type-line-1" fill="#d9b25a" /></g>
+<g id="bc145-type-line-2-layers"><use xlink:href="#bc145-type-line-2" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc145-type-line-2" fill="#d9b25a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(515.00 890.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-14.30 -14.30 942.62 250.26" x="-136.50" y="-91.34" width="273.00" height="72.48" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__yard-solutions-turning-tree/type.svg">
+
+
+<defs>
+<text id="bc146-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="457" y="114.04" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc146-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="400" letter-spacing="3.84" x="457" y="170.3" text-anchor="middle" xml:space="preserve">TURNING TREE</text>
+</defs>
+<path id="bc146-badge" d="M6,6H908.01L840.9,110.85L908.01,215.7H6L73.1,110.85Z" fill="#1f3d2b" stroke="#d9b25a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc146-type-line-1-layers"><use xlink:href="#bc146-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc146-type-line-1" fill="#d9b25a" /></g>
+<g id="bc146-type-line-2-layers"><use xlink:href="#bc146-type-line-2" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc146-type-line-2" fill="#d9b25a" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 400×400×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1215.00 540.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-90.09" y="160.85" width="180.19" height="33.15" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc147-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc147-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc147-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc147-study-mark-line-1-layers"><use xlink:href="#bc147-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc147-study-mark-line-2-layers"><use xlink:href="#bc147-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-14.30 -14.30 942.62 250.26" x="-136.50" y="-189.15" width="273.00" height="72.48" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__yard-solutions-turning-tree/type.svg">
+
+
+<defs>
+<text id="bc148-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="457" y="114.04" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc148-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="400" letter-spacing="3.84" x="457" y="170.3" text-anchor="middle" xml:space="preserve">TURNING TREE</text>
+</defs>
+<path id="bc148-badge" d="M6,6H908.01L840.9,110.85L908.01,215.7H6L73.1,110.85Z" fill="#1f3d2b" stroke="#d9b25a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc148-type-line-1-layers"><use xlink:href="#bc148-type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc148-type-line-1" fill="#d9b25a" /></g>
+<g id="bc148-type-line-2-layers"><use xlink:href="#bc148-type-line-2" fill="#3b2a12" stroke="#3b2a12" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc148-type-line-2" fill="#d9b25a" /></g>
+</svg><text x="0.00" y="10.76" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.00" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Turn each bough on its brass collar and</tspan><tspan x="0.00" dy="18.75">shape the tree your own way. The three</tspan><tspan x="0.00" dy="18.75">loops catch the mist.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="320.00" y="345.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="720.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="1020.00" y="345.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="1020.00" y="45.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="1021.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="320.00" y="745.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+  <rect x="321.50" y="1045.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.867;stroke-dasharray:4.335 4.335" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,353.50 15.00,340.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.867" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M715.00,1040.00 L315.00,1040.00 M1015.00,40.00 L1415.00,40.00 M315.00,740.00 L15.00,740.00 L15.00,340.00 L315.00,340.00 L315.00,740.00 L715.00,740.00 L715.00,340.00 L1415.00,340.00 M1015.00,340.00 L1015.00,740.00 L715.00,740.00" style="fill:none;stroke:#00a651;stroke-width:1.445;stroke-dasharray:11.56 5.78" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M315.00,1040.00 L315.00,740.00 L314.00,785.00 L216.00,920.00 L16.00,920.00 L15.00,740.00 L0.00,726.50 L0.00,353.50 L15.00,340.00 L16.00,295.00 L114.00,160.00 L314.00,160.00 L315.00,340.00 L715.00,340.00 L716.00,160.00 L916.00,160.00 L1014.00,295.00 L1015.00,340.00 L1015.00,40.00 L1016.50,40.01 L1016.50,32.00 L1017.11,25.76 L1018.94,19.75 L1021.89,14.22 L1025.87,9.37 L1030.72,5.39 L1036.25,2.44 L1042.26,0.61 L1048.50,0.00 L1381.50,0.00 L1387.74,0.61 L1393.75,2.44 L1399.28,5.39 L1404.13,9.37 L1408.11,14.22 L1411.06,19.75 L1412.89,25.76 L1413.50,32.00 L1413.50,40.00 L1415.00,40.00 L1415.00,740.00 L1015.00,740.00 L1014.00,920.00 L814.00,920.00 L716.00,785.00 L715.00,740.00 L715.00,1040.00 L713.50,1040.00 L713.50,1048.00 L712.89,1054.24 L711.06,1060.25 L708.11,1065.78 L704.13,1070.63 L699.28,1074.61 L693.75,1077.56 L687.74,1079.39 L681.50,1080.00 L348.50,1080.00 L342.26,1079.39 L336.25,1077.56 L330.72,1074.61 L325.87,1070.63 L321.89,1065.78 L318.94,1060.25 L317.11,1054.24 L316.50,1048.00 L316.50,1040.00 L315.00,1040.00 M1015.00,40.00 L1016.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.445" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1108.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/yard-solutions-turning-tree</text>
+  <text x="-11.00" y="1119.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=400.0 H=400.0 D=300.0 glue=15.0 tuck=40.0 dust=180.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1130.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

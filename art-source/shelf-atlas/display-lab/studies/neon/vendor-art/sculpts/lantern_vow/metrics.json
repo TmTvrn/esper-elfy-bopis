@@ -1,0 +1,618 @@
+{
+  "asset": "lantern_vow",
+  "model": "lantern_vow",
+  "gallery_id": 485,
+  "home": "bath",
+  "collection": "Splashworks",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "lantern_vow",
+  "expected_assemblies": 1,
+  "triangles": 2162,
+  "raw_gltf_vertices": 2868,
+  "welded_1e5_vertices": 1149,
+  "welded_1e5_connected_shells": 42,
+  "materials": 1,
+  "material_names": [
+    "M_LanternVow"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "lantern_vow",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.430764,
+    -0.28072,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.430764,
+    0.28072,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.861527,
+    0.56144,
+    1.0
+  ],
+  "shelf_max_m": 0.809,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "glb_bytes": 2529116,
+  "reduction_vs_original_raw_tris": {
+    "original_raw_tris": 5358,
+    "new_tris": 2162,
+    "reduction_pct": 59.65,
+    "original_dims_blender": [
+      0.83749,
+      0.51149,
+      1.0
+    ]
+  },
+  "validators": {
+    "check_sculpt_exit": 0,
+    "check_vendor_mesh_exit": 0,
+    "check_vendor_mesh_stdout": "PASS lantern_vow 2162 triangles 42 outward shells",
+    "neon_preflight_passed": 12,
+    "neon_preflight_total": 12,
+    "neon_preflight_all_passed": true
+  },
+  "shells": [
+    {
+      "name": "stone_body",
+      "role": "white_stone",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0618662,
+      "rect": [
+        0.007,
+        0.147,
+        0.1359,
+        0.273
+      ]
+    },
+    {
+      "name": "tripod_leg_0",
+      "role": "white_stone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0035819,
+      "rect": [
+        0.1499,
+        0.147,
+        0.2787,
+        0.273
+      ]
+    },
+    {
+      "name": "cuff_0",
+      "role": "black_iron_cuff",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0007223,
+      "rect": [
+        0.767,
+        0.287,
+        0.833,
+        0.423
+      ]
+    },
+    {
+      "name": "tripod_leg_1",
+      "role": "white_stone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0035819,
+      "rect": [
+        0.2927,
+        0.147,
+        0.4216,
+        0.273
+      ]
+    },
+    {
+      "name": "cuff_1",
+      "role": "black_iron_cuff",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0007223,
+      "rect": [
+        0.847,
+        0.287,
+        0.913,
+        0.423
+      ]
+    },
+    {
+      "name": "tripod_leg_2",
+      "role": "white_stone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.003538,
+      "rect": [
+        0.4356,
+        0.147,
+        0.5644,
+        0.273
+      ]
+    },
+    {
+      "name": "cuff_2",
+      "role": "black_iron_cuff",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0007223,
+      "rect": [
+        0.927,
+        0.287,
+        0.993,
+        0.423
+      ]
+    },
+    {
+      "name": "coat_body",
+      "role": "yellow_oilskin",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.0112464,
+      "rect": [
+        0.427,
+        0.587,
+        0.733,
+        0.993
+      ]
+    },
+    {
+      "name": "coat_collar",
+      "role": "yellow_oilskin",
+      "verts": 64,
+      "tris": 124,
+      "vol": 0.0021296,
+      "rect": [
+        0.747,
+        0.747,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "toggle_0",
+      "role": "bone_toggle",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.2e-05,
+      "rect": [
+        0.527,
+        0.287,
+        0.593,
+        0.423
+      ]
+    },
+    {
+      "name": "toggle_1",
+      "role": "bone_toggle",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.2e-05,
+      "rect": [
+        0.607,
+        0.287,
+        0.673,
+        0.423
+      ]
+    },
+    {
+      "name": "toggle_2",
+      "role": "bone_toggle",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.2e-05,
+      "rect": [
+        0.687,
+        0.287,
+        0.753,
+        0.423
+      ]
+    },
+    {
+      "name": "lantern_dome",
+      "role": "fresnel_glass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0084614,
+      "rect": [
+        0.007,
+        0.587,
+        0.413,
+        0.993
+      ]
+    },
+    {
+      "name": "cage_cap",
+      "role": "rusted_iron",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.000153,
+      "rect": [
+        0.007,
+        0.487,
+        0.123,
+        0.573
+      ]
+    },
+    {
+      "name": "cage_hoop_0",
+      "role": "rusted_iron",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0003465,
+      "rect": [
+        0.137,
+        0.487,
+        0.253,
+        0.573
+      ]
+    },
+    {
+      "name": "cage_hoop_1",
+      "role": "rusted_iron",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002842,
+      "rect": [
+        0.267,
+        0.487,
+        0.383,
+        0.573
+      ]
+    },
+    {
+      "name": "cage_rib_0",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.397,
+        0.487,
+        0.513,
+        0.573
+      ]
+    },
+    {
+      "name": "cage_rib_1",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.007,
+        0.387,
+        0.123,
+        0.473
+      ]
+    },
+    {
+      "name": "cage_rib_2",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.137,
+        0.387,
+        0.253,
+        0.473
+      ]
+    },
+    {
+      "name": "cage_rib_3",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.267,
+        0.387,
+        0.383,
+        0.473
+      ]
+    },
+    {
+      "name": "cage_rib_4",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.397,
+        0.387,
+        0.513,
+        0.473
+      ]
+    },
+    {
+      "name": "cage_rib_5",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.34e-05,
+      "rect": [
+        0.007,
+        0.287,
+        0.123,
+        0.373
+      ]
+    },
+    {
+      "name": "rope_0",
+      "role": "tarred_rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0008041,
+      "rect": [
+        0.527,
+        0.437,
+        0.6197,
+        0.573
+      ]
+    },
+    {
+      "name": "rope_1",
+      "role": "tarred_rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0008041,
+      "rect": [
+        0.6337,
+        0.437,
+        0.7263,
+        0.573
+      ]
+    },
+    {
+      "name": "rope_2",
+      "role": "tarred_rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0008041,
+      "rect": [
+        0.7403,
+        0.437,
+        0.833,
+        0.573
+      ]
+    },
+    {
+      "name": "r_sleeve",
+      "role": "yellow_oilskin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0031663,
+      "rect": [
+        0.747,
+        0.587,
+        0.8197,
+        0.733
+      ]
+    },
+    {
+      "name": "r_arm",
+      "role": "white_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0013836,
+      "rect": [
+        0.5784,
+        0.147,
+        0.7073,
+        0.273
+      ]
+    },
+    {
+      "name": "r_fist",
+      "role": "white_stone",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0007875,
+      "rect": [
+        0.7213,
+        0.147,
+        0.8501,
+        0.273
+      ]
+    },
+    {
+      "name": "r_finger_0",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.47e-05,
+      "rect": [
+        0.8641,
+        0.147,
+        0.993,
+        0.273
+      ]
+    },
+    {
+      "name": "r_finger_1",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.47e-05,
+      "rect": [
+        0.007,
+        0.007,
+        0.1359,
+        0.133
+      ]
+    },
+    {
+      "name": "r_finger_2",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.47e-05,
+      "rect": [
+        0.1499,
+        0.007,
+        0.2787,
+        0.133
+      ]
+    },
+    {
+      "name": "staff_pole",
+      "role": "walnut_wood",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0011057,
+      "rect": [
+        0.847,
+        0.437,
+        0.993,
+        0.573
+      ]
+    },
+    {
+      "name": "hook_collar",
+      "role": "rusted_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001183,
+      "rect": [
+        0.137,
+        0.287,
+        0.253,
+        0.373
+      ]
+    },
+    {
+      "name": "hook_pike",
+      "role": "rusted_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.68e-05,
+      "rect": [
+        0.267,
+        0.287,
+        0.383,
+        0.373
+      ]
+    },
+    {
+      "name": "hook_prong",
+      "role": "rusted_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 5.4e-05,
+      "rect": [
+        0.397,
+        0.287,
+        0.513,
+        0.373
+      ]
+    },
+    {
+      "name": "l_sleeve",
+      "role": "yellow_oilskin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0043835,
+      "rect": [
+        0.8337,
+        0.587,
+        0.9063,
+        0.733
+      ]
+    },
+    {
+      "name": "l_elbow_cuff",
+      "role": "yellow_oilskin",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0019899,
+      "rect": [
+        0.9203,
+        0.587,
+        0.993,
+        0.733
+      ]
+    },
+    {
+      "name": "l_farm",
+      "role": "white_stone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0019996,
+      "rect": [
+        0.2927,
+        0.007,
+        0.4216,
+        0.133
+      ]
+    },
+    {
+      "name": "l_palm",
+      "role": "white_stone",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0003722,
+      "rect": [
+        0.4356,
+        0.007,
+        0.5644,
+        0.133
+      ]
+    },
+    {
+      "name": "l_salute_f0",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.73e-05,
+      "rect": [
+        0.5784,
+        0.007,
+        0.7073,
+        0.133
+      ]
+    },
+    {
+      "name": "l_salute_f1",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.73e-05,
+      "rect": [
+        0.7213,
+        0.007,
+        0.8501,
+        0.133
+      ]
+    },
+    {
+      "name": "l_salute_f2",
+      "role": "white_stone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.73e-05,
+      "rect": [
+        0.8641,
+        0.007,
+        0.993,
+        0.133
+      ]
+    }
+  ]
+}

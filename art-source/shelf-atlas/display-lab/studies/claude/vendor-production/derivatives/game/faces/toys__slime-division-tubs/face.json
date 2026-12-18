@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Ready-made slime",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "ff1113105295839d3312606657b33d8c222158771a486e6262068a8042970cbd",
+    "bytes": 226141,
+    "width": 525,
+    "height": 223,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:16Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 76070,
+      "sha256": "1fd759d55c54ebfb7f44688997b3b6bc22d56f052323bd5331b45b03fb185cf0",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        38,
+        1024,
+        435
+      ],
+      "uv": [
+        0.0,
+        0.076172,
+        1.0,
+        0.925781
+      ],
+      "aspect_h_over_w": 0.424805
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 560931,
+      "sha256": "70b9dd9163e12270691cb879e76b483e315bc284600c49cf32564b64922f538d",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        38,
+        1024,
+        435
+      ],
+      "uv": [
+        0.0,
+        0.076172,
+        1.0,
+        0.925781
+      ],
+      "aspect_h_over_w": 0.424805
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 34352,
+      "sha256": "8c6720f011e8ba1987ea70886cf6704f0393eab69cd580a6b6cd23dff53973d5",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        19,
+        512,
+        217
+      ],
+      "uv": [
+        0.0,
+        0.078125,
+        1.0,
+        0.925781
+      ],
+      "aspect_h_over_w": 0.423828
+    }
+  ],
+  "job_id": "toys/slime-division-tubs",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "hideout",
+    "note": "Three twin-tub packs below the specimen line."
+  }
+}

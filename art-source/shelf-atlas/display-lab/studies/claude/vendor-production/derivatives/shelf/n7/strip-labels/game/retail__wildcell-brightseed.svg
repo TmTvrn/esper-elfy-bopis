@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="630mm" height="100mm" viewBox="0 0 630 100">
+<title>retail/wildcell-brightseed shelf sign 630 x 100 mm</title>
+<rect id="sign" x="0" y="0" width="630" height="100" fill="#fbf6ec"/>
+<image id="mark" href="../../../../faces/retail__wildcell-brightseed/mark.png" xlink:href="../../../../faces/retail__wildcell-brightseed/mark.png" x="118.38" y="25.05" width="282.59" height="48.61" preserveAspectRatio="xMidYMid meet"/>
+<rect id="price-zone" x="524" y="4.0" width="102" height="92" rx="3" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="5 3"><title>price zone: left empty, prices stay separate</title></rect>
+</svg>

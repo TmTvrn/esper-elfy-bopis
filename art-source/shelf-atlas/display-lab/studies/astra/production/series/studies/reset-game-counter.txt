@@ -1,0 +1,15 @@
+ChatGPT Images · original generation
+Job · studies/reset-game-counter
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/reset/reset-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chargepoint/chargepoint-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png
+
+Prompt
+Make a believable close-up retail design photograph of the actual return dock for pocket game batteries. Landscape 3:2, level and near-front view at the height of the slot, tipped just enough to see the top of the pack. Use softly directional natural store light and restrained tactile realism: powder-coated sheet metal, fine join lines, touch wear on one thumb scoop, printed grain, dark blue-gray shelf dividers. No people or hands, no desk, no screens. 
+
+Left two thirds in sharp focus: a compact recessed near-black rectangular panel. Take the identity from reference one: a single huge circular return arrow in grainy sage ink around the intake and a single rough-edged vermilion dot dead center over its thumb recess. Bold arrow curls around a single horizontal entry slot. Keep the intake readable with a silver edge, a center semicircle notch and an interior deep in shadow. “RESET” in large custom geometric sage letters above the arrow. Underneath set “RETURN DEMO PACKS” in crisp spacious pale lettering, one legible line. Only these two texts in the image. No other instructions, arrows, codes or signs.
+
+One partly returned battery lies flat and halfway inserted into this slot, pointing nearly straight at camera. Feed the contact end in first so its rounded end with an emerald ring and groove remains outside, facing up. Copy the small game pack on the LEFT of reference three exactly: brushed graphite rim, deep satin black face, brilliant fine green ring with a green line running away into the slot. Reveal just its front half. To the right, separated by a visible vertical metal divider, a softly out-of-focus shelf of NEW paired modules behind clear blisters on dark teal and green peg cards, like that same third reference. Crop or defocus away any package text. Reference two only for the charging ring and finish. Shape, matching scale and color make the relationship instantly intelligible across the two areas. Bright realistic ambient light. No UI, logos, web layouts, lifestyle illustrations or background figures.
+
+Original master · 1536 × 1024 px · native, no upscaling

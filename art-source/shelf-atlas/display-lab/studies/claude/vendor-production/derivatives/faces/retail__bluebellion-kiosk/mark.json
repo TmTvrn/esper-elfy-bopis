@@ -1,0 +1,36 @@
+{
+  "job_id": "retail/bluebellion-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f619ef37cdb19c23867c6b01428f556e304fd0a1c9336d18b00c5eda313199d1",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    235,
+    152
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [0, 10, 320, 165]); alpha keyed (sat, {'t0': 60, 't1': 110, 'min_area': 25})",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Bluebellion flakes"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "curling spoon mark, BLUEBELLION wordmark and wave",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    0,
+    10,
+    320,
+    165
+  ]
+}

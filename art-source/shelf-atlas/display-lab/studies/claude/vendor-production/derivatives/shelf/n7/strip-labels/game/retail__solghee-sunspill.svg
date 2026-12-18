@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="298mm" height="83mm" viewBox="0 0 298 83">
+<title>retail/solghee-sunspill shelf sign 298 x 83 mm</title>
+<rect id="sign" x="0" y="0" width="298" height="83" fill="#fbf6ec"/>
+<image id="mark" href="../../../../faces/retail__solghee-sunspill/mark.png" xlink:href="../../../../faces/retail__solghee-sunspill/mark.png" x="97.62" y="6.00" width="35.75" height="32.50" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="115.50" y="77.00" font-family="Inter Display" font-weight="800" font-size="44.671" fill="#1d1b1f" text-anchor="middle">SUNSPILL</text>
+<rect id="price-zone" x="235" y="4.0" width="59" height="75" rx="3" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="5 3"><title>price zone: left empty, prices stay separate</title></rect>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "job_id": "gear/campoodle-nesting-flask",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    702,
+    356
+  ],
+  "alpha": true,
+  "crop_rect": [
+    70,
+    85,
+    730,
+    370
+  ],
+  "method": "crop + tools/cutout.py --mode flat --holes punch --pad 8 Campoodle Outdoors contour lettering",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.761,
+    "halo_ratio": 0.434,
+    "bbox": [
+      20,
+      13,
+      686,
+      340
+    ]
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Map flask and mug"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

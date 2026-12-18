@@ -27,10 +27,11 @@ export function snapEnd({box,put,figure,art,logo,ball}){
     box(x,y,z+.069,r*.725,.049,.027,milk,0,0,.58)
   }
   const x=-.349
-  for(const [z,d,c] of [[.077,1.038,violet],[.098,.987,blue],[.119,.943,pool]])disk(x,1.156,z,d,.024,c)
+  // Three thin inlays leave the back of the dispenser clear of the dial.
+  for(const [z,d,c] of [[.064,1.038,violet],[.074,.987,blue],[.084,.943,pool]])disk(x,1.156,z,d,.01,c)
   for(let i=0;i<14;i++){
     const a=i*PI/7
-    ball(x+Math.sin(a)*.484,1.156+Math.cos(a)*.484,.132,.035,i%2?yellow:milk)
+    ball(x+Math.sin(a)*.484,1.156+Math.cos(a)*.484,.091,.035,i%2?yellow:milk)
   }
   for(const [y,w,h,c] of [[.578,.885,.214,violet],[.675,.951,.043,red],[.707,.911,.022,yellow]])
     round(x,y,.296,w,h,.409,c)

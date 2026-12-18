@@ -19,7 +19,7 @@ export const staffStops = [
   { name: 'Picking', x:-34.55, z:8.15, yaw:-side, pitch:-.16 },
   { name: 'Packing', x:-34.55, z:16.1, yaw:side, pitch:-.16 },
   { name: 'Pallet stock', x:-45.85, z:25.2, yaw:pi, pitch:.13 },
-  { name: 'Receiving', x:-34.55, z:31.4, yaw:-side, pitch:.192 },
+  { name: 'Receiving', x:-35.574, z:31.29, yaw:-1.412, pitch:.173 },
   { name: 'Shipping dock', x:-38.9, z:40.6, yaw:pi, pitch:.08 },
   { name: 'Parcel Express', x:-47.3, z:47.4, yaw:pi+.84, pitch:.09 },
 ]
@@ -271,6 +271,7 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   prop('kettle',-44.23,1.1,14.615,.58,.525,.456,pi-.36)
   box(-45.555,1.124,14.59,.974,.048,.576,red)
   for(const k of [-1,1]) prop('mug',-45.555+k*.201,1.148,14.58,.245,.196,.181,pi+k*.25)
+  prop('drink',-43.235,1.1,14.625,.135,.258,.135,pi-.17)
   prop('bottle',-42.895,1.1,14.774,.19,.425,.19,pi)
   plate('COMET   CAFÉ',-44.925,2.327,14.613,pi,2.69,.43,red)
   rod(-44.7,3.45,15.2,.95,.14,ink,side)

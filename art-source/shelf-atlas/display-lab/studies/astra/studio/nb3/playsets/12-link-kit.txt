@@ -1,0 +1,10 @@
+BOPIS • 12 Link Kit • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Photograph one collectible hands-on engineering puzzle for a distant-world toy counter on real alpha transparency. It is an open-faced chunky hexagonal shield case seen frontally and just slightly above so we see its real depth. Entire case inside the frame with generous breathing room. Dark ink-navy ribbed plastic backing and a rounded satin-bronze bevel with six tiny bolts outline the silhouette. A giant crimson enamel capital L locks beneath a brushed-aluminum capital K. These two letterforms ARE the heavy moving toy parts, inset in the face. The red foot of L slides like a rack into the bottom of K. Separate the silver upper right arm of K with a prominent round pivot at its base and raise the arm slightly above its empty navy inset. A slim bronze rod from a crank wheel drives that arm. Visible piston housed vertically at the bottom point of the shield. Round knurled orange finger grip on the offset crank pin. A single narrow bolted black plaque just above the piston reads LINK KIT in large, evenly spaced ivory capitals. The rest of the face is spare. Luscious heat-molded ABS, moving rails, fine mechanical stops, clean silver brush marks and sculptural gallery lighting, a toy someone can actually operate. No tools outside it, mountains, flags, service graphics, vehicles, background, extra text, people, animals or hands.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lk-automotive/lk-automotive-logo.png

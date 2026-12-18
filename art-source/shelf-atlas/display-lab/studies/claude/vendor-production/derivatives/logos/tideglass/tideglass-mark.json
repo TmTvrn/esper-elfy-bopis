@@ -1,0 +1,70 @@
+{
+  "brand": "Tideglass",
+  "slug": "tideglass",
+  "board": "The snack market",
+  "proposed_use": "Tideglass · sparkling water",
+  "status": "practice",
+  "case": "renamed (Flowstate -> Tideglass); emblem rebuilt from the named cue only",
+  "cue_preserved": "Disc of two turquoise tones divided by a white wave channel that can continue bottle to bottle.",
+  "references": [
+    {
+      "id": "flowstate/flowstate-logo.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "c8c25664f91d590a2345d6b4d1237a8113b6bc116a41c2185ad7162914d72940",
+      "pixels": "1024×1024",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/flowstate-tideglass.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Bold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"TIDEGLASS\", outlined to paths, tracking 0.14 em"
+    }
+  ],
+  "palette": {
+    "aqua": "#7fd3d0",
+    "teal": "#1a9ea3",
+    "ink": "#14283c"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#e6f6f5"
+  },
+  "mono_colour": "#14283c",
+  "files": {
+    "tideglass-mark.svg": {
+      "bytes": 4645,
+      "viewBox": "0 0 1024 1024"
+    },
+    "tideglass-mark-reverse.svg": {
+      "bytes": 4653,
+      "viewBox": "0 0 1024 1024"
+    },
+    "tideglass-mark-mono.svg": {
+      "bytes": 3952,
+      "viewBox": "0 0 1024 1024"
+    },
+    "tideglass-emblem.svg": {
+      "bytes": 2446,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "tideglass-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

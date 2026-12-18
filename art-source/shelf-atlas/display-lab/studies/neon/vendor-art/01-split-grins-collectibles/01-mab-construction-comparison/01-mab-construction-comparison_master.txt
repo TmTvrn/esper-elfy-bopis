@@ -1,0 +1,21 @@
+Lane: 01-split-grins-collectibles
+Slug: 01-mab-construction-comparison
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/01-mab-construction-comparison.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/01-mab-construction-comparison/01-mab-construction-comparison_master.jpg
+Aspect Ratio: 16:9
+Native Dimensions: 1344 x 756
+Format: JPEG (RGB)
+File Size Bytes: 560057
+SHA-256: 941a283c45cb7b6f0026194168e3624dce8bb2a10e8ed2f7877839d6cd349893
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+- art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
+
+QA Verdict: APPROVED
+QA Note: Faithful Mab Milktooth silhouette, pearly split head, staring pale green eyes, gold bows, raised finger with spinning tooth ring at viewer left, outstretched right hand, worn yellow dress with tooth net pouch, mismatched socks, and red shoes across all four locked-scale orthographic views. Crisp SPLIT GRINS header logo and MAB MILKTOOTH plinth capitals; zero Earth animals; distinct formed blister shell with perimeter seal at left vs folding window carton with side rails, roof, header flap, and side pull tab at right (minor note: clean bottom view labels were added below baseline, non-blocking).
+
+Verbatim Prompt:
+Create a quiet industrial-design comparison sheet for the same collectible, shown in a formed blister at left and a folding window carton at right. Place a narrow true side view beside each front view. Lock camera scale, pose, plinth height, baseline and neutral overhead light across all views. Hold the card outline to the supplied guide. Use a broad unprinted header above the crown and print “MAB MILKTOOTH” in high-contrast capitals on the front of the plinth. Keep a small version of the existing “SPLIT GRINS” mark centered in the header.
+
+Preserve the pearly split head, staring eyes, gold bows, raised finger with its delicate ring of teeth at viewer left, long outstretched hand, worn dress and red shoes. No pose changes. At left form one smooth clear shell with a broad planar viewing area over the eyes, rounded shoulders over the hands and a flat perimeter seal against plum board. At right fold the same board into side rails and a roof. Fit a full-height clear window above a removable low stage with a visible pull tab at the side. Show one thin highlight at each return so the two constructions read distinctly in profile. Keep glare and print away from the zipper mouth, ring and fingertips. Keep hang slots inside the card edge. No exploded parts, annotations, dimensions, extra accessories or scenic background.

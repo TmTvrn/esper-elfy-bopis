@@ -1,0 +1,70 @@
+{
+ "job_id": "retail/ghost-cream-kiosk",
+ "title": "Ghost Cream",
+ "brand": "Ghost Cream",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "965d09cfcfa5cf5f985003a0094b67ad1f36921e3bc81d296768f43bfd62dc0a",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "carrier flat",
+ "template": "label",
+ "form": "cup wrap (paper sleeve printed on a tapered cup)",
+ "dims_game_mm": {
+  "circ": 620,
+  "h": 250
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "real_mm": {
+  "rim diameter": 90,
+  "base diameter": 68,
+  "printed wall height": 100,
+  "mean circumference": 248
+ },
+ "copy": "Swirled fresh at the Melt House counter. The cup prints the ghost; the soft serve finishes its head.",
+ "flood": "#f5f2f4",
+ "ink": "#1a181e",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/face.png",
+   "sha256": "121fb441af0ff18cc39ce7db72c22dd1b1dc134a1e9d6813c0b7b5968e44a900"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/mark.png",
+   "sha256": "d916361aee4c375f115bbb914e65abbfb648a9bd01eaeea0b3dc5d41e762d275"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/type.svg",
+  "sha256": "1c61f07a6f517c3b1a09c491c13185a38fc46f7281841e081a6316ad885df4e8",
+  "embedded": "inline live SVG, ids prefixed per instance"
+ },
+ "outputs": {
+  "flat.svg": "layered; face PNGs linked by relative path",
+  "flat.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "dieline.json": "panel rects in mm"
+ },
+ "flags": [],
+ "usage": "game art only (rectangular wrap on tapered mesh); a physical sheet needs an arc sector"
+}

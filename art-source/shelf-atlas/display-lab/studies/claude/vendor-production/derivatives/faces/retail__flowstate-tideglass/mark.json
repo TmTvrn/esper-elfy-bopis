@@ -1,0 +1,40 @@
+{
+  "job_id": "retail/flowstate-tideglass",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17",
+  "master_size": [
+    1344,
+    756
+  ],
+  "output_size": [
+    163,
+    163
+  ],
+  "alpha": true,
+  "crop_rect": [
+    591,
+    377,
+    163,
+    163
+  ],
+  "method": "circular crop (centre 672,458, r 74) of the centre label: the curling-wave roundel with its white negative space on the frosted band; the band arms beyond the circle are cut",
+  "crop_ellipse": [
+    672,
+    458,
+    74,
+    74,
+    0
+  ],
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Tideglass · sparkling water"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

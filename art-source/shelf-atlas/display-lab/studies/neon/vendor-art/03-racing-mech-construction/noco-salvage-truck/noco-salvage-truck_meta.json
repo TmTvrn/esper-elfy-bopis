@@ -1,0 +1,21 @@
+{
+  "lane": "03-racing-mech-construction",
+  "slug": "noco-salvage-truck",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/noco-salvage-truck.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/noco/noco-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp",
+    "art-source/shelf-atlas/pack-study/study-02/05/023-02.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 649815,
+  "sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Front-facing landscape open-window truck carton on neutral gray with intact BOLT CREW header and SALVAGE TRUCK bottom rail. Chunky left-facing 3-axle toy truck features clean white cab (no hauling name, door monogram, or service copy), wraparound cyan visor, three amber roof lights, cobalt joint cap, visible lift piston under vivid lime ribbed tipping skip, and open tailgate. Shared violet hexagonal scrap ring with top triangular notch, opposing orange grip tabs, cyan inner rim, and open center sits poised on the tray. Layered die-cut slate arches, hollow-cone translucent plants, and dual amber suns; zero Earth trees, animals, or rubbish.",
+  "prompt": "Create one front-facing studio photograph of a landscape toy truck carton on a neutral gray surface. Fit the complete pack in frame. Keep the supplied single-line “BOLT CREW” mark intact at the top and print “SALVAGE TRUCK” on the bottom rail. Use the first reference for the crisp white cab, vivid lime ribbed skip, black wheel arches and dimensional scenery. Remove the hauling company’s name, door monogram and service copy.\n\nThe large open window reveals a real, chunky wheeled toy facing left, one front axle and two rear axles. Give the short white cab a dark wraparound cyan visor, three amber roof lights, cobalt joint caps and a broad magnetic hitch. Lift the front of the lime skip slightly on a visible toy piston. Its rear pivots just above the last axle. Show the open tailgate and one piece of toy scrap poised to slide out onto the fitted tray.\n\nThe load is a palm-sized scrap part, a thick violet hexagonal ring with one triangular notch at the top, two opposing orange grip tabs and a cyan inner rim. Face its open center toward the shopper. Keep the silhouette identical to a part that twin claws would pick up by the tabs.\n\nUse layered, die-cut scenery inside the box. Show floating slate arches, tall translucent plants curled into hollow cones and two overlapping amber suns. Frame the skip against clear blue sky. Keep the tires seated firmly on the insert. No Earth trees, household rubbish, animals, people, web graphics or extra type."
+}

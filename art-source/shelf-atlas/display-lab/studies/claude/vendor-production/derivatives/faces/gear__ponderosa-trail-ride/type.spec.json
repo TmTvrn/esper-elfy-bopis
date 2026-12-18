@@ -1,0 +1,43 @@
+{
+ "canvas": [
+  620,
+  230
+ ],
+ "lines": [
+  {
+   "text": "LOOPWOOD",
+   "x": 310,
+   "y": 125,
+   "size": 104,
+   "fill": "#efe4c8",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": -0.01
+  },
+  {
+   "text": "BIKE WORKS",
+   "x": 310,
+   "y": 200,
+   "size": 44,
+   "fill": "#b5531f",
+   "font": "Inter Display",
+   "weight": 700,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": 0.42
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Ivory slab LOOPWOOD and tracked burnt-orange BIKE WORKS; Inter Display Black stands in for the arched wood type. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Loopwood trail cycle",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.txt"
+ },
+ "background": "#17291c",
+ "name": "type"
+}

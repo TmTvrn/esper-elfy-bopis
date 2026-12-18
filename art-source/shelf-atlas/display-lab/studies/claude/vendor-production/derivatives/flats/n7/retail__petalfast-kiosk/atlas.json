@@ -1,0 +1,164 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/dieline.json",
+   "sha256": "e9ff1c53bcd4e500247d091b87143e51e4043eb5c4714b571bb9dddb3cd7c95a",
+   "branch": "claude/vendor-production",
+   "note": "dieline panels (windows dropped for the atlas: no product model)"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/flat.svg",
+   "sha256": "268b0fa8b9c3280519ee8eb2a54388027f8a09e039cfa51024116132ea432c27",
+   "branch": "claude/vendor-production",
+   "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "881d184aab7dcb613a11fba4ae4f86d9c741a629c74a7945ba9cdf9a58648933",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.3079,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.308 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    796
+   ],
+   "size_mm": [
+    190.0,
+    150
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.392578
+   ],
+   "uv_gl": [
+    0.003906,
+    0.607422,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    796
+   ],
+   "size_mm": [
+    190.0,
+    150
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.392578
+   ],
+   "uv_gl": [
+    0.503906,
+    0.607422,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    820,
+    1008,
+    796
+   ],
+   "size_mm": [
+    190.0,
+    150
+   ],
+   "uv": [
+    0.003906,
+    0.400391,
+    0.496094,
+    0.789062
+   ],
+   "uv_gl": [
+    0.003906,
+    0.210938,
+    0.496094,
+    0.599609
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    820,
+    1008,
+    796
+   ],
+   "size_mm": [
+    190.0,
+    150
+   ],
+   "uv": [
+    0.503906,
+    0.400391,
+    0.996094,
+    0.789062
+   ],
+   "uv_gl": [
+    0.503906,
+    0.210938,
+    0.996094,
+    0.599609
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 760,
+   "H": 150,
+   "dia": null,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/flat.svg",
+   "--px-per-mm",
+   "3",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/atlas.png",
+   "--max",
+   "2048"
+  ],
+  "note": "run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/jobs_n7c.py retail/petalfast-kiosk",
+ "regenerate_note": "Rebuilds the N7-C face kit and carrier flat for this job (kit.py is the library). Verified for retail/petalfast-kiosk in derivatives/REGEN-CHECK.md."
+}

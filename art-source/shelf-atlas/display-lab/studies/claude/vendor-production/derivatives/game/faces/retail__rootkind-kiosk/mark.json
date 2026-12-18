@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Rootkind dip",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png",
+    "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26",
+    "sha256": "c78f1cb7978378dff83df033d0d0de3982d7f3227bf0c36bc0c7e2ca8e979bc5",
+    "bytes": 272418,
+    "width": 842,
+    "height": 169,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c94261a184509c73b04533eced89935ae089f7bf",
+    "made": "2026-12-18T00:37:43Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 98596,
+      "sha256": "a87297ab17dd5c353b04aea170df0b5c3b7e3daabd76b54a3180410894c30e43",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        25,
+        1024,
+        206
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.902344
+      ],
+      "aspect_h_over_w": 0.201172
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 347004,
+      "sha256": "3322be79123455f59f631eb78f20a67b1b1c48aadbb78dc3df18c86c9883c50e",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        25,
+        1024,
+        206
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.902344
+      ],
+      "aspect_h_over_w": 0.201172
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 38394,
+      "sha256": "fa056296dab59b7f3db5e6038082122b1b54d4d3233a5f10bd51488a3d9c7469",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        12,
+        512,
+        103
+      ],
+      "uv": [
+        0.0,
+        0.101562,
+        1.0,
+        0.90625
+      ],
+      "aspect_h_over_w": 0.201172
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    842,
+    169
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

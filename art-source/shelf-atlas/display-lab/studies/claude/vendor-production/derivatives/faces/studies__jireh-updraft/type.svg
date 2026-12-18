@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 666.59 254.65" width="666.59" height="254.65">
+<!-- jireh-updraft · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "jireh-updraft", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="jireh-updraft-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" x="333.29" y="135.3" text-anchor="middle" xml:space="preserve">UPDRAFT</text>
+<text id="jireh-updraft-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="3.68" x="333.29" y="192.25" text-anchor="middle" xml:space="preserve">SKY SEEDS</text>
+</defs>
+<rect id="badge" x="6" y="6" width="654.59" height="242.65" rx="121.33" fill="#1f2a44"/>
+<g id="jireh-updraft-line-1-layers"><use xlink:href="#jireh-updraft-line-1" fill="#9a3a12" transform="translate(0 6)"/><use xlink:href="#jireh-updraft-line-1" fill="#ec6a2c"/></g>
+<g id="jireh-updraft-line-2-layers"><use xlink:href="#jireh-updraft-line-2" fill="#efe8d6"/></g>
+</svg>

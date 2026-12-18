@@ -109,8 +109,8 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
   figure('rattlecage',-.942,.715,.399,.68,-.013)
   figure('bell_jester',.87,.705,.414,.69,.236)
 
-  // Route each line in three dimensions between a fingertip and a
-  // shoulder, wrist or cap. A short tail behind each head hides the knot.
+  // Route each line in three dimensions between a fingertip and the
+  // marionette. The left puppet keeps a short tail behind its head.
   function string([x,y,z],[X,Y,Z],t=.012,c=thread){
     const dx=X-x,dy=Y-y,dz=Z-z,len=Math.hypot(dx,dy,dz)
     put('rod',(x+X)/2,(y+Y)/2,(z+Z)/2,t,len,t,c,Math.atan2(dz,dy),0,-Math.asin(dx/len))
@@ -119,10 +119,11 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
   string([-1.091,1.372,.301],[-1.084,1.306,.272])
   string([-.714,1.736,.412],[-1.242,.956,.449])
   string([-.622,1.955,.531],[-.652,1.273,.394])
-  string([.641,1.627,.526],[.778,1.368,.412])
-  string([.778,1.368,.412],[.796,1.302,.38])
-  string([.659,1.501,.484],[1.049,1.347,.432])
-  string([.592,1.403,.443],[.696,.985,.396])
+  // Gallowsprig's collar, raised wrist and hem meet both sculpts at
+  // these points. A finer wrist thread clears the long raised fingers.
+  string([.641,1.627,.526],[.8285,1.2351,.4301])
+  string([.659,1.501,.484],[.9942,1.2942,.432],.006)
+  string([.592,1.403,.443],[.711,.9772,.3633])
   for(const [x,y,z] of [[-.701,1.864,.479],[-.714,1.736,.412],[.641,1.627,.526],[.659,1.501,.484]])
     ball(x,y,z,.036,pale)
 
@@ -181,7 +182,7 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
     }else if(upper){
       figure('grin_wraith',x,y+.141,.406,.832,-.047)
     }else if(side<0){
-      figure('gutterwick',x-.215,y+.141,.389,.653,.222)
+      figure('gutterwick',x-.215,y+.141,.411,.653,.222)
       figure('slyburrow',x+.224,y+.141,.386,.617,-.091)
     }else{
       figure('lumen',x-.238,y+.141,.38,.697,.072)

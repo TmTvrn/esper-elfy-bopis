@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Black Lagoon tin",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/mark.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "b004d23cf363c9b22f3fe559bd153265f8cb177306e721ce72ff12e4cbdb0c41",
+    "bytes": 289980,
+    "width": 389,
+    "height": 348,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:36Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 279602,
+      "sha256": "6907198da9a828575610e89b66e0528a55d86dc1b80b7a0fd4ec339bbe3b41d0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        54,
+        1024,
+        916
+      ],
+      "uv": [
+        0.0,
+        0.052734,
+        1.0,
+        0.947266
+      ],
+      "aspect_h_over_w": 0.894531
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1158901,
+      "sha256": "18de26b4e5810894ee5971e86aeeaf48e363c0be164feac99048cb65ddfbd54f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        54,
+        1024,
+        916
+      ],
+      "uv": [
+        0.0,
+        0.052734,
+        1.0,
+        0.947266
+      ],
+      "aspect_h_over_w": 0.894531
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 123798,
+      "sha256": "6db8db2f1f0a206ace54074ecc18ff516baf17bc46a54ede9f42f96ea03fc37a",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        27,
+        512,
+        458
+      ],
+      "uv": [
+        0.0,
+        0.052734,
+        1.0,
+        0.947266
+      ],
+      "aspect_h_over_w": 0.894531
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    389,
+    348
+  ],
+  "job_id": "toys/black-lagoon-ooze-tin",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/mark.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "hideout",
+    "note": "Two sleeves at the far end of the translucent canopy."
+  }
+}

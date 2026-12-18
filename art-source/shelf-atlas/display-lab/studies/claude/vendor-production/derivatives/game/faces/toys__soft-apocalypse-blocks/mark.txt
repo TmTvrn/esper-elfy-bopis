@@ -1,0 +1,19 @@
+SOFT APOCALYPSE
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for SOFT APOCALYPSE (toys/soft-apocalypse-blocks), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/soft-apocalypse-blocks
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/soft-apocalypse/soft-apocalypse-logo.png
+art-source/shelf-atlas/display-lab/casting/refs/gazestone.jpg
+
+Prompt
+One tightly art-directed tactile retail photograph of a noisy four-block plush set in an open-front charcoal tray. Landscape frame 3:2. Square to the front, just high enough to catch a sliver of the top planes and the gaps between blocks. One striking silhouette against an uninterrupted softly lit, smoky mint-green paper background. Put the full tray on the same surface with its feet, soft side flanges and breathing room all visible. Each freestanding, near-cubical foam block has a perfectly flat black suede base, visible charcoal side walls and one very thick, softly swollen plush glyph covering the entire front face. The only four blocks, in one unbroken row, read exactly “Soft” in the handwriting and proportions of image 1. Silky persimmon S with a raised four-point black squeaker star pinching the pile. Rich violet o with a wrinkled tactile crinkle flap in its center. Cobalt f with a small sealed round window of rattling pearly pellets. Scarlet t with a padded black click dome sewn into its crossbar. Give each a subtly different texture. Show a tiny linen pull-tab at the edge of the violet flap, embroidered with the two angular, offset flecked stone plates of reference 2, enclosing a single luminous jade slit of a gaze. Use just that gaze, no full character. 
+
+Stitch “APOCALYPSE” exactly once below in chunky silver padded lamé capitals across the low black tray lip, faithful to image 1. Adapt its lime drips, small blunt silver spikes and metal vents into soft felt appliqué and metallic thread. Show the wobble of real hand stuffing, reverse stitching and slightly compressed seam ridges. Bright upper right strip softbox across the satin, soft blackberry shadows and a green bounce lighting the dark seams. Punk hardware humor with a plush workshop finish. Completely omit radiation symbols, numbers, barcode, skulls, globe, animals, people, loose hardware, small labels and every other word.
+
+Original master · 1536 × 1024 px · native, no upscaling

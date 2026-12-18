@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "BOLT CREW STACK SHIFT",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/mark.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "f9f97e3fc3cc5d0e323074c1696a4bf86dabcd9628072bad58bdf17c3625e735",
+    "bytes": 202611,
+    "width": 576,
+    "height": 202,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:14Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 82588,
+      "sha256": "e81376ddc1f6be36662a29fde055d70c6553cc153deeb2454013e518958340cd",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        76,
+        1024,
+        359
+      ],
+      "uv": [
+        0.0,
+        0.150391,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.350586
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 449522,
+      "sha256": "d942e8b3e44b71e1644ed0280f3fb1895b437df32ddaf37d41e3b2a3f8697985",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        76,
+        1024,
+        359
+      ],
+      "uv": [
+        0.0,
+        0.150391,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.350586
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 34782,
+      "sha256": "ed6fac0b8de2f33ddbdd7d580d93183e2cb8a7d9152756697e856f803fcf62e7",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        38,
+        512,
+        180
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.351562
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    576,
+    202
+  ],
+  "job_id": "toys/lift-load-stack-shift",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "salvage",
+    "note": "Forklift at the end of the press.",
+    "title": "Stack Shift"
+  }
+}

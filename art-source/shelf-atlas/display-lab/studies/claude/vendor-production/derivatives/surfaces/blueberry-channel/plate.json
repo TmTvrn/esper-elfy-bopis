@@ -1,0 +1,137 @@
+{
+ "slug": "blueberry-channel",
+ "status": "ready",
+ "brief": {
+  "wave": "03-colour-and-motion",
+  "lane": "2",
+  "slug": "blueberry-channel",
+  "parent": "gear/blueberry-current-sail-racer",
+  "aspect": "2:1",
+  "application": "Pool floor",
+  "illustration": "A current flows from a split pearlescent shell on the left to a checkered buoy on the right. Turquoise and blueberry streams meet around two coral shoals. A dashed wake follows a single navigable route across a top-down nautical chart."
+ },
+ "parent_job": "gear/blueberry-current-sail-racer",
+ "template": "panel",
+ "size_mm": [
+  468.0,
+  234.0
+ ],
+ "size_provisional": true,
+ "size_source": "derivatives/flats/jobs/gear__blueberry-current-sail-racer/flat.json: carton W 468 at the 2:1 brief aspect (pool floor depth provisional)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "634a8cee79c1417f18a8b2bcfe59bed060a0f736",
+  "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  2.8718,
+  2.8718
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   33.38,
+   1344,
+   689.23
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/metadata.json",
+  "metadata_sha256": "cbcaa58c072ac18d75b6793848c660112fef4a7dd2c664bdca7d79377cfd678d",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+  "input_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+  "our_sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/prompt.txt",
+  "prompt_sha256": "2d1de37fa42c1c0f71d62fc595e3d521ce9603a2726abb8caa7474615df2f84c",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA current flows from a split pearlescent shell on the left to a checkered buoy on the right. Turquoise and blueberry streams meet around two coral shoals. A dashed wake follows a single navigable route across a top-down nautical chart.\n\nAspect 2:1. Keep the shell, checkered buoy, coral shoals, and dashed wake route centered cleanly within the 2:1 band."
+ },
+ "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py blueberry-channel  # calls tools/surface_plate.py blueberry-channel --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg --branch neon/vendor-art --commit 634a8cee79c1417f18a8b2bcfe59bed060a0f736 --size 468x234",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/mark.png",
+  "sha256": "e7f5926120282b64b7705da60998c0d42d208007e959bdcef605feff7e599c27",
+  "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 2.154 px/mm, faces ['front']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:12:10Z",
+ "size_physical": false,
+ "size_check": {
+  "plate_png_px": [
+   1344,
+   672
+  ],
+  "plate_textfree_px": [
+   1344,
+   672
+  ],
+  "note": "plate.png and plate-textfree.png are the trim crop at native master px (tools/surface_plate.py, no resample)"
+ },
+ "notes": "The real boat and carton art already exist; this pool-floor plate is an additional surface and does not replace the carton top or box art.",
+ "worker": "surfaces-C",
+ "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/blueberry-channel/master-uncut.jpg",
+  "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+  "equals_master_sha256": true,
+  "source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg",
+   "branch": "neon/vendor-art",
+   "commit": "634a8cee79c1417f18a8b2bcfe59bed060a0f736",
+   "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92"
+  },
+  "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
+ }
+}

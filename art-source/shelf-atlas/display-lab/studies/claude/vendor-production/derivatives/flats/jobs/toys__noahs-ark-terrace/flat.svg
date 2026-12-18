@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1365.00mm" height="929.75mm" viewBox="-15.00 -15.00 1365.00 929.75">
+<title>toys/noahs-ark-terrace</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1365.00" height="929.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="252.00,823.00 254.86,592.00 256.98,623.01 164.13,751.00 13.02,751.00 12.01,581.34 -3.00,567.84 -3.00,292.16 12.03,278.64 13.02,236.99 105.87,109.00 256.98,109.00 257.98,277.00 672.02,277.00 673.02,109.00 824.13,109.00 916.98,236.99 914.86,268.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1301.65,-3.00 1308.33,-2.34 1314.90,-0.35 1320.95,2.89 1326.26,7.24 1330.61,12.55 1333.85,18.60 1335.84,25.17 1336.50,31.85 1336.50,37.00 1338.00,37.00 1338.00,583.00 917.98,583.00 916.98,751.00 765.87,751.00 673.02,623.01 675.14,592.00 678.00,823.00 676.50,823.00 676.50,828.15 675.84,834.83 673.85,841.40 670.61,847.45 666.26,852.76 660.95,857.11 654.90,860.35 648.33,862.34 641.65,863.00 288.35,863.00 281.67,862.34 275.10,860.35 269.05,857.11 263.74,852.76 259.39,847.45 256.15,841.40 254.16,834.83 253.50,828.15 253.50,823.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6825" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-123.00" y="-153.00" width="246.00" height="306.00" /></clipPath><clipPath id="clip-front"><rect x="-213.00" y="-153.00" width="426.00" height="306.00" /></clipPath><clipPath id="clip-right"><rect x="-123.00" y="-153.00" width="246.00" height="306.00" /></clipPath><clipPath id="clip-back"><rect x="-213.00" y="-153.00" width="426.00" height="306.00" /></clipPath><clipPath id="clip-top"><rect x="-213.00" y="-123.00" width="426.00" height="246.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-211.50" y="-23.00" width="423.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-213.00" y="-123.00" width="426.00" height="246.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-211.50" y="-23.00" width="423.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(135.00 430.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-123.00" y="-153.00" width="246.00" height="306.00" fill="#364635" /></g>
+<g id="art-front" transform="translate(465.00 430.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-213.00" y="-153.00" width="426.00" height="306.00" fill="#394937" /><image xlink:href="../../../faces/toys__noahs-ark-terrace/face.png" x="-198.00" y="-138.00" width="396.00" height="276.00" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(795.00 430.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-123.00" y="-153.00" width="246.00" height="306.00" fill="#364635" /></g>
+<g id="art-back" transform="translate(1125.00 430.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-213.00" y="-153.00" width="426.00" height="306.00" fill="#364635" /></g>
+<g id="art-top" transform="translate(1125.00 160.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-213.00" y="-123.00" width="426.00" height="246.00" fill="#364635" /></g>
+<g id="art-tuck_top" transform="translate(1125.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-211.50" y="-23.00" width="423.00" height="46.00" fill="#364635" /></g>
+<g id="art-bottom" transform="translate(465.00 700.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-213.00" y="-123.00" width="426.00" height="246.00" fill="#364635" /></g>
+<g id="art-tuck_bottom" transform="translate(465.00 840.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-211.50" y="-23.00" width="423.00" height="46.00" fill="#364635" /></g>
+<g id="copy-right" transform="translate(795.00 430.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-9.75 -10.33 719.87 242.45" x="-97.75" y="-32.92" width="195.50" height="65.84" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noahs-ark-terrace/type.svg">
+
+
+<defs>
+<text id="bc423-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="700" letter-spacing="2.2" x="350.19" y="109.37" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc423-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="52" font-weight="400" letter-spacing="2.08" x="350.19" y="169.81" text-anchor="middle" xml:space="preserve">Drifting Terrace</text>
+</defs>
+<rect id="bc423-badge" x="6" y="6" width="688.38" height="210.01" rx="105.01" fill="#1e4433" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc423-type-line-1-layers"><use xlink:href="#bc423-type-line-1" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc423-type-line-1" fill="#efe3c4" /></g>
+<g id="bc423-type-line-2-layers"><use xlink:href="#bc423-type-line-2" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc423-type-line-2" fill="#efe3c4" /></g>
+</svg></g><g id="copy-top" transform="translate(1125.00 160.00) rotate(180)" data-role="back_copy top"><svg viewBox="-9.75 -10.33 719.87 242.45" x="-164.00" y="-55.23" width="328.00" height="110.47" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noahs-ark-terrace/type.svg">
+
+
+<defs>
+<text id="bc424-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="700" letter-spacing="2.2" x="350.19" y="109.37" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc424-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="52" font-weight="400" letter-spacing="2.08" x="350.19" y="169.81" text-anchor="middle" xml:space="preserve">Drifting Terrace</text>
+</defs>
+<rect id="bc424-badge" x="6" y="6" width="688.38" height="210.01" rx="105.01" fill="#1e4433" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc424-type-line-1-layers"><use xlink:href="#bc424-type-line-1" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc424-type-line-1" fill="#efe3c4" /></g>
+<g id="bc424-type-line-2-layers"><use xlink:href="#bc424-type-line-2" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc424-type-line-2" fill="#efe3c4" /></g>
+</svg></g><g id="copy-bottom" transform="translate(465.00 700.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-9.75 -10.33 719.87 242.45" x="-143.50" y="-92.03" width="287.00" height="96.66" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noahs-ark-terrace/type.svg">
+
+
+<defs>
+<text id="bc425-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="700" letter-spacing="2.2" x="350.19" y="109.37" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc425-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="52" font-weight="400" letter-spacing="2.08" x="350.19" y="169.81" text-anchor="middle" xml:space="preserve">Drifting Terrace</text>
+</defs>
+<rect id="bc425-badge" x="6" y="6" width="688.38" height="210.01" rx="105.01" fill="#1e4433" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc425-type-line-1-layers"><use xlink:href="#bc425-type-line-1" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc425-type-line-1" fill="#efe3c4" /></g>
+<g id="bc425-type-line-2-layers"><use xlink:href="#bc425-type-line-2" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc425-type-line-2" fill="#efe3c4" /></g>
+</svg><text x="0.00" y="107.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 420×300×240 game mm</tspan></text></g><g id="copy-back" transform="translate(1125.00 430.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc426-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc426-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc426-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc426-study-mark-line-1-layers"><use xlink:href="#bc426-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc426-study-mark-line-2-layers"><use xlink:href="#bc426-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-9.75 -10.33 719.87 242.45" x="-103.33" y="-140.65" width="206.66" height="69.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__noahs-ark-terrace/type.svg">
+
+
+<defs>
+<text id="bc427-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="700" letter-spacing="2.2" x="350.19" y="109.37" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc427-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="52" font-weight="400" letter-spacing="2.08" x="350.19" y="169.81" text-anchor="middle" xml:space="preserve">Drifting Terrace</text>
+</defs>
+<rect id="bc427-badge" x="6" y="6" width="688.38" height="210.01" rx="105.01" fill="#1e4433" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round" />
+<g id="bc427-type-line-1-layers"><use xlink:href="#bc427-type-line-1" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc427-type-line-1" fill="#efe3c4" /></g>
+<g id="bc427-type-line-2-layers"><use xlink:href="#bc427-type-line-2" fill="#5a4426" stroke="#5a4426" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc427-type-line-2" fill="#efe3c4" /></g>
+</svg><text x="0.00" y="11.34" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.77" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Open the case and a stone wall unfolds into</tspan><tspan x="0.00" dy="19.71">a stepped planting bed. Three pods wait in</tspan><tspan x="0.00" dy="19.71">their pockets.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="285.00" width="230.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="260.00" y="285.00" width="410.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="680.00" y="285.00" width="230.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="920.00" y="285.00" width="410.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="920.00" y="45.00" width="410.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="921.50" y="5.00" width="407.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="260.00" y="585.00" width="410.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+  <rect x="261.50" y="825.00" width="407.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.819;stroke-dasharray:4.095 4.095" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,293.50 15.00,280.00 15.00,580.00 0.00,566.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.819" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M675.00,820.00 L255.00,820.00 M915.00,40.00 L1335.00,40.00 M255.00,580.00 L15.00,580.00 L15.00,280.00 L255.00,280.00 L255.00,580.00 L675.00,580.00 L675.00,280.00 L1335.00,280.00 M915.00,280.00 L915.00,580.00 L675.00,580.00" style="fill:none;stroke:#00a651;stroke-width:1.365;stroke-dasharray:10.92 5.46" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M255.00,820.00 L255.00,580.00 L254.00,622.00 L162.60,748.00 L16.00,748.00 L15.00,580.00 L0.00,566.50 L0.00,293.50 L15.00,280.00 L16.00,238.00 L107.40,112.00 L254.00,112.00 L255.00,280.00 L675.00,280.00 L676.00,112.00 L822.60,112.00 L914.00,238.00 L915.00,280.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1301.50,0.00 L1307.74,0.61 L1313.75,2.44 L1319.28,5.39 L1324.13,9.37 L1328.11,14.22 L1331.06,19.75 L1332.89,25.76 L1333.50,32.00 L1333.50,40.00 L1335.00,40.00 L1335.00,580.00 L915.00,580.00 L914.00,748.00 L767.40,748.00 L676.00,622.00 L675.00,580.00 L675.00,820.00 L673.50,820.00 L673.50,828.00 L672.89,834.24 L671.06,840.25 L668.11,845.78 L664.13,850.63 L659.28,854.61 L653.75,857.56 L647.74,859.39 L641.50,860.00 L288.50,860.00 L282.26,859.39 L276.25,857.56 L270.72,854.61 L265.87,850.63 L261.89,845.78 L258.94,840.25 L257.11,834.24 L256.50,828.00 L256.50,820.00 L255.00,820.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.365" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="888.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/noahs-ark-terrace</text>
+  <text x="-11.00" y="899.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=420.0 H=300.0 D=240.0 glue=15.0 tuck=40.0 dust=168.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="910.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

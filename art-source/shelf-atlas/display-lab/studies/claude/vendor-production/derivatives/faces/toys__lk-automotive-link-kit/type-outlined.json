@@ -1,0 +1,40 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/type-outlined.svg",
+  "output_size": [
+    651.0,
+    188.23
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "LINK KIT"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/type.spec.json",
+  "spec_sha256": "174b60911dd9586a160ac22cd6d280b62cc1dfce9ddae448e7a07ef6c7f1f6b0",
+  "sources": [],
+  "proposed_use": "Link Kit",
+  "board": "construction",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/lk-automotive-link-kit",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
+}

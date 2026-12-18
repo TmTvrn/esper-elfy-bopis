@@ -1,0 +1,212 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
+   "commit": "c16863515f9ad3de320df0aa73f98f1e2455837f",
+   "sha256": "435f146d63e3c0ffec00da7ffb73d55e72f7eaa7e9cc9cc5178cef6e805c854e"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8d778d36f1e6f98876c41af366b614fceeb50d546a015e55a9f451bc6c175f21",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.1367,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.137 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    330,
+    835
+   ],
+   "size_mm": [
+    290,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.165039,
+    0.411621
+   ],
+   "uv_gl": [
+    0.003906,
+    0.588379,
+    0.165039,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    354,
+    8,
+    749,
+    835
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.172852,
+    0.003906,
+    0.538574,
+    0.411621
+   ],
+   "uv_gl": [
+    0.172852,
+    0.588379,
+    0.538574,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1119,
+    8,
+    330,
+    835
+   ],
+   "size_mm": [
+    290,
+    735.0
+   ],
+   "uv": [
+    0.546387,
+    0.003906,
+    0.70752,
+    0.411621
+   ],
+   "uv_gl": [
+    0.546387,
+    0.588379,
+    0.70752,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    859,
+    749,
+    835
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.419434,
+    0.369629,
+    0.827148
+   ],
+   "uv_gl": [
+    0.003906,
+    0.172852,
+    0.369629,
+    0.580566
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    773,
+    859,
+    749,
+    330
+   ],
+   "size_mm": [
+    658.67,
+    290
+   ],
+   "uv": [
+    0.377441,
+    0.419434,
+    0.743164,
+    0.580566
+   ],
+   "uv_gl": [
+    0.377441,
+    0.419434,
+    0.743164,
+    0.580566
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1710,
+    749,
+    330
+   ],
+   "size_mm": [
+    658.67,
+    290
+   ],
+   "uv": [
+    0.003906,
+    0.834961,
+    0.369629,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.369629,
+    0.165039
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "D": 290,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 203.0,
+   "window": "rect",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/dressed.svg",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/atlas.png",
+   "--status",
+   "ready",
+   "--px-per-mm",
+   "3"
+  ],
+  "made": "2026-12-17T20:34:44Z",
+  "art_note": "The original run passed a temporary raster render of dressed.svg at 3 px/mm. Regenerate with --art dressed.svg --px-per-mm 3 (flat_to_texture.py rasterises SVG art with cairosvg)."
+ },
+ "art_note": "Art = #65195f board + six-figure lettering placement (tallowgob-placement.json; blister front from tallowgob-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
+}

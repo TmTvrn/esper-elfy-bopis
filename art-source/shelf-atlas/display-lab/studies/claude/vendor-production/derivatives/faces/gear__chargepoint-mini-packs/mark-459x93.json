@@ -1,0 +1,28 @@
+{
+  "job_id": "gear/chargepoint-mini-packs",
+  "brand": "Voltwink",
+  "product": "Power Duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark-459x93.png",
+  "output_size": [
+    459,
+    93
+  ],
+  "alpha": true,
+  "kind": "mark",
+  "status": "ready",
+  "rename_note": "Renamed from the reference name (archive: derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/) to Voltwink, product Power Duo (Astra, issue #1, 00:15 and 00:17). Job id and master provenance unchanged.",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+  "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py",
+  "regenerate": "VP_MASTERS=<checkout of codex/vendor-production> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py",
+  "colours": {
+    "white": "#ffffff",
+    "electric_lime": "#b8ff1f"
+  },
+  "canvas": "transparent",
+  "editable": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.svg",
+  "size_rule": "Astra 00:17: isolated horizontal, 693 x 140 px minimum; 1386 x 280 = 2x; 459 x 93 = the demo stamp",
+  "fonts": "Inter Display Black Italic outlines (SIL OFL 1.1) + drawn bolt and spark"
+}

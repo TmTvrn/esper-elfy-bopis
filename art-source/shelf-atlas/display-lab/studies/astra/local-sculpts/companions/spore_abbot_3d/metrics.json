@@ -1,0 +1,122 @@
+{
+  "id": "spore_abbot_3d",
+  "name": "The Spore Elder",
+  "family": "orbit",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "hover": 0.3387854840370212,
+    "veil": {
+      "t": 0,
+      "amp": 1,
+      "sway": -0.5081782260555319
+    },
+    "tw": 0,
+    "cap": {
+      "nod": -0.4673020107703806,
+      "roll": -0.5738848727196183
+    },
+    "near": {
+      "at": [
+        12,
+        12.5,
+        3
+      ],
+      "fingers": "hold"
+    },
+    "far": {
+      "at": [
+        -10.836588393923158,
+        9.5,
+        2
+      ],
+      "fingers": "limp"
+    },
+    "gourd": {
+      "swing": 0,
+      "len": 7,
+      "spin": 0
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -21.024472029650205,
+      -0.882173771993117,
+      -20.674684953945
+    ],
+    "hi": [
+      19.298101200947414,
+      41.51316548391052,
+      20.61329286773232
+    ],
+    "origin": [
+      -0.8631854143513955,
+      -0.882173771993117,
+      -0.030696043106340554
+    ],
+    "scale": 42.395339255903636
+  },
+  "nodes": [
+    {
+      "name": "spore_abbot_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "spore_abbot_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4755394146549882,
+      0,
+      -0.4869533371990112
+    ],
+    "max": [
+      0.4755394146549882,
+      1,
+      0.4869533371990112
+    ],
+    "dimensions": [
+      0.9510788293099764,
+      1,
+      0.9739066743980224
+    ]
+  },
+  "sites": [
+    {
+      "key": "paper",
+      "name": "Paper Works",
+      "level": 0,
+      "department": "15",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.544
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "18f36bf45beea8c7fbb4e4180f32d91def92496b38738ee4544eace174e01dfe",
+    "bytes": 118612,
+    "vertices": 6482,
+    "triangles": 6611,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "eb138345ca4dbd0bfb053a5f746bc57d948500e657efb9e113f7cf2bef398d93",
+    "bytes": 146872,
+    "vertices": 8042,
+    "triangles": 8197,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "5aec099db131d7fe461612e12b75f2908e199e58bd5bd79d39ea8f707ebee359",
+    "bytes": 133828,
+    "vertices": 7365,
+    "triangles": 7377,
+    "shellTriangles": 0
+  }
+}

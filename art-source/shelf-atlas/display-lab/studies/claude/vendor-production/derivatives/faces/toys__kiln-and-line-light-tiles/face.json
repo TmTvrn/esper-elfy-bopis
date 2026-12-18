@@ -1,0 +1,43 @@
+{
+  "job_id": "toys/kiln-and-line-light-tiles",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1084,
+    952
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      113.0,
+      157.0
+    ],
+    [
+      1197.0,
+      160.0
+    ],
+    [
+      1200.0,
+      1093.0
+    ],
+    [
+      117.0,
+      1127.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); box front panel in three-quarter view, perspective-corrected (measured edge aspect); lid top and left side excluded; the wavy window is printed board around the lit tiles",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Turning light tiles"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

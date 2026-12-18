@@ -1,0 +1,95 @@
+{
+ "template": "tag",
+ "params": {
+  "W": 60.0,
+  "H": 30.0,
+  "gap": 8.0
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  158.0,
+  60.0
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0.0,
+    0.0,
+    60.0,
+    30.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3,
+    66.0,
+    36.0
+   ],
+   "safe_rect": [
+    3.0,
+    3.0,
+    54.0,
+    24.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    68.0,
+    0.0,
+    60.0,
+    30.0
+   ],
+   "bleed_rect": [
+    65.0,
+    -3,
+    66.0,
+    36.0
+   ],
+   "safe_rect": [
+    71.0,
+    3.0,
+    54.0,
+    24.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [],
+ "hang": [
+  {
+   "name": "tag_hole",
+   "bbox": [
+    4.0,
+    13.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "name": "tag_hole",
+   "bbox": [
+    72.0,
+    13.0,
+    4.0,
+    4.0
+   ]
+  }
+ ],
+ "guides": [],
+ "notes": [
+  "Hand-built two-face hang tag (tools/dieline.py has no tag preset)."
+ ],
+ "tool": "tools/workers/n7-d/flatbuild.py (write_tag)"
+}

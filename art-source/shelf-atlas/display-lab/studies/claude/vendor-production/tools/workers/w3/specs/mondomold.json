@@ -1,0 +1,10 @@
+{
+ "name": "mondomold",
+ "source": {"job": "toys/mondomold-spiral-mold", "notes": "Corrects the master's inherited 'Moindomold' to Mondomold (prompt and queue spelling). Soft rounded letters stand in for the dough ropes; recolour per letter in the live SVG if wanted. Product line from the queue title."},
+ "badge": {"shape": "pill", "fill": "#f3ede0", "stroke": "#d9cfbb", "stroke_width": 3},
+ "padding": 28,
+ "lines": [
+  {"text": "Mondomold", "font": "Inter Display", "weight": 800, "size": 96, "tracking": 0.05, "case": "as-is", "fill": "#7b3fb3", "round": 4},
+  {"text": "Spiral press", "font": "Inter", "weight": 700, "size": 34, "tracking": 0.04, "case": "as-is", "fill": "#1f9c94"}
+ ]
+}

@@ -1,5 +1,7 @@
 // Atlas 046. Blister cards and garage sets fill the left tower. Follow the
 // orange test track down to the starting grid and the open collector stalls.
+import {deckRail} from './traildeck-feature.js'
+
 const ink='#171934',blue='#224f99',gold='#ffc437',ember='#d63517',orange='#ff7317'
 const mint='#7effdc',red='#f12a4f',ivory='#fff6cf',teal='#09cbbb',half=Math.PI/2
 
@@ -29,14 +31,16 @@ function pitLane({box,put,ball,art,logo,figure,label}){
   checks(-2.498,4.398,1.291,7,.196)
   sign('PIT  LANE',-2.498,4.024,1.295,1.406,.264)
 
-  // The bottom shelf alternates square track kits with panoramic city boxes.
-  const kits=[4,4,5,5,8,8,7,7,4,4],pitch=.673
-  for(const [i,id] of kits.entries()){
+  // Keep one of each square kit and panoramic city box on either side
+  // of the demo rail. All four originals stay at their old shelf height.
+  const pitch=.673
+  for(const [i,id] of [[0,4],[1,5],[8,8],[9,7]]){
     const x=(i-4.5)*pitch
     box(x,.511,1.068,.659,.576,.611,i%2?orange:blue)
     print(id,x,.511,1.381,.635,.556)
     if(i%2)box(x,.132,1.482,.156,.071,.017,ivory)
   }
+  deckRail({box,label})
   box(0,.885,.792,6.826,.152,1.4,ink)
   box(0,.841,1.501,6.837,.039,.027,gold)
   // Deep blue cards hang from silver pins. The colored wheel pairs on

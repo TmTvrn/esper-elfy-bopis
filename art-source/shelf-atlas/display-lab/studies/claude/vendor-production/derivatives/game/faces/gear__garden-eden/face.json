@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "GARDEN EDEN",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "375ed291f923c7ee5e4348ab58ead732fe983e699fae3c1212e706064315e9eb",
+    "bytes": 441304,
+    "width": 1050,
+    "height": 215,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:46Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 71586,
+      "sha256": "852672d52fccc82ade3e1cd5f5db79b8ea023c0bfb4b1907754bac60d0831367",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        23,
+        1024,
+        210
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.205078
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 395140,
+      "sha256": "5e20badfe426eb3659d3358a001b7020a9ebb9ad9efe9749264207adddf976c2",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        23,
+        1024,
+        210
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.205078
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 22948,
+      "sha256": "40fd6002961529f7f8a919d923afdab9a524d085ac2ee1f8f6e55e5deb5a1447",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        11,
+        512,
+        105
+      ],
+      "uv": [
+        0.0,
+        0.09375,
+        1.0,
+        0.914062
+      ],
+      "aspect_h_over_w": 0.205078
+    }
+  ],
+  "job_id": "gear/garden-eden",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Garden Eden terrace"
+  }
+}

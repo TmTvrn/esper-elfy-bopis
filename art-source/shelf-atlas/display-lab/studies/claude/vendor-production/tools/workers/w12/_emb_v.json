@@ -1,0 +1,36 @@
+{
+  "input": "_emb_post.png",
+  "output": "_emb.svg",
+  "source_pixels": [
+    1370,
+    784
+  ],
+  "crop": null,
+  "output_viewbox": [
+    1370,
+    784
+  ],
+  "colors": 2,
+  "paths": 2,
+  "bytes": 79253,
+  "palette": [
+    {
+      "layer": 1,
+      "hex": "#a43d1e",
+      "pixels": 234980
+    },
+    {
+      "layer": 2,
+      "hex": "#e68122",
+      "pixels": 214984
+    }
+  ],
+  "params": {
+    "colors": 3,
+    "simplify": 6.0,
+    "mode": "spline",
+    "max_size": 1400,
+    "min_size": 512,
+    "transparent": true
+  }
+}

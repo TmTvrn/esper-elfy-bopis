@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Sporesip · cloud fizz",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/mark.png",
+  "commit": null,
+  "sha256": "18b7d6181cbc7513db46a492e892a81fe706cec2c1453a5a9301a87f6e6d4447",
+  "bytes": 57759,
+  "width": 135,
+  "height": 193,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:52Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 103844,
+   "sha256": "0dbf0c68866e391000b882e2ac8eaea0b42dfe524615933884d8037740dc7a4c",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    154,
+    0,
+    716,
+    1024
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.849609,
+    1.0
+   ],
+   "aspect_h_over_w": 1.430168
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 500971,
+   "sha256": "519a3dc8ba2bd475a28d4ff7b8f772324d194d343c6e9e934bc65ad645ca913c",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    154,
+    0,
+    716,
+    1024
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.849609,
+    1.0
+   ],
+   "aspect_h_over_w": 1.430168
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 47710,
+   "sha256": "0faea89af39956dd5d45ada1a3c65accc76c810ceae712e7cb01b6932fe77f60",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    77,
+    0,
+    358,
+    512
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.849609,
+    1.0
+   ],
+   "aspect_h_over_w": 1.430168
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  135,
+  193
+ ]
+}

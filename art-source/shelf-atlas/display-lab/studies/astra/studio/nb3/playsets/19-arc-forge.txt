@@ -1,0 +1,11 @@
+BOPIS • 19 Arc Forge • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+Native 9984 × 6656 • JPEG • alpha channel no • no upscale or retouch
+
+Prompt
+Produce the exact full-bleed horizontal front print of a premium hoverboard toy carton. Flat graphic artwork, every edge painted. No physical box, card, room or frame. The hero is a single marvelous wheel-free anti-gravity board carving left a hand-width above a graphite spiral raceway, seen large from near its left front tip at track height. Foreshortened in a powerful sweep from lower left toward upper right. A clear wedge of cobalt air between board and detached dark shadow proves the hover. A huge slightly convex four-point polished steel star wraps the nose like a sharp glint. ONLY the left tip burns acidic lime behind glass while the other three are dull. A diamond-shaped opening through the middle of the deck separates two grippy vermilion footpads, each embossed with a subtle repeating star pattern. Broad silver edges, layered midnight ceramic flanks, fine mold joins, no visible engines. Sparing chartreuse tracking bands racing around a black banked turn in the distance. One great ghosted starburst in deep blue. Graphic enamel-and-airbrush illustration with hard black shadows, strong planes, luscious hand-painted silver streaks. A single forceful title at upper left, ARC in slanted lime and FORGE in wide ivory slab lettering, divided by a tapered slicing silver diagonal and one bright star glint. Keep all letterforms unobscured. Expressive minimal composition with the product in full and unmistakable, no vehicles besides this board, riders, people, Earth animals, real sports branding, background buildings, claims or additional words.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arc-forge/arc-forge-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arc-forge/arc-forge-scene.png

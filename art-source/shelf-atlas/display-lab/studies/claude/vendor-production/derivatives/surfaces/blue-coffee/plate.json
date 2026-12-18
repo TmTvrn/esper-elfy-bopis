@@ -1,0 +1,112 @@
+{
+ "slug": "blue-coffee",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "7",
+  "slug": "blue-coffee",
+  "parent": "retail/daily-pour-blue-coffee",
+  "aspect": "1:1",
+  "application": "Under the ring cup",
+  "illustration": "Liquid cobalt forms an annular whirlpool, one cream eddy at the edge releasing a scatter of gold flecks. The middle is a small clean navy circle. The outer edge is the same pine as the coffee rail."
+ },
+ "parent_job": "retail/daily-pour-blue-coffee",
+ "template": "round",
+ "size_mm": [
+  90.0,
+  90.0
+ ],
+ "size_provisional": true,
+ "size_source": "--size",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/blue-coffee.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "2fb77f473b5dfc37c762269bf05977a3ac529ff8",
+  "sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/blue-coffee/master-uncut.jpg",
+  "sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  960,
+  960
+ ],
+ "px_per_mm": [
+  10.6667,
+  10.6667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  960,
+  960
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/blue-coffee/blue-coffee.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/metadata.json",
+  "metadata_sha256": "8a44fc533cc718de03583c9ed50942fb3f21aba4b7c9d18101a7bad2e9a0cdde",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daily-pour-blue-coffee.png",
+  "input_sha256": "48bda0eccddcde52934d13b9f061b2b565d92ac7a981eb8ef1e38cfae4b670b2",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "our_sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/prompt.txt",
+  "prompt_sha256": "cf1171e60773ed47337eee1b28fced22cf857bb4e8202897c68f8e46c1af6395",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nLiquid cobalt forms an annular whirlpool, one cream eddy at the edge releasing a scatter of gold flecks. The middle is a small clean navy circle. The outer edge is the same pine as the coffee rail.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py blue-coffee",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": null,
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 11.200 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "960x960 px at source resolution (trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)",
+  "plate-lockup.png": "lettered reference (pairing lockup), not the primary plate"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:25:36Z",
+ "size_rule": "size as first set for this plate (--size 90x90, worker B), provisional",
+ "worker": "D",
+ "primary": "textfree",
+ "primary_note": "Astra, issue #1 00:15: prefer text-free insets for the small hero images. plate.png has the same pixels as plate-textfree.png; atlas, game WebPs and proof are built without the lockup. plate-lockup.png is the lettered reference.",
+ "lockup_reference": {
+  "file": "plate-lockup.png",
+  "size_px": [
+   960,
+   960
+  ],
+  "pairing": null,
+  "note": "The parent (The Daily Pour, Astra skip list) has no mark in derivatives/faces, so this plate never carried a lockup; plate-lockup.png has the same pixels as plate.png."
+ }
+}

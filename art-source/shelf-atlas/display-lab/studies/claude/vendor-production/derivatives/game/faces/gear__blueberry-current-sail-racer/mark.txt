@@ -1,0 +1,29 @@
+Blueberry Current SPLIT-HULL SAIL RACER
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Blueberry Current SPLIT-HULL SAIL RACER (gear/blueberry-current-sail-racer), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Slug: blueberry-current-sail-racer
+Job ID: gear/blueberry-current-sail-racer
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/blueberry-current-sail-racer.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg
+Aspect Ratio: 3:2
+Dimensions: 1248x832
+Format: JPEG
+Bytes: 662040
+SHA-256: 2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489
+Would Benefit From 2K: false
+
+Input References (2):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-logo.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-scene.png
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero fruit, people, Earth animals, service wording ("SWIM SCHOOL" cleanly omitted), sales labels, or web controls. Crisp glossy blue-and-teal "Blueberry Current" script ending in suspended droplets. Complete coral droplet squeeze bulb at pool edge spraying toward puffed translucent violet sail on split blue twin-hull racer with yellow steering fin visible underwater, V-wake, and two anchored floating slalom gates (yellow and purple) inside soft ivory cutout framed in rounded turquoise, purple, and red blocks.
+
+Verbatim Prompt:
+Create a 3:2 water toy box front. Match “Blueberry Current” in glossy blue and teal script ending in suspended droplets. Translate the second image’s split blue kickboard into a small twin-hull racer, with a yellow steering fin visible through clear water. A coral droplet-shaped squeeze bulb sits at the pool edge, its nozzle aimed toward a translucent violet sail. Show the sail puffed forward and a tiny V-shaped wake as the racer slips between two anchored floating gates. Use the scene’s soft ivory opening framed in rounded blocks of turquoise, purple and red. Keep the complete bulb and boat in frame. No fruit, people, service wording, sales labels or web controls.

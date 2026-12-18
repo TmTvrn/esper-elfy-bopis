@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Parasite Picnic",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "5398c9212aacdc07045611e36a316f0c6b0b59f5faa54043f6f35fb89beea752",
+    "bytes": 1081294,
+    "width": 643,
+    "height": 911,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:46Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 182886,
+      "sha256": "80d508826bd0b6073cbfb1f410c88fa571ce70b9a8b8b40010126b8460f26e11",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        150,
+        0,
+        723,
+        1024
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.852539,
+        1.0
+      ],
+      "aspect_h_over_w": 1.416321
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1202966,
+      "sha256": "9eef5826e9e3bc1c9accd5a480aa5326570940005318a1c0cff1a4bf835e2ae6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        150,
+        0,
+        723,
+        1024
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.852539,
+        1.0
+      ],
+      "aspect_h_over_w": 1.416321
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56974,
+      "sha256": "c43866d9f1c3ca306cf024e4a79f1745711a5547fc4b874a7446113a19bd54e5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        75,
+        0,
+        361,
+        512
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.851562,
+        1.0
+      ],
+      "aspect_h_over_w": 1.418283
+    }
+  ],
+  "job_id": "toys/parasite-picnic-pack-comparison",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Blind bag or blister"
+  }
+}

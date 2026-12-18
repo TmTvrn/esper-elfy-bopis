@@ -1,0 +1,19 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "prana-pulse-grove",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/prana-pulse-grove.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/prana-pulse/prana-pulse-logo.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 629377,
+  "sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Sculptural tabletop rhythm lamp with glowing coral and warm-white dotted arcs fanning from a luminous turquoise-and-white central spine atop a deep navy circular tap-sensitive base (visible touch icon on top deck). Paired cleanly with a scalloped wood wave drum on the adjacent oak kiosk. Crisp 'PULSE GARDEN' lettering on the base; all source yoga/meditation taglines and 'PRANA PULSE' branding removed; zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Coral and white dotted arcs climb a turquoise spine against navy. A tabletop light responds to taps on its base. Points climb the spine and fan out toward the tips. Pair the floor sample with the wave drum at the next kiosk. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “PULSE GARDEN”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

@@ -1,0 +1,15 @@
+BOPIS • Expedition • 09 Coat Field Folding Room
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One landscape full-bleed package front for an imaginative folding-room paint toy. Flat straight-on artwork with one arched cutaway revealing the working miniature. Editorial still life on ink-teal paper with a broad, dramatic diagonal drag of dry ivory, mustard and rust paint. At upper left the only words are COAT / FIELD in exceptionally clear spacious serif letters. Ivory COAT over teal, navy FIELD over the ivory painted stroke, thin ochre slash between them. On the right a generous round-topped arch with a narrow visible cut paper edge. In this aperture show an open freestanding little hinged room, three solid toy panels on a cream folding floor. A warm iron-red wall has one deep teal arched doorway looking toward tiny floating sandstone reefs. The painter has slid the adjacent panel halfway up out of its ivory groove. Show an obvious grasping tab, an exposed hinge barrel, velvety yellow-ochre brush ridges catching warm side light. One bold curved cobalt river climbing through a pierced plum island is freshly painted across that panel. Exactly five compact real paint pots with simple navy, cream, ochre, rust and deep teal lids in a row beneath the opening, each in its own punched recess. Generous deep shadows, precise folding joins, toy scale clear at a glance. No actual room around the package, external carton edges, people, familiar plants, animals, web UI, extra logos, callouts or words.
+
+Source note
+Back at the workshop, the route appears as a brush-painted mural. The split serif title and diagonal color stroke come from Coat & Field.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/coat-field-folding-room.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coat-field/coat-field-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coat-field/coat-field-scene.png

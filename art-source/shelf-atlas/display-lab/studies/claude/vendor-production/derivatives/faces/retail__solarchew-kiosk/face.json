@@ -1,0 +1,99 @@
+{
+ "job_id": "retail/solarchew-kiosk",
+ "title": "Solarchew",
+ "brand": "Solarchew",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/face.png",
+ "output_size": [
+  562,
+  810
+ ],
+ "output_sha256": "f1a9a1b26bdd797b096ffa97e8582ea4b9a055c78068faf16a780b74cd259c7d",
+ "kind": "face",
+ "face": "sealed pouch front: sleepy tear strip, split sun and Solarchew band, die-cut silhouette",
+ "method": "polygon-seeded grabCut",
+ "seed_polygon": [
+  [
+   60,
+   252
+  ],
+  [
+   594,
+   252
+  ],
+  [
+   601,
+   285
+  ],
+  [
+   598,
+   330
+  ],
+  [
+   586,
+   372
+  ],
+  [
+   576,
+   700
+  ],
+  [
+   566,
+   1000
+  ],
+  [
+   556,
+   1046
+  ],
+  [
+   300,
+   1052
+  ],
+  [
+   46,
+   1046
+  ],
+  [
+   52,
+   1000
+  ],
+  [
+   56,
+   700
+  ],
+  [
+   55,
+   372
+  ],
+  [
+   52,
+   330
+  ],
+  [
+   52,
+   285
+  ]
+ ],
+ "alpha": {
+  "present": true
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/gritvow-sweepvolt",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.txt",
+  "output_px": [
+    172,
+    46
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "facilities",
+    "title": "SweepVolt SV-42",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      483,
+      297
+    ],
+    [
+      657,
+      303
+    ],
+    [
+      645,
+      347
+    ],
+    [
+      475,
+      342
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on four visible corners; aspect from measured edge lengths. Same maker plate at room scale, about 175 px wide."
+}

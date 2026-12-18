@@ -1,0 +1,43 @@
+{
+ "canvas": [
+  900,
+  270
+ ],
+ "lines": [
+  {
+   "text": "RESET",
+   "x": 450,
+   "y": 145,
+   "size": 170,
+   "fill": "#a7b994",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": 0.04
+  },
+  {
+   "text": "RETURN DEMO PACKS",
+   "x": 450,
+   "y": 235,
+   "size": 52,
+   "fill": "#dcd8cc",
+   "font": "Inter Display",
+   "weight": 500,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": 0.18
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Sage RESET and pale RETURN DEMO PACKS as printed on the dock. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Demo pack return",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.txt"
+ },
+ "background": "#14171a",
+ "name": "type"
+}

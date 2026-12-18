@@ -1,0 +1,80 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid-dieline.json",
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
+      "sha256": "49752e1dfa53d5440d50100997cb348c221a616ac322cdb1a3297a809f8d67c4"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid.svg",
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
+      "sha256": "2fe6991bee99b27c7eaecbf3703feccdc52f9d2e9a9a9efe95bb23e4ccf5ad09",
+      "note": "art layer of lid.svg rendered at 6 px/mm"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid-atlas.png",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "76edb3353ce1175ce0df37d0a8e0e1428de7f4a9a4cc945fc34e5e70b8980556",
+    "gpu_bytes_rgba8_with_mips": 5592405
+  },
+  "px_per_mm": 12.6062,
+  "gutter_px": 8,
+  "max": 1024,
+  "texel_budget": "1024x1024 RGBA8, 12.606 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "top": {
+      "rect_px": [
+        8,
+        8,
+        1008,
+        1008
+      ],
+      "size_mm": [
+        80.0,
+        80.0
+      ],
+      "uv": [
+        0.007812,
+        0.007812,
+        0.992188,
+        0.992188
+      ],
+      "uv_gl": [
+        0.007812,
+        0.007812,
+        0.992188,
+        0.992188
+      ],
+      "box_group": 2,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "lid",
+    "params": {
+      "D": 80.0
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid-dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid.svg",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid-atlas.png",
+      "--max",
+      "1024",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T23:54:59Z",
+    "note": "run by tools/workers/n7-d/cinderpip.py; --art was a temporary 6 px/mm render of the lid.svg art layer"
+  }
+}

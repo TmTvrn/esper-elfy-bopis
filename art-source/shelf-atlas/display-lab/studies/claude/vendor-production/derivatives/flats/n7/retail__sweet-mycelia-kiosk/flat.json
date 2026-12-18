@@ -1,0 +1,81 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "carrier flat",
+ "template": "carton",
+ "form": "hinged book box (carton stand-in)",
+ "dims_game_mm": {
+  "w": 400,
+  "h": 440,
+  "d": 100
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "real_mm": {
+  "box width": 160,
+  "box height": 176,
+  "box depth (closed)": 40
+ },
+ "copy": "Four shells, four gold veins. Open the book and follow the light.",
+ "flood": "#3d1d26",
+ "ink": "#e6c48a",
+ "faces": [
+  {
+   "file": "face-2.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/face-2.png",
+   "sha256": "f70792d45187cfed248feb399d4665919c38a47aac454900ad5eddad42661c8f"
+  },
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/face.png",
+   "sha256": "01a366b887d40fe10e0a521f31be43bf2913c1437caebdf88b092fd7189ef82d"
+  },
+  {
+   "file": "mark-small.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/mark-small.png",
+   "sha256": "c3947a4634b5a6181a603165333e58394bb7bab49038ff1995dd8b375fb40887"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/mark.png",
+   "sha256": "75e7cc5d8cabe7cd744407a83da394e3cff839e649df9df9a67fbef758564af1"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/type.svg",
+  "sha256": "779b554a34a888a0b648590abf004f5382e3ab37b9f54afb78ce8c0ef9222293",
+  "embedded": "inline live SVG, ids prefixed per instance"
+ },
+ "outputs": {
+  "flat.svg": "layered; face PNGs linked by relative path",
+  "flat.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "dieline.json": "panel rects in mm"
+ },
+ "flags": [
+  "structure-stand-in: hinged book box shown as a tuck carton"
+ ]
+}

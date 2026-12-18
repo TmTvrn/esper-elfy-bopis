@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Oddsock CLUB",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "8f710e60981ed8f5038ae729009a55004b246eb6368a621897922577d14d17f2",
+    "bytes": 1037467,
+    "width": 717,
+    "height": 584,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:00Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 300970,
+      "sha256": "5fb200d9cca17e892a08602d0430f55e3a1ad1f23c595e10b700fea17a385d07",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        95,
+        1024,
+        834
+      ],
+      "uv": [
+        0.0,
+        0.092773,
+        1.0,
+        0.907227
+      ],
+      "aspect_h_over_w": 0.814453
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1546273,
+      "sha256": "98a5cb1e8e9e69d53c9b7665db102f2aa0f151af18bc5780226976251c02d0ea",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        95,
+        1024,
+        834
+      ],
+      "uv": [
+        0.0,
+        0.092773,
+        1.0,
+        0.907227
+      ],
+      "aspect_h_over_w": 0.814453
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 100326,
+      "sha256": "672e2cd0586e40fb1768fb958473bdbc7536bac52bfa1058e94d5dd465ce9567",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        47,
+        512,
+        417
+      ],
+      "uv": [
+        0.0,
+        0.09375,
+        1.0,
+        0.908203
+      ],
+      "aspect_h_over_w": 0.814453
+    }
+  ],
+  "job_id": "toys/oddsock-club-letter-drawer",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e3aa7c46ce122755907d3166d4fcd2680f47b14ccfe4fcad88e3ba46d9482689",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": "Pair of cuffs above the squeeze blocks and a row of boxed drawers."
+  }
+}

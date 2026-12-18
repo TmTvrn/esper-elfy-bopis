@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 874.95 281.3" width="874.95" height="281.3">
+<!-- mark-small · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "mark-small", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="mark-small-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" x="437.48" y="138.3" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="mark-small-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="15.6" x="437.48" y="215.9" text-anchor="middle" xml:space="preserve">STUDIO</text>
+</defs>
+<rect id="badge" x="9" y="9" width="856.95" height="263.3" rx="26" fill="#1d0f33"/>
+<g id="mark-small-line-1-layers"><use xlink:href="#mark-small-line-1" fill="#e0258c" stroke="#e0258c" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#mark-small-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="mark-small-line-2-layers"><use xlink:href="#mark-small-line-2" fill="#47e3d4"/></g>
+</svg>

@@ -1,0 +1,15 @@
+BOPIS • Expedition • 10 Doodlevolt Strokes
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+Photograph a single fully opened drawing toy set on true alpha transparency. Entire black paper box and lid visible, slight overhead angle, clipped corners, warm studio raking light, a slim clear margin around all edges. The lid is an exuberant handmade logo resting on a few controlled torn cobalt and pink paper strips and bright flecks. Spell DoodleVolt with a bold deep-blue D crossed by one white dry-brush streak, a tiny scribbled golden crown above the D, alternating orange, blue, hot pink and cream letters, one long sharp golden lightning bolt for the capital V and a lively green and pink ending. Art Supplies in neat white hand lettering on an ink-black stroke with a golden underline. Only these words. Below it a satisfyingly orderly black insert nests exactly three short exaggerated real drawing tools. Under a grainy crown sample place a yellow wax crayon whose wide tip matches the stroke. Below a two-stroke golden lightning V place a bright chisel marker. Under a torn cobalt patch streaked with broken white paint nest a stubby broad brush with white-tipped bristles, matching the print width. A tiny diamond of discarded orange and blue sample paper beside the brush carries the outline of a floating pierced island, no extra words. Contrast the wax tooth, crisp marker edge and broken bristle texture. Bright molded grips, tactile paper fibers, no human hands, faces, animals, outside props, printed scenery or border.
+
+Source note
+The three drawing tools demonstrate the crown, lightning-bolt V and white dry-brush stroke in the logo.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/doodlevolt-stroke-kit.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/doodlevolt/doodlevolt-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/doodlevolt/doodlevolt-scene.png

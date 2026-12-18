@@ -1,0 +1,92 @@
+{
+  "name": "sprout-riot",
+  "source": {
+    "board": "food",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sprout-riot-menu.txt",
+    "proposed_use": "Plant burger menu",
+    "notes": "Marker-script Sprout, one-letter-per-scrap RIOT, then the menu rows exactly as the master prints them."
+  },
+  "lines": [
+    {
+      "text": "Sprout",
+      "size": 110,
+      "fill": "#151515",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#ff4fa8",
+        "width": 6
+      }
+    },
+    {
+      "text": "RIOT",
+      "size": 90,
+      "fill": "#151515",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "tracking": 0.2,
+      "outline": {
+        "color": "#f6efe0",
+        "width": 6
+      }
+    },
+    {
+      "text": "PLANT BURGERS",
+      "size": 52,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper",
+      "gap": 46
+    },
+    {
+      "text": "House Stack   Crunch Double",
+      "size": 38,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 600,
+      "case": "as-is"
+    },
+    {
+      "text": "SIDES",
+      "size": 52,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper"
+    },
+    {
+      "text": "Twist Fries   Loaded Twists",
+      "size": 38,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 600,
+      "case": "as-is"
+    },
+    {
+      "text": "DRINKS",
+      "size": 52,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper"
+    },
+    {
+      "text": "Cloud Fizz   Blue Pop",
+      "size": 38,
+      "fill": "#f3ead6",
+      "font": "Inter Display",
+      "weight": 600,
+      "case": "as-is"
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#2a1233",
+    "rx": 18
+  },
+  "mark_lines": 2
+}

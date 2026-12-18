@@ -1,0 +1,364 @@
+{
+ "job_id": "gear/zoomkin-hover-scooter",
+ "title": "Hover scooter",
+ "board": "ride",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  1000.0,
+  400.0,
+  300.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 1000.0,
+   "H": 400.0,
+   "D": 300.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 210.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   2645.0,
+   1149.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     340.0,
+     300.0,
+     400.0
+    ],
+    "bleed_rect": [
+     12.0,
+     337.0,
+     306.0,
+     406.0
+    ],
+    "safe_rect": [
+     20.0,
+     345.0,
+     290.0,
+     390.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     315.0,
+     340.0,
+     1000.0,
+     400.0
+    ],
+    "bleed_rect": [
+     312.0,
+     337.0,
+     1006.0,
+     406.0
+    ],
+    "safe_rect": [
+     320.0,
+     345.0,
+     990.0,
+     390.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     1315.0,
+     340.0,
+     300.0,
+     400.0
+    ],
+    "bleed_rect": [
+     1312.0,
+     337.0,
+     306.0,
+     406.0
+    ],
+    "safe_rect": [
+     1320.0,
+     345.0,
+     290.0,
+     390.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     1615.0,
+     340.0,
+     1000.0,
+     400.0
+    ],
+    "bleed_rect": [
+     1612.0,
+     337.0,
+     1006.0,
+     406.0
+    ],
+    "safe_rect": [
+     1620.0,
+     345.0,
+     990.0,
+     390.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     1615.0,
+     40.0,
+     1000.0,
+     300.0
+    ],
+    "bleed_rect": [
+     1612.0,
+     37.0,
+     1006.0,
+     306.0
+    ],
+    "safe_rect": [
+     1620.0,
+     45.0,
+     990.0,
+     290.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     1616.5,
+     0.0,
+     997.0,
+     40.0
+    ],
+    "bleed_rect": [
+     1613.5,
+     -3.0,
+     1003.0,
+     46.0
+    ],
+    "safe_rect": [
+     1621.5,
+     5.0,
+     987.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     315.0,
+     740.0,
+     1000.0,
+     300.0
+    ],
+    "bleed_rect": [
+     312.0,
+     737.0,
+     1006.0,
+     306.0
+    ],
+    "safe_rect": [
+     320.0,
+     745.0,
+     990.0,
+     290.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     316.5,
+     1040.0,
+     997.0,
+     40.0
+    ],
+    "bleed_rect": [
+     313.5,
+     1037.0,
+     1003.0,
+     46.0
+    ],
+    "safe_rect": [
+     321.5,
+     1045.0,
+     987.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     340.0,
+     15.0,
+     400.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 8682.54,
+  "crease_length_mm": 6800.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(1000.0,400.0,300.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#022645"
+ },
+ "dominant_colour": "#060919",
+ "edge_colour": "#022645",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.png",
+   "sha256": "ce76e54a8d367bfd15600b9c669f588744e6fccc42a16a36547435e9ae3dc96f",
+   "px": [
+    1774,
+    887
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/type.svg",
+  "sha256": "b33a104ee7dbd84681f3be4bb20e14b25317f78a4272c6d4f8e6803a5a7ef816",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "2645 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "face-is-banner"
+ ],
+ "copy": {
+  "blurb": "Step on, lean forward and glide. The Zoomkin hover scooter carries you over the floor without a wheel.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 1000×400×300 game mm",
+  "report": {
+   "job_id": "gear/zoomkin-hover-scooter",
+   "template": "carton",
+   "removed": 51,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 990.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 990.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 990.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 1.4183,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

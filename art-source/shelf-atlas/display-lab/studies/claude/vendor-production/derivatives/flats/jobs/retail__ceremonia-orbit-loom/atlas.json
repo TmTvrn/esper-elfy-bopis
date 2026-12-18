@@ -1,0 +1,153 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/dieline.json",
+   "sha256": "cbc4b65b8c4a9244ee05b8373d77b2b4acb5a33378189ace9a40e88a19b32db6",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/flat.svg",
+   "sha256": "36f7f20f1ca90f17c234e2f8d723d8bcadd277b36ff9fa23865617f758f17399",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face-2.png",
+   "sha256": "1aeeca8e17a78485b6529af5bde6cc9024ed0a3537b41e813e251f8b4eea4773",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face.png",
+   "sha256": "e974618d7cd9741039ea8b2ab62520b400027810c336829d20198506b9d59669",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "ecd4f8525f8855871894cbe0e25fc705238516a46a05feb3f0afa030a2965a8b",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.6028,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.603 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.003906,
+    0.284668,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.503906,
+    0.284668,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1481,
+    1008,
+    448
+   ],
+   "size_mm": [
+    180.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.723145,
+    0.496094,
+    0.941895
+   ],
+   "uv_gl": [
+    0.003906,
+    0.058105,
+    0.496094,
+    0.276855
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 180.0,
+   "H": 260.0,
+   "gusset": 40.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:59Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

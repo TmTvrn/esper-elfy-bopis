@@ -1,0 +1,227 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/flat.svg",
+   "sha256": "9db8d8486eeee0174301e8f070dc1b94867c74b82d19c23ec8751672bd9a2faa",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.png",
+   "sha256": "ce76e54a8d367bfd15600b9c669f588744e6fccc42a16a36547435e9ae3dc96f",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "4e155b0ec860c049797e194230145e2969b07d3beca3e1fb29113e3145df2b80",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.4183,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.418 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    425,
+    567
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.211426,
+    0.280762
+   ],
+   "uv_gl": [
+    0.003906,
+    0.719238,
+    0.211426,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    449,
+    8,
+    1418,
+    567
+   ],
+   "size_mm": [
+    1000.0,
+    400.0
+   ],
+   "uv": [
+    0.219238,
+    0.003906,
+    0.911621,
+    0.280762
+   ],
+   "uv_gl": [
+    0.219238,
+    0.719238,
+    0.911621,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    591,
+    425,
+    567
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.288574,
+    0.211426,
+    0.56543
+   ],
+   "uv_gl": [
+    0.003906,
+    0.43457,
+    0.211426,
+    0.711426
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    449,
+    591,
+    1418,
+    567
+   ],
+   "size_mm": [
+    1000.0,
+    400.0
+   ],
+   "uv": [
+    0.219238,
+    0.288574,
+    0.911621,
+    0.56543
+   ],
+   "uv_gl": [
+    0.219238,
+    0.43457,
+    0.911621,
+    0.711426
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1174,
+    1418,
+    425
+   ],
+   "size_mm": [
+    1000.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.573242,
+    0.696289,
+    0.780762
+   ],
+   "uv_gl": [
+    0.003906,
+    0.219238,
+    0.696289,
+    0.426758
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1615,
+    1418,
+    425
+   ],
+   "size_mm": [
+    1000.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.788574,
+    0.696289,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.696289,
+    0.211426
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 1000.0,
+   "H": 400.0,
+   "D": 300.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 210.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/flat.json#dieline",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:54Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 2.65 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

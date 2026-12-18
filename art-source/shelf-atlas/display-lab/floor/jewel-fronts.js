@@ -210,11 +210,13 @@ export function fashion(kit){
     }
     ball(0,2.531,.039,.106,peach)
     put('gem',0,2.532,.102,.073,.082,.052,gold)
-    box(0,1.907,-.034,.673,.064,.315,base)
-    box(0,1.921,.126,.694,.027,.023,gold)
+    // Carry the full train on the perfume tray, clear of its nameplate.
+    const lip=left?.136:0
+    box(0,1.907,-.034+lip/2,.673,.064,.315+lip,base)
+    box(0,1.921,.126+lip,.694,.027,.023,gold)
     figure(left?'perfumoan':'sillage',0,1.939,.094,.469,left?-.557:-.213)
-    box(0,1.905,.143,.598,.096,.029,gold)
-    kit.label(left?'PERFUMOAN':'SILLAGE',2.527*side+.161*Math.sin(yaw),1.905,.021+.161*Math.cos(yaw),
+    box(0,1.905,.143+lip,.598,.096,.029,gold)
+    kit.label(left?'PERFUMOAN':'SILLAGE',2.527*side+(.161+lip)*Math.sin(yaw),1.905,.021+(.161+lip)*Math.cos(yaw),
       yaw,.572,.075,plum,cream)
     scentTrio(put,side,0,1.541,.109)
   }

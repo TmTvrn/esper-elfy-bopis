@@ -1,0 +1,15 @@
+ChatGPT Images · original generation
+Job · retail/tumbletub-floating-rings
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tumbletub/tumbletub-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tumbletub/tumbletub-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-inflatable-vinyl.png
+
+Prompt
+Make SQUARE, full-bleed, high-key photographic front-panel artwork for TumbleTub, a set of three miniature inflatable bath rings. A single clean product scene with the bespoke wordmark built into the water at the top. No carton mockup. An irresistibly buoyant and light mood. Think lavish daylight flash photography at the edge of a pale mint enamel bath, clear aqua water close to the lens, sunlit caustics rippling on the tub floor. Borrow the softly rounded tub and freshness of reference two, omit all of its people and extra objects.
+
+Lower two thirds. Exactly THREE smooth plump inflated vinyl rings, each a simple continuous torus with a clearly open middle through which we see water. Nearest ring butter yellow, slightly left of center, rocking on an incredibly clear little curling wave that lifts one edge above the waterline. Behind it, one lilac ring on the left and one sky blue ring to the right, receding like three gates. Keep them visually separate. Shoot low and close, tipped gently downward to reveal the holes. A thin wavy band of refraction through the leading wave magnifies a sliver of yellow underside. Study the third image only for the physically convincing inflatable vinyl finish. Show delicate radiating compression wrinkles around the inside curves, the stretched satiny ribbon of highlight across each inflated crown, a thin raised heat-welded flange just above the waterline. A single crisp water droplet catches the light on the yellow ring's recessed round valve. Sparse tiny splash beads, no foam obscuring the rings.
+
+Upper third. Spell just “TumbleTub” in one broad, very legible cheerful word following reference one's rounded blown-up multicolor letter shapes. Capital yellow T, cyan u, rose m, royal b, yellow l, mint e, lilac capital T, apricot u, blue b. Preserve the soft inflated bounce. A thin glistening transparent ripple laps at the very bottom of the letters and connects with the scene below. No additional rings behind this wordmark. Keep comfortable margins around both ends. No other writing, initials, signature, interface, background accessories, ducks, animals, people, limbs, toys beyond the three rings, frames or borders.
+
+Original master · 1254 × 1254 px · native, no upscaling

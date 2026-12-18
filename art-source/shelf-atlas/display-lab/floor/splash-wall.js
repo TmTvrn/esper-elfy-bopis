@@ -1,9 +1,13 @@
+import {pondTraysOnShelf} from './pondpals-feature.js'
+import {tideCase} from './tide-feature.js'
+import {sipzipCase} from './sipzip-feature.js'
 // 027 puts the overshot wheel above the boxed canals and the tap at the
 // other end of the aisle. Follow the orange raceway to find the tap kits.
 const ink='#092e56',navy='#114888',pool='#0e93c3',lagoon='#0acfc8',foam='#abfaff'
 const red='#ed3747',orange='#ff7622',gold='#ffce39',paper='#fffbe8',steel='#94b1cb'
 const half=Math.PI/2
-function play({put,box,ball,art,label,logo,figure,rotor}){
+function play(kit){
+  const {put,box,ball,art,label,logo,figure,rotor}=kit
   const disc=(x,y,z,d,t,c)=>put('rod',x,y,z,d,t,d,c,half)
   const tube=(x,y,z,w,h,c)=>put('rod',x,y,z,w,h,w,c)
   const tag=(s,x,y,w)=>label(s,x,y,1.577,0,w,.161,ink,foam)
@@ -30,26 +34,18 @@ function play({put,box,ball,art,label,logo,figure,rotor}){
   }
   shelf(0,.199,10.965,navy)
   cartons(-3.613,.207,3.572,.644,[3,3,4,4,4,9,9])
-  cartons(.016,.207,3.628,.644,[8,8,8,8,8])
-  cartons(3.601,.207,3.519,.644,[7,7,10,10,10,5,5])
-  shelf(0,1.015,10.965,orange)
+  tideCase(kit)
+  cartons(4.846,.207,1.101,.644,[7,10,5])
+  shelf(-1.841,1.015,7.283,orange)
+  shelf(4.881,1.015,1.203,orange)
+  sipzipCase(kit)
   cartons(-3.613,1.029,3.572,.61,[6,6,5,5,9,9,4,4])
-  cartons(3.601,1.029,3.519,.61,[11,11,11])
-  // Two alternating casts seated in trays with illustrated header cards.
-  for(let i=0;i<6;i++){
-    const x=(i-2.5)*.593
-    box(x,1.323,.785,.567,.603,.134,paper)
-    box(x,1.278,.867,.539,.461,.053,i%2?ink:navy)
-    box(x,1.06,1.188,.571,.076,.598,pool)
-    // The last tray seats the Drowned Bather from the Sky & Water basin.
-    figure(i===5?'drowned_bather_3d':i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
-    logo('splash',x,1.555,.911,.417,.115)
-    box(x,1.084,1.486,.561,.083,.037,i%2?gold:orange)
-  }
+  cartons(4.846,1.029,1.101,.61,[11,11])
+  pondTraysOnShelf(kit)
   shelf(0,1.808,10.965,ink)
   tag('WATERWHEEL FACTORY',-3.609,1.719,2.817)
   tag('POND PALS',0,1.719,1.428)
-  tag('PIPE BUILDER',3.622,1.719,1.843)
+  tag('PIPE BUILDER',4.848,1.719,1.082)
 
   // A sculpted spillway pours onto the right-hand blades. The axle stays
   // still while the buckets rotate clockwise back through the blue trough.
@@ -113,9 +109,11 @@ function play({put,box,ball,art,label,logo,figure,rotor}){
     disc(stage+k*.966,4.203,.795,.241,.02,navy)
   }
   box(stage,4.198,.475,1.917,.161,.162,pool)
-  tube(stage,1.927,.866,1.461,.225,orange)
-  tube(stage,2.051,.866,1.303,.074,foam)
-  figure('drip_harpist',stage,2.089,.91,1.563,-.097)
+  // Support the tips on the foam cap and clear the rear fins in both poses.
+  const depth=.891
+  tube(stage,1.927,depth,1.461,.225,orange)
+  tube(stage,2.051,depth,1.421,.074,foam)
+  figure('drip_harpist',stage,2.088,depth,1.563,-.097)
   for(let i=0;i<5;i++)ball(stage+(i-2)*.247,3.849+.089*Math.sin(i*1.73),.505,.083+i*.025,foam)
 }
 export const splashWall={name:'Splashworks',key:'splash',ref:27,dept:28,level:0,side:1,z:20,width:11.03,build:play}

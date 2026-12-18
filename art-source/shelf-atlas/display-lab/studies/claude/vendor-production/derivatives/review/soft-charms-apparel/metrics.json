@@ -1,0 +1,467 @@
+{
+ "params": {
+  "eye_mm": 950.0,
+  "distance_mm": 2000.0,
+  "vfov_deg": 75.0,
+  "viewport_h": 1280,
+  "px_per_mm": 0.417,
+  "zoom": 2
+ },
+ "marks": {
+  "toys/baby-muscles-grip-rattle": {
+   "mark": {
+    "px": [
+     95,
+     122
+    ],
+    "gray_spread": 105.4,
+    "gray_mean": 158.1
+   }
+  },
+  "toys/fuzzy-theory-plush-and-clip": {
+   "mark": {
+    "px": [
+     75,
+     121
+    ],
+    "gray_spread": 160.0,
+    "gray_mean": 144.3
+   },
+   "small": {
+    "px": [
+     75,
+     44
+    ],
+    "gray_spread": 210.0,
+    "gray_mean": 87.4
+   }
+  },
+  "gear/bloblight-lamp-pair": {
+   "mark": {
+    "px": [
+     98,
+     110
+    ],
+    "gray_spread": 182.0,
+    "gray_mean": 144.6
+   }
+  },
+  "studies/snugbug-nook": {
+   "mark": {
+    "px": [
+     77,
+     34
+    ],
+    "gray_spread": 107.8,
+    "gray_mean": 163.2
+   },
+   "small": {
+    "px": [
+     77,
+     34
+    ],
+    "gray_spread": 206.0,
+    "gray_mean": 183.6
+   }
+  },
+  "toys/peppermoon-crescent-light": {
+   "mark": {
+    "px": [
+     91,
+     85
+    ],
+    "gray_spread": 194.0,
+    "gray_mean": 70.1
+   }
+  },
+  "toys/phantom-picnic-pouch": {
+   "mark": {
+    "px": [
+     57,
+     24
+    ],
+    "gray_spread": 164.5,
+    "gray_mean": 131.0
+   },
+   "small": {
+    "px": [
+     57,
+     28
+    ],
+    "gray_spread": 223.0,
+    "gray_mean": 75.7
+   }
+  },
+  "toys/plushtosh-pillow-wrap": {
+   "mark": {
+    "px": [
+     77,
+     53
+    ],
+    "gray_spread": 131.8,
+    "gray_mean": 138.5
+   }
+  },
+  "toys/nibbin-letter-board": {
+   "mark": {
+    "px": [
+     95,
+     30
+    ],
+    "gray_spread": 105.0,
+    "gray_mean": 139.4
+   }
+  },
+  "toys/oddbean-learning-goods-slider-panel": {
+   "mark": {
+    "px": [
+     95,
+     26
+    ],
+    "gray_spread": 137.6,
+    "gray_mean": 88.0
+   }
+  },
+  "toys/oddsock-club-letter-drawer": {
+   "mark": {
+    "px": [
+     95,
+     120
+    ],
+    "gray_spread": 173.0,
+    "gray_mean": 119.6
+   }
+  },
+  "toys/soft-apocalypse-blocks": {
+   "mark": {
+    "px": [
+     95,
+     35
+    ],
+    "gray_spread": 178.0,
+    "gray_mean": 86.5
+   }
+  },
+  "gear/pogoform-play-furniture": {
+   "mark": {
+    "px": [
+     137,
+     44
+    ],
+    "gray_spread": 186.0,
+    "gray_mean": 108.9
+   }
+  },
+  "gear/blinkcase-orbit-charm": {
+   "mark": {
+    "px": [
+     27,
+     21
+    ],
+    "gray_spread": 147.5,
+    "gray_mean": 101.6
+   },
+   "small": {
+    "px": [
+     27,
+     23
+    ],
+    "gray_spread": 241.6,
+    "gray_mean": 87.1
+   }
+  },
+  "studies/static-bloom-ear-cuffs": {
+   "mark": {
+    "px": [
+     27,
+     8
+    ],
+    "gray_spread": 161.3,
+    "gray_mean": 113.7
+   },
+   "small": {
+    "px": [
+     27,
+     17
+    ],
+    "gray_spread": 202.9,
+    "gray_mean": 78.0
+   }
+  },
+  "gear/charmstorm-letter-studio": {
+   "mark": {
+    "px": [
+     68,
+     27
+    ],
+    "gray_spread": 135.0,
+    "gray_mean": 117.2
+   },
+   "small": {
+    "px": [
+     68,
+     22
+    ],
+    "gray_spread": 236.0,
+    "gray_mean": 76.5
+   }
+  },
+  "gear/clink-club-chime-bracelet": {
+   "mark": {
+    "px": [
+     45,
+     15
+    ],
+    "gray_spread": 107.2,
+    "gray_mean": 142.3
+   },
+   "small": {
+    "px": [
+     45,
+     17
+    ],
+    "gray_spread": 152.4,
+    "gray_mean": 88.2
+   }
+  },
+  "retail/velvet-comet-orbit-pouch": {
+   "mark": {
+    "px": [
+     45,
+     36
+    ],
+    "gray_spread": 104.4,
+    "gray_mean": 33.6
+   },
+   "small": {
+    "px": [
+     45,
+     34
+    ],
+    "gray_spread": 160.0,
+    "gray_mean": 55.9
+   }
+  },
+  "toys/loopie-charm-stand": {
+   "mark": {
+    "px": [
+     68,
+     31
+    ],
+    "gray_spread": 122.7,
+    "gray_mean": 154.6
+   },
+   "small": {
+    "px": [
+     68,
+     27
+    ],
+    "gray_spread": 204.3,
+    "gray_mean": 85.4
+   }
+  },
+  "gear/basement-ufo-star-jacket": {
+   "mark": {
+    "px": [
+     137,
+     108
+    ],
+    "gray_spread": 158.0,
+    "gray_mean": 118.2
+   }
+  },
+  "gear/cloudberry-rain-loop-cape": {
+   "mark": {
+    "px": [
+     137,
+     90
+    ],
+    "gray_spread": 117.1,
+    "gray_mean": 96.2
+   }
+  },
+  "retail/bohemian-blends-hangtag": {
+   "mark": {
+    "px": [
+     114,
+     121
+    ],
+    "gray_spread": 62.0,
+    "gray_mean": 101.5
+   },
+   "small": {
+    "px": [
+     114,
+     43
+    ],
+    "gray_spread": 155.0,
+    "gray_mean": 107.5
+   }
+  },
+  "retail/velvet-zip-letter-pockets": {
+   "mark": {
+    "px": [
+     114,
+     179
+    ],
+    "gray_spread": 159.0,
+    "gray_mean": 92.3
+   }
+  },
+  "retail/odd-orchid-apparel": {
+   "mark": {
+    "px": [
+     137,
+     162
+    ],
+    "gray_spread": 138.0,
+    "gray_mean": 72.9
+   }
+  }
+ },
+ "carriers": {
+  "gear/basement-ufo-star-jacket": {
+   "carrier": "hang tag",
+   "mm": [
+    64.0,
+    100.0
+   ],
+   "px_2m": [
+    27,
+    42
+   ]
+  },
+  "gear/cloudberry-rain-loop-cape": {
+   "carrier": "hang tag",
+   "mm": [
+    64.0,
+    100.0
+   ],
+   "px_2m": [
+    27,
+    42
+   ]
+  },
+  "gear/pogoform-play-furniture": {
+   "carrier": "base label",
+   "mm": [
+    180.0,
+    128.0
+   ],
+   "px_2m": [
+    75,
+    53
+   ]
+  },
+  "gear/ponderosa-trail-ride": {
+   "carrier": "swing tag",
+   "mm": [
+    124.0,
+    80.0
+   ],
+   "px_2m": [
+    52,
+    33
+   ]
+  },
+  "gear/ravine-club-trail-pack": {
+   "carrier": "hang tag",
+   "mm": [
+    64.0,
+    100.0
+   ],
+   "px_2m": [
+    27,
+    42
+   ]
+  },
+  "retail/bohemian-blends-hangtag": {
+   "carrier": "hang tag",
+   "mm": [
+    56.0,
+    98.0
+   ],
+   "px_2m": [
+    23,
+    41
+   ]
+  },
+  "retail/eclipse-atelier-grove": {
+   "carrier": "hang tag",
+   "mm": [
+    60.0,
+    130.0
+   ],
+   "px_2m": [
+    25,
+    54
+   ]
+  },
+  "retail/odd-orchid-apparel": {
+   "carrier": "swing tag",
+   "mm": [
+    70.0,
+    112.0
+   ],
+   "px_2m": [
+    29,
+    47
+   ]
+  },
+  "retail/root-rising-grove": {
+   "carrier": "wrap band",
+   "mm": [
+    518.0,
+    100.0
+   ],
+   "px_2m": [
+    216,
+    42
+   ]
+  },
+  "retail/velvet-comet-orbit-pouch": {
+   "carrier": "hang tag",
+   "mm": [
+    64.0,
+    100.0
+   ],
+   "px_2m": [
+    27,
+    42
+   ]
+  },
+  "retail/velvet-zip-letter-pockets": {
+   "carrier": "header card",
+   "mm": [
+    110.0,
+    60.0
+   ],
+   "px_2m": [
+    46,
+    25
+   ]
+  },
+  "retail/windveil-makers": {
+   "carrier": "hang tag",
+   "mm": [
+    60.0,
+    112.0
+   ],
+   "px_2m": [
+    25,
+    47
+   ]
+  },
+  "toys/loopie-charm-stand": {
+   "carrier": "base label",
+   "mm": [
+    120.0,
+    74.0
+   ],
+   "px_2m": [
+    50,
+    31
+   ]
+  }
+ }
+}

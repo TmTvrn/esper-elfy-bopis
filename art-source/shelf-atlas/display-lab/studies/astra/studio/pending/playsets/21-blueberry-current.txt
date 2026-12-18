@@ -1,0 +1,15 @@
+BOPIS • Playsets • 21 Blueberry Current
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One beautiful finished full-bleed landscape box front for a take-home wind-powered slalom toy. Flat rectangular print viewed straight on, no physical carton or border. Punchy tropical color and smart negative space, playful hand-painted airbrush and gouache with pool caustics, crisp highlights on clear plastic and broad rounded cut-paper fields. High three-quarter view. A small, brilliant lapis-blue split twin hull glides diagonally to the lower right through clear aquamarine water. Clearly visible lemon-yellow steering fin below the hull, small V-shaped wake behind it. Its one sculptural translucent amethyst sail is a hollow curved triangular pocket ballooning forward. Set a complete coral drop-shaped squeeze bulb at the cream pool ledge on the left, its little ribbed air nozzle aimed right at the sail. A tiny transparent curl draws the breeze between them. Two bright floating slalom buoys are miniature arches of hollow turquoise ribbon with one warm yellow bead in each opening. Keep the boat perfectly readable between them. Ivory negative space at top left framed by bouncy blocks of ultramarine, lilac and red. In that clear area build the title Blueberry Current in richly dimensional flowing two-line blue and teal liquid script. The B has brilliant cyan counters. The strokes terminate in suspended teardrops of blue with a single tangerine accent. Keep every letter and the complete bulb and hull visible. No additional text, fruit, people, fauna, tropical foliage, fake claims, inset pictures or pricing.
+
+Source note
+The reference’s split kickboard becomes a twin-hull racer. A squeeze bulb directs the sail toward the two local gate arches.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/blueberry-current-sail-racer.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-scene.png

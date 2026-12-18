@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "Crush PROTOCOL",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/mark.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "fddb7f4e6f575968016f80385d2e40b7a27cd78a4fa7c517f9103c4e678d2a10",
+    "bytes": 534906,
+    "width": 671,
+    "height": 358,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:43Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 177376,
+      "sha256": "db3e22e9240a6d8cf6ad1406b5dc12d617a125850e39140174ffe0b055fe9c26",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        239,
+        1024,
+        546
+      ],
+      "uv": [
+        0.0,
+        0.233398,
+        1.0,
+        0.766602
+      ],
+      "aspect_h_over_w": 0.533203
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 929790,
+      "sha256": "7925d1f76c84a4d914e3b60d48be0f3972488f0dcc3f98d24e97e7bef4a6c190",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        239,
+        1024,
+        546
+      ],
+      "uv": [
+        0.0,
+        0.233398,
+        1.0,
+        0.766602
+      ],
+      "aspect_h_over_w": 0.533203
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 69626,
+      "sha256": "e15e8ed793816db74e15b0e9548b15bc296ff5d919d9f46dd63dafa4f0ad0b35",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        119,
+        512,
+        273
+      ],
+      "uv": [
+        0.0,
+        0.234375,
+        1.0,
+        0.767578
+      ],
+      "aspect_h_over_w": 0.533203
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    671,
+    358
+  ],
+  "job_id": "toys/crush-protocol-heart-lock",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+    "master_px": [
+      1122,
+      1402
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Heart lock",
+    "note": null
+  }
+}

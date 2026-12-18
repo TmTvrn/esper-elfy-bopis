@@ -1,0 +1,12 @@
+ChatGPT Images · original generation
+Job · toys/fuzion-phase-core
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fuzion/fuzion-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/night-owl/night-owl-logo.png
+
+Prompt
+Shoot one tightly art-directed mechanical macro photograph for the back panel of a premium toy package. Landscape 3:2, a steep view forward over the rear cargo deck of a tabletop black hover rover. Focus the eye immediately on the ACTUAL WORKING TOY SWITCH. Frame a raised, thumb-sized split gear dial in a shallow round molded socket, large in the lower middle, lit by a long white strip light reflected along a beveled edge. Left half pebbly smoky cast graphite, right half finely brushed pale aluminum. Build gear teeth around the rim as broad tactile grip ridges with minute signs of thumb wear. A slim translucent amber S-shaped resin joint runs right down the diameter dividing the two materials, glowing from inside. Freeze a quarter-turn action in its locked position, two milled gold triangular indices meeting tip to tip, one on the collar and one on the dial. At the far edge of this switch exactly two skinny amber light pipes embedded flush in black plastic fan forward in parallel perspective, carrying light toward the toy's paired eyes beyond the cockpit. Include a hint of that hollow cockpit and the soft chunky roll bar at far edge.
+
+Reference one informs the split toothed wheel, hot contrasting seam and the forward rake of the type. Use that custom chunky italic lettering in silver relief on a slim recessed enamel plate immediately below the dial, reading only “PHASE CORE”. Reference two is for the rover's layered black surfaces, slim gold edges and amber highlights. Keep all shapes chunky enough for injection molding, a few recessed cross-head fasteners and subtle parting lines to sell scale. Only at the top of the image, out of focus on the same worktable, a small dark hoverboard nose and a bike stem bear the same tiny amber S seam in relief. Warm amber against cool slate black, lighting controlled like a watch ad, toy-scale depth and texture. No logos from the references, no other text, no animals, fire, sparks, industrial engine, truck, wrench, technical diagrams, inset views, hands or graphics superimposed over the photograph.
+
+Original master · 1536 × 1024 px · native, no upscaling

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 858.21 232.53" width="858.21" height="232.53">
+<!-- void-snacks · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "void-snacks", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="void-snacks-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" x="429.1" y="118.03" text-anchor="middle" xml:space="preserve">VOID SNACKS</text>
+<text id="void-snacks-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="2.4" x="429.1" y="181.33" text-anchor="middle" xml:space="preserve">RINGS · WEDGES · CRESCENTS</text>
+</defs>
+<rect id="badge" x="10" y="10" width="838.21" height="212.53" rx="12" fill="#0d0a12" stroke="#ff8a00" stroke-width="4" stroke-linejoin="round"/>
+<g id="void-snacks-line-1-layers"><use xlink:href="#void-snacks-line-1" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#void-snacks-line-1" fill="#9b3cff" stroke="#9b3cff" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="void-snacks-line-2-layers"><use xlink:href="#void-snacks-line-2" fill="#f3e6c8"/></g>
+</svg>

@@ -4,6 +4,10 @@ People here have never seen a rabbit or an owl. Steven's reference for the varie
 
 Start with a place and a need. Sketch a silhouette someone could recognize from the far end of the aisle. Show how its body does something particular to that place. Give the same trait to its young or show how people have borrowed the idea for a machine, a sign or a game. Check the front, profile and rear at a child's eye level as well as up close. If the shape still reads as an Earth animal without its accessories, revisit its anatomy.
 
+## A familiar gesture with alien anatomy
+
+Steven singled out the [blue SipZip water creature](../studies/astra/production/series/retail/sipzip-in-use.png) for her appeal, color and distinctly alien design. A humanoid stance can work. Her crest gathers rain, one of three lenses winks and the bottle spout meets a small valve. The bright knit follows the curve of her body. Try sketching a different resident doing something equally ordinary. What would its clothes or tools need to accommodate?
+
 ## The first arrivals
 
 | Visitor | Something to look for | Gallery studies |

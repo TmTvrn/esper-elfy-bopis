@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 11-reset
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+An appealing little pretend-store machine on a broad base, one rounded block of graphite plastic, sage green textured arrow curving around a horizontal slot. Place a small bright vermilion thumb notch exactly under the slot. One thick teal toy power module is halfway inside the opening, rails in profile. A translucent pullout drawer below reveals two matching used modules lying neatly on their sides. Place the single word “RESET” in cream with a thick sage return arrow for the first R on the top edge. One round toy handle at the side. Let contact shadows between the parts explain how slides and catch tabs work. No screen, app, furniture, electricity or wires.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/reset/reset-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/reset-game-counter.txt

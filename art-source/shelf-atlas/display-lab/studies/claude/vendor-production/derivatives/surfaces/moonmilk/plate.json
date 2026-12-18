@@ -1,0 +1,116 @@
+{
+ "slug": "moonmilk",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "1",
+  "slug": "moonmilk",
+  "parent": "retail/moonmilk-night-shakes",
+  "aspect": "2:1",
+  "application": "Folding sleeve",
+  "illustration": "Chart the night sky in deep indigo and gold. Dusty rose milk trails trace a floating pitcher on the left and finish inside a crescent cup on the right. Keep the connecting trail visible across the middle fold. Pepper the sky with tiny warm pinpricks."
+ },
+ "parent_job": "retail/moonmilk-night-shakes",
+ "template": "fold",
+ "size_mm": [
+  160.0,
+  80.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__moonmilk-night-shakes (cup_mm.top_d:dia, cup_mm.sleeve_h:h, cup_mm.top_d x pi:circ)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/moonmilk.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "f69494f162fd800000a18fcc5c5bb969ae351360",
+  "sha256": "ea34d9191d5067229efeecf403a31146f485a1ad97c0bfc49fa1deca2d0557af",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  8.4,
+  8.4
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": "Astra's five-star art",
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/moonmilk/moonmilk.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched; FRONT panel reserved (Astra's five-star art); the Neon illustration prints on the reverse and around the cup",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   16.8,
+   1344,
+   722.4
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/metadata.json",
+  "metadata_sha256": "4b305db4e0daee2d00d775dc1ad172679f20ab8100a9d1ece430238da797aaa2",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "input_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "ea34d9191d5067229efeecf403a31146f485a1ad97c0bfc49fa1deca2d0557af",
+  "our_sha256": "ea34d9191d5067229efeecf403a31146f485a1ad97c0bfc49fa1deca2d0557af",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/prompt.txt",
+  "prompt_sha256": "1e397a1449ee8350b4f035c2d5a61981baa830560149a1f1bac7b2bb052df31e",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nChart the night sky in deep indigo and gold. Dusty rose milk trails trace a floating pitcher on the left and finish inside a crescent cup on the right. Keep the connecting trail visible across the middle fold. Pepper the sky with tiny warm pinpricks.\n\nAspect 2:1. Keep all critical focal elements centered vertically within the 2:1 band so edge-to-edge cropping preserves the full pitcher, connecting trail, and crescent cup."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py moonmilk --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/moonmilk.jpg --branch neon/vendor-art --commit f69494f162fd800000a18fcc5c5bb969ae351360 --reserve-front \"Astra's five-star art\" --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/moonmilk.jpg",
+ "render_note": null,
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/mark.png",
+  "sha256": "738e69553001ee9aee3c8efc3aea221e3434d51cf54b025b5fe3c6a06295556e",
+  "commit": "149f68da7caa08690174b0f15f79a480f10f7f09"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 6.250 px/mm, faces ['front', 'back']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:09:08Z",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/moonmilk/master-uncut.jpg",
+  "sha256": "ea34d9191d5067229efeecf403a31146f485a1ad97c0bfc49fa1deca2d0557af",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
+ }
+}

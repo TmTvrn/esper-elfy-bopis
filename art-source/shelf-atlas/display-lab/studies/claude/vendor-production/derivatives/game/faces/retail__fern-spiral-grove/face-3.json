@@ -1,0 +1,123 @@
+{
+  "name": "face-3",
+  "title": "Glowcurl WALL PUZZLE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "392261a95bbcbc37766986636d7b2d24658e8a43a94c246f20638076c6aaba38",
+    "bytes": 66197,
+    "width": 277,
+    "height": 113,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:13Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-3.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 42288,
+      "sha256": "f3a10d84f6fb2993d975a9c16c2839f10c1ea08e99bfe15102c5e3b3de2e8bdc",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        47,
+        1024,
+        418
+      ],
+      "uv": [
+        0.0,
+        0.091797,
+        1.0,
+        0.908203
+      ],
+      "aspect_h_over_w": 0.408203
+    },
+    {
+      "file": "face-3.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 402127,
+      "sha256": "ef731e39af102b08113e408a8ec36c705a008602a024f81b708058072416ffb7",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        47,
+        1024,
+        418
+      ],
+      "uv": [
+        0.0,
+        0.091797,
+        1.0,
+        0.908203
+      ],
+      "aspect_h_over_w": 0.408203
+    },
+    {
+      "file": "face-3-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 19574,
+      "sha256": "bca6da2f72ddbd04ec7dff133e4e8d849a1bad4f97a00fb52e7cd014fd2a577f",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        23,
+        512,
+        209
+      ],
+      "uv": [
+        0.0,
+        0.09375,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.408203
+    }
+  ],
+  "job_id": "retail/fern-spiral-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Glowcurl · wall puzzle"
+  }
+}

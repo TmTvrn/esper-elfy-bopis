@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/sunpogo-portrait",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    171,
+    173
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      1280,
+      0
+    ],
+    [
+      1465,
+      0
+    ],
+    [
+      1465,
+      175
+    ],
+    [
+      1280,
+      175
+    ]
+  ],
+  "method": "axis-aligned crop; alpha keyed (bg, {'col': (30, 20, 100), 't0': 45, 't1': 80, 'min_area': 500, 'fill': True}); kept the largest component after a 5 px opening (drops thin rods, rings, strings)",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Casting and framing study"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "lime starburst (the portrait is unlettered; no brand mark by direction)"
+}

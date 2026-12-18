@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Checkout cooler cans",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/mark.png",
+  "commit": null,
+  "sha256": "60695b6b79eb051cd21d13d11a50e0a2e6c81d75a108b4d6389c3b13da3885ba",
+  "bytes": 105285,
+  "width": 448,
+  "height": 135,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:45Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 89252,
+   "sha256": "e57fb531ad14ca4e1870c8677220b687be6dc1b11f7815f613532ba4b0b229be",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    101,
+    1024,
+    309
+   ],
+   "uv": [
+    0.0,
+    0.199219,
+    1.0,
+    0.802734
+   ],
+   "aspect_h_over_w": 0.301758
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 266463,
+   "sha256": "0f386d05f216a4bfee48b826f56452900c7d61fc3264d54816a5b92502df210f",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    101,
+    1024,
+    309
+   ],
+   "uv": [
+    0.0,
+    0.199219,
+    1.0,
+    0.802734
+   ],
+   "aspect_h_over_w": 0.301758
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 37862,
+   "sha256": "80c01c390804c156e3ff82e80cd843f91b9419102a4f816bb1a53536ac9ff011",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    51,
+    512,
+    154
+   ],
+   "uv": [
+    0.0,
+    0.199219,
+    1.0,
+    0.800781
+   ],
+   "aspect_h_over_w": 0.300781
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  448,
+  135
+ ]
+}

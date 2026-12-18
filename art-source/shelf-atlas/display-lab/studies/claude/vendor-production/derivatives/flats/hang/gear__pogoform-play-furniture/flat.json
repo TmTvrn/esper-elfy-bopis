@@ -1,0 +1,54 @@
+{
+ "job_id": "gear/pogoform-play-furniture",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "base label",
+ "carrier_reason": "Loose soft furniture: a self-adhesive base label under the pouf carries the sign art and the line.",
+ "package_format_spec": "loose 1800x600x900",
+ "carrier_mm": {
+  "W": 180,
+  "H": 128
+ },
+ "provisional_size": true,
+ "holes": [
+  "base label 180 × 128 mm, 4 mm corner radius, single-sided self-adhesive; copy and provisional size sit in the lower strip"
+ ],
+ "flood_colour": "#e9dbc8",
+ "back_copy": {
+  "text": "Six soft pieces go from sofa to hideout: the bolsters hold the arch and the wedge ramps inside.",
+  "words": 18,
+  "source": "pogoform-play-furniture_master.txt (Neon, codex/vendor-production@3fc7db0): sofa set rebuilt as a hideout; bolsters support the arch, wedge ramps into the opening",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "7e2af1a7e738bd2bf13d391fcb262163a2cbcc32eb148bca499e2e8edec48a1b"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

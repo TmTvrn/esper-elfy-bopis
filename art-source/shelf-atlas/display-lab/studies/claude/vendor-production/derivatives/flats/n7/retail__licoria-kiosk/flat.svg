@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="160.00mm" height="506.00mm" viewBox="-15.00 -15.00 160.00 506.00">
+<title>retail/licoria-kiosk · Licoria</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="506.00" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,457.37 -3.00,456.15 -3.00,444.70 -1.83,444.00 -3.00,443.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,443.30 131.83,444.00 133.00,444.70 133.00,456.15 132.88,457.37 132.48,458.68 131.83,459.90 130.96,460.96 129.90,461.83 128.68,462.48 127.37,462.88 126.15,463.00 3.85,463.00 2.63,462.88 1.32,462.48 0.10,461.83 -0.96,460.96 -1.83,459.90 -2.48,458.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.253" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="-2.88,457.37 -3.00,456.15 -3.00,444.70 -1.83,444.00 -3.00,443.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,443.30 131.83,444.00 133.00,444.70 133.00,456.15 132.88,457.37 132.48,458.68 131.83,459.90 130.96,460.96 129.90,461.83 128.68,462.48 127.37,462.88 126.15,463.00 3.85,463.00 2.63,462.88 1.32,462.48 0.10,461.83 -0.96,460.96 -1.83,459.90 -2.48,458.68" fill="#1d1c1f" /></g>
+<g id="art-front"><image href="../../../faces/retail__licoria-kiosk/face.png" xlink:href="../../../faces/retail__licoria-kiosk/face.png" x="4.020" y="2.000" width="121.960" height="196.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="copy-back" transform="translate(65.00 360.00) rotate(180)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-30.52" y="68.27" width="61.05" height="11.23" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc1-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc1-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc1-study-mark-line-1-layers"><use xlink:href="#bc1-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc1-study-mark-line-2-layers"><use xlink:href="#bc1-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-8.34 -8.87 655.69 172.17" x="-38.85" y="-85.65" width="77.70" height="20.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__licoria-kiosk/type.svg">
+
+
+<defs>
+<text id="bc2-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="400" letter-spacing="30.8" x="319.5" y="107.37" text-anchor="middle" xml:space="preserve">LICORIA</text>
+</defs>
+<rect id="bc2-badge" x="4" y="4" width="631.01" height="146.57" rx="0" fill="#1d1c1f" />
+<g id="bc2-type-line-1-layers"><use xlink:href="#bc2-type-line-1" fill="#f6f3ee" /></g>
+</svg><text x="0.00" y="-1.12" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.27" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Pull the ribbon from the teardrop window</tspan><tspan x="0.00" dy="5.34">and follow the coil. One long chew, curled</tspan><tspan x="0.00" dy="5.34">up inside.</tspan></text></g><g id="copy-bottom" transform="translate(65.00 230.00) rotate(0)" data-role="back_copy gusset"><text x="0.00" y="13.23" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 130×200×30 game mm</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="120.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.3036;stroke-dasharray:1.518 1.518" />
+  <rect x="5.00" y="205.00" width="120.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.3036;stroke-dasharray:1.518 1.518" />
+  <rect x="5.00" y="265.00" width="120.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.3036;stroke-dasharray:1.518 1.518" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 130.00,0.00 130.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="top_seal" />
+  <polygon points="0.00,450.00 130.00,450.00 130.00,460.00 0.00,460.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="top_seal" />
+  <polygon points="0.00,10.00 8.00,10.00 8.00,200.00 0.00,200.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="side_seal_left" />
+  <polygon points="122.00,10.00 130.00,10.00 130.00,200.00 122.00,200.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="side_seal_right" />
+  <polygon points="0.00,260.00 8.00,260.00 8.00,450.00 0.00,450.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="side_seal_left_back" />
+  <polygon points="122.00,260.00 130.00,260.00 130.00,450.00 122.00,450.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="side_seal_right_back" />
+  <polygon points="0.00,182.00 8.00,182.00 27.00,230.00 8.00,278.00 0.00,278.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="gusset_seal" />
+  <polygon points="130.00,182.00 122.00,182.00 103.00,230.00 122.00,278.00 130.00,278.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3036" data-name="gusset_seal" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,230.00 L130.00,230.00 M130.00,260.00 L0.00,260.00 M130.00,200.00 L0.00,200.00" style="fill:none;stroke:#00a651;stroke-width:0.506;stroke-dasharray:4.048 2.024" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,456.78 L0.00,456.00 L0.00,446.40 L4.00,444.00 L0.00,441.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L126.00,0.00 L126.78,0.08 L127.53,0.30 L128.22,0.67 L128.83,1.17 L129.33,1.78 L129.70,2.47 L129.92,3.22 L130.00,4.00 L130.00,13.60 L126.00,16.00 L130.00,18.40 L130.00,441.60 L126.00,444.00 L130.00,446.40 L130.00,456.00 L129.92,456.78 L129.70,457.53 L129.33,458.22 L128.83,458.83 L128.22,459.33 L127.53,459.70 L126.78,459.92 L126.00,460.00 L4.00,460.00 L3.22,459.92 L2.47,459.70 L1.78,459.33 L1.17,458.83 L0.67,458.22 L0.30,457.53 L0.08,456.78" style="fill:none;stroke:#e4002b;stroke-width:0.506" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 126.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.506;stroke-dasharray:6.072 3.036" />
+  <text x="52.00" y="14.50" style="font-family:sans-serif;font-size:3.25px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="481.70" style="font-family:sans-serif;font-size:2.12px;fill:#333">retail/licoria-kiosk · Licoria</text>
+  <text x="-11.00" y="484.35" style="font-family:sans-serif;font-size:2.12px;fill:#333">W=130.0 H=200.0 gusset=30.0 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="487.00" style="font-family:sans-serif;font-size:2.12px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

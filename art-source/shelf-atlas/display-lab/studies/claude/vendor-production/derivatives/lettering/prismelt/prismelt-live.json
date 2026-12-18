@@ -1,0 +1,51 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/prismelt/prismelt-live.svg",
+  "output_size": [
+    691.39,
+    220.25
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false,
+      "file": "Inter-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 600,
+      "italic": false,
+      "file": "InterDisplay-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "PRISMELT",
+    "TWIN ICE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/prismelt.json",
+  "spec_sha256": "e948c04ceabeed6aa8785803e3df8d22659449d12aac3b88e897b3ed477d8d65",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumnal/lumnal-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "d470b1d2d577a7718a7a27479bc2aeb7027a00e2ed2ed394c67ee605b40e41c3",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Prismelt · twin ice",
+  "board": "The snack market",
+  "prompt": "retail/lumnal-prismelt.txt",
+  "notes": null
+}

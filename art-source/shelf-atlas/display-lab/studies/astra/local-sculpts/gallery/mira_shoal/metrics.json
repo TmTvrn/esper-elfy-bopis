@@ -1,0 +1,110 @@
+{
+  "id": "mira_shoal",
+  "gallery": 661,
+  "name": "Mira Shoal",
+  "square": "casting/refs/mira_shoal.jpg",
+  "referenceSHA256": "93767e7b802decb0b242889c68fa620986fdf491b2be6dc9ba65293908ea9a7f",
+  "nodes": [
+    {
+      "name": "mira_shoal",
+      "mesh": 0,
+      "extras": {
+        "model": "mira_shoal",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "mira_shoal_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "mira_shoal",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 7739,
+    "triangles": 6789,
+    "bounds": [
+      [
+        -12150,
+        0,
+        -5301
+      ],
+      [
+        12150,
+        32767,
+        5301
+      ]
+    ],
+    "dimensions": [
+      0.74159978,
+      1.0,
+      0.32355724
+    ],
+    "opaque": 5989,
+    "glass": 800,
+    "pack": "attic.glb",
+    "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c"
+  },
+  "study": {
+    "vertices": 4670,
+    "triangles": 6688,
+    "bounds": [
+      [
+        -12150,
+        0,
+        -5301
+      ],
+      [
+        12150,
+        32767,
+        5301
+      ]
+    ],
+    "dimensions": [
+      0.74159978,
+      1.0,
+      0.32355724
+    ],
+    "opaque": 6044,
+    "glass": 644,
+    "sha256": "1d39e4ce272cf308f53ca012f2c19f654c5466dab6805ee8ffb8b152991f2a0a",
+    "bytes": 97908,
+    "glassAlphaRange": [
+      26,
+      245
+    ],
+    "layerBounds": [
+      [
+        [
+          -11361,
+          0,
+          -5301
+        ],
+        [
+          12150,
+          32472,
+          5301
+        ]
+      ],
+      [
+        [
+          -12150,
+          23299,
+          -3345
+        ],
+        [
+          -5671,
+          32767,
+          2746
+        ]
+      ]
+    ]
+  },
+  "studio": "charms=1",
+  "maxM": 0.701,
+  "transform": "identity"
+}

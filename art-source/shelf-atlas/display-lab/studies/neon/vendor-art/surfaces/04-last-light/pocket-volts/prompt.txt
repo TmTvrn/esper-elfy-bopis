@@ -1,0 +1,5 @@
+Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.
+
+Make two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell.
+
+Aspect 2:1. Keep both equal vertical fields cleanly separated across the vertical center line and centered within the 2:1 band.

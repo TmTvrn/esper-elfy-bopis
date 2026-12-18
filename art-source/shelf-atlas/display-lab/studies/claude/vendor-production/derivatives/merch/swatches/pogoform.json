@@ -1,0 +1,93 @@
+{
+  "brand": "Pogoform",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "1639744bb482381e1f6a2e1cd83c1b93ecf61d7e290e451c661f8b3aa064a042",
+      "pixels": [
+        2073,
+        758
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/pogoform.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#F9D33F",
+      "name": "bright amber",
+      "share": 0.094,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 1389,
+      "y": 110,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#E93B23",
+      "name": "bright red",
+      "share": 0.182,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 169,
+      "y": 393,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#369E36",
+      "name": "green",
+      "share": 0.082,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 774,
+      "y": 208,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0F3F9F",
+      "name": "blue",
+      "share": 0.137,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 1935,
+      "y": 270,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#A21306",
+      "name": "red",
+      "share": 0.078,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 326,
+      "y": 557,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#001E54",
+      "name": "deep blue",
+      "share": 0.116,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-logo.png",
+      "x": 1851,
+      "y": 489,
+      "sample": "5x5 median"
+    }
+  ]
+}

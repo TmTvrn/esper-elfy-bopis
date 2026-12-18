@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1157.00mm" height="933.75mm" viewBox="-15.00 -15.00 1157.00 933.75">
+<title>toys/fuzzy-theory-plush-and-clip flat · toys/fuzzy-theory-plush-and-clip · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1157.00" height="933.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="239.00,827.00 241.84,609.00 243.97,635.02 162.10,748.05 13.02,748.05 12.01,598.34 -3.00,584.84 -3.00,279.16 12.04,265.63 13.03,228.98 94.90,115.95 243.98,115.95 244.98,264.00 568.02,264.00 569.02,115.95 718.10,115.95 799.97,228.98 797.84,255.00 795.00,36.98 796.50,36.99 796.50,31.85 797.16,25.17 799.15,18.60 802.39,12.55 806.74,7.24 812.05,2.89 818.10,-0.35 824.67,-2.34 831.35,-3.00 1093.65,-3.00 1100.33,-2.34 1106.90,-0.35 1112.95,2.89 1118.26,7.24 1122.61,12.55 1125.85,18.60 1127.84,25.17 1128.50,31.85 1128.50,37.00 1130.00,37.00 1130.00,600.00 800.98,600.00 799.98,748.05 650.90,748.05 569.03,635.02 571.16,609.00 574.00,827.00 572.50,827.00 572.50,832.15 571.84,838.83 569.85,845.40 566.61,851.45 562.26,856.76 556.95,861.11 550.90,864.35 544.33,866.34 537.65,867.00 275.35,867.00 268.67,866.34 262.10,864.35 256.05,861.11 250.74,856.76 246.39,851.45 243.15,845.40 241.16,838.83 240.50,832.15 240.50,827.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5785" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="264.0" width="233" height="336" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(128.50 432.00) rotate(0) translate(-113.50 -165.00)"><rect x="-3" y="-3" width="233" height="336" fill="#1c151c" /></g></g>
+<clipPath id="clip-front"><rect x="239.0" y="264.0" width="335" height="336" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(406.50 432.00) rotate(0) translate(-164.50 -165.00)"><rect x="-3" y="-3" width="335" height="336" fill="#1c151c" /><image href="../../../faces/toys__fuzzy-theory-plush-and-clip/face.png" xlink:href="../../../faces/toys__fuzzy-theory-plush-and-clip/face.png" x="29.37" y="0.00" width="270.25" height="330.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="568.0" y="264.0" width="233" height="336" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(684.50 432.00) rotate(0) translate(-113.50 -165.00)"><rect x="-3" y="-3" width="233" height="336" fill="#1c151c" /></g></g>
+<clipPath id="clip-back"><rect x="795.0" y="264.0" width="335" height="336" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(962.50 432.00) rotate(0) translate(-164.50 -165.00)"><rect x="-3" y="-3" width="335" height="336" fill="#1c151c" /><image href="../../../faces/toys__fuzzy-theory-plush-and-clip/face-2.png" xlink:href="../../../faces/toys__fuzzy-theory-plush-and-clip/face-2.png" x="128.63" y="72.60" width="71.74" height="158.40" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-top"><rect x="795.0" y="37.0" width="335" height="233" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(962.50 153.50) rotate(180) translate(-164.50 -113.50)"><rect x="-3" y="-3" width="335" height="233" fill="#1c151c" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="796.5" y="-3.0" width="332" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(962.50 20.00) rotate(180) translate(-163.00 -20.00)"><rect x="-3" y="-3" width="332" height="46.0" fill="#1c151c" /></g></g>
+<clipPath id="clip-bottom"><rect x="239.0" y="594.0" width="335" height="233" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(406.50 710.50) rotate(0) translate(-164.50 -113.50)"><rect x="-3" y="-3" width="335" height="233" fill="#1c151c" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="240.5" y="821.0" width="332" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(406.50 844.00) rotate(0) translate(-163.00 -20.00)"><rect x="-3" y="-3" width="332" height="46.0" fill="#1c151c" /></g></g>
+<g id="copy-right" transform="translate(684.50 432.00) rotate(0)" data-role="back_copy spine"><svg viewBox="42.13 28.94 480.80 238.09" x="-92.22" y="-45.67" width="184.45" height="91.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__fuzzy-theory-plush-and-clip/type.svg">
+
+
+<defs>
+<text id="bc358-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="122.53" text-anchor="middle" xml:space="preserve">FUZZY</text>
+<text id="bc358-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="252.36" text-anchor="middle" xml:space="preserve">THEORY</text>
+</defs>
+
+<g id="bc358-type-line-1-layers"><use xlink:href="#bc358-type-line-1" fill="#ee7c2e" stroke="#ee7c2e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc358-type-line-2-layers"><use xlink:href="#bc358-type-line-2" fill="#2aa6b5" stroke="#2aa6b5" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-top" transform="translate(962.50 153.50) rotate(180)" data-role="back_copy top"><svg viewBox="42.13 28.94 480.80 238.09" x="-127.60" y="-63.19" width="255.20" height="126.37" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__fuzzy-theory-plush-and-clip/type.svg">
+
+
+<defs>
+<text id="bc359-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="122.53" text-anchor="middle" xml:space="preserve">FUZZY</text>
+<text id="bc359-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="252.36" text-anchor="middle" xml:space="preserve">THEORY</text>
+</defs>
+
+<g id="bc359-type-line-1-layers"><use xlink:href="#bc359-type-line-1" fill="#ee7c2e" stroke="#ee7c2e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc359-type-line-2-layers"><use xlink:href="#bc359-type-line-2" fill="#2aa6b5" stroke="#2aa6b5" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-bottom" transform="translate(406.50 710.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="42.13 28.94 480.80 238.09" x="-111.65" y="-96.52" width="223.30" height="110.58" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__fuzzy-theory-plush-and-clip/type.svg">
+
+
+<defs>
+<text id="bc360-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="122.53" text-anchor="middle" xml:space="preserve">FUZZY</text>
+<text id="bc360-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="252.36" text-anchor="middle" xml:space="preserve">THEORY</text>
+</defs>
+
+<g id="bc360-type-line-1-layers"><use xlink:href="#bc360-type-line-1" fill="#ee7c2e" stroke="#ee7c2e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc360-type-line-2-layers"><use xlink:href="#bc360-type-line-2" fill="#2aa6b5" stroke="#2aa6b5" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="101.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 329×330×227 game mm</tspan></text></g><g id="copy-back" transform="translate(962.50 432.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-73.92" y="131.80" width="147.85" height="27.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc361-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc361-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc361-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc361-study-mark-line-1-layers"><use xlink:href="#bc361-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc361-study-mark-line-2-layers"><use xlink:href="#bc361-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="-138.61" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.27" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">One curious friend in two sizes: a big</tspan><tspan x="0.00" dy="15.34">plush for home and a pocket twin to clip</tspan><tspan x="0.00" dy="15.34">on your bag.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="272.00" width="217.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="247.00" y="272.00" width="319.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="576.00" y="272.00" width="217.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="803.00" y="272.00" width="319.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="803.00" y="45.00" width="319.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="804.50" y="5.00" width="316.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="247.00" y="602.00" width="319.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+  <rect x="248.50" y="829.00" width="316.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6942;stroke-dasharray:3.471 3.471" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,280.50 15.00,267.00 15.00,597.00 0.00,583.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.6942" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M571.00,824.00 L242.00,824.00 M798.00,40.00 L1127.00,40.00 M242.00,597.00 L15.00,597.00 L15.00,267.00 L242.00,267.00 L242.00,597.00 L571.00,597.00 L571.00,267.00 L1127.00,267.00 M798.00,267.00 L798.00,597.00 L571.00,597.00" style="fill:none;stroke:#00a651;stroke-width:1.157;stroke-dasharray:9.256 4.628" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M242.00,824.00 L242.00,597.00 L241.00,634.01 L160.57,745.05 L16.00,745.05 L15.00,597.00 L0.00,583.50 L0.00,280.50 L15.00,267.00 L16.00,229.99 L96.43,118.95 L241.00,118.95 L242.00,267.00 L571.00,267.00 L572.00,118.95 L716.57,118.95 L797.00,229.99 L798.00,267.00 L798.00,40.00 L799.50,40.01 L799.50,32.00 L800.11,25.76 L801.94,19.75 L804.89,14.22 L808.87,9.37 L813.72,5.39 L819.25,2.44 L825.26,0.61 L831.50,0.00 L1093.50,0.00 L1099.74,0.61 L1105.75,2.44 L1111.28,5.39 L1116.13,9.37 L1120.11,14.22 L1123.06,19.75 L1124.89,25.76 L1125.50,32.00 L1125.50,40.00 L1127.00,40.00 L1127.00,597.00 L798.00,597.00 L797.00,745.05 L652.43,745.05 L572.00,634.01 L571.00,597.00 L571.00,824.00 L569.50,824.00 L569.50,832.00 L568.89,838.24 L567.06,844.25 L564.11,849.78 L560.13,854.63 L555.28,858.61 L549.75,861.56 L543.74,863.39 L537.50,864.00 L275.50,864.00 L269.26,863.39 L263.25,861.56 L257.72,858.61 L252.87,854.63 L248.89,849.78 L245.94,844.25 L244.11,838.24 L243.50,832.00 L243.50,824.00 L242.00,824.00 M798.00,40.00 L799.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.157" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="892.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/fuzzy-theory-plush-and-clip · </text>
+  <text x="-11.00" y="903.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=329 H=330 D=227 glue=15.0 tuck=40.0 dust=148.05 window=None hang=None · mm</text>
+  <text x="-11.00" y="914.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

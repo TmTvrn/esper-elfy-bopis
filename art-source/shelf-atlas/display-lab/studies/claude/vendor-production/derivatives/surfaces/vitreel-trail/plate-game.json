@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "vitreel-trail Folded field map",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-vitreel-trail-face.png",
+  "commit": null,
+  "sha256": "4bc4acbfa2af2f84651a5f92a6189cf2aba7c90c20d6290161ef68b17ce4b89f",
+  "bytes": 5450318,
+  "width": 2448,
+  "height": 1248,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:10:01Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 221580,
+   "sha256": "9147dec4546bcb3f17c22173b55b212e4c87c151af628a44a0bf940ccf8c1b90",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1300526,
+   "sha256": "4cfcb4005446c43c3ffab9f8da5be791aea0f8996f1395be666f2d62701dd63a",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 219042,
+   "sha256": "30928ac2ea2d2797c19059c7d909c4c2f575f7dc950243ef774112f28eae196a",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 65776,
+   "sha256": "e06e3d14adf34079df37192166667e8a50433368e2972ca46e8e47cfd4a30dca",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    125,
+    512,
+    261
+   ],
+   "uv": [
+    0.0,
+    0.246094,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.509766
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  2448,
+  1248
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

@@ -1,0 +1,66 @@
+{
+  "input": "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/pollinator.png",
+  "output": "_p8.svg",
+  "source_pixels": [
+    1057,
+    1225
+  ],
+  "crop": null,
+  "output_viewbox": [
+    884,
+    1024
+  ],
+  "colors": 8,
+  "paths": 842,
+  "bytes": 413559,
+  "palette": [
+    {
+      "layer": 1,
+      "hex": "#d7ae82",
+      "pixels": 56226
+    },
+    {
+      "layer": 2,
+      "hex": "#a2895b",
+      "pixels": 35215
+    },
+    {
+      "layer": 3,
+      "hex": "#f3b940",
+      "pixels": 25205
+    },
+    {
+      "layer": 4,
+      "hex": "#ba4707",
+      "pixels": 23736
+    },
+    {
+      "layer": 5,
+      "hex": "#36281c",
+      "pixels": 19248
+    },
+    {
+      "layer": 6,
+      "hex": "#e1841e",
+      "pixels": 19001
+    },
+    {
+      "layer": 7,
+      "hex": "#f2d8a8",
+      "pixels": 18015
+    },
+    {
+      "layer": 8,
+      "hex": "#646047",
+      "pixels": 12400
+    }
+  ],
+  "params": {
+    "colors": 8,
+    "simplify": 5.0,
+    "mode": "spline",
+    "max_size": 1024,
+    "min_size": 512,
+    "transparent": true
+  }
+}

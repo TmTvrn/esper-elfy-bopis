@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 05-bramblepop
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A small stepping-stone trail made of eight plump molded foam domes in four color pairs. One matched pair nestles into the two empty loops of the thick forest-green B that doubles as a clamshell carry case at the back. Other stones arc forward in pairs of soft amber, deep teal and orange. Peel-like surface with tiny fine pores. Each matched pair has a distinct tactile path on its crown, raised dotted tracks, spiraling ribs, smooth rings or a meandering groove. Make the colorful puffy name “Bramblepop” one legible word molded on an ivory strap draped over the back of the B. Warm diffuse key, clean three-quarter shot. No feet, foliage, cartoon eyes or playground scenery.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bramblepop/bramblepop-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/bramblepop-step-trail.txt

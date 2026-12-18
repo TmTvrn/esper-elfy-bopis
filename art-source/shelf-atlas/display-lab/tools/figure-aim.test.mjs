@@ -146,7 +146,11 @@ test('packed geometry, registered against the live store layout',async t=>{
   for(const pack of packs){
     const b=await readFile(new URL('scenery/'+pack+'.glb',root))
     const {scene}=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
-    for(const mesh of scene.children)if(mesh.userData.baked)add(mesh.userData.model,castGeometry(mesh),mesh.name)
+    for(const mesh of scene.children)if(mesh.userData.baked){
+      const g=castGeometry(mesh)
+      if(g===null)assert.ok(mesh.userData.glass,mesh.name)
+      else add(mesh.userData.model,g,mesh.name)
+    }
   }
   assert.ok(models.size>390)
   // For every deployed design, at least one walk-in link must give

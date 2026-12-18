@@ -1,0 +1,58 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/type.svg",
+  "output_size": [
+    760,
+    300
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "POP",
+    "OPS",
+    "CLOUD STACK"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/type-spec.json",
+  "spec_sha256": "7d9d16949c3756878b68c76a06be47d96b0aebe2fdc74ee3747ba980fd60d953",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+      "pixels": [
+        864,
+        1152
+      ]
+    }
+  ],
+  "proposed_use": "Pop Ops · Cloud Stack",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-cloud-stack.txt",
+  "notes": "Cracked ivory POP, red OPS (the star counter is a die detail left to the art), cream CLOUD STACK rail.",
+  "job_id": "studies/junk-ops-cloud-stack",
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Cloud Stack",
+    "note": null
+  }
+}

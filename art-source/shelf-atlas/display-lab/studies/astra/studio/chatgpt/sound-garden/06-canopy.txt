@@ -1,0 +1,18 @@
+Create one spectacular 16:9 panoramic environment concept, richly tactile like a hand-built fantasy game environment photographed at shopping cart height. We have just turned out of the cross-aisle into the alien botanical toy department. Look diagonally through a lofty brass-ribbed greenhouse with a broad, perfectly clear curving aisle leading into the distance at center. The wonder here is finding a giant overhead construction echoed on a real little toy you can take home. Make a continuous world with naturally connected fixtures and retail merchandise, full bleed.
+
+Near left, turn the first reference logo into a physical store marker. One luminous golden folded bloom with sculptural petals rises on a long bent stem above an ivory plinth. On the plinth face spell exactly “Stem & Soil” in beautiful raised, dark, high-contrast serif letters. Its stem runs among the letters at the ampersand into a real glazed cutaway window beneath, where pale roots branch through a slice of clay-red granular soil. Omit the subtitle entirely. Use image 2 for tall narrow brass specimen frames and image 3 for the deep evergreen enamel, fine sweeping arches and warm grazing honey side light. Translate the arches into successive architectural ribs. Keep every surface tactile, softly burnished, inviting to touch.
+
+Overhead the enchanted installation joins two sides of the aisle, high enough to walk under. Broad ribbed green ribbons curl back into enormous open loops. Amber drops cling inside their rims. Hanging from the ribbons, a cluster of unusual faceted seed lanterns. Image 4 is the essential silhouette for these lanterns, overlapping polygonal russet plates capped with dark green, one shell opening on a zigzag hinge like a jewel box to reveal one row of luminous coral beads. Directly below it on a well-lit right foreground fixture, make a toy-sized potted version of this same split lantern with one clearly visible brass hinge. Beside it show a separate, especially beautiful miniature tree with a twisted golden trunk and exactly three hollow ribbon loops on brass swivel collars, inner edges dotted with amber drops. Its clay bowl locks into an oval pine-green tray, with four tiny honey lamps beneath the capstone of a curved stone block wall. Leave clear shelf space around these toys for a hand to lift and turn them. Light the shelves below too, so the little toys remain bright and legible beneath the canopy.
+
+The winding floor is free of all roots, containers and furniture. At the far end canopy growth thins into wind-bent specimens leading to camping toys. Use image 5 for the terracotta, moss and deep blue fabric and tactile stitched patch language of one trail pack on a farther display, with a small embroidered split lantern. Express all foliage through looped hollow ribbons and angular buds. No ordinary Earth plants, people, animals, characters, faces, website layouts, controls, captions, additional text or other logos. Foreground foreground-to-midground clarity, depth in the arches, warm shafts of light filtering through cool green shadows.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1672 × 941 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/stem-soil-canopy.txt
+Local art reference · packaging/references/stem-soil/stem-soil-logo.png
+Local art reference · packaging/references/plant-room/plant-room-logo.png
+Local art reference · packaging/references/plant-room/plant-room-scene.png
+Local art reference · display-lab/casting/refs/potbloom.jpg
+Local art reference · packaging/references/ravine-club/ravine-club-scene.png
+Stillgrove style · Moon Garden/13-lantern-terrace.txt and Moon Garden/14-turning-tree.txt

@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "Power Pro’s CHARGING CRADLE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "bff5adf1f9e78c5c57cd084f43fb2ad438be3be8179bb65a1968361d35551b5b",
+    "bytes": 102279,
+    "width": 206,
+    "height": 231,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:28Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 123350,
+      "sha256": "6f6a6b930777aa162db991008843f02d118c1d6480f36ec7aae5e80b0eb19705",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        55,
+        0,
+        913,
+        1024
+      ],
+      "uv": [
+        0.053711,
+        0.0,
+        0.945312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.121577
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 824248,
+      "sha256": "b68e0fc38ec157b6c122c86895d0ca420aa151752599ff97791a838d125da9c5",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        55,
+        0,
+        913,
+        1024
+      ],
+      "uv": [
+        0.053711,
+        0.0,
+        0.945312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.121577
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56924,
+      "sha256": "35198ad2081da4ce87279afc41ef8790671ef310c3a835f50c5e44e71da2da17",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        27,
+        0,
+        457,
+        512
+      ],
+      "uv": [
+        0.052734,
+        0.0,
+        0.945312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.12035
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    206,
+    231
+  ],
+  "job_id": "retail/power-pros-dock",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "title": "Charging cradle",
+    "note": null
+  }
+}

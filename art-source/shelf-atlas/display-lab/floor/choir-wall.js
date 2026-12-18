@@ -6,7 +6,7 @@ const keys=['#f63067','#ff762e','#ffd62d','#8eda35','#1cdcbc','#19aafd','#7864ff
 const [pink,orange,gold,,mint]=keys
 const {PI,sin,cos}=Math
 const packs=[
-  ['forecaster',.523,-.09],['hornwhisper',.56,-.3],['frostlung',.53,0],
+  ['forecaster',.523,.33],['hornwhisper',.56,-.3],['frostlung',.53,0],
   ['thunder_yob',.557,.08],['frostine',.563,-.21],['lagoon',.548,-.12],
   ['fulgur',.554,.13],['mistral',.578,.11],
 ]
@@ -55,9 +55,11 @@ function build({box,put,ball,art,logo,figure,label}){
     for(const s of [-1,1])box(x+s*.339,1.157,z-.326,.035,.692,.649,c)
     box(x,.859,z-.324,.712,.121,.665,c)
     box(x,1.522,z-.324,.712,.071,.665,c)
-    for(let j=-1;j<=1;j++)puff(x+j*.208,1.519,z,.278,.094+(j===0?.075:0),.073,foam)
+    // Leave room below the middle cloud for Forecaster's glass globe.
+    const globe=id==='forecaster',height=globe ? .113 : .169
+    for(let j=-1;j<=1;j++)puff(x+j*.208,1.519,z,.278,j ? .094 : height,.073,foam)
     logo('choir',x,.866,z+.016,.485,.149)
-    figure(id,x,.921,z-.31,size,a)
+    figure(id,globe ? x-.058 : x,.921,z-(globe ? .224 : .31),size,a)
   })
   ledge(1.728,.15,aqua)
   label('RAIN  BAND',-.718,1.633,1.447,0,1.723,.113,ink,milk)

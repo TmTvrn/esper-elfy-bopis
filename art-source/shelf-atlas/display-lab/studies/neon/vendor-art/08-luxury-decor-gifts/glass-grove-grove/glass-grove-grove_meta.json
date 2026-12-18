@@ -1,0 +1,22 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "glass-grove-grove",
+  "job_id": "retail/glass-grove-grove",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/glass-grove-grove.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/glass-grove/glass-grove-sign.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 627340,
+  "sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Pale powder-blue hanging square sign on a brass projecting bracket renders the exact flat side elevation of the assembled brass-branch reading lamp with faceted tips. Below on an oak-and-brass glass vitrine sits the illuminated assembled lamp alongside an open wooden builder's tray neatly displaying individual snap-on faceted translucent leaves, brass branch segments, threaded stems, and base, with an open reading book inside the vitrine. Crisp 'GLASS GROVE' lettering on window and plinth; all source metaphysical bookshop gibberish removed cleanly; zero humans, zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. A pale blue hanging square carries fine gold branches with facets at each tip. Sell a buildable reading light with translucent snap-on leaves. The projecting sign is a flat side view of the assembled lamp. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “GLASS GROVE”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

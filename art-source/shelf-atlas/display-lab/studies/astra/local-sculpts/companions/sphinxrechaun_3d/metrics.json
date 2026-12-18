@@ -1,0 +1,68 @@
+{
+  "id": "sphinxrechaun_3d",
+  "name": "The Riddlehoard",
+  "family": "parade",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "nodes": [
+    {
+      "name": "sphinxrechaun_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "sphinxrechaun_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2000488296151616,
+      0.0,
+      -0.499984740745262
+    ],
+    "max": [
+      0.2000488296151616,
+      0.9815973387859737,
+      0.500015259254738
+    ],
+    "dimensions": [
+      0.4000976592303232,
+      0.9815973387859737,
+      1.0
+    ]
+  },
+  "sites": [
+    {
+      "key": "decoder",
+      "name": "Puzzle Palace • Decoder tiles",
+      "level": 2,
+      "department": "45",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.396
+    }
+  ],
+  "original": {
+    "sha256": "be361dd0c1632db009dd9cc8ba9bbfb3d4622cca86de9a2cd7ecaf8c95a606ce",
+    "bytes": 183744,
+    "triangles": 9722,
+    "vertices": 10354,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "0680811e0b871969677c6ced167e008a8365f04bccbbc266bcafd6b067a9db35",
+    "bytes": 223160,
+    "triangles": 12153,
+    "vertices": 12424,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "d34645d81796db2324fabdd13bab817268e6d328c29e664eee9721dfd1970316",
+    "bytes": 216296,
+    "triangles": 11709,
+    "vertices": 12074,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

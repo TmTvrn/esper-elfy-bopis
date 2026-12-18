@@ -1,0 +1,26 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "case": "as-is",
+ "fill": "#3e2416",
+ "background": "#efe3c8",
+ "tracking": -0.01,
+ "lines": [
+  {
+   "text": "Cap",
+   "size": 130
+  },
+  {
+   "text": "Fizz",
+   "size": 130,
+   "gap": 4
+  }
+ ],
+ "name": "type",
+ "source": {
+  "board": "treats",
+  "proposed_use": "Cap Fizz",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.txt",
+  "notes": "Chunky hand-inked 1970s storybook letters in dark umber; Caladea Bold stands in for the custom face. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png."
+ }
+}

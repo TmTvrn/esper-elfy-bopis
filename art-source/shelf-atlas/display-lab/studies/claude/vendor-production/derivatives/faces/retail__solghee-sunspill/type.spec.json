@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  290,
+  330
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "SUNSPILL",
+   "x": 145,
+   "y": 252,
+   "size": 54.54545454545454,
+   "fill": "#4a2a1c",
+   "tracking": 0.01,
+   "fit": 210
+  },
+  {
+   "text": "Popcorn drizzle",
+   "x": 145,
+   "y": 283,
+   "font": "Inter",
+   "weight": 400,
+   "size": 20.63273727647868,
+   "fill": "#4a2a1c"
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/solghee-sunspill",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85"
+ }
+}

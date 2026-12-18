@@ -1,0 +1,39 @@
+{
+  "job_id": "retail/nutricoven-embercup",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e21ce95d1aba3a5f22e481c8214d3bfa17ed1cfd7d7d48ceb5778df0e996b198",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    478,
+    640
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t)",
+  "placement": {
+    "board": "vendors",
+    "note": null,
+    "title": "Embercup · everyday tin"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "tall gift tin wrap, unwrapped (steam motif)",
+  "unwrap": {
+    "cx": 1092,
+    "R": 236,
+    "b": 22,
+    "deg": 58,
+    "band": [
+      212,
+      852
+    ]
+  }
+}

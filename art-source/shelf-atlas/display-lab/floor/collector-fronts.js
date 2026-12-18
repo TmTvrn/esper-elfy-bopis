@@ -40,12 +40,15 @@ export function actions(kit){
     kit.box(side*2.962,1.792,.198,.15,.102,.094,base)
     box(0,1.812,0,.355,.199,.192,navy)
     box(0,1.729,.1,.363,.027,.02,lit)
-    box(0,1.914,0,.372,.042,.206,rim)
+    box(0,1.914,0,flame?.372:.451,.042,flame?.206:.402,rim)
     logo('heroes',0,1.824,.114,.344,.124)
-    // Leave space behind each figure for the tail and the breaking wave.
+    // The foam creature needs a deeper tray. Take the shield supports
+    // back to its rear corners and return the ends under the shield.
+    const post=flame?-.071:-.203
     for(const s of [-1,1]){
-      box(.159*s,2.214,-.071,.037,.578,.055,base)
-      box(.159*s,2.214,-.041,.019,.578,.012,rim)
+      box(.159*s,2.214,post,.037,.578,.055,base)
+      box(.159*s,2.214,post+.03,.019,.578,.012,rim)
+      if(!flame)box(.159*s,2.48,-.139,.037,.046,.166,base)
     }
     // Long asymmetric rays carry the insignia beyond the silhouette of
     // the case. Keep the lower half narrow for the original side cards.
@@ -76,12 +79,13 @@ export function actions(kit){
       for(const s of [-1,1]){
         for(let j=0;j<4;j++){
           const d=.08-.014*j
-          bead(s*(.128+.012*j),1.967+j*.079,.073,d,d,d,j%2?ice:aqua)
+          bead(s*(.221+.011*j),1.965+j*.079,-.095,d*.81,d*.81,d*.81,j%2?ice:aqua)
         }
       }
-      figure('spume',-.022,1.951,-.028,.398,.311)
+      figure('spume',-.005,1.952,.009,.398,.311)
     }
-    pad(0,1.941,0,.273,.021,.206,lit)
+    if(flame)pad(0,1.941,0,.273,.021,.206,lit)
+    else box(0,1.941,0,.424,.022,.387,lit)
   }
 }
 
@@ -214,7 +218,8 @@ export function softVinyl(kit){
     logo('vinyl',0,1.698,.193,.405,.133)
     bead(0,1.829,.018,.421,.174,.366,rim)
     pad(0,1.89,.018,.467,.047,.389,ivory)
-    pad(0,1.918,.018,.41,.018,.343,base)
+    // Both pod lips extend under the outer toes of their samples.
+    pad(0,1.918,.058,.525,.018,.47,base)
     // The lid is hinged upright behind the sample, like a bright halo.
     const hinge=-.139*side
     box(hinge,1.941,-.166,.126,.047,.152,base)
@@ -232,7 +237,7 @@ export function softVinyl(kit){
       const a=i*.36
       ball(hinge+.224*sin(a),2.206+.252*cos(a),-.159,.037,i%2?ivory:gold)
     }
-    figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?.112:-.212)
+    figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?-.3:-.212)
   }
 }
 
@@ -241,10 +246,12 @@ export function softVinyl(kit){
 export function collectors(kit){
   for(const side of [-1,1]){
     const left=side<0,velvet='#9d1236',shade='#50102e',teal='#164859',glint='#fb635d'
-    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.619,.084,-side*.57)
+    // Set the sun stage farther back to clear the aisle with its wide apron.
+    const recess=left ? 0 : .14
+    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.619,.084-recess,-side*.57)
     const sky=left?'#3b2460':teal
-    kit.box(side*2.891,1.035,.173,.275,.094,.218,shade)
-    kit.box(side*2.931,2.453,.162,.208,.081,.106,brass)
+    kit.box(side*2.891,1.035,.173-recess,.275,.094,.218,shade)
+    kit.box(side*2.931,2.453,.162-recess,.208,.081,.106,brass)
     // Turned drops finish the underside like the bells of a fool's cap.
     put('spire',0,.914,.004,.681,.233,.384,velvet,PI)
     pad(0,.848,.004,.198,.037,.132,gold)
@@ -291,16 +298,18 @@ export function collectors(kit){
     logo('cabinet',0,2.483,.125,.594,.207)
     if(left){
       pad(0,1.326,.075,.38,.114,.263,brass)
-      pad(0,1.385,.075,.416,.03,.285,gold)
-      figure('stitchmirth',-.017,1.4,.108,.611,-.127)
+      // Move the ruff and striped breeches clear of the left tassel.
+      pad(0,1.385,.079,.451,.03,.33,gold)
+      figure('stitchmirth',.005,1.4,.133,.611,-.127)
     }else{
       pad(0,1.377,.049,.431,.216,.33,shade)
       for(let i=-2;i<=2;i++){
         const a=i*.543
         put('gem',.207*sin(a),1.374,.056+.161*cos(a),.067,.139,.023,i%2?scarlet:gold,0,a)
       }
-      pad(0,1.482,.049,.48,.037,.361,gold)
-      figure('lurkgrin',0,1.501,.117,.526,-.13)
+      // The crouched figure rests on its hands as well as its feet.
+      box(0,1.482,.19,.59,.038,.438,gold)
+      figure('lurkgrin',0,1.501,.156,.526,-.13)
     }
   }
 }

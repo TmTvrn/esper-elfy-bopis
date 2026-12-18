@@ -159,7 +159,7 @@ export function createAim(extras=[]){
           if(entry.seen===generation)continue
           entry.seen=generation
           const {mesh,bounds,center,nx,nz}=entry
-          if((!mesh.visible&&!beforeRender)||(x-center.x)*nx+(z-center.z)*nz<=0||
+          if((!beforeRender&&(!mesh.visible||mesh.parent?.visible===false))||(x-center.x)*nx+(z-center.z)*nz<=0||
             !ray.intersectsBox(bounds)||bounds.distanceToPoint(ray.origin)>Math.min(best,entry.limit))continue
           if(!prepared){screens.prepare(ray.origin);prepared=true}
           if(screens.hides(ray.origin,bounds))continue

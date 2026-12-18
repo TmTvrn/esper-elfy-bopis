@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Zoom kin HOVER SCOOTER",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "ce76e54a8d367bfd15600b9c669f588744e6fccc42a16a36547435e9ae3dc96f",
+    "bytes": 2267069,
+    "width": 1774,
+    "height": 887,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:33Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 111510,
+      "sha256": "27b5ebe19f20f9e1ed3d398eaa4cef9229759d015e0a558e9cde322ba3db5b2e",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 726157,
+      "sha256": "7c4a1c5a1fe35520e89cca5ca3150a8b1ba5d77971c9e340c7f531b29634bad1",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 31454,
+      "sha256": "10b28f13aef1faa393bd8eae433cfe25960acd71356e574562c6a637a35394f3",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        0,
+        512,
+        256
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    }
+  ],
+  "job_id": "gear/zoomkin-hover-scooter",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__zoomkin-hover-scooter/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

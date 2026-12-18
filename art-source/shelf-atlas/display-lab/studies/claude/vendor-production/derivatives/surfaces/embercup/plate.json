@@ -1,0 +1,102 @@
+{
+ "slug": "embercup",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "5",
+  "slug": "embercup",
+  "parent": "retail/nutricoven-embercup",
+  "aspect": "1:1",
+  "application": "Cocoa lid",
+  "illustration": "Draw a squat copper pot with exactly three distinct curls of golden steam. Let each handle curl back into the bowl. Hammered copper glints over the darkest oxblood enamel. Keep the pot comfortably inside the disc."
+ },
+ "parent_job": "retail/nutricoven-embercup",
+ "template": "round",
+ "size_mm": [
+  95.0,
+  95.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup (dieline.json:circ, dieline.json:h, dieline.json:dia)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc",
+  "sha256": "2eee6ca1bc83b2399da0bbab98c2d7755bf77eea16cf26f50bbc6f003906aa54",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  963,
+  963
+ ],
+ "px_per_mm": [
+  10.1368,
+  10.1368
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  963,
+  963
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (10.139 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/metadata.json",
+  "metadata_sha256": "3a58b909224cde1013bce837fc47dd5dfc7416f2b6235104d01f16df73022686",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+  "input_sha256": "e21ce95d1aba3a5f22e481c8214d3bfa17ed1cfd7d7d48ceb5778df0e996b198",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "2eee6ca1bc83b2399da0bbab98c2d7755bf77eea16cf26f50bbc6f003906aa54",
+  "our_sha256": "2eee6ca1bc83b2399da0bbab98c2d7755bf77eea16cf26f50bbc6f003906aa54",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/prompt.txt",
+  "prompt_sha256": "65006deffaa7de2751546888b9c6cf2d45c8c167d07f0f4cc14b6877fcfd2fdd",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nDraw a squat copper pot with exactly three distinct curls of golden steam. Let each handle curl back into the bowl. Hammered copper glints over the darkest oxblood enamel. Keep the pot comfortably inside the disc.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py embercup --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg --branch neon/vendor-art --commit e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/mark-small.png",
+  "sha256": "99ca7bb64c8302d0aea707691a1405e2cb47d069fadeac6ffb69d30d588deaec",
+  "commit": "87a8e8cbc3be18fd53024211cb65a57a4016bb4c"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 10.611 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "963x963 px at source resolution (trim rendered at the master resolution on the plate (10.139 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:12:32Z",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/embercup/master-uncut.jpg",
+  "sha256": "2eee6ca1bc83b2399da0bbab98c2d7755bf77eea16cf26f50bbc6f003906aa54",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
+ }
+}

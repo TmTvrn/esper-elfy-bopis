@@ -1,0 +1,11 @@
+{
+  "job_id": "gear/chargepoint-mini-packs",
+  "brand": "Voltwink",
+  "product": "Power Duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.svg",
+  "note": "live text (Inter Display Black Italic / ExtraBold); the I-bolt and spark exist only in the outlined and mark files",
+  "rename_note": "Renamed from the reference name (archive: derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/) to Voltwink, product Power Duo (Astra, issue #1, 00:15 and 00:17). Job id and master provenance unchanged.",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py",
+  "regenerate": "VP_MASTERS=<checkout of codex/vendor-production> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py",
+  "status": "ready"
+}

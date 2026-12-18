@@ -68,7 +68,7 @@ export function stitchEnd(kit){
   box(x,1.111,.247,.594,.089,.39,rose)
   box(x,1.142,.276,.613,.046,.434,apricot)
   for(let i=-2;i<=2;i++)put('bead',x+i*.112,1.102,.46,.132,.106,.079,i%2?cream:coral)
-  figure('strawhollow',x,1.165,.301,.532,.031)
+  figure('strawhollow',x,1.165,.35,.532,.031)
   // A spool and a loop of unspooling thread bridge the two cubbies.
   spool(.145,.502,.407,.163,.154,.331,[rose,berry],9)
   const loop=[[.207,.725,.44],[.245,.812,.448],[.22,.886,.45],[.139,.889,.452],
@@ -117,7 +117,7 @@ export function nurseryEnd(kit){
   for(const [x,y,X,Y] of limbs)stick(x,y,X,Y,.127,.081,bark)
   for(const [x,y,k,a,c] of [[-.76,1.577,.811,-.749,jade],[-.663,1.634,.957,.69,apple],
     [-.387,1.625,.791,-1.004,mint],[-.178,1.657,.705,.682,jade],
-    [.156,1.587,.619,-.879,apple],[.37,1.622,.913,1.122,jade],
+    [.217,1.587,.619,-.879,apple],[.37,1.622,.913,1.122,jade],
     [.678,1.659,.966,-.788,apple],[.765,1.507,.889,.521,mint]])
     leaf(x,y,.214,k,a,c)
   logo('hatch',0,1.893,.391,1.395,.438)
@@ -127,13 +127,15 @@ export function nurseryEnd(kit){
   }
   stick(.535,1.439,.535,1.617,.252,.016,jade)
   figure('brood_pod_3d',.535,1.282,.253,.184,-.18)
-  // Yolk hatches on the moss between the cradles, above the Enchanted Egg cartons.
-  figure('yolk',.067,.623,.3,.22,0)
+  // Yolk sits forward of the cocoon, above the Enchanted Egg cartons.
+  put('rod',.067,.611,.416,.253,.024,.233,apple)
+  figure('yolk',.067,.623,.416,.22,0)
   // A silk cradle with a ring of hanging starlight around the wings.
   const cocoon=.074
   oval(cocoon,1.161,.061,.39,.924,.038,haze)
-  put('rod',cocoon,1.588,.199,.019,.145,.019,yellow)
-  put('rod',cocoon,1.609,.162,.035,.106,.035,wood,pi/2)
+  // Both antennae turn back into the brass tip beneath the branch.
+  put('rod',cocoon+.007,1.583,.221,.026,.082,.026,yellow)
+  put('rod',cocoon+.007,1.609,.171,.035,.136,.035,wood,pi/2)
   figure('chrysalis',cocoon,.749,.21,.793,.05)
   for(const s of [-1,1]){
     leaf(cocoon+s*.129,.837,.168,.662,s*.566,jade)

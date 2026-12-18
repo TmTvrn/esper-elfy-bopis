@@ -1,0 +1,12 @@
+BREAK / FORM DROP WALL
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for BREAK / FORM DROP WALL (gear/break-form-block-wall), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Make one 3:2 landscape package front for a build-and-topple toy. Reproduce the first image’s squat, interlocking BF as the assembled toy itself. The B is a block wall of lightly speckled concrete-gray molded pieces with two broad openings. Build the adjoining F in graphite with a brushed finish. Follow the zigzag join with an unmistakable orange line running through the full depth of the wall. Give the blocks softly rounded edges, shallow registration pegs and matching holes for repeated assembly.
+
+Show one compact, chunky orange excavator at the right. Its articulated arm reaches forward to press a protruding orange release tab at the joint. Catch the instant the upper corner of the B tips outward to reveal the pegs. Keep both letters legible. Repeat the second reference’s orange slash in a narrow diagonal panel at left with a small, clean silhouette of the intact wall. Use low raking light so the textures read clearly at toy scale. Separate the charcoal work surface from a warm gray paper background.
+
+Place “BREAK / FORM” across the foot in heavy black stencil type with an orange slash, then “DROP WALL” beneath in smaller orange capitals. Output the flat print face edge to edge. Omit people, real demolition sites, dust clouds, service language, extra text and web controls.

@@ -1,0 +1,16 @@
+BOPIS • Playsets • 24 Veyr Phase Core
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+An opulent artist-painted full-bleed front panel for a collectible alien vehicle upgrade. Single flat 3:2 print, no mockup, windows, rules or margins. The hero product in the lower left foreground is a tactile toy power key, the size of a palm. A hefty disc with thick gear-like thumb notches, left half grainy cast graphite and right half brushed moon silver. A hot amber S-shaped seam glows where they twist together, two small engraved gold alignment marks meet at its rim. Show its chunky keyed plug underneath. In the upper right middle distance, nearly straight-on, a miniature wheel-free hover rover crowns a rippling obsidian ridge. Its gunmetal face is an open span between exactly TWO huge amber iris rings around dark projector pupils, under swept satin brows with fine gold edges. Two saffron seats inside a thick black roll hoop, four broad low lift pads. Each eye projects a single distinct amber light pool on the glossy ridge in front of it. No other lamps. An elegant reflected amber S on the ridge quietly links rover and power key. Ink-indigo night with a slender turquoise eclipsed moon, a few pierced monoliths suspended in deep haze. Sumptuous precise hobby-kit airbrush on dark board, etched sparkle accents and razor-thin gold reflections, heroic large shapes. Title upper left VEYR in slanted beveled silver above PHASE CORE in condensed warm gold. That is all the copy. No people, recognizable animals, beaks, feathers, wheels, wrench, grille, flames, commercial car marks, extra lights, cables, diagram arrows or panel divisions.
+
+Source note
+The split gear suggests the power key. Veyr’s amber eyes stay the only headlights, as in the Scout product cutout.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/fuzion-phase-core.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/night-owl-veyr-scout.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fuzion/fuzion-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/night-owl/night-owl-logo.png

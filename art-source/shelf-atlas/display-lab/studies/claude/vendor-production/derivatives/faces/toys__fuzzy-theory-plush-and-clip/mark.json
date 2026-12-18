@@ -1,0 +1,57 @@
+{
+ "job_id": "toys/fuzzy-theory-plush-and-clip",
+ "title": "Plush and pocket twin",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+ "output_size": [
+  224,
+  361
+ ],
+ "kind": "mark",
+ "mark": "bag charm creature with clasp",
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+ "source_rect_xywh": [
+  778,
+  360,
+  222,
+  372
+ ],
+ "method": "tools/cutout.py grabcut",
+ "cutout_report": {
+  "mode": "grabcut",
+  "alpha_coverage_pct": 39.2,
+  "halo_ratio": 0.146,
+  "confidence": 0.624
+ },
+ "cutout_params": {
+  "feather": 0.7,
+  "pad": 16,
+  "rect": null,
+  "holes": "auto",
+  "tol": 0.0,
+  "min_speck": 48,
+  "shadow": "drop",
+  "choke": 0
+ },
+ "tool": "tools/workers/w9/facekit.py",
+ "notes": null,
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

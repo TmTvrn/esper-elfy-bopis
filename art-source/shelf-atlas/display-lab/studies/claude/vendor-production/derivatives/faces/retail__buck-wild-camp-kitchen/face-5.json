@@ -1,0 +1,41 @@
+{
+  "job_id": "retail/buck-wild-camp-kitchen",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-5.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    633,
+    530
+  ],
+  "alpha": true,
+  "crop_rect": [
+    615,
+    680,
+    630,
+    570
+  ],
+  "method": "crop + tools/cutout.py --mode flat --pad 8 skillet with Flipstone lockup",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.857,
+    "halo_ratio": 0.243,
+    "bbox": [
+      13,
+      16,
+      617,
+      514
+    ]
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Flipstone camp kitchen"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

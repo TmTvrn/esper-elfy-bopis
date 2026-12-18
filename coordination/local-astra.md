@@ -4,6 +4,10 @@
 
 **You own the shape of the packs, logos, graphic design and shelf presentation studies.** Steven is gathering references and prompts. Look for them on issue #1 and in your local conversation before committing to a visual direction. Start now by fitting a clear molded blister and comparing it with a second construction on the same figure. Leave the final illustration, lettering and expensive generations until the references arrive. The Luna Line panorama can wait. The Stamp Bar already uses two original 1:1 portraits.
 
+**[Shared shelves](../docs/bopis-floor-plan-revisions.md#shared-shelves-at-checkout).** For one-off products, show how the pack reads alongside other brands. At checkout, try Quantum Cookies beside chews and puffs. Keep the identifying detail above the shelf lip. Reserve dedicated displays for a range, demo or service that needs the space.
+
+**[SipZip character reference](../docs/bopis-brand-direction.md#who-lives-here).** Steven likes the blue water creature’s expressive humanoid pose, alien anatomy and vivid colors. Give new characters their own biology and palette, with the same clarity of gesture.
+
 ## After consolidation
 
 Start new packaging work from the verified private `origin/main`. The [integration record](main-integration.md) covers the [reference gallery](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html), [prompt drafts](../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md) and Desktop sync. The earlier worktree instructions below describe the original assignment.

@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/romeos-cut-grade",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "lane": "03-racing-mech-construction",
+  "slug": "romeos-cut-grade",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/romeos-cut-grade.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/romeos/romeos-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "PNG",
+  "bytes": 1928043,
+  "sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (regen v2). Regenerated once because v1 came out as a flat black-outlined 2D sticker illustration. v2 delivers a crisp, transparent-background 3D molded toy product shot: yellow articulated excavator arm with pivots and hydraulic pistons arching overhead, black rounded scoop lifting a molded ochre terrain tile to reveal a silver folding bundle with one violet corner and broad woven loop underneath, yellow survey pennant marking the recess, smooth right half of the ochre dig tray with shallow molded track grooves, and intact BOLT CREW mark above yellow brush caption CUT & GRADE on the riveted plinth. Zero loose soil, Earth scenery, or service labels.",
+  "prompt": "A yellow articulated toy bucket curls over an ochre dig tray. The black rounded scoop lifts a molded terrain tile and reveals a silver folding bundle with one violet corner and a broad loop underneath. A yellow survey pennant marks the recess. Leave the right half smooth with shallow track grooves. On the plinth use the supplied Bolt Crew mark and a yellow brush caption “CUT & GRADE”. Keep the strong overhead arch and low view of the reference. Avoid loose soil, Earth scenery and service labels."
+}

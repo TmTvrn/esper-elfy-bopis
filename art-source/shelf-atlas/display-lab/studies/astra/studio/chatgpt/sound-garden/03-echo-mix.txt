@@ -1,0 +1,13 @@
+Create a single square photoreal studio photograph of a complete unopened toy package. An eccentric compact effects controller for an alien tabletop synthesizer fits beneath a custom clear formed blister on one charcoal hanging card. An almost frontal view with slight right-hand depth, soft rim lighting revealing the molded shell, subtle contact shadow on a cool slate tabletop. Give the whole card breathing room, including its die-cut sound-wave shoulder and real retail hang slot. Make the tactile hardware almost leap out of its packaging.
+
+Translate the wide hardware badge at the top of reference image 1 into one actual palm-sized control deck. Match the big panel at lower right in image 2 for scale and depth of the brushed steel. Use soft rounded corners, a black left inset with precisely three short horizontal cyan bars stacked vertically and one large tactile knurled silver dial. At right put a recessed glossy black meter with two distinct columns of bars, three blue on the left and two orange on the right, beside one circular amber power switch. Keep the display glare-free. An inlaid light pipe starts cobalt at the upper edge, dives past the dial and curls into tangerine near the lower right. The dial blends the two colours. Below the deck in its own snug blister channel curl a single short, flexible lime green audio lead. One end emerges from the controller, the other ends in one chunky silver and black snap plug with purple collars, styled after the cable fitting along the bottom of image 3. Give the clear shell convincing molded ridges at the reliefs of the plug and dial. No other components.
+
+Two precise inscriptions only. Center “Fix & Flow” above the window, reproducing the bold forward-leaning graphite Fix, orange ampersand, cobalt Flow and thin silver edges from image 1. Center “ECHO MIX” in compact silver capitals below the window. Omit all subtitles, source slogans, extra words, brand names, badges and small print. Discard every web layout and source photograph. No people, hands, tools, appliances, laptops, UI or busy backgrounds.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Draft · packaging/prompts/gear/fix-flow-effects-dial.txt
+Local art reference · packaging/references/fix-flow/fix-flow-logo.png
+Local art reference · packaging/references/fix-flow/fix-flow-scene.png
+Local art reference · packaging/references/patchbay/patchbay-scene.png

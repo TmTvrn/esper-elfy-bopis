@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="321.0mm" height="118.06mm" viewBox="-15.0 -15.0 321.0 118.06">
+<title>Sapstone broth · flat · provisional size · game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.0" y="-15.0" width="321.0" height="118.06" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <rect x="-3.00" y="-3.00" width="41.38" height="68.00" fill="#ece0c6"/>
+  <rect x="32.38" y="-3.00" width="76.75" height="68.00" fill="#ece0c6"/>
+  <rect x="103.12" y="-3.00" width="76.75" height="68.00" fill="#ece0c6"/>
+  <rect x="173.88" y="-3.00" width="76.75" height="68.00" fill="#ece0c6"/>
+  <rect x="244.62" y="-3.00" width="41.38" height="68.00" fill="#ece0c6"/>
+  <image id="face" x="98.20" y="0.00" width="86.58" height="62.00" preserveAspectRatio="none" href="../../../faces/retail__sap-soil-kiosk/face.png"/>
+  <image id="type" x="39.91" y="18.60" width="54.76" height="24.80" href="../../../faces/retail__sap-soil-kiosk/type-outlined.svg"/>
+  <text id="copy" x="215.71" y="13.00" font-family="Inter, sans-serif" font-size="5.00" fill="#1f241b" text-anchor="middle"><tspan x="215.71" dy="0.00">A savory sipping</tspan><tspan x="215.71" dy="6.25">broth from the</tspan><tspan x="215.71" dy="6.25">woodland tasting</tspan><tspan x="215.71" dy="6.25">cabin. Warm a cup and</tspan><tspan x="215.71" dy="6.25">sip slowly.</tspan></text>
+  <text id="size" x="215.71" y="53.00" font-family="Inter, sans-serif" font-size="3.00" fill="#1f241b" text-anchor="middle">Provisional size: jar 90 mm across, label 62 mm tall (game mm)</text>
+</g>
+<g id="dieline-layers">
+
+
+
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="294.00,65.00 -3.00,65.00 -3.00,-3.00 294.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="25.38" height="52.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="40.38" y="5.00" width="60.75" height="52.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="111.12" y="5.00" width="60.75" height="52.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="181.88" y="5.00" width="60.75" height="52.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="252.62" y="5.00" width="25.38" height="52.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="283.00,0.00 291.00,0.00 291.00,62.00 283.00,62.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M291.00,62.00 L0.00,62.00 L0.00,0.00 L291.00,0.00 L291.00,62.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="35.38,0.00 35.38,62.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="106.12,0.00 106.12,62.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="176.88,0.00 176.88,62.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="247.62,0.00 247.62,62.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="88.15" style="font-family:sans-serif;font-size:4.37px;fill:#333">Sapstone broth · provisional</text>
+  <text x="-11.00" y="93.60" style="font-family:sans-serif;font-size:4.37px;fill:#333">circumference=283.0 H=62.0 dia=90.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="99.06" style="font-family:sans-serif;font-size:4.37px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</g>
+</svg>

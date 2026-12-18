@@ -1,0 +1,100 @@
+{
+  "id": "bulwark_3d",
+  "name": "The Bulwark",
+  "family": "hollow",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "bob": 0,
+    "lean": -0.3387854840370212,
+    "lights": 0,
+    "aim": {
+      "tip": [
+        44,
+        79.49511740911527
+      ],
+      "deg": -13.262206477211844
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -29.462254630941104,
+      0,
+      -28.984866076436994
+    ],
+    "hi": [
+      45.11188472802817,
+      116.9509998794527,
+      28.349006575149577
+    ],
+    "origin": [
+      7.824815048543535,
+      0,
+      -0.31792975064370843
+    ],
+    "scale": 116.9509998794527
+  },
+  "nodes": [
+    {
+      "name": "bulwark_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "bulwark_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.31882686849574265,
+      0,
+      -0.24512466811120945
+    ],
+    "max": [
+      0.31882686849574265,
+      1,
+      0.24512466811120945
+    ],
+    "dimensions": [
+      0.6376537369914853,
+      1,
+      0.4902493362224189
+    ]
+  },
+  "sites": [
+    {
+      "key": "robotShop",
+      "name": "Robot Commander • Workshop",
+      "level": 1,
+      "department": "05",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.595
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "69f615f8ff3c035c49bd604029f9bca3c647c6f15d81a92a0041225dcb14e162",
+    "bytes": 57608,
+    "vertices": 3185,
+    "triangles": 3040,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "7e309674ec4c23d650540c19d8715d6ea840fc1731d34adce2851601b1a3f914",
+    "bytes": 73644,
+    "vertices": 4154,
+    "triangles": 3770,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "423afc469b4913abf6cf732ab1f2230d3b5948c612011cd112d24c21ac8c4a7f",
+    "bytes": 71996,
+    "vertices": 4067,
+    "triangles": 3669,
+    "shellTriangles": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark-small-outlined.svg",
+  "output_size": [
+    874.95,
+    281.3
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Charmstorm",
+    "STUDIO"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark-small-spec.json",
+  "spec_sha256": "8c1c8ae6c77d37795966868dab415ba9df91557197123c8e8ecb51418204ded5",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "827ce97fcb5b0e7be57173bb200d37a21dbd0a7f36e25c5d4946a7b3e56d5681",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "ea71bdb404f2a0dc7a547ad462d0a000fa0516f6e5329d0dbd9b91259d6e4e90",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Charmstorm Studio",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Bead-sticker wordmark is illegible and flat in gray at one facing."
+}

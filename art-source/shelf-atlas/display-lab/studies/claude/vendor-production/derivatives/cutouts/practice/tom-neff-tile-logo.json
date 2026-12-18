@@ -1,0 +1,65 @@
+{
+  "name": "tom-neff-tile-logo",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, white",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tom-neff-tile/tom-neff-tile-logo.png",
+    "commit": "561376e35db3a952e2ba42e403fb8c75ae6a03d1",
+    "sha256": "a6986f6e13d117e2df24e0590301956efbdf00523c6b77a6cbf0d61b5df793f4",
+    "width": 1187,
+    "height": 1254
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/tom-neff-tile-logo.png",
+    "width": 1187,
+    "height": 1266,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16"
+    ]
+  },
+  "report": {
+    "bbox": [
+      15,
+      7,
+      1155,
+      1234
+    ],
+    "background": {
+      "rgb": [
+        246,
+        254,
+        254
+      ],
+      "noise_p90": 0.89,
+      "ring_px": 18,
+      "ring_outlier_fraction": 0.025
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 89,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 77.07,
+    "fringe_score": 233.75,
+    "halo_ratio": 0.284,
+    "soft_edge_ratio": 1.73,
+    "touches_border": false,
+    "confidence": 0.853
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

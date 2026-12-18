@@ -1,0 +1,19 @@
+{
+  "lane": "05-adventure-tools-music",
+  "slug": "echo-pulse-makers",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/echo-pulse-makers.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/echo-pulse/echo-pulse-drum.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 665306,
+  "sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved after 1 regeneration (v1 had background 'BUY ONLINE - PICK UP HERE' service signage and literal 'LIGHT TICK'/'LOW BOOM' drum labels). Saved v2 keeps the weathered parchment wave drum in its wooden tabletop cradle with laced rim, ink-blue wave curl, three clear visual arc playing zones along the crest, tethered red felt striker, and three-dot rhythm kraft hangtag; only text anywhere in frame is crisp 'ECHO PULSE'. Zero service copy, zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Keep the weathered parchment circle, ink-blue curl and little tethered red striker. Trace three playing zones along the crest of a wave. Near the edge a tap makes a light tick. The center is a low boom. Use three dots on the tag to invite a rhythm. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “ECHO PULSE”. Remove source taglines, stray type, service copy, Earth mascots and health claims. Strict QA fix: no background signs or wall text anywhere (no \"buy online\" or \"pick up\" signage), and do not print \"light tick\" or \"low boom\" on the drum—show the three playing zones purely through visual stitched/inked wave markings so the only text anywhere in the entire photograph is \"ECHO PULSE\"."
+}

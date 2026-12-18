@@ -1,0 +1,338 @@
+{
+ "job_id": "gear/bloblight-lamp-pair",
+ "title": "Two pools of light",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/mark.png",
+ "output_size": [
+  334,
+  376
+ ],
+ "kind": "mark",
+ "mark": "amber lamp body",
+ "mark_params": {
+  "rect": [
+   300,
+   360,
+   335,
+   335
+  ],
+  "mode": "sat",
+  "s_min": 90,
+  "v_min": 150,
+  "h_range": [
+   3,
+   32
+  ],
+  "hole_max": 0.03
+ },
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+ "source_rect_xywh": [
+  300,
+  360,
+  335,
+  335
+ ],
+ "method": "cv2.grabCut seeded from a hand-traced polygon (GC_INIT_WITH_MASK: outside dilated polygon = bg, inside eroded polygon = sure fg, 4 px band probable), 1 px choke, 0.7 px feather",
+ "cutout_report": null,
+ "cutout_params": null,
+ "tool": "tools/workers/w9/facekit.py",
+ "notes": null,
+ "seed_poly": [
+  [
+   470,
+   372
+  ],
+  [
+   525,
+   377
+  ],
+  [
+   570,
+   400
+  ],
+  [
+   595,
+   430
+  ],
+  [
+   605,
+   480
+  ],
+  [
+   605,
+   550
+  ],
+  [
+   617,
+   590
+  ],
+  [
+   618,
+   630
+  ],
+  [
+   605,
+   660
+  ],
+  [
+   580,
+   680
+  ],
+  [
+   552,
+   690
+  ],
+  [
+   552,
+   720
+  ],
+  [
+   540,
+   731
+  ],
+  [
+   390,
+   731
+  ],
+  [
+   377,
+   720
+  ],
+  [
+   377,
+   690
+  ],
+  [
+   340,
+   680
+  ],
+  [
+   310,
+   660
+  ],
+  [
+   301,
+   620
+  ],
+  [
+   304,
+   570
+  ],
+  [
+   330,
+   520
+  ],
+  [
+   350,
+   475
+  ],
+  [
+   375,
+   430
+  ],
+  [
+   410,
+   395
+  ],
+  [
+   445,
+   377
+  ]
+ ],
+ "seed_band_px": 4,
+ "seed_holes": [
+  [
+   [
+    522,
+    526
+   ],
+   [
+    520,
+    540
+   ],
+   [
+    515,
+    553
+   ],
+   [
+    507,
+    564
+   ],
+   [
+    496,
+    573
+   ],
+   [
+    483,
+    578
+   ],
+   [
+    470,
+    580
+   ],
+   [
+    457,
+    578
+   ],
+   [
+    444,
+    573
+   ],
+   [
+    433,
+    564
+   ],
+   [
+    425,
+    553
+   ],
+   [
+    420,
+    540
+   ],
+   [
+    418,
+    526
+   ],
+   [
+    420,
+    512
+   ],
+   [
+    425,
+    499
+   ],
+   [
+    433,
+    488
+   ],
+   [
+    444,
+    479
+   ],
+   [
+    457,
+    474
+   ],
+   [
+    470,
+    472
+   ],
+   [
+    483,
+    474
+   ],
+   [
+    496,
+    479
+   ],
+   [
+    507,
+    488
+   ],
+   [
+    515,
+    499
+   ],
+   [
+    520,
+    512
+   ]
+  ]
+ ],
+ "force_fg": [
+  [
+   [
+    470,
+    382
+   ],
+   [
+    560,
+    405
+   ],
+   [
+    595,
+    470
+   ],
+   [
+    598,
+    560
+   ],
+   [
+    608,
+    630
+   ],
+   [
+    560,
+    675
+   ],
+   [
+    400,
+    678
+   ],
+   [
+    320,
+    650
+   ],
+   [
+    312,
+    580
+   ],
+   [
+    350,
+    480
+   ],
+   [
+    400,
+    410
+   ]
+  ]
+ ],
+ "force_bg": null,
+ "crop_box_xywh": [
+  293,
+  365,
+  334,
+  376
+ ],
+ "cleanup": {
+  "worker": "W14",
+  "tool": "tools/workers/w14/fix.py",
+  "note": "Hand-traced lamp with its bronze base and the full glowing inner rim; only the open centre is punched (ellipse).",
+  "previous": {
+   "method": "HSV saturation mask, holes filled, largest components",
+   "status": "ready",
+   "source_rect_xywh": [
+    300,
+    360,
+    335,
+    335
+   ]
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/fix.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+ },
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 624.45 421.2" width="624.45" height="421.2">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="133.3" text-anchor="middle" xml:space="preserve">Snugbug</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="298.21" text-anchor="middle" xml:space="preserve">Home</text>
+<text id="type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="700" x="312.22" y="360.8" text-anchor="middle" xml:space="preserve">Pillow Forts</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#283c74" stroke="#283c74" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#6c8a52" stroke="#6c8a52" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#c9a23a" stroke="#c9a23a" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>

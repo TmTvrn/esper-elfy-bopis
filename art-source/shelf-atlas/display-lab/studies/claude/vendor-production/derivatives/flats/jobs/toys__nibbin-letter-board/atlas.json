@@ -1,0 +1,233 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__nibbin-letter-board/dieline.json",
+   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__nibbin-letter-board/flat.svg",
+   "sha256": "eace02f9beca7862c2aea48194a1a1669a1006a87bc241d5cb3a48d46831dabb",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+   "sha256": "690871f7bd0846ead8c5e4d461950a2fd90a7b04e1a3ecb2f18b2153e9fee2d3",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face.png",
+   "sha256": "3c6d365706d87f451ae99f7a629912f61620d2f3b9e7d90eff34e0927e5829aa",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__nibbin-letter-board/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "08afd2b907ad3861d86d8d4efa01d43efeb829d60fec9237f42ab2456d5241b1",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5983,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.598 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.181152,
+    0.423828
+   ],
+   "uv_gl": [
+    0.003906,
+    0.576172,
+    0.181152,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    387,
+    8,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.188965,
+    0.003906,
+    0.51416,
+    0.423828
+   ],
+   "uv_gl": [
+    0.188965,
+    0.576172,
+    0.51416,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1069,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.521973,
+    0.003906,
+    0.699219,
+    0.423828
+   ],
+   "uv_gl": [
+    0.521973,
+    0.576172,
+    0.699219,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    884,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.431641,
+    0.329102,
+    0.851562
+   ],
+   "uv_gl": [
+    0.003906,
+    0.148438,
+    0.329102,
+    0.568359
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.336914,
+    0.431641,
+    0.662109,
+    0.608887
+   ],
+   "uv_gl": [
+    0.336914,
+    0.391113,
+    0.662109,
+    0.568359
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.669922,
+    0.431641,
+    0.995117,
+    0.608887
+   ],
+   "uv_gl": [
+    0.669922,
+    0.391113,
+    0.995117,
+    0.568359
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 417,
+   "H": 538,
+   "D": 227,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 158.9,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "derivatives/flats/jobs/toys__nibbin-letter-board/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__nibbin-letter-board/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "derivatives/flats/jobs/toys__nibbin-letter-board/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:42:42Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__nibbin-letter-board --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

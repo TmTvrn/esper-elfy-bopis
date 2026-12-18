@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/solbird-grove",
+ "kind": "decal",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__solbird-grove.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.png",
+   "sha256": "42129722f43fd49bd191b435e7bf59f0a98e47f2bf888d6f67cb9c32e667568a"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.json",
+   "sha256": "46d4b048c8671e104a0aa80b08b09495fc1c544a3407b571ef4e5a5f06af9e83"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

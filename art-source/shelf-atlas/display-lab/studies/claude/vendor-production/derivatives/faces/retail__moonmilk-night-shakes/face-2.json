@@ -1,0 +1,99 @@
+{
+  "job_id": "retail/moonmilk-night-shakes",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    207,
+    94
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      613.0,
+      552.0
+    ],
+    [
+      820.0,
+      552.0
+    ],
+    [
+      820.0,
+      646.0
+    ],
+    [
+      613.0,
+      646.0
+    ]
+  ],
+  "crop_polygon": [
+    [
+      613,
+      563
+    ],
+    [
+      650,
+      557
+    ],
+    [
+      690,
+      553
+    ],
+    [
+      720,
+      552
+    ],
+    [
+      760,
+      553
+    ],
+    [
+      795,
+      557
+    ],
+    [
+      820,
+      563
+    ],
+    [
+      803,
+      640
+    ],
+    [
+      770,
+      643
+    ],
+    [
+      740,
+      645
+    ],
+    [
+      700,
+      646
+    ],
+    [
+      660,
+      646
+    ],
+    [
+      630,
+      645
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); polygon alpha; the unfolded cup sleeve printed as a constellation chart with rose clouds, front-on arc blank, die-cut from a hand-placed polygon",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Moonmilk · night shakes"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

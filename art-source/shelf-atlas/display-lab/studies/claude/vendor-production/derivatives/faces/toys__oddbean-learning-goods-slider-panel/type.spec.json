@@ -1,0 +1,32 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 12,
+ "lines": [
+  {
+   "text": "Oddbean",
+   "size": 140,
+   "fill": "#7a2f86"
+  },
+  {
+   "text": "Learning Goods",
+   "size": 46,
+   "case": "upper",
+   "tracking": 0.12,
+   "fill": "#1f8f86",
+   "round": 4
+  }
+ ],
+ "corrections": "Seven-colour letter toys simplified to plum; LEARNING GOODS rail in teal.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Letter sliders (toys/oddbean-learning-goods-slider-panel)",
+  "board": "early",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.txt"
+  ],
+  "notes": null
+ }
+}

@@ -1,0 +1,58 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/type.svg",
+  "output_size": [
+    449.24,
+    449.24
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Melt",
+    "House",
+    "ICE CREAM"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/type-spec.json",
+  "spec_sha256": "ea81ca98e5335be2730eea1007670a224b8712ca1e8681c40b2e6825eb7d528b",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb",
+      "pixels": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "proposed_use": "Melt House",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-red-lacquer.txt",
+  "notes": "Chocolate script Melt House on ivory with the red ICE CREAM plaque line. Script approximated with Caladea bold italic.",
+  "job_id": "studies/finish-red-lacquer",
+  "placement": {
+    "board": "materials",
+    "title": "Melt House",
+    "note": "Melt House crest above the cones."
+  }
+}

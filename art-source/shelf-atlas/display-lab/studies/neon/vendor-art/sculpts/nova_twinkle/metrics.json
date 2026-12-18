@@ -1,0 +1,711 @@
+{
+  "asset": "nova_twinkle",
+  "display_name": "Nova Twinkle",
+  "gallery_source": 685,
+  "category": "charms",
+  "model": "nova_twinkle",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "nova_twinkle",
+  "expected_assemblies": 1,
+  "triangles": 2658,
+  "raw_gltf_vertices": 2177,
+  "welded_1e5_vertices": 1415,
+  "welded_1e5_connected_shells": 45,
+  "materials": 1,
+  "material_names": [
+    "M_NovaTwinkle"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "nova_twinkle",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.40454,
+    -0.149145,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.40454,
+    0.149145,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.80908,
+    0.298291,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shelf_max_m": 1.006,
+  "welded_topology": {
+    "welded_verts": 1415,
+    "welded_shells": 45,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.726414,
+    "min_dot_corner": 0.239091,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1093012,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb",
+      "  2658 triangles, 2177 positions, 2177 normals, 2177 UV0",
+      "  Mesh-local XYZ [-0.40454, 0, -0.149145] to [0.40454, 1, 0.149145], size [0.80908, 1, 0.298291]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS nova_twinkle 2658 triangles 45 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_attic_triangles": 7222,
+    "new_triangles": 2658,
+    "triangle_reduction_pct": 63.2,
+    "original_dims_blender_xyz": [
+      0.7989,
+      0.4751,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.80908,
+      0.298291,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "blue_face",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0017422,
+      "rect": [
+        0.01,
+        0.69,
+        0.285,
+        0.99
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "pink_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.56e-05,
+      "rect": [
+        0.307,
+        0.88,
+        0.391,
+        0.989
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "pink_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.94e-05,
+      "rect": [
+        0.405,
+        0.88,
+        0.489,
+        0.989
+      ]
+    },
+    {
+      "name": "ear_l",
+      "role": "blue_skin",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.08e-05,
+      "rect": [
+        0.307,
+        0.757,
+        0.391,
+        0.866
+      ]
+    },
+    {
+      "name": "ear_r",
+      "role": "blue_skin",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.2e-05,
+      "rect": [
+        0.405,
+        0.757,
+        0.489,
+        0.866
+      ]
+    },
+    {
+      "name": "ant_l",
+      "role": "blue_skin",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.8e-06,
+      "rect": [
+        0.307,
+        0.634,
+        0.391,
+        0.743
+      ]
+    },
+    {
+      "name": "ant_r",
+      "role": "blue_skin",
+      "verts": 22,
+      "tris": 40,
+      "vol": 8.4e-06,
+      "rect": [
+        0.405,
+        0.634,
+        0.489,
+        0.743
+      ]
+    },
+    {
+      "name": "star_l",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.6e-06,
+      "rect": [
+        0.307,
+        0.511,
+        0.391,
+        0.62
+      ]
+    },
+    {
+      "name": "star_r",
+      "role": "gold_metal",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.9e-06,
+      "rect": [
+        0.405,
+        0.511,
+        0.489,
+        0.62
+      ]
+    },
+    {
+      "name": "hair_cap",
+      "role": "hair_white_root",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0034756,
+      "rect": [
+        0.51,
+        0.76,
+        0.742,
+        0.99
+      ]
+    },
+    {
+      "name": "hair_w_0",
+      "role": "hair_wave_grad",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002916,
+      "rect": [
+        0.761,
+        0.839,
+        0.868,
+        0.989
+      ]
+    },
+    {
+      "name": "hair_w_1",
+      "role": "hair_wave_grad",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0017947,
+      "rect": [
+        0.882,
+        0.839,
+        0.989,
+        0.989
+      ]
+    },
+    {
+      "name": "hair_w_2",
+      "role": "hair_wave_grad",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0024713,
+      "rect": [
+        0.761,
+        0.675,
+        0.868,
+        0.825
+      ]
+    },
+    {
+      "name": "hair_w_3",
+      "role": "hair_wave_grad",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.002,
+      "rect": [
+        0.882,
+        0.675,
+        0.989,
+        0.825
+      ]
+    },
+    {
+      "name": "hair_w_4",
+      "role": "hair_wave_grad",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0012345,
+      "rect": [
+        0.761,
+        0.511,
+        0.868,
+        0.661
+      ]
+    },
+    {
+      "name": "hair_w_5",
+      "role": "hair_wave_grad",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0004589,
+      "rect": [
+        0.882,
+        0.511,
+        0.989,
+        0.661
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "torso_tank",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0018386,
+      "rect": [
+        0.01,
+        0.258,
+        0.244,
+        0.49
+      ]
+    },
+    {
+      "name": "jacket",
+      "role": "jacket_white",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0022888,
+      "rect": [
+        0.258,
+        0.258,
+        0.49,
+        0.49
+      ]
+    },
+    {
+      "name": "jacket_l_flap",
+      "role": "jacket_lapel",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0002065,
+      "rect": [
+        0.3215,
+        0.011,
+        0.368,
+        0.118
+      ]
+    },
+    {
+      "name": "jacket_r_flap",
+      "role": "jacket_lapel",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001557,
+      "rect": [
+        0.382,
+        0.011,
+        0.4285,
+        0.118
+      ]
+    },
+    {
+      "name": "collar",
+      "role": "jacket_collar",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0006564,
+      "rect": [
+        0.51,
+        0.51,
+        0.742,
+        0.742
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "jacket_sleeve",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0004238,
+      "rect": [
+        0.511,
+        0.38,
+        0.62,
+        0.489
+      ]
+    },
+    {
+      "name": "glove_r",
+      "role": "pink_glove",
+      "verts": 27,
+      "tris": 50,
+      "vol": 6.79e-05,
+      "rect": [
+        0.757,
+        0.38,
+        0.866,
+        0.489
+      ]
+    },
+    {
+      "name": "finger_r0",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.6e-06,
+      "rect": [
+        0.511,
+        0.257,
+        0.62,
+        0.366
+      ]
+    },
+    {
+      "name": "finger_r1",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 5.8e-06,
+      "rect": [
+        0.634,
+        0.257,
+        0.743,
+        0.366
+      ]
+    },
+    {
+      "name": "finger_r2",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 5.2e-06,
+      "rect": [
+        0.4425,
+        0.011,
+        0.489,
+        0.118
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "jacket_sleeve",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0003488,
+      "rect": [
+        0.634,
+        0.38,
+        0.743,
+        0.489
+      ]
+    },
+    {
+      "name": "glove_l",
+      "role": "pink_glove",
+      "verts": 27,
+      "tris": 50,
+      "vol": 6.64e-05,
+      "rect": [
+        0.88,
+        0.38,
+        0.989,
+        0.489
+      ]
+    },
+    {
+      "name": "finger_l0",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.4e-06,
+      "rect": [
+        0.757,
+        0.257,
+        0.866,
+        0.366
+      ]
+    },
+    {
+      "name": "finger_l1",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.6e-06,
+      "rect": [
+        0.88,
+        0.257,
+        0.989,
+        0.366
+      ]
+    },
+    {
+      "name": "finger_l2",
+      "role": "pink_glove",
+      "verts": 18,
+      "tris": 32,
+      "vol": 5.4e-06,
+      "rect": [
+        0.511,
+        0.011,
+        0.62,
+        0.12
+      ]
+    },
+    {
+      "name": "shorts",
+      "role": "pink_shorts",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0034461,
+      "rect": [
+        0.01,
+        0.01,
+        0.244,
+        0.242
+      ]
+    },
+    {
+      "name": "waist_ring",
+      "role": "gold_metal",
+      "verts": 56,
+      "tris": 112,
+      "vol": 4.22e-05,
+      "rect": [
+        0.261,
+        0.132,
+        0.3075,
+        0.239
+      ]
+    },
+    {
+      "name": "bead_0",
+      "role": "gold_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.9e-06,
+      "rect": [
+        0.3215,
+        0.132,
+        0.368,
+        0.239
+      ]
+    },
+    {
+      "name": "bead_1",
+      "role": "gold_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.9e-06,
+      "rect": [
+        0.382,
+        0.132,
+        0.4285,
+        0.239
+      ]
+    },
+    {
+      "name": "bead_2",
+      "role": "gold_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.9e-06,
+      "rect": [
+        0.4425,
+        0.132,
+        0.489,
+        0.239
+      ]
+    },
+    {
+      "name": "bead_3",
+      "role": "gold_metal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.9e-06,
+      "rect": [
+        0.261,
+        0.011,
+        0.3075,
+        0.118
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "pearl_tights",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.001443,
+      "rect": [
+        0.511,
+        0.134,
+        0.62,
+        0.243
+      ]
+    },
+    {
+      "name": "boot_r",
+      "role": "white_boot",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0010679,
+      "rect": [
+        0.757,
+        0.134,
+        0.866,
+        0.243
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "pearl_tights",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0013432,
+      "rect": [
+        0.634,
+        0.134,
+        0.743,
+        0.243
+      ]
+    },
+    {
+      "name": "boot_l",
+      "role": "white_boot",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0011148,
+      "rect": [
+        0.88,
+        0.134,
+        0.989,
+        0.243
+      ]
+    },
+    {
+      "name": "moon_ring",
+      "role": "gold_metal",
+      "verts": 56,
+      "tris": 112,
+      "vol": 3.48e-05,
+      "rect": [
+        0.155,
+        0.511,
+        0.285,
+        0.584
+      ]
+    },
+    {
+      "name": "moon_0",
+      "role": "crater_moon",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.47e-05,
+      "rect": [
+        0.011,
+        0.598,
+        0.141,
+        0.671
+      ]
+    },
+    {
+      "name": "moon_1",
+      "role": "crater_moon",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.52e-05,
+      "rect": [
+        0.155,
+        0.598,
+        0.285,
+        0.671
+      ]
+    },
+    {
+      "name": "moon_2",
+      "role": "crater_moon",
+      "verts": 26,
+      "tris": 48,
+      "vol": 7.69e-05,
+      "rect": [
+        0.011,
+        0.511,
+        0.141,
+        0.584
+      ]
+    }
+  ]
+}

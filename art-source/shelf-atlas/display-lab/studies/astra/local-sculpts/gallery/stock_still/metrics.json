@@ -1,0 +1,110 @@
+{
+  "id": "stock_still",
+  "gallery": 561,
+  "name": "Stock Still",
+  "square": "casting/refs/stock_still.jpg",
+  "referenceSHA256": "6c06d6bf016443ac2d03315c98e7f6f0200d64edf8b1d8bf5a70f7b5847ed752",
+  "nodes": [
+    {
+      "name": "stock_still",
+      "mesh": 0,
+      "extras": {
+        "model": "stock_still",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "stock_still_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "stock_still",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 4087,
+    "triangles": 3834,
+    "bounds": [
+      [
+        -11075,
+        0,
+        -6211
+      ],
+      [
+        11075,
+        32767,
+        6211
+      ]
+    ],
+    "dimensions": [
+      0.67598498,
+      1.0,
+      0.37910092
+    ],
+    "opaque": 3786,
+    "glass": 48,
+    "pack": "station.glb",
+    "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a"
+  },
+  "study": {
+    "vertices": 8013,
+    "triangles": 4490,
+    "bounds": [
+      [
+        -11075,
+        0,
+        -6211
+      ],
+      [
+        11075,
+        32767,
+        6211
+      ]
+    ],
+    "dimensions": [
+      0.67598498,
+      1.0,
+      0.37910092
+    ],
+    "opaque": 4394,
+    "glass": 96,
+    "sha256": "0ea0b1d6827f511f7ff3970a8f6e60259138024bc56422610a1a2509c8b23de7",
+    "bytes": 124836,
+    "glassAlphaRange": [
+      62,
+      163
+    ],
+    "layerBounds": [
+      [
+        [
+          -11075,
+          0,
+          -6211
+        ],
+        [
+          11075,
+          32767,
+          6211
+        ]
+      ],
+      [
+        [
+          -1626,
+          17271,
+          -1991
+        ],
+        [
+          9617,
+          28799,
+          4128
+        ]
+      ]
+    ]
+  },
+  "studio": "optics=1,front21=1",
+  "maxM": 0.785,
+  "transform": "identity"
+}

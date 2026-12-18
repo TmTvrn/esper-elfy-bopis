@@ -1,0 +1,68 @@
+{
+  "id": "lucky_bull_3d",
+  "name": "The Lucky Bull",
+  "family": "parade",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "lucky_bull_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "lucky_bull_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.26499221778008364,
+      0.0,
+      -0.28806421094393747
+    ],
+    "max": [
+      0.26499221778008364,
+      1.0,
+      0.28806421094393747
+    ],
+    "dimensions": [
+      0.5299844355601673,
+      1.0,
+      0.5761284218878749
+    ]
+  },
+  "sites": [
+    {
+      "key": "replay",
+      "name": "Replay Royale",
+      "level": 1,
+      "department": "33",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.698
+    }
+  ],
+  "original": {
+    "sha256": "2e495723a14674536aae880fe03bd104775c333704cb9a00def5aec55d10baec",
+    "bytes": 103808,
+    "triangles": 5413,
+    "vertices": 5848,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "44eec5893a1cbd64b95b082e6ae3e5527f55965d44c58b5e358ac20d7269997f",
+    "bytes": 113584,
+    "triangles": 6022,
+    "vertices": 6359,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "a896f8644c6af5c7d8051f5210bc4986b8c2dc2b1f2eea4ab40d56801c11eda5",
+    "bytes": 112152,
+    "triangles": 5927,
+    "vertices": 6287,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

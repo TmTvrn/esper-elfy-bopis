@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "LATCH POCKET HIDEOUT",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "07f1b2f8ca9b5806c50adaa6b2b2cf33042838227a1aee07110bad258dd1563a",
+    "bytes": 410707,
+    "width": 519,
+    "height": 669,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:19Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 95032,
+      "sha256": "9aa487bba994ee4547d1a1d4099782e239c79efdfbd8ed9931ae1f1806ca2b3c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        115,
+        0,
+        794,
+        1024
+      ],
+      "uv": [
+        0.112305,
+        0.0,
+        0.887695,
+        1.0
+      ],
+      "aspect_h_over_w": 1.289673
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 746786,
+      "sha256": "c49b1299bcc3874815c101ba5058b87a451c889dc30b32bd7a9c8dcdc329c34c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        115,
+        0,
+        794,
+        1024
+      ],
+      "uv": [
+        0.112305,
+        0.0,
+        0.887695,
+        1.0
+      ],
+      "aspect_h_over_w": 1.289673
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 39256,
+      "sha256": "b9e3e365305b9ee03239d50e27dbaf1555eb0a6894fbe4e8cf0eccd3e058e93d",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        57,
+        0,
+        397,
+        512
+      ],
+      "uv": [
+        0.111328,
+        0.0,
+        0.886719,
+        1.0
+      ],
+      "aspect_h_over_w": 1.289673
+    }
+  ],
+  "job_id": "studies/matts-latch-hideout",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "hideout",
+    "note": null,
+    "title": "Latch pocket hideout"
+  }
+}

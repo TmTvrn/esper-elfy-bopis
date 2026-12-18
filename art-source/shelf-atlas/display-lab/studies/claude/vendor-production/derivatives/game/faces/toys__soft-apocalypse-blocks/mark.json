@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "SOFT APOCALYPSE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "4801e793f57a5826ca1edf626bc260cebd703bf68700b3732bc687c1d6df9425",
+    "bytes": 1654717,
+    "width": 1385,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:23Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 176388,
+      "sha256": "266565f7440f7261a95421d8c71916a12cfc2e94153c3f8629506da388ec700d",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        66,
+        1024,
+        379
+      ],
+      "uv": [
+        0.0,
+        0.130859,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.370117
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 948428,
+      "sha256": "fca36e42426bf99b34fac559af3ddc2043190dedd98181fc55e938586003db92",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        66,
+        1024,
+        379
+      ],
+      "uv": [
+        0.0,
+        0.130859,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.370117
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 48156,
+      "sha256": "96b169812d7b66bf1eb96d13d577380ed56ed7c6bd77c4c60ef4b96ee03b2a18",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        33,
+        512,
+        189
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.369141
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1385,
+    512
+  ],
+  "job_id": "toys/soft-apocalypse-blocks",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": "Press E to squeeze the plush letters and play their sounds."
+  }
+}

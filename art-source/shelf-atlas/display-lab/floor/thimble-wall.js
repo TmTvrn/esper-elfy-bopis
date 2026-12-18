@@ -12,7 +12,7 @@ const pairs=[
 
 function build({box,put,ball,logo,figure,label,art}){
   const oval=(x,y,z,w,h,d,c,a=0)=>put('bead',x,y,z,w,h,d,c,0,0,a)
-  const disc=(x,y,z,d,c)=>put('rod',x,y,z,d,.035,d,c,PI/2)
+  const disc=(x,y,z,d,c,h=.035)=>put('rod',x,y,z,d,h,d,c,PI/2)
   const log=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   function limb(x,y,u,v,z,w,c,depth=w){
     put('rod',(x+u)/2,(y+v)/2,z,w,Math.hypot(u-x,v-y)+.026,depth,c,0,0,Math.atan2(x-u,v-y))
@@ -59,10 +59,14 @@ function build({box,put,ball,logo,figure,label,art}){
     box(x,1.613,.852,.227,.087,.06,c)
     put('rod',x,1.613,.885,.035,.125,.035,bark,PI/2)
     ball(x,1.613,.95,.047,wheat)
-    disc(x,1.342,.901,.434,i%2?mint:wheat)
-    box(x,1.071,z-.012,.456,.105,.46,c)
+    // The long braid needs a flat medallion against its card.
+    if(id==='tendril_plait')disc(x,1.342,.881,.434,mint,.008)
+    else disc(x,1.342,.901,.434,i%2?mint:wheat)
+    // Match the top of every seed packet base to the standing pose.
+    const base=1.071,height=.112
+    box(x,base,z-.012,.456,height,.46,c)
     logo('thimble',x,1.082,z+.228,.383,.13)
-    figure(id,x,1.127,z+.014,.399,facing[id]??-x*.144)
+    figure(id,x,base+height/2,z+.014,.399,facing[id]??-x*.144)
   }
   label('SEED  PACKET  PALS',center,1.816,1.473,0,1.958,.141,pine,page)
   for(const [i,[one,two,title]] of pairs.entries()){
@@ -182,13 +186,13 @@ function build({box,put,ball,logo,figure,label,art}){
     }
   }
   const [x,y]=crossing(.334)
-  figure('petal_piper',x,y+.039,1.189,.907,-.326)
+  figure('petal_piper',x,y+.041,1.189,.907,-.326)
   terrace(1.401,3.824,1.181,.959)
   figure('peony',1.401,3.841,.982,1.373,-.293)
-  figure('amber_spile',-2.534,1.906,1.074,1.107,.209)
+  figure('amber_spile',-2.534,1.898,1.074,1.107,.209)
   figure('mountain_pell',1.769,1.905,.925,1.219,-.146)
   figure('resin',-.847,1.905,1.029,.613,.336)
-  figure('puffclock',2.648,2.267,.994,.828,facing.puffclock)
+  figure('puffclock',2.648,2.2705,.994,.828,facing.puffclock)
   log(2.648,2.075,.882,.448,.351,.432,oak)
   log(2.648,2.254,.882,.491,.033,.46,leaf)
   for(const [i,u] of [-2.955,-1.752,-1.43,-.369,.006,.312,.608,.884,2.613].entries()){

@@ -1,0 +1,123 @@
+{
+  "id": "quakewright_3d",
+  "name": "The Quakewright",
+  "family": "hollow",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "hip": [
+      -6,
+      31
+    ],
+    "sq": [
+      1,
+      1
+    ],
+    "lean": 3.6105816576913496,
+    "bore": [
+      27.54828602128397,
+      29.098095237867234,
+      -10
+    ],
+    "maul": [
+      -38.373338472298016,
+      27.821940621268944,
+      12
+    ],
+    "nod": 2.217585279877129,
+    "jaw": 0.0408730162006924,
+    "beat": 1,
+    "spin": 0,
+    "heat": 0.4,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -49.863365010240166,
+      0,
+      -26.24009110819954
+    ],
+    "hi": [
+      34.18633575400946,
+      93.55560481456924,
+      25.47404666508056
+    ],
+    "origin": [
+      -7.838514628115352,
+      0,
+      -0.3830222215594894
+    ],
+    "scale": 93.55560481456924
+  },
+  "nodes": [
+    {
+      "name": "quakewright_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "quakewright_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4492019409772027,
+      0,
+      -0.2763756218146306
+    ],
+    "max": [
+      0.4492019409772027,
+      1,
+      0.2763756218146306
+    ],
+    "dimensions": [
+      0.8984038819544053,
+      1,
+      0.5527512436292612
+    ]
+  },
+  "sites": [
+    {
+      "key": "quarry",
+      "name": "Bolt Crew • Crystal quarry",
+      "level": 0,
+      "department": "22",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.746
+    },
+    {
+      "key": "front22",
+      "name": "Build & Rescue • Robot lift",
+      "level": 0,
+      "department": "22",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.582
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "091c8aa57f6b8d9aee03bab044043d6cdc580cbfccadd34a8e07a9bc822aed0b",
+    "bytes": 147332,
+    "vertices": 8598,
+    "triangles": 7166,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "7aa8b5e4c0c2eb70c47a9ed59ef1cef3ed90cd3eb0427cd133e82f7b4ce05fd4",
+    "bytes": 199952,
+    "vertices": 11606,
+    "triangles": 9915,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "88ea2e014b317f8d4ae7cee51d339ecf5d1a5ac3ec1d3967e7494c5053438098",
+    "bytes": 187964,
+    "vertices": 10923,
+    "triangles": 9283,
+    "shellTriangles": 0
+  }
+}

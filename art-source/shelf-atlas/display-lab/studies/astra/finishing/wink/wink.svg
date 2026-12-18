@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1040" height="720" viewBox="-14 -10 1040 720" role="img" aria-label="Sludge Wink">
+<title>Sludge Wink</title>
+<defs>
+  <linearGradient id="acid" x2=".1" y2="1"><stop stop-color="#ecff32"/><stop offset=".47" stop-color="#b6fb06"/><stop offset="1" stop-color="#86dd03"/></linearGradient>
+  <linearGradient id="fruit" x2=".23" y2="1"><stop stop-color="#ffafed"/><stop offset=".38" stop-color="#ff48a6"/><stop offset=".83" stop-color="#f70a77"/><stop offset="1" stop-color="#b80365"/></linearGradient>
+  <linearGradient id="syrup" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 37)scale(1 326)">
+    <stop stop-color="#ffaae1"/><stop offset=".39" stop-color="#ff499e"/><stop offset=".68" stop-color="#ff75b5"/><stop offset="1" stop-color="#f31a81"/>
+  </linearGradient>
+  <linearGradient id="plush" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 384)scale(1 231)">
+    <stop stop-color="#fffdf0"/><stop offset=".5" stop-color="#fff2d4"/><stop offset=".84" stop-color="#ffe8c5"/><stop offset="1" stop-color="#ebb7ba"/>
+  </linearGradient>
+  <linearGradient id="plum" x2=".45" y2="1"><stop stop-color="#641171"/><stop offset=".58" stop-color="#341640"/><stop offset="1" stop-color="#20122c"/></linearGradient>
+  <linearGradient id="iris" x2=".23" y2="1"><stop stop-color="#ed93ff"/><stop offset=".43" stop-color="#d23bf1"/><stop offset="1" stop-color="#7c2ae6"/></linearGradient>
+  <linearGradient id="lavender" x2=".24" y2="1"><stop stop-color="#fcdaff"/><stop offset=".42" stop-color="#d990ff"/><stop offset="1" stop-color="#8650c7"/></linearGradient>
+  <path id="spark" fill="currentColor" d="M0-26Q2-3 21 0Q2 3 0 26Q-3 3-21 0Q-3-3 0-26Z"/>
+  <path id="top" d="M208 127C166 63 42 102 81 171C105 213 224 182 215 257C208 321 100 339 74 274
+    M309 84C330 133 281 222 300 299
+    M392 162C358 316 430 338 481 256M484 171Q467 251 485 289
+    M649 83Q622 178 637 294M635 196C589 147 539 203 556 265C571 324 624 301 635 234
+    M794 184C758 130 688 188 703 247C715 298 781 264 799 214M803 160C785 230 845 355 750 360Q710 362 714 328
+    M883 237C939 252 985 200 949 165C913 132 858 212 878 271Q899 335 959 290"/>
+  <path id="bottom" d="M488 484Q475 526 489 570M488 399L488 402
+    M580 465Q588 517 576 568M584 512C604 435 681 419 680 496L678 537Q678 574 705 567
+    M791 441Q773 499 786 571M797 518L895 441M827 492Q874 574 916 566"/>
+  <path id="fold" d="M43 469C20 414 89 369 141 403C166 419 174 447 179 472Q184 493 202 460L225 424Q241 397 268 400C305 401 310 434 315 453L324 482Q331 504 337 480L351 430Q363 390 402 398Q445 404 432 454L399 551C380 614 322 627 286 566L259 517Q217 630 140 596Q107 583 99 519Q93 473 82 482Q57 498 43 469Z"/>
+  <g id="gum" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#top" stroke="#230f2e" stroke-width="82"/>
+    <use xlink:href="#top" stroke="#bc005e" stroke-width="66" transform="translate(0 2)"/>
+    <use xlink:href="#top" stroke="url(#syrup)" stroke-width="58" transform="translate(0 -2)"/>
+  </g>
+  <g id="wool" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#bottom" stroke="#261032" stroke-width="98"/>
+    <use xlink:href="#bottom" stroke="#c38a96" stroke-width="80" transform="translate(0 3)"/>
+    <use xlink:href="#bottom" stroke="url(#plush)" stroke-width="73" transform="translate(0 -2)"/>
+  </g>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="Ink" id="logo-art">
+<g id="Sludge-Wink" aria-label="Sludge Wink" stroke-linejoin="round" stroke-linecap="round">
+  <g id="squeeze">
+    <path fill="url(#acid)" stroke="#23112e" stroke-width="9" d="M21 212C3 174 33 56 117 53C216 47 211 100 253 43C299-16 371 6 377 75C381 124 422 132 461 112C523 78 536 173 574 76C604-22 705 2 709 66C709 153 755 71 795 88Q828 102 854 111C914 139 951 75 980 153C995 198 1024 231 1005 273C986 315 1007 347 993 365C978 386 972 356 960 359C926 367 991 413 953 470C937 501 984 529 971 568Q962 627 877 626C834 625 841 654 803 645Q762 632 760 659C756 697 718 692 717 659Q713 618 680 635C625 658 613 612 563 627C513 648 489 621 456 632Q426 643 417 665C395 700 369 648 338 650Q285 652 255 634C204 612 116 678 76 559C67 540 46 562 46 585C46 618 17 617 16 590C14 552 48 549 21 493C-8 435 43 414 35 369C32 335-5 313 10 264Q28 232 21 212Z"/>
+    <path fill="url(#plum)" d="M53 211C-3 102 142 12 225 102Q248 122 263 80C281 10 349 24 361 99Q365 145 410 131Q429 127 463 123C506 106 491 150 534 147C591 148 579 75 614 51Q671 14 693 86Q703 146 751 119Q788 90 839 130C873 165 962 65 988 179C1000 239 952 214 992 266C1017 312 923 351 922 380C921 412 974 430 936 473C890 523 970 526 968 565Q965 629 892 608Q850 594 824 610Q769 642 736 611Q710 595 672 615Q625 638 583 607Q565 604 515 621Q477 638 437 608Q416 596 385 614C313 647 296 578 238 608C160 647 95 610 89 538Q85 515 50 506C0 483 27 414 80 390C110 374 62 347 40 334C-3 286 62 245 53 211Z"/>
+    <path fill="url(#acid)" d="M210 350Q225 326 246 327Q270 328 277 353Q246 342 240 374Q239 403 227 399Q217 397 220 374Q224 360 210 350ZM530 352Q561 330 599 352Q625 367 649 348C647 386 612 382 598 409Q585 437 579 403Q573 363 530 352Z"/>
+    <path fill="none" stroke="#f9ff9b" stroke-width="7" d="M249 56Q284 6 326 19M607 38Q647 7 686 44M24 451Q20 461 28 481M155 624Q178 632 201 625M388 658Q395 669 403 664M746 661Q745 672 738 673"/>
+  </g>
+  <g id="Sludge">
+    <use xlink:href="#gum"/>
+    <path fill="url(#fruit)" stroke="#2a102e" stroke-width="7" d="M272 312Q280 324 279 357C279 385 310 386 306 358Q302 341 317 329M607 304Q617 328 609 349C599 383 640 385 634 354Q627 339 646 325M875 303Q895 317 894 364C894 396 924 392 922 368Q919 336 939 333Q967 328 963 351C959 374 985 371 981 349Q977 324 989 307"/>
+    <path fill="url(#acid)" stroke="#261231" stroke-width="6" d="M750 141Q776 118 786 121Q804 118 815 129Q851 129 844 153C843 168 826 162 824 159Q815 155 816 183C817 206 795 206 796 183Q798 151 780 154C759 159 741 155 750 141Z"/>
+    <path fill="none" stroke="white" stroke-width="9" d="M95 110Q132 78 180 93M124 204Q186 204 200 224M90 278Q103 287 113 288M293 75Q307 57 320 72M381 167Q382 147 396 145M469 160Q473 149 483 151M562 208Q580 172 606 186M635 78Q642 59 658 69M706 215Q716 190 738 181M733 357Q762 366 781 336M883 194Q904 146 944 175M924 300Q945 296 956 281"/>
+    <path fill="none" stroke="#ffe7fc" stroke-width="5.5" d="M287 346V359M616 352V361M902 349V367M968 341V350M320 98V108M201 245V250M799 241V252M767 138 781 135M807 165 807 174"/>
+    <g id="patch" transform="translate(434 200) rotate(-42)">
+      <rect x="-54" y="-19" width="108" height="41" rx="16" fill="#7a3187"/>
+      <rect x="-54" y="-21" width="108" height="39" rx="14" fill="url(#lavender)" stroke="#511859" stroke-width="3"/>
+      <path d="M-22-19V16M22-19V16" stroke="#9752aa" stroke-width="3"/>
+      <path stroke="#6d3b9e" stroke-dasharray=".1 10" stroke-width="4" d="M-40-7H-24M-40 4H-24M30-7H46M30 4H46"/>
+      <path stroke="#fff1ff" stroke-width="4" d="M-35-14H29"/>
+    </g>
+  </g>
+  <g id="Wink">
+    <use xlink:href="#wool"/>
+    <g id="foldling">
+      <use xlink:href="#fold" fill="#c982a3" stroke="#261032" stroke-width="20"/>
+      <use xlink:href="#fold" fill="url(#plush)" transform="translate(0 -6)"/>
+      <path fill="#e6a7b2" d="M104 542Q156 454 240 459Q265 459 278 433Q279 484 238 526Q216 551 154 576Z"/>
+      <path fill="url(#plum)" stroke="#4c224b" stroke-width="5" d="M107 558Q148 481 198 478Q249 473 276 446Q245 516 210 531Q171 534 107 558Z"/>
+      <g id="single-eye" transform="translate(194 504) rotate(-26)">
+        <path fill="url(#iris)" stroke="#230e33" stroke-width="5" d="M-51 0Q-6-55 51 0Q-6 55-51 0Z"/>
+        <path fill="#e0ff29" d="M-26 0Q0-33 26 0Q0 33-26 0Z"/>
+        <path fill="#251030" d="M-8 0 0-17 8 0 0 17Z"/>
+        <circle cx="10" cy="-9" r="5.8" fill="white"/>
+      </g>
+      <path d="M73 431Q101 405 129 437M210 467Q236 398 278 421M368 442Q369 411 398 414M280 518Q299 569 332 576M153 569Q193 581 221 550" fill="none" stroke="#fffdf5" stroke-width="13"/>
+      <path d="M309 431Q334 400 353 352Q356 389 373 410Q404 446 368 470Q323 485 309 431Z" transform="translate(3 -13)" fill="url(#fruit)" stroke="#311133" stroke-width="8"/>
+      <path d="M330 419 342 400" stroke="#fff" stroke-width="9"/>
+      <path fill="#ffe7ce" d="M187 476 207 442 202 464 226 443 213 467ZM70 423 83 392 81 416 107 388 98 417ZM231 426 240 389 246 410 261 390 263 405ZM376 412 394 390 398 406 418 396 413 416ZM125 576 154 603 143 582 174 597 168 574Z"/>
+    </g>
+    <path fill="none" stroke="#fffef1" stroke-width="12" d="M473 392Q476 383 489 382M468 491 470 480M564 467Q566 447 582 449M617 457Q664 421 687 466M778 444Q778 426 793 426M838 472 884 437"/>
+    <path fill="#fff4d9" d="M460 384 469 352 480 374 494 355 492 381ZM595 450 618 418 614 439 638 413 635 440ZM853 449 877 415 875 432 894 404 894 445Z"/>
+    <path fill="#f2cbba" d="M453 565 473 593 472 578 494 610 491 595 509 603 503 585ZM552 582 575 609 575 592 603 606 590 577ZM663 566 671 599 681 589 698 606 697 586 716 600 701 580Z"/>
+    <g id="heart">
+      <circle cx="910" cy="564" r="16" fill="#241032" stroke="#a55b87" stroke-width="4"/>
+      <path id="hook" d="M910 563Q949 568 930 620Q926 627 916 626" fill="none" stroke="#27122c" stroke-width="18"/>
+      <path d="M910 563Q949 568 930 620Q926 627 916 626" fill="none" stroke="url(#lavender)" stroke-width="8"/>
+      <path d="M919 628C953 596 989 638 919 679C848 641 885 596 919 628Z" fill="url(#fruit)" stroke="#28102c" stroke-width="10"/>
+      <path d="M893 634Q896 625 905 629" stroke="#ffe9ff" stroke-width="6" fill="none"/>
+    </g>
+  </g>
+</g>
+</g>
+</svg>

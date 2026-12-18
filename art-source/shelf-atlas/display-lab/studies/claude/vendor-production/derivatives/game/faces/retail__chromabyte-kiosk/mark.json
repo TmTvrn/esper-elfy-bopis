@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "CHROMABYTE Tricolor crisps",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/mark.png",
+    "commit": null,
+    "sha256": "87edb8f6d0b94e34d8ab0ca4bbd797151bf77db7d452dfae09ad9121ffa65d03",
+    "bytes": 236543,
+    "width": 1205,
+    "height": 170,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:02Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 65846,
+      "sha256": "0db2425348999e1066c7853bec0258fe2594e1f13b0c6f6d41752e924a84ea90",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        56,
+        1024,
+        144
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 254503,
+      "sha256": "d91c28a8cec547cd0997aecd1a810e15de0332594d48727acd6589e62771b3d3",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        56,
+        1024,
+        144
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 28472,
+      "sha256": "88588165285ec9bc8b693fb53abf345721d1f85382559d1a9ddaddeff973b9f2",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        28,
+        512,
+        72
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1205,
+    170
+  ],
+  "job_id": "retail/chromabyte-kiosk",
+  "family": "kiosk",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1f743b330485b2f87bbe1e0ab7290bc2cfdd5b6eb0b8f32b56459f8ade3301bd",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "tasting",
+    "note": "Seven printed pouches and an overhead sign. The stepped window carries the bite. Cut the B for larger type.",
+    "title": "Chromabyte"
+  }
+}

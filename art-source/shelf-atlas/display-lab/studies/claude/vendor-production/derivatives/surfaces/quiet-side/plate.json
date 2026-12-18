@@ -1,0 +1,78 @@
+{
+ "slug": "quiet-side",
+ "status": "ready",
+ "mode": "keepsake",
+ "keepsake_kind": "wide",
+ "pair": {
+  "id": "worlds-keepsakes-05",
+  "scene": "quiet-side",
+  "collectible": "aftertone",
+  "parent": "retail/core-pulse-duet",
+  "lane": "5"
+ },
+ "brief": {
+  "wave": "05-worlds",
+  "lane": "5",
+  "slug": "quiet-side",
+  "parent": "retail/core-pulse-duet",
+  "aspect": "2:1",
+  "application": "Core Pulse listening shell",
+  "illustration": "Show sound as cut gemstone architecture across a deep blue concert vault. A copper stylus writes a warm yellow wave through a row of violet crystal bells. At the right its cool mint twin wipes away the final crest, leaving glassy silence. One clear silhouette of a suspended double-ended baton, no notation, lettering or numerals."
+ },
+ "parent_job": "retail/core-pulse-duet",
+ "template": "keepsake-wide",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/05-worlds/quiet-side/quiet-side.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f",
+  "sha256": "fc5e1ecf001cf4853ec81deab26f1cc38c56de7b67605c69d9c31b53326992d9",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/quiet-side/master-uncut.jpg",
+  "sha256": "fc5e1ecf001cf4853ec81deab26f1cc38c56de7b67605c69d9c31b53326992d9",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "round": null,
+ "subject_safe_circle_frac": null,
+ "role": null,
+ "typography": "none (Astra 00:17: no typography or overlaid packaging)",
+ "pairing": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/05-worlds/quiet-side/quiet-side.jpg",
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py quiet-side --keepsake --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/05-worlds/quiet-side/quiet-side.jpg --branch neon/vendor-art --commit 5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/05-worlds/quiet-side/quiet-side.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, no lettering",
+  "plate.svg": "art (linked master, clip only), guide (78 % safe circle), cut",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), face scene",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px game texture",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:34:30Z"
+}

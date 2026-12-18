@@ -1,0 +1,18 @@
+BUNKER BOY TRAIL BEACON
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for BUNKER BOY TRAIL BEACON (gear/bunker-boy-trail-beacon), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Lane: 05-adventure-tools-music
+Job ID: gear/bunker-boy-trail-beacon
+Slug: bunker-boy-trail-beacon
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/bunker-boy-trail-beacon.txt
+AspectRatio: 4:3
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bunker-boy/bunker-boy-scene.png
+
+Prompt
+Photograph one adventure toy in a 4:5 clear blister pack. Retain the bolted “BUNKER BOY” mountain badge, cream block type, orange inset and compass drop. Turn the handheld device into a stout olive trail beacon with a brushed silver clip. Center a broad ridged compass dial on its face. Line up three cutout symbols to reveal a continuous glowing lime route underneath. One blue route plate sits locked into the side rail. Place a second orange plate with a different trail in its own pocket alongside. Use the scene’s clipped corner tabs as the card shoulders. Show molding seams and a working latch. No people, trees, real navigation claims or extra text.

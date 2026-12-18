@@ -1,0 +1,37 @@
+{
+ "canvas": [
+  1140,
+  1148
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "round": 12,
+ "lines": [
+  {
+   "text": "Paintpuddle",
+   "x": 575,
+   "y": 350,
+   "size": 275.1031636863824,
+   "fill": "#e8338a",
+   "fit": 860,
+   "tracking": -0.03,
+   "round": 12
+  },
+  {
+   "text": "STUDIO",
+   "x": 570,
+   "y": 487,
+   "size": 49.51856946354883,
+   "fill": "#3b2a8c",
+   "weight": 700,
+   "tracking": 0.45
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "toys/paintpuddle-studio-roller-pods",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3"
+ }
+}

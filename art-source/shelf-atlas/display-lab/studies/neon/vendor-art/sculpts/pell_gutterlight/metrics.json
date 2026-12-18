@@ -1,0 +1,621 @@
+{
+  "asset": "pell_gutterlight",
+  "display_name": "Pell Gutterlight",
+  "gallery_source": 611,
+  "category": "Heroes",
+  "home": "heroes",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.542,
+  "glass_nodes": 0,
+  "model": "pell_gutterlight",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "pell_gutterlight",
+  "expected_assemblies": 1,
+  "triangles": 1784,
+  "raw_gltf_vertices": 2883,
+  "welded_1e5_vertices": 966,
+  "welded_1e5_connected_shells": 38,
+  "materials": 1,
+  "material_names": [
+    "M_PellGutterlight"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "pell_gutterlight",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.306464,
+    -0.154042,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.306464,
+    0.154042,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.612928,
+    0.308085,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 966,
+    "welded_shells": 38,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.629306,
+    "min_dot_corner": 0.115798,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2092756,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/pell_gutterlight/pell_gutterlight.glb",
+      "  1784 triangles, 2883 positions, 2883 normals, 2883 UV0",
+      "  Mesh-local XYZ [-0.306464, 0, -0.154042] to [0.306464, 1, 0.154042], size [0.612928, 1, 0.308085]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS pell_gutterlight 1784 triangles 38 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 4992,
+    "new_triangles": 1784,
+    "triangle_reduction_pct": 64.26,
+    "original_dims_blender_xyz": [
+      0.6402,
+      0.4162,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.612928,
+      0.308085,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "gaunt_skin",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0036913,
+      "rect": [
+        0.012,
+        0.55,
+        0.1469,
+        0.73
+      ]
+    },
+    {
+      "name": "head",
+      "role": "alien_head",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0023546,
+      "rect": [
+        0.012,
+        0.746,
+        0.2276,
+        0.988
+      ]
+    },
+    {
+      "name": "hood",
+      "role": "foil_lined_cloth",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0028838,
+      "rect": [
+        0.2436,
+        0.746,
+        0.4508,
+        0.988
+      ]
+    },
+    {
+      "name": "coat_back",
+      "role": "foil_lined_cloth",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.006733,
+      "rect": [
+        0.4668,
+        0.746,
+        0.6575,
+        0.988
+      ]
+    },
+    {
+      "name": "coat_r",
+      "role": "foil_lined_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0021164,
+      "rect": [
+        0.6735,
+        0.746,
+        0.8228,
+        0.988
+      ]
+    },
+    {
+      "name": "coat_l",
+      "role": "foil_lined_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0020779,
+      "rect": [
+        0.8388,
+        0.746,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "sleeve_r",
+      "role": "gray_tweed",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0022217,
+      "rect": [
+        0.1624,
+        0.55,
+        0.2973,
+        0.73
+      ]
+    },
+    {
+      "name": "farm_r",
+      "role": "gaunt_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002586,
+      "rect": [
+        0.012,
+        0.188,
+        0.1061,
+        0.348
+      ]
+    },
+    {
+      "name": "bracelet_r",
+      "role": "wood_beads",
+      "verts": 64,
+      "tris": 128,
+      "vol": 6.33e-05,
+      "rect": [
+        0.8776,
+        0.55,
+        0.988,
+        0.73
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "gaunt_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.87e-05,
+      "rect": [
+        0.2313,
+        0.188,
+        0.3254,
+        0.348
+      ]
+    },
+    {
+      "name": "rfin_0",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.8e-06,
+      "rect": [
+        0.012,
+        0.012,
+        0.1067,
+        0.172
+      ]
+    },
+    {
+      "name": "rfin_1",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.1e-06,
+      "rect": [
+        0.1222,
+        0.012,
+        0.2168,
+        0.172
+      ]
+    },
+    {
+      "name": "rfin_2",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.3e-06,
+      "rect": [
+        0.2323,
+        0.012,
+        0.327,
+        0.172
+      ]
+    },
+    {
+      "name": "sleeve_l",
+      "role": "gray_tweed",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0025235,
+      "rect": [
+        0.3128,
+        0.55,
+        0.4477,
+        0.73
+      ]
+    },
+    {
+      "name": "farm_l",
+      "role": "gaunt_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002856,
+      "rect": [
+        0.1216,
+        0.188,
+        0.2158,
+        0.348
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "gaunt_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.54e-05,
+      "rect": [
+        0.3409,
+        0.188,
+        0.4351,
+        0.348
+      ]
+    },
+    {
+      "name": "lfin_0",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.3425,
+        0.012,
+        0.4372,
+        0.172
+      ]
+    },
+    {
+      "name": "lfin_1",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.7e-06,
+      "rect": [
+        0.4527,
+        0.012,
+        0.5473,
+        0.172
+      ]
+    },
+    {
+      "name": "lfin_2",
+      "role": "gaunt_skin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.8e-06,
+      "rect": [
+        0.5628,
+        0.012,
+        0.6575,
+        0.172
+      ]
+    },
+    {
+      "name": "pelvis_jeans",
+      "role": "indigo_denim",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0028523,
+      "rect": [
+        0.4632,
+        0.55,
+        0.5858,
+        0.73
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "indigo_denim",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0014263,
+      "rect": [
+        0.6013,
+        0.55,
+        0.724,
+        0.73
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "indigo_denim",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010628,
+      "rect": [
+        0.012,
+        0.364,
+        0.1204,
+        0.534
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "denim_cuff",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000384,
+      "rect": [
+        0.2599,
+        0.364,
+        0.3683,
+        0.534
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "indigo_denim",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0013629,
+      "rect": [
+        0.7395,
+        0.55,
+        0.8621,
+        0.73
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "indigo_denim",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010722,
+      "rect": [
+        0.1359,
+        0.364,
+        0.2444,
+        0.534
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "denim_cuff",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000384,
+      "rect": [
+        0.3838,
+        0.364,
+        0.4922,
+        0.534
+      ]
+    },
+    {
+      "name": "shoe_r",
+      "role": "canvas_sneaker",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0014075,
+      "rect": [
+        0.5077,
+        0.364,
+        0.6162,
+        0.534
+      ]
+    },
+    {
+      "name": "toes_r",
+      "role": "alien_toes",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001182,
+      "rect": [
+        0.7556,
+        0.364,
+        0.8641,
+        0.534
+      ]
+    },
+    {
+      "name": "shoe_l",
+      "role": "canvas_sneaker",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0014075,
+      "rect": [
+        0.6317,
+        0.364,
+        0.7401,
+        0.534
+      ]
+    },
+    {
+      "name": "toes_l",
+      "role": "alien_toes",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001182,
+      "rect": [
+        0.8796,
+        0.364,
+        0.988,
+        0.534
+      ]
+    },
+    {
+      "name": "flame_r",
+      "role": "blue_flame",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005293,
+      "rect": [
+        0.4506,
+        0.188,
+        0.5588,
+        0.348
+      ]
+    },
+    {
+      "name": "flame_r_lick",
+      "role": "blue_wisp",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.47e-05,
+      "rect": [
+        0.673,
+        0.012,
+        0.7677,
+        0.172
+      ]
+    },
+    {
+      "name": "wisp_top",
+      "role": "blue_wisp",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.7e-05,
+      "rect": [
+        0.8219,
+        0.188,
+        0.8972,
+        0.348
+      ]
+    },
+    {
+      "name": "flame_top",
+      "role": "blue_flame",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0003689,
+      "rect": [
+        0.5743,
+        0.188,
+        0.6826,
+        0.348
+      ]
+    },
+    {
+      "name": "flame_top_lick",
+      "role": "blue_wisp",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.14e-05,
+      "rect": [
+        0.7832,
+        0.012,
+        0.8778,
+        0.172
+      ]
+    },
+    {
+      "name": "wisp_l",
+      "role": "blue_wisp",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.47e-05,
+      "rect": [
+        0.9127,
+        0.188,
+        0.988,
+        0.348
+      ]
+    },
+    {
+      "name": "flame_l",
+      "role": "blue_flame",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004273,
+      "rect": [
+        0.6981,
+        0.188,
+        0.8064,
+        0.348
+      ]
+    },
+    {
+      "name": "flame_l_lick",
+      "role": "blue_wisp",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.57e-05,
+      "rect": [
+        0.8933,
+        0.012,
+        0.988,
+        0.172
+      ]
+    }
+  ]
+}

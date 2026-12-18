@@ -1,0 +1,24 @@
+Lane: 01-split-grins-collectibles
+Slug: 05-cabinet-family
+Job ID: split-grins/05-cabinet-family
+Tool: generate_image
+Would Benefit From 2K: true
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/05-cabinet-family.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/05-cabinet-family/05-cabinet-family_master.jpg
+Aspect Ratio: 16:9
+Native Dimensions: 1344 x 756
+Format: JPEG (RGB)
+File Size Bytes: 687355
+SHA-256: d11bda6138e1828d380e36f2bc045ea13820047a859d40785c006d25f726f00a
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/casting/refs/seam_stalker.jpg
+- art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+- art-source/shelf-atlas/display-lab/casting/refs/apron_ghoul.jpg
+- art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
+
+QA Verdict: APPROVED
+QA Note: Approved on 2nd generation (upgraded from v1 unboxed standees to actual aligned boxed cartons). Clean level cart-height shelf lineup showing Hushlurk (left), Mab Milktooth (center), and Tallowgob (right) with highly faithful poses, Hushlurk's forward-reaching arms and faceted split, Mab's tooth ring and dress/red shoes, and Tallowgob's raised yellow-gloved hand and apron. Crisp aligned SPLIT GRINS headers on every box, high-contrast HUSHLURK / MAB MILKTOOTH / TALLOWGOB plinth labels, common outer box widths, overhead store lighting, zero extra signs, shoppers, or Earth animals (minor note: without a separate pre-rendered Cabinet 13 cart capture input, both rows rendered as matched open-window boxed family packs rather than unboxed performers above boxed packs).
+
+Verbatim Prompt:
+Compose one cart-height shelf study with the exact existing geometry and the same three unboxed performers above. In both rows show Hushlurk at left, Mab Milktooth at center and Tallowgob at right. Follow the supplied character images in that order. Align the three boxed headers and keep “SPLIT GRINS” as the family mark. Set the respective names on high-contrast plinths. Leave each toy’s scale, pose, eye line and base height as supplied. Preserve Hushlurk’s forward-reaching arms and faceted split, Mab’s ring of teeth and Tallowgob’s raised hand and apron. Let the individual window cuts follow those silhouettes inside the common outer width. Use the actual overhead store lighting with highlights confined to the shell edges. Keep both end figures fully visible. No extra signs, shoppers, camera tilt or mismatched duplicates.

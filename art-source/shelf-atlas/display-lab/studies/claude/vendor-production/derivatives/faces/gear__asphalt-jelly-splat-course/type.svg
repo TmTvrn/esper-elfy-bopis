@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 330" width="700" height="330">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="128" font-weight="900" x="350" y="125" text-anchor="middle" xml:space="preserve">ASPHALT</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" x="124.7" y="270" text-anchor="start" xml:space="preserve">J</text>
+<text id="type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" x="210.9" y="270" text-anchor="start" xml:space="preserve">E</text>
+<text id="type-line-4" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" x="303.5" y="270" text-anchor="start" xml:space="preserve">L</text>
+<text id="type-line-5" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" x="388.3" y="270" text-anchor="start" xml:space="preserve">L</text>
+<text id="type-line-6" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" x="473" y="270" text-anchor="start" xml:space="preserve">Y</text>
+</defs>
+<rect id="artboard" width="700" height="330" fill="#1e1d1c"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#f2c21a" stroke="#f2c21a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#3a3a3a"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#2a0d28" stroke="#2a0d28" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#ff2fa0"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#2a0d28" stroke="#2a0d28" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-3" fill="#ff9a12"/></g>
+<g id="type-line-4-layers"><use xlink:href="#type-line-4" fill="#2a0d28" stroke="#2a0d28" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-4" fill="#86e01e"/></g>
+<g id="type-line-5-layers"><use xlink:href="#type-line-5" fill="#2a0d28" stroke="#2a0d28" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-5" fill="#22c2f0"/></g>
+<g id="type-line-6-layers"><use xlink:href="#type-line-6" fill="#2a0d28" stroke="#2a0d28" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-6" fill="#9a3cf0"/></g>
+</svg>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2045.00mm" height="1294.75mm" viewBox="-15.00 -15.00 2045.00 1294.75">
+<title>toys/night-owl-veyr-scout · Veyr Scout</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="2045.00" height="1294.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="412.00,1188.00 414.91,797.00 416.99,853.50 268.03,1058.00 13.01,1058.00 12.00,786.34 -3.00,772.84 -3.00,452.16 12.02,438.65 13.01,371.50 161.97,167.00 416.99,167.00 417.99,437.00 1012.01,437.00 1013.01,167.00 1268.03,167.00 1416.99,371.50 1414.91,428.00 1412.00,36.98 1413.50,36.99 1413.50,31.85 1414.16,25.17 1416.15,18.60 1419.39,12.55 1423.74,7.24 1429.05,2.89 1435.10,-0.35 1441.67,-2.34 1448.35,-3.00 1981.65,-3.00 1988.33,-2.34 1994.90,-0.35 2000.95,2.89 2006.26,7.24 2010.61,12.55 2013.85,18.60 2015.84,25.17 2016.50,31.85 2016.50,37.00 2018.00,37.00 2018.00,788.00 1417.99,788.00 1416.99,1058.00 1161.97,1058.00 1013.01,853.50 1015.09,797.00 1018.00,1188.00 1016.50,1188.00 1016.50,1193.15 1015.84,1199.83 1013.85,1206.40 1010.61,1212.45 1006.26,1217.76 1000.95,1222.11 994.90,1225.35 988.33,1227.34 981.65,1228.00 448.35,1228.00 441.67,1227.34 435.10,1225.35 429.05,1222.11 423.74,1217.76 419.39,1212.45 416.15,1206.40 414.16,1199.83 413.50,1193.15 413.50,1188.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:1.0225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="400.00" height="345.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="600.00" height="345.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="400.00" height="345.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="600.00" height="345.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="600.00" height="400.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="597.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="600.00" height="400.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="597.00" height="40.00" /></clipPath></defs>
+<polygon points="412.00,1188.00 414.91,797.00 416.99,853.50 268.03,1058.00 13.01,1058.00 12.00,786.34 -3.00,772.84 -3.00,452.16 12.02,438.65 13.01,371.50 161.97,167.00 416.99,167.00 417.99,437.00 1012.01,437.00 1013.01,167.00 1268.03,167.00 1416.99,371.50 1414.91,428.00 1412.00,36.98 1413.50,36.99 1413.50,31.85 1414.16,25.17 1416.15,18.60 1419.39,12.55 1423.74,7.24 1429.05,2.89 1435.10,-0.35 1441.67,-2.34 1448.35,-3.00 1981.65,-3.00 1988.33,-2.34 1994.90,-0.35 2000.95,2.89 2006.26,7.24 2010.61,12.55 2013.85,18.60 2015.84,25.17 2016.50,31.85 2016.50,37.00 2018.00,37.00 2018.00,788.00 1417.99,788.00 1416.99,1058.00 1161.97,1058.00 1013.01,853.50 1015.09,797.00 1018.00,1188.00 1016.50,1188.00 1016.50,1193.15 1015.84,1199.83 1013.85,1206.40 1010.61,1212.45 1006.26,1217.76 1000.95,1222.11 994.90,1225.35 988.33,1227.34 981.65,1228.00 448.35,1228.00 441.67,1227.34 435.10,1225.35 429.05,1222.11 423.74,1217.76 419.39,1212.45 416.15,1206.40 414.16,1199.83 413.50,1193.15 413.50,1188.00" fill="#231e1c" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(215.000 612.500) rotate(0) translate(-200.000 -172.500)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="400.00" height="345.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(715.000 612.500) rotate(0) translate(-300.000 -172.500)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="600.00" height="345.00" fill="#222225" data-role="flood" /><g data-role="detail"><image href="../../../faces/toys__night-owl-veyr-scout/face.png" xlink:href="../../../faces/toys__night-owl-veyr-scout/face.png" x="5.00" y="34.06" width="590.00" height="45.38" preserveAspectRatio="none" /></g><g data-role="mark"><image href="../../../faces/toys__night-owl-veyr-scout/mark.png" xlink:href="../../../faces/toys__night-owl-veyr-scout/mark.png" x="114.57" y="124.20" width="370.86" height="207.00" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(1215.000 612.500) rotate(0) translate(-200.000 -172.500)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="400.00" height="345.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1715.000 612.500) rotate(0) translate(-300.000 -172.500)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="600.00" height="345.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1715.000 240.000) rotate(180) translate(-300.000 -200.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="600.00" height="400.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1715.000 20.000) rotate(180) translate(-298.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="597.00" height="40.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(715.000 985.000) rotate(0) translate(-300.000 -200.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="600.00" height="400.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(715.000 1205.000) rotate(0) translate(-298.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="597.00" height="40.00" fill="#231e1c" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(1215.00 612.50) rotate(0)" data-role="back_copy spine"><svg viewBox="-3.77 -3.77 400.62 213.91" x="-165.75" y="-88.50" width="331.50" height="177.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__night-owl-veyr-scout/type.svg">
+
+
+<defs>
+<text id="bc418-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="6.6" x="196.55" y="110.03" text-anchor="middle" xml:space="preserve">VEYR</text>
+<text id="bc418-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="54" font-weight="800" font-style="italic" letter-spacing="4.32" x="196.55" y="163.32" text-anchor="middle" xml:space="preserve">SCOUT</text>
+</defs>
+<rect id="bc418-badge" x="4" y="4" width="385.09" height="198.52" rx="10" fill="#16171b" />
+<g id="bc418-type-line-1-layers"><use xlink:href="#bc418-type-line-1" fill="#4a4c52" stroke="#4a4c52" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc418-type-line-1" fill="#cfd2d8" /></g>
+<g id="bc418-type-line-2-layers"><use xlink:href="#bc418-type-line-2" fill="#e3a21c" /></g>
+</svg></g><g id="copy-top" transform="translate(1715.00 240.00) rotate(180)" data-role="back_copy top"><svg viewBox="-3.77 -3.77 400.62 213.91" x="-236.00" y="-126.01" width="472.00" height="252.02" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__night-owl-veyr-scout/type.svg">
+
+
+<defs>
+<text id="bc419-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="6.6" x="196.55" y="110.03" text-anchor="middle" xml:space="preserve">VEYR</text>
+<text id="bc419-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="54" font-weight="800" font-style="italic" letter-spacing="4.32" x="196.55" y="163.32" text-anchor="middle" xml:space="preserve">SCOUT</text>
+</defs>
+<rect id="bc419-badge" x="4" y="4" width="385.09" height="198.52" rx="10" fill="#16171b" />
+<g id="bc419-type-line-1-layers"><use xlink:href="#bc419-type-line-1" fill="#4a4c52" stroke="#4a4c52" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc419-type-line-1" fill="#cfd2d8" /></g>
+<g id="bc419-type-line-2-layers"><use xlink:href="#bc419-type-line-2" fill="#e3a21c" /></g>
+</svg></g><g id="copy-bottom" transform="translate(715.00 985.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-3.77 -3.77 400.62 213.91" x="-200.87" y="-181.35" width="401.74" height="214.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__night-owl-veyr-scout/type.svg">
+
+
+<defs>
+<text id="bc420-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="6.6" x="196.55" y="110.03" text-anchor="middle" xml:space="preserve">VEYR</text>
+<text id="bc420-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="54" font-weight="800" font-style="italic" letter-spacing="4.32" x="196.55" y="163.32" text-anchor="middle" xml:space="preserve">SCOUT</text>
+</defs>
+<rect id="bc420-badge" x="4" y="4" width="385.09" height="198.52" rx="10" fill="#16171b" />
+<g id="bc420-type-line-1-layers"><use xlink:href="#bc420-type-line-1" fill="#4a4c52" stroke="#4a4c52" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc420-type-line-1" fill="#cfd2d8" /></g>
+<g id="bc420-type-line-2-layers"><use xlink:href="#bc420-type-line-2" fill="#e3a21c" /></g>
+</svg><text x="0.00" y="187.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 600×345×400 game mm</tspan></text></g><g id="copy-back" transform="translate(1715.00 612.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-77.39" y="138.03" width="154.78" height="28.48" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc421-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc421-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc421-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc421-study-mark-line-1-layers"><use xlink:href="#bc421-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc421-study-mark-line-2-layers"><use xlink:href="#bc421-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-3.77 -3.77 400.62 213.91" x="-94.11" y="-162.47" width="188.23" height="100.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__night-owl-veyr-scout/type.svg">
+
+
+<defs>
+<text id="bc422-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="6.6" x="196.55" y="110.03" text-anchor="middle" xml:space="preserve">VEYR</text>
+<text id="bc422-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="54" font-weight="800" font-style="italic" letter-spacing="4.32" x="196.55" y="163.32" text-anchor="middle" xml:space="preserve">SCOUT</text>
+</defs>
+<rect id="bc422-badge" x="4" y="4" width="385.09" height="198.52" rx="10" fill="#16171b" />
+<g id="bc422-type-line-1-layers"><use xlink:href="#bc422-type-line-1" fill="#4a4c52" stroke="#4a4c52" stroke-width="8" stroke-linejoin="round" /><use xlink:href="#bc422-type-line-1" fill="#cfd2d8" /></g>
+<g id="bc422-type-line-2-layers"><use xlink:href="#bc422-type-line-2" fill="#e3a21c" /></g>
+</svg><text x="0.00" y="33.16" text-anchor="middle" font-family="Inter, sans-serif" font-size="22.69" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">The Veyr Scout lights the way with its two</tspan><tspan x="0.00" dy="28.37">eyes. Follow the two ovals of amber light.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="445.00" width="390.00" height="335.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="420.00" y="445.00" width="590.00" height="335.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1020.00" y="445.00" width="390.00" height="335.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1420.00" y="445.00" width="590.00" height="335.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1420.00" y="45.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="1421.50" y="5.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="420.00" y="790.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+  <rect x="421.50" y="1190.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.227;stroke-dasharray:6.135 6.135" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,453.50 15.00,440.00 15.00,785.00 0.00,771.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.227" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M1015.00,1185.00 L415.00,1185.00 M1415.00,40.00 L2015.00,40.00 M415.00,785.00 L15.00,785.00 L15.00,440.00 L415.00,440.00 L415.00,785.00 L1015.00,785.00 L1015.00,440.00 L2015.00,440.00 M1415.00,440.00 L1415.00,785.00 L1015.00,785.00" style="fill:none;stroke:#00a651;stroke-width:2.045;stroke-dasharray:16.36 8.18" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M415.00,1185.00 L415.00,785.00 L414.00,852.50 L266.50,1055.00 L16.00,1055.00 L15.00,785.00 L0.00,771.50 L0.00,453.50 L15.00,440.00 L16.00,372.50 L163.50,170.00 L414.00,170.00 L415.00,440.00 L1015.00,440.00 L1016.00,170.00 L1266.50,170.00 L1414.00,372.50 L1415.00,440.00 L1415.00,40.00 L1416.50,40.01 L1416.50,32.00 L1417.11,25.76 L1418.94,19.75 L1421.89,14.22 L1425.87,9.37 L1430.72,5.39 L1436.25,2.44 L1442.26,0.61 L1448.50,0.00 L1981.50,0.00 L1987.74,0.61 L1993.75,2.44 L1999.28,5.39 L2004.13,9.37 L2008.11,14.22 L2011.06,19.75 L2012.89,25.76 L2013.50,32.00 L2013.50,40.00 L2015.00,40.00 L2015.00,785.00 L1415.00,785.00 L1414.00,1055.00 L1163.50,1055.00 L1016.00,852.50 L1015.00,785.00 L1015.00,1185.00 L1013.50,1185.00 L1013.50,1193.00 L1012.89,1199.24 L1011.06,1205.25 L1008.11,1210.78 L1004.13,1215.63 L999.28,1219.61 L993.75,1222.56 L987.74,1224.39 L981.50,1225.00 L448.50,1225.00 L442.26,1224.39 L436.25,1222.56 L430.72,1219.61 L425.87,1215.63 L421.89,1210.78 L418.94,1205.25 L417.11,1199.24 L416.50,1193.00 L416.50,1185.00 L415.00,1185.00 M1415.00,40.00 L1416.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:2.045" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1253.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/night-owl-veyr-scout · Veyr Scout</text>
+  <text x="-11.00" y="1264.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=600.0 H=345.0 D=400.0 glue=15.0 tuck=40.0 dust=270.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1275.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,114 @@
+{
+  "name": "mark",
+  "title": "Cap Fizz",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/mark.png",
+    "commit": null,
+    "sha256": "6b674d90acd8ff70e352a15ef6824ba31f14763b5200cbba2c6042a9c9800add",
+    "bytes": 31870,
+    "width": 274,
+    "height": 373,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:01Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 247834,
+      "sha256": "097857a6468d60ec380aedaf8127ff97a7049620ffed72425255fdbd164bd41f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        136,
+        0,
+        752,
+        1024
+      ],
+      "uv": [
+        0.132812,
+        0.0,
+        0.867188,
+        1.0
+      ],
+      "aspect_h_over_w": 1.361702
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 648296,
+      "sha256": "c6027a4bdee266571b1745fcb27e8e60a0832ed67d7bd49fd6d4eedaa2c5693d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        136,
+        0,
+        752,
+        1024
+      ],
+      "uv": [
+        0.132812,
+        0.0,
+        0.867188,
+        1.0
+      ],
+      "aspect_h_over_w": 1.361702
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 94408,
+      "sha256": "86f4c4686379e14f0733f932e57fe5dca4135ac28a1162236181cc477e384886",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        68,
+        0,
+        376,
+        512
+      ],
+      "uv": [
+        0.132812,
+        0.0,
+        0.867188,
+        1.0
+      ],
+      "aspect_h_over_w": 1.361702
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    274,
+    373
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "canvas": [
+  1152,
+  864
+ ],
+ "font": "Inter Display",
+ "weight": 800,
+ "lines": [
+  {
+   "text": "PATCH",
+   "x": 332,
+   "y": 250,
+   "anchor": "end",
+   "size": 82.53094910591471,
+   "fill": "#c9ccd2",
+   "tracking": -0.01,
+   "italic": false,
+   "outline": {
+    "color": "#2a2d33",
+    "width": 3
+   }
+  },
+  {
+   "text": "BAY",
+   "x": 336,
+   "y": 250,
+   "anchor": "start",
+   "size": 82.53094910591471,
+   "fill": "#7ee81f",
+   "tracking": -0.01,
+   "outline": {
+    "color": "#1f3a0a",
+    "width": 3
+   }
+  },
+  {
+   "text": "BEND",
+   "x": 62,
+   "y": 435,
+   "anchor": "start",
+   "size": 130.67400275103165,
+   "fill": "#8a2be2",
+   "weight": 900,
+   "fit": 380
+  },
+  {
+   "text": "THE",
+   "x": 62,
+   "y": 542,
+   "anchor": "start",
+   "size": 130.67400275103165,
+   "fill": "#7ed321",
+   "weight": 900
+  },
+  {
+   "text": "BEAT",
+   "x": 62,
+   "y": 668,
+   "anchor": "start",
+   "size": 130.67400275103165,
+   "fill": "#c8c9cc",
+   "weight": 900,
+   "fit": 355
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/patchbay-mini-synth",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25"
+ }
+}

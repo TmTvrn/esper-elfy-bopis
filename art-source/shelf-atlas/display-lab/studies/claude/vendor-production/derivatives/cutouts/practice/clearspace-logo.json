@@ -1,0 +1,67 @@
+{
+  "name": "clearspace-logo",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, light gray, thin",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clearspace/clearspace-logo.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "898a80501e62dadff8979beb1bfb76518b02f61b30b4db1809d8cbbfa2602e86",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/clearspace-logo.png",
+    "width": 503,
+    "height": 558,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--holes",
+      "punch"
+    ]
+  },
+  "report": {
+    "bbox": [
+      311,
+      300,
+      471,
+      526
+    ],
+    "background": {
+      "rgb": [
+        227,
+        227,
+        227
+      ],
+      "noise_p90": 4.8,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.004
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "punch",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 5.41,
+    "fringe_score": 143.22,
+    "halo_ratio": 0.132,
+    "soft_edge_ratio": 1.87,
+    "touches_border": false,
+    "confidence": 0.83
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

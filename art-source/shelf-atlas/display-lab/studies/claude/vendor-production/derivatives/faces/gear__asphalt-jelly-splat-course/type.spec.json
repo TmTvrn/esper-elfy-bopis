@@ -1,0 +1,113 @@
+{
+ "canvas": [
+  700,
+  330
+ ],
+ "lines": [
+  {
+   "text": "ASPHALT",
+   "x": 350,
+   "y": 125,
+   "size": 128,
+   "fill": "#3a3a3a",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "outline": {
+    "color": "#f2c21a",
+    "width": 5
+   }
+  },
+  {
+   "text": "J",
+   "x": 124.7,
+   "y": 270,
+   "size": 140,
+   "fill": "#ff2fa0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#2a0d28",
+    "width": 5
+   }
+  },
+  {
+   "text": "E",
+   "x": 210.9,
+   "y": 270,
+   "size": 140,
+   "fill": "#ff9a12",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#2a0d28",
+    "width": 5
+   }
+  },
+  {
+   "text": "L",
+   "x": 303.5,
+   "y": 270,
+   "size": 140,
+   "fill": "#86e01e",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#2a0d28",
+    "width": 5
+   }
+  },
+  {
+   "text": "L",
+   "x": 388.3,
+   "y": 270,
+   "size": 140,
+   "fill": "#22c2f0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#2a0d28",
+    "width": 5
+   }
+  },
+  {
+   "text": "Y",
+   "x": 473.0,
+   "y": 270,
+   "size": 140,
+   "fill": "#9a3cf0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#2a0d28",
+    "width": 5
+   }
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Two rows as on the logo: asphalt ASPHALT with traffic-yellow edge, multicolour gel JELLY (pink, amber, lime, cyan, violet). Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png @ 3fc7db0.",
+  "board": "track",
+  "proposed_use": "Peel-up course",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.txt"
+ },
+ "background": "#1e1d1c",
+ "name": "type"
+}

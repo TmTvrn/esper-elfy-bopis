@@ -1,0 +1,11 @@
+{
+  "job_id": "studies/red-mill-counter-tin",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/proof.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+  "tool": "tools/face_proof.py",
+  "mark_shown": "mark-small.png",
+  "status": "ready",
+  "worker": "N7-D",
+  "driver": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip.py"
+}

@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Snugbug Home Pillow Forts",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "0bce86e0579baf9dfd87761176264b6402540631e4aaf4a7bbff11f4242536fd",
+    "bytes": 166492,
+    "width": 529,
+    "height": 236,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:49Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 97874,
+      "sha256": "c9785a121fa143c3c57b26b32268fbcd5679e47186c56c94bdbb1c349336ccd7",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        27,
+        1024,
+        457
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.947266
+      ],
+      "aspect_h_over_w": 0.446289
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 535969,
+      "sha256": "7ff17809092b506ee81f09c118b29494ab935d9573a08aac762028a87453d7c4",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        27,
+        1024,
+        457
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.947266
+      ],
+      "aspect_h_over_w": 0.446289
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 41154,
+      "sha256": "05ab592781e7ef131ffcfb6e088900408b67300eb537a942890dad24f5cce83a",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        14,
+        512,
+        228
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.945312
+      ],
+      "aspect_h_over_w": 0.445312
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    529,
+    236
+  ],
+  "job_id": "studies/snugbug-nook",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

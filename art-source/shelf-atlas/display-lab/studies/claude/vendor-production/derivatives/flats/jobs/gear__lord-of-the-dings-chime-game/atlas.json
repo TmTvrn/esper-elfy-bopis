@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
+   "sha256": "540b498b5c7a51f936c394bf5f25d807d92bbbbef77ae956fb3c47f4b0232bd4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/flat.svg",
+   "sha256": "9acb6b2759ce4577ceff9729031c1ce23b31d0b9fb98ee65fe7d713b9c2bb3b6",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+   "sha256": "3b4f56d3116197b7b50735bdf8eeabe482f9c7897004bff1965cc97375d0ce00",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "d1c33f886276a33ea202080f0217e6b86cc08c8211d0c68b5b26890d78a9e7be",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.3625,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.362 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    283,
+    1276
+   ],
+   "size_mm": [
+    120,
+    540
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.14209,
+    0.626953
+   ],
+   "uv_gl": [
+    0.003906,
+    0.373047,
+    0.14209,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    307,
+    8,
+    709,
+    1276
+   ],
+   "size_mm": [
+    300,
+    540
+   ],
+   "uv": [
+    0.149902,
+    0.003906,
+    0.496094,
+    0.626953
+   ],
+   "uv_gl": [
+    0.149902,
+    0.373047,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    283,
+    1276
+   ],
+   "size_mm": [
+    120,
+    540
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.64209,
+    0.626953
+   ],
+   "uv_gl": [
+    0.503906,
+    0.373047,
+    0.64209,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1331,
+    8,
+    709,
+    1276
+   ],
+   "size_mm": [
+    300,
+    540
+   ],
+   "uv": [
+    0.649902,
+    0.003906,
+    0.996094,
+    0.626953
+   ],
+   "uv_gl": [
+    0.649902,
+    0.373047,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1300,
+    709,
+    283
+   ],
+   "size_mm": [
+    300,
+    120
+   ],
+   "uv": [
+    0.003906,
+    0.634766,
+    0.350098,
+    0.772949
+   ],
+   "uv_gl": [
+    0.003906,
+    0.227051,
+    0.350098,
+    0.365234
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    733,
+    1300,
+    709,
+    283
+   ],
+   "size_mm": [
+    300,
+    120
+   ],
+   "uv": [
+    0.35791,
+    0.634766,
+    0.704102,
+    0.772949
+   ],
+   "uv_gl": [
+    0.35791,
+    0.227051,
+    0.704102,
+    0.365234
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300,
+   "H": 540,
+   "D": 120,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:35:13Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

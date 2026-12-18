@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="885.00mm" height="929.75mm" viewBox="-15.00 -15.00 885.00 929.75">
+<title>gear/lord-of-the-dings-chime-game flat · gear/lord-of-the-dings-chime-game · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="885.00" height="929.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="132.00,823.00 134.71,712.00 136.95,722.03 90.34,787.00 13.04,787.00 12.02,701.35 -3.00,687.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 432.04,157.00 433.04,73.00 510.34,73.00 556.95,137.97 554.71,148.00 552.00,36.98 553.50,36.99 553.50,31.85 554.16,25.17 556.15,18.60 559.39,12.55 563.74,7.24 569.05,2.89 575.10,-0.35 581.67,-2.34 588.35,-3.00 821.65,-3.00 828.33,-2.34 834.90,-0.35 840.95,2.89 846.26,7.24 850.61,12.55 853.85,18.60 855.84,25.17 856.50,31.85 856.50,37.00 858.00,37.00 858.00,703.00 557.96,703.00 556.96,787.00 479.66,787.00 433.05,722.03 435.29,712.00 438.00,823.00 436.50,823.00 436.50,828.15 435.84,834.83 433.85,841.40 430.61,847.45 426.26,852.76 420.95,857.11 414.90,860.35 408.33,862.34 401.65,863.00 168.35,863.00 161.67,862.34 155.10,860.35 149.05,857.11 143.74,852.76 139.39,847.45 136.15,841.40 134.16,834.83 133.50,828.15 133.50,823.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.464875" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="157.0" width="126" height="546" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(75.00 430.00) rotate(0) translate(-60.00 -270.00)"><rect x="-3" y="-3" width="126" height="546" fill="#09163c" /></g></g>
+<clipPath id="clip-front"><rect x="132.0" y="157.0" width="306" height="546" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(285.00 430.00) rotate(0) translate(-150.00 -270.00)"><rect x="-3" y="-3" width="306" height="546" fill="#01194e" /><image href="../../../faces/gear__lord-of-the-dings-chime-game/face.png" xlink:href="../../../faces/gear__lord-of-the-dings-chime-game/face.png" x="0.00" y="120.00" width="300.00" height="300.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="432.0" y="157.0" width="126" height="546" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(495.00 430.00) rotate(0) translate(-60.00 -270.00)"><rect x="-3" y="-3" width="126" height="546" fill="#09163c" /></g></g>
+<clipPath id="clip-back"><rect x="552.0" y="157.0" width="306" height="546" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(705.00 430.00) rotate(0) translate(-150.00 -270.00)"><rect x="-3" y="-3" width="306" height="546" fill="#09163c" /></g></g>
+<clipPath id="clip-top"><rect x="552.0" y="37.0" width="306" height="126" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(705.00 100.00) rotate(180) translate(-150.00 -60.00)"><rect x="-3" y="-3" width="306" height="126" fill="#09163c" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="553.5" y="-3.0" width="303" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(705.00 20.00) rotate(180) translate(-148.50 -20.00)"><rect x="-3" y="-3" width="303" height="46.0" fill="#09163c" /></g></g>
+<clipPath id="clip-bottom"><rect x="132.0" y="697.0" width="306" height="126" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(285.00 760.00) rotate(0) translate(-150.00 -60.00)"><rect x="-3" y="-3" width="306" height="126" fill="#09163c" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="133.5" y="817.0" width="303" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(285.00 840.00) rotate(0) translate(-148.50 -20.00)"><rect x="-3" y="-3" width="303" height="46.0" fill="#09163c" /></g></g>
+<g id="copy-right" transform="translate(495.00 430.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="326.69 766.63 619.43 257.86" x="-105.70" y="-44.00" width="211.39" height="88.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__lord-of-the-dings-chime-game/type.svg">
+
+
+<defs>
+<text id="bc89-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="169.7" font-weight="700" letter-spacing="1.7" x="637" y="897" text-anchor="middle" xml:space="preserve">CROWN</text>
+<text id="bc89-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="157.58" font-weight="700" x="622" y="1008" text-anchor="middle" xml:space="preserve">CHIMES</text>
+</defs>
+
+<g id="bc89-type-line-1-layers"><use xlink:href="#bc89-type-line-1" fill="#6b4a0c" stroke="#6b4a0c" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc89-type-line-1" fill="#e2b23c" /></g>
+<g id="bc89-type-line-2-layers"><use xlink:href="#bc89-type-line-2" fill="#4b4f57" stroke="#4b4f57" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc89-type-line-2" fill="#e4e6ea" /></g>
+</svg></g></g><g id="copy-top" transform="translate(705.00 100.00) rotate(180)" data-role="back_copy top"><svg viewBox="326.69 766.63 619.43 257.86" x="-92.48" y="-38.50" width="184.97" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__lord-of-the-dings-chime-game/type.svg">
+
+
+<defs>
+<text id="bc90-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="169.7" font-weight="700" letter-spacing="1.7" x="637" y="897" text-anchor="middle" xml:space="preserve">CROWN</text>
+<text id="bc90-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="157.58" font-weight="700" x="622" y="1008" text-anchor="middle" xml:space="preserve">CHIMES</text>
+</defs>
+
+<g id="bc90-type-line-1-layers"><use xlink:href="#bc90-type-line-1" fill="#6b4a0c" stroke="#6b4a0c" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc90-type-line-1" fill="#e2b23c" /></g>
+<g id="bc90-type-line-2-layers"><use xlink:href="#bc90-type-line-2" fill="#4b4f57" stroke="#4b4f57" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc90-type-line-2" fill="#e4e6ea" /></g>
+</svg></g><g id="copy-bottom" transform="translate(285.00 760.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="326.69 766.63 619.43 257.86" x="-72.67" y="-51.15" width="145.33" height="60.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__lord-of-the-dings-chime-game/type.svg">
+
+
+<defs>
+<text id="bc91-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="169.7" font-weight="700" letter-spacing="1.7" x="637" y="897" text-anchor="middle" xml:space="preserve">CROWN</text>
+<text id="bc91-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="157.58" font-weight="700" x="622" y="1008" text-anchor="middle" xml:space="preserve">CHIMES</text>
+</defs>
+
+<g id="bc91-type-line-1-layers"><use xlink:href="#bc91-type-line-1" fill="#6b4a0c" stroke="#6b4a0c" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc91-type-line-1" fill="#e2b23c" /></g>
+<g id="bc91-type-line-2-layers"><use xlink:href="#bc91-type-line-2" fill="#4b4f57" stroke="#4b4f57" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc91-type-line-2" fill="#e4e6ea" /></g>
+</svg><text x="0.00" y="47.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×540×120 game mm</tspan></text></g><g id="copy-back" transform="translate(705.00 430.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-79.75" y="234.66" width="159.50" height="29.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc92-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc92-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc92-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc92-study-mark-line-1-layers"><use xlink:href="#bc92-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc92-study-mark-line-2-layers"><use xlink:href="#bc92-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="326.69 766.63 619.43 257.86" x="-101.50" y="-257.05" width="203.00" height="84.51" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__lord-of-the-dings-chime-game/type.svg">
+
+
+<defs>
+<text id="bc93-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="169.7" font-weight="700" letter-spacing="1.7" x="637" y="897" text-anchor="middle" xml:space="preserve">CROWN</text>
+<text id="bc93-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="157.58" font-weight="700" x="622" y="1008" text-anchor="middle" xml:space="preserve">CHIMES</text>
+</defs>
+
+<g id="bc93-type-line-1-layers"><use xlink:href="#bc93-type-line-1" fill="#6b4a0c" stroke="#6b4a0c" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc93-type-line-1" fill="#e2b23c" /></g>
+<g id="bc93-type-line-2-layers"><use xlink:href="#bc93-type-line-2" fill="#4b4f57" stroke="#4b4f57" stroke-width="6" stroke-linejoin="round" /><use xlink:href="#bc93-type-line-2" fill="#e4e6ea" /></g>
+</svg><text x="0.00" y="24.44" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Two players, one golden crown of chimes.</tspan><tspan x="0.00" dy="13.94">Play the tune back in turn and keep the</tspan><tspan x="0.00" dy="13.94">crown ringing.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="165.00" width="110.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="140.00" y="165.00" width="290.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="440.00" y="165.00" width="110.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="560.00" y="165.00" width="290.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="560.00" y="45.00" width="290.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="561.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="140.00" y="705.00" width="290.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+  <rect x="141.50" y="825.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.55785;stroke-dasharray:2.78925 2.78925" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,173.50 15.00,160.00 15.00,700.00 0.00,686.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.55785" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M435.00,820.00 L135.00,820.00 M555.00,40.00 L855.00,40.00 M135.00,700.00 L15.00,700.00 L15.00,160.00 L135.00,160.00 L135.00,700.00 L435.00,700.00 L435.00,160.00 L855.00,160.00 M555.00,160.00 L555.00,700.00 L435.00,700.00" style="fill:none;stroke:#00a651;stroke-width:0.92975;stroke-dasharray:7.438 3.719" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M135.00,820.00 L135.00,700.00 L134.00,721.00 L88.80,784.00 L16.00,784.00 L15.00,700.00 L0.00,686.50 L0.00,173.50 L15.00,160.00 L16.00,139.00 L61.20,76.00 L134.00,76.00 L135.00,160.00 L435.00,160.00 L436.00,76.00 L508.80,76.00 L554.00,139.00 L555.00,160.00 L555.00,40.00 L556.50,40.01 L556.50,32.00 L557.11,25.76 L558.94,19.75 L561.89,14.22 L565.87,9.37 L570.72,5.39 L576.25,2.44 L582.26,0.61 L588.50,0.00 L821.50,0.00 L827.74,0.61 L833.75,2.44 L839.28,5.39 L844.13,9.37 L848.11,14.22 L851.06,19.75 L852.89,25.76 L853.50,32.00 L853.50,40.00 L855.00,40.00 L855.00,700.00 L555.00,700.00 L554.00,784.00 L481.20,784.00 L436.00,721.00 L435.00,700.00 L435.00,820.00 L433.50,820.00 L433.50,828.00 L432.89,834.24 L431.06,840.25 L428.11,845.78 L424.13,850.63 L419.28,854.61 L413.75,857.56 L407.74,859.39 L401.50,860.00 L168.50,860.00 L162.26,859.39 L156.25,857.56 L150.72,854.61 L145.87,850.63 L141.89,845.78 L138.94,840.25 L137.11,834.24 L136.50,828.00 L136.50,820.00 L135.00,820.00 M555.00,40.00 L556.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.92975" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="888.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/lord-of-the-dings-chime-game · </text>
+  <text x="-11.00" y="899.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=540 D=120 glue=15.0 tuck=40.0 dust=84.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="910.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

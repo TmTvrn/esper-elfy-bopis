@@ -1,0 +1,565 @@
+{
+  "asset": "tidebauble",
+  "display_name": "Tidebauble",
+  "gallery_source": 137,
+  "collection": "Tide",
+  "source_scenery": "scenery/collectibles.glb",
+  "model": "tidebauble",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tidebauble",
+  "expected_assemblies": 1,
+  "triangles": 2292,
+  "raw_gltf_vertices": 1955,
+  "welded_1e5_vertices": 1214,
+  "welded_1e5_connected_shells": 34,
+  "materials": 1,
+  "material_names": [
+    "M_Tidebauble"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "tidebauble",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.362521,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.362521,
+    0.5,
+    0.938583
+  ],
+  "dimensions_blender_xyz": [
+    0.725041,
+    1.0,
+    0.938583
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1214,
+    "welded_shells": 34,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.555623,
+    "min_dot_corner": 0.228688,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "check_vendor_mesh": {
+    "exit_code": 0,
+    "stdout": "PASS tidebauble 2292 triangles 34 outward shells"
+  },
+  "file_size_bytes": 1590036,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb",
+      "  2292 triangles, 1955 positions, 1955 normals, 1955 UV0",
+      "  Mesh-local XYZ [-0.362521, 0, -0.5] to [0.362521, 0.938583, 0.5], size [0.725041, 0.938583, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_collectibles_glb": {
+    "original_packed_triangles": 4510,
+    "new_triangles": 2292,
+    "triangle_reduction_pct": 49.18,
+    "original_dims_blender_xyz": [
+      0.7533,
+      1.0,
+      0.9018
+    ],
+    "new_dims_blender_xyz_facing_neg_y": [
+      0.725041,
+      1.0,
+      0.938583
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_core",
+      "role": "frosted_aqua_glass",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0760645,
+      "rect": [
+        0.009,
+        0.009,
+        0.3335,
+        0.2524
+      ]
+    },
+    {
+      "name": "snout_bottle",
+      "role": "frosted_aqua_glass",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0064647,
+      "rect": [
+        0.3425,
+        0.009,
+        0.586,
+        0.1713
+      ]
+    },
+    {
+      "name": "eye_marble_R",
+      "role": "amber_marble",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0013156,
+      "rect": [
+        0.595,
+        0.009,
+        0.7775,
+        0.151
+      ]
+    },
+    {
+      "name": "eye_marble_L",
+      "role": "amber_marble",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0013156,
+      "rect": [
+        0.7865,
+        0.009,
+        0.9691,
+        0.151
+      ]
+    },
+    {
+      "name": "leg_FL",
+      "role": "cobalt_glass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0042199,
+      "rect": [
+        0.3921,
+        0.5431,
+        0.5442,
+        0.6547
+      ]
+    },
+    {
+      "name": "leg_FR",
+      "role": "cobalt_glass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0042199,
+      "rect": [
+        0.5532,
+        0.5431,
+        0.7054,
+        0.6547
+      ]
+    },
+    {
+      "name": "leg_BL",
+      "role": "cobalt_glass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.004391,
+      "rect": [
+        0.7144,
+        0.5431,
+        0.8665,
+        0.6547
+      ]
+    },
+    {
+      "name": "leg_BR",
+      "role": "cobalt_glass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.004391,
+      "rect": [
+        0.009,
+        0.684,
+        0.1611,
+        0.7955
+      ]
+    },
+    {
+      "name": "belly_bead",
+      "role": "cobalt_glass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004124,
+      "rect": [
+        0.1701,
+        0.684,
+        0.3223,
+        0.7955
+      ]
+    },
+    {
+      "name": "shard_mint_front_crown",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0054315,
+      "rect": [
+        0.009,
+        0.2614,
+        0.1916,
+        0.3933
+      ]
+    },
+    {
+      "name": "shard_mint_top_peak",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0077589,
+      "rect": [
+        0.2006,
+        0.2614,
+        0.3831,
+        0.3933
+      ]
+    },
+    {
+      "name": "shard_mint_rear_dome",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0062811,
+      "rect": [
+        0.3921,
+        0.2614,
+        0.5747,
+        0.3933
+      ]
+    },
+    {
+      "name": "shard_mint_mid_L",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0048799,
+      "rect": [
+        0.5837,
+        0.2614,
+        0.7662,
+        0.3933
+      ]
+    },
+    {
+      "name": "shard_mint_mid_R",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0048989,
+      "rect": [
+        0.7752,
+        0.2614,
+        0.9578,
+        0.3933
+      ]
+    },
+    {
+      "name": "shard_mint_rear_L",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0040744,
+      "rect": [
+        0.009,
+        0.4023,
+        0.1916,
+        0.5341
+      ]
+    },
+    {
+      "name": "shard_mint_rear_R",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0040592,
+      "rect": [
+        0.2006,
+        0.4023,
+        0.3831,
+        0.5341
+      ]
+    },
+    {
+      "name": "shard_mint_low_L",
+      "role": "seaglass_mint",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0016232,
+      "rect": [
+        0.3921,
+        0.4023,
+        0.5747,
+        0.5341
+      ]
+    },
+    {
+      "name": "shard_amber_flank_L",
+      "role": "seaglass_amber",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0029076,
+      "rect": [
+        0.5837,
+        0.4023,
+        0.7662,
+        0.5341
+      ]
+    },
+    {
+      "name": "shard_amber_low_FL",
+      "role": "seaglass_amber",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0010038,
+      "rect": [
+        0.7752,
+        0.4023,
+        0.9578,
+        0.5341
+      ]
+    },
+    {
+      "name": "shard_amber_flank_R",
+      "role": "seaglass_amber",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0025775,
+      "rect": [
+        0.009,
+        0.5431,
+        0.1916,
+        0.675
+      ]
+    },
+    {
+      "name": "shard_amber_front_R",
+      "role": "seaglass_amber",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.001319,
+      "rect": [
+        0.2006,
+        0.5431,
+        0.3831,
+        0.675
+      ]
+    },
+    {
+      "name": "barnacle_crown_0",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006385,
+      "rect": [
+        0.3313,
+        0.684,
+        0.453,
+        0.7752
+      ]
+    },
+    {
+      "name": "barnacle_crown_1",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004206,
+      "rect": [
+        0.462,
+        0.684,
+        0.5837,
+        0.7752
+      ]
+    },
+    {
+      "name": "barnacle_shldr_R",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002516,
+      "rect": [
+        0.5927,
+        0.684,
+        0.7144,
+        0.7752
+      ]
+    },
+    {
+      "name": "barnacle_low_L0",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002368,
+      "rect": [
+        0.7234,
+        0.684,
+        0.8451,
+        0.7752
+      ]
+    },
+    {
+      "name": "barnacle_low_L1",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002108,
+      "rect": [
+        0.8541,
+        0.684,
+        0.9758,
+        0.7752
+      ]
+    },
+    {
+      "name": "barnacle_mid_L0",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002961,
+      "rect": [
+        0.009,
+        0.8045,
+        0.1307,
+        0.8958
+      ]
+    },
+    {
+      "name": "barnacle_mid_L1",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002108,
+      "rect": [
+        0.1397,
+        0.8045,
+        0.2614,
+        0.8958
+      ]
+    },
+    {
+      "name": "barnacle_mid_L2",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000186,
+      "rect": [
+        0.2704,
+        0.8045,
+        0.3921,
+        0.8958
+      ]
+    },
+    {
+      "name": "barnacle_rear_R",
+      "role": "barnacle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002368,
+      "rect": [
+        0.4011,
+        0.8045,
+        0.5228,
+        0.8958
+      ]
+    },
+    {
+      "name": "kelp_main_L",
+      "role": "kelp_frond",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005341,
+      "rect": [
+        0.5318,
+        0.8045,
+        0.6738,
+        0.8907
+      ]
+    },
+    {
+      "name": "kelp_side_L",
+      "role": "kelp_frond",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003349,
+      "rect": [
+        0.6828,
+        0.8045,
+        0.8248,
+        0.8907
+      ]
+    },
+    {
+      "name": "kelp_tail_drape",
+      "role": "kelp_frond",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003393,
+      "rect": [
+        0.8338,
+        0.8045,
+        0.9758,
+        0.8907
+      ]
+    },
+    {
+      "name": "kelp_front_curls",
+      "role": "kelp_frond",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001727,
+      "rect": [
+        0.009,
+        0.9048,
+        0.151,
+        0.991
+      ]
+    }
+  ]
+}

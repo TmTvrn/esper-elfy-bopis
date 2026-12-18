@@ -1,0 +1,171 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/flat-dieline.json",
+   "sha256": "64b4e768bde26e9682a0b6f73a39161f32ad3f34a06a71f20b65a02bc89819ea"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/flat.svg",
+   "sha256": "550dd49bad855d980a2e588d6ffcd2d1141c9bf943e0dfbf31bad53843559983",
+   "note": "art layer rendered at 6 px/mm; raster not kept"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/face.png",
+   "sha256": "629fbafd51fdd3e2e1a947d736923aeea208a1b343aca1859c728f0e677f448b"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sporesip-nectar.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "0564d3eec04a5f460c81d0f6c26297ee2a79d80ca329bb5f70b1570fbebeede9"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/atlas.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "dc4dc832daa72fbba108c63adfa76602c3dadef47a5c6e6f418f4a3fd566959d",
+  "gpu_bytes_rgba8_with_mips": 5592405
+ },
+ "px_per_mm": 2.8355,
+ "gutter_px": 8,
+ "max": 1024,
+ "texel_budget": "1024x1024 RGBA8, 2.836 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    252,
+    496
+   ],
+   "size_mm": [
+    88.74,
+    175.1
+   ],
+   "uv": [
+    0.007812,
+    0.007812,
+    0.253906,
+    0.492188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.507812,
+    0.253906,
+    0.992188
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    276,
+    8,
+    252,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    175.1
+   ],
+   "uv": [
+    0.269531,
+    0.007812,
+    0.515625,
+    0.492188
+   ],
+   "uv_gl": [
+    0.269531,
+    0.507812,
+    0.515625,
+    0.992188
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    544,
+    8,
+    252,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    175.1
+   ],
+   "uv": [
+    0.53125,
+    0.007812,
+    0.777344,
+    0.492188
+   ],
+   "uv_gl": [
+    0.53125,
+    0.507812,
+    0.777344,
+    0.992188
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    520,
+    252,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    175.1
+   ],
+   "uv": [
+    0.007812,
+    0.507812,
+    0.253906,
+    0.992188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.007812,
+    0.253906,
+    0.492188
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 355.0,
+   "H": 175.1,
+   "dia": 113.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/flat.svg (art layer, 6 px/mm)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/atlas.png",
+   "--max",
+   "1024",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:51:43Z"
+ },
+ "regenerate": "N7_FLOOD='#8fd0ea' python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py retail/sporesip-nectar flat face 113 208 can 'A cloud of fizz in every can. Find the little cup'\"'\"'s other moods on the five bottles.' 175.1",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
+}

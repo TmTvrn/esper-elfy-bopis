@@ -1,0 +1,103 @@
+{
+ "slug": "vault-iris",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "1",
+  "slug": "vault-iris",
+  "parent": "retail/sector-13-puzzle-vault",
+  "aspect": "1:1",
+  "application": "Inside the vault door",
+  "illustration": "Create a brass iris of thirteen tapered plates shaped like key bits. The blades part to show a small square ruby lit from behind. A thin circle of glowing dust at the edge disappears into midnight ink. Keep the center jewel perfectly aligned."
+ },
+ "parent_job": "retail/sector-13-puzzle-vault",
+ "template": "round",
+ "size_mm": [
+  300.0,
+  300.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat.json (carton 300x300x120: door disc = carton front width)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "ce4ca4f5554fb0f166a005f1bb56513c61fbccd837ee5cb9843b05deba08c09d",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  1004,
+  1004
+ ],
+ "px_per_mm": [
+  3.3467,
+  3.3467
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  1004,
+  1004
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (3.346 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/vault-iris/metadata.json",
+  "metadata_sha256": "83fe2ac129b3fbdf390515630285ac3835989605d4c12bb0267f6ebb16eeaebd",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+  "input_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "ce4ca4f5554fb0f166a005f1bb56513c61fbccd837ee5cb9843b05deba08c09d",
+  "our_sha256": "ce4ca4f5554fb0f166a005f1bb56513c61fbccd837ee5cb9843b05deba08c09d",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/vault-iris/prompt.txt",
+  "prompt_sha256": "a69f1ff7dd1f4a6a363f39ef4d2ba7ff832bfe0df31194ca6aad9683e05673ce",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nCreate a brass iris of thirteen tapered plates shaped like key bits. The blades part to show a small square ruby lit from behind. A thin circle of glowing dust at the edge disappears into midnight ink. Keep the center jewel perfectly aligned.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py vault-iris --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg --branch neon/vendor-art --commit ff94f299425e665b714055dc2023288085eeb17a --size 300x300 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/mark.png",
+  "sha256": "961ab271de4077f879263a04545d8ea02cf6183cf88da54cd76e4d6a6e9da4b6",
+  "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 3.360 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1004x1004 px at source resolution (trim rendered at the master resolution on the plate (3.346 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:10:11Z",
+ "worker": "surfaces-B (plate regenerated by worker A after the source-resolution fix)",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/vault-iris/master-uncut.jpg",
+  "sha256": "ce4ca4f5554fb0f166a005f1bb56513c61fbccd837ee5cb9843b05deba08c09d",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
+ }
+}

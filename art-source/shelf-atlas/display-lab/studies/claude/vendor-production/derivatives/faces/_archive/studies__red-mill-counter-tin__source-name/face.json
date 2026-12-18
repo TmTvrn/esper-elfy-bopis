@@ -1,0 +1,41 @@
+{
+  "job_id": "studies/red-mill-counter-tin",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__red-mill-counter-tin__source-name/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    628,
+    540
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t)",
+  "placement": {
+    "board": "food",
+    "note": null,
+    "title": "House seasoning tin"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "spice tin wrap, unwrapped (cropped R, RED MILL, HOUSE SPICE)",
+  "unwrap": {
+    "cx": 693,
+    "R": 310,
+    "b": 25,
+    "deg": 58,
+    "band": [
+      462,
+      1002
+    ]
+  },
+  "runtime": "hold",
+  "runtime_note": "Master prints RED MILL (possible collision with a real brand). Hold until Astra assigns a vendor name; type and mark use \"House seasoning tin\"."
+}

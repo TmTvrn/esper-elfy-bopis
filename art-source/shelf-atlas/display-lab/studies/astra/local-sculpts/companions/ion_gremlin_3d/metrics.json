@@ -1,0 +1,77 @@
+{
+  "id": "ion_gremlin_3d",
+  "name": "The Ion Gremlin",
+  "family": "workshop",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "ion_gremlin_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ion_gremlin_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.42356639301736504,
+      0.0,
+      -0.3075655384990997
+    ],
+    "max": [
+      0.42356639301736504,
+      1.0,
+      0.3075655384990997
+    ],
+    "dimensions": [
+      0.8471327860347301,
+      1.0,
+      0.6151310769981994
+    ]
+  },
+  "sites": [
+    {
+      "key": "signal",
+      "name": "Signal Club",
+      "level": 1,
+      "department": "09",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.817
+    },
+    {
+      "key": "front9",
+      "name": "Signal Club • Split controller",
+      "level": 1,
+      "department": "09",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.49
+    }
+  ],
+  "original": {
+    "sha256": "322cd90e18dca4347dc4fc7607550d61489fac9c1afea540132479b09c25ae1b",
+    "bytes": 97028,
+    "triangles": 5066,
+    "vertices": 5456,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "8d70979fe16ae50544a23d08ba092f96dd88b839b0275fc2235976cce7c6ec4f",
+    "bytes": 117324,
+    "triangles": 5906,
+    "vertices": 6728,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "417ead321f88065522e0880a233d059e1cad5966e8f88827dfb32d25e374f20a",
+    "bytes": 115500,
+    "triangles": 5794,
+    "vertices": 6632,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

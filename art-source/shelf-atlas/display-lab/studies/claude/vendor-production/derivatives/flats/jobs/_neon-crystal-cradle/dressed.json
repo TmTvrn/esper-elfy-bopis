@@ -1,0 +1,105 @@
+{
+ "kind": "dressed structural flat",
+ "status": "ready",
+ "worker": "F4 (re-dress of F1)",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/dressed.svg",
+ "preview": "dressed.png",
+ "preview_px_per_mm": 3,
+ "neon_source": {
+  "branch": "neon/vendor-art",
+  "commit": "82bc214d51dd84eedf54e01e42ae947cbe89b23d",
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/crystal-cradle/crystal-cradle-dieline.svg",
+  "sha256": "2431007e4d67c578fa94dfbaba62e36774a129b41b0452524c803cda733fe1a7",
+  "dimensions_json": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/crystal-cradle/dimensions.json",
+  "finished_mm": [
+   116.0,
+   116.0,
+   156.0
+  ],
+  "flat_mm": [
+   486.0,
+   428.0
+  ],
+  "note": "Neon's ink (01) and tooling (02) layers are copied verbatim; nothing of Neon's was edited.",
+  "branch_commit": "neon/vendor-art@82bc214d51dd84eedf54e01e42ae947cbe89b23d"
+ },
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "layer": "layer-bopis-dressing between Neon layer-artwork and layer-tooling",
+ "tool": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/redress_calyx.py",
+  "branch": "claude/vendor-production",
+  "run": "from the repository root: python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/redress_calyx.py (needs Pillow, cairosvg; reads the F1 base from git at 75e4b18)"
+ },
+ "reason": "product identity over aspect",
+ "redress_note": "Astra, issue #1 20:26: the Ghoul Patrol pick by panel aspect was unrelated art. The live pack is Calyx Orbit, so the Calyx crystal front stays and the sides carry Calyx ornament. Aspect is only a tie-break inside one product family.",
+ "product": "Calyx Orbit · Crystal Cradle",
+ "face_job": "retail/calyx-orbit-pin",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__calyx-orbit-pin/pin.png": {
+   "branch": "claude/vendor-production",
+   "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+   "sha256": "333a97b598cd86a86aa92b873434617d578576e43b361abfceb836ab9ccce1a2",
+   "master": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.png",
+   "master_branch": "codex/vendor-production",
+   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "master_sha256": "94e6f09ba68531612aee1afaab8b59db00f859585ee5e129d1ec50d66b49d201"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/dressed.svg (F1 base)": {
+   "branch": "claude/vendor-production",
+   "commit": "75e4b18",
+   "note": "F1 dressing replaced; Neon ink and tooling layers reused byte-for-byte"
+  }
+ },
+ "placement_mm": {
+  "front": "undressed: Neon's original Calyx Orbit front (CALYX ORBIT crown lettering, copper portal frame, CRYSTAL CRADLE) shows through; portal 80x94 clear",
+  "left": "ivory panel 116x134 with copper double frame; Calyx Orbit moonstone pin cutout (pin.png) at 80 mm wide; caption CALYX ORBIT · MOONSTONE; short Calyx back copy under the pin",
+  "right": "ivory panel with copper double frame; vector prism diagram: mulberry beam enters a copper-edged prism and fans into a six-band Calyx spectrum (rose copper, peach, ivory, moonstone blue, lilac, mulberry) inside a dashed orbit; caption PRISM · LIGHT-THROUGH",
+  "rear": "Neon rear ink shows in full: portal, duet tag punch, cord slot and the EDITION NO. 06 stamp all clear; study mark on the plinth; back copy moved to the left side (Astra: keep the edition stamp clear)",
+  "lid": "undressed: Neon's CALYX ORBIT rim lettering and the 76x76 skylight frame show through"
+ },
+ "palette": {
+  "ivory": "#FFF0D6",
+  "copper": "#994525",
+  "mulberry": "#3B1828",
+  "spectrum": [
+   "#c9846a",
+   "#e7b08f",
+   "#f3e3c7",
+   "#b9c9e8",
+   "#9d8fc4",
+   "#6b3a63"
+  ]
+ },
+ "checks": {
+  "neon_ink_layer_unchanged": true,
+  "neon_tooling_layer_unchanged": true,
+  "blurb_element_unchanged": false,
+  "edition_stamp_clear": true,
+  "no_tmp_paths": true
+ },
+ "superseded": {
+  "face_job": "toys/ghoul-patrol-searchlight",
+  "rule": "closest face.png aspect to the 116x156 side panel among face-groups 1-2",
+  "why_dropped": "unrelated product chosen by panel aspect"
+ },
+ "audit_unrelated_art": {
+  "checked": "2026-12-17",
+  "result": "ok after re-dress",
+  "previous": "practice: unrelated art (Ghoul Patrol by aspect)",
+  "list": "derivatives/flats/jobs/_audit-unrelated-art.tsv"
+ },
+ "master_branch": "codex/vendor-production",
+ "blurb": {
+  "text": "Three ivory petals chart a star field around one moonstone that wakes with blue fire at dusk.",
+  "words": 17,
+  "replaces": "{{BLURB}}",
+  "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.txt (codex/vendor-production@3fc7db0): three ivory petals, engraved copper charting a star field, blue fire in the moonstone",
+  "placement": "left side panel, three italic mulberry lines at y 236-245 mm under the pin, above the caption",
+  "claims": "none"
+ }
+}

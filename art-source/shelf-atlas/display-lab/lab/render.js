@@ -247,9 +247,10 @@ export class LabScene {
     for(const m of b.far)m.visible=!detailed
     for(const m of b.near)m.visible=detailed
   }
+  get releaseRange() { return this.range + (this.maxTex <= 512 ? 1.5 : 6) }
   // Stream textures: load images used by bays near the camera (or focused), drop far ones.
   update(camPos, focusId) {
-    const release = this.range + (this.maxTex <= 512 ? 1.5 : 6)
+    const release = this.releaseRange
     for (const b of this.bays) {
       const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z, b.y == null ? 0 : ((camPos.y || 0) - b.y) * 2.9)
       // Back-to-back floor displays have a solid divider. Spend the memory
@@ -269,6 +270,11 @@ export class LabScene {
     }
     this.loadQueue = this.loadQueue.filter(r => r.state === 'queued')
     this.loadQueue.sort((a,b) => a.distance - b.distance)
+    this.fillSlots()
+  }
+  // Hand a free decoder to the closest queued image immediately. Waiting
+  // for the next draw between batches made initial loading depend on FPS.
+  fillSlots() {
     while (this.loading < (this.maxTex <= 512 ? 3 : 6) && this.loadQueue.length) this.load(this.loadQueue.shift())
   }
   async load(r) {
@@ -286,11 +292,17 @@ export class LabScene {
       const k = Math.min(1, limit / Math.max(sw, sh))
       const bmp = await createImageBitmap(full, sx, sy, sw, sh, { resizeWidth: Math.max(1, Math.round(sw * k)), resizeHeight: Math.max(1, Math.round(sh * k)), resizeQuality: 'high', imageOrientation: 'flipY' })
       if (r.state !== 'loading') { bmp.close(); return }
+      if (r.distance >= this.releaseRange) { r.state = 'none'; bmp.close(); return }
       const t = new THREE.Texture(bmp); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true
       t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true
       r.tex = t; for (const m of [r.mat, r.billMat]) { m.map = t; m.color.set(0xffffff); m.needsUpdate = true }
       r.state = 'ready'
-    } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally { full?.close(); this.loading--; this.invalidate?.() }
+    } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally {
+      full?.close()
+      this.loading--
+      this.fillSlots()
+      this.invalidate?.()
+    }
   }
   unload(r) {
     this.restore(r)

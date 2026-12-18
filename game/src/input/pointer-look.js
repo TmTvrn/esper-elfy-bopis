@@ -18,6 +18,7 @@ export class PointerLook {
     this.bus = bus;
     this.enabled = true;
     this.mode = 'idle';
+    this.preferTouch = false;
     this.percent = loadSensitivity(this.win);
 
     this.doc.addEventListener('pointerlockerror', () => this.useFreeLook());
@@ -29,7 +30,9 @@ export class PointerLook {
     this.doc.addEventListener('visibilitychange', () => { if (this.doc.hidden) this.release(); });
 
     canvas.addEventListener('mousedown', event => {
-      if (!this.active || event.button !== 0 || event.ctrlKey) return;
+      // Touch controls own the scan action. Ignore compatibility mouse
+      // events synthesized at the end of a drag or a button tap.
+      if (!this.active || this.mode === 'touch' || event.button !== 0 || event.ctrlKey) return;
       this.retryLock();
       bus.emit('action', 'scan');
     });
@@ -65,7 +68,7 @@ export class PointerLook {
   }
 
   get locked() { return this.doc.pointerLockElement === this.canvas; }
-  get active() { return this.mode === 'locked' || this.mode === 'free'; }
+  get active() { return this.mode === 'locked' || this.mode === 'free' || this.mode === 'touch'; }
 
   move(event) {
     if (!this.active) return;
@@ -109,6 +112,12 @@ export class PointerLook {
 
   capture() {
     if (!this.enabled || this.mode !== 'idle') return;
+    if (this.preferTouch) {
+      this.mode = 'touch';
+      this.canvas.focus?.({ preventScroll: true });
+      this.bus.emit('control:active', true);
+      return;
+    }
     this.mode = 'pending';
     this.retried = false;
     this.requestLock();

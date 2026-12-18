@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/bluebellion-kiosk",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__bluebellion-kiosk.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.png",
+   "sha256": "d5c5582843b55d6eb288351c5970c25043184e21fbbc112b1d72ab57d886dd38"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.json",
+   "sha256": "ff20fa15ea03a485effcb1e5288cc353d345c4f6c64f1f0df1a0df0b9bf107f3"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

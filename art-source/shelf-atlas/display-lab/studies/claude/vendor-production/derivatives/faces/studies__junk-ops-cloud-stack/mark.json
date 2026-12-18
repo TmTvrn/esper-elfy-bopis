@@ -1,0 +1,37 @@
+{
+  "job_id": "studies/junk-ops-cloud-stack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.txt",
+  "output_px": [
+    486,
+    146
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Cloud Stack",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "bbox": [
+    190,
+    894,
+    488,
+    148
+  ],
+  "keys_hsv_opencv": [
+    "(S < 80) & (V > 150)",
+    "((H < 9) | (H > 170)) & (S > 120) & (V > 70)"
+  ],
+  "method": "HSV key (cracked ivory POP + red OPS) inside the lockup, closed 7 px, dilated 2 px to keep the dark bevel, counters under 250 px filled, 0.9 px blur"
+}

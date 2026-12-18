@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Tideglass · sparkling water",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/face.png",
+    "commit": null,
+    "sha256": "2a6d6d74a5d83b7e9f5c6b4b6542098aeb117e71e1b80b2139a0bba4f1d36ec4",
+    "bytes": 104393,
+    "width": 274,
+    "height": 236,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "29ceeb4d833a0aeb6746200ab857d39905ac9284",
+    "made": "2026-12-17T22:59:04Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 58308,
+      "sha256": "237a6a086ebfe68e965798edf3d2cde3fa47d78e6a2cf1bbfc17093b35ed5f4c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        882
+      ],
+      "uv": [
+        0.0,
+        0.069336,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.861328
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 598450,
+      "sha256": "7326760ee23dd1dee8588d67db5dcdf47963cee1d870e03cd64986bee0baa842",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        882
+      ],
+      "uv": [
+        0.0,
+        0.069336,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.861328
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 27106,
+      "sha256": "1dae8ae490d65fb0ad4d848b192e34acb6868e9bf87aa13f064a14195d191a8c",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        35,
+        512,
+        441
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.931641
+      ],
+      "aspect_h_over_w": 0.861328
+    }
+  ],
+  "wired": false
+}

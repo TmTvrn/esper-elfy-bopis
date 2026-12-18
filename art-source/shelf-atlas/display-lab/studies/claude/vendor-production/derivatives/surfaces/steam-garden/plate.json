@@ -1,0 +1,75 @@
+{
+ "slug": "steam-garden",
+ "status": "ready",
+ "mode": "postcard",
+ "brief": {
+  "wave": "07-luna-line",
+  "lane": "7",
+  "slug": "steam-garden",
+  "parent": "visit/guest",
+  "aspect": "2:1",
+  "application": "Pearl Pond · the singing springs",
+  "illustration": "Open the iris-colored doors into an impossible quiet hot spring at dawn. Borrow the paired, pleated pink lanterns from the entrance, magnify them to the scale of hot air balloons and let them float just over a mirror pool. Three small one-eyed steam chimes with three uneven pipes below a single jade boulder. Hang strings of pearl bubbles under a deep teal arch. No bathroom hardware or bathers."
+ },
+ "parent_job": "visit/guest",
+ "template": "postcard-front",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/steam-garden/steam-garden.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "cc2ad71fbd1f66e37c4b76c2b5ce19bc19bc3ac6",
+  "sha256": "d08ffd6c80f5ee62bef7c486a4a40735febc3ed9e8e1252c9ab81a678269d477",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/steam-garden/master-uncut.jpg",
+  "sha256": "d08ffd6c80f5ee62bef7c486a4a40735febc3ed9e8e1252c9ab81a678269d477",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "preview": {
+  "path": "preview.webp",
+  "px": [
+   512,
+   256
+  ],
+  "webp_quality": 88,
+  "game_atlas": false,
+  "note": "small game preview, downscaled from plate.png"
+ },
+ "card_back": "Astra (captioned back); not made here",
+ "typography": "none",
+ "pairing": null,
+ "role": null,
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py steam-garden --postcard --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/steam-garden/steam-garden.jpg --branch neon/vendor-art --commit cc2ad71fbd1f66e37c4b76c2b5ce19bc19bc3ac6 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/steam-garden/steam-garden.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, text-free",
+  "preview.webp": "512x256 game preview",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:44:30Z"
+}

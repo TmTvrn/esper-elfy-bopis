@@ -1,0 +1,42 @@
+{
+  "job_id": "retail/quantum-cookies-pack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-portal.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "5d4daffe8a81585cf2cfc2a29450402a9671139168f2f1c18ab9b337a719b441",
+  "master_size": [
+    1448,
+    1086
+  ],
+  "output_size": [
+    700,
+    700
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "treats",
+    "note": "Startled traveler on the sign and pouches. The companion photograph shows the rotating cookie flap.",
+    "title": "Quantum Cookies · complete the portal"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      95,
+      150
+    ],
+    [
+      632,
+      140
+    ],
+    [
+      628,
+      880
+    ],
+    [
+      102,
+      895
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective to a square (the print is 1:1); the zip seal band, gusset and pouch margin are excluded (printed art only)",
+  "face": "photographed pouch front from the portal-puzzle study"
+}

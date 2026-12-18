@@ -1,0 +1,41 @@
+{
+  "job_id": "gear/patchbay-mini-synth",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    505,
+    99
+  ],
+  "alpha": true,
+  "crop_rect": [
+    52,
+    180,
+    515,
+    95
+  ],
+  "method": "crop + tools/cutout.py --mode flat --pad 8 PATCHBAY logo with cable coupler",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.763,
+    "halo_ratio": 0.337,
+    "bbox": [
+      20,
+      7,
+      489,
+      83
+    ]
+  },
+  "placement": {
+    "board": "music",
+    "note": "Patchbay sign and twelve cartons beside a playable chord demo.",
+    "title": "Pocket patch synth"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

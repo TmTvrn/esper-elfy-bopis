@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Bloom Tonic",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/mark.png",
+    "commit": null,
+    "sha256": "3a41ee28a0e4e1db23687dfc1766a958f4ee46e56619770e2f914ce0c07dcd36",
+    "bytes": 75850,
+    "width": 190,
+    "height": 198,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:52:26Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 310582,
+      "sha256": "bcbae5df7d535bb23a80c8864cda0992020912aacaee71ae8a8b8bc0346b7555",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        20,
+        0,
+        983,
+        1024
+      ],
+      "uv": [
+        0.019531,
+        0.0,
+        0.979492,
+        1.0
+      ],
+      "aspect_h_over_w": 1.041709
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 846715,
+      "sha256": "0528945b2acd2c767498f02edb64688757c91d2ecf5f6a61575bfcc640ef2f64",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        20,
+        0,
+        983,
+        1024
+      ],
+      "uv": [
+        0.019531,
+        0.0,
+        0.979492,
+        1.0
+      ],
+      "aspect_h_over_w": 1.041709
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 124536,
+      "sha256": "e7fbd3f4e48a7c80ab6e1585dc7003ed67dfedcd84ba0e1fa57c43a95acb4b72",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        10,
+        0,
+        491,
+        512
+      ],
+      "uv": [
+        0.019531,
+        0.0,
+        0.978516,
+        1.0
+      ],
+      "aspect_h_over_w": 1.04277
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    190,
+    198
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

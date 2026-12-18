@@ -1,0 +1,37 @@
+{
+  "name": "chromabyte",
+  "source": {
+    "board": "The tasting counter",
+    "order": 1,
+    "reference": "chromabyte/chromabyte-pack.png",
+    "prompt": "retail/chromabyte-kiosk.txt",
+    "proposed_use": "Chromabyte",
+    "notes": "Proposed use gives the name; \"Tricolor crisps\" is the only descriptor its linked prompt allows."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#2a1640"
+  },
+  "lines": [
+    {
+      "text": "Chromabyte",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 108,
+      "tracking": 0.02,
+      "case": "upper",
+      "fill": "#f6ecd2",
+      "round": 6
+    },
+    {
+      "text": "Tricolor crisps",
+      "font": "Inter",
+      "weight": 700,
+      "size": 40,
+      "tracking": 0.08,
+      "case": "as-is",
+      "fill": "#ffc94a",
+      "round": 0
+    }
+  ]
+}

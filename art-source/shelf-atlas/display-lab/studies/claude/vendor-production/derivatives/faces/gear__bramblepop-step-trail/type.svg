@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 200" width="960" height="200">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="107.6" y="150" text-anchor="start" xml:space="preserve">B</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="189.5" y="150" text-anchor="start" xml:space="preserve">r</text>
+<text id="type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="242.3" y="150" text-anchor="start" xml:space="preserve">a</text>
+<text id="type-line-4" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="315.8" y="150" text-anchor="start" xml:space="preserve">m</text>
+<text id="type-line-5" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="431.4" y="150" text-anchor="start" xml:space="preserve">b</text>
+<text id="type-line-6" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="510.1" y="150" text-anchor="start" xml:space="preserve">l</text>
+<text id="type-line-7" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="546" y="150" text-anchor="start" xml:space="preserve">e</text>
+<text id="type-line-8" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="619.6" y="150" text-anchor="start" xml:space="preserve">p</text>
+<text id="type-line-9" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="698.3" y="150" text-anchor="start" xml:space="preserve">o</text>
+<text id="type-line-10" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="774.9" y="150" text-anchor="start" xml:space="preserve">p</text>
+</defs>
+<rect id="artboard" width="960" height="200" fill="#1d3a14"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#5f8a2a"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#ef5a2c"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-3" fill="#2f5fd0"/></g>
+<g id="type-line-4-layers"><use xlink:href="#type-line-4" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-4" fill="#f2b61c"/></g>
+<g id="type-line-5-layers"><use xlink:href="#type-line-5" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-5" fill="#2bb0b0"/></g>
+<g id="type-line-6-layers"><use xlink:href="#type-line-6" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-6" fill="#8a4fd0"/></g>
+<g id="type-line-7-layers"><use xlink:href="#type-line-7" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-7" fill="#f2b61c"/></g>
+<g id="type-line-8-layers"><use xlink:href="#type-line-8" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-8" fill="#ef5a2c"/></g>
+<g id="type-line-9-layers"><use xlink:href="#type-line-9" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-9" fill="#2f5fd0"/></g>
+<g id="type-line-10-layers"><use xlink:href="#type-line-10" fill="#173a12" stroke="#173a12" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-10" fill="#8a4fd0"/></g>
+</svg>

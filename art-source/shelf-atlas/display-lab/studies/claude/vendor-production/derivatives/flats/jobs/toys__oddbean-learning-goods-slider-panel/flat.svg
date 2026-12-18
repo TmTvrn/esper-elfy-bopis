@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1333.00mm" height="1141.75mm" viewBox="-15.00 -15.00 1333.00 1141.75">
+<title>toys/oddbean-learning-goods-slider-panel flat · toys/oddbean-learning-goods-slider-panel · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1333.00" height="1141.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6665" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="264.0" width="233" height="544" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(128.50 536.00) rotate(0) translate(-113.50 -269.00)"><rect x="-3" y="-3" width="233" height="544" fill="#dcd1be" /></g></g>
+<clipPath id="clip-front"><rect x="239.0" y="264.0" width="423" height="544" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(450.50 536.00) rotate(0) translate(-208.50 -269.00)"><rect x="-3" y="-3" width="423" height="544" fill="#dcd1be" /><image href="../../../faces/toys__oddbean-learning-goods-slider-panel/face.png" xlink:href="../../../faces/toys__oddbean-learning-goods-slider-panel/face.png" x="0.00" y="162.78" width="417.00" height="212.43" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="656.0" y="264.0" width="233" height="544" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(772.50 536.00) rotate(0) translate(-113.50 -269.00)"><rect x="-3" y="-3" width="233" height="544" fill="#dcd1be" /></g></g>
+<clipPath id="clip-back"><rect x="883.0" y="264.0" width="423" height="544" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(1094.50 536.00) rotate(0) translate(-208.50 -269.00)"><rect x="-3" y="-3" width="423" height="544" fill="#dcd1be" /></g></g>
+<clipPath id="clip-top"><rect x="883.0" y="37.0" width="423" height="233" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(1094.50 153.50) rotate(180) translate(-208.50 -113.50)"><rect x="-3" y="-3" width="423" height="233" fill="#dcd1be" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="884.5" y="-3.0" width="420" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(1094.50 20.00) rotate(180) translate(-207.00 -20.00)"><rect x="-3" y="-3" width="420" height="46.0" fill="#dcd1be" /></g></g>
+<clipPath id="clip-bottom"><rect x="239.0" y="802.0" width="423" height="233" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(450.50 918.50) rotate(0) translate(-208.50 -113.50)"><rect x="-3" y="-3" width="423" height="233" fill="#dcd1be" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="240.5" y="1029.0" width="420" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(450.50 1052.00) rotate(0) translate(-207.00 -20.00)"><rect x="-3" y="-3" width="420" height="46.0" fill="#dcd1be" /></g></g>
+<g id="copy-right" transform="translate(772.50 536.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="65.43 33.02 617.86 195.81" x="-211.20" y="-66.93" width="422.40" height="133.86" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__oddbean-learning-goods-slider-panel/type.svg">
+
+
+<defs>
+<text id="bc433-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" x="374.05" y="154.86" text-anchor="middle" xml:space="preserve">Oddbean</text>
+<text id="bc433-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="5.52" x="374.05" y="213.8" text-anchor="middle" xml:space="preserve">LEARNING GOODS</text>
+</defs>
+
+<g id="bc433-type-line-1-layers"><use xlink:href="#bc433-type-line-1" fill="#7a2f86" stroke="#7a2f86" stroke-width="12" stroke-linejoin="round" /></g>
+<g id="bc433-type-line-2-layers"><use xlink:href="#bc433-type-line-2" fill="#1f8f86" stroke="#1f8f86" stroke-width="4" stroke-linejoin="round" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1094.50 153.50) rotate(180)" data-role="back_copy top"><svg viewBox="65.43 33.02 617.86 195.81" x="-162.80" y="-51.59" width="325.60" height="103.18" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__oddbean-learning-goods-slider-panel/type.svg">
+
+
+<defs>
+<text id="bc434-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" x="374.05" y="154.86" text-anchor="middle" xml:space="preserve">Oddbean</text>
+<text id="bc434-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="5.52" x="374.05" y="213.8" text-anchor="middle" xml:space="preserve">LEARNING GOODS</text>
+</defs>
+
+<g id="bc434-type-line-1-layers"><use xlink:href="#bc434-type-line-1" fill="#7a2f86" stroke="#7a2f86" stroke-width="12" stroke-linejoin="round" /></g>
+<g id="bc434-type-line-2-layers"><use xlink:href="#bc434-type-line-2" fill="#1f8f86" stroke="#1f8f86" stroke-width="4" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-bottom" transform="translate(450.50 918.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="65.43 33.02 617.86 195.81" x="-142.45" y="-86.37" width="284.90" height="90.29" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__oddbean-learning-goods-slider-panel/type.svg">
+
+
+<defs>
+<text id="bc435-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" x="374.05" y="154.86" text-anchor="middle" xml:space="preserve">Oddbean</text>
+<text id="bc435-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="5.52" x="374.05" y="213.8" text-anchor="middle" xml:space="preserve">LEARNING GOODS</text>
+</defs>
+
+<g id="bc435-type-line-1-layers"><use xlink:href="#bc435-type-line-1" fill="#7a2f86" stroke="#7a2f86" stroke-width="12" stroke-linejoin="round" /></g>
+<g id="bc435-type-line-2-layers"><use xlink:href="#bc435-type-line-2" fill="#1f8f86" stroke="#1f8f86" stroke-width="4" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="101.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 417×538×227 game mm</tspan></text></g><g id="copy-back" transform="translate(1094.50 536.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-111.93" y="221.82" width="223.85" height="41.18" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc436-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc436-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc436-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc436-study-mark-line-1-layers"><use xlink:href="#bc436-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc436-study-mark-line-2-layers"><use xlink:href="#bc436-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="65.43 33.02 617.86 195.81" x="-142.45" y="-256.08" width="284.90" height="90.29" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__oddbean-learning-goods-slider-panel/type.svg">
+
+
+<defs>
+<text id="bc437-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" x="374.05" y="154.86" text-anchor="middle" xml:space="preserve">Oddbean</text>
+<text id="bc437-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="5.52" x="374.05" y="213.8" text-anchor="middle" xml:space="preserve">LEARNING GOODS</text>
+</defs>
+
+<g id="bc437-type-line-1-layers"><use xlink:href="#bc437-type-line-1" fill="#7a2f86" stroke="#7a2f86" stroke-width="12" stroke-linejoin="round" /></g>
+<g id="bc437-type-line-2-layers"><use xlink:href="#bc437-type-line-2" fill="#1f8f86" stroke="#1f8f86" stroke-width="4" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="17.10" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.65" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Slide the chunky letters along the rail</tspan><tspan x="0.00" dy="19.57">and spell Oddbean, or anything else you</tspan><tspan x="0.00" dy="19.57">like.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="664.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="45.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="892.50" y="5.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="810.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="248.50" y="1037.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,280.50 15.00,267.00 15.00,805.00 0.00,791.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.7998" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M659.00,1032.00 L242.00,1032.00 M886.00,40.00 L1303.00,40.00 M242.00,805.00 L15.00,805.00 L15.00,267.00 L242.00,267.00 L242.00,805.00 L659.00,805.00 L659.00,267.00 L1303.00,267.00 M886.00,267.00 L886.00,805.00 L659.00,805.00" style="fill:none;stroke:#00a651;stroke-width:1.333;stroke-dasharray:10.664 5.332" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M242.00,1032.00 L242.00,805.00 L241.00,844.73 L154.61,963.90 L16.00,963.90 L15.00,805.00 L0.00,791.50 L0.00,280.50 L15.00,267.00 L16.00,227.28 L102.39,108.10 L241.00,108.10 L242.00,267.00 L659.00,267.00 L660.00,108.10 L798.61,108.10 L885.00,227.28 L886.00,267.00 L886.00,40.00 L887.50,40.01 L887.50,32.00 L888.11,25.76 L889.94,19.75 L892.89,14.22 L896.87,9.37 L901.72,5.39 L907.25,2.44 L913.26,0.61 L919.50,0.00 L1269.50,0.00 L1275.74,0.61 L1281.75,2.44 L1287.28,5.39 L1292.13,9.37 L1296.11,14.22 L1299.06,19.75 L1300.89,25.76 L1301.50,32.00 L1301.50,40.00 L1303.00,40.00 L1303.00,805.00 L886.00,805.00 L885.00,963.90 L746.39,963.90 L660.00,844.73 L659.00,805.00 L659.00,1032.00 L657.50,1032.00 L657.50,1040.00 L656.89,1046.24 L655.06,1052.25 L652.11,1057.78 L648.13,1062.63 L643.28,1066.61 L637.75,1069.56 L631.74,1071.39 L625.50,1072.00 L275.50,1072.00 L269.26,1071.39 L263.25,1069.56 L257.72,1066.61 L252.87,1062.63 L248.89,1057.78 L245.94,1052.25 L244.11,1046.24 L243.50,1040.00 L243.50,1032.00 L242.00,1032.00 M886.00,40.00 L887.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.333" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1100.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/oddbean-learning-goods-slider-panel · </text>
+  <text x="-11.00" y="1111.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=417 H=538 D=227 glue=15.0 tuck=40.0 dust=158.9 window=None hang=None · mm</text>
+  <text x="-11.00" y="1122.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+BOPIS • Pocket Counter • 10-moonmilk-night
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A dreamlike silk-screen mural for the pretend night-shake counter of an alien toy warehouse. A dusty-rose milk pitcher floats among a small scatter of ivory stars. One slender arc of pale cream pours from its lip into a deep midnight cup engraved with a rose crescent on the counter. The white line visibly meets the inner rim of the cup. On the right a little local child called Pellune, a broad pleated indigo bell with three tiny round amber lenses in a row, two long fully hollow listening loops sprouting from its crown, and a tiny gold soundstone dangling inside each loop. It balances the enormous cup on two slim articulated serving ribbons and looks up at one escaping droplet. No humanoid silhouette or Earth ears.
+
+Night-blue, chalk cream, warm dusty rose inks, softly grainy overprint edges. Large velvety overlapping circles echo two moons just disappearing into pink cloud banks. Across the left upper quarter set the single word “MOONMILK” in tall spaced cream capitals. Maintain silhouettes crisp enough for a sign across an aisle.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-pour.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/moonmilk-night-shakes.txt

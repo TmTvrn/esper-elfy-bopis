@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="565.00mm" height="431.75mm" viewBox="-15.00 -15.00 565.00 431.75">
+<title>toys/scribblepop-star-stamps flat · toys/scribblepop-star-stamps · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="565.00" height="431.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="72.00,344.00 74.43,292.99 76.91,292.57 53.46,326.00 13.07,326.00 12.03,282.36 -3.00,268.84 -3.00,93.16 12.12,79.55 13.09,69.43 36.54,36.00 76.93,36.00 77.93,78.00 272.07,78.00 273.07,36.00 313.46,36.00 336.91,69.43 334.43,69.01 332.00,17.98 333.50,17.99 333.50,16.65 333.87,12.93 334.99,9.22 336.82,5.79 339.29,2.79 342.29,0.32 345.72,-1.51 349.43,-2.63 353.15,-3.00 516.85,-3.00 520.57,-2.63 524.28,-1.51 527.71,0.32 530.71,2.79 533.18,5.79 535.01,9.22 536.13,12.93 536.50,16.65 536.50,18.00 538.00,18.00 538.00,284.00 337.93,284.00 336.93,326.00 296.54,326.00 273.09,292.57 275.57,292.99 278.00,344.00 276.50,344.00 276.50,345.35 276.13,349.07 275.01,352.78 273.18,356.21 270.71,359.21 267.71,361.68 264.28,363.51 260.57,364.63 256.85,365.00 93.15,365.00 89.43,364.63 85.72,363.51 82.29,361.68 79.29,359.21 76.82,356.21 74.99,352.78 73.87,349.07 73.50,345.35 73.50,344.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2825" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="78.0" width="66" height="206" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(45.00 181.00) rotate(0) translate(-30.00 -100.00)"><rect x="-3" y="-3" width="66" height="206" fill="#491a62" /></g></g>
+<clipPath id="clip-front"><rect x="72.0" y="78.0" width="206" height="206" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(175.00 181.00) rotate(0) translate(-100.00 -100.00)"><rect x="-3" y="-3" width="206" height="206" fill="#491a62" /><image href="../../../faces/toys__scribblepop-star-stamps/face.png" xlink:href="../../../faces/toys__scribblepop-star-stamps/face.png" x="17.90" y="-0.00" width="164.20" height="200.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="272.0" y="78.0" width="66" height="206" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(305.00 181.00) rotate(0) translate(-30.00 -100.00)"><rect x="-3" y="-3" width="66" height="206" fill="#491a62" /><image href="../../../faces/toys__scribblepop-star-stamps/face-2.png" xlink:href="../../../faces/toys__scribblepop-star-stamps/face-2.png" x="5.00" y="84.60" width="50.00" height="30.80" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-back"><rect x="332.0" y="78.0" width="206" height="206" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(435.00 181.00) rotate(0) translate(-100.00 -100.00)"><rect x="-3" y="-3" width="206" height="206" fill="#491a62" /></g></g>
+<clipPath id="clip-top"><rect x="332.0" y="18.0" width="206" height="66" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(435.00 51.00) rotate(180) translate(-100.00 -30.00)"><rect x="-3" y="-3" width="206" height="66" fill="#491a62" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="333.5" y="-3.0" width="203" height="27.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(435.00 10.50) rotate(180) translate(-98.50 -10.50)"><rect x="-3" y="-3" width="203" height="27.0" fill="#491a62" /></g></g>
+<clipPath id="clip-bottom"><rect x="72.0" y="278.0" width="206" height="66" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(175.00 311.00) rotate(0) translate(-100.00 -30.00)"><rect x="-3" y="-3" width="206" height="66" fill="#491a62" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="73.5" y="338.0" width="203" height="27.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(175.00 351.50) rotate(0) translate(-98.50 -10.50)"><rect x="-3" y="-3" width="203" height="27.0" fill="#491a62" /></g></g>
+<g id="copy-right" transform="translate(305.00 181.00) rotate(0)" data-role="back_copy spine"><svg viewBox="19.75 184.25 490.16 115.66" x="-21.25" y="50.94" width="42.50" height="10.03" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__scribblepop-star-stamps/type.svg">
+
+
+<defs>
+<text id="bc25-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="85.32" font-weight="900" letter-spacing="-1.71" x="265" y="265" text-anchor="middle" xml:space="preserve">Scribblepop</text>
+</defs>
+
+<g id="bc25-type-line-1-layers"><use xlink:href="#bc25-type-line-1" fill="#2a1036" stroke="#2a1036" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc25-type-line-1" fill="#ffd23a" stroke="#ffd23a" stroke-width="6" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-top" transform="translate(435.00 51.00) rotate(180)" data-role="back_copy top"><svg viewBox="19.75 184.25 490.16 115.66" x="-74.16" y="-17.50" width="148.32" height="35.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__scribblepop-star-stamps/type.svg">
+
+
+<defs>
+<text id="bc26-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="85.32" font-weight="900" letter-spacing="-1.71" x="265" y="265" text-anchor="middle" xml:space="preserve">Scribblepop</text>
+</defs>
+
+<g id="bc26-type-line-1-layers"><use xlink:href="#bc26-type-line-1" fill="#2a1036" stroke="#2a1036" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc26-type-line-1" fill="#ffd23a" stroke="#ffd23a" stroke-width="6" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-bottom" transform="translate(175.00 311.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="19.75 184.25 490.16 115.66" x="-58.27" y="-23.25" width="116.54" height="27.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__scribblepop-star-stamps/type.svg">
+
+
+<defs>
+<text id="bc27-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="85.32" font-weight="900" letter-spacing="-1.71" x="265" y="265" text-anchor="middle" xml:space="preserve">Scribblepop</text>
+</defs>
+
+<g id="bc27-type-line-1-layers"><use xlink:href="#bc27-type-line-1" fill="#2a1036" stroke="#2a1036" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc27-type-line-1" fill="#ffd23a" stroke="#ffd23a" stroke-width="6" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="20.71" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.57" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 200×200×60 game mm</tspan></text></g><g id="copy-back" transform="translate(435.00 181.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-43.89" y="77.85" width="87.78" height="16.15" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc28-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc28-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc28-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc28-study-mark-line-1-layers"><use xlink:href="#bc28-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc28-study-mark-line-2-layers"><use xlink:href="#bc28-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="19.75 184.25 490.16 115.66" x="-66.50" y="-92.15" width="133.00" height="31.38" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__scribblepop-star-stamps/type.svg">
+
+
+<defs>
+<text id="bc29-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="85.32" font-weight="900" letter-spacing="-1.71" x="265" y="265" text-anchor="middle" xml:space="preserve">Scribblepop</text>
+</defs>
+
+<g id="bc29-type-line-1-layers"><use xlink:href="#bc29-type-line-1" fill="#2a1036" stroke="#2a1036" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc29-type-line-1" fill="#ffd23a" stroke="#ffd23a" stroke-width="6" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="7.59" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.31" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Open the case and stamp a sky full of</tspan><tspan x="0.00" dy="9.13">nested wax stars.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="86.00" width="50.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="80.00" y="86.00" width="190.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="280.00" y="86.00" width="50.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="340.00" y="86.00" width="190.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="340.00" y="26.00" width="190.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="341.50" y="5.00" width="187.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="80.00" y="286.00" width="190.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+  <rect x="81.50" y="346.00" width="187.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.339;stroke-dasharray:1.695 1.695" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,94.50 15.00,81.00 15.00,281.00 0.00,267.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.339" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M275.00,341.00 L75.00,341.00 M335.00,21.00 L535.00,21.00 M75.00,281.00 L15.00,281.00 L15.00,81.00 L75.00,81.00 L75.00,281.00 L275.00,281.00 L275.00,81.00 L535.00,81.00 M335.00,81.00 L335.00,281.00 L275.00,281.00" style="fill:none;stroke:#00a651;stroke-width:0.565;stroke-dasharray:4.52 2.26" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M75.00,341.00 L75.00,281.00 L74.00,291.50 L51.90,323.00 L16.00,323.00 L15.00,281.00 L0.00,267.50 L0.00,94.50 L15.00,81.00 L16.00,70.50 L38.10,39.00 L74.00,39.00 L75.00,81.00 L275.00,81.00 L276.00,39.00 L311.90,39.00 L334.00,70.50 L335.00,81.00 L335.00,21.00 L336.50,21.01 L336.50,16.80 L336.82,13.52 L337.78,10.37 L339.33,7.47 L341.42,4.92 L343.97,2.83 L346.87,1.28 L350.02,0.32 L353.30,0.00 L516.70,0.00 L519.98,0.32 L523.13,1.28 L526.03,2.83 L528.58,4.92 L530.67,7.47 L532.22,10.37 L533.18,13.52 L533.50,16.80 L533.50,21.00 L535.00,21.00 L535.00,281.00 L335.00,281.00 L334.00,323.00 L298.10,323.00 L276.00,291.50 L275.00,281.00 L275.00,341.00 L273.50,341.00 L273.50,345.20 L273.18,348.48 L272.22,351.63 L270.67,354.53 L268.58,357.08 L266.03,359.17 L263.13,360.72 L259.98,361.68 L256.70,362.00 L93.30,362.00 L90.02,361.68 L86.87,360.72 L83.97,359.17 L81.42,357.08 L79.33,354.53 L77.78,351.63 L76.82,348.48 L76.50,345.20 L76.50,341.00 L75.00,341.00 M335.00,21.00 L336.50,21.00" style="fill:none;stroke:#e4002b;stroke-width:0.565" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="392.70" style="font-family:sans-serif;font-size:8.02px;fill:#333">toys/scribblepop-star-stamps · </text>
+  <text x="-11.00" y="402.72" style="font-family:sans-serif;font-size:8.02px;fill:#333">W=200 H=200 D=60 glue=15.0 tuck=21.0 dust=42.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="412.75" style="font-family:sans-serif;font-size:8.02px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

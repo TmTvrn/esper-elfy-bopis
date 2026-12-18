@@ -12,7 +12,7 @@ const boxes=[
   ['rift_brute',wine,flame,.525,-.162],
   ['hushblade',violet,pink,.531,-.033],
   ['grimhood',wine,gold,.516,-.197],
-  ['proctor_ashlar',blue,mint,.409,-.051],
+  ['proctor_ashlar',blue,mint,.409,-.196],
   ['ossuary_vane',royal,cyan,.539,-.185]
 ]
 const cards=[
@@ -46,15 +46,18 @@ export function heroHall(kit){
   // Proctor's extended hand needs a deeper window than the other six.
   const pitch=.717
   boxes.forEach(([id,paper,trim,size,yaw],i)=>{
-    const x=(i-3.5)*pitch,z=.582+.027*cos(i*2.518),base=i===5?.195:.132
+    const x=(i-3.5)*pitch,z=.582+.027*cos(i*2.518)
+    // Keep the bright rays below the transparent hand.
+    const [base,depth,upper,end,lower]=id==='proctor_ashlar'
+      ? [.195,.188,.433,.509,.382] : [.132,.208,.525,.723,.47]
     box(x,.528,z-.465,.689,.822,.039,paper)
     disk(x,.519,z-.438,.569,trim)
     for(const s of [-1,1]){
       const u=x+s*.329
       box(u,.531,z-.317,.031,.804,.309,ink)
       box(u,.531,z-.158,.022,.772,.024,trim)
-      bar(x+s*.132,.525,x+s*.317,.723,z-.429,.047,white)
-      bar(x+s*.128,.47,x+s*.317,.358,z-.428,.032,white)
+      bar(x+s*.132,upper,x+s*.317,end,z-.429,.047,white)
+      bar(x+s*.128,lower,x+s*.317,lower-.112,z-.428,.032,white)
     }
     box(x,.173,z-.231,.692,.113,.467,ink)
     box(x,.865,z-.231,.692,.147,.467,ink)
@@ -63,7 +66,7 @@ export function heroHall(kit){
     put('rod',x,.108+base,z-.206,.571,.013,.433,trim)
     logo('heroes',x,.859,z+.018,.504,.133)
     label(nameplate(id),x,.171,z+.028,0,.623,.096,ink,white)
-    figure(id,x,.116+base,z-.208,size,yaw)
+    figure(id,x,.116+base,z-depth,size,yaw)
   })
   // A sealed Galaxy Rangers carton caps the row of open windows.
   const end=3.5*pitch

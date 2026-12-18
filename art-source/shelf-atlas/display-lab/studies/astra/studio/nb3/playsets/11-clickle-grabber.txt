@@ -1,0 +1,11 @@
+BOPIS • 11 Clickle Grabber • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+A single incredibly tactile retail kit for an alien construction aisle shown perfectly front-on. Entire product isolated on real alpha transparency with a comfortable clear margin. The package itself is an oversized hollow, rigid, transparent capital C with an open right side and a large empty center. Glossy double lip, satin metal spine hinge and one tangerine snap at the lower tip. Real molded toy components nest tightly into shallow pockets around the clear arc. Cobalt curved rails follow its outside edge, straight turquoise and lime bars with clean rows of circular holes, hot pink balls and orange pivot pins fitted like jewels in between. Parts alone supply the color of the letter. Bright controlled edge highlights with excellent clarity through the shell, no opaque color behind the parts. The flattish bottom sits in a slim deep-blue card cradle with a signature brand mark built from the same punched construction bars and candy-colored pivot pins spelling Clickle with LAB on three primary-color square tiles below. Add GRABBER on a single yellow strip. At the right of the cradle, one small, clean printed picture of the finished scissor toy. Two crossed struts extend to curved cobalt jaws visibly gripping a pink ball. Beautifully photographed, premium engineering, joyous glossy plastic, crisp seams, instantly identifiable C silhouette. No other lettering, packaging layers, people, hands, animals, signatures or scenery.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clickle-lab/clickle-lab-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-toy-filled-shells.png

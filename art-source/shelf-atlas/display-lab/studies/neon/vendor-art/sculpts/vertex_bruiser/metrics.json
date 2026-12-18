@@ -1,0 +1,257 @@
+{
+  "asset": "vertex_bruiser",
+  "display_name": "Vertex Bruiser",
+  "gallery_source": 34,
+  "department": "Island Gamepad",
+  "model": "vertex_bruiser",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "vertex_bruiser",
+  "expected_assemblies": 1,
+  "triangles": 672,
+  "raw_gltf_vertices": 1461,
+  "welded_1e5_vertices": 356,
+  "welded_1e5_connected_shells": 10,
+  "materials": 1,
+  "material_names": [
+    "M_VertexBruiser"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_bleed_px": 6,
+  "gltf_node_extras": {
+    "model": "vertex_bruiser",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.344725,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.344725,
+    0.736845
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.689451,
+    0.736845
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 356,
+    "welded_shells": 10,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 523680,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/vertex_bruiser/vertex_bruiser.glb",
+      "  672 triangles, 1461 positions, 1461 normals, 1461 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.344725] to [0.5, 0.736845, 0.344725], size [1, 0.736845, 0.689451]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS vertex_bruiser 672 triangles 10 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "loop.glb",
+    "original_raw_triangles": 122,
+    "new_triangles": 672,
+    "triangle_delta": 550,
+    "raw_triangle_reduction_pct": -450.82,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.7387,
+      0.7838
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.689451,
+      0.736845
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_pyramid",
+      "role": "red_poly",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0382961,
+      "rect": [
+        0.012,
+        0.505,
+        0.51,
+        0.988
+      ]
+    },
+    {
+      "name": "head_cube",
+      "role": "yellow_head",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0062572,
+      "rect": [
+        0.53,
+        0.505,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "red_poly",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.001889,
+      "rect": [
+        0.36,
+        0.255,
+        0.545,
+        0.485
+      ]
+    },
+    {
+      "name": "fist_l",
+      "role": "blue_fist",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0129819,
+      "rect": [
+        0.012,
+        0.255,
+        0.34,
+        0.485
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "red_poly",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0020695,
+      "rect": [
+        0.36,
+        0.012,
+        0.545,
+        0.235
+      ]
+    },
+    {
+      "name": "fist_r",
+      "role": "blue_fist",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0153768,
+      "rect": [
+        0.012,
+        0.012,
+        0.34,
+        0.235
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "red_poly",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0008745,
+      "rect": [
+        0.565,
+        0.255,
+        0.745,
+        0.485
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "yellow_poly",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0006549,
+      "rect": [
+        0.765,
+        0.255,
+        0.988,
+        0.485
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "red_poly",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0008745,
+      "rect": [
+        0.565,
+        0.012,
+        0.745,
+        0.235
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "yellow_poly",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000664,
+      "rect": [
+        0.765,
+        0.012,
+        0.988,
+        0.235
+      ]
+    }
+  ]
+}

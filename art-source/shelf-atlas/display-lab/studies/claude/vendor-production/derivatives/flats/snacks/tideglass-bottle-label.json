@@ -1,0 +1,259 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 204.2,
+  "H": 70.0,
+  "dia": 65.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  242.2,
+  121.14
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    25.53,
+    70.0
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    31.53,
+    76.0
+   ],
+   "safe_rect": [
+    3,
+    3,
+    19.53,
+    64.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    25.53,
+    0,
+    51.05,
+    70.0
+   ],
+   "bleed_rect": [
+    22.53,
+    -3,
+    57.05,
+    76.0
+   ],
+   "safe_rect": [
+    28.53,
+    3,
+    45.05,
+    64.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    76.58,
+    0,
+    51.05,
+    70.0
+   ],
+   "bleed_rect": [
+    73.58,
+    -3,
+    57.05,
+    76.0
+   ],
+   "safe_rect": [
+    79.58,
+    3,
+    45.05,
+    64.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    127.63,
+    0,
+    51.05,
+    70.0
+   ],
+   "bleed_rect": [
+    124.63,
+    -3,
+    57.05,
+    76.0
+   ],
+   "safe_rect": [
+    130.63,
+    3,
+    45.05,
+    64.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    178.68,
+    0,
+    25.53,
+    70.0
+   ],
+   "bleed_rect": [
+    175.68,
+    -3,
+    31.53,
+    76.0
+   ],
+   "safe_rect": [
+    181.68,
+    3,
+    19.53,
+    64.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    204.2,
+    0,
+    8.0,
+    70.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    25.53,
+    0,
+    0.0,
+    70.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    76.58,
+    0,
+    0.0,
+    70.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    127.63,
+    0,
+    0.0,
+    70.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    178.68,
+    0,
+    0.0,
+    70.0
+   ]
+  },
+  {
+   "name": "wave_datum",
+   "bbox": [
+    0,
+    40,
+    204.2,
+    0
+   ]
+  },
+  {
+   "name": "wave_band",
+   "bbox": [
+    0.0,
+    33.0,
+    204.2,
+    14.0
+   ]
+  }
+ ],
+ "cut_length_mm": 564.41,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start.",
+  "One wave across three bottles: the visible front is about 0.5 x circumference wide; offset each bottle's wave phase by its shelf position."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "c8c25664f91d590a2345d6b4d1237a8113b6bc116a41c2185ad7162914d72940",
+   "bytes": 1004772
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/flowstate-tideglass.txt",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "0a9fb22f33dafad5155de94f48c8d565f3b20bea1d378e5908bd5665bc23883a",
+   "bytes": 586
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/snacks/tideglass-bottle-label.svg",
+  "width_mm": 242.20352248333654,
+  "height_mm": 121.13772015520854
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preset": "snacks",
+   "file": "tideglass-bottle-label.svg"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:31:16Z"
+ },
+ "pack": "bottle",
+ "assumed_real_mm": {
+  "diameter": 65.0,
+  "height": 220,
+  "label_height": 70
+ },
+ "suggested_game_scale": 2.5,
+ "assumed_game_mm": {
+  "diameter": 162.5,
+  "height": 550.0,
+  "label_height": 175.0
+ }
+}

@@ -73,3 +73,9 @@ export const walks={
   court:['Dress-up & dolls', 'runway front6 island-compact vanity front7 front47 island-harp front46'.split(' ')],
   stage:['Music & magic', 'synth orchestra orchestraKits organ front17 choir front18 circus'.split(' ')],
 }
+
+// The fixed-camera links to Little Wild and Goo Crew use the name of
+// the activity on the shelf. Both links should also work as tour stops.
+export function tourKey(key){
+  return key==='canopy'?'garden':key==='mix'?'goo':key
+}

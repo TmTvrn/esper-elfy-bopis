@@ -1,0 +1,45 @@
+{
+  "job_id": "toys/ghoul-patrol-searchlight",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+  "master_px": [
+    1122,
+    1402
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.txt",
+  "output_px": [
+    1070,
+    1376
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Ghoul Patrol",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "crop_quad": [
+    [
+      33,
+      12
+    ],
+    [
+      1103,
+      12
+    ],
+    [
+      1103,
+      1388
+    ],
+    [
+      33,
+      1388
+    ]
+  ],
+  "method": "tools/cutout.py auto (flat, pad 0): card with raised Euro-punch tab on the warm-gray sweep; straight-on master, identity warp"
+}

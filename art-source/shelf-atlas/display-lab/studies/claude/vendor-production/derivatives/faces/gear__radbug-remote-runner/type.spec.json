@@ -1,0 +1,126 @@
+{
+ "canvas": [
+  900,
+  280
+ ],
+ "lines": [
+  {
+   "text": "R",
+   "x": 81.4,
+   "y": 170,
+   "size": 170,
+   "fill": "#e8231e",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "A",
+   "x": 198.0,
+   "y": 170,
+   "size": 170,
+   "fill": "#f7d21a",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "D",
+   "x": 331.3,
+   "y": 170,
+   "size": 170,
+   "fill": "#1f5fe0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "B",
+   "x": 455.5,
+   "y": 170,
+   "size": 170,
+   "fill": "#f2f2f2",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "U",
+   "x": 569.4,
+   "y": 170,
+   "size": 170,
+   "fill": "#3cc21e",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "G",
+   "x": 692.7,
+   "y": 170,
+   "size": 170,
+   "fill": "#ff6f12",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#101010",
+    "width": 8
+   }
+  },
+  {
+   "text": "REMOTE STUNT BUGGY",
+   "x": 450,
+   "y": 250,
+   "size": 40,
+   "fill": "#d8dde2",
+   "font": "Inter Display",
+   "weight": 700,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": 0.24
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Per-letter colours from the badge (red R, yellow A, blue D, white B, green U, orange G). Product line from queue title; master carries only RADBUG. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png @ 3fc7db0.",
+  "board": "track",
+  "proposed_use": "Remote stunt buggy",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.txt"
+ },
+ "background": "#2a2c30",
+ "name": "type"
+}

@@ -1,0 +1,68 @@
+{
+ "job_id": "retail/mycobucha-kiosk",
+ "title": "Cap Fizz",
+ "brand": "Cap Fizz",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "22451f648754d0c2ffd7e07e3bccfa74db0b524290d23ec84a0cdf4c3f34aef8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "carrier flat",
+ "template": "label",
+ "form": "scalloped bottle label wrap",
+ "dims_game_mm": {
+  "circ": 510,
+  "h": 190
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "real_mm": {
+  "bottle diameter": 65,
+  "label height": 76,
+  "circumference": 204
+ },
+ "copy": "Bottled at the underground soda garden, where the cap floats free. Serve chilled.",
+ "flood": "#efe3c8",
+ "ink": "#3e2416",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/face.png",
+   "sha256": "6f3b208faad2fa631041a291c1a2f59874ea69b012b733642806f9a1080c56d2"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/mark.png",
+   "sha256": "6b674d90acd8ff70e352a15ef6824ba31f14763b5200cbba2c6042a9c9800add"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/type.svg",
+  "sha256": "3aa3799bbb7de8142e413a59589a2b3fb3132fed19d3ed78762948bfc1749cc2",
+  "embedded": "inline live SVG, ids prefixed per instance"
+ },
+ "outputs": {
+  "flat.svg": "layered; face PNGs linked by relative path",
+  "flat.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "dieline.json": "panel rects in mm"
+ },
+ "flags": []
+}

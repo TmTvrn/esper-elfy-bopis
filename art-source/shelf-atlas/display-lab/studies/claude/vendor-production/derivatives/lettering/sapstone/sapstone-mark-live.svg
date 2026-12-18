@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 568.6 144.7" width="568.6" height="144.7">
+<!-- sapstone · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sapstone", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="sapstone-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="100" font-weight="700" letter-spacing="6" x="284.3" y="99.7" text-anchor="middle" xml:space="preserve">SAPSTONE</text>
+</defs>
+<rect id="badge" x="7" y="7" width="554.6" height="130.7" rx="65.35" fill="#ead8b6" stroke="#b5732a" stroke-width="6" stroke-linejoin="round"/>
+<g id="sapstone-line-1-layers"><use xlink:href="#sapstone-line-1" fill="#7a3f12"/></g>
+</svg>

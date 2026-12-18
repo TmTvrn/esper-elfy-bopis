@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Sunspill · popcorn drizzle",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/face.png",
+    "commit": null,
+    "sha256": "11fc89b934d081f864b32e3680daf0e61a8cfa814b3e2833adc1bfc327915efe",
+    "bytes": 167400,
+    "width": 291,
+    "height": 330,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+    "made": "2026-12-17T22:52:44Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 89622,
+      "sha256": "d4aa99b48230b5bd516b36f0368586a852e73390aa4f67b634b3221c905835cf",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        60,
+        0,
+        903,
+        1024
+      ],
+      "uv": [
+        0.058594,
+        0.0,
+        0.94043,
+        1.0
+      ],
+      "aspect_h_over_w": 1.133998
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 710937,
+      "sha256": "e8267168ab20ddc8bbc74ec0c12f5d6244c4d44673c04272871ec6af5c48d237",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        60,
+        0,
+        903,
+        1024
+      ],
+      "uv": [
+        0.058594,
+        0.0,
+        0.94043,
+        1.0
+      ],
+      "aspect_h_over_w": 1.133998
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 39040,
+      "sha256": "5c7718ecac30fcf57e8f47546c305f6fec8b92c0531b0c58a80f42484260bebc",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        30,
+        0,
+        451,
+        512
+      ],
+      "uv": [
+        0.058594,
+        0.0,
+        0.939453,
+        1.0
+      ],
+      "aspect_h_over_w": 1.135255
+    }
+  ],
+  "wired": false
+}

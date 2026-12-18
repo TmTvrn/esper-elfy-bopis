@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/dieline.json",
+   "sha256": "431278ba8b3fed9efd2660e1d57cbbc2443bd78e6ad864c20d0ba66b39f7a9e9",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/flat.svg",
+   "sha256": "226d97ccedd4966161fb410ee65217dabe4f23805b3e1b355e4462dd723903ad",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/face.png",
+   "sha256": "c9c00901ba94ca7c99369542ef1764cf3d5ab2ef201117b0020c3f2b5dd97812",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "20c933b3a1eb0393bb22d77b718cd02bd3fdbd4f5f4516a56ffe494b20690aaa",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.2217,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.222 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.329102,
+    0.329102
+   ],
+   "uv_gl": [
+    0.003906,
+    0.670898,
+    0.329102,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    690,
+    8,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.336914,
+    0.003906,
+    0.662109,
+    0.329102
+   ],
+   "uv_gl": [
+    0.336914,
+    0.670898,
+    0.662109,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1372,
+    8,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.669922,
+    0.003906,
+    0.995117,
+    0.329102
+   ],
+   "uv_gl": [
+    0.669922,
+    0.670898,
+    0.995117,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    690,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.336914,
+    0.329102,
+    0.662109
+   ],
+   "uv_gl": [
+    0.003906,
+    0.337891,
+    0.329102,
+    0.663086
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    690,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.336914,
+    0.336914,
+    0.662109,
+    0.662109
+   ],
+   "uv_gl": [
+    0.336914,
+    0.337891,
+    0.662109,
+    0.663086
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    690,
+    666,
+    666
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.669922,
+    0.336914,
+    0.995117,
+    0.662109
+   ],
+   "uv_gl": [
+    0.669922,
+    0.337891,
+    0.995117,
+    0.663086
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 300.0,
+   "D": 300.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 135.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:36:27Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

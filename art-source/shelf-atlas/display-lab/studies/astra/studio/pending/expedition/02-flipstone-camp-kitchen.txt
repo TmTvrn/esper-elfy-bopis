@@ -1,0 +1,18 @@
+BOPIS • Expedition • 02 Flipstone Camp Kitchen
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+Paint a single joyous full-bleed toy carton front for a pretend camp cooking set called FLIPSTONE CAMP KITCHEN. Flat landscape artwork without a physical carton. The first evening on a floating stone reef. One tiny, profoundly overconfident alien cook, built like a real wind-up toy, has threaded an absurdly long wooden spoon through the open middle of its own body. The enormous spoon bowl on the left teeters under one blue pretend bean. At right the cook strains in the opposite direction to balance the load, its expression fiercely determined. The entire body is a low ring of charcoal pumice carrying one tilting cream basalt wedge with three little glowing amber eye sockets. Two blunt curved stone slabs pivot like lifting tongs. One tiny vermilion kerchief tied to the side. No human torso, limbs, head or mouth. Keep the ring opening visible around the spoon and all three eyes trained on the single bean. The cook balances inside a toy bronze skillet angled toward us, with an unheated dark enamel interior. One cold toy jar with blue pieces and a small ridged play loaf sit neatly in the rear. The thick curved near wall of the skillet carries the only lettering. Huge carved cream slab serif FLIPSTONE above smaller CAMP KITCHEN on a near-black inset with vermilion and brass keylines. Distant pierced boulders float in dusky lilac sky beside a tiny split-arch amber shelter. Warm hand-painted gouache, sharp lacquer glints, exaggerated molded seams and visible hinge pins on the tongs. A single comic action readable across a room. No animals, dog features, ears, paws, people, fire, service copy, extra panels or other words.
+
+Source note
+Buck Wild’s changing-prop gag becomes a balancing spoon and miniature kitchen toy. Kettle Sen informs the pumice body. Flipstone is proposed lettering.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/buck-wild-camp-kitchen.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-spoon.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-coffee-jar.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-loaf.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-skillet.png
+art-source/shelf-atlas/display-lab/casting/refs/kettle_sen.jpg

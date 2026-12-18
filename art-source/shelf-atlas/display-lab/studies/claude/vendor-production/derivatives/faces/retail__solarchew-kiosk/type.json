@@ -1,0 +1,59 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/type.svg",
+ "output_size": [
+  831.51,
+  224.66
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "file": "InterDisplay-BlackItalic.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Solarchew"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/type.spec.json",
+ "spec_sha256": "2610f484b3f17b4cd5e6550bdadcec66b3e40001bb7c0e9337c302efefb3bf52",
+ "sources": [],
+ "proposed_use": "Solarchew",
+ "board": "treats",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "notes": "Chunky ivory brush letters on hot pink; Inter Display Black Italic stands in for the brush face. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png.",
+ "job_id": "retail/solarchew-kiosk",
+ "title": "Solarchew",
+ "brand": "Solarchew",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "worker": "N7-C",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "type",
+ "spec_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/type.spec.json",
+  "branch": "claude/vendor-production"
+ }
+}

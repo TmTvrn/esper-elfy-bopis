@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 858.37 274.91" width="858.37" height="274.91">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" x="429.19" y="137.21" text-anchor="middle" xml:space="preserve">Peppermoon</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34" font-weight="700" letter-spacing="4.76" x="429.19" y="208.81" text-anchor="middle" xml:space="preserve">CRESCENT BEDSIDE LIGHT</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#6b1d44" stroke="#6b1d44" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#f3e6cf"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#6b1d44" stroke="#6b1d44" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#d6c4a4"/></g>
+</svg>

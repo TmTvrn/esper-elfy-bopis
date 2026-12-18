@@ -1,0 +1,15 @@
+{
+ "slug": "sapstone-rings",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/sapstone-rings/sapstone-rings.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "181050d6634519adfd356ab1861cfd75654e4bfb",
+  "sha256": "bec7052f07e4b38f3124f3cc1564fac6f7ee030ea8a7d8fc3c076ebe444da298",
+  "pixels": [
+   1024,
+   1024
+  ]
+ }
+}

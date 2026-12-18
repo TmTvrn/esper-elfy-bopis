@@ -1,0 +1,503 @@
+{
+  "asset": "leechbloom",
+  "display_name": "Leechbloom",
+  "gallery_source": 236,
+  "category": "Thimble",
+  "model": "leechbloom",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "leechbloom",
+  "expected_assemblies": 1,
+  "triangles": 2152,
+  "raw_gltf_vertices": 1611,
+  "welded_1e5_vertices": 1132,
+  "welded_1e5_connected_shells": 29,
+  "materials": 1,
+  "material_names": [
+    "M_Leechbloom"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "leechbloom",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.26587,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.26587,
+    0.961985
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.53174,
+    0.961985
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shelf_max_m": 0.446,
+  "welded_topology": {
+    "welded_verts": 1132,
+    "welded_shells": 29,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.529497,
+    "min_dot_corner": 0.058945,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2629864,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/leechbloom/leechbloom.glb",
+      "  2152 triangles, 1611 positions, 1611 normals, 1611 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.26587] to [0.5, 0.961985, 0.26587], size [1, 0.961985, 0.53174]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS leechbloom 2152 triangles 29 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_attic_triangles": 1331,
+    "new_triangles": 2152,
+    "triangle_delta": 821,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.5661,
+      0.9861
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.53174,
+      0.961985
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "calyx_cup",
+      "role": "calyx",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0108215,
+      "rect": [
+        0.759,
+        0.513,
+        0.987,
+        0.741
+      ]
+    },
+    {
+      "name": "petal_0",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0020732,
+      "rect": [
+        0.013,
+        0.759,
+        0.241,
+        0.987
+      ]
+    },
+    {
+      "name": "petal_1",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0019458,
+      "rect": [
+        0.259,
+        0.759,
+        0.487,
+        0.987
+      ]
+    },
+    {
+      "name": "petal_2",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0018278,
+      "rect": [
+        0.013,
+        0.513,
+        0.241,
+        0.741
+      ]
+    },
+    {
+      "name": "petal_3",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0013576,
+      "rect": [
+        0.259,
+        0.513,
+        0.487,
+        0.741
+      ]
+    },
+    {
+      "name": "petal_4",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0013971,
+      "rect": [
+        0.513,
+        0.759,
+        0.741,
+        0.987
+      ]
+    },
+    {
+      "name": "petal_5",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0018469,
+      "rect": [
+        0.759,
+        0.759,
+        0.987,
+        0.987
+      ]
+    },
+    {
+      "name": "petal_6",
+      "role": "petal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0018711,
+      "rect": [
+        0.513,
+        0.513,
+        0.741,
+        0.741
+      ]
+    },
+    {
+      "name": "maw_collar",
+      "role": "maw_collar",
+      "verts": 128,
+      "tris": 256,
+      "vol": 0.0071859,
+      "rect": [
+        0.01,
+        0.27,
+        0.49,
+        0.49
+      ]
+    },
+    {
+      "name": "maw_funnel",
+      "role": "maw_funnel",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0040786,
+      "rect": [
+        0.01,
+        0.01,
+        0.246,
+        0.246
+      ]
+    },
+    {
+      "name": "tooth_0",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.269,
+        0.179,
+        0.3135,
+        0.249
+      ]
+    },
+    {
+      "name": "tooth_1",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.3275,
+        0.179,
+        0.372,
+        0.249
+      ]
+    },
+    {
+      "name": "tooth_2",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.386,
+        0.179,
+        0.4305,
+        0.249
+      ]
+    },
+    {
+      "name": "tooth_3",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.4445,
+        0.179,
+        0.489,
+        0.249
+      ]
+    },
+    {
+      "name": "tooth_4",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.269,
+        0.095,
+        0.3135,
+        0.165
+      ]
+    },
+    {
+      "name": "tooth_5",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.3275,
+        0.095,
+        0.372,
+        0.165
+      ]
+    },
+    {
+      "name": "tooth_6",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.386,
+        0.095,
+        0.4305,
+        0.165
+      ]
+    },
+    {
+      "name": "tooth_7",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.4445,
+        0.095,
+        0.489,
+        0.165
+      ]
+    },
+    {
+      "name": "tooth_8",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.269,
+        0.011,
+        0.3135,
+        0.081
+      ]
+    },
+    {
+      "name": "tooth_9",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.3275,
+        0.011,
+        0.372,
+        0.081
+      ]
+    },
+    {
+      "name": "tooth_10",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 4.81e-05,
+      "rect": [
+        0.386,
+        0.011,
+        0.4305,
+        0.081
+      ]
+    },
+    {
+      "name": "tooth_11",
+      "role": "golden_tooth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.61e-05,
+      "rect": [
+        0.4445,
+        0.011,
+        0.489,
+        0.081
+      ]
+    },
+    {
+      "name": "stem_stalk",
+      "role": "stem_flesh",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0199051,
+      "rect": [
+        0.51,
+        0.27,
+        0.99,
+        0.49
+      ]
+    },
+    {
+      "name": "tendril_0",
+      "role": "tendril_root",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.001331,
+      "rect": [
+        0.512,
+        0.138,
+        0.66,
+        0.248
+      ]
+    },
+    {
+      "name": "tendril_1",
+      "role": "tendril_root",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0011257,
+      "rect": [
+        0.676,
+        0.138,
+        0.824,
+        0.248
+      ]
+    },
+    {
+      "name": "tendril_2",
+      "role": "tendril_root",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0006566,
+      "rect": [
+        0.84,
+        0.138,
+        0.988,
+        0.248
+      ]
+    },
+    {
+      "name": "tendril_3",
+      "role": "tendril_root",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008072,
+      "rect": [
+        0.512,
+        0.012,
+        0.66,
+        0.122
+      ]
+    },
+    {
+      "name": "tendril_4",
+      "role": "tendril_root",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0015907,
+      "rect": [
+        0.676,
+        0.012,
+        0.824,
+        0.122
+      ]
+    },
+    {
+      "name": "tendril_5",
+      "role": "tendril_root",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0007312,
+      "rect": [
+        0.84,
+        0.012,
+        0.988,
+        0.122
+      ]
+    }
+  ]
+}

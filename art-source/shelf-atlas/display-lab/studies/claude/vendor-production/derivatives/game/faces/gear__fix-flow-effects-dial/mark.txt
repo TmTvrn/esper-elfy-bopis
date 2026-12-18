@@ -1,0 +1,20 @@
+Fix & Flow ECHO MIX
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Fix & Flow ECHO MIX (gear/fix-flow-effects-dial), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/fix-flow-effects-dial
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fix-flow/fix-flow-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fix-flow/fix-flow-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-scene.png
+
+Prompt
+A photoreal square tabletop packaging study of one miniature sound module for a toy synth. Show one complete die-cut charcoal hanging card nearly straight-on, against a slate worktop with subtle grain, raking amber side light and cool fill. Give the card a bold swept shoulder derived from the controller's wave, centered hanger slot. Upper title “Fix & Flow” faithfully in the attached badge’s heavy italic graphite Fix, lacquer orange ampersand, cobalt Flow and a thin polished silver edge. Omit subtitle. Below the window set “ECHO MIX” once, compact, precisely spaced silver caps.
+
+Convert the small metallic control panel in the first source and at lower right in the second source into a palm-sized physical playable sound effect controller. Compact horizontal rectangle with radiused corners, brushed aluminum face with a black inset at left and thin rubber base. At far left exactly three small horizontal blue LEDs, then one big turned silver mixing dial with diamond-cut knurled edge, single index nick and a fine crescent of blue light beneath. At right a dark recessed smoked glass meter showing three short blue horizontal bars on left beside two amber bars on right, plus a separate circular amber power switch. In the bright seam between steel and black a luminous inlaid wave curls from blue on the top edge past the dial into orange at the lower right. No labels on any control. The toy and its one short flexible dark patch lead are sealed under a snug, glossy clear formed plastic blister. Secure the lead coiled in a second molded recess just below the face, with a chunky black ribbed snap plug with a lime ring at its end like the synth lead from the third reference. Let narrow white edge reflections reveal the cavity depth without crossing the meter. Detailed scale, crisp hierarchy, light caught in the turning marks on metal. Keep the whole silhouette in frame. Absolutely no other words, service claims, people, appliances, interfaces from the web, or extra props.
+
+Original master · 1254 × 1254 px · native, no upscaling

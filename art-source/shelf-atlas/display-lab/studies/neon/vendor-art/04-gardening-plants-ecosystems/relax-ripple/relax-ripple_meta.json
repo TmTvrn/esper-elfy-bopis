@@ -1,0 +1,19 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "relax-ripple",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/relax-ripple.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/relax-plumbing/relax-plumbing-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 563023,
+  "sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Mechanical play action is immediately clear without text: oversized translucent cyan teardrop press-button atop a sliding chrome arch on a horizontal rail over three brass-rimmed cups in an evergreen base with molded silver ripples. Left cup holds a closed alien seed pod, center cup clearly reveals the raised vertical pin beneath a split pod unfurling three curling alien ribbon leaves, and empty right cup exposes the round pin opening. Crisp 'Ripple' script only along the front base; entirely dry mechanism with zero water stream, zero plumbing text, zero Earth animals or familiar Earth houseplants.",
+  "prompt": "One small countertop garden toy in a bright studio. Three brass-rimmed cups along an evergreen base. The chrome arch slides sideways on a rail to position its spout over a cup. Set one oversized transparent cyan teardrop into the top as the press control. A closed seed sits on the left. In the center show a short pin beneath a second pod lifting three hollow ribbon leaves into curls. The empty right cup reveals the round pin opening. Silver concentric ripples molded into the base sell the illusion of water. Use the plumbing reference for reflective surfaces and fluid script. Letter only “Ripple” along the base. Entirely dry mechanism, no stream, sink, plumbing text or background scenery."
+}

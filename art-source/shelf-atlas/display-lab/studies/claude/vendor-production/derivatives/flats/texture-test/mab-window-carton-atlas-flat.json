@@ -1,0 +1,27 @@
+{
+ "status": "practice",
+ "kind": "placeholder flat (solid colour + panel name per panel)",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.json",
+   "commit": null,
+   "sha256": "641641381875ee8e2670a3cb37c649c317aeff343bf8ea8d5c4ced77017709c1"
+  }
+ ],
+ "output": {
+  "width": 3485,
+  "height": 2530,
+  "px_per_mm": 2.0
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "derivatives/flats/split-grins/mab-window-carton.json",
+   "--placeholder",
+   "--px-per-mm",
+   "2",
+   "-o",
+   "derivatives/flats/texture-test/mab-window-carton-atlas.png"
+  ]
+ }
+}

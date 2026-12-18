@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/eclipse-atelier-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "output_size": [
+    122,
+    80
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      492,
+      352
+    ],
+    [
+      615,
+      352
+    ],
+    [
+      615,
+      432
+    ],
+    [
+      492,
+      432
+    ]
+  ],
+  "method": "axis-aligned crop; alpha keyed (lum, {'t0': 75, 't1': 105, 'dark': True, 'min_area': 60, 'hull': 1500})",
+  "placement": {
+    "board": "grove",
+    "note": "Reverse view of the cape and companion cartons.",
+    "title": "Eclipse Atelier · cloak"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "fan clasp at the throat"
+}

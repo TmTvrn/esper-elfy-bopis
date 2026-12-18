@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Build the A",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/mark.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "c00c2c37ddf15814ed9da65f33cb08efd55c6740183891b27ebee1562283e0af",
+    "bytes": 898228,
+    "width": 935,
+    "height": 473,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:30Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 235154,
+      "sha256": "acaab9024bbf80502ad8dd9697f60e675fd2fba14d5ac1a398e90c1dddfbc720",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        253,
+        1024,
+        518
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.75293
+      ],
+      "aspect_h_over_w": 0.505859
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 832930,
+      "sha256": "ffcdefa3733a5751784cd2dd94670b66a139fc0edcbd00b60728e52fec5d4c48",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        253,
+        1024,
+        518
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.75293
+      ],
+      "aspect_h_over_w": 0.505859
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 94846,
+      "sha256": "e75784354d24ca6d3950a4737acd04c73bd450cbc655a42c77d90945d6e5cbbb",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        126,
+        512,
+        259
+      ],
+      "uv": [
+        0.0,
+        0.248047,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.505859
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    935,
+    473
+  ],
+  "job_id": "toys/mutation-station-letter-kit",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/mark.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": null
+  }
+}

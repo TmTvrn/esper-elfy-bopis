@@ -1,0 +1,24 @@
+{
+  "job_id": "toys/lift-load-stack-shift",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "lane": "03-racing-mech-construction",
+  "slug": "lift-load-stack-shift",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/lift-load-stack-shift.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lift-load/lift-load-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/men-over-boys/men-over-boys-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 660698,
+  "sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Bold window carton framed by twin dark uprights and yellow keylines with intact BOLT CREW header and silver block STACK SHIFT title. Yellow toy forklift clearly shows two horizontal forks seated in matching slots beneath the raised red-strapped wooden-look cargo crate, small rear counterweight, large black knurled thumb wheel on the mast, and three glowing amber dots beside the lift channel aligned with three shelf heights on the backing card. Zero hand truck, moving company copy, free-floating box, or Earth animals.",
+  "prompt": "Photograph a bold window carton containing a yellow toy forklift lifting a red-strapped cargo crate. Preserve the supplied Bolt Crew logo on the header. Frame the window with the twin dark uprights and yellow keylines of the lifting badge. Clearly show two horizontal forks seated in matching slots beneath a raised crate, small rear counterweight and a large knurled thumb wheel on the mast. Three amber dots beside the lift channel correspond to three shelf heights on the backing card. Only “BOLT CREW” and “STACK SHIFT” in silver block type. No hand truck, moving company or free-floating box."
+}

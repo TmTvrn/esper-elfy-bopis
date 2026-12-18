@@ -88,14 +88,16 @@ export function mineralCase(ctx){
   // Vug mirrors the geode above the sorting counter. Two narrow side
   // shelves hold Kol with his headlamp and Lumen Dabb with a light jar.
   function stand(x,y,w,d,model,size,yaw){
-    const z=.712
-    put('rod',x,(y+1.501)/2,z,w,y-1.501,d,plum)
-    put('rod',x,y-.037,z,w+.014,.051,d+.011,indigo)
+    // Stop the dark drum inside the wider band. Its cap used to
+    // coincide with the aqua top, flickering under the three figures.
+    const z=.712,base=1.501,top=y-.044
+    put('rod',x,(top+base)/2,z,w,top-base,d,plum)
+    put('rod',x,y-.038,z,w+.014,.04,d+.011,indigo)
     put('rod',x,y-.009,z,w,.018,d,aqua)
     figure(model,x,y,z,size,yaw)
   }
   stand(-.765,1.573,.623,.507,'deepvein_kol',.604,-.185)
-  stand(.748,1.626,.568,.486,'lumen_dabb',.67,.194)
+  stand(.748,1.626,.568,.486,'lumen_dabb',.67,-.17)
   stand(-.036,1.808,.866,.568,'vug',1.211,.13)
   label('VUG',-.036,1.673,1.006,0,.354,.131,plum,snow)
   for(const s of [-1,1]){

@@ -1,0 +1,68 @@
+{
+  "id": "pompom_pyra_3d",
+  "name": "Pom-Pom Pyra",
+  "family": "parade",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "pompom_pyra_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "pompom_pyra_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.26795251319925534,
+      0.0,
+      -0.3463850825525681
+    ],
+    "max": [
+      0.26795251319925534,
+      1.0,
+      0.3463850825525681
+    ],
+    "dimensions": [
+      0.5359050263985107,
+      1.0,
+      0.6927701651051362
+    ]
+  },
+  "sites": [
+    {
+      "key": "flick",
+      "name": "Orbit League • Flick court",
+      "level": 1,
+      "department": "36",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.466
+    }
+  ],
+  "original": {
+    "sha256": "1ac02c1e32c13168818ac549523ac6c0d49d2c3a632a88162706ad815b6f08a7",
+    "bytes": 104320,
+    "triangles": 5672,
+    "vertices": 5761,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "2eb96398d41b2d8339c7352ab9f649a3ef222cdd86a5d32cfa87868dbd82677b",
+    "bytes": 117664,
+    "triangles": 6493,
+    "vertices": 6463,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "1663bcc7a08397ca85c1d2ba613734be4681c5a40ee6951c9a01246fe736ce74",
+    "bytes": 115028,
+    "triangles": 6314,
+    "vertices": 6333,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

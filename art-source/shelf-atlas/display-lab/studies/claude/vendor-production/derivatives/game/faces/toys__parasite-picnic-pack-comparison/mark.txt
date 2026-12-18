@@ -1,0 +1,27 @@
+Parasite Picnic
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Parasite Picnic (toys/parasite-picnic-pack-comparison), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/parasite-picnic-pack-comparison
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/parasite-picnic/parasite-picnic-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/parasite-picnic/parasite-picnic-logo-pink.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/parasite-picnic/parasite-picnic-scene-blind-bag.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/parasite-picnic/parasite-picnic-scene-blister.png
+art-source/shelf-atlas/display-lab/casting/refs/spore_piper.jpg
+
+Prompt
+Make ONE balanced 3:2 landscape product photograph, a simultaneous physical A/B comparison of two toy packs on a softly lit, neutral dusty plum studio sweep. Dead straight-on with both hanging packages vertical, front faces in the same plane, same overall height and width, top seams and baselines flush, a modest gap between and a little air all the way round. Entire tops and bases in frame. A soft contact shadow falls right from each. No hooks showing. Use the scene references only for packaging format and the black-plum family of colors.
+
+Only ONE design of passenger. An original tiny vinyl hitchhiker whose whole body is an accordion cushion. A low, chunky puck of translucent jelly magenta gathered in deep radiating pleats, with a stable flattened underside. It grabs hold by pinching those folds together. A single lime-green glass droplet is trapped in its center crease. EXACTLY THREE curious little amber periscopes sprout from the surrounding ridges and lean inwards at staggered heights. All three round lenses, bright orange with deep dark pupils, look down toward that drop in astonishment. Borrow only the unequal lengths and comic gaze from the last reference. Nothing else on its body, no legs, mouth, human features or recognizable animal anatomy.
+
+LEFT package. A lightproof nearly black damson foil mystery pouch with real horizontal crimp seams, small tear nick, controlled edge crinkling. Lower half is mostly empty dark foil, save a printed plum fold split slightly open in a gentle diagonal. Only the THREE amber lenses peek above the lip of the printed fold. Everything else stays hidden.
+RIGHT package. The same nearly black plum backing card presents that complete toy in a closely vacuum-formed clear blister, broad flat perimeter seal flange, sharp white highlights restricted to the outside edge, eyes perfectly clear. The toy's mass sits convincingly in the pocket.
+
+Match BOTH headers exactly. One copy on each reading “Parasite” in creamy ivory above “Picnic” in juicy lime with deep wine-colored relief. Reproduce the size, lively rounded shapes, melty drips and shiny hand-modeled lettering in the first attached reference. The little organisms between letters are abstract eye-buds growing out of the mark. From the second image use only a single pink star glint in each header. Align the logos at the same scale directly below clear punched hanger slots. No other characters, extra text, barcodes, A/B labels, people, scenery, frames or web interface.
+
+Original master · 1536 × 1024 px · native, no upscaling

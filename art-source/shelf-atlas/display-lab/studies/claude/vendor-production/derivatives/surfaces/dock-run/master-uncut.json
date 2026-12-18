@@ -1,0 +1,15 @@
+{
+ "slug": "dock-run",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/dock-run/dock-run.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "181050d6634519adfd356ab1861cfd75654e4bfb",
+  "sha256": "f90b29e4b350330a5165aa0a4a25a18efa588eab9370d747046d1ef8ad5f542b",
+  "pixels": [
+   1344,
+   756
+  ]
+ }
+}

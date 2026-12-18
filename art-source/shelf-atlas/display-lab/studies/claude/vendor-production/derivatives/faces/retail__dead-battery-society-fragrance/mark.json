@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/dead-battery-society-fragrance",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    475,
+    312
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      25,
+      8
+    ],
+    [
+      518,
+      8
+    ],
+    [
+      518,
+      338
+    ],
+    [
+      25,
+      338
+    ]
+  ],
+  "method": "crop + tools/cutout.py grabcut --rect (10, 10, 473, 310), shadow drop (object not rectified)",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "The daydream pose"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "Dead Battery Society logo",
+  "cutout_confidence": 0.625
+}

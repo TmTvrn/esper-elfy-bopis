@@ -1,0 +1,17 @@
+BOPIS • After Dark • 08-wingman
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+Make a matched pair of neighboring pilot cards sharing ONE uninterrupted cobalt night sky and a single ascending silver flight trail. Keep the exact vertical center free of both pilots, with no dividing line. Two lively poses, backed toward each other. On the left an ivory pilot with a neck of soft telescoping rings and a curved bar of three independently expressive sight lenses. Bronze goggles slide up to reveal a wink. A pair of padded grips fold over its royal blue flight jacket with a miniature orange dash. On the right a dusk-black hollow triangular pilot, an orange laughing face suspended in its open center on a flexible blue membrane, a polished metal brow and two articulated steering grips held in a victory sign. Each leans opposite the other, each dominates its own half, each has individual toy-like paint and seams.
+
+On both halves place the same small “Wingman” wordmark in brushed chrome script, with a cobalt bevel and orange shooting-star underline, centered below each pilot. Hand-painted racing art with a brilliant white profile glint from an unseen star. No Earth animals, ears, limbs, beaks, horns, muzzle or humans.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/wingman/wingman-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/wingman-pilot-duo.txt

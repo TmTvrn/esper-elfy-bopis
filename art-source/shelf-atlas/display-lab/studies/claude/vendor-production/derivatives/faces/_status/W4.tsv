@@ -1,0 +1,9 @@
+job_id	status	outputs	face_px	note
+gear/blue-basin-tide-puzzle	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	878x590	Navy carton front perspective-corrected; mark = BLUE BASIN lockup light-keyed off navy
+gear/blueberry-current-sail-racer	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	832x695	Box front straightened; mark = glossy script (a few loose droplets dropped); type uses Inter Display Black Italic in place of the script
+gear/three-aces-splash-targets	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1248x832	Full-frame flat art; mark = 3 ACES SPLASH badge from a traced outline refined with GrabCut
+gear/three-aces-water-blaster	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1344x756	Full-frame flat art; mark = badge with TRIPLE SPRAY (a speck of spray at its top-left rim)
+retail/sunclub-splash-stencils	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	864x1152	Full-frame flat art; mark = sun and Sunclub pill cut straight above the pink 30; extra descriptor and palm motif not re-set
+retail/tumbletub-floating-rings	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	Full-bleed square art; mark = multicolour wordmark, with the mint e restored by a traced outline; type is one colour (per-glyph colours editable in the SVG)
+toys/fuzion-phase-core	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	Back-panel photograph used whole; face-2 = straightened PHASE CORE plate; mark = elliptical dial roundel
+toys/night-owl-veyr-scout	partial	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1196x92	Unboxed product, no pack face: face = plinth-lip strip, mark = rover cutout for shelf use; see notes.md

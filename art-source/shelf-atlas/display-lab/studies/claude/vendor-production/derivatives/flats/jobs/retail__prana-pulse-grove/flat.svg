@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1245.00mm" height="1249.75mm" viewBox="-15.00 -15.00 1245.00 1249.75">
+<title>retail/prana-pulse-grove</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1245.00" height="1249.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="312.00,1143.00 314.82,852.00 316.97,874.76 242.28,978.00 13.02,978.00 12.01,841.34 -3.00,827.84 -3.00,352.16 12.04,338.63 13.03,305.24 87.72,202.00 316.98,202.00 317.98,337.00 612.02,337.00 613.02,202.00 842.28,202.00 916.97,305.24 914.82,328.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1181.65,-3.00 1188.33,-2.34 1194.90,-0.35 1200.95,2.89 1206.26,7.24 1210.61,12.55 1213.85,18.60 1215.84,25.17 1216.50,31.85 1216.50,37.00 1218.00,37.00 1218.00,843.00 917.98,843.00 916.98,978.00 687.72,978.00 613.03,874.76 615.18,852.00 618.00,1143.00 616.50,1143.00 616.50,1148.15 615.84,1154.83 613.85,1161.40 610.61,1167.45 606.26,1172.76 600.95,1177.11 594.90,1180.35 588.33,1182.34 581.65,1183.00 348.35,1183.00 341.67,1182.34 335.10,1180.35 329.05,1177.11 323.74,1172.76 319.39,1167.45 316.15,1161.40 314.16,1154.83 313.50,1148.15 313.50,1143.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.624875" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" /></clipPath><clipPath id="clip-front"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" /></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" /></clipPath><clipPath id="clip-back"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" /></clipPath><clipPath id="clip-top"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(165.00 590.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" fill="#eee6d8" /></g>
+<g id="art-front" transform="translate(465.00 590.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" fill="#eee6d8" /><svg x="-123.25" y="-194.73" width="246.50" height="56.25" viewBox="0 0 736.33 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i152-pulse-garden-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="8" x="368.16" y="91.7" text-anchor="middle" xml:space="preserve">PULSE GARDEN</text>
+<text id="i152-pulse-garden-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="368.16" y="124.93" text-anchor="middle" xml:space="preserve">RHYTHM LAMP</text>
+</defs>
+<rect id="i152-badge" x="5.5" y="5.5" width="725.33" height="157.03" rx="10" fill="#1e2a3c" stroke="#3c4f66" stroke-width="3" stroke-linejoin="round" />
+<g id="i152-pulse-garden-line-1-layers"><use xlink:href="#i152-pulse-garden-line-1" fill="#d8dde2" /></g>
+<g id="i152-pulse-garden-line-2-layers"><use xlink:href="#i152-pulse-garden-line-2" fill="#f07a62" /></g>
+</svg><image xlink:href="../../../faces/retail__prana-pulse-grove/face.png" x="-138.00" y="-95.20" width="276.00" height="333.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(765.00 590.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" fill="#eee6d8" /></g>
+<g id="art-back" transform="translate(1065.00 590.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-153.00" y="-253.00" width="306.00" height="506.00" fill="#eee6d8" /><image xlink:href="../../../faces/retail__prana-pulse-grove/face-2.png" x="-145.00" y="-179.08" width="290.00" height="186.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-top" transform="translate(1065.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#eee6d8" /></g>
+<g id="art-tuck_top" transform="translate(1065.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#eee6d8" /></g>
+<g id="art-bottom" transform="translate(465.00 990.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#eee6d8" /></g>
+<g id="art-tuck_bottom" transform="translate(465.00 1160.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#eee6d8" /></g>
+<g id="copy-right" transform="translate(765.00 590.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-10.89 -10.89 758.10 189.90" x="-196.00" y="-49.10" width="392.00" height="98.19" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__prana-pulse-grove/type.svg">
+
+
+<defs>
+<text id="bc205-pulse-garden-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="8" x="368.16" y="91.7" text-anchor="middle" xml:space="preserve">PULSE GARDEN</text>
+<text id="bc205-pulse-garden-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="368.16" y="124.93" text-anchor="middle" xml:space="preserve">RHYTHM LAMP</text>
+</defs>
+<rect id="bc205-badge" x="5.5" y="5.5" width="725.33" height="157.03" rx="10" fill="#1e2a3c" stroke="#3c4f66" stroke-width="3" stroke-linejoin="round" />
+<g id="bc205-pulse-garden-line-1-layers"><use xlink:href="#bc205-pulse-garden-line-1" fill="#d8dde2" /></g>
+<g id="bc205-pulse-garden-line-2-layers"><use xlink:href="#bc205-pulse-garden-line-2" fill="#f07a62" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1065.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="-10.89 -10.89 758.10 189.90" x="-116.00" y="-29.06" width="232.00" height="58.11" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__prana-pulse-grove/type.svg">
+
+
+<defs>
+<text id="bc206-pulse-garden-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="8" x="368.16" y="91.7" text-anchor="middle" xml:space="preserve">PULSE GARDEN</text>
+<text id="bc206-pulse-garden-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="368.16" y="124.93" text-anchor="middle" xml:space="preserve">RHYTHM LAMP</text>
+</defs>
+<rect id="bc206-badge" x="5.5" y="5.5" width="725.33" height="157.03" rx="10" fill="#1e2a3c" stroke="#3c4f66" stroke-width="3" stroke-linejoin="round" />
+<g id="bc206-pulse-garden-line-1-layers"><use xlink:href="#bc206-pulse-garden-line-1" fill="#d8dde2" /></g>
+<g id="bc206-pulse-garden-line-2-layers"><use xlink:href="#bc206-pulse-garden-line-2" fill="#f07a62" /></g>
+</svg></g><g id="copy-bottom" transform="translate(465.00 990.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-10.89 -10.89 758.10 189.90" x="-101.50" y="-80.53" width="203.00" height="50.85" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__prana-pulse-grove/type.svg">
+
+
+<defs>
+<text id="bc207-pulse-garden-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="8" x="368.16" y="91.7" text-anchor="middle" xml:space="preserve">PULSE GARDEN</text>
+<text id="bc207-pulse-garden-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="368.16" y="124.93" text-anchor="middle" xml:space="preserve">RHYTHM LAMP</text>
+</defs>
+<rect id="bc207-badge" x="5.5" y="5.5" width="725.33" height="157.03" rx="10" fill="#1e2a3c" stroke="#3c4f66" stroke-width="3" stroke-linejoin="round" />
+<g id="bc207-pulse-garden-line-1-layers"><use xlink:href="#bc207-pulse-garden-line-1" fill="#d8dde2" /></g>
+<g id="bc207-pulse-garden-line-2-layers"><use xlink:href="#bc207-pulse-garden-line-2" fill="#f07a62" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×500×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1065.00 590.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-79.75" y="214.66" width="159.50" height="29.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc208-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc208-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc208-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc208-study-mark-line-1-layers"><use xlink:href="#bc208-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc208-study-mark-line-2-layers"><use xlink:href="#bc208-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-10.89 -10.89 758.10 189.90" x="-99.75" y="15.97" width="199.50" height="49.97" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__prana-pulse-grove/type.svg">
+
+
+<defs>
+<text id="bc209-pulse-garden-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="8" x="368.16" y="91.7" text-anchor="middle" xml:space="preserve">PULSE GARDEN</text>
+<text id="bc209-pulse-garden-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="368.16" y="124.93" text-anchor="middle" xml:space="preserve">RHYTHM LAMP</text>
+</defs>
+<rect id="bc209-badge" x="5.5" y="5.5" width="725.33" height="157.03" rx="10" fill="#1e2a3c" stroke="#3c4f66" stroke-width="3" stroke-linejoin="round" />
+<g id="bc209-pulse-garden-line-1-layers"><use xlink:href="#bc209-pulse-garden-line-1" fill="#d8dde2" /></g>
+<g id="bc209-pulse-garden-line-2-layers"><use xlink:href="#bc209-pulse-garden-line-2" fill="#f07a62" /></g>
+</svg><text x="0.00" y="133.38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Tap the base and the lights climb the</tspan><tspan x="0.00" dy="13.94">spine, fanning out to the tips. Play along</tspan><tspan x="0.00" dy="13.94">with the wave drum.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="345.00" width="290.00" height="490.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="320.00" y="345.00" width="290.00" height="490.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="620.00" y="345.00" width="290.00" height="490.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="920.00" y="345.00" width="290.00" height="490.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="920.00" y="45.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="921.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="320.00" y="845.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+  <rect x="321.50" y="1145.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.74985;stroke-dasharray:3.74925 3.74925" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,353.50 15.00,340.00 15.00,840.00 0.00,826.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.74985" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M615.00,1140.00 L315.00,1140.00 M915.00,40.00 L1215.00,40.00 M315.00,840.00 L15.00,840.00 L15.00,340.00 L315.00,340.00 L315.00,840.00 L615.00,840.00 L615.00,340.00 L1215.00,340.00 M915.00,340.00 L915.00,840.00 L615.00,840.00" style="fill:none;stroke:#00a651;stroke-width:1.24975;stroke-dasharray:9.998 4.999" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M315.00,1140.00 L315.00,840.00 L314.00,873.75 L240.75,975.00 L16.00,975.00 L15.00,840.00 L0.00,826.50 L0.00,353.50 L15.00,340.00 L16.00,306.25 L89.25,205.00 L314.00,205.00 L315.00,340.00 L615.00,340.00 L616.00,205.00 L840.75,205.00 L914.00,306.25 L915.00,340.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1181.50,0.00 L1187.74,0.61 L1193.75,2.44 L1199.28,5.39 L1204.13,9.37 L1208.11,14.22 L1211.06,19.75 L1212.89,25.76 L1213.50,32.00 L1213.50,40.00 L1215.00,40.00 L1215.00,840.00 L915.00,840.00 L914.00,975.00 L689.25,975.00 L616.00,873.75 L615.00,840.00 L615.00,1140.00 L613.50,1140.00 L613.50,1148.00 L612.89,1154.24 L611.06,1160.25 L608.11,1165.78 L604.13,1170.63 L599.28,1174.61 L593.75,1177.56 L587.74,1179.39 L581.50,1180.00 L348.50,1180.00 L342.26,1179.39 L336.25,1177.56 L330.72,1174.61 L325.87,1170.63 L321.89,1165.78 L318.94,1160.25 L317.11,1154.24 L316.50,1148.00 L316.50,1140.00 L315.00,1140.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.24975" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1208.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/prana-pulse-grove</text>
+  <text x="-11.00" y="1219.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=500.0 D=300.0 glue=15.0 tuck=40.0 dust=135.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1230.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

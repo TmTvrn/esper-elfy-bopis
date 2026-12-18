@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 769.06 250.78" width="769.06" height="250.78">
+<!-- sweepvolt · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sweepvolt", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="sweepvolt-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="384.53" y="114.75" text-anchor="middle" xml:space="preserve">SV SweepVolt</text>
+<text id="sweepvolt-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="900" font-style="italic" x="384.53" y="196.78" text-anchor="middle" xml:space="preserve">SV-42</text>
+</defs>
+<rect id="badge" x="7" y="7" width="755.06" height="236.78" rx="10" fill="#141414" stroke="#f3c11b" stroke-width="6" stroke-linejoin="round"/>
+<g id="sweepvolt-line-1-layers"><use xlink:href="#sweepvolt-line-1" fill="#cfd3d8"/></g>
+<g id="sweepvolt-line-2-layers"><use xlink:href="#sweepvolt-line-2" fill="#f3c11b"/></g>
+</svg>

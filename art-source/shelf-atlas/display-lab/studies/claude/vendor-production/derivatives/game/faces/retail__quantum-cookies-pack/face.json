@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "QUANTUM COOKIES",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face.png",
+    "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+    "sha256": "9fe506950d2f3e39d480205c9d77bd91e8fb7ac568d94b5604757e8f45ee9544",
+    "bytes": 3498480,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:48Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 425070,
+      "sha256": "0ba1e8d0fd73aa1802f805587d5ef73db4498523522581673dfa7eaa13425972",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2098771,
+      "sha256": "2c3e55fcf766f05a05b786dfc59abb466a55b7f58e61fce951bd3b1b29c4f852",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 127286,
+      "sha256": "a0ffa27173bae1d6961e7149e521cbc2cb863af289c61e76ef56e7fd9a87c556",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "job_id": "retail/quantum-cookies-pack",
+  "family": "kiosk",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "144bb5f8a0d35703c8eed2e0c6590ed2da9ffd5c85bcb0eb787e52fc650e7bc9",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "treats",
+    "note": "Startled traveler on the sign and pouches. The companion photograph shows the rotating cookie flap.",
+    "title": "Quantum Cookies · complete the portal"
+  }
+}

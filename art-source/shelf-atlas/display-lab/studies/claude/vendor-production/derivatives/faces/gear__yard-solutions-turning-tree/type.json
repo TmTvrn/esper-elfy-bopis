@@ -1,0 +1,79 @@
+{
+  "job_id": "gear/yard-solutions-turning-tree",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/type.svg",
+  "output_size": [
+    914.01,
+    221.7
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (live)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "STILLGROVE",
+    "TURNING TREE"
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 700,
+    "fill": "#d9b25a",
+    "outline": {
+      "color": "#3b2a12",
+      "width": 3
+    },
+    "badge": {
+      "shape": "banner",
+      "fill": "#1f3d2b",
+      "stroke": "#d9b25a",
+      "stroke_width": 4
+    },
+    "padding": 28,
+    "lines": [
+      {
+        "text": "Stillgrove",
+        "case": "upper",
+        "size": 120,
+        "tracking": 0.02
+      },
+      {
+        "text": "Turning Tree",
+        "case": "upper",
+        "size": 48,
+        "tracking": 0.08,
+        "weight": 400
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Stillgrove · Turning Tree"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

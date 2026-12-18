@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/finish-iridescent-serif",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568",
+  "master_px": [
+    1122,
+    1402
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.txt",
+  "output_px": [
+    628,
+    916
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "Bohemian Blends",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      67,
+      235
+    ],
+    [
+      695,
+      235
+    ],
+    [
+      695,
+      1151
+    ],
+    [
+      67,
+      1151
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on four visible corners; aspect from measured edge lengths. Bohemian Blends hang tag, frontal (axis-aligned crop)."
+}

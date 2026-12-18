@@ -38,6 +38,8 @@ export function figureStudy(renderer,extras){
       })
     },
     draw:preview.draw,
+    detail:preview.detail,
+    dismiss:preview.dismiss,
     describe({model,placement}){
       const id=model==='shardling'?'amethyst_crawler':model
       const {name=nameplate(id),suffix='Figure'}=names.get(id)??{}

@@ -1,4 +1,5 @@
 // Each group of repeated carton logos or toy casts shares an instanced draw.
+import { packGrins } from './grins-fitted.js'
 import { liftDeck } from './rotors.js'
 import { loopPose } from './clockwork.js'
 import { Mesh, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
@@ -6,19 +7,59 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
-import { cabinetPair } from './cabinet-casts.js'
+import { approved, cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
+import { finishCast } from './cast-finish.js'
+import { mountCompanions } from './companion-fit.js'
+import { studyQueue } from './study-queue.js'
 import { sheets } from './brand-sheets.js'
 
-export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
+// The approved casts carry hundreds of opaque RGB maps. Keeping every
+// ImageBitmap decoded occupies several GB even before a visitor reaches
+// those aisles. Let the browser reclaim decoded pixels between uploads.
+// Setting the parser's loader also covers the lossless EXT_texture_webp
+// cache. GLTFLoader still handles sampler, orientation and color space,
+// and waits for all images before exposing the mesh to the store.
+function studyPrints(parser){
+  return {
+    name:'StudyPrints',
+    beforeRoot(){
+      parser.textureLoader=new TextureLoader(parser.options.manager)
+    }
+  }
+}
+
+export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast,camera){
   const originalCast=cast==='original'
   const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
+  const companions=originalCast?[]:document.querySelector('meta[name="lab-companions"]')?.content.split(',')??[]
   const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3',installed)
+  const mounts=new Map()
+  async function loadStudy(model){
+    const file=pair[model]
+    const url=new URL('../'+studyPath(file),import.meta.url)
+    try{
+      const loader=new GLTFLoader()
+      if(approved[model]===file)loader.register(studyPrints)
+      const {scene}=await loader.loadAsync(url.href)
+      const study=scene.getObjectByName(model)
+      if(!study?.isMesh)throw Error('No matching mesh in '+file)
+      finishCast(model,file,study.geometry,study.material,cast)
+      return study
+    }catch(error){
+      // A selective checkout can change after the server listed the files.
+      // Keep both original parts. Explicit comparisons must fail visibly.
+      if(cast)throw error
+      console.warn('Using packed figure for '+model,error)
+      return null
+    }
+  }
   const stamp=new Object3D()
-  function batch(name,geometry,material,items,aspect,maxDistance){
+  function batch(name,geometry,material,items,aspect,maxDistance,root){
     if(!items.length)throw Error('Unused wall asset '+name)
     const mesh=new InstancedMesh(geometry,material,items.length)
     mesh.name=name
-    items.forEach(({x,y,z,ry,w,h,size},i)=>{
+    if(root?.children.length)mesh.instanceMatrix=root.children[0].instanceMatrix
+    else items.forEach(({x,y,z,ry,w,h,size},i)=>{
       stamp.position.set(x,y,z)
       stamp.rotation.set(0,ry,0)
       if(size)stamp.scale.setScalar(size)
@@ -30,8 +71,11 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       mesh.setMatrixAt(i,stamp.matrix)
     })
     mesh.matrixAutoUpdate=false
-    scene.add(mesh)
-    track(mesh,maxDistance,items[0].model ? .01 : undefined)
+    if(root)root.add(mesh)
+    else{
+      scene.add(mesh)
+      track(mesh,maxDistance,items[0].model ? .01 : undefined)
+    }
     if(items[0].model)inspection?.register(mesh,items[0].model,items)
   }
   // A brand or figure can span a wall and a distant island. Cull the
@@ -41,6 +85,17 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     for(const group of Map.groupBy(items,p=>p.display??p.stop).values()){
       batch(name,geometry,material,group,aspect,maxDistance)
     }
+  }
+  function animate(model,p,geometry,material,glass){
+    const mesh=new Mesh(geometry,material)
+    mesh.scale.setScalar(p.size)
+    mesh.name=model
+    if(p.motion.lift&&!glass)liftDeck(mesh)
+    const pose=time=>loopPose(mesh,p,time)
+    pose(0)
+    moving.push(pose)
+    scene.add(mesh)
+    track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
   }
   const crystal=shardling()
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
@@ -52,38 +107,32 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
+    const mounted=await mountCompanions({toys,byModel,installed:companions,scene,batch,animate,track,inspection,painted,clear})
     for(const toy of toys.children){
-      const {model,baked,glass}=toy.userData
-      // Keep the baked source intact for direct comparison. Shelf and
-      // hand inspection must register the same geometry as the toy in the display.
-      let geometry=castGeometry(toy,originalCast)
-      let material=glass?clear:painted
+      const {model}=toy.userData
+      if(mounted.has(model))continue
+      // Resolve the replacement once for all packs, copies and shells.
+      // Unrelated packed figures need not wait on a distant sculpture.
       if(pair&&Object.hasOwn(pair,model)){
-        const file=pair[model]
-        const url=new URL('../studies/neon/'+file,import.meta.url)
-        const {scene}=await new GLTFLoader().loadAsync(url.href)
-        const study=scene.getObjectByName(model)
-        geometry=study.geometry
-        material=study.material
-      }
+        if(!mounts.has(model))mounts.set(model,[])
+        mounts.get(model).push(study=>place(toy,study))
+      }else place(toy)
+    }
+    function place(toy,study){
+      const {model,baked,glass}=toy.userData
+      if(study&&glass)return
+      const geometry=study?.geometry??castGeometry(toy,originalCast)
+      if(geometry===null)return
+      const material=study?.material??(glass?clear:painted)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
-      for(const p of placements)if(p.motion){
-        const mesh=new Mesh(geometry,glass?clear:painted)
-        mesh.scale.setScalar(p.size)
-        mesh.name=model
-        if(p.motion.lift&&!glass)liftDeck(mesh)
-        const pose=time=>loopPose(mesh,p,time)
-        pose(0)
-        moving.push(pose)
-        scene.add(mesh)
-        track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
-      }
+      if(!glass)packGrins(scene,track,model,geometry,items)
+      for(const p of placements)if(p.motion)animate(model,p,geometry,material,glass)
       if(!baked){
         const g=geometry.toNonIndexed()
         g.computeVertexNormals()
         batch(model,g,vinyl,items)
-        continue
+        return
       }
       // Keep the landmarks visible across the hall. The little loose casts
       // can disappear at distance without losing the silhouette of the display.
@@ -92,6 +141,28 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         if(group.length)byDisplay(toy.name,geometry,material,group,null,small?16:Infinity)
       }
     }
+    paint?.()
+  }
+  async function gallery(){
+    await Promise.all(packs.map(figures))
+    if(!mounts.size)return
+    const heroes=Object.keys(cabinetCasts.zero)
+    const coupled=heroes.every(id=>mounts.has(id))
+    const groups=[]
+    for(const id of mounts.keys()){
+      if(!coupled||!heroes.includes(id))groups.push([id])
+      else if(id===heroes[0])groups.push(heroes)
+    }
+    await studyQueue(groups,byModel,camera,async ids=>{
+      // Install both Cabinet heroes together, or use both packed parts
+      // if a file disappeared between a server listing and the request.
+      const parts=await Promise.all(ids.map(loadStudy))
+      const complete=parts.every(Boolean)
+      ids.forEach((id,i)=>{
+        for(const place of mounts.get(id))place(complete?parts[i]:null)
+        mounts.delete(id)
+      })
+    },paint)
     paint?.()
   }
   async function sheet([id,regions]){
@@ -109,5 +180,5 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     }
     paint?.()
   }
-  await Promise.all([...packs.map(figures),...sheets.map(sheet)])
+  await Promise.all([gallery(),...sheets.map(sheet)])
 }

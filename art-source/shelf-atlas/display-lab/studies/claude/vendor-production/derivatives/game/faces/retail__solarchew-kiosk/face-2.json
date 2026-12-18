@@ -1,0 +1,106 @@
+{
+  "name": "face-2",
+  "title": "Solarchew",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/face-2.png",
+    "commit": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "sha256": "e6fec76dc4ea7f5967d0b4988f925cb718c2842e9a1e96f9a1678677b1611cd9",
+    "bytes": 1141346,
+    "width": 564,
+    "height": 947,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:21Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 208194,
+      "sha256": "53b6c7aa940e1049120cc8f92e2fb7dfe1c36c3b8ff215cf62dacc23a8d3c89b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        207,
+        0,
+        610,
+        1024
+      ],
+      "uv": [
+        0.202148,
+        0.0,
+        0.797852,
+        1.0
+      ],
+      "aspect_h_over_w": 1.678689
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1053061,
+      "sha256": "26bbb1a36d51bf0b91b57f922f49cab9fade5979e9950d5edceaebe710bdf6b1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        207,
+        0,
+        610,
+        1024
+      ],
+      "uv": [
+        0.202148,
+        0.0,
+        0.797852,
+        1.0
+      ],
+      "aspect_h_over_w": 1.678689
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 60708,
+      "sha256": "221ad45e54dfcea9c5241e5d739ecbb09cc7c6929d23bc3453ef2fbd3d243f7f",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        103,
+        0,
+        305,
+        512
+      ],
+      "uv": [
+        0.201172,
+        0.0,
+        0.796875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.678689
+    }
+  ]
+}

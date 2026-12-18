@@ -1,0 +1,15 @@
+BOPIS • After Dark • 02-slime-division
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+Three broad low twist-top toy tubs containing contrasting ooze, triangular arrangement with the rear tub lifted slightly by a clear stacking foot. The hero tub in front has a partly lifted bright green jelly skin that curls upward on a little grip tab. A second, distinct, sealed purple layer of slime gleams underneath. Through the two closed jars show amber fizz and pearly blue swirls. Dark indigo ribbed bases, orange and blue flexible handle loops. Each broad lid has the same simplified raised graphic of a lime drip peeling from a violet tongue. Punchy label on the front reads “SLIME” in viscous luminous chartreuse, above “DIVISION” in silver beveled industrial letters. A few orange angled hazard ticks punctuate the silver edge. Sophisticated collectible toy photography, no radioactive symbols.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/slime-division/slime-division-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/slime-division-tubs.txt

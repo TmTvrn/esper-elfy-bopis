@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 09-static-bloom
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 4:5 • Opaque • images only • search off
+
+Prompt
+One 4:5 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A modern editorial jewelry poster. Show an extreme close angle of an extraordinary turquoise alien hearing fin built from a series of thin, fluted fanlike glass membranes. The fin is one curved listening organ along a hollow crystalline chime, seen from three quarters behind. Two movable chrome ear cuffs clip onto two separate ridges via small lined C hinges. Each is a four-lobed orange enamel rosette with a tiny lime luminous center. Give one a short trailing lime light along the edge of the membrane that moves as the rosette turns. Shadowed plum background, velvety depth, a sharp light crossing polished metal. Frame the large luminous fin along a diagonal. “STATIC” in italic silver metal and “BLOOM” in electric lime near the bottom, two tiny dark rosettes in the two O counters. No human head, ear, neck, skin, bird, wing or hair. Every focal point belongs to the alien and its two matching accessories.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/static-bloom/static-bloom-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/static-bloom-ear-cuffs.txt

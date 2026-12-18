@@ -1,0 +1,691 @@
+{
+  "asset": "lanterngrin",
+  "display_name": "Lanterngrin",
+  "gallery_source": 111,
+  "category": "existing",
+  "department": "Afterlight",
+  "model": "lanterngrin",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "lanterngrin",
+  "expected_assemblies": 1,
+  "triangles": 3236,
+  "raw_gltf_vertices": 2657,
+  "welded_1e5_vertices": 1680,
+  "welded_1e5_connected_shells": 44,
+  "materials": 1,
+  "material_names": [
+    "M_Lanterngrin"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "lanterngrin",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.268472,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.268472,
+    0.974686
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.536945,
+    0.974686
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1680,
+    "welded_shells": 44,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.567647,
+    "min_dot_corner": 0.149891,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2385476,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lanterngrin/lanterngrin.glb",
+      "  3236 triangles, 2657 positions, 2657 normals, 2657 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.268472] to [0.5, 0.974686, 0.268472], size [1, 0.974686, 0.536945]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 4896,
+    "new_triangles": 3236,
+    "triangle_reduction_pct": 33.91,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.54307,
+      0.98544
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.536945,
+      0.974686
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "lantern_globe",
+      "role": "globe",
+      "verts": 314,
+      "tris": 624,
+      "vol": 0.0882928,
+      "rect": [
+        0.008,
+        0.455,
+        0.72,
+        0.992
+      ]
+    },
+    {
+      "name": "top_collar",
+      "role": "bamboo",
+      "verts": 96,
+      "tris": 192,
+      "vol": 0.0005773,
+      "rect": [
+        0.73,
+        0.545,
+        0.858,
+        0.632
+      ]
+    },
+    {
+      "name": "top_cap",
+      "role": "bamboo_cap",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0010752,
+      "rect": [
+        0.73,
+        0.455,
+        0.858,
+        0.538
+      ]
+    },
+    {
+      "name": "ribbon_knot",
+      "role": "knot",
+      "verts": 50,
+      "tris": 100,
+      "vol": 3.62e-05,
+      "rect": [
+        0.866,
+        0.455,
+        0.992,
+        0.538
+      ]
+    },
+    {
+      "name": "ribbon_curl",
+      "role": "ribbon",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0006066,
+      "rect": [
+        0.73,
+        0.825,
+        0.992,
+        0.992
+      ]
+    },
+    {
+      "name": "bot_collar",
+      "role": "bamboo",
+      "verts": 80,
+      "tris": 160,
+      "vol": 0.0004908,
+      "rect": [
+        0.866,
+        0.545,
+        0.992,
+        0.632
+      ]
+    },
+    {
+      "name": "petal_0",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.01,
+        0.114,
+        0.0877,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_1",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.0957,
+        0.114,
+        0.1733,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_2",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.1813,
+        0.114,
+        0.259,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_3",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.267,
+        0.114,
+        0.3447,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_4",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.3527,
+        0.114,
+        0.4303,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_5",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.4383,
+        0.114,
+        0.516,
+        0.208
+      ]
+    },
+    {
+      "name": "petal_6",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.01,
+        0.012,
+        0.0877,
+        0.106
+      ]
+    },
+    {
+      "name": "petal_7",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.0957,
+        0.012,
+        0.1733,
+        0.106
+      ]
+    },
+    {
+      "name": "petal_8",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.1813,
+        0.012,
+        0.259,
+        0.106
+      ]
+    },
+    {
+      "name": "petal_9",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.267,
+        0.012,
+        0.3447,
+        0.106
+      ]
+    },
+    {
+      "name": "petal_10",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.3527,
+        0.012,
+        0.4303,
+        0.106
+      ]
+    },
+    {
+      "name": "petal_11",
+      "role": "petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.16e-05,
+      "rect": [
+        0.4383,
+        0.012,
+        0.516,
+        0.106
+      ]
+    },
+    {
+      "name": "origami_leg_0",
+      "role": "origami_leg",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0012217,
+      "rect": [
+        0.011,
+        0.225,
+        0.1295,
+        0.44
+      ]
+    },
+    {
+      "name": "origami_leg_1",
+      "role": "origami_leg",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0012217,
+      "rect": [
+        0.1395,
+        0.225,
+        0.258,
+        0.44
+      ]
+    },
+    {
+      "name": "origami_leg_2",
+      "role": "origami_leg",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0012217,
+      "rect": [
+        0.268,
+        0.225,
+        0.3865,
+        0.44
+      ]
+    },
+    {
+      "name": "origami_leg_3",
+      "role": "origami_leg",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0012217,
+      "rect": [
+        0.3965,
+        0.225,
+        0.515,
+        0.44
+      ]
+    },
+    {
+      "name": "grommet_l",
+      "role": "bamboo",
+      "verts": 60,
+      "tris": 120,
+      "vol": 9.16e-05,
+      "rect": [
+        0.532,
+        0.345,
+        0.642,
+        0.442
+      ]
+    },
+    {
+      "name": "socket_l",
+      "role": "socket",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.89e-05,
+      "rect": [
+        0.768,
+        0.345,
+        0.876,
+        0.442
+      ]
+    },
+    {
+      "name": "cord_l",
+      "role": "cord",
+      "verts": 44,
+      "tris": 84,
+      "vol": 7.58e-05,
+      "rect": [
+        0.532,
+        0.238,
+        0.692,
+        0.336
+      ]
+    },
+    {
+      "name": "gold_bead_top_l",
+      "role": "gold_bead",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.02e-05,
+      "rect": [
+        0.535,
+        0.13,
+        0.6405,
+        0.225
+      ]
+    },
+    {
+      "name": "knot_core_l",
+      "role": "knot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 5.33e-05,
+      "rect": [
+        0.868,
+        0.238,
+        0.928,
+        0.336
+      ]
+    },
+    {
+      "name": "knot_ear_l_0",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.534,
+        0.012,
+        0.5837,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_l_1",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.5917,
+        0.012,
+        0.6415,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_l_2",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.6495,
+        0.012,
+        0.6993,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_l_3",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.7073,
+        0.012,
+        0.757,
+        0.114
+      ]
+    },
+    {
+      "name": "gold_bead_bot_l",
+      "role": "gold_bead",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.84e-05,
+      "rect": [
+        0.6505,
+        0.13,
+        0.756,
+        0.225
+      ]
+    },
+    {
+      "name": "tassel_l",
+      "role": "tassel",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.00095,
+      "rect": [
+        0.73,
+        0.64,
+        0.858,
+        0.815
+      ]
+    },
+    {
+      "name": "grommet_r",
+      "role": "bamboo",
+      "verts": 60,
+      "tris": 120,
+      "vol": 9.16e-05,
+      "rect": [
+        0.65,
+        0.345,
+        0.76,
+        0.442
+      ]
+    },
+    {
+      "name": "socket_r",
+      "role": "socket",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.89e-05,
+      "rect": [
+        0.884,
+        0.345,
+        0.992,
+        0.442
+      ]
+    },
+    {
+      "name": "cord_r",
+      "role": "cord",
+      "verts": 44,
+      "tris": 84,
+      "vol": 7.58e-05,
+      "rect": [
+        0.7,
+        0.238,
+        0.86,
+        0.336
+      ]
+    },
+    {
+      "name": "gold_bead_top_r",
+      "role": "gold_bead",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.02e-05,
+      "rect": [
+        0.766,
+        0.13,
+        0.8715,
+        0.225
+      ]
+    },
+    {
+      "name": "knot_core_r",
+      "role": "knot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 5.33e-05,
+      "rect": [
+        0.934,
+        0.238,
+        0.992,
+        0.336
+      ]
+    },
+    {
+      "name": "knot_ear_r_0",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.765,
+        0.012,
+        0.8147,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_r_1",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.8227,
+        0.012,
+        0.8725,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_r_2",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.8805,
+        0.012,
+        0.9303,
+        0.114
+      ]
+    },
+    {
+      "name": "knot_ear_r_3",
+      "role": "knot",
+      "verts": 24,
+      "tris": 48,
+      "vol": 7.6e-06,
+      "rect": [
+        0.9383,
+        0.012,
+        0.988,
+        0.114
+      ]
+    },
+    {
+      "name": "gold_bead_bot_r",
+      "role": "gold_bead",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.84e-05,
+      "rect": [
+        0.8815,
+        0.13,
+        0.987,
+        0.225
+      ]
+    },
+    {
+      "name": "tassel_r",
+      "role": "tassel",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0009499,
+      "rect": [
+        0.866,
+        0.64,
+        0.992,
+        0.815
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+ "job_id": "retail/solthread-sunbraid",
+ "status": "ready",
+ "worker": "N7-B",
+ "template": "pouch",
+ "package_format_spec": "pouch",
+ "package_mm": [
+  240,
+  330,
+  110
+ ],
+ "package_mm_spec": "240x330x110",
+ "fixture": null,
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#e6b287",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/face.png",
+   "sha256": "4486cfd0379be938b82581a4361e8f765700351fba8e66b3ba24a23047d5027c",
+   "px": [
+    480,
+    660
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9",
+ "windows_front_mm": [
+  "crescent:24.0,244.2,192.0,66.0"
+ ],
+ "flags": [
+  "window"
+ ],
+ "back_copy": {
+  "text": "A braided horizon runs through two eyelets to make the handle; the crescent window shows the golden twists.",
+  "source": "solthread-sunbraid_master.txt (codex/vendor-production@3fc7db0): braided horizon through two eyelets becomes a short carrying handle; clear crescent window shows a golden twisted snack",
+  "claims": "none"
+ },
+ "provisional_size": true,
+ "lowres": [],
+ "notes": "Stand-up kraft bag with a braided carry loop through two eyelets; clear crescent window low on the front follows the window printed on the face.",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 3.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "tools/workers/n7-B/flatbuild.py (from F4 build.py)"
+ ]
+}

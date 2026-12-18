@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BOLT CREW LOOP HAULER",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "3dca60b800419442dc950c4c48b8c04078b30db434b35397ec0d9a13e62c40ab",
+    "bytes": 87489,
+    "width": 261,
+    "height": 149,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:31Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 75200,
+      "sha256": "152fd17415597aed0ce90ec1fc823a74b555fcd7a32ef6fa0ed24a8e55fcfecf",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        219,
+        1024,
+        585
+      ],
+      "uv": [
+        0.0,
+        0.214844,
+        1.0,
+        0.786133
+      ],
+      "aspect_h_over_w": 0.571289
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 616753,
+      "sha256": "e71aefc12e36f3fccaf56d9be40e95b06391256c9c13cc8a58e7d668349de81d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        219,
+        1024,
+        585
+      ],
+      "uv": [
+        0.0,
+        0.214844,
+        1.0,
+        0.786133
+      ],
+      "aspect_h_over_w": 0.571289
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 34294,
+      "sha256": "4370e36d1c8cc25344ea7d5d95607b618e05d1deb731477e7ed376a1fed4096d",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        110,
+        512,
+        292
+      ],
+      "uv": [
+        0.0,
+        0.214844,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.570312
+    }
+  ],
+  "job_id": "toys/to-gt-loop-hauler",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "salvage",
+    "note": null,
+    "title": "Loop Hauler"
+  }
+}

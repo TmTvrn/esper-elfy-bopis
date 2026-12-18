@@ -1,0 +1,79 @@
+{
+  "job_id": "toys/noahs-ark-terrace",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/type.svg",
+  "output_size": [
+    700.38,
+    222.01
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (live)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "STILLGROVE",
+    "Drifting Terrace"
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 700,
+    "fill": "#efe3c4",
+    "outline": {
+      "color": "#5a4426",
+      "width": 3
+    },
+    "badge": {
+      "shape": "pill",
+      "fill": "#1e4433",
+      "stroke": "#c9a24a",
+      "stroke_width": 4
+    },
+    "padding": 30,
+    "lines": [
+      {
+        "text": "Stillgrove",
+        "case": "upper",
+        "size": 110,
+        "tracking": 0.02
+      },
+      {
+        "text": "Drifting Terrace",
+        "case": "as-is",
+        "size": 52,
+        "tracking": 0.04,
+        "weight": 400
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Drifting Terrace"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

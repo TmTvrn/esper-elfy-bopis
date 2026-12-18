@@ -1,0 +1,61 @@
+{
+ "job_id": "retail/velvet-comet-orbit-pouch",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 7.8125,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    781
+   ],
+   "size_mm": [
+    64,
+    100
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.49609,
+    0.77051
+   ],
+   "uv_gl": [
+    0.00781,
+    0.22949,
+    0.49609,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    516,
+    8,
+    500,
+    781
+   ],
+   "size_mm": [
+    64,
+    100
+   ],
+   "uv": [
+    0.50391,
+    0.00781,
+    0.99219,
+    0.77051
+   ],
+   "uv_gl": [
+    0.50391,
+    0.22949,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/retail__velvet-comet-orbit-pouch/flat.svg"
+}

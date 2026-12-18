@@ -1,0 +1,304 @@
+{
+  "template": "carton",
+  "params": {
+    "W": 420,
+    "H": 320,
+    "D": 200,
+    "glue": 15,
+    "tuck": 40,
+    "dust": 140,
+    "window": "27,68,366,230.2",
+    "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+    -15,
+    -15,
+    1285,
+    869.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+    {
+      "name": "left",
+      "label": "LEFT",
+      "face": "left",
+      "rot": 0,
+      "rect": [
+        15,
+        240,
+        200,
+        320
+      ],
+      "bleed_rect": [
+        12,
+        237,
+        206,
+        326
+      ],
+      "safe_rect": [
+        20,
+        245,
+        190,
+        310
+      ]
+    },
+    {
+      "name": "front",
+      "label": "FRONT",
+      "face": "front",
+      "rot": 0,
+      "rect": [
+        215,
+        240,
+        420,
+        320
+      ],
+      "bleed_rect": [
+        212,
+        237,
+        426,
+        326
+      ],
+      "safe_rect": [
+        220,
+        245,
+        410,
+        310
+      ]
+    },
+    {
+      "name": "right",
+      "label": "RIGHT",
+      "face": "right",
+      "rot": 0,
+      "rect": [
+        635,
+        240,
+        200,
+        320
+      ],
+      "bleed_rect": [
+        632,
+        237,
+        206,
+        326
+      ],
+      "safe_rect": [
+        640,
+        245,
+        190,
+        310
+      ]
+    },
+    {
+      "name": "back",
+      "label": "BACK",
+      "face": "back",
+      "rot": 0,
+      "rect": [
+        835,
+        240,
+        420,
+        320
+      ],
+      "bleed_rect": [
+        832,
+        237,
+        426,
+        326
+      ],
+      "safe_rect": [
+        840,
+        245,
+        410,
+        310
+      ]
+    },
+    {
+      "name": "top",
+      "label": "TOP",
+      "face": "top",
+      "rot": 180,
+      "rect": [
+        835,
+        40,
+        420,
+        200
+      ],
+      "bleed_rect": [
+        832,
+        37,
+        426,
+        206
+      ],
+      "safe_rect": [
+        840,
+        45,
+        410,
+        190
+      ]
+    },
+    {
+      "name": "tuck_top",
+      "label": "TUCK",
+      "face": null,
+      "rot": 180,
+      "rect": [
+        836.5,
+        0,
+        417,
+        40
+      ],
+      "bleed_rect": [
+        833.5,
+        -3,
+        423,
+        46
+      ],
+      "safe_rect": [
+        841.5,
+        5,
+        407,
+        30
+      ]
+    },
+    {
+      "name": "bottom",
+      "label": "BOTTOM",
+      "face": "bottom",
+      "rot": 0,
+      "rect": [
+        215,
+        560,
+        420,
+        200
+      ],
+      "bleed_rect": [
+        212,
+        557,
+        426,
+        206
+      ],
+      "safe_rect": [
+        220,
+        565,
+        410,
+        190
+      ]
+    },
+    {
+      "name": "tuck_bottom",
+      "label": "TUCK",
+      "face": null,
+      "rot": 0,
+      "rect": [
+        216.5,
+        760,
+        417,
+        40
+      ],
+      "bleed_rect": [
+        213.5,
+        757,
+        423,
+        46
+      ],
+      "safe_rect": [
+        221.5,
+        765,
+        407,
+        30
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "panel": "front",
+      "shape": "rrect",
+      "kind": "die-cut",
+      "bbox": [
+        242,
+        308,
+        366,
+        230.2
+      ],
+      "radius_mm": 20
+    }
+  ],
+  "glue": [
+    {
+      "name": "glue_flap",
+      "bbox": [
+        0,
+        240,
+        15,
+        320
+      ]
+    }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 6104.23,
+  "crease_length_mm": 3760,
+  "notes": [
+    "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+    "script": "tools/gunkworks-print.mjs",
+    "source": "studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit"
+  },
+  "window_cut_length_mm": 1158.064,
+  "atlas": {
+    "file": "prints/vendors/gunkworks-kit.webp",
+    "sha256": "bfc56b0e45919c7f8eacd36c1b2b96a6428ae7b16f9bdc73e0be2346c1481932",
+    "tiles": {
+      "front": [
+        500,
+        8,
+        1001,
+        762
+      ],
+      "back": [
+        8,
+        786,
+        1001,
+        762
+      ],
+      "left": [
+        8,
+        8,
+        476,
+        762
+      ],
+      "right": [
+        1517,
+        8,
+        476,
+        762
+      ],
+      "top": [
+        1025,
+        786,
+        1001,
+        476
+      ],
+      "bottom": [
+        8,
+        1564,
+        1001,
+        476
+      ]
+    },
+    "gutter_px": 8
+  },
+  "sources": {
+    "studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png": "cea79a3316646dd502fd854d7f3c4d7d1d3da4b707fec29d81d7679262017727",
+    "studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/mark.png": "a80e087d1b1a900dd988573273a072e3eef2b04c4aec52bc473accd3c6a5df6b",
+    "studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/type-outlined.svg": "65a8ab09037f16778020348b158f79cd891ad7e47868213643d47798845e2138",
+    "studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg": "70d52a3c8f7fa99af2ac2e2ea17458c6e922b80d7efbe737756567d50d16bb21",
+    "studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat-dieline.svg": "19abdb305a66ba69a453b732c0ac9787d420933c49a1f0ee6f87acb2c69e759f"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "STILLGROVE FIELD CART",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "5d3e5e744beec52d9770b271b6be579ba5f247a3f6ce595efdf8274bd5c63575",
+    "bytes": 960924,
+    "width": 1509,
+    "height": 354,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:54Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 122396,
+      "sha256": "a6debd980db621806e365887119d972e8e34bf39aa77f05b35f34546157b414e",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        8,
+        1024,
+        240
+      ],
+      "uv": [
+        0.0,
+        0.03125,
+        1.0,
+        0.96875
+      ],
+      "aspect_h_over_w": 0.234375
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 502419,
+      "sha256": "d4758dd28d9b02b903828cfe9c388d83a3670ef4371d55f0fa5c46280de68f6a",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        8,
+        1024,
+        240
+      ],
+      "uv": [
+        0.0,
+        0.03125,
+        1.0,
+        0.96875
+      ],
+      "aspect_h_over_w": 0.234375
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 38584,
+      "sha256": "f165d95b849968989e751cb860d55e947cabeecc8988b52fa22b40d865cf125a",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        4,
+        512,
+        120
+      ],
+      "uv": [
+        0.0,
+        0.03125,
+        1.0,
+        0.96875
+      ],
+      "aspect_h_over_w": 0.234375
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1509,
+    354
+  ],
+  "job_id": "gear/hanson-field-cart",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": "Field Cart on the right side of the adventure case.",
+    "title": "Field cart"
+  }
+}

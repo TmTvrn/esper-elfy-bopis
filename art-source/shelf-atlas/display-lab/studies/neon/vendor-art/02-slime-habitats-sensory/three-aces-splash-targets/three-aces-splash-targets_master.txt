@@ -1,0 +1,23 @@
+Slug: three-aces-splash-targets
+Job ID: gear/three-aces-splash-targets
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/three-aces-splash-targets.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg
+Aspect Ratio: 3:2
+Dimensions: 1248x832
+Format: JPEG
+Bytes: 774354
+SHA-256: 50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35
+Would Benefit From 2K: true
+
+Input References (1):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-scene.jpg
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero people, animals, contact info, service wording, landscaping, or web controls. Exact left-green, taller-center-blue, right-red hinged spade paddles with raised white "A" marks and bright silver rims along far edge of midnight-blue catch basin. Chunky foreground pivoting nozzle with ribbed lime aim ring arcs a clean jet straight into the red spade, tipping it back with a crisp backlit droplet spray fan while green and blue stay upright and dry. Razor-sharp beveled white "3 ACES" over lime "SPLASH" along the quiet lower strip. Flagged would_benefit_from_2k=true for crisp micro-droplets.
+
+Verbatim Prompt:
+Make one vivid landscape 3:2 box-front image of a three-target water game. Keep the supplied arrangement of a green spade at left, a taller blue spade in the center and a red spade at right. Turn each into a separate hinged paddle with a raised white A. Mount all three on short posts along the far edge of a shallow midnight-blue catch basin. In the foreground place a chunky pivoting nozzle with a ribbed lime aim ring. Show the game in action. One clean jet arcs from the nozzle to the center of the red paddle. That paddle tips backward on its axle, flicking a fan of bright droplets outward. Keep its A readable. The other two paddles stand dry and upright.
+
+Photograph at a low three-quarter angle so the point of contact and the aiming mechanism are visible at once. Use glossy colored plastic, bright silver rims and a rich cobalt-to-navy backdrop. Light the edges of each water droplet. Preserve a quiet lower strip for the compact, beveled white “3 ACES” over lime “SPLASH”. Keep this flat artwork clean and tightly composed. Aside from those words and the three A marks, omit all text. No contact details, numbers for calls or messages, reviews, social icons, buttons, sprinkler repair wording, familiar landscaping, people or web navigation.

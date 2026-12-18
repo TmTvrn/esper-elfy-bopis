@@ -1,0 +1,252 @@
+{
+ "template": "carton",
+ "params": {
+  "W": 400.0,
+  "H": 400.0,
+  "D": 300.0,
+  "glue": 15.0,
+  "tuck": 40.0,
+  "dust": 180.0,
+  "window": null,
+  "hang": null
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  1445.0,
+  1149.75
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    15.0,
+    340.0,
+    300.0,
+    400.0
+   ],
+   "bleed_rect": [
+    12.0,
+    337.0,
+    306.0,
+    406.0
+   ],
+   "safe_rect": [
+    20.0,
+    345.0,
+    290.0,
+    390.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    315.0,
+    340.0,
+    400.0,
+    400.0
+   ],
+   "bleed_rect": [
+    312.0,
+    337.0,
+    406.0,
+    406.0
+   ],
+   "safe_rect": [
+    320.0,
+    345.0,
+    390.0,
+    390.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    715.0,
+    340.0,
+    300.0,
+    400.0
+   ],
+   "bleed_rect": [
+    712.0,
+    337.0,
+    306.0,
+    406.0
+   ],
+   "safe_rect": [
+    720.0,
+    345.0,
+    290.0,
+    390.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    1015.0,
+    340.0,
+    400.0,
+    400.0
+   ],
+   "bleed_rect": [
+    1012.0,
+    337.0,
+    406.0,
+    406.0
+   ],
+   "safe_rect": [
+    1020.0,
+    345.0,
+    390.0,
+    390.0
+   ]
+  },
+  {
+   "name": "top",
+   "label": "TOP",
+   "face": "top",
+   "rot": 180,
+   "rect": [
+    1015.0,
+    40.0,
+    400.0,
+    300.0
+   ],
+   "bleed_rect": [
+    1012.0,
+    37.0,
+    406.0,
+    306.0
+   ],
+   "safe_rect": [
+    1020.0,
+    45.0,
+    390.0,
+    290.0
+   ]
+  },
+  {
+   "name": "tuck_top",
+   "label": "TUCK",
+   "face": null,
+   "rot": 180,
+   "rect": [
+    1016.5,
+    0.0,
+    397.0,
+    40.0
+   ],
+   "bleed_rect": [
+    1013.5,
+    -3.0,
+    403.0,
+    46.0
+   ],
+   "safe_rect": [
+    1021.5,
+    5.0,
+    387.0,
+    30.0
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    315.0,
+    740.0,
+    400.0,
+    300.0
+   ],
+   "bleed_rect": [
+    312.0,
+    737.0,
+    406.0,
+    306.0
+   ],
+   "safe_rect": [
+    320.0,
+    745.0,
+    390.0,
+    290.0
+   ]
+  },
+  {
+   "name": "tuck_bottom",
+   "label": "TUCK",
+   "face": null,
+   "rot": 0,
+   "rect": [
+    316.5,
+    1040.0,
+    397.0,
+    40.0
+   ],
+   "bleed_rect": [
+    313.5,
+    1037.0,
+    403.0,
+    46.0
+   ],
+   "safe_rect": [
+    321.5,
+    1045.0,
+    387.0,
+    30.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "glue_flap",
+   "bbox": [
+    0,
+    340.0,
+    15.0,
+    400.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [],
+ "cut_length_mm": 6086.95,
+ "crease_length_mm": 4400.0,
+ "notes": [
+  "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "carton",
+   "--w",
+   "400.0",
+   "--h",
+   "400.0",
+   "--d",
+   "300.0",
+   "--title",
+   "gear/elk-and-bear-garden-kit",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__elk-and-bear-garden-kit/dieline.json (its SVG layers are merged into flat.svg)"
+  ]
+ }
+}

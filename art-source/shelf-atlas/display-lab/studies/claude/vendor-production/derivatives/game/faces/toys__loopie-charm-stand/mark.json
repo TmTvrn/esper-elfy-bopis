@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Loopie chain & spiral stand",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "20a4bf05879c8aaa9a317cc5179b0e7080d6534b1b59bcd2a45f5e6f4a948eb7",
+    "bytes": 528046,
+    "width": 758,
+    "height": 345,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 154296,
+      "sha256": "a24666cbaab024989a6dce72924eb4e222d59abfbf5402b21024cc1ffed1db81",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        23,
+        1024,
+        466
+      ],
+      "uv": [
+        0.0,
+        0.044922,
+        1.0,
+        0.955078
+      ],
+      "aspect_h_over_w": 0.455078
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 668656,
+      "sha256": "ab629b273fbfe8df2dfd8378241f4c2281a67ed4005b001ee24da756f746268f",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        23,
+        1024,
+        466
+      ],
+      "uv": [
+        0.0,
+        0.044922,
+        1.0,
+        0.955078
+      ],
+      "aspect_h_over_w": 0.455078
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 62762,
+      "sha256": "9102808aa90c09df274c88af92fd40c9ebead48115da910784353b0a89b15bb3",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        11,
+        512,
+        233
+      ],
+      "uv": [
+        0.0,
+        0.046875,
+        1.0,
+        0.957031
+      ],
+      "aspect_h_over_w": 0.455078
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    758,
+    345
+  ],
+  "job_id": "toys/loopie-charm-stand",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "charms",
+    "note": null
+  }
+}

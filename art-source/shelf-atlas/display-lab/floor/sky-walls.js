@@ -183,11 +183,12 @@ function patchwork(api){
     const a=i?'zip':'tuft',b=i?'tuft':'zip'
     row(-3.255,.237+.799*i,1.349,5.234,.664,[a,a,b,b,b,a,b,b,b,a,a])
   }
-  box(-3.245,2.058,.74,5.336,.506,1.426,plum)
-  sign('PATCHWORK  PALS',-3.246,2.043,1.467,3.233,.253)
-  for(let i=0;i<17;i++)oval(-.744-i*.313,2.343,1.423,.341,.284,.223,cream)
-  // A full-size sample sits beside the rolled fleece.
-  api.figure('patchgrowl',-2.026,2.311,1.111,1.931,.3)
+  // Bring the basket almost level with the sewing machine. Leave all four
+  // paws on the lining, between the button tufts and the scalloped edge.
+  box(-3.245,2.058,.917,5.336,.506,1.78,plum)
+  sign('PATCHWORK  PALS',-3.246,2.043,1.821,3.233,.253)
+  for(let i=0;i<17;i++)oval(-.744-i*.313,2.343,1.783,.341,.284,.223,cream)
+  api.figure('patchgrowl',-2.026,2.311,1.023,1.931,.14)
   for(let j=0;j<5;j++){
     const y=2.418+j*.259
     const x=-4.781-(j%2 ? .106 : 0)

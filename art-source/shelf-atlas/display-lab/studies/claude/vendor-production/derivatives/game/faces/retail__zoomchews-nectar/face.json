@@ -1,0 +1,106 @@
+{
+ "name": "face",
+ "title": "Zoomchews · spiral sours",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+  "commit": null,
+  "sha256": "38517ee680245adc06a592f1f8f79bfe2de2dd62e930012f68168127bd99a323",
+  "bytes": 324745,
+  "width": 720,
+  "height": 262,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
+  "made": "2026-12-17T22:54:43Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 69970,
+   "sha256": "c6d83551d4df0809d231b4501ec6ab3d5caeb78f3821ae65ef2069480d0ede94",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    69,
+    1024,
+    373
+   ],
+   "uv": [
+    0.0,
+    0.136719,
+    1.0,
+    0.865234
+   ],
+   "aspect_h_over_w": 0.364258
+  },
+  {
+   "file": "face.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 490019,
+   "sha256": "35725f43e3ad8451dd180c3d2ff91629aecd6e3d9f2f735999a1b41a16680087",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    69,
+    1024,
+    373
+   ],
+   "uv": [
+    0.0,
+    0.136719,
+    1.0,
+    0.865234
+   ],
+   "aspect_h_over_w": 0.364258
+  },
+  {
+   "file": "face-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 29640,
+   "sha256": "84a1c78b98ae148ea20e3a2be95bced30a4c5b5cf557267f4ec590784a2f605e",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    35,
+    512,
+    186
+   ],
+   "uv": [
+    0.0,
+    0.136719,
+    1.0,
+    0.863281
+   ],
+   "aspect_h_over_w": 0.363281
+  }
+ ]
+}

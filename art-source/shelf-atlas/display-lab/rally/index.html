@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stamp Rally · The Wonder Wheel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="rally.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true">
+<g fill="none" stroke="#fff5d7" stroke-width="3"><circle cx="25" cy="21" r="16"/><path d="M12 46 25 21 38 46M7 46H43"/></g>
+<g fill="#ffd057"><circle cx="25" cy="21" r="5"/><circle cx="25" cy="5" r="5"/><circle cx="9" cy="21" r="5"/><circle cx="41" cy="21" r="5"/></g></svg>
+<span>The Wonder Wheel<small>ESPER ELFY &nbsp; / &nbsp; VISITOR SERIES</small></span></div>
+<button id="book" aria-haspopup="dialog">My stamps <span id="score"></span></button></header>
+<main>
+<section class="banner"><h1>Stamp Rally</h1><div class="intro">Pick the picture that solves each clue. <br>Collect every stamp for a souvenir.</div></section>
+<article>
+<section class="heading"><div class="tag"><span id="number"></span> <strong id="place"></strong></div>
+<h2 id="question" tabindex="-1"></h2></section>
+<section id="picks" aria-labelledby="question"></section>
+<div class="result"><p id="reply" role="status"></p><button id="next">Next stop →</button></div>
+<nav id="trail" aria-label="Choose a stop"></nav>
+</article>
+<aside><span id="hint"></span><a id="visit">Visit in 3D ↗</a></aside>
+</main>
+<dialog id="closeup"><form method="dialog"><button aria-label="Close picture">×</button></form><img alt=""><strong></strong></dialog>
+<dialog id="passport"><form method="dialog"><button aria-label="Close stamp book">×</button></form>
+<small>THE WONDER WHEEL &nbsp;•&nbsp; STAMP RALLY</small><h2>My stamps</h2>
+<div id="seals"></div><p id="keepsake"></p>
+<div class="tools"><button id="print">Print booklet</button><button id="again">Play again</button></div></dialog>
+<script src="cards.js"></script>
+<script src="rally.js"></script>
+</body>
+</html>

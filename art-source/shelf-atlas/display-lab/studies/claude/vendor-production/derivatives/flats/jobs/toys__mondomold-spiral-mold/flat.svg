@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1306.48mm" height="341.00mm" viewBox="-15.00 -15.00 1306.48 341.00">
+<title>toys/mondomold-spiral-mold · Spiral press</title>
+<defs><symbol id="brand-type" viewBox="0 0 658.18 188.02" overflow="visible">
+
+
+<defs>
+<text id="brand-type-mondomold-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="96" font-weight="800" letter-spacing="4.8" x="329.09" y="103.34" text-anchor="middle" xml:space="preserve">Mondomold</text>
+<text id="brand-type-mondomold-line-2" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="1.36" x="329.09" y="143" text-anchor="middle" xml:space="preserve">Spiral press</text>
+</defs>
+<rect id="brand-type-badge" x="5.5" y="5.5" width="647.18" height="177.02" rx="88.51" fill="#f3ede0" stroke="#d9cfbb" stroke-width="3" stroke-linejoin="round" />
+<g id="brand-type-mondomold-line-1-layers"><use xlink:href="#brand-type-mondomold-line-1" fill="#7b3fb3" stroke="#7b3fb3" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="brand-type-mondomold-line-2-layers"><use xlink:href="#brand-type-mondomold-line-2" fill="#1f9c94" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-wrap-1"><rect x="-3.000" y="-3.000" width="948.480" height="166.000" /></clipPath><clipPath id="clip-top-4"><rect x="0" y="0" width="306.000" height="306.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1306.48" height="341.00" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="1120.480" cy="150.000" r="153.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+  <polygon points="953.48,163.00 -3.00,163.00 -3.00,-3.00 953.48,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.490239" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="953.48,163.00 -3.00,163.00 -3.00,-3.00 953.48,-3.00" fill="#dfd5c7" /></g>
+<g id="art-wrap" clip-path="url(#clip-wrap-1)"><image href="../../../faces/toys__mondomold-spiral-mold/face.png" xlink:href="../../../faces/toys__mondomold-spiral-mold/face.png" x="287.990" y="5.638" width="366.500" height="148.725" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back_b-2" transform="translate(883.575,80.000) rotate(0) translate(-61.905,-83.000)" />
+<g id="art-back_a-3" transform="translate(58.905,80.000) rotate(0) translate(-61.905,-83.000)" />
+<g id="art-top-4" transform="translate(1120.480,150.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-top-4)"><rect x="0" y="0" width="306.000" height="306.000" fill="#dfd5c7" /></g>
+<g id="art-top-5" transform="translate(1120.480,150.000) rotate(0) translate(-153.000,-153.000)" />
+<g id="copy-back_b" transform="translate(883.57 80.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-29.65" y="59.26" width="59.30" height="10.91" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc404-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc404-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc404-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc404-study-mark-line-1-layers"><use xlink:href="#bc404-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc404-study-mark-line-2-layers"><use xlink:href="#bc404-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="73.16" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.40" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×200×300 game mm</tspan></text><svg viewBox="-9.16 -9.16 676.50 206.45" x="-37.73" y="-72.75" width="75.47" height="23.03" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mondomold-spiral-mold/type.svg">
+
+
+<defs>
+<text id="bc405-mondomold-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="96" font-weight="800" letter-spacing="4.8" x="329.09" y="103.34" text-anchor="middle" xml:space="preserve">Mondomold</text>
+<text id="bc405-mondomold-line-2" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="1.36" x="329.09" y="143" text-anchor="middle" xml:space="preserve">Spiral press</text>
+</defs>
+<rect id="bc405-badge" x="5.5" y="5.5" width="647.18" height="177.02" rx="88.51" fill="#f3ede0" stroke="#d9cfbb" stroke-width="3" stroke-linejoin="round" />
+<g id="bc405-mondomold-line-1-layers"><use xlink:href="#bc405-mondomold-line-1" fill="#7b3fb3" stroke="#7b3fb3" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc405-mondomold-line-2-layers"><use xlink:href="#bc405-mondomold-line-2" fill="#1f9c94" /></g>
+</svg><text x="0.00" y="1.95" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.15" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Press the dough into the spiral mold and</tspan><tspan x="0.00" dy="5.18">lift out a perfect curl. Squash it and</tspan><tspan x="0.00" dy="5.18">press again.</tspan></text></g><g id="copy-left" transform="translate(235.62 80.00) rotate(0)" data-role="back_copy spine"><g transform="translate(-30.97 0)"><svg viewBox="-9.16 -9.16 676.50 206.45" x="-69.56" y="-21.23" width="139.13" height="42.46" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mondomold-spiral-mold/type.svg">
+
+
+<defs>
+<text id="bc406-mondomold-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="96" font-weight="800" letter-spacing="4.8" x="329.09" y="103.34" text-anchor="middle" xml:space="preserve">Mondomold</text>
+<text id="bc406-mondomold-line-2" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="1.36" x="329.09" y="143" text-anchor="middle" xml:space="preserve">Spiral press</text>
+</defs>
+<rect id="bc406-badge" x="5.5" y="5.5" width="647.18" height="177.02" rx="88.51" fill="#f3ede0" stroke="#d9cfbb" stroke-width="3" stroke-linejoin="round" />
+<g id="bc406-mondomold-line-1-layers"><use xlink:href="#bc406-mondomold-line-1" fill="#7b3fb3" stroke="#7b3fb3" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc406-mondomold-line-2-layers"><use xlink:href="#bc406-mondomold-line-2" fill="#1f9c94" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1120.48 150.00) rotate(0)" data-role="back_copy top"><svg viewBox="-9.16 -9.16 676.50 206.45" x="-116.00" y="-35.40" width="232.00" height="70.80" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mondomold-spiral-mold/type.svg">
+
+
+<defs>
+<text id="bc407-mondomold-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="96" font-weight="800" letter-spacing="4.8" x="329.09" y="103.34" text-anchor="middle" xml:space="preserve">Mondomold</text>
+<text id="bc407-mondomold-line-2" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="1.36" x="329.09" y="143" text-anchor="middle" xml:space="preserve">Spiral press</text>
+</defs>
+<rect id="bc407-badge" x="5.5" y="5.5" width="647.18" height="177.02" rx="88.51" fill="#f3ede0" stroke="#d9cfbb" stroke-width="3" stroke-linejoin="round" />
+<g id="bc407-mondomold-line-1-layers"><use xlink:href="#bc407-mondomold-line-1" fill="#7b3fb3" stroke="#7b3fb3" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc407-mondomold-line-2-layers"><use xlink:href="#bc407-mondomold-line-2" fill="#1f9c94" /></g>
+</svg></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="107.81" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143" />
+  <rect x="122.81" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143" />
+  <rect x="358.43" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143" />
+  <rect x="594.05" y="5.00" width="225.62" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143" />
+  <rect x="829.67" y="5.00" width="107.81" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="942.48,0.00 950.48,0.00 950.48,160.00 942.48,160.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.588287" data-name="overlap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="1120.480" cy="150.000" r="150.000" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+  <path d="M950.48,160.00 L0.00,160.00 L0.00,0.00 L950.48,0.00 L950.48,160.00" style="fill:none;stroke:#e4002b;stroke-width:0.980478" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="117.81,0.00 117.81,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287" />
+  <polyline points="353.43,0.00 353.43,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287" />
+  <polyline points="589.05,0.00 589.05,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287" />
+  <polyline points="824.67,0.00 824.67,160.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="188.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/mondomold-spiral-mold · Spiral press</text>
+  <text x="-11.00" y="199.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=942.48 H=160.0 dia=300.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="210.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

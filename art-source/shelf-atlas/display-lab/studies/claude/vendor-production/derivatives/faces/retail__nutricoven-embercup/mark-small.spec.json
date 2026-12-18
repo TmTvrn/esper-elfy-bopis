@@ -1,0 +1,32 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "fill": "#f6e2bf",
+ "badge": {
+  "shape": "rect",
+  "fill": "#4a1c16",
+  "stroke": "#e9b07a",
+  "stroke_width": 8,
+  "rx": 12
+ },
+ "padding": 18,
+ "lines": [
+  {
+   "text": "Ember",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02
+  },
+  {
+   "text": "cup",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02,
+   "gap": 22
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/nutricoven-embercup small-label lockup (one facing at 2 m)"
+ }
+}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="210.00mm" height="649.12mm" viewBox="-15.00 -15.00 210.00 649.12">
+<title>retail/ceremonia-orbit-loom</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="210.00" height="649.12" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,597.37 -3.00,596.15 -3.00,584.70 -1.83,584.00 -3.00,583.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 176.15,-3.00 177.37,-2.88 178.68,-2.48 179.90,-1.83 180.96,-0.96 181.83,0.10 182.48,1.32 182.88,2.63 183.00,3.85 183.00,15.30 181.83,16.00 183.00,16.70 183.00,583.30 181.83,584.00 183.00,584.70 183.00,596.15 182.88,597.37 182.48,598.68 181.83,599.90 180.96,600.96 179.90,601.83 178.68,602.48 177.37,602.88 176.15,603.00 3.85,603.00 2.63,602.88 1.32,602.48 0.10,601.83 -0.96,600.96 -1.83,599.90 -2.48,598.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.324562" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-front"><rect x="-93.00" y="-133.00" width="186.00" height="266.00" /></clipPath><clipPath id="clip-bottom"><rect x="-93.00" y="-43.00" width="186.00" height="86.00" /></clipPath><clipPath id="clip-back"><rect x="-93.00" y="-133.00" width="186.00" height="266.00" /></clipPath></defs>
+<g id="art-front" transform="translate(90.00 130.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-93.00" y="-133.00" width="186.00" height="266.00" fill="#cfa27c" /><svg x="-72.25" y="-113.65" width="144.50" height="40.43" viewBox="0 0 632.7 177.02" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i160-orbit-loom-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="700" letter-spacing="3.52" x="316.35" y="97.52" text-anchor="middle" xml:space="preserve">ORBIT LOOM</text>
+<text id="i160-orbit-loom-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="9.6" x="316.35" y="132.96" text-anchor="middle" xml:space="preserve">CORD KIT</text>
+</defs>
+<rect id="i160-badge" x="5.5" y="5.5" width="621.7" height="166.02" rx="6" fill="#e6d7bd" stroke="#b8501c" stroke-width="3" stroke-linejoin="round" />
+<g id="i160-orbit-loom-line-1-layers"><use xlink:href="#i160-orbit-loom-line-1" fill="#b8501c" /></g>
+<g id="i160-orbit-loom-line-2-layers"><use xlink:href="#i160-orbit-loom-line-2" fill="#2c3a6b" /></g>
+</svg><image xlink:href="../../../faces/retail__ceremonia-orbit-loom/face.png" x="-82.80" y="-64.08" width="165.60" height="186.88" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-bottom" transform="translate(90.00 300.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-93.00" y="-43.00" width="186.00" height="86.00" fill="#cfa27c" /></g>
+<g id="art-back" transform="translate(90.00 470.00) rotate(180)" clip-path="url(#clip-back)"><rect x="-93.00" y="-133.00" width="186.00" height="266.00" fill="#cfa27c" /><image xlink:href="../../../faces/retail__ceremonia-orbit-loom/face-2.png" x="-85.00" y="-81.71" width="170.00" height="95.00" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="copy-back" transform="translate(90.00 470.00) rotate(180)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-44.27" y="87.21" width="88.55" height="16.29" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc161-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc161-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc161-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc161-study-mark-line-1-layers"><use xlink:href="#bc161-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc161-study-mark-line-2-layers"><use xlink:href="#bc161-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-8.81 -8.81 650.31 194.77" x="-48.20" y="18.54" width="96.41" height="28.87" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__ceremonia-orbit-loom/type.svg">
+
+
+<defs>
+<text id="bc162-orbit-loom-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="700" letter-spacing="3.52" x="316.35" y="97.52" text-anchor="middle" xml:space="preserve">ORBIT LOOM</text>
+<text id="bc162-orbit-loom-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="9.6" x="316.35" y="132.96" text-anchor="middle" xml:space="preserve">CORD KIT</text>
+</defs>
+<rect id="bc162-badge" x="5.5" y="5.5" width="621.7" height="166.02" rx="6" fill="#e6d7bd" stroke="#b8501c" stroke-width="3" stroke-linejoin="round" />
+<g id="bc162-orbit-loom-line-1-layers"><use xlink:href="#bc162-orbit-loom-line-1" fill="#b8501c" /></g>
+<g id="bc162-orbit-loom-line-2-layers"><use xlink:href="#bc162-orbit-loom-line-2" fill="#2c3a6b" /></g>
+</svg><text x="0.00" y="63.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.19" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Follow the thread around the brass orbit</tspan><tspan x="0.00" dy="7.74">and braid your own cord. A small loom that</tspan><tspan x="0.00" dy="7.74">fits in its pouch.</tspan></text></g><g id="copy-bottom" transform="translate(90.00 300.00) rotate(0)" data-role="back_copy gusset"><text x="0.00" y="18.28" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.33" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 180×260×40 game mm</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="170.00" height="250.00" style="fill:none;stroke:#2e3192;stroke-width:0.389475;stroke-dasharray:1.94737 1.94737" />
+  <rect x="5.00" y="265.00" width="170.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.389475;stroke-dasharray:1.94737 1.94737" />
+  <rect x="5.00" y="345.00" width="170.00" height="250.00" style="fill:none;stroke:#2e3192;stroke-width:0.389475;stroke-dasharray:1.94737 1.94737" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 180.00,0.00 180.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="top_seal" />
+  <polygon points="0.00,590.00 180.00,590.00 180.00,600.00 0.00,600.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="top_seal" />
+  <polygon points="0.00,10.00 8.00,10.00 8.00,260.00 0.00,260.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="side_seal_left" />
+  <polygon points="172.00,10.00 180.00,10.00 180.00,260.00 172.00,260.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="side_seal_right" />
+  <polygon points="0.00,340.00 8.00,340.00 8.00,590.00 0.00,590.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="side_seal_left_back" />
+  <polygon points="172.00,340.00 180.00,340.00 180.00,590.00 172.00,590.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="side_seal_right_back" />
+  <polygon points="0.00,236.00 8.00,236.00 36.00,300.00 8.00,364.00 0.00,364.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="gusset_seal" />
+  <polygon points="180.00,236.00 172.00,236.00 144.00,300.00 172.00,364.00 180.00,364.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.389475" data-name="gusset_seal" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,300.00 L180.00,300.00 M180.00,340.00 L0.00,340.00 M180.00,260.00 L0.00,260.00" style="fill:none;stroke:#00a651;stroke-width:0.649125;stroke-dasharray:5.193 2.5965" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,596.78 L0.00,596.00 L0.00,586.40 L4.00,584.00 L0.00,581.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L176.00,0.00 L176.78,0.08 L177.53,0.30 L178.22,0.67 L178.83,1.17 L179.33,1.78 L179.70,2.47 L179.92,3.22 L180.00,4.00 L180.00,13.60 L176.00,16.00 L180.00,18.40 L180.00,581.60 L176.00,584.00 L180.00,586.40 L180.00,596.00 L179.92,596.78 L179.70,597.53 L179.33,598.22 L178.83,598.83 L178.22,599.33 L177.53,599.70 L176.78,599.92 L176.00,600.00 L4.00,600.00 L3.22,599.92 L2.47,599.70 L1.78,599.33 L1.17,598.83 L0.67,598.22 L0.30,597.53 L0.08,596.78" style="fill:none;stroke:#e4002b;stroke-width:0.649125" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 176.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.649125;stroke-dasharray:7.7895 3.89475" />
+  <text x="72.00" y="14.50" style="font-family:sans-serif;font-size:4.5px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="623.08" style="font-family:sans-serif;font-size:2.82px;fill:#333">retail/ceremonia-orbit-loom</text>
+  <text x="-11.00" y="626.60" style="font-family:sans-serif;font-size:2.82px;fill:#333">W=180.0 H=260.0 gusset=40.0 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="630.12" style="font-family:sans-serif;font-size:2.82px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

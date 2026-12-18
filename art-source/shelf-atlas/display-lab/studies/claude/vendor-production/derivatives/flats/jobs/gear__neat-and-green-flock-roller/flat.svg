@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="645.00mm" height="849.75mm" viewBox="-15.00 -15.00 645.00 849.75">
+<title>gear/neat-and-green-flock-roller</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="645.00" height="849.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,743.00 164.64,601.99 166.94,607.91 129.42,660.50 13.04,660.50 12.02,591.35 -3.00,577.84 -3.00,202.16 12.08,188.59 13.06,172.09 50.58,119.50 166.96,119.50 167.96,187.00 312.04,187.00 313.04,119.50 429.42,119.50 466.94,172.09 464.64,178.01 462.00,36.98 463.50,36.99 463.50,31.85 464.16,25.17 466.15,18.60 469.39,12.55 473.74,7.24 479.05,2.89 485.10,-0.35 491.67,-2.34 498.35,-3.00 581.65,-3.00 588.33,-2.34 594.90,-0.35 600.95,2.89 606.26,7.24 610.61,12.55 613.85,18.60 615.84,25.17 616.50,31.85 616.50,37.00 618.00,37.00 618.00,593.00 467.96,593.00 466.96,660.50 350.58,660.50 313.06,607.91 315.36,601.99 318.00,743.00 316.50,743.00 316.50,748.15 315.84,754.83 313.85,761.40 310.61,767.45 306.26,772.76 300.95,777.11 294.90,780.35 288.33,782.34 281.65,783.00 198.35,783.00 191.67,782.34 185.10,780.35 179.05,777.11 173.74,772.76 169.39,767.45 166.15,761.40 164.16,754.83 163.50,748.15 163.50,743.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.424875" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" /></clipPath><clipPath id="clip-front"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" /></clipPath><clipPath id="clip-right"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" /></clipPath><clipPath id="clip-back"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" /></clipPath><clipPath id="clip-top"><rect x="-78.00" y="-78.00" width="156.00" height="156.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-76.50" y="-23.00" width="153.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-78.00" y="-78.00" width="156.00" height="156.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-76.50" y="-23.00" width="153.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(90.00 390.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" fill="#0f2612" /></g>
+<g id="art-front" transform="translate(240.00 390.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" fill="#022220" /><svg x="-59.50" y="-152.60" width="119.00" height="33.60" viewBox="0 0 996.22 281.32" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i110-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="700" letter-spacing="5.76" x="498.11" y="80.02" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="i110-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" x="498.11" y="212.92" text-anchor="middle" xml:space="preserve">FLOCK ROLLER</text>
+</defs>
+
+<g id="i110-type-line-1-layers"><use xlink:href="#i110-type-line-1" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#i110-type-line-1" fill="#d9a93f" /></g>
+<g id="i110-type-line-2-layers"><use xlink:href="#i110-type-line-2" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#i110-type-line-2" fill="#f2e6c0" /></g>
+</svg><image xlink:href="../../../faces/gear__neat-and-green-flock-roller/face.png" x="-69.00" y="-77.60" width="138.00" height="271.60" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(390.00 390.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" fill="#0f2612" /></g>
+<g id="art-back" transform="translate(540.00 390.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-78.00" y="-203.00" width="156.00" height="406.00" fill="#0f2612" /></g>
+<g id="art-top" transform="translate(540.00 115.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-78.00" y="-78.00" width="156.00" height="156.00" fill="#0f2612" /></g>
+<g id="art-tuck_top" transform="translate(540.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-76.50" y="-23.00" width="153.00" height="46.00" fill="#0f2612" /></g>
+<g id="art-bottom" transform="translate(240.00 665.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-78.00" y="-78.00" width="156.00" height="156.00" fill="#0f2612" /></g>
+<g id="art-tuck_bottom" transform="translate(240.00 760.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-76.50" y="-23.00" width="153.00" height="46.00" fill="#0f2612" /></g>
+<g id="copy-right" transform="translate(390.00 390.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="37.11 29.64 920.34 208.87" x="-156.00" y="-35.40" width="312.00" height="70.81" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__neat-and-green-flock-roller/type.svg">
+
+
+<defs>
+<text id="bc99-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="700" letter-spacing="5.76" x="498.11" y="80.02" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc99-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" x="498.11" y="212.92" text-anchor="middle" xml:space="preserve">FLOCK ROLLER</text>
+</defs>
+
+<g id="bc99-type-line-1-layers"><use xlink:href="#bc99-type-line-1" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc99-type-line-1" fill="#d9a93f" /></g>
+<g id="bc99-type-line-2-layers"><use xlink:href="#bc99-type-line-2" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc99-type-line-2" fill="#f2e6c0" /></g>
+</svg></g></g><g id="copy-top" transform="translate(540.00 115.00) rotate(180)" data-role="back_copy top"><svg viewBox="37.11 29.64 920.34 208.87" x="-56.00" y="-12.71" width="112.00" height="25.42" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__neat-and-green-flock-roller/type.svg">
+
+
+<defs>
+<text id="bc100-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="700" letter-spacing="5.76" x="498.11" y="80.02" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc100-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" x="498.11" y="212.92" text-anchor="middle" xml:space="preserve">FLOCK ROLLER</text>
+</defs>
+
+<g id="bc100-type-line-1-layers"><use xlink:href="#bc100-type-line-1" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc100-type-line-1" fill="#d9a93f" /></g>
+<g id="bc100-type-line-2-layers"><use xlink:href="#bc100-type-line-2" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc100-type-line-2" fill="#f2e6c0" /></g>
+</svg></g><g id="copy-bottom" transform="translate(240.00 665.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="37.11 29.64 920.34 208.87" x="-49.00" y="-37.72" width="98.00" height="22.24" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__neat-and-green-flock-roller/type.svg">
+
+
+<defs>
+<text id="bc101-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="700" letter-spacing="5.76" x="498.11" y="80.02" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc101-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" x="498.11" y="212.92" text-anchor="middle" xml:space="preserve">FLOCK ROLLER</text>
+</defs>
+
+<g id="bc101-type-line-1-layers"><use xlink:href="#bc101-type-line-1" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc101-type-line-1" fill="#d9a93f" /></g>
+<g id="bc101-type-line-2-layers"><use xlink:href="#bc101-type-line-2" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc101-type-line-2" fill="#f2e6c0" /></g>
+</svg><text x="0.00" y="66.27" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.11" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 150×400×150 game mm</tspan></text></g><g id="copy-back" transform="translate(540.00 390.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-38.50" y="179.83" width="77.00" height="14.17" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc102-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc102-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc102-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc102-study-mark-line-1-layers"><use xlink:href="#bc102-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc102-study-mark-line-2-layers"><use xlink:href="#bc102-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="37.11 29.64 920.34 208.87" x="-49.00" y="-189.15" width="98.00" height="22.24" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__neat-and-green-flock-roller/type.svg">
+
+
+<defs>
+<text id="bc103-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="48" font-weight="700" letter-spacing="5.76" x="498.11" y="80.02" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+<text id="bc103-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" x="498.11" y="212.92" text-anchor="middle" xml:space="preserve">FLOCK ROLLER</text>
+</defs>
+
+<g id="bc103-type-line-1-layers"><use xlink:href="#bc103-type-line-1" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc103-type-line-1" fill="#d9a93f" /></g>
+<g id="bc103-type-line-2-layers"><use xlink:href="#bc103-type-line-2" fill="#1c2a1a" stroke="#1c2a1a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc103-type-line-2" fill="#f2e6c0" /></g>
+</svg><text x="0.00" y="4.27" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.38" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Roll stripes into the flock, then brush</tspan><tspan x="0.00" dy="6.73">them away and start again. The pattern</tspan><tspan x="0.00" dy="6.73">follows your hand.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="170.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="320.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="470.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="470.00" y="45.00" width="140.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="471.50" y="5.00" width="137.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="170.00" y="595.00" width="140.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+  <rect x="171.50" y="745.00" width="137.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.50985;stroke-dasharray:2.54925 2.54925" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,590.00 0.00,576.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.50985" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M315.00,740.00 L165.00,740.00 M465.00,40.00 L615.00,40.00 M165.00,590.00 L15.00,590.00 L15.00,190.00 L165.00,190.00 L165.00,590.00 L315.00,590.00 L315.00,190.00 L615.00,190.00 M465.00,190.00 L465.00,590.00 L315.00,590.00" style="fill:none;stroke:#00a651;stroke-width:0.84975;stroke-dasharray:6.798 3.399" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,740.00 L165.00,590.00 L164.00,606.88 L127.88,657.50 L16.00,657.50 L15.00,590.00 L0.00,576.50 L0.00,203.50 L15.00,190.00 L16.00,173.12 L52.12,122.50 L164.00,122.50 L165.00,190.00 L315.00,190.00 L316.00,122.50 L427.88,122.50 L464.00,173.12 L465.00,190.00 L465.00,40.00 L466.50,40.01 L466.50,32.00 L467.11,25.76 L468.94,19.75 L471.89,14.22 L475.87,9.37 L480.72,5.39 L486.25,2.44 L492.26,0.61 L498.50,0.00 L581.50,0.00 L587.74,0.61 L593.75,2.44 L599.28,5.39 L604.13,9.37 L608.11,14.22 L611.06,19.75 L612.89,25.76 L613.50,32.00 L613.50,40.00 L615.00,40.00 L615.00,590.00 L465.00,590.00 L464.00,657.50 L352.12,657.50 L316.00,606.88 L315.00,590.00 L315.00,740.00 L313.50,740.00 L313.50,748.00 L312.89,754.24 L311.06,760.25 L308.11,765.78 L304.13,770.63 L299.28,774.61 L293.75,777.56 L287.74,779.39 L281.50,780.00 L198.50,780.00 L192.26,779.39 L186.25,777.56 L180.72,774.61 L175.87,770.63 L171.89,765.78 L168.94,760.25 L167.11,754.24 L166.50,748.00 L166.50,740.00 L165.00,740.00 M465.00,40.00 L466.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.84975" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="808.53" style="font-family:sans-serif;font-size:8.89px;fill:#333">gear/neat-and-green-flock-roller</text>
+  <text x="-11.00" y="819.64" style="font-family:sans-serif;font-size:8.89px;fill:#333">W=150.0 H=400.0 D=150.0 glue=15.0 tuck=40.0 dust=67.5 window=None hang=None · mm</text>
+  <text x="-11.00" y="830.75" style="font-family:sans-serif;font-size:8.89px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

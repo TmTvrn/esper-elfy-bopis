@@ -1,0 +1,73 @@
+{
+ "job_id": "retail/moonmilk-night-shakes",
+ "status": "ready",
+ "worker": "N7-B",
+ "carrier": "cup sleeve (conical arc band)",
+ "carrier_reason": "Shake cup: the master shows the printed cup sleeve unfolded as a constellation chart, so the carrier is that conical sleeve. Pairs with Neon's 2:1 Moonmilk foldout sleeve; this face, mark and type are ready to drop onto it.",
+ "cup_mm": {
+  "top_d": 130,
+  "bottom_d": 110,
+  "sleeve_h": 80
+ },
+ "arc": {
+  "R_inner": 443.42,
+  "R_outer": 524.05,
+  "angle_deg": 45.96,
+  "overlap_mm": 12,
+  "unwrapped_art_mm": [
+   420.41,
+   80.62
+  ]
+ },
+ "provisional_size": true,
+ "flood_colour": "#222a44",
+ "back_copy": {
+  "text": "Follow the painted cream line to the crescent; the sleeve opens into a small chart of the night sky.",
+  "words": 19,
+  "source": "moonmilk-night-shakes_master.txt (codex/vendor-production@3fc7db0): cream line ends at a crescent on a cup; a second cup sleeve unfolds flat as a small constellation chart",
+  "claims": "none"
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e"
+ },
+ "notes": "Art is the extracted sleeve chart (face-2.png) twice, with a cream panel carrying the pitcher disc (mark.png), live MOONMILK / Night shakes lettering and the back line.",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "3b664d82c187dd94a4ea744ef44394823d4ca82d18b49fdc9e54c158c13d9357"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "738e69553001ee9aee3c8efc3aea221e3434d51cf54b025b5fe3c6a06295556e"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "1087d11e6958b5ee4b78427c7b00404f150bb8ae44f1fbbbcbd83f4a5e0bef76"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7carrier.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "branch": "claude/vendor-production",
+  "renderer": "cairosvg"
+ },
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/type-outlined.svg",
+  "output_size": [
+    944.5,
+    207.23
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "CHROME FANG"
+  ],
+  "spec": {
+    "name": "chrome-fang",
+    "lines": [
+      {
+        "text": "Chrome Fang",
+        "font": "Inter Display",
+        "weight": 900,
+        "italic": true,
+        "size": 110,
+        "tracking": 0.0,
+        "case": "upper",
+        "fill": "#eef1f6",
+        "round": 4,
+        "outline": {
+          "color": "#1336c8",
+          "width": 12
+        },
+        "shadow": {
+          "type": "drop",
+          "dx": 5,
+          "dy": 6,
+          "color": "#d81f26"
+        }
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Mirror-chrome italic capitals with cobalt keyline and red flash; no fang-shaped glyph face installed.",
+      "job": "gear/chrome-fang-atomizer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "scent"
+    }
+  },
+  "spec_sha256": "6ef7cfbcf37b6f73031c88807d59956c0abdd1ee3fbbfd42006dc9d78c4c71bd",
+  "sources": [],
+  "proposed_use": null,
+  "board": "scent",
+  "prompt": null,
+  "notes": "Mirror-chrome italic capitals with cobalt keyline and red flash; no fang-shaped glyph face installed.",
+  "job_id": "gear/chrome-fang-atomizer",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e"
+}

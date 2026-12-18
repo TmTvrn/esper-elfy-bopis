@@ -1,0 +1,490 @@
+{
+ "job_id": "gear/foamline-foam-track",
+ "title": "Snap-together ball run",
+ "board": "track",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton (window)",
+ "package_format": "carton",
+ "package_mm": [
+  300.0,
+  271.0,
+  370.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 271.0,
+   "D": 370.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 135.0,
+   "window": "51.9,51.5,194.0,116.5",
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1385.0,
+   1160.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     410.0,
+     370.0,
+     271.0
+    ],
+    "bleed_rect": [
+     12.0,
+     407.0,
+     376.0,
+     277.0
+    ],
+    "safe_rect": [
+     20.0,
+     415.0,
+     360.0,
+     261.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     385.0,
+     410.0,
+     300.0,
+     271.0
+    ],
+    "bleed_rect": [
+     382.0,
+     407.0,
+     306.0,
+     277.0
+    ],
+    "safe_rect": [
+     390.0,
+     415.0,
+     290.0,
+     261.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     685.0,
+     410.0,
+     370.0,
+     271.0
+    ],
+    "bleed_rect": [
+     682.0,
+     407.0,
+     376.0,
+     277.0
+    ],
+    "safe_rect": [
+     690.0,
+     415.0,
+     360.0,
+     261.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     1055.0,
+     410.0,
+     300.0,
+     271.0
+    ],
+    "bleed_rect": [
+     1052.0,
+     407.0,
+     306.0,
+     277.0
+    ],
+    "safe_rect": [
+     1060.0,
+     415.0,
+     290.0,
+     261.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     1055.0,
+     40.0,
+     300.0,
+     370.0
+    ],
+    "bleed_rect": [
+     1052.0,
+     37.0,
+     306.0,
+     376.0
+    ],
+    "safe_rect": [
+     1060.0,
+     45.0,
+     290.0,
+     360.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     1056.5,
+     0.0,
+     297.0,
+     40.0
+    ],
+    "bleed_rect": [
+     1053.5,
+     -3.0,
+     303.0,
+     46.0
+    ],
+    "safe_rect": [
+     1061.5,
+     5.0,
+     287.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     385.0,
+     681.0,
+     300.0,
+     370.0
+    ],
+    "bleed_rect": [
+     382.0,
+     678.0,
+     306.0,
+     376.0
+    ],
+    "safe_rect": [
+     390.0,
+     686.0,
+     290.0,
+     360.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     386.5,
+     1051.0,
+     297.0,
+     40.0
+    ],
+    "bleed_rect": [
+     383.5,
+     1048.0,
+     303.0,
+     46.0
+    ],
+    "safe_rect": [
+     391.5,
+     1056.0,
+     287.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "rrect",
+    "kind": "die-cut",
+    "bbox": [
+     436.9,
+     461.5,
+     194.0,
+     116.5
+    ],
+    "points": [
+     [
+      623.91,
+      461.5
+     ],
+     [
+      625.72,
+      461.74
+     ],
+     [
+      627.4,
+      462.44
+     ],
+     [
+      628.85,
+      463.55
+     ],
+     [
+      629.96,
+      465.0
+     ],
+     [
+      630.66,
+      466.68
+     ],
+     [
+      630.9,
+      468.49
+     ],
+     [
+      630.9,
+      571.01
+     ],
+     [
+      630.66,
+      572.82
+     ],
+     [
+      629.96,
+      574.5
+     ],
+     [
+      628.85,
+      575.95
+     ],
+     [
+      627.4,
+      577.06
+     ],
+     [
+      625.72,
+      577.76
+     ],
+     [
+      623.91,
+      578.0
+     ],
+     [
+      443.89,
+      578.0
+     ],
+     [
+      442.08,
+      577.76
+     ],
+     [
+      440.39,
+      577.06
+     ],
+     [
+      438.95,
+      575.95
+     ],
+     [
+      437.84,
+      574.5
+     ],
+     [
+      437.14,
+      572.82
+     ],
+     [
+      436.9,
+      571.01
+     ],
+     [
+      436.9,
+      468.49
+     ],
+     [
+      437.14,
+      466.68
+     ],
+     [
+      437.84,
+      465.0
+     ],
+     [
+      438.95,
+      463.55
+     ],
+     [
+      440.39,
+      462.44
+     ],
+     [
+      442.08,
+      461.74
+     ],
+     [
+      443.89,
+      461.5
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     410.0,
+     15.0,
+     271.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 6304.43,
+  "crease_length_mm": 3764.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(300.0,271.0,370.0, window='51.9,51.5,194.0,116.5')"
+  }
+ },
+ "window_spec": "51.9,51.5,194.0,116.5",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#161e25"
+ },
+ "dominant_colour": "#151a20",
+ "edge_colour": "#161e25",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+   "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
+   "px": [
+    957,
+    1243
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/type.svg",
+  "sha256": "f9134be0698b913afb1cb2bc97f8a08831f3791aa790dec9e5694c0e8ab641cb",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1385 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ],
+ "copy": {
+  "blurb": "Snap the foam pieces together and send the ball rolling. Every turn you add makes the run longer.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×271×370 game mm",
+  "report": {
+   "job_id": "gear/foamline-foam-track",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 360.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.1937,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

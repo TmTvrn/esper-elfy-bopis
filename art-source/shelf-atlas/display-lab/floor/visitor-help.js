@@ -12,7 +12,8 @@ const sections=[
   ]],
   ['Visit a place',[
     ['4','Wander Stage'],['5','Parking lot'],['6','Crew lockers'],['7','Shipping dock'],
-    ['Q','Checkout'],['U','Pickup room'],['X','Snack Express'],['0','Show or hide shoppers']
+    ['Q','Checkout / snack shelf'],['Shift + Q','Shop guide'],['Backspace','Put last item back'],
+    ['U','Pickup room'],['X','Snack Express'],['0','Show or hide shoppers']
   ]],
   ['View and sound',[
     ['V','Color / grayscale'],['B','Fronts / cartons'],['R','Level the view'],
@@ -24,7 +25,9 @@ export function visitorHelp(browse,bus,cameras){
   browse.innerHTML='<strong></strong><div class="visitor-keys">'+
     '<span><kbd>G</kbd> Displays</span><span><kbd>Tab</kbd> Map</span>'+
     '<button type="button" aria-controls="visitor-help" aria-keyshortcuts="/ Shift+/" aria-expanded="false">'+
-    '<kbd>?</kbd> Keys</button></div><span></span>'
+    '<kbd>?</kbd> Keys</button>'+
+    '<button type="button" aria-controls="product-guide" aria-keyshortcuts="Shift+Q" aria-haspopup="dialog">'+
+    '<kbd>⇧ Q</kbd> Guide</button></div><span></span>'
   const button=browse.querySelector('button')
   const panel=document.createElement('aside')
   panel.id='visitor-help'

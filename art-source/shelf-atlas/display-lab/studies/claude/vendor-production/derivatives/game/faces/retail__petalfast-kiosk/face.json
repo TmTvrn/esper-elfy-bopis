@@ -1,0 +1,106 @@
+{
+  "name": "face",
+  "title": "Petalwhip",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/face.png",
+    "commit": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "sha256": "df020eea8b69942ac3bf30f9b4657ee15e98e15ab7cbc38995b42b621d2a2708",
+    "bytes": 1055326,
+    "width": 756,
+    "height": 697,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:06Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 232956,
+      "sha256": "213fc5098160a46bd843266751eaadf31dc9d62583610bd0132520848f293c8e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        40,
+        1024,
+        944
+      ],
+      "uv": [
+        0.0,
+        0.039062,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.921875
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1394227,
+      "sha256": "7114ed1575ff11da20aab6e394d00faa15838812b09314a3183f5db7da34673f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        40,
+        1024,
+        944
+      ],
+      "uv": [
+        0.0,
+        0.039062,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.921875
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 85482,
+      "sha256": "9f9b28162b26f5289f28eb82409c8cf8b5b2d3e89a8ecd06e0104d1e3412e07e",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        20,
+        512,
+        472
+      ],
+      "uv": [
+        0.0,
+        0.039062,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.921875
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "job_id": "retail/zoomchews-nectar",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zoomchews-nectar.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zoomchews-nectar.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "9bcad1607b4f596a665bd388aa5b0b0eb22101335624a793f6cc5264689dbf6b",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "nectar",
+  "note": null,
+  "title": "Zoomchews · spiral sours",
+  "form": "tabletop dispenser (counter display); base lettering as the face"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark-small.png",
+ "output_size": [
+  529,
+  256
+ ],
+ "alpha": true,
+ "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark-small.svg",
+ "version": "v2",
+ "supersedes": "derivatives/faces/_archive/retail__zoomchews-nectar__v1/mark-small.png",
+ "method": "vector mark: a straight lime rail with a varied rhythm of translucent aqua wedges and a single pink and blue spiral gap (no smile curve, no human teeth), above the ZOOMCHEWS wordmark from type-outlined.svg; compact one-facing lockup on a deep violet plate",
+ "direction": "Astra, issue #1 2026-12-17 23:02: Zoomchews can have teeth, use a varied rhythm of translucent wedges with a single spiral gap and avoid a human smile.",
+ "palette": {
+  "lime": "#c6ee1c",
+  "aqua": "#4fd8c6",
+  "pink": "#ff4f9e",
+  "blue": "#38a9ec",
+  "violet": "#5c22b4",
+  "white": "#f7f3ff"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/type-outlined.svg",
+   "sha256": "eadaad9332312bdd1cf8b45b867135c084d6e33aade4a36405fa7b5677bbb9b2"
+  }
+ ],
+ "status": "ready",
+ "worker": "claude",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/zoomchews/mark_v2.py",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/zoomchews/mark_v2.py"
+}

@@ -1,0 +1,203 @@
+{
+ "job_id": "gear/asphalt-jelly-splat-course",
+ "title": "Peel-up course",
+ "board": "track",
+ "status": "ready",
+ "worker": "F2",
+ "template": "blister",
+ "package_format": "blister",
+ "package_mm": [
+  300.0,
+  280.0,
+  30.0
+ ],
+ "dieline": {
+  "template": "blister",
+  "params": {
+   "W": 300.0,
+   "H": 280.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   686.0,
+   349.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     0,
+     0,
+     300.0,
+     280.0
+    ],
+    "bleed_rect": [
+     -3,
+     -3,
+     306.0,
+     286.0
+    ],
+    "safe_rect": [
+     5,
+     5,
+     290.0,
+     270.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     356.0,
+     0,
+     300.0,
+     280.0
+    ],
+    "bleed_rect": [
+     353.0,
+     -3,
+     306.0,
+     286.0
+    ],
+    "safe_rect": [
+     361.0,
+     5,
+     290.0,
+     270.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [],
+  "hang": [
+   {
+    "name": "euro_slot",
+    "bbox": [
+     134.0,
+     6.8,
+     32.0,
+     11.7
+    ]
+   },
+   {
+    "name": "euro_slot_back",
+    "bbox": [
+     490.0,
+     6.8,
+     32.0,
+     11.7
+    ]
+   }
+  ],
+  "guides": [],
+  "cut_length_mm": 2442.32,
+  "crease_length_mm": 0,
+  "notes": [
+   "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+   "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "blister(300.0,280.0,30.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#323534"
+ },
+ "dominant_colour": "#2c262a",
+ "edge_colour": "#323534",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
+   "sha256": "2f529a4ed0bb9491020ee6c9c46b8450b3a5e57ad7e9c2d8833f6be9fd64c5c9",
+   "px": [
+    1536,
+    1024
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/type.svg",
+  "sha256": "b132cbf8a681548c295c3e34a75b400b3a7013840dcd7bc3a03be9bdad364ae5",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "686 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [],
+ "copy": {
+  "blurb": "Peel up the course, splat it down somewhere new and race again. The track goes wherever the jelly lands.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×280×30 game mm",
+  "report": {
+   "job_id": "gear/asphalt-jelly-splat-course",
+   "template": "blister",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "hang"
+     ],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.6018,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

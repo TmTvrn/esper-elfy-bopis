@@ -1,0 +1,41 @@
+{
+"retail/sunpogo-cooler-cans": {
+ "form": "three printed can wraps (12 cans in the cooler: 4 of each design)",
+ "outputs": {
+  "face": {"kind": "cyl", "cyl": [[672,1098,95,752,62]], "desc": "turquoise can, golden coil: front unwrap (the forward can)"},
+  "face-2": {"kind": "cyl", "cyl": [[288,662,125,720,62]], "desc": "indigo can, floating pink discs: front unwrap"},
+  "face-3": {"kind": "cyl", "cyl": [[1113,1490,125,720,62]], "desc": "sunset-orange can, blue four-lobed prism: front unwrap"},
+  "mark": {"kind": "light", "from": "face", "rect": [8,82,448,135], "desc": "SUNPOGO cream wordmark keyed off the turquoise unwrap"}
+ },
+ "type": {"font": "Inter Display", "weight": 900, "fill": "#f4e8cc", "outline": {"color": "#1c3d47", "width": 6},
+          "lines": [{"text": "SUNPOGO", "case": "upper", "size": 140, "tracking": 0.0}]},
+ "type_note": "Re-set in Inter Display Black; the master's springy stepped baseline is not reproduced.",
+ "game": {"face": "face", "face-2": "face", "face-3": "face", "mark": "logo"},
+ "notes": "## retail/sunpogo-cooler-cans\n\nThree can designs (turquoise golden coil, indigo pink discs, orange blue prism), unwrapped from the visible front of each can (about 124 of 360 degrees). The rest of each wrap is built as flood plus copy in derivatives/flats/n7/retail__sunpogo-cooler-cans/. Per the queue note the old rejected Sunpogo mark (rainbow bubble logo with the looping S) is not used anywhere; the wordmark here is the new SUNPOGO from the master. The three ingredient silhouettes read in grayscale at 96 px. No Earth fruit."
+},
+"retail/sporesip-nectar": {
+ "form": "can wrap + five bottle neck labels (strip)",
+ "outputs": {
+  "face": {"kind": "cyl", "cyl": [[100,500,122,742,62]], "desc": "sporesip can: front unwrap"},
+  "face-2": {"kind": "cyl", "cyl": [[528,757,480,698,55],[760,990,480,698,55],[993,1222,480,698,55],[1225,1455,480,698,55],[1458,1688,480,698,55]], "desc": "five bottle labels unwrapped and lined up (the cloud band continues label to label)"},
+  "mark": {"kind": "gc", "poly": [[238,505],[300,452],[376,458],[368,520],[352,645],[262,645],[248,520]], "fg": [[[275,560],[340,560],[335,620],[280,620]]], "desc": "the little cup character (common character) cut out"}
+ },
+ "type": {"font": "Inter Display", "weight": 900, "fill": "#1d1612", "round": 4,
+          "lines": [{"text": "sporesip", "case": "lower", "size": 140, "tracking": -0.01}]},
+ "game": {"face": "face", "face-2": "face", "mark": "logo"},
+ "notes": "## retail/sporesip-nectar\n\nCan wrap front plus a strip of the five bottle labels (sleepy, teasing, delighted, astonished, bashful cup). The orange cloud reads as a puffy mushroom-shaped cloud, as briefed; no Earth fruit."
+},
+"retail/rare-candy-nectar": {
+ "form": "jar label wrap + printed collar",
+ "outputs": {
+  "face": {"kind": "cyl", "cyl": [[213,848,405,870,58]], "desc": "SPARK TWIST jar label: front unwrap"},
+  "face-2": {"kind": "cyl", "cyl": [[255,808,190,338,58]], "desc": "clear rotating collar with the vermilion flames: front unwrap"},
+  "mark": {"kind": "gc", "poly": [[383,520],[468,468],[498,338],[562,340],[602,468],[702,503],[718,600],[642,640],[582,642],[556,712],[528,706],[504,642],[440,636],[378,600]], "fg": [[[470,520],[640,520],[640,600],[470,600]]], "desc": "wrapped sweet framed by fire (label emblem)"}
+ },
+ "type": {"font": "Inter Display", "weight": 900, "fill": "#7a1530", "round": 3, "outline": {"color": "#f6e7c8", "width": 5},
+          "lines": [{"text": "Spark Twist", "case": "upper", "size": 130, "tracking": 0.0}]},
+ "type_note": "Brand is Spark Twist; the reference name is not used. Seventies lettering approximated with rounded Inter Display Black.",
+ "game": {"face": "face", "face-2": "face", "mark": "logo"},
+ "notes": "## retail/rare-candy-nectar (Spark Twist)\n\nBrand set as SPARK TWIST only; the reference product name is not used in any output. Earth motifs: none (no fruit)."
+}
+}

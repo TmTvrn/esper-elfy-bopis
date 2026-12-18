@@ -1,0 +1,32 @@
+{
+  "status": "ready",
+  "kind": "composite preview",
+  "figure": "Gorehusk",
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/gorehusk/gorehusk-preview.png",
+    "width": 1084,
+    "height": 542,
+    "px_per_mm": 0.75
+  },
+  "sources": [
+    {
+      "path": null,
+      "sha256": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.webp",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "c64042d0fcfba730e92ff824a529f1f18513e7e14dfcbe29aa15e3332cd35776",
+      "use": "referenced for preview only, not copied"
+    }
+  ],
+  "note": "Plum tint on printable panels is a preview aid only.",
+  "tool": "tools/workers/w15/grins_type.py",
+  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d",
+  "tool_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w15/grins_type.py",
+    "branch": "claude/vendor-production",
+    "commit": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
+}

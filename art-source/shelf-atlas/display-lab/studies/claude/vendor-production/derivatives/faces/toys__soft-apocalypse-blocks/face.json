@@ -1,0 +1,72 @@
+{
+ "job_id": "toys/soft-apocalypse-blocks",
+ "title": "Four noisy blocks",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "early",
+  "note": "Press E to squeeze the plush letters and play their sounds."
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/face.png",
+ "output_size": [
+  1520,
+  842
+ ],
+ "kind": "face",
+ "face": "four-block plush set in tray",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   8,
+   98
+  ],
+  [
+   1528,
+   98
+  ],
+  [
+   1528,
+   940
+  ],
+  [
+   8,
+   940
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 83.9,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": {
+   "mode": "grabcut",
+   "rect": [
+    14,
+    104,
+    1508,
+    828
+   ],
+   "pad": 0
+  }
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from cutout in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Product shot square to the front; keyed off the green sweep.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
+}

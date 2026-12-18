@@ -1,0 +1,106 @@
+{
+ "name": "face-3",
+ "title": "Checkout cooler cans",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face-3.png",
+  "commit": null,
+  "sha256": "6f0f115bc100eb0f32f618cf57d0542eaf92028c48162d5d3e8620a1b3bf95cf",
+  "bytes": 451473,
+  "width": 408,
+  "height": 595,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:44Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face-3.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 140118,
+   "sha256": "cfe2a72b7a910dcdeb60b7811a22deb945e0d4ceebfb278fc138caa8767f0007",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    161,
+    0,
+    702,
+    1024
+   ],
+   "uv": [
+    0.157227,
+    0.0,
+    0.842773,
+    1.0
+   ],
+   "aspect_h_over_w": 1.458689
+  },
+  {
+   "file": "face-3.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 936090,
+   "sha256": "8f32b53c2b467e3dcef3ca7bbbb877e7f3e42ac32f3ef5de3c6411ec6f23116b",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    161,
+    0,
+    702,
+    1024
+   ],
+   "uv": [
+    0.157227,
+    0.0,
+    0.842773,
+    1.0
+   ],
+   "aspect_h_over_w": 1.458689
+  },
+  {
+   "file": "face-3-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 57468,
+   "sha256": "8e37cdee9ec5ffc9684f3f26105c7bf0fca49477bea4cc52e37a5f0057a4910f",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    80,
+    0,
+    351,
+    512
+   ],
+   "uv": [
+    0.15625,
+    0.0,
+    0.841797,
+    1.0
+   ],
+   "aspect_h_over_w": 1.458689
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+  "name": "face",
+  "title": "Blueberry Current SPLIT-HULL SAIL RACER",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+    "bytes": 960079,
+    "width": 832,
+    "height": 695,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:58:15Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 149280,
+      "sha256": "75f13613d92a38eb8a9ba4ff31e0c297ded083372c777dbaca9e533f548ada93",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        84,
+        1024,
+        855
+      ],
+      "uv": [
+        0.0,
+        0.083008,
+        1.0,
+        0.917969
+      ],
+      "aspect_h_over_w": 0.834961
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1157063,
+      "sha256": "9564faa41d77eca2aeefc21c0eb128a19fa3c853f95b4f56cf2cbbe5a884f66f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        84,
+        1024,
+        855
+      ],
+      "uv": [
+        0.0,
+        0.083008,
+        1.0,
+        0.917969
+      ],
+      "aspect_h_over_w": 0.834961
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61350,
+      "sha256": "bd8f0546a076827aac8489246abcd701041222437348040fff1bc38d01bea9ed",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        42,
+        512,
+        428
+      ],
+      "uv": [
+        0.0,
+        0.082031,
+        1.0,
+        0.917969
+      ],
+      "aspect_h_over_w": 0.835938
+    }
+  ],
+  "job_id": "gear/blueberry-current-sail-racer",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+    "master_px": [
+      1248,
+      832
+    ],
+    "quad": [
+      [
+        208.0,
+        70.0
+      ],
+      [
+        1040.0,
+        72.0
+      ],
+      [
+        1040.0,
+        764.0
+      ],
+      [
+        208.0,
+        765.0
+      ]
+    ]
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

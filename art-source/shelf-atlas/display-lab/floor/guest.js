@@ -1,6 +1,6 @@
 import {chimepuff,steamRing} from './chimepuff.js'
 // Lily pond under the flying cars. The automatic pocket doors are in privacy.js.
-export const guestStop={name:'Family Restroom',x:15.25,z:7.5,yaw:0,pitch:.035}
+export const guestStop={name:'Family Restroom',x:15.25,z:7.6,yaw:0,pitch:.176}
 
 export function guest(api){
   const ink='#271a4c', violet='#67369f', iris='#aa7be5', pearl='#fff2cf'

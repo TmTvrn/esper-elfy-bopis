@@ -1,0 +1,77 @@
+{
+  "id": "ash_cartographer_3d",
+  "name": "The Ash Cartographer",
+  "family": "lantern",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "ash_cartographer_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ash_cartographer_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.36347544785912655,
+      0.0,
+      -0.2772911770989105
+    ],
+    "max": [
+      0.36347544785912655,
+      1.0,
+      0.2772911770989105
+    ],
+    "dimensions": [
+      0.7269508957182531,
+      1.0,
+      0.554582354197821
+    ]
+  },
+  "sites": [
+    {
+      "key": "forge",
+      "name": "Sky Forge",
+      "level": 0,
+      "department": "13",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.504
+    },
+    {
+      "key": "front13",
+      "name": "Lift Crew & Sky Forge • Airlift kits",
+      "level": 0,
+      "department": "13",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.447
+    }
+  ],
+  "original": {
+    "sha256": "aa0f3aa47feac2b3f9ff253eb36a3f6fbae8902497f1784c880df111f2f8cf62",
+    "bytes": 63192,
+    "triangles": 3250,
+    "vertices": 3544,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "e6db05be636480a9a4b192cac0507ea404b76a34819482d4b77cf9f03ce28dcb",
+    "bytes": 73756,
+    "triangles": 3884,
+    "vertices": 4108,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "38ff4b100ae3bbec883c96068c5806558e337cc51f47f816d2758c960f6f55d8",
+    "bytes": 71656,
+    "triangles": 3748,
+    "vertices": 4001,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

@@ -1,0 +1,59 @@
+{
+ "product": "Blueberry Current \u00b7 Split-hull sail racer (gear/blueberry-current-sail-racer)",
+ "units": "game mm, package frame as the other fits",
+ "package": {
+  "carton_mm": [
+   468,
+   400,
+   200
+  ],
+  "window": null,
+  "flat_built_by": "F2 (existing, not rebuilt)",
+  "atlas": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer/atlas.png",
+  "atlas_sha256": "a0bd43c47e8983797c19486508a3d4ed7f2930f9c2ee80afb751ed912c72c0cc"
+ },
+ "shelf_y_m": 0.9,
+ "shelf_note": "nominal; Splashworks wall row height not fixed",
+ "proxy": {
+  "what": "PROXY, not a product model: the racer silhouette segmented from face.png (crop px [310, 310, 615, 605]), extruded 120 mm with the cutout as its cap texture",
+  "source_face": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+  "source_face_sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+  "scale": "340 mm tall (sail tip), chosen to leave >=30 mm headroom",
+  "size_mm": [
+   335.24,
+   338.85,
+   126
+  ],
+  "files": [
+   "proxy/racer-cutout.png",
+   "proxy/racer-poly.json"
+  ]
+ },
+ "clearances_mm": {
+  "left": 66.38,
+  "right": 66.38,
+  "top": 60,
+  "front": 37,
+  "back": 37
+ },
+ "min_clearance": {
+  "where": "back",
+  "mm": 37
+ },
+ "pass": true,
+ "renders": [
+  "renders/front_eye_1620.png",
+  "renders/front_eye_1620-gray.png",
+  "renders/front_cart_950.png",
+  "renders/front_cart_950-gray.png",
+  "renders/three_quarter.png",
+  "renders/three_quarter-gray.png",
+  "renders/top_cutaway.png",
+  "renders/top_cutaway-gray.png",
+  "renders/front_cutaway.png",
+  "renders/front_cutaway-gray.png",
+  "renders/sheet.jpg",
+  "renders/sheet-gray.jpg"
+ ],
+ "extra_view": "front_cutaway (front panel hidden), because the carton has no window"
+}

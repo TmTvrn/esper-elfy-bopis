@@ -1,0 +1,12 @@
+Create a spectacular widescreen 16:9 painted toy shop wall print. Return to the DEEP GLOW cast from earlier. Exactly three characters react to a single point of light in one vast crystal cavern. No text of any kind in the central scene. At the top in the open dark vault, one perfectly legible title “DEEP GLOW”, bright chiseled lemon-yellow block capitals with white top bevels, deep violet sides and tiny violet geodes sprouting at the outer edges with cyan tips. Keep the title within the middle half of the image, leaving abundant breathing room.
+The stage is a blue mirror pool. At lower left SHARDLING, a four-legged living amethyst cluster with a jagged golden-rimmed black cavity for a face and two floating golden diamond eyes, touches the pool with a pointed crystal foreleg. At upper center DAME CLAST, an angular silver limestone figure with a heart-shaped open geode of hot pink crystals for a head, two glowing pink diamond eyes, a single pointed tapered torso and a billowing raspberry velvet cape, floats above the water. A radiant pink crystal crown blossoms from her open stone hand. At lower right VUG, a squat freckled boulder with a cracked purple seam held by brass staples, a worried little face to one side, orange lichen and a ragged navy cloak, lets loose a fountain of purple crystals. A single glorious ribbon of refracted light connects the three actions and makes a fantastic golden starburst in the water between them. Dark moody blue basalt pillars, towering elegant facets, subtle patterns of sparkling light on the stone. High-end classic fantasy toy packaging illustration in finely controlled gouache, airbrush, deep inky repoussoir and brilliant light. The three characters are large, distinct, full body, with clean silhouettes. Full bleed right to all edges, no layout grid, no margins, no other lettering, no names, no animals, no humans, no mockup.
+
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3) • first pass • 17 December 2026
+Requested 8K • 16:9 • native download 10880 × 6120 px • no enlargement
+Local BOPIS artwork studied for text direction, no reference files attached
+casting/refs/amethyst_crawler.jpg
+casting/refs/dame_clast.jpg
+casting/refs/vug.jpg
+prints/logos/deep-glow.webp
+Studio retried the same prompt after an interrupted connection. This is the first completed image.
+Produced in a continuing local toy illustration session in Studio, using the earlier collection graphics for context where applicable.

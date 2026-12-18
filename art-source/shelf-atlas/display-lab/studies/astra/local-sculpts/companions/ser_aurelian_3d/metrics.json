@@ -1,0 +1,68 @@
+{
+  "id": "ser_aurelian_3d",
+  "name": "Ser Aurelian, the Half-Gilt Duelist",
+  "family": "parade",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "ser_aurelian_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ser_aurelian_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0.0,
+      -0.11673329874568926
+    ],
+    "max": [
+      0.500015259254738,
+      0.8340708639790033,
+      0.11673329874568926
+    ],
+    "dimensions": [
+      1.0,
+      0.8340708639790033,
+      0.23346659749137852
+    ]
+  },
+  "sites": [
+    {
+      "key": "rampart",
+      "name": "Rampart",
+      "level": 1,
+      "department": "01",
+      "count": 2,
+      "pickable": 2,
+      "max": 0.818
+    }
+  ],
+  "original": {
+    "sha256": "ee18183352a235d8dab45467f16a4af28cd89686836d647185111cbf9961e9ac",
+    "bytes": 74792,
+    "triangles": 4112,
+    "vertices": 4080,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "ef808ddafa5a513e9aab5f552d1ae9db2d1f7b6c7a140eb49425fa0d8b2ad734",
+    "bytes": 82196,
+    "triangles": 4504,
+    "vertices": 4502,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "708c6feed043b50687f54276597ce7c893c22c2156e3d822b9eb3160d0678ab9",
+    "bytes": 80036,
+    "triangles": 4384,
+    "vertices": 4382,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

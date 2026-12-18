@@ -1,0 +1,40 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/face-cover.png",
+ "output_size": [
+  1200,
+  1320
+ ],
+ "output_sha256": "1e1d1abf0c8b1f4c090df08fe722d4421073f9fcb04f9d1a3bf64d87e850390b",
+ "kind": "face",
+ "face": "closed book-box front cover: plum cloth, continuous gold vein, four pores, thumb deboss, gold Veinlight",
+ "method": "vector cover (cover.svg) art layer rendered at 4 px/mm and cropped to the front board; not cut from the master",
+ "source_vector": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/cover.svg",
+ "regenerate": "VP_MASTERS=<codex/vendor-production@3fc7db0 checkout> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/cover_veinlight.py",
+ "direction": "Astra, issue #1 23:02: plum cloth book, stamped gold vein across both covers and the spine, four pores, oval thumb deboss",
+ "alpha": {
+  "present": false
+ }
+}

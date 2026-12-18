@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/flat-dieline.json",
+   "sha256": "3db8c7ce0bf918127726556b8c2fd373e2fc0b849071971f6fc3e1e7e3c9cd4d",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/flat.svg",
+   "sha256": "38f2380a20912b40d9e5dc27bd79686e1ed6645ccec74d6475409e524bb99686",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png",
+   "sha256": "fb891a654525f0ce2d596f8d79b5113b8c06e2173f3d05a44c737d75de377f44",
+   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "6deb5c0fb47ca2e6eb40615fe91220d491ce702900fceb2e19485d8a196bb0f9",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.3258,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.326 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    465,
+    767
+   ],
+   "size_mm": [
+    200.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.230957,
+    0.378418
+   ],
+   "uv_gl": [
+    0.003906,
+    0.621582,
+    0.230957,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    489,
+    8,
+    698,
+    767
+   ],
+   "size_mm": [
+    300.0,
+    330.0
+   ],
+   "uv": [
+    0.23877,
+    0.003906,
+    0.57959,
+    0.378418
+   ],
+   "uv_gl": [
+    0.23877,
+    0.621582,
+    0.57959,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1203,
+    8,
+    465,
+    767
+   ],
+   "size_mm": [
+    200.0,
+    330.0
+   ],
+   "uv": [
+    0.587402,
+    0.003906,
+    0.814453,
+    0.378418
+   ],
+   "uv_gl": [
+    0.587402,
+    0.621582,
+    0.814453,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    791,
+    698,
+    767
+   ],
+   "size_mm": [
+    300.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.38623,
+    0.344727,
+    0.760742
+   ],
+   "uv_gl": [
+    0.003906,
+    0.239258,
+    0.344727,
+    0.61377
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    722,
+    791,
+    698,
+    465
+   ],
+   "size_mm": [
+    300.0,
+    200.0
+   ],
+   "uv": [
+    0.352539,
+    0.38623,
+    0.693359,
+    0.613281
+   ],
+   "uv_gl": [
+    0.352539,
+    0.386719,
+    0.693359,
+    0.61377
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1574,
+    698,
+    465
+   ],
+   "size_mm": [
+    300.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.768555,
+    0.344727,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.344727,
+    0.231445
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 330.0,
+   "D": 200.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 135.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:37:18Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

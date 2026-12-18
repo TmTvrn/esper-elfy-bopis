@@ -1,0 +1,110 @@
+{
+  "id": "proctor_ashlar",
+  "gallery": 582,
+  "name": "Proctor Ashlar",
+  "square": "casting/refs/proctor_ashlar.jpg",
+  "referenceSHA256": "7d13a5e7366c4a298c12157043973386eb763281f2093a04aa5438a0c6e08bf6",
+  "nodes": [
+    {
+      "name": "proctor_ashlar",
+      "mesh": 0,
+      "extras": {
+        "model": "proctor_ashlar",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "proctor_ashlar_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "proctor_ashlar",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 4331,
+    "triangles": 4094,
+    "bounds": [
+      [
+        -16383,
+        0,
+        -15548
+      ],
+      [
+        16384,
+        32100,
+        15548
+      ]
+    ],
+    "dimensions": [
+      1.0,
+      0.97964415,
+      0.94900357
+    ],
+    "opaque": 3778,
+    "glass": 316,
+    "pack": "loop.glb",
+    "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c"
+  },
+  "study": {
+    "vertices": 7043,
+    "triangles": 4218,
+    "bounds": [
+      [
+        -16383,
+        0,
+        -15548
+      ],
+      [
+        16384,
+        32100,
+        15548
+      ]
+    ],
+    "dimensions": [
+      1.0,
+      0.97964415,
+      0.94900357
+    ],
+    "opaque": 3684,
+    "glass": 534,
+    "sha256": "f647cb65156c78e9e7a52766158ffc87eb6a8d243ca2c078739b739e5fe79d6f",
+    "bytes": 111584,
+    "glassAlphaRange": [
+      131,
+      232
+    ],
+    "layerBounds": [
+      [
+        [
+          -16383,
+          0,
+          -15548
+        ],
+        [
+          10022,
+          30930,
+          6139
+        ]
+      ],
+      [
+        [
+          248,
+          25008,
+          -1860
+        ],
+        [
+          16384,
+          32100,
+          15548
+        ]
+      ]
+    ]
+  },
+  "studio": "heroes=1",
+  "maxM": 0.409,
+  "transform": "identity"
+}

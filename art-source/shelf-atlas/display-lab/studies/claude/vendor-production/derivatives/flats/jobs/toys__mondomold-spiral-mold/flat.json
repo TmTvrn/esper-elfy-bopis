@@ -1,0 +1,106 @@
+{
+ "job_id": "toys/mondomold-spiral-mold",
+ "title": "Spiral press",
+ "status": "ready",
+ "worker": "F5 (tub conversion with the F1 builder)",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "tub",
+ "package_mm_WxHxD": "300x200x300",
+ "template": "label",
+ "dieline_args": [
+  "--dia",
+  "300",
+  "--h",
+  "160"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+ "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/type.svg": {
+   "sha256": "582e218779c2f6fe8d688d16458be5a523f23b491e73bf18c4ade7c65db745cd",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/face.png": {
+   "sha256": "abd0427462a18a4178669209e7cedd99d953337a34ec77c442bfc2b336e0f4b9",
+   "size": [
+    621,
+    252
+   ]
+  }
+ },
+ "dominant_colour": "#dfd5c7",
+ "front_fit": {
+  "mode": "cylinder unwrap 366.5 mm arc centred on FRONT",
+  "mm_per_px": 0.5901771336553945
+ },
+ "flags": [],
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.2281,
+ "package_mm_provisional": true,
+ "tub_note": "Dough tub per Astra: the torn-edge label face wraps the tub; the lid carries the lettering. Size provisional.",
+ "replaces": "earlier F1 flat (carton 300x300x150)",
+ "copy": {
+  "blurb": "Press the dough into the spiral mold and lift out a perfect curl. Squash it and press again.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×200×300 game mm",
+  "report": {
+   "job_id": "toys/mondomold-spiral-mold",
+   "template": "label",
+   "removed": 5,
+   "moved_front": [],
+   "panels": {
+    "back_b": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 107.8
+    },
+    "left": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 163.7
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

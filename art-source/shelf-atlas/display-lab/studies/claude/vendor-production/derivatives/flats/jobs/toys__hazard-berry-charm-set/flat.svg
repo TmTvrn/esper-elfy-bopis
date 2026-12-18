@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1099.40mm" height="291.00mm" viewBox="-15.00 -15.00 1099.40 291.00">
+<title>toys/hazard-berry-charm-set · Hazard Pulse</title>
+<defs><symbol id="brand-type" viewBox="0 0 603.84 277.59" overflow="visible">
+
+
+<defs>
+<text id="brand-type-hazard-pulse-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="112" font-weight="900" font-style="italic" x="301.92" y="123.98" text-anchor="middle" xml:space="preserve">HAZARD</text>
+<text id="brand-type-hazard-pulse-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="2.08" x="301.92" y="213.65" text-anchor="middle" xml:space="preserve">PULSE</text>
+</defs>
+<rect id="brand-type-badge" x="12.5" y="12.5" width="578.84" height="252.59" rx="20" fill="#16081f" stroke="#f2c21b" stroke-width="5" stroke-linejoin="round" stroke-dasharray="18 12" stroke-linecap="round" />
+<g id="brand-type-hazard-pulse-line-1-layers"><use xlink:href="#brand-type-hazard-pulse-line-1" fill="#3b0a2c" stroke="#3b0a2c" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#brand-type-hazard-pulse-line-1" fill="#ff2e9e" stroke="#ff2e9e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="brand-type-hazard-pulse-line-2-layers"><use xlink:href="#brand-type-hazard-pulse-line-2" fill="#efe3ff" stroke="#efe3ff" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#brand-type-hazard-pulse-line-2" fill="#8b2be2" stroke="#8b2be2" stroke-width="8" stroke-linejoin="round" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-wrap-1"><rect x="-3.000" y="-3.000" width="791.390" height="226.000" /></clipPath><clipPath id="clip-top-4"><rect x="0" y="0" width="256.000" height="256.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1099.40" height="291.00" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="938.400" cy="125.000" r="128.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+  <polygon points="796.40,223.00 -3.00,223.00 -3.00,-3.00 796.40,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.411699" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="796.40,223.00 -3.00,223.00 -3.00,-3.00 796.40,-3.00" fill="#1a0311" /></g>
+<g id="art-wrap" clip-path="url(#clip-wrap-1)"><image href="../../../faces/toys__hazard-berry-charm-set/face.png" xlink:href="../../../faces/toys__hazard-berry-charm-set/face.png" x="196.345" y="0.213" width="392.700" height="219.574" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back_b-2" transform="translate(736.305,110.000) rotate(0) translate(-52.085,-113.000)" />
+<g id="art-back_a-3" transform="translate(49.085,110.000) rotate(0) translate(-52.085,-113.000)" />
+<g id="art-top-4" transform="translate(938.400,125.000) rotate(0) translate(-128.000,-128.000)" clip-path="url(#clip-top-4)"><rect x="0" y="0" width="256.000" height="256.000" fill="#1a0311" /><image href="../../../faces/toys__hazard-berry-charm-set/face-2.png" xlink:href="../../../faces/toys__hazard-berry-charm-set/face-2.png" x="0.000" y="0.000" width="256.000" height="256.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="copy-back_b" transform="translate(736.31 110.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-24.25" y="91.56" width="48.49" height="8.92" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc372-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc372-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc372-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc372-study-mark-line-1-layers"><use xlink:href="#bc372-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc372-study-mark-line-2-layers"><use xlink:href="#bc372-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="103.23" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 250×260×250 game mm</tspan></text><svg viewBox="-2.12 -1.62 608.09 281.01" x="-30.86" y="-101.85" width="61.72" height="28.52" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__hazard-berry-charm-set/type.svg">
+
+
+<defs>
+<text id="bc373-hazard-pulse-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="112" font-weight="900" font-style="italic" x="301.92" y="123.98" text-anchor="middle" xml:space="preserve">HAZARD</text>
+<text id="bc373-hazard-pulse-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="2.08" x="301.92" y="213.65" text-anchor="middle" xml:space="preserve">PULSE</text>
+</defs>
+<rect id="bc373-badge" x="12.5" y="12.5" width="578.84" height="252.59" rx="20" fill="#16081f" stroke="#f2c21b" stroke-width="5" stroke-linejoin="round" stroke-dasharray="18 12" stroke-linecap="round" />
+<g id="bc373-hazard-pulse-line-1-layers"><use xlink:href="#bc373-hazard-pulse-line-1" fill="#3b0a2c" stroke="#3b0a2c" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc373-hazard-pulse-line-1" fill="#ff2e9e" stroke="#ff2e9e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc373-hazard-pulse-line-2-layers"><use xlink:href="#bc373-hazard-pulse-line-2" fill="#efe3ff" stroke="#efe3ff" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc373-hazard-pulse-line-2" fill="#8b2be2" stroke="#8b2be2" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="7.47" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.39" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Four Hazard Pulse pieces in one collector</tspan><tspan x="0.00" dy="4.24">tub: a charm and its stickers. Collect the</tspan><tspan x="0.00" dy="4.24">whole pulse.</tspan></text></g><g id="copy-right" transform="translate(589.04 110.00) rotate(0)" data-role="back_copy spine"><g transform="translate(47.34 0)"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-2.12 -1.62 608.09 281.01" x="-79.35" y="-36.67" width="158.70" height="73.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__hazard-berry-charm-set/type.svg">
+
+
+<defs>
+<text id="bc374-hazard-pulse-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="112" font-weight="900" font-style="italic" x="301.92" y="123.98" text-anchor="middle" xml:space="preserve">HAZARD</text>
+<text id="bc374-hazard-pulse-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="2.08" x="301.92" y="213.65" text-anchor="middle" xml:space="preserve">PULSE</text>
+</defs>
+<rect id="bc374-badge" x="12.5" y="12.5" width="578.84" height="252.59" rx="20" fill="#16081f" stroke="#f2c21b" stroke-width="5" stroke-linejoin="round" stroke-dasharray="18 12" stroke-linecap="round" />
+<g id="bc374-hazard-pulse-line-1-layers"><use xlink:href="#bc374-hazard-pulse-line-1" fill="#3b0a2c" stroke="#3b0a2c" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc374-hazard-pulse-line-1" fill="#ff2e9e" stroke="#ff2e9e" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc374-hazard-pulse-line-2-layers"><use xlink:href="#bc374-hazard-pulse-line-2" fill="#efe3ff" stroke="#efe3ff" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc374-hazard-pulse-line-2" fill="#8b2be2" stroke="#8b2be2" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g></g></g><g id="copy-top" transform="translate(938.40 125.00) rotate(0)" data-role="back_copy top" /></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="88.17" height="210.00" style="fill:none;stroke:#2e3192;stroke-width:0.494039;stroke-dasharray:2.47019 2.47019" />
+  <rect x="103.17" y="5.00" width="186.35" height="210.00" style="fill:none;stroke:#2e3192;stroke-width:0.494039;stroke-dasharray:2.47019 2.47019" />
+  <rect x="299.52" y="5.00" width="186.35" height="210.00" style="fill:none;stroke:#2e3192;stroke-width:0.494039;stroke-dasharray:2.47019 2.47019" />
+  <rect x="495.87" y="5.00" width="186.35" height="210.00" style="fill:none;stroke:#2e3192;stroke-width:0.494039;stroke-dasharray:2.47019 2.47019" />
+  <rect x="692.22" y="5.00" width="88.17" height="210.00" style="fill:none;stroke:#2e3192;stroke-width:0.494039;stroke-dasharray:2.47019 2.47019" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="785.40,0.00 793.40,0.00 793.40,220.00 785.40,220.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.494039" data-name="overlap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="938.400" cy="125.000" r="125.000" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+  <path d="M793.40,220.00 L0.00,220.00 L0.00,0.00 L793.40,0.00 L793.40,220.00" style="fill:none;stroke:#e4002b;stroke-width:0.823398" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="98.17,0.00 98.17,220.00" style="fill:none;stroke:#4b2c69;stroke-width:0.823398;stroke-dasharray:9.88078 4.94039" />
+  <polyline points="294.52,0.00 294.52,220.00" style="fill:none;stroke:#4b2c69;stroke-width:0.823398;stroke-dasharray:9.88078 4.94039" />
+  <polyline points="490.87,0.00 490.87,220.00" style="fill:none;stroke:#4b2c69;stroke-width:0.823398;stroke-dasharray:9.88078 4.94039" />
+  <polyline points="687.22,0.00 687.22,220.00" style="fill:none;stroke:#4b2c69;stroke-width:0.823398;stroke-dasharray:9.88078 4.94039" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="248.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/hazard-berry-charm-set · Hazard Pulse</text>
+  <text x="-11.00" y="259.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=785.4 H=220.0 dia=250.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="270.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

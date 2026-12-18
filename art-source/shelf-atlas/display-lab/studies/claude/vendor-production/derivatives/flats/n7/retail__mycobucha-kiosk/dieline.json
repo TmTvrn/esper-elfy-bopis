@@ -1,0 +1,202 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 510,
+  "H": 190,
+  "dia": null,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  548.0,
+  259.75
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    63.75,
+    190
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    69.75,
+    196
+   ],
+   "safe_rect": [
+    3,
+    3,
+    57.75,
+    184
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    63.75,
+    0,
+    127.5,
+    190
+   ],
+   "bleed_rect": [
+    60.75,
+    -3,
+    133.5,
+    196
+   ],
+   "safe_rect": [
+    66.75,
+    3,
+    121.5,
+    184
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    191.25,
+    0,
+    127.5,
+    190
+   ],
+   "bleed_rect": [
+    188.25,
+    -3,
+    133.5,
+    196
+   ],
+   "safe_rect": [
+    194.25,
+    3,
+    121.5,
+    184
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    318.75,
+    0,
+    127.5,
+    190
+   ],
+   "bleed_rect": [
+    315.75,
+    -3,
+    133.5,
+    196
+   ],
+   "safe_rect": [
+    321.75,
+    3,
+    121.5,
+    184
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    446.25,
+    0,
+    63.75,
+    190
+   ],
+   "bleed_rect": [
+    443.25,
+    -3,
+    69.75,
+    196
+   ],
+   "safe_rect": [
+    449.25,
+    3,
+    57.75,
+    184
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    510,
+    0,
+    8.0,
+    190
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    63.75,
+    0,
+    0.0,
+    190
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    191.25,
+    0,
+    0.0,
+    190
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    318.75,
+    0,
+    0.0,
+    190
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    446.25,
+    0,
+    0.0,
+    190
+   ]
+  }
+ ],
+ "cut_length_mm": 1416.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "call": "label({'circ': 510, 'h': 190})"
+ }
+}

@@ -1,0 +1,647 @@
+{
+  "asset": "maul_granite",
+  "display_name": "Maul Granite",
+  "gallery_source": 492,
+  "category": "Relay",
+  "home": "relay",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.54,
+  "glass_nodes": 0,
+  "model": "maul_granite",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "maul_granite",
+  "expected_assemblies": 1,
+  "triangles": 1876,
+  "raw_gltf_vertices": 3131,
+  "welded_1e5_vertices": 1018,
+  "welded_1e5_connected_shells": 40,
+  "materials": 1,
+  "material_names": [
+    "M_MaulGranite"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "maul_granite",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.404743,
+    -0.207201,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.404743,
+    0.207201,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.809485,
+    0.414402,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1018,
+    "welded_shells": 40,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.827103,
+    "min_dot_corner": 0.509138,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3507508,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maul_granite/maul_granite.glb",
+      "  1876 triangles, 3131 positions, 3131 normals, 3131 UV0",
+      "  Mesh-local XYZ [-0.404743, 0, -0.207201] to [0.404743, 1, 0.207201], size [0.809485, 1, 0.414402]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS maul_granite 1876 triangles 40 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3946,
+    "new_triangles": 1876,
+    "triangle_reduction_pct": 52.46,
+    "original_dims_blender_xyz": [
+      0.7552,
+      0.4565,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.809485,
+      0.414402,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_r",
+      "role": "granite_polished",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0173992,
+      "rect": [
+        0.2308,
+        0.781,
+        0.408,
+        0.986
+      ]
+    },
+    {
+      "name": "pec_r",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0014491,
+      "rect": [
+        0.014,
+        0.6054,
+        0.1705,
+        0.7654
+      ]
+    },
+    {
+      "name": "abs_r",
+      "role": "granite_polished",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.001409,
+      "rect": [
+        0.186,
+        0.6054,
+        0.3277,
+        0.7654
+      ]
+    },
+    {
+      "name": "torso_l",
+      "role": "granite_raw",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0154303,
+      "rect": [
+        0.4235,
+        0.781,
+        0.6007,
+        0.986
+      ]
+    },
+    {
+      "name": "pelvis",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0090149,
+      "rect": [
+        0.3432,
+        0.6054,
+        0.4922,
+        0.7654
+      ]
+    },
+    {
+      "name": "bandana",
+      "role": "cloth_bandana",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0057782,
+      "rect": [
+        0.8249,
+        0.781,
+        0.986,
+        0.986
+      ]
+    },
+    {
+      "name": "head",
+      "role": "granite_head",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0075171,
+      "rect": [
+        0.014,
+        0.781,
+        0.2153,
+        0.986
+      ]
+    },
+    {
+      "name": "jaw",
+      "role": "granite_raw",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003883,
+      "rect": [
+        0.8835,
+        0.2702,
+        0.986,
+        0.4222
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "glow_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.39e-05,
+      "rect": [
+        0.8197,
+        0.1366,
+        0.986,
+        0.2546
+      ]
+    },
+    {
+      "name": "delt_r",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.002583,
+      "rect": [
+        0.014,
+        0.4378,
+        0.1259,
+        0.5898
+      ]
+    },
+    {
+      "name": "bicep_r",
+      "role": "granite_polished",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0043174,
+      "rect": [
+        0.1414,
+        0.4378,
+        0.2534,
+        0.5898
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "role": "granite_polished",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0023452,
+      "rect": [
+        0.2689,
+        0.4378,
+        0.3808,
+        0.5898
+      ]
+    },
+    {
+      "name": "rope_r",
+      "role": "hemp_rope",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00144,
+      "rect": [
+        0.5184,
+        0.4378,
+        0.625,
+        0.5898
+      ]
+    },
+    {
+      "name": "fist_r",
+      "role": "granite_polished",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0017592,
+      "rect": [
+        0.3963,
+        0.4378,
+        0.5029,
+        0.5898
+      ]
+    },
+    {
+      "name": "mallet_handle",
+      "role": "hardwood",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003391,
+      "rect": [
+        0.6947,
+        0.6054,
+        0.8289,
+        0.7654
+      ]
+    },
+    {
+      "name": "mallet_head",
+      "role": "hardwood",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0019737,
+      "rect": [
+        0.5077,
+        0.6054,
+        0.6792,
+        0.7654
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "granite_raw",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0037174,
+      "rect": [
+        0.6405,
+        0.4378,
+        0.7471,
+        0.5898
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "granite_raw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0028019,
+      "rect": [
+        0.7626,
+        0.4378,
+        0.8692,
+        0.5898
+      ]
+    },
+    {
+      "name": "rope_l",
+      "role": "hemp_rope",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0014374,
+      "rect": [
+        0.76,
+        0.2702,
+        0.868,
+        0.4222
+      ]
+    },
+    {
+      "name": "fist_l",
+      "role": "granite_raw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.001403,
+      "rect": [
+        0.8847,
+        0.4378,
+        0.986,
+        0.5898
+      ]
+    },
+    {
+      "name": "chisel",
+      "role": "forged_iron",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002207,
+      "rect": [
+        0.8444,
+        0.6054,
+        0.986,
+        0.7654
+      ]
+    },
+    {
+      "name": "apron_belt",
+      "role": "leather_apron",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0035831,
+      "rect": [
+        0.014,
+        0.1366,
+        0.2327,
+        0.2546
+      ]
+    },
+    {
+      "name": "apron_front",
+      "role": "leather_apron",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018971,
+      "rect": [
+        0.6162,
+        0.781,
+        0.8094,
+        0.986
+      ]
+    },
+    {
+      "name": "apron_side_r",
+      "role": "leather_apron",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002363,
+      "rect": [
+        0.2482,
+        0.1366,
+        0.4232,
+        0.2546
+      ]
+    },
+    {
+      "name": "pocket_r",
+      "role": "leather_apron",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001788,
+      "rect": [
+        0.4387,
+        0.1366,
+        0.6137,
+        0.2546
+      ]
+    },
+    {
+      "name": "pocket_l",
+      "role": "leather_apron",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001788,
+      "rect": [
+        0.6292,
+        0.1366,
+        0.8042,
+        0.2546
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.005056,
+      "rect": [
+        0.014,
+        0.2702,
+        0.1273,
+        0.4222
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0030325,
+      "rect": [
+        0.1428,
+        0.2702,
+        0.2508,
+        0.4222
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "granite_polished",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0025777,
+      "rect": [
+        0.2663,
+        0.2702,
+        0.3742,
+        0.4222
+      ]
+    },
+    {
+      "name": "toe_r0",
+      "role": "granite_polished",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.55e-05,
+      "rect": [
+        0.014,
+        0.014,
+        0.1219,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_r1",
+      "role": "granite_polished",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.92e-05,
+      "rect": [
+        0.1374,
+        0.014,
+        0.2454,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_r2",
+      "role": "granite_polished",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.92e-05,
+      "rect": [
+        0.2609,
+        0.014,
+        0.3688,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_r3",
+      "role": "granite_polished",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.3e-05,
+      "rect": [
+        0.3843,
+        0.014,
+        0.4922,
+        0.121
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "granite_raw",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0037981,
+      "rect": [
+        0.3897,
+        0.2702,
+        0.4976,
+        0.4222
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "granite_raw",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0024752,
+      "rect": [
+        0.5131,
+        0.2702,
+        0.6211,
+        0.4222
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "granite_raw",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0019528,
+      "rect": [
+        0.6366,
+        0.2702,
+        0.7445,
+        0.4222
+      ]
+    },
+    {
+      "name": "toe_l0",
+      "role": "granite_raw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.37e-05,
+      "rect": [
+        0.5077,
+        0.014,
+        0.6157,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_l1",
+      "role": "granite_raw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.06e-05,
+      "rect": [
+        0.6312,
+        0.014,
+        0.7391,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_l2",
+      "role": "granite_raw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.06e-05,
+      "rect": [
+        0.7546,
+        0.014,
+        0.8626,
+        0.121
+      ]
+    },
+    {
+      "name": "toe_l3",
+      "role": "granite_raw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.76e-05,
+      "rect": [
+        0.8781,
+        0.014,
+        0.986,
+        0.121
+      ]
+    }
+  ]
+}

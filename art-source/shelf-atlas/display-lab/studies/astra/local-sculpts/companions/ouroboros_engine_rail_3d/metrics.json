@@ -1,0 +1,68 @@
+{
+  "id": "ouroboros_engine_rail_3d",
+  "name": "The Tailbiter Engine · Ring Rail",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "ouroboros_engine_rail_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ouroboros_engine_rail_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.49192785424359875,
+      0.0,
+      -0.03250221259193701
+    ],
+    "max": [
+      0.49192785424359875,
+      1.0,
+      0.03250221259193701
+    ],
+    "dimensions": [
+      0.9838557084871975,
+      1.0,
+      0.06500442518387402
+    ]
+  },
+  "sites": [
+    {
+      "key": "rally",
+      "name": "Rail Rally",
+      "level": 0,
+      "department": "27",
+      "count": 1,
+      "pickable": 1,
+      "max": 1.828
+    }
+  ],
+  "original": {
+    "sha256": "e5a314fccb81c76e692d09fbda7e37577386ac9dadd7779e38a2324eebb62e64",
+    "bytes": 49992,
+    "triangles": 2604,
+    "vertices": 2766,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "3d7b53c90752752fe770f25beb732aa31b9ef2c978da690de6e1163ffacd4dcb",
+    "bytes": 51592,
+    "triangles": 2664,
+    "vertices": 2870,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "3d7b53c90752752fe770f25beb732aa31b9ef2c978da690de6e1163ffacd4dcb",
+    "bytes": 51592,
+    "triangles": 2664,
+    "vertices": 2870,
+    "shellTriangles": 0
+  },
+  "shared": true
+}

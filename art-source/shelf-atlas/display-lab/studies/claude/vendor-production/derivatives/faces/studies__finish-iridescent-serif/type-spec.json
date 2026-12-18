@@ -1,0 +1,31 @@
+{
+  "name": "bohemian-blends",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-iridescent-serif.txt",
+    "proposed_use": "Bohemian Blends",
+    "notes": "Soft iridescent serif lettering approximated with Caladea bold; gold-to-violet in the master."
+  },
+  "lines": [
+    {
+      "text": "BOHEMIAN",
+      "size": 96,
+      "fill": "#e6b34a",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "upper"
+    },
+    {
+      "text": "BLENDS",
+      "size": 96,
+      "fill": "#e6b34a",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "upper"
+    }
+  ],
+  "badge": {
+    "shape": "tag",
+    "fill": "#f2602a"
+  }
+}

@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 09-power-duo
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A miniature twin game power-pack accessory on a dark midnight hanging card inside a molded blister. The top has a short die-cut slot and the large white and green words “POWER DUO” on two lines. Two matched compact units without loose cells are sandwiched in one little black carrier, one facing the viewer, its broad circular lock encircled by a luminous leaf-green ring in a brushed metal bezel. The other turned around to show a pair of recessed rails and a shallow thumb release formed in the back. Quiet graphite and bottle green color blocking, soft grip textures, subtle tiny embossed lightning glyph. Clean edge illumination, generous capsule contours and a sliver of depth on the right.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chargepoint/chargepoint-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/chargepoint-mini-packs.txt

@@ -1,0 +1,84 @@
+{
+ "job_id": "retail/sunpogo-cooler-cans",
+ "title": "Checkout cooler cans",
+ "status": "ready",
+ "worker": "N7-A",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 3.0,
+ "package_format": "can",
+ "package_mm_WxHxD": "113x208x113",
+ "package_mm_provisional": true,
+ "template": "label",
+ "dieline_args": [
+  "--dia",
+  "113",
+  "--h",
+  "174.3"
+ ],
+ "dieline": "flat-dieline.json",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "f5c01250a5a8b46b4289d1d03a3c9aba51c13313733f02797e4b4fcaae65528f",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face.png": {
+   "sha256": "f4d56cf3a80181421a7149cd02db0ee656a56bc9c1540fe32f19dbfe29e32f67",
+   "size": [
+    461,
+    657
+   ]
+  }
+ },
+ "dominant_colour": "#055546",
+ "front_fit": {
+  "mode": "cylinder unwrap 122.3 mm arc (±62°) centred on FRONT",
+  "mm_per_px": 0.26524461473909483
+ },
+ "flags": [],
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py, tools/dieline.py, tools/back_copy.py, tools/flat_to_texture.py",
+ "copy": {
+  "blurb": "Three cold SUNPOGO cans: golden coil, floating discs and blue prism. Pick your colour at the checkout cooler.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 113×208×113 game mm",
+  "report": {
+   "job_id": "retail/sunpogo-cooler-cans",
+   "template": "label",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 65.5
+    },
+    "left": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 65.5
+    }
+   }
+  }
+ },
+ "atlas": "atlas.png",
+ "atlas_size": [
+  1024,
+  1024
+ ],
+ "atlas_px_per_mm": 2.8485
+}

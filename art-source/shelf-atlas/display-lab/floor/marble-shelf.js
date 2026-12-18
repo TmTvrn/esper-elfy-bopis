@@ -1,5 +1,7 @@
 // 007 • The Loopworks scoops, gear header and marble elevator on a
 // glassmaker's bench. The running marbles and the rails share this route.
+import {sampleRail} from './softcourse-feature.js'
+
 const ink='#0e102b',navy='#142044',plum='#481e49',jade='#104963'
 const sea='#078994',aqua='#19e9cf',ice='#acfff8',blue='#1261b2'
 const ruby='#b31843',red='#ff4351',rose='#ff9780',honey='#ffa32e'
@@ -53,10 +55,11 @@ export function marbleGuild(kit){
   deck(0,.083,5.91,red)
   deck(0,.747,5.91,aqua)
   // White boxed mechanisms, framed by open assortments of swirled glass.
-  for(let i=0;i<6;i++){
+  sampleRail(kit)
+  for(const i of [0,5]){
     const x=(i-2.5)*.737,z=.569+.018*(i%3)
     box(x,.366,z-.219,.714,.55,.438,cream)
-    art(i%3===1?'007-02':'007-01',x,.366,z+.01,0,.702,.527)
+    art(i?'007-02':'007-01',x,.366,z+.01,0,.702,.527)
   }
   for(const k of [-1,1]){
     const x=k*2.558
@@ -98,7 +101,7 @@ export function marbleGuild(kit){
     gem(x,y,.059,d,d*2.13,gold)
   }
   deck(2.155,1.665,1.472,gold)
-  figure('tithe_magnate',2.174,1.665,.359,.997,-.15)
+  figure('tithe_magnate',2.174,1.665,.371,.997,-.15)
   for(const [x,id,name,c,foil,yaw] of [
     [1.669,'brother_null','BROTHER NULL',jade,aqua,.15],
     [2.154,'plumb_deepwell','PLUMB DEEPWELL',ink,violet,.087],

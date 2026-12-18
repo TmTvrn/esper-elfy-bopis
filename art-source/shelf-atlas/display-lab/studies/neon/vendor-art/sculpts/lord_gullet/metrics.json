@@ -1,0 +1,777 @@
+{
+  "asset": "lord_gullet",
+  "model": "lord_gullet",
+  "display_name": "Lord Gullet",
+  "gallery_id": 592,
+  "collection": "Ring",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "lord_gullet",
+  "expected_assemblies": 1,
+  "triangles": 2008,
+  "raw_gltf_vertices": 3356,
+  "welded_1e5_vertices": 1104,
+  "welded_1e5_connected_shells": 50,
+  "materials": 1,
+  "material_names": [
+    "M_LordGullet"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "lord_gullet",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.268405,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.268405,
+    0.982905
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.53681,
+    0.982905
+  ],
+  "shelf_max_m": 0.883,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1104,
+    "welded_shells": 50,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.790881,
+    "min_dot_corner": 0.337274,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 4744508,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb",
+      "  2008 triangles, 3356 positions, 3356 normals, 3356 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.268405] to [0.5, 0.982905, 0.268405], size [1, 0.982905, 0.53681]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS lord_gullet 2008 triangles 50 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 7254,
+    "original_packed_triangles": 7254,
+    "new_triangles": 2008,
+    "reduction_vs_raw_pct": 72.32,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.60262,
+      0.94339
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.53681,
+      0.982905
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_belly",
+      "role": "purple_skin",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.072037,
+      "rect": [
+        0.338,
+        0.73,
+        0.65,
+        0.985
+      ]
+    },
+    {
+      "name": "belly_plate",
+      "role": "brass_belly",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0379229,
+      "rect": [
+        0.012,
+        0.73,
+        0.318,
+        0.985
+      ]
+    },
+    {
+      "name": "strap_r",
+      "role": "leather_strap",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006901,
+      "rect": [
+        0.0122,
+        0.2372,
+        0.0898,
+        0.4328
+      ]
+    },
+    {
+      "name": "buckle_r",
+      "role": "brass_buckle",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.15e-05,
+      "rect": [
+        0.2882,
+        0.2372,
+        0.3658,
+        0.4328
+      ]
+    },
+    {
+      "name": "strap_l",
+      "role": "leather_strap",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006865,
+      "rect": [
+        0.1042,
+        0.2372,
+        0.1818,
+        0.4328
+      ]
+    },
+    {
+      "name": "buckle_l",
+      "role": "brass_buckle",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.15e-05,
+      "rect": [
+        0.3802,
+        0.2372,
+        0.4578,
+        0.4328
+      ]
+    },
+    {
+      "name": "belt_back",
+      "role": "leather_strap",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0009649,
+      "rect": [
+        0.1962,
+        0.2372,
+        0.2738,
+        0.4328
+      ]
+    },
+    {
+      "name": "head_snout",
+      "role": "purple_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0023567,
+      "rect": [
+        0.012,
+        0.592,
+        0.165,
+        0.708
+      ]
+    },
+    {
+      "name": "maw_cavity",
+      "role": "dark_maw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0007231,
+      "rect": [
+        0.355,
+        0.592,
+        0.458,
+        0.708
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "white_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.2e-06,
+      "rect": [
+        0.0122,
+        0.4672,
+        0.1128,
+        0.5708
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "white_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.2e-06,
+      "rect": [
+        0.1272,
+        0.4672,
+        0.2278,
+        0.5708
+      ]
+    },
+    {
+      "name": "tongue",
+      "role": "slimy_tongue",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005183,
+      "rect": [
+        0.185,
+        0.592,
+        0.335,
+        0.708
+      ]
+    },
+    {
+      "name": "drool_0",
+      "role": "drool_bead",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.6e-06,
+      "rect": [
+        0.2422,
+        0.4672,
+        0.3428,
+        0.5708
+      ]
+    },
+    {
+      "name": "drool_1",
+      "role": "drool_bead",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.5e-06,
+      "rect": [
+        0.3572,
+        0.4672,
+        0.4578,
+        0.5708
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0043754,
+      "rect": [
+        0.4852,
+        0.5922,
+        0.6243,
+        0.7078
+      ]
+    },
+    {
+      "name": "bracer_r",
+      "role": "brass_bracer",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0022375,
+      "rect": [
+        0.8052,
+        0.5922,
+        0.8878,
+        0.7078
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0007543,
+      "rect": [
+        0.8052,
+        0.4622,
+        0.8878,
+        0.5778
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.78e-05,
+      "rect": [
+        0.4852,
+        0.3407,
+        0.5993,
+        0.4348
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.4e-05,
+      "rect": [
+        0.6137,
+        0.3407,
+        0.7278,
+        0.4348
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.85e-05,
+      "rect": [
+        0.7422,
+        0.3407,
+        0.8563,
+        0.4348
+      ]
+    },
+    {
+      "name": "finger_r_3",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.36e-05,
+      "rect": [
+        0.8707,
+        0.3407,
+        0.9848,
+        0.4348
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "purple_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0035127,
+      "rect": [
+        0.6387,
+        0.5922,
+        0.7778,
+        0.7078
+      ]
+    },
+    {
+      "name": "bracer_l",
+      "role": "brass_bracer",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0017946,
+      "rect": [
+        0.9022,
+        0.5922,
+        0.9848,
+        0.7078
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004459,
+      "rect": [
+        0.9022,
+        0.4622,
+        0.9848,
+        0.5778
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.24e-05,
+      "rect": [
+        0.4852,
+        0.2322,
+        0.5993,
+        0.3263
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.97e-05,
+      "rect": [
+        0.6137,
+        0.2322,
+        0.7278,
+        0.3263
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.57e-05,
+      "rect": [
+        0.7422,
+        0.2322,
+        0.8563,
+        0.3263
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "purple_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.26e-05,
+      "rect": [
+        0.8707,
+        0.2322,
+        0.9848,
+        0.3263
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "purple_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0034301,
+      "rect": [
+        0.4852,
+        0.4622,
+        0.6243,
+        0.5778
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "purple_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0034301,
+      "rect": [
+        0.6387,
+        0.4622,
+        0.7778,
+        0.5778
+      ]
+    },
+    {
+      "name": "upper_jaw",
+      "role": "plasma_jaw",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0069192,
+      "rect": [
+        0.67,
+        0.865,
+        0.985,
+        0.985
+      ]
+    },
+    {
+      "name": "lower_jaw",
+      "role": "plasma_jaw",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0061814,
+      "rect": [
+        0.67,
+        0.73,
+        0.985,
+        0.845
+      ]
+    },
+    {
+      "name": "upper_fang_0",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001691,
+      "rect": [
+        0.0122,
+        0.1172,
+        0.1078,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_1",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001887,
+      "rect": [
+        0.1222,
+        0.1172,
+        0.2178,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_2",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002085,
+      "rect": [
+        0.2322,
+        0.1172,
+        0.3278,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_3",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000228,
+      "rect": [
+        0.3422,
+        0.1172,
+        0.4378,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_4",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002607,
+      "rect": [
+        0.4522,
+        0.1172,
+        0.5478,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_5",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000228,
+      "rect": [
+        0.5622,
+        0.1172,
+        0.6578,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_6",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002085,
+      "rect": [
+        0.6722,
+        0.1172,
+        0.7678,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_7",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001887,
+      "rect": [
+        0.7822,
+        0.1172,
+        0.8778,
+        0.2078
+      ]
+    },
+    {
+      "name": "upper_fang_8",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001691,
+      "rect": [
+        0.8922,
+        0.1172,
+        0.9878,
+        0.2078
+      ]
+    },
+    {
+      "name": "lower_fang_0",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001687,
+      "rect": [
+        0.0122,
+        0.0122,
+        0.1078,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_1",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000188,
+      "rect": [
+        0.1222,
+        0.0122,
+        0.2178,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_2",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002074,
+      "rect": [
+        0.2322,
+        0.0122,
+        0.3278,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_3",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002266,
+      "rect": [
+        0.3422,
+        0.0122,
+        0.4378,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_4",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002587,
+      "rect": [
+        0.4522,
+        0.0122,
+        0.5478,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_5",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002266,
+      "rect": [
+        0.5622,
+        0.0122,
+        0.6578,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_6",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002074,
+      "rect": [
+        0.6722,
+        0.0122,
+        0.7678,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_7",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000188,
+      "rect": [
+        0.7822,
+        0.0122,
+        0.8778,
+        0.1028
+      ]
+    },
+    {
+      "name": "lower_fang_8",
+      "role": "plasma_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001687,
+      "rect": [
+        0.8922,
+        0.0122,
+        0.9878,
+        0.1028
+      ]
+    }
+  ]
+}

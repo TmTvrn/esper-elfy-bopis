@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="686.00mm" height="369.75mm" viewBox="-15.00 -15.00 686.00 369.75">
+<title>gear/fix-flow-effects-dial · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="686.00" height="369.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="361.89,-2.62 364.80,-3.00 647.20,-3.00 650.11,-2.62 653.01,-1.41 655.50,0.50 657.41,2.99 658.62,5.89 659.00,8.80 659.00,291.20 658.62,294.11 657.41,297.01 655.50,299.50 653.01,301.41 650.11,302.62 647.20,303.00 364.80,303.00 361.89,302.62 358.99,301.41 356.50,299.50 354.59,297.01 353.38,294.11 353.00,291.20 353.00,8.80 353.38,5.89 354.59,2.99 356.50,0.50 358.99,-1.41" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.343"/>
+  <polygon points="5.89,-2.62 8.80,-3.00 291.20,-3.00 294.11,-2.62 297.01,-1.41 299.50,0.50 301.41,2.99 302.62,5.89 303.00,8.80 303.00,291.20 302.62,294.11 301.41,297.01 299.50,299.50 297.01,301.41 294.11,302.62 291.20,303.00 8.80,303.00 5.89,302.62 2.99,301.41 0.50,299.50 -1.41,297.01 -2.62,294.11 -3.00,291.20 -3.00,8.80 -2.62,5.89 -1.41,2.99 0.50,0.50 2.99,-1.41" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.343"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-front"><rect x="0.00" y="0.00" width="300.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="150.00" y="150.00" transform="rotate(0 150.00 150.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:36.00px;fill:#6b5a43">FRONT</text><text x="150.00" y="182.40" transform="rotate(0 150.00 150.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:14.40px;fill:#8c7a60">300.0 × 300.0</text></g>
+  <g id="art-back"><rect x="356.00" y="0.00" width="300.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="506.00" y="150.00" transform="rotate(0 506.00 150.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:36.00px;fill:#6b5a43">BACK</text><text x="506.00" y="182.40" transform="rotate(0 506.00 150.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:14.40px;fill:#8c7a60">300.0 × 300.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.4116;stroke-dasharray:2.058 2.058"/>
+  <rect x="361.00" y="5.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.4116;stroke-dasharray:2.058 2.058"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M362.67,0.31 L365.00,0.00 L647.00,0.00 L649.33,0.31 L651.50,1.21 L653.36,2.64 L654.79,4.50 L655.69,6.67 L656.00,9.00 L656.00,291.00 L655.69,293.33 L654.79,295.50 L653.36,297.36 L651.50,298.79 L649.33,299.69 L647.00,300.00 L365.00,300.00 L362.67,299.69 L360.50,298.79 L358.64,297.36 L357.21,295.50 L356.31,293.33 L356.00,291.00 L356.00,9.00 L356.31,6.67 L357.21,4.50 L358.64,2.64 L360.50,1.21 L362.67,0.31 M6.67,0.31 L9.00,0.00 L291.00,0.00 L293.33,0.31 L295.50,1.21 L297.36,2.64 L298.79,4.50 L299.69,6.67 L300.00,9.00 L300.00,291.00 L299.69,293.33 L298.79,295.50 L297.36,297.36 L295.50,298.79 L293.33,299.69 L291.00,300.00 L9.00,300.00 L6.67,299.69 L4.50,298.79 L2.64,297.36 L1.21,295.50 L0.31,293.33 L0.00,291.00 L0.00,9.00 L0.31,6.67 L1.21,4.50 L2.64,2.64 L4.50,1.21 L6.67,0.31" style="fill:none;stroke:#e4002b;stroke-width:0.686"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="161.50,9.50 163.22,9.84 164.68,10.82 165.66,12.28 166.00,14.00 165.66,15.72 164.68,17.18 163.22,18.16 161.50,18.50 138.50,18.50 136.78,18.16 135.32,17.18 134.34,15.72 134.00,14.00 134.34,12.28 135.32,10.82 136.78,9.84 138.50,9.50 144.38,9.50 145.27,8.57 146.31,7.81 147.48,7.26 148.72,6.92 150.00,6.80 151.28,6.92 152.52,7.26 153.69,7.81 154.73,8.57 155.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.8232" data-name="euro_slot"/>
+  <polygon points="517.50,9.50 519.22,9.84 520.68,10.82 521.66,12.28 522.00,14.00 521.66,15.72 520.68,17.18 519.22,18.16 517.50,18.50 494.50,18.50 492.78,18.16 491.32,17.18 490.34,15.72 490.00,14.00 490.34,12.28 491.32,10.82 492.78,9.84 494.50,9.50 500.38,9.50 501.27,8.57 502.31,7.81 503.48,7.26 504.72,6.92 506.00,6.80 507.28,6.92 508.52,7.26 509.69,7.81 510.73,8.57 511.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.8232" data-name="euro_slot_back"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="328.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/fix-flow-effects-dial · </text>
+  <text x="-11.00" y="339.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=300 bubble_depth=120 flange=8.0 hang=hole · mm</text>
+  <text x="-11.00" y="350.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

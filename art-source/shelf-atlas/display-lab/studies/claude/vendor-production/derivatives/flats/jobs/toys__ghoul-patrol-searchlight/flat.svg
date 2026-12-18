@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="845.00mm" height="639.75mm" viewBox="-15.00 -15.00 845.00 639.75">
+<title>toys/ghoul-patrol-searchlight · Ghoul Patrol</title>
+<defs><symbol id="brand-type" viewBox="0 0 581.87 400.52" overflow="visible">
+
+
+<defs>
+<text id="brand-type-ghoul-patrol-searchlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="brand-type-ghoul-patrol-searchlight-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="brand-type-ghoul-patrol-searchlight-line-3" font-family="'Inter', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="brand-type-badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round" />
+<g id="brand-type-ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#brand-type-ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#brand-type-ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="brand-type-ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#brand-type-ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#brand-type-ghoul-patrol-searchlight-line-2" fill="#ff6a1a" /></g>
+<g id="brand-type-ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#brand-type-ghoul-patrol-searchlight-line-3" fill="#ffffff" /></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="306.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="845.00" height="639.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="112.00,538.00 114.66,447.00 116.95,453.54 78.04,508.00 13.04,508.00 12.02,436.35 -3.00,422.84 -3.00,147.16 12.08,133.60 13.05,116.46 51.96,62.00 116.96,62.00 117.96,132.00 412.04,132.00 413.04,62.00 478.04,62.00 516.95,116.46 514.66,123.00 512.00,31.98 513.50,31.99 513.50,27.85 514.08,21.95 515.85,16.13 518.71,10.77 522.57,6.07 527.27,2.21 532.63,-0.65 538.45,-2.42 544.35,-3.00 785.65,-3.00 791.55,-2.42 797.37,-0.65 802.73,2.21 807.43,6.07 811.29,10.77 814.15,16.13 815.92,21.95 816.50,27.85 816.50,32.00 818.00,32.00 818.00,438.00 517.96,438.00 516.96,508.00 451.96,508.00 413.05,453.54 415.34,447.00 418.00,538.00 416.50,538.00 416.50,542.15 415.92,548.05 414.15,553.87 411.29,559.23 407.43,563.93 402.73,567.79 397.37,570.65 391.55,572.42 385.65,573.00 144.35,573.00 138.45,572.42 132.63,570.65 127.27,567.79 122.57,563.93 118.71,559.23 115.85,553.87 114.08,548.05 113.50,542.15 113.50,538.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="112.00,538.00 114.66,447.00 116.95,453.54 78.04,508.00 13.04,508.00 12.02,436.35 -3.00,422.84 -3.00,147.16 12.08,133.60 13.05,116.46 51.96,62.00 116.96,62.00 117.96,132.00 412.04,132.00 413.04,62.00 478.04,62.00 516.95,116.46 514.66,123.00 512.00,31.98 513.50,31.99 513.50,27.85 514.08,21.95 515.85,16.13 518.71,10.77 522.57,6.07 527.27,2.21 532.63,-0.65 538.45,-2.42 544.35,-3.00 785.65,-3.00 791.55,-2.42 797.37,-0.65 802.73,2.21 807.43,6.07 811.29,10.77 814.15,16.13 815.92,21.95 816.50,27.85 816.50,32.00 818.00,32.00 818.00,438.00 517.96,438.00 516.96,508.00 451.96,508.00 413.05,453.54 415.34,447.00 418.00,538.00 416.50,538.00 416.50,542.15 415.92,548.05 414.15,553.87 411.29,559.23 407.43,563.93 402.73,567.79 397.37,570.65 391.55,572.42 385.65,573.00 144.35,573.00 138.45,572.42 132.63,570.65 127.27,567.79 122.57,563.93 118.71,559.23 115.85,553.87 114.08,548.05 113.50,542.15 113.50,538.00" fill="#251824" /></g>
+<g id="art-front-1" transform="translate(265.000,285.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="306.000" fill="#251824" /><image href="../../../faces/toys__ghoul-patrol-searchlight/face.png" xlink:href="../../../faces/toys__ghoul-patrol-searchlight/face.png" x="45.689" y="15.000" width="214.622" height="276.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right-2" transform="translate(465.000,285.000) rotate(0) translate(-53.000,-153.000)" />
+<g id="art-left-3" transform="translate(65.000,285.000) rotate(0) translate(-53.000,-153.000)" />
+<g id="art-top-4" transform="translate(665.000,85.000) rotate(180) translate(-153.000,-53.000)" />
+<g id="art-back-5" transform="translate(665.000,285.000) rotate(0) translate(-153.000,-153.000)" />
+<g id="copy-right" transform="translate(465.00 285.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-1.54 -1.54 584.95 403.60" x="-38.25" y="-26.39" width="76.50" height="52.78" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__ghoul-patrol-searchlight/type.svg">
+
+
+<defs>
+<text id="bc362-ghoul-patrol-searchlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="bc362-ghoul-patrol-searchlight-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="bc362-ghoul-patrol-searchlight-line-3" font-family="'Inter', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="bc362-badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round" />
+<g id="bc362-ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#bc362-ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc362-ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc362-ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#bc362-ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc362-ghoul-patrol-searchlight-line-2" fill="#ff6a1a" /></g>
+<g id="bc362-ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#bc362-ghoul-patrol-searchlight-line-3" fill="#ffffff" /></g>
+</svg></g><g id="copy-top" transform="translate(665.00 85.00) rotate(180)" data-role="back_copy top"><svg viewBox="-1.54 -1.54 584.95 403.60" x="-45.65" y="-31.50" width="91.31" height="63.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__ghoul-patrol-searchlight/type.svg">
+
+
+<defs>
+<text id="bc363-ghoul-patrol-searchlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="bc363-ghoul-patrol-searchlight-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="bc363-ghoul-patrol-searchlight-line-3" font-family="'Inter', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="bc363-badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round" />
+<g id="bc363-ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#bc363-ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc363-ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc363-ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#bc363-ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc363-ghoul-patrol-searchlight-line-2" fill="#ff6a1a" /></g>
+<g id="bc363-ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#bc363-ghoul-patrol-searchlight-line-3" fill="#ffffff" /></g>
+</svg></g><g id="copy-bottom" transform="translate(265.00 485.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-1.54 -1.54 584.95 403.60" x="-35.87" y="-41.85" width="71.74" height="49.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__ghoul-patrol-searchlight/type.svg">
+
+
+<defs>
+<text id="bc364-ghoul-patrol-searchlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="bc364-ghoul-patrol-searchlight-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="bc364-ghoul-patrol-searchlight-line-3" font-family="'Inter', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="bc364-badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round" />
+<g id="bc364-ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#bc364-ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc364-ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc364-ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#bc364-ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc364-ghoul-patrol-searchlight-line-2" fill="#ff6a1a" /></g>
+<g id="bc364-ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#bc364-ghoul-patrol-searchlight-line-3" fill="#ffffff" /></g>
+</svg><text x="0.00" y="37.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×300×100 game mm</tspan></text></g><g id="copy-back" transform="translate(665.00 285.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc365-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc365-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc365-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc365-study-mark-line-1-layers"><use xlink:href="#bc365-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc365-study-mark-line-2-layers"><use xlink:href="#bc365-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-1.54 -1.54 584.95 403.60" x="-63.05" y="-140.65" width="126.09" height="87.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__ghoul-patrol-searchlight/type.svg">
+
+
+<defs>
+<text id="bc366-ghoul-patrol-searchlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="bc366-ghoul-patrol-searchlight-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="bc366-ghoul-patrol-searchlight-line-3" font-family="'Inter', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="bc366-badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round" />
+<g id="bc366-ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#bc366-ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round" /><use xlink:href="#bc366-ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round" /></g>
+<g id="bc366-ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#bc366-ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc366-ghoul-patrol-searchlight-line-2" fill="#ff6a1a" /></g>
+<g id="bc366-ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#bc366-ghoul-patrol-searchlight-line-3" fill="#ffffff" /></g>
+</svg><text x="0.00" y="24.43" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Sweep the searchlight across the night and</tspan><tspan x="0.00" dy="13.94">see who turns up. The Ghoul Patrol is on</tspan><tspan x="0.00" dy="13.94">watch.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="140.00" width="90.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="120.00" y="140.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="420.00" y="140.00" width="90.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="520.00" y="140.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="520.00" y="40.00" width="290.00" height="90.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="521.50" y="5.00" width="287.00" height="25.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="120.00" y="440.00" width="290.00" height="90.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+  <rect x="121.50" y="540.00" width="287.00" height="25.00" style="fill:none;stroke:#2e3192;stroke-width:0.507;stroke-dasharray:2.535 2.535" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,148.50 15.00,135.00 15.00,435.00 0.00,421.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.507" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M415.00,535.00 L115.00,535.00 M515.00,35.00 L815.00,35.00 M115.00,435.00 L15.00,435.00 L15.00,135.00 L115.00,135.00 L115.00,435.00 L415.00,435.00 L415.00,135.00 L815.00,135.00 M515.00,135.00 L515.00,435.00 L415.00,435.00" style="fill:none;stroke:#00a651;stroke-width:0.845;stroke-dasharray:6.76 3.38" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M115.00,535.00 L115.00,435.00 L114.00,452.50 L76.50,505.00 L16.00,505.00 L15.00,435.00 L0.00,421.50 L0.00,148.50 L15.00,135.00 L16.00,117.50 L53.50,65.00 L114.00,65.00 L115.00,135.00 L415.00,135.00 L416.00,65.00 L476.50,65.00 L514.00,117.50 L515.00,135.00 L515.00,35.00 L516.50,35.01 L516.50,28.00 L517.04,22.54 L518.63,17.28 L521.22,12.44 L524.70,8.20 L528.94,4.72 L533.78,2.13 L539.04,0.54 L544.50,0.00 L785.50,0.00 L790.96,0.54 L796.22,2.13 L801.06,4.72 L805.30,8.20 L808.78,12.44 L811.37,17.28 L812.96,22.54 L813.50,28.00 L813.50,35.00 L815.00,35.00 L815.00,435.00 L515.00,435.00 L514.00,505.00 L453.50,505.00 L416.00,452.50 L415.00,435.00 L415.00,535.00 L413.50,535.00 L413.50,542.00 L412.96,547.46 L411.37,552.72 L408.78,557.56 L405.30,561.80 L401.06,565.28 L396.22,567.87 L390.96,569.46 L385.50,570.00 L144.50,570.00 L139.04,569.46 L133.78,567.87 L128.94,565.28 L124.70,561.80 L121.22,557.56 L118.63,552.72 L117.04,547.46 L116.50,542.00 L116.50,535.00 L115.00,535.00 M515.00,35.00 L516.50,35.00" style="fill:none;stroke:#e4002b;stroke-width:0.845" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="598.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/ghoul-patrol-searchlight · Ghoul Patrol</text>
+  <text x="-11.00" y="609.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=300.0 D=100.0 glue=15.0 tuck=35.0 dust=70.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="620.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

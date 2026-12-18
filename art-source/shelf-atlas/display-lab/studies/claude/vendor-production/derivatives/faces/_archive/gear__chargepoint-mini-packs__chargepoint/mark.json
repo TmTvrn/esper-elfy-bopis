@@ -1,0 +1,50 @@
+{
+ "job_id": "gear/chargepoint-mini-packs",
+ "title": "Pocket power pair",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/mark.png",
+ "output_size": [
+  693,
+  140
+ ],
+ "kind": "mark",
+ "face": "ChargePoint ring-and-channel icon with wordmark",
+ "crop_rect_xywh": [
+  222,
+  175,
+  702,
+  143
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 22.8,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": [
+   "--mode",
+   "chroma",
+   "--holes",
+   "punch"
+  ],
+  "confidence": 0.695,
+  "mode": "chroma"
+ },
+ "method": "axis-aligned crop of master, alpha by cutout",
+ "tool": "scratch w6/run.py"
+}

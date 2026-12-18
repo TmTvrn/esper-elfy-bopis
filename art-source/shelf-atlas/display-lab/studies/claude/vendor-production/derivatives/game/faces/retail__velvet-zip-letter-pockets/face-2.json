@@ -1,0 +1,122 @@
+{
+  "name": "face-2",
+  "title": "Velvet Zip",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.png",
+    "commit": null,
+    "sha256": "f3227af61dee6323ba93805d7fd8fad00118b0605a08a902cc0679172aa6acb5",
+    "bytes": 671260,
+    "width": 688,
+    "height": 406,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:53Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 203924,
+      "sha256": "94f6e4707be5e4599be62fa59fbdf2e9ec735d32ff1d1b2ba929490e83e09e85",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        210,
+        1024,
+        604
+      ],
+      "uv": [
+        0.0,
+        0.205078,
+        1.0,
+        0.794922
+      ],
+      "aspect_h_over_w": 0.589844
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1152818,
+      "sha256": "5e674aa6468a9038e0ae949ee98611cb2cc6bf04ead56fc245afb2f43d0d6f96",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        210,
+        1024,
+        604
+      ],
+      "uv": [
+        0.0,
+        0.205078,
+        1.0,
+        0.794922
+      ],
+      "aspect_h_over_w": 0.589844
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 75476,
+      "sha256": "2bb499eb7f3c57349d178607c4f340395001a38040f2ec98cf893dd5709555c5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        105,
+        512,
+        302
+      ],
+      "uv": [
+        0.0,
+        0.205078,
+        1.0,
+        0.794922
+      ],
+      "aspect_h_over_w": 0.589844
+    }
+  ],
+  "job_id": "retail/velvet-zip-letter-pockets",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

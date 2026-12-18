@@ -1,0 +1,171 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-dieline.json",
+   "sha256": "66926360f691714501fe54ba3417766d9a4dac4b1f465b82dbdc1b8c5da12340"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat.svg",
+   "sha256": "6541fbbad31f6f01ec6622e6ca57fb89bfb019a504452bdc11fc8bbc3dc65c9c",
+   "note": "art layer rendered at 6 px/mm; raster not kept"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face.png",
+   "sha256": "f4d56cf3a80181421a7149cd02db0ee656a56bc9c1540fe32f19dbfe29e32f67"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f5c01250a5a8b46b4289d1d03a3c9aba51c13313733f02797e4b4fcaae65528f"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "09789dd88c5be618a613f63bec78ae7e04133835c78969d99fe6ae7961d37858",
+  "gpu_bytes_rgba8_with_mips": 5592405
+ },
+ "px_per_mm": 2.8485,
+ "gutter_px": 8,
+ "max": 1024,
+ "texel_budget": "1024x1024 RGBA8, 2.849 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.74,
+    174.3
+   ],
+   "uv": [
+    0.007812,
+    0.007812,
+    0.254883,
+    0.492188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.507812,
+    0.254883,
+    0.992188
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    277,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.3
+   ],
+   "uv": [
+    0.270508,
+    0.007812,
+    0.517578,
+    0.492188
+   ],
+   "uv_gl": [
+    0.270508,
+    0.507812,
+    0.517578,
+    0.992188
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    546,
+    8,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.3
+   ],
+   "uv": [
+    0.533203,
+    0.007812,
+    0.780273,
+    0.492188
+   ],
+   "uv_gl": [
+    0.533203,
+    0.507812,
+    0.780273,
+    0.992188
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    520,
+    253,
+    496
+   ],
+   "size_mm": [
+    88.75,
+    174.3
+   ],
+   "uv": [
+    0.007812,
+    0.507812,
+    0.254883,
+    0.992188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.007812,
+    0.254883,
+    0.492188
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 355.0,
+   "H": 174.3,
+   "dia": 113.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/flat.svg (art layer, 6 px/mm)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas.png",
+   "--max",
+   "1024",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:51:24Z"
+ },
+ "regenerate": "N7_FLOOD='#055546' python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py retail/sunpogo-cooler-cans flat face 113 208 can 'Three cold SUNPOGO cans: golden coil, floating discs and blue prism. Pick your colour at the checkout cooler.' 174.3",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
+}

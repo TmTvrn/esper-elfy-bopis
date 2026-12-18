@@ -1,0 +1,64 @@
+{
+ "job_id": "gear/ponderosa-trail-ride",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "swing tag",
+ "carrier_reason": "Loose trail cycle: landscape swing tag on the handlebar, hole on the left; the 3:2 sign art fills a 120 x 80 mm field right of an 18 mm hole zone, so the LOOPWOOD crest stays whole and 8.5 mm or more from the hole edge. LOOPWOOD BIKE WORKS is the BOPIS vendor name from this job type.svg (the reference brand is not used).",
+ "package_format_spec": "loose 1500x900x500",
+ "carrier_mm": {
+  "W": 138,
+  "H": 80
+ },
+ "provisional_size": true,
+ "holes": [
+  "swing tag: Ø5 mm punched hole centred 7,40 mm and a 1.6 × 10 mm string slot centred 13,40 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#1f2716",
+ "back_copy": {
+  "text": "A child-size trail cycle from Loopwood Bike Works, made to roll beneath a tree with no leaves.",
+  "words": 17,
+  "source": "astra/production/series/gear/ponderosa-trail-ride.txt: child-size alien trail cycle, extraterrestrial tree with no leaves",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "sha256": "97cc402035bc81efed359ab6a6e1c812639682eefc6be599490cb0462fa1233c"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "sha256": "bbed92ca9c9f3940e6e79b8cd380570fba0ef14db9543442267e531e30ee78bb"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

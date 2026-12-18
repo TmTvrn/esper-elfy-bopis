@@ -1,0 +1,15 @@
+{
+ "slug": "listening-loop",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/listening-loop/listening-loop.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "21852e819e16cee5df9401ebe71b55d4671508c321f07e61d4ba8cb13c6f5229",
+  "pixels": [
+   1024,
+   1024
+  ]
+ }
+}

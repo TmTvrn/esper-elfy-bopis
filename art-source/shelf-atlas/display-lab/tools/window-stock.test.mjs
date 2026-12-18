@@ -26,7 +26,8 @@ const roster=casting(),aim=createAim(extras)
 const stock=[
   // Display, boxed figure, matching preview, pickable copies, print count
   ['runway','tundra_belle','front46',2,4],
-  ['guild','plumb_deepwell','front28',1,6],
+  // Soft Courses occupies the four repeated facings between the originals.
+  ['guild','plumb_deepwell','front28',1,2],
   ['vaultgame','midas_jinn_3d','front44',1,14],
   ['front7','loungelev','front7',2,0],
   ['front27','silt_mender','front27',2,0]
@@ -88,7 +89,9 @@ test('five window toys keep their previews, matching named stock and original pr
     const {name,sites}=roster.find(r=>r.id===id)
     assert.equal(sites.find(s=>s.key===key)?.pickable,copies,id)
     assert.ok(sites.some(s=>s.key===preview&&s.pickable>0),id)
-    assert.equal(shelf.prims.filter(p=>p.source).length,prints,key)
+    const fronts=shelf.prims.filter(p=>p.source).map(p=>p.source)
+    assert.equal(fronts.length,prints,key)
+    if(key==='guild')assert.deepEqual(fronts,['007-01','007-02'])
     const label=shelf.prims.find(p=>p.text===name.toUpperCase())
     assert.ok(label,name)
     const world=new T.Matrix4().makeRotationY(shelf.ry).setPosition(shelf.x,shelf.y,shelf.z)

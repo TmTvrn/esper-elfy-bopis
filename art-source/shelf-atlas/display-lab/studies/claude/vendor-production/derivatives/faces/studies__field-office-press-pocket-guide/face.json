@@ -1,0 +1,60 @@
+{
+  "job_id": "studies/field-office-press-pocket-guide",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+  "master_size": [
+    1024,
+    1536
+  ],
+  "output_size": [
+    720,
+    1372
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      93.0,
+      117.0
+    ],
+    [
+      810.0,
+      37.0
+    ],
+    [
+      968.0,
+      1400.0
+    ],
+    [
+      251.0,
+      1480.0
+    ]
+  ],
+  "crop_polygon": [
+    [
+      93,
+      117
+    ],
+    [
+      810,
+      37
+    ],
+    [
+      968,
+      1393
+    ],
+    [
+      218,
+      1176
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); polygon alpha; rounded corners r=14; pocket guide card, rotated about 6 degrees, straightened; the strip below the jacket pocket edge is hidden and left transparent (diagonal lower edge); jacket excluded",
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Vitreel pocket guide"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

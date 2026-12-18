@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 01-sporesip
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A miniature alien soda flight made for a play grocery counter. Five stout clear toy bottles with white ribbed twist tops in one sky-blue scalloped carrier. Wide flat bases, realistic clear molded rims. The liquids inside are sealed gradient inserts in raspberry, flame orange, golden apricot, cherry red and lime. Across the five aligned bottle faces, one continuous white cloud band. Each bottle has a little white drink cup character with a different expression, a single soft swirl and two small dimple eyes. Place a broad orange cloud with a tiny blue branching glyph on the carrier and the single black lowercase word “sporesip” in large rounded type right below. Retro screen-printed appeal, one real molded socket for each bottle. No fruit, flavor names or smaller writing.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sporesip/sporesip-can.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sporesip-nectar.txt

@@ -1,0 +1,143 @@
+{
+  "name": "face",
+  "title": "Sunclub 30 SPLASH STENCILS",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+    "bytes": 1647375,
+    "width": 864,
+    "height": 1152,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:25Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 180836,
+      "sha256": "214cceaad88c7e8996459f293735a3185606d9abc4048fa07884395cf5f38c44",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        128,
+        0,
+        768,
+        1024
+      ],
+      "uv": [
+        0.125,
+        0.0,
+        0.875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.333333
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1222945,
+      "sha256": "8bf62ab97095b69132ea74ae1551174fc6003dee8c7ec0175f49e4a79d47aef6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        128,
+        0,
+        768,
+        1024
+      ],
+      "uv": [
+        0.125,
+        0.0,
+        0.875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.333333
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65266,
+      "sha256": "df189de989d6604b096f5b521154b09111b23cbb64218d0d9a2a67d4fef29519",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        64,
+        0,
+        384,
+        512
+      ],
+      "uv": [
+        0.125,
+        0.0,
+        0.875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.333333
+    }
+  ],
+  "job_id": "retail/sunclub-splash-stencils",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+    "master_px": [
+      864,
+      1152
+    ],
+    "quad": [
+      [
+        0,
+        0
+      ],
+      [
+        864,
+        0
+      ],
+      [
+        864,
+        1152
+      ],
+      [
+        0,
+        1152
+      ]
+    ]
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

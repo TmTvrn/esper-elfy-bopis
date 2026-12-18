@@ -75,6 +75,10 @@ test('the podium, pawn, fitted parts and crane load stay separate from retail st
   assert.equal(use('hazard_ogre','lift').role,'moving load')
   assert.equal(byId.get('hazard_ogre').home.key,'rampart')
   assert.equal(use('busling','island-claw').role,'track demonstration')
+  assert.equal(use('quillbreach','front4').role,'capsule sample')
+  assert.deepEqual(byId.get('garden_sentry').local,['garden ×3'])
+  assert.deepEqual(byId.get('garden_sentry').secondary,[])
+  assert.deepEqual(byId.get('hushkeeper').local,['dollhouse ×2'])
 })
 
 test('proposed changes leave every window stocked',()=>{

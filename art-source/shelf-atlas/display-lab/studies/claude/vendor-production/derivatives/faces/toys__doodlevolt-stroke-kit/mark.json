@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/doodlevolt-stroke-kit",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60",
+  "master_size": [
+    1671,
+    941
+  ],
+  "output_size": [
+    1015,
+    407
+  ],
+  "alpha": true,
+  "crop_rect": [
+    333,
+    19,
+    1015,
+    407
+  ],
+  "method": "HSV key against the black lid felt (V>95 or S>110), closed 21 px, outer contours filled, grown 3 px, torn-paper corner pieces dropped: Doodlevolt chalk-paint lettering, crown, splatter and ART SUPPLIES brush banner (black shadow outline kept inside)",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Three-stroke drawing kit"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "LUNAR VINE TRAILING GARDEN",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/mark.png",
+    "commit": null,
+    "sha256": "85f22e49d679409b9df231193f920ba5722652c1bae491e61ee5b5722cb671b0",
+    "bytes": 319374,
+    "width": 480,
+    "height": 412,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:03Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 289662,
+      "sha256": "04f7c5182cbc0066a489447764529d15c3921cc4eab3c29239b524ae4af1c08f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        72,
+        1024,
+        879
+      ],
+      "uv": [
+        0.0,
+        0.071289,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.858398
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 802419,
+      "sha256": "c2d28db07f6759f0825696a39b4b6a11ecb5c05ebe38aa3299109986473b39f2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        72,
+        1024,
+        879
+      ],
+      "uv": [
+        0.0,
+        0.071289,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.858398
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 101344,
+      "sha256": "6953ed965a4444737e252d8e1821b02c5501459881dfb12d829023bf078b316f",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        36,
+        512,
+        439
+      ],
+      "uv": [
+        0.0,
+        0.072266,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.857422
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    480,
+    412
+  ],
+  "job_id": "retail/lunar-vine-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Lunar Vine · trailing garden"
+  }
+}

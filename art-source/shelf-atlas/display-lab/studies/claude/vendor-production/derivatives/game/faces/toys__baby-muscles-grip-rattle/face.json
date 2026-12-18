@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "BABY MUSCLES",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "7252147014ba9e2bbf431e3994e0ffcd79351c6f1f62ea63378bd695a1df356e",
+    "bytes": 798455,
+    "width": 666,
+    "height": 890,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:27Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 101636,
+      "sha256": "0b7e05e6c06ba880d153730f626302c74d29e491fdd1085ea5d4ca5ebe93ecd3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        129,
+        0,
+        766,
+        1024
+      ],
+      "uv": [
+        0.125977,
+        0.0,
+        0.874023,
+        1.0
+      ],
+      "aspect_h_over_w": 1.336815
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 962505,
+      "sha256": "e2de1e0189ff045e859d41341fa332698c4ca2ed9f3fcab8537e6e874b71b3a1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        129,
+        0,
+        766,
+        1024
+      ],
+      "uv": [
+        0.125977,
+        0.0,
+        0.874023,
+        1.0
+      ],
+      "aspect_h_over_w": 1.336815
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 36176,
+      "sha256": "fceab159f55f24150b34cadb344d034a7e6e17674327915c6131dc3a97922d00",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        64,
+        0,
+        383,
+        512
+      ],
+      "uv": [
+        0.125,
+        0.0,
+        0.873047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.336815
+    }
+  ],
+  "job_id": "toys/baby-muscles-grip-rattle",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": null
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "job_id": "studies/nightcrawler-field-lamp",
+ "status": "ready",
+ "worker": "F4",
+ "template": "blister",
+ "package_format_spec": "carton",
+ "package_mm": [
+  200,
+  315,
+  200
+ ],
+ "package_mm_spec": "200x315x200",
+ "fixture": "Bay 37 Adventure Club (wall)",
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#23132e",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/face.png",
+   "sha256": "bbc830ab2b376e25f89d82e9e7d91c0d6bc7f58c629d2d0cc48916927f316f5d",
+   "px": [
+    991,
+    1505
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "spec says carton; the face is a hanging blister card, so blister template; bubble plan omitted",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ],
+ "copy": {
+  "blurb": "Switch on the pocket lamp and slide the search card to find what hides after dark.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 200×315×200 game mm",
+  "report": {
+   "job_id": "studies/nightcrawler-field-lamp",
+   "template": "blister",
+   "removed": 13,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "hang"
+     ],
+     "column_mm": 190
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 5.0425,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__nightcrawler-field-lamp --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

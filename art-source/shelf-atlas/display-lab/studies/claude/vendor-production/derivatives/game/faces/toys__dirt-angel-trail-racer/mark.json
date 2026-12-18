@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Dirt Angel 14",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "6fbb9f826dde066e4da52a1cd49e5394b7c12391914fda7a0c99f50cca91287b",
+    "bytes": 593617,
+    "width": 1125,
+    "height": 219,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:47Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 91510,
+      "sha256": "bbf5effae486a7648e102c9cab270199a1d726ec4a1908406c03f7f43c32fffe",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        28,
+        1024,
+        199
+      ],
+      "uv": [
+        0.0,
+        0.113281,
+        1.0,
+        0.890625
+      ],
+      "aspect_h_over_w": 0.194336
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 417681,
+      "sha256": "bff9bc07c2887f964ac05f44da6bdc32b9fde876219678d387352c03b9b8115a",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        28,
+        1024,
+        199
+      ],
+      "uv": [
+        0.0,
+        0.113281,
+        1.0,
+        0.890625
+      ],
+      "aspect_h_over_w": 0.194336
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 33468,
+      "sha256": "cd955363b221eeefa487fee80b9249b5a099553eb7bd4c4fb2457b9e07da6ddb",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        14,
+        512,
+        100
+      ],
+      "uv": [
+        0.0,
+        0.109375,
+        1.0,
+        0.890625
+      ],
+      "aspect_h_over_w": 0.195312
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1125,
+    219
+  ],
+  "job_id": "toys/dirt-angel-trail-racer",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "note": null
+  }
+}

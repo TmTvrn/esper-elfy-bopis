@@ -1,0 +1,19 @@
+{
+ "font": "Caladea",
+ "weight": 400,
+ "fill": "#f6f3ee",
+ "badge": {
+  "shape": "rect",
+  "fill": "#1d1c1f"
+ },
+ "padding": 30,
+ "lines": [
+  {
+   "text": "Licoria",
+   "case": "upper",
+   "size": 110,
+   "tracking": 0.28
+  }
+ ],
+ "name": "type"
+}

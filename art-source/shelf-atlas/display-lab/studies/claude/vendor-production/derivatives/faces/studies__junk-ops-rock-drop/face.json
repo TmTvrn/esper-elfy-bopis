@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/junk-ops-rock-drop",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.txt",
+  "output_px": [
+    1454,
+    938
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Rock Drop",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "crop_quad": [
+    [
+      41,
+      44
+    ],
+    [
+      1494,
+      45
+    ],
+    [
+      1494,
+      983
+    ],
+    [
+      39,
+      981
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the landscape carton corners; alpha from tools/cutout.py flat mode warped with it"
+}

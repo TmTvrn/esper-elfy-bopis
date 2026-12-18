@@ -1,0 +1,62 @@
+{
+ "canvas": [
+  760,
+  230
+ ],
+ "lines": [
+  {
+   "text": "Zoom",
+   "x": 30,
+   "y": 130,
+   "size": 150,
+   "fill": "#2f86ff",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#06142e",
+    "width": 5
+   }
+  },
+  {
+   "text": "kin",
+   "x": 452.4,
+   "y": 130,
+   "size": 150,
+   "fill": "#ff6a12",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#06142e",
+    "width": 5
+   }
+  },
+  {
+   "text": "HOVER SCOOTER",
+   "x": 34,
+   "y": 200,
+   "size": 36,
+   "fill": "#b9c8e8",
+   "font": "Inter Display",
+   "weight": 600,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "tracking": 0.32
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Blue Zoom, orange kin as one forward-slanted word. Product line from queue title (master has none). Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Hover scooter",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.txt"
+ },
+ "background": "#03060f",
+ "name": "type"
+}

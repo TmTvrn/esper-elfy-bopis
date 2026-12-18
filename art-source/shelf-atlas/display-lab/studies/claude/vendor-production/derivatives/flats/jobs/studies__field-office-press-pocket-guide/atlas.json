@@ -1,0 +1,228 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/dieline.json",
+   "sha256": "89c98d9f596d8d29892bb8de8b70df27c8f7ae3d0bfa2bd546a0bc3175e2c59c",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/flat.svg",
+   "sha256": "f12fad47029b3c793002ca11a68a41cf2b1ca934461466877baa3d6c0a93ebbb",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/face.png",
+   "sha256": "d02e35e40734befabf0c95f3ec5f3fc5941dd173f3f1c119d95b4e93c171e417",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8e3ea43c3203c8e8c558b4a1583eee27b88534dcc7553d877a1f5a0f65968455",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.8367,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.837 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    117,
+    1284
+   ],
+   "size_mm": [
+    20,
+    220
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.061035,
+    0.630859
+   ],
+   "uv_gl": [
+    0.003906,
+    0.369141,
+    0.061035,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    141,
+    8,
+    875,
+    1284
+   ],
+   "size_mm": [
+    150,
+    220
+   ],
+   "uv": [
+    0.068848,
+    0.003906,
+    0.496094,
+    0.630859
+   ],
+   "uv_gl": [
+    0.068848,
+    0.369141,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    117,
+    1284
+   ],
+   "size_mm": [
+    20,
+    220
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.561035,
+    0.630859
+   ],
+   "uv_gl": [
+    0.503906,
+    0.369141,
+    0.561035,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1165,
+    8,
+    875,
+    1284
+   ],
+   "size_mm": [
+    150,
+    220
+   ],
+   "uv": [
+    0.568848,
+    0.003906,
+    0.996094,
+    0.630859
+   ],
+   "uv_gl": [
+    0.568848,
+    0.369141,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1308,
+    875,
+    117
+   ],
+   "size_mm": [
+    150,
+    20
+   ],
+   "uv": [
+    0.003906,
+    0.638672,
+    0.431152,
+    0.695801
+   ],
+   "uv_gl": [
+    0.003906,
+    0.304199,
+    0.431152,
+    0.361328
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    899,
+    1308,
+    875,
+    117
+   ],
+   "size_mm": [
+    150,
+    20
+   ],
+   "uv": [
+    0.438965,
+    0.638672,
+    0.866211,
+    0.695801
+   ],
+   "uv_gl": [
+    0.438965,
+    0.304199,
+    0.866211,
+    0.361328
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 150,
+   "H": 220,
+   "D": 20,
+   "glue": 9.0,
+   "tuck": 10.0,
+   "dust": 14.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:37:15Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

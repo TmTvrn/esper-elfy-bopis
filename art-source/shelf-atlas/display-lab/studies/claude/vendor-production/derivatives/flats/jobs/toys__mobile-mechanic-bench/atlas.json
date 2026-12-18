@@ -1,0 +1,227 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.svg",
+   "sha256": "7ce1c055c53f145a9f9bfc2f89f012c34d7a0e11e2d3bdfc002bb2e03fc448a9",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/face.png",
+   "sha256": "e5a70fb64e7d01ff8b1851dddfcb157482ca792d9846ed73099d012af069f864",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+   "note": "master image; on codex/vendor-production only"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "27f7e1fe5f15965e79dfeedd907bd91dbcc0fb939f82b35cfa0f5cfbab0ac09b",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.5212,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.521 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    403,
+    756
+   ],
+   "size_mm": [
+    160.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.200684,
+    0.373047
+   ],
+   "uv_gl": [
+    0.003906,
+    0.626953,
+    0.200684,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    427,
+    8,
+    1008,
+    756
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.208496,
+    0.003906,
+    0.700684,
+    0.373047
+   ],
+   "uv_gl": [
+    0.208496,
+    0.626953,
+    0.700684,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1451,
+    8,
+    403,
+    756
+   ],
+   "size_mm": [
+    160.0,
+    300.0
+   ],
+   "uv": [
+    0.708496,
+    0.003906,
+    0.905273,
+    0.373047
+   ],
+   "uv_gl": [
+    0.708496,
+    0.626953,
+    0.905273,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    780,
+    1008,
+    756
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.380859,
+    0.496094,
+    0.75
+   ],
+   "uv_gl": [
+    0.003906,
+    0.25,
+    0.496094,
+    0.619141
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    780,
+    1008,
+    403
+   ],
+   "size_mm": [
+    400.0,
+    160.0
+   ],
+   "uv": [
+    0.503906,
+    0.380859,
+    0.996094,
+    0.577637
+   ],
+   "uv_gl": [
+    0.503906,
+    0.422363,
+    0.996094,
+    0.619141
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1552,
+    1008,
+    403
+   ],
+   "size_mm": [
+    400.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.757812,
+    0.496094,
+    0.95459
+   ],
+   "uv_gl": [
+    0.003906,
+    0.04541,
+    0.496094,
+    0.242188
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 300.0,
+   "D": 160.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 112.0,
+   "window": "168.0,57.4,196.0,131.9",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json#dieline",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:38:49Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

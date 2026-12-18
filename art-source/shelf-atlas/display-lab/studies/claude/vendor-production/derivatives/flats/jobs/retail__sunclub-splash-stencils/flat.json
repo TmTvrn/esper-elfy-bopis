@@ -1,0 +1,203 @@
+{
+ "job_id": "retail/sunclub-splash-stencils",
+ "title": "Splash stencils",
+ "board": "water",
+ "status": "ready",
+ "worker": "F2",
+ "template": "blister",
+ "package_format": "blister",
+ "package_mm": [
+  220.0,
+  300.0,
+  40.0
+ ],
+ "dieline": {
+  "template": "blister",
+  "params": {
+   "W": 220.0,
+   "H": 300.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   516.4,
+   368.27
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     0,
+     0,
+     220.0,
+     300.0
+    ],
+    "bleed_rect": [
+     -3,
+     -3,
+     226.0,
+     306.0
+    ],
+    "safe_rect": [
+     5,
+     5,
+     210.0,
+     290.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     266.4,
+     0,
+     220.0,
+     300.0
+    ],
+    "bleed_rect": [
+     263.4,
+     -3,
+     226.0,
+     306.0
+    ],
+    "safe_rect": [
+     271.4,
+     5,
+     210.0,
+     290.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [],
+  "hang": [
+   {
+    "name": "euro_slot",
+    "bbox": [
+     94.0,
+     6.8,
+     32.0,
+     11.7
+    ]
+   },
+   {
+    "name": "euro_slot_back",
+    "bbox": [
+     360.4,
+     6.8,
+     32.0,
+     11.7
+    ]
+   }
+  ],
+  "guides": [],
+  "cut_length_mm": 2208.57,
+  "crease_length_mm": 0,
+  "notes": [
+   "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+   "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "blister(220.0,300.0,40.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "cover",
+  "mode": "front",
+  "flood": null
+ },
+ "dominant_colour": "#f4be89",
+ "edge_colour": "#fcba7f",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+   "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+   "px": [
+    864,
+    1152
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/type.svg",
+  "sha256": "81d2467074133d1420a999ed4e7a2def20e02a4473be1d380c0d09eb361ef550",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "516 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [],
+ "copy": {
+  "blurb": "Dip the sponge, press the stencil and splash shapes across the path. Thirty designs to try outside.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 220×300×40 game mm",
+  "report": {
+   "job_id": "retail/sunclub-splash-stencils",
+   "template": "blister",
+   "removed": 13,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "hang"
+     ],
+     "column_mm": 210.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 4.5841,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+}

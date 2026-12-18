@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Monster Maker · The Gloop Lab workshop</title>
+<!--LICENSE-->
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#190e30;--paper:#fff5dc;--mint:#83ffdf;--pale:#cdbbdd;--light:#44305e}
+body{margin:0;background:#190d2b;color:var(--paper);font:600 clamp(15px,1.22vw,22px)/1.35 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;--accent:#ffaf4f;--wash:color-mix(in srgb,var(--accent) 13%,transparent)}
+h1,h2,p{margin:0}
+button{cursor:pointer;border:0;font:inherit;color:inherit;background:none;padding:0;line-height:1.1;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,canvas:focus-visible{outline:3px solid white;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(2px)}
+button svg{width:1.4em;height:1.4em;flex:none}
+svg{vertical-align:middle}
+.sprite,.a11y{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(100%)}
+main{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.8vh,24px);width:min(100%,172vh);height:100vh;height:100dvh;max-width:100%;min-height:348px;padding:clamp(16px,3vh,44px) 3vw;overflow:hidden;margin:auto}
+main:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 50% 68% at 68% 46%,var(--wash),transparent),radial-gradient(ellipse at 38% 49%,#38205300 39%,#190d2b 69%),radial-gradient(#af83e017 1.5px,transparent 1.5px) 0 0/22px 22px}
+header,nav,.word,.tools,.inspect,.cue{display:flex;align-items:center}
+header{justify-content:space-between;gap:1em}
+.word{gap:.48em;font-size:clamp(21px,min(2.75vw,4.65vh),49px);line-height:.94;letter-spacing:-.065em;font-weight:1000;white-space:nowrap}
+.word svg{width:1.76em;height:1.56em}
+.word em{color:var(--mint);font-style:normal}
+.tools{gap:.5em}
+.tools button,.inspect button,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:.52em;border:1.5px solid #71518e;background:#281540b0;border-radius:2em;min-height:44px;padding:.65em 1em;font-size:.85em;font-weight:750;white-space:nowrap}
+.tools button[aria-pressed=true]{background:#184245;color:#aeffe7;border-color:#5cc7ab}
+.tools button[aria-pressed=true] .mute,.tools button[aria-pressed=false] .live{display:none}
+#work{min-height:0;display:grid;grid-template-columns:36fr 64fr;align-items:stretch}
+#copy{position:relative;display:flex;flex-direction:column;place-content:center;align-items:flex-start;margin-left:min(2.65vw,3vh);gap:clamp(8px,1.9vh,24px)}
+.eyebrow,#tag{color:var(--accent);font-size:.78em;text-transform:uppercase;letter-spacing:.15em;font-weight:950}
+.eyebrow:before{content:"";width:1.7em;height:3px;display:inline-block;vertical-align:middle;margin-right:.7em;background:var(--accent);border-radius:2px}
+h2{font-size:clamp(27px,min(3.25vw,5vh),66px);letter-spacing:-.05em;line-height:1.05;color:var(--paper);font-weight:950}
+#brand{width:100%;height:min(18.8vh,16.1vw);max-width:98%;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 7px #10041ac7)}
+#desc{color:#e2d4ee;max-width:32ch;line-height:1.49}
+#actions{display:flex;flex-direction:column;gap:clamp(10px,2.1vh,24px);align-items:flex-start;width:100%;margin-top:.65em}
+#play{display:flex;gap:.58em;align-items:center;justify-content:center;min-height:54px;font-size:1.13em;font-weight:950;color:var(--ink);background:var(--accent);padding:.78em 1.2em;box-shadow:inset 0 3px 0 #ffffff5c,0 .27em 0 color-mix(in srgb,var(--accent),#261335 48%),0 9px 20px #05010c50;border-radius:2em;touch-action:none;user-select:none}
+#play[aria-busy=true]{transform:translateY(.18em);box-shadow:inset 0 2px 2px #1a071938,0 .09em color-mix(in srgb,var(--accent),#261335 48%)}
+#play svg{width:1.3em;height:1.3em}
+#swap{display:flex;align-items:center;gap:.68em}
+#color svg{width:1.12em;height:1.12em}
+#inspect,#color{border-color:transparent;background:transparent;color:#ede0f7;padding-inline:.25em}
+#inspect svg,#color svg{color:var(--accent)}
+#stage{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+#dome{position:relative;isolation:isolate}
+#dome:before,#dome:after{content:"";position:absolute;inset:8% auto auto 50%;height:84%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);z-index:-1}
+#dome:before{background:radial-gradient(circle,#ffffff09 0%,var(--wash) 55%,var(--wash) 69%,transparent 70%);border:2px solid var(--wash);box-shadow:0 0 0 7px #1c0e2a3a,0 0 0 8px var(--wash)}
+#dome:after{inset:3.5% auto auto 50%;height:93%;border:3px dashed var(--wash);mask-image:linear-gradient(transparent,#000 40%,#000 62%,transparent)}
+#view{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-3px;user-select:none;border-radius:17px}
+#view:active{cursor:grabbing}
+.glow{position:absolute;pointer-events:none;top:18%;left:18%;height:8%;aspect-ratio:1;color:var(--accent);filter:drop-shadow(0 0 .65em var(--accent));opacity:.85;z-index:-1}
+.g2{top:65%;left:85%;transform:scale(.7)}
+.g3{top:25%;left:78%;transform:scale(.44)}
+.inspect{justify-content:center;gap:.46em;min-height:44px}
+.inspect button{color:#e9ddfa;min-width:44px}
+#hint{color:#dcc9ec;font-size:.84em;margin-right:.5em;display:flex;gap:.45em;align-items:center}
+#hint svg{height:1.45em;width:1.45em;color:var(--accent)}
+#ticket{font-size:.85em;color:var(--mint);font-weight:800;text-align:center;margin-bottom:clamp(8px,1.5vh,20px)}
+nav{gap:clamp(7px,1.15vw,18px);margin:0 2vw}
+.card{display:flex;align-items:center;position:relative;justify-content:center;gap:.65em;padding:.6em .45em;flex:1;min-width:0;min-height:clamp(64px,9vh,110px);border:2px solid #583c72;background:#2d1943;border-radius:1.25em;font-weight:850;color:#f3e9f8;box-shadow:0 4px #0d041ddd}
+.card>svg{height:clamp(36px,min(4.7vw,7vh),78px);width:clamp(36px,min(4.7vw,7vh),78px);filter:drop-shadow(0 3px 1px #190c2f)}
+.card[aria-pressed=true]{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+.card[data-done=yes]:after{content:"✓";display:grid;place-items:center;position:absolute;top:-.42em;right:-.26em;height:1.49em;width:1.49em;border-radius:50%;background:var(--mint);color:var(--ink);font-size:.9em;box-shadow:0 0 0 3px var(--ink)}
+.card:disabled{color:#c2aecf;border-style:dashed}
+.card:disabled>svg{filter:grayscale(1);opacity:.65}
+.card:disabled .ready,.card:enabled .locked{display:none}
+.card[data-new=yes]:not([aria-pressed=true]){border-color:var(--mint);color:var(--mint)}
+@media(hover:hover){
+ button:hover:enabled{border-color:var(--accent);filter:brightness(1.12)}
+ #inspect:hover:enabled,#color:hover:enabled{border-color:transparent;color:var(--accent)}
+}
+#fail{position:absolute;inset:15% 8%;font-size:1.1em;text-align:center;background:var(--ink);padding:2em}
+@media(max-height:660px) and (min-aspect-ratio:11/10){
+ main{min-height:287px;width:min(100%,228vh);padding:1.6vh 2.5vw;gap:5px}
+ #copy{margin-left:1.5vw;gap:1.3vh}
+ #brand{height:16vh}
+ #desc{font-size:.95em;line-height:1.35}
+ #actions{gap:1.4vh;margin-top:.2em}
+ #play{min-height:45px;font-size:1em;padding:.6em 1em}
+ .tools button,.inspect button,.ghost{padding:.38em .65em;font-size:.82em}
+ .card{min-height:52px;border-radius:16px;padding:.33em}
+ nav{margin:0 .5vw}
+ #ticket{margin-bottom:4px}
+}
+@media(max-height:490px) and (min-aspect-ratio:11/10){
+ main{padding:1.25vh 2vw;gap:1vh}
+ #work{grid-template-columns:44fr 56fr}
+ #copy{gap:1.2vh}
+ #brand,.eyebrow{display:none!important}
+ #name{display:block!important;font-size:min(3.55vw,6.7vh)}
+ #actions{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:.75em;margin-top:.28em}
+ #play{padding:.5em .69em;font-size:.91em;min-height:42px}
+ #inspect,#color{font-size:.84em}
+ #desc{font-size:clamp(12px,3.25vh,15px)}
+ .tools button,.inspect button,.ghost{min-height:38px}
+ #ticket{font-size:.79em}
+ .inspect{min-height:36px}
+ .card{gap:.4em;font-size:.86em;min-height:44px}
+ .card>svg{height:31px;width:31px}
+}
+@media(max-aspect-ratio:11/10),(max-width:610px) and (min-height:491px){
+ body{font-size:clamp(14px,2.32vw,19px)}
+ main{min-height:490px;width:min(100%,84vh);padding:1.9vh 3.45vw 2.2vh;gap:1.65vh}
+ main:before{background:radial-gradient(ellipse 75% 53% at 50% 32%,var(--wash),transparent)}
+ #work{display:flex;flex-direction:column-reverse;gap:1vh}
+ #stage{flex:1}
+ #dome:before,#dome:after{max-width:85vw;height:auto;max-height:100%;width:auto}
+ #dome:before{height:min(84%,77vw)}
+ #dome:after{height:min(93%,85vw)}
+ #copy{text-align:center;align-items:center;margin:0;gap:.62vh}
+ .word{font-size:clamp(18px,4.38vw,31px)}
+ header{gap:.4em}
+ .tools{gap:.43em}
+ .tools button{padding:0;width:44px}
+ .tools button svg{width:1.7em;height:1.7em}
+ .tools span,.eyebrow,#brand{display:none!important}
+ #name{display:block!important;font-size:clamp(23px,min(6.45vw,4.4vh),46px)}
+ #desc{max-width:40ch;font-size:.98em;line-height:1.37;text-wrap:balance;min-height:2.71em}
+ #actions{flex-direction:row;justify-content:center;align-items:center;gap:.95em;margin:.42em 0}
+ #play{min-height:46px;padding:.65em .96em;font-size:1em}
+ .inspect button{background:#20133299;min-height:42px}
+ #hint{font-size:.89em}
+ nav{gap:2.2vw;margin:0}
+ .card{flex-direction:column;gap:.28em;border-radius:1.05em;padding:.53em 0;min-height:63px;font-size:.89em}
+ .card>svg{height:min(6.7vh,10vw);width:min(6.7vh,10vw)}
+ #ticket{margin-bottom:1.2vh;text-wrap:balance}
+}
+@media(max-width:690px),(max-height:370px){
+ #play svg,#inspect svg,#hint svg{display:none}
+ #swap{gap:.5em}
+ #color{font-size:.84em}
+ .tools button{padding:0;width:42px}
+ .tools button span{display:none}
+ .word{font-size:clamp(16px,4.2vw,22px)}
+ #hint{font-size:.8em;margin:0}
+ #play{font-size:.93em}
+ #actions{gap:.5em}
+ .inspect button{padding:.42em .67em}
+}
+@media(max-width:365px) and (max-aspect-ratio:11/10),(max-height:645px) and (max-aspect-ratio:11/10){
+ main{gap:1.1vh;padding-block:1.1vh}
+ #desc{font-size:.91em}
+ .card{padding:.36em 0;font-size:.8em;min-height:48px}
+ .card>svg{height:27px;width:27px}
+ #ticket{font-size:.8em}
+ #name{font-size:22px}
+ .tools button,.inspect button{min-height:38px}
+ #actions{margin:0}
+}
+@media(max-height:332px) and (min-aspect-ratio:11/10){
+ main{min-height:241px;width:96vw}
+ #hint,.card svg{display:none}
+ #desc{font-size:12px}
+ #name{font-size:18px}
+ #actions{gap:.5em}
+ #play,#inspect,#color{font-size:.84em}
+ #play{min-height:37px}
+ .inspect button{min-height:34px}
+}
+</style>
+</head>
+<body data-mode="play">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <symbol id="eye" viewBox="0 0 68 58">
+  <path fill="#7affdd" d="M6 30Q3 17 13 19L20 23Q11 5 22 7Q28 7 33 19Q33 0 42 3Q51 5 45 20Q59 5 62 16Q63 21 55 27Q69 25 65 35Q63 39 56 40Q50 59 29 55Q5 53 6 30"/>
+  <ellipse cx="32" cy="34" rx="20" ry="16" fill="#2e1950"/>
+  <ellipse cx="34" cy="34" rx="13" ry="13" fill="#fff4ce"/>
+  <circle cx="36" cy="34" r="9" fill="#ec633e"/><circle cx="36" cy="34" r="6.5" fill="#21122f"/><circle cx="32" cy="30" r="3" fill="#fff"/>
+ </symbol>
+ <symbol id="spark" viewBox="0 0 50 50"><path fill="currentColor" d="M24 0Q25 23 48 24Q25 26 24 49Q22 26 1 24Q22 23 24 0"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 4L3 9L9 12M3 9C5 3 21 3 21 12S6 21 4 16M12 9V14"/>
+ </g></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6L12 2L21 6V17L12 22L3 17ZM3 6L12 11L21 6M12 11V22M7.5 4L16.5 8.5"/></symbol>
+ <symbol id="push" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 1 9 3L21 10Q23 12 21 14L9 21Q6 23 6 20Z"/></symbol>
+ <symbol id="a" viewBox="0 0 60 60">
+  <path fill="#238fff" d="M22 22Q7 17 12 10Q16 5 23 13Q22 2 29 2Q37 2 36 13Q44 6 47 11Q51 16 39 22"/>
+  <path fill="#ff9221" d="M3 52L15 24Q19 16 30 16Q41 16 45 24L57 52Q59 58 45 58Q39 58 37 51Q30 40 23 51Q22 58 15 58Q1 58 3 52"/>
+  <circle cx="30" cy="31" r="11" fill="#80282b"/><circle cx="30" cy="31" r="9" fill="#b4d017"/><circle cx="30" cy="31" r="6.5" fill="#231737"/><circle cx="27" cy="28" r="2.6" fill="#fff"/>
+  <path d="M19 30Q20 18 30 19Q40 19 41 30" fill="#ffaf32"/>
+  <g fill="#ffde65"><circle cx="15" cy="35" r="3"/><circle cx="11" cy="41" r="2"/><circle cx="43" cy="25" r="2"/></g>
+ </symbol>
+ <symbol id="coil" viewBox="0 0 60 60">
+  <circle cx="30" cy="30" r="28" fill="#ffe8ba"/><circle cx="30" cy="30" r="23" fill="#0c9a8b"/>
+  <path fill="none" stroke="#ff77a9" stroke-width="6" stroke-linecap="round" d="M31 28C25 26 23 37 32 37C46 36 44 17 30 17C10 17 10 45 29 46Q39 48 52 36"/>
+ </symbol>
+ <symbol id="cup" viewBox="0 0 60 60">
+  <path fill="#7ec21d" d="M3 21L55 21L38 44L42 52Q51 58 31 58Q11 58 19 53L23 44Z"/>
+  <ellipse cx="29" cy="23" rx="27" ry="9" fill="#236451"/>
+  <g fill="#fff3bd"><circle cx="18" cy="19" r="9"/><circle cx="31" cy="12" r="10"/><circle cx="43" cy="21" r="10"/></g>
+  <g fill="#19142b"><circle cx="19" cy="20" r="6"/><circle cx="31" cy="13" r="7"/><circle cx="42" cy="22" r="7"/></g>
+  <g fill="white"><circle cx="17" cy="17" r="2.5"/><circle cx="29" cy="10" r="3"/><circle cx="40" cy="19" r="3"/></g>
+  <path fill="none" stroke="#d4f838" stroke-width="6" stroke-linecap="round" d="M5 22Q8 34 15 30Q20 27 23 34Q29 39 34 33Q41 29 46 31Q51 33 55 23"/>
+ </symbol>
+ <symbol id="mix" viewBox="0 0 60 60"><g stroke-width="5" stroke-linecap="round" fill="none"><path stroke="#50eddb" d="M10 12C-9 34 44 15 45 47M8 25L10 12L23 14"/><path stroke="#f79bc7" d="M50 48Q33 49 29 37Q16 17 14 44M50 48L42 36M50 48L39 55"/></g><circle cx="45" cy="13" r="10" fill="#fff4d3"/><circle cx="46" cy="13" r="6" fill="#372358"/></symbol>
+ <symbol id="lock" viewBox="0 0 60 60"><path fill="none" stroke="currentColor" stroke-width="5" d="M16 26V19C16 1 44 1 44 19V26"/><rect x="9" y="23" width="42" height="31" rx="9" fill="currentColor"/><circle cx="30" cy="36" r="6" fill="#30163b"/><path d="M30 36V44" stroke="#30163b" stroke-width="5"/></symbol>
+</defs></svg>
+<main id="lab">
+ <header>
+  <h1 class="word"><svg aria-hidden="true"><use href="#eye"/></svg><span>Monster <em>Maker</em></span></h1>
+  <div class="tools">
+   <button id="motion" aria-label="Less motion" title="Less motion" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path class="mute" d="M3 7H10M5 12H8M3 17H10"/><circle cx="16" cy="12" r="5"/><path class="live" d="M3 3L21 21"/></svg><span>Less motion</span>
+   </button>
+   <button id="sound" aria-label="Sound" title="Sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9H7L12 4V20L7 15H3Z"/><path class="live" d="M16 8Q20 12 16 16M19 4Q25 12 19 20"/><path class="mute" d="M16 9L22 15M16 15L22 9"/></svg><span>Sound</span>
+   </button>
+  </div>
+ </header>
+ <section id="work" aria-labelledby="name">
+  <div id="copy">
+   <p id="tag" class="eyebrow"></p>
+   <canvas id="brand" aria-hidden="true"></canvas>
+   <h2 id="name"></h2>
+   <p id="desc" aria-live="polite"></p>
+   <div id="actions">
+    <button id="play"><svg aria-hidden="true"><use id="play-icon" href="#push"/></svg><span id="do"></span></button>
+    <div id="swap"><button id="inspect" class="ghost"><svg aria-hidden="true"><use id="inspect-icon" href="#box"/></svg><span id="label"></span></button>
+     <button id="color" class="ghost" hidden><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1Q19 11 19 15A9 9 0 0 1 1 15Q1 11 10 1" fill="currentColor"/><circle cx="7" cy="14" r="2" fill="#fff"/></svg>Dye</button>
+    </div>
+   </div>
+  </div>
+  <div id="stage">
+   <div id="dome">
+    <svg class="glow" aria-hidden="true"><use href="#spark"/></svg><svg class="glow g2" aria-hidden="true"><use href="#spark"/></svg><svg class="glow g3" aria-hidden="true"><use href="#spark"/></svg>
+    <canvas id="view" tabindex="0" aria-label="Turn the toy with the arrow keys or drag. Tap the toy or press E to play."></canvas>
+    <div id="fail" hidden></div>
+   </div>
+   <div class="inspect">
+    <span id="hint"><svg aria-hidden="true"><use href="#turn"/></svg> Drag to turn</span>
+    <button id="front">Front</button>
+    <button id="back">Back</button>
+    <button id="high">Top</button>
+   </div>
+  </div>
+ </section>
+ <footer>
+  <p id="ticket" aria-live="polite"></p>
+  <nav aria-label="Workshop benches">
+   <button class="card" aria-label="1. Mutation Station" aria-pressed="true"><svg aria-hidden="true"><use href="#a"/></svg>Crest</button>
+   <button class="card" aria-label="2. Mondomold" aria-pressed="false"><svg aria-hidden="true"><use href="#coil"/></svg>Dough</button>
+   <button class="card" aria-label="3. Swamp Club" aria-pressed="false"><svg aria-hidden="true"><use href="#cup"/></svg>Dew</button>
+   <button id="bonus" class="card" aria-label="4. Mix the three toys" aria-pressed="false" disabled><svg class="locked" aria-hidden="true"><use href="#lock"/></svg><svg class="ready" aria-hidden="true"><use href="#mix"/></svg>Mix</button>
+  </nav>
+ </footer>
+</main>
+<script>/*TOY*/</script>
+</body>
+</html>

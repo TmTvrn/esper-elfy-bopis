@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2645.00mm" height="1149.75mm" viewBox="-15.00 -15.00 2645.00 1149.75">
+<title>gear/zoomkin-hover-scooter · Hover scooter</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="2645.00" height="1149.75" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="312.00,1043.00 314.89,752.00 316.98,793.50 201.03,953.00 13.01,953.00 12.01,741.34 -3.00,727.84 -3.00,352.16 12.03,338.64 13.02,286.50 128.97,127.00 316.99,127.00 317.99,337.00 1312.01,337.00 1313.01,127.00 1501.03,127.00 1616.98,286.50 1614.89,328.00 1612.00,36.98 1613.50,36.99 1613.50,31.85 1614.16,25.17 1616.15,18.60 1619.39,12.55 1623.74,7.24 1629.05,2.89 1635.10,-0.35 1641.67,-2.34 1648.35,-3.00 2581.65,-3.00 2588.33,-2.34 2594.90,-0.35 2600.95,2.89 2606.26,7.24 2610.61,12.55 2613.85,18.60 2615.84,25.17 2616.50,31.85 2616.50,37.00 2618.00,37.00 2618.00,743.00 1617.99,743.00 1616.99,953.00 1428.97,953.00 1313.02,793.50 1315.11,752.00 1318.00,1043.00 1316.50,1043.00 1316.50,1048.15 1315.84,1054.83 1313.85,1061.40 1310.61,1067.45 1306.26,1072.76 1300.95,1077.11 1294.90,1080.35 1288.33,1082.34 1281.65,1083.00 348.35,1083.00 341.67,1082.34 335.10,1080.35 329.05,1077.11 323.74,1072.76 319.39,1067.45 316.15,1061.40 314.16,1054.83 313.50,1048.15 313.50,1043.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:1.3225" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="300.00" height="400.00" /></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="1000.00" height="400.00" /></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="300.00" height="400.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="1000.00" height="400.00" /></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="1000.00" height="300.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="997.00" height="40.00" /></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="1000.00" height="300.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="997.00" height="40.00" /></clipPath></defs>
+<polygon points="312.00,1043.00 314.89,752.00 316.98,793.50 201.03,953.00 13.01,953.00 12.01,741.34 -3.00,727.84 -3.00,352.16 12.03,338.64 13.02,286.50 128.97,127.00 316.99,127.00 317.99,337.00 1312.01,337.00 1313.01,127.00 1501.03,127.00 1616.98,286.50 1614.89,328.00 1612.00,36.98 1613.50,36.99 1613.50,31.85 1614.16,25.17 1616.15,18.60 1619.39,12.55 1623.74,7.24 1629.05,2.89 1635.10,-0.35 1641.67,-2.34 1648.35,-3.00 2581.65,-3.00 2588.33,-2.34 2594.90,-0.35 2600.95,2.89 2606.26,7.24 2610.61,12.55 2613.85,18.60 2615.84,25.17 2616.50,31.85 2616.50,37.00 2618.00,37.00 2618.00,743.00 1617.99,743.00 1616.99,953.00 1428.97,953.00 1313.02,793.50 1315.11,752.00 1318.00,1043.00 1316.50,1043.00 1316.50,1048.15 1315.84,1054.83 1313.85,1061.40 1310.61,1067.45 1306.26,1072.76 1300.95,1077.11 1294.90,1080.35 1288.33,1082.34 1281.65,1083.00 348.35,1083.00 341.67,1082.34 335.10,1080.35 329.05,1077.11 323.74,1072.76 319.39,1067.45 316.15,1061.40 314.16,1054.83 313.50,1048.15 313.50,1043.00" fill="#060919" data-role="bleed-flood" />
+<g id="art-left" data-face="left" data-rot="0" transform="translate(165.000 540.000) rotate(0) translate(-150.000 -200.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="300.00" height="400.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(815.000 540.000) rotate(0) translate(-500.000 -200.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="1000.00" height="400.00" fill="#022645" data-role="flood" /><g data-role="face" data-fit="contain"><image href="../../../faces/gear__zoomkin-hover-scooter/face.png" xlink:href="../../../faces/gear__zoomkin-hover-scooter/face.png" x="100.00" y="0.00" width="800.00" height="400.00" preserveAspectRatio="none" /></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(1465.000 540.000) rotate(0) translate(-150.000 -200.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="300.00" height="400.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(2115.000 540.000) rotate(0) translate(-500.000 -200.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="1000.00" height="400.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(2115.000 190.000) rotate(180) translate(-500.000 -150.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="1000.00" height="300.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(2115.000 20.000) rotate(180) translate(-498.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="997.00" height="40.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(815.000 890.000) rotate(0) translate(-500.000 -150.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="1000.00" height="300.00" fill="#060919" data-role="flood" /></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(815.000 1060.000) rotate(0) translate(-498.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="997.00" height="40.00" fill="#060919" data-role="flood" /></g></g>
+<g id="copy-right" transform="translate(1465.00 540.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-15.19 -15.19 790.37 260.27" x="-123.25" y="-40.59" width="246.50" height="81.17" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__zoomkin-hover-scooter/type.svg">
+
+
+<defs>
+<text id="bc149-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="30" y="130" text-anchor="start" xml:space="preserve">Zoom</text>
+<text id="bc149-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="452.4" y="130" text-anchor="start" xml:space="preserve">kin</text>
+<text id="bc149-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="11.52" x="34" y="200" text-anchor="start" xml:space="preserve">HOVER SCOOTER</text>
+</defs>
+<rect id="bc149-artboard" width="760" height="230" fill="#03060f" />
+
+<g id="bc149-type-line-1-layers"><use xlink:href="#bc149-type-line-1" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc149-type-line-1" fill="#2f86ff" /></g>
+<g id="bc149-type-line-2-layers"><use xlink:href="#bc149-type-line-2" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc149-type-line-2" fill="#ff6a12" /></g>
+<g id="bc149-type-line-3-layers"><use xlink:href="#bc149-type-line-3" fill="#b9c8e8" /></g>
+</svg></g><g id="copy-top" transform="translate(2115.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="-15.19 -15.19 790.37 260.27" x="-308.22" y="-101.50" width="616.45" height="203.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__zoomkin-hover-scooter/type.svg">
+
+
+<defs>
+<text id="bc150-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="30" y="130" text-anchor="start" xml:space="preserve">Zoom</text>
+<text id="bc150-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="452.4" y="130" text-anchor="start" xml:space="preserve">kin</text>
+<text id="bc150-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="11.52" x="34" y="200" text-anchor="start" xml:space="preserve">HOVER SCOOTER</text>
+</defs>
+<rect id="bc150-artboard" width="760" height="230" fill="#03060f" />
+
+<g id="bc150-type-line-1-layers"><use xlink:href="#bc150-type-line-1" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc150-type-line-1" fill="#2f86ff" /></g>
+<g id="bc150-type-line-2-layers"><use xlink:href="#bc150-type-line-2" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc150-type-line-2" fill="#ff6a12" /></g>
+<g id="bc150-type-line-3-layers"><use xlink:href="#bc150-type-line-3" fill="#b9c8e8" /></g>
+</svg></g><g id="copy-bottom" transform="translate(815.00 890.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-15.19 -15.19 790.37 260.27" x="-242.18" y="-134.85" width="484.35" height="159.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__zoomkin-hover-scooter/type.svg">
+
+
+<defs>
+<text id="bc151-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="30" y="130" text-anchor="start" xml:space="preserve">Zoom</text>
+<text id="bc151-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="452.4" y="130" text-anchor="start" xml:space="preserve">kin</text>
+<text id="bc151-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="11.52" x="34" y="200" text-anchor="start" xml:space="preserve">HOVER SCOOTER</text>
+</defs>
+<rect id="bc151-artboard" width="760" height="230" fill="#03060f" />
+
+<g id="bc151-type-line-1-layers"><use xlink:href="#bc151-type-line-1" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc151-type-line-1" fill="#2f86ff" /></g>
+<g id="bc151-type-line-2-layers"><use xlink:href="#bc151-type-line-2" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc151-type-line-2" fill="#ff6a12" /></g>
+<g id="bc151-type-line-3-layers"><use xlink:href="#bc151-type-line-3" fill="#b9c8e8" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 1000×400×300 game mm</tspan></text></g><g id="copy-back" transform="translate(2115.00 540.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-90.09" y="160.85" width="180.19" height="33.15" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc152-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc152-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc152-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc152-study-mark-line-1-layers"><use xlink:href="#bc152-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc152-study-mark-line-2-layers"><use xlink:href="#bc152-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-15.19 -15.19 790.37 260.27" x="-142.12" y="-189.15" width="284.23" height="93.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__zoomkin-hover-scooter/type.svg">
+
+
+<defs>
+<text id="bc153-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="30" y="130" text-anchor="start" xml:space="preserve">Zoom</text>
+<text id="bc153-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="452.4" y="130" text-anchor="start" xml:space="preserve">kin</text>
+<text id="bc153-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="11.52" x="34" y="200" text-anchor="start" xml:space="preserve">HOVER SCOOTER</text>
+</defs>
+<rect id="bc153-artboard" width="760" height="230" fill="#03060f" />
+
+<g id="bc153-type-line-1-layers"><use xlink:href="#bc153-type-line-1" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc153-type-line-1" fill="#2f86ff" /></g>
+<g id="bc153-type-line-2-layers"><use xlink:href="#bc153-type-line-2" fill="#06142e" stroke="#06142e" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc153-type-line-2" fill="#ff6a12" /></g>
+<g id="bc153-type-line-3-layers"><use xlink:href="#bc153-type-line-3" fill="#b9c8e8" /></g>
+</svg><text x="0.00" y="26.52" text-anchor="middle" font-family="Inter, sans-serif" font-size="27.86" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Step on, lean forward and glide. The Zoomkin hover scooter</tspan><tspan x="0.00" dy="34.82">carries you over the floor without a wheel.</tspan></text></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="320.00" y="345.00" width="990.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="1320.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="1620.00" y="345.00" width="990.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="1620.00" y="45.00" width="990.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="1621.50" y="5.00" width="987.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="320.00" y="745.00" width="990.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+  <rect x="321.50" y="1045.00" width="987.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.587;stroke-dasharray:7.935 7.935" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,353.50 15.00,340.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.587" data-name="glue_flap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M1315.00,1040.00 L315.00,1040.00 M1615.00,40.00 L2615.00,40.00 M315.00,740.00 L15.00,740.00 L15.00,340.00 L315.00,340.00 L315.00,740.00 L1315.00,740.00 L1315.00,340.00 L2615.00,340.00 M1615.00,340.00 L1615.00,740.00 L1315.00,740.00" style="fill:none;stroke:#00a651;stroke-width:2.645;stroke-dasharray:21.16 10.58" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M315.00,1040.00 L315.00,740.00 L314.00,792.50 L199.50,950.00 L16.00,950.00 L15.00,740.00 L0.00,726.50 L0.00,353.50 L15.00,340.00 L16.00,287.50 L130.50,130.00 L314.00,130.00 L315.00,340.00 L1315.00,340.00 L1316.00,130.00 L1499.50,130.00 L1614.00,287.50 L1615.00,340.00 L1615.00,40.00 L1616.50,40.01 L1616.50,32.00 L1617.11,25.76 L1618.94,19.75 L1621.89,14.22 L1625.87,9.37 L1630.72,5.39 L1636.25,2.44 L1642.26,0.61 L1648.50,0.00 L2581.50,0.00 L2587.74,0.61 L2593.75,2.44 L2599.28,5.39 L2604.13,9.37 L2608.11,14.22 L2611.06,19.75 L2612.89,25.76 L2613.50,32.00 L2613.50,40.00 L2615.00,40.00 L2615.00,740.00 L1615.00,740.00 L1614.00,950.00 L1430.50,950.00 L1316.00,792.50 L1315.00,740.00 L1315.00,1040.00 L1313.50,1040.00 L1313.50,1048.00 L1312.89,1054.24 L1311.06,1060.25 L1308.11,1065.78 L1304.13,1070.63 L1299.28,1074.61 L1293.75,1077.56 L1287.74,1079.39 L1281.50,1080.00 L348.50,1080.00 L342.26,1079.39 L336.25,1077.56 L330.72,1074.61 L325.87,1070.63 L321.89,1065.78 L318.94,1060.25 L317.11,1054.24 L316.50,1048.00 L316.50,1040.00 L315.00,1040.00 M1615.00,40.00 L1616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:2.645" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1108.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/zoomkin-hover-scooter · Hover scooter</text>
+  <text x="-11.00" y="1119.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=1000.0 H=400.0 D=300.0 glue=15.0 tuck=40.0 dust=210.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1130.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

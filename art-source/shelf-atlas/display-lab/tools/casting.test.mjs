@@ -87,3 +87,23 @@ test('the weather study keeps Stock Still beside the canal and the toy boat',()=
   const cast=rows.filter(r=>r.sites.some(s=>s.key==='front21'))
   assert.deepEqual(cast.map(r=>r.id),['stock_still'])
 })
+
+test('the Manor has one sample and one box per doll, including the night usher',()=>{
+  const dolls=rows.flatMap(r=>r.sites.filter(s=>s.key==='dollhouse'))
+  assert.equal(dolls.length,10)
+  for(const doll of dolls){
+    assert.equal(doll.count,2)
+    assert.equal(doll.pickable,2)
+  }
+})
+
+test('all four Odd Squad pieces have one large sample above matching small stock',()=>{
+  const odd=rows.filter(r=>r.sites.some(s=>s.key==='odd'))
+  assert.equal(odd.length,4)
+  for(const [id,count] of Object.entries({springjeer:3,thumbsquish:4,boggleflop:4,quillbreach:2})){
+    const site=odd.find(r=>r.id===id).sites.find(s=>s.key==='odd')
+    assert.equal(site.count,count,id)
+    assert.equal(site.pickable,count,id)
+    assert.ok(site.max>1,id)
+  }
+})

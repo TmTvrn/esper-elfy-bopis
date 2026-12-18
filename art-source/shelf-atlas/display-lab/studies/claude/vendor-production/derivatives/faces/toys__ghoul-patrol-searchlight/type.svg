@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 581.87 400.52" width="581.87" height="400.52">
+<!-- ghoul-patrol-searchlight · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "ghoul-patrol-searchlight", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="ghoul-patrol-searchlight-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="2.48" x="290.94" y="145.61" text-anchor="middle" xml:space="preserve">GHOUL</text>
+<text id="ghoul-patrol-searchlight-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="290.94" y="278.37" text-anchor="middle" xml:space="preserve">PATROL</text>
+<text id="ghoul-patrol-searchlight-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="15.12" x="290.94" y="330.24" text-anchor="middle" xml:space="preserve">NIGHT SWEEP</text>
+</defs>
+<rect id="badge" x="12" y="12" width="557.87" height="376.52" rx="24" fill="#26222b" stroke="#9be21f" stroke-width="4" stroke-linejoin="round"/>
+<g id="ghoul-patrol-searchlight-line-1-layers"><use xlink:href="#ghoul-patrol-searchlight-line-1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#ghoul-patrol-searchlight-line-1" fill="#f3efe6" stroke="#f3efe6" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="ghoul-patrol-searchlight-line-2-layers"><use xlink:href="#ghoul-patrol-searchlight-line-2" fill="#2a0f3a" stroke="#2a0f3a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#ghoul-patrol-searchlight-line-2" fill="#ff6a1a"/></g>
+<g id="ghoul-patrol-searchlight-line-3-layers"><use xlink:href="#ghoul-patrol-searchlight-line-3" fill="#ffffff"/></g>
+</svg>

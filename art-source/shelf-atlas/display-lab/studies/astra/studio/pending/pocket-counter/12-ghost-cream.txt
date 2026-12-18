@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 12-ghost-cream
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A sweet stacking action toy. A sturdy cream cup with a cinnamon-colored bottom ring, above it three thick pale lilac helical pieces stacking into the softest ice-cream swirl. Tilt the upper piece up just a fraction to show a chunky rounded key fitting into a groove. On the rim a tiny three-dot expression, two eyes and a small open mouth, and the rising contour of the swirl completing a little plump visitor. Name on the front reads “GHOST CREAM” in heavy two-line charcoal lettering. Paint the helix edges like pearly glaze, the cup in soft matte vinyl. Warm side light and clean contact shadows in the joints. No recognizable sheet ghost, cloth, fruit, real ice cream or excess decoration.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ghost-cream/ghost-cream-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/ghost-cream-kiosk.txt

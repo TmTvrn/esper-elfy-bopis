@@ -1,0 +1,18 @@
+ChatGPT Images · original generation
+Job · retail/dead-battery-society-fragrance
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/prism_heddle.jpg
+art-source/shelf-atlas/display-lab/casting/refs/drip_harpist.jpg
+
+Prompt
+Single horizontal 3:2 flat full-bleed fragrance poster for a lively all-ages toy emporium. Preserve the exact tired daydream lean, clothing layers, pose, bottle position and very close crop in reference image two. Entirely recast the figure as a new local nonhuman girl. Make this feel like an editorial studio portrait of a highly detailed tactile creature on an actual set with rough ripped purple and tangerine gig poster paper. Pools of deep almost black aubergine behind the bright sleeves and bottle rim. Direct softbox and a scrape of pink light that brings out the gloss on the glass and the matte surface of her face. Clean composition with the logo at upper left, girl leaning into the middle from lower left, bottle held up at right.
+
+Get her body language right. Both elbows firmly planted on the counter. Her cheek settles heavily into one soft three-pad hand. One folded lobe bulges slightly over that palm, convincing weight. All THREE amber eyes look UP AND TO THE RIGHT under lowered lids, pupils aimed away from camera. Tiny off-center mouth, perfectly unimpressed. The other hand holds a heavy clear faceted plum-pink perfume flacon right beside her face, tilted slightly clockwise. Three padded fingers wrap round the far edge so the front label is clear. Black cap with a hot-pink X. Exactly two long jointed arms total.
+
+Give her a broad horizontal spreading face of ink-violet accordioned living folds, a shallow arc of three glossy amber eyes set in the pleats, no nose, human face or ears. Her fine dark sensory filaments gather high into a messy looped knot, small escaping curls catching rim light. The last two references suggest flexible strand tension and expressive grips only. No animal parts or familiar gray alien features. Match the reference wardrobe carefully. Acid-lime long sleeves scattered with tiny irregular black hearts, worn black stamp near one elbow, overlaid by a washed plum and fuchsia sleeveless top. Visible stretch across the elbow joints, a slouched shoulder seam. Preserve the mismatched tiny dangling jewelry, two slim beaded necklaces and fine gold heart pendant.
+
+Reproduce the supplied glossy stacked “DEAD BATTERY SOCIETY” mark with its six batteries discharging from lime to red, last one tipped over on its side with a pink X at the end of the row. Repeat the same mark on the bottle. No other words, third hand, promotional shapes, buttons, website framing or extra product shots. Output only the finished ad.
+
+Original master · 1536 × 1024 px · native, no upscaling

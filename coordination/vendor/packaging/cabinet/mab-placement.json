@@ -1,0 +1,719 @@
+{
+  "status": "in-game proof, proposed for packaging review",
+  "figure": "Mab Milktooth",
+  "figure_id": "mab_milktooth",
+  "row": "upper",
+  "units": "game mm",
+  "coords": {
+    "top": "x from left edge, y down from top, boxes [x,y,width,height] after rotation",
+    "base": "center line at the lower edge of the PET front (blister) or front wall (carton), y upward, z toward viewer"
+  },
+  "sources": {
+    "dieline": {
+      "path": "studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/mab/blister-dieline.json",
+      "sha256": "4929b760773d229c42bffb7f2340d179f4fafb21ab759fc5fa28751629f4a76a"
+    },
+    "art": {
+      "path": "studies/astra/finishing/grins/split-grins.webp",
+      "sha256": "c64042d0fcfba730e92ff824a529f1f18513e7e14dfcbe29aa15e3332cd35776"
+    },
+    "name": {
+      "path": "studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/mab/front-plate.png",
+      "sha256": "0f7b80994cf3da6155a49aa1b510e821a58841593d688df12eab78863501e628"
+    },
+    "shelf_study": {
+      "path": "studies/astra/local-sculpts/pack-fit/placements.json",
+      "sha256": "b8375b54e17eeb3b26ee9fc6b5daabe85ddb053c85310bb438d6c3a600be7ca9"
+    }
+  },
+  "type": "blister",
+  "card_mm": [
+    658.67,
+    735
+  ],
+  "shelf_mm": 959,
+  "front_mm": 1315.976357,
+  "base_mm": 123,
+  "size_mm": 510,
+  "yaw_rad": 0.083,
+  "slot_mm": [
+    309.33,
+    15.2,
+    40,
+    14.3
+  ],
+  "items": [
+    {
+      "element": "Split Grins mark",
+      "origin": "top",
+      "box": [
+        11,
+        11,
+        165.33,
+        46.5
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "element": "nameplate",
+      "origin": "base",
+      "center_mm": [
+        0,
+        57,
+        59
+      ],
+      "size_mm": [
+        515,
+        105
+      ]
+    }
+  ],
+  "screening": "Full 3D PET projected onto card for blisters. Flat glazing projected onto front wall for carton. Mark gap is minimum 2D edge separation, name lead is 3D front clearance. Test rays at 9 points per print include the shelf lip, drawer, actual mesh and film.",
+  "eyes": "front_1400 is 1400 mm from PET front for blisters or carton front for Devoura. card_1400 is 1400 mm from printed backing.",
+  "shelf_checks": {
+    "marks_and_names_blocked_rays": 0,
+    "total_tested_per_cast": 108,
+    "stop": "?shot=grins",
+    "shelf_center_m": [
+      -27.1495,
+      6.359,
+      44.664024
+    ]
+  },
+  "editions": {
+    "installed": {
+      "source": {
+        "path": "studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb",
+        "sha256": "6587bf84cd684af5d380f3cd7683b19cacc5f0f5c1f0f755991a0c535ecf8363"
+      },
+      "process": "finishCast on approved indexed mesh",
+      "vertices": 5099,
+      "center_mm": [
+        0,
+        123,
+        -86.008362
+      ],
+      "bounds_base_mm": [
+        [
+          -207.076655,
+          123,
+          -165.10388
+        ],
+        [
+          209.185455,
+          633,
+          -11.23612
+        ]
+      ],
+      "fit": "v4 supplied",
+      "card_or_carton_depth_mm": 176.34,
+      "clearance_mm": {
+        "front": 11.23612,
+        "back": 11.23612,
+        "side": 9.057427
+      },
+      "v4_unmodified_side_gap_mm": 9.057427,
+      "contour_origin": "top",
+      "front_profile_mm": [
+        [
+          109.81,
+          632
+        ],
+        [
+          111.81,
+          227.12
+        ],
+        [
+          111.85,
+          226.25
+        ],
+        [
+          112.15,
+          220.8
+        ],
+        [
+          112.27,
+          219.93
+        ],
+        [
+          112.46,
+          219.08
+        ],
+        [
+          112.72,
+          218.25
+        ],
+        [
+          113.05,
+          217.44
+        ],
+        [
+          114.16,
+          215.22
+        ],
+        [
+          114.56,
+          214.45
+        ],
+        [
+          116.36,
+          211.32
+        ],
+        [
+          116.83,
+          210.58
+        ],
+        [
+          118.28,
+          208.37
+        ],
+        [
+          118.81,
+          207.68
+        ],
+        [
+          119.4,
+          207.04
+        ],
+        [
+          120.05,
+          206.45
+        ],
+        [
+          120.74,
+          205.92
+        ],
+        [
+          271.13,
+          94.32
+        ],
+        [
+          271.87,
+          93.85
+        ],
+        [
+          272.64,
+          93.45
+        ],
+        [
+          273.44,
+          93.11
+        ],
+        [
+          274.61,
+          92.72
+        ],
+        [
+          275.45,
+          92.46
+        ],
+        [
+          276.3,
+          92.27
+        ],
+        [
+          277.16,
+          92.16
+        ],
+        [
+          278.04,
+          92.12
+        ],
+        [
+          319.12,
+          92
+        ],
+        [
+          320.58,
+          92
+        ],
+        [
+          322.13,
+          92.03
+        ],
+        [
+          323.01,
+          92.07
+        ],
+        [
+          324.03,
+          92.12
+        ],
+        [
+          349.76,
+          94.98
+        ],
+        [
+          350.62,
+          95.09
+        ],
+        [
+          351.47,
+          95.28
+        ],
+        [
+          352.96,
+          95.64
+        ],
+        [
+          422.98,
+          114.33
+        ],
+        [
+          423.82,
+          114.59
+        ],
+        [
+          424.62,
+          114.86
+        ],
+        [
+          425.42,
+          115.2
+        ],
+        [
+          449.13,
+          125.53
+        ],
+        [
+          449.24,
+          125.58
+        ],
+        [
+          450.01,
+          125.98
+        ],
+        [
+          450.93,
+          126.48
+        ],
+        [
+          453.56,
+          127.96
+        ],
+        [
+          454.17,
+          128.31
+        ],
+        [
+          488.31,
+          148.27
+        ],
+        [
+          489.04,
+          148.74
+        ],
+        [
+          490.66,
+          149.86
+        ],
+        [
+          491.35,
+          150.39
+        ],
+        [
+          492,
+          150.98
+        ],
+        [
+          492.59,
+          151.62
+        ],
+        [
+          493.12,
+          152.31
+        ],
+        [
+          493.59,
+          153.05
+        ],
+        [
+          493.99,
+          153.82
+        ],
+        [
+          494.32,
+          154.63
+        ],
+        [
+          494.58,
+          155.46
+        ],
+        [
+          494.77,
+          156.31
+        ],
+        [
+          550.61,
+          432.36
+        ],
+        [
+          550.73,
+          433.23
+        ],
+        [
+          550.76,
+          434.1
+        ],
+        [
+          552.76,
+          632
+        ]
+      ],
+      "seal_width_mm": 10,
+      "projection": {
+        "front_1400": {
+          "950": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 17.995522,
+            "name_lead_mm": 59
+          },
+          "1620": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.051165,
+            "name_lead_mm": 59
+          },
+          "1650": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.059574,
+            "name_lead_mm": 59
+          }
+        },
+        "card_1400": {
+          "950": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 8.05882,
+            "name_lead_mm": 59
+          },
+          "1620": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.049917,
+            "name_lead_mm": 59
+          },
+          "1650": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.059385,
+            "name_lead_mm": 59
+          }
+        }
+      }
+    },
+    "original": {
+      "source": {
+        "path": "scenery/loop.glb",
+        "sha256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c"
+      },
+      "process": "castGeometry(...,true)",
+      "vertices": 7766,
+      "center_mm": [
+        0,
+        123,
+        -86.538938
+      ],
+      "bounds_base_mm": [
+        [
+          -207.515791,
+          123,
+          -166.33833
+        ],
+        [
+          211.425599,
+          633,
+          -10.00167
+        ]
+      ],
+      "fit": "v4 supplied",
+      "card_or_carton_depth_mm": 176.34,
+      "clearance_mm": {
+        "front": 10.00167,
+        "back": 10.00167,
+        "side": 9.985598
+      },
+      "v4_unmodified_side_gap_mm": 9.985598,
+      "contour_origin": "top",
+      "front_profile_mm": [
+        [
+          109.81,
+          632
+        ],
+        [
+          111.81,
+          227.12
+        ],
+        [
+          111.85,
+          226.25
+        ],
+        [
+          112.15,
+          220.8
+        ],
+        [
+          112.27,
+          219.93
+        ],
+        [
+          112.46,
+          219.08
+        ],
+        [
+          112.72,
+          218.25
+        ],
+        [
+          113.05,
+          217.44
+        ],
+        [
+          114.16,
+          215.22
+        ],
+        [
+          114.56,
+          214.45
+        ],
+        [
+          116.36,
+          211.32
+        ],
+        [
+          116.83,
+          210.58
+        ],
+        [
+          118.28,
+          208.37
+        ],
+        [
+          118.81,
+          207.68
+        ],
+        [
+          119.4,
+          207.04
+        ],
+        [
+          120.05,
+          206.45
+        ],
+        [
+          120.74,
+          205.92
+        ],
+        [
+          271.13,
+          94.32
+        ],
+        [
+          271.87,
+          93.85
+        ],
+        [
+          272.64,
+          93.45
+        ],
+        [
+          273.44,
+          93.11
+        ],
+        [
+          274.61,
+          92.72
+        ],
+        [
+          275.45,
+          92.46
+        ],
+        [
+          276.3,
+          92.27
+        ],
+        [
+          277.16,
+          92.16
+        ],
+        [
+          278.04,
+          92.12
+        ],
+        [
+          319.12,
+          92
+        ],
+        [
+          320.58,
+          92
+        ],
+        [
+          322.13,
+          92.03
+        ],
+        [
+          323.01,
+          92.07
+        ],
+        [
+          324.03,
+          92.12
+        ],
+        [
+          349.76,
+          94.98
+        ],
+        [
+          350.62,
+          95.09
+        ],
+        [
+          351.47,
+          95.28
+        ],
+        [
+          352.96,
+          95.64
+        ],
+        [
+          422.98,
+          114.33
+        ],
+        [
+          423.82,
+          114.59
+        ],
+        [
+          424.62,
+          114.86
+        ],
+        [
+          425.42,
+          115.2
+        ],
+        [
+          449.13,
+          125.53
+        ],
+        [
+          449.24,
+          125.58
+        ],
+        [
+          450.01,
+          125.98
+        ],
+        [
+          450.93,
+          126.48
+        ],
+        [
+          453.56,
+          127.96
+        ],
+        [
+          454.17,
+          128.31
+        ],
+        [
+          488.31,
+          148.27
+        ],
+        [
+          489.04,
+          148.74
+        ],
+        [
+          490.66,
+          149.86
+        ],
+        [
+          491.35,
+          150.39
+        ],
+        [
+          492,
+          150.98
+        ],
+        [
+          492.59,
+          151.62
+        ],
+        [
+          493.12,
+          152.31
+        ],
+        [
+          493.59,
+          153.05
+        ],
+        [
+          493.99,
+          153.82
+        ],
+        [
+          494.32,
+          154.63
+        ],
+        [
+          494.58,
+          155.46
+        ],
+        [
+          494.77,
+          156.31
+        ],
+        [
+          550.61,
+          432.36
+        ],
+        [
+          550.73,
+          433.23
+        ],
+        [
+          550.76,
+          434.1
+        ],
+        [
+          552.76,
+          632
+        ]
+      ],
+      "seal_width_mm": 10,
+      "projection": {
+        "front_1400": {
+          "950": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 17.995522,
+            "name_lead_mm": 59
+          },
+          "1620": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.051165,
+            "name_lead_mm": 59
+          },
+          "1650": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.059574,
+            "name_lead_mm": 59
+          }
+        },
+        "card_1400": {
+          "950": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 8.05882,
+            "name_lead_mm": 59
+          },
+          "1620": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.049917,
+            "name_lead_mm": 59
+          },
+          "1650": {
+            "mark_overlap_pct": 0,
+            "mark_gap_mm": 76.059385,
+            "name_lead_mm": 59
+          }
+        }
+      }
+    }
+  }
+}
