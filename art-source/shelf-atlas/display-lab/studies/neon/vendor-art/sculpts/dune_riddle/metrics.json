@@ -1,0 +1,852 @@
+{
+  "asset": "dune_riddle",
+  "model": "dune_riddle",
+  "gallery_id": 532,
+  "home": "island-windup",
+  "collection": "Wind-up Wonders",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "dune_riddle",
+  "expected_assemblies": 1,
+  "triangles": 2634,
+  "raw_gltf_vertices": 2419,
+  "welded_1e5_vertices": 1431,
+  "welded_1e5_connected_shells": 60,
+  "materials": 1,
+  "material_names": [
+    "M_DuneRiddle"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "dune_riddle",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.47913,
+    -0.245289,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.47913,
+    0.245289,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.958261,
+    0.490579,
+    1.0
+  ],
+  "shelf_max_m": 0.674,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "glb_bytes": 2492388,
+  "reduction_vs_original_raw_tris": {
+    "original_raw_tris": 7502,
+    "new_tris": 2634,
+    "reduction_pct": 64.89,
+    "original_dims_blender": [
+      0.9866,
+      0.62972,
+      1.0
+    ]
+  },
+  "validators": {
+    "check_sculpt_exit": 0,
+    "check_vendor_mesh_exit": 0,
+    "check_vendor_mesh_stdout": "PASS dune_riddle 2634 triangles 60 outward shells",
+    "neon_preflight_passed": 12,
+    "neon_preflight_total": 12,
+    "neon_preflight_all_passed": true
+  },
+  "shells": [
+    {
+      "name": "torso",
+      "role": "clay_torso",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0033379,
+      "rect": [
+        0.007,
+        0.347,
+        0.213,
+        0.493
+      ]
+    },
+    {
+      "name": "back_hump",
+      "role": "terracotta_hump",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0024429,
+      "rect": [
+        0.227,
+        0.507,
+        0.373,
+        0.653
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "clay_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008359,
+      "rect": [
+        0.227,
+        0.427,
+        0.373,
+        0.493
+      ]
+    },
+    {
+      "name": "jaw_shadow",
+      "role": "dark_jaw",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0005131,
+      "rect": [
+        0.227,
+        0.347,
+        0.373,
+        0.413
+      ]
+    },
+    {
+      "name": "carapace",
+      "role": "terracotta_carapace",
+      "verts": 29,
+      "tris": 54,
+      "vol": 0.0017995,
+      "rect": [
+        0.007,
+        0.507,
+        0.213,
+        0.653
+      ]
+    },
+    {
+      "name": "eye_0",
+      "role": "glowing_eye",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.13e-05,
+      "rect": [
+        0.387,
+        0.547,
+        0.443,
+        0.653
+      ]
+    },
+    {
+      "name": "eye_1",
+      "role": "glowing_eye",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.13e-05,
+      "rect": [
+        0.457,
+        0.547,
+        0.513,
+        0.653
+      ]
+    },
+    {
+      "name": "tendril_0",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.01e-05,
+      "rect": [
+        0.3868,
+        0.4468,
+        0.4082,
+        0.5332
+      ]
+    },
+    {
+      "name": "tendril_1",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.28e-05,
+      "rect": [
+        0.4218,
+        0.4468,
+        0.4432,
+        0.5332
+      ]
+    },
+    {
+      "name": "tendril_2",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.6e-06,
+      "rect": [
+        0.4568,
+        0.4468,
+        0.4782,
+        0.5332
+      ]
+    },
+    {
+      "name": "tendril_3",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.03e-05,
+      "rect": [
+        0.4918,
+        0.4468,
+        0.5132,
+        0.5332
+      ]
+    },
+    {
+      "name": "tendril_4",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.7e-06,
+      "rect": [
+        0.3868,
+        0.3468,
+        0.4082,
+        0.4332
+      ]
+    },
+    {
+      "name": "tendril_5",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.3e-06,
+      "rect": [
+        0.4218,
+        0.3468,
+        0.4432,
+        0.4332
+      ]
+    },
+    {
+      "name": "tendril_6",
+      "role": "sand_tendril",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.8e-06,
+      "rect": [
+        0.4568,
+        0.3468,
+        0.4782,
+        0.4332
+      ]
+    },
+    {
+      "name": "hood",
+      "role": "indigo_hood",
+      "verts": 48,
+      "tris": 92,
+      "vol": 0.0014331,
+      "rect": [
+        0.487,
+        0.667,
+        0.713,
+        0.993
+      ]
+    },
+    {
+      "name": "shawl",
+      "role": "indigo_shawl",
+      "verts": 36,
+      "tris": 72,
+      "vol": 0.0004453,
+      "rect": [
+        0.727,
+        0.837,
+        0.873,
+        0.993
+      ]
+    },
+    {
+      "name": "cloak_main",
+      "role": "indigo_cloak",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0024013,
+      "rect": [
+        0.007,
+        0.667,
+        0.273,
+        0.993
+      ]
+    },
+    {
+      "name": "cloak_tail_0",
+      "role": "indigo_cloak",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001842,
+      "rect": [
+        0.287,
+        0.8937,
+        0.373,
+        0.993
+      ]
+    },
+    {
+      "name": "cloak_tail_1",
+      "role": "indigo_cloak",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002336,
+      "rect": [
+        0.387,
+        0.8937,
+        0.473,
+        0.993
+      ]
+    },
+    {
+      "name": "cloak_tail_2",
+      "role": "indigo_cloak",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002626,
+      "rect": [
+        0.287,
+        0.7803,
+        0.373,
+        0.8797
+      ]
+    },
+    {
+      "name": "cloak_tail_3",
+      "role": "indigo_cloak",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002131,
+      "rect": [
+        0.387,
+        0.7803,
+        0.473,
+        0.8797
+      ]
+    },
+    {
+      "name": "cloak_tail_4",
+      "role": "indigo_cloak",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001617,
+      "rect": [
+        0.287,
+        0.667,
+        0.373,
+        0.7663
+      ]
+    },
+    {
+      "name": "tunic",
+      "role": "indigo_tunic",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0099892,
+      "rect": [
+        0.727,
+        0.667,
+        0.873,
+        0.823
+      ]
+    },
+    {
+      "name": "rope_belt",
+      "role": "hemp_rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.000373,
+      "rect": [
+        0.347,
+        0.227,
+        0.493,
+        0.333
+      ]
+    },
+    {
+      "name": "pouch_0",
+      "role": "burlap_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000195,
+      "rect": [
+        0.347,
+        0.117,
+        0.413,
+        0.213
+      ]
+    },
+    {
+      "name": "pouch_1",
+      "role": "burlap_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002463,
+      "rect": [
+        0.427,
+        0.117,
+        0.493,
+        0.213
+      ]
+    },
+    {
+      "name": "pouch_2",
+      "role": "burlap_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002267,
+      "rect": [
+        0.347,
+        0.007,
+        0.413,
+        0.103
+      ]
+    },
+    {
+      "name": "pouch_3",
+      "role": "burlap_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001882,
+      "rect": [
+        0.427,
+        0.007,
+        0.493,
+        0.103
+      ]
+    },
+    {
+      "name": "limb_f_thigh",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005112,
+      "rect": [
+        0.007,
+        0.262,
+        0.078,
+        0.333
+      ]
+    },
+    {
+      "name": "limb_f_shin",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007938,
+      "rect": [
+        0.092,
+        0.262,
+        0.163,
+        0.333
+      ]
+    },
+    {
+      "name": "puttee_0",
+      "role": "indigo_puttee",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0007152,
+      "rect": [
+        0.887,
+        0.837,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "limb_b_thigh",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004368,
+      "rect": [
+        0.177,
+        0.262,
+        0.248,
+        0.333
+      ]
+    },
+    {
+      "name": "limb_b_shin",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005668,
+      "rect": [
+        0.262,
+        0.262,
+        0.333,
+        0.333
+      ]
+    },
+    {
+      "name": "puttee_1",
+      "role": "indigo_puttee",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0005645,
+      "rect": [
+        0.887,
+        0.667,
+        0.993,
+        0.823
+      ]
+    },
+    {
+      "name": "foot_base_0",
+      "role": "clay_foot",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0007295,
+      "rect": [
+        0.507,
+        0.177,
+        0.593,
+        0.333
+      ]
+    },
+    {
+      "name": "foot_0_toe_0",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001573,
+      "rect": [
+        0.607,
+        0.177,
+        0.693,
+        0.333
+      ]
+    },
+    {
+      "name": "foot_0_toe_1",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001819,
+      "rect": [
+        0.707,
+        0.177,
+        0.793,
+        0.333
+      ]
+    },
+    {
+      "name": "foot_0_toe_2",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001757,
+      "rect": [
+        0.807,
+        0.177,
+        0.893,
+        0.333
+      ]
+    },
+    {
+      "name": "foot_0_toe_3",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001511,
+      "rect": [
+        0.907,
+        0.177,
+        0.993,
+        0.333
+      ]
+    },
+    {
+      "name": "foot_base_1",
+      "role": "clay_foot",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0007295,
+      "rect": [
+        0.507,
+        0.007,
+        0.593,
+        0.163
+      ]
+    },
+    {
+      "name": "foot_1_toe_0",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001573,
+      "rect": [
+        0.607,
+        0.007,
+        0.693,
+        0.163
+      ]
+    },
+    {
+      "name": "foot_1_toe_1",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001819,
+      "rect": [
+        0.707,
+        0.007,
+        0.793,
+        0.163
+      ]
+    },
+    {
+      "name": "foot_1_toe_2",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001757,
+      "rect": [
+        0.807,
+        0.007,
+        0.893,
+        0.163
+      ]
+    },
+    {
+      "name": "foot_1_toe_3",
+      "role": "clay_foot",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001511,
+      "rect": [
+        0.907,
+        0.007,
+        0.993,
+        0.163
+      ]
+    },
+    {
+      "name": "sieve_rim",
+      "role": "iron_sieve",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0010777,
+      "rect": [
+        0.527,
+        0.507,
+        0.773,
+        0.653
+      ]
+    },
+    {
+      "name": "sieve_mesh",
+      "role": "brass_sand_bed",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0026972,
+      "rect": [
+        0.787,
+        0.507,
+        0.993,
+        0.653
+      ]
+    },
+    {
+      "name": "limb_r_uarm",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000201,
+      "rect": [
+        0.007,
+        0.177,
+        0.078,
+        0.248
+      ]
+    },
+    {
+      "name": "limb_r_farm",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001776,
+      "rect": [
+        0.092,
+        0.177,
+        0.163,
+        0.248
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.3e-05,
+      "rect": [
+        0.007,
+        0.092,
+        0.078,
+        0.163
+      ]
+    },
+    {
+      "name": "hand_r_f0",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.07e-05,
+      "rect": [
+        0.092,
+        0.092,
+        0.163,
+        0.163
+      ]
+    },
+    {
+      "name": "hand_r_f1",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.29e-05,
+      "rect": [
+        0.177,
+        0.092,
+        0.248,
+        0.163
+      ]
+    },
+    {
+      "name": "hand_r_f2",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.2e-05,
+      "rect": [
+        0.262,
+        0.092,
+        0.333,
+        0.163
+      ]
+    },
+    {
+      "name": "limb_l_uarm",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003413,
+      "rect": [
+        0.177,
+        0.177,
+        0.248,
+        0.248
+      ]
+    },
+    {
+      "name": "limb_l_farm",
+      "role": "clay_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003076,
+      "rect": [
+        0.262,
+        0.177,
+        0.333,
+        0.248
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.3e-05,
+      "rect": [
+        0.007,
+        0.007,
+        0.078,
+        0.078
+      ]
+    },
+    {
+      "name": "hand_l_f0",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.05e-05,
+      "rect": [
+        0.092,
+        0.007,
+        0.163,
+        0.078
+      ]
+    },
+    {
+      "name": "hand_l_f1",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.8e-06,
+      "rect": [
+        0.177,
+        0.007,
+        0.248,
+        0.078
+      ]
+    },
+    {
+      "name": "hand_l_f2",
+      "role": "clay_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.2e-06,
+      "rect": [
+        0.262,
+        0.007,
+        0.333,
+        0.078
+      ]
+    },
+    {
+      "name": "ribbon_main",
+      "role": "gold_sand_ribbon",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0006051,
+      "rect": [
+        0.527,
+        0.347,
+        0.773,
+        0.493
+      ]
+    },
+    {
+      "name": "ribbon_sec",
+      "role": "gold_sand_ribbon",
+      "verts": 78,
+      "tris": 152,
+      "vol": 0.0005,
+      "rect": [
+        0.787,
+        0.347,
+        0.993,
+        0.493
+      ]
+    }
+  ]
+}
