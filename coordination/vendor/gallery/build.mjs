@@ -53,7 +53,7 @@ const rooms = [
   ['grins', 'The Split Grins collection', 'Read all six secret instructions under the windows. A claim card at each price rail pairs a boxed figure with its print.'],
   ['goowells', 'Sludge Wink', 'Try the lime and pink wells on the demo deck. A row of sealed kits sits behind the samples.'],
   ['canal', 'Canal Races', 'Start with the red lever. Press the matching button to back a skiff before the second gate opens.'],
-  ['cradle', 'Crystal Cradle', 'Play the loose gem and look through the folded apertures of three boxed prisms.'],
+  ['cradle', 'Crystal Cradle', 'Turn three jewels toward their moons, then fold the listening flower into a ring.'],
   ['assortment','The checkout shelf','One stop for ribbon chews, crisps, cookies, mints, three shapes of puffs and cold drinks.'],
   ['salvage','Bolt Crew salvage yard','Follow the violet loop as a toy crane, press and forklift send folded panels around the recovery line.'],
   ['mix','Goo Crew','Follow the overhead drops from Gunkworks through Slime Division to the dark tins of Black Lagoon.'],

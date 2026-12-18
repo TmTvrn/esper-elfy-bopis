@@ -98,7 +98,7 @@ From the repository root run `node art-source/shelf-atlas/display-lab/tools/serv
 | [Split Grins](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=grins) | Collect a figure and print from the rail below each window. Try finding all six messages. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/grins.webp) |
 | [Sludge Wink](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goowells) | Pop the lime well and pour the pink one. Look to the right for the sealed kit. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp) |
 | [Canal Races](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) | Start with the red lever. Press the matching button to back a skiff before the second gate opens. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/canal.webp) |
-| [Crystal Cradle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle) | Play the loose gem and look through the folded apertures of three boxed prisms. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp) |
+| [Crystal Cradle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle) | Turn three jewels toward their moons, then fold the listening flower into a ring. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp) |
 
 ## Production records
 

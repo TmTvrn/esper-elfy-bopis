@@ -397,7 +397,9 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ## Choose a prism
 
-[Visit the Calyx table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle). The loose sample plays a six-petal orbit. The three Dawn, Tide and Dusk rows hold nine $18 prisms in 116 × 116 × 156 mm boxes. The folded window lets you see the faceted stone from the side.
+[Visit the Calyx table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle). Aim left of the three rows and press **E**. Choose a set of petals and turn all three jewels toward their moons. Touch a petal to hear its pitch. **R** lifts the setting into a ring. The three Dawn, Tide and Dusk rows hold nine $18 prisms in 116 × 116 × 156 mm boxes. The folded window lets you see the faceted stone from the side.
+
+[The music box](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/calyx-box.webp) · [Tide ring](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/calyx-box-ring.webp) · [Pocket edition](calyx/README.md)
 
 ![Calyx Orbit jewelry with a loose specimen and open window cartons](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp)
 

@@ -9,6 +9,8 @@ import {
 } from 'three'
 import {part,bake,strut} from './wonder.js'
 import {prisms,cradleBank,sample} from './cradle-feature.js'
+import {openCalyx} from './calyx-launch.js'
+import {initial} from './calyx-score.js'
 
 const {PI,sin,cos}=Math,rad=PI/180
 const board=0xfff0d6,ink=0x3b1828,stamp=0x994525,copper=0xed9249,gold=0xffd591
@@ -328,8 +330,23 @@ function armillary(root,bus,reduced){
   part(swivel,new TorusGeometry(57,1.6,6,48),gold,0,0,0)
   for(const s of [-1,1])part(swivel,base,copper,0,s*49,0,1.45,17,1.45)
   const tear=new OctahedronGeometry(1)
+  // A miniature flower on the inner hoop marks the listening ring.
+  const shape=new Shape()
+  shape.moveTo(-2,26)
+  shape.bezierCurveTo(-6,34,-17,43,-2,52)
+  shape.lineTo(0,55)
+  shape.bezierCurveTo(3,49,16,47,7,33)
+  shape.lineTo(2,26)
+  const bud=new ExtrudeGeometry(shape,{depth:.9,bevelSize:.6,bevelThickness:.7,bevelSegments:1,curveSegments:5})
   for(let i=0;i<6;i++){
     const a=i*PI/3,tone=prisms[i%3]
+    const leaf=new Group()
+    leaf.rotation.z=a-PI/2
+    swivel.add(leaf)
+    part(leaf,bud,board,0,0,-16)
+    strut(leaf,[0,55,-15.6],[0,57,0],1,copper)
+    for(const s of [-1,1])strut(leaf,[0,29,-14.2],[s*4,41,-14.2],.39,copper)
+    part(leaf,pip,tone.tint,0,48,-13.7,2.44)
     const adorn=(g,r,tint,w,h,d,z)=>part(g,tear,tint,r*cos(a),r*sin(a),z,w,h,d).rotation.z=a
     adorn(stand,68,gold,9,7,5,0)
     adorn(stand,68,tone.tint,6,4.4,3,3)
@@ -366,10 +383,20 @@ function armillary(root,bus,reduced){
     rays.material.opacity=bloom
     rays.scale.setScalar(.56+.44*bloom)
   }
-  return {play,tick}
+  prism.name='Listening prism'
+  let selected=1
+  function dress(i){
+    if(i===selected)return
+    const color=prism.geometry.attributes.color
+    color.copyArray(stone(prisms[i]).attributes.color.array)
+    color.needsUpdate=true
+    selected=i
+  }
+  return {play,tick,dress}
 }
 
-export default function cradle({scene,track,shop,reduced,bus}){
+export default function cradle(context,launch=openCalyx){
+  const {scene,track,shop,reduced,bus}=context
   const root=new Group()
   root.name='Calyx Orbit • Crystal Cradle'
   root.position.set(cradleBank.x,0,cradleBank.z)
@@ -377,8 +404,14 @@ export default function cradle({scene,track,shop,reduced,bus}){
   root.scale.setScalar(.001)
   tray(root)
   const {show,shimmer}=stockroom(root)
-  const {play,tick}=armillary(root,bus,reduced)
-  const slots=[...cradleBank.slots,{...sample,demo:play}]
+  const {play,tick,dress}=armillary(root,bus,reduced)
+  let state=initial()
+  const change=s=>{state=s;dress(s.edition)}
+  bus?.on?.('start',()=>change(initial()))
+  const slots=[...cradleBank.slots,{...sample,demo(){
+    play()
+    launch(context,{start:state,change,returnLabel:'Return to shelf'})
+  }}]
   shop?.register({...cradleBank,slots},prisms,show)
   scene.add(root)
   track(root,10,.025)

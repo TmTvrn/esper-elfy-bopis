@@ -1,0 +1,115 @@
+body:has(#calyx-trial[open]) #start{visibility:hidden}
+#calyx-trial::backdrop{background:#110611dc}
+#calyx-trial{margin:auto;box-sizing:border-box;border:1px solid #c79068;border-radius:23px;
+  width:min(94vw,1380px);height:min(91dvh,920px);max-width:none;max-height:none;overflow:hidden;
+  padding:0;box-shadow:0 22px 68px #160812cc;color:#fff0d4;background:#24121d}
+#calyx-trial>button,#calyx-trial>p{margin:20px}
+.cx{
+  --cream:#fff3df;--gold:#ffc792;--line:#f7bd8952;
+  width:100%;height:100%;display:grid;outline:none;
+  grid-template-columns:minmax(0,1fr) clamp(305px,29vw,392px);
+  grid-template-rows:auto minmax(0,1fr);
+  background:radial-gradient(ellipse at 34% 45%,#80324c 0,#461a30 38%,#200d1c 72%);
+  color:var(--cream);font:500 16px/1.38 system-ui,sans-serif;
+  user-select:none;-webkit-user-select:none;isolation:isolate
+}
+.cx *{box-sizing:border-box}
+.cx button{
+  font:600 15px/1.2 system-ui,sans-serif;color:var(--cream);border:1px solid var(--line);
+  background:linear-gradient(#79344c66,#310e2070);border-radius:11px;box-shadow:inset 0 1px #ffd4aa12;
+  appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:45px;padding:10px 16px;touch-action:manipulation;cursor:pointer
+}
+.cx button:hover{background-color:#9b535e85;transform:none}
+.cx button:focus-visible{outline:3px solid #adeff3;outline-offset:4px}
+.cx button:active{background-color:#ae605c85;transform:translateY(1px)}
+.cx button:disabled{opacity:.26;cursor:default;transform:none}
+.cx-nav{
+  grid-column:1/-1;display:flex;align-items:center;padding:16px clamp(18px,3vw,52px);
+  gap:12px;border-bottom:1px solid var(--line)
+}
+.cx-word{flex:auto;display:flex;gap:12px;align-items:center;white-space:nowrap;font:400 clamp(31px,3.2vw,52px)/1 Georgia,serif;
+  letter-spacing:-.043em}
+.cx-word svg{color:var(--gold);stroke-width:.95}
+.cx-word i{color:var(--gold)}
+.cx button.cx-reset{background:none;border-color:transparent;box-shadow:none;color:#ffcda6}
+.cx button.cx-reset:hover{text-decoration:underline}
+.cx-stage{position:relative;min-width:0;min-height:0}
+.cx-stage::before{
+  content:"";position:absolute;inset:53% 5% 1%;
+  background:radial-gradient(closest-side at 49% 54%,#130511dc,#1d0612a3 49%,#20061300);
+  opacity:.85;transform:rotate(-5deg);pointer-events:none
+}
+.cx-ring .cx-stage::before{opacity:.19}
+.cx canvas{position:absolute;inset:0;display:block;width:100%;height:calc(100% - 39px);cursor:grab;touch-action:none}
+.cx canvas:active{cursor:grabbing}
+.cx-help{position:absolute;inset:auto 0 15px;text-align:center;font:500 14px/1.2 system-ui,sans-serif;color:#f7d3c4}
+.cx-help span{color:var(--gold);margin-inline:8px}
+.cx-rail{align-self:center;display:grid;min-width:0;gap:clamp(14px,3.4vh,40px);padding:0 clamp(24px,3vw,48px) 4px 0}
+.cx-choose,.cx-turn,.cx-options{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}
+.cx button.cx-stone{flex-direction:column;position:relative;gap:8px;padding:15px 4px 12px;border-radius:48% 48% 12px 12px;font:400 20px/1.15 Georgia,serif}
+.cx .cx-stone svg{height:39px}
+.cx .cx-stone[aria-pressed=true]{border:1px solid var(--gold);background:linear-gradient(#a75c5369,#874042ab);box-shadow:0 0 0 3px #ffc7921c}
+.cx .cx-found::after{content:"✦";position:absolute;right:4px;top:-5px;color:var(--gold)}
+.cx-0 svg{color:#ff8040}
+.cx-1 svg{color:#47efe5}
+.cx-2 svg{color:#be7dff}
+.cx-turn{grid-template-columns:55px auto 55px;align-items:center;text-align:center;border-block:1px solid var(--line);
+  padding:clamp(12px,3.1vh,32px) 0;gap:3px}
+.cx-turn button{height:55px;border-radius:50%;color:var(--gold);padding:0}
+.cx-right svg{transform:scaleX(-1)}
+.cx-count{display:grid;gap:7px}
+.cx-count b{font:400 clamp(22px,2.35vw,36px)/1 Georgia,serif;letter-spacing:-.026em}
+.cx-count small{font:650 10px/1.3 system-ui,sans-serif;color:var(--gold);letter-spacing:.132em;text-transform:uppercase}
+.cx-aligned .cx-count b{color:#afe9db}
+.cx-line{min-height:4.14em;text-wrap:pretty;text-align:center;color:#f4d8c7}
+.cx-options{grid-template-columns:1fr 1.22fr}
+.cx-options button{padding:10px 7px;min-height:51px}
+.cx button.cx-wear{background:linear-gradient(165deg,#ffe8bd,#eea975);font-weight:750;color:#361123;border-color:#f7c68e}
+.cx button.cx-wear:hover{filter:brightness(1.1)}
+@media(max-width:780px) and (min-height:551px),(max-width:550px){
+ #calyx-trial{width:97vw;height:97dvh}
+ .cx{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;
+  background:radial-gradient(ellipse at 45% 38%,#7d324a,#46192f 36%,#210d1c 74%)}
+ .cx-nav{gap:4px;padding:8px 10px}
+ .cx-word{font-size:26px;gap:6px}
+ .cx-word svg{width:26px}
+ .cx-nav button{font-size:13px;min-height:42px;padding:8px 11px}
+ .cx-rail{gap:12px;padding:6px clamp(13px,6vw,60px) 17px;width:min(100%,570px);justify-self:center}
+ .cx .cx-stone svg{height:30px}
+ .cx button.cx-stone{flex-direction:row;border-radius:10px;padding:7px 2px;font-size:18px;gap:6px}
+ .cx-turn{grid-template-columns:48px auto 48px;padding:8px 0;border-block:0}
+ .cx-turn button{height:48px}
+ .cx-count{gap:5px}
+ .cx-count b{font-size:24px}
+ .cx-line{font-size:14px;min-height:2.76em}
+ .cx-help{font-size:13px;bottom:6px}
+ .cx canvas{height:calc(100% - 25px)}
+}
+@media(max-height:615px){
+ #calyx-trial{width:99vw;height:99dvh}
+ .cx-nav{padding:5px 12px;gap:4px}
+ .cx-word{font-size:25px}
+ .cx-word svg{width:24px}
+ .cx-rail{gap:10px;padding-right:15px}
+ .cx button{min-height:39px;font-size:13px;padding:6px 9px}
+ .cx button.cx-stone{flex-direction:row;border-radius:9px;font-size:16px;padding:6px 3px;gap:5px}
+ .cx .cx-stone svg{height:24px}
+ .cx-turn{grid-template-columns:42px auto 42px;padding:8px 0}
+ .cx-turn button{height:42px;padding:3px}
+ .cx-line{min-height:2.76em;font-size:13px}
+ .cx-help{font-size:12px;bottom:8px}
+ .cx canvas{height:calc(100% - 26px)}
+}
+@media(max-width:385px){
+ .cx-word{font-size:23px}
+ .cx-word svg{display:none}
+ .cx-nav button{font-size:12px;padding:6px}
+ .cx button.cx-stone{font-size:16px;gap:5px}
+ .cx-line{font-size:13px}
+}
+@media(max-height:367px) and (orientation:landscape){
+ .cx-help{display:none}.cx canvas{height:100%}
+ .cx-nav{padding-block:2px}
+ .cx-rail{gap:5px}
+}
