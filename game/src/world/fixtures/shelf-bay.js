@@ -38,7 +38,18 @@ export function singleSidedRun(ctx, f, { length, depth, height, value, profile, 
   }
   for (let i = 0; i < bays; i++) {
     const peg = pegs && rng.next() < profile.peg;
-    shelfBay(ctx, f, { a0: i * bay + 0.03, run: bay - 0.03, bBack: 0.04, out: 1, depth: depth - 0.04, height, value, profile, peg, shelfGray: gray });
+    shelfBay(ctx, f, {
+      a0: i * bay + 0.03,
+      run: bay - 0.03,
+      bBack: 0.04,
+      out: 1,
+      depth: depth - 0.04,
+      height,
+      value,
+      profile,
+      peg,
+      shelfGray: gray,
+    });
   }
   if (header) f.box(0, height, 0, length, height + cfg.header_height, 0.06, 'sign');
 }

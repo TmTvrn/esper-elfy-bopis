@@ -26,18 +26,46 @@ export function gondola(ctx, o) {
   }
   for (let i = 0; i < bays; i++) {
     const peg = rng.next() < (o.peg ?? profile.peg);
-    const side = { a0: i * cfg.bay + 0.03, run: cfg.bay - 0.03, depth: D / 2 - SPINE, height, value, profile, peg, shelfGray: 'fixture_shelf' };
+    const side = {
+      a0: i * cfg.bay + 0.03,
+      run: cfg.bay - 0.03,
+      depth: D / 2 - SPINE,
+      height,
+      value,
+      profile,
+      peg,
+      shelfGray: 'fixture_shelf',
+    };
     shelfBay(ctx, f, { ...side, bBack: D / 2 - SPINE, out: -1 });
     shelfBay(ctx, f, { ...side, bBack: D / 2 + SPINE, out: 1 });
   }
   f.box(0, height, 0, L, height + 0.03, D, 'fixture_shelf');
   if (topStock) {
     // Overstock cartons: bigger and darker than the stock below, so the sales shelves stay the focus.
-    stockShelf(f, rng, { a0: 0, run: L, y: height + 0.03, bFront: 0, into: 1, depth: D, maxH: 0.42, value: value - 0.14, profile: ctx.profiles.overstock });
+    stockShelf(f, rng, {
+      a0: 0,
+      run: L,
+      y: height + 0.03,
+      bFront: 0,
+      into: 1,
+      depth: D,
+      maxH: 0.42,
+      value: value - 0.14,
+      profile: ctx.profiles.overstock,
+    });
   }
 
   // End caps: featured stock, a shade lighter than the aisle, under a bright header.
-  const cap = { length: D, depth: cfg.endcap_depth, height: Math.min(cfg.endcap_height, height), value: value + 0.05, profile, pegs: false, header: true, gray: 'fixture_base' };
+  const cap = {
+    length: D,
+    depth: cfg.endcap_depth,
+    height: Math.min(cfg.endcap_height, height),
+    value: value + 0.05,
+    profile,
+    pegs: false,
+    header: true,
+    gray: 'fixture_base',
+  };
   singleSidedRun(ctx, f.turned(0, 0, 'left'), cap);
   singleSidedRun(ctx, f.turned(L, D, 'right'), cap);
   f.solid(-cfg.endcap_depth, 0, 0, L + cfg.endcap_depth, height + cfg.header_height, D);

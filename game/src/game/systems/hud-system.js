@@ -11,17 +11,19 @@ export class HudSystem {
   }
 
   frame(alpha, dt, now) {
-    if (dt > 0) this.fps += (1 / dt - this.fps) * 0.1;
+    if (dt > 1e-4 && Number.isFinite(dt)) this.fps += (1 / dt - this.fps) * 0.1;
     if (now - this.shownAt < REFRESH_MS) return;
     this.shownAt = now;
-    const { player: p, stopwatch } = this;
-    this.hud.show([
-      this.areas.name,
-      `${Math.round(this.fps)} fps (${this.backendName})   x ${p.x.toFixed(1)}  z ${p.z.toFixed(1)}   stopwatch ${stopwatch.seconds.toFixed(1)} s${stopwatch.running ? ' (running)' : ''}`,
-      this.pointerLook?.active
-        ? `Mouse ${this.pointerLook.locked ? 'locked' : 'free'}   yaw ${Math.round(p.yaw * 180 / Math.PI)}°  pitch ${Math.round(p.pitch * 180 / Math.PI)}°`
-        : '',
-      CONTROLS_HELP,
-    ].filter(Boolean));
+    const { player: p, stopwatch, pointerLook } = this;
+    const running = stopwatch.running ? ' (running)' : '';
+    const stats = `${Math.round(this.fps)} fps (${this.backendName})   `
+      + `x ${p.x.toFixed(1)}  z ${p.z.toFixed(1)}   stopwatch ${stopwatch.seconds.toFixed(1)} s${running}`;
+    const pointerLabel = pointerLook?.mode === 'touch'
+      ? 'Touch'
+      : `Mouse ${pointerLook?.locked ? 'locked' : 'free'}`;
+    const look = pointerLook?.active
+      ? `${pointerLabel}   yaw ${Math.round(p.yaw * 180 / Math.PI)}°  pitch ${Math.round(p.pitch * 180 / Math.PI)}°`
+      : '';
+    this.hud.show([this.areas.name, stats, look, CONTROLS_HELP].filter(Boolean));
   }
 }

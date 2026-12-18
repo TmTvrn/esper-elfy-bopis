@@ -13,6 +13,7 @@ export class Stopwatch {
   }
 
   advance(dt) {
-    if (this.running) this.seconds += dt;
+    if (!this.running || !Number.isFinite(dt) || dt <= 0) return;
+    this.seconds += dt;
   }
 }

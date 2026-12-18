@@ -28,6 +28,8 @@ export function resetMotion(p) {
   p.leveling = false;
 }
 
+const PITCH_LOOK_SCALE = 0.86;
+
 export class PlayerState {
   constructor({ spawn, facing_degrees: facingDegrees }) {
     [this.x, this.y, this.z] = spawn;
@@ -41,7 +43,7 @@ export class PlayerState {
   look(dx, dy, scale = 1) {
     // Mouse deltas are already integrated by the browser. Don't multiply by dt.
     this.yaw -= dx * PLAYER.lookSensitivity * scale;
-    this.pitch = clampPitch(this.pitch - dy * PLAYER.lookSensitivity * scale * 0.86);
+    this.pitch = clampPitch(this.pitch - dy * PLAYER.lookSensitivity * scale * PITCH_LOOK_SCALE);
     if (dy) this.leveling = false;
   }
 }

@@ -7,18 +7,36 @@ import { PLAYER } from './player-state.js';
 
 const CLEAR = PLAYER.halfWidth; // leave CollisionWorld's small contact gap walkable
 const CELL = 0.18; // fit a center in the 0.20 m of usable space behind the video game kiosks
+const STEP_HEIGHT = 0.05;
 const BODY_HEIGHT = PLAYER.height;
 const OFF_PATH = 1.5; // farther than this from the cached route means plan again
 
 export function createRoutePlanner(world) {
   const boxes = world.solids
-    .filter((s) => s.maxY > 0.05 && s.minY < BODY_HEIGHT)
+    .filter((s) => s.maxY > STEP_HEIGHT && s.minY < BODY_HEIGHT)
     .map((s) => ({ minX: s.minX - CLEAR, minZ: s.minZ - CLEAR, maxX: s.maxX + CLEAR, maxZ: s.maxZ + CLEAR }));
+  if (!boxes.length) {
+    const sight = (ax, az, bx, bz) => (
+      Number.isFinite(ax) && Number.isFinite(az) && Number.isFinite(bx) && Number.isFinite(bz)
+    );
+    const route = (from, to) => (
+      from && to && sight(from.x, from.z, to.x, to.z) ? [{ x: to.x, z: to.z }] : []
+    );
+    route.canSee = sight;
+    return route;
+  }
   const grid = new SpatialGrid(4);
-  for (const b of boxes) grid.insert(b, b.minX, b.minZ, b.maxX, b.maxZ);
-  const x0 = Math.min(...boxes.map((b) => b.minX)) - 1, z0 = Math.min(...boxes.map((b) => b.minZ)) - 1;
-  const W = Math.ceil((Math.max(...boxes.map((b) => b.maxX)) + 1 - x0) / CELL);
-  const H = Math.ceil((Math.max(...boxes.map((b) => b.maxZ)) + 1 - z0) / CELL), N = W * H;
+  let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+  for (const b of boxes) {
+    grid.insert(b, b.minX, b.minZ, b.maxX, b.maxZ);
+    if (b.minX < minX) minX = b.minX;
+    if (b.minZ < minZ) minZ = b.minZ;
+    if (b.maxX > maxX) maxX = b.maxX;
+    if (b.maxZ > maxZ) maxZ = b.maxZ;
+  }
+  const x0 = minX - 1, z0 = minZ - 1;
+  const W = Math.ceil((maxX + 1 - x0) / CELL);
+  const H = Math.ceil((maxZ + 1 - z0) / CELL), N = W * H;
   const near = [];
   const cx = (c) => x0 + ((c % W) + 0.5) * CELL;
   const cz = (c) => z0 + (((c / W) | 0) + 0.5) * CELL;
@@ -37,6 +55,7 @@ export function createRoutePlanner(world) {
 
   // Can the player walk straight from a to b? Segment against every inflated box near it.
   function sight(ax, az, bx, bz) {
+    if (!Number.isFinite(ax) || !Number.isFinite(az) || !Number.isFinite(bx) || !Number.isFinite(bz)) return false;
     const dx = bx - ax, dz = bz - az;
     for (const b of grid.query(Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), near)) {
       let t0 = 0, t1 = 1;
@@ -128,6 +147,8 @@ export function createRoutePlanner(world) {
   // A point closer than CLEAR to a solid counts as not walkable: its route is [].
   let last = null; // { from, to, pts }: the route planned most recently
   function route(from, to) {
+    if (!from || !to || !Number.isFinite(from.x) || !Number.isFinite(from.z)
+        || !Number.isFinite(to.x) || !Number.isFinite(to.z)) return [];
     if (last && last.to.x === to.x && last.to.z === to.z) {
       const pts = last.pts;
       for (let k = 0, px = last.from.x, pz = last.from.z; k < pts.length; px = pts[k].x, pz = pts[k].z, k++) {

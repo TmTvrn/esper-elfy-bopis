@@ -4,18 +4,29 @@ import { unionRect } from '../core/rect.js';
 
 const FLOOR_PATCH = [0.005, 0.008]; // just above the base floor, just below the walkways
 
+function resolveProfile(profiles, name) {
+  const found = profiles?.[name];
+  if (!found) throw new Error(`Unknown stock profile "${name}"`);
+  return found;
+}
+
 export function buildArea(ctx, area) {
   const { b } = ctx;
   b.area = area.name;
   for (const box of area.boxes ?? []) addBox(b, box);
 
   // Every fixture gets the area's product value and profile unless it sets its own.
-  const profile = ctx.profiles[area.profile ?? 'mixed'];
+  const profile = area.profile != null
+    ? resolveProfile(ctx.profiles, area.profile)
+    : ctx.profiles?.mixed;
   const value = area.product_value ?? 0.75;
   let bounds = area.zone ?? null;
   for (const spec of area.fixtures ?? []) {
     const build = ctx.fixtures.get(spec.type);
-    const taken = build(ctx, { value, ...spec, profile: spec.profile ? ctx.profiles[spec.profile] : profile });
+    const specProfile = spec.profile != null
+      ? resolveProfile(ctx.profiles, spec.profile)
+      : profile;
+    const taken = build(ctx, { value, ...spec, profile: specProfile });
     if (!area.zone) bounds = unionRect(bounds, taken);
   }
   if (!bounds) return;

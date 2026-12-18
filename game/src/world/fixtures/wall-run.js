@@ -12,7 +12,17 @@ export function wallRun(ctx, o) {
   singleSidedRun(ctx, f, { length, depth, height, value, profile });
   f.box(0, height, 0, length, height + 0.03, depth, 'fixture_shelf');
   if (topStock) {
-    stockShelf(f, rng, { a0: 0, run: length, y: height + 0.03, bFront: depth, into: -1, depth: depth - 0.05, maxH: 0.42, value: value - 0.14, profile: ctx.profiles.overstock });
+    stockShelf(f, rng, {
+      a0: 0,
+      run: length,
+      y: height + 0.03,
+      bFront: depth,
+      into: -1,
+      depth: depth - 0.05,
+      maxH: 0.42,
+      value: value - 0.14,
+      profile: ctx.profiles.overstock,
+    });
   }
   f.solid(0, 0, 0, length, height + 0.45, depth);
 }

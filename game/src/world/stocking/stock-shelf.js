@@ -11,14 +11,16 @@ export function stockShelf(f, rng, { a0, run, y, bFront, into, depth, maxH, valu
   let at = a0 + 0.02;
   while (true) {
     const w = rng.range(profile.w[0], profile.w[1]);
-    if (at + w > end) break;
+    if (!Number.isFinite(w) || w <= 0 || at + w > end) break;
     if (rng.next() >= profile.gap) {
       const h = Math.min(rng.range(profile.h[0], profile.h[1]), maxH);
       const d = Math.min(rng.range(profile.d[0], profile.d[1]), depth);
-      const fits = Math.max(1, Math.floor(depth / d));
-      const count = rng.next() < profile.full ? fits : rng.int(1, fits);
-      const v = value + rng.range(-profile.jitter, profile.jitter);
-      f.product(at + 0.01, y, bFront + into * 0.01, at + w - 0.01, y + h, bFront + into * d * count, v);
+      if (Number.isFinite(d) && d > 0) {
+        const fits = Math.max(1, Math.floor(depth / d));
+        const count = rng.next() < profile.full ? fits : rng.int(1, fits);
+        const v = value + rng.range(-profile.jitter, profile.jitter);
+        f.product(at + 0.01, y, bFront + into * 0.01, at + w - 0.01, y + h, bFront + into * d * count, v);
+      }
     }
     at += w;
   }

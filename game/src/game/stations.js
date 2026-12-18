@@ -28,23 +28,37 @@ export function approach(id, stops = stations) {
 
 export const distance = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
 
+const SCAN_CONE_COS = Math.cos(Math.PI / 5);
+const SCAN_MAX_DISTANCE = 2.55;
+const CLOSE_SCAN_DISTANCE = 0.85;
+const CLOSE_SCAN_MIN_DOT = 0.38;
+const SCAN_VERTICAL_TOLERANCE = 0.6;
+
 // Forgive vertical aim. Choose the closest horizontal bearing inside the cone.
 // Check solids too: the staff wall is within scanner range of the stage.
 export function scanTarget(player, solids, stops = stations) {
-  let target = null, best = Math.cos(Math.PI / 5);
+  let target = null, best = SCAN_CONE_COS;
+  let closeTarget = null, closeBest = CLOSE_SCAN_MIN_DOT;
   for (const [id, s] of Object.entries(stops)) {
-    if (Math.abs((player.y || 0) - (s.y || 0)) > 0.6) continue;
+    if (Math.abs((player.y || 0) - (s.y || 0)) > SCAN_VERTICAL_TOLERANCE) continue;
     const dx = s.x - player.x, dz = s.z - player.z;
     const d = Math.hypot(dx, dz);
-    if (d > 2.55 || dx * s.nx + dz * s.nz >= 0) continue;
+    if (d > SCAN_MAX_DISTANCE || dx * s.nx + dz * s.nz >= 0) continue;
     const dot = -(Math.sin(player.yaw) * dx + Math.cos(player.yaw) * dz) / d;
-    if (dot <= best && !(target === null && d < 0.85 && dot > 0.38)) continue;
+    const inCone = dot > best;
+    const isClose = target === null && d < CLOSE_SCAN_DISTANCE && dot > closeBest;
+    if (!inCone && !isClose) continue;
     const end = { x: s.x + s.nx * 0.03, z: s.z + s.nz * 0.03 };
     if (solids.some(box => blocked(player, end, box))) continue;
-    best = dot;
-    target = id;
+    if (inCone) {
+      best = dot;
+      target = id;
+    } else {
+      closeBest = dot;
+      closeTarget = id;
+    }
   }
-  return target;
+  return target ?? closeTarget;
 }
 
 function blocked(a, b, box) {

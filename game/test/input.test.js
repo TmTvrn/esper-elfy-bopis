@@ -178,10 +178,10 @@ test('opting into touch leaves the pointer free and skips synthetic scans', () =
   pointer.look(32, -9);
   assert.deepEqual(moves, [{ dx: 32, dy: -9 }]);
   assert.deepEqual(actions, []);
-  controls.stick.x = .2;
-  controls.stick.z = -.7;
-  assert.equal(controls.intent().x, .2);
-  assert.equal(controls.intent().z, -.7);
+  controls.stick.x = 0.2;
+  controls.stick.z = -0.7;
+  assert.equal(controls.intent().x, 0.2);
+  assert.equal(controls.intent().z, -0.7);
   press('KeyW');
   assert.equal(controls.intent().x, 0);
   assert.equal(controls.intent().z, -1);

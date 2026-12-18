@@ -20,16 +20,21 @@ export class CollisionWorld {
    * the move is resolved along x first, then z. `halfWidth` and `height` give the body's size.
    */
   slide(body, dx, dz, halfWidth, height) {
+    if (dx === 0 && dz === 0) return;
     const reach = halfWidth + Math.abs(dx) + Math.abs(dz) + SKIN;
     const near = this.grid.query(body.x - reach, body.z - reach, body.x + reach, body.z + reach, this.nearby);
 
-    body.x += dx;
-    for (const s of near) {
-      if (overlaps(body, s, halfWidth, height)) body.x = dx > 0 ? s.minX - halfWidth - SKIN : s.maxX + halfWidth + SKIN;
+    if (dx !== 0) {
+      body.x += dx;
+      for (const s of near) {
+        if (overlaps(body, s, halfWidth, height)) body.x = dx > 0 ? s.minX - halfWidth - SKIN : s.maxX + halfWidth + SKIN;
+      }
     }
-    body.z += dz;
-    for (const s of near) {
-      if (overlaps(body, s, halfWidth, height)) body.z = dz > 0 ? s.minZ - halfWidth - SKIN : s.maxZ + halfWidth + SKIN;
+    if (dz !== 0) {
+      body.z += dz;
+      for (const s of near) {
+        if (overlaps(body, s, halfWidth, height)) body.z = dz > 0 ? s.minZ - halfWidth - SKIN : s.maxZ + halfWidth + SKIN;
+      }
     }
   }
 }

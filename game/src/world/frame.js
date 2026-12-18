@@ -11,8 +11,9 @@ export class Frame {
 
   /** `a` starts at (x, z) and runs in `direction`. */
   static along(builder, x, z, direction) {
-    const [ux, uz] = DIRECTIONS[direction];
-    return new Frame(builder, x, z, ux, uz);
+    const dir = DIRECTIONS[direction];
+    if (!dir) throw new Error(`Unknown direction "${direction}"`);
+    return new Frame(builder, x, z, dir[0], dir[1]);
   }
 
   /**

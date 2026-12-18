@@ -16,8 +16,8 @@ export class Controls {
   /** Movement as x (right is positive) and z (back is positive), plus whether to run. */
   intent() {
     const k = this.keyboard;
-    this.current.x = (k.isHeld('right') ? 1 : 0) - (k.isHeld('left') ? 1 : 0);
-    this.current.z = (k.isHeld('back') ? 1 : 0) - (k.isHeld('forward') ? 1 : 0);
+    this.current.x = Number(k.isHeld('right')) - Number(k.isHeld('left'));
+    this.current.z = Number(k.isHeld('back')) - Number(k.isHeld('forward'));
     if (this.pointerLook.mode === 'touch' && !this.current.x && !this.current.z) {
       this.current.x = this.stick.x;
       this.current.z = this.stick.z;

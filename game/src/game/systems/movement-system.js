@@ -1,5 +1,15 @@
 import { PLAYER, clampPitch, resetMotion } from '../player-state.js';
 
+const TURN_RAMP_SECONDS = 0.16;
+const TURN_TAP_SCALE = 0.3;
+const TURN_HOLD_SPAN = 0.7;
+const LEVEL_RATE = 24;
+const LEVEL_EPSILON = 0.001;
+const ACCEL_RATE = 28;
+const BRAKE_RATE = 48;
+const STOP_SPEED = 0.006;
+const CONTACT_EPSILON = 1e-7;
+
 // A tap turns a few degrees. Hold through 160 ms to look around quickly.
 // Signed duration resets on direction change so reversing feels like a new press.
 function held(previous, direction, dt) {
@@ -8,8 +18,8 @@ function held(previous, direction, dt) {
 }
 
 function angularStep(time, speed, dt) {
-  const a = Math.min(1, Math.abs(time) / 0.16);
-  return Math.sign(time) * speed * dt * (0.3 + 0.7 * a * a * (3 - 2 * a));
+  const a = Math.min(1, Math.abs(time) / TURN_RAMP_SECONDS);
+  return Math.sign(time) * speed * dt * (TURN_TAP_SCALE + TURN_HOLD_SPAN * a * a * (3 - 2 * a));
 }
 
 function aim(p, input, dt) {
@@ -21,8 +31,8 @@ function aim(p, input, dt) {
   if (input.tilt) p.leveling = false;
   const before = p.pitch;
   if (p.leveling) {
-    p.pitch *= Math.exp(-24 * dt);
-    if (Math.abs(p.pitch) < 0.001) { p.pitch = 0; p.leveling = false; }
+    p.pitch *= Math.exp(-LEVEL_RATE * dt);
+    if (Math.abs(p.pitch) < LEVEL_EPSILON) { p.pitch = 0; p.leveling = false; }
   } else if (input.tilt) {
     p.pitch = clampPitch(before + angularStep(p.tiltHeld, PLAYER.tiltSpeed * gain, dt));
   }
@@ -57,14 +67,14 @@ export class MovementSystem {
     const scale = speed / Math.max(1, length);
     const side = input.x * scale, back = input.z * scale;
     const braking = !length || side * p.sideSpeed + back * p.backSpeed < 0;
-    const rate = braking ? 48 : 28;
+    const rate = braking ? BRAKE_RATE : ACCEL_RATE;
     const blend = -Math.expm1(-rate * dt);
     // Integrate the exponential over this step rather than using its end speed.
     const sx = side * dt + (p.sideSpeed - side) * blend / rate;
     const sz = back * dt + (p.backSpeed - back) * blend / rate;
     p.sideSpeed += (side - p.sideSpeed) * blend;
     p.backSpeed += (back - p.backSpeed) * blend;
-    if (!length && Math.hypot(p.sideSpeed, p.backSpeed) < 0.006) p.sideSpeed = p.backSpeed = 0;
+    if (!length && Math.hypot(p.sideSpeed, p.backSpeed) < STOP_SPEED) p.sideSpeed = p.backSpeed = 0;
 
     const sin = Math.sin(p.yaw), cos = Math.cos(p.yaw);
     const dx = sx * cos + sz * sin, dz = -sx * sin + sz * cos;
@@ -72,8 +82,8 @@ export class MovementSystem {
 
     // Keep momentum parallel to a shelf. Drop only the component blocked
     // by contact so turning away never releases a stored burst of speed.
-    const blockX = Math.abs(p.x - p.prevX - dx) > 1e-7;
-    const blockZ = Math.abs(p.z - p.prevZ - dz) > 1e-7;
+    const blockX = Math.abs(p.x - p.prevX - dx) > CONTACT_EPSILON;
+    const blockZ = Math.abs(p.z - p.prevZ - dz) > CONTACT_EPSILON;
     if (blockX || blockZ) {
       const vx = blockX ? 0 : p.sideSpeed * cos + p.backSpeed * sin;
       const vz = blockZ ? 0 : -p.sideSpeed * sin + p.backSpeed * cos;

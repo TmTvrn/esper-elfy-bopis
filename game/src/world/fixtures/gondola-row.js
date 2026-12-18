@@ -10,7 +10,12 @@ export function gondolaRow(ctx, o) {
   let bounds = null;
   for (let i = 0; i < count; i++) {
     const at = axis === 'x' ? { z: o.z + i * pitch } : { x: o.x + i * pitch };
-    const profile = o.profiles?.[i] ? ctx.profiles[o.profiles[i]] : o.profile;
+    const profileName = o.profiles?.[i];
+    let profile = o.profile;
+    if (profileName != null) {
+      profile = ctx.profiles?.[profileName];
+      if (!profile) throw new Error(`Unknown stock profile "${profileName}"`);
+    }
     bounds = unionRect(bounds, gondola(ctx, { ...o, ...at, profile }));
   }
   if (o.sign !== false && axis === 'z') {

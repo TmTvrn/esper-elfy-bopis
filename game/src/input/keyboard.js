@@ -30,7 +30,9 @@ export class Keyboard {
   }
 
   isHeld(action) {
-    for (const code of this.bindings.hold[action]) if (this.down.has(code)) return true;
+    const codes = this.bindings.hold[action];
+    if (!codes) return false;
+    for (const code of codes) if (this.down.has(code)) return true;
     return false;
   }
 }

@@ -1,9 +1,10 @@
 // A raised stage with a backdrop and a band standing on it.
 
+import { rectFrom } from '../../core/rect.js';
+
 export function stage(ctx, { from, to, height = 0.8, band = 3 }) {
   const { b } = ctx;
-  const [x0, z0] = from;
-  const [x1, z1] = to;
+  const { x0, z0, x1, z1 } = rectFrom(from, to);
   b.box(x0, 0, z0, x1, height, z1, 'fixture_base');
   b.box(x0, height, z1 - 0.2, x1, height + 3.4, z1, 'fixture_back');
   const gap = (x1 - x0) / band;

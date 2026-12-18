@@ -1,17 +1,30 @@
 // Pointer lock supplies unlimited relative motion. An embedded browser may
 // refuse it, so keep the same button-free aiming inside the available window.
+import { BINDINGS } from './bindings.js';
+
 const SENSITIVITY = 'bopis.lookPercent';
+const MIN_SENSITIVITY = 40;
+const MAX_SENSITIVITY = 200;
+const DEFAULT_SENSITIVITY = 100;
+const SENSITIVITY_STEP = 10;
+const WHEEL_LINE_PX = 16;
+const WHEEL_PAGE_PX = 200;
+const LOCK_JUMP_LIMIT = 240;
+const LOCK_TIMEOUT_MS = 1800;
+const DEFAULT_RETRY_CODES = new Set(
+  ['forward', 'back', 'left', 'right'].flatMap(action => BINDINGS.hold[action] ?? []),
+);
 
 function loadSensitivity(win) {
   try {
     const value = Number(win.localStorage.getItem(SENSITIVITY));
-    if (value >= 40 && value <= 200) return value;
+    if (value >= MIN_SENSITIVITY && value <= MAX_SENSITIVITY) return value;
   } catch { /* Storage is optional. */ }
-  return 100;
+  return DEFAULT_SENSITIVITY;
 }
 
 export class PointerLook {
-  constructor(canvas, bus) {
+  constructor(canvas, bus, retryCodes = DEFAULT_RETRY_CODES) {
     this.canvas = canvas;
     this.doc = canvas.ownerDocument;
     this.win = this.doc.defaultView;
@@ -37,8 +50,8 @@ export class PointerLook {
       bus.emit('action', 'scan');
     });
     this.win.addEventListener('keydown', event => {
-      if (!event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey &&
-          ['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) this.retryLock();
+      if (!event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey
+          && retryCodes.has(event.code)) this.retryLock();
     });
     this.doc.addEventListener('mousemove', event => this.move(event));
     const reset = () => { this.lastX = this.lastY = undefined; };
@@ -51,7 +64,7 @@ export class PointerLook {
     canvas.addEventListener('wheel', event => {
       if (!this.active || event.ctrlKey || event.metaKey || event.altKey) return;
       event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 200 : 1;
+      const unit = event.deltaMode === 1 ? WHEEL_LINE_PX : event.deltaMode === 2 ? WHEEL_PAGE_PX : 1;
       this.look(event.deltaX * unit, event.deltaY * unit);
     }, { passive: false });
 
@@ -60,7 +73,8 @@ export class PointerLook {
       if (action === 'captureMouse') this.retryLock(true);
       if (action === 'toggleView') reset();
       if (this.active && (action === 'slowerLook' || action === 'fasterLook')) {
-        this.percent = Math.min(200, Math.max(40, this.percent + (action === 'slowerLook' ? -10 : 10)));
+        const delta = action === 'slowerLook' ? -SENSITIVITY_STEP : SENSITIVITY_STEP;
+        this.percent = Math.min(MAX_SENSITIVITY, Math.max(MIN_SENSITIVITY, this.percent + delta));
         try { this.win.localStorage.setItem(SENSITIVITY, String(this.percent)); } catch { /* Session only. */ }
         bus.emit('sensitivity', this.percent);
       }
@@ -77,7 +91,7 @@ export class PointerLook {
       // Some hosts send a single synthetic jump while recentering the cursor.
       const first = this.firstDelta;
       this.firstDelta = false;
-      if (first && Math.hypot(dx, dy) > 240) return;
+      if (first && Math.hypot(dx, dy) > LOCK_JUMP_LIMIT) return;
       return this.look(dx, dy);
     }
     if (this.mode !== 'free') return;
@@ -136,7 +150,7 @@ export class PointerLook {
     const request = this.pending = { manual };
     if (!this.canvas.requestPointerLock) return this.useFreeLook();
     // Some embedded views expose the API but never answer either way.
-    request.timer = setTimeout(() => this.useFreeLook(), 1800);
+    request.timer = setTimeout(() => this.useFreeLook(), LOCK_TIMEOUT_MS);
     try {
       // Older browsers return void and signal the outcome through events.
       const result = this.canvas.requestPointerLock();

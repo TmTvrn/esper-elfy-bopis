@@ -2,6 +2,10 @@ import { Order } from '../order.js';
 import { createRoutePlanner } from '../route.js';
 import { approach, distance, scanTarget, flashfold } from '../stations.js';
 
+const REFRESH_INTERVAL = 0.12;
+const NOTICE_DURATION = 2.4;
+const SCAN_CHECK_RADIUS = 4;
+
 // The clock is driven only by fixed steps. Menus, paused tabs and free exploration
 // never advance stock, NPC motion, messages or curbside time.
 export class ShiftSystem {
@@ -10,6 +14,14 @@ export class ShiftSystem {
     this.route = (job.routePlanner ?? createRoutePlanner)(world);
     this.order = new Order(job);
     this.active = false;
+    this.practice = false;
+    this.pending = false;
+    this.message = '';
+    this.until = 0;
+    this.nextRefresh = 0;
+    this.path = [];
+    this.target = null;
+    this.meters = 0;
     bus.on('action', action => {
       // The directory keeps the clock running but covers the scanner.
       if (action === 'toggleView') this.pending = false;
@@ -24,6 +36,7 @@ export class ShiftSystem {
     this.active = true;
     this.pending = false;
     this.message = '';
+    this.until = 0;
     this.nextRefresh = 0;
     this.path = [];
     this.refresh();
@@ -31,6 +44,7 @@ export class ShiftSystem {
 
   refresh() {
     const phase = this.order.phase;
+    if (phase === 'complete' || !this.job.stations[phase]) return;
     this.target = scanTarget(this.player, this.solids, this.job.stations);
     const goal = approach(phase, this.job.stations);
     this.path = this.route(this.player, goal);
@@ -40,13 +54,13 @@ export class ShiftSystem {
       this.meters += distance(prev, point);
       prev = point;
     }
-    this.nextRefresh = this.order.elapsed + 0.12;
+    this.nextRefresh = this.order.elapsed + REFRESH_INTERVAL;
     this.bus.emit('path', this.path);
   }
 
   notice(text, sound) {
     this.message = text;
-    this.until = this.order.elapsed + 2.4;
+    this.until = this.order.elapsed + NOTICE_DURATION;
     if (sound) this.bus.emit('sound', sound);
   }
 
@@ -66,7 +80,12 @@ export class ShiftSystem {
         this.bus.emit('delivered', o);
         return;
       }
-      if (result === 'wrong') this.notice(id === 'decoy' ? this.job.stations.decoy.label + ' edition. Look for ' + this.job.stations.shelf.label + '.' : 'Wrong bay. Tumbo is in 03.', 'wrong');
+      if (result === 'wrong') {
+        const text = id === 'decoy'
+          ? this.job.stations.decoy.label + ' edition. Look for ' + this.job.stations.shelf.label + '.'
+          : 'Wrong bay. Tumbo is in 03.';
+        this.notice(text, 'wrong');
+      }
       if (result === 'empty') this.notice('Shelf empty. Check reserve R1.', 'empty');
       if (result === 'ignored') this.notice(id ? 'Check the next stop on your ticket.' : 'Move closer and face the label.');
       if (result === 'correct') {
@@ -75,6 +94,8 @@ export class ShiftSystem {
       }
     }
     if (o.phase !== before || o.elapsed >= this.nextRefresh) this.refresh();
-    else if (distance(this.player, this.job.stations[o.phase]) < 4 || this.target) this.target = scanTarget(this.player, this.solids, this.job.stations);
+    else if (distance(this.player, this.job.stations[o.phase]) < SCAN_CHECK_RADIUS || this.target) {
+      this.target = scanTarget(this.player, this.solids, this.job.stations);
+    }
   }
 }
