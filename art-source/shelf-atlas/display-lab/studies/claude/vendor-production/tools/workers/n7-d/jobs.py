@@ -3,6 +3,12 @@ import flatbuild as FB
 SERIF={'font':'Caladea','fallback':['Liberation Serif']}
 def cyl(out,cx,R,b,band,label,deg=58,**k): return dict(out=out,kind='cyl',cx=cx,R=R,b=b,deg=deg,band=band,label=label,**k)
 J={}
+def drop_saturated(arr):
+    hsv = cv2.cvtColor(arr[:, :, :3], cv2.COLOR_RGB2HSV)
+    arr[:, :, 3][(hsv[:, :, 1] > 110) & (hsv[:, :, 2] > 100)] = 0
+    a = arr[:, :, 3].astype(np.float32) / 255
+    arr[:, :, 3] = (clean_alpha(a, min_area=120, fill=False, close=0) * 255).astype(np.uint8)
+    return arr
 J['retail/bloom-tonic-kiosk']=dict(
  ops=[cyl('face',432,123,6,[624,946],'wrap label, unwrapped (lotus mark, Bloom Tonic, painted blossoms)',deg=62),
       dict(out='mark',kind='from',src='face',crop=[22,18,212,255],key=dict(mode='lum',t0=120,t1=165,dark=True,min_area=25,hull=150),label='three-loop flower over Bloom Tonic')],
@@ -68,7 +74,7 @@ J['retail/nutricoven-embercup']=dict(
  form='tin wrap (everyday tin) + lid', flags='')
 J['retail/wildcell-brightseed']=dict(
  ops=[cyl('face',612,222,4,[586,1068],'bottle label, unwrapped (BRIGHTSEED, split seed, ruby band)'),
-      dict(out='mark',kind='from',src='face',crop=[12,8,438,80],key=dict(mode='lum',t0=80,t1=130,dark=True,min_area=60),label='BRIGHTSEED wordmark')],
+      cyl('mark',612,222,4,[588,668],'BRIGHTSEED wordmark (own wider unwrap, 66 deg, so the final D is whole)',deg=66,key=dict(mode='lum',t0=80,t1=130,dark=True,min_area=60),post=drop_saturated,post_note='orange splash and red seed edges dropped (saturation above 110 and value above 100; the black letters stay)')],
  type=T('brightseed',[dict(text='Brightseed',font='Inter Display',weight=900,size=100,tracking=0.0,case='upper',fill='#141414'),
    dict(text='Tart mixer drops',font='Inter Display',weight=600,size=40,tracking=0.02,case='as-is',fill='#c41e3a')],
    badge=dict(shape='rect',fill='#f1e8d8',stroke='#c41e3a',stroke_width=4,rx=8),notes='Bold black sans over the product line, as on the label.'),
