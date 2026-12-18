@@ -6,7 +6,7 @@ const blue='#30377b',pool='#126c80',aqua='#84f1db'
 const midnight='#152550',lagoon='#064960',foam='#c3ffea',opal='#efcafa'
 const {sin,cos,PI}=Math
 const dolls=[
-  ['mira_shoal','MIRA',pool,aqua,.701,-.4],
+  ['mira_shoal','MIRA',pool,aqua,.701,.343],
   ['clover_dell','CLOVER',wine,peach,.695,-.1],
   ['bijou_elytra','BIJOU',iris,lilac,.688,-.34],
   ['kiki_voltage','KIKI',blue,gold,.711,.25],
@@ -80,7 +80,9 @@ function build({box,put,ball,logo,label,art,figure}){
     oval(x,1.788,z+.014,.217,.148,.031,lining)
     gem(x,1.785,z+.047,.099,.12,gold)
     label(title,x,.967,z+.009,0,.634,.102,peach,ink)
-    figure(model,x,1.025,z-.293,size,a)
+    // Mira's bubble chain and tail trade sides between the two editions.
+    if(model==='mira_shoal')figure(model,x-.068,1.025,z-.198,size,a)
+    else figure(model,x,1.025,z-.293,size,a)
   })
   ledge(1.992,.129)
 

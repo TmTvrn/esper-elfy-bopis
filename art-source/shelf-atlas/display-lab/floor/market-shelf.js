@@ -96,7 +96,8 @@ export function midnightMarket({box,put,ball,figure,logo,art,label}){
     box(x,bay-.015,.366,d-.037,.066,.375,edge)
     box(x,bay+.004,.556,d-.036,.019,.019,gold)
     if(keeper){
-      figure('hatchlantern',x,bay+.019,.432,.417,yaw)
+      // Show the raised fruit against the dark opening of the arch.
+      figure('hatchlantern',x+.091,bay+.019,.403,.417,yaw)
     }else{
       put('rod',x,bay+.471,.445,.014,.154,.014,gold)
       box(x,bay+.542,.344,.027,.026,.214,gold)
@@ -107,7 +108,7 @@ export function midnightMarket({box,put,ball,figure,logo,art,label}){
     put('spire',x,top+.307,.209,d*1.031,.468,.354,edge)
     ball(x,top+.559,.209,.078,amber)
   }
-  turret(-2.662,.548,1.406,plum,mulberry,.163,true)
+  turret(-2.662,.548,1.406,plum,mulberry,.215,true)
   turret(-.416,.462,1.235,pine,teal,-.192)
 
   // A shallow flight of paving stones comes down toward the visitor.

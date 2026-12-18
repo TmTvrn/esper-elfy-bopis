@@ -134,7 +134,8 @@ export function prismScope({box,put,ball,logo,figure,art,label,rotor}){
         }
         for(let j=0;j<10;j++)line(...point(j/10),...point((j+1)/10),.127,.017+j*.005,.024,n%2?pink:violet)
       }
-      figure('stock_still',rack,base,.374,.785,.009)
+      // Face the aisle so both lenses and the raised finger read separately.
+      figure('stock_still',rack+.028,base,.414,.785,-.69)
     }else{
       box(rack,cy,.089,.963,.826,.009,ink)
       for(let j=0;j<7;j++){

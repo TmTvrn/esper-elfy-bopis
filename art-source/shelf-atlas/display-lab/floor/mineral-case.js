@@ -97,7 +97,7 @@ export function mineralCase(ctx){
     figure(model,x,y,z,size,yaw)
   }
   stand(-.765,1.573,.623,.507,'deepvein_kol',.604,-.185)
-  stand(.748,1.626,.568,.486,'lumen_dabb',.67,.194)
+  stand(.748,1.626,.568,.486,'lumen_dabb',.67,-.17)
   stand(-.036,1.808,.866,.568,'vug',1.211,.13)
   label('VUG',-.036,1.673,1.006,0,.354,.131,plum,snow)
   for(const s of [-1,1]){
