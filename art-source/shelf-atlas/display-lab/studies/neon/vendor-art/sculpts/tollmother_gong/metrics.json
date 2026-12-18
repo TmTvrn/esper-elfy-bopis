@@ -1,0 +1,556 @@
+{
+  "asset": "tollmother_gong",
+  "display_name": "Tollmother Gong",
+  "gallery_source": 482,
+  "category": "Choir",
+  "home": "choir",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.776,
+  "glass_nodes": 0,
+  "model": "tollmother_gong",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tollmother_gong",
+  "expected_assemblies": 1,
+  "triangles": 2024,
+  "raw_gltf_vertices": 2302,
+  "welded_1e5_vertices": 1072,
+  "welded_1e5_connected_shells": 33,
+  "materials": 1,
+  "material_names": [
+    "M_TollmotherGong"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "tollmother_gong",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.364442,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.364442,
+    0.985166
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.728884,
+    0.985166
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1072,
+    "welded_shells": 33,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.538168,
+    "min_dot_corner": 0.081565,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2840428,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb",
+      "  2024 triangles, 2302 positions, 2302 normals, 2302 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.364442] to [0.5, 0.985166, 0.364442], size [1, 0.985166, 0.728884]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS tollmother_gong 2024 triangles 33 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 6368,
+    "new_triangles": 2024,
+    "triangle_reduction_pct": 68.22,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.7545,
+      0.9387
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.728884,
+      0.985166
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_dome",
+      "role": "sage_face_body",
+      "verts": 130,
+      "tris": 256,
+      "vol": 0.16742356,
+      "rect": [
+        0.012,
+        0.7,
+        0.43,
+        0.988
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "role": "sage_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.01023043,
+      "rect": [
+        0.012,
+        0.495,
+        0.1386,
+        0.684
+      ]
+    },
+    {
+      "name": "toe_0",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.097,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_1",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.111,
+        0.012,
+        0.196,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_2",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.21,
+        0.012,
+        0.295,
+        0.149
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "role": "sage_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.01023043,
+      "rect": [
+        0.1536,
+        0.495,
+        0.2801,
+        0.684
+      ]
+    },
+    {
+      "name": "toe_3",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.309,
+        0.012,
+        0.394,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_4",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.408,
+        0.012,
+        0.493,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_5",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.507,
+        0.012,
+        0.592,
+        0.149
+      ]
+    },
+    {
+      "name": "leg_br",
+      "role": "sage_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00954277,
+      "rect": [
+        0.2951,
+        0.495,
+        0.4217,
+        0.684
+      ]
+    },
+    {
+      "name": "toe_6",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.606,
+        0.012,
+        0.691,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_7",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.705,
+        0.012,
+        0.79,
+        0.149
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "role": "sage_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00954277,
+      "rect": [
+        0.4367,
+        0.495,
+        0.5633,
+        0.684
+      ]
+    },
+    {
+      "name": "toe_8",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.804,
+        0.012,
+        0.889,
+        0.149
+      ]
+    },
+    {
+      "name": "toe_9",
+      "role": "ivory_nail",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.121e-05,
+      "rect": [
+        0.903,
+        0.012,
+        0.988,
+        0.149
+      ]
+    },
+    {
+      "name": "apron_bib",
+      "role": "leather_apron",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.00522548,
+      "rect": [
+        0.446,
+        0.7,
+        0.76,
+        0.988
+      ]
+    },
+    {
+      "name": "apron_strap_r",
+      "role": "leather_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00031528,
+      "rect": [
+        0.7552,
+        0.315,
+        0.8641,
+        0.479
+      ]
+    },
+    {
+      "name": "apron_strap_l",
+      "role": "leather_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00034084,
+      "rect": [
+        0.8791,
+        0.315,
+        0.988,
+        0.479
+      ]
+    },
+    {
+      "name": "apron_tie",
+      "role": "leather_strap",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00032182,
+      "rect": [
+        0.012,
+        0.165,
+        0.1944,
+        0.299
+      ]
+    },
+    {
+      "name": "yoke_beam",
+      "role": "weathered_oak",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.00149107,
+      "rect": [
+        0.012,
+        0.315,
+        0.1209,
+        0.479
+      ]
+    },
+    {
+      "name": "ring_r",
+      "role": "burnished_brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 1.593e-05,
+      "rect": [
+        0.2104,
+        0.165,
+        0.3928,
+        0.299
+      ]
+    },
+    {
+      "name": "bell_r",
+      "role": "burnished_brass",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.00033222,
+      "rect": [
+        0.5075,
+        0.315,
+        0.6164,
+        0.479
+      ]
+    },
+    {
+      "name": "clapper_r",
+      "role": "burnished_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.725e-05,
+      "rect": [
+        0.6072,
+        0.165,
+        0.7896,
+        0.299
+      ]
+    },
+    {
+      "name": "ring_l",
+      "role": "burnished_brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 1.593e-05,
+      "rect": [
+        0.4088,
+        0.165,
+        0.5912,
+        0.299
+      ]
+    },
+    {
+      "name": "bell_l",
+      "role": "burnished_brass",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.00033222,
+      "rect": [
+        0.6314,
+        0.315,
+        0.7402,
+        0.479
+      ]
+    },
+    {
+      "name": "clapper_l",
+      "role": "burnished_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.725e-05,
+      "rect": [
+        0.8056,
+        0.165,
+        0.988,
+        0.299
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "sage_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.00596423,
+      "rect": [
+        0.5783,
+        0.495,
+        0.7049,
+        0.684
+      ]
+    },
+    {
+      "name": "mallet_handle",
+      "role": "pale_wood",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00173352,
+      "rect": [
+        0.1359,
+        0.315,
+        0.2447,
+        0.479
+      ]
+    },
+    {
+      "name": "mallet_collar",
+      "role": "burnished_brass",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.00013242,
+      "rect": [
+        0.2597,
+        0.315,
+        0.3686,
+        0.479
+      ]
+    },
+    {
+      "name": "mallet_head",
+      "role": "burnished_brass",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.00396048,
+      "rect": [
+        0.776,
+        0.7,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "sage_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00569259,
+      "rect": [
+        0.7199,
+        0.495,
+        0.8464,
+        0.684
+      ]
+    },
+    {
+      "name": "mitt_palm",
+      "role": "quilted_mitt",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00565106,
+      "rect": [
+        0.8614,
+        0.495,
+        0.988,
+        0.684
+      ]
+    },
+    {
+      "name": "mitt_thumb",
+      "role": "quilted_mitt",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00066004,
+      "rect": [
+        0.3836,
+        0.315,
+        0.4925,
+        0.479
+      ]
+    }
+  ]
+}

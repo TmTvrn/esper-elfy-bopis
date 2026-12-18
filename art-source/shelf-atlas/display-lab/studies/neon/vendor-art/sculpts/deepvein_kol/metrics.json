@@ -1,0 +1,713 @@
+{
+  "asset": "deepvein_kol",
+  "display_name": "Deepvein Kol",
+  "model": "deepvein_kol",
+  "gallery_id": 498,
+  "collection": "Minerals",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "deepvein_kol",
+  "expected_assemblies": 1,
+  "triangles": 1960,
+  "raw_gltf_vertices": 2747,
+  "welded_1e5_vertices": 1066,
+  "welded_1e5_connected_shells": 45,
+  "materials": 1,
+  "material_names": [
+    "M_DeepveinKol"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "deepvein_kol",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.438264,
+    -0.299749,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.438264,
+    0.299749,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.876528,
+    0.599499,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.604,
+  "welded_topology": {
+    "welded_verts": 1066,
+    "welded_shells": 45,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.702763,
+    "min_dot_corner": 0.391369,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3279208,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb",
+      "  1960 triangles, 2747 positions, 2747 normals, 2747 UV0",
+      "  Mesh-local XYZ [-0.438264, 0, -0.299749] to [0.438264, 1, 0.299749], size [0.876528, 1, 0.599499]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS deepvein_kol 1960 triangles 45 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/station.glb",
+    "original_raw_triangles": 5562,
+    "new_triangles": 1960,
+    "triangle_delta": -3602,
+    "reduction_vs_raw_pct": 64.76,
+    "original_dims_blender_xyz": [
+      0.8308,
+      0.7307,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.876528,
+      0.599499,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "boot_r",
+      "role": "leather_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0022083,
+      "rect": [
+        0.8822,
+        0.6772,
+        0.9928,
+        0.7728
+      ]
+    },
+    {
+      "name": "toecap_r",
+      "role": "steel_metal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006413,
+      "rect": [
+        0.6322,
+        0.5672,
+        0.7428,
+        0.6628
+      ]
+    },
+    {
+      "name": "boot_cuff_r",
+      "role": "leather_boot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0010621,
+      "rect": [
+        0.1322,
+        0.0072,
+        0.2428,
+        0.1328
+      ]
+    },
+    {
+      "name": "boot_l",
+      "role": "leather_boot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0022083,
+      "rect": [
+        0.5072,
+        0.5672,
+        0.6178,
+        0.6628
+      ]
+    },
+    {
+      "name": "toecap_l",
+      "role": "steel_metal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006413,
+      "rect": [
+        0.7572,
+        0.5672,
+        0.8678,
+        0.6628
+      ]
+    },
+    {
+      "name": "boot_cuff_l",
+      "role": "leather_boot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0010649,
+      "rect": [
+        0.2572,
+        0.0072,
+        0.3678,
+        0.1328
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "denim_leg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0063948,
+      "rect": [
+        0.0072,
+        0.5672,
+        0.2428,
+        0.7728
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "denim_leg",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0060562,
+      "rect": [
+        0.2572,
+        0.5672,
+        0.4928,
+        0.7728
+      ]
+    },
+    {
+      "name": "torso_body",
+      "role": "overalls_torso",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0523005,
+      "rect": [
+        0.0072,
+        0.7872,
+        0.2428,
+        0.9928
+      ]
+    },
+    {
+      "name": "shoulder_r",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0040056,
+      "rect": [
+        0.6322,
+        0.8972,
+        0.7428,
+        0.9928
+      ]
+    },
+    {
+      "name": "shoulder_l",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.003681,
+      "rect": [
+        0.7572,
+        0.8972,
+        0.8678,
+        0.9928
+      ]
+    },
+    {
+      "name": "strap_r",
+      "role": "denim_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000469,
+      "rect": [
+        0.0072,
+        0.2872,
+        0.1178,
+        0.4128
+      ]
+    },
+    {
+      "name": "strap_l",
+      "role": "denim_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004682,
+      "rect": [
+        0.1322,
+        0.2872,
+        0.2428,
+        0.4128
+      ]
+    },
+    {
+      "name": "buckle_r",
+      "role": "brass_buckle",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.59e-05,
+      "rect": [
+        0.2572,
+        0.2872,
+        0.3678,
+        0.4128
+      ]
+    },
+    {
+      "name": "buckle_l",
+      "role": "brass_buckle",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.59e-05,
+      "rect": [
+        0.3822,
+        0.2872,
+        0.4928,
+        0.4128
+      ]
+    },
+    {
+      "name": "bandana_ring",
+      "role": "red_bandana",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0026643,
+      "rect": [
+        0.0072,
+        0.4272,
+        0.1178,
+        0.5528
+      ]
+    },
+    {
+      "name": "bandana_knot",
+      "role": "red_bandana",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001921,
+      "rect": [
+        0.1322,
+        0.4272,
+        0.2428,
+        0.5528
+      ]
+    },
+    {
+      "name": "bandana_tail_l",
+      "role": "red_bandana",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.7e-05,
+      "rect": [
+        0.2572,
+        0.4272,
+        0.3678,
+        0.5528
+      ]
+    },
+    {
+      "name": "bandana_tail_r",
+      "role": "red_bandana",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.55e-05,
+      "rect": [
+        0.3822,
+        0.4272,
+        0.4928,
+        0.5528
+      ]
+    },
+    {
+      "name": "head_skull",
+      "role": "slate_rock",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0100578,
+      "rect": [
+        0.5072,
+        0.8972,
+        0.6178,
+        0.9928
+      ]
+    },
+    {
+      "name": "face_plate",
+      "role": "granite_face",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0060263,
+      "rect": [
+        0.2572,
+        0.7872,
+        0.4928,
+        0.9928
+      ]
+    },
+    {
+      "name": "eye_bezel",
+      "role": "slate_rock",
+      "verts": 40,
+      "tris": 80,
+      "vol": 7.45e-05,
+      "rect": [
+        0.8822,
+        0.5672,
+        0.9928,
+        0.6628
+      ]
+    },
+    {
+      "name": "cyclops_eye",
+      "role": "golden_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0001474,
+      "rect": [
+        0.0072,
+        0.1472,
+        0.1178,
+        0.2728
+      ]
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0040281,
+      "rect": [
+        0.8822,
+        0.8972,
+        0.9928,
+        0.9928
+      ]
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0027156,
+      "rect": [
+        0.5072,
+        0.7872,
+        0.6178,
+        0.8828
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0007612,
+      "rect": [
+        0.6322,
+        0.7872,
+        0.7428,
+        0.8828
+      ]
+    },
+    {
+      "name": "thumb_r",
+      "role": "slate_rock",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.1e-05,
+      "rect": [
+        0.7572,
+        0.7872,
+        0.8678,
+        0.8828
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0027953,
+      "rect": [
+        0.8822,
+        0.7872,
+        0.9928,
+        0.8828
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0018882,
+      "rect": [
+        0.5072,
+        0.6772,
+        0.6178,
+        0.7728
+      ]
+    },
+    {
+      "name": "hand_l_fist",
+      "role": "slate_rock",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008874,
+      "rect": [
+        0.6322,
+        0.6772,
+        0.7428,
+        0.7728
+      ]
+    },
+    {
+      "name": "hand_l_fingers",
+      "role": "slate_rock",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002176,
+      "rect": [
+        0.7572,
+        0.6772,
+        0.8678,
+        0.7728
+      ]
+    },
+    {
+      "name": "pick_handle",
+      "role": "hickory_wood",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0015453,
+      "rect": [
+        0.1322,
+        0.1472,
+        0.2428,
+        0.2728
+      ]
+    },
+    {
+      "name": "pick_collar",
+      "role": "steel_metal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005279,
+      "rect": [
+        0.2572,
+        0.1472,
+        0.3678,
+        0.2728
+      ]
+    },
+    {
+      "name": "pick_blade_up",
+      "role": "steel_metal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0003087,
+      "rect": [
+        0.3822,
+        0.1472,
+        0.4928,
+        0.2728
+      ]
+    },
+    {
+      "name": "pick_blade_dn",
+      "role": "steel_metal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0003126,
+      "rect": [
+        0.0072,
+        0.0072,
+        0.1178,
+        0.1328
+      ]
+    },
+    {
+      "name": "back_spine_pad",
+      "role": "slate_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0078293,
+      "rect": [
+        0.3822,
+        0.0072,
+        0.4928,
+        0.1328
+      ]
+    },
+    {
+      "name": "crystal_0",
+      "role": "amethyst_gem",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0008862,
+      "rect": [
+        0.5072,
+        0.3805,
+        0.6595,
+        0.5528
+      ]
+    },
+    {
+      "name": "crystal_1",
+      "role": "amethyst_gem",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0006232,
+      "rect": [
+        0.6739,
+        0.3805,
+        0.8261,
+        0.5528
+      ]
+    },
+    {
+      "name": "crystal_2",
+      "role": "amethyst_gem",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000779,
+      "rect": [
+        0.8405,
+        0.3805,
+        0.9928,
+        0.5528
+      ]
+    },
+    {
+      "name": "crystal_3",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0005793,
+      "rect": [
+        0.5072,
+        0.1939,
+        0.6595,
+        0.3661
+      ]
+    },
+    {
+      "name": "crystal_4",
+      "role": "amethyst_gem",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0005598,
+      "rect": [
+        0.6739,
+        0.1939,
+        0.8261,
+        0.3661
+      ]
+    },
+    {
+      "name": "crystal_5",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0004557,
+      "rect": [
+        0.8405,
+        0.1939,
+        0.9928,
+        0.3661
+      ]
+    },
+    {
+      "name": "crystal_6",
+      "role": "amethyst_gem",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004358,
+      "rect": [
+        0.5072,
+        0.0072,
+        0.6595,
+        0.1795
+      ]
+    },
+    {
+      "name": "crystal_7",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0002996,
+      "rect": [
+        0.6739,
+        0.0072,
+        0.8261,
+        0.1795
+      ]
+    },
+    {
+      "name": "crystal_8",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0002138,
+      "rect": [
+        0.8405,
+        0.0072,
+        0.9928,
+        0.1795
+      ]
+    }
+  ]
+}
