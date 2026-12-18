@@ -42,7 +42,11 @@ SIZE_RULES = {
     'sapstone-rings': (None, 'mug coaster: parent N7 flat read by surface_plate.py, provisional'),
     'halo-stack': ('240x120', 'mobile shadow panel: height = parent carton height (120 mm), 2:1, provisional'),
     'dock-run': (None, 'charging bay rail: no parent flat; surface_plate.py band default, provisional'),
+    'blue-coffee': ('90x90', 'size as first set for this plate (--size 90x90, worker B), provisional'),
 }
+# Astra 00:15: "Prefer text-free insets for the three small hero images too" (+ Daily Pour blue-coffee):
+# plate.png is the text-free plate; the lettered version is kept as plate-lockup.png for reference.
+PRIMARY_TEXTFREE = {'listening-loop', 'sapstone-rings', 'halo-stack', 'blue-coffee'}
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
@@ -50,9 +54,17 @@ def git(*a, binary=False):
     return subprocess.run(['git', '-C', str(REPO)] + list(a), capture_output=True, text=not binary)
 
 
+def wave_of(slug):
+    ref = f'origin/{BRANCH}'
+    for d in git('ls-tree', '-d', '--name-only', ref, SURF).stdout.split():
+        if git('ls-tree', '-d', '--name-only', ref, f'{d}/{slug}').stdout.strip():
+            return d[len(SURF):]
+    return WAVE
+
+
 def neon_files(slug):
     ref = f'origin/{BRANCH}'
-    folder = f'{SURF}{WAVE}/{slug}/'
+    folder = f'{SURF}{wave_of(slug)}/{slug}/'
     files = git('ls-tree', '-r', '--name-only', ref, '--', folder).stdout.split()
     return ref, folder, files
 
@@ -106,7 +118,7 @@ def receipt_row(slug, master, commit, files, plate_rel):
     prompt = next((f for f in files if f.endswith('prompt.txt')), '')
     meta = next((f for f in files if f.endswith('.json')), '')
     b = SP.briefs().get(slug, {})
-    return dict(slug=slug, wave=WAVE, path=master, branch=BRANCH, commit=commit, sha256=sha(data), lfs='yes' if oid else 'no',
+    return dict(slug=slug, wave=master[len(SURF):].split('/')[0], path=master, branch=BRANCH, commit=commit, sha256=sha(data), lfs='yes' if oid else 'no',
                 bytes=len(data), prompt=prompt, prompt_sha256=sha(RS.blob(ref, prompt)[0]) if prompt else '', metadata=meta,
                 brief_parent=b.get('parent', ''), brief_application=b.get('application', ''), brief_aspect=b.get('aspect', ''),
                 state='new', received_utc=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), plate=plate_rel,
@@ -121,7 +133,25 @@ def run(slug):
     mfile = MASTERS / master
     size, why = SIZE_RULES.get(slug, (None, 'surface_plate.py default, provisional'))
     cmd = f'VP_MASTERS=<checkout of neon/vendor-art or any dir> python {VPR}/tools/workers/surfaces-D/plates_d.py {slug}'
-    rec = SP.build(slug, master, str(mfile), BRANCH, commit, None, None, False, size, cmd)
+    lockup = None
+    if slug in PRIMARY_TEXTFREE:
+        # lettered reference first, into scratch, then the primary build with no pairing layer
+        scratch = Path(os.environ.get('VP_SCRATCH') or VP / '_scratch') / f'surface-{slug}-lockup'
+        if scratch.exists():
+            shutil.rmtree(scratch)
+        lrec = SP.build(slug, master, str(mfile), BRANCH, commit, None, str(scratch), False, size, cmd)
+        lockup = (scratch / 'plate.png', lrec.get('pairing'))
+        orig = SP.pairing_asset
+        SP.pairing_asset = lambda parent: None          # monkeypatch in this process only; surface_plate.py is not edited
+        try:
+            rec = SP.build(slug, master, str(mfile), BRANCH, commit, None, None, False, size, cmd)
+        finally:
+            SP.pairing_asset = orig
+        shutil.copy(lockup[0], out / 'plate-lockup.png')
+        a, b = Image.open(out / 'plate.png'), Image.open(out / 'plate-textfree.png')
+        assert a.size == b.size and a.tobytes() == b.tobytes(), 'plate.png must equal plate-textfree.png'
+    else:
+        rec = SP.build(slug, master, str(mfile), BRANCH, commit, None, None, False, size, cmd)
     ex = extras(slug, out, mfile, master, commit, rec)
     pj = json.load(open(out / 'plate.json'))
     pj['regenerate'] = cmd
@@ -129,6 +159,12 @@ def run(slug):
     pj['size_provisional'] = True
     pj['outputs'].update({'master-uncut': ex['master-uncut'] + ' (+ master-uncut.json)'})
     pj['worker'] = 'D'
+    if lockup:
+        pj['primary'] = 'textfree'
+        pj['primary_note'] = ('Astra, issue #1 00:15: prefer text-free insets for the small hero images. plate.png has the same pixels as '
+                              'plate-textfree.png; atlas, game WebPs and proof are built without the lockup. plate-lockup.png is the lettered reference.')
+        pj['lockup_reference'] = {'file': 'plate-lockup.png', 'size_px': list(Image.open(out / 'plate-lockup.png').size), 'pairing': lockup[1]}
+        pj['outputs']['plate-lockup.png'] = 'lettered reference (pairing lockup), not the primary plate'
     json.dump(pj, open(out / 'plate.json', 'w'), indent=1, ensure_ascii=False)
     return receipt_row(slug, master, commit, files, f'{VPR}/derivatives/surfaces/{slug}/')
 
@@ -140,7 +176,9 @@ def main():
     rt.parent.mkdir(parents=True, exist_ok=True)
     rows = {r['slug']: r for r in csv.DictReader(open(rt), delimiter='\t')} if rt.exists() else {}
     for s in slugs:
-        rows[s] = run(s)
+        row = run(s)
+        if row['wave'] == WAVE:                     # other waves' receipt rows belong to their own worker files
+            rows[s] = row
         print('receipt row', s)
     with open(rt, 'w', newline='') as f:
         w = csv.DictWriter(f, RS.COLS, delimiter='\t', lineterminator='\n'); w.writeheader()

@@ -6,8 +6,8 @@
  "source": {
   "path": "(render scratch)/surface-halo-stack-face.png",
   "commit": null,
-  "sha256": "64125e254a170cb1f5b8fecce83039a7a65913d96583c0eeee1cb85c255f4c36",
-  "bytes": 1373232,
+  "sha256": "1327f5e50e4e9a5b29fe6cf12976f6fbc10f3fbb7bef8ea65f43a5aa68325759",
+  "bytes": 1364782,
   "width": 1968,
   "height": 1008,
   "mode": "RGBA"
@@ -15,7 +15,7 @@
  "tool": {
   "script": "tools/game_derivative.py",
   "repo_head": null,
-  "made": "2026-12-18T00:11:29Z",
+  "made": "2026-12-18T00:25:27Z",
   "params": {
    "kind": "sign",
    "sizes": [
@@ -45,8 +45,8 @@
    "file": "plate-game.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 28832,
-   "sha256": "1799d25e5c2831627ffabd136d708d641631af50aba9294bd9a20e2de9ecdc2a",
+   "bytes": 28152,
+   "sha256": "c5e9fc227ede11835d4ae4e146f97a65b82d09618f0d0748bbf0554d43a4a12a",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -66,8 +66,8 @@
    "file": "plate-game.png",
    "width": 1024,
    "height": 1024,
-   "bytes": 517739,
-   "sha256": "21e3eb4336fd52510e9cf9ee08fc81dab735f485a917fde857f1a07fba9b2f95",
+   "bytes": 516621,
+   "sha256": "7eace2c621342a8c2e93af268045d8523c2d8cafac92171c9e81370110f483b5",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -87,8 +87,8 @@
    "file": "plate-game.pm.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 28252,
-   "sha256": "fa629fea6301a1d3f01932b9a9c87966f22a1126f55819c6ded046e6f0d08958",
+   "bytes": 27458,
+   "sha256": "29a38da871a0e220aa0de2e2875111fa081a008cee4f6fa1a94c2a5833713bd3",
    "gpu_bytes_rgba8_mips": 5592404,
    "alpha": "premultiplied",
    "content_px": [
@@ -109,8 +109,8 @@
    "file": "plate-game-512.webp",
    "width": 512,
    "height": 512,
-   "bytes": 12988,
-   "sha256": "647f04275dab8639aef5ad0d99fbeacece2c49ed81d8be2ceb43b7777667b148",
+   "bytes": 12686,
+   "sha256": "b7742446d5f2f2a2ea6af3e8efd0cf19e62dea567d142ec116daabc0f2047fd2",
    "gpu_bytes_rgba8_mips": 1398100,
    "content_px": [
     0,

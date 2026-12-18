@@ -28,6 +28,11 @@
    1024
   ]
  },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/listening-loop/master-uncut.jpg",
+  "sha256": "21852e819e16cee5df9401ebe71b55d4671508c321f07e61d4ba8cb13c6f5229",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
  "plate_px": [
   960,
   960
@@ -77,11 +82,7 @@
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py listening-loop",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
- "pairing": {
-  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/mark.png",
-  "sha256": "7a779099689cd0ba0dc3df0a0d008668c45225cd0620fb2df39bca58122ea856",
-  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
- },
+ "pairing": null,
  "outputs": {
   "plate.svg": "layers art (linked master), pairing, guide, cut, info",
   "atlas.png": "1024x1024 square game texture (game_atlas true), 11.200 px/mm, faces ['top']",
@@ -90,10 +91,25 @@
   "plate.png / plate-textfree.png": "960x960 px at source resolution (trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
   "plate-preview.png": "3 px/mm preview with guides, cuts and info",
   "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
-  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)",
+  "plate-lockup.png": "lettered reference (pairing lockup), not the primary plate"
  },
  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
- "made": "2026-12-18T00:10:59Z",
+ "made": "2026-12-18T00:25:04Z",
  "size_rule": "cape patch: no boxed parent flat (hang tag only); surface_plate.py round default, provisional",
- "worker": "D"
+ "worker": "D",
+ "primary": "textfree",
+ "primary_note": "Astra, issue #1 00:15: prefer text-free insets for the small hero images. plate.png has the same pixels as plate-textfree.png; atlas, game WebPs and proof are built without the lockup. plate-lockup.png is the lettered reference.",
+ "lockup_reference": {
+  "file": "plate-lockup.png",
+  "size_px": [
+   960,
+   960
+  ],
+  "pairing": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/mark.png",
+   "sha256": "7a779099689cd0ba0dc3df0a0d008668c45225cd0620fb2df39bca58122ea856",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  }
+ }
 }

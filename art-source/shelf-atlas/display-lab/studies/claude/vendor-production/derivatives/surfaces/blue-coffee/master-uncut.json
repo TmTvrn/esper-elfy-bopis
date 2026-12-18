@@ -1,0 +1,15 @@
+{
+ "slug": "blue-coffee",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/blue-coffee.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "2fb77f473b5dfc37c762269bf05977a3ac529ff8",
+  "sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "pixels": [
+   1024,
+   1024
+  ]
+ }
+}
