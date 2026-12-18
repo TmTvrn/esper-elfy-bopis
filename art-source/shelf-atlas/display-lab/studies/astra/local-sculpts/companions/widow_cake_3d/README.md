@@ -8,9 +8,12 @@ All three fluted tiers carry closed eyelids, lashes and wine-red tears. Both soc
 
 | Version | Triangles | Vertices | Bytes |
 |---|---:|---:|---:|
-| Archive | 12,685 | 11,323 | 213,148 |
+| Packed source | 12,964 | 11,370 | — |
+| Isolated archive | 12,685 | 11,323 | 213,148 |
 | [Shelf](shelf.glb) | 15,201 | 14,533 | 266,792 |
 | [In hand](widow_cake_3d.glb) | 15,721 | 14,833 | 273,512 |
+
+The raw `loop.glb` draw uses 38,892 indices. Isolation removed 279 collapsed triangles and retained all 2,012 reverse-wound pairs. The `original` metrics and the archive image refer to the cleaned, isolated model. Packed bytes are shared by the entire scenery file.
 
 ## Handling
 

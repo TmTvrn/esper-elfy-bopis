@@ -8,9 +8,12 @@ Replaced angular eye slashes with the source’s two sleepy curves and closed mo
 
 | Version | Triangles | Vertices | Bytes |
 |---|---:|---:|---:|
-| Archive | 5,804 | 6,409 | 112,888 |
+| Packed source | 8,316 | 6,409 | — |
+| Isolated archive | 5,804 | 6,409 | 112,888 |
 | [Shelf](shelf.glb) | 6,097 | 6,725 | 118,468 |
 | [In hand](unborn_sun_3d.glb) | 6,239 | 6,887 | 121,264 |
+
+The raw `attic.glb` draw uses 24,948 indices. Isolation removed 2,512 duplicate triangles and retained all 162 reverse-wound pairs. The `original` metrics and the archive image refer to the cleaned, isolated model. Packed bytes are shared by the entire scenery file.
 
 ## Handling
 

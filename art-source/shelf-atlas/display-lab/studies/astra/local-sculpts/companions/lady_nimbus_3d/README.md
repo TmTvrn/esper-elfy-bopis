@@ -8,9 +8,12 @@ Six pale filaments follow the original lightning pattern across the globe. Two r
 
 | Version | Triangles | Vertices | Bytes |
 |---|---:|---:|---:|
-| Archive | 6,340 | 6,695 | 119,536 |
+| Packed source | 6,356 | 6,695 | — |
+| Isolated archive | 6,340 | 6,695 | 119,536 |
 | [Shelf](shelf.glb) | 7,259 | 7,543 | 135,220 |
 | [In hand](lady_nimbus_3d.glb) | 8,105 | 8,147 | 147,544 |
+
+The raw `station.glb` draw uses 19,068 indices. Isolation removed 16 collapsed triangles and retained all 650 reverse-wound pairs. The `original` metrics and the archive image refer to the cleaned, isolated model. Packed bytes are shared by the entire scenery file.
 
 ## Handling
 

@@ -64,5 +64,16 @@
     "vertices": 7543,
     "shellTriangles": 0
   },
-  "shared": false
+  "shared": false,
+  "packedSource": {
+    "vertices": 6695,
+    "indices": 19068,
+    "triangles": 6356
+  },
+  "archiveCleanup": {
+    "collapsedRemoved": 16,
+    "duplicateFacesRemoved": 0,
+    "reversePairsKept": 650,
+    "verticesReleased": 0
+  }
 }

@@ -99,5 +99,16 @@
     "vertices": 6725,
     "triangles": 6097,
     "shellTriangles": 0
+  },
+  "packedSource": {
+    "vertices": 6409,
+    "indices": 24948,
+    "triangles": 8316
+  },
+  "archiveCleanup": {
+    "collapsedRemoved": 0,
+    "duplicateFacesRemoved": 2512,
+    "reversePairsKept": 162,
+    "verticesReleased": 0
   }
 }

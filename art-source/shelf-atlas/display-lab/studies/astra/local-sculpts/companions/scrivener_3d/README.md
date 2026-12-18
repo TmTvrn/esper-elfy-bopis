@@ -8,9 +8,12 @@ Short clusters of dark strokes and a narrow wine-colored margin run down both fa
 
 | Version | Triangles | Vertices | Bytes |
 |---|---:|---:|---:|
-| Archive | 7,278 | 5,945 | 116,160 |
+| Packed source | 7,312 | 5,948 | — |
+| Isolated archive | 7,278 | 5,945 | 116,160 |
 | [Shelf](shelf.glb) | 8,142 | 6,299 | 125,584 |
 | [In hand](scrivener_3d.glb) | 8,408 | 6,420 | 128,632 |
+
+The raw `station.glb` draw uses 21,936 indices. Isolation removed 34 collapsed triangles and retained all 1,902 reverse-wound pairs. The `original` metrics and the archive image refer to the cleaned, isolated model. Packed bytes are shared by the entire scenery file.
 
 ## Handling
 

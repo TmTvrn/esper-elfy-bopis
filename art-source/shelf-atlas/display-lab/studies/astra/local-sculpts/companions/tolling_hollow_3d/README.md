@@ -8,9 +8,12 @@ The paint follows the source cracks around the eye. A dark pupil and violet iris
 
 | Version | Triangles | Vertices | Bytes |
 |---|---:|---:|---:|
-| Archive | 7,264 | 8,662 | 148,696 |
+| Packed source | 7,330 | 8,670 | — |
+| Isolated archive | 7,264 | 8,662 | 148,696 |
 | [Shelf](shelf.glb) | 9,861 | 11,576 | 199,276 |
 | [In hand](tolling_hollow_3d.glb) | 9,861 | 11,576 | 199,276 |
+
+The raw `station.glb` draw uses 21,990 indices. Isolation removed 66 collapsed triangles and retained all nondegenerate faces. The `original` metrics and the archive image refer to the cleaned, isolated model. Packed bytes are shared by the entire scenery file.
 
 ## Handling
 
