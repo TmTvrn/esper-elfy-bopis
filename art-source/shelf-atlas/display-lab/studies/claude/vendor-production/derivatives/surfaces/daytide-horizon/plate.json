@@ -92,9 +92,9 @@
  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py daytide-horizon   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
  "pairing": {
-  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
-  "sha256": "ac339a17a2b48cd0ff314087eb39b858614592d00200ebad0e6a2899a9dd6b83",
-  "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/daytide-horizon/pairing-band.png",
+  "sha256": "b66f23b13ff8fce7274f9bfedbf091c39d85d6be07c3271a765396c6b355412f",
+  "commit": null
  },
  "outputs": {
   "plate.svg": "layers art (linked master), pairing, guide, cut, info",
@@ -109,8 +109,15 @@
   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
   "worker_helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py"
  },
- "made": "2026-12-18T00:10:02Z",
+ "made": "2026-12-18T00:11:34Z",
  "worker": "surfaces-B",
+ "pairing_band": {
+  "file": "pairing-band.png",
+  "from": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
+  "fill": "#f4ead8",
+  "rim": "#2f2a4a",
+  "why": "the lockup sat on busy foliage at the lower right and did not read at 96 px; set on a small solid band (surface_plate.py places the pairing at the lower right for panels)"
+ },
  "check_source_px": {
   "plate.png": [
    1344,
