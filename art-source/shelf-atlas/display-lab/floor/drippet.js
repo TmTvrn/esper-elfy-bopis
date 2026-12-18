@@ -85,6 +85,8 @@ import { lacCast } from './lac-cast.js'
 import { plasmoCast } from './plasmo-cast.js'
 import { globuleCast } from './globule-cast.js'
 import { chewCast } from './chew-cast.js'
+import { emberWickCast } from './ember-wick-cast.js'
+import { spumeCast } from './spume-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -372,6 +374,8 @@ const molds=Object.freeze({
   plasmo:plasmoCast,
   globule:globuleCast,
   chew:chewCast,
+  ember_wick:emberWickCast,
+  spume:spumeCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

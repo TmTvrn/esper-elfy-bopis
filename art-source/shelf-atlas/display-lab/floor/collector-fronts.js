@@ -40,12 +40,15 @@ export function actions(kit){
     kit.box(side*2.962,1.792,.198,.15,.102,.094,base)
     box(0,1.812,0,.355,.199,.192,navy)
     box(0,1.729,.1,.363,.027,.02,lit)
-    box(0,1.914,0,.372,.042,.206,rim)
+    box(0,1.914,0,flame?.372:.451,.042,flame?.206:.402,rim)
     logo('heroes',0,1.824,.114,.344,.124)
-    // Leave space behind each figure for the tail and the breaking wave.
+    // The foam creature needs a deeper tray. Take the shield supports
+    // back to its rear corners and return the ends under the shield.
+    const post=flame?-.071:-.203
     for(const s of [-1,1]){
-      box(.159*s,2.214,-.071,.037,.578,.055,base)
-      box(.159*s,2.214,-.041,.019,.578,.012,rim)
+      box(.159*s,2.214,post,.037,.578,.055,base)
+      box(.159*s,2.214,post+.03,.019,.578,.012,rim)
+      if(!flame)box(.159*s,2.48,-.139,.037,.046,.166,base)
     }
     // Long asymmetric rays carry the insignia beyond the silhouette of
     // the case. Keep the lower half narrow for the original side cards.
@@ -76,12 +79,13 @@ export function actions(kit){
       for(const s of [-1,1]){
         for(let j=0;j<4;j++){
           const d=.08-.014*j
-          bead(s*(.128+.012*j),1.967+j*.079,.073,d,d,d,j%2?ice:aqua)
+          bead(s*(.221+.011*j),1.965+j*.079,-.095,d*.81,d*.81,d*.81,j%2?ice:aqua)
         }
       }
-      figure('spume',-.022,1.951,-.028,.398,.311)
+      figure('spume',-.005,1.952,.009,.398,.311)
     }
-    pad(0,1.941,0,.273,.021,.206,lit)
+    if(flame)pad(0,1.941,0,.273,.021,.206,lit)
+    else box(0,1.941,0,.424,.022,.387,lit)
   }
 }
 
