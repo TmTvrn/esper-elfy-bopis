@@ -10,6 +10,7 @@ import { packs } from './cast-packs.js'
 import { approved, cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
 import { finishCast } from './cast-finish.js'
 import { mountCompanions } from './companion-fit.js'
+import { studyQueue } from './study-queue.js'
 import { sheets } from './brand-sheets.js'
 
 // The approved casts carry hundreds of opaque RGB maps. Keeping every
@@ -27,12 +28,12 @@ function studyPrints(parser){
   }
 }
 
-export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
+export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast,camera){
   const originalCast=cast==='original'
   const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
   const companions=originalCast?[]:document.querySelector('meta[name="lab-companions"]')?.content.split(',')??[]
   const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3',installed)
-  const studies=new Map()
+  const mounts=new Map()
   async function loadStudy(model){
     const file=pair[model]
     const url=new URL('../'+studyPath(file),import.meta.url)
@@ -51,12 +52,6 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       console.warn('Using packed figure for '+model,error)
       return null
     }
-  }
-  // Keep the Cabinet pair matched even if a file disappears mid-load.
-  const heroes=Object.keys(cabinetCasts.zero)
-  if(!cast&&pair&&heroes.every(id=>Object.hasOwn(pair,id))){
-    const both=Promise.all(heroes.map(loadStudy))
-    heroes.forEach((id,i)=>studies.set(id,both.then(parts=>parts.every(Boolean)?parts[i]:null)))
   }
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance,root){
@@ -114,18 +109,20 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
     const mounted=await mountCompanions({toys,byModel,installed:companions,scene,batch,animate,track,inspection,painted,clear})
     for(const toy of toys.children){
-      const {model,baked,glass}=toy.userData
+      const {model}=toy.userData
       if(mounted.has(model))continue
-      // The body and its translucent shell carry the same model ID. Resolve
-      // one replacement regardless of part order, before either drawing path.
-      let study
+      // Resolve the replacement once for all packs, copies and shells.
+      // Unrelated packed figures need not wait on a distant sculpture.
       if(pair&&Object.hasOwn(pair,model)){
-        if(!studies.has(model))studies.set(model,loadStudy(model))
-        study=await studies.get(model)
-        if(study&&glass)continue
-      }
+        if(!mounts.has(model))mounts.set(model,[])
+        mounts.get(model).push(study=>place(toy,study))
+      }else place(toy)
+    }
+    function place(toy,study){
+      const {model,baked,glass}=toy.userData
+      if(study&&glass)return
       const geometry=study?.geometry??castGeometry(toy,originalCast)
-      if(geometry===null)continue
+      if(geometry===null)return
       const material=study?.material??(glass?clear:painted)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
@@ -135,7 +132,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         const g=geometry.toNonIndexed()
         g.computeVertexNormals()
         batch(model,g,vinyl,items)
-        continue
+        return
       }
       // Keep the landmarks visible across the hall. The little loose casts
       // can disappear at distance without losing the silhouette of the display.
@@ -144,6 +141,28 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         if(group.length)byDisplay(toy.name,geometry,material,group,null,small?16:Infinity)
       }
     }
+    paint?.()
+  }
+  async function gallery(){
+    await Promise.all(packs.map(figures))
+    if(!mounts.size)return
+    const heroes=Object.keys(cabinetCasts.zero)
+    const coupled=heroes.every(id=>mounts.has(id))
+    const groups=[]
+    for(const id of mounts.keys()){
+      if(!coupled||!heroes.includes(id))groups.push([id])
+      else if(id===heroes[0])groups.push(heroes)
+    }
+    await studyQueue(groups,byModel,camera,async ids=>{
+      // Install both Cabinet heroes together, or use both packed parts
+      // if a file disappeared between a server listing and the request.
+      const parts=await Promise.all(ids.map(loadStudy))
+      const complete=parts.every(Boolean)
+      ids.forEach((id,i)=>{
+        for(const place of mounts.get(id))place(complete?parts[i]:null)
+        mounts.delete(id)
+      })
+    },paint)
     paint?.()
   }
   async function sheet([id,regions]){
@@ -161,5 +180,5 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     }
     paint?.()
   }
-  await Promise.all([...packs.map(figures),...sheets.map(sheet)])
+  await Promise.all([gallery(),...sheets.map(sheet)])
 }

@@ -37,3 +37,26 @@ do not establish a steady frame rate change.
   failures. A concurrent Phial revision added 1,058 triangles to the
   cover and entrance. The first and second draws of Apron Ghoul, Whorl
   Soot, Mab Milktooth and Seam Stalker matched the old loader exactly.
+
+## First requests for the opening view
+
+A separate run used the same 169 approved studies and recorded request
+start order in Chromium Resource Timing. The queue ranks every copy
+against the current camera, with extra room for small figures near the
+draw limit. It updates the order on travel and drains every pending job.
+The two Cabinet figures install together.
+
+| Studies needed on screen | Before, by request | After, by request | Encoded study bytes through that request |
+| --- | ---: | ---: | ---: |
+| Cover, 9 studies | 136 | 21 | 265.47 → 36.64 MB |
+| Entrance, 15 studies | 136 | 40 | 265.47 → 69.19 MB |
+
+The figures above count studies only, sorted by when each request started.
+They exclude scenery packs, companion models and other page resources.
+Both runs waited at the cover for all downloads to finish, so they show
+the menu's priorities. An immediate Explore click can change the order.
+Total study traffic remained 330.33 MB. Three full views matched exactly.
+Rooms on a Reel differed by one color step at 64 of 655,360 pixels.
+Concurrent art changes added 24 triangles at the entrance. The shared
+machine was busier during this run, so these figures measure transfer
+order only.

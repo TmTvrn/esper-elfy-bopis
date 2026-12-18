@@ -180,9 +180,8 @@ function createRenderer(canvas) {
 }
 
 // Share the store renderer and textures while the game loop is asleep.
-function menuView(scene, renderer) {
+function menuView(scene, renderer, cover=makeEyeCamera()) {
   const menu=byId('start')
-  const cover=makeEyeCamera()
   cover.fov=61
   cover.position.set(0,1.98,5.6)
   cover.lookAt(0,5.88,20)
@@ -236,7 +235,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const lantern=addLanternCar(scene), freight=addFreightCar(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
-  const paint=cameras.fixed?undefined:menuView(scene,renderer)
+  const cover=cameras.fixed||makeEyeCamera()
+  const paint=cameras.fixed?undefined:menuView(scene,renderer,cover)
   operations.then(paint).catch(e=>console.error('Store props',e))
   const distant=lab.distantArt('display-lab/prints/00.webp',tiles).then(paint)
   distant.catch(e=>console.warn('Distant shelves',e))
@@ -273,7 +273,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   if(!reduced)moving.push(glide,breathe,chime,dispatch)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
-  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'))
+  const view=()=>cameras.fixed||(byId('start').hidden?cameras.active:cover)
+  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'),view)
   figures.catch(e=>console.error('Wall artwork',e))
   if(requestedToy && study){
     const button=byId('browse')
