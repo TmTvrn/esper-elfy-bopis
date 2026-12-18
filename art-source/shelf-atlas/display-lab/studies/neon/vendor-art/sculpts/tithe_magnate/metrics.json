@@ -1,0 +1,791 @@
+{
+  "asset": "tithe_magnate",
+  "display_name": "Tithe Magnate",
+  "model": "tithe_magnate",
+  "gallery_id": 588,
+  "collection": "Guild",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tithe_magnate",
+  "expected_assemblies": 1,
+  "triangles": 2156,
+  "raw_gltf_vertices": 2990,
+  "welded_1e5_vertices": 1180,
+  "welded_1e5_connected_shells": 51,
+  "materials": 1,
+  "material_names": [
+    "M_TitheMagnate"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "tithe_magnate",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.499429,
+    -0.296051,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.499429,
+    0.296051,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.998859,
+    0.592103,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.997,
+  "welded_topology": {
+    "welded_verts": 1180,
+    "welded_shells": 51,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.643256,
+    "min_dot_corner": 0.155527,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1728248,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tithe_magnate/tithe_magnate.glb",
+      "  2156 triangles, 2990 positions, 2990 normals, 2990 UV0",
+      "  Mesh-local XYZ [-0.499429, 0, -0.296051] to [0.499429, 1, 0.296051], size [0.998859, 1, 0.592103]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS tithe_magnate 2156 triangles 51 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/station.glb",
+    "original_raw_triangles": 5332,
+    "new_triangles": 2156,
+    "triangle_delta": -3176,
+    "reduction_vs_raw_pct": 59.56,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.532,
+      0.9615
+    ],
+    "new_dims_blender_xyz": [
+      0.998859,
+      0.592103,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "belly_torso",
+      "role": "skin_belly",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0467003,
+      "rect": [
+        0.0068,
+        0.8468,
+        0.1182,
+        0.9932
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "skin_neck",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.002696,
+      "rect": [
+        0.1318,
+        0.8468,
+        0.2432,
+        0.9932
+      ]
+    },
+    {
+      "name": "head_skull",
+      "role": "face_grin",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0017875,
+      "rect": [
+        0.2568,
+        0.8468,
+        0.3682,
+        0.9932
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "yellow_eye",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.05e-05,
+      "rect": [
+        0.3818,
+        0.8468,
+        0.4932,
+        0.9932
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "yellow_eye",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.18e-05,
+      "rect": [
+        0.0068,
+        0.6868,
+        0.1182,
+        0.8332
+      ]
+    },
+    {
+      "name": "brow_l",
+      "role": "skin_neck",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.84e-05,
+      "rect": [
+        0.0068,
+        0.6068,
+        0.0765,
+        0.6732
+      ]
+    },
+    {
+      "name": "tongue",
+      "role": "pink_tongue",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.7e-05,
+      "rect": [
+        0.1318,
+        0.6868,
+        0.2432,
+        0.8332
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "skin_legs",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0068529,
+      "rect": [
+        0.2568,
+        0.6868,
+        0.3682,
+        0.8332
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "skin_legs",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007027,
+      "rect": [
+        0.0901,
+        0.6068,
+        0.1599,
+        0.6732
+      ]
+    },
+    {
+      "name": "claw_r0",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.7e-05,
+      "rect": [
+        0.2568,
+        0.6068,
+        0.3265,
+        0.6732
+      ]
+    },
+    {
+      "name": "claw_r1",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.03e-05,
+      "rect": [
+        0.3401,
+        0.6068,
+        0.4099,
+        0.6732
+      ]
+    },
+    {
+      "name": "claw_r2",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.56e-05,
+      "rect": [
+        0.4235,
+        0.6068,
+        0.4932,
+        0.6732
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "skin_legs",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0068479,
+      "rect": [
+        0.3818,
+        0.6868,
+        0.4932,
+        0.8332
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "skin_legs",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007027,
+      "rect": [
+        0.1735,
+        0.6068,
+        0.2432,
+        0.6732
+      ]
+    },
+    {
+      "name": "claw_l0",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.7e-05,
+      "rect": [
+        0.0068,
+        0.5268,
+        0.0765,
+        0.5932
+      ]
+    },
+    {
+      "name": "claw_l1",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.03e-05,
+      "rect": [
+        0.0901,
+        0.5268,
+        0.1599,
+        0.5932
+      ]
+    },
+    {
+      "name": "claw_l2",
+      "role": "claws",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.56e-05,
+      "rect": [
+        0.1735,
+        0.5268,
+        0.2432,
+        0.5932
+      ]
+    },
+    {
+      "name": "waist_sash",
+      "role": "rust_sash",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0325557,
+      "rect": [
+        0.0068,
+        0.2468,
+        0.1182,
+        0.3532
+      ]
+    },
+    {
+      "name": "sash_drape",
+      "role": "rust_drape",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.001173,
+      "rect": [
+        0.1318,
+        0.2468,
+        0.2432,
+        0.3532
+      ]
+    },
+    {
+      "name": "tithe_tag_0",
+      "role": "pewter_tag",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.4e-05,
+      "rect": [
+        0.0068,
+        0.1268,
+        0.1182,
+        0.2332
+      ]
+    },
+    {
+      "name": "tag_cord_0",
+      "role": "dark_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.2e-06,
+      "rect": [
+        0.0068,
+        0.0068,
+        0.1182,
+        0.1132
+      ]
+    },
+    {
+      "name": "tithe_tag_1",
+      "role": "pewter_tag",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.4e-05,
+      "rect": [
+        0.1318,
+        0.1268,
+        0.2432,
+        0.2332
+      ]
+    },
+    {
+      "name": "tag_cord_1",
+      "role": "dark_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.2e-06,
+      "rect": [
+        0.1318,
+        0.0068,
+        0.2432,
+        0.1132
+      ]
+    },
+    {
+      "name": "tithe_tag_2",
+      "role": "pewter_tag",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.4e-05,
+      "rect": [
+        0.2568,
+        0.1268,
+        0.3682,
+        0.2332
+      ]
+    },
+    {
+      "name": "tag_cord_2",
+      "role": "dark_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.2e-06,
+      "rect": [
+        0.2568,
+        0.0068,
+        0.3682,
+        0.1132
+      ]
+    },
+    {
+      "name": "tithe_tag_3",
+      "role": "pewter_tag",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.4e-05,
+      "rect": [
+        0.3818,
+        0.1268,
+        0.4932,
+        0.2332
+      ]
+    },
+    {
+      "name": "tag_cord_3",
+      "role": "dark_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.2e-06,
+      "rect": [
+        0.3818,
+        0.0068,
+        0.4932,
+        0.1132
+      ]
+    },
+    {
+      "name": "cloak_cape",
+      "role": "cloak_cape",
+      "verts": 88,
+      "tris": 172,
+      "vol": 0.0126646,
+      "rect": [
+        0.5072,
+        0.7572,
+        0.7428,
+        0.9928
+      ]
+    },
+    {
+      "name": "cloak_collar",
+      "role": "cloak_collar",
+      "verts": 48,
+      "tris": 92,
+      "vol": 0.0015859,
+      "rect": [
+        0.7572,
+        0.7572,
+        0.9928,
+        0.9928
+      ]
+    },
+    {
+      "name": "mantle_r",
+      "role": "cloak_mantle",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0011346,
+      "rect": [
+        0.5072,
+        0.5072,
+        0.7428,
+        0.7428
+      ]
+    },
+    {
+      "name": "mantle_l",
+      "role": "cloak_mantle",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0011346,
+      "rect": [
+        0.7572,
+        0.5072,
+        0.9928,
+        0.7428
+      ]
+    },
+    {
+      "name": "upper_arm_r",
+      "role": "skin_arms",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006113,
+      "rect": [
+        0.2568,
+        0.5268,
+        0.3265,
+        0.5932
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "role": "skin_arms",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004562,
+      "rect": [
+        0.3401,
+        0.5268,
+        0.4099,
+        0.5932
+      ]
+    },
+    {
+      "name": "bracer_r",
+      "role": "leather_cuff",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002707,
+      "rect": [
+        0.2568,
+        0.2468,
+        0.3682,
+        0.3532
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.85e-05,
+      "rect": [
+        0.4235,
+        0.5268,
+        0.4932,
+        0.5932
+      ]
+    },
+    {
+      "name": "finger_r_thumb",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.55e-05,
+      "rect": [
+        0.0068,
+        0.4468,
+        0.0765,
+        0.5132
+      ]
+    },
+    {
+      "name": "finger_r_index",
+      "role": "skin_arms",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.27e-05,
+      "rect": [
+        0.0901,
+        0.4468,
+        0.1599,
+        0.5132
+      ]
+    },
+    {
+      "name": "finger_r_mid",
+      "role": "skin_arms",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3e-05,
+      "rect": [
+        0.1735,
+        0.4468,
+        0.2432,
+        0.5132
+      ]
+    },
+    {
+      "name": "upper_arm_l",
+      "role": "skin_arms",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004877,
+      "rect": [
+        0.2568,
+        0.4468,
+        0.3265,
+        0.5132
+      ]
+    },
+    {
+      "name": "forearm_l",
+      "role": "skin_arms",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004762,
+      "rect": [
+        0.3401,
+        0.4468,
+        0.4099,
+        0.5132
+      ]
+    },
+    {
+      "name": "bracer_l",
+      "role": "leather_cuff",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002675,
+      "rect": [
+        0.3818,
+        0.2468,
+        0.4932,
+        0.3532
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.99e-05,
+      "rect": [
+        0.4235,
+        0.4468,
+        0.4932,
+        0.5132
+      ]
+    },
+    {
+      "name": "finger_l0",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.28e-05,
+      "rect": [
+        0.0068,
+        0.3668,
+        0.0765,
+        0.4332
+      ]
+    },
+    {
+      "name": "finger_l1",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.25e-05,
+      "rect": [
+        0.0901,
+        0.3668,
+        0.1599,
+        0.4332
+      ]
+    },
+    {
+      "name": "finger_l2",
+      "role": "skin_arms",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.12e-05,
+      "rect": [
+        0.1735,
+        0.3668,
+        0.2432,
+        0.4332
+      ]
+    },
+    {
+      "name": "orb_red",
+      "role": "magic_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001055,
+      "rect": [
+        0.5072,
+        0.2572,
+        0.6595,
+        0.4928
+      ]
+    },
+    {
+      "name": "orb_cyan",
+      "role": "magic_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001909,
+      "rect": [
+        0.6739,
+        0.2572,
+        0.8261,
+        0.4928
+      ]
+    },
+    {
+      "name": "orb_yellow",
+      "role": "magic_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000163,
+      "rect": [
+        0.8405,
+        0.2572,
+        0.9928,
+        0.4928
+      ]
+    },
+    {
+      "name": "orb_green",
+      "role": "magic_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001502,
+      "rect": [
+        0.5072,
+        0.0072,
+        0.6595,
+        0.2428
+      ]
+    },
+    {
+      "name": "orb_violet",
+      "role": "magic_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000138,
+      "rect": [
+        0.6739,
+        0.0072,
+        0.8261,
+        0.2428
+      ]
+    },
+    {
+      "name": "magic_arc",
+      "role": "magic_arc",
+      "verts": 38,
+      "tris": 72,
+      "vol": 1.99e-05,
+      "rect": [
+        0.8405,
+        0.0072,
+        0.9928,
+        0.2428
+      ]
+    }
+  ]
+}
