@@ -1,0 +1,102 @@
+{
+ "slug": "citralore",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "9",
+  "slug": "citralore",
+  "parent": "retail/citralore-kiosk",
+  "aspect": "1:1",
+  "application": "Clasp seal",
+  "illustration": "Make a bright round citrus wheel from faceted amber segments. One long curling peel encircles the wheel, meets a tiny teal clasp, then tucks under itself. Flat dark violet ground, round centered seal."
+ },
+ "parent_job": "retail/citralore-kiosk",
+ "template": "round",
+ "size_mm": [
+  110.0,
+  110.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__citralore-kiosk (dieline.json:circ, dieline.json:h, dieline.json:dia)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/citralore/citralore.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "53de2b7f1bf87d9130b6173d7e0619b04e20b8e7",
+  "sha256": "4c088af2b813fa21d700c62853acc69aa00bdd445d77a20f5bf03b43f722d9f5",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  971,
+  971
+ ],
+ "px_per_mm": [
+  8.8273,
+  8.8273
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  971,
+  971
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (8.828 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/citralore/citralore.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/citralore/metadata.json",
+  "metadata_sha256": "645d919e6458487201854e7d866f0109522c2b16e1941e433601c5be410cac89",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "input_sha256": "8330bf004217adc110dd116428075bc864a9b1184c881fb9878f489c123777be",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "4c088af2b813fa21d700c62853acc69aa00bdd445d77a20f5bf03b43f722d9f5",
+  "our_sha256": "4c088af2b813fa21d700c62853acc69aa00bdd445d77a20f5bf03b43f722d9f5",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/citralore/prompt.txt",
+  "prompt_sha256": "b4921d4843f19fc203170530063c26a27a3778ebbd8f20db687b2d73552f63bf",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nMake a bright round citrus wheel from faceted amber segments. One long curling peel encircles the wheel, meets a tiny teal clasp, then tucks under itself. Flat dark violet ground, round centered seal.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py citralore --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/citralore/citralore.jpg --branch neon/vendor-art --commit 53de2b7f1bf87d9130b6173d7e0619b04e20b8e7 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/citralore/citralore.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/mark-small.png",
+  "sha256": "26f72a9e073304fce4b35873e5a6f75dc4af1aca3b729fc21119ad708e2b68aa",
+  "commit": "87a8e8cbc3be18fd53024211cb65a57a4016bb4c"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 9.164 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "971x971 px at source resolution (trim rendered at the master resolution on the plate (8.828 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:12:27Z",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/citralore/master-uncut.jpg",
+  "sha256": "4c088af2b813fa21d700c62853acc69aa00bdd445d77a20f5bf03b43f722d9f5",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
+ }
+}

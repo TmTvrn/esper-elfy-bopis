@@ -42,7 +42,7 @@ Sizes come from the parent's N7 flat (derivatives/flats/n7/<parent>/ dieline jso
 round uses the jar or can diameter, band the label circumference and height, fold and panel the
 label height or carton front. Otherwise a per-template default. Needs Pillow, numpy and cairosvg.
 """
-import argparse, csv, glob, hashlib, io, json, math, os, re, subprocess, sys
+import argparse, csv, glob, hashlib, io, json, math, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from PIL import Image, ImageOps
 
@@ -54,9 +54,9 @@ BRIEFS_REF = 'origin/codex/vendor-production:coordination/vendor/nano/surfaces/b
 PXMM = 3.0
 BLEED = 3.0
 DEFAULTS = {'round': (90, 90), 'drop': (100, 120), 'fold': (240, 120), 'band': (360, 80), 'pair': (240, 120), 'panel': (240, 120)}
-RULES = [('pair', r'paired|tags|swatches|cells'), ('fold', r'folding sleeve|folded'), ('drop', r'handle'),
-         ('band', r'band|wrap|liner|rail'),
-         ('round', r'lid|medallion|seal|coaster|dial|drum head|cup|compact|door|backplate|patch'), ('panel', r'.')]
+RULES = [('pair', r'\b(?:paired|tags|swatches|cells)\b'), ('fold', r'\b(?:folding sleeve|folded)\b'), ('drop', r'\bhandle\b'),
+         ('band', r'\b(?:band|wrap|liner|rail)\b'),
+         ('round', r'\b(?:lid|medallion|seal|coaster|dial|drum head|cup|compact|door|backplate|patch)\b'), ('panel', r'.')]
 
 
 def sha(p):
@@ -552,6 +552,11 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     assert list(lettered.size) == [crop_px[2], crop_px[3]] or not band_16_9, (lettered.size, crop_px)
     assert lettered.size == textfree.size
     plate_px = list(lettered.size); px_per_mm = [round(plate_px[0] / W, 4), round(plate_px[1] / H, 4)]
+    # byte-identical copy of Neon's uncut master (Astra: save the uncut master)
+    ext = os.path.splitext(mfile)[1].lower() or '.jpg'
+    uncut = os.path.join(out, f'master-uncut{ext}')
+    shutil.copyfile(mfile, uncut)
+    assert sha(uncut) == sha(mfile)
     # transparent-perimeter WebP plate (game_derivative sign)
     py = sys.executable
     # earlier runs wrote the game texture as plate.* (overwriting plate.png with a 1024 square): clear those
@@ -581,6 +586,8 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     rec = {'slug': slug, 'status': status, 'brief': row, 'parent_job': parent, 'template': tpl,
            'size_mm': [W, H], 'size_provisional': True, 'size_source': dsrc or 'template default',
            'master': {'path': master, 'branch': branch, 'commit': commit, 'sha256': sha(mfile), 'pixels': [iw, ih]},
+           'master_uncut': {'path': f'{os.path.relpath(out, REPO)}/master-uncut{ext}', 'sha256': sha(uncut),
+                            'note': 'byte-identical copy of the master as committed on ' + branch},
            'plate_px': plate_px, 'px_per_mm': px_per_mm, 'plate_crop_px': crop_px, 'plate_note': src_note,
            'role': role, 'clear_art_dia_mm': clear_dia, 'demo_scale': demo_scale,
            'demo_size_mm': ([round(W * demo_scale, 1), round(H * demo_scale, 1)] if demo_scale else None),

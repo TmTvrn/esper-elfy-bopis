@@ -1,5 +1,5 @@
 {
- "name": "plate",
+ "name": "plate-game",
  "title": "icespore Slush handle",
  "kind": "sign",
  "status": "ready",
@@ -15,7 +15,7 @@
  "tool": {
   "script": "tools/game_derivative.py",
   "repo_head": null,
-  "made": "2026-12-17T23:56:49Z",
+  "made": "2026-12-18T00:12:57Z",
   "params": {
    "kind": "sign",
    "sizes": [
@@ -42,7 +42,7 @@
  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
  "outputs": [
   {
-   "file": "plate.webp",
+   "file": "plate-game.webp",
    "width": 1024,
    "height": 1024,
    "bytes": 129836,
@@ -63,7 +63,7 @@
    "aspect_h_over_w": 1.190698
   },
   {
-   "file": "plate.png",
+   "file": "plate-game.png",
    "width": 1024,
    "height": 1024,
    "bytes": 917933,
@@ -84,7 +84,7 @@
    "aspect_h_over_w": 1.190698
   },
   {
-   "file": "plate.pm.webp",
+   "file": "plate-game.pm.webp",
    "width": 1024,
    "height": 1024,
    "bytes": 108154,
@@ -106,7 +106,7 @@
    "aspect_h_over_w": 1.190698
   },
   {
-   "file": "plate-512.webp",
+   "file": "plate-game-512.webp",
    "width": 512,
    "height": 512,
    "bytes": 54970,
@@ -133,5 +133,11 @@
   840,
   1000
  ],
- "input": "plate.svg art layer, rendered (temporary raster not kept)"
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
 }

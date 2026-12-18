@@ -103,7 +103,8 @@
   "plate-textfree.png": "art and cut only, no lockup or lettering",
   "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
   "plate-preview.png": "3 px/mm preview with guides, cuts and info",
-  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
  },
  "tool": {
   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
@@ -131,5 +132,10 @@
    1344,
    756
   ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/daytide-horizon/master-uncut.jpg",
+  "sha256": "6b34f73953ec9fb78efa545f824d6806014f4aeb46d65f3c8db4a27233e6f9b5",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }
