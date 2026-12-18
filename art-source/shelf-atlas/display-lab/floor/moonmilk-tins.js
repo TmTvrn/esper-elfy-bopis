@@ -1,8 +1,8 @@
 // The orders below the counter use the same molds as the samples upstairs.
 // All dimensions in mm until the whole tray is placed in its lane.
-import {Shape,ExtrudeGeometry} from 'three'
+import {Shape,ExtrudeGeometry,PlaneGeometry} from 'three'
 import {part} from './wonder.js'
-import {bean,block,group,line,loop,rod,turn,wrap,scale,PI,sin,cos} from './treats-parts.js'
+import {bean,block,group,label,loop,rod,turn,wrap,scale,PI,sin,cos} from './treats-parts.js'
 import {crescent,star} from './dipper.js'
 export const ink=0x19133e,rose=0xc93665,coral=0xff8f87,cream=0xffefd4,pearl=0xffc6b2
 export const sky=0x5aeefa,ice=0x368dfe,brass=0xd78b36,gold=0xffca68,plum=0x5d163e
@@ -18,23 +18,30 @@ export function cocoa(g,tall=false){
     const a=k*(1.145+.246*i)
     rod(g,i%3?wine:brass,(r-1)*sin(a),h*.5,(r-1)*cos(a),3,h-23)
   }
-  wrap(g,0,r+.8,h*.5,tall?128:142,2.148)
+  const band=tall?155:139
+  wrap(g,0,r+1,h*.5,band,band*(480/438)/(r+1))
   if(tall)for(const k of [32,h-34])top(g,gold,k,r+1,3)
   return h
+}
+// Apply a cut, including its clear outside corners, to the actual lid.
+function foil(g,panel,y,d,z=0){
+  const print=part(g,new PlaneGeometry(d,d).rotateX(y<0?PI/2:-PI/2),0xffffff,0,y,z)
+  print.panel=panel
 }
 export function seal(g,r){
   top(g,brass,8,r,16)
   top(g,gold,16,r-3,4)
   top(g,brass,18,r-10,3)
-  for(const k of [-1,0,1])line(g,wine,2.6,Array.from({length:8},(_,i)=>
-    [k*r*.25+sin(i*.94)*r*.06,19,r*(.42-.109*i)]))
+  foil(g,7,20,2*(r-12))
 }
 export function vial(g,stopper=true){
   turn(g,amber,[[0,0],[52,0],[60,9],[61,26],[61,158],[58,170],[49,181],
     [25,191],[24,217],[29,219],[27,228],[0,228]],20)
   top(g,wine,11,59,5)
   top(g,0xffab42,157,60,8)
-  wrap(g,1,62,92,113,2.293)
+  wrap(g,1,62,92,113,113*(449/482)/62)
+  rod(g,brass,0,177,58,22,16).rotation.x=PI/2
+  label(g,8,0,177,66.5,41,41)
   if(stopper){
     top(g,coffee,228,33,48)
     top(g,brass,210,34,6)
@@ -53,7 +60,7 @@ export function takeMoon(g){
   top(g,cream,221,109,12)
   top(g,ink,114,96,81)
   for(const h of [74,154])top(g,gold,h,98,6)
-  wrap(g,5,97,114,75,2.443)
+  wrap(g,2,97,114,75,150/97)
   const face=group(g,0,188,101)
   face.rotation.x=.13
   crescent(face,cream,0,0,0,24,-.5)
@@ -63,10 +70,23 @@ export function takeMoon(g){
   top(g,pearl,236,109,8)
 }
 
+// Two-times demo of the 100 × 120 mm insert, cut to the Béziers in
+// Icespore’s plate.svg. The bevel and the glass travel on the same pin.
+export function prism(lever){
+  const drop=new Shape()
+  drop.moveTo(0,120)
+  drop.bezierCurveTo(55,52.8,100,35,100,-20)
+  drop.absarc(0,-20,100,0,-PI,true)
+  drop.bezierCurveTo(-100,35,-55,52.8,0,120)
+  const edge=new ExtrudeGeometry(drop,{depth:21,bevelSize:6,bevelThickness:6,bevelSegments:2,curveSegments:9})
+  part(lever,edge,sky,0,192,220)
+  label(lever,6,0,192,248,204,244)
+}
+
 export function iceCup(g){
   turn(g,ice,[[0,0],[59,0],[65,7],[76,88],[92,196],[88,212],[0,212]],20)
   top(g,ink,100,85,90)
-  wrap(g,3,86,101,83,2.024)
+  wrap(g,3,86,85,39,39*(776/157)/86)
   top(g,0xdbfdff,201,98,12)
   top(g,sky,211,95,10)
 }
@@ -84,7 +104,7 @@ export function mousse(g){
   turn(g,rose,[[0,0],[94,0],[109,16],[118,37],[118,98],[112,120],[96,134],[95,146],[0,146]],24)
   top(g,pearl,17,110,7)
   top(g,0xff819b,145,99,8)
-  wrap(g,4,119,74,97,2.077)
+  wrap(g,4,119,72,86,86*(644/402)/119)
   for(let j=0;j<18;j++){
     const a=j*.349
     bean(g,j%2?0xff9ea0:0x7b1839,115*cos(a),114+sin(j*2.65)*5,115*sin(a),4)
@@ -103,10 +123,14 @@ export function blossom(g){
   bean(g,0xffd5c3,0,53,0,27,23,27)
   for(const i of [-1,1])bean(g,plum,10*i,72,5*i,3.8)
 }
-export function cover(g){
+export function cover(g,hinged=false){
   top(g,cream,13,104,26)
   top(g,pearl,4,106,7)
-  loop(g,pearl,0,26,0,90,4).rotation.x=PI/2
+  loop(g,pearl,0,26,0,100,4).rotation.x=PI/2
+  foil(g,9,26.6,190)
+  // When the lid clicks open, its top faces away. Place the matching
+  // foil seal inside the cap, above the hinge of the folding spoon.
+  if(hinged)foil(g,9,-.6,116,30)
 }
 export function cap(g,c,x,y,z,r){
   const panel=new Shape()
@@ -145,8 +169,8 @@ export function order(p,i){
   }else{
     mousse(g)
     cover(group(g,0,151,0))
-    block(g,rose,0,179,0,31,6,199)
-    star(g,gold,0,181,97,18)
+    block(g,rose,-61,179,0,22,6,150)
+    star(g,gold,-61,181,77,18)
   }
   return {body:g,positions:p.positions}
 }

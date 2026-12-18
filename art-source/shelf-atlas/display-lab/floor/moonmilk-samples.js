@@ -1,9 +1,9 @@
 // The five controls mount at counter height. Each side sample has a
 // reversible, mechanical end pose for the Still setting and shelf camera.
-import {group,rod,line,wrap,bean,loop,block,turn,finish,scale,PI,sin,cos} from './treats-parts.js'
+import {group,rod,line,label,bean,block,turn,finish,scale,PI,sin,cos} from './treats-parts.js'
 import {ease,nightShake,duration} from './dipper-wash.js'
 import {ink,rose,cream,plum,pearl,coral,sky,ice,gold,brass,
-  cocoa,seal,vial,jewel,mousse,blossom,cover,iceCup,slush,cap} from './moonmilk-tins.js'
+  cocoa,seal,vial,jewel,mousse,blossom,cover,iceCup,slush,cap,prism} from './moonmilk-tins.js'
 import {levers} from './moonmilk-feature.js'
 
 const icemint=0xeeffff
@@ -50,7 +50,11 @@ function mixer(g,add){
   rod(glass,cream,0,267,0,111,8)
   rod(glass,plum,0,31,0,123,13)
   line(glass,brass,19,[[116,240,0],[215,234,0],[224,124,0],[128,77,0]],14)
-  wrap(glass,8,143,149,142,1.718)
+  // A gilded rim fixes the ruby medallion to the pitcher's flared wall.
+  const medal=group(glass,0,146,129)
+  medal.rotation.x=.144
+  rod(medal,brass,0,0,0,94,21).rotation.x=PI/2
+  label(medal,8,0,0,11,178,178)
   for(const k of [0,1,2])jewel(glass,-28+k*29,271,54,14)
   const pipette=group()
   rod(pipette,cream,0,-87,0,9,167)
@@ -99,7 +103,7 @@ function freezer(g,add){
   const lever=group()
   line(lever,ice,23,[[0,0,0],[0,58,177],[0,170,190]])
   bean(lever,ink,0,192,195,143,131,46)
-  cap(lever,sky,0,190,239,94)
+  prism(lever)
   const pull=add(lever,'Icespore • cap lever')
   pull.position.set(0,608,57)
   const top=group()
@@ -108,7 +112,7 @@ function freezer(g,add){
   const stamp=group()
   cap(stamp,sky,0,0,0,51)
   const light=add(stamp,'Icespore • cup mark')
-  light.position.set(0,204,172)
+  light.position.set(0,262,172)
   const flow=group()
   for(let j=-1;j<=1;j++)line(flow,j?icemint:sky,8,[[j*10,0,-8],[j*24,-58,6],[j*20,-162,18]])
   const jet=add(flow,'Icespore • three jets')
@@ -130,7 +134,7 @@ function pot(g,add){
   jar.scale.setScalar(1.8)
   mousse(jar)
   const lid=group()
-  cover(lid)
+  cover(lid,true)
   // The catch and the scoop share a pin just below the white cover.
   block(lid,rose,0,-2,-39,57,12,15)
   rod(lid,gold,0,-5,-38,5,63).rotation.z=PI/2
@@ -208,7 +212,7 @@ export function samplesAt(root,press,bus,cameras,reduced){
   }
   return {actions,tick(t){
     now=t
-    if(!root.visible||reduced)return
+    if(!root.visible||root.parent?.visible===false||reduced)return
     for(const move of moves)move()
   }}
 }

@@ -235,6 +235,8 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ## Follow a pocket constellation
 
+At the same counter, lift the lid on Embercup, add a drop of Brightseed, pull the Icespore handle and look under the Petalwhip lid. Each illustration travels with the part you move.
+
 [Visit Moonmilk](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk). Press E on Little Dipper to pour. Look for the [star chart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonmilk-chart.webp) on the cup. In the [portable version](moonmilk/README.md), each constellation plays its own tune. The four other samples have their own secrets, including a spoon folded into a flower.
 
 ![Pour a night shake and look for a strip of stars unfolding from the sleeve.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonmilk.webp)
@@ -328,6 +330,14 @@ Down at [Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab
 ![Three experiments and the matching packages in a single bay](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/monstermaker.webp)
 
 [After Hours](showroom/README.md) also brings both films and nine working exhibits to a standalone file you can take with you.
+
+## Two worlds in a drop
+
+Follow the copper fan over Thrum to the nectar chambers. Look up at the colored water running through the Skywell above the SipZip shelf. The two views use different light. The nectar catches it in three suspended glass reservoirs, and the Skywell sends it back around the tank.
+
+| Thrum at the tasting counter | Skywell above SipZip |
+|---|---|
+| ![The three chambers](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/booth-thrum-wing.webp) | ![The surprise inside the tank](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/booth-well-pipes.webp) |
 
 ## Catch the rain
 

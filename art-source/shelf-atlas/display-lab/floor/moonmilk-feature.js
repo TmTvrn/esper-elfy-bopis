@@ -60,8 +60,9 @@ function build({box,put,solid,label}){
   const colors=['#4a1122','#6d163e',navy,'#192064','#96123f']
   for(const [i,p] of sku.entries()){
     const {u,w,short,price}=p
-    const offset=i===2?-.14:0
-    sign(short+'   $'+price,u+offset,.81,1.424,w-.048+2*offset,.119,colors[i],cream)
+    // The supplied 630 × 100 ticket reserves x=524…626 for the live price.
+    if(i===2)sign(short+'   $'+price,u-.14,.81,1.424,w-.328,.119,navy,cream)
+    else sign('$'+price,u+.312,.81,1.43,.123,.111,colors[i],cream)
     slab(u,.11,1.364,w-.06,.02,.01,i%2?pink:gold)
   }
   sign('PAY',till.u,.811,1.43,.311,.119,cream,navy)
@@ -77,10 +78,13 @@ function build({box,put,solid,label}){
       const bg=k<0?(u===2.22?'#67172e':'#ffbe79'):(u===2.22?'#bd375e':'#1d2259')
       slab(k*u,1.625,.312,.823,1.256,.042,bg)
       put('rod',x+k*u,y+2.237,.315,.83,.045,.83,bg,Math.PI/2)
-      const action=k<0?(u===2.22?'LIFT THE LID':'ADD A DROP'):(u===2.22?'FIND THE SCOOP':'PULL THE CAP')
+      const tap=k>0&&u===1.332
+      const action=k<0?(u===2.22?'LIFT THE LID':'ADD A DROP'):(u===2.22?'FIND THE SCOOP':'PULL TAP')
       const color=k<0&&u===1.332?trim:cream
-      slab(k*u,1.832,.351,.701,.113,.02,color)
-      sign(action,k*u,1.832,.363,.679,.094,navy,cream)
+      // At the menu stop the raised teardrop masks the right of this plaque.
+      const plaque=k*u-(tap?.073:0),width=tap?.533:.679
+      slab(plaque,1.832,.351,width+.022,.113,.02,color)
+      sign(action,plaque,1.832,.363,width,.094,navy,cream)
       for(const side of [-1,1])light(k*u+side*.282,1.943,.352,.046,pearl)
     }
     for(const u of [.895,1.778,2.674]){

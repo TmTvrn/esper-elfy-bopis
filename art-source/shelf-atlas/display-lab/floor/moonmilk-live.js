@@ -4,13 +4,13 @@ import {Group,Mesh,MeshBasicMaterial,MeshPhongMaterial,PlaneGeometry,Shape,Extru
   SRGBColorSpace,TextureLoader,TorusGeometry} from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bake,part} from './wonder.js'
-import {pantryPrints,stockPantry} from './pantry.js'
+import {stockPantry} from './pantry.js'
 import {bean,block,group,line,rod,scale,PI,cos,sin} from './treats-parts.js'
 import {star,crescent} from './dipper.js'
 import {order,cream,pearl,brass,gold,rose,ink,plum} from './moonmilk-tins.js'
 import {samplesAt} from './moonmilk-samples.js'
 import feature,{stand,bank,tiles,till,sku} from './moonmilk-feature.js'
-import {nightInks,nightPrint} from './moonmilk-press.js'
+import {nightMarket,nightRail} from './night-market.js'
 
 function print(){
   const sheet=new MeshBasicMaterial({alphaTest:.365,visible:false})
@@ -105,7 +105,7 @@ function salon(root,sheet){
     bean(g,gold,k*1270,3358,421,57)
   }
   for(let i=-8;i<=8;i++)bean(g,cream,148*i,2876,439,20)
-  tile('cocoa',-2220,2234,350,682)
+  tile('cocoa',-2228,2234,350,626)
   tile('seed',-1332,2248,350,525)
   tile('ice',1332,2248,350,642)
   tile('whip',2220,2248,350,721)
@@ -117,14 +117,15 @@ function salon(root,sheet){
   root.add(room,decor)
 }
 export default function nightCounter({scene,shop,track,bus,cameras,reduced,art=print()}){
-  const root=new Group()
+  const counter=new Group(),root=group(counter)
   root.name=feature.stop.name
-  root.position.set(stand.x,stand.y,0)
+  counter.position.set(stand.x,stand.y,0)
   salon(root,art)
-  const labels=pantryPrints(nightInks,nightPrint)
+  const labels=nightMarket()
+  counter.add(nightRail(labels))
   const {actions,tick}=samplesAt(root,labels,bus,cameras,reduced)
   stockPantry(root,shop,{...bank,slots:[till,...bank.slots,...actions]},sku,labels,order,feature.stop)
-  scene.add(root)
-  track(root,19,.113)
+  scene.add(counter)
+  track(counter,19,.113)
   return tick
 }

@@ -3,6 +3,8 @@ import {CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, Floa
   SRGBColorSpace, TextureLoader, TorusGeometry} from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {pollinator, vendors} from './vendor-counter.js'
+import {nectarFan} from './nectar-fan.js'
+import {skywell} from './skywell.js'
 import {printIds, prints} from './vendor-prints.js'
 
 // These are single-ink counter seals for a checkout missing a print.
@@ -95,6 +97,8 @@ export async function addVendors(scene,track,moving,reduced){
   const {root,pose}=nectarOrgan()
   scene.add(root)
   track(root,30)
+  nectarFan(scene,track)
+  skywell(scene,track)
   if(!reduced)moving.push(pose)
   const installed=document.querySelector('meta[name="lab-vendors"]')?.content.split(',')??[]
   const plane=new PlaneGeometry(),stamp=new Object3D(),loader=new TextureLoader()

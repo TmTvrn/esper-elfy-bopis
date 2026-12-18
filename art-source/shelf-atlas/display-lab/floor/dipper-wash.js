@@ -53,7 +53,12 @@ export function starChart(parent,press,index){
     const page=part(card,plane,0xffffff,0,0,1)
     page.panel=index
     const back=part(card,plane.clone().rotateY(PI),0xffffff,0,0,-1)
-    back.panel=index
+    back.panel=press.reverse??index
+    if(press.reverse!=null){
+      // The opposite side is read right-to-left across the three hinges.
+      const uv=back.geometry.attributes.uv
+      for(let j=0;j<uv.count;j++)uv.setX(j,uv.getX(j)-2*k/3)
+    }
     for(const u of [-1,1])rod(card,yellow,u*(w/2-1),0,0,1,h)
     return finish(press,card,'Pocket sky • '+['western fold','middle fold','eastern fold'][k+1])
   }
