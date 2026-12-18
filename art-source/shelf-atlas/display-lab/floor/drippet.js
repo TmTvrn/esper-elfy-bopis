@@ -95,6 +95,9 @@ import { nebulaCast } from './nebula-cast.js'
 import { cinderlingCast } from './cinderling-cast.js'
 import { stamenCast } from './stamen-cast.js'
 import { blotCast } from './blot-cast.js'
+import { dribbleCast } from './dribble-cast.js'
+import { cinderMaudCast } from './cinder-maud-cast.js'
+import { sniffleCast } from './sniffle-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -392,6 +395,9 @@ const molds=Object.freeze({
   cinderling:cinderlingCast,
   stamen:stamenCast,
   blot:blotCast,
+  dribble:dribbleCast,
+  cinder_maud:cinderMaudCast,
+  sniffle:sniffleCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,
