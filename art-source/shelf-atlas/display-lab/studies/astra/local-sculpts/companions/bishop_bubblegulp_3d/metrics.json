@@ -1,0 +1,119 @@
+{
+  "id": "bishop_bubblegulp_3d",
+  "name": "Baron Bubblegulp",
+  "family": "tide",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "ring": [
+      21,
+      88.27259283961605,
+      6
+    ],
+    "hF": [
+      20,
+      50.23365100538519,
+      9
+    ],
+    "hN": [
+      -17,
+      45,
+      14
+    ],
+    "t": 0,
+    "lift": 0,
+    "sq": 0.03365883939231586,
+    "nod": 0.6775709680740424,
+    "lid": 1.05,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -32.61346149813258,
+      0.4545071537438966,
+      -27.467098456152637
+    ],
+    "hi": [
+      32.46702447070349,
+      106.65054602290385,
+      27.467098456152637
+    ],
+    "origin": [
+      -0.07321851371454358,
+      0.4545071537438966,
+      0
+    ],
+    "scale": 106.19603886915996
+  },
+  "nodes": [
+    {
+      "name": "bishop_bubblegulp_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "bishop_bubblegulp_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "bishop_bubblegulp_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "bishop_bubblegulp_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3064058351390118,
+      0,
+      -0.2586443678090762
+    ],
+    "max": [
+      0.3064058351390118,
+      1,
+      0.2586443678090762
+    ],
+    "dimensions": [
+      0.6128116702780236,
+      1,
+      0.5172887356181524
+    ]
+  },
+  "sites": [
+    {
+      "key": "bubble-tricks",
+      "name": "Bubbleform • Hoop tricks",
+      "level": 0,
+      "department": "31",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.697
+    }
+  ],
+  "preserveShell": true,
+  "original": {
+    "sha256": "3519c97d7bf47cb1beb9edddf31649d159c4bb671322dcd4090fc04a61136ddb",
+    "bytes": 96480,
+    "vertices": 5171,
+    "triangles": 5435,
+    "shellTriangles": 356
+  },
+  "full": {
+    "sha256": "cb32279252cae370496912876ee9bc81611b6e914abe3f073834eecd29a55a82",
+    "bytes": 133316,
+    "vertices": 6972,
+    "triangles": 7968,
+    "shellTriangles": 356
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "1e9a21b63ec3d48216b2757c7a2c444a819cc6c4847692568046d4f3ea5aeb81",
+    "bytes": 126172,
+    "vertices": 6708,
+    "triangles": 7305,
+    "shellTriangles": 356
+  }
+}
