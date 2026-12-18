@@ -2,7 +2,7 @@
 
 [Studio board](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818934793) · [Take a tour](README.md#explore-the-floor) · [Sculpt progress](roster/next.md) · [All illustration briefs](queue/README.md) · [First delivery](DELIVERY.md)
 
-Use the private `codex/vendor-production` branch. With the game dependencies and Git LFS assets installed, run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` from the repository root. Choose **Explore store** in the [Display Lab](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill). These shopping trials live in the private lab. Timed orders, the public game and the original asset packs stay separate.
+Use the integrated private checkout. See the [shift handoff](CLOSE.md) for the final branch receipts. With the game dependencies and Git LFS assets installed, run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` from the repository root. Choose **Explore store** in the [Display Lab](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill). These shopping trials live in the private lab. Timed orders, the public game and the original asset packs stay separate.
 
 ## Start with a cookie
 
@@ -445,9 +445,9 @@ See [Tallowgob at three stages](sculpt-review/neon-05/package.webp) and the [Pil
 
 ## What follows
 
-1. Bring the remaining food and snack packs to shared shelves. Keep aisles open around the demo trays.
+1. Use the existing mixed snack shelves for one-off brands. Check the busiest checkout approaches with customers on both sides of a cart.
 2. Compare the remaining peg cards to the boxed samples and flag any overlap at both eye heights. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
-3. Continue through the largest remaining toy casts and the busiest islands. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
+3. Check the [four finished studies waiting for a fit](roster/README.md) at the shelf and in hand. Then continue through the largest remaining toy casts. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
 4. Walk the busiest path from arrival through the toy biomes, snack counter and checkout. Recheck cart turns and passing space alongside moving customers. Follow a separate shipment from receiving to the shelf.
 
 ## Look closely at the handles

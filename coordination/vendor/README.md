@@ -2,11 +2,11 @@
 
 [Current floor work](FLOOR.md) · [Illustration delivery](DELIVERY.md) · [Printable tour](rally/new-arrivals.pdf) · [Editable print sets](../../art-source/shelf-atlas/display-lab/studies/astra/finishing/README.md) · [Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
 
-The [Neon](NEON-RESUME.md) and [Claude](CLAUDE-RESUME.md) resume notes supersede the original launch messages. All 214 illustration briefs have deliveries. Check [the issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) before further production.
+**Production closed on 18 December 2026.** The [shift handoff](CLOSE.md) records what is on the floor, which finished assets await fitting and which briefs remain open. The [Neon](NEON-RESUME.md) and [Claude](CLAUDE-RESUME.md) notes describe the earlier assignments. Check the [team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) before a new production pass.
 
-Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement is active. Check the [sculpt inventory and open claims](roster/next.md) before choosing a figure.
+Use the private `main` checkout after integration. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. The [sculpt inventory](roster/next.md) separates installed models from the original packed figures and the reserve list.
 
-Browse the [visual catalog](gallery/README.md) to compare original images, prompts and shelf photographs. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
+Browse the [visual catalog](gallery/README.md) to compare original images, prompts and in-game shelf views. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
 
 **[Shared shelves at checkout](../../docs/bopis-floor-plan-revisions.md#shared-shelves-at-checkout)** · Plan one-off products among related brands. A prompt named “kiosk” does not commit the floor team to building one.
 
@@ -16,7 +16,7 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 Ride [Zoomkin](zoomkin/README.md) through eight light gates or punch a round-trip ticket in [the Luna Line album](postcards/README.md). The album pairs all nine postcards with a sliding comparison of the shop before and after each installation.
 
-Try [Six Spoons](spoons/README.md) to play Sipfruit’s six jeweled spoons and repeat a tasting order from memory.
+Make a beat at [Patchbay Loop](patchbay/README.md) and save your own WAV. Try [Six Spoons](spoons/README.md) to play Sipfruit’s six jeweled spoons and repeat a tasting order from memory.
 
 Play [Little Dipper](moonmilk/README.md) on its own. Pour a night shake and play three tunes on the chart hidden in the sleeve.
 
