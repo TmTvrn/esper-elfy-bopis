@@ -29,8 +29,10 @@ export function briefs(){
     used.add(slug)
     const base=jobs.find(t=>t.id===parent)
     const location=parent.match(/^visit\/([A-Za-z]+)$/)
-    assert.ok(base?.masters?.length||location,parent)
-    const image=location?'art-source/shelf-atlas/display-lab/studies/astra/production/scouting/'+location[1]+'.webp':base.masters[0].image
+    const locksmith=parent==='original/riftwick'
+    assert.ok(base?.masters?.length||location||locksmith,parent)
+    const image=locksmith?'art-source/shelf-atlas/display-lab/studies/astra/production/workshop/riftwick.png':
+      location?'art-source/shelf-atlas/display-lab/studies/astra/production/scouting/'+location[1]+'.webp':base.masters[0].image
     assert.match(image,/^art-source\/shelf-atlas\/display-lab\/studies\/(neon\/vendor-art|astra\/production)\//)
     assert.ok(['2:1','1:1'].includes(aspect))
     return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[location?postcard:style,illustration,'Aspect '+aspect+'.'].join('\n\n')}

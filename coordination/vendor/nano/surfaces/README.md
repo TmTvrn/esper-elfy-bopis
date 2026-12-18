@@ -1,6 +1,6 @@
 # Wonder Wheel · second print run
 
-[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 81 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
+[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 90 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
 
 Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a surface that a customer can see when playing with a toy, opening a carton or taking an item from the shelf. The earlier 214 concepts stay intact. This is a separate list of new work.
 
@@ -8,7 +8,7 @@ Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a sur
 
 [Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) contains the first 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
 
-Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` once all 81 masters arrive, or omit `--complete` to check current deliveries against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` once all 90 masters arrive, or omit `--complete` to check current deliveries against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
 
 ## Nine worlds to collect
 
@@ -40,9 +40,13 @@ A toy box opens onto a search picture. Find a specific missing part in the scene
 2. **Claude** cuts the full-width 2:1 picture and keeps the token square. For each puzzle, mark the actual clue rectangle in a small TSV with columns `slug`, `x`, `y`, `width`, `height` as whole pixels from top left of the **cut plate**, plus a one-sentence hint in `hint`. Flag any missing clue. Keep the images free of marks.
 3. **Astra** supplies the moving glass, the token well, hints and accessible controls. Preserve the original illustrations beside the cuts.
 
+## The locksmith
+
+Use [Riftwick](../../../../art-source/shelf-atlas/display-lab/studies/astra/production/workshop/riftwick.png) as the reference for all nine illustrations in wave 10. Lanes 1 through 4 make the tools that switch on four panes. The corresponding scenes are in lanes 5 through 8, in that order. Lane 9 sits behind a physical figure in the workshop. Keep it quiet in the middle. Each illustration must stand on its own. Preserve this original character’s four eyes.
+
 ## Antigravity Neon
 
-Start with wave 08. The seven earlier waves are complete. Issue one row to each available image worker, up to nine in one thread. The lane number is the worker slot within this list. When a worker has shipped a row, advance that lane to the next wave. If capacity is lower, work through the rows in order. Keep the current [creature claims](../../roster/claims.tsv) moving. When handing off, give the next worker the last completed slug and SHA. Check the [shared issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for deliveries before starting.
+Start with wave 10. All 81 previous masters are in the collection. Issue one row to each available image worker, up to nine in one thread. The lane number is the worker slot within this list. When a worker has shipped a row, advance that lane to the next wave. If capacity is lower, work through the rows in order. Keep the current [creature claims](../../roster/claims.tsv) moving. When handing off, give the next worker the last completed slug and SHA. Check the [shared issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for deliveries before starting.
 
 | Wave | Physical use |
 |---|---|
@@ -55,12 +59,13 @@ Start with wave 08. The seven earlier waves are complete. Issue one row to each 
 | 07 Luna Line | Scenic postcards from the motor court, shopping floors and staff rooms |
 | 08 Finders | Nine hidden-object pictures inspired by working toys |
 | 09 Keepers | Nine matching tokens released when the hidden part is found |
+| 10 The locksmith | Four illustrated tools, four workshop scenes and the back wall of Riftwick’s case |
 
-Fetch the current private `codex/vendor-production` in a separate checkout for reading. From its repository root run the commands below. The first lists jobs without loading images. Replace `night-sweep` with any slug for the complete brief, source path and destination. The check command needs hydrated parent images for all 81 jobs.
+Fetch the current private `codex/vendor-production` in a separate checkout for reading. From its repository root run the commands below. The first lists jobs without loading images. Replace `clock-bath` with any slug for the complete brief, source path and destination. The check command needs hydrated parent images for all 90 jobs.
 
 ```sh
 node coordination/vendor/nano/surfaces/briefs.mjs
-node coordination/vendor/nano/surfaces/briefs.mjs night-sweep
+node coordination/vendor/nano/surfaces/briefs.mjs clock-bath
 node coordination/vendor/nano/surfaces/briefs.mjs --check
 ```
 
