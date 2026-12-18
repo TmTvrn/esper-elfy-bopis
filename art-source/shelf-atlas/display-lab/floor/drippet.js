@@ -87,6 +87,11 @@ import { globuleCast } from './globule-cast.js'
 import { chewCast } from './chew-cast.js'
 import { emberWickCast } from './ember-wick-cast.js'
 import { spumeCast } from './spume-cast.js'
+import { seleneCast } from './selene-cast.js'
+import { glimCast } from './glim-cast.js'
+import { foxfireCast } from './foxfire-cast.js'
+import { fumeCast } from './fume-cast.js'
+import { nebulaCast } from './nebula-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -376,6 +381,11 @@ const molds=Object.freeze({
   chew:chewCast,
   ember_wick:emberWickCast,
   spume:spumeCast,
+  selene:seleneCast,
+  glim:glimCast,
+  foxfire:foxfireCast,
+  fume:fumeCast,
+  nebula:nebulaCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

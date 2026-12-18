@@ -235,7 +235,7 @@ dozer	Dozer	477	Gallery	packed	Gallery 251+	patchwork	1	1	2	0.801	patchwork=1,fr
 prisma_donna	Prisma Donna	478	Gallery	packed	Gallery 251+	runway	2	0	2	0.761	runway=2	casting/refs/prisma_donna.jpg	scenery/attic.glb					scenery/attic.glb	2092	0
 kaiser_unbroken	Kaiser Unbroken	479	Gallery	packed	Gallery 251+	flick	1	0	1	0.484	flick=1	casting/refs/kaiser_unbroken.jpg	scenery/loop.glb					scenery/loop.glb	3974	0
 meridian_ask	Meridian Ask	481	Gallery	custom	in use	rally	1	1	2	1.097	rally=1,front37=1	casting/refs/meridian_ask.jpg	floor/meridian-ask-cast.js					scenery/station.glb	4006	0
-tollmother_gong	Tollmother Gong	482	Gallery	packed	Gallery 251+	choir	1	0	1	0.776	choir=1	casting/refs/tollmother_gong.jpg	scenery/attic.glb					scenery/attic.glb	6368	0
+tollmother_gong	Tollmother Gong	482	Gallery	packed	review study	choir	1	0	1	0.776	choir=1	casting/refs/tollmother_gong.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb	2024		scenery/attic.glb	6368	0
 phial	Phial	483	Gallery	packed	Gallery 251+	guild	1	0	1	1.019	guild=1	casting/refs/phial.jpg	scenery/station.glb					scenery/station.glb	3876	1
 lantern_vow	Lantern Vow	485	Gallery	packed	Gallery 251+	bath	1	0	1	0.809	bath=1	casting/refs/lantern_vow.jpg	scenery/station.glb					scenery/station.glb	5358	0
 strop	Strop	490	Gallery	reserve	reserve		0	0	0	0		casting/refs/strop.jpg							0	0
@@ -243,7 +243,7 @@ kettle_sen	Kettle Sen	491	Gallery	custom	in use	kitchen	3	0	3	1.684	kitchen=3	ca
 maul_granite	Maul Granite	492	Gallery	packed	Gallery 251+	relay	1	0	1	0.54	relay=1	casting/refs/maul_granite.jpg	scenery/loop.glb					scenery/loop.glb	3946	0
 wickwarden_tallow	Wickwarden Tallow	495	Gallery	GLB	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/wickwarden_tallow.jpg	studies/neon/vendor-art/sculpts/wickwarden_tallow/wickwarden_tallow.glb	2876				scenery/attic.glb	9513	0
 old_fathom	Old Fathom	496	Gallery	packed	Gallery 251+	abyss	2	0	2	0.779	abyss=2	casting/refs/old_fathom.jpg	scenery/loop.glb					scenery/loop.glb	3843	0
-deepvein_kol	Deepvein Kol	498	Gallery	packed	Gallery 251+	minerals	1	1	2	0.604	minerals=1,front2=1	casting/refs/deepvein_kol.jpg	scenery/station.glb					scenery/station.glb	5562	0
+deepvein_kol	Deepvein Kol	498	Gallery	packed	review study	minerals	1	1	2	0.604	minerals=1,front2=1	casting/refs/deepvein_kol.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb	1960		scenery/station.glb	5562	0
 kuro_one_stroke	Kuro One-Stroke	500	Gallery	packed	Gallery 251+	relay	1	0	1	0.559	relay=1	casting/refs/kuro_one_stroke.jpg	scenery/loop.glb					scenery/loop.glb	2966	0
 captain_brine_maw	Captain Brine Maw	502	Gallery	packed	Gallery 251+	abyss	2	0	2	0.779	abyss=2	casting/refs/captain_brine_maw.jpg	scenery/loop.glb					scenery/loop.glb	6196	0
 sillage	Sillage	504	Gallery	packed	Gallery 251+	island-compact	1	1	2	0.862	island-compact=1,front6=1	casting/refs/sillage.jpg	scenery/attic.glb					scenery/attic.glb	3074	1
@@ -266,7 +266,7 @@ hollow_dray	Hollow Dray	535	Gallery	packed	Gallery 251+	relay	1	0	1	0.555	relay=
 lumen_dabb	Lumen Dabb	536	Gallery	packed	Gallery 251+	minerals	1	0	1	0.67	minerals=1	casting/refs/lumen_dabb.jpg	scenery/station.glb					scenery/station.glb	6526	1
 lode_bristle	Lode Bristle	537	Gallery	custom	in use	relay	2	0	2	1.81	relay=2	casting/refs/lode_bristle.jpg	floor/lode-bristle-cast.js					scenery/loop.glb	5662	0
 dame_clast	Dame Clast	538	Gallery	packed	Gallery 251+	geode	1	1	2	0.509	geode=1,front2=1	casting/refs/dame_clast.jpg	scenery/loop.glb					scenery/loop.glb	3126	0
-whorl_soot	Whorl Soot	547	Gallery	packed	Gallery 251+	prize-acts	1	0	1	0.698	prize-acts=1	casting/refs/whorl_soot.jpg	scenery/loop.glb					scenery/loop.glb	6174	0
+whorl_soot	Whorl Soot	547	Gallery	packed	review study	prize-acts	1	0	1	0.698	prize-acts=1	casting/refs/whorl_soot.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb	2336		scenery/loop.glb	6174	0
 tendril_plait	Tendril Plait	548	Gallery	packed	review study	thimble	1	0	1	0.399	thimble=1	casting/refs/tendril_plait.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb	2528		scenery/attic.glb	7001	0
 mitt_bolide	Mitt Bolide	550	Gallery	custom	in use	sports	3	0	3	2.442	sports=2,orbitAisle=1	casting/refs/mitt_bolide.jpg	floor/mitt-bolide-cast.js					scenery/collectibles.glb	3757	0
 silt_mender	Silt Mender	551	Gallery	packed	window only	front27	0	2	2	0.824	front27=2	casting/refs/silt_mender.jpg	scenery/station.glb					scenery/station.glb	4238	0
@@ -309,9 +309,9 @@ matron_clutch	Matron Clutch	701	Gallery	GLB	in use	cabinet	1	0	1	0.475	cabinet=1
 dame_pitch	Dame Pitch	705	Gallery	GLB	in use	cabinet	1	0	1	0.481	cabinet=1	casting/refs/dame_pitch.jpg	studies/astra/local-sculpts/dame_pitch/dame_pitch.glb	10370				scenery/loop.glb	10488	0
 granny_tatter	Granny Tatter	711	Gallery	GLB	in use	cabinet	1	0	1	0.475	cabinet=1	casting/refs/granny_tatter.jpg	studies/astra/local-sculpts/granny_tatter/granny_tatter.glb	5782				scenery/loop.glb	5959	0
 lank	Lank	714	Gallery	packed	review study	cabinet	1	0	1	0.407	cabinet=1	casting/refs/lank.jpg	scenery/loop.glb		studies/astra/local-sculpts/lank/lank.glb	5912		scenery/loop.glb	5945	0
-madam_lining	Madam Lining	717	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.481	cabinet=1	casting/refs/madam_lining.jpg	scenery/loop.glb					scenery/loop.glb	8820	0
-murmur	Murmur	718	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.442	cabinet=1	casting/refs/murmur.jpg	scenery/loop.glb					scenery/loop.glb	3230	0
-calla_stare	Calla Stare	719	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.407	cabinet=1	casting/refs/calla_stare.jpg	scenery/loop.glb					scenery/loop.glb	5278	0
+madam_lining	Madam Lining	717	Gallery	packed	review study	cabinet	1	0	1	0.481	cabinet=1	casting/refs/madam_lining.jpg	scenery/loop.glb		studies/astra/local-sculpts/madam_lining/madam_lining.glb	8814		scenery/loop.glb	8820	0
+murmur	Murmur	718	Gallery	packed	review study	cabinet	1	0	1	0.442	cabinet=1	casting/refs/murmur.jpg	scenery/loop.glb		studies/astra/local-sculpts/murmur/murmur.glb	3178		scenery/loop.glb	3230	0
+calla_stare	Calla Stare	719	Gallery	packed	review study	cabinet	1	0	1	0.407	cabinet=1	casting/refs/calla_stare.jpg	scenery/loop.glb		studies/astra/local-sculpts/calla_stare/calla_stare.glb	5272		scenery/loop.glb	5278	0
 dewdrop_minnow	Dewdrop Minnow	720	Gallery	custom	in use	splash	5	0	5	1.221	splash=4,splashAisle=1	casting/refs/dewdrop_minnow.jpg	floor/dewdrop-minnow-cast.js					scenery/collectibles.glb	4848	0
 ember_wick	Ember Wick	721	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/ember_wick.jpg	floor/ember-wick-cast.js					scenery/attic.glb	8331	0
 opaline	Opaline	722	Gallery	custom	in use	charms	1	0	1	0.623	charms=1	casting/refs/opaline.jpg	floor/opaline-cast.js					scenery/attic.glb	4752	0
@@ -328,15 +328,15 @@ resin	Resin	735	Gallery	custom	in use	thimble	2	0	2	0.613	thimble=2	casting/refs
 peony	Peony	736	Gallery	custom	in use	thimble	2	0	2	1.373	thimble=2	casting/refs/peony.jpg	floor/peony-cast.js					scenery/attic.glb	10836	0
 cinderling	Cinderling	737	Gallery	packed	Gallery 251+	island-hatch	1	1	2	0.465	island-hatch=1,front1=1	casting/refs/cinderling.jpg	scenery/station.glb					scenery/station.glb	5724	0
 rime	Rime	738	Gallery	custom	in use	charms	1	0	1	0.845	charms=1	casting/refs/rime.jpg	floor/rime-cast.js					scenery/attic.glb	4036	0
-selene	Selene	739	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/selene.jpg	scenery/attic.glb					scenery/attic.glb	3770	0
+selene	Selene	739	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/selene.jpg	floor/selene-cast.js					scenery/attic.glb	3770	0
 thunderbud	Thunderbud	741	Gallery	custom	in use	frost	3	0	3	1.574	frost=3	casting/refs/thunderbud.jpg	floor/thunderbud-cast.js					scenery/collectibles.glb	5837	0
 curdle	Curdle	742	Gallery	custom	in use	bake	2	0	2	0.565	bake=2	casting/refs/curdle.jpg	floor/curdle-cast.js					scenery/attic.glb	8593	0
 wrack	Wrack	743	Gallery	custom	in use	abyss	2	0	2	0.976	abyss=2	casting/refs/wrack.jpg	floor/wrack-cast.js					scenery/loop.glb	13687	0
 corona	Corona	744	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	casting/refs/corona.jpg	floor/corona-cast.js					scenery/station.glb	1762	0
-glim	Glim	746	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/glim.jpg	scenery/attic.glb					scenery/attic.glb	9967	0
+glim	Glim	746	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/glim.jpg	floor/glim-cast.js					scenery/attic.glb	9967	0
 brittle	Brittle	747	Gallery	custom	in use	bake	2	0	2	0.598	bake=2	casting/refs/brittle.jpg	floor/brittle-cast.js					scenery/attic.glb	6674	0
 blush	Blush	749	Gallery	custom	in use	charms	2	0	2	1.006	charms=2	casting/refs/blush.jpg	floor/blush-cast.js					scenery/attic.glb	3190	0
-foxfire	Foxfire	750	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/foxfire.jpg	scenery/attic.glb					scenery/attic.glb	7255	0
+foxfire	Foxfire	750	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/foxfire.jpg	floor/foxfire-cast.js					scenery/attic.glb	7255	0
 papier	Papier	751	Gallery	custom	in use	afterlight	2	0	2	1.082	afterlight=2	casting/refs/papier.jpg	floor/papier-cast.js					scenery/station.glb	3907	0
 vug	Vug	752	Gallery	custom	in use	minerals	1	0	1	1.211	minerals=1	casting/refs/vug.jpg	floor/vug-cast.js					scenery/station.glb	9116	0
 puddle	Puddle	753	Gallery	custom	in use	choir	1	0	1	0.786	choir=1	casting/refs/puddle.jpg	floor/puddle-cast.js					scenery/attic.glb	7959	0
@@ -346,7 +346,7 @@ vitra	Vitra	757	Gallery	custom	in use	curios	1	0	1	0.609	curios=1	casting/refs/v
 puffclock	Puffclock	758	Gallery	custom	in use	thimble	2	0	2	0.828	thimble=2	casting/refs/puffclock.jpg	floor/puffclock-cast.js					scenery/attic.glb	2132	0
 plasmo	Plasmo	759	Gallery	custom	in use	island-gloop	1	0	1	0.512	island-gloop=1	casting/refs/plasmo.jpg	floor/plasmo-cast.js					scenery/station.glb	11779	1
 pith	Pith	760	Gallery	custom	in use	bake	2	0	2	0.855	bake=2	casting/refs/pith.jpg	floor/pith-cast.js					scenery/attic.glb	13812	0
-fume	Fume	761	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/fume.jpg	scenery/attic.glb					scenery/attic.glb	11116	0
+fume	Fume	761	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/fume.jpg	floor/fume-cast.js					scenery/attic.glb	11116	0
 silica	Silica	762	Gallery	custom	in use	island-windup	1	0	1	0.756	island-windup=1	casting/refs/silica.jpg	floor/silica-cast.js					scenery/loop.glb	7761	1
 lagoon	Lagoon	763	Gallery	custom	in use	choir	1	0	1	0.548	choir=1	casting/refs/lagoon.jpg	floor/lagoon-cast.js					scenery/attic.glb	3942	1
 verdigris	Verdigris	764	Gallery	custom	in use	robotShop	1	1	2	0.804	robotShop=1,front5=1	casting/refs/verdigris.jpg	floor/verdigris-cast.js					scenery/loop.glb	21574	0
@@ -359,7 +359,7 @@ chrysalis	Chrysalis	771	Gallery	custom	in use	nursery	1	0	1	0.793	nursery=1	cast
 geyser	Geyser	775	Gallery	custom	in use	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	floor/geyser-cast.js					scenery/station.glb	9138	1
 fulgur	Fulgur	777	Gallery	custom	in use	choir	1	0	1	0.554	choir=1	casting/refs/fulgur.jpg	floor/fulgur-cast.js					scenery/attic.glb	5627	0
 must	Must	778	Gallery	custom	in use	bake	2	0	2	0.818	bake=2	casting/refs/must.jpg	floor/must-cast.js					scenery/attic.glb	7480	0
-nebula	Nebula	779	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/nebula.jpg	scenery/attic.glb					scenery/attic.glb	7176	0
+nebula	Nebula	779	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/nebula.jpg	floor/nebula-cast.js					scenery/attic.glb	7176	0
 abbot_barnacle_3d	Brinekeeper Barnacle	companion	boss/companion	packed	boss/companion	organ	1	0	1	0.979	organ=1		scenery/station.glb					scenery/station.glb	14984	0
 acolyte_nil_3d	Novice Nil	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.246	curios=1		scenery/loop.glb					scenery/loop.glb	2876	0
 anubis_3d	The Gravehost	companion	boss/companion	packed	boss/companion	replay	1	0	1	1.436	replay=1		scenery/loop.glb					scenery/loop.glb	6900	0
