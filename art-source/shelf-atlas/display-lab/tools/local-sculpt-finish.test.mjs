@@ -72,9 +72,9 @@ function carton(id){
   const skip=()=>{}
   let pose,front
   cabinetWall.build({put:skip,box:skip,ball:skip,label:skip,art:skip,
-    logo(key,x,y,z){if(key==='cabinet')front={x,z:z-.026}},
+    logo(key,x,y,z,w,h){if(key==='cabinet')front={x,z:z-.026,header:y-h/2}},
     figure(model,x,y,z,size,yaw){
-      if(id===model)pose={size,offset:x-front.x,depth:z-front.z,yaw}
+      if(id===model)pose={size,offset:x-front.x,depth:z-front.z,yaw,opening:front.header-y}
     }
   })
   return pose
@@ -95,7 +95,7 @@ for(const id of Object.keys(hashes))test(id+' stands on the rim with clear shoul
   // aloft. Keep the standard minimum for the other figures.
   const mount=id==='granny_tatter'?{minimumAnchors:1}:{}
   for(const points of [raw,fitted])await checkMounts(id,'loop',{points,indices:source.indices,includeGlass:true},mount)
-  const {size,offset,depth,yaw}=carton(id)
+  const {size,offset,depth,yaw,opening}=carton(id)
   const pose=new T.Matrix4().makeRotationY(yaw).scale(new T.Vector3().setScalar(size)).setPosition(offset,0,depth)
   for(const [edition,points] of [['packed',packed(id).flatMap(o=>vertices(o.geometry))],['Astra',raw],['installed',fitted]]){
     const box=new T.Box3().setFromPoints(points.map(v=>v.clone().applyMatrix4(pose)))
@@ -103,6 +103,20 @@ for(const id of Object.keys(hashes))test(id+' stands on the rim with clear shoul
     t.diagnostic(edition+' window clearance '+(gap*1000).toFixed(1)+' mm')
     assert.ok(gap>.025&&box.min.z>-.56)
     assert.ok(box.max.x<.245&&box.min.x>-.245)
+    if(['lank','murmur','calla_stare'].includes(id)){
+      // Looking down into a lower carton, the top of a head can clear
+      // the lid in 3D but still disappear behind the printed header.
+      const p=accents.find(a=>a.model===id),stop=tour.find(t=>t.key==='cabinet')
+      const distance=p.z+depth-.026-stop.z
+      for(const h of [cartEye,PLAYER.eyeHeight]){
+        const height=stop.y+h-p.y
+        for(const v of points){
+          const q=v.clone().applyMatrix4(pose)
+          const y=height+(q.y-height)*distance/(distance+.026-q.z)
+          assert.ok(y<opening-.01,id+' '+edition+' crown hidden behind carton header')
+        }
+      }
+    }
   }
   // Require a clear band of background between the upturned hand
   // and each of the floating pieces, along the local slope of the hand.
@@ -131,7 +145,7 @@ for(const id of Object.keys(hashes))test(id+' stands on the rim with clear shoul
     assert.equal(g.index.count,3*(2518+110*6))
     const fingers=Array.from({length:4},(_,i)=>[2238+70*i,2308+70*i])
     const grains=[2536,2566,2626,2674,2764,2866,2926,2956,3070,3166].map(i=>[i,i+6])
-    details(id,g,[[1798,1834],[1882,1918],[2058,2168],...fingers,...grains,[146,210],[470,534]])
+    details(id,g,[[1798,1834],[1882,1918],[2058,2168],...fingers,...grains,[146,234],[470,558]])
     for(const points of [raw,fitted]){
       assert.ok(g.index.array.subarray(146*3,210*3).some(i=>Math.abs(points[i].y)<1e-6))
       assert.ok(g.index.array.subarray(470*3,534*3).every(i=>points[i].y>.05))

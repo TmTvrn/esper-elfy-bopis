@@ -42,7 +42,10 @@ function build({box,put,ball,logo,figure,label,art}){
   }
   function stock(ids,left,right,row,split){
     const pitch=(right-left)/ids.length,w=pitch-.019
-    const y=row ? .959 : .179,h=row ? .735 : .667
+    // Open the bottom row a little wider vertically for a standing
+    // visitor. Keep each doll's original scale and carton depth.
+    const low=!row&&!split
+    const y=row ? .959 : .179,h=row ? .735 : low ? .681 : .667
     ids.forEach((id,i)=>{
       const x=left+(i+.5)*pitch,z=(row?1.344:1.381)+.074*cos(i*2.324+row*2)
       // These samples are pressed to the selected sculpt once its real
@@ -62,18 +65,20 @@ function build({box,put,ball,logo,figure,label,art}){
         box(edge,y+h/2,z-.412,.026,h,.369,paper)
         box(edge,y+h/2,z-.223,.019,h-.042,.018,trim)
       }
-      box(x,y+.042,z-.297,w,.084,.61,paper)
-      box(x,y+h-.036,z-.297,w,.072,.61,paper)
-      box(x,y+h-.041,z+.01,w-.029,.094,.022,ink)
-      logo(split?'grins':'cabinet',x,y+h-.04,z+.026,w*.8,.126)
+      const sill=low ? .061 : .084,cap=low ? .058 : .072
+      box(x,y+sill/2,z-.297,w,sill,.61,paper)
+      box(x,y+h-cap/2,z-.297,w,cap,.61,paper)
+      box(x,y+h-(low ? .033 : .041),z+.01,w-.029,low ? .069 : .094,.022,ink)
+      logo(split?'grins':'cabinet',x,y+h-(low ? .034 : .04),z+.026,w*(low ? .475 : .8),low ? .074 : .126)
       // End the paper below the colored rim. Coplanar lids flickered
       // most clearly between Matron Clutch's six slippers.
-      const base=.123+.035*((i+row)%2),paperHeight=base-.024
+      const step=(i+row)%2
+      const base=low ? .09+.022*step : .123+.035*step,paperHeight=base-.024
       round(x,y+paperHeight/2,z-.209,w*.851,paperHeight,.509,paper)
       // Keep the bright trim on the rim, away from the five pale claws.
       round(x,y+base-.012,z-.209,w*.87,.024,.518,trim)
-      label(name(id),x,y+.055,z+.059,0,w-.039,.088,paper,enamel)
-      const size=Math.min(w-.061,h-base-.102)
+      label(name(id),x,y+(low ? .042 : .055),z+.059,0,w-.039,low ? .072 : .088,paper,enamel)
+      const size=low ? .442-.035*step : Math.min(w-.061,h-base-.102)
       // The packed fingers used to sit just 3 mm from the window.
       // Recess both versions and center the tips between the uprights.
       const matron=id==='matron_clutch'
