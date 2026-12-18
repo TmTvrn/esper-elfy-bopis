@@ -1,0 +1,91 @@
+{
+  "id": "drain_wyrm_3d",
+  "name": "The Drain Wyrm · Head",
+  "family": "tide",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "heading": 0,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -14,
+      -17.345536376334664,
+      -10.02399010720412
+    ],
+    "hi": [
+      22.43082700945163,
+      16.455416479808918,
+      12.543670363196405
+    ],
+    "origin": [
+      4.215413504725815,
+      -17.345536376334664,
+      1.2598401279961422
+    ],
+    "scale": 36.43082700945163
+  },
+  "nodes": [
+    {
+      "name": "drain_wyrm_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "drain_wyrm_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.30973235267189553
+    ],
+    "max": [
+      0.500015259254738,
+      0.9278237250892667,
+      0.30973235267189553
+    ],
+    "dimensions": [
+      1,
+      0.9278237250892667,
+      0.6194647053437911
+    ]
+  },
+  "sites": [
+    {
+      "key": "front30",
+      "name": "Tumble Yard • In the pipe",
+      "level": 0,
+      "department": "30",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.754
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "e9636774ae879bd3450642255d192ecf3037c17fb7edf88bb189504d4c4d2f00",
+    "bytes": 37876,
+    "vertices": 2006,
+    "triangles": 2108,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "1ce8cb791bc53e2282e0e8b3888d90c01b0e7b218597f19dd3c749aa1139cedb",
+    "bytes": 52848,
+    "vertices": 2846,
+    "triangles": 2919,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "701f8e98524cfa2da5a9af51f0b5153255f1d41fdc124e2c3a1a028f720ed234",
+    "bytes": 51688,
+    "vertices": 2785,
+    "triangles": 2848,
+    "shellTriangles": 0
+  }
+}

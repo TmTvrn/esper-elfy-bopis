@@ -1,0 +1,119 @@
+{
+  "id": "gale_warden_3d",
+  "name": "The Gale Warden",
+  "family": "gale",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "hip": 50,
+    "sq": 1,
+    "lean": 3,
+    "nod": 1.0336734691434635,
+    "roll": 1.0097651817694757,
+    "sa": 20,
+    "bore": {
+      "tip": [
+        42.88295295851509,
+        5.15992261523963
+      ],
+      "ang": -71,
+      "L": 58,
+      "z": -12
+    },
+    "claw": {
+      "at": [
+        5.495117409115262,
+        46,
+        20
+      ],
+      "ang": -75.36588393923158,
+      "curl": 0.35,
+      "spread": 0.35
+    },
+    "flut": 0,
+    "drag": 13,
+    "lift2": 1.5652878182009544,
+    "eye": 1,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -22.911540086532465,
+      -0.19802761293241788,
+      -24.477711188496187
+    ],
+    "hi": [
+      43.108235093175445,
+      126.15149152818415,
+      25.21774364512563
+    ],
+    "origin": [
+      10.09834750332149,
+      -0.19802761293241788,
+      0.3700162283147215
+    ],
+    "scale": 126.34951914111657
+  },
+  "nodes": [
+    {
+      "name": "gale_warden_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "gale_warden_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.261268959624012,
+      0,
+      -0.1966612750633259
+    ],
+    "max": [
+      0.261268959624012,
+      1,
+      0.1966612750633259
+    ],
+    "dimensions": [
+      0.522537919248024,
+      1,
+      0.3933225501266518
+    ]
+  },
+  "sites": [
+    {
+      "key": "island-skycity",
+      "name": "Skypost",
+      "level": 0,
+      "department": "27",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.754
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "cec2f34b9c1d700c70e3cebc3840494d88ab4c80468cd9530ce353e8811c9f2d",
+    "bytes": 149488,
+    "vertices": 8226,
+    "triangles": 8270,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "2995d8126a9d0726963f17a0d6a9b0b4496f118df3cc3dfd0d29fe0207b5fa77",
+    "bytes": 171412,
+    "vertices": 9227,
+    "triangles": 9918,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "d600969921b5f11d105125394a948b6f8bd4abf04c05e8e77985ddab6049d1bf",
+    "bytes": 164752,
+    "vertices": 8944,
+    "triangles": 9374,
+    "shellTriangles": 0
+  }
+}

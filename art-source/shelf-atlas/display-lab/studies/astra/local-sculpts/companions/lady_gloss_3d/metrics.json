@@ -1,0 +1,129 @@
+{
+  "id": "lady_gloss_3d",
+  "name": "Lady Gloss",
+  "family": "orbit",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "c": {
+      "lean": 0,
+      "cock": -1.793390227248807,
+      "nod": -1.4993604045622577,
+      "lead": {
+        "at": {
+          "scr": [
+            8.6,
+            42.95481432076789,
+            5
+          ]
+        },
+        "elbow": [
+          0.5,
+          -1,
+          -0.4
+        ]
+      },
+      "fan": {
+        "open": 0.86,
+        "ang": 74,
+        "toward": 0.3,
+        "face": [
+          0.25408911302776593,
+          0.25,
+          1
+        ]
+      },
+      "gown": {
+        "swing": [
+          -0.6238451520430047,
+          0.13607883642767318
+        ],
+        "wave": 0.025,
+        "flut": 0
+      },
+      "mode": "stand",
+      "yaw": 0
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -16.25801641204834,
+      -0.05500000000000001,
+      -13.768430175899663
+    ],
+    "hi": [
+      18.30113230936194,
+      72.00657643113962,
+      15.077605623027246
+    ],
+    "origin": [
+      1.021557948656799,
+      -0.05500000000000001,
+      0.6545877235637914
+    ],
+    "scale": 72.06157643113963
+  },
+  "nodes": [
+    {
+      "name": "lady_gloss_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "lady_gloss_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.23978392895290995,
+      0,
+      -0.2001403851435896
+    ],
+    "max": [
+      0.23978392895290995,
+      1,
+      0.2001403851435896
+    ],
+    "dimensions": [
+      0.4795678579058199,
+      1,
+      0.4002807702871792
+    ]
+  },
+  "sites": [
+    {
+      "key": "vanity",
+      "name": "Palace Charms • Heart mirror",
+      "level": 2,
+      "department": "06",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.816
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "2c45a15d96682e3bb4731e59172ac6245dff0366aed2b80dc4f6ceb1b1cb3976",
+    "bytes": 56256,
+    "vertices": 3200,
+    "triangles": 2784,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "b6be0bd7c853b39756e003f48ab4803a3574cf04dc201df5f28bdd9d98797168",
+    "bytes": 65184,
+    "vertices": 3682,
+    "triangles": 3304,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "b07705834f89779b6a537a22a1f86c3410f6394d7ed5dd58a25e68c820a8643e",
+    "bytes": 60648,
+    "vertices": 3464,
+    "triangles": 2984,
+    "shellTriangles": 0
+  }
+}
