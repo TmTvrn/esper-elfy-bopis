@@ -1,0 +1,91 @@
+{
+  "id": "bastion_wall_3d",
+  "name": "The Bastion Jaw · Fortress Wall",
+  "family": "hollow",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "turn": 0,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -23.668098330945114,
+      -6.216211035889682,
+      -120.73853170665132
+    ],
+    "hi": [
+      220.81642908164542,
+      229.20121167268604,
+      78.42814621106554
+    ],
+    "origin": [
+      98.57416537535016,
+      -6.216211035889682,
+      -21.15519274779289
+    ],
+    "scale": 244.48452741259052
+  },
+  "nodes": [
+    {
+      "name": "bastion_wall_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "bastion_wall_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.500015259254738,
+      0,
+      -0.40733054597613455
+    ],
+    "max": [
+      0.500015259254738,
+      0.9629200109866635,
+      0.40733054597613455
+    ],
+    "dimensions": [
+      1.000030518509476,
+      0.9629200109866635,
+      0.8146610919522691
+    ]
+  },
+  "sites": [
+    {
+      "key": "rampart",
+      "name": "Rampart",
+      "level": 1,
+      "department": "01",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.574
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "d1c57efa917029e8de48074ad8dd3217638c41c2e16965bd6bf282d17c9925e4",
+    "bytes": 92672,
+    "vertices": 5305,
+    "triangles": 4642,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "6186ad1e6d96f657f3a451fe032d4426b4042a666dbd75e5da676bff5c428107",
+    "bytes": 99072,
+    "vertices": 5676,
+    "triangles": 4962,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "4ea818d47eeff7768c1bb51b9280732e44e9f054e534492c7b790a0fd68d1619",
+    "bytes": 98244,
+    "vertices": 5634,
+    "triangles": 4908,
+    "shellTriangles": 0
+  }
+}
