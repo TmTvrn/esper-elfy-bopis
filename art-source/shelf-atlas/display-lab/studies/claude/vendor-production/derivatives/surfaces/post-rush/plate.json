@@ -1,0 +1,75 @@
+{
+ "slug": "post-rush",
+ "status": "ready",
+ "mode": "postcard",
+ "brief": {
+  "wave": "07-luna-line",
+  "lane": "4",
+  "slug": "post-rush",
+  "parent": "visit/checkout",
+  "aspect": "2:1",
+  "application": "Star Post · the midnight mail",
+  "illustration": "Imagine pouring your purchase into a postal river. The violet and jade bands of the shop floor rise off a vast station concourse and carry several immaculate packages through orbital brass cancellations like a miniature roller coaster. One little indigo carton flies in front of a bright star punch at the center. Rich stamp engraving on luminous night ink."
+ },
+ "parent_job": "visit/checkout",
+ "template": "postcard-front",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/post-rush/post-rush.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "53f86e9fd9644b0a4c84b964c7fc6b8cebd7e7bb",
+  "sha256": "2b8083962dd15d0571761844764ad2d54845bf87863b969906a4257fcb1dffb2",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/post-rush/master-uncut.jpg",
+  "sha256": "2b8083962dd15d0571761844764ad2d54845bf87863b969906a4257fcb1dffb2",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "preview": {
+  "path": "preview.webp",
+  "px": [
+   512,
+   256
+  ],
+  "webp_quality": 88,
+  "game_atlas": false,
+  "note": "small game preview, downscaled from plate.png"
+ },
+ "card_back": "Astra (captioned back); not made here",
+ "typography": "none",
+ "pairing": null,
+ "role": null,
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py post-rush --postcard --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/post-rush/post-rush.jpg --branch neon/vendor-art --commit 53f86e9fd9644b0a4c84b964c7fc6b8cebd7e7bb --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/post-rush/post-rush.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, text-free",
+  "preview.webp": "512x256 game preview",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:44:27Z"
+}
