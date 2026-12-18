@@ -1,0 +1,68 @@
+{
+  "id": "zip_zephyr_3d",
+  "name": "Zip Zephyr",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "zip_zephyr_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "zip_zephyr_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.17575609607226783,
+      0.0,
+      -0.41657765434736166
+    ],
+    "max": [
+      0.17575609607226783,
+      1.0,
+      0.41657765434736166
+    ],
+    "dimensions": [
+      0.35151219214453566,
+      1.0,
+      0.8331553086947233
+    ]
+  },
+  "sites": [
+    {
+      "key": "kite",
+      "name": "Jet Kites",
+      "level": 0,
+      "department": "26",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.679
+    }
+  ],
+  "original": {
+    "sha256": "0a2362ef3093982159fcee7676d65299d12a5011767f07c2c66207cee9d06f3d",
+    "bytes": 61212,
+    "triangles": 3519,
+    "vertices": 3245,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "1a5aa0aaef4fbce3898d190f6504fce09c1eb8a549c3002ee4977cece7628c7f",
+    "bytes": 73840,
+    "triangles": 4398,
+    "vertices": 3859,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "0835efccd27149ed564e19be5be27ae51bc96f1967a4a7c414f99c803d9c0572",
+    "bytes": 69244,
+    "triangles": 4098,
+    "vertices": 3626,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

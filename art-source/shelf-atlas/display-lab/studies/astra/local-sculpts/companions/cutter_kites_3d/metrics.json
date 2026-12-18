@@ -1,0 +1,147 @@
+{
+  "id": "cutter_kites_3d",
+  "name": "The Cutter Kites · Cyan Eye",
+  "family": "gale",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "kites": [
+      {
+        "eye": "c",
+        "at": [
+          0,
+          10.203388449411927,
+          0
+        ],
+        "roll": 96.4562048180957,
+        "yaw": 35,
+        "twist": 0,
+        "blade": {
+          "d": [
+            0.8937007903129088,
+            0.38670565315041316,
+            -0.22750304440950775
+          ],
+          "n": [
+            -0.12616410881077073,
+            0.7032120683696013,
+            0.6996966518051457
+          ],
+          "root": [
+            4.6,
+            0,
+            0
+          ],
+          "knuckle": 0.6,
+          "curve": 6,
+          "twist": 18,
+          "ghosts": [
+            [
+              [
+                0.7494427621283275,
+                0.4584398262438507,
+                -0.47766983577254585
+              ],
+              [
+                0.027955801612417674,
+                0.6989246208746375,
+                0.7146487581262921
+              ],
+              7
+            ]
+          ]
+        }
+      }
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -5.266775996418923,
+      -1.5442658113331245,
+      -12.967119569969437
+    ],
+    "hi": [
+      30.05114530197732,
+      24.730216758838097,
+      6.335414226266976
+    ],
+    "origin": [
+      12.3921846527792,
+      -1.5442658113331245,
+      -3.3158526718512307
+    ],
+    "scale": 35.31792129839624
+  },
+  "nodes": [
+    {
+      "name": "cutter_kites_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "cutter_kites_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "cutter_kites_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "cutter_kites_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.27326273384807886
+    ],
+    "max": [
+      0.500015259254738,
+      0.7439497054963835,
+      0.27326273384807886
+    ],
+    "dimensions": [
+      1,
+      0.7439497054963835,
+      0.5465254676961577
+    ]
+  },
+  "sites": [
+    {
+      "key": "island-skycity",
+      "name": "Skypost",
+      "level": 0,
+      "department": "27",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.577
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "cbe145600239414b4443b57a3c0406eca9090a1c1d06dfdd4ad670c01f0e58fb",
+    "bytes": 14072,
+    "vertices": 680,
+    "triangles": 748,
+    "shellTriangles": 120
+  },
+  "full": {
+    "sha256": "2abffa87e4363284ccbcfacaeb81fb15ade60f76adecf2880cfe8425065546eb",
+    "bytes": 40732,
+    "vertices": 1864,
+    "triangles": 2878,
+    "shellTriangles": 240
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "0b6cd32e410120683eaaf57cd010b9f18a0c179d0076d8c2b12f7ce08ade0194",
+    "bytes": 38500,
+    "vertices": 1778,
+    "triangles": 2678,
+    "shellTriangles": 240
+  }
+}

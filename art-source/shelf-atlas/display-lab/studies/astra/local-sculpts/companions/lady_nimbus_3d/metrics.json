@@ -1,0 +1,68 @@
+{
+  "id": "lady_nimbus_3d",
+  "name": "Lady Nimbus",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "lady_nimbus_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "lady_nimbus_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3402813806573687,
+      0.0,
+      -0.1912900173955504
+    ],
+    "max": [
+      0.3402813806573687,
+      1.0,
+      0.1912900173955504
+    ],
+    "dimensions": [
+      0.6805627613147374,
+      1.0,
+      0.3825800347911008
+    ]
+  },
+  "sites": [
+    {
+      "key": "island-skycity",
+      "name": "Skypost",
+      "level": 0,
+      "department": "27",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.667
+    }
+  ],
+  "original": {
+    "sha256": "adaab3458462bcebf296e71b23ed7c7adf0bcec4c6cbd100dfbcd23868992e1e",
+    "bytes": 119536,
+    "triangles": 6340,
+    "vertices": 6695,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "3f320901d640aec54a774af8a2140463b5a353b3bb2ebb3e721d77c07351f689",
+    "bytes": 147544,
+    "triangles": 8105,
+    "vertices": 8147,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "eaea83600cac601b5731c1bdfd0afa7fa79d3963b3b5acfb543393247ede9c1c",
+    "bytes": 135220,
+    "triangles": 7259,
+    "vertices": 7543,
+    "shellTriangles": 0
+  },
+  "shared": false
+}
