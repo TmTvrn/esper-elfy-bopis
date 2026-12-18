@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="240mm" height="120mm" viewBox="0 0 240 120">
+<title>quilt-fault · Pogoform fort valance</title>
+<defs><clipPath id="clip-plate"><rect x="0" y="0" width="240" height="120"/></clipPath></defs>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art"><g clip-path="url(#clip-plate)"><image href="../../../../../neon/vendor-art/surfaces/05-worlds/quilt-fault/quilt-fault.jpg" xlink:href="../../../../../neon/vendor-art/surfaces/05-worlds/quilt-fault/quilt-fault.jpg" x="0.000" y="-7.500" width="240.000" height="135.000" preserveAspectRatio="none"/></g></g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true"></g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut" sodipodi:insensitive="true"><rect x="0" y="0" width="240" height="120" fill="none" stroke="#e4002b" stroke-width="0.5"/></g>
+</svg>
