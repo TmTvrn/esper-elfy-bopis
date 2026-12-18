@@ -12,7 +12,59 @@
  ],
  "measure": "pixel masks from the renders: hidden_fraction = probe pixels behind opaque figure/plinth/plate; behind_plastic_fraction = probe pixels seen only through clear PET (bubble wall or flange)",
  "name_treatment": "front plate (unchanged)",
- "local_svgs": "studies/astra/local-sculpts/pack-fit/ not present on any fetched branch at the time of this pass; no cross-check possible yet",
+ "local_svgs": {
+  "source": {
+   "branch": "codex/vendor-production",
+   "commit": "6d1b0a1570e13268d5fa072ebc5e93792f5d5ce5",
+   "dir": "art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/pack-fit"
+  },
+  "files_sha256": {
+   "Dielines/mab-blister.svg": "c21ff35093df24a02538a3346388c512dc2587e358ac7cbf2983516167c21986",
+   "Dielines/hushlurk-blister.svg": "57f045dff43164d1145bae21b2aa09cf3524ab9be1b4687fbae68a44402c882b",
+   "Dielines/tallowgob-blister.svg": "d3446956ba9440d15ff033f8de2266b5302d1c95a931537b11fae009b7024084",
+   "Dielines/madame-devoura-carton.svg": "a7f6adf67b09840d2385fa32801f8e37e0e8f2c7a0c62e49f2e1fb1f2a569a36",
+   "placements.json": "b8375b54e17eeb3b26ee9fc6b5daabe85ddb053c85310bb438d6c3a600be7ca9"
+  },
+  "deltas_over_1mm": [],
+  "result": "all placements match local to < 0.01 mm; no changes made",
+  "rows": [
+   {
+    "item": "Mab mark",
+    "ours": "11, 11, 165.33 \u00d7 46.5, 0\u00b0",
+    "local": "11.000, 11.000, 165.330 \u00d7 46.500, 0\u00b0"
+   },
+   {
+    "item": "Hushlurk mark",
+    "ours": "11, 11, 165.33 \u00d7 46.5, 0\u00b0",
+    "local": "11.000, 11.000, 165.330 \u00d7 46.500, 0\u00b0"
+   },
+   {
+    "item": "Tallowgob mark",
+    "ours": "footprint 601.17, 11, 46.5 \u00d7 165.33; image 541.75, 70.42 rotate(\u221290 624.42 93.67)",
+    "local": "image 541.755, 70.415, 165.330 \u00d7 46.500 rotate(\u221290 624.420 93.665)"
+   },
+   {
+    "item": "Madame Devoura opening",
+    "ours": "114.335, 74, 430 \u00d7 470, r 12",
+    "local": "114.34, 74, 430 \u00d7 470 (sheet 554.34, 539 \u2212 front 440, 465), r 12"
+   },
+   {
+    "item": "Madame Devoura mark",
+    "ours": "233.335, 10, 192 \u00d7 54",
+    "local": "233.335, 10, 192 \u00d7 54 (sheet 673.335, 475 \u2212 front 440, 465)"
+   },
+   {
+    "item": "Devoura window side / head clearance",
+    "ours": "20.25 / 20.25; 28 (measured in our render)",
+    "local": "20.25 / 20.25; 28 (README table)"
+   },
+   {
+    "item": "Devoura iris clearance at the 1620 eye",
+    "ours": "6.23 mm (our vertex-colour projection)",
+    "local": "6.23 mm (README)"
+   }
+  ]
+ },
  "devoura_iris_check": {
   "amber_vertices": 92,
   "iris_clearance_below_window_top_mm": {
