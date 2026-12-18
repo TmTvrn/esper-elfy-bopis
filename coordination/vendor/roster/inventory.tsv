@@ -448,7 +448,7 @@ snowglobe_oracle_3d	The Frostglass Oracle	companion	boss/companion	GLB	in use	ic
 sphinxrechaun_3d	The Riddlehoard	companion	boss/companion	packed	boss/companion	decoder	1	0	1	0.396	decoder=1		scenery/attic.glb					scenery/attic.glb	9722	0
 sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	companion	part	packed	part	decoder	1	0	1	0.426	decoder=1		scenery/attic.glb					scenery/attic.glb	1314	0
 spore_abbot_3d	The Spore Elder	companion	boss/companion	packed	boss/companion	paper	1	0	1	0.544	paper=1		scenery/station.glb					scenery/station.glb	6611	0
-the_soak_3d	The Soak	companion	boss/companion	GLB	in use	bath	1	0	1	0.575	bath=1		studies/astra/local-sculpts/companions/the_soak_3d/shelf.glb	7821				scenery/station.glb	4587	1
+the_soak_3d	The Soak	companion	boss/companion	GLB	in use	bath	1	0	1	0.575	bath=1		studies/astra/local-sculpts/companions/the_soak_3d_trill/shelf.glb	7229				scenery/station.glb	4587	1
 tide_contessa_3d	The Tide Countess	companion	boss/companion	packed	boss/companion	vanity	1	0	1	0.691	vanity=1		scenery/attic.glb					scenery/attic.glb	8430	0
 widow_cake_3d	The Widow Cake	companion	boss/companion	packed	boss/companion	witching	1	0	1	0.595	witching=1		scenery/loop.glb					scenery/loop.glb	12964	0
 widow_cake_wheel_3d	The Widow Cake · Rolling Tier	companion	part	reserve	reserve		0	0	0	0									0	0

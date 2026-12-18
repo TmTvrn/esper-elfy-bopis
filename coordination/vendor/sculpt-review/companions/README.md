@@ -18,7 +18,7 @@ The snow, gold frame and miniature buildings stay visible through the bowl.
 
 ## The Soak
 
-The near wall lets the smaller bath toy show through. The second ring of eyes and tiny reflections live inside the green dome.
+The floating toy inside the green dome is [Trill, the floating horn](../../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d_trill/). Three curled feelers catch the light and a split tail pokes through the ripples. The shelf and pickup models each contain one copy. The [matched repair](../../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d/) is preserved with the original float.
 
 ![The Soak and the smaller toy inside](the_soak_3d.webp)
 

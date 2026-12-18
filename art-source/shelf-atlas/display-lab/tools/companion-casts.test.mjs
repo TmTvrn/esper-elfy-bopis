@@ -37,7 +37,11 @@ const packs=new Map(),casts=new Map()
 for(const model of models){
   const files=companionCasts[model]
   const metrics=JSON.parse(read(files.shelf.replace(/shelf.glb$/,'metrics.json')))
-  const {pack}=metrics
+  // Trill replaces only the little float inside an already repaired dome.
+  // Follow that edition back to the archive and check both source tiers.
+  const originalRecord=model===soak?
+    JSON.parse(read('studies/astra/local-sculpts/companions/the_soak_3d/metrics.json')):metrics
+  const {pack}=originalRecord
   if(!packs.has(pack)){
     const data=read('scenery/'+pack+'.glb')
     const {scene}=await parse(data)
@@ -52,9 +56,15 @@ for(const model of models){
   casts.set(model,cast)
   test(model+' matches the recorded repair and keeps the pack’s roles and pivot',()=>{
     assert.equal(metrics.id,model)
-    assert.equal(packs.get(pack).sha256,metrics.packSHA256)
-    assert.equal(triangles(original),metrics.original.triangles)
+    assert.equal(packs.get(pack).sha256,originalRecord.packSHA256)
+    assert.equal(triangles(original),originalRecord.original.triangles)
     for(const tier of ['shelf','full']){
+      if(model===soak){
+        assert.equal(metrics.variant,'Trill')
+        assert.equal(originalRecord[tier].sha256,metrics[tier].source)
+        const {inserted,removed}=metrics[tier]
+        assert.equal(originalRecord[tier].triangles-removed+inserted,metrics[tier].triangles)
+      }
       assert.equal(hash(read(files[tier])),metrics[tier].sha256)
       assert.equal(triangles(cast[tier]),metrics[tier].triangles)
       assert.deepEqual(cast[tier].map(o=>o.userData),original.map(o=>o.userData))
@@ -187,7 +197,7 @@ test('all five shelf casts retain shared placement transforms, exact aim and laz
       checkMaterial(material,full[i].userData.glass)
     }
   }
-  assert.equal(total,42489)
+  assert.equal(total,models.reduce((n,id)=>n+casts.get(id).metrics.shelf.triangles,0))
   assert.equal(server.requests.length,2*models.length)
 })
 
