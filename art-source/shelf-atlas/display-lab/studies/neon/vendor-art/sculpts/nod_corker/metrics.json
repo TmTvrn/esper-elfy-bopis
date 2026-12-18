@@ -1,0 +1,543 @@
+{
+  "asset": "nod_corker",
+  "display_name": "Nod Corker",
+  "gallery_source": 523,
+  "category": "Oddle",
+  "home": "oddle",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.699,
+  "glass_nodes": 0,
+  "model": "nod_corker",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "nod_corker",
+  "expected_assemblies": 1,
+  "triangles": 1982,
+  "raw_gltf_vertices": 2051,
+  "welded_1e5_vertices": 1053,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_NodCorker"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "nod_corker",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.197414,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.197414,
+    0.980094
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.394828,
+    0.980094
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1053,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.67167,
+    "min_dot_corner": 0.24726,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2263864,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nod_corker/nod_corker.glb",
+      "  1982 triangles, 2051 positions, 2051 normals, 2051 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.197414] to [0.5, 0.980094, 0.197414], size [1, 0.980094, 0.394828]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS nod_corker 1982 triangles 32 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 4822,
+    "new_triangles": 1982,
+    "triangle_reduction_pct": 58.9,
+    "original_dims_blender_xyz": [
+      0.8977,
+      0.7466,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.394828,
+      0.980094
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body",
+      "role": "ghost_skin",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0347797,
+      "rect": [
+        0.014,
+        0.748,
+        0.2314,
+        0.986
+      ]
+    },
+    {
+      "name": "tail",
+      "role": "ghost_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0026595,
+      "rect": [
+        0.1995,
+        0.542,
+        0.3622,
+        0.732
+      ]
+    },
+    {
+      "name": "eye",
+      "role": "cyclops_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.001372,
+      "rect": [
+        0.014,
+        0.542,
+        0.184,
+        0.732
+      ]
+    },
+    {
+      "name": "brow_fold",
+      "role": "ghost_skin",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0007128,
+      "rect": [
+        0.3777,
+        0.542,
+        0.5255,
+        0.732
+      ]
+    },
+    {
+      "name": "vest",
+      "role": "quilted_cream",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0216514,
+      "rect": [
+        0.2469,
+        0.748,
+        0.4322,
+        0.986
+      ]
+    },
+    {
+      "name": "toggle_0",
+      "role": "cream_toggle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.82e-05,
+      "rect": [
+        0.6008,
+        0.18,
+        0.7189,
+        0.336
+      ]
+    },
+    {
+      "name": "toggle_1",
+      "role": "cream_toggle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.82e-05,
+      "rect": [
+        0.7344,
+        0.18,
+        0.8524,
+        0.336
+      ]
+    },
+    {
+      "name": "toggle_2",
+      "role": "cream_toggle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.82e-05,
+      "rect": [
+        0.8679,
+        0.18,
+        0.986,
+        0.336
+      ]
+    },
+    {
+      "name": "cap_brim",
+      "role": "quilted_cream",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0025685,
+      "rect": [
+        0.6484,
+        0.748,
+        0.8094,
+        0.986
+      ]
+    },
+    {
+      "name": "cap_cone",
+      "role": "quilted_cream",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0150333,
+      "rect": [
+        0.4477,
+        0.748,
+        0.6329,
+        0.986
+      ]
+    },
+    {
+      "name": "cap_bell",
+      "role": "antique_brass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002385,
+      "rect": [
+        0.541,
+        0.542,
+        0.6741,
+        0.732
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "ghost_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010254,
+      "rect": [
+        0.014,
+        0.352,
+        0.1247,
+        0.526
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "ghost_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001349,
+      "rect": [
+        0.2664,
+        0.352,
+        0.3716,
+        0.526
+      ]
+    },
+    {
+      "name": "rfin_0",
+      "role": "ghost_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.8e-05,
+      "rect": [
+        0.6824,
+        0.014,
+        0.8265,
+        0.164
+      ]
+    },
+    {
+      "name": "rfin_1",
+      "role": "ghost_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.8e-05,
+      "rect": [
+        0.842,
+        0.014,
+        0.986,
+        0.164
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "ghost_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0009663,
+      "rect": [
+        0.1402,
+        0.352,
+        0.2509,
+        0.526
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "ghost_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001612,
+      "rect": [
+        0.3871,
+        0.352,
+        0.4922,
+        0.526
+      ]
+    },
+    {
+      "name": "pack_base",
+      "role": "saddle_leather",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006915,
+      "rect": [
+        0.5077,
+        0.352,
+        0.624,
+        0.526
+      ]
+    },
+    {
+      "name": "pack_band",
+      "role": "saddle_leather",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0003846,
+      "rect": [
+        0.6395,
+        0.352,
+        0.7557,
+        0.526
+      ]
+    },
+    {
+      "name": "strap_l",
+      "role": "saddle_leather",
+      "verts": 22,
+      "tris": 40,
+      "vol": 9.19e-05,
+      "rect": [
+        0.8864,
+        0.352,
+        0.986,
+        0.526
+      ]
+    },
+    {
+      "name": "strap_r",
+      "role": "saddle_leather",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00023,
+      "rect": [
+        0.7712,
+        0.352,
+        0.8709,
+        0.526
+      ]
+    },
+    {
+      "name": "vial_0",
+      "role": "clear_vial",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002599,
+      "rect": [
+        0.014,
+        0.18,
+        0.1452,
+        0.336
+      ]
+    },
+    {
+      "name": "cork_0",
+      "role": "tan_cork",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.83e-05,
+      "rect": [
+        0.014,
+        0.014,
+        0.1656,
+        0.164
+      ]
+    },
+    {
+      "name": "vial_1",
+      "role": "clear_vial",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002599,
+      "rect": [
+        0.1607,
+        0.18,
+        0.2919,
+        0.336
+      ]
+    },
+    {
+      "name": "cork_1",
+      "role": "tan_cork",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.83e-05,
+      "rect": [
+        0.1811,
+        0.014,
+        0.3327,
+        0.164
+      ]
+    },
+    {
+      "name": "vial_2",
+      "role": "clear_vial",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002599,
+      "rect": [
+        0.3074,
+        0.18,
+        0.4386,
+        0.336
+      ]
+    },
+    {
+      "name": "cork_2",
+      "role": "tan_cork",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.83e-05,
+      "rect": [
+        0.3482,
+        0.014,
+        0.4998,
+        0.164
+      ]
+    },
+    {
+      "name": "vial_3",
+      "role": "clear_vial",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002599,
+      "rect": [
+        0.4541,
+        0.18,
+        0.5853,
+        0.336
+      ]
+    },
+    {
+      "name": "cork_3",
+      "role": "tan_cork",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.83e-05,
+      "rect": [
+        0.5153,
+        0.014,
+        0.6669,
+        0.164
+      ]
+    },
+    {
+      "name": "flask",
+      "role": "dream_flask",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0049919,
+      "rect": [
+        0.8249,
+        0.748,
+        0.986,
+        0.986
+      ]
+    },
+    {
+      "name": "vapor_main",
+      "role": "dream_vapor",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0003904,
+      "rect": [
+        0.6896,
+        0.542,
+        0.8448,
+        0.732
+      ]
+    },
+    {
+      "name": "vapor_curl",
+      "role": "dream_vapor",
+      "verts": 52,
+      "tris": 100,
+      "vol": 8.44e-05,
+      "rect": [
+        0.8603,
+        0.542,
+        0.986,
+        0.732
+      ]
+    }
+  ]
+}
