@@ -1,21 +1,21 @@
 {
   "name": "face",
-  "title": "Charge Point POWER DUO",
+  "title": "Voltwink Power Duo",
   "kind": "face",
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
-    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
-    "sha256": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
-    "bytes": 2230046,
+    "commit": "849bee5b0fdae2322e90c6a4d5a6e6b6fe2837c9",
+    "sha256": "7b88fa4987849d9c7a7a21533b259308672bfb783097031472c6c0beec4d707a",
+    "bytes": 2217909,
     "width": 1009,
     "height": 1354,
     "mode": "RGBA"
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
-    "made": "2026-12-17T19:58:30Z",
+    "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+    "made": "2026-12-18T00:26:49Z",
     "params": {
       "kind": "face",
       "sizes": [
@@ -43,8 +43,8 @@
       "file": "face.webp",
       "width": 1024,
       "height": 1024,
-      "bytes": 145718,
-      "sha256": "bf9cc38676a561b2aa7fcf50fe89878463e6da040b4109a51c0f3753d9904fff",
+      "bytes": 141920,
+      "sha256": "826cff7b17ce68cb86adbcf4b78581e12a25b69c0abf6473a56ee6f9999d033c",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         130,
@@ -64,8 +64,8 @@
       "file": "face.png",
       "width": 1024,
       "height": 1024,
-      "bytes": 1155542,
-      "sha256": "a0b2494c72231b6ece9d347d8eadf5013d78f3d03ed60f77525253c23d6fc710",
+      "bytes": 1137044,
+      "sha256": "7168071fc6c0125a6096400e7739539b6194d81a03f10f93e8ed068b7341557c",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         130,
@@ -85,8 +85,8 @@
       "file": "face-512.webp",
       "width": 512,
       "height": 512,
-      "bytes": 38942,
-      "sha256": "9c29b2739ab6f89b42212ac22d1027f6c5c66be87b9b59112c0472973ef8a9d8",
+      "bytes": 38624,
+      "sha256": "adc49419fd28d7d71918f04bfca6f20c4737775725c525accad57bd39e0b8390",
       "gpu_bytes_rgba8_mips": 1398100,
       "content_px": [
         65,
@@ -103,20 +103,9 @@
       "aspect_h_over_w": 1.340314
     }
   ],
-  "job_id": "gear/chargepoint-mini-packs",
-  "family": "ride",
+  "brand": "Voltwink",
+  "product": "Power Duo",
   "wired": false,
-  "upstream": {
-    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
-    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.json",
-    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
-    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-    "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
-    "master_px": null,
-    "quad": null
-  },
-  "placement": {
-    "board": "ride",
-    "note": null
-  }
+  "rename_note": "Renamed from the reference name (archive: derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/) to Voltwink, product Power Duo (Astra, issue #1, 00:15 and 00:17). Job id and master provenance unchanged.",
+  "driver": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py"
 }

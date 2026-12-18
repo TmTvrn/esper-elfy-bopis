@@ -6,8 +6,8 @@
  "source": {
   "path": "(render scratch)/surface-pocket-volts-face.png",
   "commit": null,
-  "sha256": "b1ba207f94c173d2b55569adf04dd1f6f757af7d7eda64e8f4ec8e237dd22bd0",
-  "bytes": 1332948,
+  "sha256": "49065837d6ac6ba8d829e48f9418a91d225f8e9497cce0500bbf173aa53f5a10",
+  "bytes": 1316778,
   "width": 1488,
   "height": 768,
   "mode": "RGBA"
@@ -15,7 +15,7 @@
  "tool": {
   "script": "tools/game_derivative.py",
   "repo_head": null,
-  "made": "2026-12-18T00:10:22Z",
+  "made": "2026-12-18T00:27:31Z",
   "params": {
    "kind": "sign",
    "sizes": [
@@ -45,8 +45,8 @@
    "file": "plate-game.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 54188,
-   "sha256": "ec920b41c46ebde76fe589221027c43a52db2bce2974b5d6ac41976708e5e020",
+   "bytes": 49834,
+   "sha256": "1ad0928a1c226538a95599785b997052f37a3d265fd2322dc83aa92242445c4f",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -66,8 +66,8 @@
    "file": "plate-game.png",
    "width": 1024,
    "height": 1024,
-   "bytes": 722896,
-   "sha256": "71a0978b7ee13a2f8977fb95d32e91438a45ca01b7f78c1d120fd11b969b042a",
+   "bytes": 709514,
+   "sha256": "b20ffb42eab0a17e87cb697160eb913fa0fa11ea9c07fef88d90738f460ae5d0",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -87,8 +87,8 @@
    "file": "plate-game.pm.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 53770,
-   "sha256": "dae81774f3f66a2ab6d6bd6ae7ec621fc5a7712e0134c2e2d6976bde4064f06c",
+   "bytes": 49402,
+   "sha256": "f9ac5ee052b11120bc10fb4f827d6fd1ffdefb3fde8b52dab7274e75df57a1e0",
    "gpu_bytes_rgba8_mips": 5592404,
    "alpha": "premultiplied",
    "content_px": [
@@ -109,8 +109,8 @@
    "file": "plate-game-512.webp",
    "width": 512,
    "height": 512,
-   "bytes": 20686,
-   "sha256": "f0875c2e0797efb41b74b1dc4be902e6b9c6adbb4313eeee0b2ccb369d2bedfe",
+   "bytes": 18148,
+   "sha256": "96322d58164bd98edd8071d06861f865e6c7ff6fa43e313a9c7d348fc2f8ca49",
    "gpu_bytes_rgba8_mips": 1398100,
    "content_px": [
     0,
