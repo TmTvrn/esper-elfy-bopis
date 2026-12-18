@@ -1,0 +1,529 @@
+{
+  "asset": "knotwright_belay",
+  "display_name": "Knotwright Belay",
+  "gallery_source": 508,
+  "category": "relay",
+  "model": "knotwright_belay",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "knotwright_belay",
+  "expected_assemblies": 1,
+  "triangles": 2408,
+  "raw_gltf_vertices": 1769,
+  "welded_1e5_vertices": 1262,
+  "welded_1e5_connected_shells": 31,
+  "materials": 1,
+  "material_names": [
+    "M_KnotwrightBelay"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "knotwright_belay",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.147221,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.147221,
+    0.971396
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.294442,
+    0.971396
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shelf_max_m": 0.662,
+  "welded_topology": {
+    "welded_verts": 1262,
+    "welded_shells": 31,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.64168,
+    "min_dot_corner": 0.155624,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2484384,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb",
+      "  2408 triangles, 1769 positions, 1769 normals, 1769 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.147221] to [0.5, 0.971396, 0.147221], size [1, 0.971396, 0.294442]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS knotwright_belay 2408 triangles 31 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_loop_triangles": 7464,
+    "new_triangles": 2408,
+    "triangle_reduction_pct": 67.74,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.3914,
+      0.9185
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.294442,
+      0.971396
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "dark_rope_head",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0027199,
+      "rect": [
+        0.01,
+        0.72,
+        0.276,
+        0.99
+      ]
+    },
+    {
+      "name": "eye_amber",
+      "role": "amber_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9e-05,
+      "rect": [
+        0.298,
+        0.863,
+        0.385,
+        0.988
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "dark_rope",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008073,
+      "rect": [
+        0.914,
+        0.713,
+        0.989,
+        0.844
+      ]
+    },
+    {
+      "name": "tunic",
+      "role": "canvas_tunic",
+      "verts": 130,
+      "tris": 256,
+      "vol": 0.0132344,
+      "rect": [
+        0.51,
+        0.712,
+        0.806,
+        0.99
+      ]
+    },
+    {
+      "name": "belt",
+      "role": "leather_belt",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0004609,
+      "rect": [
+        0.401,
+        0.863,
+        0.488,
+        0.988
+      ]
+    },
+    {
+      "name": "buckle",
+      "role": "pewter_metal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 6.72e-05,
+      "rect": [
+        0.298,
+        0.722,
+        0.385,
+        0.847
+      ]
+    },
+    {
+      "name": "knife",
+      "role": "knife_sheath",
+      "verts": 50,
+      "tris": 96,
+      "vol": 9.98e-05,
+      "rect": [
+        0.401,
+        0.722,
+        0.488,
+        0.847
+      ]
+    },
+    {
+      "name": "arm_ul",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0008063,
+      "rect": [
+        0.012,
+        0.258,
+        0.119,
+        0.488
+      ]
+    },
+    {
+      "name": "claw_ul",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.89e-05,
+      "rect": [
+        0.512,
+        0.34,
+        0.66,
+        0.488
+      ]
+    },
+    {
+      "name": "arm_ml",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0008727,
+      "rect": [
+        0.135,
+        0.258,
+        0.242,
+        0.488
+      ]
+    },
+    {
+      "name": "claw_ml",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.57e-05,
+      "rect": [
+        0.676,
+        0.34,
+        0.824,
+        0.488
+      ]
+    },
+    {
+      "name": "arm_ll",
+      "role": "dark_rope",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0012568,
+      "rect": [
+        0.258,
+        0.258,
+        0.365,
+        0.488
+      ]
+    },
+    {
+      "name": "claw_ll",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.01e-05,
+      "rect": [
+        0.84,
+        0.34,
+        0.988,
+        0.488
+      ]
+    },
+    {
+      "name": "arm_ur",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0011979,
+      "rect": [
+        0.381,
+        0.258,
+        0.488,
+        0.488
+      ]
+    },
+    {
+      "name": "claw_ur",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.7e-05,
+      "rect": [
+        0.512,
+        0.176,
+        0.66,
+        0.324
+      ]
+    },
+    {
+      "name": "red_band",
+      "role": "red_cloth",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.000132,
+      "rect": [
+        0.825,
+        0.858,
+        0.9,
+        0.989
+      ]
+    },
+    {
+      "name": "red_tail_0",
+      "role": "red_cloth",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.38e-05,
+      "rect": [
+        0.914,
+        0.858,
+        0.989,
+        0.989
+      ]
+    },
+    {
+      "name": "red_tail_1",
+      "role": "red_cloth",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.77e-05,
+      "rect": [
+        0.825,
+        0.713,
+        0.9,
+        0.844
+      ]
+    },
+    {
+      "name": "arm_lr",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0010904,
+      "rect": [
+        0.012,
+        0.012,
+        0.119,
+        0.242
+      ]
+    },
+    {
+      "name": "claw_lr",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.25e-05,
+      "rect": [
+        0.676,
+        0.176,
+        0.824,
+        0.324
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0013056,
+      "rect": [
+        0.135,
+        0.012,
+        0.242,
+        0.242
+      ]
+    },
+    {
+      "name": "claw_fl0",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.49e-05,
+      "rect": [
+        0.84,
+        0.176,
+        0.988,
+        0.324
+      ]
+    },
+    {
+      "name": "claw_fl1",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 5.56e-05,
+      "rect": [
+        0.512,
+        0.012,
+        0.66,
+        0.16
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "dark_rope",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0014189,
+      "rect": [
+        0.258,
+        0.012,
+        0.365,
+        0.242
+      ]
+    },
+    {
+      "name": "claw_fr0",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.66e-05,
+      "rect": [
+        0.676,
+        0.012,
+        0.824,
+        0.16
+      ]
+    },
+    {
+      "name": "claw_fr1",
+      "role": "dark_rope_claw",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.78e-05,
+      "rect": [
+        0.84,
+        0.012,
+        0.988,
+        0.16
+      ]
+    },
+    {
+      "name": "lasso_line",
+      "role": "gold_rope",
+      "verts": 116,
+      "tris": 228,
+      "vol": 0.0010959,
+      "rect": [
+        0.252,
+        0.51,
+        0.49,
+        0.704
+      ]
+    },
+    {
+      "name": "monkey_fist",
+      "role": "gold_fist",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0018879,
+      "rect": [
+        0.01,
+        0.51,
+        0.236,
+        0.704
+      ]
+    },
+    {
+      "name": "coil_0",
+      "role": "gold_rope",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0011533,
+      "rect": [
+        0.512,
+        0.512,
+        0.66,
+        0.684
+      ]
+    },
+    {
+      "name": "coil_1",
+      "role": "gold_rope",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0016631,
+      "rect": [
+        0.676,
+        0.512,
+        0.824,
+        0.684
+      ]
+    },
+    {
+      "name": "coil_2",
+      "role": "gold_rope",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0011575,
+      "rect": [
+        0.84,
+        0.512,
+        0.988,
+        0.684
+      ]
+    }
+  ]
+}
