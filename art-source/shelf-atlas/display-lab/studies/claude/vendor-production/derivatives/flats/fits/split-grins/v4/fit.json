@@ -1,0 +1,2988 @@
+{
+ "version": "v4 (alternative; v2/v3 kept)",
+ "source": "local Astra proposal, issue #1 00:38",
+ "units": "game mm. origin \"top\" = die layout (y down from the panel top); origin \"base\" = shelf (y up from the local carton base, z forward from the carton front datum)",
+ "conventions": {
+  "from_card": "eye 1400 mm in front of the blister card (or the carton front)",
+  "from_bubble_front": "eye 1400 mm in front of the bubble front (the carton datum); cartons are the same in both"
+ },
+ "eyes_mm": [
+  950,
+  1620
+ ],
+ "measure": "pixel masks from the renders: hidden_fraction = probe pixels behind opaque figure/plinth/plate; behind_plastic_fraction = probe pixels seen only through clear PET (bubble wall or flange)",
+ "name_treatment": "front plate (unchanged)",
+ "local_svgs": "studies/astra/local-sculpts/pack-fit/ not present on any fetched branch at the time of this pass; no cross-check possible yet",
+ "devoura_iris_check": {
+  "amber_vertices": 92,
+  "iris_clearance_below_window_top_mm": {
+   "v3@950": 57.58,
+   "v3@1620": -15.97,
+   "v4@950": 77.45,
+   "v4@1620": 6.23
+  },
+  "method": "head vertices (top 120 mm) with amber vertex colour (hue 25-55 deg, S>0.45, L>0.25) projected from the eye 1400 mm in front of the carton onto the carton front; clearance = window top - highest projected iris point (positive = visible)"
+ },
+ "figures": {
+  "Mab Milktooth": {
+   "changed": [
+    "blister mark"
+   ],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 22483,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 63244,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 30708,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47882,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "mab_milktooth",
+      "min": [
+       -207.52,
+       123,
+       -173.17
+      ],
+      "max": [
+       211.43,
+       633,
+       -16.83
+      ],
+      "size": [
+       418.94,
+       510,
+       156.34
+      ],
+      "vertices": 7766,
+      "walls": {
+       "left": 121.82,
+       "right": 117.91,
+       "top": 102,
+       "bottom": 123,
+       "front": 16.83,
+       "back": 16.83
+      },
+      "window": {
+       "left": 15.92,
+       "right": 12,
+       "top": 12,
+       "sill_below_lowest_point": 28,
+       "window_mm_package_frame": [
+        -223.43,
+        95,
+        223.43,
+        645
+       ],
+       "visible_fraction_of_window_width": 0.94
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 7273,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 61760,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 9361,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47482,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "mab_milktooth",
+      "min": [
+       -207.52,
+       123,
+       10
+      ],
+      "max": [
+       211.43,
+       633,
+       166.34
+      ],
+      "size": [
+       418.94,
+       510,
+       156.34
+      ],
+      "vertices": 7766,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 121.82,
+       "right": 117.91,
+       "top": 102
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 6855,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 66312,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 9630,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47292,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "mab_milktooth",
+      "min": [
+       -207.52,
+       123,
+       10
+      ],
+      "max": [
+       211.43,
+       633,
+       166.34
+      ],
+      "size": [
+       418.94,
+       510,
+       156.34
+      ],
+      "vertices": 7766,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 121.82,
+       "right": 117.91,
+       "top": 102
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 22483,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 63244,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 30708,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47882,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 22483,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 63244,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 30708,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47882,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 7310,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 1926,
+       "behind_plastic_fraction": 0.263,
+       "clear_fraction": 0.737
+      },
+      "name_front_plate": {
+       "probe_px": 61760,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9338,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47482,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 7273,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 61760,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9361,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47482,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 7056,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 2581,
+       "behind_plastic_fraction": 0.366,
+       "clear_fraction": 0.634
+      },
+      "name_front_plate": {
+       "probe_px": 66312,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9409,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47292,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6855,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 66312,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9630,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47292,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/mab-blister-placement-v4.json"
+  },
+  "Hushlurk": {
+   "changed": [
+    "blister mark"
+   ],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 21862,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 61008,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 29519,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47340,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "seam_stalker",
+      "min": [
+       -198.66,
+       158,
+       -306.34
+      ],
+      "max": [
+       236.96,
+       633,
+       -28.66
+      ],
+      "size": [
+       435.62,
+       475,
+       277.68
+      ],
+      "vertices": 1522,
+      "walls": {
+       "left": 130.67,
+       "right": 92.38,
+       "top": 102,
+       "bottom": 158,
+       "front": 28.66,
+       "back": 28.66
+      },
+      "window": {
+       "left": 58.84,
+       "right": 20.54,
+       "top": 12,
+       "sill_below_lowest_point": 35,
+       "window_mm_package_frame": [
+        -257.5,
+        123,
+        257.5,
+        645
+       ],
+       "visible_fraction_of_window_width": 0.85
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 4966,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 48490,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 6393,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 38610,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "seam_stalker",
+      "min": [
+       -198.66,
+       158,
+       10
+      ],
+      "max": [
+       236.96,
+       633,
+       287.68
+      ],
+      "size": [
+       435.62,
+       475,
+       277.68
+      ],
+      "vertices": 1522,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 130.67,
+       "right": 92.38,
+       "top": 102
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 4041,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 49746,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 5762,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 34226,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "seam_stalker",
+      "min": [
+       -198.66,
+       158,
+       10
+      ],
+      "max": [
+       236.96,
+       633,
+       287.68
+      ],
+      "size": [
+       435.62,
+       475,
+       277.68
+      ],
+      "vertices": 1522,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 130.67,
+       "right": 92.38,
+       "top": 102
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21862,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 61008,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29519,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47340,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21862,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 61008,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29519,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47340,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4975,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 151,
+       "behind_plastic_fraction": 0.03,
+       "clear_fraction": 0.97
+      },
+      "name_front_plate": {
+       "probe_px": 48490,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6222,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38610,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4966,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 48490,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6393,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38610,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4054,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 716,
+       "behind_plastic_fraction": 0.177,
+       "clear_fraction": 0.823
+      },
+      "name_front_plate": {
+       "probe_px": 49746,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5745,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 34226,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4041,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 49746,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5762,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 34226,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/hushlurk-blister-placement-v4.json"
+  },
+  "Tallowgob": {
+   "changed": [
+    "blister mark"
+   ],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 21256,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 59618,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 28812,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 45548,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "apron_ghoul",
+      "min": [
+       -204.38,
+       158,
+       -274.82
+      ],
+      "max": [
+       172.97,
+       633,
+       -15.18
+      ],
+      "size": [
+       377.35,
+       475,
+       259.65
+      ],
+      "vertices": 5932,
+      "walls": {
+       "left": 124.95,
+       "right": 156.36,
+       "top": 102,
+       "bottom": 158,
+       "front": 15.18,
+       "back": 15.18
+      },
+      "window": {
+       "left": 12,
+       "right": 43.4,
+       "top": 12,
+       "sill_below_lowest_point": 35,
+       "window_mm_package_frame": [
+        -216.38,
+        123,
+        216.38,
+        645
+       ],
+       "visible_fraction_of_window_width": 0.87
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 5119,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47456,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 6240,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 37682,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "apron_ghoul",
+      "min": [
+       -204.38,
+       158,
+       10
+      ],
+      "max": [
+       172.97,
+       633,
+       269.65
+      ],
+      "size": [
+       377.35,
+       475,
+       259.65
+      ],
+      "vertices": 5932,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 124.95,
+       "right": 156.36,
+       "top": 102
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 4197,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 47828,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 6354,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 38014,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "apron_ghoul",
+      "min": [
+       -204.38,
+       158,
+       10
+      ],
+      "max": [
+       172.97,
+       633,
+       269.65
+      ],
+      "size": [
+       377.35,
+       475,
+       259.65
+      ],
+      "vertices": 5932,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 124.95,
+       "right": 156.36,
+       "top": 102
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21256,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 59618,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 28812,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45548,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21256,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 59618,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 28812,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45548,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5116,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 2329,
+       "behind_plastic_fraction": 0.455,
+       "clear_fraction": 0.545
+      },
+      "name_front_plate": {
+       "probe_px": 47456,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6237,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 37682,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5119,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47456,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6240,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 37682,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4056,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 3096,
+       "behind_plastic_fraction": 0.763,
+       "clear_fraction": 0.237
+      },
+      "name_front_plate": {
+       "probe_px": 47828,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6428,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38014,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4197,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 47828,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6354,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38014,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/tallowgob-blister-placement-v4.json"
+  },
+  "Mirebelly": {
+   "changed": [],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 33955,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 50692,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 29252,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 33504,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "frill_gulper",
+      "min": [
+       -144.85,
+       123,
+       -437.58
+      ],
+      "max": [
+       208.36,
+       500.55,
+       -17.42
+      ],
+      "size": [
+       353.21,
+       377.55,
+       420.16
+      ],
+      "vertices": 11228,
+      "walls": {
+       "left": 184.49,
+       "right": 120.98,
+       "top": 166.45,
+       "bottom": 123,
+       "front": 17.42,
+       "back": 17.42
+      },
+      "window": {
+       "left": 78.15,
+       "right": 14.64,
+       "top": 72.45,
+       "sill_below_lowest_point": 28,
+       "window_mm_package_frame": [
+        -223,
+        95,
+        223,
+        573
+       ],
+       "visible_fraction_of_window_width": 0.79
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 6121,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 40164,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 4681,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 19884,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "frill_gulper",
+      "min": [
+       -144.85,
+       123,
+       10
+      ],
+      "max": [
+       208.36,
+       500.55,
+       430.16
+      ],
+      "size": [
+       353.21,
+       377.55,
+       420.16
+      ],
+      "vertices": 11228,
+      "bubble": {
+       "plan_min": 9.98,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 184.49,
+       "right": 120.98,
+       "top": 166.45
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 4781,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 31248,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 4516,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 15440,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "frill_gulper",
+      "min": [
+       -144.85,
+       123,
+       10
+      ],
+      "max": [
+       208.36,
+       500.55,
+       430.16
+      ],
+      "size": [
+       353.21,
+       377.55,
+       420.16
+      ],
+      "vertices": 11228,
+      "bubble": {
+       "plan_min": 9.98,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 184.49,
+       "right": 120.98,
+       "top": 166.45
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33955,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50692,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29252,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 33504,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33955,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50692,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29252,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 33504,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6121,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 40164,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4681,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 19884,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6121,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 40164,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4681,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 19884,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 31248,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4516,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 15440,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 31248,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4516,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 15440,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/mirebelly-blister-placement-v4.json"
+  },
+  "Madame Devoura": {
+   "changed": [
+    "carton opening, mark, figure yaw 0 centred"
+   ],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 17836,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 50222,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 15724,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 32726,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "maw_maiden",
+      "min": [
+       -194.75,
+       158,
+       -407.73
+      ],
+      "max": [
+       194.75,
+       565,
+       -17.27
+      ],
+      "size": [
+       389.5,
+       407,
+       390.47
+      ],
+      "vertices": 15641,
+      "walls": {
+       "left": 134.59,
+       "right": 134.59,
+       "top": 102,
+       "bottom": 158,
+       "front": 17.27,
+       "back": 17.27
+      },
+      "window": {
+       "left": 20.25,
+       "right": 20.25,
+       "top": 28,
+       "sill_below_lowest_point": 35,
+       "window_mm_package_frame": [
+        -215,
+        123,
+        215,
+        593
+       ],
+       "visible_fraction_of_window_width": 0.91
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 6128,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 38986,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 5268,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 21724,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "maw_maiden",
+      "min": [
+       -194.75,
+       158,
+       10
+      ],
+      "max": [
+       194.75,
+       565,
+       400.47
+      ],
+      "size": [
+       389.5,
+       407,
+       390.47
+      ],
+      "vertices": 15641,
+      "bubble": {
+       "plan_min": 9.98,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 134.59,
+       "right": 134.59,
+       "top": 102
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 5382,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 34534,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 5101,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 17488,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "maw_maiden",
+      "min": [
+       -194.75,
+       158,
+       10
+      ],
+      "max": [
+       194.75,
+       565,
+       400.47
+      ],
+      "size": [
+       389.5,
+       407,
+       390.47
+      ],
+      "vertices": 15641,
+      "bubble": {
+       "plan_min": 9.98,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 134.59,
+       "right": 134.59,
+       "top": 102
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33338,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50222,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29422,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 32726,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 17836,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 50222,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 15724,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 32726,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6126,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 39030,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5268,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 22186,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 6128,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 38986,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5268,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 21724,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5382,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 34094,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5101,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 17078,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5382,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 34534,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5101,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 17488,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/madame-devoura-blister-placement-v4.json"
+  },
+  "Gorehusk": {
+   "changed": [],
+   "packs": {
+    "carton-bubble": {
+     "renders": [
+      "carton-bubble/renders/front_eye_1620.png",
+      "carton-bubble/renders/front_eye_1620-gray.png",
+      "carton-bubble/renders/front_cart_950.png",
+      "carton-bubble/renders/front_cart_950-gray.png",
+      "carton-bubble/renders/three_quarter.png",
+      "carton-bubble/renders/three_quarter-gray.png",
+      "carton-bubble/renders/top_cutaway.png",
+      "carton-bubble/renders/top_cutaway-gray.png",
+      "carton-bubble/renders/sheet.jpg",
+      "carton-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 30549,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 45864,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 26384,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 30226,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "ribcage_brute",
+      "min": [
+       -216.07,
+       123,
+       -468.1
+      ],
+      "max": [
+       241.03,
+       382.55,
+       -16.9
+      ],
+      "size": [
+       457.1,
+       259.55,
+       451.21
+      ],
+      "vertices": 1674,
+      "walls": {
+       "left": 113.27,
+       "right": 88.3,
+       "top": 284.45,
+       "bottom": 123,
+       "front": 16.9,
+       "back": 16.9
+      },
+      "window": {
+       "left": 40.93,
+       "right": 15.97,
+       "top": 190.45,
+       "sill_below_lowest_point": 28,
+       "window_mm_package_frame": [
+        -257,
+        95,
+        257,
+        573
+       ],
+       "visible_fraction_of_window_width": 0.89
+      }
+     }
+    },
+    "blister-bubble": {
+     "renders": [
+      "blister-bubble/renders/front_eye_1620.png",
+      "blister-bubble/renders/front_eye_1620-gray.png",
+      "blister-bubble/renders/front_cart_950.png",
+      "blister-bubble/renders/front_cart_950-gray.png",
+      "blister-bubble/renders/three_quarter.png",
+      "blister-bubble/renders/three_quarter-gray.png",
+      "blister-bubble/renders/top_cutaway.png",
+      "blister-bubble/renders/top_cutaway-gray.png",
+      "blister-bubble/renders/sheet.jpg",
+      "blister-bubble/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 5324,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 36902,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 4676,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 20604,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "ribcage_brute",
+      "min": [
+       -216.07,
+       123,
+       10
+      ],
+      "max": [
+       241.03,
+       382.55,
+       461.21
+      ],
+      "size": [
+       457.1,
+       259.55,
+       451.21
+      ],
+      "vertices": 1674,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 113.27,
+       "right": 88.3,
+       "top": 284.45
+      }
+     }
+    },
+    "blister-card": {
+     "renders": [
+      "blister-card/renders/front_eye_1620.png",
+      "blister-card/renders/front_eye_1620-gray.png",
+      "blister-card/renders/front_cart_950.png",
+      "blister-card/renders/front_cart_950-gray.png",
+      "blister-card/renders/three_quarter.png",
+      "blister-card/renders/three_quarter-gray.png",
+      "blister-card/renders/top_cutaway.png",
+      "blister-card/renders/top_cutaway-gray.png",
+      "blister-card/renders/sheet.jpg",
+      "blister-card/renders/sheet-gray.jpg"
+     ],
+     "occlusion": {
+      "front_cart_950": {
+       "logo": {
+        "probe_px": 4781,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 33128,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      },
+      "front_eye_1620": {
+       "logo": {
+        "probe_px": 3976,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       },
+       "name_front_plate": {
+        "probe_px": 13540,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 0,
+        "behind_plastic_fraction": 0,
+        "clear_fraction": 1
+       }
+      }
+     },
+     "clearances": {
+      "id": "ribcage_brute",
+      "min": [
+       -216.07,
+       123,
+       10
+      ],
+      "max": [
+       241.03,
+       382.55,
+       461.21
+      ],
+      "size": [
+       457.1,
+       259.55,
+       451.21
+      ],
+      "vertices": 1674,
+      "bubble": {
+       "plan_min": 9.99,
+       "hull_points_outside": 0,
+       "front": 10,
+       "back_to_card": 10
+      },
+      "card": {
+       "left": 113.27,
+       "right": 88.3,
+       "top": 284.45
+      }
+     }
+    }
+   },
+   "compare": {
+    "v3-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 30549,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45864,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 26384,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 30226,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-carton-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 30549,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 45864,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 26384,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 30226,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5324,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 36902,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4676,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 20604,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-bubble": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5324,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 36902,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4676,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 20604,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v3-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 33128,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 3976,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 13540,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "v4-blister-card": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 33128,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 3976,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_front_plate": {
+       "probe_px": 13540,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    }
+   },
+   "placement_v4": "derivatives/flats/split-grins/gorehusk-blister-placement-v4.json"
+  }
+ }
+}
