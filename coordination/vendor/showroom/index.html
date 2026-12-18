@@ -44,13 +44,17 @@
 </div>
 </article>
 <section id="shelf" aria-labelledby="browse">
-<div class="row"><h2 id="browse">Tonight’s collection</h2><span class="rule"></span><div class="pair">
+<div class="row"><h2 id="browse">Tonight’s toys</h2><span class="rule"></span><button id="all" aria-haspopup="dialog">All toys</button><div class="pair">
 <button data-step="-1" aria-label="Previous toy"><svg><use href="#arrow"/></svg></button>
 <button data-step="1" aria-label="Next toy"><svg><use href="#arrow"/></svg></button>
 </div></div>
 <div id="choices"></div>
 </section>
 </main>
+<dialog id="library" aria-labelledby="choose">
+<div class="row"><h2 id="choose">Pick an exhibit</h2><button id="dismiss">Close</button></div>
+<div id="menu"></div>
+</dialog>
 <div id="room" hidden>
 <div class="bar">
 <button id="leave"><svg aria-hidden="true"><use href="#arrow"/></svg>Collection</button>

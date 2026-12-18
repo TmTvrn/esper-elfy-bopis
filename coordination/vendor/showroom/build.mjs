@@ -18,6 +18,11 @@ export const program=[
   ['spoons','jarbar','Six Spoons','The tasting game','Play a round','Turn Sipfruit and try the six jeweled spoons. Watch the crest, listen to the notes and repeat a tasting order from memory.','#ffc670'],
   ['zoomkin','zoomkin','Zoomkin','Kickturn Circuit','Ride the course','Steer a hover scooter through eight gates on the banked oval. Boost on the straights and switch to a chase camera.','#8aeafd'],
   ['finders','finders','Finders & Keepers','Puzzle Palace','Open the book','Drag the brass lens over nine paintings. Each missing detail belongs on a token. Put the letters together to meet the keeper of the key.','#ffd490'],
+  ['riftwick','riftwick','Riftwick','The four catches','Turn the lock','Wind the spring under the stone brow. A turn of each brass tool nudges the next one back. Four lit diamonds unlock a fifth illustration.','#ffbe68'],
+  ['calyx','cradle','Calyx Orbit','The listening ring','Open the flower','Choose a flower. Turn three jewels toward their moons to hear its secret, then fold the copper petals into a ring.','#f6d49e'],
+  ['reelroom','reelroom','Rooms on a Reel','Pillow Forts','Wake a resident','Choose a seat, then turn the second wheel to change the view outside. Find a pattern they share to meet the one who lives there.','#ffb5bb'],
+  ['keepsakes','keepsake','Nine Worlds','Enamel collection','Fill the tray','A curled seed, an uphill river, a pearl made of midnight. Find the right enamel piece for each painting to play a tune.','#64eccd'],
+  ['postcards','shuttle','The Luna Line','Postcard album','Board the airship','Travel by postcard through nine stops. Flip each print to read its back, write a note or stamp your ticket.','#eac0ff'],
   ['deepglow','deepglow','Deep Glow','Cave creatures','Crack the geode','Open the rock to unfurl a 26-blade fan. Pick a case to look inside, then flip it for the original Save Sparky painting.','#88efd7'],
   ['gunkworks','gunkworks','Gunkworks','Goo Crew','Meet Bubblepox','Open the window carton and take the tray out. A small squeeze and a stir bring a fresh batch of bubbles to life.','#d2f883'],
   ['goowells','goowells','Sludge Wink','Twin wells','Try the wells','Turn the little take-home kit. Pop the lime well and tip the pink one to see what comes out.','#ffadce'],
@@ -38,6 +43,7 @@ async function build(id){
     return execFileSync(process.execPath,[file],{encoding:'utf8',maxBuffer:6*1024*1024})
   }
   const tool=await machine(id)
+  if(id==='postcards')return tool.album()
   if(id==='turntable'){
     const casts=['dewdrop_minnow','bubblepox','gazestone','quakebelly','corona','sulkstone','fangvial','keybrat','gloaming_daub']
     return tool.page(await tool.collection(casts))
@@ -49,7 +55,7 @@ export async function catalog(){
   for(const entry of program){
     const app=await build(entry.id)
     assert(app.toLowerCase().includes('<!doctype html>'),entry.id)
-    assert(app.includes('Permission is hereby granted'),entry.id+' needs the Three.js license')
+    if(entry.id!=='postcards')assert(app.includes('Permission is hereby granted'),entry.id+' needs the Three.js license')
     assert(!/<(?:iframe|script|link) [^>]*(?:src|href)=["']https?:/i.test(app),entry.id)
     assert(!/shelf-atlas\/(?:research\/photos|media\/scenes)\//.test(app))
     result.push({...entry,photo:art(entry.shot),app})

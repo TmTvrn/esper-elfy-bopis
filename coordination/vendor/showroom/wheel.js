@@ -5,12 +5,12 @@ index.remove()
 const video=$('movie'),shelf=$('choices'),home=$('home'),room=$('room'),viewer=$('viewer')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tiles=[]
-shelf.style.setProperty('--seats',toys.length)
+const library=$('library')
 let at=0,mode='browse',movieChosen=!reduced.matches,paused=reduced.matches
 const unavailable=new Set()
 let loaded
 const canPlay=()=>Object.hasOwn(films,toys[at].id)&&!unavailable.has(toys[at].id)
-const wantsFilm=()=>canPlay()&&mode==='browse'&&movieChosen
+const wantsFilm=()=>canPlay()&&mode==='browse'&&!library.open&&movieChosen
 const image=entry=>entry.title+' on the Wonder Wheel shop floor'
 const stories={
   marquee:'SipZip catches five drops of rain in a blue visor and winks.',
@@ -104,7 +104,9 @@ function openToy(){
       if(e.key!=='Escape'||e.repeat)return
       const doc=inner.document
       if(doc.body.dataset.mode==='box'||doc.querySelector('dialog[open]'))return
-      queueMicrotask(()=>{if(!e.defaultPrevented&&frame.isConnected)leave()})
+      // A microtask can run between the capturing Window listener and
+      // the toy's own handler. Let that handler consume Escape first.
+      setTimeout(()=>{if(!e.defaultPrevented&&frame.isConnected)leave()},0)
     },true)
     inner.focus()
   })
@@ -132,8 +134,32 @@ for(const [i,entry] of toys.entries()){
   }
   tiles.push(tile)
   shelf.append(tile)
+  const card=document.createElement('button')
+  const label=document.createElement('strong')
+  label.textContent=entry.title
+  const info=document.createElement('span')
+  info.textContent=entry.subtitle
+  card.style.setProperty('--tint',entry.accent)
+  card.append(thumb.cloneNode(),label,info)
+  card.onclick=()=>{
+    select(i)
+    library.close()
+    openToy()
+  }
+  $('menu').append(card)
 }
+$('all').textContent='All '+toys.length
+$('all').onclick=()=>{
+  library.showModal()
+  projection()
+  const current=$('menu').children[at]
+  current.focus({preventScroll:true})
+  current.scrollIntoView({block:'nearest'})
+}
+$('dismiss').onclick=()=>library.close()
+library.onclose=projection
 addEventListener('keydown',e=>{
+  if(library.open)return
   if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.key==='Escape')leave()
   if(mode==='play')return
@@ -143,4 +169,7 @@ addEventListener('keydown',e=>{
     select(keys[e.key],true)
   }
 })
-select(0)
+// Bookmarks can open a particular exhibit's cover in the private file.
+const bookmark=()=>Math.max(0,toys.findIndex(t=>t.id===location.hash.slice(1)))
+select(bookmark())
+addEventListener('hashchange',()=>{leave();select(bookmark())})
