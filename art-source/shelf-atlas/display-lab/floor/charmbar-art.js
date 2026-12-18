@@ -1,5 +1,6 @@
 import {CanvasTexture,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {batch} from './toy-workshop.js'
+import {cutStamp} from './cut-stamp.js'
 import {controls,kits} from './charmbar-feature.js'
 
 const W=2048,H=1056
@@ -79,13 +80,9 @@ export function printRun(embedded,onReady){
   function logo(i,img,crop,mask=false){
     if(!img)return
     const r=marks[i]
+    if(mask)return cutStamp(c,img,crop,r,18)
     c.clearRect(...r)
     c.drawImage(img,...crop,...r)
-    if(mask){
-      const pixels=c.getImageData(...r),p=pixels.data
-      for(let j=0;j<p.length;j+=4)if(Math.max(p[j],p[j+1],p[j+2])<18)p[j+3]=0
-      c.putImageData(pixels,r[0],r[1])
-    }
   }
   function pack(i){
     const {face,mark,'face-2':pair,'mark-small-outlined':fixed}=imgs[i]

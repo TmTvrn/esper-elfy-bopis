@@ -3,6 +3,7 @@
 // through the side seams. Each rigid box has its own portrait crop.
 import {CanvasTexture,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {batch} from './toy-workshop.js'
+import {cutStamp} from './cut-stamp.js'
 import {controls,deck,kits} from './pillowforts-feature.js'
 
 const W=2048,H=1216
@@ -45,16 +46,6 @@ export function printRun(embedded,onReady){
     c.lineTo(x-r,y)
     c.lineTo(x-r*.22,y-r*.2)
     c.fill()
-  }
-  // The printed word marks are RGB on black. A light fabric or a star
-  // field shows behind the contour once the black margin is clear.
-  function cut(image,src,dest){
-    const [x,y,w,h]=dest
-    c.drawImage(image,...src,x,y,w,h)
-    const patch=c.getImageData(x,y,w,h),p=patch.data
-    for(let k=0;k<p.length;k+=4)
-      if(Math.max(p[k],p[k+1],p[k+2])<17)p[k+3]=0
-    c.putImageData(patch,x,y)
   }
   function pack(i,{face,mark,'face-2':other}={}){
     const [x,y,w,h]=cover[i]
@@ -132,12 +123,12 @@ export function printRun(embedded,onReady){
       const src=[[9,32,494,192],[2,81,508,349],[6,19,499,218],[8,25,496,461],[36,8,439,496]][i]
       if(mark)c.drawImage(mark,...src,...stamps[i])
     }
-    if(images[2].face)cut(images[2].face,[0,92,512,328],snug)
+    if(images[2].face)cutStamp(c,images[2].face,[0,92,512,328],snug,17)
     if(images[5].face)c.drawImage(images[5].face,5,119,502,274,...pogo)
     if(images[2]['face-2'])c.drawImage(images[2]['face-2'],5,19,503,89,...hem)
     if(images[1].face)c.drawImage(images[1].face,2,33,508,66,...tray)
     if(images[3]['face-2'])c.drawImage(images[3]['face-2'],2,20,508,214,...moon)
-    if(images[4].face)cut(images[4].face,[0,25,512,204],glow)
+    if(images[4].face)cutStamp(c,images[4].face,[0,25,512,204],glow,17)
     art.map.needsUpdate=true
     onReady?.()
   })

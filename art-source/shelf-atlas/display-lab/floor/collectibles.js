@@ -7,10 +7,25 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
-import { cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
+import { approved, cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
 import { finishCast } from './cast-finish.js'
 import { mountCompanions } from './companion-fit.js'
 import { sheets } from './brand-sheets.js'
+
+// The approved casts carry hundreds of opaque RGB maps. Keeping every
+// ImageBitmap decoded occupies several GB even before a visitor reaches
+// those aisles. Let the browser reclaim decoded pixels between uploads.
+// Setting the parser's loader also covers the lossless EXT_texture_webp
+// cache. GLTFLoader still handles sampler, orientation and color space,
+// and waits for all images before exposing the mesh to the store.
+function studyPrints(parser){
+  return {
+    name:'StudyPrints',
+    beforeRoot(){
+      parser.textureLoader=new TextureLoader(parser.options.manager)
+    }
+  }
+}
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
   const originalCast=cast==='original'
@@ -22,7 +37,9 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const file=pair[model]
     const url=new URL('../'+studyPath(file),import.meta.url)
     try{
-      const {scene}=await new GLTFLoader().loadAsync(url.href)
+      const loader=new GLTFLoader()
+      if(approved[model]===file)loader.register(studyPrints)
+      const {scene}=await loader.loadAsync(url.href)
       const study=scene.getObjectByName(model)
       if(!study?.isMesh)throw Error('No matching mesh in '+file)
       finishCast(model,file,study.geometry,study.material,cast)
