@@ -1,0 +1,804 @@
+{
+  "asset": "tollmaster",
+  "display_name": "Tollmaster",
+  "model": "tollmaster",
+  "gallery_id": 306,
+  "collection": "Island-Rail",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tollmaster",
+  "expected_assemblies": 1,
+  "triangles": 2108,
+  "raw_gltf_vertices": 3529,
+  "welded_1e5_vertices": 1150,
+  "welded_1e5_connected_shells": 52,
+  "materials": 1,
+  "material_names": [
+    "M_Tollmaster"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "tollmaster",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.287828,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.287828,
+    0.860021
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.575656,
+    0.860021
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.487,
+  "welded_topology": {
+    "welded_verts": 1150,
+    "welded_shells": 52,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.850082,
+    "min_dot_corner": 0.551847,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3098420,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb",
+      "  2108 triangles, 3529 positions, 3529 normals, 3529 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.287828] to [0.5, 0.860021, 0.287828], size [1, 0.860021, 0.575656]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS tollmaster 2108 triangles 52 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/station.glb",
+    "original_raw_triangles": 6484,
+    "new_triangles": 2108,
+    "triangle_delta": -4376,
+    "reduction_vs_raw_pct": 67.49,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.5744,
+      0.8466
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.575656,
+      0.860021
+    ]
+  },
+  "shells": [
+    {
+      "name": "shoe_r",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0012159,
+      "rect": [
+        0.0072,
+        0.0072,
+        0.1178,
+        0.1328
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0015094,
+      "rect": [
+        0.7572,
+        0.5672,
+        0.8678,
+        0.6628
+      ]
+    },
+    {
+      "name": "shoe_l",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0012159,
+      "rect": [
+        0.8822,
+        0.5672,
+        0.9928,
+        0.6628
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0015094,
+      "rect": [
+        0.6322,
+        0.5672,
+        0.7428,
+        0.6628
+      ]
+    },
+    {
+      "name": "cloak_body",
+      "role": "wood_shingles",
+      "verts": 142,
+      "tris": 280,
+      "vol": 0.1055699,
+      "rect": [
+        0.0072,
+        0.7872,
+        0.2428,
+        0.9928
+      ]
+    },
+    {
+      "name": "shoulder_mantle",
+      "role": "wood_shingles",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0112116,
+      "rect": [
+        0.2572,
+        0.7872,
+        0.4928,
+        0.9928
+      ]
+    },
+    {
+      "name": "collar_brass",
+      "role": "antique_brass",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0011161,
+      "rect": [
+        0.7572,
+        0.8972,
+        0.8678,
+        0.9928
+      ]
+    },
+    {
+      "name": "head_dome",
+      "role": "wood_head",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0045573,
+      "rect": [
+        0.0072,
+        0.5672,
+        0.2428,
+        0.7728
+      ]
+    },
+    {
+      "name": "eye_rim_r",
+      "role": "antique_brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 6.5e-06,
+      "rect": [
+        0.8822,
+        0.0072,
+        0.9928,
+        0.1328
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "cream_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.6e-06,
+      "rect": [
+        0.6322,
+        0.4272,
+        0.7428,
+        0.5528
+      ]
+    },
+    {
+      "name": "eye_rim_l",
+      "role": "antique_brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 6.5e-06,
+      "rect": [
+        0.7572,
+        0.0072,
+        0.8678,
+        0.1328
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "cream_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.6e-06,
+      "rect": [
+        0.5072,
+        0.4272,
+        0.6178,
+        0.5528
+      ]
+    },
+    {
+      "name": "slot_top",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003697,
+      "rect": [
+        0.5072,
+        0.6772,
+        0.6178,
+        0.7728
+      ]
+    },
+    {
+      "name": "slot_bot",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003697,
+      "rect": [
+        0.6322,
+        0.6772,
+        0.7428,
+        0.7728
+      ]
+    },
+    {
+      "name": "slot_left",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 9.58e-05,
+      "rect": [
+        0.7572,
+        0.6772,
+        0.8678,
+        0.7728
+      ]
+    },
+    {
+      "name": "slot_right",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 9.58e-05,
+      "rect": [
+        0.8822,
+        0.6772,
+        0.9928,
+        0.7728
+      ]
+    },
+    {
+      "name": "slot_back",
+      "role": "slot_dark",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003901,
+      "rect": [
+        0.5072,
+        0.5672,
+        0.6178,
+        0.6628
+      ]
+    },
+    {
+      "name": "light_panel",
+      "role": "bronze_panel",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0008405,
+      "rect": [
+        0.2572,
+        0.5672,
+        0.4928,
+        0.7728
+      ]
+    },
+    {
+      "name": "ruby_led_0",
+      "role": "ruby_led",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.5e-06,
+      "rect": [
+        0.7572,
+        0.4272,
+        0.8678,
+        0.5528
+      ]
+    },
+    {
+      "name": "ruby_led_1",
+      "role": "ruby_led",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.5e-06,
+      "rect": [
+        0.8822,
+        0.4272,
+        0.9928,
+        0.5528
+      ]
+    },
+    {
+      "name": "ruby_led_2",
+      "role": "ruby_led",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.5e-06,
+      "rect": [
+        0.5072,
+        0.2872,
+        0.6178,
+        0.4128
+      ]
+    },
+    {
+      "name": "ruby_led_3",
+      "role": "ruby_led",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.5e-06,
+      "rect": [
+        0.6322,
+        0.2872,
+        0.7428,
+        0.4128
+      ]
+    },
+    {
+      "name": "ruby_led_4",
+      "role": "ruby_led",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.5e-06,
+      "rect": [
+        0.7572,
+        0.2872,
+        0.8678,
+        0.4128
+      ]
+    },
+    {
+      "name": "belt_brass",
+      "role": "antique_brass",
+      "verts": 64,
+      "tris": 128,
+      "vol": 0.0011696,
+      "rect": [
+        0.8822,
+        0.8972,
+        0.9928,
+        0.9928
+      ]
+    },
+    {
+      "name": "buckle_l",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.4e-05,
+      "rect": [
+        0.5072,
+        0.7872,
+        0.6178,
+        0.8828
+      ]
+    },
+    {
+      "name": "buckle_r",
+      "role": "antique_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.4e-05,
+      "rect": [
+        0.6322,
+        0.7872,
+        0.7428,
+        0.8828
+      ]
+    },
+    {
+      "name": "tube_0",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000128,
+      "rect": [
+        0.0072,
+        0.4272,
+        0.1178,
+        0.5528
+      ]
+    },
+    {
+      "name": "tube_1",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000128,
+      "rect": [
+        0.1322,
+        0.4272,
+        0.2428,
+        0.5528
+      ]
+    },
+    {
+      "name": "tube_2",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001281,
+      "rect": [
+        0.2572,
+        0.4272,
+        0.3678,
+        0.5528
+      ]
+    },
+    {
+      "name": "tube_3",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001281,
+      "rect": [
+        0.3822,
+        0.4272,
+        0.4928,
+        0.5528
+      ]
+    },
+    {
+      "name": "tube_4",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001283,
+      "rect": [
+        0.0072,
+        0.2872,
+        0.1178,
+        0.4128
+      ]
+    },
+    {
+      "name": "tube_5",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001283,
+      "rect": [
+        0.1322,
+        0.2872,
+        0.2428,
+        0.4128
+      ]
+    },
+    {
+      "name": "tube_6",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001283,
+      "rect": [
+        0.2572,
+        0.2872,
+        0.3678,
+        0.4128
+      ]
+    },
+    {
+      "name": "tube_7",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001283,
+      "rect": [
+        0.3822,
+        0.2872,
+        0.4928,
+        0.4128
+      ]
+    },
+    {
+      "name": "tube_8",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001281,
+      "rect": [
+        0.0072,
+        0.1472,
+        0.1178,
+        0.2728
+      ]
+    },
+    {
+      "name": "tube_9",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001281,
+      "rect": [
+        0.1322,
+        0.1472,
+        0.2428,
+        0.2728
+      ]
+    },
+    {
+      "name": "tube_10",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001279,
+      "rect": [
+        0.2572,
+        0.1472,
+        0.3678,
+        0.2728
+      ]
+    },
+    {
+      "name": "tube_11",
+      "role": "brass_tube",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001279,
+      "rect": [
+        0.3822,
+        0.1472,
+        0.4928,
+        0.2728
+      ]
+    },
+    {
+      "name": "sleeve_l",
+      "role": "wood_shingles",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.006636,
+      "rect": [
+        0.5072,
+        0.8972,
+        0.6178,
+        0.9928
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "antique_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0018248,
+      "rect": [
+        0.7572,
+        0.7872,
+        0.8678,
+        0.8828
+      ]
+    },
+    {
+      "name": "wrist_l_wood",
+      "role": "wood_carved",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0008002,
+      "rect": [
+        0.6322,
+        0.0072,
+        0.7428,
+        0.1328
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005699,
+      "rect": [
+        0.8822,
+        0.2872,
+        0.9928,
+        0.4128
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 3.59e-05,
+      "rect": [
+        0.6322,
+        0.1472,
+        0.7428,
+        0.2728
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.12e-05,
+      "rect": [
+        0.7572,
+        0.1472,
+        0.8678,
+        0.2728
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 3.91e-05,
+      "rect": [
+        0.8822,
+        0.1472,
+        0.9928,
+        0.2728
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 3.27e-05,
+      "rect": [
+        0.5072,
+        0.0072,
+        0.6178,
+        0.1328
+      ]
+    },
+    {
+      "name": "thumb_l",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.73e-05,
+      "rect": [
+        0.5072,
+        0.1472,
+        0.6178,
+        0.2728
+      ]
+    },
+    {
+      "name": "sleeve_r",
+      "role": "wood_shingles",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0071349,
+      "rect": [
+        0.6322,
+        0.8972,
+        0.7428,
+        0.9928
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "antique_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0013686,
+      "rect": [
+        0.8822,
+        0.7872,
+        0.9928,
+        0.8828
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005386,
+      "rect": [
+        0.1322,
+        0.0072,
+        0.2428,
+        0.1328
+      ]
+    },
+    {
+      "name": "hand_r_fingers",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000233,
+      "rect": [
+        0.2572,
+        0.0072,
+        0.3678,
+        0.1328
+      ]
+    },
+    {
+      "name": "hand_r_thumb",
+      "role": "wood_carved",
+      "verts": 8,
+      "tris": 12,
+      "vol": 6.85e-05,
+      "rect": [
+        0.3822,
+        0.0072,
+        0.4928,
+        0.1328
+      ]
+    }
+  ]
+}
