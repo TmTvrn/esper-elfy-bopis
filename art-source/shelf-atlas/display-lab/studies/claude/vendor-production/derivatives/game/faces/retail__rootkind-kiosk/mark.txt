@@ -1,7 +1,7 @@
 Rootkind dip
 BOPIS game derivative · Transparent background · Logo · Ready
 
-From art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png (776×154, sha256 13fa735ec47a).
+From art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png (842×169, sha256 c78f1cb79783).
 
 Exact original generation prompt
 

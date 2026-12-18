@@ -42,21 +42,21 @@
    "name": null,
    "wordmark": {
     "size_px": [
-     385,
-     100
+     395,
+     87
     ],
     "ink_bbox_px": [
      4,
      0,
-     385,
-     96
+     391,
+     83
     ],
-    "cap_px": 75,
+    "cap_px": 51,
     "cap_rule": "ink height of the first letter (its columns of the ink bbox)"
    },
    "mark": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/mark.png",
-    "sha256": "68f63133aaed82cc9eef6c8bbdf49364251ed98846db41f0aec9aa3b384761b6",
+    "sha256": "03d1dd6bac212cec2ffbe709b4ecdcf4c0e9f70292d698e6fd3744e8db1a1931",
     "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26",
     "unaltered": true
    },
@@ -246,21 +246,21 @@
    "name": null,
    "wordmark": {
     "size_px": [
-     776,
-     154
+     842,
+     169
     ],
     "ink_bbox_px": [
-     0,
-     3,
-     776,
-     154
+     4,
+     4,
+     840,
+     166
     ],
-    "cap_px": 131,
+    "cap_px": 130,
     "cap_rule": "ink height of the first letter (its columns of the ink bbox)"
    },
    "mark": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png",
-    "sha256": "13fa735ec47afad9a3382c1789f170a4bef8aaa162df3c84bf7dc95475000a76",
+    "sha256": "c78f1cb7978378dff83df033d0d0de3982d7f3227bf0c36bc0c7e2ca8e979bc5",
     "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26",
     "unaltered": true
    },

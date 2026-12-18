@@ -37,9 +37,9 @@
    2048,
    2048
   ],
-  "px_per_mm": 4.15,
-  "mm_per_px": 0.241,
-  "ruler": "top, 0-480 mm, ticks 1/5/10 mm"
+  "px_per_mm": 3.9,
+  "mm_per_px": 0.2564,
+  "ruler": "top, 0-510 mm, ticks 1/5/10 mm"
  },
  "labels": [
   {
@@ -66,8 +66,8 @@
    "cell": {
     "x": 16,
     "y": 86,
-    "w": 1188,
-    "h": 166
+    "w": 1117,
+    "h": 156
    },
    "logo_sha256": "1fd144c17bddbea5b935022a4d2f0646b08ef12ef7be76f3e2640d0fbca16b0c",
    "logo_commit": "29ceeb4d833a0aeb6746200ab857d39905ac9284"
@@ -95,9 +95,9 @@
    "px_at_2m_guide": 5.9,
    "cell": {
     "x": 16,
-    "y": 276,
-    "w": 1711,
-    "h": 166
+    "y": 266,
+    "w": 1608,
+    "h": 156
    },
    "logo_sha256": "27d07d235eb95fa09e0e011a979a9d3a4add59cf707c521ffd117e9cc97a8873",
    "logo_commit": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88"
@@ -125,9 +125,9 @@
    "px_at_2m_guide": 3.2,
    "cell": {
     "x": 16,
-    "y": 466,
-    "w": 1507,
-    "h": 166
+    "y": 446,
+    "w": 1416,
+    "h": 156
    },
    "logo_sha256": "b08d7d57b6ae87470d5400cc00ee5f74504dea6fbff5ea1b743191ad9afa56da",
    "logo_commit": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88"
@@ -170,9 +170,9 @@
    "px_at_2m_guide": 5.6,
    "cell": {
     "x": 16,
-    "y": 656,
-    "w": 779,
-    "h": 166
+    "y": 626,
+    "w": 732,
+    "h": 156
    },
    "logo_sha256": "af58625337f3546221ff62f96567a055bd802a55f4d424dfd61540cc33d986e8",
    "logo_commit": "29ceeb4d833a0aeb6746200ab857d39905ac9284"
@@ -200,9 +200,9 @@
    "px_at_2m_guide": 3.8,
    "cell": {
     "x": 16,
-    "y": 846,
-    "w": 1467,
-    "h": 166
+    "y": 806,
+    "w": 1379,
+    "h": 156
    },
    "logo_sha256": "74adabddf2d43ef734f6409d3149e3a96337b3b6af3751719d52f2320759ff38",
    "logo_commit": "a3005bd81c40a084de8ca8e858b261a52e016c01"
@@ -245,9 +245,9 @@
    "px_at_2m_guide": 2.9,
    "cell": {
     "x": 16,
-    "y": 1036,
-    "w": 1340,
-    "h": 166
+    "y": 986,
+    "w": 1260,
+    "h": 156
    },
    "logo_sha256": "05c9051870156bc322ac8661d62980d876da6f8826e7512d6d9be9e38cd96fde",
    "logo_commit": "3db7eaf0c473ddb8201f65b394134af539c3d17c"
@@ -275,9 +275,9 @@
    "px_at_2m_guide": 7.9,
    "cell": {
     "x": 16,
-    "y": 1226,
-    "w": 1682,
-    "h": 166
+    "y": 1166,
+    "w": 1580,
+    "h": 156
    },
    "logo_sha256": "437fd378f19b7a28bddac76faa700b0f8e664635626a66f32b60c8fd45725303",
    "logo_commit": "149f68da7caa08690174b0f15f79a480f10f7f09"
@@ -305,9 +305,9 @@
    "px_at_2m_guide": 6.4,
    "cell": {
     "x": 16,
-    "y": 1416,
-    "w": 1296,
-    "h": 166
+    "y": 1346,
+    "w": 1218,
+    "h": 156
    },
    "logo_sha256": "d1f484515e257fa3cba2a990d939016fdff96fef56bbbbd8b99fec388e575933",
    "logo_commit": "b50c83094277c5023ab8b097cf69dfb20855e61a"
@@ -316,7 +316,7 @@
    "job_id": "retail/nutricoven-embercup",
    "brand": "Embercup",
    "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__nutricoven-embercup.svg",
-   "w_mm": 253.5,
+   "w_mm": 279.8,
    "h_mm": 40.0,
    "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/mark.png",
    "text": {
@@ -324,19 +324,19 @@
     "descriptor": "EVERYDAY TIN"
    },
    "treatment": "wordmark alone (the mark spells the brand; no typed repeat)",
-   "wordmark_cap_mm": 29.7,
+   "wordmark_cap_mm": 23.3,
    "wordmark": {
     "size_px": [
-     385,
-     100
+     395,
+     87
     ],
     "ink_bbox_px": [
      4,
      0,
-     385,
-     96
+     391,
+     83
     ],
-    "cap_px": 75,
+    "cap_px": 51,
     "cap_rule": "ink height of the first letter (its columns of the ink bbox)"
    },
    "text_source": {
@@ -346,22 +346,22 @@
    "cap_height_mm": null,
    "descriptor_cap_mm": 9.0,
    "facing_w_mm": 95.0,
-   "wider_than_facing": 2.67,
+   "wider_than_facing": 2.95,
    "px_at_2m_guide": 6.1,
    "cell": {
     "x": 16,
-    "y": 1606,
-    "w": 1052,
-    "h": 166
+    "y": 1526,
+    "w": 1091,
+    "h": 156
    },
-   "logo_sha256": "68f63133aaed82cc9eef6c8bbdf49364251ed98846db41f0aec9aa3b384761b6",
+   "logo_sha256": "03d1dd6bac212cec2ffbe709b4ecdcf4c0e9f70292d698e6fd3744e8db1a1931",
    "logo_commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
   },
   {
    "job_id": "retail/rootkind-kiosk",
    "brand": "Rootkind",
    "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__rootkind-kiosk.svg",
-   "w_mm": 225.2,
+   "w_mm": 226.0,
    "h_mm": 40.0,
    "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png",
    "text": {
@@ -369,19 +369,19 @@
     "descriptor": "DIP"
    },
    "treatment": "wordmark alone (the mark spells the brand; no typed repeat)",
-   "wordmark_cap_mm": 33.0,
+   "wordmark_cap_mm": 30.5,
    "wordmark": {
     "size_px": [
-     776,
-     154
+     842,
+     169
     ],
     "ink_bbox_px": [
-     0,
-     3,
-     776,
-     154
+     4,
+     4,
+     840,
+     166
     ],
-    "cap_px": 131,
+    "cap_px": 130,
     "cap_rule": "ink height of the first letter (its columns of the ink bbox)"
    },
    "text_source": {
@@ -391,15 +391,15 @@
    "cap_height_mm": null,
    "descriptor_cap_mm": 9.0,
    "facing_w_mm": 100.0,
-   "wider_than_facing": 2.25,
+   "wider_than_facing": 2.26,
    "px_at_2m_guide": 6.7,
    "cell": {
-    "x": 1092,
-    "y": 1606,
-    "w": 935,
-    "h": 166
+    "x": 1131,
+    "y": 1526,
+    "w": 881,
+    "h": 156
    },
-   "logo_sha256": "13fa735ec47afad9a3382c1789f170a4bef8aaa162df3c84bf7dc95475000a76",
+   "logo_sha256": "c78f1cb7978378dff83df033d0d0de3982d7f3227bf0c36bc0c7e2ca8e979bc5",
    "logo_commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
   },
   {
@@ -425,9 +425,9 @@
    "px_at_2m_guide": 2.5,
    "cell": {
     "x": 16,
-    "y": 1796,
-    "w": 1252,
-    "h": 166
+    "y": 1706,
+    "w": 1176,
+    "h": 156
    },
    "logo_sha256": "22b5df69cf0aaf0516556a67d2fde6cce16c9636650aa63202f54659040fb5d9",
    "logo_commit": "8a58caa490e9487bd1cacf819c93f693c387ff70"

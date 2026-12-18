@@ -10,12 +10,12 @@
     1024
   ],
   "output_size": [
-    385,
-    100
+    395,
+    87
   ],
   "alpha": true,
   "crop_quad": null,
-  "method": "derived from face.png (crop [40, 30, 440, 140]); alpha keyed (lum, {'t0': 120, 't1': 170, 'min_area': 20})",
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t); alpha keyed (lum, {'t0': 120, 't1': 170, 'min_area': 12}); ornament bits at the far left and right dropped",
   "placement": {
     "board": "vendors",
     "note": null,
@@ -24,13 +24,17 @@
   "status": "ready",
   "worker": "N7-D",
   "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
-  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
-  "face": "EMBERCUP / Spiced cocoa",
-  "derived_from": "face.png",
-  "crop_in_source_output": [
-    40,
-    30,
-    440,
-    140
-  ]
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/fix_brightseed_mark.py",
+  "face": "EMBERCUP / Spiced cocoa (own 66 deg unwrap so the final a of cocoa is whole)",
+  "unwrap": {
+    "cx": 550,
+    "R": 237,
+    "b": 22,
+    "deg": 66,
+    "band": [
+      470,
+      558
+    ]
+  },
+  "revision": "Re-extracted with its own wider unwrap of the master so the whole wordmark is kept: the final a of cocoa (the 58 deg face unwrap clipped it). face.png is unchanged."
 }

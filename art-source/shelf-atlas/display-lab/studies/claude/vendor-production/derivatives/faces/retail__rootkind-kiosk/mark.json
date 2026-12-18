@@ -10,12 +10,12 @@
     1086
   ],
   "output_size": [
-    776,
-    154
+    842,
+    169
   ],
   "alpha": true,
   "crop_quad": null,
-  "method": "derived from face.png (crop [4, 42, 780, 196]); alpha keyed (lum, {'t0': 100, 't1': 150, 'dark': True, 'min_area': 40, 'fill': True})",
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t); alpha keyed (lum, {'t0': 100, 't1': 150, 'dark': True, 'min_area': 40, 'fill': False}); components whose top lies below the wordmark baseline (the root icon tendrils) dropped",
   "placement": {
     "board": "tasting",
     "note": null,
@@ -24,13 +24,17 @@
   "status": "ready",
   "worker": "N7-D",
   "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rootkind-kiosk.png",
-  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
-  "face": "Rootkind plum wordmark",
-  "derived_from": "face.png",
-  "crop_in_source_output": [
-    4,
-    42,
-    780,
-    196
-  ]
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/fix_brightseed_mark.py",
+  "face": "Rootkind plum wordmark (own 62 deg unwrap, band 348-528, so the R swash is whole; icon tops below the baseline dropped)",
+  "unwrap": {
+    "cx": 517,
+    "R": 400,
+    "b": 20,
+    "deg": 62,
+    "band": [
+      348,
+      528
+    ]
+  },
+  "revision": "Re-extracted with its own wider unwrap of the master so the whole wordmark is kept: the R swash (the face crop cut the lower edge of the wordmark); root-icon tendrils below the baseline dropped. face.png is unchanged."
 }
