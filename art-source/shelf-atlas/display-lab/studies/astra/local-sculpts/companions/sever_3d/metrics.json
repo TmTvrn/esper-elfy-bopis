@@ -1,0 +1,140 @@
+{
+  "id": "sever_3d",
+  "name": "Sever",
+  "family": "gale",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "hip": [
+      0,
+      10.2,
+      0
+    ],
+    "spin": 0,
+    "side": 0,
+    "pitch": 22,
+    "nod": -24,
+    "tilt": 0,
+    "feet": {
+      "r": {
+        "m": [
+          -2,
+          0,
+          4.2
+        ]
+      },
+      "l": {
+        "m": [
+          2,
+          0,
+          -1.4
+        ]
+      }
+    },
+    "heel": {
+      "r": 4.6,
+      "l": 4.6
+    },
+    "hands": {
+      "r": [
+        -3.2,
+        3.6,
+        6.2
+      ],
+      "l": [
+        3.4,
+        4.2,
+        4.2
+      ]
+    },
+    "scarf": {
+      "ph": 0,
+      "speed": 0.35
+    },
+    "whip": {
+      "mode": "hang",
+      "ph": 0
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -7.233852846896471,
+      0.625495297371569,
+      -37.90619881375839
+    ],
+    "hi": [
+      7.72598691958681,
+      34.79885241369108,
+      15.82614363206487
+    ],
+    "origin": [
+      0.24606703634516958,
+      0.625495297371569,
+      -11.040027590846758
+    ],
+    "scale": 53.73234244582326
+  },
+  "nodes": [
+    {
+      "name": "sever_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "sever_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.1391949217200232,
+      0,
+      -0.499984740745262
+    ],
+    "max": [
+      0.1391949217200232,
+      0.6360057374797815,
+      0.500015259254738
+    ],
+    "dimensions": [
+      0.2783898434400464,
+      0.6360057374797815,
+      1
+    ]
+  },
+  "sites": [
+    {
+      "key": "divers",
+      "name": "Wreck Divers",
+      "level": 1,
+      "department": "02",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.974
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "08b15de8e06a5c770cd2e75c2ce97647f533dc70034da6248628724636386a66",
+    "bytes": 46972,
+    "vertices": 2551,
+    "triangles": 2536,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "954f0a2b7122cdde1b0b1895e7aa2eb01af5af59abbd571f14c77893ad4aaad8",
+    "bytes": 65512,
+    "vertices": 3548,
+    "triangles": 3628,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "9d4af6ea149142955409cdd6a422ad00d080e8edb19d828387bf41e31ce209f5",
+    "bytes": 60156,
+    "vertices": 3259,
+    "triangles": 3313,
+    "shellTriangles": 0
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "anchor_annie_ball_3d",
+  "name": "Anchor Annie · Cannonball",
+  "family": "tide",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "spin": 0,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -10.746688239879692,
+      -9.019233951976277,
+      -9.331463416521707
+    ],
+    "hi": [
+      9.304321553680767,
+      10.593276530688179,
+      10.637783686899402
+    ],
+    "origin": [
+      -0.7211833430994625,
+      -9.019233951976277,
+      0.6531601351888474
+    ],
+    "scale": 20.05100979356046
+  },
+  "nodes": [
+    {
+      "name": "anchor_annie_ball_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "anchor_annie_ball_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.4979705191198462
+    ],
+    "max": [
+      0.500015259254738,
+      0.97811822870571,
+      0.4979705191198462
+    ],
+    "dimensions": [
+      1,
+      0.97811822870571,
+      0.9959410382396924
+    ]
+  },
+  "sites": [
+    {
+      "key": "divers",
+      "name": "Wreck Divers",
+      "level": 1,
+      "department": "02",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.387
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "96db5a5c5e783dc02a66ed64c5a4c56e48fcaae4b9a4bde3e33243218ef1e37c",
+    "bytes": 58564,
+    "vertices": 3220,
+    "triangles": 3126,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "9708fa6a8d7a43762ff088376451d6ee0a83deb2708fd8b7eb9dd67592828cb8",
+    "bytes": 70520,
+    "vertices": 3932,
+    "triangles": 3690,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "077111b281ef15da8057cb858c841a2edb9a435c96eb0f81203c4550ae8809a7",
+    "bytes": 69628,
+    "vertices": 3884,
+    "triangles": 3637,
+    "shellTriangles": 0
+  }
+}
