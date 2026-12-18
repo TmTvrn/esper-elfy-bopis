@@ -7,13 +7,18 @@ import {PI,sin,cos,group,label,finish} from './treats-parts.js'
 import {ash,shell,brass,gold,ink} from './lampstudio-art.js'
 
 const x=-448
-const dye=['#45b5da','#a178d1','#778cdf']
+const dye=['#1398b3','#9a63c8','#fe884f']
 const mounts=[
   {y:2095,z:291,scale:.932,bar:2426},
   {y:1336,z:464,scale:.685,bar:1553}
 ]
 function frame(g){
   const rack=group(g,x)
+  // A 2:1 shadow panel in the upper mobile, between the ivory back
+  // and the first moving projection at z=69.
+  box(rack,brass,0,2053,63,424,217,4)
+  label(rack,16,0,2053,66,414,207)
+  for(const s of [-1,1])box(rack,gold,0,2053+s*106,66,424,3,2)
   for(const {bar,z,scale} of mounts){
     box(rack,brass,0,bar,z,319*scale,12,143*scale)
     box(rack,gold,0,bar,z+72*scale,319*scale,5,4)
@@ -51,8 +56,8 @@ export function halo(root,press,g){
   frame(g)
   const handle=wheel(root,press)
   const ring=new RingGeometry(74,151,48)
-  const glass=new MeshPhongMaterial({transparent:true,opacity:.561,depthWrite:false,shininess:42})
-  const wall=new MeshBasicMaterial({transparent:true,opacity:.377,depthWrite:false})
+  const glass=new MeshPhongMaterial({transparent:true,opacity:.37,depthWrite:false,shininess:42})
+  const wall=new MeshBasicMaterial({transparent:true,opacity:.24,depthWrite:false})
   const brassWire=new MeshPhongMaterial({color:brass})
   const layers=new InstancedMesh(ring,glass,6)
   const shadows=new InstancedMesh(ring,wall,6)
@@ -74,7 +79,10 @@ export function halo(root,press,g){
     for(const [k,{y,z,scale,bar}] of mounts.entries())for(let j=0;j<3;j++){
       const i=k*3+j,a=angle*.6+j*PI*2/3
       const radius=scale*(37+17*sin(angle+PI*.5))
-      const u=x+radius*sin(a),h=y+radius*cos(a),depth=z+(j-1)*49*scale
+      // The large set winds up its three cords as the rings converge.
+      // Keep the small, hand-height set in reach beside the wheel.
+      const lift=k===0?66*(1-cos(angle)):0
+      const u=x+radius*sin(a),h=y+radius*cos(a)+lift,depth=z+(j-1)*49*scale
       pivot.rotation.set(0,0,0)
       pivot.position.set(u,h,depth)
       pivot.scale.setScalar(scale)
@@ -82,7 +90,7 @@ export function halo(root,press,g){
       layers.setMatrixAt(i,pivot.matrix)
       edge.setMatrixAt(i,pivot.matrix)
       // Each disc and its colored projection follow the same cam.
-      pivot.position.set(u+11*scale,h-68*scale,69+j*3)
+      pivot.position.set(u+11*scale,h-68*scale-.76*lift,69+j*3)
       pivot.scale.setScalar(scale*.946)
       pivot.updateMatrix()
       shadows.setMatrixAt(i,pivot.matrix)

@@ -3,6 +3,7 @@ import {part} from './wonder.js'
 import {ball,box,group,mold,pin,pip,put,relief,smooth,star} from './toy-workshop.js'
 import {control} from './firstcrack-parts.js'
 import {stitch} from './pogoform-cloth.js'
+import {medallion} from './personal-gifts-print.js'
 import {brass,chrome,coal,cobalt,cyan,drape,hook,indigo,ivory,lime,orange,steel,teal,thread} from './knitrail-fabric.js'
 
 const iris=0x4319a0,grape=0x881eed,silver=0xb7b3cf,night=0x1d1456,lemon=0xffd219
@@ -123,6 +124,20 @@ function hood(g){
     part(g,new TorusGeometry(25-j*3,2,5,13,Math.PI),c,65,61,166)
 }
 
+function loopPatch(root,coat){
+  // The membrane follows the sloping shoulder and sits above the
+  // gathered folds. Alternate the yarn at every fourth edge stitch.
+  const slope=group(coat,-76,67,117)
+  slope.rotation.set(-.22,-.21,0)
+  part(slope,pin,teal,0,0,-25,67,67,48)
+  part(slope,new TorusGeometry(65,5,6,36),0x977ae9,0,0,1)
+  for(let i=0;i<44;i++){
+    const a=i*Math.PI/22
+    part(slope,box,i%4?ivory:lemon,65*Math.sin(a),65*Math.cos(a),6,3,8,2).rotation.z=.34-a
+  }
+  medallion(root,'listening-loop',125,-76,67,117).rotation.copy(slope.rotation)
+}
+
 export function cape(ctx){
   const {root,mat,cloth}=ctx
   const coat=new Group(),sewn=new Group(),rain=[]
@@ -131,6 +146,7 @@ export function cape(ctx){
   drape(coat,0x007685,rows,42)
   drape(coat,lemon,[[-337,349,152,0,-7,23,13],[-322,348,156,0,-7,23,13],rows[0]],42)
   hood(coat)
+  loopPatch(root,coat)
   for(const [x,y,z] of [[-146,-63,109],[-226,-252,94],[194,-17,89],
     [-203,-137,103],[157,-255,121],[81,-286,150],[-67,-258,142]]){
     part(coat,ball,0x35b3c2,x,y,z,5,8,6)

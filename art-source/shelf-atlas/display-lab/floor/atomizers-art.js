@@ -23,6 +23,7 @@ for(let i=0;i<4;i++){
   const x=8+636*(i%2),y=i<2?550:653
   cells.push([x,y,408,92],[x+418,y,196,92])
 }
+cells.push([1296,423,320,320])
 function tickets(type){
   type(8,'','#221544','#221544','12px system-ui')
   const titles=['PRESS LEAF','TIP BOTTLE','TURN RING','OPEN ARCH']
@@ -32,4 +33,5 @@ function tickets(type){
     type(10+2*i,'$'+p.price,'#291b3e','#fff7da','900 76px system-ui')
   }
 }
-export const pocketPrints=(embedded,onReady)=>glassPress({editions,cells,width:1696,height:800,tickets},embedded,onReady)
+export const pocketPrints=(embedded,onReady)=>
+  glassPress({editions,cells,width:1696,height:800,tickets,insert:'apple-orbit'},embedded,onReady)

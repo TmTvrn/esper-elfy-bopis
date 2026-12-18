@@ -18,6 +18,7 @@ const cells=[
 ]
 for(const y of [516,615])for(const x of [8,322,636])cells.push([x,y,301,81])
 cells.push([8,715,450,81],[471,715,467,81],[8,814,820,91])
+cells.push([950,746,416,208])
 const dark='#14213d',pale='#fff1dc',honey='#ffce75'
 function tickets(type){
   for(const i of [0,1,2,3,4,5,6])type(i,i===0?'HALO STACK':i===5?'PULSE GARDEN':'',
@@ -30,4 +31,5 @@ function tickets(type){
   type(14,'GLASS GROVE','#afd7df','#1d3a55','700 54px system-ui')
   type(15,'NOISE PARADE   •   KEYBOARD',dark,pale,'700 53px system-ui')
 }
-export const lampPrints=(embedded,onReady)=>glassPress({editions,cells,width:1376,height:965,tickets},embedded,onReady)
+export const lampPrints=(embedded,onReady)=>
+  glassPress({editions,cells,width:1376,height:1024,tickets,insert:'halo-stack'},embedded,onReady)

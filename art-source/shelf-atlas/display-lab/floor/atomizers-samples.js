@@ -1,4 +1,5 @@
-import {BoxGeometry,Color,InstancedMesh,Matrix4,MeshBasicMaterial} from 'three'
+import {BoxGeometry,CircleGeometry,Color,InstancedMesh,Matrix4,MeshBasicMaterial} from 'three'
+import {part} from './wonder.js'
 import {bead,box,disc,hoop,post,rounded} from './gearbench-parts.js'
 import {group,label,line,finish} from './treats-parts.js'
 import {smooth} from './toy-workshop.js'
@@ -11,18 +12,21 @@ function lab(mount){
   post(g,ink,0,9,0,100,18)
   post(g,acid,0,19,0,91,6)
   apple(group(g,0,22,0))
-  line(g,steel,8,[[0,203,0],[-39,207,0],[-78,218,0],[-78,253,0]],9)
-  disc(g,black,-78,253,11,39,31)
-  disc(g,0xffefd7,-78,253,28,34,5)
+  line(g,steel,8,[[0,203,0],[-39,207,0],[-89,218,0],[-89,263,0]],9)
+  // The pressure pointer rides around the compact bezel. Neither
+  // the spindle nor the hand crosses the exposed rubies.
+  disc(g,0x404158,-89,263,11,60,31)
+  disc(g,acid,-89,263,28,50,5)
+  part(g,new CircleGeometry(48,40),0xffffff,-89,263,31).panel=17
   for(let i=-3;i<=3;i++){
-    const a=i*.631
-    box(g,i>1?0xf43716:black,-78+27*sin(a),253+27*cos(a),31,4,9,2).rotation.z=-a
+    const a=i*.551
+    box(g,i>1?0xf43716:silver,-89+54*sin(a),263+54*cos(a),28,3,6,2).rotation.z=-a
   }
-  box(needle,0xc31544,0,9,1,5,30,3)
-  disc(needle,black,0,0,3,6,5)
+  box(needle,0xc31544,0,55,0,11,15,7)
+  box(needle,0xffefe0,0,52,4,4,10,2)
   leaf(pump)
   mount(g,'Laboratory flask')
-  const pin=mount(needle,'Pressure dial',-78,253,33)
+  const pin=mount(needle,'Pressure dial',-89,263,33)
   const stem=mount(pump,'Green leaf',0,237,0)
   return t=>{
     stem.position.y=237-17*smooth(t/.58)

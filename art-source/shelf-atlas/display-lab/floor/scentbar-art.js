@@ -1,6 +1,7 @@
 import {CanvasTexture,Float32BufferAttribute,MeshPhongMaterial,SRGBColorSpace} from 'three'
 import {bake} from './wonder.js'
 import {scents} from './scentbar-feature.js'
+import {paintGift} from './personal-gifts-print.js'
 
 // The source rectangles omit the repeated border texels on the four
 // power-of-two plates. The sampler and the take-home boxes share a sheet.
@@ -12,6 +13,7 @@ export const editions=[
 ]
 const cells=[[8,8,493,400],[513,8,503,175],[513,194,503,282],[8,422,493,71]]
 for(let i=0;i<3;i++)cells.push([8,510+i*126,599,111],[622,510+i*126,394,111])
+cells.push([8,890,496,248])
 
 function tickets(title){
   title(0,'DAYTIDE','#edc68a','#39271e','700 72px serif')
@@ -25,7 +27,7 @@ function tickets(title){
 }
 
 export function scentPrints(embedded,onReady){
-  return glassPress({editions,cells,tickets,width:1024,height:1024},embedded,onReady)
+  return glassPress({editions,cells,tickets,width:1024,height:1152,insert:'daytide-horizon'},embedded,onReady)
 }
 
 function paper(surface,layout,embedded,onReady){
@@ -58,6 +60,7 @@ function paper(surface,layout,embedded,onReady){
       c.drawImage(image,...crop,...cells[i])
     },()=>{})
   })
+  if(layout.insert)requests.push(paintGift(c,layout.insert,cells.at(-1)))
   Promise.all(requests).then(()=>{surface.map.needsUpdate=true;onReady?.()})
 }
 

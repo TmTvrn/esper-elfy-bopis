@@ -7,14 +7,28 @@ import {ink,pink,brass,gold,linen,travel,twinCap,drainlight,valve,pump,minis,hea
 const {PI,sin,cos}=Math
 
 function caps(mount){
-  const tray=group()
-  rounded(tray,brass,0,11,0,345,22,185,7)
-  rounded(tray,linen,0,21,0,334,9,176,4)
+  const tray=group(),lining=group(),bottles=group()
+  rounded(tray,brass,0,11,0,402,22,185,7)
+  rounded(tray,linen,0,21,0,392,9,176,4)
+  // The inner sleeve telescopes up between two brass guides. Lower the
+  // travel pair into their wells as the caps clear the spray heads.
+  rounded(lining,brass,0,0,0,401,206,12,4)
+  label(lining,10,0,0,7,392,196)
+  for(const s of [-1,1]){
+    box(tray,brass,s*200,90,-84,10,155,16)
+    box(tray,gold,s*200,90,-75,3,155,2)
+    box(lining,gold,s*199,35,6,2,126,2)
+  }
+  box(tray,brass,0,75,-76,393,107,6)
+  box(tray,linen,0,76,-72,389,101,3)
+  const card=mount(lining,'Daytide • horizon',0,174,-87)
   const pair=[]
   for(const i of [0,1]){
     const side=i?1:-1,x=side*83
     post(tray,i?0xe37c5d:0x148286,x,26,0,65,7)
-    travel(group(tray,x,29,0),i)
+    post(tray,brass,x,29,0,57,3)
+    post(tray,0x563039,x,30,0,54,3)
+    travel(group(bottles,x,29,0),i)
     const tip=group()
     twinCap(tip,i)
     // A brass slider enters the overhead guide behind the linen card.
@@ -22,11 +36,14 @@ function caps(mount){
     post(tip,gold,0,71,0,11,13)
     pair.push(mount(tip,i?'Blush cap':'Aqua cap',x,203,0))
   }
-  mount(tray,'Daytide pair')
+  mount(tray,'Daytide • case')
+  const carriage=mount(bottles,'Daytide pair')
   return t=>{
     const rise=smooth(t/.57),close=smooth((t-.54)/.46)
+    card.position.y=174+50*rise
+    carriage.position.y=-28*rise
     for(const [i,cap] of pair.entries()){
-      cap.position.set((i?1:-1)*(83-43*close),203+51*rise,0)
+      cap.position.set((i?1:-1)*(83-43*close),203+57*rise,0)
     }
   }
 }

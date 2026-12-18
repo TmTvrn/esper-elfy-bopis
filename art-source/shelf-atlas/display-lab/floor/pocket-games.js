@@ -7,6 +7,7 @@ import {
 import {bake,part} from './wonder.js'
 import {heart,sweep} from './pocket-feature.js'
 import {eyeX,eyeY,nightMap,stops} from './pocket-map.js'
+import {medallion} from './personal-gifts-print.js'
 
 const {PI,sin,cos}=Math
 const ink=0x100923,violet=0x5d1595,berry=0xb20d54,chrome=0xffbdef
@@ -142,14 +143,21 @@ export function heartLock({root,mat,bus,reduced,posed}){
     part(pixels,box,i%3===2?pearl:juice,(i-6.5)*9,222+h*7,1538,7,6,2)
   }
   const joined=mount(unit,pixels,lit,'Crush • pulse')
+  // At the first detent the bolt covers the dark heart on the board.
+  // Three correct taps open the shackle and uncover the copper pads.
+  part(g,disc,berry,-3,106,1523,81,81,21)
+  part(g,ring,chrome,-3,106,1533,78,78,48)
+  medallion(unit,'heart-circuit',154,-3,106,1535)
   const arch=new Group()
-  part(arch,new TorusGeometry(16,4.6,6,16,PI),chrome,0,0,0)
-  for(const side of [-1,1])part(arch,box,chrome,side*16,-10,0,8.4,22,8.4)
-  const latch=mount(unit,arch,mat,'Crush • latch',0,143,1538)
-  part(g,round(48,39,6,29,3),alloy,0,119,1537)
-  part(g,round(41,32,4,2,1),chrome,0,119,1553)
-  part(g,disc,black,0,123,1556,6,6,2)
-  part(g,box,black,0,116,1556,5,12,2)
+  part(arch,new TorusGeometry(12,3,6,16,PI),chrome,0,-15,0)
+  // The long leg stays inside the lock body at full lift.
+  part(arch,box,chrome,-12,-22,0,6,16,6)
+  part(arch,box,chrome,12,-32,0,6,36,6)
+  const latch=mount(unit,arch,mat,'Crush • latch',0,143,1540)
+  part(g,round(36,28,5,11,2),alloy,-2,108,1543)
+  part(g,round(31,23,4,2,1),chrome,-2,108,1551)
+  part(g,disc,black,-2,111,1554,4,4,2)
+  part(g,box,black,-2,105,1554,4,9,2)
   part(g,disc,alloy,83,135,1533,13,13,44)
   mount(unit,g,mat,'Crush • shell')
   const lower=pendant(unit,mat)
@@ -167,7 +175,7 @@ export function heartLock({root,mat,bus,reduced,posed}){
     const drop=beats===3?ease((elapsed-.24)/.39):0
     const oscillation=drop*.43*Math.exp(-4*Math.max(0,elapsed-.59))*sin((elapsed-.46)*11)
     lower(-1.25+1.25*drop+oscillation)
-    latch.position.set(opened*13,143+22*opened,1538)
+    latch.position.y=143+22*opened
     arrow.visible=beats<3
     joined.visible=!arrow.visible
     arrow.scale.x=next()?1:-1
