@@ -1,0 +1,439 @@
+{
+  "asset": "perfumoan",
+  "model": "perfumoan",
+  "display_name": "Perfumoan",
+  "gallery_id": 267,
+  "collection": "Runway",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "perfumoan",
+  "expected_assemblies": 1,
+  "triangles": 1560,
+  "raw_gltf_vertices": 4428,
+  "welded_1e5_vertices": 828,
+  "welded_1e5_connected_shells": 24,
+  "materials": 1,
+  "material_names": [
+    "M_Perfumoan"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "perfumoan",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.355599,
+    -0.30161,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.355599,
+    0.30161,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.711197,
+    0.603221,
+    1.0
+  ],
+  "shelf_max_m": 0.607,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 828,
+    "welded_shells": 24,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2107232,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/perfumoan/perfumoan.glb",
+      "  1560 triangles, 4428 positions, 4428 normals, 4428 UV0",
+      "  Mesh-local XYZ [-0.355599, 0, -0.30161] to [0.355599, 1, 0.30161], size [0.711197, 1, 0.603221]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS perfumoan 1560 triangles 24 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3568,
+    "original_packed_triangles": 3562,
+    "new_triangles": 1560,
+    "reduction_vs_raw_pct": 56.28,
+    "original_dims_blender_xyz": [
+      0.83303,
+      0.76229,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.711197,
+      0.603221,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "skirt_gown",
+      "role": "scroll_gown",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.039591,
+      "rect": [
+        0.366,
+        0.648,
+        0.76,
+        0.986
+      ]
+    },
+    {
+      "name": "waist_peplum",
+      "role": "polka_ruff",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0043494,
+      "rect": [
+        0.6721,
+        0.5024,
+        0.9866,
+        0.6206
+      ]
+    },
+    {
+      "name": "bodice",
+      "role": "plum_bodice",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0034044,
+      "rect": [
+        0.0134,
+        0.3694,
+        0.3279,
+        0.4876
+      ]
+    },
+    {
+      "name": "lower_ruff",
+      "role": "polka_ruff",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.005119,
+      "rect": [
+        0.0134,
+        0.5024,
+        0.3279,
+        0.6206
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "rose_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006069,
+      "rect": [
+        0.6721,
+        0.3694,
+        0.9866,
+        0.4876
+      ]
+    },
+    {
+      "name": "upper_ruff",
+      "role": "polka_ruff",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0026429,
+      "rect": [
+        0.3427,
+        0.5024,
+        0.6573,
+        0.6206
+      ]
+    },
+    {
+      "name": "head",
+      "role": "diva_face",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0082006,
+      "rect": [
+        0.012,
+        0.648,
+        0.348,
+        0.986
+      ]
+    },
+    {
+      "name": "nose_stem",
+      "role": "striped_nose",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0003951,
+      "rect": [
+        0.3427,
+        0.3694,
+        0.6573,
+        0.4876
+      ]
+    },
+    {
+      "name": "perfume_bulb",
+      "role": "atomizer_bulb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0008152,
+      "rect": [
+        0.778,
+        0.648,
+        0.988,
+        0.986
+      ]
+    },
+    {
+      "name": "horn_0",
+      "role": "jester_horn",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0014097,
+      "rect": [
+        0.0134,
+        0.1754,
+        0.1397,
+        0.3386
+      ]
+    },
+    {
+      "name": "horn_1",
+      "role": "jester_horn",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.001306,
+      "rect": [
+        0.1545,
+        0.1754,
+        0.2809,
+        0.3386
+      ]
+    },
+    {
+      "name": "horn_2",
+      "role": "jester_horn",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0005505,
+      "rect": [
+        0.2957,
+        0.1754,
+        0.422,
+        0.3386
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "plum_sleeve",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006864,
+      "rect": [
+        0.4368,
+        0.1754,
+        0.5632,
+        0.3386
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "polka_ruff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006891,
+      "rect": [
+        0.7191,
+        0.1754,
+        0.8455,
+        0.3386
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "rose_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001306,
+      "rect": [
+        0.0134,
+        0.0134,
+        0.1221,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_r0",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.25e-05,
+      "rect": [
+        0.1369,
+        0.0134,
+        0.2456,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_r1",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.31e-05,
+      "rect": [
+        0.2604,
+        0.0134,
+        0.3691,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_r2",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.17e-05,
+      "rect": [
+        0.3839,
+        0.0134,
+        0.4926,
+        0.1446
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "plum_sleeve",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0009904,
+      "rect": [
+        0.578,
+        0.1754,
+        0.7043,
+        0.3386
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "polka_ruff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006655,
+      "rect": [
+        0.8603,
+        0.1754,
+        0.9866,
+        0.3386
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "rose_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002048,
+      "rect": [
+        0.5074,
+        0.0134,
+        0.6161,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_l0",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.33e-05,
+      "rect": [
+        0.6309,
+        0.0134,
+        0.7396,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_l1",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.25e-05,
+      "rect": [
+        0.7544,
+        0.0134,
+        0.8631,
+        0.1446
+      ]
+    },
+    {
+      "name": "fin_l2",
+      "role": "rose_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.84e-05,
+      "rect": [
+        0.8779,
+        0.0134,
+        0.9866,
+        0.1446
+      ]
+    }
+  ]
+}

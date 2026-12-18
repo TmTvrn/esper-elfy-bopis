@@ -1,0 +1,713 @@
+{
+  "asset": "old_fathom",
+  "display_name": "Old Fathom",
+  "model": "old_fathom",
+  "gallery_id": 496,
+  "collection": "Abyss",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "old_fathom",
+  "expected_assemblies": 1,
+  "triangles": 1758,
+  "raw_gltf_vertices": 2619,
+  "welded_1e5_vertices": 967,
+  "welded_1e5_connected_shells": 45,
+  "materials": 1,
+  "material_names": [
+    "M_OldFathom"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "old_fathom",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.400265,
+    -0.372877,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.400265,
+    0.372877,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.80053,
+    0.745754,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.779,
+  "welded_topology": {
+    "welded_verts": 967,
+    "welded_shells": 45,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.838684,
+    "min_dot_corner": 0.525382,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3267912,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/old_fathom/old_fathom.glb",
+      "  1758 triangles, 2619 positions, 2619 normals, 2619 UV0",
+      "  Mesh-local XYZ [-0.400265, 0, -0.372877] to [0.400265, 1, 0.372877], size [0.80053, 1, 0.745754]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS old_fathom 1758 triangles 45 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/loop.glb",
+    "original_raw_triangles": 3843,
+    "new_triangles": 1758,
+    "triangle_delta": -2085,
+    "reduction_vs_raw_pct": 54.25,
+    "original_dims_blender_xyz": [
+      0.78329,
+      0.74038,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.80053,
+      0.745754,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "cloak_body",
+      "role": "burlap_cloak",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.1113883,
+      "rect": [
+        0.0068,
+        0.7668,
+        0.2532,
+        0.9932
+      ]
+    },
+    {
+      "name": "cloak_flap_r",
+      "role": "burlap_cloak",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0026116,
+      "rect": [
+        0.0068,
+        0.5268,
+        0.2532,
+        0.7532
+      ]
+    },
+    {
+      "name": "cloak_flap_l",
+      "role": "burlap_cloak",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0018768,
+      "rect": [
+        0.2668,
+        0.5268,
+        0.5132,
+        0.7532
+      ]
+    },
+    {
+      "name": "hood_cowl",
+      "role": "burlap_hood",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0045029,
+      "rect": [
+        0.2668,
+        0.7668,
+        0.5132,
+        0.9932
+      ]
+    },
+    {
+      "name": "head_face_ring",
+      "role": "driftwood_face",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.0017616,
+      "rect": [
+        0.5268,
+        0.7668,
+        0.6092,
+        0.9932
+      ]
+    },
+    {
+      "name": "head_void_core",
+      "role": "abyss_void",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.001329,
+      "rect": [
+        0.6228,
+        0.7668,
+        0.7052,
+        0.9932
+      ]
+    },
+    {
+      "name": "abyss_spark",
+      "role": "abyss_spark",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.2e-06,
+      "rect": [
+        0.7188,
+        0.7668,
+        0.8012,
+        0.9932
+      ]
+    },
+    {
+      "name": "spark_stem",
+      "role": "abyss_void",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.4e-06,
+      "rect": [
+        0.8148,
+        0.7668,
+        0.8972,
+        0.9932
+      ]
+    },
+    {
+      "name": "pouch_body",
+      "role": "leather_pouch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001928,
+      "rect": [
+        0.9108,
+        0.7668,
+        0.9932,
+        0.9932
+      ]
+    },
+    {
+      "name": "pouch_neck",
+      "role": "leather_pouch",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.82e-05,
+      "rect": [
+        0.5268,
+        0.5268,
+        0.6092,
+        0.7532
+      ]
+    },
+    {
+      "name": "pouch_cord_r",
+      "role": "leather_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.2e-06,
+      "rect": [
+        0.6228,
+        0.5268,
+        0.7052,
+        0.7532
+      ]
+    },
+    {
+      "name": "pouch_cord_l",
+      "role": "leather_cord",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.1e-06,
+      "rect": [
+        0.7188,
+        0.5268,
+        0.8012,
+        0.7532
+      ]
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0028618,
+      "rect": [
+        0.0068,
+        0.3535,
+        0.0932,
+        0.5132
+      ]
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0020043,
+      "rect": [
+        0.1068,
+        0.3535,
+        0.1932,
+        0.5132
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "driftwood_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010739,
+      "rect": [
+        0.2068,
+        0.3535,
+        0.2932,
+        0.5132
+      ]
+    },
+    {
+      "name": "hand_r_thumb",
+      "role": "driftwood_hand",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0002041,
+      "rect": [
+        0.3068,
+        0.3535,
+        0.3932,
+        0.5132
+      ]
+    },
+    {
+      "name": "hand_r_f0",
+      "role": "driftwood_hand",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.000144,
+      "rect": [
+        0.4068,
+        0.3535,
+        0.4932,
+        0.5132
+      ]
+    },
+    {
+      "name": "hand_r_f1",
+      "role": "driftwood_hand",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001754,
+      "rect": [
+        0.0068,
+        0.1801,
+        0.0932,
+        0.3399
+      ]
+    },
+    {
+      "name": "hand_r_f2",
+      "role": "driftwood_hand",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001434,
+      "rect": [
+        0.1068,
+        0.1801,
+        0.1932,
+        0.3399
+      ]
+    },
+    {
+      "name": "hand_r_f3",
+      "role": "driftwood_hand",
+      "verts": 17,
+      "tris": 30,
+      "vol": 9.81e-05,
+      "rect": [
+        0.2068,
+        0.1801,
+        0.2932,
+        0.3399
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0010031,
+      "rect": [
+        0.3068,
+        0.1801,
+        0.3932,
+        0.3399
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007641,
+      "rect": [
+        0.4068,
+        0.1801,
+        0.4932,
+        0.3399
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "driftwood_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002078,
+      "rect": [
+        0.0068,
+        0.0068,
+        0.0932,
+        0.1665
+      ]
+    },
+    {
+      "name": "hand_l_thumb",
+      "role": "driftwood_hand",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.75e-05,
+      "rect": [
+        0.1068,
+        0.0068,
+        0.1932,
+        0.1665
+      ]
+    },
+    {
+      "name": "hand_l_f0",
+      "role": "driftwood_hand",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.09e-05,
+      "rect": [
+        0.2068,
+        0.0068,
+        0.2932,
+        0.1665
+      ]
+    },
+    {
+      "name": "hand_l_f1",
+      "role": "driftwood_hand",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.83e-05,
+      "rect": [
+        0.3068,
+        0.0068,
+        0.3932,
+        0.1665
+      ]
+    },
+    {
+      "name": "hand_l_f2",
+      "role": "driftwood_hand",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.53e-05,
+      "rect": [
+        0.4068,
+        0.0068,
+        0.4932,
+        0.1665
+      ]
+    },
+    {
+      "name": "staff_shaft",
+      "role": "dark_staff",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0013498,
+      "rect": [
+        0.8148,
+        0.5268,
+        0.8972,
+        0.7532
+      ]
+    },
+    {
+      "name": "staff_ferrule",
+      "role": "iron_ferrule",
+      "verts": 26,
+      "tris": 48,
+      "vol": 6.21e-05,
+      "rect": [
+        0.9108,
+        0.5268,
+        0.9932,
+        0.7532
+      ]
+    },
+    {
+      "name": "leg_r_thigh",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0027376,
+      "rect": [
+        0.5068,
+        0.3968,
+        0.6182,
+        0.5132
+      ]
+    },
+    {
+      "name": "leg_r_shin",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0017253,
+      "rect": [
+        0.6318,
+        0.3968,
+        0.7432,
+        0.5132
+      ]
+    },
+    {
+      "name": "foot_r_base",
+      "role": "driftwood_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00108,
+      "rect": [
+        0.7568,
+        0.3968,
+        0.8682,
+        0.5132
+      ]
+    },
+    {
+      "name": "foot_r_t0",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.2e-05,
+      "rect": [
+        0.7568,
+        0.2668,
+        0.8682,
+        0.3832
+      ]
+    },
+    {
+      "name": "foot_r_t1",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.12e-05,
+      "rect": [
+        0.8818,
+        0.2668,
+        0.9932,
+        0.3832
+      ]
+    },
+    {
+      "name": "foot_r_t2",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.97e-05,
+      "rect": [
+        0.5068,
+        0.1368,
+        0.6182,
+        0.2532
+      ]
+    },
+    {
+      "name": "foot_r_t3",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.18e-05,
+      "rect": [
+        0.6318,
+        0.1368,
+        0.7432,
+        0.2532
+      ]
+    },
+    {
+      "name": "foot_r_t4",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.17e-05,
+      "rect": [
+        0.7568,
+        0.1368,
+        0.8682,
+        0.2532
+      ]
+    },
+    {
+      "name": "leg_l_thigh",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0024601,
+      "rect": [
+        0.8818,
+        0.3968,
+        0.9932,
+        0.5132
+      ]
+    },
+    {
+      "name": "leg_l_shin",
+      "role": "driftwood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.001797,
+      "rect": [
+        0.5068,
+        0.2668,
+        0.6182,
+        0.3832
+      ]
+    },
+    {
+      "name": "foot_l_base",
+      "role": "driftwood_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010253,
+      "rect": [
+        0.6318,
+        0.2668,
+        0.7432,
+        0.3832
+      ]
+    },
+    {
+      "name": "foot_l_t0",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.2e-05,
+      "rect": [
+        0.8818,
+        0.1368,
+        0.9932,
+        0.2532
+      ]
+    },
+    {
+      "name": "foot_l_t1",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.12e-05,
+      "rect": [
+        0.5068,
+        0.0068,
+        0.6182,
+        0.1232
+      ]
+    },
+    {
+      "name": "foot_l_t2",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 8.97e-05,
+      "rect": [
+        0.6318,
+        0.0068,
+        0.7432,
+        0.1232
+      ]
+    },
+    {
+      "name": "foot_l_t3",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.18e-05,
+      "rect": [
+        0.7568,
+        0.0068,
+        0.8682,
+        0.1232
+      ]
+    },
+    {
+      "name": "foot_l_t4",
+      "role": "driftwood_foot",
+      "verts": 12,
+      "tris": 20,
+      "vol": 5.17e-05,
+      "rect": [
+        0.8818,
+        0.0068,
+        0.9932,
+        0.1232
+      ]
+    }
+  ]
+}
