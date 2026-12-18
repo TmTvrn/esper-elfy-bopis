@@ -43,7 +43,7 @@
   "toys/fuzion-phase-core": "1e71afd7443f77374eb04c7003bd7e0dd2652df3ce7d2026ccd0d8e29e301c48",
   "gear/radbug-remote-runner": "50ef948d6f7557d66b5a6a0d2b9535c7f076f64fa1d8ff303bfb5dab99e322a8",
   "retail/turbo-slug-pocket-racer": "cf85efaf2b6c85dca6ec966b266fc1f9f909c7290ef3e6be8f8a52fe9c5308a5",
-  "gear/chargepoint-mini-packs": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
+  "gear/chargepoint-mini-packs": "7b88fa4987849d9c7a7a21533b259308672bfb783097031472c6c0beec4d707a",
   "gear/gloss-garage-shell-kit": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
   "toys/lk-automotive-link-kit": "bbb517a4f372c69bc3c0173cc8335362cb765cd7d8a3e29c75e94c7aa198bf90",
   "toys/earth-love-rootlight": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
@@ -1402,7 +1402,7 @@
     {
      "job": "gear/chargepoint-mini-packs",
      "title": "Pocket power pair",
-     "caption": "ChargePoint · Pocket power pair",
+     "caption": "Voltwink · Power Duo",
      "board": "ride",
      "drawn_mm": [
       180,
@@ -1415,15 +1415,15 @@
      "pkg_source": "face-specs.tsv",
      "format": "blister",
      "h_px_2m": 101,
-     "L": 28.4,
+     "L": 30.0,
      "lab": [
-      28.4,
-      -12.6,
-      4.8
+      30.0,
+      -12.5,
+      5.4
      ],
      "dominant_hue": "cyan",
      "lip_hidden_pct": 15.7,
-     "lip_edge_ratio": 0.74,
+     "lip_edge_ratio": 0.73,
      "name_above_lip": true,
      "flags": []
     },
@@ -1561,8 +1561,8 @@
     {
      "left": "Turbo Puff racer",
      "right": "Pocket power pair",
-     "dE": 51.1,
-     "dL": 16.5,
+     "dE": 50.3,
+     "dL": 14.9,
      "hue_diff": 0.99,
      "score": 1.0,
      "conflict": []
@@ -1570,10 +1570,10 @@
     {
      "left": "Pocket power pair",
      "right": "Clip-on deck guards",
-     "dE": 22.5,
-     "dL": 7.7,
+     "dE": 23.3,
+     "dL": 9.3,
      "hue_diff": 0.99,
-     "score": 0.89,
+     "score": 0.93,
      "conflict": []
     },
     {
@@ -1608,17 +1608,17 @@
     {
      "left": "Clip-on deck guards",
      "right": "Pocket power pair",
-     "dE": 22.5,
-     "dL": 7.7,
+     "dE": 23.3,
+     "dL": 9.3,
      "hue_diff": 0.99,
-     "score": 0.89,
+     "score": 0.93,
      "conflict": []
     },
     {
      "left": "Pocket power pair",
      "right": "Turbo Puff racer",
-     "dE": 51.1,
-     "dL": 16.5,
+     "dE": 50.3,
+     "dL": 14.9,
      "hue_diff": 0.99,
      "score": 1.0,
      "conflict": []
@@ -1653,12 +1653,12 @@
    ],
    "score_grouping": {
     "min": 0.35,
-    "sum": 5.23,
+    "sum": 5.26,
     "conflicts": 2
    },
    "score_recommended": {
     "min": 0.85,
-    "sum": 6.38,
+    "sum": 6.42,
     "conflicts": 0
    },
    "width_mm": 2294,
@@ -4834,5 +4834,15 @@
     "early-soft-shelf-2m.png"
    ]
   }
+ },
+ "display_overrides": {
+  "captions": {
+   "gear/chargepoint-mini-packs": "Voltwink · Power Duo"
+  },
+  "note": "catalog/brands.tsv keeps the reference record; captions for renamed vendors come from this override",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/mixed_voltwink.py",
+  "rerendered": [
+   "vehicle-shelf"
+  ]
  }
 }
