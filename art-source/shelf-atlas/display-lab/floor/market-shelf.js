@@ -194,9 +194,12 @@ export function midnightMarket({box,put,ball,figure,logo,art,label}){
   arch(jewels,.719,.117,.884,1.184,.022,.014,gold)
   box(jewels,.781,.342,1.045,.268,.585,mulberry)
   box(jewels,.908,.344,1.081,.058,.603,gold)
-  figure('abbess_sere',jewels-.014,.939,.366,.877,.177)
-  put('gem',jewels+.209,1.387,.537,.107,.173,.091,mint)
-  star(jewels+.21,1.417,.587,.069,ivory)
+  figure('abbess_sere',jewels-.014,.938,.366,.877,.177)
+  // A gold pin at the edge of the tray keeps the pendant in front
+  // of both sets of fingers as the visitor walks past the shop.
+  put('rod',jewels+.209,1.126,.623,.014,.378,.014,gold)
+  put('gem',jewels+.209,1.387,.623,.107,.173,.091,mint)
+  star(jewels+.21,1.417,.673,.069,ivory)
   for(let i=-3;i<=3;i++){
     const u=jewels+i*.138
     circle(u,.765,.627,.059,.027,plum)

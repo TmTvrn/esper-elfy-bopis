@@ -66,7 +66,7 @@ export function tinyBatch(kit){
     for(let j=-3;j<=3;j++)box(x+j*.094,.226,z+.009,.094,.033,.023,j%2?milk:tint)
     label(nameplate(id),x,.17,z+.025,0,.617,.081,c,milk)
     logo('tiny-batch',x,.832,z+.026,.494,.123)
-    figure(id,x,id==='proof'?.227:.231,z-.204,size,a)
+    figure(id,x,id==='proof'||id==='dinner_server'?.227:.231,z-.204,size,a)
   }
 
   // A cherry-red bread oven frames Proof. Two adjustable dials and
@@ -130,9 +130,12 @@ export function tinyBatch(kit){
   figure('curdle',-.993,1.261,.383,.565,-.1)
   pastry(-.254,1.201,.358,.859)
   figure('brittle',-.254,1.459,.362,.598,-.18)
-  figure('dinner_server',.642,1.2,.349,.881,-.117)
-  pastry(.856,1.692,.475,.385)
-  ball(.856,1.836,.475,.07,red)
+  figure('dinner_server',.642,1.199,.349,.881,-.117)
+  // Stand the tart on its own brass foot below the outstretched hand.
+  oval(.988,1.217,.49,.229,.038,.204,honey)
+  oval(.988,1.314,.49,.048,.156,.048,honey)
+  pastry(.988,1.391,.49,.385)
+  ball(.988,1.535,.49,.07,red)
 
   // The fruit stall serves one grape and one lime shake. The cup lids
   // are the figure bases, with striped straws behind the little dolls.
@@ -303,7 +306,7 @@ export function dressCircle(kit){
     if(h>.227){
       jewel(x,1.026+(h-.058)/2,.596,.11,tint)
     }
-    figure(id,x,y+.005,z,d,yaw)
+    figure(id,x,y+(id==='prisma_donna'?.002:.005),z,d,yaw)
   }
   riser(1,-1.614,1.169,.722,.841,.378)
   riser(2,-.807,1.259,.723,.793,.407)

@@ -4,12 +4,12 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 104 | 202 | 39 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 104 | 211 | 30 | 16 | 561 | 54 | 614 |
 | boss/companion | 78 | 0 | 63 | 15 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 5 | 4 | 6 | 13 | 2 | 15 |
-| All | 454 | 104 | 270 | 58 | 22 | 671 | 66 | 735 |
+| All | 454 | 104 | 279 | 49 | 22 | 669 | 66 | 733 |
 
-432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
+432 IDs on the floor across 735 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
 ## Glass companion figures
 
@@ -90,26 +90,27 @@ Each display uses one shelf model. Picking it up requests the close-up edition. 
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Hexbloom at [metal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=metal&toy=hexbloom) · [hexbloom.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hexbloom/hexbloom.glb)
-- Longsight at [expedition](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=expedition&toy=longsight) · [longsight.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/longsight/longsight.glb)
-- Dame Clast at [geode](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=geode&toy=dame_clast) · [dame_clast.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_clast/dame_clast.glb)
+- Chandelurk at [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=chandelurk) · [chandelurk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chandelurk/chandelurk.glb)
+- Gourdmaestro at [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=gourdmaestro) · [gourdmaestro.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gourdmaestro/gourdmaestro.glb)
+- Husklimit at [metal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=metal&toy=husklimit) · [husklimit.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/husklimit/husklimit.glb)
+- Edgewright at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=edgewright) · [edgewright.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/edgewright/edgewright.glb)
 
 ## Next display candidates
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Neon · Gallery 251–700, Astra · Gallery 701 and up (20)
+### Neon · Gallery 251–700, Astra · Gallery 701 and up (25)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
-| hushkeeper | [G303](../../../art-source/shelf-atlas/display-lab/casting/refs/hushkeeper.jpg) | [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=hushkeeper) | 1.028 | 3 | 1492 |
+| hushkeeper | [G303](../../../art-source/shelf-atlas/display-lab/casting/refs/hushkeeper.jpg) | [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=hushkeeper) | 1.028 | 2 | 1492 |
+| loomwife | [G315](../../../art-source/shelf-atlas/display-lab/casting/refs/loomwife.jpg) | [stitches](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=stitches&toy=loomwife) | 0.774 | 1 | 1684 |
 | frostwire | [G341](../../../art-source/shelf-atlas/display-lab/casting/refs/frostwire.jpg) | [icebox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=icebox&toy=frostwire) | 0.752 | 1 | 1406 |
+| rattlecage | [G261](../../../art-source/shelf-atlas/display-lab/casting/refs/rattlecage.jpg) | [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=rattlecage) | 0.68 | 1 | 1784 |
 | foresight | [G335](../../../art-source/shelf-atlas/display-lab/casting/refs/foresight.jpg) | [decoder](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=decoder&toy=foresight) | 0.649 | 1 | 1128 |
 | scrivenfang | [G257](../../../art-source/shelf-atlas/display-lab/casting/refs/scrivenfang.jpg) | [fold](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=fold&toy=scrivenfang) | 0.646 | 2 | 902 |
+| frostine | [G461](../../../art-source/shelf-atlas/display-lab/casting/refs/frostine.jpg) | [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=frostine) | 0.563 | 1 | 1698 |
 | peacekeeper | [G314](../../../art-source/shelf-atlas/display-lab/casting/refs/peacekeeper.jpg) | [robotShop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=robotShop&toy=peacekeeper) | 0.535 | 3 | 1628 |
-| frostlung | [G253](../../../art-source/shelf-atlas/display-lab/casting/refs/frostlung.jpg) | [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=frostlung) | 0.53 | 1 | 1630 |
-| grimhood | [G289](../../../art-source/shelf-atlas/display-lab/casting/refs/grimhood.jpg) | [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=grimhood) | 0.516 | 1 | 728 |
-| bellowcone | [G358](../../../art-source/shelf-atlas/display-lab/casting/refs/bellowcone.jpg) | [metal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=metal&toy=bellowcone) | 0.512 | 1 | 1636 |
 
 ### Neon · Gallery 1–120 (0)
 

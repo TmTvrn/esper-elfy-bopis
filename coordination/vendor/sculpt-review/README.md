@@ -18,6 +18,10 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Kaiser Unbroken through Hoarfrost Pane](neon-20/) looks under the hood, inside the oven and along a blade of ice.
 
+[Dame Clast through Triplicant](neon-21/) follows a crystal bloom, an outstretched hand and three arguing faces.
+
+[Three displays with fewer repeats](three-displays/) follows Quillbreach to Odd Squad, a ticket punch to the Manor and two gold horns to Orchard Dragons.
+
 [Gloop](gloop-and-surf/Gloop-Casts.webp) and [Surf](gloop-and-surf/Surf-Casts.webp) compare five Gallery originals to their old and new casts. [All five from four sides](gloop-and-surf/Gloop-and-Surf-Stamps.webp) show the eight points of contact under Spume’s crest and the six beads hanging from Ember Wick’s strand of wax.
 
 [Three more dolls in Cabinet 13](astra-cabinet/) show Matron Clutch’s eleven amber pods, Dame Pitch’s four hanging hands and the lace under Granny Tatter’s slippers.

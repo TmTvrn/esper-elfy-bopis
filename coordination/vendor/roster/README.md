@@ -2,7 +2,16 @@
 
 [Next candidates](next.md) · [All models and placements](inventory.tsv) · [Current claims](claims.tsv) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7821349954)
 
-Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv). Some numbers repeat and some are missing. Use the model ID to claim a figure. Neon takes pictured entries 1–120, then 121–250 by original triangle count. Astra takes 251 and up after the five existing claims for Springjeer and the Dollhouse. The separate boss, companion and part records have no Gallery JPEG. Use the packed figure and any available model source when reviewing those. Keep the 15 part records with their parent designs.
+Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv). Some numbers repeat and some are missing. Use the model ID to claim a figure. The production shift is closed and all claims have been released. Start the next fitting pass with the four [S60 studies](https://github.com/TmTvrn/esper-elfy-bopis/commit/f1e1b7fa543a3328e55bf2cb50f571213a32e5c0) below. Each retains its existing packed model until placement and pickup have been checked.
+
+| Model | Gallery | Display |
+| --- | ---: | --- |
+| [Chandelurk](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chandelurk/) | 268 | Dollhouse |
+| [Gourdmaestro](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gourdmaestro/) | 308 | Orchestra Kits |
+| [Edgewright](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/edgewright/) | 451 | Heroes |
+| [Husklimit](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/husklimit/) | 361 | Metal |
+
+The separate boss, companion and part records have no Gallery JPEG. Use the packed figure and any available model source when reviewing those. Keep the 15 part records with their parent designs.
 
 1. Check the team thread before claiming a group. Add the exact model IDs to `claims.tsv` and remove them when the group ships or changes hands. The shortlist skips those IDs. Claims never change the recorded state of a model.
 2. Open a portrait or pack from the shortlist. The home links require the [private lab](../../../art-source/shelf-atlas/display-lab/README.md) on port 5199. Choose Explore store. Compare a staged replacement with the existing shelf and hand view. Use `&cast=original` to inspect a packed fallback. Shardling has its own geometry throughout.

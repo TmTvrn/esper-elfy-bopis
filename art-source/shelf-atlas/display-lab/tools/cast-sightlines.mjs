@@ -17,7 +17,9 @@ export function checkViews(id,g,ranges,facings={}){
   const points=g.attributes.position,b=new Box3(),target=new Vector3()
   for(const {max,key,department} of roster.find(r=>r.id===id).sites){
     const stop=tour.find(t=>t.key===key)
-    const mounts=accents.filter(a=>a.model===id&&a.size===max&&displays.get(a.display)===department)
+    // Match the ledger's millimetre precision for sizes derived from
+    // the carton dimensions, including the two Metal & Moss rivals.
+    const mounts=accents.filter(a=>a.model===id&&+a.size.toFixed(3)===max&&displays.get(a.display)===department)
     assert.equal(mounts.length,facings[key]??1,key+' display count for '+id)
     for(const p of mounts)checkFacing(key,stop,p)
   }
