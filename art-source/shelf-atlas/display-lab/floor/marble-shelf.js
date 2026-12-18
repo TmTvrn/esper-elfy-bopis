@@ -101,7 +101,7 @@ export function marbleGuild(kit){
     gem(x,y,.059,d,d*2.13,gold)
   }
   deck(2.155,1.665,1.472,gold)
-  figure('tithe_magnate',2.174,1.665,.359,.997,-.15)
+  figure('tithe_magnate',2.174,1.665,.371,.997,-.15)
   for(const [x,id,name,c,foil,yaw] of [
     [1.669,'brother_null','BROTHER NULL',jade,aqua,.15],
     [2.154,'plumb_deepwell','PLUMB DEEPWELL',ink,violet,.087],
