@@ -1,0 +1,75 @@
+{
+ "slug": "luna-descent",
+ "status": "ready",
+ "mode": "postcard",
+ "brief": {
+  "wave": "07-luna-line",
+  "lane": "1",
+  "slug": "luna-descent",
+  "parent": "visit/shuttle",
+  "aspect": "2:1",
+  "application": "The Luna Line · last approach",
+  "illustration": "Show a landing from high above the rust-red circular Luna Line station with its turquoise portholes. Against a dusk sky awash in iris-blue, a three-lobed lacquer airship with an undercarriage of brass chimes nearly fills the upper left. Tiny cargo balloons drift past the warm towers in the distance. Make a swooping crescent wake through the violet air."
+ },
+ "parent_job": "visit/shuttle",
+ "template": "postcard-front",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/luna-descent/luna-descent.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "9c6f8fa2f16411ed1f79ee6575ba7ffc39b3db04",
+  "sha256": "b71475e13cac4d24c551fb164cd230392b497de8f802217e328de7543ecbaf91",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/luna-descent/master-uncut.jpg",
+  "sha256": "b71475e13cac4d24c551fb164cd230392b497de8f802217e328de7543ecbaf91",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "preview": {
+  "path": "preview.webp",
+  "px": [
+   512,
+   256
+  ],
+  "webp_quality": 88,
+  "game_atlas": false,
+  "note": "small game preview, downscaled from plate.png"
+ },
+ "card_back": "Astra (captioned back); not made here",
+ "typography": "none",
+ "pairing": null,
+ "role": null,
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py luna-descent --postcard --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/luna-descent/luna-descent.jpg --branch neon/vendor-art --commit 9c6f8fa2f16411ed1f79ee6575ba7ffc39b3db04 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/luna-descent/luna-descent.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, text-free",
+  "preview.webp": "512x256 game preview",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:44:22Z"
+}

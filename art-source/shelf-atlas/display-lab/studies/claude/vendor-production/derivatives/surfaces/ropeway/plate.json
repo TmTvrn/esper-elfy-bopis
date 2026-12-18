@@ -1,0 +1,75 @@
+{
+ "slug": "ropeway",
+ "status": "ready",
+ "mode": "postcard",
+ "brief": {
+  "wave": "07-luna-line",
+  "lane": "9",
+  "slug": "ropeway",
+  "parent": "visit/receiving",
+  "aspect": "2:1",
+  "application": "Receiving · parcel skyway",
+  "illustration": "Past the little upper cable in the scout lies an enormous postal ropeway suspended above slate-blue clouds. A glossy red cargo gondola clutches one cubic golden parcel below three little brass pulleys, passing a smaller teal gondola in the other direction. A honey colored searchlight glances off the two carriages. Long diagonal cables guide the eye toward a far art deco freight tower."
+ },
+ "parent_job": "visit/receiving",
+ "template": "postcard-front",
+ "size_mm": [
+  240,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/ropeway/ropeway.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "cc2ad71fbd1f66e37c4b76c2b5ce19bc19bc3ac6",
+  "sha256": "a6548e3641c52e94f07209f53a192ff4d486d5129ac50dd2054440e450656e9f",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/ropeway/master-uncut.jpg",
+  "sha256": "a6548e3641c52e94f07209f53a192ff4d486d5129ac50dd2054440e450656e9f",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master [0, 42, 1344, 672] (x, y, w, h), no resampling; Astra 23:54 / 00:17: centred 2:1 band, full master width kept",
+ "preview": {
+  "path": "preview.webp",
+  "px": [
+   512,
+   256
+  ],
+  "webp_quality": 88,
+  "game_atlas": false,
+  "note": "small game preview, downscaled from plate.png"
+ },
+ "card_back": "Astra (captioned back); not made here",
+ "typography": "none",
+ "pairing": null,
+ "role": null,
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py ropeway --postcard --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/ropeway/ropeway.jpg --branch neon/vendor-art --commit cc2ad71fbd1f66e37c4b76c2b5ce19bc19bc3ac6 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/07-luna-line/ropeway/ropeway.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution, identical, text-free",
+  "preview.webp": "512x256 game preview",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:44:28Z"
+}
