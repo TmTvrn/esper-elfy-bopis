@@ -1,0 +1,68 @@
+{
+  "id": "el_dorado_3d",
+  "name": "The Molten Minstrel",
+  "family": "parade",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "el_dorado_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "el_dorado_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3252662739951781,
+      0.0,
+      -0.23401593066194648
+    ],
+    "max": [
+      0.3252662739951781,
+      1.0,
+      0.23401593066194648
+    ],
+    "dimensions": [
+      0.6505325479903562,
+      1.0,
+      0.46803186132389296
+    ]
+  },
+  "sites": [
+    {
+      "key": "orchestraKits",
+      "name": "Noise Parade • Orchestra Kits",
+      "level": 0,
+      "department": "17",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.352
+    }
+  ],
+  "original": {
+    "sha256": "9efa928b55c19c6e0f89afa280d69779a3ad213f141490760ed1f125da53d7a1",
+    "bytes": 116040,
+    "triangles": 5572,
+    "vertices": 6788,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "c0ea1e77c265581308bd4df00f6942d1ed7cf75e3660642ecf51881c048033af",
+    "bytes": 131772,
+    "triangles": 6519,
+    "vertices": 7626,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "5985959e0b9870d293d753c05642722b4bdfc2ff9cf8324f919527e4b9396b7d",
+    "bytes": 129508,
+    "triangles": 6378,
+    "vertices": 7508,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

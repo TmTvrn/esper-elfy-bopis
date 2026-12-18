@@ -1,0 +1,68 @@
+{
+  "id": "brunhilde_3d",
+  "name": "Dame Clarion",
+  "family": "parade",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "brunhilde_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "brunhilde_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2458265938291574,
+      0.0,
+      -0.21835993530075992
+    ],
+    "max": [
+      0.2458265938291574,
+      1.0,
+      0.21835993530075992
+    ],
+    "dimensions": [
+      0.4916531876583148,
+      1.0,
+      0.43671987060151984
+    ]
+  },
+  "sites": [
+    {
+      "key": "orchestraKits",
+      "name": "Noise Parade • Orchestra Kits",
+      "level": 0,
+      "department": "17",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.961
+    }
+  ],
+  "original": {
+    "sha256": "5787877bd732b1d7fdb00a9f1628b5582046b2a45d6f9acc878a29d1590b34ee",
+    "bytes": 86040,
+    "triangles": 4772,
+    "vertices": 4688,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "e7285201363c4edc5973c41e29e1518359030246a6ee10800c2250ebb55cc81b",
+    "bytes": 92484,
+    "triangles": 5172,
+    "vertices": 5026,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "e7285201363c4edc5973c41e29e1518359030246a6ee10800c2250ebb55cc81b",
+    "bytes": 92484,
+    "triangles": 5172,
+    "vertices": 5026,
+    "shellTriangles": 0
+  },
+  "shared": true
+}
