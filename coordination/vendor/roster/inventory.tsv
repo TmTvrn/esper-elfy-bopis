@@ -149,7 +149,7 @@ hornwhisper	Hornwhisper	247	Gallery	GLB	in use	choir	1	0	1	0.56	choir=1	casting/
 palmseer	Palmseer	248	Gallery	GLB	in use	puzzle	1	1	2	0.844	puzzle=1,front45=1	casting/refs/palmseer.jpg	studies/neon/vendor-art/sculpts/palmseer/palmseer.glb	1864				scenery/attic.glb	2504	0
 bubblepox	Bubblepox	249	Gallery	custom	in use	goo	1	0	1	0.435	goo=1	casting/refs/bubblepox.jpg	floor/bubblepox-cast.js					scenery/station.glb	4508	0
 frostlung	Frostlung	253	Gallery	packed	Gallery 251+	choir	1	0	1	0.53	choir=1	casting/refs/frostlung.jpg	scenery/attic.glb					scenery/attic.glb	1630	0
-swarmhusk	Swarmhusk	254	Gallery	packed	review study	goo	1	1	2	0.466	goo=1,front4=1	casting/refs/swarmhusk.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/swarmhusk/swarmhusk.glb	1848		scenery/loop.glb	5312	0
+swarmhusk	Swarmhusk	254	Gallery	GLB	in use	goo	1	1	2	0.466	goo=1,front4=1	casting/refs/swarmhusk.jpg	studies/neon/vendor-art/sculpts/swarmhusk/swarmhusk.glb	1848				scenery/loop.glb	5312	0
 mirrorwight	Mirrorwight	255	Gallery	custom	in use	dollhouse	2	0	2	1.161	dollhouse=2	casting/refs/mirrorwight.jpg	floor/mirrorwight-cast.js					scenery/attic.glb	3718	0
 scrivenfang	Scrivenfang	257	Gallery	packed	Gallery 251+	fold	1	1	2	0.646	fold=1,front14=1	casting/refs/scrivenfang.jpg	scenery/station.glb					scenery/station.glb	902	0
 voltkin	Voltkin	258	Gallery	custom	in use	titans	9	0	9	1.809	kiosk=1,titans=8	casting/refs/voltkin.jpg	floor/volt-cast.js					scenery/collectibles.glb	4220	0
@@ -165,14 +165,14 @@ gatemaw	Gatemaw	279	Gallery	custom	in use	vaultgame	1	0	1	1.09	vaultgame=1	casti
 cerebrelle	Cerebrelle	285	Gallery	reserve	reserve		0	0	0	0		casting/refs/cerebrelle.jpg							0	0
 ampoulord	Ampoulord	287	Gallery	reserve	reserve		0	0	0	0		casting/refs/ampoulord.jpg							0	0
 grimhood	Grimhood	289	Gallery	packed	Gallery 251+	heroes	1	0	1	0.516	heroes=1	casting/refs/grimhood.jpg	scenery/loop.glb					scenery/loop.glb	728	0
-gildgrin	Gildgrin	291	Gallery	packed	Gallery 251+	vaultgame	1	0	1	0.31	vaultgame=1	casting/refs/gildgrin.jpg	scenery/attic.glb					scenery/attic.glb	4876	0
+gildgrin	Gildgrin	291	Gallery	packed	review study	vaultgame	1	0	1	0.31	vaultgame=1	casting/refs/gildgrin.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/gildgrin/gildgrin.glb	1828		scenery/attic.glb	4876	0
 bogcradle	Bogcradle	292	Gallery	reserve	reserve		0	0	0	0		casting/refs/bogcradle.jpg							0	0
 dreamgnaw	Dreamgnaw	296	Gallery	reserve	reserve		0	0	0	0		casting/refs/dreamgnaw.jpg							0	0
-wheelward	Wheelward	298	Gallery	packed	review study	optics	1	0	1	1.022	optics=1	casting/refs/wheelward.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/wheelward/wheelward.glb	2256		scenery/station.glb	5381	0
+wheelward	Wheelward	298	Gallery	GLB	in use	optics	1	0	1	1.022	optics=1	casting/refs/wheelward.jpg	studies/neon/vendor-art/sculpts/wheelward/wheelward.glb	2256				scenery/station.glb	5381	0
 quakebelly	Quakebelly	300	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	casting/refs/quakebelly.jpg	floor/quakebelly-cast.js					scenery/station.glb	4072	0
 hushkeeper	Hushkeeper	303	Gallery	packed	Gallery 251+	dollhouse	3	0	3	1.028	dollhouse=3	casting/refs/hushkeeper.jpg	scenery/attic.glb					scenery/attic.glb	1492	0
 transit_wanderer	Transit Wanderer	304	Gallery	packed	Gallery 251+	island-rail	1	0	1	0.464	island-rail=1	casting/refs/transit_wanderer.jpg	scenery/station.glb					scenery/station.glb	1468	0
-festival_herald	Festival Herald	305	Gallery	packed	review study	prize-acts	1	1	2	0.619	prize-acts=1,front19=1	casting/refs/festival_herald.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/festival_herald/festival_herald.glb	2032		scenery/loop.glb	5508	0
+festival_herald	Festival Herald	305	Gallery	GLB	in use	prize-acts	1	1	2	0.619	prize-acts=1,front19=1	casting/refs/festival_herald.jpg	studies/neon/vendor-art/sculpts/festival_herald/festival_herald.glb	2032				scenery/loop.glb	5508	0
 tollmaster	Tollmaster	306	Gallery	GLB	in use	island-rail	1	0	1	0.487	island-rail=1	casting/refs/tollmaster.jpg	studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb	2108				scenery/station.glb	6484	0
 dream_physician	Dream Physician	307	Gallery	packed	Gallery 251+	lift	1	0	1	0.479	lift=1	casting/refs/dream_physician.jpg	scenery/loop.glb					scenery/loop.glb	1572	0
 gourdmaestro	Gourdmaestro	308	Gallery	packed	Gallery 251+	orchestraKits	2	0	2	0.773	orchestraKits=2	casting/refs/gourdmaestro.jpg	scenery/station.glb					scenery/station.glb	1899	0
@@ -235,38 +235,38 @@ dozer	Dozer	477	Gallery	packed	Gallery 251+	patchwork	1	1	2	0.801	patchwork=1,fr
 prisma_donna	Prisma Donna	478	Gallery	packed	Gallery 251+	runway	2	0	2	0.761	runway=2	casting/refs/prisma_donna.jpg	scenery/attic.glb					scenery/attic.glb	2092	0
 kaiser_unbroken	Kaiser Unbroken	479	Gallery	packed	Gallery 251+	flick	1	0	1	0.484	flick=1	casting/refs/kaiser_unbroken.jpg	scenery/loop.glb					scenery/loop.glb	3974	0
 meridian_ask	Meridian Ask	481	Gallery	custom	in use	rally	1	1	2	1.097	rally=1,front37=1	casting/refs/meridian_ask.jpg	floor/meridian-ask-cast.js					scenery/station.glb	4006	0
-tollmother_gong	Tollmother Gong	482	Gallery	packed	review study	choir	1	0	1	0.776	choir=1	casting/refs/tollmother_gong.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb	2024		scenery/attic.glb	6368	0
+tollmother_gong	Tollmother Gong	482	Gallery	GLB	in use	choir	1	0	1	0.776	choir=1	casting/refs/tollmother_gong.jpg	studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb	2024				scenery/attic.glb	6368	0
 phial	Phial	483	Gallery	packed	Gallery 251+	guild	1	0	1	1.019	guild=1	casting/refs/phial.jpg	scenery/station.glb					scenery/station.glb	3876	1
-lantern_vow	Lantern Vow	485	Gallery	packed	review study	bath	1	0	1	0.809	bath=1	casting/refs/lantern_vow.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb	2162		scenery/station.glb	5358	0
+lantern_vow	Lantern Vow	485	Gallery	GLB	in use	bath	1	0	1	0.809	bath=1	casting/refs/lantern_vow.jpg	studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb	2162				scenery/station.glb	5358	0
 strop	Strop	490	Gallery	reserve	reserve		0	0	0	0		casting/refs/strop.jpg							0	0
 kettle_sen	Kettle Sen	491	Gallery	custom	in use	kitchen	3	0	3	1.684	kitchen=3	casting/refs/kettle_sen.jpg	floor/kettle-sen-cast.js					scenery/collectibles.glb	3078	0
 maul_granite	Maul Granite	492	Gallery	packed	Gallery 251+	relay	1	0	1	0.54	relay=1	casting/refs/maul_granite.jpg	scenery/loop.glb					scenery/loop.glb	3946	0
 wickwarden_tallow	Wickwarden Tallow	495	Gallery	GLB	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/wickwarden_tallow.jpg	studies/neon/vendor-art/sculpts/wickwarden_tallow/wickwarden_tallow.glb	2876				scenery/attic.glb	9513	0
 old_fathom	Old Fathom	496	Gallery	packed	Gallery 251+	abyss	2	0	2	0.779	abyss=2	casting/refs/old_fathom.jpg	scenery/loop.glb					scenery/loop.glb	3843	0
-deepvein_kol	Deepvein Kol	498	Gallery	packed	review study	minerals	1	1	2	0.604	minerals=1,front2=1	casting/refs/deepvein_kol.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb	1960		scenery/station.glb	5562	0
+deepvein_kol	Deepvein Kol	498	Gallery	GLB	in use	minerals	1	1	2	0.604	minerals=1,front2=1	casting/refs/deepvein_kol.jpg	studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb	1960				scenery/station.glb	5562	0
 kuro_one_stroke	Kuro One-Stroke	500	Gallery	packed	Gallery 251+	relay	1	0	1	0.559	relay=1	casting/refs/kuro_one_stroke.jpg	scenery/loop.glb					scenery/loop.glb	2966	0
-captain_brine_maw	Captain Brine Maw	502	Gallery	packed	review study	abyss	2	0	2	0.779	abyss=2	casting/refs/captain_brine_maw.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/captain_brine_maw/captain_brine_maw.glb	2440		scenery/loop.glb	6196	0
+captain_brine_maw	Captain Brine Maw	502	Gallery	GLB	in use	abyss	2	0	2	0.779	abyss=2	casting/refs/captain_brine_maw.jpg	studies/neon/vendor-art/sculpts/captain_brine_maw/captain_brine_maw.glb	2440				scenery/loop.glb	6196	0
 sillage	Sillage	504	Gallery	packed	Gallery 251+	island-compact	1	1	2	0.862	island-compact=1,front6=1	casting/refs/sillage.jpg	scenery/attic.glb					scenery/attic.glb	3074	1
 proof	Proof	505	Gallery	packed	Gallery 251+	bake	2	0	2	0.918	bake=2	casting/refs/proof.jpg	scenery/attic.glb					scenery/attic.glb	3823	0
 knotwright_belay	Knotwright Belay	508	Gallery	GLB	in use	relay	1	0	1	0.662	relay=1	casting/refs/knotwright_belay.jpg	studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb	2408				scenery/loop.glb	7464	0
-cinder_voe	Cinder Voe	513	Gallery	packed	Gallery 251+	relay	1	0	1	0.545	relay=1	casting/refs/cinder_voe.jpg	scenery/loop.glb					scenery/loop.glb	4412	0
+cinder_voe	Cinder Voe	513	Gallery	packed	review study	relay	1	0	1	0.545	relay=1	casting/refs/cinder_voe.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/cinder_voe/cinder_voe.glb	1828		scenery/loop.glb	4412	0
 hoarfrost_pane	Hoarfrost Pane	514	Gallery	packed	Gallery 251+	relay	1	0	1	0.51	relay=1	casting/refs/hoarfrost_pane.jpg	scenery/loop.glb					scenery/loop.glb	3684	0
 hark_ninefold	Hark Ninefold	515	Gallery	GLB	in use	orchestraKits	1	0	1	0.602	orchestraKits=1	casting/refs/hark_ninefold.jpg	studies/neon/vendor-art/sculpts/hark_ninefold/hark_ninefold.glb	3388				scenery/station.glb	11705	1
 gloamstitch	Gloamstitch	516	Gallery	GLB	in use	relay	1	0	1	0.654	relay=1	casting/refs/gloamstitch.jpg	studies/neon/vendor-art/sculpts/gloamstitch/gloamstitch.glb	1938				scenery/loop.glb	6596	0
 plumb_deepwell	Plumb Deepwell	517	Gallery	GLB	in use	guild	1	1	2	0.75	front28=1,guild=1	casting/refs/plumb_deepwell.jpg	studies/neon/vendor-art/sculpts/plumb_deepwell/plumb_deepwell.glb	2054				scenery/station.glb	9028	0
 lustre_wane	Lustre Wane	518	Gallery	custom	in use	oddle	3	0	3	1.628	island-drums=1,oddle=2	casting/refs/lustre_wane.jpg	floor/lustre-wane-cast.js					scenery/collectibles.glb	4716	0
 frizz_carder	Frizz Carder	522	Gallery	GLB	in use	relay	1	0	1	0.636	relay=1	casting/refs/frizz_carder.jpg	studies/neon/vendor-art/sculpts/frizz_carder/frizz_carder.glb	3108				scenery/loop.glb	9266	0
-nod_corker	Nod Corker	523	Gallery	packed	Gallery 251+	oddle	2	1	3	0.699	oddle=2,front40=1	casting/refs/nod_corker.jpg	scenery/attic.glb					scenery/attic.glb	4822	0
+nod_corker	Nod Corker	523	Gallery	packed	review study	oddle	2	1	3	0.699	oddle=2,front40=1	casting/refs/nod_corker.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/nod_corker/nod_corker.glb	1982		scenery/attic.glb	4822	0
 amber_spile	Amber Spile	529	Gallery	custom	in use	thimble	2	0	2	1.107	thimble=2	casting/refs/amber_spile.jpg	floor/amber-spile-cast.js					scenery/attic.glb	6527	0
 prism_heddle	Prism Heddle	530	Gallery	GLB	in use	charms	1	0	1	0.774	charms=1	casting/refs/prism_heddle.jpg	studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb	2440				scenery/attic.glb	8385	0
 dune_riddle	Dune Riddle	532	Gallery	GLB	in use	island-windup	1	0	1	0.674	island-windup=1	casting/refs/dune_riddle.jpg	studies/neon/vendor-art/sculpts/dune_riddle/dune_riddle.glb	2634				scenery/loop.glb	7502	0
 murk_peddle	Murk Peddle	533	Gallery	GLB	in use	market	1	0	1	0.639	market=1	casting/refs/murk_peddle.jpg	studies/neon/vendor-art/sculpts/murk_peddle/murk_peddle.glb	2448				scenery/attic.glb	7281	0
-knuckle_vesper	Knuckle Vesper	534	Gallery	packed	review study	titans	1	1	2	0.986	titans=1,front36=1	casting/refs/knuckle_vesper.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/knuckle_vesper/knuckle_vesper.glb	2182		scenery/loop.glb	5488	0
+knuckle_vesper	Knuckle Vesper	534	Gallery	GLB	in use	titans	1	1	2	0.986	titans=1,front36=1	casting/refs/knuckle_vesper.jpg	studies/neon/vendor-art/sculpts/knuckle_vesper/knuckle_vesper.glb	2182				scenery/loop.glb	5488	0
 hollow_dray	Hollow Dray	535	Gallery	packed	review study	relay	1	0	1	0.555	relay=1	casting/refs/hollow_dray.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/hollow_dray/hollow_dray.glb	2040		scenery/loop.glb	4876	0
 lumen_dabb	Lumen Dabb	536	Gallery	packed	Gallery 251+	minerals	1	0	1	0.67	minerals=1	casting/refs/lumen_dabb.jpg	scenery/station.glb					scenery/station.glb	6526	1
 lode_bristle	Lode Bristle	537	Gallery	custom	in use	relay	2	0	2	1.81	relay=2	casting/refs/lode_bristle.jpg	floor/lode-bristle-cast.js					scenery/loop.glb	5662	0
 dame_clast	Dame Clast	538	Gallery	packed	Gallery 251+	geode	1	1	2	0.509	geode=1,front2=1	casting/refs/dame_clast.jpg	scenery/loop.glb					scenery/loop.glb	3126	0
-whorl_soot	Whorl Soot	547	Gallery	packed	review study	prize-acts	1	0	1	0.698	prize-acts=1	casting/refs/whorl_soot.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb	2336		scenery/loop.glb	6174	0
+whorl_soot	Whorl Soot	547	Gallery	GLB	in use	prize-acts	1	0	1	0.698	prize-acts=1	casting/refs/whorl_soot.jpg	studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb	2336				scenery/loop.glb	6174	0
 tendril_plait	Tendril Plait	548	Gallery	GLB	in use	thimble	1	0	1	0.399	thimble=1	casting/refs/tendril_plait.jpg	studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb	2528				scenery/attic.glb	7001	0
 mitt_bolide	Mitt Bolide	550	Gallery	custom	in use	sports	3	0	3	2.442	sports=2,orbitAisle=1	casting/refs/mitt_bolide.jpg	floor/mitt-bolide-cast.js					scenery/collectibles.glb	3757	0
 silt_mender	Silt Mender	551	Gallery	packed	window only	front27	0	2	2	0.824	front27=2	casting/refs/silt_mender.jpg	scenery/station.glb					scenery/station.glb	4238	0
@@ -277,10 +277,10 @@ pledge_link	Pledge Link	555	Gallery	GLB	in use	rampart	2	0	2	0.763	rampart=2	cas
 gloaming_daub	Gloaming Daub	559	Gallery	custom	in use	island-crayons	2	1	3	1.281	island-crayons=2,front15=1	casting/refs/gloaming_daub.jpg	floor/gloaming-daub-cast.js					scenery/collectibles.glb	4695	0
 trice_fulgur	Trice Fulgur	560	Gallery	GLB	in use	island-clawbox	1	0	1	0.724	island-clawbox=1	casting/refs/trice_fulgur.jpg	studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb	3508				scenery/loop.glb	11046	1
 stock_still	Stock Still	561	Gallery	packed	Gallery 251+	optics	1	1	2	0.785	optics=1,front21=1	casting/refs/stock_still.jpg	scenery/station.glb					scenery/station.glb	3834	1
-boss_glower	Boss Glower	576	Gallery	packed	Gallery 251+	pit	1	0	1	0.506	pit=1	casting/refs/boss_glower.jpg	scenery/station.glb					scenery/station.glb	4784	0
+boss_glower	Boss Glower	576	Gallery	packed	review study	pit	1	0	1	0.506	pit=1	casting/refs/boss_glower.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/boss_glower/boss_glower.glb	1942		scenery/station.glb	4784	0
 senna_prick	Senna Prick	581	Gallery	GLB	in use	charms	1	0	1	0.631	charms=1	casting/refs/senna_prick.jpg	studies/neon/vendor-art/sculpts/senna_prick/senna_prick.glb	2608				scenery/attic.glb	6994	0
 proctor_ashlar	Proctor Ashlar	582	Gallery	packed	Gallery 251+	heroes	1	0	1	0.409	heroes=1	casting/refs/proctor_ashlar.jpg	scenery/loop.glb					scenery/loop.glb	4094	1
-quillon_hush	Quillon Hush	587	Gallery	packed	Gallery 251+	curios	1	0	1	0.589	curios=1	casting/refs/quillon_hush.jpg	scenery/loop.glb					scenery/loop.glb	4461	0
+quillon_hush	Quillon Hush	587	Gallery	packed	review study	curios	1	0	1	0.589	curios=1	casting/refs/quillon_hush.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/quillon_hush/quillon_hush.glb	1812		scenery/loop.glb	4461	0
 tithe_magnate	Tithe Magnate	588	Gallery	packed	review study	guild	1	0	1	0.997	guild=1	casting/refs/tithe_magnate.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/tithe_magnate/tithe_magnate.glb	2156		scenery/station.glb	5332	0
 abbess_sere	Abbess Sere	590	Gallery	packed	Gallery 251+	market	1	0	1	0.877	market=1	casting/refs/abbess_sere.jpg	scenery/attic.glb					scenery/attic.glb	2628	0
 lord_gullet	Lord Gullet	592	Gallery	GLB	in use	ring	2	0	2	0.883	ring=2	casting/refs/lord_gullet.jpg	studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008				scenery/loop.glb	7254	0
@@ -297,13 +297,13 @@ clover_dell	Clover Dell	671	Gallery	GLB	in use	charms	1	0	1	0.695	charms=1	casti
 kiki_voltage	Kiki Voltage	673	Gallery	packed	review study	charms	1	0	1	0.711	charms=1	casting/refs/kiki_voltage.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/kiki_voltage/kiki_voltage.glb	1994		scenery/attic.glb	5154	0
 lumi_velvet	Lumi Velvet	677	Gallery	GLB	in use	patchwork	1	1	2	0.816	patchwork=1,front41=1	casting/refs/lumi_velvet.jpg	studies/neon/vendor-art/sculpts/lumi_velvet/lumi_velvet.glb	2172				scenery/attic.glb	6248	0
 nova_twinkle	Nova Twinkle	685	Gallery	GLB	in use	charms	2	0	2	1.006	charms=2	casting/refs/nova_twinkle.jpg	studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb	2658				scenery/attic.glb	7222	0
-truffle_dot	Truffle Dot	687	Gallery	packed	Gallery 251+	charms	1	0	1	0.692	charms=1	casting/refs/truffle_dot.jpg	scenery/attic.glb					scenery/attic.glb	4835	0
+truffle_dot	Truffle Dot	687	Gallery	packed	review study	charms	1	0	1	0.692	charms=1	casting/refs/truffle_dot.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/truffle_dot/truffle_dot.glb	1972		scenery/attic.glb	4835	0
 tundra_belle	Tundra Belle	689	Gallery	GLB	in use	runway	2	1	3	0.869	front46=1,runway=2	casting/refs/tundra_belle.jpg	studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb	4390				scenery/attic.glb	5442	0
 yolk	Yolk	693	Gallery	GLB	in use	nursery	1	1	2	0.591	nursery=1,front23=1	casting/refs/yolk.jpg	studies/neon/vendor-art/sculpts/yolk/yolk.glb	2444				scenery/loop.glb	8436	1
 countess_carbuncle	Countess Carbuncle	694	Gallery	custom	in use	cabinet	2	0	2	1.583	cabinet=2	casting/refs/countess_carbuncle.jpg	floor/countess-carbuncle-cast.js					scenery/loop.glb	6070	0
-dribble	Dribble	695	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.442	cabinet=1	casting/refs/dribble.jpg	scenery/loop.glb					scenery/loop.glb	6734	0
-cinder_maud	Cinder Maud	696	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.407	cabinet=1	casting/refs/cinder_maud.jpg	scenery/loop.glb					scenery/loop.glb	3526	0
-sniffle	Sniffle	697	Gallery	packed	Gallery 251+	cabinet	1	0	1	0.442	cabinet=1	casting/refs/sniffle.jpg	scenery/loop.glb					scenery/loop.glb	5452	0
+dribble	Dribble	695	Gallery	custom	in use	cabinet	1	0	1	0.442	cabinet=1	casting/refs/dribble.jpg	floor/dribble-cast.js					scenery/loop.glb	6734	0
+cinder_maud	Cinder Maud	696	Gallery	custom	in use	cabinet	1	0	1	0.407	cabinet=1	casting/refs/cinder_maud.jpg	floor/cinder-maud-cast.js					scenery/loop.glb	3526	0
+sniffle	Sniffle	697	Gallery	custom	in use	cabinet	1	0	1	0.442	cabinet=1	casting/refs/sniffle.jpg	floor/sniffle-cast.js					scenery/loop.glb	5452	0
 mab_milktooth	Mab Milktooth	698	Gallery	GLB	in use	cabinet	2	0	2	1.13	cabinet=2	casting/refs/mab_milktooth.jpg	studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb	4204				scenery/loop.glb	7024	0
 matron_clutch	Matron Clutch	701	Gallery	GLB	in use	cabinet	1	0	1	0.475	cabinet=1	casting/refs/matron_clutch.jpg	studies/astra/local-sculpts/matron_clutch/matron_clutch.glb	11046				scenery/loop.glb	11212	1
 dame_pitch	Dame Pitch	705	Gallery	GLB	in use	cabinet	1	0	1	0.481	cabinet=1	casting/refs/dame_pitch.jpg	studies/astra/local-sculpts/dame_pitch/dame_pitch.glb	10370				scenery/loop.glb	10488	0
@@ -360,96 +360,96 @@ geyser	Geyser	775	Gallery	custom	in use	bath	1	0	1	0.627	bath=1	casting/refs/gey
 fulgur	Fulgur	777	Gallery	custom	in use	choir	1	0	1	0.554	choir=1	casting/refs/fulgur.jpg	floor/fulgur-cast.js					scenery/attic.glb	5627	0
 must	Must	778	Gallery	custom	in use	bake	2	0	2	0.818	bake=2	casting/refs/must.jpg	floor/must-cast.js					scenery/attic.glb	7480	0
 nebula	Nebula	779	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/nebula.jpg	floor/nebula-cast.js					scenery/attic.glb	7176	0
-abbot_barnacle_3d	Brinekeeper Barnacle	companion	boss/companion	packed	boss/companion	organ	1	0	1	0.979	organ=1		scenery/station.glb					scenery/station.glb	14984	0
-acolyte_nil_3d	Novice Nil	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.246	curios=1		scenery/loop.glb					scenery/loop.glb	2876	0
+abbot_barnacle_3d	Brinekeeper Barnacle	companion	boss/companion	GLB	in use	organ	1	0	1	0.979	organ=1		studies/astra/local-sculpts/companions/abbot_barnacle_3d/shelf.glb	17632				scenery/station.glb	14984	0
+acolyte_nil_3d	Novice Nil	companion	boss/companion	GLB	in use	curios	1	0	1	0.246	curios=1		studies/astra/local-sculpts/companions/acolyte_nil_3d/shelf.glb	3316				scenery/loop.glb	2876	0
 anubis_3d	The Gravehost	companion	boss/companion	packed	boss/companion	replay	1	0	1	1.436	replay=1		scenery/loop.glb					scenery/loop.glb	6900	0
 bastion_brow_3d	The Bastion Jaw · Brow	companion	part	reserve	reserve		0	0	0	0									0	0
 bastion_jaw_3d	The Bastion Jaw · Fang Gate	companion	part	reserve	reserve		0	0	0	0									0	0
 bastion_tusk_3d	The Bastion Jaw · Tusk	companion	part	reserve	reserve		0	0	0	0									0	0
 bastion_wall_3d	The Bastion Jaw · Fortress Wall	companion	boss/companion	GLB	in use	rampart	1	0	1	0.574	rampart=1		studies/astra/local-sculpts/companions/bastion_wall_3d/shelf.glb	4908				scenery/loop.glb	4642	0
-brunhilde_3d	Dame Clarion	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.961	orchestraKits=1		scenery/station.glb					scenery/station.glb	4772	0
+brunhilde_3d	Dame Clarion	companion	boss/companion	GLB	in use	orchestraKits	1	0	1	0.961	orchestraKits=1		studies/astra/local-sculpts/companions/brunhilde_3d/shelf.glb	5172				scenery/station.glb	4772	0
 bulwark_3d	The Bulwark	companion	boss/companion	GLB	in use	robotShop	1	0	1	0.595	robotShop=1		studies/astra/local-sculpts/companions/bulwark_3d/shelf.glb	3669				scenery/loop.glb	3040	0
 captain_sump_3d	Captain Sump	companion	boss/companion	GLB	in use	divers	1	0	1	0.733	divers=1		studies/astra/local-sculpts/companions/captain_sump_3d/shelf.glb	6808				scenery/loop.glb	6288	0
 cerebrax_3d	The Magnificent Cerebrax	companion	boss/companion	packed	boss/companion	trial	3	1	4	1.313	front35=1,trial=3		scenery/loop.glb					scenery/loop.glb	14917	1
 clerk_of_rime_3d	The Clerk of Rime	companion	boss/companion	packed	boss/companion	frostfire	1	0	1	0.902	frostfire=1		scenery/station.glb					scenery/station.glb	12388	0
 eclipse_heart_3d	The Eclipse Heart	companion	boss/companion	GLB	in use	starclock	2	0	2	0.585	starclock=2		studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb	10943				scenery/attic.glb	6972	0
-el_dorado_3d	The Molten Minstrel	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.352	orchestraKits=1		scenery/station.glb					scenery/station.glb	5572	0
+el_dorado_3d	The Molten Minstrel	companion	boss/companion	GLB	in use	orchestraKits	1	0	1	0.352	orchestraKits=1		studies/astra/local-sculpts/companions/el_dorado_3d/shelf.glb	6378				scenery/station.glb	5572	0
 el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	companion	part	packed	part	orchestraKits	1	1	2	0.469	orchestraKits=1,front8=1		scenery/attic.glb					scenery/attic.glb	1284	0
 gale_warden_3d	The Gale Warden	companion	boss/companion	GLB	in use	island-skycity	1	0	1	0.754	island-skycity=1		studies/astra/local-sculpts/companions/gale_warden_3d/shelf.glb	9374				scenery/station.glb	8270	0
 gigawatt_gail_3d	Gigawatt Gail	companion	boss/companion	packed	boss/companion	signal	1	0	1	0.881	signal=1		scenery/loop.glb					scenery/loop.glb	6466	0
-grinning_pyrocumulus_3d	The Grinning Pyrocumulus	companion	boss/companion	packed	window only	front16	0	1	1	0.991	front16=1		scenery/station.glb					scenery/station.glb	17438	0
-hollow_courier_3d	The Hollow Courier	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.53	curios=1		scenery/loop.glb					scenery/loop.glb	3026	0
-idol_hand_3d	Grand Idol Thrum · Hand	companion	part	packed	part	idol	2	0	2	0.596	idol=2		scenery/attic.glb					scenery/attic.glb	956	0
-idol_head_3d	Grand Idol Thrum · Head	companion	boss/companion	packed	boss/companion	idol	1	0	1	1.022	idol=1		scenery/attic.glb					scenery/attic.glb	2876	0
-lady_nimbus_3d	Lady Nimbus	companion	boss/companion	packed	boss/companion	island-skycity	1	0	1	0.667	island-skycity=1		scenery/station.glb					scenery/station.glb	6356	0
+grinning_pyrocumulus_3d	The Grinning Pyrocumulus	companion	boss/companion	GLB	in use	front16	0	1	1	0.991	front16=1		studies/astra/local-sculpts/companions/grinning_pyrocumulus_3d/shelf.glb	20908				scenery/station.glb	17438	0
+hollow_courier_3d	The Hollow Courier	companion	boss/companion	GLB	in use	curios	1	0	1	0.53	curios=1		studies/astra/local-sculpts/companions/hollow_courier_3d/shelf.glb	4058				scenery/loop.glb	3026	0
+idol_hand_3d	Grand Idol Thrum · Hand	companion	part	GLB	in use	idol	2	0	2	0.596	idol=2		studies/astra/local-sculpts/companions/idol_hand_3d/shelf.glb	1348				scenery/attic.glb	956	0
+idol_head_3d	Grand Idol Thrum · Head	companion	boss/companion	GLB	in use	idol	1	0	1	1.022	idol=1		studies/astra/local-sculpts/companions/idol_head_3d/shelf.glb	4277				scenery/attic.glb	2876	0
+lady_nimbus_3d	Lady Nimbus	companion	boss/companion	GLB	in use	island-skycity	1	0	1	0.667	island-skycity=1		studies/astra/local-sculpts/companions/lady_nimbus_3d/shelf.glb	7259				scenery/station.glb	6356	0
 lamplighter_3d	The Lamplighter	companion	boss/companion	packed	boss/companion	starclock	2	0	2	0.905	starclock=2		scenery/attic.glb					scenery/attic.glb	5616	0
-little_tubbs_3d	Little Tubbs	companion	boss/companion	packed	boss/companion	replay	1	0	1	0.505	replay=1		scenery/loop.glb					scenery/loop.glb	2496	0
-madame_perigee_3d	Madame Perigee, the Astrolabe Witch	companion	boss/companion	packed	boss/companion	starclock	3	0	3	0.763	starclock=3		scenery/attic.glb					scenery/attic.glb	7426	0
+little_tubbs_3d	Little Tubbs	companion	boss/companion	GLB	in use	replay	1	0	1	0.505	replay=1		studies/astra/local-sculpts/companions/little_tubbs_3d/shelf.glb	3375				scenery/loop.glb	2496	0
+madame_perigee_3d	Madame Perigee, the Astrolabe Witch	companion	boss/companion	GLB	in use	starclock	3	0	3	0.763	starclock=3		studies/astra/local-sculpts/companions/madame_perigee_3d/shelf.glb	7862				scenery/attic.glb	7426	0
 madame_vesper_3d	Madame Vesper	companion	boss/companion	packed	boss/companion	replay	1	0	1	0.808	replay=1		scenery/loop.glb					scenery/loop.glb	7322	0
 maestro_ohm_3d	Conductor Ohm	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.984	orchestraKits=1		scenery/station.glb					scenery/station.glb	9420	0
 molting_saint_3d	The Molting Monarch	companion	boss/companion	packed	boss/companion	curios	2	0	2	1.744	curios=2		scenery/loop.glb					scenery/loop.glb	11716	0
 pilot_quib_3d	Pilot Quib	companion	boss/companion	GLB	in use	front24	1	1	2	0.521	robotShop=1,front24=1		studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb	3659				scenery/loop.glb	4417	1
 quakewright_3d	The Quakewright	companion	boss/companion	GLB	in use	quarry	1	1	2	0.746	quarry=1,front22=1		studies/astra/local-sculpts/companions/quakewright_3d/shelf.glb	9283				scenery/station.glb	7166	0
 saint_rime_3d	Elder Rime	companion	boss/companion	GLB	in use	icebox	1	0	1	0.379	icebox=1		studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb	9226				scenery/station.glb	6102	0
-sclera_magus_3d	The Sclera Seer	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.549	curios=1		scenery/loop.glb					scenery/loop.glb	6113	0
-scrivener_3d	The Scrivener	companion	boss/companion	packed	boss/companion	paper	1	0	1	1.174	paper=1		scenery/station.glb					scenery/station.glb	7312	0
-sommelier_3d	The Decanter	companion	boss/companion	packed	boss/companion	bake	1	1	2	1.119	bake=1,front47=1		scenery/attic.glb					scenery/attic.glb	10422	0
+sclera_magus_3d	The Sclera Seer	companion	boss/companion	GLB	in use	curios	1	0	1	0.549	curios=1		studies/astra/local-sculpts/companions/sclera_magus_3d/shelf.glb	6752				scenery/loop.glb	6113	0
+scrivener_3d	The Scrivener	companion	boss/companion	GLB	in use	paper	1	0	1	1.174	paper=1		studies/astra/local-sculpts/companions/scrivener_3d/shelf.glb	8142				scenery/station.glb	7312	0
+sommelier_3d	The Decanter	companion	boss/companion	GLB	in use	bake	1	1	2	1.119	bake=1,front47=1		studies/astra/local-sculpts/companions/sommelier_3d/shelf.glb	10762				scenery/attic.glb	10422	0
 sommelier_head_3d	The Decanter · Skull Stopper	companion	part	reserve	reserve		0	0	0	0									0	0
-stitched_seraph_3d	The Stitched Sentinel	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.539	curios=1		scenery/loop.glb					scenery/loop.glb	3962	0
+stitched_seraph_3d	The Stitched Sentinel	companion	boss/companion	GLB	in use	curios	1	0	1	0.539	curios=1		studies/astra/local-sculpts/companions/stitched_seraph_3d/shelf.glb	4447				scenery/loop.glb	3962	0
 taper_3d	Taper, the Living Wick	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.527	curios=1		scenery/loop.glb					scenery/loop.glb	6880	0
-the_ladder_3d	The Ladder	companion	boss/companion	packed	boss/companion	crane	1	0	1	0.573	crane=1		scenery/loop.glb					scenery/loop.glb	9294	0
-thornwire_3d	Thornwire	companion	boss/companion	packed	boss/companion	signal	1	0	1	0.493	signal=1		scenery/loop.glb					scenery/loop.glb	7676	0
-thunderbell_3d	The Thunderbell	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.758	orchestraKits=1		scenery/station.glb					scenery/station.glb	7018	0
-tolling_hollow_3d	The Tolling Hollow	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.464	orchestraKits=1		scenery/station.glb					scenery/station.glb	7330	0
+the_ladder_3d	The Ladder	companion	boss/companion	GLB	in use	crane	1	0	1	0.573	crane=1		studies/astra/local-sculpts/companions/the_ladder_3d/shelf.glb	10105				scenery/loop.glb	9294	0
+thornwire_3d	Thornwire	companion	boss/companion	GLB	in use	signal	1	0	1	0.493	signal=1		studies/astra/local-sculpts/companions/thornwire_3d/shelf.glb	8372				scenery/loop.glb	7676	0
+thunderbell_3d	The Thunderbell	companion	boss/companion	GLB	in use	orchestraKits	1	0	1	0.758	orchestraKits=1		studies/astra/local-sculpts/companions/thunderbell_3d/shelf.glb	7402				scenery/station.glb	7018	0
+tolling_hollow_3d	The Tolling Hollow	companion	boss/companion	GLB	in use	orchestraKits	1	0	1	0.464	orchestraKits=1		studies/astra/local-sculpts/companions/tolling_hollow_3d/shelf.glb	9861				scenery/station.glb	7330	0
 tolling_hollow_small_3d	The Tolling Hollow · Small Bell	companion	part	packed	part	organ	5	0	5	0.352	orchestraKits=3,organ=2		scenery/station.glb					scenery/station.glb	1548	0
-unborn_sun_3d	The Unborn Sun	companion	boss/companion	packed	boss/companion	starclock	2	0	2	0.524	starclock=2		scenery/attic.glb					scenery/attic.glb	8316	0
-vesper_maw_3d	The Vesper Maw	companion	boss/companion	packed	boss/companion	starclock	2	0	2	0.573	starclock=2		scenery/attic.glb					scenery/attic.glb	6170	0
-weeping_palm_3d	The Weeping Frond	companion	boss/companion	packed	boss/companion	paper	1	0	1	0.868	paper=1		scenery/station.glb					scenery/station.glb	11438	0
+unborn_sun_3d	The Unborn Sun	companion	boss/companion	GLB	in use	starclock	2	0	2	0.524	starclock=2		studies/astra/local-sculpts/companions/unborn_sun_3d/shelf.glb	6097				scenery/attic.glb	8316	0
+vesper_maw_3d	The Vesper Maw	companion	boss/companion	GLB	in use	starclock	2	0	2	0.573	starclock=2		studies/astra/local-sculpts/companions/vesper_maw_3d/shelf.glb	7369				scenery/attic.glb	6170	0
+weeping_palm_3d	The Weeping Frond	companion	boss/companion	GLB	in use	paper	1	0	1	0.868	paper=1		studies/astra/local-sculpts/companions/weeping_palm_3d/shelf.glb	11793				scenery/station.glb	11438	0
 anchor_annie_3d	Anchor Annie	companion	boss/companion	GLB	in use	divers	1	0	1	0.79	divers=1		studies/astra/local-sculpts/companions/anchor_annie_3d/shelf.glb	8907				scenery/loop.glb	7622	0
 anchor_annie_ball_3d	Anchor Annie · Cannonball	companion	part	GLB	in use	divers	1	0	1	0.387	divers=1		studies/astra/local-sculpts/companions/anchor_annie_ball_3d/shelf.glb	3637				scenery/loop.glb	3126	0
-ash_cartographer_3d	The Ash Cartographer	companion	boss/companion	packed	boss/companion	forge	1	1	2	0.504	forge=1,front13=1		scenery/station.glb					scenery/station.glb	3250	0
-attendant_3d	The Attendant	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.555	curios=1		scenery/loop.glb					scenery/loop.glb	9583	0
+ash_cartographer_3d	The Ash Cartographer	companion	boss/companion	GLB	in use	forge	1	1	2	0.504	forge=1,front13=1		studies/astra/local-sculpts/companions/ash_cartographer_3d/shelf.glb	3748				scenery/station.glb	3250	0
+attendant_3d	The Attendant	companion	boss/companion	GLB	in use	curios	1	0	1	0.555	curios=1		studies/astra/local-sculpts/companions/attendant_3d/shelf.glb	9713				scenery/loop.glb	9583	0
 bishop_bubblegulp_3d	Baron Bubblegulp	companion	boss/companion	GLB	in use	bubble-tricks	1	0	1	0.697	bubble-tricks=1		studies/astra/local-sculpts/companions/bishop_bubblegulp_3d/shelf.glb	7305				scenery/station.glb	5435	1
-brazier_knight_3d	The Brazier Knight	companion	boss/companion	packed	boss/companion	forge	1	0	1	0.789	forge=1		scenery/station.glb					scenery/station.glb	6194	0
-brood_heart_3d	The Brood Heart	companion	boss/companion	packed	boss/companion	nursery	1	0	1	0.683	nursery=1		scenery/attic.glb					scenery/attic.glb	37756	0
+brazier_knight_3d	The Brazier Knight	companion	boss/companion	GLB	in use	forge	1	0	1	0.789	forge=1		studies/astra/local-sculpts/companions/brazier_knight_3d/shelf.glb	6290				scenery/station.glb	6194	0
+brood_heart_3d	The Brood Heart	companion	boss/companion	GLB	in use	nursery	1	0	1	0.683	nursery=1		studies/astra/local-sculpts/companions/brood_heart_3d/shelf.glb	37972				scenery/attic.glb	37756	0
 brood_pod_3d	The Brood Heart · Larva Pod	companion	part	packed	part	nursery	1	0	1	0.184	nursery=1		scenery/attic.glb					scenery/attic.glb	12842	0
-chochin_3d	The Lanternbloom	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.527	curios=1		scenery/loop.glb					scenery/loop.glb	3478	0
-copycat_marcel_3d	Copycat Mirro	companion	boss/companion	packed	boss/companion	tricks	2	0	2	1.413	tricks=2		scenery/loop.glb					scenery/loop.glb	5726	0
-cutter_kites_3d	The Cutter Kites · Cyan Eye	companion	boss/companion	packed	boss/companion	island-skycity	1	0	1	0.577	island-skycity=1		scenery/station.glb					scenery/station.glb	748	1
-cutter_kites_twin_3d	The Cutter Kites · Violet Eye	companion	boss/companion	packed	boss/companion	kite	1	0	1	0.905	kite=1		scenery/station.glb					scenery/station.glb	748	1
+chochin_3d	The Lanternbloom	companion	boss/companion	GLB	in use	curios	1	0	1	0.527	curios=1		studies/astra/local-sculpts/companions/chochin_3d/shelf.glb	3874				scenery/loop.glb	3478	0
+copycat_marcel_3d	Copycat Mirro	companion	boss/companion	GLB	in use	tricks	2	0	2	1.413	tricks=2		studies/astra/local-sculpts/companions/copycat_marcel_3d/shelf.glb	6808				scenery/loop.glb	5726	0
+cutter_kites_3d	The Cutter Kites · Cyan Eye	companion	boss/companion	GLB	in use	island-skycity	1	0	1	0.577	island-skycity=1		studies/astra/local-sculpts/companions/cutter_kites_3d/shelf.glb	2678				scenery/station.glb	748	1
+cutter_kites_twin_3d	The Cutter Kites · Violet Eye	companion	boss/companion	GLB	in use	kite	1	0	1	0.905	kite=1		studies/astra/local-sculpts/companions/cutter_kites_twin_3d/shelf.glb	2678				scenery/station.glb	748	1
 drain_wyrm_3d	The Drain Wyrm · Head	companion	part	GLB	in use	front30	0	1	1	0.754	front30=1		studies/astra/local-sculpts/companions/drain_wyrm_3d/shelf.glb	2848				scenery/station.glb	2108	0
 drowned_bather_3d	The Drowned Bather	companion	boss/companion	packed	boss/companion	splash	1	1	2	0.817	splash=1,front16=1		scenery/station.glb					scenery/station.glb	11781	1
 four_phases_3d	The Four Phases	companion	boss/companion	packed	boss/companion	plush	1	1	2	0.738	plush=1,front12=1		scenery/loop.glb					scenery/loop.glb	4218	0
-frostbyte_3d	Frostbyte	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.833	icebox=1		scenery/station.glb					scenery/station.glb	4239	0
-harvester_3d	The Harvester	companion	boss/companion	packed	boss/companion	trial	3	0	3	1.123	trial=3		scenery/loop.glb					scenery/loop.glb	9975	0
+frostbyte_3d	Frostbyte	companion	boss/companion	GLB	in use	icebox	1	0	1	0.833	icebox=1		studies/astra/local-sculpts/companions/frostbyte_3d/shelf.glb	5019				scenery/station.glb	4239	0
+harvester_3d	The Harvester	companion	boss/companion	GLB	in use	trial	3	0	3	1.123	trial=3		studies/astra/local-sculpts/companions/harvester_3d/shelf.glb	11631				scenery/loop.glb	9975	0
 icebox_cubey_3d	Cubey	companion	boss/companion	packed	boss/companion	icebox	2	0	2	0.731	icebox=2		scenery/station.glb					scenery/station.glb	916	0
-icebox_gran_3d	Grandma Freezerburn	companion	boss/companion	packed	boss/companion	icebox	1	0	1	1.154	icebox=1		scenery/station.glb					scenery/station.glb	2402	1
+icebox_gran_3d	Grandma Freezerburn	companion	boss/companion	GLB	in use	icebox	1	0	1	1.154	icebox=1		studies/astra/local-sculpts/companions/icebox_gran_3d/shelf.glb	3330				scenery/station.glb	2402	1
 icebox_papa_3d	Papa Fridge	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.897	icebox=1		scenery/station.glb					scenery/station.glb	4679	0
-ion_gremlin_3d	The Ion Gremlin	companion	boss/companion	packed	boss/companion	signal	1	1	2	0.817	signal=1,front9=1		scenery/loop.glb					scenery/loop.glb	5066	0
-kiln_cantor_3d	The Kiln Warbler	companion	boss/companion	packed	boss/companion	forge	1	0	1	1.058	forge=1		scenery/station.glb					scenery/station.glb	5006	0
+ion_gremlin_3d	The Ion Gremlin	companion	boss/companion	GLB	in use	signal	1	1	2	0.817	signal=1,front9=1		studies/astra/local-sculpts/companions/ion_gremlin_3d/shelf.glb	5794				scenery/loop.glb	5066	0
+kiln_cantor_3d	The Kiln Warbler	companion	boss/companion	GLB	in use	forge	1	0	1	1.058	forge=1		studies/astra/local-sculpts/companions/kiln_cantor_3d/shelf.glb	5620				scenery/station.glb	5006	0
 lady_gloss_3d	Lady Gloss	companion	boss/companion	GLB	in use	vanity	1	0	1	0.816	vanity=1		studies/astra/local-sculpts/companions/lady_gloss_3d/shelf.glb	2984				scenery/attic.glb	2784	0
 lady_gloss_glass_3d	Lady Gloss · Reflection	companion	part	GLB	in use	vanity	1	0	1	0.522	vanity=1		studies/astra/local-sculpts/companions/lady_gloss_glass_3d/shelf.glb	4730				scenery/attic.glb	2784	0
-lucky_bull_3d	The Lucky Bull	companion	boss/companion	packed	boss/companion	replay	1	0	1	0.698	replay=1		scenery/loop.glb					scenery/loop.glb	5413	0
+lucky_bull_3d	The Lucky Bull	companion	boss/companion	GLB	in use	replay	1	0	1	0.698	replay=1		studies/astra/local-sculpts/companions/lucky_bull_3d/shelf.glb	5927				scenery/loop.glb	5413	0
 midas_jinn_3d	The Gilt Wraith	companion	boss/companion	packed	boss/companion	vaultgame	1	1	2	0.883	vaultgame=1,front44=1		scenery/attic.glb					scenery/attic.glb	12333	1
 mother_drain_3d	Little Mother Drain	companion	boss/companion	GLB	in use	bath	1	0	1	0.658	bath=1		studies/astra/local-sculpts/companions/mother_drain_3d/shelf.glb	6332				scenery/station.glb	6115	0
-ouroboros_engine_3d	The Tailbiter Engine	companion	boss/companion	packed	boss/companion	rally	3	0	2	0.694	rally=3		scenery/station.glb					scenery/station.glb	1690	0
-ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	companion	part	packed	part	rally	1	0	1	1.828	rally=1		scenery/station.glb					scenery/station.glb	2604	0
-ozeki_kappa_3d	The Brimdish Brawler	companion	boss/companion	packed	boss/companion	flick	1	0	1	0.489	flick=1		scenery/loop.glb					scenery/loop.glb	6801	0
-pallbearers_3d	The Pallbearers	companion	boss/companion	packed	boss/companion	market	1	0	1	0.926	market=1		scenery/attic.glb					scenery/attic.glb	9800	0
+ouroboros_engine_3d	The Tailbiter Engine	companion	boss/companion	GLB	in use	rally	3	0	2	0.694	rally=3		studies/astra/local-sculpts/companions/ouroboros_engine_3d/shelf.glb	1918				scenery/station.glb	1690	0
+ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	companion	part	GLB	in use	rally	1	0	1	1.828	rally=1		studies/astra/local-sculpts/companions/ouroboros_engine_rail_3d/shelf.glb	2664				scenery/station.glb	2604	0
+ozeki_kappa_3d	The Brimdish Brawler	companion	boss/companion	GLB	in use	flick	1	0	1	0.489	flick=1		studies/astra/local-sculpts/companions/ozeki_kappa_3d/shelf.glb	8298				scenery/loop.glb	6801	0
+pallbearers_3d	The Pallbearers	companion	boss/companion	GLB	in use	market	1	0	1	0.926	market=1		studies/astra/local-sculpts/companions/pallbearers_3d/shelf.glb	12540				scenery/attic.glb	9800	0
 pallbearers_coffin_3d	The Pallbearers · Seed Casket	companion	part	reserve	reserve		0	0	0	0									0	0
-plague_cherubs_3d	The Plague Puffs	companion	boss/companion	packed	boss/companion	market	1	0	1	0.387	market=1		scenery/attic.glb					scenery/attic.glb	3190	1
-pompom_pyra_3d	Pom-Pom Pyra	companion	boss/companion	packed	boss/companion	flick	1	0	1	0.466	flick=1		scenery/loop.glb					scenery/loop.glb	5672	0
+plague_cherubs_3d	The Plague Puffs	companion	boss/companion	GLB	in use	market	1	0	1	0.387	market=1		studies/astra/local-sculpts/companions/plague_cherubs_3d/shelf.glb	4947				scenery/attic.glb	3190	1
+pompom_pyra_3d	Pom-Pom Pyra	companion	boss/companion	GLB	in use	flick	1	0	1	0.466	flick=1		studies/astra/local-sculpts/companions/pompom_pyra_3d/shelf.glb	6314				scenery/loop.glb	5672	0
 proprietress_3d	The Proprietress	companion	boss/companion	GLB	in use	bath	1	0	1	0.971	bath=1		studies/astra/local-sculpts/companions/proprietress_3d/shelf.glb	17654				scenery/station.glb	15982	0
-ronin_rewind_3d	Rogue Rewind	companion	boss/companion	packed	boss/companion	trial	3	0	3	1.003	trial=3		scenery/loop.glb					scenery/loop.glb	6739	0
+ronin_rewind_3d	Rogue Rewind	companion	boss/companion	GLB	in use	trial	3	0	3	1.003	trial=3		studies/astra/local-sculpts/companions/ronin_rewind_3d/shelf.glb	7594				scenery/loop.glb	6739	0
 ser_aurelian_3d	Ser Aurelian, the Half-Gilt Duelist	companion	boss/companion	GLB	in use	rampart	2	0	2	0.818	rampart=2		studies/astra/local-sculpts/companions/ser_aurelian_3d/shelf.glb	4384				scenery/loop.glb	4112	0
 sever_3d	Sever	companion	boss/companion	GLB	in use	divers	1	0	1	0.974	divers=1		studies/astra/local-sculpts/companions/sever_3d/shelf.glb	3313				scenery/loop.glb	2536	0
 siphon_3d	Siphon	companion	boss/companion	packed	boss/companion	divers	1	0	1	0.771	divers=1		scenery/loop.glb					scenery/loop.glb	2400	1
 snowglobe_oracle_3d	The Frostglass Oracle	companion	boss/companion	GLB	in use	icebox	1	0	1	0.76	icebox=1		studies/astra/local-sculpts/companions/snowglobe_oracle_3d/shelf.glb	10840				scenery/station.glb	6873	1
-sphinxrechaun_3d	The Riddlehoard	companion	boss/companion	packed	boss/companion	decoder	1	0	1	0.396	decoder=1		scenery/attic.glb					scenery/attic.glb	9722	0
+sphinxrechaun_3d	The Riddlehoard	companion	boss/companion	GLB	in use	decoder	1	0	1	0.396	decoder=1		studies/astra/local-sculpts/companions/sphinxrechaun_3d/shelf.glb	11709				scenery/attic.glb	9722	0
 sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	companion	part	packed	part	decoder	1	0	1	0.426	decoder=1		scenery/attic.glb					scenery/attic.glb	1314	0
-spore_abbot_3d	The Spore Elder	companion	boss/companion	packed	boss/companion	paper	1	0	1	0.544	paper=1		scenery/station.glb					scenery/station.glb	6611	0
+spore_abbot_3d	The Spore Elder	companion	boss/companion	GLB	in use	paper	1	0	1	0.544	paper=1		studies/astra/local-sculpts/companions/spore_abbot_3d/shelf.glb	7377				scenery/station.glb	6611	0
 the_soak_3d	The Soak	companion	boss/companion	GLB	in use	bath	1	0	1	0.575	bath=1		studies/astra/local-sculpts/companions/the_soak_3d_trill/shelf.glb	7229				scenery/station.glb	4587	1
 tide_contessa_3d	The Tide Countess	companion	boss/companion	GLB	in use	vanity	1	0	1	0.691	vanity=1		studies/astra/local-sculpts/companions/tide_contessa_3d/shelf.glb	8683				scenery/attic.glb	8430	0
-widow_cake_3d	The Widow Cake	companion	boss/companion	packed	boss/companion	witching	1	0	1	0.595	witching=1		scenery/loop.glb					scenery/loop.glb	12964	0
+widow_cake_3d	The Widow Cake	companion	boss/companion	GLB	in use	witching	1	0	1	0.595	witching=1		studies/astra/local-sculpts/companions/widow_cake_3d/shelf.glb	15201				scenery/loop.glb	12964	0
 widow_cake_wheel_3d	The Widow Cake · Rolling Tier	companion	part	reserve	reserve		0	0	0	0									0	0
-zip_zephyr_3d	Zip Zephyr	companion	boss/companion	packed	boss/companion	kite	1	0	1	0.679	kite=1		scenery/station.glb					scenery/station.glb	3519	0
+zip_zephyr_3d	Zip Zephyr	companion	boss/companion	GLB	in use	kite	1	0	1	0.679	kite=1		studies/astra/local-sculpts/companions/zip_zephyr_3d/shelf.glb	4098				scenery/station.glb	3519	0
