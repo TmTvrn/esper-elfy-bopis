@@ -141,7 +141,7 @@ for(const task of queue.tasks){
 }
 for(const paper of surfaceSeries){
   const parent=queue.tasks.find(t=>t.id===paper.parent)
-  const title=parent.title.split(' · ')[0]+' · '+paper.application
+  const title=parent?parent.title.split(' · ')[0]+' · '+paper.application:paper.application
   plates.push({...paper,id:'surfaces/'+paper.slug,title,studio:'Neon',section:'Second prints · '+paper.board})
 }
 assert(plates.some(p=>p.id),'Refresh coordination/vendor/queue/build.mjs with the production trees present first.')

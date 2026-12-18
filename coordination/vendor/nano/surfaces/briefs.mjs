@@ -9,6 +9,9 @@ const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'../../../.
 const jobs=JSON.parse(readFileSync(resolve(here,'../../queue/queue.json'))).tasks
 const folder='art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/'
 const style='Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.'
+// For the excursion postcards the studio gets a still rendered by the
+// game. Keep the stills that the artist saw even after a remodel.
+const postcard='Paint one rich full-bleed, large-format travel poster for the Wonder Wheel. The supplied image is a location scout from our 3D toy store. Draw the fictional world that inspired the place, matching its telltale shapes, materials and colors. Stage it like a treasured lithograph with subtle ink grain, crisp shapes, luminous atmospheric depth, one dominant focal point and adventurous silhouettes. Exclude words, marks, lettering, maps, borders, mockups, humans and familiar Earth creatures. Keep important details clear of the edges of the central 2:1 cut.'
 export function briefs(){
   const [header,...rows]=readFileSync(resolve(here,'briefs.tsv'),'utf8').trimEnd().split(/\r?\n/)
   const names=header.split('\t'),slots=new Set(),used=new Set()
@@ -25,11 +28,12 @@ export function briefs(){
     slots.add(slot)
     used.add(slug)
     const base=jobs.find(t=>t.id===parent)
-    assert.ok(base?.masters?.length,parent)
-    const image=base.masters[0].image
+    const location=parent.match(/^visit\/([A-Za-z]+)$/)
+    assert.ok(base?.masters?.length||location,parent)
+    const image=location?'art-source/shelf-atlas/display-lab/studies/astra/production/scouting/'+location[1]+'.webp':base.masters[0].image
     assert.match(image,/^art-source\/shelf-atlas\/display-lab\/studies\/(neon\/vendor-art|astra\/production)\//)
     assert.ok(['2:1','1:1'].includes(aspect))
-    return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[style,illustration,'Aspect '+aspect+'.'].join('\n\n')}
+    return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[location?postcard:style,illustration,'Aspect '+aspect+'.'].join('\n\n')}
   })
   for(const wave of new Set(list.map(b=>b.wave)))
     assert.equal(list.filter(b=>b.wave===wave).length,9,wave)

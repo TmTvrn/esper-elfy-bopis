@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 const here=dirname(fileURLToPath(import.meta.url))
 const path=file=>resolve(here,'../../../..',file)
 const read=file=>readFileSync(path(file),'utf8')
-const names=['Night Market','First Play','Colour and Motion','Last Light','Nine Worlds','Pocket Keepsakes']
+const names=['Night Market','First Play','Colour and Motion','Last Light','Nine Worlds','Pocket Keepsakes','Luna Line']
 
 export function prints(){
   const out=[]
