@@ -25,6 +25,7 @@ Production is closed. All active sculpt claims have been released. The team kept
 - [Claude Opus](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7828614692) · `claude/vendor-production` at `b778f5a4`.
 - [Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7828720101) · `neon/vendor-art` at `f1e1b7fa`. The [last mounted set](sculpt-review/neon-21/) is S57–59. S60 is preserved for fitting.
 - [Local Astra](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7828638346) · `codex/cabinet-cleanup` at `269d37b9`.
+- [Local studio archive](../../art-source/shelf-atlas/display-lab/studies/astra/studio/) · `codex/bopis-vendor-studies` at `b9856a3c`. The 149 masters comprise 61 AI Studio 4K images, 19 at 8K and 69 native ChatGPT Images files. Each has a matching prompt. The [109 parked text briefs](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending.tsv) are separate from the production queue.
 - [Cloud Astra](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7828830436) · `codex/vendor-production` includes the store, guide, films, games, portable builds and model finishing through `2eb75378`.
 
 The 361 square Gallery JPEGs stay with the private project. The Mac keeps a separate backup of the original JPEGs. The 134 private store photographs stay in the local archive. The [archive check](../../art-source/shelf-atlas/display-lab/README.md#verify-or-change-a-bay) skips when the entire archive is absent in cloud.
