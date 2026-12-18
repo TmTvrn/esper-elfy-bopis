@@ -42,6 +42,8 @@ Keepsake mode (--keepsake; automatic for waves 05 Nine Worlds and 06 Pocket Keep
   05 wide scenes: plate.png = plate-textfree.png = the centred 2:1 crop at native px, full width.
   06 squares: plate.png = the full square at native px; round.png = a 90 % diameter circle with alpha outside
   (anti-aliased). No lockup, type or packaging. plate.json records the scene/collectible pair id.
+Postcard mode (--postcard; automatic for wave 07 Luna Line): plate.png = plate-textfree.png = the text-free 2:1
+  crop at native px, preview.webp (512 px wide) and plate.json. No atlas, lockup or proof; the card back is Astra's.
 Sizes come from the parent's N7 flat (derivatives/flats/n7/<parent>/ dieline json) when it has one:
 round uses the jar or can diameter, band the label circumference and height, fold and panel the
 label height or carton front. Otherwise a per-template default. Needs Pillow, numpy and cairosvg.
@@ -610,9 +612,11 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     json.dump(rec, open(os.path.join(out, 'plate.json'), 'w'), indent=1, ensure_ascii=False)
     print(f'{slug}: {tpl} {W:g}x{H:g} mm, faces {list(uv)}, pairing {os.path.basename(pair) if pair else None} -> {out}')
     return rec
-
-
 KEEPSAKE_WAVES = ('05-', '06-')   # Nine Worlds scenes and Pocket Keepsakes (Astra 00:17)
+
+PREVIEW_PX = 512   # postcard game preview width
+POSTCARD_WAVES = ('07-',)   # Luna Line postcards (Astra): text-free 2:1 art, small game preview, receipt; the card back is Astra's
+PREVIEW_PX = 512   # Nine Worlds scenes and Pocket Keepsakes (Astra 00:17)
 KEEPSAKE_MM = {'wide': (240, 120), 'square': (60, 60)}   # provisional game mm, no parent flat
 ROUND_FRAC = 0.90    # round cutout diameter as a fraction of the square side
 SAFE_FRAC = 0.78     # Neon's brief: subject inside the centred 78 % circle
@@ -630,7 +634,7 @@ def keepsake_pair(B, row):
 
 
 def build_keepsake(slug, master, master_file=None, branch='neon/vendor-art', commit=None, briefs_path=None, out=None,
-                   stand_in=False, size=None, regen=None, role=None):
+                   stand_in=False, size=None, regen=None, role=None, postcard=False):
     """Astra 00:17: text-free 2:1 art for 05 scenes; a full square plus a round cutout (90 % diameter, alpha
     outside) for 06 collectibles. No typography, lockup or overlaid packaging. Pixels come straight from the
     master (crop only; the round alpha is the only change), so nothing is resampled or upscaled."""
@@ -648,6 +652,8 @@ def build_keepsake(slug, master, master_file=None, branch='neon/vendor-art', com
     iw, ih = src.size
     a_w, a_h = [float(v) for v in row['aspect'].split(':')]
     kind = 'square' if abs(a_w / a_h - 1) < 0.01 else 'wide'
+    if postcard and kind != 'wide':
+        raise SystemExit(f'{slug}: postcard mode expects a 2:1 brief, got {row["aspect"]}')
     W, H = ([float(v) for v in size.split('x')] if size else KEEPSAKE_MM[kind]); dsrc = '--size' if size else 'keepsake default'
     if kind == 'wide':
         H = W * a_h / a_w if not size else H
@@ -668,6 +674,8 @@ def build_keepsake(slug, master, master_file=None, branch='neon/vendor-art', com
         if os.path.exists(os.path.join(out, old)):
             os.remove(os.path.join(out, old))
     rnd = None
+    if postcard:
+        return _postcard_finish(slug, row, master, mfile, branch, commit, out, stand_in, regen, role, plate, crop_px, rule, W, H, iw, ih, dsrc)
     if kind == 'square':
         d = ROUND_FRAC * cw; ss = 4   # anti-aliased edge: 4x supersampled coverage
         n = int(math.ceil(d)); off = (cw - n) // 2
@@ -780,6 +788,42 @@ def build_keepsake(slug, master, master_file=None, branch='neon/vendor-art', com
     return rec
 
 
+def _postcard_finish(slug, row, master, mfile, branch, commit, out, stand_in, regen, role, plate, crop_px, rule, W, H, iw, ih, dsrc):
+    """Postcards: the text-free 2:1 plate (already written), a small game preview WebP and the record. No atlas,
+    lockup, round or proof; the captioned card back is Astra's."""
+    cw, ch = plate.size
+    for old in ('atlas.png', 'atlas.json', 'round.png', 'proof.jpg', 'plate-game.webp', 'plate-game-512.webp', 'plate-game.png',
+                'plate-game.pm.webp', 'plate-game.json'):
+        if os.path.exists(os.path.join(out, old)):
+            os.remove(os.path.join(out, old))
+    pw = min(PREVIEW_PX, cw); ph = round(pw * ch / cw)
+    prev = plate.resize((pw, ph), Image.LANCZOS) if pw < cw else plate.copy()
+    prev.save(os.path.join(out, 'preview.webp'), 'WEBP', quality=88, method=4)
+    ext = os.path.splitext(mfile)[1].lower() or '.jpg'
+    uncut = os.path.join(out, f'master-uncut{ext}')
+    shutil.copyfile(mfile, uncut)
+    assert sha(uncut) == sha(mfile)
+    commit = commit or git('rev-parse', f'origin/{branch}') or None
+    status = 'stand-in' if stand_in else 'ready'
+    rec = {'slug': slug, 'status': status, 'mode': 'postcard', 'brief': row, 'parent_job': row['parent'], 'template': 'postcard-front',
+           'size_mm': [W, H], 'size_provisional': True, 'size_source': dsrc,
+           'master': {'path': master, 'branch': branch, 'commit': commit, 'sha256': sha(mfile), 'pixels': [iw, ih]},
+           'master_uncut': {'path': f'{os.path.relpath(out, REPO)}/master-uncut{ext}', 'sha256': sha(uncut),
+                            'note': 'byte-identical copy of the master as committed on ' + branch},
+           'plate_px': [cw, ch], 'px_per_mm': [round(cw / W, 4), round(ch / H, 4)], 'plate_crop_px': crop_px,
+           'plate_note': f'pixel crop of the master {crop_px} (x, y, w, h), no resampling; {rule}',
+           'preview': {'path': 'preview.webp', 'px': [pw, ph], 'webp_quality': 88, 'game_atlas': False,
+                       'note': 'small game preview, downscaled from plate.png'},
+           'card_back': 'Astra (captioned back); not made here', 'typography': 'none', 'pairing': None, 'role': role,
+           'neon': neon_meta(mfile, master), 'regenerate': regen,
+           'outputs': {'plate.png / plate-textfree.png': f'{cw}x{ch} px at source resolution, identical, text-free',
+                       'preview.webp': f'{pw}x{ph} game preview', f'master-uncut{ext}': 'byte-identical master'},
+           'tool': f'{VPR}/tools/surface_plate.py', 'made': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    json.dump(rec, open(os.path.join(out, 'plate.json'), 'w'), indent=1, ensure_ascii=False)
+    print(f'{slug}: postcard {cw}x{ch} px, preview {pw}x{ph} -> {out}')
+    return rec
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('slug'); ap.add_argument('--master', required=True); ap.add_argument('--master-file')
@@ -793,15 +837,20 @@ def main(argv=None):
     ap.add_argument('--fields', choices=['rect', 'round'], default='rect', help='pair: rectangular fields or separate round seals')
     ap.add_argument('--keepsake', action='store_true',
                     help='text-free 2:1 scene or square + 90 %% round cutout, no lockup (automatic for waves 05 and 06)')
+    ap.add_argument('--postcard', action='store_true',
+                    help='text-free 2:1 front at native px + small preview.webp, no atlas or lockup (automatic for wave 07)')
     a = ap.parse_args(argv)
     if a.stand_in and not a.out:
         ap.error('--stand-in needs a scratch --out (stand-ins never go in derivatives/)')
-    if a.keepsake or briefs(a.briefs).get(a.slug, {}).get('wave', '').startswith(KEEPSAKE_WAVES):
-        regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} --keepsake --master {a.master} --branch {a.branch}'
+    wave = briefs(a.briefs).get(a.slug, {}).get('wave', '')
+    postcard = a.postcard or wave.startswith(POSTCARD_WAVES)
+    if postcard or a.keepsake or wave.startswith(KEEPSAKE_WAVES):
+        flag = '--postcard' if postcard else '--keepsake'
+        regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} {flag} --master {a.master} --branch {a.branch}'
                  + (f' --commit {a.commit}' if a.commit else '') + (f' --size {a.size}' if a.size else '')
                  + (f' --role "{a.role}"' if a.role else '')
                  + (' --master-file <checkout of ' + a.branch + '>/' + a.master if a.master_file else ''))
-        build_keepsake(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size, regen, a.role)
+        build_keepsake(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size, regen, a.role, postcard)
         return
     regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} --master {a.master} --branch {a.branch}'
              + (f' --commit {a.commit}' if a.commit else '') + (f' --size {a.size}' if a.size else '')

@@ -97,11 +97,27 @@ def layout_sheet1(job, spec, assort, titles):
     desc = DESCRIPTORS.get(job)
     dcap = 9.0; capd = B.cap_ratio(B.FONT_D)
     desc_w = B.text_width_mm(desc[0], B.FONT_D, dcap / capd, 0.06) if desc else 0
+    wm = B.WORDMARKS.get(job)
+    if wm:   # Astra 00:33: the mark spells the brand; show it alone with its capitals at the cap target
+        m = B.wordmark_metrics(logo, wm); x0, y0, x1, y1 = m['ink_bbox_px']; r = (y1 - y0) / m['cap_px']
+        ink_h = min(cap * r, H - 2 * PAD)
+        ink_w = ink_h * (x1 - x0) / (y1 - y0); room = avail_w - ((PAD + desc_w) if desc else 0)
+        if ink_w > room:
+            ink_h *= room / ink_w; ink_w = room
+        tot = ink_w + ((PAD + desc_w) if desc else 0); xs = PAD + (avail_w - tot) / 2
+        ix, iy, iw_, ih_, _ = B.place_ink(m, xs, (H - ink_h) / 2, ink_h)
+        items = [('image', logo, ix, iy, iw_, ih_)]
+        info = {'layout': 'wordmark alone, centred left of the price zone', 'treatment': B.T_WORDMARK,
+                'cap_mm': round(ink_h / r, 1), 'name': None, 'logo': logo, 'wordmark': m}
+        if desc:
+            items.append(('text', desc[0], xs + ink_w + PAD, H / 2 + ink_h / 2, dcap / capd, 600, ink, {'id': 'descriptor'}))
+            info.update(descriptor=desc[0], descriptor_source=desc[1], descriptor_cap_mm=dcap)
+        return items, bg, info
     if mw + PAD + text_w(c) + ((PAD + desc_w) if desc else 0) <= avail_w:
         tot = mw + PAD + text_w(c) + ((PAD + desc_w) if desc else 0)
         x0 = PAD + (avail_w - tot) / 2
         items = [('image', logo, x0, (H - mh) / 2, mw, mh), ('text', name, x0 + mw + PAD, H / 2 + c / 2, c / capk, 800, ink, {})]
-        info = {'layout': 'mark left of the name', 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
+        info = {'layout': 'mark left of the name', 'treatment': B.T_ICON, 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
         if desc:
             items.append(('text', desc[0], x0 + mw + PAD + text_w(c) + PAD, H / 2 + c / 2, dcap / capd, 600, ink, {'id': 'descriptor'}))
             info.update(descriptor=desc[0], descriptor_source=desc[1], descriptor_cap_mm=dcap)
@@ -114,7 +130,7 @@ def layout_sheet1(job, spec, assort, titles):
                 mh = min(H - 2 * PAD, mw * lh / lw); mw = mh * lw / lh
                 x0 = PAD + (avail_w - (mw + PAD + text_w(c))) / 2
                 items = [('image', logo, x0, (H - mh) / 2, mw, mh), ('text', name, x0 + mw + PAD, H / 2 + c / 2, c / capk, 800, ink, {})]
-                return items, bg, {'layout': 'mark left of the name (badge)', 'cap_mm': c, 'name': name, 'logo': logo}
+                return items, bg, {'layout': 'mark left of the name (badge)', 'treatment': B.T_ICON, 'cap_mm': c, 'name': name, 'logo': logo}
     # 2. pictogram above the name
     c = min(cap, (H - 3 * PAD) * 0.5)
     mh = H - 3 * PAD - c; mw = min(mh * lw / lh, avail_w); mh = mw * lh / lw
@@ -123,7 +139,7 @@ def layout_sheet1(job, spec, assort, titles):
     mh = min(H - 3 * PAD - c, mw * lh / lw); mw = mh * lw / lh
     cx = PAD + avail_w / 2
     items = [('image', logo, cx - mw / 2, PAD, mw, mh), ('text', name, cx, H - PAD, c / capk, 800, ink, {'anchor': 'middle'})]
-    return items, bg, {'layout': 'pictogram above the name (narrow rail)', 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
+    return items, bg, {'layout': 'pictogram above the name (narrow rail)', 'treatment': B.T_ICON, 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
 
 
 def layout_sheet2(job, assort):
@@ -140,7 +156,7 @@ def layout_sheet2(job, assort):
     else:
         bg = '#1d2430' if B.luminance_of(lock) > 185 else '#fbf6ec'
     items = [('image', lock, PAD + (avail_w - mw) / 2, (H - mh) / 2, mw, mh)]
-    return items, bg, {'layout': 'small lockup, centred left of the price zone', 'lockup_mm': [round(mw, 1), round(mh, 1)],
+    return items, bg, {'layout': 'small lockup, centred left of the price zone', 'treatment': 'small lockup alone (no typed name)', 'lockup_mm': [round(mw, 1), round(mh, 1)],
                        'name': assort[job]['brand'].upper(), 'logo': lock, 'lockup_source': src}, (W, H, price_w, note)
 
 
@@ -207,7 +223,8 @@ def main(argv=None):
             if sheet_name == 'game-sheet-2k':
                 W, H, price_w, cap, note = SHEET1[job]
                 items, bg, info = layout_sheet1(job, SHEET1[job], assort, titles)
-                text_src = 'derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg); mark = derivatives/faces original, unaltered'
+                text_src = ('none typed: the original wordmark carries the name, unaltered' if info.get('name') is None else
+                            'derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg); mark = derivatives/faces original, unaltered')
             else:
                 items, bg, info, (W, H, price_w, note) = layout_sheet2(job, assort)
                 text_src = f'lettering inside the lockup: {info["lockup_source"]}'
@@ -225,7 +242,7 @@ def main(argv=None):
             r.pop('png_abs')
         json.dump({'title': title, 'status': 'ready', 'sheet': {'png': B.rel(png), 'webp': B.rel(wp), 'size_px': [2048, 2048],
                    'px_per_mm': round(s, 4), 'mm_per_px': round(1 / s, 4), 'ruler': 'top, mm'},
-                   'rules': 'Astra issue #1 23:21 and 23:28: group facings of one SKU under one sign, never span another brand, pictogram above the name on narrow rails, prices separate (empty dashed price zone), 35 mm caps on the roomier shelves, original printed marks unaltered',
+                   'rules': 'Astra issue #1 00:33: a mark that is itself a wordmark appears alone at the cap target, never followed by the typed name; icons keep icon + one name. 23:21 and 23:28: group facings of one SKU under one sign, never span another brand, pictogram above the name on narrow rails, prices separate (empty dashed price zone), 35 mm caps on the roomier shelves, original printed marks unaltered',
                    'masters': 'the 40 mm studies in derivatives/shelf/n7/strip-labels/ stay the masters', 'cells': recs,
                    'tool': f'{B.VPR}/tools/workers/strip-labels/game.py', 'regenerate': f'python {B.VPR}/tools/workers/strip-labels/game.py'},
                   open(os.path.join(OUT, f'{sheet_name}.json'), 'w'), indent=1, ensure_ascii=False)

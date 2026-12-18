@@ -1,0 +1,95 @@
+{
+ "slug": "aftertone",
+ "status": "ready",
+ "mode": "keepsake",
+ "keepsake_kind": "square",
+ "pair": {
+  "id": "worlds-keepsakes-05",
+  "scene": "quiet-side",
+  "collectible": "aftertone",
+  "parent": "retail/core-pulse-duet",
+  "lane": "5"
+ },
+ "brief": {
+  "wave": "06-keepsakes",
+  "lane": "5",
+  "slug": "aftertone",
+  "parent": "retail/core-pulse-duet",
+  "aspect": "1:1",
+  "application": "Core Pulse tuning pin",
+  "illustration": "One diagonal double-ended wand pin from the reference. Copper grip, yellow and mint jewel ends, violet crystal bell hung from a tiny hinged link at the midpoint. A single luminous arc seems to emerge from one end and disappear into the other. On rich midnight blue, centered within a 78 percent circle. Strong graphic outlines and delicate gleams."
+ },
+ "parent_job": "retail/core-pulse-duet",
+ "template": "keepsake-square",
+ "size_mm": [
+  60,
+  60
+ ],
+ "size_provisional": true,
+ "size_source": "keepsake default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/aftertone/aftertone.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f",
+  "sha256": "3749eb4237f142ef8340b96e5254641fd7fec173101d3db18cab2f633a14dc19",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/aftertone/master-uncut.jpg",
+  "sha256": "3749eb4237f142ef8340b96e5254641fd7fec173101d3db18cab2f633a14dc19",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
+ "plate_px": [
+  1024,
+  1024
+ ],
+ "px_per_mm": [
+  17.0667,
+  17.0667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  1024,
+  1024
+ ],
+ "plate_note": "pixel crop of the master [0, 0, 1024, 1024] (x, y, w, h), no resampling; full square",
+ "round": {
+  "path": "round.png",
+  "px": [
+   922,
+   922
+  ],
+  "diameter_px": 921.6,
+  "diameter_frac_of_side": 0.9,
+  "crop_in_plate_px": [
+   51,
+   51,
+   922,
+   922
+  ],
+  "diameter_mm": 54.0,
+  "edge": "anti-aliased, 4x4 supersampled coverage; alpha 0 outside the circle"
+ },
+ "subject_safe_circle_frac": 0.78,
+ "role": null,
+ "typography": "none (Astra 00:17: no typography or overlaid packaging)",
+ "pairing": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/06-keepsakes/aftertone/aftertone.jpg",
+ "neon": null,
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py aftertone --keepsake --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/aftertone/aftertone.jpg --branch neon/vendor-art --commit 5f63175a4f31dec5db5ccdacfa97c9a5bf35a96f --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/06-keepsakes/aftertone/aftertone.jpg",
+ "outputs": {
+  "plate.png / plate-textfree.png": "1024x1024 px at source resolution, identical, no lettering",
+  "round.png": "922 px circle, 90% of the side, alpha outside",
+  "plate.svg": "art (linked master, clip only), guide (78 % safe circle), cut",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), face round",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px game texture",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "master-uncut.jpg": "byte-identical master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:34:40Z"
+}

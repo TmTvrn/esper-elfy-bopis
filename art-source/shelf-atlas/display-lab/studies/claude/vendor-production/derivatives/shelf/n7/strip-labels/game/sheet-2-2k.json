@@ -12,7 +12,7 @@
   "mm_per_px": 0.4717,
   "ruler": "top, mm"
  },
- "rules": "Astra issue #1 23:21 and 23:28: group facings of one SKU under one sign, never span another brand, pictogram above the name on narrow rails, prices separate (empty dashed price zone), 35 mm caps on the roomier shelves, original printed marks unaltered",
+ "rules": "Astra issue #1 00:33: a mark that is itself a wordmark appears alone at the cap target, never followed by the typed name; icons keep icon + one name. 23:21 and 23:28: group facings of one SKU under one sign, never span another brand, pictogram above the name on narrow rails, prices separate (empty dashed price zone), 35 mm caps on the roomier shelves, original printed marks unaltered",
  "masters": "the 40 mm studies in derivatives/shelf/n7/strip-labels/ stay the masters",
  "cells": [
   {
@@ -37,6 +37,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     181.8,
     88.0
@@ -84,6 +85,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     308.7,
     88.0
@@ -131,6 +133,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     412.8,
     88.0
@@ -178,6 +181,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     115.1,
     88.0
@@ -225,6 +229,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     134.3,
     88.0
@@ -272,6 +277,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     140.6,
     88.0
@@ -319,6 +325,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     271.0,
     88.0
@@ -366,6 +373,7 @@
     92
    ],
    "layout": "small lockup, centred left of the price zone",
+   "treatment": "small lockup alone (no typed name)",
    "lockup_mm": [
     348.0,
     88.0
