@@ -372,7 +372,7 @@ bulwark_3d	The Bulwark	companion	boss/companion	packed	boss/companion	robotShop	
 captain_sump_3d	Captain Sump	companion	boss/companion	packed	boss/companion	divers	1	0	1	0.733	divers=1		scenery/loop.glb					scenery/loop.glb	6288	0
 cerebrax_3d	The Magnificent Cerebrax	companion	boss/companion	packed	boss/companion	trial	3	1	4	1.313	front35=1,trial=3		scenery/loop.glb					scenery/loop.glb	14917	1
 clerk_of_rime_3d	The Clerk of Rime	companion	boss/companion	packed	boss/companion	frostfire	1	0	1	0.902	frostfire=1		scenery/station.glb					scenery/station.glb	12388	0
-eclipse_heart_3d	The Eclipse Heart	companion	boss/companion	packed	boss/companion	starclock	2	0	2	0.585	starclock=2		scenery/attic.glb					scenery/attic.glb	6972	0
+eclipse_heart_3d	The Eclipse Heart	companion	boss/companion	GLB	in use	starclock	2	0	2	0.585	starclock=2		studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb	10943				scenery/attic.glb	6972	0
 el_dorado_3d	The Molten Minstrel	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.352	orchestraKits=1		scenery/station.glb					scenery/station.glb	5572	0
 el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	companion	part	packed	part	orchestraKits	1	1	2	0.469	orchestraKits=1,front8=1		scenery/attic.glb					scenery/attic.glb	1284	0
 gale_warden_3d	The Gale Warden	companion	boss/companion	packed	boss/companion	island-skycity	1	0	1	0.754	island-skycity=1		scenery/station.glb					scenery/station.glb	8270	0
@@ -388,9 +388,9 @@ madame_perigee_3d	Madame Perigee, the Astrolabe Witch	companion	boss/companion	p
 madame_vesper_3d	Madame Vesper	companion	boss/companion	packed	boss/companion	replay	1	0	1	0.808	replay=1		scenery/loop.glb					scenery/loop.glb	7322	0
 maestro_ohm_3d	Conductor Ohm	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.984	orchestraKits=1		scenery/station.glb					scenery/station.glb	9420	0
 molting_saint_3d	The Molting Monarch	companion	boss/companion	packed	boss/companion	curios	2	0	2	1.744	curios=2		scenery/loop.glb					scenery/loop.glb	11716	0
-pilot_quib_3d	Pilot Quib	companion	boss/companion	packed	boss/companion	front24	1	1	2	0.521	robotShop=1,front24=1		scenery/loop.glb					scenery/loop.glb	4417	1
+pilot_quib_3d	Pilot Quib	companion	boss/companion	GLB	in use	front24	1	1	2	0.521	robotShop=1,front24=1		studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb	3659				scenery/loop.glb	4417	1
 quakewright_3d	The Quakewright	companion	boss/companion	packed	boss/companion	quarry	1	1	2	0.746	quarry=1,front22=1		scenery/station.glb					scenery/station.glb	7166	0
-saint_rime_3d	Elder Rime	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.379	icebox=1		scenery/station.glb					scenery/station.glb	6102	0
+saint_rime_3d	Elder Rime	companion	boss/companion	GLB	in use	icebox	1	0	1	0.379	icebox=1		studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb	9226				scenery/station.glb	6102	0
 sclera_magus_3d	The Sclera Seer	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.549	curios=1		scenery/loop.glb					scenery/loop.glb	6113	0
 scrivener_3d	The Scrivener	companion	boss/companion	packed	boss/companion	paper	1	0	1	1.174	paper=1		scenery/station.glb					scenery/station.glb	7312	0
 sommelier_3d	The Decanter	companion	boss/companion	packed	boss/companion	bake	1	1	2	1.119	bake=1,front47=1		scenery/attic.glb					scenery/attic.glb	10422	0
@@ -444,11 +444,11 @@ ronin_rewind_3d	Rogue Rewind	companion	boss/companion	packed	boss/companion	tria
 ser_aurelian_3d	Ser Aurelian, the Half-Gilt Duelist	companion	boss/companion	packed	boss/companion	rampart	2	0	2	0.818	rampart=2		scenery/loop.glb					scenery/loop.glb	4112	0
 sever_3d	Sever	companion	boss/companion	packed	boss/companion	divers	1	0	1	0.974	divers=1		scenery/loop.glb					scenery/loop.glb	2536	0
 siphon_3d	Siphon	companion	boss/companion	packed	boss/companion	divers	1	0	1	0.771	divers=1		scenery/loop.glb					scenery/loop.glb	2400	1
-snowglobe_oracle_3d	The Frostglass Oracle	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.76	icebox=1		scenery/station.glb					scenery/station.glb	6873	1
+snowglobe_oracle_3d	The Frostglass Oracle	companion	boss/companion	GLB	in use	icebox	1	0	1	0.76	icebox=1		studies/astra/local-sculpts/companions/snowglobe_oracle_3d/shelf.glb	10840				scenery/station.glb	6873	1
 sphinxrechaun_3d	The Riddlehoard	companion	boss/companion	packed	boss/companion	decoder	1	0	1	0.396	decoder=1		scenery/attic.glb					scenery/attic.glb	9722	0
 sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	companion	part	packed	part	decoder	1	0	1	0.426	decoder=1		scenery/attic.glb					scenery/attic.glb	1314	0
 spore_abbot_3d	The Spore Elder	companion	boss/companion	packed	boss/companion	paper	1	0	1	0.544	paper=1		scenery/station.glb					scenery/station.glb	6611	0
-the_soak_3d	The Soak	companion	boss/companion	packed	boss/companion	bath	1	0	1	0.575	bath=1		scenery/station.glb					scenery/station.glb	4587	1
+the_soak_3d	The Soak	companion	boss/companion	GLB	in use	bath	1	0	1	0.575	bath=1		studies/astra/local-sculpts/companions/the_soak_3d/shelf.glb	7821				scenery/station.glb	4587	1
 tide_contessa_3d	The Tide Countess	companion	boss/companion	packed	boss/companion	vanity	1	0	1	0.691	vanity=1		scenery/attic.glb					scenery/attic.glb	8430	0
 widow_cake_3d	The Widow Cake	companion	boss/companion	packed	boss/companion	witching	1	0	1	0.595	witching=1		scenery/loop.glb					scenery/loop.glb	12964	0
 widow_cake_wheel_3d	The Widow Cake · Rolling Tier	companion	part	reserve	reserve		0	0	0	0									0	0

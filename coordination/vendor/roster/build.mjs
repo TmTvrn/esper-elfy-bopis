@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { casting } from '../../../art-source/shelf-atlas/display-lab/tools/casting.mjs'
 import { toyHomes } from '../../../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs'
+import { companionCasts } from '../../../art-source/shelf-atlas/display-lab/floor/companion-casts.js'
 import { packs } from '../../../art-source/shelf-atlas/display-lab/floor/cast-packs.js'
 import { inRoster } from '../../../art-source/shelf-atlas/display-lab/floor/pickable.js'
 import { cabinetPair, approved, studyPath } from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
@@ -100,6 +101,15 @@ for (const [id,file] of [...Object.entries(defaults), ...Object.entries(comparis
   assert(candidates.get(id)?.includes(studyPath(file)), 'Mismatched registered GLB for ' + id)
 }
 
+// Companions keep the body and its glass under the same ID, in two
+// complete versions. Count only the loaded shelf tier in the inventory.
+for (const [id, {shelf, full}] of Object.entries(companionCasts)) {
+  assert(ids.has(id) && packed.has(id) && !defaults[id] && !custom.has(id),id)
+  recordStudy(shelf, id)
+  const detail = glb(full)
+  assert.deepEqual(detail.map(n => [n.id,n.glass]), glb(shelf).map(n => [n.id,n.glass]))
+  studyTris.set(full,detail.reduce((n,node) => n + node.tris,0))
+}
 const refs = readdirSync(path('casting/refs/')).filter(f => f.endsWith('.jpg')).sort()
 const pictured = roster.filter(r => r.source !== 'companion')
 assert.equal(ids.size, 454)
@@ -110,7 +120,7 @@ const total = (list, key) => list.reduce((n,r) => n + r[key], 0)
 const rows = roster.map(({id, name, source, review, sites}) => {
   const pack = packed.get(id)
   const study = candidates.get(id) ?? []
-  const current = defaults[id] && studyPath(defaults[id])
+  const current = defaults[id] ? studyPath(defaults[id]) : companionCasts[id]?.shelf
   const unadopted = study.filter(file => file !== current)
   const windows = sites.filter(s => /^front\d+$/.test(s.key))
   const displays = sites.filter(s => !windows.includes(s))
@@ -153,6 +163,13 @@ const lines = [
   active.length + ' IDs on the floor across ' + (total(rows,'displays') + total(rows,'windows')) + ' placements. ' +
     active.filter(r => r.glass_nodes).length + ' IDs have a separate glass node in the original pack. ' +
     'Check for a second shell when fitting their replacements.', '',
+  '## Glass companion figures', '',
+  'Each display uses one shelf model. Picking it up requests the close-up edition. Each count includes its separate glass.', '',
+  '| Figure | Home | Shelf triangles | Inspection triangles |', '|---|---|---:|---:|',
+  ...rows.filter(r => companionCasts[r.model]).map(r => {
+    const {shelf, full} = companionCasts[r.model]
+    return '| '+r.name+' | '+visit(r)+' | ['+r.glb_tris+']('+link(shelf)+') | ['+studyTris.get(full)+']('+link(full)+') |'
+  }), '',
   '## Existing studies awaiting a decision', '',
   'Check the [first 13 studies](' + link(neon + 'FINAL_MANIFEST.md') +
     ') and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.', ''

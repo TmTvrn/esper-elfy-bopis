@@ -2,6 +2,7 @@
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
+import {companionCasts} from '../floor/companion-casts.js'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved,studyPath} from '../floor/cabinet-casts.js'
@@ -12,6 +13,10 @@ const study=file=>lab+studyPath(file)
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
 for(const series of [batch2,batch3,batch5,gallery,polished,approved])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
+for(const {shelf,full} of Object.values(companionCasts)){
+  cabinetFiles.add(lab+shelf)
+  cabinetFiles.add(lab+full)
+}
 const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
 const rainfilm=lab+'prints/motion/sipzip.webm'
@@ -185,6 +190,10 @@ function floorPage(html) {
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
   }
+  const companions=Object.keys(companionCasts).filter(id=>{
+    const {shelf,full}=companionCasts[id]
+    return installed(lab+shelf)&&installed(lab+full)
+  })
   const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
   const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))
   return html.replace('<head>', `<head>
@@ -194,6 +203,7 @@ function floorPage(html) {
     ${installed(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
     ${installed(moonfilm)?'<meta name="lab-moonfilm" content="installed">':''}
     ${installed(sailfilm)?'<meta name="lab-sailfilm" content="installed">':''}
+    <meta name="lab-companions" content="${companions.join(',')}">
     <meta name="lab-toys" content="${toys.join(',')}">
     <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">

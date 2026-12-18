@@ -168,6 +168,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     return nearestExhibit(inspectionTarget(bays, player, eye, lab.sprites.visible),study.hit(player,eye))
   }
   function close() {
+    if(opened?.model)study.dismiss?.()
     if (request) { request.onload = request.onerror = null; request.removeAttribute('src'); request = null }
     ui.hidden = true
     ui.classList.remove('open','figure','shopping')

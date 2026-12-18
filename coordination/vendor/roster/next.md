@@ -5,11 +5,23 @@
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gallery | 361 | 88 | 138 | 119 | 16 | 563 | 54 | 616 |
-| boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
+| boss/companion | 78 | 0 | 5 | 73 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 88 | 138 | 206 | 22 | 671 | 66 | 735 |
+| All | 454 | 88 | 143 | 201 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
+
+## Glass companion figures
+
+Each display uses one shelf model. Picking it up requests the close-up edition. Each count includes its separate glass.
+
+| Figure | Home | Shelf triangles | Inspection triangles |
+|---|---|---:|---:|
+| The Eclipse Heart | [starclock](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=starclock&toy=eclipse_heart_3d) | [10943](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb) | [15606](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/eclipse_heart_3d/eclipse_heart_3d.glb) |
+| Pilot Quib | [front24](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=front24&toy=pilot_quib_3d) | [3659](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb) | [4624](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/pilot_quib_3d/pilot_quib_3d.glb) |
+| Elder Rime | [icebox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=icebox&toy=saint_rime_3d) | [9226](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb) | [12415](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/saint_rime_3d/saint_rime_3d.glb) |
+| The Frostglass Oracle | [icebox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=icebox&toy=snowglobe_oracle_3d) | [10840](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/snowglobe_oracle_3d/shelf.glb) | [15043](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/snowglobe_oracle_3d/snowglobe_oracle_3d.glb) |
+| The Soak | [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=the_soak_3d) | [7821](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d/shelf.glb) | [12893](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d/the_soak_3d.glb) |
 
 ## Existing studies awaiting a decision
 
@@ -59,7 +71,7 @@ Largest placements first, except for Neon’s second group, ordered by packed tr
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
 
-### Bosses and companions · no Gallery portrait (77)
+### Bosses and companions · no Gallery portrait (72)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

@@ -9,11 +9,13 @@ import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
 import { cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
 import { finishCast } from './cast-finish.js'
+import { mountCompanions } from './companion-fit.js'
 import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
   const originalCast=cast==='original'
   const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
+  const companions=originalCast?[]:document.querySelector('meta[name="lab-companions"]')?.content.split(',')??[]
   const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3',installed)
   const studies=new Map()
   async function loadStudy(model){
@@ -40,11 +42,12 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     heroes.forEach((id,i)=>studies.set(id,both.then(parts=>parts.every(Boolean)?parts[i]:null)))
   }
   const stamp=new Object3D()
-  function batch(name,geometry,material,items,aspect,maxDistance){
+  function batch(name,geometry,material,items,aspect,maxDistance,root){
     if(!items.length)throw Error('Unused wall asset '+name)
     const mesh=new InstancedMesh(geometry,material,items.length)
     mesh.name=name
-    items.forEach(({x,y,z,ry,w,h,size},i)=>{
+    if(root?.children.length)mesh.instanceMatrix=root.children[0].instanceMatrix
+    else items.forEach(({x,y,z,ry,w,h,size},i)=>{
       stamp.position.set(x,y,z)
       stamp.rotation.set(0,ry,0)
       if(size)stamp.scale.setScalar(size)
@@ -56,8 +59,11 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       mesh.setMatrixAt(i,stamp.matrix)
     })
     mesh.matrixAutoUpdate=false
-    scene.add(mesh)
-    track(mesh,maxDistance,items[0].model ? .01 : undefined)
+    if(root)root.add(mesh)
+    else{
+      scene.add(mesh)
+      track(mesh,maxDistance,items[0].model ? .01 : undefined)
+    }
     if(items[0].model)inspection?.register(mesh,items[0].model,items)
   }
   // A brand or figure can span a wall and a distant island. Cull the
@@ -78,8 +84,10 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
+    const mounted=await mountCompanions({toys,byModel,installed:companions,scene,batch,track,inspection,painted,clear})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
+      if(mounted.has(model))continue
       // The body and its translucent shell carry the same model ID. Resolve
       // one replacement regardless of part order, before either drawing path.
       let study

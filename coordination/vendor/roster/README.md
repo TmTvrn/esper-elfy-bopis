@@ -8,6 +8,8 @@ Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/
 2. Open a portrait or pack from the shortlist. The home links require the [private lab](../../../art-source/shelf-atlas/display-lab/README.md) on port 5199. Choose Explore store. Compare a staged replacement with the existing shelf and hand view. Use `&cast=original` to inspect a packed fallback. Shardling has its own geometry throughout.
 3. Preserve identification, contact points, scale, facing and color at every stop. Check separate glass layers and moving uses before replacing the model. Keep the original pack available.
 
+The [glass figures](next.md#glass-companion-figures) use a lower-density version at the shelf and request their inspection version on first pickup. The gallery counts exclude these companions. [Compare Quib in the aisle](../sculpt-review/quib/README.md) and [turn the other figures](../sculpt-review/companions/README.md).
+
 ## Reading the inventory
 
 One row per source ID. Paths start at [display-lab](../../../art-source/shelf-atlas/display-lab/). The [floor ledger](../../../art-source/shelf-atlas/display-lab/tools/casting.mjs) supplies actual placements. The [proposed home](../../../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) is a starting point for review.
