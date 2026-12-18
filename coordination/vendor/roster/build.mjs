@@ -90,6 +90,8 @@ for (const m of manifest.characters) recordStudy(m.glb_relpath.split('/display-l
 for (const base of [neon + 'batch-5/', neon + 'vendor-art/sculpts/', 'studies/astra/local-sculpts/']) {
   if (!existsSync(path(base))) continue
   for (const rel of readdirSync(path(base), {recursive: true}).sort().filter(f => f.endsWith('.glb'))) {
+    // Companion repairs can include multiple nodes, glass and moving subassemblies.
+    if (base.startsWith('studies/astra/') && rel.startsWith('companions/')) continue
     recordStudy(base + rel)
   }
 }

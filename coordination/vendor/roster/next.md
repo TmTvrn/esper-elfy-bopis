@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 83 | 126 | 136 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 86 | 129 | 130 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 83 | 126 | 223 | 22 | 671 | 66 | 735 |
+| All | 454 | 86 | 129 | 217 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -16,15 +16,23 @@
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
 - Dispensary Kiosk at [caps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=caps&toy=dispensary_kiosk) · [dispensary_kiosk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dispensary_kiosk/dispensary_kiosk.glb)
+- Mimeograph at [curios](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curios&toy=mimeograph) · [mimeograph.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb)
+- Wickwarden Tallow at [afterlight](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=afterlight&toy=wickwarden_tallow) · [wickwarden_tallow.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wickwarden_tallow/wickwarden_tallow.glb)
 - Hark Ninefold at [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=hark_ninefold) · [hark_ninefold.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hark_ninefold/hark_ninefold.glb) · check glass
+- Plumb Deepwell at [guild](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=guild&toy=plumb_deepwell) · [plumb_deepwell.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/plumb_deepwell/plumb_deepwell.glb)
+- Frizz Carder at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=frizz_carder) · [frizz_carder.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/frizz_carder/frizz_carder.glb)
+- Prism Heddle at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=prism_heddle) · [prism_heddle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb)
 - Trice Fulgur at [island-clawbox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-clawbox&toy=trice_fulgur) · [trice_fulgur.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb) · check glass
-- Matron Clutch at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=matron_clutch) · [matron_clutch.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/matron_clutch/matron_clutch.glb) · check glass
+- Bijou Elytra at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=bijou_elytra) · [bijou_elytra.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/bijou_elytra/bijou_elytra.glb)
+- Dame Thornveil at [runway](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=runway&toy=dame_thornveil) · [dame_thornveil.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_thornveil/dame_thornveil.glb)
+- Clover Dell at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=clover_dell) · [clover_dell.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/clover_dell/clover_dell.glb)
+- Yolk at [nursery](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=nursery&toy=yolk) · [yolk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/yolk/yolk.glb) · check glass
 
 ## Next display candidates
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Neon · Gallery 251–700, Astra · Gallery 701 and up (117)
+### Neon · Gallery 251–700, Astra · Gallery 701 and up (104)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

@@ -82,6 +82,9 @@ import { curdleCast } from './curdle-cast.js'
 import { fulgurCast } from './fulgur-cast.js'
 import { lagoonCast } from './lagoon-cast.js'
 import { lacCast } from './lac-cast.js'
+import { plasmoCast } from './plasmo-cast.js'
+import { globuleCast } from './globule-cast.js'
+import { chewCast } from './chew-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -366,6 +369,9 @@ const molds=Object.freeze({
   fulgur:fulgurCast,
   lagoon:lagoonCast,
   lac:lacCast,
+  plasmo:plasmoCast,
+  globule:globuleCast,
+  chew:chewCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

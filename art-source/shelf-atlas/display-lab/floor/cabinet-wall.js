@@ -57,14 +57,19 @@ function build({box,put,ball,logo,figure,label,art}){
       box(x,y+h-.036,z-.297,w,.072,.61,paper)
       box(x,y+h-.041,z+.01,w-.029,.094,.022,ink)
       logo(split?'grins':'cabinet',x,y+h-.04,z+.026,w*.8,.126)
-      const base=.123+.035*((i+row)%2)
-      round(x,y+base/2,z-.209,w*.851,base,.509,paper)
+      // End the paper below the colored rim. Coplanar lids flickered
+      // most clearly between Matron Clutch's six slippers.
+      const base=.123+.035*((i+row)%2),paperHeight=base-.024
+      round(x,y+paperHeight/2,z-.209,w*.851,paperHeight,.509,paper)
       // Keep the bright trim on the rim, away from the five pale claws.
       round(x,y+base-.012,z-.209,w*.87,.024,.518,trim)
       if(id==='seam_stalker')round(x,y+base-.004,z-.209,w*.865,.011,.515,plinth)
       label(name(id),x,y+.055,z+.059,0,w-.039,.088,paper,enamel)
       const size=Math.min(w-.061,h-base-.102)
-      figure(id,x,y+base,z-.193,size,facing[id]??-.158*x)
+      // The packed fingers used to sit just 3 mm from the window.
+      // Recess both versions and center the tips between the uprights.
+      const matron=id==='matron_clutch'
+      figure(id,x-(matron ? .004 : 0),y+base,z-(matron ? .215 : .193),size,facing[id]??-.158*x)
     })
   }
   for(const row of [0,1]){

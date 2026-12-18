@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {approved,batch3,gallery} from '../floor/cabinet-casts.js'
+import {approved,batch3,gallery,studyPath} from '../floor/cabinet-casts.js'
 import {batchMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
@@ -13,7 +13,7 @@ function checkStudy(id,file){
   const assemblies=expected[id]??1
   const emissive=!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)
   test(file+' has the intended assemblies and no self-piercings',t=>{
-    const data=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
+    const data=readFileSync(new URL('../'+studyPath(file),import.meta.url))
     const {groups,links,crossings}=castContacts(batchMesh(data,id,{emissive,unlitEmission:id==='patchgrowl'}))
     t.diagnostic(links.length+' shells, '+groups.length+' contact groups, '+crossings.length+' strict crossings')
     assert.equal(crossings.length,0,'first crossing in GLB coordinates '+JSON.stringify(crossings[0]))

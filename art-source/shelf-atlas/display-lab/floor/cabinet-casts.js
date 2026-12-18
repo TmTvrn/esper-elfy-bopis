@@ -134,7 +134,16 @@ export const vendorSculpts13=sculpts([
   'strutcrest','lurkgrin','smogtusk','rimebellow'
 ])
 
+// The eleven amber windows are part of the opaque figure. Its packed
+// glass node stays with the original body in the fallback edition.
+export const localSculpts={
+  matron_clutch:'astra/local-sculpts/matron_clutch/matron_clutch.glb',
+  dame_pitch:'astra/local-sculpts/dame_pitch/dame_pitch.glb',
+  granny_tatter:'astra/local-sculpts/granny_tatter/granny_tatter.glb'
+}
+
 export const vendors={
+  local:localSculpts,
   vendor:vendorSculpts,
   vendor2:vendorSculpts2,
   vendor3:vendorSculpts3,

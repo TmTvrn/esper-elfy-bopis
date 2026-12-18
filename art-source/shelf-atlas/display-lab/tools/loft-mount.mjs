@@ -67,7 +67,8 @@ async function original(id,pack,includeGlass){
 }
 
 let floor
-export async function checkMounts(id,pack,study,{hanging=false}={}){
+export async function checkMounts(id,pack,study,{hanging=false,minimumAnchors=2}={}){
+  assert.ok(Number.isInteger(minimumAnchors)&&minimumAnchors>0)
   floor??=buildFloor()
   const mounts=floor.accents.filter(p=>p.model===id)
   assert.ok(mounts.length,id+' has no floor position')
@@ -82,7 +83,7 @@ export async function checkMounts(id,pack,study,{hanging=false}={}){
       // underside of the hook. Its toes should swing clear of the shelf.
       const joint=hanging?bounds.max.y:y
       const anchors=new Set(world.filter(p=>Math.abs(p.y-joint)<1e-5))
-      assert.ok(anchors.size>=(edition==='packed'?1:2),name+' has no mount points')
+      assert.ok(anchors.size>=(edition==='packed'?1:minimumAnchors),name+' has no mount points')
       cases.push({world,indices,anchors,name,y,bounds,joint})
     }
   }

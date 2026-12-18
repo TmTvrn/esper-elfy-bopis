@@ -55,7 +55,9 @@ function mixers({box,disk,bead,ball,figure}){
     if(i%2===0)ball(x,y+.361+.062*(i%3),z,.047,mint)
   }
   // Chew's enormous cherry fist has hitched a ride on the jar's hand.
-  bead(-.192,3.939,.078,.457,.128,.356,lime)
+  // A flat pool on the rounded palm seats both sets of gummy feet.
+  bead(-.192,3.924,.078,.457,.107,.356,lime)
+  disk(-.192,3.974,.078,.419,.024,.343,lime)
   figure('chew',-.192,3.986,.078,.473,.146)
   // Loose samples sit on coloured puddles beside the take-home jars.
   for(const [id,x,z,s,a,c,lift] of [
@@ -64,7 +66,9 @@ function mixers({box,disk,bead,ball,figure}){
   ]){
     disk(x,h+lift*.5,z,.411,lift,.381,jade)
     bead(x,h+lift+.039,z,.483,.075,.364,plum)
-    bead(x,h+lift+.063,z,.449,.054,.321,c)
+    // Keep a lip of rounded slime below the flat landing.
+    bead(x,h+lift+.057,z,.449,.045,.321,c)
+    disk(x,h+lift+.077,z,.406,.022,.312,c)
     ball(x-.087,h+lift+.044,z+.157,.054,c)
     figure(id,x,h+lift+.088,z,s,a)
   }

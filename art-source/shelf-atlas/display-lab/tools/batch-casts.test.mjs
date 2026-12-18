@@ -66,7 +66,7 @@ for(const pack of packs){
 // the original body and shell together, including both in the triangle count.
 assert.deepEqual([...glassParts.keys()].sort(),[
   'gullet_chemist','jelly_ballerina','jelly_diva','jelly_gardener','jellykeep',
-  'lather','orbit_raver','orbitot','rain_belle','tide_reeler'
+  'lather','matron_clutch','orbit_raver','orbitot','rain_belle','tide_reeler'
 ])
 for(const [id,shell] of glassParts){
   const points=[],v=new T.Vector3()
@@ -158,6 +158,7 @@ const fifthBounds={
   roe:[.888,1,.392],tundra_belle:[.997,1,.238]
 }
 const vendorBounds={
+  matron_clutch:[1,.940,.677],dame_pitch:[.925,1,.319],granny_tatter:[.799,1,.489],
   magma_boulder:[.951,1,.913],thermal_brute:[.788,.852,1],flask_imp:[.705,1,.607],
   maw_chest:[1,.969,.745],drip_harpist:[.867,1,.596],prism_titan:[.992,1,.439],
   orbitot:[.848,1,.700],
@@ -232,7 +233,7 @@ for(const [i,[name,edition]] of editions.entries()){
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     // Include the unfitted comparison on the same mounts as the new
     // edition, including the tilted board, bubble window and pearl stand.
-    const compare=Object.hasOwn(vendors.vendor10,id)||Object.hasOwn(vendors.vendor11,id)
+    const compare=Object.hasOwn(vendors.local,id)||Object.hasOwn(vendors.vendor10,id)||Object.hasOwn(vendors.vendor11,id)
     const raw=edition===approved&&compare?geometry.clone():null
     if(edition===approved){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
@@ -301,7 +302,7 @@ for(const [i,[name,edition]] of editions.entries()){
       // Check both sides of the comparison. Some characters hover so an
       // empty neighbourhood is legal. Small positive values are plinth gaps.
       const variants=[['study',geometry],['packed',source]]
-      if(raw)variants.push(['raw Neon',raw])
+      if(raw)variants.push(['raw study',raw])
       if(fallbacks.has(id))variants.push(['fallback',fallbacks.get(id)])
       for(const [name,g] of variants){
         const nearby=clearances(g,p)

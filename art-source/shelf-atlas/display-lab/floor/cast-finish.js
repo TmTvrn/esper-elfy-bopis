@@ -1,6 +1,7 @@
 import {batch5,gallery,vendors} from './cabinet-casts.js'
 import {finishSculpt} from './batch-five.js'
 import {finishGallery} from './gallery-finish.js'
+import {finishLocalSculpt} from './local-sculpt-finish.js'
 import {finishVendorSculpt} from './vendor-sculpt-finish.js'
 import {finishVendorSculpt2} from './vendor-sculpt-2-finish.js'
 import {finishVendorSculpt3} from './vendor-sculpt-3-finish.js'
@@ -20,6 +21,7 @@ import {finishVendorSculpt13} from './vendor-sculpt-13-finish.js'
 const handlers={
   batch5:finishSculpt,
   gallery:finishGallery,
+  local:finishLocalSculpt,
   vendor:finishVendorSculpt,
   vendor2:finishVendorSculpt2,
   vendor3:finishVendorSculpt3,
