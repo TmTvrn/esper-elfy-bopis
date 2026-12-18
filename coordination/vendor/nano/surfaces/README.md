@@ -4,6 +4,12 @@
 
 Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a surface that a customer can see when playing with a toy, opening a carton or taking an item from the shelf. The earlier 214 concepts stay intact. This is a separate list of new work.
 
+## Studio delivery
+
+[Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) contains all 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
+
+Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` to check all 36 masters against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+
 ## Antigravity Neon
 
 Start with Night Market for the Moonmilk and picnic counters. Issue one row to each available image worker, up to nine in one thread. The lane number is the worker slot within this list. When a worker has shipped a row, advance that lane to the next wave. If capacity is lower, work through the rows in order. Keep the current [creature claims](../../roster/claims.tsv) moving. When handing off, give the next worker the last completed slug and SHA. Check the [shared issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for deliveries before starting.

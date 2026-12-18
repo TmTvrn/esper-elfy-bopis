@@ -67,6 +67,7 @@ if (!process.argv.includes('--no-neon') && existsSync(resolve(root,neon))) {
 // count as another finished job or displace the first studio's source art.
 const production='art-source/shelf-atlas/display-lab/studies/astra/production/'
 const variants={
+  'retail/bluebellion-kiosk':['six-spoons/sipfruit','Six Spoons · Sipfruit'],
   'studies/static-bloom-ear-cuffs':['static-bloom/comet','Static Bloom · Comet'],
   'retail/moonmilk-night-shakes':['moonmilk/little-dipper','Moonmilk · Little Dipper'],
   'retail/chromabyte-kiosk':['chromabyte/chromabyte-pouch','Pouch and sliced tuber'],
@@ -77,7 +78,8 @@ const variants={
 function companion([file,edition]) {
   const path=production+file
   if(['.png','.txt'].every(ext=>existsSync(resolve(root,path+ext))))
-    return {studio:'Astra',image:path+'.png',prompt:path+'.txt',edition}
+    return {studio:'Astra',image:path+'.png',prompt:path+'.txt',edition,
+      ...(edition&&existsSync(resolve(root,path+'.json'))?{meta:path+'.json'}:{})}
 }
 function astraPair(id) {
   const names = {'chromabyte-kiosk':'chromabyte-face', 'quantum-cookies-pack':'quantum-cookies-face',
