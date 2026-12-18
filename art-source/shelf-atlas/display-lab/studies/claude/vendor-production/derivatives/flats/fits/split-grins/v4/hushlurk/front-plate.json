@@ -1,0 +1,28 @@
+{
+ "status": "ready",
+ "kind": "front plate print (second reading position)",
+ "size_mm": [
+  515.0,
+  105.0
+ ],
+ "png_px_per_mm": 2,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-name-outlined.svg",
+   "sha256": "01217ae1dfab4cdc0123d081f3becd293336faf14fe17d944e4db089a3764eb7"
+  }
+ ],
+ "svg": "front-plate.svg",
+ "png": "front-plate.png",
+ "placement": {
+  "origin": "base",
+  "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+  "center_mm": [
+   0,
+   57.0,
+   63.0
+  ],
+  "note": "new surround plate per Astra"
+ },
+ "tool": "tools/workers/fits/v2b.py"
+}

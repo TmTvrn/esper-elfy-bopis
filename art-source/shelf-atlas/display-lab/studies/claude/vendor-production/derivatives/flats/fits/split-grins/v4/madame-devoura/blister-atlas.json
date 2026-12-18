@@ -1,0 +1,118 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dieline.json",
+   "sha256": "9378770bb4a06d484a0ce23f277999cb03e643801c81ce54f45537049ca0b9e1"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dressed.svg",
+   "sha256": "a50eb8f06ab9000936fdd726c7df52d62fcada7a4d35e05a8b2afcebd340bed3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-side-outlined.svg",
+   "sha256": "17314cb73b21a13bfd22f3b8ae8ccc2b51ff4352b332a31a30dfeb46e95fd4e9"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-back-live.svg",
+   "sha256": "58a3b8d1458c91ecb98d63f428ad394ea2178da399e06e79543c57ec832765bc"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "b915636d8f7f386efb49d8d72bf1eae9648a9e80deed3fba9bba968696ee09bc",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5311,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.531 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1021
+   ],
+   "size_mm": [
+    658.67,
+    667.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.502441
+   ],
+   "uv_gl": [
+    0.003906,
+    0.497559,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1021
+   ],
+   "size_mm": [
+    658.67,
+    667.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.502441
+   ],
+   "uv_gl": [
+    0.503906,
+    0.497559,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": true
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 658.67,
+   "H": 667.0,
+   "bubble_depth": 410.4693899305102,
+   "flange": 10.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dressed.svg (art layer only, rasterised at 3 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-atlas.png",
+   "--status",
+   "ready"
+  ],
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v4/madame-devoura/blister-atlas.png"
+}
