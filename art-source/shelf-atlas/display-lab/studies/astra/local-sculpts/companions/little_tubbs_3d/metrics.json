@@ -1,0 +1,98 @@
+{
+  "id": "little_tubbs_3d",
+  "name": "Little Tubbs",
+  "family": "orbit",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "lift": 0,
+    "sq": 0.09999999999999999,
+    "arms": {
+      "n": 55,
+      "f": 55
+    },
+    "twitch": 0.5,
+    "flick": 0,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -12.802814765955457,
+      -0.05229615680469535,
+      -16.204526692743794
+    ],
+    "hi": [
+      15.65534603910912,
+      29.09507478018466,
+      17.64264578629558
+    ],
+    "origin": [
+      1.4262656365768311,
+      -0.05229615680469535,
+      0.7190595467758936
+    ],
+    "scale": 33.84717247903937
+  },
+  "nodes": [
+    {
+      "name": "little_tubbs_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "little_tubbs_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4203924680318613,
+      0,
+      -0.499984740745262
+    ],
+    "max": [
+      0.4203924680318613,
+      0.8611407818842127,
+      0.500015259254738
+    ],
+    "dimensions": [
+      0.8407849360637226,
+      0.8611407818842127,
+      1
+    ]
+  },
+  "sites": [
+    {
+      "key": "replay",
+      "name": "Replay Royale",
+      "level": 1,
+      "department": "33",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.505
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "a4401382655e6eddaa29da0548685905d1506a4894fe0a53b603e80d9ad033fe",
+    "bytes": 45212,
+    "vertices": 2423,
+    "triangles": 2496,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "3966260a60b92b817ad4ca645f3f831e00d9ec508f954c809819833b614cbb52",
+    "bytes": 80932,
+    "vertices": 4479,
+    "triangles": 4333,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "7f99be6a2f99811da7dc2f6dda21ace6e07892e1f58abab86651114843ed00b7",
+    "bytes": 62296,
+    "vertices": 3405,
+    "triangles": 3375,
+    "shellTriangles": 0
+  }
+}

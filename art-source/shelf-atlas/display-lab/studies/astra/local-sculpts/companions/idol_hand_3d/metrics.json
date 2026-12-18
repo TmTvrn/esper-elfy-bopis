@@ -1,0 +1,68 @@
+{
+  "id": "idol_hand_3d",
+  "name": "Grand Idol Thrum · Hand",
+  "family": "parade",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "nodes": [
+    {
+      "name": "idol_hand_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "idol_hand_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.359050263985107,
+      0.0,
+      -0.2792748802148503
+    ],
+    "max": [
+      0.359050263985107,
+      1.0,
+      0.2792748802148503
+    ],
+    "dimensions": [
+      0.718100527970214,
+      1.0,
+      0.5585497604297006
+    ]
+  },
+  "sites": [
+    {
+      "key": "idol",
+      "name": "Grand Idol Thrum",
+      "level": 2,
+      "department": "44",
+      "count": 2,
+      "pickable": 2,
+      "max": 0.596
+    }
+  ],
+  "original": {
+    "sha256": "b4a78e9864cef137e8cb5e9ca9a23c78533820ae86789787c26a8b5dfd1a6279",
+    "bytes": 22124,
+    "triangles": 956,
+    "vertices": 1270,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "e97b093de9fbaef59d840c9e5bd7d27a797c1c03b7db04efbd1a649163a2849e",
+    "bytes": 31704,
+    "triangles": 1492,
+    "vertices": 1801,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "c962500c5082d7719013147e73c9508b61b217c256c5b3a62de80f0346dcc3b4",
+    "bytes": 29160,
+    "triangles": 1348,
+    "vertices": 1661,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

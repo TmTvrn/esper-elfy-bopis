@@ -1,0 +1,68 @@
+{
+  "id": "thunderbell_3d",
+  "name": "The Thunderbell",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "thunderbell_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "thunderbell_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4336985381633961,
+      0.0,
+      -0.28873561815240945
+    ],
+    "max": [
+      0.4336985381633961,
+      1.0,
+      0.28873561815240945
+    ],
+    "dimensions": [
+      0.8673970763267922,
+      1.0,
+      0.5774712363048189
+    ]
+  },
+  "sites": [
+    {
+      "key": "orchestraKits",
+      "name": "Noise Parade • Orchestra Kits",
+      "level": 0,
+      "department": "17",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.758
+    }
+  ],
+  "original": {
+    "sha256": "394d850c2ce89f4bd9cbf74f69e56fa8f29bf3195abd4bcf5178cdae9b48b2aa",
+    "bytes": 138376,
+    "triangles": 7018,
+    "vertices": 7926,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "bde5eb26283c4b6a7d22ae2276a295ee494a7501ba58e0c1fe3cb662052a7669",
+    "bytes": 146348,
+    "triangles": 7612,
+    "vertices": 8294,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "951a311a1d183f0fb497043b50fe046d9bee89d5d8d5d023ceb7a8b312c55f70",
+    "bytes": 143096,
+    "triangles": 7402,
+    "vertices": 8128,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

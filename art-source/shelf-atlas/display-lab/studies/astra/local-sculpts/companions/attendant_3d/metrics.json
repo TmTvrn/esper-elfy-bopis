@@ -1,0 +1,175 @@
+{
+  "id": "attendant_3d",
+  "name": "The Attendant",
+  "family": "tide",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "pelvis": [
+      2,
+      0,
+      0
+    ],
+    "spine": [
+      1,
+      0,
+      0
+    ],
+    "chest": [
+      2.5,
+      0,
+      0
+    ],
+    "neck": [
+      6,
+      0,
+      0
+    ],
+    "head": [
+      9.175570504584947,
+      -4,
+      0
+    ],
+    "R": {
+      "hand": [
+        -9.029366090222908,
+        37.5,
+        3.5
+      ],
+      "pole": [
+        -13,
+        48,
+        -6
+      ],
+      "dir": [
+        -0.05,
+        -1,
+        0.15
+      ]
+    },
+    "L": {
+      "hand": [
+        5.793892626146237,
+        39.470228201833976,
+        6.5
+      ],
+      "pole": [
+        12,
+        50,
+        -2
+      ],
+      "dir": [
+        -0.1,
+        -1,
+        0.35
+      ]
+    },
+    "vars": {
+      "t": 0,
+      "tail": [
+        0,
+        -7.5
+      ],
+      "curl": 3,
+      "eye": 1,
+      "hang": [
+        0.07608452130361229,
+        -1,
+        0.05
+      ],
+      "lag": [
+        0,
+        0,
+        0
+      ],
+      "towel": {
+        "mode": "shoulder"
+      },
+      "spread_l": 0.15,
+      "curl_l": 0.5,
+      "curl_r": 0.9,
+      "fill": 0.15
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -16.315089042487063,
+      5.4,
+      -15.852511544903225
+    ],
+    "hi": [
+      12.223838546136708,
+      78.98644225538585,
+      15.921590245979385
+    ],
+    "origin": [
+      -2.0456252481751775,
+      5.4,
+      0.034539350538079994
+    ],
+    "scale": 73.58644225538585
+  },
+  "nodes": [
+    {
+      "name": "attendant_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "attendant_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.19391460921048617,
+      0,
+      -0.21588793603320414
+    ],
+    "max": [
+      0.19391460921048617,
+      1,
+      0.21588793603320414
+    ],
+    "dimensions": [
+      0.38782921842097234,
+      1,
+      0.4317758720664083
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.555
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "6bb0f51740095b2ce44d49be922633a7c99ca5aa27576206f2c571deb5bf678a",
+    "bytes": 170204,
+    "vertices": 9296,
+    "triangles": 9583,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "8f4759477350db8a3d786c1ef887fde43c79c4e31c818ef55fb98821ab1016f9",
+    "bytes": 173036,
+    "vertices": 9454,
+    "triangles": 9735,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "53e6e42a4b317d97a35e4bfdcbb209760c536a84127020b272d6297d1dc9be8c",
+    "bytes": 172676,
+    "vertices": 9435,
+    "triangles": 9713,
+    "shellTriangles": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "icebox_gran_3d",
+  "name": "Grandma Freezerburn",
+  "family": "face",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "icebox_gran_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "icebox_gran_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "icebox_gran_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "icebox_gran_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.28736228522598956,
+      0.0,
+      -0.2304757835627308
+    ],
+    "max": [
+      0.28736228522598956,
+      1.0,
+      0.2304757835627308
+    ],
+    "dimensions": [
+      0.5747245704519791,
+      1.0,
+      0.4609515671254616
+    ]
+  },
+  "sites": [
+    {
+      "key": "icebox",
+      "name": "Icebox",
+      "level": 0,
+      "department": "30",
+      "count": 1,
+      "pickable": 1,
+      "max": 1.154
+    }
+  ],
+  "original": {
+    "sha256": "111cc7209d077d9145c6f203997ca825cfffb5332a35568f381d2fbbd21aa694",
+    "bytes": 44664,
+    "triangles": 2402,
+    "vertices": 2372,
+    "shellTriangles": 724
+  },
+  "full": {
+    "sha256": "8712b10d37c29ad748a0c5f37a8e6a9048b93ef7789b82a5764cab66521961ad",
+    "bytes": 95888,
+    "triangles": 5663,
+    "vertices": 5011,
+    "shellTriangles": 924
+  },
+  "shelf": {
+    "sha256": "3a2ebbdcd08007a5da2daad396e73d441a5367bb00841af413c02464fc82d66d",
+    "bytes": 59428,
+    "triangles": 3330,
+    "vertices": 3140,
+    "shellTriangles": 924
+  },
+  "shared": false
+}

@@ -1,0 +1,122 @@
+{
+  "id": "plague_cherubs_3d",
+  "name": "The Plague Puffs",
+  "family": "orbit",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "lift": -0.2823212366975177,
+    "sq": 0.9725835581630381,
+    "lean": 1.438276615812609,
+    "wings": {
+      "ph": 0
+    },
+    "ant": {
+      "ph": -1.4,
+      "sway": 0.7
+    },
+    "legs": {
+      "ph": 0,
+      "kick": 0.8
+    },
+    "sac": {
+      "swing": -8.608273090794274
+    },
+    "eyes": {
+      "look": [
+        0.15,
+        0
+      ]
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -14.399556318546793,
+      -10.789732353949958,
+      -16.48709170593459
+    ],
+    "hi": [
+      12.510862220085018,
+      25.378869757058336,
+      13.544400652952872
+    ],
+    "origin": [
+      -0.9443470492308874,
+      -10.789732353949958,
+      -1.4713455264908584
+    ],
+    "scale": 36.1686021110083
+  },
+  "nodes": [
+    {
+      "name": "plague_cherubs_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "plague_cherubs_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "plague_cherubs_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "plague_cherubs_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.37202063051240575,
+      0,
+      -0.41517380291146583
+    ],
+    "max": [
+      0.37202063051240575,
+      1,
+      0.41517380291146583
+    ],
+    "dimensions": [
+      0.7440412610248115,
+      1,
+      0.8303476058229317
+    ]
+  },
+  "sites": [
+    {
+      "key": "market",
+      "name": "Midnight Market",
+      "level": 2,
+      "department": "08",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.387
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "ebd9e7b7002d9d30c3d8987d19723b874d4039528d84b7eece51336ac34879d3",
+    "bytes": 61712,
+    "vertices": 3397,
+    "triangles": 3190,
+    "shellTriangles": 185
+  },
+  "full": {
+    "sha256": "34a516f4a8476109d2bc3f5bc509b8aca5c8fb613815356b71cfd8e531330c77",
+    "bytes": 105032,
+    "vertices": 5820,
+    "triangles": 5559,
+    "shellTriangles": 370
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "8ab216b3aa060a6726bd3472d087c9dc847b3d7ef0c844428487b90b726cb170",
+    "bytes": 93424,
+    "vertices": 5159,
+    "triangles": 4947,
+    "shellTriangles": 370
+  }
+}

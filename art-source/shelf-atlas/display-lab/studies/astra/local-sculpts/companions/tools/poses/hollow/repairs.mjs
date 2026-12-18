@@ -34,7 +34,12 @@ export function repair(t,{origin,scale},shelf=false){
  const normal=([a,b,c])=>cross(sub(b,a),sub(c,a));
  const changes=[],extra=empty();
  function draw(i,step,options){
-  const out=empty(),paint=[1,1.14,.83].map(k=>paintPatch(step*k*(shelf ? (t.id==="quakewright_3d" && i===26 ? 1.12 : 1.55) : 1),options));
+  // The iris on the bell clapper needs the original sampling density.
+  // Coarser cuts on the veins can flip a thin facet after quantization.
+  const fine=t.id==='tolling_hollow_3d'&&i===31;
+  const lens=t.id==='quakewright_3d'&&i===26;
+  const spacing=shelf&&!fine?(lens?1.12:1.55):1;
+  const out=empty(),paint=[1,1.14,.83].map(k=>paintPatch(step*k*spacing,options));
   function tide(P,Q,sample,emit){
    const n=normal(P.map(quant));
    if(dot(n,n)===0){

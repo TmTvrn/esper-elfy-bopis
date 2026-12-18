@@ -1,0 +1,114 @@
+{
+  "id": "unborn_sun_3d",
+  "name": "The Unborn Sun",
+  "family": "orbit",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "s": 1.45,
+    "beat": 0.10539922456186433,
+    "bright": 1.0126479069474237,
+    "squash": [
+      1.0021079844912373,
+      1.0021079844912373
+    ],
+    "spin": 0.375,
+    "cordT": 2.356194490192345,
+    "finT": 2.356194490192345,
+    "tailT": 2.356194490192345,
+    "boil": 0.375,
+    "fins": 0.0782842712474619,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -39.67536782299346,
+      -15.32660177840268,
+      -38.130074600312035
+    ],
+    "hi": [
+      39.599251124151074,
+      68.38422171534471,
+      37.960115856653736
+    ],
+    "origin": [
+      -0.038058349421191906,
+      -15.32660177840268,
+      -0.08497937182914939
+    ],
+    "scale": 83.71082349374738
+  },
+  "nodes": [
+    {
+      "name": "unborn_sun_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "unborn_sun_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4734946745200964,
+      0,
+      -0.4544816431165502
+    ],
+    "max": [
+      0.4734946745200964,
+      1,
+      0.4544816431165502
+    ],
+    "dimensions": [
+      0.9469893490401928,
+      1,
+      0.9089632862331004
+    ]
+  },
+  "sites": [
+    {
+      "key": "starclock",
+      "name": "Starclock",
+      "level": 2,
+      "department": "45",
+      "count": 2,
+      "pickable": 2,
+      "max": 0.524
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "5d30a48652e3eb84b55115ee592fe181670c83b19305582bd7be8bfa04a20333",
+    "bytes": 112888,
+    "vertices": 6409,
+    "triangles": 5804,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "b8f1b49574346a06fb8c6990380a4ec147d5e67112e0e6b1a26fc13848a334a3",
+    "bytes": 121264,
+    "vertices": 6887,
+    "triangles": 6239,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "ba2721ee0207bd9e5bfd22cdbc9edcb9f0c42baec7c7f0d826d959a72c07574a",
+    "bytes": 118468,
+    "vertices": 6725,
+    "triangles": 6097,
+    "shellTriangles": 0
+  },
+  "packedSource": {
+    "vertices": 6409,
+    "indices": 24948,
+    "triangles": 8316
+  },
+  "archiveCleanup": {
+    "collapsedRemoved": 0,
+    "duplicateFacesRemoved": 2512,
+    "reversePairsKept": 162,
+    "verticesReleased": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "chochin_3d",
+  "name": "The Lanternbloom",
+  "family": "face",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "chochin_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "chochin_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2457045197912534,
+      0.0,
+      -0.27671132541886656
+    ],
+    "max": [
+      0.2457045197912534,
+      1.0,
+      0.27671132541886656
+    ],
+    "dimensions": [
+      0.4914090395825068,
+      1.0,
+      0.5534226508377331
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.527
+    }
+  ],
+  "original": {
+    "sha256": "990757923efe9f279f9f000b61d2d53d6ab87d8c9b68226e1710aff0508602b7",
+    "bytes": 67676,
+    "triangles": 3478,
+    "vertices": 3805,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "0b0fb4f819fe27e62e652f906ce188def994f7e06aba74adc5a777d7cf5103fd",
+    "bytes": 133784,
+    "triangles": 8376,
+    "vertices": 6866,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "93a6623b635a3d31f461904048f1cce0d0636acbb288eec47e5e8a2362ab815f",
+    "bytes": 74244,
+    "triangles": 3874,
+    "vertices": 4156,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

@@ -1,0 +1,119 @@
+{
+  "id": "sommelier_3d",
+  "name": "The Decanter",
+  "family": "tide",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "hip": 35.35,
+    "lean": 0,
+    "sq": 1.012,
+    "slosh": 5.021492636296659,
+    "wave": 0,
+    "tray": [
+      -21,
+      31.50817822605553,
+      -9
+    ],
+    "trayTilt": 0,
+    "swing": 0.6775709680740424,
+    "tip": [
+      25,
+      30.2
+    ],
+    "aim": -52,
+    "spin": 0,
+    "feel": 0,
+    "nod": -9.434712181799046,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -24.648921507150867,
+      0.2440115127399891,
+      -24.632657257109447
+    ],
+    "hi": [
+      25.24545274586115,
+      96.73704651700629,
+      17.033559594451734
+    ],
+    "origin": [
+      0.29826561935514206,
+      0.2440115127399891,
+      -3.799548831328856
+    ],
+    "scale": 96.4930350042663
+  },
+  "nodes": [
+    {
+      "name": "sommelier_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "sommelier_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2585528122806482,
+      0,
+      -0.21588793603320414
+    ],
+    "max": [
+      0.2585528122806482,
+      1,
+      0.21588793603320414
+    ],
+    "dimensions": [
+      0.5171056245612964,
+      1,
+      0.4317758720664083
+    ]
+  },
+  "sites": [
+    {
+      "key": "bake",
+      "name": "Tiny Batch • Glazed edition",
+      "level": 2,
+      "department": "47",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.5
+    },
+    {
+      "key": "front47",
+      "name": "Little Homes • Tea for two",
+      "level": 2,
+      "department": "47",
+      "count": 1,
+      "pickable": 1,
+      "max": 1.119
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "f6959c1434e60849c3abe820280433fc80f6d28f745592b42f09c578d2e23cdb",
+    "bytes": 182904,
+    "vertices": 9935,
+    "triangles": 10422,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "7bda251705d6bbfd11e5fbe115a1d2883a430a8563c42f266234896f10ac2ac5",
+    "bytes": 190084,
+    "vertices": 10332,
+    "triangles": 10820,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "fb49a3a1a19b6009f5ec93d04f0d85e5e522702572d22b5a3afa0ae74c2c7a43",
+    "bytes": 189088,
+    "vertices": 10278,
+    "triangles": 10762,
+    "shellTriangles": 0
+  }
+}

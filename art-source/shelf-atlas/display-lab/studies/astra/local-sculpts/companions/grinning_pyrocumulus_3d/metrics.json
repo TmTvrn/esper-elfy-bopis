@@ -1,0 +1,68 @@
+{
+  "id": "grinning_pyrocumulus_3d",
+  "name": "The Grinning Pyrocumulus",
+  "family": "face",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "grinning_pyrocumulus_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "grinning_pyrocumulus_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4226203192236091,
+      0.0,
+      -0.3122348704489273
+    ],
+    "max": [
+      0.4226203192236091,
+      1.0,
+      0.3122348704489273
+    ],
+    "dimensions": [
+      0.8452406384472182,
+      1.0,
+      0.6244697408978546
+    ]
+  },
+  "sites": [
+    {
+      "key": "front16",
+      "name": "Sky & Water • Science bench",
+      "level": 0,
+      "department": "16",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.991
+    }
+  ],
+  "original": {
+    "sha256": "063272b1d3d42b1612ca93df6e69c6cb5e3aa1472ef41012c652a5615006c11d",
+    "bytes": 347372,
+    "triangles": 17438,
+    "vertices": 20130,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "50ff302d4b55f5648bc3e7af5b3da31ca608a3f36b03b9a38387560012bfc072",
+    "bytes": 483460,
+    "triangles": 27429,
+    "vertices": 26476,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "575d301cda9d992647f29c13cf241e4ff1a731806a85d48f50ad0db78cf9f320",
+    "bytes": 384600,
+    "triangles": 20908,
+    "vertices": 21499,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

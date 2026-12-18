@@ -1,0 +1,150 @@
+{
+  "id": "sclera_magus_3d",
+  "name": "The Sclera Seer",
+  "family": "hollow",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "t": 0,
+    "bob": 0,
+    "lean": 0.4673020107703806,
+    "skirt": [
+      0.5081782260555319,
+      0.4
+    ],
+    "head": {
+      "nod": 1.682941969615793,
+      "roll": 0
+    },
+    "eye": {
+      "open": 0.88,
+      "gaze": [
+        0.45,
+        -0.019023481823052413,
+        0.85
+      ],
+      "dil": 0.12,
+      "lit": 0.55
+    },
+    "f": [
+      11.239712769302102,
+      26.765968185995206,
+      -0.5
+    ],
+    "b": [
+      -8.5,
+      28.257323886327107,
+      3.6
+    ],
+    "elbows": {
+      "f": [
+        -0.8,
+        -0.1,
+        -0.55
+      ],
+      "b": [
+        -0.75,
+        -0.1,
+        0.6
+      ]
+    },
+    "fh": {
+      "curl": 0.7,
+      "open": 0.15
+    },
+    "bh": {
+      "curl": 0.7,
+      "open": 0.15
+    },
+    "spines": {
+      "lift": 2.869424363598091
+    },
+    "tend": {
+      "amp": 1,
+      "drag": -1.1184469031606714
+    },
+    "glow": 0.55,
+    "belt": 0.45,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -24.549582619742964,
+      -13.924325103323685,
+      -18.406522641865113
+    ],
+    "hi": [
+      18.178710225619035,
+      87.26930975025745,
+      12.776317157178873
+    ],
+    "origin": [
+      -3.1854361970619642,
+      -13.924325103323685,
+      -2.81510274234312
+    ],
+    "scale": 101.19363485358113
+  },
+  "nodes": [
+    {
+      "name": "sclera_magus_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "sclera_magus_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.21112704855494857,
+      0,
+      -0.15408795434430983
+    ],
+    "max": [
+      0.21112704855494857,
+      1,
+      0.15408795434430983
+    ],
+    "dimensions": [
+      0.42225409710989714,
+      1,
+      0.30817590868861966
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.549
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "d46f79464ebcf1ed4c7e6d0770271f4e306c61373e58cb19cbd6750ed1a6620d",
+    "bytes": 119340,
+    "vertices": 6792,
+    "triangles": 6113,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "af2f67a75a525431836d79a3a250bf4ddac9d1a9975fb14f26ec73f5e3c5e9fc",
+    "bytes": 137132,
+    "vertices": 7805,
+    "triangles": 7048,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "067efba20fd14883b9ed19c8add7954485ef4e94e3b9ec7e947c5bf77141c2bc",
+    "bytes": 131600,
+    "vertices": 7492,
+    "triangles": 6752,
+    "shellTriangles": 0
+  }
+}

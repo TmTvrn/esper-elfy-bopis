@@ -1,0 +1,68 @@
+{
+  "id": "acolyte_nil_3d",
+  "name": "Novice Nil",
+  "family": "face",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "acolyte_nil_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "acolyte_nil_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2544328135013886,
+      0.0,
+      -0.19284646137882624
+    ],
+    "max": [
+      0.2544328135013886,
+      1.0,
+      0.19284646137882624
+    ],
+    "dimensions": [
+      0.5088656270027772,
+      1.0,
+      0.3856929227576525
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.246
+    }
+  ],
+  "original": {
+    "sha256": "8dac11fda7008c968e2f5a33a7a33da20f3f39756ff6e16f799172354c31f949",
+    "bytes": 55848,
+    "triangles": 2876,
+    "vertices": 3120,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "fb2214b4f1dbdc76339484537b12b47078ccb3079ac15280f7d97709061b9249",
+    "bytes": 92576,
+    "triangles": 5349,
+    "vertices": 4945,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "fdbc079c589442553383026c620c67f5e056cfff2f7b92d5c97814c68631ca3b",
+    "bytes": 63572,
+    "triangles": 3316,
+    "vertices": 3545,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

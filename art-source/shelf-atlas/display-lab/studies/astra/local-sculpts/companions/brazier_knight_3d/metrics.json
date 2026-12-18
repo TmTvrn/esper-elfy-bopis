@@ -1,0 +1,68 @@
+{
+  "id": "brazier_knight_3d",
+  "name": "The Brazier Knight",
+  "family": "lantern",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "brazier_knight_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "brazier_knight_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0.0,
+      -0.3212073122348704
+    ],
+    "max": [
+      0.500015259254738,
+      0.8582110049745171,
+      0.3212073122348704
+    ],
+    "dimensions": [
+      1.0,
+      0.8582110049745171,
+      0.6424146244697408
+    ]
+  },
+  "sites": [
+    {
+      "key": "forge",
+      "name": "Sky Forge",
+      "level": 0,
+      "department": "13",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.789
+    }
+  ],
+  "original": {
+    "sha256": "789cca649604af8e1bea46e57931884426b3c0a77dd372e71a31277624a5a9f9",
+    "bytes": 121572,
+    "triangles": 6194,
+    "vertices": 6937,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "8b09b4c430fc34b46a5a55bcbb0f461bb19f4eb5cfca4597f87ab41f6ff5a62d",
+    "bytes": 126052,
+    "triangles": 6436,
+    "vertices": 7190,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "39e759c0928adc5435529db42177c33c439532feea58a5e69b63afc699ba902c",
+    "bytes": 123472,
+    "triangles": 6290,
+    "vertices": 7048,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

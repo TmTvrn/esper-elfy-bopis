@@ -1,0 +1,68 @@
+{
+  "id": "copycat_marcel_3d",
+  "name": "Copycat Mirro",
+  "family": "face",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "copycat_marcel_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "copycat_marcel_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.14850306711020234,
+      0.0,
+      -0.09173863948484756
+    ],
+    "max": [
+      0.14850306711020234,
+      1.0,
+      0.09173863948484756
+    ],
+    "dimensions": [
+      0.29700613422040467,
+      1.0,
+      0.18347727896969512
+    ]
+  },
+  "sites": [
+    {
+      "key": "tricks",
+      "name": "Pocket Circus • Mirror act",
+      "level": 2,
+      "department": "19",
+      "count": 2,
+      "pickable": 2,
+      "max": 1.413
+    }
+  ],
+  "original": {
+    "sha256": "f0c94f2afe9c95b243f98022e8983a6e3f4208d54c97e07f31cc15e01943abd4",
+    "bytes": 106232,
+    "triangles": 5726,
+    "vertices": 5893,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "996b3b9d6f78db62f7011ebc1a85156eb177f8998c312d6f9ec89c5618062fca",
+    "bytes": 161968,
+    "triangles": 9201,
+    "vertices": 8801,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "0c02296538f264a5916572f41097a4f0234a8e843a279420ca5a3634128251ea",
+    "bytes": 121612,
+    "triangles": 6808,
+    "vertices": 6635,
+    "shellTriangles": 0
+  },
+  "shared": false
+}
