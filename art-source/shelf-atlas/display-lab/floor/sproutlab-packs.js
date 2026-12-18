@@ -1,5 +1,6 @@
 import {BoxGeometry,CanvasTexture,InstancedMesh,Matrix4,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {kits} from './sproutlab-feature.js'
+import {nurseryWindow} from './first-play-case.js'
 
 // Three approved faces and one character side stamp share a single sheet.
 // The RGB face exports include black gutters and stray registration lines.
@@ -88,8 +89,9 @@ export function cartons(group){
     mesh.name=name+' cartons'
     const matrix=new Matrix4().makeScale(.001,.001,.001)
     for(const [j,p] of copies.entries())mesh.setMatrixAt(j,matrix.setPosition(...p))
-    group.add(mesh)
-    lanes.set(id,mesh)
+    const layers=i===0?[mesh,...nurseryWindow(mesh)]:[mesh]
+    group.add(...layers)
+    lanes.set(id,layers)
   }
-  return (id,n)=>{lanes.get(id).count=n}
+  return (id,n)=>{for(const mesh of lanes.get(id))mesh.count=n}
 }

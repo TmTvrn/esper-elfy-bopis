@@ -182,7 +182,7 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
     }else if(upper){
       figure('grin_wraith',x,y+.141,.406,.832,-.047)
     }else if(side<0){
-      figure('gutterwick',x-.215,y+.141,.389,.653,.222)
+      figure('gutterwick',x-.215,y+.141,.411,.653,.222)
       figure('slyburrow',x+.224,y+.141,.386,.617,-.091)
     }else{
       figure('lumen',x-.238,y+.141,.38,.697,.072)

@@ -72,6 +72,11 @@ import { comaCast } from './coma-cast.js'
 import { geyserCast } from './geyser-cast.js'
 import { silicaCast } from './silica-cast.js'
 import { lumenCast } from './lumen-cast.js'
+import { opalineCast } from './opaline-cast.js'
+import { resinCast } from './resin-cast.js'
+import { vitraCast } from './vitra-cast.js'
+import { brittleCast } from './brittle-cast.js'
+import { mistralCast } from './mistral-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -346,6 +351,11 @@ const molds=Object.freeze({
   geyser:geyserCast,
   silica:silicaCast,
   lumen:lumenCast,
+  opaline:opalineCast,
+  resin:resinCast,
+  vitra:vitraCast,
+  brittle:brittleCast,
+  mistral:mistralCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

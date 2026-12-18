@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 73 | 108 | 164 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 78 | 117 | 150 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 73 | 108 | 251 | 22 | 671 | 66 | 735 |
+| All | 454 | 78 | 117 | 237 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -15,21 +15,15 @@
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Nebulurk at [starline](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=starline&toy=nebulurk) · [nebulurk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nebulurk/nebulurk.glb)
-- Ricketback at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=ricketback) · [ricketback.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ricketback/ricketback.glb)
-- Smoulderjaw at [vinyl](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vinyl&toy=smoulderjaw) · [smoulderjaw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/smoulderjaw/smoulderjaw.glb)
-- Gutterwick at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=gutterwick) · [gutterwick.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gutterwick/gutterwick.glb)
-- Slyburrow at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=slyburrow) · [slyburrow.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/slyburrow/slyburrow.glb)
-- Quillbreach at [odd](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=odd&toy=quillbreach) · [quillbreach.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/quillbreach/quillbreach.glb)
-- Voidwell at [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=voidwell) · [voidwell.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/voidwell/voidwell.glb)
-- Hornwhisper at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=hornwhisper) · [hornwhisper.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hornwhisper/hornwhisper.glb)
-- Palmseer at [puzzle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=puzzle&toy=palmseer) · [palmseer.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/palmseer/palmseer.glb)
+- Kilnmouth at [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=kilnmouth) · [kilnmouth.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kilnmouth/kilnmouth.glb)
+- Keening Slab at [glitch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glitch&toy=keening_slab) · [keening_slab.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/keening_slab/keening_slab.glb)
+- Polewrack at [signal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=signal&toy=polewrack) · [polewrack.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/polewrack/polewrack.glb)
 
 ## Next display candidates
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Astra · Gallery 251 and up (139)
+### Astra · Gallery 251 and up (122)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

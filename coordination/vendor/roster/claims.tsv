@@ -1,13 +1,4 @@
 model	team
-slyburrow	Neon
-nebulurk	Neon
-gutterwick	Neon
-ricketback	Neon
-palmseer	Neon
-voidwell	Neon
-hornwhisper	Neon
-quillbreach	Neon
-smoulderjaw	Neon
 keening_slab	Neon
 kilnmouth	Neon
 polewrack	Neon
@@ -17,8 +8,20 @@ strutcrest	Neon
 stitchmirth	Neon
 lurkgrin	Neon
 rimebellow	Neon
-opaline	Astra
-resin	Astra
-vitra	Astra
-brittle	Astra
-mistral	Astra
+hark_ninefold	Neon
+trice_fulgur	Neon
+dispensary_kiosk	Neon
+wickwarden_tallow	Neon
+frizz_carder	Neon
+plumb_deepwell	Neon
+bijou_elytra	Neon
+dame_thornveil	Neon
+yolk	Neon
+brine	Astra
+curdle	Astra
+fulgur	Astra
+lagoon	Astra
+lac	Astra
+matron_clutch	Local Astra
+dame_pitch	Local Astra
+granny_tatter	Local Astra

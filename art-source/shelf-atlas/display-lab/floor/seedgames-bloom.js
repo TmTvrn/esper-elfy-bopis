@@ -2,6 +2,7 @@ import {Group,Shape} from 'three'
 import {bead,box,disc,hoop,merge,panel,post,step,white} from './gearbench-parts.js'
 import {amber,cocoa,lime,pale,spring,wire} from './sproutlab-parts.js'
 import {chime,oval} from './gardenbench-parts.js'
+import {finishRail} from './first-play-trails.js'
 
 const {PI,sin,cos}=Math
 const pink=0xff245f,purple=0xaf21ea,aqua=0x35efeb,berry=0x611194
@@ -26,7 +27,8 @@ function race(){
   }
   disc(g,berry,0,158,138,25,38)
   disc(g,white,0,158,161,14,12)
-  return merge('Bloom Turbo • spiral tracks',g)
+  const rail=finishRail(g)
+  return merge('Bloom Turbo • spiral tracks',g).add(rail)
 }
 function starter(){
   const g=new Group(),s=new Shape()

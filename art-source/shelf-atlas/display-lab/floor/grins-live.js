@@ -5,6 +5,7 @@ import {
 import {bake} from './wonder.js'
 import {dress,drawer,drawerY,insertDepth,insertSize,insertX,lampX,pocket,tooth} from './grins-carton.js'
 import {figures,grinsBank} from './grins-feature.js'
+import {shelfImp} from './finish-fangs.js'
 
 // A strip per character. Keep all six outlined plates, square portraits
 // and price stubs together. Only one map upload after the images arrive.
@@ -172,6 +173,11 @@ export default function grins({scene,track,shop}){
   root.position.set(grinsBank.x,grinsBank.y,grinsBank.z)
   root.rotation.y=grinsBank.yaw
   root.scale.setScalar(.001)
+  const crest=root.clone(false)
+  crest.name='Split Grins • marquee'
+  shelfImp(crest)
+  scene.add(crest)
+  track(crest,20)
   cases(root,art)
   const show=inserts(root,art)
   shop?.register(grinsBank,figures,show)

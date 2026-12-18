@@ -88,7 +88,12 @@ function palace({box,put,ball,art,label,logo,figure}){
     box(x,1.681,.832,.512,.578,.051,ink)
     if(i%2){
       box(x,1.963,1.015,.044,.051,.337,gold)
-      figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
+      if(i===1){
+        box(x,1.354,1.122,.512,.04,.424,lagoon)
+        box(x,1.379,1.122,.494,.01,.406,gold)
+        // Let visitors see the mask between the palms.
+        figure('palmseer',x,1.384,1.139,.546,-.283)
+      }else figure('keybrat',x,1.384,1.139,.546,-.091)
     }else figure('maw_chest',x,1.334,1.164,.544,-.12*i)
     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
   }

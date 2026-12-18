@@ -6,6 +6,7 @@ import {
 } from 'three'
 import {part,bake,strut} from './wonder.js'
 import {labTanks,mixSite} from './goo-shelf.js'
+import {sealedLids} from './finish-slime.js'
 
 const {PI,sin,cos,abs}=Math
 const mint=0x48ffbb,acid=0xcdfb21,ice=0xd3fff3
@@ -101,6 +102,9 @@ export function gooMix({scene,track,player,reduced}){
   const root=new Group()
   root.name='Goo Crew • mixing canopy'
   root.position.set(mixSite.x,0,mixSite.z)
+  const caps=sealedLids(root)
+  root.updateMatrixWorld(true)
+  track(caps,6,.03)
   const frame=new Group(),gel=new Group()
   canopy(frame,gel)
   const glossy=new MeshPhongMaterial({vertexColors:true,shininess:56,specular:0x355645})

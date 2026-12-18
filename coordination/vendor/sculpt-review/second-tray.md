@@ -93,3 +93,17 @@ The fine limbs on Fleece Cumula leave room to see the shears around the cloud. A
 ![Fleece and Maru beside their portraits and earlier toys](guardians-casts.webp)
 
 ![All five figures compared at shelf size](journey-and-guardians-stamps.webp)
+
+### Fire opal and amber
+
+Opaline’s opal face has a narrow smile and bright seams under the surface. Resin carries whole leaves along the back and smaller flecks inside the amber. Both fit their original pivots.
+
+![Opaline and Resin beside their Gallery images and original casts](inclusions-casts.webp)
+
+### Glass, caramel and frost
+
+Vitra holds a fan of black glass tipped in orange. Five strings stretch between Brittle’s hands like threads of pulled sugar. Look under the bottom one for a suspended bead. Mistral’s frosted head trails five separate plumes, with a tiny curl escaping from the whistle.
+
+![Vitra, Brittle and Mistral compared to the reference and the first toy](fan-casts.webp)
+
+![All five figures at shelf size](inclusions-and-fan-stamps.webp)

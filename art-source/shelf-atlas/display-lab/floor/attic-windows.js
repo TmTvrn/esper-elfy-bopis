@@ -185,8 +185,9 @@ export function puzzleWindow(kit){
   box(0,.253,.572,1.297,.282,.021,wine)
   box(0,.451,.333,1.399,.066,.498,gold)
   box(0,.53,.332,.852,.095,.453,violet)
-  box(0,.584,.332,.693,.036,.381,gold)
-  figure('palmseer',.029,.602,.362,.844,-.235)
+  // Carry the low ribbon out from the arch on the deeper gilt step.
+  box(0,.584,.354,.693,.036,.445,gold)
+  figure('palmseer',.029,.602,.397,.844,-.235)
   for(const [j,c] of [mint,pink,'#ff6846'].entries()){
     for(const row of [0,1]){
       const x=(j-1)*(row?.393:.432),y=row?1.505-.13*Math.abs(j-1):.249

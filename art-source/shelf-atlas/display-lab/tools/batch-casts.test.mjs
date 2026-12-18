@@ -184,7 +184,10 @@ const vendorBounds={
   cap_ronin:[1,.950,.715],kintsuga:[1,.980,.891],rivet_warden:[.757,1,.640],
   ribcage_brute:[1,.620,.914],hivelancer:[1,.658,.894],vertex_bruiser:[1,.694,.428],
   tidebauble:[.782,1,.953],nacrelle:[.764,1,.511],dreamdoor:[.702,1,.605],
-  wardenmoss:[.931,1,.638],snickerling:[.891,1,.584],boggleflop:[.925,1,.935]
+  wardenmoss:[.931,1,.638],snickerling:[.891,1,.584],boggleflop:[.925,1,.935],
+  slyburrow:[.605,1,.478],nebulurk:[1,.808,.612],gutterwick:[.498,1,.626],
+  ricketback:[.673,1,.565],palmseer:[1,.866,.518],voidwell:[.887,1,.591],
+  hornwhisper:[.892,1,.56],quillbreach:[.953,1,.807],smoulderjaw:[1,.710,.608]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -262,6 +265,8 @@ for(const [i,[name,edition]] of editions.entries()){
     else if(vendor&&id==='rivet_warden')assert.ok(stats.triangles<=1792)
     else if(vendor&&id==='ribcage_brute')assert.ok(stats.triangles<=2740)
     else if(vendor&&id==='vertex_bruiser')assert.ok(stats.triangles<=672)
+    // Quillbreach has ten extended needles and four retracted turrets.
+    else if(vendor&&id==='quillbreach')assert.ok(stats.triangles<=1940)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)

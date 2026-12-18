@@ -9,26 +9,20 @@ import {box,cyl,group,mold,put,tau} from './toy-workshop.js'
 import {control,cream,navy,tile} from './firstcrack-parts.js'
 import {kits} from './pillowforts-feature.js'
 import {badge} from './pillowforts-art.js'
+import {clearGlass,fillGlass,section} from './finish-lamp.js'
 
 const walnut=0x653021,grain=0x904c2e,bronze=0x57302a
 const {sin,cos}=Math
 
 function glass(blue){
-  const geo=new BufferGeometry(),pos=[],index=[],glow=[],shade=[]
-  const rx=blue?116:191,ry=blue?137:183
+  const geo=new BufferGeometry(),pos=[],index=[],glow=[],shade=[],uv=[]
   const n=36,rings=16
   for(let j=0;j<n;j++){
-    const a=tau*j/n,c=cos(a),s=sin(a)
-    // A wider base, slanted crown and a scooped-in shoulder. Offset
-    // the circular bore independently of the outside contour.
-    const width=1-.19*s+.05*cos(3*a+.5)
-    const x=rx*(width*c+.074*s)
-    const y=ry*(s+1)*(.98+.093*c)
-    const u=rx*(c*.397+.057),v=ry*((blue?.387:.367)*s+1.041)
+    const a=tau*j/n,s=sin(a),place=section(blue,a)
     for(let k=0;k<rings;k++){
       const q=tau*k/rings,t=(1+cos(q))/2
-      const thick=(blue?59:95)*(1-.18*s+.05*cos(4*a))
-      pos.push(u+(x-u)*t,v+(y-v)*t,thick*sin(q))
+      pos.push(...place(t,sin(q)))
+      uv.push(t,j/n)
       glow.push((1-t)**3.9)
       shade.push(.31+.42*t+.28*sin(q)**2+.12*s)
       const start=j*rings,next=(j+1)%n*rings,m=(k+1)%rings
@@ -38,10 +32,14 @@ function glass(blue){
   geo.setAttribute('position',new Float32BufferAttribute(pos,3))
   geo.setIndex(index)
   geo.computeVertexNormals()
+  if(!blue){
+    geo.setAttribute('uv',new Float32BufferAttribute(uv,2))
+    return clearGlass(geo)
+  }
   const colors=new Float32BufferAttribute(new Float32Array(pos.length),3)
   geo.setAttribute('color',colors)
-  const bright=new Color(blue?0x38f5ff:0xffe594),body=new Color(blue?0x0768ab:0xff7b00)
-  const core=new Color(blue?0xbefff5:0xfffad8),c=new Color()
+  const bright=new Color(0x38f5ff),body=new Color(0x0768ab)
+  const core=new Color(0xbefff5),c=new Color()
   const paint=new MeshPhongMaterial({vertexColors:true,shininess:34,specular:0xcda280})
   return {geo,paint,light(level){
     for(let i=0;i<glow.length;i++){
@@ -59,12 +57,12 @@ function glass(blue){
 function pool(root,blue,x,z){
   const g=new BufferGeometry(),pos=[],rgba=[],index=[]
   const color=new Color(blue?0x29caf1:0xffb133)
-  function ellipse(y,w,d){
+  function ellipse(y,w,d,offset=0){
     const start=pos.length/3,n=30
     for(const [j,[s,alpha]] of [[0,.92],[.57,.73],[1,0]].entries()){
       for(let i=0;i<n;i++){
         const a=tau*i/n,q=start+j*n+i,r=start+j*n+(i+1)%n
-        pos.push(w*s*cos(a),y,d*s*sin(a))
+        pos.push(offset+w*s*cos(a),y,d*s*sin(a))
         rgba.push(color.r,color.g,color.b,alpha)
         if(j>0)index.push(q,r-n,r,q,q-n,r-n)
       }
@@ -72,6 +70,10 @@ function pool(root,blue,x,z){
   }
   ellipse(94,blue?185:273,206)
   if(blue)ellipse(162,137,93)
+  else{
+    color.set(0x375cff)
+    ellipse(95,56,74,145)
+  }
   g.setAttribute('position',new Float32BufferAttribute(pos,3))
   g.setAttribute('color',new Float32BufferAttribute(rgba,4))
   g.setIndex(index)
@@ -105,8 +107,9 @@ export function bloblight(ctx){
   put(root,badge(4,379),art,'BlobLight • insignia',1,611,244)
   return [false,true].map(blue=>{
     const x=blue?244:-214,lamp=glass(blue),halo=pool(root,blue,x,z)
-    put(root,lamp.geo,lamp.paint,blue?'BlobLight • blue':'BlobLight • amber',x,blue?187:121,z)
-      .rotation.y=blue?-.314:-.223
+    const shell=put(root,lamp.geo,lamp.paint,blue?'BlobLight • blue':'BlobLight • amber',x,blue?187:121,z)
+    shell.rotation.y=blue?-.314:-.223
+    if(!blue)fillGlass(shell,root,x,109,z)
     const labels=blue?['Light the blue lamp','Dim the blue lamp']:['Dim the amber lamp','Light the amber lamp']
     let last
     return control(ctx,labels,[[blue?19:12,0,.33,.12,blue?2040:1030]],.52,f=>{

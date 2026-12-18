@@ -214,7 +214,9 @@ export function softVinyl(kit){
     logo('vinyl',0,1.698,.193,.405,.133)
     bead(0,1.829,.018,.421,.174,.366,rim)
     pad(0,1.89,.018,.467,.047,.389,ivory)
-    pad(0,1.918,.018,.41,.018,.343,base)
+    // An extended lip on the left supports the tripod's outer toe.
+    if(left)pad(0,1.918,.058,.525,.018,.47,base)
+    else pad(0,1.918,.018,.41,.018,.343,base)
     // The lid is hinged upright behind the sample, like a bright halo.
     const hinge=-.139*side
     box(hinge,1.941,-.166,.126,.047,.152,base)
@@ -232,7 +234,7 @@ export function softVinyl(kit){
       const a=i*.36
       ball(hinge+.224*sin(a),2.206+.252*cos(a),-.159,.037,i%2?ivory:gold)
     }
-    figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?.112:-.212)
+    figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?-.3:-.212)
   }
 }
 

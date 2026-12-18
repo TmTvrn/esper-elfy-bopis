@@ -164,6 +164,11 @@ export function vinylRing(kit){
     for(const s of sides)box(x+.423*s,top+.023,.446,.061,.009,.01,ice)
     label(name,x,base+.064,front+.009,0,.656,.092,card,cream)
     for(const [id,dx,lift,z,size,yaw] of figures){
+      // Turn the foot of the Ricketback card into a shallow shoe tray.
+      if(id==='ricketback'){
+        box(x,base+.057,fold,.589,.075,.033,card)
+        box(x,base+lift-.009,fold,.59,.018,.277,glint)
+      }
       figure(id,x+dx,base+lift,z,size,yaw)
     }
   }

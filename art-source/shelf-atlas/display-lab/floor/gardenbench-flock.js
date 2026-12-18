@@ -2,6 +2,7 @@ import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshPhongMaterial} from
 import {bead,disc,merge,rounded,step} from './gearbench-parts.js'
 import {amber,cocoa,jade,lime,pale,pine,spring,wire} from './sproutlab-parts.js'
 import {chime,easel,loopTree,planter} from './gardenbench-parts.js'
+import {swatches} from './first-play-trails.js'
 
 const {sin,cos,PI}=Math,n=48
 const route=(f,pass)=>[58*sin(2*PI*f)*(pass%2?-1:1),-136+272*f]
@@ -65,6 +66,7 @@ export function roller(){
     rounded(g,i%2?0xd78d5e:0xf2c480,s*(185+11*sin(i*.72)),62,32*i-154,27,26,28,4)
   planter(g,134,56,-135,41)
   loopTree(g,133,86,-133,95)
+  swatches(board,g)
   drum.position.y=-58
   tools.add(brush(),drum)
   board.add(merge('Flock Roller • dark nap',g),...rows,tools)

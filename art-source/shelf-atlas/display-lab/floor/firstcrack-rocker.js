@@ -6,6 +6,7 @@ import {ball,box,cyl,group,mold,pin,pipe,put,tau} from './toy-workshop.js'
 import {control,blue,chalk,coral,cream,foam,ivory,navy,ocean,peach,sun,teal,tile} from './firstcrack-parts.js'
 import {emblem} from './firstcrack-art.js'
 import {kits} from './firstcrack-feature.js'
+import {burrow} from './first-play-burrow.js'
 import {ribbon} from './firstcrack-ribbon.js'
 
 const shaft=-329,dot=-21,well=232,center=171
@@ -63,6 +64,7 @@ export function rocker(ctx){
     part(ramp,pin,peach,s*399,478,-52,23,23,34)
   }
   part(ramp,pin,peach,0,100,-39,31,31,99)
+  const [left,top,right]=burrow(room,ramp,mat)
   const back=mold(room,ramp,mat,'Nibbin • cradle')
   put(back,emblem(2,483),art,'Nibbin • heading',0,565,-28)
   const platform=group(room,0,99)
@@ -94,11 +96,12 @@ export function rocker(ctx){
   lens.scale.set(72,72,55)
   return [
     control(ctx,['Slide the N rings','Lower the N rings'],
-      [[13,0,.14,.11,875],[18,.24,.21,.11,1060]],.43,f=>{rings.position.y=87+37*f},.71),
+      [[13,0,.14,.11,875],[18,.24,.21,.11,1060]],.43,f=>{rings.position.y=87+37*f;left(f)},.71),
     control(ctx,['Press the coral i','Release the i'],
-      [[17,0,.21,.13,830],[9,.19,.26,.14,990]],.32,f=>{button.position.y=316-27*f}),
+      [[17,0,.21,.13,830],[9,.19,.26,.14,990]],.32,f=>{button.position.y=316-27*f;top(f)}),
     control(ctx,['Rock the blue ball','Rock the ball back'],
       [[5,0,.36,.12,590],[12,.65,.24,.12,870],[7,1.02,.22,.1,510]],1.54,(f,t)=>{
+        right(f)
         const a=-.12+f*(tau+.24)
         platform.rotation.z=.094-.188*f+.032*Math.sin(t*tau*2)*Math.sin(t*Math.PI)
         marble.position.set(well+42*Math.sin(a),center-42*Math.cos(a),72)

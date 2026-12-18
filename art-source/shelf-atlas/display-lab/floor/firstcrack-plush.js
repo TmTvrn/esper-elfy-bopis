@@ -8,6 +8,7 @@ import {kits} from './firstcrack-feature.js'
 import {chalk,control,cream,ink,navy,orange,plum,rose,smoothBall,tile} from './firstcrack-parts.js'
 import {ribbon} from './firstcrack-ribbon.js'
 import {flockPair} from './firstcrack-flock.js'
+import {pocketPatch} from './first-play-threads.js'
 
 const blueberry=0x124697,blackberry=0x631d57,pear=0xd8e02c
 const tip=0xff9ea5
@@ -44,7 +45,8 @@ export function plush(ctx){
   const {root,mat,art}=ctx
   const room=group(root,kits[0].x,4,1460),body=new Group(),display=new Group()
   wrapping(body,false)
-  mold(room,body,mat,'Fuzzy Theory • plush',-121)
+  const largePatch=pocketPatch(body)
+  mold(room,body,mat,'Fuzzy Theory • plush',-121).add(largePatch)
   const tab=new Group()
   tile(tab,tip,63,0,0,144,83,52,29)
   for(let j=-2;j<=2;j++)part(tab,box,rose,111,j*12,25,4,6,3)
@@ -67,7 +69,9 @@ export function plush(ctx){
   const vinyl=group(clasp,0,-292,0)
   vinyl.scale.setScalar(1/3)
   wrapping(vinyl,true)
+  const smallPatch=pocketPatch(clasp,true)
   const clip=mold(room,clasp,mat,'Fuzzy Theory • clip',232,419,92)
+  clip.add(smallPatch)
   clip.scale.setScalar(.59)
   const velvet=control(ctx,['Tuck the velvet tip','Pull the pink tip out'],
     [[12,0,.16,.12,790],[18,.14,.24,.1,1050]],.63,f=>{

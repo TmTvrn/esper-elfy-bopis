@@ -47,8 +47,8 @@ cabinetWall.build({put:skip,box:skip,logo:skip,art:skip,label:skip,ball:skip,
 })
 
 test('six sample fronts keep their poses, upper prints and 1520 mm cap',()=>{
-  const {scene}=setup(),{x,y,z}=grinsBank
-  const bounds=new Box3().setFromObject(scene)
+  const {get}=setup(),{x,y,z}=grinsBank
+  const bounds=new Box3().setFromObject(get('Split Grins • Box office'))
   assert(bounds.min.x>=x-2.566&&bounds.max.x<=x-.533)
   assert(bounds.min.z>=z-cabinetWall.depth&&bounds.max.z<z-.76)
   assert(bounds.min.y>y&&bounds.max.y<=y+1.694)

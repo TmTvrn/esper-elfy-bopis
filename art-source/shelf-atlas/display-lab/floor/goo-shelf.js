@@ -12,11 +12,15 @@ export const mixSite={x:gunkSite.x,z:gunkSite.z}
 export const mixView={from:[-20.83,1.43,30.43],to:[mixSite.x,2.052,26.65]}
 export const labTanks=[-.85,-.175,.5,1.175,1.85]
 const pairs=[-.245,.344,.933]
+// A sideways pair in the middle lets shoppers see the closed lids.
+// Both neighbors keep their upright jars and full-size sleeve fronts.
+export const lidPair={x:pairs[1],y:.489,z:.583}
 const tins=[1.552,2.125]
 const face=(vendor,u,y,v,w,h)=>({vendor,x:mixSite.x+u,y,z:mixSite.z+v,w,h})
 export const gooPrints=[
   face('gunkworks-mixing-kit',columns[1],.38,.105,.339,.452),
-  ...pairs.map(u=>face('slime-division-tubs',u,.313,.637,.464,.348)),
+  ...pairs.map((u,i)=>i===1?face('slime-division-tubs',u,.239,.637,.28,.21):
+    face('slime-division-tubs',u,.313,.637,.464,.348)),
   ...tins.map(u=>face('black-lagoon-ooze-tin',u,.332,.633,.492,.369)),
 ]
 
@@ -113,16 +117,28 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
   }
   gunkShelf({box,put,label})
   // Twin tubs in open-top sleeves with ribbed caps projecting above.
-  for(const x of pairs){
-    strip(x,.314,.61,.552,.364,.048,ink)
+  for(const [j,x] of pairs.entries()){
+    strip(x,j===1?.239:.314,.61,.552,j===1?.226:.364,.048,ink)
     for(const s of [-1,1]){
-      const u=x+.135*s,c=s<0?lime:'#802eca'
+      const u=x+.135*s,c=s<0?'#6ebc15':'#802eca'
+      if(j===1){
+        const {y,z}=lidPair
+        // Two jars rest lengthwise in the tray, 7 mm below the next shelf.
+        strip(u,.244,.315,.26,.24,.451,plum)
+        put('rod',u,y,.305,.249,.407,.249,c,PI/2)
+        put('rod',u,y,z-.038,.267,.076,.267,ink,PI/2)
+        for(let i=0;i<3;i++){
+          const w=.06+.015*i
+          strip(x+s*.209,.272-i*.024,.636,w,.007,.002,i?c:gold)
+        }
+        continue
+      }
       tank(u,.33,.432,.249,.407,c)
       tank(u,.56,.432,.267,.076,ink)
       tank(u,.603,.432,.209,.014,c)
       for(let i=-2;i<=2;i++){
         const a=i*.507
-        box(u+.133*sin(a),.561,.432+.133*cos(a),.019,.061,.009,c,0,a)
+        box(u+.133*sin(a),.561,.432+.133*cos(a),.019,.061,.009,'#382d42',0,a)
       }
     }
   }
