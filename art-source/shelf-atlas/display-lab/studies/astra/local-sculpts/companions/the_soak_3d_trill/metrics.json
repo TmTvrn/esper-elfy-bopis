@@ -1,0 +1,64 @@
+{
+  "id": "the_soak_3d",
+  "variant": "Trill",
+  "replaces": "kit slots 13 to 25 only",
+  "authoringPose": {
+    "t": 0,
+    "drip": 0,
+    "wob": 0.05,
+    "H": 40,
+    "R": 37,
+    "lean": -1.7798373876248845,
+    "mouth": 0.2370633909777092,
+    "eyes": "open",
+    "bubbles": 1,
+    "yaw": 0
+  },
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.4229560228278451
+    ],
+    "max": [
+      0.500015259254738,
+      0.5285805841242713,
+      0.4229560228278451
+    ],
+    "dimensions": [
+      1,
+      0.5285805841242713,
+      0.8459120456556902
+    ]
+  },
+  "full": {
+    "sha256": "11d275bd2f64bcbc78da4eec275930763f6d4e425fe5b97fcf5ad5757253185f",
+    "bytes": 221096,
+    "triangles": 12635,
+    "vertices": 11960,
+    "source": "779651bd7619e2900de0b644db8aba0ae63655281d9b0c48531cd535aa14e7f6",
+    "first": 2578,
+    "removed": 1656,
+    "inserted": 1398,
+    "shellTriangles": 6189,
+    "unchangedOpaque": 5048
+  },
+  "standalone": {
+    "sha256": "27506a0f591a8f7cc6419b097c6b50fc3f1bd88cd84da8600bfb0af9c8a2822d",
+    "bytes": 21204,
+    "triangles": 1398,
+    "vertices": 975
+  },
+  "shelf": {
+    "sha256": "93c25cd492474ca977d0fe54c59242cd6270f4b8a0b9bb4955b3d22e120ab879",
+    "bytes": 125128,
+    "triangles": 7229,
+    "vertices": 6666,
+    "source": "f0c978efd4f33071e16823e884e3622032d7a756e44a0f36a635456732fbcb95",
+    "first": 2128,
+    "removed": 1508,
+    "inserted": 916,
+    "shellTriangles": 2971,
+    "unchangedOpaque": 3342
+  }
+}
