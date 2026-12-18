@@ -4,10 +4,13 @@ import {studioPacks} from './patchjam-packs.js'
 import {mixer} from './patchjam-mix.js'
 import {drumHead} from './patchjam-wave.js'
 import {jackAim} from './patchbay-synth.js'
+import {loopDesk} from './patchbay-desk.js'
+import {openLoop} from './patchbay-loop-launch.js'
 import {waveBeat,waveColors} from './echo-pulse.js'
 import {effects,noiseBand,patchChord,playWave,tapWave,turnMix} from './noise-band.js'
 
-export default function patchjam({scene,track,player,cameras,shop,bus,reduced}){
+export default function patchjam(context,launch=openLoop){
+  const {scene,track,player,cameras,shop,bus,reduced}=context
   const rack=new Group()
   rack.name=feature.stop.name
   rack.position.set(bank.x,bank.y,bank.z)
@@ -79,6 +82,7 @@ export default function patchjam({scene,track,player,cameras,shop,bus,reduced}){
       pose(time)
     })
   }
+  loopDesk(rack,context,launch)
   pose(0)
   scene.add(rack)
   track(rack,8,.061)

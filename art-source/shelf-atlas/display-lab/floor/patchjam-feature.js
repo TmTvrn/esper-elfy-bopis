@@ -44,7 +44,7 @@ export const bank={...desk,y:0,yaw:Math.PI,front:.614,reach:2.715,slots:[
 const stop={name:'Noise Parade • Wave studio',x:10.686,y:0,z:29.23,yaw:Math.PI,
   pitch:Math.atan2(.386-1.65,desk.z-29.23-bank.front)}
 const view={from:[10.947,1.037,29.612],to:[10.912,1.051,31.568]}
-export default {stop,view,brief:'Choose Explore store. Tap three wave colors with E. Pick two sockets above, turn the blue dial and press the amber switch to hear your mix. Q visits Star Post.'}
+export default {stop,view,brief:'Choose Explore store. Tap three wave colors with E. Pick two sockets above, turn the blue dial and press the amber switch to hear your mix. E below the poster opens Patchbay Loop. Q visits Star Post.'}
 
 export function mixerRail(slab,disc,label){
   const ink='#151029',violet='#592597',cream='#fff3d2',deep='#2b204a'

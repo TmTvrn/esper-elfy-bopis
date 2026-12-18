@@ -7,6 +7,7 @@ import {
 } from 'three'
 import {bake,part,strut} from './wonder.js'
 import {bank,desk as patchbaySite} from './patchjam-feature.js'
+import {loopBank} from './patchbay-loop-feature.js'
 import {noiseBand,patchChord} from './noise-band.js'
 import {shopTarget} from './shop.js'
 
@@ -185,7 +186,7 @@ export function patchbaySynth({scene,track,bus,player,controls,cameras,reduced})
     if(action!=='scan'||!listening()||time-struck<.18)return
     // The counter's precise hits go through the shop inspector. Keep
     // free playing just outside the grid without doubling any purchase.
-    if(band.attached&&shopTarget([bank],player,cameras.eyes.position.y))return
+    if(band.attached&&shopTarget([bank,loopBank],player,cameras.eyes.position.y))return
     const hit=jackAim(player,cameras.eyes.position.y)
     bus.emit('sound',patchChord(band,hit.socket,hit.bend))
   })
