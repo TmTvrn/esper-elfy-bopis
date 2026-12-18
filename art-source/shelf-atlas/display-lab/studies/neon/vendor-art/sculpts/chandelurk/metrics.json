@@ -1,0 +1,449 @@
+{
+  "asset": "chandelurk",
+  "display_name": "Chandelurk",
+  "gallery_source": 268,
+  "category": "Dollhouse",
+  "home": "dollhouse",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.854,
+  "glass_nodes": 0,
+  "model": "chandelurk",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "chandelurk",
+  "expected_assemblies": 1,
+  "triangles": 1096,
+  "raw_gltf_vertices": 2148,
+  "welded_1e5_vertices": 592,
+  "welded_1e5_connected_shells": 23,
+  "materials": 1,
+  "material_names": [
+    "M_Chandelurk"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "chandelurk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.18229,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.18229,
+    0.937285
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.36458,
+    0.937285
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 592,
+    "welded_shells": 23,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.97688,
+    "min_dot_corner": 0.8975,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2200172,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chandelurk/chandelurk.glb",
+      "  1096 triangles, 2148 positions, 2148 normals, 2148 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.18229] to [0.5, 0.937285, 0.18229], size [1, 0.937285, 0.36458]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS chandelurk 1096 triangles 23 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1888,
+    "new_triangles": 1096,
+    "triangle_reduction_pct": 41.95,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.4122,
+      0.9525
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.36458,
+      0.937285
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_orb",
+      "role": "chandelurk_body",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.02835085,
+      "rect": [
+        0.012,
+        0.58,
+        0.64,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crown_cap",
+      "role": "ornate_brass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00483964,
+      "rect": [
+        0.656,
+        0.58,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "top_ring",
+      "role": "ornate_brass",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.00035087,
+      "rect": [
+        0.673,
+        0.012,
+        0.76767,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "top_spike",
+      "role": "ornate_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.585e-05,
+      "rect": [
+        0.78317,
+        0.012,
+        0.87783,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "bot_finial",
+      "role": "ornate_brass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000768,
+      "rect": [
+        0.89333,
+        0.012,
+        0.988,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_0",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00034279,
+      "rect": [
+        0.012,
+        0.19,
+        0.16133,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_0",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002099,
+      "rect": [
+        0.012,
+        0.012,
+        0.10667,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_0",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00039641,
+      "rect": [
+        0.012,
+        0.37,
+        0.16133,
+        0.564
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_1",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00034353,
+      "rect": [
+        0.17733,
+        0.19,
+        0.32667,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_1",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002099,
+      "rect": [
+        0.12217,
+        0.012,
+        0.21683,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_1",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00039641,
+      "rect": [
+        0.17733,
+        0.37,
+        0.32667,
+        0.564
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_2",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00047151,
+      "rect": [
+        0.34267,
+        0.19,
+        0.492,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_2",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00036127,
+      "rect": [
+        0.23233,
+        0.012,
+        0.327,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_2",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00077363,
+      "rect": [
+        0.34267,
+        0.37,
+        0.492,
+        0.564
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_3",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00047086,
+      "rect": [
+        0.508,
+        0.19,
+        0.65733,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_3",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00036127,
+      "rect": [
+        0.3425,
+        0.012,
+        0.43717,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_3",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00077363,
+      "rect": [
+        0.508,
+        0.37,
+        0.65733,
+        0.564
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_4",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00049709,
+      "rect": [
+        0.67333,
+        0.19,
+        0.82267,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_4",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00049059,
+      "rect": [
+        0.45267,
+        0.012,
+        0.54733,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_4",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00126592,
+      "rect": [
+        0.67333,
+        0.37,
+        0.82267,
+        0.564
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_5",
+      "role": "ornate_brass",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00049556,
+      "rect": [
+        0.83867,
+        0.19,
+        0.988,
+        0.354
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cup_5",
+      "role": "ornate_brass",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00049059,
+      "rect": [
+        0.56283,
+        0.012,
+        0.6575,
+        0.174
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crys_5",
+      "role": "cyan_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00126592,
+      "rect": [
+        0.83867,
+        0.37,
+        0.988,
+        0.564
+      ],
+      "meta": {}
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "asset": "edgewright",
+  "display_name": "Edgewright",
+  "gallery_source": 451,
+  "category": "Heroes",
+  "home": "heroes",
+  "source_pack": "scenery/loop.glb",
+  "shelf_max_m": 0.551,
+  "max_m": 0.551,
+  "glass_nodes": 0,
+  "model": "edgewright",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "edgewright",
+  "expected_assemblies": 1,
+  "triangles": 1132,
+  "raw_gltf_vertices": 2656,
+  "welded_1e5_vertices": 634,
+  "welded_1e5_connected_shells": 36,
+  "materials": 1,
+  "material_names": [
+    "M_Edgewright"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "edgewright",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.389544,
+    -0.213221,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.389544,
+    0.213221,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.779089,
+    0.426442,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 634,
+    "welded_shells": 36,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.971827,
+    "min_dot_corner": 0.841738,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2085576,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/edgewright/edgewright.glb",
+      "  1132 triangles, 2656 positions, 2656 normals, 2656 UV0",
+      "  Mesh-local XYZ [-0.389544, 0, -0.213221] to [0.389544, 1, 0.213221], size [0.779089, 1, 0.426442]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS edgewright 1132 triangles 36 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1894,
+    "new_triangles": 1132,
+    "triangle_reduction_pct": 40.23,
+    "original_dims_blender_xyz": [
+      0.759,
+      0.4874,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.779089,
+      0.426442,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "steel_torso",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00308015,
+      "rect": [
+        0.376,
+        0.665,
+        0.695,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "neck",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00017997,
+      "rect": [
+        0.012,
+        0.012,
+        0.09565,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pauldron_r",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00035862,
+      "rect": [
+        0.012,
+        0.285,
+        0.12,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pauldron_l",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00035793,
+      "rect": [
+        0.136,
+        0.285,
+        0.244,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_main",
+      "role": "assassin_helm",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00129849,
+      "rect": [
+        0.012,
+        0.665,
+        0.36,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_fin_top",
+      "role": "steel_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014758,
+      "rect": [
+        0.012,
+        0.14,
+        0.10667,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_wing_r",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.285e-05,
+      "rect": [
+        0.12217,
+        0.14,
+        0.21683,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_spur_r",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.396e-05,
+      "rect": [
+        0.3425,
+        0.14,
+        0.43717,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_wing_l",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.286e-05,
+      "rect": [
+        0.23233,
+        0.14,
+        0.327,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_spur_l",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.403e-05,
+      "rect": [
+        0.45267,
+        0.14,
+        0.54733,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sash_belt",
+      "role": "crimson_sash",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00135136,
+      "rect": [
+        0.012,
+        0.46,
+        0.16133,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sash_knot",
+      "role": "crimson_sash",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.431e-05,
+      "rect": [
+        0.11115,
+        0.012,
+        0.1948,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sash_tail_0",
+      "role": "crimson_sash",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003255,
+      "rect": [
+        0.17733,
+        0.46,
+        0.32667,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sash_tail_1",
+      "role": "crimson_sash",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00021817,
+      "rect": [
+        0.34267,
+        0.46,
+        0.492,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sash_tail_2",
+      "role": "crimson_sash",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00019879,
+      "rect": [
+        0.508,
+        0.46,
+        0.65733,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "upper_arm_r",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00016011,
+      "rect": [
+        0.56283,
+        0.14,
+        0.6575,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "forearm_r",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001864,
+      "rect": [
+        0.673,
+        0.14,
+        0.76767,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "blade_r",
+      "role": "ivory_blade",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00011738,
+      "rect": [
+        0.67333,
+        0.46,
+        0.82267,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "ring_r",
+      "role": "ivory_ring",
+      "verts": 24,
+      "tris": 48,
+      "vol": 4.335e-05,
+      "rect": [
+        0.2103,
+        0.012,
+        0.29395,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r",
+      "role": "steel_claw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.06e-05,
+      "rect": [
+        0.4086,
+        0.012,
+        0.49225,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "upper_arm_l",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001257,
+      "rect": [
+        0.78317,
+        0.14,
+        0.87783,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "forearm_l",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00012568,
+      "rect": [
+        0.89333,
+        0.14,
+        0.988,
+        0.269
+      ],
+      "meta": {}
+    },
+    {
+      "name": "ring_l",
+      "role": "ivory_ring",
+      "verts": 24,
+      "tris": 48,
+      "vol": 4.335e-05,
+      "rect": [
+        0.30945,
+        0.012,
+        0.3931,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l",
+      "role": "steel_claw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.848e-05,
+      "rect": [
+        0.50775,
+        0.012,
+        0.5914,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "blade_l_main",
+      "role": "ivory_blade",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00029614,
+      "rect": [
+        0.711,
+        0.665,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "blade_l_upper",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00010169,
+      "rect": [
+        0.83867,
+        0.46,
+        0.988,
+        0.649
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_r",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00031504,
+      "rect": [
+        0.26,
+        0.285,
+        0.368,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_l",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003148,
+      "rect": [
+        0.384,
+        0.285,
+        0.492,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_r",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00043198,
+      "rect": [
+        0.508,
+        0.285,
+        0.616,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "knee_r",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.833e-05,
+      "rect": [
+        0.6069,
+        0.012,
+        0.69055,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "shin_r",
+      "role": "steel_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00028584,
+      "rect": [
+        0.756,
+        0.285,
+        0.864,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r",
+      "role": "sabaton_foot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00011937,
+      "rect": [
+        0.8052,
+        0.012,
+        0.88885,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_l",
+      "role": "steel_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00038849,
+      "rect": [
+        0.632,
+        0.285,
+        0.74,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "knee_l",
+      "role": "ivory_blade",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.833e-05,
+      "rect": [
+        0.70605,
+        0.012,
+        0.7897,
+        0.124
+      ],
+      "meta": {}
+    },
+    {
+      "name": "shin_l",
+      "role": "steel_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00024118,
+      "rect": [
+        0.88,
+        0.285,
+        0.988,
+        0.444
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l",
+      "role": "sabaton_foot",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00010686,
+      "rect": [
+        0.90435,
+        0.012,
+        0.988,
+        0.124
+      ],
+      "meta": {}
+    }
+  ]
+}
