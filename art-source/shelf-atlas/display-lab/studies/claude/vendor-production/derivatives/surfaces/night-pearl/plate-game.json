@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "night-pearl Split Grins tie tack",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/night-pearl/round.png",
+  "commit": null,
+  "sha256": "c30a987071c8052619dfa4c3df25779097f338f6715664c818df3c94121b7a65",
+  "bytes": 1552852,
+  "width": 922,
+  "height": 922,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+  "made": "2026-12-18T00:26:54Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 240174,
+   "sha256": "694cc884b5fd687873d1a621508db1e6dd24148c1fbbda153162fc812640ec30",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1597378,
+   "sha256": "5a93a9b7bf816f5b60e0afe46e6e2e5ab8b520d26c6795ef9abd4821ff36376e",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 208234,
+   "sha256": "acc258db068467fcaef7a69d9eb1e19ffcd979ef101ddc6aa281d660251420e4",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 80674,
+   "sha256": "fdd64d5c8c2562ce385c3c5c931a482af09f76c684ca7768b507315a8d183460",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  922,
+  922
+ ],
+ "input": "round.png",
+ "game_atlas": true,
+ "source_px": [
+  922,
+  922
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is round.png"
+}

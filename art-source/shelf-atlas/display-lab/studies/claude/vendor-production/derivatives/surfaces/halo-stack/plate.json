@@ -28,6 +28,11 @@
    756
   ]
  },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/halo-stack/master-uncut.jpg",
+  "sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
  "plate_px": [
   1344,
   672
@@ -91,11 +96,7 @@
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py halo-stack",
  "render_note": null,
- "pairing": {
-  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.png",
-  "sha256": "2bf51289090463ce3aef93975f6fbec8f35374b4b093d2b4bc52ec8965cf7c77",
-  "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
- },
+ "pairing": null,
  "outputs": {
   "plate.svg": "layers art (linked master), pairing, guide, cut, info",
   "atlas.png": "1024x1024 square game texture (game_atlas true), 4.200 px/mm, faces ['front']",
@@ -104,10 +105,25 @@
   "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
   "plate-preview.png": "3 px/mm preview with guides, cuts and info",
   "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
-  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)",
+  "plate-lockup.png": "lettered reference (pairing lockup), not the primary plate"
  },
  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
- "made": "2026-12-18T00:11:29Z",
+ "made": "2026-12-18T00:25:28Z",
  "size_rule": "mobile shadow panel: height = parent carton height (120 mm), 2:1, provisional",
- "worker": "D"
+ "worker": "D",
+ "primary": "textfree",
+ "primary_note": "Astra, issue #1 00:15: prefer text-free insets for the small hero images. plate.png has the same pixels as plate-textfree.png; atlas, game WebPs and proof are built without the lockup. plate-lockup.png is the lettered reference.",
+ "lockup_reference": {
+  "file": "plate-lockup.png",
+  "size_px": [
+   1344,
+   672
+  ],
+  "pairing": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.png",
+   "sha256": "2bf51289090463ce3aef93975f6fbec8f35374b4b093d2b4bc52ec8965cf7c77",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  }
+ }
 }

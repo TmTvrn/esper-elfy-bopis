@@ -51,6 +51,8 @@ Otherwise each template has a default: round 90 mm, drop 100 × 120, band 360 ×
 
 **Options.** `--clear-dia MM` keeps the art inside a smaller clear circle on a round plate, with a solid rim in the parent's darkest colour (Petalwhip: 212 outside, 170 clear). `--demo-scale` records an enlarged demo size. `--role` relabels the plate (Icespore: `inner decal`). `--reserve-front TEXT` leaves the front half of a fold empty for other art (Moonmilk: Astra's five-star art). `--fields round` makes paired fields into circle seals. `plate.json` has the exact `regenerate` command.
 
+**Keepsakes (waves 05 and 06).** Picked automatically from the wave, or with `--keepsake`. These are text-free, with no lockup or packaging. A 05 scene's `plate.png` is the centred 2:1 crop at native px, full width. A 06 collectible's `plate.png` is the full square, and `round.png` is a circle at 90 % of the side with alpha outside. `plate.json` has `pair` (`worlds-keepsakes-NN`, scene, collectible, shared parent). The SVG guide shows Neon's 78 % subject circle.
+
 **Pairing** takes, in order, `mark-small.png` (skipped when portrait), `mark.png` or `type-outlined.svg` from `derivatives/faces/<parent>/`. It is linked, not copied.
 
 ## Status

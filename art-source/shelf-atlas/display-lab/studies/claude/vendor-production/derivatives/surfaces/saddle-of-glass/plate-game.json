@@ -1,0 +1,113 @@
+{
+ "name": "plate-game",
+ "title": "saddle-of-glass Ravine Club map light",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/saddle-of-glass/plate.png",
+  "commit": null,
+  "sha256": "2c5f344cb76057ca801b89ccfdf1fa8213f9a23c25a43ace6b4bc3722141624f",
+  "bytes": 1768724,
+  "width": 1344,
+  "height": 672,
+  "mode": "RGB"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+  "made": "2026-12-18T00:26:46Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 201060,
+   "sha256": "2f8a03a4fce9946f4e02e1a3972cd2d0b7c788a0fbdb496f184827318e796c69",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 1037333,
+   "sha256": "e4d6328f5ed7324a1ccab12a71fafa3d7ca9fcdaf6cf7997c91cec636c170f76",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 55512,
+   "sha256": "11307609a31e90c383138d4a38478ac93b16445dddbe36a10b39bc0d23336af0",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    0,
+    512,
+    256
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  }
+ ],
+ "input": "plate.png",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is plate.png"
+}

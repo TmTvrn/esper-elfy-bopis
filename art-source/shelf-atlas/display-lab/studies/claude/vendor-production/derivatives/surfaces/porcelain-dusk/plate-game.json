@@ -1,0 +1,113 @@
+{
+ "name": "plate-game",
+ "title": "porcelain-dusk Split Grins cabinet crown",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/porcelain-dusk/plate.png",
+  "commit": null,
+  "sha256": "60015e0eeccf9d1e97d09f40db58477c6778d981eade91c19e2a3eed5dead669",
+  "bytes": 1502447,
+  "width": 1344,
+  "height": 672,
+  "mode": "RGB"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "8c07372994ac151db1ebfd6f0d4d04a6d5936c2b",
+  "made": "2026-12-18T00:26:43Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 164434,
+   "sha256": "67584e00a64af69f73d90d6968ceb8b76253044610603e7b8cc5636515b4ada2",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 930758,
+   "sha256": "79a07280ff0078186795bb7d24c37218d58472a6ed251841fcc30fc73fe97bf8",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 57300,
+   "sha256": "e9b6e4e49e8bae5d420b6a7ca2c0071f621e354af871db075b165bc9f3aabf88",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    0,
+    512,
+    256
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  }
+ ],
+ "input": "plate.png",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is plate.png"
+}

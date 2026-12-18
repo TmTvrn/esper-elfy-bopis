@@ -6,8 +6,8 @@
  "source": {
   "path": "(render scratch)/surface-listening-loop-face.png",
   "commit": null,
-  "sha256": "c865ba512820a47473c79c95476529bfa2f6be3063268af6ed99c305639c25a2",
-  "bytes": 1220653,
+  "sha256": "5bbd9a0b5c720966acd975c3fb0b8208e090755d662ffde23d68206ae5576a9a",
+  "bytes": 1221415,
   "width": 768,
   "height": 768,
   "mode": "RGBA"
@@ -15,7 +15,7 @@
  "tool": {
   "script": "tools/game_derivative.py",
   "repo_head": null,
-  "made": "2026-12-18T00:10:59Z",
+  "made": "2026-12-18T00:25:04Z",
   "params": {
    "kind": "sign",
    "sizes": [
@@ -45,8 +45,8 @@
    "file": "plate-game.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 365112,
-   "sha256": "bf82f7c0fcc9f607aad49fee383a4e99850c466c622e486f653b8130f8a8de12",
+   "bytes": 365438,
+   "sha256": "b2a1b5b3d7331ab0ff0e65550ce24ff5fa830adfc957901ee49d73f77db32402",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -66,8 +66,8 @@
    "file": "plate-game.png",
    "width": 1024,
    "height": 1024,
-   "bytes": 2038860,
-   "sha256": "70459113972b43f4eea194a7db20ee003665fd5f08e20876040386cc3ccbc0ba",
+   "bytes": 2041477,
+   "sha256": "2534772057218536aae1fe3e572c75fada5881e06202d843eb6dfbc213a61d39",
    "gpu_bytes_rgba8_mips": 5592404,
    "content_px": [
     0,
@@ -87,8 +87,8 @@
    "file": "plate-game.pm.webp",
    "width": 1024,
    "height": 1024,
-   "bytes": 324922,
-   "sha256": "0f93e900aac052ba3be541f03592dd96f611604fb3e7903900850ba147f891d9",
+   "bytes": 325260,
+   "sha256": "db8e2b000b9b11cb54ea4ded1fa946d0e958d4f3750568019191cd2f7a1932bb",
    "gpu_bytes_rgba8_mips": 5592404,
    "alpha": "premultiplied",
    "content_px": [
@@ -109,8 +109,8 @@
    "file": "plate-game-512.webp",
    "width": 512,
    "height": 512,
-   "bytes": 122310,
-   "sha256": "9369b9b30793a4433e5754ff3b4ec693feb94f897e001b4fe638f0635f5a76ce",
+   "bytes": 122288,
+   "sha256": "ef0312ae6122a51dc81cfed77973e17fa3997ac5b0ba4d30dea4db9cece61032",
    "gpu_bytes_rgba8_mips": 1398100,
    "content_px": [
     0,

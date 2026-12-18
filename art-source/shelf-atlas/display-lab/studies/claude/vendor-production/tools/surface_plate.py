@@ -38,6 +38,10 @@ Templates (picked from the brief's application text, first match wins)
            "under the tin lid", "patch": circular crop, rim ring 6 % of the radius, mark on the rim.
   drop     "handle": teardrop die-cut (the Icespore slush handle).
   panel    everything else (inserts, interiors, mats, floors, thresholds, reveals): rectangle with bleed.
+Keepsake mode (--keepsake; automatic for waves 05 Nine Worlds and 06 Pocket Keepsakes, Astra 00:17)
+  05 wide scenes: plate.png = plate-textfree.png = the centred 2:1 crop at native px, full width.
+  06 squares: plate.png = the full square at native px; round.png = a 90 % diameter circle with alpha outside
+  (anti-aliased). No lockup, type or packaging. plate.json records the scene/collectible pair id.
 Sizes come from the parent's N7 flat (derivatives/flats/n7/<parent>/ dieline json) when it has one:
 round uses the jar or can diameter, band the label circumference and height, fold and panel the
 label height or carton front. Otherwise a per-template default. Needs Pillow, numpy and cairosvg.
@@ -608,6 +612,174 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     return rec
 
 
+KEEPSAKE_WAVES = ('05-', '06-')   # Nine Worlds scenes and Pocket Keepsakes (Astra 00:17)
+KEEPSAKE_MM = {'wide': (240, 120), 'square': (60, 60)}   # provisional game mm, no parent flat
+ROUND_FRAC = 0.90    # round cutout diameter as a fraction of the square side
+SAFE_FRAC = 0.78     # Neon's brief: subject inside the centred 78 % circle
+
+
+def keepsake_pair(B, row):
+    """The scene (05) and collectible (06) briefs that share a lane and a parent."""
+    lane, parent = row.get('lane', ''), row['parent']
+    mates = {r['wave']: r['slug'] for r in B.values()
+             if r['wave'].startswith(KEEPSAKE_WAVES) and r.get('lane') == lane and r['parent'] == parent}
+    scene = next((s for w, s in mates.items() if w.startswith('05-')), None)
+    coll = next((s for w, s in mates.items() if w.startswith('06-')), None)
+    return {'id': f'worlds-keepsakes-{int(lane):02d}' if lane.isdigit() else f'{scene}+{coll}',
+            'scene': scene, 'collectible': coll, 'parent': parent, 'lane': lane}
+
+
+def build_keepsake(slug, master, master_file=None, branch='neon/vendor-art', commit=None, briefs_path=None, out=None,
+                   stand_in=False, size=None, regen=None, role=None):
+    """Astra 00:17: text-free 2:1 art for 05 scenes; a full square plus a round cutout (90 % diameter, alpha
+    outside) for 06 collectibles. No typography, lockup or overlaid packaging. Pixels come straight from the
+    master (crop only; the round alpha is the only change), so nothing is resampled or upscaled."""
+    import numpy as np
+    B = briefs(briefs_path)
+    if slug not in B:
+        raise SystemExit(f'{slug}: not in briefs.tsv')
+    row = B[slug]; parent = row['parent']
+    out = out or os.path.join(VP, 'derivatives', 'surfaces', slug)
+    os.makedirs(out, exist_ok=True)
+    mfile = master_file or os.path.join(REPO, master)
+    if not os.path.exists(mfile):
+        raise SystemExit(f'master not readable: {mfile}')
+    src = ImageOps.exif_transpose(Image.open(mfile)).convert('RGB')
+    iw, ih = src.size
+    a_w, a_h = [float(v) for v in row['aspect'].split(':')]
+    kind = 'square' if abs(a_w / a_h - 1) < 0.01 else 'wide'
+    W, H = ([float(v) for v in size.split('x')] if size else KEEPSAKE_MM[kind]); dsrc = '--size' if size else 'keepsake default'
+    if kind == 'wide':
+        H = W * a_h / a_w if not size else H
+        cw, ch = iw, round(iw * a_h / a_w)
+        if ch > ih:   # master wider than 2:1: keep full height, centre the width
+            cw, ch = round(ih * a_w / a_h), ih
+        crop_px = [(iw - cw) // 2, (ih - ch) // 2, cw, ch]
+        rule = ('Astra 23:54 / 00:17: centred 2:1 band, full master width kept' if cw == iw else 'centred 2:1 crop, full master height kept')
+    else:
+        s = min(iw, ih); crop_px = [(iw - s) // 2, (ih - s) // 2, s, s]
+        rule = 'full square' if iw == ih else 'centred square crop of a non-square master'
+    x0, y0, cw, ch = crop_px
+    plate = src.crop((x0, y0, x0 + cw, y0 + ch))
+    assert list(plate.size) == [cw, ch] and cw <= iw and ch <= ih
+    plate.save(os.path.join(out, 'plate.png'))
+    plate.save(os.path.join(out, 'plate-textfree.png'))   # same pixels: keepsakes carry no lettering at all
+    for old in ('plate-preview.png', 'plate.webp', 'plate-512.webp', 'plate.pm.webp', 'plate.webp.json'):
+        if os.path.exists(os.path.join(out, old)):
+            os.remove(os.path.join(out, old))
+    rnd = None
+    if kind == 'square':
+        d = ROUND_FRAC * cw; ss = 4   # anti-aliased edge: 4x supersampled coverage
+        n = int(math.ceil(d)); off = (cw - n) // 2
+        yy, xx = np.mgrid[0:n * ss, 0:n * ss]
+        c = n * ss / 2; rr = d * ss / 2
+        cov = (((xx + 0.5 - c) ** 2 + (yy + 0.5 - c) ** 2) <= rr * rr).astype(np.float32)
+        alpha = cov.reshape(n, ss, n, ss).mean(axis=(1, 3))
+        cut = plate.crop((off, off, off + n, off + n)).convert('RGBA')
+        cut.putalpha(Image.fromarray(np.round(alpha * 255).astype(np.uint8)))
+        cut.save(os.path.join(out, 'round.png'))
+        rnd = {'path': 'round.png', 'px': [n, n], 'diameter_px': round(d, 2), 'diameter_frac_of_side': ROUND_FRAC,
+               'crop_in_plate_px': [off, off, n, n], 'diameter_mm': round(W * ROUND_FRAC, 2),
+               'edge': 'anti-aliased, 4x4 supersampled coverage; alpha 0 outside the circle'}
+    # byte-identical uncut master
+    ext = os.path.splitext(mfile)[1].lower() or '.jpg'
+    uncut = os.path.join(out, f'master-uncut{ext}')
+    shutil.copyfile(mfile, uncut)
+    assert sha(uncut) == sha(mfile)
+    # plate.svg: master linked untouched, crop and circle as clip paths, guides on a locked layer, no lettering
+    master_link = os.path.relpath(os.path.join(REPO, master), out)
+    k = W / cw   # mm per crop px
+    ix, iy, iwm, ihm = -x0 * k, -y0 * k, iw * k, ih * k
+    img = (f'<image href="{master_link}" xlink:href="{master_link}" x="{ix:.3f}" y="{iy:.3f}" width="{iwm:.3f}" height="{ihm:.3f}" '
+           f'preserveAspectRatio="none"/>')
+    defs = f'<clipPath id="clip-plate"><rect x="0" y="0" width="{W:g}" height="{H:g}"/></clipPath>'
+    art = f'<g clip-path="url(#clip-plate)">{img}</g>'
+    guide = cutl = ''
+    if kind == 'square':
+        cx = cy = W / 2
+        defs += f'<clipPath id="clip-round"><circle cx="{cx:g}" cy="{cy:g}" r="{W * ROUND_FRAC / 2:g}"/></clipPath>'
+        art += f'<g id="round" clip-path="url(#clip-round)" style="display:none">{img}</g>'
+        guide = (f'<circle cx="{cx:g}" cy="{cy:g}" r="{W * SAFE_FRAC / 2:g}" fill="none" stroke="#00a651" stroke-width="0.3" stroke-dasharray="1.5 1.5">'
+                 f'<title>subject safe circle, {SAFE_FRAC:.0%}</title></circle>')
+        cutl = (f'<rect x="0" y="0" width="{W:g}" height="{H:g}" fill="none" stroke="#e4002b" stroke-width="0.4"/>'
+                f'<circle cx="{cx:g}" cy="{cy:g}" r="{W * ROUND_FRAC / 2:g}" fill="none" stroke="#e4002b" stroke-width="0.5"><title>round cutout, {ROUND_FRAC:.0%}</title></circle>')
+    else:
+        cutl = f'<rect x="0" y="0" width="{W:g}" height="{H:g}" fill="none" stroke="#e4002b" stroke-width="0.5"/>'
+    L = lambda n, body, lock=False: (f'<g inkscape:groupmode="layer" inkscape:label="{n}" id="layer-{n}"'
+                                     + (' sodipodi:insensitive="true"' if lock else '') + f'>{body}</g>\n')
+    svg = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+           'xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" '
+           f'width="{W:g}mm" height="{H:g}mm" viewBox="0 0 {W:g} {H:g}">\n<title>{slug} · {row["application"]}</title>\n<defs>{defs}</defs>\n'
+           + L('art', art) + L('guide', guide, True) + L('cut', cutl, True) + '</svg>\n')
+    open(os.path.join(out, 'plate.svg'), 'w').write(svg)
+    # square 1024 game atlas: one face (the scene, or the round collectible with its alpha)
+    face_im = Image.open(os.path.join(out, 'round.png')) if rnd else plate.convert('RGBA')
+    fname = 'round' if rnd else 'scene'
+    fmm = (W * ROUND_FRAC, W * ROUND_FRAC) if rnd else (W, H)
+    A, g = 1024, 8
+    kf = min((A - 2 * g) / fmm[0], (A - 2 * g) / fmm[1])
+    w, h = round(fmm[0] * kf), round(fmm[1] * kf)
+    atlas = Image.new('RGBA', (A, A), (0, 0, 0, 0)); atlas.paste(face_im.resize((w, h), Image.LANCZOS), (g, g))
+    atlas.save(os.path.join(out, 'atlas.png'))
+    uv = {fname: {'rect_px': [g, g, w, h], 'size_mm': [round(v, 2) for v in fmm], 'uv': [g / A, g / A, (g + w) / A, (g + h) / A],
+                  'uv_gl': [g / A, 1 - (g + h) / A, (g + w) / A, 1 - g / A]}}
+    status = 'stand-in' if stand_in else 'ready'
+    up = w > face_im.size[0]
+    json.dump({'status': status, 'size': [A, A], 'px_per_mm': round(kf, 4), 'gutter_px': g, 'faces': uv, 'game_atlas': True,
+               'source_px': list(face_im.size), 'source_px_per_mm': round(face_im.size[0] / fmm[0], 4),
+               'note': ('upscaled from ' if up else 'downscaled from ') + f'{face_im.size[0]}x{face_im.size[1]} source px for the 1024 game texture; '
+                       'the source-resolution art is plate.png' + (' / round.png' if rnd else ''),
+               'uv_convention': 'uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up',
+               'source': {'path': f'{os.path.relpath(out, REPO)}/{"round.png" if rnd else "plate.png"}'},
+               'tool': f'{VPR}/tools/surface_plate.py'}, open(os.path.join(out, 'atlas.json'), 'w'), indent=1)
+    for old in ('atlas-game.png', 'atlas-game.json'):
+        if os.path.exists(os.path.join(out, old)):
+            os.remove(os.path.join(out, old))
+    # 1024 / 512 WebPs
+    py = sys.executable
+    gsrc = os.path.join(out, 'round.png' if rnd else 'plate.png')
+    subprocess.run([py, os.path.join(HERE, 'game_derivative.py'), gsrc, '--kind', 'sign' if rnd else 'face', '--out', out,
+                    '--name', 'plate-game', '--status', 'practice' if stand_in else 'ready', '--title', f'{slug} {row["application"]}'],
+                   check=True, capture_output=True)
+    gp = os.path.join(out, 'plate-game.json')
+    if os.path.exists(gp):
+        gj = json.load(open(gp))
+        gj.update(input=os.path.basename(gsrc), game_atlas=True, source_px=list(face_im.size),
+                  note='power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is ' + os.path.basename(gsrc))
+        json.dump(json.loads(json.dumps(gj).replace(os.path.abspath(out) + '/', '')), open(gp, 'w'), indent=1)
+    for t in glob.glob(os.path.join(out, 'plate*.txt')):
+        os.remove(t)
+    # 96 px colour/gray proof
+    neigh = [p for p in sorted(glob.glob(os.path.join(VP, 'derivatives', 'faces', 'retail__*', 'face.png')))
+             if parent.replace('/', '__') not in p][:3]
+    subprocess.run([py, os.path.join(HERE, 'face_proof.py'), '--job', f'{slug} ({row["application"]}, {status})', '--master', mfile,
+                    '--face', gsrc, '--mark', gsrc, '--type', os.path.join(out, 'plate.png'), '--shelf-h', '96',
+                    '--out', os.path.join(out, 'proof.jpg'), '--neighbors'] + neigh, check=True, capture_output=True)
+    commit = commit or git('rev-parse', f'origin/{branch}') or None
+    rec = {'slug': slug, 'status': status, 'mode': 'keepsake', 'keepsake_kind': kind, 'pair': keepsake_pair(B, row),
+           'brief': row, 'parent_job': parent, 'template': 'keepsake-' + kind,
+           'size_mm': [W, H], 'size_provisional': True, 'size_source': dsrc,
+           'master': {'path': master, 'branch': branch, 'commit': commit, 'sha256': sha(mfile), 'pixels': [iw, ih]},
+           'master_uncut': {'path': f'{os.path.relpath(out, REPO)}/master-uncut{ext}', 'sha256': sha(uncut),
+                            'note': 'byte-identical copy of the master as committed on ' + branch},
+           'plate_px': [cw, ch], 'px_per_mm': [round(cw / W, 4), round(ch / H, 4)], 'plate_crop_px': crop_px,
+           'plate_note': f'pixel crop of the master {crop_px} (x, y, w, h), no resampling; {rule}',
+           'round': rnd, 'subject_safe_circle_frac': SAFE_FRAC if kind == 'square' else None, 'role': role,
+           'typography': 'none (Astra 00:17: no typography or overlaid packaging)', 'pairing': None,
+           'master_link_in_svg': master_link, 'neon': neon_meta(mfile, master), 'regenerate': regen,
+           'outputs': {'plate.png / plate-textfree.png': f'{cw}x{ch} px at source resolution, identical, no lettering',
+                       **({'round.png': f'{rnd["px"][0]} px circle, {ROUND_FRAC:.0%} of the side, alpha outside'} if rnd else {}),
+                       'plate.svg': 'art (linked master, clip only), guide (78 % safe circle), cut',
+                       'atlas.png': f'{A}x{A} square game texture (game_atlas true), face {fname}',
+                       'plate-game.webp / plate-game-512.webp / plate-game.png': '1024 and 512 px game texture',
+                       'proof.jpg': '96 px shelf row in colour and gray', f'master-uncut{ext}': 'byte-identical master'},
+           'tool': f'{VPR}/tools/surface_plate.py', 'made': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    json.dump(rec, open(os.path.join(out, 'plate.json'), 'w'), indent=1, ensure_ascii=False)
+    print(f'{slug}: keepsake {kind} {cw}x{ch} px{" + round " + str(rnd["px"][0]) if rnd else ""}, pair {rec["pair"]["id"]} -> {out}')
+    return rec
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('slug'); ap.add_argument('--master', required=True); ap.add_argument('--master-file')
@@ -619,9 +791,18 @@ def main(argv=None):
     ap.add_argument('--role', help='free text recorded in plate.json (e.g. inner decal)')
     ap.add_argument('--reserve-front', help='fold: keep the FRONT panel blank for other art, with this label')
     ap.add_argument('--fields', choices=['rect', 'round'], default='rect', help='pair: rectangular fields or separate round seals')
+    ap.add_argument('--keepsake', action='store_true',
+                    help='text-free 2:1 scene or square + 90 %% round cutout, no lockup (automatic for waves 05 and 06)')
     a = ap.parse_args(argv)
     if a.stand_in and not a.out:
         ap.error('--stand-in needs a scratch --out (stand-ins never go in derivatives/)')
+    if a.keepsake or briefs(a.briefs).get(a.slug, {}).get('wave', '').startswith(KEEPSAKE_WAVES):
+        regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} --keepsake --master {a.master} --branch {a.branch}'
+                 + (f' --commit {a.commit}' if a.commit else '') + (f' --size {a.size}' if a.size else '')
+                 + (f' --role "{a.role}"' if a.role else '')
+                 + (' --master-file <checkout of ' + a.branch + '>/' + a.master if a.master_file else ''))
+        build_keepsake(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size, regen, a.role)
+        return
     regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} --master {a.master} --branch {a.branch}'
              + (f' --commit {a.commit}' if a.commit else '') + (f' --size {a.size}' if a.size else '')
              + (f' --clear-dia {a.clear_dia:g}' if a.clear_dia else '') + (f' --demo-scale {a.demo_scale:g}' if a.demo_scale else '')
