@@ -1,0 +1,68 @@
+{
+  "id": "captain_sump_3d",
+  "name": "Captain Sump",
+  "family": "face",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "captain_sump_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "captain_sump_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0.0,
+      -0.37342448194830163
+    ],
+    "max": [
+      0.500015259254738,
+      0.9749443037202064,
+      0.37342448194830163
+    ],
+    "dimensions": [
+      1.0,
+      0.9749443037202064,
+      0.7468489638966033
+    ]
+  },
+  "sites": [
+    {
+      "key": "divers",
+      "name": "Wreck Divers",
+      "level": 1,
+      "department": "02",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.733
+    }
+  ],
+  "original": {
+    "sha256": "3caeea990d3336483ea428d83cd2af7610872d9bc57e8ead1aaff26ed47417bf",
+    "bytes": 117968,
+    "triangles": 6288,
+    "vertices": 6590,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "9cf6b7900d13e9f9e3e27ab954b1630df66775683b0c078a0bbf61501b39c958",
+    "bytes": 169964,
+    "triangles": 9888,
+    "vertices": 9124,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "37033ae624f92343075fb210f246efee8ae09c7cde8cfda549ad4a969c674e00",
+    "bytes": 126352,
+    "triangles": 6808,
+    "vertices": 7030,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

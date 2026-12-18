@@ -1,0 +1,132 @@
+{
+  "id": "widow_cake_3d",
+  "name": "The Widow Cake",
+  "family": "tide",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "cake": {
+      "sy": 1,
+      "sx": 1,
+      "flick": 0
+    },
+    "w": {
+      "bow": 0,
+      "nod": -2.1520682726985685,
+      "cock": -0.778836684617301,
+      "lead": {
+        "at": {
+          "body": [
+            3.6,
+            8.2,
+            5
+          ]
+        },
+        "elbow": [
+          0.6,
+          -1,
+          0.2
+        ]
+      },
+      "off": {
+        "at": {
+          "body": [
+            -1.4,
+            7.4,
+            5.2
+          ]
+        },
+        "elbow": [
+          -0.7,
+          -1,
+          0.3
+        ]
+      },
+      "veil": {
+        "mode": "drape",
+        "sway": -1.3048547203541168
+      }
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -36.568318283000956,
+      0,
+      -35.14512786082529
+    ],
+    "hi": [
+      35.011680131213204,
+      99.37862382370376,
+      35.57745511070552
+    ],
+    "origin": [
+      -0.7783190758938758,
+      0,
+      0.21616362494011554
+    ],
+    "scale": 99.37862382370376
+  },
+  "nodes": [
+    {
+      "name": "widow_cake_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "widow_cake_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.36014893032624284,
+      0,
+      -0.35581530198065126
+    ],
+    "max": [
+      0.36014893032624284,
+      1,
+      0.35581530198065126
+    ],
+    "dimensions": [
+      0.7202978606524857,
+      1,
+      0.7116306039613025
+    ]
+  },
+  "sites": [
+    {
+      "key": "witching",
+      "name": "Witching Hour",
+      "level": 1,
+      "department": "01",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.595
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "65fd635ae3b58e348f801079e52986062b413c73e7cf127d42c9674ccfbbca40",
+    "bytes": 213148,
+    "vertices": 11323,
+    "triangles": 12685,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "a7fd1bb917d21bb3493b0cea95b70882b54e668f8ca096b0c4686e1eda8e30e2",
+    "bytes": 273512,
+    "vertices": 14833,
+    "triangles": 15721,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "f5e23549298877c186c8401d3ecbb8923e59a2822aa932e7f13fdc30af9230f1",
+    "bytes": 266792,
+    "vertices": 14533,
+    "triangles": 15201,
+    "shellTriangles": 0
+  }
+}
