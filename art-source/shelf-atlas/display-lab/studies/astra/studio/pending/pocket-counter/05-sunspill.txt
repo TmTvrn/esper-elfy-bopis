@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 05-sunspill
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 1:1 • Transparent • images only • search off
+
+Prompt
+One 1:1 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A much-loved pretend snack toy. The main piece is a smooth, saturated yellow squeeze bottle in the shape of a single tall teardrop, with its very tip leaning a little to the left. The twist cap is a flush disc on the flat underside. A narrow amber stream is a removable curled resin ribbon, attached along one side to a little pair of huge cream-colored airy spiral puffs with three petal-like hollows. A tiny ivory oval sticker centered low on the bottle has an orange rising sun whose rays are round-tipped, and the single charcoal word “Sunspill”. Leave a generous uninterrupted field of yellow all around that sticker. One warm softbox shining from the left, tactile satin surface, heavy rounded foot. No jars, copy blocks or photoreal corn.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solghee/solghee-drop.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solghee-sunspill.txt

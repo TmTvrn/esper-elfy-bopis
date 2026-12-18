@@ -1,0 +1,15 @@
+BOPIS • Expedition • 12 Paintpuddle Roller Pods
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 1:1 • Transparent • images only • search off
+
+Prompt
+One warm ivory square display box for a tactile roller-paint toy, seen perfectly front-on with its whole outer edge and an even clear margin on true transparency. An open tray with a sculptural five-lobed swirl inspired by a whirlpool. Make the swirl by molding exactly FIVE deep curved channels nested around one center. Four channels currently hold glossy cobalt, lemon yellow, hot pink and orange oval paint pods. The fifth is conspicuously empty, a subtle teal edge marking its socket. The one teal pod is parked a few centimeters from that recess, still inside the perimeter of the box, roller cap resting at the end of a vivid curved sample stripe. The width of the small ribbed roller equals the width of the wet stripe. The stripe echoes the ascending river of a miniature island and curves through a small abstract ochre stone arch. Large handmade dimensional wordmark at the top reading Paintpuddle in rounded thick irregular strokes of pink, orange, cyan, violet and fresh yellow gouache with visible brush grain and a very tall curling purple d. Set STUDIO beneath in small spaced navy capitals. Two dry-brushed corners, one tiny violet splat and ample warm paper showing. Elegant cast shadows and highlights in the wet paint. Clean premium real toy presentation. No additional pods, human hands, handprints, faces, creatures, letters outside the name, service graphics or backdrop.
+
+Source note
+One removed roller and one open slot explain the swirl tray. The painted route connects this art toy to the expedition.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/paintpuddle-studio-roller-pods.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-scene.png

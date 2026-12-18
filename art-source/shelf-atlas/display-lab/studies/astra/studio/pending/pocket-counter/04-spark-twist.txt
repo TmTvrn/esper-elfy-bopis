@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 04-spark-twist
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A toy tin masquerading as a sweet jar. Stubby clear resin body, real ridged champagne-gold lid, clear rotatable collar with two wide molded grip tabs. A printed gold flame on the collar is just about to line up with a saturated scarlet twist on the fixed ivory label beneath, completing the middle of a tiny fine-line sun diagram. Progress from pale citron at the top of the paper to coral at the bottom. Let the front window show thick translucent twists of amber with ruby red centers. One triangular click stop visible on the rim. The only copy is “SPARK TWIST”, bold plum capitals on a clean band, no claims, no realistic fruit or smaller lines.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rare-candy/rare-candy-jar.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/rare-candy-nectar.txt

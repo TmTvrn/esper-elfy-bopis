@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 04-asphalt-jelly
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+Tilt a charcoal road-building toy mat toward us. A set of five thick, clear splats of gel in cherry pink, orange, lime, cyan and violet join like puzzle pieces to complete a twisting course. The yellow dashed center line continues across all the colors. The violet hairpin peels up at one end like a fruit leather, showing the dry black mat underneath where it used to sit. The remaining splats lie flat. Across one edge a chunky black granulated “ASPHALT” with a yellow stripe sits directly over the plump clear rainbow word “JELLY”. Clean impact, jewel-like translucency, raised grips, a few suspended bubbles and strong pale reflections inside the gel. No scenery or food.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/asphalt-jelly-splat-course.txt

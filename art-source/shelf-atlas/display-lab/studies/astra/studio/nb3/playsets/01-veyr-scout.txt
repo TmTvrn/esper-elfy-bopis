@@ -1,0 +1,13 @@
+BOPIS • 01 Veyr Scout • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+A single real boxed-scale collectible out of its box for an alien toy store. Hero product photograph from very low and nearly head-on, nose dominant. An open-cabin hover off-roader with a thick roll hoop, two saffron seats, short cargo deck and four broad flattened magnetic lift pads on a clear recessed support. Its entire front IS the face of a Veyr, a nocturnal alien drifter. Two swept graphite brows frame exactly two massive dark projector pupils with incandescent amber iris rings. Those eyes are the only headlights. Each casts its own distinct oval pool of amber light onto the front of the shallow black satin display plinth. Above them arches a hollow gunmetal crescent with fine polished gold edges. The space between eyes is open. Folded, split pressure fins taper backward at the sides. A few substantial molded shapes, bold silhouette, no beak, birds, feathers, wings, grille, tires or extra lamps. Tactile ABS part lines, rubber cuffs on the pads, brushed pewter, sharp studio rim lighting. Front of plinth reads only VEYR in broad slanted silver letters with smaller gold SCOUT. Complete miniature and plinth fill 90 percent of the frame on real alpha transparency. Clean contours, no background, people, packaging or other lettering.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/night-owl/night-owl-logo.png
+
+Production note
+The source preview shows a slight fringe along the bottom margin. Check the outer alpha before placing on dark artwork.

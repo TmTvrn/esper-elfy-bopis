@@ -1,0 +1,14 @@
+BOPIS • 10 Rock Drop • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Make one photographed real action toy, completely isolated on a transparent background. It is a tabletop meteor-drop game designed in a faraway alien toy workshop. Compose a single diagonal silhouette like a comet swooping from the upper left to lower right. A curved orange translucent double guide rail mounted to a great deep-blue crescent arcs down to a lime catching cup. Above the midpoint a single massive charcoal meteor with soft detachable polygonal facets rests between the rails. A bright five-pointed lime star axle pokes out of its near side toward the camera. At the lower right, the obvious target is a matching star-shaped recess on a dark striker plate, clearly visible and aligned to catch the star axle. A short real linkage with two steel pins leads to a red rubber bellows and one compact puff of black molded cloud that can pop up. Broad stable navy base with lime accent fins. Cast the logo POP OPS across its front in hefty chipped capitals, ivory POP and lime OPS, below that small silver ROCK DROP. Only that text. Vivid molded ABS, compelling warm light through the orange chute, satisfying part thickness, brushed pin heads, matte chunks against high gloss. Front three-quarter toy catalog view showing the entire mechanism and quiet space around it. No flames, real smoke, debris, people, animals, houses, diagrams, floating arrows, backdrop or box.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-asteroid.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-burst.png
+
+Production note
+The axle has six points. Treat the striker and bellows alignment as a visual concept before building a working toy.

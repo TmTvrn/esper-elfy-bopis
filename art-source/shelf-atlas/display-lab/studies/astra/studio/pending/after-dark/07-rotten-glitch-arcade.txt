@@ -1,0 +1,15 @@
+BOPIS • After Dark • 07-rotten-glitch-arcade
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+An upright crimped foil blind bag, a translucent violet vinyl creature and a single matching printed character card on a midnight-blue counter. A stout stair-stepped arcade creature with a square hole through its body, one captive hot-pink pixel in a clear inset, a lopsided row of light cells as a grin below, four folded support contacts. It leans toward the pixel. Repeat the figure as a flat two-color card illustration and place the card just behind the die-cut pixel heart at the right edge of the bag so it completes the missing part. The sealed glossy black foil has acid green dripping “ROTTEN”, a huge lacquer-red “GLITCH” and small hot pink pixel letters “ARCADE”. Keep the crinkles outside the type. The figure is half the card's height. No fruit, stems or familiar animals.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rotten-cherry-arcade/rotten-cherry-arcade-scene-blind-bag.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/rotten-cherry-arcade-mystery-pack.txt

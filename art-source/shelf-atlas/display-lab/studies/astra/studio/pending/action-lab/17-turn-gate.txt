@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 17-turn-gate
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+An ingenious little hand-cranked toy portal called “TURN GATE”, those words stamped warm white in the blue foot. Picture the opening as a large upright cyan pipe ring, fixed in place above a compact flat machinery base. Inside its rim are separate irregular black ceramic plates with thin, glowing orange seams like cooling lava. Keep the central window wide and unobstructed. A horizontal scenery drum stands behind the ring. A brass crank on the right visibly connects to it. Through the window an image on the drum is midway between violet layered cliffs and a luminous grove of lime ribbon arches. Low camera at the crank height. Give a sliver of side depth to show how the drum turns. No humans, control panels or hovering text.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/renewal/renewal-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/renewal-portal.txt

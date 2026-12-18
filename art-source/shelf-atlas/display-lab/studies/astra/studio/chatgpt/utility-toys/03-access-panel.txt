@@ -1,0 +1,15 @@
+One closely observed landscape 4:3 environment photograph of a working little air handler on the service wall of an exquisitely built miniature greenhouse playset at an off-world toy store. Quiet photoreal model-shop craftsmanship and ordinary retail light. Camera just below the upper shelf line looking up very slightly and off-center at the finished equipment. Make it plausible as real building equipment in its world, with a tactile mechanical detail a curious fingertip could turn.
+
+Most of the composition is a shallow, muted warm gray-green powder-coated rectangular enclosure mounted on a painted wall. A short length of neatly folded galvanized duct comes down from upper left and bends into the enclosure. On its left half, a return grille with a small bank of deep horizontal louvers, dark gaps and a trace of dust in the bottom lip. A tiny ribbed brass thumb lever rides in a short curved slot immediately beside the louvers to adjust their tilt. On the right, a flush closed rectangular filter door. Frame it with one narrow even shadow reveal, two small barrel hinges on one side and exactly two recessed slotted quarter-turn fasteners on the other. Show a delicate worn crescent in the paint around just one fastener.
+
+From image 1 transfer ONLY the compact enamel badge onto the lower corner of the door next to its hinge. Make this a discreet manufacturer's plate about one tenth the width of the door, preserving its silhouette with an orange R snug against a blue H, a half-sun above, a blue snowflake below and the letters “HVAC” in the tiny dark crossbar. Thin satin-metal outline. Only the bevel catches light. No other markings.
+
+At the far right edge show a small out-of-focus glimpse of the neighboring greenhouse from image 2. Borrow a few arching brass ribs, one hollow green ribbon with amber droplets, one little folded seed chamber, safely clear of both door and intake. Keep the air handler fully legible in the dominant focal plane. No advertising, slogans, mountains, skylines, fire, ice effects, signage, extra logos, web buttons, contact details, wayfinding arrows, people or hands.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1448 × 1086 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/rh-hvac-access-panel.txt
+Local art reference · packaging/references/rh-hvac/rh-hvac-scene.jpg
+Local art reference · ChatGPT Images/Sound Garden/06-canopy.png
+Visual note: The enamel badge occupies about one fifth of the door width. The brief called for one tenth.

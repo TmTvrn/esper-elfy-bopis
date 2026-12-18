@@ -1,0 +1,17 @@
+BOPIS • Little Wardrobe • 13-solweft
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+A warmly photographed living-room textile campaign for a planet where living ink can read. Large sunlit chair in pale woven oat fabric with a deep rust-colored throw thrown across its arm. Raised long sweeping ridges run into fringe around a woven golden half-sun. A reader called a Folds, a little standing pleated strip of ivory paper with three folded edges and a curious double mark of cobalt ink for a face, has tucked its own lower pages under this throw. Its wide, unprinted tail trails toward a little blue inkwell beside an open book filled with abstract strokes. Two narrow paper tabs lift a turning page. No human head, limbs or recognizable animal.
+
+Let the shape of the paper folds echo the arc of the raised threads. Near the top right a dusty orange patch of low sunlight falls on a quietly textured plaster wall. Full-size textile weave, warm ivory and terracotta half tones, just a few cobalt accents, still, intimate and expensive. No writing, brand, logo, bird or ordinary house plant.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solbird/solbird-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solbird-grove.txt

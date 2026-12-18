@@ -1,0 +1,18 @@
+Rework the supplied Slime Division packaging as one close, photoreal landscape 3:2 studio photograph of a single sealed toy jar. Treat only the small product photo in the upper left of the FIRST design sheet as the base. Choose its left lime-gel Jellykeep tub with a black ribbed screw lid and key symbol. The SECOND image supplies the exact two-tier “SLIME DIVISION” wordmark, acid-green top tier over brushed metal, porthole O, orange markings. The THIRD reference is for the cap material and scale. Remove the proof sheet, UI, gray blocks, people, other jars, extra products, claims, signs and unrelated graphics completely. Bring the camera in slightly above the front rim, close enough to see the fine knurling. The near edge of the lid and its physical badge are the subject, in sharp focus. The original black front wrap and green gel below catch the lower edge of frame. Preserve its Jellykeep character peeking from beside the type and small orange “JELLYKEEP” tab if visible.
+
+The top of this ridged black cap holds one jewel-like raised pad shaped like an irregular amoeba. Return the original small gold key icon to its center face and the small “GOO CREW” mark below it. Let that badge stand proud of the charcoal lid on a narrow stepped recess. Give it two distinct tactile layers. A fat, sealed, perfectly glossy violet resin core with tiny suspended irregular flecks is partially coated with a thin fluorescent lime layer on the crown only. It rounds over the edge in three unequal, gravity-shaped molded drips. One drop hangs halfway down the purple wall while another reaches the lid. Keep a clean, readable purple sidewall under the lime. Let white reflections break at the boundary so the two heights are convincing. No ooze leaking from the jar itself. Use the last reference ONLY for the spectacular lime-over-purple clear material on the badge. Ignore every letterform, personal name, monogram and backdrop in that reference.
+
+Quiet charcoal studio background, broad white softbox reflected in the top surface, bright thin edge lights grazing the side and the ribs, real contact shadows. Beautiful collectible product detail at tabletop scale. No loose blobs, stickers, certification symbols, tiny copy, badge numbers, slogans, diagrams, captions or watermark.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-double-slime.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/slime-division-tubs.txt
+Local art reference · BOPIS Studio/Previews/Cloud/9fb94ece592b4f9a79a3498c.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/slime-division/slime-division-logo.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/slime-division/slime-division-scene.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-double-slime.png
+Last reference · Surface material only
+Visual note: Both lid layers, the key and GOO CREW read clearly. The jar base and lower part of the Jellykeep portrait are outside the close crop.

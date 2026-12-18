@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 13-sunclub
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A practical splash-print outdoor art kit. The tall hero is a mango-yellow cylinder marked “Sunclub” in ivory forward-leaning script outlined in navy and orange. One oversized hot-pink “30” sits below, with a small smiling sun shape whose eyes are fused into a single opaque navy visor. Its hinged pink sponge cap has popped open to the side. A thick turquoise stencil with the matching sun punched out projects halfway from the open cylinder. On a small angled navy play board at its foot, just one wet turquoise print of that sun, sparkling at the edges. Serious studio advertising photograph with playful colors and real foam pores. No flowers, fruit, sunscreen language or hands.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunclub/sunclub-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sunclub-splash-stencils.txt

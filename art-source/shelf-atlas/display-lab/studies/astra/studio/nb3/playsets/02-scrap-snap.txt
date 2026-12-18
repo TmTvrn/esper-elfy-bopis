@@ -1,0 +1,11 @@
+BOPIS • 02 Scrap Snap • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Design a single spectacular working tabletop toy for an alien salvage yard. One four-footed compact cobalt and maize-yellow molded press with a broad sculptural silhouette. Show it as a real premium retail product out of the box, entire set isolated in native alpha transparency. In one child-eye three-quarter view reveal what happens in order from left to right. A short articulated crane suspends a circular lime magnet with a rounded hook through a big orange pull-loop on a loose chain of chunky silver hinged panels. In the center the clear press has a huge yellow palm lever and two bright guide rails. Inside, a sample of these same panels folds halfway into a cube. At the right on a dark slotted pallet sits the finished silver cube. Repeat the violet corner and same orange pull-loop on all three stages. Visible hinge knuckles, short soft edges, cobalt nylon bushings, molded screws. Three lime arrow inlays run along the physical base lip. One centered maker badge reads BOLT CREW with a black treaded tire for the O, yellow BOLT, warm ivory CREW, cobalt outline. Below it SCRAP SNAP in navy on a yellow tab. Softbox highlights, crisp planes and shadow gaps, premium miniature catalog photography. Keep the mechanism uncluttered, no loose junk, sparks, floating arrows, people, animals, text outside the badge, scenery or packaging.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/recycling-ron/recycling-ron-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp

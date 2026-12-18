@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 02-drop-wall
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A front-facing build-and-topple toy, shallow depth seen just to the right. A bulky ivory B of speckled blocks and a basalt gray F of ribbed blocks share an irregular orange vertical joint like a lightning stroke. That orange latch has just pulled loose. Its handle and the matching keyed recess are clearly visible in front of the seam. The top row on the right has begun to topple, with two fragments on the base. Everything stays recognizably large and playful, foam rounded corners and visible connectors, a short solid graphite tray. Engrave “DROP WALL” on the front lip in bold ivory lettering interrupted by a slash of orange. No fake crumbling concrete or rubble.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/break-form/break-form-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/break-form-block-wall.txt

@@ -1,0 +1,14 @@
+BOPIS • Expedition • 08 Zipzap Campsite
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+Single finished full-bleed print for a packable miniature campsite. Landscape flat front, no box edges. A pressed dark green canvas band carries a proud padded logo at top. Spell ZipZap in alternating orange, blue, ochre and olive sewn fabric letters with cream topstitching and CAMP GOODS on a small cream patch below. Nothing else written. Main scene from high three-quarter above in clear morning light. A miniature indigo backpack has unzipped completely into a single connected textile play mat, with padded olive shoulder straps peeking from beneath. Show one continuous black zipper tracking around the full perimeter, orange webbing tabs at the four corners and carefully stitched folds. A pocket turned inside out forms an amber split-arch tent at the far end. A small orange sleeping bag with a midnight lining unrolls from its attached sleeve toward the shelter. Beside it a tiny green canteen. The near zipper pull is a round black toy compass on orange flecked cord docked in a sewn circle. Its red spinning needle selects one of three thick embroidered trails. Yellow trail reaches the tent. Cobalt climbs through a buttonhole in a suspended sandstone reef, violet ends at a faceted red and blue glass diamond with a single amber eye. Keep the trails simple and traceable and the full silhouette clear. Photograph woven details in luscious macro clarity with shadow between the raised appliqués. Real toy seams and clips, a landscape made entirely of fabric. No Earth trees, paw prints, people, fauna, secondary illustrations, outdoor scenery, age labels or background text.
+
+Source note
+The stitched map revisits Arrowhead’s doorway and the reef route. A tiny embroidered Vitreel marks the third trail.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/zipzap-camp-goods-foldout.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zipzap-camp-goods/zipzap-camp-goods-scene.png

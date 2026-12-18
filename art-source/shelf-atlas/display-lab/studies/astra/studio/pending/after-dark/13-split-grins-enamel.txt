@@ -1,0 +1,15 @@
+BOPIS • After Dark • 13-split-grins-enamel
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 standalone emblem cut to its own outer contour, straight-on view, generous transparent breathing room on every side.
+
+The only words are “SPLIT GRINS”, in a single heavy line of playful enamel capitals, unobstructed and instantly readable. Set a tiny inky character between the two words, shaped like two rounded lobes parted by a notch, two tiny lavender horns and an extraordinary straight vertical white zipper grin running up its middle. It has absolutely NO eyes. Candy-coral pink enamel pools inside the letters, a broad plum outer keyline, warm cream glints along the raised bevel. Two scooped recesses of deep turquoise inside its crown. Real narrow gold wires divide the enamel wells like cloisonné. Keep the dark little figure just taller than the type. White zipper teeth are the brightest point. No dental emblems, starfish, frame, flourishes, reef, pearl or ornaments.
+
+Keep every counter open and place all highlights inside the silhouette. No surrounding plaque, scene, mockup, shadow on a floor, checkerboard or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coral-dentistry/coral-dentistry-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/02-mab-coral-enamel.txt

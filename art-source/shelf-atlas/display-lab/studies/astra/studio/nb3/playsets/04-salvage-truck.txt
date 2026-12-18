@@ -1,0 +1,15 @@
+BOPIS • 04 Salvage Truck • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+Native 9984 × 6656 • JPEG • alpha channel no • no upscale or retouch
+
+Prompt
+Create the finished full-bleed front print for an extravagant science-fiction construction toy carton. The image IS the flat rectangular front panel, edge to edge, printed straight on. No mockup, angle, box edges, window, frame or surrounding room. Large, crystal clear single-line BOLT CREW masthead in the top left quarter, yellow BOLT with a black treaded tire and yellow hub for O, ivory CREW, hex fasteners and a cobalt beveled edge. Set SALVAGE TRUCK once in slanted condensed ivory capitals on a deep navy strip below it. Only these words. Paint a vivid action illustration in hand-airbrushed gouache, graphic cut shadow planes, tasteful etched glints, the joyous clarity of a beautifully preserved vintage hobby-kit painting. The toy spans nearly the full width in dramatic low front three-quarter view facing left. Snow-white wedge cab with one continuous dark cyan visor, precisely three small amber roof lights, cobalt joints, one front axle and tandem rear axles on chunky black tires. A monumental ribbed chartreuse skip rises diagonally to the upper right on one extended telescoping strut. Open tailgate, one heavy violet hexagonal ring with an open cyan inner lip, top notch and two opposed orange grip tabs sliding off the back onto an ochre chute at right. Leave space to see that one load in full. Build from heroic physical toy shapes, exaggerated hinges, clean rounded mold lines and broad facets. Backlight the skip against a luminous turquoise sky with twin amber suns. Distant floating basalt arches, paper-thin translucent spiral cones and lavender dust give scale. Dark blue shadow wedge at bottom, bold separation of foreground and distance. No real vehicle branding, earthly landmarks, fauna, drivers, people, familiar trees, service text, badges or price labels.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/noco/noco-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/pack-study/study-02/05/023-02.png
+
+Production note
+The masthead uses two lines. The illustrated cargo ring has additional outer bevels compared with Twin Claws.

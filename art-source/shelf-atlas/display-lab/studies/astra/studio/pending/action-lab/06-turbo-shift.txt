@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 06-turbo-shift
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 standalone emblem cut to its own outer contour, straight-on view, generous transparent breathing room on every side.
+
+Spell the words “Turbo Shift” only, two tightly stacked lines of fast sports brush lettering with a hard sweep to the right. A sun-yellow to acid-lime Turbo, lagoon-to-electric-turquoise Shift, obsidian bevel and two short hot-pink speed flashes. Let a single emerald braided ribbon loop thread out of the o and tuck beneath the final t, ribbed where a finger would grip. A small hard white four-point flash at its tip is the only star. Saturated satin-cast rubber and painted edge seams, strong thick readable strokes and open counters. Its irregular silhouette suggests a banking fingerboard. No literal fern, leaves, vehicles, skateboarder or terrestrial mascot.
+
+Keep every counter open and place all highlights inside the silhouette. No surrounding plaque, scene, mockup, shadow on a floor, checkerboard or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/turbo-fern/turbo-fern-scene-fingerboard.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/turbo-fern-identity.txt

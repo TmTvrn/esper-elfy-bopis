@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 06-sunbraid
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Opaque • images only • search off
+
+Prompt
+One 4:5 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+One soft pretend bakery bag in warm flax canvas with a tall russet woven handle. The handle lifts directly from the hand-stitched orange horizon printed across the upper panel. A finely embroidered sunrise sends long thin straight rays through a warm cream field. A clear curved front window reveals two plump, toasted gold plush twists braided exactly like the handle. A third twist peeks halfway through the open gusset at the top, its stitched ladder of yarn clear along one curved edge. Center “SUNBRAID” in deep terracotta capitals on the lower gusset. On a matte warm clay sweep with bright diffuse sunlight at a shallow angle. Subtle natural cloth compression and fine contrast between cotton cord, velour and acetate. No stalks, utensils or unbranded props.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solthread/solthread-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solthread-sunbraid.txt

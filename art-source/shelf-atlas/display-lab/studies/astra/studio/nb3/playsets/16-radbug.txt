@@ -1,0 +1,11 @@
+BOPIS • 16 Radbug • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Single complete window carton containing an exotic RC moon buggy in a matte molded tray with its paired two-stick remote. A vivid collectible toy photo at toy height with the entire front dominant and a little depth on the right. Isolate the complete package on native transparency, no room, ground or background. Top edge is die cut around an enormous RADBUG badge, the only text. Six individual tilted enamel panels, one letter each, R in red, A yellow, D blue, B ivory, U lime, G orange. Squat forward-leaning letter shapes bolted to charcoal tires with a black tube across the top, two visible red springs and bright skid plates below. Echo that contour in the oversized front window. Behind clear film, show one thrillingly wide, short stunt vehicle with FOUR massive black knurled balloon tires, orange hubs, open side rails, a royal-blue carapace protecting its sealed energy pod, stout black polygon roll cage and two luminous lime skid bumpers. Oversized red coil springs visible inside the front tires. The body is an asymmetrical triangular wedge with a bright orange twist lock on the exposed violet battery orb, no cab or windshield. Matching black and blue two-stick remote seated vertically at the right in a fitted recess, angled cobalt backing graphics. Crisp air gaps, high-end retail material textures, minimal glare, clean margin at every edge. No Earth bug anatomy, no eyes, nothing alive, no rider, age badge, claims, extra words, inset panels or unrelated graphics.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/radbug/radbug-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/radbug/radbug-scene.png

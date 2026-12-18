@@ -1,0 +1,10 @@
+Make one new 3:2 landscape in-world retail photograph for a premium alien toy shop. Aster ribbon baton plays two notes legato on the Calyx musical flower. Use reference image 1 solely as the industrial design for the little conductor’s wand. Keep the slender cylindrical brushed copper stem with a rounded butt, slight widening at one end, and short polished dark-purple amethyst cap. Reduce its engraving to one simple incised copper loop. Use image 2 as the material and shape source for a tabletop instrument. Repeat its silky ivory, rose-copper-edged petal form six times, as exactly six chunky independent gently curved piano keys around one cloudy moonstone in open copper claws. Low mulberry base with a tiny arc of sound holes, barely visible between the ivory rims and the deep matte mulberry tabletop. Nothing else in the scene.
+
+Shoot close at a low three-quarter angle across the keys. Compose the whole baton diagonally, with the shaft fully visible and a clear sense of the baton finishing a stroke. Its violet tip touches the second of two adjacent front petals. A SINGLE slender, continuous, softly glowing violet arc runs along the ivory surface from the inset light of the nearest petal to the light just beneath the tip. A delicate reflection off the copper edge makes the sound trace tangible. Those two petals alone are lit, the other four are in dim shadow, with their outlines still readable. The full baton and entire flower fit cleanly inside the frame. Show tiny gaps between keys, fine pearl striations, genuine hinges, one clear contact shadow, quiet amber studio side light and plum shadows. Crisp, tactile and visibly playable. Discard all source copy, background graphics, symbols, rings and separate stones. No words, letters, icons, musical notation, extra light trails, people, hands, packaging or illustration.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/core-pulse-baton.txt
+Local art reference · packaging/references/core-pulse/core-pulse-baton.png
+Local art reference · packaging/references/calyx-orbit/calyx-orbit-pin.png

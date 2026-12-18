@@ -1,0 +1,13 @@
+Photograph an ordinary, lived-in corner of the staff dock of a toy store in a wonderfully unfamiliar world. One wide 16:9 horizontal environmental image. In a shallow, yellow-lined parking recess at left sits ONE real walk-behind floor scrubber, fully in view, side-on, rear handle on the left and front deck facing right. The camera is across the clear cart lane at cart-handle height. Keep the machine about half the width of the scene with ample clear floor space in front and a separate work sink to its right.
+
+Reference 2 is the exact production design of this machine. Reproduce it in the dock with the same one-piece graphite tank, rounded angled nose, amber lamps, recessed front latch, single thick black corrugated hose looped under the rear handle, and dense yellow scrub bristles beneath the black circular deck. Match the tightly nested brushed silver S against yellow V and the slender angular yellow stripe framing the side from below. On the visible side above the rear wheel place the same small bolted black maker’s plate, repeating “SV” at left and “SweepVolt” in silver and yellow at right, with the exact model “SV-42” beneath on a yellow strip. Use reference 1 only to understand the black and yellow surface treatment and the height of the walk-behind handle. Preserve the lettering of image 2 only.
+
+Make the work area practical and believable. One low steel splashback basin, a flexible bucket-filling hose hooked above it, a few orderly mop clips and one wheeled wringer bucket on the right. A thin fading wet arc on the matte concrete ends at the scrubber’s deck, catching a faint yellow reflection. Ordinary diffuse overhead work lights, light scuffs in the traffic area, rubber coving and powder-coated steel. A sliver through a round-cornered opening at the edge reveals the honey light of the toy floor and a few stacked cartons with simple faceted seed shapes. Understated otherworldly architecture, no standard Earth logos. Keep the entire front cart route clear. No people or hands, extra vehicles, rubble, torn walls, contractor name, wall text, promotional copy, badges away from the machine, watermark, showroom lighting or posters.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1672 × 941 px · original PNG · no upscaling
+Draft · packaging/prompts/studies/gritvow-sweepvolt.txt
+Local art reference · packaging/references/gritvow/gritvow-logo.png
+Local art reference · ChatGPT Images/Utility Toys/04-gritvow-plate.png
+Visual note: The yellow stripe sits below the V as on the companion product shot, with a small gap between stripe and letter.

@@ -1,0 +1,17 @@
+BOPIS • Pocket Counter • 03-zoomchews
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+An outrageous ultrawide counter poster. On the left a huge chartreuse wind-up mouth with a broad goofy grin, chunky cream square teeth, one enormous pop-art spiral eye hanging INSIDE the mouth, bright pink tongue molded into a delivery ramp, and a single violet crank visible by the hinge. This is an alien candy machine with no humanoid face. Caught mid-drop, a short foil roll of round lime-and-magenta spiral chews lands on the tongue. Its loose end uncurls toward the bottom. Three pale yellow flashes behind the eye signal a spin. Violet to electric grape studio floor and backdrop, strong diagonal silhouette, a few hot specular reflections in the chrome ends of the wrapper.
+
+On the right the only headline “ZOOMCHEWS” in huge slanted white comic capitals, dark purple keyline and a small lime extrusion. Make both Os complete and round. Treat this like a gorgeously airbrushed toy campaign with tactile vinyl and a touch of newsprint grain. Keep every edge clean and readable.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomchews/zoomchews-wrapper.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/zoomchews-nectar.txt

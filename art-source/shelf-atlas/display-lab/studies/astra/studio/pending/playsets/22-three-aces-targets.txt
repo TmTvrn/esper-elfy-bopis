@@ -1,0 +1,17 @@
+BOPIS • Playsets • 22 Three Aces Targets
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+Create one finished full-bleed flat landscape artwork for a take-home water game. Straight-on carton front illustration only. Brilliant sapphire-to-navy backdrop and sharp white caustics. Paint the physical toy large, in lively perspective, like a master airbrush artist illuminating a translucent arcade game. A low oval deep-blue water tray with a thick rolled lip fills most of the image. THREE separate toy paddles in the silhouette of a playing-card spade stand on conspicuous silver hinges along its far rim. Left emerald, center cobalt slightly taller, right scarlet. A single white capital A inlaid into each paddle. In the foreground a round friendly aim nozzle on a ball pivot with a ribbed lime grip throws exactly one continuous jewel-blue arc into the center of the red paddle. The right paddle alone tips backward and fans out a frozen corona of sparkling droplets. Keep the point of contact and its tilted A visible. The green and blue targets stay upright. Bright silver rims, brass collars and rounded toy molding seams. Blue reflected light flickers across the water contained by the basin. Near lower left a compact stacked logo nestles against the basin lip, beveled ivory 3 ACES over acid-green SPLASH framed in deep navy. Large enough to read from across the aisle. No other words, web marks, landscapes, human hands, animals, scattered toys, packaging edges, feature labels or captions.
+
+Source note
+Three Ace crests become hinged targets. Match the logo and color sequence to the Triple Spray toy.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/three-aces-splash-targets.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/three-aces-water-blaster.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-scene.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-jets.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-spades.png

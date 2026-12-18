@@ -1,0 +1,15 @@
+BOPIS • After Dark • 04-sludge-wink
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 standalone emblem cut to its own outer contour, straight-on view, generous transparent breathing room on every side.
+
+Spell “Sludge” in plump hot-pink gel on the upper line and “Wink” in thick cream flocking below it. A thin dark plum outline supports the fuzzy forms. Lime ooze squeezes between the lines, lit by narrow glints. The cream W is also a peculiar new creature. Its central fold pinches into an oblique eyelid with one sly lavender eye and a bead of pink slime just emerging from the seam. Wrap a tiny violet sticking plaster around the last terminal and hang one black enamel heart charm from the upper pink e. Real nap on the lower line, wet hard-candy highlights above. Make the capital W unmistakable. No animal shape, no ears, tails or mascot head.
+
+Keep every counter open and place all highlights inside the silhouette. No surrounding plaque, scene, mockup, shadow on a floor, checkerboard or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sludge-bunny/sludge-bunny-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/sludge-bunny-local-creature.txt

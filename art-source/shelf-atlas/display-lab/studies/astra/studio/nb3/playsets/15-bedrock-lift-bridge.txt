@@ -1,0 +1,12 @@
+BOPIS • 15 Bedrock Lift Bridge • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Premium physical bridge-building kit assembled on its molded canyon base. One crisp product on true alpha transparency. Wide low gallery view with just enough height to see the road deck. The left pier is a monumental chunky capital B made of five stacked toy strata, from top to bottom charcoal basalt, pale sandstone, burnt terracotta, deep olive and ivory. Both windows of the B are open all the way through. Uneven stone-texture seams interlock like a layer puzzle. On the right a squat stepped cliff of matching strata forms the landing ledge. One continuous long ivory bridge span is hinged to a large round brass pin at the TOP of the B, reaching rightward but raised fifteen degrees with a clearly visible gap above the landing. One neat slotted linkage braces the raised span. Crisp ivory mechanics with recessed bronze screws and smoothly chamfered panels contrast with tactile rough stone resin. One little transparent turquoise channel twists through the canyon floor. Large raised BEDROCK on the ivory side beam. Below it, the pine-green base lip reads LIFT BRIDGE in ivory block capitals. Satisfying portable toy proportions and believable working joints. Fully visible silhouette, clean negative space under the span, generous clear margins, no scenery, cars, figures, flora, animals, background, extra words or loose parts.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bedrock-structural/bedrock-structural-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bedrock-structural/bedrock-structural-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-ivory-mechanics.png

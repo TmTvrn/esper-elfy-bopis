@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 02-bohemian-blends
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Opaque • images only • search off
+
+Prompt
+One 4:5 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+Photograph a pristine boutique knitwear hangtag against an indigo-plum wool wrap. Two asymmetric bound openings stitched with bright tangerine and a fold of magenta lining distinguish the garment. The tag fills seventy percent of this portrait, tilted just enough to show its thickness. Its two upper corners are clipped diagonally. Rich tangerine at the top, vermilion through the center, deep pink at the foot. Doubled saffron cotton cord held taut through a round brass eyelet. One broad double spiral with an isolated dot near the upper left and a curling terminal at the lower right sits exactly above two lines of type, “BOHEMIAN” and “BLENDS”. Tall, whimsical 1970s lettering with a coiling O and gently flared stems. The spiral and type are pressed into the same foil, changing from violet through bronze to luminous yellow-gold. Low raking window light makes the spiral shimmer against the grain. No other writing, decor or people.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bohemian-blends-hangtag.txt

@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 13-cap-fizz
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+An oversized amber play soda bottle with a short stopper against a soft dark cinnamon counter. Broad ivory cotton label with a playful etched canopy and “CAP FIZZ” in dark burnt-sugar lettering. Behind it hover exactly three small lamp shades in the shape of alien bell caps, staggered heights, radial luminous undersides, with different rhythms of little holes cut into their perimeters. One shade has a continuous row of hatch openings, one has tiny pairs and one has clustered threes. Loose dots of warm light fall across the bottle in real reflection. The rich amber bottle is the hero in sharp focus, lamps gentle and secondary. No vegetation, Earth mushrooms, readable ingredients, claims or vintage labels.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mycobucha/mycobucha-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/mycobucha-kiosk.txt

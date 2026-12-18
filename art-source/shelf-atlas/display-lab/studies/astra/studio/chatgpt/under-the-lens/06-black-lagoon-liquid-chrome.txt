@@ -1,0 +1,15 @@
+Create ONE cinematic close-up product photograph, landscape 3:2, of the small chrome pull on a Black Lagoon tin of toy ooze. Reference 1, upper left master photo, is the product to edit. Keep that gently raised camera, shallow round black enamel base, low rolled lip, curled glossy black play gel with a single dark-turquoise glint, lid propped almost face-on behind the open tin, cool slate tabletop. Reference 2 provides the distinctive swollen strokes of the lettering. Follow the printing on the real tin in reference 1 exactly, with only the two lines “BLACK” over “LAGOON”, ivory tops shifting to turquoise drips, falling into tiny varnished rings, the plain setting gold disc and two fine rose wake lines. Omit all radio imagery, radio text, towers and audio graphics.
+Propose this one hardware detail. Mount a single polished silver pull on the FRONT outside wall of the open tin just under its rolled rim, pivoting on a tiny transverse pin cradled in two snug black enamel lugs. A chunky teardrop-shaped tab, with a pierced elongated opening for a fingertip, hanging straight down with an extended, beautifully bulbous drop at its tip ending just above the table. The silhouette evokes a droplet stretched by gravity. Strong white curved highlight down one side, velvet-dark underside, thin bright line of rim light continuing around the end. Use the liquid chrome surface of reference 3 exclusively for the solid metallic pull. Real millimetre-scale thickness, hinge seam and contact shadow are clearly resolved.
+Crop in closely with the front of the tin across the foreground, allowing the sides and the upper arc of the lid to extend out of frame. Focus on the hardware in the lower center, with the line of black ooze curling away behind it and the recognizable printed lid a little softer in the upper third. Broad rectangular key creates restrained reflections. Elegant, simple, legible material contrasts between enamel, wet gel, and mirrored chrome. No hands, people, loose drips, other objects, added copy, names, initials, monograms, sample graphics, proof panels, borders, overlays or interface. A single tactile product detail, no lettering whatsoever from reference 3.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-liquid-chrome.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/black-lagoon-ooze-tin.txt
+Local art reference · BOPIS Studio/Previews/Cloud/5e8f99b5b9bb060bb5220215.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/black-lagoon/black-lagoon-logo.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-liquid-chrome.png
+Last reference · Surface material only
+Visual note: The droplet tip appears to touch the table. The top of the propped lid is cropped, and the BLACK LAGOON print sits in softer focus behind the hinge.

@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 16-licoria
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+One dense soft-black satin stand-up pouch for a pretend rolled-candy kit, angled just enough to expose a copper gusset. A very large gestural golden L uncoils at its lower terminal into a circular clear aperture filled with tightly wound licorice-colored vinyl ribbons. A last loose curl extends through a small slot near the lower right, revealing a flat gold underside. Through its tiny anchor nub the ribbon could be wound back in. Set the short upper label “LICORIA” with broad warm-ivory spacing. The piece feels like a high-end paper toy with restrained foil, heat-sealed top and fine wrinkles limited to the edges. No anise, fruit, human form or additional writing.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/licoria/licoria-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/licoria-kiosk.txt

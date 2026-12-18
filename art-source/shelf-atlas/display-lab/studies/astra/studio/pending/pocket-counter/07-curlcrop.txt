@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 07-curlcrop
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A delightful little mechanical toy in the shape of a snack jar. Dark pine-green enameled foot, a thick transparent middle and an oval hinged lid propped fully open. One small brass crank on the right turns a broad spiral column of golden-orange crisps like the steps of a round staircase. The top section of the crisps rises out of the jar. Let a broad, simple gold spiral carried across the green front seal split at the opening. Set “CURLCROP” in warm ivory chunky capitals around the green base, front facing. Expose just one tiny brass gear through the bottom of the clear band to explain the mechanism. Low three-quarter view showing the crank and the stacked edges. No leaves, human hands or extra label text.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/forest-gut/forest-gut-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/forest-curlcrop.txt

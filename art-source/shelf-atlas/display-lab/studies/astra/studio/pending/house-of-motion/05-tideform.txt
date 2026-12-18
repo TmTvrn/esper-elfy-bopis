@@ -1,0 +1,8 @@
+Design a square flat box front printed all the way to the edges for an alien toy called “TIDEFORM”. The hero product is a hand-sized water-drop silhouette of deep translucent midnight glass-blue resin, tipped on a little supporting copper foot so its face points toward us. Three independently rotatable transparent discs nest inside the drop. Each has its own knurled edge, turning lug and arc of fine new rune shapes made from waves and notches. A sliver of space between planes catches light. Seen from this angle their three etched cyan arcs just align into one luminous swirling vortex with a pearl-bright center, tracing upward into the taper of the drop. Reveal one actual copper gear through the bottom. Project the same spiral in turquoise onto the dark teal tabletop. Set the single word “TIDEFORM” across the lower margin in bright icy serif capitals whose strokes echo the wave. Above it, dramatic sidelight from a warm maker’s kiosk. Keep the whole silhouette bold at thumbnail size and engraving legible up close. No other type, text captions, diagrams, person, familiar animal, frame, surrounding carton or interface.
+
+––––
+Pending artwork · Google AI Studio · Nano Banana 3 (gemini-nano-banana-3)
+4K · 1:1 · Images only · Search grounding off
+Text prompt only · Series C
+Local references used to write this brief
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tideform/tideform-sign.png

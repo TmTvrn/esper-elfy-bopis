@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 11-moonmilk-sky-map
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+A practical folded paper toy that is also a cup sleeve. On a warm cream display table, stage a dusty-rose miniature shake cup with a dark indigo sleeve on the left and the very same sleeve opened into an irregular fan-shaped map on the right. Short triangular lock tongue at the far end, corresponding slit clearly visible at the other end, two clear score lines. A milk-white crescent and a few matte rose cloud banks meet across the two designs. Seven pinpoint stars joined by fine dotted cream lines describe a tiny tilted pitcher on the open map. On the wrapped cup only, “MOONMILK” in widely spaced cream capitals. Print registration and paper grain visible, short natural shadows, angle almost from above. No straw touching the layout, paragraph text or second cup.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-collection.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/moonmilk-night-shakes.txt

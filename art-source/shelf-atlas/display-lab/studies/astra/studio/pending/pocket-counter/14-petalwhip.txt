@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 14-petalwhip
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 1:1 • Transparent • images only • search off
+
+Prompt
+One 1:1 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A miniature rose-colored dessert stand toy with its hinged ivory lid upright. A pearly pink serving scoop slides out of the underside of the lid on a short ivory pivot, its hinge having just locked straight, the rounded end poised over a soft pink mousse inset. The mousse is a single interchangeable silicone plug, coiled like a folded alien blossom with a few raised ruby speckles. A conspicuous small pull tab on the side lets the player change it out. The base has one debossed symbol made of three nested petals over the exact white word “Petalwhip” in a delicate bold serif. Frosted berry plastic, pale highlights, view slightly from above so the mechanism and the contents are in view. No real flowers, separate spoon or tiny labels.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/petalfast/petalfast-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/petalfast-kiosk.txt

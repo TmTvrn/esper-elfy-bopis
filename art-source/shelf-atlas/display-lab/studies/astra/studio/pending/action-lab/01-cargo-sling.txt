@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 01-cargo-sling
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A toy dolly with two deep-tread wheels, narrow orange axle and bright scarlet webbing handle. Its fitted cargo crate in molded honey-colored plastic has just folded out to make a sturdy three-level sorting rack. Two red webbing straps run through chunky black buckles at the sides. On the lowest shelf a silvery cube of linked toy scrap plates, violet corners and a yellow hook loop on top, seated on a pallet with two open fork slots. Keep the other two levels empty. A short folding front lip forms the loading ramp. Low three-quarter angle, deliberately oversized knuckles and pivots. The black handle pad reads “CARGO SLING” once in raised aluminum-white letters. No real freight brand.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/men-over-boys/men-over-boys-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/men-over-boys-cargo-sling.txt

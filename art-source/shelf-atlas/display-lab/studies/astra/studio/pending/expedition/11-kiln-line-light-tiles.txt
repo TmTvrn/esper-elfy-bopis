@@ -1,0 +1,15 @@
+BOPIS • Expedition • 11 Kiln Line Light Tiles
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One entire premium retail lantern kit isolated on real alpha transparency, shot from slightly above, front dominant, one folded side and all corners in frame. Deep teal matte carton with a huge irregular rippling display window cut like a pool of molten glass. Along the left is one beautifully waisted ivory plaque with curved flourishes in amber and cobalt wrapped round the rim. On that pale plaque stack the tapering black ink words Kiln and Line with a warm amber ampersand between, reading Kiln & Line. No descriptor or other text. Through the generous window see a working toy lamp on an ivory crescent pedestal. Two thick transparent rounded resin tiles stand in separate brass-edged turning slots. One has an undulating cobalt river, one has a swirl of honey amber cradling a little punched-out stone arch. Show their actual side edges, differentiated depth and two offset knurled thumbwheels below. A warm light in the base projects crossed luminous amber and blue bands onto the back panel like streams crossing through a reef. The vibrant tiles are the hero, no extra scenic picture. Jewel-bright transmission, a few crisp bubbles caught inside resin, beautiful rim highlights, dark shadow channels between moving parts, inviting rounded toy proportions. Show clear air around the silhouette, no human figures, glassworking tools, flames, animals, hands, web buttons, extra writing or room.
+
+Source note
+The wave from the trail flask and amber arch cross as the tiles turn. Preserve the slender wavy plaque and amber ampersand.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/kiln-and-line-light-tiles.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-scene.png

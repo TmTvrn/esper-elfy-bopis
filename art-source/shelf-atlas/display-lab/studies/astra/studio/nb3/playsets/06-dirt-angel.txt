@@ -1,0 +1,11 @@
+BOPIS • 06 Dirt Angel • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+Native 9984 × 6656 • JPEG • alpha channel no • no upscale or retouch
+
+Prompt
+Paint a spectacular landscape box front for a pocket-size pullback racing toy. Finished flat package artwork all the way to the edges. A single riderless alien dirt racer in the instant it leaves a crater lip. Camera low by the front wheel looking up, the entire bike, deck, rear tire and two unfolded landing skids clearly inside the frame. Corkscrewing arc of plum and coral mineral dust below and behind it. Real toy engineering in an impossible place. Two big ridged hollow wheels on cantilever hubs, low stubby magenta fenders, pearl-white number plate marked 14 in chunky black, black and pink checker stripe, a broad smoked lens instead of handlebars or seat. Two mirror-chrome hinged blade panels unfold laterally from visible hot-pink pivot pins as tiny landing skis. No wings or feathers. Dynamic three-quarter view with the dark tire silhouette clear of the title. Slanted pale apricot horizon of terraced lilac craters, translucent orbital ribbons and a giant blue sun. Use luscious enamel highlights, airbrush, hand-inked tapering contours, crisp dots of flying clay, limited screen-print textures. Deep noir purple near shadows and clean glints of white. Upper left masthead reads Dirt Angel in two flowing lines of slightly mud-flecked hot pink Dirt and chrome-silver Angel, a sweeping black underline, one four-point glint and a fluttering fuchsia checker ribbon. Keep that script bold and legible. No text beyond Dirt Angel and 14. No people, Earth plants, birds, animals, speed claims, package mockup, corner tags, crop marks or white margins.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dirt-angel/dirt-angel-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dirt-angel/dirt-angel-scene.png

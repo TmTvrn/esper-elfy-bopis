@@ -1,0 +1,18 @@
+Create a single full-bleed 3:2 landscape advertising photograph for a reusable bottle. A confident, genuinely NONHUMAN resident of the Wonder Wheel has been captured mid-sip. The interaction between her three soft grip pads and the real transparent bottle is the hero. A single crisp photograph on the right two thirds, against a warm ivory seamless field with an undulating edge. A deep plum field at left holds the entire glossy tubular “SipZip” wordmark near upper left. An oversized glossy cobalt zigzag tube curves into the bottom edge. No other graphics or lettering.
+
+Design this new resident using the fluid turquoise material, curling posture, iridescent bubble glints and three-tipped grasp of the gray-background character in image 4. Her silhouette is one sleek twisting column of glistening peacock-turquoise gel, rising directly from an oversized rolled chartreuse rib-knit collar. It turns into a high open curling crest, an asymmetric hollow wave curled back on itself which cradles a small lens of rainwater in its cup. Beneath the crest a row of THREE natural viewing lenses, a large glossy dark central lens and two small round pressure lenses, one on either side. A single custom wraparound translucent coral-red visor has THREE clearly separate round openings aligned to those lenses. A slight lean, bold sideways gaze and high curl give her an unmistakably self-assured attitude. Completely invented anatomy. No human facial features, no human lips, hair, nose, ears or human hands. No earthly animal, gray alien or mascot. Below the central lens, well BELOW the visor, there is one tiny round puckered turquoise drinking valve.
+
+In the foreground, one jelly-like hand ending in exactly THREE supple turquoise pads curls around the broad frosted diagonal grip on the transparent fuchsia bottle from image 5. Replicate that bottle’s full rounded silhouette, smooth matching domed cap and short pink corrugated bent spout from tip to base. Show the tip actually meeting the tiny drinking valve with no gap. Leave an obvious strip of turquoise face between the spout contact point and the coral visor. Orient the bottle slightly up toward the valve and keep the waterline horizontal. Every part of the bottle including its base fits within the frame. Fine glints in the water, realistic refraction, tactile knit yarn and strong studio highlights bring the alien and the product into the same physical space.
+
+Use image 1 as the exact wordmark guide, preserving cyan loop-capped S, blue i with orange dot, pink p, orange Z, lime i and violet p. Image 2 provides only the confident gesture, coral color, chartreuse knit and pink bottle at a sipping point. Image 3 provides the ivory wave and blue zigzag. Image 4 guides the original alien anatomy, image 5 the product match. Exclude humans, text other than the one wordmark, UI, callouts, claims, seals, other bottles, borders, frames or scenery.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/sipzip-in-use.txt
+Local art reference · packaging/references/sipzip/sipzip-logo.png
+Local art reference · packaging/references/sipzip/sipzip-scene-bottles.png
+Local art reference · packaging/references/sipzip/sipzip-scene.png
+Local art reference · display-lab/casting/refs/bubble_wisp.jpg
+Local art reference · ChatGPT Images/Utility Toys/07-sipzip-lineup.png
+Visual note: The lenses read as three expressive eyes. A second horizontal highlight below the grip can look like a second waterline.

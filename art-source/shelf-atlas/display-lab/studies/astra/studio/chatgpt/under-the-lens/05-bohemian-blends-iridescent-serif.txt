@@ -1,0 +1,16 @@
+Produce a single tightly framed vertical apparel detail photograph of the physical Bohemian Blends garment tag and a proposed small metal clasp fastening its cord. Use ONLY the upper left photograph in reference 1 as the base, preserving the plum knit, aubergine shadows, openings bound in orange and close head-on camera. Reference 2 gives the exact graphic, silhouette, weight and lettering on the tag. Fill the portrait with this one tag and just enough room over it to study the clasp. Both clipped shoulders, the softly rounded foot and all lettering should be in shot.
+Above the brass eyelet put one open spiral clasp the diameter of two eyelets, through which the doubled braided ochre cord attaches to a small sewn plum loop. It is a miniature, two-turn flat spiral in brushed warm brass with a rounded stop at its tip like a tiny uncoiling tendril. Make its hooked connection, the visible edge thickness, short contact shadow and compression in the cord precise and convincing at this scale. This is the single finish change. On just the beveled edge of that little spiral clasp catch the prismatic sheen of reference 3, shifting from deep violet through soft blush to liquid yellow gold in the light. Preserve a satin central plane against that lustrous chamfer. Broad raking key and a thin cool rim. Resolve the soft individual wool fibres and paper tooth.
+Keep the tangerine, vermilion and magenta ombré card art untouched, with the original broad printed double spiral, separate dot at upper left, curled lower right terminal and gold-purple foil lettering in two lines reading exactly “BOHEMIAN” and “BLENDS”. Retain the inward curl of the O, the flared stems and soft hooked terminals of the artwork.
+Reference 3 is a material swatch only. Exclude its letterforms, initials and background entirely. Omit all proof sheet text and graphics, comparison panels, other products, people, hands, new copy, extra branding, credits and web elements. Entire frame is the one beautifully tactile photograph.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1024 × 1536 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-iridescent-serif.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bohemian-blends-hangtag.txt
+Local art reference · BOPIS Studio/Previews/Cloud/a70f6048f0c95fa9d1da6983.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-iridescent-serif.png
+Last reference · Surface material only
+Visual note: Both lines of the tag and the original foil spiral are visible. The violet-to-gold effect extends across the flat face of the clasp as well as its bevel.

@@ -1,0 +1,9 @@
+Use this same toy as the hero of a brilliantly legible landscape sign for the music aisle. Output only the finished flat sign artwork, edge to edge, ready to print. A single continuous composition on rich near-black ink, no outer borders or wall mockup. At the right the large violet Patchbay toy is seen from its most dynamic three-quarter angle tipped toward camera, its whole silhouette outlined by a violet rim light. Preserve the two open sprung listening loops strung with golden soundstones, exactly sixteen jack sockets, green cable between opposite corners and a radially brushed silver disc hovering visibly just above the front arc. Introduce a single glossy green tracing of a pitch bend sweeping beneath the disc into a luminous afterimage. Give the left third oversized stacked, perfectly readable lettering, one word per line. “BEND” in vibrant violet, “THE” in acid green, “BEAT” in reflective brushed silver. Above this stack place the smaller original bevelled PATCHBAY cable logo with silver PATCH and green BAY. Echo the 4 by 4 jack pattern in a sparse peripheral half-tone motif. Make the short cable linking two corners of this tiny mark emerge as a real green wire that runs behind the headline and into the photograph. Tight graphic rhythm, crisp spacing and great print contrast, like a kinetic record sleeve for a children’s science-toy shop. Absolutely no other wording, slogans, human body, creatures, service branding, screens, computer keyboards or interface elements.
+
+––––
+Google AI Studio · Nano Banana 3 (gemini-nano-banana-3) · Images only
+4K · 3:2 · 4992 × 3328 native · no upscale
+Conversation context · 05-patchbay-synth.jpg
+Local visual references interpreted in the prompt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-scene.png

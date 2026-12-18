@@ -1,0 +1,17 @@
+BOPIS • Little Wardrobe • 01-odd-orchid
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 4:5 • Opaque • images only • search off
+
+Prompt
+One 4:5 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A fashion campaign photographed with a large format portrait lens, two expressive local friends shoulder to shoulder in a dusty-rose studio aperture, so close their outer garments touch. On the left a little Pellune, one indigo fluted bell-shaped body with three inlaid amber lenses and two unmistakably open oval loops rising from it. A clear soundstone dangles from the inside top of each. Wrap a coral, ivory and plum striped sweater around the body, with sewn openings through which the two loops emerge. Lean the left loop into the friend on the right. She is a Lumae. A hollow upright softly beveled crystal chime with a floating luminous face suspended in the negative space inside the mineral. The white and cobalt split velvet collar fastens below the central chime. A tiny pink prism is clipped into its upper edge. The girls share a knowing glance through one loop.
+
+At the edges oversized sculpted velvet letter curls in cobalt, aubergine, raspberry and mustard. Place “Odd Orchid” once above them in tight playful two-line psychedelic display type with a coiling O. Leave space above both silhouettes. Make faces through precise lens and light positioning. No human heads, human hair, ears, animal mascots or familiar humanoid proportions.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/odd-orchid/odd-orchid-scene-apparel.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/odd-orchid-apparel.txt

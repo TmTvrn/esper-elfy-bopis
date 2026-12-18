@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 10-zoomkin-dock
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A tabletop toy parking dock with two V-shaped bays in high-gloss indigo and lemon-yellow plastic, a tiny bright blue hovering scooter parked upright in the right cradle with an orange stripe and two separate lift pads. Its steering column fits snugly into an oversized padded yellow fork. The left fork is visibly empty. A little sculpted plug symbol in a split blue-and-yellow circle glows on the occupied side only. One wide blue Z sweeping into an orange speed slash forms the first letter of “Zoomkin” on the lower rim, all other letters clear white. Show the catch that releases the steering stem. Affectionate practical toy design, camera level with the grips, bold warm fill on the right edge. No separate vehicle, real charging cable or shop architecture.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/power-pros/power-pros-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/power-pros-dock.txt

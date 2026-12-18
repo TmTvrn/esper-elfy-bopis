@@ -1,0 +1,17 @@
+BOPIS • After Dark • 01-gunkworks
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+GUNKWORKS. A deluxe hobby-kit airbrush painting in deep violet, citrus yellow and copper, thick screen-printed shadows. Across the upper half of the panel the single word GUNKWORKS is a running machine. A glass emerald G coils around a tiny piston. An orange N and blue K feed the lime W. One round steel O tank has a green meniscus, a white gauge needle and a black hazard mark. Purple R, a second bright K and a blue S end the line. Broad black outlines unify the colored chambers. A single riveted cream tab underneath reads “KIT 01”.
+
+Directly below this cartoon machinery is the actual play mechanism. A squat rose-pink squeeze bulb shaped like a sleepy face with balloon cheeks, an off-center smirk and three turquoise bubbles as its crown. One short clear hose couples the bulb to a shallow chartreuse bowl with a purple mixing paddle. A single bead of gel is halfway through the hose. Clear separations between every component, bright wet varnish on fluid and matte stipple elsewhere. No extra tool diagram or background mess.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/gunkworks-mixing-kit.txt

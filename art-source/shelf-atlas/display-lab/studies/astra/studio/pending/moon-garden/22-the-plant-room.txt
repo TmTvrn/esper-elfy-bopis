@@ -1,0 +1,10 @@
+Create one breathtaking portrait poster for a toy shop called “The Plant Room” on an alien world. Make a single flat full-bleed art print. Deep evergreen textured paper, a slender gold arch and warm baked terracotta floor grazed by afternoon light. A remarkable living plant occupies most of the poster. Exactly three broad hollow verdant bands rise from a shallow hand-thrown red clay pot and fold back into themselves to make loops at three different heights. Their inner faces are incised with tiny cups full of translucent amber beads of mist. Show one bead just about to fall from the top loop into the middle cup. Keep a clear opening inside each ribbon. Pale, luminous ribbing, softened edges and believable botanical structure like nothing on Earth. High at left, beside a very narrow rectangular brass frame enclosing a fine specimen of the same looping stem, place an immaculate stacked serif title with exactly “The Plant Room” in ivory. The stem crosses the frame and stands on a flat ochre sun over a cut clay-red semicircle. At the base of the big pot is a miniature toy copy in molded satin green with a seam and a snap socket. A cropped edge of a traveler’s heavy indigo canvas trail pack shows the embroidered triple-loop patch at lower right. Luxurious botanical product photography, directional light. Only the pack is cropped. No real leaves, ivy, Earth creatures, people, additional copy, webpage elements, display frame or interface.
+
+––––
+Pending artwork · Google AI Studio · Nano Banana 3 (gemini-nano-banana-3)
+8K · 4:5 · Images only · Search grounding off
+Text prompt only · Series A
+Local references used to write this brief
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zipzap-camp-goods/zipzap-camp-goods-scene.png

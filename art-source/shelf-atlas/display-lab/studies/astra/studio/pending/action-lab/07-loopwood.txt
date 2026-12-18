@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 07-loopwood
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 16:9 • Opaque • images only • search off
+
+Prompt
+One 16:9 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+Make an illustrated ride-on department banner. At left, a strong cream half-gear that wraps around a three-looped plant growing up its axis. Inside every loop an open patch of dark moss green. Beneath the mark use the bold condensed ivory capitals “LOOPWOOD” over much smaller “BIKE WORKS”. Give the right two thirds to one striking child-sized moss-green trail cycle with a fork that echoes the three hollow loops. The bicycle is climbing a tilted slab of pale shale in three-quarter view, orange wheel hubs and saddle details lit by slanting sunrise. Behind it strange floating mineral reefs and a distant grove of branching hollow loops, rich spruce and terracotta color blocks, precise airbrushed machinery over subtle screen-print grain. The product is the hero. No rider, person, pine trees or Earth plants.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ponderosa-bike-works/ponderosa-bike-works-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/ponderosa-trail-ride.txt

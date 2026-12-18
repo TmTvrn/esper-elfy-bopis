@@ -1,0 +1,16 @@
+Create one landscape 3:2 close-up studio photograph of a tangible FOAMLINE ROLL TRACK toy assembly. Use the actual kit illustration in reference 1 for the object geometry, color blocking, elevated three-quarter camera and scale. Bring the FOREGROUND joint from that illustration to life. The broad cream curved channel enters from lower left, locks into the bright orange straight section running up to the right. Show a single big rounded jigsaw tongue of cream engaging its orange socket at the exact center of the shot. The two slightly raised low edge rails meet cleanly across the join. A dark navy trestle supports it from below. Nestled just behind this joint on the wide flat cream channel is one smooth solid orange play ball marked only by a narrow navy belt and an ivory button, exactly as in reference 1. Far out of focus is the rest of the sweeping blue-supported track against petrol blue. No floating pieces.
+Make this a specific practical finish proposal. Use reference 4 solely for the way countless tiny round foam beads pack against one another under crystal clear taut flexible skin. Only TWO color bands here, warm ivory for the left section and tangerine for the right. Entire track cross section and raised lips consist of those densely packed 1 mm beads encased in a thin, tight, continuous transparent molded skin that follows each part precisely, down into the joint. The top surface of each segment remains perfectly smooth for the ball. Strong focus on the visible skin thickness near the near-side rail and the sealed rim of the puzzle joint. The beads are tiny, largely even in size with a natural irregular pack. Broad key light, thin cool rim along the outer wall, one long reflected white strip running over many contiguous beads to show the continuous outer film.
+References 2 and 3 establish the orange and ivory product identity only. One small authentic F shield with orange wedge on the navy trestle is enough, otherwise keep the shot free of text. No personal lettering or monograms from the finish sample. Omit backgrounds from the samples, insulation, industrial equipment, people, hands, packaging copy, diagrams, captions, web pages, cartoon outlines, loose spheres or seams across the ball path other than the authentic join.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-packed-beads.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/foamline-foam-track.txt
+Local art reference · BOPIS Studio/Previews/playsets-07-foamline-roll-track.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-logo.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-scene.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-packed-beads.png
+Last reference · Surface material only
+Visual note: Ivory and orange beads show clearly through the side rails. The flat lane is opaque, including the top of the dovetail.

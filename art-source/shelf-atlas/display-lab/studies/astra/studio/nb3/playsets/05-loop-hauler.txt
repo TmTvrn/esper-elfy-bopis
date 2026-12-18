@@ -1,0 +1,11 @@
+BOPIS • 05 Loop Hauler • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+Native 9984 × 6656 • JPEG • alpha channel no • no upscale or retouch
+
+Prompt
+One finished full-bleed horizontal front artwork for a premium toy carton. Flat rectangular print only, no product mockup, border, dielines or box perspective. A painted alien freight adventure with vivid confectionery color separations and flawless product drawing. Think airbrushed gouache, visible fine bristle scumbles on scenery, inked contact lines and polished pin-light edges. At upper left a crisp BOLT CREW logo, warm yellow BOLT with black treaded tire O and ivory CREW in a shared cobalt outline, and the title LOOP HAULER in italic bright silver on a narrow scarlet backing. No other text. A low camera looks UP the open back of a vast double-decker toy transporter filling the central and right field, tractor cab receding to the far right. Satin red cab with a smooth visor like a bent sapphire, charcoal and ivory frame, lime inset stops, black tires, warm red marker lights edging a huge hinged loading ramp. The ramp projects toward the lower left like a welcoming tongue. Place one silver pressed cube with violet corner protectors and a conspicuous orange pull loop on a pallet halfway up the ramp. An adorable, squat yellow pickup crane with a great round lime magnet sits on the upper deck. A white turning arrow curves along the transporter side. A satin-red elevated roadway in a gigantic looping curve carries the eye behind the rig and out over painted turquoise mineral dunes. Sunset apricot sky, distant suspended geodes. The fine molding seams, broad hinges, child-sized wheels and satisfying clip stops make this a convincing physical toy in a fantastic world. Readable pure shapes and generous breathing room, no conventional cars, people, maps, animals, Earth vegetation, place names or extraneous copy.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/to-gt/to-gt-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
