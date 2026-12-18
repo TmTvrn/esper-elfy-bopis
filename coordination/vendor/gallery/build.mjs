@@ -70,6 +70,7 @@ const rooms = [
   ['lampstudio','Stillgrove lamp studio','Turn the wheel on the color mobile, snap glass leaves onto the branches and tap a rhythm into the lamp.'],
   ['stillgrove','Specimen house','Light the stones, turn three brass collars, unfold a sprout and mist the tiled arch.'],
   ['canopy','Stem & Soil','Look under the three hanging lanterns to find the greenhouse miniature opening its matching seed pod.'],
+  ['zoomkin','Kickturn Circuit','Light eight gates on a banked oval, then put the scooter back on its cradle.'],
   ['glidebay','Glide Bay','Tilt the board, clip the guards around both ends and lift the scooter off the ground.'],
   ['softcourse','Soft courses','Peel the track, match the stepping stones and roll a ball down the foam channel.'],
   ['climatehatch','Canopy climate hatch','Two quarter-turn fasteners reveal a recessed weather dial beside the return grille.'],

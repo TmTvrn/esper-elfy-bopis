@@ -251,6 +251,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Six numbered spoons fan out above the six tastes at one shared counter.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar.webp)
 
+## Take a Zoomkin for a lap
+
+[Visit Kickturn Circuit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=zoomkin). Choose **Explore store**. Press **E** once to [raise the scooter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zoomkin-lift.webp) and again to ride. Press **Start lap**. Steer with the arrow keys or A and D, boost with W and brake with S. Aim for the next gate. Switch between [chase](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zoomkin-chase.webp) and [table view](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zoomkin-table.webp) with C. P pauses the ride. Return to the aisle at any point with the same basket. Touch controls appear on the screen.
+
+![Light eight gates on a banked oval, then put the scooter back on its cradle.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zoomkin.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.
