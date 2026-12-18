@@ -1,3 +1,4 @@
+import {milkTags} from './counter-paper.js'
 import {CylinderGeometry,Group,LatheGeometry,SphereGeometry,Vector2} from 'three'
 import {part} from './wonder.js'
 import {drinkLabel} from './cooler-art.js'
@@ -77,6 +78,9 @@ export default function coldDrinks({scene,shop,track}){
   fridge.name='Snack Express • Cold drinks'
   fridge.position.x=coolerBank.x
   stockPantry(fridge,shop,coolerBank,bottles,pantryPrints(bottles,drinkLabel),bottle,cooler.stop)
-  scene.add(fridge)
+  const tags=milkTags(bottles)
+  tags.position.x=coolerBank.x
+  scene.add(fridge,tags)
+  track(tags,12,.1)
   track(fridge,12,.1)
 }

@@ -1,3 +1,4 @@
+import {riotPaper} from './counter-paper.js'
 import {
   Group,Mesh,MeshBasicMaterial,MeshPhongMaterial,PlaneGeometry,SRGBColorSpace,TextureLoader
 } from 'three'
@@ -114,6 +115,7 @@ export default function service({scene,track,bus,shop,reduced,cameras,art=stampS
   root.position.set(stand.x,stand.y,stand.z)
   root.name='Sprout Riot • Counter service'
   menuBoards(root,paint,art)
+  root.add(riotPaper())
   let now=0
   const slots=[...bank.slots,till]
   const press=pantryPrints([...meals,null],seasoning)

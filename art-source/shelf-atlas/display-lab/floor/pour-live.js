@@ -1,3 +1,4 @@
+import {coffeePaper} from './counter-paper.js'
 import {
   CatmullRomCurve3,CylinderGeometry,Group,MeshPhongMaterial,SphereGeometry,
   TorusGeometry,TubeGeometry,Vector3,
@@ -163,6 +164,7 @@ export default function pour({scene,track,player,reduced,bus,controls,cameras,sh
     disc(g,yolk,0,1.056,axis,.37,.023)
     mug(group(g,0,surface-.946,axis),powder,coffee,true)
   })
+  root.add(coffeePaper(axis,surface,lean))
   const iris=mount(g=>{
     ball(g,lake,0,0,0,.115,.124,.042)
     ball(g,navy,0,0,.016,.091,.1,.045)

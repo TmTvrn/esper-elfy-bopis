@@ -49,7 +49,7 @@ export function coldShelves({block,sign,part},x){
   sign('CAP FIZZ',x+.185,.832,.9,.323,.043,ink,'#ffd899')
   // The bottom card clears the brass running board just like the popcorn card.
   block(x,.423,.993,.675,.111,.018,ink)
-  sign('P R I S M M I L K',x,.423,1.004,.65,.103,ink,frost)
+  sign('PRISMMILK',x,.423,1.004,.386,.088,ink,frost)
   // Three canopy-shaped lights hang in the gaps above the Cap Fizz necks.
   for(let j=-1;j<=1;j++){
     const u=x+.186+j*.155,y=1.118+Math.abs(j)*.011
