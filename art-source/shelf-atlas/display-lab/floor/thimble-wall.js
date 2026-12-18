@@ -12,7 +12,7 @@ const pairs=[
 
 function build({box,put,ball,logo,figure,label,art}){
   const oval=(x,y,z,w,h,d,c,a=0)=>put('bead',x,y,z,w,h,d,c,0,0,a)
-  const disc=(x,y,z,d,c)=>put('rod',x,y,z,d,.035,d,c,PI/2)
+  const disc=(x,y,z,d,c,h=.035)=>put('rod',x,y,z,d,h,d,c,PI/2)
   const log=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   function limb(x,y,u,v,z,w,c,depth=w){
     put('rod',(x+u)/2,(y+v)/2,z,w,Math.hypot(u-x,v-y)+.026,depth,c,0,0,Math.atan2(x-u,v-y))
@@ -59,7 +59,9 @@ function build({box,put,ball,logo,figure,label,art}){
     box(x,1.613,.852,.227,.087,.06,c)
     put('rod',x,1.613,.885,.035,.125,.035,bark,PI/2)
     ball(x,1.613,.95,.047,wheat)
-    disc(x,1.342,.901,.434,i%2?mint:wheat)
+    // The long braid needs a flat medallion against its card.
+    if(id==='tendril_plait')disc(x,1.342,.881,.434,mint,.008)
+    else disc(x,1.342,.901,.434,i%2?mint:wheat)
     // Match the top of every seed packet base to the standing pose.
     const base=1.071,height=.112
     box(x,base,z-.012,.456,height,.46,c)

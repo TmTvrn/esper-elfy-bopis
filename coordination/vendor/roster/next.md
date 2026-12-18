@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 93 | 147 | 105 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 93 | 156 | 96 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 5 | 73 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 93 | 152 | 187 | 22 | 671 | 66 | 735 |
+| All | 454 | 93 | 161 | 178 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -27,18 +27,15 @@ Each display uses one shelf model. Picking it up requests the close-up edition. 
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Tollmaster at [island-rail](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-rail&toy=tollmaster) · [tollmaster.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb)
-- Thunder Yob at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=thunder_yob) · [thunder_yob.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/thunder_yob/thunder_yob.glb)
-- Gorm the Guzzler at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=gorm_the_guzzler) · [gorm_the_guzzler.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gorm_the_guzzler/gorm_the_guzzler.glb)
+- Swarmhusk at [goo](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goo&toy=swarmhusk) · [swarmhusk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/swarmhusk/swarmhusk.glb)
+- Wheelward at [optics](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=optics&toy=wheelward) · [wheelward.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wheelward/wheelward.glb)
+- Festival Herald at [prize-acts](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=festival_herald) · [festival_herald.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/festival_herald/festival_herald.glb)
 - Tollmother Gong at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=tollmother_gong) · [tollmother_gong.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb)
+- Lantern Vow at [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=lantern_vow) · [lantern_vow.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb)
 - Deepvein Kol at [minerals](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=minerals&toy=deepvein_kol) · [deepvein_kol.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb)
-- Gloamstitch at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=gloamstitch) · [gloamstitch.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gloamstitch/gloamstitch.glb)
+- Captain Brine Maw at [abyss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=abyss&toy=captain_brine_maw) · [captain_brine_maw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/captain_brine_maw/captain_brine_maw.glb)
+- Knuckle Vesper at [titans](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=titans&toy=knuckle_vesper) · [knuckle_vesper.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/knuckle_vesper/knuckle_vesper.glb)
 - Whorl Soot at [prize-acts](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=whorl_soot) · [whorl_soot.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb)
-- Tendril Plait at [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=tendril_plait) · [tendril_plait.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb)
-- Cram Yearn at [island-gamepad](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gamepad&toy=cram_yearn) · [cram_yearn.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/cram_yearn/cram_yearn.glb)
-- Senna Prick at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=senna_prick) · [senna_prick.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/senna_prick/senna_prick.glb)
-- Lumi Velvet at [patchwork](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchwork&toy=lumi_velvet) · [lumi_velvet.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lumi_velvet/lumi_velvet.glb)
-- Nova Twinkle at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=nova_twinkle) · [nova_twinkle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb)
 - Lank at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=lank) · [lank.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/lank/lank.glb)
 - Madam Lining at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=madam_lining) · [madam_lining.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/madam_lining/madam_lining.glb)
 - Murmur at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=murmur) · [murmur.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/murmur/murmur.glb)
