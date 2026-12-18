@@ -66,7 +66,7 @@ export function tinyBatch(kit){
     for(let j=-3;j<=3;j++)box(x+j*.094,.226,z+.009,.094,.033,.023,j%2?milk:tint)
     label(nameplate(id),x,.17,z+.025,0,.617,.081,c,milk)
     logo('tiny-batch',x,.832,z+.026,.494,.123)
-    figure(id,x,.231,z-.204,size,a)
+    figure(id,x,id==='proof'?.227:.231,z-.204,size,a)
   }
 
   // A cherry-red bread oven frames Proof. Two adjustable dials and
@@ -95,7 +95,7 @@ export function tinyBatch(kit){
   box(oven,1.157,.349,1.414,.205,.592,jam)
   box(oven,1.251,.348,1.342,.04,.588,butter)
   label('BREAD  KIT',oven,1.15,.653,0,.913,.131,jam,milk)
-  figure('proof',oven,1.273,.409,.918,.08)
+  figure('proof',oven,1.271,.409,.918,.08)
   for(const k of [-1,1]){
     const x=oven+.522*k
     bean(x,1.347,.528,.223,.151,.216,honey)
@@ -221,7 +221,8 @@ export function dressCircle(kit){
     const x=2.454*k,c=k<0?purple:jade
     box(x,1.841,.062,.889,1.609,.053,c)
     box(x,1.661,.308,.879,.071,.537,gold)
-    box(x,1.681,.331,.84,.041,.554,velvet)
+    // The perfume train extends 14 mm past the old velvet lip.
+    box(x,1.681,k<0?.342:.331,.84,.041,k<0?.576:.554,velvet)
     for(const j of [-1,1]){
       const u=x+j*.211
       const id=k<0?(j<0?'036-04':'036-05'):(j<0?'036-13':'036-14')

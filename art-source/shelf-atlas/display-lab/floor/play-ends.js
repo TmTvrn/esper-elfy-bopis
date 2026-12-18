@@ -124,7 +124,7 @@ export function sportsEnd(kit){
     }
   }
   figure('ozeki_kappa_3d',-.557,.591,.291,.489,.113)
-  figure('kaiser_unbroken',.551,.591,.29,.484,-1.14)
+  figure('kaiser_unbroken',.551,.586,.29,.484,-1.14)
   figure('strutcrest',-.566,1.235,.298,.462,-.2)
   figure('pompom_pyra_3d',.574,1.235,.263,.466,-1.14)
 

@@ -169,6 +169,10 @@ export function vinylRing(kit){
         box(x,base+.057,fold,.589,.075,.033,card)
         box(x,base+lift-.009,fold,.59,.018,.277,glint)
       }
+      if(id==='tonguesling'){
+        box(x,base+.058,fold,.719,.076,.033,card)
+        box(x,base+lift-.009,.39,.72,.018,.504,glint)
+      }
       figure(id,x+dx,base+lift,z,size,yaw)
     }
   }

@@ -16,13 +16,15 @@ const pairs=[-.245,.344,.933]
 // Both neighbors keep their upright jars and full-size sleeve fronts.
 export const lidPair={x:pairs[1],y:.489,z:.583}
 const tins=[1.552,2.125]
+export const sampleTin={x:tins[1],y:.376,z:.426}
 export const lagoonTins=Array.from({length:3},(_,i)=>({x:2.683,y:.194+i*.154,z:.354}))
 const face=(vendor,u,y,v,w,h)=>({vendor,x:mixSite.x+u,y,z:mixSite.z+v,w,h})
 export const gooPrints=[
   face('gunkworks-mixing-kit',columns[1],.38,.105,.339,.452),
   ...pairs.map((u,i)=>i===1?face('slime-division-tubs',u,.239,.637,.28,.21):
     face('slime-division-tubs',u,.313,.637,.464,.348)),
-  ...tins.map(u=>face('black-lagoon-ooze-tin',u,.332,.633,.492,.369)),
+  face('black-lagoon-ooze-tin',tins[0],.332,.633,.492,.369),
+  face('black-lagoon-ooze-tin',sampleTin.x,.184,.633,.144,.108),
 ]
 
 export function gooCrew({box,put,ball,label,logo,figure,art}){
@@ -84,7 +86,8 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
   }
   for(let j=0;j<3;j++)strip(cx,.795+j*.051,.332,1.484-.159*j,.056,.559, [rose,lime,grass][j])
   figure('mudmaw',cx,1.079,.384,.623,.031)
-  put('bead',cx,1.005,.337,1.003,.168,.592,lime)
+  put('bead',cx,1.005,.337,1.003,.131,.592,lime)
+  put('rod',cx,1.062,.35,.816,.034,.562,lime)
   for(let i=0;i<4;i++)droop(cx-.485+i*.27,.954,.626,.032,.025+i*.034,lime)
   // Mini lab. Slime travels through a clear tube over the packaging line.
   logo('goo',.492,2.103,.433,2.981,1.124)
@@ -143,12 +146,15 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
       }
     }
   }
-  // Two gift sleeves and an open stack of loose lacquer tins. Each lid
-  // shows the last slice of sun just above three dark ripples.
-  for(const x of tins){
-    strip(x,.335,.398,.535,.419,.464,teal)
-    tank(x,.569,.353,.465,.056,ink)
-    tank(x,.599,.353,.421,.012,gold)
+  // The shorter sleeve carries the openable pocket tin. Both retain the
+  // full illustration, with a stack of three lacquer tins at the end.
+  strip(tins[0],.335,.398,.535,.419,.464,teal)
+  tank(tins[0],.569,.353,.465,.056,ink)
+  tank(tins[0],.599,.353,.421,.012,gold)
+  strip(sampleTin.x,.184,.398,.535,.12,.464,teal)
+  for(const s of [-1,1]){
+    for(let i=0;i<3;i++)strip(sampleTin.x+s*.169,.166+i*.017,.632,.147-.028*i,.01,.004,[rose,bubble,mint][i])
+    disc(sampleTin.x+s*.22,.207,.63,.022,gold)
   }
   for(const {x,y,z} of lagoonTins){
     tank(x,y,z,.476,.138,ink)

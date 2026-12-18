@@ -210,7 +210,10 @@ const vendorBounds={
   kiki_voltage:[.876,1,.295],tessel_morrow:[.589,1,.281],hollow_dray:[.974,1,.681],
   gildgrin:[.869,1,.665],boss_glower:[.949,1,.681],quillon_hush:[.772,1,.276],
   truffle_dot:[.818,1,.594],nod_corker:[.989,1,.573],cinder_voe:[.818,1,.533],
-  brother_null:[.921,1,.542],polisher:[1,.789,.569],silt_mender:[1,.779,.586]
+  brother_null:[.921,1,.542],polisher:[1,.789,.569],silt_mender:[1,.779,.586],
+  kaiser_unbroken:[.694,1,.733],mudmaw:[.910,1,.892],maul_granite:[.796,1,.435],
+  old_fathom:[.814,1,.674],proof:[.956,1,.474],perfumoan:[.753,1,.645],
+  tonguesling:[.784,1,.698],antennarch:[.790,1,.370],hoarfrost_pane:[.957,1,.395]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -239,7 +242,7 @@ const supports={
   mimeograph:{size:.547,gap:.014},
   tendril_plait:{size:.399,gap:.003,type:'box'}
 }
-const galleryShelves=[vendors.vendor11,vendors.vendor14,vendors.vendor15,vendors.vendor16,vendors.vendor17,vendors.vendor18,vendors.vendor19]
+const galleryShelves=[vendors.vendor11,vendors.vendor14,vendors.vendor15,vendors.vendor16,vendors.vendor17,vendors.vendor18,vendors.vendor19,vendors.vendor20]
 const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
