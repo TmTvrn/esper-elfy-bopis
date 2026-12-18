@@ -1,6 +1,6 @@
 // A wheel-free hover scooter. Three concentric blue rings sit under each
 // pad. Their reflections stay on the plinth as the machine leaves it.
-import {Group,Shape} from 'three'
+import {Group,Shape,Vector3} from 'three'
 import {strut} from './wonder.js'
 import {beam,box,disc,hoop,ink,merge,panel,post,rounded,steel,step} from './gearbench-parts.js'
 
@@ -63,7 +63,7 @@ function bars(g,lights){
     disc(g,cobalt,-91,338,k*135,16,3)
   }
 }
-export function hover(badge){
+export function hover(badge,turn){
   const root=new Group(),stand=new Group(),car=new Group(),frame=new Group(),light=new Group()
   rounded(stand,track,0,8,0,737,16,352,6)
   rounded(stand,cobalt,0,15,0,723,5,340,2)
@@ -94,12 +94,26 @@ export function hover(badge){
   const machine=merge('Hover scooter',frame,55),rings=merge('Lift pads and lamp',light,65)
   const trackShadow=merge('Scooter shadow',floor,17)
   car.name='Zoomkin lift'
-  car.add(machine,rings)
+  const body=new Group(),edge=new Vector3(185,-22,-66),point=new Vector3()
+  body.name='Zoomkin bank'
+  body.add(machine,rings)
+  car.add(body)
   root.add(merge('Zoomkin plinth',stand,38),mark,trackShadow,marks,car)
   function pose(t){
     const lit=step(.023,.244,t),lift=step(.179,.887,t)
     const float=sin(PI*step(.421,1,t))
+    // First lift both pads clear, then roll about the long axis and
+    // pitch down into the corner above. The plinth stays horizontal.
+    const lean=step(.327,.932,t)
     car.rotation.y=.325+.07*lift
+    body.rotation.set(-.177*lean,0,-.124*lean)
+    // Regulate the lift at the low edge of the rear induction ring.
+    // The high side can rise without reducing clearance on the low one.
+    body.position.y=edge.y-point.copy(edge).applyQuaternion(body.quaternion).y
+    // Carry the reflected circles forward by the same 18 mm as the
+    // stem tips back. The far grip clears the plaque behind the plinth.
+    car.position.z=marks.position.z=trackShadow.position.z=18*lean
+    turn(lean,t)
     car.position.y=77+65*lift+9*float
     trackShadow.rotation.y=marks.rotation.y=car.rotation.y
     trackShadow.scale.z=.86+.16*lift

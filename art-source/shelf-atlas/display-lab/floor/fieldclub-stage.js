@@ -31,10 +31,11 @@ function bay({width,tone,name},i){
   return merge(name+' contour board',g,13)
 }
 
-export function showGear(feature,makers,{scene,track,bus,shop,reduced}){
+export function showGear(feature,makers,{scene,track,bus,shop,reduced},scenery){
   const {bank,kits,stop}=feature,group=new Group()
   group.name=stop.name
   group.position.set(bank.x,bank.y,bank.z)
+  if(scenery)group.add(scenery)
   scene.add(group)
   const {badge,show}=merchandise(group,kits)
   const toys=kits.map((kit,i)=>{

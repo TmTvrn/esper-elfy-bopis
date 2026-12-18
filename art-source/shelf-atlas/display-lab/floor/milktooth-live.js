@@ -1,5 +1,6 @@
 import {BufferGeometry,Float32BufferAttribute,Mesh,ShaderMaterial,DoubleSide} from 'three'
 import {mab} from './milktooth-feature.js'
+import {liner,crown} from './enamel-crown.js'
 
 // A single scored acetate sheet. The inside plane at -68 mm gives the
 // foremost point of the original and Neon figures 48.46 and 50.23 mm.
@@ -45,6 +46,8 @@ export default function windowCarton({scene,track}){
   sheet.name='Mab Milktooth • folded window'
   sheet.position.set(mab.x,mab.y,mab.z)
   sheet.rotation.y=Math.PI
+  liner(sheet)
   scene.add(sheet)
   track(sheet,10)
+  crown(scene,track)
 }

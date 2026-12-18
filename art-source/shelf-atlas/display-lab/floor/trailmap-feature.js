@@ -1,6 +1,6 @@
 import {outfitters} from './fieldclub-site.js'
 
-export default outfitters({
+const trailmap=outfitters({
   title:'Trail Map',left:24.5,focus:1,
   brief:'Choose Explore store. Press E to unzip the canyon, unfold a map to Vitreel or search for tracks by lamplight. Aim below for gear. Q visits Star Post.',
   items:[
@@ -18,3 +18,13 @@ export default outfitters({
       actions:['Slide the field card','Retract the card']}
   ]
 })
+
+// Step back enough to see the whole lightbox above the price rail.
+// Keep the guide under the crosshair at both eye and cart height.
+const {bank,stop,kits}=trailmap
+const run=2.086
+stop.z=bank.front+run
+stop.yaw=Math.atan2(-kits[1].u,run)
+stop.pitch=.022
+trailmap.view={from:[bank.x,bank.y+1.54,3.92],to:[bank.x,bank.y+1.807,.85]}
+export default trailmap

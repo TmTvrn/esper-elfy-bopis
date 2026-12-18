@@ -7,6 +7,7 @@ import {
 } from 'three'
 import {bake,part,strut} from './wonder.js'
 import {STEP} from './levels.js'
+import {lanternDelta} from './three-trails-lanterns.js'
 import {gardenWall} from './garden-wall.js'
 
 const base=gardenWall.level*STEP
@@ -182,7 +183,7 @@ export function gardenCanopy({scene,track,reduced}){
   part(fixed,drum,clay,.728,1.986,1.198,.134,.163,.135)
   strut(fixed,[.727,2.046,1.198],[.727,2.193,1.198],.022,jade)
   pod(.727,2.379,1.198,.153,0)
-  group.add(bake(fixed,glaze))
+  group.add(bake(fixed,glaze),lanternDelta())
   scene.add(group)
   function pose(t){
     if(!group.visible)return

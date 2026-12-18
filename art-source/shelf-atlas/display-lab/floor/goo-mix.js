@@ -7,6 +7,7 @@ import {
 import {part,bake,strut} from './wonder.js'
 import {labTanks,mixSite} from './goo-shelf.js'
 import {sealedLids} from './finish-slime.js'
+import {estuary} from './enamel-estuary.js'
 
 const {PI,sin,cos,abs}=Math
 const mint=0x48ffbb,acid=0xcdfb21,ice=0xd3fff3
@@ -107,6 +108,7 @@ export function gooMix({scene,track,player,reduced}){
   track(caps,6,.03)
   const frame=new Group(),gel=new Group()
   canopy(frame,gel)
+  estuary(root,frame,fold)
   const glossy=new MeshPhongMaterial({vertexColors:true,shininess:56,specular:0x355645})
   const glaze=new MeshPhongMaterial({vertexColors:true,transparent:true,opacity:.68,
     side:DoubleSide,depthWrite:false,shininess:80,specular:0x86cabe,flatShading:true})

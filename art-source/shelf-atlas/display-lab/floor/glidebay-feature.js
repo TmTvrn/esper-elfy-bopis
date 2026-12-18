@@ -32,7 +32,9 @@ export const stamps={
 export const trials=[
   {label:'Bank the hoverboard',u:-1.677,w:1.124,h:.691,height:.272},
   {label:'Clip on the shells',u:-.591,w:.449,h:.532,height:.593},
-  {label:'Lift the scooter',u:1.083,w:.791,h:.532,height:.593}
+  // A single action reaches from the physical scooter to the turn
+  // overhead. The guide aims between them to show the complete run.
+  {label:'Lift the scooter · Kickturn',u:1.083,w:.791,h:1.583,height:2.695}
 ]
 const goods=packs.map(({id,u,width},i)=>({id,u,w:width,
   h:i?.532:.384,height:i?.593:.306}))
@@ -41,7 +43,7 @@ export const bank={x:6.4,y:0,z:45.98,yaw:Math.PI,front:1.516,reach:2.50,
 const stop={name:'Orbit League • Glide bay',x:6.926,y:0,z:43.18,yaw:Math.PI,
   pitch:Math.atan2(.532-1.65,bank.z-43.18-bank.front)}
 const view={from:[6.771,.704,42.655],to:[6.773,.527,44.565]}
-export default {stop,view,brief:'Choose Explore store. E banks the board, clips on the shells or lifts the scooter. Take the packs and use Q for Star Post.'}
+export default {stop,view,brief:'Choose Explore store. E banks the board, clips on the shells or leans the scooter into the bend above. Take the packs and use Q for Star Post.'}
 
 export function glideRail({box,label}){
   const ink='#131230',deck='#282655',paper='#fff5cf'

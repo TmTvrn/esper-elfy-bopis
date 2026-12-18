@@ -17,13 +17,17 @@ function source(slug,id,w,h){
   assert.equal(plate.parent_job,id)
   const master=new URL('../../../'+plate.master.path,lab)
   const digest=createHash('sha256').update(readFileSync(master)).digest('hex')
+  // The 05 keepsake receipts link to Neon without copying its metadata.
+  const record=JSON.parse(readFileSync(new URL('metadata.json',master)))
+  assert.equal(record.slug,slug)
+  assert.equal(record.parent,id,slug)
   assert.equal(digest,plate.master.sha256,slug)
-  assert.equal(digest,plate.neon.neon_output_sha256,slug)
+  assert.equal(digest,record.output_sha256,slug)
   const cut=fileURLToPath(new URL('plate-textfree.png',dir))
   const png=readFileSync(cut),a=png.readUInt32BE(16),b=png.readUInt32BE(20)
   assert(a>=w&&b>=h&&a*h===b*w,slug+' aspect or source resolution')
   if(w===2*h){
-    assert.deepEqual(plate.crop_rect.band_2to1_px,[0,42,1344,672],slug)
+    assert.deepEqual(plate.plate_crop_px,[0,42,1344,672],slug)
     assert.deepEqual([a,b],[1344,672],slug)
   }
   return cut

@@ -14,7 +14,8 @@ const {x,y,z}=mat
 const run=1.803
 const stop={name:'Pogoform • Sofa and fort',x:x+demo.u,y,z:z+mat.front+run,
   yaw:0,pitch:Math.atan2(demo.h-1.65,run)}
-const view={from:[x+.472,y+1.334,z+2.159],to:[x-.036,y+.796,z+.016]}
+// Look through the big arch to find the little stitched passage beyond.
+const view={from:[x-.349,y+.97,z+2.12],to:[x-.036,y+.723,z+.016]}
 const brief='Choose Explore store. Press E on the sofa to build a fort. Walk around the mat to see where all six pieces fit. Take a claim card on the right to buy the set.'
 function build({solid}){
   solid(stop.name,x-1.25,x+1.25,z-.725,z+.725,y,y+1.74)

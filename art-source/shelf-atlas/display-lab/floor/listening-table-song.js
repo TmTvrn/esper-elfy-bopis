@@ -7,6 +7,7 @@ import {
 } from 'three'
 import {bake,part,strut} from './wonder.js'
 import {listeningSite} from './listening-table.js'
+import {listeningShell} from './quiet-side.js'
 
 const {PI,sin,cos}=Math,turn=PI*2
 const rose=0xe98559,honey=0xffc48b,umber=0x913f37,enamel=0xffeed4,pearl=0xfffbdc
@@ -181,6 +182,7 @@ function build(){
   lamps.position.set(x,y,z)
   lamps.frustumCulled=false
   group.add(lamps)
+  const jewel=listeningShell(group)
   function light(k,a,b,h,r,c){
     o.position.set(a,b,h)
     o.scale.setScalar(r)
@@ -201,6 +203,7 @@ function build(){
       const on=lit(t,k)
       const flash=on?Math.max(0,cos(angle-k*turn/6))**64:0
       const blink=!on&&k%2===0?.5+.5*cos(t*turn*2):0
+      jewel(k,on,flash,k===add?write:0,k===lift?erase:0)
       light(k,...lamp(k),.087,on?.047+flash*.021:.025+.013*blink,
         on?flash>.4?0xffffff:0x68f5ff:blink>.45?0xd98aff:0x642692)
     }

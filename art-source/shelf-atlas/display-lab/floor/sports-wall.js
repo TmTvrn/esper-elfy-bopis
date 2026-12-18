@@ -60,9 +60,10 @@ function showdown({box,put,ball,figure,logo,art,label}){
   box(goal,1.423,1.522,2.899,.045,.049,white)
   sign('GRAB  A  BALL',goal,1.219,1.569,1.39,.327,ink,lime)
 
-  // The tilted track and starboard lights echo the hoop in the concept.
+  // The return below the platform stays fixed. The visible upper run
+  // and its lights bank with the scooter in kickturn.js.
   const bank=.55,c=Math.cos(bank),s=Math.sin(bank)
-  for(let i=0;i<24;i++){
+  for(let i=11;i<=17;i++){
     const a=i*Math.PI/12,u=1.517*Math.cos(a),v=.605*Math.sin(a)
     const x=court+c*u-s*v,y=2.712+s*u+c*v
     const len=Math.hypot(1.517*Math.sin(a),.605*Math.cos(a))
