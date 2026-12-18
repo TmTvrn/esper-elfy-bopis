@@ -1,0 +1,674 @@
+{
+  "asset": "brother_null",
+  "display_name": "Brother Null",
+  "model": "brother_null",
+  "gallery_id": 463,
+  "collection": "Guild",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "brother_null",
+  "expected_assemblies": 1,
+  "triangles": 1996,
+  "raw_gltf_vertices": 2452,
+  "welded_1e5_vertices": 1074,
+  "welded_1e5_connected_shells": 42,
+  "materials": 1,
+  "material_names": [
+    "M_BrotherNull"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "brother_null",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.446558,
+    -0.244575,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.446558,
+    0.244575,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.893116,
+    0.489149,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.414,
+  "welded_topology": {
+    "welded_verts": 1074,
+    "welded_shells": 42,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.850082,
+    "min_dot_corner": 0.551838,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1717692,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/brother_null/brother_null.glb",
+      "  1996 triangles, 2452 positions, 2452 normals, 2452 UV0",
+      "  Mesh-local XYZ [-0.446558, 0, -0.244575] to [0.446558, 1, 0.244575], size [0.893116, 1, 0.489149]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS brother_null 1996 triangles 42 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/station.glb",
+    "original_raw_triangles": 4776,
+    "new_triangles": 1996,
+    "triangle_delta": -2780,
+    "reduction_vs_raw_pct": 58.21,
+    "original_dims_blender_xyz": [
+      0.9501,
+      0.5809,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.893116,
+      0.489149,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "head",
+      "role": "stone_head",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0048668,
+      "rect": [
+        0.0068,
+        0.7468,
+        0.1599,
+        0.9932
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "stone_body",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0017536,
+      "rect": [
+        0.0068,
+        0.6535,
+        0.0765,
+        0.7332
+      ]
+    },
+    {
+      "name": "chest_torus",
+      "role": "stone_torso",
+      "verts": 112,
+      "tris": 224,
+      "vol": 0.0227603,
+      "rect": [
+        0.1735,
+        0.7468,
+        0.3265,
+        0.9932
+      ]
+    },
+    {
+      "name": "void_orb",
+      "role": "lapis_orb",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004264,
+      "rect": [
+        0.3401,
+        0.7468,
+        0.4932,
+        0.9932
+      ]
+    },
+    {
+      "name": "orb_spindle",
+      "role": "bronze_metal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.38e-05,
+      "rect": [
+        0.0901,
+        0.6535,
+        0.1599,
+        0.7332
+      ]
+    },
+    {
+      "name": "shoulder_r",
+      "role": "stone_inlaid",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0027865,
+      "rect": [
+        0.1735,
+        0.6535,
+        0.2432,
+        0.7332
+      ]
+    },
+    {
+      "name": "upper_arm_r",
+      "role": "stone_body",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0017344,
+      "rect": [
+        0.3401,
+        0.6535,
+        0.4099,
+        0.7332
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "role": "stone_body",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0014297,
+      "rect": [
+        0.4235,
+        0.6535,
+        0.4932,
+        0.7332
+      ]
+    },
+    {
+      "name": "bracer_r",
+      "role": "bronze_bracer",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0027842,
+      "rect": [
+        0.0068,
+        0.2368,
+        0.1599,
+        0.4532
+      ]
+    },
+    {
+      "name": "stud_r0",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.18e-05,
+      "rect": [
+        0.5068,
+        0.2568,
+        0.5932,
+        0.4932
+      ]
+    },
+    {
+      "name": "stud_r1",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.18e-05,
+      "rect": [
+        0.6068,
+        0.2568,
+        0.6932,
+        0.4932
+      ]
+    },
+    {
+      "name": "stud_r2",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.18e-05,
+      "rect": [
+        0.7068,
+        0.2568,
+        0.7932,
+        0.4932
+      ]
+    },
+    {
+      "name": "stud_r3",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.18e-05,
+      "rect": [
+        0.8068,
+        0.2568,
+        0.8932,
+        0.4932
+      ]
+    },
+    {
+      "name": "stud_r4",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 4.18e-05,
+      "rect": [
+        0.9068,
+        0.2568,
+        0.9932,
+        0.4932
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "stone_palm",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003923,
+      "rect": [
+        0.1735,
+        0.5601,
+        0.2432,
+        0.6399
+      ]
+    },
+    {
+      "name": "hand_r_fingers",
+      "role": "stone_fingers",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003128,
+      "rect": [
+        0.2568,
+        0.5601,
+        0.3265,
+        0.6399
+      ]
+    },
+    {
+      "name": "hand_r_thumb",
+      "role": "stone_body",
+      "verts": 17,
+      "tris": 30,
+      "vol": 6.78e-05,
+      "rect": [
+        0.3401,
+        0.5601,
+        0.4099,
+        0.6399
+      ]
+    },
+    {
+      "name": "shoulder_l",
+      "role": "stone_inlaid",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0027865,
+      "rect": [
+        0.2568,
+        0.6535,
+        0.3265,
+        0.7332
+      ]
+    },
+    {
+      "name": "upper_arm_l",
+      "role": "stone_body",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0020797,
+      "rect": [
+        0.0068,
+        0.5601,
+        0.0765,
+        0.6399
+      ]
+    },
+    {
+      "name": "forearm_l",
+      "role": "stone_body",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0015517,
+      "rect": [
+        0.0901,
+        0.5601,
+        0.1599,
+        0.6399
+      ]
+    },
+    {
+      "name": "bracer_l",
+      "role": "bronze_bracer",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0028164,
+      "rect": [
+        0.1735,
+        0.2368,
+        0.3265,
+        0.4532
+      ]
+    },
+    {
+      "name": "stud_l0",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.5068,
+        0.0068,
+        0.5932,
+        0.2432
+      ]
+    },
+    {
+      "name": "stud_l1",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.6068,
+        0.0068,
+        0.6932,
+        0.2432
+      ]
+    },
+    {
+      "name": "stud_l2",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.7068,
+        0.0068,
+        0.7932,
+        0.2432
+      ]
+    },
+    {
+      "name": "stud_l3",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.71e-05,
+      "rect": [
+        0.8068,
+        0.0068,
+        0.8932,
+        0.2432
+      ]
+    },
+    {
+      "name": "stud_l4",
+      "role": "bronze_stud",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.72e-05,
+      "rect": [
+        0.9068,
+        0.0068,
+        0.9932,
+        0.2432
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "stone_palm",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003947,
+      "rect": [
+        0.4235,
+        0.5601,
+        0.4932,
+        0.6399
+      ]
+    },
+    {
+      "name": "hand_l_fingers",
+      "role": "stone_fingers",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001866,
+      "rect": [
+        0.0068,
+        0.4668,
+        0.0765,
+        0.5465
+      ]
+    },
+    {
+      "name": "hand_l_thumb",
+      "role": "stone_body",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.28e-05,
+      "rect": [
+        0.0901,
+        0.4668,
+        0.1599,
+        0.5465
+      ]
+    },
+    {
+      "name": "leg_r_thigh",
+      "role": "stone_inlaid",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0074019,
+      "rect": [
+        0.1735,
+        0.4668,
+        0.2432,
+        0.5465
+      ]
+    },
+    {
+      "name": "leg_r_shin",
+      "role": "stone_body",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0052624,
+      "rect": [
+        0.3401,
+        0.4668,
+        0.4099,
+        0.5465
+      ]
+    },
+    {
+      "name": "leg_l_thigh",
+      "role": "stone_inlaid",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0074019,
+      "rect": [
+        0.2568,
+        0.4668,
+        0.3265,
+        0.5465
+      ]
+    },
+    {
+      "name": "leg_l_shin",
+      "role": "stone_body",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0052624,
+      "rect": [
+        0.4235,
+        0.4668,
+        0.4932,
+        0.5465
+      ]
+    },
+    {
+      "name": "waist_belt",
+      "role": "bronze_belt",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0113138,
+      "rect": [
+        0.3401,
+        0.2368,
+        0.4932,
+        0.4532
+      ]
+    },
+    {
+      "name": "belt_ring_r",
+      "role": "bronze_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 4.93e-05,
+      "rect": [
+        0.0068,
+        0.0068,
+        0.1599,
+        0.2232
+      ]
+    },
+    {
+      "name": "belt_ring_l",
+      "role": "bronze_metal",
+      "verts": 32,
+      "tris": 64,
+      "vol": 4.93e-05,
+      "rect": [
+        0.1735,
+        0.0068,
+        0.3265,
+        0.2232
+      ]
+    },
+    {
+      "name": "center_tabard",
+      "role": "saffron_tabard",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0011941,
+      "rect": [
+        0.5068,
+        0.7568,
+        0.6599,
+        0.9932
+      ]
+    },
+    {
+      "name": "robe_shawl_f",
+      "role": "saffron_cloth",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0011779,
+      "rect": [
+        0.6735,
+        0.7568,
+        0.8265,
+        0.9932
+      ]
+    },
+    {
+      "name": "robe_shawl_b",
+      "role": "saffron_cloth",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0013032,
+      "rect": [
+        0.8401,
+        0.7568,
+        0.9932,
+        0.9932
+      ]
+    },
+    {
+      "name": "robe_drape_l",
+      "role": "saffron_cloth",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0006922,
+      "rect": [
+        0.5068,
+        0.5068,
+        0.6599,
+        0.7432
+      ]
+    },
+    {
+      "name": "robe_hip_l",
+      "role": "saffron_cloth",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0010698,
+      "rect": [
+        0.8401,
+        0.5068,
+        0.9932,
+        0.7432
+      ]
+    },
+    {
+      "name": "lotus_robe_base",
+      "role": "saffron_cloth",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.0181047,
+      "rect": [
+        0.6735,
+        0.5068,
+        0.8265,
+        0.7432
+      ]
+    }
+  ]
+}
