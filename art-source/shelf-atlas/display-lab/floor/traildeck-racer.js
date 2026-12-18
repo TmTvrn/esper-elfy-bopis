@@ -1,6 +1,7 @@
 // Dirt Angel #14. Both wheels ride the moulded crater before the nose
 // lifts. Two hinged wing plates swing down into independent landing skids.
 import {Group} from 'three'
+import {inset} from './rideprints.js'
 import {beam,box,disc,merge,panel,rivet,rounded,step,
   honey,ink,steel,iron,white} from './gearbench-parts.js'
 import {tube,wheel} from './traildeck-wheels.js'
@@ -139,6 +140,10 @@ export function racer(small=false){
   if(!small){
     const dirt=new Group()
     hill(dirt)
+    // The replaceable track print clips to the terraced sunset. The
+    // chequered ribbon stays above the jumping wheels and landing fins.
+    inset(root,'dirt-angel-track',818,null,0,277,-319)
+    box(dirt,0x3e1432,0,277,-324,832,423,8)
     root.add(merge('Crater',dirt,11))
   }
   function pose(t){

@@ -4,6 +4,7 @@
 import {
   BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,MeshPhongMaterial,TorusGeometry
 } from 'three'
+import {ridePrint} from './rideprints.js'
 import {box,merge,rounded,step} from './gearbench-parts.js'
 import {face,ring} from './pocketjam-parts.js'
 
@@ -24,6 +25,17 @@ function skin(index,r){
   geo.setIndex(indices)
   geo.computeVertexNormals()
   const material=new MeshPhongMaterial({color:0x353740,specular:0xa4acbb,shininess:24})
+  // Centre UVs on the fixed rim and update depth only below. The ink
+  // bends with the same skin that catches the light under a hard strike.
+  if(index===1){
+    const uv=[]
+    for(let i=0;i<pos.count;i++)uv.push(.5+pos.getX(i)/r*.5,.5+pos.getY(i)/r*.5)
+    geo.setAttribute('uv',new Float32BufferAttribute(uv,2))
+    material.name='rift-echo'
+    material.color.setHex(0xffffff)
+    material.map=ridePrint('rift-echo',geo).map
+    material.alphaTest=.24
+  }
   const pad=new Mesh(geo,material)
   pad.name='Rift membrane '+(index+1)
   function bow(depth){
@@ -38,8 +50,11 @@ function skin(index,r){
 }
 function pad(root,g,index){
   const middle=index===1,r=middle?132:110,x=(index-1)*259,y=middle?410:355
-  face(g,rubber,x,y,0,r,82)
-  face(g,grip,x,y,22,r+1,26)
+  // Leave 33 mm of air behind the head so the dimpling centre and
+  // its electric strike never pass through the opaque back of the drum.
+  face(g,rubber,x,y,-18,r,46)
+  face(g,grip,x,y,0,r+1,17)
+  ring(g,grip,x,y,22,r-11,16)
   ring(g,chrome,x,y,38,r-8,5)
   ring(g,middle?violet:rubber,x,y,44,r-17,7)
   ring(g,grip,x,y,43,r-26,4)

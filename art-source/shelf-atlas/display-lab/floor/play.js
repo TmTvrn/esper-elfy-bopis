@@ -42,7 +42,7 @@ import { crewBalance } from './crew-balance.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
-import { tour as showcases, walks, wallStart, islandStart } from './tour.js'
+import { tour as showcases, tourKey, walks, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
 import { stage, stops, sitePlaces, visitRooms } from './site.js'
 import { musicBox } from './music.js'
@@ -77,10 +77,11 @@ const byId = id => document.getElementById(id)
 const walkId=query.get('walk')
 const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
 const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
-const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
+const visitKey=tourKey(query.get('visit'))
+const visitIndex=showcases.findIndex(s=>s.key===(visitKey||keys[0]))
 const destination=showcases[visitIndex]
 const visitRoom=Object.hasOwn(visitRooms,query.get('visit')) ? query.get('visit') : null
-const firstStop=(destination||visitRoom)&&query.get('rally')==='1'?rally.findIndex(s=>s.key===query.get('visit')):-1
+const firstStop=(destination||visitRoom)&&query.get('rally')==='1'?rally.findIndex(s=>s.key===visitKey):-1
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')

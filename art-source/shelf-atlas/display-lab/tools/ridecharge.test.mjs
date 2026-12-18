@@ -93,6 +93,8 @@ test('the painted seams reach the copper. The return wall stays short of Fold Ci
   assert(obstacle)
   const fold=tour.find(p=>p.key==='fold')
   assert(fold.x-obstacle.maxX>PLAYER.halfWidth+.08)
+  // Fold City's low camera backs 47 cm toward the return wall.
+  assert(fold.x-.47-obstacle.maxX>.75)
   for(const place of [station.stop,turboshift.stop,glide.stop,vitra.stop]){
     for(const s of world.solids)if(s.maxY>.05&&s.minY<PLAYER.height)
       assert(Math.hypot(Math.max(0,s.minX-place.x,place.x-s.maxX),Math.max(0,s.minZ-place.z,place.z-s.maxZ))>.76,s.area)
@@ -104,7 +106,7 @@ test('the painted seams reach the copper. The return wall stays short of Fold Ci
   for(const x of laneX){
     const z=dock.z-x*.001
     near(z,x<0?42.76:41.98)
-    for(const u of [4.6498,4.59,4.53,4.42]){
+    for(const u of [4.6498,4.59,4.53,4.42,4.11,dock.x+1.104]){
       ray.ray.origin.set(u,.032,z)
       near(ray.intersectObject(panel)[0].point.y,.0066)
     }
@@ -135,7 +137,7 @@ test('release opens both cushions before the stem moves. It clears the centre bu
   for(let i=0;i<=101;i++){
     draw(.7+i*.01)
     const bounds=box(car)
-    assert(bounds.min.y>.118&&bounds.max.x<4.432)
+    assert(bounds.min.y>.118&&bounds.max.x<dock.x+1.122)
     assert(bounds.min.z>41.54&&bounds.max.z<43.2)
   }
   draw(2.226)

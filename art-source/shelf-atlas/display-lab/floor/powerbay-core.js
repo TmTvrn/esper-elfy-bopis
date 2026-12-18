@@ -1,6 +1,7 @@
 // The two differently coloured halves share one toothed disc. A
 // quarter turn joins the S seam to the two amber guides under the visor.
-import {Color,Group,Shape} from 'three'
+import {CircleGeometry,Color,Group,Mesh,Shape} from 'three'
+import {ridePrint} from './rideprints.js'
 import {beam,box,disc,hoop,merge,panel,rivet,rounded,step,
   honey,steel,ink,iron} from './gearbench-parts.js'
 
@@ -39,8 +40,16 @@ function dial(){
     beam(seam,warm,a,b,x,y,20.3,3,1)
   }
   panel(knob,honey,[[-12,-76],[12,-76],[0,-97]],20,6,1)
+  // The inlay turns with the gear. The amber S seam still stands proud
+  // of the film, crossing the real pivot between the two hooks.
+  const film=new CircleGeometry(79,40)
+  disc(knob,black,0,0,18.9,16,1.6)
+  hoop(knob,tin,0,0,19,16.6,1.5)
   const rotor=merge('Split dial',knob,92),thread=merge('S seam',seam)
-  rotor.add(thread)
+  const print=new Mesh(film,ridePrint('fuzion-phase',film))
+  print.name='fuzion-phase'
+  print.position.z=18.47
+  rotor.add(print,thread)
   rotor.position.set(0,-8,42)
   return {rotor,thread}
 }

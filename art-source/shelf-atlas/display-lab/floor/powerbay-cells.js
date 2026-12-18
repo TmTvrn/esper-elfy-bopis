@@ -1,6 +1,7 @@
 // Same face, stepped latch and keyed contact end in the sealed Power
 // Duo, the free-spinning sample and the demo pack entering RESET.
 import {Group} from 'three'
+import {inset} from './rideprints.js'
 import {box,disc,hoop,merge,panel,post,step,ink,steel} from './gearbench-parts.js'
 
 const {sin,PI}=Math
@@ -41,6 +42,13 @@ export function cell(packed=false){
 export function pair(badge){
   const root=new Group(),g=new Group(),a=merge('Ring pack',cell()),b=merge('Rail pack',cell())
   root.name='ChargePoint'
+  // Each cut travels with its own cell. A smaller reverse seal between
+  // the runners keeps the two polarities identifiable after a half turn.
+  for(const [i,item] of [a,b].entries()){
+    const key='pocket-volts/field-'+(i+1)
+    inset(item,key,39.2,null,0,-15.1,14.91)
+    inset(item,key,15.2,null,0,10,-12.3,PI)
+  }
   box(g,deep,0,4,-119,517,363,26)
   for(const s of [-1,1]){
     const x=s*104

@@ -4,15 +4,15 @@ const half=Math.PI/2
 export const marks={
   turbo:[5,5,529,242],power:[550,5,206,231],zoom:[5,258,472,111]
 }
-export const dock={x:3.31,y:0,z:42.37,yaw:half,front:.491,reach:2.621}
+export const dock={x:2.43,y:0,z:42.37,yaw:half,front:.491,reach:2.621}
 export const laneX=[-390,390]
 export const cradles=laneX.map(x=>({u:x*.001,h:.598,w:.759,height:1.131}))
 export const medallion={u:0,h:1.382,w:.617,height:.472}
-const stop={name:'Orbit League • Power Pro’s',x:6.01,y:0,z:42.76,yaw:half,
-  pitch:Math.atan2(cradles[0].h-1.65,6.01-dock.x-dock.front)}
-const view={from:[5.316,.975,41.834],to:[3.728,.741,42.438]}
+const stop={name:'Orbit League • Power Pro’s',x:dock.x+2.7,y:0,z:42.76,yaw:half,
+  pitch:Math.atan2(cradles[0].h-1.65,2.7-dock.front)}
+const view={from:[dock.x+2.006,.975,41.834],to:[dock.x+.418,.741,42.438]}
 function build({solid}){
-  solid(stop.name,3.31,4.432,41.539,43.201,0,1.739)
+  solid(stop.name,dock.x,dock.x+1.122,dock.z-.831,dock.z+.831,0,1.739)
 }
 const brief='E releases the Zoomkin. Aim at either padded fork to park it. Aim at the plug or complete the Vitra track to charge it.'
 export default {stop,view,build,brief}

@@ -1,10 +1,12 @@
 // A ribbed return wall, two padded sliding forks and four induction
 // plates. The central medallion and both indicators use the same split
 // cobalt and yellow ring as the approved Power Pro’s art.
-import {CircleGeometry,Group,Mesh,MeshBasicMaterial,TorusGeometry} from 'three'
+import {CircleGeometry,Group,Mesh,MeshBasicMaterial,PlaneGeometry,TorusGeometry} from 'three'
 import {part} from './wonder.js'
+import {ridePrint} from './rideprints.js'
 import {box,disc,merge,rounded} from './gearbench-parts.js'
-import {laneX} from './ridecharge-feature.js'
+import {corner} from './vitratrack-feature.js'
+import {dock,laneX} from './ridecharge-feature.js'
 import {forkY,forkZ,oval,pads,trace} from './ridecharge-scooter.js'
 
 const {PI}=Math
@@ -52,16 +54,19 @@ function plate(g,x,z){
   for(const s of [-1,1])for(const k of [-1,1])
     oval(g,ink,x+81*s,9,z+98*k,4,4,4)
 }
-const traces=[[467,683],[1001,1340]]
+// The cabinet sits west of the cart camera at Fold City. Only these
+// flush inlays run out into the aisle to meet Vitra's western tile edge.
+const end=Math.round((corner.x-dock.x)*1000)-1170
+const traces=[[467,683],[1001,end]]
 function floor(g){
-  box(g,graphite,0,1.5,697,1642,3,1286)
+  box(g,graphite,0,1.5,(end+54)/2,1642,3,end-54)
   for(const [i,x] of laneX.entries()){
     const c=i?amber:blue
-    box(g,0x53586a,x,3.25,709,692,1,1262)
+    box(g,0x53586a,x,3.25,(end+78)/2,692,1,end-78)
     for(const s of [-1,1]){
-      box(g,ink,x+s*310,3.9,716,54,1,1248)
-      box(g,c,x+s*310,4.6,716,43,1.2,1248)
-      box(g,ochre,x+s*268,4.6,716,12,1.2,1248)
+      box(g,ink,x+s*310,3.9,(end+92)/2,54,1,end-92)
+      box(g,c,x+s*310,4.6,(end+92)/2,43,1.2,end-92)
+      box(g,ochre,x+s*268,4.6,(end+92)/2,12,1.2,end-92)
     }
     for(const z of pads)plate(g,x,z)
     // Continue the 22 mm copper and 4 mm core right up to Vitra's seam.
@@ -132,11 +137,35 @@ function holder(g,x,i){
   }
   return {arms,indicator,pose}
 }
+// Keep the central 2:1 artwork at full height. Extend the straight
+// edge lines with reflected returns, maintaining the original dash pitch.
+function inductionStrip(){
+  const film=new PlaneGeometry(676,184,5,1)
+  const {position,uv}=film.attributes
+  const x=[-338,-261,-184,184,261,338],d=77/368,u=[0,d,0,1,1-d,1]
+  for(let i=0;i<position.count;i++){
+    position.setX(i,x[i%6])
+    uv.setX(i,u[i%6])
+  }
+  const rail=new Mesh(film,ridePrint('dock-run',film))
+  rail.name='dock-run'
+  return rail
+}
 export function cradle(badge){
   const root=new Group(),g=new Group()
   wall(g)
   floor(g)
   const {mark,halo,shade}=panel(g,badge)
+  // Matched enamel rails stay below the medallion and above both
+  // padded forks. Sliding the stem across reveals the hidden socket.
+  const rail=inductionStrip()
+  for(const x of laneX){
+    const strip=rail.clone()
+    strip.position.set(x,886,133)
+    root.add(strip)
+    rounded(g,ink,x,886,119,697,202,24,9)
+    for(const y of [-1,1])box(g,steel,x,886+y*95,131,676,4,4)
+  }
   const current=liveCopper()
   const bays=laneX.map((x,i)=>holder(g,x,i))
   for(const bay of bays)root.add(...bay.arms,bay.indicator)
