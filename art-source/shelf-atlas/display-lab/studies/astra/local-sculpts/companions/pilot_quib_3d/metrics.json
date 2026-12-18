@@ -1,0 +1,99 @@
+{
+  "id": "pilot_quib_3d",
+  "name": "Pilot Quib",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "bopis": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "sparky": "1dd77aad23fea1ed9ddec803657d06332779880f",
+  "nodes": [
+    {
+      "name": "pilot_quib_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "pilot_quib_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "pilot_quib_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "pilot_quib_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.45005645924253057,
+      0,
+      -0.45005645924253057
+    ],
+    "max": [
+      0.45005645924253057,
+      1,
+      0.45005645924253057
+    ],
+    "dimensions": [
+      0.9001129184850611,
+      1,
+      0.9001129184850611
+    ]
+  },
+  "sourcePose": {
+    "at": [
+      0,
+      9.25
+    ],
+    "roll": 0,
+    "yaw": 0,
+    "fin": 0,
+    "bob": 0,
+    "legs": {
+      "mode": "stand",
+      "ph": 0
+    }
+  },
+  "pivot": {
+    "lo": [
+      -7.4622336931868185,
+      0.16894490390345362,
+      -7.4622336931868185
+    ],
+    "hi": [
+      7.4622336931868185,
+      16.75,
+      7.4622336931868185
+    ],
+    "origin": [
+      0,
+      0.16894490390345362,
+      0
+    ],
+    "scale": 16.581055096096545
+  },
+  "original": {
+    "sha256": "26c6890ba66084f30b40c2c5b158e30a09b6bbfd7ee15f60794210826a9b8a70",
+    "bytes": 81256,
+    "vertices": 4413,
+    "triangles": 4417,
+    "shellTriangles": 2315
+  },
+  "full": {
+    "sha256": "022ebac32666223df30a2b75a540f10c7d5a75cc2e27c5aef6dec5f418361e40",
+    "bytes": 84812,
+    "vertices": 4604,
+    "triangles": 4624,
+    "shellTriangles": 2522
+  },
+  "shelf": {
+    "sha256": "7264b76e9c745ccf263d6979b85e49493070a6e203dd4799081f4d3ab482db7a",
+    "bytes": 66448,
+    "vertices": 3556,
+    "triangles": 3659
+  },
+  "motion": "The fins, standing legs and pilot can bob and roll in the original. Keep the bowl and its occupant on one root for shelf and pickup motion. This pose fixes the waterline. If animated later, keep the water level independently of the pilot’s roll.",
+  "patch": "The opaque pilot is untouched. The dome now uses 55/255 opacity for the empty air over his fins, matching the pose in the sprite renderer. The strongest tint falls off away from the tangent so the pupil stays visible from the side. The shelf mesh keeps 32 radial segments and samples the tint less often."
+}
