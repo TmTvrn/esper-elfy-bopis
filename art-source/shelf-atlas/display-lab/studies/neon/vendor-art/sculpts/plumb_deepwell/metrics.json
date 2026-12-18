@@ -1,0 +1,686 @@
+{
+  "asset": "plumb_deepwell",
+  "model": "plumb_deepwell",
+  "display_name": "Plumb Deepwell",
+  "gallery_id": 517,
+  "collection": "Guild",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "plumb_deepwell",
+  "expected_assemblies": 1,
+  "triangles": 2054,
+  "raw_gltf_vertices": 2948,
+  "welded_1e5_vertices": 1105,
+  "welded_1e5_connected_shells": 43,
+  "materials": 1,
+  "material_names": [
+    "M_PlumbDeepwell"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "plumb_deepwell",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.21474,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.21474,
+    0.97823
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.42948,
+    0.97823
+  ],
+  "shelf_max_m": 0.75,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1105,
+    "welded_shells": 43,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.775479,
+    "min_dot_corner": 0.396823,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3350092,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/plumb_deepwell/plumb_deepwell.glb",
+      "  2054 triangles, 2948 positions, 2948 normals, 2948 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.21474] to [0.5, 0.97823, 0.21474], size [1, 0.97823, 0.42948]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS plumb_deepwell 2054 triangles 43 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 9028,
+    "original_packed_triangles": 9028,
+    "new_triangles": 2054,
+    "reduction_vs_raw_pct": 77.25,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.44154,
+      0.98126
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.42948,
+      0.97823
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "stone_torso",
+      "role": "stone_body",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0422138,
+      "rect": [
+        0.012,
+        0.61,
+        0.305,
+        0.988
+      ]
+    },
+    {
+      "name": "eye_slit",
+      "role": "dark_slit",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000639,
+      "rect": [
+        0.2628,
+        0.4463,
+        0.3712,
+        0.5872
+      ]
+    },
+    {
+      "name": "stone_brow",
+      "role": "stone_head",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0026435,
+      "rect": [
+        0.0188,
+        0.4463,
+        0.1272,
+        0.5872
+      ]
+    },
+    {
+      "name": "amber_eye_0",
+      "role": "amber_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.27e-05,
+      "rect": [
+        0.0188,
+        0.1473,
+        0.0939,
+        0.2622
+      ]
+    },
+    {
+      "name": "amber_eye_1",
+      "role": "amber_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.63e-05,
+      "rect": [
+        0.1075,
+        0.1473,
+        0.1827,
+        0.2622
+      ]
+    },
+    {
+      "name": "amber_eye_2",
+      "role": "amber_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.63e-05,
+      "rect": [
+        0.1963,
+        0.1473,
+        0.2714,
+        0.2622
+      ]
+    },
+    {
+      "name": "amber_eye_3",
+      "role": "amber_eye",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.27e-05,
+      "rect": [
+        0.285,
+        0.1473,
+        0.3601,
+        0.2622
+      ]
+    },
+    {
+      "name": "stone_jaw",
+      "role": "stone_head",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0034206,
+      "rect": [
+        0.1408,
+        0.4463,
+        0.2492,
+        0.5872
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "stone_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0073973,
+      "rect": [
+        0.321,
+        0.806,
+        0.545,
+        0.988
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "stone_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008731,
+      "rect": [
+        0.5512,
+        0.1473,
+        0.6263,
+        0.2622
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001228,
+      "rect": [
+        0.7286,
+        0.1473,
+        0.8037,
+        0.2622
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.000155,
+      "rect": [
+        0.8173,
+        0.1473,
+        0.8925,
+        0.2622
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001196,
+      "rect": [
+        0.9061,
+        0.1473,
+        0.9812,
+        0.2622
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "stone_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0073973,
+      "rect": [
+        0.321,
+        0.61,
+        0.545,
+        0.79
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "stone_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008731,
+      "rect": [
+        0.6399,
+        0.1473,
+        0.715,
+        0.2622
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001228,
+      "rect": [
+        0.0188,
+        0.0188,
+        0.0939,
+        0.1337
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.000155,
+      "rect": [
+        0.1075,
+        0.0188,
+        0.1827,
+        0.1337
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "stone_finger",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001196,
+      "rect": [
+        0.1963,
+        0.0188,
+        0.2714,
+        0.1337
+      ]
+    },
+    {
+      "name": "iron_sphere_r",
+      "role": "iron_sphere",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0022793,
+      "rect": [
+        0.561,
+        0.806,
+        0.768,
+        0.988
+      ]
+    },
+    {
+      "name": "iron_sphere_l",
+      "role": "iron_sphere",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0022793,
+      "rect": [
+        0.561,
+        0.61,
+        0.768,
+        0.79
+      ]
+    },
+    {
+      "name": "iron_ubar",
+      "role": "iron_metal",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0014229,
+      "rect": [
+        0.3848,
+        0.4463,
+        0.4932,
+        0.5872
+      ]
+    },
+    {
+      "name": "violet_orb",
+      "role": "violet_orb",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0010517,
+      "rect": [
+        0.784,
+        0.75,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "orbital_ring",
+      "role": "purple_ring",
+      "verts": 36,
+      "tris": 72,
+      "vol": 6.55e-05,
+      "rect": [
+        0.784,
+        0.61,
+        0.988,
+        0.734
+      ]
+    },
+    {
+      "name": "energy_tether",
+      "role": "purple_ring",
+      "verts": 17,
+      "tris": 30,
+      "vol": 1.51e-05,
+      "rect": [
+        0.8728,
+        0.4463,
+        0.9812,
+        0.5872
+      ]
+    },
+    {
+      "name": "stone_moon_0",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9e-06,
+      "rect": [
+        0.285,
+        0.0188,
+        0.3601,
+        0.1337
+      ]
+    },
+    {
+      "name": "stone_moon_1",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.37e-05,
+      "rect": [
+        0.3737,
+        0.0188,
+        0.4488,
+        0.1337
+      ]
+    },
+    {
+      "name": "stone_moon_2",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9e-06,
+      "rect": [
+        0.4624,
+        0.0188,
+        0.5376,
+        0.1337
+      ]
+    },
+    {
+      "name": "stone_moon_3",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.37e-05,
+      "rect": [
+        0.5512,
+        0.0188,
+        0.6263,
+        0.1337
+      ]
+    },
+    {
+      "name": "stone_moon_4",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9e-06,
+      "rect": [
+        0.6399,
+        0.0188,
+        0.715,
+        0.1337
+      ]
+    },
+    {
+      "name": "stone_moon_5",
+      "role": "stone_moon",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.37e-05,
+      "rect": [
+        0.7286,
+        0.0188,
+        0.8037,
+        0.1337
+      ]
+    },
+    {
+      "name": "harness_strap_a",
+      "role": "orange_strap",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0011896,
+      "rect": [
+        0.5068,
+        0.4463,
+        0.6152,
+        0.5872
+      ]
+    },
+    {
+      "name": "harness_strap_b",
+      "role": "orange_strap",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0011883,
+      "rect": [
+        0.6288,
+        0.4463,
+        0.7372,
+        0.5872
+      ]
+    },
+    {
+      "name": "harness_belt",
+      "role": "orange_strap",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.001508,
+      "rect": [
+        0.7508,
+        0.4463,
+        0.8592,
+        0.5872
+      ]
+    },
+    {
+      "name": "steel_buckle_0",
+      "role": "steel_buckle",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.86e-05,
+      "rect": [
+        0.3737,
+        0.1473,
+        0.4488,
+        0.2622
+      ]
+    },
+    {
+      "name": "steel_buckle_1",
+      "role": "steel_buckle",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.86e-05,
+      "rect": [
+        0.4624,
+        0.1473,
+        0.5376,
+        0.2622
+      ]
+    },
+    {
+      "name": "hose_loop_0",
+      "role": "ribbed_hose",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0008815,
+      "rect": [
+        0.5068,
+        0.2918,
+        0.6152,
+        0.4327
+      ]
+    },
+    {
+      "name": "hose_loop_1",
+      "role": "ribbed_hose",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0009116,
+      "rect": [
+        0.6288,
+        0.2918,
+        0.7372,
+        0.4327
+      ]
+    },
+    {
+      "name": "hose_tail_0",
+      "role": "hose_coupling",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001551,
+      "rect": [
+        0.7508,
+        0.2918,
+        0.8592,
+        0.4327
+      ]
+    },
+    {
+      "name": "hose_tail_1",
+      "role": "hose_coupling",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0001465,
+      "rect": [
+        0.8173,
+        0.0188,
+        0.8925,
+        0.1337
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "stone_limb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0069265,
+      "rect": [
+        0.0188,
+        0.2918,
+        0.1272,
+        0.4327
+      ]
+    },
+    {
+      "name": "knee_pad_r",
+      "role": "iron_kneepad",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004748,
+      "rect": [
+        0.2628,
+        0.2918,
+        0.3712,
+        0.4327
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "stone_limb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0069265,
+      "rect": [
+        0.1408,
+        0.2918,
+        0.2492,
+        0.4327
+      ]
+    },
+    {
+      "name": "knee_pad_l",
+      "role": "iron_kneepad",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004748,
+      "rect": [
+        0.3848,
+        0.2918,
+        0.4932,
+        0.4327
+      ]
+    }
+  ]
+}
