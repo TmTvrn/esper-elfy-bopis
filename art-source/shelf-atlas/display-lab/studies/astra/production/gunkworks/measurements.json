@@ -1,0 +1,152 @@
+{
+  "file": "gunkworks-packed.glb",
+  "sha256": "88c0170bebb285e469ded42da907c9b31dd13a3712e65e02e202aa57c28a6237",
+  "pose": "packed",
+  "units": "GLB metres. Bounds below in mm.",
+  "datum": "Bottom center of the carton front. +X right, +Y up, +Z toward shopper.",
+  "carton_mm": [
+    420,
+    320,
+    200
+  ],
+  "window_minx_miny_maxx_maxy_mm": [
+    -177.8,
+    21.8,
+    179.6,
+    144.3
+  ],
+  "display_m": {
+    "shelf": 0.223,
+    "columns": [
+      -1.235,
+      -0.777
+    ],
+    "rows": [
+      0.615,
+      0.403
+    ]
+  },
+  "hose_centerline_mm": 102.2188,
+  "assembly": {
+    "min": [
+      -141,
+      18,
+      -170
+    ],
+    "max": [
+      171,
+      158,
+      -8
+    ],
+    "size": [
+      312,
+      140,
+      162
+    ]
+  },
+  "items": {
+    "body": {
+      "label": "Bubblepox pump",
+      "min": [
+        -141,
+        18,
+        -170
+      ],
+      "max": [
+        69,
+        156,
+        -8
+      ],
+      "size": [
+        210,
+        138,
+        162
+      ],
+      "triangles": 4438
+    },
+    "cup": {
+      "label": "Lime mixing cup",
+      "min": [
+        67,
+        18,
+        -152
+      ],
+      "max": [
+        171,
+        124.3,
+        -48
+      ],
+      "size": [
+        104,
+        106.3,
+        104
+      ],
+      "triangles": 1356
+    },
+    "whisk": {
+      "label": "Purple paddle",
+      "min": [
+        95.3661,
+        28,
+        -107.76
+      ],
+      "max": [
+        154.8008,
+        158,
+        -92.24
+      ],
+      "size": [
+        59.4348,
+        130,
+        15.52
+      ],
+      "triangles": 1160
+    },
+    "collars": {
+      "label": "Swivel collars",
+      "min": [
+        26.3537,
+        68.2644,
+        -81.8696
+      ],
+      "max": [
+        99.3636,
+        110.0224,
+        -37.9102
+      ],
+      "size": [
+        73.0099,
+        41.758,
+        43.9594
+      ],
+      "triangles": 480
+    },
+    "clear": {
+      "label": "Clear hose and graduated wall",
+      "min": [
+        32.1647,
+        25,
+        -147
+      ],
+      "max": [
+        166,
+        113,
+        -12.2513
+      ],
+      "size": [
+        133.8353,
+        88,
+        134.7487
+      ],
+      "triangles": 768
+    }
+  },
+  "clearance_mm": {
+    "left": 69,
+    "right": 39,
+    "bottom": 18,
+    "top": 162,
+    "front": 8,
+    "back": 30
+  }
+}

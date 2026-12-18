@@ -23,3 +23,16 @@ Press **1** or tap Bubblepox to pump the next color. Press **2** or tap the padd
 ## Fit and art
 
 The [fit report](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/gunkworks/fit.md) fixes the 420 × 320 × 200 mm reverse tuck carton, 357.4 × 122.5 mm window and positions of the two toys. The [shelf print recipe](../../../art-source/shelf-atlas/display-lab/tools/gunkworks-print.mjs) uses the later six-panel atlas with back copy and checks its own manifest. The pump is a squeeze version of the [Bubblepox cast](../../../art-source/shelf-atlas/display-lab/floor/bubblepox-cast.js). The production hose curls toward the front of the tray and unfolds to move the cup 41 mm away. It measures 102.22 mm in both positions. The dial and tray lift are display hardware.
+
+## Measure the packed toy
+
+Use the [five-part GLB](../../../art-source/shelf-atlas/display-lab/studies/astra/production/gunkworks/gunkworks-packed.glb) with its [measurements](../../../art-source/shelf-atlas/display-lab/studies/astra/production/gunkworks/measurements.json) for window and tray comparisons. The GLB uses meters. Multiply positions and offsets by 1000 to work on the millimeter dieline. The origin is the center of the front bottom edge with positive Z toward the shopper. The clear cup wall shares the hose mesh. The carton and outer window film are separate from these five parts.
+
+The assembly sits 8 mm behind the carton front and 30 mm ahead of the back. Use a shelf elevation of **223 mm** on the shop floor. The two rows of carton fronts sit at 615 and 403 mm from the back wall. Use the actual shelf height to check what a cart-height customer can see through the opening.
+
+To regenerate and compare the GLB with the working toys, run these commands from the repository root. The tool loads the export, compares the five transforms in world space vertex by vertex, and checks all colors, indices, bounds and clearances.
+
+```sh
+node coordination/vendor/gunkworks/export-fit.mjs
+node coordination/vendor/gunkworks/export-fit.mjs --check
+```
