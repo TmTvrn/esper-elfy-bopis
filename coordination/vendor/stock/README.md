@@ -2,7 +2,7 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**201 products · 679 units · $9,873 in play money.** The guide covers 55 stops and 188 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**202 products · 683 units · $9,929 in play money.** The guide covers 56 stops and 198 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
@@ -51,11 +51,12 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Vinyl Vault • Waxworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=waxworks) | 3 | 22 | $242 | 3 | [waxworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-feature.js) · [waxworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-live.js) |
 | [Adventure Club • Trail Map](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=trailmap) | 3 | 18 | $282 | 3 | [trailmap-feature.js](../../../art-source/shelf-atlas/display-lab/floor/trailmap-feature.js) · [trailmap-live.js](../../../art-source/shelf-atlas/display-lab/floor/trailmap-live.js) |
 
-## The Attic · 65 products · 188 units
+## The Attic · 66 products · 192 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) | 3 | 6 | $164 | 4 | [lockworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/lockworks-feature.js) · [lockworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/lockworks-live.js) |
+| [Puzzle Palace • Finders and Keepers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=finders) | 1 | 4 | $56 | 10 | [finders-feature.js](../../../art-source/shelf-atlas/display-lab/floor/finders-feature.js) · [finders-live.js](../../../art-source/shelf-atlas/display-lab/floor/finders-live.js) |
 | [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) | 4 | 10 | $216 | 5 | [updraft-feature.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-feature.js) · [updraft-live.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-live.js) |
 | [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) | 4 | 8 | $216 | 10 | [firstcrack-feature.js](../../../art-source/shelf-atlas/display-lab/floor/firstcrack-feature.js) · [firstcrack-live.js](../../../art-source/shelf-atlas/display-lab/floor/firstcrack-live.js) |
 | [Pogoform • Sofa and fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform) | 1 | 3 | $252 | 1 | [pogoform-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pogoform-feature.js) · [pogoform-live.js](../../../art-source/shelf-atlas/display-lab/floor/pogoform-live.js) |
@@ -101,6 +102,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Deep Glow • Crack the geode](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=deepglow) · Crack the geode
 - [Cabinet 13 • The curio counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) · Slide drop 1 of 3 / Twist to uncoil Hazard Pulse / Slide the card into Rotten Glitch
 - [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) · Slide open the workshop / 01  ·  Turn left dial to 1 / 01  ·  Turn right dial to 3 / Turn to the ribbon arch
+- [Puzzle Palace • Finders and Keepers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=finders) · Open Finders and Keepers / Find · The missing glow / Find · Low tide at the moldworks / Find · The amber switchback / Find · The rain vault / Find · The glass waltz / Find · Between two blankets / Find · The long lunch / Find · The moving mountain / Find · A minute out of phase
 - [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) · Turn wheel  ·  red seed selected / Lift red seed  ·  1 of 3 / Roll the rock into Cloud Stack / Toss a hoop onto the star / Loop the Wingman pilots
 - [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) · Tuck the velvet tip / Swing the clips together / Shake the loop rattle / Slide the N rings / Press the coral i / Rock the blue ball / Roll the orange pearl / Push the dotted plunger / Raise the yellow slider / Pull the ribbed tab
 - [Pogoform • Sofa and fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform) · Build a Pogoform fort

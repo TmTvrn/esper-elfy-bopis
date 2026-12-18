@@ -8,9 +8,11 @@ test('each aisle opens a distinct offline toy and each silent loop comes with th
   const embedded=html.match(/<script id="data" type="application\/json">([^<]+)<\/script>/)
   assert.ok(embedded)
   const {toys,films}=JSON.parse(embedded[1])
-  assert.equal(toys.length,11)
+  assert.equal(toys.length,13)
   assert.ok(toys.some(t=>t.id==='spoons'&&t.shot==='jarbar'&&t.app.includes('Sipfruit')))
   assert.ok(toys.some(t=>t.id==='monster-maker'))
+  assert.ok(toys.some(t=>t.id==='zoomkin'&&t.shot==='zoomkin'))
+  assert.ok(toys.some(t=>t.id==='finders'&&t.shot==='finders'&&t.app.includes('Starstone')))
   assert.deepEqual(toys.map(t=>t.id),program.map(t=>t.id))
   for(const key of ['id','title','shot','photo','app'])assert.equal(new Set(toys.map(t=>t[key])).size,toys.length,key)
   for(const t of toys){

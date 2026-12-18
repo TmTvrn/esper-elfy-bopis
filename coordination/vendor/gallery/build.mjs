@@ -6,6 +6,7 @@ import {resolve, dirname, relative} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {prints} from '../nano/surfaces/prints.mjs'
+import {sourceHash} from '../nano/surfaces/briefs.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here,'../../..')
@@ -29,7 +30,7 @@ const rooms = [
   ["guest","Pearl Pond • The singing springs","Pink lanterns lead to a quiet room under the Pearl Pond arch."],
   ["lounge","Comet Café • Off the clock","The clock turns above the crew’s favorite table, beside the Fizz machine."],
   ["receiving","Receiving • Parcel skyway","A little cargo line crosses the packages on the way to Receiving."],
-  ['milktooth','Cabinet 13','Sidestep to find a third shoe behind Mab in the folded window carton.'],
+  ['milktooth','Cabinet 13','Sidestep to find a third shoe behind Mab in the open-backed blister.'],
   ['zipper','Soft Apocalypse','Press E to squeeze the letters. Listen for four different answers.'],
   ['pitlane','Veyr Twin Circuit','Step to either side of the Veyr to boost the racer in that eye.'],
   ['moonfilm','Moonmilk balcony cinema','Little Dipper pours a night shake on the double-sided screen over the picnic rail.'],
@@ -85,6 +86,7 @@ const rooms = [
   ['treats','Sweets and crisps','Pull a ribbon roll out of the big lime mouth. Follow the gold tickets to four more tiny working samples.'],
   ['frostbox','Ghost Cream','Turn the center sample through four flavors. Try the little green terminal to pay for your basket.'],
   ['curiopacks','Cabinet 13','Spring a claw, complete a pixel heart and compare a mystery pouch with the same toy in a clear blister.'],
+  ['finders','Finders and Keepers','Lift the lens and find nine missing objects. Each one lights a token beneath the book.'],
   ['lockworks','Three little locks','Open the shutter, dial 13 on the striped wheels, then turn a stone arch into a forest.'],
   ['traildeck','Trail deck','Load the transporter, launch a pull-back racer and pedal the bike under the yellow stripe.'],
   ['gearbench','Little Inventors','Try the tipper, grab a ball, lift the beam and unfold a mechanic’s van at the pegboard.'],
@@ -129,7 +131,7 @@ function shelf(task){
 }
 const surfaceSeries=prints()
 const surfaceNames=[...new Set(surfaceSeries.map(p=>'Second prints · '+p.board))]
-const sections = ['Inside the store',...surfaceNames,'Print workshop','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
+const sections = ['Inside the store','Meet the makers',...surfaceNames,'Print workshop','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
   ...queue.studios.slice(1).map(s=>s.name)]
 function productionFile(path) {
   const normalized = relative(root,resolve(root,path)).replaceAll('\\','/')
@@ -149,6 +151,26 @@ for(const task of queue.tasks){
     plates.push({id:task.id,title:master.edition || task.title,section:shelf(task),board:boards.get(task.board),
       studio,lane:master.lane,caption,image,prompt,meta,text,refs})
   }
+}
+// These portraits became sculptures. Preserve their relationship to the
+// original brief without counting another job in the 214-item queue.
+for(const [name,title] of [
+  ['workshop/riftwick','Riftwick · the spring locksmith'],
+  ['moonmilk/little-dipper','Little Dipper · night shakes'],
+  ['six-spoons/sipfruit','Sipfruit · Six Spoons']
+]){
+  const path=astra+name,image=path+'.png',meta=path+'.json',prompt=path+'.txt'
+  const m=JSON.parse(read(productionFile(meta)))
+  assert.equal(sourceHash(image),m.sha256,title)
+  assert(queue.tasks.some(t=>t.id===m.parent),m.parent)
+  const text=read(productionFile(prompt)).split('\nPrompt\n').at(-1).split('\nOriginal master ·')[0].trim()
+  const refs=m.references.map(({path,sha256})=>{
+    productionFile(path)
+    assert.equal(sourceHash(path),sha256,path)
+    return path
+  })
+  plates.push({id:'portraits/'+name.split('/')[1],title,studio:'Astra',parent:m.parent,
+    section:'Meet the makers',board:'Character studio',caption:m.application,image,meta,prompt,text,refs})
 }
 for(const paper of surfaceSeries){
   const parent=queue.tasks.find(t=>t.id===paper.parent)

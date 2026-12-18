@@ -263,6 +263,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Light eight gates on a banked oval, then put the scooter back on its cradle.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zoomkin.webp)
 
+## A hidden passage in a picture book
+
+[Visit Finders and Keepers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=finders). Press **E** on [the open book](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finders-detail.webp) or one of its nine colored keys. Drag the glass over [each painting](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finders-search.webp) and release on the missing part. Use **H** for a hint or **Esc** to return to the aisle. Your discoveries stay lit on the shelf and the last one unlocks an illustrated invitation. The books for sale are on the right.
+
+![Lift the lens and find nine missing objects. Each one lights a token beneath the book.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finders.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

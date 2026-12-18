@@ -16,6 +16,9 @@ function palace({box,put,ball,art,label,logo,figure}){
     ledge(x,y,w)
     const pitch=(w-.054)/ids.length
     ids.forEach((id,i)=>{
+      // The five middle facings under Keepers of the Vault carry the
+      // working book and its collector editions. Both end pairs stay.
+      if(!id)return
       const u=x+pitch*(i-(ids.length-1)/2),v=1.461-(i%3)*.044
       box(u,y+h/2,v-.261,pitch-.025,h,.516,tint)
       art(id,u,y+h/2,v,0,pitch-.054,h-.03)
@@ -80,7 +83,7 @@ function palace({box,put,ball,art,label,logo,figure}){
   figure('keybrat',door,2.845,1.176,1.447,.12)
   for(const k of [-1,1])for(const h of [2.531,4.514])ball(door+k*1.193,h,.694,.132,gold)
 
-  row(safe,.24,3.336,.935,['019-10','019-10','019-11','019-10','019-11','019-11','019-10','019-11','019-10'],rim)
+  row(safe,.24,3.336,.935,['019-10','019-10',null,null,null,null,null,'019-11','019-10'],rim)
   ledge(safe,1.334,3.336)
   for(let i=-2;i<=2;i++){
     const x=safe+i*.622

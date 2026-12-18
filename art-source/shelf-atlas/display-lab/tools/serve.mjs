@@ -3,6 +3,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
 import {companionCasts} from '../floor/companion-casts.js'
+import {files as huntFiles} from '../floor/finders-pages.js'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved,studyPath} from '../floor/cabinet-casts.js'
@@ -131,6 +132,8 @@ vendorFiles.add(vendorPrint('forecourt-post'))
 vendorFiles.add(vendorPrint('lobby-post'))
 vendorFiles.add(vendorPrint('crew-post'))
 vendorFiles.add(vendorPrint('grins-fit'))
+vendorFiles.add(vendorPrint('finders-shelf'))
+for(const key of huntFiles)vendorFiles.add(vendorPrint('finders/'+key))
 vendorFiles.add(vendorPrint('rideprints'))
 vendorFiles.add(vendorPrint('first-play'))
 jobFace('studies__gritvow-plate')
