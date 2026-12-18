@@ -2,11 +2,11 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**203 products · 686 units · $10,043 in play money.** The guide covers 61 stops and 210 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**204 products · 690 units · $10,171 in play money.** The guide covers 63 stops and 217 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
-## The Station · 83 products · 269 units
+## The Station · 84 products · 273 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -22,6 +22,8 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Motor Pool • Trail deck](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=traildeck) | 3 | 12 | $246 | 3 | [traildeck-feature.js](../../../art-source/shelf-atlas/display-lab/floor/traildeck-feature.js) · [traildeck-live.js](../../../art-source/shelf-atlas/display-lab/floor/traildeck-live.js) |
 | [Calyx Orbit • Crystal Cradle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle) | 3 | 9 | $162 | 1 | [cradle-feature.js](../../../art-source/shelf-atlas/display-lab/floor/cradle-feature.js) · [cradle-live.js](../../../art-source/shelf-atlas/display-lab/floor/cradle-live.js) |
 | [Deep Glow • Crack the geode](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=deepglow) | 5 | 15 | $390 | 1 | [deep-glow-feature.js](../../../art-source/shelf-atlas/display-lab/floor/deep-glow-feature.js) · [deep-glow-live.js](../../../art-source/shelf-atlas/display-lab/floor/deep-glow-live.js) |
+| [The hidden workshop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=workshop) | 0 | 0 | $0 | 2 | [workshop-feature.js](../../../art-source/shelf-atlas/display-lab/floor/workshop-feature.js) · [workshop-live.js](../../../art-source/shelf-atlas/display-lab/floor/workshop-live.js) |
+| [Starstone • Riftwick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=riftwick) | 1 | 4 | $128 | 5 | [riftwick-feature.js](../../../art-source/shelf-atlas/display-lab/floor/riftwick-feature.js) · [riftwick-live.js](../../../art-source/shelf-atlas/display-lab/floor/riftwick-live.js) |
 | [Goo Crew • Gunkworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gunkworks) | 1 | 4 | $76 | 3 | [keepsake-feature.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-feature.js) · [keepsake-live.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-live.js) · [gunkworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js) · [gunkworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/gunkworks-live.js) |
 | [Aster Duet • Listening table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=listening) | 0 | 0 | $0 | 1 | [keepsake-feature.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-feature.js) · [keepsake-live.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-live.js) |
 | [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) | 3 | 11 | $284 | 4 | [keepsake-feature.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-feature.js) · [keepsake-live.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-live.js) · [glidebay-feature.js](../../../art-source/shelf-atlas/display-lab/floor/glidebay-feature.js) · [glidebay-live.js](../../../art-source/shelf-atlas/display-lab/floor/glidebay-live.js) |
@@ -84,7 +86,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 
 ## Shared stock
 
-Several shelf positions can draw from one supply. These 11 pickup points share 17 units across 5 products. Each unit counts once in the totals above.
+Several shelf positions can draw from one supply. These 15 pickup points share 21 units across 6 products. Each unit counts once in the totals above.
 
 | Product | Pickup points | Units |
 | --- | ---: | ---: |
@@ -93,6 +95,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 | [Sunpogo · Stars](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill) | 2 | 4 |
 | [Dewdrop Minnow](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pondpals) | 3 | 3 |
 | [Drizzle Bead](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pondpals) | 2 | 2 |
+| [Riftwick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=riftwick) | 4 | 4 |
 
 ## Try it first
 
@@ -107,6 +110,8 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Deep Glow • Crack the geode](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=deepglow) · Crack the geode
 - [Cabinet 13 • The curio counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) · Slide drop 1 of 3 / Twist to uncoil Hazard Pulse / Slide the card into Rotten Glitch
 - [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) · Slide open the workshop / 01  ·  Turn left dial to 1 / 01  ·  Turn right dial to 3 / Turn to the ribbon arch
+- [The hidden workshop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=workshop) · Load the mine cart / Open the Latch workshop
+- [Starstone • Riftwick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=riftwick) · Play Riftwick and the four catches / Turn the hammer / Turn the star key / Turn the prism / Turn the gauge
 - [Puzzle Palace • Finders and Keepers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=finders) · Open Finders and Keepers / Find · The missing glow / Find · Low tide at the moldworks / Find · The amber switchback / Find · The rain vault / Find · The glass waltz / Find · Between two blankets / Find · The long lunch / Find · The moving mountain / Find · A minute out of phase
 - [Little Wild • Spring Seed press](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=keepsake) · Stamp Spring Seed
 - [Adventure Club • Trail Map](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=trailmap) · Stamp High Camp / Pull the blue river zipper / Unfold the cobalt map / Slide the field card

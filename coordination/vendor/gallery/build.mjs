@@ -86,6 +86,8 @@ const rooms = [
   ['treats','Sweets and crisps','Pull a ribbon roll out of the big lime mouth. Follow the gold tickets to four more tiny working samples.'],
   ['frostbox','Ghost Cream','Turn the center sample through four flavors. Try the little green terminal to pay for your basket.'],
   ['curiopacks','Cabinet 13','Spring a claw, complete a pixel heart and compare a mystery pouch with the same toy in a clear blister.'],
+  ['workshop','The hidden workshop','An amber trail threads between the mine cart and a tiny copy of the workshop. Four glowing panes mark the way in.'],
+  ['riftwick','Riftwick','Four amber eyes and a star key rise on a copper spring. The dials below the locksmith open the heart of the mountain.'],
   ['reelroom','Rooms on a Reel','Turn two brass wheels to match a miniature chair to the world outside its window.'],
   ['keepsake','Nine Worlds','A brass crank curls around a spring-loaded seed. Eight more presses hide on shop counters across the store.'],
   ['finders','Finders and Keepers','Lift the lens and find nine missing objects. Each one lights a token beneath the book.'],

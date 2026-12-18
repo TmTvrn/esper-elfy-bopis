@@ -283,6 +283,18 @@ At the same counter, lift the lid on Embercup, add a drop of Brightseed, pull th
 
 ![Turn two brass wheels to match a miniature chair to the world outside its window.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/reelroom.webp)
 
+## Walk through a seam in the mountain
+
+[Visit The hidden workshop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=workshop). Follow the path beside Deep Glow. At the left recess press **E** to load the mine cart. Lift the shutter on the right to find a miniature of the locksmith. Continue through the gate to see the full figure. [Cart and crystal](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/workshop-mine.webp) · [Shutter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/workshop-latch.webp) · [Inside](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/workshop-mini.webp) · [Floor plan](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/workshop-plan.webp).
+
+![An amber trail threads between the mine cart and a tiny copy of the workshop. Four glowing panes mark the way in.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/workshop.webp)
+
+## Release the four catches
+
+[Visit Riftwick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=riftwick). Use **E** on the figure for a closer look. Turn the tools with keys **1–4**. Each turn moves its neighbor back one click. Align all four diamonds at twelve to open a hidden scene. The four boxes below, $32 each, share the key and coiled neck. [Play offline](riftwick/README.md) · [The lock](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/riftwick-play.webp) · [Window boxes](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/riftwick-box.webp) · [Printed tools](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/riftwick-tools.webp).
+
+![Four amber eyes and a star key rise on a copper spring. The dials below the locksmith open the heart of the mountain.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/riftwick.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

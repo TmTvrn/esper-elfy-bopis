@@ -78,6 +78,7 @@ curiopacks	Cabinet 13 • The curio counter	The Loop	rotten-cherry-arcade-myster
 lockworks	Puzzle Palace • Three little locks	The Attic	matts-latch-hideout	Latch Pocket Hideout	26	2	1	52	studies/matts-latch-hideout	id		floor/lockworks-feature.js	floor/lockworks-live.js
 lockworks	Puzzle Palace • Three little locks	The Attic	sector-13-puzzle-vault	Sector 13	24	2	1	48	retail/sector-13-puzzle-vault	id		floor/lockworks-feature.js	floor/lockworks-live.js
 lockworks	Puzzle Palace • Three little locks	The Attic	renewal-portal	Renewal Turn Gate	32	2	1	64	toys/renewal-portal	id		floor/lockworks-feature.js	floor/lockworks-live.js
+riftwick	Starstone • Riftwick	The Station	riftwick-box	Riftwick	32	4	4	128				floor/riftwick-feature.js	floor/riftwick-live.js
 finders	Puzzle Palace • Finders and Keepers	The Attic	finders-and-keepers	Finders and Keepers	14	4	1	56				floor/finders-feature.js	floor/finders-live.js
 trailmap	Adventure Club • Trail Map	The Loop	ravine-club-trail-pack	Canyon Daypack	29	4	1	116	gear/ravine-club-trail-pack	job		floor/trailmap-feature.js	floor/trailmap-live.js
 trailmap	Adventure Club • Trail Map	The Loop	field-office-press-pocket-guide	Vitreel Guide	8	8	1	64	studies/field-office-press-pocket-guide	job		floor/trailmap-feature.js	floor/trailmap-live.js

@@ -4,6 +4,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
 import {companionCasts} from '../floor/companion-casts.js'
 import {files as huntFiles} from '../floor/finders-pages.js'
+import {files as workshopFiles} from '../floor/riftwick-lock.js'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved,studyPath} from '../floor/cabinet-casts.js'
@@ -137,8 +138,10 @@ vendorFiles.add(vendorPrint('sky-nectar'))
 vendorFiles.add(vendorPrint('night-labels'))
 vendorFiles.add(vendorPrint('keepsakes'))
 vendorFiles.add(vendorPrint('keepsake-scenes'))
+for(const sheet of [...workshopFiles,'bench'])vendorFiles.add(vendorPrint('riftwick/'+sheet))
 for(const sheet of ['windows','textiles','shelf'])vendorFiles.add(vendorPrint('reelroom/'+sheet))
 for(const key of huntFiles)vendorFiles.add(vendorPrint('finders/'+key))
+vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/surfaces/workshop-threshold/plate-game.webp')
 vendorFiles.add(vendorPrint('rideprints'))
 vendorFiles.add(vendorPrint('first-play'))
 jobFace('studies__gritvow-plate')
