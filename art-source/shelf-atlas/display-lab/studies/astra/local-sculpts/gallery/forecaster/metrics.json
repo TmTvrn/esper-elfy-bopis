@@ -1,0 +1,110 @@
+{
+  "id": "forecaster",
+  "gallery": 312,
+  "name": "Forecaster",
+  "square": "casting/refs/forecaster.jpg",
+  "referenceSHA256": "de05fb96d611e135b2a065ba3cf727c6947d708d1150eb5fddb476a89e32d4ae",
+  "nodes": [
+    {
+      "name": "forecaster",
+      "mesh": 0,
+      "extras": {
+        "model": "forecaster",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "forecaster_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "forecaster",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 1597,
+    "triangles": 1330,
+    "bounds": [
+      [
+        -13312,
+        0,
+        -5853
+      ],
+      [
+        13312,
+        32767,
+        5853
+      ]
+    ],
+    "dimensions": [
+      0.8125248,
+      1.0,
+      0.35724967
+    ],
+    "opaque": 1182,
+    "glass": 148,
+    "pack": "attic.glb",
+    "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c"
+  },
+  "study": {
+    "vertices": 4465,
+    "triangles": 2901,
+    "bounds": [
+      [
+        -13312,
+        0,
+        -5853
+      ],
+      [
+        13312,
+        32767,
+        5853
+      ]
+    ],
+    "dimensions": [
+      0.8125248,
+      1.0,
+      0.35724967
+    ],
+    "opaque": 2653,
+    "glass": 248,
+    "sha256": "1b16f72b30ac296ad5e186e2a4789482f7a38d80bfd25ace4019a8318414e6ea",
+    "bytes": 72724,
+    "glassAlphaRange": [
+      12,
+      173
+    ],
+    "layerBounds": [
+      [
+        [
+          -13312,
+          0,
+          -4585
+        ],
+        [
+          13312,
+          31632,
+          5853
+        ]
+      ],
+      [
+        [
+          -6830,
+          22534,
+          -5853
+        ],
+        [
+          3794,
+          32767,
+          5849
+        ]
+      ]
+    ]
+  },
+  "studio": "choir=1",
+  "maxM": 0.523,
+  "transform": "identity"
+}
