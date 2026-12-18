@@ -1,0 +1,97 @@
+{
+  "id": "the_soak_3d",
+  "name": "The Soak",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "bopis": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "sparky": "1dd77aad23fea1ed9ddec803657d06332779880f",
+  "nodes": [
+    {
+      "name": "the_soak_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "the_soak_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "the_soak_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "the_soak_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.4229560228278451
+    ],
+    "max": [
+      0.500015259254738,
+      0.5285805841242713,
+      0.4229560228278451
+    ],
+    "dimensions": [
+      1,
+      0.5285805841242713,
+      0.8459120456556902
+    ]
+  },
+  "sourcePose": {
+    "t": 0,
+    "drip": 0,
+    "wob": 0.05,
+    "H": 40,
+    "R": 37,
+    "lean": -1.7798373876248845,
+    "mouth": 0.2370633909777092,
+    "eyes": "open",
+    "bubbles": 1,
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -44.01327823567734,
+      -0.8095825513344188,
+      -36.79705383513738
+    ],
+    "hi": [
+      43.15548279198047,
+      45.26591595001972,
+      36.93793005399104
+    ],
+    "origin": [
+      -0.4288977218484362,
+      -0.8095825513344188,
+      0.07043810942682782
+    ],
+    "scale": 87.16876102765781
+  },
+  "original": {
+    "sha256": "23e06176e8044656e4b7201c7540bcd6cccaf17a876e41b7b6aabef2c4299dcf",
+    "bytes": 75796,
+    "vertices": 3874,
+    "triangles": 4587,
+    "shellTriangles": 1062
+  },
+  "full": {
+    "sha256": "779651bd7619e2900de0b644db8aba0ae63655281d9b0c48531cd535aa14e7f6",
+    "bytes": 227584,
+    "vertices": 12367,
+    "triangles": 12893,
+    "shellTriangles": 6189
+  },
+  "shelf": {
+    "sha256": "f0c978efd4f33071e16823e884e3622032d7a756e44a0f36a635456732fbcb95",
+    "bytes": 135588,
+    "vertices": 7237,
+    "triangles": 7821
+  },
+  "motion": "The sprite changes its lean, wobble, mouth, drips and bubbles. The toy stays inside the body. Rotate the two nodes together. The toy and bubbles are frozen in the display pose, and the near highlight may cross them during pickup.",
+  "patch": "Reversing the opaque inner wall lets the near side reveal the toy. The skin includes its original tone shifts. Both button eyes and the main pupils and highlights, smile and seven bubbles return. Coarser sampling of the eyes, gloss and smile saves triangles on the shelf."
+}
