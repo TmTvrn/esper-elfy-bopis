@@ -8,7 +8,8 @@ import {castContacts} from './cast-contacts.mjs'
 // Vitreel has seven floating shards. The two halves of Mab's tooth ring
 // hover above her finger. Lux has an inner laser triangle, Roe has seven
 // floating marbles and Tundra Belle carries four suspended ice flowers.
-const expected={vitreel:8,mab_milktooth:3,orbit_raver:2,roe:8,tundra_belle:5}
+// Lank levitates a stone. Calla suspends three glazed eyes above one palm.
+const expected={vitreel:8,mab_milktooth:3,orbit_raver:2,roe:8,tundra_belle:5,lank:2,calla_stare:4}
 function checkStudy(id,file){
   const assemblies=expected[id]??1
   const emissive=!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)

@@ -23,7 +23,8 @@ hook.deregister()
 
 const matron='matron_clutch'
 const hashes={
-  matron_clutch:'2d6ac6ce5b21f8b2',dame_pitch:'a1bed7d11ac60cd5',granny_tatter:'38ea9c77dfd333ff'
+  matron_clutch:'2d6ac6ce5b21f8b2',dame_pitch:'a1bed7d11ac60cd5',granny_tatter:'38ea9c77dfd333ff',
+  lank:'99c4ee8d3e342c3e',madam_lining:'929bb9f0359bac6b',murmur:'a43f578e62e7c91a',calla_stare:'68bc4a59ed94c0d1'
 }
 const {accents}=buildFloor()
 const bytes=readFileSync(new URL('../scenery/loop.glb',import.meta.url))
@@ -91,7 +92,7 @@ for(const id of Object.keys(hashes))test(id+' stands on the rim with clear shoul
   }
   const raw=source.pos.map(v=>new T.Vector3(...v)),fitted=vertices(g)
   // The floating knitter has a single stitch on the rim and both slippers
-  // aloft. Keep the standard minimum for the other two figures.
+  // aloft. Keep the standard minimum for the other figures.
   const mount=id==='granny_tatter'?{minimumAnchors:1}:{}
   for(const points of [raw,fitted])await checkMounts(id,'loop',{points,indices:source.indices,includeGlass:true},mount)
   const {size,offset,depth,yaw}=carton(id)
@@ -102,6 +103,48 @@ for(const id of Object.keys(hashes))test(id+' stands on the rim with clear shoul
     t.diagnostic(edition+' window clearance '+(gap*1000).toFixed(1)+' mm')
     assert.ok(gap>.025&&box.min.z>-.56)
     assert.ok(box.max.x<.245&&box.min.x>-.245)
+  }
+  // Require a clear band of background between the upturned hand
+  // and each of the floating pieces, along the local slope of the hand.
+  function airGap([start,end],[first,last],slope){
+    const view=new T.Euler(.105,-.31,0)
+    const axis=new T.Vector3(Math.sin(slope),Math.cos(slope),0)
+    const project=(a,b)=>Array.from(g.index.array.subarray(3*a,3*b),i=>fitted[i].clone().applyEuler(view).dot(axis))
+    assert.ok(Math.min(...project(start,end))-Math.max(...project(first,last))>.01)
+  }
+  if(id==='lank'){
+    assert.equal(g.index.count,5912*3)
+    const ribs=Array.from({length:5},(_,i)=>[2328+30*i,2358+30*i])
+    const pores=Array.from({length:3},(_,i)=>[4592+24*i,4616+24*i])
+    details(id,g,[[4116,4152],[4444,4480],...pores,[4664,4694],[4694,4704],...ribs,
+      [3170,3270],[5384,5912],[1420,1520],[2044,2144]])
+    airGap([5384,5912],[3170,3648],-.25)
+  }
+  if(id==='madam_lining'){
+    assert.equal(g.index.count,8814*3)
+    // The twelfth lining stone hangs from the opposite glove.
+    const eyes=[2644,2884,3124,3364,3744,3984,4224,4464,4704,4944,5184].map(i=>[i,i+100])
+    const fingers=Array.from({length:4},(_,i)=>[5456+30*i,5486+30*i])
+    details(id,g,[[7616,7760],[7918,8062],...fingers,[3484,3516],...eyes,[6308,6328],[6458,6558]])
+  }
+  if(id==='murmur'){
+    assert.equal(g.index.count,3*(2518+110*6))
+    const fingers=Array.from({length:4},(_,i)=>[2238+70*i,2308+70*i])
+    const grains=[2536,2566,2626,2674,2764,2866,2926,2956,3070,3166].map(i=>[i,i+6])
+    details(id,g,[[1798,1834],[1882,1918],[2058,2168],...fingers,...grains,[146,210],[470,534]])
+    for(const points of [raw,fitted]){
+      assert.ok(g.index.array.subarray(146*3,210*3).some(i=>Math.abs(points[i].y)<1e-6))
+      assert.ok(g.index.array.subarray(470*3,534*3).every(i=>points[i].y>.05))
+    }
+  }
+  if(id==='calla_stare'){
+    assert.equal(g.index.count,5272*3)
+    const glints=Array.from({length:5},(_,i)=>[596+78*i,612+78*i])
+    const fingers=Array.from({length:4},(_,i)=>[2368+20*i,2388+20*i])
+    const face=Array.from({length:8},(_,i)=>[3750+124*i,3814+124*i])
+    details(id,g,[...face,[4742,4806],[4806,4870],...glints,[2024,2048],...fingers,
+      [4870,4934],[4994,5058],[5118,5182]])
+    for(const [start,slope] of [[4870,.4],[4994,.15],[5118,.7]])airGap([start,start+124],[2640,2844],slope)
   }
   if(id===matron){
     assert.equal(size,.475)

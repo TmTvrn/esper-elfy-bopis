@@ -154,7 +154,11 @@ export const vendorSculpts16=sculpts([
 export const localSculpts={
   matron_clutch:'astra/local-sculpts/matron_clutch/matron_clutch.glb',
   dame_pitch:'astra/local-sculpts/dame_pitch/dame_pitch.glb',
-  granny_tatter:'astra/local-sculpts/granny_tatter/granny_tatter.glb'
+  granny_tatter:'astra/local-sculpts/granny_tatter/granny_tatter.glb',
+  lank:'astra/local-sculpts/lank/lank.glb',
+  madam_lining:'astra/local-sculpts/madam_lining/madam_lining.glb',
+  murmur:'astra/local-sculpts/murmur/murmur.glb',
+  calla_stare:'astra/local-sculpts/calla_stare/calla_stare.glb'
 }
 
 export const vendors={

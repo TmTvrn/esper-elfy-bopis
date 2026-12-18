@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 96 | 156 | 93 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 96 | 160 | 89 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 5 | 73 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 96 | 161 | 175 | 22 | 671 | 66 | 735 |
+| All | 454 | 96 | 165 | 171 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -31,6 +31,8 @@ Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies
 - Wheelward at [optics](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=optics&toy=wheelward) · [wheelward.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wheelward/wheelward.glb)
 - Festival Herald at [prize-acts](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=festival_herald) · [festival_herald.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/festival_herald/festival_herald.glb)
 - Encore at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=encore) · [encore.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/encore/encore.glb)
+- Hushblade at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=hushblade) · [hushblade.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hushblade/hushblade.glb)
+- Ossuary Vane at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=ossuary_vane) · [ossuary_vane.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ossuary_vane/ossuary_vane.glb)
 - Tollmother Gong at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=tollmother_gong) · [tollmother_gong.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb)
 - Lantern Vow at [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=lantern_vow) · [lantern_vow.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb)
 - Deepvein Kol at [minerals](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=minerals&toy=deepvein_kol) · [deepvein_kol.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb)
@@ -39,10 +41,7 @@ Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies
 - Whorl Soot at [prize-acts](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=whorl_soot) · [whorl_soot.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb)
 - Lintel Ajar at [starclock](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=starclock&toy=lintel_ajar) · [lintel_ajar.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lintel_ajar/lintel_ajar.glb)
 - Tithe Magnate at [guild](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=guild&toy=tithe_magnate) · [tithe_magnate.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tithe_magnate/tithe_magnate.glb)
-- Lank at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=lank) · [lank.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/lank/lank.glb)
-- Madam Lining at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=madam_lining) · [madam_lining.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/madam_lining/madam_lining.glb)
-- Murmur at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=murmur) · [murmur.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/murmur/murmur.glb)
-- Calla Stare at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=calla_stare) · [calla_stare.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/calla_stare/calla_stare.glb)
+- Pell Gutterlight at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=pell_gutterlight) · [pell_gutterlight.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/pell_gutterlight/pell_gutterlight.glb)
 
 ## Next display candidates
 

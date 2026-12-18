@@ -223,8 +223,191 @@ function granny(g,m){
   `)
 }
 
+// All four share the same cabinet lights. The enamel attribute chooses
+// cloth, mustard, porcelain, moss, ink, catchlight, ore, gold, periwinkle,
+// wine, iris, grains, amber, celadon, coral, leather or glazed eyes.
+// All four share the same cabinet lights. The enamel attribute chooses
+// cloth, mustard, porcelain, moss, ink, catchlight, ore, gold, periwinkle,
+// wine, iris, grains, amber, celadon, coral, leather or glazed eyes.
+function lank({piece,turn}){
+  piece(0,508,2)
+  piece(508,920,9)
+  piece(920,2168,1)
+  piece(1420,1520,3)
+  piece(2044,2144,3)
+  piece(2280,2568,3)
+  piece(2568,2648,2)
+  piece(2648,2756,1)
+  piece(2828,3648,3)
+  piece(3116,3170,9)
+  piece(3648,4784,3)
+  for(const start of [3936,4264]){
+    piece(start,start+132,5)
+    piece(start+132,start+180,1)
+    piece(start+180,start+216,6)
+    piece(start+216,start+272,4)
+  }
+  piece(4592,4704,5)
+  piece(4784,5384,4)
+  piece(5384,5912,7)
+  // Preserve a sliver of air under the ore. The elbow swing carries
+  // all five fingers in one piece. The stone rolls on its own axis.
+  const stone=pivot(.25,.728,.121,new Matrix4().makeRotationY(-.604).multiply(new Matrix4().makeRotationX(-.256)))
+  turn(5384,5912,new Matrix4().makeTranslation(-.01,.052,.013).multiply(stone))
+  turn(2828,3648,pivot(-.136,.6,.065,new Matrix4().makeRotationZ(.065)))
+  turn(3648,5384,pivot(-.009,.902,-.044,new Matrix4().makeRotationZ(.209).multiply(new Matrix4().makeRotationY(.151))))
+  turn(1420,1544,pivot(-.339,.068,.043,new Matrix4().makeRotationY(-.189)))
+  return [.282,1.58,1.67,1.86]
+}
+
+function lining({piece,turn}){
+  piece(0,350,10)
+  piece(350,638,8)
+  piece(638,942,5)
+  piece(942,1824,1)
+  piece(1824,2048,2)
+  piece(2048,2524,1)
+  // One bare ring in the second row matches the pendant at the glove.
+  for(const start of [2524,2764,3004,3244,3484,3624,3864,4104,4344,4584,4824,5064]){
+    piece(start,start+32,5)
+    piece(start+32,start+120,8)
+    if(start!==3484)piece(start+120,start+220,17)
+    const pin=start+(start===3484 ? 120 : 220)
+    piece(pin,pin+20,8)
+  }
+  piece(5304,6058,1)
+  piece(6058,6308,9)
+  piece(6308,6458,8)
+  piece(6458,6558,17)
+  piece(6558,6946,1)
+  piece(6946,7506,11)
+  piece(7506,8110,17)
+  piece(8110,8318,5)
+  piece(8318,8358,10)
+  piece(8358,8814,5)
+  turn(1600,5304,pivot(.021,.596,-.038,new Matrix4().makeRotationY(-.099)))
+  turn(5304,5576,pivot(.147,.792,-.021,new Matrix4().makeRotationY(-.099)))
+  turn(5576,6558,pivot(-.237,.739,.056,new Matrix4().makeRotationZ(-.087).multiply(new Matrix4().makeRotationY(-.122))))
+  turn(6946,8814,pivot(-.051,.869,.154,new Matrix4().makeRotationZ(-.08).multiply(new Matrix4().makeRotationY(.116))))
+  return [.065,1.92,1.83,2.03]
+}
+
+function murmur({piece,turn}){
+  piece(0,648,1)
+  for(const start of [234,558])piece(start,start+90,8)
+  piece(648,1274,2)
+  piece(872,1092,1)
+  piece(1092,1124,8)
+  piece(1274,1462,3)
+  piece(1462,3178,12)
+  piece(1750,1918,13)
+  // The first 25 grains belong to the hood. Each of the other 85
+  // stays embedded in the arm or one of the five reaching fingers.
+  for(let j=2518;j<3178;j+=18)piece(j,j+6,4)
+  const look=pivot(.252,.836,-.102,new Matrix4().makeRotationX(.125).multiply(new Matrix4().makeRotationY(.197)))
+  const reach=pivot(.064,.752,-.078,new Matrix4().makeRotationZ(-.157).multiply(new Matrix4().makeRotationX(-.202)))
+  turn(1462,1918,look)
+  turn(2518,2668,look)
+  turn(1918,2518,reach)
+  turn(2668,3178,reach)
+  turn(414,648,pivot(.249,.26,-.224,new Matrix4().makeRotationY(.212)))
+  return [.195,1.86,1.84,1.92]
+}
+
+function calla({piece,turn}){
+  piece(0,438,1)
+  piece(438,534,3)
+  for(let j=534;j<924;j+=78){
+    piece(j,j+20,8)
+    piece(j+20,j+62,10)
+    piece(j+62,j+78,6)
+  }
+  piece(924,1792,5)
+  piece(1062,1146,10)
+  piece(1496,1580,10)
+  piece(1792,1856,10)
+  piece(1856,2024,16)
+  piece(2024,2152,8)
+  piece(2152,2272,1)
+  piece(2272,2468,14)
+  piece(2468,2576,1)
+  piece(2576,3078,14)
+  piece(3078,3750,15)
+  piece(3750,5242,17)
+  piece(5242,5272,5)
+  turn(1792,2468,pivot(.092,.672,.03,new Matrix4().makeRotationZ(.113).multiply(new Matrix4().makeRotationY(.179))))
+  const palm=pivot(-.041,.729,.028,new Matrix4().makeRotationZ(-.131).multiply(new Matrix4().makeRotationY(.187)))
+  turn(2468,2844,palm)
+  turn(4870,5242,palm)
+  const head=pivot(.023,.823,.016,new Matrix4().makeRotationZ(.125).multiply(new Matrix4().makeRotationY(-.144)))
+  turn(2898,4806,head)
+  turn(4806,4870,new Matrix4().makeTranslation(0,.006,.006).multiply(head))
+  turn(5242,5272,head)
+  turn(1146,1358,pivot(-.045,.065,-.029,new Matrix4().makeRotationY(-.174)))
+  return [.443,1.86,1.91,1.98]
+}
+
+const cabinetFinishes={lank,madam_lining:lining,murmur,calla_stare:calla}
+function cabinetFigure(id,g,m){
+  const surface=surfaces(g),{p,n,tags,paint}=surface
+  const [angle,red,green,blue]=cabinetFinishes[id](surface)
+  point(g,angle)
+  for(let i=0;i<p.count;i++){
+    const key=.77+.59*Math.max(0,n.getY(i)-.43*n.getX(i)+.34*n.getZ(i))
+    paint.setXYZ(i,key*red,key*green,key*blue)
+  }
+  applyFinish(g,m,tags,paint,'cabinet-porcelain',`
+      float sky=smoothstep(.27,.94,ray.y);
+      float bar=1.-smoothstep(.021,.16,abs(ray.y+.35));
+      float rim=pow(1.-clamp(dot(sight,nonPerturbedNormal),0.,1.),2.);
+      float pearl=pow(max(0.,dot(nonPerturbedNormal,normalize(vec3(-.38,.44,.814)))),28.);
+      float front=dot(nonPerturbedNormal,normalize(vec3(-.32,.57,.76)))*.47+.52;
+      float glint=.306*sky+.68*pearl+.21*bar+.212*rim;
+      vec3 gauze=.17+.83*smoothstep(vec3(.018),vec3(.256),diffuseColor.rgb);
+      if(finish<1.5){
+        outgoingLight=pow(max(outgoingLight,vec3(0.)),vec3(.841))
+          +vec3(.34,.257,.399)*(.048*front+.21*rim+.164*sky);
+      }else if(finish<2.5){
+        outgoingLight=outgoingLight*vec3(1.09,1.12,1.01)+vec3(1.,.61,.099)*(.075*front+.244*glint);
+      }else if(finish<3.5){
+        outgoingLight+=vec3(.92,.934,1.)*(.047*front+.285*glint);
+      }else if(finish<4.5){
+        outgoingLight+=vec3(.144,.24,.228)*(.11*front+.44*glint);
+      }else if(finish<5.5){
+        outgoingLight=outgoingLight*.71+vec3(.49,.329,.492)*(.023*front+.48*glint);
+      }else if(finish<6.5){
+        outgoingLight+=vec3(1.,.927,.841)*(.43+.54*glint);
+      }else if(finish<7.5){
+        float copper=1.-smoothstep(.022,.204,abs(ray.x+.446*ray.y+.367));
+        outgoingLight+=vec3(.78,.767,.81)*(.066*front+.234*sky+.445*pearl+.116*bar+.099*rim)
+          +vec3(1.,.59,.387)*.19*copper;
+      }else if(finish<8.5){
+        outgoingLight=outgoingLight*.73+vec3(1.,.58,.142)*(.053+.123*front+.74*glint);
+      }else if(finish<9.5){
+        outgoingLight+=vec3(.3,.312,.62)*(.164*front+.36*glint);
+      }else if(finish<10.5){
+        outgoingLight=outgoingLight*vec3(1.16,.87,.92)+vec3(.793,.112,.211)*(.087*front+.51*glint);
+      }else if(finish<11.5){
+        outgoingLight+=vec3(.483,.314,.678)*(.185*front+.458*glint);
+      }else if(finish<12.5){
+        outgoingLight+=vec3(.291,.217,.368)*(.033*front+.229*rim+.166*sky+.207*pearl);
+      }else if(finish<13.5){
+        outgoingLight+=vec3(1.,.466,.053)*(.32+.61*glint)+totalEmissiveRadiance*.91;
+      }else if(finish<14.5){
+        outgoingLight=outgoingLight*.88+vec3(.529,.872,.923)*(.105*front+.591*glint);
+      }else if(finish<15.5){
+        outgoingLight=outgoingLight*vec3(1.09,.91,.94)+vec3(.943,.302,.278)*(.081*front+.391*glint);
+      }else if(finish<16.5){
+        outgoingLight+=vec3(.48,.16,.11)*(.052*front+.192*glint);
+      }else{
+        outgoingLight=outgoingLight*vec3(1.31,1.14,1.16)+gauze*vec3(.853,.69,.534)*(.138*front+.741*glint);
+      }
+  `)
+}
+
 export function finishLocalSculpt(id,g,m){
   if(id==='matron_clutch')matron(g,m)
   if(id==='dame_pitch')dame(g,m)
   if(id==='granny_tatter')granny(g,m)
+  if(Object.hasOwn(cabinetFinishes,id))cabinetFigure(id,g,m)
 }

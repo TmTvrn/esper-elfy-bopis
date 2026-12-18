@@ -159,6 +159,7 @@ const fifthBounds={
 }
 const vendorBounds={
   matron_clutch:[1,.940,.677],dame_pitch:[.925,1,.319],granny_tatter:[.799,1,.489],
+  lank:[.878,1,.349],madam_lining:[.932,1,.560],murmur:[.762,1,.820],calla_stare:[.376,1,.352],
   magma_boulder:[.951,1,.913],thermal_brute:[.788,.852,1],flask_imp:[.705,1,.607],
   maw_chest:[1,.969,.745],drip_harpist:[.867,1,.596],prism_titan:[.992,1,.439],
   orbitot:[.848,1,.700],
@@ -305,7 +306,7 @@ for(const [i,[name,edition]] of editions.entries()){
       const {groups,crossings}=castContacts(model)
       assert.deepEqual(crossings,[])
       assert.equal(groups.length,({
-        orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6,
+        orbit_raver:2,roe:8,tundra_belle:5,lank:2,calla_stare:4,chrome_splat:6,
         mercury_juggler:9,bubble_wisp:4,tide_reeler:10,spore_piper:13,tar_glutton:8,arc_welder:10
       })[id]??1)
     }

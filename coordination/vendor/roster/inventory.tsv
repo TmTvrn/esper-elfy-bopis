@@ -223,12 +223,12 @@ kindlejaw	Kindlejaw	462	Gallery	GLB	in use	forge	1	0	1	0.449	forge=1	casting/ref
 brother_null	Brother Null	463	Gallery	packed	Gallery 251+	guild	1	0	1	0.414	guild=1	casting/refs/brother_null.jpg	scenery/station.glb					scenery/station.glb	4776	0
 encore	Encore	464	Gallery	packed	review study	choir	1	0	1	0.771	choir=1	casting/refs/encore.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/encore/encore.glb	2252		scenery/station.glb	5197	0
 doctor_suture	Doctor Suture	466	Gallery	reserve	reserve		0	0	0	0		casting/refs/doctor_suture.jpg							0	0
-hushblade	Hushblade	467	Gallery	packed	Gallery 251+	heroes	1	0	1	0.531	heroes=1	casting/refs/hushblade.jpg	scenery/loop.glb					scenery/loop.glb	4974	0
+hushblade	Hushblade	467	Gallery	packed	review study	heroes	1	0	1	0.531	heroes=1	casting/refs/hushblade.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/hushblade/hushblade.glb	1872		scenery/loop.glb	4974	0
 aegis_maru	Aegis Maru	468	Gallery	custom	in use	abyss	2	0	2	1.035	abyss=2	casting/refs/aegis_maru.jpg	floor/aegis-maru-cast.js					scenery/loop.glb	10636	0
 lucky_sevenfold	Lucky Sevenfold	469	Gallery	custom	in use	vaultgame	1	0	1	1.117	vaultgame=1	casting/refs/lucky_sevenfold.jpg	floor/lucky-sevenfold-cast.js					scenery/attic.glb	5584	0
 mountain_pell	Mountain Pell	470	Gallery	custom	in use	thimble	2	0	2	1.219	thimble=2	casting/refs/mountain_pell.jpg	floor/mountain-pell-cast.js					scenery/attic.glb	9120	0
 mimeograph	Mimeograph	472	Gallery	GLB	in use	curios	1	0	1	0.547	curios=1	casting/refs/mimeograph.jpg	studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb	2300				scenery/loop.glb	8020	0
-ossuary_vane	Ossuary Vane	473	Gallery	packed	Gallery 251+	heroes	1	0	1	0.539	heroes=1	casting/refs/ossuary_vane.jpg	scenery/loop.glb					scenery/loop.glb	5180	0
+ossuary_vane	Ossuary Vane	473	Gallery	packed	review study	heroes	1	0	1	0.539	heroes=1	casting/refs/ossuary_vane.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/ossuary_vane/ossuary_vane.glb	2208		scenery/loop.glb	5180	0
 thunder_yob	Thunder Yob	474	Gallery	GLB	in use	choir	1	0	1	0.557	choir=1	casting/refs/thunder_yob.jpg	studies/neon/vendor-art/sculpts/thunder_yob/thunder_yob.glb	2308				scenery/attic.glb	6823	0
 gorm_the_guzzler	Gorm the Guzzler	476	Gallery	GLB	in use	ring	2	0	2	0.703	ring=2	casting/refs/gorm_the_guzzler.jpg	studies/neon/vendor-art/sculpts/gorm_the_guzzler/gorm_the_guzzler.glb	1980				scenery/loop.glb	6417	0
 dozer	Dozer	477	Gallery	packed	Gallery 251+	patchwork	1	1	2	0.801	patchwork=1,front42=1	casting/refs/dozer.jpg	scenery/attic.glb					scenery/attic.glb	6006	1
@@ -286,7 +286,7 @@ abbess_sere	Abbess Sere	590	Gallery	packed	Gallery 251+	market	1	0	1	0.877	marke
 lord_gullet	Lord Gullet	592	Gallery	GLB	in use	ring	2	0	2	0.883	ring=2	casting/refs/lord_gullet.jpg	studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008				scenery/loop.glb	7254	0
 hush_behind	Hush-Behind	597	Gallery	GLB	in use	market	1	0	1	1.671	market=1	casting/refs/hush_behind.jpg	studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb	5108				scenery/attic.glb	15679	0
 tessel_morrow	Tessel Morrow	610	Gallery	packed	Gallery 251+	heroes	1	0	1	0.547	heroes=1	casting/refs/tessel_morrow.jpg	scenery/loop.glb					scenery/loop.glb	4912	0
-pell_gutterlight	Pell Gutterlight	611	Gallery	packed	Gallery 251+	heroes	1	0	1	0.542	heroes=1	casting/refs/pell_gutterlight.jpg	scenery/loop.glb					scenery/loop.glb	4992	0
+pell_gutterlight	Pell Gutterlight	611	Gallery	packed	review study	heroes	1	0	1	0.542	heroes=1	casting/refs/pell_gutterlight.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/pell_gutterlight/pell_gutterlight.glb	1784		scenery/loop.glb	4992	0
 valet_sine	Valet Sine	629	Gallery	custom	in use	dollhouse	2	0	2	1.194	dollhouse=2	casting/refs/valet_sine.jpg	floor/valet-sine-cast.js					scenery/attic.glb	2187	0
 hypnia_lull	Hypnia Lull	639	Gallery	packed	Gallery 251+	dollhouse	2	0	2	0.884	dollhouse=2	casting/refs/hypnia_lull.jpg	scenery/attic.glb					scenery/attic.glb	5550	1
 lady_aloft	Lady Aloft	655	Gallery	custom	in use	dollhouse	2	0	2	1.469	dollhouse=2	casting/refs/lady_aloft.jpg	floor/lady-aloft-cast.js					scenery/attic.glb	4940	0
@@ -308,10 +308,10 @@ mab_milktooth	Mab Milktooth	698	Gallery	GLB	in use	cabinet	2	0	2	1.13	cabinet=2	
 matron_clutch	Matron Clutch	701	Gallery	GLB	in use	cabinet	1	0	1	0.475	cabinet=1	casting/refs/matron_clutch.jpg	studies/astra/local-sculpts/matron_clutch/matron_clutch.glb	11046				scenery/loop.glb	11212	1
 dame_pitch	Dame Pitch	705	Gallery	GLB	in use	cabinet	1	0	1	0.481	cabinet=1	casting/refs/dame_pitch.jpg	studies/astra/local-sculpts/dame_pitch/dame_pitch.glb	10370				scenery/loop.glb	10488	0
 granny_tatter	Granny Tatter	711	Gallery	GLB	in use	cabinet	1	0	1	0.475	cabinet=1	casting/refs/granny_tatter.jpg	studies/astra/local-sculpts/granny_tatter/granny_tatter.glb	5782				scenery/loop.glb	5959	0
-lank	Lank	714	Gallery	packed	review study	cabinet	1	0	1	0.407	cabinet=1	casting/refs/lank.jpg	scenery/loop.glb		studies/astra/local-sculpts/lank/lank.glb	5912		scenery/loop.glb	5945	0
-madam_lining	Madam Lining	717	Gallery	packed	review study	cabinet	1	0	1	0.481	cabinet=1	casting/refs/madam_lining.jpg	scenery/loop.glb		studies/astra/local-sculpts/madam_lining/madam_lining.glb	8814		scenery/loop.glb	8820	0
-murmur	Murmur	718	Gallery	packed	review study	cabinet	1	0	1	0.442	cabinet=1	casting/refs/murmur.jpg	scenery/loop.glb		studies/astra/local-sculpts/murmur/murmur.glb	3178		scenery/loop.glb	3230	0
-calla_stare	Calla Stare	719	Gallery	packed	review study	cabinet	1	0	1	0.407	cabinet=1	casting/refs/calla_stare.jpg	scenery/loop.glb		studies/astra/local-sculpts/calla_stare/calla_stare.glb	5272		scenery/loop.glb	5278	0
+lank	Lank	714	Gallery	GLB	in use	cabinet	1	0	1	0.407	cabinet=1	casting/refs/lank.jpg	studies/astra/local-sculpts/lank/lank.glb	5912				scenery/loop.glb	5945	0
+madam_lining	Madam Lining	717	Gallery	GLB	in use	cabinet	1	0	1	0.481	cabinet=1	casting/refs/madam_lining.jpg	studies/astra/local-sculpts/madam_lining/madam_lining.glb	8814				scenery/loop.glb	8820	0
+murmur	Murmur	718	Gallery	GLB	in use	cabinet	1	0	1	0.442	cabinet=1	casting/refs/murmur.jpg	studies/astra/local-sculpts/murmur/murmur.glb	3178				scenery/loop.glb	3230	0
+calla_stare	Calla Stare	719	Gallery	GLB	in use	cabinet	1	0	1	0.407	cabinet=1	casting/refs/calla_stare.jpg	studies/astra/local-sculpts/calla_stare/calla_stare.glb	5272				scenery/loop.glb	5278	0
 dewdrop_minnow	Dewdrop Minnow	720	Gallery	custom	in use	splash	5	0	5	1.221	splash=4,splashAisle=1	casting/refs/dewdrop_minnow.jpg	floor/dewdrop-minnow-cast.js					scenery/collectibles.glb	4848	0
 ember_wick	Ember Wick	721	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/ember_wick.jpg	floor/ember-wick-cast.js					scenery/attic.glb	8331	0
 opaline	Opaline	722	Gallery	custom	in use	charms	1	0	1	0.623	charms=1	casting/refs/opaline.jpg	floor/opaline-cast.js					scenery/attic.glb	4752	0
