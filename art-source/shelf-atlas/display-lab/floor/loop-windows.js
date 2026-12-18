@@ -293,9 +293,10 @@ export function oddWindow(kit){
   box(.514,.496,.241,.172,.707,.209,pool)
   box(.495,.517,.358,.059,.706,.051,sky)
   for(let i=0;i<3;i++)drum(.514,.269+i*.252,.258,.248,.068,.294,orange)
-  drum(-.188,.205,.328,.983,.089,.521,berry)
-  drum(-.188,.259,.328,.926,.023,.49,lime)
-  figure('rimebellow',-.22,.271,.333,.602,-.31)
+  // Extend the bright rim beneath the trumpet player's fingertips.
+  drum(-.188,.205,.35,.983,.089,.597,berry)
+  drum(-.188,.259,.35,.953,.024,.579,lime)
+  figure('rimebellow',-.284,.271,.362,.602,.438)
   for(const [u,h,d] of [[.157,.575,.102],[.261,.694,.15],[.149,.783,.082],[.348,.84,.069],[-.551,.687,.089]]){
     ball(u,h,.478,d,h>.7?lime:sky)
     ball(u-d*.16,h+d*.21,.478+d*.419,d*.221,milk)

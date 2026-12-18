@@ -243,10 +243,12 @@ export function softVinyl(kit){
 export function collectors(kit){
   for(const side of [-1,1]){
     const left=side<0,velvet='#9d1236',shade='#50102e',teal='#164859',glint='#fb635d'
-    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.619,.084,-side*.57)
+    // Set the sun stage farther back to clear the aisle with its wide apron.
+    const recess=left ? 0 : .14
+    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.619,.084-recess,-side*.57)
     const sky=left?'#3b2460':teal
-    kit.box(side*2.891,1.035,.173,.275,.094,.218,shade)
-    kit.box(side*2.931,2.453,.162,.208,.081,.106,brass)
+    kit.box(side*2.891,1.035,.173-recess,.275,.094,.218,shade)
+    kit.box(side*2.931,2.453,.162-recess,.208,.081,.106,brass)
     // Turned drops finish the underside like the bells of a fool's cap.
     put('spire',0,.914,.004,.681,.233,.384,velvet,PI)
     pad(0,.848,.004,.198,.037,.132,gold)
@@ -293,16 +295,18 @@ export function collectors(kit){
     logo('cabinet',0,2.483,.125,.594,.207)
     if(left){
       pad(0,1.326,.075,.38,.114,.263,brass)
-      pad(0,1.385,.075,.416,.03,.285,gold)
-      figure('stitchmirth',-.017,1.4,.108,.611,-.127)
+      // Move the ruff and striped breeches clear of the left tassel.
+      pad(0,1.385,.079,.451,.03,.33,gold)
+      figure('stitchmirth',.005,1.4,.133,.611,-.127)
     }else{
       pad(0,1.377,.049,.431,.216,.33,shade)
       for(let i=-2;i<=2;i++){
         const a=i*.543
         put('gem',.207*sin(a),1.374,.056+.161*cos(a),.067,.139,.023,i%2?scarlet:gold,0,a)
       }
-      pad(0,1.482,.049,.48,.037,.361,gold)
-      figure('lurkgrin',0,1.501,.117,.526,-.13)
+      // The crouched figure rests on its hands as well as its feet.
+      box(0,1.482,.19,.59,.038,.438,gold)
+      figure('lurkgrin',0,1.501,.156,.526,-.13)
     }
   }
 }

@@ -130,10 +130,11 @@ export function videoGames(kit){
         box(j*r*cos(a),2.102+r*sin(a),-.026,2*r,.021,.315,i===0?leather:i===1?pages:cream,0,0,j*a)
       }
     }
-    // The raised seal keeps both bosses above the turned pages.
-    put('rod',0,2.166,.129,.238,.128,.196,gold)
-    put('rod',0,2.237,.129,.276,.03,.223,leather)
-    figure(mage?'keening_slab':'redline_lurker',0,2.253,.129,mage?.465:.419)
+    // The larger seal seats all four hooves above the page corners.
+    const rise=mage ? .033 : 0
+    put('rod',0,2.166+rise/2,.129,.238,.128+rise,.196,gold)
+    put('rod',0,mage ? 2.271 : 2.237,.129,mage ? .356 : .276,.03,mage ? .352 : .223,leather)
+    figure(mage?'keening_slab':'redline_lurker',0,2.253+rise,.129,mage?.465:.419)
   }
 }
 
