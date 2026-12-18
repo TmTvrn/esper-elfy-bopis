@@ -7,7 +7,7 @@ const {extras,accents,world}=buildFloor()
 for(const [name,key,toys,racks,legend] of [
   ['claw','ladder',['busling'],3,'BUS'],
   ['drums','cozy',['lustre_wane','mendmoss'],2],
-  ['hatch','hatch',['cinderling','garden_sentry'],3,'ORCHARD DRAGONS']
+  ['hatch','hatch',['cinderling'],3,'ORCHARD DRAGONS']
 ]){
   const island=exhibits.find(e=>e.name===name)
   const {x,z,level,title}=island

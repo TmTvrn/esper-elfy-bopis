@@ -891,8 +891,8 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
     const u=1.047+(i-1)*.474
     disk(u,shelf+.059,1.022,.427,.117,.427,wood)
     if(i===1){
-      // The pink egg is opening. Nest the small visitor in its shell,
-      // with a low jagged edge so the eyes are visible from either side.
+      // Halfway between the sealed mint egg and Cinderling's empty
+      // crown. Two little horns have pushed the pink lid back on its rim.
       bead(u,shelf+.196,1.022,.451,.256,.423,pink)
       disk(u,shelf+.276,1.022,.442,.036,.431,berry)
       for(let j=0;j<7;j++){
@@ -900,7 +900,16 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
         put('gem',u+.191*Math.cos(a),shelf+.289,1.022+.189*Math.sin(a),
           .184,j%2?.184:.126,.081,pink,0,half-a)
       }
-      figure('garden_sentry',u,shelf+.294,1.022,.589,-.19)
+      bead(u,shelf+.304,1.02,.33,.13,.299,plum)
+      bead(u,shelf+.445,.865,.381,.188,.362,pink,-1.268)
+      disk(u,shelf+.431,.915,.374,.027,.356,berry,-1.268)
+      disk(u,shelf+.426,.93,.335,.015,.322,'#ffbbbe',-1.268)
+      put('gem',u,shelf+.508,.975,.064,.081,.027,paper,-.301)
+      for(const s of [-1,1]){
+        bead(u+.071*s,shelf+.361,1.068,.138,.094,.15,jade)
+        put('spire',u+.099*s,shelf+.436,1.067,.109,.178,.112,gold,-.184,0,-.292*s)
+        disk(u+.085*s,shelf+.39,1.077,.116,.023,.118,paper,-.184,0,-.292*s)
+      }
     }else if(i===2){
       // A second hatchling has kicked the top away. Lower the opening
       // on the front so Cinderling's ash trail clears the shell.
