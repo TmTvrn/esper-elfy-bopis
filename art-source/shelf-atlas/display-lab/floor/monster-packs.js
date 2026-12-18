@@ -9,6 +9,7 @@ import {
 import {bake,part} from './wonder.js'
 import {letters,dough,pouches,tiles,cartonTiles} from './monster-feature.js'
 import {letterToy,crest,connector} from './monster-letters.js'
+import {cartonSeams} from './monster-enamel.js'
 import {doughTub} from './monster-mold.js'
 
 const {PI,sin,cos}=Math
@@ -36,6 +37,7 @@ function relief(p,d){
 function mutation(){
   const g=new Group(),dark=0x161020,black=0x0d0e1a
   part(g,relief(face,1.4),dark,0,0,-1.73)
+  cartonSeams(g)
   for(const s of [-1,1])box(g,dark,s*207.45,269,-113.5,1.4,537.4,223.5)
   for(const y of [1,537])box(g,dark,0,y,-113.5,413.9,1.4,223.5)
   box(g,dark,0,269,-225.95,416.4,537.4,1.4)

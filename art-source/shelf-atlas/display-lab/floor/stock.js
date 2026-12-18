@@ -106,11 +106,11 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   }
 
   boltCrew({fixture,solid,details,source,accents})
-  // From 003, keep synths with the keyboard and the mechanical orchestra
-  // with the glass case. Repeat the front-facing packs at hand height.
+  // Reserve the two lower keyboard rows for the playable ensemble.
+  // Keep all nine original 003 fronts in Noise Parade.
   for(const sign of [-1,1]) {
     const {face}=fixture(17,sign*5.3,31.2,0,pi,'Noise Parade')
-    const rows=sign>0?[[1,2,3,1,2],[4,5,6,4],[7,1,3,7,1]]:[[8,8,9,8]]
+    const rows=sign>0?[[],[],[4,5,6,7]]:[[8,1,2,3,9]]
     rows.forEach((row,j)=>row.forEach((id,i)=>{
       const dx=3.08/row.length
       face((i+.5-row.length/2)*dx,.263+j*.66,0,dx-.02,sign>0?.54:.667,.24,0,'kit',source('003-0'+id))

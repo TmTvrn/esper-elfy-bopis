@@ -157,6 +157,7 @@ export function filmPlayer({clip,still,material,texture,regatta=false,
 // until the visitor reaches that level and can see the frame.
 export function projector({scene,track,cameras,reduced,controls},
   {paint,frame,installed,inView,first,regatta=false}){
+  if(typeof document==='undefined')return
   const still=new TextureLoader().load(paint)
   still.colorSpace=SRGBColorSpace
   const material=new MeshBasicMaterial({map:still,toneMapped:false})
@@ -187,7 +188,7 @@ export default function rainfilm(ctx){
   return projector(ctx,{
     paint:new URL('../prints/vendors/rain-sign.webp',import.meta.url).href,
     installed:'lab-rainfilm',frame:cinema,
-    regatta:!ctx.reduced&&!!document.querySelector('meta[name="lab-sailfilm"]'),
+    regatta:typeof document!=='undefined'&&!ctx.reduced&&!!document.querySelector('meta[name="lab-sailfilm"]'),
     inView:eye=>eye.y<5&&Math.abs(eye.z-z)>.38
   })
 }

@@ -54,7 +54,7 @@ export function buildIslands(ctx,exhibits){
     const hero=(u,h,v,size,a=0,motion='still')=>poses.push({name,...kit.point(u,h,v,a),size,motion})
     // Merchandise on every exposed face. A high side rack can meet a low
     // bench, and the bridge supports can split to leave a walk-through.
-    function rack(u,v,w,d,rows,dy,ids,base,trim,cols=3){
+    function rack(u,v,w,d,rows,dy,ids,base,trim,cols=3,reserveBack=false){
       const top=.18+rows*dy
       foot(u,v,w,d,top)
       box(u,.077,v,w,.154,d,base)
@@ -72,6 +72,9 @@ export function buildIslands(ctx,exhibits){
         for(let row=0;row<rows;row++){
           const upper=row>0 && row===rows-1
           const n=style==='card'&&upper?count+1:style==='books'&&row===0?Math.max(1,count-1):count
+          // The working charms use the three existing rear ledges.
+          // Keep the print order on the remaining returns unchanged.
+          if(j===2&&reserveBack){k+=n;continue}
           const pitch=span/n, y=.15+row*dy
           for(let i=0;i<n;i++){
             const t=(i+.5-n/2)*pitch, h=y+.5*dy, id=ids[k++%ids.length]
@@ -684,7 +687,7 @@ function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){
 
 function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
   const ids=inventory(36,3,4,5,6,8,13,14)
-  const y=rack(-.267,-.355,2.766,1.366,3,.513,ids,berry,gold,4)
+  const y=rack(-.267,-.355,2.766,1.366,3,.513,ids,berry,gold,4,true)
   hero(-.514,y,-.291,2.143,-.222)
   // The pearl drop hangs clear of the open locket from the ramp. Its
   // brass stand also supports the crest seen on either side of the aisle.

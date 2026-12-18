@@ -1,4 +1,10 @@
+import ridecharge,{turboshift} from './ridecharge-feature.js'
 import moonfilm from './moonfilm-feature.js'
+import sweepvolt from './sweepvolt-feature.js'
+import vitratrack from './vitratrack-feature.js'
+import climatehatch from './climatehatch-feature.js'
+import pocketjam from './pocketjam-feature.js'
+import charmbar from './charmbar-feature.js'
 import windveil from './windveil-feature.js'
 import inkmaze from './inkmaze-feature.js'
 import patchjam from './patchjam-feature.js'
@@ -54,7 +60,7 @@ import terrain from './terrain-feature.js'
 
 // Art, geometry and camera share a key. This file is also used in Node
 // to serve the list of prints and to reconstruct the walkable plan.
-export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,readingroom,lampstudio,scentbar,atomizers,knitrail,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,patchjam,softcourse,glidebay,pour,moonmilk,moonfilm,foodline,fieldclub,coatroom,waxworks,inkmaze,trailmap,orbitloom,windveil,terrain}
+export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,readingroom,lampstudio,climatehatch,scentbar,atomizers,knitrail,charmbar,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,sweepvolt,patchjam,pocketjam,softcourse,glidebay,vitratrack,ridecharge,turboshift,pour,moonmilk,moonfilm,foodline,fieldclub,coatroom,waxworks,inkmaze,trailmap,orbitloom,windveil,terrain}
 export const featureStops=Object.fromEntries(Object.entries(features)
   .filter(([,item])=>item.stop).map(([key,item])=>[key,item.stop]))
 export const featurePrints=Object.values(features).flatMap(item=>item.prints??[])

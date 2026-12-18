@@ -7,6 +7,7 @@ import {emblem} from './firstcrack-art.js'
 import {kits} from './firstcrack-feature.js'
 import {chalk,control,cream,ink,navy,orange,plum,rose,smoothBall,tile} from './firstcrack-parts.js'
 import {ribbon} from './firstcrack-ribbon.js'
+import {flockPair} from './firstcrack-flock.js'
 
 const blueberry=0x124697,blackberry=0x631d57,pear=0xd8e02c
 const tip=0xff9ea5
@@ -54,6 +55,7 @@ export function plush(ctx){
   part(display,box,navy,232,378,-126,66,284,32)
   part(display,pin,steel,232,419,-4,11,11,203)
   part(display,pin,chrome,232,419,107,19,19,15)
+  const meet=flockPair(room,mat,display)
   mold(room,display,mat,'Fuzzy Theory • peg')
   put(room,emblem(0,184),art,'Fuzzy Theory • card',232,524,-72)
   const clasp=new Group()
@@ -66,17 +68,19 @@ export function plush(ctx){
   vinyl.scale.setScalar(1/3)
   wrapping(vinyl,true)
   const clip=mold(room,clasp,mat,'Fuzzy Theory • clip',232,419,92)
+  clip.scale.setScalar(.59)
   const velvet=control(ctx,['Tuck the velvet tip','Pull the pink tip out'],
     [[12,0,.16,.12,790],[18,.14,.24,.1,1050]],.63,f=>{
       tuck.rotation.z=-.56+.89*f
       tuck.scale.x=1-.61*f
       tuck.position.z=125-38*f
     })
-  const charm=control(ctx,['Swing the clip','Swing the clip back'],
+  const charm=control(ctx,['Swing the clips together','Swing the clips apart'],
     [[16,0,.24,.09,2250],[23,.47,.28,.08,1820]],1.78,(f,t,to)=>{
       const arc=Math.sin(t*tau*2.3)*Math.sin(Math.PI*t)*(1-t*.66)
       clip.rotation.z=.096*(.5-f)+(to?.245:-.245)*arc
       clip.rotation.y=.085*Math.sin(t*tau*2.3)*Math.sin(Math.PI*t)
-    })
+      meet(f,arc)
+    },1)
   return [velvet,charm]
 }

@@ -6,7 +6,7 @@ The [queue](../queue/index.html) can show the print proof, markup notes, individ
 
 ## Intake
 
-The first twelve batches and the full N7 food run cover **196 products** with **1,108 files** matched to **198 source images**. There are **185 ready** and **11 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
+The first twelve batches and the full N7 food run cover **196 products** with **1,116 files** matched to **198 source images**. There are **185 ready** and **11 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
 
 - Keep the Loop Hauler emblem and Veyr Scout cutout as details. Neither gives us a whole box. Use Stem & Soil’s lantern and plinth as separate pieces. The other partials are surface samples, signs and architectural details.
 - Preserve the approved blue SipZip character’s colors and alien anatomy. For Odd Orchid, isolate the clothing and leave the human model off the floor. Use the lid and wall art separately on round Hazard Berry and Mondomold tubs.

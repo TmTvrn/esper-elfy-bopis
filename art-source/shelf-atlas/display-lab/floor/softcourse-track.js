@@ -2,6 +2,7 @@
 // follows. Both halves use the same section, including the dovetail.
 import {BufferGeometry,Float32BufferAttribute,Group,LatheGeometry,ShapeUtils,Vector2} from 'three'
 import {part} from './wonder.js'
+import {beadBands,sleeve} from './softcourse-beads.js'
 import {bead,box,disc,hoop,ink,merge,post,rounded,step} from './gearbench-parts.js'
 
 const ivory=0xffedc7,orange=0xff5a0a,flame=0xff3906,blue=0x164577,sky=0x3b80b4
@@ -53,10 +54,11 @@ function channel(g,right,sample=true){
   geom.setIndex(indices)
   geom.computeVertexNormals()
   part(g,geom,right?orange:ivory,0,0,0)
-  if(sample)for(let i=0;i<24;i++){
-    const x=(right?join+9:start+7)+((i*83)%160)
+  if(right)beadBands(g,slope)
+  else if(sample)for(let i=0;i<24;i++){
+    const x=start+7+(i*83)%160
     const y=slope(x)-31+(i*13)%41
-    disc(g,right?0xd7470c:0xe1bf8d,x,y,65,.8+i%3*.5,1.2)
+    disc(g,0xe1bf8d,x,y,65,.8+i%3*.5,1.2)
   }
 }
 
@@ -111,6 +113,7 @@ export function roll(badge){
   disc(marble,0xffcc69,0,0,34,10,2)
   disc(marble,0xda3506,0,0,35,6,2)
   const slide=merge('Orange channel',slider,15)
+  slide.add(sleeve(slope))
   const ball=merge('Roll Track ball',marble,49)
   root.add(merge('Cup and cream channel',stand,15),slide,ball,logo,title)
   function pose(t){

@@ -2,11 +2,11 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**185 products · 613 units · $9,034 in play money.** The guide covers 47 stops and 146 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**195 products · 643 units · $9,633 in play money.** The guide covers 54 stops and 182 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
-## The Station · 79 products · 253 units
+## The Station · 83 products · 269 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -25,9 +25,14 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Gloop Lab • Sludge Wink](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goowells) | 1 | 12 | $108 | 2 | [goowells-feature.js](../../../art-source/shelf-atlas/display-lab/floor/goowells-feature.js) · [goowells-live.js](../../../art-source/shelf-atlas/display-lab/floor/goowells-live.js) |
 | [Goo Crew • Gunkworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gunkworks) | 1 | 4 | $76 | 2 | [gunkworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js) · [gunkworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/gunkworks-live.js) |
 | [Gloop Lab • Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker) | 3 | 12 | $96 | 3 | [monster-feature.js](../../../art-source/shelf-atlas/display-lab/floor/monster-feature.js) · [monster-live.js](../../../art-source/shelf-atlas/display-lab/floor/monster-live.js) |
+| [Crew • SweepVolt SV-42](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sweepvolt) | 0 | 0 | $0 | 4 | [sweepvolt-feature.js](../../../art-source/shelf-atlas/display-lab/floor/sweepvolt-feature.js) · [sweepvolt-live.js](../../../art-source/shelf-atlas/display-lab/floor/sweepvolt-live.js) |
 | [Noise Parade • Wave studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchjam) | 3 | 8 | $144 | 6 | [patchjam-feature.js](../../../art-source/shelf-atlas/display-lab/floor/patchjam-feature.js) · [patchjam-live.js](../../../art-source/shelf-atlas/display-lab/floor/patchjam-live.js) |
+| [Noise Parade • Pocket ensemble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketjam) | 4 | 16 | $365 | 20 | [pocketjam-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pocketjam-feature.js) · [pocketjam-live.js](../../../art-source/shelf-atlas/display-lab/floor/pocketjam-live.js) |
 | [Marble Guild • Soft courses](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse) | 3 | 8 | $120 | 3 | [softcourse-feature.js](../../../art-source/shelf-atlas/display-lab/floor/softcourse-feature.js) · [softcourse-live.js](../../../art-source/shelf-atlas/display-lab/floor/softcourse-live.js) |
 | [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) | 3 | 11 | $284 | 3 | [glidebay-feature.js](../../../art-source/shelf-atlas/display-lab/floor/glidebay-feature.js) · [glidebay-live.js](../../../art-source/shelf-atlas/display-lab/floor/glidebay-live.js) |
+| [Orbit League • Vitra track](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vitratrack) | 0 | 0 | $0 | 1 | [vitratrack-feature.js](../../../art-source/shelf-atlas/display-lab/floor/vitratrack-feature.js) · [vitratrack-live.js](../../../art-source/shelf-atlas/display-lab/floor/vitratrack-live.js) |
+| [Flick Court • Turbo Shift](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=turboshift) | 0 | 0 | $0 | 1 | [ridecharge-feature.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-feature.js) · [ridecharge-live.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-live.js) |
+| [Orbit League • Power Pro’s](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ridecharge) | 0 | 0 | $0 | 3 | [ridecharge-feature.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-feature.js) · [ridecharge-live.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-live.js) |
 
 ## The Loop · 47 products · 186 units
 
@@ -45,7 +50,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Vinyl Vault • Waxworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=waxworks) | 3 | 22 | $242 | 3 | [waxworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-feature.js) · [waxworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-live.js) |
 | [Adventure Club • Trail Map](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=trailmap) | 3 | 18 | $282 | 3 | [trailmap-feature.js](../../../art-source/shelf-atlas/display-lab/floor/trailmap-feature.js) · [trailmap-live.js](../../../art-source/shelf-atlas/display-lab/floor/trailmap-live.js) |
 
-## The Attic · 59 products · 174 units
+## The Attic · 65 products · 188 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -61,9 +66,11 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Stillgrove • Lunar Vine](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lunarvine) | 1 | 3 | $84 | 1 | [lunarvine-feature.js](../../../art-source/shelf-atlas/display-lab/floor/lunarvine-feature.js) · [lunarvine-live.js](../../../art-source/shelf-atlas/display-lab/floor/lunarvine-live.js) |
 | [Stillgrove • Reading room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=readingroom) | 3 | 7 | $232 | 3 | [readingroom-feature.js](../../../art-source/shelf-atlas/display-lab/floor/readingroom-feature.js) · [readingroom-live.js](../../../art-source/shelf-atlas/display-lab/floor/readingroom-live.js) |
 | [Stillgrove • Lamp studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lampstudio) | 3 | 6 | $164 | 3 | [lampstudio-feature.js](../../../art-source/shelf-atlas/display-lab/floor/lampstudio-feature.js) · [lampstudio-live.js](../../../art-source/shelf-atlas/display-lab/floor/lampstudio-live.js) |
+| [Little Wild • Filter hatch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=climatehatch) | 0 | 0 | $0 | 1 | [climatehatch-feature.js](../../../art-source/shelf-atlas/display-lab/floor/climatehatch-feature.js) · [climatehatch-live.js](../../../art-source/shelf-atlas/display-lab/floor/climatehatch-live.js) |
 | [Dress Circle • Fragrance bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=scentbar) | 3 | 6 | $114 | 3 | [scentbar-feature.js](../../../art-source/shelf-atlas/display-lab/floor/scentbar-feature.js) · [scentbar-live.js](../../../art-source/shelf-atlas/display-lab/floor/scentbar-live.js) |
 | [Fashion Dolls • Pocket scents](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=atomizers) | 4 | 8 | $142 | 4 | [atomizers-feature.js](../../../art-source/shelf-atlas/display-lab/floor/atomizers-feature.js) · [atomizers-live.js](../../../art-source/shelf-atlas/display-lab/floor/atomizers-live.js) |
 | [Dress Circle • Knit rail](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=knitrail) | 7 | 14 | $416 | 7 | [knitrail-feature.js](../../../art-source/shelf-atlas/display-lab/floor/knitrail-feature.js) · [knitrail-live.js](../../../art-source/shelf-atlas/display-lab/floor/knitrail-live.js) |
+| [Palace Charms • Charm bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charmbar) | 6 | 14 | $234 | 6 | [charmbar-feature.js](../../../art-source/shelf-atlas/display-lab/floor/charmbar-feature.js) · [charmbar-live.js](../../../art-source/shelf-atlas/display-lab/floor/charmbar-live.js) |
 | [Puzzle Palace • Maker table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=inkmaze) | 2 | 16 | $216 | 9 | [inkmaze-feature.js](../../../art-source/shelf-atlas/display-lab/floor/inkmaze-feature.js) · [inkmaze-live.js](../../../art-source/shelf-atlas/display-lab/floor/inkmaze-live.js) |
 | [Orbit Loom • Fans and pins](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=windveil) | 2 | 10 | $240 | 2 | [windveil-feature.js](../../../art-source/shelf-atlas/display-lab/floor/windveil-feature.js) · [windveil-live.js](../../../art-source/shelf-atlas/display-lab/floor/windveil-live.js) |
 | [Archways • Camp or grove?](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=terrain) | 4 | 22 | $406 | 4 | [terrain-feature.js](../../../art-source/shelf-atlas/display-lab/floor/terrain-feature.js) · [terrain-live.js](../../../art-source/shelf-atlas/display-lab/floor/terrain-live.js) |
@@ -94,7 +101,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Cabinet 13 • The curio counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) · Slide drop 1 of 3 / Twist to uncoil Hazard Pulse / Slide the card into Rotten Glitch
 - [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) · Slide open the workshop / 01  ·  Turn left dial to 1 / 01  ·  Turn right dial to 3 / Turn to the ribbon arch
 - [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) · Turn wheel  ·  red seed selected / Lift red seed  ·  1 of 3 / Roll the rock into Cloud Stack / Toss a hoop onto the star / Loop the Wingman pilots
-- [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) · Tuck the velvet tip / Swing the clip / Shake the loop rattle / Slide the N rings / Press the coral i / Rock the blue ball / Roll the orange pearl / Push the dotted plunger / Raise the yellow slider / Pull the ribbed tab
+- [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) · Tuck the velvet tip / Swing the clips together / Shake the loop rattle / Slide the N rings / Press the coral i / Rock the blue ball / Roll the orange pearl / Push the dotted plunger / Raise the yellow slider / Pull the ribbed tab
 - [Pogoform • Sofa and fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform) · Build a Pogoform fort
 - [Pillow Forts • Night lights and cushions](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pillowforts) · Stack the saucers for a guest / Join the stitched heart / Peek over the cushions / Pull the star for a little moon / Dim the amber lamp / Light the blue lamp
 - [Little Wild • Sprout lab](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sproutlab) · Bury the trowel / Press the shield / Slide the spout
@@ -104,17 +111,24 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Stillgrove • Lunar Vine](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lunarvine) · Unfurl the Lunar Vine
 - [Stillgrove • Reading room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=readingroom) · Turn outer ring / Align the Ember Glass flame / Trace the left root
 - [Stillgrove • Lamp studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lampstudio) · Turn the Halo wheel / Snap on the glass leaves / Tap the Echo Pulse rhythm
+- [Little Wild • Filter hatch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=climatehatch) · Release the filter catches
 - [Dress Circle • Fragrance bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=scentbar) · Join the Daytide wave / Turn the Drainlight valve / Pull the gold heart
 - [Fashion Dolls • Pocket scents](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=atomizers) · Press the Bad Apple leaf / Tip the bottle to light six cells / Align the three blue triangles / Open the copper arches
 - [Dress Circle • Knit rail](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=knitrail) · Slide the star into the saucer / Roll the rain beads / Pull the sorbet braids / Unclasp the heart sweater / Turn the Bohemian cuff / Clip the spare V / Buckle the trail pouch
+- [Palace Charms • Charm bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charmbar) · Swing the orbit charm / Turn the gold dial / Chime the violet hearts / Thread the glitter ring / Clip the chain onto the bag / Unzip the hidden star
 - [Gloop Lab • Sludge Wink](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goowells) · Pop the wet ooze / Pour the dry beads
 - [Goo Crew • Gunkworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gunkworks) · Pump the goo / Stir the goo
 - [Gloop Lab • Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker) · Snap on a crest / Press a spiral / Catch a dew drop
 - [Pocket Arcade • Heart lock & Night Sweep](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketduo) · Tap left pad  ·  1 of 3 / Aim left pad  ·  1 of 3 / Turn the eye  ·  Find the wisp
 - [Video Games • Power bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=powerbay) · Turn the Phase Core / Flip the power packs / Return the demo pack · RESET
+- [Crew • SweepVolt SV-42](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sweepvolt) · Run the SweepVolt / Fill the rinse basin / Press the wringer / Release the mop clips
 - [Noise Parade • Wave studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchjam) · Tick · Echo Pulse / Boom · Echo Pulse / Chime · Echo Pulse / Turn the effects dial / Play back the wave / Patch a socket · Step to bend
+- [Noise Parade • Pocket ensemble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketjam) · Start Crown Chimes · Copy three / Ruby chime / Aqua chime / Amber chime / Violet chime / Jade chime / Pluck the Lilac string / Pluck the Coral string / Pluck the Gold string / Play the pocket ensemble / Left echo pad / Center echo pad / Right echo pad / Strike the Rift bass logo / Tap the Pink bead / Tap the Yellow bead / Tap the Mint bead / Tap the Purple bead / Play the pixel beat / Turn the tempo dial
 - [Marble Guild • Soft courses](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse) · Peel the jelly track / Pair the violet stones / Snap and roll the ball
 - [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) · Bank the hoverboard / Clip on the shells / Lift the scooter
+- [Orbit League • Vitra track](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vitratrack) · Turn the Vitra corner
+- [Flick Court • Turbo Shift](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=turboshift) · Ride Turbo Shift · Tap twice to flip
+- [Orbit League • Power Pro’s](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ridecharge) · Release Zoomkin / Dock Zoomkin on the right / Charge Zoomkin at Power Pro’s
 - [The Daily Pour • Blue coffee](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pour) · Pour blue coffee
 - [Moonmilk • Night shakes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk) · Open the cocoa tin / Add Brightseed to the pitcher / Pour a night shake / Pull the Icespore tap / Find the folding scoop
 - [Sprout Riot • Plant burgers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline) · Stack the plant burger / Turn the Cinderpip spice tin / Shake the Jelly Milk cup
@@ -130,7 +144,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 
 [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) has 2 lanes (01 EXPRESS, 02 FAMILY). You can also pay for the whole basket at [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox), [Moonmilk](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk), [Sprout Riot](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline). The [registers](../../../art-source/shelf-atlas/display-lab/floor/checkout.js) and free samples add no stock.
 
-In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 126 products link to 104 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
+In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 132 products link to 110 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
 
 ## Refresh
 

@@ -126,6 +126,12 @@ knitrail	Dress Circle • Knit rail	The Attic	odd-orchid-apparel-heart	Odd Orchi
 knitrail	Dress Circle • Knit rail	The Attic	bohemian-blends-hangtag	Bohemian Blends Wrap	30	2	1	60	retail/bohemian-blends-hangtag	id		floor/knitrail-feature.js	floor/knitrail-live.js
 knitrail	Dress Circle • Knit rail	The Attic	velvet-zip-letter-pockets	Velvet Zip Letter Pockets	16	2	1	32	retail/velvet-zip-letter-pockets	id		floor/knitrail-feature.js	floor/knitrail-live.js
 knitrail	Dress Circle • Knit rail	The Attic	packier-expedition-pack	Packier Expedition Pack	38	2	1	76	toys/packier-expedition-pack	id		floor/knitrail-feature.js	floor/knitrail-live.js
+charmbar	Palace Charms • Charm bar	The Attic	blinkcase-orbit-charm	blinkcase Orbit Charm	12	3	1	36	gear/blinkcase-orbit-charm	id		floor/charmbar-feature.js	floor/charmbar-live.js
+charmbar	Palace Charms • Charm bar	The Attic	static-bloom-ear-cuffs	Static Bloom Ear Cuffs	18	3	1	54	studies/static-bloom-ear-cuffs	id		floor/charmbar-feature.js	floor/charmbar-live.js
+charmbar	Palace Charms • Charm bar	The Attic	clink-club-chime-bracelet	Clink Club Chime Bracelet	16	2	1	32	gear/clink-club-chime-bracelet	id		floor/charmbar-feature.js	floor/charmbar-live.js
+charmbar	Palace Charms • Charm bar	The Attic	charmstorm-letter-studio	Charmstorm Studio	22	2	1	44	gear/charmstorm-letter-studio	id		floor/charmbar-feature.js	floor/charmbar-live.js
+charmbar	Palace Charms • Charm bar	The Attic	loopie-charm-stand	Loopie Charm Stand	14	2	1	28	toys/loopie-charm-stand	id		floor/charmbar-feature.js	floor/charmbar-live.js
+charmbar	Palace Charms • Charm bar	The Attic	velvet-comet-orbit-pouch	Velvet Comet Pouch	20	2	1	40	retail/velvet-comet-orbit-pouch	id		floor/charmbar-feature.js	floor/charmbar-live.js
 goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
 gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
@@ -138,6 +144,10 @@ powerbay	Video Games • Power bay	The Loop	chargepoint-duo	Power Duo	12	6	1	72	
 patchjam	Noise Parade • Wave studio	The Station	echo-pulse	Echo Pulse	18	2	1	36				floor/patchjam-feature.js	floor/patchjam-live.js
 patchjam	Noise Parade • Wave studio	The Station	fix-flow	Echo Mix	12	3	1	36				floor/patchjam-feature.js	floor/patchjam-live.js
 patchjam	Noise Parade • Wave studio	The Station	patchbay	Patchbay	24	3	1	72				floor/patchjam-feature.js	floor/patchjam-live.js
+pocketjam	Noise Parade • Pocket ensemble	The Station	crown-chimes	Crown Chimes	27	5	1	135				floor/pocketjam-feature.js	floor/pocketjam-live.js
+pocketjam	Noise Parade • Pocket ensemble	The Station	ribbon-vase	Wildflower Frequency	22	2	1	44				floor/pocketjam-feature.js	floor/pocketjam-live.js
+pocketjam	Noise Parade • Pocket ensemble	The Station	rift-drums	Rift Echo Drums	26	3	1	78				floor/pocketjam-feature.js	floor/pocketjam-live.js
+pocketjam	Noise Parade • Pocket ensemble	The Station	taffy-pod	Pixel Pod	18	6	1	108				floor/pocketjam-feature.js	floor/pocketjam-live.js
 softcourse	Marble Guild • Soft courses	The Station	asphalt-jelly	Asphalt Jelly	12	5	1	60				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	bramblepop	Bramblepop	21	2	1	42				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	foamline	Foamline	18	1	1	18				floor/softcourse-feature.js	floor/softcourse-live.js

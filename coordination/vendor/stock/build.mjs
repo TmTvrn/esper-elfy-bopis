@@ -61,8 +61,6 @@ export function inventory(){
   const banks=[],stops=new Map(),catalog=new Map(),cart=basket(),sources=new Map()
   for(const source of modules){
     const {live,run}=source
-    // The silent cinema has a browser-only video and no shop targets.
-    if(live==='rainfilm-live.js')continue
     function register(bank,items,show,stop){
       banks.push(bank)
       sources.set(bank,source)

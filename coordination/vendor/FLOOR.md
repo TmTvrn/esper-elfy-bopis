@@ -41,6 +41,15 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Bury the little trowel, lift the Pod Guard shield and move the blue spout.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sproutlab.webp)
 
+## Small details at hand height
+
+| A foil spiral in the Attic | Two friends at The First Crack |
+|---|---|
+| ![A metal clasp catches violet and gold above a spiral hangtag](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-iridescent-serif.webp) | ![Orange and cobalt felt clips meet along a soft seam](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-orange-blue-flock.webp) |
+| Turn the cuff at [Dress Circle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=knitrail). The glint moves across the ridged edge. | Swing the pair at [The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) and see where the two colors meet. |
+| ![Two foam colors packed behind the curved clear rail](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-packed-beads.webp) | ![Enamel panels along the seams of a three-piece letter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-rainbow-panels.webp) |
+| [Roll the ball](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse) alongside 242 beads sealed inside the clear track. | [Snap the crest](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker) onto the letter. Follow the change in color at each joint. |
+
 ## Try the toys before their first outing
 
 [Visit The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack). The top rail holds ten controls. Try both ends of the Fuzzy Theory ribbon, feel the rattle wobble and watch the blue ball inside Nibbin’s **b**. Four movable parts on the Oddbean board each wake a different little resident. A pair of real boxes fits beneath each toy.
@@ -71,6 +80,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Light the stones, turn three brass collars, unfold a sprout and mist the tiled arch.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/stillgrove.webp)
 
+## Play a duet on two shelves
+
+[Visit Noise Parade pocket ensemble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketjam). Follow Blue and Gold on Crown Chimes. Pluck a string, tap a drum, then thread a violet bead on Pixel Pod. [Play them together](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pocketjam-playing.webp) and change the tempo with the sampler. Look below each instrument for its box.
+
+![Start a phrase on Crown Chimes and play it back with a ribbon vase, drums and a bead sampler.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pocketjam.webp)
+
 ## Play the studio below the synth
 
 [Visit Noise Parade wave studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchjam). Find Tick, Boom and Chime under the green patch cord. Press E on the dial, then the play button to hear the new mix. Step to the side to bend a high note on the instrument above. Compare that three-note sound with the [rhythm lamp](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lampstudio) upstairs.
@@ -95,11 +110,47 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Choose a direction for Think Drip or turn each Tideform ring separately.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/inkmaze.webp)
 
+## Set the weather under the canopy
+
+[Visit Canopy climate hatch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=climatehatch). Turn both fasteners, choose sun or snow on the [hidden dial](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/climatehatch-air.webp), then close the hatch and follow the louvers. The service door sits above the Attic walkway.
+
+![Two quarter-turn fasteners reveal a recessed weather dial beside the return grille.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/climatehatch.webp)
+
+## Park the scrubber by the freight gate
+
+[Visit SweepVolt wash station](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sweepvolt). Find the recessed staff sink between Ready for Pickup and the freight gate. Follow the yellow stripe from the steel badge along the water tank. Run the brush through its wet arc, rinse the basin and return the mop to its clips. The dashed cart lane stays clear.
+
+![Run the floor scrubber and work the rinse basin, wringer and mop clips at the staff sink.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sweepvolt.webp)
+
+## Take a Zoomkin out of the cradle
+
+[Visit Power Pro’s scooter dock](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ridecharge). Press **E** at the blue scooter to release it. Point at a padded fork to park it on either side. Charge it at the plug or follow the copper track into the floor puzzle. The fork lights show which side is in use.
+
+![Use two padded forks to park a Zoomkin under the blue and yellow plug.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/ridecharge.webp)
+
+## Follow the copper around the corner
+
+[Visit Vitra track](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vitratrack). Look down at the navy tiles. Turn the corner until both ends line up and follow the pulse of light to the occupied bay. Follow the [completed circuit](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/vitratrack-live.webp) back from the fork, then move the corner again to break the circuit. Carts can roll over the inlay.
+
+![A polished line runs through navy glass tiles to both bays of the ride dock.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/vitratrack.webp)
+
+## Flip a fingerboard at Flick Court
+
+[Visit Turbo Shift](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=turboshift). Face the lime and turquoise badge. Press **E** to start the fingerboard and press it again as the board rises to kickflip above the rim.
+
+![A tiny halfpipe follows the contour of the Orbit League stand.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/turboshift.webp)
+
 ## Power bay
 
 [Visit Power bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=powerbay). Look behind Video Games for a little return dock. The practice cell belongs to the station. Use **E** to send it back. Two peg runs hold four Phase Cores and six Power Duos to take home. The surrounding games use the store’s eleven Z-Pix titles on 82 covers and 11 spines.
 
 ![Turn the Phase Core, flip the pair of pocket batteries and return a sample to RESET.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/powerbay.webp)
+
+## Tune a chime and light a pair of ear cuffs
+
+[Visit Palace Charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charmbar). Swing the orbit charm and turn the dial between the two mirrored Comet cuffs. Light all three trails. Try a new Clink Club note or thread a letter, then look inside the pouch at the far end. Fourteen take-home kits fit on the bottom shelf.
+
+![Six small accessory brands share three shelves on the back of Palace Charms.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/charmbar.webp)
 
 ## Try the samples on seven hangers
 

@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {resolve, dirname, relative} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {prints} from '../nano/surfaces/prints.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here,'../../..')
@@ -45,6 +46,7 @@ const rooms = [
   ['assortment','The checkout shelf','One stop for ribbon chews, crisps, cookies, mints, three shapes of puffs and cold drinks.'],
   ['salvage','Bolt Crew salvage yard','Follow the violet loop as a toy crane, press and forklift send folded panels around the recovery line.'],
   ['mix','Goo Crew','Follow the overhead drops from Gunkworks through Slime Division to the dark tins of Black Lagoon.'],
+  ['pocketjam','Noise Parade pocket ensemble','Start a phrase on Crown Chimes and play it back with a ribbon vase, drums and a bead sampler.'],
   ['patchjam','Noise Parade wave studio','Tap three drum notes, mix the echo and try a pocket synth below the full-size Patchbay.'],
   ['coatroom','Painted Rooms','Swap the wall finish, airbrush a resonator and turn two stained tiles until the bands cross.'],
   ['waxworks','Waxworks','Three ways to make a mark share the second half of the craft bench.'],
@@ -60,6 +62,11 @@ const rooms = [
   ['canopy','Stem & Soil','Look under the three hanging lanterns to find the greenhouse miniature opening its matching seed pod.'],
   ['glidebay','Glide Bay','Tilt the board, clip the guards around both ends and lift the scooter off the ground.'],
   ['softcourse','Soft courses','Peel the track, match the stepping stones and roll a ball down the foam channel.'],
+  ['climatehatch','Canopy climate hatch','Two quarter-turn fasteners reveal a recessed weather dial beside the return grille.'],
+  ['sweepvolt','SweepVolt wash station','Run the floor scrubber and work the rinse basin, wringer and mop clips at the staff sink.'],
+  ['ridecharge','Power Pro’s scooter dock','Use two padded forks to park a Zoomkin under the blue and yellow plug.'],
+  ['vitratrack','Vitra track','A polished line runs through navy glass tiles to both bays of the ride dock.'],
+  ['turboshift','Turbo Shift','A tiny halfpipe follows the contour of the Orbit League stand.'],
   ['powerbay','Power bay','Turn the Phase Core, flip the pair of pocket batteries and return a sample to RESET.'],
   ['pocketduo','Pocket Arcade','Tap out a rhythm to unlock the heart. Turn the glowing dial to catch the wisp next door.'],
   ['monstermaker','Monster Maker','Snap on the crest of an A, press the spiral and catch four marsh riders.'],
@@ -76,6 +83,7 @@ const rooms = [
   ['updraft','Moon Buddies','Choose a seed, lift it up the spiral and send both pilots around the loop.'],
   ['tasting','The tasting counter','Look for the nectar collector with three wings. Its clear reservoir inspired the little amber jars below.'],
   ['listening','The listening table','The violet tip writes a note. The pearl tip lifts it away. Listen for the tone as the satellite reaches each lit petal.'],
+  ['charmbar','Palace Charms','Six small accessory brands share three shelves on the back of Palace Charms.'],
   ['knitrail','Dress Circle knit rail','Trigger a shower over a rain cape, pull the sweater cords and fasten a trail pack on the Attic rail.'],
   ['atomizers','Four atomizers','Press a leaf, tip a pink bottle, turn a collar and open an amber arch.'],
   ['scentbar','Fragrance bar','Join two caps into a wave, turn a mist valve and pull the velvet heart to open three miniatures.'],
@@ -108,7 +116,9 @@ function shelf(task){
   if (task.board === 'orbit') return 'Calyx Orbit'
   return 'The tasting counter'
 }
-const sections = ['Inside the store','Print workshop','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
+const surfaceSeries=prints()
+const surfaceNames=[...new Set(surfaceSeries.map(p=>'Second prints · '+p.board))]
+const sections = ['Inside the store',...surfaceNames,'Print workshop','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
   ...queue.studios.slice(1).map(s=>s.name)]
 function productionFile(path) {
   const normalized = relative(root,resolve(root,path)).replaceAll('\\','/')
@@ -129,10 +139,16 @@ for(const task of queue.tasks){
       studio,lane:master.lane,caption,image,prompt,meta,text,refs})
   }
 }
+for(const paper of surfaceSeries){
+  const parent=queue.tasks.find(t=>t.id===paper.parent)
+  const title=parent.title.split(' · ')[0]+' · '+paper.application
+  plates.push({...paper,id:'surfaces/'+paper.slug,title,studio:'Neon',section:'Second prints · '+paper.board})
+}
 assert(plates.some(p=>p.id),'Refresh coordination/vendor/queue/build.mjs with the production trees present first.')
 plates.sort((a,b)=>sections.indexOf(a.section)-sections.indexOf(b.section))
 for(const item of plates){
   const image = productionFile(item.image)
+  if(item.width&&item.height)continue
   const dims = execFileSync('magick',['identify','-ping','-format','%w %h',image],{encoding:'utf8'})
   const [width,height] = dims.split(' ').map(Number)
   Object.assign(item,{width,height})

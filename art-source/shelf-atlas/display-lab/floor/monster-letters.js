@@ -6,10 +6,11 @@ import {
   SphereGeometry,TorusGeometry
 } from 'three'
 import {bake,part} from './wonder.js'
+import {anklePlates,crestPanel} from './monster-enamel.js'
 
 const {PI,cos,sin}=Math
 const amber=0xff7513,orange=0xff9111,coral=0xf94b52,rose=0xff9186
-const ocean=0x034cac,blue=0x0b7bea,ice=0x79eaff,ink=0x180e27,honey=0xffc15a
+const ocean=0x034cac,ice=0x79eaff,ink=0x180e27,honey=0xffc15a
 const ball=new SphereGeometry(1,12,7),dot=new SphereGeometry(1,8,5)
 const skin=()=>new MeshPhongMaterial({vertexColors:true,shininess:45,specular:0x5f4a30})
 const bead=(g,c,...pos)=>part(g,dot,c,...pos)
@@ -37,7 +38,7 @@ export function crest(){
   part(g,rounded(key(new Shape(),2.55),1,.25),ink,0,15,0).rotation.x=-PI/2
   // Leave a full 14 mm of socket depth under the three rounded lobes.
   for(const s of [-1,0,1]){
-    part(g,ball,s?ocean:blue,s*30,s?33:44,0,s?17:20,s?19:28,19).rotation.z=-s*.561
+    crestPanel(g,s)
     bead(g,ice,s*34-7,s?43:55,15,3,4.5,2)
   }
   return solid(g,'Cobalt crest')
@@ -79,11 +80,12 @@ function body(){
   p.bezierCurveTo(31,176,-31,176,-42,131)
   p.bezierCurveTo(-53,101,-73,56,-80,12)
   part(g,rounded(p,42,12),amber,0,0,-21)
+  anklePlates(g)
   for(const side of [-1,1]){
     part(g,ball,amber,side*65,16,-3,39,16,35)
     for(const j of [-1,0,1]){
       const x=side*(67+23*j),d=j?23:31
-      part(g,ball,orange,x,13.33,d-7,16.81,13.33,20)
+      part(g,ball,0xf14321,x,13.33,d-7,16.81,13.33,20)
       bead(g,honey,x-6,19,d+9,3.3,2,2.2)
     }
     // Molded bumps step up each leg and over the arch, leaving the

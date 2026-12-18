@@ -213,7 +213,7 @@ function render(){
   shown=plates.filter(p=>{
     if(aisle.value && aisle.value!==p.section)return false
     if(studio.value && studio.value!==p.studio)return false
-    const haystack=keyword([p.id,p.shot,p.title,p.section,p.board,p.caption,p.studio,p.lane].join(' '))
+    const haystack=keyword([p.id,p.shot,p.title,p.section,p.board,p.caption,p.studio,p.lane,p.parent,p.slug,p.application].join(' '))
     return terms.every(t=>haystack.includes(t))
   })
   $('total').textContent=shown.length+' of '+plates.length+' images'
@@ -266,7 +266,7 @@ function show(index){
   file('Editable SVG',p.svg)
   file('Prompt record',p.prompt)
   file('Production notes',p.meta)
-  p.refs?.forEach((r,i)=>file('Reference '+(i+1),r))
+  p.refs?.forEach((r,i)=>file(p.parent?'Original product art':'Reference '+(i+1),r))
   const a=$('full')
   if(portable){
     a.textContent='Save preview ↓'

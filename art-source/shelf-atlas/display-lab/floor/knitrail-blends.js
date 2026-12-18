@@ -4,6 +4,7 @@ import {ball,group,mold,put,relief} from './toy-workshop.js'
 import {control,foam} from './firstcrack-parts.js'
 import {stitch} from './pogoform-cloth.js'
 import {print} from './knitrail-art.js'
+import {spiralClasp} from './knitrail-prism.js'
 import {brass,drape,hook,ivory,orange,thread} from './knitrail-fabric.js'
 
 const wine=0x421340,plum=0x5c1859,peach=0xffac52,magenta=0xf10772
@@ -105,9 +106,11 @@ export function wrap(ctx){
   const knot=hangtag(fork,mat,art)
   knot.position.y=-122
   knot.scale.setScalar(.775)
+  const tug=spiralClasp(ctx)
   return control(ctx,['Turn the Bohemian cuff','Fold the cuff down'],[[6,0,.23,.1,830],[10,.25,.2,.09,1070],[13,.48,.27,.12,1550]],.95,(f,phase)=>{
     cuff.position.set(212,-173,100+Math.sin(f*Math.PI)*31+29*f)
     cuff.rotation.set(Math.PI*(1-f),0,-.079)
+    tug(f)
     knot.rotation.z=-.116+.181*f+.075*Math.sin(phase*4*Math.PI)*(1-phase)
     knot.rotation.y=.21*Math.sin(f*Math.PI)
   },1)

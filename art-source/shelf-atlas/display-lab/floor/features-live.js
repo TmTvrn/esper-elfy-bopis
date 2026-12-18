@@ -1,4 +1,10 @@
+import ridecharge from './ridecharge-live.js'
 import moonfilm from './moonfilm-live.js'
+import sweepvolt from './sweepvolt-live.js'
+import vitratrack from './vitratrack-live.js'
+import climatehatch from './climatehatch-live.js'
+import pocketjam from './pocketjam-live.js'
+import charmbar from './charmbar-live.js'
 import windveil from './windveil-live.js'
 import inkmaze from './inkmaze-live.js'
 import patchjam from './patchjam-live.js'
@@ -52,4 +58,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,readingroom,lampstudio,scentbar,atomizers,knitrail,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,patchjam,softcourse,glidebay,pour,moonmilk,moonfilm,foodline,fieldclub,coatroom,waxworks,inkmaze,trailmap,orbitloom,windveil,terrain]
+export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,readingroom,lampstudio,climatehatch,scentbar,atomizers,knitrail,charmbar,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,sweepvolt,patchjam,pocketjam,softcourse,glidebay,vitratrack,ridecharge,pour,moonmilk,moonfilm,foodline,fieldclub,coatroom,waxworks,inkmaze,trailmap,orbitloom,windveil,terrain]

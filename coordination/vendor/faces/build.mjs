@@ -75,6 +75,8 @@ function check(relativeFile,id,primary){
   const same=record.output===base+relativeFile
   if(!same){
     if(id==='studies/red-mill-counter-tin')assert.match(relativeFile,/\/(?:face|mark|mark-small)\.svg$/)
+    else if(id==='retail/zoomchews-nectar')assert.match(relativeFile,/\/mark(?:-small)?\.svg$/)
+    else if(!lockup&&id==='retail/solbird-grove')assert.match(relativeFile,/\/(?:textile-emblem|trim(?:-strip)?)\.(?:svg|png)$/)
     else if(!lockup)assert.match(relativeFile,/\/(?:header|pollinator|textile-emblem)\.(png|svg)$/)
     const sibling=relativeFile.replace(/\.(png|svg)$/,(all,ext)=>ext==='png'?'.svg':'.png')
     assert.equal(record.output,base+sibling,relativeFile)
