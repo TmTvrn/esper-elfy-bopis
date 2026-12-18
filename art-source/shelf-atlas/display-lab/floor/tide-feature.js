@@ -1,10 +1,11 @@
-// The lower shelf under Pond Pals has a single supervised water tray.
+// The lower shelf under Pond Pals has a race pool and a pocket water mat.
 // Its six products all use the existing Splashworks visit and Star Post.
 import {rainSite} from './sipzip-feature.js'
 
 const {x,z,yaw}=rainSite
 export const berth=-.012
 export const tideFront=1.48
+export const tubFront=tideFront-.216
 export const tideStock=[
   // id, artwork, receipt, price, lane, base, paper size in mm, copies, trim
   ['rings','retail/tumbletub-floating-rings','Float Rings',8,-1.54,.298,399,453,150,3,'#40eef4'],
@@ -17,12 +18,14 @@ export const tideStock=[
   id:'tide-'+id,job,name,price,u,base,w:w/1000,h:h/1000,d:d/1000,capacity,trim
 }))
 export const raceDemo={u:berth,h:.529,w:.882,height:.538,label:'Squeeze to set sail'}
+export const waveDemo={u:tideStock[0].u,h:.38,w:.396,height:.202}
 export const tideBank={...rainSite,front:tideFront,reach:2.45,
-  slots:tideStock.map(({id,u,w,h,base})=>({id,u,w,h:base+h/2,height:h+.014}))}
+  slots:tideStock.map(({id,u,w,h,base})=>id==='tide-rings'?
+    {id,u,w,h:.623,height:.267}:{id,u,w,h:base+h/2,height:h+.014})}
 const stop={name:'Splashworks • Blueberry Current',x:x-tideFront-1.65,y:0,z:z+berth,yaw,
   pitch:Math.atan2(raceDemo.h-1.65,1.65)}
 const view={from:[x-3.148,1.113,z-.105],to:[x-1.382,.861,z+berth]}
-export default {stop,view,brief:'Choose Explore store. Aim at the little violet sail and press E to squeeze the air bulb. Look left of the pool for the boxed racer. Q visits Star Post.'}
+export default {stop,view,brief:'Choose Explore store. Press E on the violet sail to squeeze the bulb or on the floating rings at the left to send a wave. Aim above the rings for the boxed set. Q visits Star Post.'}
 
 export function tideCase({box,label,put,ball}){
   const ink='#101539',blue='#174693',pink='#ed397e',ice='#abffff',foam='#fff7d6'

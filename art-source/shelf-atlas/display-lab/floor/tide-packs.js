@@ -7,7 +7,7 @@ import {
 } from 'three'
 import {part,bake} from './wonder.js'
 import {tideUV} from './tide-uv.js'
-import {tideFront,tideStock} from './tide-feature.js'
+import {tideFront,tideStock,tubFront} from './tide-feature.js'
 
 const faces=['right','left','top','bottom','front','back']
 function sheet(){
@@ -121,14 +121,16 @@ export function stockWater(root,shop,bank){
   const printed=sheet(),inventory=new Map()
   for(const item of tideStock){
     const {id,name,base,u,h,d,capacity}=item
-    const hanging=id==='tide-stencil'
+    const hanging=id==='tide-stencil',rings=id==='tide-rings'
     const stock=[]
     function copies(geometry,material,kind){
       const group=new InstancedMesh(geometry,material,capacity)
       group.name=name+' • '+kind
       for(let i=0;i<capacity;i++){
         const n=capacity-i-1
-        const z=tideFront-(hanging?d:d/2)-n*(d+(hanging?.016:.012))
+        // The three ring boxes make room for the wet tray in
+        // front, with a clear band between each pair of carton faces.
+        const z=(rings?tubFront:tideFront)-(hanging?d:d/2)-n*(d+(hanging?.016:rings?.006:.012))
         group.setMatrixAt(i,new Matrix4().makeTranslation(u,base+h/2,z))
       }
       group.computeBoundingBox()

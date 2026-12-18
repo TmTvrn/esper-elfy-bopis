@@ -6,13 +6,14 @@ import {basket,shopTarget,shelfPitch} from '../floor/shop.js'
 import {buildFloor} from '../floor/plan.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
-import tide,{tideBank,tideStock,raceDemo,tideFront} from '../floor/tide-feature.js'
+import tide,{tideBank,tideStock,raceDemo,waveDemo,tideFront} from '../floor/tide-feature.js'
+import {currents} from '../floor/insert-sheets.js'
 import {tideUV} from '../floor/tide-uv.js'
 import {bottleBank,drinkware,catcher} from '../floor/sipzip-feature.js'
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
 const {Box3,Vector3,Group,Matrix4}=await import('three')
-const {default:launch,pondSample,sailDuration}=await import('../floor/tide-live.js')
+const {default:launch,pondSample,sailDuration,sailPose}=await import('../floor/tide-live.js')
 const {carton,hanger}=await import('../floor/tide-packs.js')
 hooks.deregister()
 
@@ -49,12 +50,16 @@ test('no package or sale control depends on another department or a particular e
   const {banks}=setup(),{stop}=tide
   const eye=PLAYER.eyeHeight
   assert.equal(shopTarget(banks,stop,eye).u,raceDemo.u)
-  for(const slot of [...tideBank.slots,raceDemo]){
+  for(const slot of [...tideBank.slots,raceDemo,waveDemo]){
     const dx=tideBank.x-tideFront-stop.x,dz=tideBank.z+slot.u-stop.z
     const pose={...stop,yaw:Math.atan2(-dx,-dz),pitch:Math.atan2(slot.h-eye,Math.hypot(dx,dz))}
-    assert.equal(shopTarget(banks,pose,eye)?.u,slot.u)
+    const hit=shopTarget(banks,pose,eye)
+    assert.equal(hit?.u,slot.u)
+    assert.equal(hit?.id,slot.id)
     const pitch=shelfPitch(banks,pose,eye,cartEye)
-    assert.equal(shopTarget(banks,{...pose,pitch},cartEye)?.u,slot.u)
+    const seated=shopTarget(banks,{...pose,pitch},cartEye)
+    assert.equal(seated?.u,slot.u)
+    assert.equal(seated?.id,slot.id)
     assert.equal(shopTarget(banks,{...pose,y:5.4},eye),undefined)
   }
 })
@@ -150,6 +155,68 @@ test('reduced motion gives an instant result, one chime and a steady toy',()=>{
   const result=toy.position.clone()
   run(.25)
   assert.ok(result.equals(toy.position))
+})
+
+test('two independent water plates share one sheet and the sail follows both bends',()=>{
+  const {scene}=setup()
+  const floor=scene.getObjectByName('blueberry-channel'),mat=scene.getObjectByName('wavecourse')
+  assert.equal(floor.material,mat.material)
+  for(const mesh of [floor,mat]){
+    const [,x,y,w,h]=currents.cuts[mesh.name],uv=mesh.geometry.attributes.uv
+    const rect=mesh.geometry.parameters
+    assert.equal(rect.width,rect.height*2)
+    for(let i=0;i<uv.count;i++){
+      assert.equal(Math.round(uv.getX(i)*currents.width),x+i%2*w)
+      assert.equal(Math.round((1-uv.getY(i))*currents.height),y+(i<2?0:h))
+    }
+  }
+  const path=Array.from({length:81},(_,i)=>sailPose(i*sailDuration/80,1))
+  assert(path.some(p=>p.x<0&&p.z<floor.position.z-.03))
+  assert(path.some(p=>p.x>0&&p.z>floor.position.z+.03))
+})
+
+test('the three rings lift in order inside the wet tray, clear of every boxed copy',()=>{
+  const {scene,run,banks,cart}=setup()
+  const rings=scene.getObjectByName('TumbleTub • welded rings')
+  const waves=scene.getObjectByName('TumbleTub • translucent crests')
+  const sample=scene.getObjectByName('TumbleTub • water mat')
+  const slot=banks[1].slots.find(s=>s.demo&&s.u===waveDemo.u)
+  const mat=new Matrix4(),p=new Vector3(),bounds=new Box3(),counts=new Set()
+  const stock=scene.getObjectByName('Float Rings • Carton')
+  for(let i=0;i<stock.count;i++){
+    stock.getMatrixAt(i,mat)
+    assert(mat.elements[14]+.075<sample.position.z-.104)
+  }
+  run(0)
+  slot.demo()
+  for(let j=0;j<=65;j++){
+    run(j/40)
+    counts.add(waves.count)
+    for(const mesh of [waves,rings])for(let i=0;i<mesh.count;i++){
+      mesh.getMatrixAt(i,mat)
+      const v=mesh.geometry.attributes.position
+      for(let k=0;k<v.count;k++)bounds.expandByPoint(p.fromBufferAttribute(v,k).applyMatrix4(mat))
+    }
+  }
+  assert.deepEqual([...counts],[0,1,2,3])
+  assert(bounds.min.y>0&&bounds.max.y<106)
+  assert(bounds.min.x>-183&&bounds.max.x<183&&bounds.min.z>-91.5&&bounds.max.z<91.5)
+  slot.demo()
+  run(4)
+  assert(!waves.visible)
+  assert.equal(cart.size,0)
+})
+
+test('a reduced-motion wave lands at once and leaves the racer and stock alone',()=>{
+  const {scene,banks,cart,sounds}=setup(true)
+  const racer=scene.getObjectByName('Blueberry Current • Sail racer'),at=racer.position.clone()
+  const waves=scene.getObjectByName('TumbleTub • translucent crests')
+  const slot=banks[1].slots.find(s=>s.demo&&s.u===waveDemo.u)
+  slot.demo()
+  assert.equal(waves.count,3)
+  assert.equal(sounds.length,1)
+  assert(racer.position.equals(at))
+  assert.equal(cart.available('tide-rings'),3)
 })
 
 test('the boatyard and other new rooms preserve every existing display link',async()=>{
