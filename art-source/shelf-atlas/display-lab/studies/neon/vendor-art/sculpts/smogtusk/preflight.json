@@ -1,0 +1,92 @@
+{
+  "file": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/smogtusk/smogtusk.glb",
+  "expected_model": "smogtusk",
+  "checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "check_sculpt_exit": 0,
+  "file_size_bytes": 3243664,
+  "root_node_name": "smogtusk",
+  "extras": {
+    "model": "smogtusk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "scene_counts": {
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "materials": 1
+  },
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "triangles": 1716,
+  "raw_vertices": 4282,
+  "bbox_min_blender": [
+    -0.49587,
+    -0.376018,
+    0.0
+  ],
+  "bbox_max_blender": [
+    0.49587,
+    0.376018,
+    1.0
+  ],
+  "dims_blender": [
+    0.99174,
+    0.752036,
+    1.0
+  ],
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.913958,
+    "min_dot_corner": 0.687861,
+    "degenerate_faces": 0
+  },
+  "welded_topology": {
+    "welded_verts": 908,
+    "welded_shells": 26,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "expanded_animal_checklist_categories": [
+    "birds",
+    "cats",
+    "ears",
+    "paws",
+    "wings_unplanned",
+    "animal_faces",
+    "shells_nautilus_ammonite",
+    "sea_life_aquatic",
+    "insects_spiders_extra_legs",
+    "big_cat_manes_walrus_muzzles"
+  ],
+  "all_passed": true
+}
