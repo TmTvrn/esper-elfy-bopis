@@ -295,6 +295,12 @@ At the same counter, lift the lid on Embercup, add a drop of Brightseed, pull th
 
 ![Four amber eyes and a star key rise on a copper spring. The dials below the locksmith open the heart of the mountain.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/riftwick.webp)
 
+## Record a bar at Noise Parade
+
+[Visit Patchbay Loop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchloop). Press **E** at the pocket sampler. Try **Glass garden**, drag a plug to a new sound and tap the grid to change the tune. **WAV** saves a stereo loop. [See the panel](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/patchloop-live.webp) or [make the offline edition](patchbay/README.md).
+
+![Four bright cables connect the pocket sampler to a grid of sixteen steps. The drums and synth share the counter below.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/patchloop.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

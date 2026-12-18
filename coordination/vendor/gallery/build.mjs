@@ -58,6 +58,7 @@ const rooms = [
   ['salvage','Bolt Crew salvage yard','Follow the violet loop as a toy crane, press and forklift send folded panels around the recovery line.'],
   ['mix','Goo Crew','Follow the overhead drops from Gunkworks through Slime Division to the dark tins of Black Lagoon.'],
   ['pocketjam','Noise Parade pocket ensemble','Start a phrase on Crown Chimes and play it back with a ribbon vase, drums and a bead sampler.'],
+  ['patchloop','Patchbay Loop','Four bright cables connect the pocket sampler to a grid of sixteen steps. The drums and synth share the counter below.'],
   ['patchjam','Noise Parade wave studio','Tap three drum notes, mix the echo and try a pocket synth below the full-size Patchbay.'],
   ['coatroom','Painted Rooms','Swap the wall finish, airbrush a resonator and turn two stained tiles until the bands cross.'],
   ['waxworks','Waxworks','Three ways to make a mark share the second half of the craft bench.'],

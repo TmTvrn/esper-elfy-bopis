@@ -1,0 +1,109 @@
+wave	lane	slug	state	source	visit	note
+01-night-market	1	moonmilk	live	art-source/shelf-atlas/display-lab/floor/night-market.js	moonmilk	Illustrated shake sleeve folds around a constellation chart.
+01-night-market	2	icespore	live	art-source/shelf-atlas/display-lab/floor/moonmilk-tins.js	moonmilk	Icespore stamp rides the slush lever.
+01-night-market	3	petalwhip	live	art-source/shelf-atlas/display-lab/floor/moonmilk-tins.js	moonmilk	Mousse pot lid has matching outer and inner seals.
+01-night-market	4	brightseed	live	art-source/shelf-atlas/display-lab/floor/moonmilk-tins.js	moonmilk	Seed drop on the mixer vial.
+01-night-market	5	embercup	live	art-source/shelf-atlas/display-lab/floor/moonmilk-tins.js	moonmilk	Cocoa lid on the jar and the raised sample.
+01-night-market	6	bluebellion	live	art-source/shelf-atlas/display-lab/floor/jarbar-jars.js	jarbar	Yellow and violet seals on the storm sugar jars.
+01-night-market	7	fireroot	live	art-source/shelf-atlas/display-lab/floor/jarbar-samples.js	jarbar	Printed heat band wraps the pickle barrel.
+01-night-market	8	rootkind	live	art-source/shelf-atlas/display-lab/floor/jarbar-samples.js	jarbar	Plain and dipped tokens swap in the bowl.
+01-night-market	9	citralore	live	art-source/shelf-atlas/display-lab/floor/jarbar-samples.js	jarbar	Sun seal on the working clasp.
+02-first-play	1	vault-iris	live	art-source/shelf-atlas/display-lab/floor/lockworks-toys.js	lockworks	Dial 13 to lift the ruby iris from behind the amber lens.
+02-first-play	2	lagoon-depths	live	art-source/shelf-atlas/display-lab/floor/lagoon-chart.js	goo	Open the Black Lagoon tin for the lid chart and three bubbles.
+02-first-play	3	dirt-angel-track	live	art-source/shelf-atlas/display-lab/floor/traildeck-racer.js	traildeck	Track insert behind the Dirt Angel jump.
+02-first-play	4	rootlight-underground	live	art-source/shelf-atlas/display-lab/floor/first-play-case.js	sproutlab	Underground scene inside the Rootlight window box.
+02-first-play	5	vitreel-trail	live	art-source/shelf-atlas/display-lab/floor/trailmap-guide.js	trailmap	Copper trail joins across both leaves of the Vitreel map.
+02-first-play	6	pocket-twins	live	art-source/shelf-atlas/display-lab/floor/first-play-threads.js	firstcrack	Stitched patches on the Fuzzy Theory plush and clip.
+02-first-play	7	blue-coffee	live	art-source/shelf-atlas/display-lab/floor/counter-paper.js	pour	Cobalt spiral on the tilted demo and seven coasters.
+02-first-play	8	daytide-horizon	live	art-source/shelf-atlas/display-lab/floor/scentbar-art.js	scentbar	Daytide travel set opens onto a horizon card.
+02-first-play	9	riot-liner	live	art-source/shelf-atlas/display-lab/floor/counter-paper.js	foodline	Sprout Riot tray paper wraps the lip under all three samples.
+03-colour-and-motion	1	milktooth-shadow	live	art-source/shelf-atlas/display-lab/floor/enamel-crown.js	milktooth	Three-sided liner behind Mab in the coral carton.
+03-colour-and-motion	2	blueberry-channel	live	art-source/shelf-atlas/display-lab/floor/tide-live.js	boatyard	The sail racer follows the charted channel between the two shoals.
+03-colour-and-motion	3	fuzion-phase	live	art-source/shelf-atlas/display-lab/floor/powerbay-core.js	powerbay	Printed control dial on the Fuzion core.
+03-colour-and-motion	4	flock-seasons	live	art-source/shelf-atlas/display-lab/floor/first-play-trails.js	gardenbench	Lemon and indigo swatches under the Flock Roller.
+03-colour-and-motion	5	rift-echo	live	art-source/shelf-atlas/display-lab/floor/pocketjam-rift.js	pocketjam	Rift Echo drumhead carries the print.
+03-colour-and-motion	6	nibbin-burrow	live	art-source/shelf-atlas/display-lab/floor/first-play-burrow.js	firstcrack	Three letter sliders reveal nests on the Nibbin board.
+03-colour-and-motion	7	prismmilk-flight	live	art-source/shelf-atlas/display-lab/floor/counter-paper.js	cooler	A distinct drop for each flavor on the rail and at the back of the bottle lane.
+03-colour-and-motion	8	apple-orbit	live	art-source/shelf-atlas/display-lab/floor/atomizers-art.js	atomizers	Printed disc beneath the atomizer compact pointer.
+03-colour-and-motion	9	workshop-threshold	live	art-source/shelf-atlas/display-lab/floor/workshop-passage.js	workshop	Crystal trail print in the secret passage recess.
+04-last-light	1	heart-circuit	live	art-source/shelf-atlas/display-lab/floor/pocket-games.js	pocketduo	Heart lock bolt uncovers copper pads on the backplate.
+04-last-light	2	wavecourse	live	art-source/shelf-atlas/display-lab/floor/tumbletub.js	boatyard	Three vinyl rings rise on translucent waves above the playmat.
+04-last-light	3	pocket-volts	live	art-source/shelf-atlas/display-lab/floor/powerbay-cells.js	powerbay	Matched fields on the two Chargepoint cells.
+04-last-light	4	bloom-finish	live	art-source/shelf-atlas/display-lab/floor/first-play-trails.js	seedgames	Finish rail above the two seed race lanes.
+04-last-light	5	nesting-sky	live	art-source/shelf-atlas/display-lab/floor/first-play-trails.js	fieldclub	Flask and nesting mug share one continuous map.
+04-last-light	6	listening-loop	live	art-source/shelf-atlas/display-lab/floor/knitrail-weather.js	knitrail	Round stitched patch on the Cloudberry rain cape.
+04-last-light	7	sapstone-rings	live	art-source/shelf-atlas/display-lab/floor/jarbar-samples.js	jarbar	Sapstone coaster under the mug.
+04-last-light	8	halo-stack	live	art-source/shelf-atlas/display-lab/floor/lampstudio-art.js	lampstudio	Shadow panel in the upper Clearspace mobile.
+04-last-light	9	dock-run	live	art-source/shelf-atlas/display-lab/floor/ridecharge-cradle.js	ridecharge	Printed rail on the Power Pros charging cradle.
+05-worlds	1	lantern-delta	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	canopy	Scenic print and the matching medal story.
+05-worlds	2	saddle-of-glass	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	trailmap	Scenic print and the matching medal story.
+05-worlds	3	porcelain-dusk	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	milktooth	Scenic print and the matching medal story.
+05-worlds	4	tide-in-a-tin	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	gunkworks	Scenic print and the matching medal story.
+05-worlds	5	quiet-side	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	listening	Scenic print and the matching medal story.
+05-worlds	6	skywell	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	sipzip	Scenic print and the matching medal story.
+05-worlds	7	kickturn	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	glidebay	Scenic print and the matching medal story.
+05-worlds	8	quilt-fault	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	pogoform	Scenic print and the matching medal story.
+05-worlds	9	three-chambers	live	art-source/shelf-atlas/display-lab/floor/keepsake-stories.js	tasting	Scenic print and the matching medal story.
+06-keepsakes	1	spring-seed	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	canopy	Enamel disc at the hand press and in the album.
+06-keepsakes	2	high-camp	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	trailmap	Enamel disc at the hand press and in the album.
+06-keepsakes	3	night-pearl	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	milktooth	Enamel disc at the hand press and in the album.
+06-keepsakes	4	copper-scoop	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	gunkworks	Enamel disc at the hand press and in the album.
+06-keepsakes	5	aftertone	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	listening	Enamel disc at the hand press and in the album.
+06-keepsakes	6	updrop	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	sipzip	Enamel disc at the hand press and in the album.
+06-keepsakes	7	track-flare	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	glidebay	Enamel disc at the hand press and in the album.
+06-keepsakes	8	soft-portal	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	pogoform	Enamel disc at the hand press and in the album.
+06-keepsakes	9	nectar-keeper	live	art-source/shelf-atlas/display-lab/floor/keepsake-items.js	tasting	Enamel disc at the hand press and in the album.
+07-luna-line	1	luna-descent	live	art-source/shelf-atlas/display-lab/floor/forecourt-lightbox.js	shuttle	Mounted travel illustration and souvenir postcard.
+07-luna-line	2	starfall-span	live	art-source/shelf-atlas/display-lab/floor/forecourt-arch.js	mountain	Mounted travel illustration and souvenir postcard.
+07-luna-line	3	parcel-regatta	live	art-source/shelf-atlas/display-lab/floor/forecourt-fare.js	arcadePickup	Mounted travel illustration and souvenir postcard.
+07-luna-line	4	post-rush	live	art-source/shelf-atlas/display-lab/floor/lobby-post.js	checkout	Mounted travel illustration and souvenir postcard.
+07-luna-line	5	noon-lantern	live	art-source/shelf-atlas/display-lab/floor/lobby-post.js	lanternLift	Mounted travel illustration and souvenir postcard.
+07-luna-line	6	picnic-geysers	live	art-source/shelf-atlas/display-lab/floor/lobby-post.js	terrace	Mounted travel illustration and souvenir postcard.
+07-luna-line	7	steam-garden	live	art-source/shelf-atlas/display-lab/floor/crew-post.js	guest	Mounted travel illustration and souvenir postcard.
+07-luna-line	8	crew-eclipse	live	art-source/shelf-atlas/display-lab/floor/crew-post.js	lounge	Mounted travel illustration and souvenir postcard.
+07-luna-line	9	ropeway	live	art-source/shelf-atlas/display-lab/floor/crew-post.js	receiving	Mounted travel illustration and souvenir postcard.
+08-finders	1	night-sweep	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	2	coil-tide	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	3	ember-run	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	4	rain-vault	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	5	glass-waltz	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	6	lint-lift	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	7	jelly-parade	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	8	basalt-lock	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+08-finders	9	turn-gate	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Search scene in the book.
+09-keepers	1	bell-wisp	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	2	coil-stalk	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	3	veyr-spoke	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	4	fork-flask	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	5	ruby-inlay	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	6	tiny-clasp	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	7	parade-prize	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	8	red-girder	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+09-keepers	9	phase-timer	live	art-source/shelf-atlas/display-lab/floor/finders-pages.js	finders	Matching token under the brass lens.
+10-locksmith	1	hammer-pulse	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Tool on the lock.
+10-locksmith	2	star-key	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Tool on the lock.
+10-locksmith	3	violet-point	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Tool on the lock.
+10-locksmith	4	spring-compass	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Tool on the lock.
+10-locksmith	5	amber-forge	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Scene behind a catch.
+10-locksmith	6	star-cutting	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Scene behind a catch.
+10-locksmith	7	geode-stair	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Scene behind a catch.
+10-locksmith	8	clock-bath	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Scene behind a catch.
+10-locksmith	9	coil-room	live	art-source/shelf-atlas/display-lab/floor/riftwick-game.js	riftwick	Panorama behind all four catches.
+11-woven-rooms	1	sun-loop	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	Textile on the furniture.
+11-woven-rooms	2	tuning-fork	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	Textile on the furniture.
+11-woven-rooms	3	moon-brooch	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	Textile on the furniture.
+11-woven-rooms	4	hanging-rain	held	art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/11-woven-rooms/hanging-rain/hanging-rain.jpg	reelroom	Master received. Pair with Rain Station before placing.
+11-woven-rooms	5	kiln-heart	open		reelroom	Waiting for the paired illustration set.
+11-woven-rooms	6	night-pips	open		reelroom	Waiting for the paired illustration set.
+11-woven-rooms	7	tidal-steps	open		reelroom	Waiting for the paired illustration set.
+11-woven-rooms	8	silk-delta	open		reelroom	Waiting for the paired illustration set.
+11-woven-rooms	9	glass-fern	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	1	solar-tailor	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	View through the window.
+12-little-windows	2	echo-inlet	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	View through the window.
+12-little-windows	3	garden-transit	live	art-source/shelf-atlas/display-lab/floor/reelroom-cards.js	reelroom	View through the window.
+12-little-windows	4	rain-station	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	5	ember-marsh	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	6	hush-lift	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	7	tide-stair	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	8	thread-river	open		reelroom	Waiting for the paired illustration set.
+12-little-windows	9	prism-yard	open		reelroom	Waiting for the paired illustration set.

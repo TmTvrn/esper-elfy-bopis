@@ -4,6 +4,14 @@
 
 Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a surface that a customer can see when playing with a toy, opening a carton or taking an item from the shelf. The earlier 214 concepts stay intact. This is a separate list of new work.
 
+## Placement at close
+
+The [installation list](installed.tsv) follows all 108 briefs in wave and lane order. The source column points to the store code for each live print. Add the visit key to `floor/?visit=` in the [private lab](../../../../art-source/shelf-atlas/display-lab/README.md) to find its counter, press or toy.
+
+- **96 live** across waves 01–10 and the first three complete textile and window pairs.
+- **One held**. Hanging Rain is in the [art catalog](../../gallery/README.md). The matching Rain Station window is needed for the fourth room.
+- **Eleven open**. Five textiles and six windows have briefs. No image jobs are running. Build the next set of three complete pairs together to fill the second row on the reel.
+
 ## Studio delivery
 
 [Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) started with 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.

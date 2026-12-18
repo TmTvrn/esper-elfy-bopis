@@ -18,6 +18,7 @@ export const program=[
   ['spoons','jarbar','Six Spoons','The tasting game','Play a round','Turn Sipfruit and try the six jeweled spoons. Watch the crest, listen to the notes and repeat a tasting order from memory.','#ffc670'],
   ['zoomkin','zoomkin','Zoomkin','Kickturn Circuit','Ride the course','Steer a hover scooter through eight gates on the banked oval. Boost on the straights and switch to a chase camera.','#8aeafd'],
   ['finders','finders','Finders & Keepers','Puzzle Palace','Open the book','Drag the brass lens over nine paintings. Each missing detail belongs on a token. Put the letters together to meet the keeper of the key.','#ffd490'],
+  ['patchbay','patchloop','Patchbay Loop','Noise Parade','Make a loop','Patch four cables, tap a beat and turn the silver dials. Take a stereo loop home as a WAV file.','#c9ff51'],
   ['riftwick','riftwick','Riftwick','The four catches','Turn the lock','Wind the spring under the stone brow. A turn of each brass tool nudges the next one back. Four lit diamonds unlock a fifth illustration.','#ffbe68'],
   ['calyx','cradle','Calyx Orbit','The listening ring','Open the flower','Choose a flower. Turn three jewels toward their moons to hear its secret, then fold the copper petals into a ring.','#f6d49e'],
   ['reelroom','reelroom','Rooms on a Reel','Pillow Forts','Wake a resident','Choose a seat, then turn the second wheel to change the view outside. Find a pattern they share to meet the one who lives there.','#ffb5bb'],
