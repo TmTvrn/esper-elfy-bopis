@@ -115,7 +115,7 @@ export function curios(kit){
       label(serial,x-w*.338,y+h-.05,z+.031,0,.062,.054,wax,ivory)
       logo('curios',x+w*.063,y+h-.053,z+.019,w*.612,.093)
       label(name.toUpperCase(),x,y+.061,z+.017,0,w-.033,.087,paper,ivory)
-      figure(id,x,y+.155,z-.207,size,yaw)
+      figure(id,x,y+(id==='quillon_hush'?.152:.155),z-.207,size,yaw)
       if(id==='stitched_seraph_3d')figure('acolyte_nil_3d',x-.149,y+.155,z-.148,.246,-.5)
     }
   }

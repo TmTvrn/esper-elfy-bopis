@@ -79,6 +79,8 @@ export function brickWindow(kit){
   brick(x,.511,3,blue)
   brick(-.184,.084,6,red)
   brick(-.183,.218,6,gold)
+  // A cap tile bridges the studs under the stack and both boots.
+  box(-.184,.362,.336,.9,.026,.478,lemon)
   figure('silt_mender',-.204,.375,.346,.824,.045)
   // Safety-yellow press at the right freezes with a brick on the plunger.
   box(.463,1.135,.143,.135,.432,.139,gold)
@@ -272,7 +274,7 @@ export function bedtimeWindow(kit){
   put('rod',0,.146,.306,1.285,.128,.488,plum)
   put('rod',0,.21,.306,1.307,.045,.511,gold)
   for(let i=-2;i<=2;i++){
-    const x=i*.238,y=.247+.021*(i%2)
+    const x=i*.238,y=.236+.012*(i%2)
     put('bead',x,y,.309,.39,.178,.462,pink)
     put('bead',x,y+.044,.328,.384,.148,.456,paper)
   }
@@ -281,6 +283,7 @@ export function bedtimeWindow(kit){
   disk(0,.174,.605,.083,lemon)
   // Angle the single eye to the right-hand approach and bring the
   // flask forward enough to clear the back of the miniature night sky.
+  put('rod',-.011,.356,.351,.68,.026,.462,lilac)
   figure('nod_corker',-.011,.369,.381,.699,-.111)
   logo('cuddle',0,1.805,.421,1.522,.482)
 }

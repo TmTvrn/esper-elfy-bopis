@@ -20,6 +20,7 @@ import {finishVendorSculpt15} from './vendor-sculpt-15-finish.js'
 import {finishVendorSculpt16} from './vendor-sculpt-16-finish.js'
 import {finishVendorSculpt17} from './vendor-sculpt-17-finish.js'
 import {finishVendorSculpt18} from './vendor-sculpt-18-finish.js'
+import {finishVendorSculpt19} from './vendor-sculpt-19-finish.js'
 
 // Apply once to a freshly loaded figure before mounting or previewing it.
 // Earlier and replacement GLBs can have the same ID and a different unwrap.
@@ -44,7 +45,8 @@ const handlers={
   vendor15:finishVendorSculpt15,
   vendor16:finishVendorSculpt16,
   vendor17:finishVendorSculpt17,
-  vendor18:finishVendorSculpt18
+  vendor18:finishVendorSculpt18,
+  vendor19:finishVendorSculpt19
 }
 const finishes=Object.entries({batch5,gallery,...vendors})
 

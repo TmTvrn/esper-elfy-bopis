@@ -129,7 +129,7 @@ export function pitEnd(kit){
     box(x,.572,.279,.563,.104,.457,navy)
     box(x,.602,.514,.564,.021,.017,orange)
     label(left?'01':'02',x,.562,.522,0,.142,.061,navy,gold)
-    figure(left?'bin_brawler':'boss_glower',x,.626,.307,left?.481:.506,-s*.15)
+    figure(left?'bin_brawler':'boss_glower',x,left?.626:.624,.307,left?.481:.506,-s*.15)
     box(x,1.174,.247,.567,.076,.396,navy)
     box(x,1.188,.453,.569,.021,.016,orange)
     if(left){

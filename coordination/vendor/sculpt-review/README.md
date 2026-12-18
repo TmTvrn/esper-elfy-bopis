@@ -14,6 +14,8 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Lintel Ajar through Hollow Dray](neon-18/) opens a starry door, tips a heart toward the balcony and raises a dark planet between two tongs.
 
+[Gildgrin through Silt Mender](neon-19/) shows the five brass slots, both Oddle cartons and the marble inside the armor.
+
 [Gloop](gloop-and-surf/Gloop-Casts.webp) and [Surf](gloop-and-surf/Surf-Casts.webp) compare five Gallery originals to their old and new casts. [All five from four sides](gloop-and-surf/Gloop-and-Surf-Stamps.webp) show the eight points of contact under Spume’s crest and the six beads hanging from Ember Wick’s strand of wax.
 
 [Three more dolls in Cabinet 13](astra-cabinet/) show Matron Clutch’s eleven amber pods, Dame Pitch’s four hanging hands and the lace under Granny Tatter’s slippers.

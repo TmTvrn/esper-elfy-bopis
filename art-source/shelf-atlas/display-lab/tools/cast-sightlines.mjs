@@ -11,15 +11,17 @@ import {visibleAtPickup} from './vendor-study.mjs'
 // figures' own silhouettes from both approach heights at every stop.
 const {accents,extras}=buildFloor(),roster=casting()
 const displays=new Map(extras.map(p=>[p.level+'/'+p.x+'/'+p.z,p.id]))
-export function checkViews(id,g,ranges){
+export function checkViews(id,g,ranges,facings={}){
   for(const [a,b] of ranges)visibleAtPickup(g,a,b)
   const part=new Mesh(g,new MeshBasicMaterial({side:DoubleSide}))
   const points=g.attributes.position,b=new Box3(),target=new Vector3()
   for(const {max,key,department} of roster.find(r=>r.id===id).sites){
     const stop=tour.find(t=>t.key===key)
     const mounts=accents.filter(a=>a.model===id&&a.size===max&&displays.get(a.display)===department)
-    assert.equal(mounts.length,1)
-    const [p]=mounts
+    assert.equal(mounts.length,facings[key]??1,key+' display count for '+id)
+    for(const p of mounts)checkFacing(key,stop,p)
+  }
+  function checkFacing(key,stop,p){
     part.position.set(p.x,p.y,p.z)
     part.scale.setScalar(p.size)
     part.rotation.y=p.ry
