@@ -1,0 +1,13 @@
+Edit the supplied Chrome Fang campaign artwork into one striking vertical 4:5 full-bleed product photograph. Transform the round mirrored bottle in reference 2 into a pocket-sized collectible fragrance atomizer with an actual moving collar. Use reference 1 as the exact sculptural badge centered large on the bottle face. Preserve the lettering “CHROME” above “FANG” once only, its bright chrome, electric-blue beveled rim, black backing, red speed strokes and jagged triangular cutouts in the O, A and G. Discard all other text, people, hands, room, collage, sidebar, controls and packaging from the web scene.
+
+A flattened, circular silver-glass flask stands upright on a tiny oval foot. Like a polished piece of an alien moon, wonderfully weighty despite its size, smooth broad curved cheeks with two low swept ridges flowing up each shoulder into the neck. The locking mechanism is the hero. A thick, perfectly machinable rotating chrome collar at its crown has precisely THREE broad rounded triangular windows across the front. Under those cutouts, a single unbroken band of cobalt enamel lines up with the middle window. Just above the collar, a cobalt push button has popped up on its short piston, with one black pinhole spray nozzle facing the camera. On the silver rim a short raised curved arrow shows the direction of the twist. Beautifully crisp machining, shallow fluting only on the sides of the ring for thumb grip. A thin seam separates it from the body.
+
+Let the entire bottle occupy most of the shot with breathing room at top and bottom, seen almost head-on from a fraction above. Dark glossy violet studio floor fading to inky plum, one slender oil-slick arc cutting into the far bottom-right corner, one hot-pink reflected band along the lower edge. Long white highlights shape the shoulders, negative fill keeps the lettering clean and legible. Immaculate high-fashion macro still life. No reflections of people, cameras or buildings. No actual mouths, animal motifs, blades, spikes, spray clouds, unrelated objects, additional writing, watermark or border.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1122 × 1402 px · original PNG · no upscaling
+Draft · packaging/prompts/gear/chrome-fang-atomizer.txt
+Local art reference · packaging/references/chrome-fang/chrome-fang-logo.png
+Local art reference · packaging/references/chrome-fang/chrome-fang-scene.png
+Visual note · CHROME FANG is legible and the three windows are distinct. Cobalt is visible through the center window only.

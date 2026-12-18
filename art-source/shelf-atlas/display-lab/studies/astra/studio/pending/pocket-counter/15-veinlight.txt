@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 15-veinlight
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 1:1 • Opaque • images only • search off
+
+Prompt
+One 1:1 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+An intricate but restrained illustrated cover for a chocolate puzzle set. A 2 by 2 arrangement of four deep chocolate-brown faceted truffle tiles seen from directly above on a nearly black petrol-blue ground. Rounded square shapes and distinct thin channels of darkness between them. Each has its own fine branching gold path etched into the powdery surface. These gold paths match exactly across the gaps between pieces, ending in one pale center spark. The result reads as a continuous living maze. A few pinpricks of starlight in the dark gaps, foil edges and very gentle wax bloom. Leave a calm band of petrol blue above the four pieces for one beautifully spaced gold title “VEINLIGHT”. Give the foiled letters the contrast of a real gift box under raking light. No other elements or type.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sweet-mycelia/sweet-mycelia-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sweet-mycelia-kiosk.txt

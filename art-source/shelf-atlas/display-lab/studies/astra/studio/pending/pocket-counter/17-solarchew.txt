@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 17-solarchew
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A tiny pretend sweet dispenser with a rigid ivory upper body and a soft fuchsia lower pouch. A raised golden sun with short alternating rays and two eyes is the center of the pack. A real molded sliding blind has a small round handle, drawn halfway sideways. The remaining half of the blind shows a sleepy crescent eyelid, while the uncovered half reveals the bright wide-open eye underneath. Two removable ruby translucent toy cubes with smooth rounded corners fit into matching niches at the opening. A golden half-wheel trim on the side. Use only “SOLARCHEW” below the sun, tall bold navy capitals. Make the little eye travel rail and finger grip legible. No Earth fruit or nutritional text.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solarchew/solarchew-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solarchew-kiosk.txt

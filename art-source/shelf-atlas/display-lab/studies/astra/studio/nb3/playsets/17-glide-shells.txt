@@ -1,0 +1,11 @@
+BOPIS • 17 Glide Shells • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+A single low, wide retail carton for an alien hoverboard accessory pair, isolated on true alpha transparency. Complete package viewed head-on from just right of center, slim side face visible, comfortable clear margin. A giant sweeping italic G is cut out of glossy ink-black board with a rolled bright silver edge, the entire G forming the broad viewing window. Inside the fitted cobalt tray, reveal two mirror-blue replacement end guards shaped to hug the nose and tail of a personal hoverboard. One curving shell faces out in polished cobalt with three parallel liquid-chrome ribs arcing diagonally across it. Its matching counterpart turns over to reveal two unmistakable blunt orange press clips and its soft graphite rubber lining. Each guard has an unmistakably different tapered end. Upper left rounded chrome badge says GLOSS in strongly italic silver above GARAGE in orange, three slash stripes. Bottom edge reads GLIDE SHELLS in ivory. One clear small side drawing of a slim wheel-free board with only the two guard positions highlighted in orange. Sleek and specific, fine carton score lines, controlled specular highlights, premium printed toy catalog detail. No scenery, supports, cars, tires, occupants, hands, web icons, extra lettering or price stickers.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gloss-garage/gloss-garage-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gloss-garage/gloss-garage-scene.png

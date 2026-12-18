@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 04-cloudberry-rain
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A smiling, delighted alien child skims a deep cobalt puddle whose raindrops fall upward. An energetic, low-angle editorial photograph with brilliantly crisp suspended water. This Pellune has a bell-shaped indigo body, three little amber lenses across the front, two open listening loops growing from the head and a tiny gold soundstone dangling in each loop. The two loops poke through separate raised yellow-trimmed openings in a turquoise rain hood. Its loose cape has a real zipper, droplets on the fabric, and a glossy cobalt cloud-shaped patch pocket. In the strip wetted by a spray of water, a bright rainbow seam appears along that pocket. The edge of the cape skips the water surface like a skimboard. Let the creature tilt about fifteen degrees toward the camera in pure delight. No human face or limbs, dog, rabbit or human boots. Pale misty aquamarine sky. Set “Cloudberry Rain” in two lines of friendly inflated multicolor lettering in the open air on the left.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cloudberry-rain/cloudberry-rain-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/cloudberry-rain-loop-cape.txt

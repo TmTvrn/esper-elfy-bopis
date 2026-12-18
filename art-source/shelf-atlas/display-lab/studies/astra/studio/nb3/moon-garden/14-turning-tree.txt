@@ -1,0 +1,9 @@
+Make the companion square box-front art. This time the hero fills the image from root to crown. It is the new, separate miniature tree that locks into the empty socket of the Stillgrove base. A tiny ceramic clay-red planter has a triangular indexing tab at its very front clearly seated in the matching notch in the low pine-green tray with brass trim. The planter is a third of the tray width. Out of a gnarled flared base of deeply carved honey-colored wood grain, a slender twisted trunk branches into exactly three articulated boughs, each fitted with a ridged brass swivel collar. Each bough supports one wide verdant ribbon leaf twisted into an open loop of finely ribbed green with translucent amber droplets gathering all the way along its inner edge. Make the three openings easy to see, the three branches radiating in unequal arcs. One bough points toward the viewer so we can see tiny engraved position ticks beside the turning ring. Let the miniature curved wall’s four lamps recede into soft focus. Warm close-up product photography in a moody enchanted blue dusk. Print to all four edges. The matching dark evergreen enamel plaque at the bottom reads “STILLGROVE” in raised gold serif letters over smaller “TURNING TREE”. No extra words, mockup, person, animals, miniature furniture or ordinary Earth leaves.
+
+––––
+Google AI Studio · Nano Banana 3 (gemini-nano-banana-3) · Images only
+4K · 1:1 · 4096 × 4096 native · no upscale
+Conversation context · 13-lantern-terrace.jpg
+Local visual references interpreted in the prompt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/yard-solutions/yard-solutions-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-logo.png

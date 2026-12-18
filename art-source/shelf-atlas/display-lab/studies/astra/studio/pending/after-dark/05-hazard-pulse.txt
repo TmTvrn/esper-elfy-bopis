@@ -1,0 +1,15 @@
+BOPIS • After Dark • 05-hazard-pulse
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+Arrange a low smoky-violet screw-top jar, its small clasp charm and two matte stickers on a deep midnight satin sweep. Hero object at right is a fat glossy purple coil wound into an uneven triangular loop. The top turn thickens around a real steel split ring with a spring clasp. A little black face suspended in its central opening squints at the loose end trying to spring away. Make the two small stickers show that same coil wound tight and sprung wide. On the jar set “HAZARD” in glossy hot pink over the pale-rimmed violet script “PULSE”. A yellow and black diagonal warning stripe wraps around the lid seam without obscuring the name. Hot pink kicker light at left, a single white glint on the metal. Everything can fit back in the jar. No fruit or food.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene-jar.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/hazard-berry-charm-set.txt

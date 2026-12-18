@@ -1,0 +1,16 @@
+BOPIS • 08 Stack Shift • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+One isolated toy forklift carrying a pressed block, real alpha transparency with clean empty margins, no backdrop, floor or shadows outside its silhouette. Make it a wildly desirable physical tabletop toy for a faraway moon freight depot. Three-quarter studio product photograph. Squat lemon-yellow and graphite body at left. The driverless cab is a single sweeping curved smoked-blue visor rising from the rear counterweight. Bright cobalt hubs and massive indented soft black tires, two huge dark steel mast uprights with warm yellow edging, an exposed large cobalt knurled thumb wheel on the near side. Three amber pips inset along that mast are stops. Show both horizontal steel forks emerging through two matching rectangular slots under a lifted navy pallet to the right. A single block of folded silvery toy panels with violet corner pads and one orange pull loop on top is snugly cinched around the pallet by one bright red woven strap. Suspend this load two wheel-heights above the ground so the play action reads instantly. Clear gap below. Side applique reads BOLT CREW in a cobalt outline with yellow BOLT, ivory CREW and a treaded black tire O. Small title below reads STACK SHIFT. Real injection molded pieces, sculptural hinges, satin textures, physically controlled reflections. Keep all elements connected and completely inside the frame. No driver, earthly animals, shipping labels, human controls, other lettering, duplicate loads, packaging or additional objects.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lift-load/lift-load-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/men-over-boys/men-over-boys-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/recycling-ron/recycling-ron-logo.png
+
+Production note
+The forklift carries a short stack of folded panels, with the same orange reset loop and violet corners as the cube in Scrap Snap.

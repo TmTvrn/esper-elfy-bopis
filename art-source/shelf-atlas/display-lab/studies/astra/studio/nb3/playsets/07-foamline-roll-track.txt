@@ -1,0 +1,11 @@
+BOPIS • 07 Foamline Roll Track • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+Native 9984 × 6656 • JPEG • alpha channel no • no upscale or retouch
+
+Prompt
+Design a full-bleed landscape carton front for a race track assembled from soft foam. A single flat print, no mockup. A thrilling high-speed macro product illustration for an alien toy shop. One continuous open trough, built from ivory and flaming-orange foam track pieces lofted on chunky deep-navy trestles, winds from the upper right over a hump, plunges steeply and takes a wide banked turn across the bottom toward the viewer. Frame so its entire bold S is unambiguous and the route can really be built. Exaggerate the foreground. A single satin tangerine ball with one inlaid navy orbit and a tiny ivory dot is halfway around the nearest ivory bend, firmly seated in the channel. The next orange straight joins it with one gigantic dovetail joint. Tactile soft cells, individual compressed bead texture, clear joints, shadows under the ball, clean warm rim light and high-energy sweeping highlights. Sky seen through the track, dark ink teal grading to luminous electric blue with large abstract speed bands and a few suspended pale stone cubes. Graphic, dimensional, never busy. Top left build a bold pointed navy keyline shield around a bead-textured cream F and an orange cutaway wedge. Place FOAMLINE beside it in one very large italic line, FOAM warm cream and LINE bright orange. Below this the only other text reads ROLL TRACK in strong spaced ivory letters. Neat even margins around the masthead and perfectly readable type. No rollercoaster train, cars, double exposure, people, animals, service lettering, doodles, arrows, border, hands, price, fine print or packaging perspective.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-logo.png

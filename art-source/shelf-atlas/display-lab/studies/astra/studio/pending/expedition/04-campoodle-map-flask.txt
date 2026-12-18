@@ -1,0 +1,15 @@
+BOPIS • Expedition • 04 Campoodle Map Flask
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One handsome interactive miniature trail flask, front three-quarter catalog photograph at mug height, completely isolated on true transparency. Full object with ample clean alpha margin outside the loop and handle. A tall satin teal bottle nested partway inside a speckled buttery-ivory camp mug. A sculptural violet screw cap folds back into a broad finger loop. A short curved cream mug handle at right leaves a clean open space. The mug is the lower rotating half of a route puzzle. Show a bright thick tangerine trail from an embossed violet crescent on the shoulder down through two pierced ochre islands. It meets one little ivory alignment notch at the mug rim and continues on the mug in exactly the same width and direction, arriving at a cheerful striped amber tent with a split arch at the bottom. One shallow curved turning arrow molded into the rim. Thin cobalt stream, a tiny floating stone arch, a few nested cream contour lines. Reserve a large quiet area on the upper front for Campoodle over Outdoors in one charming, fully readable, thick rounded multicolor enamel wordmark. Forest green C, citrus orange, cobalt, turquoise and violet. Tiny nested contour lines inside the C and large O only. Real tactile powder coat, visible slip joint between flask and rotating mug, satin ceramic-like glaze, tightly controlled morning highlights. Show a single assembled item, no separate cap, extra cups, mountain scenery, flowers, people, animals, other words, background, package or web graphics.
+
+Source note
+The reference wordmark’s nested contours become a two-part turning map. The endpoint echoes the split-arch shelter.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/campoodle-nesting-flask.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-scene.png

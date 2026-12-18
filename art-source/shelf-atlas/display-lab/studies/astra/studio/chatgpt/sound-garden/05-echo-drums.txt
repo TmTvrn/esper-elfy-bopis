@@ -1,0 +1,12 @@
+One finished flat, landscape 3:2 front panel for an alien tabletop electronic percussion toy box. Set a sculptural two-line name and a single three-pad instrument together against a velvety, quietly black field with generous calm black space at both sides. Fill the center with one cohesive, tightly interlocked silhouette. Print artwork viewed straight on. No box perspective or surrounding mockup.
+
+Use only the two lines of lettering, the deep black extrusion and the chartreuse underline from image 1 as typographic references. Completely replace the words. First line must read exactly “RIFT”. Give those four large silver letters dramatic weight, a few nicks in the brushed faces, thick chamfered edges, a few recessed pinheads, black sidewalls, a narrow luminous lime return and a slight upward sweep. Nestle a black curved rail beneath. Across it paint exactly “ECHO DRUMS” in slanted unfussy chartreuse capitals with the dry brush energy of the reference, large and legible even at thumbnail size. Its underline starts blunt, stretches to a split bristle tail and becomes a single pulse of sound.
+
+Rising directly out of the upper contour of RIFT is a tactile musical instrument. Three round playing pads, all physically joined by a smooth curved yoke. One big central pad with a single translucent amethyst rim sits slightly higher than the two smaller flanking pads. Their three staggered arcs define the upper silhouette. Tilt the playing surfaces toward the viewer so we can see the large membrane visibly flex into a shallow dimple. One fine lime ripple travels outward from that dimple, echoed successively as fainter lime arcs on the smaller pads. Use image 2 solely for the tactile material sample, soft pebbled rubber and precision-molded ribs at the finger grips, here all rendered matte charcoal. Realistic elastic skin, soft edge light and highly dimensional commercial toy rendering. Only the drums, two lines of type and that pulse. Exclude all source names, source imagery, vehicles, furniture, scrap, tools, debris, hands, scenery, bass speakers, industrial slogans, extra copy or watermarks.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Draft · packaging/prompts/studies/jireh-rift-echo-drums.txt
+Local art reference · packaging/references/jireh/jireh-logo.png
+Local art reference · packaging/references/steven-casteel/steven-casteel-sensory-grips.png

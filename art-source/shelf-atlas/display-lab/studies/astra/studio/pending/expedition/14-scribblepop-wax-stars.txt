@@ -1,0 +1,15 @@
+BOPIS • Expedition • 14 Scribblepop Wax Stars
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+A real open drawing kit, near-overhead premium catalog photograph, all components isolated together on true alpha transparency with a clean even margin. One rich violet clamshell case with a charming scalloped five-point star recess and a broad lid tilted open. The tray holds thick concentric removable rainbow wax star bands surrounding a small black star core. The orange band is lifted completely out, leaving its obvious matching empty groove between the scarlet and yellow bands. On the right a sheet of torn warm ivory sketch paper tucked under the case supports this single loose orange wax ring. Show a crisp matching dry orange star outline stamped onto the paper beside it and a short row of grainy orange hatches drawn with its edge. A tiny cobalt line curls around the print like a trail through a floating mineral arch. On the inside lid spell Scribblepop in large exuberant individual letters, glossy yellow S, magenta c, violet and teal middle, one crayon-hatched orange b, cobalt l, pink, lime and purple ending. Give the stroke a real wax grain, a tiny golden scribbled crown and controlled bold ink outline. Add one plain iridescent foil disk seal at the corner, no lettering on the seal. Rich beveled wax contours, color rubbed onto paper, tactile hinge and latch. No people, hands, faces, fauna, extra writing, loose tools, background or overlapping kit copies.
+
+Source note
+A wax band becomes both a stamp and a drawing edge. The final small cobalt line completes the route motif.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/scribblepop-star-stamps.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-scene.png

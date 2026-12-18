@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 06-velvet-zip
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A genuine chunky black woven luggage strap holding three puffy fabric letter pockets V, I and P on clips, with enough room to tell they can be rearranged. The V is hot pink satin with a miniature working zipper down its left stroke and a big yellow four-point star. Draw the heart-shaped zipper pull halfway so a sliver of teal lining and the edge of a token peek out. The I is lilac with bubbly vertical quilting and the P lime with a violet-gold loop. Place a single cream “Velvet Zip” label against the black woven webbing at the lower right. Short silver spring hooks, stitching that actually follows the curves, dense velour highlights. Tactile and joyful, every corner clear.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-zip/velvet-zip-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/velvet-zip-letter-pockets.txt

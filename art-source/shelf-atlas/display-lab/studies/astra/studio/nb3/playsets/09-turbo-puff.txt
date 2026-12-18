@@ -1,0 +1,10 @@
+BOPIS • 09 Turbo Puff • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Make one compact carded toy for an alien pocket-racer aisle, immaculate retail product photo, perfectly front on, the full die-cut package floating on true alpha transparency. A low bright tangerine capsule racer facing right with a long streak of white reflected across one swept licorice visor. Two tiny visible indigo wheels with citrus hubs. A chrome turbine above the rear axle has a huge ruby spiral rotor facing us. The child's pullback grip is a springy milk-white silicone concertina tail molded into exactly three diminishing puffs trailing LEFT. Show narrow accordion pleats at each join. A gorgeous clear vacuum-formed blister follows the lobed contour of this whole exhaust tail so each puff can be seen in silhouette. No literal smoke. A deep midnight-purple backing card scalloped to the profile, one clean European hanging slot, a hot red streak rising to the right. Make the header an oversized puffy dimensional mark, TURBO in leaning orange lettering above PUFF in warm custard, outlined in inky black. Lettering and package form a single distinctive shape. Punchy candy-lacquer speculars, gleaming line along the blister lip, tactile satin board, generous clear margin. No other text, actual animals, slugs, antennae, mouths, figures, pilots, wings, scenery, labels or extra copies of the toy.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/turbo-slug/turbo-slug-logo.png

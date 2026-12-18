@@ -1,0 +1,15 @@
+BOPIS • Playsets • 20 Zoomkin
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+The flat full-bleed carton front for a single astonishing child-sized hover scooter. A pristine catalog object drawn with intense precision over huge gestural ink shapes. Edge-to-edge print. Place one complete upright scooter on the RIGHT in low three-quarter view, front facing left. A tall single ultramarine steering stem carries oversize royal-blue grips, a glowing rectangular headlamp and one little tangerine latch at its foot. The stem rolls in a single stroke into a long narrow textured deck. Replace both wheels and forks completely with TWO shallow horizontal oval lift pads at the extreme ends of the deck, each sculpted with three nested cobalt rings around brushed titanium. A narrow detached shadow and two blue reflections on a matte track prove the air gap under its entire length. A single fine orange stripe curls down the stem and all the way back to the tail. Blast a giant cropped cobalt Z behind it over midnight ink, crossed by a broad vermilion dry-brush streak climbing sharply to the right. Keep the steering bar, footboard, both pads and air gap perfectly clear of the brushstroke. Upper left reads Zoomkin, a giant glossy slanted wordmark with racing blue Zoom and orange kin joined in one continuous word. Long tapered Z, bright top edges and a fast underline coming back from the final n. Bold simplified shape hierarchy, silver-blue edge lighting, physical toy build, graphic kinetic contrast. No additional text, rider, limbs, wheels, support stand, Earth landscape, app icons, swooshes from known brands, sticker, border or box perspective.
+
+Source note
+The long blue Z and orange speed stroke frame a wheel-free scooter with a deliberately separate shadow.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/zoomkin-hover-scooter.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-scene.png

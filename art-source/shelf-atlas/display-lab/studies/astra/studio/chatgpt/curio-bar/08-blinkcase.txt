@@ -1,0 +1,9 @@
+Set this supplied illustrated blinkcase logo onto a full-bleed SQUARE dark indigo shelf card, an opaque print with one spectacularly tactile accessory photograph beneath the logo. Preserve the exact lowercase lettering “blinkcase” and its rainbow chrome rims, little square pixel trails, heart, star and slender orbit intact across the upper quarter. This is the only writing. Extremely close macro view of the near corner of one little iridescent lavender zip case rising up from the lower left, with a softly sculpted bubbly shell like an alien tide pool, woven violet binding and tiny mirror-bright silver zipper teeth. The zipper has traveled halfway around the corner. Show precisely where its two unzipped rows converge into one zipped row at the slider. A single fine spring-loaded silver clasp hooks through that slider, carrying the hero collectible, a thick crystal-clear OVAL resin shaker charm caught mid-swing, diagonally over the deep indigo on the right. Make the whole charm large and sharp. A miniature candy-pink planet with pearly swirls floats in a slender silver orbit inside the hollow oval. Confine all the loose turquoise, magenta, yellow and lilac foil star confetti to a shallow glittering heap at the lowest end inside it, leaving a distinct empty air chamber above. The star shapes are crisp and individually legible through the clear window. Restrict softbox reflections to the thick radiused rim and the case. Spectral caustics on indigo below. No hands, people, phones, other objects, website features, captions or borders.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Draft · packaging/prompts/gear/blinkcase-orbit-charm.txt
+Local art reference · packaging/references/blinkcase/blinkcase-logo.png
+Local art reference · packaging/references/blinkcase/blinkcase-scene.png
+Local art reference · packaging/references/steven-casteel/steven-casteel-confetti-charms.png

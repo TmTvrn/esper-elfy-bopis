@@ -1,0 +1,15 @@
+BOPIS • After Dark • 06-parasite-picnic
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A mischievous science-fantasy toy print called “PARASITE PICNIC”. Cream, strawberry-pink and neon pear-green title letters look like soft inflated tubes with tiny periscope eyes emerging from the holes in the letters. A single physical joke below. At a picnic cloth no bigger than a four-hole button sits a pleated translucent magenta cushion creature. Its three short swiveling amber periscopes, each a different height, are absolutely fixated on the lime droplet perched at the tip of an absurdly long tiny serving fork. The fork reaches from the far corner of the cloth back over its head. One accordion pleat pinches the handle. No ordinary arms, feet or face. Large simple chequered cloth, a beautiful moody petrol background, pale vertical steam curls, hard highlights on the periscopes and the clean graphic detail of vintage toy box paintings.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/parasite-picnic/parasite-picnic-scene-blister.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/parasite-picnic-pack-comparison.txt

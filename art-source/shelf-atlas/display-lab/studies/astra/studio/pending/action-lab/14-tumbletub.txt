@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 14-tumbletub
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 1:1 • Opaque • images only • search off
+
+Prompt
+One 1:1 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A gorgeous bathtub race, dazzling airbrushed toy art with an exuberant puffed title “TumbleTub” made of welded pastel inflatable letters across the top. Three separate inflatable ring gates recede in perspective through a curling cyan wave. Sunshine-yellow in front, lilac second, powder blue third. One side of each ring tilts up just enough to thread a tiny iridescent bubble racer carrying a bright orange fin. A trail of playful bubbles shows the path through all three. Put the racer right at the yellow gate. Light hitting inflated plastic shows fine radial wrinkles at the inner curves and a real welded seam around every perimeter. Glossy whites, turquoise reflections, clean dark blue gaps between loops. No pool swimmers, faces, ducks, fish, tile floor or additional words.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tumbletub/tumbletub-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/tumbletub-floating-rings.txt

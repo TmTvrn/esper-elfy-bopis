@@ -1,0 +1,16 @@
+A single close square studio photograph of the miniature physical Melt House menu topper from a collectible ice cream counter. Take the central scalloped emblem from the actual product artwork in the upper left photo of reference 1. Reference 2 supplies the exact die cut, script, lettering, spacing and original colors. Reference 3 informs the cocoa and faded teal setting only. Frame the topper nearly straight on and large, filling the shot with a little clearance around its lobed edges. A sliver of the fine layered gilt and pale blue edge, shadow of the little sign on the cocoa panel behind it, and the top lip of a teal miniature menu stand at its foot give the viewer a sense of its physical scale.
+Keep the ivory base, thin golden and powder blue keylines, tiny red cherry and blue splashes, elegant connected chocolate script “Melt” over “House”, and the small red plaque with the only other wording “ICE CREAM”, exactly as drawn. Here is the single proposed alteration. Follow the long dark underline already present in the mark, sweeping out from the foot of the capital H in House into the terminal of the final lowercase e. Coat ONLY this one continuous underline stroke, including its central round hanging drip, in rich, wet-looking cherry-red lacquer in low raised relief. Join it smoothly from H to e without changing the original letter geometry. The remaining lettering stays chocolate brown. The longest highlight is one unbroken reflected ribbon of white curving smoothly along the full sweep between those letters. Shape its reflection with a broad overhead key and a thin rim. Show the meniscus where the jewel-like lacquer rises off the finely textured ivory surface, tiny rounded edges and contact shadow.
+Reference 4 is only a red surface material cue. Discard all its lettering, name, characters, emblem and background. Ignore all proof sheet details and campaign graphics. No extra text, no food in the foreground, no people or hands, no panels, watermarks, annotations or web interface. Photograph one coherent tactile miniature.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-red-lacquer.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/melt-house-counter.txt
+Local art reference · BOPIS Studio/Previews/Cloud/38e6079e5485a9382e38dfc5.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-logo.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-scene.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-red-lacquer.png
+Last reference · Surface material only
+Visual note: The red underline has a continuous white highlight across the H-to-e sweep. A separate pin of light marks the drip. The top of the teal stand has a visibly distressed edge.

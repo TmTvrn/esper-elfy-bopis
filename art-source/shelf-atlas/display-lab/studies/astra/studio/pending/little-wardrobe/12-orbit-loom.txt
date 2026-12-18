@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 12-orbit-loom
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 art-directed studio photograph for an extraordinary toy department, practical scale, rich surface detail, accurate shadows and highlights.
+
+A small practical tabletop weaving kit for beginners arranged on a clay-colored linen surface. A broad amber ring with eight blunt copper pegs set into its rim. Two lengths of burnt-orange and ivory cord loop alternately over pegs and meet in the middle in a half-finished twist band. One open path makes the next move self-evident. Pull the finished end of the cuff around the lower rim to show what it becomes. A small flax drawstring bag at the left edge bears a terracotta spiral with four guiding dots, and the words “ORBIT LOOM”. Morning side light brings out the cotton twists and metal texture. No fire, incense, spiritual symbols or magic effects.
+
+Tactile detail, believable scale and weight. No human models, hands, display interface, price labels, overlay type or extraneous writing.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ceremonia-dust/ceremonia-dust-pouch.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/ceremonia-orbit-loom.txt

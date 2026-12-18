@@ -1,0 +1,8 @@
+A new square product print for “PULSE GARDEN”, a tap-responsive rhythm lamp for a toy music shop on another planet. Edge-to-edge art. Set one unusual instrument low on a rich midnight navy lacquer table, dramatically lit. A translucent turquoise spring spine rises upward from a low ribbed navy base with one big coral silicone drum pad on its front lip. On the spine nine pairs of suspended fiber-optic tendrils curl upward and outward from a hollow diamond heart in mirror-symmetric arcs. On each tendril, a deliberate string of fine milky-white and coral beads catches the light, growing from tiny dots into glowing globes. Catch the instant a beat is halfway up the lamp, a single band of much brighter coral bulbs crossing three rows, a warm red reflection on the tabletop and a visible wave pressed into the soft silicone pad by the small rounded tip of a lone satin blue striker resting across it. The overall silhouette is that of an invented bioluminescent organism sensing sound, open, elegant and unmistakable. The material must feel touchable and robust, not like a computer diagram. Above the toy, spaced custom ivory capitals “PULSE GARDEN”, the U encircling a single little coral light. Elegant negative space, entirely visible silhouette. No further copy, hands, lettering fragments, Earth animals, faces, leaves, glitter mist, screens, wire leads or decorative frame.
+
+––––
+Google AI Studio · Nano Banana 3 (gemini-nano-banana-3) · Images only
+4K · 1:1 · 4096 × 4096 native · no upscale
+Conversation context · 10-wildflower-frequency.jpg
+Local visual references interpreted in the prompt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/prana-pulse/prana-pulse-logo.png

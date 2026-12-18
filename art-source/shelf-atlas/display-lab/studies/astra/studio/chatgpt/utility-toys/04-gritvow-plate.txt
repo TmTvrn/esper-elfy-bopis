@@ -1,0 +1,12 @@
+Make a single tightly framed 3:2 landscape product photograph of the angled graphite side tank of a compact walk-behind floor scrubber sold as a precise miniature of the real machine from an off-world toy shop. Use the physical machine in the very center of the supplied artwork for industrial design, surface texture and palette. Replace every marking on it. Make this a handsome, painstakingly detailed real object. Focus on the maker’s plate, the graphic on the tank, and the little catch for opening the service compartment. Rear hose and handle at left, machine nose at right.
+
+On the largest angled side facet place one crisp tightly nested emblem reading “SV”. The S is unambiguously a capital S, brushed silver with a thin dark inset edge. The V is bold signal yellow. Its rising right stroke folds sideways into a thin angular yellow perimeter stripe that wraps around the tank. Below the left end of the handle, just above the service seam, bolt on a small dark plate with four tiny silver corner pins. On the plate repeat the little silver-and-yellow “SV” at left. Beside it spell exactly “SweepVolt” in heavy forward-leaning mixed case, Sweep in silver and Volt in yellow. Beneath it a narrow yellow strip reads exactly “SV-42” in black. Draw inspiration from the lower lettering in the reference for these finishes alone. Every letter and every stripe is physically attached to the machine. No source letters or company name.
+
+Let a chunky black corrugated hose curl up into its docking clip on the left. A small recessed tactile latch sits beside the seam. A warm amber running lamp catches the eye at the right edge, above a sliver of the black round scrub deck and its real, densely packed yellow bristles. Raking soft work light brings out satin silver grain, pebble-textured charcoal polymer, hairline seams and believable wear. Sharp legible plate, restrained shallow depth of field behind the casing. No wall graphics, freestanding logo, ruins, rubble, tear effect, extra copy, claims, stickers, humans, hands, badges outside the machine, frames or overlays.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1536 × 1024 px · original PNG · no upscaling
+Draft · packaging/prompts/studies/gritvow-plate.txt
+Local art reference · packaging/references/gritvow/gritvow-logo.png
+Visual note: The view includes the entire scrubber. The yellow perimeter stripe runs below the V as a separate element.

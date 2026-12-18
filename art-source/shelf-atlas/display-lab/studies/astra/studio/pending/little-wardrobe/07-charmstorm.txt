@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 07-charmstorm
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+One 3:2 full-bleed illustrated print, as the final flat artwork seen straight on. The art runs all the way to the four edges.
+
+A colorful, ambitious flat lay photograph for the front of a toy craft kit. “Charmstorm” forms the top of the image, each large, precisely formed letter a threaded enamel bead. A visible pink cord runs through every letter. Beneath this, “STUDIO” in fat square alphabet blocks. The cord leads down into a perfectly fitted open tray of shiny components separated by color and shape. In the foreground it has been pulled out into a half-finished wristband of bright violet, lime, coral and turquoise letters and stars. The exposed end of the cord falls through a hole in the next glitter bead. Capture that one tiny tipping bead as if arrested at the moment of assembly. Matte dark navy backing board, crisp pale directional highlights on the glossy beads, a few real knots. No additional words or loose filler graphics.
+
+Keep the principal silhouette and lettering legible from several steps away. No outer box, mock-up, frame, page gutter, barcode, captions or additional text.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/charmstorm-studio/charmstorm-studio-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/charmstorm-letter-studio.txt

@@ -1,0 +1,13 @@
+BOPIS • 14 Mobile Mechanic • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+Photograph one opened mobile workshop playset for a toy store in the Wonder Wheel. Single take-home folding toy van, extra crisp product cutout with true alpha transparency. Slightly high three-quarter side view, low wedge-shaped driver's visor faces right. The entire broad side has hinged DOWN into a level workbench on two folding braces. Inside the service bay, two warm work lamps illuminate a neat row of four huge silver sockets held in clips, three red pull drawers and one large matching bolt. On the bench one detachable yellow twin grabber bends its two short articulated arms into an arch above orange striped jaw pads. A great removable silver open-ended toy wrench stands upright against the right edge of the workshop in a cobalt storage clip, completely visible. Make the wrench and raised canopy define the silhouette. Charcoal molded hull, saffron diagonal stripes, cobalt hinge pin heads, ribbed tires, dark teal panoramic canopy with no human controls. Mounted along the canopy, one clean compact BOLT CREW mark with a tire for O, yellow BOLT and warm ivory CREW. MOBILE MECHANIC on the front bench rim in slanted cream type, nothing else. Precise injection seams, satin rubber, tactile finger tabs, strong visual hierarchy. Entire toy inside the image with empty alpha margins. No spare vehicles, people, familiar creatures, hands, brand badges, old tools, service advertising, scenery or a box.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mobile-mechanic/mobile-mechanic-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/pack-study/study-02/05/023-02.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/c-and-b/c-and-b-logo.png

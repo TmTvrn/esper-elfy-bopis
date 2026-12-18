@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 18-mintkind
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A refined miniature mint tin viewed from slightly above. A pressed-aluminum oval sliding case in speckled turquoise enamel. The rounded white embossed outline of a drop makes a tactile thumb slide, pulled halfway to reveal a single hollow loop-shaped leaf and one pale seafoam tablet nested in a scalloped tray. Dot of white glint on the polished inner rail. On the closed end, a crisp white emblem of three curled leaves sits next to the word “Mintkind” in friendly geometric lettering. Clean separation of metal, matte confectionery-like resin and enamel. One product only, elegant tactile packaging that looks at home in a toy shop. No clinical claims, ingredient lists, loose tablets, external drip or printed background.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mintkind/mintkind-pack.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/mintkind-kiosk.txt

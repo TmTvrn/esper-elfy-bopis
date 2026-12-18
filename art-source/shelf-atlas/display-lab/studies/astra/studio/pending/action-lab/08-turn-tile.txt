@@ -1,0 +1,15 @@
+BOPIS • Action Lab • 08-turn-tile
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+One tabletop game of race-route tiles on a low navy tray with bevels of luminous blue. Seen nearly overhead. A narrow curved copper inlay turns across one thick square tile that can be rotated on a circular bearing halfway through its turn. On the adjoining fixed tiles, two straight lines of polished copper head toward it, leaving an obvious gap the next player can solve. A tiny cream split arrowhead marks the start and the two silver letters “VF” are molded into one corner. Three child-friendly finger scallops along the raised front edge of the turning tile. Blue-black marble veining kept very subtle so the turns are legible. No room, cars, adult tools or extra objects.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/vitra-floor/vitra-floor-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/vitra-floor-track-tiles.txt

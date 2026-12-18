@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 03-basement-ufo
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A tiny interplanetary streetwear jacket sold as a toy accessory. Crop the body short and broad with four short folded pockets instead of human sleeves, a slim slot behind for a folded paper tail and an oversized back pleat. Polished dark blue and indigo satin, one cuff turned up to reveal acid-lime inner fabric. “Basement” in tight lime script above metallic blue-violet “UFO” on the chest. The hollow opening in the round O sits under an actual raised clear acrylic saucer dome pocket. Its occupant is a single glossy violet toy star tucked halfway into the dome through a snap slot. At upper right show one little pearly black snap undone. Tangible puffy quilting, tie loops, enamel glints. Do not include a model, hanger or extra banners.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/basement-ufo/basement-ufo-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/basement-ufo-star-jacket.txt

@@ -1,0 +1,12 @@
+Edit the supplied travel fragrance case artwork into a finished square catalogue photograph, one complete physical product for a luxury toy shop on a distant planet. Preserve the warm woven tan slipcase, two slim frosted scent bottles in aqua and blush, cream lining, wispy tassels and oblique sunlight. Remove the hands, all the original lettering, the inset and the secondary image.
+
+Look down from a high three-quarter angle. A single rectangular linen drawer slides halfway out to the right of its fitted sleeve. On the left, the broad sleeve carries only the elegant dark teal word “DAYTIDE” and one smaller line directly below it reading “Twin scents”. Tie it with a thin cream cord ending in two short tassels away from the type. On the exposed right half, two finger-sized frosted glass atomizers nest side by side in close parallel wells, tips aligned and touching. Their flat inner faces fit together. The glitter of a small gold docking pin at the join gives away the play feature. Each cap is one half of the same strange curling double wave, with a line of milky opal inlay that travels up the pale aqua cap, swirls over the seam and continues down its blush twin. Together their contours make a single sculptural crest with a circular opening through it. On the aqua side the cap’s little sliding shell is raised in its track, revealing a silver spray button with a single fine black nozzle hole. The right cap is closed. No loose third cap. Keep the glass unlettered.
+
+Sculpt the pair like two otherworldly tide seeds, with delicate rows of tiny raised glass pearls trapped inside their thick bases. Warm sand-colored stone, subtle long shadows, brilliant glass edges, visible linen and perfectly legible ink. Center the whole set with a clear margin around every edge, sharply focused through to the far tassel, intimate and tactile. No person or body part, liquid splashes, drink imagery, Earth creatures, symbols of health, extra objects, caption, collage, watermark or other writing.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/daytide-scent-pair.txt
+Local art reference · packaging/references/tide-duo/tide-duo-case.png
+Visual note · Both text lines are legible. The raised aqua shell interrupts the wave inlay, and the circular opening sits mainly in the blush cap.

@@ -1,0 +1,15 @@
+BOPIS • Expedition • 06 Nightcrawler Club
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+Photograph a single take-home night observation kit, complete die-cut blister card isolated on native alpha transparency. Perfectly straight-on framing, quiet clear margin around its whole dramatic outline. A real palm-sized violet field lamp with chunky ridged grip, recessed lens, bright lime thumb switch and a short cloth loop sits snug in a fitted clear pocket at lower left. It points diagonally up and right across a partially extended sliding midnight-blue field card. On the printed insert, a clear cone of chartreuse under UV light reveals a trail of paired glowing oval impressions leading over a dark floating mineral arch. A tiny silent alien at the end is simply two intersecting open loops of deep periwinkle enamel with a single bright drop of water suspended in their center. Let the last oval match the light in the drop. Show a thumb notch and visible sliding track. Raised wet moss texture at the lower edge. At the top a delicate luminous crescent moon punctuates large flowing purple Nightcrawler script, dark glaze, chartreuse edges and two bright drips. Hang a little chipped violet plank spelling Club in lime beneath the last letters. Keep all lettering distinct from the light trail. Fine blister edge reflections, rich inks, no other lettering. No bat, skull, wings, paw prints, bugs, familiar fauna, faces, real landscapes, human hands or background.
+
+Source note
+Nightcrawler’s green beam reveals paired ovals made by a local two-loop visitor. Swamp Club supplies wet moss texture only.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/nightcrawler-field-lamp.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nightcrawler-club/nightcrawler-club-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/swamp-club/swamp-club-logo.png

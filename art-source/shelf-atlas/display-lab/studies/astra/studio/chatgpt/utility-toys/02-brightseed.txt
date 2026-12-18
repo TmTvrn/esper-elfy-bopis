@@ -1,0 +1,11 @@
+Make one square editorial product photograph for the imaginative drinks counter in a fantastical toy emporium. One little amber pantry bottle of tart mixer drops, crisp and upright on a bright saffron counter. Preserve the shape of the amber glass bottle, dark rubber bulb, black ribbed collar, saffron colour field and circular splash motif at left in the reference. Discard all source words and photos. Create a completely new flavour identity.
+
+Give the bottle a particularly short satin-black squeeze bulb above a wide, tactile, finely fluted black screw collar and a polished amber glass shoulder. A small glass pipette is visible inside the neck. Dress the amber bottle in pure white cotton paper ending in a solid ruby-red band at its foot. A clean, striking, flat graphic on the white label shows one golden-orange seed, split in a curving spiral to reveal three little ruby chambers inside, the jewel-like seed of an imaginary fruit. The label bears only two perfectly legible inscriptions. “BRIGHTSEED” in bold dark modern capitals across the top, and “Tart mixer drops” in clear white lettering on the ruby bottom band. Leave every other surface wordless.
+
+One circular orange splash is PRINTED on a saffron display panel behind the product, a simple matte, slightly grainy screen print rising around the bottle and echoing the curl of the seed. At a little distance to one side, a large, full pitcher of bright amber drink in soft focus supplies scale and context. Its elegant handblown glass loop handle spirals away in the same rhythm. Warm light passing through the bottle casts one clear amber caustic onto the counter, with natural contact shadows and finely focused paper fibres. Preserve the full product with a clean perimeter. No actual liquid splashing, fruit, humans, inset images, collages, medicinal or nutritional symbols, claims, dosage, microcopy, slogans, other containers, price tags or watermarks.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/wildcell-brightseed.txt
+Local art reference · packaging/references/wildcell/wildcell-logo.png

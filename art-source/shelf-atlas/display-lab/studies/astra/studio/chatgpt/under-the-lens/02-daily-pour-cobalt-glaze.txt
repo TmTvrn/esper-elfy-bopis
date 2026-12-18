@@ -1,0 +1,18 @@
+Edit the first artwork into a tactile, square, fine-detail photograph of the ceremonial loop cup at the alien toy café The Daily Pour. Use the first reference as the precise product and camera guide. Preserve the low rounded bowl, powder-blue matte speckled open ceramic ring supporting it, clean unbroken circular opening all the way through to the dark pine background, flattened foot, narrow burnt-orange inner rim and the rich cobalt-blue coffee seen from slightly above. A delicate vertical pour of warm ivory milk opens three tight concentric ripples on the blue surface, with just one curl of steam. Match its elegant proportions. Let the cup fill almost the entire square.
+
+Finish proposal. Add a fitted cobalt-glazed stoneware sleeve around the outside of this shallow bowl only, with a clean narrow gap under the burnt-orange lip leaving an ample view of the liquid inside the bowl. The bottom of the sleeve meets the matte speckled ring at a precise, tactile hairline with a narrow exposed warm clay edge. Show tiny accumulations of indigo glaze in a shallow horizontal groove, smoky pale breaks over the rolled edge, a few golden mineral specks and a very fine network of hairline crazing under a smooth shiny surface. Think of the finish in the last sample projected only onto the outer sleeve, no letterforms or initials from it. It should look like a ceramic piece held in the palm of a hand. Keep the rest of this distinctive vessel unchanged.
+
+Direction from references two and three is the print palette and glazed material contrast, with a restrained apricot curve just touching the left edge. Frame the product detail to exclude the sign lettering and other graphic elements entirely. Soft broad white key light reflected in the deeply glazed cobalt band, narrow warm light tracing the inside of the hole, subtle grain and crisp contact shadow at the foot. True macro lens, razor-sharp junction, balanced colors. One object and a single pour. No human, hand, pot, signature, typography, sample monogram, captions, web graphics or other props.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1254 × 1254 px · original PNG · no upscaling
+Study · Finish proposal for visual evaluation only
+Draft · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-cobalt-glaze.txt
+Product brief · art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/daily-pour-blue-coffee.txt
+Local art reference · BOPIS Studio/Previews/Cloud/48bda0eccddcde52934d13b9.jpg
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/daily-pour/daily-pour-logo.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/daily-pour/daily-pour-scene.png
+Local art reference · art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-cobalt-glaze.png
+Last reference · Surface material only
+Visual note: The glaze meets the orange rim directly and reads as part of the bowl. The exposed clay seam is at the lower edge above the open ring. The sign lettering is outside this close-up.

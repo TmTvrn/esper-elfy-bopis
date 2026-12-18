@@ -1,0 +1,15 @@
+BOPIS • Pocket Counter • 09-prismelt
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+One 4:5 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+A snap-together toy ice pop with an elongated hexagonal-prism silhouette. One half satin rose resin, one half pale glacial blue resin, each softly frosted inside a brilliantly clear polished outer shell. Keep the two halves separated by a little clean air so the stepped, complementary bite-shaped interlock down the middle is obvious. The base of each half rests on one prong of a common translucent fork handle, one prong extended slightly higher. A tiny iridescent triangular hanging tab at the neck. “PRISMELT” in miniature but crisp aubergine capitals debossed across the broad handle. Faceted highlights, cloudy bevels, crisp toy connectors. No drips outside the silhouette or food props.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumnal/lumnal-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/lumnal-prismelt.txt

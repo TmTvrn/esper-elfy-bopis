@@ -1,0 +1,15 @@
+BOPIS • After Dark • 03-black-lagoon
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+
+Prompt
+One 4:3 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+One exquisite shallow oval novelty tin for a viscosity puzzle. A chrome teardrop tab has lifted a hinged lid halfway open so we can see both its enamel lettering and the dark oil-like material under a closed clear lens. A small polished gold disc appears to sink in the angled ripples. Tiny turquoise and fine golden contour lines along the rim. The bold cream and deep teal letters “BLACK LAGOON” have slightly drooping tips and are shaped like reflections in a pool. A tiny setting orange sun catches the rear hinge. Real stamped tin, restrained lacquer highlights, top-down three-quarter composition, strong reading at thumbnail size. No radio mast, headphones or third word.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/black-lagoon/black-lagoon-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/black-lagoon-ooze-tin.txt

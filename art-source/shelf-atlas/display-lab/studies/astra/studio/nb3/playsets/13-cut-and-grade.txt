@@ -1,0 +1,12 @@
+BOPIS • 13 Cut And Grade • first pass
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:3 • Transparent • images only • search off
+Native 4672 × 3504 • PNG • alpha channel yes • no upscale or retouch
+
+Prompt
+One entire premium tabletop dig-and-discover toy, out of the box, on native transparency. Three-quarter catalog photograph of a low, wide, ochre landscape tray on a cobalt rocker base. Left rear corner mounts a chunky yellow articulated excavator arm on a real round turret. Make that arch the silhouette. Cool steel pivot pins, dark elbow stops, orange thumb tabs, broad black rounded scoop. The scoop is peeling up one enormous molded honeycomb ground tile by the lip. In the matching open pit DIRECTLY BENEATH, show an unmistakable prize, a silver folding-panel cube with violet corner protectors and one orange pull loop reaching up. Beside the pit, a little yellow survey pennant on a peg. Right half of the play surface is still level with satin striations and a broad curved track impressed into the clay-colored plastic. No actual dirt. Big sculpted mark on the base reads BOLT CREW, BOLT golden with a black rubber tire O, CREW cream with cobalt outline. Beneath, only CUT & GRADE in yellow brush lettering. Show the complete base, every point of contact and 6 percent clear space. Tactile high-end injection molding, satin grain, deep clean recesses, broad softbox highlights. No loose digger vehicle, people, familiar life, foliage, printed background, additional words or packaging.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/romeos/romeos-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/recycling-ron/recycling-ron-logo.png

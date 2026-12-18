@@ -1,0 +1,14 @@
+BOPIS • Expedition • 13 Precision Finish
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+An 8K flat landscape full-bleed package front for a collectible model-painting kit. Powerful painted hobby-box illustration, deep cobalt honeycomb recess, polished silver and cherry-red enamel double rim. The product is an original little alien shell in close-up, a low triangular body with two unequal open listening hoops rising over a central suspended amber resonator. A few tiny facets of vitreous scarlet and cobalt echo a stained-glass field specimen. The shell occupies the upper right, fully visible. At upper left a slender silver artist's airbrush with a tiny paint cup and tactile top lever releases four smooth definite ribbons of bright blue, red, orange and gold. They curl across the raised ribs of the miniature, visibly wrapping around the curved resin. At the far right leave a narrow untouched gray segment and a crisp mask edge to show the transformation from bare model to deep candy gloss. Large forward-slanted dimensional title PRECISION in brushed silver over FINISH in lacquer red on a compact dark blue badge to the left below the tool. A small blue strip reads MODEL PAINTS. Only these words. Along the bottom quarter show one straight clear window with precisely six evenly spaced small paint pots, lids in indigo, bright blue, red, orange, gold and pearl silver. Clear edge highlight, dark spaces between the pots. Expressive meticulous airbrush, scale cues in the stand pins, hero silhouette and title never overlapping. No cars, machinery beyond the art tool, shop name, people, tools in use by hands, Earth animal, service lettering, extra claims, border or mockup.
+
+Source note
+Keep the silver airbrush, colored ribbons, honeycomb and chrome-red title. The resin toy borrows the local open-loop anatomy and Vitreel colors.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/precision-finish-craft-paints.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png

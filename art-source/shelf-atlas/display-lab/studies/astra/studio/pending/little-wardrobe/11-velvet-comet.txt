@@ -1,0 +1,15 @@
+BOPIS • Little Wardrobe • 11-velvet-comet
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 3:2 • Transparent • images only • search off
+
+Prompt
+One 3:2 catalog photograph with genuine transparent background. The whole product and every projecting part must fit inside the frame with a narrow clear margin.
+
+Front three-quarter catalog view of one round-sided cobalt quilted pouch. Soft deep buttoned dimples. A hot pink cord runs through an oval track bordered by narrow gold piping across the front. A single translucent rose comet with a fat glittering tail can be slid on that cord to act as the actual zipper pull. Leave the track slightly open behind the comet, with a thumb of bright raspberry satin visible through the secret pocket. Above, a hand-embroidered cream and magenta “Velvet Comet” in curvy retro script floats on the cobalt velvet. Oversized seams and bright braided piping, stellar glints restrained to the polished rose pull. No separate loose object.
+
+Plausible molded junctions, precise highlights, clear material changes, everything sharp. No supporting surface, cast shadow outside the silhouette, printed checker pattern, additional copy or graphic overlays.
+
+Text-only input. Local design references consulted
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-comet/velvet-comet-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/velvet-comet-orbit-pouch.txt

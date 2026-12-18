@@ -1,0 +1,13 @@
+One finished flat, ultra-wide landscape 2:1 shelf header, full bleed, for playful reusable drinks bottles in an alien toy store. A decisive two-part composition. The complete “SipZip” wordmark from image 1 is the sole element on the left half, large, centered with breathing room against a plain saturated aubergine field. Match the supplied artwork as closely as possible in silhouette, case, spacing, order, bands and glossy translucent water-filled edges. Exactly six letters, cyan S with its loop cap and sweeping loose band, cobalt i with orange dot, hot pink p, orange Z, lime green i with lime dot, violet p. Preserve the two separate little liquid-filled i tubes. No stray letters.
+
+At right a single broad shape of warm ivory with a deep, softly wavy edge forms an edge-to-edge photo studio. Photograph exactly THREE whole, upright reusable bottles together like translucent jewel-toned toys, physically grounded with cast shadows and short pools of refracted light. Back left is the tallest, a clear cobalt cylindrical flask with ribbed blue screw cap and bent flexible blue drinking straw, based on the bottle in image 3. In front is the fuchsia bottle from image 2, smooth slim capsule with rounded shoulders and rounded base resting on a small hidden flat spot, a low pink cap with a short bent pink spout, a single broad FROSTED translucent silicone grip ribbon winding DIAGONALLY around the body. At right a shorter lime bottle with the same diagonal translucent grip and a CLOSED LOOP carry cap. Horizontal waterlines clearly visible through all three at different fill levels. Position them so all silhouettes read at a distance. Soft specular highlights in the thick colored plastic as in reference 2. A single slender decorative translucent orange tube curves just into the far right edge, cropped to echo the Z.
+
+Preserve maximum clarity and a premium sense of play. Remove all source page content except the specified branding. The only letters in this entire image are the single “SipZip” wordmark. No people, faces, hands, cans, claims, environmental slogans, extra containers, price tags, navigation, web panels, additional branding, stickers, physical fixtures or border.
+
+––––
+Model · ChatGPT Images (built-in image_gen)
+Native image · 1774 × 887 px · original PNG · no upscaling
+Draft · packaging/prompts/retail/sipzip-bottle-lineup.txt
+Local art reference · packaging/references/sipzip/sipzip-logo.png
+Local art reference · packaging/references/sipzip/sipzip-scene-bottles.png
+Local art reference · packaging/references/sipzip/sipzip-scene.png

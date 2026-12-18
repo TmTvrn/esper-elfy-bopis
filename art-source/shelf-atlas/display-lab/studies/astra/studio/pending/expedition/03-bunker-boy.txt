@@ -1,0 +1,14 @@
+BOPIS • Expedition • 03 Bunker Boy
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+4K • 4:5 • Transparent • images only • search off
+
+Prompt
+Photo of one complete clip-on route puzzle toy in a compact die-cut retail blister, isolated on true alpha transparency. Distinctive stout octagonal olive shell on a saturated midnight-blue clipped-corner backing with one central hanging slot, burnt orange tabs and a tiny field of floating mineral reefs pierced by arches and a cobalt stream climbing between them. The object is a playful adventure gadget. A broad knurled compass wheel in brushed ivory turns around a bronze center pin. Three shaped cutouts, a crescent, a hollow diamond and a spiral, line up in an arc to expose one continuous neon-lime route underneath. A cobalt route cartridge is locked into a visible side slot with an orange thumb latch. A second translucent orange cartridge etched with a different maze sits to the right in its own pocket. Thick brushed silver belt clip at upper left. A tactile cast-metal crest crowned with a miniature stepped peak and a tiny hanging compass disk forms the package header. It reads BUNKER in cream above BOY in orange in sculpted bolted letters with soft chipped edges, all other fields wordless. Readable, luxurious close-up, restrained reflections along the clear molded dome. Keep the whole pack and every clip inside the frame with a crisp air margin. No numbers, real compass directions, people, recognizable flora, animals, landscape outside the package, human hands, adjacent products or extra copy.
+
+Source note
+The adventure beacon is the take-home route puzzle. The compass is a play dial. No real navigation claim.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/bunker-boy-trail-beacon.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bunker-boy/bunker-boy-scene.png

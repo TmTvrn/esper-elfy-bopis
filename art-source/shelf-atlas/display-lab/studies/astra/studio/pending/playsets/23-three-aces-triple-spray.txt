@@ -1,0 +1,16 @@
+BOPIS • Playsets • 23 Three Aces Triple Spray
+Pending image • text-only prompt
+Google AI Studio • Nano Banana 3 (gemini-nano-banana-3)
+8K • 3:2 • Opaque • images only • search off
+
+Prompt
+Paint a finished horizontal box front for a bright, whimsical three-way pump water toy. Full-bleed flat print, no mockup or packaging borders. Aim the action from lower right to upper left, freeze every bead against deep swimming-pool cobalt with radial water light. A single marvelous turquoise translucent bubble tank like a fat rounded shell with an obvious tilted waterline. Jumbo round orange refill cap, wide blue carry loop around the rear and ribbed lime sliding bellows beneath the tank, so it reads as a playful handheld fountain pump. No gun geometry, tactical details or trigger. A rotatable clover-shaped spray head at left has three separate round brass-rimmed collars, emerald, sky blue slightly higher, and red. Each emits its own distinct broad fan of sparkling water. Keep all three origins separate and legible with clear blue gaps between the fans. Three enameled playing-card spade crests on the clear tank in matching order, emerald, taller blue, red, each with one white A. At lower left fit a muscular navy-edged badge with polished ivory 3 ACES above lime SPLASH and a small silver line TRIPLE SPRAY. No other lettering. Luscious airbrush modeling, crisp facets of light, tangible seams in molded plastic, deep transparent color, soft rounded cheeks of the water tank. Entire toy visible. No people or hands, sea life, vegetation, landscape, service labels, callouts, inset drawings, repeated views or claims.
+
+Source note
+The three fountain fans and brass collars carry over to a bubble-shaped handheld water pump. Keep it clearly playful.
+
+Local design studies and reference artwork
+art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/three-aces-water-blaster.txt
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-jets.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-spades.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-scene.jpg
