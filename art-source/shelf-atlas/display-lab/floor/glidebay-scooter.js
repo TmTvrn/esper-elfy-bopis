@@ -63,8 +63,20 @@ function bars(g,lights){
     disc(g,cobalt,-91,338,k*135,16,3)
   }
 }
+// The shelf and the miniature circuit use the same mould. Each has
+// its own paint so charging a pad never lights another machine.
+export function scooterModel(){
+  const frame=new Group(),light=new Group()
+  shell(frame);bars(frame,light)
+  rounded(frame,ink,-261,28,0,13,24,88,4).rotation.z=-.527
+  rounded(light,ice,-267,31,0,7,15,73,3).rotation.z=-.527
+  for(const x of [-185,185])pad(frame,light,x)
+  const machine=merge('Hover scooter',frame,55),rings=merge('Lift pads and lamp',light,65)
+  return {machine,rings}
+}
+
 export function hover(badge,turn){
-  const root=new Group(),stand=new Group(),car=new Group(),frame=new Group(),light=new Group()
+  const root=new Group(),stand=new Group(),car=new Group()
   rounded(stand,track,0,8,0,737,16,352,6)
   rounded(stand,cobalt,0,15,0,723,5,340,2)
   rounded(stand,navy,0,19,0,705,5,331,2)
@@ -81,22 +93,18 @@ export function hover(badge,turn){
   }
   const mark=badge('zoom',321,75)
   mark.position.set(153,446,-158)
-  shell(frame);bars(frame,light)
-  rounded(frame,ink,-261,28,0,13,24,88,4).rotation.z=-.527
-  rounded(light,ice,-267,31,0,7,15,73,3).rotation.z=-.527
+  const {machine,rings}=scooterModel()
   const floor=new Group(),reflection=new Group()
   const shadow=disc(floor,black,0,23,0,1,2)
   shadow.scale.set(286,74,2)
   shadow.rotation.x=-PI/2
   for(const x of [-185,185]){
-    pad(frame,light,x)
     post(reflection,cobalt,x,25,0,73,2)
     post(reflection,track,x,26,0,57,2)
     hoop(reflection,sky,x,28,0,47,4).rotation.x=-PI/2
     post(reflection,cobalt,x,28,0,32,2)
   }
   const marks=merge('Pad reflections',reflection,55)
-  const machine=merge('Hover scooter',frame,55),rings=merge('Lift pads and lamp',light,65)
   const trackShadow=merge('Scooter shadow',floor,17)
   car.name='Zoomkin lift'
   const body=new Group(),edge=new Vector3(185,-22,-66),point=new Vector3()

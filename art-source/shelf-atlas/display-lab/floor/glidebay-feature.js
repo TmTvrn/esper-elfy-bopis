@@ -43,7 +43,7 @@ export const bank={x:6.4,y:0,z:45.98,yaw:Math.PI,front:1.516,reach:2.50,
 const stop={name:'Orbit League • Glide bay',x:6.926,y:0,z:43.18,yaw:Math.PI,
   pitch:Math.atan2(.532-1.65,bank.z-43.18-bank.front)}
 const view={from:[6.771,.704,42.655],to:[6.773,.527,44.565]}
-export default {stop,view,brief:'Choose Explore store. E banks the board, clips on the shells or leans the scooter into the bend above. Take the packs and use Q for Star Post.'}
+export default {stop,view,brief:'Choose Explore store. E banks the board, clips on the shells or lifts the scooter. Press E again on the raised scooter to ride. Take the packs and use Q for Star Post.'}
 
 export function glideRail({box,label}){
   const ink='#131230',deck='#282655',paper='#fff5cf'

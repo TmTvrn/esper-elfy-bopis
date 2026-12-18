@@ -20,15 +20,19 @@ export function sampleRack({scene,shop,bus,track,reduced},{name,bank,packs,stock
   })
   let clock=0
   function play(i){
-    const toy=toys[i],{duration,sound,next}=samples[i]
-    if(toy.moving&&clock-toy.start<duration)return
+    const toy=toys[i],{duration,sound,next,ride}=samples[i]
+    const elapsed=clock-toy.start,moving=toy.moving&&elapsed<duration
+    // A rider may accept the prompt as soon as the lift is visible.
+    // Reverse from that pose. Other samples finish a full stroke.
+    if(moving&&(!ride||!toy.active||elapsed<=0))return
+    const t=reduced?1:moving?1-elapsed/duration:0
     toy.active=!toy.active
     toy.moving=!reduced
-    toy.start=clock
+    toy.start=clock-t*duration
     slots[i].label=toy.active?next:bank.slots[i].label
-    const t=reduced?1:0
     toy.pose(toy.active?t:1-t)
     bus?.emit('sound',sound)
+    if(!toy.active)ride?.()
   }
   const slots=bank.slots.map((slot,i)=>slot.id?slot:{...slot,demo:()=>play(i)})
   shop?.register({...bank,slots},packs,show)
