@@ -277,6 +277,12 @@ At the same counter, lift the lid on Embercup, add a drop of Brightseed, pull th
 
 ![A brass crank curls around a spring-loaded seed. Eight more presses hide on shop counters across the store.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/keepsake.webp)
 
+## Turn the room inside out
+
+[Visit Rooms on a Reel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=reelroom). Press **E** at the Attic cabinet. The left wheel changes furniture, the right wheel changes the view. Match a motif to wake a resident. The pins remember who has visited, even while you shop. Pick up a $38 box below. [Inside a room](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/reelroom-flower.webp) · [Fabric detail](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/reelroom-fabric.webp) · [Offline edition](reelroom/README.md).
+
+![Turn two brass wheels to match a miniature chair to the world outside its window.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/reelroom.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

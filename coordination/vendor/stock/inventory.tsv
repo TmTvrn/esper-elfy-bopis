@@ -87,6 +87,7 @@ glidebay	Orbit League • Glide bay	The Station	arc-forge	Arc Forge	34	3	1	102		
 glidebay	Orbit League • Glide bay	The Station	gloss-garage	Glide Shells	13	5	1	65				floor/glidebay-feature.js	floor/glidebay-live.js
 glidebay	Orbit League • Glide bay	The Station	zoomkin	Zoomkin	39	3	1	117				floor/glidebay-feature.js	floor/glidebay-live.js
 pogoform	Pogoform • Sofa and fort	The Attic	pogoform-play-furniture	Pogoform Play Furniture	84	3	1	252	gear/pogoform-play-furniture	id		floor/pogoform-feature.js	floor/pogoform-live.js
+reelroom	Pillow Forts • Rooms on a Reel	The Attic	rooms-on-a-reel	Rooms on a Reel	38	3	1	114				floor/reelroom-feature.js	floor/reelroom-live.js
 updraft	Moon Buddies • Flight toys	The Attic	jireh-updraft	Updraft Sky Seeds	22	2	1	44	studies/jireh-updraft	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-rock-drop	Pop Ops Rock Drop	26	2	1	52	studies/junk-ops-rock-drop	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-cloud-stack	Pop Ops Cloud Stack	24	2	1	48	studies/junk-ops-cloud-stack	id		floor/updraft-feature.js	floor/updraft-live.js

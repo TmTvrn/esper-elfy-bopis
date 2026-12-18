@@ -1,0 +1,93 @@
+body:has(#reelroom-trial[open]) #start{visibility:hidden}
+#reelroom-trial::backdrop{background:#120b20d6}
+#reelroom-trial{
+  box-sizing:border-box;width:min(1416px,96vw);height:min(92dvh,946px);padding:0;margin:auto;
+  max-width:none;max-height:none;overflow:hidden;border:2px solid #d69955;border-radius:20px;
+  box-shadow:0 24px 80px #10051cca;background:#132736;color:#fff4d6
+}
+#reelroom-trial>p,#reelroom-trial>button{margin:20px}
+.rr{
+  --gold:#ffd089;--leaf:#92f3ce;--paper:#fff7de;--line:#bd845f7c;
+  width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;
+  outline:none;background:#162534;color:var(--paper);font:600 16px/1.23 system-ui,sans-serif;
+  user-select:none;-webkit-user-select:none;isolation:isolate
+}
+.rr *{box-sizing:border-box}
+.rr .rr-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(110deg,#132e35,#241a31);padding:14px clamp(15px,3.3vw,58px)}
+.rr-title{flex:auto;line-height:1;white-space:nowrap}
+.rr small{display:block;color:var(--gold);letter-spacing:.19em;text-transform:uppercase;font:800 12px/1.25 system-ui,sans-serif}
+.rr-title b{font:700 clamp(26px,3vw,48px)/1.1 Georgia,serif;letter-spacing:-.032em}
+.rr-title i{color:var(--gold);font-weight:400}
+.rr button{
+  display:grid;place-items:center;appearance:none;border:1px solid #dfac76aa;color:var(--paper);
+  border-radius:10px;padding:9px 17px;background:#173b42;font:700 15px/1.12 system-ui,sans-serif;
+  touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #100f19;min-height:44px
+}
+.rr button:disabled{opacity:.59;cursor:default}
+.rr button:hover{filter:brightness(1.2);transform:none}
+.rr button:active{transform:translateY(2px);box-shadow:none}
+.rr button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.rr button.rr-return{background:#5b2739}
+.rr-floor{position:relative;min-width:0;min-height:0;
+  background:radial-gradient(ellipse at 50% 42%,#704344 7%,#3d2034 55%,#1a1122 100%)}
+.rr-floor:before{content:"";position:absolute;inset:0;opacity:.14;
+  background:repeating-linear-gradient(53deg,transparent 0 22px,#fece8342 22px 23px),
+             repeating-linear-gradient(-53deg,transparent 0 22px,#fece8342 22px 23px)}
+.rr canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.rr canvas:active{cursor:grabbing}
+.rr-play{
+  display:grid;grid-template-columns:1fr minmax(260px,.88fr) 1fr;align-items:center;gap:17px;
+  border-top:1px solid #d7a158;padding:16px clamp(12px,3vw,54px);
+  background:linear-gradient(130deg,#153638,#152735)
+}
+.rr-dial{display:flex;align-items:center;gap:8px}
+.rr-dial>div{flex:1;min-width:0;text-align:center}
+.rr-dial b{display:block;font:700 clamp(17px,1.75vw,28px)/1.14 Georgia,serif;letter-spacing:-.016em}
+.rr-dial small{margin-bottom:4px}
+.rr .rr-dial button{
+  width:54px;height:54px;flex-shrink:0;font:500 40px/.9 Georgia,serif;padding:0 0 7px;
+  border-radius:50%;border:2px solid #916037;background:linear-gradient(#ffe6ad,#edaa5a);color:#2f1731
+}
+.rr-progress{text-align:center;border-inline:1px solid var(--line);padding-inline:12px}
+.rr-progress small{margin-bottom:4px}
+.rr-pair .rr-progress small{color:var(--leaf)}
+.rr-story{font-size:16px;line-height:1.22;text-wrap:pretty}
+.rr-foot{display:flex;justify-content:space-between;color:#c4cccd;background:#111b25;
+  padding:8px clamp(17px,3vw,55px);font-size:14px;gap:14px}
+@media(max-width:899px){
+ .rr .rr-head{gap:8px;padding:10px 13px}
+ .rr-play{grid-template-columns:1fr 1fr;gap:14px 12px}
+ .rr-progress{grid-column:1/-1;grid-row:1;border:0;border-bottom:1px solid var(--line);padding:0 0 11px}
+ .rr .rr-dial button{width:44px;height:44px;font-size:34px}
+ .rr button{font-size:14px;padding:8px 12px}
+ .rr-dial{gap:4px}
+ .rr small{font-size:11px}
+}
+@media(max-width:580px){
+ #reelroom-trial{height:97dvh;width:97vw}
+ .rr .rr-head{flex-wrap:wrap;justify-content:center;padding:12px}
+ .rr-title{flex:1 0 100%;text-align:center}
+ .rr-title b{font-size:29px}
+ .rr button{flex:auto}
+ .rr-play{grid-template-columns:1fr;padding:13px 19px 18px;gap:11px}
+ .rr-dial b{font-size:21px}
+ .rr .rr-dial button{flex:none;width:48px;height:48px}
+ .rr-foot{justify-content:center}
+ .rr-foot span+span{display:none}
+ .rr-title small{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #reelroom-trial{width:99vw;height:99dvh}
+ .rr .rr-head{padding:4px 12px;gap:8px;flex-wrap:nowrap}
+ .rr-title{flex:auto;text-align:left}
+ .rr-title b{font-size:22px}
+ .rr-title small,.rr-foot{display:none}
+ .rr button{flex:none;min-height:37px;font-size:13px;padding:6px 9px}
+ .rr-play{padding:7px;gap:4px;grid-template-columns:1fr minmax(135px,.89fr) 1fr}
+ .rr-progress{grid-row:1;grid-column:2;border:0;padding:0 4px}
+ .rr small{font-size:10px;letter-spacing:.07em;margin-bottom:1px}
+ .rr-story{font-size:12px}
+ .rr-dial b{font-size:15px}
+ .rr .rr-dial button{width:39px;height:39px;padding-bottom:6px}
+}

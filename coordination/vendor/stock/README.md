@@ -2,7 +2,7 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**202 products · 683 units · $9,929 in play money.** The guide covers 60 stops and 207 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**203 products · 686 units · $10,043 in play money.** The guide covers 61 stops and 210 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
@@ -54,7 +54,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Vinyl Vault • Painted Rooms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=coatroom) | 3 | 14 | $308 | 3 | [coatroom-feature.js](../../../art-source/shelf-atlas/display-lab/floor/coatroom-feature.js) · [coatroom-live.js](../../../art-source/shelf-atlas/display-lab/floor/coatroom-live.js) |
 | [Vinyl Vault • Waxworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=waxworks) | 3 | 22 | $242 | 3 | [waxworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-feature.js) · [waxworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/waxworks-live.js) |
 
-## The Attic · 66 products · 192 units
+## The Attic · 67 products · 195 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -62,6 +62,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Puzzle Palace • Finders and Keepers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=finders) | 1 | 4 | $56 | 10 | [finders-feature.js](../../../art-source/shelf-atlas/display-lab/floor/finders-feature.js) · [finders-live.js](../../../art-source/shelf-atlas/display-lab/floor/finders-live.js) |
 | [Little Wild • Spring Seed press](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=keepsake) | 0 | 0 | $0 | 1 | [keepsake-feature.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-feature.js) · [keepsake-live.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-live.js) |
 | [Pogoform • Sofa and fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform) | 1 | 3 | $252 | 2 | [keepsake-feature.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-feature.js) · [keepsake-live.js](../../../art-source/shelf-atlas/display-lab/floor/keepsake-live.js) · [pogoform-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pogoform-feature.js) · [pogoform-live.js](../../../art-source/shelf-atlas/display-lab/floor/pogoform-live.js) |
+| [Pillow Forts • Rooms on a Reel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=reelroom) | 1 | 3 | $114 | 3 | [reelroom-feature.js](../../../art-source/shelf-atlas/display-lab/floor/reelroom-feature.js) · [reelroom-live.js](../../../art-source/shelf-atlas/display-lab/floor/reelroom-live.js) |
 | [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) | 4 | 10 | $216 | 5 | [updraft-feature.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-feature.js) · [updraft-live.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-live.js) |
 | [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) | 4 | 8 | $216 | 10 | [firstcrack-feature.js](../../../art-source/shelf-atlas/display-lab/floor/firstcrack-feature.js) · [firstcrack-live.js](../../../art-source/shelf-atlas/display-lab/floor/firstcrack-live.js) |
 | [Pillow Forts • Night lights and cushions](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pillowforts) | 5 | 11 | $266 | 6 | [pillowforts-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pillowforts-feature.js) · [pillowforts-live.js](../../../art-source/shelf-atlas/display-lab/floor/pillowforts-live.js) |
@@ -115,6 +116,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) · Stamp Track Flare / Bank the hoverboard / Clip on the shells / Lift the scooter · Kickturn
 - [Pogoform • Sofa and fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform) · Stamp Soft Portal / Build a Pogoform fort
 - [Tasting Counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=tasting) · Stamp Nectar Keeper
+- [Pillow Forts • Rooms on a Reel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=reelroom) · Open Rooms on a Reel / Turn the furniture dial / Turn the window dial
 - [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) · Turn wheel  ·  red seed selected / Lift red seed  ·  1 of 3 / Roll the rock into Cloud Stack / Toss a hoop onto the star / Loop the Wingman pilots
 - [Oddle • The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack) · Tuck the velvet tip / Swing the clips together / Shake the loop rattle / Slide the N rings / Press the coral i / Rock the blue ball / Roll the orange pearl / Push the dotted plunger / Raise the yellow slider / Pull the ribbed tab
 - [Pillow Forts • Night lights and cushions](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pillowforts) · Stack the saucers for a guest / Join the stitched heart / Peek over the cushions / Pull the star for a little moon / Dim the amber lamp / Light the blue lamp
