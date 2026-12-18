@@ -17,12 +17,12 @@
 
 
 <defs>
-<text id="bc49-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="bc49-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc1-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc1-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="bc49-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
-<g id="bc49-study-mark-line-1-layers"><use xlink:href="#bc49-study-mark-line-1" fill="#c02c46" /></g>
-<g id="bc49-study-mark-line-2-layers"><use xlink:href="#bc49-study-mark-line-2" fill="#c02c46" /></g>
+<rect id="bc1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc1-study-mark-line-1-layers"><use xlink:href="#bc1-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc1-study-mark-line-2-layers"><use xlink:href="#bc1-study-mark-line-2" fill="#c02c46" /></g>
 </svg><text x="0.00" y="122.68" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.78" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 180×260×40 game mm</tspan></text><text x="0.00" y="-90.48" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.54" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Two pocket power packs for your favourite</tspan><tspan x="0.00" dy="8.17">games. One in play, one ready to swap in.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
   <rect x="5.00" y="5.00" width="170.00" height="250.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />

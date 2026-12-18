@@ -1,18 +1,8 @@
-Charge Point POWER DUO
+Voltwink Power Duo
 BOPIS game derivative · Transparent background · Logo · Ready
 
-Brand mark for Charge Point POWER DUO (gear/chargepoint-mini-packs), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png at 3fc7db0. Placement is Astra's call.
+From art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.png (1386×280, sha256 dce8aae781f2).
 
 Exact original generation prompt
 
-ChatGPT Images · original generation
-Job · gear/chargepoint-mini-packs
-Reference material from repository root
-art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chargepoint/chargepoint-scene.png
-
-Prompt
-A perfectly straight-on 4:5 portrait studio product photograph, showing the entire die-cut peg card and clear blister of a two-pack of rechargeable game accessories. Neutral cool gray background with a faint soft shadow behind the pack. Clean and exact industrial detailing. Transform the supplied reference's ringed charging tower into TWO identical short, palm-sized, genuinely three-dimensional pocket batteries shown side by side in a snug clear molded clamshell on one dark teal backing card. Think rounded vertical oblongs, only twice as tall as wide, clipped bottom corners. Left module faces us. A satin black inset face, radial brushed graphite rim with fine chamfer, single emerald-green luminous ring at top with black center, and a slim green groove extending down to a wide stepped thumb latch. Right module turned over, revealing how play works: two substantial parallel keyed slide rails, a locking notch and a short row of five recessed gold contact pads toward the lower end, no green ring visible on this reverse. No wires.
-
-Card follows the perimeter of the two snug blister cavities with rounded shoulders, a narrow flat transparent crimp seal all around, realistic folded edges and deliberate corner highlights. At top one horizontal centered retail peg slot surrounded by generous stock. Beneath it print a compact green ring-and-channel icon followed by the single precisely spelled name “ChargePoint” with angular slightly extended custom lettering, satin silver Charge and bright green Point. Below the clear shell, print “POWER DUO” once in strong condensed white capitals. Shape a single brilliant green diagonal across the teal card, plus a restrained field of near-black tick marks to quietly echo the rail spacing. No other text or numbers anywhere, no website elements, promo claims, cars, outlets, buildings, cords, hands or decorative props. Let the two objects fill the package, front and back equally well lit. Physical production sample, clear distinct material textures and pristine readability.
-
-Original master · 1122 × 1402 px · native, no upscaling
+None recorded.

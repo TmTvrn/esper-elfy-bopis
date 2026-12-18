@@ -28,6 +28,11 @@
    756
   ]
  },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/pocket-volts/master-uncut.jpg",
+  "sha256": "5992f426df9485a659d0f434ea52a997e80f9df373282adc12a094b66ee79749",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art"
+ },
  "plate_px": [
   1344,
   672
@@ -89,13 +94,9 @@
   "prompt_sha256": "106941cc398a0446cc37cf486ad32fc2ca04dabcba060f1b803dd2948a13eb7b",
   "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nMake two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell.\n\nAspect 2:1. Keep both equal vertical fields cleanly separated across the vertical center line and centered within the 2:1 band."
  },
- "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py pocket-volts",
+ "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/pocket_volts_textfree.py",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
- "pairing": {
-  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.png",
-  "sha256": "4f1d5efc6dc2390b9ff7be111c94c994a4852dff194282bce92a878f27f3af32",
-  "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
- },
+ "pairing": null,
  "outputs": {
   "plate.svg": "layers art (linked master), pairing, guide, cut, info",
   "atlas.png": "1024x1024 square game texture (game_atlas true), 5.556 px/mm, faces ['field-1', 'field-2']",
@@ -104,10 +105,31 @@
   "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
   "plate-preview.png": "3 px/mm preview with guides, cuts and info",
   "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
-  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)",
+  "plate-lockup.png": "lettered reference (pairing lockup), not the primary plate"
  },
  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
- "made": "2026-12-18T00:10:23Z",
+ "made": "2026-12-18T00:27:31Z",
  "size_rule": "paired cell wraps: total width = parent blister width (180 mm), 2:1, provisional",
- "worker": "D"
+ "worker": "D",
+ "primary": "textfree",
+ "primary_note": "Astra, issue #1 00:15: prefer text-free insets for the small hero images. plate.png has the same pixels as plate-textfree.png; atlas, game WebPs and proof are built without the lockup. plate-lockup.png is the lettered reference.",
+ "lockup_reference": {
+  "file": "plate-lockup.png",
+  "size_px": [
+   1344,
+   672
+  ],
+  "pairing": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.png",
+   "sha256": "dce8aae781f23da9496324bbba550ef139d8a468c3c23a8c57f82f995f3f6d9b",
+   "commit": "849bee5b0fdae2322e90c6a4d5a6e6b6fe2837c9"
+  }
+ },
+ "parent_brand": {
+  "brand": "Voltwink",
+  "product": "Power Duo",
+  "parent_job": "gear/chargepoint-mini-packs",
+  "note": "Parent renamed from the reference name to Voltwink / Power Duo (Astra, issue #1, 00:15 and 00:17); plate.png is text-free; plate-lockup.png pairs with the Voltwink mark."
+ }
 }

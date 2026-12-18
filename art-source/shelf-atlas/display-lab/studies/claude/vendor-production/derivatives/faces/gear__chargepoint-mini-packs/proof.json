@@ -1,0 +1,15 @@
+{
+  "job_id": "gear/chargepoint-mini-packs",
+  "brand": "Voltwink",
+  "product": "Power Duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/proof.jpg",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/face_proof.py",
+  "driver": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png"
+  ],
+  "status": "ready",
+  "regenerate": "VP_MASTERS=<checkout of codex/vendor-production> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/voltwink.py"
+}

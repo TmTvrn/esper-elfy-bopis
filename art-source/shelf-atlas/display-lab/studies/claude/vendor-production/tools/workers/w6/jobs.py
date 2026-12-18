@@ -33,6 +33,7 @@ JOBS = {
         *RUN([('ARC', '#c4f01c'), ('FORGE', '#ece5d6')], 40, 140, 136, weight=900, italic=True, gap=0.18),
         L('CARVING HOVERBOARD', 44, 215, 34, '#9aa3ab', weight=600, tracking=0.32)],
         'Split wordmark: italic lime ARC, ivory FORGE. Product line from the queue title (master has none). Slash and glint left to mark.png.', bg='#15181c')),
+# Historical labels: renamed Voltwink / Power Duo (Astra, issue #1, 00:15); current art from tools/workers/voltwink/voltwink.py.
 'gear/chargepoint-mini-packs': dict(
     faces=[dict(what='ChargePoint POWER DUO die-cut peg card with blister', cutout=['--mode', 'flat', '--holes', 'punch'], trim=True)],
     mark=dict(what='ChargePoint ring-and-channel icon with wordmark', rect=[222, 175, 702, 143], method='cutout', args=['--mode', 'chroma', '--holes', 'punch']),

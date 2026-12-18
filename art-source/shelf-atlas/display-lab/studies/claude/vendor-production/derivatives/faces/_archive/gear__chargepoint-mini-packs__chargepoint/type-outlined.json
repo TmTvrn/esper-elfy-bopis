@@ -1,5 +1,5 @@
 {
- "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type-outlined.svg",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/type-outlined.svg",
  "output_size": [
   760,
   300
@@ -32,7 +32,7 @@
   "Point",
   "POWER DUO"
  ],
- "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.spec.json",
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/gear__chargepoint-mini-packs__chargepoint/type.spec.json",
  "spec_sha256": "5448761cd6a7a59b23787f96c026ce1bbc433a126aa71e4461df240c22da5aeb",
  "sources": [],
  "proposed_use": "Pocket power pair",

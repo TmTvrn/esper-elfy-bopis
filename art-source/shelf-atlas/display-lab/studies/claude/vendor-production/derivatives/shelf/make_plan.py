@@ -21,6 +21,9 @@ for line in open(REF,encoding='utf-8'):
     elif line.startswith('| ['):
         cells=[c for c in line.strip().strip('|').split('|')]
         ROWS.append((section,link(cells[0]),link(cells[1]),cells[2].strip()))
+# Display names for renamed vendors (Astra, issue #1). The reference README keeps the reference name in its
+# source column; the plan shows the vendor name. Job ids are unchanged.
+DISPLAY={'ChargePoint':'Voltwink'}
 SLUG={'The snack market':(1,'market'),'The tasting counter':(2,'tasting'),'Sweets and small finds':(3,'treats'),'Nectar and color':(4,'nectar'),'The maker arcade':(5,'makers'),'Aster Duet':(6,'duet'),'Calyx Orbit':(7,'orbit'),'The bohemian room':(8,'grove'),'Pantry and maker stalls':(9,'vendors'),'Burger line and checkout coolers':(10,'food'),'The runaway nursery':(11,'nursery'),'Little Wild canopy':(12,'plants'),'Tabletop landscaping':(13,'garden'),'Bolt Crew salvage yard':(14,'salvage'),'Bolt Crew & building toys':(15,'construction'),'Veyr after dark':(16,'veyr'),'Try a ride and bring it back':(17,'ride'),'Make a track and race it':(18,'track'),'Race the current':(19,'water'),'The hidden workshop':(20,'hideout'),'Portals & pocket games':(21,'portal'),'Cabinet 13 & collectibles':(22,'cabinet'),'Pick a trail, pack a camp':(23,'trail'),'Make a room glow':(24,'workshop'),'Noise Parade':(25,'music'),'The reading fort':(26,'soft'),'Letters you can move':(27,'early'),'From poster to fitting rail':(28,'apparel'),'The charm table':(29,'charms'),'At the fragrance counter':(30,'scent'),'Behind the counters':(31,'facilities'),'Steven Casteel finishes':(32,'materials')}
 F='art-source/shelf-atlas/display-lab/floor/'
 # key: (fixture id, name, floor, file:line, shelf W, clear H, D, slot note, new?)
@@ -231,7 +234,7 @@ p('veyr','Veyr Scout','PL',1840,'carton',600,345,400,T,'Recessed bay in Pit Lane
 p('veyr','Phase Core','B25',600,'blister',290,280,30,T,'Peg card on Motor Pool')
 # 17 ride
 for prod,fmt,w,h,d,mode,s in [('Carving hoverboard','carton',800,300,280,T,'Board in use on the trial pad'),
- ('Pocket power pair','blister',180,260,40,A,'ChargePoint packs; also clip strip at Video Games bay 10 end'),
+ ('Pocket power pair','blister',180,260,40,A,'Voltwink Power Duo packs; also clip strip at Video Games bay 10 end'),
  ('Clip-on deck guards','blister',220,300,40,T,'Peg beside hoverboards'),
  ('Loopwood trail cycle','loose',1500,900,500,T,'Cycle at the trial pad entry'),
  ('Charging cradle','loose',0,0,0,'service','Power Pro dock at the return'),
@@ -384,6 +387,6 @@ with open(OUT,'w',newline='') as f:
         if fx in('NP',) and slug=='makers' and prod.startswith('Echo'):
             fid,fname,floor,fl,SW,SH,SD,note,new=FX['B15']
             fac=(1155+19)//(420+19); qty=fac*max(1,245//160); fits='yes'
-        w.writerow([o,slug,board,src,prod,fid,fname,floor,fl,why,f'{SW}x{SH}x{SD}: {note}' if SW else note,fmt,f'{pw}x{ph}x{pd}' if pw else '-',fac,qty,fits,mode,sight,conf,'yes' if new else 'no',COORDS.get(fid,'')])
+        w.writerow([o,slug,board,DISPLAY.get(src,src),prod,fid,fname,floor,fl,why,f'{SW}x{SH}x{SD}: {note}' if SW else note,fmt,f'{pw}x{ph}x{pd}' if pw else '-',fac,qty,fits,mode,sight,conf,'yes' if new else 'no',COORDS.get(fid,'')])
         n+=1
 print(n,'rows')

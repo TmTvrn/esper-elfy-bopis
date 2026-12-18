@@ -20,8 +20,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-    "made": "2026-12-17T20:03:44Z",
+    "repo_head": "13d505129c4f4968cfbbc98891688ba2af97b528",
+    "made": "2026-12-18T00:28:04Z",
     "params": {
       "webp_quality": 92,
       "webp_method": 4,
@@ -35,16 +35,8 @@
       "file": "ride.webp",
       "width": 1536,
       "height": 1536,
-      "bytes": 167604,
-      "sha256": "b29b73bc396eaa0be455a3d705348d3de6b1617d5254f27c2bb95e42d0f58723",
-      "gpu_bytes_rgba8_mips": 12582904
-    },
-    {
-      "file": "ride.png",
-      "width": 1536,
-      "height": 1536,
-      "bytes": 784936,
-      "sha256": "05564a008cd40c37178a15b12b7bf526d290d05cdee0ad35382ae658f1b55180",
+      "bytes": 167718,
+      "sha256": "26d06aa7cc40a4c576e2c93d095d0adb3319ca3f221ebccae7dad465deed9c95",
       "gpu_bytes_rgba8_mips": 12582904
     }
   ],
@@ -151,9 +143,9 @@
       "status": "ready",
       "source": {
         "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
-        "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
-        "sha256": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
-        "bytes": 2230046,
+        "commit": "849bee5b0fdae2322e90c6a4d5a6e6b6fe2837c9",
+        "sha256": "7b88fa4987849d9c7a7a21533b259308672bfb783097031472c6c0beec4d707a",
+        "bytes": 2217909,
         "width": 1009,
         "height": 1354,
         "mode": "RGBA"
@@ -163,7 +155,10 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__chargepoint-mini-packs",
       "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d"
+      "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+      "brand": "Voltwink",
+      "product": "Power Duo",
+      "rename_note": "Cell now shows the Voltwink face (Astra, issue #1, 00:15); job id unchanged."
     },
     {
       "index": 4,
@@ -399,5 +394,6 @@
     }
   ],
   "family": "ride",
-  "wired": false
+  "wired": false,
+  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/ride_sheet.py"
 }
