@@ -1,0 +1,100 @@
+{
+  "id": "eclipse_heart_3d",
+  "name": "The Eclipse Heart",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "bopis": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "sparky": "1dd77aad23fea1ed9ddec803657d06332779880f",
+  "nodes": [
+    {
+      "name": "eclipse_heart_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "eclipse_heart_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.48924222540971096,
+      0,
+      -0.499984740745262
+    ],
+    "max": [
+      0.48924222540971096,
+      0.3811456648457289,
+      0.500015259254738
+    ],
+    "dimensions": [
+      0.9784844508194219,
+      0.3811456648457289,
+      1
+    ]
+  },
+  "sourcePose": {
+    "r": 26,
+    "sq": 1,
+    "veins": 0.35,
+    "vrot": 0,
+    "disk": {
+      "rot": 0,
+      "tilt": 13.277570968074041,
+      "pitch": 4.990402737891614
+    },
+    "mask": {
+      "at": [
+        0,
+        -0.5483288367392384,
+        0
+      ],
+      "roll": -1.4781745949826903,
+      "eye": 0.8
+    },
+    "corona": {
+      "t": 0
+    },
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -66.7323577161159,
+      0.5343104526275262,
+      -68.19997945361361
+    ],
+    "hi": [
+      66.7323577161159,
+      52.523309484314495,
+      68.19997945361361
+    ],
+    "origin": [
+      0,
+      0.5343104526275262,
+      0
+    ],
+    "scale": 136.39995890722722
+  },
+  "original": {
+    "sha256": "93b7e5119350ce8e6b60a693a519295b494efcc685beddb07d012215e40287b7",
+    "bytes": 108576,
+    "vertices": 5465,
+    "triangles": 6972,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "15128f71019c64d423de2932f86945bd996867240b91a0ba56d9c8f0ee6e214e",
+    "bytes": 249160,
+    "vertices": 12861,
+    "triangles": 15606,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "32106e9e0ef8cf840caa75b4a54093b33c0dea04f8eaa188284fcdf03abc258a",
+    "bytes": 172100,
+    "vertices": 8771,
+    "triangles": 10943
+  },
+  "motion": "The source independently rotates and tilts the disk, pulses the core, blinks the mask and animates the corona. The mask intentionally floats beside the core. Keep the disk and mask positions as captured for pickup. The screen-space corona is excluded.",
+  "patch": "The radial cuts follow the source disk shader, with both windings retained. The mask is sampled more densely to restore its eye slits, seams and violet paint. The shelf version reduces interior strips to 60 samples and keeps 120 along both outside edges and walls."
+}
