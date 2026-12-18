@@ -1,0 +1,47 @@
+{
+ "status": "ready",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 4.2,
+ "gutter_px": 8,
+ "faces": {
+  "scene": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    504
+   ],
+   "size_mm": [
+    240,
+    120.0
+   ],
+   "uv": [
+    0.0078125,
+    0.0078125,
+    0.9921875,
+    0.5
+   ],
+   "uv_gl": [
+    0.0078125,
+    0.5,
+    0.9921875,
+    0.9921875
+   ]
+  }
+ },
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "source_px_per_mm": 5.6,
+ "note": "downscaled from 1344x672 source px for the 1024 game texture; the source-resolution art is plate.png",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/three-chambers/plate.png"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py"
+}

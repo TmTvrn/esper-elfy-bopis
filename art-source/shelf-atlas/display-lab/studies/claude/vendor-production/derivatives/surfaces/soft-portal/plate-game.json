@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "soft-portal Pogoform sew-on patch",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/soft-portal/round.png",
+  "commit": null,
+  "sha256": "2ca5fd0136be18c54d86efeb53e8c56225754e7e861331e3e07fb0088f23e770",
+  "bytes": 1566018,
+  "width": 922,
+  "height": 922,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "e42811f45d21b6d8c2cc600e77facddac7d07425",
+  "made": "2026-12-18T00:34:59Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 279394,
+   "sha256": "72caf623a9118d27191724c84a87cee0657d9bc4ecaa64766fcd77091366cfdb",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1643303,
+   "sha256": "78e4fbe7f88c8046ab6ff57ca521d3a7d237b7de66f7c8e61fd8a81229ec37cb",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 252402,
+   "sha256": "28632a5d6f66ec27e4578c6d8fd78e783fa3e978476ae28e218febc2663b4cf0",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 77114,
+   "sha256": "7a97a7b1c50364e0fc2b576205ec19a4bbafa0ec788134de0db053cb8aeb946a",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  922,
+  922
+ ],
+ "input": "round.png",
+ "game_atlas": true,
+ "source_px": [
+  922,
+  922
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is round.png"
+}

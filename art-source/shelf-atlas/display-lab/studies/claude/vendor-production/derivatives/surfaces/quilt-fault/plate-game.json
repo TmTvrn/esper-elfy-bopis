@@ -1,0 +1,113 @@
+{
+ "name": "plate-game",
+ "title": "quilt-fault Pogoform fort valance",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/quilt-fault/plate.png",
+  "commit": null,
+  "sha256": "46356145ea63d9143238c1004e0ed5c0c8b88557ad05af1869b5b29cea555fb8",
+  "bytes": 1447871,
+  "width": 1344,
+  "height": 672,
+  "mode": "RGB"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "e42811f45d21b6d8c2cc600e77facddac7d07425",
+  "made": "2026-12-18T00:34:48Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 137448,
+   "sha256": "95b25c239e197d355dc81f5563e5ab8d7fc4262b87c665e12d1885fe6da45b4a",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 894271,
+   "sha256": "7ccaff70a3f70f2b820ed9e0c2afc77106a504b08de3656ac71813864acc7f3b",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    0,
+    1024,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 40728,
+   "sha256": "133b38b1e309a8a8f31f2ee6614ca9d7b4e333458d0b1e5cea945680c619c6fd",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    0,
+    512,
+    256
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 0.5
+  }
+ ],
+ "input": "plate.png",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  672
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); source resolution is plate.png"
+}
