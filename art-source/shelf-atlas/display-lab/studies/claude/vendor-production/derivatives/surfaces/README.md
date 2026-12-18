@@ -20,15 +20,17 @@ python tools/surface_plate.py moonmilk \
 | File | What |
 |---|---|
 | `plate.svg` | Editable. Layers from the bottom: `art` (the master, linked), `pairing` (the parent's lockup, linked), `guide` (fold line, keep-clear strip, rim), `cut` (outline and splits) and `info`. Units are mm. |
-| `plate.png` | 3 px/mm preview with guides and cuts. |
-| `atlas.png`, `atlas.json` | 1024 px atlas, one region per printed face or field, all at the same px/mm. Gives `uv` (v down) and `uv_gl`. |
-| `plate.webp` (+ `-512`, `.pm`) | The art with a transparent perimeter for non-rectangular plates, from `tools/game_derivative.py --kind sign`. Provenance is in `plate.webp.json`. |
+| `plate.png`, `plate-textfree.png` | The plate at the master's own resolution, never upscaled; `px_per_mm` and `plate_crop_px` are in `plate.json`. For 16:9 masters on a 2:1 plate this is a pure crop of the centred band. `-textfree` leaves out our pairing mark. |
+| `plate-preview.png` | 3 px/mm view with guides and cuts. |
+| `atlas.png`, `atlas.json` | Square 1024 px game texture, tagged `game_atlas: true` with `source_px`. One region per printed face or field, all at the same px/mm. Gives `uv` (v down) and `uv_gl`. |
+| `plate-game.webp` (+ `-512`, `.pm`, `.png`) | Game derivative from `tools/game_derivative.py --kind sign`, transparent outside non-rectangular plates. Provenance is in `plate-game.json`. |
+| `master-uncut.jpg` | Byte-identical copy of Neon's master; its sha256 is checked and recorded under `master_uncut`. |
 | `proof.jpg` | Master, plate face, pairing mark, plate, plus a 96 px mixed shelf row in colour and gray. |
-| `plate.json` | The brief row and the parent job, then the master's `path`, `branch`, `commit`, `sha256` and pixel size. Also the template, the size and where it came from, the crop note, and the pairing asset with its sha256 and commit. |
+| `plate.json` | The brief row and the parent job, then the master's `path`, `branch`, `commit`, `sha256` and pixel size, plus Neon's prompt and output sha256. Also the template, the size and where it came from, the crop note, and the pairing asset with its sha256 and commit. |
 
 ## Templates
 
-The tool picks a template from the brief's `application` text; the first matching rule wins.
+The tool picks a template from the brief's `application` text by whole words (so "Slider reveal" is a panel, not a lid); the first matching rule wins.
 
 | Template | Applications | Treatment |
 |---|---|---|
@@ -47,9 +49,12 @@ The tool picks a template from the brief's `application` text; the first matchin
 
 Otherwise each template has a default: round 90 mm, drop 100 × 120, band 360 × 80, the others 120 mm tall at the brief's aspect. Use `--size WxH` to override. `size_source` in `plate.json` says which applied.
 
-**Pairing** takes, in order, `mark-small.png`, `mark.png` or `type-outlined.svg` from `derivatives/faces/<parent>/`. It is linked, not copied.
+**Options.** `--clear-dia MM` keeps the art inside a smaller clear circle on a round plate, with a solid rim in the parent's darkest colour (Petalwhip: 212 outside, 170 clear). `--demo-scale` records an enlarged demo size. `--role` relabels the plate (Icespore: `inner decal`). `--reserve-front TEXT` leaves the front half of a fold empty for other art (Moonmilk: Astra's five-star art). `--fields round` makes paired fields into circle seals. `plate.json` has the exact `regenerate` command.
+
+**Pairing** takes, in order, `mark-small.png` (skipped when portrait), `mark.png` or `type-outlined.svg` from `derivatives/faces/<parent>/`. It is linked, not copied.
 
 ## Status
 
-- **Ready.** No surface master exists yet; this folder fills as Neon delivers.
-- **Dry run.** Three briefs ran end to end on stand-in masters, using the parent `face.png` in place of Neon's art: `moonmilk` (fold, 160 × 80 from the parent's cup sleeve), `petalwhip` (round lid, 242 mm from the parent's 760 mm label) and `prismmilk-flight` (four tags). Those outputs were marked `stand-in`, written only to scratch and are not kept here. On stand-ins the crops look wrong because the parent faces don't have the briefs' aspects.
+- **36 plated** from four waves (`RECEIPT.tsv`, `RECEIPT.md`). All sizes are provisional game mm.
+- `_night-market-spoons/` holds a tasting-spoon sheet: eight cuts at one common 5.29 px/mm, with bounds in `spoons.json`.
+- Earlier dry runs on stand-in masters were kept only in scratch.

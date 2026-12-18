@@ -1,0 +1,219 @@
+{
+ "title": "Night Market spoon samples",
+ "status": "ready",
+ "sheet": {
+  "webp": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/_night-market-spoons/spoons.webp",
+  "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/_night-market-spoons/spoons.png",
+  "size_px": [
+   2048,
+   2048
+  ],
+  "px_per_mm": 5.29,
+  "mm_per_px": 0.189
+ },
+ "which_six": "the six Night Market tasting surfaces, wave 01 lanes 4-9 of briefs.tsv (brightseed, embercup, bluebellion, fireroot, rootkind, citralore); Astra did not list them by name, so this is our reading",
+ "cuts": [
+  {
+   "slug": "fireroot",
+   "face": "front",
+   "size_mm": [
+    377.0,
+    77.0
+   ],
+   "src_px_per_mm": 8.0955,
+   "crop_in_plate_px": [
+    0,
+    0,
+    3052,
+    623
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/fireroot/plate-textfree.png",
+   "plate_sha256": "fde350e82e6cf71a1e15f003243ddefceefeff0f4d9088e1115caba5d97434e1",
+   "application": "Pickle band",
+   "astra": "a wide band",
+   "bounds_px": {
+    "x": 24,
+    "y": 60,
+    "w": 1994,
+    "h": 407
+   }
+  },
+  {
+   "slug": "bluebellion",
+   "face": "seal-1",
+   "size_mm": [
+    42.0,
+    42.0
+   ],
+   "src_px_per_mm": 14.6087,
+   "crop_in_plate_px": [
+    29,
+    29,
+    614,
+    614
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/bluebellion/plate-textfree.png",
+   "plate_sha256": "4895654a8bbbbc061f612552e62c0c006be2aa9f510c4c4b9f564f11f7da9488",
+   "application": "Paired jar stamps",
+   "astra": "two separate spoon seals",
+   "bounds_px": {
+    "x": 24,
+    "y": 517,
+    "w": 222,
+    "h": 222
+   }
+  },
+  {
+   "slug": "bluebellion",
+   "face": "seal-2",
+   "size_mm": [
+    42.0,
+    42.0
+   ],
+   "src_px_per_mm": 14.6087,
+   "crop_in_plate_px": [
+    701,
+    29,
+    614,
+    614
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/bluebellion/plate-textfree.png",
+   "plate_sha256": "4895654a8bbbbc061f612552e62c0c006be2aa9f510c4c4b9f564f11f7da9488",
+   "application": "Paired jar stamps",
+   "astra": "two separate spoon seals",
+   "bounds_px": {
+    "x": 274,
+    "y": 517,
+    "w": 222,
+    "h": 222
+   }
+  },
+  {
+   "slug": "rootkind",
+   "face": "field-1",
+   "size_mm": [
+    58.0,
+    58.0
+   ],
+   "src_px_per_mm": 11.5862,
+   "crop_in_plate_px": [
+    0,
+    0,
+    672,
+    672
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/rootkind/plate-textfree.png",
+   "plate_sha256": "67922d1649f3ef67e6cc1a8dfbc7103cf450c14db5d5695395a17822fa486b44",
+   "application": "Paired dip stamps",
+   "astra": "a matched before/after pair",
+   "bounds_px": {
+    "x": 524,
+    "y": 517,
+    "w": 307,
+    "h": 307
+   }
+  },
+  {
+   "slug": "rootkind",
+   "face": "field-2",
+   "size_mm": [
+    58.0,
+    58.0
+   ],
+   "src_px_per_mm": 11.5862,
+   "crop_in_plate_px": [
+    672,
+    0,
+    672,
+    672
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/rootkind/plate-textfree.png",
+   "plate_sha256": "67922d1649f3ef67e6cc1a8dfbc7103cf450c14db5d5695395a17822fa486b44",
+   "application": "Paired dip stamps",
+   "astra": "a matched before/after pair",
+   "bounds_px": {
+    "x": 859,
+    "y": 517,
+    "w": 307,
+    "h": 307
+   }
+  },
+  {
+   "slug": "brightseed",
+   "face": "top",
+   "size_mm": [
+    52.0,
+    52.0
+   ],
+   "src_px_per_mm": 17.6538,
+   "crop_in_plate_px": [
+    0,
+    0,
+    918,
+    918
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/brightseed/plate-textfree.png",
+   "plate_sha256": "cd6ecd25af9f761a10b50f9a068a419b0087ec774173243af346005618e27f59",
+   "application": "Mixer bottle medallion",
+   "astra": "mixer bottle medallion",
+   "bounds_px": {
+    "x": 1194,
+    "y": 517,
+    "w": 275,
+    "h": 275
+   }
+  },
+  {
+   "slug": "embercup",
+   "face": "top",
+   "size_mm": [
+    95.0,
+    95.0
+   ],
+   "src_px_per_mm": 10.1368,
+   "crop_in_plate_px": [
+    0,
+    0,
+    963,
+    963
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/embercup/plate-textfree.png",
+   "plate_sha256": "6010446ff06df665776bae6db472ecf36685eca298343e440befd6927df21c08",
+   "application": "Cocoa lid",
+   "astra": "cocoa lid",
+   "bounds_px": {
+    "x": 1497,
+    "y": 517,
+    "w": 503,
+    "h": 503
+   }
+  },
+  {
+   "slug": "citralore",
+   "face": "top",
+   "size_mm": [
+    110.0,
+    110.0
+   ],
+   "src_px_per_mm": 8.8273,
+   "crop_in_plate_px": [
+    0,
+    0,
+    971,
+    971
+   ],
+   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/citralore/plate-textfree.png",
+   "plate_sha256": "637777db625a561e98e612054b15410c2977a7a59062ecfa5e991a0e1abb5e29",
+   "application": "Clasp seal",
+   "astra": "a wheel on the clasp",
+   "bounds_px": {
+    "x": 24,
+    "y": 1070,
+    "w": 582,
+    "h": 582
+   }
+  }
+ ],
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-A/spoons.py",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-A/spoons.py"
+}
