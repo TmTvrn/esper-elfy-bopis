@@ -213,7 +213,8 @@ export function vinylRing(kit){
   ])
   for(const s of sides){
     const x=2.351+(s<0?-.208:.191),h=s<0?.314:.49
-    box(x,(h+.218)/2,.367,.381,h-.218,.299,navy)
+    const riser=h-.044
+    box(x,(riser+.218)/2,.367,.381,riser-.218,.299,navy)
     box(x,h-.022,.367,.385,.044,.334,s<0?mint:pink)
   }
 }

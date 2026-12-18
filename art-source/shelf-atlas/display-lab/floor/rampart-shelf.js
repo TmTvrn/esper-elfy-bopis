@@ -164,7 +164,9 @@ export function rampart(kit){
     box(x,b+.074,.344,.916,.146,.551,cover)
     box(x,b+1.126,.344,.916,.183,.551,cover)
     for(const y of [.139,1.049,1.212])box(x,b+y,.626,.896,.018,.019,trim)
-    round(x,b+lift/2+.065,.355,.664,lift-.13,.474,iron)
+    // End the iron support at the underside of the foil.
+    const ironTop=lift-.016
+    round(x,b+(ironTop+.13)/2,.355,.664,ironTop-.13,.474,iron)
     round(x,b+lift-.008,.355,.682,.016,.49,foil)
     figure(id,x,b+lift,z,size,yaw)
     logo('rampart',x,b+1.133,.64,.478,.154)

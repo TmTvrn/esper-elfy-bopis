@@ -6,6 +6,8 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Dispensary Kiosk through Yolk](neon-14/) opens the next Gallery group with a trumpet flourish, two charged combs and a hatchling under the hanging cocoon.
 
+[Clover Dell through Murk Peddle](neon-15/) follows a golden vine, twenty woven threads and a chain of seven glowing links to the furnace belt.
+
 [Gloop](gloop-and-surf/Gloop-Casts.webp) and [Surf](gloop-and-surf/Surf-Casts.webp) compare five Gallery originals to their old and new casts. [All five from four sides](gloop-and-surf/Gloop-and-Surf-Stamps.webp) show the eight points of contact under Spume’s crest and the six beads hanging from Ember Wick’s strand of wax.
 
 [Three more dolls in Cabinet 13](astra-cabinet/) show Matron Clutch’s eleven amber pods, Dame Pitch’s four hanging hands and the lace under Granny Tatter’s slippers.
