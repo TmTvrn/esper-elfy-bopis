@@ -173,7 +173,7 @@ quakebelly	Quakebelly	300	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	
 hushkeeper	Hushkeeper	303	Gallery	packed	Gallery 251+	dollhouse	3	0	3	1.028	dollhouse=3	casting/refs/hushkeeper.jpg	scenery/attic.glb					scenery/attic.glb	1492	0
 transit_wanderer	Transit Wanderer	304	Gallery	packed	Gallery 251+	island-rail	1	0	1	0.464	island-rail=1	casting/refs/transit_wanderer.jpg	scenery/station.glb					scenery/station.glb	1468	0
 festival_herald	Festival Herald	305	Gallery	packed	Gallery 251+	prize-acts	1	1	2	0.619	prize-acts=1,front19=1	casting/refs/festival_herald.jpg	scenery/loop.glb					scenery/loop.glb	5508	0
-tollmaster	Tollmaster	306	Gallery	packed	Gallery 251+	island-rail	1	0	1	0.487	island-rail=1	casting/refs/tollmaster.jpg	scenery/station.glb					scenery/station.glb	6484	0
+tollmaster	Tollmaster	306	Gallery	packed	review study	island-rail	1	0	1	0.487	island-rail=1	casting/refs/tollmaster.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb	2108		scenery/station.glb	6484	0
 dream_physician	Dream Physician	307	Gallery	packed	Gallery 251+	lift	1	0	1	0.479	lift=1	casting/refs/dream_physician.jpg	scenery/loop.glb					scenery/loop.glb	1572	0
 gourdmaestro	Gourdmaestro	308	Gallery	packed	Gallery 251+	orchestraKits	2	0	2	0.773	orchestraKits=2	casting/refs/gourdmaestro.jpg	scenery/station.glb					scenery/station.glb	1899	0
 triplicant	Triplicant	311	Gallery	packed	Gallery 251+	marionettes	1	0	1	0.668	marionettes=1	casting/refs/triplicant.jpg	scenery/attic.glb					scenery/attic.glb	1926	0
@@ -219,7 +219,7 @@ edgewright	Edgewright	451	Gallery	packed	Gallery 251+	heroes	1	0	1	0.551	heroes=
 longsight	Longsight	457	Gallery	packed	Gallery 251+	expedition	1	1	2	0.796	front12=1,expedition=1	casting/refs/longsight.jpg	scenery/loop.glb					scenery/loop.glb	2737	0
 stringfellow	Stringfellow	460	Gallery	custom	in use	marionettes	1	1	2	1.328	marionettes=1,front18=1	casting/refs/stringfellow.jpg	floor/stringfellow-cast.js					scenery/attic.glb	7194	0
 frostine	Frostine	461	Gallery	packed	Gallery 251+	choir	1	0	1	0.563	choir=1	casting/refs/frostine.jpg	scenery/attic.glb					scenery/attic.glb	1698	0
-kindlejaw	Kindlejaw	462	Gallery	packed	review study	forge	1	0	1	0.449	forge=1	casting/refs/kindlejaw.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/kindlejaw/kindlejaw.glb	2576		scenery/station.glb	7410	0
+kindlejaw	Kindlejaw	462	Gallery	GLB	in use	forge	1	0	1	0.449	forge=1	casting/refs/kindlejaw.jpg	studies/neon/vendor-art/sculpts/kindlejaw/kindlejaw.glb	2576				scenery/station.glb	7410	0
 brother_null	Brother Null	463	Gallery	packed	Gallery 251+	guild	1	0	1	0.414	guild=1	casting/refs/brother_null.jpg	scenery/station.glb					scenery/station.glb	4776	0
 encore	Encore	464	Gallery	packed	Gallery 251+	choir	1	0	1	0.771	choir=1	casting/refs/encore.jpg	scenery/station.glb					scenery/station.glb	5197	0
 doctor_suture	Doctor Suture	466	Gallery	reserve	reserve		0	0	0	0		casting/refs/doctor_suture.jpg							0	0
@@ -227,10 +227,10 @@ hushblade	Hushblade	467	Gallery	packed	Gallery 251+	heroes	1	0	1	0.531	heroes=1	
 aegis_maru	Aegis Maru	468	Gallery	custom	in use	abyss	2	0	2	1.035	abyss=2	casting/refs/aegis_maru.jpg	floor/aegis-maru-cast.js					scenery/loop.glb	10636	0
 lucky_sevenfold	Lucky Sevenfold	469	Gallery	custom	in use	vaultgame	1	0	1	1.117	vaultgame=1	casting/refs/lucky_sevenfold.jpg	floor/lucky-sevenfold-cast.js					scenery/attic.glb	5584	0
 mountain_pell	Mountain Pell	470	Gallery	custom	in use	thimble	2	0	2	1.219	thimble=2	casting/refs/mountain_pell.jpg	floor/mountain-pell-cast.js					scenery/attic.glb	9120	0
-mimeograph	Mimeograph	472	Gallery	packed	review study	curios	1	0	1	0.547	curios=1	casting/refs/mimeograph.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb	2300		scenery/loop.glb	8020	0
+mimeograph	Mimeograph	472	Gallery	GLB	in use	curios	1	0	1	0.547	curios=1	casting/refs/mimeograph.jpg	studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb	2300				scenery/loop.glb	8020	0
 ossuary_vane	Ossuary Vane	473	Gallery	packed	Gallery 251+	heroes	1	0	1	0.539	heroes=1	casting/refs/ossuary_vane.jpg	scenery/loop.glb					scenery/loop.glb	5180	0
 thunder_yob	Thunder Yob	474	Gallery	packed	review study	choir	1	0	1	0.557	choir=1	casting/refs/thunder_yob.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/thunder_yob/thunder_yob.glb	2308		scenery/attic.glb	6823	0
-gorm_the_guzzler	Gorm the Guzzler	476	Gallery	packed	Gallery 251+	ring	2	0	2	0.703	ring=2	casting/refs/gorm_the_guzzler.jpg	scenery/loop.glb					scenery/loop.glb	6417	0
+gorm_the_guzzler	Gorm the Guzzler	476	Gallery	packed	review study	ring	2	0	2	0.703	ring=2	casting/refs/gorm_the_guzzler.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/gorm_the_guzzler/gorm_the_guzzler.glb	1980		scenery/loop.glb	6417	0
 dozer	Dozer	477	Gallery	packed	Gallery 251+	patchwork	1	1	2	0.801	patchwork=1,front42=1	casting/refs/dozer.jpg	scenery/attic.glb					scenery/attic.glb	6006	1
 prisma_donna	Prisma Donna	478	Gallery	packed	Gallery 251+	runway	2	0	2	0.761	runway=2	casting/refs/prisma_donna.jpg	scenery/attic.glb					scenery/attic.glb	2092	0
 kaiser_unbroken	Kaiser Unbroken	479	Gallery	packed	Gallery 251+	flick	1	0	1	0.484	flick=1	casting/refs/kaiser_unbroken.jpg	scenery/loop.glb					scenery/loop.glb	3974	0
@@ -248,7 +248,7 @@ kuro_one_stroke	Kuro One-Stroke	500	Gallery	packed	Gallery 251+	relay	1	0	1	0.55
 captain_brine_maw	Captain Brine Maw	502	Gallery	packed	Gallery 251+	abyss	2	0	2	0.779	abyss=2	casting/refs/captain_brine_maw.jpg	scenery/loop.glb					scenery/loop.glb	6196	0
 sillage	Sillage	504	Gallery	packed	Gallery 251+	island-compact	1	1	2	0.862	island-compact=1,front6=1	casting/refs/sillage.jpg	scenery/attic.glb					scenery/attic.glb	3074	1
 proof	Proof	505	Gallery	packed	Gallery 251+	bake	2	0	2	0.918	bake=2	casting/refs/proof.jpg	scenery/attic.glb					scenery/attic.glb	3823	0
-knotwright_belay	Knotwright Belay	508	Gallery	packed	review study	relay	1	0	1	0.662	relay=1	casting/refs/knotwright_belay.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb	2408		scenery/loop.glb	7464	0
+knotwright_belay	Knotwright Belay	508	Gallery	GLB	in use	relay	1	0	1	0.662	relay=1	casting/refs/knotwright_belay.jpg	studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb	2408				scenery/loop.glb	7464	0
 cinder_voe	Cinder Voe	513	Gallery	packed	Gallery 251+	relay	1	0	1	0.545	relay=1	casting/refs/cinder_voe.jpg	scenery/loop.glb					scenery/loop.glb	4412	0
 hoarfrost_pane	Hoarfrost Pane	514	Gallery	packed	Gallery 251+	relay	1	0	1	0.51	relay=1	casting/refs/hoarfrost_pane.jpg	scenery/loop.glb					scenery/loop.glb	3684	0
 hark_ninefold	Hark Ninefold	515	Gallery	GLB	in use	orchestraKits	1	0	1	0.602	orchestraKits=1	casting/refs/hark_ninefold.jpg	studies/neon/vendor-art/sculpts/hark_ninefold/hark_ninefold.glb	3388				scenery/station.glb	11705	1
@@ -258,9 +258,9 @@ lustre_wane	Lustre Wane	518	Gallery	custom	in use	oddle	3	0	3	1.628	island-drums
 frizz_carder	Frizz Carder	522	Gallery	GLB	in use	relay	1	0	1	0.636	relay=1	casting/refs/frizz_carder.jpg	studies/neon/vendor-art/sculpts/frizz_carder/frizz_carder.glb	3108				scenery/loop.glb	9266	0
 nod_corker	Nod Corker	523	Gallery	packed	Gallery 251+	oddle	2	1	3	0.699	oddle=2,front40=1	casting/refs/nod_corker.jpg	scenery/attic.glb					scenery/attic.glb	4822	0
 amber_spile	Amber Spile	529	Gallery	custom	in use	thimble	2	0	2	1.107	thimble=2	casting/refs/amber_spile.jpg	floor/amber-spile-cast.js					scenery/attic.glb	6527	0
-prism_heddle	Prism Heddle	530	Gallery	packed	review study	charms	1	0	1	0.774	charms=1	casting/refs/prism_heddle.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb	2440		scenery/attic.glb	8385	0
-dune_riddle	Dune Riddle	532	Gallery	packed	review study	island-windup	1	0	1	0.674	island-windup=1	casting/refs/dune_riddle.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/dune_riddle/dune_riddle.glb	2634		scenery/loop.glb	7502	0
-murk_peddle	Murk Peddle	533	Gallery	packed	review study	market	1	0	1	0.639	market=1	casting/refs/murk_peddle.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/murk_peddle/murk_peddle.glb	2448		scenery/attic.glb	7281	0
+prism_heddle	Prism Heddle	530	Gallery	GLB	in use	charms	1	0	1	0.774	charms=1	casting/refs/prism_heddle.jpg	studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb	2440				scenery/attic.glb	8385	0
+dune_riddle	Dune Riddle	532	Gallery	GLB	in use	island-windup	1	0	1	0.674	island-windup=1	casting/refs/dune_riddle.jpg	studies/neon/vendor-art/sculpts/dune_riddle/dune_riddle.glb	2634				scenery/loop.glb	7502	0
+murk_peddle	Murk Peddle	533	Gallery	GLB	in use	market	1	0	1	0.639	market=1	casting/refs/murk_peddle.jpg	studies/neon/vendor-art/sculpts/murk_peddle/murk_peddle.glb	2448				scenery/attic.glb	7281	0
 knuckle_vesper	Knuckle Vesper	534	Gallery	packed	Gallery 251+	titans	1	1	2	0.986	titans=1,front36=1	casting/refs/knuckle_vesper.jpg	scenery/loop.glb					scenery/loop.glb	5488	0
 hollow_dray	Hollow Dray	535	Gallery	packed	Gallery 251+	relay	1	0	1	0.555	relay=1	casting/refs/hollow_dray.jpg	scenery/loop.glb					scenery/loop.glb	4876	0
 lumen_dabb	Lumen Dabb	536	Gallery	packed	Gallery 251+	minerals	1	0	1	0.67	minerals=1	casting/refs/lumen_dabb.jpg	scenery/station.glb					scenery/station.glb	6526	1
@@ -273,7 +273,7 @@ silt_mender	Silt Mender	551	Gallery	packed	window only	front27	0	2	2	0.824	front
 fleece_cumula	Fleece Cumula	552	Gallery	custom	in use	choir	1	0	1	1.053	choir=1	casting/refs/fleece_cumula.jpg	floor/fleece-cumula-cast.js					scenery/attic.glb	7054	0
 cram_yearn	Cram Yearn	553	Gallery	packed	review study	island-gamepad	1	0	1	0.537	island-gamepad=1	casting/refs/cram_yearn.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/cram_yearn/cram_yearn.glb	2426		scenery/loop.glb	6804	0
 lintel_ajar	Lintel Ajar	554	Gallery	packed	Gallery 251+	starclock	2	0	2	0.595	starclock=2	casting/refs/lintel_ajar.jpg	scenery/attic.glb					scenery/attic.glb	5242	0
-pledge_link	Pledge Link	555	Gallery	packed	review study	rampart	2	0	2	0.763	rampart=2	casting/refs/pledge_link.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/pledge_link/pledge_link.glb	2484		scenery/loop.glb	7570	0
+pledge_link	Pledge Link	555	Gallery	GLB	in use	rampart	2	0	2	0.763	rampart=2	casting/refs/pledge_link.jpg	studies/neon/vendor-art/sculpts/pledge_link/pledge_link.glb	2484				scenery/loop.glb	7570	0
 gloaming_daub	Gloaming Daub	559	Gallery	custom	in use	island-crayons	2	1	3	1.281	island-crayons=2,front15=1	casting/refs/gloaming_daub.jpg	floor/gloaming-daub-cast.js					scenery/collectibles.glb	4695	0
 trice_fulgur	Trice Fulgur	560	Gallery	GLB	in use	island-clawbox	1	0	1	0.724	island-clawbox=1	casting/refs/trice_fulgur.jpg	studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb	3508				scenery/loop.glb	11046	1
 stock_still	Stock Still	561	Gallery	packed	Gallery 251+	optics	1	1	2	0.785	optics=1,front21=1	casting/refs/stock_still.jpg	scenery/station.glb					scenery/station.glb	3834	1
@@ -283,7 +283,7 @@ proctor_ashlar	Proctor Ashlar	582	Gallery	packed	Gallery 251+	heroes	1	0	1	0.409
 quillon_hush	Quillon Hush	587	Gallery	packed	Gallery 251+	curios	1	0	1	0.589	curios=1	casting/refs/quillon_hush.jpg	scenery/loop.glb					scenery/loop.glb	4461	0
 tithe_magnate	Tithe Magnate	588	Gallery	packed	Gallery 251+	guild	1	0	1	0.997	guild=1	casting/refs/tithe_magnate.jpg	scenery/station.glb					scenery/station.glb	5332	0
 abbess_sere	Abbess Sere	590	Gallery	packed	Gallery 251+	market	1	0	1	0.877	market=1	casting/refs/abbess_sere.jpg	scenery/attic.glb					scenery/attic.glb	2628	0
-lord_gullet	Lord Gullet	592	Gallery	packed	review study	ring	2	0	2	0.883	ring=2	casting/refs/lord_gullet.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008		scenery/loop.glb	7254	0
+lord_gullet	Lord Gullet	592	Gallery	GLB	in use	ring	2	0	2	0.883	ring=2	casting/refs/lord_gullet.jpg	studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008				scenery/loop.glb	7254	0
 hush_behind	Hush-Behind	597	Gallery	GLB	in use	market	1	0	1	1.671	market=1	casting/refs/hush_behind.jpg	studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb	5108				scenery/attic.glb	15679	0
 tessel_morrow	Tessel Morrow	610	Gallery	packed	Gallery 251+	heroes	1	0	1	0.547	heroes=1	casting/refs/tessel_morrow.jpg	scenery/loop.glb					scenery/loop.glb	4912	0
 pell_gutterlight	Pell Gutterlight	611	Gallery	packed	Gallery 251+	heroes	1	0	1	0.542	heroes=1	casting/refs/pell_gutterlight.jpg	scenery/loop.glb					scenery/loop.glb	4992	0
@@ -293,9 +293,9 @@ lady_aloft	Lady Aloft	655	Gallery	custom	in use	dollhouse	2	0	2	1.469	dollhouse=
 mira_shoal	Mira Shoal	661	Gallery	packed	Gallery 251+	charms	1	0	1	0.701	charms=1	casting/refs/mira_shoal.jpg	scenery/attic.glb					scenery/attic.glb	6789	1
 bijou_elytra	Bijou Elytra	665	Gallery	GLB	in use	charms	1	0	1	0.688	charms=1	casting/refs/bijou_elytra.jpg	studies/neon/vendor-art/sculpts/bijou_elytra/bijou_elytra.glb	2760				scenery/attic.glb	8579	0
 dame_thornveil	Dame Thornveil	666	Gallery	GLB	in use	runway	2	0	2	0.772	runway=2	casting/refs/dame_thornveil.jpg	studies/neon/vendor-art/sculpts/dame_thornveil/dame_thornveil.glb	2800				scenery/attic.glb	8573	0
-clover_dell	Clover Dell	671	Gallery	packed	review study	charms	1	0	1	0.695	charms=1	casting/refs/clover_dell.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/clover_dell/clover_dell.glb	2232		scenery/attic.glb	7728	0
+clover_dell	Clover Dell	671	Gallery	GLB	in use	charms	1	0	1	0.695	charms=1	casting/refs/clover_dell.jpg	studies/neon/vendor-art/sculpts/clover_dell/clover_dell.glb	2232				scenery/attic.glb	7728	0
 kiki_voltage	Kiki Voltage	673	Gallery	packed	Gallery 251+	charms	1	0	1	0.711	charms=1	casting/refs/kiki_voltage.jpg	scenery/attic.glb					scenery/attic.glb	5154	0
-lumi_velvet	Lumi Velvet	677	Gallery	packed	Gallery 251+	patchwork	1	1	2	0.816	patchwork=1,front41=1	casting/refs/lumi_velvet.jpg	scenery/attic.glb					scenery/attic.glb	6248	0
+lumi_velvet	Lumi Velvet	677	Gallery	packed	review study	patchwork	1	1	2	0.816	patchwork=1,front41=1	casting/refs/lumi_velvet.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/lumi_velvet/lumi_velvet.glb	2172		scenery/attic.glb	6248	0
 nova_twinkle	Nova Twinkle	685	Gallery	packed	review study	charms	2	0	2	1.006	charms=2	casting/refs/nova_twinkle.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb	2658		scenery/attic.glb	7222	0
 truffle_dot	Truffle Dot	687	Gallery	packed	Gallery 251+	charms	1	0	1	0.692	charms=1	casting/refs/truffle_dot.jpg	scenery/attic.glb					scenery/attic.glb	4835	0
 tundra_belle	Tundra Belle	689	Gallery	GLB	in use	runway	2	1	3	0.869	front46=1,runway=2	casting/refs/tundra_belle.jpg	studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb	4390				scenery/attic.glb	5442	0

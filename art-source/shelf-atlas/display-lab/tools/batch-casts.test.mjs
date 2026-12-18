@@ -194,7 +194,10 @@ const vendorBounds={
   lurkgrin:[1,.824,.900],smogtusk:[1,.916,.689],rimebellow:[1,.863,.846],
   dispensary_kiosk:[1,.963,.714],hark_ninefold:[1,.752,.658],trice_fulgur:[.700,1,.378],
   bijou_elytra:[.720,1,.405],dame_thornveil:[.845,1,.487],frizz_carder:[.865,1,.576],
-  plumb_deepwell:[1,.971,.440],wickwarden_tallow:[.885,1,.583],yolk:[1,.963,.705]
+  plumb_deepwell:[1,.971,.440],wickwarden_tallow:[.885,1,.583],yolk:[1,.963,.705],
+  clover_dell:[.790,1,.545],mimeograph:[.932,1,.414],prism_heddle:[.788,1,.515],
+  kindlejaw:[.916,1,.945],knotwright_belay:[1,.970,.292],pledge_link:[.919,1,.561],
+  dune_riddle:[.978,1,.539],lord_gullet:[1,.952,.518],murk_peddle:[1,.857,.798]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -219,7 +222,8 @@ const supports={
   hark_ninefold:{size:.602,gap:.004},
   trice_fulgur:{size:.724,gap:.015},
   plumb_deepwell:{size:.75,gap:.005,type:'box'},
-  yolk:{size:.22,gap:.003}
+  yolk:{size:.22,gap:.003},
+  mimeograph:{size:.547,gap:.014}
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -241,7 +245,7 @@ for(const [i,[name,edition]] of editions.entries()){
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     // Include the unfitted comparison on the same mounts as the new
     // edition, including the tilted board, bubble window and pearl stand.
-    const compare=[vendors.local,vendors.vendor10,vendors.vendor11,vendors.vendor14].some(files=>Object.hasOwn(files,id))
+    const compare=[vendors.local,vendors.vendor10,vendors.vendor11,vendors.vendor14,vendors.vendor15].some(files=>Object.hasOwn(files,id))
     const raw=edition===approved&&compare?geometry.clone():null
     if(edition===approved){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
@@ -325,7 +329,7 @@ for(const [i,[name,edition]] of editions.entries()){
         if(raw){
           // Existing shelves in the Gallery ranges have up to
           // 1.5 mm of relief. The new mounts below sit exactly on top.
-          const relief=Object.hasOwn(vendors.vendor11,id)||Object.hasOwn(vendors.vendor14,id) ? .0015 : 0
+          const relief=Object.hasOwn(vendors.vendor11,id)||Object.hasOwn(vendors.vendor14,id)||Object.hasOwn(vendors.vendor15,id) ? .0015 : 0
           assert.ok(Math.abs(nearby[0]?.distance)<relief+1e-6,id+' '+name+' floats over its stand')
           if(id==='tidebauble'&&p.size===.497){
             assert.equal(nearby[0].type,'rod')

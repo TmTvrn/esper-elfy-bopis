@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 88 | 138 | 119 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 88 | 147 | 110 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 5 | 73 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 88 | 143 | 201 | 22 | 671 | 66 | 735 |
+| All | 454 | 88 | 152 | 192 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -27,20 +27,14 @@ Each display uses one shelf model. Picking it up requests the close-up edition. 
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Kindlejaw at [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=kindlejaw) · [kindlejaw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kindlejaw/kindlejaw.glb)
-- Mimeograph at [curios](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curios&toy=mimeograph) · [mimeograph.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb)
+- Tollmaster at [island-rail](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-rail&toy=tollmaster) · [tollmaster.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb)
 - Thunder Yob at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=thunder_yob) · [thunder_yob.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/thunder_yob/thunder_yob.glb)
-- Knotwright Belay at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=knotwright_belay) · [knotwright_belay.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb)
+- Gorm the Guzzler at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=gorm_the_guzzler) · [gorm_the_guzzler.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gorm_the_guzzler/gorm_the_guzzler.glb)
 - Gloamstitch at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=gloamstitch) · [gloamstitch.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gloamstitch/gloamstitch.glb)
-- Prism Heddle at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=prism_heddle) · [prism_heddle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb)
-- Dune Riddle at [island-windup](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-windup&toy=dune_riddle) · [dune_riddle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dune_riddle/dune_riddle.glb)
-- Murk Peddle at [market](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=market&toy=murk_peddle) · [murk_peddle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/murk_peddle/murk_peddle.glb)
 - Tendril Plait at [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=tendril_plait) · [tendril_plait.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb)
 - Cram Yearn at [island-gamepad](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gamepad&toy=cram_yearn) · [cram_yearn.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/cram_yearn/cram_yearn.glb)
-- Pledge Link at [rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rampart&toy=pledge_link) · [pledge_link.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/pledge_link/pledge_link.glb)
 - Senna Prick at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=senna_prick) · [senna_prick.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/senna_prick/senna_prick.glb)
-- Lord Gullet at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=lord_gullet) · [lord_gullet.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb)
-- Clover Dell at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=clover_dell) · [clover_dell.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/clover_dell/clover_dell.glb)
+- Lumi Velvet at [patchwork](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchwork&toy=lumi_velvet) · [lumi_velvet.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lumi_velvet/lumi_velvet.glb)
 - Nova Twinkle at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=nova_twinkle) · [nova_twinkle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb)
 - Lank at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=lank) · [lank.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/lank/lank.glb)
 
@@ -48,7 +42,7 @@ Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Neon · Gallery 251–700, Astra · Gallery 701 and up (81)
+### Neon · Gallery 251–700, Astra · Gallery 701 and up (78)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

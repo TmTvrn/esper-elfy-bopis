@@ -139,6 +139,11 @@ export const vendorSculpts14=sculpts([
   'frizz_carder','plumb_deepwell','wickwarden_tallow','yolk'
 ])
 
+export const vendorSculpts15=sculpts([
+  'clover_dell','mimeograph','prism_heddle','kindlejaw','knotwright_belay',
+  'pledge_link','dune_riddle','lord_gullet','murk_peddle'
+])
+
 // The eleven amber windows are part of the opaque figure. Its packed
 // glass node stays with the original body in the fallback edition.
 export const localSculpts={
@@ -162,7 +167,8 @@ export const vendors={
   vendor11:vendorSculpts11,
   vendor12:vendorSculpts12,
   vendor13:vendorSculpts13,
-  vendor14:vendorSculpts14
+  vendor14:vendorSculpts14,
+  vendor15:vendorSculpts15
 }
 
 // Preserve the unmodified inputs for opt-in comparisons.

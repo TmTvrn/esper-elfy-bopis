@@ -198,7 +198,8 @@ function build({box,put,ball,art,figure,logo,label}){
   // The furnace throat is a ring of wedge blocks. A bronze chimney
   // creature stands on the sill above the descending belt.
   const peak=1.925
-  box(1.85,2.354,.569,2.406,.147,1.083,petrol)
+  // Recess the underside above Kindlejaw without lifting the upper deck.
+  box(1.85,2.365,.569,2.406,.125,1.083,petrol)
   deck(peak,2.449,2.219,1.399,.135)
   label('FURNACE  BEASTS',peak,2.374,1.422,0,1.376,.106,petrol,cream)
   for(let i=-3;i<=3;i++){

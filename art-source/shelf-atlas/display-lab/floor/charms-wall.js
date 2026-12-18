@@ -71,8 +71,10 @@ function build({box,put,ball,logo,label,art,figure}){
     box(x,1.363,z-.663,.768,.927,.046,lining)
     box(x,.963,z-.331,.768,.121,.673,peach)
     box(x,1.785,z-.331,.768,.089,.673,trim)
+    // Clover's wider silhouette needs a thinner lining under the gold trim.
+    const side=model==='clover_dell' ? .031 : .049
     for(const s of [-1,1]){
-      box(x+s*.359,1.368,z-.344,.049,.92,.659,trim)
+      box(x+s*.359,1.368,z-.344,side,.92,.659,trim)
       box(x+s*.358,1.363,z-.009,.031,.917,.031,gold)
     }
     oval(x,1.788,z+.014,.217,.148,.031,lining)
