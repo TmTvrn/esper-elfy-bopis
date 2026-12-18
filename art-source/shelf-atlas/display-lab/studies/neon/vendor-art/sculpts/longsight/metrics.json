@@ -1,0 +1,575 @@
+{
+  "asset": "longsight",
+  "display_name": "Longsight",
+  "gallery_source": 457,
+  "category": "Expedition",
+  "home": "expedition",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.796,
+  "glass_nodes": 0,
+  "model": "longsight",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "longsight",
+  "expected_assemblies": 1,
+  "triangles": 1438,
+  "raw_gltf_vertices": 1774,
+  "welded_1e5_vertices": 783,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_Longsight"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "longsight",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.443379,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.443379,
+    0.5,
+    0.629085
+  ],
+  "dimensions_blender_xyz": [
+    0.886757,
+    1.0,
+    0.629085
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 783,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.617815,
+    "min_dot_corner": 0.304092,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2996828,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/longsight/longsight.glb",
+      "  1438 triangles, 1774 positions, 1774 normals, 1774 UV0",
+      "  Mesh-local XYZ [-0.443379, 0, -0.5] to [0.443379, 0.629085, 0.5], size [0.886757, 0.629085, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS longsight 1438 triangles 32 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 2737,
+    "new_triangles": 1438,
+    "triangle_reduction_pct": 47.46,
+    "original_dims_blender_xyz": [
+      0.957244,
+      1.0,
+      0.653127
+    ],
+    "new_dims_blender_xyz": [
+      0.886757,
+      1.0,
+      0.629085
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "reptile_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.01413259,
+      "rect": [
+        0.012,
+        0.415,
+        0.16133,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood",
+      "role": "ghillie_hood",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.01257119,
+      "rect": [
+        0.012,
+        0.64,
+        0.376,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "shawl_r",
+      "role": "ghillie_shawl",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00159417,
+      "rect": [
+        0.17733,
+        0.415,
+        0.32667,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "shawl_l",
+      "role": "ghillie_shawl",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.00236966,
+      "rect": [
+        0.34267,
+        0.415,
+        0.492,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "eye_socket",
+      "role": "eye_socket",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00352909,
+      "rect": [
+        0.67333,
+        0.22,
+        0.82267,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "lens_outer",
+      "role": "gunmetal_lens",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00309478,
+      "rect": [
+        0.508,
+        0.415,
+        0.65733,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "lens_inner",
+      "role": "gunmetal_lens",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00151912,
+      "rect": [
+        0.67333,
+        0.415,
+        0.82267,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "eye_iris",
+      "role": "crimson_iris",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00025022,
+      "rect": [
+        0.392,
+        0.64,
+        0.634,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_cannon_upper",
+      "role": "reptile_arm",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.00252336,
+      "rect": [
+        0.83867,
+        0.415,
+        0.988,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "barrel_core",
+      "role": "barrel_core",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00037555,
+      "rect": [
+        0.83867,
+        0.22,
+        0.988,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "barrel_strut_0",
+      "role": "bone_strut",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.644e-05,
+      "rect": [
+        0.012,
+        0.108,
+        0.12,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "barrel_strut_1",
+      "role": "bone_strut",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.644e-05,
+      "rect": [
+        0.136,
+        0.108,
+        0.244,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "barrel_strut_2",
+      "role": "bone_strut",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.644e-05,
+      "rect": [
+        0.26,
+        0.108,
+        0.368,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "muzzle_bell",
+      "role": "bone_muzzle",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.00087618,
+      "rect": [
+        0.65,
+        0.64,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_fl",
+      "role": "reptile_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00120718,
+      "rect": [
+        0.17733,
+        0.22,
+        0.32667,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_fl_0",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.113e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.10667,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_fl_1",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.208e-05,
+      "rect": [
+        0.12217,
+        0.012,
+        0.21683,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_fl_2",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.084e-05,
+      "rect": [
+        0.23233,
+        0.012,
+        0.327,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_rr",
+      "role": "reptile_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00188445,
+      "rect": [
+        0.34267,
+        0.22,
+        0.492,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rr_0",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.084e-05,
+      "rect": [
+        0.3425,
+        0.012,
+        0.43717,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rr_1",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.179e-05,
+      "rect": [
+        0.45267,
+        0.012,
+        0.54733,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rr_2",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.065e-05,
+      "rect": [
+        0.56283,
+        0.012,
+        0.6575,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_rl",
+      "role": "reptile_skin",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00153582,
+      "rect": [
+        0.508,
+        0.22,
+        0.65733,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rl_0",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.046e-05,
+      "rect": [
+        0.673,
+        0.012,
+        0.76767,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rl_1",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.103e-05,
+      "rect": [
+        0.78317,
+        0.012,
+        0.87783,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_rl_2",
+      "role": "dark_claw",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.027e-05,
+      "rect": [
+        0.89333,
+        0.012,
+        0.988,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tail",
+      "role": "reptile_skin",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.00282117,
+      "rect": [
+        0.012,
+        0.22,
+        0.16133,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "spine_0",
+      "role": "bone_spine",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.63e-05,
+      "rect": [
+        0.384,
+        0.108,
+        0.492,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "spine_1",
+      "role": "bone_spine",
+      "verts": 11,
+      "tris": 18,
+      "vol": 1.275e-05,
+      "rect": [
+        0.508,
+        0.108,
+        0.616,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "spine_2",
+      "role": "bone_spine",
+      "verts": 11,
+      "tris": 18,
+      "vol": 9.98e-06,
+      "rect": [
+        0.632,
+        0.108,
+        0.74,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "spine_3",
+      "role": "bone_spine",
+      "verts": 11,
+      "tris": 18,
+      "vol": 9.36e-06,
+      "rect": [
+        0.756,
+        0.108,
+        0.864,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "spine_4",
+      "role": "bone_spine",
+      "verts": 11,
+      "tris": 18,
+      "vol": 6.2e-06,
+      "rect": [
+        0.88,
+        0.108,
+        0.988,
+        0.204
+      ],
+      "meta": {}
+    }
+  ]
+}
