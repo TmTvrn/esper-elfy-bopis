@@ -1,0 +1,465 @@
+{
+  "asset": "smogtusk",
+  "display_name": "Smogtusk",
+  "gallery_source": 227,
+  "category": "Forge",
+  "home": "forge",
+  "source_pack": "scenery/station.glb",
+  "max_m": 0.449,
+  "glass_nodes": 0,
+  "model": "smogtusk",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "smogtusk",
+  "expected_assemblies": 1,
+  "triangles": 1716,
+  "raw_gltf_vertices": 4282,
+  "welded_1e5_vertices": 908,
+  "welded_1e5_connected_shells": 26,
+  "materials": 1,
+  "material_names": [
+    "M_Smogtusk"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "smogtusk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.49587,
+    -0.376018,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.49587,
+    0.376018,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.99174,
+    0.752036,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 908,
+    "welded_shells": 26,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.913958,
+    "min_dot_corner": 0.687861,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3243664,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/smogtusk/smogtusk.glb",
+      "  1716 triangles, 4282 positions, 4282 normals, 4282 UV0",
+      "  Mesh-local XYZ [-0.49587, 0, -0.376018] to [0.49587, 1, 0.376018], size [0.99174, 1, 0.752036]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS smogtusk 1716 triangles 26 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1493,
+    "new_triangles": 1716,
+    "triangle_reduction_pct": -14.94,
+    "original_dims_blender_xyz": [
+      0.9767,
+      0.7141,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.99174,
+      0.752036,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso",
+      "role": "forge_iron",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0694775,
+      "rect": [
+        0.012,
+        0.72,
+        0.34,
+        0.988
+      ]
+    },
+    {
+      "name": "back_plate",
+      "role": "forge_iron",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0174622,
+      "rect": [
+        0.358,
+        0.72,
+        0.556,
+        0.988
+      ]
+    },
+    {
+      "name": "stack_r",
+      "role": "smokestack",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0095225,
+      "rect": [
+        0.79,
+        0.72,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "stack_l",
+      "role": "smokestack",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0089876,
+      "rect": [
+        0.574,
+        0.72,
+        0.772,
+        0.988
+      ]
+    },
+    {
+      "name": "furnace_hood",
+      "role": "furnace_hood",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.0044834,
+      "rect": [
+        0.012,
+        0.266,
+        0.388,
+        0.45
+      ]
+    },
+    {
+      "name": "furnace_brow",
+      "role": "furnace_brow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0045648,
+      "rect": [
+        0.406,
+        0.266,
+        0.68,
+        0.45
+      ]
+    },
+    {
+      "name": "furnace_core",
+      "role": "furnace_fire",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0031632,
+      "rect": [
+        0.698,
+        0.266,
+        0.988,
+        0.45
+      ]
+    },
+    {
+      "name": "grate_bar_0",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.1e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.136,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_1",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.99e-05,
+      "rect": [
+        0.154,
+        0.012,
+        0.278,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_2",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.4e-05,
+      "rect": [
+        0.296,
+        0.012,
+        0.42,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_3",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.53e-05,
+      "rect": [
+        0.438,
+        0.012,
+        0.562,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_4",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.4e-05,
+      "rect": [
+        0.58,
+        0.012,
+        0.704,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_5",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.99e-05,
+      "rect": [
+        0.722,
+        0.012,
+        0.846,
+        0.118
+      ]
+    },
+    {
+      "name": "grate_bar_6",
+      "role": "grate_bar",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.1e-05,
+      "rect": [
+        0.864,
+        0.012,
+        0.988,
+        0.118
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "forge_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0163452,
+      "rect": [
+        0.012,
+        0.468,
+        0.242,
+        0.702
+      ]
+    },
+    {
+      "name": "claw_l",
+      "role": "forge_claw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0020887,
+      "rect": [
+        0.012,
+        0.136,
+        0.12,
+        0.248
+      ]
+    },
+    {
+      "name": "thumb_l",
+      "role": "forge_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003912,
+      "rect": [
+        0.136,
+        0.136,
+        0.244,
+        0.248
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "forge_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0160181,
+      "rect": [
+        0.26,
+        0.468,
+        0.49,
+        0.702
+      ]
+    },
+    {
+      "name": "claw_r",
+      "role": "forge_claw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0016753,
+      "rect": [
+        0.26,
+        0.136,
+        0.368,
+        0.248
+      ]
+    },
+    {
+      "name": "thumb_r",
+      "role": "forge_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003004,
+      "rect": [
+        0.384,
+        0.136,
+        0.492,
+        0.248
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "forge_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0138993,
+      "rect": [
+        0.508,
+        0.468,
+        0.738,
+        0.702
+      ]
+    },
+    {
+      "name": "hoof_r0",
+      "role": "forge_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0008231,
+      "rect": [
+        0.508,
+        0.136,
+        0.616,
+        0.248
+      ]
+    },
+    {
+      "name": "hoof_r1",
+      "role": "forge_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0008231,
+      "rect": [
+        0.632,
+        0.136,
+        0.74,
+        0.248
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "forge_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0111788,
+      "rect": [
+        0.756,
+        0.468,
+        0.988,
+        0.702
+      ]
+    },
+    {
+      "name": "hoof_l0",
+      "role": "forge_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006214,
+      "rect": [
+        0.756,
+        0.136,
+        0.864,
+        0.248
+      ]
+    },
+    {
+      "name": "hoof_l1",
+      "role": "forge_hoof",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006214,
+      "rect": [
+        0.88,
+        0.136,
+        0.988,
+        0.248
+      ]
+    }
+  ]
+}
