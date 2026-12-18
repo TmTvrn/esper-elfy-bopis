@@ -1,0 +1,729 @@
+{
+  "asset": "hoarfrost_pane",
+  "display_name": "Hoarfrost Pane",
+  "gallery_source": 514,
+  "category": "Relay",
+  "home": "relay",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.51,
+  "glass_nodes": 0,
+  "model": "hoarfrost_pane",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "hoarfrost_pane",
+  "expected_assemblies": 1,
+  "triangles": 1646,
+  "raw_gltf_vertices": 3434,
+  "welded_1e5_vertices": 909,
+  "welded_1e5_connected_shells": 43,
+  "materials": 1,
+  "material_names": [
+    "M_HoarfrostPane"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "hoarfrost_pane",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.477253,
+    -0.157907,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.477253,
+    0.157907,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.954506,
+    0.315813,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 909,
+    "welded_shells": 43,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.808558,
+    "min_dot_corner": 0.510235,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3100196,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hoarfrost_pane/hoarfrost_pane.glb",
+      "  1646 triangles, 3434 positions, 3434 normals, 3434 UV0",
+      "  Mesh-local XYZ [-0.477253, 0, -0.157907] to [0.477253, 1, 0.157907], size [0.954506, 1, 0.315813]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS hoarfrost_pane 1646 triangles 43 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 3684,
+    "new_triangles": 1646,
+    "triangle_reduction_pct": 55.32,
+    "original_dims_blender_xyz": [
+      0.9416,
+      0.3871,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.954506,
+      0.315813,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "pane_glass",
+      "role": "frost_pane",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00408287,
+      "rect": [
+        0.012,
+        0.64,
+        0.42,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "eye_star_r",
+      "role": "frost_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.039e-05,
+      "rect": [
+        0.28241,
+        0.118,
+        0.35705,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "eye_star_l",
+      "role": "frost_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 3.039e-05,
+      "rect": [
+        0.37255,
+        0.118,
+        0.44718,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "mouth_bar",
+      "role": "frost_eye",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.226e-05,
+      "rect": [
+        0.46268,
+        0.118,
+        0.53732,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frame_r",
+      "role": "wrought_iron",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00070556,
+      "rect": [
+        0.012,
+        0.43,
+        0.13771,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frame_l",
+      "role": "wrought_iron",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00070317,
+      "rect": [
+        0.15371,
+        0.43,
+        0.27943,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frame_top",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00038085,
+      "rect": [
+        0.29543,
+        0.43,
+        0.42114,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frame_bot",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00036514,
+      "rect": [
+        0.43714,
+        0.43,
+        0.56286,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_roll",
+      "role": "quilted_cape",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00058907,
+      "rect": [
+        0.57886,
+        0.43,
+        0.70457,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_drape",
+      "role": "quilted_cape",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.00297895,
+      "rect": [
+        0.436,
+        0.64,
+        0.7,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "clasp_0",
+      "role": "wrought_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.398e-05,
+      "rect": [
+        0.012,
+        0.118,
+        0.08664,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "clasp_1",
+      "role": "wrought_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.398e-05,
+      "rect": [
+        0.10214,
+        0.118,
+        0.17677,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "clasp_2",
+      "role": "wrought_iron",
+      "verts": 22,
+      "tris": 40,
+      "vol": 3.398e-05,
+      "rect": [
+        0.19227,
+        0.118,
+        0.26691,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_up",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00010507,
+      "rect": [
+        0.012,
+        0.255,
+        0.09565,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_low",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00011969,
+      "rect": [
+        0.11115,
+        0.255,
+        0.1948,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r",
+      "role": "wrought_iron",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.712e-05,
+      "rect": [
+        0.55282,
+        0.118,
+        0.62745,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l_up",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00011472,
+      "rect": [
+        0.2103,
+        0.255,
+        0.29395,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l_low",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.763e-05,
+      "rect": [
+        0.30945,
+        0.255,
+        0.3931,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_l0",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.298e-05,
+      "rect": [
+        0.50775,
+        0.012,
+        0.57488,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_l1",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.057e-05,
+      "rect": [
+        0.59038,
+        0.012,
+        0.6575,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_l2",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.14e-06,
+      "rect": [
+        0.673,
+        0.012,
+        0.74013,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_l3",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.063e-05,
+      "rect": [
+        0.75562,
+        0.012,
+        0.82275,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_r_up",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015546,
+      "rect": [
+        0.4086,
+        0.255,
+        0.49225,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_r_low",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00013394,
+      "rect": [
+        0.50775,
+        0.255,
+        0.5914,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_l_up",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001177,
+      "rect": [
+        0.6069,
+        0.255,
+        0.69055,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_l_low",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001758,
+      "rect": [
+        0.70605,
+        0.255,
+        0.7897,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r_a",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.012e-05,
+      "rect": [
+        0.64295,
+        0.118,
+        0.71759,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r_b",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.841e-05,
+      "rect": [
+        0.73309,
+        0.118,
+        0.80773,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l_a",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.012e-05,
+      "rect": [
+        0.82323,
+        0.118,
+        0.89786,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l_b",
+      "role": "wrought_iron",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.841e-05,
+      "rect": [
+        0.91336,
+        0.118,
+        0.988,
+        0.239
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pouch_strap_top",
+      "role": "leather_pouch",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.686e-05,
+      "rect": [
+        0.83825,
+        0.012,
+        0.90538,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pouch_strap_bot",
+      "role": "leather_pouch",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.686e-05,
+      "rect": [
+        0.92088,
+        0.012,
+        0.988,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "knee_pouch",
+      "role": "leather_pouch",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00011743,
+      "rect": [
+        0.86229,
+        0.43,
+        0.988,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sword_hilt",
+      "role": "wrought_iron",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00014202,
+      "rect": [
+        0.8052,
+        0.255,
+        0.88885,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sword_guard",
+      "role": "wrought_iron",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00010222,
+      "rect": [
+        0.90435,
+        0.255,
+        0.988,
+        0.414
+      ],
+      "meta": {}
+    },
+    {
+      "name": "sword_blade",
+      "role": "frost_sword",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00183988,
+      "rect": [
+        0.716,
+        0.64,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_0",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.032e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.07913,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_1",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.301e-05,
+      "rect": [
+        0.09463,
+        0.012,
+        0.16175,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_2",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.481e-05,
+      "rect": [
+        0.17725,
+        0.012,
+        0.24438,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_3",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.615e-05,
+      "rect": [
+        0.25988,
+        0.012,
+        0.327,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_4",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.66e-05,
+      "rect": [
+        0.3425,
+        0.012,
+        0.40963,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_spike_5",
+      "role": "frost_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.526e-05,
+      "rect": [
+        0.42513,
+        0.012,
+        0.49225,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "frost_arc",
+      "role": "frost_crystal",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.00028757,
+      "rect": [
+        0.72057,
+        0.43,
+        0.84629,
+        0.624
+      ],
+      "meta": {}
+    }
+  ]
+}
