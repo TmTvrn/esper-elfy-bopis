@@ -8,6 +8,8 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **Find a product or try a free demo.** In **Explore store**, tap **Guide** or press **Shift + Q**. Search for a product or aisle and choose a result to face its spot on the shelf. Press **E** or tap the gold button there to interact. Try searching for **SipZip** to see the drinkware and play the rain song.
 
+Combine a floor and a category, or search for an exact price like **$2**. Tap a star to save a product or a free demo for this visit. **Surprise me** picks a free activity. Starting a new visit clears the stars.
+
 The guide shows each product once, with the price, stock left and how many you’re carrying. **In basket** filters to your picks. Choose **Star Post** or **Snack Express** to visit a register and confirm payment at the till. **Q** still takes a full basket to Star Post. Reopen the guide and choose **Return** to resume your original walk. Closing the guide with **×** or **Escape** leaves you in the current aisle.
 
 **On a phone, choose Explore store.** Use the pad to walk and drag anywhere on the scene to aim. You can do both at once. Tap the gold button to inspect a toy, run a demo or pick an item. The arrows turn a figure and **Put back** closes the card. **Toys** advances to the next display, **Tour** visits the next stop, and **Cart** lowers your view. **Pause** lets you resume or leave. The two order modes need a keyboard.

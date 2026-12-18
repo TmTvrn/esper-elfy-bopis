@@ -526,7 +526,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     jump(target.stop)
     Object.assign(player,guideAim(target,eye))
   }
-  const openGuide=productGuide({pointer:controls.pointerLook,shop,visit:visitProduct})
+  const openGuide=productGuide({pointer:controls.pointerLook,shop,visit:visitProduct,bus})
   browse.querySelector('[aria-controls="product-guide"]').onclick=()=>navigate('Guide')
   touchVisit({bus,controls,cameras,loop,navigate,cartHeight:()=>cameras.eyes.position.y===cartEye,
     lift(){
@@ -553,7 +553,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(code==='Guide'||code==='KeyQ'&&backward){
         if(cameras.active!==cameras.eyes)return
         shop.dismiss()
-        return openGuide(!!beforeGuide)
+        return openGuide(!!beforeGuide,levelOf(player),beforeGuide&&levelOf(beforeGuide))
       }
       if(rallyAt>=0){
         if(code==='KeyG'){
