@@ -3,12 +3,17 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "test": "node --test test/*.test.js",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "node tools/check-layout.mjs"
+    "check": "node tools/check-layout.mjs",
+    "check:repo": "node ../tools/check-repo.mjs",
+    "verify": "npm test && npm run check && npm run build"
   },
   "dependencies": {
     "three": "^0.187.0"

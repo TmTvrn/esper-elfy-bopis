@@ -9,22 +9,24 @@
 import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshLambertMaterial, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 
 const mat = (color, extra) => new MeshLambertMaterial({ color, ...extra });
-const M = {
-  cream: mat(0xfff4e0), canary: mat(0xffd21f), teal: mat(0x0f9e95), turq: mat(0x45e6d4),
-  melon: mat(0xff4d6d), ink: mat(0x1b1f3b), white: mat(0xffffff), lens: mat(0x0b6f86),
-  glass: mat(0xb8fff6, { transparent: true, opacity: 0.2, depthWrite: false }),
-};
-const G = {
-  ball: new SphereGeometry(1, 20, 14), dome: new SphereGeometry(0.5, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-  cyl: new CylinderGeometry(1, 1, 1, 18), box: new BoxGeometry(1, 1, 1),
-  rim: new TorusGeometry(0.5, 0.05, 8, 40), arch: new TorusGeometry(0.47, 0.022, 6, 28, Math.PI),
-  smile: new TorusGeometry(0.05, 0.013, 6, 12, Math.PI),
-};
-const part = (parent, g, m, [x, y, z] = [0, 0, 0], [sx, sy, sz] = [1, 1, 1], [rx, ry, rz] = [0, 0, 0]) => {
-  const mesh = new Mesh(G[g], M[m]);
-  mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.rotation.set(rx, ry, rz);
-  parent.add(mesh); return mesh;
-};
+let shared = null;
+function kit() {
+  if (shared) return shared;
+  shared = {
+    M: {
+      cream: mat(0xfff4e0), canary: mat(0xffd21f), teal: mat(0x0f9e95), turq: mat(0x45e6d4),
+      melon: mat(0xff4d6d), ink: mat(0x1b1f3b), white: mat(0xffffff), lens: mat(0x0b6f86),
+      glass: mat(0xb8fff6, { transparent: true, opacity: 0.2, depthWrite: false }),
+    },
+    G: {
+      ball: new SphereGeometry(1, 20, 14), dome: new SphereGeometry(0.5, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+      cyl: new CylinderGeometry(1, 1, 1, 18), box: new BoxGeometry(1, 1, 1),
+      rim: new TorusGeometry(0.5, 0.05, 8, 40), arch: new TorusGeometry(0.47, 0.022, 6, 28, Math.PI),
+      smile: new TorusGeometry(0.05, 0.013, 6, 12, Math.PI),
+    },
+  };
+  return shared;
+}
 const node = (parent, y = 0) => { const n = new Group(); n.position.y = y; parent.add(n); return n; };
 
 const HEAD_DOWN = 0.6, HEAD_UP = 1.03; // periscope head center, tucked vs raised
@@ -36,6 +38,12 @@ const onBody = (a, y) => { // a point on the gumdrop's surface at azimuth a (rad
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 export function createTumbo() {
+  const { G, M } = kit();
+  const part = (parent, g, m, [x, y, z] = [0, 0, 0], [sx, sy, sz] = [1, 1, 1], [rx, ry, rz] = [0, 0, 0]) => {
+    const mesh = new Mesh(G[g], M[m]);
+    mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.rotation.set(rx, ry, rz);
+    parent.add(mesh); return mesh;
+  };
   const object = new Group();
   object.name = 'tumbo';
 

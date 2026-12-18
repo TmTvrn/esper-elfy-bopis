@@ -4,8 +4,8 @@
 import { OrthographicCamera, PerspectiveCamera } from 'three';
 import { LAYER_CEILING, LAYER_PLAYER, LAYER_WORLD } from './layers.js';
 
-export const NEAR = 0.1;
-export const FAR = 500;
+const NEAR = 0.1;
+const FAR = 500;
 export const FIELD_OF_VIEW = 75;
 
 /** A first-person style camera that sees the world and the ceiling. */
@@ -30,7 +30,8 @@ export function makeOverviewCamera({ center, size, height }) {
 
 /** The camera for a named view, or null when there is no such view. */
 export function makeShotCamera(views, name) {
-  const view = views?.[name];
+  if (!name || !views || !Object.hasOwn(views, name)) return null;
+  const view = views[name];
   if (!view) return null;
   const camera = makeEyeCamera();
   camera.position.set(...view.from);
@@ -39,6 +40,7 @@ export function makeShotCamera(views, name) {
 }
 
 export function resizeCamera(camera, aspect) {
+  if (!Number.isFinite(aspect) || aspect <= 0) return;
   if (camera.isOrthographicCamera) {
     const half = camera.userData.size / 2;
     Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half });

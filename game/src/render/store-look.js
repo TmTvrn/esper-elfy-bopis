@@ -51,7 +51,7 @@ export function createStoreLook(scene) {
   const batches = [];
   let geometry;
   for (const name of ['Fixtures', 'Products']) {
-    for (const mesh of scene.getObjectByName(name).children) {
+    for (const mesh of scene.getObjectByName(name)?.children ?? []) {
       geometry ??= gradient(mesh.geometry);
       const gray = { geometry: mesh.geometry, material: mesh.material, instanceColor: mesh.instanceColor };
       const color = { geometry, material, instanceColor: shade(mesh, name === 'Products') };

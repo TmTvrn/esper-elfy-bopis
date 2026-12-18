@@ -3,38 +3,47 @@ const seconds = n => n.toFixed(1) + 's';
 
 function setupViewControls(pointer, bus) {
   const hint = byId('mouse-help'), full = byId('fullscreen');
+  const cleanups = [];
   let timer;
   function notify(message) {
     clearTimeout(timer);
-    hint.hidden = !message;
+    if (!hint) return;
+    hint.hidden = false;
     hint.textContent = message;
-    if (message) timer = setTimeout(() => { hint.hidden = true; }, 5000);
+    if (message) timer = setTimeout(() => { hint.textContent = ''; }, 5000);
   }
-  bus.on('control:active', active => { if (!active) notify(''); });
-  bus.on('mouse:mode', mode => {
+  cleanups.push(() => clearTimeout(timer));
+  cleanups.push(bus.on('control:active', active => { if (!active) notify(''); }));
+  cleanups.push(bus.on('mouse:mode', mode => {
     if (mode === 'locked') return notify('');
     const embedded = window.top !== window || !pointer.canvas.requestPointerLock;
     notify(embedded ? 'Windowed mouse look · IJKL to turn · Open in Chrome for full mouse control'
       : 'Mouse limited to window · P to retry capture · IJKL to turn');
-  });
+  }));
 
-  if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
+  if (!full || !document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+    return () => { for (const fn of cleanups) fn(); };
+  }
   full.hidden = false;
   function toggle() {
     if (pointer.active && !pointer.locked) pointer.retryLock(true);
     const change = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
     change?.catch(() => notify('Full screen is unavailable in this window.'));
   }
-  full.onclick = toggle;
-  bus.on('action', action => { if (action === 'fullscreen') toggle(); });
-  document.addEventListener('fullscreenchange', () => {
+  const onFullscreenChange = () => {
     full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
-  });
+  };
+  full.onclick = toggle;
+  cleanups.push(() => { full.onclick = null; });
+  cleanups.push(bus.on('action', action => { if (action === 'fullscreen') toggle(); }));
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  cleanups.push(() => document.removeEventListener('fullscreenchange', onFullscreenChange));
+  return () => { for (const fn of cleanups) fn(); };
 }
 
 export class StartScreen {
   constructor(element, pointer, bus, audio) {
-    setupViewControls(pointer, bus);
+    this._cleanups = [setupViewControls(pointer, bus)];
     this.element = element;
     this.heading = byId('headline');
     this.brief = byId('brief');
@@ -46,7 +55,7 @@ export class StartScreen {
     this.home();
     const play = mode => {
       this.running = true;
-      if (mode !== 'resume') bus.emit('start', { mode, practice: byId('relaxed').checked });
+      if (mode !== 'resume') bus.emit('start', { mode, practice: !!byId('relaxed')?.checked });
       pointer.capture();
       audio.unlock();
     };
@@ -56,8 +65,7 @@ export class StartScreen {
       if (this.running) this.home();
       else play('browse');
     };
-    bus.on('control:active', active => {
-      if (!active) document.getElementById('order').hidden = true;
+    this._cleanups.push(bus.on('control:active', active => {
       if (!active && this.running) {
         this.heading.textContent = 'Paused';
         this.brief.textContent = 'Resume to continue from here. Ending this run clears your progress.';
@@ -68,14 +76,15 @@ export class StartScreen {
       }
       this.setHidden(active);
       if (!active) this.begin.focus();
-    });
-    bus.on('session:complete', ({ title, summary }) => {
+    }));
+    this._cleanups.push(bus.on('session:complete', ({ title, summary }) => {
       this.home();
       pointer.release();
       this.heading.textContent = title;
       this.brief.textContent = summary;
-    });
-    bus.on('delivered', order => {
+      this.begin.focus();
+    }));
+    this._cleanups.push(bus.on('delivered', order => {
       this.home();
       pointer.release();
       this.heading.textContent = 'Delivered to Tumbo!';
@@ -85,7 +94,8 @@ export class StartScreen {
         seconds(order.elapsed) + ' total · ' + seconds(time) + ' curbside · ' + (time > order.pickupSeconds ? 'Late' : 'On time');
       this.brief.textContent = route + ' · ' + order.mistakes + ' wrong scans. ' + score;
       this.begin.textContent = 'Play again';
-    });
+      this.begin.focus();
+    }));
   }
 
   home() {
@@ -100,4 +110,12 @@ export class StartScreen {
   }
 
   setHidden(hidden) { this.element.hidden = hidden; }
+
+  dispose() {
+    for (const fn of this._cleanups) fn?.();
+    this._cleanups.length = 0;
+    this.begin.onclick = null;
+    this.browse.onclick = null;
+    for (const button of this.modes) button.onclick = null;
+  }
 }

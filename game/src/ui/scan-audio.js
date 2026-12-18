@@ -28,17 +28,19 @@ export function createScanAudio() {
         ctx = new AC(); master = ctx.createGain();
         master.gain.value = muted ? 0 : VOLUME; master.connect(ctx.destination);
       }
-      if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
     } catch { ctx = null; }
   }
   function stopAll(fade = FADE) {
+    if (!ctx) return;
     for (const v of active) v.cut(ctx.currentTime, fade);
     active.clear();
   }
-  function voice(semis, at, ring, level, cutoff, out) {
+  function voice(semis, at, ring, level, cutoff, out, nodes) {
     const f = 440 * 2 ** (semis / 12), oscs = [];
     const lp = ctx.createBiquadFilter();
     lp.frequency.value = cutoff; lp.Q.value = 0.5; lp.connect(out); // lowpass is the default type
+    nodes.push(lp);
     for (const [ratio, amp] of PARTIALS) {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.frequency.setValueAtTime(f * ratio * 1.03, at); // squish: start slightly sharp
@@ -49,23 +51,35 @@ export function createScanAudio() {
       o.connect(g).connect(lp);
       o.start(at); o.stop(at + ring + 0.02);
       oscs.push(o);
+      nodes.push(g);
     }
     return oscs;
   }
   function play(id) {
     try {
       const cue = Array.isArray(id) ? id : CUES[id];
-      if (!cue || muted || !ctx || ctx.state !== 'running') return false;
+      if (!cue || muted || !ctx) return false;
+      if (ctx.state !== 'running') {
+        ctx.resume().catch(() => {});
+        return false;
+      }
       const now = ctx.currentTime;
       if (now - last.at < MIN_GAP || (id === last.id && now < last.end)) return false; // spam guard
       stopAll(); // one cue at a time: newest wins, older fades out
-      const bus = ctx.createGain(), at = now + 0.005;
+      const bus = ctx.createGain(), at = now + 0.005, nodes = [];
       bus.connect(master);
-      const oscs = cue.flatMap(([s, t, r, l, c]) => voice(s, at + t, r, l, c, bus));
+      const oscs = cue.flatMap(([s, t, r, l, c]) => voice(s, at + t, r, l, c, bus, nodes));
       const end = at + Math.max(...cue.map(([, t, r]) => t + r)) + 0.03;
       const v = { cut(t, fade) { bus.gain.setTargetAtTime(0, t, fade / 3); for (const o of oscs) try { o.stop(t + fade); } catch {} } };
       let left = oscs.length; // disconnect everything once the last oscillator ends
-      for (const o of oscs) o.onended = () => { o.disconnect(); if (--left === 0) { active.delete(v); bus.disconnect(); } };
+      for (const o of oscs) o.onended = () => {
+        o.disconnect();
+        if (--left === 0) {
+          active.delete(v);
+          for (const n of nodes) n.disconnect();
+          bus.disconnect();
+        }
+      };
       active.add(v);
       last = { id, at: now, end };
       return true;
@@ -78,6 +92,13 @@ export function createScanAudio() {
     master.gain.setValueAtTime(muted ? 0 : VOLUME, ctx.currentTime);
     if (muted) stopAll(0.005);
   }
+  function dispose() {
+    stopAll(0);
+    const closing = ctx;
+    ctx = null;
+    master = null;
+    closing?.close?.().catch(() => {});
+  }
 
-  return { unlock, play, setMuted };
+  return { unlock, play, setMuted, dispose };
 }

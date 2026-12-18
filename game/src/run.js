@@ -38,10 +38,24 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   otherArt, setup, views = layout.views, colorBrowse = false }) {
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('view');
+  if (!canvas) throw new Error('Missing #view canvas.');
   const bus = new EventBus();
+  const cleanups = [];
+
+  const rendererParam = query.get('renderer');
+  if (rendererParam && rendererParam !== 'webgl' && rendererParam !== 'webgpu') {
+    console.warn(`Unknown renderer "${rendererParam}". Expected "webgl" or "webgpu".`);
+  }
+  const lookParam = query.get('look');
+  if (lookParam && lookParam !== 'color' && lookParam !== 'gray') {
+    console.warn(`Unknown look "${lookParam}". Expected "color" or "gray".`);
+  }
 
   // The world: data first, then something to draw it with.
-  const { renderer, backendName } = await createRenderer(canvas, { forceWebGL: query.get('renderer') === 'webgl' });
+  const { renderer, backendName, dispose: disposeRenderer } = await createRenderer(canvas, {
+    forceWebGL: rendererParam === 'webgl',
+    onDeviceLost: () => startError(new Error('Graphics device was lost. Reload to continue.')),
+  });
   const scene = createWorldScene(world);
 
   // The player and the cameras.
@@ -52,8 +66,9 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   const overview = makeOverviewCamera(layout.overview);
   const shotName = query.get('shot');
   const fixed = shotName === 'overview' ? overview : makeShotCamera(views, shotName);
+  if (shotName && !fixed) console.warn(`Unknown shot "${shotName}".`);
   const cameras = new CameraDirector({ eyes: playerView.camera, overview, fixed });
-  fitToWindow(renderer, cameras);
+  cleanups.push(fitToWindow(renderer, cameras));
 
   // Input and on-screen text.
   const keyboard = new Keyboard(window, BINDINGS, bus);
@@ -66,37 +81,50 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   movement.onMove = world.onMove;
   const loop = new FixedLoop().add(movement);
   if (fixed) {
-    if ((query.get('look') ?? (colorBrowse ? 'color' : 'gray')) === 'color') createStoreLook(scene)(true);
+    if ((lookParam ?? (colorBrowse ? 'color' : 'gray')) === 'color') createStoreLook(scene)(true);
     pointerLook.enabled = false;
-    start.hidden = true;
-    hud.hidden = false;
+    if (start) start.hidden = true;
+    if (hud) hud.hidden = false;
   } else {
-    const art = document.querySelector('.hero img');
-    await Promise.all([art.decode(), otherArt?.decode()]);
+    const artEl = document.querySelector('.hero img');
+    await Promise.allSettled([artEl?.decode?.(), otherArt?.decode?.()]);
+    const art = artEl?.naturalWidth > 0 ? artEl : null;
+    const safeOtherArt = otherArt ? (otherArt.naturalWidth > 0 ? otherArt : null) : undefined;
     const audio = createScanAudio();
+    let muted = false;
+    cleanups.push(bus.on('action', name => {
+      if (name !== 'mute' || !controls.active) return;
+      muted = !muted;
+      audio.setMuted(muted);
+      bus.emit('audio:muted', muted);
+    }));
+    cleanups.push(bus.on('sound', id => audio.play(id)));
+    cleanups.push(() => audio.dispose());
+
     const applyLook = createStoreLook(scene);
-    let color;
-    bus.on('action', action => {
+    let color = false;
+    cleanups.push(bus.on('action', action => {
       if (action === 'toggleColor') applyLook(color = !color);
-    });
+    }));
     // Each collision grid owns its query stamps. Keep exploration and fixed shots unchanged.
     const solids = [...world.solids, job.display].map(s => ({ ...s }));
     const collision = new CollisionWorld(solids);
     const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job,
       canScan: () => cameras.active === cameras.eyes });
-    const shiftView = new ShiftView({ scene, shift, bus, art, otherArt });
-    const ticket = new OrderHud({ shift, cameras, bus, audio });
-    new StartScreen(start, pointerLook, bus, audio);
-    bus.on('start', ({ mode, practice }) => {
+    const shiftView = new ShiftView({ scene, shift, bus, art, otherArt: safeOtherArt });
+    const ticket = new OrderHud({ shift, cameras, bus });
+    const startScreen = new StartScreen(start, pointerLook, bus, audio);
+    cleanups.push(() => shiftView.dispose(), () => ticket.dispose(), () => startScreen.dispose());
+    cleanups.push(bus.on('start', ({ mode, practice }) => {
       Object.assign(player, new PlayerState(spawn));
       cameras.active = playerView.camera;
       color = mode === 'order' || colorBrowse;
       applyLook(color);
       movement.collision = mode === 'order' ? collision : baseline;
-      hud.hidden = mode === 'order';
+      if (hud) hud.hidden = mode === 'order';
       if (mode === 'order') shift.start(practice);
       else shift.active = false;
-    });
+    }));
     loop.add(shift, shiftView, ticket);
   }
 
@@ -111,17 +139,35 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
     new HudSystem({ hud: new Hud(hud), player, areas, stopwatch, backendName, pointerLook }),
   );
   renderer.setAnimationLoop((now) => {
-    if (start.hidden) loop.tick(now);
-    else loop.last = null;
+    if (!start || start.hidden) loop.tick(now);
+    else loop.reset();
   });
 
   const s = world.stats;
   console.log(`Gray box built on ${backendName}: ${s.departments} departments, ${s.fixtures} fixture boxes, ${s.products} product boxes, ${s.solids} solids.`);
   // For scripted checks from the browser console.
   window.bopis = { layout, world, scene, player, controls, cameras, renderer, bus, loop };
+
+  return function dispose() {
+    renderer.setAnimationLoop(null);
+    for (const fn of cleanups) fn?.();
+    cleanups.length = 0;
+    disposeRenderer?.();
+  };
 }
 
 export function startError(error) {
   console.error(error);
-  document.getElementById('brief').textContent = `The store could not start: ${error.message}`;
+  const message = error?.message ?? String(error);
+  const start = document.getElementById('start');
+  const brief = document.getElementById('brief');
+  const begin = document.getElementById('begin');
+  const browse = document.getElementById('browse');
+  if (start) start.hidden = false;
+  if (brief) brief.textContent = `The store could not start: ${message}`;
+  if (begin) {
+    begin.disabled = true;
+    begin.textContent = 'Unavailable';
+  }
+  if (browse) browse.disabled = true;
 }

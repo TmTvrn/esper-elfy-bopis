@@ -2,7 +2,7 @@ import { distance } from '../game/stations.js';
 
 const tasks = { reserve: 'Stockroom · R1', stage: 'Scan into stage 03', bay: 'Deliver to bay 03' };
 const clock = o => {
-  if (o.phase === 'shelf') return 'Shopper in ' + Math.ceil(o.raceSeconds - o.elapsed) + 's';
+  if (o.phase === 'shelf') return 'Shopper in ' + Math.max(0, Math.ceil(o.raceSeconds - o.elapsed)) + 's';
   if (o.phase === 'bay') {
     const left = o.pickupSeconds - o.pickupElapsed;
     return left >= 0 ? 'Pickup · ' + Math.ceil(left) + 's' : 'Over by ' + Math.ceil(-left) + 's';
@@ -12,17 +12,21 @@ const clock = o => {
 const set = (el, value) => { if (el.textContent !== value) el.textContent = value; };
 
 export class OrderHud {
-  constructor({ shift, cameras, bus, audio }) {
+  constructor({ shift, cameras, bus }) {
     Object.assign(this, { shift, cameras });
+    this.muted = false;
+    this.lastAngle = null;
     for (const id of ['order', 'task', 'clock', 'guide', 'notice', 'arrow', 'direction', 'keys', 'sight']) {
       this[id] = document.getElementById(id);
     }
-    bus.on('action', name => {
-      if (name !== 'mute' || !shift.controls.active) return;
-      this.muted = !this.muted;
-      audio.setMuted(this.muted);
-    });
-    bus.on('sound', id => audio.play(id));
+    this._unsubs = [
+      bus.on('control:active', active => {
+        if (!active && this.order) this.order.hidden = true;
+      }),
+      bus.on('audio:muted', muted => {
+        this.muted = !!muted;
+      }),
+    ];
   }
 
   frame() {
@@ -40,7 +44,11 @@ export class OrderHud {
     this.guide.classList.toggle('ready', ready && target === order.phase);
     if (!this.arrow.hidden) {
       const bearing = Math.atan2(player.x - next.x, player.z - next.z);
-      this.arrow.style.transform = 'rotate(' + (player.yaw - bearing) + 'rad)';
+      const angle = player.yaw - bearing;
+      if (this.lastAngle === null || Math.abs(angle - this.lastAngle) >= 1e-3) {
+        this.lastAngle = angle;
+        this.arrow.style.transform = 'rotate(' + angle + 'rad)';
+      }
     }
     set(this.task, order.phase === 'shelf' ? shelfHint : tasks[order.phase]);
     set(this.notice, message);
@@ -49,5 +57,10 @@ export class OrderHud {
     const action = target === 'bay' ? 'Hand off at' : 'Scan';
     set(this.direction, ready ? 'E  ·  ' + action + ' ' + stations[target].label : hint);
     set(this.keys, 'Tab ' + (map ? 'return' : 'map') + '  ·  V palette  ·  M ' + (this.muted ? 'unmute' : 'mute') + '  ·  Esc pause');
+  }
+
+  dispose() {
+    for (const unsub of this._unsubs) unsub?.();
+    this._unsubs.length = 0;
   }
 }

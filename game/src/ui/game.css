@@ -24,7 +24,8 @@ p { max-width:42ch; font-size:clamp(16px,1.5vw,20px); color:#e0daef; margin:.7em
 .actions,footer,label { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
 button { font:800 1rem system-ui,sans-serif; padding:.88em 1.45em; border-radius:40px; cursor:pointer; border:2px solid #998bbb; color:inherit; background:var(--ink) }
 #begin { border-color:var(--gold); background:var(--gold); color:var(--ink); box-shadow:0 4px #cb712c }
-button:hover { filter:brightness(1.1); transform:translateY(-2px) }
+button:not(:disabled):hover { filter:brightness(1.1); transform:translateY(-2px) }
+button:disabled { opacity:.6; cursor:not-allowed }
 button:focus-visible,input:focus-visible { outline:3px solid var(--mint); outline-offset:5px }
 label { gap:9px; margin-top:1.4rem; font-size:.9rem; color:#dfd7ef; cursor:pointer }
 input { accent-color:var(--mint); margin:0; width:17px; height:17px }
@@ -46,9 +47,9 @@ footer b { margin-right:4px; color:var(--paper) }
 #keys { right:18px; bottom:18px; font-size:13px; padding:8px 13px }
 #sight,#notice,#guide { position:absolute; left:50%; transform:translateX(-50%); text-align:center }
 #sight { top:50%; width:9px; height:9px; border-radius:50%; border:2px solid var(--ink); background:white; transform:translate(-50%,-50%); box-shadow:0 0 0 1px white }
-#notice { bottom:21%; background:var(--paper); color:var(--ink) }
-#notice:empty,#clock:empty { display:none }
-#guide { bottom:9%; border:2px solid var(--mint) }
+#notice { bottom:max(7.2rem,21%); background:var(--paper); color:var(--ink) }
+#mouse-help:empty,#notice:empty,#clock:empty { display:none }
+#guide { bottom:max(2.5rem,9%); border:2px solid var(--mint) }
 #guide.ready { background:var(--gold); color:var(--ink); border-color:var(--ink) }
 #arrow { display:inline-block; font:900 26px/1 system-ui; color:var(--mint) }
 @media(max-width:760px) {
@@ -58,6 +59,9 @@ footer b { margin-right:4px; color:var(--paper) }
   .ticket,#clock { top:6px; padding:9px; font-size:.85rem }
   .ticket { left:6px } #clock { right:6px }
   #guide,#notice { width:max-content; max-width:92vw; font-size:.9rem }
-  #notice { bottom:25% }
+  #notice { bottom:max(7.5rem,25%) }
   button { padding:.75em 1.1em }
+}
+@media (prefers-reduced-motion:reduce) {
+  button:not(:disabled):hover { transform:none }
 }

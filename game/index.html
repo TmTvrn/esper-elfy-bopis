@@ -9,39 +9,39 @@
 <body>
 <canvas id="view" tabindex="-1" aria-label="BOPIS toy store"></canvas>
 <div id="hud" hidden></div>
-<div id="mouse-help" role="status" hidden></div>
-<aside id="order" hidden>
+<div id="mouse-help" role="status"></div>
+<aside id="order" aria-label="Order status" hidden>
   <div class="ticket">
     <img src="./src/assets/flashfold.webp" alt="">
-    <div><small>4471 &nbsp; / &nbsp; Tumbo</small><strong>Flashfold ◆</strong><span id="task"></span></div>
+    <div><small>4471 &nbsp; / &nbsp; Tumbo</small><strong>Flashfold <span aria-hidden="true">◆</span></strong><span id="task"></span></div>
   </div>
   <div id="clock"></div>
-  <div id="sight"></div>
+  <div id="sight" aria-hidden="true"></div>
   <div id="notice" role="status"></div>
-  <div id="guide"><i id="arrow">↑</i><b id="direction"></b></div>
+  <div id="guide"><i id="arrow" aria-hidden="true">↑</i><b id="direction"></b></div>
   <div id="keys"></div>
 </aside>
 <main id="start">
   <section>
     <div class="copy">
-      <small class="brand">✦ &nbsp; Esper Elfy</small>
-      <h1 aria-label="BOPIS"><span>B</span><span>O</span><span>P</span><span>I</span><span>S</span></h1>
+      <small class="brand"><span aria-hidden="true">✦</span> &nbsp; Esper Elfy</small>
+      <h1 aria-label="BOPIS"><span aria-hidden="true">B</span><span aria-hidden="true">O</span><span aria-hidden="true">P</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
       <h2 id="headline">Last one on the shelf!</h2>
       <p id="brief" aria-live="polite">Tumbo ordered the diamond edition. Beat the other shopper to the display or check the stockroom, then deliver to bay 03.</p>
       <div class="actions">
-        <button id="begin" disabled>Loading…</button>
-        <button id="browse">Explore store</button>
+        <button id="begin" type="button" disabled>Loading…</button>
+        <button id="browse" type="button">Explore store</button>
       </div>
       <label id="option"><input type="checkbox" id="relaxed"> Practice without timers or competition</label>
     </div>
     <div class="hero">
       <img src="./src/assets/flashfold.webp" alt="Flashfold pull-back fire engine">
-      <b>◆ &nbsp; ORDER #4471</b>
+      <b><span aria-hidden="true">◆</span> &nbsp; ORDER #4471</b>
     </div>
   </section>
   <button id="fullscreen" type="button" hidden>Full screen</button>
-  <footer><span><b>WASD</b> Move</span><span><b>Mouse / ← →</b> Look</span><span><b>Shift</b> Run</span><span><b>E</b> Scan</span><span><b>Tab</b> Map</span><span><b>M</b> Sound</span><span><b>Esc</b> Pause</span></footer>
+  <footer><span><b>WASD</b> Move</span><span><b>Mouse / IJKL / ← →</b> Look</span><span><b>Shift</b> Run</span><span><b>E</b> Scan</span><span><b>Tab</b> Map</span><span><b>M</b> Sound</span><span><b>Esc</b> Pause</span></footer>
 </main>
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

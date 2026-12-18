@@ -4,5 +4,15 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   server: { port: 5173 },
-  build: { outDir: 'dist', chunkSizeWarningLimit: 1000 },
+  build: {
+    outDir: 'dist',
+    chunkSizeWarningLimit: 1000,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ }],
+        },
+      },
+    },
+  },
 });

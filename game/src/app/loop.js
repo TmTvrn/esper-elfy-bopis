@@ -16,9 +16,15 @@ export class FixedLoop {
     return this;
   }
 
+  /** Reset timing state (for example on pause) so resume starts cleanly without backlog. */
+  reset() {
+    this.last = null;
+    this.accumulated = 0;
+  }
+
   /** Call once per animation frame with the time in milliseconds. */
   tick(now) {
-    const dt = this.last === null ? 0 : Math.min((now - this.last) / 1000, 0.25);
+    const dt = this.last === null ? 0 : Math.max(0, Math.min((now - this.last) / 1000, 0.25));
     this.last = now;
     this.accumulated += dt;
     let steps = 0;

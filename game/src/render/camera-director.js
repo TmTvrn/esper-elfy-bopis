@@ -17,6 +17,8 @@ export class CameraDirector {
   }
 
   resize(aspect) {
-    for (const camera of new Set([this.eyes, this.overview, this.active])) resizeCamera(camera, aspect);
+    for (const camera of new Set([this.eyes, this.overview, this.fixed, this.active].filter(Boolean))) {
+      resizeCamera(camera, aspect);
+    }
   }
 }
