@@ -2,7 +2,7 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**195 products · 643 units · $9,633 in play money.** The guide covers 54 stops and 182 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**201 products · 679 units · $9,873 in play money.** The guide covers 55 stops and 188 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
@@ -34,7 +34,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Flick Court • Turbo Shift](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=turboshift) | 0 | 0 | $0 | 1 | [ridecharge-feature.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-feature.js) · [ridecharge-live.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-live.js) |
 | [Orbit League • Power Pro’s](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ridecharge) | 0 | 0 | $0 | 3 | [ridecharge-feature.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-feature.js) · [ridecharge-live.js](../../../art-source/shelf-atlas/display-lab/floor/ridecharge-live.js) |
 
-## The Loop · 47 products · 186 units
+## The Loop · 53 products · 222 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -44,6 +44,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Video Games • Power bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=powerbay) | 2 | 10 | $124 | 3 | [powerbay-feature.js](../../../art-source/shelf-atlas/display-lab/floor/powerbay-feature.js) · [powerbay-live.js](../../../art-source/shelf-atlas/display-lab/floor/powerbay-live.js) |
 | [The Daily Pour • Blue coffee](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pour) | 6 | 12 | $54 | 1 | [pour-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pour-feature.js) · [pour-live.js](../../../art-source/shelf-atlas/display-lab/floor/pour-live.js) |
 | [Moonmilk • Night shakes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk) | 5 | 24 | $132 | 5 | [moonmilk-feature.js](../../../art-source/shelf-atlas/display-lab/floor/moonmilk-feature.js) · [moonmilk-live.js](../../../art-source/shelf-atlas/display-lab/floor/moonmilk-live.js) |
+| [Six Spoons • Preserves](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=jarbar) | 6 | 36 | $240 | 6 | [jarbar-feature.js](../../../art-source/shelf-atlas/display-lab/floor/jarbar-feature.js) · [jarbar-live.js](../../../art-source/shelf-atlas/display-lab/floor/jarbar-live.js) |
 | [Sprout Riot • Plant burgers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline) | 8 | 24 | $93 | 3 | [foodline-feature.js](../../../art-source/shelf-atlas/display-lab/floor/foodline-feature.js) · [foodline-live.js](../../../art-source/shelf-atlas/display-lab/floor/foodline-live.js) |
 | [Adventure Club • Field Club](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=fieldclub) | 4 | 18 | $342 | 4 | [fieldclub-feature.js](../../../art-source/shelf-atlas/display-lab/floor/fieldclub-feature.js) · [fieldclub-live.js](../../../art-source/shelf-atlas/display-lab/floor/fieldclub-live.js) |
 | [Vinyl Vault • Painted Rooms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=coatroom) | 3 | 14 | $308 | 3 | [coatroom-feature.js](../../../art-source/shelf-atlas/display-lab/floor/coatroom-feature.js) · [coatroom-live.js](../../../art-source/shelf-atlas/display-lab/floor/coatroom-live.js) |
@@ -125,12 +126,13 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Noise Parade • Wave studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchjam) · Tick · Echo Pulse / Boom · Echo Pulse / Chime · Echo Pulse / Turn the effects dial / Play back the wave / Patch a socket · Step to bend
 - [Noise Parade • Pocket ensemble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketjam) · Start Crown Chimes · Copy three / Ruby chime / Aqua chime / Amber chime / Violet chime / Jade chime / Pluck the Lilac string / Pluck the Coral string / Pluck the Gold string / Play the pocket ensemble / Left echo pad / Center echo pad / Right echo pad / Strike the Rift bass logo / Tap the Pink bead / Tap the Yellow bead / Tap the Mint bead / Tap the Purple bead / Play the pixel beat / Turn the tempo dial
 - [Marble Guild • Soft courses](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse) · Peel the jelly track / Pair the violet stones / Snap and roll the ball
-- [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) · Bank the hoverboard / Clip on the shells / Lift the scooter
+- [Orbit League • Glide bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay) · Bank the hoverboard / Clip on the shells / Lift the scooter · Kickturn
 - [Orbit League • Vitra track](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vitratrack) · Turn the Vitra corner
 - [Flick Court • Turbo Shift](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=turboshift) · Ride Turbo Shift · Tap twice to flip
 - [Orbit League • Power Pro’s](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ridecharge) · Release Zoomkin / Dock Zoomkin on the right / Charge Zoomkin at Power Pro’s
 - [The Daily Pour • Blue coffee](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pour) · Pour blue coffee
 - [Moonmilk • Night shakes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk) · Open the cocoa tin / Add Brightseed to the pitcher / Pour a night shake / Pull the Icespore tap / Find the folding scoop
+- [Six Spoons • Preserves](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=jarbar) · Spread the jam / Shake the crystals / Dip a pink chip / Try the hot pickle / Undo the clasp / Lift the mug
 - [Sprout Riot • Plant burgers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline) · Stack the plant burger / Turn the Cinderpip spice tin / Shake the Jelly Milk cup
 - [Adventure Club • Field Club](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=fieldclub) · Unfold the amber shelter / Join the orange trail / Catch the jar / Line up three symbols
 - [Vinyl Vault • Painted Rooms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=coatroom) · Fit the ivory wall / Airbrush the resonator / Slot the amber swirl
@@ -144,7 +146,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 
 [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) has 2 lanes (01 EXPRESS, 02 FAMILY). You can also pay for the whole basket at [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox), [Moonmilk](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk), [Sprout Riot](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline). The [registers](../../../art-source/shelf-atlas/display-lab/floor/checkout.js) and free samples add no stock.
 
-In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 132 products link to 110 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
+In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 138 products link to 115 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
 
 ## Refresh
 

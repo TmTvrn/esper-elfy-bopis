@@ -67,10 +67,14 @@ function paper(surface,layout,embedded,onReady){
 // A narrow ceiling reflection shows the curve of the perfume glass
 // without an additional transparent shell. Leave printed type unlit.
 export function glassPress(layout,embedded,onReady){
-  const {cells,width,height}=layout
   const surface=new MeshPhongMaterial({vertexColors:true,shininess:52,specular:0x413945})
   if(layout.editions.some(([,kind])=>kind==='mark'))surface.alphaTest=.35
   if(typeof document!=='undefined')paper(surface,layout,embedded,onReady)
+  return glassMolds(layout,surface)
+}
+
+// A preprinted sheet can use the same glazed molds as the canvas editions.
+export function glassMolds({cells,width,height},surface){
   surface.onBeforeCompile=shader=>{
     shader.vertexShader='attribute float glaze; varying float sheen;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>

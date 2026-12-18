@@ -245,6 +245,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Turn the wheel on the color mobile, snap glass leaves onto the branches and tap a rhythm into the lamp.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lampstudio.webp)
 
+## Watch Sipfruit conduct a tasting
+
+[Visit Six Spoons](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=jarbar). Press **E** at a sample. Spread the [Night Jam](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar-jam.webp) or shake the Storm Sugar. Dip a [pink chip](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar-dip.webp) into Curl Dip, try a hot pickle or undo the [citrus clasp](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar-peel.webp). Lift the amber mug to find a surprise on the coaster. Watch which of Sipfruit’s six golden spoons answers you. Each taste is free. Pick up a [sealed jar](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar-stock.webp) from the cubby below and ring it up at Moonmilk next door.
+
+![Six numbered spoons fan out above the six tastes at one shared counter.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/jarbar.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

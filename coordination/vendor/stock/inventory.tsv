@@ -165,6 +165,12 @@ moonmilk	Moonmilk • Night shakes	The Loop	night-wildcell-brightseed	Brightseed
 moonmilk	Moonmilk • Night shakes	The Loop	night-moonmilk-night-shakes	Moonmilk Night Shake	6	8	1	48	retail/moonmilk-night-shakes	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
 moonmilk	Moonmilk • Night shakes	The Loop	night-icespore-nectar	Icespore Slush	4	4	1	16	retail/icespore-nectar	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
 moonmilk	Moonmilk • Night shakes	The Loop	night-petalfast-kiosk	Petalwhip Mousse	5	4	1	20	retail/petalfast-kiosk	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-bluebellion	Bluebellion Night Jam	8	6	1	48	retail/bluebellion-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-bluebellion-sugar	Bluebellion Storm Sugar	4	6	1	24	retail/bluebellion-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-rootkind	Rootkind Curl Dip	6	6	1	36	retail/rootkind-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-fireroot	Fireroot Fire Ribbons	7	6	1	42	retail/fireroot-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-citralore	Citralore Loop Peel	9	6	1	54	retail/citralore-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
+jarbar	Six Spoons • Preserves	The Loop	spoon-sap-soil	Sapstone Amber Steep	6	6	1	36	retail/sap-soil-kiosk	job		floor/jarbar-feature.js	floor/jarbar-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-house	House Stack	6	3	1	18	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-double	Crunch Double	7	3	1	21	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-fries	Twist Fries	3	3	1	9	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
