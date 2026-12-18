@@ -1,14 +1,16 @@
 # Wonder Wheel · second print run
 
-[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 90 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
+[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 108 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
 
 Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a surface that a customer can see when playing with a toy, opening a carton or taking an item from the shelf. The earlier 214 concepts stay intact. This is a separate list of new work.
 
 ## Studio delivery
 
-[Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) contains the first 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
+[Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) started with 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
 
-Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` once all 90 masters arrive, or omit `--complete` to check current deliveries against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` once all 108 masters arrive, or omit `--complete` to check current deliveries against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+
+The first [90 finished masters](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7826871218) passed verification, including all nine scenes and tokens in [Finders & Keepers](../../finders/).
 
 ## Nine worlds to collect
 
@@ -74,3 +76,7 @@ Attach the listed full-size parent master. Verify its actual bytes and record th
 On `neon/vendor-art`, use the suggested destination inside `studies/neon/vendor-art/surfaces/`. Include the native master in LFS, actual submitted prompt, input path and SHA-256, parent job, source revision, actual tool and model, output dimensions and intended physical use. Send the first three and later small batches to the shared private issue with commit and paths. Leave the parent master, old manifest, private photography and public build untouched. If you already started a job from the issue, finish that edition once.
 
 **Claude** can prepare separate WebP plates with a transparent perimeter where needed, preserving the native art and documenting the crop. Keep paired graphics registered to their own halves. **Astra** handles the opening, folding and moving parts in the private lab and checks that the final art lands on the right face.
+
+## Rooms on a Reel
+
+Waves 11 and 12 are pairs. Each square in 11 is a printed textile to fit on a real piece of miniature furniture. The matching strip in 12 is what the resident sees from the window. Use the same numbered lane for both. Echo a key shape from the fabric in the view so someone turning the two wheels can discover each pair. Keep the 1:1 and 2:1 art flat and remove framing from the illustrations. There will be a real frame in front of the view. Solbird is the name of the brand. Its emblem is a split sun.

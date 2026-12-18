@@ -12,6 +12,8 @@ const style='Make a single edge-to-edge print illustration for a physical produc
 // For the excursion postcards the studio gets a still rendered by the
 // game. Keep the stills that the artist saw even after a remodel.
 const postcard='Paint one rich full-bleed, large-format travel poster for the Wonder Wheel. The supplied image is a location scout from our 3D toy store. Draw the fictional world that inspired the place, matching its telltale shapes, materials and colors. Stage it like a treasured lithograph with subtle ink grain, crisp shapes, luminous atmospheric depth, one dominant focal point and adventurous silhouettes. Exclude words, marks, lettering, maps, borders, mockups, humans and familiar Earth creatures. Keep important details clear of the edges of the central 2:1 cut.'
+const textile='Design a single square of premium woven fabric for a miniature room in the Wonder Wheel. This is the actual printed surface, edge to edge, seen absolutely head on. Interpret the attached brand through a few large, distinctive pictorial forms, with the main motif within the central three quarters and a few hints of a larger repeat at the edges. A flat, saturated palette with convincing printed wool and tiny contrasting stitches. No perspective, crease, shadow, frame, mockup, lettering, logo, Earth animals or staged product.'
+const windowArt='Paint a full-bleed view from a tiny room in the Wonder Wheel. Use the attached product only for its design language. The illustration is the fantastic world beyond the window. Show no glass, frame, room interior, typography, letters, logos, or familiar animals. Make a striking, handmade miniature gouache panorama with fine atmospheric detail, foreground silhouettes at the very edges, a clear middle-distance focal point, and a distant vista. Keep the subject inside the middle 2:1 strip and away from the central vertical seam.'
 export function briefs(){
   const [header,...rows]=readFileSync(resolve(here,'briefs.tsv'),'utf8').trimEnd().split(/\r?\n/)
   const names=header.split('\t'),slots=new Set(),used=new Set()
@@ -35,7 +37,7 @@ export function briefs(){
       location?'art-source/shelf-atlas/display-lab/studies/astra/production/scouting/'+location[1]+'.webp':base.masters[0].image
     assert.match(image,/^art-source\/shelf-atlas\/display-lab\/studies\/(neon\/vendor-art|astra\/production)\//)
     assert.ok(['2:1','1:1'].includes(aspect))
-    return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[location?postcard:style,illustration,'Aspect '+aspect+'.'].join('\n\n')}
+    return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[location?postcard:wave==='11-woven-rooms'?textile:wave==='12-little-windows'?windowArt:style,illustration,'Aspect '+aspect+'.'].join('\n\n')}
   })
   for(const wave of new Set(list.map(b=>b.wave)))
     assert.equal(list.filter(b=>b.wave===wave).length,9,wave)
