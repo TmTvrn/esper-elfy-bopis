@@ -1,0 +1,582 @@
+{
+  "asset": "wickwarden_tallow",
+  "display_name": "Wickwarden Tallow",
+  "gallery_source": 495,
+  "category": "Afterlight",
+  "home": "afterlight",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.466,
+  "glass_nodes": 0,
+  "model": "wickwarden_tallow",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "wickwarden_tallow",
+  "expected_assemblies": 1,
+  "triangles": 2876,
+  "raw_gltf_vertices": 2952,
+  "welded_1e5_vertices": 1504,
+  "welded_1e5_connected_shells": 35,
+  "materials": 1,
+  "material_names": [
+    "M_WickwardenTallow"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "wickwarden_tallow",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.42597,
+    -0.272365,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.42597,
+    0.272365,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.85194,
+    0.544731,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1504,
+    "welded_shells": 35,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.816586,
+    "min_dot_corner": 0.561474,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2134312,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wickwarden_tallow/wickwarden_tallow.glb",
+      "  2876 triangles, 2952 positions, 2952 normals, 2952 UV0",
+      "  Mesh-local XYZ [-0.42597, 0, -0.272365] to [0.42597, 1, 0.272365], size [0.85194, 1, 0.544731]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS wickwarden_tallow 2876 triangles 35 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 9513,
+    "new_triangles": 2876,
+    "triangle_reduction_pct": 69.77,
+    "original_dims_blender_xyz": [
+      0.8253,
+      0.5673,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.85194,
+      0.544731,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_wax",
+      "role": "beeswax_face",
+      "verts": 178,
+      "tris": 352,
+      "vol": 0.0601152,
+      "rect": [
+        0.012,
+        0.68,
+        0.43,
+        0.988
+      ]
+    },
+    {
+      "name": "drip_0",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001389,
+      "rect": [
+        0.012,
+        0.012,
+        0.0961,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_1",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.51e-05,
+      "rect": [
+        0.1111,
+        0.012,
+        0.1952,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_2",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 5.38e-05,
+      "rect": [
+        0.2102,
+        0.012,
+        0.2943,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_3",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001419,
+      "rect": [
+        0.3093,
+        0.012,
+        0.3934,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_4",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001398,
+      "rect": [
+        0.4084,
+        0.012,
+        0.4925,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_5",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001297,
+      "rect": [
+        0.5075,
+        0.012,
+        0.5916,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_6",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.47e-05,
+      "rect": [
+        0.6066,
+        0.012,
+        0.6907,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_7",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.13e-05,
+      "rect": [
+        0.7057,
+        0.012,
+        0.7898,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_8",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.72e-05,
+      "rect": [
+        0.8048,
+        0.012,
+        0.8889,
+        0.123
+      ]
+    },
+    {
+      "name": "drip_9",
+      "role": "beeswax_drip",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.56e-05,
+      "rect": [
+        0.9039,
+        0.012,
+        0.988,
+        0.123
+      ]
+    },
+    {
+      "name": "wick_0",
+      "role": "smoldering_wick",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.01e-05,
+      "rect": [
+        0.012,
+        0.14,
+        0.1613,
+        0.268
+      ]
+    },
+    {
+      "name": "wick_1",
+      "role": "smoldering_wick",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001075,
+      "rect": [
+        0.1773,
+        0.14,
+        0.3267,
+        0.268
+      ]
+    },
+    {
+      "name": "wick_2",
+      "role": "smoldering_wick",
+      "verts": 26,
+      "tris": 48,
+      "vol": 7.47e-05,
+      "rect": [
+        0.3427,
+        0.14,
+        0.492,
+        0.268
+      ]
+    },
+    {
+      "name": "cape_mantle",
+      "role": "felt_wool",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.029098,
+      "rect": [
+        0.448,
+        0.68,
+        0.69,
+        0.988
+      ]
+    },
+    {
+      "name": "cape_collar",
+      "role": "felt_wool",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.0052679,
+      "rect": [
+        0.708,
+        0.842,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "cape_lapel_l",
+      "role": "felt_wool",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0009384,
+      "rect": [
+        0.708,
+        0.68,
+        0.84,
+        0.824
+      ]
+    },
+    {
+      "name": "cape_lapel_r",
+      "role": "felt_wool",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0009458,
+      "rect": [
+        0.856,
+        0.68,
+        0.988,
+        0.824
+      ]
+    },
+    {
+      "name": "rope_belt",
+      "role": "hemp_rope",
+      "verts": 108,
+      "tris": 216,
+      "vol": 0.0008832,
+      "rect": [
+        0.8387,
+        0.465,
+        0.988,
+        0.662
+      ]
+    },
+    {
+      "name": "stub_0",
+      "role": "spare_stub",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003297,
+      "rect": [
+        0.012,
+        0.285,
+        0.12,
+        0.448
+      ]
+    },
+    {
+      "name": "stub_1",
+      "role": "spare_stub",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00033,
+      "rect": [
+        0.136,
+        0.285,
+        0.244,
+        0.448
+      ]
+    },
+    {
+      "name": "stub_2",
+      "role": "spare_stub",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00033,
+      "rect": [
+        0.26,
+        0.285,
+        0.368,
+        0.448
+      ]
+    },
+    {
+      "name": "stub_3",
+      "role": "spare_stub",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003298,
+      "rect": [
+        0.384,
+        0.285,
+        0.492,
+        0.448
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "beeswax_limb",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0043698,
+      "rect": [
+        0.012,
+        0.465,
+        0.1613,
+        0.662
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "beeswax_limb",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0030734,
+      "rect": [
+        0.1773,
+        0.465,
+        0.3267,
+        0.662
+      ]
+    },
+    {
+      "name": "thumb_l",
+      "role": "beeswax_limb",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001866,
+      "rect": [
+        0.756,
+        0.285,
+        0.864,
+        0.448
+      ]
+    },
+    {
+      "name": "snuffer_rod",
+      "role": "antique_brass",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.000237,
+      "rect": [
+        0.88,
+        0.285,
+        0.988,
+        0.448
+      ]
+    },
+    {
+      "name": "snuffer_pommel",
+      "role": "antique_brass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.77e-05,
+      "rect": [
+        0.508,
+        0.14,
+        0.6573,
+        0.268
+      ]
+    },
+    {
+      "name": "snuffer_collar",
+      "role": "antique_brass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.69e-05,
+      "rect": [
+        0.6733,
+        0.14,
+        0.8227,
+        0.268
+      ]
+    },
+    {
+      "name": "snuffer_hinge",
+      "role": "antique_brass",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.22e-05,
+      "rect": [
+        0.8387,
+        0.14,
+        0.988,
+        0.268
+      ]
+    },
+    {
+      "name": "snuffer_bell",
+      "role": "brass_bell",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0007232,
+      "rect": [
+        0.6733,
+        0.465,
+        0.8227,
+        0.662
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "beeswax_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0015081,
+      "rect": [
+        0.508,
+        0.285,
+        0.616,
+        0.448
+      ]
+    },
+    {
+      "name": "clog_r",
+      "role": "oak_clog",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0026067,
+      "rect": [
+        0.3427,
+        0.465,
+        0.492,
+        0.662
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "beeswax_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0015081,
+      "rect": [
+        0.632,
+        0.285,
+        0.74,
+        0.448
+      ]
+    },
+    {
+      "name": "clog_l",
+      "role": "oak_clog",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0026067,
+      "rect": [
+        0.508,
+        0.465,
+        0.6573,
+        0.662
+      ]
+    }
+  ]
+}
