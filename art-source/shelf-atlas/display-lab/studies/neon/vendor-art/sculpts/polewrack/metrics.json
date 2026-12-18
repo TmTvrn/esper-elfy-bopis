@@ -1,0 +1,933 @@
+{
+  "asset": "polewrack",
+  "model": "polewrack",
+  "display_name": "Polewrack",
+  "gallery_id": 238,
+  "collection": "Signal",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "polewrack",
+  "expected_assemblies": 1,
+  "triangles": 2092,
+  "raw_gltf_vertices": 4085,
+  "welded_1e5_vertices": 1170,
+  "welded_1e5_connected_shells": 62,
+  "materials": 1,
+  "material_names": [
+    "M_Polewrack"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "polewrack",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.4427,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.4427,
+    0.948139
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.8854,
+    0.948139
+  ],
+  "shelf_max_m": 0.469,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1170,
+    "welded_shells": 62,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.879458,
+    "min_dot_corner": 0.688712,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 4123368,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/polewrack/polewrack.glb",
+      "  2092 triangles, 4085 positions, 4085 normals, 4085 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.4427] to [0.5, 0.948139, 0.4427], size [1, 0.948139, 0.8854]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS polewrack 2092 triangles 62 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1526,
+    "original_packed_triangles": 1526,
+    "new_triangles": 2092,
+    "delta_vs_raw_pct": 37.09,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.896756,
+      0.894467
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.8854,
+      0.948139
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "arch_flesh",
+      "role": "arch_flesh",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0828182,
+      "rect": [
+        0.012,
+        0.625,
+        0.49,
+        0.988
+      ]
+    },
+    {
+      "name": "pole_cap_blue",
+      "role": "pole_cap_blue",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0057711,
+      "rect": [
+        0.506,
+        0.625,
+        0.739,
+        0.988
+      ]
+    },
+    {
+      "name": "pole_cap_red",
+      "role": "pole_cap_red",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0057711,
+      "rect": [
+        0.755,
+        0.625,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "armor_plate_0",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.004074,
+      "rect": [
+        0.019,
+        0.484,
+        0.2002,
+        0.602
+      ]
+    },
+    {
+      "name": "armor_plate_1",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0042896,
+      "rect": [
+        0.2142,
+        0.484,
+        0.3954,
+        0.602
+      ]
+    },
+    {
+      "name": "armor_plate_2",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0042042,
+      "rect": [
+        0.4094,
+        0.484,
+        0.5906,
+        0.602
+      ]
+    },
+    {
+      "name": "armor_plate_3",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.004168,
+      "rect": [
+        0.6046,
+        0.484,
+        0.7858,
+        0.602
+      ]
+    },
+    {
+      "name": "armor_plate_4",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.005374,
+      "rect": [
+        0.7998,
+        0.484,
+        0.981,
+        0.602
+      ]
+    },
+    {
+      "name": "armor_plate_5",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0043767,
+      "rect": [
+        0.019,
+        0.352,
+        0.2002,
+        0.47
+      ]
+    },
+    {
+      "name": "armor_plate_6",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.004627,
+      "rect": [
+        0.2142,
+        0.352,
+        0.3954,
+        0.47
+      ]
+    },
+    {
+      "name": "armor_plate_7",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.004435,
+      "rect": [
+        0.4094,
+        0.352,
+        0.5906,
+        0.47
+      ]
+    },
+    {
+      "name": "armor_plate_8",
+      "role": "armor_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0040887,
+      "rect": [
+        0.6046,
+        0.352,
+        0.7858,
+        0.47
+      ]
+    },
+    {
+      "name": "spike_0",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 5.26e-05,
+      "rect": [
+        0.0188,
+        0.1101,
+        0.0865,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_1",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 4.05e-05,
+      "rect": [
+        0.1001,
+        0.1101,
+        0.1679,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_2",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 8.48e-05,
+      "rect": [
+        0.1815,
+        0.1101,
+        0.2492,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_3",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 5.99e-05,
+      "rect": [
+        0.2628,
+        0.1101,
+        0.3305,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_4",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001149,
+      "rect": [
+        0.3441,
+        0.1101,
+        0.4119,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_5",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 7.76e-05,
+      "rect": [
+        0.4255,
+        0.1101,
+        0.4932,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_6",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001386,
+      "rect": [
+        0.5068,
+        0.1101,
+        0.5745,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_7",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001074,
+      "rect": [
+        0.5881,
+        0.1101,
+        0.6559,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_8",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001653,
+      "rect": [
+        0.6695,
+        0.1101,
+        0.7372,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_9",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001042,
+      "rect": [
+        0.7508,
+        0.1101,
+        0.8185,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_10",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001386,
+      "rect": [
+        0.8321,
+        0.1101,
+        0.8999,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_11",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 8.59e-05,
+      "rect": [
+        0.9135,
+        0.1101,
+        0.9812,
+        0.1422
+      ]
+    },
+    {
+      "name": "spike_12",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001249,
+      "rect": [
+        0.0188,
+        0.0645,
+        0.0865,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_13",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 6.79e-05,
+      "rect": [
+        0.1001,
+        0.0645,
+        0.1679,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_14",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 0.0001363,
+      "rect": [
+        0.1815,
+        0.0645,
+        0.2492,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_15",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 6.69e-05,
+      "rect": [
+        0.2628,
+        0.0645,
+        0.3305,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_16",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 9.41e-05,
+      "rect": [
+        0.3441,
+        0.0645,
+        0.4119,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_17",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 4.67e-05,
+      "rect": [
+        0.4255,
+        0.0645,
+        0.4932,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_18",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 5.9e-05,
+      "rect": [
+        0.5068,
+        0.0645,
+        0.5745,
+        0.0965
+      ]
+    },
+    {
+      "name": "spike_19",
+      "role": "iron_spike",
+      "verts": 6,
+      "tris": 8,
+      "vol": 6.69e-05,
+      "rect": [
+        0.5881,
+        0.0645,
+        0.6559,
+        0.0965
+      ]
+    },
+    {
+      "name": "rivet_0",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8.7e-06,
+      "rect": [
+        0.6695,
+        0.0645,
+        0.7372,
+        0.0965
+      ]
+    },
+    {
+      "name": "rivet_1",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.1e-06,
+      "rect": [
+        0.7508,
+        0.0645,
+        0.8185,
+        0.0965
+      ]
+    },
+    {
+      "name": "rivet_2",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.7e-06,
+      "rect": [
+        0.8321,
+        0.0645,
+        0.8999,
+        0.0965
+      ]
+    },
+    {
+      "name": "rivet_3",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.05e-05,
+      "rect": [
+        0.9135,
+        0.0645,
+        0.9812,
+        0.0965
+      ]
+    },
+    {
+      "name": "rivet_4",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.1e-06,
+      "rect": [
+        0.0188,
+        0.0188,
+        0.0865,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_5",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.7e-06,
+      "rect": [
+        0.1001,
+        0.0188,
+        0.1679,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_6",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.1815,
+        0.0188,
+        0.2492,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_7",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.2628,
+        0.0188,
+        0.3305,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_8",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.3441,
+        0.0188,
+        0.4119,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_9",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.4255,
+        0.0188,
+        0.4932,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_10",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.5068,
+        0.0188,
+        0.5745,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_11",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.3e-06,
+      "rect": [
+        0.5881,
+        0.0188,
+        0.6559,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_12",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5e-06,
+      "rect": [
+        0.6695,
+        0.0188,
+        0.7372,
+        0.0509
+      ]
+    },
+    {
+      "name": "rivet_13",
+      "role": "iron_rivet",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5e-06,
+      "rect": [
+        0.7508,
+        0.0188,
+        0.8185,
+        0.0509
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "role": "leg_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.001613,
+      "rect": [
+        0.019,
+        0.254,
+        0.127,
+        0.322
+      ]
+    },
+    {
+      "name": "hoof_0",
+      "role": "iron_hoof",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000879,
+      "rect": [
+        0.507,
+        0.254,
+        0.615,
+        0.322
+      ]
+    },
+    {
+      "name": "knee_cuff_0",
+      "role": "knee_cuff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0007689,
+      "rect": [
+        0.019,
+        0.172,
+        0.127,
+        0.24
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "role": "leg_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0016127,
+      "rect": [
+        0.141,
+        0.254,
+        0.249,
+        0.322
+      ]
+    },
+    {
+      "name": "hoof_1",
+      "role": "iron_hoof",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000879,
+      "rect": [
+        0.629,
+        0.254,
+        0.737,
+        0.322
+      ]
+    },
+    {
+      "name": "knee_cuff_1",
+      "role": "knee_cuff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000769,
+      "rect": [
+        0.141,
+        0.172,
+        0.249,
+        0.24
+      ]
+    },
+    {
+      "name": "leg_rl",
+      "role": "leg_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0029188,
+      "rect": [
+        0.263,
+        0.254,
+        0.371,
+        0.322
+      ]
+    },
+    {
+      "name": "hoof_2",
+      "role": "iron_hoof",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008762,
+      "rect": [
+        0.751,
+        0.254,
+        0.859,
+        0.322
+      ]
+    },
+    {
+      "name": "knee_cuff_2",
+      "role": "knee_cuff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0011594,
+      "rect": [
+        0.263,
+        0.172,
+        0.371,
+        0.24
+      ]
+    },
+    {
+      "name": "leg_rr",
+      "role": "leg_limb",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0029182,
+      "rect": [
+        0.385,
+        0.254,
+        0.493,
+        0.322
+      ]
+    },
+    {
+      "name": "hoof_3",
+      "role": "iron_hoof",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008762,
+      "rect": [
+        0.873,
+        0.254,
+        0.981,
+        0.322
+      ]
+    },
+    {
+      "name": "knee_cuff_3",
+      "role": "knee_cuff",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0011591,
+      "rect": [
+        0.385,
+        0.172,
+        0.493,
+        0.24
+      ]
+    },
+    {
+      "name": "tendon_0",
+      "role": "flesh_tendon",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0007439,
+      "rect": [
+        0.507,
+        0.172,
+        0.615,
+        0.24
+      ]
+    },
+    {
+      "name": "tendon_1",
+      "role": "flesh_tendon",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0008077,
+      "rect": [
+        0.629,
+        0.172,
+        0.737,
+        0.24
+      ]
+    },
+    {
+      "name": "tendon_2",
+      "role": "flesh_tendon",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0007431,
+      "rect": [
+        0.751,
+        0.172,
+        0.859,
+        0.24
+      ]
+    },
+    {
+      "name": "tendon_3",
+      "role": "flesh_tendon",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0008077,
+      "rect": [
+        0.873,
+        0.172,
+        0.981,
+        0.24
+      ]
+    }
+  ]
+}
