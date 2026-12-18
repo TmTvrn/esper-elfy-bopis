@@ -1,0 +1,739 @@
+{
+  "asset": "husklimit",
+  "display_name": "Husklimit",
+  "model": "husklimit",
+  "gallery_id": 361,
+  "collection": "Metal",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "husklimit",
+  "expected_assemblies": 1,
+  "triangles": 1088,
+  "raw_gltf_vertices": 3064,
+  "welded_1e5_vertices": 638,
+  "welded_1e5_connected_shells": 47,
+  "materials": 1,
+  "material_names": [
+    "M_Husklimit"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "husklimit",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.355261,
+    -0.221697,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.355261,
+    0.221697,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.710523,
+    0.443393,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.512,
+  "welded_topology": {
+    "welded_verts": 638,
+    "welded_shells": 47,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2383772,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/husklimit/husklimit.glb",
+      "  1088 triangles, 3064 positions, 3064 normals, 3064 UV0",
+      "  Mesh-local XYZ [-0.355261, 0, -0.221697] to [0.355261, 1, 0.221697], size [0.710523, 1, 0.443393]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS husklimit 1088 triangles 47 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/loop.glb",
+    "original_raw_triangles": 1884,
+    "new_triangles": 1088,
+    "triangle_delta": -796,
+    "reduction_vs_raw_pct": 42.25,
+    "original_dims_blender_xyz": [
+      0.70962,
+      0.43287,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.710523,
+      0.443393,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "head_upper",
+      "role": "wood_husk",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0034798,
+      "rect": [
+        0.007,
+        0.767,
+        0.118,
+        0.993
+      ]
+    },
+    {
+      "name": "head_lower",
+      "role": "wood_husk",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0012652,
+      "rect": [
+        0.132,
+        0.767,
+        0.243,
+        0.993
+      ]
+    },
+    {
+      "name": "visor_core",
+      "role": "visor_dark",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0013934,
+      "rect": [
+        0.257,
+        0.767,
+        0.368,
+        0.993
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "eye_ember",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.6e-06,
+      "rect": [
+        0.382,
+        0.767,
+        0.493,
+        0.993
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "eye_ember",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.2e-06,
+      "rect": [
+        0.007,
+        0.527,
+        0.118,
+        0.753
+      ]
+    },
+    {
+      "name": "neck_ring_top",
+      "role": "shackle_glow",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0005826,
+      "rect": [
+        0.507,
+        0.847,
+        0.618,
+        0.993
+      ]
+    },
+    {
+      "name": "neck_ring_bot",
+      "role": "shackle_glow",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0006175,
+      "rect": [
+        0.632,
+        0.847,
+        0.743,
+        0.993
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "wood_husk",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0014668,
+      "rect": [
+        0.132,
+        0.527,
+        0.243,
+        0.753
+      ]
+    },
+    {
+      "name": "pelvis",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0006334,
+      "rect": [
+        0.257,
+        0.527,
+        0.368,
+        0.753
+      ]
+    },
+    {
+      "name": "cape_mantle",
+      "role": "tattered_cape",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00167,
+      "rect": [
+        0.382,
+        0.527,
+        0.493,
+        0.753
+      ]
+    },
+    {
+      "name": "cape_flap_0",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003285,
+      "rect": [
+        0.757,
+        0.527,
+        0.868,
+        0.673
+      ]
+    },
+    {
+      "name": "cape_flap_1",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003792,
+      "rect": [
+        0.882,
+        0.527,
+        0.993,
+        0.673
+      ]
+    },
+    {
+      "name": "cape_flap_2",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003867,
+      "rect": [
+        0.007,
+        0.397,
+        0.118,
+        0.513
+      ]
+    },
+    {
+      "name": "cape_flap_3",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003647,
+      "rect": [
+        0.132,
+        0.397,
+        0.243,
+        0.513
+      ]
+    },
+    {
+      "name": "cape_flap_4",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000344,
+      "rect": [
+        0.257,
+        0.397,
+        0.368,
+        0.513
+      ]
+    },
+    {
+      "name": "cape_flap_5",
+      "role": "tattered_cape",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002901,
+      "rect": [
+        0.382,
+        0.397,
+        0.493,
+        0.513
+      ]
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000207,
+      "rect": [
+        0.007,
+        0.267,
+        0.118,
+        0.383
+      ]
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002783,
+      "rect": [
+        0.132,
+        0.267,
+        0.243,
+        0.383
+      ]
+    },
+    {
+      "name": "wrist_r_bot",
+      "role": "shackle_glow",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003707,
+      "rect": [
+        0.882,
+        0.847,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "wrist_r_top",
+      "role": "shackle_glow",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003446,
+      "rect": [
+        0.757,
+        0.847,
+        0.868,
+        0.993
+      ]
+    },
+    {
+      "name": "fist_r_palm",
+      "role": "wood_husk",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001182,
+      "rect": [
+        0.257,
+        0.267,
+        0.368,
+        0.383
+      ]
+    },
+    {
+      "name": "fist_r_curl",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.72e-05,
+      "rect": [
+        0.382,
+        0.267,
+        0.493,
+        0.383
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001823,
+      "rect": [
+        0.007,
+        0.137,
+        0.118,
+        0.253
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001679,
+      "rect": [
+        0.132,
+        0.137,
+        0.243,
+        0.253
+      ]
+    },
+    {
+      "name": "wrist_l_bot",
+      "role": "shackle_plain",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003777,
+      "rect": [
+        0.632,
+        0.687,
+        0.743,
+        0.833
+      ]
+    },
+    {
+      "name": "wrist_l_top",
+      "role": "shackle_plain",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003492,
+      "rect": [
+        0.507,
+        0.687,
+        0.618,
+        0.833
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "wood_husk",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8.36e-05,
+      "rect": [
+        0.257,
+        0.137,
+        0.368,
+        0.253
+      ]
+    },
+    {
+      "name": "hand_l_thumb",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.06e-05,
+      "rect": [
+        0.382,
+        0.137,
+        0.493,
+        0.253
+      ]
+    },
+    {
+      "name": "hand_l_f0",
+      "role": "wood_claw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.53e-05,
+      "rect": [
+        0.007,
+        0.007,
+        0.118,
+        0.123
+      ]
+    },
+    {
+      "name": "hand_l_f1",
+      "role": "wood_claw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.97e-05,
+      "rect": [
+        0.132,
+        0.007,
+        0.243,
+        0.123
+      ]
+    },
+    {
+      "name": "hand_l_f2",
+      "role": "wood_claw",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.21e-05,
+      "rect": [
+        0.257,
+        0.007,
+        0.368,
+        0.123
+      ]
+    },
+    {
+      "name": "leg_r_thigh",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002921,
+      "rect": [
+        0.507,
+        0.3537,
+        0.618,
+        0.513
+      ]
+    },
+    {
+      "name": "leg_r_calf",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002476,
+      "rect": [
+        0.632,
+        0.3537,
+        0.743,
+        0.513
+      ]
+    },
+    {
+      "name": "ankle_r_top",
+      "role": "shackle_plain",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002922,
+      "rect": [
+        0.757,
+        0.687,
+        0.868,
+        0.833
+      ]
+    },
+    {
+      "name": "ankle_r_bot",
+      "role": "shackle_plain",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003155,
+      "rect": [
+        0.882,
+        0.687,
+        0.993,
+        0.833
+      ]
+    },
+    {
+      "name": "foot_r_base",
+      "role": "wood_husk",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001658,
+      "rect": [
+        0.507,
+        0.1803,
+        0.618,
+        0.3397
+      ]
+    },
+    {
+      "name": "toe_r_0",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5e-05,
+      "rect": [
+        0.757,
+        0.1803,
+        0.868,
+        0.3397
+      ]
+    },
+    {
+      "name": "toe_r_1",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.93e-05,
+      "rect": [
+        0.882,
+        0.1803,
+        0.993,
+        0.3397
+      ]
+    },
+    {
+      "name": "toe_r_2",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.72e-05,
+      "rect": [
+        0.507,
+        0.007,
+        0.618,
+        0.1663
+      ]
+    },
+    {
+      "name": "leg_l_thigh",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003208,
+      "rect": [
+        0.757,
+        0.3537,
+        0.868,
+        0.513
+      ]
+    },
+    {
+      "name": "leg_l_calf",
+      "role": "wood_husk",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00027,
+      "rect": [
+        0.882,
+        0.3537,
+        0.993,
+        0.513
+      ]
+    },
+    {
+      "name": "ankle_l_top",
+      "role": "shackle_glow",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003328,
+      "rect": [
+        0.507,
+        0.527,
+        0.618,
+        0.673
+      ]
+    },
+    {
+      "name": "ankle_l_bot",
+      "role": "shackle_glow",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003583,
+      "rect": [
+        0.632,
+        0.527,
+        0.743,
+        0.673
+      ]
+    },
+    {
+      "name": "foot_l_base",
+      "role": "wood_husk",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001673,
+      "rect": [
+        0.632,
+        0.1803,
+        0.743,
+        0.3397
+      ]
+    },
+    {
+      "name": "toe_l_0",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.22e-05,
+      "rect": [
+        0.632,
+        0.007,
+        0.743,
+        0.1663
+      ]
+    },
+    {
+      "name": "toe_l_1",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.89e-05,
+      "rect": [
+        0.757,
+        0.007,
+        0.868,
+        0.1663
+      ]
+    },
+    {
+      "name": "toe_l_2",
+      "role": "wood_claw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.4e-05,
+      "rect": [
+        0.882,
+        0.007,
+        0.993,
+        0.1663
+      ]
+    }
+  ]
+}
