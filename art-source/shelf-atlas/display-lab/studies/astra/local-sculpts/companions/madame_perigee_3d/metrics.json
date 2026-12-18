@@ -1,0 +1,111 @@
+{
+  "id": "madame_perigee_3d",
+  "name": "Madame Perigee, the Astrolabe Witch",
+  "family": "orbit",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "t": 0,
+    "spin": 0,
+    "bob": 0,
+    "gear": 0,
+    "pend": 0,
+    "crown": 3.365883939231586,
+    "head": {
+      "roll": 0,
+      "nod": 1.0760341363492842
+    },
+    "f": {
+      "at": [
+        11.19177021544168,
+        47.31153467384692
+      ],
+      "ang": -59.60287230697899
+    },
+    "b": [
+      -11,
+      49.673176787846316
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -27.05,
+      4.15838052713921,
+      -27.024254393789253
+    ],
+    "hi": [
+      27.05,
+      80.50128499690953,
+      27.024254393789253
+    ],
+    "origin": [
+      0,
+      4.15838052713921,
+      0
+    ],
+    "scale": 76.34290446977032
+  },
+  "nodes": [
+    {
+      "name": "madame_perigee_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "madame_perigee_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.3543198950163274,
+      0,
+      -0.3539841914120914
+    ],
+    "max": [
+      0.3543198950163274,
+      1,
+      0.3539841914120914
+    ],
+    "dimensions": [
+      0.7086397900326548,
+      1,
+      0.7079683828241828
+    ]
+  },
+  "sites": [
+    {
+      "key": "starclock",
+      "name": "Starclock",
+      "level": 2,
+      "department": "45",
+      "count": 3,
+      "pickable": 3,
+      "max": 0.763
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "22dc6c1972055ecd876e16a1d9c4d39116484df971a5005dcc5e5b4fe3a43366",
+    "bytes": 137916,
+    "vertices": 7683,
+    "triangles": 7426,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "cb5cfff7312a4d99dbff06e6afb7a04e28d13e7e096066dbb2fe906b2e105290",
+    "bytes": 152016,
+    "vertices": 8508,
+    "triangles": 8121,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "6d5afbff1f64b3402a6bf66d5b93f8545ab8ea24c5358bc59c6e67ea6e0b7073",
+    "bytes": 146656,
+    "vertices": 8191,
+    "triangles": 7862,
+    "shellTriangles": 0
+  }
+}
