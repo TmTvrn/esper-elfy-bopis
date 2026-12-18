@@ -1,5 +1,5 @@
-// Cabinet 13 is a sample wall. Each carton has its own stack of claim
-// cards on the rail below, so the open figures stay available to inspect.
+// Each display has its own stack of claim cards on the rail below,
+// so all six figures stay available to inspect.
 import {cabinetWall} from './cabinet-wall.js'
 import {STEP} from './curve.js'
 
@@ -13,15 +13,17 @@ const editions={
 }
 
 // Read the shelf poses directly, including the stagger between cartons.
-// The Split Grins mark stands 26 mm forward of the print datum.
+// The hanger stop sits 26 mm ahead of the blister. Madame Devoura’s
+// centre is 212.5 mm behind her window.
 export const figures=[]
 const skip=()=>{}
 let front
 cabinetWall.build({
   put:skip,ball:skip,label:skip,art:skip,box:skip,
   logo(key,u,h,v){if(key==='grins'&&h<2)front=v-.026},
-  figure(model,u,h){
+  figure(model,u,h,v){
     if(!editions[model]||h>1.8)return
+    if(model==='maw_maiden')front=v+.2125
     const [name,line,aperture,paper,accent,foil]=editions[model]
     const key=model==='mab_milktooth'?'mab':name.toLowerCase().replace(' ','-')
     const upper=h>1,bottom=upper ? .959 : .179

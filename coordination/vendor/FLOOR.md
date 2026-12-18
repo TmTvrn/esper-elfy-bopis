@@ -41,6 +41,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Bury the little trowel, lift the Pod Guard shield and move the blue spout.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sproutlab.webp)
 
+## Count Mab’s shoes
+
+[Stand at the middle blister](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=milktooth). Two red shoes appear when you face the card. Sidestep to find a third. [See the four new packs from cart and walking height](packaging/cabinet/README.md).
+
+![The side opening reveals another shoe on the hidden layer](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/shoe-turn.webp)
+
 ## Small details at hand height
 
 | A foil spiral in the Attic | Two friends at The First Crack |
@@ -50,7 +56,7 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 | ![Two foam colors packed behind the curved clear rail](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-packed-beads.webp) | ![Enamel panels along the seams of a three-piece letter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-rainbow-panels.webp) |
 | [Roll the ball](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse) alongside 242 beads sealed inside the clear track. | [Snap the crest](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker) onto the letter. Follow the change in color at each joint. |
 | ![Luminous zipper teeth in the Split Grins crest](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-glow-fangs.webp) | ![The Slime Division key and the two colors of gel](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-double-slime.webp) |
-| [Look up at Split Grins](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=grins) to see the tiny pull under a row of glowing fangs. | [Find the twin tubs](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=mix) underneath Slime Division. A key fits on one lid and a ribbon of gel curls under a chartreuse drip on the other. |
+| [Look up at Split Grins](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=grins) to see the tiny pull under a row of glowing fangs. | [Find the twin tubs](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=mix) underneath Slime Division. A key fits on one lid and a ribbon of gel curls under a chartreuse drip on the other. |
 | ![Three glowing pools fixed inside a clear ring](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finish-bloblight.webp) | [Turn on the Bloblights](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pillowforts). Watch the amber pool and the reading light on the books beside it. |
 
 ## Try the toys before their first outing
@@ -398,7 +404,7 @@ See [Tallowgob at three stages](sculpt-review/neon-05/package.webp) and the [Pil
 
 ## Look closely at the handles
 
-[At SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip), find the [pink bottle](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-sip.webp). The bubbles in the grip sit outside the drink chamber. [At the mixing table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=mix), check the right edge of the [Black Lagoon stack](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-lagoon.webp). A second droplet hangs from each pull.
+[At SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip), find the [pink bottle](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-sip.webp). The bubbles in the grip sit outside the drink chamber. [At the mixing table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=mix), check the right edge of the [Black Lagoon stack](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-lagoon.webp). A second droplet hangs from each pull.
 
 | SipZip • bubble gel | Black Lagoon • liquid chrome |
 |---|---|

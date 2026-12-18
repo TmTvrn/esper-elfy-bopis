@@ -24,7 +24,7 @@ function build({box,put,ball,logo,figure,label,art}){
 
   // Each shelf holds six dolls and three wider monster boxes.
   const facing={seam_stalker:-.792,apron_ghoul:-.873,flesh_cabinet:.33,mab_milktooth:.083,
-    frill_gulper:-.756,ribcage_brute:-.649,maw_maiden:-.296,calla_stare:-.68,
+    frill_gulper:-.756,ribcage_brute:-.649,maw_maiden:0,calla_stare:-.68,
     murmur:-.39,lank:-.462,cinder_maud:-.152,dame_pitch:.463,granny_tatter:.171}
   box(-.184,.907,.118,5.756,1.814,.174,ink)
   function shelf(y,h,z){
@@ -45,6 +45,15 @@ function build({box,put,ball,logo,figure,label,art}){
     const y=row ? .959 : .179,h=row ? .735 : .667
     ids.forEach((id,i)=>{
       const x=left+(i+.5)*pitch,z=(row?1.344:1.381)+.074*cos(i*2.324+row*2)
+      // These samples are pressed to the selected sculpt once its real
+      // geometry is available. Keep the little aisle mark on the upper
+      // hanger stop. Pull the lower carton out from under the next lip.
+      if(split&&(row||id==='maw_maiden')){
+        const base=.123+.035*((i+row)%2)
+        if(row)logo('grins',x,y+h-.04,z+.026,.072,.022)
+        figure(id,x,y+base,row?z-.193:1.454-.2125,h-base-.102,facing[id])
+        return
+      }
       const trim=split?lime:i%2?lilac:rose, paper=split?fir:i%2?berry:plum
       const inside=split?recess:[violet,velvet,plum][(i+row)%3]
       box(x,y+h/2,z-.585,w,h,.048,inside)
@@ -63,7 +72,6 @@ function build({box,put,ball,logo,figure,label,art}){
       round(x,y+paperHeight/2,z-.209,w*.851,paperHeight,.509,paper)
       // Keep the bright trim on the rim, away from the five pale claws.
       round(x,y+base-.012,z-.209,w*.87,.024,.518,trim)
-      if(id==='seam_stalker')round(x,y+base-.004,z-.209,w*.865,.011,.515,plinth)
       label(name(id),x,y+.055,z+.059,0,w-.039,.088,paper,enamel)
       const size=Math.min(w-.061,h-base-.102)
       // The packed fingers used to sit just 3 mm from the window.

@@ -5,6 +5,7 @@ import {
 import {bake} from './wonder.js'
 import {dress,drawer,drawerY,insertDepth,insertSize,insertX,lampX,pocket,tooth} from './grins-carton.js'
 import {figures,grinsBank} from './grins-feature.js'
+import {frames} from './grins-dies.js'
 import {shelfImp} from './finish-fangs.js'
 
 // A strip per character. Keep all six outlined plates, square portraits
@@ -53,7 +54,7 @@ function artwork(){
     ctx.translate(ticket[0],ticket[1])
     ctx.fillStyle=hex(p.foil)
     ctx.font='bold 43px sans-serif'
-    ctx.fillText('BOX + ART CARD',266,41,491)
+    ctx.fillText(p.upper?'TOY + ART CARD':'BOX + ART CARD',266,41,491)
     ctx.fillStyle='#fff0cf'
     ctx.font='900 47px sans-serif'
     ctx.fillText(p.line,266,102,490)
@@ -111,17 +112,18 @@ function sheet(){
 function cases(root,art){
   const rack=new Group(),prints=sheet()
   for(const [i,p] of figures.entries()){
-    const carton=new Group()
     const x=p.u*1000,y=p.bottom*1000,z=p.front*1000
+    drawer(rack,p)
+    prints.add(i,ticket,x,drawerY(p),1508,358,64.42)
+    if(Object.hasOwn(frames,p.key))continue
+    const carton=new Group()
     carton.position.set(x,y,z)
     dress(carton,p)
     rack.add(carton)
-    drawer(rack,p)
     const wall=pocket(p),inset=x+wall.x+3*wall.side
     prints.add(i,photo,inset,y+wall.y+17,z+wall.z,146,146,wall.side)
     prints.add(i,plate,inset,y+wall.y-78,z+wall.z,146,146*plate[3]/plate[2],wall.side)
-    if(p.key!=='mab')prints.add(i,plate,x,y+57,z+63,515,105)
-    prints.add(i,ticket,x,drawerY(p),1508,358,64.42)
+    prints.add(i,plate,x,y+57,z+63,515,105)
   }
   const metal=bake(rack,new MeshPhongMaterial({vertexColors:true,shininess:33,specular:0x43333d}))
   metal.name='Split Grins • window dies'

@@ -12,11 +12,16 @@ import {tour} from '../floor/tour.js'
 import {basket,shopTarget,shelfPitch} from '../floor/shop.js'
 import feature,{figures,grinsBank} from '../floor/grins-feature.js'
 import milktooth,{mab} from '../floor/milktooth-feature.js'
+import {frames} from '../floor/grins-dies.js'
+import {fit,gap} from '../floor/grins-fit.js'
 import {batchMesh} from './batch-mesh.mjs'
+import {sightlines} from './grins-sightlines.mjs'
 
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
-const {Box3,BufferGeometry,DoubleSide,Float32BufferAttribute,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PerspectiveCamera,Raycaster,Vector3}=await import('three')
+const {Box3,BoxGeometry,BufferGeometry,DoubleSide,Float32BufferAttribute,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PerspectiveCamera,Raycaster,Vector3}=await import('three')
+const {packGrins}=await import('../floor/grins-fitted.js')
+const {default:optical}=await import('../floor/milktooth-live.js')
 const {finishCast}=await import('../floor/cast-finish.js')
 const {default:grins}=await import('../floor/grins-live.js')
 const {opening,pocket}=await import('../floor/grins-carton.js')
@@ -57,13 +62,13 @@ test('six sample fronts keep their poses, upper prints and 1520 mm cap',()=>{
   for(const p of figures){
     const original=poses.get(p.model)
     assert.equal(p.u,original.u)
-    assert(Math.abs(p.front-original.z-.193)<1e-6)
+    assert(Math.abs(p.front-original.z-(p.key==='madame-devoura'?.2125:.193))<1e-6)
     assert.equal(original.y,p.bottom+p.base)
   }
   const centre=figures.find(p=>p.key==='mab')
   assert.equal(mab.x,x-centre.u)
   assert(Math.abs(mab.z-z+centre.front)<1e-6)
-  assert.equal(milktooth.prints.length,5)
+  assert.deepEqual(milktooth.prints.map(m=>m.vendor),['milktooth-ring'])
   assert.equal(feature.prints,undefined)
   assert.equal(feature.build,undefined)
   const stop=feature.stop
@@ -71,11 +76,11 @@ test('six sample fronts keep their poses, upper prints and 1520 mm cap',()=>{
     assert(stop.x<s.minX-.71||stop.x>s.maxX+.71||stop.z<s.minZ-.71||stop.z>s.maxZ+.71,s.area)
 })
 
-test('the new faces are die-cut with a continuous sightline and a real sill',()=>{
+test('the two open display editions retain their original continuous sightline and sill',()=>{
   const {get}=setup()
   const dies=get('Split Grins • window dies'),mesh=new Mesh(dies.geometry,dies.material)
   for(const item of figures){
-    if(item.key==='mab')continue
+    if(frames[item.key])continue
     const {width,top}=opening(item)
     function blocked(x,y){
       const from=new Vector3(item.u*1000+x,item.bottom*1000+y,item.front*1000+74)
@@ -112,6 +117,34 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
   function check(p,edition,points){
     const {size,yaw,y}=poses.get(p.model)
     const c=Math.cos(yaw),s=Math.sin(yaw)
+    if(frames[p.key]){
+      const geometry=new BufferGeometry()
+      geometry.setAttribute('position',new Float32BufferAttribute(points.flat(),3))
+      const f=fit(p.key,geometry,size*1000,yaw)
+      const dz=points.map(([x,,z])=>1000*size*(c*z-s*x)+f.shift)
+      const front=-Math.max(...dz),back=f.depth+Math.min(...dz)
+      assert(Math.abs(front-back)<.001)
+      assert(front>9.98,p.key+' front gap '+front)
+      if(f.plan){
+        const clearance=gap(f.plan,f.silhouette)
+        assert(clearance>9,p.key+' film gap '+clearance)
+        if(edition==='original'||p.key==='mab')assert(!f.matched)
+        if(edition==='installed'&&p.key!=='mab')assert(f.matched)
+        t.diagnostic(p.name+' '+edition+' • profile '+clearance.toFixed(2)+' mm, front '+front.toFixed(2)+' mm')
+      }else{
+        const half=f.opening[2]/2,top=f.H-f.opening[1]
+        assert.equal(yaw,0)
+        assert.equal(top,593)
+        assert.equal(f.shift,-212.5)
+        for(const [x,h] of f.silhouette){
+          assert(half-Math.abs(x)>=20.24)
+          assert(top-h>=27.99)
+          assert(h>=158-.01)
+        }
+        assert(front>17.25)
+      }
+      return
+    }
     const {width,top,bottom}=opening(p)
     const card=pocket(p)
     let clear=Infinity,front=-Infinity,back=Infinity
@@ -127,13 +160,7 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
       back=Math.min(back,v)
     }
     assert(clear>=5,p.key+' '+edition+' '+clear)
-    assert(back>(p.key==='mab'?-392:-470)+10)
-    if(p.key==='mab')assert(front<=-68-48)
-    if(p.key==='hushlurk')assert(front>-68)
-    if(p.model==='apron_ghoul'&&edition==='installed'){
-      assert(clear>=11.99)
-      assert(front<=-29)
-    }
+    assert(back>-460)
     if(p.model==='frill_gulper'&&edition==='installed'){
       assert(clear>=11)
       assert(front<=-14.5)
@@ -141,10 +168,6 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
     if(p.model==='ribcage_brute'&&edition==='installed'){
       assert(clear>=27.99)
       assert(front<=-37.9)
-    }
-    if(p.model==='maw_maiden'&&edition==='installed'){
-      assert(clear>=7.99)
-      assert(front<=-33)
     }
     t.diagnostic(p.name+' '+edition+' • window '+clear.toFixed(1)+' mm clear, front '+front.toFixed(1)+' mm')
   }
@@ -169,6 +192,122 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
       const a=study.geometry.attributes.position
       check(p,'installed',Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)]))
     }
+  }
+})
+
+// Include the metal shelf edges in the visibility test. The broad front
+// lip can hide the top of the lower carton when looking down at the mark.
+function assemble(edition){
+  const {scene,get}=setup(),packs=[]
+  optical({scene,track:skip})
+  const {x,y,z}=grinsBank
+  cabinetWall.build({put:skip,ball:skip,logo:skip,label:skip,art:skip,figure:skip,
+    box(u,v,d,w,h,t){
+      if(v>1.85||u+w/2<.53)return
+      const mesh=new Mesh(new BoxGeometry(w,h,t))
+      mesh.name='shelf'
+      mesh.position.set(x-u,y+v,z-d)
+      scene.add(mesh)
+    }
+  })
+  for(const p of figures.filter(p=>frames[p.key])){
+    const model=edition==='installed'&&mounted.get(p.model)
+    const toy=loop.children.find(o=>o.userData.model===p.model)
+    const geometry=model?model.geometry:castGeometry(toy,true)
+    const items=plan.accents.filter(o=>o.model===p.model).map(o=>({...o}))
+    const item=items.find(o=>o.size<.7),giant=items.find(o=>o.size>.8),gallery=giant?.z
+    const die=packGrins(scene,skip,p.model,geometry,items)
+    assert.equal(giant?.z,gallery)
+    const body=new Mesh(geometry,model?model.material:undefined)
+    body.name=p.name
+    body.position.set(item.x,item.y,item.z)
+    body.rotation.y=item.ry
+    body.scale.setScalar(item.size)
+    scene.add(body)
+    const film=get(p.name+' • clear PET')
+    packs.push({p,item,die,film,body})
+  }
+  scene.updateMatrixWorld()
+  return {scene,get,packs}
+}
+
+function blockers(scene,from,to){
+  const ray=new Raycaster(from,to.clone().sub(from).normalize(),0,to.distanceTo(from)-1e-6)
+  return ray.intersectObject(scene,true).map(hit=>hit.object)
+}
+
+for(const edition of ['installed','original'])test(edition+' packs support every foot and keep the lettering in sight',t=>{
+  const {scene,get,packs}=assemble(edition)
+  const {x,y,z}=grinsBank
+  assert.equal(packs.length,4)
+  for(const {p,item,die,film,body} of packs){
+    const bounds=new Box3().setFromObject(film.parent,true)
+    assert(bounds.min.z>=z-cabinetWall.depth,p.key+' projects past the shelf')
+    assert(bounds.min.x>=x-p.u-.32934&&bounds.max.x<=x-p.u+.32934)
+    assert(bounds.max.y<=y+(p.upper?1.722:.84601))
+    const pos=body.geometry.attributes.position
+    const local=film.matrixWorld.clone().invert().multiply(body.matrixWorld)
+    let feet=0,ink=Infinity,lead=Infinity
+    for(let i=0;i<pos.count;i++){
+      if(pos.getY(i)>.00001)continue
+      const pt=new Vector3().fromBufferAttribute(pos,i).applyMatrix4(local)
+      assert(Math.abs(pt.y-die.base)<.01)
+      const r=p.upper?(pt.z+209)/259:(pt.z+212.5)/210.5
+      assert(Math.hypot(pt.x/287,r)<1,p.key+' foot off the plinth')
+      feet++
+    }
+    assert(feet>0)
+    for(const eye of [cartEye*1000,1620,PLAYER.eyeHeight*1000]){
+      for(const card of p.upper?[false,true]:[false]){
+        const {markGap,nameLead,distance}=sightlines(die,film,eye,card)
+        ink=Math.min(ink,markGap)
+        lead=Math.min(lead,nameLead)
+        const origin=new Vector3(item.x,y+eye/1000,z-p.front-distance/1000)
+        for(const key of ['enamel mark','front plate']){
+          const print=get(p.name+' • '+key),{width,height}=print.geometry.parameters
+          for(const du of [-.49,0,.49])for(const dv of [-.49,0,.49]){
+            const target=new Vector3(du*width,dv*height,0).applyMatrix4(print.matrixWorld)
+            const [hit]=blockers(scene,origin,target)
+            assert(!hit,p.key+' '+key+' at '+eye+' behind '+hit?.name)
+          }
+        }
+      }
+    }
+    assert(ink>8&&lead>=59,p.name)
+    t.diagnostic(p.name+' • logo gap '+ink.toFixed(2)+' mm, nameplate '+lead+' mm forward of PET')
+  }
+  const pic=milktooth.prints[0]
+  const shoe=new Vector3(pic.x-.007,pic.y-.061,pic.z)
+  const {stop}=milktooth
+  for(const eye of [cartEye,PLAYER.eyeHeight]){
+    const look=dx=>blockers(scene,new Vector3(stop.x+dx,stop.y+eye,stop.z),shoe)
+      .filter(o=>!o.material.transparent)
+    assert.equal(look(0)[0]?.name,'Mab Milktooth')
+    assert.deepEqual(look(.425).map(o=>o.name),[])
+  }
+})
+
+test('the raised Devoura window clears both gold irises in the original Loop sculpt',()=>{
+  const {position,color}=loop.children.find(o=>o.userData.model==='maw_maiden').geometry.attributes
+  const {size,yaw}=poses.get('maw_maiden')
+  const {D,H,base,opening}=frames['madame-devoura']
+  assert.equal(yaw,0)
+  // Local Astra measured the two distinct gold inks in the head band.
+  // Project the same 92 vertices to the front of the 425 mm carton.
+  for(const [eye,gap] of [[950,77.45],[1620,6.23],[1650,3.03]]){
+    const e=eye-179
+    let high=-Infinity,n=0
+    for(let i=0;i<position.count;i++){
+      const y=base+position.getY(i)*size*1000
+      if(y<=465)continue
+      const k=i*color.itemSize,rgb=color.array.slice(k,k+3).join()
+      if(rgb!=='231,141,20'&&rgb!=='175,82,8')continue
+      const z=position.getZ(i)*size*1000-D/2
+      high=Math.max(high,e+(y-e)*1400/(1400-z))
+      n++
+    }
+    assert.equal(n,92)
+    assert(Math.abs(H-opening[1]-high-gap)<.005)
   }
 })
 
@@ -238,7 +377,8 @@ for(const edition of ['packed','installed'])test('the shelf pickup ray reaches e
     const toy=loop.children.find(o=>o.userData.model===p.model)
     const model=edition==='installed'&&mounted.get(p.model)
     const mesh=new InstancedMesh(model?model.geometry:castGeometry(toy),model?model.material:undefined,1)
-    const item=plan.accents.find(a=>a.model===p.model&&a.size<.7)
+    const item={...plan.accents.find(a=>a.model===p.model&&a.size<.7)}
+    packGrins(new Group(),skip,p.model,mesh.geometry,[item])
     const matrix=new Matrix4().makeRotationY(item.ry)
     matrix.scale(new Vector3().setScalar(item.size)).setPosition(item.x,item.y,item.z)
     mesh.setMatrixAt(0,matrix)

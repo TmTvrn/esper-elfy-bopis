@@ -1,4 +1,5 @@
 // Each group of repeated carton logos or toy casts shares an instanced draw.
+import { packGrins } from './grins-fitted.js'
 import { liftDeck } from './rotors.js'
 import { loopPose } from './clockwork.js'
 import { Mesh, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
@@ -92,6 +93,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       const material=study?.material??(glass?clear:painted)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
+      if(!glass)packGrins(scene,track,model,geometry,items)
       for(const p of placements)if(p.motion){
         const mesh=new Mesh(geometry,material)
         mesh.scale.setScalar(p.size)

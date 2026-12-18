@@ -119,17 +119,6 @@ function album(g,p){
 
 export function dress(g,p){
   album(g,p)
-  // Mab already has the deeper folded acetate window, brass slider and
-  // shoe-wheel liner. A new front there would hide the two secrets.
-  if(p.key==='mab'){
-    // Fold the wine-coloured end papers over the four exposed ends of
-    // the old lime trim. Stay outside the side folds at x ±292.
-    for(const s of [-1,1])for(const y of [106,654])
-      slab(g,s*310,y,-219,28,39,35,p.paper)
-    slab(g,0,650,-190,630,5,410,p.paper)
-    part(g,new CylinderGeometry(1,1,1,12),p.paper,0,110,-209,289,22,262)
-    return
-  }
   const {width,bottom,top}=opening(p)
   const {upper,paper,accent,foil}=p
   liner(g,p,bottom,top)
@@ -190,7 +179,7 @@ export const insertDepth=i=>1509+2*i
 export function drawer(root,p){
   const g=new Group()
   g.position.set(p.u*1000,drawerY(p),0)
-  const h=p.upper?87:139,back=p.upper?1468:1500
+  const h=p.upper?77:139,back=p.upper?1468:1500
   const {paper,accent,foil}=p
   slab(g,0,0,(back+1505)/2,648,h,1505-back,paper)
   for(const s of [-1,1]){
