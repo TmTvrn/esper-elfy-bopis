@@ -375,7 +375,7 @@ clerk_of_rime_3d	The Clerk of Rime	companion	boss/companion	packed	boss/companio
 eclipse_heart_3d	The Eclipse Heart	companion	boss/companion	GLB	in use	starclock	2	0	2	0.585	starclock=2		studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb	10943				scenery/attic.glb	6972	0
 el_dorado_3d	The Molten Minstrel	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.352	orchestraKits=1		scenery/station.glb					scenery/station.glb	5572	0
 el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	companion	part	packed	part	orchestraKits	1	1	2	0.469	orchestraKits=1,front8=1		scenery/attic.glb					scenery/attic.glb	1284	0
-gale_warden_3d	The Gale Warden	companion	boss/companion	packed	boss/companion	island-skycity	1	0	1	0.754	island-skycity=1		scenery/station.glb					scenery/station.glb	8270	0
+gale_warden_3d	The Gale Warden	companion	boss/companion	GLB	in use	island-skycity	1	0	1	0.754	island-skycity=1		studies/astra/local-sculpts/companions/gale_warden_3d/shelf.glb	9374				scenery/station.glb	8270	0
 gigawatt_gail_3d	Gigawatt Gail	companion	boss/companion	packed	boss/companion	signal	1	0	1	0.881	signal=1		scenery/loop.glb					scenery/loop.glb	6466	0
 grinning_pyrocumulus_3d	The Grinning Pyrocumulus	companion	boss/companion	packed	window only	front16	0	1	1	0.991	front16=1		scenery/station.glb					scenery/station.glb	17438	0
 hollow_courier_3d	The Hollow Courier	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.53	curios=1		scenery/loop.glb					scenery/loop.glb	3026	0
@@ -389,7 +389,7 @@ madame_vesper_3d	Madame Vesper	companion	boss/companion	packed	boss/companion	re
 maestro_ohm_3d	Conductor Ohm	companion	boss/companion	packed	boss/companion	orchestraKits	1	0	1	0.984	orchestraKits=1		scenery/station.glb					scenery/station.glb	9420	0
 molting_saint_3d	The Molting Monarch	companion	boss/companion	packed	boss/companion	curios	2	0	2	1.744	curios=2		scenery/loop.glb					scenery/loop.glb	11716	0
 pilot_quib_3d	Pilot Quib	companion	boss/companion	GLB	in use	front24	1	1	2	0.521	robotShop=1,front24=1		studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb	3659				scenery/loop.glb	4417	1
-quakewright_3d	The Quakewright	companion	boss/companion	packed	boss/companion	quarry	1	1	2	0.746	quarry=1,front22=1		scenery/station.glb					scenery/station.glb	7166	0
+quakewright_3d	The Quakewright	companion	boss/companion	GLB	in use	quarry	1	1	2	0.746	quarry=1,front22=1		studies/astra/local-sculpts/companions/quakewright_3d/shelf.glb	9283				scenery/station.glb	7166	0
 saint_rime_3d	Elder Rime	companion	boss/companion	GLB	in use	icebox	1	0	1	0.379	icebox=1		studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb	9226				scenery/station.glb	6102	0
 sclera_magus_3d	The Sclera Seer	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.549	curios=1		scenery/loop.glb					scenery/loop.glb	6113	0
 scrivener_3d	The Scrivener	companion	boss/companion	packed	boss/companion	paper	1	0	1	1.174	paper=1		scenery/station.glb					scenery/station.glb	7312	0
@@ -409,7 +409,7 @@ anchor_annie_3d	Anchor Annie	companion	boss/companion	packed	boss/companion	dive
 anchor_annie_ball_3d	Anchor Annie · Cannonball	companion	part	packed	part	divers	1	0	1	0.387	divers=1		scenery/loop.glb					scenery/loop.glb	3126	0
 ash_cartographer_3d	The Ash Cartographer	companion	boss/companion	packed	boss/companion	forge	1	1	2	0.504	forge=1,front13=1		scenery/station.glb					scenery/station.glb	3250	0
 attendant_3d	The Attendant	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.555	curios=1		scenery/loop.glb					scenery/loop.glb	9583	0
-bishop_bubblegulp_3d	Baron Bubblegulp	companion	boss/companion	packed	boss/companion	bubble-tricks	1	0	1	0.697	bubble-tricks=1		scenery/station.glb					scenery/station.glb	5435	1
+bishop_bubblegulp_3d	Baron Bubblegulp	companion	boss/companion	GLB	in use	bubble-tricks	1	0	1	0.697	bubble-tricks=1		studies/astra/local-sculpts/companions/bishop_bubblegulp_3d/shelf.glb	7305				scenery/station.glb	5435	1
 brazier_knight_3d	The Brazier Knight	companion	boss/companion	packed	boss/companion	forge	1	0	1	0.789	forge=1		scenery/station.glb					scenery/station.glb	6194	0
 brood_heart_3d	The Brood Heart	companion	boss/companion	packed	boss/companion	nursery	1	0	1	0.683	nursery=1		scenery/attic.glb					scenery/attic.glb	37756	0
 brood_pod_3d	The Brood Heart · Larva Pod	companion	part	packed	part	nursery	1	0	1	0.184	nursery=1		scenery/attic.glb					scenery/attic.glb	12842	0
@@ -417,7 +417,7 @@ chochin_3d	The Lanternbloom	companion	boss/companion	packed	boss/companion	curio
 copycat_marcel_3d	Copycat Mirro	companion	boss/companion	packed	boss/companion	tricks	2	0	2	1.413	tricks=2		scenery/loop.glb					scenery/loop.glb	5726	0
 cutter_kites_3d	The Cutter Kites · Cyan Eye	companion	boss/companion	packed	boss/companion	island-skycity	1	0	1	0.577	island-skycity=1		scenery/station.glb					scenery/station.glb	748	1
 cutter_kites_twin_3d	The Cutter Kites · Violet Eye	companion	boss/companion	packed	boss/companion	kite	1	0	1	0.905	kite=1		scenery/station.glb					scenery/station.glb	748	1
-drain_wyrm_3d	The Drain Wyrm · Head	companion	part	packed	window only	front30	0	1	1	0.754	front30=1		scenery/station.glb					scenery/station.glb	2108	0
+drain_wyrm_3d	The Drain Wyrm · Head	companion	part	GLB	in use	front30	0	1	1	0.754	front30=1		studies/astra/local-sculpts/companions/drain_wyrm_3d/shelf.glb	2848				scenery/station.glb	2108	0
 drowned_bather_3d	The Drowned Bather	companion	boss/companion	packed	boss/companion	splash	1	1	2	0.817	splash=1,front16=1		scenery/station.glb					scenery/station.glb	11781	1
 four_phases_3d	The Four Phases	companion	boss/companion	packed	boss/companion	plush	1	1	2	0.738	plush=1,front12=1		scenery/loop.glb					scenery/loop.glb	4218	0
 frostbyte_3d	Frostbyte	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.833	icebox=1		scenery/station.glb					scenery/station.glb	4239	0
@@ -427,11 +427,11 @@ icebox_gran_3d	Grandma Freezerburn	companion	boss/companion	packed	boss/companio
 icebox_papa_3d	Papa Fridge	companion	boss/companion	packed	boss/companion	icebox	1	0	1	0.897	icebox=1		scenery/station.glb					scenery/station.glb	4679	0
 ion_gremlin_3d	The Ion Gremlin	companion	boss/companion	packed	boss/companion	signal	1	1	2	0.817	signal=1,front9=1		scenery/loop.glb					scenery/loop.glb	5066	0
 kiln_cantor_3d	The Kiln Warbler	companion	boss/companion	packed	boss/companion	forge	1	0	1	1.058	forge=1		scenery/station.glb					scenery/station.glb	5006	0
-lady_gloss_3d	Lady Gloss	companion	boss/companion	packed	boss/companion	vanity	1	0	1	0.816	vanity=1		scenery/attic.glb					scenery/attic.glb	2784	0
-lady_gloss_glass_3d	Lady Gloss · Reflection	companion	part	packed	part	vanity	1	0	1	0.522	vanity=1		scenery/attic.glb					scenery/attic.glb	2784	0
+lady_gloss_3d	Lady Gloss	companion	boss/companion	GLB	in use	vanity	1	0	1	0.816	vanity=1		studies/astra/local-sculpts/companions/lady_gloss_3d/shelf.glb	2984				scenery/attic.glb	2784	0
+lady_gloss_glass_3d	Lady Gloss · Reflection	companion	part	GLB	in use	vanity	1	0	1	0.522	vanity=1		studies/astra/local-sculpts/companions/lady_gloss_glass_3d/shelf.glb	4730				scenery/attic.glb	2784	0
 lucky_bull_3d	The Lucky Bull	companion	boss/companion	packed	boss/companion	replay	1	0	1	0.698	replay=1		scenery/loop.glb					scenery/loop.glb	5413	0
 midas_jinn_3d	The Gilt Wraith	companion	boss/companion	packed	boss/companion	vaultgame	1	1	2	0.883	vaultgame=1,front44=1		scenery/attic.glb					scenery/attic.glb	12333	1
-mother_drain_3d	Little Mother Drain	companion	boss/companion	packed	boss/companion	bath	1	0	1	0.658	bath=1		scenery/station.glb					scenery/station.glb	6115	0
+mother_drain_3d	Little Mother Drain	companion	boss/companion	GLB	in use	bath	1	0	1	0.658	bath=1		studies/astra/local-sculpts/companions/mother_drain_3d/shelf.glb	6332				scenery/station.glb	6115	0
 ouroboros_engine_3d	The Tailbiter Engine	companion	boss/companion	packed	boss/companion	rally	3	0	2	0.694	rally=3		scenery/station.glb					scenery/station.glb	1690	0
 ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	companion	part	packed	part	rally	1	0	1	1.828	rally=1		scenery/station.glb					scenery/station.glb	2604	0
 ozeki_kappa_3d	The Brimdish Brawler	companion	boss/companion	packed	boss/companion	flick	1	0	1	0.489	flick=1		scenery/loop.glb					scenery/loop.glb	6801	0

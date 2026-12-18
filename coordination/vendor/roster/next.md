@@ -5,9 +5,9 @@
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gallery | 361 | 96 | 160 | 89 | 16 | 563 | 54 | 616 |
-| boss/companion | 78 | 0 | 5 | 73 | 0 | 95 | 10 | 104 |
-| part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 96 | 165 | 171 | 22 | 671 | 66 | 735 |
+| boss/companion | 78 | 0 | 10 | 68 | 0 | 95 | 10 | 104 |
+| part | 15 | 0 | 2 | 7 | 6 | 13 | 2 | 15 |
+| All | 454 | 96 | 172 | 164 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -18,8 +18,15 @@ Each display uses one shelf model. Picking it up requests the close-up edition. 
 | Figure | Home | Shelf triangles | Inspection triangles |
 |---|---|---:|---:|
 | The Eclipse Heart | [starclock](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=starclock&toy=eclipse_heart_3d) | [10943](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb) | [15606](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/eclipse_heart_3d/eclipse_heart_3d.glb) |
+| The Gale Warden | [island-skycity](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-skycity&toy=gale_warden_3d) | [9374](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/gale_warden_3d/shelf.glb) | [9918](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/gale_warden_3d/gale_warden_3d.glb) |
 | Pilot Quib | [front24](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=front24&toy=pilot_quib_3d) | [3659](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb) | [4624](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/pilot_quib_3d/pilot_quib_3d.glb) |
+| The Quakewright | [quarry](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=quarry&toy=quakewright_3d) | [9283](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/quakewright_3d/shelf.glb) | [9915](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/quakewright_3d/quakewright_3d.glb) |
 | Elder Rime | [icebox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=icebox&toy=saint_rime_3d) | [9226](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb) | [12415](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/saint_rime_3d/saint_rime_3d.glb) |
+| Baron Bubblegulp | [bubble-tricks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bubble-tricks&toy=bishop_bubblegulp_3d) | [7305](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/bishop_bubblegulp_3d/shelf.glb) | [7968](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/bishop_bubblegulp_3d/bishop_bubblegulp_3d.glb) |
+| The Drain Wyrm · Head | [front30](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=front30&toy=drain_wyrm_3d) | [2848](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/drain_wyrm_3d/shelf.glb) | [2919](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/drain_wyrm_3d/drain_wyrm_3d.glb) |
+| Lady Gloss | [vanity](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vanity&toy=lady_gloss_3d) | [2984](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/lady_gloss_3d/shelf.glb) | [3304](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/lady_gloss_3d/lady_gloss_3d.glb) |
+| Lady Gloss · Reflection | [vanity](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vanity&toy=lady_gloss_glass_3d) | [4730](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/lady_gloss_glass_3d/shelf.glb) | [6207](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/lady_gloss_glass_3d/lady_gloss_glass_3d.glb) |
+| Little Mother Drain | [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=mother_drain_3d) | [6332](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/mother_drain_3d/shelf.glb) | [6368](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/mother_drain_3d/mother_drain_3d.glb) |
 | The Frostglass Oracle | [icebox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=icebox&toy=snowglobe_oracle_3d) | [10840](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/snowglobe_oracle_3d/shelf.glb) | [15043](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/snowglobe_oracle_3d/snowglobe_oracle_3d.glb) |
 | The Soak | [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=the_soak_3d) | [7229](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d_trill/shelf.glb) | [12635](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/companions/the_soak_3d_trill/the_soak_3d.glb) |
 
@@ -70,7 +77,7 @@ Largest placements first, except for Neon’s second group, ordered by packed tr
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
 
-### Bosses and companions · no Gallery portrait (72)
+### Bosses and companions · no Gallery portrait (67)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

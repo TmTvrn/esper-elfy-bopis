@@ -39,6 +39,7 @@ for(const model of models){
   const metrics=JSON.parse(read(files.shelf.replace(/shelf.glb$/,'metrics.json')))
   // Trill replaces only the little float inside an already repaired dome.
   // Follow that edition back to the archive and check both source tiers.
+  if(metrics.sites)locations[model]=metrics.sites.filter(s=>s.pickable).map(s=>s.key)
   const originalRecord=model===soak?
     JSON.parse(read('studies/astra/local-sculpts/companions/the_soak_3d/metrics.json')):metrics
   const {pack}=originalRecord
@@ -157,7 +158,7 @@ function checkMaterial(m,glass){
   assert.equal(m.blending,T.NormalBlending)
 }
 
-test('all five shelf casts retain shared placement transforms, exact aim and lazy hand geometry',async t=>{
+test('all shelf casts retain shared placement transforms, exact aim and lazy hand geometry',async t=>{
   const server=mockServer(t)
   const {scene,aim,details,pickup,tracked}=await store()
   assert.deepEqual(server.requests.toSorted(),models.map(m=>companionCasts[m].shelf).sort())
