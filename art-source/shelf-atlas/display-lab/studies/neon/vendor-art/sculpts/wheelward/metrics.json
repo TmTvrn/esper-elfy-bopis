@@ -1,0 +1,1155 @@
+{
+  "asset": "wheelward",
+  "display_name": "Wheelward",
+  "gallery_source": 298,
+  "category": "Optics",
+  "home": "optics",
+  "source_pack": "scenery/station.glb",
+  "max_m": 1.022,
+  "glass_nodes": 0,
+  "model": "wheelward",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "wheelward",
+  "expected_assemblies": 1,
+  "triangles": 2256,
+  "raw_gltf_vertices": 3602,
+  "welded_1e5_vertices": 1274,
+  "welded_1e5_connected_shells": 77,
+  "materials": 1,
+  "material_names": [
+    "M_Wheelward"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "wheelward",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.06555,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.06555,
+    0.989474
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.1311,
+    0.989474
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1274,
+    "welded_shells": 77,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.811027,
+    "min_dot_corner": 0.428331,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2981508,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wheelward/wheelward.glb",
+      "  2256 triangles, 3602 positions, 3602 normals, 3602 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.06555] to [0.5, 0.989474, 0.06555], size [1, 0.989474, 0.1311]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS wheelward 2256 triangles 77 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 5381,
+    "new_triangles": 2256,
+    "triangle_reduction_pct": 58.07,
+    "original_dims_blender_xyz": [
+      0.8283,
+      0.6223,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.1311,
+      0.989474
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "face_hub",
+      "role": "porcelain_face",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0036522,
+      "rect": [
+        0.012,
+        0.72,
+        0.37,
+        0.988
+      ]
+    },
+    {
+      "name": "bezel_ring",
+      "role": "antique_brass",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.00102826,
+      "rect": [
+        0.696,
+        0.72,
+        0.835,
+        0.988
+      ]
+    },
+    {
+      "name": "lug_0",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.012,
+        0.245,
+        0.108,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_1",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.122,
+        0.245,
+        0.218,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_2",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.232,
+        0.245,
+        0.328,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_3",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.342,
+        0.245,
+        0.438,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_4",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.452,
+        0.245,
+        0.548,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_5",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.562,
+        0.245,
+        0.658,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_6",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.672,
+        0.245,
+        0.768,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_7",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.782,
+        0.245,
+        0.878,
+        0.32
+      ]
+    },
+    {
+      "name": "lug_8",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.00014116,
+      "rect": [
+        0.892,
+        0.245,
+        0.988,
+        0.32
+      ]
+    },
+    {
+      "name": "tendon_ring",
+      "role": "crimson_tendon",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.00614873,
+      "rect": [
+        0.851,
+        0.72,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "outer_ring",
+      "role": "antique_brass",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.00398563,
+      "rect": [
+        0.386,
+        0.72,
+        0.525,
+        0.988
+      ]
+    },
+    {
+      "name": "mid_ring",
+      "role": "antique_brass",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.00135846,
+      "rect": [
+        0.541,
+        0.72,
+        0.68,
+        0.988
+      ]
+    },
+    {
+      "name": "spoke_0",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.012,
+        0.335,
+        0.108,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_1",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.122,
+        0.335,
+        0.218,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_2",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.232,
+        0.335,
+        0.328,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_3",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.342,
+        0.335,
+        0.438,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_4",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.452,
+        0.335,
+        0.548,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_5",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.562,
+        0.335,
+        0.658,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_6",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.672,
+        0.335,
+        0.768,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_7",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.782,
+        0.335,
+        0.878,
+        0.415
+      ]
+    },
+    {
+      "name": "spoke_8",
+      "role": "antique_brass",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0003412,
+      "rect": [
+        0.892,
+        0.335,
+        0.988,
+        0.415
+      ]
+    },
+    {
+      "name": "arm_0",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.012,
+        0.56,
+        0.108,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_0",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.012,
+        0.165,
+        0.0805,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_1",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.0945,
+        0.165,
+        0.163,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_2",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.177,
+        0.165,
+        0.2455,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_3",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.2595,
+        0.165,
+        0.328,
+        0.23
+      ]
+    },
+    {
+      "name": "orb_0",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.012,
+        0.43,
+        0.108,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.0
+      }
+    },
+    {
+      "name": "arm_1",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.122,
+        0.56,
+        0.218,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_4",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.342,
+        0.165,
+        0.4105,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_5",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.4245,
+        0.165,
+        0.493,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_6",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.507,
+        0.165,
+        0.5755,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_7",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.5895,
+        0.165,
+        0.658,
+        0.23
+      ]
+    },
+    {
+      "name": "orb_1",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.122,
+        0.43,
+        0.218,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.1111111111111111
+      }
+    },
+    {
+      "name": "arm_2",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.232,
+        0.56,
+        0.328,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_8",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.672,
+        0.165,
+        0.7405,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_9",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.7545,
+        0.165,
+        0.823,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_10",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.837,
+        0.165,
+        0.9055,
+        0.23
+      ]
+    },
+    {
+      "name": "finger_11",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.9195,
+        0.165,
+        0.988,
+        0.23
+      ]
+    },
+    {
+      "name": "orb_2",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.232,
+        0.43,
+        0.328,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.2222222222222222
+      }
+    },
+    {
+      "name": "arm_3",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.342,
+        0.56,
+        0.438,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_12",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.012,
+        0.088,
+        0.0805,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_13",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.0945,
+        0.088,
+        0.163,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_14",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.177,
+        0.088,
+        0.2455,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_15",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.2595,
+        0.088,
+        0.328,
+        0.15
+      ]
+    },
+    {
+      "name": "orb_3",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.342,
+        0.43,
+        0.438,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.3333333333333333
+      }
+    },
+    {
+      "name": "arm_4",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.452,
+        0.56,
+        0.548,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_16",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.342,
+        0.088,
+        0.4105,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_17",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.4245,
+        0.088,
+        0.493,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_18",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.507,
+        0.088,
+        0.5755,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_19",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.5895,
+        0.088,
+        0.658,
+        0.15
+      ]
+    },
+    {
+      "name": "orb_4",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.452,
+        0.43,
+        0.548,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.4444444444444444
+      }
+    },
+    {
+      "name": "arm_5",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.562,
+        0.56,
+        0.658,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_20",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.672,
+        0.088,
+        0.7405,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_21",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.7545,
+        0.088,
+        0.823,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_22",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.837,
+        0.088,
+        0.9055,
+        0.15
+      ]
+    },
+    {
+      "name": "finger_23",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.9195,
+        0.088,
+        0.988,
+        0.15
+      ]
+    },
+    {
+      "name": "orb_5",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.562,
+        0.43,
+        0.658,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.5555555555555556
+      }
+    },
+    {
+      "name": "arm_6",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.672,
+        0.56,
+        0.768,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_24",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.0805,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_25",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.0945,
+        0.012,
+        0.163,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_26",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.177,
+        0.012,
+        0.2455,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_27",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.2595,
+        0.012,
+        0.328,
+        0.073
+      ]
+    },
+    {
+      "name": "orb_6",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.672,
+        0.43,
+        0.768,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.6666666666666666
+      }
+    },
+    {
+      "name": "arm_7",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.782,
+        0.56,
+        0.878,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_28",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.342,
+        0.012,
+        0.4105,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_29",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.4245,
+        0.012,
+        0.493,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_30",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.507,
+        0.012,
+        0.5755,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_31",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.5895,
+        0.012,
+        0.658,
+        0.073
+      ]
+    },
+    {
+      "name": "orb_7",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.782,
+        0.43,
+        0.878,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.7777777777777778
+      }
+    },
+    {
+      "name": "arm_8",
+      "role": "veined_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00099751,
+      "rect": [
+        0.892,
+        0.56,
+        0.988,
+        0.704
+      ]
+    },
+    {
+      "name": "finger_32",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.059e-05,
+      "rect": [
+        0.672,
+        0.012,
+        0.7405,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_33",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.136e-05,
+      "rect": [
+        0.7545,
+        0.012,
+        0.823,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_34",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.198e-05,
+      "rect": [
+        0.837,
+        0.012,
+        0.9055,
+        0.073
+      ]
+    },
+    {
+      "name": "finger_35",
+      "role": "veined_flesh",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.01e-06,
+      "rect": [
+        0.9195,
+        0.012,
+        0.988,
+        0.073
+      ]
+    },
+    {
+      "name": "orb_8",
+      "role": "rainbow_orb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015018,
+      "rect": [
+        0.892,
+        0.43,
+        0.988,
+        0.544
+      ],
+      "meta": {
+        "hue_offset": 0.8888888888888888
+      }
+    }
+  ]
+}
