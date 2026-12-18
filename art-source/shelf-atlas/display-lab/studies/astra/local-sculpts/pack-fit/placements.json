@@ -1,0 +1,343 @@
+{
+  "units": "game mm",
+  "origin": "Front panel. X from left, Y down from top. Boxes give x, y, width, height after rotation.",
+  "view": "Eye heights 950 and 1620 above floor. front_1400 measures from bubble front, card_1400 from card face.",
+  "coverage": "Projected rectangle area behind the entire PET silhouette. This is an analytic estimate, not a photometric or game test.",
+  "source": "cabinet-cleanup 5d823224, Claude Split Grins v2b fits and v3 mark placements",
+  "blisters": {
+    "mab": {
+      "figure": "mab_milktooth",
+      "old_logo_box": [
+        82.0,
+        33.5,
+        165.33,
+        46.5
+      ],
+      "logo_box": [
+        11,
+        11,
+        165.33,
+        46.5
+      ],
+      "rotation_deg": 0,
+      "card": [
+        658.67,
+        735
+      ],
+      "depth": 176.34,
+      "base": 123,
+      "hang_slot_bbox": [
+        309.33,
+        15.2,
+        40.0,
+        14.3
+      ],
+      "source_cart_probe": {
+        "probe_px": 7310,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 1926,
+        "behind_plastic_fraction": 0.263,
+        "clear_fraction": 0.737
+      },
+      "predicted": {
+        "front_1400": {
+          "950": {
+            "before_pct": 26.116,
+            "after_pct": 0.0,
+            "after_gap_mm": 15.978
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 76.057
+          }
+        },
+        "card_1400": {
+          "950": {
+            "before_pct": 36.367,
+            "after_pct": 0.0,
+            "after_gap_mm": 5.878
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 76.056
+          }
+        }
+      }
+    },
+    "hushlurk": {
+      "figure": "seam_stalker",
+      "old_logo_box": [
+        82.0,
+        33.5,
+        165.33,
+        46.5
+      ],
+      "logo_box": [
+        11,
+        11,
+        165.33,
+        46.5
+      ],
+      "rotation_deg": 0,
+      "card": [
+        658.67,
+        735
+      ],
+      "depth": 297.68,
+      "base": 158,
+      "hang_slot_bbox": [
+        309.33,
+        15.2,
+        40.0,
+        14.3
+      ],
+      "source_cart_probe": {
+        "probe_px": 4975,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 151,
+        "behind_plastic_fraction": 0.03,
+        "clear_fraction": 0.97
+      },
+      "predicted": {
+        "front_1400": {
+          "950": {
+            "before_pct": 3.133,
+            "after_pct": 0.0,
+            "after_gap_mm": 55.877
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 127.525
+          }
+        },
+        "card_1400": {
+          "950": {
+            "before_pct": 17.554,
+            "after_pct": 0.0,
+            "after_gap_mm": 33.828
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 127.525
+          }
+        }
+      }
+    },
+    "tallowgob": {
+      "figure": "apron_ghoul",
+      "old_logo_box": [
+        38.0,
+        33.5,
+        165.33,
+        46.5
+      ],
+      "logo_box": [
+        601.17,
+        11,
+        46.5,
+        165.33
+      ],
+      "rotation_deg": -90,
+      "card": [
+        658.67,
+        735
+      ],
+      "depth": 279.65,
+      "base": 158,
+      "hang_slot_bbox": [
+        309.33,
+        15.2,
+        40.0,
+        14.3
+      ],
+      "source_cart_probe": {
+        "probe_px": 5116,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 2329,
+        "behind_plastic_fraction": 0.455,
+        "clear_fraction": 0.545
+      },
+      "predicted": {
+        "front_1400": {
+          "950": {
+            "before_pct": 45.219,
+            "after_pct": 0.0,
+            "after_gap_mm": 51.791
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 52.908
+          }
+        },
+        "card_1400": {
+          "950": {
+            "before_pct": 76.103,
+            "after_pct": 0.0,
+            "after_gap_mm": 42.533
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 43.928
+          }
+        }
+      }
+    }
+  },
+  "alternative": {
+    "tallowgob_horizontal": {
+      "figure": "apron_ghoul",
+      "old_logo_box": [
+        38.0,
+        33.5,
+        165.33,
+        46.5
+      ],
+      "logo_box": [
+        12,
+        12,
+        120,
+        33.75
+      ],
+      "rotation_deg": 0,
+      "card": [
+        658.67,
+        735
+      ],
+      "depth": 279.65,
+      "base": 158,
+      "hang_slot_bbox": [
+        309.33,
+        15.2,
+        40.0,
+        14.3
+      ],
+      "source_cart_probe": {
+        "probe_px": 5116,
+        "hidden_px": 0,
+        "hidden_fraction": 0,
+        "behind_plastic_px": 2329,
+        "behind_plastic_fraction": 0.455,
+        "clear_fraction": 0.545
+      },
+      "predicted": {
+        "front_1400": {
+          "950": {
+            "before_pct": 45.219,
+            "after_pct": 0.0,
+            "after_gap_mm": 8.31
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 115.979
+          }
+        },
+        "card_1400": {
+          "950": {
+            "before_pct": 76.103,
+            "after_pct": 14.067,
+            "after_gap_mm": 0
+          },
+          "1620": {
+            "before_pct": 0.0,
+            "after_pct": 0.0,
+            "after_gap_mm": 115.979
+          }
+        }
+      }
+    }
+  },
+  "devoura": {
+    "figure": "maw_maiden",
+    "sha256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+    "carton": [
+      658.67,
+      667,
+      425
+    ],
+    "base": 158,
+    "size": 407,
+    "center_z": -212.5,
+    "center_rule": "Center the rotated mesh bounds in depth only. Leave X at the cabinet center.",
+    "old_logo_box": [
+      197.84,
+      10,
+      263.11,
+      74
+    ],
+    "logo_box": [
+      233.335,
+      10,
+      192,
+      54
+    ],
+    "iris_vertices": 92,
+    "before": {
+      "yaw_rad": -0.296,
+      "window": [
+        114.335,
+        94,
+        430,
+        450
+      ],
+      "clearances_mm": {
+        "left": 14.26,
+        "right": 21.72,
+        "top": 8.0,
+        "bottom": 35.0,
+        "front": 16.2,
+        "back": 16.2
+      },
+      "gold_eye_projection": {
+        "950": {
+          "eye_top_mm": 151.58,
+          "eye_bottom_mm": 160.41,
+          "eye_top_below_cut_mm": 57.58
+        },
+        "1620": {
+          "eye_top_mm": 78.03,
+          "eye_bottom_mm": 89.39,
+          "eye_top_below_cut_mm": -15.97
+        }
+      }
+    },
+    "after": {
+      "yaw_rad": 0,
+      "window": [
+        114.335,
+        74,
+        430,
+        470
+      ],
+      "clearances_mm": {
+        "left": 20.25,
+        "right": 20.25,
+        "top": 28.0,
+        "bottom": 35.0,
+        "front": 17.27,
+        "back": 17.27
+      },
+      "gold_eye_projection": {
+        "950": {
+          "eye_top_mm": 151.45,
+          "eye_bottom_mm": 162.04,
+          "eye_top_below_cut_mm": 77.45
+        },
+        "1620": {
+          "eye_top_mm": 80.23,
+          "eye_bottom_mm": 92.7,
+          "eye_top_below_cut_mm": 6.23
+        }
+      }
+    }
+  }
+}

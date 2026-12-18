@@ -1,0 +1,17 @@
+figure	eye_mm	distance_origin	distance_mm	old_logo_behind_PET_pct	proposed_logo_behind_PET_pct	projected_clearance_mm	print_x_mm	print_y_mm	width_after_rotation_mm	height_after_rotation_mm	rotation_deg	version
+mab	950	front	1400	26.116	0.0	15.978	11	11	165.33	46.5	0	primary
+mab	1620	front	1400	0.0	0.0	76.057	11	11	165.33	46.5	0	primary
+mab	950	card	1400	36.367	0.0	5.878	11	11	165.33	46.5	0	primary
+mab	1620	card	1400	0.0	0.0	76.056	11	11	165.33	46.5	0	primary
+hushlurk	950	front	1400	3.133	0.0	55.877	11	11	165.33	46.5	0	primary
+hushlurk	1620	front	1400	0.0	0.0	127.525	11	11	165.33	46.5	0	primary
+hushlurk	950	card	1400	17.554	0.0	33.828	11	11	165.33	46.5	0	primary
+hushlurk	1620	card	1400	0.0	0.0	127.525	11	11	165.33	46.5	0	primary
+tallowgob	950	front	1400	45.219	0.0	51.791	601.17	11	46.5	165.33	-90	primary
+tallowgob	1620	front	1400	0.0	0.0	52.908	601.17	11	46.5	165.33	-90	primary
+tallowgob	950	card	1400	76.103	0.0	42.533	601.17	11	46.5	165.33	-90	primary
+tallowgob	1620	card	1400	0.0	0.0	43.928	601.17	11	46.5	165.33	-90	primary
+tallowgob_horizontal	950	front	1400	45.219	0.0	8.31	12	12	120	33.75	0	alternative
+tallowgob_horizontal	1620	front	1400	0.0	0.0	115.979	12	12	120	33.75	0	alternative
+tallowgob_horizontal	950	card	1400	76.103	14.067	0	12	12	120	33.75	0	alternative
+tallowgob_horizontal	1620	card	1400	0.0	0.0	115.979	12	12	120	33.75	0	alternative
