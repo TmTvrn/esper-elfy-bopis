@@ -101,6 +101,8 @@ import { sniffleCast } from './sniffle-cast.js'
 import { phialCast } from './phial-cast.js'
 import { mirageleafCast } from './mirageleaf-cast.js'
 import { hypniaLullCast } from './hypnia-lull-cast.js'
+import { sillageCast } from './sillage-cast.js'
+import { dozerCast } from './dozer-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -404,6 +406,8 @@ const molds=Object.freeze({
   phial:phialCast,
   mirageleaf:mirageleafCast,
   hypnia_lull:hypniaLullCast,
+  sillage:sillageCast,
+  dozer:dozerCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

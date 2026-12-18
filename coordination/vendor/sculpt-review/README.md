@@ -26,6 +26,8 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Phial, Mirageleaf and Hypnia Lull](prism-casts.webp) use 5,516 vertices across their three figures. The sleeping figure has a wider foot pad to hold either pose.
 
+[Sillage and Dozer](dream-casts.webp) share the Attic. The tent now leaves room for the orb in the original Dozer sculpt as well. [All five portraits and miniatures](prism-and-dream-stamps.webp).
+
 The original review below accepted eleven of thirteen. Six replaced packed figures, two replaced earlier Cabinet studies and three kept their previous Neon editions.
 
 ## Visual decisions
