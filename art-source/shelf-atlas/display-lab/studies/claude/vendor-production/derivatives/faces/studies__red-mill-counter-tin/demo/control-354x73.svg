@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="354mm" height="73mm" viewBox="0 0 354 73">
+<title>Cinderpip twist demo · 354 × 73 mm · Sprout Riot</title>
+<defs>
+<linearGradient id="ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b43f10"/><stop offset=".55" stop-color="#8a1c0c"/><stop offset="1" stop-color="#540903"/></linearGradient>
+<radialGradient id="glow" cx=".68" cy=".25" r=".55"><stop offset="0" stop-color="#4b4528"/><stop offset=".7" stop-color="#362310"/><stop offset="1" stop-color="#1b0b05"/></radialGradient>
+<linearGradient id="gilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#de8321"/><stop offset=".5" stop-color="#f7d58a"/><stop offset="1" stop-color="#e2a640"/></linearGradient>
+</defs>
+<rect width="354" height="73" fill="#1b0b05"/>
+<rect x="1.5" y="1.5" width="351" height="70" rx="5" fill="none" stroke="url(#gilt)" stroke-width="0.9"/>
+<g><line x1="16.9" y1="35.7" x2="7.0" y2="33.0" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="18.5" y1="31.5" x2="9.2" y2="27.1" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="20.8" y1="27.7" x2="12.5" y2="21.6" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="23.7" y1="24.4" x2="16.8" y2="16.8" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="27.3" y1="21.6" x2="21.8" y2="13.0" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="31.3" y1="19.6" x2="27.5" y2="10.1" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="35.6" y1="18.4" x2="33.7" y2="8.3" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="40.0" y1="18.0" x2="40.0" y2="7.7" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="44.4" y1="18.4" x2="46.3" y2="8.3" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="48.7" y1="19.6" x2="52.5" y2="10.1" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="52.7" y1="21.6" x2="58.2" y2="13.0" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="56.3" y1="24.4" x2="63.2" y2="16.8" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="59.2" y1="27.7" x2="67.5" y2="21.6" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="61.5" y1="31.5" x2="70.8" y2="27.1" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<line x1="63.1" y1="35.7" x2="73.0" y2="33.0" stroke="#de8321" stroke-width="1.4933333333333334" stroke-linecap="round"/><g id="seed">
+<path d="M39.2,25.4 C31.1,29.8 23.4,39.9 25.4,50.5 C27.0,58.2 34.3,62.6 39.2,63.5 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="0.6" transform="rotate(-5 40.0 63.5)"/>
+<path d="M40.8,25.4 C48.9,29.8 56.6,39.9 54.6,50.5 C53.0,58.2 45.7,62.6 40.8,63.5 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="0.6" transform="rotate(5 40.0 63.5)"/>
+<path d="M31.5,36.3 C29.9,42.0 30.3,50.1 33.9,56.2" fill="none" stroke="#de8321" stroke-width="0.6" stroke-linecap="round" opacity=".7"/>
+<path d="M48.5,36.3 C50.1,42.0 49.7,50.1 46.1,56.2" fill="none" stroke="#de8321" stroke-width="0.6" stroke-linecap="round" opacity=".7"/>
+<circle id="seed-hole" cx="40.0" cy="45.0" r="3.0" fill="#1b0b05" stroke="#de8321" stroke-width="0.8"/>
+</g>
+<g id="plume" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40.0,26.2 C37.6,19.7 46.5,16.0 44.9,9.5 C43.2,3.5 35.1,4.7 36.4,10.4 C37.2,14.0 42.0,13.6 41.6,10.4" stroke="#de8321" stroke-width="2.2"/>
+<path d="M40.0,26.2 C37.6,19.7 46.5,16.0 44.9,9.5 C43.2,3.5 35.1,4.7 36.4,10.4 C37.2,14.0 42.0,13.6 41.6,10.4" stroke="#f4c684" stroke-width="0.7" opacity=".85"/>
+<path d="M41.2,26.6 C46.5,22.1 53.4,20.1 54.6,13.6 C55.8,8.3 51.8,5.5 48.9,7.9" stroke="#de8321" stroke-width="1.6"/>
+<path d="M41.2,26.6 C46.5,22.1 53.4,20.1 54.6,13.6 C55.8,8.3 51.8,5.5 48.9,7.9" stroke="#f4c684" stroke-width="0.5" opacity=".85"/>
+<path d="M38.8,26.6 C33.5,22.9 28.7,20.1 28.2,14.4 C27.8,10.4 31.5,8.7 33.5,10.8" stroke="#de8321" stroke-width="1.6"/>
+<path d="M38.8,26.6 C33.5,22.9 28.7,20.1 28.2,14.4 C27.8,10.4 31.5,8.7 33.5,10.8" stroke="#f4c684" stroke-width="0.5" opacity=".85"/>
+</g>
+<circle id="aperture" cx="39.2" cy="9.5" r="1.4" fill="#1b0b05" stroke="#f4c684" stroke-width="0.6"/></g>
+<text x="209.0" y="35.4" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="38.00" fill="#f1e2c4">CINDERPIP</text>
+<rect x="88" y="38.4" width="242" height="1.2" fill="#8a1c0c"/>
+<text x="209.0" y="47.7" text-anchor="middle" font-family="Inter Display" font-weight="500" font-size="8.5" letter-spacing="2.12" fill="#f4c684">HOUSE SPICE</text>
+</svg>
