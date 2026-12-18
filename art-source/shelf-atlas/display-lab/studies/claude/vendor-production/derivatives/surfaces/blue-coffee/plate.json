@@ -1,0 +1,97 @@
+{
+ "slug": "blue-coffee",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "7",
+  "slug": "blue-coffee",
+  "parent": "retail/daily-pour-blue-coffee",
+  "aspect": "1:1",
+  "application": "Under the ring cup",
+  "illustration": "Liquid cobalt forms an annular whirlpool, one cream eddy at the edge releasing a scatter of gold flecks. The middle is a small clean navy circle. The outer edge is the same pine as the coffee rail."
+ },
+ "parent_job": "retail/daily-pour-blue-coffee",
+ "template": "round",
+ "size_mm": [
+  90.0,
+  90.0
+ ],
+ "size_provisional": true,
+ "size_source": "provisional: no parent flat with a usable size (worker B estimate)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/blue-coffee.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/blue-coffee/blue-coffee.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/metadata.json",
+  "metadata_sha256": "8a44fc533cc718de03583c9ed50942fb3f21aba4b7c9d18101a7bad2e9a0cdde",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daily-pour-blue-coffee.png",
+  "input_sha256": "48bda0eccddcde52934d13b9f061b2b565d92ac7a981eb8ef1e38cfae4b670b2",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "our_sha256": "2e7ec6766a5eaf3dcb3a522f0b3ccec11f3de015c4448c1bca189d4366e2e77c",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/blue-coffee/prompt.txt",
+  "prompt_sha256": "cf1171e60773ed47337eee1b28fced22cf857bb4e8202897c68f8e46c1af6395",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nLiquid cobalt forms an annular whirlpool, one cream eddy at the edge releasing a scatter of gold flecks. The middle is a small clean navy circle. The outer edge is the same pine as the coffee rail.\n\nAspect 1:1."
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py blue-coffee   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": null,
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "plate.png": "3 px/mm",
+  "atlas.png": "1024x1024, 10.667 px/mm, faces ['top']",
+  "plate.webp": "transparent perimeter (game_derivative sign)",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art only at source pixels (Astra 23:54-00:00)",
+  "plate-512.webp / plate.webp": "512 and 1024 px WebPs",
+  "plate-1024.webp": "copy of plate.webp (1024 long edge) under an explicit name; plate-512.webp is the 512"
+ },
+ "tool": {
+  "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+  "worker_helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py"
+ },
+ "made": "2026-12-18T00:06:41Z",
+ "textfree": {
+  "file": "plate-textfree.png",
+  "px": [
+   1024,
+   1024
+  ],
+  "crop_px": [
+   0,
+   0,
+   1024,
+   1024
+  ],
+  "note": "master crop [0, 0, 1024, 1024] at source pixels, no resample; circular alpha (round template)",
+  "contents": "Neon art only: no pairing lockup, no lettering, no guides or cut lines"
+ },
+ "worker": "surfaces-B"
+}

@@ -1,0 +1,89 @@
+{
+  "job_id": "studies/red-mill-counter-tin",
+  "vendor_name": "Cinderpip",
+  "cut": "front-225x113",
+  "role": "front art area of the Sprout Riot twist demo: emblem beside CINDERPIP / HOUSE SPICE",
+  "status": "ready",
+  "worker": "N7-D",
+  "size_mm": [
+    225,
+    113
+  ],
+  "units": "mm (SVG viewBox = mm)",
+  "px_per_mm": 4,
+  "outputs": {
+    "svg": {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/demo/front-225x113.svg",
+      "sha256": "bef842e5c225055c241e9a6e224ad37f47524ad52e87c9c1ae3a43e858b6ee76"
+    },
+    "png": {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/demo/front-225x113.png",
+      "px": [
+        900,
+        452
+      ],
+      "sha256": "82424821ced0e8a8f8ca939730b7191c07cd0b60a29dda8931cb66b87995237b"
+    },
+    "webp": {
+      "1024": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/demo/front-225x113-1024.webp",
+        "px": [
+          1024,
+          514
+        ],
+        "sha256": "e277717d85366222d86c1858c9028adb48a39e432cbef8c243cab0944a6c073b"
+      },
+      "512": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/demo/front-225x113-512.webp",
+        "px": [
+          512,
+          257
+        ],
+        "sha256": "f26b6a5a5ec2d048e1fea9979c34816a028f48b64979a7828288b94c6fe575c2"
+      }
+    }
+  },
+  "layout": {
+    "emblem_box_mm": [
+      6.0,
+      8.96,
+      92,
+      92
+    ],
+    "name_font_mm": 22.19,
+    "line_font_mm": 8.1
+  },
+  "price": null,
+  "request": "Astra, issue #1, 00:00: Cinderpip is a free twist demo in Sprout Riot; front art area 225 x 113 mm, control 354 x 73 mm, no price.",
+  "source_reference": {
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+    "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+    "sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+    "note": "vector art from the Cinderpip parts in tools/workers/n7-d/cinderpip.py; no master pixels reused; the master's printed name is not shown"
+  },
+  "full_art": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/face.svg (630 mm tin layout, unchanged)",
+  "palette": {
+    "near_black": "#1b0b05",
+    "umber": "#362310",
+    "olive": "#4b4528",
+    "brick": "#8a1c0c",
+    "brick_dark": "#540903",
+    "ember": "#b43f10",
+    "ochre": "#de8321",
+    "gold": "#e2a640",
+    "ivory": "#f4c684",
+    "paper_ivory": "#f1e2c4"
+  },
+  "fonts": {
+    "name": "Caladea Bold (SIL OFL 1.1)",
+    "line": "Inter Display Medium (SIL OFL 1.1)"
+  },
+  "webp_encoding": "Pillow WebP lossy q92 method 4, long edge 1024 and 512 (derivatives/game/CONVENTIONS.md)",
+  "regenerate": "VP_MASTERS=<checkout of codex/vendor-production @ 3fc7db0> VP_QUEUE=<vendor queue JSON> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip_demo.py",
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip_demo.py",
+    "parts_from": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip.py"
+  },
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "runtime_wired": false
+}

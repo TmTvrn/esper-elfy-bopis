@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="326.00mm" height="336.00mm" viewBox="-13.00 -13.00 326.00 336.00">
+<title>vault-iris · Inside the vault door</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.5"/></pattern><clipPath id="clip-plate"><circle cx="150.0" cy="150.0" r="153.0"/></clipPath></defs>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art"><g clip-path="url(#clip-plate)"><image href="../../../../../neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg" xlink:href="../../../../../neon/vendor-art/surfaces/02-first-play/vault-iris/vault-iris.jpg" x="-3.000" y="-3.000" width="306.000" height="306.000" preserveAspectRatio="xMidYMid slice"/></g></g>
+<g inkscape:groupmode="layer" inkscape:label="pairing" id="layer-pairing"><image href="../../faces/retail__sector-13-puzzle-vault/mark.png" xlink:href="../../faces/retail__sector-13-puzzle-vault/mark.png" x="108.750" y="258.375" width="82.500" height="35.625" preserveAspectRatio="xMidYMid meet"/></g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true"><circle cx="150.0" cy="150.0" r="141.00" fill="none" stroke="#2e3192" stroke-width="0.3" stroke-dasharray="1.5 1.5"/></g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="150.0" cy="150.0" r="150.0" fill="none" stroke="#e4002b" stroke-width="0.5"/></g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true"><text x="0" y="311.00" font-family="Inter, sans-serif" font-size="3.2" fill="#333">vault-iris · Inside the vault door · round · provisional size 300×300 game mm · parent retail/sector-13-puzzle-vault · ready</text></g>
+</svg>

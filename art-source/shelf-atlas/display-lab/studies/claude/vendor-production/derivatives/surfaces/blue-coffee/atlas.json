@@ -1,0 +1,53 @@
+{
+ "status": "ready",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 10.6667,
+ "gutter_px": 8,
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    960,
+    960
+   ],
+   "size_mm": [
+    90.0,
+    90.0
+   ],
+   "uv": [
+    0.0078125,
+    0.0078125,
+    0.9453125,
+    0.9453125
+   ],
+   "uv_gl": [
+    0.0078125,
+    0.0546875,
+    0.9453125,
+    0.9921875
+   ],
+   "source_px": [
+    1024,
+    1024
+   ]
+  }
+ },
+ "game_atlas": false,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "source_px_per_mm": 10.6667,
+ "note": "at or below source resolution (Astra: keep the plate crop at source resolution)",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/blue-coffee/plate.svg",
+  "note": "art and pairing layers rendered at 8.00 px/mm"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "source_note": "source_px is the master crop behind each face; game_atlas true means the atlas holds more px than the source (resampled up for the runtime atlas only; plate-textfree.png keeps the source pixels)"
+}
