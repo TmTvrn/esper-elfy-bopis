@@ -2,7 +2,7 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**204 products · 690 units · $10,171 in play money.** The guide covers 64 stops and 219 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**204 products · 690 units · $10,171 in play money.** The guide covers 65 stops and 220 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
@@ -10,6 +10,7 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
+| [Goo Crew • Black Lagoon](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goo) | 0 | 0 | $0 | 1 | [lagoon-chart.js](../../../art-source/shelf-atlas/display-lab/floor/lagoon-chart.js) · [goo-mix.js](../../../art-source/shelf-atlas/display-lab/floor/goo-mix.js) |
 | [Star Post • Cold Snap](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill) | 11 | 36 | $78 | 0 | [post-stock.js](../../../art-source/shelf-atlas/display-lab/floor/post-stock.js) · [chill-live.js](../../../art-source/shelf-atlas/display-lab/floor/chill-live.js) |
 | [Snack Express • Cold drinks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler) | 17 | 34 | $68 | 0 | [cooler-feature.js](../../../art-source/shelf-atlas/display-lab/floor/cooler-feature.js) · [cooler-live.js](../../../art-source/shelf-atlas/display-lab/floor/cooler-live.js) |
 | [Snack Express • Sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats) | 8 | 31 | $77 | 5 | [treats-feature.js](../../../art-source/shelf-atlas/display-lab/floor/treats-feature.js) · [treats-live.js](../../../art-source/shelf-atlas/display-lab/floor/treats-live.js) |
@@ -100,6 +101,7 @@ Several shelf positions can draw from one supply. These 15 pickup points share 2
 
 ## Try it first
 
+- [Goo Crew • Black Lagoon](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goo) · Open Black Lagoon tin
 - [Snack Express • Sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats) · Drizzle Sunspill / Break the spiral seal / Feed the lime mouth / Open the four-truffle box / Light the Sparktwist flame
 - [Snack Express • Frost chest](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox) · Swirl a little ghost
 - [Splashworks • SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip) · Play the rain song / Stamp Updrop

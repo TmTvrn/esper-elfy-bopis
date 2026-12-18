@@ -11,6 +11,16 @@ const ledger=inventory()
 const {rows,sites,state,groups}=ledger
 const get=id=>rows.find(row=>row.id===id)
 
+test('the separate mixer contributes exactly one free tin to the guide',()=>{
+  const entries=sites.filter(site=>site.demos.includes('Open Black Lagoon tin'))
+  assert.equal(entries.length,1)
+  const [entry]=entries
+  assert.equal(entry.key,'goo')
+  assert.equal(entry.stock.length,0)
+  assert.ok(entry.files.includes('lagoon-chart.js'))
+  assert.ok(entry.files.includes('goo-mix.js'))
+})
+
 test('the ledger has one row per stock pool and links its real data and display modules',()=>{
   assert.equal(rows.length,state.catalog.size)
   assert.deepEqual(new Set(rows.map(r=>r.id)),new Set(state.catalog.keys()))

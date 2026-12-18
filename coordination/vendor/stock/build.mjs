@@ -41,6 +41,10 @@ async function loadModules(){
       const data=live==='chill-live.js'?'post-stock.js':live.replace('-live.js','-feature.js')
       return {run,live,data}
     })
+    // Explore starts this mixer before performances. The hinged tin on
+    // its cradle registers a free demo, separate from the stocked tins.
+    const {gooMix}=await import(file(lab+'floor/goo-mix.js'))
+    modules.unshift({run:gooMix,live:'goo-mix.js',data:'lagoon-chart.js'})
     return {Group,modules,shelfGoods}
   }finally{hooks.deregister()}
 }

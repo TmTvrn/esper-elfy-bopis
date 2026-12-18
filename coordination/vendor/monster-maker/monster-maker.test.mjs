@@ -46,9 +46,19 @@ test('single packages use the actual material layers and keep the six-face print
   for(const [i,p] of packages.entries()){
     assert.equal(p.name,names[i])
     assert.equal(p.children.length,i===0?3:2)
-    assert.deepEqual(bounds(p).getSize(new Vector3()).toArray(),sizes[i])
-    assert.equal(bounds(p).min.y,0)
-    const center=bounds(p).getCenter(new Vector3())
+    // The carton print defines its six faces. Only the front's two
+    // enamel marks extend beyond them. Check their relief separately.
+    const outer=bounds(p)
+    const shell=i===0?bounds(p.getObjectByName('Mutation Station print')):outer
+    assert.deepEqual(shell.getSize(new Vector3()).toArray(),sizes[i])
+    assert.equal(shell.min.y,0)
+    if(i===0){
+      assert.deepEqual(outer.min.toArray(),shell.min.toArray())
+      assert.equal(outer.max.x,shell.max.x)
+      assert.equal(outer.max.y,shell.max.y)
+      near(outer.max.z-shell.max.z,.4216)
+    }
+    const center=shell.getCenter(new Vector3())
     near(center.z,0)
     near(center.x,0)
     assert.ok(p.children.every(m=>m.isMesh&&!m.isInstancedMesh))

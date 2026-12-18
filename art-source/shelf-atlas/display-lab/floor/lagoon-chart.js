@@ -120,7 +120,7 @@ export function lagoonChart(parent,shop,bus,reduced){
   const {x:u,y:h,z:front}=sampleTin
   const slot={u,h,w:.51,height:.286,demo,
     get label(){return target?'Close Black Lagoon tin':'Open Black Lagoon tin'}}
-  const bank={...mixSite,y:0,yaw:0,front,reach:2.34,slots:[slot]}
+  const bank={...mixSite,venue:'goo',y:0,yaw:0,front,reach:2.34,slots:[slot]}
   const stop={name:'Goo Crew • Black Lagoon',x:bank.x+u,y:0,z:bank.z+front+1.79,
     yaw:0,pitch:Math.atan2(h-1.65,1.79)}
   shop?.register(bank,[],()=>{},stop)

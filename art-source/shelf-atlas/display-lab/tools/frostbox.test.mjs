@@ -25,7 +25,9 @@ function load(reduced=false){
   const inputs={scene,bus,shop,reduced,track(){}}
   drinks(inputs)
   const run=desserts(inputs)
-  const root=scene.children[1],sample=root.getObjectByName('Ghost Cream • try a swirl')
+  const root=scene.getObjectByName('Snack Express • Frost chest')
+  assert.ok(root,'Frost chest remains installed alongside the cooler')
+  const sample=root.getObjectByName('Ghost Cream • try a swirl')
   const [,ice,spark]=sample.children
   return {root,sample,ice,spark,run,cart,events,banks}
 }
