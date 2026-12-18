@@ -67,5 +67,22 @@ Each cell gives the share of the probe that is covered: opaque ‖ behind clear 
 
 - **v4 removes every logo overlap.** The v3 header mark sat behind the clear bubble crown from the 950 mm eye: Mab 26–37%, Hushlurk 3–18%, Tallowgob 46–76%, depending on convention. In v4 the corner and edge marks are 0 ‖ 0 under both conventions and from both eyes.
 - **The front-plate name is 0 ‖ 0 everywhere,** for both versions.
-- **No local SVGs to compare.** `studies/astra/local-sculpts/pack-fit/` was not on any fetched branch during this pass, so I could not cross-check against them. Rerun the comparison when they land.
 - **Clearances are unchanged** for the five untouched figures. For Madame Devoura v4 they are in `fit.json`.
+
+## Cross-check against local Astra's dielines
+
+The source is `art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/pack-fit/Dielines/*.svg` and `placements.json`, on codex/vendor-production @ 6d1b0a1. I read them there and did not edit them. Coordinates are origin: top on the front panel; for the carton, the sheet coordinates minus the FRONT panel origin.
+
+| item | ours (v4) | local | delta |
+|---|---|---|---|
+| Mab mark | 11, 11, 165.33 × 46.5, 0° | 11.000, 11.000, 165.330 × 46.500, 0° | < 0.01 mm |
+| Hushlurk mark | 11, 11, 165.33 × 46.5, 0° | 11.000, 11.000, 165.330 × 46.500, 0° | < 0.01 mm |
+| Tallowgob mark | footprint 601.17, 11, 46.5 × 165.33; image 541.75, 70.42 rotate(−90 624.42 93.67) | image 541.755, 70.415, 165.330 × 46.500 rotate(−90 624.420 93.665) | < 0.01 mm |
+| Madame Devoura opening | 114.335, 74, 430 × 470, r 12 | 114.34, 74, 430 × 470 (sheet 554.34, 539 − front 440, 465), r 12 | < 0.01 mm |
+| Madame Devoura mark | 233.335, 10, 192 × 54 | 233.335, 10, 192 × 54 (sheet 673.335, 475 − front 440, 465) | < 0.01 mm |
+| Devoura window side / head clearance | 20.25 / 20.25; 28 (measured in our render) | 20.25 / 20.25; 28 (README table) | < 0.01 mm |
+| Devoura iris clearance at the 1620 eye | 6.23 mm (our vertex-colour projection) | 6.23 mm (README) | < 0.01 mm |
+
+- **Every delta is under 1 mm.** Everything matches to rounding, so nothing in ours needed fixing.
+- **Tallowgob:** ours is the vertical primary, as local recommends. Local's alternate `tallowgob-horizontal-blister.svg` (120 × 33.75 at 12, 12) still sits 14.07% behind PET from 1400 mm in front of the card, so it is not used.
+- **Coverage matches local's prediction.** Local's analytic estimate (`placements.json`) gives the same before-values as our pixel masks: Mab 26.1 / 36.4%, Hushlurk 3.1 / 17.6%, Tallowgob 45.2 / 76.1%, from the bubble front / from the card at 950 mm. Both give 0% after the move.
