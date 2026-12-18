@@ -1,0 +1,96 @@
+{
+  "id": "saint_rime_3d",
+  "name": "Elder Rime",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "bopis": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "sparky": "1dd77aad23fea1ed9ddec803657d06332779880f",
+  "nodes": [
+    {
+      "name": "saint_rime_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "saint_rime_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.499984740745262,
+      0,
+      -0.35792107913449506
+    ],
+    "max": [
+      0.500015259254738,
+      0.8486892300180059,
+      0.35792107913449506
+    ],
+    "dimensions": [
+      1,
+      0.8486892300180059,
+      0.7158421582689901
+    ]
+  },
+  "sourcePose": {
+    "sq": 1,
+    "shift": [
+      0,
+      0
+    ],
+    "phi": 1.2622064772118446,
+    "flare": 0.35,
+    "spire": 1,
+    "fringe": {
+      "t": 0,
+      "amp": 1
+    },
+    "hang": [
+      0.1291240963619141,
+      0,
+      0.1
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -45.69652481844144,
+      -5.858754007462467,
+      -32.06751655959175
+    ],
+    "hi": [
+      40.9320430347781,
+      67.66199672657173,
+      29.946103869803782
+    ],
+    "origin": [
+      -2.382240891831671,
+      -5.858754007462467,
+      -1.060706344893985
+    ],
+    "scale": 86.62856785321954
+  },
+  "original": {
+    "sha256": "695f501c4edcd5cd2346711df6b90b7d2d853259d39adb0648957e6ad8603f32",
+    "bytes": 116944,
+    "vertices": 6598,
+    "triangles": 6102,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "c9aaaaabd3caede5ca4ac2d34ac41249b2bc59c3b0f3c8b8c4cc1df952e9550d",
+    "bytes": 237644,
+    "vertices": 13497,
+    "triangles": 12415,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "685a324820e01870d2fb6a66914553857129dcb58a5199f0827dfa7412d6d0a1",
+    "bytes": 177344,
+    "vertices": 10067,
+    "triangles": 9226
+  },
+  "motion": "Keep all four faces on the drum. The original turns the body and moves the hanging ornaments, fringe and spire. In this static pose the lamps and fringe travel with the drum. Turning the whole figure exposes each expression.",
+  "patch": "The four porcelain faces use finer samples of their original paint. The selector requires the original 130-face masks so it skips the lamps sharing the same group numbers. The shelf tier reduces sampling density on the expressions. The drum, threads, legs and fringe are unchanged."
+}
