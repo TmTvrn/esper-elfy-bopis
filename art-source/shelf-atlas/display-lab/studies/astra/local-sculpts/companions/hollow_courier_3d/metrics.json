@@ -1,0 +1,68 @@
+{
+  "id": "hollow_courier_3d",
+  "name": "The Hollow Courier",
+  "family": "lantern",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "hollow_courier_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "hollow_courier_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.2620319223609119,
+      0.0,
+      -0.2543412579729606
+    ],
+    "max": [
+      0.2620319223609119,
+      1.0,
+      0.2543412579729606
+    ],
+    "dimensions": [
+      0.5240638447218238,
+      1.0,
+      0.5086825159459212
+    ]
+  },
+  "sites": [
+    {
+      "key": "curios",
+      "name": "Curio Club",
+      "level": 1,
+      "department": "20",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.53
+    }
+  ],
+  "original": {
+    "sha256": "dc86387dd48589c62c08a5dc9dbff6076c194076499385b20a13ab35733545a2",
+    "bytes": 57380,
+    "triangles": 3026,
+    "vertices": 3172,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "f2a2fd03c6eb4ecd6ca7af16619c8a8d78cd3079dca7cfa0a1ef9b5d685c6302",
+    "bytes": 74388,
+    "triangles": 4058,
+    "vertices": 4074,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "f2a2fd03c6eb4ecd6ca7af16619c8a8d78cd3079dca7cfa0a1ef9b5d685c6302",
+    "bytes": 74388,
+    "triangles": 4058,
+    "vertices": 4074,
+    "shellTriangles": 0
+  },
+  "shared": true
+}

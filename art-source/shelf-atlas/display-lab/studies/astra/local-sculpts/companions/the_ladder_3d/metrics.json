@@ -1,0 +1,68 @@
+{
+  "id": "the_ladder_3d",
+  "name": "The Ladder",
+  "family": "lantern",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "the_ladder_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "the_ladder_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4010132145146031,
+      0.0,
+      -0.3184606463820307
+    ],
+    "max": [
+      0.4010132145146031,
+      1.0,
+      0.3184606463820307
+    ],
+    "dimensions": [
+      0.8020264290292062,
+      1.0,
+      0.6369212927640614
+    ]
+  },
+  "sites": [
+    {
+      "key": "crane",
+      "name": "Bolt Crew • Crane kits",
+      "level": 0,
+      "department": "22",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.573
+    }
+  ],
+  "original": {
+    "sha256": "fbd2388ee089765f288a08596ad134a543852c8fdade10565e738b0da7509f8c",
+    "bytes": 173384,
+    "triangles": 9294,
+    "vertices": 9705,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "ab385dfdf0bed4f124fb30c973f56423473b32e7e9b48db180975430ba192841",
+    "bytes": 186296,
+    "triangles": 10105,
+    "vertices": 10376,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "ab385dfdf0bed4f124fb30c973f56423473b32e7e9b48db180975430ba192841",
+    "bytes": 186296,
+    "triangles": 10105,
+    "vertices": 10376,
+    "shellTriangles": 0
+  },
+  "shared": true
+}

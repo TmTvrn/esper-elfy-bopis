@@ -1,0 +1,90 @@
+{
+  "id": "brood_heart_3d",
+  "name": "The Brood Heart",
+  "family": "hollow",
+  "pack": "attic",
+  "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c",
+  "sourcePose": {
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -65.72443225621646,
+      1.3748929451393224,
+      -45.704340128409115
+    ],
+    "hi": [
+      65.7336431414408,
+      163.81528092343487,
+      57.422701303306795
+    ],
+    "origin": [
+      0.00460544261216711,
+      1.3748929451393224,
+      5.85918058744884
+    ],
+    "scale": 162.44038797829555
+  },
+  "nodes": [
+    {
+      "name": "brood_heart_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "brood_heart_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.40464491714224676,
+      0,
+      -0.3174230170598468
+    ],
+    "max": [
+      0.40464491714224676,
+      1,
+      0.3174230170598468
+    ],
+    "dimensions": [
+      0.8092898342844935,
+      1,
+      0.6348460341196936
+    ]
+  },
+  "sites": [
+    {
+      "key": "nursery",
+      "name": "Hatchwood • The night nursery",
+      "level": 2,
+      "department": "23",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.683
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "999f6905f1fba9e23685d916834f04a175a73eda395e6331f9543d3493f89720",
+    "bytes": 610156,
+    "vertices": 31871,
+    "triangles": 37756,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "0cbeaffa65d3c30864f05738ff0f43d75beb6fa81be79dd0dfdb9d41fad94d6b",
+    "bytes": 615264,
+    "vertices": 32166,
+    "triangles": 38013,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "e98b9d79d45062371313a221fd0960ec063ac2fba079b0f539a27fca22af31f6",
+    "bytes": 614488,
+    "vertices": 32122,
+    "triangles": 37972,
+    "shellTriangles": 0
+  }
+}
