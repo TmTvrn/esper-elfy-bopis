@@ -10,12 +10,12 @@
     1254
   ],
   "output_size": [
-    410,
-    72
+    436,
+    75
   ],
   "alpha": true,
   "crop_quad": null,
-  "method": "derived from face.png (crop [12, 8, 438, 80]); alpha keyed (lum, {'t0': 80, 't1': 130, 'dark': True, 'min_area': 60})",
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t); alpha keyed (lum, {'t0': 80, 't1': 130, 'dark': True, 'min_area': 60}); orange splash and red seed edges dropped (saturation above 110 and value above 100; the black letters stay)",
   "placement": {
     "board": "vendors",
     "note": null,
@@ -24,13 +24,17 @@
   "status": "ready",
   "worker": "N7-D",
   "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
-  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
-  "face": "BRIGHTSEED wordmark",
-  "derived_from": "face.png",
-  "crop_in_source_output": [
-    12,
-    8,
-    438,
-    80
-  ]
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/fix_brightseed_mark.py",
+  "face": "BRIGHTSEED wordmark (own wider unwrap, 66 deg, so the final D is whole)",
+  "unwrap": {
+    "cx": 612,
+    "R": 222,
+    "b": 4,
+    "deg": 66,
+    "band": [
+      588,
+      668
+    ]
+  },
+  "revision": "Re-extracted with its own 66 deg unwrap of the master (band 588-668 px) so the final D of BRIGHTSEED is whole; the 58 deg face unwrap clipped it. Bright splash bits dropped. face.png is unchanged."
 }
