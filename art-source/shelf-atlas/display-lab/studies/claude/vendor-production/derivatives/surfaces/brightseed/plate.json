@@ -1,0 +1,102 @@
+{
+ "slug": "brightseed",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "4",
+  "slug": "brightseed",
+  "parent": "retail/wildcell-brightseed",
+  "aspect": "1:1",
+  "application": "Mixer bottle medallion",
+  "illustration": "Cut through one plump ruby seed to reveal its tart crystalline pith. Imagine translucent garnet glass over a gold field with a single ruby drop about to fall. Keep the contour bold at the size of a thumbnail."
+ },
+ "parent_job": "retail/wildcell-brightseed",
+ "template": "round",
+ "size_mm": [
+  52.0,
+  52.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__wildcell-brightseed (dieline.json:circ, dieline.json:h, dieline.json:dia)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc",
+  "sha256": "ab6ba05f67e12a3d99112ab38809bce4ab899445c5b55f181f43cf869f9c42c8",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  918,
+  918
+ ],
+ "px_per_mm": [
+  17.6538,
+  17.6538
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  918,
+  918
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (17.655 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/metadata.json",
+  "metadata_sha256": "4385c0bedbdeaa25da7ecf6fbc3ad93e06be4af438f1e33bc1e1a547c113ccaf",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
+  "input_sha256": "84ea57a0cf70d2e2ba4954a27920fa84cc7ac9f8bfd9cd9209ae0123934795a7",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "ab6ba05f67e12a3d99112ab38809bce4ab899445c5b55f181f43cf869f9c42c8",
+  "our_sha256": "ab6ba05f67e12a3d99112ab38809bce4ab899445c5b55f181f43cf869f9c42c8",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/prompt.txt",
+  "prompt_sha256": "4b744a607521dc8622fefda6e5bcb702b93e4e21169be54e68527ef4571a06b4",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nCut through one plump ruby seed to reveal its tart crystalline pith. Imagine translucent garnet glass over a gold field with a single ruby drop about to fall. Keep the contour bold at the size of a thumbnail.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py brightseed --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg --branch neon/vendor-art --commit e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark.png",
+  "sha256": "5333e78f04c6096ca0302449017bb63ca6512823abbb031ea252d61865f4ebd3",
+  "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 19.385 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "918x918 px at source resolution (trim rendered at the master resolution on the plate (17.655 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:12:21Z",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/brightseed/master-uncut.jpg",
+  "sha256": "ab6ba05f67e12a3d99112ab38809bce4ab899445c5b55f181f43cf869f9c42c8",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
+ }
+}

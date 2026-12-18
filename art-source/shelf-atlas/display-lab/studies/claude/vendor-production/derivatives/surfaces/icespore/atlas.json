@@ -32,6 +32,13 @@
    ]
   }
  },
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "source_px_per_mm": 8.127,
+ "note": "upscaled beyond the master for the 1024 game texture; the source-resolution atlas is atlas.png",
  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
  "source": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/icespore/plate.svg",

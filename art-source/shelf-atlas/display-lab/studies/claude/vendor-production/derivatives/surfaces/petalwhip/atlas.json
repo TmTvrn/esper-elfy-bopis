@@ -4,7 +4,7 @@
   1024,
   1024
  ],
- "px_per_mm": 4.1667,
+ "px_per_mm": 4.7547,
  "gutter_px": 8,
  "faces": {
   "top": {
@@ -15,8 +15,8 @@
     1008
    ],
    "size_mm": [
-    241.92,
-    241.92
+    212.0,
+    212.0
    ],
    "uv": [
     0.0078125,
@@ -32,6 +32,13 @@
    ]
   }
  },
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "source_px_per_mm": 6.0235,
+ "note": "upscaled beyond the master for the 1024 game texture; the source-resolution atlas is atlas.png",
  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
  "source": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/petalwhip/plate.svg",

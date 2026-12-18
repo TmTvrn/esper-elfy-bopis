@@ -97,7 +97,8 @@
   "plate-textfree.png": "art and cut only, no lockup or lettering",
   "plate.png / plate-textfree.png": "1301x650 px at source resolution (trim rendered at the master resolution on the plate (3.613 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
   "plate-preview.png": "3 px/mm preview with guides, cuts and info",
-  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut.jpg": "byte-identical copy of the uncut master"
  },
  "tool": {
   "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
@@ -118,5 +119,10 @@
    1344,
    756
   ]
+ },
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/riot-liner/master-uncut.jpg",
+  "sha256": "3679429bde77a7c657e7075628cdd8f394c1ce26d50a43cf07f948c596bc8392",
+  "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

@@ -1,0 +1,21 @@
+{
+  "job_id": "signs/six-spoons",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/signs/six-spoons/proof.jpg",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/six-spoons/sipfruit.png",
+    "branch": "codex/vendor-production",
+    "commit": "6f983135",
+    "ref": "codex/vendor-production@6f983135:art-source/shelf-atlas/display-lab/studies/astra/production/six-spoons/sipfruit.png",
+    "sha256": "9279c5f0c5003c99fe7360c61cd01b53de06b15ce6291faa0200cc5dae918961",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "prompt": "codex/vendor-production@6f983135:art-source/shelf-atlas/display-lab/studies/astra/production/six-spoons/sipfruit.txt",
+    "record": "codex/vendor-production@6f983135:art-source/shelf-atlas/display-lab/studies/astra/production/six-spoons/sipfruit.json",
+    "parent_job": "retail/bluebellion-kiosk"
+  },
+  "contents": "wordmark in colour and gray on light, dark and #073d44, then 96 px tall in colour and gray on light and dark",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/six-spoons/six_spoons.py",
+  "regenerate": "git fetch origin codex/vendor-production && python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/six-spoons/six_spoons.py"
+}
