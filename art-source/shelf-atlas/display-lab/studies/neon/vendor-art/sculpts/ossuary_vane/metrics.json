@@ -1,0 +1,813 @@
+{
+  "asset": "ossuary_vane",
+  "display_name": "Ossuary Vane",
+  "gallery_source": 473,
+  "category": "Heroes",
+  "home": "heroes",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.539,
+  "glass_nodes": 0,
+  "model": "ossuary_vane",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "ossuary_vane",
+  "expected_assemblies": 1,
+  "triangles": 2208,
+  "raw_gltf_vertices": 3963,
+  "welded_1e5_vertices": 1202,
+  "welded_1e5_connected_shells": 49,
+  "materials": 1,
+  "material_names": [
+    "M_OssuaryVane"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "ossuary_vane",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.342151,
+    -0.150055,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.342151,
+    0.150055,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.684303,
+    0.30011,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1202,
+    "welded_shells": 49,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.898309,
+    "min_dot_corner": 0.694886,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3066380,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ossuary_vane/ossuary_vane.glb",
+      "  2208 triangles, 3963 positions, 3963 normals, 3963 UV0",
+      "  Mesh-local XYZ [-0.342151, 0, -0.150055] to [0.342151, 1, 0.150055], size [0.684303, 1, 0.30011]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS ossuary_vane 2208 triangles 49 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 5180,
+    "new_triangles": 2208,
+    "triangle_reduction_pct": 57.37,
+    "original_dims_blender_xyz": [
+      0.6787,
+      0.2819,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.684303,
+      0.30011,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_core",
+      "role": "dark_teal_sinew",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0064623,
+      "rect": [
+        0.536,
+        0.72,
+        0.77,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cuirass_front",
+      "role": "bone_cuirass",
+      "verts": 40,
+      "tris": 76,
+      "vol": 0.00204215,
+      "rect": [
+        0.256,
+        0.72,
+        0.52,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "ab_spine_guard",
+      "role": "bone_plate",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00051189,
+      "rect": [
+        0.8048,
+        0.165,
+        0.8889,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "back_ossuary_pack",
+      "role": "bone_plate",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00216169,
+      "rect": [
+        0.786,
+        0.72,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_head",
+      "role": "bone_helm",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00143192,
+      "rect": [
+        0.012,
+        0.72,
+        0.24,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_crown_fin",
+      "role": "bone_gold_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.672e-05,
+      "rect": [
+        0.57886,
+        0.012,
+        0.70457,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_horn_r",
+      "role": "bone_gold_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.172e-05,
+      "rect": [
+        0.72057,
+        0.012,
+        0.84629,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "helm_horn_l",
+      "role": "bone_gold_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.176e-05,
+      "rect": [
+        0.86229,
+        0.012,
+        0.988,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pauldron_r",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00089968,
+      "rect": [
+        0.012,
+        0.49,
+        0.12,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "pauldron_l",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00089968,
+      "rect": [
+        0.136,
+        0.49,
+        0.244,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "dark_teal_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00061967,
+      "rect": [
+        0.012,
+        0.305,
+        0.0961,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r_vambrace",
+      "role": "bone_gold_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00066431,
+      "rect": [
+        0.1111,
+        0.305,
+        0.1952,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "dark_teal_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.79e-05,
+      "rect": [
+        0.8048,
+        0.088,
+        0.8889,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_0",
+      "role": "bone_plate",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.3e-06,
+      "rect": [
+        0.012,
+        0.012,
+        0.13771,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_1",
+      "role": "bone_plate",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.65e-06,
+      "rect": [
+        0.15371,
+        0.012,
+        0.27943,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_2",
+      "role": "bone_plate",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.97e-06,
+      "rect": [
+        0.29543,
+        0.012,
+        0.42114,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "claw_3",
+      "role": "bone_plate",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.24e-06,
+      "rect": [
+        0.43714,
+        0.012,
+        0.56286,
+        0.072
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "dark_teal_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00051877,
+      "rect": [
+        0.2102,
+        0.305,
+        0.2943,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l_vambrace",
+      "role": "bone_gold_armor",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00055755,
+      "rect": [
+        0.3093,
+        0.305,
+        0.3934,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l_fist",
+      "role": "bone_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00011354,
+      "rect": [
+        0.9039,
+        0.088,
+        0.988,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_front_c",
+      "role": "bone_gold_armor",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00045883,
+      "rect": [
+        0.508,
+        0.49,
+        0.616,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_r",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00082379,
+      "rect": [
+        0.26,
+        0.49,
+        0.368,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_l",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00082379,
+      "rect": [
+        0.384,
+        0.49,
+        0.492,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "tasset_back",
+      "role": "bone_plate",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004771,
+      "rect": [
+        0.632,
+        0.49,
+        0.74,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_r",
+      "role": "dark_teal_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00146941,
+      "rect": [
+        0.4084,
+        0.305,
+        0.4925,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_plate_r",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001648,
+      "rect": [
+        0.6066,
+        0.305,
+        0.6907,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "greave_r",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00128983,
+      "rect": [
+        0.756,
+        0.49,
+        0.864,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_l",
+      "role": "dark_teal_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00146941,
+      "rect": [
+        0.5075,
+        0.305,
+        0.5916,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "thigh_plate_l",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00016481,
+      "rect": [
+        0.7057,
+        0.305,
+        0.7898,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "greave_l",
+      "role": "bone_gold_armor",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.00128983,
+      "rect": [
+        0.88,
+        0.49,
+        0.988,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_0",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.000171,
+      "rect": [
+        0.012,
+        0.165,
+        0.0961,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_0",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.012,
+        0.088,
+        0.0961,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_1",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00018053,
+      "rect": [
+        0.1111,
+        0.165,
+        0.1952,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_1",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.1111,
+        0.088,
+        0.1952,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_2",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00019174,
+      "rect": [
+        0.2102,
+        0.165,
+        0.2943,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_2",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.2102,
+        0.088,
+        0.2943,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_3",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00020295,
+      "rect": [
+        0.3093,
+        0.165,
+        0.3934,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_3",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.3093,
+        0.088,
+        0.3934,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_4",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00021417,
+      "rect": [
+        0.4084,
+        0.165,
+        0.4925,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_4",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.4084,
+        0.088,
+        0.4925,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_5",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00022089,
+      "rect": [
+        0.5075,
+        0.165,
+        0.5916,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_5",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.5075,
+        0.088,
+        0.5916,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_6",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00022145,
+      "rect": [
+        0.6066,
+        0.165,
+        0.6907,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_6",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.6066,
+        0.088,
+        0.6907,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_sword_7",
+      "role": "spine_sword",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00021304,
+      "rect": [
+        0.7057,
+        0.165,
+        0.7898,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "vane_guard_7",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.579e-05,
+      "rect": [
+        0.7057,
+        0.088,
+        0.7898,
+        0.149
+      ],
+      "meta": {}
+    },
+    {
+      "name": "great_blade",
+      "role": "bone_plate",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001978,
+      "rect": [
+        0.8048,
+        0.305,
+        0.8889,
+        0.474
+      ],
+      "meta": {}
+    },
+    {
+      "name": "great_guard",
+      "role": "bone_gold_armor",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00010884,
+      "rect": [
+        0.9039,
+        0.165,
+        0.988,
+        0.289
+      ],
+      "meta": {}
+    },
+    {
+      "name": "great_hilt",
+      "role": "spine_sword",
+      "verts": 32,
+      "tris": 60,
+      "vol": 8.232e-05,
+      "rect": [
+        0.9039,
+        0.305,
+        0.988,
+        0.474
+      ],
+      "meta": {}
+    }
+  ]
+}
