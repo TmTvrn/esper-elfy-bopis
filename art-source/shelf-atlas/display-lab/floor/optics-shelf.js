@@ -47,7 +47,7 @@ export function prismScope({box,put,ball,logo,figure,art,label,rotor}){
   disc(sun,1.407,.067,.541,.034,plum)
   disc(sun,1.407,.094,.487,.034,teal)
   disc(sun,1.407,.115,.45,.016,ink)
-  figure('wheelward',sun,.886,.364,1.022,-.578)
+  figure('wheelward',sun,.886,.364,1.022,-.286)
   figure('vitreel',iris,.886,.368,1.044,-.404)
   figure('mirageleaf',leaf,.886,.364,.891,-.363)
   logo('optics',-1.789,2.333,.409,2.273,.728)
