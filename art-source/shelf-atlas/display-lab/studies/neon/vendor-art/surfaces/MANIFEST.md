@@ -1,8 +1,8 @@
-# Neon Vendor-Art Surface Masters Manifest (`63 / 63` Complete)
+# Neon Vendor-Art Surface Masters Manifest (`81 / 81` Complete)
 
 - **Branch:** `neon/vendor-art`
 - **Generator:** `generate_image` (Nano Banana 3 — untouched native JPEGs: `1024×1024` for `1:1`, `1344×756` (`16:9`) composed cleanly inside central `2:1` band for `2:1`)
-- **Total Surface Masters:** `63` across `7` waves (`01-night-market` through `07-luna-line`)
+- **Total Surface Masters:** `81` across `9` waves (`01-night-market` through `09-keepers`)
 
 ## Wave `01-night-market` (`9 / 9`)
 
@@ -101,3 +101,31 @@
 | L7 | `steam-garden` | `visit/guest` | Pearl Pond · the singing springs | `2:1` / `16:9` | `1344×756` | `d08ffd6c80f5` | `a1faba8eb323` |
 | L8 | `crew-eclipse` | `visit/lounge` | Comet Café · off the clock | `2:1` / `16:9` | `1344×756` | `c666db60b317` | `d7fed9543fb5` |
 | L9 | `ropeway` | `visit/receiving` | Receiving · parcel skyway | `2:1` / `16:9` | `1344×756` | `a6548e3641c5` | `d9de5c4f17cd` |
+
+## Wave `08-finders` (`9 / 9`)
+
+| Lane | Slug | Parent | Application | Req / Native | Pixels | Output SHA256 (12) | Input SHA256 (12) |
+|---:|---|---|---|---|---|---|---|
+| L1 | `night-sweep` | `toys/ghoul-patrol-searchlight` | The missing glow · search panel | `2:1` / `16:9` | `1344×756` | `5ad8cd35d86e` | `1c26a00d89b5` |
+| L2 | `coil-tide` | `toys/mondomold-spiral-mold` | Low tide at the moldworks · search panel | `2:1` / `16:9` | `1344×756` | `dfe29894271e` | `8283852d7c59` |
+| L3 | `ember-run` | `toys/night-owl-veyr-scout` | The amber switchback · search panel | `2:1` / `16:9` | `1344×756` | `dbae1bdec296` | `d18138042e32` |
+| L4 | `rain-vault` | `toys/earth-love-rootlight` | The rain vault · search panel | `2:1` / `16:9` | `1344×756` | `e9c38f8e3f70` | `3adab4a3b494` |
+| L5 | `glass-waltz` | `toys/kiln-and-line-light-tiles` | The glass waltz · search panel | `2:1` / `16:9` | `1344×756` | `57ed1f5e9375` | `9fab5c5b7a4b` |
+| L6 | `lint-lift` | `toys/fuzzy-theory-plush-and-clip` | Between two blankets · search panel | `2:1` / `16:9` | `1344×756` | `922e0074b68b` | `652485c60e42` |
+| L7 | `jelly-parade` | `toys/parasite-picnic-pack-comparison` | The long lunch · search panel | `2:1` / `16:9` | `1344×756` | `a63cb9544bf7` | `1dd1606623f1` |
+| L8 | `basalt-lock` | `toys/bedrock-structural-bridge` | The moving mountain · search panel | `2:1` / `16:9` | `1344×756` | `f70e820f92bc` | `116dc34fd4a8` |
+| L9 | `turn-gate` | `toys/renewal-portal` | A minute out of phase · search panel | `2:1` / `16:9` | `1344×756` | `ea1cc97d54e6` | `704e9b67d661` |
+
+## Wave `09-keepers` (`9 / 9`)
+
+| Lane | Slug | Parent | Application | Req / Native | Pixels | Output SHA256 (12) | Input SHA256 (12) |
+|---:|---|---|---|---|---|---|---|
+| L1 | `bell-wisp` | `toys/ghoul-patrol-searchlight` | The missing glow · finder token | `1:1` / `1:1` | `1024×1024` | `711bc9c20621` | `1c26a00d89b5` |
+| L2 | `coil-stalk` | `toys/mondomold-spiral-mold` | Low tide at the moldworks · finder token | `1:1` / `1:1` | `1024×1024` | `1dcc90d0f702` | `8283852d7c59` |
+| L3 | `veyr-spoke` | `toys/night-owl-veyr-scout` | The amber switchback · finder token | `1:1` / `1:1` | `1024×1024` | `b5b2a9cad772` | `d18138042e32` |
+| L4 | `fork-flask` | `toys/earth-love-rootlight` | The rain vault · finder token | `1:1` / `1:1` | `1024×1024` | `c5807a3c8815` | `3adab4a3b494` |
+| L5 | `ruby-inlay` | `toys/kiln-and-line-light-tiles` | The glass waltz · finder token | `1:1` / `1:1` | `1024×1024` | `6e498520f0df` | `9fab5c5b7a4b` |
+| L6 | `tiny-clasp` | `toys/fuzzy-theory-plush-and-clip` | Between two blankets · finder token | `1:1` / `1:1` | `1024×1024` | `7b2d6d7628db` | `652485c60e42` |
+| L7 | `parade-prize` | `toys/parasite-picnic-pack-comparison` | The long lunch · finder token | `1:1` / `1:1` | `1024×1024` | `aa04ff90bdf1` | `1dd1606623f1` |
+| L8 | `red-girder` | `toys/bedrock-structural-bridge` | The moving mountain · finder token | `1:1` / `1:1` | `1024×1024` | `97217e6e0109` | `116dc34fd4a8` |
+| L9 | `phase-timer` | `toys/renewal-portal` | A minute out of phase · finder token | `1:1` / `1:1` | `1024×1024` | `37073e31fe4b` | `704e9b67d661` |
