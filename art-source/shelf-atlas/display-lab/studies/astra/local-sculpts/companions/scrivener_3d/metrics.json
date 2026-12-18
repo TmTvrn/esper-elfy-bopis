@@ -1,0 +1,68 @@
+{
+  "id": "scrivener_3d",
+  "name": "The Scrivener",
+  "family": "parade",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "scrivener_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "scrivener_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.31342509231849114,
+      0.0,
+      -0.19009979552598652
+    ],
+    "max": [
+      0.31342509231849114,
+      1.0,
+      0.19009979552598652
+    ],
+    "dimensions": [
+      0.6268501846369823,
+      1.0,
+      0.38019959105197304
+    ]
+  },
+  "sites": [
+    {
+      "key": "paper",
+      "name": "Paper Works",
+      "level": 0,
+      "department": "15",
+      "count": 1,
+      "pickable": 1,
+      "max": 1.174
+    }
+  ],
+  "original": {
+    "sha256": "895bbb793b126d1a4f933208e43a706752346a7d40f31a9e7e7d1c58786a8c47",
+    "bytes": 116160,
+    "triangles": 7278,
+    "vertices": 5945,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "1456478c488a268155f7cc133e783e0bfbbafba2df20fa990f2f7945865dcb16",
+    "bytes": 128632,
+    "triangles": 8408,
+    "vertices": 6420,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "ecfcd8aed95c6b8b3455fb2ad4cad18b00eed8ac96e8193014cb15364184c7cf",
+    "bytes": 125584,
+    "triangles": 8142,
+    "vertices": 6299,
+    "shellTriangles": 0
+  },
+  "shared": false
+}
