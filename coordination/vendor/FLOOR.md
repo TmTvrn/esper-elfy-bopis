@@ -271,6 +271,12 @@ At the same counter, lift the lid on Embercup, add a drop of Brightseed, pull th
 
 ![Lift the lens and find nine missing objects. Each one lights a token beneath the book.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/finders.webp)
 
+## Collect nine enamel medallions
+
+[Visit Nine Worlds](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=keepsake). Aim at the crank and press **E**. The book opens on the little world inside your medal. Choose a missing piece and **Visit** to follow its clue. All nine notes make a tune. [Open the full tray](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/keepsake-open.webp) · [See every press](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/keepsake-nine.webp) · [Play offline](keepsakes/README.md).
+
+![A brass crank curls around a spring-loaded seed. Eight more presses hide on shop counters across the store.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/keepsake.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

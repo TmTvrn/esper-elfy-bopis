@@ -82,7 +82,7 @@ export function inventory(){
   const {groups}=guideIndex(state)
   const rows=[],sites=[]
   for(const {stop,rows:offers} of groups){
-    const key=Object.keys(featureStops).find(k=>featureStops[k]===stop)
+    const key=Object.keys(featureStops).find(k=>featureStops[k]===stop)??offers.find(o=>o.bank.venue)?.bank.venue
     if(!key)throw Error('Missing visit for '+stop.name)
     const floor=levels[levelOf(stop)].name
     const stock=[],demos=[],tills=[],files=new Set()
@@ -106,7 +106,7 @@ export function inventory(){
     }
     sites.push({key,name:stop.name,floor,stock,demos,tills,files:[...files]})
   }
-  if(rows.length!==catalog.size||sites.flatMap(s=>s.demos).length!==banks.flatMap(b=>b.slots).filter(s=>s.demo).length)
+  if(rows.length!==catalog.size||sites.flatMap(s=>s.demos).length!==banks.flatMap(b=>b.slots).filter(s=>s.demo&&!s.hideInGuide).length)
     throw Error('Unlisted product or demo. Check its shop registration and tour stop.')
   return {state,groups,sites,rows}
 }

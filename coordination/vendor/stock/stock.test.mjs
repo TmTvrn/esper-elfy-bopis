@@ -41,7 +41,8 @@ test('declared jobs and unique product slugs are precise and similar words are l
 
 test('all initial shelf and free prompts are reachable standing and from a cart',()=>{
   const slots=state.banks.flatMap(bank=>bank.slots)
-  assert.equal(sites.flatMap(site=>site.demos).length,slots.filter(slot=>slot.demo).length)
+  assert.equal(sites.flatMap(site=>site.demos).length,slots.filter(slot=>slot.demo&&!slot.hideInGuide).length)
+  assert.equal(sites.flatMap(site=>site.demos).filter(d=>d.startsWith('Stamp ')).length,9)
   assert.equal(sites.flatMap(site=>site.tills).length,slots.filter(slot=>slot.till).length)
   for(const group of groups)for(const row of group.rows){
     assert.ok(row.name&&row.name.trim().length>0)

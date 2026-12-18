@@ -79,6 +79,14 @@ lockworks	Puzzle Palace • Three little locks	The Attic	matts-latch-hideout	Lat
 lockworks	Puzzle Palace • Three little locks	The Attic	sector-13-puzzle-vault	Sector 13	24	2	1	48	retail/sector-13-puzzle-vault	id		floor/lockworks-feature.js	floor/lockworks-live.js
 lockworks	Puzzle Palace • Three little locks	The Attic	renewal-portal	Renewal Turn Gate	32	2	1	64	toys/renewal-portal	id		floor/lockworks-feature.js	floor/lockworks-live.js
 finders	Puzzle Palace • Finders and Keepers	The Attic	finders-and-keepers	Finders and Keepers	14	4	1	56				floor/finders-feature.js	floor/finders-live.js
+trailmap	Adventure Club • Trail Map	The Loop	ravine-club-trail-pack	Canyon Daypack	29	4	1	116	gear/ravine-club-trail-pack	job		floor/trailmap-feature.js	floor/trailmap-live.js
+trailmap	Adventure Club • Trail Map	The Loop	field-office-press-pocket-guide	Vitreel Guide	8	8	1	64	studies/field-office-press-pocket-guide	job		floor/trailmap-feature.js	floor/trailmap-live.js
+trailmap	Adventure Club • Trail Map	The Loop	nightcrawler-field-lamp	After-dark Lamp	17	6	1	102	studies/nightcrawler-field-lamp	job		floor/trailmap-feature.js	floor/trailmap-live.js
+gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
+glidebay	Orbit League • Glide bay	The Station	arc-forge	Arc Forge	34	3	1	102				floor/glidebay-feature.js	floor/glidebay-live.js
+glidebay	Orbit League • Glide bay	The Station	gloss-garage	Glide Shells	13	5	1	65				floor/glidebay-feature.js	floor/glidebay-live.js
+glidebay	Orbit League • Glide bay	The Station	zoomkin	Zoomkin	39	3	1	117				floor/glidebay-feature.js	floor/glidebay-live.js
+pogoform	Pogoform • Sofa and fort	The Attic	pogoform-play-furniture	Pogoform Play Furniture	84	3	1	252	gear/pogoform-play-furniture	id		floor/pogoform-feature.js	floor/pogoform-live.js
 updraft	Moon Buddies • Flight toys	The Attic	jireh-updraft	Updraft Sky Seeds	22	2	1	44	studies/jireh-updraft	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-rock-drop	Pop Ops Rock Drop	26	2	1	52	studies/junk-ops-rock-drop	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-cloud-stack	Pop Ops Cloud Stack	24	2	1	48	studies/junk-ops-cloud-stack	id		floor/updraft-feature.js	floor/updraft-live.js
@@ -87,7 +95,6 @@ firstcrack	Oddle • The First Crack	The Attic	fuzzy-theory-plush-and-clip	Fuzzy
 firstcrack	Oddle • The First Crack	The Attic	baby-muscles-grip-rattle	Baby Muscles Grip Rattle	14	2	1	28	toys/baby-muscles-grip-rattle	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
 firstcrack	Oddle • The First Crack	The Attic	nibbin-letter-board	Nibbin Letter Board	30	2	1	60	toys/nibbin-letter-board	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
 firstcrack	Oddle • The First Crack	The Attic	oddbean-learning-goods-slider-panel	Oddbean Learning Goods	36	2	1	72	toys/oddbean-learning-goods-slider-panel	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
-pogoform	Pogoform • Sofa and fort	The Attic	pogoform-play-furniture	Pogoform Play Furniture	84	3	1	252	gear/pogoform-play-furniture	id		floor/pogoform-feature.js	floor/pogoform-live.js
 pillowforts	Pillow Forts • Night lights and cushions	The Attic	phantom-picnic-pouch	Phantom Picnic	22	3	1	66	toys/phantom-picnic-pouch	id		floor/pillowforts-feature.js	floor/pillowforts-live.js
 pillowforts	Pillow Forts • Night lights and cushions	The Attic	plushtosh-pillow-wrap	Plushtosh Pillow Wrap	18	2	1	36	toys/plushtosh-pillow-wrap	id		floor/pillowforts-feature.js	floor/pillowforts-live.js
 pillowforts	Pillow Forts • Night lights and cushions	The Attic	snugbug-nook	Snugbug Home	26	2	1	52	studies/snugbug-nook	id		floor/pillowforts-feature.js	floor/pillowforts-live.js
@@ -134,7 +141,6 @@ charmbar	Palace Charms • Charm bar	The Attic	charmstorm-letter-studio	Charmsto
 charmbar	Palace Charms • Charm bar	The Attic	loopie-charm-stand	Loopie Charm Stand	14	2	1	28	toys/loopie-charm-stand	id		floor/charmbar-feature.js	floor/charmbar-live.js
 charmbar	Palace Charms • Charm bar	The Attic	velvet-comet-orbit-pouch	Velvet Comet Pouch	20	2	1	40	retail/velvet-comet-orbit-pouch	id		floor/charmbar-feature.js	floor/charmbar-live.js
 goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
-gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mondomold	Mondomold	8	4	1	32				floor/monster-feature.js	floor/monster-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	swamp-club	Swamp Club	5	6	1	30				floor/monster-feature.js	floor/monster-live.js
@@ -152,9 +158,6 @@ pocketjam	Noise Parade • Pocket ensemble	The Station	taffy-pod	Pixel Pod	18	6	
 softcourse	Marble Guild • Soft courses	The Station	asphalt-jelly	Asphalt Jelly	12	5	1	60				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	bramblepop	Bramblepop	21	2	1	42				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	foamline	Foamline	18	1	1	18				floor/softcourse-feature.js	floor/softcourse-live.js
-glidebay	Orbit League • Glide bay	The Station	arc-forge	Arc Forge	34	3	1	102				floor/glidebay-feature.js	floor/glidebay-live.js
-glidebay	Orbit League • Glide bay	The Station	gloss-garage	Glide Shells	13	5	1	65				floor/glidebay-feature.js	floor/glidebay-live.js
-glidebay	Orbit League • Glide bay	The Station	zoomkin	Zoomkin	39	3	1	117				floor/glidebay-feature.js	floor/glidebay-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-cloud	Melt Cup Cloud	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-vanilla	Melt Cup Vanilla	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-berry	Melt Cup Berry	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
@@ -192,9 +195,6 @@ waxworks	Vinyl Vault • Waxworks	The Loop	paintpuddle-studio-roller-pods	Roller
 waxworks	Vinyl Vault • Waxworks	The Loop	scribblepop-star-stamps	Wax Star Stamps	9	8	1	72	toys/scribblepop-star-stamps	job		floor/waxworks-feature.js	floor/waxworks-live.js
 inkmaze	Puzzle Palace • Maker table	The Attic	think-drip-makers	Think Drip	11	8	1	88	retail/think-drip-makers	job		floor/inkmaze-feature.js	floor/inkmaze-live.js
 inkmaze	Puzzle Palace • Maker table	The Attic	tideform-makers	Tideform	16	8	1	128	retail/tideform-makers	job		floor/inkmaze-feature.js	floor/inkmaze-live.js
-trailmap	Adventure Club • Trail Map	The Loop	ravine-club-trail-pack	Canyon Daypack	29	4	1	116	gear/ravine-club-trail-pack	job		floor/trailmap-feature.js	floor/trailmap-live.js
-trailmap	Adventure Club • Trail Map	The Loop	field-office-press-pocket-guide	Vitreel Guide	8	8	1	64	studies/field-office-press-pocket-guide	job		floor/trailmap-feature.js	floor/trailmap-live.js
-trailmap	Adventure Club • Trail Map	The Loop	nightcrawler-field-lamp	After-dark Lamp	17	6	1	102	studies/nightcrawler-field-lamp	job		floor/trailmap-feature.js	floor/trailmap-live.js
 windveil	Orbit Loom • Fans and pins	The Attic	windveil-makers	Windveil • Folding fan	22	6	1	132	retail/windveil-makers	job		floor/windveil-feature.js	floor/windveil-live.js
 windveil	Orbit Loom • Fans and pins	The Attic	virelight-grove	Virelight • Brooch	27	4	1	108	retail/virelight-grove	job		floor/windveil-feature.js	floor/windveil-live.js
 terrain	Archways • Camp or grove?	The Attic	zipzap-camp-goods-foldout	ZipZap Camp	25	4	1	100	retail/zipzap-camp-goods-foldout	id		floor/terrain-feature.js	floor/terrain-live.js

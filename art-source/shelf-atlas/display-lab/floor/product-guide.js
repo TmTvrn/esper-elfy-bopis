@@ -14,6 +14,8 @@ export function guideIndex({banks,stops,catalog,cart}){
       .find(place=>shopTarget([bank],{y:0,...place},PLAYER.eyeHeight))
     if(!stop)continue
     for(const slot of bank.slots){
+      // Multiple pressure points on one lever share a guide entry.
+      if(slot.hideInGuide)continue
       if(slot.till){
         if(bill.count)tills.push({bank,slot,stop,name:slot.till})
         continue

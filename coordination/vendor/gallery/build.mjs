@@ -86,6 +86,7 @@ const rooms = [
   ['treats','Sweets and crisps','Pull a ribbon roll out of the big lime mouth. Follow the gold tickets to four more tiny working samples.'],
   ['frostbox','Ghost Cream','Turn the center sample through four flavors. Try the little green terminal to pay for your basket.'],
   ['curiopacks','Cabinet 13','Spring a claw, complete a pixel heart and compare a mystery pouch with the same toy in a clear blister.'],
+  ['keepsake','Nine Worlds','A brass crank curls around a spring-loaded seed. Eight more presses hide on shop counters across the store.'],
   ['finders','Finders and Keepers','Lift the lens and find nine missing objects. Each one lights a token beneath the book.'],
   ['lockworks','Three little locks','Open the shutter, dial 13 on the striped wheels, then turn a stone arch into a forest.'],
   ['traildeck','Trail deck','Load the transporter, launch a pull-back racer and pedal the bike under the yellow stripe.'],

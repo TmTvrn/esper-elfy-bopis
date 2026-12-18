@@ -1,3 +1,4 @@
+import {makeAlbum} from './keepsake-album.js'
 import {touchIntro,touchVisit} from './touch-visit.js'
 import {shopView} from './shop-view.js'
 import {guideAim,productGuide} from './product-guide.js'
@@ -256,8 +257,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(salvageLine({scene,track,reduced}))
   const shop=cameras.fixed?null:shopView({player,cameras,bus,controls})
+  const album=makeAlbum({bus,player,controls,reduced,shop},visitProduct)
   for(const perform of performances){
-    const animate=perform({scene,track,bus,player,controls,cameras,reduced,shop})
+    const animate=perform({scene,track,bus,player,controls,cameras,reduced,shop,album})
     if(animate)moving.push(animate)
   }
   const vendors=addVendors(scene,track,moving,reduced).then(paint)
