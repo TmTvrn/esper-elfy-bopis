@@ -1,0 +1,98 @@
+{
+  "id": "snowglobe_oracle_3d",
+  "name": "The Frostglass Oracle",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "bopis": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "sparky": "1dd77aad23fea1ed9ddec803657d06332779880f",
+  "nodes": [
+    {
+      "name": "snowglobe_oracle_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "snowglobe_oracle_3d",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "snowglobe_oracle_3d_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "snowglobe_oracle_3d",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.31785027619251077,
+      0,
+      -0.31598864711447494
+    ],
+    "max": [
+      0.31785027619251077,
+      1,
+      0.31598864711447494
+    ],
+    "dimensions": [
+      0.6357005523850215,
+      1,
+      0.6319772942289499
+    ]
+  },
+  "sourcePose": {
+    "face": "watch",
+    "t": 0,
+    "wave": 0,
+    "sway": 0,
+    "gear": 0,
+    "roll": 0,
+    "swing": [
+      -1.6,
+      0
+    ],
+    "yaw": 0.42
+  },
+  "pivot": {
+    "lo": [
+      -33.12159154436603,
+      -40.406387228396206,
+      -32.079982313629365
+    ],
+    "hi": [
+      31.09661546738345,
+      60.61016534823578,
+      31.761788980961988
+    ],
+    "origin": [
+      -1.0124880384912878,
+      -40.406387228396206,
+      -0.15909666633368857
+    ],
+    "scale": 101.016552576632
+  },
+  "original": {
+    "sha256": "06e8be32557e65878134def123cb885c2aac11c04c4dca1b5403841022099b9d",
+    "bytes": 130068,
+    "vertices": 7251,
+    "triangles": 6873,
+    "shellTriangles": 472
+  },
+  "full": {
+    "sha256": "97c3cf06efdd5dc270c93fc5d4d79c989453641e7cfd972ccf6c65a1c148ff79",
+    "bytes": 267876,
+    "vertices": 14647,
+    "triangles": 15043,
+    "shellTriangles": 3817
+  },
+  "shelf": {
+    "sha256": "b0df0499846c9279a78f3d9cc7da4ed4cb8638e070556f6b68e5f176f80eafb2",
+    "bytes": 192964,
+    "vertices": 10506,
+    "triangles": 10840
+  },
+  "motion": "The face uses the watch pose. The village, beads and snow are captured in place. The source animates the snow, gear, swing and sway. For pickup, turn the entire assembly together. Snow positions and reflections are fixed to the globe.",
+  "patch": "The navy far wall faces inward. Its missing side reflects the authored gradient. Snow and facial marks use the posed particle coordinates, omitting free flakes that pierce the bowl. The frosted rim fades toward the center and three arcs and a glint follow the crystal. The shelf version coarsens the liner and glass paint."
+}
