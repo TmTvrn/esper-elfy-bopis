@@ -1,6 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {snapshot,changes,run} from './check-in.mjs'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+import {snapshot,changes,run,parseMode} from './check-in.mjs'
 
 const heads=['abc\trefs/heads/neon/wonder-pilot','def\trefs/heads/claude/wonder-review']
 const before=snapshot(heads,['12\t10:00'])
@@ -25,4 +27,26 @@ test('a single check returns immediately, a watch sleeps silently and exits on t
 })
 test('an unavailable check fails visibly instead of reporting no change',async()=>{
   await assert.rejects(run('--waiting',()=>{throw Error('offline')}),/offline/)
+})
+test('parseMode and CLI handle --help, invalid modes and extra arguments without blaming GitHub access',()=>{
+  assert.deepEqual(parseMode([]),{mode:'--once'})
+  assert.deepEqual(parseMode(['--waiting']),{mode:'--waiting'})
+  assert.deepEqual(parseMode(['--help']),{help:true})
+  assert.deepEqual(parseMode(['-h']),{help:true})
+  assert.match(parseMode(['--bogus']).error,/Choose --once, --waiting or --building/)
+  assert.match(parseMode(['--once','extra']).error,/Unexpected extra arguments/)
+
+  const script=fileURLToPath(new URL('./check-in.mjs',import.meta.url))
+  const help=spawnSync(process.execPath,[script,'--help'],{encoding:'utf8'})
+  assert.equal(help.status,0)
+  assert.match(help.stdout,/Usage:/)
+
+  const bad=spawnSync(process.execPath,[script,'--bogus'],{encoding:'utf8'})
+  assert.equal(bad.status,2)
+  assert.match(bad.stderr,/Choose --once, --waiting or --building/)
+  assert.doesNotMatch(bad.stderr,/Verify GitHub access/)
+
+  const extra=spawnSync(process.execPath,[script,'--once','extra'],{encoding:'utf8'})
+  assert.equal(extra.status,2)
+  assert.match(extra.stderr,/Unexpected extra arguments/)
 })

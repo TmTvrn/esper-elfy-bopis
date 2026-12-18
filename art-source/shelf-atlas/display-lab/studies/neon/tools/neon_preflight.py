@@ -17,17 +17,17 @@ Runs all mandatory zero-defect technical gates from fresh raw binary GLB parse:
 
 import argparse
 import json
-import math
 import os
+from pathlib import Path
 import struct
 import subprocess
 import sys
 import numpy as np
 
-import bpy
+import bpy  # noqa: F401 (registers mathutils from bpy wheel)
 from mathutils import Vector, bvhtree
 
-REPO_ROOT = "/home/antigravity/TmTvrn/esper-elfy-bopis"
+REPO_ROOT = str(Path(__file__).resolve().parents[6])
 CHECK_SCULPT = os.path.join(REPO_ROOT, "tools", "check-sculpt.mjs")
 
 EXPANDED_ANIMAL_CHECKLIST = [
@@ -47,9 +47,16 @@ EXPANDED_ANIMAL_CHECKLIST = [
 def parse_glb(path):
     with open(path, "rb") as f:
         data = f.read()
+    if data[:40].startswith(b"version https://git-lfs.github.com/spec/"):
+        raise ValueError(f"Git LFS pointer (not hydrated): {path}")
+    if len(data) < 20:
+        raise ValueError(f"Truncated GLB file ({len(data)} bytes): {path}")
     magic, ver, length = struct.unpack_from("<III", data, 0)
-    assert magic == 0x46546C67, "Not a valid GLB file"
+    if magic != 0x46546C67 or ver != 2:
+        raise ValueError(f"Not a valid GLB 2.0 file: {path}")
     clen, ctype = struct.unpack_from("<II", data, 12)
+    if 20 + clen > len(data):
+        raise ValueError(f"Truncated GLB JSON chunk: {path}")
     gltf = json.loads(data[20 : 20 + clen].decode("utf-8"))
     bin_off = 20 + clen
     bin_data = b""
@@ -74,7 +81,7 @@ def read_accessor(gltf, bin_data, idx):
         arr = np.empty((acc["count"], cnt), dtype=dtype)
         for i in range(acc["count"]):
             arr[i] = np.frombuffer(bin_data, dtype=dtype, count=cnt, offset=off + i * stride)
-    return arr.squeeze() if cnt == 1 else arr
+    return arr.reshape(-1) if cnt == 1 else arr
 
 
 def clip_poly_2d(poly, a, b):
@@ -155,6 +162,9 @@ def audit_glb(path, expected_model, expected_assemblies=1):
     res = subprocess.run(["node", CHECK_SCULPT, path], capture_output=True, text=True)
     report["check_sculpt_exit"] = res.returncode
     report["checks"]["check_sculpt"] = res.returncode == 0
+    if res.returncode != 0:
+        report["check_sculpt_stdout"] = res.stdout.strip()
+        report["check_sculpt_stderr"] = res.stderr.strip()
 
     gltf, bin_data, fsize = parse_glb(path)
     report["file_size_bytes"] = fsize
@@ -162,25 +172,45 @@ def audit_glb(path, expected_model, expected_assemblies=1):
     nodes = gltf.get("nodes", [])
     meshes = gltf.get("meshes", [])
     mats = gltf.get("materials", [])
+    prims = meshes[0].get("primitives", []) if meshes else []
     root_name = nodes[0].get("name") if nodes else None
     extras = nodes[0].get("extras", {}) if nodes else {}
     alpha_modes = [m.get("alphaMode", "OPAQUE") for m in mats]
 
     report["root_node_name"] = root_name
     report["extras"] = extras
-    report["scene_counts"] = {"scenes": len(gltf.get("scenes", [])), "nodes": len(nodes), "meshes": len(meshes), "materials": len(mats)}
+    report["scene_counts"] = {
+        "scenes": len(gltf.get("scenes", [])),
+        "nodes": len(nodes),
+        "meshes": len(meshes),
+        "primitives_in_mesh0": len(prims),
+        "materials": len(mats),
+    }
     report["alpha_modes"] = alpha_modes
     report["checks"]["exact_root_node_name"] = root_name == expected_model
     report["checks"]["exact_extras_model"] = extras.get("model") == expected_model
     report["checks"]["opaque_only"] = all(a == "OPAQUE" for a in alpha_modes)
-    report["checks"]["clean_scene_graph"] = len(nodes) == 1 and len(meshes) == 1
+    report["checks"]["clean_scene_graph"] = len(nodes) == 1 and len(meshes) == 1 and len(prims) == 1
+
+    if not prims:
+        raise ValueError(f"GLB contains no mesh primitives: {path}")
 
     # Extract mesh geometry (convert glTF Y-up -> Blender Z-up: (x, -z, y))
-    prim = meshes[0]["primitives"][0]
-    pos_gltf = read_accessor(gltf, bin_data, prim["attributes"]["POSITION"]).astype(np.float64)
-    nrm_gltf = read_accessor(gltf, bin_data, prim["attributes"]["NORMAL"]).astype(np.float64)
-    uv = read_accessor(gltf, bin_data, prim["attributes"]["TEXCOORD_0"]).astype(np.float64)
-    idx = read_accessor(gltf, bin_data, prim["indices"]).astype(np.int64).reshape(-1, 3)
+    prim = prims[0]
+    attrs = prim.get("attributes") or {}
+    for req_attr in ("POSITION", "NORMAL", "TEXCOORD_0"):
+        if req_attr not in attrs:
+            raise ValueError(f"Primitive 0 missing required attribute {req_attr}: {path}")
+    if "indices" not in prim:
+        raise ValueError(f"Primitive 0 missing required indices accessor: {path}")
+
+    pos_gltf = read_accessor(gltf, bin_data, attrs["POSITION"]).astype(np.float64)
+    nrm_gltf = read_accessor(gltf, bin_data, attrs["NORMAL"]).astype(np.float64)
+    uv = read_accessor(gltf, bin_data, attrs["TEXCOORD_0"]).astype(np.float64)
+    raw_idx = read_accessor(gltf, bin_data, prim["indices"]).astype(np.int64)
+    if len(pos_gltf) == 0 or len(raw_idx) < 3 or len(raw_idx) % 3 != 0:
+        raise ValueError(f"Primitive 0 has empty or non-triangle geometry: {path}")
+    idx = raw_idx.reshape(-1, 3)
 
     # Convert to Blender Z-up for uniform reporting
     V = np.column_stack([pos_gltf[:, 0], -pos_gltf[:, 2], pos_gltf[:, 1]])

@@ -59,13 +59,32 @@ export async function run(mode,readState,pause=sleep,report=console.log){
   }while(ms)
 }
 
+export const USAGE='Usage: node coordination/check-in.mjs [--once | --waiting | --building | --help]'
+
+export function parseMode(argv=process.argv.slice(2)){
+  if(argv.includes('--help')||argv.includes('-h'))return {help:true}
+  if(argv.length>1)return {error:'Unexpected extra arguments. '+USAGE}
+  const mode=argv[0]??'--once'
+  if(!['--once','--waiting','--building'].includes(mode))
+    return {error:'Choose --once, --waiting or --building. '+USAGE}
+  return {mode}
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  await run(process.argv[2]??'--once',()=>snapshot(
-    read('git','ls-remote','--heads','https://github.com/'+repo+'.git'),
-    read('gh','api','--paginate','repos/'+repo+'/issues/1/comments?per_page=100','--jq','.[] | [.id,.updated_at] | @tsv')
-  )).catch(error=>{
-    // Keep the command environment and authentication details out of chat.
-    console.error('Check stopped. Verify GitHub access with git and gh, then retry.',error.code??error.status??'Invalid input')
-    process.exitCode=1
-  })
+  const parsed=parseMode(process.argv.slice(2))
+  if(parsed.help){
+    console.log(USAGE)
+  }else if(parsed.error){
+    console.error(parsed.error)
+    process.exitCode=2
+  }else{
+    await run(parsed.mode,()=>snapshot(
+      read('git','ls-remote','--heads','https://github.com/'+repo+'.git'),
+      read('gh','api','--paginate','repos/'+repo+'/issues/1/comments?per_page=100','--jq','.[] | [.id,.updated_at] | @tsv')
+    )).catch(error=>{
+      // Keep the command environment and authentication details out of chat.
+      console.error('Check stopped. Verify GitHub access with git and gh, then retry.',error.code??error.status??'Invalid input')
+      process.exitCode=1
+    })
+  }
 }

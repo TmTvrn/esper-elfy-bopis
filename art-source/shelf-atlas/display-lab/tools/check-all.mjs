@@ -1,9 +1,9 @@
 // Browser check of the whole gallery: every bay, one view each; reports load errors, failed textures, draw calls.
 // node tools/check-all.mjs OUT_DIR [view=front]   (needs node tools/serve.mjs running)
-import { createRequire } from 'node:module'; import fs from 'node:fs'
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'
 let chromium
 try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')) }
-const [out = '/tmp/lab-all', view = 'front'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true })
+const [out = join(tmpdir(), 'lab-all'), view = 'front'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true })
 const url = process.env.LAB_URL || 'http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/'
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 1 })

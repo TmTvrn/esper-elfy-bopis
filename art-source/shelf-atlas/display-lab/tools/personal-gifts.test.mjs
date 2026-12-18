@@ -43,23 +43,29 @@ function ink(m,width,height,x,y,w,h){
   return b
 }
 
-test('all five art-only cuts have their own registered product and at least one gutter',()=>{
+test('all five art-only cuts have their own registered product and at least one gutter',(t)=>{
   const file=readFileSync(new URL('../prints/vendors/personal-gifts.webp',import.meta.url))
   assert.equal(file.toString('ascii',8,16),'WEBPVP8X')
   assert.deepEqual([file.readUIntLE(24,3)+1,file.readUIntLE(27,3)+1],[W,H])
-  const used=[]
+  const used=[],lfsMissing=[]
   for(const [slug,[id,x,y,w,h]] of Object.entries(gifts)){
     const path='../studies/claude/vendor-production/derivatives/surfaces/'+slug+'/'
     const plate=JSON.parse(readFileSync(new URL(path+'plate.json',import.meta.url)))
     const cut=readFileSync(new URL(path+'plate-textfree.png',import.meta.url))
     assert.equal(plate.status,'ready')
     assert.equal(plate.parent_job,id)
-    assert.equal(cut.readUInt32BE(16)*h,cut.readUInt32BE(20)*w)
     assert(x>=8&&y>=8&&x+w<=W-8&&y+h<=H-8)
     for(const [a,b,u,v] of used)assert(x+w+16<=a||a+u+16<=x||y+h+16<=b||b+v+16<=y)
     used.push([x,y,w,h])
+    if(cut.subarray(0,40).toString('utf8').startsWith('version https://git-lfs.github.com/spec/')){
+      lfsMissing.push(slug+'/plate-textfree.png')
+      continue
+    }
+    assert.ok(cut.length>=24&&cut.toString('hex',0,8)==='89504e470d0a1a0a','Expected PNG bytes for '+slug)
+    assert.equal(cut.readUInt32BE(16)*h,cut.readUInt32BE(20)*w)
   }
   assert.equal(used.length,5)
+  if(lfsMissing.length)t.skip('Git LFS pointer not hydrated: '+lfsMissing.join(', '))
 })
 
 test('the shared horizon rises between the guides as both caps leave their spray heads',()=>{

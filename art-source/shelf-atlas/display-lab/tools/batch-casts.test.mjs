@@ -250,16 +250,24 @@ const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
 }
+const isLfsPointer=b=>b.subarray(0,40).toString('utf8').startsWith('version https://git-lfs.github.com/spec/')
 for(const [i,[name,edition]] of editions.entries()){
   const aim=aims[i],label=name+' '
-  const studies=new Map()
+  const studies=new Map(),missingLfs=new Set()
   for(const id of ids){
     if(!Object.hasOwn(edition,id)){
       register(id,originals.get(id),false,[aim])
       continue
     }
     const path='../'+studyPath(edition[id])
-    const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
+    const rawBytes=readFileSync(new URL(path,import.meta.url))
+    if(isLfsPointer(rawBytes)){
+      missingLfs.add(id)
+      register(id,originals.get(id),false,[aim])
+      studies.set(id,{lfsPath:edition[id]})
+      continue
+    }
+    const model=batchMesh(rawBytes,id,
       {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id),
         unlitEmission:id==='patchgrowl'})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
@@ -283,7 +291,8 @@ for(const [i,[name,edition]] of editions.entries()){
     studies.set(id,{model,geometry,raw})
   }
 
-  for(const [id,{model,geometry,raw}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
+  for(const [id,{model,geometry,raw,lfsPath}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
+    assert.ok(!lfsPath,'Git LFS pointer not hydrated for '+id+' ('+lfsPath+')')
     const stats=checkMesh(model)
     const source=originals.get(id)
     const oldTris=(source.index?.count??source.attributes.position.count)/3
@@ -393,6 +402,7 @@ for(const [i,[name,edition]] of editions.entries()){
   test(label+'all static study stops permit a direct pickup at walking and cart height',t=>{
     const roster=casting()
     for(const id of Object.keys(edition)){
+      if(missingLfs.has(id))continue
       const {sites}=roster.find(r=>r.id===id)
       // Moving riders such as Snorkmaw's lift are scenery. Their copies
       // at the static stop still need to be reachable from both heights.
@@ -416,5 +426,6 @@ for(const [i,[name,edition]] of editions.entries()){
         t.diagnostic(id+' at '+key+' — '+shots.join(' / '))
       }
     }
+    assert.equal(missingLfs.size,0,'Git LFS pointers not hydrated: '+[...missingLfs].join(', '))
   })
 }

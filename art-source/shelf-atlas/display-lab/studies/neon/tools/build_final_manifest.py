@@ -9,10 +9,11 @@ non-character deliverables on branch `neon/wonder-pilot`, emitting:
   - art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md
 
 Usage (without generating __pycache__):
-  PYTHONDONTWRITEBYTECODE=1 /home/antigravity/.neon-tools/.venv/bin/python -B \
-    art-source/shelf-atlas/display-lab/studies/neon/tools/build_final_manifest.py
+  PYTHONDONTWRITEBYTECODE=1 python3 -B \
+    art-source/shelf-atlas/display-lab/studies/neon/tools/build_final_manifest.py [--dry-run]
 """
 
+import argparse
 import datetime
 import hashlib
 import json
@@ -453,8 +454,8 @@ def sha256_file(abs_path):
 
 def inspect_git_lfs_state(relpath, disk_sha256, disk_size):
     """Inspect whether relpath is committed in HEAD, whether HEAD stores a Git LFS pointer, and verify oid."""
-    rc, out, _ = run_git(["show", f"HEAD:{relpath}"])
-    if rc != 0:
+    show_res = subprocess.run(["git", "show", f"HEAD:{relpath}"], cwd=REPO_ROOT, capture_output=True)
+    if show_res.returncode != 0:
         return {
             "committed_in_head": False,
             "git_status": "uncommitted_local",
@@ -465,13 +466,15 @@ def inspect_git_lfs_state(relpath, disk_sha256, disk_size):
             "lfs_sha256_matches_disk": None,
         }
 
+    raw_bytes = show_res.stdout
     rc_log, commit_short, _ = run_git(["log", "-1", "--format=%h", "HEAD", "--", relpath])
     # Check working tree modifications against HEAD
     rc_diff, diff_out, _ = run_git(["status", "--porcelain", "--", relpath])
     is_modified = bool(diff_out)
 
     # LFS pointer format check
-    if out.startswith("version https://git-lfs.github.com/spec/v1"):
+    if raw_bytes.startswith(b"version https://git-lfs.github.com/spec/v1"):
+        out = raw_bytes.decode("utf-8", errors="replace")
         m_oid = re.search(r"oid sha256:([0-9a-f]{64})", out)
         m_size = re.search(r"size (\d+)", out)
         lfs_oid = m_oid.group(1) if m_oid else None
@@ -487,12 +490,8 @@ def inspect_git_lfs_state(relpath, disk_sha256, disk_size):
             "lfs_sha256_matches_disk": matches,
         }
 
-    # Regular git blob (non-LFS text/script file)
-    rc_raw, _, _ = run_git(["cat-file", "-e", f"HEAD:{relpath}"])
-    blob_bytes = subprocess.run(
-        ["git", "show", f"HEAD:{relpath}"], cwd=REPO_ROOT, capture_output=True
-    ).stdout
-    blob_sha = hashlib.sha256(blob_bytes).hexdigest() if rc_raw == 0 else None
+    # Regular git blob (non-LFS file, text or binary)
+    blob_sha = hashlib.sha256(raw_bytes).hexdigest()
     return {
         "committed_in_head": True,
         "git_status": "modified_local" if is_modified else "committed_head_blob",
@@ -500,7 +499,7 @@ def inspect_git_lfs_state(relpath, disk_sha256, disk_size):
         "is_lfs_pointer": False,
         "lfs_oid_sha256": None,
         "lfs_size": None,
-        "lfs_sha256_matches_disk": (blob_sha == disk_sha256) if blob_sha else None,
+        "lfs_sha256_matches_disk": blob_sha == disk_sha256,
     }
 
 
@@ -758,7 +757,11 @@ def audit_vitreel_special(V, F, tri_shell, n_shells):
     total_h = float(V[:, 2].max() - V[:, 2].min())
 
     def shell_stats(sid):
+        if sid < 0 or sid >= n_shells:
+            return None
         mask = tri_shell == sid
+        if not np.any(mask):
+            return None
         f_sub = F[mask]
         pts = V[np.unique(f_sub)]
         bmin = pts.min(axis=0)
@@ -787,6 +790,8 @@ def audit_vitreel_special(V, F, tri_shell, n_shells):
     candidates = {}
     for sid in range(n_shells):
         st = shell_stats(sid)
+        if st is None:
+            continue
         if st["x_error_vs_0_m"] < 1e-4 and st["z_error_vs_0683_m"] < 5e-4:
             if st["triangles"] == 24 and st["front_apex_xyz"][1] < -0.12:
                 candidates["pupil"] = st
@@ -831,8 +836,8 @@ def audit_vitreel_special(V, F, tri_shell, n_shells):
         "prism_beam_alignment": {
             "target_z_m": 0.683,
             "target_height_pct": 68.3,
-            "iris_verified": iris["z_error_vs_0683_m"] < 1e-4 and iris["x_error_vs_0_m"] < 1e-4,
-            "pupil_verified": pupil["z_error_vs_0683_m"] < 1e-4 and pupil["x_error_vs_0_m"] < 1e-4,
+            "iris_verified": bool(iris and iris["z_error_vs_0683_m"] < 1e-4 and iris["x_error_vs_0_m"] < 1e-4),
+            "pupil_verified": bool(pupil and pupil["z_error_vs_0683_m"] < 1e-4 and pupil["x_error_vs_0_m"] < 1e-4),
             "qa_shell_ids_note": "Independent QA (bmesh shell order) labels iris=shell 35, pupil=shell 40, eye_frame=shell 34, outer_rose_ring=shell 20; numpy union-find shell IDs reported alongside exact measured coordinates.",
             "iris": iris,
             "pupil": pupil,
@@ -1022,6 +1027,9 @@ def build_manifest():
             }
         )
 
+    # Compute uncommitted models dynamically before building exception notes
+    uncommitted_local = [c["model"] for c in candidates_out if not c["git_lfs"]["committed_in_head"]]
+
     # Outstanding Exceptions & Non-Blocking Notes (Transparent Close-Out Disclosure)
     outstanding_exceptions = [
         {
@@ -1042,12 +1050,18 @@ def build_manifest():
             "subject": "vitreel (Vitreel, G47)",
             "summary": "Claude's minor non-blocking note on wing splay angle. All 29/29 technical QA gates pass, including exact `68.30%` height (`Z = 0.683000`, `X = 0.000000`, `0.000000 m` error) concentric iris/pupil/eye-frame/outer-rose alignment for Color Lab's prism beam and 8 exact assemblies (1 main + 7 floating stained-glass shards, min clearance `11.991 mm`).",
         },
-        {
-            "id": "EXC-04",
-            "severity": "pending_git_commit",
-            "subject": "mab_milktooth (R3 Zero-Cross) & seam_stalker (Hushlurk R3 Zero-Cross)",
-            "summary": "Both R3 zero-crossing flagship GLBs pass 12/12 `neon_preflight.py` checks (`0 / 0` same-shell crossings, `3` assemblies for Mab and `1` for Hushlurk) but are currently `uncommitted_local` under `round-3/hero-zero-crossing-fix/` pending commit & push to `neon/wonder-pilot`.",
-        },
+        *(
+            [
+                {
+                    "id": "EXC-04",
+                    "severity": "pending_git_commit",
+                    "subject": ", ".join(uncommitted_local),
+                    "summary": f"Candidate GLB(s) currently `uncommitted_local` pending commit & push: `{', '.join(uncommitted_local)}`.",
+                }
+            ]
+            if uncommitted_local
+            else []
+        ),
         {
             "id": "EXC-05",
             "severity": "informational_provenance",
@@ -1097,7 +1111,6 @@ def build_manifest():
         for c in candidates_out
         if c["git_lfs"]["committed_in_head"] and c["git_lfs"]["lfs_sha256_matches_disk"]
     )
-    uncommitted_local = [c["model"] for c in candidates_out if not c["git_lfs"]["committed_in_head"]]
     codex_counts = {
         "integrated_latest": sum(1 for c in candidates_out if c["codex_wonder_shift"]["status"] == "integrated_latest"),
         "integrated_older_version": sum(
@@ -1146,12 +1159,26 @@ def fmt_bytes(n):
 
 def render_markdown(m):
     s = m["summary"]
+    chars = m["characters"]
+    grp_a_pass = sum(1 for c in chars if c["group"] == "A" and c["preflight"]["all_passed"])
+    grp_b_pass = sum(1 for c in chars if c["group"] == "B" and c["preflight"]["all_passed"])
+    total_nm = sum(c["preflight"]["welded_topology"]["non_manifold_edges"] for c in chars)
+    total_b = sum(c["preflight"]["welded_topology"]["boundary_edges"] for c in chars)
+    total_inv = sum(c["preflight"]["welded_topology"]["inverted_shells"] for c in chars)
+    total_opp_mean = sum(c["preflight"]["normals"]["opposing_mean_vn"] for c in chars)
+    total_opp_corner = sum(c["preflight"]["normals"]["opposing_any_corner"] for c in chars)
+    total_sn = sum(c["preflight"]["self_intersections"]["same_shell_non_adj"] for c in chars)
+    total_s1 = sum(c["preflight"]["self_intersections"]["same_shell_shared1v"] for c in chars)
+    total_uv_ov = sum(c["preflight"]["uvs"]["exact_2d_overlaps"] for c in chars)
+    total_defects = total_nm + total_b + total_inv + total_opp_mean + total_opp_corner + total_sn + total_s1 + total_uv_ov
+
+    codex_short = m["codex_reference"]["commit_short"] or "unavailable"
     lines = []
     lines.append("# Neon Final Close-Out Manifest (`neon/wonder-pilot`)")
     lines.append("")
     lines.append(
         f"> **Generated (UTC):** `{m['generated_utc']}` · **Branch:** `{m['branch']}` @ `{m['head_commit_short']}` · "
-        f"**Codex Baseline:** `{m['codex_reference']['ref']}` @ `{m['codex_reference']['commit_short']}`  "
+        f"**Codex Baseline:** `{m['codex_reference']['ref']}` @ `{codex_short}`  "
     )
     lines.append(
         f"> **Reproducible Generator:** `{m['generator_script']}` (imports `neon_preflight.py` + `node tools/check-sculpt.mjs`)"
@@ -1162,26 +1189,38 @@ def render_markdown(m):
     lines.append("| Gate / Metric | Result | Detail |")
     lines.append("| :--- | :---: | :--- |")
     lines.append(
-        f"| **Shared `neon_preflight.py` (12 Gates × 13 Characters)** | **{s['preflight_all_passed_count']}/{s['total_character_candidates']} PASS** | "
-        f"Group A: {s['group_a_count']}/{s['group_a_count']} · Group B: {s['group_b_count']}/{s['group_b_count']} |"
+        f"| **Shared `neon_preflight.py` (12 Gates × {s['total_character_candidates']} Characters)** | **{s['preflight_all_passed_count']}/{s['total_character_candidates']} PASS** | "
+        f"Group A: {grp_a_pass}/{s['group_a_count']} · Group B: {grp_b_pass}/{s['group_b_count']} |"
+    )
+    cs_detail = (
+        "All exit code `0`, valid glTF 2.0 binary with embedded textures"
+        if s["check_sculpt_passed_count"] == s["total_character_candidates"]
+        else f"{s['total_character_candidates'] - s['check_sculpt_passed_count']} candidate(s) failed `check-sculpt.mjs`"
     )
     lines.append(
-        f"| **`node tools/check-sculpt.mjs` (13 Characters)** | **{s['check_sculpt_passed_count']}/{s['total_character_candidates']} PASS** | "
-        f"All exit code `0`, valid glTF 2.0 binary, embedded 1024×1024 PNGs |"
+        f"| **`node tools/check-sculpt.mjs` ({s['total_character_candidates']} Characters)** | **{s['check_sculpt_passed_count']}/{s['total_character_candidates']} PASS** | "
+        f"{cs_detail} |"
     )
     lines.append(
         f"| **Git LFS Pointer SHA-256 Verification** | **{s['committed_lfs_sha256_verified_count']}/{s['total_character_candidates']} HEAD LFS Verified** | "
         f"Uncommitted local pending commit: `{', '.join(s['uncommitted_local_models']) or 'none'}` |"
     )
     lines.append(
-        f"| **Geometry Hygiene (All 13 Combined)** | **0 Defects** | "
-        f"`{s['total_triangles_all_13']:,}` total tris (`{fmt_bytes(s['total_glb_bytes_all_13'])}`), `0` NM/B/inverted, `0/0` opposing normals, `0/0` same-shell crossings, `0` UV overlaps |"
+        f"| **Geometry Hygiene (All {s['total_character_candidates']} Combined)** | **{total_defects} Defects** | "
+        f"`{s['total_triangles_all_13']:,}` total tris (`{fmt_bytes(s['total_glb_bytes_all_13'])}`), "
+        f"`{total_nm}/{total_b}/{total_inv}` NM/B/inverted, `{total_opp_mean}/{total_opp_corner}` opposing normals, "
+        f"`{total_sn}/{total_s1}` same-shell crossings, `{total_uv_ov}` UV overlaps |"
     )
     ci = s["codex_wonder_shift_integration"]
+    codex_detail = (
+        f"{ci['integrated_latest']} exact match; {ci['integrated_older_version']} older studies ready to upgrade; {ci['not_yet_wired']} not yet wired"
+        if m["codex_reference"]["commit_short"]
+        else f"Remote ref `{m['codex_reference']['ref']}` not available locally"
+    )
     lines.append(
-        f"| **`origin/codex/wonder-shift` (`{m['codex_reference']['commit_short']}`) Integration** | "
+        f"| **`{m['codex_reference']['ref']}` (`{codex_short}`) Integration** | "
         f"**{ci['integrated_latest']} latest · {ci['integrated_older_version']} older · {ci['not_yet_wired']} new** | "
-        f"3 Batch-2 approved exact match; 6 older studies ready to bump; 4 new (`stripe_grinner`, Batch 4) |"
+        f"{codex_detail} |"
     )
     lines.append(
         f"| **Non-Character Deliverables Indexed** | **{s['non_character_deliverables_indexed']} Items** | "
@@ -1279,6 +1318,9 @@ def render_markdown(m):
         ("Outer Rose Leading Ring", 20, "outer_rose_ring"),
     ]:
         feat = pba[key]
+        if feat is None:
+            lines.append(f"| **{label}** | `shell {qa_sid}` | *(missing)* | — | — | — | — | — |")
+            continue
         mid = feat["bbox_midpoint_xyz"]
         apx = feat["front_apex_xyz"]
         lines.append(
@@ -1375,18 +1417,29 @@ def render_markdown(m):
 
 
 def main():
-    manifest = build_manifest()
-    with open(MANIFEST_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2)
-        f.write("\n")
+    ap = argparse.ArgumentParser(description="Neon close-out verification and manifest builder")
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run all verification checks and render markdown without overwriting FINAL_MANIFEST.{json,md}",
+    )
+    args = ap.parse_args()
 
+    manifest = build_manifest()
     md = render_markdown(manifest)
-    with open(MANIFEST_MD_PATH, "w", encoding="utf-8") as f:
-        f.write(md)
+
+    if args.dry_run:
+        print(f"Dry run: skipped writing {MANIFEST_JSON_PATH} and {MANIFEST_MD_PATH}")
+    else:
+        with open(MANIFEST_JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2)
+            f.write("\n")
+        with open(MANIFEST_MD_PATH, "w", encoding="utf-8") as f:
+            f.write(md)
+        print(f"Wrote {MANIFEST_JSON_PATH}")
+        print(f"Wrote {MANIFEST_MD_PATH}")
 
     s = manifest["summary"]
-    print(f"Wrote {MANIFEST_JSON_PATH}")
-    print(f"Wrote {MANIFEST_MD_PATH}")
     print(
         f"Summary: {s['preflight_all_passed_count']}/{s['total_character_candidates']} preflight PASS | "
         f"{s['check_sculpt_passed_count']}/{s['total_character_candidates']} check-sculpt PASS | "

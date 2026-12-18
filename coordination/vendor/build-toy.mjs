@@ -65,7 +65,8 @@ export async function buildToy({base,entry='viewer.js',template='scene.html',ass
     replacements.set('<!--LICENSE-->','<!-- Three.js\n'+readFileSync(new URL('LICENSE',three),'utf8')+'-->')
     replacements.set('/*TOY*/',code.replace(/<\/script/gi,'<\\/script'))
     const tags=[...replacements.keys()].sort((a,b)=>b.length-a.length)
-    return page.replace(new RegExp(tags.map(RegExp.escape).join('|'),'g'),tag=>replacements.get(tag))
+    const escapeRegex=RegExp.escape??(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))
+    return page.replace(new RegExp(tags.map(escapeRegex).join('|'),'g'),tag=>replacements.get(tag))
   }finally{
     await bundle.close()
   }

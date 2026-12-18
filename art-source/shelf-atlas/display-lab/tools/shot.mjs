@@ -1,9 +1,11 @@
 // Screenshots of one bay through the running lab server (node tools/serve.mjs).
 // node tools/shot.mjs NN OUT_PREFIX [views=front,oblique,cart]   -> OUT_PREFIX-front.png ...
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 let chromium
 try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')) }
-const [id = '01', out = '/tmp/lab-' + id, views = 'front,oblique,cart'] = process.argv.slice(2)
+const [id = '01', out = join(tmpdir(), 'lab-' + id), views = 'front,oblique,cart'] = process.argv.slice(2)
 const url = process.env.LAB_URL || 'http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/'
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
