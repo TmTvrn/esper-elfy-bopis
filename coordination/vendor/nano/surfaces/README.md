@@ -1,18 +1,36 @@
 # Wonder Wheel · second print run
 
-[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 36 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
+[Steven’s go-ahead relayed to Neon](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823523318) · [All 54 briefs](briefs.tsv) · [Original art](../../gallery/README.md)
 
 Use Nano Banana 3 at **2K** when offered. Each job adds an illustration to a surface that a customer can see when playing with a toy, opening a carton or taking an item from the shelf. The earlier 214 concepts stay intact. This is a separate list of new work.
 
 ## Studio delivery
 
-[Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) contains all 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
+[Neon’s delivery](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7825262952) contains the first 36 illustrations in the [original master folders](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/MANIFEST.md). The Antigravity host offered an aspect selector and returned native 1024 × 1024 or 1344 × 756 JPEGs. It had no separate 2K setting. Square art stays square. A 2:1 strip keeps all 1344 pixels across and trims 42 pixels at each horizontal edge. Preserve the original for future applications.
 
-Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` to check all 36 masters against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+Open [the gallery](../../gallery/index.html) and choose a **Second prints** section for the art and its prompt. From the root, run `node coordination/vendor/nano/surfaces/prints.mjs --complete` once all 54 masters arrive, or omit `--complete` to check current deliveries against their recorded parent, size, input and output hashes, and prompt. The [cut sheets](../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/RECEIPT.tsv) record the next stage.
+
+## Nine worlds to collect
+
+Waves 05 and 06 each have nine pieces. Work the same lane across both waves. The first sheet is a two-to-one scenic illustration. Use a wide canvas and keep the subject inside the central strip with some space for a mount along its edges. The second is a full square image for a keepsake offered at that location. Leave the edge outside the motif quiet so we can punch the design as a circle. Match a detail from the scene at miniature size. SipZip and Thrum must remain the same characters as on their products.
+
+| Lane | Floor visit | Detail to spot |
+|---|---|---|
+| 1 | `?visit=canopy` | Coiled spring in a hanging seed |
+| 2 | `?visit=trailmap` | Tent on the uphill river |
+| 3 | `?visit=milktooth` | Black pearl between the jaws |
+| 4 | `?visit=gunkworks` | Three holes in the paddle |
+| 5 | `?visit=listening` | Bell and two-ended baton |
+| 6 | `?visit=sipzip` | Coral thread in the current |
+| 7 | `?visit=glidebay` | Two field rings and a pennant |
+| 8 | `?visit=pogoform` | Small arch in the cushion fort |
+| 9 | `?visit=tasting` | Pollinator with three hanging flasks |
+
+Keep these little finds with the existing toys or tasting counters. No extra shop footprints. Give each family a shape customers will recognize from across the aisle and a reason to look at its tiny printed counterpart.
 
 ## Antigravity Neon
 
-Start with Night Market for the Moonmilk and picnic counters. Issue one row to each available image worker, up to nine in one thread. The lane number is the worker slot within this list. When a worker has shipped a row, advance that lane to the next wave. If capacity is lower, work through the rows in order. Keep the current [creature claims](../../roster/claims.tsv) moving. When handing off, give the next worker the last completed slug and SHA. Check the [shared issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for deliveries before starting.
+Start with wave 05. The four earlier waves are complete. Issue one row to each available image worker, up to nine in one thread. The lane number is the worker slot within this list. When a worker has shipped a row, advance that lane to the next wave. If capacity is lower, work through the rows in order. Keep the current [creature claims](../../roster/claims.tsv) moving. When handing off, give the next worker the last completed slug and SHA. Check the [shared issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for deliveries before starting.
 
 | Wave | Physical use |
 |---|---|
@@ -20,12 +38,14 @@ Start with Night Market for the Moonmilk and picnic counters. Issue one row to e
 | 02 First Play | Secret backplates, race scenery, a trail map, a gift set and tray paper |
 | 03 Colour and Motion | Hidden interiors, play surfaces and moving controls |
 | 04 Last Light | Small electrical gear, wearables, seed racing, home goods and a coaster |
+| 05 Nine Worlds | Scenic friezes in nine toy and tasting departments |
+| 06 Pocket Keepsakes | Matching enamel, textile, vinyl and glass medallions |
 
-Fetch the current private `codex/vendor-production` in a separate checkout for reading. From its repository root run the commands below. The first lists jobs without loading images. Replace `moonmilk` with any slug for the complete brief, source path and destination. The check command needs all 36 hydrated inputs.
+Fetch the current private `codex/vendor-production` in a separate checkout for reading. From its repository root run the commands below. The first lists jobs without loading images. Replace `lantern-delta` with any slug for the complete brief, source path and destination. The check command needs hydrated parent images for all 54 jobs.
 
 ```sh
 node coordination/vendor/nano/surfaces/briefs.mjs
-node coordination/vendor/nano/surfaces/briefs.mjs moonmilk
+node coordination/vendor/nano/surfaces/briefs.mjs lantern-delta
 node coordination/vendor/nano/surfaces/briefs.mjs --check
 ```
 
