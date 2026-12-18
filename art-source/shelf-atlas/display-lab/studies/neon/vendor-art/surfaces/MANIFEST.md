@@ -1,8 +1,8 @@
-# Neon Vendor-Art Surface Masters Manifest (`96` Live Across Waves `01`–`12`)
+# Neon Vendor-Art Surface Masters Manifest (`97` Live Across Waves `01`–`12`)
 
 - **Branch:** `neon/vendor-art`
 - **Generator:** `generate_image` (Nano Banana 3 — untouched native JPEGs: `1024×1024` for `1:1`, `1344×756` (`16:9`) composed cleanly inside central `2:1` band for `2:1`)
-- **Total Surface Masters:** `96` (`90/90` complete for Waves `01`–`10` + `6/18` Pairs 1–3 for Waves `11`–`12`)
+- **Total Surface Masters:** `97` (`90/90` complete for Waves `01`–`10` + `6/18` Pairs 1–3 for Waves `11`–`12`)
 
 ## Wave `01-night-market` (`9 / 9`)
 
@@ -144,13 +144,14 @@
 | L8 | `clock-bath` | `original/riftwick` | Riftwick · the baths | `2:1` / `16:9` | `1344×756` | `69f4d82c292a` | `5ec4d0ca764c` |
 | L9 | `coil-room` | `original/riftwick` | Riftwick · workshop panorama | `2:1` / `16:9` | `1344×756` | `4e465d8589b0` | `5ec4d0ca764c` |
 
-## Wave `11-woven-rooms` (`3 / 9`)
+## Wave `11-woven-rooms` (`4 / 9`)
 
 | Lane | Slug | Parent | Application | Req / Native | Pixels | Output SHA256 (12) | Input SHA256 (12) |
 |---:|---|---|---|---|---|---|---|
 | L1 | `sun-loop` | `retail/solbird-sun` | Solbird · solar canopy | `1:1` / `1:1` | `1024×1024` | `b13aea812e68` | `f1590b4fe5f3` |
 | L2 | `tuning-fork` | `retail/core-pulse-duet` | Core Pulse · music cushion | `1:1` / `1:1` | `1024×1024` | `22513c10acf3` | `b3e651a60c29` |
 | L3 | `moon-brooch` | `retail/calyx-orbit-flower` | Calyx Orbit · petal seat | `1:1` / `1:1` | `1024×1024` | `729512b8d658` | `986c77f29dd2` |
+| L4 | `hanging-rain` | `gear/cloudberry-rain-loop-cape` | Cloudberry · hammock cloth | `1:1` / `1:1` | `1024×1024` | `e4c540259aa0` | `4e6f85ed2990` |
 
 ## Wave `12-little-windows` (`3 / 9`)
 

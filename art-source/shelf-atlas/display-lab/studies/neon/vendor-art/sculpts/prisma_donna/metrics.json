@@ -1,0 +1,752 @@
+{
+  "asset": "prisma_donna",
+  "display_name": "Prisma Donna",
+  "model": "prisma_donna",
+  "gallery_id": 478,
+  "collection": "Runway",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "prisma_donna",
+  "expected_assemblies": 1,
+  "triangles": 1154,
+  "raw_gltf_vertices": 3394,
+  "welded_1e5_vertices": 673,
+  "welded_1e5_connected_shells": 48,
+  "materials": 1,
+  "material_names": [
+    "M_PrismaDonna"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "prisma_donna",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.330558,
+    -0.221978,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.330558,
+    0.221978,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.661117,
+    0.443955,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.761,
+  "welded_topology": {
+    "welded_verts": 673,
+    "welded_shells": 48,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2742988,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/prisma_donna/prisma_donna.glb",
+      "  1154 triangles, 3394 positions, 3394 normals, 3394 UV0",
+      "  Mesh-local XYZ [-0.330558, 0, -0.221978] to [0.330558, 1, 0.221978], size [0.661117, 1, 0.443955]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS prisma_donna 1154 triangles 48 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/attic.glb",
+    "original_raw_triangles": 2092,
+    "new_triangles": 1154,
+    "triangle_delta": -938,
+    "reduction_vs_raw_pct": 44.84,
+    "original_dims_blender_xyz": [
+      0.63442,
+      0.67544,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.661117,
+      0.443955,
+      1.0
+    ]
+  },
+  "shells": [
+    {
+      "name": "leg_r_thigh",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0007654,
+      "rect": [
+        0.007,
+        0.527,
+        0.118,
+        0.753
+      ]
+    },
+    {
+      "name": "leg_r_calf",
+      "role": "limb_crystal",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0004628,
+      "rect": [
+        0.132,
+        0.527,
+        0.243,
+        0.753
+      ]
+    },
+    {
+      "name": "leg_l_thigh",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0006857,
+      "rect": [
+        0.257,
+        0.527,
+        0.368,
+        0.753
+      ]
+    },
+    {
+      "name": "leg_l_calf",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0002949,
+      "rect": [
+        0.382,
+        0.527,
+        0.493,
+        0.753
+      ]
+    },
+    {
+      "name": "pelvis",
+      "role": "bodice_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0006456,
+      "rect": [
+        0.257,
+        0.767,
+        0.368,
+        0.993
+      ]
+    },
+    {
+      "name": "waist_belt",
+      "role": "gold_filigree",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0004046,
+      "rect": [
+        0.382,
+        0.767,
+        0.493,
+        0.993
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "bodice_crystal",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0016501,
+      "rect": [
+        0.132,
+        0.767,
+        0.243,
+        0.993
+      ]
+    },
+    {
+      "name": "pauldron_r",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001867,
+      "rect": [
+        0.632,
+        0.527,
+        0.743,
+        0.673
+      ]
+    },
+    {
+      "name": "pauldron_l",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001307,
+      "rect": [
+        0.757,
+        0.527,
+        0.868,
+        0.673
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "gold_neck",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001061,
+      "rect": [
+        0.882,
+        0.527,
+        0.993,
+        0.673
+      ]
+    },
+    {
+      "name": "head_mask",
+      "role": "head_crystal",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0008352,
+      "rect": [
+        0.007,
+        0.767,
+        0.118,
+        0.993
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "eye_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.38e-05,
+      "rect": [
+        0.757,
+        0.007,
+        0.868,
+        0.123
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "eye_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.38e-05,
+      "rect": [
+        0.882,
+        0.007,
+        0.993,
+        0.123
+      ]
+    },
+    {
+      "name": "crown_center",
+      "role": "crown_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.49e-05,
+      "rect": [
+        0.382,
+        0.007,
+        0.493,
+        0.1663
+      ]
+    },
+    {
+      "name": "crown_r",
+      "role": "gold_crown",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.78e-05,
+      "rect": [
+        0.632,
+        0.007,
+        0.743,
+        0.123
+      ]
+    },
+    {
+      "name": "crown_l",
+      "role": "gold_crown",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.75e-05,
+      "rect": [
+        0.507,
+        0.007,
+        0.618,
+        0.123
+      ]
+    },
+    {
+      "name": "back_hub",
+      "role": "gold_filigree",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003661,
+      "rect": [
+        0.507,
+        0.527,
+        0.618,
+        0.673
+      ]
+    },
+    {
+      "name": "wing_0",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000235,
+      "rect": [
+        0.507,
+        0.847,
+        0.618,
+        0.993
+      ]
+    },
+    {
+      "name": "wing_1",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002981,
+      "rect": [
+        0.632,
+        0.847,
+        0.743,
+        0.993
+      ]
+    },
+    {
+      "name": "wing_2",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003491,
+      "rect": [
+        0.757,
+        0.847,
+        0.868,
+        0.993
+      ]
+    },
+    {
+      "name": "wing_3",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003849,
+      "rect": [
+        0.882,
+        0.847,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "wing_4",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003563,
+      "rect": [
+        0.507,
+        0.687,
+        0.618,
+        0.833
+      ]
+    },
+    {
+      "name": "wing_5",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002702,
+      "rect": [
+        0.632,
+        0.687,
+        0.743,
+        0.833
+      ]
+    },
+    {
+      "name": "wing_6",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001891,
+      "rect": [
+        0.757,
+        0.687,
+        0.868,
+        0.833
+      ]
+    },
+    {
+      "name": "wing_7",
+      "role": "wing_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001273,
+      "rect": [
+        0.882,
+        0.687,
+        0.993,
+        0.833
+      ]
+    },
+    {
+      "name": "petal_0",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0005743,
+      "rect": [
+        0.007,
+        0.3537,
+        0.118,
+        0.513
+      ]
+    },
+    {
+      "name": "petal_1",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0005724,
+      "rect": [
+        0.132,
+        0.3537,
+        0.243,
+        0.513
+      ]
+    },
+    {
+      "name": "petal_2",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004798,
+      "rect": [
+        0.257,
+        0.3537,
+        0.368,
+        0.513
+      ]
+    },
+    {
+      "name": "petal_3",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004632,
+      "rect": [
+        0.382,
+        0.3537,
+        0.493,
+        0.513
+      ]
+    },
+    {
+      "name": "petal_4",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0005693,
+      "rect": [
+        0.007,
+        0.1803,
+        0.118,
+        0.3397
+      ]
+    },
+    {
+      "name": "petal_5",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004475,
+      "rect": [
+        0.132,
+        0.1803,
+        0.243,
+        0.3397
+      ]
+    },
+    {
+      "name": "petal_6",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0004995,
+      "rect": [
+        0.257,
+        0.1803,
+        0.368,
+        0.3397
+      ]
+    },
+    {
+      "name": "petal_7",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003927,
+      "rect": [
+        0.382,
+        0.1803,
+        0.493,
+        0.3397
+      ]
+    },
+    {
+      "name": "petal_8",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002193,
+      "rect": [
+        0.007,
+        0.007,
+        0.118,
+        0.1663
+      ]
+    },
+    {
+      "name": "hip_crest_r",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.57e-05,
+      "rect": [
+        0.132,
+        0.007,
+        0.243,
+        0.1663
+      ]
+    },
+    {
+      "name": "hip_crest_l",
+      "role": "petal_crystal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.28e-05,
+      "rect": [
+        0.257,
+        0.007,
+        0.368,
+        0.1663
+      ]
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0002152,
+      "rect": [
+        0.507,
+        0.397,
+        0.618,
+        0.513
+      ]
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.000146,
+      "rect": [
+        0.632,
+        0.397,
+        0.743,
+        0.513
+      ]
+    },
+    {
+      "name": "hand_r_palm",
+      "role": "limb_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.7e-05,
+      "rect": [
+        0.757,
+        0.397,
+        0.868,
+        0.513
+      ]
+    },
+    {
+      "name": "hand_r_f0",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.2e-06,
+      "rect": [
+        0.882,
+        0.397,
+        0.993,
+        0.513
+      ]
+    },
+    {
+      "name": "hand_r_f1",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.9e-06,
+      "rect": [
+        0.507,
+        0.267,
+        0.618,
+        0.383
+      ]
+    },
+    {
+      "name": "hand_r_f2",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.3e-06,
+      "rect": [
+        0.632,
+        0.267,
+        0.743,
+        0.383
+      ]
+    },
+    {
+      "name": "hand_r_f3",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6e-06,
+      "rect": [
+        0.757,
+        0.267,
+        0.868,
+        0.383
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.000161,
+      "rect": [
+        0.882,
+        0.267,
+        0.993,
+        0.383
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "limb_crystal",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.000135,
+      "rect": [
+        0.507,
+        0.137,
+        0.618,
+        0.253
+      ]
+    },
+    {
+      "name": "hand_l_palm",
+      "role": "limb_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.61e-05,
+      "rect": [
+        0.632,
+        0.137,
+        0.743,
+        0.253
+      ]
+    },
+    {
+      "name": "hand_l_f0",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.4e-06,
+      "rect": [
+        0.757,
+        0.137,
+        0.868,
+        0.253
+      ]
+    },
+    {
+      "name": "hand_l_f1",
+      "role": "finger_crystal",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.9e-06,
+      "rect": [
+        0.882,
+        0.137,
+        0.993,
+        0.253
+      ]
+    }
+  ]
+}
