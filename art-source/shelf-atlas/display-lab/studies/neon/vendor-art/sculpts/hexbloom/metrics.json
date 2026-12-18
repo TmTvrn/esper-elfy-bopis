@@ -1,0 +1,771 @@
+{
+  "asset": "hexbloom",
+  "display_name": "Hexbloom",
+  "gallery_source": 377,
+  "category": "Moss & Moon",
+  "home": "metal",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.575,
+  "glass_nodes": 0,
+  "model": "hexbloom",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "hexbloom",
+  "expected_assemblies": 1,
+  "triangles": 1440,
+  "raw_gltf_vertices": 3512,
+  "welded_1e5_vertices": 812,
+  "welded_1e5_connected_shells": 46,
+  "materials": 1,
+  "material_names": [
+    "M_Hexbloom"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "hexbloom",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.425575,
+    -0.195845,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.425575,
+    0.195845,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.851151,
+    0.39169,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 812,
+    "welded_shells": 46,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.894119,
+    "min_dot_corner": 0.639556,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2186960,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hexbloom/hexbloom.glb",
+      "  1440 triangles, 3512 positions, 3512 normals, 3512 UV0",
+      "  Mesh-local XYZ [-0.425575, 0, -0.195845] to [0.425575, 1, 0.195845], size [0.851151, 1, 0.39169]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS hexbloom 1440 triangles 46 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 2938,
+    "new_triangles": 1440,
+    "triangle_reduction_pct": 50.99,
+    "original_dims_blender_xyz": [
+      0.8546,
+      0.3894,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.851151,
+      0.39169,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_core",
+      "role": "shadow_core",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00204378,
+      "rect": [
+        0.666,
+        0.72,
+        0.82,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "eye_orb",
+      "role": "hex_eye",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00012021,
+      "rect": [
+        0.012,
+        0.72,
+        0.35,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "top_stem",
+      "role": "bark_bone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00015203,
+      "rect": [
+        0.836,
+        0.72,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_0",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00044306,
+      "rect": [
+        0.012,
+        0.548,
+        0.10667,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_1",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00056952,
+      "rect": [
+        0.12217,
+        0.548,
+        0.21683,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_2",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0005747,
+      "rect": [
+        0.23233,
+        0.548,
+        0.327,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_3",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0005056,
+      "rect": [
+        0.3425,
+        0.548,
+        0.43717,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_4",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00047513,
+      "rect": [
+        0.45267,
+        0.548,
+        0.54733,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_5",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00047932,
+      "rect": [
+        0.56283,
+        0.548,
+        0.6575,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_6",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00045012,
+      "rect": [
+        0.673,
+        0.548,
+        0.76767,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_7",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0003266,
+      "rect": [
+        0.78317,
+        0.548,
+        0.87783,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hood_petal_8",
+      "role": "dark_petal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00023463,
+      "rect": [
+        0.89333,
+        0.548,
+        0.988,
+        0.704
+      ],
+      "meta": {}
+    },
+    {
+      "name": "torso",
+      "role": "bark_bone",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.00167236,
+      "rect": [
+        0.366,
+        0.72,
+        0.65,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_r",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.281e-05,
+      "rect": [
+        0.56283,
+        0.236,
+        0.6575,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "collar_l",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.023e-05,
+      "rect": [
+        0.673,
+        0.236,
+        0.76767,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_0",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00029778,
+      "rect": [
+        0.012,
+        0.376,
+        0.10667,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_1",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00034248,
+      "rect": [
+        0.12217,
+        0.376,
+        0.21683,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_2",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00042951,
+      "rect": [
+        0.23233,
+        0.376,
+        0.327,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_3",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00047692,
+      "rect": [
+        0.3425,
+        0.376,
+        0.43717,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_4",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00049242,
+      "rect": [
+        0.45267,
+        0.376,
+        0.54733,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_5",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00053287,
+      "rect": [
+        0.56283,
+        0.376,
+        0.6575,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_6",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00040929,
+      "rect": [
+        0.673,
+        0.376,
+        0.76767,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_7",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00042257,
+      "rect": [
+        0.78317,
+        0.376,
+        0.87783,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cape_8",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00046307,
+      "rect": [
+        0.89333,
+        0.376,
+        0.988,
+        0.532
+      ],
+      "meta": {}
+    },
+    {
+      "name": "skirt_0",
+      "role": "bark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.63e-05,
+      "rect": [
+        0.012,
+        0.236,
+        0.10667,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "skirt_1",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.88e-05,
+      "rect": [
+        0.12217,
+        0.236,
+        0.21683,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "skirt_2",
+      "role": "bark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.088e-05,
+      "rect": [
+        0.23233,
+        0.236,
+        0.327,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "skirt_3",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.362e-05,
+      "rect": [
+        0.3425,
+        0.236,
+        0.43717,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "skirt_4",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.516e-05,
+      "rect": [
+        0.45267,
+        0.236,
+        0.54733,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l",
+      "role": "bark_bone",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.00031252,
+      "rect": [
+        0.89333,
+        0.236,
+        0.988,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l_index",
+      "role": "claw_point",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00010098,
+      "rect": [
+        0.012,
+        0.012,
+        0.13771,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l_thumb",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.036e-05,
+      "rect": [
+        0.15371,
+        0.012,
+        0.27943,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l_mid",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.635e-05,
+      "rect": [
+        0.29543,
+        0.012,
+        0.42114,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l_ring",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.362e-05,
+      "rect": [
+        0.43714,
+        0.012,
+        0.56286,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r",
+      "role": "bark_bone",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.00032043,
+      "rect": [
+        0.78317,
+        0.236,
+        0.87783,
+        0.36
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r_claw_0",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.668e-05,
+      "rect": [
+        0.57886,
+        0.012,
+        0.70457,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r_claw_1",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.606e-05,
+      "rect": [
+        0.72057,
+        0.012,
+        0.84629,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r_claw_2",
+      "role": "claw_finger",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.028e-05,
+      "rect": [
+        0.86229,
+        0.012,
+        0.988,
+        0.102
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_r",
+      "role": "bark_bone",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.00064924,
+      "rect": [
+        0.012,
+        0.118,
+        0.12,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "leg_l",
+      "role": "bark_bone",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0006423,
+      "rect": [
+        0.136,
+        0.118,
+        0.244,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r_0",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00014177,
+      "rect": [
+        0.26,
+        0.118,
+        0.368,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r_1",
+      "role": "foot_center_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00018012,
+      "rect": [
+        0.384,
+        0.118,
+        0.492,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_r_2",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00014177,
+      "rect": [
+        0.508,
+        0.118,
+        0.616,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l_0",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00014177,
+      "rect": [
+        0.632,
+        0.118,
+        0.74,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l_1",
+      "role": "foot_center_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00018012,
+      "rect": [
+        0.756,
+        0.118,
+        0.864,
+        0.22
+      ],
+      "meta": {}
+    },
+    {
+      "name": "foot_l_2",
+      "role": "dark_petal",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00014177,
+      "rect": [
+        0.88,
+        0.118,
+        0.988,
+        0.22
+      ],
+      "meta": {}
+    }
+  ]
+}
