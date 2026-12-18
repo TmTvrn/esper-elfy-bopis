@@ -14,6 +14,8 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Three more dolls in Cabinet 13](astra-cabinet/) show Matron Clutch’s eleven amber pods, Dame Pitch’s four hanging hands and the lace under Granny Tatter’s slippers.
 
+[The four remaining Astra figures in Cabinet 13](astra-cabinet-2/) include Lank’s floating stone, Madam Lining’s missing eye, Murmur’s reaching hand and the three eyes over Calla Stare’s palm.
+
 The original review below accepted eleven of thirteen. Six replaced packed figures, two replaced earlier Cabinet studies and three kept their previous Neon editions.
 
 ## Visual decisions
