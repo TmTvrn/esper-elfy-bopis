@@ -1,0 +1,4496 @@
+{
+  "format": 1,
+  "source": "2b599ce0f997417e135ab6f1d68cbf5fadb55c73",
+  "packSHA256": {
+    "loop": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+    "station": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+    "attic": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c"
+  },
+  "repairs": {
+    "slots": 68,
+    "placements": 87,
+    "packed": {
+      "triangles": 442116,
+      "placementTriangles": 556349
+    },
+    "isolated": {
+      "triangles": 439209,
+      "placementTriangles": 550930,
+      "bytes": 8002224
+    },
+    "shelf": {
+      "triangles": 513145,
+      "placementTriangles": 641350,
+      "bytes": 9238080
+    },
+    "full": {
+      "triangles": 570389,
+      "placementTriangles": 712521,
+      "bytes": 10153820
+    },
+    "shared": 6
+  },
+  "unchanged": {
+    "slots": 19,
+    "placements": 33,
+    "packed": {
+      "triangles": 134940,
+      "placementTriangles": 233747
+    }
+  },
+  "slots": [
+    {
+      "id": "bastion_wall_3d",
+      "name": "The Bastion Jaw · Fortress Wall",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5305,
+        "indices": 13926,
+        "triangles": 4642
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "rampart",
+          "name": "Rampart",
+          "level": 1,
+          "department": "01",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.574
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "bastion_wall_3d"
+      ],
+      "isolated": {
+        "sha256": "d1c57efa917029e8de48074ad8dd3217638c41c2e16965bd6bf282d17c9925e4",
+        "bytes": 92672,
+        "vertices": 5305,
+        "triangles": 4642,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 8,
+      "feature": "Ember eyes in the gate",
+      "handling": "The idle irises stay in the two rampart sockets. The game sprite is mirrored. Leave the model facing its packed direction and handle eye tracking separately.",
+      "shelf": {
+        "file": "bastion_wall_3d/shelf.glb",
+        "sha256": "4ea818d47eeff7768c1bb51b9280732e44e9f054e534492c7b790a0fd68d1619",
+        "bytes": 98244,
+        "triangles": 4908,
+        "vertices": 5634
+      },
+      "full": {
+        "file": "bastion_wall_3d/bastion_wall_3d.glb",
+        "sha256": "6186ad1e6d96f657f3a451fe032d4426b4042a666dbd75e5da676bff5c428107",
+        "bytes": 99072,
+        "triangles": 4962,
+        "vertices": 5676
+      },
+      "shared": false,
+      "proof": "bastion_wall_3d/proof_sheet.png",
+      "metrics": "bastion_wall_3d/metrics.json",
+      "guide": "bastion_wall_3d/README.md"
+    },
+    {
+      "id": "ser_aurelian_3d",
+      "name": "Ser Aurelian, the Half-Gilt Duelist",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 4080,
+        "indices": 12336,
+        "triangles": 4112
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "rampart",
+          "name": "Rampart",
+          "level": 1,
+          "department": "01",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.818
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "ser_aurelian_3d"
+      ],
+      "isolated": {
+        "sha256": "ee18183352a235d8dab45467f16a4af28cd89686836d647185111cbf9961e9ac",
+        "bytes": 74792,
+        "triangles": 4112,
+        "vertices": 4080,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Lit visor and needle",
+      "handling": "The helmet stays turned in the duel pose. The tip, guard and hilt keep their original positions.",
+      "shelf": {
+        "file": "ser_aurelian_3d/shelf.glb",
+        "sha256": "708c6feed043b50687f54276597ce7c893c22c2156e3d822b9eb3160d0678ab9",
+        "bytes": 80036,
+        "triangles": 4384,
+        "vertices": 4382
+      },
+      "full": {
+        "file": "ser_aurelian_3d/ser_aurelian_3d.glb",
+        "sha256": "ef808ddafa5a513e9aab5f552d1ae9db2d1f7b6c7a140eb49425fa0d8b2ad734",
+        "bytes": 82196,
+        "triangles": 4504,
+        "vertices": 4502
+      },
+      "shared": false,
+      "proof": "ser_aurelian_3d/proof_sheet.png",
+      "metrics": "ser_aurelian_3d/metrics.json",
+      "guide": "ser_aurelian_3d/README.md"
+    },
+    {
+      "id": "widow_cake_3d",
+      "name": "The Widow Cake",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 11370,
+        "indices": 38892,
+        "triangles": 12964
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "witching",
+          "name": "Witching Hour",
+          "level": 1,
+          "department": "01",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.595
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "widow_cake_3d"
+      ],
+      "isolated": {
+        "sha256": "65fd635ae3b58e348f801079e52986062b413c73e7cf127d42c9674ccfbbca40",
+        "bytes": 213148,
+        "vertices": 11323,
+        "triangles": 12685,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 279,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 2012,
+      "feature": "Sleepy eyes on all three tiers",
+      "handling": "Keep the rider and veil on the cake’s root. Some of the eyelids are visible only as the figure turns. The original veil still crosses them.",
+      "shelf": {
+        "file": "widow_cake_3d/shelf.glb",
+        "sha256": "f5e23549298877c186c8401d3ecbb8923e59a2822aa932e7f13fdc30af9230f1",
+        "bytes": 266792,
+        "triangles": 15201,
+        "vertices": 14533
+      },
+      "full": {
+        "file": "widow_cake_3d/widow_cake_3d.glb",
+        "sha256": "a7fd1bb917d21bb3493b0cea95b70882b54e668f8ca096b0c4686e1eda8e30e2",
+        "bytes": 273512,
+        "triangles": 15721,
+        "vertices": 14833
+      },
+      "shared": false,
+      "proof": "widow_cake_3d/proof_sheet.png",
+      "metrics": "widow_cake_3d/metrics.json",
+      "guide": "widow_cake_3d/README.md"
+    },
+    {
+      "id": "anchor_annie_3d",
+      "name": "Anchor Annie",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 7921,
+        "indices": 22866,
+        "triangles": 7622
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "divers",
+          "name": "Wreck Divers",
+          "level": 1,
+          "department": "02",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.79
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "anchor_annie_3d"
+      ],
+      "isolated": {
+        "sha256": "22e79bde75d7d9191010b68bc51f435f74cf3b6ebd8588729d93a08f425f0330",
+        "bytes": 141944,
+        "vertices": 7921,
+        "triangles": 7622,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Three slit pupils",
+      "handling": "Use the open figure in the diver slot. The curled shell has a separate model ID and pivot. Keep the three eyes fixed when turning the toy.",
+      "shelf": {
+        "file": "anchor_annie_3d/shelf.glb",
+        "sha256": "f60b9cda812975b5b2b9a823a0e38e0339546873dc2ca9e9f2717521f0c77cff",
+        "bytes": 167528,
+        "triangles": 8907,
+        "vertices": 9408
+      },
+      "full": {
+        "file": "anchor_annie_3d/anchor_annie_3d.glb",
+        "sha256": "26315a0bc10998f26f3d4803041b0628616e6261e8052ada3cab35a385e81105",
+        "bytes": 169544,
+        "triangles": 9025,
+        "vertices": 9517
+      },
+      "shared": false,
+      "proof": "anchor_annie_3d/proof_sheet.png",
+      "metrics": "anchor_annie_3d/metrics.json",
+      "guide": "anchor_annie_3d/README.md"
+    },
+    {
+      "id": "anchor_annie_ball_3d",
+      "name": "Anchor Annie · Cannonball",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 3220,
+        "indices": 9378,
+        "triangles": 3126
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "divers",
+          "name": "Wreck Divers",
+          "level": 1,
+          "department": "02",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.387
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "anchor_annie_ball_3d"
+      ],
+      "isolated": {
+        "sha256": "96db5a5c5e783dc02a66ed64c5a4c56e48fcaae4b9a4bde3e33243218ef1e37c",
+        "bytes": 58564,
+        "vertices": 3220,
+        "triangles": 3126,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Bands around the hub",
+      "handling": "Use this curled pose in the cannonball slot. Keep its independent center of rotation. The open standing pose is a separate file.",
+      "shelf": {
+        "file": "anchor_annie_ball_3d/shelf.glb",
+        "sha256": "077111b281ef15da8057cb858c841a2edb9a435c96eb0f81203c4550ae8809a7",
+        "bytes": 69628,
+        "triangles": 3637,
+        "vertices": 3884
+      },
+      "full": {
+        "file": "anchor_annie_ball_3d/anchor_annie_ball_3d.glb",
+        "sha256": "9708fa6a8d7a43762ff088376451d6ee0a83deb2708fd8b7eb9dd67592828cb8",
+        "bytes": 70520,
+        "triangles": 3690,
+        "vertices": 3932
+      },
+      "shared": false,
+      "proof": "anchor_annie_ball_3d/proof_sheet.png",
+      "metrics": "anchor_annie_ball_3d/metrics.json",
+      "guide": "anchor_annie_ball_3d/README.md"
+    },
+    {
+      "id": "captain_sump_3d",
+      "name": "Captain Sump",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 6590,
+        "indices": 18864,
+        "triangles": 6288
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "divers",
+          "name": "Wreck Divers",
+          "level": 1,
+          "department": "02",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.733
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "captain_sump_3d"
+      ],
+      "isolated": {
+        "sha256": "3caeea990d3336483ea428d83cd2af7610872d9bc57e8ead1aaff26ed47417bf",
+        "bytes": 117968,
+        "triangles": 6288,
+        "vertices": 6590,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 24,
+      "feature": "A blue eye behind brass slats",
+      "handling": "The shutter stays at its idle height. The slats and eye share the curved surface and turn with the helmet.",
+      "shelf": {
+        "file": "captain_sump_3d/shelf.glb",
+        "sha256": "37033ae624f92343075fb210f246efee8ae09c7cde8cfda549ad4a969c674e00",
+        "bytes": 126352,
+        "triangles": 6808,
+        "vertices": 7030
+      },
+      "full": {
+        "file": "captain_sump_3d/captain_sump_3d.glb",
+        "sha256": "9cf6b7900d13e9f9e3e27ab954b1630df66775683b0c078a0bbf61501b39c958",
+        "bytes": 169964,
+        "triangles": 9888,
+        "vertices": 9124
+      },
+      "shared": false,
+      "proof": "captain_sump_3d/proof_sheet.png",
+      "metrics": "captain_sump_3d/metrics.json",
+      "guide": "captain_sump_3d/README.md"
+    },
+    {
+      "id": "sever_3d",
+      "name": "Sever",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 2551,
+        "indices": 7608,
+        "triangles": 2536
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "divers",
+          "name": "Wreck Divers",
+          "level": 1,
+          "department": "02",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.974
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "sever_3d"
+      ],
+      "isolated": {
+        "sha256": "08b15de8e06a5c770cd2e75c2ce97647f533dc70034da6248628724636386a66",
+        "bytes": 46972,
+        "vertices": 2551,
+        "triangles": 2536,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Scarf, fins and eyes",
+      "handling": "The original toe lines reach below the shelf. Only the strokes below their attachment have been shortened to keep the feet on the floor. Turn the fins with the body.",
+      "shelf": {
+        "file": "sever_3d/shelf.glb",
+        "sha256": "9d4af6ea149142955409cdd6a422ad00d080e8edb19d828387bf41e31ce209f5",
+        "bytes": 60156,
+        "triangles": 3313,
+        "vertices": 3259
+      },
+      "full": {
+        "file": "sever_3d/sever_3d.glb",
+        "sha256": "954f0a2b7122cdde1b0b1895e7aa2eb01af5af59abbd571f14c77893ad4aaad8",
+        "bytes": 65512,
+        "triangles": 3628,
+        "vertices": 3548
+      },
+      "shared": false,
+      "proof": "sever_3d/proof_sheet.png",
+      "metrics": "sever_3d/metrics.json",
+      "guide": "sever_3d/README.md"
+    },
+    {
+      "id": "siphon_3d",
+      "name": "Siphon",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 2493,
+        "indices": 7200,
+        "triangles": 2400
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "divers",
+          "name": "Wreck Divers",
+          "level": 1,
+          "department": "02",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.771
+        }
+      ]
+    },
+    {
+      "id": "mother_drain_3d",
+      "name": "Little Mother Drain",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6411,
+        "indices": 18345,
+        "triangles": 6115
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "bath",
+          "name": "Bath Brigade",
+          "level": 0,
+          "department": "03",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.658
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "mother_drain_3d"
+      ],
+      "isolated": {
+        "sha256": "c40020456825c85a9631ff545aa84257691eae83781821f5fbab844dd1ee598d",
+        "bytes": 114784,
+        "vertices": 6411,
+        "triangles": 6115,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A face inside the hood",
+      "handling": "Let the ladle, chain and hood sway together on pickup. The tooth and two curved mouth strokes stay seated inside the hood. The ladle crosses the face at this angle.",
+      "shelf": {
+        "file": "mother_drain_3d/shelf.glb",
+        "sha256": "50a383a4d8ff6389b8712c1803d8f1b51f77748791f97cf370d554b29487ef35",
+        "bytes": 116540,
+        "triangles": 6332,
+        "vertices": 6447
+      },
+      "full": {
+        "file": "mother_drain_3d/mother_drain_3d.glb",
+        "sha256": "62c49f4e37482d872f79d3657a96b04f1638dfd7eea8a9d2e22cb87b09153814",
+        "bytes": 116972,
+        "triangles": 6368,
+        "vertices": 6465
+      },
+      "shared": false,
+      "proof": "mother_drain_3d/proof_sheet.png",
+      "metrics": "mother_drain_3d/metrics.json",
+      "guide": "mother_drain_3d/README.md"
+    },
+    {
+      "id": "proprietress_3d",
+      "name": "The Proprietress",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 11359,
+        "indices": 47946,
+        "triangles": 15982
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "bath",
+          "name": "Bath Brigade",
+          "level": 0,
+          "department": "03",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.971
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "proprietress_3d"
+      ],
+      "isolated": {
+        "sha256": "99b46fb7d9874696708755041b81b3dbeb70fad04db79910c06c960697de99b4",
+        "bytes": 233364,
+        "vertices": 11359,
+        "triangles": 15982,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 5264,
+      "feature": "Smile and blush",
+      "handling": "Keep the pool and figure on a shared pivot. The waves are a single frozen frame on the robe. The cheek marks and eyelids follow the face.",
+      "shelf": {
+        "file": "proprietress_3d/shelf.glb",
+        "sha256": "bed45190d4f755411c38b542001d80268a1d1053a116d7fd71bbe39374ef8e36",
+        "bytes": 260116,
+        "triangles": 17654,
+        "vertices": 12750
+      },
+      "full": {
+        "file": "proprietress_3d/proprietress_3d.glb",
+        "sha256": "04839caf501007da4295504f20652ff02c45d797bdfd205eee49880f625116bb",
+        "bytes": 283156,
+        "triangles": 19294,
+        "vertices": 13850
+      },
+      "shared": false,
+      "proof": "proprietress_3d/proof_sheet.png",
+      "metrics": "proprietress_3d/metrics.json",
+      "guide": "proprietress_3d/README.md"
+    },
+    {
+      "id": "the_soak_3d",
+      "name": "The Soak",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 3874,
+        "indices": 13761,
+        "triangles": 4587
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "bath",
+          "name": "Bath Brigade",
+          "level": 0,
+          "department": "03",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.575
+        }
+      ],
+      "family": "glass",
+      "nodes": [
+        "the_soak_3d",
+        "the_soak_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "23e06176e8044656e4b7201c7540bcd6cccaf17a876e41b7b6aabef2c4299dcf",
+        "bytes": 75796,
+        "vertices": 3874,
+        "triangles": 4587,
+        "shellTriangles": 1062
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Trill inside the dome",
+      "handling": "The sprite changes its lean, wobble, mouth, drips and bubbles. The toy stays inside the body. Rotate the two nodes together. The toy and bubbles are frozen in the display pose, and the near highlight may cross them during pickup.",
+      "shelf": {
+        "file": "the_soak_3d_trill/shelf.glb",
+        "sha256": "93c25cd492474ca977d0fe54c59242cd6270f4b8a0b9bb4955b3d22e120ab879",
+        "bytes": 125128,
+        "triangles": 7229,
+        "vertices": 6666
+      },
+      "full": {
+        "file": "the_soak_3d_trill/the_soak_3d.glb",
+        "sha256": "11d275bd2f64bcbc78da4eec275930763f6d4e425fe5b97fcf5ad5757253185f",
+        "bytes": 221096,
+        "triangles": 12635,
+        "vertices": 11960
+      },
+      "shared": false,
+      "proof": "the_soak_3d_trill/proof_sheet.png",
+      "metrics": "the_soak_3d_trill/metrics.json",
+      "guide": "the_soak_3d_trill/README.md",
+      "edition": "Trill",
+      "alternate": {
+        "shelf": {
+          "file": "the_soak_3d/shelf.glb",
+          "sha256": "f0c978efd4f33071e16823e884e3622032d7a756e44a0f36a635456732fbcb95",
+          "bytes": 135588,
+          "triangles": 7821,
+          "vertices": 7237
+        },
+        "full": {
+          "file": "the_soak_3d/the_soak_3d.glb",
+          "sha256": "779651bd7619e2900de0b644db8aba0ae63655281d9b0c48531cd535aa14e7f6",
+          "bytes": 227584,
+          "triangles": 12893,
+          "vertices": 12367
+        },
+        "shared": false,
+        "proof": "the_soak_3d/proof_sheet.png",
+        "metrics": "the_soak_3d/metrics.json",
+        "guide": "the_soak_3d/README.md"
+      },
+      "standalone": {
+        "file": "the_soak_3d_trill/trill_float.glb",
+        "sha256": "27506a0f591a8f7cc6419b097c6b50fc3f1bd88cd84da8600bfb0af9c8a2822d",
+        "bytes": 21204,
+        "triangles": 1398,
+        "vertices": 975
+      }
+    },
+    {
+      "id": "bulwark_3d",
+      "name": "The Bulwark",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 3185,
+        "indices": 9120,
+        "triangles": 3040
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "robotShop",
+          "name": "Robot Commander • Workshop",
+          "level": 1,
+          "department": "05",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.595
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "bulwark_3d"
+      ],
+      "isolated": {
+        "sha256": "69f615f8ff3c035c49bd604029f9bca3c647c6f15d81a92a0041225dcb14e162",
+        "bytes": 57608,
+        "vertices": 3185,
+        "triangles": 3040,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A continuous magenta visor",
+      "handling": "The open frame houses one solid cast. The pilot and canopy are separate game effects. Leave the opening clear and preserve the visor lights on the hull.",
+      "shelf": {
+        "file": "bulwark_3d/shelf.glb",
+        "sha256": "423afc469b4913abf6cf732ab1f2230d3b5948c612011cd112d24c21ac8c4a7f",
+        "bytes": 71996,
+        "triangles": 3669,
+        "vertices": 4067
+      },
+      "full": {
+        "file": "bulwark_3d/bulwark_3d.glb",
+        "sha256": "7e309674ec4c23d650540c19d8715d6ea840fc1731d34adce2851601b1a3f914",
+        "bytes": 73644,
+        "triangles": 3770,
+        "vertices": 4154
+      },
+      "shared": false,
+      "proof": "bulwark_3d/proof_sheet.png",
+      "metrics": "bulwark_3d/metrics.json",
+      "guide": "bulwark_3d/README.md"
+    },
+    {
+      "id": "pilot_quib_3d",
+      "name": "Pilot Quib",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 4413,
+        "indices": 13251,
+        "triangles": 4417
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "robotShop",
+          "name": "Robot Commander • Workshop",
+          "level": 1,
+          "department": "05",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.055
+        },
+        {
+          "key": "front24",
+          "name": "Studio Arcade • Orbital game",
+          "level": 1,
+          "department": "24",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.521
+        }
+      ],
+      "family": "glass",
+      "nodes": [
+        "pilot_quib_3d",
+        "pilot_quib_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "26c6890ba66084f30b40c2c5b158e30a09b6bbfd7ee15f60794210826a9b8a70",
+        "bytes": 81256,
+        "vertices": 4413,
+        "triangles": 4417,
+        "shellTriangles": 2315
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Clear sightline through the dome",
+      "handling": "The fins, standing legs and pilot can bob and roll in the original. Keep the bowl and its occupant on one root for shelf and pickup motion. This pose fixes the waterline. If animated later, keep the water level independently of the pilot’s roll.",
+      "shelf": {
+        "file": "pilot_quib_3d/shelf.glb",
+        "sha256": "7264b76e9c745ccf263d6979b85e49493070a6e203dd4799081f4d3ab482db7a",
+        "bytes": 66448,
+        "triangles": 3659,
+        "vertices": 3556
+      },
+      "full": {
+        "file": "pilot_quib_3d/pilot_quib_3d.glb",
+        "sha256": "022ebac32666223df30a2b75a540f10c7d5a75cc2e27c5aef6dec5f418361e40",
+        "bytes": 84812,
+        "triangles": 4624,
+        "vertices": 4604
+      },
+      "shared": false,
+      "proof": "pilot_quib_3d/proof_sheet.png",
+      "metrics": "pilot_quib_3d/metrics.json",
+      "guide": "pilot_quib_3d/README.md"
+    },
+    {
+      "id": "lady_gloss_3d",
+      "name": "Lady Gloss",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 3200,
+        "indices": 8352,
+        "triangles": 2784
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "vanity",
+          "name": "Palace Charms • Heart mirror",
+          "level": 2,
+          "department": "06",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.816
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "lady_gloss_3d"
+      ],
+      "isolated": {
+        "sha256": "2c45a15d96682e3bb4731e59172ac6245dff0366aed2b80dc4f6ceb1b1cb3976",
+        "bytes": 56256,
+        "vertices": 3200,
+        "triangles": 2784,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 202,
+      "feature": "Eyes and mouth",
+      "handling": "Use the cream and red original in the vanity slot. Keep the separate silver reflection on its own transform. The fan and the swept crest are fixed in this pose.",
+      "shelf": {
+        "file": "lady_gloss_3d/shelf.glb",
+        "sha256": "b07705834f89779b6a537a22a1f86c3410f6394d7ed5dd58a25e68c820a8643e",
+        "bytes": 60648,
+        "triangles": 2984,
+        "vertices": 3464
+      },
+      "full": {
+        "file": "lady_gloss_3d/lady_gloss_3d.glb",
+        "sha256": "b6be0bd7c853b39756e003f48ab4803a3574cf04dc201df5f28bdd9d98797168",
+        "bytes": 65184,
+        "triangles": 3304,
+        "vertices": 3682
+      },
+      "shared": false,
+      "proof": "lady_gloss_3d/proof_sheet.png",
+      "metrics": "lady_gloss_3d/metrics.json",
+      "guide": "lady_gloss_3d/README.md"
+    },
+    {
+      "id": "lady_gloss_glass_3d",
+      "name": "Lady Gloss · Reflection",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 3200,
+        "indices": 8352,
+        "triangles": 2784
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "vanity",
+          "name": "Palace Charms • Heart mirror",
+          "level": 2,
+          "department": "06",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.522
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "lady_gloss_glass_3d"
+      ],
+      "isolated": {
+        "sha256": "ee27f1f83a64ade95afc24ee2e4bd658b6d3f266a98a8140baea18182c5c7cf1",
+        "bytes": 56268,
+        "vertices": 3200,
+        "triangles": 2784,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 202,
+      "feature": "Silver reflection",
+      "handling": "This is the independent mirror figure. Place it in its own slot. Its silver stripes and diagonal highlight use the source mirror projection. Avoid placing it over the solid figure.",
+      "shelf": {
+        "file": "lady_gloss_glass_3d/shelf.glb",
+        "sha256": "b177091b75eb75baf04b92bff57e9dda92dc6e24661dbc262f5663cd5dded307",
+        "bytes": 81312,
+        "triangles": 4730,
+        "vertices": 4312
+      },
+      "full": {
+        "file": "lady_gloss_glass_3d/lady_gloss_glass_3d.glb",
+        "sha256": "40a15210e3d1e8fa46a132762cbce29717c2f29cdceb2998021b463a6fb10a97",
+        "bytes": 108240,
+        "triangles": 6207,
+        "vertices": 5817
+      },
+      "shared": false,
+      "proof": "lady_gloss_glass_3d/proof_sheet.png",
+      "metrics": "lady_gloss_glass_3d/metrics.json",
+      "guide": "lady_gloss_glass_3d/README.md",
+      "alternateLayers": {
+        "README.md": "lady_gloss_glass_3d/layers/README.md",
+        "ghost.glb": "lady_gloss_glass_3d/layers/ghost.glb",
+        "projection.json": "lady_gloss_glass_3d/layers/projection.json",
+        "mirror.mjs": "lady_gloss_glass_3d/layers/mirror.mjs"
+      }
+    },
+    {
+      "id": "tide_contessa_3d",
+      "name": "The Tide Countess",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 8060,
+        "indices": 25290,
+        "triangles": 8430
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "vanity",
+          "name": "Palace Charms • Heart mirror",
+          "level": 2,
+          "department": "06",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.691
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "tide_contessa_3d"
+      ],
+      "isolated": {
+        "sha256": "5edde5bdd246cb0922d60f0f68c0780cd78aed91bf6e423c00cb8f004533e8c7",
+        "bytes": 148460,
+        "vertices": 8060,
+        "triangles": 8430,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Almond eyes and coral smile",
+      "handling": "The eye glints, brows and lips stay on the turned head. Keep her original placement beside the vanity mirror.",
+      "shelf": {
+        "file": "tide_contessa_3d/shelf.glb",
+        "sha256": "24a25ee72b9762de26e2ba8df058e835da7ad3b4cf00fe7a9ca927fec8ea3992",
+        "bytes": 153476,
+        "triangles": 8683,
+        "vertices": 8349
+      },
+      "full": {
+        "file": "tide_contessa_3d/tide_contessa_3d.glb",
+        "sha256": "2149a03ad59e4312624098c6fa8e678ac159ed4b3f4b295634b30405299dc4fb",
+        "bytes": 154332,
+        "triangles": 8740,
+        "vertices": 8392
+      },
+      "shared": false,
+      "proof": "tide_contessa_3d/proof_sheet.png",
+      "metrics": "tide_contessa_3d/metrics.json",
+      "guide": "tide_contessa_3d/README.md"
+    },
+    {
+      "id": "pallbearers_3d",
+      "name": "The Pallbearers",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 9815,
+        "indices": 29400,
+        "triangles": 9800
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "market",
+          "name": "Midnight Market",
+          "level": 2,
+          "department": "08",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.926
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "pallbearers_3d"
+      ],
+      "isolated": {
+        "sha256": "d82bf26bacfd2c7f794138f1845adf5480c2ee6091aaab621ae013385b21f748",
+        "bytes": 177740,
+        "vertices": 9815,
+        "triangles": 9800,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Sockets and teeth",
+      "handling": "Move the four bearers and the casket together. If articulated later, keep each pair of socket glints on its own skull and the central eye on the lid.",
+      "shelf": {
+        "file": "pallbearers_3d/shelf.glb",
+        "sha256": "048dc99719db000726d82b9cf8577e5fa671cdabddcd41d569c940df7b5f261e",
+        "bytes": 229884,
+        "triangles": 12540,
+        "vertices": 12788
+      },
+      "full": {
+        "file": "pallbearers_3d/pallbearers_3d.glb",
+        "sha256": "d58a4caa260cfb50fd3e7e8a59e42d73c16e2a5903782e88ef5f841b690c270e",
+        "bytes": 243084,
+        "triangles": 13204,
+        "vertices": 13556
+      },
+      "shared": false,
+      "proof": "pallbearers_3d/proof_sheet.png",
+      "metrics": "pallbearers_3d/metrics.json",
+      "guide": "pallbearers_3d/README.md"
+    },
+    {
+      "id": "plague_cherubs_3d",
+      "name": "The Plague Puffs",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 3397,
+        "indices": 9570,
+        "triangles": 3190
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "market",
+          "name": "Midnight Market",
+          "level": 2,
+          "department": "08",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.387
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "plague_cherubs_3d",
+        "plague_cherubs_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "ebd9e7b7002d9d30c3d8987d19723b874d4039528d84b7eece51336ac34879d3",
+        "bytes": 61712,
+        "vertices": 3397,
+        "triangles": 3190,
+        "shellTriangles": 185
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Eyes and wing faces",
+      "handling": "Keep the three faces and all four wings on one root. Draw the wing layer last. The worn holes are open and the wings nearly disappear edge-on.",
+      "shelf": {
+        "file": "plague_cherubs_3d/shelf.glb",
+        "sha256": "8ab216b3aa060a6726bd3472d087c9dc847b3d7ef0c844428487b90b726cb170",
+        "bytes": 93424,
+        "triangles": 4947,
+        "vertices": 5159
+      },
+      "full": {
+        "file": "plague_cherubs_3d/plague_cherubs_3d.glb",
+        "sha256": "34a516f4a8476109d2bc3f5bc509b8aca5c8fb613815356b71cfd8e531330c77",
+        "bytes": 105032,
+        "triangles": 5559,
+        "vertices": 5820
+      },
+      "shared": false,
+      "proof": "plague_cherubs_3d/proof_sheet.png",
+      "metrics": "plague_cherubs_3d/metrics.json",
+      "guide": "plague_cherubs_3d/README.md"
+    },
+    {
+      "id": "gigawatt_gail_3d",
+      "name": "Gigawatt Gail",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 6626,
+        "indices": 19398,
+        "triangles": 6466
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "signal",
+          "name": "Signal Club",
+          "level": 1,
+          "department": "09",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.881
+        }
+      ]
+    },
+    {
+      "id": "ion_gremlin_3d",
+      "name": "The Ion Gremlin",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5456,
+        "indices": 15198,
+        "triangles": 5066
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "signal",
+          "name": "Signal Club",
+          "level": 1,
+          "department": "09",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.817
+        },
+        {
+          "key": "front9",
+          "name": "Signal Club • Split controller",
+          "level": 1,
+          "department": "09",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.49
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "ion_gremlin_3d"
+      ],
+      "isolated": {
+        "sha256": "322cd90e18dca4347dc4fc7607550d61489fac9c1afea540132479b09c25ae1b",
+        "bytes": 97028,
+        "triangles": 5066,
+        "vertices": 5456,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 173,
+      "feature": "Coils on four legs",
+      "handling": "Each coil follows its own leg across the original bend. The gold joints and pale foot tips stay in place.",
+      "shelf": {
+        "file": "ion_gremlin_3d/shelf.glb",
+        "sha256": "417ead321f88065522e0880a233d059e1cad5966e8f88827dfb32d25e374f20a",
+        "bytes": 115500,
+        "triangles": 5794,
+        "vertices": 6632
+      },
+      "full": {
+        "file": "ion_gremlin_3d/ion_gremlin_3d.glb",
+        "sha256": "8d70979fe16ae50544a23d08ba092f96dd88b839b0275fc2235976cce7c6ec4f",
+        "bytes": 117324,
+        "triangles": 5906,
+        "vertices": 6728
+      },
+      "shared": false,
+      "proof": "ion_gremlin_3d/proof_sheet.png",
+      "metrics": "ion_gremlin_3d/metrics.json",
+      "guide": "ion_gremlin_3d/README.md"
+    },
+    {
+      "id": "thornwire_3d",
+      "name": "Thornwire",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 8670,
+        "indices": 23028,
+        "triangles": 7676
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "signal",
+          "name": "Signal Club",
+          "level": 1,
+          "department": "09",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.493
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "thornwire_3d"
+      ],
+      "isolated": {
+        "sha256": "70cecca6551c62dc92e59fcdfd65278afdabf97cb2dc02a638c28bfa4fe93d39",
+        "bytes": 151252,
+        "vertices": 8670,
+        "triangles": 7676,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 48,
+      "feature": "Focus rings and irises",
+      "handling": "Each eye keeps its own bright point in the original gaze direction. The three lit rings belong on the active lenses.",
+      "shelf": {
+        "file": "thornwire_3d/shelf.glb",
+        "sha256": "57bcf6366df884db8304169266cab469e34547b1515d1c08fa0ab52359381235",
+        "bytes": 162280,
+        "triangles": 8372,
+        "vertices": 9239
+      },
+      "full": {
+        "file": "thornwire_3d/thornwire_3d.glb",
+        "sha256": "57bcf6366df884db8304169266cab469e34547b1515d1c08fa0ab52359381235",
+        "bytes": 162280,
+        "triangles": 8372,
+        "vertices": 9239
+      },
+      "shared": true,
+      "proof": "thornwire_3d/proof_sheet.png",
+      "metrics": "thornwire_3d/metrics.json",
+      "guide": "thornwire_3d/README.md"
+    },
+    {
+      "id": "harvester_3d",
+      "name": "The Harvester",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 9053,
+        "indices": 29925,
+        "triangles": 9975
+      },
+      "placements": 3,
+      "sites": [
+        {
+          "key": "trial",
+          "name": "Time Trial",
+          "level": 1,
+          "department": "10",
+          "count": 3,
+          "pickable": 3,
+          "max": 1.123
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "harvester_3d"
+      ],
+      "isolated": {
+        "sha256": "c6e40368270aea25b0ea7f0030b1c6d4b149eb0de9f81a898c7cf1a3d9963493",
+        "bytes": 169640,
+        "vertices": 9053,
+        "triangles": 9975,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 1770,
+      "feature": "Cutting edges",
+      "handling": "Preserve the open scan lines of the hologram and the gap between the blades. Turn both scythes with their original mounts.",
+      "shelf": {
+        "file": "harvester_3d/shelf.glb",
+        "sha256": "55fec71342ed48a5f64937cb659e6bbe2818584ec48531039a41e5033f8c8786",
+        "bytes": 188552,
+        "triangles": 11631,
+        "vertices": 9799
+      },
+      "full": {
+        "file": "harvester_3d/harvester_3d.glb",
+        "sha256": "6421e04dfb0370e0572bf203aa70c12394afdc600553f85c07426f744ed5ec8e",
+        "bytes": 194192,
+        "triangles": 12183,
+        "vertices": 9993
+      },
+      "shared": false,
+      "proof": "harvester_3d/proof_sheet.png",
+      "metrics": "harvester_3d/metrics.json",
+      "guide": "harvester_3d/README.md"
+    },
+    {
+      "id": "ronin_rewind_3d",
+      "name": "Rogue Rewind",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5909,
+        "indices": 20217,
+        "triangles": 6739
+      },
+      "placements": 3,
+      "sites": [
+        {
+          "key": "trial",
+          "name": "Time Trial",
+          "level": 1,
+          "department": "10",
+          "count": 3,
+          "pickable": 3,
+          "max": 1.003
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "ronin_rewind_3d"
+      ],
+      "isolated": {
+        "sha256": "611823880ab1d1711516b1ac570aeb4f107db36d2ce459a35a693649005b9574",
+        "bytes": 112500,
+        "triangles": 6739,
+        "vertices": 5909,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 1032,
+      "feature": "Hands and pins on the wing dials",
+      "handling": "Both sides of each wing carry the same dial in the folded pose. The upper eyes remain hidden beneath the crest.",
+      "shelf": {
+        "file": "ronin_rewind_3d/shelf.glb",
+        "sha256": "927efd560c12abc2bab5052b44632d06c902968b3de50796a2826fe102f041f7",
+        "bytes": 122156,
+        "triangles": 7594,
+        "vertices": 6287
+      },
+      "full": {
+        "file": "ronin_rewind_3d/ronin_rewind_3d.glb",
+        "sha256": "977759651abbfbe7825eb00c749f5f00f5da6a68ec88aebd8f9ef28866d3aa30",
+        "bytes": 133372,
+        "triangles": 8575,
+        "vertices": 6731
+      },
+      "shared": false,
+      "proof": "ronin_rewind_3d/proof_sheet.png",
+      "metrics": "ronin_rewind_3d/metrics.json",
+      "guide": "ronin_rewind_3d/README.md"
+    },
+    {
+      "id": "ash_cartographer_3d",
+      "name": "The Ash Cartographer",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 3544,
+        "indices": 9750,
+        "triangles": 3250
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "forge",
+          "name": "Sky Forge",
+          "level": 0,
+          "department": "13",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.504
+        },
+        {
+          "key": "front13",
+          "name": "Lift Crew & Sky Forge • Airlift kits",
+          "level": 0,
+          "department": "13",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.447
+        }
+      ],
+      "family": "lantern",
+      "nodes": [
+        "ash_cartographer_3d"
+      ],
+      "isolated": {
+        "sha256": "aa0f3aa47feac2b3f9ff253eb36a3f6fbae8902497f1784c880df111f2f8cf62",
+        "bytes": 63192,
+        "triangles": 3250,
+        "vertices": 3544,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Reflective harness",
+      "handling": "The strips follow the existing curves on the abdomen and chest. The legs and mapping gear retain their pose.",
+      "shelf": {
+        "file": "ash_cartographer_3d/shelf.glb",
+        "sha256": "38ff4b100ae3bbec883c96068c5806558e337cc51f47f816d2758c960f6f55d8",
+        "bytes": 71656,
+        "triangles": 3748,
+        "vertices": 4001
+      },
+      "full": {
+        "file": "ash_cartographer_3d/ash_cartographer_3d.glb",
+        "sha256": "e6db05be636480a9a4b192cac0507ea404b76a34819482d4b77cf9f03ce28dcb",
+        "bytes": 73756,
+        "triangles": 3884,
+        "vertices": 4108
+      },
+      "shared": false,
+      "proof": "ash_cartographer_3d/proof_sheet.png",
+      "metrics": "ash_cartographer_3d/metrics.json",
+      "guide": "ash_cartographer_3d/README.md"
+    },
+    {
+      "id": "brazier_knight_3d",
+      "name": "The Brazier Knight",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6937,
+        "indices": 18582,
+        "triangles": 6194
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "forge",
+          "name": "Sky Forge",
+          "level": 0,
+          "department": "13",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.789
+        }
+      ],
+      "family": "lantern",
+      "nodes": [
+        "brazier_knight_3d"
+      ],
+      "isolated": {
+        "sha256": "789cca649604af8e1bea46e57931884426b3c0a77dd372e71a31277624a5a9f9",
+        "bytes": 121572,
+        "triangles": 6194,
+        "vertices": 6937,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 519,
+      "feature": "Ember diamonds",
+      "handling": "The inlays sit within the four original faces. Turn the figure to see the markings on the far side.",
+      "shelf": {
+        "file": "brazier_knight_3d/shelf.glb",
+        "sha256": "39e759c0928adc5435529db42177c33c439532feea58a5e69b63afc699ba902c",
+        "bytes": 123472,
+        "triangles": 6290,
+        "vertices": 7048
+      },
+      "full": {
+        "file": "brazier_knight_3d/brazier_knight_3d.glb",
+        "sha256": "8b09b4c430fc34b46a5a55bcbb0f461bb19f4eb5cfca4597f87ab41f6ff5a62d",
+        "bytes": 126052,
+        "triangles": 6436,
+        "vertices": 7190
+      },
+      "shared": false,
+      "proof": "brazier_knight_3d/proof_sheet.png",
+      "metrics": "brazier_knight_3d/metrics.json",
+      "guide": "brazier_knight_3d/README.md"
+    },
+    {
+      "id": "kiln_cantor_3d",
+      "name": "The Kiln Warbler",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6467,
+        "indices": 15018,
+        "triangles": 5006
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "forge",
+          "name": "Sky Forge",
+          "level": 0,
+          "department": "13",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.058
+        }
+      ],
+      "family": "lantern",
+      "nodes": [
+        "kiln_cantor_3d"
+      ],
+      "isolated": {
+        "sha256": "6ca1a4ffef586607b0c78e1942a8fad18a40fcc67813b2c6711c64c3aae54434",
+        "bytes": 108796,
+        "triangles": 5006,
+        "vertices": 6467,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Eyes above the hearth",
+      "handling": "The fire is a static color inset. The raised arch, keystone and sill keep their original positions.",
+      "shelf": {
+        "file": "kiln_cantor_3d/shelf.glb",
+        "sha256": "a7f5196def608e3c849e97012b45fe2c31e4fc7b2327b979c7f3cee77f01f64a",
+        "bytes": 120064,
+        "triangles": 5620,
+        "vertices": 7100
+      },
+      "full": {
+        "file": "kiln_cantor_3d/kiln_cantor_3d.glb",
+        "sha256": "4f8f90d69518e7574789677505e1ece64f4ade66a2611a6cbd283dac80f07689",
+        "bytes": 124084,
+        "triangles": 5862,
+        "vertices": 7314
+      },
+      "shared": false,
+      "proof": "kiln_cantor_3d/proof_sheet.png",
+      "metrics": "kiln_cantor_3d/metrics.json",
+      "guide": "kiln_cantor_3d/README.md"
+    },
+    {
+      "id": "scrivener_3d",
+      "name": "The Scrivener",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 5948,
+        "indices": 21936,
+        "triangles": 7312
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "paper",
+          "name": "Paper Works",
+          "level": 0,
+          "department": "15",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.174
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "scrivener_3d"
+      ],
+      "isolated": {
+        "sha256": "895bbb793b126d1a4f933208e43a706752346a7d40f31a9e7e7d1c58786a8c47",
+        "bytes": 116160,
+        "triangles": 7278,
+        "vertices": 5945,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 34,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 1902,
+      "feature": "Ink on both sides",
+      "handling": "The paper follows the original folds. The open gap between the head and collar is intentional.",
+      "shelf": {
+        "file": "scrivener_3d/shelf.glb",
+        "sha256": "ecfcd8aed95c6b8b3455fb2ad4cad18b00eed8ac96e8193014cb15364184c7cf",
+        "bytes": 125584,
+        "triangles": 8142,
+        "vertices": 6299
+      },
+      "full": {
+        "file": "scrivener_3d/scrivener_3d.glb",
+        "sha256": "1456478c488a268155f7cc133e783e0bfbbafba2df20fa990f2f7945865dcb16",
+        "bytes": 128632,
+        "triangles": 8408,
+        "vertices": 6420
+      },
+      "shared": false,
+      "proof": "scrivener_3d/proof_sheet.png",
+      "metrics": "scrivener_3d/metrics.json",
+      "guide": "scrivener_3d/README.md"
+    },
+    {
+      "id": "spore_abbot_3d",
+      "name": "The Spore Elder",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6482,
+        "indices": 19833,
+        "triangles": 6611
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "paper",
+          "name": "Paper Works",
+          "level": 0,
+          "department": "15",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.544
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "spore_abbot_3d"
+      ],
+      "isolated": {
+        "sha256": "18f36bf45beea8c7fbb4e4180f32d91def92496b38738ee4544eace174e01dfe",
+        "bytes": 118612,
+        "vertices": 6482,
+        "triangles": 6611,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Lens and vents",
+      "handling": "Keep the slit pupil and pinpoint glint inside the lens. The three horizontal vents stay on the faceplate.",
+      "shelf": {
+        "file": "spore_abbot_3d/shelf.glb",
+        "sha256": "5aec099db131d7fe461612e12b75f2908e199e58bd5bd79d39ea8f707ebee359",
+        "bytes": 133828,
+        "triangles": 7377,
+        "vertices": 7365
+      },
+      "full": {
+        "file": "spore_abbot_3d/spore_abbot_3d.glb",
+        "sha256": "eb138345ca4dbd0bfb053a5f746bc57d948500e657efb9e113f7cf2bef398d93",
+        "bytes": 146872,
+        "triangles": 8197,
+        "vertices": 8042
+      },
+      "shared": false,
+      "proof": "spore_abbot_3d/proof_sheet.png",
+      "metrics": "spore_abbot_3d/metrics.json",
+      "guide": "spore_abbot_3d/README.md"
+    },
+    {
+      "id": "weeping_palm_3d",
+      "name": "The Weeping Frond",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 11591,
+        "indices": 34314,
+        "triangles": 11438
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "paper",
+          "name": "Paper Works",
+          "level": 0,
+          "department": "15",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.868
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "weeping_palm_3d"
+      ],
+      "isolated": {
+        "sha256": "2dcad23302800e0dc42e43448370b1248954c815c13ed71777a9ce52657419ee",
+        "bytes": 208884,
+        "vertices": 11591,
+        "triangles": 11438,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 3094,
+      "feature": "A frown and amber sap",
+      "handling": "Keep the lashes, frown and drops of sap seated on the face as the fronds turn. The sap is frozen in this pose.",
+      "shelf": {
+        "file": "weeping_palm_3d/shelf.glb",
+        "sha256": "1ef18bd4130991534ded846f099f37031b97af81997035a009e11a2a1e3fa4ef",
+        "bytes": 215756,
+        "triangles": 11793,
+        "vertices": 11984
+      },
+      "full": {
+        "file": "weeping_palm_3d/weeping_palm_3d.glb",
+        "sha256": "a2a74747b0c005659b2f633755adc7e10eef56d149f52c5a9e73fd4213868f67",
+        "bytes": 216416,
+        "triangles": 11829,
+        "vertices": 12021
+      },
+      "shared": false,
+      "proof": "weeping_palm_3d/proof_sheet.png",
+      "metrics": "weeping_palm_3d/metrics.json",
+      "guide": "weeping_palm_3d/README.md"
+    },
+    {
+      "id": "grinning_pyrocumulus_3d",
+      "name": "The Grinning Pyrocumulus",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 20130,
+        "indices": 52314,
+        "triangles": 17438
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "front16",
+          "name": "Sky & Water • Science bench",
+          "level": 0,
+          "department": "16",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.991
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "grinning_pyrocumulus_3d"
+      ],
+      "isolated": {
+        "sha256": "063272b1d3d42b1612ca93df6e69c6cb5e3aa1472ef41012c652a5615006c11d",
+        "bytes": 347372,
+        "triangles": 17438,
+        "vertices": 20130,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Ember eyes and staggered teeth",
+      "handling": "The eyes and smile curve around the cloud, so the teeth follow the cheeks on a turn. The plume and base keep their original positions.",
+      "shelf": {
+        "file": "grinning_pyrocumulus_3d/shelf.glb",
+        "sha256": "575d301cda9d992647f29c13cf241e4ff1a731806a85d48f50ad0db78cf9f320",
+        "bytes": 384600,
+        "triangles": 20908,
+        "vertices": 21499
+      },
+      "full": {
+        "file": "grinning_pyrocumulus_3d/grinning_pyrocumulus_3d.glb",
+        "sha256": "50ff302d4b55f5648bc3e7af5b3da31ca608a3f36b03b9a38387560012bfc072",
+        "bytes": 483460,
+        "triangles": 27429,
+        "vertices": 26476
+      },
+      "shared": false,
+      "proof": "grinning_pyrocumulus_3d/proof_sheet.png",
+      "metrics": "grinning_pyrocumulus_3d/metrics.json",
+      "guide": "grinning_pyrocumulus_3d/README.md"
+    },
+    {
+      "id": "clerk_of_rime_3d",
+      "name": "The Clerk of Rime",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 8965,
+        "indices": 37164,
+        "triangles": 12388
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "frostfire",
+          "name": "Frostfire",
+          "level": 0,
+          "department": "16",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.902
+        }
+      ]
+    },
+    {
+      "id": "brunhilde_3d",
+      "name": "Dame Clarion",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 4688,
+        "indices": 14316,
+        "triangles": 4772
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.961
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "brunhilde_3d"
+      ],
+      "isolated": {
+        "sha256": "5787877bd732b1d7fdb00a9f1628b5582046b2a45d6f9acc878a29d1590b34ee",
+        "bytes": 86040,
+        "triangles": 4772,
+        "vertices": 4688,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 832,
+      "feature": "A glint beneath each lash",
+      "handling": "The raised brows and projecting bell stay in their original pose. A turn reveals both eyes.",
+      "shelf": {
+        "file": "brunhilde_3d/shelf.glb",
+        "sha256": "e7285201363c4edc5973c41e29e1518359030246a6ee10800c2250ebb55cc81b",
+        "bytes": 92484,
+        "triangles": 5172,
+        "vertices": 5026
+      },
+      "full": {
+        "file": "brunhilde_3d/brunhilde_3d.glb",
+        "sha256": "e7285201363c4edc5973c41e29e1518359030246a6ee10800c2250ebb55cc81b",
+        "bytes": 92484,
+        "triangles": 5172,
+        "vertices": 5026
+      },
+      "shared": true,
+      "proof": "brunhilde_3d/proof_sheet.png",
+      "metrics": "brunhilde_3d/metrics.json",
+      "guide": "brunhilde_3d/README.md"
+    },
+    {
+      "id": "el_dorado_3d",
+      "name": "The Molten Minstrel",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6788,
+        "indices": 16716,
+        "triangles": 5572
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.352
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "el_dorado_3d"
+      ],
+      "isolated": {
+        "sha256": "9efa928b55c19c6e0f89afa280d69779a3ad213f141490760ed1f125da53d7a1",
+        "bytes": 116040,
+        "triangles": 5572,
+        "vertices": 6788,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Four marks above the eyes",
+      "handling": "The brows keep their original relief. The symbols and humming mouth remain fixed on the face.",
+      "shelf": {
+        "file": "el_dorado_3d/shelf.glb",
+        "sha256": "5985959e0b9870d293d753c05642722b4bdfc2ff9cf8324f919527e4b9396b7d",
+        "bytes": 129508,
+        "triangles": 6378,
+        "vertices": 7508
+      },
+      "full": {
+        "file": "el_dorado_3d/el_dorado_3d.glb",
+        "sha256": "c0ea1e77c265581308bd4df00f6942d1ed7cf75e3660642ecf51881c048033af",
+        "bytes": 131772,
+        "triangles": 6519,
+        "vertices": 7626
+      },
+      "shared": false,
+      "proof": "el_dorado_3d/proof_sheet.png",
+      "metrics": "el_dorado_3d/metrics.json",
+      "guide": "el_dorado_3d/README.md"
+    },
+    {
+      "id": "el_dorado_hat_3d",
+      "name": "The Molten Minstrel · Ring-Moon Hat",
+      "pack": "attic",
+      "action": "keep",
+      "packed": {
+        "vertices": 1527,
+        "indices": 3852,
+        "triangles": 1284
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.15
+        },
+        {
+          "key": "front8",
+          "name": "Palace Charms • Pearl lockets",
+          "level": 2,
+          "department": "08",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.469
+        }
+      ]
+    },
+    {
+      "id": "maestro_ohm_3d",
+      "name": "Conductor Ohm",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 7910,
+        "indices": 28260,
+        "triangles": 9420
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.984
+        }
+      ]
+    },
+    {
+      "id": "thunderbell_3d",
+      "name": "The Thunderbell",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 7926,
+        "indices": 21054,
+        "triangles": 7018
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.758
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "thunderbell_3d"
+      ],
+      "isolated": {
+        "sha256": "394d850c2ce89f4bd9cbf74f69e56fa8f29bf3195abd4bcf5178cdae9b48b2aa",
+        "bytes": 138376,
+        "triangles": 7018,
+        "vertices": 7926,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 3,
+      "feature": "Tilted lids and a crooked smile",
+      "handling": "The eyes keep their original centers and radii. The smile follows the bell above the gold trim.",
+      "shelf": {
+        "file": "thunderbell_3d/shelf.glb",
+        "sha256": "951a311a1d183f0fb497043b50fe046d9bee89d5d8d5d023ceb7a8b312c55f70",
+        "bytes": 143096,
+        "triangles": 7402,
+        "vertices": 8128
+      },
+      "full": {
+        "file": "thunderbell_3d/thunderbell_3d.glb",
+        "sha256": "bde5eb26283c4b6a7d22ae2276a295ee494a7501ba58e0c1fe3cb662052a7669",
+        "bytes": 146348,
+        "triangles": 7612,
+        "vertices": 8294
+      },
+      "shared": false,
+      "proof": "thunderbell_3d/proof_sheet.png",
+      "metrics": "thunderbell_3d/metrics.json",
+      "guide": "thunderbell_3d/README.md"
+    },
+    {
+      "id": "tolling_hollow_3d",
+      "name": "The Tolling Hollow",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 8670,
+        "indices": 21990,
+        "triangles": 7330
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.464
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "tolling_hollow_3d"
+      ],
+      "isolated": {
+        "sha256": "aba7579f95ee76c0c03dacbba27671ed77fcce0aaf9920858c8345b395076776",
+        "bytes": 148696,
+        "vertices": 8662,
+        "triangles": 7264,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 66,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Violet cracks and a living clapper",
+      "handling": "The eye belongs to this bell’s clapper. Leave the separate six-lobed small bell alone. For a swinging clapper the violet iris lines must move with the eye.",
+      "shelf": {
+        "file": "tolling_hollow_3d/shelf.glb",
+        "sha256": "884f8a7d63e3b8edf5f5ab4a928384b5ec130ec3fd1e782634ef97ce595e3032",
+        "bytes": 199276,
+        "triangles": 9861,
+        "vertices": 11576
+      },
+      "full": {
+        "file": "tolling_hollow_3d/tolling_hollow_3d.glb",
+        "sha256": "884f8a7d63e3b8edf5f5ab4a928384b5ec130ec3fd1e782634ef97ce595e3032",
+        "bytes": 199276,
+        "triangles": 9861,
+        "vertices": 11576
+      },
+      "shared": true,
+      "proof": "tolling_hollow_3d/proof_sheet.png",
+      "metrics": "tolling_hollow_3d/metrics.json",
+      "guide": "tolling_hollow_3d/README.md"
+    },
+    {
+      "id": "tolling_hollow_small_3d",
+      "name": "The Tolling Hollow · Small Bell",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 1773,
+        "indices": 4644,
+        "triangles": 1548
+      },
+      "placements": 5,
+      "sites": [
+        {
+          "key": "orchestraKits",
+          "name": "Noise Parade • Orchestra Kits",
+          "level": 0,
+          "department": "17",
+          "count": 3,
+          "pickable": 3,
+          "max": 0.352
+        },
+        {
+          "key": "organ",
+          "name": "Noise Parade • Pipe organ",
+          "level": 0,
+          "department": "17",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.331
+        }
+      ]
+    },
+    {
+      "id": "abbot_barnacle_3d",
+      "name": "Brinekeeper Barnacle",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 12206,
+        "indices": 44952,
+        "triangles": 14984
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "organ",
+          "name": "Noise Parade • Pipe organ",
+          "level": 0,
+          "department": "17",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.979
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "abbot_barnacle_3d"
+      ],
+      "isolated": {
+        "sha256": "c7035d51ed9e709c7e7fe0e09f9dd1ba7816f89c8f947f9e98c132f1810726cb",
+        "bytes": 237544,
+        "vertices": 12206,
+        "triangles": 14984,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 4005,
+      "feature": "Spots on the mantle",
+      "handling": "Turn the mantle to see both sets of rings. The drawing faces the other way by design. Keep the orientation used in the original pack.",
+      "shelf": {
+        "file": "abbot_barnacle_3d/shelf.glb",
+        "sha256": "a0bdabb276bb1e7331be920dd696aa1963b7e2fc01fe87444315815a8aa211e1",
+        "bytes": 273280,
+        "triangles": 17632,
+        "vertices": 13858
+      },
+      "full": {
+        "file": "abbot_barnacle_3d/abbot_barnacle_3d.glb",
+        "sha256": "de7759134a1d1f061a48f1b6ecfb9e6f64ac65ef2126ad58178e34c7c3992081",
+        "bytes": 274564,
+        "triangles": 17828,
+        "vertices": 13867
+      },
+      "shared": false,
+      "proof": "abbot_barnacle_3d/proof_sheet.png",
+      "metrics": "abbot_barnacle_3d/metrics.json",
+      "guide": "abbot_barnacle_3d/README.md"
+    },
+    {
+      "id": "copycat_marcel_3d",
+      "name": "Copycat Mirro",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5893,
+        "indices": 17178,
+        "triangles": 5726
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "tricks",
+          "name": "Pocket Circus • Mirror act",
+          "level": 2,
+          "department": "19",
+          "count": 2,
+          "pickable": 2,
+          "max": 1.413
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "copycat_marcel_3d"
+      ],
+      "isolated": {
+        "sha256": "f0c94f2afe9c95b243f98022e8983a6e3f4208d54c97e07f31cc15e01943abd4",
+        "bytes": 106232,
+        "triangles": 5726,
+        "vertices": 5893,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Reflections on a curved mask",
+      "handling": "The glints and smile are fixed to the curved mask. The pink lure, bent arm and legs keep their original pose.",
+      "shelf": {
+        "file": "copycat_marcel_3d/shelf.glb",
+        "sha256": "0c02296538f264a5916572f41097a4f0234a8e843a279420ca5a3634128251ea",
+        "bytes": 121612,
+        "triangles": 6808,
+        "vertices": 6635
+      },
+      "full": {
+        "file": "copycat_marcel_3d/copycat_marcel_3d.glb",
+        "sha256": "996b3b9d6f78db62f7011ebc1a85156eb177f8998c312d6f9ec89c5618062fca",
+        "bytes": 161968,
+        "triangles": 9201,
+        "vertices": 8801
+      },
+      "shared": false,
+      "proof": "copycat_marcel_3d/proof_sheet.png",
+      "metrics": "copycat_marcel_3d/metrics.json",
+      "guide": "copycat_marcel_3d/README.md"
+    },
+    {
+      "id": "acolyte_nil_3d",
+      "name": "Novice Nil",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 3120,
+        "indices": 8628,
+        "triangles": 2876
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.246
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "acolyte_nil_3d"
+      ],
+      "isolated": {
+        "sha256": "8dac11fda7008c968e2f5a33a7a33da20f3f39756ff6e16f799172354c31f949",
+        "bytes": 55848,
+        "triangles": 2876,
+        "vertices": 3120,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 96,
+      "feature": "Two eyes under the cowl",
+      "handling": "The head faces sideways in this pose. Turn toward the raised hand to see both eyes while keeping the staff clear.",
+      "shelf": {
+        "file": "acolyte_nil_3d/shelf.glb",
+        "sha256": "fdbc079c589442553383026c620c67f5e056cfff2f7b92d5c97814c68631ca3b",
+        "bytes": 63572,
+        "triangles": 3316,
+        "vertices": 3545
+      },
+      "full": {
+        "file": "acolyte_nil_3d/acolyte_nil_3d.glb",
+        "sha256": "fb2214b4f1dbdc76339484537b12b47078ccb3079ac15280f7d97709061b9249",
+        "bytes": 92576,
+        "triangles": 5349,
+        "vertices": 4945
+      },
+      "shared": false,
+      "proof": "acolyte_nil_3d/proof_sheet.png",
+      "metrics": "acolyte_nil_3d/metrics.json",
+      "guide": "acolyte_nil_3d/README.md"
+    },
+    {
+      "id": "attendant_3d",
+      "name": "The Attendant",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 9296,
+        "indices": 28749,
+        "triangles": 9583
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.555
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "attendant_3d"
+      ],
+      "isolated": {
+        "sha256": "6bb0f51740095b2ce44d49be922633a7c99ca5aa27576206f2c571deb5bf678a",
+        "bytes": 170204,
+        "vertices": 9296,
+        "triangles": 9583,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "An eye between the fronds",
+      "handling": "The hair still crosses the face. Turn slightly to the side to see the iris and its glint between the strands.",
+      "shelf": {
+        "file": "attendant_3d/shelf.glb",
+        "sha256": "53e6e42a4b317d97a35e4bfdcbb209760c536a84127020b272d6297d1dc9be8c",
+        "bytes": 172676,
+        "triangles": 9713,
+        "vertices": 9435
+      },
+      "full": {
+        "file": "attendant_3d/attendant_3d.glb",
+        "sha256": "8f4759477350db8a3d786c1ef887fde43c79c4e31c818ef55fb98821ab1016f9",
+        "bytes": 173036,
+        "triangles": 9735,
+        "vertices": 9454
+      },
+      "shared": false,
+      "proof": "attendant_3d/proof_sheet.png",
+      "metrics": "attendant_3d/metrics.json",
+      "guide": "attendant_3d/README.md"
+    },
+    {
+      "id": "chochin_3d",
+      "name": "The Lanternbloom",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 3805,
+        "indices": 10434,
+        "triangles": 3478
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.527
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "chochin_3d"
+      ],
+      "isolated": {
+        "sha256": "990757923efe9f279f9f000b61d2d53d6ab87d8c9b68226e1710aff0508602b7",
+        "bytes": 67676,
+        "triangles": 3478,
+        "vertices": 3805,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A lantern with a downward gaze",
+      "handling": "The eye sits in the existing lantern opening with its gaze tipped down eight degrees. The hook, light and feet stay in place.",
+      "shelf": {
+        "file": "chochin_3d/shelf.glb",
+        "sha256": "93a6623b635a3d31f461904048f1cce0d0636acbb288eec47e5e8a2362ab815f",
+        "bytes": 74244,
+        "triangles": 3874,
+        "vertices": 4156
+      },
+      "full": {
+        "file": "chochin_3d/chochin_3d.glb",
+        "sha256": "0b0fb4f819fe27e62e652f906ce188def994f7e06aba74adc5a777d7cf5103fd",
+        "bytes": 133784,
+        "triangles": 8376,
+        "vertices": 6866
+      },
+      "shared": false,
+      "proof": "chochin_3d/proof_sheet.png",
+      "metrics": "chochin_3d/metrics.json",
+      "guide": "chochin_3d/README.md"
+    },
+    {
+      "id": "hollow_courier_3d",
+      "name": "The Hollow Courier",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 3172,
+        "indices": 9078,
+        "triangles": 3026
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.53
+        }
+      ],
+      "family": "lantern",
+      "nodes": [
+        "hollow_courier_3d"
+      ],
+      "isolated": {
+        "sha256": "dc86387dd48589c62c08a5dc9dbff6076c194076499385b20a13ab35733545a2",
+        "bytes": 57380,
+        "triangles": 3026,
+        "vertices": 3172,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 30,
+      "feature": "Split porcelain mask",
+      "handling": "The crack remains a painted detail. The satchel strap still crosses part of the upper row of studs.",
+      "shelf": {
+        "file": "hollow_courier_3d/shelf.glb",
+        "sha256": "f2a2fd03c6eb4ecd6ca7af16619c8a8d78cd3079dca7cfa0a1ef9b5d685c6302",
+        "bytes": 74388,
+        "triangles": 4058,
+        "vertices": 4074
+      },
+      "full": {
+        "file": "hollow_courier_3d/hollow_courier_3d.glb",
+        "sha256": "f2a2fd03c6eb4ecd6ca7af16619c8a8d78cd3079dca7cfa0a1ef9b5d685c6302",
+        "bytes": 74388,
+        "triangles": 4058,
+        "vertices": 4074
+      },
+      "shared": true,
+      "proof": "hollow_courier_3d/proof_sheet.png",
+      "metrics": "hollow_courier_3d/metrics.json",
+      "guide": "hollow_courier_3d/README.md"
+    },
+    {
+      "id": "molting_saint_3d",
+      "name": "The Molting Monarch",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 8446,
+        "indices": 35148,
+        "triangles": 11716
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 2,
+          "pickable": 2,
+          "max": 1.744
+        }
+      ]
+    },
+    {
+      "id": "sclera_magus_3d",
+      "name": "The Sclera Seer",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 6792,
+        "indices": 18339,
+        "triangles": 6113
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.549
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "sclera_magus_3d"
+      ],
+      "isolated": {
+        "sha256": "d46f79464ebcf1ed4c7e6d0770271f4e306c61373e58cb19cbd6750ed1a6620d",
+        "bytes": 119340,
+        "vertices": 6792,
+        "triangles": 6113,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A slit pupil and belt eye",
+      "handling": "Keep the red iris in the upper socket and the small second eye fixed to the belt. The gaze is locked to this display pose.",
+      "shelf": {
+        "file": "sclera_magus_3d/shelf.glb",
+        "sha256": "067efba20fd14883b9ed19c8add7954485ef4e94e3b9ec7e947c5bf77141c2bc",
+        "bytes": 131600,
+        "triangles": 6752,
+        "vertices": 7492
+      },
+      "full": {
+        "file": "sclera_magus_3d/sclera_magus_3d.glb",
+        "sha256": "af2f67a75a525431836d79a3a250bf4ddac9d1a9975fb14f26ec73f5e3c5e9fc",
+        "bytes": 137132,
+        "triangles": 7048,
+        "vertices": 7805
+      },
+      "shared": false,
+      "proof": "sclera_magus_3d/proof_sheet.png",
+      "metrics": "sclera_magus_3d/metrics.json",
+      "guide": "sclera_magus_3d/README.md"
+    },
+    {
+      "id": "stitched_seraph_3d",
+      "name": "The Stitched Sentinel",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5058,
+        "indices": 11886,
+        "triangles": 3962
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.539
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "stitched_seraph_3d"
+      ],
+      "isolated": {
+        "sha256": "dec17573738ae88297f0b7e276433b52efab3caf43829bd32e154e39d6654c05",
+        "bytes": 85632,
+        "vertices": 5058,
+        "triangles": 3962,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Mask and brow crack",
+      "handling": "Keep the fractured mask on its existing pivot. The closed lids are part of the expression. The raised brow crack follows the head.",
+      "shelf": {
+        "file": "stitched_seraph_3d/shelf.glb",
+        "sha256": "090a95fc848bed1290a5340f2432cd8cda38f6ce337614232c4e27fa6f9e6aa8",
+        "bytes": 95456,
+        "triangles": 4447,
+        "vertices": 5632
+      },
+      "full": {
+        "file": "stitched_seraph_3d/stitched_seraph_3d.glb",
+        "sha256": "14eb53e25338cc1c04eaf7fe6c6505eb2ca750d88405bd7232b453ed9a3f81fb",
+        "bytes": 101556,
+        "triangles": 4740,
+        "vertices": 5994
+      },
+      "shared": false,
+      "proof": "stitched_seraph_3d/proof_sheet.png",
+      "metrics": "stitched_seraph_3d/metrics.json",
+      "guide": "stitched_seraph_3d/README.md"
+    },
+    {
+      "id": "taper_3d",
+      "name": "Taper, the Living Wick",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 6752,
+        "indices": 20640,
+        "triangles": 6880
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "curios",
+          "name": "Curio Club",
+          "level": 1,
+          "department": "20",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.527
+        }
+      ]
+    },
+    {
+      "id": "the_ladder_3d",
+      "name": "The Ladder",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 9705,
+        "indices": 27882,
+        "triangles": 9294
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "crane",
+          "name": "Bolt Crew • Crane kits",
+          "level": 0,
+          "department": "22",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.573
+        }
+      ],
+      "family": "lantern",
+      "nodes": [
+        "the_ladder_3d"
+      ],
+      "isolated": {
+        "sha256": "fbd2388ee089765f288a08596ad134a543852c8fdade10565e738b0da7509f8c",
+        "bytes": 173384,
+        "triangles": 9294,
+        "vertices": 9705,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 71,
+      "feature": "Seven aperture blades",
+      "handling": "The gate bars still cross the eye. The blade markings are fixed to the original lens.",
+      "shelf": {
+        "file": "the_ladder_3d/shelf.glb",
+        "sha256": "ab385dfdf0bed4f124fb30c973f56423473b32e7e9b48db180975430ba192841",
+        "bytes": 186296,
+        "triangles": 10105,
+        "vertices": 10376
+      },
+      "full": {
+        "file": "the_ladder_3d/the_ladder_3d.glb",
+        "sha256": "ab385dfdf0bed4f124fb30c973f56423473b32e7e9b48db180975430ba192841",
+        "bytes": 186296,
+        "triangles": 10105,
+        "vertices": 10376
+      },
+      "shared": true,
+      "proof": "the_ladder_3d/proof_sheet.png",
+      "metrics": "the_ladder_3d/metrics.json",
+      "guide": "the_ladder_3d/README.md"
+    },
+    {
+      "id": "quakewright_3d",
+      "name": "The Quakewright",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 8598,
+        "indices": 21498,
+        "triangles": 7166
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "quarry",
+          "name": "Bolt Crew • Crystal quarry",
+          "level": 0,
+          "department": "22",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.746
+        },
+        {
+          "key": "front22",
+          "name": "Build & Rescue • Robot lift",
+          "level": 0,
+          "department": "22",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.582
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "quakewright_3d"
+      ],
+      "isolated": {
+        "sha256": "091c8aa57f6b8d9aee03bab044043d6cdc580cbfccadd34a8e07a9bc822aed0b",
+        "bytes": 147332,
+        "vertices": 8598,
+        "triangles": 7166,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Two eyes behind cracked crystal",
+      "handling": "Keep the lens crack and glint fixed to the head. The drill and maul are posed with the body. For an articulated version, move each tool with its own forearm.",
+      "shelf": {
+        "file": "quakewright_3d/shelf.glb",
+        "sha256": "88ea2e014b317f8d4ae7cee51d339ecf5d1a5ac3ec1d3967e7494c5053438098",
+        "bytes": 187964,
+        "triangles": 9283,
+        "vertices": 10923
+      },
+      "full": {
+        "file": "quakewright_3d/quakewright_3d.glb",
+        "sha256": "7aa8b5e4c0c2eb70c47a9ed59ef1cef3ed90cd3eb0427cd133e82f7b4ce05fd4",
+        "bytes": 199952,
+        "triangles": 9915,
+        "vertices": 11606
+      },
+      "shared": false,
+      "proof": "quakewright_3d/proof_sheet.png",
+      "metrics": "quakewright_3d/metrics.json",
+      "guide": "quakewright_3d/README.md"
+    },
+    {
+      "id": "brood_heart_3d",
+      "name": "The Brood Heart",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 31871,
+        "indices": 113268,
+        "triangles": 37756
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "nursery",
+          "name": "Hatchwood • The night nursery",
+          "level": 2,
+          "department": "23",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.683
+        }
+      ],
+      "family": "hollow",
+      "nodes": [
+        "brood_heart_3d"
+      ],
+      "isolated": {
+        "sha256": "999f6905f1fba9e23685d916834f04a175a73eda395e6331f9543d3493f89720",
+        "bytes": 610156,
+        "vertices": 31871,
+        "triangles": 37756,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "An iris behind closed valves",
+      "handling": "The iris and its glint are projected onto the closed valves at rest. Tracking and diffuse glow remain separate effects. The open pod keeps its original model.",
+      "shelf": {
+        "file": "brood_heart_3d/shelf.glb",
+        "sha256": "e98b9d79d45062371313a221fd0960ec063ac2fba079b0f539a27fca22af31f6",
+        "bytes": 614488,
+        "triangles": 37972,
+        "vertices": 32122
+      },
+      "full": {
+        "file": "brood_heart_3d/brood_heart_3d.glb",
+        "sha256": "0cbeaffa65d3c30864f05738ff0f43d75beb6fa81be79dd0dfdb9d41fad94d6b",
+        "bytes": 615264,
+        "triangles": 38013,
+        "vertices": 32166
+      },
+      "shared": false,
+      "proof": "brood_heart_3d/proof_sheet.png",
+      "metrics": "brood_heart_3d/metrics.json",
+      "guide": "brood_heart_3d/README.md"
+    },
+    {
+      "id": "brood_pod_3d",
+      "name": "The Brood Heart · Larva Pod",
+      "pack": "attic",
+      "action": "keep",
+      "packed": {
+        "vertices": 5654,
+        "indices": 38526,
+        "triangles": 12842
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "nursery",
+          "name": "Hatchwood • The night nursery",
+          "level": 2,
+          "department": "23",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.184
+        }
+      ]
+    },
+    {
+      "id": "cutter_kites_twin_3d",
+      "name": "The Cutter Kites · Violet Eye",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 680,
+        "indices": 2244,
+        "triangles": 748
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "kite",
+          "name": "Jet Kites",
+          "level": 0,
+          "department": "26",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.905
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "cutter_kites_twin_3d",
+        "cutter_kites_twin_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "3b2f1e4e438d6f5c2381d634d749e648892c3f1c2454027f3e195361147f1bf4",
+        "bytes": 14092,
+        "vertices": 680,
+        "triangles": 748,
+        "shellTriangles": 120
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Pod seams and lens",
+      "handling": "The violet kite has its own slot and lens tint. Keep the separate trail under the wing as the toy rotates. View it from behind to check the blade.",
+      "shelf": {
+        "file": "cutter_kites_twin_3d/shelf.glb",
+        "sha256": "80e8dbdb9540c3eaf620224756ff5270b85871ba0abad39782836c9fa80d403e",
+        "bytes": 38520,
+        "triangles": 2678,
+        "vertices": 1778
+      },
+      "full": {
+        "file": "cutter_kites_twin_3d/cutter_kites_twin_3d.glb",
+        "sha256": "f4665c82a6272b4c60a0a2b7196b0b602f568d38ff4155b9a7cba82c37d49481",
+        "bytes": 40752,
+        "triangles": 2878,
+        "vertices": 1864
+      },
+      "shared": false,
+      "proof": "cutter_kites_twin_3d/proof_sheet.png",
+      "metrics": "cutter_kites_twin_3d/metrics.json",
+      "guide": "cutter_kites_twin_3d/README.md"
+    },
+    {
+      "id": "zip_zephyr_3d",
+      "name": "Zip Zephyr",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 3245,
+        "indices": 10557,
+        "triangles": 3519
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "kite",
+          "name": "Jet Kites",
+          "level": 0,
+          "department": "26",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.679
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "zip_zephyr_3d"
+      ],
+      "isolated": {
+        "sha256": "0a2362ef3093982159fcee7676d65299d12a5011767f07c2c66207cee9d06f3d",
+        "bytes": 61212,
+        "triangles": 3519,
+        "vertices": 3245,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Gold eyes and a forked scarf",
+      "handling": "Turn the figure to see the two scarf tails. Each tine of the longer tail meets its own edge, leaving the fork open.",
+      "shelf": {
+        "file": "zip_zephyr_3d/shelf.glb",
+        "sha256": "0835efccd27149ed564e19be5be27ae51bc96f1967a4a7c414f99c803d9c0572",
+        "bytes": 69244,
+        "triangles": 4098,
+        "vertices": 3626
+      },
+      "full": {
+        "file": "zip_zephyr_3d/zip_zephyr_3d.glb",
+        "sha256": "1a5aa0aaef4fbce3898d190f6504fce09c1eb8a549c3002ee4977cece7628c7f",
+        "bytes": 73840,
+        "triangles": 4398,
+        "vertices": 3859
+      },
+      "shared": false,
+      "proof": "zip_zephyr_3d/proof_sheet.png",
+      "metrics": "zip_zephyr_3d/metrics.json",
+      "guide": "zip_zephyr_3d/README.md"
+    },
+    {
+      "id": "cutter_kites_3d",
+      "name": "The Cutter Kites · Cyan Eye",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 680,
+        "indices": 2244,
+        "triangles": 748
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "island-skycity",
+          "name": "Skypost",
+          "level": 0,
+          "department": "27",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.577
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "cutter_kites_3d",
+        "cutter_kites_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "cbe145600239414b4443b57a3c0406eca9090a1c1d06dfdd4ad670c01f0e58fb",
+        "bytes": 14072,
+        "vertices": 680,
+        "triangles": 748,
+        "shellTriangles": 120
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Reverse blade faces",
+      "handling": "The cyan kite has its own slot and lens tint. Move the translucent trail and the solid blade together. Both sides of the blade remain visible.",
+      "shelf": {
+        "file": "cutter_kites_3d/shelf.glb",
+        "sha256": "0b6cd32e410120683eaaf57cd010b9f18a0c179d0076d8c2b12f7ce08ade0194",
+        "bytes": 38500,
+        "triangles": 2678,
+        "vertices": 1778
+      },
+      "full": {
+        "file": "cutter_kites_3d/cutter_kites_3d.glb",
+        "sha256": "2abffa87e4363284ccbcfacaeb81fb15ade60f76adecf2880cfe8425065546eb",
+        "bytes": 40732,
+        "triangles": 2878,
+        "vertices": 1864
+      },
+      "shared": false,
+      "proof": "cutter_kites_3d/proof_sheet.png",
+      "metrics": "cutter_kites_3d/metrics.json",
+      "guide": "cutter_kites_3d/README.md"
+    },
+    {
+      "id": "gale_warden_3d",
+      "name": "The Gale Warden",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 8226,
+        "indices": 24810,
+        "triangles": 8270
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "island-skycity",
+          "name": "Skypost",
+          "level": 0,
+          "department": "27",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.754
+        }
+      ],
+      "family": "gale",
+      "nodes": [
+        "gale_warden_3d"
+      ],
+      "isolated": {
+        "sha256": "cec2f34b9c1d700c70e3cebc3840494d88ab4c80468cd9530ce353e8811c9f2d",
+        "bytes": 149488,
+        "vertices": 8226,
+        "triangles": 8270,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 761,
+      "feature": "Sail veins and vents",
+      "handling": "Lift the sails with the original hub. The six vent openings belong to the breastplate. A future rotor animation should carry all four membranes around one axis.",
+      "shelf": {
+        "file": "gale_warden_3d/shelf.glb",
+        "sha256": "d600969921b5f11d105125394a948b6f8bd4abf04c05e8e77985ddab6049d1bf",
+        "bytes": 164752,
+        "triangles": 9374,
+        "vertices": 8944
+      },
+      "full": {
+        "file": "gale_warden_3d/gale_warden_3d.glb",
+        "sha256": "2995d8126a9d0726963f17a0d6a9b0b4496f118df3cc3dfd0d29fe0207b5fa77",
+        "bytes": 171412,
+        "triangles": 9918,
+        "vertices": 9227
+      },
+      "shared": false,
+      "proof": "gale_warden_3d/proof_sheet.png",
+      "metrics": "gale_warden_3d/metrics.json",
+      "guide": "gale_warden_3d/README.md"
+    },
+    {
+      "id": "lady_nimbus_3d",
+      "name": "Lady Nimbus",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6695,
+        "indices": 19068,
+        "triangles": 6356
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "island-skycity",
+          "name": "Skypost",
+          "level": 0,
+          "department": "27",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.667
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "lady_nimbus_3d"
+      ],
+      "isolated": {
+        "sha256": "adaab3458462bcebf296e71b23ed7c7adf0bcec4c6cbd100dfbcd23868992e1e",
+        "bytes": 119536,
+        "triangles": 6340,
+        "vertices": 6695,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 16,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 650,
+      "feature": "Six lightning paths",
+      "handling": "The lightning stays fixed on the globe as the figure turns. The wings and cloud base keep their original pose.",
+      "shelf": {
+        "file": "lady_nimbus_3d/shelf.glb",
+        "sha256": "eaea83600cac601b5731c1bdfd0afa7fa79d3963b3b5acfb543393247ede9c1c",
+        "bytes": 135220,
+        "triangles": 7259,
+        "vertices": 7543
+      },
+      "full": {
+        "file": "lady_nimbus_3d/lady_nimbus_3d.glb",
+        "sha256": "3f320901d640aec54a774af8a2140463b5a353b3bb2ebb3e721d77c07351f689",
+        "bytes": 147544,
+        "triangles": 8105,
+        "vertices": 8147
+      },
+      "shared": false,
+      "proof": "lady_nimbus_3d/proof_sheet.png",
+      "metrics": "lady_nimbus_3d/metrics.json",
+      "guide": "lady_nimbus_3d/README.md"
+    },
+    {
+      "id": "ouroboros_engine_3d",
+      "name": "The Tailbiter Engine",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 1504,
+        "indices": 5070,
+        "triangles": 1690
+      },
+      "placements": 3,
+      "sites": [
+        {
+          "key": "rally",
+          "name": "Rail Rally",
+          "level": 0,
+          "department": "27",
+          "count": 3,
+          "pickable": 2,
+          "max": 0.694
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "ouroboros_engine_3d"
+      ],
+      "isolated": {
+        "sha256": "f6e6a9da322c5c838af15e8db9fa42624c8ea7d7381f1a245214ce195bbf86b7",
+        "bytes": 29352,
+        "triangles": 1690,
+        "vertices": 1504,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Three vents on each side",
+      "handling": "Turn the engine to see the second row of vents. The cab, wheels and coupler keep their original positions.",
+      "shelf": {
+        "file": "ouroboros_engine_3d/shelf.glb",
+        "sha256": "8e49645d821fcee7001881054862d082380458faac9733a05b67d017d830a0fa",
+        "bytes": 33424,
+        "triangles": 1918,
+        "vertices": 1730
+      },
+      "full": {
+        "file": "ouroboros_engine_3d/ouroboros_engine_3d.glb",
+        "sha256": "a05df04234362e9b5f92e1ad7df7ad025ed586d0efe2a710a3f0b571fdaa3687",
+        "bytes": 34936,
+        "triangles": 2008,
+        "vertices": 1811
+      },
+      "shared": false,
+      "proof": "ouroboros_engine_3d/proof_sheet.png",
+      "metrics": "ouroboros_engine_3d/metrics.json",
+      "guide": "ouroboros_engine_3d/README.md"
+    },
+    {
+      "id": "ouroboros_engine_rail_3d",
+      "name": "The Tailbiter Engine · Ring Rail",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 2766,
+        "indices": 7812,
+        "triangles": 2604
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "rally",
+          "name": "Rail Rally",
+          "level": 0,
+          "department": "27",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.828
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "ouroboros_engine_rail_3d"
+      ],
+      "isolated": {
+        "sha256": "e5a314fccb81c76e692d09fbda7e37577386ac9dadd7779e38a2324eebb62e64",
+        "bytes": 49992,
+        "triangles": 2604,
+        "vertices": 2766,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Six brass spokes",
+      "handling": "The rail keeps its own pivot and stays separate from the engine. A slight turn reveals the depth of the spoke connections.",
+      "shelf": {
+        "file": "ouroboros_engine_rail_3d/shelf.glb",
+        "sha256": "3d7b53c90752752fe770f25beb732aa31b9ef2c978da690de6e1163ffacd4dcb",
+        "bytes": 51592,
+        "triangles": 2664,
+        "vertices": 2870
+      },
+      "full": {
+        "file": "ouroboros_engine_rail_3d/ouroboros_engine_rail_3d.glb",
+        "sha256": "3d7b53c90752752fe770f25beb732aa31b9ef2c978da690de6e1163ffacd4dcb",
+        "bytes": 51592,
+        "triangles": 2664,
+        "vertices": 2870
+      },
+      "shared": true,
+      "proof": "ouroboros_engine_rail_3d/proof_sheet.png",
+      "metrics": "ouroboros_engine_rail_3d/metrics.json",
+      "guide": "ouroboros_engine_rail_3d/README.md"
+    },
+    {
+      "id": "drowned_bather_3d",
+      "name": "The Drowned Bather",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 12210,
+        "indices": 35343,
+        "triangles": 11781
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "splash",
+          "name": "Splashworks",
+          "level": 0,
+          "department": "28",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.416
+        },
+        {
+          "key": "front16",
+          "name": "Sky & Water • Science bench",
+          "level": 0,
+          "department": "16",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.817
+        }
+      ]
+    },
+    {
+      "id": "drain_wyrm_3d",
+      "name": "The Drain Wyrm · Head",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 2006,
+        "indices": 6324,
+        "triangles": 2108
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "front30",
+          "name": "Tumble Yard • In the pipe",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.754
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "drain_wyrm_3d"
+      ],
+      "isolated": {
+        "sha256": "e9636774ae879bd3450642255d192ecf3037c17fb7edf88bb189504d4c4d2f00",
+        "bytes": 37876,
+        "vertices": 2006,
+        "triangles": 2108,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A grate across the crown",
+      "handling": "Seat this head on the original Wyrm transform. Keep the grate and nose aligned with the lower jaw in the static display. The body and tunnel are outside this model.",
+      "shelf": {
+        "file": "drain_wyrm_3d/shelf.glb",
+        "sha256": "701f8e98524cfa2da5a9af51f0b5153255f1d41fdc124e2c3a1a028f720ed234",
+        "bytes": 51688,
+        "triangles": 2848,
+        "vertices": 2785
+      },
+      "full": {
+        "file": "drain_wyrm_3d/drain_wyrm_3d.glb",
+        "sha256": "1ce8cb791bc53e2282e0e8b3888d90c01b0e7b218597f19dd3c749aa1139cedb",
+        "bytes": 52848,
+        "triangles": 2919,
+        "vertices": 2846
+      },
+      "shared": false,
+      "proof": "drain_wyrm_3d/proof_sheet.png",
+      "metrics": "drain_wyrm_3d/metrics.json",
+      "guide": "drain_wyrm_3d/README.md"
+    },
+    {
+      "id": "frostbyte_3d",
+      "name": "Frostbyte",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 4689,
+        "indices": 12717,
+        "triangles": 4239
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.833
+        }
+      ],
+      "family": "workshop",
+      "nodes": [
+        "frostbyte_3d"
+      ],
+      "isolated": {
+        "sha256": "16f8a82a56c5aa84d090b741ef3ed86e03ea20c4e023cdb0380ca51c3e1ee7f9",
+        "bytes": 82856,
+        "triangles": 4239,
+        "vertices": 4689,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A six-armed frost emblem",
+      "handling": "The original mane still overlaps the far eye. The colored details follow the muzzle and chest as the figure turns.",
+      "shelf": {
+        "file": "frostbyte_3d/shelf.glb",
+        "sha256": "be723090a7d5a6ee38c16b5a63d1685185bbea932bf289f03cf53e1671cff1c9",
+        "bytes": 96440,
+        "triangles": 5019,
+        "vertices": 5432
+      },
+      "full": {
+        "file": "frostbyte_3d/frostbyte_3d.glb",
+        "sha256": "6375752948708cba60dba730c035d90cc52d891248120d27398c252387c8f324",
+        "bytes": 104872,
+        "triangles": 5590,
+        "vertices": 5849
+      },
+      "shared": false,
+      "proof": "frostbyte_3d/proof_sheet.png",
+      "metrics": "frostbyte_3d/metrics.json",
+      "guide": "frostbyte_3d/README.md"
+    },
+    {
+      "id": "icebox_cubey_3d",
+      "name": "Cubey",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 1036,
+        "indices": 2748,
+        "triangles": 916
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.731
+        }
+      ]
+    },
+    {
+      "id": "icebox_gran_3d",
+      "name": "Grandma Freezerburn",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 2372,
+        "indices": 7206,
+        "triangles": 2402
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.154
+        }
+      ],
+      "family": "face",
+      "nodes": [
+        "icebox_gran_3d",
+        "icebox_gran_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "111cc7209d077d9145c6f203997ca825cfffb5332a35568f381d2fbbd21aa694",
+        "bytes": 44664,
+        "triangles": 2402,
+        "vertices": 2372,
+        "shellTriangles": 724
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Gold wire rims and icy hands",
+      "handling": "The frames and needles stay on the solid figure. The arms, hands and tail share the original separate transparent layer.",
+      "shelf": {
+        "file": "icebox_gran_3d/shelf.glb",
+        "sha256": "3a2ebbdcd08007a5da2daad396e73d441a5367bb00841af413c02464fc82d66d",
+        "bytes": 59428,
+        "triangles": 3330,
+        "vertices": 3140
+      },
+      "full": {
+        "file": "icebox_gran_3d/icebox_gran_3d.glb",
+        "sha256": "8712b10d37c29ad748a0c5f37a8e6a9048b93ef7789b82a5764cab66521961ad",
+        "bytes": 95888,
+        "triangles": 5663,
+        "vertices": 5011
+      },
+      "shared": false,
+      "proof": "icebox_gran_3d/proof_sheet.png",
+      "metrics": "icebox_gran_3d/metrics.json",
+      "guide": "icebox_gran_3d/README.md"
+    },
+    {
+      "id": "icebox_papa_3d",
+      "name": "Papa Fridge",
+      "pack": "station",
+      "action": "keep",
+      "packed": {
+        "vertices": 4697,
+        "indices": 14037,
+        "triangles": 4679
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.897
+        }
+      ]
+    },
+    {
+      "id": "saint_rime_3d",
+      "name": "Elder Rime",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 6598,
+        "indices": 18306,
+        "triangles": 6102
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.379
+        }
+      ],
+      "family": "glass",
+      "nodes": [
+        "saint_rime_3d"
+      ],
+      "isolated": {
+        "sha256": "695f501c4edcd5cd2346711df6b90b7d2d853259d39adb0648957e6ad8603f32",
+        "bytes": 116944,
+        "vertices": 6598,
+        "triangles": 6102,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Four painted porcelain masks",
+      "handling": "Keep all four faces on the drum. The original turns the body and moves the hanging ornaments, fringe and spire. In this static pose the lamps and fringe travel with the drum. Turning the whole figure exposes each expression.",
+      "shelf": {
+        "file": "saint_rime_3d/shelf.glb",
+        "sha256": "685a324820e01870d2fb6a66914553857129dcb58a5199f0827dfa7412d6d0a1",
+        "bytes": 177344,
+        "triangles": 9226,
+        "vertices": 10067
+      },
+      "full": {
+        "file": "saint_rime_3d/saint_rime_3d.glb",
+        "sha256": "c9aaaaabd3caede5ca4ac2d34ac41249b2bc59c3b0f3c8b8c4cc1df952e9550d",
+        "bytes": 237644,
+        "triangles": 12415,
+        "vertices": 13497
+      },
+      "shared": false,
+      "proof": "saint_rime_3d/proof_sheet.png",
+      "metrics": "saint_rime_3d/metrics.json",
+      "guide": "saint_rime_3d/README.md"
+    },
+    {
+      "id": "snowglobe_oracle_3d",
+      "name": "The Frostglass Oracle",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 7251,
+        "indices": 20619,
+        "triangles": 6873
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "icebox",
+          "name": "Icebox",
+          "level": 0,
+          "department": "30",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.76
+        }
+      ],
+      "family": "glass",
+      "nodes": [
+        "snowglobe_oracle_3d",
+        "snowglobe_oracle_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "06e8be32557e65878134def123cb885c2aac11c04c4dca1b5403841022099b9d",
+        "bytes": 130068,
+        "vertices": 7251,
+        "triangles": 6873,
+        "shellTriangles": 472
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Frosted rim and a village under glass",
+      "handling": "The face uses the watch pose. The village, beads and snow are captured in place. The source animates the snow, gear, swing and sway. For pickup, turn the entire assembly together. Snow positions and reflections are fixed to the globe.",
+      "shelf": {
+        "file": "snowglobe_oracle_3d/shelf.glb",
+        "sha256": "b0df0499846c9279a78f3d9cc7da4ed4cb8638e070556f6b68e5f176f80eafb2",
+        "bytes": 192964,
+        "triangles": 10840,
+        "vertices": 10506
+      },
+      "full": {
+        "file": "snowglobe_oracle_3d/snowglobe_oracle_3d.glb",
+        "sha256": "97c3cf06efdd5dc270c93fc5d4d79c989453641e7cfd972ccf6c65a1c148ff79",
+        "bytes": 267876,
+        "triangles": 15043,
+        "vertices": 14647
+      },
+      "shared": false,
+      "proof": "snowglobe_oracle_3d/proof_sheet.png",
+      "metrics": "snowglobe_oracle_3d/metrics.json",
+      "guide": "snowglobe_oracle_3d/README.md"
+    },
+    {
+      "id": "bishop_bubblegulp_3d",
+      "name": "Baron Bubblegulp",
+      "pack": "station",
+      "action": "replace",
+      "packed": {
+        "vertices": 5171,
+        "indices": 16305,
+        "triangles": 5435
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "bubble-tricks",
+          "name": "Bubbleform • Hoop tricks",
+          "level": 0,
+          "department": "31",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.697
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "bishop_bubblegulp_3d",
+        "bishop_bubblegulp_3d_shell"
+      ],
+      "isolated": {
+        "sha256": "3519c97d7bf47cb1beb9edddf31649d159c4bb671322dcd4090fc04a61136ddb",
+        "bytes": 96480,
+        "vertices": 5171,
+        "triangles": 5435,
+        "shellTriangles": 356
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Six pink gills",
+      "handling": "Keep the six pink gills, gold eyes and transparent water on one root. The gills end at the original glints. Draw both water streams after the body.",
+      "shelf": {
+        "file": "bishop_bubblegulp_3d/shelf.glb",
+        "sha256": "1e9a21b63ec3d48216b2757c7a2c444a819cc6c4847692568046d4f3ea5aeb81",
+        "bytes": 126172,
+        "triangles": 7305,
+        "vertices": 6708
+      },
+      "full": {
+        "file": "bishop_bubblegulp_3d/bishop_bubblegulp_3d.glb",
+        "sha256": "cb32279252cae370496912876ee9bc81611b6e914abe3f073834eecd29a55a82",
+        "bytes": 133316,
+        "triangles": 7968,
+        "vertices": 6972
+      },
+      "shared": false,
+      "proof": "bishop_bubblegulp_3d/proof_sheet.png",
+      "metrics": "bishop_bubblegulp_3d/metrics.json",
+      "guide": "bishop_bubblegulp_3d/README.md"
+    },
+    {
+      "id": "anubis_3d",
+      "name": "The Gravehost",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 6536,
+        "indices": 20700,
+        "triangles": 6900
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "replay",
+          "name": "Replay Royale",
+          "level": 1,
+          "department": "33",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.436
+        }
+      ]
+    },
+    {
+      "id": "little_tubbs_3d",
+      "name": "Little Tubbs",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 2423,
+        "indices": 7488,
+        "triangles": 2496
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "replay",
+          "name": "Replay Royale",
+          "level": 1,
+          "department": "33",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.505
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "little_tubbs_3d"
+      ],
+      "isolated": {
+        "sha256": "a4401382655e6eddaa29da0548685905d1506a4894fe0a53b603e80d9ad033fe",
+        "bytes": 45212,
+        "vertices": 2423,
+        "triangles": 2496,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 14,
+      "feature": "Furnace grate",
+      "handling": "Keep the ember seams inside the brass grate. The whiskers intentionally overlap the mouth and project beyond the face.",
+      "shelf": {
+        "file": "little_tubbs_3d/shelf.glb",
+        "sha256": "7f99be6a2f99811da7dc2f6dda21ace6e07892e1f58abab86651114843ed00b7",
+        "bytes": 62296,
+        "triangles": 3375,
+        "vertices": 3405
+      },
+      "full": {
+        "file": "little_tubbs_3d/little_tubbs_3d.glb",
+        "sha256": "3966260a60b92b817ad4ca645f3f831e00d9ec508f954c809819833b614cbb52",
+        "bytes": 80932,
+        "triangles": 4333,
+        "vertices": 4479
+      },
+      "shared": false,
+      "proof": "little_tubbs_3d/proof_sheet.png",
+      "metrics": "little_tubbs_3d/metrics.json",
+      "guide": "little_tubbs_3d/README.md"
+    },
+    {
+      "id": "lucky_bull_3d",
+      "name": "The Lucky Bull",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5848,
+        "indices": 16239,
+        "triangles": 5413
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "replay",
+          "name": "Replay Royale",
+          "level": 1,
+          "department": "33",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.698
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "lucky_bull_3d"
+      ],
+      "isolated": {
+        "sha256": "2e495723a14674536aae880fe03bd104775c333704cb9a00def5aec55d10baec",
+        "bytes": 103808,
+        "triangles": 5413,
+        "vertices": 5848,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A single gold tooth",
+      "handling": "The ring keeps its original angle and passes in front of the smile.",
+      "shelf": {
+        "file": "lucky_bull_3d/shelf.glb",
+        "sha256": "a896f8644c6af5c7d8051f5210bc4986b8c2dc2b1f2eea4ab40d56801c11eda5",
+        "bytes": 112152,
+        "triangles": 5927,
+        "vertices": 6287
+      },
+      "full": {
+        "file": "lucky_bull_3d/lucky_bull_3d.glb",
+        "sha256": "44eec5893a1cbd64b95b082e6ae3e5527f55965d44c58b5e358ac20d7269997f",
+        "bytes": 113584,
+        "triangles": 6022,
+        "vertices": 6359
+      },
+      "shared": false,
+      "proof": "lucky_bull_3d/proof_sheet.png",
+      "metrics": "lucky_bull_3d/metrics.json",
+      "guide": "lucky_bull_3d/README.md"
+    },
+    {
+      "id": "madame_vesper_3d",
+      "name": "Madame Vesper",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 5546,
+        "indices": 21966,
+        "triangles": 7322
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "replay",
+          "name": "Replay Royale",
+          "level": 1,
+          "department": "33",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.808
+        }
+      ]
+    },
+    {
+      "id": "cerebrax_3d",
+      "name": "The Magnificent Cerebrax",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 15005,
+        "indices": 44751,
+        "triangles": 14917
+      },
+      "placements": 4,
+      "sites": [
+        {
+          "key": "front35",
+          "name": "Hero Hall • Brainstorm",
+          "level": 1,
+          "department": "35",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.048
+        },
+        {
+          "key": "trial",
+          "name": "Time Trial",
+          "level": 1,
+          "department": "10",
+          "count": 3,
+          "pickable": 3,
+          "max": 1.313
+        }
+      ]
+    },
+    {
+      "id": "ozeki_kappa_3d",
+      "name": "The Brimdish Brawler",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 8035,
+        "indices": 20403,
+        "triangles": 6801
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "flick",
+          "name": "Orbit League • Flick court",
+          "level": 1,
+          "department": "36",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.489
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "ozeki_kappa_3d"
+      ],
+      "isolated": {
+        "sha256": "c7fb73dc1bcabfaa30d2be7bfd9290a9c7853cc787e79dffdbe657064ef97b59",
+        "bytes": 138388,
+        "vertices": 8035,
+        "triangles": 6801,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A grin and a pleated belly",
+      "handling": "Use the wide grounded stance as packed. The pupils and nostrils move with the head. The pleated belly belongs to the torso.",
+      "shelf": {
+        "file": "ozeki_kappa_3d/shelf.glb",
+        "sha256": "3f2b393caf654dae66649664dc49eaeea3318193cdab22eea5342c804cfe6e8c",
+        "bytes": 167624,
+        "triangles": 8298,
+        "vertices": 9721
+      },
+      "full": {
+        "file": "ozeki_kappa_3d/ozeki_kappa_3d.glb",
+        "sha256": "6b7d40b9fb0e0eeffeb2777ea31496abfdb3c4650327d05d81dfa7e41a1918b6",
+        "bytes": 167320,
+        "triangles": 8315,
+        "vertices": 9687
+      },
+      "shared": false,
+      "proof": "ozeki_kappa_3d/proof_sheet.png",
+      "metrics": "ozeki_kappa_3d/metrics.json",
+      "guide": "ozeki_kappa_3d/README.md"
+    },
+    {
+      "id": "pompom_pyra_3d",
+      "name": "Pom-Pom Pyra",
+      "pack": "loop",
+      "action": "replace",
+      "packed": {
+        "vertices": 5761,
+        "indices": 17016,
+        "triangles": 5672
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "flick",
+          "name": "Orbit League • Flick court",
+          "level": 1,
+          "department": "36",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.466
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "pompom_pyra_3d"
+      ],
+      "isolated": {
+        "sha256": "1ac02c1e32c13168818ac549523ac6c0d49d2c3a632a88162706ad815b6f08a7",
+        "bytes": 104320,
+        "triangles": 5672,
+        "vertices": 5761,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "A smile across two shells",
+      "handling": "The hands remain raised in front of the cheeks. The paint follows both shells in their existing pose.",
+      "shelf": {
+        "file": "pompom_pyra_3d/shelf.glb",
+        "sha256": "1663bcc7a08397ca85c1d2ba613734be4681c5a40ee6951c9a01246fe736ce74",
+        "bytes": 115028,
+        "triangles": 6314,
+        "vertices": 6333
+      },
+      "full": {
+        "file": "pompom_pyra_3d/pompom_pyra_3d.glb",
+        "sha256": "2eb96398d41b2d8339c7352ab9f649a3ef222cdd86a5d32cfa87868dbd82677b",
+        "bytes": 117664,
+        "triangles": 6493,
+        "vertices": 6463
+      },
+      "shared": false,
+      "proof": "pompom_pyra_3d/proof_sheet.png",
+      "metrics": "pompom_pyra_3d/metrics.json",
+      "guide": "pompom_pyra_3d/README.md"
+    },
+    {
+      "id": "idol_hand_3d",
+      "name": "Grand Idol Thrum · Hand",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 1270,
+        "indices": 2868,
+        "triangles": 956
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "idol",
+          "name": "Grand Idol Thrum",
+          "level": 2,
+          "department": "44",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.596
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "idol_hand_3d"
+      ],
+      "isolated": {
+        "sha256": "b4a78e9864cef137e8cb5e9ca9a23c78533820ae86789787c26a8b5dfd1a6279",
+        "bytes": 22124,
+        "triangles": 956,
+        "vertices": 1270,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Cuff ripples",
+      "handling": "The hand remains a separate piece with its original pivot. Turn it over to see the second row of marks.",
+      "shelf": {
+        "file": "idol_hand_3d/shelf.glb",
+        "sha256": "c962500c5082d7719013147e73c9508b61b217c256c5b3a62de80f0346dcc3b4",
+        "bytes": 29160,
+        "triangles": 1348,
+        "vertices": 1661
+      },
+      "full": {
+        "file": "idol_hand_3d/idol_hand_3d.glb",
+        "sha256": "e97b093de9fbaef59d840c9e5bd7d27a797c1c03b7db04efbd1a649163a2849e",
+        "bytes": 31704,
+        "triangles": 1492,
+        "vertices": 1801
+      },
+      "shared": false,
+      "proof": "idol_hand_3d/proof_sheet.png",
+      "metrics": "idol_hand_3d/metrics.json",
+      "guide": "idol_hand_3d/README.md"
+    },
+    {
+      "id": "idol_head_3d",
+      "name": "Grand Idol Thrum · Head",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 2758,
+        "indices": 8628,
+        "triangles": 2876
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "idol",
+          "name": "Grand Idol Thrum",
+          "level": 2,
+          "department": "44",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.022
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "idol_head_3d"
+      ],
+      "isolated": {
+        "sha256": "8cb2a700c8d96f095f52742304e5466e174da84a342ef021c404a4794b21683f",
+        "bytes": 51504,
+        "triangles": 2876,
+        "vertices": 2758,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Six tear channels",
+      "handling": "The glowing lamps, teeth and raised central ridge retain their original positions.",
+      "shelf": {
+        "file": "idol_head_3d/shelf.glb",
+        "sha256": "fb28bbdabc6a73055dad9bd4dd2e99a456257d75439d583fc5b545a841b64e85",
+        "bytes": 76184,
+        "triangles": 4277,
+        "vertices": 4115
+      },
+      "full": {
+        "file": "idol_head_3d/idol_head_3d.glb",
+        "sha256": "9b2fb178f9467cf020972fddfaabedc65d4a3986a406041acdeecf4c89d1636d",
+        "bytes": 79076,
+        "triangles": 4445,
+        "vertices": 4272
+      },
+      "shared": false,
+      "proof": "idol_head_3d/proof_sheet.png",
+      "metrics": "idol_head_3d/metrics.json",
+      "guide": "idol_head_3d/README.md"
+    },
+    {
+      "id": "midas_jinn_3d",
+      "name": "The Gilt Wraith",
+      "pack": "attic",
+      "action": "keep",
+      "packed": {
+        "vertices": 12684,
+        "indices": 36999,
+        "triangles": 12333
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "vaultgame",
+          "name": "Vault Quest",
+          "level": 2,
+          "department": "44",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.373
+        },
+        {
+          "key": "front44",
+          "name": "Game Night • Roll for a wish",
+          "level": 2,
+          "department": "44",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.883
+        }
+      ]
+    },
+    {
+      "id": "sphinxrechaun_3d",
+      "name": "The Riddlehoard",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 10354,
+        "indices": 29166,
+        "triangles": 9722
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "decoder",
+          "name": "Puzzle Palace • Decoder tiles",
+          "level": 2,
+          "department": "45",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.396
+        }
+      ],
+      "family": "parade",
+      "nodes": [
+        "sphinxrechaun_3d"
+      ],
+      "isolated": {
+        "sha256": "be361dd0c1632db009dd9cc8ba9bbfb3d4622cca86de9a2cd7ecaf8c95a606ce",
+        "bytes": 183744,
+        "triangles": 9722,
+        "vertices": 10354,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Gold eyes and indigo rings",
+      "handling": "The folded legs still obscure parts of the rear rings. Turn the figure to see the markings on the other flank.",
+      "shelf": {
+        "file": "sphinxrechaun_3d/shelf.glb",
+        "sha256": "d34645d81796db2324fabdd13bab817268e6d328c29e664eee9721dfd1970316",
+        "bytes": 216296,
+        "triangles": 11709,
+        "vertices": 12074
+      },
+      "full": {
+        "file": "sphinxrechaun_3d/sphinxrechaun_3d.glb",
+        "sha256": "0680811e0b871969677c6ced167e008a8365f04bccbbc266bcafd6b067a9db35",
+        "bytes": 223160,
+        "triangles": 12153,
+        "vertices": 12424
+      },
+      "shared": false,
+      "proof": "sphinxrechaun_3d/proof_sheet.png",
+      "metrics": "sphinxrechaun_3d/metrics.json",
+      "guide": "sphinxrechaun_3d/README.md"
+    },
+    {
+      "id": "sphinxrechaun_pots_3d",
+      "name": "The Riddlehoard · Golden Eggs",
+      "pack": "attic",
+      "action": "keep",
+      "packed": {
+        "vertices": 1736,
+        "indices": 3942,
+        "triangles": 1314
+      },
+      "placements": 1,
+      "sites": [
+        {
+          "key": "decoder",
+          "name": "Puzzle Palace • Decoder tiles",
+          "level": 2,
+          "department": "45",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.426
+        }
+      ]
+    },
+    {
+      "id": "eclipse_heart_3d",
+      "name": "The Eclipse Heart",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 5465,
+        "indices": 20916,
+        "triangles": 6972
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "starclock",
+          "name": "Starclock",
+          "level": 2,
+          "department": "45",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.585
+        }
+      ],
+      "family": "glass",
+      "nodes": [
+        "eclipse_heart_3d"
+      ],
+      "isolated": {
+        "sha256": "93b7e5119350ce8e6b60a693a519295b494efcc685beddb07d012215e40287b7",
+        "bytes": 108576,
+        "vertices": 5465,
+        "triangles": 6972,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 720,
+      "feature": "Radial cuts, slits and seams",
+      "handling": "The source independently rotates and tilts the disk, pulses the core, blinks the mask and animates the corona. The mask intentionally floats beside the core. Keep the disk and mask positions as captured for pickup. The screen-space corona is excluded.",
+      "shelf": {
+        "file": "eclipse_heart_3d/shelf.glb",
+        "sha256": "32106e9e0ef8cf840caa75b4a54093b33c0dea04f8eaa188284fcdf03abc258a",
+        "bytes": 172100,
+        "triangles": 10943,
+        "vertices": 8771
+      },
+      "full": {
+        "file": "eclipse_heart_3d/eclipse_heart_3d.glb",
+        "sha256": "15128f71019c64d423de2932f86945bd996867240b91a0ba56d9c8f0ee6e214e",
+        "bytes": 249160,
+        "triangles": 15606,
+        "vertices": 12861
+      },
+      "shared": false,
+      "proof": "eclipse_heart_3d/proof_sheet.png",
+      "metrics": "eclipse_heart_3d/metrics.json",
+      "guide": "eclipse_heart_3d/README.md"
+    },
+    {
+      "id": "lamplighter_3d",
+      "name": "The Lamplighter",
+      "pack": "attic",
+      "action": "keep",
+      "packed": {
+        "vertices": 4798,
+        "indices": 16848,
+        "triangles": 5616
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "starclock",
+          "name": "Starclock",
+          "level": 2,
+          "department": "45",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.905
+        }
+      ]
+    },
+    {
+      "id": "madame_perigee_3d",
+      "name": "Madame Perigee, the Astrolabe Witch",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 7683,
+        "indices": 22278,
+        "triangles": 7426
+      },
+      "placements": 3,
+      "sites": [
+        {
+          "key": "starclock",
+          "name": "Starclock",
+          "level": 2,
+          "department": "45",
+          "count": 3,
+          "pickable": 3,
+          "max": 0.763
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "madame_perigee_3d"
+      ],
+      "isolated": {
+        "sha256": "22dc6c1972055ecd876e16a1d9c4d39116484df971a5005dcc5e5b4fe3a43366",
+        "bytes": 137916,
+        "vertices": 7683,
+        "triangles": 7426,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 0,
+      "feature": "Eyes and moon crack",
+      "handling": "Keep the orbital pieces suspended at their original radii. The eyes and hairline crack should follow the moon face.",
+      "shelf": {
+        "file": "madame_perigee_3d/shelf.glb",
+        "sha256": "6d5afbff1f64b3402a6bf66d5b93f8545ab8ea24c5358bc59c6e67ea6e0b7073",
+        "bytes": 146656,
+        "triangles": 7862,
+        "vertices": 8191
+      },
+      "full": {
+        "file": "madame_perigee_3d/madame_perigee_3d.glb",
+        "sha256": "cb5cfff7312a4d99dbff06e6afb7a04e28d13e7e096066dbb2fe906b2e105290",
+        "bytes": 152016,
+        "triangles": 8121,
+        "vertices": 8508
+      },
+      "shared": false,
+      "proof": "madame_perigee_3d/proof_sheet.png",
+      "metrics": "madame_perigee_3d/metrics.json",
+      "guide": "madame_perigee_3d/README.md"
+    },
+    {
+      "id": "unborn_sun_3d",
+      "name": "The Unborn Sun",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 6409,
+        "indices": 24948,
+        "triangles": 8316
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "starclock",
+          "name": "Starclock",
+          "level": 2,
+          "department": "45",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.524
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "unborn_sun_3d"
+      ],
+      "isolated": {
+        "sha256": "5d30a48652e3eb84b55115ee592fe181670c83b19305582bd7be8bfa04a20333",
+        "bytes": 112888,
+        "vertices": 6409,
+        "triangles": 5804,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 2512,
+      "reversePairsKept": 162,
+      "feature": "Sleeping eyelids",
+      "handling": "Keep the sleepy face inside the cage. The repeated head draw was redundant. The cage, the eyelids and the small mouth remain distinct.",
+      "shelf": {
+        "file": "unborn_sun_3d/shelf.glb",
+        "sha256": "ba2721ee0207bd9e5bfd22cdbc9edcb9f0c42baec7c7f0d826d959a72c07574a",
+        "bytes": 118468,
+        "triangles": 6097,
+        "vertices": 6725
+      },
+      "full": {
+        "file": "unborn_sun_3d/unborn_sun_3d.glb",
+        "sha256": "b8f1b49574346a06fb8c6990380a4ec147d5e67112e0e6b1a26fc13848a334a3",
+        "bytes": 121264,
+        "triangles": 6239,
+        "vertices": 6887
+      },
+      "shared": false,
+      "proof": "unborn_sun_3d/proof_sheet.png",
+      "metrics": "unborn_sun_3d/metrics.json",
+      "guide": "unborn_sun_3d/README.md"
+    },
+    {
+      "id": "vesper_maw_3d",
+      "name": "The Vesper Maw",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 6820,
+        "indices": 18510,
+        "triangles": 6170
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "starclock",
+          "name": "Starclock",
+          "level": 2,
+          "department": "45",
+          "count": 2,
+          "pickable": 2,
+          "max": 0.573
+        }
+      ],
+      "family": "orbit",
+      "nodes": [
+        "vesper_maw_3d"
+      ],
+      "isolated": {
+        "sha256": "a0ccad8dfd59fdce8c10a4b80362d5bde584bd8ec11318950414c9d3f2a3a56c",
+        "bytes": 120016,
+        "vertices": 6820,
+        "triangles": 6170,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 224,
+      "feature": "Gold constellations",
+      "handling": "The orbit grains remain separated. Keep all five eyes and the constellation pattern on the bulb while the orbit turns.",
+      "shelf": {
+        "file": "vesper_maw_3d/shelf.glb",
+        "sha256": "b94fe24cdd5b44316df2beccc401efd7fb07155748663935b8bd467b85d444c4",
+        "bytes": 146644,
+        "triangles": 7369,
+        "vertices": 8437
+      },
+      "full": {
+        "file": "vesper_maw_3d/vesper_maw_3d.glb",
+        "sha256": "88e3ba9655c45ba088d5bf55496dc48ccb8e2c333ee85d6d3d1430e5318baba7",
+        "bytes": 161896,
+        "triangles": 8167,
+        "vertices": 9309
+      },
+      "shared": false,
+      "proof": "vesper_maw_3d/proof_sheet.png",
+      "metrics": "vesper_maw_3d/metrics.json",
+      "guide": "vesper_maw_3d/README.md"
+    },
+    {
+      "id": "sommelier_3d",
+      "name": "The Decanter",
+      "pack": "attic",
+      "action": "replace",
+      "packed": {
+        "vertices": 9935,
+        "indices": 31266,
+        "triangles": 10422
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "bake",
+          "name": "Tiny Batch • Glazed edition",
+          "level": 2,
+          "department": "47",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.5
+        },
+        {
+          "key": "front47",
+          "name": "Little Homes • Tea for two",
+          "level": 2,
+          "department": "47",
+          "count": 1,
+          "pickable": 1,
+          "max": 1.119
+        }
+      ],
+      "family": "tide",
+      "nodes": [
+        "sommelier_3d"
+      ],
+      "isolated": {
+        "sha256": "f6959c1434e60849c3abe820280433fc80f6d28f745592b42f09c578d2e23cdb",
+        "bytes": 182904,
+        "vertices": 9935,
+        "triangles": 10422,
+        "shellTriangles": 0
+      },
+      "collapsedRemoved": 0,
+      "duplicateFacesRemoved": 0,
+      "reversePairsKept": 1152,
+      "feature": "A light in each socket",
+      "handling": "Keep the tiny stopper on the neck of the decanter. The two lit sockets and row of teeth belong to the stopper and should lift with it.",
+      "shelf": {
+        "file": "sommelier_3d/shelf.glb",
+        "sha256": "fb49a3a1a19b6009f5ec93d04f0d85e5e522702572d22b5a3afa0ae74c2c7a43",
+        "bytes": 189088,
+        "triangles": 10762,
+        "vertices": 10278
+      },
+      "full": {
+        "file": "sommelier_3d/sommelier_3d.glb",
+        "sha256": "7bda251705d6bbfd11e5fbe115a1d2883a430a8563c42f266234896f10ac2ac5",
+        "bytes": 190084,
+        "triangles": 10820,
+        "vertices": 10332
+      },
+      "shared": false,
+      "proof": "sommelier_3d/proof_sheet.png",
+      "metrics": "sommelier_3d/metrics.json",
+      "guide": "sommelier_3d/README.md"
+    },
+    {
+      "id": "four_phases_3d",
+      "name": "The Four Phases",
+      "pack": "loop",
+      "action": "keep",
+      "packed": {
+        "vertices": 3860,
+        "indices": 12654,
+        "triangles": 4218
+      },
+      "placements": 2,
+      "sites": [
+        {
+          "key": "plush",
+          "name": "Moon Buddies",
+          "level": 2,
+          "count": 1,
+          "pickable": 1,
+          "max": 0.526
+        },
+        {
+          "key": "front12",
+          "name": "Twin Tabletop Games",
+          "level": 1,
+          "department": "12",
+          "count": 1,
+          "pickable": 1,
+          "max": 0.738
+        }
+      ]
+    }
+  ]
+}
