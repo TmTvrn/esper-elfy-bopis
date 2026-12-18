@@ -1,0 +1,603 @@
+{
+  "asset": "gildgrin",
+  "display_name": "Gildgrin",
+  "gallery_source": 291,
+  "category": "Vaultgame",
+  "home": "vaultgame",
+  "source_pack": "scenery/attic.glb",
+  "max_m": 0.31,
+  "glass_nodes": 0,
+  "model": "gildgrin",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "gildgrin",
+  "expected_assemblies": 1,
+  "triangles": 1828,
+  "raw_gltf_vertices": 2569,
+  "welded_1e5_vertices": 978,
+  "welded_1e5_connected_shells": 34,
+  "materials": 1,
+  "material_names": [
+    "M_Gildgrin"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "gildgrin",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.447405,
+    -0.314454,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.447405,
+    0.314454,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.894809,
+    0.628909,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 978,
+    "welded_shells": 34,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.890356,
+    "min_dot_corner": 0.669081,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2131552,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gildgrin/gildgrin.glb",
+      "  1828 triangles, 2569 positions, 2569 normals, 2569 UV0",
+      "  Mesh-local XYZ [-0.447405, 0, -0.314454] to [0.447405, 1, 0.314454], size [0.894809, 1, 0.628909]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS gildgrin 1828 triangles 34 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 4876,
+    "new_triangles": 1828,
+    "triangle_reduction_pct": 62.51,
+    "original_dims_blender_xyz": [
+      0.8821,
+      0.6148,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.894809,
+      0.628909,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "top_finial",
+      "role": "antique_gold",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.00600133,
+      "rect": [
+        0.012,
+        0.22,
+        0.12,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "belly_orb",
+      "role": "gild_belly",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.09493711,
+      "rect": [
+        0.406,
+        0.64,
+        0.988,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "head_orb",
+      "role": "gild_head",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.01155127,
+      "rect": [
+        0.012,
+        0.64,
+        0.39,
+        0.988
+      ],
+      "meta": {}
+    },
+    {
+      "name": "double_chin",
+      "role": "rosy_flesh",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.00110019,
+      "rect": [
+        0.57886,
+        0.415,
+        0.70457,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "nose_bud",
+      "role": "rosy_flesh",
+      "verts": 26,
+      "tris": 48,
+      "vol": 6.355e-05,
+      "rect": [
+        0.88,
+        0.22,
+        0.988,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crown_band",
+      "role": "antique_gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00336238,
+      "rect": [
+        0.756,
+        0.22,
+        0.864,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crown_c",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00042095,
+      "rect": [
+        0.012,
+        0.108,
+        0.10667,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crown_r",
+      "role": "antique_gold",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00023586,
+      "rect": [
+        0.23233,
+        0.108,
+        0.327,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "crown_l",
+      "role": "antique_gold",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00023586,
+      "rect": [
+        0.12217,
+        0.108,
+        0.21683,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "handle_r",
+      "role": "antique_gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00061926,
+      "rect": [
+        0.136,
+        0.22,
+        0.244,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "handle_l",
+      "role": "antique_gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00061852,
+      "rect": [
+        0.26,
+        0.22,
+        0.368,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_r",
+      "role": "bandaged_arm",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00491155,
+      "rect": [
+        0.012,
+        0.415,
+        0.13771,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_r",
+      "role": "chubby_hand",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00055866,
+      "rect": [
+        0.29543,
+        0.415,
+        0.42114,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "arm_l",
+      "role": "bandaged_arm",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00489086,
+      "rect": [
+        0.15371,
+        0.415,
+        0.27943,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "hand_l",
+      "role": "chubby_hand",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00055865,
+      "rect": [
+        0.43714,
+        0.415,
+        0.56286,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_ring_top",
+      "role": "antique_gold",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.00151745,
+      "rect": [
+        0.384,
+        0.22,
+        0.492,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_ring_bot",
+      "role": "antique_gold",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.00093727,
+      "rect": [
+        0.508,
+        0.22,
+        0.616,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_0",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014695,
+      "rect": [
+        0.3425,
+        0.108,
+        0.43717,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_1",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014862,
+      "rect": [
+        0.45267,
+        0.108,
+        0.54733,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_2",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014695,
+      "rect": [
+        0.56283,
+        0.108,
+        0.6575,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_3",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014695,
+      "rect": [
+        0.673,
+        0.108,
+        0.76767,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_4",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014862,
+      "rect": [
+        0.78317,
+        0.108,
+        0.87783,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "cage_bar_5",
+      "role": "antique_gold",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.00014695,
+      "rect": [
+        0.89333,
+        0.108,
+        0.988,
+        0.204
+      ],
+      "meta": {}
+    },
+    {
+      "name": "viscera_r",
+      "role": "crimson_viscera",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00155439,
+      "rect": [
+        0.72057,
+        0.415,
+        0.84629,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "viscera_l",
+      "role": "crimson_viscera",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00155307,
+      "rect": [
+        0.86229,
+        0.415,
+        0.988,
+        0.624
+      ],
+      "meta": {}
+    },
+    {
+      "name": "viscera_back",
+      "role": "crimson_viscera",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00175416,
+      "rect": [
+        0.632,
+        0.22,
+        0.74,
+        0.399
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_0",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.831e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.12,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_1",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.831e-05,
+      "rect": [
+        0.136,
+        0.012,
+        0.244,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_2",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.093e-05,
+      "rect": [
+        0.26,
+        0.012,
+        0.368,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_3",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.093e-05,
+      "rect": [
+        0.384,
+        0.012,
+        0.492,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_4",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.611e-05,
+      "rect": [
+        0.508,
+        0.012,
+        0.616,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_5",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.611e-05,
+      "rect": [
+        0.632,
+        0.012,
+        0.74,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_6",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.457e-05,
+      "rect": [
+        0.756,
+        0.012,
+        0.864,
+        0.092
+      ],
+      "meta": {}
+    },
+    {
+      "name": "coin_7",
+      "role": "gold_coin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.457e-05,
+      "rect": [
+        0.88,
+        0.012,
+        0.988,
+        0.092
+      ],
+      "meta": {}
+    }
+  ]
+}
