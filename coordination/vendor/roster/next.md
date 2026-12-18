@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 99 | 178 | 68 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 102 | 178 | 65 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 63 | 15 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 5 | 4 | 6 | 13 | 2 | 15 |
-| All | 454 | 99 | 246 | 87 | 22 | 671 | 66 | 735 |
+| All | 454 | 102 | 246 | 84 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 

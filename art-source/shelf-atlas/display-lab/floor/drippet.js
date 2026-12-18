@@ -98,6 +98,9 @@ import { blotCast } from './blot-cast.js'
 import { dribbleCast } from './dribble-cast.js'
 import { cinderMaudCast } from './cinder-maud-cast.js'
 import { sniffleCast } from './sniffle-cast.js'
+import { phialCast } from './phial-cast.js'
+import { mirageleafCast } from './mirageleaf-cast.js'
+import { hypniaLullCast } from './hypnia-lull-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -398,6 +401,9 @@ const molds=Object.freeze({
   dribble:dribbleCast,
   cinder_maud:cinderMaudCast,
   sniffle:sniffleCast,
+  phial:phialCast,
+  mirageleaf:mirageleafCast,
+  hypnia_lull:hypniaLullCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

@@ -127,7 +127,7 @@ function rooms({box,put,ball,figure}) {
     ball(x,high+1.755,z,.149,pearl)
     put('spire',x,high+1.24,z,.239,.73,.214,blush,pi)
   }
-  figure('hypnia_lull',-2.236,high+.667,1.081,.884,.161)
+  figure('hypnia_lull',-2.236,high+.662,1.081,.884,.161)
   for(let i=-2;i<=2;i++){
     ball(-2.24+.271*i,high+1.648,1.526,.061,pearl)
     put('gem',-2.24+.271*i,high+1.557,1.516,.082,.131,.06,gold)
@@ -259,10 +259,13 @@ function manorSets({box,put,figure,label,logo},side) {
     box(x,.263,z-.22,.446,.151,.44,base)
     box(x,.951,z-.22,.446,.147,.44,base)
     const y=wide?.434:.364
-    put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
+    // The two reclining poses brace on opposite corners of the pad.
+    const reclined=id==='hypnia_lull'
+    if(reclined)box(x,(y+.337)/2,z-.215,.426,y-.337,.426,c)
+    else put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
     logo('dollhouse',x,.952,z+.017,.403,.117)
     label(nameplate(id),x,.266,z+.017,0,.417,.109,base,ivory)
-    figure(id,x,y,z-.151,wide?.393:.492,turns[id]??-.127*x)
+    figure(id,x,y,z-(reclined?.215:.151),wide?.393:.492,turns[id]??-.127*x)
   }
 }
 

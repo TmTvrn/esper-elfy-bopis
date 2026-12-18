@@ -204,7 +204,7 @@ husklimit	Husklimit	361	Gallery	packed	Gallery 251+	metal	1	0	1	0.512	metal=1	ca
 seedsage	Seedsage	365	Gallery	custom	in use	kitchen	3	0	3	1.315	kitchen=3	casting/refs/seedsage.jpg	floor/seedsage-cast.js					scenery/collectibles.glb	2729	0
 puffprefect	Puffprefect	371	Gallery	packed	Gallery 251+	metal	1	0	1	0.512	metal=1	casting/refs/puffprefect.jpg	scenery/loop.glb					scenery/loop.glb	1662	0
 lullacoon	Lullacoon	373	Gallery	packed	Gallery 251+	metal	1	0	1	0.413	metal=1	casting/refs/lullacoon.jpg	scenery/loop.glb					scenery/loop.glb	932	0
-mirageleaf	Mirageleaf	374	Gallery	packed	Gallery 251+	optics	1	0	1	0.891	optics=1	casting/refs/mirageleaf.jpg	scenery/station.glb					scenery/station.glb	1050	1
+mirageleaf	Mirageleaf	374	Gallery	custom	in use	optics	1	0	1	0.891	optics=1	casting/refs/mirageleaf.jpg	floor/mirageleaf-cast.js					scenery/station.glb	1050	1
 hourgourd	Hourgourd	375	Gallery	packed	Gallery 251+	vaultgame	1	0	1	0.357	vaultgame=1	casting/refs/hourgourd.jpg	scenery/attic.glb					scenery/attic.glb	1167	0
 hexbloom	Hexbloom	377	Gallery	packed	Gallery 251+	metal	1	0	1	0.575	metal=1	casting/refs/hexbloom.jpg	scenery/loop.glb					scenery/loop.glb	2938	0
 ragebark	Ragebark	379	Gallery	custom	in use	metal	2	0	2	1.871	metal=2	casting/refs/ragebark.jpg	floor/ragebark-cast.js					scenery/loop.glb	2476	0
@@ -236,7 +236,7 @@ prisma_donna	Prisma Donna	478	Gallery	packed	Gallery 251+	runway	2	0	2	0.761	run
 kaiser_unbroken	Kaiser Unbroken	479	Gallery	packed	review study	flick	1	0	1	0.484	flick=1	casting/refs/kaiser_unbroken.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/kaiser_unbroken/kaiser_unbroken.glb	1776		scenery/loop.glb	3974	0
 meridian_ask	Meridian Ask	481	Gallery	custom	in use	rally	1	1	2	1.097	rally=1,front37=1	casting/refs/meridian_ask.jpg	floor/meridian-ask-cast.js					scenery/station.glb	4006	0
 tollmother_gong	Tollmother Gong	482	Gallery	GLB	in use	choir	1	0	1	0.776	choir=1	casting/refs/tollmother_gong.jpg	studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb	2024				scenery/attic.glb	6368	0
-phial	Phial	483	Gallery	packed	Gallery 251+	guild	1	0	1	1.019	guild=1	casting/refs/phial.jpg	scenery/station.glb					scenery/station.glb	3876	1
+phial	Phial	483	Gallery	custom	in use	guild	1	0	1	1.019	guild=1	casting/refs/phial.jpg	floor/phial-cast.js					scenery/station.glb	3876	1
 lantern_vow	Lantern Vow	485	Gallery	GLB	in use	bath	1	0	1	0.809	bath=1	casting/refs/lantern_vow.jpg	studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb	2162				scenery/station.glb	5358	0
 strop	Strop	490	Gallery	reserve	reserve		0	0	0	0		casting/refs/strop.jpg							0	0
 kettle_sen	Kettle Sen	491	Gallery	custom	in use	kitchen	3	0	3	1.684	kitchen=3	casting/refs/kettle_sen.jpg	floor/kettle-sen-cast.js					scenery/collectibles.glb	3078	0
@@ -288,7 +288,7 @@ hush_behind	Hush-Behind	597	Gallery	GLB	in use	market	1	0	1	1.671	market=1	casti
 tessel_morrow	Tessel Morrow	610	Gallery	GLB	in use	heroes	1	0	1	0.547	heroes=1	casting/refs/tessel_morrow.jpg	studies/neon/vendor-art/sculpts/tessel_morrow/tessel_morrow.glb	1734				scenery/loop.glb	4912	0
 pell_gutterlight	Pell Gutterlight	611	Gallery	GLB	in use	heroes	1	0	1	0.542	heroes=1	casting/refs/pell_gutterlight.jpg	studies/neon/vendor-art/sculpts/pell_gutterlight/pell_gutterlight.glb	1784				scenery/loop.glb	4992	0
 valet_sine	Valet Sine	629	Gallery	custom	in use	dollhouse	2	0	2	1.194	dollhouse=2	casting/refs/valet_sine.jpg	floor/valet-sine-cast.js					scenery/attic.glb	2187	0
-hypnia_lull	Hypnia Lull	639	Gallery	packed	Gallery 251+	dollhouse	2	0	2	0.884	dollhouse=2	casting/refs/hypnia_lull.jpg	scenery/attic.glb					scenery/attic.glb	5550	1
+hypnia_lull	Hypnia Lull	639	Gallery	custom	in use	dollhouse	2	0	2	0.884	dollhouse=2	casting/refs/hypnia_lull.jpg	floor/hypnia-lull-cast.js					scenery/attic.glb	5550	1
 lady_aloft	Lady Aloft	655	Gallery	custom	in use	dollhouse	2	0	2	1.469	dollhouse=2	casting/refs/lady_aloft.jpg	floor/lady-aloft-cast.js					scenery/attic.glb	4940	0
 mira_shoal	Mira Shoal	661	Gallery	packed	Gallery 251+	charms	1	0	1	0.701	charms=1	casting/refs/mira_shoal.jpg	scenery/attic.glb					scenery/attic.glb	6789	1
 bijou_elytra	Bijou Elytra	665	Gallery	GLB	in use	charms	1	0	1	0.688	charms=1	casting/refs/bijou_elytra.jpg	studies/neon/vendor-art/sculpts/bijou_elytra/bijou_elytra.glb	2760				scenery/attic.glb	8579	0

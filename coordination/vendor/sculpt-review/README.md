@@ -22,6 +22,8 @@ The [next seven finished casts](neon-01/finished.md) include Mercurial with five
 
 [Cabinet keepsakes](keepsake-casts.webp) pairs Dribble, Cinder Maud and Sniffle with their [square portraits](keepsake-stamps.webp). The [companion sheets](companions/) follow the models from shelf to hand.
 
+[Phial, Mirageleaf and Hypnia Lull](prism-casts.webp) use 5,516 vertices across their three figures. The sleeping figure has a wider foot pad to hold either pose.
+
 The original review below accepted eleven of thirteen. Six replaced packed figures, two replaced earlier Cabinet studies and three kept their previous Neon editions.
 
 ## Visual decisions
