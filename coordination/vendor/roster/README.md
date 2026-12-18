@@ -26,7 +26,7 @@ node coordination/vendor/roster/build.mjs
 node coordination/vendor/roster/build.mjs --check
 ```
 
-The builder reads the [custom selector](../../../art-source/shelf-atlas/display-lab/floor/drippet.js), [GLB selector](../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js), the first 13 manifest entries, Batch 5 and new deliveries in `studies/neon/vendor-art/sculpts/`. It rewrites only `inventory.tsv` and `next.md`. The check compares both without writing. If the selector format changes, update the small source reader before refreshing.
+The builder reads the [custom selector](../../../art-source/shelf-atlas/display-lab/floor/drippet.js), [GLB selector](../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js), the first 13 manifest entries, Batch 5 and new deliveries in `studies/neon/vendor-art/sculpts/` and `studies/astra/local-sculpts/`. It rewrites only `inventory.tsv` and `next.md`. The check compares both without writing. If the selector format changes, update the small source reader before refreshing.
 
 ## Check a new Neon export
 

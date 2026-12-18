@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 78 | 117 | 150 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 83 | 126 | 136 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 78 | 117 | 237 | 22 | 671 | 66 | 735 |
+| All | 454 | 83 | 126 | 223 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -15,15 +15,16 @@
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Kilnmouth at [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=kilnmouth) · [kilnmouth.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kilnmouth/kilnmouth.glb)
-- Keening Slab at [glitch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glitch&toy=keening_slab) · [keening_slab.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/keening_slab/keening_slab.glb)
-- Polewrack at [signal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=signal&toy=polewrack) · [polewrack.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/polewrack/polewrack.glb)
+- Dispensary Kiosk at [caps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=caps&toy=dispensary_kiosk) · [dispensary_kiosk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dispensary_kiosk/dispensary_kiosk.glb)
+- Hark Ninefold at [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=hark_ninefold) · [hark_ninefold.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hark_ninefold/hark_ninefold.glb) · check glass
+- Trice Fulgur at [island-clawbox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-clawbox&toy=trice_fulgur) · [trice_fulgur.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb) · check glass
+- Matron Clutch at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=matron_clutch) · [matron_clutch.glb](../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/matron_clutch/matron_clutch.glb) · check glass
 
 ## Next display candidates
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Astra · Gallery 251 and up (122)
+### Neon · Gallery 251–700, Astra · Gallery 701 and up (117)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|

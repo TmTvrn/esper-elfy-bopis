@@ -91,8 +91,9 @@ export function castStudy(id,pack,{maxTriangles,includeGlass=false}={}){
     }
     t.diagnostic(count+' closed shells')
   }
-  function surface(x,y,side=1){
-    ray.set(new Vector3(x,y,side),new Vector3(0,0,-side))
+  // Keep (x,y) on the z=0 plane when sighting an opening at an angle.
+  function surface(x,y,side=1,dx=0,dy=0){
+    ray.set(new Vector3(x+side*dx,y+side*dy,side),new Vector3(-side*dx,-side*dy,-side).normalize())
     const [hit]=ray.intersectObject(mesh)
     if(!hit)return
     const {a,b,c}=hit.face

@@ -129,6 +129,11 @@ export const vendorSculpts12=sculpts([
   'voidwell','hornwhisper','quillbreach','smoulderjaw'
 ])
 
+export const vendorSculpts13=sculpts([
+  'keening_slab','kilnmouth','polewrack','leechbloom','stitchmirth',
+  'strutcrest','lurkgrin','smogtusk','rimebellow'
+])
+
 export const vendors={
   vendor:vendorSculpts,
   vendor2:vendorSculpts2,
@@ -141,7 +146,8 @@ export const vendors={
   vendor9:vendorSculpts9,
   vendor10:vendorSculpts10,
   vendor11:vendorSculpts11,
-  vendor12:vendorSculpts12
+  vendor12:vendorSculpts12,
+  vendor13:vendorSculpts13
 }
 
 // Preserve the unmodified inputs for opt-in comparisons.
@@ -172,4 +178,10 @@ export function cabinetPair(cast,available,installed=[]){
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return null
+}
+
+// Older studies in the selector use paths relative to the Neon archive.
+// Keep the original filenames stable across offline builds and live picks.
+export function studyPath(file){
+  return (file.startsWith('astra/local-sculpts/')?'studies/':'studies/neon/')+file
 }

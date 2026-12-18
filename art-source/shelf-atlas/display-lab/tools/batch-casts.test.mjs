@@ -10,7 +10,7 @@ import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {approved,batch2,polished,batch3,batch5,gallery,vendors} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,batch5,gallery,vendors,studyPath} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -187,7 +187,10 @@ const vendorBounds={
   wardenmoss:[.931,1,.638],snickerling:[.891,1,.584],boggleflop:[.925,1,.935],
   slyburrow:[.605,1,.478],nebulurk:[1,.808,.612],gutterwick:[.498,1,.626],
   ricketback:[.673,1,.565],palmseer:[1,.866,.518],voidwell:[.887,1,.591],
-  hornwhisper:[.892,1,.56],quillbreach:[.953,1,.807],smoulderjaw:[1,.710,.608]
+  hornwhisper:[.892,1,.56],quillbreach:[.953,1,.807],smoulderjaw:[1,.710,.608],
+  keening_slab:[.624,1,.641],kilnmouth:[.934,.849,1],polewrack:[1,.938,.900],
+  leechbloom:[.923,1,.382],stitchmirth:[.718,1,.738],strutcrest:[.656,1,.681],
+  lurkgrin:[1,.824,.900],smogtusk:[1,.916,.689],rimebellow:[1,.863,.846]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -221,7 +224,7 @@ for(const [i,[name,edition]] of editions.entries()){
       register(id,originals.get(id),false,[aim])
       continue
     }
-    const path='../studies/neon/'+edition[id]
+    const path='../'+studyPath(edition[id])
     const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
       {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id),
         unlitEmission:id==='patchgrowl'})
@@ -267,6 +270,13 @@ for(const [i,[name,edition]] of editions.entries()){
     else if(vendor&&id==='vertex_bruiser')assert.ok(stats.triangles<=672)
     // Quillbreach has ten extended needles and four retracted turrets.
     else if(vendor&&id==='quillbreach')assert.ok(stats.triangles<=1940)
+    // Six small packed toys gain detailed faces, feet or crests.
+    else if(vendor&&id==='keening_slab')assert.ok(stats.triangles<=1928)
+    else if(vendor&&id==='polewrack')assert.ok(stats.triangles<=2092)
+    else if(vendor&&id==='leechbloom')assert.ok(stats.triangles<=2152)
+    else if(vendor&&id==='strutcrest')assert.ok(stats.triangles<=2016)
+    else if(vendor&&id==='smogtusk')assert.ok(stats.triangles<=1716)
+    else if(vendor&&id==='rimebellow')assert.ok(stats.triangles<=1680)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)

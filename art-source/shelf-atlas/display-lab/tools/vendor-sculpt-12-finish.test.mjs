@@ -1,13 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Box3,DoubleSide,Mesh,MeshBasicMaterial,Raycaster,Vector3} from '../../../../game/node_modules/three/build/three.module.js'
-import {PLAYER} from '../../../../game/src/game/player-state.js'
-import {buildFloor} from '../floor/plan.js'
-import {tour} from '../floor/tour.js'
-import {cartEye} from '../floor/shot-framing.js'
-import {casting} from './casting.mjs'
+import {Vector3} from '../../../../game/node_modules/three/build/three.module.js'
+import {checkViews} from './cast-sightlines.mjs'
 import {approved,cabinetPair,vendorSculpts12} from '../floor/cabinet-casts.js'
-import {study,visibleAtPickup} from './vendor-study.mjs'
+import {study} from './vendor-study.mjs'
 import {checkMounts} from './loft-mount.mjs'
 
 const hashes={
@@ -39,35 +35,6 @@ const sightlines={
   smoulderjaw:[[1033,1103],[1201,1262],[1360,1421],[1852,1918],[2187,2253]]
 }
 
-// A hand can still hide Palmseer's face from the aisle. Check the
-// figures' own silhouettes from both approach heights at every stop.
-const {accents}=buildFloor(),roster=casting()
-function checkViews(id,g){
-  const part=new Mesh(g,new MeshBasicMaterial({side:DoubleSide}))
-  const points=g.attributes.position,b=new Box3(),target=new Vector3()
-  for(const {max,key} of roster.find(r=>r.id===id).sites){
-    const stop=tour.find(t=>t.key===key)
-    const mounts=accents.filter(a=>a.model===id&&a.size===max)
-    assert.equal(mounts.length,1)
-    const [p]=mounts
-    part.position.set(p.x,p.y,p.z)
-    part.scale.setScalar(p.size)
-    part.rotation.y=p.ry
-    part.updateMatrixWorld()
-    for(const [first,end] of sightlines[id]){
-      b.makeEmpty()
-      for(let i=first;i<end;i++)b.expandByPoint(target.fromBufferAttribute(points,i))
-      for(const h of [PLAYER.eyeHeight,cartEye]){
-        const eye=new Vector3(stop.x,stop.y+h,stop.z)
-        const ray=b.getCenter(target).applyMatrix4(part.matrixWorld).sub(eye).normalize()
-        const [hit]=new Raycaster(eye,ray).intersectObject(part,false)
-        const i=hit?.face.a
-        assert.ok(i>=first&&i<end,key+' at '+h+' m hides detail '+first+' behind '+i)
-      }
-    }
-  }
-}
-
 for(const id of Object.keys(hashes))test(id+' retains the Neon maps and seats all editions',async()=>{
   const {g,m,source}=study('vendor12',id,hashes[id])
   const {position,uv,finish}=g.attributes
@@ -76,8 +43,7 @@ for(const id of Object.keys(hashes))test(id+' retains the Neon maps and seats al
   assert.match(shader.vertexShader,/shine=finish/)
   assert.match(shader.fragmentShader,/reflect\(-sight,nonPerturbedNormal\)/)
   assert.equal(finish.count,position.count)
-  for(const [a,b] of sightlines[id])visibleAtPickup(g,a,b)
-  checkViews(id,g)
+  checkViews(id,g,sightlines[id])
   for(let i=0;i<g.index.count;i+=3){
     const value=finish.getX(g.index.getX(i))
     assert.equal(value,finish.getX(g.index.getX(i+1)))

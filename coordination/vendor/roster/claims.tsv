@@ -1,13 +1,4 @@
 model	team
-keening_slab	Neon
-kilnmouth	Neon
-polewrack	Neon
-smogtusk	Neon
-leechbloom	Neon
-strutcrest	Neon
-stitchmirth	Neon
-lurkgrin	Neon
-rimebellow	Neon
 hark_ninefold	Neon
 trice_fulgur	Neon
 dispensary_kiosk	Neon
@@ -17,11 +8,11 @@ plumb_deepwell	Neon
 bijou_elytra	Neon
 dame_thornveil	Neon
 yolk	Neon
-brine	Astra
-curdle	Astra
-fulgur	Astra
-lagoon	Astra
-lac	Astra
 matron_clutch	Local Astra
 dame_pitch	Local Astra
 granny_tatter	Local Astra
+plasmo	Astra
+globule	Astra
+spume	Astra
+ember_wick	Astra
+chew	Astra

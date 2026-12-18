@@ -77,6 +77,11 @@ import { resinCast } from './resin-cast.js'
 import { vitraCast } from './vitra-cast.js'
 import { brittleCast } from './brittle-cast.js'
 import { mistralCast } from './mistral-cast.js'
+import { brineCast } from './brine-cast.js'
+import { curdleCast } from './curdle-cast.js'
+import { fulgurCast } from './fulgur-cast.js'
+import { lagoonCast } from './lagoon-cast.js'
+import { lacCast } from './lac-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -356,6 +361,11 @@ const molds=Object.freeze({
   vitra:vitraCast,
   brittle:brittleCast,
   mistral:mistralCast,
+  brine:brineCast,
+  curdle:curdleCast,
+  fulgur:fulgurCast,
+  lagoon:lagoonCast,
+  lac:lacCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

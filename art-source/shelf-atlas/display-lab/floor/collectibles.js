@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
-import { cabinetCasts, cabinetPair } from './cabinet-casts.js'
+import { cabinetCasts, cabinetPair, studyPath } from './cabinet-casts.js'
 import { finishCast } from './cast-finish.js'
 import { sheets } from './brand-sheets.js'
 
@@ -17,7 +17,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
   const studies=new Map()
   async function loadStudy(model){
     const file=pair[model]
-    const url=new URL('../studies/neon/'+file,import.meta.url)
+    const url=new URL('../'+studyPath(file),import.meta.url)
     try{
       const {scene}=await new GLTFLoader().loadAsync(url.href)
       const study=scene.getObjectByName(model)

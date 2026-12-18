@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import {collection,neonCollection,page} from './build.mjs'
-import {approved} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
+import {approved,studyPath} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 
 const list=JSON.parse(readFileSync(new URL('selection.json',import.meta.url),'utf8'))
 const selected=await collection()
@@ -79,7 +79,7 @@ test('Neon mode embeds only the selected sources and counts the complete floor a
   for(const {id,image} of metadata.figures){
     const lab=new URL('../../../art-source/shelf-atlas/display-lab/',import.meta.url)
     const bytes=path=>readFileSync(new URL(path,lab)).toString('base64')
-    assert.equal(glbs[id],bytes('studies/neon/'+approved[id]))
+    assert.equal(glbs[id],bytes(studyPath(approved[id])))
     assert.equal(image,'data:image/jpeg;base64,'+bytes('casting/refs/'+id+'.jpg'))
   }
   const {original}=metadata.figures.find(r=>r.id==='orbitot')

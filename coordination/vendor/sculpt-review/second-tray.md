@@ -107,3 +107,15 @@ Vitra holds a fan of black glass tipped in orange. Five strings stretch between 
 ![Vitra, Brittle and Mistral compared to the reference and the first toy](fan-casts.webp)
 
 ![All five figures at shelf size](inclusions-and-fan-stamps.webp)
+
+### A net, a splash and three kinds of light
+
+Look through Brine’s woven chest and count the seven drops that hang from the hand. Curdle’s crown is a splash of milk suspended above three riveted bands.
+
+![Brine and Curdle beside their painted likenesses and first toys](crown-casts.webp)
+
+Fulgur has five lightning points above the copper boots. The long strands of lacquer under Lac’s hands end at five different heights. Lagoon’s clear shell and the solid shape inside share a single pivot.
+
+![Fulgur, Lagoon and Lac compared at three-quarter view](streams-casts.webp)
+
+![The same five colors and silhouettes at shelf size](crown-and-streams-stamps.webp)

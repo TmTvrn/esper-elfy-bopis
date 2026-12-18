@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {mkdirSync,readFileSync,readdirSync,realpathSync,writeFileSync} from 'node:fs'
 import {basename,dirname,join,resolve,sep} from 'node:path'
 import {constants,zstdCompressSync,zstdDecompressSync} from 'node:zlib'
-import {approved} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
+import {approved,studyPath} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 import {stageFile} from '../../../art-source/shelf-atlas/display-lab/floor/jawbox-site.js'
 import {optimize} from './model.mjs'
 
@@ -16,7 +16,7 @@ const stat=b=>({sha256:digest(b),size:b.length})
 export function installedFiles(){
   const scenery=readdirSync(join(lab,'scenery')).filter(n=>/^[a-z]+\.glb$/.test(n)).sort()
   return [...scenery.map(n=>'scenery/'+n),
-    ...new Set([stageFile,...Object.values(approved)].map(n=>'studies/neon/'+n))]
+    ...new Set([stageFile,...Object.values(approved)].map(studyPath))]
 }
 
 export function build(destination,files,{http=false}={}){

@@ -5,7 +5,7 @@ import { casting } from '../../../art-source/shelf-atlas/display-lab/tools/casti
 import { toyHomes } from '../../../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs'
 import { packs } from '../../../art-source/shelf-atlas/display-lab/floor/cast-packs.js'
 import { inRoster } from '../../../art-source/shelf-atlas/display-lab/floor/pickable.js'
-import { cabinetPair, approved } from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
+import { cabinetPair, approved, studyPath } from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 
 const here = new URL('./', import.meta.url)
 const lab = new URL('../../../art-source/shelf-atlas/display-lab/', here)
@@ -87,16 +87,15 @@ function recordStudy(file, expected) {
 }
 const manifest = JSON.parse(readFileSync(path(neon + 'FINAL_MANIFEST.json'), 'utf8'))
 for (const m of manifest.characters) recordStudy(m.glb_relpath.split('/display-lab/')[1], m.model)
-for (const folder of ['batch-5', 'vendor-art/sculpts']) {
-  const base = neon + folder + '/'
+for (const base of [neon + 'batch-5/', neon + 'vendor-art/sculpts/', 'studies/astra/local-sculpts/']) {
   if (!existsSync(path(base))) continue
   for (const rel of readdirSync(path(base), {recursive: true}).sort().filter(f => f.endsWith('.glb'))) {
     recordStudy(base + rel)
   }
 }
 for (const [id,file] of [...Object.entries(defaults), ...Object.entries(comparison)]) {
-  if (!studyTris.has(neon + file)) recordStudy(neon + file, id)
-  assert(candidates.get(id)?.includes(neon + file), 'Mismatched registered GLB for ' + id)
+  if (!studyTris.has(studyPath(file))) recordStudy(studyPath(file), id)
+  assert(candidates.get(id)?.includes(studyPath(file)), 'Mismatched registered GLB for ' + id)
 }
 
 const refs = readdirSync(path('casting/refs/')).filter(f => f.endsWith('.jpg')).sort()
@@ -109,7 +108,7 @@ const total = (list, key) => list.reduce((n,r) => n + r[key], 0)
 const rows = roster.map(({id, name, source, review, sites}) => {
   const pack = packed.get(id)
   const study = candidates.get(id) ?? []
-  const current = defaults[id] && neon + defaults[id]
+  const current = defaults[id] && studyPath(defaults[id])
   const unadopted = study.filter(file => file !== current)
   const windows = sites.filter(s => /^front\d+$/.test(s.key))
   const displays = sites.filter(s => !windows.includes(s))
@@ -128,7 +127,7 @@ const rows = roster.map(({id, name, source, review, sites}) => {
     max_m:Math.max(0, ...sites.map(s => s.max)), stops:sites.map(s => s.key+'='+s.count).join(','),
     reference, cast, glb_tris:studyTris.get(current) ?? '', review_glb:unadopted.join(','),
     review_tris:unadopted.map(file => studyTris.get(file)).join(','),
-    compare:unadopted.includes(neon + comparison[id]) ? 'gallery' : '',
+    compare:comparison[id] && unadopted.includes(studyPath(comparison[id])) ? 'gallery' : '',
     pack:pack?.file ?? '', packed_tris:pack?.triangles ?? 0, glass_nodes:pack?.glass ?? 0}
 })
 const fieldNames = Object.keys(rows[0])
@@ -166,7 +165,7 @@ lines.push('', '## Next display candidates', '',
   'Largest placements first, except for Neon’s second group, ordered by packed triangle count. ' +
   'The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. ' +
   'Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.', '')
-for (const [key,title] of [['Gallery 251+','Astra · Gallery 251 and up'],['Gallery 1-120','Neon · Gallery 1–120'],['Gallery 121-250','Neon · Gallery 121–250 after the first group'],['boss/companion','Bosses and companions · no Gallery portrait']]) {
+for (const [key,title] of [['Gallery 251+','Neon · Gallery 251–700, Astra · Gallery 701 and up'],['Gallery 1-120','Neon · Gallery 1–120'],['Gallery 121-250','Neon · Gallery 121–250 after the first group'],['boss/companion','Bosses and companions · no Gallery portrait']]) {
   const group = queue.filter(r => r.next === key)
   if (key==='Gallery 121-250') group.sort((a,b)=>b.packed_tris-a.packed_tris)
   lines.push('### ' + title + ' (' + group.length + ')', '',

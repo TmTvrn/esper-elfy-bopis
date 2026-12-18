@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {casting} from '../../../art-source/shelf-atlas/display-lab/tools/casting.mjs'
 import {batchMesh} from '../../../art-source/shelf-atlas/display-lab/tools/batch-mesh.mjs'
 import {packs} from '../../../art-source/shelf-atlas/display-lab/floor/cast-packs.js'
-import {approved} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
+import {approved,studyPath} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 
 const here=new URL('.',import.meta.url)
 const lab=new URL('../../../art-source/shelf-atlas/display-lab/',here)
@@ -58,7 +58,7 @@ function packMesh(geometry){
 // anything. Apply the same finish as the floor to count additional geometry
 // such as Mercurial's five droplets. Keep the source GLB intact for playback.
 function study(id,glbs){
-  const data=readFileSync(new URL('studies/neon/'+approved[id],lab))
+  const data=readFileSync(new URL(studyPath(approved[id]),lab))
   if(data.toString('ascii',0,4)!=='glTF')throw Error('Missing '+id+'.glb. Check Git LFS.')
   const doc=JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)))
   const [m]=doc.materials

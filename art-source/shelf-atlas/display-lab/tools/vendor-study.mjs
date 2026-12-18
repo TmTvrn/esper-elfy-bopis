@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import * as T from '../../../../game/node_modules/three/build/three.module.js'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
-import {approved,vendors} from '../floor/cabinet-casts.js'
+import {approved,vendors,studyPath} from '../floor/cabinet-casts.js'
 
 const hook=registerHooks({resolve(id,ctx,next){
   if(id==='three')return {url:new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href,shortCircuit:true}
@@ -18,7 +18,7 @@ hook.deregister()
 export function study(query,id,hash,expectedIssue){
   const file=vendors[query][id]
   assert.equal(approved[id],file)
-  const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
+  const bytes=readFileSync(new URL('../'+studyPath(file),import.meta.url))
   assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0,16),hash)
   const source=batchMesh(bytes,id)
   if(expectedIssue)assert.throws(()=>checkMesh(source),expectedIssue)
