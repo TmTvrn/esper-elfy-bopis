@@ -106,7 +106,9 @@ export function marbleWindow(kit){
   }
   for(const i of [0,3,6,10,14,17]){
     const [x,y]=rail[i]
-    disk(x,y-.042,.253,.158,blue,.39)
+    // The bottom pin of the turn sits beneath Plumb's gold platform.
+    if(i===10)disk(x,y-.082,.253,.082,blue,.39)
+    else disk(x,y-.042,.253,.158,blue,.39)
     ball(x,y-.042,.563,.053,lemon)
   }
   disk(.323,1.168,.066,.803,jade)

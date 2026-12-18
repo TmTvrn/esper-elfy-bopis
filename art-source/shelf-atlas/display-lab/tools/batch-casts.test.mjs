@@ -65,8 +65,8 @@ for(const pack of packs){
 // The bubble legs in Lather's separate glass node reach the floor. Measure
 // the original body and shell together, including both in the triangle count.
 assert.deepEqual([...glassParts.keys()].sort(),[
-  'gullet_chemist','jelly_ballerina','jelly_diva','jelly_gardener','jellykeep',
-  'lather','matron_clutch','orbit_raver','orbitot','rain_belle','tide_reeler'
+  'gullet_chemist','hark_ninefold','jelly_ballerina','jelly_diva','jelly_gardener','jellykeep',
+  'lather','matron_clutch','orbit_raver','orbitot','rain_belle','tide_reeler','trice_fulgur','yolk'
 ])
 for(const [id,shell] of glassParts){
   const points=[],v=new T.Vector3()
@@ -191,7 +191,10 @@ const vendorBounds={
   hornwhisper:[.892,1,.56],quillbreach:[.953,1,.807],smoulderjaw:[1,.710,.608],
   keening_slab:[.624,1,.641],kilnmouth:[.934,.849,1],polewrack:[1,.938,.900],
   leechbloom:[.923,1,.382],stitchmirth:[.718,1,.738],strutcrest:[.656,1,.681],
-  lurkgrin:[1,.824,.900],smogtusk:[1,.916,.689],rimebellow:[1,.863,.846]
+  lurkgrin:[1,.824,.900],smogtusk:[1,.916,.689],rimebellow:[1,.863,.846],
+  dispensary_kiosk:[1,.963,.714],hark_ninefold:[1,.752,.658],trice_fulgur:[.700,1,.378],
+  bijou_elytra:[.720,1,.405],dame_thornveil:[.845,1,.487],frizz_carder:[.865,1,.576],
+  plumb_deepwell:[1,.971,.440],wickwarden_tallow:[.885,1,.583],yolk:[1,.963,.705]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -211,7 +214,12 @@ const supports={
   hivelancer:{size:.31,gap:.009},
   vertex_bruiser:{size:.552,gap:.019},
   tidebauble:{size:.874,gap:.02},
-  nacrelle:{size:.584,gap:.021}
+  nacrelle:{size:.584,gap:.021},
+  dispensary_kiosk:{size:.601,gap:.003},
+  hark_ninefold:{size:.602,gap:.004},
+  trice_fulgur:{size:.724,gap:.015},
+  plumb_deepwell:{size:.75,gap:.005,type:'box'},
+  yolk:{size:.22,gap:.003}
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -233,7 +241,7 @@ for(const [i,[name,edition]] of editions.entries()){
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     // Include the unfitted comparison on the same mounts as the new
     // edition, including the tilted board, bubble window and pearl stand.
-    const compare=Object.hasOwn(vendors.local,id)||Object.hasOwn(vendors.vendor10,id)||Object.hasOwn(vendors.vendor11,id)
+    const compare=[vendors.local,vendors.vendor10,vendors.vendor11,vendors.vendor14].some(files=>Object.hasOwn(files,id))
     const raw=edition===approved&&compare?geometry.clone():null
     if(edition===approved){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
@@ -315,16 +323,16 @@ for(const [i,[name,edition]] of editions.entries()){
           assert.ok(gem?.distance>.01,'Shalegrin crowds the dig tray')
         }
         if(raw){
-          // Existing shelves in the second Gallery range have up to
+          // Existing shelves in the Gallery ranges have up to
           // 1.5 mm of relief. The new mounts below sit exactly on top.
-          const relief=Object.hasOwn(vendors.vendor11,id) ? .0015 : 0
+          const relief=Object.hasOwn(vendors.vendor11,id)||Object.hasOwn(vendors.vendor14,id) ? .0015 : 0
           assert.ok(Math.abs(nearby[0]?.distance)<relief+1e-6,id+' '+name+' floats over its stand')
           if(id==='tidebauble'&&p.size===.497){
             assert.equal(nearby[0].type,'rod')
             assert.ok(Math.abs(nearby[0].distance)<1e-6)
             assert.ok(nearby.slice(1).every(n=>n.distance>.017),'Tidebauble touches a bubble')
           }
-          if(id==='hivelancer'){
+          if(id==='hivelancer'||id==='trice_fulgur'){
             const cap=nearby[0]
             assert.equal(cap.type,'rod')
             // Every lowest vertex must be inside the apothem of the

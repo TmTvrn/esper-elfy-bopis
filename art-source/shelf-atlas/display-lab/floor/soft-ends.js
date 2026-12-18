@@ -127,8 +127,9 @@ export function nurseryEnd(kit){
   }
   stick(.535,1.439,.535,1.617,.252,.016,jade)
   figure('brood_pod_3d',.535,1.282,.253,.184,-.18)
-  // Yolk hatches on the moss between the cradles, above the Enchanted Egg cartons.
-  figure('yolk',.067,.623,.3,.22,0)
+  // Yolk sits forward of the cocoon, above the Enchanted Egg cartons.
+  put('rod',.067,.611,.416,.253,.024,.233,apple)
+  figure('yolk',.067,.623,.416,.22,0)
   // A silk cradle with a ring of hanging starlight around the wings.
   const cocoon=.074
   oval(cocoon,1.161,.061,.39,.924,.038,haze)

@@ -68,9 +68,11 @@ export function orchestra(kit){
       post(u,1.335+h,.089,.081,.046,cream)
     }
     // Room for Stave Rumble's cask between the gallery and the curtain.
-    box(x,1.316,.345,.77,.056,.54,brass)
+    // Thin the right shelf from below, leaving room for the ninth bell.
+    const underside=s<0?1.288:1.313
+    box(x,(1.344+underside)/2,.345,.77,1.344-underside,.54,brass)
     box(x,1.329,.613,.768,.035,.035,gold)
-    for(const t of [-1,1])post(x+t*.36,1.067,.224,.044,.453,brass)
+    for(const t of [-1,1])post(x+t*.36,(.8405+underside)/2,.224,.044,underside-.8405,brass)
     if(s<0){
       for(const t of [-1,1]){
         post(x+t*.144,1.244,.378,.018,.125,gold)
@@ -81,6 +83,7 @@ export function orchestra(kit){
     }else{
       put('rod',x,2.292,.368,.027,.435,.027,gold)
       figure('thunderbell_3d',x,1.367,.368,.758,-.06)
+      pad(x,.84475,.369,.664,.0085,.495,wine)
       figure('hark_ninefold',x,.849,.381,.602,-1.221)
     }
   }
