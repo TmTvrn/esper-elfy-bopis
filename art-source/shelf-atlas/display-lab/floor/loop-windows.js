@@ -154,13 +154,13 @@ export function titansWindow(kit){
   base(.123,ink,red)
   for(let i=0;i<11;i++){
     const a=i*PI*2/11,u=-.163+.326*cos(a),y=.621+.291*sin(a)
-    put('gem',u,y,.099,.284,.439,.063,i%2?chili:'#ff7417',0,0,a-PI/2)
+    put('gem',u,y,.081,.284,.439,.043,i%2?chili:'#ff7417',0,0,a-PI/2)
   }
-  disc(-.163,.626,.127,.815,.042,lemon)
-  disc(-.163,.626,.152,.678,.023,gold)
+  disc(-.163,.626,.104,.815,.022,lemon)
+  disc(-.163,.626,.118,.678,.012,gold)
   drum(-.136,.157,.332,1.162,.069,.48,blue)
   drum(-.136,.204,.332,1.125,.03,.466,sky)
-  figure('knuckle_vesper',-.151,.219,.373,.986,.28)
+  figure('knuckle_vesper',-.203,.219,.421,.986,.18)
   // The post and hinge sit behind the bag. Its brass pointer is at the top.
   box(.695,.603,.222,.135,.978,.166,ink)
   box(.695,.596,.311,.088,.866,.02,blue)

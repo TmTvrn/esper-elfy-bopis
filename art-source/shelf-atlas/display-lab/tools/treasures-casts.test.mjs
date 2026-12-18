@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,Euler,Matrix4,Triangle,Vector3} from '../../../../game/node_modules/three/build/three.module.js'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {mineralCase} from '../floor/mineral-case.js'
 import {thimbleWall} from '../floor/thimble-wall.js'
 import {castStudy} from './loft-check.mjs'
 import {castContacts} from './cast-contacts.mjs'
@@ -21,6 +22,26 @@ for(const [name,study] of [['Vug',geode],['Lucky Sevenfold',keeper],['Amber Spil
   })
   test(name+' touches the base at every size',study.supports)
 }
+
+test('each mineral case figure has one exposed top disc above a recessed drum',()=>{
+  const details=[],accents=[],rods=[]
+  mineralCase({details,accents,fixture:()=>({fixture:{},label(){},face(){}}),source:()=>({}),solid(){}})
+  for(const draw of details)draw({
+    put(kind,x,y,z,w,h,d){
+      if(kind==='rod')rods.push({x,z,w,d,top:y+h/2,bottom:y-h/2})
+    }
+  })
+  for(const id of ['deepvein_kol','lumen_dabb','vug']){
+    const figure=accents.find(a=>a.model===id)
+    const levels=rods.filter(r=>r.x===figure.x&&r.z===figure.z).sort((a,b)=>b.top-a.top)
+    assert.equal(levels.length,3)
+    const [rim,band,drum]=levels
+    assert.ok(Math.abs(rim.top-figure.y)<1e-6)
+    assert.ok(Math.abs(rim.bottom-band.top)<1e-6)
+    assert.ok(drum.top>band.bottom&&drum.top<rim.bottom)
+    assert.ok(drum.w<band.w&&drum.d<band.d)
+  }
+})
 
 test('the two sparks in Vug’s face and the violet cleft read from the aisle',()=>{
   for(const p of [[-.159,.682],[-.08,.730]]){

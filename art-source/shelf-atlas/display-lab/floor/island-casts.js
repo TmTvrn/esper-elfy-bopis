@@ -224,11 +224,11 @@ function troupe({box,disk,bead,ball,figure}){
       bead(x,h+.375,z,.324,.31,.324,cherry)
       disk(x,h+.376,z,.33,.068,.33,paper)
       disk(x,h+.376,z,.335,.025,.335,blue)
-      const cap=id==='trice_fulgur' ? .212 : .152
+      // The herald needs room for a wide step on the balancing ball.
+      const cap=id==='trice_fulgur' ? .212 : .284
       disk(x,h+.529,z,cap,.031,cap,gold)
     }
-    // The drum top is at .2415. Put the juggler’s soles on the cap.
-    const base=balance ? .5445 : id==='mercury_juggler' ? .2415 : .241
+    const base=balance ? .5445 : .2415
     figure(id,x,h+base,z,size,yaw)
   }
   // Light bulbs climbing out of the drum beside the juggler.

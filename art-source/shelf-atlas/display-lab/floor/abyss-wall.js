@@ -187,7 +187,7 @@ function reef(api){
     const u=x-.061*(x+.38)
     put('rod',u,y-.523,.971,.743,.089,.681,ink)
     put('rod',u,y-.483,.971,.749,.034,.695,gold)
-    figure(id,u,y-.464,1.021,.779,a)
+    figure(id,u,y-.466,1.021,.779,a)
   }
 
   // Cream cartons with illustrated fronts, then open window editions on
@@ -220,7 +220,7 @@ function reef(api){
     tag(nameplate(model),x,y+.052,z+.015,w-.049,.086,ink,paper)
     logo('abyss',x,y+h-.062,z+.012,.483,.13)
     const a=model==='aegis_maru'?.119:model==='jelly_ballerina'?.485:-(x+.38)*.127
-    figure(model,x,y+.123,z-.204,Math.min(h-.27,w-.137),a)
+    figure(model,x,y+.121,z-.204,Math.min(h-.27,w-.137),a)
   }
   sets(-5.024,.222,1.613,.685,[6,6,6])
   box(-5.024,.969,.838,1.613,.106,1.472,deep)
