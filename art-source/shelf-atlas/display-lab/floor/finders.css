@@ -116,3 +116,4 @@ body:has(#finders-trial[open]) #start{visibility:hidden}
 @media(max-width:600px),(max-height:545px){
  #finders-trial{width:100vw;height:100dvh;border-radius:0;border:none}
 }
+@media(prefers-reduced-motion:reduce){.ff *{animation:none!important;transition:none!important}}

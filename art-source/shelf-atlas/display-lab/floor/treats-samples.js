@@ -2,7 +2,7 @@
 // respond to a time in seconds, so the film and shop can use the same toys.
 import {Shape,ExtrudeGeometry} from 'three'
 import {
-  PI,cos,sin,brass,custard,ink,green,gold,mango,aqua,light,group,bean,block,rod,loop,
+  PI,cos,sin,brass,custard,ink,gold,mango,light,group,bean,block,rod,loop,
   label,line,finish
 } from './treats-parts.js'
 import {corn,dropBottle,jar,lid,seal,crisp,roll,twist} from './treats-molds.js'

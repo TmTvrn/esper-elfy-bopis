@@ -6,7 +6,7 @@ import {
 } from 'three'
 import {bake,part} from './wonder.js'
 import {dipper,crescent,star} from './dipper.js'
-import {bean,group,line,rod,turn,wrap,finish,PI,sin,cos} from './treats-parts.js'
+import {bean,group,line,rod,turn,finish,PI,sin,cos} from './treats-parts.js'
 
 const cream=0xfff0da,peach=0xffa79a,coral=0xd64b5a,navy=0x191440
 const yellow=0xffcf78,shell=0xffebbd,berry=0x922743

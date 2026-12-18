@@ -1,7 +1,7 @@
 import {CylinderGeometry,Group} from 'three'
 import {part} from './wonder.js'
 import {bead,box,disc,hoop,merge,rounded,step} from './gearbench-parts.js'
-import {amber,cocoa,lime,pale,pine,wire} from './sproutlab-parts.js'
+import {amber,pale,pine,wire} from './sproutlab-parts.js'
 
 const navy=0x142344,oat=0xffce75,orange=0xff5c12,scarlet=0xe02f24
 export function paving(){

@@ -1,6 +1,12 @@
 // Turns recorded primitives into merged buffers: one solid buffer per bay, one textured buffer per (bay, image),
 // one billboard buffer per (bay, image), labels in a shared canvas atlas, shadows in one buffer. No three.js here.
-const hex = (c) => { const n = parseInt(String(c).replace('#', ''), 16) || 0x999999; return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255] }
+const hex = (c) => {
+  let s = String(c).replace('#', '').trim()
+  if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2]
+  const parsed = /^[0-9a-fA-F]{6}$/.test(s) ? parseInt(s, 16) : NaN
+  const n = Number.isNaN(parsed) ? 0x999999 : parsed
+  return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]
+}
 const srgb = (v) => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
 export const lin = (c) => hex(c).map(srgb)
 

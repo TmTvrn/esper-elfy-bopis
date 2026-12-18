@@ -4,7 +4,7 @@ import {group,bean,block,rod,line,loop,wrap,turn,finish,PI,sin,cos} from './trea
 import {disc,rounded} from './gearbench-parts.js'
 import {panel} from './jarbar-layout.js'
 import {jars,samples} from './jarbar-feature.js'
-import {bottle,roundel,lip,teal,brass,gold,night,sea,plum,milk,wood,jewels} from './jarbar-jars.js'
+import {bottle,roundel,lip,teal,brass,gold,night,milk,wood,jewels} from './jarbar-jars.js'
 
 const smooth=v=>v*v*(3-2*v)
 const clamp=t=>Math.min(1,Math.max(0,t))

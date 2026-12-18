@@ -10,9 +10,12 @@ import {jawbox,hasStage,stageFile} from './jawbox-site.js'
 
 export function installStage({scene:stage,animations},hall,track){
   const clip=animations.find(a=>a.name==='JawShutters_Cycle')
+  if(!clip)throw Error('Missing JawShutters_Cycle animation in '+stageFile)
   const root=stage.getObjectByName('JawboxTheater_R2_Root')
+  if(!root)throw Error('Missing JawboxTheater_R2_Root node in '+stageFile)
   const mixer=new AnimationMixer(stage)
   const pivot=stage.getObjectByName('Stage_Turntable')
+  if(!pivot)throw Error('Missing Stage_Turntable node in '+stageFile)
   for(const part of [...pivot.children])if(part.name.startsWith('HeroStandin_')){
     pivot.remove(part)
     part.geometry.dispose()

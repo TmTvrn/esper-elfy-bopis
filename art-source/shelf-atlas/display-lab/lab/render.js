@@ -97,7 +97,9 @@ export class LabScene {
     this.previewReady = true
     for(const b of this.bays) this.setDetail(b)
     for (const r of this.images.values()) {
-      const [x,y,w] = tiles.get(r.img)
+      const entry = tiles.get(r.img)
+      if (!entry) continue
+      const [x,y,w] = entry
       const [u0,v0,u1,v1] = r.region
       // Clones share one GPU source. Only the UV transform varies.
       const tile = r.preview = shared.clone()
@@ -191,7 +193,11 @@ export class LabScene {
       r.mat = new THREE.MeshLambertMaterial({ color: ph, vertexColors: true }); r.billMat = billboardMaterial(ph)
       if (r.img.endsWith('.png')) r.mat.alphaTest = 0.45
     }
-    const remap = (buf, r) => { const [u0, v0, u1, v1] = r.region; for (let i = 0; i < buf.uv.length; i += 2) { buf.uv[i] = (buf.uv[i] - u0) / (u1 - u0); buf.uv[i + 1] = (buf.uv[i + 1] - v0) / (v1 - v0) } }
+    const remap = (buf, r) => {
+      const [u0, v0, u1, v1] = r.region, du = u1 - u0, dv = v1 - v0
+      if (!du || !dv) return
+      for (let i = 0; i < buf.uv.length; i += 2) { buf.uv[i] = (buf.uv[i] - u0) / du; buf.uv[i + 1] = (buf.uv[i + 1] - v0) / dv }
+    }
     for (const b of this.bays) {
       const bg = b.group = new THREE.Group(); group.add(bg)
       b.detail=[]

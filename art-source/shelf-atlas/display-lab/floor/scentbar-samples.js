@@ -1,5 +1,5 @@
 import {IcosahedronGeometry,InstancedMesh,MeshBasicMaterial,Object3D} from 'three'
-import {bead,box,hoop,post,rounded} from './gearbench-parts.js'
+import {box,hoop,post,rounded} from './gearbench-parts.js'
 import {group,finish,label} from './treats-parts.js'
 import {smooth} from './toy-workshop.js'
 import {ink,pink,brass,gold,linen,travel,twinCap,drainlight,valve,pump,minis,heart} from './scentbar-glass.js'

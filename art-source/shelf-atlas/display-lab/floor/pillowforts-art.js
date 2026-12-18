@@ -4,7 +4,7 @@
 import {CanvasTexture,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {batch} from './toy-workshop.js'
 import {cutStamp} from './cut-stamp.js'
-import {controls,deck,kits} from './pillowforts-feature.js'
+import {controls,kits} from './pillowforts-feature.js'
 
 const W=2048,H=1216
 const cover=kits.map(({w,h},i)=>[9+i*404,8,384,Math.round(384*h/w)])

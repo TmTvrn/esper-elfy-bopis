@@ -2,10 +2,10 @@
 // part. The whole piece sits on the near face of the revolving floor.
 import {Group} from 'three'
 import {strut} from './wonder.js'
-import {box,post,bead,disc,hoop,rounded} from './gearbench-parts.js'
-import {group,line,PI,sin,cos} from './treats-parts.js'
+import {box,post,bead,hoop,rounded} from './gearbench-parts.js'
+import {group,line,PI,sin} from './treats-parts.js'
 import {cards} from './reelroom-cards.js'
-import {mount,lozenge,ink,wood,green,copper,gold,silk,oil} from './reelroom-joinery.js'
+import {mount,lozenge,wood,green,copper,gold,silk,oil} from './reelroom-joinery.js'
 
 function textile(root,parts,art,i,w,y,z,a=0){
   const cushion=group(parts,0,y,z)

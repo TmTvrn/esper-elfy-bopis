@@ -1,6 +1,6 @@
 // Huskwing, Gallery 170. A pair of scalloped, wine-red wings form
 // the coat. Pale hands curl over the leading edges of both wings.
-import {v,ring,front,sculpt} from './cast-loft.js'
+import {v,ring,sculpt} from './cast-loft.js'
 
 const {sin,cos}=Math
 const ink=0x1b1421,plum=0x2b1d2d,cloak=0x48304d,fold=0x624059,hem=0x946882

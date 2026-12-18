@@ -2,7 +2,7 @@
 // miniature has its own crest, matched to the pattern on the weave.
 import {Group} from 'three'
 import {strut} from './wonder.js'
-import {box,disc,hoop,bead,post} from './gearbench-parts.js'
+import {box,hoop,bead,post} from './gearbench-parts.js'
 import {group,PI,sin,cos} from './treats-parts.js'
 import {cards} from './reelroom-cards.js'
 import {oil,ink,gold,copper,silk,light,lozenge,mount} from './reelroom-joinery.js'

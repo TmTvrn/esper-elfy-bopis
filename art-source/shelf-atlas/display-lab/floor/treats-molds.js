@@ -1,7 +1,7 @@
 import {BoxGeometry,CylinderGeometry,Shape,ExtrudeGeometry,SphereGeometry} from 'three'
 import {chimepuff} from './chimepuff.js'
 import {
-  PI,cos,sin,brass,custard,ink,green,gold,mango,aqua,light,group,bean,block,rod,loop,turn,wrap,label,line,scale
+  PI,cos,sin,brass,custard,ink,green,gold,aqua,light,group,bean,block,rod,loop,turn,wrap,label,line,scale
 } from './treats-parts.js'
 
 const circle=new CylinderGeometry(.5,.5,1,9)

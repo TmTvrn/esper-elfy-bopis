@@ -318,3 +318,4 @@ body:has(#patchbay-trial[open]) #start{visibility:hidden}
  .pb-row{grid-template-columns:58px repeat(8,1fr);gap:2px}
  .pb .pb-choices button{font-size:12px}
 }
+@media(prefers-reduced-motion:reduce){.pb *{animation:none!important;transition:none!important}}

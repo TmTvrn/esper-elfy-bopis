@@ -91,3 +91,4 @@ body:has(#reelroom-trial[open]) #start{visibility:hidden}
  .rr-dial b{font-size:15px}
  .rr .rr-dial button{width:39px;height:39px;padding-bottom:6px}
 }
+@media(prefers-reduced-motion:reduce){.rr *{animation:none!important;transition:none!important}}

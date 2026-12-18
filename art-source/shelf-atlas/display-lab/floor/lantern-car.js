@@ -3,7 +3,7 @@ import { shaft } from './lift-shaft.js'
 // The lift controller supplies absolute height and both opening fractions.
 import {
   BoxGeometry, CircleGeometry, DoubleSide, Group, MeshBasicMaterial,
-  OctahedronGeometry, PlaneGeometry, Shape, ShapeGeometry, SphereGeometry,
+  OctahedronGeometry, PlaneGeometry, SphereGeometry,
   TorusGeometry, TubeGeometry, CubicBezierCurve3, Vector3
 } from 'three'
 import { bake, part } from './wonder.js'

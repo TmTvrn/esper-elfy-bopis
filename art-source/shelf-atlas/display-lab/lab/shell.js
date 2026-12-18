@@ -10,7 +10,7 @@ export function shellPrims(bays) {
     p.push({ kind: 'box', x: 0, y: 0, z: s * (Z - 0.25), w: L, h: 0.12, d: 0.1, color: '#6f675c' })
     p.push({ kind: 'box', x: s * (L / 2 - 0.1), y: 0, z: 0, w: 0.2, h: 4.2, d: Z * 2, color: '#d1c9ba' })
   }
-  for (let x = -L / 2 + 3; x < L / 2 - 2; x += 6) p.push({ kind: 'box', x, y: 3.9, z: 0, w: 4.2, h: 0.06, d: 0.25, color: '#fff8ea', glow: true })
+  for (let x = -L / 2 + 3; x < L / 2 - 2; x += 6) p.push({ kind: 'box', x, y: 3.9, z: 0, w: 4.2, h: 0.06, d: 0.25, color: '#fff8ea' })
   for (const b of bays) {
     const c = Math.cos(b.ry), s = Math.sin(b.ry), fz = 2.1
     p.push({ kind: 'label', text: `${b.id}  ${b.title}`, x: b.x + fz * s, y: 3.15, z: b.z + fz * c, ry: b.ry, w: 3.6, h: 0.34, bg: '#2f2b27', fg: '#f3e6c8' })

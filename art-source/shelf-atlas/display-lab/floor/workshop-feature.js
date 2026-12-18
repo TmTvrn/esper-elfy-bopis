@@ -1,4 +1,4 @@
-import {passageSolids,recesses} from './workshop-passage-site.js'
+import {passageSolids} from './workshop-passage-site.js'
 
 export const workbench={x:-24.70,y:0,z:25.54,yaw:0,w:1.45,d:1.235}
 export const lookout={from:[-25.58,1.65,38.71],to:[-24.93,2.10,34.95]}

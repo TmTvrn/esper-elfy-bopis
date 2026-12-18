@@ -5,7 +5,7 @@ import {group,block,bean,rod,line,loop,label,finish,scale,PI,sin,cos} from './tr
 import {disc,rounded} from './gearbench-parts.js'
 import feature,{bank,counter,jars} from './jarbar-feature.js'
 import {panel} from './jarbar-layout.js'
-import {jarsPress,roundel,pack,jewels,teal,sea,milk,plum,night,brass,gold} from './jarbar-jars.js'
+import {jarsPress,roundel,pack,jewels,teal,sea,milk,night,brass,gold} from './jarbar-jars.js'
 import {sampling} from './jarbar-samples.js'
 import {sipfruit} from './sipfruit.js'
 import {stockPantry} from './pantry.js'

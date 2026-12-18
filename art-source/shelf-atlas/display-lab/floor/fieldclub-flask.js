@@ -1,7 +1,7 @@
 import {Group,LatheGeometry,Vector2} from 'three'
 import {part} from './wonder.js'
 import {mapWrap,ridge} from './first-play-trails.js'
-import {amber,bead,box,chime,cream,hoop,midnight,mould,orange,panel,post,rounded,rust,step,teal,wire} from './fieldclub-moulds.js'
+import {bead,box,chime,cream,hoop,midnight,mould,orange,panel,post,rounded,rust,step,teal,wire} from './fieldclub-moulds.js'
 
 const {sin,cos,PI}=Math,violet=0x6722b0,steel=0x9cb5c3
 function turned(g,color,path){

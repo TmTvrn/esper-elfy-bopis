@@ -1,5 +1,5 @@
 import {Group} from 'three'
-import {amber,bead,box,chime,cream,disc,hoop,midnight,mould,orange,panel,post,rounded,rust,step,wire} from './fieldclub-moulds.js'
+import {amber,bead,chime,cream,disc,hoop,midnight,mould,orange,panel,post,rounded,rust,step,wire} from './fieldclub-moulds.js'
 
 const {sin,cos,PI}=Math
 const pumice=0x463844,stone=0x706270,ember=0xff9926,wood=0x9c4219,dough=0xf5b055

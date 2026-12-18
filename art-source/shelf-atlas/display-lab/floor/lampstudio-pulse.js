@@ -1,6 +1,6 @@
 import {Color,InstancedMesh,MeshBasicMaterial,Object3D,SphereGeometry} from 'three'
 import {box,disc,post,rounded} from './gearbench-parts.js'
-import {PI,cos,sin,group,label,line,turn,finish} from './treats-parts.js'
+import {PI,cos,group,label,line,turn,finish} from './treats-parts.js'
 import {waveBeat,waveColors} from './echo-pulse.js'
 import {night,aqua,coral,ink} from './lampstudio-art.js'
 

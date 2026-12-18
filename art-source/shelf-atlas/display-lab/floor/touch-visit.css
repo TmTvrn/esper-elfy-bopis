@@ -19,6 +19,8 @@ body.touch-visit {
 .touch-visit button { touch-action:manipulation; min-width:44px; min-height:44px }
 .touch-visit button:hover { transform:none; filter:none }
 .touch-visit button:active { filter:brightness(1.22); transform:translateY(1px) }
+.touch-visit button:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+@media(prefers-reduced-motion:reduce) { .touch-visit button,.touch-visit button:active { transition:none; transform:none } }
 #touch-visit { position:fixed; inset:0; z-index:7; pointer-events:none }
 #touch-visit button,#touch-visit .stick,#study .turn-actions button,#post-basket button { pointer-events:auto }
 #touch-visit button,#touch-visit .stick {

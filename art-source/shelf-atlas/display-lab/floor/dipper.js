@@ -6,7 +6,7 @@ import {
   Shape,SphereGeometry,TorusGeometry,Vector3
 } from 'three'
 import {part,bake} from './wonder.js'
-import {bean,line,group,turn,sin,cos,PI} from './treats-parts.js'
+import {bean,line,group,sin,cos,PI} from './treats-parts.js'
 
 const tau=2*PI, segments=48
 const honey=0xffb455,lemon=0xffebac,ivory=0xfff1dd,peach=0xff9499,rouge=0xc83b62

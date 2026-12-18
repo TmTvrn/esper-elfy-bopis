@@ -5,7 +5,7 @@ import {
   MeshPhongMaterial,TorusGeometry,Vector3
 } from 'three'
 import {part} from './wonder.js'
-import {bead,box,disc,ink,merge,step} from './gearbench-parts.js'
+import {bead,box,disc,merge,step} from './gearbench-parts.js'
 import {waveColors} from './echo-pulse.js'
 
 const {PI,sin,cos}=Math

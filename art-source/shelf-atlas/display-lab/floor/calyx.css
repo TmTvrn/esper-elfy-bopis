@@ -113,3 +113,4 @@ body:has(#calyx-trial[open]) #start{visibility:hidden}
  .cx-nav{padding-block:2px}
  .cx-rail{gap:5px}
 }
+@media(prefers-reduced-motion:reduce){.cx *{animation:none!important;transition:none!important}}

@@ -3,7 +3,7 @@
 import {CircleGeometry,Color,Group,Mesh,Shape} from 'three'
 import {ridePrint} from './rideprints.js'
 import {beam,box,disc,hoop,merge,panel,rivet,rounded,step,
-  honey,steel,ink,iron} from './gearbench-parts.js'
+  honey,ink,iron} from './gearbench-parts.js'
 
 const {cos,sin,PI}=Math
 const pewter=0x545661,silver=0xcdd6d9,tin=0x8f949d,grey=0x37373c

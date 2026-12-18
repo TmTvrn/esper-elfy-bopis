@@ -45,15 +45,18 @@ export async function mascots(scene,animate,poses) {
   async function load(name,x,y,z,ry,size,motion) {
     const {scene: obj}=await loader.loadAsync(new URL('../scenery/'+name+'.glb',import.meta.url).href)
     const bounds=new Box3().setFromObject(obj), span=bounds.getSize(new Vector3())
-    const scale=size/Math.max(span.x,span.y,span.z)
+    const maxSpan=Math.max(span.x,span.y,span.z)
+    const scale=maxSpan>0 ? size/maxSpan : 1
     obj.scale.setScalar(scale)
     obj.position.set(x,y-bounds.min.y*scale,z)
     obj.rotation.y=ry
     obj.traverse(m=>{
-      if(!m.isMesh) return
-      m.material.map.anisotropy=4
-      m.material.emissive.setScalar(.07)
-      m.material.emissiveMap=m.material.map
+      if(!m.isMesh || !m.material) return
+      if(m.material.map){
+        m.material.map.anisotropy=4
+        m.material.emissiveMap=m.material.map
+      }
+      m.material.emissive?.setScalar(.07)
     })
     scene.add(obj)
     animate(name,obj,motion)

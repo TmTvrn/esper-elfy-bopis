@@ -2,7 +2,7 @@
 // reversible, mechanical end pose for the Still setting and shelf camera.
 import {group,rod,line,label,bean,block,turn,finish,scale,PI,sin,cos} from './treats-parts.js'
 import {ease,nightShake,duration} from './dipper-wash.js'
-import {ink,rose,cream,plum,pearl,coral,sky,ice,gold,brass,
+import {ink,rose,cream,plum,coral,sky,ice,gold,brass,
   cocoa,seal,vial,jewel,mousse,blossom,cover,iceCup,slush,cap,prism} from './moonmilk-tins.js'
 import {levers} from './moonmilk-feature.js'
 

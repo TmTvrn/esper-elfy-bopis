@@ -138,6 +138,7 @@ function invalidate() {
 lab.invalidate = invalidate
 addEventListener('resize', invalidate)
 addEventListener('pageshow', invalidate)
+canvas.addEventListener('webglcontextlost', (e) => e.preventDefault())
 canvas.addEventListener('webglcontextrestored', invalidate)
 function frame(now) {
   pending = false

@@ -4,7 +4,7 @@ import {
   BufferGeometry,CylinderGeometry,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,Vector3
 } from 'three'
 import {part} from './wonder.js'
-import {bead,box,disc,ink,merge,panel,post,rounded,step} from './gearbench-parts.js'
+import {bead,box,ink,merge,panel,post,rounded,step} from './gearbench-parts.js'
 import {tube} from './pocketjam-parts.js'
 
 const {sin,cos,PI}=Math

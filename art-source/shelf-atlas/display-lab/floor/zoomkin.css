@@ -127,3 +127,4 @@ body:has(#zoomkin-trial[open]) #start{visibility:hidden}
   .zk header button{padding-inline:6px; font-size:12px}
   .zk [data-drive]{font-size:12px}
 }
+@media(prefers-reduced-motion:reduce){.zk *{animation:none!important;transition:none!important}}

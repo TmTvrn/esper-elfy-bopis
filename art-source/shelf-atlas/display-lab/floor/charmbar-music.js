@@ -1,6 +1,6 @@
 import {Group,Shape} from 'three'
 import {part} from './wonder.js'
-import {ball,group,mold,pin,relief,star,tau} from './toy-workshop.js'
+import {ball,group,mold,pin,star,tau} from './toy-workshop.js'
 import {detents,chrome,cyan,gold,ivory,lemon,lilac,ring,rose,wire} from './charmbar-parts.js'
 
 function heart(){

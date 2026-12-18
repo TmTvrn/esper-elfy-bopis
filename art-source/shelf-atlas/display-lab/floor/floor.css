@@ -168,3 +168,4 @@
   #post-basket.stamped b+small { display:none }
   #post-basket { width:min(19em,42vw); font-size:10px }
 }
+body:has(dialog[open]) #start { visibility:hidden }

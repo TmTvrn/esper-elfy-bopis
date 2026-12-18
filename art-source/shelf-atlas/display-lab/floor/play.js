@@ -398,7 +398,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const qa=query.get('qa')==='1'
   let pilot
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
-    assets:[distant,figures,cast,operations,theater,vendors],pilot}))
+    assets:[distant,figures,cast,operations,theater,vendors],pilot})).catch(e=>console.error('QA bridge',e))
   if (cameras.fixed) return
   addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study,shop})
   const status=document.createElement('div')
@@ -743,11 +743,11 @@ for(const b of bays) {
 // cart comparison applies to named shots only. Explore keeps its C toggle.
 if(atCart){
   views.minerals=mineralShot(views.minerals)
-  for(const {from,to,base} of Object.values(views)){
+  for(const [key,view] of Object.entries(views)){
+    const {from,to,base}=view
     const floor=base??levelOf({y:from[1]})*STEP
     const drop=from[1]-floor-cartEye
-    from[1]-=drop
-    to[1]-=drop
+    views[key]={...view,from:[from[0],from[1]-drop,from[2]],to:[to[0],to[1]-drop,to[2]]}
   }
   views.listening.to[1]=1.12
   views.tasting.to[1]=cartEye+.20
