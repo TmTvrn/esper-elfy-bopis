@@ -20,6 +20,15 @@ const desks = new Map(queue.studios.map(s=>[s.id,s.name]))
 
 // A floor visit is a view into the lab. It has no image-generation job.
 const rooms = [
+  ["shuttle","The Luna Line • Last approach","Watch the airship descend over the west rail at the Luna Line terminal."],
+  ["mountain","Starfall Pass • The falling river","Twelve shutters turn to reveal the upward river inside the left arch."],
+  ["arcadePickup","Pickup Arcade • Curbside regatta","Look behind the third pickup bay for a whole fleet of racing cars."],
+  ["checkout","Star Post • The midnight mail","Follow the letters across the postal wheel above the tills."],
+  ["lanternLift","Lantern Lift • Above the cloud shelf","The seam of the illustrated tower follows the opening of the lift."],
+  ["terrace","Chimepuff Picnic • Whistle country","Steam whistles over the springs beside the picnic counter."],
+  ["guest","Pearl Pond • The singing springs","Pink lanterns lead to a quiet room under the Pearl Pond arch."],
+  ["lounge","Comet Café • Off the clock","The clock turns above the crew’s favorite table, beside the Fizz machine."],
+  ["receiving","Receiving • Parcel skyway","A little cargo line crosses the packages on the way to Receiving."],
   ['milktooth','Cabinet 13','Sidestep to find a third shoe behind Mab in the folded window carton.'],
   ['zipper','Soft Apocalypse','Press E to squeeze the letters. Listen for four different answers.'],
   ['pitlane','Veyr Twin Circuit','Step to either side of the Veyr to boost the racer in that eye.'],

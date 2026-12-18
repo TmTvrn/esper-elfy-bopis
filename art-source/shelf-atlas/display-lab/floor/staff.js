@@ -19,7 +19,7 @@ export const staffStops = [
   { name: 'Picking', x:-34.55, z:8.15, yaw:-side, pitch:-.16 },
   { name: 'Packing', x:-34.55, z:16.1, yaw:side, pitch:-.16 },
   { name: 'Pallet stock', x:-45.85, z:25.2, yaw:pi, pitch:.13 },
-  { name: 'Receiving', x:-34.55, z:31.4, yaw:-side, pitch:.192 },
+  { name: 'Receiving', x:-35.574, z:31.29, yaw:-1.412, pitch:.173 },
   { name: 'Shipping dock', x:-38.9, z:40.6, yaw:pi, pitch:.08 },
   { name: 'Parcel Express', x:-47.3, z:47.4, yaw:pi+.84, pitch:.09 },
 ]

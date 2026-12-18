@@ -41,6 +41,9 @@ import { washChimes } from './wash-chimes.js'
 import { crewBalance } from './crew-balance.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
+import {crewPost} from './crew-post.js'
+import {lobbyPost} from './lobby-post.js'
+import {forecourtPost} from './forecourt-post.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, tourKey, walks, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
@@ -225,6 +228,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   }
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
+  lobbyPost({scene,track})
   const privacy=addPrivacy(scene)
   const dew=washChimes(scene)
   const gimbrels=crewBalance(scene)
@@ -246,6 +250,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   moving.push(listeningSong({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(solweftGame({scene,track,player,reduced}))
   moving.push(gardenCanopy({scene,track,reduced}))
+  moving.push(crewPost({scene,track,player,reduced}))
+  moving.push(forecourtPost({scene,track,reduced}))
   moving.push(gooMix({scene,track,player,reduced}))
   moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(salvageLine({scene,track,reduced}))
