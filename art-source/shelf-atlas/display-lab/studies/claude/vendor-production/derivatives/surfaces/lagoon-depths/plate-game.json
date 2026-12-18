@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "lagoon-depths Hidden under the tin lid",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-lagoon-depths-face.png",
+  "commit": null,
+  "sha256": "58276aaf1fd22be4733799805ac5434a76e8be87034c1b291ce170199cd4a537",
+  "bytes": 3638740,
+  "width": 1648,
+  "height": 1648,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:10:17Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 290088,
+   "sha256": "5de4c200df642b0dfd3412958cda755b72ffac5dd1143964441a1bfd3b5946c8",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1759446,
+   "sha256": "4819caf9efc4126d662ec3b523e4f54e3bf17549cc76853690de14225bcc67a8",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 260500,
+   "sha256": "4db4ae97fd1c249dd76de6a3d136e21c6772f9ff431105048f666d56ebdea714",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 104302,
+   "sha256": "04d66e050b29bb97b32d36bf58ca19168d88e5f72c1de87534c4106c1d2a9305",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  1648,
+  1648
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

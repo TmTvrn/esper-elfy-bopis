@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "moonmilk Folding sleeve",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-moonmilk-face.png",
+  "commit": null,
+  "sha256": "d2a9fc3d0bc4d7ec87ab60d0975db57dc937ed519704b8ab2e512cff5936e9f4",
+  "bytes": 585512,
+  "width": 1328,
+  "height": 688,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:09:08Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 82966,
+   "sha256": "575231ce1b1c791469dae8839d5e3c479a029bdce4e39bab78c6c7dddd3a227a",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    2,
+    1024,
+    1020
+   ],
+   "uv": [
+    0.0,
+    0.001953,
+    1.0,
+    0.998047
+   ],
+   "aspect_h_over_w": 0.996094
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 955957,
+   "sha256": "240ac7f463b8a9018cf8f5767b85a8165e849991ed7e920daee5cb31b089b21b",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    2,
+    1024,
+    1020
+   ],
+   "uv": [
+    0.0,
+    0.001953,
+    1.0,
+    0.998047
+   ],
+   "aspect_h_over_w": 0.996094
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 82750,
+   "sha256": "ec0c5014530425e8f2b61a5b4bed5d446ec9b18fc29f8713705b3729057a59a2",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    2,
+    1024,
+    1020
+   ],
+   "uv": [
+    0.0,
+    0.001953,
+    1.0,
+    0.998047
+   ],
+   "aspect_h_over_w": 0.996094
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 40040,
+   "sha256": "9e031f2715a1184c9204601a0a5a9c2afd67915699a5191d94105e19c6fd8384",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    1,
+    512,
+    510
+   ],
+   "uv": [
+    0.0,
+    0.001953,
+    1.0,
+    0.998047
+   ],
+   "aspect_h_over_w": 0.996094
+  }
+ ],
+ "trim_box_px": [
+  637,
+  0,
+  691,
+  688
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}
