@@ -1,0 +1,118 @@
+{
+  "id": "mother_drain_3d",
+  "name": "Little Mother Drain",
+  "family": "tide",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "sourcePose": {
+    "t": 0,
+    "drip": 0,
+    "chain": 0,
+    "sy": 1,
+    "sx": 1,
+    "lean": 3.1530362899074467,
+    "phi": 62,
+    "off": [
+      1.2,
+      0,
+      0
+    ],
+    "sway": 1.0097651817694757,
+    "head": [
+      0,
+      -0.1917702154416812,
+      0
+    ],
+    "tilt": -2.1520682726985685,
+    "look": [
+      0.4,
+      0
+    ],
+    "other": [
+      5.920735492403948,
+      7.5,
+      -1.5
+    ],
+    "yaw": 0
+  },
+  "pivot": {
+    "lo": [
+      -25.640656414545447,
+      -0.43430442251393203,
+      -19.381392145310553
+    ],
+    "hi": [
+      16.869350634946105,
+      43.64446100621251,
+      23.61894312493815
+    ],
+    "origin": [
+      -4.385652889799671,
+      -0.43430442251393203,
+      2.118775489813798
+    ],
+    "scale": 44.07876542872644
+  },
+  "nodes": [
+    {
+      "name": "mother_drain_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "mother_drain_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.48219244972075564,
+      0,
+      -0.48777733695486314
+    ],
+    "max": [
+      0.48219244972075564,
+      1,
+      0.48777733695486314
+    ],
+    "dimensions": [
+      0.9643848994415113,
+      1,
+      0.9755546739097263
+    ]
+  },
+  "sites": [
+    {
+      "key": "bath",
+      "name": "Bath Brigade",
+      "level": 0,
+      "department": "03",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.658
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "c40020456825c85a9631ff545aa84257691eae83781821f5fbab844dd1ee598d",
+    "bytes": 114784,
+    "vertices": 6411,
+    "triangles": 6115,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "62c49f4e37482d872f79d3657a96b04f1638dfd7eea8a9d2e22cb87b09153814",
+    "bytes": 116972,
+    "vertices": 6465,
+    "triangles": 6368,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "50a383a4d8ff6389b8712c1803d8f1b51f77748791f97cf370d554b29487ef35",
+    "bytes": 116540,
+    "vertices": 6447,
+    "triangles": 6332,
+    "shellTriangles": 0
+  }
+}
