@@ -2,7 +2,7 @@
 // before exposing any of it to the floor, the reticle or the turntable.
 import {Group} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {companionCasts} from './companion-casts.js'
+import {layeredCasts} from './companion-casts.js'
 
 async function readTier(path,original){
   const {scene}=await new GLTFLoader().loadAsync(new URL('../'+path,import.meta.url).href)
@@ -45,7 +45,7 @@ export async function mountCompanions({toys,byModel,installed,scene,batch,animat
     original.sort((a,b)=>Number(a.userData.glass)-Number(b.userData.glass))
     const material=node=>node.userData.glass?clear:painted
     const parts=installed.includes(model)?await optionalTier(files.shelf,original):original
-    if(parts!==original)inspection?.detail?.(model,async()=>{
+    if(parts!==original&&files.full)inspection?.detail?.(model,async()=>{
       const close=await optionalTier(files.full,original)
       return close.map(node=>[node.geometry,material(node)])
     })
@@ -67,6 +67,6 @@ export async function mountCompanions({toys,byModel,installed,scene,batch,animat
     }
     mounted.add(model)
   }
-  await Promise.all(Object.entries(companionCasts).map(mount))
+  await Promise.all(Object.entries(layeredCasts).map(mount))
   return mounted
 }

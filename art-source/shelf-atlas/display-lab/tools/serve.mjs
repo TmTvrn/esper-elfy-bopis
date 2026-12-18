@@ -2,7 +2,7 @@
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
-import {companionCasts} from '../floor/companion-casts.js'
+import {layeredCasts} from '../floor/companion-casts.js'
 import {files as huntFiles} from '../floor/finders-pages.js'
 import {files as workshopFiles} from '../floor/riftwick-lock.js'
 import {printIds} from '../floor/vendor-prints.js'
@@ -15,9 +15,9 @@ const study=file=>lab+studyPath(file)
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
 for(const series of [batch2,batch3,batch5,gallery,polished,approved])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
-for(const {shelf,full} of Object.values(companionCasts)){
+for(const {shelf,full} of Object.values(layeredCasts)){
   cabinetFiles.add(lab+shelf)
-  cabinetFiles.add(lab+full)
+  if(full)cabinetFiles.add(lab+full)
 }
 const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
@@ -202,9 +202,9 @@ function floorPage(html) {
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
   }
-  const companions=Object.keys(companionCasts).filter(id=>{
-    const {shelf,full}=companionCasts[id]
-    return installed(lab+shelf)&&installed(lab+full)
+  const companions=Object.keys(layeredCasts).filter(id=>{
+    const {shelf,full}=layeredCasts[id]
+    return installed(lab+shelf)&&(!full||installed(lab+full))
   })
   const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
   const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))

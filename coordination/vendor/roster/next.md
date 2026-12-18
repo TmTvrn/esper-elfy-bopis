@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 102 | 178 | 65 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 104 | 190 | 51 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 63 | 15 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 5 | 4 | 6 | 13 | 2 | 15 |
-| All | 454 | 102 | 246 | 84 | 22 | 671 | 66 | 735 |
+| All | 454 | 104 | 258 | 70 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -91,17 +91,14 @@ Each display uses one shelf model. Picking it up requests the close-up edition. 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
 - Mudmaw at [goo](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goo&toy=mudmaw) · [mudmaw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/mudmaw/mudmaw.glb)
-- Gildgrin at [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=gildgrin) · [gildgrin.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gildgrin/gildgrin.glb)
-- Polisher at [bubble-tricks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bubble-tricks&toy=polisher) · [polisher.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/polisher/polisher.glb)
-- Brother Null at [guild](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=guild&toy=brother_null) · [brother_null.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/brother_null/brother_null.glb)
+- Tonguesling at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=tonguesling) · [tonguesling.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tonguesling/tonguesling.glb)
+- Perfumoan at [runway](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=runway&toy=perfumoan) · [perfumoan.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/perfumoan/perfumoan.glb)
+- Antennarch at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=antennarch) · [antennarch.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/antennarch/antennarch.glb)
 - Kaiser Unbroken at [flick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=flick&toy=kaiser_unbroken) · [kaiser_unbroken.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kaiser_unbroken/kaiser_unbroken.glb)
 - Maul Granite at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=maul_granite) · [maul_granite.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maul_granite/maul_granite.glb)
-- Cinder Voe at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=cinder_voe) · [cinder_voe.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/cinder_voe/cinder_voe.glb)
-- Nod Corker at [oddle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=oddle&toy=nod_corker) · [nod_corker.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nod_corker/nod_corker.glb)
-- Silt Mender at [front27](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=front27&toy=silt_mender) · [silt_mender.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/silt_mender/silt_mender.glb)
-- Boss Glower at [pit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pit&toy=boss_glower) · [boss_glower.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/boss_glower/boss_glower.glb)
-- Quillon Hush at [curios](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curios&toy=quillon_hush) · [quillon_hush.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/quillon_hush/quillon_hush.glb)
-- Truffle Dot at [charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=charms&toy=truffle_dot) · [truffle_dot.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/truffle_dot/truffle_dot.glb)
+- Old Fathom at [abyss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=abyss&toy=old_fathom) · [old_fathom.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/old_fathom/old_fathom.glb)
+- Proof at [bake](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bake&toy=proof) · [proof.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/proof/proof.glb)
+- Hoarfrost Pane at [relay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=relay&toy=hoarfrost_pane) · [hoarfrost_pane.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hoarfrost_pane/hoarfrost_pane.glb)
 
 ## Next display candidates
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { casting } from '../../../art-source/shelf-atlas/display-lab/tools/casting.mjs'
 import { toyHomes } from '../../../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs'
-import { companionCasts } from '../../../art-source/shelf-atlas/display-lab/floor/companion-casts.js'
+import { companionCasts, galleryGlass, layeredCasts } from '../../../art-source/shelf-atlas/display-lab/floor/companion-casts.js'
 import { packs } from '../../../art-source/shelf-atlas/display-lab/floor/cast-packs.js'
 import { inRoster } from '../../../art-source/shelf-atlas/display-lab/floor/pickable.js'
 import { cabinetPair, approved, studyPath } from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
@@ -101,6 +101,15 @@ for (const [id,file] of [...Object.entries(defaults), ...Object.entries(comparis
   assert(candidates.get(id)?.includes(studyPath(file)), 'Mismatched registered GLB for ' + id)
 }
 
+// Each Gallery glass edition carries one opaque mesh and one shell.
+// Its complete two-pass cost is also the in-hand cost.
+for (const [id, {shelf}] of Object.entries(galleryGlass)) {
+  assert(packed.has(id) && !defaults[id] && !custom.has(id) && !companionCasts[id],id)
+  assert(candidates.get(id)?.includes(shelf), 'Missing glass study for ' + id)
+  const nodes = glb(shelf)
+  assert.deepEqual(nodes.map(n=>[n.id,n.glass]), [[id,false],[id,true]])
+}
+
 // Companions keep the body and its glass under the same ID, in two
 // complete versions. Count only the loaded shelf tier in the inventory.
 for (const [id, {shelf, full}] of Object.entries(companionCasts)) {
@@ -120,7 +129,7 @@ const total = (list, key) => list.reduce((n,r) => n + r[key], 0)
 const rows = roster.map(({id, name, source, review, sites}) => {
   const pack = packed.get(id)
   const study = candidates.get(id) ?? []
-  const current = defaults[id] ? studyPath(defaults[id]) : companionCasts[id]?.shelf
+  const current = defaults[id] ? studyPath(defaults[id]) : layeredCasts[id]?.shelf
   const unadopted = study.filter(file => file !== current)
   const windows = sites.filter(s => /^front\d+$/.test(s.key))
   const displays = sites.filter(s => !windows.includes(s))
