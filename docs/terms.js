@@ -74,9 +74,16 @@ const groups = [
   ["Use","BOPIS additions","Reach, stop and look","Anchor pickups to authored grips. Start the reaction with gaze. Inspect heel slip on the walk and hand drift on the held carton.",["Grip sockets","Foot sliding","Gaze targeting","Expression atlas"]],
 ]
 
-const filters = document.querySelector('#filters')
-const results = document.querySelector('#matches')
-const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const normalize = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const indexedGroups = groups.map(([status, category, title, note, terms]) => ({
+  status,
+  category,
+  title,
+  note,
+  context: normalize([category, title, note].join(' ')),
+  terms: terms.map(term => ({ text: term, norm: normalize(term) })),
+}))
+
 const heading = (tag, text, css) => {
   const node = document.createElement(tag)
   node.textContent = text
@@ -84,37 +91,70 @@ const heading = (tag, text, css) => {
   return node
 }
 
+const filters = typeof document !== 'undefined' ? document.querySelector('#filters') : null
+const results = typeof document !== 'undefined' ? document.querySelector('#matches') : null
+const topicInput = typeof document !== 'undefined' ? document.querySelector('#topic') : null
+const queryInput = typeof document !== 'undefined' ? document.querySelector('#query') : null
+const countOutput = typeof document !== 'undefined' ? document.querySelector('#count') : null
+
 function render() {
-  const verdict = filters.elements.verdict.value
-  const topic = document.querySelector('#topic').value
-  const query = normalize(document.querySelector('#query').value)
-  const words = query.split(' ')
-  const exact = groups.some(group => group[4].some(term => normalize(term) === query))
-  const list = document.createDocumentFragment()
+  if (!filters || !results || !topicInput || !queryInput || !countOutput) return
+  const verdict = filters.elements?.verdict?.value || 'All'
+  const topic = topicInput.value || ''
+  const query = normalize(queryInput.value || '')
+  const words = query ? query.split(' ') : []
+  const matched = []
   let total = 0
-  for (const [status, category, title, note, terms] of groups) {
-    if (verdict !== 'All' && verdict !== status) continue
-    if (topic && topic !== category) continue
-    const context = normalize([category, title, note].join(' '))
-    const hits = terms.filter(term => exact
-      ? normalize(term) === query
-      : words.every(word => normalize(term).includes(word) || context.includes(word)))
-    if (!hits.length) continue
-    const row = document.createElement('article')
-    const body = document.createElement('div')
-    body.append(heading('h2',title),heading('p',note),heading('p',hits.join('  ·  '),'tags'))
-    const label = heading('div',status,'stage ' + status)
-    label.append(heading('span',category))
-    row.append(label,body)
-    list.append(row)
+
+  for (const group of indexedGroups) {
+    if (verdict !== 'All' && verdict !== group.status) continue
+    if (topic && topic !== group.category) continue
+    let hits
+    let hasExact = false
+    if (!words.length) {
+      hits = group.terms.map(term => term.text)
+    } else {
+      const matchingTerms = group.terms.filter(term =>
+        words.every(word => term.norm.includes(word) || group.context.includes(word)))
+      if (!matchingTerms.length) continue
+      const exactTerms = []
+      const otherTerms = []
+      for (const term of matchingTerms) {
+        if (term.norm === query) exactTerms.push(term.text)
+        else otherTerms.push(term.text)
+      }
+      hasExact = exactTerms.length > 0
+      hits = exactTerms.length ? exactTerms.concat(otherTerms) : otherTerms
+    }
+    matched.push({ group, hits, hasExact })
     total += hits.length
   }
-  if (!total) list.append(heading('p','Nothing matched. Try a shorter word or reset the filters.'))
+
+  if (words.length) {
+    matched.sort((a, b) => Number(b.hasExact) - Number(a.hasExact))
+  }
+
+  const list = document.createDocumentFragment()
+  for (const { group, hits } of matched) {
+    const row = document.createElement('article')
+    const body = document.createElement('div')
+    body.append(heading('h2', group.title), heading('p', group.note), heading('p', hits.join('  ·  '), 'tags'))
+    const label = heading('div', group.status, 'stage ' + group.status)
+    label.append(heading('span', group.category))
+    row.append(label, body)
+    list.append(row)
+  }
+  if (!total) list.append(heading('p', 'Nothing matched. Try a shorter word or reset the filters.'))
   results.replaceChildren(list)
-  document.querySelector('#count').textContent = total + (total === 1 ? ' term' : ' terms')
+  countOutput.textContent = total + (total === 1 ? ' term' : ' terms')
 }
 
-filters.addEventListener('input',render)
-filters.addEventListener('reset',() => requestAnimationFrame(render))
-filters.addEventListener('submit',event => event.preventDefault())
-render()
+if (filters && results && topicInput && queryInput && countOutput) {
+  const scheduleRender = () =>
+    typeof requestAnimationFrame === 'function' ? requestAnimationFrame(render) : setTimeout(render, 0)
+  filters.addEventListener('input', render)
+  filters.addEventListener('change', render)
+  filters.addEventListener('reset', scheduleRender)
+  filters.addEventListener('submit', event => event.preventDefault())
+  render()
+}

@@ -51,11 +51,13 @@
     <button type="reset">Reset</button>
   </div>
   <div class="toolbar">
-    <label><input type="radio" name="verdict" value="All" checked><span>All</span></label>
-    <label><input type="radio" name="verdict" value="Use"><span>Use</span></label>
-    <label><input type="radio" name="verdict" value="Test"><span>Test</span></label>
-    <label><input type="radio" name="verdict" value="Later"><span>Later</span></label>
-    <label><input type="radio" name="verdict" value="Skip"><span>Skip</span></label>
+    <div class="verdict-group" role="radiogroup" aria-label="Verdict">
+      <label><input type="radio" name="verdict" value="All" checked><span>All</span></label>
+      <label><input type="radio" name="verdict" value="Use"><span>Use</span></label>
+      <label><input type="radio" name="verdict" value="Test"><span>Test</span></label>
+      <label><input type="radio" name="verdict" value="Later"><span>Later</span></label>
+      <label><input type="radio" name="verdict" value="Skip"><span>Skip</span></label>
+    </div>
     <output id="count" aria-live="polite"></output>
   </div>
 </form>

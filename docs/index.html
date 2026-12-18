@@ -21,7 +21,7 @@
 <div class="cover">
   <div>
     <p class="eyebrow">Esper Elfy &nbsp; / &nbsp; Week one</p>
-    <h1 class="wordmark" aria-label="BOPIS"><span style="--c:var(--c-red);--i:0">B</span><span style="--c:var(--c-yellow);--i:1">O</span><span style="--c:var(--c-green);--i:2">P</span><span style="--c:var(--c-blue);--i:3">I</span><span style="--c:var(--c-magenta);--i:4">S</span></h1>
+    <h1 class="wordmark" aria-label="BOPIS"><span aria-hidden="true" style="--c:var(--c-red);--i:0">B</span><span aria-hidden="true" style="--c:var(--c-yellow);--i:1">O</span><span aria-hidden="true" style="--c:var(--c-green);--i:2">P</span><span aria-hidden="true" style="--c:var(--c-blue);--i:3">I</span><span aria-hidden="true" style="--c:var(--c-magenta);--i:4">S</span></h1>
     <p class="lead">The shopping spree is someone else’s. You’re Elfy, picking drive-up orders at BOPIS, a toy store worth getting lost in.</p>
     <p>Learn the shortcuts, beat the pickup clock and come back on break to see what that singing box does.</p>
   </div>
@@ -33,7 +33,7 @@
     </div>
     <figcaption>
       <label for="last">Shopper buys last ◆ box</label>
-      <span class="stock">1 left</span><span class="empty">Check surplus</span>
+      <span aria-live="polite"><span class="stock">1 left</span><span class="empty">Check surplus</span></span>
     </figcaption>
   </figure>
 </div>
@@ -72,7 +72,7 @@
 <details id="departments" open>
   <summary>Departments · Display studies</summary>
   <p><b>Name the department from across the store. Discover the surprise up close.</b> A familiar toy shows where to turn. Match its shape to the mark on the box. For a new creature, start with how it moves, then invent the body that makes that possible.</p>
-  <div class="landmarks departments">
+  <div class="landmarks">
     <a href="../art-source/departments/claw.jpg"><img loading="lazy" src="../art-source/departments/claw.jpg" alt="Black rubber wheel with deep notches and a red triangular hub">Construction Vehicles<small>The tire is the whole sign. Each notch catches the next rung of a ladder track. Watch the trucks climb.</small></a>
     <a href="../art-source/departments/gamepad.jpg"><img loading="lazy" src="../art-source/departments/gamepad.jpg" alt="Purple controller with a center grip">Video Games<small>A third hand can work the roller. Two friends can share it at a kiosk beneath the giant pad.</small></a>
     <a href="../art-source/departments/compact.jpg"><img loading="lazy" src="../art-source/departments/compact.jpg" alt="Pink heart compact vanity">Fashion &amp; Styling<small>A heart compact opens into a full salon. Match the jeweled drawer pulls to clip and braid kits.</small></a>
@@ -90,7 +90,7 @@
   <details>
     <summary>More displays &amp; earlier directions</summary>
     <p>Keep the earlier designs as references. The dinosaur stays. The mammoth can stand in for scale. For the rocking ride, carry forward the saddle and runners and try a new species like Skipfold. Save the animal hybrids for comparison.</p>
-  <div class="landmarks departments">
+  <div class="landmarks">
     <a href="../art-source/studies/ladder.jpg"><img loading="lazy" src="../art-source/studies/ladder.jpg" alt="A yellow dump truck climbing a blue ladder ramp">Truck demo<small>The rubber teeth catch the rungs. Turn the wheel to climb one step at a time.</small></a>
     <a href="../art-source/departments/tread.jpg"><img loading="lazy" src="../art-source/departments/tread.jpg" alt="Large rubber tire with angled tread and three spokes">Alternate wheel<small>Try a more familiar chevron tread. Crank the triangular hub to wind a row of little haulers.</small></a>
     <a href="../art-source/studies/console.jpg"><img loading="lazy" src="../art-source/studies/console.jpg" alt="A lavender handheld console scaled up to a public cabinet">Game kiosk<small>Two players face the screen. Walk around the side to find the third set of controls.</small></a>
@@ -153,7 +153,7 @@
   <p><b>Experiment · Pickup room</b> &nbsp; <a href="../art-source/shelf-atlas/display-lab/staging/index.html">Compare three sample orders</a> on the employee handheld and watch the holding aisle change. In the private 3D store, choose Explore store and press <b>U</b> for the <a href="http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=holding">pickup room</a> or <b>X</b> for <a href="http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks">Snack Express</a>. The holding aisle shows all three orders ready for pickup. <a href="../art-source/shelf-atlas/display-lab/PICKUP.md#pickup-room-study">Field notes and tradeoffs</a></p>
   <p><b>Private floor · Three-stop pickup</b> &nbsp; Run <code>node art-source/shelf-atlas/display-lab/tools/serve.mjs</code> and open <a href="http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/">the Wonder Wheel</a>. Pick one toy each in Tumble Yard, Discovery Lab and Try Me. Scan the tote after each item. Count and label one bag, scan Stage 03, retrieve the bag on arrival and verify the driver outside. E confirms, F guides and Tab shows the route. <a href="../art-source/shelf-atlas/display-lab/PICKUP.md">Field observations and scope</a></p>
   <p>Run <code>npm --prefix game run dev</code> from the repository and open the local URL. Choose <b>Start order</b>. Follow the dots, face the diamond FLASHFOLD box and press E. If the shopper gets there first, look for R1 in the stockroom. Scan stage 03, then find Tumbo’s periscope at bay 03. The 30-second pickup target starts at check-in. A late delivery still counts.</p>
-  <p>WASD moves. Turn with the mouse or ← →. Shift runs, Tab shows the route, V changes the store palette, M mutes and Escape pauses. Practice removes both clocks and the competing shopper. Explore store keeps the original walkthrough and T stopwatch.</p>
+  <p>WASD moves. Aim with the mouse, ← → or IJKL. Shift runs, Z slows movement and aim, R levels the view, E or Space scans, Tab shows the route, V changes the store palette, M mutes and Escape pauses. Practice removes both clocks and the competing shopper. Explore store keeps the original walkthrough and T stopwatch.</p>
   <p>FLASHFOLD stands in for the proposed Lantern Fort. Cart weight, substitutions, persistent saves and the five shifts remain design proposals. <a href="production.html#playtest">Playtest questions</a> · <a href="production.html#performance">Prototype measurements</a></p>
 </details>
 </main>

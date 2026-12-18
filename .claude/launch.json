@@ -7,9 +7,7 @@
       "runtimeArgs": [
         "-m",
         "http.server",
-        "8417",
-        "--directory",
-        "docs"
+        "8417"
       ],
       "port": 8417
     },
