@@ -1,0 +1,110 @@
+{
+  "id": "hatchlantern",
+  "gallery": 259,
+  "name": "Hatchlantern",
+  "square": "casting/refs/hatchlantern.jpg",
+  "referenceSHA256": "26b0adb0391363b9259131b1ab4223f9bc11888a69ae602a12f8766d15921655",
+  "nodes": [
+    {
+      "name": "hatchlantern",
+      "mesh": 0,
+      "extras": {
+        "model": "hatchlantern",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "hatchlantern_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "hatchlantern",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 7200,
+    "triangles": 5304,
+    "bounds": [
+      [
+        -10807,
+        0,
+        -7875
+      ],
+      [
+        10807,
+        32767,
+        7875
+      ]
+    ],
+    "dimensions": [
+      0.65962706,
+      1.0,
+      0.48066652
+    ],
+    "opaque": 5108,
+    "glass": 196,
+    "pack": "attic.glb",
+    "packSHA256": "8e9b88694fcec82c8960ee950b87c4e4e618efb4577db2ab42e69e0e53285c8c"
+  },
+  "study": {
+    "vertices": 3409,
+    "triangles": 5306,
+    "bounds": [
+      [
+        -10807,
+        0,
+        -7875
+      ],
+      [
+        10807,
+        32767,
+        7875
+      ]
+    ],
+    "dimensions": [
+      0.65962706,
+      1.0,
+      0.48066652
+    ],
+    "opaque": 4936,
+    "glass": 370,
+    "sha256": "3bc666c3410f985196f7b28c4986b0c7508b261cec44b6ca39f47ae725c758b3",
+    "bytes": 74488,
+    "glassAlphaRange": [
+      68,
+      204
+    ],
+    "layerBounds": [
+      [
+        [
+          -10807,
+          0,
+          -7875
+        ],
+        [
+          10807,
+          32767,
+          7875
+        ]
+      ],
+      [
+        [
+          -5547,
+          8419,
+          -7589
+        ],
+        [
+          8777,
+          21354,
+          7525
+        ]
+      ]
+    ]
+  },
+  "studio": "market=1",
+  "maxM": 0.417,
+  "transform": "identity"
+}

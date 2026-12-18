@@ -1,0 +1,110 @@
+{
+  "id": "lumen_dabb",
+  "gallery": 536,
+  "name": "Lumen Dabb",
+  "square": "casting/refs/lumen_dabb.jpg",
+  "referenceSHA256": "757eef9e95379bde4562a7c248d46052fa79fcdf162b75df43f62ff61e700ee2",
+  "nodes": [
+    {
+      "name": "lumen_dabb",
+      "mesh": 0,
+      "extras": {
+        "model": "lumen_dabb",
+        "baked": true,
+        "glass": false
+      }
+    },
+    {
+      "name": "lumen_dabb_shell",
+      "mesh": 1,
+      "extras": {
+        "model": "lumen_dabb",
+        "baked": true,
+        "glass": true
+      }
+    }
+  ],
+  "source": {
+    "vertices": 6047,
+    "triangles": 6526,
+    "bounds": [
+      [
+        -13024,
+        0,
+        -7220
+      ],
+      [
+        13024,
+        32767,
+        7220
+      ]
+    ],
+    "dimensions": [
+      0.79494613,
+      1.0,
+      0.44068728
+    ],
+    "opaque": 6404,
+    "glass": 122,
+    "pack": "station.glb",
+    "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a"
+  },
+  "study": {
+    "vertices": 9381,
+    "triangles": 6506,
+    "bounds": [
+      [
+        -13024,
+        0,
+        -7220
+      ],
+      [
+        13024,
+        32767,
+        7220
+      ]
+    ],
+    "dimensions": [
+      0.79494613,
+      1.0,
+      0.44068728
+    ],
+    "opaque": 6296,
+    "glass": 210,
+    "sha256": "a41667a8db4ff59692179c0dbac2463805a9637e6220c8fa0b1cbc154351dd4c",
+    "bytes": 153348,
+    "glassAlphaRange": [
+      24,
+      194
+    ],
+    "layerBounds": [
+      [
+        [
+          -13024,
+          0,
+          -7220
+        ],
+        [
+          13024,
+          32767,
+          6989
+        ]
+      ],
+      [
+        [
+          -6343,
+          5000,
+          3660
+        ],
+        [
+          -1153,
+          12057,
+          7220
+        ]
+      ]
+    ]
+  },
+  "studio": "minerals=1",
+  "maxM": 0.67,
+  "transform": "identity"
+}
