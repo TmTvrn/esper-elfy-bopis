@@ -1,0 +1,514 @@
+{
+  "asset": "whorl_soot",
+  "model": "whorl_soot",
+  "gallery_id": 547,
+  "home": "prize-acts",
+  "collection": "Pocket Circus",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "whorl_soot",
+  "expected_assemblies": 1,
+  "triangles": 2336,
+  "raw_gltf_vertices": 1815,
+  "welded_1e5_vertices": 1216,
+  "welded_1e5_connected_shells": 34,
+  "materials": 1,
+  "material_names": [
+    "M_WhorlSoot"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "whorl_soot",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.46162,
+    -0.287254,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.46162,
+    0.287254,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.92324,
+    0.574507,
+    1.0
+  ],
+  "shelf_max_m": 0.698,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "glb_bytes": 1716996,
+  "reduction_vs_original_raw_tris": {
+    "original_raw_tris": 6174,
+    "new_tris": 2336,
+    "reduction_pct": 62.16,
+    "original_dims_blender": [
+      0.92874,
+      0.5826,
+      1.0
+    ]
+  },
+  "validators": {
+    "check_sculpt_exit": 0,
+    "check_vendor_mesh_exit": 0,
+    "check_vendor_mesh_stdout": "PASS whorl_soot 2336 triangles 34 outward shells",
+    "neon_preflight_passed": 12,
+    "neon_preflight_total": 12,
+    "neon_preflight_all_passed": true
+  },
+  "shells": [
+    {
+      "name": "pot_body",
+      "role": "terracotta_pot",
+      "verts": 162,
+      "tris": 320,
+      "vol": 0.0387453,
+      "rect": [
+        0.007,
+        0.567,
+        0.453,
+        0.993
+      ]
+    },
+    {
+      "name": "belly_sash",
+      "role": "charcoal_sash",
+      "verts": 66,
+      "tris": 128,
+      "vol": 0.0232904,
+      "rect": [
+        0.307,
+        0.287,
+        0.513,
+        0.553
+      ]
+    },
+    {
+      "name": "cape_main",
+      "role": "charcoal_cloth",
+      "verts": 70,
+      "tris": 136,
+      "vol": 0.0030373,
+      "rect": [
+        0.007,
+        0.287,
+        0.293,
+        0.553
+      ]
+    },
+    {
+      "name": "clasp_0",
+      "role": "antique_brass",
+      "verts": 16,
+      "tris": 28,
+      "vol": 3.08e-05,
+      "rect": [
+        0.767,
+        0.427,
+        0.873,
+        0.553
+      ]
+    },
+    {
+      "name": "clasp_1",
+      "role": "antique_brass",
+      "verts": 16,
+      "tris": 28,
+      "vol": 3.08e-05,
+      "rect": [
+        0.887,
+        0.427,
+        0.993,
+        0.553
+      ]
+    },
+    {
+      "name": "r_uarm",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001012,
+      "rect": [
+        0.007,
+        0.1937,
+        0.1597,
+        0.273
+      ]
+    },
+    {
+      "name": "r_elbow",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.59e-05,
+      "rect": [
+        0.1737,
+        0.1937,
+        0.3263,
+        0.273
+      ]
+    },
+    {
+      "name": "r_farm",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000167,
+      "rect": [
+        0.3403,
+        0.1937,
+        0.493,
+        0.273
+      ]
+    },
+    {
+      "name": "bangle_0",
+      "role": "antique_brass",
+      "verts": 36,
+      "tris": 72,
+      "vol": 4.51e-05,
+      "rect": [
+        0.527,
+        0.427,
+        0.633,
+        0.553
+      ]
+    },
+    {
+      "name": "bangle_1",
+      "role": "antique_brass",
+      "verts": 36,
+      "tris": 72,
+      "vol": 4.33e-05,
+      "rect": [
+        0.647,
+        0.427,
+        0.753,
+        0.553
+      ]
+    },
+    {
+      "name": "bangle_2",
+      "role": "antique_brass",
+      "verts": 36,
+      "tris": 72,
+      "vol": 4.15e-05,
+      "rect": [
+        0.527,
+        0.287,
+        0.633,
+        0.413
+      ]
+    },
+    {
+      "name": "bangle_3",
+      "role": "antique_brass",
+      "verts": 36,
+      "tris": 72,
+      "vol": 3.96e-05,
+      "rect": [
+        0.647,
+        0.287,
+        0.753,
+        0.413
+      ]
+    },
+    {
+      "name": "r_palm",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.27e-05,
+      "rect": [
+        0.507,
+        0.1937,
+        0.6597,
+        0.273
+      ]
+    },
+    {
+      "name": "r_finger_0",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.39e-05,
+      "rect": [
+        0.6737,
+        0.1937,
+        0.8263,
+        0.273
+      ]
+    },
+    {
+      "name": "r_finger_1",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.16e-05,
+      "rect": [
+        0.8403,
+        0.1937,
+        0.993,
+        0.273
+      ]
+    },
+    {
+      "name": "r_finger_2",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.57e-05,
+      "rect": [
+        0.007,
+        0.1003,
+        0.1597,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_uarm",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.00019,
+      "rect": [
+        0.1737,
+        0.1003,
+        0.3263,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_elbow",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.59e-05,
+      "rect": [
+        0.3403,
+        0.1003,
+        0.493,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_farm",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001946,
+      "rect": [
+        0.507,
+        0.1003,
+        0.6597,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_palm",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.66e-05,
+      "rect": [
+        0.6737,
+        0.1003,
+        0.8263,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_finger_0",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.5e-05,
+      "rect": [
+        0.8403,
+        0.1003,
+        0.993,
+        0.1797
+      ]
+    },
+    {
+      "name": "l_finger_1",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.11e-05,
+      "rect": [
+        0.007,
+        0.007,
+        0.1597,
+        0.0863
+      ]
+    },
+    {
+      "name": "l_finger_2",
+      "role": "terracotta_limb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.9e-06,
+      "rect": [
+        0.1737,
+        0.007,
+        0.3263,
+        0.0863
+      ]
+    },
+    {
+      "name": "wand_shaft",
+      "role": "ebony_wand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.2e-05,
+      "rect": [
+        0.907,
+        0.287,
+        0.993,
+        0.413
+      ]
+    },
+    {
+      "name": "wand_ring",
+      "role": "antique_brass",
+      "verts": 56,
+      "tris": 112,
+      "vol": 6.8e-05,
+      "rect": [
+        0.767,
+        0.287,
+        0.893,
+        0.413
+      ]
+    },
+    {
+      "name": "smoke_ring_0",
+      "role": "ember_smoke_ring",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.0007155,
+      "rect": [
+        0.467,
+        0.787,
+        0.633,
+        0.993
+      ]
+    },
+    {
+      "name": "smoke_ring_1",
+      "role": "ember_smoke_ring",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.0010614,
+      "rect": [
+        0.647,
+        0.787,
+        0.813,
+        0.993
+      ]
+    },
+    {
+      "name": "smoke_ring_2",
+      "role": "ember_smoke_ring",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.0014614,
+      "rect": [
+        0.827,
+        0.787,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "smoke_ring_3",
+      "role": "ember_smoke_ring",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.001947,
+      "rect": [
+        0.467,
+        0.567,
+        0.633,
+        0.773
+      ]
+    },
+    {
+      "name": "smoke_ring_4",
+      "role": "ember_smoke_ring",
+      "verts": 72,
+      "tris": 144,
+      "vol": 0.0023277,
+      "rect": [
+        0.647,
+        0.567,
+        0.813,
+        0.773
+      ]
+    },
+    {
+      "name": "r_leg",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005371,
+      "rect": [
+        0.3403,
+        0.007,
+        0.493,
+        0.0863
+      ]
+    },
+    {
+      "name": "r_foot",
+      "role": "terracotta_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.000331,
+      "rect": [
+        0.507,
+        0.007,
+        0.6597,
+        0.0863
+      ]
+    },
+    {
+      "name": "l_leg",
+      "role": "terracotta_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000409,
+      "rect": [
+        0.6737,
+        0.007,
+        0.8263,
+        0.0863
+      ]
+    },
+    {
+      "name": "l_foot",
+      "role": "terracotta_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0002957,
+      "rect": [
+        0.8403,
+        0.007,
+        0.993,
+        0.0863
+      ]
+    }
+  ]
+}

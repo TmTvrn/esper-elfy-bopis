@@ -1,8 +1,8 @@
-# Neon Vendor-Art Surface Masters Manifest (`81 / 81` Complete)
+# Neon Vendor-Art Surface Masters Manifest (`90 / 90` Complete)
 
 - **Branch:** `neon/vendor-art`
 - **Generator:** `generate_image` (Nano Banana 3 — untouched native JPEGs: `1024×1024` for `1:1`, `1344×756` (`16:9`) composed cleanly inside central `2:1` band for `2:1`)
-- **Total Surface Masters:** `81` across `9` waves (`01-night-market` through `09-keepers`)
+- **Total Surface Masters:** `90` across `10` waves (`01-night-market` through `10-locksmith`)
 
 ## Wave `01-night-market` (`9 / 9`)
 
@@ -129,3 +129,17 @@
 | L7 | `parade-prize` | `toys/parasite-picnic-pack-comparison` | The long lunch · finder token | `1:1` / `1:1` | `1024×1024` | `aa04ff90bdf1` | `1dd1606623f1` |
 | L8 | `red-girder` | `toys/bedrock-structural-bridge` | The moving mountain · finder token | `1:1` / `1:1` | `1024×1024` | `97217e6e0109` | `116dc34fd4a8` |
 | L9 | `phase-timer` | `toys/renewal-portal` | A minute out of phase · finder token | `1:1` / `1:1` | `1024×1024` | `37073e31fe4b` | `704e9b67d661` |
+
+## Wave `10-locksmith` (`9 / 9`)
+
+| Lane | Slug | Parent | Application | Req / Native | Pixels | Output SHA256 (12) | Input SHA256 (12) |
+|---:|---|---|---|---|---|---|---|
+| L1 | `hammer-pulse` | `original/riftwick` | Riftwick · hammer | `1:1` / `1:1` | `1024×1024` | `5f843871accc` | `5ec4d0ca764c` |
+| L2 | `star-key` | `original/riftwick` | Riftwick · key | `1:1` / `1:1` | `1024×1024` | `156c8abb2c56` | `5ec4d0ca764c` |
+| L3 | `violet-point` | `original/riftwick` | Riftwick · prism | `1:1` / `1:1` | `1024×1024` | `dd657c705eb8` | `5ec4d0ca764c` |
+| L4 | `spring-compass` | `original/riftwick` | Riftwick · gauge | `1:1` / `1:1` | `1024×1024` | `ed3de8b1bf1f` | `5ec4d0ca764c` |
+| L5 | `amber-forge` | `original/riftwick` | Riftwick · the forge | `2:1` / `16:9` | `1344×756` | `27068dad9e45` | `5ec4d0ca764c` |
+| L6 | `star-cutting` | `original/riftwick` | Riftwick · the key mill | `2:1` / `16:9` | `1344×756` | `2c6f49ddebcc` | `5ec4d0ca764c` |
+| L7 | `geode-stair` | `original/riftwick` | Riftwick · the vein | `2:1` / `16:9` | `1344×756` | `1ceeb9a9d7ea` | `5ec4d0ca764c` |
+| L8 | `clock-bath` | `original/riftwick` | Riftwick · the baths | `2:1` / `16:9` | `1344×756` | `69f4d82c292a` | `5ec4d0ca764c` |
+| L9 | `coil-room` | `original/riftwick` | Riftwick · workshop panorama | `2:1` / `16:9` | `1344×756` | `4e465d8589b0` | `5ec4d0ca764c` |
