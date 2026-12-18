@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "daytide-horizon Inside the travel set",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-daytide-horizon-face.png",
+  "commit": null,
+  "sha256": "ed35f89af845c460c6900226f2b36cae81bf6061231366653783cf3529daeefb",
+  "bytes": 1980194,
+  "width": 1648,
+  "height": 848,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:10:01Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 105332,
+   "sha256": "946807912cd8614685a70de6947b9c2cd06aa8ee45a744f4e4b42873a362fca2",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    248,
+    1024,
+    527
+   ],
+   "uv": [
+    0.0,
+    0.243164,
+    1.0,
+    0.757812
+   ],
+   "aspect_h_over_w": 0.514648
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 915036,
+   "sha256": "ccfd9a7d79cf681a00e3048ff3f0aad49e1ad4425b41412c718c70d265c8363b",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    248,
+    1024,
+    527
+   ],
+   "uv": [
+    0.0,
+    0.243164,
+    1.0,
+    0.757812
+   ],
+   "aspect_h_over_w": 0.514648
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 103868,
+   "sha256": "aa4f86d5caa8bed239ebdae9c91939f7547e2c90bcef5444cc29c7526e256ebb",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    248,
+    1024,
+    527
+   ],
+   "uv": [
+    0.0,
+    0.243164,
+    1.0,
+    0.757812
+   ],
+   "aspect_h_over_w": 0.514648
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 37414,
+   "sha256": "3fa0f3c4c4495fdeb007e2e0fe9c259775dc8d6acbea0bc27b1b94cd0e49ee75",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    124,
+    512,
+    263
+   ],
+   "uv": [
+    0.0,
+    0.244141,
+    1.0,
+    0.757812
+   ],
+   "aspect_h_over_w": 0.513672
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  1648,
+  848
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

@@ -1,0 +1,128 @@
+{
+ "slug": "daytide-horizon",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "8",
+  "slug": "daytide-horizon",
+  "parent": "retail/daytide-scent-pair",
+  "aspect": "2:1",
+  "application": "Inside the travel set",
+  "illustration": "Two luminous horizons share one line. A cut-glass sun rises out of sea foam on the left. On the right, violet dusk pools beneath a thin apricot moon. Leave the low central area of each half quiet for the two real bottles."
+ },
+ "parent_job": "retail/daytide-scent-pair",
+ "template": "panel",
+ "size_mm": [
+  200.0,
+  100.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/flat.json (carton 200x120x90: inside of the travel set 200 wide, 2:1)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/daytide-horizon/daytide-horizon.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "6b34f73953ec9fb78efa545f824d6806014f4aeb46d65f3c8db4a27233e6f9b5",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  6.72,
+  6.72
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/daytide-horizon/daytide-horizon.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   21.84,
+   1344,
+   712.32
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/daytide-horizon/metadata.json",
+  "metadata_sha256": "5863c50101d6d88cd7860ea3d32547ea51c014ba786e4241a8040d420fea6fa1",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+  "input_sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "6b34f73953ec9fb78efa545f824d6806014f4aeb46d65f3c8db4a27233e6f9b5",
+  "our_sha256": "6b34f73953ec9fb78efa545f824d6806014f4aeb46d65f3c8db4a27233e6f9b5",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/daytide-horizon/prompt.txt",
+  "prompt_sha256": "604455a647eb401db0bbb1385bb1032f7847dfd3fca273b64af795aac69bf902",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo luminous horizons share one line. A cut-glass sun rises out of sea foam on the left. On the right, violet dusk pools beneath a thin apricot moon. Leave the low central area of each half quiet for the two real bottles.\n\nAspect 2:1. Keep the shared horizon line, cut-glass sun, apricot moon, and quiet lower-center bottle zones cleanly centered within the 2:1 band."
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py daytide-horizon   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
+  "sha256": "ac339a17a2b48cd0ff314087eb39b858614592d00200ebad0e6a2899a9dd6b83",
+  "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 5.040 px/mm, faces ['front']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": {
+  "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+  "worker_helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py"
+ },
+ "made": "2026-12-18T00:10:02Z",
+ "worker": "surfaces-B",
+ "check_source_px": {
+  "plate.png": [
+   1344,
+   672
+  ],
+  "plate-textfree.png": [
+   1344,
+   672
+  ],
+  "master": [
+   1344,
+   756
+  ]
+ }
+}

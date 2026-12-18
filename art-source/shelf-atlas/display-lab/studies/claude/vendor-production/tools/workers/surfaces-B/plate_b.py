@@ -7,10 +7,9 @@ Regenerate (from anywhere inside the repository):
 Masters are read from neon/vendor-art at NEON_COMMIT with `git show <commit>:<path> | git lfs smudge`
 (fetch first: git fetch origin neon/vendor-art), or from VP_MASTERS when that checkout holds the file.
 Render scratch: VP_SCRATCH (default ./surfaces-B-work). Adds, per slug, beside surface_plate.py's outputs:
-  plate-textfree.png  the plate crop at SOURCE pixels (no resample), art only: no lockup, no lettering, no guides
-  plate-1024.webp     a copy of plate.webp under an explicit name (game_derivative writes 1024 long edge as plate.webp)
-  atlas.json          + source_px and game_atlas (true only when an atlas face holds more px than the source crop)
-  plate.json          + size_source from the parent's derivatives/flats/jobs/ flat when used, textfree record, regenerate
+  plate.json          size_source from the parent's derivatives/flats/jobs/ flat when used, worker, regenerate command,
+                      and check_source_px (plate.png and plate-textfree.png sizes against the master).
+  (plate.png at source px, plate-textfree.png, plate-preview.png, plate-game.* and the tagged game atlas come from surface_plate.py.)
 """
 import hashlib, io, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -109,27 +108,15 @@ def build(slug):
     rec = json.load(open(out / 'plate.json'))
     rec['size_source'] = src or 'provisional: no parent flat with a usable size (worker B estimate)'
     rec['size_provisional'] = True
-    rec['textfree'] = textfree(slug, rec, mfile, out)
-    shutil.copyfile(out / 'plate.webp', out / 'plate-1024.webp')
-    rec['outputs']['plate-textfree.png'] = 'art only at source pixels (Astra 23:54-00:00)'
-    rec['outputs']['plate-1024.webp'] = 'copy of plate.webp (1024 long edge) under an explicit name; plate-512.webp is the 512'
+    for old in ('plate-1024.webp',):
+        if (out / old).exists():
+            (out / old).unlink()
     rec['regenerate'] = regen + '   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge'
     rec['tool'] = {'plate': V + 'tools/surface_plate.py', 'worker_helper': TOOL}
     rec['worker'] = 'surfaces-B'
-    # atlas: source px per face and the game_atlas tag
-    aj = json.load(open(out / 'atlas.json'))
-    tw, th = rec['textfree']['px']
-    big = False
-    for name, f in aj['faces'].items():
-        fw_mm, fh_mm = f['size_mm']
-        sx = round(tw * fw_mm / W); sy = round(th * fh_mm / H)
-        f['source_px'] = [sx, sy]
-        if f['rect_px'][2] > sx or f['rect_px'][3] > sy:
-            big = True
-    aj['game_atlas'] = big
-    aj['source_px'] = [tw, th]
-    aj['source_note'] = 'source_px is the master crop behind each face; game_atlas true means the atlas holds more px than the source (resampled up for the runtime atlas only; plate-textfree.png keeps the source pixels)'
-    json.dump(aj, open(out / 'atlas.json', 'w'), indent=1)
+    tf = Image.open(out / 'plate-textfree.png').size; pl = Image.open(out / 'plate.png').size
+    rec['check_source_px'] = {'plate.png': list(pl), 'plate-textfree.png': list(tf), 'master': rec['master']['pixels']}
+    big = None
     s = json.dumps(rec, indent=1, ensure_ascii=False)
     s = s.replace(str(WORK) + '/', '(render scratch)/')
     assert not any(k in s for k in ('/' + 'tmp/', 'scratch' + 'pad')), slug
@@ -138,7 +125,7 @@ def build(slug):
         t = f.read_text()
         if str(WORK) in t or ('/' + 'tmp/') in t:
             f.write_text(t.replace(str(WORK) + '/', '(render scratch)/').replace(str(WORK), '(render scratch)'))
-    print(slug, rec['template'], rec['size_mm'], 'game_atlas' if big else '', rec['textfree']['px'])
+    print(slug, rec['template'], rec['size_mm'], rec['check_source_px'])
     return rec
 
 
