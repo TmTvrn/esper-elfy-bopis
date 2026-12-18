@@ -7,7 +7,7 @@ export const packs=[
     price:13,u:-1.345,width:.39,cols:1,rows:4,w:290,h:280,d:30,bottom:.791,
     slot:[129,6.8,32,11.7],color:'#ffb735',source:'toys__fuzion-phase-core',
     front:[8,8,1045,1008],back:[8,1032,1045,1008]},
-  {id:'chargepoint-duo',name:'Power Duo',keywords:'ChargePoint mini packs battery pair',
+  {id:'chargepoint-duo',name:'Power Duo',keywords:'Voltwink mini packs battery pair',
     price:12,u:-.282,width:.39,cols:2,rows:3,w:180,h:260,d:40,bottom:.808,
     slot:[74,6.8,32,11.7],window:[18,64.8,144,132.9],color:'#78ff55',source:'gear__chargepoint-mini-packs',
     front:[8,8,1008,1457],back:[1032,8,1008,1457]}

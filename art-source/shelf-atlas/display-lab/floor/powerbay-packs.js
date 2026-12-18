@@ -1,4 +1,6 @@
-import {Path,Shape} from 'three'
+import {Mesh,Path,PlaneGeometry,Shape} from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {ridePrint} from './rideprints.js'
 import {artLayer,die,film,hooks,rim} from './peg-display.js'
 import {packs,stamps} from './powerbay-feature.js'
 import {box,merge,panel} from './gearbench-parts.js'
@@ -22,13 +24,25 @@ function inner(pack,i){
   }
   return merge(pack.name+' insert',g)
 }
+// The same asymmetric cuts seen before the first flip, reduced from
+// turntable scale. A single instance on each hanging card follows stock.
+function seals(){
+  const ring=new PlaneGeometry(39.2,39.2).translate(-34.5,128-15.1,14.91)
+  const rails=new PlaneGeometry(15.2,15.2).translate(34.5,128+10,12.3)
+  const paint=ridePrint('pocket-volts/field-1',ring)
+  ridePrint('pocket-volts/field-2',rails)
+  return new Mesh(mergeGeometries([ring,rails]),paint)
+}
 export function stock(group){
   const url=new URL('../prints/vendors/powerbay.webp',import.meta.url)
   const {badge,card,show,stock}=artLayer(group,url,stamps,[2048,1024])
   for(const [i,pack] of packs.entries()){
     group.add(hooks(pack,.63,.962))
     const pieces={card:card(pack,1024*i,0),insert:inner(pack,i)}
-    if(i)pieces.film=film(pack)
+    if(i){
+      pieces.film=film(pack)
+      pieces.seals=seals()
+    }
     stock(pack,pieces,pack.u,.763,.963)
   }
   return {badge,show}

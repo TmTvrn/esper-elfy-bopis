@@ -41,7 +41,7 @@ export function cell(packed=false){
 }
 export function pair(badge){
   const root=new Group(),g=new Group(),a=merge('Ring pack',cell()),b=merge('Rail pack',cell())
-  root.name='ChargePoint'
+  root.name='Voltwink'
   // Each cut travels with its own cell. A smaller reverse seal between
   // the runners keeps the two polarities identifiable after a half turn.
   for(const [i,item] of [a,b].entries()){

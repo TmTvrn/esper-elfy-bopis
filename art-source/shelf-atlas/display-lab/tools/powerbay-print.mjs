@@ -33,7 +33,7 @@ for(const [i,p] of [...packs,dock].entries()){
   }
 }
 stamp('faces/'+packs[0].source+'/face-2.png',stamps.phase)
-stamp('faces/'+packs[1].source+'/mark.png',stamps.cell)
+stamp('faces/'+packs[1].source+'/mark-459x93.png',stamps.cell)
 stamp('faces/'+dock.source+'/mark.png',stamps.reset)
 stamp('faces/'+dock.source+'/face.png',stamps.returns,'810x62+74+738')
 args.push('-strip','-define','webp:lossless=true',fileURLToPath(new URL('prints/vendors/powerbay.webp',lab)))

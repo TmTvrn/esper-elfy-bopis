@@ -78,6 +78,14 @@ test('fitted peg-card artwork, windows and the RESET lid agree with the actual s
       assert.deepEqual(pack.top,atlas.faces.top.rect_px)
       continue
     }
+    if(pack===packs[1]){
+      const mark=JSON.parse(read('../studies/claude/vendor-production/derivatives/faces/'+pack.source+'/mark-459x93.json'))
+      assert.equal(mark.brand,'Voltwink')
+      assert.equal(flat.brand,mark.brand)
+      assert.equal(pack.name,mark.product)
+      assert.deepEqual(mark.output_size,stamps.cell.slice(2))
+      assert.equal(pack.id,'chargepoint-duo')
+    }
     assert.deepEqual(pack.slot,flat.dieline.hang[0].bbox)
     if(pack.window)assert.deepEqual(pack.window,flat.window_spec.split(',').map(Number))
     for(const side of ['front','back']){
@@ -132,6 +140,9 @@ test('pins pass through both layers of the hanger and two separate modules sit u
       assert(depth>9&&depth<19)
     }
     near(hit(insert,0,128),-18.5)
+    const seals=part('Power Duo seals')
+    near(hit(seals,-34.5,112.9),14.91)
+    near(hit(seals,34.5,138),12.3)
   }
 })
 
@@ -145,7 +156,7 @@ test('five guide destinations hit at both heights on The Loop and no other floor
   assert.equal(shopTarget(banks,stop,PLAYER.eyeHeight).label,'Flip the power packs')
   assert.equal(guideMatches(groups,'RESET','stock').length,0)
   assert.equal(guideMatches(groups,'RESET','demo')[0].rows[0].slot.u,trials[2].u)
-  for(const [i,key] of ['Fuzion','ChargePoint'].entries())
+  for(const [i,key] of ['Fuzion','Voltwink'].entries())
     assert.equal(guideMatches(groups,key,'stock')[0].rows[0].id,packs[i].id)
   for(const row of groups[0].rows)for(const eye of [PLAYER.eyeHeight,cartEye]){
     const p={...stop,...guideAim(row,eye)},hit=shopTarget(banks,p,eye)
@@ -165,7 +176,7 @@ test('taking the sealed packs never empties RESET, and its return never adds a p
   let bill=0
   for(const pack of packs){
     const {id,name,capacity,copies,price}=pack
-    const pieces=['card','insert',...(pack.window?['film']:[])].map(layer=>get(name+' '+layer))
+    const pieces=['card','insert',...(pack.window?['film','seals']:[])].map(layer=>get(name+' '+layer))
     const count=n=>{for(const mesh of [...pieces,get(name+' count')])assert.equal(mesh.count,n)}
     for(const [i,p] of copies.entries()){
       const pose=new Matrix4(),unit=new Box3()
@@ -213,7 +224,7 @@ test('the quarter turn joins the amber seam to the eyes, and the paired cells tu
       assert(!box(a).intersectsBox(box(b)))
       near(a.rotation.y+b.rotation.y,Math.PI)
       near(a.position.y,b.position.y)
-      for(const [j,name] of ['Fuzion','ChargePoint','RESET'].entries()){
+      for(const [j,name] of ['Fuzion','Voltwink','RESET'].entries()){
         const {min,max}=box(get(name)),{u,w}=trials[j]
         assert(min.x>u-w/2&&max.x<u+w/2)
         assert(min.y>.755&&max.y<1.144)
