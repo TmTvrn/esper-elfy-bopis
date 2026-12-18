@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "heart-circuit Lock backplate",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-heart-circuit-face.png",
+  "commit": null,
+  "sha256": "f1a3f20b83935dfe0a21640006b804a90be4fc3d9986449aee3c60cae73ccfff",
+  "bytes": 1421777,
+  "width": 1008,
+  "height": 1008,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:10:04Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 211932,
+   "sha256": "9ebac00d9a6752941eaf67936850dfdc9fbda7db3a13bf457288cdf350f6839e",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1516027,
+   "sha256": "a5439d9f49dc64772d9120efeddda86fa7ecd2079356e775fd3044428983a3a1",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 191754,
+   "sha256": "068afb6330670dffb4d729bf07cd986502bb949de507ab4c60434a3c4c531b77",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 87188,
+   "sha256": "8a3ba6f6e8551dcf403cb82e5fba0c525bc61fb83731c99c35e7c42602cb08a3",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "aspect_h_over_w": 1.0
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  1008,
+  1008
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1024,
+  1024
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

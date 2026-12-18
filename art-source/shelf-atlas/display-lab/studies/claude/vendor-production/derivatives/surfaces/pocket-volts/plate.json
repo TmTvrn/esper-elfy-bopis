@@ -1,0 +1,113 @@
+{
+ "slug": "pocket-volts",
+ "status": "ready",
+ "brief": {
+  "wave": "04-last-light",
+  "lane": "3",
+  "slug": "pocket-volts",
+  "parent": "gear/chargepoint-mini-packs",
+  "aspect": "2:1",
+  "application": "Paired power cells",
+  "illustration": "Make two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell."
+ },
+ "parent_job": "gear/chargepoint-mini-packs",
+ "template": "pair",
+ "size_mm": [
+  180.0,
+  90.0
+ ],
+ "size_provisional": true,
+ "size_source": "--size",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/pocket-volts/pocket-volts.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "813c2ae9e467304c7eb771850c83ba5f79e01d07",
+  "sha256": "5992f426df9485a659d0f434ea52a997e80f9df373282adc12a094b66ee79749",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  7.4667,
+  7.4667
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": "rect",
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/04-last-light/pocket-volts/pocket-volts.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched; cut into 2 equal fields, each its own atlas face",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   19.6,
+   1344,
+   716.8
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/pocket-volts/metadata.json",
+  "metadata_sha256": "ea46789132a753b6ad1b38473c66e35067f2ca26cee14ca5cce814716d533175",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+  "input_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "5992f426df9485a659d0f434ea52a997e80f9df373282adc12a094b66ee79749",
+  "our_sha256": "5992f426df9485a659d0f434ea52a997e80f9df373282adc12a094b66ee79749",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/pocket-volts/prompt.txt",
+  "prompt_sha256": "106941cc398a0446cc37cf486ad32fc2ca04dabcba060f1b803dd2948a13eb7b",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nMake two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell.\n\nAspect 2:1. Keep both equal vertical fields cleanly separated across the vertical center line and centered within the 2:1 band."
+ },
+ "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py pocket-volts",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/mark.png",
+  "sha256": "4f1d5efc6dc2390b9ff7be111c94c994a4852dff194282bce92a878f27f3af32",
+  "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 5.556 px/mm, faces ['field-1', 'field-2']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:10:23Z",
+ "size_rule": "paired cell wraps: total width = parent blister width (180 mm), 2:1, provisional",
+ "worker": "D"
+}

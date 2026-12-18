@@ -1,0 +1,15 @@
+{
+ "slug": "heart-circuit",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/heart-circuit/heart-circuit.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "813c2ae9e467304c7eb771850c83ba5f79e01d07",
+  "sha256": "2816cf583fcfd01e11e201fdc9d7703c2735ad223521d6efff8d35a55a66abce",
+  "pixels": [
+   1024,
+   1024
+  ]
+ }
+}
