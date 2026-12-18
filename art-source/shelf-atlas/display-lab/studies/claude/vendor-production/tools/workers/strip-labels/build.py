@@ -32,6 +32,30 @@ FONT_D = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
 STRIP_H, CAP, PAD, GAP = 40.0, 35.0, 2.5, 4.0
 DESC_CAP = 9.0
 LOGO_OVERRIDE = {'retail/solbird-grove': 'retail__solweft/textile-emblem.png'}
+# Astra 00:33: where the original mark is itself a wordmark spelling the brand, the sign shows the wordmark alone
+# (no typed repeat of the name), scaled so its capitals match the typed cap height. Pure icons keep icon + one name.
+WORDMARKS = {'retail/nutricoven-embercup': 'EMBERCUP', 'retail/wildcell-brightseed': 'BRIGHTSEED',
+             'retail/rootkind-kiosk': 'ROOTKIND', 'retail/mintkind-kiosk': 'MINTKIND'}
+T_WORDMARK = 'wordmark alone (the mark spells the brand; no typed repeat)'
+T_ICON = 'icon + one typed name'
+
+
+def wordmark_metrics(png, name):
+    """Ink bbox of a wordmark (px) and the cap height, measured on the first letter's columns."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(png).convert('RGBA'))[..., 3] > 100
+    ys, xs = np.where(a); x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    sl = a[y0:y1, x0:x0 + max(1, int((x1 - x0) / len(name) / 1.3))]
+    r = np.where(sl.any(1))[0]
+    return {'size_px': [a.shape[1], a.shape[0]], 'ink_bbox_px': [x0, y0, x1, y1], 'cap_px': int(r.max() - r.min() + 1),
+            'cap_rule': 'ink height of the first letter (its columns of the ink bbox)'}
+
+
+def place_ink(m, x, y, h):
+    """Image rect so the mark's ink bbox lands at (x, y) with height h (mm). Returns (ix, iy, iw, ih, ink_w)."""
+    x0, y0, x1, y1 = m['ink_bbox_px']; k = h / (y1 - y0)
+    return x - x0 * k, y - y0 * k, m['size_px'][0] * k, m['size_px'][1] * k, (x1 - x0) * k
 
 
 def sha(p):
@@ -103,26 +127,39 @@ def main(argv=None):
         lw, lh = _I.open(logo).size
         dark = luminance_of(logo) > 185          # light logo: dark strip
         bg, ink, sub = ('#1d2430', '#fbf5e8', '#cfd6dd') if dark else ('#fbf6ec', '#1d1b1f', '#4a4650')
-        logo_h = STRIP_H - 2 * PAD; logo_w = min(logo_h * lw / lh, 120.0); logo_h = logo_w * lh / lw
-        name = brand.upper(); name_w = text_width_mm(name, FONT, fs)
         desc_w = text_width_mm(desc.upper(), FONT_D, fs_d, 0.06) if desc else 0
-        W = PAD + logo_w + GAP + name_w + (GAP + desc_w if desc else 0) + PAD
         base = STRIP_H - PAD   # baseline: caps fill 35 of 40 mm
         logo_rel = os.path.relpath(logo, OUT)
+        wm = WORDMARKS.get(job)
+        if wm:
+            m = wordmark_metrics(logo, wm); x0, y0, x1, y1 = m['ink_bbox_px']
+            ink_h = min(CAP * (y1 - y0) / m['cap_px'], STRIP_H - 2.0)   # caps at 35 mm if the strip allows
+            cap_wm = ink_h * m['cap_px'] / (y1 - y0)
+            ix, iy, iw_, ih_, ink_w = place_ink(m, PAD, (STRIP_H - ink_h) / 2, ink_h)
+            name = None; name_w = -GAP
+            W = PAD + ink_w + (GAP + desc_w if desc else 0) + PAD
+            logo_svg = f'<image id="logo" href="{logo_rel}" xlink:href="{logo_rel}" x="{ix:.2f}" y="{iy:.2f}" width="{iw_:.2f}" height="{ih_:.2f}" preserveAspectRatio="none"/>\n'
+            logo_w = ink_w; treat = {'treatment': T_WORDMARK, 'wordmark_cap_mm': round(cap_wm, 1), 'wordmark': m}
+        else:
+            logo_h = STRIP_H - 2 * PAD; logo_w = min(logo_h * lw / lh, 120.0); logo_h = logo_w * lh / lw
+            name = brand.upper(); name_w = text_width_mm(name, FONT, fs)
+            W = PAD + logo_w + GAP + name_w + (GAP + desc_w if desc else 0) + PAD
+            logo_svg = f'<image id="logo" href="{logo_rel}" xlink:href="{logo_rel}" x="{PAD:.2f}" y="{(STRIP_H - logo_h) / 2:.2f}" width="{logo_w:.2f}" height="{logo_h:.2f}" preserveAspectRatio="xMidYMid meet"/>\n'
+            treat = {'treatment': T_ICON}
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W:.2f}mm" height="{STRIP_H:g}mm" viewBox="0 0 {W:.2f} {STRIP_H:g}">\n'
                f'<title>{brand} shelf-strip label (provisional 40 mm strip)</title>\n'
                f'<rect id="strip" x="0" y="0" width="{W:.2f}" height="{STRIP_H:g}" fill="{bg}"/>\n'
-               f'<image id="logo" href="{logo_rel}" xlink:href="{logo_rel}" x="{PAD:.2f}" y="{(STRIP_H - logo_h) / 2:.2f}" width="{logo_w:.2f}" height="{logo_h:.2f}" preserveAspectRatio="xMidYMid meet"/>\n'
-               f'<text id="name" x="{PAD + logo_w + GAP:.2f}" y="{base:.2f}" font-family="Inter Display" font-weight="800" font-size="{fs:.3f}" fill="{ink}">{name}</text>\n'
+               + logo_svg
+               + (f'<text id="name" x="{PAD + logo_w + GAP:.2f}" y="{base:.2f}" font-family="Inter Display" font-weight="800" font-size="{fs:.3f}" fill="{ink}">{name}</text>\n' if name else '')
                + (f'<text id="descriptor" x="{PAD + logo_w + GAP + name_w + GAP:.2f}" y="{base:.2f}" font-family="Inter Display" font-weight="600" font-size="{fs_d:.3f}" letter-spacing="{0.06 * fs_d:.3f}" fill="{sub}">{desc.upper()}</text>\n' if desc else '')
                + '</svg>\n')
         sp = os.path.join(OUT, f'{jd}.svg'); open(sp, 'w').write(svg)
         facing = float(assort[job]['w_mm'])
         labels.append({'job_id': job, 'brand': brand, 'svg': sp, 'w_mm': round(W, 1), 'h_mm': STRIP_H, 'logo': logo,
-                       'text': {'name': name, 'descriptor': desc.upper() or None},
-                       'text_source': {'name': 'derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)',
+                       'text': {'name': name, 'descriptor': desc.upper() or None}, **treat,
+                       'text_source': {'name': ('none typed: the wordmark carries the name' if wm else 'derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)'),
                                        'descriptor': f'queue title "{title}"' if desc else None},
-                       'cap_height_mm': CAP, 'descriptor_cap_mm': DESC_CAP if desc else None,
+                       'cap_height_mm': (None if wm else CAP), 'descriptor_cap_mm': DESC_CAP if desc else None,
                        'facing_w_mm': facing, 'wider_than_facing': round(W / facing, 2),
                        'px_at_2m_guide': r.get('px_at_2m')})
     # layout: one scale for all, rows packed greedily, ruler on top

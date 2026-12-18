@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="492.10mm" height="40mm" viewBox="0 0 492.10 40">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="253.45mm" height="40mm" viewBox="0 0 253.45 40">
 <title>Embercup shelf-strip label (provisional 40 mm strip)</title>
-<rect id="strip" x="0" y="0" width="492.10" height="40" fill="#1d2430"/>
-<image id="logo" href="../../../faces/retail__nutricoven-embercup/mark.png" xlink:href="../../../faces/retail__nutricoven-embercup/mark.png" x="2.50" y="4.42" width="120.00" height="31.17" preserveAspectRatio="xMidYMid meet"/>
-<text id="name" x="126.50" y="37.50" font-family="Inter Display" font-weight="800" font-size="48.107" fill="#fbf5e8">EMBERCUP</text>
-<text id="descriptor" x="395.97" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#cfd6dd">EVERYDAY TIN</text>
+<rect id="strip" x="0" y="0" width="253.45" height="40" fill="#1d2430"/>
+<image id="logo" href="../../../faces/retail__nutricoven-embercup/mark.png" xlink:href="../../../faces/retail__nutricoven-embercup/mark.png" x="0.92" y="1.00" width="152.40" height="39.58" preserveAspectRatio="none"/>
+<text id="descriptor" x="157.31" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#cfd6dd">EVERYDAY TIN</text>
 </svg>
