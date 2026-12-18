@@ -34,6 +34,7 @@ export const companionCasts=Object.fromEntries(companions.map(model=>{
 // The illustrated glass studies retain both passes in one file. The
 // in-hand view uses the same geometry without any extra request.
 export const galleryGlass=Object.fromEntries([
-  'stock_still','forecaster','mira_shoal'
+  'stock_still','forecaster','mira_shoal',
+  'lumen_dabb','hatchlantern','proctor_ashlar'
 ].map(model=>[model,{shelf:'studies/astra/local-sculpts/gallery/'+model+'/'+model+'.glb'}]))
 export const layeredCasts={...companionCasts,...galleryGlass}

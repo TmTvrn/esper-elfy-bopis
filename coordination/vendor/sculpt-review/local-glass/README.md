@@ -19,3 +19,21 @@ The raised palm holds the weather out to one side. The other hand carries the bo
 The hand and tail now match the portrait. The highest bubble sets the height of the entire figure.
 
 ![Mira Shoal, Gallery 661](mira_shoal.webp)
+
+## Lumen Dabb
+
+The brass dish spans both wrists. Drops on each side lead the eye to the tiny corked bottle on the strap.
+
+![Lumen Dabb, Gallery 536](lumen_dabb.webp)
+
+## Hatchlantern
+
+Count the eggs as the figure turns. Sixteen glow through the ribbed case. The seventeenth sits between two raised fingers.
+
+![Hatchlantern, Gallery 259](hatchlantern.webp)
+
+## Proctor Ashlar
+
+The stone hand reaches out from under the robe. A larger hand of violet glass repeats the gesture above it. Turn the figure sideways to see the space between them.
+
+![Proctor Ashlar, Gallery 582](proctor_ashlar.webp)
