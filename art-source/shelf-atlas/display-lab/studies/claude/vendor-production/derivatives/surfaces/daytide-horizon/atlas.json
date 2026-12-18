@@ -1,0 +1,48 @@
+{
+ "status": "ready",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 5.04,
+ "gutter_px": 8,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    504
+   ],
+   "size_mm": [
+    200.0,
+    100.0
+   ],
+   "uv": [
+    0.0078125,
+    0.0078125,
+    0.9921875,
+    0.5
+   ],
+   "uv_gl": [
+    0.0078125,
+    0.5,
+    0.9921875,
+    0.9921875
+   ]
+  }
+ },
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "source_px_per_mm": 6.72,
+ "note": "upscaled beyond the master for the 1024 game texture; the source-resolution atlas is atlas.png",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/daytide-horizon/plate.svg",
+  "note": "art and pairing layers rendered at 8.00 px/mm"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py"
+}

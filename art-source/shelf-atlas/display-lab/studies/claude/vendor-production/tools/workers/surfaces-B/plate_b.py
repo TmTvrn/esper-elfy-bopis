@@ -7,10 +7,9 @@ Regenerate (from anywhere inside the repository):
 Masters are read from neon/vendor-art at NEON_COMMIT with `git show <commit>:<path> | git lfs smudge`
 (fetch first: git fetch origin neon/vendor-art), or from VP_MASTERS when that checkout holds the file.
 Render scratch: VP_SCRATCH (default ./surfaces-B-work). Adds, per slug, beside surface_plate.py's outputs:
-  plate-textfree.png  the plate crop at SOURCE pixels (no resample), art only: no lockup, no lettering, no guides
-  plate-1024.webp     a copy of plate.webp under an explicit name (game_derivative writes 1024 long edge as plate.webp)
-  atlas.json          + source_px and game_atlas (true only when an atlas face holds more px than the source crop)
-  plate.json          + size_source from the parent's derivatives/flats/jobs/ flat when used, textfree record, regenerate
+  plate.json          size_source from the parent's derivatives/flats/jobs/ flat when used, worker, regenerate command,
+                      and check_source_px (plate.png and plate-textfree.png sizes against the master).
+  (plate.png at source px, plate-textfree.png, plate-preview.png, plate-game.* and the tagged game atlas come from surface_plate.py.)
 """
 import hashlib, io, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -100,36 +99,56 @@ def textfree(slug, rec, mfile, out):
             'contents': 'Neon art only: no pairing lockup, no lettering, no guides or cut lines'}
 
 
+BANDED = {'daytide-horizon': ('#f4ead8', '#2f2a4a')}   # slug: (band fill, band rim) for a lockup that sits on busy art
+
+
+def banded_lockup(slug, parent):
+    """Parent mark on a small solid rounded band, written into the plate folder and linked from plate.svg."""
+    src = SP.pairing_asset(parent)
+    fill, rim = BANDED[slug]
+    im = Image.open(src).convert('RGBA'); bb = im.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox(); im = im.crop(bb)
+    pad = int(im.height * 0.28)
+    W, H = im.width + 2 * pad, im.height + 2 * pad
+    band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    c = tuple(int(fill[i:i + 2], 16) for i in (1, 3, 5)); r = tuple(int(rim[i:i + 2], 16) for i in (1, 3, 5))
+    ImageDraw.Draw(band).rounded_rectangle([1, 1, W - 2, H - 2], radius=int(H * 0.22), fill=c + (240,), outline=r + (255,), width=max(2, H // 40))
+    band.alpha_composite(im, (pad, pad))
+    out = VP / 'derivatives/surfaces' / slug / 'pairing-band.png'
+    band.save(out, optimize=True)
+    return str(out), src
+
+
 def build(slug):
     out = VP / 'derivatives/surfaces' / slug
     master, mfile = master_file(slug)
     W, H, src = SIZES[slug]
     regen = f'python {TOOL} {slug}'
-    rec = SP.build(slug, master, master_file=str(mfile), branch=NEON_BRANCH, commit=NEON_COMMIT, size=f'{W}x{H}', regen=regen)
+    band_src = None
+    if slug in BANDED:
+        (VP / 'derivatives/surfaces' / slug).mkdir(parents=True, exist_ok=True)
+        banded, band_src = banded_lockup(slug, SP.briefs()[slug]['parent'])
+        orig = SP.pairing_asset
+        SP.pairing_asset = lambda parent, _b=banded: _b
+    try:
+        rec = SP.build(slug, master, master_file=str(mfile), branch=NEON_BRANCH, commit=NEON_COMMIT, size=f'{W}x{H}', regen=regen)
+    finally:
+        if band_src:
+            SP.pairing_asset = orig
     rec = json.load(open(out / 'plate.json'))
     rec['size_source'] = src or 'provisional: no parent flat with a usable size (worker B estimate)'
     rec['size_provisional'] = True
-    rec['textfree'] = textfree(slug, rec, mfile, out)
-    shutil.copyfile(out / 'plate.webp', out / 'plate-1024.webp')
-    rec['outputs']['plate-textfree.png'] = 'art only at source pixels (Astra 23:54-00:00)'
-    rec['outputs']['plate-1024.webp'] = 'copy of plate.webp (1024 long edge) under an explicit name; plate-512.webp is the 512'
+    for old in ('plate-1024.webp',):
+        if (out / old).exists():
+            (out / old).unlink()
     rec['regenerate'] = regen + '   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge'
     rec['tool'] = {'plate': V + 'tools/surface_plate.py', 'worker_helper': TOOL}
     rec['worker'] = 'surfaces-B'
-    # atlas: source px per face and the game_atlas tag
-    aj = json.load(open(out / 'atlas.json'))
-    tw, th = rec['textfree']['px']
-    big = False
-    for name, f in aj['faces'].items():
-        fw_mm, fh_mm = f['size_mm']
-        sx = round(tw * fw_mm / W); sy = round(th * fh_mm / H)
-        f['source_px'] = [sx, sy]
-        if f['rect_px'][2] > sx or f['rect_px'][3] > sy:
-            big = True
-    aj['game_atlas'] = big
-    aj['source_px'] = [tw, th]
-    aj['source_note'] = 'source_px is the master crop behind each face; game_atlas true means the atlas holds more px than the source (resampled up for the runtime atlas only; plate-textfree.png keeps the source pixels)'
-    json.dump(aj, open(out / 'atlas.json', 'w'), indent=1)
+    if band_src:
+        rec['pairing_band'] = {'file': 'pairing-band.png', 'from': str(Path(band_src).relative_to(REPO)), 'fill': BANDED[slug][0], 'rim': BANDED[slug][1],
+                               'why': 'the lockup sat on busy foliage at the lower right and did not read at 96 px; set on a small solid band (surface_plate.py places the pairing at the lower right for panels)'}
+    tf = Image.open(out / 'plate-textfree.png').size; pl = Image.open(out / 'plate.png').size
+    rec['check_source_px'] = {'plate.png': list(pl), 'plate-textfree.png': list(tf), 'master': rec['master']['pixels']}
+    big = None
     s = json.dumps(rec, indent=1, ensure_ascii=False)
     s = s.replace(str(WORK) + '/', '(render scratch)/')
     assert not any(k in s for k in ('/' + 'tmp/', 'scratch' + 'pad')), slug
@@ -138,7 +157,7 @@ def build(slug):
         t = f.read_text()
         if str(WORK) in t or ('/' + 'tmp/') in t:
             f.write_text(t.replace(str(WORK) + '/', '(render scratch)/').replace(str(WORK), '(render scratch)'))
-    print(slug, rec['template'], rec['size_mm'], 'game_atlas' if big else '', rec['textfree']['px'])
+    print(slug, rec['template'], rec['size_mm'], rec['check_source_px'])
     return rec
 
 

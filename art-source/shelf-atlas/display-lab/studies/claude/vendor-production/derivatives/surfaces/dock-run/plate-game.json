@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "dock-run Charging bay rail",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-dock-run-face.png",
+  "commit": null,
+  "sha256": "bb9777b6da17922789e8a397217f0d4a5b5508ea452e305f0a48b51ab7a5344a",
+  "bytes": 995289,
+  "width": 2928,
+  "height": 688,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:11:34Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 256,
+   "bytes": 30102,
+   "sha256": "eedb5a19ff170e48710f6339bb5608e3e7b20f4e1c41a0dba411ef0f240e9cf0",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    7,
+    1024,
+    241
+   ],
+   "uv": [
+    0.0,
+    0.03125,
+    1.0,
+    0.972656
+   ],
+   "aspect_h_over_w": 0.235352
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 256,
+   "bytes": 274711,
+   "sha256": "e2f1867c574f7ef2e7c0ddd86bc7fb905c4cd18d1d6eb62c13e85e58e93d52a4",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    7,
+    1024,
+    241
+   ],
+   "uv": [
+    0.0,
+    0.03125,
+    1.0,
+    0.972656
+   ],
+   "aspect_h_over_w": 0.235352
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 256,
+   "bytes": 30242,
+   "sha256": "399f4183b051134432fbe3acb6554f7af32b613df37c5af5d794181cdc5f0a2e",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    7,
+    1024,
+    241
+   ],
+   "uv": [
+    0.0,
+    0.03125,
+    1.0,
+    0.972656
+   ],
+   "aspect_h_over_w": 0.235352
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 128,
+   "bytes": 12608,
+   "sha256": "5c4887976f26fb8369f9a4b1d78345e856472d41987a58cce8c7a222d778de06",
+   "gpu_bytes_rgba8_mips": 349532,
+   "content_px": [
+    0,
+    4,
+    512,
+    120
+   ],
+   "uv": [
+    0.0,
+    0.03125,
+    1.0,
+    0.96875
+   ],
+   "aspect_h_over_w": 0.234375
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  2928,
+  688
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

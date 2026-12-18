@@ -1,0 +1,122 @@
+{
+ "slug": "riot-liner",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "9",
+  "slug": "riot-liner",
+  "parent": "retail/sprout-riot-menu",
+  "aspect": "2:1",
+  "application": "Shared tray liner",
+  "illustration": "Build a repeating block print of sprouted burger layers, coiled fries and arcing droplets of blue soda. Use only plum and leaf green inks on warm straw paper. The largest sprout points toward the top right. Let the pattern run off the edges."
+ },
+ "parent_job": "retail/sprout-riot-menu",
+ "template": "band",
+ "size_mm": [
+  360.0,
+  180.0
+ ],
+ "size_provisional": true,
+ "size_source": "provisional: no parent flat with a usable size (worker B estimate)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/riot-liner/riot-liner.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "3679429bde77a7c657e7075628cdd8f394c1ce26d50a43cf07f948c596bc8392",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1301,
+  650
+ ],
+ "px_per_mm": [
+  3.6139,
+  3.6111
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  1301,
+  650
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (3.613 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/riot-liner/riot-liner.jpg",
+ "crop": "master repeated 2x along the band at full band height (briefed edges join), glue overlap 8.0 mm at the end",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "rule": "Astra 23:54 centred 2:1 band, repeated along the band"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/riot-liner/metadata.json",
+  "metadata_sha256": "6f6f00a805aca4c06ae71aa8ca099bd23edfb1341bf7d531033bd4bb6bbf1019",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/sprout-riot-menu/sprout-riot-menu_master.jpg",
+  "input_sha256": "45bf2b38cf422f98132a3d3354f3a01c4c1f1c74bd1bc5013cf35a9a241f967a",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "3679429bde77a7c657e7075628cdd8f394c1ce26d50a43cf07f948c596bc8392",
+  "our_sha256": "3679429bde77a7c657e7075628cdd8f394c1ce26d50a43cf07f948c596bc8392",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/riot-liner/prompt.txt",
+  "prompt_sha256": "bc1b956fedaeb5203663fbbba03ed1d7fa85b518fdcb3dfeeed6e5679fd96a16",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nBuild a repeating block print of sprouted burger layers, coiled fries and arcing droplets of blue soda. Use only plum and leaf green inks on warm straw paper. The largest sprout points toward the top right. Let the pattern run off the edges.\n\nAspect 2:1. Keep the repeating block print running cleanly edge-to-edge across the 2:1 band."
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py riot-liner   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/mark.png",
+  "sha256": "dcc75d0208812afad01da0103f9b45580eed494769fc2dd1cf0f9bf994cbb141",
+  "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 2.800 px/mm, faces ['front']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1301x650 px at source resolution (trim rendered at the master resolution on the plate (3.613 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": {
+  "plate": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+  "worker_helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py"
+ },
+ "made": "2026-12-18T00:10:14Z",
+ "worker": "surfaces-B",
+ "check_source_px": {
+  "plate.png": [
+   1301,
+   650
+  ],
+  "plate-textfree.png": [
+   1301,
+   650
+  ],
+  "master": [
+   1344,
+   756
+  ]
+ }
+}

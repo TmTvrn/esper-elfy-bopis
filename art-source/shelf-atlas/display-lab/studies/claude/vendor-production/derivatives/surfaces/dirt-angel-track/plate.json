@@ -1,0 +1,111 @@
+{
+ "slug": "dirt-angel-track",
+ "status": "ready",
+ "brief": {
+  "wave": "02-first-play",
+  "lane": "3",
+  "slug": "dirt-angel-track",
+  "parent": "toys/dirt-angel-trail-racer",
+  "aspect": "2:1",
+  "application": "Race track insert",
+  "illustration": "Low horizon at sunset, a hot fuchsia switchback cuts through peach mica cliffs. A floating chequered finish ribbon anchors the right third and the approach rises from the left. Leave the lower third calm for the real racer."
+ },
+ "parent_job": "toys/dirt-angel-trail-racer",
+ "template": "panel",
+ "size_mm": [
+  260.0,
+  130.0
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__dirt-angel-trail-racer/flat.json (blister 300x280, bubble window 261 wide: insert 260 x 130 at 2:1)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/dirt-angel-track/dirt-angel-track.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "f0007ec4f62d7bd89e3f95e63820666ea34deb2bd524227ffeee847fcf64b442",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.1692,
+  5.1692
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/02-first-play/dirt-angel-track/dirt-angel-track.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   26.49,
+   1344,
+   703.02
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/dirt-angel-track/metadata.json",
+  "metadata_sha256": "c82d6320ccd57d0a6e76599ec6e3c596398a5dc7ff1cc320babaef2b286a661e",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+  "input_sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "f0007ec4f62d7bd89e3f95e63820666ea34deb2bd524227ffeee847fcf64b442",
+  "our_sha256": "f0007ec4f62d7bd89e3f95e63820666ea34deb2bd524227ffeee847fcf64b442",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/dirt-angel-track/prompt.txt",
+  "prompt_sha256": "a296549d8200e289a8c7f06c0e2eefc18034ab2209f3c416725d4e792d7441b6",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nLow horizon at sunset, a hot fuchsia switchback cuts through peach mica cliffs. A floating chequered finish ribbon anchors the right third and the approach rises from the left. Leave the lower third calm for the real racer.\n\nAspect 2:1. Keep the switchback, cliffs, finish ribbon, and calm lower third centered cleanly within the 2:1 band."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py dirt-angel-track --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/dirt-angel-track/dirt-angel-track.jpg --branch neon/vendor-art --commit ff94f299425e665b714055dc2023288085eeb17a --size 260x130 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/dirt-angel-track/dirt-angel-track.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__dirt-angel-trail-racer/mark.png",
+  "sha256": "6fbb9f826dde066e4da52a1cd49e5394b7c12391914fda7a0c99f50cca91287b",
+  "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 3.877 px/mm, faces ['front']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:09:48Z",
+ "worker": "surfaces-B (plate regenerated by worker A after the source-resolution fix)"
+}

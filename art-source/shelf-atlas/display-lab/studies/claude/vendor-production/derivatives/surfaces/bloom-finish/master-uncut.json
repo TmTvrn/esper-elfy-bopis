@@ -1,0 +1,15 @@
+{
+ "slug": "bloom-finish",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/bloom-finish/bloom-finish.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "ff94f299425e665b714055dc2023288085eeb17a",
+  "sha256": "1c94dad85e490edaca0eef7cea6b8357c414038576c4d2d684d73a42e4cdb88c",
+  "pixels": [
+   1344,
+   756
+  ]
+ }
+}

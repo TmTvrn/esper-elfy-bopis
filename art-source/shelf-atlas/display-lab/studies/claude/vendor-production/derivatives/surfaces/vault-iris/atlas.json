@@ -4,15 +4,15 @@
   1024,
   1024
  ],
- "px_per_mm": 3.3464,
+ "px_per_mm": 3.36,
  "gutter_px": 8,
  "faces": {
   "top": {
    "rect_px": [
     8,
     8,
-    1004,
-    1004
+    1008,
+    1008
    ],
    "size_mm": [
     300.0,
@@ -21,33 +21,28 @@
    "uv": [
     0.0078125,
     0.0078125,
-    0.98828125,
-    0.98828125
+    0.9921875,
+    0.9921875
    ],
    "uv_gl": [
     0.0078125,
-    0.01171875,
-    0.98828125,
+    0.0078125,
+    0.9921875,
     0.9921875
-   ],
-   "source_px": [
-    1024,
-    1024
    ]
   }
  },
- "game_atlas": false,
+ "game_atlas": true,
  "source_px": [
   1024,
   1024
  ],
  "source_px_per_mm": 3.3464,
- "note": "at or below source resolution (Astra: keep the plate crop at source resolution)",
+ "note": "upscaled beyond the master for the 1024 game texture; the source-resolution atlas is atlas.png",
  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up",
  "source": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/vault-iris/plate.svg",
   "note": "art and pairing layers rendered at 8.00 px/mm"
  },
- "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
- "source_note": "source_px is the master crop behind each face; game_atlas true means the atlas holds more px than the source (resampled up for the runtime atlas only; plate-textfree.png keeps the source pixels)"
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py"
 }

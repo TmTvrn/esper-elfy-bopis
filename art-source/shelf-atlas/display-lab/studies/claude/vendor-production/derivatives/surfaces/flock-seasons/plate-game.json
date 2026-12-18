@@ -1,0 +1,143 @@
+{
+ "name": "plate-game",
+ "title": "flock-seasons Roller swatches",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "(render scratch)/surface-flock-seasons-face.png",
+  "commit": null,
+  "sha256": "f4ddefb7d51b34c93bd526d7958c44b458d5249235fd5e6e089f2a2d84e8cad1",
+  "bytes": 5390427,
+  "width": 2448,
+  "height": 1248,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": null,
+  "made": "2026-12-18T00:12:18Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "plate-game.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 230566,
+   "sha256": "d24ae2fcc010ece695497043de976f28968fa34b6f965e32247055b1a121130f",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1338477,
+   "sha256": "b0532b2b77457a7d0d33fb1d53018cc56167fcb6f0c73f92a50c82532af61c6d",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 229410,
+   "sha256": "5efbe2e23f9c7169f412aaac3d01a39361cd0bba49a74989c3cfb15bf63e76c1",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    0,
+    251,
+    1024,
+    522
+   ],
+   "uv": [
+    0.0,
+    0.245117,
+    1.0,
+    0.754883
+   ],
+   "aspect_h_over_w": 0.509766
+  },
+  {
+   "file": "plate-game-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 68178,
+   "sha256": "cde9fe6c6af1f517e794312853369277f9a691bbe10f847829970b2a2ff29a87",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    0,
+    125,
+    512,
+    261
+   ],
+   "uv": [
+    0.0,
+    0.246094,
+    1.0,
+    0.755859
+   ],
+   "aspect_h_over_w": 0.509766
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  2448,
+  1248
+ ],
+ "input": "plate.svg art layer, rendered (temporary raster not kept)",
+ "game_atlas": true,
+ "source_px": [
+  1344,
+  756
+ ],
+ "note": "power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png"
+}

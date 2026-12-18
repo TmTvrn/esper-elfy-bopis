@@ -1,0 +1,113 @@
+{
+ "slug": "halo-stack",
+ "status": "ready",
+ "brief": {
+  "wave": "04-last-light",
+  "lane": "8",
+  "slug": "halo-stack",
+  "parent": "retail/clearspace-grove",
+  "aspect": "2:1",
+  "application": "Mobile shadow panel",
+  "illustration": "Overlapping translucent rings cast apricot, peacock and violet shadows against a warm ivory field. One ring passes behind a heavy horizontal arc at the top edge. Leave room for real hanging shapes in the middle."
+ },
+ "parent_job": "retail/clearspace-grove",
+ "template": "panel",
+ "size_mm": [
+  240.0,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "--size",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/halo-stack/halo-stack.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "181050d6634519adfd356ab1861cfd75654e4bfb",
+  "sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "pixels": [
+   1344,
+   756
+  ]
+ },
+ "plate_px": [
+  1344,
+  672
+ ],
+ "px_per_mm": [
+  5.6,
+  5.6
+ ],
+ "plate_crop_px": [
+  0,
+  42,
+  1344,
+  672
+ ],
+ "plate_note": "pixel crop of the master band [0, 42, 1344, 672], no resampling",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/04-last-light/halo-stack/halo-stack.jpg",
+ "crop": "16:9 master: centred 2:1 band [0, 42.0, 1344, 672.0] (x, y, w, h px) = the trim at source resolution, full width kept for wrap continuity; side bleed repeats the edge column; master linked untouched",
+ "crop_rect": {
+  "band_2to1_px": [
+   0,
+   42.0,
+   1344,
+   672.0
+  ],
+  "visible_with_bleed_px": [
+   0,
+   25.2,
+   1344,
+   705.6
+  ],
+  "rule": "Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)"
+ },
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/halo-stack/metadata.json",
+  "metadata_sha256": "8eb5387e28326dab7f71e4e3b9db30bfe0fa3b3d942d14b9e8a2ebfb7d37881d",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1344,
+   756
+  ],
+  "submitted_aspect_ratio": "16:9",
+  "requested_aspect": "2:1",
+  "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
+  "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+  "input_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "our_sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/halo-stack/prompt.txt",
+  "prompt_sha256": "74b836c73742e6028cd140ba52df10e9369a8978f4bc8796ecf1b8a59af7cc66",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nOverlapping translucent rings cast apricot, peacock and violet shadows against a warm ivory field. One ring passes behind a heavy horizontal arc at the top edge. Leave room for real hanging shapes in the middle.\n\nAspect 2:1. Keep the overlapping translucent rings, top horizontal arc, and open middle hanging space cleanly centered within the 2:1 band."
+ },
+ "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py halo-stack",
+ "render_note": null,
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.png",
+  "sha256": "2bf51289090463ce3aef93975f6fbec8f35374b4b093d2b4bc52ec8965cf7c77",
+  "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 4.200 px/mm, faces ['front']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "1344x672 px at source resolution (pixel crop of the master band [0, 42, 1344, 672], no resampling); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:11:29Z",
+ "size_rule": "mobile shadow panel: height = parent carton height (120 mm), 2:1, provisional",
+ "worker": "D"
+}

@@ -166,8 +166,13 @@ def plate_size(tpl, aspect, parent):
 def pairing_asset(parent):
     d = os.path.join(VP, 'derivatives', 'faces', parent.replace('/', '__'))
     for n in ('mark-small.png', 'mark.png', 'type-outlined.svg'):
-        if os.path.exists(os.path.join(d, n)):
-            return os.path.join(d, n)
+        p = os.path.join(d, n)
+        if os.path.exists(p):
+            if n == 'mark-small.png' and os.path.exists(os.path.join(d, 'mark.png')):
+                w, h = Image.open(p).size
+                if h > 1.2 * w:   # an upright (turned) lockup made for a slim pack: use the landscape mark on a plate
+                    continue
+            return p
     return None
 
 
@@ -204,9 +209,29 @@ def neon_meta(mfile, master):
     return out or None
 
 
-def contrast_band(pair, mfile):
-    """If the pairing lockup is light and the master is light, return a deep colour from the master's palette."""
+def mark_is_dark(pair):
+    import numpy as np
     if not pair.endswith('.png'):
+        return True
+    a = np.asarray(Image.open(pair).convert('RGBA')).astype(float); m = a[..., 3] > 128
+    rgb = a[..., :3][m]
+    return float((0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2]).mean()) < 128
+
+
+def palette_extreme(mfile, light=True):
+    """Lightest (or darkest) colour of the master's palette, as hex: a band that contrasts with the lockup."""
+    import numpy as np
+    rgb = np.asarray(Image.open(mfile).convert('RGB').resize((128, 128))).reshape(-1, 3).astype(float)
+    l = 0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2]
+    sel = rgb[l >= np.percentile(l, 97)] if light else rgb[l <= np.percentile(l, 3)]
+    c = sel.mean(0)
+    return '#%02x%02x%02x' % tuple(int(v) for v in c)
+
+
+def contrast_band(pair, mfile, force=False):
+    """If the pairing lockup is light and the master is light, return a deep colour from the master's palette
+    (force=True: always return it, e.g. for a printed rim)."""
+    if not force and not pair.endswith('.png'):
         return None
     import numpy as np
     def lum_of(p, alpha_only):
@@ -214,9 +239,11 @@ def contrast_band(pair, mfile):
         m = a[..., 3] > 128 if alpha_only else np.ones(a.shape[:2], bool)
         rgb = a[..., :3][m]
         return rgb, (0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2])
-    _, lm = lum_of(pair, True); rgb, lb = lum_of(mfile, False)
-    if lm.mean() < 170 or lb.mean() < 150:
-        return None
+    rgb, lb = lum_of(mfile, False)
+    if not force:
+        _, lm = lum_of(pair, True)
+        if lm.mean() < 170 or lb.mean() < 150:
+            return None
     # darkest well-saturated colour of the master (the deepest plum/rose for Petalwhip)
     mx, mn = rgb.max(1), rgb.min(1); sat = (mx - mn) / np.maximum(mx, 1)
     cand = rgb[(sat > 0.25)]
@@ -230,7 +257,8 @@ def contrast_band(pair, mfile):
 
 
 def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None, briefs_path=None, out=None,
-          stand_in=False, size=None, regen=None):
+          stand_in=False, size=None, regen=None, clear_dia=None, demo_scale=None, role=None, reserve_front=None,
+          fields_shape='rect'):
     B = briefs(briefs_path)
     if slug not in B:
         raise SystemExit(f'{slug}: not in briefs.tsv')
@@ -266,7 +294,24 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     band_16_9 = abs(aspect - 2.0) < 0.01 and abs(img_aspect - 16 / 9) < 0.02 and tpl in ('fold', 'panel', 'pair', 'band')
     if tpl == 'band' and band_16_9:
         img_aspect = 2.0   # the band template repeats the 2:1 band along the wrap
-    if tpl == 'round':
+    src_k = iw / (W + 2 * b)   # master px per plate mm (source resolution)
+    if tpl == 'round' and clear_dia:
+        # lid with a printed rim: clear art inside the lip (clear_dia), a solid rim from the master's own palette outside it
+        r = W / 2; cx, cy = W / 2, H / 2; rc = clear_dia / 2
+        rim_col = contrast_band(None, mfile, force=True)
+        defs.append(f'<clipPath id="clip-plate"><circle cx="{cx}" cy="{cy}" r="{rc}"/></clipPath>')
+        art.append(f'<circle id="rim" cx="{cx}" cy="{cy}" r="{r + b}" fill="{rim_col}"/>'
+                   f'<g clip-path="url(#clip-plate)">{image(master_link, cx - rc, cy - rc, 2 * rc, 2 * rc)}</g>')
+        guide.append(f'<circle cx="{cx}" cy="{cy}" r="{rc}" fill="none" stroke="#2e3192" stroke-width="0.3" stroke-dasharray="1.5 1.5"><title>lip: clear art inside</title></circle>')
+        cut.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        crop_note = f'circular crop of the full master into the {clear_dia:g} mm clear art area; {rim_col} rim (darkest master palette colour) out to {W:g} mm'
+        src_k = iw / (2 * rc)
+        faces.append(('top', [0, 0, W, H]))
+        if pair:
+            pw, ph = asset_size(pair); rimw = r - rc; mh = rimw * 0.5; mw = mh * pw / ph
+            mw = min(mw, 2 * math.sqrt(max(1, (rc + rimw * 0.25) ** 2 - 1)) * 0.5); mh = mw * ph / pw
+            pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, cy + rc + (rimw - mh) / 2, mw, mh, 'xMidYMid meet'))
+    elif tpl == 'round':
         r = W / 2; cx, cy = W / 2, H / 2
         defs.append(f'<clipPath id="clip-plate"><circle cx="{cx}" cy="{cy}" r="{r + b}"/></clipPath>')
         art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, -b, -b, W + 2 * b, H + 2 * b)}</g>')
@@ -277,6 +322,8 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
         faces.append(('top', [0, 0, W, H]))
         if pair:
             pw, ph = asset_size(pair); mw = r * 0.55; mh = mw * ph / pw
+            if mh > r * 0.22:
+                mh = r * 0.22; mw = mh * pw / ph
             my = cy + r - rim / 2 - mh - 1.5
             band = contrast_band(pair, mfile)
             if band:   # light lockup on a light lid: a deep band from the master's own palette under it
@@ -289,7 +336,7 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
         cx, cy = W / 2, H / 2
         d = drop_path(cx, cy, W, H)
         defs.append(f'<clipPath id="clip-plate"><path d="{d}"/></clipPath>')
-        s = max(W, H) + 2 * b
+        s = max(W, H) + 2 * b; src_k = iw / s
         art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, cx - s / 2, cy + H / 2 - s + b, s, s)}</g>')
         cut.append(f'<path d="{d}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
         crop_note = 'teardrop die-cut over the master (art kept whole underneath the clip)'
@@ -298,7 +345,7 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
             pw, ph = asset_size(pair); mw = W * 0.4; mh = mw * ph / pw
             pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, cy + H / 2 - W * 0.18 - mh, mw, mh, 'xMidYMid meet'))
     elif tpl == 'band':
-        th = H + 2 * b; tw = th * img_aspect
+        th = H + 2 * b; tw = th * img_aspect; src_k = (ih * (8 / 9 if band_16_9 else 1)) / th
         n = int(math.ceil((W + 2 * b) / tw)) + 1
         defs.append(f'<clipPath id="clip-plate"><rect x="{-b}" y="{-b}" width="{W + 2 * b}" height="{H + 2 * b}"/></clipPath>')
         if band_16_9:
@@ -324,20 +371,38 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
             # Astra 23:54: 16:9 native master, critical art in the centred 2:1 band. Keep the full width (both edges
             # continue around the wrap), trim H/18 top and bottom. Width-locked placement, no stretch: the full master
             # width spans trim plus both side bleeds; the centred band lands on the trim height.
-            k = (W + 2 * b) / iw; ih_mm = ih * k
-            art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, -b, H / 2 - ih_mm / 2, W + 2 * b, ih_mm, "none")}</g>')
+            # full master width = trim width (both wrap edges inside the cut); the 2:1 band = trim height. Top and bottom
+            # bleed come from the master rows outside the band; side bleed repeats the edge column (no art lost).
+            k = W / iw; ih_mm = ih * k; src_k = iw / W
+            clip = 'clip-plate'
+            if tpl == 'fold' and reserve_front:
+                defs.append(f'<clipPath id="clip-back"><rect x="{W / 2}" y="{-b}" width="{W / 2 + b}" height="{H + 2 * b}"/></clipPath>'); clip = 'clip-back'
+            elif tpl == 'pair' and fields_shape == 'round':
+                fw0 = W / nfield; rr = min(fw0, H) / 2 - 2
+                defs.append('<clipPath id="clip-seals">' + ''.join(f'<circle cx="{(i + 0.5) * fw0:.3f}" cy="{H / 2}" r="{rr + b:.3f}"/>' for i in range(nfield)) + '</clipPath>')
+                clip = 'clip-seals'
+            y_img = H / 2 - ih_mm / 2
+            edge = lambda x0, col: (f'<svg x="{x0:.3f}" y="{y_img:.3f}" width="{b:.3f}" height="{ih_mm:.3f}" viewBox="{col} 0 1 {ih}" preserveAspectRatio="none">'
+                                    f'<image href="{master_link}" xlink:href="{master_link}" x="0" y="0" width="{iw}" height="{ih}"/></svg>')
+            art.append(f'<g clip-path="url({chr(35)}{clip})">{edge(-b, 0)}{edge(W, iw - 1)}{image(master_link, 0, y_img, W, ih_mm, "none")}</g>')
             band = [0, round(ih / 18, 2), iw, round(ih * 8 / 9, 2)]
             vis0 = max(0.0, (ih_mm / 2 - (H / 2 + b)) / k); vis1 = min(float(ih), (ih_mm / 2 + (H / 2 + b)) / k)
             crop_rect = {'band_2to1_px': band, 'visible_with_bleed_px': [0, round(vis0, 2), iw, round(vis1 - vis0, 2)],
                          'rule': 'Astra 23:54: centred 2:1 band of the 16:9 master, full width kept, H/18 trimmed top and bottom; master untouched (clip only)'}
-            crop_note = f'16:9 master: centred 2:1 band {band} (x, y, w, h px), full width kept for wrap continuity; master linked untouched'
+            crop_note = (f'16:9 master: centred 2:1 band {band} (x, y, w, h px) = the trim at source resolution, full width kept for '
+                         f'wrap continuity; side bleed repeats the edge column; master linked untouched')
         else:
             art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, -b, -b, W + 2 * b, H + 2 * b)}</g>')
             if abs(img_aspect - (W + 2 * b) / (H + 2 * b)) > 0.03:
                 crop_note = f'master {iw}x{ih} filled to the plate with an even trim (slice)'
             else:
                 crop_note = 'master fills the plate plus bleed (no crop beyond the bleed)'
-        cut.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        if not (tpl == 'pair' and fields_shape == 'round'):
+            cut.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        if tpl == 'fold' and reserve_front:
+            guide.append(f'<rect x="0" y="0" width="{W / 2}" height="{H}" fill="#ffffff" fill-opacity="0.6" stroke="#2e3192" stroke-width="0.4" stroke-dasharray="2 1.5"/>'
+                         f'<text x="{W / 4}" y="{H / 2}" text-anchor="middle" font-family="Inter, sans-serif" font-size="{min(6, H / 10):.1f}" fill="#2e3192">front: {reserve_front}</text>')
+            crop_note += f'; FRONT panel reserved ({reserve_front}); the Neon illustration prints on the reverse and around the cup'
         if tpl == 'fold':
             clear = 8.0
             guide.append(f'<line x1="{W / 2}" y1="0" x2="{W / 2}" y2="{H}" stroke="#00a651" stroke-width="0.5" stroke-dasharray="4 2"/>')
@@ -348,14 +413,30 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
                 pairing.append(image(os.path.relpath(pair, out), W - 5 - mw, H - 5 - mh, mw, mh, 'xMidYMid meet'))
         elif tpl == 'pair':
             fw = W / nfield
-            for i in range(1, nfield):
-                cut.append(f'<line x1="{i * fw:.3f}" y1="0" x2="{i * fw:.3f}" y2="{H}" stroke="#e4002b" stroke-width="0.5"/>')
-            for i in range(nfield):
-                faces.append((f'field-{i + 1}', [i * fw, 0, fw, H]))
-                if pair:
-                    pw, ph = asset_size(pair); mh = H * 0.1; mw = min(mh * pw / ph, fw * 0.4); mh = mw * ph / pw
-                    pairing.append(image(os.path.relpath(pair, out), (i + 1) * fw - 4 - mw, H - 4 - mh, mw, mh, 'xMidYMid meet'))
-            crop_note += f'; cut into {nfield} equal fields, each its own atlas face'
+            if fields_shape == 'round':
+                rr = min(fw, H) / 2 - 2
+                for i in range(nfield):
+                    cut.append(f'<circle cx="{(i + 0.5) * fw:.3f}" cy="{H / 2}" r="{rr:.3f}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+                    faces.append((f'seal-{i + 1}', [(i + 0.5) * fw - rr, H / 2 - rr, 2 * rr, 2 * rr]))
+                    if pair:
+                        pw, ph = asset_size(pair); mw = rr * 0.7; mh = mw * ph / pw
+                        if mh > rr * 0.4:
+                            mh = rr * 0.4; mw = mh * pw / ph
+                        mx, my = (i + 0.5) * fw - mw / 2, H / 2 + rr * 0.92 - mh
+                        bcol = palette_extreme(mfile, light=mark_is_dark(pair))
+                        pairing.append(f'<rect x="{mx - mh * 0.2:.2f}" y="{my - mh * 0.08:.2f}" width="{mw + mh * 0.4:.2f}" height="{mh * 1.16:.2f}" rx="{mh * 0.3:.2f}" '
+                                       f'fill="{bcol}"><title>contrast band from the master palette</title></rect>')
+                        pairing.append(image(os.path.relpath(pair, out), mx, my, mw, mh, 'xMidYMid meet'))
+                crop_note += f'; {nfield} separate round seals, each registered to its own half of the band and its own atlas face'
+            else:
+                for i in range(1, nfield):
+                    cut.append(f'<line x1="{i * fw:.3f}" y1="0" x2="{i * fw:.3f}" y2="{H}" stroke="#e4002b" stroke-width="0.5"/>')
+                for i in range(nfield):
+                    faces.append((f'field-{i + 1}', [i * fw, 0, fw, H]))
+                    if pair:
+                        pw, ph = asset_size(pair); mh = H * 0.1; mw = min(mh * pw / ph, fw * 0.4); mh = mw * ph / pw
+                        pairing.append(image(os.path.relpath(pair, out), (i + 1) * fw - 4 - mw, H - 4 - mh, mw, mh, 'xMidYMid meet'))
+                crop_note += f'; cut into {nfield} equal fields, each its own atlas face'
         else:
             faces.append(('front', [0, 0, W, H]))
             if pair:
@@ -397,9 +478,21 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
                 p = render_master
             return f'{m.group(1)}="{p}"'
         return re.sub(r'((?:xlink:)?href)="(?!#|data:|/|https?:)([^"]+)"', fix, s)
+    def render_layers(layers, size_px):
+        """Render only the given layers over the trim (0..W, 0..H) at size_px, transparent elsewhere."""
+        keep = '|'.join(layers)
+        sv = re.sub(r'(<g\b[^>]*id="layer-(?!(?:' + keep + r')")[a-z]+")', r'\1 style="display:none"', absolute(svg))
+        sv = re.sub(r'width="[^"]+mm" height="[^"]+mm" viewBox="[^"]+"', f'width="{W:g}mm" height="{H:g}mm" viewBox="0 0 {W:g} {H:g}"', sv, count=1)
+        t = os.path.join(tmpdir, f'surface-{slug}-{"-".join(layers)}.svg'); open(t, 'w').write(sv)
+        return Image.open(io.BytesIO(cairosvg.svg2png(url=t, output_width=size_px[0], output_height=size_px[1], unsafe=True))).convert('RGBA')
     tv = os.path.join(tmpdir, f'surface-{slug}-view.svg'); open(tv, 'w').write(absolute(svg))
     png = cairosvg.svg2png(url=tv, output_width=round(VBw * PXMM), output_height=round(VBh * PXMM), unsafe=True)
-    Image.open(io.BytesIO(png)).convert('RGBA').save(os.path.join(out, 'plate.png'))
+    Image.open(io.BytesIO(png)).convert('RGBA').save(os.path.join(out, 'plate-preview.png'))
+    # text-free plate: art layer only (no pairing lockup, no guide/info lettering), same framing as plate.png
+    tf_svg = re.sub(r'(<g\b[^>]*id="layer-(?!art"|cut")[a-z]+")', r'\1 style="display:none"', absolute(svg))
+    tf = os.path.join(tmpdir, f'surface-{slug}-textfree.svg'); open(tf, 'w').write(tf_svg)
+    png = cairosvg.svg2png(url=tf, output_width=round(VBw * PXMM), output_height=round(VBh * PXMM), unsafe=True)
+    pass   # the text-free plate is written at native px below (plate-textfree.png)
     # art-only render for faces/atlas
     art_svg = re.sub(r'(<g\b[^>]*id="layer-(?!art"|pairing")[a-z]+")', r'\1 style="display:none"', absolute(svg))
     ta = os.path.join(tmpdir, f'surface-{slug}-art.svg'); open(ta, 'w').write(art_svg)
@@ -415,29 +508,65 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     # atlas: one row per face if it fits, every face at the same px/mm
     A = 1024; g = 8
     tot_w = sum(c[2][0] for c in crops); max_h = max(c[2][1] for c in crops)
-    k = min((A - g * (len(crops) + 1)) / tot_w, (A - 2 * g) / max_h)
-    atlas = Image.new('RGBA', (A, A), (0, 0, 0, 0)); x = g; uv = {}
-    for name, im, (fw, fh) in crops:
-        w, h = max(1, round(fw * k)), max(1, round(fh * k))
-        atlas.paste(im.resize((w, h), Image.LANCZOS), (x, g))
-        uv[name] = {'rect_px': [x, g, w, h], 'size_mm': [fw, fh], 'uv': [x / A, g / A, (x + w) / A, (g + h) / A],
-                    'uv_gl': [x / A, 1 - (g + h) / A, (x + w) / A, 1 - g / A]}
-        x += w + g
-    atlas.save(os.path.join(out, 'atlas.png'))
-    json.dump({'status': status, 'size': [A, A], 'px_per_mm': round(k, 4), 'gutter_px': g, 'faces': uv,
-               'uv_convention': 'uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up',
-               'source': {'path': f'{os.path.relpath(out, REPO)}/plate.svg', 'note': f'art and pairing layers rendered at {s_art:.2f} px/mm'},
-               'tool': f'{VPR}/tools/surface_plate.py'}, open(os.path.join(out, 'atlas.json'), 'w'), indent=1)
+    k_fit = min((A - g * (len(crops) + 1)) / tot_w, (A - 2 * g) / max_h)
+
+    def write_atlas(name, k, game):
+        atlas = Image.new('RGBA', (A, A), (0, 0, 0, 0)); x = g; uv = {}
+        for fname, im, (fw, fh) in crops:
+            w, h = max(1, round(fw * k)), max(1, round(fh * k))
+            atlas.paste(im.resize((w, h), Image.LANCZOS), (x, g))
+            uv[fname] = {'rect_px': [x, g, w, h], 'size_mm': [fw, fh], 'uv': [x / A, g / A, (x + w) / A, (g + h) / A],
+                         'uv_gl': [x / A, 1 - (g + h) / A, (x + w) / A, 1 - g / A]}
+            x += w + g
+        atlas.save(os.path.join(out, f'{name}.png'))
+        json.dump({'status': status, 'size': [A, A], 'px_per_mm': round(k, 4), 'gutter_px': g, 'faces': uv,
+                   'game_atlas': game, 'source_px': [iw, ih], 'source_px_per_mm': round(src_k, 4),
+                   'note': ('upscaled beyond the master for the 1024 game texture; the source-resolution atlas is atlas.png' if game
+                            else 'at or below source resolution (Astra: keep the plate crop at source resolution)'),
+                   'uv_convention': 'uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up',
+                   'source': {'path': f'{os.path.relpath(out, REPO)}/plate.svg', 'note': f'art and pairing layers rendered at {s_art:.2f} px/mm'},
+                   'tool': f'{VPR}/tools/surface_plate.py'}, open(os.path.join(out, f'{name}.json'), 'w'), indent=1)
+        return uv
+    k = k_fit
+    uv = write_atlas('atlas', k, True)   # the square 1024 game texture; the source-resolution plate is plate.png
+    for old in ('atlas-game.png', 'atlas-game.json'):
+        if os.path.exists(os.path.join(out, old)):
+            os.remove(os.path.join(out, old))
+    # plate.png / plate-textfree.png: the trim at the master's own resolution, no padding or resampling of the art
+    trim_px = (round(W * src_k), round(H * src_k))
+    if band_16_9 and tpl in ('fold', 'panel', 'pair'):
+        y0 = round(ih / 18); crop_px = [0, y0, iw, round(ih * 8 / 9)]
+        textfree = Image.open(mfile).convert('RGB').crop((crop_px[0], y0, iw, y0 + crop_px[3])).convert('RGBA')
+        # shape masks (round seals) and the reserved front are applied from the art layer render at native size
+        if (tpl == 'pair' and fields_shape == 'round') or (tpl == 'fold' and reserve_front):
+            mask = render_layers(('art',), (iw, crop_px[3]))
+            textfree.putalpha(mask.getchannel('A'))
+        src_note = f'pixel crop of the master band {crop_px}, no resampling'
+    else:
+        crop_px = [0, 0, trim_px[0], trim_px[1]]   # the trim, in plate px at the master's px/mm
+        textfree = render_layers(('art',), trim_px)
+        src_note = f'trim rendered at the master resolution on the plate ({src_k:.3f} px/mm, scale 1:1 to the master), no upscale'
+    textfree.save(os.path.join(out, 'plate-textfree.png'))
+    lettered = textfree.copy(); lettered.alpha_composite(render_layers(('pairing',), textfree.size))
+    lettered.save(os.path.join(out, 'plate.png'))
+    assert list(lettered.size) == [crop_px[2], crop_px[3]] or not band_16_9, (lettered.size, crop_px)
+    assert lettered.size == textfree.size
+    plate_px = list(lettered.size); px_per_mm = [round(plate_px[0] / W, 4), round(plate_px[1] / H, 4)]
     # transparent-perimeter WebP plate (game_derivative sign)
     py = sys.executable
-    subprocess.run([py, os.path.join(HERE, 'game_derivative.py'), face_png, '--kind', 'sign', '--out', out, '--name', 'plate',
+    # earlier runs wrote the game texture as plate.* (overwriting plate.png with a 1024 square): clear those
+    for old in ('plate.webp', 'plate-512.webp', 'plate.pm.webp', 'plate.webp.json'):
+        if os.path.exists(os.path.join(out, old)):
+            os.remove(os.path.join(out, old))
+    subprocess.run([py, os.path.join(HERE, 'game_derivative.py'), face_png, '--kind', 'sign', '--out', out, '--name', 'plate-game',
                     '--status', 'practice' if stand_in else 'ready', '--title', f'{slug} {row["application"]}'], check=True, capture_output=True)
-    # game_derivative writes its own plate.json; keep it as plate.webp.json, ours is plate.json
-    if os.path.exists(os.path.join(out, 'plate.json')):
-        gj = json.load(open(os.path.join(out, 'plate.json')))
-        gj['input'] = 'plate.svg art layer, rendered (temporary raster not kept)'
+    gp = os.path.join(out, 'plate-game.json')
+    if os.path.exists(gp):
+        gj = json.load(open(gp))
+        gj.update(input='plate.svg art layer, rendered (temporary raster not kept)', game_atlas=True, source_px=[iw, ih],
+                  note='power-of-two game texture (1024 and 512 WebP, 1024 PNG fallback); the source-resolution plate is plate.png')
         gj = json.loads(json.dumps(gj).replace(tmpdir, '(render scratch)'))
-        json.dump(gj, open(os.path.join(out, 'plate.webp.json'), 'w'), indent=1)
+        json.dump(gj, open(gp, 'w'), indent=1)
     for t in glob.glob(os.path.join(out, 'plate*.txt')):
         os.remove(t)
     # proof at 96 px
@@ -452,13 +581,20 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
     rec = {'slug': slug, 'status': status, 'brief': row, 'parent_job': parent, 'template': tpl,
            'size_mm': [W, H], 'size_provisional': True, 'size_source': dsrc or 'template default',
            'master': {'path': master, 'branch': branch, 'commit': commit, 'sha256': sha(mfile), 'pixels': [iw, ih]},
+           'plate_px': plate_px, 'px_per_mm': px_per_mm, 'plate_crop_px': crop_px, 'plate_note': src_note,
+           'role': role, 'clear_art_dia_mm': clear_dia, 'demo_scale': demo_scale,
+           'demo_size_mm': ([round(W * demo_scale, 1), round(H * demo_scale, 1)] if demo_scale else None),
+           'reserved_front': reserve_front, 'fields_shape': fields_shape if tpl == 'pair' else None,
            'master_link_in_svg': master_link, 'crop': crop_note, 'crop_rect': crop_rect, 'neon': neon_meta(mfile, master),
            'regenerate': regen, 'render_note': render_note,
            'pairing': ({'path': os.path.relpath(pair, REPO), 'sha256': sha(pair), 'commit': git('log', '-1', '--format=%H', '--', os.path.relpath(pair, REPO)) or None}
                        if pair else None),
-           'outputs': {'plate.svg': 'layers art (linked master), pairing, guide, cut, info', 'plate.png': f'{PXMM:g} px/mm',
-                       'atlas.png': f'{A}x{A}, {k:.3f} px/mm, faces {list(uv)}', 'plate.webp': 'transparent perimeter (game_derivative sign)',
-                       'proof.jpg': '96 px shelf row in colour and gray'},
+           'outputs': {'plate.svg': 'layers art (linked master), pairing, guide, cut, info', 
+                       'atlas.png': f'{A}x{A} square game texture (game_atlas true), {k:.3f} px/mm, faces {list(uv)}',
+                       'proof.jpg': '96 px shelf row in colour and gray', 'plate-textfree.png': 'art and cut only, no lockup or lettering',
+                       'plate.png / plate-textfree.png': f'{plate_px[0]}x{plate_px[1]} px at source resolution ({src_note}); textfree has no lockup or lettering',
+                       'plate-preview.png': f'{PXMM:g} px/mm preview with guides, cuts and info',
+                       'plate-game.webp / plate-game-512.webp / plate-game.png': '1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)'},
            'tool': f'{VPR}/tools/surface_plate.py', 'made': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
     json.dump(rec, open(os.path.join(out, 'plate.json'), 'w'), indent=1, ensure_ascii=False)
     print(f'{slug}: {tpl} {W:g}x{H:g} mm, faces {list(uv)}, pairing {os.path.basename(pair) if pair else None} -> {out}')
@@ -471,13 +607,22 @@ def main(argv=None):
     ap.add_argument('--branch', default='neon/vendor-art'); ap.add_argument('--commit')
     ap.add_argument('--briefs'); ap.add_argument('--out'); ap.add_argument('--stand-in', action='store_true')
     ap.add_argument('--size')
+    ap.add_argument('--clear-dia', type=float, help='round lids: clear art diameter inside the lip (mm); a printed rim fills the rest')
+    ap.add_argument('--demo-scale', type=float, help='record a demonstrator scale (e.g. 1.8)')
+    ap.add_argument('--role', help='free text recorded in plate.json (e.g. inner decal)')
+    ap.add_argument('--reserve-front', help='fold: keep the FRONT panel blank for other art, with this label')
+    ap.add_argument('--fields', choices=['rect', 'round'], default='rect', help='pair: rectangular fields or separate round seals')
     a = ap.parse_args(argv)
     if a.stand_in and not a.out:
         ap.error('--stand-in needs a scratch --out (stand-ins never go in derivatives/)')
     regen = ('VP_SCRATCH=<scratch> python ' + f'{VPR}/tools/surface_plate.py {a.slug} --master {a.master} --branch {a.branch}'
              + (f' --commit {a.commit}' if a.commit else '') + (f' --size {a.size}' if a.size else '')
+             + (f' --clear-dia {a.clear_dia:g}' if a.clear_dia else '') + (f' --demo-scale {a.demo_scale:g}' if a.demo_scale else '')
+             + (f' --role "{a.role}"' if a.role else '') + (f' --reserve-front "{a.reserve_front}"' if a.reserve_front else '')
+             + (f' --fields {a.fields}' if a.fields != 'rect' else '')
              + (' --master-file <checkout of ' + a.branch + '>/' + a.master if a.master_file else ''))
-    build(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size, regen)
+    build(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size, regen,
+          a.clear_dia, a.demo_scale, a.role, a.reserve_front, a.fields)
 
 
 if __name__ == '__main__':

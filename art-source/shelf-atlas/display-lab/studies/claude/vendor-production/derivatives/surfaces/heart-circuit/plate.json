@@ -1,0 +1,99 @@
+{
+ "slug": "heart-circuit",
+ "status": "ready",
+ "brief": {
+  "wave": "04-last-light",
+  "lane": "1",
+  "slug": "heart-circuit",
+  "parent": "toys/crush-protocol-heart-lock",
+  "aspect": "1:1",
+  "application": "Lock backplate",
+  "illustration": "Hot pink pixel traces feed an empty heart socket in the center of a dense blue-black circuit. Two copper pads catch the light. Leave the heart dark and large enough for the physical piece."
+ },
+ "parent_job": "toys/crush-protocol-heart-lock",
+ "template": "round",
+ "size_mm": [
+  120.0,
+  120.0
+ ],
+ "size_provisional": true,
+ "size_source": "--size",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/heart-circuit/heart-circuit.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "813c2ae9e467304c7eb771850c83ba5f79e01d07",
+  "sha256": "2816cf583fcfd01e11e201fdc9d7703c2735ad223521d6efff8d35a55a66abce",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  975,
+  975
+ ],
+ "px_per_mm": [
+  8.125,
+  8.125
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  975,
+  975
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (8.127 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/04-last-light/heart-circuit/heart-circuit.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/heart-circuit/metadata.json",
+  "metadata_sha256": "bb7f7b7507da6a0b99234d58b7e95e362f05d9d454ac8fce949d96709552765f",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+  "input_sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "2816cf583fcfd01e11e201fdc9d7703c2735ad223521d6efff8d35a55a66abce",
+  "our_sha256": "2816cf583fcfd01e11e201fdc9d7703c2735ad223521d6efff8d35a55a66abce",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/heart-circuit/prompt.txt",
+  "prompt_sha256": "19e5f7d4e6eb5bb488ce9eceb57705748baa5ed091c8980f9904529670216911",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nHot pink pixel traces feed an empty heart socket in the center of a dense blue-black circuit. Two copper pads catch the light. Leave the heart dark and large enough for the physical piece.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py heart-circuit",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/mark.png",
+  "sha256": "fddb7f4e6f575968016f80385d2e40b7a27cd78a4fa7c517f9103c4e678d2a10",
+  "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 8.400 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "975x975 px at source resolution (trim rendered at the master resolution on the plate (8.127 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)",
+  "master-uncut": "master-uncut.jpg (+ master-uncut.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:10:04Z",
+ "size_rule": "lock backplate behind the heart device: 0.6 x the parent card width (200 mm), provisional",
+ "worker": "D"
+}
