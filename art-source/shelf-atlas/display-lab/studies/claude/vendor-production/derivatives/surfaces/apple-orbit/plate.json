@@ -1,0 +1,122 @@
+{
+ "slug": "apple-orbit",
+ "status": "ready",
+ "brief": {
+  "wave": "03-colour-and-motion",
+  "lane": "8",
+  "slug": "apple-orbit",
+  "parent": "retail/bad-apple-fragrance",
+  "aspect": "1:1",
+  "application": "Atomizer compact",
+  "illustration": "A missing bite exposes an arc of floating ruby facets against green-black enamel. One sharp acid-green reflection and a curling chrome stem suggest the bottle in the reference. Keep all the action within a round central medallion."
+ },
+ "parent_job": "retail/bad-apple-fragrance",
+ "template": "round",
+ "size_mm": [
+  90.0,
+  90.0
+ ],
+ "size_provisional": true,
+ "size_source": "derivatives/flats/jobs/retail__bad-apple-fragrance/flat.json: bottle diameter 90 (label --dia 90)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "680dc9e7560a670a35ab4586c6826c96b0a0562d",
+  "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  960,
+  960
+ ],
+ "px_per_mm": [
+  10.6667,
+  10.6667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  960,
+  960
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/metadata.json",
+  "metadata_sha256": "c3067f5c7991a69b834450f7d3f4576a99729438209bf9cbaa7d1347a864b17e",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+  "input_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+  "our_sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/prompt.txt",
+  "prompt_sha256": "b504d0a9171ca8d8b02c1308aa28d8b8cd7394e33e97236e921dfd986366c0f6",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA missing bite exposes an arc of floating ruby facets against green-black enamel. One sharp acid-green reflection and a curling chrome stem suggest the bottle in the reference. Keep all the action within a round central medallion.\n\nAspect 1:1."
+ },
+ "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py apple-orbit  # calls tools/surface_plate.py apple-orbit --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg --branch neon/vendor-art --commit 680dc9e7560a670a35ab4586c6826c96b0a0562d --size 90x90",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/mark.png",
+  "sha256": "b5c532500f09f67842c84696723744a3fe01ab81b01f712d04b33cfe1702b1fc",
+  "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 11.200 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "960x960 px at source resolution (trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:11:35Z",
+ "size_physical": true,
+ "size_check": {
+  "plate_png_px": [
+   960,
+   960
+  ],
+  "plate_textfree_px": [
+   960,
+   960
+  ],
+  "note": "plate.png and plate-textfree.png are the trim crop at native master px (tools/surface_plate.py, no resample)"
+ },
+ "worker": "surfaces-C",
+ "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/apple-orbit/master-uncut.jpg",
+  "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+  "equals_master_sha256": true,
+  "source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg",
+   "branch": "neon/vendor-art",
+   "commit": "680dc9e7560a670a35ab4586c6826c96b0a0562d",
+   "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160"
+  },
+  "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
+ }
+}

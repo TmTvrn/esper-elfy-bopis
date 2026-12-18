@@ -1,0 +1,119 @@
+{
+ "slug": "fuzion-phase",
+ "status": "ready",
+ "brief": {
+  "wave": "03-colour-and-motion",
+  "lane": "3",
+  "slug": "fuzion-phase",
+  "parent": "toys/fuzion-phase-core",
+  "aspect": "1:1",
+  "application": "Control dial",
+  "illustration": "Two hooked bolts of cyan and yellow chase each other around a dark central pivot. Use a halftone violet shadow offset like a screen print. Keep the middle quarter free for a real knob and the perimeter clear for separate tick marks."
+ },
+ "parent_job": "toys/fuzion-phase-core",
+ "template": "round",
+ "size_mm": [
+  90,
+  90
+ ],
+ "size_provisional": true,
+ "size_source": "template default · parent blister card 290x280 does not give the dial size: template default 90 mm, provisional",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/fuzion-phase.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "634a8cee79c1417f18a8b2bcfe59bed060a0f736",
+  "sha256": "32fce69a5258ddc8e3e4e6a0ce62326e32511eabe4bbbe5e5069fbdee6e7b55d",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "plate_px": [
+  960,
+  960
+ ],
+ "px_per_mm": [
+  10.6667,
+  10.6667
+ ],
+ "plate_crop_px": [
+  0,
+  0,
+  960,
+  960
+ ],
+ "plate_note": "trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale",
+ "role": null,
+ "clear_art_dia_mm": null,
+ "demo_scale": null,
+ "demo_size_mm": null,
+ "reserved_front": null,
+ "fields_shape": null,
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/fuzion-phase.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/metadata.json",
+  "metadata_sha256": "903eff201d62f3fdb257d6ff5ed484291d2901e9e307e5abf46ebc7a1bcf342f",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+  "input_sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "32fce69a5258ddc8e3e4e6a0ce62326e32511eabe4bbbe5e5069fbdee6e7b55d",
+  "our_sha256": "32fce69a5258ddc8e3e4e6a0ce62326e32511eabe4bbbe5e5069fbdee6e7b55d",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/prompt.txt",
+  "prompt_sha256": "429d02f7bef5029c480531b3d371016a8f042b2af57bb81e7cc3ab51ee8c1572",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo hooked bolts of cyan and yellow chase each other around a dark central pivot. Use a halftone violet shadow offset like a screen print. Keep the middle quarter free for a real knob and the perimeter clear for separate tick marks.\n\nAspect 1:1."
+ },
+ "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py fuzion-phase  # calls tools/surface_plate.py fuzion-phase --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/fuzion-phase.jpg --branch neon/vendor-art --commit 634a8cee79c1417f18a8b2bcfe59bed060a0f736",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": null,
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "atlas.png": "1024x1024 square game texture (game_atlas true), 11.200 px/mm, faces ['top']",
+  "proof.jpg": "96 px shelf row in colour and gray",
+  "plate-textfree.png": "art and cut only, no lockup or lettering",
+  "plate.png / plate-textfree.png": "960x960 px at source resolution (trim rendered at the master resolution on the plate (10.667 px/mm, scale 1:1 to the master), no upscale); textfree has no lockup or lettering",
+  "plate-preview.png": "3 px/mm preview with guides, cuts and info",
+  "plate-game.webp / plate-game-512.webp / plate-game.png": "1024 and 512 px power-of-two game texture (game_atlas, see plate-game.json)"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-18T00:11:14Z",
+ "size_physical": false,
+ "size_check": {
+  "plate_png_px": [
+   960,
+   960
+  ],
+  "plate_textfree_px": [
+   960,
+   960
+  ],
+  "note": "plate.png and plate-textfree.png are the trim crop at native master px (tools/surface_plate.py, no resample)"
+ },
+ "notes": "brief keeps the perimeter clear for separate tick marks and the middle quarter for the knob, so no lockup is placed on the rim",
+ "worker": "surfaces-C",
+ "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
+ "master_uncut": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/fuzion-phase/master-uncut.jpg",
+  "sha256": "32fce69a5258ddc8e3e4e6a0ce62326e32511eabe4bbbe5e5069fbdee6e7b55d",
+  "equals_master_sha256": true,
+  "source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/fuzion-phase/fuzion-phase.jpg",
+   "branch": "neon/vendor-art",
+   "commit": "634a8cee79c1417f18a8b2bcfe59bed060a0f736",
+   "sha256": "32fce69a5258ddc8e3e4e6a0ce62326e32511eabe4bbbe5e5069fbdee6e7b55d"
+  },
+  "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
+ }
+}
