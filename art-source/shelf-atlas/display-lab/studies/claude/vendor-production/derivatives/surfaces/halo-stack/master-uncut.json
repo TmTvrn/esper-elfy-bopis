@@ -1,0 +1,15 @@
+{
+ "slug": "halo-stack",
+ "file": "master-uncut.jpg",
+ "note": "byte-identical copy of the uncut Neon master (Astra 23:54-00:00: save the uncut master reference); never edited",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/halo-stack/halo-stack.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "181050d6634519adfd356ab1861cfd75654e4bfb",
+  "sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "pixels": [
+   1344,
+   756
+  ]
+ }
+}
