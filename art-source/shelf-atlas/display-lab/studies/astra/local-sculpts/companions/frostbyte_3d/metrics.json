@@ -1,0 +1,68 @@
+{
+  "id": "frostbyte_3d",
+  "name": "Frostbyte",
+  "family": "workshop",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "frostbyte_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "frostbyte_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.21866512039551989,
+      0.0,
+      -0.15402691732535784
+    ],
+    "max": [
+      0.21866512039551989,
+      1.0,
+      0.15402691732535784
+    ],
+    "dimensions": [
+      0.43733024079103977,
+      1.0,
+      0.3080538346507157
+    ]
+  },
+  "sites": [
+    {
+      "key": "icebox",
+      "name": "Icebox",
+      "level": 0,
+      "department": "30",
+      "count": 1,
+      "pickable": 1,
+      "max": 0.833
+    }
+  ],
+  "original": {
+    "sha256": "16f8a82a56c5aa84d090b741ef3ed86e03ea20c4e023cdb0380ca51c3e1ee7f9",
+    "bytes": 82856,
+    "triangles": 4239,
+    "vertices": 4689,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "6375752948708cba60dba730c035d90cc52d891248120d27398c252387c8f324",
+    "bytes": 104872,
+    "triangles": 5590,
+    "vertices": 5849,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "be723090a7d5a6ee38c16b5a63d1685185bbea932bf289f03cf53e1671cff1c9",
+    "bytes": 96440,
+    "triangles": 5019,
+    "vertices": 5432,
+    "shellTriangles": 0
+  },
+  "shared": false
+}
