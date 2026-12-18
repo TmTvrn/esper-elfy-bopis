@@ -3,6 +3,27 @@ import flatbuild as FB
 SERIF={'font':'Caladea','fallback':['Liberation Serif']}
 def cyl(out,cx,R,b,band,label,deg=58,**k): return dict(out=out,kind='cyl',cx=cx,R=R,b=b,deg=deg,band=band,label=label,**k)
 J={}
+def drop_below_baseline(arr, frac=0.80):
+    a = (arr[:, :, 3] > 128).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(a, 8)
+    for i in range(1, n):
+        if st[i, 1] > frac * arr.shape[0]:
+            m = cv2.dilate((lab == i).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+            arr[:, :, 3][m] = 0
+    arr[:, :, 3][arr[:, :, 3] < 40] = 0
+    return arr
+
+def drop_edge_bits(arr, frac=0.06):
+    a = (arr[:, :, 3] > 60).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(a, 8)
+    W = arr.shape[1]
+    for i in range(1, n):
+        x, w = st[i, 0], st[i, 2]
+        if x + w < frac * W or x > (1 - frac) * W:
+            m = cv2.dilate((lab == i).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+            arr[:, :, 3][m] = 0
+    return arr
+
 def drop_saturated(arr):
     hsv = cv2.cvtColor(arr[:, :, :3], cv2.COLOR_RGB2HSV)
     arr[:, :, 3][(hsv[:, :, 1] > 110) & (hsv[:, :, 2] > 100)] = 0
@@ -51,7 +72,7 @@ J['retail/fireroot-kiosk']=dict(
  form='tub sleeve (kraft)', flags='tree-with-roots mark: generic, from the master')
 J['retail/rootkind-kiosk']=dict(
  ops=[cyl('face',517,400,20,[318,782],'jar label, unwrapped (Rootkind wordmark over three woodcut icons)',deg=56),
-      dict(out='mark',kind='from',src='face',crop=[4,42,780,196],key=dict(mode='lum',t0=100,t1=150,dark=True,min_area=40,fill=True),label='Rootkind plum wordmark')],
+      cyl('mark',517,400,20,[348,528],'Rootkind plum wordmark (own 62 deg unwrap, band 348-528, so the R swash is whole; icon tops below the baseline dropped)',deg=62,key=dict(mode='lum',t0=100,t1=150,dark=True,min_area=40,fill=False),post=drop_below_baseline,post_note='components whose top lies below the wordmark baseline (the root icon tendrils) dropped')],
  type=T('rootkind',[dict(text='Rootkind',size=120,weight=700,fill='#6b1238',**SERIF),dict(text='Dip',size=40,weight=400,tracking=0.3,case='upper',fill='#d9573f',**SERIF)],
    badge=dict(shape='rect',fill='#efe4cc',stroke='#6b1238',stroke_width=3,rx=8),notes='Sculpted plum serif stands in for the soft display wordmark; product line from the queue title.'),
  flat=dict(template='label',args=['--w',314,'--h',58,'--dia',100],span_deg=112,copy='Savory dip for curled crisps. Dip halfway, turn the crisp, then dip again.',size_line='Provisional size: jar 100 mm across, label 58 mm tall (game mm)',ink='#6b1238',paper='#efe4cc'),
@@ -67,7 +88,7 @@ J['retail/nutricoven-embercup']=dict(
  ops=[cyl('face',550,237,22,[428,866],'everyday tin wrap, unwrapped (EMBERCUP, Spiced cocoa, pot symbol)'),
       cyl('face-2',1092,236,22,[212,852],'tall gift tin wrap, unwrapped (steam motif)'),
       dict(out='face-3',kind='ellipse',box=[313,305,789,425],label='everyday tin lid top with three copper curls (not rectified)'),
-      dict(out='mark',kind='from',src='face',crop=[40,30,440,140],key=dict(mode='lum',t0=120,t1=170,min_area=20),label='EMBERCUP / Spiced cocoa')],
+      cyl('mark',550,237,22,[470,558],'EMBERCUP / Spiced cocoa (own 66 deg unwrap so the final a of cocoa is whole)',deg=66,key=dict(mode='lum',t0=120,t1=170,min_area=12),post=drop_edge_bits,post_note='ornament bits at the far left and right dropped')],
  type=T('embercup',[dict(text='Embercup',size=100,weight=700,tracking=0.04,case='upper',fill='#f2dcb6',**SERIF),dict(text='Spiced cocoa',size=40,weight=400,tracking=0.2,case='as-is',fill='#e9b07a',**SERIF)],
    badge=dict(shape='rect',fill='#4a1c16',stroke='#c99a52',stroke_width=3,rx=8),notes='Cream serif capitals over a spaced serif line, as on both tins.'),
  flat=dict(template='label',args=['--w',298,'--h',87,'--dia',95],span_deg=116,copy="Spiced cocoa for a stargazing family's pantry. Stir a spoonful into a warm mug.",size_line='Provisional size: tin 95 mm across, wrap 87 mm tall (game mm)',ink='#f2dcb6',paper='#5a2418'),

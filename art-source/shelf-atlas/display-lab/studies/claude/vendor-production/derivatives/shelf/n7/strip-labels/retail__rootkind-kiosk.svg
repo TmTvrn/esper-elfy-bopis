@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="225.19mm" height="40mm" viewBox="0 0 225.19 40">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="226.00mm" height="40mm" viewBox="0 0 226.00 40">
 <title>Rootkind shelf-strip label (provisional 40 mm strip)</title>
-<rect id="strip" x="0" y="0" width="225.19" height="40" fill="#fbf6ec"/>
-<image id="logo" href="../../../faces/retail__rootkind-kiosk/mark.png" xlink:href="../../../faces/retail__rootkind-kiosk/mark.png" x="2.50" y="0.25" width="195.28" height="38.75" preserveAspectRatio="none"/>
-<text id="descriptor" x="201.78" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#4a4650">DIP</text>
+<rect id="strip" x="0" y="0" width="226.00" height="40" fill="#fbf6ec"/>
+<image id="logo" href="../../../faces/retail__rootkind-kiosk/mark.png" xlink:href="../../../faces/retail__rootkind-kiosk/mark.png" x="1.56" y="0.06" width="197.51" height="39.64" preserveAspectRatio="none"/>
+<text id="descriptor" x="202.60" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#4a4650">DIP</text>
 </svg>

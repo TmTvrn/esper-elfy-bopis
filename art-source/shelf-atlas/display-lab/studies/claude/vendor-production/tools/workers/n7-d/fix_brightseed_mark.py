@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Re-extract only the Brightseed mark (the 58 deg face unwrap clipped the final D); face and flats stay as they are.
+"""Re-extract only a job's mark with its own wider unwrap (Brightseed: the 58 deg face unwrap clipped the final D;
+Rootkind: the R swash; Embercup: the final a of cocoa); face and flats stay as they are.
 
-Run: VP_MASTERS=<checkout of codex/vendor-production> VP_QUEUE=<queue.json> python tools/workers/n7-d/fix_brightseed_mark.py
+Run: VP_MASTERS=<checkout of codex/vendor-production> VP_QUEUE=<queue.json> python tools/workers/n7-d/fix_brightseed_mark.py [job-id]
 """
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *
 import flatbuild as FB
 from jobs import J
-job = 'retail/wildcell-brightseed'
+job = sys.argv[1] if len(sys.argv) > 1 else 'retail/wildcell-brightseed'
 c = J[job]
 ops = [o for o in c['ops'] if o['out'] in ('face', 'mark')]
 # rebuild only the mark: run do_job on the mark op alone, but proof needs face, so pass the face op as a no-op read
