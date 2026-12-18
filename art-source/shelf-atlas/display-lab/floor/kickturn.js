@@ -28,7 +28,7 @@ function frieze(){
   shell.add(merge('Kickturn lip',parts,31),art)
   shell.name='Kickturn bank'
   shell.position.set(1512,2891,184)
-  return shell
+  return {shell,ink:art.material}
 }
 
 function upperRail(){
@@ -82,17 +82,17 @@ function slider(){
 }
 
 export function kickturn(){
-  const root=new Group(),wall=frieze(),rail=upperRail(),joint=slider()
+  const root=new Group(),{shell,ink}=frieze(),rail=upperRail(),joint=slider()
   root.name='Zoomkin corner'
   root.position.set(bank.x,bank.y,bank.z)
   root.rotation.y=bank.yaw
   root.scale.setScalar(.001)
-  root.add(wall,rail.root,joint.rod)
+  root.add(shell,rail.root,joint.rod)
   function pose(lean,t){
-    wall.rotation.z=.092-.164*lean
+    shell.rotation.z=.092-.164*lean
     rail.pose(lean,t)
     joint.reach(rail.root)
   }
   pose(0,0)
-  return {root,pose}
+  return {root,pose,ink}
 }

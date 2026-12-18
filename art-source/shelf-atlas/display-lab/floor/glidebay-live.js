@@ -34,7 +34,7 @@ const samples=turn=>[
 ]
 export default function glidebay(context){
   const {scene,track}=context,turn=kickturn()
-  const draw=sampleRack(context,{name:feature.stop.name,bank,packs,stock,samples:samples(turn.pose)})
+  const draw=sampleRack(context,{name:feature.stop.name,bank,packs,stock,samples:samples(turn)})
   // Keep the upper rail visible from the cross aisle even when the
   // small shelf mechanisms are too far away to show.
   scene.add(turn.root)

@@ -76,6 +76,10 @@ test('the backdrop stays inside the outer wall and behind the rail, skater and a
   const {slot,get,tick}=setup(),rail=get('Orbit League upper track')
   const screen=get('Kickturn bank'),light=get('Kickturn chase')
   const rider=get('Zoomkin lift'),nameplate=get('zoom badge')
+  const inset=get('Kickturn inset')
+  assert.equal(inset.material,get('kickturn').material)
+  assert(box(inset).max.y<box(nameplate).min.y-.016)
+  assert.equal(inset.geometry.parameters.width,2*inset.geometry.parameters.height)
   const v=new Vector3(),m=new Matrix4(),lamps=new Box3()
   const stage=[]
   sportsWall.build({box(){},put(){},ball(){},logo(){},label(){},art(){},
@@ -109,7 +113,7 @@ test('the backdrop stays inside the outer wall and behind the rail, skater and a
     }
     assert(lamps.min.y>2.012&&lamps.max.y<3.79&&lamps.min.z>.316)
     assert(lamps.max.z<rear&&b.max.z<rear)
-    assert(c.min.z>box(nameplate).max.z&&c.max.z<bank.front)
+    assert(c.min.z>box(nameplate).max.z&&c.min.z>box(inset).max.z+.007&&c.max.z<bank.front)
     assert(c.min.y>box(get('Pad reflections')).max.y+.016&&c.max.y<.847)
     assert(c.min.x>trials[2].u-trials[2].w/2+.01&&c.max.x<trials[2].u+trials[2].w/2-.01)
   }
