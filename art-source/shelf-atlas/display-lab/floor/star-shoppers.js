@@ -138,12 +138,6 @@ function driver(g,coat,skin,reach=false){
   }
 }
 
-function eye(g,x,y,z,w,h,color=ink){
-  part(g,bulb,color,x,y,z,w,h,3)
-  part(g,button,white,x-w*.27,y+h*.37,z+2.7,w*.31,w*.32,.88)
-  part(g,button,aqua,x+w*.28,y-h*.4,z+2.7,w*.16,w*.16,.6)
-}
-
 // Pellune's hearing organs are open loops. Each holds a loose soundstone
 // through the narrow axis of its sail. The two sizes catch different notes.
 function soundSail(head,s){

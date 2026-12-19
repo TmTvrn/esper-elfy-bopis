@@ -4,7 +4,6 @@ export const STEP=5.4, half=1.35, radius=3.4, sideX=9.05
 const cx=5.65, cz=21.1
 const straight=cz-6, bendEnd=straight+radius*Math.PI/2
 export const run=bendEnd+cx-2
-export const grade=STEP/run
 // A constant rise along the centreline makes the shortest route on the
 // inside of the bend much steeper. Measure rise along the inner edge.
 export const maxGrade=STEP/(run-half*Math.PI/2)
