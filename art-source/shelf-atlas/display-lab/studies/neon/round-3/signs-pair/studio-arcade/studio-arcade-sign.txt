@@ -8,6 +8,7 @@ Author role: Antigravity · Neon (Round-3 Original Dimensional Signs Worker — 
 
 Files in this study
 - studio-arcade-plate.jpg     — Raw unmodified sculptural marquee backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 429,767 bytes, SHA-256: 6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613)
+  Superseded by: e9d3f43f81e64800c0e05f4b794279ea727acf16aacfbb02f25ceede79a490ca (JPEGmini canonical, decision 6)
 - studio-arcade-sign.svg      — Master editable vector composite (live <text id="sign-title"> over linked emblem plate)
 - studio-arcade-preview.png   — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
 - studio-arcade-sign.txt      — This provenance, scale/angle spec, palette, local-life compliance & accessibility record
@@ -22,6 +23,7 @@ Generation provenance & resolution honesty (per docs/production.html)
 - Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "studio_arcade_plate"`).
 - Native resolution: 1344 x 756 px (16:9, 300 DPI).
 - Raw file integrity: SHA-256 `6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613` (byte-identical to raw `generate_image` output).
+  Superseded by: e9d3f43f81e64800c0e05f4b794279ea727acf16aacfbb02f25ceede79a490ca (JPEGmini canonical, decision 6)
 - Zero artificial upscaling: `studio-arcade-plate.jpg` and `studio-arcade-preview.png` are preserved strictly at native 1344 x 756 resolution. If a native 2K plate is later supplied, drop it in and update `width`/`height`/`viewBox` in `studio-arcade-sign.svg` without altering the live typography hierarchy.
 - Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 127, 127, 127), zero perspective skew, zero cast shadows on the gray ground.
 - Verbatim generation prompt (exact string passed to `generate_image`):

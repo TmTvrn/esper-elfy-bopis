@@ -5,8 +5,8 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split
 Aspect Ratio: 16:9
 Native Dimensions: 1344 x 756
 Format: JPEG (RGB)
-File Size Bytes: 560057
-SHA-256: 941a283c45cb7b6f0026194168e3624dce8bb2a10e8ed2f7877839d6cd349893
+File Size Bytes: 185191
+SHA-256: 642355bb776cb2ffa84d1bfcc7eba9a40d6974967502c165591d0b4ae39dabd6
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg

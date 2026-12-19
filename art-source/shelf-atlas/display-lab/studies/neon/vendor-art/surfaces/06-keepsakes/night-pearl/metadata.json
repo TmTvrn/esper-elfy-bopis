@@ -11,8 +11,8 @@
   "native_format": "JPEG",
   "pixel_width": 1024,
   "pixel_height": 1024,
-  "file_bytes": 865014,
-  "output_sha256": "70d35e4ad84ab58a1260f3334925b8d3f18dce44718f9cfd714800f9f9286387",
+  "file_bytes": 225368,
+  "output_sha256": "4e4edefac73af1cb048670a9a7037ead08b11151bf29b1939fc41c6c400d5dc5",
   "input_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/02-mab-coral-enamel/02-mab-coral-enamel_master.png",
   "input_sha256": "39091c88d01621b07836422d549ce6931024ba8ee47b4b22f536bbb5c06c014f",
   "input_bytes": 1609409,
@@ -21,5 +21,5 @@
   "tool": "generate_image",
   "model": "Nano Banana 3",
   "host_aspect_note": null,
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nAn eccentric enamel brooch in the shape of two offset ivory crescent jaws holding a single glossy black pearl, inspired by Mab\u2019s own grin. Fine carmine shadows, strong white teeth with distinct spacing and a small gold hinge. Keep the whole silhouette inside a centered 78 percent circle surrounded by dark red velvet.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nAn eccentric enamel brooch in the shape of two offset ivory crescent jaws holding a single glossy black pearl, inspired by Mab’s own grin. Fine carmine shadows, strong white teeth with distinct spacing and a small gold hinge. Keep the whole silhouette inside a centered 78 percent circle surrounded by dark red velvet.\n\nAspect 1:1."
 }

@@ -6,7 +6,7 @@ Aspect Ratio: 3:4
 Dimensions: 864x1152
 Format: JPEG
 Bytes: 640288
-SHA-256: 6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3
+SHA-256: 7652a77eccd498460de6e8aab92f82e6ee2f95e9a090ee30f11b42d4e1357b18
 
 Input References (3 of 4 listed; omitted gunkworks-scene.png web mockup to stay within 3-image cap and avoid website UI artifacts; gloop-lab.webp converted read-only to /tmp/ref_gloop-lab.png):
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png

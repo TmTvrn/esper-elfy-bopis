@@ -3,7 +3,7 @@
   "lane": 2,
   "slug": "star-key",
   "parent": "original/riftwick",
-  "application": "Riftwick \u00b7 key",
+  "application": "Riftwick · key",
   "requested_aspect": "1:1",
   "submitted_aspect_ratio": "1:1",
   "native_master_file": "star-key.jpg",
@@ -11,8 +11,8 @@
   "native_format": "JPEG",
   "pixel_width": 1024,
   "pixel_height": 1024,
-  "file_bytes": 416020,
-  "output_sha256": "156c8abb2c5697a88086cb07de0fee543a95e93287c819873df081d63db63a6f",
+  "file_bytes": 168748,
+  "output_sha256": "14d07d8a0819065f6a383571022c06d2d5e2d5cbecf71c6398bf82a364c1c6a0",
   "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/workshop/riftwick.png",
   "input_sha256": "5ec4d0ca764c8ba4eb46636b71147706c76cbaf879ab5e241266536d266528aa",
   "input_bytes": 2045129,
@@ -21,5 +21,5 @@
   "tool": "generate_image",
   "model": "Nano Banana 3",
   "host_aspect_note": null,
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nStudy the open four-pointed star in Riftwick\u2019s gold key and its unusual asymmetric stepping teeth. Render that exact single golden tool, turned on a diagonal. Include the little barrel collar just below the star. Isolated collectible medallion art in the central 76 percent of the canvas, dark plum ink ground to all four edges. No scenery or character. Use the blue slate, enamel and satin metal language of the original. No cast shadow outside the motif.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nStudy the open four-pointed star in Riftwick’s gold key and its unusual asymmetric stepping teeth. Render that exact single golden tool, turned on a diagonal. Include the little barrel collar just below the star. Isolated collectible medallion art in the central 76 percent of the canvas, dark plum ink ground to all four edges. No scenery or character. Use the blue slate, enamel and satin metal language of the original. No cast shadow outside the motif.\n\nAspect 1:1."
 }

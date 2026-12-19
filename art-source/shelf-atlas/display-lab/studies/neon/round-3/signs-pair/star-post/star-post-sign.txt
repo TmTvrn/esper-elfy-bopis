@@ -8,6 +8,7 @@ Author role: Antigravity · Neon (Round-3 Original Dimensional Signs Worker — 
 
 Files in this study
 - star-post-plate.jpg         — Raw unmodified sculptural stamped parcel crest backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 453,530 bytes, SHA-256: f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5)
+  Superseded by: 90c5c7e6969d17b4786a7e5391556767e53aa86ebcbdce6cc8ea3696e5f45ed3 (JPEGmini canonical, decision 6)
 - star-post-sign.svg          — Master editable vector composite (live <text id="sign-title"> over linked emblem plate)
 - star-post-preview.png       — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
 - star-post-sign.txt          — This provenance, zero-Earth-animal compliance, scale/angle spec, palette & accessibility record
@@ -25,6 +26,7 @@ Generation provenance & resolution honesty (per docs/production.html)
 - Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "star_post_plate"`).
 - Native resolution: 1344 x 756 px (16:9, 300 DPI).
 - Raw file integrity: SHA-256 `f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5` (byte-identical to raw `generate_image` output).
+  Superseded by: 90c5c7e6969d17b4786a7e5391556767e53aa86ebcbdce6cc8ea3696e5f45ed3 (JPEGmini canonical, decision 6)
 - Zero artificial upscaling: `star-post-plate.jpg` and `star-post-preview.png` are preserved strictly at native 1344 x 756 resolution. If a native 2K plate is later supplied, drop it in and update `width`/`height`/`viewBox` in `star-post-sign.svg` without altering the live typography hierarchy.
 - Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 129, 129, 129), zero perspective skew, zero cast shadows on the gray ground.
 - Verbatim generation prompt (exact string passed to `generate_image`):
