@@ -1,0 +1,93 @@
+eye_mode	eye_x	eye_y	eye_z	yaw_rad	pitch_rad	aim_err_deg	probe_kind	row	col	intended_sku	intended_name	target_x	target_y	target_z	visible_hud	basket_item	basket_price	undo	classification
+standing	-9.19	1.65	13.322	1.5708	-0.4652	0.05	pack_center	top	0	cookies	Quantum Cookies	-10.202	1.141	13.3215	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.5708	-0.5582	0.03	ticket_center	top	0	cookies	Quantum Cookies	-10.171	1.037	13.3215	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	WRONG_PURCHASE(Chromabyte)
+standing	-9.19	1.65	13.322	1.5191	-0.5582	0.05	price_center	top	0	cookies	Quantum Cookies	-10.171	1.037	13.2721	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	WRONG_PURCHASE(Chromabyte)
+standing	-9.19	1.65	13.322	1.5026	-0.5582	0.1	ticket_right_edge	top	0	cookies	Quantum Cookies	-10.171	1.037	13.2535	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	WRONG_PURCHASE(Chromabyte)
+standing	-9.19	1.65	13.322	1.6389	-0.5562	0.08	ticket_left_edge	top	0	cookies	Quantum Cookies	-10.171	1.037	13.3895	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	WRONG_PURCHASE(Chromabyte)
+standing	-9.19	1.65	13.322	1.4157	-0.449	0.03	pack_center	top	1	ribbons	Licoria	-10.211	1.1515	13.1625	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.4086	-0.5541	0.1	ticket_center	top	1	ribbons	Licoria	-10.171	1.037	13.1625	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	WRONG_PURCHASE(Void Snacks · Wedges)
+standing	-9.19	1.65	13.322	1.3616	-0.5481	0.05	price_center	top	1	ribbons	Licoria	-10.171	1.037	13.1131	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	WRONG_PURCHASE(Void Snacks · Wedges)
+standing	-9.19	1.65	13.322	1.3428	-0.546	0.04	ticket_right_edge	top	1	ribbons	Licoria	-10.171	1.037	13.0945	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	WRONG_PURCHASE(Void Snacks · Wedges)
+standing	-9.19	1.65	13.322	1.4791	-0.5582	0.12	ticket_left_edge	top	1	ribbons	Licoria	-10.171	1.037	13.2305	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	WRONG_PURCHASE(Void Snacks · Wedges)
+standing	-9.19	1.65	13.322	1.2653	-0.4349	0.1	pack_center	top	2	rings	Void Snacks · Rings	-10.202	1.155	13.0035	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.2559	-0.5359	0.06	ticket_center	top	2	rings	Void Snacks · Rings	-10.171	1.037	13.0035	Take Mintkind  ·  $2	Mintkind	$2	PASS	WRONG_PURCHASE(Mintkind)
+standing	-9.19	1.65	13.322	1.2136	-0.5299	0.1	price_center	top	2	rings	Void Snacks · Rings	-10.171	1.037	12.9541	Take Mintkind  ·  $2	Mintkind	$2	PASS	WRONG_PURCHASE(Mintkind)
+standing	-9.19	1.65	13.322	1.1948	-0.5279	0.08	ticket_right_edge	top	2	rings	Void Snacks · Rings	-10.171	1.037	12.9355	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.3217	-0.544	0.06	ticket_left_edge	top	2	rings	Void Snacks · Rings	-10.171	1.037	13.0715	Take Mintkind  ·  $2	Mintkind	$2	PASS	WRONG_PURCHASE(Mintkind)
+standing	-9.19	1.65	13.322	1.1313	-0.4207	0.08	pack_center	top	3	solar	Solarchew	-10.208	1.1455	12.8445	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.1172	-0.5117	0.03	ticket_center	top	3	solar	Solarchew	-10.171	1.037	12.8445	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.0773	-0.5036	0.04	price_center	top	3	solar	Solarchew	-10.171	1.037	12.7951	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.0632	-0.4996	0.02	ticket_right_edge	top	3	solar	Solarchew	-10.171	1.037	12.7765	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.176	-0.5238	0.06	ticket_left_edge	top	3	solar	Solarchew	-10.171	1.037	12.9125	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.5708	-0.6431	0.04	pack_center	bottom	0	crisps	Chromabyte	-10.202	0.8925	13.3215	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.5708	-0.7219	0.08	ticket_center	bottom	0	crisps	Chromabyte	-10.171	0.784	13.3215	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.5191	-0.7239	0.09	price_center	bottom	0	crisps	Chromabyte	-10.171	0.784	13.2721	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.5003	-0.7219	0.05	ticket_right_edge	bottom	0	crisps	Chromabyte	-10.171	0.784	13.2535	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.6413	-0.7219	0.1	ticket_left_edge	bottom	0	crisps	Chromabyte	-10.171	0.784	13.3895	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.4133	-0.6309	0.07	pack_center	bottom	1	wedges	Void Snacks · Wedges	-10.202	0.902	13.1625	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.411	-0.7158	0.1	ticket_center	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.1625	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.3593	-0.7118	0.1	price_center	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.1131	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.3428	-0.7118	0.09	ticket_right_edge	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.0945	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.4791	-0.7199	0.1	ticket_left_edge	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.2305	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.2747	-0.6127	0.02	pack_center	bottom	2	mints	Mintkind	-10.234	0.882	13.0035	Take Mintkind  ·  $2	Mintkind	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.2559	-0.6996	0.09	ticket_center	bottom	2	mints	Mintkind	-10.171	0.784	13.0035	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.2112	-0.6895	0.08	price_center	bottom	2	mints	Mintkind	-10.171	0.784	12.9541	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.1971	-0.6895	0.15	ticket_right_edge	bottom	2	mints	Mintkind	-10.171	0.784	12.9355	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.3193	-0.7057	0.14	ticket_left_edge	bottom	2	mints	Mintkind	-10.171	0.784	13.0715	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.1313	-0.5905	0.11	pack_center	bottom	3	moons	Void Snacks · Crescents	-10.202	0.902	12.8445	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.1172	-0.6714	0.04	ticket_center	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.8445	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.0773	-0.6592	0.11	price_center	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.7951	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+standing	-9.19	1.65	13.322	1.0632	-0.6572	0.01	ticket_right_edge	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.7765	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.176	-0.6835	0.04	ticket_left_edge	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.9125	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.4885	-0.5582	0.08	shared_seam	top	0-1	cookies|ribbons	Quantum Cookies | Licoria	-10.171	1.037	13.242	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	BOUGHT(Void Snacks · Wedges)
+standing	-9.19	1.65	13.322	1.3334	-0.546	0.1	shared_seam	top	1-2	ribbons|rings	Licoria | Void Snacks · Rings	-10.171	1.037	13.083	Take Mintkind  ·  $2	Mintkind	$2	PASS	BOUGHT(Mintkind)
+standing	-9.19	1.65	13.322	1.1854	-0.5238	0.06	shared_seam	top	2-3	rings|solar	Void Snacks · Rings | Solarchew	-10.171	1.037	12.924	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	BOUGHT(Void Snacks · Crescents)
+standing	-9.19	1.65	13.322	1.4885	-0.7219	0.05	shared_seam	bottom	0-1	crisps|wedges	Chromabyte | Void Snacks · Wedges	-10.171	0.784	13.242	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.3311	-0.7098	0.06	shared_seam	bottom	1-2	wedges|mints	Void Snacks · Wedges | Mintkind	-10.171	0.784	13.083	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+standing	-9.19	1.65	13.322	1.1854	-0.6855	0.01	shared_seam	bottom	2-3	mints|moons	Mintkind | Void Snacks · Crescents	-10.171	0.784	12.924	(none — #study hidden)	MISS	—	n/a	HARMLESS_MISS
+cart	-9.19	0.95	13.322	1.5708	0.1876	0.07	pack_center	top	0	cookies	Quantum Cookies	-10.202	1.141	13.3215	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5708	0.0885	0.03	ticket_center	top	0	cookies	Quantum Cookies	-10.171	1.037	13.3215	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5191	0.0885	0.05	price_center	top	0	cookies	Quantum Cookies	-10.171	1.037	13.2721	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5026	0.0865	0.13	ticket_right_edge	top	0	cookies	Quantum Cookies	-10.171	1.037	13.2535	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.6389	0.0885	0.04	ticket_left_edge	top	0	cookies	Quantum Cookies	-10.171	1.037	13.3895	Take Quantum Cookies  ·  $3	Quantum Cookies	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4157	0.1936	0.06	pack_center	top	1	ribbons	Licoria	-10.211	1.1515	13.1625	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4086	0.0865	0.07	ticket_center	top	1	ribbons	Licoria	-10.171	1.037	13.1625	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.3616	0.0865	0.04	price_center	top	1	ribbons	Licoria	-10.171	1.037	13.1131	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.3428	0.0865	0.02	ticket_right_edge	top	1	ribbons	Licoria	-10.171	1.037	13.0945	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4791	0.0885	0.08	ticket_left_edge	top	1	ribbons	Licoria	-10.171	1.037	13.2305	Take Licoria  ·  $2	Licoria	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2653	0.1896	0.08	pack_center	top	2	rings	Void Snacks · Rings	-10.202	1.155	13.0035	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2559	0.0845	0.06	ticket_center	top	2	rings	Void Snacks · Rings	-10.171	1.037	13.0035	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2136	0.0825	0.09	price_center	top	2	rings	Void Snacks · Rings	-10.171	1.037	12.9541	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1948	0.0825	0.04	ticket_right_edge	top	2	rings	Void Snacks · Rings	-10.171	1.037	12.9355	Take Solarchew  ·  $2	Solarchew	$2	PASS	WRONG_PURCHASE(Solarchew)
+cart	-9.19	0.95	13.322	1.3193	0.0865	0.09	ticket_left_edge	top	2	rings	Void Snacks · Rings	-10.171	1.037	13.0715	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1337	0.1714	0.1	pack_center	top	3	solar	Solarchew	-10.208	1.1455	12.8445	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1172	0.0805	0.06	ticket_center	top	3	solar	Solarchew	-10.171	1.037	12.8445	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.0773	0.0784	0.04	price_center	top	3	solar	Solarchew	-10.171	1.037	12.7951	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.0632	0.0764	0.05	ticket_right_edge	top	3	solar	Solarchew	-10.171	1.037	12.7765	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.176	0.0825	0.06	ticket_left_edge	top	3	solar	Solarchew	-10.171	1.037	12.9125	Take Solarchew  ·  $2	Solarchew	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5708	-0.057	0.03	pack_center	bottom	0	crisps	Chromabyte	-10.202	0.8925	13.3215	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5708	-0.1681	0.04	ticket_center	bottom	0	crisps	Chromabyte	-10.171	0.784	13.3215	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5191	-0.1681	0.06	price_center	bottom	0	crisps	Chromabyte	-10.171	0.784	13.2721	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.5003	-0.1661	0.08	ticket_right_edge	bottom	0	crisps	Chromabyte	-10.171	0.784	13.2535	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.6413	-0.1681	0.11	ticket_left_edge	bottom	0	crisps	Chromabyte	-10.171	0.784	13.3895	Take Chromabyte  ·  $3	Chromabyte	$3	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4133	-0.0469	0.06	pack_center	bottom	1	wedges	Void Snacks · Wedges	-10.202	0.902	13.1625	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.411	-0.1641	0.11	ticket_center	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.1625	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.3593	-0.1641	0.1	price_center	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.1131	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.3428	-0.1641	0.04	ticket_right_edge	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.0945	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4791	-0.1661	0.09	ticket_left_edge	bottom	1	wedges	Void Snacks · Wedges	-10.171	0.784	13.2305	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2747	-0.063	0.05	pack_center	bottom	2	mints	Mintkind	-10.234	0.882	13.0035	Take Mintkind  ·  $2	Mintkind	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2559	-0.16	0.06	ticket_center	bottom	2	mints	Mintkind	-10.171	0.784	13.0035	Take Mintkind  ·  $2	Mintkind	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.2112	-0.156	0.08	price_center	bottom	2	mints	Mintkind	-10.171	0.784	12.9541	Take Mintkind  ·  $2	Mintkind	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1971	-0.156	0.1	ticket_right_edge	bottom	2	mints	Mintkind	-10.171	0.784	12.9355	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	WRONG_PURCHASE(Void Snacks · Crescents)
+cart	-9.19	0.95	13.322	1.3193	-0.1641	0.12	ticket_left_edge	bottom	2	mints	Mintkind	-10.171	0.784	13.0715	Take Mintkind  ·  $2	Mintkind	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1313	-0.0428	0.08	pack_center	bottom	3	moons	Void Snacks · Crescents	-10.202	0.902	12.8445	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.1172	-0.1499	0.07	ticket_center	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.8445	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.0773	-0.1479	0.04	price_center	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.7951	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.0632	-0.1479	0.06	ticket_right_edge	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.7765	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.176	-0.154	0.06	ticket_left_edge	bottom	3	moons	Void Snacks · Crescents	-10.171	0.784	12.9125	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	CORRECT
+cart	-9.19	0.95	13.322	1.4885	0.0885	0.05	shared_seam	top	0-1	cookies|ribbons	Quantum Cookies | Licoria	-10.171	1.037	13.242	Take Licoria  ·  $2	Licoria	$2	PASS	BOUGHT(Licoria)
+cart	-9.19	0.95	13.322	1.3334	0.0845	0.12	shared_seam	top	1-2	ribbons|rings	Licoria | Void Snacks · Rings	-10.171	1.037	13.083	Take Void Snacks · Rings  ·  $2	Void Snacks · Rings	$2	PASS	BOUGHT(Void Snacks · Rings)
+cart	-9.19	0.95	13.322	1.1854	0.0825	0.03	shared_seam	top	2-3	rings|solar	Void Snacks · Rings | Solarchew	-10.171	1.037	12.924	Take Solarchew  ·  $2	Solarchew	$2	PASS	BOUGHT(Solarchew)
+cart	-9.19	0.95	13.322	1.4885	-0.1661	0.08	shared_seam	bottom	0-1	crisps|wedges	Chromabyte | Void Snacks · Wedges	-10.171	0.784	13.242	Take Void Snacks · Wedges  ·  $2	Void Snacks · Wedges	$2	PASS	BOUGHT(Void Snacks · Wedges)
+cart	-9.19	0.95	13.322	1.3311	-0.1641	0.08	shared_seam	bottom	1-2	wedges|mints	Void Snacks · Wedges | Mintkind	-10.171	0.784	13.083	Take Mintkind  ·  $2	Mintkind	$2	PASS	BOUGHT(Mintkind)
+cart	-9.19	0.95	13.322	1.1854	-0.156	0.03	shared_seam	bottom	2-3	mints|moons	Mintkind | Void Snacks · Crescents	-10.171	0.784	12.924	Take Void Snacks · Crescents  ·  $2	Void Snacks · Crescents	$2	PASS	BOUGHT(Void Snacks · Crescents)
