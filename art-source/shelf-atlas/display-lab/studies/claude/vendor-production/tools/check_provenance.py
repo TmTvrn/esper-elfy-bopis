@@ -15,8 +15,8 @@ Usage (from anywhere; read-only except for --out):
      path-like tool.argv entries.
    A reference with a commit is checked with `git cat-file -e <commit>:<path>`. One without a
    commit is checked at --ref, then in the working tree, where it is reported as "uncommitted".
-   With a sha256 and without --no-sha, the blob is hashed; for Git LFS pointers the pointer's
-   oid is compared.
+   With a sha256 and without --no-sha, the blob (at a commit or in the working tree) is hashed; for
+   unhydrated Git LFS pointers the pointer oid is compared.
    Reported as unresolvable: scratch or absolute paths outside the repo, unknown commits and
    missing paths.
 The report is Markdown, with totals first, then every problem and the per-area scratch counts.
@@ -58,15 +58,20 @@ def obj_exists(commit, path):
     return _exists[k]
 
 
-def blob_sha(commit, path):
-    r = git('cat-file', '-p', f'{commit}:{path}', binary=True)
-    if r.returncode:
-        return None
-    data = r.stdout
+def content_sha(data):
+    """Content identity of a blob or file: a Git LFS pointer stands for its recorded oid; any other bytes,
+    including a hydrated download, are hashed, so damaged or truncated bytes still show as a mismatch."""
     if data.startswith(b'version https://git-lfs'):
         m = re.search(rb'oid sha256:([0-9a-f]{64})', data)
         return m.group(1).decode() if m else None
     return hashlib.sha256(data).hexdigest()
+
+
+def blob_sha(commit, path):
+    r = git('cat-file', '-p', f'{commit}:{path}', binary=True)
+    if r.returncode:
+        return None
+    return content_sha(r.stdout)
 
 
 def collect(d, out, where=''):
@@ -167,7 +172,8 @@ def main():
                     status = 'unresolvable: not at ref or in the working tree'
                 if status.startswith(('ok', 'uncommitted')) and r.get('sha256') and not a.no_sha and wt_full:
                     # compare with the working tree, which is what the record describes until it is committed
-                    if hashlib.sha256(open(os.path.join(REPO, wt_full), 'rb').read()).hexdigest() != r['sha256']:
+                    # (an unhydrated LFS pointer is compared by its oid, the same identity the commit branch uses)
+                    if content_sha(open(os.path.join(REPO, wt_full), 'rb').read()) != r['sha256']:
                         status = 'sha256 mismatch with the working-tree file (record is stale or the file was re-rendered)'
             res[status.split(':')[0]] += 1
             if status != 'ok':
