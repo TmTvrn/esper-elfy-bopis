@@ -29,6 +29,10 @@ The [review record](park/review.md) separates study checks from work that still 
 
 ## Direction from Steven
 
+**[Leave room to breathe](../bopis-floor-plan-revisions.md#leave-room-to-breathe)** · Reserve generous walks and open views between busy biomes. Use the latest panoramas as palette and spatial references. Test a roomier layout if the current footprint feels crowded.
+
+**[Perimeter hover train](../bopis-floor-plan-revisions.md#perimeter-hover-train)** · Steven wants a quiet scenic ride circling the park and climbing through Station, Loop and Attic. Reserve its path and landings in the first blockout.
+
 | # | Decision | Meaning |
 |---|---|---|
 | 8 | Explore only | Polish the walkable store first. The BOPIS employee slice waits. |

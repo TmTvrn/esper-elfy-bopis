@@ -5,7 +5,7 @@ const cream='#fff4cf',ink='#161736',gold='#ffbf32',berry='#bd2676',aqua='#38ebe4
 const plum='#431472',lime='#c8f70c',purple='#9519be',orange='#ff7927'
 const teal='#045052',mint='#54e9bd',tomato='#ec3830',ivory='#ffebad'
 
-function bins({box,art,label},base,lip,series){
+function bins({box,art,label,logo},base,lip,series,portraits=[]){
   box(0,2.104,.11,9.486,4.164,.21,base)
   box(0,.102,.794,9.51,.204,1.56,ink)
   const deck=(x,y,width,d,c)=>{
@@ -21,7 +21,9 @@ function bins({box,art,label},base,lip,series){
   for(let i=0;i<11;i++){
     const x=(i-5)*w
     box(x,.571,1.189,w-.015,.596,.541,i%2?base:lip)
-    art(series[i%series.length],x,.572,1.464,0,w-.033,.559)
+    const portrait=portraits[i]
+    if(portrait)logo(portrait,x,.572,1.464,w-.033,.559)
+    else art(series[i%series.length],x,.572,1.464,0,w-.033,.559)
     if(!(i%2))box(x,.209,1.582,.167,.071,.012,ivory)
   }
   deck(0,1.012,9.47,1.49,lip)
@@ -31,7 +33,7 @@ function bins({box,art,label},base,lip,series){
 
 function odd(api){
   const {box,put,ball,logo,figure}=api
-  const {deck,tag}=bins(api,plum,berry,['020-03','020-05','020-10','020-12'])
+  const {deck,tag}=bins(api,plum,berry,['020-03','020-05','020-10','020-12'],['Dewcap','Azurecrest','Shellfan','Rippleear','Prismfrill','Turquoisehorn','Orbitgrin','Curlfin','Pricklebud','Reefdrill','Eyebrine'])
   // A burst-open surprise box, its lid tipped over the end, sends a trail
   // of smaller wind-up toys bounding along the risers to the left.
   const x=3.04
@@ -71,7 +73,7 @@ function odd(api){
 
 function vault(api){
   const {box,put,ball,logo,figure,art}=api
-  const {deck,tag}=bins(api,teal,tomato,['043-11','014-01','043-12','014-02'])
+  const {deck,tag}=bins(api,teal,tomato,['043-11','014-01','043-12','014-02'],['Swellcrest','Flamepeel','Bloomdrop','Torchear','Gearclaw','Combkin','Moonwick','HiveTwins','Velvethex','Silverdroplet'])
   // The safe is open. Its giant brass door swings toward the viewer on
   // the left, and a whole row of smaller castings hangs by its header cards.
   const cx=-2.693,cy=2.693
@@ -93,11 +95,17 @@ function vault(api){
   for(const s of [-1,1])for(let i=-2;i<=2;i++)ball(1.717+s*2.632,3.726+.22*i,.566,.105,gold)
   deck(.351,1.238,2.562,1.364,gold)
   figure('twinsprout',.361,1.239,.898,1.969,-.269)
-  // Individual hanging packets. The hook, pressed edges and header frame
-  // leave the sculpt itself exposed through the centre of each pack.
+  // Flat package fronts on the first six pegs. Keep the last column sculpted.
+  const cards=['Glowjoint','Sunpendant','Spiralruff','Featherflare','Prismjaw','Dotwing']
   box(3.138,2.078,.493,2.933,1.972,.236,ink)
   for(let j=0;j<2;j++)for(let i=0;i<4;i++){
     const x=2.084+.704*i,y=1.067+.94*j,c=(i+j)%2?mint:tomato
+    if(i<3){
+      box(x,y+.43,1.31,.654,.85,.056,c)
+      logo(cards[j*3+i],x,y+.43,1.343,.644,.84)
+      ball(x,y+.885,1.31,.072,gold)
+      continue
+    }
     box(x,y+.43,.641,.644,.826,.034,teal)
     box(x,y+.781,.993,.652,.172,.731,c)
     logo('vinyl',x,y+.784,1.371,.527,.149)
@@ -105,7 +113,7 @@ function vault(api){
     for(const s of [-1,1])box(x+s*.308,y+.361,.974,.021,.652,.527,cream)
     box(x,y+.05,.991,.641,.078,.73,c)
     // The end column boxes the two Monster city stars.
-    const id=i===3?(j?'zippermaw':'smoulderjaw'):(i+j)%2?'chalkfiend':'twinsprout'
+    const id=j?'zippermaw':'smoulderjaw'
     figure(id,x,y+.09,1.022,.556,(i-1.5)*.111)
   }
   for(let i=0;i<3;i++){

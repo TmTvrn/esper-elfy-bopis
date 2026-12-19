@@ -6,6 +6,37 @@
 
 ## Team idea log
 
+- [ ] [Monster figurines and toys](esper-elfy-world.md#monster-figurines-and-toys) · Cover the numbers and test at shelf distance. Can a picker distinguish the two Cronen Canines by snout and vest, the Vantas by scythe and swords, and the canine kaiju by jaw, bubbles and bells?
+
+- [ ] [Demon, Marrow and Umbra customers](esper-elfy-world.md#demon-marrow-and-umbra-customers) · Test 097, 109, 110, 138, 141 and 142 as shoppers alongside the Dracos. Check whether their gestures read from across the aisle.
+- [ ] [Vanta and Wrought customers](esper-elfy-world.md#vanta-and-wrought-customers) · Test the gestures for 146, 150, 154, 156 and 160 at aisle distance.
+- [ ] [Wrought, Yulth, Karn and Lithoid customers](esper-elfy-world.md#wrought-yulth-karn-and-lithoid-customers) · Test gestures for 168–172 and check that the two Yulth silhouettes are distinct across the aisle.
+- [ ] [Lithoid, Canine and Bat customers](esper-elfy-world.md#lithoid-canine-and-bat-customers) · Check the rainbow, tail wag and ear movements for 173, 183 and 192 at aisle distance.
+- [ ] [Mycel and Aquatic customers](esper-elfy-world.md#mycel-and-aquatic-customers) · Check the cap dip, two voices, tail curl, sideways turn and rising bubble for 199, 200, 201, 204 and 206 at aisle distance.
+- [ ] [Cephalon and Insectoid customers](esper-elfy-world.md#cephalon-and-insectoid-customers) · Check the tentacle wave for 209 and the timing of the glowing segments and footsteps for 227 at aisle distance.
+
+- [ ] [Draco customers · 073, 074, 078, 079](esper-elfy-world.md#draco-customers) · Try Steven’s clothed non-Earth characters as shoppers. Test browsing, pickup and greetings with room for wings and tails.
+
+- [ ] [Serpent action figures · 068–070](esper-elfy-world.md#serpent-action-figures) · Steven selected all three for figures. Test Venoma, Vez and Serpent Wrought together on the action figure shelf with room for the scythe, cobra hood and twin cannons.
+
+- [ ] [Cronen · 343](esper-elfy-world.md#cronen--pulsating-sac) · Test a giant pulsing sac beyond the goo gatherer, with green reflections in the stream and hanging eyes that watch the aisle.
+
+- [ ] [Lithoid B · 319](esper-elfy-world.md#lithoid-b--crystal-lancer) · Test a wide billboard with the full lance arc, braced stance and extended hand visible.
+
+- [ ] [Desert market](esper-elfy-world.md#desert-market) · Test a shaded low toy demonstration beside the stalls.
+- [ ] [Garden walkway](esper-elfy-world.md#garden-walkway) · Check lava and dining views through two floor panels from a bench and on foot.
+
+- [ ] [Amphitheater](esper-elfy-world.md#amphitheater) · Check stage visibility and room for large visitors.
+- [ ] [Alien arcade](esper-elfy-world.md#alien-arcade) · Compare two cabinet silhouettes and control layouts for different bodies.
+- [ ] [Bar and alien writing](esper-elfy-world.md#bar-and-alien-writing) · Repeat a glyph sequence across stone, neon and a menu.
+- [ ] [Fruit stand](esper-elfy-world.md#fruit-stand) · Test loose merchandise in stepped trays and match a held sample to its bin.
+
+- [ ] [Downstairs dining](esper-elfy-world.md#downstairs-dining) · Test one shared alien table, a clear path to the stairs and a lava fall visible from the seats.
+
+- [ ] [Esper Elfy jungle overlook](esper-elfy-world.md) · Test the forked tower, ice wall and lava river with layered billboards. Check the view from the path and the overlook.
+
+- [ ] [**Billboards for every character · #44**](https://github.com/TmTvrn/esper-elfy-bopis/issues/44) · Use the [packaging brief](bopis-brand-direction.md#billboard-prototypes-for-every-character) for batches of front-facing Nano Banana 3 and ChatGPT Image mockups. Vary packaging and displays, verify native alpha, replace temporary crops and test shelf placement before detailed 3D and final package design.
+
 - [ ] **Small product views** · [Local Astra’s request](https://github.com/TmTvrn/esper-elfy-bopis/issues/31) · Cloud Astra Light · [Shelf proof](../art-source/shelf-atlas/display-lab/studies/astra/products/review-31/README.md) ready for review. Keep 96 px for recognition, allow 192 px for the working parts and give Storm Shoal a dark margin outside its square. Test the shortest tail and Drop Wall’s key on the actual shelf.
 
 [Find work and request review](../coordination/README.md#find-work) · [Performance #12](https://github.com/TmTvrn/esper-elfy-bopis/issues/12) · [Biomes #13](https://github.com/TmTvrn/esper-elfy-bopis/issues/13) · [Checkout #14](https://github.com/TmTvrn/esper-elfy-bopis/issues/14) · [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Product art milestone](https://github.com/TmTvrn/esper-elfy-bopis/milestone/2)
@@ -195,6 +226,53 @@ Everyone working on Wonder Wheel should record new design ideas here when they c
 - [ ] **Ivoryhook** · Steven’s Sofubi `_9c7ac602-28ca-4471-9825-d9e079d7088b.jpg` · [Reference](../art-source/studies/sofubi/Ivoryhook.jpg) · Local Astra proposal · Draw the horned figure’s uncoiled tail on the right half of the card. Curl the sculpted tail around its feet below the pink pincers.
 - [ ] **Frostplate** · Steven’s Sofubi `_d6b82dcf-9535-4244-9a36-ea30884a7a26.jpg` · [Reference](../art-source/studies/sofubi/Frostplate.jpg) · Local Astra proposal · Render six angles of the same armored figure for the two strips flanking the blister. Check that the forked crest and plated tail stay recognizable at thumbnail size.
 
+#### Assorted Sofubi billboards
+
+[Vinyl Vault sheet 01](../art-source/shelf-atlas/display-lab/prints/sofubi-01.webp) · Temporary flat package fronts in Display Lab. Working names follow the peg order from left to right, bottom row first. Keep future batches together until the assortment suggests categories.
+
+- [ ] **Glowjoint** · Steven’s Sofubi `_8f3b00e5-5cc4-427e-8639-3123e3491b91.jpg` · [Reference](../art-source/studies/sofubi/Glowjoint.jpg) · Crop in pixels (left, top, width, height) `162, 68, 696, 908`
+- [ ] **Sunpendant** · Steven’s Sofubi `_c8ddbb65-4595-4f46-8327-f5ac17cf6177.jpg` · [Reference](../art-source/studies/sofubi/Sunpendant.jpg) · Crop in pixels (left, top, width, height) `156, 58, 770, 934`
+- [ ] **Spiralruff** · Steven’s Sofubi `_a62590bf-780a-4729-8c69-57cc794c23f7.jpg` · [Reference](../art-source/studies/sofubi/Spiralruff.jpg) · Crop in pixels (left, top, width, height) `126, 0, 770, 1016`
+- [ ] **Featherflare** · Steven’s Sofubi `_a02b2ab0-a7c1-4db4-984d-380625080454.jpg` · [Reference](../art-source/studies/sofubi/Featherflare.jpg) · Crop in pixels (left, top, width, height) `166, 32, 678, 936`
+- [ ] **Prismjaw** · Steven’s Sofubi `_7432eb17-b94c-4e16-8f5e-ecd32c7d3bc2.jpg` · [Reference](../art-source/studies/sofubi/Prismjaw.jpg) · Crop in pixels (left, top, width, height) `158, 72, 718, 868`
+- [ ] **Dotwing** · Steven’s Sofubi `_64938a09-c641-48c7-8747-b2b6dc0eb143.jpg` · [Reference](../art-source/studies/sofubi/Dotwing.jpg) · Crop in pixels (left, top, width, height) `56, 28, 538, 900`
+
+[Vinyl Vault sheet 02](../art-source/shelf-atlas/display-lab/prints/sofubi-02.webp) · Five figure photos across the lower bins, left to right. The twins share one crop and the silver figure keeps its carton.
+
+- [ ] **Flamepeel** · Steven’s Sofubi `_11e45863-4810-4da6-ba1d-6c131642c2e5.jpg` · [Reference](../art-source/studies/sofubi/Flamepeel.jpg) · Crop in pixels (left, top, width, height) `56, 38, 968, 982`
+- [ ] **Torchear** · Steven’s Sofubi `_c1c92f41-745b-4762-a989-bf8fcb7d75ff.jpg` · [Reference](../art-source/studies/sofubi/Torchear.jpg) · Crop in pixels (left, top, width, height) `94, 4, 862, 1020`
+- [ ] **Combkin** · Steven’s Sofubi `_823b46fa-bd78-4900-b8ed-a9600b371116.jpg` · [Reference](../art-source/studies/sofubi/Combkin.jpg) · Crop in pixels (left, top, width, height) `218, 12, 586, 1012`
+- [ ] **HiveTwins** · Steven’s Sofubi `_ab5cc58a-94ec-4b18-af8d-436105ad2fb4.jpg` · [Reference](../art-source/studies/sofubi/HiveTwins.jpg) · Crop in pixels (left, top, width, height) `12, 0, 1000, 1024`
+- [ ] **Silverdroplet** · Steven’s Sofubi `_e7813d16-56e7-4f09-9e02-c9862c3d2334.jpg` · [Reference](../art-source/studies/sofubi/Silverdroplet.jpg) · Crop in pixels (left, top, width, height) `8, 0, 1016, 1024`
+
+[Vinyl sheet 03](../art-source/shelf-atlas/display-lab/prints/sofubi-03.webp) · Five figure photos across the lower bins, left to right. Rippleear shows both angles and Pricklebud keeps the cactus.
+
+- [ ] **Shellfan** · Steven’s Sofubi `_6e4bda81-5f81-4db6-957f-c989731f48cc.jpg` · [Reference](../art-source/studies/sofubi/Shellfan.jpg) · Crop in pixels (left, top, width, height) `122, 0, 900, 1024`
+- [ ] **Rippleear** · Steven’s Sofubi `_97a14ced-9c9d-4e26-8c52-6d7f7b6be000.jpg` · [Reference](../art-source/studies/sofubi/Rippleear.jpg) · Crop in pixels (left, top, width, height) `0, 0, 1024, 1024`
+- [ ] **Turquoisehorn** · Steven’s Sofubi `_388dc0e2-ee3b-4707-95e1-50a02fba06f3.jpg` · [Reference](../art-source/studies/sofubi/Turquoisehorn.jpg) · Crop in pixels (left, top, width, height) `10, 16, 1006, 1002`
+- [ ] **Curlfin** · Steven’s Sofubi `_88b83cf6-ce79-4bf4-bf9b-e76dbf86d037.jpg` · [Reference](../art-source/studies/sofubi/Curlfin.jpg) · Crop in pixels (left, top, width, height) `162, 40, 844, 984`
+- [ ] **Pricklebud** · Steven’s Sofubi `_b8652297-bad8-43c2-9031-f64e723e88da.jpg` · [Reference](../art-source/studies/sofubi/Pricklebud.jpg) · Crop in pixels (left, top, width, height) `2, 4, 1000, 1020`
+
+[Odd Squad sheet 04](../art-source/shelf-atlas/display-lab/prints/sofubi-04.webp) · Dewcap and Azurecrest at left, Reefdrill and Eyebrine at right.
+
+- [ ] **Dewcap** · Steven’s Sofubi `_6c977dd3-116e-4b78-abf4-96d838cf7719.jpg` · [Reference](../art-source/studies/sofubi/Dewcap.jpg) · Crop in pixels (left, top, width, height) `148, 6, 762, 1012`
+- [ ] **Azurecrest** · Steven’s Sofubi `_e7083950-b0ed-46e2-a19e-bf9b953610fd.jpg` · [Reference](../art-source/studies/sofubi/Azurecrest.jpg) · Crop in pixels (left, top, width, height) `22, 4, 1002, 1020`
+- [ ] **Reefdrill** · Steven’s Sofubi `_2b4f320f-30b0-48dd-8549-d91fcbf81527.jpg` · [Reference](../art-source/studies/sofubi/Reefdrill.jpg) · Crop in pixels (left, top, width, height) `52, 0, 956, 1024`
+- [ ] **Eyebrine** · Steven’s Sofubi `_80b2b921-0680-42d0-9b8b-d45a9e785804.jpg` · [Reference](../art-source/studies/sofubi/Eyebrine.jpg) · Crop in pixels (left, top, width, height) `46, 22, 952, 1002`
+
+[Vinyl Vault sheet 05](../art-source/shelf-atlas/display-lab/prints/sofubi-05.webp) · Three lower bin portraits in left-to-right order.
+
+- [ ] **Gearclaw** · Steven’s Sofubi `_8c07747e-78f9-4475-9ea1-6bd7025920b1.jpg` · [Reference](../art-source/studies/sofubi/Gearclaw.jpg) · Crop in pixels (left, top, width, height) `10, 2, 966, 1022`
+- [ ] **Moonwick** · Steven’s Sofubi `_4661e637-6ea1-4751-9b80-b9bed975e17f.jpg` · [Reference](../art-source/studies/sofubi/Moonwick.jpg) · Crop in pixels (left, top, width, height) `18, 20, 952, 1004`
+- [ ] **Velvethex** · Steven’s Sofubi `_910fa65d-dac4-4082-9681-501e4af5b01b.jpg` · [Reference](../art-source/studies/sofubi/Velvethex.jpg) · Crop in pixels (left, top, width, height) `16, 0, 1008, 1024`
+
+[Sofubi sheet 06](../art-source/shelf-atlas/display-lab/prints/sofubi-06.webp) · Swellcrest and Bloomdrop in Vinyl Vault, Prismfrill and Orbitgrin in Odd Squad.
+
+- [ ] **Swellcrest** · Steven’s Sofubi `_e6d675a5-dfe0-4dc2-b5e2-5c50093f86be.jpg` · [Reference](../art-source/studies/sofubi/Swellcrest.jpg) · Crop in pixels (left, top, width, height) `78, 68, 940, 956`
+- [ ] **Bloomdrop** · Steven’s Sofubi `_8772e375-aa69-4506-be69-64406510be25.jpg` · [Reference](../art-source/studies/sofubi/Bloomdrop.jpg) · Crop in pixels (left, top, width, height) `98, 100, 822, 864`
+- [ ] **Prismfrill** · Steven’s Sofubi `_dc2a145b-a1cc-4448-82bd-a20fde3dfe5c.jpg` · [Reference](../art-source/studies/sofubi/Prismfrill.jpg) · Crop in pixels (left, top, width, height) `0, 0, 1024, 1024`
+- [ ] **Orbitgrin** · Steven’s Sofubi `_6545481d-4a02-40b3-bbd8-12bb1c2289a4.jpg` · [Reference](../art-source/studies/sofubi/Orbitgrin.jpg) · Crop in pixels (left, top, width, height) `116, 32, 906, 968`
+
 #### Cartons and window boxes
 
 - [ ] **Orbit Hare** · Steven’s Sofubi `_3264ad8a-bd10-46bd-bd49-48a5f1771d84.jpg` · [Reference](../art-source/studies/sofubi/Orbit-Hare.jpg) · Local Astra proposal · Carry the blue and rose vortex from the front of the hanging carton to the back. Center the ivory hare against it in both views and reserve a row below for silhouettes of the other figures.
@@ -209,6 +287,62 @@ Everyone working on Wonder Wheel should record new design ideas here when they c
 - [ ] **Hiveguard** · Steven’s Sofubi `_32481708-3165-45d4-9dac-b533a15501ac.jpg` · [Reference](../art-source/studies/sofubi/Hiveguard.jpg) · Local Astra proposal · Put the armored bee on the taller honeycomb riser. Let the silver claws hang over the edge with the copper tubing visible behind them.
 - [ ] **Honeyknuckle** · Steven’s Sofubi `_ab7cfe0f-f96e-4c88-8f2b-9f9843285b1b.jpg` · [Reference](../art-source/studies/sofubi/Honeyknuckle.jpg) · Local Astra proposal · Seat the ivory bee on its striped abdomen one step below Hiveguard. Rest the articulated knuckles on adjacent hexagons.
 - [ ] **Sunbead** · Steven’s Sofubi `alchemyrefiner_alchemymagic_0_bec6f9c5-4267-4573-af48-29d2e17fe925_0.jpg` · [Reference](../art-source/studies/sofubi/Sunbead.jpg) · Local Astra proposal · Welcome shoppers at the end of the shelf with open arms. Give the tall ears and feather extra headroom and repeat the round turquoise pendant on the shelf label.
+
+### Park scenery
+
+**Steven’s direction** · Use these panoramas for colour, scale and the rhythm of walking. Give visitors room to breathe. The locations below are suggestions. A quiet stretch can be complete without merchandise, a character or an interaction.
+
+- [ ] **Moonbell Crossing** · Steven’s [panorama](../art-source/studies/park/Moonbell-Crossing.png) · ChatGPT Image Sep 12, 2026, 04_25_02 PM.png · Cast Parade approach · Lavender sky, pale sand, charcoal and a single turquoise disc. Walk a long level causeway with low edges. Keep the middle of the view empty so the far gate feels far away.
+- [ ] **Bellwater** · Steven’s [panorama](../art-source/studies/park/Bellwater.png) · ChatGPT Image Sep 12, 2026, 05_11_06 PM.png · Clock Garden · Petrol blue, ink and muted brass. Let a broad arcade run beside still water. Space the pendant lights farther apart as the path opens to a pool of reflection.
+- [ ] **Signal Strider** · Steven’s [panorama](../art-source/studies/park/Signal-Strider.png) · ChatGPT Image Sep 12, 2026, 05_14_02 PM.png · Understone exit · Peach sky, oxblood grasses and weathered slate. After the workshop, step onto a wide overlook. Set a few delicate silhouettes far across a low horizon.
+- [ ] **Threadbloom** · Steven’s [panorama](../art-source/studies/park/Threadbloom.png) · ChatGPT Image Sep 12, 2026, 05_17_21 PM.png · Crystal Choir · Dark moss, blush stone and milky glass. Take a slow bend across a reflecting pool. Leave one luminous flower high overhead and the water below it undisturbed.
+- [ ] **Keystone Falls** · Steven’s [panorama](../art-source/studies/park/Keystone-Falls.png) · ChatGPT Image Sep 12, 2026, 05_32_38 PM.png · Falls Terrace · Apricot haze, aubergine cliffs and burgundy trees. Widen the terrace into a clearing. Frame a distant ribbon of white water across an uninterrupted expanse of warm stone.
+- [ ] **Last Departure** · Steven’s [panorama](../art-source/studies/park/Last-Departure.png) · ChatGPT Image Sep 12, 2026, 05_50_01 PM.png · [Perimeter hover train](bopis-floor-plan-revisions.md#perimeter-hover-train), all three floors · Midnight blue and pools of amber. Give the promenade a long vanishing point. A warm alcove off the path offers a place to sit and watch the light recede.
+- [ ] **Mask Market** · Steven’s [panorama](../art-source/studies/park/Mask-Market.png) · ChatGPT Image Sep 12, 2026, 05_57_20 PM.png · Grin Theatre side walk · Smoky violet, charcoal and faded orange canvas. Set the awning to one side of a broad balcony. Leave the opposite side open to layers of mist and distant bridges.
+- [ ] **Bone Ferry** · Steven’s [panorama](../art-source/studies/park/Bone-Ferry.png) · ChatGPT Image Sep 12, 2026, 06_15_23 PM.png · Lavender cavern water and a living ivory hull with rib seats.
+- [ ] **Garnet Hall** · Steven’s [panorama](../art-source/studies/park/Garnet-Hall.png) · ChatGPT Image Sep 12, 2026, 06_22_21 PM.png · Garnet reflections, charcoal bridges and apricot light.
+- [ ] **Sunken Arcade** · Steven’s [panorama](../art-source/studies/park/Sunken-Arcade.png) · ChatGPT Image Sep 12, 2026, 07_02_00 PM.png · [Submerged walk](bopis-floor-plan-revisions.md#sunken-arcade) with teal depths, distant terraces and a proposed lava overlook.
+- [ ] **Lantern Dock** · Steven’s [panorama](../art-source/studies/park/Lantern-Dock.png) · ChatGPT Image Sep 12, 2026, 07_42_28 PM.png · [Waterfront walk](bopis-floor-plan-revisions.md#waterfront-walk) · Lavender mist, persimmons and a lantern skiff.
+- [ ] **Turtle Pavilion** · Steven’s [panorama](../art-source/studies/park/Turtle-Pavilion.png) · ChatGPT Image Sep 12, 2026, 07_50_38 PM.png · [Waterfront walk](bopis-floor-plan-revisions.md#waterfront-walk) · Terracotta paths over black pools, white steam and a giant turtle pouring tea.
+- [ ] **High Viaducts** · Steven’s [panorama](../art-source/studies/park/High-Viaducts.png) · ChatGPT Image Sep 12, 2026, 08_10_27 PM.png · Flat mesas and cliff roads linked by arched bridges.
+- [ ] **Moonlit Basin** · Steven’s [panorama](../art-source/studies/park/Moonlit-Basin.png) · ChatGPT Image Sep 12, 2026, 08_14_22 PM.png · Cobalt sky over plum ledges and jade water.
+- [ ] **Seedhead Valley** · Steven’s [panorama](../art-source/studies/park/Seedhead-Valley.png) · ChatGPT Image Sep 12, 2026, 08_17_55 PM.png · Cream seedheads held in branching teal cups.
+- [ ] **Rain Garden** · Steven’s [panorama](../art-source/studies/park/Rain-Garden.png) · ChatGPT Image Sep 12, 2026, 08_19_16 PM.png · Moss pools under hanging red roots and strings of droplets.
+- [ ] **Coral Cafe** · Steven’s [panorama](../art-source/studies/park/Coral-Cafe.png) · ChatGPT Image Sep 12, 2026, 08_25_01 PM.png · Peach awnings over turquoise shallows and lavender open water.
+- [ ] **Moon Court** · Steven’s [panorama](../art-source/studies/park/Moon-Court.png) · ChatGPT Image Sep 12, 2026, 08_27_20 PM.png · Amber stalls, musicians and a moonlit reflecting pool.
+- [ ] **Sky Gardens** · Steven’s [panorama](../art-source/studies/park/Sky-Gardens.png) · ChatGPT Image Sep 12, 2026, 08_43_56 PM.png · Floating concrete rings with foliage peeking over the rims.
+
+### Frutiger Liminal
+
+Open collection · Frutiger Aero, Y2K, saturated gel, liminal spaces. Give [Frutiger Liminal its own section beside Goo](bopis-floor-plan-revisions.md#frutiger-liminal-playsets), with dollhouse playsets and a view back to the Lucky Tree. Look for ordinary objects that make the scale of a scene feel impossible. Keep the dark open space around the bright forms.
+
+- [ ] **[Pocket Forest](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_1.jpg)** · Packaging and miniature landscapes. A clear knotted bag holds a river, footbridge and rainbow. Cyan folds catch warm gold light. Try one glowing bag in a dark alcove at the garden entrance to Goo, with the same bridge visible at full size farther along the walk.
+- [ ] **[Jelly Nightlight](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_5.jpg)** · Creature and room study. A translucent violet ghost leans over an orange sleeper under a rippling pink quilt. Floating drops and hollow gel towers stretch into deep blue. Try a bedside diorama at the edge of the goo area, with the ghost doubling as the lamp.
+- [ ] **[Prism Cap](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_16.jpg)** · Creature study. A translucent mushroom with ruby eyes holds out a hand. Try its glowing radial gills as a canopy light along a dark garden path.
+- [ ] **[Gel Falls](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_36.jpg)** · Landscape study. Twin clear cascades pour over a hot pink cliff beside a lime putting green. Keep the tiny flag in a miniature display to make the falls feel enormous.
+- [ ] **[Candy Reaper](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_38.jpg)** · Collectible study. A horned figure in translucent armor carries a pink scythe. Try a clear vinyl edition with a curling lime flame as the display stand.
+- [ ] **[Bubble Bloom](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_43.jpg)** · Skyline study. A coral mushroom cloud of glossy bubbles towers over a pastel street grid. Try framing it from the hover train with a long stretch of empty turquoise sky.
+- [ ] **[Cascade City](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_57.jpg)** · Miniature architecture study. Rooftop pools spill down translucent towers into cyan canals between lime islands. Try a tabletop fountain beside Gel Falls in Goo where visitors can follow the water from roof to roof.
+- [ ] **[Lucky Tree](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_62.jpg)** · Goo centerpiece. Twisted rainbow branches rise from a turquoise coin fountain with a coral rail.
+- [ ] **[Cobalt Wisp](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_66.jpg)** · Action figure. Translucent cyan flame crown, amber eyes, glowing fissures in cobalt armor and a trailing cape. Pair with Candy Reaper.
+- [ ] **[Bubble Saucer](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_88.jpg)** · Playful UFO with a clear cyan dome, pink reflections and amber lights around a soft inflatable rim. Try a miniature hovering over Cascade City.
+- [ ] **[Gel Duel](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_120.jpg)** · Two-figure diorama for the Goo toy case near Gunkworks. A small blue knight faces a towering violet specter rising from a translucent pool. Let the pool form the specter’s base and backlight the cyan and magenta swords.
+- [ ] **[Amber Siren](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_124.jpg)** · A glowing orange mermaid on black glass. Try slow rainbow currents curling around her tail in the lagoon below Gel Falls.
+- [ ] **[Big Blip](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_126.jpg)** · A giant iridescent blob with dark bubble eyes and rounded teeth. Set it back from the lagoon path so visitors can stand beside a tentacle for scale.
+- [ ] **[Jelly Palm Lagoon](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_137.jpg)** · Translucent palms and coral-roofed cabanas over turquoise water. Try a wide, level boardwalk patterned like rainbow stepping stones.
+- [ ] **[Sparkplug](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_150.jpg)** · A translucent robot with claw hands and one luminous ring. Let the ring wake up as blue lightning crawls across the rainy meadow.
+- [ ] **[Bubble Twister](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_159.jpg)** · Twin tracks lead to a funnel of glossy bubbles. Follow the color from the glowing orange tip up to the broad violet cloud.
+- [ ] **[Castle Flyer](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_168.jpg)** · A toy plane with tiered turquoise towers, curled wings and a gold heart finial. Give it a checkerboard landing pad beside the meadow.
+- [ ] **[Skylight Grotto](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_178.jpg)** · A split-level home playset with rainbow skylights, a red sofa on the mezzanine and a stream running under translucent steps. Let the sofa and planters lift out.
+- [ ] **[Tangerine Agate](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_184.jpg)** · Wall reference for the store. Wrap glossy blue and pink bands around irregular openings. Recess clusters of glowing orange pebbles inside the folds.
+- [ ] **[Bubble Villa](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_194.jpg)** · A pink poolside dollhouse with oval windows and a sweeping staircase. Hinge the shell open to reveal both floors. Snap a palm-lined pool deck onto the base.
+- [ ] **[Coral Glider](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_197.jpg)** · Suspend a clear dome with coral ribs and trailing tendrils above the villa pool.
+- [ ] **[Sunset Run](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_198.jpg)** · A pearl rolls along a mirrored track with pink and yellow rails that converge at the horizon.
+- [ ] **[Pocket Horizon](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_201.jpg)** · A translucent ring frames a pink path through tiny islands toward blue spires.
+- [ ] **[Prism Urchin](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_214.jpg)** · Try a soft squeeze toy with translucent teal spikes and a tiny star at the center.
+- [ ] **[Ember Spire](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_215-crop.jpg)** · A blue tower melts into glowing orange pools. Use the full-height crop as a distant landmark.
+- [ ] **[Fizz](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_216-crop.jpg)** · A grinning pink gel creature with amber eyes. Use the portrait crop for a toy box window.
+- [ ] **[Cloud City Sleepover](../art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_241.jpg)** · Steven’s reference for whimsy. A brass bed and glowing orange quilt give the scene a familiar scale. Beyond the bed, a tiny city rises through glossy clouds under two enormous worlds and scattered four-point stars.
 
 ## Steven Casteel material studies
 

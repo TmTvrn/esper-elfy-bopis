@@ -1,6 +1,12 @@
 // Pixel bounds in the alpha sheets. The fourth page starts at the
 // robot wings. Only the lightning lettering from page 95 is used for Arcade.
 export const sheets = [
+  ['sofubi-01',{Glowjoint:[2,416],Sunpendant:[420,804],Spiralruff:[808,1226],Featherflare:[1230,1668],Prismjaw:[1672,2054],Dotwing:[2058,2590]}],
+  ['sofubi-02',{Flamepeel:[2,322],Torchear:[326,700],Combkin:[704,1252],HiveTwins:[1256,1580],Silverdroplet:[1584,1902]}],
+  ['sofubi-03',{Shellfan:[2,362],Rippleear:[366,682],Turquoisehorn:[686,1000],Curlfin:[1004,1374],Pricklebud:[1378,1700]}],
+  ['sofubi-04',{Dewcap:[2,422],Azurecrest:[426,748],Reefdrill:[752,1090],Eyebrine:[1094,1426]}],
+  ['sofubi-05',{Gearclaw:[2,336],Moonwick:[340,674],Velvethex:[678,1000]}],
+  ['sofubi-06',{Swellcrest:[2,324],Bloomdrop:[328,660],Prismfrill:[664,980],Orbitgrin:[984,1322]}],
   [91, {geode:[17,438],printshop:[450,829],clockshop:[830,1248]}],
   [92, {bullies:[39,441],moonport:[444,839],patchwork:[852,1231]}],
   [93, {slime:[49,450],summit:[466,805],village:[824,1241]}],

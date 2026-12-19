@@ -3,7 +3,7 @@
 // colliders, no textures. Colour lives in vertices and instance colours,
 // with lighting and distance haze baked in, so the store's own fog and
 // lights stay tuned for the aisles. About fifteen draw calls.
-import {BackSide,BufferAttribute,BufferGeometry,Color,ConeGeometry,CylinderGeometry,DodecahedronGeometry,
+import {Shape,ExtrudeGeometry,LatheGeometry,Vector2,BackSide,BufferAttribute,BufferGeometry,Color,ConeGeometry,CylinderGeometry,DodecahedronGeometry,
   IcosahedronGeometry,InstancedMesh,MeshPhongMaterial,OctahedronGeometry,Matrix4,Mesh,MeshLambertMaterial,
   Object3D,PlaneGeometry,Quaternion,ShaderMaterial,SphereGeometry,Vector3} from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -53,7 +53,7 @@ const peaks=[
 // front beyond the Luna deck and winds west.
 const stream=[[88,36],[78,18],[72,0],[70,-34],[50,-60],[18,-64],[-18,-60],[-56,-66],[-98,-78],[-150,-98],[-230,-120],[-330,-140]]
 
-const sky={zenith:'#1d1145',high:'#4a2d86',mid:'#9a5aa6',low:'#ef8f9c',horizon:'#ffc08a'}
+const sky={zenith:'#101b42',high:'#203e80',mid:'#686194',low:'#ef8f9c',horizon:'#ffc08a'}
 const haze=new Color('#c98aa8')
 const light=new Vector3(.42,.78,-.46).normalize()
 
@@ -94,8 +94,9 @@ function mountain(x,z){
   for(const p of peaks){
     const wobble=.82+.36*fbm(x*.018+p.x,z*.018)
     const t=max(0,1-hypot(x-p.x,z-p.z)/(p.r*wobble))
-    // Concave flanks and a sharp crown read as a near, steep giant.
-    h=max(h,p.h*t**1.55*(1+.12*sin(7*Math.atan2(z-p.z,x-p.x)+p.x)*t))
+    // Broad shelves separated by short, steep scarps.
+    const shelf=(start,width)=>smooth(min(1,max(0,(t-start)/width)))
+    h=max(h,p.h*(.14*t+.17*shelf(.12,.09)+.19*shelf(.32,.07)+.22*shelf(.55,.08)))
   }
   return h
 }
@@ -192,7 +193,7 @@ function terrain(){
   const nrm=geo.attributes.normal,colors=new Float32Array(pos.count*3)
   const c=new Color(),normal=new Vector3()
   const meadow=['#58c95e','#7fdc52','#3fb46d','#a9e35a'].map(v=>new Color(v))
-  const forest=new Color('#1e6f58'),rock=new Color('#7b6896'),rockDark=new Color('#54467a'),
+  const forest=new Color('#1e6f58'),rock=new Color('#855576'),rockDark=new Color('#422f55'),
     snow=new Color('#fff1ea'),bank=new Color('#d9c48e'),
     blossom=['#ff7fb0','#ffd25a','#b58cff','#ff9a5a'].map(v=>new Color(v))
   for(let i=0;i<pos.count;i++){
@@ -221,7 +222,7 @@ function terrain(){
 function water(){
   const pts=course()
   const positions=[],colors=[],index=[],c=new Color(),up=new Vector3(0,1,0)
-  const deep=new Color('#19b8d6'),foam=new Color('#bff8ff')
+  const deep=new Color('#299c90'),foam=new Color('#bff8ff')
   pts.forEach(({x,z,level},i)=>{
     const a=pts[max(0,i-1)],b=pts[min(pts.length-1,i+1)]
     const tx=b.x-a.x,tz=b.z-a.z,l=hypot(tx,tz),nx=-tz/l,nz=tx/l
@@ -340,6 +341,16 @@ function planting(){
   const cones=firs.map(at=>{const s=2.6+rand()*3.4;return {at,
     scale:[s,s*(1.5+rand()*.5),s],color:pick(['#1d6e57','#24825e','#175c52','#2f8f6a'])}})
   cones.forEach(({scale},i)=>{const t=firTrunks[i].scale;t[1]=Math.max(t[1],.6*scale[1])})
+  // Borrow the tree batches for the seed stems and soft crowns.
+  const cups=[]
+  for(const [x,y,z] of firs){
+    if(x>-95||hash(x,z)>.42)continue
+    const s=6+hash(z,x)*9
+    trunks.push({at:[x,y,z],scale:[s*.45,s,s*.45],color:'#235362'})
+    cups.push({at:[x,y+s,z],scale:[s,s,s],color:'#326979'})
+    crownList.push({at:[x,y+s*1.37,z],scale:[s*.62,s*.35,s*.62],color:'#ffe4c2'})
+  }
+  if(cups.length)group.add(instanced(shade(new CylinderGeometry(.57,.07,.38,10)),mat,cups,'Seed cups'))
   group.add(instanced(trunkGeo,mat,trunks,'Tree trunks'))
   group.add(instanced(crownGeo,mat,crownList,'Tree crowns'))
   group.add(instanced(firGeo,mat,cones,'Conifers'))
@@ -420,6 +431,50 @@ function clouds(){
     new MeshLambertMaterial({vertexColors:true,flatShading:true,fog:false}),items,'Clouds')
 }
 
+function skyGardens(){
+  const group=new Object3D(),rings=[],leaves=[]
+  const mat=new MeshLambertMaterial({vertexColors:true,flatShading:true,fog:false})
+  // A bevel catches the light around both the rim and the open centre.
+  const section=[[.38,0],[.4,-.025],[.97,-.025],[1,0],[1,.14],[.98,.16],[.38,.16],[.38,0]]
+  const disc=new LatheGeometry(section.map(([r,y])=>new Vector2(r,y)),56)
+  for(const [x,y,z,r] of [[-158,79,24,39],[-112,103,-139,26],[10,88,168,33]]){
+    rings.push({at:[x,y,z],scale:[r,r,r],color:'#b7afaa',yaw:0})
+    for(let i=0;i<48;i++){
+      const a=i*PI/24
+      if(sin(3*a+x)+cos(5*a+z)<-.45)continue
+      const h=.07+.16*hash(i,x),d=r*(.85+.12*hash(z,i))
+      leaves.push({at:[x+d*cos(a),y+r*.15,z+d*sin(a)],yaw:-a,
+        scale:[r*.08,r*h,r*.1],color:h>.21?'#ff876c':i%2?'#478f80':'#246365'})
+    }
+  }
+  group.add(instanced(shade(disc),mat,rings,'Floating concrete rings'),
+    instanced(shade(new IcosahedronGeometry(1,1)),mat,leaves,'Sky garden foliage'))
+  return group
+}
+
+// Ends buried in the mesas. Each road and its piers share one silhouette.
+function viaduct(left,right,z,height,bays){
+  const profile=new Shape()
+  const span=(right-left)/bays
+  profile.moveTo(left,-3)
+  for(let i=0;i<bays;i++){
+    const x=left+i*span
+    profile.lineTo(x+2,-3)
+    profile.lineTo(x+2,height-18)
+    profile.bezierCurveTo(x+2,height+1,x+span-2,height+1,x+span-2,height-18)
+    profile.lineTo(x+span-2,-3)
+  }
+  profile.lineTo(right,-3)
+  profile.lineTo(right,height)
+  profile.lineTo(left,height)
+  profile.closePath()
+  const road=new Mesh(new ExtrudeGeometry(profile,{depth:6,bevelEnabled:false,curveSegments:10}),
+    new MeshLambertMaterial({color:'#594566',fog:false}))
+  road.position.z=z-3
+  road.name='High viaduct'
+  return road
+}
+
 export function surroundings(scene){
   scene.background=new Color(sky.zenith)
   // The aisles keep their purple depth haze. The exterior bakes its own
@@ -427,7 +482,7 @@ export function surroundings(scene){
   scene.fog.color.set('#6e5283')
   const root=new Object3D()
   root.name='Surroundings'
-  root.add(skyDome(),terrain(),water(),planting(),clouds())
+  root.add(skyDome(),terrain(),water(),planting(),clouds(),skyGardens(),viaduct(-105,102,119,45,7),viaduct(30,135,-153,36,4))
   root.traverse(o=>{o.matrixAutoUpdate=false;o.updateMatrix()})
   scene.add(root)
   return root

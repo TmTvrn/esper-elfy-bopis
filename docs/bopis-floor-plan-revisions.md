@@ -2,6 +2,86 @@
 
 17 December 2026 · Design notes for the next remodel · [Brand direction](bopis-brand-direction.md) · [Idea checklist](bopis-idea-checklist.md)
 
+[Desert market](esper-elfy-world.md#desert-market) and [garden walkway](esper-elfy-world.md#garden-walkway) · Try following the lava channel from the stalls to floor windows above dining.
+
+[Amphitheater](esper-elfy-world.md#amphitheater) · Check stage views from the upper stair.
+
+[Alien arcade](esper-elfy-world.md#alien-arcade) · Allow space beside the controls for spectators.
+
+[Bar and alien writing](esper-elfy-world.md#bar-and-alien-writing) · Test signs from the lane and the counter.
+
+[Fruit stand](esper-elfy-world.md#fruit-stand) · Step open bins toward the vendor.
+
+[Downstairs dining](esper-elfy-world.md#downstairs-dining) · Try round tables between tropical planters, a blue-inlaid stair arch and a seated view of the lava fall.
+
+[Esper Elfy jungle study](esper-elfy-world.md) · Reserve a view through the canopy toward the forked tower and a second view down to the lava river.
+
+## Leave room to breathe
+
+Steven wants generous walking areas and stretches of quiet between busy displays. Use the [panoramic references](bopis-idea-checklist.md#park-scenery) to choose palettes, horizon lines and how much of the view stays open. Give these spaces floor area early in the blockout. If the current footprint crowds a walk, try spreading the plan out before filling every gap.
+
+Walk from a dense toy aisle into a broad clearing at both standing and cart height. Look for a stretch where visitors can see across the room, pass one another and stop at the edge without blocking anyone. Let the changing light and a distant landmark carry the walk. Leave the foreground clear of prompts and sales displays.
+
+## Perimeter hover train
+
+**Steven’s direction** · A rideable hover train circles the park perimeter and climbs through all three levels. Carry the [Last Departure station](../art-source/studies/park/Last-Departure.png) atmosphere along the whole route. Steven likes its Hollow Knight mood. Give Wonder Wheel its own quiet underground railway with tall ink-blue arches, misty distances, slender brass frames, warm windows and a single red signal. Leave long stretches of darkness between pools of light, with a continuous visible platform edge.
+
+**Working name · The Night Circuit.** Sketch a continuous route from Station past the water, rising along the outer wall to the Loop balcony, then climbing through the canopy to the Attic orchard. Return along the opposite perimeter in a long descent. Let riders stay aboard for a full circuit or step off at any level. Keep the Lantern Lift available for a quick trip. Try a wide, unprogrammed waiting platform with seats set back from the passing lane. Let the sound fall away as the train glides out over open space.
+
+**Blockout proposal** · Reserve the perimeter and draw the grades in section before placing more bays. Start with the existing Explore train ride and F control. Compare rerouting it with retaining the roof express separately before building a second system. Test level boarding with a cart, sightlines from both heights, roof and ramp clearance, the Tidekeeper show and an uninterrupted return trip. The old roof track measurements do not validate this route.
+
+## Water palettes and the bone ferry
+
+Steven likes the different water colors and the living bone boat. Try petrol blue in Clock Garden, apricot at Falls Terrace and dark moss in Crystal Choir. Give Grin Theatre a garnet reflecting pool crossed by a broad charcoal causeway. Let a shaft of peach light catch the arches and their reflections.
+
+From the Night Circuit, look down into a smoky lavender grotto. The ivory ferry lifts its long neck and turns its mask toward the dock. Its ribs curl around each seat. Leave enough still water to see its whole reflection break into a wake. Keep the Sixth Boat story separate.
+
+## Sunken Arcade
+
+Steven suggested going underwater and seeing lava underfoot. Test an optional dry Explore loop from the ferry dock. Take a gentle ramp past a tall window so the waterline rises above eye level. Watch the ferry cross a glass ceiling, then look out across empty teal water toward stacked terraces and slender pillars fading into haze.
+
+Around the bend, let a faint orange glow lead to a glass floor panel over a slow river of lava deep in a basalt fissure. Widen the overlook so visitors can stop while two carts pass on solid stone. Bring the path back to the promenade. Check the overhead silhouette and the view down from cart height before considering swimming controls.
+
+## Waterfront walk
+
+Try two ways between Lantern Dock and Turtle Pavilion. The Sunken Arcade dips below the lake. A level shore path follows the water and closes the loop.
+
+At Lantern Dock, frame a distant arch of tree roots with low persimmon branches. Keep the frog boatman and crane to one side, leaving a long view across lavender water. Let the skiff’s orange lanterns reflect all the way to the ramp.
+
+As the ramp rises beyond the lava window, carry the orange into terracotta paving. Turn the path across ink-dark pools to reveal a giant turtle pouring a thin golden stream into a tiny cup. Set benches under the pavilion roof, clear of passing carts, with a view of tiered waterfalls through steam.
+
+## Outside the park and the garden cafés
+
+Steven prefers broad stepped mountains with roads and distant bridges to pointed peaks. Break the skyline with long gaps between mesas. Carry a road across those gaps on arches. Use cobalt sky, plum cliffs and jade water outside. Cluster cream seedheads in teal cups along lavender slopes.
+
+Steven wants huge floating concrete discs with vegetation peeking over the top. Keep the centers open to the sky and leave bare stretches of rim between plant clusters. Check the view from the train and garden paths.
+
+Try two distinct places to linger along the garden walk. Follow the droplets under burgundy root arches to Coral Café, where peach sails shade tables above turquoise shallows. Keep the horizon open past the end table. Give carts a level route behind the seats.
+
+Around the bend, Moon Court faces inward. Steven wants a face-to-face market like a farmers’ market or comic con. Curve individual vendor stands around a violet pool. Give each seller a visible spot behind a counter, samples within reach and a backdrop for prints or blister packs. Mix local makers, toy artists and tea vendors. Let visitors browse, talk and buy directly from the person at the stand. Recess queues into the stalls and keep the promenade open. Start with staffed displays in Explore. Purchases are a future feature. Put musicians across the water so visitors can hear them before seeing them. Leave breaks between stalls for views of waterfalls and tiny lights on the upper walks. Keep the center path wide and set the listening benches off to the side.
+
+## Goo area and the Lucky Tree
+
+Keep the Lucky Tree coin fountain at the center of Goo, visible from the neighboring [Frutiger Liminal section](#frutiger-liminal-playsets). Let the twisted rainbow tree stand alone in a turquoise pool. Leave a wide circular walk with room for two carts to pass behind visitors at the rail. Try an optional Explore moment where a tossed coin sends a ripple to the roots, light spirals up the trunk and a single bright drop falls from a branch.
+
+From the garden entrance, pass Pocket Forest and Prism Cap before the fountain comes into view. On one side, put Cascade City below Gel Falls with the Bubble Saucer bobbing over its rooftops and Bubble Bloom on the distant skyline. On the other, tuck Jelly Nightlight into a dark alcove. Give Cobalt Wisp and Candy Reaper a shared toy case on the way toward Gunkworks.
+
+Try a quiet detour from the Lucky Tree to Jelly Palm Lagoon below Gel Falls. A continuous rainbow boardwalk leads to shaded cabanas facing Amber Siren across open water. Put Big Blip around the bend in a recessed photo spot so the giant stays out of the fountain sightline. Rejoin the fountain walk beyond the palms.
+
+Try a miniature storm meadow beside the Gunkworks toy case. Park Castle Flyer on the near edge and run twin tracks into the distance toward Bubble Twister. When Sparkplug wakes, let a wave of color travel up the funnel and light the plane’s gold heart. Keep the rain and lightning inside the case so the lagoon stays quiet.
+
+## Frutiger Liminal playsets
+
+Give [Frutiger Liminal](bopis-idea-checklist.md#frutiger-liminal) its own section next to Goo. At the bend beyond Jelly Palm Lagoon, frame a pink villa between two palms. From the boardwalk it looks like a distant waterfront home. Step through the arch and the whole neighborhood fits on a display table.
+
+Build a line of fashion-doll playsets around Bubble Villa and Skylight Grotto. Show one villa closed beside a second one opened up and furnished. Let shoppers move the red sofa between homes and join the pool deck to a lagoon cabana. Leave enough empty sky behind the sets to keep the illusion of distance.
+
+Try Cloud City Sleepover upstairs in Bubble Villa. Press the brass bedpost and the bedroom wall slides down behind the bed. From pillow height, the quilt looks like the nearest cloud in a whole sky of them. Let the distant city windows light up one by one.
+
+Try Sunset Run along the edge of the villa table. Line up its last bend with the pink path inside Pocket Horizon. When the marble slips under the ring, a tiny point of light follows the path across the islands and climbs Ember Spire. Return the marble under the table to the pool deck.
+
+Use the blue and orange rock sculpture (Tangerine Agate, image 184) as a wall reference throughout the store. Start with the shared arch. Carry the blue layers around the jambs and into shelf edges, with thin pink seams and warm orange pockets that light the display niches. Leave a clear view through the opening to the Lucky Tree.
+
 ## Let the plant section grow past its shelves
 
 Steven asked for distinct biomes with the enveloping, walk-under feel of **Rainforest Cafe at Disney World**. The plants should overflow the display and form overhangs. Make the species native to this world. A shopper should see the first signs of a new habitat before reaching the aisle, then discover the same plant as a toy they can pick up.

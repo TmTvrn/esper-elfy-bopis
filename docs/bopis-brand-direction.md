@@ -6,6 +6,20 @@ Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../
 
 For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor plan revisions](bopis-floor-plan-revisions.md). The checklist keeps the Steven Casteel material studies separate so each can find a use.
 
+## Billboard prototypes for every character
+
+While shelf placement is changing, use flat images wherever possible to keep iteration costs low. Existing photos can stand in for the first pass. In batches, use Nano Banana 3 and ChatGPT Image to explore how every character looks at retail.
+
+For loose goods, study the [Esper Elfy fruit stand](esper-elfy-world.md#fruit-stand). Group stock in open crates, step shallow trays up behind it and show one sample in the vendor’s hand.
+
+Choose the display method before writing the prompt. For pegs try a header bag, folding hang card or blister pack. For shelves try a window carton, illustrated blind box, tin or capsule on a cradle. For counters try a stepped tray, open display carton or a figure under a dome. Change the outline and how the item is held as well as the graphics.
+
+**Reusable prompt**
+
+> Show [character] in [specific package or display] straight on at eye level. Preserve the reference silhouette, colors and markings. Show the entire retail unit including its base or hanging tab, with a small clear margin. Keep the face or character illustration recognizable at shelf size. Render on a native transparent background with no scenery, floor, baked shadow or checkerboard.
+
+Check alpha against light and dark colors, especially around tabs and windows. Keep the master with its character, format, generator and placement. Test the billboard at shopping distance for readability, spacing and sightlines. Once placement settles, refine the package structure, graphics and materials and build detailed 3D models. [Track the rollout in #44](https://github.com/TmTvrn/esper-elfy-bopis/issues/44).
+
 ## Browse by department
 
 [Open the local boards](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html) or [read the linked department guide](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/README.md) on GitHub. Use the arrows to move between boards, select a source to inspect it and open the prompt for the proposed transformation. Original client logos and early generated mockups are visual references. Replace broken labels and invented claims. The source index preserves the original paths.
