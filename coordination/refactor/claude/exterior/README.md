@@ -2,6 +2,45 @@
 
 Branch `claude/exterior-nature`. This is a prototype of the Explore store's outdoor surroundings in the private Display Lab. It is visual only and adds no colliders.
 
+## Mountain close (branch `claude/mountain-close`)
+
+Steven asked for the mountain "nice and close". The massif now wraps the east side, beyond the Starfall cliffs, and the store sits in its arm:
+
+- **Summit** (240 m) at x 102, z 96: about 50 m behind the back wall and 70 m east of the hall, so it towers over the storefront from the grand entrance and the forecourt. It sits east of the sign's bearings, and a west shoulder (195 m, x −105, z 138) sits west of them, so in grayscale the BOPIS letters read against dark sky, not snow.
+- **East ridge** (x 150, z 112) and a **south-east link** (x 135, z −135), with a notch between them behind the Phase 2 Wheel orbit site (x 80, z −22, Astra, PR #43). From the grand entrance, the terrain skyline stays at 3.7° or less across bearing 89° ± 8°. (The Starfall cliffs stand in front of it from there.)
+- **Front peak** (230 m) at x 30, z −178, about 130 m past the Luna deck. The doors and the Attic and lift-bypass windows frame its flank. The treeline (50–68 m) and snowline (108–122 m, lower on steep faces) are lower, so violet rock and frosting show in the glass, with candy trees in front.
+- **Foothills**: the ground stays flat for 6 m past the site, then rises over 34 m (it was 45), so the slopes start close.
+- **Stream**: it now cascades off the ridge behind the cliffs, from 31 m, and falls monotonically to −2.4 m. Below that its course is unchanged.
+
+**Planting.** There are no tall plants (trees, conifers, lollipops or petal flowers) within 30 m of the orbit site. Some of the general scatter moved into a front band (x −45…55, z −100…−50), so the mountain reads through layered candy planting. Nineteen purely visual pieces, 0.7–3.7 m tall and with no colliders, stand inside the site:
+
+- at the east end of the rear car row, by the rail;
+- in the corners either side of the doors, which keep 2 m of sidewalk clear;
+- on the lawn either side of the Luna walk.
+
+All instance counts are unchanged.
+
+**Perf.** Open-ended trunks, cones, stems and toadstool stalks. The terrain grid is 128² over ±440 m, inside the 500 m far plane. Draw calls are unchanged in every view, and the exterior drops from 281,934 to 227,574 triangles:
+
+| View | Draws before → after | Triangles before → after |
+| --- | --- | --- |
+| entrance (grand entrance, pitch .36) | 555 → 555 | 1,553,428 → 1,499,068 |
+| forecourt (rear walk, west of the crossing) | 548 → 548 | 1,571,571 → 1,517,211 |
+| windows (ground floor, at the doors) | 50 → 50 | 398,732 → 344,372 |
+| skyline (Attic front windows) | 47 → 47 | 422,250 → 367,890 |
+| lift (`atticExit`, lift bypass in the Attic) | 55 → 55 | 414,840 → 360,480 |
+| overview | 1045 → 1045 | 2,502,357 → 2,447,997 |
+
+**Clearance.** Measured by raycasting the rendered terrain under every non-exterior mesh (6,182 meshes):
+
+- The highest terrain under any of them is −6.0 cm, so every floor keeps at least 6.0 cm. On main the minimum was 5.1 cm.
+- Each zone is −6.0 cm at its highest: hall, crew wing and annex, rear apron, freight road on site, tunnel lane to the portal, forecourt and Luna deck, Starfall cliffs and pool.
+- The freight lane past the site, where no mesh stands, peaks at 2.3 m. On main it was 3.9 m.
+- Visible water stays at least 10.2 m from any low mesh.
+- The curb planting clears every fixture column by at least 5 cm and overlaps none of the drive aisle, stall rows, sidewalk band, crossing, accessible guide, Luna walk or tunnel road.
+
+**Screenshots** (1280 × 720): `entrance-`, `forecourt-`, `windows-`, `skyline-`, `lift-` and `overview-close-color.jpg`, each with a `-close-before.jpg` from main at the same camera, plus `entrance-close-gray.jpg` and `entrance-close-before-gray.jpg`.
+
 ## What made the city
 
 `floor/windows.js` built the city. It had two parts:
@@ -73,7 +112,7 @@ Each view has a `-color.jpg` and a `-gray.jpg`: `entrance`, `forecourt`, `garden
 
 ## Open questions for Steven
 
-1. **Mountain placement.** It sits behind the roof, slightly east. It towers over the sign from the forecourt, but you can't see it from inside the store, because the store has no rear windows. Should it move beside the store so the front windows also frame it?
+1. **Mountain placement.** Answered: Steven wants it close, see "Mountain close" above. Originally: It sits behind the roof, slightly east. It towers over the sign from the forecourt, but you can't see it from inside the store, because the store has no rear windows. Should it move beside the store so the front windows also frame it?
 2. **Time of day.** I kept the existing twilight and stars. Would you rather have a brighter golden-hour or daytime sky for the candy meadow?
 3. **Candy level.** Is this candy level right, or should it go further, for example with gumdrop hills, striped trees or a syrup-coloured stream?
 4. **Triangle budget.** The change adds about 250–270k triangles in every view, even inside, because the sky and the terrain always draw. If that's too much, the easiest cuts are the terrain grid (170² cells), the swirl-shrub detail and the far conifers.
