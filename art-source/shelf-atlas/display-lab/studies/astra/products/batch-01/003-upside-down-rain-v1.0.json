@@ -1,0 +1,14 @@
+{
+  "id": "003",
+  "revision": "1.0",
+  "generator": "ChatGPT Images",
+  "native_pixels": [
+    1122,
+    1402
+  ],
+  "source": "https://github.com/TmTvrn/esper-elfy-bopis/blob/2b000467c335cb8295f6fa17ffb626d98741adb3/art-source/shelf-atlas/display-lab/studies/astra/intake/batch-01/003.jpg",
+  "source_sha256": "5f94334b966407c37d0e4298125bb2ad409edb688538b0652ca681696b79f70a",
+  "prompt": "Use reference 003’s red dome, yellow drips and black cylinder as the defining silhouette of a sealed kinetic toy. Photograph the full toy at a slight three-quarter angle on a pale lavender studio surface. A glossy red dome crowns a clear cylindrical chamber on a satin black motor base. Thick yellow lobes descend inside the dome to form a scalloped cloud mold. Inside the chamber, a narrow rising current lifts small buoyant jewel beads from a perforated base toward the mold. Show widely spaced beads near the base, a twisting upward stream and a dense, half-rebuilt multicolored cloud nestled under the dome. A small recessed yellow reset plunger is the only external control. Show the gasket and clear wall through slim edge highlights. Everything stays sealed inside. No falling rain outside, hands, cartoon faces, labels or diagram arrows.\nFormat: portrait 4:5",
+  "transparent_background": false,
+  "postprocessing": "none"
+}
