@@ -10,7 +10,7 @@ import {zstdDecompressSync} from 'node:zlib'
 import {GLTFLoader} from '../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {approved} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 import {build,installedFiles} from './build.mjs'
-import {openModelCache} from './cache.mjs'
+import {openModelCache} from '../../../art-source/shelf-atlas/display-lab/tools/model-cache.mjs'
 import {verify,unpack} from './model.mjs'
 
 const rel='studies/neon/'+approved.arc_welder

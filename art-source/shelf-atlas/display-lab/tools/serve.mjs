@@ -1,14 +1,15 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
-import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
+import {openModelCache} from './model-cache.mjs'
+import {isLfsPointerFile} from '../../../../tools/lfs-pointer.mjs'
 import {layeredCasts} from '../floor/companion-casts.js'
 import {files as huntFiles} from '../floor/finders-pages.js'
 import {files as workshopFiles} from '../floor/riftwick-lock.js'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved,studyPath} from '../floor/cabinet-casts.js'
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
+const root = fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..'))
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const study=file=>lab+studyPath(file)
@@ -189,35 +190,36 @@ const allow = [
 ]
 // Serve the game's existing menu and HUD with the private entry module.
 // The public entry point has no import or URL pointing back at this folder.
-export function floorPage(html) {
-  // The numbered reference photos are local-only. List just those IDs
-  // so a fresh checkout can open any tour without requesting missing art.
+function installed(file, isPointer = isLfsPointerFile) {
+  const name = path.join(root, file)
+  try { return fs.realpathSync(name) === name && !isPointer(name) }
+  catch { return false }
+}
+
+export function floorPage(html, { isPointer = isLfsPointerFile } = {}) {
+  // The numbered reference photos are local-only. List just those hydrated IDs
+  // so a fresh checkout can open any tour without requesting missing or pointer art.
   const dir=path.join(root,'art-source/shelf-atlas/media/scenes')
   const scenes=fs.existsSync(dir) ? fs.readdirSync(dir,{withFileTypes:true})
-    .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
+    .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name) && installed('art-source/shelf-atlas/media/scenes/'+entry.name, isPointer))
     .map(entry=>entry.name.slice(0,3)) : []
-  function installed(file){
-    const name=path.join(root,file)
-    // A Git LFS pointer is a short text file, even when it ends in .glb.
-    try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
-    catch {return false}
-  }
+  const has=file=>installed(file, isPointer)
   const companions=Object.keys(layeredCasts).filter(id=>{
     const {shelf,full}=layeredCasts[id]
-    return installed(lab+shelf)&&(!full||installed(lab+full))
+    return has(lab+shelf)&&(!full||has(lab+full))
   })
-  const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
-  const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))
+  const toys=Object.keys(approved).filter(id=>has(study(approved[id])))
+  const pair=Object.values(cabinetCasts.neon3).every(file=>has(study(file)))
   const withHead = html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
-    ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
-    ${installed(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
-    ${installed(moonfilm)?'<meta name="lab-moonfilm" content="installed">':''}
-    ${installed(sailfilm)?'<meta name="lab-sailfilm" content="installed">':''}
+    ${has(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
+    ${has(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
+    ${has(moonfilm)?'<meta name="lab-moonfilm" content="installed">':''}
+    ${has(sailfilm)?'<meta name="lab-sailfilm" content="installed">':''}
     <meta name="lab-companions" content="${companions.join(',')}">
     <meta name="lab-toys" content="${toys.join(',')}">
-    <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
+    <meta name="lab-vendors" content="${printIds.filter(id=>has(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
@@ -225,9 +227,10 @@ export function floorPage(html) {
   if (withHead === html) throw new Error('floorPage: missing <head> marker')
   const withPlay = withHead.replace(/src="\.?\/src\/main\.js"/, `src="/${lab}floor/play.js"`)
   if (withPlay === withHead) throw new Error('floorPage: missing main.js script marker')
-  const withHero = withPlay.replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
-  if (withHero === withPlay) throw new Error('floorPage: missing flashfold.webp hero marker')
-  return withHero
+  if (!withPlay.includes('./src/assets/flashfold.webp')) throw new Error('floorPage: missing flashfold.webp hero marker')
+  return has('art-source/shelf-atlas/pack-study/2k/039-02.png')
+    ? withPlay.replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
+    : withPlay
 }
 const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 // Build only on the first guide request. Other pages still work when
@@ -243,16 +246,28 @@ async function castingGuide(){
   return Buffer.from(JSON.stringify({summary,ledger,substitutions,roster}))
 }
 
+const dirRedirects = new Set([
+  lab.slice(0, -1),
+  lab + 'floor',
+  lab + 'rally',
+  lab + 'catalog',
+  lab + 'staging',
+  lab + 'casting',
+])
+
 const serveCachedModel=openModelCache(process.env.BOPIS_MODEL_CACHE)
-export function createLabServer({ port = +process.argv[2] || 5199, floorHtml } = {}) {
+export function createLabServer({ port = +process.argv[2] || 5199, floorHtml, isPointer = isLfsPointerFile } = {}) {
   const server = http.createServer(async (req, res) => {
     const activePort = server.address()?.port ?? port
     function miss() { res.writeHead(404); res.end('not found') }
     if (!['GET', 'HEAD'].includes(req.method) || !['127.0.0.1:' + activePort, 'localhost:' + activePort].includes(req.headers.host)) return miss()
-    let rel
-    try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
-    catch { return miss() }
+    let parsed, rel
+    try {
+      parsed = new URL(req.url, 'http://localhost')
+      rel = decodeURIComponent(parsed.pathname).slice(1)
+    } catch { return miss() }
     if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
+    if (dirRedirects.has(rel)) { res.writeHead(302, { location: '/' + rel + '/' + parsed.search }); return res.end() }
     if (rel === lab || rel === lab + 'rally/' || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
     if (rel === lab + 'casting/homes.json') {
       if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
@@ -279,6 +294,10 @@ export function createLabServer({ port = +process.argv[2] || 5199, floorHtml } =
     try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
+    if (!floor && !archive && isPointer(file)) {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', 'x-lfs-pointer': '1', 'cache-control': 'no-store' })
+      return res.end(req.method === 'HEAD' ? undefined : 'LFS pointer not hydrated')
+    }
     if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
     if(rel===rainfilm||rel===sailfilm||rel===moonfilm){
       const {size}=fs.statSync(file)
@@ -320,11 +339,20 @@ export function createLabServer({ port = +process.argv[2] || 5199, floorHtml } =
       res.on('close',()=>stream.destroy())
       return stream.pipe(res)
     }
+    if (!floor && !archive) {
+      const info = fs.statSync(file)
+      const tag = '"' + info.size + '-' + Math.round(info.mtimeMs) + '"'
+      res.setHeader('etag', tag)
+      if (req.headers['if-none-match'] === tag) {
+        res.writeHead(304)
+        return res.end()
+      }
+    }
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404); return res.end('not found') }
       if (floor) {
         let body
-        try { body = floorPage(floorHtml ?? data.toString('utf8')) }
+        try { body = floorPage(floorHtml ?? data.toString('utf8'), { isPointer }) }
         catch (error) {
           console.error(error.message)
           res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' })
@@ -345,6 +373,11 @@ export function createLabServer({ port = +process.argv[2] || 5199, floorHtml } =
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const port = +process.argv[2] || 5199
-  createLabServer({ port }).listen(port, '127.0.0.1', () =>
-    console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))
+  const approvedIds = Object.keys(approved)
+  const hydratedToys = approvedIds.filter(id => installed(study(approved[id]))).length
+  createLabServer({ port }).listen(port, '127.0.0.1', () => {
+    console.log(`Display Lab:   http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`)
+    console.log(`Explore floor: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/floor/`)
+    console.log(`Hydrated toys: ${hydratedToys}/${approvedIds.length}`)
+  })
 }

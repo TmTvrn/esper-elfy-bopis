@@ -758,7 +758,7 @@ if(atCart){
 if(views.jawbox)views.thirdVoice={from:[jawbox.x,8,jawbox.z+2.15],to:[jawbox.x,8.04,jawbox.z+.57]}
 
 async function play(){
-  if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
+  if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.allSettled([document.querySelector('.hero img')?.decode?.(),otherArt.decode()])
   await runGame({ world,job,views,createRenderer,setup,otherArt,colorBrowse:true,maxPixelRatio })
 }
 play().catch(startError)

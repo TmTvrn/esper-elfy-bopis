@@ -37,13 +37,14 @@ async function withServer(options, fn) {
   }
 }
 
-test('M01 GET floor/ injects play.js, importmap, base href, floor.css and hero swap', async () => {
-  await withServer({}, async ({ request }) => {
+test('M01 GET floor/ injects play.js, importmap, base href, floor.css and hero swap when hydrated', async () => {
+  await withServer({ isPointer: () => false }, async ({ request }) => {
     const res = await request(`${LAB}floor/?visit=chill&perf=1`)
     assert.equal(res.status, 200)
     assert.equal(res.headers['content-type'], 'text/html')
     assert.equal(res.headers['cross-origin-resource-policy'], 'same-origin')
     assert.equal(res.headers['x-content-type-options'], 'nosniff')
+    assert.equal(res.headers.etag, undefined, 'dynamic floor/ HTML must not emit a static ETag')
     assert.match(res.body, /<base href="\/game\/">/)
     assert.match(res.body, /<script type="importmap">\{"imports":\{"three":"\/game\/node_modules\/three\/build\/three\.module\.js","three\/addons\/":"\/game\/node_modules\/three\/examples\/jsm\/"\}\}<\/script>/)
     assert.match(res.body, /<link rel="stylesheet" href="\/art-source\/shelf-atlas\/display-lab\/floor\/floor\.css">/)
@@ -106,6 +107,7 @@ test('M01 core directory, HTML, JS, JSON, and archive routes respond as expected
 
     const archive = await request('/art-source/shelf-atlas/research/index.html')
     assert.equal(archive.status, 200)
+    assert.equal(archive.headers.etag, undefined, 'rewritten archive HTML must not emit a static ETag')
     assert.match(archive.body, /href="\.\.\/display-lab\/floor\/"/)
 
     const homes = await request(`${LAB}casting/homes.json`)
@@ -143,5 +145,41 @@ test('M01 rejects disallowed paths, traversal, non-GET/HEAD methods, and foreign
   })
 })
 
-test.todo('M06: unhydrated LFS pointers return HTTP 404 with x-lfs-pointer: 1')
-test.todo('M07: directory paths without trailing slash return 302 preserving query string; realpathSync root')
+test('M06: unhydrated LFS pointers return HTTP 404 with x-lfs-pointer: 1 and floorPage keeps flashfold.webp fallback', async () => {
+  const onlyPointer = file => file.endsWith('039-02.png') || file.endsWith('mab_milktooth.jpg')
+  await withServer({ isPointer: onlyPointer }, async ({ request }) => {
+    const img = await request(`${LAB}casting/refs/mab_milktooth.jpg`)
+    assert.equal(img.status, 404)
+    assert.equal(img.headers['x-lfs-pointer'], '1')
+    assert.equal(img.headers['content-type'], 'text/plain; charset=utf-8')
+
+    const floor = await request(`${LAB}floor/`)
+    assert.equal(floor.status, 200)
+    assert.match(floor.body, /\.\/src\/assets\/flashfold\.webp/)
+    assert.doesNotMatch(floor.body, /039-02\.png/)
+  })
+})
+
+test('M07 & P5-4: trailing-slash 302 redirects preserve query strings; static assets return ETag and 304', async () => {
+  await withServer({}, async ({ request }) => {
+    for (const [withoutSlash, expected] of [
+      ['/art-source/shelf-atlas/display-lab?lowmem', `${LAB}?lowmem`],
+      [`${LAB}floor?visit=chill&perf=1`, `${LAB}floor/?visit=chill&perf=1`],
+      [`${LAB}rally?stop=chill`, `${LAB}rally/?stop=chill`],
+      [`${LAB}catalog`, `${LAB}catalog/`],
+      [`${LAB}staging`, `${LAB}staging/`],
+      [`${LAB}casting`, `${LAB}casting/`],
+    ]) {
+      const res = await request(withoutSlash)
+      assert.equal(res.status, 302, `expected 302 for ${withoutSlash}`)
+      assert.equal(res.headers.location, expected)
+    }
+
+    const first = await request(`${LAB}floor/play.js`)
+    assert.equal(first.status, 200)
+    assert.ok(first.headers.etag, 'expected ETag on static JS module')
+    const second = await request(`${LAB}floor/play.js`, { headers: { 'if-none-match': first.headers.etag } })
+    assert.equal(second.status, 304)
+    assert.equal(second.body, '')
+  })
+})
