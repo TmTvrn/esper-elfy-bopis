@@ -119,5 +119,6 @@
     "title": "Pod Guard · Seed Duty"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "045c3a78377429ea64cdf3664dccd30849bd9d4266645c30055a0332fd1f9873 (JPEGmini canonical, decision 6)"
 }

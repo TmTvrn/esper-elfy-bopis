@@ -16,14 +16,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
    "sha256": "1b15d0e1040b9bb98a2f56751cd88b05d4180cbdd11aa538a5a413791fbbb006",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "ab3e02186402402c6dfc1d1c0d0f9df91784ab1681d5b42eafa5b365f0f7f2f7 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "fb8f30771a946b3b2ac1077c529595fa8f75ff5e7d592d4b707757e8fee3905d (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

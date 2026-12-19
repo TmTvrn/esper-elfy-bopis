@@ -124,7 +124,8 @@
       864,
       1152
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "ccbebbee20445c061386b1914ef4f3baeaaaf7c4799f3cdab163df9c97f7091b (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "food",

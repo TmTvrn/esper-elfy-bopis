@@ -16,14 +16,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
    "sha256": "da63da979cadf7c5902adbd4a26f17b4320f46080b3e40c2a2a1f9dfe4f73e1a",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "37ea2a47369c6284ff04db055d185fd78be36137a46d0c04d038c49935404391 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "45d2ccc51e1e5f606c53c1ae4b1b7653cb15cfd396c5ad4b6077738f7243816b (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

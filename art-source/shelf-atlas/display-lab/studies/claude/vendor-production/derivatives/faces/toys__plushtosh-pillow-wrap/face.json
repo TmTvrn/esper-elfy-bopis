@@ -55,5 +55,6 @@
   "branch": "claude/vendor-production",
   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
   "note": "worker script vendored into the repo; originally run from the session scratchpad"
- }
+ },
+ "superseded_by": "6d1225e877bbcb5d7feb0c4a6306d0f940a257442f0cac4e9650424f25c6ce6a (JPEGmini canonical, decision 6)"
 }

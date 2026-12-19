@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/face.png",
    "sha256": "fe379bf3b3329359706075f2608076e9c9c105ef1899ca726c73b4495e38d339",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "849558c117c0b1c97e805d54ded62633f0ce82b9b7e69fe69b8b386a59c735a8 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",

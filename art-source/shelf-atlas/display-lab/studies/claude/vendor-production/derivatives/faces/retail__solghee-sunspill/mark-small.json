@@ -49,5 +49,6 @@
     256
   ],
   "alpha": true,
-  "render": "mark-small-outlined.svg at 256 px high"
+  "render": "mark-small-outlined.svg at 256 px high",
+  "superseded_by": "4c5770d561a43b7c364bb13c42b8f14682eaab0bc1c3c6a65f1322ca1518cb89 (JPEGmini canonical, decision 6)"
 }

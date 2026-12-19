@@ -89,5 +89,6 @@
       "notes": "Name and count line only, per the prompt. The master's extra descriptor OUTDOOR WATER STENCIL KIT is dropped (prompt asked for no extra copy). Palm motifs in the master are not re-set."
     },
     "name": "type"
-  }
+  },
+  "superseded_by": "9686f7fec7b4f429ee18e19e5608104db612af447ac5419044630f28c5714de2 (JPEGmini canonical, decision 6)"
 }

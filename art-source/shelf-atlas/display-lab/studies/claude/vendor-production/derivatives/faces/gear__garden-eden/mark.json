@@ -41,5 +41,6 @@
     "title": "Garden Eden terrace"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "2391a97d652226aa9c9b57308bcba3f797b4524a6ef8355e252bb4ac5a576b4b (JPEGmini canonical, decision 6)"
 }

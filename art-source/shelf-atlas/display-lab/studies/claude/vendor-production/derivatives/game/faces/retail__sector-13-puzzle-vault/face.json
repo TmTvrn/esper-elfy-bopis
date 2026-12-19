@@ -10,7 +10,8 @@
     "bytes": 451665,
     "width": 521,
     "height": 438,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "63af40192183f124848ec4761a2a6b019afd467ee9a83d58316718ddd21e0fc4 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -116,7 +117,8 @@
       1152,
       864
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "86cc4cbc447852574acf306d3516be42136132032403be4f3a751f54bd8534ce (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "portal",

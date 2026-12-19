@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "a4bf9c967fca13be74f28356258a4601c9552b2c5181a5d5d68901a0c1cb4ac4 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/parcel-regatta/master-uncut.jpg",
-  "sha256": "3edf32e8a267306e1d85891405106ef4b30cb9693cb58d350dfdaa6b9257630f",
+  "sha256": "e7efc8b910e1853092abf93f12ee9dc0a404baae0b97ae6c047b25cbabc5f6a2",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "700ed2378f8d1b1f6b6d9fcbe93b77a130315d3f97a3d6db394041d5363d5b29 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/noon-lantern/master-uncut.jpg",
-  "sha256": "f5343d42ea5cf909eecd5f578e1e1d134d878e71a711607f6357e131cba2a4d0",
+  "sha256": "59881726e7185045794b05190755487201c257a912d15c6cdbd6f9d13241a37b",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -166,5 +166,6 @@
    "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
    "note": "worker script vendored into the repo; originally run from the session scratchpad"
   }
- }
+ },
+ "superseded_by": "e1cf7379d7c5843ae0a73141e062cfbe3bbd189a720511ff2f431dd30388b058 (JPEGmini canonical, decision 6)"
 }

@@ -69,14 +69,16 @@
         "bytes": 891302,
         "width": 878,
         "height": 590,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "8c7d39c2d098464be1c0e14e4d2e1fef0e033c28b575ffebcbf669153cbcda68 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/blue-basin-tide-puzzle",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blue-basin-tide-puzzle",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979"
+      "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+      "superseded_by": "11712f109aae043bf3f8e24e74ebda05cf99e4a45f950385a793fef89c7e353f (JPEGmini canonical, decision 6)"
     },
     {
       "index": 1,
@@ -98,14 +100,16 @@
         "bytes": 960079,
         "width": 832,
         "height": 695,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "401a012e824eb20be9bf44edeea0f505b91071a3766b5ba342cb6606298c8b60 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/blueberry-current-sail-racer",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__blueberry-current-sail-racer",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489"
+      "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+      "superseded_by": "dfaeca0b5978a9f8be5c3925117bb044572db586d5df4f8fc98debff7524fa5e (JPEGmini canonical, decision 6)"
     },
     {
       "index": 2,
@@ -127,14 +131,16 @@
         "bytes": 1717534,
         "width": 1248,
         "height": 832,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "d4b9620399f6282027851a1a3e08a8248cd07d678bb41059c2b2beb77d4df213 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/three-aces-splash-targets",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__three-aces-splash-targets",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35"
+      "master_sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35",
+      "superseded_by": "28957f61a644da333acb736f6b41be2765668b8680af5e19e3394066dfd35c8a (JPEGmini canonical, decision 6)"
     },
     {
       "index": 3,
@@ -156,14 +162,16 @@
         "bytes": 2064746,
         "width": 1344,
         "height": 756,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "41f989ea9499b28f219d49c223454b288528b38c96a9a8df714bdac2f0218401 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/three-aces-water-blaster",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__three-aces-water-blaster",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1"
+      "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
+      "superseded_by": "f1d3d8d4ec2a4de08eaa465c951d9be5a5e3e7b492e42cb4347e1524e545e406 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 4,
@@ -185,14 +193,16 @@
         "bytes": 1647375,
         "width": 864,
         "height": 1152,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "841a7315a30b142dc2379378dec69de608d3faa483ed04dc0aa9a54af6e7449b (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/sunclub-splash-stencils",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sunclub-splash-stencils",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036"
+      "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+      "superseded_by": "9686f7fec7b4f429ee18e19e5608104db612af447ac5419044630f28c5714de2 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 5,
@@ -214,7 +224,8 @@
         "bytes": 2317754,
         "width": 1254,
         "height": 1254,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "482fd8fc9c864f2e26561b8133eb1aa2986108a53a2eea2706eb0ed6f6b23f94 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/tumbletub-floating-rings",
       "face": "face",
@@ -243,7 +254,8 @@
         "bytes": 234514,
         "width": 1160,
         "height": 132,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "9d8bb736cd458dedfd6a910e6ef25767dc39c8f5e7ffce98bc0daf15c5a5ad07 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/fuzion-phase-core",
       "face": "face-2",
@@ -272,7 +284,8 @@
         "bytes": 2719015,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "c2b8e21f61763181b71023cf7aad1dcc42f93697a5249b7b84d8120231c25761 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/fuzion-phase-core",
       "face": "face",

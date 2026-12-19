@@ -24,7 +24,8 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face.png": {
    "branch": "claude/vendor-production",
    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-   "sha256": "f37734db4e8e5136bc9d078966aa3caf74803a25dfaa76d8c1f4a86bb2fff705"
+   "sha256": "f37734db4e8e5136bc9d078966aa3caf74803a25dfaa76d8c1f4a86bb2fff705",
+   "superseded_by": "1e3e19d1a579dfb773b10c98b2fbbf59025a15f92aef44abcb164816e2e69323 (JPEGmini canonical, decision 6)"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face-2.png": {
    "branch": "claude/vendor-production",

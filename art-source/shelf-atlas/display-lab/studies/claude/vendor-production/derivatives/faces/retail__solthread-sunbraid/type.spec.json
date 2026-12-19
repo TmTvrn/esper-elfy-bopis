@@ -29,6 +29,7 @@
   "job": "retail/solthread-sunbraid",
   "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "master_sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9"
+  "master_sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9",
+  "superseded_by": "d581bb99a0fa04f445e0983fce2443b56b18a86f00022f4cfe429a9510de1496 (JPEGmini canonical, decision 6)"
  }
 }

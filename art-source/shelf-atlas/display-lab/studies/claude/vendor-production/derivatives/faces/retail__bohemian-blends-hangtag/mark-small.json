@@ -34,7 +34,8 @@
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
       "branch": "claude/vendor-production",
       "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
-      "sha256": "a837846827ffd48f73bafa2c1f94c22e8a6eafee785e34f19832699ebd4bf63c"
+      "sha256": "a837846827ffd48f73bafa2c1f94c22e8a6eafee785e34f19832699ebd4bf63c",
+      "superseded_by": "458021a34e95d5fed77b67a04b7c2746e908ee608e437182407f35a01dcab4b5 (JPEGmini canonical, decision 6)"
     }
   ],
   "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."

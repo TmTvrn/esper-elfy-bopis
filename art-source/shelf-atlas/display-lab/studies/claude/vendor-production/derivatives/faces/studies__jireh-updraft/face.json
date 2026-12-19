@@ -151,5 +151,6 @@
       187
     ]
   ],
-  "method": "tools/cutout.py --rect 50,80,765,1000 (grabcut) of the whole toy, unioned with a hand polygon of the navy lid (lid_polygon) where it matched the navy backdrop; straight-on master, identity warp. The clear bell keeps the dark studio colour seen through it."
+  "method": "tools/cutout.py --rect 50,80,765,1000 (grabcut) of the whole toy, unioned with a hand polygon of the navy lid (lid_polygon) where it matched the navy backdrop; straight-on master, identity warp. The clear bell keeps the dark studio colour seen through it.",
+  "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
 }

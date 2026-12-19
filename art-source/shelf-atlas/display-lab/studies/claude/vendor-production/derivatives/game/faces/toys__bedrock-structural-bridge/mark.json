@@ -121,7 +121,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "0532b9a289b08a9b7354a18d4fb3e54fa4416961d463a5f109d213b0bfe6870b (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "construction",

@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face.png",
    "sha256": "2c206417c3eb3a2bbe3b1045b33f1dd6af861d28baa13c1afd1ee643d6e2f77b",
-   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+   "superseded_by": "d145253304422a015687a2f7c34b08eeca8172fba593b9fd88db428d4835bc8c (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",

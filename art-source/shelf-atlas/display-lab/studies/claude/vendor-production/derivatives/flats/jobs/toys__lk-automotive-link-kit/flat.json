@@ -356,7 +356,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2"
+  "sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+  "superseded_by": "5363589d9d0aacf677e4d09797334d884a1fde0a39314e5d322e6573a29e6483 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "5363589d9d0aacf677e4d09797334d884a1fde0a39314e5d322e6573a29e6483 (JPEGmini canonical, decision 6)"
 }

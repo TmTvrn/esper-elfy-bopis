@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "88ab879dcd600e541b1bccae7892c07e9f135100c7f3e4c18d6af6b09eae4e1f (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/post-rush/master-uncut.jpg",
-  "sha256": "2b8083962dd15d0571761844764ad2d54845bf87863b969906a4257fcb1dffb2",
+  "sha256": "9537bc2bb66b4d98d455c1652f34cb3c7b8e56e310ec68636a368d88c765a917",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

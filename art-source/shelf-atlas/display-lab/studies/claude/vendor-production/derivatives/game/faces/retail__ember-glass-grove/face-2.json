@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/face-2.png",
     "commit": null,
-    "sha256": "f8f623e11f3fb235e299a02c0279c284b91deb366a0abd25151c7b018e1353b9",
-    "bytes": 76069,
+    "sha256": "56a5453f4554a4b774ea04fe22eb081ef486e9e7bd4c1579220c2ad63908adf9",
+    "bytes": 67819,
     "width": 355,
     "height": 132,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "ca49cec4ecbe41a5c99768ac32f3610b54c53c77ad0103f8bf89db682e4e4b91 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "grove",

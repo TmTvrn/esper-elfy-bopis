@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "6610be23a4ca7cc1756f28fe7ff1eaf1a574e5cac8c398cccadb4701d2191e37 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/luna-descent/master-uncut.jpg",
-  "sha256": "b71475e13cac4d24c551fb164cd230392b497de8f802217e328de7543ecbaf91",
+  "sha256": "476998feb505dd833d739b49cf9fbc84e6033fdb10433b0aaf62a29ee7b3a9a2",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

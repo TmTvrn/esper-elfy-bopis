@@ -36,5 +36,6 @@
   ],
   "power_of_two": true,
   "method": "native crop (no resampling) made seamless by blending with its half-period roll under a centre-weighted pyramid mask; tile 2x2 to check",
-  "material": "charcoal leaning-slab faux rock of the arch (right jamb, below the lamp)"
+  "material": "charcoal leaning-slab faux rock of the arch (right jamb, below the lamp)",
+  "superseded_by": "be8da48ceca36cefbfec3dfe20a7240ed55a9adeaa400e60445d06359ed4c325 (JPEGmini canonical, decision 6)"
 }

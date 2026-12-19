@@ -26,5 +26,6 @@
     132
   ],
   "method": "rectangular crop",
-  "face": "Clickle LAB lettering on the cobalt card (opaque crop)"
+  "face": "Clickle LAB lettering on the cobalt card (opaque crop)",
+  "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
 }

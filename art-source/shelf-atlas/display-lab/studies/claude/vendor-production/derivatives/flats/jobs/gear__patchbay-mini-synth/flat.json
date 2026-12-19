@@ -23,7 +23,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
-   "sha256": "0da44d1795f42ad7cb474ddc513706adbc5034fd3b770c009f25f1c507b01408",
+   "sha256": "ab5d7062ee6a02d3a10556cf11bab90b60ea1b7fa28095075bd7c1f3d6b6d147",
    "px": [
     1152,
     864
@@ -111,7 +111,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25"
+  "sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+  "superseded_by": "859a8411f5e11b80b8f1ac5bcccdb60a4537d0369058cb8dea07da3a899cc5b9 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__patchbay-mini-synth --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "859a8411f5e11b80b8f1ac5bcccdb60a4537d0369058cb8dea07da3a899cc5b9 (JPEGmini canonical, decision 6)"
 }

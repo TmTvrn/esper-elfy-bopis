@@ -367,7 +367,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d"
+  "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+  "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
 }

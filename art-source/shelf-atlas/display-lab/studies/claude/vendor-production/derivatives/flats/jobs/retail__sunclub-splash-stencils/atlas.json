@@ -15,14 +15,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
    "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
-   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+   "superseded_by": "841a7315a30b142dc2379378dec69de608d3faa483ed04dc0aa9a54af6e7449b (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "9686f7fec7b4f429ee18e19e5608104db612af447ac5419044630f28c5714de2 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

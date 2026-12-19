@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "hideout",

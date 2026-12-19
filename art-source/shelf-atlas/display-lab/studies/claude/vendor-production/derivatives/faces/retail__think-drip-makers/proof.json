@@ -21,5 +21,6 @@
     "title": "Think Drip · ink maze"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "35c84b6d8e6b13ced4129e68a85e11169eb8abdfa431a473bbb4f2b74f542f1e (JPEGmini canonical, decision 6)"
 }

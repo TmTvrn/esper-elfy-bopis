@@ -29,5 +29,6 @@
     69,
     87
   ],
-  "method": "OpenCV GrabCut inside rect [662, 492, 738, 590], feather 1 px. Small enamel maker plate on the door, about 70 px native."
+  "method": "OpenCV GrabCut inside rect [662, 492, 738, 590], feather 1 px. Small enamel maker plate on the door, about 70 px native.",
+  "superseded_by": "ddabf3b29861ada3a555ef8af2bb7e91d49f03e365281167d2e193b634d75af8 (JPEGmini canonical, decision 6)"
 }

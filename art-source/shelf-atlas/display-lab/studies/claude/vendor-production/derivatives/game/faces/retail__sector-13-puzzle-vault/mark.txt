@@ -17,6 +17,7 @@ Native Dimensions: 1152 x 864
 Format: JPEG (RGB)
 File Size Bytes: 727876
 SHA-256: 4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761
+Superseded by: 86cc4cbc447852574acf306d3516be42136132032403be4f3a751f54bd8534ce (JPEGmini canonical, decision 6)
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sector-13/sector-13-logo.png

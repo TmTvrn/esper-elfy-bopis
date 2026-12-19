@@ -26,11 +26,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "5d6ccc17d68c9ed73619e5075be455440166af61c7dd3ccd5d36f25a681d8e53 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/pocket-volts/master-uncut.jpg",
-  "sha256": "5992f426df9485a659d0f434ea52a997e80f9df373282adc12a094b66ee79749",
+  "sha256": "e8eee4f0c58e9b062113d1403c76cd3e88eb92ba44bf7bec0b7e2e5d812dd966",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [
@@ -92,7 +93,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/pocket-volts/prompt.txt",
   "prompt_sha256": "106941cc398a0446cc37cf486ad32fc2ca04dabcba060f1b803dd2948a13eb7b",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nMake two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell.\n\nAspect 2:1. Keep both equal vertical fields cleanly separated across the vertical center line and centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nMake two equal vertical fields. A blue negative-space bolt and its orange partner almost meet across a dark seam. Let three bars fill from the base toward the points. Each field should work independently on its own cell.\n\nAspect 2:1. Keep both equal vertical fields cleanly separated across the vertical center line and centered within the 2:1 band.",
+  "neon_output_sha256_superseded_by": "5d6ccc17d68c9ed73619e5075be455440166af61c7dd3ccd5d36f25a681d8e53 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "e8eee4f0c58e9b062113d1403c76cd3e88eb92ba44bf7bec0b7e2e5d812dd966 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/voltwink/pocket_volts_textfree.py",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

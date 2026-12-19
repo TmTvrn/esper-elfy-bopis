@@ -38,7 +38,7 @@
    ]
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face-2.png": {
-   "sha256": "26325e4a3076c1bdc4f2e2a2395bc97023cc3b591d8cc2eeff4b1e317d61088c",
+   "sha256": "a9c088e69eb1960a576980e8f2282a6a8e1459d2fcc8f40828a04e18276516c6",
    "size": [
     630,
     166
@@ -114,7 +114,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647"
+  "sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+  "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-updraft --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-updraft --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
 }

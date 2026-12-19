@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/face.png",
    "sha256": "590a0fe7d1e9fcf67ee49a737580faee105a569a84fc4745547f831ff59c3dd1",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "06a71696c49d3d27181d9b1fa3add7700680bcd2324681c1b66606cc9fbb3c5d (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",

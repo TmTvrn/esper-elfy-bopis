@@ -17,7 +17,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face-2.png",
-   "sha256": "b35c187f26ac90ce6289a87d85e8e1cace311dafb83fc45a40afc05518253938",
+   "sha256": "da073f6c42834342494fe672c4364e10e948458b188d2eb92e20b3160a26743c",
    "px": [
     187,
     123
@@ -27,7 +27,7 @@
   },
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face.png",
-   "sha256": "797b54cba7f0624426a524761a34873318ee7f84070c7c002fa1ed41955b8682",
+   "sha256": "e5d95fa94b55d7ea6fbf259d395ca6e772edcf3858f2b52b724312fff7ee2aa3",
    "px": [
     222,
     385
@@ -117,7 +117,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9"
+  "sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+  "superseded_by": "88697159dbce088de2c86dd652e30cd57a0041c4367dd7142209de336a0a9ae9 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "88697159dbce088de2c86dd652e30cd57a0041c4367dd7142209de336a0a9ae9 (JPEGmini canonical, decision 6)"
 }

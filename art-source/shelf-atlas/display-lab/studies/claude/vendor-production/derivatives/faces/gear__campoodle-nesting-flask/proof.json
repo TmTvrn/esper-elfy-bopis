@@ -21,5 +21,6 @@
     "title": "Map flask and mug"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "8e9d859dfb6b7151e3ac271494ed2bfd560580326a009233d8af2ac9cfd7630c (JPEGmini canonical, decision 6)"
 }

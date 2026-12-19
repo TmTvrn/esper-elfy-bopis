@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/face.png",
    "sha256": "f00e1f7bae6c5d17eaa9b74d27ae345903978efdb69e2c28f17d84ee79f87fe6",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "deb9a2994aed4dd8034561ba3d4708200a148d9ab84f7c2a383da253817394a2 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",

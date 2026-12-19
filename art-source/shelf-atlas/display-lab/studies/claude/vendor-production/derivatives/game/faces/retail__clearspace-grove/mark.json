@@ -121,7 +121,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "79a2873e5a44cd8edd9c19a1a20f47f39b1dfd4c6521f8d3406e4c938179c5c5 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "grove",

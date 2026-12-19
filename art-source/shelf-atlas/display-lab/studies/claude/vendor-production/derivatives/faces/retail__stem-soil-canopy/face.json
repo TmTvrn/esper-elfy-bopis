@@ -41,5 +41,6 @@
     "title": "Root to canopy"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "88697159dbce088de2c86dd652e30cd57a0041c4367dd7142209de336a0a9ae9 (JPEGmini canonical, decision 6)"
 }

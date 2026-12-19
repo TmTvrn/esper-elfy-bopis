@@ -124,7 +124,8 @@
       864,
       1152
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "portal",

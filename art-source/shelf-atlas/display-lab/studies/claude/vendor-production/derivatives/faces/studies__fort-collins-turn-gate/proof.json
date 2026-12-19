@@ -20,5 +20,6 @@
     798
   ],
   "status": "ready",
-  "worker": "W2"
+  "worker": "W2",
+  "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
 }

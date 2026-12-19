@@ -16,14 +16,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/face.png",
    "sha256": "449b4197d86ace2f809f5e73a2bb00f727f6a53fa7131dd469ad44b8a7acd2cc",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "ca5a4062ffdf1b6fc0e7413959c6601a16d01f0c1f7b1cb4a47798b403fb6106 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "dcb5cd93a1e7d5c52ce067b7ca174c8ff87650060b60ba096d64bf0d5697a678 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

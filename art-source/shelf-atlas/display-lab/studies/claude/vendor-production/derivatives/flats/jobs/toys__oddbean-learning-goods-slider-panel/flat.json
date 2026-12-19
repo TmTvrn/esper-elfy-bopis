@@ -111,7 +111,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b"
+  "sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+  "superseded_by": "7af25c938464bdab0908b6ac0fd5b3865639fb9ec4a9ad412d8cc9677d70442e (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "7af25c938464bdab0908b6ac0fd5b3865639fb9ec4a9ad412d8cc9677d70442e (JPEGmini canonical, decision 6)"
 }

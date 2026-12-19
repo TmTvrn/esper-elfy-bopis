@@ -94,5 +94,6 @@
     "title": "Misting alcove"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "8a1b9356bb799cb9aa0736a3ef70c68311c947b3d6e7ab69310e6eeeebb301ee (JPEGmini canonical, decision 6)"
 }

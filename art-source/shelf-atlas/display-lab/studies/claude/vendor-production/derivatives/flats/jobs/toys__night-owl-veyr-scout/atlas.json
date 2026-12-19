@@ -15,12 +15,14 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/face.png",
    "sha256": "7e8d83a8901900cf4c4f0e1e119ba43bc6fdc5122456cd9c3b0500173cc21a58",
-   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+   "superseded_by": "9e4d2eb5982d07a58d9e62240cb2c7cde40e7e0fceb2525e56a072a7e2d4ccc1 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/mark.png",
    "sha256": "e2e186cc37ed2e0aaddecd43a27d8d20119ab910eca686ec94e047df908835dc",
-   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+   "superseded_by": "842ccd00b52907bfa542f9b5afa432a97e5dd98f5e1643f4ac3d6ef9906ec43b (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",

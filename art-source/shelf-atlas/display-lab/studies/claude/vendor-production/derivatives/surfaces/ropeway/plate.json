@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "f07a212d8901b497f69bf09671d99148dc0383b326c2260619810cb541c02b07 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/ropeway/master-uncut.jpg",
-  "sha256": "a6548e3641c52e94f07209f53a192ff4d486d5129ac50dd2054440e450656e9f",
+  "sha256": "3038162ceeb44007ddda0ffd210cfa7d19c90a3ad91e5db8aa82f651117ccaf6",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

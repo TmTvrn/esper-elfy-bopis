@@ -76,7 +76,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__black-lagoon-ooze-tin",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6"
+      "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+      "superseded_by": "45f61fafacd56e00bdf6e9a123b9cf293ebd299939b031ad90725839e2519703 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 1,
@@ -105,7 +106,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__gunkworks-mixing-kit",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3"
+      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+      "superseded_by": "7652a77eccd498460de6e8aab92f82e6ee2f95e9a090ee30f11b42d4e1357b18 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 2,
@@ -134,7 +136,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__gunkworks-mixing-kit",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3"
+      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+      "superseded_by": "7652a77eccd498460de6e8aab92f82e6ee2f95e9a090ee30f11b42d4e1357b18 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 3,
@@ -163,7 +166,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__mondomold-spiral-mold",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76"
+      "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+      "superseded_by": "a2b003c1313ec2a3f92a1ebda850bf75200236196fd71bf92b27335e85a550de (JPEGmini canonical, decision 6)"
     },
     {
       "index": 4,
@@ -221,7 +225,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+      "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 6,
@@ -250,7 +255,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+      "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 7,
@@ -279,7 +285,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+      "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 8,
@@ -308,7 +315,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
       "master": null,
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+      "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 9,

@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "7726c15be242056a40b01f8e954830e851cb71c2ce504536a3f462e3094a3261 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/high-camp/master-uncut.jpg",
-  "sha256": "e9472165d9d2eaaae9ddee4028d50c657edf8ba64afe569378646668d015f037",
+  "sha256": "2cab7326b313a4da05e3fd367bc1bff3415d3d1a06352676179242decb34910a",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

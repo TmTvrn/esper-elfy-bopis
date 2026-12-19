@@ -24,7 +24,8 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/face.png": {
    "branch": "claude/vendor-production",
    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-   "sha256": "0f6e0f2c76bc5be8aebfe0bde3397171a7431a06b8ce2c4186cf9726b7533962"
+   "sha256": "0f6e0f2c76bc5be8aebfe0bde3397171a7431a06b8ce2c4186cf9726b7533962",
+   "superseded_by": "dfdde2c891996fbe49b74d7bca346b9ad409eae73e42bfe354230a1d80cd98cc (JPEGmini canonical, decision 6)"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/face-2.png": {
    "branch": "claude/vendor-production",

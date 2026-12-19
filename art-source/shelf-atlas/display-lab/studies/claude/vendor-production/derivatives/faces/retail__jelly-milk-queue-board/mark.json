@@ -29,5 +29,6 @@
     780,
     387
   ],
-  "method": "OpenCV GrabCut inside rect [36, 56, 830, 446], feather 1 px. Jellymilk logo with splash, coil and pod."
+  "method": "OpenCV GrabCut inside rect [36, 56, 830, 446], feather 1 px. Jellymilk logo with splash, coil and pod.",
+  "superseded_by": "ccbebbee20445c061386b1914ef4f3baeaaaf7c4799f3cdab163df9c97f7091b (JPEGmini canonical, decision 6)"
 }

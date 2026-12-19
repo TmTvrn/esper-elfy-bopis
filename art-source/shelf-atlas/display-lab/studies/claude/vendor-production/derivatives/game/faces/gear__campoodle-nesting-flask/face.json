@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
     "commit": null,
-    "sha256": "923b6546569ab851006db0815f07adb3153971b1e3a54573b10346434823bde7",
-    "bytes": 1096293,
+    "sha256": "ac9ed9e1f368714266680b22a8329df9c642408bc014a6bd92fddd8fdd10bacc",
+    "bytes": 998672,
     "width": 864,
     "height": 1152,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "8e9d859dfb6b7151e3ac271494ed2bfd560580326a009233d8af2ac9cfd7630c (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "trail",

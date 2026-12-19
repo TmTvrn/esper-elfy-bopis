@@ -26,7 +26,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
   "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85"
+  "sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+  "superseded_by": "4c5770d561a43b7c364bb13c42b8f14682eaab0bc1c3c6a65f1322ca1518cb89 (JPEGmini canonical, decision 6)"
  },
  "notes": "Earlier practice preset derivatives/flats/snacks/sunspill-drop-label.svg used the same 40 x 48 egg; this one carries the approved master art.",
  "sources": {

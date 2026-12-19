@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "59586cbdd1730ef6d2dc1d5397b2b0bfb7cb2400b6a757df4831e1804add3758 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/tide-in-a-tin/master-uncut.jpg",
-  "sha256": "cf1a18045a80580c84eb43122a80f6f18fb72c5b0f00e12c8a811204b0d6bbae",
+  "sha256": "e3647792e3bc2a4d5895fe33548f823523c86d59b66a1d50d65b305071bc1597",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

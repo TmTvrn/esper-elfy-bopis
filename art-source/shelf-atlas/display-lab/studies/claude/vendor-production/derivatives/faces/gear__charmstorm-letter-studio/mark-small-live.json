@@ -38,13 +38,15 @@
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/face.png",
       "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
       "sha256": "827ce97fcb5b0e7be57173bb200d37a21dbd0a7f36e25c5d4946a7b3e56d5681",
-      "pixels": null
+      "pixels": null,
+      "superseded_by": "e8e87ec1bad0489ff36714e0fb76a33111de11ac38d93c99daead2518c752676 (JPEGmini canonical, decision 6)"
     },
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark.png",
       "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
       "sha256": "ea71bdb404f2a0dc7a547ad462d0a000fa0516f6e5329d0dbd9b91259d6e4e90",
-      "pixels": null
+      "pixels": null,
+      "superseded_by": "34b8b752ef7f333b5bf483b41667ed8b045a61cb9d10b387686d158883406c55 (JPEGmini canonical, decision 6)"
     }
   ],
   "proposed_use": "Charmstorm Studio",

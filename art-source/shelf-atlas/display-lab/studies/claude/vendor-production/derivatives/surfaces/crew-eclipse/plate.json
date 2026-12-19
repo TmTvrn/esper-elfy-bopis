@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "4bdd3561dec1aa10010a64b28c72ebed2e9e5d489cc86b5a7687af924c21ced4 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/crew-eclipse/master-uncut.jpg",
-  "sha256": "c666db60b31772d14725b92dec781ba2e7cf424e6cf2b856660440de50a7a5ca",
+  "sha256": "517c049a0cb9dad347e755ebd1c7ac848e9d62476ae0b2e00bce306ad578cc78",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "4e4edefac73af1cb048670a9a7037ead08b11151bf29b1939fc41c6c400d5dc5 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/night-pearl/master-uncut.jpg",
-  "sha256": "70d35e4ad84ab58a1260f3334925b8d3f18dce44718f9cfd714800f9f9286387",
+  "sha256": "ddd8516a6295c34c240f0200dbcb5fcb3217ca392e96663bf770cfbc8fa1d3cd",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -28,5 +28,7 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/face.png"
  ],
- "shelf_h": 96
+ "shelf_h": 96,
+ "output_sha256_superseded_by": "06c89b37a0f1107489315af963ed96485b2cb8edf1419d419ebfb1cacb5bd1cb (JPEGmini canonical, decision 6)",
+ "master_sha256_superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
 }

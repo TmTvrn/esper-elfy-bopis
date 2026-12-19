@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
    "sha256": "0084168f0248588a2bd16f831d81ad2a4823249ebd8b033636a9331fb22e2311",
-   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "superseded_by": "d840d8679c1aaa296bea57cf12dba516dc96ffd73d9fe4adc22bcde38d9997f7 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png",

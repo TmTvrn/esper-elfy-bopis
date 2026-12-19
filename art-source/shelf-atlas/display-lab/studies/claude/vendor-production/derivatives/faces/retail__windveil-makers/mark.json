@@ -40,5 +40,6 @@
   },
   "status": "ready",
   "worker": "W10",
-  "face": "spiral motif from the fan leaf"
+  "face": "spiral motif from the fan leaf",
+  "superseded_by": "1f62c6402c2fcb1ebc4efb30a57989e97343f0deecd57fa746fd370b0e3dc4bf (JPEGmini canonical, decision 6)"
 }

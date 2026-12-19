@@ -61,11 +61,38 @@ CATS = {
 
 
 def sha(p):
-    h = hashlib.sha256()
+    """SHA-256 of the content. An unhydrated Git LFS pointer yields its recorded oid, as in check_provenance.py."""
     with open(p, 'rb') as f:
+        head = f.read(200)
+        if head.startswith(b'version https://git-lfs'):
+            m = re.search(rb'oid sha256:([0-9a-f]{64})', head + f.read(1024))
+            if m:
+                return m.group(1).decode()
+        f.seek(0)
+        h = hashlib.sha256()
         for b in iter(lambda: f.read(1 << 20), b''):
             h.update(b)
     return h.hexdigest()
+
+
+_CANON = None
+
+
+def canonical(path, oid):
+    """Follow art-source/JPEGMINI-MAP.tsv from a recorded oid to the compressed bytes now in the repository.
+    The compressed files are canonical (decision 6); oids the map does not convert are returned unchanged."""
+    global _CANON
+    if _CANON is None:
+        _CANON = {}
+        mp = os.path.join(REPO, 'art-source/JPEGMINI-MAP.tsv')
+        if os.path.exists(mp):
+            chains = defaultdict(list)
+            for r in csv.DictReader(open(mp, newline=''), delimiter='\t'):
+                chains[r['path']].append(r)
+            for p, rs in chains.items():
+                for i, r in enumerate(rs):
+                    _CANON[(p, r['old_oid'])] = rs[-1]['new_oid']
+    return _CANON.get((path, oid), oid)
 
 
 def rel(p):
@@ -257,15 +284,17 @@ def source_manifest(rows_q, tasks, masters_root):
     for p, v in sorted(by.items()):
         recs = {r for r in recorded.get(p, set()) if r[1]}
         commits = sorted({c for c, _ in recs if c}) or []
-        shas = sorted({s for _, s in recs})
+        shas = sorted({canonical(p, s) for _, s in recs})
         sha_m, check = '', ''
-        for root in (masters_root, REPO):
+        for root in (REPO, masters_root):  # the repository copy is canonical (decision 6)
             f = os.path.join(root, p)
             if os.path.exists(f):
                 sha_m = sha(f); check = 'hashed'
                 break
         if shas and sha_m:
             check = 'matches' if sha_m in shas else 'DIFFERS from recorded'
+            if check == 'matches' and any(canonical(p, s) != s for _, s in recs):
+                check = 'matches JPEGmini canonical (JPEGMINI-MAP; the recorded commit holds the pre-conversion bytes)'
         elif shas:
             check = 'recorded only'
         jobs = sorted(v['jobs'])
@@ -362,8 +391,10 @@ def main():
                 msha = json.load(open(fj)).get('master_sha256', '') or ''
             except Exception:
                 pass
+        if msha and mpath:
+            msha = canonical(mpath, msha)
         if not msha and mpath:
-            for root in (a.masters_root, REPO):
+            for root in (REPO, a.masters_root):  # the repository copy is canonical (decision 6)
                 if os.path.exists(os.path.join(root, mpath)):
                     msha = sha(os.path.join(root, mpath)); break
         faces = sorted(glob.glob(os.path.join(fd, 'face*.png')), key=lambda p: (len(p), p))

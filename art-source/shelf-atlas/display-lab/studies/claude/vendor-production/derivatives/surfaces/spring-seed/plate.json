@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "8ed01b9f0b242caa81e3aa963e53aa0970e7b3680ed67d563117f5ba972cd3ad (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/spring-seed/master-uncut.jpg",
-  "sha256": "7320b1574626cd1ad3f5d5522c986d2ccf6550ada155f11d0409f9a99fb940b7",
+  "sha256": "1905c2d34b626cf93e7586ebc5f6f0db068f59de558a6dec8884a8ce611ad8c0",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -26,5 +26,6 @@
     156
   ],
   "method": "rectangular crop",
-  "face": "BF block monogram (opaque crop; sits on the printed slash panel)"
+  "face": "BF block monogram (opaque crop; sits on the printed slash panel)",
+  "superseded_by": "75ab8d75559a95ec10412d5c141af0aae9ffbbce862c081016e17e45e7344949 (JPEGmini canonical, decision 6)"
 }

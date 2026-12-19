@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "ac73c1302b304debab763934ef34a47eee5e3e70465d195360ec280b98f80ac6 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/saddle-of-glass/master-uncut.jpg",
-  "sha256": "9a1644fd8c5db416a178b095d3115e306cc95fd40efb85022319f5969e027d0b",
+  "sha256": "a071f9b951eb1d372e1610832d570593b38a339677b684c2984b1a55ffeb6a8b",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

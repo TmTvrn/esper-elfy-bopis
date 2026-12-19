@@ -29,5 +29,6 @@
     194,
     99
   ],
-  "method": "OpenCV GrabCut inside rect [272, 428, 478, 564], feather 1 px. Brushed silver and blue VF inlay, seen obliquely (not rectified)."
+  "method": "OpenCV GrabCut inside rect [272, 428, 478, 564], feather 1 px. Brushed silver and blue VF inlay, seen obliquely (not rectified).",
+  "superseded_by": "f80ad567187581e9e7f46e2fe0da84c814cdf1ee713f348c297b7783e9e6740f (JPEGmini canonical, decision 6)"
 }

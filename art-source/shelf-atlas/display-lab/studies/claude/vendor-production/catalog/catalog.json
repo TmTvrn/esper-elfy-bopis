@@ -8253,7 +8253,9 @@
    "group_prompt_paths": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solbird-grove.txt || art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solbird-sun.txt",
    "notes_area": "The bohemian room",
    "kind": "pack",
-   "reference_commit": "e24008f48592410534aa931adbf31e823b6afdbe"
+   "reference_commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+   "sha256_superseded_by": "31c608e198f930f0de576d17d95f5151623d638ae02c7b061ca2c8ae0828996d (JPEGmini canonical, decision 6)",
+   "sources_sha256_superseded_by": "31c608e198f930f0de576d17d95f5151623d638ae02c7b061ca2c8ae0828996d (JPEGmini canonical, decision 6)"
   },
   {
    "id": "solghee/solghee-drop",

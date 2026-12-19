@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face-2.png",
    "sha256": "b0753cb4bb5bf700295b2b336b640c8c5afe488611b4f66346a333260d097d3d",
-   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "superseded_by": "515c5861ba2747625cfb485cec226cc05e4ed43ba8385af4358fee02ecb27735 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
@@ -28,7 +29,8 @@
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "45ff04fca502b4eb68db14c4987697a051daf49ae95aa09a631425cde50113b8 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

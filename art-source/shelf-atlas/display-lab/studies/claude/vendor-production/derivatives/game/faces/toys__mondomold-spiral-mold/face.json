@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "a2b003c1313ec2a3f92a1ebda850bf75200236196fd71bf92b27335e85a550de (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "garden",

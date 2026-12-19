@@ -24,7 +24,8 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/face.png": {
    "branch": "claude/vendor-production",
    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
-   "sha256": "97cc402035bc81efed359ab6a6e1c812639682eefc6be599490cb0462fa1233c"
+   "sha256": "97cc402035bc81efed359ab6a6e1c812639682eefc6be599490cb0462fa1233c",
+   "superseded_by": "56e275011670645f6f221e08e5ae38088d09e15eccefb1c7a7a39e1c4fae6f7d (JPEGmini canonical, decision 6)"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.png": {
    "branch": "claude/vendor-production",

@@ -30,5 +30,6 @@
     484,
     209
   ],
-  "method": "OpenCV GrabCut inside the Sector badge on the rectified door, feather 1 px"
+  "method": "OpenCV GrabCut inside the Sector badge on the rectified door, feather 1 px",
+  "superseded_by": "86cc4cbc447852574acf306d3516be42136132032403be4f3a751f54bd8534ce (JPEGmini canonical, decision 6)"
 }

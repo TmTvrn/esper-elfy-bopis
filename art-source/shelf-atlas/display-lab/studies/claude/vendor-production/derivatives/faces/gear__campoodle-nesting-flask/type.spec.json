@@ -33,6 +33,7 @@
   "job": "gear/campoodle-nesting-flask",
   "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86"
+  "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+  "superseded_by": "8e9d859dfb6b7151e3ac271494ed2bfd560580326a009233d8af2ac9cfd7630c (JPEGmini canonical, decision 6)"
  }
 }

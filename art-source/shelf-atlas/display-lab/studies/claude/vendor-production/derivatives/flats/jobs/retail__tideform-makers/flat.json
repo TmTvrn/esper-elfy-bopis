@@ -23,7 +23,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face.png",
-   "sha256": "556172d415bc3bd0ed5f238fba3d1e990d3ed36962f0ff542c27ba6cd2b4dabf",
+   "sha256": "f628cf15a05138c5225bdff69cc387d81dddec06993232e5d3573df60a41a92d",
    "px": [
     223,
     282
@@ -32,7 +32,7 @@
   },
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.png",
-   "sha256": "1bf5dec72e85fe8edea05d7b24fcf65b5f87f25f9517d1ff70cd326761c569b2",
+   "sha256": "e3934774c23ff2924aad60b9cf689d6b97cf94c8eba80ccb9926262def24542e",
    "px": [
     323,
     248
@@ -121,7 +121,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d"
+  "sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d",
+  "superseded_by": "5b107b1fdafb24c1552ebc091adc22502a0c3052c02fe5e37567450af29f11be (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tideform-makers --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tideform-makers --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "5b107b1fdafb24c1552ebc091adc22502a0c3052c02fe5e37567450af29f11be (JPEGmini canonical, decision 6)"
 }

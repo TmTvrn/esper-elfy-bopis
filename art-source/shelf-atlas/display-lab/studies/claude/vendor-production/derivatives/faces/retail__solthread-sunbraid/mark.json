@@ -29,5 +29,6 @@
   },
   "status": "ready",
   "worker": "N7-B",
-  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py",
+  "superseded_by": "d581bb99a0fa04f445e0983fce2443b56b18a86f00022f4cfe429a9510de1496 (JPEGmini canonical, decision 6)"
 }

@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "8f9812d5549c07acd6280b14b6d3229d605b69e95452c002257ff8627dd1e3e7 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   960,
@@ -73,7 +74,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/prompt.txt",
   "prompt_sha256": "b504d0a9171ca8d8b02c1308aa28d8b8cd7394e33e97236e921dfd986366c0f6",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA missing bite exposes an arc of floating ruby facets against green-black enamel. One sharp acid-green reflection and a curling chrome stem suggest the bottle in the reference. Keep all the action within a round central medallion.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA missing bite exposes an arc of floating ruby facets against green-black enamel. One sharp acid-green reflection and a curling chrome stem suggest the bottle in the reference. Keep all the action within a round central medallion.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "8f9812d5549c07acd6280b14b6d3229d605b69e95452c002257ff8627dd1e3e7 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "8a92de7cb0df2f2b29451834393e4b72b8d82ff7500bbb2273407543e7379d29 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py apple-orbit  # calls tools/surface_plate.py apple-orbit --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg --branch neon/vendor-art --commit 680dc9e7560a670a35ab4586c6826c96b0a0562d --size 90x90",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -109,13 +112,14 @@
  "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/apple-orbit/master-uncut.jpg",
-  "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+  "sha256": "8a92de7cb0df2f2b29451834393e4b72b8d82ff7500bbb2273407543e7379d29",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/apple-orbit/apple-orbit.jpg",
    "branch": "neon/vendor-art",
    "commit": "680dc9e7560a670a35ab4586c6826c96b0a0562d",
-   "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160"
+   "sha256": "c61f1c849157e21cc7d5ffb97cfb759a153c8ee472f3e31c2b8b81bec0a85160",
+   "superseded_by": "8f9812d5549c07acd6280b14b6d3229d605b69e95452c002257ff8627dd1e3e7 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  }

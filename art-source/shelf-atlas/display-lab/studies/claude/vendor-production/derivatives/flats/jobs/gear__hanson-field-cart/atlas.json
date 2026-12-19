@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/face.png",
    "sha256": "03b09090850c941a7fd13595c55975edc41f1c357684fbad822007f65d201ab9",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "8df7ebfd579c9c1703cbf608a93227bf88c2cb386d926f6d39b0e72c0773c418 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",

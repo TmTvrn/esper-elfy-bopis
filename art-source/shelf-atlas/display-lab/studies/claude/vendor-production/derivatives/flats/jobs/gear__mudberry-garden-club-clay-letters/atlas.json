@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/face.png",
    "sha256": "2aa90edb6e211c99b54222070b31d2d5cbd4d487b6559ffe8b8fc9dd6d29a28c",
-   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+   "superseded_by": "111352a7332815c6735e26e9fa0e42f24b8fda70407d5cba178c5253dce02754 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",

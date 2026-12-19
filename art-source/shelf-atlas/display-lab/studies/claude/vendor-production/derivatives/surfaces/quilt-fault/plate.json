@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "931b6ae41e9e0d13d1d71cb584a2cca2ce7f19b4fbce1b2c2fceef7c4721f271 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/quilt-fault/master-uncut.jpg",
-  "sha256": "7664e4f9ae03a5a2f337bfd4e65344d3676dc93b1532d82ca8bbb32519e9891b",
+  "sha256": "81b7d1ee8582e2838127eb7487101d5f831ed62e9b54e3f532dd35c730257beb",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

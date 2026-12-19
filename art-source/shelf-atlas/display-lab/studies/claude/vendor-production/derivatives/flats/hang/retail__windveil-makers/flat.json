@@ -51,7 +51,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+  "sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+  "superseded_by": "1f62c6402c2fcb1ebc4efb30a57989e97343f0deecd57fa746fd370b0e3dc4bf (JPEGmini canonical, decision 6)"
  },
  "held_from_runtime": [],
  "outputs": [

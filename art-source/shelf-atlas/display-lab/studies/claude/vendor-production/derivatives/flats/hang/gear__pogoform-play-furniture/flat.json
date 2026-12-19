@@ -24,14 +24,16 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/face.png": {
    "branch": "claude/vendor-production",
    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-   "sha256": "7e2af1a7e738bd2bf13d391fcb262163a2cbcc32eb148bca499e2e8edec48a1b"
+   "sha256": "7e2af1a7e738bd2bf13d391fcb262163a2cbcc32eb148bca499e2e8edec48a1b",
+   "superseded_by": "b6debb733fb61a889ea5361e98baf7826c419794a5c774abf925b36233d7940a (JPEGmini canonical, decision 6)"
   }
  },
  "master": {
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b"
+  "sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+  "superseded_by": "6da21ea8e0343588ee748af67c16f5355af4af18ffd16cc848bc7b3deec09d46 (JPEGmini canonical, decision 6)"
  },
  "held_from_runtime": [],
  "outputs": [

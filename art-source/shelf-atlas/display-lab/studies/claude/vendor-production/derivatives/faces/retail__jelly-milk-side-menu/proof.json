@@ -16,5 +16,6 @@
     "gear__asphalt-jelly-splat-course/face.png"
   ],
   "status": "ready",
-  "worker": "W11"
+  "worker": "W11",
+  "superseded_by": "d54cc95896ecd80a47567fc683dcd17ea8e25adb5be3ad62187ddcca1a21d1ca (JPEGmini canonical, decision 6)"
 }

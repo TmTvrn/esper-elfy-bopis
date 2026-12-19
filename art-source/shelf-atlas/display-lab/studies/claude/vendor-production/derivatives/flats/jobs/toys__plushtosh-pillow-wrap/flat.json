@@ -23,7 +23,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face-2.png",
-   "sha256": "60ed4fb5d39e01b0af3176e4298c01513fd7f1b9b63b128a9d47d2ebb228d85f",
+   "sha256": "086601fd42c2f45f7b3bad7d3c8f83def19c820907238586687ff178584609e7",
    "px": [
     1080,
     790
@@ -32,7 +32,7 @@
   },
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
-   "sha256": "991d477541177c0414893f3b341b4db46827984f8db09ec5498b4f8acc0a6345",
+   "sha256": "fd20da3d5776104c5a91e33b267be71773ba9b7c5a53743c308b05a9aa861704",
    "px": [
     1066,
     150
@@ -108,7 +108,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88"
+  "sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+  "superseded_by": "6d1225e877bbcb5d7feb0c4a6306d0f940a257442f0cac4e9650424f25c6ce6a (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "6d1225e877bbcb5d7feb0c4a6306d0f940a257442f0cac4e9650424f25c6ce6a (JPEGmini canonical, decision 6)"
 }

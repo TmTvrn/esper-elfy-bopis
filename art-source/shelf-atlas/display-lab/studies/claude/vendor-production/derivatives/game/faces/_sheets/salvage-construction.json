@@ -69,14 +69,16 @@
         "bytes": 1578482,
         "width": 1248,
         "height": 832,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "e4079e189cf2a583c4e62c29ec8ad97ca578e113fef39e009ecb78f15940c305 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/break-form-block-wall",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__break-form-block-wall",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e"
+      "master_sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
+      "superseded_by": "75ab8d75559a95ec10412d5c141af0aae9ffbbce862c081016e17e45e7344949 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 1,
@@ -105,7 +107,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__bedrock-structural-bridge",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969"
+      "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+      "superseded_by": "0532b9a289b08a9b7354a18d4fb3e54fa4416961d463a5f109d213b0bfe6870b (JPEGmini canonical, decision 6)"
     },
     {
       "index": 2,
@@ -127,14 +130,16 @@
         "bytes": 1231130,
         "width": 918,
         "height": 675,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "7a4ddb29f2096a8a96e50c739d2d7677e26b53471f4d28119edad74a358547e3 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/c-and-b-bolt-crew-claws",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__c-and-b-bolt-crew-claws",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b"
+      "master_sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+      "superseded_by": "67e098c4fb905140ece43355ef9fd3babf2c0b4e96c5a600c7e3b227a955e456 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 3,
@@ -156,14 +161,16 @@
         "bytes": 162683,
         "width": 592,
         "height": 138,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "0cb35eba59a37d9994ccfbbeda36c8a38f83247dd63a38755a1a78645ec409a2 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/clickle-lab-grabber",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__clickle-lab-grabber",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d"
+      "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+      "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 4,
@@ -192,7 +199,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__clickle-lab-grabber",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d"
+      "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+      "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 5,
@@ -221,7 +229,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__lift-load-stack-shift",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868"
+      "master_sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+      "superseded_by": "6a6ad9428e7cce58152922be7b15220b05d335c5ed50baf779fb8bb82cd4c076 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 6,
@@ -250,7 +259,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__lk-automotive-link-kit",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2"
+      "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+      "superseded_by": "5363589d9d0aacf677e4d09797334d884a1fde0a39314e5d322e6573a29e6483 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 7,
@@ -272,14 +282,16 @@
         "bytes": 51073,
         "width": 203,
         "height": 102,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "a8a6f7b526c6e2c257bf200bef90df44e5efa40023baecaf3d79d1911a31cfa1 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/men-over-boys-cargo-sling",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__men-over-boys-cargo-sling",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4"
+      "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+      "superseded_by": "3d97025cf73325030d09706c30420fde95867fdbd9b0eb23599b1eefd241c6d4 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 8,
@@ -301,14 +313,16 @@
         "bytes": 468813,
         "width": 497,
         "height": 562,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "a5427b8b12fdc385b202aeae664274780a9bca73cb0abb2d2293df88ea70523d (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/men-over-boys-cargo-sling",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__men-over-boys-cargo-sling",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4"
+      "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+      "superseded_by": "3d97025cf73325030d09706c30420fde95867fdbd9b0eb23599b1eefd241c6d4 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 9,
@@ -330,7 +344,8 @@
         "bytes": 2271016,
         "width": 1407,
         "height": 814,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "22f83090b635fcf23de86ac8810adc613990ccb4c00622b780c5f1037b96516a (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/mobile-mechanic-bench",
       "face": "face",
@@ -359,14 +374,16 @@
         "bytes": 1099949,
         "width": 919,
         "height": 694,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "a53d57a1b3325b597bc08e0f769ab4246b66793256bf423e0ee8c46eccb13353 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/noco-salvage-truck",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__noco-salvage-truck",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90"
+      "master_sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90",
+      "superseded_by": "e1cf7379d7c5843ae0a73141e062cfbe3bbd189a720511ff2f431dd30388b058 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 11,
@@ -388,7 +405,8 @@
         "bytes": 3407873,
         "width": 1448,
         "height": 1086,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "4fea0285093b55efe39b712ac69c98972522ca5bc93be9f5e743500149e62a77 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/recycling-ron-scrap-snap",
       "face": "face",
@@ -446,14 +464,16 @@
         "bytes": 87489,
         "width": 261,
         "height": 149,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "f4d9f9bf1f31bc11f860467c1408947d01ab666cd14c755821dcdea526bc79cf (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/to-gt-loop-hauler",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__to-gt-loop-hauler",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632"
+      "master_sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
+      "superseded_by": "8aa1e52fe3bb8786e1416cbb8c89a2ab8e6b609643a13a161bc07d1cd44263f1 (JPEGmini canonical, decision 6)"
     }
   ],
   "family": "salvage-construction",

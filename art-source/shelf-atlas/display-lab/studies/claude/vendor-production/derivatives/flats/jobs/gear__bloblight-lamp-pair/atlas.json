@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face-2.png",
    "sha256": "d813c244c1ecaf6b4de6a78d40d49a17a8b3a130ed14764dae1a07c60918f792",
-   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "superseded_by": "86255e62dd3adcdecd5e5a6784b3de940c6336ef7183f9e92fdd8d28ba3442d8 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face.png",
@@ -28,7 +29,8 @@
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "e1a5187f52c3ac6717dd73fe96c9fe0af056367e6f155e4fda4ae49c386cc362 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {
