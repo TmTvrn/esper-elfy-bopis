@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {createReadStream,lstatSync,readFileSync,realpathSync} from 'node:fs'
 import {join,relative,resolve,sep} from 'node:path'
 
-const lab=resolve(import.meta.dirname,'../../../art-source/shelf-atlas/display-lab')
+const lab=realpathSync(resolve(import.meta.dirname,'..'))
 
 function acceptsZstd(header=''){
   return header.split(',').some(item=>{
