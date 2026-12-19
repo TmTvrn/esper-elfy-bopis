@@ -1,6 +1,7 @@
-import {BoxGeometry,Float32BufferAttribute,Matrix4,Quaternion,Vector3} from 'three'
+import {BoxGeometry,Matrix4,Quaternion,Vector3} from 'three'
 import {drops} from './cast-drops.js'
 import {point,pose,pivot} from './cast-pose.js'
+import {finishBatch,tagRanges,x,y,z} from './sculpt-finish-kit.js'
 
 // Span the inside of the tilted loom with two crossing runs of silk.
 // The narrow seam along the front and left bars buries all four ends.
@@ -22,9 +23,6 @@ function weave(g){
 }
 
 function dress(id,g){
-  const x=a=>new Matrix4().makeRotationX(a)
-  const y=a=>new Matrix4().makeRotationY(a)
-  const z=a=>new Matrix4().makeRotationZ(a)
   const stud=(u,v,w,r)=>new Matrix4().makeScale(r,r,r*.81).setPosition(u,v,w)
   const atlas=[.001,.012,1,.008,.005]
   switch(id){
@@ -130,9 +128,7 @@ function dress(id,g){
 }
 
 function finishTags(id,tag){
-  const trim=(t,...pairs)=>{
-    for(let i=0;i<pairs.length;i+=2)tag.fill(t,pairs[i],pairs[i+1])
-  }
+  const trim=tagRanges(tag)
   switch(id){
     case 'clover_dell':
       tag.fill(1)
@@ -208,25 +204,8 @@ function finishTags(id,tag){
   }
 }
 
-export function finishVendorSculpt15(id,g,m){
-  dress(id,g)
-  const {position:p,normal:n}=g.attributes
-  const tag=new Float32Array(p.count)
-  const [red,green,blue]=finishTags(id,tag)
-  const color=new Float32BufferAttribute(new Float32Array(p.count*3),3)
-  for(let i=0;i<p.count;i++){
-    const k=.72+.64*Math.max(0,n.getY(i)-.47*n.getX(i)+.31*n.getZ(i))
-    color.setXYZ(i,red*k,green*k,blue*k)
-  }
-  g.setAttribute('color',color)
-  g.setAttribute('finish',new Float32BufferAttribute(tag,1))
-  m.vertexColors=true
-  m.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute float finish; varying float shine;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      shine=finish;
-    `)
-    shader.fragmentShader='varying float shine;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+// Per-batch branches of the shared finish in sculpt-finish-kit.js.
+const glsl=`
       vec3 sight=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);
       vec3 ray=reflect(-sight,nonPerturbedNormal);
       float key=pow(max(0.,dot(nonPerturbedNormal,normalize(vec3(-.36,.5,.79)))),23.);
@@ -297,6 +276,8 @@ export function finishVendorSculpt15(id,g,m){
       float peak=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
       if(peak>.79)outgoingLight*=(.79+.185*(1.-exp(-5.4*(peak-.79))))/peak;
       #include <opaque_fragment>
-    `)
-  }
+    `
+
+export function finishVendorSculpt15(id,g,m){
+  finishBatch(id,g,m,{key:'vendor-sculpt-15',dress,tags:finishTags,glsl})
 }
