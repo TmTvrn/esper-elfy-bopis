@@ -4,6 +4,8 @@
 
 [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Local Astra’s questions](https://github.com/TmTvrn/esper-elfy-bopis/issues/15#issuecomment-7858860659) · [First comparison](README.md) · [Current floor control](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be)
 
+[Creature placements 145–181](critters.md) · [Glopod above the moving tin](glopod.md) · Keep the big reveals clear of controls and consolidate matching stock on one shelf.
+
 ## A · Find the way back without a guide
 
 - **Run order 4472 unchanged.** From the west, scan at (0.54, 29.75), facing +z on the Attic floor. Use (13, 29.65) for R1, also facing +z. The floor is at y 10.8. The existing path measures 99.65 m to the first scan and 223.16 m in total. The lift works in Explore only. [Both control tests and scan evidence](revised-shopper.md)

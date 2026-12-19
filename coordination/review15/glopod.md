@@ -15,7 +15,7 @@ The first position cleared the moving lid, but aiming **down** at the sample cou
 | 470 mm | 172 mm | 0 | 8 |
 | **450 mm** | **192 mm** | **0** | **0** |
 
-These counts describe the sampled grid, not shopper error rates. Keep the display sample passive. Keep the existing Black Lagoon tin interaction below it. A future boxed Glopod needs a separate available facing and stock test. Do not replace the existing covers or count scenery as stock.
+These counts cover a fixed grid. Measure player error rates separately. Keep the display sample passive. Keep the existing Black Lagoon tin interaction below it. A future boxed Glopod needs a separate available facing and stock test. Do not replace the existing covers or count scenery as stock.
 
 ## A repeatable check against main
 

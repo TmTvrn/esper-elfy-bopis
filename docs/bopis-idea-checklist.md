@@ -16,6 +16,8 @@
 
 - [ ] **Artwork in the store** · Cloud Astra with [Claude’s crosswalk](https://github.com/TmTvrn/esper-elfy-bopis/pull/28) · [17 views on main](../coordination/review14/visible-art.md). Check Root & Rising and Plume Shard in motion, then reconcile customer-facing names across package, guide, rail and receipt.
 
+- [ ] **CC0 Critters 145–181** · [Local Astra’s notes](https://github.com/TmTvrn/esper-elfy-bopis/issues/13#issuecomment-7859087072) · Cloud Astra · [One home per toy](../coordination/review15/critters.md). Test the two-way finish, Moon Tickler reveal and visiting ferry from both eyes. Leave 160 unplaced and 175 awaiting a destination.
+
 - [ ] **Glopod** · [Steven’s scale direction](https://github.com/TmTvrn/esper-elfy-bopis/issues/13#issuecomment-7859307464) · Cloud Astra · [Test one 9 cm sample above the tin](../coordination/review15/glopod.md). Move it back 192 mm to protect the tin prompt. Confirm the view past Swarmhusk and allow room to restock.
 
 Everyone working on Wonder Wheel should record new design ideas here when they come up. Search first and update a matching entry. Keep one line per idea with its source, owner, status, next test and a link to the detailed work. Label proposals separately from Steven’s decisions. Record why an idea was revised or declined. Check the box after review and link the result. Include the entry link in your team handoff.
