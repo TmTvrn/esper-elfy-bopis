@@ -1,6 +1,7 @@
 // Physical products used by Explore. A stock key identifies one price and
 // stock pool, even if several packages are visible on the same shelf.
 import {lanes,till} from './checkout.js'
+import {clampPitch} from '../../../../game/src/game/player-state.js'
 
 export function basket(){
   const items=new Map(),taken=[],sold=new Map()
@@ -101,7 +102,7 @@ export function shopTarget(banks,player,eye){
 export function shelfPitch(banks,player,from,to){
   const slot=shopTarget(banks,player,from)
   if(!slot||from===to)return player.pitch
-  return Math.atan(Math.tan(player.pitch)+(from-to)/slot.distance)
+  return clampPitch(Math.atan(Math.tan(player.pitch)+(from-to)/slot.distance))
 }
 
 // Approach the counter just in front of the belt. The aisle center remains

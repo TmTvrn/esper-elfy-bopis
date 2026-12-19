@@ -46,8 +46,8 @@ export class PointerLook {
       // Touch controls own the scan action. Ignore compatibility mouse
       // events synthesized at the end of a drag or a button tap.
       if (!this.active || this.mode === 'touch' || event.button !== 0 || event.ctrlKey) return;
-      this.retryLock();
-      bus.emit('action', 'scan');
+      // A click that relocks the pointer only relocks.
+      if (!this.retryLock()) bus.emit('action', 'scan');
     });
     this.win.addEventListener('keydown', event => {
       if (!event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey
@@ -140,9 +140,12 @@ export class PointerLook {
   // One automatic retry covers a recent Escape or a tab regaining focus.
   // P allows a deliberate retry after changing browser permissions.
   retryLock(manual = false) {
-    if (this.mode !== 'free' || this.pending || (!manual && this.retried)) return;
+    if (this.mode !== 'free' || this.pending || (!manual && this.retried)) return false;
     this.retried = true;
     this.requestLock(manual);
+    // True while the request is open or once it has locked; false if the
+    // browser fell back to free look straight away.
+    return Boolean(this.pending) || this.mode === 'locked';
   }
 
   requestLock(manual = false) {
