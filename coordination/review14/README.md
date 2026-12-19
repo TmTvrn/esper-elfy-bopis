@@ -1,5 +1,7 @@
 # Star Post · one shared snack aisle
 
+[Follow-up on both maps](../review15/README.md) · [Three-tier comparison](../review15/checkout.md) · This page records the first five-tier study.
+
 **Test one perimeter rack with one winged crest.** Let the individual wrappers carry their brands. Keep chilled drinks beside it and the pickup crossing clear. Start with C1–C6. Use the other 44 places to test density before commissioning any new brands.
 
 [Player view](art/eye.svg) · [Two bays](merch/elevation.svg) · [Cart paths](merch/plan.svg) · [Stock audit](merch/audit.tsv)
@@ -14,4 +16,4 @@ The drawings show a starting geometry. The [shopper study](shopper.md) found two
 2. **Keep traffic moving.** A centered bypass leaves 1.37 m against the 1.47 m cart check. Try centers 1.08, 2.60 and 4.15 m from the face with one parked cart. Sweep both turns, fill the queue, pause at the doorway and back away from pickup. Compare both lanes and order 4472 against the baseline. Reject a stalled lane or blocked pickup.
 3. **Read the shelf at two metres.** Follow the [art review](art/README.md). Try 36 mm position codes, check the 9 px threshold at 1080p and keep the selected price in the HUD at every width. Measure frame time, draw calls and texture memory against the same camera before accepting the art budget.
 
-Cloud Astra recommends prototyping after map review. Neon can challenge the footprint and rendering estimates in #12 and #13. #15 still needs both maps. No playable rack or measured performance improvement is claimed.
+Cloud Astra compared both maps in [#15](../review15/README.md) after this initial audit. No playable rack or measured performance improvement is claimed.

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 554" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif" fill="#eaf5fd">
+<title id="title">Plan A travel conflicts</title>
+<desc id="desc">At Station the turquoise ribbon intersects the east ramp and three baffles. At Attic the amber Compass Lift proxy displaces the timed path west. The blue Quiet Room sightline intersects the trellis.</desc>
+<rect width="1120" height="554" fill="#0c1428"/>
+<text x="32" y="36" font-size="22" font-weight="bold">Walk the line  /  Plan A</text>
+<text x="1088" y="35" text-anchor="end" font-size="15" fill="#a3bfdc">60 × 46 m per panel  ·  front at top  ·  grid 5 m</text>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#18273d"/><path d="M0 28V0H28" fill="none" stroke="#32435f"/></pattern>
+<rect id="frame" width="336" height="257.6" fill="url(#grid)" stroke="#6682a2"/>
+</defs>
+<g font-size="17" font-weight="bold"><text x="32" y="71">Station · drawn flow in both directions</text><text x="584" y="71">Attic · direct order 4472 approach</text></g>
+<g transform="translate(32 86) scale(1.5)">
+<use href="#frame"/>
+<rect x="86" y="3" width="18" height="145" fill="#28506b"/>
+<rect x="106" y="24" width="44" height="52" fill="#644d74"/>
+<rect x="211.12" y="33.6" width="15.12" height="66" fill="#f6746d"/>
+<g fill="#ffba60"><rect x="42" y="164" width="42" height="5"/><rect x="262" y="88" width="5" height="38"/><rect x="154" y="208" width="34" height="5"/></g>
+<g font-size="9"><text x="13" y="35">Pickup</text><text x="106" y="20">Star Post</text><text x="231" y="50">Ramp</text><text x="206" y="121">Ice</text><text x="37" y="186">Goo</text><text x="131" y="227">Workshop edge</text></g>
+<path d="M168 4L168 58Q225 60 278 96Q292 150 245 190Q170 218 82 204Q32 180 44 136Q82 95 128 70L128 18L168 4" fill="none" stroke="#71f7df" stroke-width="2.3"/>
+</g>
+<g transform="translate(584 86) scale(1.5)">
+<use href="#frame"/>
+<rect x="107.5" y="33.6" width="121" height="112" fill="#0c1428"/>
+<rect x="243.6" y="2.8" width="92.29" height="207.2" fill="#355556" stroke="#81d8c9" stroke-dasharray="3 2"/>
+<rect x="286" y="72" width="42" height="24" fill="#3368a1"/>
+<rect x="272" y="56" width="5" height="39" fill="#ffba60"/>
+<rect x="198" y="36" width="13" height="13" fill="#3368a1"/>
+<path d="M307 84L203.56 41.55" stroke="#9bcfff" stroke-dasharray="3 2" stroke-width="2"/>
+<g transform="translate(168 0) scale(5.6)">
+<rect x="-12.95" y="24.28" width="2.1" height="2.24" fill="#ffba60"/>
+<path d="M-9.05 6L-9.05 5.36 -11.54 5.34 -11.54 26.76 .54 29.75" stroke="#f7f6fd" stroke-dasharray=".62 .48" stroke-width=".27" fill="none"/>
+<path d="M-9.05 6L-9.05 5.36 -11.54 5.34 -12.08 22.62 -13.34 24.06 -13.34 26.94 -2.72 28.92 .54 29.75" stroke="#71f7df" stroke-width=".34" fill="none"/>
+<circle cx=".54" cy="29.75" r=".5" fill="#71f7df"/>
+</g>
+<g font-size="9"><text x="118" y="23">Landing</text><text x="157" y="88">Void</text><text x="205" y="30">Lift</text><text x="288" y="108">Quiet</text><text x="253" y="190">Phase 1A</text><text x="12" y="143">Compass proxy</text><text x="150" y="183">Shelf scan</text></g>
+</g>
+<g font-size="14"><text x="32" y="501">130.51 m of ink crosses red ramp walls and amber baffles.</text><text x="32" y="525" fill="#a3bfdc">A schematic trace cannot certify an unobstructed route.</text><text x="584" y="501">White baseline · teal reroute · blue sightline through trellis</text><text x="584" y="525" fill="#a3bfdc">Green area follows §6.2 bounds. Only selected features shown.</text></g>
+</svg>

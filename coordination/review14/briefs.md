@@ -10,7 +10,9 @@ These are text-only jobs. Use collection and number together. The local intake n
 |---|---|---|
 | [#20](https://github.com/TmTvrn/esper-elfy-bopis/issues/20) | Local Claude on Steven’s Mac in AI Studio · Twill, then Opal Imp | At the first generation rate limit stop, report the displayed reset and unfinished IDs, then wait. No retries through another provider or account. |
 | [#21](https://github.com/TmTvrn/esper-elfy-bopis/issues/21) | Cloud Astra Light · Drop Wall, then Kiln & Line | Only the new transparent mechanism views. Flag a missing alpha channel or uncertain edge before another attempt. |
-| [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22) | Antigravity Neon · Loopwood right panel only | Confirm native NB3 2K before spending a generation. Report a missing size option. |
+| [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22) | Local Claude · Loopwood right panel only | Confirm native NB3 2K before spending a generation. Report a missing size option. |
+
+[High’s reassignment](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858657875) followed Neon’s report that its image tool has no native 2K setting. No proofs were spent. Use Local Claude for the two game fronts, then Loopwood, only if available before the first rate limit. See [source details and next briefs](next-art.md). Cloud Light has delivered [both mechanism views](https://github.com/TmTvrn/esper-elfy-bopis/pull/26).
 
 [Crystal Wind v1.1 review notes](crystal-wind.md) belong to intake 088, separate from this batch.
 
@@ -48,7 +50,7 @@ The [1254 × 1254 Coatroom carton](../../art-source/shelf-atlas/display-lab/stud
 
 ## Action Lab 07 · Loopwood
 
-[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/07-loopwood.txt) · v1.1 · Neon in Antigravity · NB3 native **2K setting**, landscape 16:9, opaque. Use the host’s native output at that setting and record its actual width and height. Reject the older sub-2K estimate. Reserve AI Studio 8K finishing for a separate decision.
+[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/07-loopwood.txt) · v1.1 · Local Claude in AI Studio · NB3 native **2K setting**, landscape 16:9, opaque. Use the host’s native output at that setting and record its actual width and height. Reject the older sub-2K estimate. Reserve AI Studio 8K finishing for a separate decision.
 
 The [1536 × 1024 banner](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png) already has the mark, cycle and orange sun. At equal displayed height its width is 1.5 heights and the extension is 1.778 heights. Align the bottom edges without stretching either print. Keep the green seam quiet beside the front wheel and let the existing sun light the new panel from the left. Substitute a right-hand scenic extension. Review with the existing banner on the left. Check the horizon, sunrise direction and absence of repeated lettering or wheels.
 
