@@ -254,3 +254,45 @@ Steven reported sluggish movement in the private Wonder Wheel **Explore Store** 
 - **QA & Reviewers:**
   - [ ] Capture S1–S7 metadata + p50/p95/p99 + stall counts + Activity Monitor GPU memory on Steven's MacBook Air (never treat DPR-1 Linux SwiftShader runs as Mac FPS proof).
   - [ ] Verify `AT-1`–`AT-6` including cold vs. repeat warm memory return (`±15%`), 50/50 individual checkout SKU picking from the `1.08 m` parked stop at `0.95 m` & `1.65 m` (`PLAYER.eyeHeight`), separated world-wrapper vs. HUD price checks, and `&look=gray` label contrast.
+
+---
+
+## 8. Live `main` (`6026f1be`) Verified VRAM, Draw-Call & `visibility.js` Constant-`x` Addendum
+
+Direct read-only Node execution against live `main` (`6026f1be`: `buildFloor()`, `buildHall()`, `LabScene`, `watchStore()`, `65` live `performances`, `addVendors()`, `ShiftView`, and binary header parsing of every GLB/WebP/PNG/JPEG/WebM) reconciled exact pre-refactor baselines in standardized **binary MiB** (`w × h × 4 × 4/3 ÷ 1,048,576`):
+
+### 8.1 Texture & VRAM Reconciliation (`5,661 MiB` Permanent / `~5,722 MiB` Resident)
+- **Active Permanent Explore Textures (`1,038` textures = `5,661.14 MiB` / `5,936.14 MB`):**
+  - Approved Study GLBs: `815` `1024²` PNGs = **`4,346.67 MiB`** (`4,557.81 MB`; exact match to §2.3).
+  - Feature Vendor / Surface Prints: `45` textures = **`340.85 MiB`** (`357.41 MB`, reconciling `post-stock.webp` `5.00 MiB` & `rain-sign.webp` `2.93 MiB` from `vendor-live` into features so `addVendors` is `46` textures = `64.22 MiB`).
+  - **Procedural Feature `CanvasTexture`s (undercounted by `+16` tex / `+115.9 MB` in §2.3):** **`42`** permanent canvases = **`286.00 MiB`** (`299.90 MB`, led by `5× 1536²` `pantry.js` = `60 MiB` + `2048×1056–1536` `*-art.js` canvases) — **larger than Brand Logo Sheets (`246.59 MiB`) and `LabelAtlas` (`234.67 MiB`)**; must be streamed/downsampled alongside Feature WebPs in Phase 1.
+  - **`LabelAtlas` (undercounted by `+3` pages / `+64.00 MiB` in §2.3):** **`11` pages** (`2,477` unique labels = **`234.67 MiB`** / `246.07 MB`), not `8` pages (`2,075` labels), because `buildHall()` `491` `hallSigns` + `15` `routeSigns` (`signs.js:38`) also pack into `LabelAtlas`.
+  - Brand Logo Sheets: `31` WebPs (`alphaToCoverage`) = **`246.59 MiB`**; Hall/Jawbox/Mascots/Sky/Ops/Shadow: `42` = **`142.02 MiB`**; `DataTexture`s (`6× 64²`): **`0.12 MiB`**.
+- **Streamed & Previously Uncounted GPU Pools:**
+  - `LabScene` streamed bay prints (`286` keys, `range = 14 m`): **`5.3–54.7 MiB`** at `maxTex = 512` (`299.6 MiB` total ceiling; `118–148 MiB` at `?detail` `1024`).
+  - **`ShiftView` (`game/src/render/shift-view.js:30`):** Eagerly allocates **`13` `CanvasTexture`s (`9.28 MiB`) + `71` meshes** on Explore startup while `root.visible = false` — defer until Order mode.
+  - **Cinema `VideoTexture`s (`rainfilm-live.js`, `moonfilm-live.js`):** `2× 960×600` WebM = **`5.86 MiB`** (`4.39 MiB` no-mip) bound `< 17 m` on top of permanent still WebPs.
+  - **`figure-preview.js:67`:** `640²` 4×MSAA `WebGLRenderTarget` (**`~9.4 MiB`**) allocated on first `E` inspect and never disposed; `pickup-props.js` `4` lazy canvases (`0.75 MiB`).
+- **Scene-Graph Totals (`main`):** `4,505` meshes excl. `2,257` disabled hall source cells (`3,830` visible pre-cull, `6.67M` tris + `2.32M` near hall = `~8.99M` tris; `65` live features = `1,873` prop meshes / `2.91M` tris); `watchStore` scans **`3,518` batches** (`2,257` hall cells + `255` bays + `1,006` `track()` calls), leaving `49` untracked roots across `27` `floor/*.js` files; `hallDraws` VBO cap = **`6.22 MiB`** (`4.34 MiB` max active repack).
+
+### 8.2 Exact Atrium Draw-Call Sinks (Simulated `watchStore` + Frustum Cull, `1440×900`)
+In Loop & Attic Atrium Overlooks (**`608–626` draws**, `1.18–1.29M` tris), draw calls are dominated by:
+1. **`packs/prints` (`202–204` draws, `253–269K` tris)** — target of sculpt/print streaming & batching.
+2. **`labels/signs` (`150–163` draws = 25–26% of atrium draws for only `~7.7K` tris / `~50` tris/draw!)** — merging per-bay `LabelAtlas` meshes per zone/floor + atlasing the `31` brand logo sheets (`145` instanced meshes) cuts **> 130 atrium draws** alone.
+3. **`bays/shelves` (`114–116` draws = 18% of atrium draws, `112–115K` tris)** — `LabScene` emits one separate `solidMat` mesh per bay (`212` bays); zone-merging cuts **> 100 atrium draws**.
+4. **`props` (`77–84` draws)** & **`Star Post` (`19–31` draws leaked across atrium views for `< 100` tris)** because `addVendors`'s `46` per-vendor `InstancedMesh`es use a `32 m` distance cap — tighten cutoff / combine into the checkout atlas.
+
+### 8.3 `visibility.js` Constant-`x` Occluder Proof (4-Line Fix Unlocking Plan A N–S Baffles)
+- **Code finding (`art-source/shelf-atlas/display-lab/floor/visibility.js:66–115`):** `prepare(eye)` (`L82–93`) and `hides(eye, box)` (`L94–113`) **already support `across: true` (constant-`x` / N–S screens) and non-zero `depth`!** Only `opaqueBacks.map(...)` at **`visibility.js:69–72`** hardcodes `across: false`.
+- **Minimal refactor change (4 lines at `visibility.js:69–72`, 100% backward-compatible with all 4 existing `w > d` `opaqueBacks`):**
+  ```js
+  const boards=opaqueBacks.map(({x,y,z,w,h,d,across=d>w})=>({
+    across,plane:across?x:z,center:across?z:x,
+    half:(across?d:w)*.5-.04,bottom:y-h*.5+.04,
+    top:y+h*.5-.04,depth:Math.max(0,(across?w:d)*.5-.04)
+  }))
+  ```
+- **Verified culling yield (`h = 3.6 m`, incremental over `main` `51` boards, `B` core bays / `D` all displays / `C` hall cells):**
+  - Native const-`z` Attic baffles (`L2-Trellis` + `L2-Rav-Baf`, works today): Attic East `z = 4` **`+2B / +7D / +25C`**; Attic Crown R1 `z = 31` **`+1B / +3D / +103C`**; Attic `z = 34` **`+2B / +9D / +562C`**.
+  - Extended const-`x` Plan A screens (`MKT-wall`, `Ice-Baf`, `BOP-div`, `Quiet Room` west jambs): Star Post Plan A bypass **`+3B / +13D / +173C`** (`+196C` at `4.8 m`, vs. `0` unextended!); East Station `(15.5, 19)` **`+3B / +11D / +142C`**; Quiet Room interior **`+3B / +12D / +245C`** (split jambs around `(25.8, 14.25)` doorway).
+- **Soundness & Refactor Caveats:** Brute-force 8-corner test across `7,146` culled boxes confirmed **`0` false culls**. Split Quiet Room's west `opaqueBack` into two jambs around the open doorway (`z ∈ [11.5, 13.45]` & `[15.05, 17.0]`), raise baffle `opaqueBacks` from `2.6 m` → `3.6 m` (`+20%` to `+92%` extra hall-cell culling since `37/47` core bays exceed `2.80 m`), and thread `scene.userData.opaqueBacks` into `floor/figure-aim.js:28` so `E`-inspect cannot pick through solid walls.
