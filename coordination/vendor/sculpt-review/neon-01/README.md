@@ -1,6 +1,6 @@
 # Save Sparky · Seven Neon exports
 
-[Review index](../README.md) · [Source GLBs and build notes](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/) · [Source and fit tests](../../../../art-source/shelf-atlas/display-lab/tools/vendor-sculpts.test.mjs)
+[Review index](../README.md) · [Source GLBs and build notes](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/) · [Source and fit tests](https://github.com/TmTvrn/esper-elfy-bopis/blob/c192e476cdbf38c3bfe91ddb0dc8faafd181fdbe/art-source/shelf-atlas/display-lab/tools/vendor-sculpts.test.mjs)
 
 **All seven now have [finished floor editions](finished.md).** The initial review below recommended six for installation and flagged Mercurial for a separate finish. These sheets record the incoming GLBs through Chalkfiend at `82bc214`. A later in-game finish can change color, silhouette, surface mapping or cost. Keep the packed versions available for comparison and partial installations.
 

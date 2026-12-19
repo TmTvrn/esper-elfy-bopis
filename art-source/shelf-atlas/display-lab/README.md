@@ -90,7 +90,7 @@ Compare the [counter from the exit](http://127.0.0.1:5199/art-source/shelf-atlas
 
 **Freight Lift** · Start at [receiving](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cargo) in Explore. Approach the striped shutter, walk toward the [Lockstep lifting a parcel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cargoRide) and press **2** or **3** inside. Back out through the same door. The two galleries over the crew wing house [Abyss Club](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=abyss) and [Palace Charms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=charms). Follow the dotted lane back into the shop. **O** still goes to the Lantern Lift. Both lifts are for exploration. Timed routes stay on the promenade.
 
-The car measures 3.1 × 2.8 m inside with a 2.4 m clear doorway. Run `node --test tools/route.test.mjs` in the lab to walk the tour, grounds and crew stops. The study reserves space for freight. It has no load simulation, access controls or moving pallet jack.
+The car measures 3.1 × 2.8 m inside with a 2.4 m clear doorway. The freight car’s own aisle, shutter, ride and map tests were dropped from the lean suite and remain in history at `c192e476`. `node --test tools/route.test.mjs` still walks the sales floor, grounds and crew stops but does not ride the freight car. The study reserves space for freight. It has no load simulation, access controls or moving pallet jack.
 
 **[Pickup room study](staging/index.html)** pairs a read-only employee handheld with the holding aisle. Open the file directly to compare dry, mixed and oversize orders. [Scope and field evidence](PICKUP.md#pickup-room-study)
 
