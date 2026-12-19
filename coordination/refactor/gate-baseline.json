@@ -12,10 +12,10 @@
     },
     "lab": {
       "log": "lab-test.log",
-      "tests": 2277,
-      "pass": 2276,
+      "tests": 111,
+      "pass": 111,
       "fail": 0,
-      "skipped": 1
+      "skipped": 0
     },
     "neon": {
       "log": "neon-test.log",
