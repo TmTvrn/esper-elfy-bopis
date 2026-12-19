@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="810" viewBox="0 0 1240 810" font-family="DejaVu Sans,sans-serif" fill="#f6f5e8" font-size="18">
+<title>One palm-sized Glopod at Black Lagoon</title>
+<desc>Front and top dimensions for a proposed glowing desk sample between Swarmhusk and the first fang tub. The stack below has only 52 millimetres of headroom. The sample fits on the shelf above the tin, with 14 millimetres or more beside each drum and 192 millimetres to the front.</desc>
+<defs>
+ <pattern id="sweep" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+  <rect width="10" height="10" fill="#184d60"/><path d="M0 0V10" stroke="#448d9b" stroke-width="3"/>
+ </pattern>
+ <clipPath id="front"><rect x="55" y="217" width="610" height="420" rx="6"/></clipPath>
+ <clipPath id="plan"><rect x="746" y="213" width="432" height="324" rx="6"/></clipPath>
+</defs>
+<rect width="1240" height="810" fill="#12152b"/>
+<text x="43" y="51" font-size="15" fill="#a4edda" letter-spacing="2.2" font-weight="bold">GOO CREW   /   BAY 31   /   BLACK LAGOON</text>
+<text x="41" y="100" font-size="39" font-weight="bold">A light left on for the night shift</text>
+<text x="1197" y="52" text-anchor="end" fill="#c8d2e6" font-size="16">179   •   PROPOSED FIT   /   mm</text>
+<text x="1197" y="98" text-anchor="end" fill="#d6fc63" font-size="23" font-weight="bold">80 × 90 × 80</text>
+<rect x="32" y="136" width="654" height="525" fill="#1b2741" rx="19"/>
+<rect x="709" y="136" width="499" height="525" fill="#1b2741" rx="19"/>
+<text x="55" y="177" font-size="21" font-weight="bold">Front  /  above the tin</text>
+<text x="660" y="176" font-size="15" text-anchor="end" fill="#cad9e6">Level shelf at 743</text>
+<!-- Elevation at 0.50 px/mm. Screen x = 320 + (u − 2170)/2, y = 721 − h/2. -->
+<g clip-path="url(#front)">
+ <rect x="55" y="217" width="610" height="420" fill="#121e34"/>
+ <rect x="29.75" y="257.25" width="260.5" height="81.5" fill="#286778"/>
+ <rect x="25.25" y="249.75" width="269.5" height="18.5" fill="#65d1c7"/>
+ <text x="161" y="308" text-anchor="middle" font-size="17" font-weight="bold">Swarmhusk</text>
+ <rect x="347" y="115.75" width="279" height="250.5" fill="#4e657a"/>
+ <text x="489" y="287" text-anchor="middle" font-size="17" font-weight="bold">Fang tub</text>
+ <rect x="55" y="349.5" width="610" height="56" fill="#3e4163"/>
+ <path d="M55 349.5H665" stroke="#f3eade" stroke-width="2"/>
+ <text x="360" y="384" text-anchor="middle" font-weight="bold" letter-spacing="4" fill="#ffd889">BLACK LAGOON</text>
+ <rect x="300" y="304.5" width="40" height="45" fill="#245455" stroke="#d6fc63" stroke-width="1.7" stroke-dasharray="4 2"/>
+ <path d="M301 347Q301 343 305 342Q303 326 311 324Q307 320 308 314Q311 308 317 312L315 315Q311 313 312 318L315 320Q334 313 332 330Q340 333 336 342L339 347Z" fill="#126352" stroke="#88e89a" stroke-width="1.5"/>
+ <path d="M315 346V337A4 4 0 0 1 323 337V346Z" fill="#eaff73"/>
+ <circle r="2.7" cx="310" cy="332" fill="#eaff73"/><circle r="3.6" cx="325" cy="325" fill="#eaff73"/>
+ <path d="M320 300V242H392" fill="none" stroke="#d6fc63" stroke-width="1.7"/>
+ <circle r="3.8" cx="320" cy="300" fill="#d6fc63"/>
+ <text x="402" y="248" font-size="18" font-weight="bold" fill="#f5ffad">90 high</text>
+ <!-- Closed stack at h 194, 348, 502. The mint top ends at 579. -->
+ <g fill="#344860" stroke="#1b2741">
+  <rect x="457.5" y="589.5" width="238" height="69"/>
+  <rect x="457.5" y="512.5" width="238" height="69"/>
+  <rect x="457.5" y="435.5" width="238" height="69"/>
+ </g>
+ <g fill="#276375">
+  <rect x="450.75" y="587" width="251.5" height="26"/>
+  <rect x="450.75" y="510" width="251.5" height="26"/>
+  <rect x="450.75" y="433" width="251.5" height="26"/>
+ </g>
+ <path d="M460.5 433.5H692.5M460.5 510.5H692.5M460.5 587.5H692.5" stroke="#65d1c7" stroke-width="4"/>
+ <text x="559" y="482" text-anchor="middle" font-size="16">Three tins</text>
+ <path d="M473 406V431M465 406H481M465 431H481" stroke="#ffb3b1" stroke-width="2"/>
+ <text x="491" y="424" font-size="16" fill="#ffc3bb" font-weight="bold">52 only</text>
+ <rect x="179.74" y="449.46" width="235.76" height="150.15" fill="url(#sweep)" stroke="#83cdda" stroke-width="1.6"/>
+ <rect x="191" y="492" width="213" height="64" rx="8" fill="#103448"/>
+ <text x="297.5" y="519" text-anchor="middle" font-weight="bold">Moving tin</text>
+ <text x="297.5" y="542" text-anchor="middle" font-size="15">lid + bubble sweep</text>
+ <path d="M139 349.5V449.46M130 349.5H148M130 449.46H148M139 449.46H179.74" stroke="#bde2fa" stroke-width="1.5" fill="none"/>
+ <rect x="78" y="364" width="110" height="28" rx="5" fill="#121e34"/>
+ <text x="133" y="384" text-anchor="middle" font-size="17" fill="#bde2fa">199.9</text>
+ <rect x="163.75" y="599" width="267.5" height="60" fill="#234961"/>
+</g>
+<text x="732" y="177" font-size="21" font-weight="bold">Top  /  on the ledge</text>
+<text x="1183" y="176" text-anchor="end" fill="#cad9e6" font-size="15">Aisle below</text>
+<!-- Plan at 1 px/mm. Screen x = 962 + (u − 2170), y = 492 + (v − 642). -->
+<g clip-path="url(#plan)">
+ <rect x="746" y="213" width="432" height="324" fill="#121e34"/>
+ <rect x="746" y="213" width="432" height="279" fill="#374462"/>
+ <path d="M746 492H1178" stroke="#fff2da" stroke-width="2"/>
+ <circle cx="642" cy="200" r="260.5" fill="#286778" stroke="#70cbc7" stroke-width="1.6"/>
+ <circle cx="1295" cy="179" r="279" fill="#4e657a" stroke="#a0bccc" stroke-width="1.6"/>
+ <path d="M902.5 213V460.5H746M1016 213V458H1178" fill="none" stroke="#b2ccd3" stroke-width="1.3" stroke-dasharray="6 4"/>
+ <rect x="922" y="220" width="80" height="80" fill="#245455" stroke="#d6fc63" stroke-width="2"/>
+ <text x="962" y="255" text-anchor="middle" font-size="15" fill="#f5ffad" font-weight="bold">Glopod</text>
+ <text x="962" y="278" text-anchor="middle" font-size="14" fill="#f5ffad">80 × 80</text>
+ <path d="M902.5 257H922M1002 257H1016M902.5 248V266M922 248V266M1002 248V266M1016 248V266M912 257L877 325H854M1009 257L1042 325H1069M962 300V492M951 300H973M951 492H973" fill="none" stroke="#fbdf94" stroke-width="1.8"/>
+ <text x="848" y="331" text-anchor="end" fill="#fff1bc" font-weight="bold">19.5</text>
+ <text x="1077" y="331" fill="#fff1bc" font-weight="bold">14</text>
+ <rect x="927" y="378" width="70" height="37" fill="#121e34" rx="8"/>
+ <text x="962" y="404" text-anchor="middle" fill="#ffecaf" font-weight="bold" font-size="22">192</text>
+ <text x="962" y="521" font-size="16" text-anchor="middle" fill="#cedcf3">Front edge</text>
+</g>
+<text x="745" y="579" fill="#e0e7f3">Set the door back 192 mm. Aiming</text>
+<text x="745" y="606" fill="#e0e7f3">at the first position near the edge</text>
+<text x="745" y="633" fill="#e0e7f3">could trigger the tin below.</text>
+<text x="43" y="711" fill="#d6fc63" font-size="22" font-weight="bold">Let the door glow. Save the cup for a closer look.</text>
+<text x="43" y="748" fill="#cad9e6">At 720 px high the sample spans about 24 px at the cart stop and 9 px from the aisle.</text>
+<text x="43" y="779" fill="#9eafc6" font-size="15">PLAN ONLY   •   6026f1be   /   Proposed width and depth   /   Decorative silhouette   /   Tin sampled every 10 ms</text>
+</svg>
