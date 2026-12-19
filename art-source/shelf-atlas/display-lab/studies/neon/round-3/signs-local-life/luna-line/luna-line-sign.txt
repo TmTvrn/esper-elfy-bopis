@@ -19,6 +19,7 @@ Generation provenance & resolution honesty (per docs/production.html)
 - Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "luna_line_plate"`).
 - Native resolution: 1344 x 756 px (16:9, 300 DPI).
 - Raw file integrity: SHA-256 `066d9e5d18a99efbb1a784646f9e7d4121d1a3b717aede773996bc74b8065349` (byte-identical unmodified raw `generate_image` output).
+  Superseded by: 5015f9b29b29c31d439ccb1338f14ae8555cb19ede591cb55c40a9ae41ea5350 (JPEGmini canonical, decision 6)
 - Zero artificial upscaling: `luna-line-plate.jpg` and `luna-line-preview.png` are preserved strictly at native 1344 x 756 resolution (0x upscale).
 - Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 128.0, 128.0, 127.9), zero perspective skew, zero cast shadows on the gray ground.
 - Verbatim generation prompt (exact string passed to `generate_image`):

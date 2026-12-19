@@ -2031,6 +2031,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/sign-study/jawbox-theater-sign-plate.jpg",
       "file_size_bytes": 530364,
       "sha256_disk": "01f06b6e2018ab0f492306fd551fbf913fb5350a092133974c8a7a90ae8b4bf2",
+      "superseded_by": "c64566811895e44be331d614f71a0e5d5f6208f0f932bb1405ab8d3b7b4fae51 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2074,6 +2075,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/discovery-lab/discovery-lab-plate.jpg",
       "file_size_bytes": 472569,
       "sha256_disk": "1df21186fd21192c3e243215c6fa5e34b23fdaef942185f598b9854f599dbe87",
+      "superseded_by": "b9efca32768cc6e3f0f4519d398cef0117efa02eefb625ca749e2aff4cb309f1 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2096,6 +2098,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/handhelds/handhelds-plate.jpg",
       "file_size_bytes": 432589,
       "sha256_disk": "7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc",
+      "superseded_by": "fa4c28e4788481d3a38914ffbf4c4b760dc42f330460071e85577f1eafd1f688 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2116,6 +2119,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/mini-worlds/mini-worlds-plate.jpg",
       "file_size_bytes": 441714,
       "sha256_disk": "51b24b4d8a7ac823c8d5478eff58720bccce8b97fc41657104e3680c6aeaa86a",
+      "superseded_by": "6e2bc29ac06235204e1530354f4a815c7c8ce745556f37942b1167a8a00e7908 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2136,6 +2140,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-pair/studio-arcade/studio-arcade-plate.jpg",
       "file_size_bytes": 429767,
       "sha256_disk": "6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613",
+      "superseded_by": "e9d3f43f81e64800c0e05f4b794279ea727acf16aacfbb02f25ceede79a490ca (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2158,6 +2163,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-pair/star-post/star-post-plate.jpg",
       "file_size_bytes": 453530,
       "sha256_disk": "f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5",
+      "superseded_by": "90c5c7e6969d17b4786a7e5391556767e53aa86ebcbdce6cc8ea3696e5f45ed3 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2178,6 +2184,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/chimepuff-picnic/chimepuff-picnic-plate.jpg",
       "file_size_bytes": 481079,
       "sha256_disk": "803b25461e527b87a3c992e391dc44981fc941d518db0294bea0dfe10927cce6",
+      "superseded_by": "54942ca77379dddc16e4dd4fd674fc4f868d5f851fb65951c44fec000609a8f8 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",
@@ -2200,6 +2207,7 @@
       "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/luna-line/luna-line-plate.jpg",
       "file_size_bytes": 506157,
       "sha256_disk": "066d9e5d18a99efbb1a784646f9e7d4121d1a3b717aede773996bc74b8065349",
+      "superseded_by": "5015f9b29b29c31d439ccb1338f14ae8555cb19ede591cb55c40a9ae41ea5350 (JPEGmini canonical, decision 6)",
       "git_lfs": {
         "committed_in_head": true,
         "git_status": "committed_head_lfs",

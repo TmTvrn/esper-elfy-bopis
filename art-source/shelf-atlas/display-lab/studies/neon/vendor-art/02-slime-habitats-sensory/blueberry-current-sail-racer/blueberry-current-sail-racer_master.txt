@@ -7,8 +7,8 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime
 Aspect Ratio: 3:2
 Dimensions: 1248x832
 Format: JPEG
-Bytes: 662040
-SHA-256: 2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489
+Bytes: 371944
+SHA-256: dfaeca0b5978a9f8be5c3925117bb044572db586d5df4f8fc98debff7524fa5e
 Would Benefit From 2K: false
 
 Input References (2):

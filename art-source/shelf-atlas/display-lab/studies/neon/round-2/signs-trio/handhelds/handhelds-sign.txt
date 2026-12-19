@@ -8,6 +8,7 @@ Author role: Antigravity · Neon (Round-2 Sign & Dimensional Crest Worker — La
 
 Files in this study
 - handhelds-plate.jpg         — Raw unmodified sculptural emblem backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 432,589 bytes, SHA-256: 7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc)
+  Superseded by: fa4c28e4788481d3a38914ffbf4c4b760dc42f330460071e85577f1eafd1f688 (JPEGmini canonical, decision 6)
 - handhelds-sign.svg          — Master editable vector composite (live <text> node over linked emblem plate)
 - handhelds-preview.png       — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
 - handhelds-sign.txt          — This provenance, art-direction compliance, palette & accessibility record
@@ -19,6 +20,7 @@ Generation provenance & resolution honesty (per docs/production.html)
 - Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "handhelds_plate_v2"`).
 - Native resolution: 1344 x 756 px (16:9, 300 DPI).
 - Raw file integrity: SHA-256 `7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc` (byte-identical to raw `generate_image` output).
+  Superseded by: fa4c28e4788481d3a38914ffbf4c4b760dc42f330460071e85577f1eafd1f688 (JPEGmini canonical, decision 6)
 - 2K / Nano Banana 3 note: Direct Nano Banana 3 native 2K API output was not available in this remote cloud VM; `generate_image` outputs native 1344 x 756 px for 16:9. Per `docs/production.html` ("distinguish native 2K from larger upscales"), `handhelds-plate.jpg` and `handhelds-preview.png` are preserved strictly at their native 1344 x 756 resolution with NO artificial upscaling. If a native 2K plate is later generated via Nano Banana 3, swap the 16:9 backdrop and update `width`/`height`/`viewBox` in `handhelds-sign.svg` without altering the live typography hierarchy.
 - Visual emblem description (generated backdrop): Front-facing level orthographic 1990s flagship toy-store non-Earth pocket-pet handheld console marquee on flat solid neutral #808080 mid-gray. Wide blank dark console-indigo (#181C44 / sampled #1E2347) beveled LCD screen framed by a chunky glossy mint-aqua (#67E3C4) and electric magenta-pink (#EB4E9D) injection-molded shell; flanked on the left grip by a chunky tactile lagoon-teal gamepad D-pad and on the right grip by a diagonal cascade of glossy berry-pink, butter-gold, and lilac dome select buttons; accented symmetrically by twin curled translucent pastel-mint and lilac pearl-tipped crystal antennae, geometric crystal star-fin side bumpers, and dangling faceted lilac & butter-gold gem bobble charms; topped at center crest by a sculpted brushed-gold carabiner keychain clip loop inset with a faceted royal-violet/lilac Wonder Wheel wayfinding jewel clasp.
 - Verbatim generation prompt (exact string passed to `generate_image`):

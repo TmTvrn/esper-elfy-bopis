@@ -11,8 +11,8 @@
   "native_format": "JPEG",
   "pixel_width": 1344,
   "pixel_height": 756,
-  "file_bytes": 1209780,
-  "output_sha256": "64baba0788eb625cd4c973b8542b6bb9fd7051dd127b8b9fce9b55cb6a809845",
+  "file_bytes": 377492,
+  "output_sha256": "1f29bf6f6d8e25e52a3f445b843b76657f0becd30c54b5c75e0b480eb3c570f9",
   "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
   "input_sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
   "input_bytes": 3281802,
@@ -21,5 +21,5 @@
   "tool": "generate_image",
   "model": "Nano Banana 3",
   "host_aspect_note": "generate_image supports 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (no native 2:1); generated natively at 16:9 with critical motif centered in the 2:1 band and native bytes preserved untouched.",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal fields of tufted alien ground cover. At left, ochre curls hold bright lemon spores. At right, curled mint fronds cradle indigo dew. Echo the roller\u2019s reverse pairing and keep the central cut clean.\n\nAspect 2:1. Keep both equal left and right fields cleanly split across the vertical center line and centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal fields of tufted alien ground cover. At left, ochre curls hold bright lemon spores. At right, curled mint fronds cradle indigo dew. Echo the roller’s reverse pairing and keep the central cut clean.\n\nAspect 2:1. Keep both equal left and right fields cleanly split across the vertical center line and centered within the 2:1 band."
 }
