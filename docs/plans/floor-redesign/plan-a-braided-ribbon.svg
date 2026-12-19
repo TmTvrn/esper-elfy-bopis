@@ -218,14 +218,14 @@
       <text x="48" y="66" fill="#f0abfc" font-size="6.8" text-anchor="middle">19.5 m Runway</text>
       <text x="48" y="77" fill="#f0abfc" font-size="6.6" text-anchor="middle">windveil · charmbar</text>
 
-      <!-- Native constant-z opaqueBacks baffles capping East sightline <=18.5 m (art.md fix!) -->
-      <rect x="266.0" y="103.6" width="39.2" height="4.48" fill="#f59e0b"/>
+      <!-- Native constant-z opaqueBacks baffles: trellis x=[14.5,22.0] z=[18.5,19.3] caps BOTH x=15.50 & x=20.18 at 14.5 m with 2.77 m J1 clearance! -->
+      <rect x="249.2" y="103.6" width="42.0" height="4.48" fill="#f59e0b"/>
       <rect x="263.2" y="173.6" width="36.4" height="4.48" fill="#f59e0b"/>
       <rect x="150.08" y="206.0" width="35.84" height="4.48" fill="#f59e0b"/>
     </g>
 
     <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ Phase 1A: Attic W control → Hatchwood/R1 → Attic E</text>
-    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Constant-z trellis caps E sightline ≤18.5 m (paired cues)</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Trellis [14.5..22.0] caps x=15.5 &amp; 20.2 @ 14.5 m (+2.77 m J1)</text>
     <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Near seed relief visible at 0.95 m before turn (both ways)</text>
     <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• West Compass Lift decoupled as separate future test</text>
   </g>
