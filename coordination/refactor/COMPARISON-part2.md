@@ -294,3 +294,59 @@ Proposed Mac targets to confirm: 60 FPS median, p95 ≤ 20 ms on the route at th
 2. **Aiming HUD.** Keep a dim centre dot when nothing is targeted, and move the "Take X · $N" prompt up near the reticle? Both are cheap Explore polish (M94).
 3. **CI.** OK to add a GitHub Actions check (no LFS, about 1 minute) on PRs to `main`? Should a full-art LFS job (about 5.7 GB per run) run only on demand?
 4. **Mac measurement session.** Can you run `EX-LOOP-01` once before and once after wave 1 on the MacBook Air? We would send one command and a results template. The cloud VM can't measure FPS or GPU memory.
+
+---
+
+## 6. Neon pair review folded in (`neon/refactor-audit @ 6ffe19c5`, `neon/pair-review-5-7-9.md`)
+
+The Neon director reviewed pairs 5, 7 and 9 against this file, with decisions 5–9 applied. Pair 4 is still pending. Both directors agree on the amendments below, and they override the rows above where they differ.
+
+**Pair 5**
+- **M55 (DPR)** lands first and alone in wave 1a, after W0-1. Explore defaults to 1.0, `?detail` gives 1.5, the public game stays at 2, and `?power=high|low` is added (default `low-power`). This settles question 1 below unless Steven prefers 1.25.
+- **P5-4 (ETag/304 on JS, JSON and CSS):** fix now in wave 1b; Neon owns `serve.mjs`. ETag and 304 apply only to static `!floor && !archive` responses, so `floorPage()` never serves stale `lab-*` meta after LFS hydration.
+- **DoubleSide (N5-03 / P5-6):** a runtime `FrontSide` override in `finishCast()` and `signs.js`, with a thin-shell allowlist and a grayscale back-view diff. No GLB rebake in Phase 1; KTX2 and 512² come in Phase 2. Pair it with the sculpt shader consolidation (32 → ≤ 2) and `customProgramCacheKey`.
+- **LabScene (P5-8 / N5-05):** keep the eviction design. Widen the `!detail` hysteresis from 1.5 m to 4.5 m, drop the `play.js:362` per-frame `lab.loading` poll, and zone-merge `solidMat` and `LabelAtlas`. `compileAsync` waits until after N5-03.
+- **N5-09 (`figure-preview.js` sync readback and the 9.4 MiB RT never freed):** fix now, wave 1d.
+- **N5-06 (static `drawHall`)** must land before wave-2 M44 moves `renderer.js` to `culling.js`.
+- **`qa.js` telemetry:** `programs` and a passive GL tally, strictly behind `?qa=1`.
+- **P5-9 (RSS climb):** deferred as a likely CDP harness artifact. It needs one no-CDP check.
+
+**Pair 7: #27 scope**
+These go into #27:
+- the shared `ticket` export;
+- a single-span `w: 1.38` rail occluder (0/324 punch-through, against 70 with split segments);
+- the tightened stock boxes (`[base, base+.206]` dry, `[base, base+.204]` cold);
+- `strict: true` on Star Post only;
+- the 3-line `inspect.js` stale-prompt fix (R12).
+
+R11, the `post-packs.js:125` spring-feed, follows right after as its own #15 PR, with before and after depletion renders.
+
+- **R10 canonical stop:** `(-9.190, 0, 12.6662)`, with the 8 poses from `starpost-price-selection-diagnosis.md §5.2`. W0-2 (`claude/w0-w02`) adds these and keeps its own live probes at (-8.961, 12.536) as extra cases.
+- **F5 (6 px idle reticle dot)** goes into wave-1 Explore polish. F6 (prompt by the reticle) and F7 (taller tickets) are deferred to the Phase 2 design review. That answers question 2 below, subject to Steven.
+- **`jarbar` (+40 mm) and `moonmilk` (+21 mm) overhangs:** #27 stays data-gated to Star Post. Targeted `sweep.mjs` checks of jarbar, moonmilk and grins come later.
+- **N7-02 to N7-07** stay in wave 1.
+
+**Pair 9**
+- **Baselines:** refresh to `baseline-c192e476.json`, where F1 is closed (`2,276/0/1`).
+- **Routes:** `GM-LOOP-01` is dropped under decision 8. The public game keeps `verify` and `public-smoke.mjs` only.
+- **EX-LOOP-01** is a continuous walk: Station → Bay 17 Try Me `(-15.46, 0, 14.55)` → Star Post → Register 02 → Station, with an optional lift. It takes fixed-pose counter snapshots at each stop. `explore-smoke.mjs` keeps Snack Express. No `floorQA.shop()` is needed.
+- **Budgets (amends §4):**
+
+  | Change type | Draws and triangles | Cold transfer bytes |
+  |---|---|---|
+  | Zero-behaviour waves | **≤ +2%** | ≤ +5% |
+  | Intentional streaming or visual changes | ≤ +10% | ≤ +5% |
+
+  Return textures may vary ±15%. `programs` must not grow. Console errors, 4xx responses and LFS pointers stay at 0. VM-unmeasurable metrics (FPS, p95, stalls, VRAM, DPR 2) are reported as `null` with `"unmeasured: swiftshader/no-gpu"`.
+- **Tools:** `gauntlet-p9.mjs` folds into `L/tools/gauntlet.mjs` (no fork). Claude F5 and Neon N9-07 fold into M02. `refactor-gate.sh`, `gate-compare.mjs`, `explore-smoke.mjs` and `public-smoke.mjs` together implement M39.
+- **CI:** a no-LFS `.github/workflows/check.yml` under 10 s, with full-LFS runs manual only. Both directors recommend it; Steven can still decline (question 3).
+
+**Writer split (reconciles Neon's P9-W0-1…8 with §3)**
+- W0-2 is already written by Claude (`claude/w0-w02 @ 90be8fc6`), so Neon reviews it rather than writing it.
+- W0-1, W0-3 and W0-5 stay with Neon as in §3.
+- **New W0-8 (Neon):** the `?qa=1` read-only `telemetry()`, `recordPacing()` and `walkRoute()` in `floor/qa.js`.
+- **W0-7 (Claude) expands** to cover:
+  - `perf-route.mjs` (WebGL2 hook, EX-LOOP-01, fresh-tab warm run, null/unmeasured schema);
+  - the portable `gauntlet.mjs`, `check-side.mjs` and IM7-absent skips;
+  - `baseline-c192e476.json`, `gate-compare.mjs`, `refactor-gate.sh`, `public-smoke.mjs`, `explore-smoke.mjs` and the rollback checklist;
+  - `check.yml`.
