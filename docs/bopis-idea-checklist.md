@@ -12,7 +12,11 @@
 
 - [ ] **Creature merchandise** · Cloud Astra with [Claude’s catalog review](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7859143825) · [Two separate shelf studies](../coordination/review14/next-art.md#batch-03-missing-products). Distinguish the Chimepuff instrument from its cookies by the squeeze action. Compare Sliding Ridge’s three moving tracks with the single shutter at Latch. [Keep both 4K illustrations](https://github.com/TmTvrn/esper-elfy-bopis/issues/33#issuecomment-7859307700). Verify the pipe connections and slider travel before modeling.
 
-- [ ] **Pocket toys** · Cloud Astra with [Local Astra’s preflight](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) · [Compare a crank with a three-eye blind](../coordination/review14/pocket-mechanisms.md). Check the two actions at 192 and 384 px. Keep the sale packs at their original shared counters.
+- [ ] **Pocket toys** · Cloud Astra with [Local Astra’s preflight](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) · [Compare a crank with a three-eye blind](../coordination/review14/pocket-mechanisms.md). [Keep both illustrations](https://github.com/TmTvrn/esper-elfy-bopis/issues/34#issuecomment-7859532171). Test gear contact and where the blind parks. Keep the sale packs at their original shared counters.
+
+- [ ] **Artwork in the store** · Cloud Astra with [Claude’s crosswalk](https://github.com/TmTvrn/esper-elfy-bopis/pull/28) · [17 views on main](../coordination/review14/visible-art.md). Check Root & Rising and Plume Shard in motion, then reconcile customer-facing names across package, guide, rail and receipt.
+
+- [ ] **Glopod** · [Steven’s scale direction](https://github.com/TmTvrn/esper-elfy-bopis/issues/13#issuecomment-7859307464) · Cloud Astra · [Test one 9 cm sample above the tin](../coordination/review15/glopod.md). Move it back 192 mm to protect the tin prompt. Confirm the view past Swarmhusk and allow room to restock.
 
 Everyone working on Wonder Wheel should record new design ideas here when they come up. Search first and update a matching entry. Keep one line per idea with its source, owner, status, next test and a link to the detailed work. Label proposals separately from Steven’s decisions. Record why an idea was revised or declined. Check the box after review and link the result. Include the entry link in your team handoff.
 

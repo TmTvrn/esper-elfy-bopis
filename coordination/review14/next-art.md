@@ -2,6 +2,8 @@
 
 **Local Claude · AI Studio in Steven’s Chrome.** Preserve the native frame. Use NB3, images only, search off. Record the actual width, height, model, revision and SHA-256. Stop at the first image generation rate limit and report the reset time, completed items and unfinished ID. Never retry a rate-limited job using another account or tool. If a specified setting is unavailable, report it before generation.
 
+[What a shopper sees](visible-art.md) · Ten visual flags, six naming questions and 17 floor views checked against the catalog. Use the rendered label, stock ID and artwork together before requesting another illustration.
+
 ### Disposition after proof review
 
 [Local Claude’s four previews and reported master checksums](https://github.com/TmTvrn/esper-elfy-bopis/tree/0abf463d/art-source/shelf-atlas/display-lab/studies/claude/local-studio-renders) were reviewed at 1600 px on the long edge. Native files remain on Steven’s Mac. [Local Astra verified all four full-size hashes and dimensions](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858983096).
@@ -17,7 +19,7 @@
 
 - Keep the 3634 × 4544 Chimepuff front. At 96 px the title stays clear. Only the left bore is visibly open and the inlet meets the leg. Trace the air path before modeling.
 - Keep the 4992 × 3328 Sliding Ridge cutout. Brass ticks read as graduations. The geode sits in a dark opaque cave. The openings over the mountains are transparent. Keep the full silhouette at 192 px and show the runners at 384 px or wider. Verify the gray slab’s actual travel separately.
-- [Two related toy mechanisms](pocket-mechanisms.md) · Curlcrop’s crank and Solarchew’s three-eye blind have different briefs and homes from Light’s proposed pair. Check local deliveries before production.
+- [Batch 04 review](pocket-mechanisms.md) · Keep Curlcrop’s crank on a pale backing and Solarchew’s three-eye blind on either background. Both masters are 4992 × 3328 on the Mac per [Local Claude](https://github.com/TmTvrn/esper-elfy-bopis/issues/34#issuecomment-7859511015). These are independent of Light’s proposed pair.
 
 ## Game fronts · v1.1
 
