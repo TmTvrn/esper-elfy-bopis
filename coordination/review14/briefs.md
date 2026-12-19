@@ -4,9 +4,11 @@
 
 These are text-only jobs. Use collection and number together. The local intake numbers in #17 belong to a different catalog. Claim one job in its production issue before rendering. Preserve the untouched native image, returned pixel dimensions, generator, revision, prompt and any crop separately. The pixel boxes below are composition targets. Report the actual output and never enlarge a proof to claim a higher tier. No live floor changes.
 
+**Production update after Claude’s first five checks in #19.** Prioritize Twill and the wordless Opal Imp panorama after #17. Use existing Kiln & Line and Loopwood art for studies. Hold new renders. Check whether Drop Wall can be isolated before generating a cutout.
+
 ## Moon Garden 23 · Twill
 
-[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/moon-garden/23-twill.txt) · v1.0 · Local Astra Light · AI Studio NB3 4K · portrait 4:5, target 3276 × 4096, opaque.
+[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/moon-garden/23-twill.txt) · v1.0 · Local Claude · AI Studio NB3 4K · portrait 4:5, target 3276 × 4096, opaque.
 
 The [kinetic exhibit](../../art-source/shelf-atlas/display-lab/floor/twill.js) exists. The deliverable is a package face. Check the string count and trace the turquoise string all the way to its channel.
 
@@ -14,7 +16,7 @@ The [kinetic exhibit](../../art-source/shelf-atlas/display-lab/floor/twill.js) e
 
 ## After Dark 14 · Opal Imp
 
-[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/after-dark/14-opal-imp.txt) · v1.0 · Local Astra Light · AI Studio NB3 8K · landscape 16:9, target 8192 × 4608, opaque.
+[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/after-dark/14-opal-imp.txt) · v1.0 · Local Claude · AI Studio NB3 8K · landscape 16:9, target 8192 × 4608, opaque.
 
 The [earlier mark](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/03-mab-lumina-orbit.txt) is lettered. This theater liner must be silent. Cover the left half and confirm the complete imp remains visible.
 
