@@ -185,15 +185,18 @@
 
       <!-- Attic East B1 -->
       <rect x="243.6" y="2.8" width="92.3" height="126.0" fill="#15803d" fill-opacity="0.38" stroke="#4ade80" stroke-width="1.8"/>
-      <text x="289" y="34" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 LITTLE WILD</text>
-      <text x="289" y="46" fill="#86efac" font-size="7" text-anchor="middle">Living Roof Vault</text>
-      <text x="289" y="58" fill="#bbf7d0" font-size="6.6" text-anchor="middle">Stillgrove · Misting</text>
-      <rect x="288" y="72" width="42" height="24" fill="#064e3b" stroke="#6ee7b7"/>
-      <text x="309" y="86" fill="#a7f3d0" font-size="6.4" font-weight="700" text-anchor="middle">Quiet Room</text>
+      <text x="276" y="32" fill="#dcfce7" font-size="7.8" font-weight="700" text-anchor="middle">B1 LITTLE WILD</text>
+      <text x="276" y="43" fill="#86efac" font-size="6.8" text-anchor="middle">Living Roof Vault</text>
+      <text x="276" y="54" fill="#bbf7d0" font-size="6.4" text-anchor="middle">Stillgrove · Misting</text>
+      <!-- Quiet Room SOLID x=[25.8,29.8], z=[11.5,17.0] (22 m²) with single west calm doorway at (25.8,14.25) -> ZERO J1/J4 through-traffic! -->
+      <rect x="312.48" y="64.4" width="22.4" height="30.8" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.2"/>
+      <line x1="312.48" y1="75.5" x2="312.48" y2="84.5" stroke="#fde047" stroke-width="2"/>
+      <text x="323.7" y="79" fill="#a7f3d0" font-size="5.6" font-weight="700" text-anchor="middle">Quiet</text>
+      <text x="323.7" y="87" fill="#6ee7b7" font-size="5.3" text-anchor="middle">22 m²</text>
 
       <rect x="243.6" y="128.8" width="92.3" height="81.2" fill="#166534" fill-opacity="0.3" stroke="#4ade80" stroke-width="1.6"/>
       <text x="289" y="166" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 Ravine Club</text>
-      <text x="289" y="178" fill="#86efac" font-size="6.8" text-anchor="middle">Canopy thins→Trail</text>
+      <text x="289" y="178" fill="#86efac" font-size="6.8" text-anchor="middle">45° Folded Seed</text>
 
       <!-- Night Orchard Crown + 23 Hatchwood scan (0.54, 10.8, 29.75) + R1 seam [11.55..14.45] -->
       <rect x="92.4" y="148.4" width="151.2" height="108.0" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-width="1.6"/>
@@ -209,7 +212,7 @@
       <rect x="2" y="126" width="90" height="130" fill="#be185d" fill-opacity="0.26" stroke="#f472b6"/>
       <text x="47" y="186" fill="#fce7f3" font-size="8" font-weight="700" text-anchor="middle">B1 Soft-Play</text>
       <text x="47" y="198" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform 360° +</text>
-      <text x="47" y="209" fill="#f9a8d4" font-size="6.8" text-anchor="middle">firstcrack · Cozy</text>
+      <text x="47" y="209" fill="#f9a8d4" font-size="6.5" text-anchor="middle">180 Snufflepick</text>
 
       <!-- B5W Odd Orchid 19.5m Fashion Runway (NW) -->
       <rect x="2" y="4" width="94" height="120" fill="#86198f" fill-opacity="0.3" stroke="#e879f9"/>
@@ -218,15 +221,15 @@
       <text x="48" y="66" fill="#f0abfc" font-size="6.8" text-anchor="middle">19.5 m Runway</text>
       <text x="48" y="77" fill="#f0abfc" font-size="6.6" text-anchor="middle">windveil · charmbar</text>
 
-      <!-- Native constant-z opaqueBacks baffles: trellis x=[14.5,22.0] z=[18.5,19.3] caps BOTH x=15.50 & x=20.18 at 14.5 m with 2.77 m J1 clearance! -->
-      <rect x="249.2" y="103.6" width="42.0" height="4.48" fill="#f59e0b"/>
+      <!-- Native constant-z opaqueBacks baffles: trellis x=[14.5,21.5] z=[18.5,19.3] caps BOTH x=15.50 & x=20.18 @ 14.5 m; public bypass at x=23.4 clears trellis (+1.9m), Quiet Room (+2.4m) & Soft Apoc (+0.61m)! -->
+      <rect x="249.2" y="103.6" width="39.2" height="4.48" fill="#f59e0b"/>
       <rect x="263.2" y="173.6" width="36.4" height="4.48" fill="#f59e0b"/>
       <rect x="150.08" y="206.0" width="35.84" height="4.48" fill="#f59e0b"/>
     </g>
 
     <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ Phase 1A: Attic W control → Hatchwood/R1 → Attic E</text>
-    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Trellis [14.5..22.0] caps x=15.5 &amp; 20.2 @ 14.5 m (+2.77 m J1)</text>
-    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Near seed relief visible at 0.95 m before turn (both ways)</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Trellis [14.5..21.5] + Solid Quiet Rm [25.8..29.8] w/ W door</text>
+    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Public bypass x=23.4: 0 buffered-cart clips; 45° folded seed</text>
     <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• West Compass Lift decoupled as separate future test</text>
   </g>
 
@@ -234,8 +237,8 @@
   <g transform="translate(36,476)">
     <rect width="1168" height="92" rx="8" fill="#0b1324" stroke="#14b8a6" stroke-width="1.2"/>
     <text x="16" y="22" fill="#5eead4" font-size="12" font-weight="700">PLAN A EXACT TRACEABLE POLYLINE SCORECARD (Reconciled with #12, #14, #15 &amp; #27)</text>
-    <text x="16" y="42" fill="#e2e8f0" font-size="11">• Curious First Visit: 419.0 m horiz + 21.6 m vert (128.9 s walk + 34.0 s lifts)   • Timed Order 4472: 103.9 m ramp (32.0 s / 16.0 s run) · 148.8 m full loop w/ West Lift (234.4 m ramp-only) · 33.7 s step-free</text>
-    <text x="16" y="60" fill="#e2e8f0" font-size="11">• 3-Stop Dry Pickup: 76.0 m (23.4 s walk, 0 conflicts w/ Checkout/Food/Rides)   • Return Trip (Little Wild → Star Post → Exit): 101.4 m (31.2 s walk + 34.0 s lifts)</text>
-    <text x="16" y="79" fill="#fde68a" font-size="10.8" font-weight="600">Reconciled Fixes: Spine [-20.0,-16.8] | 0.4 m Wall | Star Post [-16.4,-11.25] (4.7 m 3-lane clear west of x=-10.8 pillars, 4.5 m × 3-tier face, 49+1 Sunpogo = 50 makers); 0 baffle/rack/pillar hits.</text>
+    <text x="16" y="42" fill="#e2e8f0" font-size="11">• Curious First Visit: 418.7 m horiz + 21.6 m vert (128.8 s walk + 34.0 s lifts)   • Timed Order 4472: 103.9 m ramp (32.0 s / 16.0 s run) · 18.6 m Hatchwood↔R1 turn · 33.7 s step-free</text>
+    <text x="16" y="60" fill="#e2e8f0" font-size="11">• 3-Stop Dry Pickup: 76.0 m (23.4 s walk, 0 conflicts w/ Checkout/Food/Rides)   • Return Trip (Little Wild Court (21.5,10) → Star Post → Exit): 97.1 m (29.9 s walk + 34.0 s lifts)</text>
+    <text x="16" y="79" fill="#fde68a" font-size="10.8" font-weight="600">Reconciled Fixes: Quiet Room solid [25.8..29.8, 11.5..17.0] w/ W door + independent x=23.4 bypass (0 buffered-cart clips); 45° folded seed face; both Station play areas preserved.</text>
   </g>
 </svg>
