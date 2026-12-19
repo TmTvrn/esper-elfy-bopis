@@ -5,7 +5,7 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime
 Aspect Ratio: 3:4
 Dimensions: 864x1152
 Format: JPEG
-Bytes: 640288
+Bytes: 233642
 SHA-256: 7652a77eccd498460de6e8aab92f82e6ee2f95e9a090ee30f11b42d4e1357b18
 
 Input References (3 of 4 listed; omitted gunkworks-scene.png web mockup to stay within 3-image cap and avoid website UI artifacts; gloop-lab.webp converted read-only to /tmp/ref_gloop-lab.png):

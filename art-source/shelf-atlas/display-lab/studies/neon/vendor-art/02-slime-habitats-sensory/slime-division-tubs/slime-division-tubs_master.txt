@@ -5,7 +5,7 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime
 Aspect Ratio: 4:3
 Dimensions: 1152x864
 Format: JPEG
-Bytes: 631568
+Bytes: 188752
 SHA-256: 2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068
 
 Input References (3 of 5 listed; prioritized brand logo + both collectible character refs within 3-image cap, omitting slime-division-scene.png web mockup and goo-crew.webp):

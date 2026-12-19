@@ -3,7 +3,7 @@
   "branch": "neon/vendor-art",
   "base_commit": "e24008f48592410534aa931adbf31e823b6afdbe",
   "queue_source": "origin/codex/vendor-production:coordination/vendor/queue/queue.json",
-  "updated_utc": "2026-12-17T18:38:00Z",
+  "updated_utc": "2026-12-19T05:49:00Z",
   "status": "paused_on_quota_blocker",
   "blocker": "generic::resource_exhausted: Quota exceeded for model gemini-nano-banana-3 (~4h47m reset window, est. ~23:24 UTC)",
   "totals": {
