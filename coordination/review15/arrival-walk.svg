@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="960" viewBox="0 0 1320 960" font-family="DejaVu Sans,sans-serif" fill="#fbf5e4" font-size="18">
+<title>Wonder Wheel public arrivals • current floor and proposed pause locations</title>
+<desc>Forty marked public positions with twelve ordinary vehicles and two pickup vehicles. The west pedestrian strip stops at the central crossing. A proposed continuation to the east is dashed. One car overlaps a cart rail. The lower panel compares two directions of cart traffic with a family.</desc>
+<rect width="1320" height="960" fill="#13162b"/>
+<text x="47" y="56" font-size="34" font-weight="bold">From the road and the sky</text>
+<text x="1273" y="52" fill="#ffc979" text-anchor="end">STATION   /   6026f1be</text>
+<text x="49" y="98" fill="#bfcae0">Public arrivals    •    10 units per metre    •    west at left, store below    •    dashed lines show proposals</text>
+<rect x="35" y="124" width="1250" height="540" rx="20" fill="#1c2940"/>
+<g transform="translate(914 572) scale(10)">
+<path d="M-84 -20H-78V-31H-6V-41H6V-31H30V0H-78V-12H-84Z" fill="#433950" stroke="#8d7996" stroke-width=".14"/>
+<path d="M-84 -16H-78" stroke="#9daac2" stroke-width=".16" stroke-dasharray=".7 .45"/>
+<path d="M-76 -12H-3M3 -12H29M-76 -19.8H-3M3 -19.8H29" fill="none" stroke="#af9581" stroke-width=".11" stroke-dasharray="1 .9"/>
+<path d="M-78 -28.5H-2.77" stroke="#7a6867" stroke-width="1.9"/>
+<path d="M-78 -1.53H30" stroke="#7a6867" stroke-width="3.06"/>
+<path d="M0 -35V0" stroke="#196369" stroke-width="5.54"/>
+<path d="M-1.13 -32.5V0M1.13 -32.5V0" stroke="#b8e8e2" stroke-width=".10"/>
+<rect x="-4.38" y="-39.68" width="8.76" height="4.16" rx="1" fill="#b54d65"/>
+<rect x="-5.83" y="-33.53" width="2.59" height="1.81" fill="#bb9bec"/>
+<rect x="3.45" y="-33.675" width="2.39" height="2.435" fill="#bb9bec"/>
+<rect x="-21.6" y="-36.35" width="5.2" height="2.20" rx=".45" fill="#20616b" stroke="#8cecd8" stroke-width=".14" stroke-dasharray=".3 .2"/>
+<rect x="-49.96" y="-9.75" width="15.92" height="5.82" fill="#27253c"/>
+<rect x="8" y="-9.76" width="3.2" height="8.24" fill="#1a7279"/>
+<rect x="16.05" y="-9.62" width="2.9" height="5.62" fill="#ba98e8"/>
+<rect x="-3.230" y="-3.760" width="1" height="0.98" fill="#ffda87" stroke="none" stroke-width=".12"/><rect x="2.230" y="-3.760" width="1" height="0.98" fill="#ffda87" stroke="none" stroke-width=".12"/><rect x="-8.750" y="-10.030" width="4.1" height="6.38" fill="#835538" stroke="#ffca76" stroke-width=".12"/><rect x="-13.050" y="-10.030" width="4.1" height="6.38" fill="#835538" stroke="#ffca76" stroke-width=".12"/><rect x="4.000" y="-9.760" width="4" height="5.84" fill="#1c5583" stroke="#8edcff" stroke-width=".12"/><rect x="11.200" y="-9.760" width="4" height="5.84" fill="#1c5583" stroke="#8edcff" stroke-width=".12"/><rect x="-77.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-73.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-69.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-65.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-61.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-57.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-29.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-25.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-21.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-17.930" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="18.070" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="22.070" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="26.070" y="-9.715" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-77.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-73.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-69.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-65.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-61.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-57.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-49.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-45.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-41.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-37.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-33.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-29.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-25.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-21.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-17.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-13.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-9.930" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="6.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="10.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="14.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="18.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="22.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="26.070" y="-27.425" width="3.86" height="5.75" fill="none" stroke="#d9cbbe" stroke-width=".12"/><rect x="-69.230" y="-9.010" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-21.230" y="-9.010" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-29.230" y="-9.010" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="18.770" y="-9.010" width="2.46" height="4.34" fill="#ff939b" stroke="none" stroke-width=".12"/><rect x="22.770" y="-9.010" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-61.230" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-45.230" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-33.230" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-17.230" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-9.230" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="10.770" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="18.770" y="-26.720" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-7.930" y="-9.090" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-12.230" y="-9.090" width="2.46" height="4.34" fill="#e6c78e" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-10.265" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-11.215" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-17.215" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-18.165" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-19.115" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-20.065" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-21.015" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-1.750" y="-21.965" width="3.5" height="0.53" fill="#faf0d6" stroke="none" stroke-width=".12"/><rect x="-72.340" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="-52.340" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="-46.340" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="-26.340" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="-4.340" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="3.660" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="25.660" y="-30.240" width="0.68" height="0.68" fill="#faffed" stroke="none" stroke-width=".12"/><rect x="-19.600" y="-30.500" width="1.2" height="0.7" fill="#88f7d8" stroke="none" stroke-width=".12"/><rect x="-3.350" y="-30.300" width="1.2" height="0.7" fill="#88f7d8" stroke="none" stroke-width=".12"/><rect x="13.900" y="-3.050" width="1.2" height="0.7" fill="#88f7d8" stroke="none" stroke-width=".12"/><path d="M-76 -28.5H0V0M9.6 -6.84V-1.64H0M17.5 -5.70V-1.45H0" fill="none" stroke="#87edd9" stroke-width=".23"/>
+<path d="M2.77 -28.50H29" fill="none" stroke="#87edd9" stroke-width=".23" stroke-dasharray=".6 .3"/>
+<circle cx="19" cy="-6.84" r="1.6" fill="none" stroke="#ff919d" stroke-width=".28"/>
+</g>
+<g font-size="17" fill="#c5d0e5">
+<text x="74" y="196" fill="#88f2d9">WEST   /   continuous walk to the crossing</text>
+<text x="74" y="234">23 far-row spaces    •    7 parked</text>
+<text x="74" y="455">Orbit 07</text>
+
+<text x="494" y="509" text-anchor="middle">Crew</text>
+<text x="494" y="532" text-anchor="middle">#35</text>
+<text x="914" y="202" text-anchor="middle" fill="#fff0ed">Luna</text>
+<text x="724" y="187" text-anchor="middle">Tanglefin</text>
+<text x="1042" y="237" fill="#88f2d9">Extend east</text>
+<text x="713" y="420">8 zebra bars</text>
+<text x="732" y="467" fill="#ffca76">Pickup</text>
+<text x="809" y="509" text-anchor="middle" fill="#13162b" font-size="14">06</text>
+<text x="847" y="509" text-anchor="middle" fill="#13162b" font-size="14">03</text>
+<text x="956" y="467" fill="#8edcff">Access</text>
+<text x="1082" y="448" fill="#ff9cab">Rail conflict</text>
+<path d="M1107 455L1105 485" stroke="#ff9cab" stroke-width="2"/>
+<text x="914" y="600" text-anchor="middle">Doors</text>
+<text x="1088" y="600" fill="#d8beff" text-anchor="middle">Return</text>
+<text x="75" y="608">13 near-row ordinary    +    2 pickup    +    2 access</text>
+<path d="M74 627V637H174V627" stroke="#ecdbb8" fill="none" stroke-width="2"/>
+<text x="190" y="642">10 m</text>
+<rect x="401" y="628" width="17" height="12" fill="#e6c78e"/><text x="428" y="641">Parked</text>
+<rect x="540" y="628" width="17" height="12" fill="#ba98e8"/><text x="568" y="641">Deck fittings or cart return</text>
+<rect x="828" y="628" width="17" height="12" fill="#88f7d8"/><text x="855" y="641">Proposed waiting locations</text>
+</g>
+<rect x="35" y="682" width="1250" height="247" rx="20" fill="#25253f"/>
+<text x="65" y="723" font-size="23" font-weight="bold">Between the carts</text>
+<text x="65" y="758">The two 0.90 m buffered tracks</text>
+<text x="65" y="785">leave 1.36 m in the middle.</text>
+<text x="65" y="832" fill="#ffb2ae">A 1.40 m family overlaps by 4 cm.</text>
+<text x="65" y="869" fill="#8aefdb">Single file clears the same gap.</text>
+<g transform="translate(883 774) scale(180 1)">
+<rect x="-1.75" y="0" width="3.50" height="102" fill="#18464f"/>
+<rect x="-1.58" y="0" width=".90" height="102" fill="#68558b"/>
+<rect x=".68" y="0" width=".90" height="102" fill="#68558b"/>
+<rect x="-.70" y="10" width="1.40" height="36" fill="#ff919d"/>
+<rect x="-.45" y="57" width=".90" height="36" fill="#8aefdb"/>
+</g>
+<g text-anchor="middle">
+<text x="883" y="750">Crossing section   /   3.50 m paint width</text>
+<text x="680" y="833">To Luna</text><text x="1086" y="833">To store</text>
+<text x="883" y="809" fill="#13162b">1.40 m</text><text x="883" y="855" fill="#13162b">0.90 m</text>
+<text x="883" y="907" fill="#bfcae0">Cart centers at x −1.13 and +1.13 m</text>
+</g></svg>
