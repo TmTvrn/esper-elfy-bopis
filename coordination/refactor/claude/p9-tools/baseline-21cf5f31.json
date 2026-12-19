@@ -1,9 +1,0 @@
-{"sha":"21cf5f31","node":"v22.23.5","lfsHydrated":true,
- "public":{"tests":65,"pass":65,"fail":0,"skipped":0,"departments":27,"fixtureBoxes":5714,"productBoxes":17035,"solids":285,"stockLocations":500,"checkRepo":"7/7"},
- "lab":{"tests":2277,"pass":2270,"fail":6,"skipped":1,
-   "knownFailures":["gallery-glass.test.mjs:46 x6 (stock_still, forecaster, mira_shoal, lumen_dabb, hatchlantern, proctor_ashlar): stale referenceSHA256 after JPEGmini ad22f8ab"],
-   "knownSkips":["private tour photographs are present in the local archive"]},
- "smoke":{"modules":20,"failing":0,"placements":4721,"uniqueImages":320},
- "side":{"tests":64,"pass":57,"fail":7,"skipped":0,
-   "knownFailures":["boatyard x2, showroom x1, stream x1: spawnSync magick ENOENT (ImageMagick 7 absent; env)","postcards x3: master sha256 changed by JPEGmini ad22f8ab"]},
- "provenance":{"atlases":255,"sourcesOk":1267,"scratch":0}}
