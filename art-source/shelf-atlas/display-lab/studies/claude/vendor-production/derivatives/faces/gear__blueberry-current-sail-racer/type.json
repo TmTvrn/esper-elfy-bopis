@@ -102,5 +102,6 @@
       "notes": "Master letters a hand-drawn glossy script; no open script face is installed, so the editable type uses Inter Display Black Italic in the two script colours. The descriptor line is added from the queue title; the master prints none."
     },
     "name": "type"
-  }
+  },
+  "superseded_by": "dfaeca0b5978a9f8be5c3925117bb044572db586d5df4f8fc98debff7524fa5e (JPEGmini canonical, decision 6)"
 }

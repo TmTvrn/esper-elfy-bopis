@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.png",
    "sha256": "94a1b0061f4e07e695c5214327c050c271402c61264d3bbefd0b543c89b2fdec",
-   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+   "superseded_by": "4fea0285093b55efe39b712ac69c98972522ca5bc93be9f5e743500149e62a77 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",

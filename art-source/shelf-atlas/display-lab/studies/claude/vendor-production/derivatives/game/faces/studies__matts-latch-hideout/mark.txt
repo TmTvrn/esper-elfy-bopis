@@ -17,6 +17,7 @@ Native Dimensions: 1152 x 864
 Format: JPEG (RGB)
 File Size Bytes: 606769
 SHA-256: 69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381
+Superseded by: 32954e54f39f44dd261ca6b3e0f6777bad1986ca3a86b4c25a8032966e8efab1 (JPEGmini canonical, decision 6)
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/matts-garage/matts-garage-logo.png

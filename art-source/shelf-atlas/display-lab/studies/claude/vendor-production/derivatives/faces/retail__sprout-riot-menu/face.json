@@ -41,5 +41,6 @@
       756
     ]
   ],
-  "method": "flat 2:1 menu print, edge to edge, square to camera; identity warp"
+  "method": "flat 2:1 menu print, edge to edge, square to camera; identity warp",
+  "superseded_by": "9b431a477e1cb13277d74c03e05b662ad09fd997e92edaa2f237fb0650bba86f (JPEGmini canonical, decision 6)"
 }

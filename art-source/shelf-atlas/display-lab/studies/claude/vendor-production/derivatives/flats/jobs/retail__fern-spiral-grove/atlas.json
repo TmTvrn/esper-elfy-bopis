@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
    "sha256": "392261a95bbcbc37766986636d7b2d24658e8a43a94c246f20638076c6aaba38",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "f0c82db673cdec97d54950a3f6faf44e8a1f2e3b7bbf7a2956126864e812adff (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face.png",
@@ -33,7 +34,8 @@
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

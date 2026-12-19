@@ -121,7 +121,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "a3cb58262bd3d266ffa504279ab132f2494912e8d4f99f31b3dfa7fed3b39079 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "nursery",

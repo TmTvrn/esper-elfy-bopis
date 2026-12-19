@@ -44,5 +44,6 @@
     0
   ],
   "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
-  "face": "black name plate"
+  "face": "black name plate",
+  "superseded_by": "3d97025cf73325030d09706c30420fde95867fdbd9b0eb23599b1eefd241c6d4 (JPEGmini canonical, decision 6)"
 }

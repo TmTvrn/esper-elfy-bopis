@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
    "sha256": "966aa7bebf30498533d44241e0dbacfed43c88113b2f5dcb35933d8ecc7b8404",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "c6c7b5c45b38857cf331d7254882ac9965a85ba892dbd2d84590e4254d3d6adf (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",

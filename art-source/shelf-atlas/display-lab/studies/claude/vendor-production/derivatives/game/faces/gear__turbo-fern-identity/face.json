@@ -10,7 +10,8 @@
     "bytes": 585228,
     "width": 1082,
     "height": 504,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "fb6784c79047490ab47377441c6db8c73a0d494ea0d0e741890cc27d1b5a722c (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -116,7 +117,8 @@
       1152,
       864
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "686ff2d584dd3d38186bef39ab50684ae0ae797474a8af146962012b9519313e (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "track",

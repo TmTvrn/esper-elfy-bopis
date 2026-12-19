@@ -24,7 +24,8 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png": {
    "branch": "claude/vendor-production",
    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-   "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd"
+   "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd",
+   "superseded_by": "404005f2cd5ccc26b638975e4792fae0a0325fca5402c63b730581bdaf9a8234 (JPEGmini canonical, decision 6)"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face-2.png": {
    "branch": "claude/vendor-production",

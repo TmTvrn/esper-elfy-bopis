@@ -17,7 +17,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/face.png",
-   "sha256": "ce94275d05297a2aebce8241f185bb3bcebff54dedfca04dcb0601be963f986c",
+   "sha256": "bff0fa38f8af1ae1537a28bf17ffcac608f5dd899c9420bc16525c5a791e6e16",
    "px": [
     441,
     220
@@ -105,7 +105,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603"
+  "sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+  "superseded_by": "a3cb58262bd3d266ffa504279ab132f2494912e8d4f99f31b3dfa7fed3b39079 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "a3cb58262bd3d266ffa504279ab132f2494912e8d4f99f31b3dfa7fed3b39079 (JPEGmini canonical, decision 6)"
 }

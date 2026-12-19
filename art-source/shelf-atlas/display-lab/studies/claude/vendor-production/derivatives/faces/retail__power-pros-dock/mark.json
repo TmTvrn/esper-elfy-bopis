@@ -29,5 +29,6 @@
     206,
     231
   ],
-  "method": "OpenCV GrabCut inside rect [566, 38, 780, 276], feather 1 px. Round Power Pro’s medallion with the plug at twelve."
+  "method": "OpenCV GrabCut inside rect [566, 38, 780, 276], feather 1 px. Round Power Pro’s medallion with the plug at twelve.",
+  "superseded_by": "7a81b7f16a0e529b3434842ef7b1d5c1d73cc65d29d8f0bb1375116827853dba (JPEGmini canonical, decision 6)"
 }

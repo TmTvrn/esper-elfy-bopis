@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.png",
     "commit": null,
-    "sha256": "7750409af2284e28152446293e1c06846a34a0d1a0df16cc2379a40c15916d82",
-    "bytes": 790732,
+    "sha256": "4784c254d2a7aae4ab12b0a577cb16fc2dd4cfcc42462f8feba211650fe55125",
+    "bytes": 719033,
     "width": 1152,
     "height": 864,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "c9c50820148d90ad0cd8ad04000868efedea6cd07b720e83ba20e364b9123b8a (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "music",

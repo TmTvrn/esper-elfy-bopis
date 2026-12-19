@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "45ff04fca502b4eb68db14c4987697a051daf49ae95aa09a631425cde50113b8 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "soft",

@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
     "commit": null,
-    "sha256": "ab3ebd66f354128e4044529a1e9179f00243bc1f7322c886a740ad565d1497ae",
-    "bytes": 1394172,
+    "sha256": "1a12d31f7b7ff4adcf84d542d65d2500d84fa1af3844d9838a0d3e7936671daf",
+    "bytes": 1266550,
     "width": 1152,
     "height": 864,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "a2539123820504fa52a70bb00017b585b87d11faa1b9a00b11a33f65c1dce350 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "trail",

@@ -21,5 +21,6 @@
     "title": "Fold-out shelter"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "a2539123820504fa52a70bb00017b585b87d11faa1b9a00b11a33f65c1dce350 (JPEGmini canonical, decision 6)"
 }

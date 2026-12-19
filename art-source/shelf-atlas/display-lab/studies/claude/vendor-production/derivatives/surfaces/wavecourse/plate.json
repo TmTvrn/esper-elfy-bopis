@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "d4632a18376b219070cf76fcfc71a0a750b667abc41d22cb41dfb6eb8d3aa104 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,14 +88,17 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/wavecourse/prompt.txt",
   "prompt_sha256": "5c54fe85aa3ab215a28c458025bc0d61a97b081d3ee7495f687473bb40d79bf9",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo warm coral eddies and a single lime loop meet over translucent teal shallows. Curled wave crests make the direction of flow unmistakable. A clear ring-shaped calm pool sits above the lower right edge.\n\nAspect 2:1. Keep the coral eddies, lime loop, curled wave crests, and lower-right calm ring pool cleanly centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo warm coral eddies and a single lime loop meet over translucent teal shallows. Curled wave crests make the direction of flow unmistakable. A clear ring-shaped calm pool sits above the lower right edge.\n\nAspect 2:1. Keep the coral eddies, lime loop, curled wave crests, and lower-right calm ring pool cleanly centered within the 2:1 band.",
+  "neon_output_sha256_superseded_by": "d4632a18376b219070cf76fcfc71a0a750b667abc41d22cb41dfb6eb8d3aa104 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "78ab661afa28fae7dea18e382f5914ccfa5a7f19c01a72deab8645e1d8c026de (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py wavecourse",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
  "pairing": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.png",
   "sha256": "59c5dd92af4e7d16472b8e7ab530f77a85818a9440c505df2f668dffbc386e0b",
-  "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+  "superseded_by": "1ce5e8e63d4197195aec1bb3622fe6b7a74ecef53ddfd87e514c0bcc29c3be12 (JPEGmini canonical, decision 6)"
  },
  "outputs": {
   "plate.svg": "layers art (linked master), pairing, guide, cut, info",

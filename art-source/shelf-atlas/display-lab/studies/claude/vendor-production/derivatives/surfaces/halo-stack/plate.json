@@ -26,11 +26,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "34336856a56ce92acaa828bbd3f8b02710837f4473d4a9d4c97774e36a1545cf (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/halo-stack/master-uncut.jpg",
-  "sha256": "b47cc6d1b1f48ac0d87d348c1180ed71610cc872176a35b72535e3e11de72108",
+  "sha256": "9f5a98a346a5ed7b6981bf58d348667e56b72c0607cb828081d02bba80fe9dfe",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [
@@ -92,7 +93,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/halo-stack/prompt.txt",
   "prompt_sha256": "74b836c73742e6028cd140ba52df10e9369a8978f4bc8796ecf1b8a59af7cc66",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nOverlapping translucent rings cast apricot, peacock and violet shadows against a warm ivory field. One ring passes behind a heavy horizontal arc at the top edge. Leave room for real hanging shapes in the middle.\n\nAspect 2:1. Keep the overlapping translucent rings, top horizontal arc, and open middle hanging space cleanly centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nOverlapping translucent rings cast apricot, peacock and violet shadows against a warm ivory field. One ring passes behind a heavy horizontal arc at the top edge. Leave room for real hanging shapes in the middle.\n\nAspect 2:1. Keep the overlapping translucent rings, top horizontal arc, and open middle hanging space cleanly centered within the 2:1 band.",
+  "input_sha256_superseded_by": "79a2873e5a44cd8edd9c19a1a20f47f39b1dfd4c6521f8d3406e4c938179c5c5 (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "34336856a56ce92acaa828bbd3f8b02710837f4473d4a9d4c97774e36a1545cf (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "9f5a98a346a5ed7b6981bf58d348667e56b72c0607cb828081d02bba80fe9dfe (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py halo-stack",
  "render_note": null,

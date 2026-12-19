@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
    "sha256": "2f529a4ed0bb9491020ee6c9c46b8450b3a5e57ad7e9c2d8833f6be9fd64c5c9",
-   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "superseded_by": "864ee85c03e2edb7a685b45b948121bd04539284302710f1c481b9f931b03c0d (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",

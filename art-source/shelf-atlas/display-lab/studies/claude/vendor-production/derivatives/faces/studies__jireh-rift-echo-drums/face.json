@@ -39,5 +39,6 @@
     "title": "RIFT Echo Drums"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "c9c50820148d90ad0cd8ad04000868efedea6cd07b720e83ba20e364b9123b8a (JPEGmini canonical, decision 6)"
 }

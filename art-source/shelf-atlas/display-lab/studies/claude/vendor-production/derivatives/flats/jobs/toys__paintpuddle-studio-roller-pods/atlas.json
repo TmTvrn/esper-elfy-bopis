@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png",
    "sha256": "0b7f147342bec9658050297f5349c2475cfaa9a17506b49512c6494085457cf7",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "7712fd5ebe1e7b3037a894eb539953faab9e9ebfec91b2c0e22da3cb80ccb090 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",

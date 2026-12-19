@@ -14,6 +14,7 @@ Dimensions: 1152x864
 Format: JPEG
 Bytes: 556557
 SHA-256: aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6
+Superseded by: 45f61fafacd56e00bdf6e9a123b9cf293ebd299939b031ad90725839e2519703 (JPEGmini canonical, decision 6)
 
 Input References (3):
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/black-lagoon/black-lagoon-logo.png

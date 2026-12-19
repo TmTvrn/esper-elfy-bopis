@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.png",
    "sha256": "73203d9a7dacb32ca316bdafde25d6fbb724b567b205f9567c03d797da55f9e8",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "ef40315c673262de9666254612d7a9b2ce3adf0302afb22469c5fc94d208e9cb (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",

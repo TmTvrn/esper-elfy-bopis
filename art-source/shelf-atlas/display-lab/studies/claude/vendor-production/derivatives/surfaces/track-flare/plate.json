@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "9273e13749d23ba21428cd0272b5ffc27122ed39ea6e72bb8b39ea16b332832d (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/track-flare/master-uncut.jpg",
-  "sha256": "dcb6cdf35738e128751558645dfa7cf00aeb7c56468771e91c9615f5b93f6cac",
+  "sha256": "a19c92a8bc840a51c291557e60fdc91eb9c52ea9e3cb30760717da134e04b055",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/face.png",
     "commit": null,
-    "sha256": "b06bf962a7d458456928645ced25250f6741269dd4f21a7c1169a5bfc6f0e444",
-    "bytes": 216418,
+    "sha256": "32704b995848f61fe939fc25ae0a4638b16a41985265961c1e54418ed705018c",
+    "bytes": 192755,
     "width": 355,
     "height": 402,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "67628bab4689a0cddf1d9cd89e779d38d6f94469a24be8cbb6e0b9a4f7727996 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "grove",

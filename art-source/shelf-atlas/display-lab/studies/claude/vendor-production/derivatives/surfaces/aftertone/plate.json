@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "79b474c904c28de0f8c4260479aa0b5b8667a420c2d67a601155cc60f5e00007 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/aftertone/master-uncut.jpg",
-  "sha256": "3749eb4237f142ef8340b96e5254641fd7fec173101d3db18cab2f633a14dc19",
+  "sha256": "2e3709091fd0fb1fa16552b3e163a274ff7db4ebc8d731099efc1173bea3c8aa",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

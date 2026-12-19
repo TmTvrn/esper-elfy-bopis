@@ -29,5 +29,6 @@
     447,
     130
   ],
-  "method": "OpenCV GrabCut on the clipped Renewal / TURN GATE base badge"
+  "method": "OpenCV GrabCut on the clipped Renewal / TURN GATE base badge",
+  "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
 }

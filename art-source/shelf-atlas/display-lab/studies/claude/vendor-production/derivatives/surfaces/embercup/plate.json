@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "bad1573cb2876b47859096f8b3fdd9e2f2659569b5a04b716f79331b2e577b2b (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   963,
@@ -73,7 +74,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/prompt.txt",
   "prompt_sha256": "65006deffaa7de2751546888b9c6cf2d45c8c167d07f0f4cc14b6877fcfd2fdd",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nDraw a squat copper pot with exactly three distinct curls of golden steam. Let each handle curl back into the bowl. Hammered copper glints over the darkest oxblood enamel. Keep the pot comfortably inside the disc.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nDraw a squat copper pot with exactly three distinct curls of golden steam. Let each handle curl back into the bowl. Hammered copper glints over the darkest oxblood enamel. Keep the pot comfortably inside the disc.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "bad1573cb2876b47859096f8b3fdd9e2f2659569b5a04b716f79331b2e577b2b (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "23aa7c6a5b96d9ac04a4cb70f28729cb4d85ca365f2bf637738ec3441c8ad9a4 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py embercup --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg --branch neon/vendor-art --commit e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/embercup/embercup.jpg",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -96,7 +99,7 @@
  "made": "2026-12-18T00:12:32Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/embercup/master-uncut.jpg",
-  "sha256": "2eee6ca1bc83b2399da0bbab98c2d7755bf77eea16cf26f50bbc6f003906aa54",
+  "sha256": "23aa7c6a5b96d9ac04a4cb70f28729cb4d85ca365f2bf637738ec3441c8ad9a4",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

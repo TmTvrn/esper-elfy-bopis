@@ -27,7 +27,7 @@
   },
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/face.png",
-   "sha256": "375ed291f923c7ee5e4348ab58ead732fe983e699fae3c1212e706064315e9eb",
+   "sha256": "aa0179bc1b239311a218e182de95ba9f6ce62ccc55ff6d19e381f5080a4b1855",
    "px": [
     1050,
     215
@@ -115,7 +115,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274"
+  "sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+  "superseded_by": "2391a97d652226aa9c9b57308bcba3f797b4524a6ef8355e252bb4ac5a576b4b (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__garden-eden --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "2391a97d652226aa9c9b57308bcba3f797b4524a6ef8355e252bb4ac5a576b4b (JPEGmini canonical, decision 6)"
 }

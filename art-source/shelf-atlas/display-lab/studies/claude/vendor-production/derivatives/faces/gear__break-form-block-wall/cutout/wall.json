@@ -882,5 +882,6 @@
   "https://github.com/TmTvrn/esper-elfy-bopis/issues/21",
   "art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/02-drop-wall.txt"
  ],
- "worker": "W14 (dropwall)"
+ "worker": "W14 (dropwall)",
+ "superseded_by": "75ab8d75559a95ec10412d5c141af0aae9ffbbce862c081016e17e45e7344949 (JPEGmini canonical, decision 6)"
 }

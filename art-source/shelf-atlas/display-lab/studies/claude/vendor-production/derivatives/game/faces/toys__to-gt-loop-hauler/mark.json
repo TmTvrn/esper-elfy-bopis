@@ -10,7 +10,8 @@
     "bytes": 76649,
     "width": 262,
     "height": 130,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "329f84f8525429b33207bd9bdbdd3f668e027a643636f78afa592880b9f2e213 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -121,7 +122,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "8aa1e52fe3bb8786e1416cbb8c89a2ab8e6b609643a13a161bc07d1cd44263f1 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "salvage",

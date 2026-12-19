@@ -33,5 +33,6 @@
     "(S < 80) & (V > 150)",
     "((H < 9) | (H > 170)) & (S > 120) & (V > 70)"
   ],
-  "method": "HSV key (cracked ivory POP + red OPS) inside the lockup, closed 7 px, dilated 2 px to keep the dark bevel, counters under 250 px filled, 0.9 px blur"
+  "method": "HSV key (cracked ivory POP + red OPS) inside the lockup, closed 7 px, dilated 2 px to keep the dark bevel, counters under 250 px filled, 0.9 px blur",
+  "superseded_by": "a27ce58e827dae5b5d520cc21ddb65cf5d881304c860c30aa2057604206a281e (JPEGmini canonical, decision 6)"
 }

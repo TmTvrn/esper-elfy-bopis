@@ -41,5 +41,6 @@
     "title": "Stillgrove · Turning Tree"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "fb8f30771a946b3b2ac1077c529595fa8f75ff5e7d592d4b707757e8fee3905d (JPEGmini canonical, decision 6)"
 }

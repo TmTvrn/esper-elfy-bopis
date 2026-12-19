@@ -36,6 +36,7 @@
   "job": "studies/jireh-rift-echo-drums",
   "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e"
+  "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
+  "superseded_by": "c9c50820148d90ad0cd8ad04000868efedea6cd07b720e83ba20e364b9123b8a (JPEGmini canonical, decision 6)"
  }
 }

@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
    "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
-   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "superseded_by": "0e286ea37e4a39fcf81f3504da73913d1e2e7a3befb6fc4df5a0a7945e875cc2 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",

@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "a5a3a89ef8fb3b122b758f4c7b8afc3950f578e8c6c8bc3f3ef985e48fa62115 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/nibbin-burrow/prompt.txt",
   "prompt_sha256": "5ad9250df71288f039b26e6793fa2600f0f29682293511904f6c1a75b6356079",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA single cutaway tunnel in apricot clay connects three little nests at different heights. Their soft goods match the colors of the board. Three unoccupied circular openings are ready for the real occupants to peek out.\n\nAspect 2:1. Keep the apricot clay tunnel and all three unoccupied circular nest openings cleanly centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA single cutaway tunnel in apricot clay connects three little nests at different heights. Their soft goods match the colors of the board. Three unoccupied circular openings are ready for the real occupants to peek out.\n\nAspect 2:1. Keep the apricot clay tunnel and all three unoccupied circular nest openings cleanly centered within the 2:1 band.",
+  "input_sha256_superseded_by": "c972c01dada46f80ff855d7ab558c3ecf7534263e42eb6a6cf9ad7c789bf9a27 (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "a5a3a89ef8fb3b122b758f4c7b8afc3950f578e8c6c8bc3f3ef985e48fa62115 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "cb7614826a542857cbd0ee6edf24eb01511cbbc68f4cff60207b6dcda1eb3f4c (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py nibbin-burrow  # calls tools/surface_plate.py nibbin-burrow --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/nibbin-burrow/nibbin-burrow.jpg --branch neon/vendor-art --commit 7f4d30846a1cb473688d84963f75c286e84fbd3f --size 417x208.5",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -121,13 +125,14 @@
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/nibbin-burrow/master-uncut.jpg",
-  "sha256": "33a4667c581177ee837acfcc67f9ce19f42856778e9ff8ac8c9d294cce31b996",
+  "sha256": "cb7614826a542857cbd0ee6edf24eb01511cbbc68f4cff60207b6dcda1eb3f4c",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/nibbin-burrow/nibbin-burrow.jpg",
    "branch": "neon/vendor-art",
    "commit": "7f4d30846a1cb473688d84963f75c286e84fbd3f",
-   "sha256": "33a4667c581177ee837acfcc67f9ce19f42856778e9ff8ac8c9d294cce31b996"
+   "sha256": "33a4667c581177ee837acfcc67f9ce19f42856778e9ff8ac8c9d294cce31b996",
+   "superseded_by": "a5a3a89ef8fb3b122b758f4c7b8afc3950f578e8c6c8bc3f3ef985e48fa62115 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  },

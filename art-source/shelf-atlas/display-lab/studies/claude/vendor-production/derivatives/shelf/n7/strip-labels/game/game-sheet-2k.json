@@ -469,7 +469,8 @@
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solweft/textile-emblem.png",
     "sha256": "74adabddf2d43ef734f6409d3149e3a96337b3b6af3751719d52f2320759ff38",
     "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
-    "unaltered": true
+    "unaltered": true,
+    "superseded_by": "95196c823c703196ffd846e96fbb7d208966a20f1c3b2250e1dc4a90f52cdd9d (JPEGmini canonical, decision 6)"
    },
    "cell": {
     "x": 16,

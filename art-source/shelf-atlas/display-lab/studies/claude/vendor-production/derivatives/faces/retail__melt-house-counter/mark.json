@@ -29,5 +29,6 @@
     659,
     534
   ],
-  "method": "OpenCV GrabCut inside rect [334, 92, 1002, 650], feather 1 px. Scalloped Melt House emblem. Enclosed holes filled."
+  "method": "OpenCV GrabCut inside rect [334, 92, 1002, 650], feather 1 px. Scalloped Melt House emblem. Enclosed holes filled.",
+  "superseded_by": "490d3fadf596573c59641dd212768ed44a035fa5251522c7592535d196c72729 (JPEGmini canonical, decision 6)"
 }

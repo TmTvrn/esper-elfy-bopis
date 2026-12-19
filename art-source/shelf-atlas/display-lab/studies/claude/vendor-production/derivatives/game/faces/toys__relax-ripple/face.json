@@ -10,7 +10,8 @@
     "bytes": 1086670,
     "width": 964,
     "height": 780,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "ca5a4062ffdf1b6fc0e7413959c6601a16d01f0c1f7b1cb4a47798b403fb6106 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -113,7 +114,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "dcb5cd93a1e7d5c52ce067b7ca174c8ff87650060b60ba096d64bf0d5697a678 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "nursery",

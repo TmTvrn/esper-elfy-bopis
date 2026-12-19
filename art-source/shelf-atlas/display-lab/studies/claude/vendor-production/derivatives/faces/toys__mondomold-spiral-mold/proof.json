@@ -28,5 +28,7 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png"
  ],
- "shelf_h": 96
+ "shelf_h": 96,
+ "output_sha256_superseded_by": "5d9bce919ca5d5fafcd7e2d4f32c20213fba46edabcc25db87bb3bb9980ac6ff (JPEGmini canonical, decision 6)",
+ "master_sha256_superseded_by": "a2b003c1313ec2a3f92a1ebda850bf75200236196fd71bf92b27335e85a550de (JPEGmini canonical, decision 6)"
 }

@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "4c8ac09581f31f523f87eeb261d1b8af3f314e17479e81e4dc3ab1b94cb0be0e (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/daytide-horizon/prompt.txt",
   "prompt_sha256": "604455a647eb401db0bbb1385bb1032f7847dfd3fca273b64af795aac69bf902",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo luminous horizons share one line. A cut-glass sun rises out of sea foam on the left. On the right, violet dusk pools beneath a thin apricot moon. Leave the low central area of each half quiet for the two real bottles.\n\nAspect 2:1. Keep the shared horizon line, cut-glass sun, apricot moon, and quiet lower-center bottle zones cleanly centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo luminous horizons share one line. A cut-glass sun rises out of sea foam on the left. On the right, violet dusk pools beneath a thin apricot moon. Leave the low central area of each half quiet for the two real bottles.\n\nAspect 2:1. Keep the shared horizon line, cut-glass sun, apricot moon, and quiet lower-center bottle zones cleanly centered within the 2:1 band.",
+  "neon_output_sha256_superseded_by": "4c8ac09581f31f523f87eeb261d1b8af3f314e17479e81e4dc3ab1b94cb0be0e (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "e8decb45d42e80feb3554707c7de7407880f6cbdbb6c40dd1ec4e5d1c271be17 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py daytide-horizon   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -135,7 +138,7 @@
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/daytide-horizon/master-uncut.jpg",
-  "sha256": "6b34f73953ec9fb78efa545f824d6806014f4aeb46d65f3c8db4a27233e6f9b5",
+  "sha256": "e8decb45d42e80feb3554707c7de7407880f6cbdbb6c40dd1ec4e5d1c271be17",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

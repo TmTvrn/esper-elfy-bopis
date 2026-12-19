@@ -30,5 +30,6 @@
     468
   ],
   "method": "tools/cutout.py --mode chroma against the uniform black ground. Die-cut badge silhouette.",
-  "cutout_confidence": 0.928
+  "cutout_confidence": 0.928,
+  "superseded_by": "686ff2d584dd3d38186bef39ab50684ae0ae797474a8af146962012b9519313e (JPEGmini canonical, decision 6)"
 }

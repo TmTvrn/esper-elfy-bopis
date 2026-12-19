@@ -10,7 +10,8 @@
     "bytes": 1034045,
     "width": 1344,
     "height": 756,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "7a2cf35d12d32238273c8a11f06b855030cfb9665cbd5f4e2609c83109ac04a1 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -116,7 +117,8 @@
       1344,
       756
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "d54cc95896ecd80a47567fc683dcd17ea8e25adb5be3ad62187ddcca1a21d1ca (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "food",

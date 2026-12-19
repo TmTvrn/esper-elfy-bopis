@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "c83256584f5ec2caf0dcaed679d24d6962f7ab76b29cd532884a744e7c168d66 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/skywell/master-uncut.jpg",
-  "sha256": "405d73820645c29b0c1423508f2137ecc9057ee4e8ffb5aab33ea08b37690765",
+  "sha256": "9ed873ea7d9a4c211d54257c41b2284b83f64aeee5b90e72b5a2fd990b0aacb5",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

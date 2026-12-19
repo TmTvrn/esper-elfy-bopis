@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
    "sha256": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5",
-   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "superseded_by": "1401e38dac60b7cb3e71dc4daa49793fec3412d448309a1213294c556d378e11 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",

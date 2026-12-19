@@ -69,14 +69,16 @@
         "bytes": 451665,
         "width": 521,
         "height": 438,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "63af40192183f124848ec4761a2a6b019afd467ee9a83d58316718ddd21e0fc4 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/sector-13-puzzle-vault",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sector-13-puzzle-vault",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761"
+      "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+      "superseded_by": "86cc4cbc447852574acf306d3516be42136132032403be4f3a751f54bd8534ce (JPEGmini canonical, decision 6)"
     },
     {
       "index": 1,
@@ -105,7 +107,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__fort-collins-turn-gate",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8"
+      "master_sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+      "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
     },
     {
       "index": 2,
@@ -127,14 +130,16 @@
         "bytes": 179621,
         "width": 630,
         "height": 166,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "a9c088e69eb1960a576980e8f2282a6a8e1459d2fcc8f40828a04e18276516c6 (JPEGmini canonical, decision 6)"
       },
       "job_id": "studies/jireh-updraft",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__jireh-updraft",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647"
+      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+      "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
     },
     {
       "index": 3,
@@ -163,7 +168,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__jireh-updraft",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647"
+      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+      "superseded_by": "57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)"
     },
     {
       "index": 4,
@@ -192,7 +198,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__junk-ops-cloud-stack",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6"
+      "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+      "superseded_by": "a27ce58e827dae5b5d520cc21ddb65cf5d881304c860c30aa2057604206a281e (JPEGmini canonical, decision 6)"
     },
     {
       "index": 5,
@@ -250,7 +257,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__matts-latch-hideout",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381"
+      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+      "superseded_by": "32954e54f39f44dd261ca6b3e0f6777bad1986ca3a86b4c25a8032966e8efab1 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 7,
@@ -279,7 +287,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__matts-latch-hideout",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381"
+      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+      "superseded_by": "32954e54f39f44dd261ca6b3e0f6777bad1986ca3a86b4c25a8032966e8efab1 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 8,
@@ -475,7 +484,8 @@
         "bytes": 312696,
         "width": 558,
         "height": 312,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "d145253304422a015687a2f7c34b08eeca8172fba593b9fd88db428d4835bc8c (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/hazard-berry-charm-set",
       "face": "face",

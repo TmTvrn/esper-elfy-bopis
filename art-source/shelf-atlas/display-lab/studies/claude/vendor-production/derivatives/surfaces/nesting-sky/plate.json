@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "02fa0e98d447f87e39c88e57fa92049cc97a1b7b1e843b1cbfd77b4a84db38a3 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1289,
@@ -81,7 +82,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/nesting-sky/prompt.txt",
   "prompt_sha256": "0fd4bf7074c7fa1e7f0d6d371f3ecc0e7cf6a7316ff09448a1605551377321c1",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTrail ink winds around an indigo plateau where two great luminous arches reflect in a narrow fjord. Keep the horizon level at both edges so the cup and the flask tell one story when stacked.\n\nAspect 2:1. Keep the horizon strictly level at both left and right edges and all arches, trail ink, and fjord reflections cleanly inside the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTrail ink winds around an indigo plateau where two great luminous arches reflect in a narrow fjord. Keep the horizon level at both edges so the cup and the flask tell one story when stacked.\n\nAspect 2:1. Keep the horizon strictly level at both left and right edges and all arches, trail ink, and fjord reflections cleanly inside the 2:1 band.",
+  "input_sha256_superseded_by": "8e9d859dfb6b7151e3ac271494ed2bfd560580326a009233d8af2ac9cfd7630c (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "02fa0e98d447f87e39c88e57fa92049cc97a1b7b1e843b1cbfd77b4a84db38a3 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "eb555e42e3cfb669ede12f9666abf2828a8aec77d25ba1e62746a22b69c21be4 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py nesting-sky",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

@@ -38,7 +38,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
   "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01"
+  "sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01",
+  "superseded_by": "23300322a35647247bab5599299551e886d5a5b6f40b4e066d9f0fd4c014e6c3 (JPEGmini canonical, decision 6)"
  },
  "notes": "The band print is re-set as vector: flat moss green, live CURLCROP / Spiral crisps centred under the window as on the master (face.png, the 144° unwrap, is the colour and layout reference and the runtime face), brand lettering and the gold spiral on the back, seam at the back.",
  "sources": {

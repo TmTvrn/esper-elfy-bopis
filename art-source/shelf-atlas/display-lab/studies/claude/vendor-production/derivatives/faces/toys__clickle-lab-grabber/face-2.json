@@ -44,5 +44,6 @@
     0
   ],
   "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
-  "face": "card cradle front"
+  "face": "card cradle front",
+  "superseded_by": "879a3ce7c858599496ea314d4af44ead1a1cf33aef02ba867006d5ff34a28a23 (JPEGmini canonical, decision 6)"
 }

@@ -27,7 +27,7 @@
   },
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
-   "sha256": "392261a95bbcbc37766986636d7b2d24658e8a43a94c246f20638076c6aaba38",
+   "sha256": "f0c82db673cdec97d54950a3f6faf44e8a1f2e3b7bbf7a2956126864e812adff",
    "px": [
     277,
     113
@@ -123,7 +123,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+  "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+  "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
 }

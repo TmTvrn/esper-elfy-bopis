@@ -15,19 +15,22 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
    "sha256": "7bea3cba0bac8feab3ee52eda4cfe2c8e186486f723558fd0538afd261e13c83",
-   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+   "superseded_by": "a8a6f7b526c6e2c257bf200bef90df44e5efa40023baecaf3d79d1911a31cfa1 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face.png",
    "sha256": "c347ceea13f7430e7ffcba9b7e99a42c82d7720a6b1b4bfea4a32f998f123740",
-   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+   "superseded_by": "a5427b8b12fdc385b202aeae664274780a9bca73cb0abb2d2293df88ea70523d (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "3d97025cf73325030d09706c30420fde95867fdbd9b0eb23599b1eefd241c6d4 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

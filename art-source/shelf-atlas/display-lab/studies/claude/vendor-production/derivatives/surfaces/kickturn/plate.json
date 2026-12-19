@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "2117c7f2f5fc0c08abf185949a5ce45d1e95d8e4bbb96e5d94df4843997fa6da (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/kickturn/master-uncut.jpg",
-  "sha256": "79a53c55bd7405ea08a39470da5d41003e9cc6bdbdf7ecf0b2753e0cc7c6fd12",
+  "sha256": "ea63fb19711b9ef863e966e82d9a26f9826b42bfe94e2a4014de10acfd08a517",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -54,5 +54,6 @@
     "title": "Stillgrove · Ripple"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "dcb5cd93a1e7d5c52ce067b7ca174c8ff87650060b60ba096d64bf0d5697a678 (JPEGmini canonical, decision 6)"
 }

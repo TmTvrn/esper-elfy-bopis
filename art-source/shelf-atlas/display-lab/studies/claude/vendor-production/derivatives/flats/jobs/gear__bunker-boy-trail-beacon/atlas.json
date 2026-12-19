@@ -23,7 +23,8 @@
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "4f8a1dca955d178451086fad1205e6f86647dfe9e5875bc5434433dcdd468425 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

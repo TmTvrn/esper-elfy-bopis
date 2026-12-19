@@ -41,5 +41,6 @@
       1107
     ]
   ],
-  "method": "cv2.getPerspectiveTransform on the carton front corners; alpha from tools/cutout.py flat mode warped with it"
+  "method": "cv2.getPerspectiveTransform on the carton front corners; alpha from tools/cutout.py flat mode warped with it",
+  "superseded_by": "a27ce58e827dae5b5d520cc21ddb65cf5d881304c860c30aa2057604206a281e (JPEGmini canonical, decision 6)"
 }

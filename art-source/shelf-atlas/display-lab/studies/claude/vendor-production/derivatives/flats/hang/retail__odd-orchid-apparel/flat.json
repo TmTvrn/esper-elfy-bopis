@@ -41,7 +41,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+  "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+  "superseded_by": "272cf9257e003e394cbfa1cc3e03373ab530a311d2ee9bde365b2b413e21da65 (JPEGmini canonical, decision 6)"
  },
  "held_from_runtime": [
   "face.png",

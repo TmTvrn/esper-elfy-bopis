@@ -27,7 +27,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
   "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab"
+  "sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab",
+  "superseded_by": "894452edce944b20f270773af16c01e922d2c62ebb131255ad07ee8a06df3104 (JPEGmini canonical, decision 6)"
  },
  "notes": "Satin black film with a thin gold rule, the prism emblem (mark.png) and live PRISMELT / Twin ice lettering (type.svg).",
  "sources": {

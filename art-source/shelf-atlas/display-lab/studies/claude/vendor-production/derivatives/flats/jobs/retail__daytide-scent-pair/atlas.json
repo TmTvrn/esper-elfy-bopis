@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/face.png",
    "sha256": "233b8e0e9fea1a35275a1b59083909de9e37f4a4a5cf0e13cb64ec37e158cd4e",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "1c7dae9fca6b13f87e708f40eac0a5e76c8b3cf34144525ae86afb35dd00d729 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",

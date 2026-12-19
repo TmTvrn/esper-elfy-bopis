@@ -44,5 +44,6 @@
   "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/lockup.py retail/solghee-sunspill",
   "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/mark-small-outlined.svg",
   "sha256": "f0b8d457302a2ec690c39233a45fe232106b497b6ed48f8850c8599f79bb0977",
-  "flavour": "outlined"
+  "flavour": "outlined",
+  "superseded_by": "4c5770d561a43b7c364bb13c42b8f14682eaab0bc1c3c6a65f1322ca1518cb89 (JPEGmini canonical, decision 6)"
 }

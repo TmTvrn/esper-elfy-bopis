@@ -27,5 +27,6 @@
  },
  "status": "ready",
  "worker": "W7",
- "regenerated_by": "W14 mark cleanup"
+ "regenerated_by": "W14 mark cleanup",
+ "superseded_by": "45d2ccc51e1e5f606c53c1ae4b1b7653cb15cfd396c5ad4b6077738f7243816b (JPEGmini canonical, decision 6)"
 }

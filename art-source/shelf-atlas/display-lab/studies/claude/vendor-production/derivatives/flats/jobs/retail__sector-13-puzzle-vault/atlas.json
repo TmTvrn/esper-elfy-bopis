@@ -16,14 +16,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/face.png",
    "sha256": "cd4877d4426f2dd6f65109e752a712d63c422169a6b517c61853e9e7fed51a0e",
-   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+   "superseded_by": "63af40192183f124848ec4761a2a6b019afd467ee9a83d58316718ddd21e0fc4 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "86cc4cbc447852574acf306d3516be42136132032403be4f3a751f54bd8534ce (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/face.png",
    "sha256": "fe56b82c2d0981512dc50c52a1e4c6d538bf8e0a8b1f0a342e1a138f552923b3",
-   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "superseded_by": "3ef18f41a32bcbe11a32c940e3a78aa5d83af1dd0c92c3b00b650d5a62517270 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png",

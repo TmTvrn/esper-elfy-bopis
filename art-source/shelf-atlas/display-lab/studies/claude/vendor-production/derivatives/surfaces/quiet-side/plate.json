@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "de17c2245d3be13ef0f27612d3f5dd13b4bce9ff7efb93060f85c77d91818c50 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/quiet-side/master-uncut.jpg",
-  "sha256": "fc5e1ecf001cf4853ec81deab26f1cc38c56de7b67605c69d9c31b53326992d9",
+  "sha256": "f313fa552ac08fa644d1d93e5c23e738c276251ca1151c64d99fe96fd4248322",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

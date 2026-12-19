@@ -98,7 +98,8 @@
         "bytes": 2790756,
         "width": 1122,
         "height": 1402,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "1e3e19d1a579dfb773b10c98b2fbbf59025a15f92aef44abcb164816e2e69323 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/basement-ufo-star-jacket",
       "face": "face",
@@ -156,7 +157,8 @@
         "bytes": 2299868,
         "width": 1254,
         "height": 1254,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "1401e38dac60b7cb3e71dc4daa49793fec3412d448309a1213294c556d378e11 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/blinkcase-orbit-charm",
       "face": "face",
@@ -185,14 +187,16 @@
         "bytes": 308940,
         "width": 590,
         "height": 400,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "86255e62dd3adcdecd5e5a6784b3de940c6336ef7183f9e92fdd8d28ba3442d8 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/bloblight-lamp-pair",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bloblight-lamp-pair",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf"
+      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+      "superseded_by": "e1a5187f52c3ac6717dd73fe96c9fe0af056367e6f155e4fda4ae49c386cc362 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 5,
@@ -221,7 +225,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bloblight-lamp-pair",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf"
+      "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+      "superseded_by": "e1a5187f52c3ac6717dd73fe96c9fe0af056367e6f155e4fda4ae49c386cc362 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 6,
@@ -243,7 +248,8 @@
         "bytes": 3503961,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "e8e87ec1bad0489ff36714e0fb76a33111de11ac38d93c99daead2518c752676 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/charmstorm-letter-studio",
       "face": "face",
@@ -330,7 +336,8 @@
         "bytes": 2394011,
         "width": 1122,
         "height": 1402,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "dfdde2c891996fbe49b74d7bca346b9ad409eae73e42bfe354230a1d80cd98cc (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/cloudberry-rain-loop-cape",
       "face": "face",
@@ -359,14 +366,16 @@
         "bytes": 1593228,
         "width": 1344,
         "height": 756,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "b6debb733fb61a889ea5361e98baf7826c419794a5c774abf925b36233d7940a (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/pogoform-play-furniture",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__pogoform-play-furniture",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b"
+      "master_sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+      "superseded_by": "6da21ea8e0343588ee748af67c16f5355af4af18ffd16cc848bc7b3deec09d46 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 11,
@@ -424,7 +433,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__odd-orchid-apparel",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+      "superseded_by": "272cf9257e003e394cbfa1cc3e03373ab530a311d2ee9bde365b2b413e21da65 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 13,
@@ -446,14 +456,16 @@
         "bytes": 1547471,
         "width": 1344,
         "height": 756,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "42c47ec61ef94dc6d96bfcd8234f77a1533e415f1bc84ed4a1bdc20488aa3696 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/odd-orchid-apparel",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__odd-orchid-apparel",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+      "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+      "superseded_by": "272cf9257e003e394cbfa1cc3e03373ab530a311d2ee9bde365b2b413e21da65 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 14,
@@ -504,7 +516,8 @@
         "bytes": 2886054,
         "width": 1122,
         "height": 1402,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "404005f2cd5ccc26b638975e4792fae0a0325fca5402c63b730581bdaf9a8234 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/velvet-comet-orbit-pouch",
       "face": "face",
@@ -533,7 +546,8 @@
         "bytes": 671260,
         "width": 688,
         "height": 406,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "5f96f2f5e6a888bbb7b596a62900247fae9d7bf5030cff1738a97e7c3f05ba5d (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/velvet-zip-letter-pockets",
       "face": "face-2",
@@ -562,7 +576,8 @@
         "bytes": 3643833,
         "width": 1122,
         "height": 1402,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "72227d177d46d8aa972005b4a8c1a23899e2a015284a47050f91dcd46aaef876 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/velvet-zip-letter-pockets",
       "face": "face",
@@ -685,7 +700,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__baby-muscles-grip-rattle",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60"
+      "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+      "superseded_by": "6772f8659457e79e4b2dbc4d3c17be8b91606822e68d7725aee621da11f362de (JPEGmini canonical, decision 6)"
     },
     {
       "index": 22,
@@ -714,7 +730,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzzy-theory-plush-and-clip",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a"
+      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+      "superseded_by": "49a69187a31549106f7d0e42959eb375080a976e4c6f1d6331134e70e787460e (JPEGmini canonical, decision 6)"
     },
     {
       "index": 23,
@@ -743,7 +760,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__fuzzy-theory-plush-and-clip",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a"
+      "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+      "superseded_by": "49a69187a31549106f7d0e42959eb375080a976e4c6f1d6331134e70e787460e (JPEGmini canonical, decision 6)"
     },
     {
       "index": 24,
@@ -794,14 +812,16 @@
         "bytes": 194848,
         "width": 916,
         "height": 162,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "0e263a7225786957f809429e3f4392f1948d8579b6097cac3a2768279fd265d1 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/nibbin-letter-board",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__nibbin-letter-board",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25"
+      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+      "superseded_by": "c972c01dada46f80ff855d7ab558c3ecf7534263e42eb6a6cf9ad7c789bf9a27 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 26,
@@ -823,14 +843,16 @@
         "bytes": 797431,
         "width": 916,
         "height": 659,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "0e74799a77445d3d1e2adafd368e0afd865beb74217c313bb6ed7a46a7220add (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/nibbin-letter-board",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__nibbin-letter-board",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25"
+      "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+      "superseded_by": "c972c01dada46f80ff855d7ab558c3ecf7534263e42eb6a6cf9ad7c789bf9a27 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 27,
@@ -859,7 +881,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__oddbean-learning-goods-slider-panel",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b"
+      "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+      "superseded_by": "7af25c938464bdab0908b6ac0fd5b3865639fb9ec4a9ad412d8cc9677d70442e (JPEGmini canonical, decision 6)"
     },
     {
       "index": 28,
@@ -910,14 +933,16 @@
         "bytes": 208229,
         "width": 492,
         "height": 214,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "3bfe692f2516ddcdaea3cfd2f6bd8cc4c42f14cd8f9e7956a97ceb2ef6466a6f (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/peppermoon-crescent-light",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__peppermoon-crescent-light",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd"
+      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+      "superseded_by": "5b77c7b5adc541451f58dd72f2123bb49c765c4ad1b7029a640531f7ef794891 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 30,
@@ -939,14 +964,16 @@
         "bytes": 778980,
         "width": 492,
         "height": 972,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "537aa5f89dca48da9313d8961a15390527e31f50f19ba26be3a57e98c0b0a4ca (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/peppermoon-crescent-light",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__peppermoon-crescent-light",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd"
+      "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+      "superseded_by": "5b77c7b5adc541451f58dd72f2123bb49c765c4ad1b7029a640531f7ef794891 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 31,
@@ -968,14 +995,16 @@
         "bytes": 67133,
         "width": 903,
         "height": 68,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "515c5861ba2747625cfb485cec226cc05e4ed43ba8385af4358fee02ecb27735 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/phantom-picnic-pouch",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__phantom-picnic-pouch",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691"
+      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+      "superseded_by": "45ff04fca502b4eb68db14c4987697a051daf49ae95aa09a631425cde50113b8 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 32,
@@ -1004,7 +1033,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__phantom-picnic-pouch",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691"
+      "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+      "superseded_by": "45ff04fca502b4eb68db14c4987697a051daf49ae95aa09a631425cde50113b8 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 33,
@@ -1026,14 +1056,16 @@
         "bytes": 1392627,
         "width": 1080,
         "height": 790,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "086601fd42c2f45f7b3bad7d3c8f83def19c820907238586687ff178584609e7 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/plushtosh-pillow-wrap",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__plushtosh-pillow-wrap",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88"
+      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+      "superseded_by": "6d1225e877bbcb5d7feb0c4a6306d0f940a257442f0cac4e9650424f25c6ce6a (JPEGmini canonical, decision 6)"
     },
     {
       "index": 34,
@@ -1055,14 +1087,16 @@
         "bytes": 235622,
         "width": 1066,
         "height": 150,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "fd20da3d5776104c5a91e33b267be71773ba9b7c5a53743c308b05a9aa861704 (JPEGmini canonical, decision 6)"
       },
       "job_id": "toys/plushtosh-pillow-wrap",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__plushtosh-pillow-wrap",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88"
+      "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+      "superseded_by": "6d1225e877bbcb5d7feb0c4a6306d0f940a257442f0cac4e9650424f25c6ce6a (JPEGmini canonical, decision 6)"
     },
     {
       "index": 35,

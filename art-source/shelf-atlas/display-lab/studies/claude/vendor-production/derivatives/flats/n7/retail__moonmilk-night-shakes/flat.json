@@ -31,7 +31,8 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
   "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e"
+  "sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "superseded_by": "204b542cb731cf8439d4244e7cdd05d4a69f3c88c2ac4adeca2e40242dad5e5f (JPEGmini canonical, decision 6)"
  },
  "notes": "Art is the extracted sleeve chart (face-2.png) twice, with a cream panel carrying the pitcher disc (mark.png), live MOONMILK / Night shakes lettering and the back line.",
  "sources": {

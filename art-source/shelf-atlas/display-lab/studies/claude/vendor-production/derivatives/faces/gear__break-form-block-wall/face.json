@@ -44,5 +44,6 @@
     0
   ],
   "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
-  "face": "full-bleed flat package front"
+  "face": "full-bleed flat package front",
+  "superseded_by": "75ab8d75559a95ec10412d5c141af0aae9ffbbce862c081016e17e45e7344949 (JPEGmini canonical, decision 6)"
 }

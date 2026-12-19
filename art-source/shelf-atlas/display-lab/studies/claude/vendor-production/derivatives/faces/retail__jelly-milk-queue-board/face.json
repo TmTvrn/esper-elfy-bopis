@@ -41,5 +41,6 @@
       1152
     ]
   ],
-  "method": "full-bleed 2:3 sandwich-board print face, square to camera; identity warp"
+  "method": "full-bleed 2:3 sandwich-board print face, square to camera; identity warp",
+  "superseded_by": "ccbebbee20445c061386b1914ef4f3baeaaaf7c4799f3cdab163df9c97f7091b (JPEGmini canonical, decision 6)"
 }

@@ -40,5 +40,6 @@
   },
   "status": "ready",
   "worker": "W10",
-  "face": "plinth plaque PLUME SHARD"
+  "face": "plinth plaque PLUME SHARD",
+  "superseded_by": "8081c771eac8f93e98e2d51b92ead749cb2174447d2b093b84df6e7d68d8dc0a (JPEGmini canonical, decision 6)"
 }

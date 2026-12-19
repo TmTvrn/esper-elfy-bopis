@@ -26,5 +26,6 @@
     "title": "Tideform · rune wheel"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "5b107b1fdafb24c1552ebc091adc22502a0c3052c02fe5e37567450af29f11be (JPEGmini canonical, decision 6)"
 }
