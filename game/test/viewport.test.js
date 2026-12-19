@@ -55,31 +55,40 @@ test('W0-1 fitToWindow caps public pixel ratio at 2, sizes renderer/cameras, and
   });
 });
 
-test('W0-1 today fitToWindow overrides a pre-set pixel ratio of 1 on startup and on resize', () => {
-  // Delete or update this assertion when M55 wires maxPixelRatio through runGame().
+test('W0-1 M55: fitToWindow honours a caller maxPixelRatio on startup and resize', () => {
   withFakeWindow({ innerWidth: 1280, innerHeight: 800, devicePixelRatio: 2 }, (win) => {
-    const { renderer, cameras } = fakeTargets(1);
-    const stop = fitToWindow(renderer, cameras);
-    assert.equal(renderer.getPixelRatio(), 2);
-
-    renderer.setPixelRatio(1);
-    win.innerWidth = 1440;
-    win.innerHeight = 900;
-    win.trigger('resize');
-    assert.equal(renderer.getPixelRatio(), 2);
-    stop();
-  });
-});
-
-test('W0-1 M55: fitToWindow honours a caller maxPixelRatio on startup and resize', { todo: 'M55' }, () => {
-  withFakeWindow({ innerWidth: 1280, innerHeight: 800, devicePixelRatio: 2 }, (win) => {
-    const { renderer, cameras } = fakeTargets(1);
+    const { renderer, cameras } = fakeTargets(2);
     const stop = fitToWindow(renderer, cameras, 1);
     assert.equal(renderer.getPixelRatio(), 1);
 
     win.innerWidth = 1440;
+    win.innerHeight = 900;
     win.trigger('resize');
     assert.equal(renderer.getPixelRatio(), 1);
+    stop();
+  });
+
+  withFakeWindow({ innerWidth: 1280, innerHeight: 800, devicePixelRatio: 2 }, (win) => {
+    const { renderer, cameras } = fakeTargets(1);
+    const stop = fitToWindow(renderer, cameras, 1.5);
+    assert.equal(renderer.getPixelRatio(), 1.5);
+
+    win.devicePixelRatio = 1;
+    win.trigger('resize');
+    assert.equal(renderer.getPixelRatio(), 1);
+    stop();
+  });
+});
+
+test('W0-1 M55: omitting maxPixelRatio (undefined) preserves public default cap of 2', () => {
+  withFakeWindow({ innerWidth: 1280, innerHeight: 800, devicePixelRatio: 3 }, (win) => {
+    const { renderer, cameras } = fakeTargets(1);
+    const stop = fitToWindow(renderer, cameras, undefined);
+    assert.equal(renderer.getPixelRatio(), 2);
+
+    win.innerWidth = 1440;
+    win.trigger('resize');
+    assert.equal(renderer.getPixelRatio(), 2);
     stop();
   });
 });

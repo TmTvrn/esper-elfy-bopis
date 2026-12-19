@@ -35,7 +35,7 @@ import { buildWorld } from './world/build-world.js';
 // Supply a floor and its game systems at the entry point. The production build
 // only imports the standard layout, renderer and order.
 export async function runGame({ createRenderer, world = buildWorld(layout), job = flashfold,
-  otherArt, setup, views = layout.views, colorBrowse = false }) {
+  otherArt, setup, views = layout.views, colorBrowse = false, maxPixelRatio }) {
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('view');
   if (!canvas) throw new Error('Missing #view canvas.');
@@ -68,7 +68,7 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   const fixed = shotName === 'overview' ? overview : makeShotCamera(views, shotName);
   if (shotName && !fixed) console.warn(`Unknown shot "${shotName}".`);
   const cameras = new CameraDirector({ eyes: playerView.camera, overview, fixed });
-  cleanups.push(fitToWindow(renderer, cameras));
+  cleanups.push(fitToWindow(renderer, cameras, maxPixelRatio));
 
   // Input and on-screen text.
   const keyboard = new Keyboard(window, BINDINGS, bus);
