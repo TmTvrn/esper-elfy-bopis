@@ -45,6 +45,10 @@ Keep a bright alternate approach, a view back out and an unobstructed cart turn 
 
 **At Star Post**, try Quantum Cookies, Licoria ribbon chews and Void Snacks puffs without moving the cart. The two existing 65 cm shelves hold six snack brands next to the Sunpogo cooler. One shelf edge carries the prices. Each wrapper carries its own name and character.
 
+**Next test · One checkout aisle, roughly 50 vendors.** Steven wants grocery checkout variety. Sketch one distinct snack per maker across a shared aisle. Treat 50 as a design benchmark. Count unique vendors, distinct products and repeated packs separately. Compare the six-brand rack above with the proposal using the same units for shelf length, floor area including approach space, and distinct vendors per square metre. Mark any placeholder products.
+
+Draw the shelf front and the cart path to scale. Group related snacks together and let the wrappers distinguish the makers. Try a single sculpted canopy over the whole run. Test finding a named snack, reading its price and picking it without selecting a neighbor or blocking the queue. Show what the saved floor space buys elsewhere. For each proposed standalone kiosk, describe the activity that requires its footprint and compare a shared alternative.
+
 ![Playable checkout shelf with six snack brands and three cold drinks](../art-source/shelf-atlas/display-lab/studies/astra/production/store/assortment.webp)
 
 [From the original placement study](../coordination/vendor/star-post-shared-shelf.webp) to [the working rack](../art-source/shelf-atlas/display-lab/floor/chill-feature.js). The [shopping trial](../coordination/vendor/FLOOR.md) uses 36 pieces of stock, play money, a return key and itemized receipts. Keep the register signs visible and the cart turn clear.

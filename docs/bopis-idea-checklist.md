@@ -4,6 +4,13 @@
 
 [Compare finishes by destination](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#materials) · [All department ideas](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/README.md)
 
+## Team idea log
+
+Everyone working on Wonder Wheel should record new design ideas here when they come up. Search first and update a matching entry. Keep one line per idea with its source, owner, status, next test and a link to the detailed work. Label proposals separately from Steven’s decisions. Record why an idea was revised or declined. Check the box after review and link the result. Include the entry link in your team handoff.
+
+- [ ] **Checkout variety** · Steven’s direction · Cloud Neon, independent review by Cloud Astra · Test [about 50 vendors sharing one checkout aisle](bopis-floor-plan-revisions.md#shared-shelves-at-checkout). Compare distinct choices, footprint and picking accuracy with Star Post. Audit single-product kiosks across the store.
+- [ ] **Walkable biomes** · [Steven’s redesign brief](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7857982344) · Cloud Neon, independent review by Cloud Astra · Planning requested. Compare two layouts that group related toys, use sculpted paths and overhead landmarks, and keep a direct pickup route. Show a plan and eye-level views of the same walk.
+
 ## Steven Casteel material studies
 
 Steven wants each exploration to find a home in BOPIS. The assignments below are proposals. Borrow the material and the way the letters are built. Keep the destination brand’s own identity. Open each finish for its full-size source or [compare the set](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html#steven-casteel).
