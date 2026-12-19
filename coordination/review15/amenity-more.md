@@ -29,7 +29,7 @@ With A occupied I also moved the player at 1.20 m/s through CollisionWorld.slide
 
 ## Motor Pool camera
 
-The [current G stop](../../art-source/shelf-atlas/display-lab/floor/tour.js#L36) at (14,2.10) is **inside Pond**. Its authored ray hits the east wall at (16.98,3.54), height 1.51 or 2.21 m. This predates either parking candidate.
+In the private lab, [the settled speedway view](https://github.com/TmTvrn/esper-elfy-bopis/issues/36) shows the changing table and the patterned doors. The [current G stop](../../art-source/shelf-atlas/display-lab/floor/tour.js#L36) at (14,2.10) is **inside Pond**. Its authored ray hits the east wall at (16.98,3.54), height 1.51 or 2.21 m. This predates either parking candidate.
 
 Try (17.65,3.60) facing the [magnetic loop](../../art-source/shelf-atlas/display-lab/floor/speedway.js) point (19.56,4.33,2.54). Yaw −1.064 rad, pitch +0.997 cart or +0.887 standing. The rays cleared world solids to the target and hit the isolated Speedway assembly at 40 quarter-second samples per eye. B overlaps this viewer. Check framing and foreground trim in the full scene before changing the stop.
 

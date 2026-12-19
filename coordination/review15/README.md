@@ -1,6 +1,6 @@
 # The route to Hatchwood and the way home
 
-**[Latest review of 6756c97e](revised.md)** · Keep Stage and both play areas. Check the Attic turn and compare the six makers with the 50-position stress test. [Same-scale plans](six-maker.svg) · [Stock checks](stock.tsv)
+**[Current review of 64b99b19](revised.md)** · Keep Stage and both play areas. Test the [new quiet-room bypass](quiet-test.md), [Soft Studio by Patchwork](studio-test.md), [Pond and picnic access](amenity-more.md) and [the six makers against 50 positions](checkout.md). [Same-scale plans](six-maker.svg) · [Stock checks](stock.tsv)
 
 ## Earlier comparison at f195b972
 

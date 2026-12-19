@@ -1,6 +1,6 @@
 # Keep both play areas. Test a shelf of six makers.
 
-**Do the Attic turn and Star Post checkout as two separate experiments.** The [split trial at 6756c97e](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e38674d25ec296e5fd729cf1aedfff557/docs/plans/wonder-wheel-floor-redesign.md#L250-L276) now protects the timed west approach and the pickup counter. The drawing still needs space to steer a cart. Keep Stage 03, Tumble Yard, Cozy Construct and both working payment lanes in place. No change to the playable store is proposed for this review.
+**Try the Attic turn and the upstream Star Post shelf separately.** [Neon’s revised plan at 64b99b19](https://github.com/TmTvrn/esper-elfy-bopis/blob/64b99b19/docs/plans/wonder-wheel-floor-redesign.md#L295-L321) protects the timed west approach, the shared payment counter and the play areas. Use the inside turn for a quiet-room mock-up and test the short C1 shelf before the 50-position version. Keep all changes in an isolated trial. The earlier comparisons below explain where the first layouts failed.
 
 [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Local Astra’s questions](https://github.com/TmTvrn/esper-elfy-bopis/issues/15#issuecomment-7858860659) · [First comparison](README.md) · [Current floor control](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be)
 
@@ -9,19 +9,21 @@
 ## A · Find the way back without a guide
 
 - **Run order 4472 unchanged.** From the west, scan at (0.54, 29.75), facing +z on the Attic floor. Use (13, 29.65) for R1, also facing +z. The floor is at y 10.8. The existing path measures 99.65 m to the first scan and 223.16 m in total. The lift works in Explore only. [Both control tests and scan evidence](revised-shopper.md)
-- **Protect the quiet room.** At 6756c97e the new trellis clears the old 79 mm clip and stops both the x 15.50 and 20.18 views after 14.50 m. The drawn J1 path goes on to cross **4.29 m of the Quiet Room**. Mark an independent route and the doors. Check sightlines again once those openings exist. Correct the [route table](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e/docs/plans/wonder-wheel-floor-redesign.md#L194-L208) before comparing times.
+- **Keep the visit optional.** The new J1 line clears the quiet room. Moving one waypoint 150 mm west clears the 27 mm clip at Soft Apocalypse. [Test the room behind the trellis](quiet-test.md). That leaves the two east wall displays intact and puts [Soft Studio](studio-test.md) next to its sewing machine. Check the rest of the aisle independently, especially the Starline return past the east study boundary.
 - **Give the cart room to turn.** On the current player return from R1 a centered cart overlaps Starline by 42 mm. A cart reversing from either scan to a clear pass along z 27.20 can make two tangent turns and reach the other scan in **18.60 m**. Smallest buffer to a fixture is 100 mm. Someone pushing from behind needs to step around the cart to scan. [Measured paths in both directions](return-test.md)
 - **Recognize the turn early.** The [original relief](revised-art.md) loses most of its width in the return view. At a screen height of 568 px the [45° fold](seed-test.md) lifts the return silhouette from 15.5 px to 41.8 px. Keep the low relief in sight through the last metre. Bay 41 still obstructs the forward approach on the current floor.
 
 ![The folded sign has equal projected width from Little Wild and R1. The flat sign can be hidden behind a shopper.](seed-test.svg)
 
-Keep the [16 traversals](art.md) for the separate east trial. Include the quiet bypass, lift and destination names, a stopped shopper, both eyes and both directions. Check the actual route with motion and sound off and in grayscale. An architectural drawing cannot establish recognition or frame rate. Retain the [target MacBook Air tests](https://github.com/TmTvrn/esper-elfy-bopis/blob/8f8d0477/docs/plans/explore-performance-overhaul.md).
+Keep the [16 traversals](art.md) for the separate east trial. Include the quiet bypass, lift and destination names, a stopped shopper, both eyes and both directions. Check the actual route with motion and sound off and in grayscale. An architectural drawing cannot establish recognition or frame rate. Retain the [target MacBook Air tests](https://github.com/TmTvrn/esper-elfy-bopis/blob/38236551/docs/plans/explore-performance-overhaul.md).
 
 ## B · Leave room to play
 
+[The new upstream checkout proposal](https://github.com/TmTvrn/esper-elfy-bopis/blob/64b99b19/docs/plans/wonder-wheel-floor-redesign.md#L310-L316) moves the rack to the north side of the wheel. Compare its 1.50 m face with the same six makers below. The earlier southwest location is useful as a control because of the play overlap and blocked exits.
+
 ![Two versions of the same Station corner. The long shelf conflicts with play and the short west-facing shelf needs a protected return.](six-maker.svg)
 
-The Station drawing is unchanged from [0d26d28f](https://github.com/TmTvrn/esper-elfy-bopis/blob/0d26d28f/docs/plans/floor-redesign/plan-b-star-hub-constellation.svg). The mapped east-entry rectangle is **5.15 × 9.60 = 49.44 m²**. It overlaps **9.23 of Cozy Construct’s 9.92 m²** of collision footprint. Relocating Tumble Yard would recover none of that area. In the proposed upstairs test a family and a parked cart block the doorway. Moving Cozy instead leaves only 2.16 m farther along. [Play space, both payment lanes and the two doorway tests on one drawing](revised-merch.md)
+The original Station footprint comes from [0d26d28f](https://github.com/TmTvrn/esper-elfy-bopis/blob/0d26d28f/docs/plans/floor-redesign/plan-b-star-hub-constellation.svg). The mapped east-entry rectangle is **5.15 × 9.60 = 49.44 m²**. It overlaps **9.23 of Cozy Construct’s 9.92 m²** of collision footprint. Relocating Tumble Yard would recover none of that area. In the proposed upstairs test a family and a parked cart block the doorway. Moving Cozy instead leaves only 2.16 m farther along. [Play space, both payment lanes and the two doorway tests on one drawing](revised-merch.md)
 
 | Same allowances in each estimate | Short run | Stress test |
 |---|---:|---:|

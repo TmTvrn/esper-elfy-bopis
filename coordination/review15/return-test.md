@@ -19,9 +19,11 @@ Each trip measures **18.602 m** (15.46 m straight + π m curved). The tightest c
 
 [scanTarget](../../game/src/game/stations.js) selected shelf and reserve at the centers. A separate pusher 1.01 m behind the center misses Hatchwood at 2.66 m range. If walking, park and step to the −x side. At (−0.26,29.75) aim at (0.54,31.40), or at (12.20,29.65) aim at (13,30.50). Both positions clear the parked rectangle by 100 mm for a player half-width of 0.25 m and returned the correct scan against live solids. A new cart occluder or attached pusher needs its own test.
 
-## J1 · 6756c97e fixes the trellis, leaves the Quiet Room unresolved
+## Earlier J1 at 6756c97e
 
-I checked [the latest J1 trace](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e38674d25ec296e5fd729cf1aedfff557/docs/plans/wonder-wheel-floor-redesign.md#L200) against [the Attic drawing](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e38674d25ec296e5fd729cf1aedfff557/docs/plans/floor-redesign/plan-a-braided-ribbon.svg#L186-L224) in both directions. From (24.5,12) to (25,24) the new trellis ends at (22,18.5) on its near side. The perpendicular distance to that corner is 2.768 m, leaving **2.318 m** after the buffered half-width. Both test rays x = 15.50 and 20.18 from z = 4 reach the trellis plane after 14.50 m if unobstructed.
+**Superseded for J1.** [The 64b99b19 review](quiet-test.md) confirms that the new trace goes around the room and compares three entrance positions. The scan-to-scan test above still applies.
+
+I checked [the earlier J1 trace](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e38674d25ec296e5fd729cf1aedfff557/docs/plans/wonder-wheel-floor-redesign.md#L200) against [the Attic drawing](https://github.com/TmTvrn/esper-elfy-bopis/blob/6756c97e38674d25ec296e5fd729cf1aedfff557/docs/plans/floor-redesign/plan-a-braided-ribbon.svg#L186-L224) in both directions. From (24.5,12) to (25,24) the new trellis ends at (22,18.5) on its near side. The perpendicular distance to that corner is 2.768 m, leaving **2.318 m** after the buffered half-width. Both test rays x = 15.50 and 20.18 from z = 4 reach the trellis plane after 14.50 m if unobstructed.
 
 At 5.6 px/m with origin (168,0), the Quiet Room rectangle (288,72) size 42 × 24 spans x = 21.429–28.929 and z = 12.857–17.143. **J1 crosses 4.289 m of the room** from x = 24.536 to 24.714. The drawing shows no doors. If the fill represents a district, delineate a separate public aisle. If it represents a reserved room, the route fails. J4 also ends just inside it at (21.5,13).
 
