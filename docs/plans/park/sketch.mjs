@@ -41,8 +41,8 @@ export const frames = [
   ['Goo north',-22.50,-15.50,29.15,29.65],
   ['Goo wells',-21.60,-18.90,22.50,24.65],
   ['C1 two dry bays',-10.44,-9.99,18.20,20.60,0,1.65],
-  ['Couture case',-19.84,-19.42,13.10,17.10,10.8,2.15],
-  ['Orchard ridge',17,23.5,31,31.8,10.8],
+  ['Couture case',-19.84,-19.42,19.20,23.20,10.8,2.15],
+  ['Orchard ridge',18.6,23.5,31,31.8,10.8],
 ]
 export const solid=([area,minX,maxX,minZ,maxZ,minY=0,h=3.7])=>({area,minX,maxX,minZ,maxZ,minY,maxY:minY+h})
 export const intersects=(a,b)=>a.minX<b.maxX-1e-6 && a.maxX>b.minX+1e-6 &&

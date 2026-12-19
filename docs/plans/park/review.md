@@ -10,7 +10,7 @@ The [address table](bays.tsv) is a permutation of the 47 pads from [anchors.js](
 | --- | --- |
 | Preserve the Station pickup cluster | Keep 30, 17 and 21 in place. Keep 23 Hatchwood, the attic reserve and Stage 03 fixed. Send the water lab to 13 and 22 on the east bank with bay IDs 16 and 31 respectively. |
 | Understone | Retire the projecting Science endcap at address 16. Fit Model Kits 13 inside its core. Keep 29 beside it. Robots 05 and Building Sets 14 share the next kit room toward S2. Keep paint and the folding paint room by the models. |
-| Five below, seven above | Reuse the current 31 back behind the five shells. Turn Brickworks 27 toward +z from z 26.4 and fit its front inside the old envelope. Keep the three vinyl families on their existing Loop pads. Move Collectors 20 into the old robot pad between them. The seven upstairs arches front several bays. |
+| Five below, seven above | Reuse the current 31 back behind the five shells. Brickworks 27 shares the boundary between First Play and Understone. It belongs to S6, faces +z into the Understone aisle at z 26.4 and keeps its front inside the old envelope. Keep the three vinyl families on their existing Loop pads. Move Collectors 20 into the old robot pad between them. The seven upstairs arches front several bays. |
 | Stock and space | The [stock ledger](products.tsv) tracks purchases in Explore. The [bay list](bays.tsv) also covers research faces, demonstrations and already built collections. A zero in the purchase ledger need not mean an empty shelf. L5 receives hero and action display families. L3 keeps 28 and 32, and soft courses go to S6. [Research](research.tsv) joins to the assigned bay or named stop. Do not create artificial purchasable IDs. |
 | Crystal, couture and food | Retain the working cradle at S5-G with Deep Glow and Riftwick. The optical puzzle at A2 keeps 45 and the lock families, including the hideout. A1 gets a new case, separate from the 47 addresses. Packier and Updraft join Field Club in the orchard. See [checkout](checkout.md) for 20 maker slots and independent cold storage. |
 
@@ -27,7 +27,7 @@ The [address table](bays.tsv) is a permutation of the 47 pads from [anchors.js](
 | C1 | The first rack sat on the new west seat approach. Recess both 1.20 m bays on the column side, x −10.44…−9.99, z 18.20…20.60. Two metered lanes. Leave queues downstream of the through route. Test the filled rack and departing visitors together. |
 | P4 | The initial opening met Pocket Pixels at z 24.54. Move the arch to (−20.70, 21.90) facing along the east–west aisle. It is a neutral passage. Keep the palm trigger at the existing end stage near (−27.10, 43.40). |
 | P5 | Cuddle Corner intrudes into the earlier arch. Place the 4.20 m opening at (24.45, 5.80) with shallow jambs. Keep the airy window trail separate from the rear quiet room. |
-| A1 couture case | x −19.84…−19.42, z 13.10…17.10, height 2.15, facing east alongside Fashion Dolls. The 0.42 m depth and four-metre run suit articulated figures with profile stands. Check the usable reach from (−18.20, 15.00). |
+| A1 couture case | x −19.84…−19.42, z 19.20…23.20, height 2.15, facing east between Fashion Dolls 06 and Little Homes 47. The 0.42 m depth and four-metre run suit articulated figures with profile stands. Check the usable reach from (−18.20, 21.20). |
 
 ## Reuse and performance
 
@@ -38,4 +38,12 @@ The [address table](bays.tsv) is a permutation of the 47 pads from [anchors.js](
 
 ## Second pass
 
-Check the southern orbit against the latest mountain and real cliffs. Recheck each viewing pose and the guard changes at both heights in colour and grayscale. Confirm bay destinations and the split between the downstairs show and upstairs stock. Inspect the blocked alternatives above. Report any release blocker separately from a test for the future Explore prototype.
+[Neon approved the plan](https://github.com/TmTvrn/esper-elfy-bopis/pull/43#issuecomment-7874302606). [Claude requested three changes](https://github.com/TmTvrn/esper-elfy-bopis/pull/43#pullrequestreview-6426279043) and accepted the proposal subject to those corrections. All three are in this revision.
+
+| Finding | Resolution |
+| --- | --- |
+| N1 · Adventure Club | The quiet room backs onto Reserve’s closed north wall. The gap to address 44 grows from 0.39 to 1.74 m. Start the orchard ridge at x 18.60 to leave 1.80 m beside the room. [Walk checks](walk.mjs) cover the shelf, doorway and interior. |
+| N2 · Runway | The new case starts beyond the runway at z 19.20. The [Attic map](attic.svg) uses the same bounds as the collision check. A clear strip 1.50 m deep runs along the entire four-metre face. |
+| N3 · Skiffs | Claude found the ridge above all 180 pod samples. Keep the mountain and the orbit at (34, −68). Use the [mint and brass rims](show.md) to separate the boats and leave dark rock visible in the gaps. |
+
+For the live prototype, check the entrance sign and face in grayscale at both heights, the frieze from oblique views, the six turned bay fronts, the filled checkout rack and the 3.10 m geology pinch. Test companion access, sound spill and the orbit with final planting. Choose the precise L1 lit gallery counter position once its side walls and the neutral P4 sightline are in place.

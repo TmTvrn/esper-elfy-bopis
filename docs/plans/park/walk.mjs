@@ -79,7 +79,39 @@ const approach=(x,y,z,key)=>trace(plan,key,{x:6.35,y,z:y===0?9.47:5},[[x,z]])
 for(const a of rows('amenities').filter(a=>a.use==='public'&&a.name!=='Lantern Lift')){
   approach(+a.approach_x,+a.y,+a.approach_z,a.name)
 }
-for(const [x,y,z,k] of [[-18.2,10.8,15,'Couture case'],[-8.95,0,19.4,'Shared snacks'],[-17.45,0,23.55,'Dry lab'],[-27.1,5.4,43.4,'Grin Theatre']]) approach(x,y,z,k)
+for(const [x,y,z,k] of [[-18.2,10.8,21.2,'Couture case'],[14,10.8,36.12,'Adventure Club'],[-8.95,0,19.4,'Shared snacks'],[-17.45,0,23.55,'Dry lab'],[-27.1,5.4,43.4,'Grin Theatre']]) approach(x,y,z,k)
+
+// A reachable door can still wall off a neighbouring shelf. Reserve the entire
+// shopping strip in front of address 44 and the east-facing Atelier case.
+const room=rows('amenities').find(a=>a.name==='Orchard quiet room')
+const couture=draft.find(s=>s.area==='Couture case')
+assert.ok(couture.minZ>=19.20 && couture.maxZ<=23.20,'Keep clear of the runway and Little Homes')
+for(const strip of [
+  solid(['Adventure Club',10.96,17.04,36.99-1.50,36.99,10.8,2.15]),
+  solid(['Couture',couture.maxX,couture.maxX+1.50,couture.minZ,couture.maxZ,10.8,2.15])
+]){
+  const hit=draft.find(s=>intersects(strip,s))
+  assert.ok(!hit,strip.area+' shopping strip blocked by '+hit?.area)
+}
+
+// Open the quiet room for a second pass, including its west bench and 1.60 m door.
+const [x,X,z,Z,d]=[room.min_x,room.max_x,room.min_z,room.max_z,room.entry_z].map(Number)
+const fitted=draft.filter(s=>s.area!==room.name)
+for(const [a,b,c,e] of [[x,x+.15,z,Z],[x,X,z,z+.15],[x,X,Z-.15,Z],
+    [X-.15,X,z,d-.8],[X-.15,X,d+.8,Z],[x+.15,x+.65,d-.75,d+.75]]){
+  fitted.push(solid([room.name,a,b,c,e,10.8,3]))
+}
+const door=[+room.approach_x,+room.approach_z]
+const fit=job.routePlanner({solids:fitted})
+const toDoor=trace(fit,room.name,{x:6.35,y:10.8,z:5},[door])
+trace(fit,room.name,{x:door[0],y:10.8,z:door[1]},[[X,d],[15.20,d]])
+const radius=Math.min(...fitted.filter(s=>s.minY<12.6 && s.maxY>10.8).map(s=>
+  Math.hypot(Math.max(0,s.minX-door[0],door[0]-s.maxX),Math.max(0,s.minZ-door[1],door[1]-s.maxZ))))
+if(!process.argv.includes('--json'))console.log('A4 quiet room',toDoor.m,'m from lift ·',radius.toFixed(3),'m approach radius ·',(36.99-Z).toFixed(2),'m to Adventure Club')
+assert.equal(toDoor.m,+room.walk_m)
+assert.equal(+radius.toFixed(3),+room.clear_radius_m)
+output.couture=couture
+output.ridge=draft.find(s=>s.area==='Orchard ridge')
 if(process.argv.includes('--json')) console.log(JSON.stringify(output))
 else console.log('P3 one-way cart',output.cart.minimum_mm,'mm spare at',output.cart.near,
   '· west and bypass 3.1 m sections clear · two 2.4 m turns · 6 portal sections · public approaches')

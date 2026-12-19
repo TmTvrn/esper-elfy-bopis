@@ -62,7 +62,7 @@ Five 1.24 m shells on 1.32 m centres leave 40 mm at the ends. Sink the last 60 m
 
 ![Attic with the Opal Atelier runway, lock puzzles, soft reading room, High Orchard and quiet room](attic.svg)
 
-At A1, Prism Heddle’s thread runs across the ceiling into six wardrobes. Find Lady Aloft’s outfit in the little apartment inside a compact. Fit an original adult alien couture collection beside bay 06. Put scents on this west side away from soft play. At A2 a lightweight cut-glass comb throws lines onto the puzzle table. Match the reflections to unlock the room.
+At A1, Prism Heddle’s thread runs across the ceiling into six wardrobes. Find Lady Aloft’s outfit in the little apartment inside a compact. Follow the edge of the runway at 06 to the east-facing adult alien couture case between 06 and Little Homes 47. Put scents on this west side away from soft play. At A2 a lightweight cut-glass comb throws lines onto the puzzle table. Match the reflections to unlock the room.
 
 At P5 let the roof part over the east window trail. Move from a little model room into its enormous soft twin at A3. A drifting moon crosses translucent fins. Follow the window to A4 for garden kits, camping gear, the tall orchard, a framed mountain and the return ramp. The quiet room near the rear is separate from the reading display.
 

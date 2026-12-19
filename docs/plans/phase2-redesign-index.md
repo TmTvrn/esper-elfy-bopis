@@ -23,7 +23,7 @@
 | Product repetitions in paintings | The ledgers control product identity, stock and bay moves. Preview figures can point upstairs. A demonstration or sample never doubles inventory. [Research replacements](park/research.md) track the source families. |
 | Giant bottle in the [first Neon sketch](park/neon/README.md) | Keep the amber niches. The [eight reverse views](park/neon-shots.md) call for the blue SipZip alien. Only one 1,344 × 756 sketch was received. The requested NB3 2K set is pending. |
 
-The [review record](park/review.md) separates study checks from work that still needs a live walkthrough. [Neon’s second pass](https://github.com/TmTvrn/esper-elfy-bopis/pull/43#issuecomment-7874302606) approves the design proposal. The [team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) holds integration and Desktop confirmations.
+The [review record](park/review.md) separates study checks from work that still needs a live walkthrough. [Neon’s second pass](https://github.com/TmTvrn/esper-elfy-bopis/pull/43#issuecomment-7874302606) approves the design proposal. [Claude’s three corrections](park/review.md#second-pass) are in the Attic plan and skiff lighting notes. Use the [shared team TODO](../../coordination/README.md#shared-team-todo) for next steps and the [team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) for integration and Desktop confirmations.
 
 ## Direction from Steven
 

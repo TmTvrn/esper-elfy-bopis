@@ -4,7 +4,7 @@
 
 ## Frame the surprise
 
-**Bridge.** Keep the mountain close enough that visitors lose its summit as they pass under a shelf of blue basalt. Look through a slit between two fans of luminous leaves. A pod glides out over empty air, and a second curved rail catches it a beat later. Daylight between the crescents is essential. Retain the winged wheel crest at the entrance. Split the brass pavement inlay into three arcs with the same gaps. Put six pink pips in it. One is dark.
+**Bridge.** Keep the mountain close enough that visitors lose its summit as they pass under a shelf of blue basalt. Look through a slit between two fans of luminous leaves. A pod glides out over empty air, and a second curved rail catches it a beat later. Trace the skiffs with a fine mint rim and the inner rail with warm brass light. Leave a strip of dark violet mountainside visible between the crescents. Check that the gaps read from the bridge at both eye heights, even in grayscale. Retain the winged wheel crest at the entrance. Split the brass pavement inlay into three arcs with the same gaps. Put six pink pips in it. One is dark.
 
 **Threshold.** Let the low lintel temporarily cut off the creature's eyes. Through it, the spring looks like an ordinary fountain until a drop climbs. After two more steps the whole face appears. Keep a broad area of dark plum rock behind the eyes. Remove competing starbursts in that cone. Use the ramp for a long, oblique view of the translucent vanes. Leave clear glass around the lift for an equivalent reveal.
 

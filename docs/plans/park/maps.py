@@ -11,7 +11,7 @@ names={'S':'Station','L':'Loop','A':'Attic'}
 tags={'S1':(204,558),'S2':(509,120),'S3':(236,265),'S4':(115,275),'S5':(154,140),'S6':(92,394),
       'S7':(557,446),'S8':(656,261),'S9':(389,261),'L1':(115,119),'L2':(209,401),
       'L3':(632,113),'L4':(501,600),'L5':(567,369),'L6':(436,133),
-      'A1':(149,365),'A2':(300,114),'A3':(621,261),'A4':(487,114)}
+      'A1':(149,274),'A2':(300,114),'A3':(673,282),'A4':(487,114)}
 def coord(x,z):
  return round(390+12*float(x),2),round(632-12*float(z),2)
 def marker(x,z,t,ink='#fdf8de',r=12):
@@ -78,7 +78,8 @@ def board(floor):
    path='M'+'L'.join('%s %s'%coord(x,z) for x,z in routes[key]['points'])
    s+=line(path,'#baf0de',3,'none','class="walk" stroke-dasharray="4 4"')
  else:
-  s+=line('M145 290Q190 264 278 274H596Q680 273 679 343M154 320V570Q164 602 263 593H564Q650 596 656 560','#8877ad',4,'none','class="walk" stroke-dasharray="3 10"')
+  tour='M145 290Q190 264 278 274H596Q680 273 679 343M154 320V570' if floor=='L' else 'M201 277Q245 271 278 274H598Q688 274 692 343M204 276V342Q204 352 215 368V391Q215 417 176 429V570'
+  s+=line(tour+'Q164 602 263 593H564Q650 596 656 560','#8877ad',4,'none','class="walk" stroke-dasharray="3 10"')
   s+=label(390,459,'ATRIUM VOID',12,'#baa8da',700,'middle','letter-spacing="2"')
  for room in sorted({b['room'] for b in read('bays') if b['zone'][0]==floor}):
   members=[b for b in read('bays') if b['room']==room and b['zone'][0]==floor]
@@ -112,10 +113,12 @@ def board(floor):
   s+=line('M36 97H66M36 97V151','#ff8fa7',7)
   s+=line('M157 149H49V113','#ff8fa7',2,'none','class="walk" stroke-dasharray="2 4"')
  if floor=='A':
-  s+=wall(-19.84,-19.42,13.1,17.1,'#ffc6df','#ffc6df')
-  s+=label(185,473,'Couture',11,'#ffc6df')
+  for key,ink in [('couture','#ffc6df'),('ridge','#93c68b')]:
+   obj=routes[key]
+   s+=wall(obj['minX'],obj['maxX'],obj['minZ'],obj['maxZ'],ink,ink)
+  s+=label(190,381,'Couture',11,'#ffc6df')
   s+=label(653,128,'Quiet room',11,'#c9f9dd')
-  for x in [288,339,460,524]:s+=crown(x,237,.63)
+  for x in [288,339,444,501]:s+=crown(x,237,.63)
   s+=label(552,598,'Window walk',11,'#c9f9dd')
  # A dashed room is proposed. Show the open side at its real door.
  for a in read('amenities'):
@@ -131,6 +134,7 @@ def board(floor):
   u,v=coord(a['entry_x'],a['entry_z'])
   s+=line(f'M{u-9.6} {v}h19.2' if a['entry_side'] in ['north','south'] else f'M{u} {v-9.6}v19.2','#392e58',3)
   text='↕' if name=='Lantern Lift' else 'Q' if 'quiet' in name else 'WC'
+  if text=='Q':s+=line(f'M{u+4} {v}H609V147L623 134','#c9f9dd',1.3)
   s+=label(cx,cy+4,text,14 if text!='WC' else 12,ink)
   if text=='↕':s+=label(cx if floor=='S' else cx+34,cy+32 if floor=='S' else cy+4,'Lift',11,ink)
  for pid,height,x,z,w,h in routes['portals']:
