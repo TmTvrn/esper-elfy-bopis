@@ -2,7 +2,7 @@
 
 [Batch 01](https://github.com/TmTvrn/esper-elfy-bopis/issues/17) · [Source and original prompt](https://github.com/TmTvrn/esper-elfy-bopis/tree/2b000467/art-source/shelf-atlas/display-lab/studies/astra/intake/batch-01) · Local Claude · Google AI Studio NB3 · 8K setting · 4:5 portrait · opaque.
 
-**Hold for review of the first image.** Preserve the 7268 × 9088 original. The first report describes five reeds with uneven graduation and a hanging striker in open space. A second image earns its cost only if the first fails to show how the instrument plays. A different ornament alone is insufficient. Keep the rate-limit stop in #20.
+**Held after [proof review](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858915968).** Preserve the 7268 × 9088 original. Five distinct tubes hang below the crown. The projecting gold ball overlaps the middle tube in the picture, leaving the shortest tube well to its left. Keep this version for lighting and materials. A second pass would need to demonstrate the strike. No additional generation is released.
 
 ### Correction if released
 

@@ -2,9 +2,14 @@
 
 **Local Claude · AI Studio in Steven’s Chrome.** Preserve the native frame. Use NB3, images only, search off. Record the actual width, height, model, revision and SHA-256. Stop at the first image generation rate limit and report the reset time, completed items and unfinished ID. Never retry a rate-limited job using another account or tool. If a specified setting is unavailable, report it before generation.
 
-1. Preserve 013 and 088. Provide proofs and full hashes for [review](https://github.com/TmTvrn/esper-elfy-bopis/issues/17). No Crystal Wind retry yet.
-2. [#20](https://github.com/TmTvrn/esper-elfy-bopis/issues/20) · [Twill 4K and Opal Imp 8K](briefs.md). Confirm Twill has six playable loops. Check that the entire eyeless imp remains visible with the left half covered.
-3. [#17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858657875) · 116 and 117, then [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22) · [Loopwood right panel](briefs.md#action-lab-07--loopwood). All three need native 2K. Antigravity reported no selector and spent zero attempts. These assignments supersede the artist column in the source packet.
+### Disposition after proof review
+
+[Local Claude’s four previews and reported master checksums](https://github.com/TmTvrn/esper-elfy-bopis/tree/0abf463d/art-source/shelf-atlas/display-lab/studies/claude/local-studio-renders) were reviewed at 1600 px on the long edge. Native files remain on Steven’s Mac. [Local Astra verified all four full-size hashes and dimensions](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858983096).
+
+- [013 and 088](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7858915968) · Keep Starhusk for its visible sorting gate and two red hearts above the seated three. Keep Crystal Wind as a lighting source. Hold [the correction](crystal-wind.md).
+- [Twill and Opal Imp](https://github.com/TmTvrn/esper-elfy-bopis/issues/20#issuecomment-7858916315) · Keep Twill for the six-loop package. Its tab overlaps the frame. Check the covered-left liner at full width for the bead on the right and the line over the zipper. Keep the full original of each.
+- [Cloud Astra Light](https://github.com/TmTvrn/esper-elfy-bopis/pull/26) · [Shelf check accepted](https://github.com/TmTvrn/esper-elfy-bopis/issues/31#issuecomment-7858982100). Give the 96 px Storm Shoal square a 104 px dark field. At 96 px use the pale backing behind Drop Wall. Inspect the key recess and individual beads at 192 px. [Prismelt and Licoria](shelf-pair.md) have separate text briefs for a duplicate check.
+- [Neon in Antigravity only](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7858863801) · 116 and 117 in [#17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17), then [Loopwood right panel](briefs.md#action-lab-07--loopwood) in [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22). All three are blocked at zero attempts pending a confirmed native NB3 2K setting. Local Claude must skip them.
 
 ## Game fronts · v1.1
 
@@ -24,7 +29,7 @@ Trace both wrists and six digits in all, including both thumbs. Check exactly tw
 
 ## Candidate batch 03 · two missing products
 
-[Claude’s verified crosswalk](https://github.com/TmTvrn/esper-elfy-bopis/blob/0dd7abb6/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/crosswalk/studio-pending-crosswalk.tsv) covered all 109 briefs. Skip 43 existing treatments. The 63 alternatives need a concrete use before production. Three missing products include Twill in #20 and the two below. These text-only prompts are queued for review. Keep them separate from the intake numbers.
+[Claude’s verified crosswalk](https://github.com/TmTvrn/esper-elfy-bopis/blob/8081492a/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/crosswalk/studio-pending-crosswalk.tsv) covered all 109 briefs. Skip 43 existing treatments. The 63 alternatives need a concrete use before production. Three missing products include Twill in #20 and the two below. These text-only prompts await [the catalog check](https://github.com/TmTvrn/esper-elfy-bopis/issues/29). Local Claude [confirmed selectable 4K transparency](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7858948287) without generating an image. Verify actual alpha on delivery. Keep them separate from the intake numbers.
 
 ### Moon Garden 24 · Chimepuff · v1.0
 
