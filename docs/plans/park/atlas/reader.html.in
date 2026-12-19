@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mountain Park · The sixth boat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f3f3;background:#071421;font:16px/1.5 system-ui,sans-serif;--mint:#71e6ce;--gold:#ffcc80;--line:#274056}button,select,input{font:inherit;color:inherit;background:#0e2233;border:1px solid #365369;cursor:pointer;border-radius:7px;padding:.52em .88em}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}button.on{background:var(--mint);border-color:var(--mint);color:#06141e;font-weight:650}main{max-width:2040px;margin:auto;padding:23px clamp(14px,3.4vw,68px)}header,nav,.bar,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:17px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font-weight:650;font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--mint)}header strong{font-family:Georgia,serif;font-size:29px;font-weight:400}header span{color:var(--gold);margin-left:10px}nav{margin:19px 0 24px}nav button{font-size:15px}nav small{opacity:.63;margin-right:7px}.spread{display:grid;grid-template-columns:minmax(0,2.75fr) minmax(300px,1fr);gap:clamp(20px,2.6vw,54px)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08}h1{font-size:clamp(32px,3vw,54px);margin:.28em 0}p{color:#bbcedb}.board{background:#0b1928;outline:1px solid #29475b;overflow:hidden;border-radius:8px}#drawing svg,#drawing img{display:block;width:100%;height:auto}#drawing svg [data-place],#drawing svg [data-bay]{cursor:pointer}#drawing [data-bay]:hover circle,#drawing [data-bay].selected circle,#drawing [data-place].selected rect{stroke:#fff;stroke-width:4;fill:#445c70}#drawing [data-place].selected text{fill:white}#drawing .selected{filter:drop-shadow(0 0 7px #7ae1d388)}.bar{margin:14px 0;justify-content:space-between}.tools button,.bar button,header button{font-size:14px}aside{align-self:start}aside>p{margin-bottom:16px}.ref img{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:5px}.ref{margin:13px 0 9px}select{width:100%;font-size:15px}aside h3{color:var(--gold);font-size:25px;margin:15px 0 9px}#caption{font-size:15.5px;line-height:1.55;color:#d0dce3}#detail{border-top:1px solid var(--line);margin-top:18px;padding:14px 0;font-size:14px;color:var(--mint)}.muted{font-size:14px;color:#98b3c6}footer{border-top:1px solid var(--line);margin-top:22px;padding:14px 0;color:#9eb3c7;font-size:13px}dialog{padding:0;border:1px solid #39566b;border-radius:8px;background:#0b1928;color:inherit;width:97vw;max-width:none;max-height:96vh}dialog::backdrop{background:#020914de}dialog form{position:sticky;top:0;text-align:right;padding:8px 12px;background:#0b1928;z-index:2}#large{overflow:auto;max-height:calc(96vh - 74px)}#large>*{display:block;width:100%;height:auto}#large.zoom>*{width:190%;min-width:1600px}#large svg{pointer-events:none}#list{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}#list button{font-size:13px;padding:4px 8px}#tip{margin:4px 0 15px}#album{display:none}.hide-walks .walks,.hide-canopy .canopy,.hide-families .families,.hide-pads .pads{display:none}.cta{display:block;color:#0b1928;background:var(--gold);font-weight:700;margin:18px 0;width:100%}#start p{margin:13px 0}#start h3{font-size:29px}#start button:not(.cta){font-size:14px;margin-right:6px}.ref button{border:0;padding:0;width:100%}button[hidden],[hidden]{display:none!important}
+@media(max-width:1050px){.spread{grid-template-columns:1fr}.ref{max-width:660px}aside{max-width:820px}.eyebrow{font-size:10px}nav,header{gap:6px}nav button{padding:.4em .6em}main{padding-top:14px}nav small{display:none}}
+@media(max-width:530px){header span{display:block;margin-left:0}header strong{font-size:22px}header button{font-size:12px;padding:.45em}.tools{gap:5px}.tools button{font-size:12px;padding:6px}nav{margin:12px 0}.spread{gap:8px}nav button{font-size:13px}}
+@page{size:1600px 1000px;margin:0}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#0b1928}main,dialog{display:none!important}#album{display:block}.sheet{height:1000px;width:1600px;overflow:hidden;position:relative;break-after:page;break-inside:avoid;background:#0b1928}.sheet:last-child{break-after:auto}.sheet>img,.sheet>svg{display:block;width:100%;height:100%;object-fit:contain}.sheet.art{padding:50px 60px}.sheet h2{font-size:56px;margin:12px 0 32px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px}.duo img{width:100%;height:398px;display:block;object-fit:contain}.duo h3{font-size:34px;color:var(--gold);margin:25px 0 16px}.duo p{font-size:24px;line-height:1.43;color:#deebf1}.sheet .kicker{font-size:18px}.foot{position:absolute;bottom:32px;left:60px;right:60px;display:flex;justify-content:space-between;color:#a4baca;border-top:1px solid #456174;padding-top:16px;font-size:18px}.titlegrid{display:grid;grid-template-columns:1.5fr 1fr;gap:46px}.titlegrid img{width:100%;margin-top:28px}.titlegrid p{font-size:24px;margin:21px 0;line-height:1.48}.titlegrid h3{font-size:32px;color:var(--gold);margin-top:30px}.sheet table{width:100%;border-collapse:collapse;font-size:21px}.sheet th,.sheet td{text-align:left;border-bottom:1px solid #28455b;padding:2px 9px}.sheet th{color:var(--mint)}.moved td:first-child{color:var(--gold)}}
+</style></head><body>
+<main>
+<header><div><strong>Mountain Park</strong><span class="eyebrow">The sixth boat</span></div><div class="tools"><button id="exp">Enlarge</button><button id="print">Print set</button></div></header>
+<nav aria-label="Plates"></nav>
+<div class="spread">
+<div><div class="board" id="drawing"></div><div class="bar"><div class="tools" id="layers"></div><div class="tools"><button id="prev" aria-label="Previous drawing">←</button><button id="next" aria-label="Next drawing">→</button></div></div>
+<p class="muted" id="tip"></p><div id="list"></div></div>
+<aside><div class="kicker" id="label"></div><h1 id="headline"></h1><p id="intro"></p>
+<div id="start"><button class="cta" id="enter">Open the Station plan →</button>
+<h3>Three floors, one journey</h3><p>Look up through the store. At the spring you see the little boat. At the rail you see its passenger. In the orchard you see where it lives.</p>
+<button id="bath">Pond restroom</button><button id="cut">Show section</button>
+<p class="muted">The illustration opens the stage and shifts the tills for visibility. The drawings set their actual locations.</p></div>
+<div id="notes"><select id="choices" aria-label="Reference and destination"></select><div class="ref"><button id="photo" aria-label="Enlarge reference"><img id="image" alt=""></button></div><h3 id="name"></h3><p id="caption"></p><div id="detail"></div></div>
+</aside></div>
+<footer>ESPER ELFY   /   BOPIS   &nbsp; · &nbsp;   Design proposal   &nbsp; · &nbsp;   Explore baseline 96a740bc   &nbsp; · &nbsp;   60 × 46 m public floor   &nbsp; · &nbsp;   Three levels, 19 destinations, 47 bays</footer>
+</main>
+<dialog><form method="dialog"><button type="button" id="scale">Zoom</button> <button>Close ×</button></form><div id="large"></div></dialog>
+<div id="album"></div>
+<script>
+const {sheets,refs,plans,bays,zones,images}=/*DATA*/
+const $=id=>document.getElementById(id), image=f=>'<img src="'+images[f]+'" alt="">'
+const floor=y=>['Station','Loop','Attic'][Math.round(y/5.4)]
+const zoneName=z=>zones.find(i=>i.zone===z)?.name
+const byFloor=i=>bays.filter(b=>floor(b.proposed_y)===sheets[i][1])
+const chosen=i=>refs.filter(r=>r[0]===sheets[i][0])
+let page=0, active=[]
+function showRef(n,b){
+ const r=active[n]
+ $('choices').selectedIndex=n
+ $('image').src=images[r[2]]
+ $('image').alt=r[3]
+ $('name').textContent=r[3]
+ $('caption').textContent=r[4]
+ const here=byFloor(page).filter(a=>a.zone===r[1])
+ $('detail').textContent=b?b.bay_id+' · '+b.title+'   /   '+floor(b.current_y)+' pad '+b.bay_id+' → '+floor(b.proposed_y)+' pad '+b.address+'   /   '+b.room:here.length?here.map(a=>a.bay_id+' '+a.title).join('   ·   '):'Reference    /    '+(r[2].includes('.')?r[2]:r[2]+'.png')
+ document.querySelectorAll('#drawing [data-place],#drawing [data-bay],#list button').forEach(el=>{
+  const on=el.dataset.place===r[1] || (b?b.bay_id===el.dataset.bay:here.some(x=>x.bay_id===el.dataset.bay))
+  el.classList.toggle(el.tagName==='BUTTON'?'on':'selected',on)
+ })
+}
+function bayClick(id){
+ const b=bays.find(a=>a.bay_id===id)
+ showRef(active.findIndex(r=>r[1]===b.zone),b)
+}
+function button(el,txt,fn){
+ const b=document.createElement('button')
+ b.textContent=txt;b.onclick=fn;el.append(b);return b
+}
+function go(i){
+ page=(i+sheets.length)%sheets.length
+ const [key,name,title,intro]=sheets[page]
+ try{history.replaceState(null,'','#'+key)}catch{}
+ const floorPlate=byFloor(page)
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('on',page===j);b.setAttribute('aria-pressed',page===j)})
+ $('drawing').className='board'
+ $('drawing').innerHTML=page?plans[key]:image('cover')
+ $('label').textContent=page?'0'+page+'   /   '+name:'Architectural studies   /   01–07'
+ $('headline').textContent=title;$('intro').textContent=intro
+ $('start').hidden=!!page;$('notes').hidden=!page
+ $('tip').textContent=!page?'Concept cutaway   /   Select any drawing above to explore the building.':floorPlate.length?'Select a bay or destination for its reference image. Switch layers to isolate the circulation, overhead scenery or fixture footprints.':'Select an image from the reference list. Enlarge either view to inspect the details.'
+ $('layers').replaceChildren();$('list').replaceChildren()
+ if(floorPlate.length){
+  for(const [id,text] of [['walks','Routes'],['canopy','Scenery'],['families','Bays'],['pads','Footprints']]){
+   const x=button($('layers'),text,()=>{const off=$('drawing').classList.toggle('hide-'+id);x.classList.toggle('on',!off);x.setAttribute('aria-pressed',!off)})
+   x.className='on';x.setAttribute('aria-pressed','true')
+  }
+  floorPlate.forEach(b=>button($('list'),b.bay_id+' '+b.title,()=>bayClick(b.bay_id)).dataset.bay=b.bay_id)
+ }
+ if(!page)return
+ active=chosen(page)
+ $('choices').replaceChildren(...active.map(r=>new Option(r[1]+'   /   '+(zoneName(r[1])||r[3]))))
+ $('drawing').querySelectorAll('[data-place],[data-bay]').forEach(el=>{
+  const {bay,place}=el.dataset
+  el.onclick=()=>bay?bayClick(bay):showRef(active.findIndex(r=>r[1]===place))
+ })
+ showRef(0)
+}
+function expand(src){
+ $('large').className=src.className
+ $('large').innerHTML=src.innerHTML
+ $('large').querySelectorAll('[id]').forEach(node=>{if(node.id==='image')node.removeAttribute('id')})
+ $('scale').textContent='Zoom'
+ document.querySelector('dialog').showModal()
+ $('large').scrollTo(0,0)
+}
+$('scale').onclick=()=>{$('scale').textContent=$('large').classList.toggle('zoom')?'Fit':'Zoom'}
+$('exp').onclick=()=>expand($('drawing'))
+$('photo').onclick=()=>expand($('photo'))
+$('choices').onchange=e=>showRef(e.target.selectedIndex)
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1)
+$('enter').onclick=()=>go(3);$('bath').onclick=()=>go(4);$('cut').onclick=()=>go(2)
+sheets.forEach((s,i)=>button(document.querySelector('nav'),s[1],()=>go(i)))
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog').open||e.target.tagName==='SELECT')return
+ if(e.key==='ArrowLeft')go(page-1)
+ if(e.key==='ArrowRight')go(page+1)
+})
+go(Math.max(0,sheets.findIndex(s=>s[0]===location.hash.slice(1))))
+function album(){
+ const out=$('album')
+ if(out.childElementCount)return
+ const sheet=(html,art=true)=>{
+  const e=document.createElement('section')
+  e.className=art?'sheet art':'sheet'
+  e.innerHTML=html+(art?'<div class="foot"><span>MOUNTAIN PARK &nbsp; / &nbsp; DESIGN STUDY &nbsp; · &nbsp; 96a740bc</span><span>ESPER ELFY &nbsp; · &nbsp; '+String(out.children.length+1).padStart(2,'0')+'</span></div>':'')
+  out.append(e)
+ }
+ sheet('<div class="kicker">BOPIS &nbsp; / &nbsp; Architectural studies</div><h2>Mountain Park &nbsp; / &nbsp; The sixth boat</h2><div class="titlegrid"><div>'+image('cover')+'<p>Concept cutaway. The plans place checkout west of the door and the theatre behind a turn. The original hall and ramp remain.</p></div><div><h3>Find the missing boat</h3><p>Five skiffs circle the stream. The sixth has slipped inside. Look for it first at the spring, then at the rail and finally among the roofs of a tiny village.</p><h3>Seven drawings</h3><p>02 &nbsp; Arrival and freight<br>04 &nbsp; The atrium in section<br>06 &nbsp; Station and the water trail<br>12 &nbsp; Pond family room<br>14 &nbsp; Star Post checkout<br>16 &nbsp; Loop and the theatre<br>20 &nbsp; Attic and the orchard</p><p>23–25 &nbsp; All 47 family locations</p></div></div>')
+ for(const [i,[slug,name,title]] of sheets.entries()){
+  if(!i)continue
+  sheet('<img alt="'+name+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(plans[slug])+'">',false)
+  const rr=chosen(i)
+  for(let j=0;j<rr.length;j+=2){
+   sheet('<div class="kicker">'+name+' &nbsp; / &nbsp; Reference into plan &nbsp; · &nbsp; '+(1+j/2)+' of '+rr.length/2+'</div><h2>'+title+'</h2><div class="duo">'+rr.slice(j,j+2).map(r=>'<div>'+image(r[2])+'<h3>'+r[1]+' &nbsp; '+r[3]+'</h3><p>'+r[4]+'</p></div>').join('')+'</div>')
+  }
+ }
+ for(const i of [3,6,7]){
+  sheet('<div class="kicker">Family locations &nbsp; / &nbsp; Brass numbers change pads</div><h2>'+sheets[i][1]+' &nbsp; / &nbsp; '+byFloor(i).length+' bays</h2><table><thead><tr><th>ID</th><th>Family</th><th>From</th><th>New pad</th><th>Home</th><th>Room</th><th>x, z in m</th></tr></thead><tbody>'+byFloor(i).sort((a,b)=>a.zone.localeCompare(b.zone)).map(b=>'<tr class="'+(b.bay_id===b.address?'':'moved')+'">'+[b.bay_id,b.title,floor(b.current_y)+' '+b.bay_id,b.address,b.zone+' '+zoneName(b.zone),b.room,b.proposed_x+', '+b.proposed_z].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="margin-top:18px;font-size:19px">Family numbers travel with the goods. The pad identifies the fixture position. The centre of the front glass is (0, 0). North is +z.</p>')
+ }
+}
+window.addEventListener('beforeprint',album)
+$('print').onclick=async()=>{album();await Promise.all([...$('album').querySelectorAll('img')].map(im=>im.decode()));window.print()}
+</script></body></html>
