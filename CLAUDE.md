@@ -1,6 +1,6 @@
 # Esper Elfy BOPIS
 
-Open [the design guide](docs/index.html) directly in a browser. The four local pages replace the earlier wiki. Its private Claude artifact is historical and may contain older answers. Keep decisions on the game page, label experiments and put deferred ideas under the relevant topic. Edit the HTML directly. Only the [term filter](docs/terms.js) needs JavaScript. Avoid duplicating the guide in agent instructions.
+Open [the design guide](docs/index.html) directly in a browser. The four local pages replace the earlier wiki. Its private Claude artifact is historical and may contain older answers. Keep decisions on the game page, label experiments and put deferred ideas under the relevant topic. Edit the HTML directly. Only the [term filter](docs/terms.js) needs JavaScript. Avoid duplicating the guide in agent instructions. [STRUCTURE.md](STRUCTURE.md) maps the top-level folders.
 
 ## Working together
 
