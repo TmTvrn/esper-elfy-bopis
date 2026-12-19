@@ -1,22 +1,14 @@
 import {
-  BufferGeometry,Float32BufferAttribute,Mesh,MeshBasicMaterial,SRGBColorSpace,TextureLoader
+  BufferGeometry,Float32BufferAttribute,Mesh,MeshBasicMaterial
 } from 'three'
 import {width,height,cut} from './three-trails-layout.js'
+import {loadInk} from './print-ink.js'
 
 let ink
 function lanternPaper(){
   if(ink)return ink
   ink=new MeshBasicMaterial()
-  if(typeof document!=='undefined'){
-    ink.visible=false
-    const url=new URL('../prints/vendors/three-trails.webp',import.meta.url)
-    new TextureLoader().load(url.href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      ink.map=map
-      ink.visible=ink.needsUpdate=true
-    })
-  }
+  loadInk(ink,new URL('../prints/vendors/three-trails.webp',import.meta.url).href)
   return ink
 }
 

@@ -1,6 +1,6 @@
 import {
   BoxGeometry,CircleGeometry,CylinderGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,
-  MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader
+  MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry
 } from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {part} from './wonder.js'
@@ -9,19 +9,12 @@ import {deck,kits} from './traildeck-feature.js'
 import {faces,windowRect,slotRect,stamps} from './traildeck-prints.js'
 import {racer} from './traildeck-racer.js'
 import {cycle} from './traildeck-loopwood.js'
+import {loadInk} from './print-ink.js'
 
 const {PI}=Math
 function inkLayer(){
   const paint=new MeshBasicMaterial({alphaTest:.37})
-  if(typeof document!=='undefined'){
-    paint.visible=false
-    new TextureLoader().load(new URL('../prints/vendors/traildeck.webp',import.meta.url).href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=8
-      paint.map=t
-      paint.visible=paint.needsUpdate=true
-    })
-  }
+  loadInk(paint,new URL('../prints/vendors/traildeck.webp',import.meta.url).href)
   return paint
 }
 function uv(rect,u,v){

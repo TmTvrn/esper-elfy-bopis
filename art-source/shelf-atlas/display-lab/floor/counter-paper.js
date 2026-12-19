@@ -1,8 +1,9 @@
 // Three counters share a sheet but are culled at their own distances.
 // Vertices are already in counter coordinates. V runs up the printed face.
 import {
-  BufferGeometry,Float32BufferAttribute,Mesh,MeshBasicMaterial,SRGBColorSpace,TextureLoader
+  BufferGeometry,Float32BufferAttribute,Mesh,MeshBasicMaterial
 } from 'three'
+import {loadInk} from './print-ink.js'
 const {PI,cos,sin}=Math
 const coffee=[4,4,504,504],paper=[5,517,1014,502]
 const ticket=i=>[515+128*i,4,122,248]
@@ -10,15 +11,7 @@ let stock
 function sheet(){
   if(stock)return stock
   stock=new MeshBasicMaterial({visible:false})
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/counter-paper.webp',import.meta.url)
-    new TextureLoader().load(url.href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      stock.map=map
-      stock.visible=stock.needsUpdate=true
-    })
-  }
+  loadInk(stock,new URL('../prints/vendors/counter-paper.webp',import.meta.url).href)
   return stock
 }
 function layout(name){

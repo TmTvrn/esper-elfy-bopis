@@ -1,12 +1,12 @@
 import {
-  CatmullRomCurve3,Group,Mesh,MeshBasicMaterial,PlaneGeometry,Shape,SRGBColorSpace,
-  TextureLoader,TubeGeometry,Vector3
+  CatmullRomCurve3,Group,Mesh,MeshBasicMaterial,PlaneGeometry,Shape,TubeGeometry,Vector3
 } from 'three'
 import {part} from './wonder.js'
 import {
   amber,box,casting,chrome,cream,disc,graphite,gun,ochre,panel,
   post,rounded,seal,slate,soot,steel,wire,yellow
 } from './sweepvolt-parts.js'
+import {loadInk} from './print-ink.js'
 
 const {PI,sin,cos}=Math
 function badge(root,key,w,h,x,y,z){
@@ -21,13 +21,7 @@ function badge(root,key,w,h,x,y,z){
   mat.visible=false
   if(typeof document!=='undefined'){
     const folder='studies__gritvow-'+(plate?'plate/face':'sweepvolt/mark')
-    const url=new URL('../studies/claude/vendor-production/derivatives/game/faces/'+folder+'-512.webp',import.meta.url)
-    new TextureLoader().load(url.href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=4
-      mat.map=t
-      mat.visible=mat.needsUpdate=true
-    })
+    loadInk(mat,new URL('../studies/claude/vendor-production/derivatives/game/faces/'+folder+'-512.webp',import.meta.url).href,4)
   }
   const mesh=new Mesh(geometry,mat)
   mesh.name='SweepVolt • '+key
