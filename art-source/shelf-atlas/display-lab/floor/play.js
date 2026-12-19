@@ -176,10 +176,21 @@ document.querySelector('.actions').after(trial)
 const maxPixelRatio = query.has('detail') ? 1.5 : 1
 const powerPreference = query.get('power') === 'high' ? 'high-performance' : 'low-power'
 
-function createRenderer(canvas) {
+function createRenderer(canvas, { onDeviceLost } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference })
+  const onContextLost = (event) => {
+    event.preventDefault()
+    console.error('Graphics device lost:', event)
+    onDeviceLost?.(event)
+  }
+  canvas?.addEventListener?.('webglcontextlost', onContextLost)
   renderer.setPixelRatio(Math.min(devicePixelRatio, maxPixelRatio))
-  return { renderer, backendName: 'WebGL 2' }
+  const dispose = () => {
+    canvas?.removeEventListener?.('webglcontextlost', onContextLost)
+    renderer.setAnimationLoop(null)
+    renderer.dispose?.()
+  }
+  return { renderer, backendName: 'WebGL 2', dispose }
 }
 
 // Share the store renderer and textures while the game loop is asleep.

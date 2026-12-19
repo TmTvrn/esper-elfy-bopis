@@ -93,22 +93,32 @@ async function withMinimalDom(fn) {
     zones: [],
     stats: { departments: 0, fixtures: 0, products: 0, solids: 0 },
   };
-  const createRenderer = async () => ({
-    renderer: {
-      setPixelRatio() {},
-      setSize() {},
-      setAnimationLoop() {},
-      render() {},
-    },
-    backendName: 'stub',
-    dispose() {},
-  });
+  let animLoop = null;
+  let lastOnDeviceLost = null;
+  let rendererDisposed = false;
+  const createRenderer = async (_canvas, opts) => {
+    lastOnDeviceLost = opts?.onDeviceLost ?? null;
+    return {
+      renderer: {
+        setPixelRatio() {},
+        setSize() {},
+        setAnimationLoop(cb) { animLoop = cb; },
+        render() {},
+      },
+      backendName: 'stub',
+      dispose() { rendererDisposed = true; },
+    };
+  };
 
   try {
     return await fn({
       createRenderer,
       world,
+      byId: (id) => fakeDocument.getElementById(id),
       getCanvasCount: () => canvasCount,
+      getAnimLoop: () => animLoop,
+      triggerDeviceLost: () => lastOnDeviceLost?.(),
+      isRendererDisposed: () => rendererDisposed,
     });
   } finally {
     for (const [key, val] of Object.entries(prev)) {
@@ -118,23 +128,7 @@ async function withMinimalDom(fn) {
   }
 }
 
-test('W0-5 today runGame with a job eagerly builds ShiftView canvases before Order mode starts', async () => {
-  await withMinimalDom(async ({ createRenderer, world, getCanvasCount }) => {
-    let sceneChildren = 0;
-    const dispose = await runGame({
-      createRenderer,
-      world,
-      job: flashfold,
-      colorBrowse: true,
-      setup({ scene }) { sceneChildren = scene.children.length; },
-    });
-    assert.ok(getCanvasCount() > 0, `expected eager ShiftView canvases, got ${getCanvasCount()}`);
-    assert.ok(sceneChildren > 0);
-    dispose();
-  });
-});
-
-test('W0-5 M69: runGame defers ShiftView creation until Order mode starts', { todo: 'M69' }, async () => {
+test('W0-5 M69: runGame defers ShiftView creation until Order mode starts', async () => {
   await withMinimalDom(async ({ createRenderer, world, getCanvasCount }) => {
     let bus;
     const dispose = await runGame({
@@ -150,5 +144,29 @@ test('W0-5 M69: runGame defers ShiftView creation until Order mode starts', { to
     bus.emit('start', { mode: 'order', practice: false });
     assert.ok(getCanvasCount() > 0, 'Starting Order mode should lazily construct ShiftView');
     dispose();
+  });
+});
+
+test('W0-5 M59: onDeviceLost stops the animation loop and reports error; setup throws clean up renderer', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  await withMinimalDom(async ({ createRenderer, world, byId, getAnimLoop, triggerDeviceLost }) => {
+    const dispose = await runGame({ createRenderer, world, job: flashfold, colorBrowse: true });
+    assert.equal(typeof getAnimLoop(), 'function');
+    triggerDeviceLost();
+    assert.equal(getAnimLoop(), null);
+    assert.equal(byId('start').hidden, false);
+    assert.match(byId('brief').textContent, /Graphics device was lost/);
+    assert.equal(byId('browse').disabled, true);
+    dispose();
+  });
+
+  await withMinimalDom(async ({ createRenderer, world, isRendererDisposed }) => {
+    await assert.rejects(() => runGame({
+      createRenderer,
+      world,
+      job: flashfold,
+      setup() { throw new Error('boom'); },
+    }), /boom/);
+    assert.equal(isRendererDisposed(), true);
   });
 });
