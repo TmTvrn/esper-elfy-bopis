@@ -324,3 +324,24 @@ Waves: **0** = tests and gates, **1** = blockers and bugs, **2** = structure and
 4. **History rewrite. Resolved:** don't rewrite. Private Git history stays intact, and `game/dist` is the public release boundary (#1 7860935591). C8-B1/B2 are closed as keep.
 5. **Placement authority.** Confirm that the private Explore floor is the single placement source now, and that `game/data/layout` stays frozen as the 4471 baseline until the Phase 2 manifest is playable (N6-01 = C6-P6-1).
 6. **Cozy Construct and Windwonder.** Their department numbers point at bays on other storeys. Is that intentional? Cozy Construct is a preserved area (C6-P6-6).
+
+## 5. Agreed amendments (Neon director review, #1 7860963447; `neon/refactor-audit@5b71d975` `pair-review-1-2-3-6-8.md`)
+
+Both directors accept part 1 with these seven amendments folded in:
+
+1. **M06** ships with its consumer traps in the same PR. That means three fixes and one shared helper:
+   - an `onError` fallback in `pondpals-live.js:24-30`;
+   - `serve.mjs:226` gated on `installed()`, plus `Promise.allSettled` at `play.js:758` (boot crash on `?shot=hatchwood|pickup` when unhydrated);
+   - `serve.mjs:196-198` scenes filtered by `installed()`.
+
+   The helper is a zero-dependency `tools/lfs-pointer.mjs` shared by M06, M05 and M02.
+2. **M22** also updates `tools/product-guide.test.mjs:19`.
+3. **M33** keeps the returned property named `fixture` (`feature-kit.js:35` mutates it).
+4. **Conflict 6d resolved:** `floor/?shot=overview` works (`run.js:68`, `play.js:337`, `directory.js`). Keep the README link (not dropped in M14), and keep M12 for Phase 2.
+5. **M04** extends beyond point-in-box to A\* reachability from the entrance, privacy-door clearance ≥ 1.10 m and stop-to-target sightline. Bubbleform/Wand bin and the NE corner are allowlisted.
+6. **M32** notes 14 non-floor readers of `drippet.js`, including the source regex in `roster/build.mjs:55`, and 11 of `cast-finish.js`.
+7. **M02** checks only parse and structure on generated files. Hash freshness stays in `check_provenance.py --head`. **M19** updates `cache.mjs:7`. **M20** adds `display-lab` on :5199.
+
+**#38** is confirmed clean by both pair 8 reviewers. The Claude review flagged the `verifyMaster` current-pin bug, which must be fixed before reuse. **Neon A4** scope: two files (vendor-art `MANIFEST.json` 81 rows; `surfaces/MANIFEST.json` 97 output fields). `FINAL_MANIFEST.json` is untouched. For Claude A4, `deliverables.py:262-268` must parse pointer oids.
+
+**Wave 0 starts on the agreed part-1 items** (tests and gates only, no behaviour change), on `refactor/wave-0` from `main@91bad73c`. Each writer uses its own branch `<team>/w0-mNN` and the integration lead merges them. Neon writes M01. Claude writes M02, M03, M04, M05 and M39, with cross-team review. Part 2's wave-0 items (N9-02, N9-03, N9-06 and the p4/p7 tests) join when part 2 locks.
