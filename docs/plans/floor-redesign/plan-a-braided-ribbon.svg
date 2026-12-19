@@ -19,80 +19,85 @@
     <g transform="translate(16,48)">
       <rect width="336" height="258" fill="url(#gA)" stroke="#64748b" stroke-width="1.5"/>
 
-      <!-- Biomes -->
-      <!-- BOPIS Pocket NW -->
-      <rect x="2" y="3" width="84" height="106" fill="#065f46" fill-opacity="0.32" stroke="#34d399"/>
-      <text x="44" y="34" fill="#a7f3d0" font-size="8" font-weight="700" text-anchor="middle">BOPIS 3-Stop</text>
-      <text x="44" y="45" fill="#6ee7b7" font-size="7" text-anchor="middle">Tumble / Disc / Try</text>
-      <text x="44" y="56" fill="#6ee7b7" font-size="7" text-anchor="middle">Stage 03 · Crew Door</text>
+      <!-- BOPIS 3-Stop Pocket NW: x=[-29.8,-20.0], z=[0.5,19.5] -> px=[1.1,56.0], py=[2.8,109.2] -->
+      <rect x="1.1" y="2.8" width="54.9" height="106.4" fill="#065f46" fill-opacity="0.32" stroke="#34d399"/>
+      <text x="28.5" y="34" fill="#a7f3d0" font-size="7.3" font-weight="700" text-anchor="middle">BOPIS 3-Stop</text>
+      <text x="28.5" y="45" fill="#6ee7b7" font-size="6.4" text-anchor="middle">Stage 03·Pickup</text>
+      <text x="28.5" y="56" fill="#6ee7b7" font-size="6.4" text-anchor="middle">Bay 03 · Crew</text>
 
-      <!-- West Express Spine -->
-      <rect x="86" y="3" width="18" height="145" fill="#10b981" fill-opacity="0.32" stroke="#34d399" stroke-width="1.2"/>
-      <text x="95" y="78" fill="#ecfdf5" font-size="7.2" font-weight="700" text-anchor="middle" transform="rotate(-90 95 78)">EXPRESS SPINE 3.2m</text>
+      <!-- West Express Spine (ZERO overlap with Star Post!): x=[-20.0,-16.8], z=[0.5,29.5] -> px=[56.0,73.92], py=[2.8,165.2] -->
+      <rect x="56.0" y="2.8" width="17.92" height="162.4" fill="#10b981" fill-opacity="0.34" stroke="#34d399" stroke-width="1.2"/>
+      <text x="65.0" y="84" fill="#ecfdf5" font-size="7" font-weight="700" text-anchor="middle" transform="rotate(-90 65.0 84)">EXPRESS SPINE 3.2m</text>
 
-      <!-- Star Post 50-Vendor Checkout -->
-      <rect x="106" y="24" width="44" height="52" fill="#b45309" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.4"/>
-      <text x="128" y="46" fill="#fef3c7" font-size="7.5" font-weight="700" text-anchor="middle">Star Post</text>
-      <text x="128" y="57" fill="#fde68a" font-size="6.8" text-anchor="middle">50-Vendor</text>
-      <text x="128" y="67" fill="#fcd34d" font-size="6.5" text-anchor="middle">≤4 draws</text>
+      <!-- Star Post 50-Maker Checkout (4.50m x 3-tier + 4.70m 3-lane depth, west of x=-10.8 pillars!): x=[-16.4,-11.25], z=[3.0,13.8] -> px=[76.16,105.0], py=[16.8,77.28] -->
+      <rect x="76.16" y="16.8" width="28.84" height="60.48" fill="#b45309" fill-opacity="0.42" stroke="#fbbf24" stroke-width="1.3"/>
+      <!-- Physical rack solid x=[-16.4,-15.95], z=[5.4,9.9] -->
+      <rect x="76.16" y="30.24" width="2.52" height="25.2" fill="#fde047"/>
+      <text x="91.8" y="41" fill="#fef3c7" font-size="6.4" font-weight="700" text-anchor="middle">Star Post</text>
+      <text x="91.8" y="50" fill="#fde68a" font-size="5.9" text-anchor="middle">49+1 Sunp.</text>
+      <text x="91.8" y="59" fill="#fcd34d" font-size="5.7" text-anchor="middle">4.7m 3-lane</text>
 
-      <!-- Snack Express + Restrooms -->
-      <rect x="208" y="2" width="60" height="28" fill="#7c2d12" fill-opacity="0.45" stroke="#fb923c"/>
-      <text x="238" y="15" fill="#fed7aa" font-size="7.2" font-weight="700" text-anchor="middle">Snack Exp + WC</text>
-      <text x="238" y="25" fill="#fdba74" font-size="6.5" text-anchor="middle">Stroller/Water</text>
+      <!-- Snack Express + Restrooms: x=[7.2,18.0], z=[0.2,5.2] -> px=[208.3,268.8], py=[1.1,29.1] -->
+      <rect x="208.3" y="1.1" width="60.5" height="28.0" fill="#7c2d12" fill-opacity="0.45" stroke="#fb923c"/>
+      <text x="238.5" y="14" fill="#fed7aa" font-size="7.1" font-weight="700" text-anchor="middle">Snack Exp + WC</text>
+      <text x="238.5" y="24" fill="#fdba74" font-size="6.4" text-anchor="middle">Stroller/Water</text>
 
-      <!-- Atrium Hub & Wheel -->
-      <rect x="107.5" y="33.6" width="121" height="112" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4,2"/>
-      <circle cx="168" cy="112" r="24" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.8"/>
-      <text x="168" y="115" fill="#fef08a" font-size="8" font-weight="700" text-anchor="middle">WHEEL</text>
+      <!-- Atrium Hub, 8 Lacquered Pillars (±10.8, 6/12.6/19.4/26) & Wheel: [-10.8,10.8]x[6,26] -->
+      <rect x="107.52" y="33.6" width="120.96" height="112.0" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <g fill="#f8fafc" stroke="#0f172a" stroke-width="0.6">
+        <circle cx="107.52" cy="33.6" r="2.2"/><circle cx="107.52" cy="70.56" r="2.2"/><circle cx="107.52" cy="108.64" r="2.2"/><circle cx="107.52" cy="145.6" r="2.2"/>
+        <circle cx="228.48" cy="33.6" r="2.2"/><circle cx="228.48" cy="70.56" r="2.2"/><circle cx="228.48" cy="108.64" r="2.2"/><circle cx="228.48" cy="145.6" r="2.2"/>
+      </g>
+      <circle cx="168.0" cy="112.0" r="24" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="168.0" y="115" fill="#fef08a" font-size="8" font-weight="700" text-anchor="middle">WHEEL</text>
 
-      <!-- Dual Step-Free Lifts -->
-      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">L</text>
-      <rect x="96" y="136" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="102.5" y="145" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+      <!-- Dual Step-Free Lifts: East (6.35,7.42) & West (-11.9,25.4) -->
+      <rect x="197.6" y="35.5" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="203.6" y="44" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">L</text>
+      <rect x="95.4" y="136.2" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="101.4" y="144.8" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">W</text>
 
-      <!-- B2 Cold Snap & Meltwater Cove (East) -->
-      <path d="M 244 34 L 334 34 L 334 178 L 244 178 Q 258 106 244 34 Z" fill="#0369a1" fill-opacity="0.32" stroke="#38bdf8"/>
-      <text x="292" y="72" fill="#e0f2fe" font-size="8" font-weight="700" text-anchor="middle">B2 Meltwater</text>
-      <text x="292" y="83" fill="#bae6fd" font-size="7" text-anchor="middle">Splash + Bubble</text>
-      <rect x="274" y="124" width="36" height="10" rx="3" fill="#7dd3fc" stroke="#fff"/>
-      <text x="292" y="132" fill="#0c4a6e" font-size="6.5" font-weight="700" text-anchor="middle">ICE PORTAL</text>
-      <text x="292" y="156" fill="#bae6fd" font-size="7.5" font-weight="700" text-anchor="middle">Frostbound</text>
+      <!-- B2 Cold Snap & Meltwater Cove: x=[14.0,29.9], z=[6.0,32.0] -->
+      <rect x="246.4" y="33.6" width="89.0" height="145.6" fill="#0369a1" fill-opacity="0.30" stroke="#38bdf8"/>
+      <text x="296" y="66" fill="#e0f2fe" font-size="7.8" font-weight="700" text-anchor="middle">B2 Meltwater</text>
+      <text x="296" y="77" fill="#bae6fd" font-size="6.8" text-anchor="middle">Splash + Bubble</text>
+      <rect x="274" y="126.6" width="36" height="10" rx="3" fill="#7dd3fc" stroke="#fff"/>
+      <text x="292" y="134.5" fill="#0c4a6e" font-size="6.4" font-weight="700" text-anchor="middle">ICE PORTAL</text>
+      <text x="296" y="158" fill="#bae6fd" font-size="7.4" font-weight="700" text-anchor="middle">Frostbound</text>
 
-      <!-- B6 Sky-Track Ride-On Test Oval (SE-Rear) -->
-      <rect x="184" y="180" width="150" height="76" fill="#1e3a8a" fill-opacity="0.36" stroke="#60a5fa"/>
-      <ellipse cx="246" cy="222" rx="44" ry="22" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5,2"/>
+      <!-- B6 Sky-Track Ride-On Test Oval: x=[3.0,29.8], z=[32.0,45.8] -->
+      <rect x="184.8" y="179.2" width="150.1" height="77.3" fill="#1e3a8a" fill-opacity="0.36" stroke="#60a5fa"/>
+      <ellipse cx="246" cy="222" rx="44" ry="21" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5,2"/>
       <text x="246" y="219" fill="#dbeafe" font-size="7.5" font-weight="700" text-anchor="middle">B6 Zoomkin Test Oval</text>
       <text x="246" y="230" fill="#93c5fd" font-size="6.6" text-anchor="middle">0.9m curb · Veyr Dark Bay</text>
 
-      <!-- B4 Bioluminescent Goo Terrace (W-Mid) -->
-      <rect x="2" y="110" width="84" height="56" fill="#7e22ce" fill-opacity="0.32" stroke="#c084fc"/>
-      <text x="44" y="134" fill="#f3e8ff" font-size="8" font-weight="700" text-anchor="middle">B4 Goo Terrace</text>
-      <text x="44" y="146" fill="#d8b4fe" font-size="6.8" text-anchor="middle">Gunk/Gloop/Slime</text>
+      <!-- B4 Bioluminescent Goo Terrace: x=[-29.8,-20.0], z=[19.5,29.5] -->
+      <rect x="1.1" y="109.2" width="54.9" height="56.0" fill="#7e22ce" fill-opacity="0.32" stroke="#c084fc"/>
+      <text x="28.5" y="133" fill="#f3e8ff" font-size="7.4" font-weight="700" text-anchor="middle">B4 Goo Terrace</text>
+      <text x="28.5" y="144" fill="#d8b4fe" font-size="6.3" text-anchor="middle">Gunk/Gloop/Slime</text>
 
-      <!-- B3 Level Basalt Workshop & Forge (SW-Rear) -->
-      <rect x="2" y="168" width="178" height="88" fill="#78350f" fill-opacity="0.34" stroke="#f59e0b"/>
-      <line x1="28" y1="170" x2="28" y2="215" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3,2"/>
-      <text x="102" y="206" fill="#fef3c7" font-size="8" font-weight="700" text-anchor="middle">B3 Basalt Workshop &amp; Forge</text>
-      <text x="102" y="218" fill="#fde68a" font-size="6.8" text-anchor="middle">Level basalt seams → Riftwick / Gearbench</text>
-      <text x="102" y="230" fill="#fcd34d" font-size="6.6" text-anchor="middle">3.1m Bright Bypass on -X edge</text>
+      <!-- B3 Level Basalt Workshop & Forge: x=[-29.8,2.0], z=[29.5,45.8] -->
+      <rect x="1.1" y="165.2" width="178.1" height="91.3" fill="#78350f" fill-opacity="0.34" stroke="#f59e0b"/>
+      <line x1="28.56" y1="168" x2="28.56" y2="215" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3,2"/>
+      <text x="102" y="228" fill="#fef3c7" font-size="7.8" font-weight="700" text-anchor="middle">B3 Basalt Workshop &amp; Forge</text>
+      <text x="102" y="239" fill="#fde68a" font-size="6.6" text-anchor="middle">Level basalt seams → Riftwick / Gearbench · 3.1m Bypass</text>
 
-      <!-- Mandatory opaqueBacks baffles (bright amber) -->
-      <rect x="52" y="34" width="5" height="44" fill="#f59e0b"/>
-      <rect x="42" y="164" width="42" height="5" fill="#f59e0b"/>
-      <rect x="262" y="88" width="5" height="38" fill="#f59e0b"/>
-      <rect x="282" y="178" width="44" height="5" fill="#f59e0b"/>
-      <rect x="154" y="208" width="34" height="5" fill="#f59e0b"/>
+      <!-- Exact coordinate-verified opaqueBacks baffles (bright amber — ZERO ribbon or pillar collisions!) -->
+      <rect x="38.08" y="33.6" width="4.48" height="44.8" fill="#f59e0b"/>
+      <rect x="73.92" y="16.8" width="2.24" height="61.6" fill="#f59e0b"/>
+      <rect x="42.0" y="162.4" width="39.2" height="4.48" fill="#f59e0b"/>
+      <rect x="266.0" y="86.8" width="4.48" height="39.2" fill="#f59e0b"/>
+      <rect x="291.2" y="179.2" width="42.0" height="4.48" fill="#f59e0b"/>
+      <rect x="150.08" y="209.44" width="35.84" height="4.48" fill="#f59e0b"/>
 
-      <!-- Braided Ribbon Flow Line -->
-      <path d="M 168 4 L 168 58 Q 225 60 278 96 Q 292 150 245 190 Q 170 218 82 204 Q 32 180 44 136 Q 82 95 128 70 L 128 18 L 168 4" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <!-- Exact verified collision-free L0 Braided Ribbon polyline (routes via bypass x=-13.35, clears all 8 pillars, 6 baffles + rack!) -->
+      <path d="M 168.0 14.0 L 249.2 14.0 L 254.8 50.4 L 291.2 72.8 L 305.2 131.6 L 280.0 170.8 L 246.4 201.6 L 201.6 232.4 L 128.8 232.4 L 86.8 198.8 L 30.8 187.6 L 28.0 137.2 L 64.96 120.4 L 64.96 88.48 L 93.24 88.48 L 93.24 14.0 L 168.0 14.0" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="5,3"/>
     </g>
 
-    <text x="14" y="324" fill="#5eead4" font-size="9.5">• 3-Stop Dry Pickup: 82 m (25.2 s), 100% off Food/Rides/Queue</text>
-    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Dual Step-Free Lifts: [L] East Lantern + [W] West Compass</text>
-    <text x="14" y="354" fill="#fde68a" font-size="9.5">• Amber bars = mandatory ≥6.4 m opaqueBacks (#12 budget)</text>
-    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Min aisle: 3.6–4.8 m ribbon · 3.2 m spine · 2.6 m checkout</text>
+    <text x="14" y="324" fill="#5eead4" font-size="9.5">• 3-Stop Dry Pickup: 76.0 m (23.4 s), 0 overlap w/ Checkout</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Spine [-20.0,-16.8] | Wall | Checkout [-16.4,-11.25] (4.7 m)</text>
+    <text x="14" y="354" fill="#fde68a" font-size="9.5">• Verified: 0 baffle, 0 rack &amp; 0 pillar (±10.8) collisions!</text>
+    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Dual Step-Free Lifts: [L] East Lantern + [W] West Compass</text>
   </g>
 
   <!-- ==================== LEVEL 1: THE LOOP ==================== -->
@@ -120,10 +125,10 @@
       <text x="168" y="108" fill="#2dd4bf" font-size="7" text-anchor="middle">+ 0.8 m soffit (#12)</text>
 
       <!-- Lifts -->
-      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">L</text>
-      <rect x="96" y="136" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="102.5" y="145" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+      <rect x="197.6" y="35.5" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="203.6" y="44" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">L</text>
+      <rect x="95.4" y="136.2" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="101.4" y="144.8" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">W</text>
 
       <!-- B6 Hero Hall + Kinetic Arcade (East + West-Front) -->
       <rect x="238" y="36" width="96" height="154" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
@@ -162,7 +167,7 @@
   <g transform="translate(836,84)">
     <rect width="368" height="378" rx="8" fill="#0b1324" stroke="#334155"/>
     <text x="14" y="22" fill="#f8fafc" font-size="13" font-weight="700">◆ LEVEL 2 · THE ATTIC (y = 10.8 m)</text>
-    <text x="14" y="37" fill="#94a3b8" font-size="10">Little Wild Living Roof (PROTOTYPE) · Ravine · Hatchwood · Odd Orchid</text>
+    <text x="14" y="37" fill="#94a3b8" font-size="10">Little Wild Living Roof → Ravine → 23 Hatchwood (Extended Phase 1A)</text>
 
     <g transform="translate(16,48)">
       <rect width="336" height="258" fill="url(#gA)" stroke="#64748b" stroke-width="1.5"/>
@@ -173,38 +178,38 @@
       <text x="168" y="102" fill="#94a3b8" font-size="7" text-anchor="middle">7.85 m Attic Vault</text>
 
       <!-- Lifts -->
-      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">L</text>
-      <rect x="96" y="136" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
-      <text x="102.5" y="145" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+      <rect x="197.6" y="35.5" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="203.6" y="44" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">L</text>
+      <rect x="95.4" y="136.2" width="12" height="12" fill="#38bdf8" stroke="#fff"/>
+      <text x="101.4" y="144.8" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">W</text>
 
-      <!-- PROTOTYPE STRETCH HIGHLIGHT: Attic East B1 -->
-      <rect x="242" y="4" width="92" height="124" fill="#15803d" fill-opacity="0.38" stroke="#4ade80" stroke-width="2"/>
-      <text x="288" y="34" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 LITTLE WILD</text>
-      <text x="288" y="46" fill="#86efac" font-size="7" text-anchor="middle">Living Roof Vault</text>
-      <text x="288" y="58" fill="#bbf7d0" font-size="6.6" text-anchor="middle">Stillgrove · Misting</text>
-      <rect x="286" y="72" width="42" height="24" fill="#064e3b" stroke="#6ee7b7"/>
-      <text x="307" y="86" fill="#a7f3d0" font-size="6.4" font-weight="700" text-anchor="middle">Quiet Room</text>
+      <!-- Attic East B1 -->
+      <rect x="243.6" y="2.8" width="92.3" height="126.0" fill="#15803d" fill-opacity="0.38" stroke="#4ade80" stroke-width="1.8"/>
+      <text x="289" y="34" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 LITTLE WILD</text>
+      <text x="289" y="46" fill="#86efac" font-size="7" text-anchor="middle">Living Roof Vault</text>
+      <text x="289" y="58" fill="#bbf7d0" font-size="6.6" text-anchor="middle">Stillgrove · Misting</text>
+      <rect x="288" y="72" width="42" height="24" fill="#064e3b" stroke="#6ee7b7"/>
+      <text x="309" y="86" fill="#a7f3d0" font-size="6.4" font-weight="700" text-anchor="middle">Quiet Room</text>
 
-      <rect x="242" y="130" width="92" height="78" fill="#166534" fill-opacity="0.3" stroke="#4ade80" stroke-width="1.6"/>
-      <text x="288" y="166" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 Ravine Club</text>
-      <text x="288" y="178" fill="#86efac" font-size="6.8" text-anchor="middle">Canopy thins→Trail</text>
+      <rect x="243.6" y="128.8" width="92.3" height="81.2" fill="#166534" fill-opacity="0.3" stroke="#4ade80" stroke-width="1.6"/>
+      <text x="289" y="166" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 Ravine Club</text>
+      <text x="289" y="178" fill="#86efac" font-size="6.8" text-anchor="middle">Canopy thins→Trail</text>
 
-      <!-- Night Orchard Crown + 23 Hatchwood -->
-      <rect x="96" y="150" width="144" height="106" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-width="1.6"/>
-      <text x="168" y="184" fill="#ccfbf1" font-size="8.2" font-weight="700" text-anchor="middle">23 HATCHWOOD</text>
-      <text x="168" y="196" fill="#5eead4" font-size="7" text-anchor="middle">Order 4472 Target + R1</text>
-      <text x="168" y="208" fill="#99f6e4" font-size="6.6" text-anchor="middle">Orchard Dragons · Puzzles</text>
+      <!-- Night Orchard Crown + 23 Hatchwood at x=0, z=31.4..36.5 (px=168, py=175.8..204.4) -->
+      <rect x="92.4" y="148.4" width="151.2" height="108.0" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-width="1.6"/>
+      <text x="168" y="182" fill="#ccfbf1" font-size="8.2" font-weight="700" text-anchor="middle">23 HATCHWOOD</text>
+      <text x="168" y="194" fill="#5eead4" font-size="7" text-anchor="middle">(0, 10.8, 31.4) + R1</text>
+      <text x="168" y="206" fill="#99f6e4" font-size="6.6" text-anchor="middle">Orchard Dragons · Puzzles</text>
 
-      <!-- Prototype Dashed Outline -->
-      <rect x="136" y="3" width="198" height="207" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="6,3"/>
-      <text x="288" y="18" fill="#fef08a" font-size="7" font-weight="700" text-anchor="middle">★ PHASE 1 PROTOTYPE</text>
+      <!-- Extended L-shaped Phase 1A Prototype Outline covering actual Hatchwood x=[-4,+29.98] -->
+      <polygon points="243.6,2.8 335.9,2.8 335.9,210.0 145.6,210.0 145.6,148.4 243.6,148.4" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="289" y="16" fill="#fef08a" font-size="6.8" font-weight="700" text-anchor="middle">★ PHASE 1A (incl. x=-4..+30)</text>
 
       <!-- B1W Soft-Play Meadow (SW) -->
-      <rect x="2" y="126" width="92" height="130" fill="#be185d" fill-opacity="0.26" stroke="#f472b6"/>
-      <text x="48" y="186" fill="#fce7f3" font-size="8" font-weight="700" text-anchor="middle">B1 Soft-Play</text>
-      <text x="48" y="198" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform 360° +</text>
-      <text x="48" y="209" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Cozy Construct!</text>
+      <rect x="2" y="126" width="90" height="130" fill="#be185d" fill-opacity="0.26" stroke="#f472b6"/>
+      <text x="47" y="186" fill="#fce7f3" font-size="8" font-weight="700" text-anchor="middle">B1 Soft-Play</text>
+      <text x="47" y="198" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform 360° +</text>
+      <text x="47" y="209" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Cozy Construct!</text>
 
       <!-- B5W Odd Orchid 19.5m Fashion Runway (NW) -->
       <rect x="2" y="4" width="94" height="120" fill="#86198f" fill-opacity="0.3" stroke="#e879f9"/>
@@ -219,18 +224,18 @@
       <rect x="150" y="206" width="36" height="5" fill="#f59e0b"/>
     </g>
 
-    <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ First Prototype: "Canopy to Crown" (Attic East → Hatchwood)</text>
-    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Reunites Little Wild + Ravine Club + Hatchwood + Cozy Construct</text>
-    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Order 4472: 101.5 m to shelf (31.2 s walk vs 44 s clock!)</text>
+    <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ Phase 1A: L-shaped Attic East + Crown [-4..+30, 26.5..37.5]</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Directly reaches 23 Hatchwood (0, 10.8, 31.4) + Reserve R1</text>
+    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Order 4472: 103.9 m ramp (32.0 s) / 33.7 s step-free lift</text>
     <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Odd Orchid gets dedicated 19.5 m sunlit portrait runway</text>
   </g>
 
   <!-- Summary Strip -->
   <g transform="translate(36,476)">
     <rect width="1168" height="92" rx="8" fill="#0b1324" stroke="#14b8a6" stroke-width="1.2"/>
-    <text x="16" y="22" fill="#5eead4" font-size="12" font-weight="700">PLAN A QUANTITATIVE SCORECARD (4 TRACED JOURNEYS &amp; ISSUE #12 ALIGNMENT)</text>
-    <text x="16" y="42" fill="#e2e8f0" font-size="11">• Curious First Visit: 312 m (96 s walk + 17 s lifts, 11 decisions — down from 546 m / 22 turns!)   • Timed Order 4472: 101.5 m to shelf (31.2 s walk / 15.6 s run vs 44 s clock)</text>
-    <text x="16" y="60" fill="#e2e8f0" font-size="11">• 3-Stop Dry Pickup: 82 m (25.2 s, 4 decisions, 0 conflicts with Food/Rides)   • Return Trip: 112 m (4 decisions via Compass Lift &amp; labeled forward-visible cross-cuts)</text>
-    <text x="16" y="79" fill="#fde68a" font-size="10.8" font-weight="600">Why Recommended: Delivers organic Rainforest-Cafe biome spillover (Little Wild→Ravine, Ice Portal→Splash, Basalt→Goo), lowest refactor risk onto plan.js, and meets #12 budgets with enforced baffles.</text>
+    <text x="16" y="22" fill="#5eead4" font-size="12" font-weight="700">PLAN A EXACT TRACEABLE POLYLINE SCORECARD (Reconciled with #12, #14, #15 &amp; #27)</text>
+    <text x="16" y="42" fill="#e2e8f0" font-size="11">• Curious First Visit: 419.0 m horiz + 21.6 m vert (128.9 s walk + 34.0 s lifts)   • Timed Order 4472: 103.9 m ramp (32.0 s / 16.0 s run) · 148.8 m full loop w/ West Lift (234.4 m ramp-only) · 33.7 s step-free</text>
+    <text x="16" y="60" fill="#e2e8f0" font-size="11">• 3-Stop Dry Pickup: 76.0 m (23.4 s walk, 0 conflicts w/ Checkout/Food/Rides)   • Return Trip (Little Wild → Star Post → Exit): 101.4 m (31.2 s walk + 34.0 s lifts)</text>
+    <text x="16" y="79" fill="#fde68a" font-size="10.8" font-weight="600">Reconciled Fixes: Spine [-20.0,-16.8] | 0.4 m Wall | Star Post [-16.4,-11.25] (4.7 m 3-lane clear west of x=-10.8 pillars, 4.5 m × 3-tier face, 49+1 Sunpogo = 50 makers); 0 baffle/rack/pillar hits.</text>
   </g>
 </svg>
