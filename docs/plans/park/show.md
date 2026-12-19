@@ -10,6 +10,8 @@
 
 **Attic.** The underside of the crown looks like an uninhabited rock from below. From up here, a tiny illuminated funicular carries a seed from the orchard to a home. Set the first windows low on the sloping front edge so a seated visitor can see them. One little room contains a model of the entire store. Put a model of that room in the miniature homes case at A1.
 
+![The nursery reveals a living seed while the funicular crosses the village](sixth-boat.png)
+
 ## Let visitors catch the show halfway through
 
 | Time in a 90 s cycle | Action | Light and sound |

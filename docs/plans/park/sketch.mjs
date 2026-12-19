@@ -56,6 +56,9 @@ export function sketch(original) {
     else if(s.area==='Wonder Wheel') kept.push({...s,area:'Tidekeeper',maxY:15})
     else kept.push(s)
   }
+  const moved=kept.filter(s=>s.area==='Workshop • Riftwick')
+  assert.equal(moved.length,1,'Check the revised garage footprint')
+  for (const s of kept) if(s!==moved[0]) assert.ok(!intersects(moved[0],s),'Riftwick overlaps '+s.area)
   const added=frames.map(solid)
   for(const a of rows('amenities').filter(a=>a.status==='proposed' && !a.name.startsWith('Spring'))) {
     const x=+a.min_x,X=+a.max_x,z=+a.min_z,Z=+a.max_z,y=+a.y

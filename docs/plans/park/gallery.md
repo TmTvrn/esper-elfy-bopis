@@ -16,6 +16,14 @@ Five boats, six berths. From the footbridge the empty brass socket points toward
 
 The missing boat is a nursery. At ground level, a seed glows. At the Loop railing, its eyelids open. From the Attic, tiny windows in the orchard answer. Keep the dark silhouette behind the face and let the lit edges of the village break it. Keep the real spiral ramp and lift.
 
+## Atrium · The sixth boat
+
+![An orange seed opens inside a rose crescent on three glass vanes, watched by the Tidekeeper and a village in the sky](sixth-boat.png)
+
+Line up the two dock marks at the Loop. From here the boat appears to float just above the handrail. Wait for the seed to blink. Follow the little funicular to see which house lights up.
+
+Use this painting for the final head, broken brass crescents, glass fingers, open opal throat and three floating islands. Keep the clear opening at the centre of the guard. The earlier entrance painting describes the scale and composition. The crescent hull repeats the five boats outside.
+
 ## S1 · Star Post
 
 ![Parcels travel in brass tubes above two numbered tills and a single mixed snack shelf](star-post.png)
@@ -37,6 +45,14 @@ Use [Jellykeep](../../../art-source/shelf-atlas/display-lab/casting/refs/jellyke
 ![An enormous red mech hangs a golden joint over a workbench in the mountain garage](understone.png)
 
 The pilot has stopped for tea. Catch the glint of a tiny cup through a window in the chest. Look inside the model kit for its twin. Keep the hanging hand above the workbench and treat the frame of the shutter as a sightline mask. Use the scale change to teach the snap joint.
+
+## S5 · The listening bench
+
+![A large living amethyst leans over a brass ear trumpet, three jewel boxes and two stone visitors](listening-bench.png)
+
+Pick up the receiver. Watch a pulse run from the Calyx prism across the tiny geodes and up to Shardling’s eyes. Can you spot the one stone that looks back? The sleepy eye belongs to Gazestone.
+
+Fit the [working Calyx cradle and its three cartons](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp) into the agate bench. Keep [Shardling](../../../art-source/shelf-atlas/display-lab/casting/refs/amethyst_crawler.jpg) fixed to the soffit, [Gazestone](../../../art-source/shelf-atlas/display-lab/casting/refs/gazestone.jpg) in the rock samples and [Dame Clast](../../../art-source/shelf-atlas/display-lab/casting/refs/dame_clast.jpg) in her own lit recess. Keep the hands and head clear of the bench edge. The shutter frames an indoor mech shop. Paint the distant valley on the back wall.
 
 ## S7 · Tideworks
 
@@ -62,4 +78,12 @@ Each thread becomes an outfit. Follow a single yellow thread over the ceiling to
 
 Use [Prism Heddle](../../../art-source/shelf-atlas/display-lab/casting/refs/prism_heddle.jpg), [Lady Aloft](../../../art-source/shelf-atlas/display-lab/casting/refs/lady_aloft.jpg) and [Opaline](../../../art-source/shelf-atlas/display-lab/casting/refs/opaline.jpg). Keep six full wardrobe leaves with narrow accessory recesses between them. Angle the hinged leaves so the pearl opens as visitors walk past. The runway is flush and the thread runs stay overhead. Soften the gloss underfoot so trim reads as inlay, never a step.
 
-All eight original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
+## A2 · Crystal Choir
+
+![Vessa Quell directs three prisms onto a toy shutter, a two-wheel lock and a little circular portal as Keybrat watches](crystal-choir.png)
+
+Open the shutter to find the room you’re standing in. Dial 13. Turn the gate. Each success lights one tooth in the glass comb. The small figure of Vessa Quell inside the model holds an even smaller red cube.
+
+Keep the [three existing controls and boxes](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks-solved.webp). Echo each light with its own shape on the desk so the sequence works in grayscale. Give [Keybrat](../../../art-source/shelf-atlas/display-lab/casting/refs/keybrat.jpg) a separate slot beside the gate. Borrow [Vessa Quell’s](../../../art-source/shelf-atlas/display-lab/casting/refs/cube_savant.jpg) wire cube for the arch. Hold the beam effects over the work surface. The high background rail is trim inside the Attic.
+
+All eleven original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
