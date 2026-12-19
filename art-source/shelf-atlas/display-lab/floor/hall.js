@@ -12,6 +12,7 @@ import { addPromenade } from './promenade.js'
 import { levels, STEP } from './levels.js'
 import { buildSite } from './site.js'
 import { windows } from './windows.js'
+import { surroundings } from './surroundings.js'
 import { exhibits, ollo } from './plan.js'
 import { walls } from './walls.js'
 const ink='#211c47', plum='#3a295a', honey='#ffb842', gold='#f4a638', milk='#ffedbd', red='#cb3842', teal='#137078'
@@ -234,8 +235,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     }
     for(const k of [-1,1]) box(-29.82,1.7,z+1.72*k,.09,3.4,.08,gold)
   }
-  scene.background = new T.Color('#211c47')
   scene.fog=new T.FogExp2('#67507d',0.013)
+  surroundings(scene)
   const lights=scene.getObjectByName('Lights')
   lights.children[0].color.set('#fff1eb')
   lights.getObjectByName('Sun').color.set('#ffe1ac')

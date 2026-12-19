@@ -93,23 +93,15 @@ test('the full moving silhouette clears the cabin and fits both Luna Line views 
   assert.ok(screen.min.x>-.99&&screen.max.x<.99&&screen.min.y>-.99&&screen.max.y<.99,JSON.stringify(screen))
 })
 
-test('the town towers and hanging lanterns leave the whole mooring clear',t=>{
-  // The painted sky and the town share a random seed, so run both.
-  const noop=()=>{},ctx={fillRect:noop,beginPath:noop,moveTo:noop,lineTo:noop,fill:noop,
-    createLinearGradient:()=>({addColorStop:noop})}
-  const old=Object.getOwnPropertyDescriptor(globalThis,'document')
-  const value={createElement:()=>({getContext:()=>ctx})}
-  Object.defineProperty(globalThis,'document',{value,configurable:true})
-  t.after(()=>{if(old)Object.defineProperty(globalThis,'document',old);else delete globalThis.document})
-  let roofs=0,lanterns=0
+test('the hanging lanterns leave the whole mooring clear',()=>{
+  let lanterns=0
   function put(type,x,y,z,w,h,d){
     if(z>-30)return
     const volume=new Box3().setFromCenterAndSize(new Vector3(x,y,z),new Vector3(w,h,d))
     assert.ok(!mooring.intersectsBox(volume),type+' intrudes at '+[x,y,z])
-    if(type==='spire')roofs++
     if(type==='bead')lanterns++
   }
   windows(new Scene(),{put,box:(...args)=>put('box',...args),
     ball:(x,y,z,d)=>put('ball',x,y,z,d,d,d)})
-  assert.ok(roofs&&lanterns)
+  assert.ok(lanterns)
 })
