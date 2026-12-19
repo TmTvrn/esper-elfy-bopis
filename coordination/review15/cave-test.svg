@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="765" viewBox="0 0 1180 765" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#f4f0e7">
+<title>A cave beneath the bridge, west end of the Loop</title>
+<desc>Scale plan and arch elevation. The main opening faces the aisle. A second opening on the rear return is behind the Split Grins stock as viewed from Mab. Shape guides indicate the horns and small Bristlebat silhouette in the original bridge opening.</desc>
+<rect width="1180" height="765" fill="#131629"/>
+<text x="44" y="58" font-size="32" font-weight="bold">Under the Moon Theatre bridge</text>
+<text x="1130" y="57" text-anchor="end" fill="#f5c975">LOOP   /   6026f1be</text>
+<text x="45" y="97" fill="#bdc9db">A shared cave in the existing arch    •    sightlines from the gallery and the Split Grins shelf</text>
+<rect x="36" y="130" width="566" height="548" rx="18" fill="#1b293a"/>
+<text x="60" y="167" font-weight="bold">Plan</text>
+<text x="573" y="167" text-anchor="end" fill="#bdc9db">+x right    +z down</text>
+<!-- x -30 at 104, z40 at 209, scale 68 units per metre -->
+<g transform="translate(104 209) scale(68)">
+<path d="M0 0H7M0 1H7M0 2H7M0 3H7M0 4H7M0 5H7M0 6H7M1 0V6M2 0V6M3 0V6M4 0V6M5 0V6M6 0V6M7 0V6" stroke="#344357" stroke-width=".015"/>
+<path d="M0 2.4V6H7" stroke="#78849e" stroke-width=".09" fill="none"/>
+<rect x="1.31" y="4.46" width="5.69" height="1.52" fill="#542f50"/>
+<path d="M1.6 .7L.127 4.188" stroke="#91e4d3" stroke-width=".035"/>
+<path d="M2.8505 3.38L.127 4.188" stroke="#efc575" stroke-width=".035"/>
+<path d="M2.8505 3.38L1.014 6.023" stroke="#fc929e" stroke-width=".036" stroke-dasharray=".095 .075"/>
+<circle cx="1.6" cy=".7" r=".09" fill="#91e4d3"/>
+<circle cx="2.8505" cy="3.38" r=".09" fill="#efc575"/>
+<circle cx="1.55" cy="3" r=".08" fill="#fff"/>
+<path d="M.127 3.816v.744" stroke="#91e4d3" stroke-width=".12"/>
+<path d="M.7495 6.023H1.2785" stroke="#fc929e" stroke-width=".12"/>
+<path d="M2 4.35l.2 .2M2.2 4.35l-.2 .2" stroke="#fc929e" stroke-width=".05"/>
+</g>
+<text x="232" y="263" fill="#91e4d3">Gallery approach</text>
+<text x="96" y="499" text-anchor="end" fill="#91e4d3" font-weight="bold">A</text>
+<text x="172" y="652" text-anchor="middle" fill="#fc929e">B</text>
+<text x="224" y="404">Close</text>
+<text x="312" y="445" fill="#efc575">Mab stop</text>
+<text x="372" y="556">Split Grins</text>
+<text x="285" y="588" fill="#fcabb4">Shelf blocks the ray to B</text>
+<path d="M454 315V326H522V315" stroke="#bdc9db" stroke-width="2" fill="none"/>
+<text x="488" y="353" text-anchor="middle">1 m</text>
+<rect x="622" y="130" width="521" height="548" rx="18" fill="#28243c"/>
+<text x="648" y="168" font-weight="bold">A    /    Original cutout</text>
+<text x="1115" y="168" text-anchor="end" fill="#bdc9db">Elevation</text>
+<!-- u 1.835 centered x808 y632 scale 270/m -->
+<g transform="translate(808 632) scale(270 -270)">
+<path d="M-.372 .217L-.325872 1.221L-.210552 1.401L0 1.496L.217992 1.404L.325872 1.23L.372 .217Z" fill="#11152a" stroke="#c5a0db" stroke-width=".012"/>
+<rect x="-.211" y="1.109" width=".208" height=".22" rx=".01" fill="#b95ca3" stroke="#ffbcdb" stroke-width=".006"/>
+<rect x="-.28" y=".515" width=".306" height=".59" rx=".01" fill="#45305b" stroke="#ffbcdb" stroke-width=".006"/>
+<rect x=".047" y=".454" width=".246" height=".346" rx=".01" fill="#577035" stroke="#ddeb7d" stroke-width=".006"/>
+<path d="M-.6 .334H.62" stroke="#f5c975" stroke-width=".012"/>
+</g>
+<path d="M808 302H940M815 381H940M888 459H940" stroke="#d1bdce" stroke-width="1.5" fill="none"/>
+<text x="954" y="308" fill="#ffbcdb">Horn tips</text>
+<text x="954" y="387" fill="#ffbcdb">Shoulder</text>
+<text x="954" y="465" fill="#ddeb7d">Bristlebat</text>
+<text x="954" y="532" fill="#f5c975">Brass band</text>
+<path d="M708 586V597H908V586" stroke="#bdc9db" stroke-width="2" fill="none"/>
+<text x="808" y="624" text-anchor="middle">744 mm</text>
+<text x="807" y="213" text-anchor="middle" fill="#bdc9db">1.496 m apex</text>
+<text x="42" y="727" fill="#bdc9db">Colored boxes reserve the silhouette details. Keep the moon, miniature towers, gate and the brass band below.</text>
+</svg>
