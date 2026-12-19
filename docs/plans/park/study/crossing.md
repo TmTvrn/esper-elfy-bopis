@@ -8,7 +8,7 @@ The crossing starts with a counting game. Watch five boats leave the stream. The
 
 ## Try the exterior
 
-From the repository root, with Node 24 and the game dependencies installed, build a local standalone file. Use a fresh output name. The landscape uses the [pinned mountain source](https://github.com/TmTvrn/esper-elfy-bopis/blob/8029539fa56d9bd58aef74bbbc0990b23b4e508a/art-source/shelf-atlas/display-lab/floor/surroundings.js). If your clone lacks that commit, fetch it first or pass the unmodified source file as the last argument to each command. The build verifies its digest. No external requests are needed to play the result.
+From the repository root, with Node 24 and the game dependencies installed, build a local standalone file. Use a fresh output name. The landscape reads the [close mountain at 43e81bbe](https://github.com/TmTvrn/esper-elfy-bopis/blob/43e81bbe3a1ecba80241f8c546f58673c09062c7/art-source/shelf-atlas/display-lab/floor/surroundings.js) from the checkout or Git history. You can also pass that unmodified source as the last argument to each command. The build verifies its digest. The [earlier comparison of sites](../orbit-survey.md) preserves the original planting at 8029539f. No external requests are needed to play the result.
 
 ```sh
 node docs/plans/park/study/check-flight.mjs
@@ -37,7 +37,7 @@ From Window the most common obstruction is one of the arcs. Let the boats pass b
 ## How to build it
 
 - **Motion.** The [flight](flight.mjs) covers 67.82 m in 45 seconds at about 1.51 m/s. Space the boats by distance. Each passes a given point 7.5 seconds after the previous one. The empty slot gives a 15-second gap. Keep the horizon level inside each transparent canopy. Turn the hull along the horizontal tangent. The smallest sampled spacing is 8.83 m. The two low portholes carry the warm light. The wake is a particle effect. For the offline loop the ship completes thirteen breaths in 90 seconds.
-- **Rock and planting.** The blades clear ground by 5.69, 2.58 and 13.35 m respectively. All hulls and bubbles fit inside the survey envelope. Keep the 18 m planting exclusion and move the single east plant to x 14.40. [Root corrections](landscape.mjs) extend 1,394 stalks and trunks below the actual terrain triangles. The lower cones now meet the trunks. The new [lantern sedges](bank.mjs) sit outside the exclusion. These corrections apply only to the study.
+- **Rock and planting.** The blades clear ground by 5.69, 2.58 and 13.35 m respectively. All hulls and bubbles fit inside the survey envelope. The integrated mountain reserves the 18 m circle, moves the east lollipop to x 14.40 and joins the fir trunks to the lower cones. The study alone adds [root corrections](landscape.mjs) for 1,394 stalks and trunks and [lantern sedges](bank.mjs) beyond the circle.
 - **Light.** The [lighting test](twilight.mjs) keeps five warm reflections following the moving hulls and a cool wash around the bend. The glazing has an edge highlight. Use the minimum necessary glow for the warm dot to read in motion. The planting, close mountain and foreground ship should retain distinct values.
 
 ![The evening view across the zebra crossing of the low-poly BOPIS storefront with the petal gate and hanging gardens](storefront.jpg)

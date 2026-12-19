@@ -4,6 +4,8 @@ Branch `claude/exterior-nature`. This is a prototype of the Explore store's outd
 
 ## Mountain close (branch `claude/mountain-close`)
 
+**Integration update · 43e81bbe.** The measurements and pictures below document the first close-mountain pass at `8029539f`. The [orbit survey](../../../../docs/plans/park/orbit-survey.md) retired the eastern site and its 30 m reserve. The integrated landscape reserves an 18 m circle at (34, −68), moves the east curb lollipop to x 14.4 and joins each fir trunk to its closed lower cone. See the [crossing study](../../../../docs/plans/park/study/crossing.md) for the tested viewing position. The flying boats remain a proposal.
+
 Steven asked for the mountain "nice and close". The massif now wraps the east side, beyond the Starfall cliffs, and the store sits in its arm:
 
 - **Summit** (240 m) at x 102, z 96: about 50 m behind the back wall and 70 m east of the hall, so it towers over the storefront from the grand entrance and the forecourt. It sits east of the sign's bearings, and a west shoulder (195 m, x −105, z 138) sits west of them, so in grayscale the BOPIS letters read against dark sky, not snow.

@@ -11,19 +11,20 @@ const root=new URL('../../../../',import.meta.url)
 const floor='art-source/shelf-atlas/display-lab/floor/'
 const three='game/node_modules/three/'
 const path=name=>fileURLToPath(new URL(name,root))
-const revision='8029539fa56d9bd58aef74bbbc0990b23b4e508a'
+const revision='43e81bbe3a1ecba80241f8c546f58673c09062c7'
+const digest='3d60e7df4b66b99bef75329b077dfcf4dd43781e9d5744b7fcfacc54d7d71101'
+const hash=source=>createHash('sha256').update(source).digest('hex')
 
 function valley(exportPath){
-  const source=exportPath?readFileSync(exportPath,'utf8')
-    :execFileSync('git',['show',revision+':'+floor+'surroundings.js'],{cwd:root,encoding:'utf8'})
-  assert.equal(createHash('sha256').update(source).digest('hex'),
-    'b310bee6eab7d8910fb4fea8c47fa8870060b4c813dc85489b0012d6ab17962e',
-    'Pass the original surroundings.js from '+revision+' to landscapeSource()')
-  return source.replace('const orbit={x:80,z:-22,r:30}','const orbit={x:34,z:-68,r:18}')
-    // Close the lowest cone. Looking uphill reveals the open underside
-    // even after the study-only trunk extension in landscape.mjs.
-    .replace('new ConeGeometry(1,1.1,7,1,true)','new ConeGeometry(1,1.1,7,1,false)')
-    .replace("['pop',8.4*k,-38.8,.95,-.06]","['pop',k===1?14.4:-8.4,-38.8,.95,-.06]")
+  // The mountain now carries the south bend, curb shift and joined firs.
+  // Use it directly in a fresh clone, and keep the review reproducible
+  // if subsequent Explore work changes the terrain.
+  const file=floor+'surroundings.js'
+  let source=readFileSync(exportPath||path(file),'utf8')
+  if(!exportPath&&hash(source)!==digest)
+    source=execFileSync('git',['show',revision+':'+file],{cwd:root,encoding:'utf8'})
+  assert.equal(hash(source),digest,'Pass the original surroundings.js from '+revision+' to landscapeSource()')
+  return source
 }
 
 export function landscapeSource(exportPath){

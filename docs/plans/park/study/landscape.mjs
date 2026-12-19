@@ -74,25 +74,6 @@ function plantFeet(T,valley){
   }
 }
 
-// Study-only repair. Conifers and their trunks roll independent heights in
-// 8029539f. Extend the final run of trunks into the lower cones after the
-// scatter pass. This preserves every random draw, root and canopy position.
-function joinFirs(T,valley){
-  const trunks=valley.getObjectByName('Tree trunks')
-  const firs=valley.getObjectByName('Conifers')
-  const trunk=new T.Matrix4(),cone=new T.Matrix4()
-  for(let i=0;i<firs.count;i++){
-    const j=trunks.count-firs.count+i
-    trunks.getMatrixAt(j,trunk)
-    firs.getMatrixAt(i,cone)
-    // Both meshes start from the same root. The bottom cone begins at 0.50.
-    trunk.elements[5]=Math.max(trunk.elements[5],.60*cone.elements[5])
-    trunks.setMatrixAt(j,trunk)
-  }
-  trunks.instanceMatrix.needsUpdate=true
-  trunks.computeBoundingSphere()
-}
-
 // Study-only backdrop. The exterior viewer omits the shop interior. Recess
 // a dark arcade behind the real glazing to keep the meadow out of the windows.
 function backdrop({box,ball}){
@@ -143,7 +124,6 @@ function lettering(T,group){
 export function makeLandscape(T,scene){
   scene.fog=new T.FogExp2(0x6e5283,.0045)
   const valley=surroundings(scene)
-  joinFirs(T,valley)
   plantFeet(T,valley)
   pack(T,valley)
   const court=new T.Group()

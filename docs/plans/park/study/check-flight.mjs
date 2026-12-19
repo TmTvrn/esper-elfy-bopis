@@ -1,4 +1,4 @@
-// Node 24. Accept the same optional terrain export as orbit-survey.mjs.
+// Node 24. Accept an optional 43e81bbe terrain export as in build.mjs.
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {pathToFileURL} from 'node:url'
