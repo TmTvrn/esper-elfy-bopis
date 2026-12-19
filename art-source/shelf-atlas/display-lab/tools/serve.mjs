@@ -222,7 +222,7 @@ function floorPage(html) {
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
     <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)
-    .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
+    .replace(/src="\.?\/src\/main\.js"/, `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
 const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
