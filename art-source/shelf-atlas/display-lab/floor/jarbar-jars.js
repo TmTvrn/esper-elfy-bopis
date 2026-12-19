@@ -7,7 +7,7 @@ import {panels,panel,faces,width,height} from './jarbar-layout.js'
 import {part} from './wonder.js'
 
 export const teal=0x044c52,sea=0x087474,brass=0xd67d19,gold=0xffbc39
-export const milk=0xfff0cd,plum=0x4b0a30,night=0x111d38,wood=0x732e0e
+export const milk=0xfff0cd,night=0x111d38,wood=0x732e0e
 const jams=[0x250a5d,0x85cbfc,0xbd4018,0xdf3e04,0xef760c,0x8c390b]
 export const jewels=[0x9c43ff,0xffb115,0xfe3582,0xf53018,0x00beaf,0xff5935]
 export function jarsPress(){
