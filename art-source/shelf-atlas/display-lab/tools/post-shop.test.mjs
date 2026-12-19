@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {atRegister,basket,cashier,shopTarget,ticketPage,shelfPitch} from '../floor/shop.js'
-import {assortment,starPost} from '../floor/post-stock.js'
+import {assortment,starPost,ticket} from '../floor/post-stock.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {cartEye} from '../floor/shot-framing.js'
 import chill from '../floor/chill-feature.js'
@@ -160,7 +160,7 @@ test('W0-2a other displays resolve exactly as the frozen shopTarget',()=>{
     {id:'a',u:-.2,w:.18,h:1.1,height:.2},{id:'b',u:0,w:.18,h:1.1,height:.2},{id:'c',u:.2,w:.18,h:.8,height:.25},
     {id:'d',u:.05,w:.5,h:1.45,height:.06}]}
   // A Star Post-shaped bank without ticket, rail or strict data must also stay on
-  // the legacy path. Freeze today's slot boxes here, since M56 tightens the
+  // the legacy path. Freeze the pre-M56 slot boxes here, since M56 tightened the
   // real Star Post stock boxes.
   const plainPost={x:starPost.x,y:starPost.y,z:starPost.z,yaw:starPost.yaw,front:.25,reach:2.12,slots:[]}
   for(let tile=0;tile<11;tile++){
@@ -198,7 +198,6 @@ test('W0-2a other displays resolve exactly as the frozen shopTarget',()=>{
 })
 
 const dry=starPost.slots.filter(s=>s.w<.2)
-const ticket={front:.289,offset:-.016,w:.14,height:.024}
 const local=(u,h,v)=>[starPost.x+v,h,starPost.z-u]
 
 test('W0-2b pack faces at the default stop resolve to the pack behind the crosshair',()=>{
@@ -209,9 +208,8 @@ test('W0-2b pack faces at the default stop resolve to the pack behind the crossh
     for(const slot of dry)for(const fu of [-.45,-.15,.15,.45])for(let k=0;k<7;k++){
       const player=ray(eye3,local(slot.u+fu*slot.w,slot.base+.02+k*.03,starPost.front))
       // Skip rays that cross a printed ticket or the brass lip in front of the pack.
-      // The band mirrors the agreed M56 rail occluder: per row, front .289,
-      // u 0 with w 1.38 (|u| <= .69), h base-.015 with height .032. Keep it in
-      // step with starPost.rails once M56 lands.
+      // The band mirrors starPost.rails: per row, front .289, u 0 with w 1.38
+      // (|u| <= .69), h base-.015 with height .032.
       const angle=player.yaw-starPost.yaw,d=(stop.x-starPost.x-ticket.front)/Math.cos(angle)
       const u=(starPost.z-stop.z)-Math.sin(angle)*d,h=eye+Math.tan(player.pitch)*d
       if(Math.abs(u)<=.69&&dry.some(s=>Math.abs(h-(s.base-.015))<=.016)){covered++;continue}
@@ -223,11 +221,10 @@ test('W0-2b pack faces at the default stop resolve to the pack behind the crossh
   assert.equal(covered,16)
 })
 
-// Live poses: eye position, yaw and pitch exactly as probed. `today` is what the
-// basket received on main. M56 makes the printed ticket select its own product.
-// Agreed #27 scope: strict:true on Star Post only, stock boxes tightened to
-// [base, base+.206] dry and [base, base+.204] cold, a single-span w:1.38 rail
-// occluder per shelf lip, and the R12 prompt clear.
+// Live poses: eye position, yaw and pitch exactly as probed. The last column is
+// what the basket received on main before M56. #27 scope: strict:true on Star
+// Post only, stock boxes tightened to [base, base+.206] dry and [base, base+.204]
+// cold, a single-span w:1.38 rail occluder per shelf lip.
 const S=[-9.19,PLAYER.eyeHeight,13.322],C=[-9.19,cartEye,13.322]
 // Canonical right-side stop agreed with Neon (pair review 5-7-9, Pair 7 Q2),
 // poses from docs/plans/starpost-price-selection-diagnosis.md section 5.2.
@@ -263,14 +260,7 @@ const cases=[
 ]
 const at=([x,eye,z],yaw,pitch)=>shopTarget([starPost],{x,y:0,z,yaw,pitch},eye)?.id
 
-// Delete this test with the M56 fix. It proves the poses still reproduce #27.
-test('W0-2c today the live #27 poses still buy the neighbour recorded in Explore',()=>{
-  // The W0-2a frozen Star Post slot boxes equal main's until M56 tightens them.
-  assert.deepEqual(starPost.slots.map(({u,h,w,height})=>[u,h,w,height]),starPost.slots.map(({u,base,w})=>
-    w<.2?[u,base+.093,w,.225]:[u,base+.09,w,.222]))
-  for(const [name,eye3,yaw,pitch,,today] of cases)assert.equal(at(eye3,yaw,pitch),today,name)
-})
-test('W0-2c each printed ticket selects its own product and seams select nothing',{todo:'M56'},()=>{
+test('W0-2c each printed ticket selects its own product and seams select nothing',()=>{
   for(const [name,eye3,yaw,pitch,intended] of cases)assert.equal(at(eye3,yaw,pitch),intended,name)
 })
 
