@@ -282,7 +282,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/face.png",
-   "sha256": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
+   "sha256": "921e97d971136f712b83c3983547e73a9dde695ed4c2b8ce14a1cad8eaf13806",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1365,
     757

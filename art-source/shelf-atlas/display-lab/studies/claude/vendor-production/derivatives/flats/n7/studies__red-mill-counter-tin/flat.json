@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/face.png",
-      "sha256": "b5844ca7826d1fd0883d9ed50b7a4aaeb517aaad3e798bc4c4c4c1ba6b858ce1",
+      "sha256": "49067f61c0cfcc8cf070600e1c6ccda68d6cac0c0750f4ce1c392d412179f39b",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         1256,
         1080

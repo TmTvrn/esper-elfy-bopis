@@ -390,7 +390,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
-   "sha256": "5342790ebb509d11fbe941b1b98dc3be68ffa94467c97708c6cb66032e25e43b",
+   "sha256": "7a4ddb29f2096a8a96e50c739d2d7677e26b53471f4d28119edad74a358547e3",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     918,
     675

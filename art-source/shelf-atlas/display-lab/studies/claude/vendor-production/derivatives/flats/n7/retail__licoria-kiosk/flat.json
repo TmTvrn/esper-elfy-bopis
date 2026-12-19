@@ -26,7 +26,8 @@
  "master_sha256": "acb46ca673425f03bcf47ca21b48e258736600cc230948f2bb5c42abde3d3be5",
  "sources": {
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/face.png": {
-   "sha256": "d0355a339fb3def83e4bf7d536ffc8ced2178343c63cb081ff8cddb67d6e2c5b",
+   "sha256": "e82d0c9fb39e2eb5ab726475602d8901acb1f74743a989260a6678516af86c02",
+   "reencoded": "lossless optipng in 1801eb3c; pixels verified identical",
    "size": [
     677,
     1088

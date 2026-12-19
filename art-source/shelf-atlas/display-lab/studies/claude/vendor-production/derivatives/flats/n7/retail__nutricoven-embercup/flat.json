@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/face.png",
-      "sha256": "f6b6427abb69de8eed21839ff7139de03714b6faead3629cf9ad94e0f786a792",
+      "sha256": "6d325293313280c3f847faf233a3944d039405ce3ce06e041ac3ce48251b7a01",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         480,
         438

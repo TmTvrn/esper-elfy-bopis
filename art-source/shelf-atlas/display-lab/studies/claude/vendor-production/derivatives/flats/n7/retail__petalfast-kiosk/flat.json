@@ -70,5 +70,13 @@
   ],
   "dieline.json": "panel rects in mm"
  },
- "flags": []
+ "flags": [],
+ "native_size": {
+  "lid_outside_mm": 212,
+  "clear_art_mm": 170,
+  "demonstrator_scale": 1.8,
+  "demonstrator_lid_mm": 381.6,
+  "source": "Astra, issue #1 2026-12-18 00:00: \"The original lid is 212 mm outside, with 170 mm clear art inside the lip. The demonstrator is a 1.8x version.\"",
+  "note": "Keep native proportions and dimensions on masters and dielines; the x2.5 counter-sample size of this flat (jar width 275 mm) is superseded for the native pack. Flat geometry unchanged."
+ }
 }

@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/face.png",
-      "sha256": "e2cdd1644e5d7ada98e4451c9b27a2e50eaa83634e4dd8fca5c9488787b0d02c",
+      "sha256": "8fd668859b620f570ade930b2e1fa0e3db83d3fe15557f7699e5513173934aac",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         266,
         322

@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/face.png",
-   "sha256": "ebc56a0869d84e585e8d8bcb921293a76c20dcbdd49e078826429de991a8cb7a",
+   "sha256": "d4b9620399f6282027851a1a3e08a8248cd07d678bb41059c2b2beb77d4df213",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1248,
     832

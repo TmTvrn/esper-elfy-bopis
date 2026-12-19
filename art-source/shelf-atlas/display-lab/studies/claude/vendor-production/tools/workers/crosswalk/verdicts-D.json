@@ -1,0 +1,107 @@
+{
+ "Action Lab|08": [
+  "alternate",
+  0.75,
+  "The existing retail/vitra-floor-track-tiles master is a store floor installation: blue-black marble floor tiles, copper inlay curves and a raised VF badge. Our face is only a 128 px marble swatch. The brief wants a different deliverable: a tabletop race-route tile game on a navy tray, seen overhead as a transparent cutout, with one rotating copper-inlay tile on a bearing and finger scallops. Naming: the brief keeps the VF monogram from the Vitra Floor reference under the title Turn Tile. Sheet: sheets/action-lab-08-turn-tile.jpg."
+ ],
+ "Action Lab|09": [
+  "exact",
+  0.8,
+  "gear/chargepoint-mini-packs already shows this product: a dark green hanging card in a blister holding two power modules (front with a green ring, back with rails and a thumb release) and POWER DUO printed on the card. Our face is a cutout. Deltas: the brief puts POWER DUO on two lines in white and green on a midnight card and adds a small lightning glyph. Naming: the master prints the reference brand ChargePoint and our current face reads VOLTWINK, while the brief names only POWER DUO. Sheet: sheets/action-lab-09-power-duo.jpg."
+ ],
+ "Action Lab|10": [
+  "alternate",
+  0.65,
+  "retail/power-pros-dock is a store-floor scooter return station: a black wall, two docking posts, a real scooter and the round PP lightning logo. The brief asks for a tabletop toy dock with two V-shaped indigo and lemon bays, a tiny blue hover scooter in one cradle and Zoomkin on the rim, as a transparent cutout. That is the same function as a different object and brand. The automatic class (exact, 0.91) was wrong. Naming: the Power Pro's Electric PP logo shows in the master and our face, vs the brief's Zoomkin. Sheet: sheets/action-lab-10-zoomkin-dock.jpg."
+ ],
+ "Action Lab|11": [
+  "alternate",
+  0.75,
+  "studies/reset-game-counter shows the RESET brand (sage arrow around a slot, vermilion dot, a half-inserted module) as a flat panel set into a store fixture, and our face is that panel. The brief wants a freestanding toy machine as a transparent cutout: a graphite block with a pullout translucent drawer of used modules, a side handle, a teal module and RESET with an arrow-R on the top edge. The automatic class (exact) was wrong. Sheet: sheets/action-lab-11-reset.jpg."
+ ],
+ "Action Lab|12": [
+  "alternate",
+  0.7,
+  "gear/blue-basin-tide-puzzle is the boxed product: a navy carton with a capsule maze window and BLUE BASIN TIDE PUZZLE. The brief asks for the handheld maze itself out of the box, as a transparent cutout: an ivory capsule frame, a slate-blue rubber grip, a coral diamond with three bubbles and an engraved one-row BLUE BASIN. The automatic class (exact) was wrong. Naming: the catalog name Pocket tide puzzle vs the brief's Blue Basin is only a paraphrase. Sheet: sheets/action-lab-12-blue-basin.jpg."
+ ],
+ "Action Lab|13": [
+  "alternate",
+  0.75,
+  "retail/sunclub-splash-stencils is a flat illustrated pack front (Sunclub 30 SPLASH STENCILS, OUTDOOR WATER STENCIL KIT, cylinder, stencils, sun print), and our face is that front. The brief asks for a product photograph as a transparent cutout: a mango-yellow cylinder with Sunclub script and a pink 30, the sponge cap popped open, a turquoise stencil projecting and one wet sun print on a navy board. It also wants the sun's eyes fused into one visor, where the master gives the sun sunglasses, and no extra kit line. The automatic class (exact) was wrong. Sheet: sheets/action-lab-13-sunclub.jpg."
+ ],
+ "Action Lab|14": [
+  "exact",
+  0.7,
+  "retail/tumbletub-floating-rings already gives this square full-bleed TumbleTub art: puffed pastel inflatable letters across the top and three rings (yellow in front, purple, blue) in a sunlit cyan wave, and our face is the full master. Deltas: the brief turns the rings into tilted gates, adds a tiny iridescent racer with an orange fin at the yellow gate plus a bubble trail, and orders the rings yellow, lilac, powder blue. Sheet: sheets/action-lab-14-tumbletub.jpg."
+ ],
+ "Action Lab|15": [
+  "alternate",
+  0.8,
+  "studies/matts-latch-hideout shows LATCH POCKET HIDEOUT as a brick house with a red roof, a white roll shutter with amber panes and a red slider; one of the two is open with a figure inside. The brief rebuilds the shell as a pearly slate rock with a sign-shaped door outline, the shutter raised a third by the thumb lever, a lime pressure buggy and tool wall inside, and a single LATCH gate plate. That is a different shell and scene for the same product. Sheet: sheets/action-lab-15-latch.jpg."
+ ],
+ "Action Lab|16": [
+  "missing",
+  0.75,
+  "There is no existing art for a sliding mountain-range puzzle: three interleaved slate layers on tracks, brass diamond pulls and a hidden turquoise and amber cave on a stepped wooden base. The matched studies/mikes-hidden-workshop is a walk-through rock store entrance, and our face is only a rock swatch, so the only shared element is the stone and secret-cave idea. The automatic class (alternate, 0.62) was wrong. Sheet: sheets/action-lab-16-sliding-ridge.jpg."
+ ],
+ "Action Lab|17": [
+  "alternate",
+  0.7,
+  "The product exists twice. toys/renewal-portal shows it boxed in a navy carton: a lava-seamed ring with a cyan glow and scenery inside. studies/fort-collins-turn-gate shows it unboxed with a side crank, which is closer to this brief. The brief asks for a transparent catalog cutout with black ceramic plates and orange seams, a separate scenery drum behind the ring linked to a brass crank, and TURN GATE stamped on a blue foot. Neither master shows the drum mechanism. The automatic class (exact) was wrong. Naming: both masters print the reference name Renewal above TURN GATE, while the brief names only TURN GATE. Sheet: sheets/action-lab-17-turn-gate.jpg."
+ ],
+ "Action Lab|18": [
+  "alternate",
+  0.8,
+  "studies/fort-collins-turn-gate already shows the same two-world scene (violet shale breaking into green ribbon arches) inside the portal's circular window. The brief asks for a different deliverable: a wordless 16:9 flat panorama for the drum, with one long stone archway, matching hovering slabs on both sides and seam-friendly edges. Naming: the master prints Renewal TURN GATE; the Fort Collins reference does not show. Sheet: sheets/action-lab-18-the-crossing.jpg."
+ ],
+ "Pocket Counter|01": [
+  "exact",
+  0.7,
+  "The studio master chatgpt/nectar-arcade/01-sporesip.png already shows five clear bottles with white twist caps in a sky-blue scalloped carrier, a cloud band with a different cup character on each, and sporesip with an orange cloud. Our face is the can label. Deltas: the master adds a large dispenser can and puts the name on the can, not the carrier; the liquid colours differ (teal where the brief wants apricot); and it is on an orange backdrop, not transparent. Sheet: sheets/pocket-counter-01-sporesip.jpg."
+ ],
+ "Pocket Counter|02": [
+  "alternate",
+  0.7,
+  "The studio master 02-icespore.png is the same slush dispenser: a crystal hopper of teal chips, a lever ending in a blue drop with a parasol cutout, a cup and ICESPORE on the base. Our face is only the base nameplate. The brief changes the body to a tall tapered droplet with a pearl-white base and chrome trim, adds a cyan slush tongue pouring with the lever halfway down, and wants a transparent cutout. Note: the master's lever cutout reads as an Earth toadstool silhouette. Sheet: sheets/pocket-counter-02-icespore.jpg."
+ ],
+ "Pocket Counter|03": [
+  "alternate",
+  0.85,
+  "The studio master 03-zoomchews.png is this product as a 3:2 product photo: a chartreuse wind-up mouth with a spiral eye inside, a pink tongue ramp, a violet crank, a foil roll of spiral chews and ZOOMCHEWS on the base. The brief asks for a different deliverable: a 16:9 airbrushed counter poster with the machine at left and a huge slanted ZOOMCHEWS headline at right. Our face is only the base lettering. Sheet: sheets/pocket-counter-03-zoomchews.jpg."
+ ],
+ "Pocket Counter|04": [
+  "exact",
+  0.75,
+  "The studio master 04-spark-twist.png already shows the jar: a ridged champagne-gold lid, a clear body of amber twists with ruby centres, and a rotating collar label where a gold flame meets a scarlet twist in a fine-line sun diagram with a citron-to-coral gradient. Our face is that label with SPARK TWIST. Deltas: the master gives the lid candy-wrapper handles where the brief wants collar grip tabs, puts SPARK TWIST in cream on a tray instead of plum on a band, and is not on a transparent background. Sheet: sheets/pocket-counter-04-spark-twist.jpg."
+ ],
+ "Pocket Counter|05": [
+  "alternate",
+  0.75,
+  "retail/solghee-sunspill already has the yellow teardrop squeeze bottle with an ivory oval sticker (sun, SUNSPILL), and our face is the sticker. The brief adds a removable amber resin stream ribbon attached to cream airy spiral puffs, leans the tip left, uses round-tipped rays and wants only the word Sunspill. The master adds the line Popcorn drizzle. Naming: SolGhee does not show; the extra copy Popcorn drizzle is not in the brief. Sheet: sheets/pocket-counter-05-sunspill.jpg."
+ ],
+ "Pocket Counter|06": [
+  "alternate",
+  0.7,
+  "retail/solthread-sunbraid is a kraft paper bag with a braided rope handle, an embroidered sunrise, a braid horizon, SUNBRAID Toasted twists and a window of real baked twists. The brief turns it into a soft plush pretend toy: a flax canvas bag with plush twists, a third twist peeking from an open gusset, and SUNBRAID in terracotta on the lower gusset with no descriptor. That is a different material and form. The automatic class (exact) was wrong. Naming: Solthread does not show; the extra line Toasted twists is not in the brief. Sheet: sheets/pocket-counter-06-sunbraid.jpg."
+ ],
+ "Pocket Counter|07": [
+  "alternate",
+  0.8,
+  "retail/forest-curlcrop is a plain glass food jar: a gold screw lid, a green band label reading CURLCROP Spiral crisps, a spiral seal strip and loose curly crisps. The brief asks for a mechanical toy jar: a pine-green enamel foot, an oval hinged lid propped open, a brass crank turning a spiral column of crisps, a split gold spiral seal, CURLCROP around the base and an exposed brass gear. That is a materially different object. The automatic class (exact) was wrong. Sheet: sheets/pocket-counter-07-curlcrop.jpg."
+ ],
+ "Pocket Counter|08": [
+  "alternate",
+  0.85,
+  "retail/flowstate-tideglass is a photo of three clear bottles in a fridge with wave labels reading TIDEGLASS SPARKLING WATER, and our face is the label. The brief asks for a 16:9 illustrated 1960s banner: three aquamarine bottles whose printed waves join into one breaking wave, an alien cove with mineral fins, and TIDEGLASS set upper left. The automatic class (exact) was wrong. Naming: Flowstate does not show; the extra line SPARKLING WATER is not in the brief. Sheet: sheets/pocket-counter-08-tideglass.jpg."
+ ],
+ "Pocket Counter|09": [
+  "alternate",
+  0.8,
+  "retail/lumnal-prismelt shows an ice-pop cart with a hanging crystal sign, PRISMELT Twin ice and a rose-to-blue pop on a stick. The brief asks for a transparent catalog cutout of the toy itself: a hexagonal-prism pop in two snap-together halves (rose and glacial blue) held apart to show the interlock, on a shared fork handle with PRISMELT debossed. Naming: Lumnal does not show. Sheet: sheets/pocket-counter-09-prismelt.jpg."
+ ],
+ "Pocket Counter|10": [
+  "alternate",
+  0.8,
+  "retail/moonmilk-night-shakes is a wooden play counter stand: a MOONMILK Night shakes header and a rose pitcher pouring cream into a crescent cup on a navy disc. The brief asks for a 16:9 silk-screen mural with a floating pitcher, stars, two moons, the local character Pellune balancing the cup and MOONMILK upper left. The pitcher-and-cup motif also appears in the moonmilk surface plate (derivatives/surfaces/moonmilk). The new parts are the format and the character. Sheet: sheets/pocket-counter-10-moonmilk-night.jpg."
+ ]
+}

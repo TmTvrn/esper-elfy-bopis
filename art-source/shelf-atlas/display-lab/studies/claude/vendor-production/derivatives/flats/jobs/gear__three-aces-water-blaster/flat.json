@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
-   "sha256": "4fb873579998db0f9cd12a1432d97ee3213c21e44147060ea334085a2ac60910",
+   "sha256": "41f989ea9499b28f219d49c223454b288528b38c96a9a8df714bdac2f0218401",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1344,
     756

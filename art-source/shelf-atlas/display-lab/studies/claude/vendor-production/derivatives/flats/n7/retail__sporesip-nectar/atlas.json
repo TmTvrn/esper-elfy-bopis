@@ -13,7 +13,8 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/face.png",
-   "sha256": "629fbafd51fdd3e2e1a947d736923aeea208a1b343aca1859c728f0e677f448b"
+   "sha256": "c69d3f7cb90eea5d58238963953d89e53d90ec2e3b03ab99fdd3e1ff65ae73c9",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sporesip-nectar.png",

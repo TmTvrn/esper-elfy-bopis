@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/face.png",
-      "sha256": "4a6e94f77645d7c9d241e3e0514a34bab774e9fdf8d267643b80c4444fd0a88a",
+      "sha256": "8d199316eda782e805eff73551600d0bfd063a93200705b93f838e34c6debfe2",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         320,
         174

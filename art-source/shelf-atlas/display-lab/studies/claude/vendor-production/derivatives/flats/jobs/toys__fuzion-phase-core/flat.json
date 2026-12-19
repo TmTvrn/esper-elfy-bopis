@@ -127,7 +127,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.png",
-   "sha256": "1e71afd7443f77374eb04c7003bd7e0dd2652df3ce7d2026ccd0d8e29e301c48",
+   "sha256": "c2b8e21f61763181b71023cf7aad1dcc42f93697a5249b7b84d8120231c25761",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1536,
     1024
@@ -137,7 +138,8 @@
   {
    "file": "face-2.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face-2.png",
-   "sha256": "b1c49215a0f6e564308f91941af64e81806a679759bfda11e3adf6ec1be7cf37",
+   "sha256": "9d8bb736cd458dedfd6a910e6ef25767dc39c8f5e7ffce98bc0daf15c5a5ad07",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1160,
     132

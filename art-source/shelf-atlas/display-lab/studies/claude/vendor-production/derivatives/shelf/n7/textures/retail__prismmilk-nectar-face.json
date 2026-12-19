@@ -9,11 +9,11 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
-   "sha256": "222bd37c9d68d3a6eb50a05781f01a2d6be88904589e0633086a3db222905750"
+   "sha256": "ff7af2aaf6004d74eda0bbd34d36af014e3254d4d013a5383add9ee1de370722"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
-   "sha256": "5216bbcf09ff97aed31f65e852f2ff5f81d1b881b5f808e74e86a307a30b4489"
+   "sha256": "9ffa25b3a859e219b03f8da69549e12f3d42d8ea6674f40b47c97651204e8343"
   }
  ],
  "note": "extracted faces on a proxy matching the face form (see size_basis)",
