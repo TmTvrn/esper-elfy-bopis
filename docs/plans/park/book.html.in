@@ -123,6 +123,7 @@ const {zones,data:rows,art,rest}=%%DATA%%
 const study=%%MODEL%%
 const id=s=>document.getElementById(s),q=s=>Array.from(document.querySelectorAll(s)),input=document.querySelector('input')
 const levels={S:'Station',L:'Loop',A:'Attic'}
+const routeMetres=Object.fromEntries(q('[data-route]').map(p=>[p.dataset.route,p.dataset.metres]))
 let selected='S3',tab='Stock',all=false,moves=false,index=0
 let resizeStudy,venue='spring'
 const tours={
@@ -252,7 +253,7 @@ function story(k,bay){
    const b=document.createElement('button')
    b.textContent='See '+a.name+' →';b.onclick=()=>{index=art.indexOf(a);page('scenes');window.scrollTo(0,0)};b.className='zone-link'; id('action').append(b)
  }
- id('hint').innerHTML=f==='S'?'<span class="legend" style="color:#ffe79b">━ Scenic circuit 79.68 m</span><span class="legend" style="color:#ff9ba9">┄ Checkout 16.09 m</span><span class="legend" style="color:#cbbeff">┈ Lift 10.83 m</span><br>Explore the proposed walk. Select a bay or a neighbourhood. The grid is 5 m.':'Dotted lavender shows the proposed promenade. The central opening looks down on the Tidekeeper. The grid is 5 m.'
+ id('hint').innerHTML=f==='S'?`<span class="legend" style="color:#ffe79b">━ Scenic circuit ${routeMetres.promenade} m</span><span class="legend" style="color:#ff9ba9">┄ Checkout ${routeMetres.direct} m</span><span class="legend" style="color:#cbbeff">┈ Lift ${routeMetres.lift} m</span><br>Explore the proposed walk. Select a bay or a neighbourhood. The grid is 5 m.`:'Dotted lavender shows the proposed promenade. The central opening looks down on the Tidekeeper. The grid is 5 m.'
 }
 const fields=rows.map(r=>r.slice(0,5).concat(r[7]?.model,r[7]?.notes).join(' ').toLowerCase())
 function matches(query){

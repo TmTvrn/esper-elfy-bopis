@@ -214,11 +214,13 @@ function gardenView(f,rand){
   for(let i=0;i<16;i++)f.ball(.49*sin(1.67*i),.485+i*.124,3.52,.041,.059,.041,bulb,6,4)
 }
 
-export function front(){
+export function front({diorama=true}={}){
   const root=new T.Group(),f=new Facets(),leaves=new Facets()
   const rand=random(8074)
   sixPetals(f)
-  gardenView(f,rand)
+  // Preserve the same random sequence for the garden when testing the real
+  // entrance behind it. The short model of the spring only fits in the film.
+  gardenView(diorama?f:new Facets(),rand)
   for(const [level,first,last] of [[0,-3,1],[1,-3,0],[2,-4,4]]){
     for(let i=first;i<=last;i++)if(level||i)window(f,i*4.4,level*5.4,i+10+level,rand)
   }

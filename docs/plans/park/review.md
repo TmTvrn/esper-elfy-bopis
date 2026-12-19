@@ -20,7 +20,7 @@ The [address table](bays.tsv) is a permutation of the 47 pads from [anchors.js](
 
 | Place | Decision and coordinates (x, z) |
 | --- | --- |
-| P0 and P1 | Keep P0. Extend the overhead canopy for the [reveal](show.md). The centre of the first P1 sketch was inside Loopworks. Shift to (25.50, 22.50) between Loopworks and Splashworks. Put the first racer in a side alcove. Keep the whole portal section clear. |
+| P0 and P1 | Keep the overhead canopy for the [reveal](show.md). End the west foot of P0 at z 1.20 to clear both [register exits](tills.md). The east foot ends at z 2.30. The centre of the first P1 sketch was inside Loopworks. Shift to (25.50, 22.50) between Loopworks and Splashworks. Put the first racer in a side alcove. Keep the whole portal section clear. |
 | P2 | Widen the passage about x −24.89 to 2.50 m. Thin its slate reveals to 0.26 and 0.34 m. Raise the shutter to 2.40 m. Re-cut the recesses before modeling the mechanism. Retire the projecting endcap to free the 2.40 m turning square immediately north. |
 | West walk | Move Riftwick 0.36 m east. Deep Glow then leaves 3.115 m at the pinch. This is a tight fit against the back of address 31. Keep the end flat. [West viewing pocket](amenities.md) returns the same way. The P2 bypass occupies the east side of the garage at x −21.50…−18.40. Test the connection between the two sections during blockout. |
 | P3 | North in at x −17.45. Stop at z 23.55, 1.12 m from the Arch 5 face. Exit east past the new 2.40 m turn square. Continue to x −8.30 before turning south. The gap between the column and Gloop Lab is too small for the rotating envelope. No access through the Arch 1 pinch. Keep the view ledge west of the well. All crossings use matte flush bands at least 1.20 m wide. |

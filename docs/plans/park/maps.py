@@ -71,7 +71,7 @@ def board(floor):
   s+=wall(-28.18,-22.85,23.07,24.27,'none','#514e70')
   for key,clr,style in [('promenade','#ffe79b',''),('direct','#ff94a4','stroke-dasharray="5 7"'),('lift','#c3b1ff','stroke-dasharray="2 6"')]:
    path='M'+'L'.join('%s %s'%coord(x,z) for x,z in routes[key]['points'])
-   s+=line(path,clr,4.2,'none','class="walk" '+style)
+   s+=line(path,clr,4.2,'none',f'class="walk" data-route="{key}" data-metres="{routes[key]["m"]:.2f}" '+style)
   for u,v,turn in [(250,444,180),(179,407,-90),(253,349,0),(290,412,90)]:
    s+=line('M-6 -6L5 0L-6 6Z','#ffe79b',2,'#ffe79b',f'class="walk" transform="translate({u} {v}) rotate({turn})"')
   for key in ['west','bypass']:

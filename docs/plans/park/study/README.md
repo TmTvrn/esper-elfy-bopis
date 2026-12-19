@@ -35,6 +35,7 @@ Use the installed game dependencies, Node 24 and a browser with WebGL 2. From th
 ```sh
 node docs/plans/park/study/check.mjs
 node docs/plans/park/study/check-drop.mjs
+node docs/plans/park/study/check-entry.mjs
 node docs/plans/park/study/build.mjs /tmp/Tidekeeper.html
 ```
 
@@ -46,6 +47,8 @@ Open the resulting HTML. The build bundles Three.js with its licence. Keep gener
 - **Chimes** enables a locally synthesised cue track. The first interval follows the rising drop. The three notes in the village answer it. Sound starts off. Reduced motion starts at the still 65-second pose. Use the clock or the named moments to see the other poses without continuous motion.
 
 ## What the tests cover
+
+The [entry test](check-entry.mjs) joins the front garden and the interior without the exterior viewer’s short model of the spring. The west post ends at z 1.20. Its overhead return keeps the same silhouette. The brass edges sit at x ±1.74. The tested volumes run from 36 mm above the floor to 2.40 m in the opening and 1.80 m for the buffered carts. It checks 10,346 poses on the shared exit against the triangle surfaces, including low foliage. The inlaid floor and its first 36 mm are out of scope. See the [till test](../tills.md) for the live solid and queue checks.
 
 [The geometry check](check.mjs) measures actual transformed vertices every 0.25 s through a complete cycle. The nine opaque assemblies have 47,476 triangles. One instanced batch supplies the halo effects. The crown ends at 14.94 m. The seed stays within z 21.94 m at the sampled times. The gallery and its clear guards add two more batches in this model.
 

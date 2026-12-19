@@ -36,7 +36,7 @@ The old Snack Express capacity depends on multiple columns and rows. For example
 
 Fit both adjacent bays on the **east face of the column** at x −10.44…−9.99, z 18.20…20.60. This moves the first proposal away from the new west seat. There is 4.34 m between rack and island before people arrive. Meter two lanes. Keep waiting lines south of z 13.68. Do not send a third lane past browsing customers. Hold the next cart at the corner when a seated visitor is standing up or a family occupies the turn. Verify the queue under load before building final shelves.
 
-For the later interaction pass use strict visible targets, a rail with ≤ 5 mm overhang, tickets ≤ slot pitch minus 20 mm, and occlusion at each seam. Widen the express corner cut to 0.33 m in the trial and retest the 59 mm clip reported by Neon. The walk test covers the metered approach to the tills. It does not certify the moving cart through the existing register corners.
+Use strict visible targets, a rail with ≤ 5 mm overhang, tickets ≤ slot pitch minus 20 mm, and occlusion at each seam. The [turn tests](tills.md) reproduced the 59 mm buffered clip with the existing 0.33 m cut. Start the Express turn sooner and use a 1.33 m cut. Keep both lanes on the shared exit, with the west foot of the entry arch shortened to z 1.20.
 
 ## Cold Snap on the return
 

@@ -158,17 +158,20 @@ export function gallery(root){
   // Close the threshold in section. A second low garden masks the lens at spawn.
   b.box(0,3.67,2.55,7.83,2.54,4.64,'#28203e')
   for(const s of [-1,1]){
-    b.box(s*1.925,2,1.21,.45,4,2.18,grape)
-    b.line([V(s*1.705,.08,2.3),V(s*1.705,2.39,2.3)],.037,gold)
+    // The west foot stops early. The overhead return still screens the eyes.
+    const end=s<0?1.20:2.30
+    b.box(s*1.95,2,(end+.12)/2,.4,4,end-.12,grape)
+    b.line([V(s*1.74,.08,end-.04),V(s*1.74,2.42,end-.04)],.037,gold)
+    if(s<0)b.box(s*1.925,3.205,1.75,.45,1.59,1.1,grape)
     for(let i=0;i<12;i++){
       const p=i/12
-      b.ball(s*(1.91+rand()*.16),1.96+.44*p,.4+rand()*4,.18,.29,.74,
+      b.ball(s*(1.91+rand()*.16),2.70+.34*p,.4+rand()*4,.18,.29,.74,
         mix('#16335c','#0d8591',rand()),7,4,s*.32)
     }
   }
   for(let i=0;i<25;i++){
     const a=i*tau/25
-    b.ball(3*cos(a),2.677+rand()*.13,2.31+2.04*sin(a),.487,.279,.49,mix('#453174','#347786',rand()),8,5)
+    b.ball(3*cos(a),2.69+rand()*.13,2.31+2.04*sin(a),.487,.279,.49,mix('#453174','#347786',rand()),8,5)
   }
   // Carved storefronts and gallery ribs. Dark backgrounds keep the face distinct.
   const tile=['#915280','#d85f77','#4bb9bc','#cd8755','#9b74bf','#ecb591','#6dbd98']
@@ -216,7 +219,8 @@ export function gallery(root){
     }
     b.box(0,y+2.69,31.05,30,5.42,1.8,dark)
   }
-  b.box(0,8.6,-1.2,30,17,.7,'#2b1e52')
+  b.box(0,9.975,-1.2,30,14.25,.7,'#2b1e52')
+  for(const s of [-1,1])b.box(8.35*s,1.425,-1.2,13.3,2.85,.7,'#2b1e52')
   b.box(0,6.9,.19,8.2,3,.17,dark)
   for(const s of [-1,1])b.box(s*14.46,8.6,15,.6,18,35,'#33184b')
   // Barrel ribs beneath the night sky. Tiny brass points trace a constellation.

@@ -40,17 +40,18 @@ export function gardens(b){
     const z=s<0?29.21:1.92
     for(const side of [-1,1]){
       for(const [u,y,sz] of [[3.6,2.56,1.9],[3.76,8.2,1.5],[3.53,13.52,1.81]]){
-        const x=side*u
-        b.ball(x,y,z-.21*s,sz,3.25,.652,mix('#1f204a','#513168',rand()),7,6,side*.07)
-        b.ball(x,y+.58,z+.48*s,1.17,2.01,.377,mix('#242361','#412851',rand()),6,5,side*.3)
-        const ledge=V(x,y-.76,z+.95*s)
+        const x=side*u,entrance=s===1&&y<3
+        const level=entrance?4.14:y
+        b.ball(x,level,z-.21*s,sz,entrance?1.67:3.25,.652,mix('#1f204a','#513168',rand()),7,6,side*.07)
+        b.ball(x,level+.58,z+.48*s,1.17,2.01,.377,mix('#242361','#412851',rand()),6,5,side*.3)
+        const ledge=V(x,level-.76,z+.95*s)
         b.ball(...ledge,1.32,.423,.661,'#34204e',8,4)
-        for(let j=-2;j<=2;j++)fan(x,y-.66,z+s*1.08,j*.72,1.15+rand()*1.48,s,['#18305f','#1bcfb6'])
+        for(let j=-2;j<=2;j++)fan(x,level-.66,z+s*1.08,j*.72,1.15+rand()*1.48,s,['#18305f','#1bcfb6'])
         for(const a of [-1,1]){
-          hook(x+.65*a,y-.847,z+1.56*s,s,.48+rand()*1.31)
-          blooms(x+.39*a,y-.37,z+1.56*s,s)
+          hook(x+.65*a,level-.847,z+1.56*s,s,Math.min(entrance?.65:2,.48+rand()*1.31))
+          blooms(x+.39*a,level-.37,z+1.56*s,s)
         }
-        blooms(x+.04,y-.53,z+1.546*s,s,1.6)
+        blooms(x+.04,level-.53,z+1.546*s,s,1.6)
       }
       for(const y of [5.4,10.8]){
         const x=side*10.97
@@ -76,10 +77,11 @@ export function gardens(b){
   for(const s of [-1,1]){
     for(let j=0;j<6;j++){
       const x=s*(.41+j*.226),z=4.76-.5*j
-      b.ball(x,2.472,z,.43,.071,.51,mix('#1b3567','#49b692',rand()),7,4,s*.054)
+      b.ball(x,2.48,z,.43,.071,.51,mix('#1b3567','#49b692',rand()),7,4,s*.054)
       b.ball(x,2.47,z,.045,.054,.34,brass,6,3)
-      b.ball(1.96*s,1.14+j*.215,3.65+j*.116,.19,.256,.22,'#046576',6,4)
-      if(j%2===1)blooms(1.84*s,1.33+j*.151,3.33+j*.17,-1,1.23)
+      const z0=s<0?.35:1.31
+      b.ball(1.969*s,1.14+j*.215,z0+j*.116,.17,.256,.22,'#046576',6,4)
+      if(j%2===1)blooms(1.987*s,1.33+j*.151,z0+j*.126,-1,.91)
     }
     for(const j of [-1,1]){
       const x=5.04*s,z=20+1.57*j
