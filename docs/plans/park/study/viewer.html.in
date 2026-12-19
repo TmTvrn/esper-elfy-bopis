@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tidekeeper · Mountain Park</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0b1b;color:#fffbef;font:15px/1.45 system-ui,sans-serif;--mint:#8dedd7;--gold:#ffce87;--line:#4b3d66}
+main{max-width:1600px;margin:auto;padding:16px clamp(12px,3vw,50px)}
+header,nav,.tools,.row,.sub,.timeline,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;gap:13px;margin-bottom:16px}
+h1{font:normal clamp(30px,3.3vw,47px)/1 Georgia,serif;letter-spacing:-.8px;margin:4px 0}
+h1 i{color:var(--gold)}
+small{color:#cec3e0;font-size:13px}
+.brand,.eyebrow{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:1.8px;text-transform:uppercase}
+.eyebrow{color:var(--mint)}
+button{color:inherit;font:600 13px/1.2 system-ui;background:#211c39;border:1px solid var(--line);border-radius:23px;min-height:39px;min-width:43px;padding:7px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--mint);color:#11102b;border-color:var(--mint)}
+button:hover{border-color:#fbeebc}
+:focus-visible{outline:2px solid #ffecaa;outline-offset:3px}
+#frame{width:100%;height:min(65vh,58vw);min-height:300px;position:relative;overflow:hidden;isolation:isolate;background:#2d1941;border-radius:22px;box-shadow:0 0 0 1px #dec1ff33}
+#frame:after{content:"";position:absolute;pointer-events:none;inset:0;box-shadow:inset 0 0 100px #16082477}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#scene.gray{filter:grayscale(1)}
+#frame:fullscreen{height:100%;width:100%;border-radius:0}
+#full{position:absolute;right:14px;bottom:14px;z-index:2;background:#17122edb}
+#frame:fullscreen #full{opacity:.55}
+#fallback{padding:12%;position:absolute;top:0;left:0}
+.sub,.row,.legend{justify-content:space-between}
+.row{margin:17px 0}
+#note{max-width:690px;margin:3px 0;color:#e7ddef}
+.tools{gap:6px}
+.timeline{flex-wrap:nowrap;background:#211c38;border-radius:19px;padding:10px;gap:12px}
+input{width:100%;min-width:55px;accent-color:#ffc07a;cursor:pointer;height:24px}
+output{font:600 14px/1.2 ui-monospace,monospace;color:#ffe7ae;white-space:nowrap;padding:0 9px 0 0}
+#play{background:var(--gold);border-color:var(--gold);color:#191130;min-width:84px}
+.legend{margin-top:6px}
+#beats{gap:3px}
+#beats button{border:none;background:none;font-weight:500;color:#bcb0d1;padding-left:10px;padding-right:10px}
+#beats button[aria-pressed=true]{color:var(--gold);background:#37263d}
+#beats button:hover{color:#ffda9a}
+footer{margin-top:11px;border-top:1px solid var(--line);padding-top:12px;color:#b9b0d7}
+@media(max-width:700px){
+ main{padding:13px}
+ nav{gap:5px}
+ button,#beats button{padding:7px 11px;font-size:12px;min-height:37px}
+ .brand{font-size:10px}
+ #frame{height:45vh;min-height:292px}
+ #full{right:7px;bottom:7px}
+ .row{margin:12px 0}
+ #note{font-size:14px}
+ .timeline{gap:6px}
+ #play{min-width:60px}
+ output{font-size:12px;padding:0 3px}
+}
+</style>
+<main>
+<header>
+<div><div class="brand">Mountain Park &nbsp; / &nbsp; Explore &nbsp; · &nbsp; 3D study</div>
+<h1>The <i>Tidekeeper</i></h1></div>
+<nav aria-label="Viewpoints" id="poses"></nav>
+</header>
+<div id="frame">
+<canvas id="scene" tabindex="0" aria-label="Three-dimensional model of the Tidekeeper floating above the spring. Drag or use arrow keys to change the view."></canvas>
+<button id="full" aria-label="Toggle full screen">Full screen</button>
+<div hidden id="fallback">This interactive model needs WebGL 2. Open the saved file in a current browser with hardware acceleration enabled.</div>
+</div>
+<div class="row">
+<div><div class="eyebrow" id="place"></div><p id="note"></p></div>
+<div class="tools" aria-label="Camera settings"><button id="tour">Tour</button><button id="sound" aria-pressed="false">Chimes</button><button id="height"></button><button id="gray">Grayscale</button><button id="reset">Recenter</button></div>
+</div>
+<div class="timeline"><button id="play">Play</button>
+<input type="range" id="clock" min="0" max="90" step=".05" value="47" aria-label="Time in the 90 second show">
+<output id="time" for="clock"></output></div>
+<div class="legend">
+<nav id="beats" aria-label="Skip to a moment"></nav>
+<small>Drag to look around &nbsp; · &nbsp; Arrow keys to turn &nbsp; · &nbsp; Space to pause</small>
+</div>
+<footer><small>Design model &nbsp; · &nbsp; Real floor heights and ramp curves. The gallery, guards and show are proposed. No game save or network connection required.</small></footer>
+</main>
+<!-- Three.js
+%%LICENSE%% -->
+<script>%%CODE%%</script></html>

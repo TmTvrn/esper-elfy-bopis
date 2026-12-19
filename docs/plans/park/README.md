@@ -1,6 +1,6 @@
 # Wonder Wheel · The mountain comes inside
 
-[Scene gallery](gallery.md) · [The sixth boat](show.md) · [Review decisions](review.md) · [Orbit survey](orbit-survey.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)
+[Scene gallery](gallery.md) · [The sixth boat](show.md) · [3D model and tour](study/README.md) · [Review decisions](review.md) · [Orbit survey](orbit-survey.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)
 
 **Explore · second review draft.** A parent can walk straight to a register or take the lift. A child who follows the water finds an entire world hidden under the mountain. The same clue works from both paths.
 

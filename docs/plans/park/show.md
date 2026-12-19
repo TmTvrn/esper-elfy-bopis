@@ -1,5 +1,7 @@
 # The sixth boat · Show direction
 
+[Try the 3D model](study/README.md) from six viewpoints. The model tests a lens on each side of each eye so the open front and the dock can both see a smile. The camera on the ramp shows the edge. Keep the glowing orange in the boat visible around the water column.
+
 ## Frame the surprise
 
 **Bridge.** Keep the mountain close enough that visitors lose its summit as they pass under a shelf of blue basalt. Look through a slit between two fans of luminous leaves. A pod glides out over empty air, and a second curved rail catches it a beat later. Daylight between the crescents is essential. Retain the winged wheel crest at the entrance. Split the brass pavement inlay into three arcs with the same gaps. Put six pink pips in it. One is dark.

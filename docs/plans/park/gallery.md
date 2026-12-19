@@ -32,6 +32,14 @@ Read the two lane numbers from the approach. Follow a parcel through the glass e
 
 Use the [20-slot ledger](checkout.tsv) for actual stock, labels and order. Remove the repeated chocolate and popcorn faces in the painting. Keep Ghost Cream in the frozen chest. The left-hand rack and exit are composed for the painting. The floor plan controls their locations.
 
+## S2 · Ink Arcade
+
+![Kuro draws a mountain game on a rising sheet as Blot stamps the tabletop board and Mercurial escapes an ink tin](ink-arcade.png)
+
+Draw the crown, roll the teal trail and stamp the nested star. The print climbs the rollers, folds into a mountain range and lands on Blot’s tiny board as the next move. Mercurial tries to slip out of the tin between turns.
+
+Keep the three [Waxworks controls](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/waxworks.webp) together under the press. Attach [Kuro One-Stroke](../../../art-source/shelf-atlas/display-lab/casting/refs/kuro_one_stroke.jpg) to the back of the paper mountain. Set [Blot](../../../art-source/shelf-atlas/display-lab/casting/refs/blot.jpg) and [Mercurial](../../../art-source/shelf-atlas/display-lab/casting/refs/chrome_splat.jpg) at opposite ends of the printed board. Carry one design across the rollers with a scrolling texture. Keep the folded ceiling still.
+
 ## S3 + S4 · Goo Falls and Vinyl Arches
 
 ![Jellykeep watches a key climb a lime stream beside the five blister arches and a small Sludge Wink kit](goo-falls.png)
@@ -86,4 +94,4 @@ Open the shutter to find the room you’re standing in. Dial 13. Turn the gate. 
 
 Keep the [three existing controls and boxes](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks-solved.webp). Echo each light with its own shape on the desk so the sequence works in grayscale. Give [Keybrat](../../../art-source/shelf-atlas/display-lab/casting/refs/keybrat.jpg) a separate slot beside the gate. Borrow [Vessa Quell’s](../../../art-source/shelf-atlas/display-lab/casting/refs/cube_savant.jpg) wire cube for the arch. Hold the beam effects over the work surface. The high background rail is trim inside the Attic.
 
-All eleven original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
+All twelve original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.

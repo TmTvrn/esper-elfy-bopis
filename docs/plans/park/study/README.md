@@ -1,0 +1,27 @@
+# The Tidekeeper in the round
+
+[Show direction](../show.md) · [Concept paintings](../gallery.md) · [Park plan](../README.md)
+
+Use this scale model to compare what a visitor can see at the entrance, on the ramp and from the two overlooks. It runs offline. The room uses the real [ramp paths](../../../../art-source/shelf-atlas/display-lab/floor/curve.js), storey heights and [atrium opening](../../../../art-source/shelf-atlas/display-lab/floor/envelope.js). The show, new transparent guard sections, lighting, shelves and planting are design studies. The shop here represents sightlines and scale. It omits the roof train, lift equipment, other moving attractions and live store interactions.
+
+## Open a local copy
+
+Use the installed game dependencies, Node 24 and a browser with WebGL 2. From the repository root run the two commands below, choosing a new filename for each build.
+
+```sh
+node docs/plans/park/study/check.mjs
+node docs/plans/park/study/build.mjs /tmp/Tidekeeper.html
+```
+
+Open the resulting HTML. The build bundles Three.js with its licence. Keep generated copies outside the repository.
+
+- **Tour** starts at 30 seconds on the ramp and follows the show. Choose any camera to leave the tour. Drag to turn, use the arrow keys while the scene has focus, or scroll over the focused scene to change the field of view. Double-click to recenter.
+- **Threshold** hides the lenses. **Spring** takes the next step forward. **Balcony** looks from the opposite end of the atrium to the dock. The gem has a pair of amber lenses on each side, so the same look works from both galleries. Inspect the edge from the ramp before choosing the final optical construction.
+- **Loop** places the viewer just behind the dock marks. At the lowest height, check whether the little seat hides the mouth when the seed opens. At the highest, see how far below the centre of the glass the marks move. At **Attic** check the two window panes and the carriage. Step through all three eye heights with the eye button.
+- **Chimes** enables a locally synthesised cue track. The first interval follows the rising drop. The three notes in the village answer it. Sound starts off. Reduced motion starts at the still 65-second pose. Use the clock or the named moments to see the other poses without continuous motion.
+
+## What the tests cover
+
+[The geometry check](check.mjs) measures actual transformed vertices every 0.25 s through a complete cycle. The eight opaque assemblies have 45,100 triangles. One instanced batch supplies the halo effects. The crown ends at 14.94 m. The seed stays within z 21.94 m at the sampled times. The gallery and its clear guards add two more batches in this model.
+
+At 62 seconds the check casts rays through the opaque surfaces of the model from heights 0.95, 1.10 and 1.65 m. It checks the entrance mask from z 1.60 m and reveal from z 4.20 m, both eyes of the seed from the Loop and both lit panes of the first house from the Attic. The middle mullion is deliberately opaque. Transparent caps and glass still need visual review for highlights. Use the [section checks](../sightlines.mjs) for guard lines and train spacing. Test full geometry and performance separately in Explore.
