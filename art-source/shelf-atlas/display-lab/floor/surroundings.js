@@ -1,5 +1,5 @@
-// The land around the store: a twilight sky, one huge mountain close
-// behind the roof and a ring of lush, stylised planting. Visual only. No
+// The land around the store: a twilight sky, one huge massif close
+// around the east side and a ring of lush, stylised planting. Visual only. No
 // colliders, no textures. Colour lives in vertices and instance colours,
 // with lighting and distance haze baked in, so the store's own fog and
 // lights stay tuned for the aisles. About fifteen draw calls.
@@ -19,16 +19,39 @@ const fogInside=.013,fogOutside=.0045
 // The west road runs into the ORBIT 07 tunnel and the freight road ends
 // at the annex. Keep both clear of planting.
 const lanes=[{x0:-260,x1:-84,z0:-24,z1:-8},{x0:-110,x1:-60,z0:42,z1:63}]
-// One massif behind the roof: a summit to the east and two shoulders.
-const peaks=[
-  {x:50,z:138,h:270,r:105},
-  {x:-45,z:170,h:185,r:95},
-  {x:150,z:120,h:150,r:90},
-  {x:105,z:205,h:175,r:85},
+// Room for the Phase 2 Wheel orbit beyond the stream (Astra, PR #43): no
+// trees, conifers, lollipops or tall flowers inside it.
+const orbit={x:80,z:-22,r:30}
+// The meadow in front of the road crossing and the doors, where layered
+// candy planting sits between the visitor and the front peak.
+const front={x0:-45,x1:55,z0:-100,z1:-50}
+// Candy planting inside the site, 1.5-4 m tall, on ground no one walks or
+// drives: the east row end by the cliffs, the corners either side of the
+// doors and the lawn either side of the Luna walk. [kind, x, z, size, base].
+// Swirl shrubs stand 1.65 x size tall, trees 2.35 x size and lollipops
+// 1.3 + 2.5 x size.
+const curb=[
+  ['tree',28,-24,1.25,0],['pop',28.1,-26.6,.7,0],['shrub',26.9,-26.7,.5,0],
+  ['shrub',-5.6,-1.13,.5,0],['pop',-6.9,-1.2,.55,0],['shrub',15.1,-1.2,.45,0],['pop',16.4,-1.2,.55,0],
+  ...[1,-1].flatMap(k=>[['tree',9.8*k,-35,1.6,-.06],['tree',16*k,-34,1.5,-.06],['pop',8.4*k,-38.8,.95,-.06],
+    ['pop',19.5*k,-37.5,.9,-.06],['shrub',12.8*k,-38.2,1,-.06],['shrub',7.9*k,-32.6,.7,-.06]]),
 ]
-// The stream leaves the mountain, passes behind the cliffs, crosses the
+const curbOf=kind=>curb.filter(c=>c[0]===kind).map(([,x,z,s,y])=>({x,y,z,s}))
+// One massif wraps the east side, beyond the Starfall cliffs. Its summit
+// towers close behind the roof, a ridge runs past the cliffs and bends
+// round to a second peak out front, which the doors and the Attic
+// windows frame. A shoulder fills the sky west of the sign. The ridge dips
+// behind the orbit site so its silhouette stays clear against the sky.
+const peaks=[
+  {x:102,z:96,h:240,r:92},
+  {x:-105,z:138,h:195,r:80},
+  {x:150,z:112,h:200,r:80},
+  {x:135,z:-135,h:180,r:85},
+  {x:30,z:-178,h:230,r:100},
+]
+// The stream cascades off the ridge, passes behind the cliffs, crosses the
 // front beyond the Luna deck and winds west.
-const stream=[[118,72],[86,40],[72,0],[70,-34],[50,-60],[18,-64],[-18,-60],[-56,-66],[-98,-78],[-150,-98],[-230,-120],[-330,-140]]
+const stream=[[88,36],[78,18],[72,0],[70,-34],[50,-60],[18,-64],[-18,-60],[-56,-66],[-98,-78],[-150,-98],[-230,-120],[-330,-140]]
 
 const sky={zenith:'#1d1145',high:'#4a2d86',mid:'#9a5aa6',low:'#ef8f9c',horizon:'#ffc08a'}
 const haze=new Color('#c98aa8')
@@ -77,12 +100,14 @@ function mountain(x,z){
   return h
 }
 // Height without the stream bed, used to float the water.
+// It stays flat for a few metres past the site, so no terrain triangle
+// that straddles the edge can lift into the forecourt or the cliffs.
 function land(x,z){
-  const d=rectDistance(x,z,site)
+  const d=rectDistance(x,z,site)-6
   if(d<=0)return -.06
   const rise=smooth(d/34)
   const rolls=rise*(2.2+5.5*fbm(x*.021,z*.021))+smooth((d-60)/180)*26*fbm(x*.007+3,z*.007)
-  return -.06+rolls+mountain(x,z)*smooth(d/45)
+  return -.06+rolls+mountain(x,z)*smooth(d/34)
 }
 // The stream cuts a shallow valley that always stays below the water.
 function ground(x,z){
@@ -152,8 +177,9 @@ function skyDome(){
 }
 
 function terrain(){
-  // Grid cells shrink toward the store, where they are seen up close.
-  const n=170,size=520,cx=-10,cz=50
+  // Grid cells shrink toward the store, where they are seen up close. The
+  // grid stays inside the camera's 500 m far plane.
+  const n=128,size=440,cx=0,cz=20
   const geo=new PlaneGeometry(2,2,n,n)
   geo.rotateX(-PI/2)
   const pos=geo.attributes.position
@@ -178,9 +204,9 @@ function terrain(){
     const patch=fbm(x*.06+40,z*.06)
     if(peak<8&&patch>.66&&rectDistance(x,z,site)>3)c.lerp(blossom[floor(hash(floor(x/18),floor(z/18))*4)],.55)
     if(peak>10||y>16)c.lerp(forest,smooth((y-12)/18))
-    const tree=78+22*wild
+    const tree=50+18*wild
     if(y>tree)c.copy(rock).lerp(rockDark,smooth(slope*2.2))
-    if(y>148+18*wild-40*slope)c.copy(snow)
+    if(y>108+14*wild-40*slope)c.copy(snow)
     const s=streamDistance(x,z)
     if(s<7.5&&rectDistance(x,z,site)>2)c.lerp(bank,smooth(1-(s-3)/4.5)*.8)
     bake(c,normal,hypot(x,z-10))
@@ -224,10 +250,11 @@ function water(){
 }
 
 // Scatter points on open land: off the site, the lanes and the stream.
-function scatter(count,{near=8,far=120,bank=7,maxPeak=4,tries=40}={}){
+function scatter(count,{near=8,far=120,bank=7,maxPeak=4,tries=40,tall=false,area=null}={}){
   const out=[]
   for(let k=0;k<count*tries&&out.length<count;k++){
-    const x=-260+rand()*460,z=-200+rand()*440
+    const x=area?area.x0+rand()*(area.x1-area.x0):-260+rand()*460,z=area?area.z0+rand()*(area.z1-area.z0):-200+rand()*440
+    if(tall&&hypot(x-orbit.x,z-orbit.z)<orbit.r)continue
     const d=rectDistance(x,z,site)
     if(d<near||d>far)continue
     if(lanes.some(r=>inside(x,z,r,3)))continue
@@ -290,16 +317,18 @@ function planting(){
 
   // Round broadleaf trees in candy greens, with blossom and amber crowns.
   const crowns=['#3fbf5f','#6fd64a','#2fa56a','#9be04e','#ff86b6','#ffb347','#3fbf5f','#58cf73']
-  const trees=scatter(300,{near:10,far:150}).map(at=>{const s=3.2+rand()*3.4;return {at,s}})
-  const trunkGeo=shade(new CylinderGeometry(.18,.3,1,6).translate(0,.5,0),1,.7)
+  const trees=[...scatter(259,{near:10,far:150,tall:true}),...scatter(36,{near:6,far:60,bank:6,tall:true,area:front})].map(at=>{const s=3.2+rand()*3.4;return {at,s}})
+  trees.push(...curbOf('tree').map(({x,y,z,s})=>({at:[x,y,z],s})))
+  const trunkGeo=shade(new CylinderGeometry(.18,.3,1,6,1,true).translate(0,.5,0),1,.7)
   const crownGeo=shade(new IcosahedronGeometry(1,1))
   // Conifers on the far meadows and up the mountain to the treeline.
-  const firs=[...scatter(170,{near:22,far:170}),...scatter(420,{near:40,far:330,maxPeak:85,bank:5})]
-    .filter(([x,y,z])=>y<88+20*fbm(x*.05,z*.05))
+  const firs=[...scatter(170,{near:22,far:170,tall:true}),...scatter(420,{near:40,far:330,maxPeak:85,bank:5,tall:true})]
+    .filter(([x,y,z])=>y<60+18*fbm(x*.05,z*.05))
+  // Open-ended trunks, cones and stems: their caps are buried or hidden.
   const firGeo=shade(mergeGeometries([
-    new ConeGeometry(1,1.1,7).translate(0,1.05,0),
-    new ConeGeometry(.78,.95,7).translate(0,1.65,0),
-    new ConeGeometry(.52,.8,7).translate(0,2.2,0)]),1.2,.55)
+    new ConeGeometry(1,1.1,7,1,true).translate(0,1.05,0),
+    new ConeGeometry(.78,.95,7,1,true).translate(0,1.65,0),
+    new ConeGeometry(.52,.8,7,1,true).translate(0,2.2,0)]),1.2,.55)
   const trunks=[
     ...trees.map(({at,s})=>({at,scale:[s*.5,s*1.1,s*.5],color:'#7a4a3a'})),
     ...firs.map(at=>{const s=2.4+rand()*2.6;return {at,scale:[s*.5,s*.6,s*.5],color:'#5d3a35'}}),
@@ -317,12 +346,13 @@ function planting(){
     new SphereGeometry(1,10,5).scale(1,.62,1).translate(0,.1,0),
     new SphereGeometry(.72,9,4).scale(1,.7,1).translate(0,.62,0),
     new SphereGeometry(.42,7,4).scale(1,.95,1).translate(0,1.04,0)]),(a,y)=>sin(a*2+y*7.5))
-  group.add(instanced(shrubGeo,gloss,scatter(380,{near:4,far:90,bank:5}).map(([x,y,z])=>{const s=.9+rand()*1.5;return {at:[x,y+s*.35,z],
+  group.add(instanced(shrubGeo,gloss,[...[...scatter(313,{near:4,far:90,bank:5}),...scatter(60,{near:3,far:60,bank:5,area:front})].map(at=>({at,s:.9+rand()*1.5})),
+    ...curbOf('shrub').map(({x,y,z,s})=>({at:[x,y,z],s}))].map(({at:[x,y,z],s})=>{return {at:[x,y+s*.35,z],
     scale:[s*1.3,s*.9,s*1.2],color:pick(['#5fd47a','#ff7ab0','#b98bff','#ffc44d','#4fd9d0','#ff8a5c'])}}),'Swirl shrubs'))
 
   // Giant flowers: a stem, a cupped head of petals and a bright centre.
-  const flowers=scatter(320,{near:3.5,far:75,bank:4}).map(at=>({at,s:.9+rand()*1.6,tilt:(rand()-.5)*.5,yaw:rand()*PI*2}))
-  const stemGeo=shade(new CylinderGeometry(.05,.07,1,5).translate(0,.5,0),1,.75)
+  const flowers=scatter(320,{near:3.5,far:75,bank:4,tall:true}).map(at=>({at,s:.9+rand()*1.6,tilt:(rand()-.5)*.5,yaw:rand()*PI*2}))
+  const stemGeo=shade(new CylinderGeometry(.05,.07,1,5,1,true).translate(0,.5,0),1,.75)
   const petals=[]
   for(let k=0;k<6;k++){
     const a=k*PI/3
@@ -332,7 +362,8 @@ function planting(){
   const centreGeo=shade(new IcosahedronGeometry(.2,0).scale(1,.6,1),1.2,.8)
   const headAt=({at:[x,y,z],s,tilt})=>[x+sin(tilt)*s*1.2,y+s*1.2,z]
   // Giant lollipop flowers on cream sticks, taller than a shopper.
-  const pops=scatter(140,{near:5,far:70,bank:4}).map(at=>({at,s:1+rand()*1.1,h:2.6+rand()*2.2,yaw:rand()*PI*2}))
+  const pops=[...scatter(103,{near:5,far:70,bank:4,tall:true}),...scatter(30,{near:4,far:60,bank:5,tall:true,area:front})].map(at=>({at,s:1+rand()*1.1,h:2.6+rand()*2.2,yaw:rand()*PI*2}))
+  pops.push(...curbOf('pop').map(({x,y,z,s})=>({at:[x,y,z],s,h:1.3+s*1.5,yaw:rand()*PI*2})))
   const popGeo=swirl(new SphereGeometry(1,20,8).rotateX(PI/2).scale(1,1,.17),(a,_y,r)=>sin(a*3+r*11),true)
   group.add(instanced(popGeo,gloss,pops.map(({at:[x,y,z],s,h,yaw})=>({at:[x,y+h,z],yaw,scale:[s,s,s],
     color:pick(['#ff4f8b','#ffcf3a','#7b6bff','#33d6c4','#ff7a3d','#c65bff'])})),'Lollipops'))
@@ -353,7 +384,7 @@ function planting(){
       caps.push({at:[u,y+s*1.25,v],scale:[s*1.25,s*.75,s*1.25],color:pick(['#ff4f5e','#ff7a3d','#c35cff'])})
     }
   }
-  group.add(instanced(shade(new CylinderGeometry(.22,.3,1,7).translate(0,.5,0),1,.7),mat,stalks,'Toadstool stalks'))
+  group.add(instanced(shade(new CylinderGeometry(.22,.3,1,7,1,true).translate(0,.5,0),1,.7),mat,stalks,'Toadstool stalks'))
   const capGeo=new SphereGeometry(.6,9,5,0,PI*2,0,PI/2)
   const dots=new Float32Array(capGeo.attributes.position.count*3)
   for(let i=0;i<capGeo.attributes.position.count;i++){
