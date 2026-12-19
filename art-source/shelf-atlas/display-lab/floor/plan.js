@@ -5,7 +5,8 @@ import { jawbox,hasStage } from './jawbox-site.js'
 import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
 export { exhibits }
-import { buildSite, stage } from './site.js'
+import { recordSite, stage } from './site.js'
+import { FLOOR_HALF_X, FLOOR_DEPTH_Z, STAFF_WALL_X, ATRIUM, STAFF_OPENINGS } from './envelope.js'
 import { dressFloor } from './stock.js'
 import { shelfAddress } from './department-signs.js'
 import { layout } from '../../../../game/data/layout/index.js'
@@ -104,20 +105,21 @@ export function buildFloor() {
   function solid(area, minX, maxX, minZ, maxZ, minY = 0, maxY = 18) {
     world.solids.push({ area, minX, maxX, minZ, maxZ, minY, maxY })
   }
-  solid('Front', -30,-2.15,-.5,.12)
-  solid('Front', 2.15,30,-.5,.12)
+  const [[frontLo,frontHi],[rearLo,rearHi]] = STAFF_OPENINGS
+  solid('Front', -FLOOR_HALF_X,-2.15,-.5,.12)
+  solid('Front', 2.15,FLOOR_HALF_X,-.5,.12)
   solid('Front', -2.15,2.15,-.5,.12,4.8,19)
-  solid('Rear', -30,30,46,46.5)
-  solid('Wall',30,30.4,0,46)
-  for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) solid('Staff wall',-30.15,-29.85,a,b)
+  solid('Rear', -FLOOR_HALF_X,FLOOR_HALF_X,FLOOR_DEPTH_Z,FLOOR_DEPTH_Z+.5)
+  solid('Wall',FLOOR_HALF_X,FLOOR_HALF_X+.4,0,FLOOR_DEPTH_Z)
+  for(const [a,b] of [[0,frontLo],[frontHi,rearLo],[rearHi,FLOOR_DEPTH_Z]]) solid('Staff wall',STAFF_WALL_X-.15,STAFF_WALL_X+.15,a,b)
   // Keep the rear opening on all three levels. The front opening
   // into the locker hall serves the Station alone.
-  solid('Wall',-30.15,-29.85,3,6.4,4.8,19)
-  for(const base of [0,STEP,attic])solid('Gallery header',-30.15,-29.85,39,42.4,base+3.2,base+STEP)
+  solid('Wall',STAFF_WALL_X-.15,STAFF_WALL_X+.15,frontLo,frontHi,4.8,19)
+  for(const base of [0,STEP,attic])solid('Gallery header',STAFF_WALL_X-.15,STAFF_WALL_X+.15,rearLo,rearHi,base+3.2,base+STEP)
   freightWalls(solid)
   solid('Wander Stage',stage.x-3.15,stage.x+3.15,stage.z-1.55,stage.z+1.55,0,4.63)
   const cases=[],art=[],accents=[],props=[]
-  buildSite({
+  const siteDraw=recordSite({
     prop:(id,x,y,z,w,h,d,ry=0)=>props.push({id,x,y,z,w,h,d,ry}),
     logo:(logo,x,y,z,ry,w,h)=>accents.push({logo,x,y,z,ry,w,h}),
     figure:(model,x,y,z,size,ry,stop)=>accents.push({model,x,y,z,size,ry,stop}),
@@ -140,7 +142,7 @@ export function buildFloor() {
       jawbox.y,jawbox.y+jawbox.height*jawbox.scale)
   }
 
-  for (const x of [-10.8,10.8]) for (const z of [6,12.6,19.4,26])
+  for (const x of [ATRIUM.minX,ATRIUM.maxX]) for (const z of [ATRIUM.minZ,12.6,19.4,ATRIUM.maxZ])
     solid('Column',x-.33,x+.33,z-.33,z+.33)
   solid('Pick up',-12.8,-4.9,0,1.09,0,2.5)
   solid('Stage',-17.35,-13.65,0,2.89,0,2.45)
@@ -168,23 +170,23 @@ export function buildFloor() {
   }
   solid('Ramp plinth',sideX-half,sideX+half,17.77,17.94,0,2.53)
   rail(1,-2,23.15,2,23.15)
-  for(const x of [-2,2])rail(1,x,25.75,x,26)
+  for(const x of [-2,2])rail(1,x,25.75,x,ATRIUM.maxZ)
   liftWalls(solid,STEP)
   for(const level of [1,2]){
-    if(level===2)rail(level,-10.8,6,-sideX-half+.1,6)
-    rail(level,level===1?-10.8:-sideX+half-.1,6,mouth.left-.1,6)
-    rail(level,mouth.right+.1,6,10.8,6)
+    if(level===2)rail(level,ATRIUM.minX,ATRIUM.minZ,-sideX-half+.1,ATRIUM.minZ)
+    rail(level,level===1?ATRIUM.minX:-sideX+half-.1,ATRIUM.minZ,mouth.left-.1,ATRIUM.minZ)
+    rail(level,mouth.right+.1,ATRIUM.minZ,ATRIUM.maxX,ATRIUM.minZ)
   }
-  rail(1,-10.8,26,-2,26)
-  rail(1,2,26,10.8,26)
-  rail(2,-10.8,26,10.8,26)
-  for (const x of [10.8,-10.8]) for (const level of [1,2]) rail(level,x,6,x,26)
+  rail(1,ATRIUM.minX,ATRIUM.maxZ,-2,ATRIUM.maxZ)
+  rail(1,2,ATRIUM.maxZ,ATRIUM.maxX,ATRIUM.maxZ)
+  rail(2,ATRIUM.minX,ATRIUM.maxZ,ATRIUM.maxX,ATRIUM.maxZ)
+  for (const x of [ATRIUM.maxX,ATRIUM.minX]) for (const level of [1,2]) rail(level,x,ATRIUM.minZ,x,ATRIUM.maxZ)
   for (const [level, floor] of anchors.entries()) {
     for (const [number,x,z,quarter,wall=false] of floor) {
       const id=String(number).padStart(2,'0')
       const {prims,opening}=sources.has(id)?{prims:sources.get(id)}:cabinet(stacks[number-25])
       const rear=Math.max(.5,...prims.filter(p=>p.kind!=='shadow').map(p=>-p.z+(p.d||0)*.5))
-      const back=wall?(x<0?29.85:30)-Math.abs(x):rear+.76
+      const back=wall?(x<0?FLOOR_HALF_X-.15:FLOOR_HALF_X)-Math.abs(x):rear+.76
       const bay={ id,title:titles[number-1],x,y:level*STEP,z,level,ry:quarter*Math.PI/2,prims,back,rear,wall,opening }
       shelfAddress(bay)
       bays.push(bay)
@@ -205,5 +207,5 @@ export function buildFloor() {
   }
   const dressing=dressFloor(bays,exhibits,solid,cases,art,accents,fitEnd)
   world.departments=bays.length
-  return {world,bays,rails,job,accents,props,...dressing}
+  return {world,bays,rails,job,accents,props,siteDraw,...dressing}
 }
