@@ -36,38 +36,35 @@ function stockFixture(t){
       status:code=>resolve({ok:code<400,status:code,blob:async()=>({})})})
   }))
   t.mock.method(console,'warn',()=>{})
+  // Two prints on one bay: one whose request drops, one that answers 404.
   const bay={x:0,z:0,id:'bay',far:[]}
-  const image={img:'display-lab/prints/38.webp',state:'none',locations:[bay],region:[0,0,1,1],side:[1,1,1],
-    mat:new T.MeshBasicMaterial(),billMat:new T.MeshBasicMaterial()}
+  const images=new Map(['dropped','missing'].map(id=>[id,{img:'display-lab/prints/'+id+'.webp',state:'none',locations:[bay],
+    region:[0,0,1,1],side:[1,1,1],mat:new T.MeshBasicMaterial(),billMat:new T.MeshBasicMaterial()}]))
   const scene=Object.assign(Object.create(LabScene.prototype),
-    {maxTex:512,range:10,loading:0,loadQueue:[],bays:[bay],images:new Map([['38',image]])})
+    {maxTex:512,range:10,loading:0,loadQueue:[],bays:[bay],images})
   // Walk away past the release range and back, as a floor round trip does.
   const revisit=async()=>{scene.update({x:40,z:0});await setImmediate();scene.update({x:0,z:0});await setImmediate()}
-  return {scene,image,requests,revisit}
+  const answer=(id,how)=>{const r=requests.findLast(r=>r.id===id+'.webp');how==='drop'?r.drop():r.status(how)}
+  const count=id=>requests.filter(r=>r.id===id+'.webp').length
+  return {scene,images,answer,count,revisit}
 }
 
-test('L1 M62: a dropped request is retried after a cooldown, at most 3 times; 4xx stays failed',{todo:'M62'},async t=>{
+test('L1 M62: a dropped request is retried after a cooldown; 4xx stays failed',{todo:'M62'},async t=>{
   let now=0
   t.mock.method(performance,'now',()=>now)
   t.mock.timers.enable({apis:['Date','setTimeout']})
-  const {scene,image,requests,revisit}=stockFixture(t)
+  const {scene,images,answer,count,revisit}=stockFixture(t)
   scene.update({x:0,z:0})
-  requests[0].drop()
+  answer('dropped','drop')
+  answer('missing',404)
   await setImmediate()
   now+=6000;t.mock.timers.tick(6000)
   await revisit()
-  assert.equal(requests.length,2,'retried after the 5 s cooldown')
-  requests[1].status(200)
+  assert.equal(count('dropped'),2,'retried after the 5 s cooldown')
+  assert.equal(count('missing'),1,'a missing file is permanent')
+  answer('dropped',200)
   await setImmediate()
-  assert.equal(image.state,'ready')
-  // A missing file is permanent.
-  const other=stockFixture(t)
-  other.scene.update({x:0,z:0})
-  other.requests[0].status(404)
-  await setImmediate()
-  now+=6000;t.mock.timers.tick(6000)
-  await other.revisit()
-  assert.equal(other.requests.length,1)
+  assert.equal(images.get('dropped').state,'ready')
 })
 
 // ---------- L2/L3 · figure packs and studies (floor/collectibles.js addCollectibles) ----------
