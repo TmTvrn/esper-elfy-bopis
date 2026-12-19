@@ -6,8 +6,8 @@ import { nameplate } from './nameplate.js'
 
 // Static casts can be picked up in Explore. Animated display props keep
 // running, and the separate pickup order still scans only printed packages.
-export function figureStudy(renderer,extras){
-  const aim=createAim(extras),preview=createPreview(renderer)
+export function figureStudy(renderer,extras,opaqueBacks=[]){
+  const aim=createAim(extras,opaqueBacks),preview=createPreview(renderer)
   const names=new Map()
   const places=new Map(extras.map(b=>[b.level+'/'+b.x+'/'+b.z,b.title]))
   for(const s of tour)places.set(s.key,s.name)

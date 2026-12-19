@@ -275,7 +275,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const chime=picnicSong({scene,track,bus,player,controls,cameras})
   if(!reduced)moving.push(glide,breathe,chime,dispatch)
   addMarbles(scene,plan.accents,track,moving)
-  const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
+  const study=cameras.fixed?null:figureStudy(renderer,plan.extras,scene.userData.opaqueBacks)
   const view=()=>cameras.fixed||(byId('start').hidden?cameras.active:cover)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'),view)
   figures.catch(e=>console.error('Wall artwork',e))

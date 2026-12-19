@@ -14,7 +14,7 @@ hooks.deregister()
 const box = (min, max) => ({ min: new Vector3(...min), max: new Vector3(...max) })
 const eyeAt = (x, y, z) => new Vector3(x, y, z)
 
-test('W0-3a today shelfScreens occludes E-W opaqueBacks but misses constant-x N-S opaqueBacks (d > w)', () => {
+test('W0-3a M58: shelfScreens occludes both E-W and constant-x N-S opaqueBacks without false culls', () => {
   const ewWall = { x: 0, y: 2, z: 10, w: 10, h: 4, d: 0.4 }
   const nsWall = { x: 0, y: 2, z: 10, w: 0.4, h: 4, d: 10 }
 
@@ -22,15 +22,8 @@ test('W0-3a today shelfScreens occludes E-W opaqueBacks but misses constant-x N-
   const ewEye = eyeAt(0, 1.6, 6)
   ew.prepare(ewEye)
   assert.equal(ew.hides(ewEye, box([-0.5, 0.5, 13], [0.5, 2.0, 14])), true)
+  assert.equal(ew.hides(ewEye, box([-0.5, 0.5, 7], [0.5, 2.0, 8])), false)
 
-  const ns = shelfScreens([], [nsWall])
-  const nsEye = eyeAt(-4, 1.6, 10)
-  ns.prepare(nsEye)
-  assert.equal(ns.hides(nsEye, box([3, 0.5, 9.5], [4, 2.0, 10.5])), false)
-})
-
-test('W0-3a M58: shelfScreens treats constant-x opaqueBacks (d > w) as N-S occluders without false culls', { todo: 'M58' }, () => {
-  const nsWall = { x: 0, y: 2, z: 10, w: 0.4, h: 4, d: 10 }
   const ns = shelfScreens([], [nsWall])
   const nsEye = eyeAt(-4, 1.6, 10)
   ns.prepare(nsEye)
@@ -92,9 +85,9 @@ const occludedSample = [
   'palm_sentinel', 'star_gloom', 'moss_hopper', 'glass_naut', 'bramble_kin',
 ]
 
-function buildOccludedAim() {
+function buildOccludedAim(opaqueBacks = []) {
   const { extras } = buildFloor()
-  const aim = createAim(extras)
+  const aim = createAim(extras, opaqueBacks)
   const geo = new BoxGeometry(0.4, 0.4, 0.4)
   const mat = new MeshBasicMaterial()
   const m4 = new Matrix4()
@@ -113,20 +106,16 @@ function buildOccludedAim() {
   return { aim, placements }
 }
 
-test('W0-3c today figure-aim picks all 10 sample figures straight through the Staff wall', () => {
-  const { aim } = buildOccludedAim()
-  let leaked = 0
+test('W0-3c M57: figure-aim rejects all 10 figures behind Staff wall or opaqueBacks while keeping same-side picks', () => {
+  const { aim } = buildOccludedAim([{ x: -29, y: 1.65, z: 16, w: 0.3, h: 3, d: 4 }])
   occludedSample.forEach((model, i) => {
-    const player = { x: -32, y: 0, z: 16 + i * 2, yaw: -Math.PI / 2, pitch: 0 }
-    if (aim.hit(player, 1.65, true)?.model === model) leaked++
+    const behindWall = { x: -32, y: 0, z: 16 + i * 2, yaw: -Math.PI / 2, pitch: 0 }
+    assert.equal(aim.hit(behindWall, 1.65, true)?.model, undefined, `${model} must not be pickable through Staff wall`)
   })
-  assert.equal(leaked, occludedSample.length)
-})
-
-test('W0-3c M57: figure-aim rejects all 10 sample figures occluded behind the Staff wall', { todo: 'M57' }, () => {
-  const { aim } = buildOccludedAim()
-  occludedSample.forEach((model, i) => {
-    const player = { x: -32, y: 0, z: 16 + i * 2, yaw: -Math.PI / 2, pitch: 0 }
-    assert.equal(aim.hit(player, 1.65, true)?.model, undefined, `${model} must not be pickable through Staff wall`)
-  })
+  // Same-side view at x = -29.5 (between Staff wall and figure at x = -28) still picks cleanly when unobstructed.
+  const clearEye = { x: -29.5, y: 0, z: 20, yaw: -Math.PI / 2, pitch: 0 }
+  assert.equal(aim.hit(clearEye, 1.65, true)?.model, 'hush_behind')
+  // OpaqueBack at x = -29 blocks a same-side pick at z = 16.
+  const behindOpaque = { x: -29.5, y: 0, z: 16, yaw: -Math.PI / 2, pitch: 0 }
+  assert.equal(aim.hit(behindOpaque, 1.65, true)?.model, undefined)
 })
