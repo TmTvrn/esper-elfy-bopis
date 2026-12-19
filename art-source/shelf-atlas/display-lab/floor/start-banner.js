@@ -12,12 +12,12 @@ export function initStartBanner({ job, destination, visitRoom, visitIndex, first
   document.title = 'BOPIS · The Wonder Wheel'
   document.querySelector('.brand').textContent = '✦  Esper Elfy   /   The Wonder Wheel'
   document.querySelector('.hero img').alt = 'Cosmic Sprout Night greenhouse kit'
-  document.querySelector('.hero b').textContent = '☾   ORDER #' + job.number
+  document.querySelector('.hero b').textContent = '✦   STORE TOUR'
   document.querySelector('.ticket strong').textContent = '☾  Cosmic Sprout'
   document.querySelector('.ticket small').textContent = job.number + '   /   Tumbo'
-  byId('headline').textContent = 'Last one in the Attic!'
-  byId('brief').textContent = 'Two ramps up. One moonlit greenhouse left. Race to Hatchwood on floor 03 for Tumbo’s Night kit, or try reserve R1. Bring it down to staging, then to pickup 03.'
-  document.querySelector('footer').innerHTML = '<span><b>WASD</b> Move</span><span><b>Mouse / Trackpad / IJKL</b> Look</span><span><b>Shift</b> Run</span><span><b>Z</b> Precision</span><span><b>E / Click</b> Scan</span><span><b>Tab</b> Directory</span><span><b>Esc</b> Pause</span>'
+  byId('headline').textContent = 'Welcome to Wonder Wheel'
+  byId('brief').textContent = 'Ride the Lantern Lift, try a toy demo or follow the music. Press Shift + Q to find a display.'
+  document.querySelector('footer').innerHTML = '<span><b>WASD</b> Move</span><span><b>Mouse / Trackpad / IJKL</b> Look</span><span><b>Shift</b> Run</span><span><b>Z</b> Precision</span><span><b>E / Click</b> Interact</span><span><b>Tab</b> Directory</span><span><b>Esc</b> Pause</span>'
 
   const links = document.createElement('nav')
   const rallyLink = document.createElement('a')
@@ -93,6 +93,9 @@ export function initStartBanner({ job, destination, visitRoom, visitIndex, first
   if (firstStop >= 0) describeStop(firstStop)
 
   touchIntro({ destination, room: visitRoom, rally: firstStop >= 0 })
+  // Only the archived pickup regression test requests this fixture.
+  const params = new URLSearchParams(location.search)
+  if (params.get('qa') !== '1' || !params.has('pickupTest')) return { scenePhoto, describeStop }
   const trial = document.createElement('button')
   trial.id = 'pickup-start'
   trial.dataset.mode = 'pickup'

@@ -13,10 +13,10 @@ export function touchIntro({destination,room,rally}){
     brief.textContent=rally?
       'Choose Explore store. Tap Toys to advance on your stamp rally. '+hint:
       'Choose Explore store. '+hint
-  }else brief.textContent='Explore three floors of toys or race for Tumbo’s last greenhouse. '+hint
+  }else brief.textContent='Explore three floors of toys at your own pace. '+hint
   const note=start.querySelector('footer')
   note.id='touch-guide'
-  note.textContent='Explore store works by touch. Orders and pickups need a keyboard.'
+  note.textContent='Tap Guide to find toys and free demos by touch.'
   start.querySelector('.actions').before(note)
   document.getElementById('browse').setAttribute('aria-describedby',note.id)
   const link=document.createElement('link')

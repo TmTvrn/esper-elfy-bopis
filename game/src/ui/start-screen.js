@@ -1,5 +1,4 @@
 const byId = id => document.getElementById(id);
-const seconds = n => n.toFixed(1) + 's';
 
 function setupViewControls(pointer, bus) {
   const hint = byId('mouse-help'), full = byId('fullscreen');
@@ -49,17 +48,16 @@ export class StartScreen {
     this.brief = byId('brief');
     this.begin = byId('begin');
     this.browse = byId('browse');
-    this.option = byId('option');
     this.modes = [...element.querySelectorAll('button[data-mode]')];
     this.intro = [this.heading.textContent, this.brief.textContent];
     this.home();
     const play = mode => {
       this.running = true;
-      if (mode !== 'resume') bus.emit('start', { mode, practice: !!byId('relaxed')?.checked });
+      if (mode !== 'resume') bus.emit('start', { mode });
       pointer.capture();
       audio.unlock();
     };
-    this.begin.onclick = () => play(this.running ? 'resume' : 'order');
+    this.begin.onclick = () => { if (this.running) play('resume'); };
     for (const button of this.modes) button.onclick = () => play(button.dataset.mode);
     this.browse.onclick = () => {
       if (this.running) this.home();
@@ -68,43 +66,29 @@ export class StartScreen {
     this._cleanups.push(bus.on('control:active', active => {
       if (!active && this.running) {
         this.heading.textContent = 'Paused';
-        this.brief.textContent = 'Resume to continue from here. Ending this run clears your progress.';
-        this.begin.textContent = 'Resume';
-        this.browse.textContent = 'End run';
-        this.option.hidden = true;
+        this.brief.textContent = 'Resume to continue from here. Ending this visit clears your progress.';
+        this.begin.hidden = false;
+        this.browse.textContent = 'End visit';
         for (const button of this.modes) button.hidden = true;
       }
       this.setHidden(active);
-      if (!active) this.begin.focus();
+      if (!active) (this.running ? this.begin : this.browse).focus();
     }));
     this._cleanups.push(bus.on('session:complete', ({ title, summary }) => {
       this.home();
       pointer.release();
       this.heading.textContent = title;
       this.brief.textContent = summary;
-      this.begin.focus();
-    }));
-    this._cleanups.push(bus.on('delivered', order => {
-      this.home();
-      pointer.release();
-      this.heading.textContent = 'Delivered to Tumbo!';
-      const route = order.shopperWon ? 'Stockroom save' : 'Shelf pick';
-      const time = order.pickupElapsed;
-      const score = order.pickupSeconds === Infinity ? 'Practice' :
-        seconds(order.elapsed) + ' total · ' + seconds(time) + ' curbside · ' + (time > order.pickupSeconds ? 'Late' : 'On time');
-      this.brief.textContent = route + ' · ' + order.mistakes + ' wrong scans. ' + score;
-      this.begin.textContent = 'Play again';
-      this.begin.focus();
+      this.browse.focus();
     }));
   }
 
   home() {
     this.running = false;
     [this.heading.textContent, this.brief.textContent] = this.intro;
-    this.begin.disabled = false;
-    this.begin.textContent = 'Start order';
+    this.begin.hidden = true;
+    this.browse.disabled = false;
     this.browse.textContent = 'Explore store';
-    this.option.hidden = false;
     for (const button of this.modes) button.hidden = false;
     this.setHidden(false);
   }

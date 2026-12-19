@@ -12,7 +12,7 @@ Combine a floor and a category, or search for an exact price like **$2**. Tap a 
 
 The guide shows each product once, with the price, stock left and how many you’re carrying. **In basket** filters to your picks. Choose **Star Post** or **Snack Express** to visit a register and confirm payment at the till. **Q** still takes a full basket to Star Post. Reopen the guide and choose **Return** to resume your original walk. Closing the guide with **×** or **Escape** leaves you in the current aisle.
 
-**On a phone, choose Explore store.** Use the pad to walk and drag anywhere on the scene to aim. You can do both at once. Tap the gold button to inspect a toy, run a demo or pick an item. The arrows turn a figure and **Put back** closes the card. **Toys** advances to the next display, **Tour** visits the next stop, and **Cart** lowers your view. **Pause** lets you resume or leave. The two order modes need a keyboard.
+**On a phone, choose Explore store.** Use the pad to walk and drag anywhere on the scene to aim. You can do both at once. Tap the gold button to inspect a toy, run a demo or pick an item. The arrows turn a figure and **Put back** closes the card. **Toys** advances to the next display, **Tour** visits the next stop, and **Cart** lowers your view. **Pause** lets you resume or leave.
 
 Tap **Checkout** then **Snacks** for the mixed shelf. **Undo** puts the latest pick back. With items in your basket, **Register** takes you to Star Post. Tap **Pay** to spend play money, then tap the page number to flip through a long receipt. **Keep shopping** resets the stock. With an empty basket, tap **Lift**, walk through the doors and choose **Station**, **Loop** or **Attic**. The freight car has the same floor buttons.
 
@@ -94,7 +94,7 @@ The car measures 3.1 × 2.8 m inside with a 2.4 m clear doorway. The freight car
 
 **[Pickup room study](staging/index.html)** pairs a read-only employee handheld with the holding aisle. Open the file directly to compare dry, mixed and oversize orders. [Scope and field evidence](PICKUP.md#pickup-room-study)
 
-**[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
+**[Three-stop pickup](PICKUP.md)** is an archived regression scenario. The playable menu offers Explore only. The test runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
 
 **Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 38 walls. **9** tours 14 islands. **G** tours 160 displays, including the backs of the gondolas, the claw machine and the storybook. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. Visits also work without the local [scene library](../README.md#storage). If a scene is missing, the menu keeps its order artwork and H reports the missing scene number. **E**, **Space** or click inspects a package or a Save Sparky figure. Turn a figure with **,** and **.**. Move or repeat the inspection key to put it back.
 
@@ -141,7 +141,7 @@ To compare sightlines, add `&eye=cart` to a named `?shot=` link. This lowers the
 
 **F** rides the train. **E** rings Ollo near the entrance. **C** changes eye height, **B** compares turning fronts with solid cartons, and **V** checks grayscale. Mounted artwork stays on its physical support.
 
-**Start order** races a shopper up to aisle 23 in the Attic. Scan the last [Cosmic Sprout Night kit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) within 44 seconds or pick a spare from R1. Follow the gold trail down to staging and [Tumbo at pickup 03](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=pickup). The directory leaves the race clock running. Practice removes the shopper and timers. Travel shortcuts and shelf inspection are exclusive to Explore.
+**Archived order prototype** · The employee scenario is parked during Explore development. It races a shopper up to aisle 23 in the Attic. Scan the last [Cosmic Sprout Night kit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) within 44 seconds or pick a spare from R1. Follow the gold trail down to staging and [Tumbo at pickup 03](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=pickup). The directory leaves the race clock running. Practice removes the shopper and timers. Travel shortcuts and shelf inspection are exclusive to Explore.
 
 **Controls** · WASD to move, Shift to run, Z for fine movement and aim. Move the mouse to look freely, pan with two fingers or use IJKL. For continuous rotation open the floor directly in Chrome. Use Full screen or Enter and press P to retry mouse capture. When capture is blocked, moving outside the window stops the camera. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
 

@@ -2,10 +2,10 @@
    display clear for the merchandise, with a single action just below it. */
 #start #brief { margin-bottom:.6em }
 #start #touch-guide { color:var(--mint); font-size:14px; font-weight:650; margin:0 0 1.1em; max-width:42ch; justify-content:start; text-wrap:pretty }
-#start:has(#option[hidden]) #touch-guide { display:none }
-#start:not(:has(#option[hidden])) #browse { order:-1; color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
-#start:has(#option[hidden]) #begin { color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
-#start:has(#option[hidden]) #browse { color:var(--paper); background:var(--ink); box-shadow:none }
+#start:has(#begin:not([hidden])) #touch-guide { display:none }
+#start #begin[hidden] + #browse { order:-1; color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
+#start #begin:not([hidden]) { color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
+#start #begin:not([hidden]) + #browse { color:var(--paper); background:var(--ink); box-shadow:none }
 #start #fullscreen { min-height:44px }
 body.touch-visit {
   --edge:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -88,7 +88,6 @@ body.touch-visit {
   #start p { font-size:14px; margin:.45em 0 1em }
   #start #touch-guide { font-size:13px; margin-bottom:.8em }
   #start .actions button,#start #pickup-start { min-height:44px; padding:0 14px }
-  #start #option { margin-top:1em }
   #start #fullscreen { top:8px; right:8px }
   .touch-visit #study.open article {
     width:min(94vw,610px); display:grid; align-items:center; grid-template-columns:min(43vw,66dvh) 1fr;

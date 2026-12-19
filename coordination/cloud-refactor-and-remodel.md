@@ -1,6 +1,8 @@
 # Wonder Wheel • Cloud Neon and Cloud Claude director handoff
 
-Steven’s next assignment for both directors. Start from the latest private `origin/main` containing `28cfdcf9` and this brief. Record the actual shared SHA. **First review together, then refactor together, then build and walk the redesigned store.** Finish with a playable rough floor covering the whole store. Final toy modeling can continue after the blockout.
+**Superseded by [the Explore-only direction](../docs/plans/phase2-redesign-index.md#direction-from-steven).** The employee order and pickup modes are parked. Use shopper visits and checkout for walkthroughs.
+
+Steven’s earlier assignment for both directors. Start from the latest private `origin/main` containing `28cfdcf9` and this brief. Record the actual shared SHA. **First review together, then refactor together, then build and walk the redesigned store.** Finish with a playable rough floor covering the whole store. Final toy modeling can continue after the blockout.
 
 ## Start together
 
@@ -36,7 +38,7 @@ Assign one writer per shared file and a reviewer from the other team. Land chara
 ### Refactor checkpoint
 
 * Start with the [performance diagnosis](../docs/plans/explore-performance-overhaul.md), [Star Post diagnosis](../docs/plans/starpost-price-selection-diagnosis.md) and [fix blueprint](../docs/plans/starpost-27-fix-blueprint.md). Verify findings against current code. Record known failures separately from regressions.
-* From `game/`, run `npm ci`, `npm run check:repo` and `npm run verify`. Update these instructions if paths move. Smoke-test private Explore separately. Verify navigation, a complete pickup order, correct price selection beside adjacent packs, lift and ramp travel, restart, and return visits. Check for missing files, stale links, console errors and LFS pointers served as images.
+* From `game/`, run `npm ci`, `npm run check:repo` and `npm run verify`. Update these instructions if paths move. Smoke-test private Explore separately. Verify navigation, a complete Explore visit, correct price selection beside adjacent packs, lift and ramp travel, restart, and return visits. Check for missing files, stale links, console errors and LFS pointers served as images.
 * Replay the same Station → dense shelf → Star Post → return walk cold and warm. Record device, browser, backend, resolution, pixel ratio, route, sample duration, median FPS, p95 frame time, stalls, draw calls, visible triangles, transferred bytes and memory estimates. Compare identical conditions. Name unmeasured values and reserve target-device checks for actual hardware.
 * Both directors review the integrated commit, record results and agree on budgets for frame time, loading, memory and traffic. Resolve blocking regressions and document deferred items. **Merge the verified refactor before starting layout edits.** Record the accepted SHA and branch the remodel from it.
 
@@ -54,4 +56,4 @@ Read the [floor revisions](../docs/bopis-floor-plan-revisions.md), [two scaled a
 
 Run both directions at shopper and cart eye heights. Test full cart turns, passing a stopped group, crossing queues, dead ends, lift exits, ramps, blocked sightlines and repeated trips. Compare peak and quiet traffic against baseline using the same routes and seeds. Report travel time, stalls, conflicts, unreachable picks, minimum clearances and wrong-item selections. Fix traps, broken orders and queue blockages before expanding. Repeat the Phase 1 checks on the finished blockout.
 
-Deliver a reviewable branch and launch instructions, a scaled map per floor with route overlays, the placement and replacement inventory, before and after captures from matching viewpoints, measured performance and traffic results, and a short list of decisions still needed from Steven. Show the quickest pickup run and the most scenic customer walk. Identify rough proxies and remaining art work. Keep a rollback point for each integrated phase.
+Deliver a reviewable branch and launch instructions, a scaled map per floor with route overlays, the placement and replacement inventory, before and after captures from matching viewpoints, measured performance and traffic results, and a short list of decisions still needed from Steven. Show the shortest shopper route to checkout and the most scenic customer walk. Identify rough proxies and remaining art work. Keep a rollback point for each integrated phase.

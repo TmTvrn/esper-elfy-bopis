@@ -96,7 +96,7 @@ async function figures(){
   }
 }
 async function pickup(){
-  const page=await open(false)
+  const page=await open(false,'&pickupTest')
   const state=()=>page.evaluate(()=>window.floorQA.state())
   async function key(input,expected){
     const start=performance.now()
