@@ -345,3 +345,19 @@ Both directors accept part 1 with these seven amendments folded in:
 **#38** is confirmed clean by both pair 8 reviewers. The Claude review flagged the `verifyMaster` current-pin bug, which must be fixed before reuse. **Neon A4** scope: two files (vendor-art `MANIFEST.json` 81 rows; `surfaces/MANIFEST.json` 97 output fields). `FINAL_MANIFEST.json` is untouched. For Claude A4, `deliverables.py:262-268` must parse pointer oids.
 
 **Wave 0 starts on the agreed part-1 items** (tests and gates only, no behaviour change), on `refactor/wave-0` from `main@91bad73c`. Each writer uses its own branch `<team>/w0-mNN` and the integration lead merges them. Neon writes M01. Claude writes M02, M03, M04, M05 and M39, with cross-team review. Part 2's wave-0 items (N9-02, N9-03, N9-06 and the p4/p7 tests) join when part 2 locks.
+
+## 6. Scope change: Explore only (decision 8)
+
+Steven set the BOPIS employee slice aside. These rows become **defer (decision 8)**:
+- **M11:** the order 4472 racing shopper.
+- **M21:** the `game/src/app/loop.js` move.
+- **M26:** the `pickSite` split from the public stations.
+- **M49:** the 4472 meanings, parked.
+
+These rows stay **in scope**, because Explore runs them:
+- **M08:** `CollisionWorld`, shared with Explore.
+- **M12** and **M52:** Explore's `run.js` falling back to public layout data.
+- **M13:** `floorPlanner`.
+- **M15:** `fits/render.html`.
+
+The public `game/` must still build and pass its tests, with no new work there. Wave-0 gates M02–M05 and M39 are unaffected. M39's smoke targets Explore, and the public game checks are reduced to "still passes".
