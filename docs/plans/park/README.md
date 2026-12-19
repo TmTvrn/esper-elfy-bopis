@@ -1,6 +1,6 @@
 # Wonder Wheel · The mountain comes inside
 
-[Scene gallery](gallery.md) · [The sixth boat](show.md) · [First review decisions](review.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)
+[Scene gallery](gallery.md) · [The sixth boat](show.md) · [Review decisions](review.md) · [Orbit survey](orbit-survey.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)
 
 **Explore · second review draft.** A parent can walk straight to a register or take the lift. A child who follows the water finds an entire world hidden under the mountain. The same clue works from both paths.
 
@@ -12,7 +12,7 @@ Five pink boats slip off a tilted track. In the nearest crescent one gilded bert
 
 ![Arrival plan with customer crossing, Luna Line and south bend in front of Starfall](arrival.svg)
 
-Look southeast from Luna Line to see the boats cross the stream. Turn back toward the entrance and the summit fills the sky. Pull the planting forward to the curb islands. Leave the crossing, pickup lanes, driver sight triangles, accessible spaces and staff path clear. Give the lettering a dark treeline behind it. The first painting puts both attractions side by side. The plan gives each its own reveal.
+Look southeast from the brass mark just inside the Luna deck at (1.50, −32.00). The boats cross the stream. A few metres farther on, the moored gondola hides them. Shift the tall flower on the east lawn 6 m east to open up the view. Turn back toward the entrance and the summit fills the sky. Pull the planting forward to the curb islands. Leave the crossing, pickup lanes, driver sight triangles, accessible spaces and staff path clear. Give the lettering a dark treeline behind it. The first painting puts both attractions side by side. The plan gives each its own reveal.
 
 ![Tidekeeper lifting a single pink vessel under the inhabited crown](tidekeeper.png)
 

@@ -80,7 +80,7 @@ button.active,.tabs [aria-pressed=true]{background:#a8efd5;color:#171633}
 <div class="filters"><button data-tab="Stock">Stock</button><button data-tab="Bays">Bays</button><button data-tab="Studies">Studies</button><button class="aux" id="all">All zones</button><button class="aux" id="moves">Floor changes</button></div>
 <div id="count" aria-live="polite"></div><div id="list"></div></div></aside></div>
 <div id="drawings" hidden>
-<section><h2>The south bend</h2>%%ARRIVAL%%<p>The eastern cliffs hid the earlier orbit. At the south bend, the high end of the ellipse lifts the boats out of the stream. Visitors at Luna Line turn north to see the entrance.</p><button data-art="Arrival">See the crossing</button></section>
+<section><h2>The south bend</h2>%%ARRIVAL%%<p>The eastern cliffs hid the earlier orbit. At the south bend, the high end of the ellipse lifts the boats out of the stream. Look southeast just inside the Luna deck. The gondola hides the boats farther along. Turn north to see the entrance.</p><button data-art="Arrival">See the crossing</button></section>
 <section><h2>The uphill well</h2>%%WELL%%<p>Watch the light travel behind five shells. Approach the dry kit from the right, then turn east toward the spring. Find the vinyl editions on the Loop.</p><button data-art="S3">See Goo Falls</button></section>
 </div>
 <footer><span>204 products &nbsp; · &nbsp; 47 bays &nbsp; · &nbsp; 237 research families &nbsp; · &nbsp; Concept art and spatial studies</span><a href="https://github.com/TmTvrn/esper-elfy-bopis/pull/43">Review on GitHub →</a></footer>
