@@ -1,7 +1,6 @@
-// W0-6 characterization (Neon N7-03, fix row M63). While #visitor-help is
-// open, its capture-phase window keydown handler calls preventDefault for
-// PageUp/PageDown but never stopPropagation, and other keys (E, Q, Backspace,
-// Escape) close the panel and then continue to the floor's own handlers.
+// W0-6 (Neon N7-03, fixed by M63). While #visitor-help is open, its
+// capture-phase window keydown handler stops PageUp/PageDown and the keys
+// that dismiss it (E, Q, Backspace, Escape) from reaching the floor.
 // A minimal DOM stub models the capture → target → bubble path that matters.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -73,26 +72,7 @@ test('W0-6: / opens help and, currently, also reaches the floor',()=>{
   assert.deepEqual(floor,['Slash'])
 })
 
-test('W0-6: current behaviour, PageDown, E and Escape reach window listeners while help is open (N7-03)',()=>{
-  const {floor,panel,open}=setup()
-  open()
-  floor.length=0
-  const page=window.key({code:'PageDown',key:'PageDown'})
-  assert.equal(page.prevented,true)
-  assert.equal(page.stopped,false)
-  const inspect=window.key({code:'KeyE',key:'e'})
-  assert.equal(inspect.stopped,false)
-  assert.equal(panel.hidden,true) // E closed help on its way through
-  open()
-  assert.equal(panel.hidden,false)
-  floor.length=0
-  const escape=window.key({code:'Escape',key:'Escape'})
-  assert.equal(escape.stopped,false)
-  assert.equal(panel.hidden,true)
-  assert.deepEqual(floor,['Escape'])
-})
-
-test('W0-6: help swallows PageDown and dismissal keys; Escape only closes help',{todo:'M63'},()=>{
+test('W0-6: help swallows PageDown and dismissal keys; Escape only closes help',()=>{
   const {floor,panel,open}=setup()
   open()
   floor.length=0

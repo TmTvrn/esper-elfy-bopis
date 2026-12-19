@@ -642,7 +642,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(code==='BracketLeft') visit((current||1)-1)
       if(code==='BracketRight') visit(current+1)
       if(/^Digit[1-3]$/.test(code)) landing(+code.at(-1)-1)
-      if(code==='KeyC'){
+      if(code==='KeyC'&&cameras.active===cameras.eyes){
         const y=cameras.eyes.position.y,next=y===eyeHeight?cartEye:eyeHeight
         shop.eyeChange(y,next)
         cameras.eyes.position.y=next
