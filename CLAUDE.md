@@ -4,6 +4,8 @@ Open [the design guide](docs/index.html) directly in a browser. The four local p
 
 ## Working together
 
+- Start with the [team work queue](coordination/README.md#find-work). Claim a scoped issue before work and leave evidence, blockers and review requests there.
+
 - Read [team roles and models](docs/production.html#team) and the [cloud handoff](docs/production.html#handoff). Check the latest [Wonder Wheel discussion](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and the assigned branch before starting. See the [Sculta trial](docs/production.html#cloud) for the tested Blender route.
 - Keep sources and license records separate from runtime exports. Check the [NVIDIA inventory](NVIDIA-inventory.md) before using placeholders. Keep bulk source packages outside Git. Large art files use Git LFS.
 - Review at cart height in color and grayscale. The existing gray layout is a baseline. See [art direction](docs/art.html) before defining new departments.
