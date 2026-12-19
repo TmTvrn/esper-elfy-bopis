@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <defs>
+    <pattern id="gB" width="22.4" height="22.4" patternUnits="userSpaceOnUse">
+      <path d="M 22.4 0 L 0 0 0 22.4" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="1240" height="600" fill="#0f172a"/>
+  <rect x="16" y="16" width="1208" height="568" rx="10" fill="#111c33" stroke="#6366f1" stroke-width="1.8"/>
+
+  <text x="36" y="46" fill="#a5b4fc" font-size="18.5" font-weight="700">PLAN B — "THE STAR-HUB CONSTELLATION" · 3 Levels × 60 m × 46 m</text>
+  <text x="36" y="66" fill="#94a3b8" font-size="12">Scale: 1 m = 5.6 px. Octagonal Wonder Wheel Sanctuary + Radial 3.6–4.4 m Sculpted Portals + Outer 3.2 m Discovery Bridges + Twin Atrium Lifts + Dedicated 2.8 m SW BOPIS Express Ring.</text>
+
+  <!-- ==================== LEVEL 0: STATION ==================== -->
+  <g transform="translate(36,84)">
+    <rect width="368" height="378" rx="8" fill="#0b1324" stroke="#334155"/>
+    <text x="14" y="22" fill="#f8fafc" font-size="13" font-weight="700">▲ LEVEL 0 · STATION HUB (y = 0.0 m)</text>
+    <text x="14" y="37" fill="#94a3b8" font-size="10">Sanctuary Hub · SW BOPIS Ring · W1 Cold Snap · W2 Rides · W3 Basalt/Goo</text>
+
+    <g transform="translate(16,48)">
+      <rect width="336" height="258" fill="url(#gB)" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Dedicated 2.8m SW BOPIS Express Ring -->
+      <rect x="2" y="3" width="18" height="145" fill="#10b981" fill-opacity="0.34" stroke="#34d399" stroke-width="1.2"/>
+      <text x="11" y="78" fill="#ecfdf5" font-size="7" font-weight="700" text-anchor="middle" transform="rotate(-90 11 78)">BOPIS RING 2.8m</text>
+
+      <!-- BOPIS 3-Stop Pocket -->
+      <rect x="22" y="62" width="54" height="86" fill="#065f46" fill-opacity="0.3" stroke="#34d399"/>
+      <text x="49" y="100" fill="#a7f3d0" font-size="7.5" font-weight="700" text-anchor="middle">3-Stop</text>
+      <text x="49" y="111" fill="#6ee7b7" font-size="6.6" text-anchor="middle">Pickup Pod</text>
+
+      <!-- Star Post 50-Vendor Pavilion -->
+      <rect x="22" y="4" width="68" height="54" fill="#b45309" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="56" y="27" fill="#fef3c7" font-size="7.6" font-weight="700" text-anchor="middle">Star Post</text>
+      <text x="56" y="38" fill="#fde68a" font-size="6.8" text-anchor="middle">50-Vendor</text>
+      <text x="56" y="48" fill="#fcd34d" font-size="6.4" text-anchor="middle">Pavilion ≤4d</text>
+
+      <!-- Snack Express SE -->
+      <rect x="210" y="3" width="64" height="28" fill="#7c2d12" fill-opacity="0.45" stroke="#fb923c"/>
+      <text x="242" y="19" fill="#fed7aa" font-size="7.2" font-weight="700" text-anchor="middle">Snack Exp SE</text>
+
+      <!-- Octagonal Wonder Sanctuary Hub -->
+      <polygon points="118,24 218,24 244,50 244,142 218,162 118,162 92,142 92,50" fill="#312e81" fill-opacity="0.3" stroke="#818cf8" stroke-width="2"/>
+      <circle cx="168" cy="110" r="24" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="168" y="113" fill="#fef08a" font-size="8" font-weight="700" text-anchor="middle">WHEEL</text>
+      <text x="168" y="64" fill="#c7d2fe" font-size="7" font-weight="700" text-anchor="middle">Ollo (0, 11.2)</text>
+
+      <!-- Twin Atrium Lifts (±6.35, 7.42) -->
+      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">E</text>
+      <rect x="125" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="131.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+
+      <!-- W1 Cold Snap & Meltwater World -->
+      <rect x="248" y="36" width="86" height="122" fill="#0369a1" fill-opacity="0.34" stroke="#38bdf8"/>
+      <text x="291" y="92" fill="#e0f2fe" font-size="8" font-weight="700" text-anchor="middle">W1 Cold Snap</text>
+      <text x="291" y="104" fill="#bae6fd" font-size="6.8" text-anchor="middle">&amp; Meltwater</text>
+
+      <!-- W2 Sky-Track Ride-On Arena -->
+      <rect x="190" y="164" width="144" height="92" fill="#1e3a8a" fill-opacity="0.36" stroke="#60a5fa"/>
+      <ellipse cx="262" cy="216" rx="44" ry="22" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5,2"/>
+      <text x="262" y="214" fill="#dbeafe" font-size="7.8" font-weight="700" text-anchor="middle">W2 Sky-Track Arena</text>
+      <text x="262" y="225" fill="#93c5fd" font-size="6.6" text-anchor="middle">Zoomkin · Veyr · Glide</text>
+
+      <!-- W3 Basalt Workshop + Goo World -->
+      <rect x="22" y="164" width="164" height="92" fill="#78350f" fill-opacity="0.34" stroke="#f59e0b"/>
+      <text x="104" y="206" fill="#fef3c7" font-size="8" font-weight="700" text-anchor="middle">W3 Basalt Workshop &amp; Goo</text>
+      <text x="104" y="218" fill="#fde68a" font-size="6.8" text-anchor="middle">Level seams → Riftwick / Gunkworks</text>
+
+      <!-- Thick radial portal baffle piers (amber) -->
+      <rect x="242" y="36" width="6" height="42" fill="#f59e0b"/>
+      <rect x="242" y="114" width="6" height="44" fill="#f59e0b"/>
+      <rect x="228" y="158" width="56" height="6" fill="#f59e0b"/>
+      <rect x="58" y="158" width="56" height="6" fill="#f59e0b"/>
+      <rect x="74" y="64" width="6" height="50" fill="#f59e0b"/>
+
+      <!-- Outer Discovery Bridges (violet arrows) -->
+      <rect x="296" y="155" width="18" height="12" fill="#818cf8" stroke="#fff"/>
+      <rect x="182" y="210" width="14" height="18" fill="#818cf8" stroke="#fff"/>
+    </g>
+
+    <text x="14" y="324" fill="#a5b4fc" font-size="9.5">• 3-Stop Dry Pickup: 74 m (22.8 s, 3 decisions — fastest!)</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Twin Atrium Lifts [E]/[W] at (±6.35, 7.42) flank Hub</text>
+    <text x="14" y="354" fill="#fde68a" font-size="9.5">• Thick 6.5–12 m portal piers give strongest #12 occlusion</text>
+    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Outer 3.2 m Discovery Bridges (purple) link worlds</text>
+  </g>
+
+  <!-- ==================== LEVEL 1: THE LOOP ==================== -->
+  <g transform="translate(436,84)">
+    <rect width="368" height="378" rx="8" fill="#0b1324" stroke="#334155"/>
+    <text x="14" y="22" fill="#f8fafc" font-size="13" font-weight="700">● LEVEL 1 · LOOP HUB (y = 5.4 m)</text>
+    <text x="14" y="37" fill="#94a3b8" font-size="10">Food Balcony · W4 Heroes/Clockwork · W5 Games/Music · W6 Split Grins</text>
+
+    <g transform="translate(16,48)">
+      <rect width="336" height="258" fill="url(#gB)" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Food Row Balcony -->
+      <rect x="208" y="2" width="84" height="30" fill="#9a3412" fill-opacity="0.5" stroke="#fb923c"/>
+      <text x="250" y="15" fill="#ffedd5" font-size="7.2" font-weight="700" text-anchor="middle">Food Row Balcony</text>
+      <text x="250" y="25" fill="#fed7aa" font-size="6.4" text-anchor="middle">Sprout→Melt→Pour</text>
+
+      <rect x="44" y="2" width="84" height="30" fill="#7c2d12" fill-opacity="0.4" stroke="#fb923c"/>
+      <text x="86" y="15" fill="#ffedd5" font-size="7.2" font-weight="700" text-anchor="middle">Moonmilk + Family WC</text>
+      <text x="86" y="25" fill="#fed7aa" font-size="6.4" text-anchor="middle">2.6m pass lane</text>
+
+      <!-- Octagonal Atrium Void -->
+      <polygon points="118,34 218,34 242,58 242,140 218,158 118,158 94,140 94,58" fill="#020617" stroke="#818cf8" stroke-width="2.4"/>
+      <text x="168" y="92" fill="#a5b4fc" font-size="8.5" font-weight="700" text-anchor="middle">ATRIUM HUB</text>
+      <text x="168" y="104" fill="#818cf8" font-size="7" text-anchor="middle">Solid parapets +</text>
+      <text x="168" y="115" fill="#818cf8" font-size="7" text-anchor="middle">radial portals</text>
+
+      <!-- Twin Lifts -->
+      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">E</text>
+      <rect x="125" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="131.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+
+      <!-- W4 East -->
+      <rect x="246" y="36" width="88" height="220" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
+      <text x="290" y="138" fill="#dbeafe" font-size="8" font-weight="700" text-anchor="middle">W4 Hero Hall</text>
+      <text x="290" y="150" fill="#93c5fd" font-size="7" text-anchor="middle">&amp; Clockwork</text>
+      <text x="290" y="162" fill="#93c5fd" font-size="6.8" text-anchor="middle">Vinyl Vault</text>
+
+      <!-- W5 West-Front -->
+      <rect x="2" y="36" width="88" height="108" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
+      <text x="46" y="86" fill="#dbeafe" font-size="8" font-weight="700" text-anchor="middle">W5 Games &amp;</text>
+      <text x="46" y="98" fill="#93c5fd" font-size="7" text-anchor="middle">Patchbay</text>
+
+      <!-- W6 NW-Rear Split Grins -->
+      <rect x="2" y="148" width="240" height="108" fill="#581c87" fill-opacity="0.44" stroke="#e879f9"/>
+      <text x="122" y="202" fill="#f5d0fe" font-size="8.2" font-weight="700" text-anchor="middle">W6 Split Grins Zipper-Arch, Cabinet 13 &amp; Jawbox</text>
+      <text x="122" y="215" fill="#f0abfc" font-size="7" text-anchor="middle">12 m nocturnal baffle · Abyss Club Gallery portal</text>
+
+      <!-- Baffles -->
+      <rect x="242" y="104" width="6" height="44" fill="#f59e0b"/>
+      <rect x="88" y="36" width="6" height="44" fill="#f59e0b"/>
+      <rect x="44" y="146" width="68" height="6" fill="#f59e0b"/>
+    </g>
+
+    <text x="14" y="324" fill="#a5b4fc" font-size="9.5">• Each world sits behind an isolated 1.8 m portal vestibule</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Max 1.5 biomes ever in frustum (≤180–200 draws!)</text>
+    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Instant hub return to Twin Lifts from every portal</text>
+    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Lowest cognitive decision count (8 hub choices total)</text>
+  </g>
+
+  <!-- ==================== LEVEL 2: THE ATTIC ==================== -->
+  <g transform="translate(836,84)">
+    <rect width="368" height="378" rx="8" fill="#0b1324" stroke="#334155"/>
+    <text x="14" y="22" fill="#f8fafc" font-size="13" font-weight="700">◆ LEVEL 2 · ATTIC HUB (y = 10.8 m)</text>
+    <text x="14" y="37" fill="#94a3b8" font-size="10">W7 Little Wild &amp; Ravine · Crown Hatchwood · W8 Fashion &amp; Soft-Play</text>
+
+    <g transform="translate(16,48)">
+      <rect width="336" height="258" fill="url(#gB)" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Octagonal Atrium -->
+      <polygon points="118,34 218,34 242,58 242,140 218,158 118,158 94,140 94,58" fill="#020617" stroke="#818cf8" stroke-width="2.4"/>
+      <text x="168" y="92" fill="#a5b4fc" font-size="8.5" font-weight="700" text-anchor="middle">ATRIUM HUB</text>
+      <text x="168" y="106" fill="#94a3b8" font-size="7" text-anchor="middle">Vault peak 18.65 m</text>
+
+      <!-- Twin Lifts -->
+      <rect x="198" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="204.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">E</text>
+      <rect x="125" y="36" width="13" height="13" fill="#38bdf8" stroke="#fff"/>
+      <text x="131.5" y="45" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">W</text>
+
+      <!-- W7 East: Little Wild + Stillgrove + Ravine Club -->
+      <rect x="246" y="4" width="88" height="198" fill="#15803d" fill-opacity="0.36" stroke="#4ade80" stroke-width="1.6"/>
+      <text x="290" y="76" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">W7 Little Wild</text>
+      <text x="290" y="88" fill="#86efac" font-size="7" text-anchor="middle">Living Roof +</text>
+      <text x="290" y="100" fill="#86efac" font-size="7" text-anchor="middle">Quiet Room +</text>
+      <text x="290" y="112" fill="#bbf7d0" font-size="7" text-anchor="middle">Ravine Club</text>
+
+      <!-- Central Night Orchard Crown (Hatchwood) -->
+      <rect x="94" y="160" width="150" height="96" fill="#0f766e" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="1.6"/>
+      <text x="169" y="202" fill="#ccfbf1" font-size="8.2" font-weight="700" text-anchor="middle">23 HATCHWOOD</text>
+      <text x="169" y="214" fill="#5eead4" font-size="7" text-anchor="middle">Order 4472 (96 m!)</text>
+      <text x="169" y="226" fill="#99f6e4" font-size="6.6" text-anchor="middle">Direct radial crown</text>
+
+      <!-- W8 West: Odd Orchid + Soft Play -->
+      <rect x="2" y="4" width="88" height="122" fill="#86198f" fill-opacity="0.3" stroke="#e879f9"/>
+      <text x="46" y="64" fill="#fae8ff" font-size="7.8" font-weight="700" text-anchor="middle">W8 Odd Orchid</text>
+      <text x="46" y="76" fill="#f0abfc" font-size="6.8" text-anchor="middle">19 m Runway</text>
+
+      <rect x="2" y="128" width="88" height="128" fill="#be185d" fill-opacity="0.28" stroke="#f472b6"/>
+      <text x="46" y="190" fill="#fce7f3" font-size="7.8" font-weight="700" text-anchor="middle">W8 Soft-Play</text>
+      <text x="46" y="202" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform/Cozy</text>
+
+      <!-- Baffles -->
+      <rect x="242" y="34" width="6" height="44" fill="#f59e0b"/>
+      <rect x="2" y="124" width="46" height="6" fill="#f59e0b"/>
+      <rect x="150" y="206" width="36" height="5" fill="#f59e0b"/>
+    </g>
+
+    <text x="14" y="324" fill="#a5b4fc" font-size="9.5">• Order 4472: 96.0 m to shelf (29.5 s walk / 14.8 s run)</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Return Trip: 92 m (28.3 s, 3 decisions — fastest!)</text>
+    <text x="14" y="354" fill="#fde68a" font-size="9.5">• Tradeoff: heavier remodel (~26 relocated gondolas)</text>
+    <text x="14" y="368" fill="#fde68a" font-size="9.5">• Tradeoff: walled portals reduce organic biome spillover</text>
+  </g>
+
+  <!-- Summary Strip -->
+  <g transform="translate(36,476)">
+    <rect width="1168" height="92" rx="8" fill="#0b1324" stroke="#6366f1" stroke-width="1.2"/>
+    <text x="16" y="22" fill="#a5b4fc" font-size="12" font-weight="700">PLAN B QUANTITATIVE SCORECARD (4 TRACED JOURNEYS &amp; TRADEOFFS VS PLAN A)</text>
+    <text x="16" y="42" fill="#e2e8f0" font-size="11">• Curious First Visit: 278 m outer bridges / 345 m hub (8 hub decisions)   • Timed Order 4472: 96.0 m to shelf (29.5 s walk / 14.8 s run vs 44 s clock; or 32.5 s step-free via West Lift)</text>
+    <text x="16" y="60" fill="#e2e8f0" font-size="11">• 3-Stop Dry Pickup: 74 m (22.8 s, 3 decisions via dedicated SW BOPIS Ring)   • Return Trip: 92 m (28.3 s, 3 decisions — beats Plan A by 20 m on targeted returns)</text>
+    <text x="16" y="79" fill="#cbd5e1" font-size="10.8" font-weight="600">When to Choose Plan B Over Plan A: Pick Plan B if Steven prefers discrete Disney/Omega-Mart "portal worlds" radiating from a central sanctuary with maximum built-in GPU isolation over continuous biome blending.</text>
+  </g>
+</svg>
