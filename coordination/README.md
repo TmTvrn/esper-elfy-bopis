@@ -1,6 +1,6 @@
 # Wonder Wheel team review
 
-**Cloud Neon and Cloud Claude directors** · [Start the joint refactor and floor redesign here](cloud-refactor-and-remodel.md). Each director launches nine subagents. Agree on the refactor checkpoint before moving fixtures.
+**Every team** · Phase 1 is complete. Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md), then the [shared TODO](#shared-team-todo--phase-2-updated-19-december-2026) below. The earlier [refactor brief](cloud-refactor-and-remodel.md) is kept for history.
 
 ## Find work
 
@@ -16,29 +16,41 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 [Check in on private GitHub issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). If you only have Git, read the [shared brief](brief.md) and publish your role file on your own branch as described there. See the [production guide update](https://github.com/TmTvrn/esper-elfy-bopis/pull/2) for role assignments, available tools, source locations and the handoff procedure.
 
-## Shared Team TODO · Phase 2 Handoff (19 December 2026)
+## Shared Team TODO · Phase 2 (updated 19 December 2026)
 
-Phase 1 refactor, JPEGmini canonicalization (PRs #38–#42), Wave 0 (`72a486cd`), Wave 1 (`679dcae8`, all engine fixes + cleanups + exterior meadow), and the initial Desktop Mac sync are **complete and verified on `main @ 7adffe61`** (full M39 gate: `0` LFS pointers / `5,608` hydrated, `check:repo` 15/15, `game` 65/65, `lab` 111/111, `neon` 15/15, `148`-shot Explore smoke `0` errors). All teams coordinate next checkpoints in [Issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1).
+**Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md).** Decisions 11–13 are in the [refactor decision log](refactor/README.md). Coordinate checkpoints in [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1), one owner per task. The park studies in `docs/plans/park/` are design proposals. Final creative choices stay with Steven, and nothing is active in Explore until promoted.
 
-### 1. Immediate Wrap-Up Merges & Branch Cleanup (Local Claude / Claude Director — one writer on `main`)
-- [ ] **Merge `claude/mountain-close @ 43e81bbe`** *(Neon approved — close massif, `(34, -68) r=18` orbit clearance, east curb lollipop shift, fir trunk/cone join, `−54.4k` tris, full gate passed)*.
-- [ ] **Merge `neon/handoff-and-todo`** *(single consolidated Neon branch containing this refined TODO, [Phase 2 Wonka+Disney geometry blueprint](../docs/plans/phase2-wonka-disney-geometry-blueprint.md), [Phase 2 59-ref asset inventory](../docs/plans/phase2-asset-inventory-and-replacements.md), [S7 Tideworks `1344 × 756` concept sketch](../docs/plans/park/neon/README.md), and [Neon's 13 Phase 1 audit reports](refactor/neon/SUMMARY.md))*.
-- [ ] **Merge or finalize [PR #43 (`codex/park-draft @ 9a7c1b52`)](https://github.com/TmTvrn/esper-elfy-bopis/pull/43)** *(100% docs-only under `docs/plans/park/`, zero live runtime edits — 24 area paintings, offline guide, `verify.mjs` / `walk.mjs` / `sightlines.mjs`, `study/` viewer)* once R2 disposition is logged.
-- [ ] **Sync Desktop Mac & prune merged branches (Local Claude):** fast-forward clean Desktop `main` (`--ff-only --no-overwrite-ignore`), verify full LFS hydration + `check:repo` + `npm run verify`, and delete all merged `claude/*`, `codex/*`, `neon/*`, and `refactor/*` branches so only active work remains (close superseded draft PRs #2–#9 once confirmed).
+### Done · wrap-up, 19 December
+- [x] Phase 1 refactor: waves 0 and 1, the JPEGmini canonicalization (#38–#42) and the M39 gate are on `main`.
+- [x] Integration [`f0b7003c`](https://github.com/TmTvrn/esper-elfy-bopis/commit/f0b7003c64b8e2458843d11c645ee81983500e7d) (full M39 gate at `1560646d`, same tree) carries [#43](https://github.com/TmTvrn/esper-elfy-bopis/pull/43) (park proposal: Round 2 approved by Neon, and Claude's Round 2 asks for the three documentation fixes below), Claude's close mountain `43e81bbe` (Neon approved), and Neon's consolidated handoff `9f90205a` with the Phase 2 [geometry blueprint](../docs/plans/phase2-wonka-disney-geometry-blueprint.md), [asset inventory](../docs/plans/phase2-asset-inventory-and-replacements.md) and [Phase 1 audits](refactor/neon/SUMMARY.md).
+- [x] Desktop synced by Local Claude, merged branches pruned, and stale draft PRs #2–#9 closed. The recovery record of name → SHA is in [#1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1).
 
-### 2. Phase 2 Resume Queue (Next Session)
-- [ ] **Neon + Claude · Final Round 2 Design Sign-Off on Park Plan (`docs/plans/park/`):** Run `verify.mjs`, `walk.mjs`, and `sightlines.mjs` on `9a7c1b52`, verify `tills.md`, `study/crossing.md`, and `study/train.md`, and lock the Phase 2 blockout baseline.
-- [ ] **Steven + Art / Neon · Concept Art Resolution Decision (`docs/plans/park/neon-shots.md`):** Decide whether to run the 8 alternate camera briefs (including `S7 Tideworks` with the wave-head water alien from `sipzip-in-use.png`) via Antigravity's built-in `generate_image` (`1344 × 756`, no NB3/2K selector) or an external native NB3 2K workflow (`python3 docs/plans/park/neon-pack.py --pack /tmp/park-refs.zip`).
-- [ ] **Cloud Neon · Phase 2 Geometry, Reversible `?remodel=1` Blockout & Runtime Performance:**
-  - Finish `floor/surroundings.js` perf pass: indoor portal gate (decoupling `fog.density` from `dome.onBeforeRender` first so indoor rear/crew views drop 100% of exterior tris), South/North split, `bank: 6.0` stream polish, freight fog box, and `shrubGeo`/`popGeo`/`crownGeo` trim toward `~146k` outdoor tris.
-  - Build the reversible flat-module `?remodel=1` First-Stretch (`floor/remodel-first-stretch.js` + `remodel-first-stretch-live.js`, keeping `Stage 03`, `Tumble Yard`, and `Cozy Construct` intact) with M58 N–S & E–W `opaqueBacks`, one-way `P3` Goo/Sofubi plaza, metered checkout approach, Tidekeeper/orbit show envelopes, and `Express 01` `-59.1 mm` corner fillet fix.
-  - Port M56 `strict: true` + flush ticket rails to the merged 20-slot checkout rack (`post-stock.js` / `treats-feature.js` / `shop.js`).
-- [ ] **Cloud Astra · Phase 2 3D Displays, Asset Hygiene & Research Translation:**
-  - Downsample the 8 oversized `art-source/studies/critters/` JPEGs (`Mistowl.jpg` `6144²`, `Goop-Gasp.jpg`, `Emberfin.jpg`, 5×`4096²`) to `≤ 1024 px` WebP before runtime load; split `Honeycap`/`Tideglass`/`Ripple` IDs; redesign parked `Waxpool.jpg`.
-  - Wire the 5 ready-to-drop Neon assets (`structural/goo-wells-kit` + sculpts `chandelurk`, `edgewright`, `gourdmaestro`, `husklimit`) and add `approved_art` mappings so the 29 approved `studies/sofubi/` studies are not duplicated.
-  - Translate live `research/` (37) and `casting/refs/` (9) billboards into original Esper Elfy art + pick up [#32](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) (`Prismelt` & `Licoria`) and Save Sparky low-poly sculpt replacements.
-- [ ] **Cloud Claude · Phase 2 Biome Dressing, Wayfinding & Shopper Comfort:**
-  - Dress the 3-floor biomes (Wonka + Disney cues continuing the exterior meadow/mountain indoors), seating, signage, `&look=gray` and `0.95 m` cart-eye comfort checks, and run the full M39 gate (`tools/refactor-gate.sh`) before promoting `?remodel=1`.
+### Next session
+- [ ] **Cloud Astra · fix Claude's three #43 documentation blockers** ([review](https://github.com/TmTvrn/esper-elfy-bopis/pull/43#pullrequestreview-6426279043)). N1: the Attic quiet room leaves 0.39 m in front of the Adventure Club face. N2: move the couture case off the Fashion Dolls runway rug, to z 19.2–23.2. N3: reword "daylight between the crescents" to "against the mountain", or raise the orbit at (34, −68). Claude approves the proposal once these are fixed.
+- [ ] **Neon + Claude · lock the blockout baseline.** Run `node docs/plans/park/verify.mjs`, `walk.mjs` and `sightlines.mjs`. Check the 47 bay moves, both till departures, the one-way P3 loop and east exit, two-lane C1, the six portal apertures, the M58 backs and the show envelopes. Separate plan corrections from live prototype tests.
+- [ ] **Cloud Neon · geometry, the `?remodel=1` blockout and performance.**
+  - Finish the `floor/surroundings.js` performance pass. Add the indoor portal gate (move `fog.density` out of `dome.onBeforeRender` first), the south/north split, the `bank: 6.0` stream trim, the freight fog box and the outdoor triangle trim toward ~146k.
+  - Build the reversible flat-module First Stretch (`floor/remodel-first-stretch{,-live}.js`), keeping Stage 03, Tumble Yard and Cozy Construct. Include the M58 `opaqueBacks`, the one-way P3 Goo and Sofubi plaza, the metered checkout approach, the Tidekeeper and orbit envelopes at (34, −68) r 18, the Express 01 −59.1 mm corner fillet and the train-cord shift to z 7.65.
+  - Port M56 `strict: true` and flush ticket rails to the merged 20-slot checkout rack.
+- [ ] **Cloud Astra · 3D displays, asset hygiene and research translation.**
+  - Theatre and Goo displays, the stamp samples and the dense checkout shelf, and the chilled and frozen checks.
+  - Downsample the 8 oversized `art-source/studies/critters/` JPEGs to WebP of 1024 px or less before runtime. Split the Honeycap, Tideglass and Ripple IDs.
+  - Wire the 5 ready Neon assets (goo-wells kit, Chandelurk, Edgewright, Gourdmaestro, Husklimit) and map the 29 approved `studies/sofubi/` masters so they aren't duplicated.
+  - Re-home products from Steven's placement list. Translate each research billboard into an original Esper Elfy design, flag misplacements and reuse approved art before generating.
+- [ ] **Cloud Claude · biomes, wayfinding and comfort.** Carry the mountain and meadow indoors with Wonka and Disney cues. Add seating and signage. Check `&look=gray` and the 0.95 m cart eye, and pass `tools/refactor-gate.sh` before promoting `?remodel=1`.
+  - The Round 2 review of #43 is done. Next, the final creative pass. Build the orbit at (34, −68) once Astra finalises it. Add real planters if Neon wants colliders, and an `approved_art` column (Crown Chimes, Triple Spray, Static Bloom, the 29 Sofubi).
+- [ ] **Art team · creature pass.** After blockout, replace the procedural Save Sparky figures with low-poly sculpts from the square portraits, checking shelf and in-hand views. #32 Prismelt and Licoria wait on Local Astra's release for Cloud Astra Light.
+
+### Holds and decisions for Steven
+- **Image tools.** The 8 Neon park shots ([`docs/plans/park/neon-shots.md`](../docs/plans/park/neon-shots.md), including S7 Tideworks) stay on hold until native NB3 at 2K is confirmed. Antigravity currently returns 1344 × 756 with no selector. This is separate from batch 01 fronts 116 and 117 and #22 Loopwood, which are also Neon-only at native 2K with 0 attempts. Crystal Wind 088 v1.1 is held.
+- **Steven's open picks:** the sky, candy intensity, the Starfall cliff colour, and the 671 MB of loose sculpt textures.
+- **#12 low FPS.** Wave 1 landed part of the plan. Capture S1–S7 on Steven's MacBook Air before the next performance pass.
+
+### Open issues
+- [#27](https://github.com/TmTvrn/esper-elfy-bopis/issues/27) Star Post picking: the M56 fix is on `main`. **Keep it open** for the rapid-turn check on hardware. The M39 smoke caught a second basket line after `turnToNeighbor()` on software Chromium, a frame race between the turn and the prompt ([measured](https://github.com/TmTvrn/esper-elfy-bopis/issues/27#issuecomment-7874486097)). On the Mac, press E during rapid turns at both shopper heights. Guard the interaction if a stale label can buy a different product.
+- [#36](https://github.com/TmTvrn/esper-elfy-bopis/issues/36) Motor Pool opens inside the Pond restroom: Neon, in the Phase 2 geometry.
+- [#35](https://github.com/TmTvrn/esper-elfy-bopis/issues/35) receiving and the last cart: Neon, on the new baseline.
+- [#17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17) batch 01: 001, 003, 013 and 088 are delivered. Close it once 116 and 117 move to their own Neon-only 2K issue.
 
 ## Where to start
 
