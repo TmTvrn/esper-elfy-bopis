@@ -159,8 +159,17 @@ test('W0-2a other displays and plain banks resolve exactly as the frozen shopTar
   const synthetic={x:3,y:0,z:-2,yaw:.7,front:.4,reach:2,slots:[
     {id:'a',u:-.2,w:.18,h:1.1,height:.2},{id:'b',u:0,w:.18,h:1.1,height:.2},{id:'c',u:.2,w:.18,h:.8,height:.25},
     {id:'d',u:.05,w:.5,h:1.45,height:.06}]}
-  // Star Post without any ticket or rail data must also stay on the legacy path.
-  const {tickets,rails,strict,...plainPost}=starPost
+  // A Star Post-shaped bank without ticket, rail or strict data must also stay on
+  // the legacy path. Freeze today's slot boxes here, since M56 tightens the
+  // real Star Post stock boxes.
+  const plainPost={x:starPost.x,y:starPost.y,z:starPost.z,yaw:starPost.yaw,front:.25,reach:2.12,slots:[]}
+  for(let tile=0;tile<11;tile++){
+    if(tile<8){
+      const base=[.8,1.053][tile<4?1:0]
+      plainPost.slots.push({id:'t'+tile,u:.342+((tile%4)-1.5)*.159,base,w:.157,h:base+.093,height:.225})
+    }else for(const base of [.8,1.053])plainPost.slots.push({id:'t'+tile+'@'+base,u:-.342+(tile-9)*.208,base,w:.207,h:base+.09,height:.222})
+  }
+
   const banks=[...otherBanks.map(([file,b])=>[file,b]),['synthetic',synthetic],['plain Star Post',plainPost]]
   const random=seeded(27)
   let hits=0
@@ -208,6 +217,9 @@ test('W0-2b pack faces at the default stop resolve to the pack behind the crossh
     for(const slot of dry)for(const fu of [-.45,-.15,.15,.45])for(let k=0;k<7;k++){
       const player=ray(eye3,local(slot.u+fu*slot.w,slot.base+.02+k*.03,starPost.front))
       // Skip rays that cross a printed ticket or the brass lip in front of the pack.
+      // The band mirrors the agreed M56 rail occluder: per row, front .289,
+      // u 0 with w 1.38 (|u| <= .69), h base-.015 with height .032. Keep it in
+      // step with starPost.rails once M56 lands.
       const angle=player.yaw-starPost.yaw,d=(stop.x-starPost.x-ticket.front)/Math.cos(angle)
       const u=(starPost.z-stop.z)-Math.sin(angle)*d,h=eye+Math.tan(player.pitch)*d
       if(Math.abs(u)<=.69&&dry.some(s=>Math.abs(h-(s.base-.015))<=.016)){covered++;continue}
@@ -221,7 +233,14 @@ test('W0-2b pack faces at the default stop resolve to the pack behind the crossh
 
 // Live poses: eye position, yaw and pitch exactly as probed. `today` is what the
 // basket received on main. M56 makes the printed ticket select its own product.
+// Agreed #27 scope: strict:true on Star Post only, stock boxes tightened to
+// [base, base+.206] dry and [base, base+.204] cold, a single-span w:1.38 rail
+// occluder per shelf lip, and the R12 prompt clear.
 const S=[-9.19,PLAYER.eyeHeight,13.322],C=[-9.19,cartEye,13.322]
+// Canonical right-side stop agreed with Neon (pair review 5-7-9, Pair 7 Q2),
+// poses from docs/plans/starpost-price-selection-diagnosis.md section 5.2.
+const NS=[-9.19,PLAYER.eyeHeight,12.6662],NC=[-9.19,cartEye,12.6662]
+// Extra right-side stop reached by the pair 7 live strafe.
 const RS=[-8.961,PLAYER.eyeHeight,12.536],RC=[-8.961,cartEye,12.536]
 const cases=[
   ['R1 Quantum Cookies $3 price, standing',S,1.5200,-.5579,'cookies','crisps'],
@@ -243,6 +262,14 @@ const cases=[
   ['R8 seam Chromabyte|Wedges, cart',C,1.4894,-.1671,undefined,'wedges'],
   ['R8 seam Wedges|Mintkind, cart',C,1.3318,-.1629,undefined,'mints'],
   ['R8 seam Mintkind|Crescents, cart',C,1.1854,-.1555,undefined,'moons'],
+  ['R10a Licoria left edge, canonical right stop, standing',NS,2.0925,-.4955,'ribbons','crisps'],
+  ['R10a Rings left edge, canonical right stop, standing',NS,1.9632,-.5238,'rings','wedges'],
+  ['R10a Wedges left edge, canonical right stop, standing',NS,2.0925,-.6532,'wedges',undefined],
+  ['R10a Mintkind left edge, canonical right stop, standing',NS,1.9632,-.6855,'mints',undefined],
+  ['R10b Licoria left edge, canonical right stop, cart',NC,2.0925,.0764,'ribbons','cookies'],
+  ['R10b Rings left edge, canonical right stop, cart',NC,1.9632,.0825,'rings','ribbons'],
+  ['R10b Wedges left edge, canonical right stop, cart',NC,2.0925,-.1459,'wedges','crisps'],
+  ['R10b Mintkind left edge, canonical right stop, cart',NC,1.9632,-.1540,'mints','wedges'],
   ['R10a Licoria left edge, right-side stop, standing',RS,2.0917,-.4141,'ribbons','crisps'],
   ['R10a Rings left edge, right-side stop, standing',RS,1.9872,-.4339,'rings','wedges'],
   ['R10a Wedges left edge, right-side stop, standing',RS,2.0917,-.5557,'wedges','crisps'],
@@ -256,6 +283,9 @@ const at=([x,eye,z],yaw,pitch)=>shopTarget([starPost],{x,y:0,z,yaw,pitch},eye)?.
 
 // Delete this test with the M56 fix. It proves the poses still reproduce #27.
 test('W0-2c today the live #27 poses still buy the neighbour recorded in Explore',()=>{
+  // The W0-2a frozen Star Post slot boxes equal main's until M56 tightens them.
+  assert.deepEqual(starPost.slots.map(({u,h,w,height})=>[u,h,w,height]),starPost.slots.map(({u,base,w})=>
+    w<.2?[u,base+.093,w,.225]:[u,base+.09,w,.222]))
   for(const [name,eye3,yaw,pitch,,today] of cases)assert.equal(at(eye3,yaw,pitch),today,name)
 })
 for(const [name,eye3,yaw,pitch,intended] of cases)
@@ -287,4 +317,4 @@ test('W0-2d R9 Cookies $3 price buys Quantum Cookies at full, nearly empty and s
   }
 })
 test.todo('W0-2 R11 the front pouch stays flush (maxZ >= 0.248) at counts 2 and 1, with 0 wrong picks on the #15 grid (#15)')
-test.todo('W0-2 R12 the Explore prompt and touch-scan text clear on a miss and on close (M70)')
+test.todo('W0-2 R12 the Explore prompt and touch-scan text clear on a miss and on close (#27 scope, M56; inspect.js also touched by M70)')
