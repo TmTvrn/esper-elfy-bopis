@@ -80,6 +80,16 @@ def body(text):
     return t
 
 
+def brief_path(b):
+    """A brief path as written in pending.tsv (relative to studio/) or in the crosswalk TSV (repo path)."""
+    p = Path(b)
+    if p.is_absolute():
+        return p
+    if (REPO / p).exists() or str(p).startswith(str(STUDIO.relative_to(REPO)) + '/'):
+        return REPO / p
+    return STUDIO / p
+
+
 def quoted(text):
     return [q.strip() for q in re.findall(r'[“"]([^”"]{2,40})[”"]', text)]
 
@@ -160,7 +170,7 @@ def overlap(a, b):
 
 def classify(row, S):
     Q, prog, inv, labels, deliv, by_prompt, ref_jobs, extra = S
-    text = read(STUDIO / row['brief'])
+    text = read(brief_path(row['brief']))
     b = body(text)
     title = row['title']
     names = quoted(b)
@@ -256,11 +266,11 @@ def sheet(row, job, extra_imgs, out):
     F = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
     font = lambda s: ImageFont.truetype(F, s) if os.path.exists(F) else ImageFont.load_default()
     H, PW = 620, 560
-    text = body(read(STUDIO / row['brief'])).strip()
+    text = body(read(brief_path(row['brief']))).strip()
     panels = []
     tp = Image.new('RGB', (PW, H), (250, 248, 242)); d = ImageDraw.Draw(tp)
     d.text((14, 12), f'{row["collection"]} {row["number"]} · {row["title"]}', fill=(20, 20, 20), font=font(20))
-    d.text((14, 40), row['brief'], fill=(110, 110, 110), font=font(11))
+    d.text((14, 40), str(brief_path(row['brief']).relative_to(STUDIO)), fill=(110, 110, 110), font=font(11))
     y = 62
     for line in textwrap.wrap(text, 78)[:34]:
         d.text((14, y), line, fill=(40, 40, 40), font=font(13)); y += 16
