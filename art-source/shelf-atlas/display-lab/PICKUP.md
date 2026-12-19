@@ -49,7 +49,7 @@ The tote swings into view. The scanner must hit the raised tag before the item c
 
 **Snack experiment** · **X** visits [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks), a small checkout display with packaged snacks, a slim cooler and a freezer basket for wrapped treats. Repeat one toy line’s graphics on its drink and ice pop. In back, reserve separate chilled and frozen pickup space opposite dry stock. Keep the crew fridge separate. Compare one order across three holds against the dry baseline before expanding food. If freezer space costs a toy fixture, start with drinks and shelf snacks.
 
-The [NVIDIA props](scenery/operations.md) appear only in the private 3D store. The handheld study uses original vector placeholders. The replay is local and resets on refresh. Shared shelves, removals, substitutions and multiple active runners are deferred. Test with `node --test tools/staging.test.mjs` from the Display Lab directory.
+The [NVIDIA props](scenery/operations.md) appear only in the private 3D store. The handheld study uses original vector placeholders. The replay is local and resets on refresh. Shared shelves, removals, substitutions and multiple active runners are deferred.
 
 ## Review
 

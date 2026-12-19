@@ -36,7 +36,7 @@ These nine [Neon figures in Gallery 121–250](../../../../art-source/shelf-atla
 
 ## Measurements
 
-The packed set uses 14,307 triangles. The incoming set uses 16,492. Three rivets and three glass pupils add 300 triangles, bringing the installed set to 16,792. Six of the nine figures use more triangles than their packed versions. Each has an explicit [triangle limit](../../../../art-source/shelf-atlas/display-lab/tools/batch-casts.test.mjs). All nine retain their four embedded maps and one draw call per model.
+The packed set uses 14,307 triangles. The incoming set uses 16,492. Three rivets and three glass pupils add 300 triangles, bringing the installed set to 16,792. Six of the nine figures use more triangles than their packed versions. Each has an explicit [triangle limit](https://github.com/TmTvrn/esper-elfy-bopis/blob/c192e476cdbf38c3bfe91ddb0dc8faafd181fdbe/art-source/shelf-atlas/display-lab/tools/batch-casts.test.mjs). All nine retain their four embedded maps and one draw call per model.
 
 Luma is the mean over pixels with alpha of at least 230 in each 640 px front pickup, on a scale of 0 to 255.
 
@@ -54,6 +54,6 @@ Luma is the mean over pixels with alpha of at least 230 in each 640 px front pic
 
 ## Verification
 
-From `art-source/shelf-atlas/display-lab`, run `node --test --test-concurrency=1 tools/{vendor-sculpt-12-finish,vendor-sculpt-13-finish,batch-casts,cast-contacts,foam-arcade,arcade-cases,game-shelf,prop-windows,shop-windows,window-stock,forge-choir-lamps,toy-homes}.test.mjs` in Bash. All 343 tests passed. Each figure has one connected assembly and no self-crossing shells. The [mount tests](../../../../art-source/shelf-atlas/display-lab/tools/vendor-sculpt-13-finish.test.mjs) include individual triangles in all three editions and the footprint of each changed window. The [sightline tests](../../../../art-source/shelf-atlas/display-lab/tools/cast-sightlines.mjs) check individual details at pickup, at 1.65 m and at 0.95 m.
+From `art-source/shelf-atlas/display-lab`, run `node --test --test-concurrency=1 tools/{vendor-sculpt-12-finish,vendor-sculpt-13-finish,batch-casts,cast-contacts,foam-arcade,arcade-cases,game-shelf,prop-windows,shop-windows,window-stock,forge-choir-lamps,toy-homes}.test.mjs` in Bash. All 343 tests passed. Each figure has one connected assembly and no self-crossing shells. The [mount tests](https://github.com/TmTvrn/esper-elfy-bopis/blob/c192e476cdbf38c3bfe91ddb0dc8faafd181fdbe/art-source/shelf-atlas/display-lab/tools/vendor-sculpt-13-finish.test.mjs) include individual triangles in all three editions and the footprint of each changed window. The [sightline tests](../../../../art-source/shelf-atlas/display-lab/tools/cast-sightlines.mjs) check individual details at pickup, at 1.65 m and at 0.95 m.
 
 The browser registered all 244 copies of 126 figures. Both the installed and `&cast=vendor13` runs fetched each GLB once. Metadata with Keening Slab, Rimebellow and half the Cabinet pair fetched four files including both Cabinet partners. Empty metadata and `&cast=original` fetched zero. All five visits completed without failed requests. Front and quarter-turn pickup renders matched the installed figures pixel for pixel in all eighteen comparisons.
