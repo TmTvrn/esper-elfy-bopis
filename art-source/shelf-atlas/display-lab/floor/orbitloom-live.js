@@ -125,7 +125,7 @@ function threadBank(rotor){
   return {dye,wind}
 }
 
-export default function motion({scene,track,player,reduced,bus,cameras,controls}){
+export default function orbitloomLive({scene,track,player,reduced,bus,cameras,controls}){
   const root=new Group()
   root.name='Orbit Loom'
   root.position.set(x,y+axis,z)

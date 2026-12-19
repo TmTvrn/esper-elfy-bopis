@@ -79,7 +79,7 @@ function rainSong(shelf,bus,reduced){
   return {sing,show}
 }
 
-export default function rainCatcher({scene,track,shop,reduced,bus}){
+export default function sipzipLive({scene,track,shop,reduced,bus}){
   const shelf=new Group()
   shelf.name='Splashworks • SipZip'
   shelf.position.set(rainSite.x,0,rainSite.z)
