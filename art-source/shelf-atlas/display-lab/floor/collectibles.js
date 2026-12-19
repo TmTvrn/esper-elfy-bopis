@@ -28,7 +28,27 @@ function studyPrints(parser){
   }
 }
 
-export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast,camera){
+// Mount everything that arrived, log each failure, then reject so that
+// floorQA and the caller still see the loss. No automatic retry.
+export function settle(label,results){
+  const errors=results.filter(r=>r.status==='rejected').map(r=>r.reason)
+  for(const error of errors)console.warn(label+' failed',error)
+  if(errors.length>1)throw new AggregateError(errors,errors.length+' '+label+' loads failed')
+  if(errors.length)throw errors[0]
+}
+
+// The returned promise settles once the whole store is installed. Its
+// `ready` promise resolves as soon as the deep-linked `toy` is in place
+// (or the store has settled), so the visit need not wait on every study.
+export function addCollectibles(scene,accents,track,paint,moving,inspection,cast,camera,toy){
+  let done
+  const ready=new Promise(resolve=>{done=resolve})
+  const all=collect(scene,accents,track,paint,moving,inspection,cast,camera,toy,done)
+  all.then(done,done)
+  return Object.assign(all,{ready})
+}
+
+async function collect(scene,accents,track,paint,moving,inspection,cast,camera,toy,ready){
   const originalCast=cast==='original'
   const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
   const companions=originalCast?[]:document.querySelector('meta[name="lab-companions"]')?.content.split(',')??[]
@@ -144,8 +164,12 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     paint?.()
   }
   async function gallery(){
-    await Promise.all(packs.map(figures))
-    if(!mounts.size)return
+    const loaded=await Promise.allSettled(packs.map(figures))
+    if(!mounts.has(toy))ready()
+    if(mounts.size)await deferred()
+    settle('Figure pack',loaded)
+  }
+  async function deferred(){
     const heroes=Object.keys(cabinetCasts.zero)
     const coupled=heroes.every(id=>mounts.has(id))
     const groups=[]
@@ -162,7 +186,8 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         for(const place of mounts.get(id))place(complete?parts[i]:null)
         mounts.delete(id)
       })
-    },paint)
+      if(ids.includes(toy))ready()
+    },paint,toy)
     paint?.()
   }
   async function sheet([id,regions]){
@@ -180,5 +205,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     }
     paint?.()
   }
-  await Promise.all([gallery(),...sheets.map(sheet)])
+  const [shop,...prints]=await Promise.allSettled([gallery(),...sheets.map(sheet)])
+  settle('Brand sheet',prints)
+  if(shop.status==='rejected')throw shop.reason
 }

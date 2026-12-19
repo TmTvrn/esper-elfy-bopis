@@ -270,9 +270,13 @@ export class LabScene {
       let d = Infinity
       for (const b of r.locations) d = Math.min(d, b.distance)
       r.distance = d
+      // A dropped request may retry nearby after a cooldown. 4xx stays failed.
+      if (r.state === 'failed' && !r.permanent && (d >= release || r.tries < 3 && performance.now() - r.failedAt >= 5000)) r.state = 'none'
+      if (d >= release && r.state === 'none') r.tries = 0
       if (d < this.range && r.state === 'none') { r.state = 'queued'; this.loadQueue.push(r) }
       if (d >= this.range && r.state === 'queued') r.state = 'none'
       if (d >= release && r.state === 'ready') this.unload(r)
+      if (d >= release && r.state === 'loading') r.abort?.abort()
     }
     this.loadQueue = this.loadQueue.filter(r => r.state === 'queued')
     this.loadQueue.sort((a,b) => a.distance - b.distance)
@@ -286,9 +290,11 @@ export class LabScene {
   async load(r) {
     if (r.state !== 'queued') return
     r.state = 'loading'; this.loading++
+    const abort = r.abort = new AbortController()
     let full
     try {
-      const response = await fetch(assetUrl(r.img))
+      const response = await fetch(assetUrl(r.img), { signal: abort.signal })
+      if (response.status >= 400 && response.status < 500) r.permanent = true
       if (!response.ok) throw Error('HTTP ' + response.status)
       const blob = await response.blob()
       full = await createImageBitmap(blob)
@@ -303,7 +309,12 @@ export class LabScene {
       t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true
       r.tex = t; for (const m of [r.mat, r.billMat]) { m.map = t; m.color.set(0xffffff); m.needsUpdate = true }
       r.state = 'ready'
-    } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally {
+    } catch (e) {
+      if (e?.name === 'AbortError') { r.state = 'none'; return }
+      console.warn('texture failed', r.img, e)
+      r.state = 'failed'; r.failedAt = performance.now(); r.tries = (r.tries ?? 0) + 1
+    } finally {
+      if (r.abort === abort) r.abort = null
       full?.close()
       this.loading--
       this.fillSlots()

@@ -3,6 +3,7 @@ import { levels, STEP, ramps } from './levels.js'
 import { ollo } from './plan.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Box3, Vector3 } from 'three'
+import { settle } from './collectibles.js'
 
 const ink='#261e4b', paper='#fff3d4', gold='#ffcb56'
 function routeSigns() {
@@ -65,5 +66,7 @@ export async function mascots(scene,animate,poses) {
     ['ollo',ollo.x,0,ollo.z,Math.PI-.39,2.13],
     ...poses.map(({name,x,y,z,ry,size,motion})=>[name,x,y,z,ry,size,motion]),
   ]
-  for(let i=0;i<objects.length;i+=3) await Promise.all(objects.slice(i,i+3).map(args=>load(...args)))
+  const loaded=[]
+  for(let i=0;i<objects.length;i+=3) loaded.push(...await Promise.allSettled(objects.slice(i,i+3).map(args=>load(...args))))
+  settle('Mascot',loaded)
 }
