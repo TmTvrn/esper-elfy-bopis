@@ -189,7 +189,7 @@ const allow = [
 ]
 // Serve the game's existing menu and HUD with the private entry module.
 // The public entry point has no import or URL pointing back at this folder.
-function floorPage(html) {
+export function floorPage(html) {
   // The numbered reference photos are local-only. List just those IDs
   // so a fresh checkout can open any tour without requesting missing art.
   const dir=path.join(root,'art-source/shelf-atlas/media/scenes')
@@ -208,7 +208,7 @@ function floorPage(html) {
   })
   const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
   const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))
-  return html.replace('<head>', `<head>
+  const withHead = html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
@@ -222,8 +222,12 @@ function floorPage(html) {
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
     <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)
-    .replace(/src="\.?\/src\/main\.js"/, `src="/${lab}floor/play.js"`)
-    .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
+  if (withHead === html) throw new Error('floorPage: missing <head> marker')
+  const withPlay = withHead.replace(/src="\.?\/src\/main\.js"/, `src="/${lab}floor/play.js"`)
+  if (withPlay === withHead) throw new Error('floorPage: missing main.js script marker')
+  const withHero = withPlay.replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
+  if (withHero === withPlay) throw new Error('floorPage: missing flashfold.webp hero marker')
+  return withHero
 }
 const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 // Build only on the first guide request. Other pages still work when
@@ -240,86 +244,107 @@ async function castingGuide(){
 }
 
 const serveCachedModel=openModelCache(process.env.BOPIS_MODEL_CACHE)
-const port = +process.argv[2] || 5199
-http.createServer(async (req, res) => {
-  function miss() { res.writeHead(404); res.end('not found') }
-  if (!['GET', 'HEAD'].includes(req.method) || !['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host)) return miss()
-  let rel
-  try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
-  catch { return miss() }
-  if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab || rel === lab + 'rally/' || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
-  if (rel === lab + 'casting/homes.json') {
-    if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
+export function createLabServer({ port = +process.argv[2] || 5199, floorHtml } = {}) {
+  const server = http.createServer(async (req, res) => {
+    const activePort = server.address()?.port ?? port
+    function miss() { res.writeHead(404); res.end('not found') }
+    if (!['GET', 'HEAD'].includes(req.method) || !['127.0.0.1:' + activePort, 'localhost:' + activePort].includes(req.headers.host)) return miss()
+    let rel
+    try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
+    catch { return miss() }
+    if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
+    if (rel === lab || rel === lab + 'rally/' || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
+    if (rel === lab + 'casting/homes.json') {
+      if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
+      res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('Content-Type', types['.json'])
+      try {
+        const body=await (homes ??= castingGuide())
+        res.setHeader('Content-Length', body.length)
+        return res.end(req.method==='HEAD' ? undefined : body)
+      } catch (error) {
+        homes=undefined
+        console.error('Casting guide unavailable',error)
+        res.writeHead(500)
+        return res.end('{"error":"Casting guide unavailable"}')
+      }
+    }
+    const floor = rel === lab + 'floor/'
+    const archive=rel==='art-source/shelf-atlas/research/index.html'
+    if (floor) rel = 'game/index.html'
+    else if (!cabinetFiles.has(rel) && !vendorFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+    const file = path.join(root, rel)
+    try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
-    res.setHeader('Cache-Control', 'no-store')
-    res.setHeader('Content-Type', types['.json'])
-    try {
-      const body=await (homes ??= castingGuide())
-      res.setHeader('Content-Length', body.length)
-      return res.end(req.method==='HEAD' ? undefined : body)
-    } catch (error) {
-      homes=undefined
-      console.error('Casting guide unavailable',error)
-      res.writeHead(500)
-      return res.end('{"error":"Casting guide unavailable"}')
-    }
-  }
-  const floor = rel === lab + 'floor/'
-  const archive=rel==='art-source/shelf-atlas/research/index.html'
-  if (floor) rel = 'game/index.html'
-  else if (!cabinetFiles.has(rel) && !vendorFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
-  const file = path.join(root, rel)
-  try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
-  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
-  res.setHeader('X-Content-Type-Options', 'nosniff')
-  if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
-  if(rel===rainfilm||rel===sailfilm||rel===moonfilm){
-    const {size}=fs.statSync(file)
-    const range=req.headers.range
-    let start=0,end=size-1
-    res.setHeader('accept-ranges','bytes')
-    if(range){
-      const match=/^bytes=(\d*)-(\d*)$/.exec(range)
-      if(match){
-        start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2]))
-        if(match[1]&&match[2])end=Math.min(end,Number(match[2]))
+    if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
+    if(rel===rainfilm||rel===sailfilm||rel===moonfilm){
+      const {size}=fs.statSync(file)
+      const range=req.headers.range
+      let start=0,end=size-1
+      res.setHeader('accept-ranges','bytes')
+      if(range){
+        const match=/^bytes=(\d*)-(\d*)$/.exec(range)
+        if(match){
+          start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2]))
+          if(match[1]&&match[2])end=Math.min(end,Number(match[2]))
+        }
+        if(!match||start>end){
+          res.writeHead(416,{'content-range':'bytes */'+size})
+          return res.end()
+        }
+        res.setHeader('content-range','bytes '+start+'-'+end+'/'+size)
       }
-      if(!match||start>end){
-        res.writeHead(416,{'content-range':'bytes */'+size})
-        return res.end()
-      }
-      res.setHeader('content-range','bytes '+start+'-'+end+'/'+size)
+      res.writeHead(range?206:200,{'content-type':'video/webm','content-length':end-start+1,'cache-control':'private, max-age=300'})
+      if(req.method==='HEAD')return res.end()
+      const stream=fs.createReadStream(file,{start,end})
+      stream.on('error',()=>res.destroy())
+      res.on('close',()=>stream.destroy())
+      return stream.pipe(res)
     }
-    res.writeHead(range?206:200,{'content-type':'video/webm','content-length':end-start+1,'cache-control':'private, max-age=300'})
-    if(req.method==='HEAD')return res.end()
-    const stream=fs.createReadStream(file,{start,end})
-    stream.on('error',()=>res.destroy())
-    res.on('close',()=>stream.destroy())
-    return stream.pipe(res)
-  }
-  // Cast packs get rebuilt between reviews. Validate the file on refresh
-  // and stream large meshes directly, including their exact byte length.
-  if (rel.endsWith('.glb')) {
-    if(serveCachedModel(req,res,file))return
-    const info=fs.statSync(file)
-    const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
-    res.setHeader('cache-control','private, no-cache')
-    res.setHeader('etag',tag)
-    if (req.headers['if-none-match']===tag) { res.writeHead(304); return res.end() }
-    res.writeHead(200,{'content-type':'model/gltf-binary','content-length':info.size})
-    if(req.method==='HEAD')return res.end()
-    const stream=fs.createReadStream(file)
-    stream.on('error',()=>res.destroy())
-    res.on('close',()=>stream.destroy())
-    return stream.pipe(res)
-  }
-  fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404); return res.end('not found') }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
-    if (archive) return res.end(data.toString('utf8').replace('href="../index.html"', 'href="../display-lab/floor/"')
-      .replace('href="../pack-study/index.html">Original designs', 'href="../display-lab/catalog/">Other concept crops'))
-    res.end(floor ? floorPage(data.toString('utf8')) : data)
+    // Cast packs get rebuilt between reviews. Validate the file on refresh
+    // and stream large meshes directly, including their exact byte length.
+    if (rel.endsWith('.glb')) {
+      if(serveCachedModel(req,res,file))return
+      const info=fs.statSync(file)
+      const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
+      res.setHeader('cache-control','private, no-cache')
+      res.setHeader('etag',tag)
+      if (req.headers['if-none-match']===tag) { res.writeHead(304); return res.end() }
+      res.writeHead(200,{'content-type':'model/gltf-binary','content-length':info.size})
+      if(req.method==='HEAD')return res.end()
+      const stream=fs.createReadStream(file)
+      stream.on('error',()=>res.destroy())
+      res.on('close',()=>stream.destroy())
+      return stream.pipe(res)
+    }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404); return res.end('not found') }
+      if (floor) {
+        let body
+        try { body = floorPage(floorHtml ?? data.toString('utf8')) }
+        catch (error) {
+          console.error(error.message)
+          res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' })
+          return res.end('floor template error')
+        }
+        res.writeHead(200, { 'content-type': types['.html'], 'cache-control': 'no-cache' })
+        return res.end(req.method === 'HEAD' ? undefined : body)
+      }
+      res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
+      if (archive) return res.end(req.method === 'HEAD' ? undefined : data.toString('utf8').replace('href="../index.html"', 'href="../display-lab/floor/"')
+        .replace('href="../pack-study/index.html">Original designs', 'href="../display-lab/catalog/">Other concept crops'))
+      res.end(req.method === 'HEAD' ? undefined : data)
+    })
   })
-}).listen(port, '127.0.0.1', () => console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))
+  return server
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) {
+  const port = +process.argv[2] || 5199
+  createLabServer({ port }).listen(port, '127.0.0.1', () =>
+    console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))
+}
