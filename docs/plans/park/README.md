@@ -24,6 +24,11 @@ North is deeper inside. The public floor is 60 × 46 m. Each grid square measure
 
 A bay number travels with its family. The **address** in [bays.tsv](bays.tsv) identifies the original floor pad to refit. This lets the artist use the destination’s depth, turn space and back panel. The plan reuses all 47 addresses exactly once. Fifteen families change address, five change floor. Each cluster of fronts sits within 10 m of its room centre. Larger neighbourhoods have two rooms connected by a path. The hero props, sales counters and portals have [separate positions](review.md). A proposed stock home reserves a department. Final model fit and pick points follow in the blockout.
 
+## Find a figure or a display
+
+- [Save Sparky cast](cast.md) · [All 454 model records](cast.tsv). Find a figure by name, follow its home to a bay or dedicated display and check which copies are previews. Tessel Morrow joins Mab behind the Grin Theatre curtain. Windup Envoy’s four appearances lead to one wind-up at 32.
+- [Set changes and five replacement visitor stops](sets.md) · [151 set records](sets.tsv). Trace a wall, island or activity from its current position to the proposed room. Refit the demonstration and its merchandise together. Check every visit before removing the old prompt.
+
 ## Station · Follow the water
 
 ![Station with one-way well loop, register shortcut and lift](station.svg)

@@ -78,6 +78,30 @@ Madame Devoura wears the theatre. As she raises her wrists, the eyes embroidered
 
 Build the skirt in two curved pieces with the teeth fixed to the cloth edge. Pull up and away behind the stage lip. Keep the six wind-up footlights still during the bow. Leave all six Split Grins products available in the side cases. Match the [Mab](../../../art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg), [Devoura](../../../art-source/shelf-atlas/display-lab/casting/refs/maw_maiden.jpg) and [Hushlurk](../../../art-source/shelf-atlas/display-lab/casting/refs/seam_stalker.jpg) silhouettes. Use the existing cartons and blisters wherever available.
 
+## L3 · Clock Garden
+
+![Phial blows an orange glass marble across an overhead run as Silica rocks in the wall clock](clock-garden.png)
+
+Find the little curl of orange trapped inside Phial. Follow her breath to the bowl, then up the garden wall. Silica turns over and releases the marble. At the low bench, Windup Envoy holds the key to a tiny mechanical version of the sixth boat.
+
+Give the bowl a toothed lift to carry it to the high end of the track. Hide the return behind the wall. Frame the mountain as painted scenery inside the clock. Fit [Phial](../../../art-source/shelf-atlas/display-lab/casting/refs/phial.jpg) at 28, [Silica](../../../art-source/shelf-atlas/display-lab/casting/refs/silica.jpg) and [Windup Envoy](../../../art-source/shelf-atlas/display-lab/casting/refs/windup_envoy.jpg) at 32. The nursery wind-up is a new toy idea awaiting a design and stock number.
+
+## L5 · Cast Parade
+
+![Edgewright’s red sash unfurls above a shadow theatre where Voltkin works a tiny stage crank](cast-parade.png)
+
+Turn the miniature crank by Voltkin. At each click Edgewright strikes a new pose against the sail. A band of red escapes the picture and unrolls over the walkway. Match the pose with the parts from the drawer below.
+
+Use three stops on the crank and limit the sash to the space above the portal. Tuck the stage drum into the set. Keep the [Edgewright](../../../art-source/shelf-atlas/display-lab/casting/refs/edgewright.jpg) kit at 35 beside [Voltkin](../../../art-source/shelf-atlas/display-lab/casting/refs/voltkin.jpg) at 36. Replace the distant gems with cartons of the figures.
+
+## L6 · Vinyl Vault
+
+![A brass ring lines up a painted Zippermaw with its clear amber twin beneath a perforated green vault](vinyl-vault.png)
+
+Spin a small ring to turn two editions together. Which details come from the mould and which ones come from paint? Look for the little zip on the back of the clear casting. The stitching around it catches the light first.
+
+Build seven windows on the Loop. Use [Spiral Reef’s](../../../art-source/studies/sofubi/Spiral-Reef.jpg) openwork in the canopy. Frame [Zippermaw](../../../art-source/shelf-atlas/display-lab/casting/refs/zippermaw.jpg) and [Chalkfiend](../../../art-source/shelf-atlas/display-lab/casting/refs/chalkfiend.jpg) at 38 and [Thumbsquish](../../../art-source/shelf-atlas/display-lab/casting/refs/thumbsquish.jpg) near 39. The transparent cast is a finish comparison inside the case. Substitute collector editions for the generic gems and dolls in the distance. Reserve the five shells downstairs for display.
+
 ## A1 · Opal Atelier
 
 ![Prism Heddle weaves a great opal fan over Lady Aloft’s miniature and full-size wardrobes](opal-atelier.png)
@@ -94,4 +118,4 @@ Open the shutter to find the room you’re standing in. Dial 13. Turn the gate. 
 
 Keep the [three existing controls and boxes](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks-solved.webp). Echo each light with its own shape on the desk so the sequence works in grayscale. Give [Keybrat](../../../art-source/shelf-atlas/display-lab/casting/refs/keybrat.jpg) a separate slot beside the gate. Borrow [Vessa Quell’s](../../../art-source/shelf-atlas/display-lab/casting/refs/cube_savant.jpg) wire cube for the arch. Hold the beam effects over the work surface. The high background rail is trim inside the Attic.
 
-All twelve original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
+The original paintings on this page were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.

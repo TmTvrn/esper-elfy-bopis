@@ -4,6 +4,20 @@
 
 Use this scale model to compare what a visitor can see at the entrance, on the ramp and from the two overlooks. It runs offline. The room uses the real [ramp paths](../../../../art-source/shelf-atlas/display-lab/floor/curve.js), storey heights and [atrium opening](../../../../art-source/shelf-atlas/display-lab/floor/envelope.js). The show, new transparent guard sections, lighting, shelves and planting are design studies. The shop here represents sightlines and scale. It omits the roof train, lift equipment, other moving attractions and live store interactions.
 
+## Watch from three places
+
+These frames come directly from the moving model. At 41 seconds look across the spring from the balcony. The small shape in the Tidekeeper’s hand is still hard to identify.
+
+![Blue Tidekeeper holding a crescent boat above the spring, with the ramp and hanging garden behind it](spring.jpg)
+
+At 51 seconds look from the Loop dock. The little passenger is awake. The cut in the rail must stay clear from a seated view.
+
+![The seed opens its eyes in its gold and pink cradle beside the Loop rail](awakening.jpg)
+
+At 65 seconds look from the Attic. Follow the carriage to the three warm lights in the nearest house.
+
+![A little pink carriage travels above the lit village on the Tidekeeper’s crown](village.jpg)
+
 ## Open a local copy
 
 Use the installed game dependencies, Node 24 and a browser with WebGL 2. From the repository root run the two commands below, choosing a new filename for each build.

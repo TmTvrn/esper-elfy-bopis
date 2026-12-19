@@ -6,6 +6,8 @@ import {presentStock} from '../../../art-source/shelf-atlas/display-lab/floor/pr
 import {STOCK} from '../../../art-source/shelf-atlas/display-lab/catalog/catalog.js'
 import {canTurn} from '../../../art-source/shelf-atlas/display-lab/lab/api.js'
 import {rows} from './sketch.mjs'
+import './check-cast.mjs'
+import './check-sets.mjs'
 
 const unique=(items,key)=>{
   const result=new Map(items.map(row=>[row[key],row]))
