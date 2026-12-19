@@ -15,6 +15,8 @@ For the 388 paths in both passes, the first row’s new hash and size must equal
 
 The parent of each conversion holds that pass’s input. The JPEGmini parent is [a0b1643c](https://github.com/TmTvrn/esper-elfy-bopis/commit/a0b1643cc97019c2bb4fe118cdcdae4c471cf418). For a path with two rows, follow its first parent reference at [5c25f44f](https://github.com/TmTvrn/esper-elfy-bopis/commit/5c25f44f57a5520c541712e24aadc968561f80ad) to find the earlier original. New artwork needs a separate record.
 
+The verifier accepts a record pinned to the latest edition only when the supplied file matches that exact hash and size. The postcard builder also checks that each production plate still names the original Neon master.
+
 ## Reproduce from the repository root
 
 Use Node 22 or later with the two commits and their parents available. The generator reads Git objects and works without downloading the LFS images. The table reader and the master check also work in a shallow checkout.
@@ -24,4 +26,10 @@ node coordination/vendor/jpegmini/build.mjs --check
 node --test coordination/vendor/jpegmini/*.test.mjs
 ```
 
-Use `--write` to rebuild the TSV from those same commits. In Node, `readMap()` returns an ordered array per repository path. Each step exposes `original`, `before`, `optimized`, `after`, `commit` and `reason` in the same order as the six columns following the path. The two sizes are numbers.
+Use `--write` to rebuild the TSV from those same commits. The two pass counts, order and distinct path count are fixed integrity checks. A future conversion needs a new entry in `passes` and updated counts and tests. In Node, `readMap()` returns an ordered array per repository path. Each step exposes `original`, `before`, `optimized`, `after`, `commit` and `reason` in the same order as the six columns following the path. The two sizes are numbers.
+
+To run all the private vendor tests, use Node 24, installed game dependencies, a hydrated Display Lab checkout and ImageMagick 7 with the `magick` command and WebP support.
+
+```sh
+node --test --test-concurrency=2 docs/terms.test.mjs coordination/vendor/*/*.test.mjs
+```

@@ -19,7 +19,7 @@ test('only the two recorded versions of a master match its original production r
   assert.equal(verifyMaster(master, optimized, entries), 'optimized')
   assert.equal(verifyMaster(master, original, new Map()), 'original')
   assert.throws(() => verifyMaster(master, optimized, new Map()), /Unrecognized/)
-  assert.throws(() => verifyMaster({...master, sha256: row.optimized}, optimized, entries), /Master record/)
+  assert.throws(() => verifyMaster({...master, sha256: hash(duplicate)}, optimized, entries), /Master record/)
 })
 
 test('a sibling rendition, altered file, wrong size or pointer fails verification', () => {
@@ -47,4 +47,18 @@ test('the original pin permits later steps but an intermediate pin cannot select
   assert.equal(verifyMaster(intermediate, optimized, chain), 'original')
   assert.equal(verifyMaster(intermediate, latest, chain), 'optimized')
   assert.throws(() => verifyMaster(intermediate, original, chain), /Unrecognized/)
+})
+
+test('a current pin requires the exact final digest and size, even after two passes', () => {
+  const current = {...master, sha256: row.optimized}
+  assert.equal(verifyMaster(current, optimized, entries), 'current')
+  assert.throws(() => verifyMaster(current, original, entries), /Unrecognized/)
+  assert.throws(() => verifyMaster(current, duplicate, entries), /Unrecognized/)
+  const wrongSize = new Map([[master.path, [{...row, after: 1}]]])
+  assert.throws(() => verifyMaster(current, optimized, wrongSize), /Unrecognized/)
+  const next = {original: hash(optimized), before: optimized.length, optimized: hash(duplicate), after: duplicate.length}
+  const chain = new Map([[master.path, [row, next]]])
+  const finalPin = {...master, sha256: next.optimized}
+  assert.equal(verifyMaster(finalPin, duplicate, chain), 'current')
+  assert.throws(() => verifyMaster(finalPin, optimized, chain), /Unrecognized/)
 })
