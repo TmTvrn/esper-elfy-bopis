@@ -4,6 +4,8 @@ BOPIS takes place in Esper Elfy’s world. Use the environments around Elfy to g
 
 ## Esper Elfy logo
 
+Elfy lives in this universe. Keep the Esper Elfy logo in the reference archive only. Do not use it in the game, including store signage, packaging or UI.
+
 Original artwork for future reference · [Transparent PNG with margins](../art-source/studies/esper-elfy/logo/esper_elfy_logo.png) (7200 × 3600) · [Tightly cropped transparent PNG](../art-source/studies/esper-elfy/logo/esper_elfy_logo_tight_crop.png) (6629 × 3153) · [Black background JPEG](../art-source/studies/esper-elfy/logo/esper_elfy_logo_black-bg.jpg) (7200 × 3600)
 
 ## T6 023 · Ice cavern and lava river
