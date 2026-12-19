@@ -80,7 +80,7 @@ All captures are 1280×720 at eye height 0.95 m. The colour image is on top and 
 | `bay07` Mini Worlds | ◆ | Teal fixture, otherwise mid-value | Everything is mid-gray. The Tiny Batch logo next door is the brightest object | Small pocket-house cutouts | **Fails.** Proposal: give it its own brand (resolve Little Homes with 47) and a logo. Use a 1.5 m roofline silhouette with lit windows (warm amber) on the cornice for a value peak |
 
 **Screenshots worth keeping (colour/gray pairs, not committed: private Display Lab art):**
-Each pair is the same `?shot=` view, first in colour and then with `&look=gray`, captured at cart height with [tools/cart-shot.cjs](tools/cart-shot.cjs).
+Each pair is the same `?shot=` view, first in colour and then with `&look=gray`, captured at cart height with [cart-shot.cjs](../../art-source/shelf-atlas/display-lab/tools/cart-shot.cjs).
 1. `island-compact`: Attic pink and violet blur, three Dress Circles.
 2. `loop`: the wheel rim disappears into the ceiling in gray.
 3. `island-crayons`: the crayon fan stacks on the wheel hub.
