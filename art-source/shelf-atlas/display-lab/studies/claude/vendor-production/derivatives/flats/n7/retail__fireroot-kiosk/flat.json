@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/face.png",
-      "sha256": "6b749883716d001dd22920c1a9e7f6f160e8f99aab2f6691439a619ef295ce66",
+      "sha256": "70cc7757dfff9f65df9d7378c371379e98a5a6d8e1851844943defb57645f53e",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         502,
         322

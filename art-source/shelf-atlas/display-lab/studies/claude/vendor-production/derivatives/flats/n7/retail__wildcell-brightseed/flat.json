@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/face.png",
-      "sha256": "eb3ff408404c96c09810978cfb14d37ed35ad1753d917cc37819a59f3cbda824",
+      "sha256": "9b5b729ab5575e426a1863c7c8ea432cd80d93dc399dfbe2bc49baff581fabde",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         449,
         482

@@ -127,7 +127,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
-   "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+   "sha256": "841a7315a30b142dc2379378dec69de608d3faa483ed04dc0aa9a54af6e7449b",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     864,
     1152

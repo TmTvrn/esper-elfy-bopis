@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.png",
-   "sha256": "94a1b0061f4e07e695c5214327c050c271402c61264d3bbefd0b543c89b2fdec",
+   "sha256": "4fea0285093b55efe39b712ac69c98972522ca5bc93be9f5e743500149e62a77",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1448,
     1086

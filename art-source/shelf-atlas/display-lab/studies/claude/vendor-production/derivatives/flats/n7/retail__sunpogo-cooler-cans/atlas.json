@@ -13,7 +13,8 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face.png",
-   "sha256": "f4d56cf3a80181421a7149cd02db0ee656a56bc9c1540fe32f19dbfe29e32f67"
+   "sha256": "b2d92c06c266b0282513909cf2f3318089b5a29de4f215af1b261fb13524b0d7",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
