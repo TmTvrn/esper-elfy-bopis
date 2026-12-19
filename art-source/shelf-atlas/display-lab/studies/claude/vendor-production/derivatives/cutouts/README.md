@@ -10,7 +10,6 @@ $PY tools/cutout.py in.png out.png [--mode auto|flat|chroma|grabcut|poly] [--fea
     [--report out.json] [--rect X,Y,W,H] [--holes auto|punch|keep] [--shadow auto|drop|keep] [--choke PX] \
     [--poly X1,Y1,X2,Y2,...] [--fg-poly X1,Y1,...]... [--bg-poly X1,Y1,...]...
 $PY tools/cutout.py sheet qa-sheet.png practice/*.png      # checker / black / white QA sheet, <= 2400 px wide
-$PY tools/test_cutout.py [--bloom PATH]                    # regression checks (poly smoke test, Bloom TURBO pink)
 ```
 
 The output is a straight-alpha RGBA PNG trimmed to the subject plus `--pad`. Edge colour is unmixed from the backdrop. Fully transparent pixels carry the nearest subject colour, so premultiplying, mipmapping or bilinear filtering never pulls in the old backdrop. The `--report` JSON records the input sha256 and size, output size, bbox, backdrop estimate and noise, mode, alpha coverage, fringe score, halo ratio and confidence. The practice `.json` files wrap that report in the provenance format from the folder README.
@@ -40,7 +39,6 @@ Ask Neon for subjects on a mid-gray or plain off-white sweep with a gap around t
 
 - **Polygon mode** (`--poly`, `--fg-poly`, `--bg-poly`, `--mode poly`). Added for the W7 face run, where `--rect` GrabCut kept only the leaves of the Stillgrove Turning Tree and a 192 px scrap of the Archways A. Re-run through `--poly`: [Turning Tree mark](../faces/gear__yard-solutions-turning-tree/mark.png) and [Archways A mark](../faces/gear__abes-habitat-tiles/mark.png), whose `.json` records the exact polygons.
 - **Fix for rect GrabCut on a noisy ring.** When the border ring is multicoloured or full-bleed art, the backdrop noise gets huge (about 171 on the Bloom TURBO master). The old seeding thresholds were `2 × noise` and `3 × noise`. They exceeded every RGB distance, so the whole frame started as probable backdrop and nothing in the box was seeded as subject. GrabCut then dropped the saturated hot-pink “Bloom” script, which went transparent and read as white on the checker. It was a seeding fault, not a colour fault, because opaque pixels never changed colour. Above a noise of 100, the tool now re-seeds with the noise taken as 20. Hot pink kept opaque rose from about 6 % to 94 %. Below 100 nothing changes: all 22 practice cutouts come out identical to the old tool with a fixed OpenCV RNG seed (Flowstate, at 69.9, is the noisiest).
-- **Regression check:** `tools/test_cutout.py` runs a synthetic `--poly` scene and the Bloom TURBO master. That master is on `codex/vendor-production` @ `3fc7db0`; pass `--bloom PATH` when it isn't in the checkout. It requires 85 % or more of the hot pink to stay opaque with unchanged colour.
 - The CLI and defaults are otherwise unchanged.
 
 ## Known limits (from the practice run)
