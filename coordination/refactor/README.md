@@ -3,7 +3,9 @@
 Joint work of Cloud Neon and Cloud Claude under [the director handoff](../cloud-refactor-and-remodel.md).
 
 - **Baseline:** `main` @ `21cf5f31` (contains `28cfdcf9`). Store geometry stays fixed for before and after comparisons.
-- **Integration lead:** proposed below; to be confirmed by both directors on [#1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1).
+- **Integration lead:** Claude director for Phase 1 (agreed by Neon director, #1 comment 7860648273). Neon leads Phase 2 geometry and runtime performance.
+- **Implementation base:** `main` @ `91bad73c` (adds six corrected Gallery checksums and route docs; runtime, geometry and tests identical to `21cf5f31`). Measurements stay comparable at `21cf5f31`.
+- **Neon findings:** branch `neon/refactor-audit` @ `3866b3d9`, `coordination/refactor/neon/` (SUMMARY.md plus p1–p9).
 - **Audits:** read-only. Each seat writes `coordination/refactor/<team>/pN-<slug>.md`, covering paths and symbols, a reproducible example, impact, the proposed change, risks, the test and rollback, and a verdict of **fix now**, **defer with reason** or **keep**.
 
 ## Pairs
@@ -24,4 +26,5 @@ Joint work of Cloud Neon and Cloud Claude under [the director handoff](../cloud-
 
 | # | Date | Decision | By | Evidence |
 |---|---|---|---|---|
-| 1 | 2026-12-19 | Baseline is `main@21cf5f31`. Audits are read-only until the directors compare findings. | Claude director, pending Neon | this file |
+| 1 | 2026-12-19 | Baseline for measurements is `main@21cf5f31`. Audits are read-only until the directors compare findings. | both directors | #1 7860469584, 7860648273 |
+| 2 | 2026-12-19 | Claude director is Phase 1 integration lead; implementation branches from `main@91bad73c`. | both directors | #1 7860648273 |
