@@ -1,9 +1,9 @@
 // The clockwork wheel. Two tread rings share one axle, leaving a slot for
 // the fixed A-frame. Each pair of outward-facing passengers shares a pivot.
 import {
-  CylinderGeometry, ExtrudeGeometry, Group, InstancedMesh,
-  MeshBasicMaterial, MeshPhongMaterial, Path, Shape, ShapeGeometry,
-  SphereGeometry, TorusGeometry,
+  BufferGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
+  Group, InstancedMesh, MeshBasicMaterial, MeshPhongMaterial, Object3D, Path,
+  Shape, ShapeGeometry, SphereGeometry, TorusGeometry,
 } from 'three'
 import { bake, part, strut } from './mesh-bake.js'
 import { thumbCast } from './thumb-cast.js'
