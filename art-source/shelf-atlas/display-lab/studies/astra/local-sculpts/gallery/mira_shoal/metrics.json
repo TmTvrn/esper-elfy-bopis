@@ -3,7 +3,7 @@
   "gallery": 661,
   "name": "Mira Shoal",
   "square": "casting/refs/mira_shoal.jpg",
-  "referenceSHA256": "93767e7b802decb0b242889c68fa620986fdf491b2be6dc9ba65293908ea9a7f",
+  "referenceSHA256": "a349a2bead17424c863d74cad0c08ce5c94b49d96c7132de5df7d30b5fd94d1d",
   "nodes": [
     {
       "name": "mira_shoal",

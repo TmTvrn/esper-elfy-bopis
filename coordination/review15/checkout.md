@@ -6,6 +6,8 @@
 
 The six samples are Quantum Cookies, Licoria, Void Snacks Rings, Solarchew, Chromabyte and Mintkind. **B11** is the $3 Chromabyte test between two $2 products. It was C5 in the old drawing. Keep the original sale IDs. Gray cards are placeholders. Provide test IDs only in a future isolated trial. The physical target count is 16 + 18 + 16. A Sunpogo cooler with three flavors adds one drink maker, outside the dry count.
 
+[Check the two approaches beside Wonder Wheel](upstream-test.md) before choosing the long face. Start with one shared shelf of six makers and a walking signal.
+
 ## Why a label must own its pack
 
 On [main at 6026f1be](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be), I reproduced [#27](https://github.com/TmTvrn/esper-elfy-bopis/issues/27) twice. At Cold Snap, aim at the Quantum Cookies price. E adds **Chromabyte**. Backspace empties the basket. Aim at the original pack instead and E adds Quantum Cookies. Both cost $3. Check receipt IDs as well as totals.

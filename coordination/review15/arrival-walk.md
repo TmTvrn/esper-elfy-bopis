@@ -4,6 +4,8 @@
 
 ![Scaled forecourt, parking banks, pedestrian routes and width between the two moving carts](arrival-walk.svg)
 
+[One cart through the front doors](arrival-turn.md) compares three starts and 1,800 timed crossings. Keep the party off the shared turn and the second cart at its source.
+
 ## What is actually available
 
 I counted the [painted banks and placed motors](../../art-source/shelf-atlas/display-lab/floor/arrival.js#L238-L276) on 6026f1be. Repeating banks give 40 ordinary outlines including four reserved for crew. The public count below excludes those four.

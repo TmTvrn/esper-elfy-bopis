@@ -6,6 +6,8 @@
 
 [Visitor parking and passenger paths](arrival-walk.md) · [Visitor amenities and dining](amenity-test.md) · [Restroom access and cart parking](amenity-more.md) · [Motor Pool view](speedway-test.md) · [Creature placements 145–181](critters.md) · [Tanglefin at Luna Line](arrival-sight.md) · [Bristlebat’s cave](cave-test.md) · [60 Critter sources](critters-main.md) · [Glopod above the moving tin](glopod.md) · Keep the big reveals clear of controls and consolidate matching stock on one shelf.
 
+**Latest traffic tests** · [Move the shelf and waiting place together](upstream-test.md). Shift both 30 cm to clear the passing carts. [Time the pickup turn](arrival-turn.md) for a single arrival. Earlier placements below are controls.
+
 ## A · Find the way back without a guide
 
 - **Run order 4472 unchanged.** From the west, scan at (0.54, 29.75), facing +z on the Attic floor. Use (13, 29.65) for R1, also facing +z. The floor is at y 10.8. The existing path measures 99.65 m to the first scan and 223.16 m in total. The lift works in Explore only. [Both control tests and scan evidence](revised-shopper.md)
