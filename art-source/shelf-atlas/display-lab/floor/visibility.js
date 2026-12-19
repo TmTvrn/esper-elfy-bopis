@@ -66,10 +66,14 @@ export function hiddenByBuilding(p,{min:a,max:b}){
 export function shelfScreens(extras,opaqueBacks=[]){
   // For a thick kiosk, choose a plane just inside the face nearest the
   // viewer. Inset all four edges too. No side or end trim contributes.
-  const boards=opaqueBacks.map(({x,y,z,w,h,d})=>({
-    across:false,plane:z,center:x,half:w*.5-.04,bottom:y-h*.5+.04,
-    top:y+h*.5-.04,depth:Math.max(0,d*.5-.04)
-  }))
+  const boards=opaqueBacks.map(({x,y,z,w,h,d})=>{
+    const across=d>w
+    return {
+      across,plane:across?x:z,center:across?z:x,
+      half:(across?d:w)*.5-.04,bottom:y-h*.5+.04,
+      top:y+h*.5-.04,depth:Math.max(0,(across?w:d)*.5-.04)
+    }
+  })
   for(const {x,y,z,ry,prims} of extras){
     const panel=prims.find(p=>p.kind==='box' && p.w>6 && p.h>2 && p.d<.1 &&
       !p.ry && !p.rx && !p.rz && p.x===0)

@@ -1,6 +1,6 @@
 import {Box3, DoubleSide, Matrix4, Ray, Vector3} from 'three'
 import {levels,STEP} from './levels.js'
-import {shelfScreens} from './visibility.js'
+import {hiddenByBuilding,shelfScreens} from './visibility.js'
 
 import {canInspect} from './pickable.js'
 // Wide wall shots can put the full-size model just behind a shelf lip.
@@ -23,9 +23,9 @@ function clusters(g){
   return {vertex,boxes}
 }
 
-export function createAim(extras=[]){
+export function createAim(extras=[],opaqueBacks=[]){
   const fixtures=new Map(extras.map(b=>[key(b.level,b.x,b.z),b]))
-  const screens=shelfScreens(extras),cells=new Map(),parts=new WeakMap(),models=new Map()
+  const screens=shelfScreens(extras,opaqueBacks),cells=new Map(),parts=new WeakMap(),models=new Map()
   const ray=new Ray(),local=new Ray(),box=new Box3()
   const a=new Vector3(),b=new Vector3(),c=new Vector3(),point=new Vector3()
   const target={min:point,max:point},nearby=[]
@@ -124,7 +124,7 @@ export function createAim(extras=[]){
       point.applyMatrix4(entry.matrix)
       // A figure can straddle a shelf edge. Test the selected point as
       // well as the conservative whole-box test below.
-      if(screens.hides(ray.origin,target))return
+      if(hiddenByBuilding(ray.origin,target)||screens.hides(ray.origin,target))return
       best=score
       const {model,mesh,placement}=entry
       found={model,mesh,placement,distance,miss:Math.sqrt(missSq)*entry.scale}
@@ -162,7 +162,7 @@ export function createAim(extras=[]){
           if((!beforeRender&&(!mesh.visible||mesh.parent?.visible===false))||(x-center.x)*nx+(z-center.z)*nz<=0||
             !ray.intersectsBox(bounds)||bounds.distanceToPoint(ray.origin)>Math.min(best,entry.limit))continue
           if(!prepared){screens.prepare(ray.origin);prepared=true}
-          if(screens.hides(ray.origin,bounds))continue
+          if(hiddenByBuilding(ray.origin,bounds)||screens.hides(ray.origin,bounds))continue
           nearby.push(entry)
           inspect(entry,false)
         }
