@@ -46,7 +46,7 @@
      "body": "#2a2440",
      "size_basis": "flat atlas book box 400x440x100 (x2.5 counter-stock scale) - provisional",
      "provisional": true,
-     "x_mm": -368.4,
+     "x_mm": -362.4,
      "fits_run": true
     },
     {
@@ -82,7 +82,7 @@
      "body": "#1d1c1f",
      "size_basis": "flat atlas pouch 130x200x30 - provisional",
      "provisional": true,
-     "x_mm": -71.8,
+     "x_mm": -59.8,
      "fits_run": true
     },
     {
@@ -111,17 +111,17 @@
       0.5
      ],
      "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__petalfast-kiosk.png",
-     "w_mm": 242.0,
+     "w_mm": 212.0,
      "h_mm": 190.0,
-     "d_mm": 242.0,
+     "d_mm": 212.0,
      "label_h_mm": 150.0,
      "assortment": "night-market-cold",
      "level": 3,
      "pos": 3,
      "body": "#f6d6e4",
-     "size_basis": "flat atlas (x2.5) - provisional",
-     "provisional": true,
-     "x_mm": 145.8,
+     "size_basis": "native per Astra (#1 00:00: lid 212 mm outside, 170 mm clear art; demonstrator 1.8x = 381.6 mm)",
+     "provisional": false,
+     "x_mm": 148.8,
      "fits_run": true
     },
     {
@@ -157,7 +157,7 @@
      "body": "#f2b134",
      "size_basis": "flat atlas (x2.5) - provisional",
      "provisional": true,
-     "x_mm": 433.4,
+     "x_mm": 427.4,
      "fits_run": true
     },
     {
@@ -290,11 +290,11 @@
      "sources": [
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
-       "sha256": "222bd37c9d68d3a6eb50a05781f01a2d6be88904589e0633086a3db222905750"
+       "sha256": "ff7af2aaf6004d74eda0bbd34d36af014e3254d4d013a5383add9ee1de370722"
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
-       "sha256": "5216bbcf09ff97aed31f65e852f2ff5f81d1b881b5f808e74e86a307a30b4489"
+       "sha256": "9ffa25b3a859e219b03f8da69549e12f3d42d8ea6674f40b47c97651204e8343"
       }
      ],
      "note": "extracted faces on a proxy matching the face form (see size_basis)",
@@ -399,7 +399,7 @@
      "sources": [
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
-       "sha256": "93367a99aafa2ba0b054a2d2fe108e22016772c7197a4872d6013e8ef6d7d437"
+       "sha256": "d8094bce752c85e77a46a8e4d60063f55c4c58e4d9b7bdfddf0c5ea4c84e4087"
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
@@ -407,7 +407,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png",
-       "sha256": "30e5d95002f460b1c4091f414d287163ed33d8c534072694e08c3aad2e14039d"
+       "sha256": "ab75d11de96722cfaba0a06b09bcbe840033085ea2bf20e30c239067afb4a203"
       }
      ],
      "note": "extracted faces on a proxy matching the face form (see size_basis)",
@@ -512,11 +512,11 @@
      "sources": [
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
-       "sha256": "38517ee680245adc06a592f1f8f79bfe2de2dd62e930012f68168127bd99a323"
+       "sha256": "6857a26b302914d53b51979a69e118aa0ae2f161125edbe369e8be5a73620405"
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png",
-       "sha256": "0f466cc18502960d95b078177f0862da102a616816778680a5b16a218e8189d9"
+       "sha256": "b924443c702d8186cb05172f604b0ce3766e43b4be7f655379564f8f6db8322c"
       }
      ],
      "note": "extracted faces on a proxy matching the face form (see size_basis)",
@@ -1116,7 +1116,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.json",
-       "sha256": "bca7ee1f48a6bb73c824f14c741f8ef4f0a95665e83821e8cec53a7045164d65"
+       "sha256": "aff03ba73a0e3e47595ba15c99eda9b70e0a9179228789e2c89d2a90f27df9fe"
       }
      ],
      "atlas_px_per_mm": 14.4071,
