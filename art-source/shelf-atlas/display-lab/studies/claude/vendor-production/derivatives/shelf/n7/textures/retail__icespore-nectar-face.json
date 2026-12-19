@@ -10,7 +10,7 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
-   "sha256": "93367a99aafa2ba0b054a2d2fe108e22016772c7197a4872d6013e8ef6d7d437"
+   "sha256": "d8094bce752c85e77a46a8e4d60063f55c4c58e4d9b7bdfddf0c5ea4c84e4087"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
@@ -18,7 +18,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png",
-   "sha256": "30e5d95002f460b1c4091f414d287163ed33d8c534072694e08c3aad2e14039d"
+   "sha256": "ab75d11de96722cfaba0a06b09bcbe840033085ea2bf20e30c239067afb4a203"
   }
  ],
  "note": "extracted faces on a proxy matching the face form (see size_basis)",

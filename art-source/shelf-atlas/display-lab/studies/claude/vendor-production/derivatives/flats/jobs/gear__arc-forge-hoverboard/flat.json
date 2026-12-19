@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
-   "sha256": "0084168f0248588a2bd16f831d81ad2a4823249ebd8b033636a9331fb22e2311",
+   "sha256": "d840d8679c1aaa296bea57cf12dba516dc96ffd73d9fe4adc22bcde38d9997f7",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1774,
     887

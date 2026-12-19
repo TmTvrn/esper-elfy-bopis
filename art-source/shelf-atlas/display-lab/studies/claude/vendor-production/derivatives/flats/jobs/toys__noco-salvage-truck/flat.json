@@ -390,7 +390,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/face.png",
-   "sha256": "8a74c6361aaee79f07a8793a9ba7cb45c3c0a6c8d4d852a2de5964bfb86f5386",
+   "sha256": "a53d57a1b3325b597bc08e0f769ab4246b66793256bf423e0ee8c46eccb13353",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     919,
     694

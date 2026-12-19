@@ -9,11 +9,11 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
-   "sha256": "38517ee680245adc06a592f1f8f79bfe2de2dd62e930012f68168127bd99a323"
+   "sha256": "6857a26b302914d53b51979a69e118aa0ae2f161125edbe369e8be5a73620405"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png",
-   "sha256": "0f466cc18502960d95b078177f0862da102a616816778680a5b16a218e8189d9"
+   "sha256": "b924443c702d8186cb05172f604b0ce3766e43b4be7f655379564f8f6db8322c"
   }
  ],
  "note": "extracted faces on a proxy matching the face form (see size_basis)",

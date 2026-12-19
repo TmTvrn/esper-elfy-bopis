@@ -390,7 +390,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
-   "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
+   "sha256": "0e286ea37e4a39fcf81f3504da73913d1e2e7a3befb6fc4df5a0a7945e875cc2",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     957,
     1243

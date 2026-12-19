@@ -1,7 +1,7 @@
 assortment	level	pos	job_id	brand	form	w_mm	h_mm	d_mm	label_h_mm	body	art	size_basis
 night-market-cold	3	1	retail/sweet-mycelia-kiosk	Veinlight	carton	400	440	100	440	#2a2440	auto	flat atlas book box 400x440x100 (x2.5 counter-stock scale) - provisional
 night-market-cold	3	2	retail/licoria-kiosk	Licoria	pouch	130	200	30	200	#1d1c1f	auto	flat atlas pouch 130x200x30 - provisional
-night-market-cold	3	3	retail/petalfast-kiosk	Petalwhip	jar	242	190	242	150	#f6d6e4	auto	flat atlas (x2.5) - provisional
+night-market-cold	3	3	retail/petalfast-kiosk	Petalwhip	jar	212	190	212	150	#f6d6e4	auto	native per Astra (#1 00:00: lid 212 mm outside, 170 mm clear art; demonstrator 1.8x = 381.6 mm)
 night-market-cold	3	4	retail/solarchew-kiosk	Solarchew	pouch	270	360	90	360	#f2b134	auto	flat atlas (x2.5) - provisional
 night-market-cold	2	1	retail/sporesip-nectar	Sporesip	can	113	208	113	175.1	#d8dde6	auto	flat atlas 113x208 - provisional
 night-market-cold	2	2	retail/flowstate-tideglass	Tideglass	bottle	120	300	120	119	#cfe9f2	auto	plan bottle 120x300 - provisional

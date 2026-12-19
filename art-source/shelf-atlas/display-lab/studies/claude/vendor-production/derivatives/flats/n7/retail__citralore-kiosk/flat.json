@@ -13,7 +13,8 @@
   "faces": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/face.png",
-      "sha256": "ed32c1c22f72e2a505d39448950a7fd29078db32e374969fdd280684d0af7492",
+      "sha256": "44e60634bd5b1b7f45ba84b4a73a20f6dda2234f3deafa561073b2104de2499a",
+      "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
       "px": [
         680,
         372

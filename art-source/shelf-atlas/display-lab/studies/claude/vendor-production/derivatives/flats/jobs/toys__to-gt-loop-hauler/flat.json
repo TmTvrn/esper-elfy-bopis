@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.png",
-   "sha256": "3dca60b800419442dc950c4c48b8c04078b30db434b35397ec0d9a13e62c40ab",
+   "sha256": "f4d9f9bf1f31bc11f860467c1408947d01ab666cd14c755821dcdea526bc79cf",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     261,
     149
@@ -274,7 +275,8 @@
   {
    "file": "mark.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/mark.png",
-   "sha256": "8978f875b74073e036f6789dbdbc562c92d186e981b048a970a278bec032649e",
+   "sha256": "329f84f8525429b33207bd9bdbdd3f668e027a643636f78afa592880b9f2e213",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     262,
     130
