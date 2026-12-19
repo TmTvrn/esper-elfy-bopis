@@ -21,12 +21,12 @@ This is the starting point for the Explore store redesign (floor plan, 3D displa
 ## Already built
 
 - **Exterior:** `art-source/shelf-atlas/display-lab/floor/surroundings.js`, wired from `hall.js`. A four-peak mountain, a candy meadow (lollipop flowers, swirl shrubs, toadstools), a glossy stream and a twilight sky replace the old city skyline and 37 towers in `windows.js`. It adds 15 draw calls and no textures or colliders. Screenshots and numbers are in [the exterior README](../../coordination/refactor/claude/exterior/README.md).
-- **In progress:** branch `claude/mountain-close` brings the mountain right up to the store, so it fills the sky over the storefront and shows through the front and attic windows.
+- **The close mountain:** it fills the sky over the storefront and shows through the front and attic windows. A foreground candy band and curb planting sit in front, and the orbit site at (34, −68) is kept clear. Screenshots are the `*-close-*.jpg` files in the exterior folder.
 - **Neon's perf notes for the exterior,** queued for Phase 2: an indoor portal gate, a south/north split and a trim from about 282k to about 146k triangles.
 
-## Drafted on issue #1, not yet committed
+## Neon blueprint and inventory (on main)
 
-- **Neon's 3-floor Wonka and Disney geometry blueprint:**
+- **[Neon's 3-floor Wonka and Disney geometry blueprint](phase2-wonka-disney-geometry-blueprint.md):**
   - 6 compression-then-reveal portals;
   - a 3-storey Starfall Curtain waterfall feeding an under-glass river;
   - pneumatic parcel tubes and a giant collector wall;
@@ -34,9 +34,12 @@ This is the starting point for the Explore store redesign (floor plan, 3D displa
   - a reversible `?remodel=1` first stretch: The Station → dense approach → Goo and Sofubi reveal plaza → Star Post.
   
   Neon checked it for collisions against the live floor.
-- **Neon's asset inventory:** 59 recent references and 5 ready-to-drop Neon assets. It flags 8 oversized source JPEGs to downsample and a Honeycap ID collision.
+- **[Neon's asset inventory](phase2-asset-inventory-and-replacements.md):** 59 recent references and 5 ready-to-drop Neon assets. It flags 8 oversized source JPEGs to downsample and a Honeycap ID collision.
 
-## Phase 2 lanes
+## Phase 2 lanes and work
+
+The live task list is the [team TODO](../../coordination/README.md#todo). Astra's design draft and review rounds are on [#43](https://github.com/TmTvrn/esper-elfy-bopis/pull/43).
+
 
 | Lane | Lead |
 |---|---|

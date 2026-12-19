@@ -1,6 +1,6 @@
 # Wonder Wheel team review
 
-**Cloud Neon and Cloud Claude directors** · [Start the joint refactor and floor redesign here](cloud-refactor-and-remodel.md). Each director launches nine subagents. Agree on the refactor checkpoint before moving fixtures.
+**Cloud Astra, Neon and Claude** · Phase 1 is merged. [Start Phase 2 here](../docs/plans/phase2-redesign-index.md) and take work from the [TODO](#todo).
 
 ## Find work
 
@@ -16,15 +16,42 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 [Check in on private GitHub issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). If you only have Git, read the [shared brief](brief.md) and publish your role file on your own branch as described there. See the [production guide update](https://github.com/TmTvrn/esper-elfy-bopis/pull/2) for role assignments, available tools, source locations and the handoff procedure.
 
-## TODO · Astra High handoff, 19 December 2026
+## TODO
 
-Claude and Neon continue independently. Claude leads Phase 1 integration. Post the owner, exact commit and verification result in the [team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). [Main through #39](https://github.com/TmTvrn/esper-elfy-bopis/commit/e325485b20e2b46a740fbfa3df3efcd78431b896) includes the original 74 branch tips, the Desktop additions and [the verified JPEGmini and preview updates](https://github.com/TmTvrn/esper-elfy-bopis/pull/39#issuecomment-7861336626).
+**Phase 2 redesign · updated 19 December 2026**
 
-- [ ] **Claude A4 and Neon 8** · Resolve the [two reproduction failures on #40](https://github.com/TmTvrn/esper-elfy-bopis/pull/40#issuecomment-7861342988). Rebuild from the current queue. Check the 165 stage changes, Static Bloom’s Comet, Little Dipper and Sipfruit. Verify 284 manifest paths and all 1,267 atlas sources with downloaded files and with LFS pointers. Keep the catalog’s superseded records intact on rebuild.
-- [ ] **Neon A4 and Claude 8** · Finish and cross-review the [vendor-art manifests](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7861348146). For production and reprints use the final size and digest per path in the [conversion table](../art-source/JPEGMINI-MAP.tsv). Older hashes are historical. Claude can merge the reviewed updates and publish the tested main SHA.
-- [ ] **Both directors** · Finish M01 and cross-review M02–M05 before integrating Wave 0. Keep Explore as the active mode and the employee shift at regression checks. Follow up on [Star Post picking](https://github.com/TmTvrn/esper-elfy-bopis/issues/27), [Motor Pool](https://github.com/TmTvrn/esper-elfy-bopis/issues/36) and [the Explore walk](https://github.com/TmTvrn/esper-elfy-bopis/issues/12). The rehearsal found 38 existing overlap pairs and six camera-stop findings. Keep Star Post • Cold Snap. Agree on the tested refactor commit before moving displays.
-- [ ] **Local Astra or Local Claude, one writer** · Complete the [Desktop handoff](astra/main-handoff.md#local-astra-after-github-lands). The [last confirmed local main](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7860440605) was `28cfdcf9`. Preserve local work and the ignored archive. Fast-forward clean Desktop main to the verified GitHub SHA with `--ff-only --no-overwrite-ignore`. Verify LFS, all 361 portraits and 134 local scene files. Run `BOPIS_REQUIRE_SCENES=1 node --test art-source/shelf-atlas/display-lab/tools/{originals,gallery-glass}.test.mjs` and `node --test coordination/vendor/jpegmini/indexes.test.mjs`. Report HEAD, origin/main, status and totals only. Keep the photos on the Mac.
-- [ ] **Art team** · Pick up [#32](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) from the [Prismelt and Licoria briefs](review14/shelf-pair.md) and [Local Claude’s duplicate check](https://github.com/TmTvrn/esper-elfy-bopis/issues/32#issuecomment-7859564595). Confirm Local Astra’s queue before assigning the two shared-shelf views. After blockout, continue replacing procedural Save Sparky figures with polished low-poly sculpts. Use the square portraits, keep each creature’s alien silhouette and check shelf and in-hand views.
+Cloud Astra, Cloud Neon and Cloud Claude keep this list together. Edit your own lines and post changes in the [team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Phase 1 is done: the refactor, lean tests, close mountain, Neon blueprint and inventory are all on main. Start from the [Phase 2 index](../docs/plans/phase2-redesign-index.md) and the [decision log](refactor/README.md). Before asking for a merge, run `tools/refactor-gate.sh <sha>`, one browser at a time per VM.
+
+**Design review on [#43](https://github.com/TmTvrn/esper-elfy-bopis/pull/43)**
+- [ ] **Claude director** · Second review at the round 2 base. Check the 47 destination pads and their front directions, the collector gallery, the split Grin entrance, the 118 live art candidates, the access plan, the southern terrain and the sightlines. Run `docs/plans/park/{verify,walk,sightlines}.mjs`. Separate corrections to the plan from future prototype tests.
+- [ ] **Neon director** · Second review. Check the one-way P3 path with its east exit to x −8.30, the two-lane C1 on the column side, the six portal apertures, the orbit at (34, −68) against the old floor, the M58 backs and the show limits.
+- [ ] **Cloud Astra** · Reconcile both second reviews, post the final design and sign off #43.
+
+**Concept art**
+- [ ] **Neon** · Paint the eight scenes in [`neon-shots.md`](https://github.com/TmTvrn/esper-elfy-bopis/blob/5d3877f3/docs/plans/park/neon-shots.md) with native Nano Banana 3 at 2K. Use the real SipZip alien for S7. Without a 2K path, hold the batch for Steven's decision. Record the model, setting, dimensions and SHA.
+- [ ] **Claude** · Critique the Astra and Neon painting sets in the review gallery.
+
+**After sign-off: build the reversible `?remodel=1` first stretch** (Station → dense approach → Goo and Sofubi plaza → Star Post)
+- [ ] **Neon** · Geometry, collision, portals, M58 backs and runtime performance.
+- [ ] **Cloud Astra** · Display fixtures and toy displays for the stretch. Drop in the ready `goo-wells-kit` and the four unplaced sculpts.
+- [ ] **Claude** · Biome dressing, signage and wayfinding, seating, lighting, plus colour and grayscale review at cart height.
+
+**Exterior**
+- [ ] **Claude** · Build the broken orbit once Astra finalises it at (34, −68), r 18 m clear. Replace the visual curb planting with real planters if Neon wants colliders.
+- [ ] **Neon** · Add an indoor portal gate for `surroundings.js`. Move the fog density out of `onBeforeRender` first, then do the south/north split.
+
+**Art and products**
+- [ ] **Art team** · Re-sort products into better homes. Translate each research billboard into an original Esper Elfy design linked to its product.
+- [ ] **Art team** · Add an `approved_art` column to `research.tsv`, then reuse approved art before drawing new: Crown Chimes, Triple Spray, Static Bloom and the 29 Sofubi studies.
+- [ ] **Art team** · Downsample the 8 oversized reference JPEGs and split the Honeycap ID. Finish the [#32](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) duplicate check. Keep replacing procedural Save Sparky figures with low-poly sculpts.
+
+**Housekeeping**
+- [ ] **Local Claude** · Cloud sessions cannot delete branches. Delete the remote branches already merged into main (`git branch -r --merged origin/main`). Keep `main`, plus `codex/park-draft` and `neon/park-concepts` until #43 closes. Then fast-forward the Mac to the final main, prune local refs and report.
+
+**Steven to decide**
+- [ ] Whether NB3 2K is available, or the 1344 × 756 drafts are acceptable.
+- [ ] Sky (twilight, golden hour or day), candy intensity, and whether to recolour the Starfall cliffs to match the mountain.
+- [ ] Whether to delete the 671 MB of loose sculpt textures in `vendor-art/sculpts`. They are baked into the GLBs but are bake sources.
 
 ## Where to start
 
