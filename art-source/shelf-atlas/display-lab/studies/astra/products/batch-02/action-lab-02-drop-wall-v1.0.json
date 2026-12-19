@@ -1,0 +1,13 @@
+{
+  "id": "action-lab-02",
+  "revision": "v1.0",
+  "generator": "ChatGPT Images",
+  "native_pixels": [
+    1536,
+    1024
+  ],
+  "source": "https://github.com/TmTvrn/esper-elfy-bopis/blob/aa702f777d065030b2c05572e35e5e7816b87a73/coordination/review14/briefs.md",
+  "prompt": "Make a single premium studio photograph of a build-and-topple toy isolated on real alpha. Look nearly straight on from a little to the right. Keep a narrow clear margin around every piece. Chunky speckled ivory foam modules form a capital B with two open counters. Basalt gray ribbed blocks build a neighboring capital F. An orange lightning-shaped latch joins them. Freeze the instant the latch comes free, its handle suspended in front of its clearly matching empty recess. The right top course has tilted into motion. Two detached blocks have landed on the short graphite base. Rounded foam corners, keyed pegs, precise seams and clear tactile differences at every joint. Engrave only “DROP WALL” in bold ivory on the front lip with one orange slash. Keep the tray and all fragments fully visible. No rubble, dust, scenery, floor, exterior shadow, drawn transparency grid or caption.\nFormat: 3:2 landscape, target 1536 × 1024, transparent PNG.",
+  "transparent_background": true,
+  "postprocessing": "none"
+}
