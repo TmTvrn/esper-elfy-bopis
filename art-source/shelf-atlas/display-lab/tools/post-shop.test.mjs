@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
+import {hookThree} from './three-loader.mjs'
 import {atRegister,basket,cashier,shopTarget,ticketPage,shelfPitch} from '../floor/shop.js'
 import {assortment,starPost,ticket} from '../floor/post-stock.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
@@ -8,8 +8,7 @@ import {cartEye} from '../floor/shot-framing.js'
 import chill from '../floor/chill-feature.js'
 import {buildFloor} from '../floor/plan.js'
 
-const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
-const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
+const hooks=hookThree()
 const {shelfGoods}=await import('../floor/post-packs.js')
 hooks.deregister()
 
@@ -132,7 +131,7 @@ function legacyShopTarget(banks,player,eye){
   return best
 }
 
-const featureHooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
+const featureHooks=hookThree()
 const otherBanks=[]
 for(const [file,name] of [['atomizers-feature','bottleBank'],['canal-feature','canalBank'],['cradle-feature','cradleBank'],
   ['curio-feature','curioBank'],['deep-glow-feature','deepBank'],['goowells-feature','gooBank'],['grins-feature','grinsBank'],

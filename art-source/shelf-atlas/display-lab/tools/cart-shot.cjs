@@ -1,4 +1,4 @@
-// usage (from repo root, Display Lab server on :5199): node coordination/claude/tools/cart-shot.cjs "<query>" out.png [waitMs] [eye]
+// usage (from repo root, Display Lab server on :5199): node art-source/shelf-atlas/display-lab/tools/cart-shot.cjs "<query>" out.png [waitMs] [eye]
 // Rewrites play.js in-flight so fixed views sit at cart eye height (default .95 m). Repo untouched.
 const { chromium } = require('playwright');
 (async () => {

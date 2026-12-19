@@ -8,7 +8,7 @@ Four reviewers worked in parallel from `codex/design-guide` at `7cace75`. They a
 | [visitor-flow.md](visitor-flow.md) · [routes.svg](routes.svg) | Routes around the wheel, the lift, amenities, a family from car to exit, a response to `flow-review.md` |
 | [staff-logistics.md](staff-logistics.md) | One order from truck to curb, receiving, crew rooms, parking, the cart turning check |
 | [color-identity.md](color-identity.md) | Island and bay identity inventory, purple, color and grayscale views at cart height |
-| [tools/cart-shot.cjs](tools/cart-shot.cjs) | Fixed `?shot=` capture at cart eye height (0.95 m), rewriting the page in the browser only |
+| [cart-shot.cjs](../../art-source/shelf-atlas/display-lab/tools/cart-shot.cjs) | Fixed `?shot=` capture at cart eye height (0.95 m), rewriting the page in the browser only |
 
 Screenshots are not committed because they show private Display Lab art. Each file says how to reproduce the views it relies on.
 

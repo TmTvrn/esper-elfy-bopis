@@ -3,9 +3,10 @@
 import { readFileSync } from 'node:fs'
 import { ok } from 'node:assert'
 import { pathToFileURL } from 'node:url'
+import { isLfsPointer } from './lfs-pointer.mjs'
 
 export function unpack(file) {
-  ok(!file.subarray(0, 48).toString('utf8').startsWith('version https://git-lfs.github.com/spec/v1'),
+  ok(!isLfsPointer(file),
     'Git LFS pointer (not hydrated)')
   ok(file.length >= 20 && file.toString('hex', 0, 4) === '676c5446' &&
     file.readUInt32LE(4) === 2 && file.readUInt32LE(8) === file.length, 'Invalid GLB 2 header or file length')
