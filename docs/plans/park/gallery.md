@@ -32,6 +32,14 @@ Read the two lane numbers from the approach. Follow a parcel through the glass e
 
 Use the [20-slot ledger](checkout.tsv) for actual stock, labels and order. Remove the repeated chocolate and popcorn faces in the painting. Keep Ghost Cream in the frozen chest. The left-hand rack and exit are composed for the painting. The floor plan controls their locations.
 
+## Pond · Under the pond
+
+![Bubbles beside the washbasin lead to a ceiling panel with a seed boat passing over the family restroom](pond.png)
+
+Look for the little skiff by the tap. Follow the bubbles around the mirror. From below, the ceiling looks like a pond with the underside of a pink petal floating past. Keep the light steady and the floor matte.
+
+Carry the [existing brass reeds](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/guest.webp) through the pocket doors. Fit a shallow translucent ceiling panel above the changing bed. Use a simple closed seed in the artwork to save the awakening for the dock. Set the reed stems into the wall, clear of the grab rails. Keep the original 3.80 × 4.24 m footprint, low basin, turning space and full-length changing bed. See the [three family room approaches](amenities.md).
+
 ## S2 · Ink Arcade
 
 ![Kuro draws a mountain game on a rising sheet as Blot stamps the tabletop board and Mercurial escapes an ink tin](ink-arcade.png)

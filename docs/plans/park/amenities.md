@@ -4,6 +4,10 @@
 
 Only the Station has a built public restroom. On each map distinguish built rooms from proposed ones. Put the symbol inside the room, break the wall at the actual door and lead the arrow to the approach. Keep signs legible from both 0.95 and 1.65 m. Coordinates are metres from the middle of the front glass. East is +x and north is +z.
 
+![Bubbles from the basin rise toward a seed boat in the ceiling of the Pond family room](pond.png)
+
+The [Pond study](gallery.md) keeps the existing layout. Use a shallow printed light box above the changing ledge. Recess the flowers and bubbles outside the transfer space and keep service panels accessible. The two upstairs rooms each get a different overhead view of the same journey.
+
 ## Follow the Lantern Lift
 
 - **Station.** Board on the north side of the [glass car](../../../art-source/shelf-atlas/display-lab/floor/lift-shaft.js) at z 8.54. The [Pond family restroom](../../../art-source/shelf-atlas/display-lab/floor/guest.js) sits behind its own wall beside Snack Express. Follow the lily crest around to the north face and enter southward through the 1.80 m opening at (15.25, 4.26). The sightline stop at z 7.60 is out in the aisle. [Sun and Moon](../../../art-source/shelf-atlas/display-lab/floor/staff.js) are crew facilities beyond the west wall. Keep their markers off the public plan.

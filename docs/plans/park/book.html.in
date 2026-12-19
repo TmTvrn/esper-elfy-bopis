@@ -47,6 +47,25 @@ button.active,.tabs [aria-pressed=true]{background:#a8efd5;color:#171633}
 #lightbox::backdrop{background:#090818ed}
 #lightbox img{width:100%;display:block}
 #lightbox button{position:fixed;top:14px;right:18px;box-shadow:0 2px 18px #0007}
+#model iframe{border:0;border-radius:20px;width:100%;height:840px;display:block;color-scheme:dark}
+#model{margin-top:4px}
+#rooms{grid-column:1/-1;padding:20px 0 5px;border-top:1px solid #51466a}
+#rests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:13px}
+#rests article{padding:16px 18px;border-radius:14px;background:#221f3b}
+#rests .label{color:var(--mint)}
+#rests b{display:block;font:normal 23px/1.12 Georgia;margin:5px 0}
+#rests p{font-size:14px;margin:7px 0 0}
+#profile{border-radius:14px;background:#2f2849;color:white;margin:7px 0 10px;padding:14px}
+#profile h3{font:normal 24px/1.15 Georgia;margin:0 0 5px;color:#ffe9ca}
+#profile p{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+#profile small{color:var(--mint)}
+#profile img{display:block;width:min(100%,300px);aspect-ratio:1;object-fit:contain;margin:10px auto;border-radius:12px}
+#profile button{padding:7px 11px;font-size:13px}
+#list .portrait{width:62px;height:62px;float:right;margin-left:10px;border-radius:8px}
+#list button{display:flow-root}
+#lightbox.square img{width:min(94vw,88vh,760px);margin:auto}
+#lightbox.square{width:max-content;border-radius:18px}
+#finder a{display:inline-block;margin:4px 0;font-size:14px}
 @media(max-width:810px){
  .reader p{max-width:none;font-size:15px}
  #canvas>img{max-height:none}
@@ -60,12 +79,15 @@ button.active,.tabs [aria-pressed=true]{background:#a8efd5;color:#171633}
  #lightbox img{width:max(100%,930px)}
  #maps svg{max-height:none}
  .reader h2{font-size:30px}
+ #rooms{margin-top:24px}
+ #model iframe{border-radius:13px}
 }
 </style>
 <main>
 <header><b>✦ &nbsp; WONDER WHEEL &nbsp; / &nbsp; EXPLORE</b><span>Mountain Park &nbsp; · &nbsp; Design study</span></header>
 <div class="title"><h1>The <em>sixth boat</em></h1>
-<nav class="tabs" aria-label="View"><button data-page="scenes">Paintings</button><button data-page="atlas">Floor plan</button><button data-page="drawings">Details</button></nav></div>
+<nav class="tabs" aria-label="View"><button data-page="scenes">Paintings</button><button data-page="model">3D tour</button><button data-page="atlas">Floor plan</button><button data-page="drawings">Details</button></nav></div>
+<section id="model" hidden aria-label="3D tour"></section>
 <section id="scenes">
 <div id="canvas"><img id="hero" alt=""><div class="controls"><button id="prev" aria-label="Previous painting">←</button><button id="zoom">Enlarge</button><button id="next" aria-label="Next painting">→</button></div></div>
 <div class="reader"><div><div class="paging"><span id="index" class="label"></span><button class="aux" id="locate">Find on map →</button></div><h2 id="sceneTitle"></h2></div><p id="caption"></p></div>
@@ -73,32 +95,78 @@ button.active,.tabs [aria-pressed=true]{background:#a8efd5;color:#171633}
 </section>
 <div id="atlas" class="layout" hidden><section><div class="bar"><nav aria-label="Floor"><button data-floor="S">Station</button><button data-floor="L">Loop</button><button data-floor="A">Attic</button></nav><button class="aux" id="routes">Hide routes</button></div>
 <div id="maps" class="map">%%BOARDS%%</div>
-<div id="hint"></div><div class="topbar"><select aria-label="Jump to zone" id="jump"></select><a href="#finder">Find a product ↓</a></div>
+<div id="hint"></div><div class="topbar"><select aria-label="Jump to zone" id="jump"></select><a href="#finder">Find a figure or a product ↓</a></div>
 </section>
 <aside><section id="story" aria-live="polite"><div class="label" id="key"></div><h2 id="name"></h2><p id="hook"></p><div id="action"></div></section>
-<div class="finder" id="finder"><input type="search" aria-label="Find a product, bay or design study across all floors" placeholder="Try Mab Milktooth, bay 13 or R05-28">
-<div class="filters"><button data-tab="Stock">Stock</button><button data-tab="Bays">Bays</button><button data-tab="Studies">Studies</button><button class="aux" id="all">All zones</button><button class="aux" id="moves">Floor changes</button></div>
-<div id="count" aria-live="polite"></div><div id="list"></div></div></aside></div>
+<div class="finder" id="finder"><input type="search" aria-label="Find a product, figure, display, bay or design study across all floors" placeholder="Try Tessel Morrow, bay 13 or R05-28">
+<div class="filters"><button data-tab="Stock">Stock</button><button data-tab="Bays">Bays</button><button data-tab="Cast">Cast</button><button data-tab="Sets">Sets</button><button data-tab="Studies">Studies</button></div>
+<div class="bar"><button class="aux" id="all">All zones</button><button class="aux" id="moves">Floor changes</button></div>
+<div id="count" aria-live="polite"></div><article id="profile" hidden></article><div id="list"></div></div></aside></div>
 <div id="drawings" hidden>
 <section><h2>The south bend</h2>%%ARRIVAL%%<p>The eastern cliffs hid the earlier orbit. At the south bend, the high end of the ellipse lifts the boats out of the stream. Look southeast just inside the Luna deck. The gondola hides the boats farther along. Turn north to see the entrance.</p><button data-art="Arrival">See the crossing</button></section>
 <section><h2>The uphill well</h2>%%WELL%%<p>Watch the light travel behind five shells. Approach the dry kit from the right, then turn east toward the spring. Find the vinyl editions on the Loop.</p><button data-art="S3">See Goo Falls</button></section>
+<section id="rooms"><h2>A place to pause</h2><p>Walking distances start at the Lantern Lift landing on each floor. Look for the pink reeds to find a family room. Take the lift to the Attic for a quiet space with a bench and no show audio.</p>
+<div class="bar"><nav aria-label="Places to pause"><button data-rest="Station">Station</button><button data-rest="Loop">Loop</button><button data-rest="Attic">Attic</button><button data-rest="Staff">Staff</button></nav><button data-art="Pond">See the Pond</button></div>
+<div id="rests"></div>
+</section>
 </div>
-<footer><span>204 products &nbsp; · &nbsp; 47 bays &nbsp; · &nbsp; 237 research families &nbsp; · &nbsp; Concept art and spatial studies</span><a href="https://github.com/TmTvrn/esper-elfy-bopis/pull/43">Review on GitHub →</a></footer>
+<footer><span>204 products &nbsp; · &nbsp; 47 bays &nbsp; · &nbsp; 454 cast records &nbsp; · &nbsp; 151 sets and stops &nbsp; · &nbsp; 237 research families</span><a href="https://github.com/TmTvrn/esper-elfy-bopis/pull/43">Review on GitHub →</a></footer>
 <dialog id="lightbox" aria-label="Full painting"><img alt=""><button id="close">Close ×</button></dialog>
 </main>
 %%IMAGES%%
 <script>
 'use strict'
-const {zones,data:rows,art}=%%DATA%%
+const {zones,data:rows,art,rest}=%%DATA%%
+const study=%%MODEL%%
 const id=s=>document.getElementById(s),q=s=>Array.from(document.querySelectorAll(s)),input=document.querySelector('input')
 const levels={S:'Station',L:'Loop',A:'Attic'}
 let selected='S3',tab='Stock',all=false,moves=false,index=0
+let resizeStudy
+const categories={Stock:'items · current stop → proposed home',Bays:'bays · floor → proposed home',Cast:'figures and parts · select to inspect',Sets:'displays and visits · proposed use',Studies:'source families · art review'}
+const add=(parent,tag,text,cls='')=>{
+ const el=document.createElement(tag)
+ el.textContent=text;el.className=cls;parent.append(el);return el
+}
+function visits(floor){
+ q('[data-rest]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rest===floor))
+ id('rests').replaceChildren()
+ for(const r of rest){
+   const staff=['crew','service'].includes(r.use)
+   if(floor==='Staff'?!staff:staff||r.floor!==floor)continue
+   const card=add(id('rests'),'article','')
+   add(card,'span',r.floor+' · '+r.status+' · '+r.use,'label')
+   add(card,'b',r.name)
+   const spot='Approach from the '+r.entry_side+' at ('+r.approach_x+', '+r.approach_z+')'
+   add(card,'p',(+r.walk_m?r.walk_m+' m walk. ':'')+spot+'.')
+ }
+}
+q('[data-rest]').forEach(b=>b.onclick=()=>visits(b.dataset.rest))
+visits('Station')
+function showModel(visible){
+ if(!visible){
+   resizeStudy?.disconnect()
+   id('model').replaceChildren()
+ }else if(!id('model').firstChild){
+   const viewer=document.createElement('iframe')
+   viewer.title='The Tidekeeper · interactive scale model'
+   viewer.allowFullscreen=true
+   viewer.onload=()=>{
+     const root=viewer.contentDocument?.querySelector('main')
+     if(!root)return
+     resizeStudy=new ResizeObserver(()=>{viewer.style.height=Math.ceil(root.getBoundingClientRect().height)+'px'})
+     resizeStudy.observe(root)
+   }
+   viewer.srcdoc=study
+   id('model').append(viewer)
+ }
+}
 function page(name) {
  for(const button of q('[data-page]')){
    const active=button.dataset.page===name
    button.setAttribute('aria-pressed',active)
    id(button.dataset.page).hidden=!active
  }
+ showModel(name==='model')
  if(name==='scenes') slide(index)
 }
 function slide(n) {
@@ -109,7 +177,7 @@ function slide(n) {
  id('sceneTitle').textContent=a.name
  id('caption').textContent=a.caption
  id('index').textContent=String(index+1).padStart(2,'0')+' / '+art.length+'   ·   '+a.keys.join(' + ')
- id('locate').textContent=a.keys[0]==='Arrival'?'Arrival plan →':a.keys[0]==='Atrium'?'Spring route →':'Find on map →'
+ id('locate').textContent=({Arrival:'Arrival plan →',Atrium:'Spring route →',Pond:'Family rooms →'})[a.keys[0]]||'Find on map →'
  for (const [i,b] of q('#rail button').entries())b.setAttribute('aria-pressed',i===index)
  const button=id('rail').children[index]
  id('rail').scrollLeft=button.offsetLeft-id('rail').offsetLeft-10
@@ -126,10 +194,12 @@ for(const b of q('[data-page]')) b.onclick=()=>page(b.dataset.page)
 for(const b of q('[data-art]')) b.onclick=()=>openArt(b.dataset.art)
 id('prev').onclick=()=>slide(index-1)
 id('next').onclick=()=>slide(index+1)
-id('zoom').onclick=()=>{
+function enlarge(source,square=false){
  const img=id('lightbox').querySelector('img')
- img.src=id('hero').src; img.alt=art[index].alt; id('lightbox').showModal()
+ id('lightbox').classList.toggle('square',square)
+ img.src=source.src;img.alt=source.alt;id('lightbox').showModal()
 }
+id('zoom').onclick=()=>enlarge(id('hero'))
 id('close').onclick=()=>id('lightbox').close()
 document.addEventListener('keydown',e=>{
  if(id('scenes').hidden||id('lightbox').open||e.altKey||e.metaKey||e.ctrlKey)return
@@ -137,6 +207,7 @@ document.addEventListener('keydown',e=>{
 })
 id('locate').onclick=()=>{
  const k=art[index].keys[0]
+ if(k==='Pond'){page('drawings');visits('Station');id('rooms').scrollIntoView();return}
  if(k==='Arrival')page('drawings')
  else {page('atlas');choose(k==='Atrium'?'S9':k)}
  window.scrollTo(0,0)
@@ -157,16 +228,46 @@ function story(k,bay){
  id('story').style.setProperty('--tint','#'+z.color)
  id('maps').style.setProperty('--tint','#'+z.color)
  id('action').replaceChildren()
- for(const a of art.filter(a=>a.keys.includes(k)||(k==='S9'&&a.keys[0]==='Atrium'))){
+ for(const a of art.filter(a=>a.keys.includes(k)||(k==='S9'&&a.keys[0]==='Atrium')||(k==='S1'&&a.keys[0]==='Pond'))){
    const b=document.createElement('button')
    b.textContent='See '+a.name+' →';b.onclick=()=>{index=art.indexOf(a);page('scenes');window.scrollTo(0,0)};b.className='zone-link'; id('action').append(b)
  }
  id('hint').innerHTML=f==='S'?'<span class="legend" style="color:#ffe79b">━ Scenic circuit 79.68 m</span><span class="legend" style="color:#ff9ba9">┄ Checkout 16.09 m</span><span class="legend" style="color:#cbbeff">┈ Lift 10.83 m</span><br>Explore the proposed walk. Select a bay or a neighbourhood. The grid is 5 m.':'Dotted lavender shows the proposed promenade. The central opening looks down on the Tidekeeper. The grid is 5 m.'
 }
+const fields=rows.map(r=>r.slice(0,5).concat(r[7]?.model,r[7]?.notes).join(' ').toLowerCase())
 function matches(query){
- return rows.filter(r=>(all||query||r[0]===selected)&&(!moves||r[5])&&r.slice(0,5).join(' ').toLowerCase().includes(query))
+ return rows.filter((r,i)=>(all||query||r[0]===selected)&&(!moves||r[5])&&fields[i].includes(query))
+}
+function inspect(r){
+ const card=id('profile')
+ card.replaceChildren()
+ card.hidden=!r?.[7]
+ if(card.hidden)return
+ const c=r[7]
+ add(card,'small',r[0]+' · '+c.access)
+ add(card,'h3',r[2])
+ add(card,'p',r[3])
+ const view=()=>{
+   if(c.face){
+     const pic=id(c.face).content.firstChild.cloneNode()
+     pic.alt=r[2]+' · '+c.notes
+     card.append(pic)
+     add(card,'button','Enlarge portrait').onclick=()=>enlarge(pic,true)
+   }else add(card,'p','No Gallery portrait for this model.')
+   if(c.notes)add(card,'p',c.notes)
+   add(card,'p',r[4])
+   if(c.stops)add(card,'p','Current appearances · '+c.stops.replaceAll(',',', '))
+   if(c.extra)add(card,'p',c.extra)
+   add(card,'p',c.model+(c.parent?' · part of '+c.parent:'')+(c.product?' · '+c.product:''))
+ }
+ if(c.access==='open')view()
+ else {
+   const b=add(card,'button',c.access==='opt-in'?'Open the theatre curtain':'Reveal this design')
+   b.onclick=()=>{b.remove();view();card.scrollIntoView({block:'nearest'})}
+ }
 }
 function render(){
+ inspect()
  const query=input.value.trim().toLowerCase()
  const available=matches(query)
  const hits=available.filter(r=>r[1]===tab)
@@ -177,20 +278,31 @@ function render(){
  }
  id('all').textContent=all||query?'This zone':'All zones'
  id('moves').setAttribute('aria-pressed',moves)
- id('count').textContent=(query||all?'All floors':zones[selected].name)+' · '+hits.length+' '+(tab==='Studies'?'source families · art review':tab==='Stock'?'items · current stop → proposed home':'bays · current floor → proposed home')
+ const label=hits.length===1?({Stock:'item',Bays:'bay',Cast:'cast record · select to inspect',Sets:'display or visit',Studies:'source family'})[tab]:categories[tab]
+ id('count').textContent=(query||all?'All floors':zones[selected].name)+' · '+hits.length+' '+label
  id('list').replaceChildren()
  if(!hits.length)id('list').textContent=available.length?'Choose another category above.':query?'No match. Try another name or ID.':moves?'No floor changes.':'Rest, show or circulation area. No stock assigned.'
  for(const r of hits){
    const b=document.createElement('button')
-   for(const [i,a] of ['b','span','i'].entries()){const n=document.createElement(a);n.textContent=r[i+2];b.append(n)}
-   b.onclick=()=>{story(r[0],r[6]);q('#list button').forEach(n=>n.classList.toggle('chosen',n===b));if(innerWidth<=810)id('maps').scrollIntoView({block:'start'})}
+   const c=r[7]
+   if(c?.face&&c.access==='open'){
+     const thumbnail=id(c.face).content.firstChild.cloneNode()
+     thumbnail.loading='lazy';thumbnail.className='portrait';b.append(thumbnail)
+   }
+   for(const [i,a] of ['b','span','i'].entries())add(b,a,r[i+2])
+   b.onclick=()=>{
+     story(r[0],r[6]);inspect(r)
+     q('#list button').forEach(n=>n.classList.toggle('chosen',n===b))
+     if(c)id('profile').scrollIntoView({block:'nearest'})
+     else if(innerWidth<=810)id('maps').scrollIntoView({block:'start'})
+   }
    id('list').append(b)
  }
  id('list').scrollTop=0
 }
 function choose(k,bay){
  story(k,bay);input.value='';all=false;moves=false
- tab=bay?'Bays':['Stock','Bays','Studies'].find(t=>rows.some(r=>r[0]===k&&r[1]===t))||'Stock'
+ tab=bay?'Bays':Object.keys(categories).find(t=>rows.some(r=>r[0]===k&&r[1]===t))||'Stock'
  render()
  if(bay){
   const link=q('#list button').find(b=>b.innerText.includes('Bay '+bay+' ·'))
@@ -201,11 +313,11 @@ for(const g of q('[data-key]')){
  g.onclick=e=>choose(g.dataset.key,e.target.closest('[data-bay]')?.dataset.bay)
  g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(g.dataset.key)}}
 }
-for(const b of q('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;if(tab==='Studies')moves=false;render()}
+for(const b of q('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;if(!['Stock','Bays'].includes(tab))moves=false;render()}
 for(const b of q('[data-floor]'))b.onclick=()=>choose(({S:'S3',L:'L1',A:'A1'})[b.dataset.floor])
 id('routes').onclick=()=>{id('routes').textContent=id('maps').classList.toggle('hide')?'Show routes':'Hide routes'}
 id('all').onclick=()=>{all=!(all||input.value.trim());input.value='';render()}
-id('moves').onclick=()=>{moves=!moves;if(moves){all=true;if(tab==='Studies')tab='Bays'}render()}
+id('moves').onclick=()=>{moves=!moves;if(moves){all=true;if(!['Stock','Bays'].includes(tab))tab='Bays'}render()}
 input.oninput=()=>{
  const s=input.value.toLowerCase().trim()
  moves=false

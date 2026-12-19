@@ -64,9 +64,9 @@ At P5 let the roof part over the east window trail. Move from a little model roo
 
 ## Take the guide offline
 
-Open the paintings, jump to their locations and select a numbered bay. Search the three maps by product, bay or research ID. The **Floor changes** filter lists just the 26 products or five bay families moving between floors. The **Details** page has the arrival and well drawings.
+Open a painting, jump to its location and select a numbered bay. Choose **Cast** and search for “square teeth” to find Mab. Open the curtain for her portrait. Search by display, product or research ID to see the proposed destination. The **Floor changes** filter shows the 26 products or five bay families moving between floors. Open **Details** for the arrival, well, family rooms, seats and staff facilities. Choose **3D tour** to watch the show, switch height or step through a pose in grayscale.
 
-With the paintings available via Git LFS, run `node docs/plans/park/book.mjs /tmp/Mountain-Park.html` from the repository root. Choose a fresh filename each time. Open the single HTML file in a browser. Keep generated copies outside Git. The [eight additional views for Neon](neon-shots.md) have their own art brief.
+With the game dependencies installed and the paintings and 361 Gallery portraits hydrated through Git LFS, run `node docs/plans/park/book.mjs /tmp/Mountain-Park.html` from the repository root. Choose a fresh filename each time. Open the single HTML file in a browser with WebGL 2. Keep generated copies private and outside Git. The [eight additional views for Neon](neon-shots.md) have their own art brief.
 
 ## Evidence for review
 
