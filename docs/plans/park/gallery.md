@@ -10,6 +10,14 @@ These are design studies. The plan governs clearances and shelf positions. Use t
 
 Five boats, six berths. From the footbridge the empty brass socket points toward the store. Leave gaps in the rail wide enough to see a vessel entirely surrounded by sky. Maintain the existing drop-off crossing and loading approach. The picture compresses distances to compare the two landmarks. The revised south bend is on the approach side of the store. Treat the lit facade as an early study. Mask the eyes until entry.
 
+## Arrival · The petal gate
+
+![Two shelves of volcanic rock carry feather gardens above the BOPIS sign and a pink crystal fan marks the crossing](front-garden.png)
+
+Five boats outside, five petals over the door and space for one more. Stand on the crossing to line up the empty gold frame with a tiny seed boat in a window. Take a step sideways and the boat floats free.
+
+This painting started with a render of the existing façade. Compare it with the [new 3D garden](study/crossing.md). Keep the three storeys, working pick-up lanes, parade, awnings, winged crest, wordmark and round corner lights. Use six sockets in the build. The painting has five. Give the missing petal a double brass rim, with the model boat inside the window behind it. Keep the wings clear of the peak.
+
 ## Atrium · The Tidekeeper
 
 ![Water spirals up from a spring to a cobalt creature holding a pink seed boat under a floating village](tidekeeper.png)

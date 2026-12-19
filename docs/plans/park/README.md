@@ -8,11 +8,15 @@
 
 ## Arrival · Find the missing boat
 
-Five pink boats slip off a tilted track. In the nearest crescent one gilded berth sits empty. The same six sockets appear in the brass crossing medallion. One glows pink, pointing toward the doors.
+Five pink boats slip off a tilted track. Watch for a double interval where the sixth should be. Five pink dots and one empty socket appear on the brass medallion near boarding. The empty one points toward the doors.
 
 ![Arrival plan with customer crossing, Luna Line and south bend in front of Starfall](arrival.svg)
 
 Look southeast from the brass mark just inside the Luna deck at (1.50, −32.00). The boats cross the stream. A few metres farther on, the moored gondola hides them. Shift the tall flower on the east lawn 6 m east to open up the view. Turn back toward the entrance and the summit fills the sky. Pull the planting forward to the curb islands. Leave the crossing, pickup lanes, driver sight triangles, accessible spaces and staff path clear. Give the lettering a dark treeline behind it. The first painting puts both attractions side by side. The plan gives each its own reveal.
+
+![Gardens on two mountain ledges above the existing BOPIS letters and awnings](front-garden.png)
+
+Find the empty petal above the entrance. From the crossing it frames a tiny version of the boat in a window. The [exterior model](study/crossing.md) lets you compare the garden with the existing frontage and fly beside the travellers.
 
 ![Tidekeeper lifting a single pink vessel under the inhabited crown](tidekeeper.png)
 

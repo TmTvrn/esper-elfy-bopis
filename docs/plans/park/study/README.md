@@ -2,6 +2,8 @@
 
 [Show direction](../show.md) · [Concept paintings](../gallery.md) · [Park plan](../README.md)
 
+Start outside with [Crescent crossing](crossing.md). Check the [train and pendant clearance study](train.md) before installing the moving show.
+
 Use this scale model to compare what a visitor can see at the entrance, on the ramp and from the two overlooks. It runs offline. The room uses the real [ramp paths](../../../../art-source/shelf-atlas/display-lab/floor/curve.js), storey heights and [atrium opening](../../../../art-source/shelf-atlas/display-lab/floor/envelope.js). The show, new transparent guard sections, lighting, shelves and planting are design studies. The shop here represents sightlines and scale. It omits the roof train, lift equipment, other moving attractions and live store interactions.
 
 ## Watch from three places

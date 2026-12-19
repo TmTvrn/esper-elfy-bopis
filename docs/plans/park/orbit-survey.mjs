@@ -7,6 +7,71 @@ import assert from 'node:assert/strict'
 import * as T from '../../../game/node_modules/three/build/three.module.js'
 import {buildFloor} from '../../../art-source/shelf-atlas/display-lab/floor/plan.js'
 
+// Bake authored near-detail triangles into world coordinates. Retain only
+// the part of the landscape in the viewing and ride test volume.
+const v=(x,y,z)=>new T.Vector3(x,y,z)
+const box=(a,b)=>new T.Box3(a,b)
+const rideArea=box(v(-7,-15,-85),v(51,22,-19))
+export function triangles(group,scope,area=rideArea){
+  const out=[]
+  group.updateMatrixWorld(true)
+  group.traverse(obj=>{
+    if(!obj.isMesh || obj.material.isShaderMaterial)return
+    const geo=obj.geometry, pos=geo.attributes.position, idx=geo.index
+    geo.computeBoundingBox()
+    for(let j=0;j<(obj.isInstancedMesh?obj.count:1);j++){
+      const m=new T.Matrix4()
+      if(obj.isInstancedMesh)obj.getMatrixAt(j,m)
+      m.premultiply(obj.matrixWorld)
+      const bounds=geo.boundingBox.clone().applyMatrix4(m)
+      if(!area.intersectsBox(bounds))continue
+      const name=obj.name || scope
+      const pts=Array.from({length:pos.count},(_,i)=>v().fromBufferAttribute(pos,i).applyMatrix4(m))
+      const pt=i=>pts[idx?idx.getX(i):i]
+      for(let i=0;i<(idx?.count??pos.count);i+=3){
+        const a=pt(i),b=pt(i+1),c=pt(i+2)
+        const bb=new T.Box3().setFromPoints([a,b,c])
+        if(area.intersectsBox(bb))out.push({name,bb,a,b,c})
+      }
+    }
+  })
+  return out
+}
+// Split triangle bounds along their longest axis. Use both winding directions
+// and report only the first obstruction *between* the viewer and the target.
+export function tree(items){
+  const bb=new T.Box3()
+  for(const f of items)bb.union(f.bb)
+  if(items.length<=12)return {bb,items}
+  const size=bb.getSize(v())
+  const k=size.x>size.z && size.x>size.y?'x':size.z>size.y?'z':'y'
+  items.sort((a,b)=>a.bb.min[k]+a.bb.max[k]-b.bb.min[k]-b.bb.max[k])
+  const n=items.length>>1
+  return {bb,left:tree(items.slice(0,n)),right:tree(items.slice(n))}
+}
+export function occlusion(eye,target,trees,contact){
+  const ray=new T.Ray(eye,target.clone().sub(eye).normalize())
+  let nearest=eye.distanceToSquared(target),blocker=null
+  const point=v()
+  function visit(node){
+    if(!ray.intersectsBox(node.bb))return
+    if(node.items){
+      for(const face of node.items){
+        const {a,b,c}=face
+        if(!ray.intersectTriangle(a,b,c,false,point))continue
+        const d=eye.distanceToSquared(point)
+        if(d<nearest){nearest=d;blocker=face;contact?.copy(point)}
+      }
+    }else{visit(node.left);visit(node.right)}
+  }
+  for(const index of trees)visit(index)
+  return blocker
+}
+
+
+if(import.meta.main)await survey()
+
+async function survey(){
 const root = new URL('../../../', import.meta.url)
 const floor = 'art-source/shelf-atlas/display-lab/floor/'
 const file = floor+'surroundings.js'
@@ -61,36 +126,6 @@ const crest=lunaCrest()
 crest.name='Luna crest'
 scene.add(crest)
 
-// Bake authored near-detail triangles into world coordinates. Retain only
-// the part of the landscape in the viewing and ride test volume.
-const v=(x,y,z)=>new T.Vector3(x,y,z)
-const box=(a,b)=>new T.Box3(a,b)
-const area=box(v(-7,-15,-85),v(51,22,-19))
-function triangles(group,scope){
-  const out=[]
-  group.updateMatrixWorld(true)
-  group.traverse(obj=>{
-    if(!obj.isMesh || obj.material.isShaderMaterial)return
-    const geo=obj.geometry, pos=geo.attributes.position, idx=geo.index
-    geo.computeBoundingBox()
-    for(let j=0;j<(obj.isInstancedMesh?obj.count:1);j++){
-      const m=new T.Matrix4()
-      if(obj.isInstancedMesh)obj.getMatrixAt(j,m)
-      m.premultiply(obj.matrixWorld)
-      const bounds=geo.boundingBox.clone().applyMatrix4(m)
-      if(!area.intersectsBox(bounds))continue
-      const name=obj.name || scope
-      const pts=Array.from({length:pos.count},(_,i)=>v().fromBufferAttribute(pos,i).applyMatrix4(m))
-      const pt=i=>pts[idx?idx.getX(i):i]
-      for(let i=0;i<(idx?.count??pos.count);i+=3){
-        const a=pt(i),b=pt(i+1),c=pt(i+2)
-        const bb=new T.Box3().setFromPoints([a,b,c])
-        if(area.intersectsBox(bb))out.push({name,bb,a,b,c})
-      }
-    }
-  })
-  return out
-}
 const nearest=solids.map(({name,x,X,z,Z})=>({
   name,gap:Math.hypot(Math.max(x-1.5,1.5-X,0),Math.max(z+32,-32-Z,0))
 })).sort((a,b)=>a.gap-b.gap)[0]
@@ -154,39 +189,7 @@ function sweep(x,items,halfX,halfZ,inflate=true){
 }
 const fmt=record=>Object.values(record).map(({name,gap,deg})=>name+' '+gap.toFixed(5)+' @'+deg.toFixed(1)).join(' | ')
 
-// Split triangle bounds along their longest axis. Use both winding directions
-// and report only the first obstruction *between* the viewer and the target.
-function tree(items){
-  const bb=new T.Box3()
-  for(const f of items)bb.union(f.bb)
-  if(items.length<=12)return {bb,items}
-  const size=bb.getSize(v())
-  const k=size.x>size.z && size.x>size.y?'x':size.z>size.y?'z':'y'
-  items.sort((a,b)=>a.bb.min[k]+a.bb.max[k]-b.bb.min[k]-b.bb.max[k])
-  const n=items.length>>1
-  return {bb,left:tree(items.slice(0,n)),right:tree(items.slice(n))}
-}
 const staticTree=tree(forecourt)
-function occlusion(eye,target,land){
-  const ray=new T.Ray(eye,target.clone().sub(eye).normalize())
-  let nearest=eye.distanceToSquared(target),blocker=null
-  const point=v()
-  function visit(node){
-    if(!ray.intersectsBox(node.bb))return
-    if(node.items){
-      for(const face of node.items){
-        const {a,b,c}=face
-        if(!ray.intersectTriangle(a,b,c,false,point))continue
-        const d=eye.distanceToSquared(point)
-        if(d<nearest){nearest=d;blocker=face}
-      }
-    }else{visit(node.left);visit(node.right)}
-  }
-  visit(staticTree)
-  visit(land)
-  return blocker
-}
-
 const {world,job}=buildFloor()
 const plan=job.routePlanner(world)
 const sites=[
@@ -209,7 +212,7 @@ function visibility(x,items,report=false){
       for(let i=0;i<360;i++){
         const target=track(x,i*Math.PI/180)
         target.y-=.9
-        const hit=occlusion(eye,target,land)
+        const hit=occlusion(eye,target,[land,staticTree])
         if(!hit)continue
         blocked[hit.name]=(blocked[hit.name]??0)+1
       }
@@ -239,3 +242,4 @@ for(const x of [34,40]){
   }
 }
 hook.deregister()
+}
