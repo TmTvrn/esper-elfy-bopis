@@ -8,7 +8,7 @@ These are design studies. The plan governs clearances and shelf positions. Use t
 
 ![Five pink vessels crossing gaps in a tilted gold and turquoise track over the stream](orbit.png)
 
-Five boats, six berths. From the footbridge the empty brass socket points toward the store. Leave gaps in the rail wide enough to see a vessel entirely surrounded by sky. Maintain the existing drop-off crossing and loading approach. The picture compresses distances to compare the two landmarks.
+Five boats, six berths. From the footbridge the empty brass socket points toward the store. Leave gaps in the rail wide enough to see a vessel entirely surrounded by sky. Maintain the existing drop-off crossing and loading approach. The picture compresses distances to compare the two landmarks. The revised south bend is on the approach side of the store. Treat the lit facade as an early study. Mask the eyes until entry.
 
 ## Atrium · The Tidekeeper
 
@@ -22,13 +22,21 @@ The missing boat is a nursery. At ground level, a seed glows. At the Loop railin
 
 Find the gold key. Visitors first see it trapped inside Jellykeep. A drop lifts it toward the mushroom and the oversized pack lights up. Give the key a single location in each pose so visitors can track it. The dry counter lets them pop the wet well or tip the beads, then pick up the matching twin kit.
 
-Use [Jellykeep](../../../art-source/shelf-atlas/display-lab/casting/refs/jellykeep.jpg), [Bubblepox](../../../art-source/shelf-atlas/display-lab/casting/refs/bubblepox.jpg) and the [actual working kit](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp). Carry the hanging tab cutout into the architecture. Tighten the gap behind the well to the [drawn section](well.svg). Keep the demo at the outer edge on the right, outside the P3 turn. Use the middle three shells for show only. A Bubblepox appearance here belongs to the same Gunkworks family.
+Use [Jellykeep](../../../art-source/shelf-atlas/display-lab/casting/refs/jellykeep.jpg), [Bubblepox](../../../art-source/shelf-atlas/display-lab/casting/refs/bubblepox.jpg) and the [actual working kit](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp). Carry the hanging tab cutout into the architecture. Tighten the gap behind the well to the [drawn section](well.svg). Keep the demo at the outer edge on the right, outside the P3 turn. Move all vinyl sales to L6. Replace the outer packs in this study with stationary samples. A Bubblepox appearance here belongs to the same Gunkworks family.
 
 ## S5 · Understone
 
 ![An enormous red mech hangs a golden joint over a workbench in the mountain garage](understone.png)
 
 The pilot has stopped for tea. Catch the glint of a tiny cup through a window in the chest. Look inside the model kit for its twin. Keep the hanging hand above the workbench and treat the frame of the shutter as a sightline mask. Use the scale change to teach the snap joint.
+
+## S7 · Tideworks
+
+![SipZip lifts the first orange sail racer past the ice arch while a visitor works the miniature rudder](tideworks.png)
+
+The hero is the [wave-headed alien](../../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png) with a coral visor and a chartreuse knitted scarf. Keep the alien’s drink in one hand. Release the first orange racer from the other. The tiny boat at the visitor’s rudder belongs to the existing Sail Racer line. Give the demonstration a dry control and a still package beside it.
+
+This ChatGPT Images close-up builds on [Neon’s 1344 × 756 approach study](https://github.com/TmTvrn/esper-elfy-bopis/blob/c5f9657a/docs/plans/park/neon/s7-tideworks.jpg). Keep the ice portal and amber shelf niches from the approach. Replace the large blue bottle with the alien, keep the boat launch inside a side bay and scale the overhead ribbon to clear the 3.20 m portal. Omit the extra balconies. Keep the room inside one storey.
 
 ## L1 · Grin Theatre
 
@@ -46,4 +54,4 @@ Each thread becomes an outfit. Follow a single yellow thread over the ceiling to
 
 Use [Prism Heddle](../../../art-source/shelf-atlas/display-lab/casting/refs/prism_heddle.jpg), [Lady Aloft](../../../art-source/shelf-atlas/display-lab/casting/refs/lady_aloft.jpg) and [Opaline](../../../art-source/shelf-atlas/display-lab/casting/refs/opaline.jpg). Keep six full wardrobe leaves with narrow accessory recesses between them. Angle the hinged leaves so the pearl opens as visitors walk past. The runway is flush and the thread runs stay overhead. Soften the gloss underfoot so trim reads as inlay, never a step.
 
-All six original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
+All seven original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.
