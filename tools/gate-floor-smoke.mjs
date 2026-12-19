@@ -19,6 +19,7 @@ import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isLfsPointer } from './lfs-pointer.mjs'
 
 const ROOT = process.env.GATE_TREE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outFile = process.argv[2]
@@ -58,7 +59,7 @@ try {
       if (r.status() === 200 && /image|gltf|octet/.test(type) && (length === undefined || Number(length) < 1024)) {
         try {
           const body = await r.body()
-          if (body.length < 1024 && body.subarray(0, 24).toString() === 'version https://git-lfs') report.lfsPointers.push(r.url())
+          if (isLfsPointer(body)) report.lfsPointers.push(r.url())
         } catch {}
       }
     })
