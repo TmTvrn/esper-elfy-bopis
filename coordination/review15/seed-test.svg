@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="888" viewBox="0 0 1200 888" font-family="DejaVu Sans,sans-serif" fill="#faf5e8" font-size="18">
+<title>Ravine Club · two ways to make one seed readable</title>
+<desc>Calibrated plan of two alternative marker faces, two cart approaches, an adult standing before the ridge, and a current shelf conflict. At 568 display height the angled treatment projects to 41.8 pixels on both approaches without shopper overlap.</desc>
+<defs>
+<pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#4e2f46"/><path d="M0 0V10" stroke="#ff96a1" stroke-width="4"/></pattern>
+<g id="kernel"><path fill="#ffd685" d="M0 -32Q39 -16 20 7Q27 41 -4 26Q-40 28 -24 -4Q-28 -28 0 -32"/><path fill="#32243c" d="M1 -21Q23 1 3 18Q-21 5 1 -21"/><path fill="#ffd685" d="M-1 -8Q10 2 2 8Q-8 1 -1 -8"/></g>
+</defs>
+<rect width="1200" height="888" fill="#11152a"/>
+<use href="#kernel" transform="translate(67 58) scale(.93)"/>
+<text x="114" y="70" font-size="35" font-weight="bold">One seed, two arrivals</text>
+<text x="1157" y="64" text-anchor="end" fill="#ffd685">RAVINE CLUB   /   568 px   •   6756c97e</text>
+<text x="43" y="119" fill="#bdc9db">Compare the same 72 cm square from two marks, each 4 m before the pivot. Sightlines assume bay 41 moves.</text>
+<rect x="37" y="153" width="610" height="583" rx="20" fill="#19293a"/>
+<text x="63" y="193" font-size="21" font-weight="bold">Cart approach</text>
+<text x="619" y="193" text-anchor="end" fill="#bec9db">+x right    +z down</text>
+<!-- x=14 at 77 and z=24 at 236, 52 px/m -->
+<g transform="translate(77 236) scale(52)">
+<g fill="none" stroke="#344657" stroke-width=".02">
+<path d="M0 0H10M0 2H10M0 4H10M0 6H10M0 8H10M0 0V8M2 0V8M4 0V8M6 0V8M8 0V8M10 0V8"/>
+</g>
+<rect x="3" y="7" width="6.5" height=".8" fill="#564353"/>
+<path d="M5.5 .7V4.7H1.5" stroke="#304657" stroke-width="1.60" stroke-linejoin="round" fill="none"/>
+<path d="M5.5 .7V4.7H1.5" stroke="#9caac4" stroke-width=".035" stroke-dasharray=".13 .10" fill="none"/>
+<path d="M5.5 .7L5.32356 7L1.5 4.7" stroke="#e7efff" opacity=".8" stroke-width=".04" stroke-dasharray=".09 .08" fill="none"/>
+<path d="M5.5 .7L7.54544 6.74544" stroke="#85ebd6" stroke-width=".052"/>
+<path d="M1.5 4.7L7.54544 6.74544" stroke="#c1a3ff" stroke-width=".052"/>
+<path d="M4.96356 7h.72" stroke="#fff" stroke-width=".10"/>
+<path d="M7.29088 7L7.8 6.49088V7Z" fill="#987045"/>
+<path d="M7.29088 7L7.8 6.49088" stroke="#ffd685" stroke-width=".10"/>
+<rect x="5.25" y="6.10" width=".5" height=".5" fill="#ff96a1"/>
+<path d="M5.25 6.10l.5 .5M5.25 6.6l.5 -.5" stroke="#4e2f46" stroke-width=".045"/>
+<circle cx="5.5" cy=".7" r=".16" fill="#85ebd6"/>
+<circle cx="1.5" cy="4.7" r=".16" fill="#c1a3ff"/>
+<circle cx="5.5" cy="4.7" r=".12" fill="#fff"/>
+</g>
+<path d="M229 340H549" stroke="url(#stripe)" stroke-width="9"/>
+<text x="344" y="266" text-anchor="end" fill="#85ebd6">A    from Little Wild</text>
+<text x="229" y="319" fill="#ff96a1">41   current axis</text>
+<text x="90" y="418" fill="#c1a3ff">B    from R1</text>
+<text x="356" y="448" text-anchor="end">Pivot</text>
+<text x="336" y="573" text-anchor="end" fill="#ff96a1">Shopper</text>
+<text x="355" y="626" text-anchor="middle">1</text>
+<text x="475" y="626" text-anchor="middle" fill="#ffd685">2</text>
+<text x="570" y="626" text-anchor="end">Ridge</text>
+<path d="M77 671V680H181V671" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="129" y="706" text-anchor="middle">2 m</text>
+<text x="617" y="692" text-anchor="end" fill="#bdc9db">Shaded path    1.60 m turn buffer</text>
+<rect x="665" y="153" width="498" height="583" rx="20" fill="#24243d"/>
+<text x="692" y="193" font-size="21" font-weight="bold">Projected face at cart height</text>
+<text x="692" y="222" fill="#bdc9db">Centered crops    /    2 drawing units per pixel</text>
+<text x="902" y="262" fill="#85ebd6" text-anchor="middle">A</text>
+<text x="1061" y="262" fill="#c1a3ff" text-anchor="middle">B</text>
+<text x="691" y="341" font-weight="bold">1   Flat</text>
+<text x="691" y="369" fill="#bdc9db">2.20 m</text>
+<rect x="859.7" y="295.7" width="84.6" height="84.6" fill="#85ebd6"/>
+<rect x="859.7" y="368.36" width="55.84" height="11.94" fill="url(#stripe)"/>
+<path d="M1018.7 256.7L1103.3 315.9V443.3L1018.7 410.6Z" fill="#c1a3ff" transform="translate(2122 18) scale(-1 1)"/>
+<text x="901" y="414" text-anchor="middle">42.3 px</text>
+<text x="1061" y="489" text-anchor="middle">42.3 px</text>
+<text x="692" y="458" fill="#ff96a1">Lower edge</text>
+<text x="692" y="483" fill="#ff96a1">partly hidden</text>
+<path d="M811 448L879 397L893 373" stroke="#ff96a1" fill="none" stroke-width="2"/>
+<path d="M691 512H1137" stroke="#53506b"/>
+<text x="691" y="573" fill="#ffd685" font-weight="bold">2   Fold</text>
+<text x="691" y="601" fill="#bdc9db">2.76 m</text>
+<path d="M860.2 531L943.8 553.4V638L860.2 623Z" fill="#85ebd6"/>
+<path d="M1019.2 553.4L1102.8 531V623L1019.2 638Z" fill="#c1a3ff"/>
+<text x="902" y="674" text-anchor="middle">41.8 px</text>
+<text x="1061" y="674" text-anchor="middle">41.8 px</text>
+<text x="692" y="710" fill="#ffd685">Both faces clear the paused shopper.</text>
+<text x="43" y="787" font-size="22" font-weight="bold">Trial the 45° fold.</text>
+<text x="43" y="824" fill="#bdc9db">The earlier flat return was 15.5 px wide here.</text>
+<text x="604" y="787">Keep the low cue through the turn.</text>
+<text x="604" y="824" fill="#bdc9db">The high fold starts clipping 1.04 m before it.</text>
+</svg>

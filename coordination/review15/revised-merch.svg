@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 936">
+  <title>Station checkout and two proposed Attic play tests</title>
+  <rect width="1500" height="936" fill="#131c32" />
+  <text x="36" y="45" fill="#fbf5e8" style="font: bold 31px DejaVu Sans,sans-serif;text-anchor:start">Star Post   /   Which play area would move?</text>
+  <text x="36" y="79" fill="#62dfcf" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:start">Existing solids in grey   •   x increases right, z increases down   •   1 m grid throughout   •   Trial boundaries only</text>
+  <text x="45" y="124" fill="#fbf5e8" style="font: bold 20px DejaVu Sans,sans-serif;text-anchor:start">01   Station   /   fixed Stage 03, two payment lanes</text>
+  <rect x="48" y="164" width="735" height="665" fill="#1f2a46" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="48,164 48,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="83,164 83,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="83" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-26</text>
+  <polyline points="118,164 118,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="153,164 153,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="153" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-24</text>
+  <polyline points="188,164 188,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="223,164 223,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="223" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-22</text>
+  <polyline points="258,164 258,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="293,164 293,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="293" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-20</text>
+  <polyline points="328,164 328,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="363,164 363,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="363" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-18</text>
+  <polyline points="398,164 398,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="433,164 433,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="433" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-16</text>
+  <polyline points="468,164 468,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="503,164 503,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="503" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-14</text>
+  <polyline points="538,164 538,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="573,164 573,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="573" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-12</text>
+  <polyline points="608,164 608,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="643,164 643,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="643" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-10</text>
+  <polyline points="678,164 678,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="713,164 713,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="713" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-8</text>
+  <polyline points="748,164 748,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="783,164 783,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="783" y="156.3" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-6</text>
+  <polyline points="48,164 783,164" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="168.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">0</text>
+  <polyline points="48,199 783,199" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,234 783,234" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="238.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">2</text>
+  <polyline points="48,269 783,269" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,304 783,304" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="308.20000000000005" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">4</text>
+  <polyline points="48,339 783,339" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,374 783,374" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="378.20000000000005" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">6</text>
+  <polyline points="48,409 783,409" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,444 783,444" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="448.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">8</text>
+  <polyline points="48,479 783,479" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,514 783,514" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="518.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">10</text>
+  <polyline points="48,549 783,549" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,584 783,584" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="588.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">12</text>
+  <polyline points="48,619 783,619" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,654 783,654" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="658.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">14</text>
+  <polyline points="48,689 783,689" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,724 783,724" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="728.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">16</text>
+  <polyline points="48,759 783,759" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="48,794 783,794" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="32.95000000000001" y="798.2" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">18</text>
+  <polyline points="48,829 783,829" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <rect x="545.0" y="164" width="276.5" height="38.150000000000006" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="385.74999999999994" y="164" width="129.50000000000003" height="101.15" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="618.5" y="449.25" width="76.99999999999997" height="45.50000000000003" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="211.79999999999998" y="745.1166666666668" width="119.07000000000004" height="35.93333333333335" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="211.79999999999998" y="601.3833333333334" width="112.70000000000009" height="143.73333333333335" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="211.79999999999998" y="565.45" width="119.07000000000004" height="35.93333333333335" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="255.54999999999998" y="781.0500000000001" width="65.8000000000001" height="19.2499999999999" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="249.25" y="556.0" width="72.10000000000008" height="9.449999999999985" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="623.54" y="608.185" width="13.614999999999977" height="51.379999999999995" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="603.4499999999999" y="362.45" width="23.100000000000005" height="23.100000000000005" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="603.4499999999999" y="593.45" width="23.100000000000005" height="23.100000000000005" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="234.55000000000007" y="283.7" width="61.16249999999995" height="215.6" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="254.50000000000009" y="499.3" width="37.45000000000001" height="9.449999999999985" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="254.50000000000009" y="274.25" width="37.45000000000001" height="9.450000000000001" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="430.55007629203556" y="511.8305430107698" width="97.75412422975312" height="101.60541008373465" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="504.28316103078635" y="500.5705721921328" width="56.73224257217832" height="59.45079729263579" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="363" y="269" width="17.5" height="560" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="380.5" y="269" width="180.25" height="336.0" fill="#62dfcf" fill-opacity="0.1" stroke="#62dfcf" stroke-width="2" stroke-dasharray="none" />
+  <rect x="380.5" y="353.0" width="15.749999999999975" height="157.5" fill="#62dfcf" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="93.50000000000003" y="279.5" width="15.749999999999975" height="157.5" fill="#b9a1ff" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="285.3,409 505.45,409" stroke="#b9a1ff" stroke-width="3" stroke-dasharray="6 5" fill="none" />
+  <polyline points="285.3,479 505.45,479" stroke="#b9a1ff" stroke-width="3" stroke-dasharray="6 5" fill="none" />
+  <polyline points="434.05,353 434.05,510.5" stroke="#62dfcf" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <polyline points="487.25,353 487.25,510.5" stroke="#62dfcf" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <polyline points="541.5,353 541.5,510.5" stroke="#62dfcf" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <polyline points="597.5,465.7 597.5,549.7 573,584.7 573,713.15 779.5,713.15" stroke="#fbf5e8" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <polyline points="591.9,483.9 597.5,468.5 603.1,483.9" stroke="#fbf5e8" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <polyline points="716.5,465.7 716.5,549.7 716.5,584.7 716.5,713.15 779.5,713.15" stroke="#fbf5e8" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <polyline points="710.9,483.9 716.5,468.5 722.1,483.9" stroke="#fbf5e8" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <polyline points="597.5,465.7 597.5,441.9 567.4,408.3 567.4,255.7 779.5,255.7" stroke="#ffd082" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <polyline points="716.5,465.7 716.5,255.7" stroke="#ffd082" stroke-width="3" stroke-dasharray="none" fill="none" />
+  <text x="597.5" y="453.45" fill="#ffd082" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:middle">↑</text>
+  <text x="716.5" y="453.45" fill="#ffd082" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:middle">↑</text>
+  <text x="450.5" y="218.25" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Stage 03</text>
+  <text x="678" y="188.5" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Pickup</text>
+  <text x="267.45" y="354.04999999999995" fill="#131c32" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:middle">30</text>
+  <text x="258" y="678.5" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Try Me</text>
+  <text x="479.55" y="554.25" fill="#131c32" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Cozy</text>
+  <text x="657.0" y="476.9" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Till</text>
+  <text x="618.5" y="539.9000000000001" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">01</text>
+  <text x="737.5" y="539.9000000000001" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">02</text>
+  <text x="168.74999999999997" y="381.0" fill="#b9a1ff" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Old trial</text>
+  <text x="471.15" y="306.45000000000005" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Plan B</text>
+  <text x="476.75" y="683.75" fill="#ff897e" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:middle">−9.23 m²</text>
+  <text x="163.50000000000003" y="533.95" fill="#ffd082" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">30 stays</text>
+  <text x="163.50000000000003" y="552.5" fill="#ffd082" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">0 m² lost</text>
+  <text x="577.9" y="774.75" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">01 Express     02 Family</text>
+  <text x="577.9" y="801.0" fill="#ffd082" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Inbound white   /   Outbound gold</text>
+  <text x="45" y="867" fill="#b9a1ff" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Lavender strokes show the earlier shelf and crossings at z 7 and 9.</text>
+  <text x="45" y="897" fill="#62dfcf" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Mint shows the revised full B footprint. Queue lines are schematic.</text>
+  <text x="837" y="124" fill="#fbf5e8" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:start">02   Move Tumble Yard</text>
+  <rect x="845" y="164" width="297" height="351" fill="#1f2a46" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="845,164 845,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="872,164 872,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="872" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-20</text>
+  <polyline points="899,164 899,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="926,164 926,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="926" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-18</text>
+  <polyline points="953,164 953,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="980,164 980,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="980" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-16</text>
+  <polyline points="1007,164 1007,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1034,164 1034,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1034" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-14</text>
+  <polyline points="1061,164 1061,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1088,164 1088,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1088" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-12</text>
+  <polyline points="1115,164 1115,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1142,164 1142,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1142" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-10</text>
+  <polyline points="845,164 1142,164" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,191 1142,191" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="194.24000000000004" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">28</text>
+  <polyline points="845,218 1142,218" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,245 1142,245" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="248.24" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">30</text>
+  <polyline points="845,272 1142,272" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,299 1142,299" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="302.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">32</text>
+  <polyline points="845,326 1142,326" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,353 1142,353" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="356.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">34</text>
+  <polyline points="845,380 1142,380" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,407 1142,407" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="410.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">36</text>
+  <polyline points="845,434 1142,434" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,461 1142,461" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="464.23999999999995" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">38</text>
+  <polyline points="845,488 1142,488" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="845,515 1142,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="833.39" y="518.24" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">40</text>
+  <rect x="1129.9850000000001" y="275.5100000000001" width="12.015000000000008" height="34.019999999999946" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1009.5649999999999" y="275.618" width="81.27000000000004" height="33.804000000000066" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="945.1700000000001" y="275.78000000000003" width="63.98999999999998" height="33.480000000000054" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="164" width="110.15999999999995" height="1.8900000000000077" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="476.30000000000007" width="17.820000000000004" height="13.859999999999864" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="448.58" width="27.621382784369313" height="27.720000000000113" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="365.42" width="27.559091883091984" height="83.15999999999995" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="337.7000000000001" width="27.08356686269699" height="27.71999999999992" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="323.84000000000003" width="17.820000000000004" height="13.860000000000056" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1139.84" y="461.5399999999999" width="2.160000000000002" height="46.71000000000011" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="490.15999999999997" width="15.390000000000008" height="7.290000000000084" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="845" y="316.54999999999995" width="15.390000000000008" height="7.290000000000084" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1124.99" y="463.96999999999997" width="14.849999999999971" height="50.75999999999988" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="1035.89,164 1035.89,515" stroke="#b9a1ff" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <text x="988.1" y="297.92" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">Orbit Loom</text>
+  <text x="1088" y="202.34000000000003" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Crown</text>
+  <rect x="891.71" y="321.14" width="47.18249999999996" height="166.3199999999999" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="907.1" y="487.4599999999999" width="28.890000000000008" height="7.290000000000084" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="907.1" y="313.8499999999999" width="28.890000000000008" height="7.290000000000084" fill="#ffd082" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="914.66" y="420.5" fill="#131c32" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:middle">30</text>
+  <rect x="955.7" y="327.3499999999999" width="40.49999999999995" height="29.70000000000004" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1002.95" y="321.68000000000006" width="24.30000000000001" height="41.03999999999989" fill="#62dfcf" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="971.09" y="312.5" width="64.79999999999995" height="64.79999999999995" fill="none" fill-opacity="1" stroke="#fbf5e8" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="1021.5799999999999" y="401.5999999999999" fill="#ff897e" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Blocked</text>
+  <text x="980" y="506.09000000000003" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">+11.34 m² fixture</text>
+  <text x="1167" y="124" fill="#fbf5e8" style="font: bold 18px DejaVu Sans,sans-serif;text-anchor:start">03   Move Cozy instead</text>
+  <rect x="1175" y="164" width="297" height="351" fill="#1f2a46" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="1175,164 1175,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1202,164 1202,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1202" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-20</text>
+  <polyline points="1229,164 1229,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1256,164 1256,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1256" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-18</text>
+  <polyline points="1283,164 1283,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1310,164 1310,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1310" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-16</text>
+  <polyline points="1337,164 1337,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1364,164 1364,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1364" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-14</text>
+  <polyline points="1391,164 1391,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1418,164 1418,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1418" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-12</text>
+  <polyline points="1445,164 1445,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1472,164 1472,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1472" y="158.06000000000003" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">-10</text>
+  <polyline points="1175,164 1472,164" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,191 1472,191" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="194.24000000000004" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">28</text>
+  <polyline points="1175,218 1472,218" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,245 1472,245" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="248.24" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">30</text>
+  <polyline points="1175,272 1472,272" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,299 1472,299" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="302.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">32</text>
+  <polyline points="1175,326 1472,326" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,353 1472,353" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="356.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">34</text>
+  <polyline points="1175,380 1472,380" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,407 1472,407" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="410.2399999999999" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">36</text>
+  <polyline points="1175,434 1472,434" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,461 1472,461" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="464.23999999999995" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">38</text>
+  <polyline points="1175,488 1472,488" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <polyline points="1175,515 1472,515" stroke="#33405d" stroke-width="1" stroke-dasharray="none" fill="none" />
+  <text x="1163.39" y="518.24" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">40</text>
+  <rect x="1459.9850000000001" y="275.5100000000001" width="12.015000000000008" height="34.019999999999946" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1339.565" y="275.618" width="81.27000000000004" height="33.804000000000066" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1275.17" y="275.78000000000003" width="63.98999999999998" height="33.480000000000054" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="164" width="110.15999999999995" height="1.8900000000000077" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="476.30000000000007" width="17.820000000000004" height="13.859999999999864" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="448.58" width="27.621382784369313" height="27.720000000000113" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="365.42" width="27.559091883091984" height="83.15999999999995" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="337.7000000000001" width="27.08356686269699" height="27.71999999999992" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="323.84000000000003" width="17.820000000000004" height="13.860000000000056" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1469.84" y="461.5399999999999" width="2.160000000000002" height="46.71000000000011" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="490.15999999999997" width="15.390000000000008" height="7.290000000000084" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1175" y="316.54999999999995" width="15.390000000000008" height="7.290000000000084" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1454.99" y="463.96999999999997" width="14.849999999999971" height="50.75999999999988" fill="#596680" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <polyline points="1365.89,164 1365.89,515" stroke="#b9a1ff" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <text x="1318.1" y="297.92" fill="#fbf5e8" style="font: bold 12px DejaVu Sans,sans-serif;text-anchor:middle">Orbit Loom</text>
+  <text x="1418" y="202.34000000000003" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Crown</text>
+  <rect x="1206.860058853856" y="386.42641889402256" width="75.4103244058096" height="78.3813163503095" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1263.7398670808923" y="377.74015569107394" width="43.764872841394705" height="45.86204362574742" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1246.28" y="426.43999999999994" fill="#131c32" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Cozy</text>
+  <rect x="1249.25" y="327.3499999999999" width="40.5" height="29.70000000000004" fill="#ff897e" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1211.45" y="321.68000000000006" width="24.29999999999996" height="41.03999999999989" fill="#62dfcf" fill-opacity="1" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="1301.0900000000001" y="312.5" width="64.79999999999995" height="64.79999999999995" fill="none" fill-opacity="1" stroke="#fbf5e8" stroke-width="2" stroke-dasharray="4 3" />
+  <rect x="1196.6" y="180.20000000000005" width="248.39999999999998" height="81.0" fill="#62dfcf" fill-opacity="0.14" stroke="#62dfcf" stroke-width="2" stroke-dasharray="none" />
+  <text x="1318.1" y="227.45000000000005" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">←  3 m clear  →</text>
+  <text x="1310" y="506.09000000000003" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">+9.92 m² fixture</text>
+  <text x="845" y="554" fill="#fbf5e8" style="font: bold 21px DejaVu Sans,sans-serif;text-anchor:start">Attic   /   two mutually exclusive static tests</text>
+  <text x="845" y="590" fill="#b9a1ff" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Purple edge = W8   •   White square = 2.40 m trial turn</text>
+  <text x="845" y="621" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Pink block = paused family    •    Mint block = parked cart</text>
+  <text x="845" y="674" fill="#ffd082" style="font: bold 19px DejaVu Sans,sans-serif;text-anchor:start">02   Reject this doorway</text>
+  <text x="845" y="706" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Moving bay 30 adds no net play area. The family and cart</text>
+  <text x="845" y="732" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">block the proposed turn beside the relocated shelf.</text>
+  <text x="845" y="784" fill="#ff897e" style="font: bold 19px DejaVu Sans,sans-serif;text-anchor:start">03   Retain play for now</text>
+  <text x="845" y="815" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Moving Cozy alone leaves a clear turn at the marked stop.</text>
+  <text x="845" y="841" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">The gap farther down narrows to 2.16 m inside W8.</text>
+  <text x="845" y="867" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Use the northern link for a later access test.</text>
+  <text x="845" y="897" fill="#62dfcf" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">No net floor area gained in either relocation.</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#f5f2e5">
+<title>Before the turn · 0d26d28f cart sightlines</title>
+<desc>Top view with two observers 4 metres before the proposed east corner and two rays to one flush seed. The current bay intersects one ray. The western margin of the east ribbon misses both baffles.</desc>
+<defs>
+<pattern id="warn" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#45253c"/><path d="M0 0V10" stroke="#f28a98" stroke-width="4"/></pattern>
+<g id="seed">
+<path fill="#ffcd79" d="M0 -32Q39 -16 20 7Q27 41 -4 26Q-40 28 -24 -4Q-28 -28 0 -32"/>
+<path fill="#33203d" d="M1 -21Q23 1 3 18Q-21 5 1 -21"/>
+<path fill="#ffcd79" d="M-1 -8Q10 2 2 8Q-8 1 -1 -8"/>
+</g>
+</defs>
+<rect width="1200" height="900" fill="#11152a"/>
+<text x="42" y="54" font-size="36" font-weight="bold">Before the turn</text>
+<text x="1158" y="51" text-anchor="end" fill="#ffcd79">ATTIC   /   PLAN A     •     0d26d28f     •     15</text>
+<text x="42" y="91" fill="#bdc9db">Proposed seed on the ridge    /    cart eye 0.95 m    /    read from two approaches, 4 m before pivot</text>
+<rect x="38" y="126" width="708" height="616" rx="20" fill="#1b293b"/>
+<text x="65" y="166" font-weight="bold" fill="#85ebd6">01   EAST    /    RAVINE CLUB</text>
+<text x="712" y="166" text-anchor="end" fill="#bcc8da">+x right    +z down</text>
+<!-- x 12 at 72, z 24 at 212. Scale 52 units/m -->
+<g transform="translate(72 212) scale(52)">
+<g stroke="#374759" stroke-width=".018" fill="none">
+<path d="M0 0H12M0 2H12M0 4H12M0 6H12M0 8H12M0 0V8M2 0V8M4 0V8M6 0V8M8 0V8M10 0V8M12 0V8"/>
+</g>
+<rect x="5" y="7" width="6.5" height=".8" fill="#6e5247"/>
+<rect x="9.44" y="7" width=".72" height=".08" fill="#ffcd79"/>
+<rect x="4.92" y="1.93" width="6.16" height=".14" fill="url(#warn)"/>
+<path d="M1 5.65L2 4.7H7.5V.25" stroke="#969bb5" stroke-width=".06" stroke-dasharray=".14 .11" fill="none"/>
+<path d="M7.5 .7L9.8 7" stroke="#85ebd6" stroke-width=".067" fill="none"/>
+<path d="M3.5 4.7L9.8 7" stroke="#c1a3ff" stroke-width=".067" fill="none"/>
+<g fill="#85ebd6">
+<circle cx="7.5" cy=".7" r=".17"/><path d="M7.37 3.5H7.63L7.5 3.8Z"/>
+</g>
+<g fill="#c1a3ff">
+<circle cx="3.5" cy="4.7" r=".17"/><path d="M5.9 4.57V4.83L6.2 4.7Z"/>
+</g>
+<circle cx="7.5" cy="4.7" r=".13" fill="#fff"/>
+<circle cx="1" cy="5.65" r=".11" fill="#fff"/>
+<path d="M.45 6.5H1.6" stroke="#9da5c0" stroke-width=".15"/>
+<path d="M8.12 1.85l.3 .3m0 -.3l-.3 .3" stroke="#ff91a2" stroke-width=".085"/>
+</g>
+<path d="M328 316H648" stroke="url(#warn)" stroke-width="10"/>
+<path d="M491 306L507 326M507 306L491 326" stroke="#ff91a2" stroke-width="4"/>
+<text x="440" y="243" text-anchor="end" fill="#85ebd6">A    from Little Wild</text>
+<text x="321" y="352" fill="#ff9cab">41    current shelf axis</text>
+<text x="141" y="428" fill="#c1a3ff">B    from R1</text>
+<text x="125" y="584" text-anchor="middle">R1</text>
+<text x="481" y="438">Pivot</text>
+<text x="344" y="604" fill="#ffdfaf">Ridge    /    2.60 m high</text>
+<use href="#seed" transform="translate(582 576) scale(.55)"/>
+<path d="M77 682V692H181V682" stroke="#fff" stroke-width="2" fill="none"/>
+<text x="129" y="719" text-anchor="middle">2 m</text>
+<text x="710" y="694" text-anchor="end" fill="#ffcd79">Seed at x 21.80    z 31.00</text>
+<text x="710" y="721" text-anchor="end" fill="#bdc9db">Symbol enlarged    •    0.72 m gold strip</text>
+<rect x="767" y="126" width="395" height="616" rx="20" fill="#23243d"/>
+<text x="791" y="166" font-weight="bold" fill="#ffcd79">02   EAST    /    LONG VIEW</text>
+<g transform="translate(850 186) scale(9)">
+<rect x="0" y=".5" width="16.48" height="37" fill="#235051"/>
+<rect x="7.9286" y="12.857" width="7.5" height="4.286" fill="#132538"/>
+<rect x="4" y="18.5" width="7" height=".8" fill="#ffcd79"/>
+<rect x="3.5" y="31" width="6.5" height=".8" fill="#ffcd79"/>
+<path d="M2 4V34" stroke="#ff9cab" stroke-width=".35"/>
+<path d="M6.68 4V18.5" stroke="#85ebd6" stroke-width=".35"/>
+</g>
+<text x="838" y="230" text-anchor="end">4</text>
+<text x="838" y="498" text-anchor="end">34</text>
+<text x="1016" y="326">Quiet</text>
+<text x="1016" y="361">Trellis</text>
+<text x="1016" y="472">Ridge</text>
+<path d="M1040 506V516H1085V506" stroke="#fff" stroke-width="2" fill="none"/>
+<text x="1062" y="543" text-anchor="middle">5 m</text>
+<text x="792" y="590" fill="#85ebd6">x 20.18    trellis after 14.5 m</text>
+<text x="792" y="624" fill="#ff9cab">x 15.50    30 m clear on plan</text>
+<text x="792" y="670">Test the west edge of the ribbon</text>
+<text x="792" y="697">with the final stock in place.</text>
+<text x="43" y="793" font-size="21" font-weight="bold">Projected width at 720p</text>
+<text x="43" y="833" fill="#85ebd6">A    53 px if bay 41 moves</text>
+<text x="43" y="863" fill="#c1a3ff">B    20 px at a grazing angle</text>
+<use href="#seed" transform="translate(494 828) scale(1.02)"/>
+<text x="558" y="819">Use one nested seed with a hollow core.</text>
+<text x="558" y="851" fill="#bdc9db">Test recognition before adding any fine detail.</text>
+</svg>

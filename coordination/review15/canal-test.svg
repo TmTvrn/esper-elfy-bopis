@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 1010">
+  <title>Canal Races • 159 — two reservations above the existing table</title>
+  <rect x="0" y="0" width="1450" height="1010" fill="#131c32" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="44" y="57" fill="#fbf5e8" style="font: bold 36px DejaVu Sans,sans-serif;text-anchor:start">159   /   Let the grin hang over the lock</text>
+  <text x="45" y="94" fill="#62dfcf" style="font: bold 19px DejaVu Sans,sans-serif;text-anchor:start">Station   •   Geometric envelopes in metres   •   Original fixtures remain   •   Neither option is installed</text>
+  <text x="46" y="149" fill="#fbf5e8" style="font: bold 23px DejaVu Sans,sans-serif;text-anchor:start">01   Aisle plan     +z ↓</text>
+  <rect x="52.0" y="190.0" width="643.2800000000001" height="765.4" fill="#1f2a46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="52.0" y="190.0" width="26.65999999999989" height="402.47999999999985" fill="#465479" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="553.3799999999999" y="196.88" width="141.90000000000018" height="758.52" fill="#465479" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="624.3300000000002" y="359.93600000000004" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">Wheel</text>
+  <text x="624.3300000000002" y="658.7" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">Pond Pals</text>
+  <text x="624.3300000000002" y="685.3599999999999" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">Boatyard</text>
+  <text x="624.3300000000002" y="886.6" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">SipZip ↓</text>
+  <rect x="163.80000000000007" y="380.9200000000001" width="118.67999999999992" height="287.24" fill="#214577" stroke="#62dfcf" stroke-width="2" stroke-dasharray="none" />
+  <rect x="179.79600000000005" y="484.80799999999994" width="86.68799999999993" height="7.9119999999998925" fill="#ffd082" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <path d="M123 488.76399999999984L179.28000000000003 488.76399999999984" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <text x="88" y="493.76399999999984" fill="#ffd082" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">17.874</text>
+  <rect x="179.79600000000005" y="619.828" width="86.68799999999993" height="7.9119999999998925" fill="#ffd082" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <path d="M123 623.7839999999999L179.28000000000003 623.7839999999999" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <text x="88" y="628.7839999999999" fill="#ffd082" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">19.444</text>
+  <circle cx="271.988" cy="438.0239999999999" r="7" fill="#ff897e" />
+  <circle cx="271.988" cy="463.99599999999987" r="7" fill="#ff897e" />
+  <circle cx="271.988" cy="489.96800000000013" r="7" fill="#ff897e" />
+  <circle cx="271.988" cy="588.8679999999999" r="7" fill="#ff897e" />
+  <rect x="314.30000000000007" y="202.90000000000003" width="206.39999999999986" height="206.39999999999986" fill="none" stroke="#b9a1ff" stroke-width="2" stroke-dasharray="7 5" />
+  <text x="417.5" y="314.7000000000001" fill="#b9a1ff" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">2.40 turn</text>
+  <rect x="314.30000000000007" y="684.4999999999998" width="206.39999999999986" height="206.39999999999986" fill="none" stroke="#b9a1ff" stroke-width="2" stroke-dasharray="7 5" />
+  <text x="417.5" y="796.3" fill="#b9a1ff" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">2.40 turn</text>
+  <path d="M417.9299999999999 223.5399999999999L223.13999999999987 524.54" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 6" />
+  <circle cx="417.9299999999999" cy="223.5399999999999" r="6" fill="#62dfcf" />
+  <text x="462.21999999999997" y="228.5399999999999" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">14.79</text>
+  <path d="M417.9299999999999 524.54L223.13999999999987 524.54" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 6" />
+  <circle cx="417.9299999999999" cy="524.54" r="6" fill="#62dfcf" />
+  <text x="462.21999999999997" y="529.54" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">18.29</text>
+  <path d="M417.9299999999999 825.5399999999998L223.13999999999987 524.54" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 6" />
+  <circle cx="417.9299999999999" cy="825.5399999999998" r="6" fill="#62dfcf" />
+  <text x="462.21999999999997" y="830.5399999999998" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">21.79</text>
+  <path d="M282.47999999999996 446.27999999999986L553.3799999999999 446.27999999999986" stroke="#fbf5e8" stroke-width="2" stroke-dasharray="none" />
+  <text x="417.9299999999999" y="437.68000000000006" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">3.15 clear</text>
+  <text x="223.13999999999987" y="361.14" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">1.38 wide</text>
+  <text x="223.13999999999987" y="695.6800000000001" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">3.34 long</text>
+  <text x="63" y="827" fill="#ffd082" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">Finish stripes</text>
+  <text x="63" y="857" fill="#ff897e" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">Buttons + lever</text>
+  <text x="63" y="888" fill="#62dfcf" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">Eye stations</text>
+  <text x="63" y="919" fill="#62dfcf" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">x = 26.755</text>
+  <text x="417.5" y="929.6" fill="#b9a1ff" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Turn squares overlap visits</text>
+  <text x="737" y="149" fill="#fbf5e8" style="font: bold 23px DejaVu Sans,sans-serif;text-anchor:start">02   Looking across the aisle, toward −x</text>
+  <rect x="772.0" y="495.6" width="514.36" height="246.4" fill="#1f2a46" stroke="#465479" stroke-width="2" stroke-dasharray="none" />
+  <rect x="773.5399999999997" y="621.418" width="511.28000000000003" height="120.58200000000001" fill="#465479" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1029.1799999999998" y="688.1" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">Boxed play sets   /   keep both faces clear</text>
+  <path d="M965.1159999999996 615.72L965.1159999999996 546.42" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <path d="M1206.8959999999997 615.72L1206.8959999999997 546.42" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="874.2559999999996" cy="586.46" r="8" fill="#ff897e" />
+  <circle cx="920.7639999999997" cy="586.46" r="8" fill="#ff897e" />
+  <circle cx="967.2720000000002" cy="586.46" r="8" fill="#ff897e" />
+  <circle cx="1144.3719999999998" cy="586.46" r="8" fill="#ff897e" />
+  <text x="1029.1799999999998" y="523.32" fill="#fbf5e8" style="font: bold 15px DejaVu Sans,sans-serif;text-anchor:middle">Existing table collision top   1.60</text>
+  <rect x="975.28" y="373.94000000000005" width="190.95999999999975" height="106.25999999999996" fill="none" stroke="#ff897e" stroke-width="2" stroke-dasharray="none" />
+  <text x="1070.7599999999998" y="426.3" fill="#ff897e" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:middle">A   Low test</text>
+  <rect x="802.7999999999998" y="387.8" width="147.84000000000015" height="86.23999999999998" fill="none" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="876.7199999999999" y="437.08" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Loop</text>
+  <rect x="1180.1" y="387.8" width="77.0" height="86.23999999999998" fill="none" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="1218.6" y="437.08" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Loop</text>
+  <path d="M1166.2399999999998 480.2L1344 480.2" stroke="#ff897e" stroke-width="2" stroke-dasharray="2 6" />
+  <text x="1351" y="479.2" fill="#ff897e" style="font: bold 13px DejaVu Sans,sans-serif;text-anchor:start">1.70</text>
+  <path d="M1166.2399999999998 373.94000000000005L1344 373.94000000000005" stroke="#ff897e" stroke-width="2" stroke-dasharray="2 6" />
+  <text x="1351" y="382.94000000000005" fill="#ff897e" style="font: bold 13px DejaVu Sans,sans-serif;text-anchor:start">2.39</text>
+  <rect x="975.28" y="258.44" width="190.95999999999975" height="106.25999999999999" fill="none" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <text x="1070.7599999999998" y="310.79999999999995" fill="#ffd082" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:middle">B   Suspended</text>
+  <rect x="802.7999999999998" y="272.29999999999995" width="147.84000000000015" height="86.24000000000001" fill="none" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="876.7199999999999" y="321.5799999999999" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Loop</text>
+  <rect x="1180.1" y="272.29999999999995" width="77.0" height="86.24000000000001" fill="none" stroke="#62dfcf" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="1218.6" y="321.5799999999999" fill="#62dfcf" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:middle">Loop</text>
+  <path d="M1166.2399999999998 364.7L1344 364.7" stroke="#ffd082" stroke-width="2" stroke-dasharray="2 6" />
+  <text x="1351" y="363.7" fill="#ffd082" style="font: bold 13px DejaVu Sans,sans-serif;text-anchor:start">2.45</text>
+  <path d="M1166.2399999999998 258.44L1344 258.44" stroke="#ffd082" stroke-width="2" stroke-dasharray="2 6" />
+  <text x="1351" y="267.44" fill="#ffd082" style="font: bold 13px DejaVu Sans,sans-serif;text-anchor:start">3.14</text>
+  <path d="M1012.2399999999998 357.0L1129.28 357.0" stroke="#ffd082" stroke-width="2" stroke-dasharray="none" />
+  <path d="M772.0 487.9L1286.3600000000001 487.9" stroke="#fbf5e8" stroke-width="2" stroke-dasharray="4 6" />
+  <path d="M772.0 595.7L1286.3600000000001 595.7" stroke="#fbf5e8" stroke-width="2" stroke-dasharray="4 6" />
+  <text x="1289" y="499.9" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:start">1.65 eye</text>
+  <text x="1305" y="600.7" fill="#fbf5e8" style="font: bold 14px DejaVu Sans,sans-serif;text-anchor:start">.95 eye</text>
+  <text x="740" y="799" fill="#ffd082" style="font: bold 23px DejaVu Sans,sans-serif;text-anchor:start">Use B for the next sightline test.</text>
+  <text x="740" y="837" fill="#fbf5e8" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">Mark the smile at y 2.50 and check both returns.</text>
+  <text x="740" y="866" fill="#fbf5e8" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">The head top crops in a race-centred view at the table.</text>
+  <text x="740" y="895" fill="#fbf5e8" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">Keep the live winner star and finish spray below it.</text>
+  <text x="740" y="924" fill="#62dfcf" style="font: bold 17px DejaVu Sans,sans-serif;text-anchor:start">The dashed boxes reserve space for green coils.</text>
+  <text x="45" y="985" fill="#fbf5e8" style="font: bold 16px DejaVu Sans,sans-serif;text-anchor:start">Plan 86 units/m   •   Elevation 154 units/m   •   A and B are alternatives   •   Support design pending   •   No new sales positions</text>
+</svg>

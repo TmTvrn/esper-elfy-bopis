@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#ecf2ff">
+<title>Attic East sightline check on the two proposed Wonder Wheel plans</title>
+<desc>The same thirty metre line crosses Plan A's ridge, but misses Plan B's pier. Standing and cart rays to a proposed high cue diverge at the ridge.</desc>
+<rect width="1200" height="820" fill="#10142a"/>
+<text x="40" y="48" font-weight="bold" font-size="32">ATTIC EAST   /   Who sees the next world?</text>
+<text x="41" y="81" fill="#bbbfdb">15    •    Little Wild to Ravine Club    /    scaled plan crops + a proposed sightline test    /    f195b972</text>
+<g transform="translate(42,160) scale(2.4)">
+<rect width="94" height="206" fill="#1b283c"/>
+<rect x="2" y="4" width="92" height="124" fill="#1b504f"/>
+<rect x="46" y="72" width="42" height="24" fill="#12313a" stroke="#73baa6"/>
+<text x="67" y="87" text-anchor="middle" font-size="7">Quiet</text>
+<rect x="2" y="130" width="92" height="78" fill="#283e59"/>
+<path d="M41 22.4V190.4" stroke="white" stroke-width="1.3" stroke-dasharray="3 2"/>
+<path d="M37 27L41 20L45 27M37 186L41 193L45 186" fill="white"/>
+<path fill="#ffb45c" d="M32 56h5v39h-5z M22 176h36v5h-36z"/>
+<text x="46" y="51" font-size="7">Trellis</text>
+<text x="59" y="181" font-size="7">Ridge</text>
+<circle cx="41" cy="178.5" r="6" fill="none" stroke="#ffb45c"/>
+</g>
+<g transform="translate(319,160) scale(2.4)">
+<rect width="94" height="206" fill="#1b283c"/>
+<rect x="6" y="4" width="88" height="198" fill="#1b504f"/>
+<path d="M41 22.4V190.4" stroke="white" stroke-width="1.3" stroke-dasharray="3 2"/>
+<path d="M37 27L41 20L45 27M37 186L41 193L45 186" fill="white"/>
+<rect x="2" y="34" width="6" height="44" fill="#ffb45c"/>
+<text x="12" y="54" font-size="7">Pier</text>
+<text x="47" y="109" font-size="7">W7</text>
+<text x="47" y="119" font-size="7">30 m</text>
+</g>
+<g font-size="21" font-weight="bold">
+<text x="42" y="134" fill="#83eddc">A    Ribbon</text>
+<text x="319" y="134" fill="#83eddc">B    Star hub</text>
+<text x="598" y="134" fill="#ffb45c">A    /    Test at the south ridge</text>
+</g>
+<g fill="#bbbfdb" font-size="17">
+<text x="42" y="689">One crossing</text>
+<text x="319" y="689">No crossing</text>
+<text x="42" y="725">White line   x = +20.18 m, z = 4 to 34 m</text>
+<text x="42" y="752">Amber bars   drawn opaque cores</text>
+<text x="42" y="779">Plan probes only. No fixtures assumed.</text>
+</g>
+<path d="M602 488H1146" stroke="#8794b1" stroke-width="2"/>
+<path d="M602 358.4L1122 216" stroke="#83eddc" stroke-width="3"/>
+<path d="M602 412L1122 216" stroke="#fc91ac" stroke-dasharray="7 4" stroke-width="3"/>
+<rect x="916.29" y="280" width="71.43" height="208" fill="#ffb45c"/>
+<text x="952" y="385" text-anchor="middle" fill="#10142a" font-weight="bold">2.60</text>
+<path d="M1122 202l14 14-14 14-14-14z" fill="#ffe694"/>
+<text x="1139" y="183" text-anchor="end" fill="#ffe694">3.40 m pod tip</text>
+<text x="600" y="305" fill="#83eddc">Standing   1.62 m</text>
+<text x="600" y="452" fill="#fc91ac">Cart   0.95 m</text>
+<text x="600" y="518">z 27.50</text><text x="916" y="518" text-anchor="middle">31.43</text><text x="1146" y="518" text-anchor="end">34.00 m</text>
+<text x="600" y="577" fill="#83eddc">2.70 m at the near edge   /   clears by 10 cm</text>
+<text x="600" y="608" fill="#fc91ac">2.43 m at the near edge   /   hidden by 17 cm</text>
+<rect x="592" y="645" width="566" height="145" rx="14" fill="#232c4b"/>
+<text x="613" y="680" font-weight="bold" fill="#ffe694">Repeat the cue before the turn.</text>
+<text x="613" y="713">In A, carry one half of the pod onto each face.</text>
+<text x="613" y="740">In B, fold a second opaque ridge across W7.</text>
+<text x="613" y="767">Keep a clear route around each end.</text>
+</svg>
