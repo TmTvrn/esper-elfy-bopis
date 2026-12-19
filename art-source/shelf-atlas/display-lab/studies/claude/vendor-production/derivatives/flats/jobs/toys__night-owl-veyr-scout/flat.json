@@ -274,7 +274,8 @@
   {
    "file": "mark.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/mark.png",
-   "sha256": "e2e186cc37ed2e0aaddecd43a27d8d20119ab910eca686ec94e047df908835dc",
+   "sha256": "842ccd00b52907bfa542f9b5afa432a97e5dd98f5e1643f4ac3d6ef9906ec43b",
+   "reencoded": "lossless optipng in 1801eb3c; pixels verified identical",
    "px": [
     1367,
     763
