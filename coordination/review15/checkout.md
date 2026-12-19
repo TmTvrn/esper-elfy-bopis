@@ -1,6 +1,6 @@
 # Star Post · which shelf survives a missed aim?
 
-**Try one 4.50 m face with three rows, a central price and an automatic pusher behind each pack.** Keep the compact [five-row study](../review14/) as a comparison. A fourth row gets more choices into a smaller space, but a shopper can still buy the wrong item by pointing at the price. No proposed rack has been installed.
+**Try one 4.50 m face with three rows, a central price and an automatic pusher behind flexible packs and a gravity stack for tins.** Keep the compact [five-row study](../review14/) as a comparison. A fourth row gets more choices into a smaller space, but a shopper can still buy the wrong item by pointing at the price. No proposed rack has been installed.
 
 ![Front elevation with six live makers and 44 test positions](three-tier.svg)
 
@@ -47,10 +47,22 @@ At 568 px high the worst standing number is 7.66 px. At 800 high the minimum is 
 
 ### The N7 packs
 
-I joined [the 30 provisional N7 packs](../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/assortments.tsv) to [stock](../vendor/stock/inventory.tsv) by source job for 23, name for four, and left three unassigned. See the [fit and disposition table](n7-fit.tsv). Five widths exceed the 240 mm gross allowance in [#25](https://github.com/TmTvrn/esper-elfy-bopis/pull/25). **Eight** exceed the 180 mm wrapper width. Checking height ≤210 and depth ≤120 as well leaves **16** fits. Five counter samples are enlarged. Use actual sale packs before making a final count. Do not shrink a dispenser, count a throw as a snack or transfer a tasting jar without checking its stock home.
+Use [Claude’s corrected assortment](https://github.com/TmTvrn/esper-elfy-bopis/blob/0af5d420/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/assortments.tsv) and [scale data](https://github.com/TmTvrn/esper-elfy-bopis/blob/0af5d420/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/scale-guide.json). [The 30-row comparison](n7-fit.tsv) joins [stock](../vendor/stock/inventory.tsv) by source job for 23 rows, by name for four and leaves three unassigned. A name match needs confirmation. Twenty-nine dimensions are provisional and four examples are 2.5× counter displays.
 
-At 2 m, 11/30 original marks fall below 9 px at 1080p and 14/30 at 720p, matching #25. At 1.20 m those counts are 4 and 11. These are face-on wrapper estimates, separate from the rail figures. Spark Twist and Sunspill warrant a physical trial if their sale packs are sealed. Neither adds a second sales location by default.
+- **Four** widths exceed the 240 mm gross share of a 1.20 m bay split five ways. Veinlight and Solarchew are displays, Icespore is a dispenser and Solweft is a folded throw. A 240 mm carton still consumes its full share before uprights or finger space.
+- **Eight** exceed the proposed 180 mm pack width. Checking height ≤210 and depth ≤120 as well leaves **16 physical fits**. Spark Twist and Sunspill merit a dry trial after checking seals and agreeing which shelf owns each sale. Keep Mintkind on a gravity stack. Its tins step 7 mm back per level, so a pouch pusher would feed on the wrong axis.
+- **Petalwhip** uses a 212 × 190 × 212 mm jar with a 170 mm clear art circle. The 381.6 mm teaching model belongs on the counter. On the 220 mm centers of the 2.40 m rack, the jar would leave just 8 mm between lids and overhang the 120 mm depth by 92 mm. Leave the jar at its tasting stop.
+
+#### How many original marks fall below 9 pixels?
+
+| Face-on distance | 1080 high | 900 | 800 | 720 | 640 | 568 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.00 m | 11 | 13 | 13 | 14 | 15 | 17 |
+| 1.65 m | 9 | 11 | 12 | 13 | 13 | 15 |
+| 1.20 m | 4 | 9 | 9 | 10 | 11 | 13 |
+
+Divide mark height in mm times viewport height in pixels by `2 × distance in mm × tan(37.5°)`. Compare before rounding. The 1.65 m row describes **distance**. Use the actual standing and cart eyes of 1.65 and 0.95 m for the separate angled price test above. The [earlier comparison](https://github.com/TmTvrn/esper-elfy-bopis/pull/25) used different Brightseed, Embercup and Rootkind estimates. Rootkind at 23.1 mm instead of 19.0 mm accounts for one fewer failure at both 1.65 m / 1080 and 1.20 m / 720. Recheck the printed letters against the final packs.
 
 ### Rendering allowance
 
-[Neon’s revised AT-5](https://github.com/TmTvrn/esper-elfy-bopis/blob/8f8d0477/docs/plans/explore-performance-overhaul.md) incorporates the corrected memory total. Try one 2048 × 1920 RGBA8 atlas, eight columns by seven rows of 256 × 272 cells, leaving 16 px vertically. Each cell can hold a 168 × 196 front and a 240 × 56 ticket with separate padding. Fifty used cells leave six spare. Full mip chain = **20,971,484 bytes**, before driver overhead. Avoid triggering another global label page. Test gutters, distant bleed and dynamic price changes. Budget one frame with crest, two stock meshes, one price mesh and separate logical IDs. Four draws are a target. The earlier two-sheet estimate of 32 MiB is a fallback only.
+[Neon’s revised AT-5](https://github.com/TmTvrn/esper-elfy-bopis/blob/38236551/docs/plans/explore-performance-overhaul.md) incorporates the corrected memory total. Try one 2048 × 1920 RGBA8 atlas, eight columns by seven rows of 256 × 272 cells, leaving 16 px vertically. Each cell can hold a 168 × 196 front and a 240 × 56 ticket with separate padding. Fifty used cells leave six spare. Full mip chain = **20,971,484 bytes**, before driver overhead. Avoid triggering another global label page. Test gutters, distant bleed and dynamic price changes. Budget one frame with crest, two stock meshes, one price mesh and separate logical IDs. Four draws are a target. The earlier two-sheet estimate of 32 MiB is a fallback only.

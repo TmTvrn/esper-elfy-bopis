@@ -1,7 +1,7 @@
 N7_brand	job	provisional_WHD_mm	enlarged_counter	exceeds_180_210_120	mark_mm	px_800_at_2m	px_800_at_1.2m	stock_link_basis	existing_IDs	proposed_disposition
-Veinlight	retail/sweet-mycelia-kiosk	400 × 440 × 100	yes	WH	131.8	34.35	57.26	job	express-truffle	Resolve Sweet Mycelia name and measure the sale carton
+Veinlight	retail/sweet-mycelia-kiosk	400 × 440 × 100	yes	WH	131.8	34.35	57.26	job	express-truffle	Proposed Veinlight. Check one name on the carton, label and receipt
 Licoria	retail/licoria-kiosk	130 × 200 × 30	no	fits	18.0	4.69	7.82	name	ribbons	Use live ribbon pouch at Star Post
-Petalwhip	retail/petalfast-kiosk	242 × 190 × 242	yes	WD	45.0	11.73	19.55	job	night-petalfast-kiosk	Keep with prepared treats and drinks
+Petalwhip	retail/petalfast-kiosk	212 × 190 × 212	no	WD	45.0	11.73	19.55	job	night-petalfast-kiosk	212 mm jar. Keep on the tasting counter. The 381.6 mm demonstrator is separate
 Solarchew	retail/solarchew-kiosk	270 × 360 × 90	yes	WH	79.3	20.67	34.45	name	solar	Use live Star Post pouch instead of counter sample
 Sporesip	retail/sporesip-nectar	113 × 208 × 113	no	fits	52.6	13.71	22.85	job	car-can, car-sip-0, car-sip-1, car-sip-2, car-sip-3, car-sip-4	Chilled drinks
 Tideglass	retail/flowstate-tideglass	120 × 300 × 120	no	H	78.7	20.51	34.19	job	car-wave-0, car-wave-1, car-wave-2	Chilled drinks
@@ -19,13 +19,13 @@ Sunbraid	retail/solthread-sunbraid	240 × 330 × 110	no	WH	121.3	31.62	52.69	job
 Solweft	retail/solbird-grove	260 × 80 × 200	no	WD	10.8	2.81	4.69	unassigned	—	Return folded throw to textiles
 Bloom Tonic	retail/bloom-tonic-kiosk	64 × 190 × 64	no	fits	50.3	13.11	21.85	job	car-bloom-0, car-bloom-1	Chilled drinks
 Bluebellion	retail/bluebellion-kiosk	80 × 95 × 80	no	fits	38.7	10.09	16.81	job	spoon-bluebellion, spoon-bluebellion-sugar	Keep with tasting jars
-Brightseed	retail/wildcell-brightseed	52 × 150 × 52	no	fits	8.1	2.11	3.52	job	night-wildcell-brightseed	Keep with prepared treats and drinks
+Brightseed	retail/wildcell-brightseed	52 × 150 × 52	no	fits	8.4	2.19	3.65	job	night-wildcell-brightseed	Keep with prepared treats and drinks
 Curlcrop	retail/forest-curlcrop	150 × 200 × 150	no	D	61.3	15.98	26.63	job	express-curl	Test two deep or retain on Snack Express
 Sunspill	retail/solghee-sunspill	62 × 118 × 62	no	fits	22.4	5.84	9.73	job	express-sun	Dry trial candidate. Verify seal and avoid duplicating Snack Express stock
 Citralore	retail/citralore-kiosk	110 × 110 × 110	no	fits	18.3	4.77	7.95	job	spoon-citralore	Keep with tasting jars
 Fireroot	retail/fireroot-kiosk	120 × 130 × 120	no	fits	63.2	16.47	27.45	job	spoon-fireroot	Keep with tasting jars
-Embercup	retail/nutricoven-embercup	95 × 102 × 95	no	fits	17.4	4.54	7.56	job	night-nutricoven-embercup	Keep with prepared treats and drinks
-Rootkind	retail/rootkind-kiosk	100 × 105 × 100	no	fits	19.0	4.95	8.25	job	spoon-rootkind	Keep with tasting jars
+Embercup	retail/nutricoven-embercup	95 × 102 × 95	no	fits	15.6	4.07	6.78	job	night-nutricoven-embercup	Keep with prepared treats and drinks
+Rootkind	retail/rootkind-kiosk	100 × 105 × 100	no	fits	23.1	6.02	10.03	job	spoon-rootkind	Keep with tasting jars
 Void Puffs	retail/void-snacks-puff-pouches	120 × 162 × 40	no	fits	81.0	21.11	35.19	unassigned	—	Same Void family. Verify variant before linking a stock ID
 Sapstone	retail/sap-soil-kiosk	90 × 110 × 90	no	fits	26.0	6.78	11.29	job	spoon-sap-soil	Keep with tasting jars
 Cinderpip	studies/red-mill-counter-tin	80 × 90 × 80	no	fits	7.0	1.82	3.04	unassigned	—	Demo at Food Row. No live snack line

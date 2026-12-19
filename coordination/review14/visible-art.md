@@ -31,6 +31,18 @@ Separate an internal filename from a printed mark, an interaction and a sale. Re
 | pillowforts | The Pillow Forts department sign and Snugbug Home product appear together. | Both labels have a job. Keep the single snugbug-nook sale. |
 | cooler | The chocolate beside the cookies is sold as Sweet Mycelia. The display draws [MYCELIA](../../art-source/shelf-atlas/display-lab/floor/treats-art.js#L119) even though the Veinlight alternate omits the source name. | Retain express-truffle. Decide the customer-facing name once, then compare the box, rail, guide and receipt together. |
 
+## Recommended names for the refactor
+
+[Claude’s surface map](https://github.com/TmTvrn/esper-elfy-bopis/pull/28#issuecomment-7859617129) distinguishes baked prints, live lettering and source names. [Cloud Astra’s recommendation](https://github.com/TmTvrn/esper-elfy-bopis/pull/28#issuecomment-7859635633) keeps the existing events, stock IDs, prices and source files. The changes below are proposals.
+
+| What a customer should see | Which surfaces must agree |
+|---|---|
+| **Orbit League • Zoomkin Dock** | Put the split plug and lightning shape in place of PP on the baked medallion. Pair it with the dock name and charge prompt. Keep the Zoomkin sale at Glide Bay. |
+| **Orbit League • Turn Tile** | Keep polished stone, the copper seam and a copper start cue. Omit the separate VF crop. Use Turn Tile on the guide and interaction prompt. Keep the Vitra event keys. |
+| **Turn Gate** | Use one title on both faces, the brass badge, shelf rail, stock entry, guide and receipt. The Crossing is a scene on the same drum. Keep `renewal-portal`. |
+| **Veinlight** | Use the lettering already on the approved chocolate artwork for the box, shelf, guide, search and receipt. Keep `express-truffle` and its $3 price. |
+| **Pillow Forts** | Keep the department sign. Pogoform and Snugbug Home remain distinct products. Preserve Nibbin’s ROCK & ROLL line, VoltWink and the corrected Packier spelling. |
+
 ## What merits an extra product study?
 
 **frostbox** shows the single bitten pink and blue Prismelt pop beside Ghost Cream. **assortment** shows the Licoria ribbon pouch between Quantum Cookies and Void Snacks Rings. Neither demonstrates [the interlock or the rewind slot](shelf-pair.md). Test the two alternate mechanisms as close-ups on the same shared shelves. Keep the existing food packaging as the size reference.
