@@ -3,7 +3,7 @@
   "gallery": 259,
   "name": "Hatchlantern",
   "square": "casting/refs/hatchlantern.jpg",
-  "referenceSHA256": "26b0adb0391363b9259131b1ab4223f9bc11888a69ae602a12f8766d15921655",
+  "referenceSHA256": "fa129fdab875ec89e9971078b3b3e5c79f961bc4e8a9ddeaabb7f7733f54447c",
   "nodes": [
     {
       "name": "hatchlantern",

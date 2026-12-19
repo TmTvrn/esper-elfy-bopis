@@ -8,6 +8,10 @@ Use the existing origin, mount and scale. Include the body and glass in the boun
 
 Render both nodes with unlit vertex color, front faces and depth testing. Draw the opaque node first. For the glass, use alpha blending with depth writes off. The colors include the painted highlight. The stock material table accompanies each figure. No additional shader, texture or floor transform is necessary.
 
+## Portraits and comparison sheets
+
+Each `metrics.json` records the SHA-256 of the JPEG at `square` in this checkout. The [JPEGmini pass](https://github.com/TmTvrn/esper-elfy-bopis/commit/ad22f8ab) changed the portrait bytes. The six GLBs and their comparison sheets stayed the same. To reproduce the original sheets, use the portraits in the pinned checkout below. The [earlier reports](https://github.com/TmTvrn/esper-elfy-bopis/tree/a0b1643c/art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/gallery) record those original hashes.
+
 ## Rebuilding a figure
 
 Use Python 3 with NumPy. Set `BOPIS_REPO` to a checkout of `2b599ce0f997417e135ab6f1d68cbf5fadb55c73` with the scenery packs present through Git LFS. Each build reads only its pinned pack and checks the source hash.

@@ -3,7 +3,7 @@
   "gallery": 561,
   "name": "Stock Still",
   "square": "casting/refs/stock_still.jpg",
-  "referenceSHA256": "6c06d6bf016443ac2d03315c98e7f6f0200d64edf8b1d8bf5a70f7b5847ed752",
+  "referenceSHA256": "b1702dd82f52ee6f89104d168ab7264f175710c15fd1fd8852cebf20f5d0b182",
   "nodes": [
     {
       "name": "stock_still",
