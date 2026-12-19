@@ -1,15 +1,17 @@
-// The plate records the original master. Its uncut copy may share that
-// original digest but has its own path and its own optimized edition.
+// Follow only conversions of this path, starting at the pinned master.
+// A sibling copy can share its original checksum and then take a different path.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 
 export function verifyMaster({path, sha256}, bytes, entries) {
   assert.ok(!bytes.toString('ascii', 0, 48).startsWith('version https://git-lfs.github.com/spec/'),
     'LFS pointer at ' + path + '. Run git lfs pull first.')
-  const row = entries.get(path)
-  if (row) assert.equal(sha256, row.original, 'Master record disagrees with JPEGmini history at ' + path)
+  const history = entries.get(path)
+  const start = history?.findIndex(row => row.original === sha256)
+  if (history) assert.ok(start >= 0, 'Master record disagrees with conversion history at ' + path)
   const digest = createHash('sha256').update(bytes).digest('hex')
-  if (digest === sha256 && (!row || row.before === bytes.length)) return 'original'
-  assert.ok(row && row.optimized === digest && row.after === bytes.length, 'Unrecognized master at ' + path)
+  if (digest === sha256 && (!history || history[start].before === bytes.length)) return 'original'
+  assert.ok(history?.slice(start).some(row => row.optimized === digest && row.after === bytes.length),
+    'Unrecognized master at ' + path)
   return 'optimized'
 }
