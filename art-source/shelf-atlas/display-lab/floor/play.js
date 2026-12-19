@@ -288,12 +288,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras,scene.userData.opaqueBacks)
   const view=()=>cameras.fixed||(byId('start').hidden?cameras.active:cover)
-  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'),view)
+  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'),view,requestedToy)
   figures.catch(e=>console.error('Wall artwork',e))
   if(requestedToy && study){
+    // Wait for the requested toy only, at most 20 s. Keep startError's disabled button.
     const button=byId('browse')
     button.disabled=true
-    figures.then(()=>{button.disabled=false},()=>{button.disabled=false})
+    Promise.race([figures.ready,new Promise(resolve=>setTimeout(resolve,20000))])
+      .then(()=>{if(byId('begin').textContent!=='Unavailable')button.disabled=false})
   }
   const cast=mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
