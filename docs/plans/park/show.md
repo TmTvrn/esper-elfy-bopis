@@ -1,12 +1,14 @@
 # The sixth boat · Show direction
 
-[Try the 3D model](study/README.md) from six viewpoints. The model tests a lens on each side of each eye so the open front and the dock can both see a smile. The camera on the ramp shows the edge. Keep the glowing orange in the boat visible around the water column.
+[Try the 3D model](study/README.md) from seven viewpoints. The model tests a lens on each side of each eye so the open front and the dock can both see a smile. The camera on the ramp shows the edge. Keep the glowing orange in the boat visible around the water column.
 
 ## Frame the surprise
 
 **Bridge.** Keep the mountain close enough that visitors lose its summit as they pass under a shelf of blue basalt. Look through a slit between two fans of luminous leaves. A pod glides out over empty air, and a second curved rail catches it a beat later. Daylight between the crescents is essential. Retain the winged wheel crest at the entrance. Split the brass pavement inlay into three arcs with the same gaps. Put six pink pips in it. One is dark.
 
 **Threshold.** Let the low lintel temporarily cut off the creature's eyes. Through it, the spring looks like an ordinary fountain until a drop climbs. After two more steps the whole face appears. Keep a broad area of dark plum rock behind the eyes. Remove competing starbursts in that cone. Use the ramp for a long, oblique view of the translucent vanes. Leave clear glass around the lift for an equivalent reveal.
+
+**Terrace.** Sit at the east end of the spring. Beneath five arches of a tiny viaduct, the boats have come to rest. The water runs through the sixth. The big drop in the spring has an opening here. Through it you can see the missing boat, small enough to fit under the arch. Let the visitor watch it rise to the full-sized cradle.
 
 **Loop.** The boat appears to come to the railing. It actually holds well inside the void. Line up a small empty gold cradle on the near side of the glazing so that the boat appears to dock for a visitor looking across it. Show a miniature sleeping seed in that cradle for visitors outside the alignment. Etch a shallow map of the six berths in the top. Keep the handrail continuous.
 

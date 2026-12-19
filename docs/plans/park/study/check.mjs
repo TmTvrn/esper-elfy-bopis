@@ -13,7 +13,7 @@ const pose=t=>{act(t);ride(t);light(t);scene.updateMatrixWorld()}
 const ranges=new Map()
 const point=V()
 let count=0,tris=0
-const moving=new Set(['Seed','Sixth boat','Rising water','Amber lenses','Seed tram'])
+const moving=new Set(['Seed','Sixth boat','Rising water','Amber lenses','Seed tram','The little crossing'])
 // Check the actual vertices, including the underside and the rotating hull.
 // 0.25 s sampling is an animation regression test, not a swept-volume proof.
 for(let frame=0;frame<=360;frame++){

@@ -72,6 +72,8 @@ Open a painting, jump to its location and select a numbered bay. Choose **Cast**
 
 With the game dependencies installed and the paintings and 361 Gallery portraits hydrated through Git LFS, run `node docs/plans/park/book.mjs /tmp/Mountain-Park.html` from the repository root. Choose a fresh filename each time. Open the single HTML file in a browser with WebGL 2. Keep generated copies private and outside Git. The [eight additional views for Neon](neon-shots.md) have their own art brief.
 
+For the full trip from the stream to the spring, use `node docs/plans/park/book.mjs /tmp/Full-Park.html --exterior`. The [pinned mountain source](study/crossing.md#try-the-exterior) must be available in Git or supplied as an extra file argument after `--exterior`. Choose **See in 3D** under a painting of the crossing, gate, Tidekeeper, nursery or Falls Terrace to open the corresponding camera. The **3D tour** selector takes you between the two worlds. Only the visible scene runs.
+
 ## Evidence for review
 
 - [Starting designs](../phase2-redesign-index.md) · retain [A’s promenade](../floor-redesign/plan-a-braided-ribbon.svg), [B’s shortcuts](../floor-redesign/plan-b-star-hub-constellation.svg), the [hidden workshop](../../bopis-floor-plan-revisions.md#a-hidden-workshop-at-the-corner) and [Neon’s portal study](https://github.com/TmTvrn/esper-elfy-bopis/blob/6e9cb111/docs/plans/phase2-wonka-disney-geometry-blueprint.md).

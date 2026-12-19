@@ -34,7 +34,7 @@ export function present({scenes,beats,home=1,still=65,far=100,stage,tourAt,tourS
     const rec=scenes[i]
     poses.forEach((b,j)=>active(b,i===j))
     id('place').textContent=rec[1]; id('note').textContent=rec[2]
-    if(manual&&!reduce.matches)time=rec[6]
+    if(manual)time=reduce.matches?(rec[7]??time):rec[6]
     recenter()
   }
   function recenter(){

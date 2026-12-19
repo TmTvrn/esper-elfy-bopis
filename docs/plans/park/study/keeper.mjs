@@ -1,4 +1,5 @@
 import {Facets,V,sin,cos,sqrt,PI,abs,tau,clamp,fade,mix,ring,random,gold,warm,brass,aqua,cream} from './facets.mjs'
+import {makeDrop,setDropPose} from './drop.mjs'
 
 // The facets of a two-sided optical toy. Amber lenses on both sides of
 // the same cobalt stone face the entrance and the nursery respectively.
@@ -157,15 +158,17 @@ export function keeper(root){
   const hullNode=hull.mesh('Sixth boat'),seedNode=baby.mesh('Seed')
   hullNode.add(seedNode)
   root.add(core.mesh('Tidekeeper'),eyes.mesh('Amber lenses'),hullNode)
-  const drops=new Facets()
+  const drops=new Facets(),lead=makeDrop()
+  root.add(lead)
   const rng=random(776)
+  rng();rng() // Preserve the original spray sequence after separating the leading drop.
   const motions=[]
-  for(let i=0;i<25;i++){
+  for(let i=0;i<24;i++){
     const from=drops.pos.length
-    const radius=i===0?.212:.033+rng()**2*.102
+    const radius=.033+rng()**2*.102
     drops.ball(0,0,0,radius,radius*1.43,radius,(u,v)=>mix('#1773cb','#c3fffe',v),7,5)
     drops.ball(-radius*.3,radius*.62,radius*.85,radius*.22,radius*.3,radius*.22,cream,5,3)
-    motions.push({leader:i===0,from,end:drops.pos.length,a:rng()*tau,y:rng()})
+    motions.push({from,end:drops.pos.length,a:rng()*tau,y:rng()})
   }
   const falling=drops.mesh('Rising water')
   falling.frustumCulled=false
@@ -181,10 +184,10 @@ export function keeper(root){
     hullNode.position.set(-.24*(1-move),6.172-.22*(1-move),21.714-.18*(1-move))
     hullNode.rotation.z=-.097*(1-move)
     const pos=falling.geometry.attributes.position
-    for(const {leader,from,end,a,y} of motions){
-      const rise=fade(36,44,time)-fade(73,86,time)
-      const t=leader?(.064+.853*rise):(y+time/18)%1,theta=a+4.7*t
-      const x=leader?1.69-1.24*rise+.46*sin(8*t):cx*t+(1.6+.51*sin(a))*cos(theta),z=leader?18.59:19.6+1.475*sin(theta)
+    setDropPose(lead,fade(36,44,time)-fade(73,86,time))
+    for(const {from,end,a,y} of motions){
+      const t=(y+time/18)%1,theta=a+4.7*t
+      const x=cx*t+(1.6+.51*sin(a))*cos(theta),z=19.6+1.475*sin(theta)
       for(let i=from;i<end;i+=3){
         pos.array[i]=drops.pos[i]+x
         pos.array[i+1]=drops.pos[i+1]+.58+t*5.83

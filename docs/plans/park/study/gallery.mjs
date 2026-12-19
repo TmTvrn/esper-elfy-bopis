@@ -4,6 +4,75 @@ import {gardens} from './greenery.mjs'
 import {ATRIUM} from '../../../../art-source/shelf-atlas/display-lab/floor/envelope.js'
 
 const violet='#422352',dark='#251435',topaz='#d87a44',wine='#7f3153'
+// Starfall in enamel. The bridge arches are the six settings. A child can
+// trace the gap in the traffic all the way from the south bend to this seat.
+function bridge(b,s){
+  const at=(u,v,h)=>V(s*(5.4-v),h,20-s*u)
+  const tile=(left,right,near,far,height,tint)=>
+    b.quad(at(left,near,height),at(right,near,height),at(right,far,height),at(left,far,height),tint)
+  b.box(s*5.4,.4,20,.50,.086,1.50,brass)
+  b.box(s*5.4,.443,20,.494,.006,1.494,gold)
+  tile(-.733,.733,-.233,.233,.447,'#1c133f')
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*.23
+    const arch=t=>at(x-.115*cos(t*PI),-.11+.181*sin(t*PI),.451)
+    b.line(arch,.006,topaz,12,5)
+    for(const v of [-.11,.131]){
+      const m=v<0?.015:.024
+      tile(x-m,x+m,v-.009,v+.008,.449,gold)
+    }
+    if(i===5){
+      // The falling water runs down the unoccupied sixth socket.
+      for(let j=-2;j<=2;j++){
+        const u=x+.023*j
+        b.line(t=>at(u+.004*sin(PI*t*3+j),.06-.269*t,.451),.008,j%2?aqua:'#278cce',10,4)
+      }
+    }
+    b.line(t=>at(x+.082*(2*t-1),.029-.082*sin(t*PI),.456),.006,warm,12,5)
+    if(i<5){
+      b.skin(11,2,(t,v)=>at(x+.08*(2*t-1),.029-(.021+.061*v)*sin(t*PI),.455),
+         (t,v)=>mix('#ff97b3','#ed226b',v))
+      b.ball(...at(x,.009,.456),.024,.004,.021,warm,6,3)
+    }
+  }
+  for(const v of [.092,.126,-.127])
+    b.line([at(-.697,v,.452),at(.697,v,.452)],.005,gold)
+  for(let i=0;i<4;i++){
+    const x=-.63+.131*i
+    tile(x,x+.121,.14,.199,.452,i?'#119fb3':wine)
+    tile(x-.005,x+.126,.196,.207,.453,gold)
+    tile(x,x+.121,.14,.152,.453,topaz)
+    for(const u of [.027,.065,.104])tile(x+u-.01,x+u+.01,.161,.187,.454,warm)
+    for(const u of [.025,.096]){
+      const q=at(x+u,.132,.453)
+      b.drum(...q,.015,.015,.002,brass,9)
+      b.drum(q.x,.455,q.z,.009,.009,.002,gold,8)
+    }
+  }
+  tile(-.68,-.628,.14,.176,.453,aqua)
+  tile(-.673,-.651,.176,.2,.453,topaz)
+  tile(-.684,-.64,.194,.208,.455,gold)
+  for(const u of [-.706,.706])for(const v of [-.202,.202])
+    b.ball(...at(u,v,.452),.013,.005,.017,gold,5,3)
+}
+function pool(b){
+  const on=(t,y,dx=0)=>V((4.82+dx)*cos(t*tau),y,20+(.486*4.82+dx)*sin(t*tau))
+  for(const [h,d,r,col] of [[.411,.04,.018,topaz],[.477,.007,.031,gold],[.496,-.09,.011,warm]]){
+    b.line(t=>on(t,h,d),r,col,80,5)
+  }
+  for(let k=0;k<40;k++){
+    const point=on(k/40,.443,.026)
+    b.ball(...point,.048,.037,.048,k%5===0?warm:gold,4,2)
+  }
+  for(let k=0;k<6;k++){
+    const a=tau*k/6+PI*.5
+    const x=3.98*cos(a),z=20+1.92*sin(a)
+    b.drum(x,.52,z,.27,.25,.05,'#8a255c',16)
+    b.line(ring(x,.57,z,.245,.245),.023,gold,18,4)
+    b.ball(x,.566,z,.22,.038,.22,k===4?'#24e7e7':'#ff5295',8,2)
+    b.ball(x,.607,z,.055,.008,.057,warm,5,3)
+  }
+}
 export function gallery(root){
   const b=new Facets(),panes=new Facets(),rand=random(633)
   const {minX,maxX,minZ,maxZ}=ATRIUM
@@ -22,18 +91,11 @@ export function gallery(root){
   b.box(0,.328,20,11.21,.09,4.91,grape)
   b.drum(0,.37,20,4.97,4.8,.081,brass,48,.487)
   b.drum(0,.449,20,4.75,4.65,.08,'#126094',48,.486)
-  for(const s of [-1,1]){
-    b.box(s*5.4,.404,20,.5,.09,1.5,'#ed9364')
-    b.box(s*5.4,.395,20,.512,.021,1.51,gold)
-  }
+  for(const s of [-1,1])bridge(b,s)
   for(const r of [1,1.5,2.46,3.69,4.71]){
     b.line(ring(0,.54,20,r,.479*r),r===4.71?.036:.015,r===4.71?gold:aqua,54,4)
   }
-  for(let i=0;i<6;i++){
-    const a=tau*i/6+PI*.5
-    b.drum(3.98*cos(a),.52,20+1.92*sin(a),.27,.25,.05,i===4?'#d22888':topaz,16)
-    b.line(ring(3.98*cos(a),.57,20+1.92*sin(a),.245,.245),.023,gold,18,4)
-  }
+  pool(b)
   // Level floor edges. Do not put a cross member in the 2.4 m viewing aperture.
   function lip(x,y,z,X,Z,aperture=false){
     const d=Math.hypot(X-x,Z-z)

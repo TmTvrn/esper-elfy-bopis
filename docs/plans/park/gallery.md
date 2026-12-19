@@ -78,6 +78,14 @@ Pick up the receiver. Watch a pulse run from the Calyx prism across the tiny geo
 
 Fit the [working Calyx cradle and its three cartons](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp) into the agate bench. Keep [Shardling](../../../art-source/shelf-atlas/display-lab/casting/refs/amethyst_crawler.jpg) fixed to the soffit, [Gazestone](../../../art-source/shelf-atlas/display-lab/casting/refs/gazestone.jpg) in the rock samples and [Dame Clast](../../../art-source/shelf-atlas/display-lab/casting/refs/dame_clast.jpg) in her own lit recess. Keep the hands and head clear of the bench edge. The shutter frames an indoor mech shop. Paint the distant valley on the back wall.
 
+## S6 · Tumble Yard
+
+![Mendmoss offers the striped keystone inside a fort with matching floor puzzle](tumble-yard.png)
+
+Mendmoss offers the last piece. It fits the empty space between your feet. Find the same stripe overhead where a bigger wedge holds the arch together. Look through the fort to see the three lights at pickup.
+
+Build the little [Mendmoss](../../../art-source/shelf-atlas/display-lab/casting/refs/mendmoss.jpg) from felt and translucent resin. Place the [three play kits](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/softcourse.webp) in one recessed run. Contain the sorting pieces in the play deck, keep the wedge captive and leave a flush route to the same controls at the side. Stage 03 and the full cart lane stay visible through the opening.
+
 ## S7 · Tideworks
 
 ![SipZip lifts the first orange sail racer past the ice arch while a visitor works the miniature rudder](tideworks.png)
@@ -85,6 +93,22 @@ Fit the [working Calyx cradle and its three cartons](../../../art-source/shelf-a
 The hero is the [wave-headed alien](../../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png) with a coral visor and a chartreuse knitted scarf. Keep the alien’s drink in one hand. Release the first orange racer from the other. The tiny boat at the visitor’s rudder belongs to the existing Sail Racer line. Give the demonstration a dry control and a still package beside it.
 
 This ChatGPT Images close-up builds on [Neon’s 1344 × 756 approach study](https://github.com/TmTvrn/esper-elfy-bopis/blob/c5f9657a/docs/plans/park/neon/s7-tideworks.jpg). Keep the ice portal and amber shelf niches from the approach. Replace the large blue bottle with the alien, keep the boat launch inside a side bay and scale the overhead ribbon to clear the 3.20 m portal. Omit the extra balconies. Keep the room inside one storey.
+
+## S8 · Skyway
+
+![Chromadrift flies through a hot stone ring while Rollergeist takes the bend of a toy test track](skyway.png)
+
+Which arrives first, the racer or its shadow? Rollergeist banks into a turn just as Chromadrift cuts the light. The saffron glider follows through the bore a heartbeat later.
+
+Use [Rollergeist](../../../art-source/shelf-atlas/display-lab/casting/refs/rollergeist.jpg) at the bend and [Chromadrift](../../../art-source/shelf-atlas/display-lab/casting/refs/chromadrift.jpg) over the course. Confine both to the enclosed demonstration. Widen the path shown at left to the planned aisle width. Fit the [boards, shells and scooters](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/glidebay.webp) into the straight side of the pit wall. Reserve the landing pocket at the dock for a stopped scooter.
+
+## S9 · Falls Terrace
+
+![A model train crosses six arches on the seat and the missing boat floats inside a drop above the spring](falls-terrace.png)
+
+There are only five boats on the bridge. Look through the big drop for the sixth. Sit for a few seconds and it starts to climb.
+
+This view started with a [render from the east ledge](study/README.md#the-droplet). Inlay the [Starfall viaduct](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/starfall-span.webp) in brass and enamel on both seats. The waterfall pours through the empty arch. Keep the companion spaces open. Nothing for sale at either end of the pool.
 
 ## L1 · Grin Theatre
 
@@ -94,6 +118,14 @@ Madame Devoura wears the theatre. As she raises her wrists, the eyes embroidered
 
 Build the skirt in two curved pieces with the teeth fixed to the cloth edge. Pull up and away behind the stage lip. Keep the six wind-up footlights still during the bow. Leave all six Split Grins products available in the side cases. Match the [Mab](../../../art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg), [Devoura](../../../art-source/shelf-atlas/display-lab/casting/refs/maw_maiden.jpg) and [Hushlurk](../../../art-source/shelf-atlas/display-lab/casting/refs/seam_stalker.jpg) silhouettes. Use the existing cartons and blisters wherever available.
 
+## L2 · Pulse Arcade
+
+![Maestra Crescendo draws a trail of light from Patchbay as Scoreblaze keeps time beneath a spiral acoustic shell](pulse-arcade.png)
+
+Connect two sockets. A green line slips free, crosses the listening shell and touches Maestra Crescendo’s baton. Scoreblaze plays your pattern back in squares of light. Only the person wearing the headphones hears it.
+
+Use the actual [four-by-four board](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/patchbay.webp). Keep [Maestra Crescendo’s](../../../art-source/shelf-atlas/display-lab/casting/refs/maestro.jpg) ivory silhouette against the darkest fold. Let [Scoreblaze](../../../art-source/shelf-atlas/display-lab/casting/refs/scoreblaze.jpg) fill a row slowly with a shape for each beat. Hold the final pattern in reduced motion. Put the pair and the cables in one alcove. Continue the public aisle past the shell toward co-op.
+
 ## L3 · Clock Garden
 
 ![Phial blows an orange glass marble across an overhead run as Silica rocks in the wall clock](clock-garden.png)
@@ -101,6 +133,14 @@ Build the skirt in two curved pieces with the teeth fixed to the cloth edge. Pul
 Find the little curl of orange trapped inside Phial. Follow her breath to the bowl, then up the garden wall. Silica turns over and releases the marble. At the low bench, Windup Envoy holds the key to a tiny mechanical version of the sixth boat.
 
 Give the bowl a toothed lift to carry it to the high end of the track. Hide the return behind the wall. Frame the mountain as painted scenery inside the clock. Fit [Phial](../../../art-source/shelf-atlas/display-lab/casting/refs/phial.jpg) at 28, [Silica](../../../art-source/shelf-atlas/display-lab/casting/refs/silica.jpg) and [Windup Envoy](../../../art-source/shelf-atlas/display-lab/casting/refs/windup_envoy.jpg) at 32. The nursery wind-up is a new toy idea awaiting a design and stock number.
+
+## L4 · Sky Canteen
+
+![A visitor with a stained glass crest carries a floating burger past a stream flowing inside the picnic tables](sky-canteen.png)
+
+Count the layers of the sandwich. Look up. Sprout Riot has built the same stack on the ceiling. When a tray reaches the picnic table the leaves and bun settle down onto the patty.
+
+Preserve the floating [Sprout Riot stack](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/foodline.webp) and the [picnic visitors](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/terrace.webp). Run the brook inside a sealed light guide with a dry edge. Offset the order and collection recesses. Place Moonmilk and Six Spoons beyond the queue, with the coffee pickup at the other end. The view at right opens onto the spring and its suspended village. Reserve the exterior mountain for the front windows.
 
 ## L5 · Cast Parade
 
@@ -133,5 +173,21 @@ Use [Prism Heddle](../../../art-source/shelf-atlas/display-lab/casting/refs/pris
 Open the shutter to find the room you’re standing in. Dial 13. Turn the gate. Each success lights one tooth in the glass comb. The small figure of Vessa Quell inside the model holds an even smaller red cube.
 
 Keep the [three existing controls and boxes](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks-solved.webp). Echo each light with its own shape on the desk so the sequence works in grayscale. Give [Keybrat](../../../art-source/shelf-atlas/display-lab/casting/refs/keybrat.jpg) a separate slot beside the gate. Borrow [Vessa Quell’s](../../../art-source/shelf-atlas/display-lab/casting/refs/cube_savant.jpg) wire cube for the arch. Hold the beam effects over the work surface. The high background rail is trim inside the Attic.
+
+## A3 · Cloud Room
+
+![Fleece Cumula shears a cloud into curls above a reading chair, beside a tiny reel toy that repeats the room](cloud-room.png)
+
+Turn the two dials until the little chair matches the big one. Fleece Cumula catches a cloud over the seat. Two curls of fleece drop into place as armrests. Find the star cushion in both rooms.
+
+Match [Fleece Cumula](../../../art-source/shelf-atlas/display-lab/casting/refs/fleece_cumula.jpg) to the quilted nook. Mount the figure and prop shears behind the seat back. Let the curls be light on the upholstery. Carry the same Peppermoon crescent and tufted chair into [Rooms on a Reel](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/reelroom.webp). The level approach for a companion stays clear of the ledge. Keep this show out of the quiet room.
+
+## A4 · High Orchard
+
+![Mountain Pell holds a smaller copy of the peak outside the window as Tally Bloom conducts five petals](high-orchard.png)
+
+Mountain Pell has a mountain of his own. Follow its twin peaks to the skyline, then watch Tally Bloom coax five pink petals toward the seed lantern. Pick a dome and make a landscape to carry home.
+
+Use [Mountain Pell](../../../art-source/shelf-atlas/display-lab/casting/refs/mountain_pell.jpg) to anchor the specimen bench, with [Tally Bloom](../../../art-source/shelf-atlas/display-lab/casting/refs/petal_piper.jpg) on the end of the hand. Trace the actual ridge in miniature once the mountain is fixed. In the game the upper framing belongs inside the existing window band. Let the tree canopy bend down toward the window without putting a trunk in the view. Recess the seed drawers under the kits so they open away from the trail.
 
 The original paintings on this page were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.

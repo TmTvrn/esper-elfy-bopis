@@ -20,12 +20,21 @@ At 65 seconds look from the Attic. Follow the carriage to the three warm lights 
 
 ![A little pink carriage travels above the lit village on the Tidekeeper’s crown](village.jpg)
 
+## The droplet
+
+Choose **Terrace**. Compare the [painting](../falls-terrace.png) with the east seat. Look through the teardrop just before the chimes start to rise. The enamel bridge has five little boats. The [hollow drop](drop.mjs) holds the sixth. From the entrance its curved wall conceals the passenger. On the way up it narrows and slips behind the glass ribbons. The edge of the bench warms when the full-size seed wakes.
+
+![Five little boats cross the enamel seat in front of a hollow water droplet carrying the sixth](terrace.jpg)
+
+The [clearance test](check-drop.mjs) covers the outward and return path with 512 enclosing spheres. It bounds the shrinking mesh against the fixed spring, pedestal and glass, with 0.21 m of margin. Decorative spray can pass through the effect. From the east approach (6.65, 20), all six settings and the gold seed are visible at 0.95, 1.10 and 1.65 m in the 33-second pose. Check from the west in a full scene before promising a second sightline.
+
 ## Open a local copy
 
-Use the installed game dependencies, Node 24 and a browser with WebGL 2. From the repository root run the two commands below, choosing a new filename for each build.
+Use the installed game dependencies, Node 24 and a browser with WebGL 2. From the repository root run the commands below, choosing a new filename for each build.
 
 ```sh
 node docs/plans/park/study/check.mjs
+node docs/plans/park/study/check-drop.mjs
 node docs/plans/park/study/build.mjs /tmp/Tidekeeper.html
 ```
 
@@ -38,6 +47,6 @@ Open the resulting HTML. The build bundles Three.js with its licence. Keep gener
 
 ## What the tests cover
 
-[The geometry check](check.mjs) measures actual transformed vertices every 0.25 s through a complete cycle. The eight opaque assemblies have 45,100 triangles. One instanced batch supplies the halo effects. The crown ends at 14.94 m. The seed stays within z 21.94 m at the sampled times. The gallery and its clear guards add two more batches in this model.
+[The geometry check](check.mjs) measures actual transformed vertices every 0.25 s through a complete cycle. The nine opaque assemblies have 47,476 triangles. One instanced batch supplies the halo effects. The crown ends at 14.94 m. The seed stays within z 21.94 m at the sampled times. The gallery and its clear guards add two more batches in this model.
 
 At 62 seconds the check casts rays through the opaque surfaces of the model from heights 0.95, 1.10 and 1.65 m. It checks the entrance mask from z 1.60 m and reveal from z 4.20 m, both eyes of the seed from the Loop and both lit panes of the first house from the Attic. The middle mullion is deliberately opaque. Transparent caps and glass still need visual review for highlights. Use the [section checks](../sightlines.mjs) for guard lines and train spacing. Test full geometry and performance separately in Explore.

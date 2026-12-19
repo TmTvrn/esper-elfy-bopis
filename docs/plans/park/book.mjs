@@ -1,5 +1,6 @@
 // Build an offline review copy from the design sources. Use a new output path.
 //   node docs/plans/park/book.mjs /tmp/Mountain-Park.html
+//   node docs/plans/park/book.mjs /tmp/Mountain-Park.html --exterior [path/to/surroundings.js]
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {rows} from './sketch.mjs'
@@ -7,6 +8,8 @@ import {renderStudy} from './study/build.mjs'
 
 const out=process.argv[2]
 assert.ok(out?.endsWith('.html'),'Provide an output path ending in .html')
+const exterior=process.argv[3]==='--exterior'
+assert.ok(process.argv.length===3 || (exterior && process.argv.length<=5),'Optional arguments are --exterior [terrain file]')
 const file=name=>new URL(name,import.meta.url)
 const read=name=>readFileSync(file(name),'utf8')
 const stories=rows('zones')
@@ -64,13 +67,17 @@ for(const section of read('gallery.md').split(/^## /m).slice(1)){
   const [,keys,name,alt,path,ext,paragraph]=found
   for(const k of keys.split(' + '))assert.ok(zones[k]||['Arrival','Atrium','Pond'].includes(k),'Missing map for '+k)
   image('pic'+art.length,path,ext==='jpg'?'jpeg':ext)
-  art.push({keys:keys.split(' + '),name,alt,caption:paragraph.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')})
+  art.push({keys:keys.split(' + '),path,name,alt,caption:paragraph.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')})
 }
+assert.equal(new Set(art.map(a=>a.path)).size,art.length,'Duplicate painting')
+for(const key of Object.keys(zones))assert.ok(art.some(a=>a.keys.includes(key)),'Missing painting for '+key)
 const boards=['station','loop','attic'].map((key,i)=>'<div id="'+'SLA'[i]+'">'+read(key+'.svg')+'</div>')
 const blob=JSON.stringify({zones,data,art,rest:rows('amenities')}).replaceAll('<','\\u003c')
-const model=JSON.stringify(await renderStudy()).replaceAll('<','\\u003c')
+const studies={spring:await renderStudy()}
+if(exterior)studies.crossing=await renderStudy({exterior,terrain:process.argv[4]})
+const model=JSON.stringify(studies).replaceAll('<','\\u003c')
 const html=read('book.html.in').replace('%%BOARDS%%',()=>boards.join('')).replace('%%DATA%%',()=>blob)
   .replace('%%ARRIVAL%%',()=>read('arrival.svg')).replace('%%WELL%%',()=>read('well.svg'))
   .replace('%%MODEL%%',()=>model).replace('%%IMAGES%%',()=>images.join(''))
 writeFileSync(out,html,{flag:'wx'})
-console.log(art.length,'paintings ·',portraits,'portraits ·',data.length,'search rows ·',Object.keys(zones).length,'zones')
+console.log(art.length,'paintings ·',portraits,'portraits ·',data.length,'search rows ·',Object.keys(zones).length,'zones ·',Object.keys(studies).length,'3D scenes')

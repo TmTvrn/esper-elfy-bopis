@@ -13,6 +13,8 @@ export function lights(scene,shop,spring){
       add(x,4.12+level*5.4,1.34,2.2,0xff8c38,.36)
     }
     add(2*s,.7,20,5,0x13afff,.31)
+    add(s*5.4,.477,20-s*.575,.205,0xffbc36,.49,1)
+    for(const j of [-1,1])add(s*5.2,.96,20+1.04*j,.75,0xff9233,.6)
     add(-1.9,6.19,19.82+s*.55,2.3,0x62ecff,.51)
     for(const x of [-2.3,.34])add(x,9.05,19.8+s*1.97,2.82,0xff873b,.24)
     add(-1.02,7.52,19.8+s*1.02,4.9,0x0089ff,.24)
@@ -60,6 +62,7 @@ export function lights(scene,shop,spring){
       }`
   })
   const haze=new T.Mesh(geo,mat)
+  const flow={value:0}
   haze.frustumCulled=false
   haze.renderOrder=4
   scene.add(haze)
@@ -67,11 +70,12 @@ export function lights(scene,shop,spring){
     if(!m.material||m.material.transparent)return
     m.material.customProgramCacheKey=()=>stage?'keeper':'hall'
     m.material.onBeforeCompile=shader=>{
+      shader.uniforms.flow=flow
       shader.vertexShader='varying vec3 site;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
         #include <worldpos_vertex>
         site=(modelMatrix*vec4(position,1.)).xyz;
       `)
-      shader.fragmentShader='varying vec3 site;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      shader.fragmentShader='varying vec3 site;\nuniform float flow;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
         #include <color_fragment>
         vec3 surf=normalize(cross(dFdx(site),dFdy(site)));
         vec3 viewDir=normalize(cameraPosition-site);
@@ -104,6 +108,26 @@ export function lights(scene,shop,spring){
           paint+=vec3(.26,.068,.023)*lamp*strip*shelves*(.2+.8*islands);
           paint+=vec3(.23,.082,.025)*pale*(rim+shine);
           paint+=vec3(.018,.094,.145)*exp(-.041*r*r);
+          vec3 seat=abs(site-vec3(0.,.45,20.));
+          float inset=1.-smoothstep(0.,.028,max(abs(seat.x-5.4)-.25,max(seat.y-.04,seat.z-.75)));
+          paint+=inset*(.72*diffuseColor.rgb+vec3(.048,.009,.002));
+          vec2 pool=vec2(site.x,2.05*(site.z-20.));
+          float radial=length(pool);
+          if(radial<4.7&&abs(site.y-.529)<.012){
+            float wave=.014*sin(5.*pool.x+flow)+.025*cos(3.*pool.y-2.*flow);
+            float band=sin(radial*15.+wave*12.-4.*flow);
+            float rich=pow(.5+.5*band,7.);
+            vec2 ref=pool+viewDir.xz*vec2(2.,4.)+wave;
+            float plume=exp(-.13*dot(ref,ref));
+            paint=vec3(.006,.062,.19)+vec3(.012,.20,.27)*(1.-radial/4.7);
+            paint+=vec3(.019,.58,.62)*rich*(.23+.66*plume);
+            paint+=vec3(.024,.35,.38)*plume;
+            paint+=vec3(.47,.15,.04)*pow(radial/4.7,11.)*(.37+rich);
+          }
+          if(site.y<.018){
+            float wash=exp(-.65*abs(radial-5.));
+            paint+=vec3(.03,.29,.39)*wash*(.48+.24*cos(5.*site.z-flow)+.16*cos(7.*site.x+flow));
+          }
           paint+=vec3(.082,.035,.085)*exp(-abs(r-9.)*.34)*floorMask;
           float river=abs(site.x-.72*sin(site.z*.5212)-.11);
           paint+=vec3(.022,.14,.22)*exp(-river*1.4)*floorMask;
@@ -115,6 +139,7 @@ export function lights(scene,shop,spring){
   shop.traverse(o=>attach(o,false))
   spring.traverse(o=>attach(o,true))
   return time=>{
+    flow.value=time*PI/4.5
     mat.uniforms.wake.value=.2+.8*(fade(44,49,time)-fade(72,80,time))
     mat.uniforms.street.value=.07+.93*(fade(58,65,time)-fade(76,85,time))
   }

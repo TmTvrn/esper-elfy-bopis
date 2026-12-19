@@ -82,9 +82,22 @@ export function gardens(b){
       if(j%2===1)blooms(1.84*s,1.33+j*.151,3.33+j*.17,-1,1.23)
     }
     for(const j of [-1,1]){
-      const x=5.36*s,z=20+1.65*j
-      for(let a=-1;a<2;a++)fan(x,.39,z,a*.233,.61+rand()*.56,j,['#276491','#30eed1'])
+      const x=5.04*s,z=20+1.57*j
+      for(let a=-1;a<2;a++)fan(x,.39,z,a*.18,.61+rand()*.56,j,['#276491','#30eed1'])
       blooms(x,.58,z+.23*j,j,.78)
+      // These fans face the two seats. Keep the companion bay open at x 5.75.
+      for(let k=0;k<5;k++){
+        const w=k%2?-.37:.22,h=.81+k*.182
+        const leaf=(t,q)=>V(s*(5.31-.54*t+.24*sin(PI*t)*(1-Math.abs(q))),
+          .37+h*(t-.25*t*t*t)-.105*Math.abs(q)*sin(t*PI),
+          20+j*(1.38+w*t+.197*q*sin(t*PI)))
+        b.skin(6,2,(u,v)=>leaf(u,v*2-1),(u,v)=>mix('#102861','#36e3ac',.15+.51*u+.33*v))
+        b.line(t=>leaf(t,0),.009,gold,6,4)
+      }
+      const tip=V(5.155*s,1.055,20+1.04*j)
+      b.arc([V(4.8*s,.38,z),V(4.84*s,1.14,z),V(4.97*s,1.285,z-j*.364),tip],.014,gold,13,4)
+      b.ball(...tip,.093,.176,.093,(u,v)=>mix('#ffdd84','#ff69ac',v),6,4)
+      b.ball(tip.x,tip.y-.096,tip.z,.073,.095,.074,warm,6,4)
     }
   }
 }
