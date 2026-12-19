@@ -19,9 +19,9 @@ const fogInside=.013,fogOutside=.0045
 // The west road runs into the ORBIT 07 tunnel and the freight road ends
 // at the annex. Keep both clear of planting.
 const lanes=[{x0:-260,x1:-84,z0:-24,z1:-8},{x0:-110,x1:-60,z0:42,z1:63}]
-// Room for the Phase 2 Wheel orbit beyond the stream (Astra, PR #43): no
+// Room for the Phase 2 Wheel orbit at the south bend (Astra, PR #43, R2): no
 // trees, conifers, lollipops or tall flowers inside it.
-const orbit={x:80,z:-22,r:30}
+const orbit={x:34,z:-68,r:18}
 // The meadow in front of the road crossing and the doors, where layered
 // candy planting sits between the visitor and the front peak.
 const front={x0:-45,x1:55,z0:-100,z1:-50}
@@ -33,7 +33,7 @@ const front={x0:-45,x1:55,z0:-100,z1:-50}
 const curb=[
   ['tree',28,-24,1.25,0],['pop',28.1,-26.6,.7,0],['shrub',26.9,-26.7,.5,0],
   ['shrub',-5.6,-1.13,.5,0],['pop',-6.9,-1.2,.55,0],['shrub',15.1,-1.2,.45,0],['pop',16.4,-1.2,.55,0],
-  ...[1,-1].flatMap(k=>[['tree',9.8*k,-35,1.6,-.06],['tree',16*k,-34,1.5,-.06],['pop',8.4*k,-38.8,.95,-.06],
+  ...[1,-1].flatMap(k=>[['tree',9.8*k,-35,1.6,-.06],['tree',16*k,-34,1.5,-.06],['pop',k>0?14.4:-8.4,-38.8,.95,-.06],
     ['pop',19.5*k,-37.5,.9,-.06],['shrub',12.8*k,-38.2,1,-.06],['shrub',7.9*k,-32.6,.7,-.06]]),
 ]
 const curbOf=kind=>curb.filter(c=>c[0]===kind).map(([,x,z,s,y])=>({x,y,z,s}))
@@ -326,18 +326,23 @@ function planting(){
     .filter(([x,y,z])=>y<60+18*fbm(x*.05,z*.05))
   // Open-ended trunks, cones and stems: their caps are buried or hidden.
   const firGeo=shade(mergeGeometries([
-    new ConeGeometry(1,1.1,7,1,true).translate(0,1.05,0),
+    // The lowest cone is closed so uphill views never see inside it.
+    new ConeGeometry(1,1.1,7,1,false).translate(0,1.05,0),
     new ConeGeometry(.78,.95,7,1,true).translate(0,1.65,0),
     new ConeGeometry(.52,.8,7,1,true).translate(0,2.2,0)]),1.2,.55)
-  const trunks=[
-    ...trees.map(({at,s})=>({at,scale:[s*.5,s*1.1,s*.5],color:'#7a4a3a'})),
-    ...firs.map(at=>{const s=2.4+rand()*2.6;return {at,scale:[s*.5,s*.6,s*.5],color:'#5d3a35'}}),
-  ]
+  // Random draws keep their original order (trunks, crowns, cones), so the
+  // scatter is unchanged. Each fir trunk is then extended to reach at least
+  // 0.6 of its cone's height, above the lowest cone's base at 0.5.
+  const firTrunks=firs.map(at=>{const s=2.4+rand()*2.6;return {at,scale:[s*.5,s*.6,s*.5],color:'#5d3a35'}})
+  const trunks=[...trees.map(({at,s})=>({at,scale:[s*.5,s*1.1,s*.5],color:'#7a4a3a'})),...firTrunks]
+  const crownList=trees.map(({at:[x,y,z],s})=>({at:[x,y+s*1.35,z],
+    scale:[s*(.85+rand()*.3),s*(.75+rand()*.25),s*(.85+rand()*.3)],color:pick(crowns)}))
+  const cones=firs.map(at=>{const s=2.6+rand()*3.4;return {at,
+    scale:[s,s*(1.5+rand()*.5),s],color:pick(['#1d6e57','#24825e','#175c52','#2f8f6a'])}})
+  cones.forEach(({scale},i)=>{const t=firTrunks[i].scale;t[1]=Math.max(t[1],.6*scale[1])})
   group.add(instanced(trunkGeo,mat,trunks,'Tree trunks'))
-  group.add(instanced(crownGeo,mat,trees.map(({at:[x,y,z],s})=>({at:[x,y+s*1.35,z],
-    scale:[s*(.85+rand()*.3),s*(.75+rand()*.25),s*(.85+rand()*.3)],color:pick(crowns)})),'Tree crowns'))
-  group.add(instanced(firGeo,mat,firs.map(at=>{const s=2.6+rand()*3.4;return {at,
-    scale:[s,s*(1.5+rand()*.5),s],color:pick(['#1d6e57','#24825e','#175c52','#2f8f6a'])}}),'Conifers'))
+  group.add(instanced(crownGeo,mat,crownList,'Tree crowns'))
+  group.add(instanced(firGeo,mat,cones,'Conifers'))
 
   // Candy pieces share a glossy material: swirled shrubs, lollipops and caps.
   const gloss=new MeshPhongMaterial({vertexColors:true,shininess:90,specular:0x8a7a8a,fog:false})
