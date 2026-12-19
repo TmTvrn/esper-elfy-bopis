@@ -1,0 +1,9 @@
+{
+  "sha": "b62b710a",
+  "recorded": "2026-12-19 by tools/refactor-gate.sh: refactor/wave-0 base 91bad73c plus M05, 0 pointers / 5,598 hydrated, Node 22.23.5",
+  "note": "Lower bounds for tests and pass, upper bounds for fail and skipped. Raise them only in a commit that says why. The one lab skip is the local-only store photographs.",
+  "suites": {
+    "game": { "log": "verify.log", "tests": 65, "pass": 65, "fail": 0, "skipped": 0 },
+    "lab": { "log": "lab-test.log", "tests": 2277, "pass": 2276, "fail": 0, "skipped": 1 }
+  }
+}

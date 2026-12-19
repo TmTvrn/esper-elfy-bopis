@@ -79,4 +79,52 @@ Known failures that come from hydration alone:
 
 ## Integration checklist (M39)
 
-*M39 adds the integration checklist here.*
+Run this before merging a wave into `refactor/wave-0`, `main` or any accepted Phase 1 SHA. It's deliberately small: one script, one baseline file, one Explore smoke.
+
+```sh
+git lfs pull                                    # unfiltered; the gate needs 0 pointers
+tools/refactor-gate.sh                          # the current tree
+tools/refactor-gate.sh <sha>                    # a throwaway worktree, with its own unfiltered git lfs pull
+tools/refactor-gate.sh --no-browser             # skip the Explore smoke (minutes under software WebGL)
+```
+
+[`tools/refactor-gate.sh`](../../tools/refactor-gate.sh) runs these steps in order and writes every log to `$GATE_OUT` (a temp folder by default):
+
+1. **LFS.** Requires 0 pointers. With a pointer-only checkout the Display Lab suite generates 130 fewer tests and fails 575 more, so its counts mean nothing.
+2. `npm --prefix game run check:repo` and `npm --prefix game run verify`. The public game gets no more than this (decision 8).
+3. The Display Lab glob: `cd art-source/shelf-atlas/display-lab && node --test tools/*.test.mjs`. This includes `neon.test.mjs`, which must run 15/15 with no skips when hydrated.
+4. **Explore smoke.** [`tools/gate-floor-smoke.mjs`](../../tools/gate-floor-smoke.mjs) uses headless Chromium on `floor/?qa=1`. Run browsers one at a time on shared VMs. It checks:
+   - Every `floor/?…shot=` link in tracked files names a known view. `overview` comes from `game/src/run.js`.
+   - `?qa=1&shot=gate` and Explore from the menu settle with 0 HTTP errors, 0 page errors, 0 `Unknown shot` warnings, 0 failed textures and 0 LFS pointers served.
+   - **Walk.** Two simulated seconds of `W` move the visitor more than 1 m. Movement uses `floorQA.stepSim`, so it doesn't depend on the frame rate.
+   - **Star Post price selection.** `Q` twice reaches the shelf. The aimed pack and then its neighbour (`floorQA.turnToNeighbor`) each land in the basket with the name and price the prompt showed (`Take <name>  ·  $<price>`).
+   - **Lantern Lift.** From `O`, walk into the cabin, press `2`, and the eye rises more than 3 m.
+   - **Restart and return.** `Esc` → End run → Explore returns to the Station. The Star Post shelf then resolves a pack again. Live texture growth between the two shelf visits is recorded for review, not judged; collectibles are never disposed today, see the [performance plan](../../docs/plans/explore-performance-overhaul.md).
+5. **Counts.** [`tools/gate-compare.mjs`](../../tools/gate-compare.mjs) compares the TAP totals with [`gate-baseline.json`](gate-baseline.json). Totals and passes may not drop, fails and skips may not rise, and any failure not listed in the baseline fails the gate. Raise the baseline only in a commit that says why.
+
+Baseline at `b62b710a` (`refactor/wave-0` plus M05), 0 pointers / 5,598 hydrated:
+
+| Step | Result |
+|---|---|
+| `check:repo` | 7/7 |
+| `verify` | 65 tests, 65 pass, 0 fail, 0 skip; layout has no overlaps; build OK |
+| Display Lab glob | 2,277 tests, 2,276 pass, 0 fail, 1 skip (local store photographs), about 70 s |
+| Explore smoke | 147 cited shots, 0 unknown; 0 HTTP errors, page errors, console errors or pointers; walk, Star Post (2 adjacent packs), lift, restart and return all pass; Explore at the Station 534 draws, 1.18 M triangles; about 6 min (SwiftShader, 1280×800, DPR 1) |
+
+Not in the gate:
+
+- **Rarer generator checks.** After renaming floor stops, products or rally keys, also run `node coordination/vendor/stock/build.mjs --check`, which must print `Current` twice. Run `node coordination/vendor/rally/build.mjs` too. It needs ImageMagick 7 for the card WebPs, then `git diff --exit-code` on `rally/cards.js`, `floor/rally-route.js` and `coordination/vendor/rally/credits.tsv`. Both were clean at `91bad73c`.
+- **The scripted pickup order** (`display-lab/tools/gauntlet.mjs --pickup`) is deferred with the employee slice. Note that `gauntlet.mjs` launches only installed Chrome (`channel:'chrome'`, line 186). Playwright's bundled Chromium with `--use-angle=swiftshader` works in the cloud, as `gate-floor-smoke.mjs` shows.
+- **Ramps** have no scripted walk yet. Walk them by hand in both directions.
+- **Performance figures.** FPS, frame-time percentiles and VRAM can't be measured on a GPU-less VM. Report them as unmeasured. Draw calls and triangles printed by the smoke are comparable at the same pose.
+
+**CI.** `.github/workflows/check.yml` runs `check:repo` and `verify` without LFS on pull requests to `main`, in a few seconds. The full gate stays manual.
+
+### Rollback
+
+1. Tag the target before each merge: `git tag refactor/pre-<wave> <sha>` and push the tag.
+2. Merge each wave as one `--no-ff` merge commit. Never force-push `main` or `refactor/wave-0`.
+3. To undo a wave, run `git revert -m 1 <merge>` on a branch. Run `tools/refactor-gate.sh` on it against the baseline of the previous wave, then merge the revert. Revert later waves first.
+4. A move that is reverted must take its import, `serve.mjs` allow-list, launch configuration and doc link updates with it. `check:repo` verifies the links.
+5. Never rewrite history for LFS or binaries mid-refactor. Revert the commit instead; old objects stay on the LFS remote.
+6. Record the gate log and the accepted or reverted SHA in the shared decision log (`coordination/refactor/README.md`).
