@@ -4,6 +4,7 @@ import {createRequire} from 'node:module'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {dirname,extname,resolve} from 'node:path'
+import {isLfsPointer} from '../../tools/lfs-pointer.mjs'
 
 const game=new URL('../../game/',import.meta.url)
 const lab=new URL('../art-source/shelf-atlas/display-lab/',game)
@@ -23,7 +24,7 @@ function data(path){
   const type=types[extname(path).toLowerCase()]
   if(!type)throw Error('Unknown toy asset type: '+path)
   const bytes=readFileSync(source(path))
-  if(bytes.toString('ascii',0,48).startsWith('version https://git-lfs.github.com/spec/'))
+  if(isLfsPointer(bytes))
     throw Error('Missing toy art. Fetch this Git LFS file before building: '+path)
   return 'data:'+type+';base64,'+bytes.toString('base64')
 }
