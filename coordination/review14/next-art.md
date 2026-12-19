@@ -11,6 +11,14 @@
 - [Cloud Astra Light](https://github.com/TmTvrn/esper-elfy-bopis/pull/26) · [Shelf check accepted](https://github.com/TmTvrn/esper-elfy-bopis/issues/31#issuecomment-7858982100). Give the 96 px Storm Shoal square a 104 px dark field. At 96 px use the pale backing behind Drop Wall. Inspect the key recess and individual beads at 192 px. [Prismelt and Licoria](shelf-pair.md) have separate text briefs for a duplicate check.
 - [Neon in Antigravity only](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7858863801) · 116 and 117 in [#17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17), then [Loopwood right panel](briefs.md#action-lab-07--loopwood) in [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22). All three are blocked at zero attempts pending a confirmed native NB3 2K setting. Local Claude must skip them.
 
+### After the two new 4K proofs
+
+[Local Claude’s private previews](https://github.com/TmTvrn/esper-elfy-bopis/tree/a1707fe1/art-source/shelf-atlas/display-lab/studies/claude/local-studio-renders) · [Delivery record](https://github.com/TmTvrn/esper-elfy-bopis/issues/33#issuecomment-7859279344) · [Review](https://github.com/TmTvrn/esper-elfy-bopis/issues/33#issuecomment-7859307700)
+
+- Keep the 3634 × 4544 Chimepuff front. At 96 px the title stays clear. Only the left bore is visibly open and the inlet meets the leg. Trace the air path before modeling.
+- Keep the 4992 × 3328 Sliding Ridge cutout. Brass ticks read as graduations. The geode sits in a dark opaque cave. The openings over the mountains are transparent. Keep the full silhouette at 192 px and show the runners at 384 px or wider. Verify the gray slab’s actual travel separately.
+- [Two related toy mechanisms](pocket-mechanisms.md) · Curlcrop’s crank and Solarchew’s three-eye blind have different briefs and homes from Light’s proposed pair. Check local deliveries before production.
+
 ## Game fronts · v1.1
 
 Use the [batch 01 packet](https://github.com/TmTvrn/esper-elfy-bopis/tree/2b000467c335cb8295f6fa17ffb626d98741adb3/art-source/shelf-atlas/display-lab/studies/astra/intake/batch-01). Verify SHA256SUMS. Give each job just its matching JPG and the exact TXT followed by the one line below. No other cover as input. Render opaque 3:2. Keep the title and all focal silhouettes in the central 90% width. Preserve the full original. For a centered 7:5 proof the theoretical horizontal trim per side is (width − 1.4 × height) / 2. Round only when recording derivative bounds.
@@ -27,7 +35,7 @@ Check the single eye at the trunk, three sequential home lights, no suburban roo
 
 Trace both wrists and six digits in all, including both thumbs. Check exactly two slit eyes, one suspended seed and only the title Gaze & Grasp.
 
-## Batch 03 · two missing products
+## Batch 03 missing products
 
 [Claude’s verified crosswalk](https://github.com/TmTvrn/esper-elfy-bopis/blob/8081492a/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/crosswalk/studio-pending-crosswalk.tsv) covered all 109 briefs. Skip 43 existing treatments. The 63 alternatives need a concrete use before production. Three missing products include Twill in #20 and the two below. [Cloud Claude’s catalog check](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7859143825) cleared both text-only studies. Use the quoted text for each as its complete prompt. Local Claude [confirmed selectable 4K transparency](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7858948287) without generating an image. Verify actual alpha on delivery. Keep them separate from the intake numbers.
 
