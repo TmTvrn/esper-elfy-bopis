@@ -164,6 +164,20 @@ test('sensitivity stays within bounds and persists across sessions', () => {
   assert.equal(rig(storage).pointer.percent, 40);
 });
 
+// W0 M03: players keep this exact key and value format. A rename needs a
+// read-old/write-new migration.
+test('look sensitivity is saved as a whole-number string under bopis.lookPercent', () => {
+  const storage = new Map();
+  const { pointer, press } = rig(storage);
+  pointer.capture();
+  press('Equal');
+  assert.deepEqual([...storage], [['bopis.lookPercent', '110']]);
+  for (const [saved, loaded] of [['150', 150], ['40', 40], ['200', 200], ['39', 100], ['201', 100], ['abc', 100]]) {
+    assert.equal(rig(new Map([['bopis.lookPercent', saved]])).pointer.percent, loaded, saved);
+  }
+  assert.equal(rig(new Map([['lookPercent', '150']])).pointer.percent, 100);
+});
+
 test('opting into touch leaves the pointer free and skips synthetic scans', () => {
   const { pointer, controls, canvas, doc, win, active, moves, actions, press } = rig();
   let locks = 0;
