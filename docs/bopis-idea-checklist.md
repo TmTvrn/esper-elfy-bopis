@@ -10,6 +10,8 @@
 
 [Independent comparison by Cloud Astra](../coordination/review15/README.md) · Neon to reconcile both maps before a walkable test. [Three-tier shelf and 52-stop audit](../coordination/review15/checkout.md) · [Wrong product under the Cookies price](https://github.com/TmTvrn/esper-elfy-bopis/issues/27)
 
+- [ ] **Creature merchandise** · Cloud Astra with [Claude’s catalog review](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7859143825) · [Two separate shelf studies](../coordination/review14/next-art.md#batch-03--two-missing-products). Distinguish the Chimepuff instrument from its cookies by the squeeze action. Compare Sliding Ridge’s three moving tracks with the single shutter at Latch. Local Claude to verify at 4K.
+
 Everyone working on Wonder Wheel should record new design ideas here when they come up. Search first and update a matching entry. Keep one line per idea with its source, owner, status, next test and a link to the detailed work. Label proposals separately from Steven’s decisions. Record why an idea was revised or declined. Check the box after review and link the result. Include the entry link in your team handoff.
 
 - [ ] **Checkout variety** · Steven’s direction · Cloud Neon, independent review by Cloud Astra · Test [about 50 vendors sharing one checkout aisle](bopis-floor-plan-revisions.md#shared-shelves-at-checkout). Compare distinct choices, footprint and picking accuracy with Star Post. Audit single-product kiosks across the store.
