@@ -8,10 +8,11 @@
 //                    import.meta.url-relative new URL(), resolved case-sensitively against
 //                    git ls-files, plus http://127.0.0.1:5199/<path> lab URLs. Known breaks
 //                    live in KNOWN_BROKEN_LINKS with an id; only new breaks fail.
-//   export-ignore    every tracked path outside the public roots is export-ignored
+//   third-party      WARN only: third-party reference roots that lost export-ignore, plus
+//                    the list of roots for the Phase 2 replacement list (not a privacy gate)
 //   lfs-tracked      every path with filter=lfs is an LFS pointer in the index
 //   lfs-hydration    WARN only: docs images and lab-served assets that are still pointers
-//   public-boundary  game/ imports nothing outside game/ and names no private root
+//   public-boundary  code structure: game/ builds on its own, importing nothing outside game/
 //   lab-syntax       every Display Lab .js/.mjs parses (module, else classic script)
 //   generated        generated ledgers parse and keep their structure (no freshness;
 //                    hash freshness belongs to check_provenance.py --head)
@@ -427,26 +428,32 @@ function checkAllLinks() {
   }
 }
 
-// Paths that may ship in a source archive. Everything else must be export-ignored,
-// so moving private art out of art-source/ (or another private root) fails here.
-const PUBLIC_ROOTS = new Set(['.claude', '.github', 'data', 'docs', 'game', 'tools'])
+// Third-party reference material that Phase 2 replaces with original or CC0 art. The project
+// is public CC0, so this is not a privacy gate: it never fails. It warns when one of these roots
+// loses its .gitattributes export-ignore (for example after a move) and lists the roots, with
+// file counts, as input for the replacement list.
+const THIRD_PARTY_ROOTS = [
+  ['art-source/shelf-atlas/research/', 'collector photos and catalogs'],
+  [`${LAB}/casting/refs/`, 'Gallery character references'],
+  [`${LAB}/studies/astra/packaging/references/`, 'packaging references'],
+  ['art-source/shelf-atlas/pack-study/refs/', 'pack-study source crops'],
+]
 
-function checkExportIgnore() {
-  const before = failures.length
-  const privatePaths = trackedFiles().filter(f => f.includes('/') && !PUBLIC_ROOTS.has(f.split('/')[0]))
-  const attrs = checkAttr('export-ignore', privatePaths)
-  const leaks = privatePaths.filter(f => attrs.get(f) !== 'set')
-  const byRoot = new Map()
-  for (const f of leaks) {
-    const root = path.posix.dirname(f).split('/').slice(0, 2).join('/')
-    byRoot.set(root, (byRoot.get(root) ?? 0) + 1)
+function checkThirdPartyRoots() {
+  const files = trackedFiles()
+  const counts = []
+  const inRoots = []
+  for (const [root, note] of THIRD_PARTY_ROOTS) {
+    const under = files.filter(f => f.startsWith(root))
+    inRoots.push(...under)
+    counts.push(`${root} (${under.length}, ${note})`)
   }
-  for (const [root, count] of byRoot) {
-    fail('export-ignore', `${count} tracked file(s) under ${root}/ are not export-ignored. Add the root to .gitattributes or move them under a private root`)
+  const attrs = checkAttr('export-ignore', inRoots)
+  for (const [root] of THIRD_PARTY_ROOTS) {
+    const lost = inRoots.filter(f => f.startsWith(root) && attrs.get(f) !== 'set')
+    if (lost.length) warn('third-party', `${lost.length} file(s) under ${root} lost export-ignore, e.g. ${lost[0]}. Check .gitattributes after moves`)
   }
-  if (failures.length === before) {
-    pass('export-ignore', `${privatePaths.length} private paths are export-ignored; public roots: ${[...PUBLIC_ROOTS].join(', ')}`)
-  }
+  pass('third-party', `reference roots to replace in Phase 2: ${counts.join('; ')}`)
 }
 
 function lfsPaths() {
@@ -529,7 +536,7 @@ function checkPublicBoundary() {
       imports++
       if (spec.startsWith('.') || spec.startsWith('/')) {
         const target = path.resolve(path.dirname(file), spec)
-        if (spec.startsWith('/') || path.relative(game, target).startsWith('..')) fail('public-boundary', `${rel(file)} imports "${spec}" from outside game/`)
+        if (spec.startsWith('/') || path.relative(game, target).startsWith('..')) fail('public-boundary', `${rel(file)} imports "${spec}" from outside game/ (code structure: the game must build on its own)`)
       } else if (!spec.startsWith('node:')) {
         const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]
         if (!packages.has(name)) fail('public-boundary', `${rel(file)} imports undeclared package "${spec}"`)
@@ -539,18 +546,18 @@ function checkPublicBoundary() {
   const html = readFileSync(path.join(game, 'index.html'), 'utf8')
   for (const m of html.matchAll(/\b(?:src|href)=["']([^"'#?]+)["']/g)) {
     if (/^(?:https?:|data:)/.test(m[1])) continue
-    if (m[1].startsWith('/') || path.relative(game, path.resolve(game, m[1])).startsWith('..')) fail('public-boundary', `game/index.html references "${m[1]}" outside game/`)
+    if (m[1].startsWith('/') || path.relative(game, path.resolve(game, m[1])).startsWith('..')) fail('public-boundary', `game/index.html references "${m[1]}" outside game/ (code structure: the game must build on its own)`)
   }
   const shipped = [...walk(path.join(game, 'src'), f => /\.(m?js|css|html)$/.test(f)), ...walk(path.join(game, 'data'), () => true), path.join(game, 'index.html')]
   for (const file of shipped) {
     const lines = readFileSync(file, 'utf8').split('\n')
     lines.forEach((line, i) => {
       const hit = /art-source|shelf-atlas|display-lab|coordination\//.exec(line)
-      if (hit) fail('public-boundary', `${rel(file)}:${i + 1} names private path "${hit[0]}"`)
+      if (hit) fail('public-boundary', `${rel(file)}:${i + 1} references "${hit[0]}", which is outside the game build (code structure, not privacy)`)
     })
   }
   if (failures.length === before) {
-    pass('public-boundary', `${imports} imports in ${files.length + 1} game files stay inside game/; ${shipped.length} shipped files name no private root`)
+    pass('public-boundary', `${imports} imports in ${files.length + 1} game files stay inside game/; ${shipped.length} shipped files reference no path outside the game build`)
   }
 }
 
@@ -658,7 +665,7 @@ async function main() {
     await checkTrackedJunk()
     checkHardcodedPaths()
     checkAllLinks()
-    checkExportIgnore()
+    checkThirdPartyRoots()
     const lfs = lfsPaths()
     checkLfsTracked(lfs)
     checkLfsHydration(lfs)
