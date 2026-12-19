@@ -1,0 +1,49 @@
+# Mountain Park · scene studies
+
+[Plan and stock assignments](README.md) · [Show sequence](show.md) · [Construction detail](well.svg)
+
+These are design studies. The plan governs clearances and shelf positions. Use the original models, packaging artwork and live price labels for production. The cast references below come from the [Save Sparky roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv).
+
+## Arrival · Crescent crossing
+
+![Five pink vessels crossing gaps in a tilted gold and turquoise track over the stream](orbit.png)
+
+Five boats, six berths. From the footbridge the empty brass socket points toward the store. Leave gaps in the rail wide enough to see a vessel entirely surrounded by sky. Maintain the existing drop-off crossing and loading approach. The picture compresses distances to compare the two landmarks.
+
+## Atrium · The Tidekeeper
+
+![Water spirals up from a spring to a cobalt creature holding a pink seed boat under a floating village](tidekeeper.png)
+
+The missing boat is a nursery. At ground level, a seed glows. At the Loop railing, its eyelids open. From the Attic, tiny windows in the orchard answer. Keep the dark silhouette behind the face and let the lit edges of the village break it. Keep the real spiral ramp and lift.
+
+## S3 + S4 · Goo Falls and Vinyl Arches
+
+![Jellykeep watches a key climb a lime stream beside the five blister arches and a small Sludge Wink kit](goo-falls.png)
+
+Find the gold key. Visitors first see it trapped inside Jellykeep. A drop lifts it toward the mushroom and the oversized pack lights up. Give the key a single location in each pose so visitors can track it. The dry counter lets them pop the wet well or tip the beads, then pick up the matching twin kit.
+
+Use [Jellykeep](../../../art-source/shelf-atlas/display-lab/casting/refs/jellykeep.jpg), [Bubblepox](../../../art-source/shelf-atlas/display-lab/casting/refs/bubblepox.jpg) and the [actual working kit](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp). Carry the hanging tab cutout into the architecture. Tighten the gap behind the well to the [drawn section](well.svg). Keep the demo at the outer edge on the right, outside the P3 turn. Use the middle three shells for show only. A Bubblepox appearance here belongs to the same Gunkworks family.
+
+## S5 · Understone
+
+![An enormous red mech hangs a golden joint over a workbench in the mountain garage](understone.png)
+
+The pilot has stopped for tea. Catch the glint of a tiny cup through a window in the chest. Look inside the model kit for its twin. Keep the hanging hand above the workbench and treat the frame of the shutter as a sightline mask. Use the scale change to teach the snap joint.
+
+## L1 · Grin Theatre
+
+![A golden ring balances above Mab as Hushlurk peeks through the tooth-edged curtain of Devoura’s dress](grin-theatre.png)
+
+Madame Devoura wears the theatre. As she raises her wrists, the eyes embroidered in her skirt follow Mab’s tooth ring. Hushlurk tries to steal it from the wings. A visitor controls the start from a brass palm pad. Keep a clear, warm shopping gallery around the action.
+
+Build the skirt in two curved pieces with the teeth fixed to the cloth edge. Pull up and away behind the stage lip. Keep the six wind-up footlights still during the bow. Leave all six Split Grins products available in the side cases. Match the [Mab](../../../art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg), [Devoura](../../../art-source/shelf-atlas/display-lab/casting/refs/maw_maiden.jpg) and [Hushlurk](../../../art-source/shelf-atlas/display-lab/casting/refs/seam_stalker.jpg) silhouettes. Use the existing cartons and blisters wherever available.
+
+## A1 · Opal Atelier
+
+![Prism Heddle weaves a great opal fan over Lady Aloft’s miniature and full-size wardrobes](opal-atelier.png)
+
+Each thread becomes an outfit. Follow a single yellow thread over the ceiling to Lady Aloft’s jacket, then find the same garment in a tiny apartment nestled inside an open compact. Opaline offers the matching colour at the charm bench.
+
+Use [Prism Heddle](../../../art-source/shelf-atlas/display-lab/casting/refs/prism_heddle.jpg), [Lady Aloft](../../../art-source/shelf-atlas/display-lab/casting/refs/lady_aloft.jpg) and [Opaline](../../../art-source/shelf-atlas/display-lab/casting/refs/opaline.jpg). Keep six full wardrobe leaves with narrow accessory recesses between them. Angle the hinged leaves so the pearl opens as visitors walk past. The runway is flush and the thread runs stay overhead. Soften the gloss underfoot so trim reads as inlay, never a step.
+
+All six original frames were made with ChatGPT Images at 1672 × 941. Park imagery stays in the design branch via Git LFS.

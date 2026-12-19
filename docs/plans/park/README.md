@@ -14,7 +14,7 @@ These two GPT Image paintings explore mood and scale. The drawings below govern 
 
 Follow one stream. Outside, it flashes between two banks of candy meadow. At the entrance, it disappears under the crossing. Inside, visitors hear it before they see it falling through three floors beside the Tidekeeper. The same turquoise ribbon flows under the glass, turns lime and appears to climb the last metre into a giant mushroom. A child leaving with a pocket well can tip it upside down to make the same impossible stream.
 
-[47 bay moves and holds](bays.tsv) · [204 product assignments](products.tsv) · [Photo replacement briefs](research.md) · [All 530 source views](research.tsv)
+[Scene gallery](gallery.md) · [47 bay moves and holds](bays.tsv) · [204 product assignments](products.tsv) · [Photo replacement briefs](research.md) · [All 530 source views](research.tsv)
 
 ## Station · The water changes colour
 
