@@ -274,7 +274,8 @@
   {
    "file": "face-2.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face-2.png",
-   "sha256": "5438bc610bd99c56adbdbcdcc070a3b0b3d612619045c8573c844915c65b3fbf",
+   "sha256": "0cb35eba59a37d9994ccfbbeda36c8a38f83247dd63a38755a1a78645ec409a2",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     592,
     138

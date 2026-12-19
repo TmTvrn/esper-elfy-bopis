@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/face.png",
-   "sha256": "7e8d83a8901900cf4c4f0e1e119ba43bc6fdc5122456cd9c3b0500173cc21a58",
+   "sha256": "9e4d2eb5982d07a58d9e62240cb2c7cde40e7e0fceb2525e56a072a7e2d4ccc1",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     1196,
     92

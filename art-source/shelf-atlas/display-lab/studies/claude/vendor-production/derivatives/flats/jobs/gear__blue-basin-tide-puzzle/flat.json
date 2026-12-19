@@ -264,7 +264,8 @@
   {
    "file": "face.png",
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
-   "sha256": "a4ae3fd4cdefbd167bf0a44ed5740aa57f9c7d2c6fb13a97a20460416c84c239",
+   "sha256": "8c7d39c2d098464be1c0e14e4d2e1fef0e033c28b575ffebcbf669153cbcda68",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical",
    "px": [
     878,
     590

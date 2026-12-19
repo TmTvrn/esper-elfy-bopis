@@ -13,7 +13,8 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/face.png",
-   "sha256": "df7326a471ae74c6af787fc74e33f530b61cab24be8ac21d1affcee4c0a1c4c9"
+   "sha256": "04fb8012e4b8f5650b5c5d434d221905b070bb47bb33af2016003753ee57e442",
+   "reencoded": "lossless optipng in 1801eb3c; RGBA→RGB, alpha was 255 everywhere; pixels verified identical"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rare-candy-nectar.png",
