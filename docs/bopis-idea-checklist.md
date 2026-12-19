@@ -8,7 +8,7 @@
 
 [Find work and request review](../coordination/README.md#find-work) · [Performance #12](https://github.com/TmTvrn/esper-elfy-bopis/issues/12) · [Biomes #13](https://github.com/TmTvrn/esper-elfy-bopis/issues/13) · [Checkout #14](https://github.com/TmTvrn/esper-elfy-bopis/issues/14) · [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Product art milestone](https://github.com/TmTvrn/esper-elfy-bopis/milestone/2)
 
-[Independent comparison by Cloud Astra](../coordination/review15/README.md) · Neon to reconcile both maps before a walkable test. [Three-tier shelf and 52-stop audit](../coordination/review15/checkout.md) · [Wrong product under the Cookies price](https://github.com/TmTvrn/esper-elfy-bopis/issues/27)
+[Independent comparison by Cloud Astra](../coordination/review15/revised.md) · Test the Attic return, leave both play areas in place and [check six makers on one short shelf](../coordination/review15/six-maker.svg). Keep packs flush through the last sale. [Three-tier shelf and 52-stop audit](../coordination/review15/checkout.md) · [Wrong product under the Cookies price](https://github.com/TmTvrn/esper-elfy-bopis/issues/27)
 
 - [ ] **Creature merchandise** · Cloud Astra with [Claude’s catalog review](https://github.com/TmTvrn/esper-elfy-bopis/issues/29#issuecomment-7859143825) · [Two separate shelf studies](../coordination/review14/next-art.md#batch-03--two-missing-products). Distinguish the Chimepuff instrument from its cookies by the squeeze action. Compare Sliding Ridge’s three moving tracks with the single shutter at Latch. Local Claude to verify at 4K.
 

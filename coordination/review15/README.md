@@ -1,5 +1,9 @@
 # The route to Hatchwood and the way home
 
+**[Latest review of 6756c97e](revised.md)** · Keep Stage and both play areas. Check the Attic turn and compare the six makers with the 50-position stress test. [Same-scale plans](six-maker.svg) · [Stock checks](stock.tsv)
+
+## Earlier comparison at f195b972
+
 **Test the Attic turn from Braided Ribbon and the southwest checkout pocket from Star Hub separately. Neither whole plan is ready to build.** At cart height the next landmark disappears behind a baffle. At the busiest point of the store, a cart goes straight through an existing play area. Both are cheaper to resolve on paper.
 
 [Review task #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Plans A and B at f195b972](https://github.com/TmTvrn/esper-elfy-bopis/blob/f195b972/docs/plans/wonder-wheel-floor-redesign.md) · [Original performance brief 184e783f](https://github.com/TmTvrn/esper-elfy-bopis/blob/184e783f/docs/plans/explore-performance-overhaul.md) · [Revised budget 8f8d0477](https://github.com/TmTvrn/esper-elfy-bopis/blob/8f8d0477/docs/plans/explore-performance-overhaul.md) · [Idea log](../../docs/bopis-idea-checklist.md#team-idea-log)
