@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans,sans-serif"><title>Follow the machinery north</title>
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#aecad9" opacity=".09"/></pattern><pattern id="crew" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="12" height="12" fill="#344250"/><path d="M2 0V12" stroke="#44596c" stroke-width="4"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#091421" stroke="none" stroke-width="1"/>
+<text x="54" y="50" font-weight="700" font-size="17" text-anchor="start" letter-spacing="2" fill="#68f9db">MOUNTAIN PARK    /    02     +     01    /    STATION</text>
+<text x="54" y="104" font-weight="700" font-size="46" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Follow the machinery north</text>
+<text x="1546" y="100" font-weight="600" font-size="18" text-anchor="end" letter-spacing="1" fill="#a6bdcc">GROUND LEVEL    /    +24 m BEYOND THE OLD WALL</text>
+<path d="M54 126H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M54 942H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="54" y="978" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#a6bdcc">ESPER ELFY     /     EXPLORE      •      PROPOSAL ONLY</text>
+<rect x="114" y="146" width="660" height="770" rx="4" fill="#15283b" stroke="#a6bdcc" stroke-width="2"/>
+<rect x="114" y="146" width="660" height="770" rx="0" fill="url(#g)" stroke="none" stroke-width="1"/>
+<text x="97" y="921" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">0</text>
+<path d="M104 916h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="811" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">10</text>
+<path d="M104 806h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="701" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">20</text>
+<path d="M104 696h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="591" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">30</text>
+<path d="M104 586h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="481" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">40</text>
+<path d="M104 476h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="415" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">46</text>
+<path d="M104 410h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="360" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">51</text>
+<path d="M104 355h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="206" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">65</text>
+<path d="M104 201h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="97" y="151" font-weight="400" font-size="15" text-anchor="end" letter-spacing="0" fill="#a6bdcc">70</text>
+<path d="M104 146h10" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="114" y="146" width="660" height="55" rx="0" fill="url(#crew)" stroke="none" stroke-width="1"/>
+<text x="444" y="180" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="1" fill="#f4f0dc">5 m    /    SEALED REPLENISHMENT WALK</text>
+<rect x="118.39999999999998" y="201" width="298.1" height="154" rx="11" fill="#243996" stroke="#779cff" stroke-width="2"/>
+<rect x="471.5" y="201" width="298.1" height="154" rx="11" fill="#903e20" stroke="#ffcc69" stroke-width="2"/>
+<text x="268" y="237.29999999999995" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">G1   RELAY WORKS</text>
+<text x="268" y="337.4" font-weight="400" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Robots   +   games</text>
+<text x="620" y="237.29999999999995" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R   DRY CANYON</text>
+<text x="620" y="337.4" font-weight="400" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Cycles    /    4×4    /    Hover</text>
+<path d="M114 410H774" stroke="#ffcc69" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<text x="444" y="389" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="1" fill="#ffcc69">5 m    /    CROSS WALK    •    OLD WALL BELOW</text>
+<rect x="118.39999999999998" y="416.6" width="278.3" height="136.39999999999998" rx="11" fill="#623d29" stroke="#e0a463" stroke-width="2"/>
+<text x="257.55" y="490.79999999999995" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">S5   Rock garage</text>
+<rect x="470.4" y="416.6" width="94.6" height="136.39999999999998" rx="11" fill="#813873" stroke="#ff84bd" stroke-width="2"/>
+<text x="517.7" y="490.79999999999995" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">S2</text>
+<rect x="587" y="416.6" width="182.60000000000002" height="136.39999999999998" rx="11" fill="#476076" stroke="#c8ebff" stroke-width="2"/>
+<text x="678.3" y="490.79999999999995" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">S8   Skyway</text>
+<rect x="118.39999999999998" y="573.9" width="122.10000000000002" height="148.5" rx="11" fill="#314826" stroke="#bbfa3b" stroke-width="2"/>
+<rect x="118.39999999999998" y="738.9" width="103.40000000000002" height="117.70000000000002" rx="11" fill="#415943" stroke="#e2d172" stroke-width="2"/>
+<rect x="653" y="590.4" width="116.60000000000002" height="185.90000000000003" rx="11" fill="#135675" stroke="#77dffe" stroke-width="2"/>
+<text x="180" y="619" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#bbfa3b">S3  GOO</text>
+<text x="180" y="641" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#bbfa3b">FALLS</text>
+<text x="169" y="795" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#ffcc69">S6</text>
+<text x="169" y="817" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#ffcc69">Tumble</text>
+<text x="708" y="663" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#68f9db">S7</text>
+<text x="708" y="685" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#68f9db">Tideworks</text>
+<text x="517.7" y="509" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#ff84bd">Print</text>
+<rect x="246" y="841.2" width="70.4" height="67.1" rx="11" fill="#304738" stroke="#8fd798" stroke-width="2"/>
+<text x="281.2" y="880.75" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Cozy</text>
+<rect x="327.4" y="801.6" width="69.3" height="106.70000000000002" rx="11" fill="#914836" stroke="#ffcc69" stroke-width="2"/>
+<text x="362.05" y="860.95" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">S1</text>
+<rect x="582.6" y="855.5" width="62.70000000000001" height="52.8" rx="11" fill="#205166" stroke="#68f9db" stroke-width="2"/>
+<text x="613.95" y="887.9" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Pond</text>
+<rect x="502.3" y="814.8" width="46.2" height="37.39999999999999" rx="11" fill="#473867" stroke="#b1a5eb" stroke-width="2"/>
+<text x="525.4" y="839.5" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Lift</text>
+<path d="M242.7 399V540L299.06399999999996 632V786" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="4 8"/>
+<path d="M645.3 399V540L588.936 632V786" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="4 8"/>
+<circle cx="444" cy="696" r="109" fill="#182336" stroke="#615383" stroke-width="13"/>
+<circle cx="444" cy="696" r="83" fill="#172d40" stroke="#ae91ed" stroke-width="2"/>
+<circle cx="444" cy="696" r="61" fill="none" stroke="#317fb0" stroke-width="2"/>
+<circle cx="444" cy="696" r="44" fill="none" stroke="#45a9c6" stroke-width="2"/>
+<circle cx="444" cy="696" r="29" fill="none" stroke="#72d9db" stroke-width="2"/>
+<path d="M445 805A109 109 0 1 1 550 718 Q536 784 466 782" stroke="#9b76ed" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="444" cy="696" r="12" fill="#68f9db" stroke="none" stroke-width="2"/>
+<text x="444" y="656" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">TIDEKEEPER</text>
+<text x="444" y="745" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="2" fill="#f4f0dc">SPIRAL</text>
+<text x="444" y="581" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">S9  •  TERRACE</text>
+<text x="444" y="892" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">↑  IN</text>
+<path d="M240 657v-39" stroke="#bbfa3b" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M249 657v-39" stroke="#bbfa3b" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M258 657v-39" stroke="#bbfa3b" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M267 657v-39" stroke="#bbfa3b" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M281 606V670" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="3 6"/>
+<circle cx="270.2" cy="806" r="17" fill="#68f9db" stroke="#091421" stroke-width="3"/>
+<text x="270.2" y="813" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0" fill="#091421">A</text>
+<circle cx="270.2" cy="278" r="17" fill="#68f9db" stroke="#091421" stroke-width="3"/>
+<text x="270.2" y="285" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0" fill="#091421">B</text>
+<circle cx="617.8" cy="278" r="17" fill="#68f9db" stroke="#091421" stroke-width="3"/>
+<text x="617.8" y="285" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0" fill="#091421">C</text>
+<circle cx="617.8" cy="806" r="17" fill="#68f9db" stroke="#091421" stroke-width="3"/>
+<text x="617.8" y="813" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0" fill="#091421">D</text>
+<path d="M791 146h11v264h-11" stroke="#ffcc69" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="845" y="180" font-weight="700" font-size="41" text-anchor="start" letter-spacing="0" fill="#f4f0dc">60 × 70 m</text>
+<text x="845" y="216" font-weight="600" font-size="21" text-anchor="start" letter-spacing="0" fill="#68f9db">4,200 m² shell    /    +1,440 m² gross    /    north ↑</text>
+<rect x="845" y="255" width="6" height="23" rx="0" fill="#779cff" stroke="none" stroke-width="1"/>
+<text x="864" y="274" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#779cff">01    The robot swallows the arcade</text>
+<text x="845" y="310" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Cut two openings in the old back wall. Through the left,</text>
+<text x="845" y="337" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">watch a giant robot join two controller halves overhead.</text>
+<text x="845" y="364" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The right opening frames a skiff banking past red rock.</text>
+<rect x="845" y="404" width="6" height="23" rx="0" fill="#bbfa3b" stroke="none" stroke-width="1"/>
+<text x="864" y="423" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#bbfa3b">02    Take the wet route</text>
+<text x="845" y="459" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Four leaking ribs cut across the west walk. A black hand</text>
+<text x="845" y="486" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">catches a drip above the dry grating. An exposed fork</text>
+<text x="845" y="513" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">leads around the effect. Keep the well and S4 arches.</text>
+<rect x="845" y="555" width="6" height="23" rx="0" fill="#ffcc69" stroke="none" stroke-width="1"/>
+<text x="864" y="574" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ffcc69">03    Keep the useful shortcuts</text>
+<text x="845" y="610" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Enter between the tills and Pond. Turn for A or D, or take</text>
+<text x="845" y="637" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">the spiral past the spring. Lift and family room stay put.</text>
+<text x="845" y="664" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The canopy stays open above the central show.</text>
+<rect x="845" y="704" width="6" height="23" rx="0" fill="#ff84bd" stroke="none" stroke-width="1"/>
+<text x="864" y="723" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ff84bd">04    Leave the mountain close</text>
+<text x="845" y="759" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Cut the new room into the slope. Keep the parking, skiffs</text>
+<text x="845" y="786" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">and dock approach. Test the retaining wall, drainage and</text>
+<text x="845" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">west freight elbow before accepting the larger footprint.</text>
+<text x="845" y="893" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#68f9db">A–D   /   CART LIFTS       •       DASHED   /   MAIN WALKS</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">District diagram   /   z in metres   •   see 02 for fixture footprints</text>
+</svg>

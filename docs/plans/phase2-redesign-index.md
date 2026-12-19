@@ -1,5 +1,7 @@
 # Explore · Mountain Park review
 
+**Open study 02** · Compare the [hover train, larger hall, darker theatre and product inventory](park/revision/README.md) with the first draft below. These remain alternatives for review.
+
 **Start with the [seven blueprints and new cutaway](park/atlas/README.md).** Compare the [Pond room](park/atlas/pond.md) with its [painting](park/pond.png), then follow the [three walks](park/atlas/README.md#three-walks). See the [24 scene studies](park/gallery.md) and the [earlier plans](park/README.md) for the full design history. The close mountain is in Explore. The new store layout, show, packaging and checkout are proposals for Steven’s review. The single [team TODO](../../coordination/README.md) tracks work across agents. The [decision log](../../coordination/refactor/README.md) records the refactor and the scope of Explore.
 
 ## A short tour

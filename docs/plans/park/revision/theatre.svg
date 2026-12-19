@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans,sans-serif"><title>The theatre under the theatre</title>
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#aecad9" opacity=".09"/></pattern><pattern id="crew" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="12" height="12" fill="#344250"/><path d="M2 0V12" stroke="#44596c" stroke-width="4"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#091421" stroke="none" stroke-width="1"/>
+<text x="54" y="50" font-weight="700" font-size="17" text-anchor="start" letter-spacing="2" fill="#68f9db">MOUNTAIN PARK    /    02     +     03    /    LOOP</text>
+<text x="54" y="104" font-weight="700" font-size="46" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The theatre under the theatre</text>
+<text x="1546" y="100" font-weight="600" font-size="18" text-anchor="end" letter-spacing="1" fill="#a6bdcc">+5.4 m    /    WEST EXTENSION    •    NORTH ↑</text>
+<path d="M54 126H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M54 942H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="54" y="978" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#a6bdcc">ESPER ELFY     /     EXPLORE      •      PROPOSAL ONLY</text>
+<rect x="90" y="191" width="754" height="551" rx="0" fill="#211b2a" stroke="#a3877a" stroke-width="3"/>
+<rect x="90" y="191" width="754" height="551" rx="0" fill="url(#g)" stroke="none" stroke-width="1"/>
+<rect x="90" y="155" width="754" height="36" rx="0" fill="url(#crew)" stroke="none" stroke-width="1"/>
+<text x="467" y="179" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="2" fill="#f4f0dc">SCENIC SERVICE     /     LOCKED</text>
+<rect x="90" y="742" width="754" height="145" rx="0" fill="#15393b" stroke="#68f9db" stroke-width="1"/>
+<text x="467" y="831" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="1" fill="#68f9db">←     QUIET LOOP     /     5 m CLEAR     →</text>
+<text x="467" y="862" font-weight="400" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Music   •   Vinyl windows   •   Lift connection</text>
+<rect x="97.25" y="356.3" width="137.75" height="126.14999999999999" rx="12" fill="#331d2a" stroke="#ff735d" stroke-width="2"/>
+<text x="166.125" y="416.375" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff735d">H3   •   TEETH</text>
+<text x="166.125" y="441.375" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Mab + five</text>
+<rect x="97.25" y="199.70000000000005" width="223.3" height="136.3" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
+<text x="208.89999999999998" y="264.84999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">H4   /   Cabinet 13</text>
+<text x="208.89999999999998" y="289.84999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Tessel faces Mab</text>
+<rect x="333.6" y="199.70000000000005" width="268.25" height="107.30000000000001" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
+<text x="467.725" y="250.34999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ffcc69">H5   /   Play yard</text>
+<text x="467.725" y="275.34999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Window + drain</text>
+<rect x="612" y="199.70000000000005" width="223.3" height="136.3" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
+<text x="723.6500000000001" y="264.84999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ffcc69">H6   /   Bridge den</text>
+<text x="723.6500000000001" y="289.84999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Two silhouettes</text>
+<rect x="699" y="356.3" width="136.3" height="126.14999999999999" rx="12" fill="#331d2a" stroke="#82dcff" stroke-width="2"/>
+<text x="767.1500000000001" y="416.375" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#82dcff">H7   •   ICE</text>
+<text x="767.1500000000001" y="441.375" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Rimejaw</text>
+<rect x="97.25" y="488.25" width="137.75" height="33.349999999999994" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
+<text x="166.125" y="510.92500000000007" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">H2   •   STUB</text>
+<text x="166.125" y="526.9250000000001" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
+<rect x="699" y="488.25" width="136.3" height="33.349999999999994" rx="12" fill="#331d2a" stroke="#bbfa3b" stroke-width="2"/>
+<text x="767.1500000000001" y="510.92500000000007" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#bbfa3b">H8   •   BUD</text>
+<text x="767.1500000000001" y="526.9250000000001" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
+<rect x="359.70000000000005" y="466.5" width="214.60000000000002" height="101.5" rx="12" fill="#331d2a" stroke="#a3877a" stroke-width="2"/>
+<text x="467.0" y="514.25" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#a3877a">PROP CELLAR</text>
+<text x="467.0" y="539.25" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Closed to guests</text>
+<path d="M90 742h116 M339.4 742h12" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M583 742h116 M832.4000000000001 742h12" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M340 625H190 M595 625H744" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M340 625V486 M595 625V486 M340 742H595" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M265 797 V685 H140 V582 H284 V403 Q284 363 324 363 H611 Q650 363 650 404 V582 H792 V685 H670 V797" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="6 7"/>
+<g transform="translate(265 757)rotate(0)">
+<path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(284 440)rotate(0)">
+<path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(465 363)rotate(90)">
+<path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(650 452)rotate(180)">
+<path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(670 787)rotate(180)">
+<path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="122" y="780" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">H1   /   IN</text>
+<text x="711" y="780" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">OUT</text>
+<text x="467" y="681" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="2" fill="#a6bdcc">LIGHT LOCK</text>
+<text x="467" y="706" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">Test both views</text>
+<text x="467" y="411" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">3.2 m headroom</text>
+<text x="910" y="192" font-weight="700" font-size="34" text-anchor="start" letter-spacing="0" fill="#f4f0dc">A theatre with a secret yard</text>
+<rect x="910" y="235" width="6" height="23" rx="0" fill="#ff735d" stroke="none" stroke-width="1"/>
+<text x="929" y="254" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ff735d">H1 – H2     /     The ticket bites back</text>
+<text x="910" y="290" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Enter past two opaque returns. A tongue uncurls</text>
+<text x="910" y="317" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">inside the ticket shutter. The bell stirs a heckler</text>
+<text x="910" y="344" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">in the balcony. The public path stays quiet.</text>
+<rect x="910" y="400" width="6" height="23" rx="0" fill="#ff84bd" stroke="none" stroke-width="1"/>
+<text x="929" y="419" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ff84bd">H3 – H4     /     Match the two seams</text>
+<text x="910" y="455" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Mab spins her tooth ring opposite Tessel. Six</text>
+<text x="910" y="482" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">blister cards stay in view. Three paired windows</text>
+<text x="910" y="509" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">rotate through 26 curios over repeat visits.</text>
+<rect x="910" y="565" width="6" height="23" rx="0" fill="#ffcc69" stroke="none" stroke-width="1"/>
+<text x="929" y="584" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ffcc69">H5 – H6     /     Follow the missing ball</text>
+<text x="910" y="620" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Sillfang watches. Tanglegrin reaches down the</text>
+<text x="910" y="647" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">slide. Goop Gasp and Tarbelly wait in the grate.</text>
+<text x="910" y="674" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Under the bridge a single shadow splits in two.</text>
+<rect x="910" y="730" width="6" height="23" rx="0" fill="#bbfa3b" stroke="none" stroke-width="1"/>
+<text x="929" y="749" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#bbfa3b">H7 – H8     /     Thaw the spore orchard</text>
+<text x="910" y="785" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The ice drips. A bud unzips into a molar. A little</text>
+<text x="910" y="812" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">flame picks out the way back to the music. Keep</text>
+<text x="910" y="839" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">all moving parts inside the display boundary.</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">26 × 19 m gross theatre    /    entrance and sight baffles require a two-height test</text>
+</svg>

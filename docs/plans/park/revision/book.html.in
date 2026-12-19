@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mountain Park • Clay study 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050d17;color:#f4f0dc;font-family:"DejaVu Sans",sans-serif;--accent:#6ef8d7}
+nav{position:sticky;top:0;background:#081220f8;z-index:3;display:flex;align-items:center;gap:4px;padding:10px 2%;overflow:auto;border-bottom:1px solid #344a5c}
+nav strong{font-size:13px;letter-spacing:1.5px;color:var(--accent);white-space:nowrap;margin-right:14px}
+nav a,button,input,select{border:1px solid #334a5b;border-radius:8px;background:#102338;color:#edf7f8;padding:9px 12px;font-weight:600;font-size:14px;font-family:inherit}
+nav a{font-size:14px;text-decoration:none;border-color:transparent;background:none}
+button,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}#range{margin:0 12px}#list{margin-top:12px}nav a:hover,button:hover,nav a:focus-visible{border-color:#6ef8d7}
+nav a:last-child,button[aria-pressed=true]{color:#081523;background:var(--accent)}
+section{container-type:inline-size;width:min(100%,1600px);margin:1.6vw auto;aspect-ratio:1.6;scroll-margin-top:68px;background:#091421;overflow:hidden;position:relative}
+.plate,.art,.inside{display:block;width:100%;height:100%}.art img{height:52.5cqw;width:100%;object-fit:cover;display:block}
+.caption{display:flex;gap:2%;align-items:center;padding:0 3.4cqw;height:10cqw;border-top:0.24cqw solid var(--accent)}
+.caption div{width:51%}.caption p{width:49%;font-size:1.24cqw;line-height:1.45}
+b{font-size:1.09cqw;letter-spacing:.12cqw;color:var(--accent)}h1,h2,p{margin:0}h1{font-size:3.4cqw;letter-spacing:-.13cqw;margin:.5cqw 0}
+.caption h1{font-size:2.78cqw;margin-bottom:0}
+.inside{padding:3cqw 3.7cqw}p{font-size:1.34cqw;line-height:1.52;color:#dce8ec}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.85cqw;margin-top:1.45cqw}
+figure{margin:0;background:#18273b;display:flex;align-items:center;gap:.83cqw}
+figure img{width:12.6cqw;height:13.5cqw;object-fit:contain;background:#100f17}figcaption{font-size:.92cqw;color:#ff9985}
+figcaption strong{display:block;color:white;font-size:1.13cqw;line-height:1.25;margin-top:.55cqw;max-width:8.7cqw;overflow-wrap:anywhere}
+.columns,.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:2cqw}
+.ledger article{background:#142438;padding:1.6cqw;min-height:20.6cqw;border-top:.25cqw solid var(--accent)}
+article p{margin-top:.6cqw;font-size:1.27cqw}h2{font-size:1.78cqw;margin-top:1cqw}
+.controls{margin:1.2cqw 0}.controls button{font-size:max(9px,1.1cqw);padding:.55cqw 1cqw}
+.fluid{display:block;width:100%;--deep:#0c4722;--mid:#7dc81e;--glow:#eaff63}
+.fluid.water{--deep:#093673;--mid:#007cb9;--glow:#89fff8}
+.slow{animation:flow 9s linear infinite}.fast{animation:foam 4s linear infinite}
+.water .slow{animation-duration:5s}.water .fast{animation-direction:reverse;animation-duration:2.6s}
+@keyframes flow{to{transform:translateX(360px)}}@keyframes foam{to{transform:translateX(300px)}}
+.pause g{animation-play-state:paused!important}
+#index{margin:48px auto;max-width:1560px;padding:18px;scroll-margin-top:56px}
+#index h2{font-size:30px}#index p{font-size:16px;margin:14px 0}
+form{display:flex;flex-wrap:wrap;gap:8px}input{flex:1;min-width:200px}
+table{font-size:15px;width:100%;border-collapse:collapse;min-width:850px}td,th{padding:12px 10px;border-bottom:1px solid #2e4256;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#193347}td:nth-child(2){color:#8ee4d5}details{max-width:46ch;overflow-wrap:anywhere;color:#baccdb}summary{cursor:pointer}
+#list{max-height:64vh;overflow:auto}small{display:block;margin-top:6px;color:#a2b7d0;max-width:34ch;overflow-wrap:anywhere}
+@media(max-width:700px){nav strong{display:none}nav{padding:6px}section{margin:4vw auto}#index{margin:0 auto}input,select{max-width:100%}}
+@page{size:1600px 1000px;margin:0}
+@media print{nav,#index{display:none}section{margin:0;break-after:page;width:1600px;height:1000px}section:last-of-type{break-after:auto}*{print-color-adjust:exact;animation:none!important}}
+
+.cars{position:absolute;inset:0;pointer-events:none;width:100%}.ride{display:flex;align-items:center;gap:1cqw;position:absolute;left:54.7%;bottom:4.8cqw;width:41%;font-size:1.15cqw;color:#68f9db}
+.ride input{flex:1;min-width:0;margin:0;padding:0;accent-color:#68f9db}.ride button{padding:.5cqw .9cqw;font-size:max(10px,1.12cqw);width:6.8cqw}
+#lap{width:13.8cqw;font-variant-numeric:tabular-nums}
+#p0 .art img{object-fit:contain;height:43cqw;background:#07121f}
+#p0 .art{display:flex;flex-direction:column;justify-content:center}
+#p0 .caption{height:14cqw}
+@media(max-width:650px){.ride{bottom:3.5cqw}.ride button{width:11cqw}.ride input{height:12px}}
+@media print{.ride,.cars{display:none}}
+</style>
+<nav><strong>EXPLORE   /   STUDY 02</strong>NAV_HERE<a href="#index">Index</a></nav>
+<main>PAGES_HERE</main>
+<div id="index"><h2>Find a home</h2>
+<p>Search the working proposal. Each row records a source. A toy may appear in several sources. Choose stock for sellable IDs. Expand a detail to see its repository path.</p>
+<form><input type="search" id="q" aria-label="Search records" placeholder="Mab, Glopod, hovercraft…"><select id="kind" aria-label="Source"><option value="">All sources</option></select><select id="zone" aria-label="Room"><option value="">All rooms</option></select><select id="status" aria-label="State"><option value="">All states</option></select><button type="reset">Clear</button></form>
+<p id="count" role="status"></p><button id="prev">Previous</button> <span id="range"></span> <button id="next">Next</button>
+<div id="list"><table><thead><tr><th>Name and key</th><th>Proposed room</th><th>Source</th><th>Status</th><th>Detail and file</th></tr></thead><tbody></tbody></table></div></div>
+<script>
+const rows=CATALOG_HERE
+const get=id=>document.getElementById(id), field=get('q'), kind=get('kind'), zone=get('zone'), statusMenu=get('status')
+for(const [el,key] of [[kind,'source'],[zone,'zone'],[statusMenu,'state']]){
+ for(const val of [...new Set(rows.map(r=>r[key]))].sort()){
+ const label=key==='zone'?val+' · '+rows.find(r=>r.zone===val).home:val
+ el.add(new Option(label,val))
+ }}
+const tbody=document.querySelector('tbody')
+let first=0
+const size=80
+function refresh(move=0){
+ first=typeof move==="number"?Math.max(0,first+move):0
+ const terms=field.value.trim().toLowerCase().split(/\s+/)
+ const matches=r=>{
+ const text=Object.values(r).join(' ').toLowerCase()
+ return terms.every(t=>t.length===3 ? text.split(/[^a-z0-9]+/).some(word=>word.startsWith(t)) : text.includes(t))
+ }
+ const visible=rows.filter(r=>(!kind.value||r.source===kind.value)&&(!zone.value||r.zone===zone.value)&&(!statusMenu.value||r.state===statusMenu.value)&&matches(r))
+ get('count').textContent=visible.length+' of '+rows.length+' records'
+ get('range').textContent=visible.length?(first+1)+' – '+Math.min(first+size,visible.length):'0'
+ get('prev').disabled=first===0;get('next').disabled=first+size>=visible.length
+ const frag=document.createDocumentFragment()
+ for(const r of visible.slice(first,first+size)){
+ const tr=document.createElement('tr')
+ function cell(value){const td=tr.insertCell();td.textContent=value;return td}
+ const key=document.createElement('small');key.textContent=r.key;cell(r.name).append(key)
+ cell(r.zone+' · '+r.home);cell(r.source);cell(r.state)
+ const more=document.createElement('details'),summary=document.createElement('summary');summary.textContent=r.detail||'Source'
+ more.append(summary,r.file);cell('').append(more);frag.append(tr)}
+ tbody.replaceChildren(frag);get('list').scrollTop=0
+}
+const form=document.querySelector('form')
+get('prev').onclick=()=>refresh(-size);get('next').onclick=()=>refresh(size)
+form.oninput=refresh;form.onreset=()=>setTimeout(refresh,0);form.onsubmit=e=>e.preventDefault()
+refresh()
+const fluid=document.querySelector('.fluid')
+function mode(isWater){fluid.classList.toggle('water',isWater)
+ get('goo').setAttribute('aria-pressed',!isWater);get('water').setAttribute('aria-pressed',isWater)}
+get('goo').onclick=()=>mode(false);get('water').onclick=()=>mode(true)
+function pause(off){fluid.classList.toggle('pause',off);get('pause').textContent=off?'Play motion':'Pause motion'}
+pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
+get('pause').onclick=()=>pause(!fluid.classList.contains('pause'))
+// Time is sampled from the speed-limited run. Each carriage follows the centreline.
+const route=TRAIN_HERE
+const distance=[0]
+for(let i=1;i<route.length;i++)distance.push(distance.at(-1)+Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]))
+const bar=document.querySelector('.ride input'), cars=document.querySelectorAll('.cars g')
+let running=false,previous=0,time=0
+function displayRide(){
+ const i=Math.max(1,route.findIndex(p=>p[3]>=time))
+ const f=(time-route[i-1][3])/(route[i][3]-route[i-1][3])
+ const height=route[i-1][2]+f*(route[i][2]-route[i-1][2])
+ const head=distance[i-1]+f*(distance[i]-distance[i-1])
+ cars.forEach((g,n)=>{
+  const d=(head+(n-1)*5.8+distance.at(-1))%distance.at(-1)
+  const j=distance.findIndex(v=>v>d)
+  const a=route[j-1],b=route[j],s=(d-distance[j-1])/(distance[j]-distance[j-1])
+  const x=448+3.25*(a[0]+s*(b[0]-a[0])),y=534-3.25*(a[1]+s*(b[1]-a[1]))
+  g.setAttribute('transform','translate('+x+' '+y+') rotate('+Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI+')')
+ })
+ get('lap').textContent=time.toFixed(1)+' s   /   +'+height.toFixed(1)+' m'
+}
+function tick(now){
+ if(!running)return
+ time=(time+Math.min((now-previous)/1000,0.1))%Number(bar.max);previous=now;bar.value=time;displayRide()
+ frame=requestAnimationFrame(tick)
+}
+let frame
+function ride(on){
+ running=on;cancelAnimationFrame(frame);get('run').textContent=running?'Pause':'Ride'
+ previous=performance.now()
+ if(on)frame=requestAnimationFrame(tick)
+}
+get('run').onclick=()=>ride(!running)
+bar.oninput=()=>{ride(false);time=Number(bar.value);displayRide()}
+displayRide()
+</script></html>

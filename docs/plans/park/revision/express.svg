@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="expressTitle expressInfo">
+<title id="expressTitle">The undertow · Four hover-cart stations</title>
+<desc id="expressInfo">A reversible guided route in a new level beneath Station. Four guarded lift tables connect Star Post, games and robots, ride-ons, and water toys. Time comparisons include the gates, vertical strokes and braking.</desc>
+<defs>
+<style>
+#express text{font-family:"DejaVu Sans",sans-serif;fill:#e7f3f3;font-size:20px}
+#express .h{font-size:40px;font-weight:bold}
+#express .title{font-size:26px;font-weight:bold}
+#express .fine{font-size:18px}
+#express .caps{letter-spacing:2px;font-weight:bold;font-size:18px}
+#express .mint{fill:#71e6ce}
+#express .gold{fill:#ffcc80}
+#express .soft{fill:#a9c1d5}
+#express .lav{fill:#cbb5ff}
+#express .bold{font-weight:bold}
+#express .mid{text-anchor:middle}
+#express .end{text-anchor:end}
+#express .border{stroke:#415d70;fill:none}
+#express .shell{fill:#0f2436;stroke:#405e70;stroke-width:1.4}
+#express .beam{fill:none;stroke:#71e6ce;stroke-width:2.4}
+#express .portal{fill:#102339;stroke:#ffcc80;stroke-width:2.5}
+</style>
+<pattern id="exGrid" width="52.5" height="52.5" x="112" y="149" patternUnits="userSpaceOnUse"><path d="M0 52.5V0H52.5" fill="none" stroke="#375166"/></pattern>
+<pattern id="exCut" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#7090a0" stroke-width="2"/></pattern>
+<linearGradient id="exGlass" x2="0" y2="1"><stop stop-color="#0f665f"/><stop offset="1" stop-color="#163447"/></linearGradient>
+<g id="exDock"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#102339" stroke="#ffcc80" stroke-width="2.5"/><path d="M-24 -10V10M24 -10V10" stroke="#ffcc80" stroke-width="2.5"/></g>
+<g id="exPilot">
+<path d="M-8 0L-12 -29L-8 -42L6 -42L11 -24L8 0" fill="#7795af"/>
+<path d="M-8 -23L-19 -10M9 -22L17 -9" stroke="#e7f3f3" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cy="-52" r="8" fill="#e7f3f3"/>
+</g>
+<g id="exCart">
+<path d="M-35 -6H32L25 0H-26Z" fill="#71e6ce"/>
+<path d="M-43 -34H43L32 -11H-29L-39 -14Z" fill="#0b1928" stroke="#ffcc80" stroke-width="2.5"/>
+<path d="M-38 -28H36L29 -19H-32Z" fill="#ec667f"/>
+<path d="M-26 -39Q-27 -76 -10 -57L-4 -39" fill="#e7f3f3"/>
+<circle cx="-19" cy="-71" r="9" fill="#e7f3f3"/>
+<path d="M-15 -53L3 -44H13M14 -38L12 -49" stroke="#e7f3f3" fill="none" stroke-width="4" stroke-linecap="round"/>
+<path d="M-22 3L21 3" stroke="#71e6ce" stroke-width="2" stroke-dasharray="5 4"/>
+</g>
+</defs>
+<g id="express">
+<rect width="1600" height="1000" fill="#0b1928"/>
+<text class="caps mint" x="49" y="46">MOUNTAIN PARK    /    HOVER CART</text>
+<text class="h" x="47" y="97">The undertow</text>
+<text class="caps gold end" x="1550" y="46">TRANSIT STUDY    /    STATION −2.90 m</text>
+<text class="end soft" x="1550" y="94">Catch the current beneath the floor. Every metre of the trip stays visible.</text>
+<path d="M48 119H1552 M801 143V955" class="border"/>
+<!-- Under the 60 × 70 m public floor, 10.5 units to the metre -->
+<rect x="112" y="149" width="630" height="735" fill="#10263a"/>
+<rect x="112" y="149" width="630" height="52.5" fill="#382f55"/>
+<path d="M400.75 201.5H453.25V884H400.75ZM112 348.5H742V401H112Z" fill="#214355"/>
+<rect x="112" y="149" width="630" height="735" fill="url(#exGrid)" stroke="#7894a7" stroke-width="2"/>
+<rect x="313.6" y="611" width="226.8" height="210" rx="12" fill="#071623" stroke="#617097" stroke-dasharray="5 6"/>
+<path d="M332 811V662Q332 629 370 629H484Q522 629 522 662V811" stroke="#41395d" fill="none" stroke-width="18"/>
+<ellipse cx="427" cy="674" rx="59" ry="26" fill="#174455" stroke="#377d86"/>
+<ellipse cx="427" cy="674" rx="43" ry="15" fill="#16515c" stroke="#6caeae"/>
+<text class="mid soft" x="427" y="725">Spiral above</text>
+<text class="mid fine soft" x="427" y="751">No cut into the</text><text class="mid fine soft" x="427" y="775">spring or ramp</text>
+<g class="end soft">
+<text x="94" y="158" class="soft fine">70</text><text x="94" y="270" class="soft fine">58</text>
+<text x="94" y="409" class="soft fine">46</text><text x="94" y="577" class="soft fine">30</text>
+<text x="94" y="785" class="soft fine">10</text><text x="94" y="890" class="soft fine">0</text>
+</g>
+<path d="M63 350V302M55 317L63 301L71 317" stroke="#e7f3f3" fill="none" stroke-width="2"/>
+<text x="63" y="286" class="mid bold">N</text>
+<text x="427" y="181" class="mid lav caps">STAFF ONLY ABOVE    /    5 m</text>
+<text x="427" y="381" class="mid soft fine">Cross aisle above</text>
+<rect x="261.1" y="201.5" width="331.8" height="651" rx="63" stroke="#345364" stroke-width="30.3" fill="none"/>
+<rect x="261.1" y="201.5" width="331.8" height="651" rx="63" stroke="#143343" stroke-width="27.3" fill="none"/>
+<rect x="261.1" y="201.5" width="331.8" height="651" rx="63" fill="none" stroke="#71e6ce" stroke-width="4"/>
+<g fill="none" stroke="#71e6ce" stroke-width="3"><path d="M253 497L261 484L269 497M253 545L261 558L269 545M585 497L593 484L601 497M585 545L593 558L601 545M395 193L382 201.5L395 210M459 193L472 201.5L459 210M395 844L382 852L395 860M459 844L472 852L459 860"/></g>
+<use href="#exDock" x="261.1" y="779"/><use href="#exDock" x="261.1" y="275"/><use href="#exDock" x="592.9" y="275"/><use href="#exDock" x="592.9" y="779"/>
+<g class="mid bold">
+<text x="261" y="786" class="gold">A</text><text x="261" y="282" class="gold">B</text>
+<text x="593" y="282" class="gold">C</text><text x="593" y="786" class="gold">D</text>
+</g>
+<text x="226" y="266" class="gold end bold">G1</text>
+<text x="226" y="291" class="end fine">Games</text><text x="226" y="313" class="end fine">+ robots</text>
+<text x="628" y="269" class="gold bold">R1–R3</text>
+<text x="628" y="295" class="fine">Ride-ons</text>
+<text x="226" y="768" class="gold end bold">Star Post</text><text x="226" y="800" class="end fine">Goo walk</text>
+<text x="628" y="768" class="gold bold">Water</text><text x="628" y="800" class="fine">Pond walk</text>
+<rect x="303" y="437" width="248" height="149" rx="14" fill="#0b1928" stroke="#396475"/>
+<text x="427" y="479" class="title mint mid">176.90 m</text>
+<text x="427" y="507" class="fine mid">Reversible circuit</text>
+<text x="427" y="540" class="fine soft mid">6 m turn radius</text>
+<text x="427" y="565" class="fine soft mid">2.60 m tube</text>
+<text x="229" y="534" class="soft fine mid" transform="rotate(-90 229 534)">48 m between gates</text>
+<text x="632" y="530" class="mint fine mid" transform="rotate(90 632 530)">12 m/s on the straight</text>
+<text x="427" y="913" class="mid caps">FRONT GLASS</text>
+<path d="M112 930V941H217V930M164.5 932V944" stroke="#e7f3f3" fill="none" stroke-width="3"/>
+<text x="233" y="948" class="fine soft">10 m</text>
+<text x="742" y="948" class="end fine soft">A, B at x −15.8   /   C, D at x +15.8</text>
+<!-- Landing cutaway, schematic -->
+<text x="838" y="167" class="title">Board once. Keep your cart.</text>
+<text x="838" y="202" class="soft">A table lowers you behind a closed gate.</text>
+<rect x="838" y="224" width="710" height="288" class="shell" rx="12"/>
+<path d="M854 341H989V363H854ZM1165 341H1531V363H1165Z" fill="url(#exCut)" stroke="#90a9b3"/>
+<text x="869" y="265" class="caps soft">0.00</text>
+<use href="#exPilot" transform="translate(923 339) scale(1.04)"/>
+<path d="M984 339V260M1170 339V260" stroke="#ffcc80" stroke-width="6"/>
+<path d="M988 344H1165M991 351V464M1163 351V464" stroke="#aa94d4" fill="none" stroke-dasharray="5 5" stroke-width="3"/>
+<use href="#exCart" x="1077" y="331"/>
+<path d="M1077 362V436M1065 421L1077 438L1089 421" fill="none" stroke="#ffcc80" stroke-width="4"/>
+<path d="M995 459H1159V469H995Z" fill="#ffcc80"/>
+<text x="870" y="466" class="bold gold">−2.90</text>
+<rect x="1170" y="371" width="356" height="98" rx="24" fill="url(#exGlass)" stroke="#3d887f"/>
+<path d="M1178 399H1253L1240 390H1296M1209 443H1309M1237 425H1284M1423 393H1505M1434 443H1483L1497 431" stroke="#59bdb0" stroke-width="2.3" fill="none"/>
+<use href="#exCart" x="1360" y="455"/>
+<text x="1204" y="264" class="gold bold">Public floor</text>
+<text x="1204" y="295" class="fine soft">3.20 m passing aisle</text>
+<text x="1204" y="320" class="fine soft">1.80 m outer bypass</text>
+<text x="1519" y="497" class="fine end mint">Follow the current</text>
+<text x="838" y="565" class="title">When to ride</text>
+<text x="838" y="601" class="soft fine">Seconds from pad to pad, including the descent and return.</text>
+<g class="caps">
+<text x="838" y="650" class="soft">ROUTE</text><text x="1240" y="650" class="mint end">RIDE</text>
+<text x="1398" y="650" class="gold end">WALK*</text><text x="1549" y="650" class="soft end">RUN*</text>
+</g>
+<path d="M838 666H1550M838 718H1550M838 770H1550M838 822H1550" stroke="#405e70"/>
+<g>
+<text x="838" y="700">Same side   A–B / C–D</text>
+<text x="838" y="752">Diagonal    A–C / B–D</text>
+<text x="838" y="804">Across        A–D / B–C</text>
+</g>
+<g class="end">
+<text x="1240" y="700" class="mint bold">9.83</text><text x="1240" y="752" class="mint bold">15.55</text><text x="1240" y="804" class="mint">10.87</text>
+<text x="1398" y="700" class="gold">14.77</text><text x="1398" y="752" class="gold">17.68</text><text x="1398" y="804" class="gold bold">9.72</text>
+<text x="1549" y="700" class="soft">7.38</text><text x="1549" y="752" class="soft">8.84</text><text x="1549" y="804" class="soft">4.86</text>
+</g>
+<text x="838" y="860" class="soft fine">* Ideal straight line. Crowds and detours add time on foot.</text>
+<text x="838" y="906" class="mint bold">Take the long leg. Walk the short crossing.</text>
+<text x="838" y="940" class="fine soft">One cart at a time. Use the Lantern Lift for the upper galleries.</text>
+</g>
+</svg>
