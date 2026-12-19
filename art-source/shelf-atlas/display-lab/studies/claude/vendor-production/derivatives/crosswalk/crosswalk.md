@@ -156,7 +156,7 @@ Reviewers noted these existing masters or faces showing what the brand rules or 
 - First Toys 02 Snugbug Home → `studies/snugbug-nook` (A): the reference wordmark PILLOW FORTS shows through above Snugbug Home
 - First Toys 09 Nibbin → `toys/nibbin-letter-board` (A): the carton prints the tagline ROCK & ROLL, which the brief does not use
 - Playsets 24 Veyr Phase Core → `toys/fuzion-phase-core` (A): the job id and reference say Fuzion, but no Fuzion name appears in the art
-- Moon Garden 24 Chimepuff → `` (A): Chimepuff is already a creature and venue name; fine if the toy is meant as its merchandise
+- Moon Garden 24 Chimepuff → `` (A): Chimepuff is already a creature and venue name; fine if the toy is meant as its merchandise; the existing snack ID express-puff also uses the name (Cloud Astra High, #18), so disambiguate before rendering
 - Expedition 02 Flipstone Camp Kitchen → `retail/buck-wild-camp-kitchen` (A): the job id and reference say Buck Wild (Buck Wild Provisions), but the art shows only FLIPSTONE
 - Expedition 11 Kiln Line Light Tiles → `toys/kiln-and-line-light-tiles` (first-five): queue Turning light tiles vs brief Kiln Line Light Tiles (ampersand dropped)
 - House of Motion 07 Solweft → `retail/solbird-sun` (B): job id and reference folder Solbird vs brief Solweft

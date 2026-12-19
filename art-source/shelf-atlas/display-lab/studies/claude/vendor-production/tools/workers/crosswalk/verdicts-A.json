@@ -92,7 +92,7 @@
  "Moon Garden|24": [
   "missing",
   0.85,
-  "No queue job, studio master or face for a Chimepuff squeeze-instrument box. Chimepuff exists as the game's local steam creature (floor/chimepuff.js, casting/local-life.md) and the Chimepuff Picnic venue and sign, which the brief builds on (pleated belly, three pipes). That is lore, not product art. Naming: Chimepuff is already a creature and venue name; fine if the toy is meant as its merchandise. Sheet: sheets/moon-garden-24-chimepuff.jpg."
+  "No queue job, studio master or face for a Chimepuff squeeze-instrument box. Chimepuff exists as the game's local steam creature (floor/chimepuff.js, casting/local-life.md) and the Chimepuff Picnic venue and sign, which the brief builds on (pleated belly, three pipes). That is lore, not product art. Naming: Chimepuff is already a creature and venue name; fine if the toy is meant as its merchandise. Sheet: sheets/moon-garden-24-chimepuff.jpg. Extra naming caveat (Cloud Astra High, #18): the existing snack ID express-puff also uses the Chimepuff name, so disambiguate the product name before rendering."
  ],
  "Expedition|01": [
   "exact",
