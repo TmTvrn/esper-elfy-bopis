@@ -9,6 +9,21 @@ import {cabinetWall} from '../floor/cabinet-wall.js'
 
 import {cabinetCasts,cabinetPair,batch2,batch3,gallery,approved,polished} from '../floor/cabinet-casts.js'
 
+// TODO(M02): import {isLfsPointer,parseLfsPointer} from '../../../../tools/lfs-pointer.mjs'
+// once the shared helper lands, and delete these two local copies.
+// A Git LFS pointer is a short text file. Hydrated files are compared byte for byte.
+const LFS_SPEC='version https://git-lfs.github.com/spec/v1\n'
+function isLfsPointer(bytes){
+  return bytes.length<1024&&bytes.toString('utf8',0,LFS_SPEC.length)===LFS_SPEC
+}
+function parseLfsPointer(bytes){
+  const m=/^version https:\/\/git-lfs\.github\.com\/spec\/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n$/.exec(bytes.toString('utf8'))
+  assert.ok(m,'malformed Git LFS pointer')
+  return {oid:m[1],size:Number(m[2])}
+}
+const hydrateHint=name=>'Git LFS pointer for '+name+'. Run git lfs pull --include="art-source/shelf-atlas/display-lab/studies/neon/**/*.glb" to check the mesh.'
+const glbIsPointer=name=>isLfsPointer(readFileSync(new URL('../studies/neon/'+name+'.glb',import.meta.url)))
+
 test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
   // Editing a Gallery path must not silently swap in an unreviewed default.
   const {characters}=JSON.parse(readFileSync(new URL('../studies/neon/FINAL_MANIFEST.json',import.meta.url)))
@@ -17,7 +32,9 @@ test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
     const file=approved[model]
     assert.equal(glb_relpath,'art-source/shelf-atlas/display-lab/studies/neon/'+file)
     const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
-    assert.equal(createHash('sha256').update(bytes).digest('hex'),git_lfs.lfs_oid_sha256,model)
+    // An unhydrated checkout still proves identity through the pointer's oid (M05).
+    const oid=isLfsPointer(bytes)?parseLfsPointer(bytes).oid:createHash('sha256').update(bytes).digest('hex')
+    assert.equal(oid,git_lfs.lfs_oid_sha256,model)
   }
 })
 
@@ -135,6 +152,8 @@ function intersections(triangles){
 
 const {accents}=buildFloor()
 for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two placements and self-contained PBR maps',t=>{
+  // Mesh checks need the real bytes. Skip with a visible reason when unhydrated (M05).
+  if(glbIsPointer(name))return t.skip(hydrateHint(name))
   const {doc,bytes,pos,uv,normals,indices}=read(name)
   const revised=name.startsWith('round-')
   const study=name.startsWith('round-3/hero-zero-crossing-fix/')?'neon-round-3':'neon-round-2'
@@ -226,6 +245,8 @@ test('the zero-crossing pair stays inside the existing Split Grins carton fit',t
     }
   })
   assert.equal(slots.size,2)
+  const missing=[...slots.keys()].flatMap(id=>[cabinetCasts.neon3[id],cabinetCasts.zero[id]]).map(f=>f.slice(0,-4)).filter(glbIsPointer)
+  if(missing.length)return t.skip(hydrateHint(missing.join(', ')))
   for(const [id,{size,yaw,depth}] of slots){
     const c=Math.cos(yaw),s=Math.sin(yaw)
     function bounds(pair){
