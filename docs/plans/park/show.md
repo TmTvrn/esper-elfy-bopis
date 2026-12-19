@@ -24,6 +24,10 @@ Reduced motion holds the open seed, hanging drop and lit street. Muting preserve
 
 ## Different tricks in different rooms
 
+![Understone mech and assembly table under the garage overhang](understone.png)
+
+The painting opens up the wall for the camera. Keep the actual portal narrow enough to hide the pilot until the visitor steps through. Make the three mint sensors and hollow hex joint legible at both scales. The pilot has stopped work for tea. A tiny cup in the kit rewards anyone who spotted it.
+
 - **Understone.** Use the rock over the garage as a cutaway. From the main walk see only a four-panel shutter and a line of tiny workshop lights. Inside, the ceiling is the underside of a half-built giant mech. A folding finger overhead demonstrates the same snap joint sold in the kit. Send its shadow across the bench, away from the floor.
 - **Grin Theatre.** A huge row of enamel teeth doubles as a proscenium. The teeth withdraw vertically to reveal a second smaller smiling stage inside the first. Mab and the split-face cast take their bows in the inner stage. Only a deliberate press starts the performance. Keep a continuously lit side gallery with still product portraits.
 - **Couture.** From across the void a large suspended jewel reads as a pearl. Up close it is six open lacquer wardrobes seen edge-on. Walking past the curved cases changes the silhouette from a pearl to a fan of complete outfits. Use parallax so the effect survives reduced motion.
