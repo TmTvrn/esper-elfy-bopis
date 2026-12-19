@@ -1,6 +1,6 @@
 # BOPIS · Studio artwork
 
-The [master index](inventory.tsv) lists 149 finished images, their native dimensions, SHA-256 hashes and the matching prompts. These are private art sources for the toy store. Scene placement and print approval are separate decisions.
+The [master index](inventory.tsv) lists 149 finished images, their native dimensions, current file sizes and SHA-256 hashes, and the matching prompts. These are private art sources for the toy store. Scene placement and print approval are separate decisions.
 
 | Collection | Source | Images | First image |
 | --- | --- | ---: | --- |
@@ -18,6 +18,10 @@ The [master index](inventory.tsv) lists 149 finished images, their native dimens
 | [Curio Bar](chatgpt/curio-bar/) | ChatGPT Images | 9 | [Mist Alcove](chatgpt/curio-bar/01-mist-alcove.png) |
 | [Curio Cabinet](chatgpt/curio-cabinet/) | ChatGPT Images | 7 | [Daytide](chatgpt/curio-cabinet/01-daytide.png) |
 | [Under the Lens](chatgpt/under-the-lens/) | ChatGPT Images | 11 | [Sipzip Bubble Gel](chatgpt/under-the-lens/01-sipzip-bubble-gel.png) |
+
+## Finding the original artwork
+
+The [conversion table](../../../../../JPEGMINI-MAP.tsv) records the original and working editions of the 55 studio JPEGs changed by JPEGmini. The inventory describes the current files. For a reprint, use the original at [a0b1643c](https://github.com/TmTvrn/esper-elfy-bopis/tree/a0b1643cc97019c2bb4fe118cdcdae4c471cf418/art-source/shelf-atlas/display-lab/studies/astra/studio) and check its SHA-256 against the entry for its repository path. Both editions have the same dimensions. Compression can change the pixels.
 
 ## Working with the files
 
