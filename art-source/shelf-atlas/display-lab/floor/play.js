@@ -173,9 +173,12 @@ trial.dataset.mode='pickup'
 trial.textContent='Three-stop pickup'
 document.querySelector('.actions').after(trial)
 
+const maxPixelRatio = query.has('detail') ? 1.5 : 1
+const powerPreference = query.get('power') === 'high' ? 'high-performance' : 'low-power'
+
 function createRenderer(canvas) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, query.has('detail') ? 1.5 : 1))
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference })
+  renderer.setPixelRatio(Math.min(devicePixelRatio, maxPixelRatio))
   return { renderer, backendName: 'WebGL 2' }
 }
 
@@ -756,6 +759,6 @@ if(views.jawbox)views.thirdVoice={from:[jawbox.x,8,jawbox.z+2.15],to:[jawbox.x,8
 
 async function play(){
   if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
-  await runGame({ world,job,views,createRenderer,setup,otherArt,colorBrowse:true })
+  await runGame({ world,job,views,createRenderer,setup,otherArt,colorBrowse:true,maxPixelRatio })
 }
 play().catch(startError)
