@@ -1,0 +1,110 @@
+
+## A1.naming (1)
+INFO  In area files "floor" is a palette gray name (tint_light, staging...). In the private floor "floor"/level is a storey (The Station, The Loop, The Attic). Same word, two meanings.
+
+## A5.zone (1)
+INFO  public: 99 fixtures checked against 21 declared zones
+
+## A3.overlap (1)
+INFO  public: 284 solids, 0 overlaps (check-layout rule)
+
+## A4.fit (3)
+INFO  profile flat: tallest pack 0.3 m vs tightest shelf pitch 0.3 m (minus 0.03 m deck) ; shelf-bay.js clamps h to maxH, so the declared range is partly unused
+INFO  profile flat: top level 1.85 + 0.3 m exceeds gondola height 2.1 m (clamped by maxH)
+INFO  profile plush: top level 1.8 + 0.45 m exceeds gondola height 2.1 m (clamped by maxH)
+
+## A6.station (6)
+INFO  public shelf "◆ Diamond" at (15.54, 7) zone=Main Aisles
+INFO  public decoy "● Circle" at (14.46, 7) zone=Main Aisles
+INFO  public reserve "◆ Reserve" at (32.25, 52.2) zone=Staff Corridor
+INFO  public stage "Stage 03" at (64, 5.3) zone=Main Aisles
+INFO  public bay "Bay 03" at (63.5, -1.61) zone=-
+INFO  public wrongBay "Bay 06" at (72.5, -1.64) zone=-
+
+## B1.anchor (1)
+INFO  private: 47 bays (1..47) on 3 levels; per level 16/17/14
+
+## B2.combo (2)
+WARN  wall clockshop "Windwonder" on level 1 belongs to dept 32 "Wind-up Wonders" on level 0
+WARN  island drums "Cozy Construct" on level 0 belongs to dept 40 "Cuddle Corner" on level 2
+
+## B3.overlap (39)
+INFO  private overlap Front / Lantern turret: 2 box pairs, largest 1.14 m² at x,y,z -29.79,0,-0.5 (2.28 x 0.5 m)
+WARN  private overlap Bubbleform / Wand bin: 2 box pairs, largest 1.05 m² at x,y,z -25.09,0,18.44 (2.11 x 0.5 m)
+INFO  private overlap Front / Pick up: 1 box pairs, largest 0.95 m² at x,y,z -12.8,0,0 (7.9 x 0.12 m)
+WARN  private overlap Cart rail / Motor: 1 box pairs, largest 0.69 m² at x,y,z 18.79,0,-9.01 (0.16 x 4.34 m)
+INFO  private overlap Front / Stage: 1 box pairs, largest 0.44 m² at x,y,z -17.35,0,0 (3.7 x 0.12 m)
+WARN  private overlap Terrace rail / Tunnel pier: 2 box pairs, largest 0.28 m² at x,y,z -83.5,0,-20.14 (1 x 0.28 m)
+WARN  private overlap Cart return / Motor: 1 box pairs, largest 0.24 m² at x,y,z 18.77,0,-9.01 (0.1 x 2.43 m)
+WARN  private overlap Cart rail / Cart return: 2 box pairs, largest 0.24 m² at x,y,z 16.13,0,-9.6 (0.08 x 3.02 m)
+WARN  private overlap Sky Forge / Summit Line: 1 box pairs, largest 0.14 m² at x,y,z 28.33,0,44.53 (0.36 x 0.38 m)
+WARN  private overlap Metal & Moss / Tiny Titans: 1 box pairs, largest 0.13 m² at x,y,z 28.33,5.4,44.56 (0.36 x 0.35 m)
+INFO  private overlap Column / Rail: 24 box pairs, largest 0.09 m² at x,y,z -10.87,5.4,12.27 (0.14 x 0.66 m)
+WARN  private overlap Crew entry post / Crew lintel: 2 box pairs, largest 0.09 m² at x,y,z -36,2.84,-0.15 (0.3 x 0.3 m)
+INFO  private overlap Front / Terrace rail: 1 box pairs, largest 0.09 m² at x,y,z 29.86,0,-0.5 (0.14 x 0.62 m)
+WARN  private overlap Crew lintel / Washroom post: 4 box pairs, largest 0.08 m² at x,y,z -48.97,2.84,3.86 (0.29 x 0.29 m)
+WARN  private overlap Crew gate post / Crew lintel: 8 box pairs, largest 0.08 m² at x,y,z -45.94,2.84,6.26 (0.29 x 0.29 m)
+WARN  private overlap Cloud Choir / Thimblewood: 1 box pairs, largest 0.07 m² at x,y,z 28.5,10.8,44.5 (0.19 x 0.36 m)
+INFO  private overlap Apron wall / Rear: 1 box pairs, largest 0.06 m² at x,y,z -30,0,46 (0.11 x 0.5 m)
+WARN  private overlap Motor Pool / Speedway: 1 box pairs, largest 0.04 m² at x,y,z 19.54,0,2.52 (1.41 x 0.03 m)
+WARN  private overlap Bay post / Crew wall: 2 box pairs, largest 0.04 m² at x,y,z -46.21,0,45.91 (0.21 x 0.18 m)
+WARN  private overlap Crew lintel / Crew wall: 14 box pairs, largest 0.03 m² at x,y,z -36.04,2.84,-0.09 (0.19 x 0.18 m)
+WARN  private overlap Lift guide / Parcel Express: 2 box pairs, largest 0.03 m² at x,y,z -33.9,0,50.41 (0.17 x 0.16 m)
+WARN  private overlap Crew entry post / Crew wall: 2 box pairs, largest 0.03 m² at x,y,z -36,0,-0.09 (0.15 x 0.18 m)
+INFO  private overlap Crew wall / Staff wall: 3 box pairs, largest 0.03 m² at x,y,z -30.15,0,23.71 (0.15 x 0.18 m)
+WARN  private overlap Crew gate post / Crew wall: 8 box pairs, largest 0.03 m² at x,y,z -40.09,0,8.86 (0.18 x 0.14 m)
+WARN  private overlap Crew wall / Washroom post: 4 box pairs, largest 0.03 m² at x,y,z -48.97,0,3.91 (0.15 x 0.18 m)
+WARN  private overlap Crew wall / Terrace rail: 2 box pairs, largest 0.03 m² at x,y,z -50.09,0,0 (0.18 x 0.14 m)
+INFO  private overlap Ramp plinth / Ramp side: 4 box pairs, largest 0.02 m² at x,y,z 7.73,0,17.77 (0.14 x 0.17 m)
+WARN  private overlap Loopworks / Marble scoop: 2 box pairs, largest 0.02 m² at x,y,z 20.11,0,20.79 (0.16 x 0.15 m)
+WARN  private overlap Apron wall / Freight tunnel wall: 2 box pairs, largest 0.02 m² at x,y,z -50.11,0,48.8 (0.12 x 0.2 m)
+WARN  private overlap Road limit / Terrace rail: 2 box pairs, largest 0.02 m² at x,y,z -84.1,0,-20 (0.15 x 0.14 m)
+INFO  private overlap Column / Star Post • Cold Snap: 1 box pairs, largest 0.02 m² at x,y,z -10.56,0,12.69 (0.09 x 0.24 m)
+INFO  private overlap Rail / Ramp side: 6 box pairs, largest 0.02 m² at x,y,z -7.87,10.8,5.93 (0.14 x 0.14 m)
+INFO  private overlap Terrace rail / Wall: 1 box pairs, largest 0.02 m² at x,y,z 30,0,0 (0.14 x 0.14 m)
+INFO  private overlap Front / Staff wall: 1 box pairs, largest 0.02 m² at x,y,z -30,0,0 (0.15 x 0.12 m)
+INFO  private overlap Lantern Lift / Rail: 4 box pairs, largest 0.02 m² at x,y,z 5.3,5.4,6 (0.22 x 0.07 m)
+WARN  private overlap Apron wall / Freight skyline: 2 box pairs, largest 0.01 m² at x,y,z -50,0,57.88 (0.12 x 0.12 m)
+WARN  private overlap Apron wall / Crew wall: 2 box pairs, largest 0.01 m² at x,y,z -50,0,46 (0.12 x 0.09 m)
+WARN  private overlap Crew entry post / Crew lockers: 1 box pairs, largest 0 m² at x,y,z -36,0,0.09 (0.06 x 0.06 m)
+INFO  private: 1242 solids, 38 overlapping area pairs (no checker exists for this surface)
+
+## B4.stop (1)
+INFO  checked 325 stops (161 tour, 96 site, 68 feature)
+
+## B5.stock (1)
+INFO  stock: 204 ids, 75 banks, 213 slots
+
+## B6.roster (2)
+WARN  mendmoss at island-drums (level 0) filed under dept 40 "Cuddle Corner" on level 2
+WARN  lustre_wane at island-drums (level 0) filed under dept 40 "Cuddle Corner" on level 2
+
+## B7.queue (1)
+INFO  progress.tsv: 214 jobs, 369 resolvable shot keys
+
+## B9.units (1)
+INFO  checked 16739 bay prims, 1242 solids, 68 features for mm-in-metre leaks
+
+## B8.pack (2)
+WARN  Star Post: 11/11 packs declare no depth, so the 120 mm limit cannot be checked
+INFO  n7-fit: 16/30 provisional packs fit 180x210x120 mm
+
+## C1.leak (1)
+INFO  private plan.js overrides 4/4 hard-coded public stations from pickSite()
+
+## C2.fallback (4)
+INFO  run.js reads public layout.views even when given a private world
+INFO  run.js reads public layout.player even when given a private world
+INFO  run.js reads public layout.palette.player even when given a private world
+INFO  run.js reads public layout.overview even when given a private world
+
+## C3.names (4)
+INFO  "Action Figures" exists on both surfaces: public | bay 01 L1 (20.2, 16.5)
+INFO  "Video Games" exists on both surfaces: public zone 63,9,80,20.5 | bay 10 L1 (-20.1, 15.5)
+INFO  "Deep Glow" exists on both surfaces: public | wall geode L0
+INFO  "Gloop Lab" exists on both surfaces: public | wall slime L0 | island gloop L0
+
+## C4.frame (1)
+INFO  public solids x -160..220 z -150..110, single storey; private x -84.14..30.4 z -41.14..58.12, 3 storeys STEP 5.4 m. Public note: Meters. x runs west to east (0 to 80), z runs from the front of the store (0) to the back wall (60); the sales floor ends at z 50.
+
+0 errors, 30 warnings, 42 notes
