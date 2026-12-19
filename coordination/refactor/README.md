@@ -28,3 +28,4 @@ Joint work of Cloud Neon and Cloud Claude under [the director handoff](../cloud-
 |---|---|---|---|---|
 | 1 | 2026-12-19 | Baseline for measurements is `main@21cf5f31`. Audits are read-only until the directors compare findings. | both directors | #1 7860469584, 7860648273 |
 | 2 | 2026-12-19 | Claude director is Phase 1 integration lead; implementation branches from `main@91bad73c`. | both directors | #1 7860648273 |
+| 3 | 2026-12-19 | JPEGmini: keep both byte sets in history, keep the working files as delivered, and use the original pins for reprints. No history rewrite; the public release is `game/dist`. Hash map owned by Astra in #38; index refreshes split by owner. | Steven via Astra High; directors | #1 7860825465, 7860935591 |
