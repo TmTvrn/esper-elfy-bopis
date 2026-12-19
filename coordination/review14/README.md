@@ -10,7 +10,7 @@ The [merchandising audit](merch/README.md) found seven single-line stops among 5
 
 The drawings show a starting geometry. The [shopper study](shopper.md) found two reasons to revise it. Test in this order on both #13 layouts against the current rack, alternating approach direction and standing and cart heights.
 
-1. **Prevent mistaken purchases.** Package centers passed 200/200, yet the lower price rail selected the wrong item in 160/200 probes. The 248 mm target still missed eight of 1,800 package probes at ±3°. Test a shared pack and price target with a matching outline, name and price before E. Require zero wrong purchases. Record misses and time to find C5 separately.
+1. **Prevent mistaken purchases.** Package centers passed 200/200, yet the lower price rail selected the wrong item in 160/200 probes. The 248 mm target selected the wrong package in eight of 1,800 probes at ±3°. Test a shared pack and price target with a matching outline, name and price before E. Require zero wrong purchases. Record misses and time to find C5 separately.
 2. **Keep traffic moving.** A centered bypass leaves 1.37 m against the 1.47 m cart check. Try centers 1.08, 2.60 and 4.15 m from the face with one parked cart. Sweep both turns, fill the queue, pause at the doorway and back away from pickup. Compare both lanes and order 4472 against the baseline. Reject a stalled lane or blocked pickup.
 3. **Read the shelf at two metres.** Follow the [art review](art/README.md). Try 36 mm position codes, check the 9 px threshold at 1080p and keep the selected price in the HUD at every width. Measure frame time, draw calls and texture memory against the same camera before accepting the art budget.
 
