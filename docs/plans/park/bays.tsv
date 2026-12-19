@@ -1,0 +1,48 @@
+bay_id	title	current_x	current_y	current_z	zone	proposed_family_home	address	proposed_x	proposed_y	proposed_z	proposed_ry	room	room_x	room_z
+01	Action Figures	20.2	5.4	16.5	L5	Cast Parade	01	20.2	5.4	16.5	-1.570796	Tiny parade	20	22
+02	Figure Sets	21.2	5.4	37	L5	Cast Parade	37	28.7	5.4	10	-1.570796	Hero hall	24	8
+03	Playsets	21	0	36	S8	Skyway	03	21	0	36	-1.570796	Flight deck	21.6	32
+04	Soft Vinyl	14	5.4	37	L6	Vinyl Vault	04	14	5.4	37	3.141593	Edition wall	10.5	37
+05	Robots	0	5.4	36	S5	Understone	15	-6.9	0	38.23	3.141593	Kit factory	-3.45	41
+06	Fashion Dolls	-20.6	10.8	15.5	A1	Opal Atelier	06	-20.6	10.8	15.5	1.570796	Runway	-23	11
+07	Mini Worlds	-27.25	10.8	10.8	A1	Opal Atelier	07	-27.25	10.8	10.8	1.570796	Runway	-23	11
+08	Accessories	-20.8	10.8	36	A1	Opal Atelier	08	-20.8	10.8	36	1.570796	Dollhouse	-20	31
+09	Consoles	-21.1	5.4	35.1	L2	Pulse Arcade	09	-21.1	5.4	35.1	1.570796	Co-op	-21	33
+10	Video Games	-20.1	5.4	15.5	L2	Pulse Arcade	10	-20.1	5.4	15.5	1.570796	Listening shells	-21	15.5
+11	Handhelds	-28.24	5.4	11.5	L2	Pulse Arcade	11	-28.24	5.4	11.5	1.570796	Listening shells	-21	15.5
+12	Electronics	28.3	5.4	31.8	L2	Pulse Arcade	20	-14	5.4	36	3.141593	Co-op	-21	33
+13	Model Kits	27.25	0	11	S5	Understone	16	-20.5	0	36	3.141593	Under the shutter	-17.25	36.25
+14	Building Sets	7.46	0	36.83	S5	Understone	28	0	0	43.9	3.141593	Kit factory	-3.45	41
+15	Crafts	-6.9	0	38.23	S2	Ink Arcade	14	7.46	0	36.83	3.141593	Paper mill	11	37
+16	Science	-20.5	0	36	S7	Tideworks	13	27.25	0	11	-1.570796	Water lab	23	12
+17	Try Me	-19.56	0	14.55	S6	Tumble Yard	17	-19.56	0	14.55	1.570796	First play	-20.5	16.45
+18	Plush Theater	19.42	10.8	16	A3	Cloud Room	18	19.42	10.8	16	-1.570796	Soft studio	23	11
+19	Pocket Toys	7	10.8	36.48	A3	Cloud Room	19	7	10.8	36.48	3.141593	Reading steps	14	32
+20	Collectors	-14	5.4	36	L6	Vinyl Vault	05	0	5.4	36	3.141593	Collectors	-3.5	37
+21	Discovery Lab	-27.25	0	12.5	S6	Tumble Yard	21	-27.25	0	12.5	1.570796	First play	-20.5	16.45
+22	Build & Rescue	19.6	0	16	S8	Skyway	32	28.6	0	29	-1.570796	Flight deck	21.6	32
+23	Hatchwood	0	10.8	36.5	A4	High Orchard	23	0	10.8	36.5	3.141593	Greenhouse	7	37
+24	Studio Arcade	-27.25	5.4	29.4	L2	Pulse Arcade	24	-27.25	5.4	29.4	1.570796	Co-op	-21	33
+25	Motor Pool	20	0	5.6	S8	Skyway	25	20	0	5.6	-1.570796	Pit stop	20	5.6
+26	Cloud Racers	17.78	0	25.8	S8	Skyway	26	17.78	0	25.8	3.141593	Flight deck	21.6	32
+27	Brickworks	14.68	0	37	S6	Tumble Yard	31	-20.5	0	26.4	0.0	First play	-20.5	16.45
+28	Marble Falls	0	0	43.9	L3	Clock Garden	02	21.2	5.4	37	3.141593	Escapement	25	34
+29	Little Inventors	-14	0	36.5	S5	Understone	29	-14	0	36.5	3.141593	Under the shutter	-17.25	36.25
+30	Tumble Yard	-20.4	0	6.5	S6	Tumble Yard	30	-20.4	0	6.5	1.570796	First play	-20.5	16.45
+31	Bubbleworks	-20.5	0	25.6	S7	Tideworks	22	19.6	0	16	-1.570796	Water lab	23	12
+32	Wind-up Wonders	28.6	0	29	L3	Clock Garden	12	28.3	5.4	31.8	-1.570796	Escapement	25	34
+33	Bit Parade	-20	5.4	6	L2	Pulse Arcade	33	-20	5.4	6	1.570796	Listening shells	-21	15.5
+34	Pocket Pixels	-20.7	5.4	25	L2	Pulse Arcade	34	-20.7	5.4	25	3.141593	Listening shells	-21	15.5
+35	Hero Hall	19.6	5.4	6.4	L5	Cast Parade	35	19.6	5.4	6.4	-1.570796	Hero hall	24	8
+36	Tiny Titans	19.8	5.4	27.5	L5	Cast Parade	36	19.8	5.4	27.5	3.141593	Tiny parade	20	22
+37	Adventure Club	28.7	5.4	10	A4	High Orchard	44	14	10.8	37.5	3.141593	Greenhouse	7	37
+38	Vinyl Vault	7	5.4	38.48	L6	Vinyl Vault	38	7	5.4	38.48	3.141593	Edition wall	10.5	37
+39	Odd Squad	-7	5.4	38.48	L6	Vinyl Vault	39	-7	5.4	38.48	3.141593	Collectors	-3.5	37
+40	Cuddle Corner	19.5	10.8	6	A3	Cloud Room	40	19.5	10.8	6	-1.570796	Soft studio	23	11
+41	Fluff Parade	20	10.8	26	A3	Cloud Room	41	20	10.8	26	3.141593	Reading steps	14	32
+42	Soft Friends	21	10.8	36	A3	Cloud Room	42	21	10.8	36	-1.570796	Reading steps	14	32
+43	Pocket Pals	28.6	10.8	9.7	A3	Cloud Room	43	28.6	10.8	9.7	-1.570796	Soft studio	23	11
+44	Game Night	14	10.8	37.5	S2	Ink Arcade	27	14.68	0	37	3.141593	Paper mill	11	37
+45	Puzzle Palace	-7	10.8	38.48	A2	Crystal Choir	45	-7	10.8	38.48	3.141593	Lock table	-7	38.48
+46	Dress Circle	-20.2	10.8	5.6	A1	Opal Atelier	46	-20.2	10.8	5.6	1.570796	Runway	-23	11
+47	Little Homes	-20	10.8	25.8	A1	Opal Atelier	47	-20	10.8	25.8	3.141593	Dollhouse	-20	31

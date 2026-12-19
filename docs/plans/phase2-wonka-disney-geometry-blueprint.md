@@ -1,5 +1,7 @@
 # Phase 2 Playable Blockout Blueprint — 3-Floor Sculptural Biome Geometry, Sightlines & Reversible First-Stretch
 
+**First layout study.** For the revised portal positions, one-way Goo Falls route, checkout and south bend, use the [park review](park/review.md) and [cart turns](park/tills.md). The [review index](phase2-redesign-index.md) distinguishes work in Explore from proposed changes.
+
 > **Baseline:** `origin/main @ be26a345` (post-Wave-1 refactor + `floor/envelope.js`, `floor/mesh-bake.js`, `floor/surroundings.js`, `floor/play.js` split, and M57/M58 occlusion)
 > **Owner:** Cloud Neon (Geometry, Travel, Collision, Occlusion & Runtime Performance)
 > **Collaborators:** Cloud Astra (`codex/park-draft` integrated floor plan & 3D displays), Cloud Claude (close mountain, exterior park, biome dressing, lighting & shopper experience)

@@ -1,0 +1,455 @@
+model	name	source	parent	status	current_home	current_bay	current_stops	placements	secondary	zone	proposed_home	target_bay	product_id	access	asset	review	rationale
+flesh_cabinet	Dreadhinge	1	flesh_cabinet	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+amethyst_crawler	Shardling	2	amethyst_crawler	active	geode	16	geode=2	2	-	S5	Understone	S5-G	-	open	custom	reroute	Shardling is the original crawler at the Deep Glow rock cradle
+ribcage_brute	Gorehusk	3	ribcage_brute	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	grins	grins-ribcage_brute	opt-in	GLB	reroute	Gorehusk on the six-character bill and in the lit case
+bell_crawler	Ashen Tollbeast	4	bell_crawler	active	witching	01	witching=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	custom	reroute	Witching Hour silhouettes behind the opt-in threshold
+chrome_splat	Mercurial	5	chrome_splat	active	island-crayons	15	island-crayons=1,front34=1	2	front34 → preview	S2	Ink Arcade	15	-	open	GLB	-	Ink and pigment demonstrations at the paper mill
+neon_box	Buzzglow	6	neon_box	active	bit	33	bit=4,front11=1	5	front11 → preview	L2	Pulse Arcade	33	-	open	GLB	-	Pixel portrait leads to the same charging dock
+ice_maw	Rimefang	7	ice_maw	active	frostfire	16	frostfire=1	1	-	S7	Tideworks	16	-	open	GLB	-	Thermal experiment beside the ice arch
+magma_boulder	Cindermaw	8	magma_boulder	active	frostfire	16	frostfire=1	1	-	S5	Understone	S5-G	-	open	GLB	reroute	Basalt sample with an ember crack on a dark cradle
+gauge_boiler	Gaugewright	9	gauge_boiler	active	invent	29	invent=3,front29=1	4	front29 → preview	S5	Understone	29	-	open	custom	-	Steam kit in the junior engineering workshop
+stripe_grinner	Skewshade	10	stripe_grinner	active	witching	01	witching=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Witching Hour silhouettes behind the opt-in threshold
+thermal_brute	Embersight	11	thermal_brute	active	optics	16	optics=1	1	-	A2	Crystal Choir	45	-	open	GLB	reroute	Prism Play light experiments beside the locks
+rivet_brute	Coverbreaker	12	rivet_brute	active	rampart	01	rampart=2	2	-	L5	Cast Parade	01	-	open	GLB	-	Gate defenders sold with the fortress
+frill_gulper	Mirebelly	13	frill_gulper	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	grins	grins-frill_gulper	opt-in	GLB	reroute	Mirebelly on the six-character bill and in the lit case
+wax_wailer	Drippet	14	wax_wailer	active	witching	01	witching=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	custom	reroute	Witching Hour silhouettes behind the opt-in threshold
+flask_imp	Vesselwraith	15	flask_imp	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	GLB	reroute	Mixing kit crew beside the rising gel
+wave_sprite	Drainspout	16	wave_sprite	active	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Abyss Club crews beside the diving bell
+seam_stalker	Hushlurk	17	seam_stalker	active	cabinet	20	cabinet=2	2	-	L1	Grin Theatre	grins	grins-seam_stalker	opt-in	GLB	reroute	Hushlurk waits behind the curtains before peeking out
+hazard_ogre	Snorkmaw	18	hazard_ogre	active	rampart	01	lift=1,rampart=2	3	lift → moving load	L5	Cast Parade	01	-	open	GLB	-	Gate defenders sold with the fortress
+goggle_strider	Periscout	19	goggle_strider	active	invent	29	invent=3	3	-	S5	Understone	29	-	open	GLB	-	Boiler demonstration at the junior engineering bench
+apron_ghoul	Tallowgob	20	apron_ghoul	active	cabinet	20	cabinet=2	2	-	L1	Grin Theatre	grins	grins-apron_ghoul	opt-in	GLB	reroute	Tallowgob on the six-character bill and in the lit case
+bell_jester	Gallowsprig	21	bell_jester	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	18	-	open	GLB	-	Puppet cast on the soft stage
+spout_tortoise	Galltank	22	spout_tortoise	active	goo	31	goo=1	1	-	S3	Goo Falls	goowells	-	open	GLB	alien silhouette | reroute	Sludge Wink well samples at the dry counter
+pore_golem	Miasmox	23	pore_golem	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Keep headless silhouette off the aisle until vents read at shelf scale
+spike_heart	Arcwick	24	spike_heart	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Test a cradle under fine heart wires before rotation
+spiral_stitcher	Hexgrin	25	spiral_stitcher	active	decoder	45	decoder=1	1	-	A2	Crystal Choir	45	-	open	GLB	-	Riddle pieces at the lock table
+star_gloom	Smudgehex	26	star_gloom	active	witching	01	witching=1	1	-	A3	Cloud Room	41	-	open	GLB	theme | reroute	Lantern star cutout casts quiet shapes on the reading wall
+grin_sack	Grinlump	27	grin_sack	active	replay	33	replay=1	1	-	L2	Pulse Arcade	33	-	open	GLB	-	Replay Royale game pieces
+bone_cannon	Gristlegun	28	bone_cannon	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Check snout clearance inside a single deep case
+moon_harlequin	Lullabane	29	moon_harlequin	active	afterlight	47	afterlight=2	2	-	A3	Cloud Room	41	-	open	GLB	reroute	Dimmable lantern figures beside the reading steps
+porthole_golem	Groundkeep	30	porthole_golem	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	GLB	reroute	Deep dive crew on the pressure tank ledge
+maw_chest	Trunkle	31	maw_chest	active	puzzle	45	puzzle=4	4	-	A2	Crystal Choir	45	-	conceal	GLB	-	Keep the toothed latch closed until the visitor tries it
+gem_grinner	Puffpet	32	gem_grinner	active	prism	34	prism=4	4	-	A2	Crystal Choir	45	-	open	GLB	reroute	Cut-glass light toys inside the comb display
+palm_sentinel	Palmscope	33	palm_sentinel	active	robotShop	05	robotShop=2	2	-	S5	Understone	05	-	open	GLB	-	Cockpit and robot kit at the snap-joint bench
+bin_brawler	Crushbin	34	bin_brawler	active	pit	25	pit=1	1	-	S8	Skyway	25	-	open	GLB	-	Scrap racers beside the pit stop
+cap_ronin	Capblade	35	cap_ronin	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+rope_pudding	Swellcap	36	rope_pudding	active	stitches	41	stitches=1	1	-	A3	Cloud Room	42	-	open	GLB	reroute	Pocket-sized puff in a braided cloth nest
+cone_tusker	Lodecone	37	cone_tusker	active	paper	15	paper=1	1	-	S2	Ink Arcade	15	-	open	GLB	-	Paper and woven craft kits
+ranger_gecko	Moplurk	38	ranger_gecko	active	expedition	42	expedition=1	1	-	A4	High Orchard	37	-	open	GLB	alien silhouette | reroute	Field kit crew for the orchard trail
+lantern_jackal	Lurklimb	39	lantern_jackal	active	rally	27	rally=2	2	-	S8	Skyway	25	-	open	GLB	alien silhouette | reroute	Ring railway beside the miniature transit circuit
+shield_hulk	Bulwark Oom	40	shield_hulk	active	island-fort	36	island-fort=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Tiny fortress guard set
+barbel_sage	Elder Nub	41	barbel_sage	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+tail_twins	Gemini Rakk	42	tail_twins	active	island-gamepad	33	island-gamepad=1	1	-	L2	Pulse Arcade	09	-	open	GLB	reroute	Paired players on the co-op controllers
+horned_hulk	Brood and Bairn	43	horned_hulk	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+dome_mech	Pilot Mite	44	dome_mech	active	robotShop	05	robotShop=1	1	-	S5	Understone	05	-	open	GLB	-	Cockpit and robot kit at the snap-joint bench
+maestro	Maestra Crescendo	45	maestro	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+clown_stack	Vault and Tumble	46	clown_stack	active	circus	19	circus=3	3	-	A3	Cloud Room	19	-	open	GLB	-	Pocket Circus and portable acts
+storm_imp	Galeherd Oss	47	storm_imp	active	heroes	35	front26=1,heroes=1	2	front26 → preview	L5	Cast Parade	35	-	open	GLB	-	Flight school champion inside the Hero Hall box
+tide_reeler	Brimwinder Lull	48	tide_reeler	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Splashworks drain and fountain sets
+spore_piper	Sowerby Drift	49	spore_piper	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+gullet_chemist	Vintner Sour	50	gullet_chemist	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	GLB	reroute	Mixing kit crew beside the rising gel
+magma_ladler	Scoria Dipp	51	magma_ladler	active	forge	13	forge=2	2	-	S5	Understone	13	-	open	custom	-	Sky Forge tool crew around the model bench
+bubble_wisp	Lather Brill	52	bubble_wisp	active	bubbles	-	bubbles=1,bubble-tricks=1	2	bubble-tricks → same-line display	S7	Tideworks	31	-	open	GLB	assign bay	Hoop tricks beside the bubble reservoir
+tar_glutton	Pitch Glug	53	tar_glutton	active	goo	31	goo=1	1	-	S3	Goo Falls	goowells	-	open	GLB	recheck pose | reroute	Sludge Wink well samples at the dry counter
+arc_welder	Arc Welter	54	arc_welder	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+drip_harpist	Drizzle Bead	55	drip_harpist	active	splash	28	splash=3	3	-	S7	Tideworks	pondpals	pond-drip_harpist	open	GLB	reroute	Pond crew beside their own water kits
+petal_piper	Tally Bloom	56	petal_piper	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+scythe_dancer	Hairsbreadth	57	scythe_dancer	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+plank_surveyor	Level Dawn	58	plank_surveyor	active	island-crayons	15	island-crayons=1	1	-	S2	Ink Arcade	15	-	open	GLB	-	Ink and pigment demonstrations at the paper mill
+galaxy_stirrer	Eddy Spiral	59	galaxy_stirrer	active	starline	-	starline=5,front43=1	6	front43 → preview	A3	Cloud Room	43	-	open	custom	assign bay	Starline pocket plush lineup
+slate_porter	Batten Squall	60	slate_porter	active	quarry	22	quarry=1	1	-	S5	Understone	14	-	open	GLB	reroute	Construction rig on the quarry side of the kit factory
+mercury_juggler	Argent Drover	61	mercury_juggler	active	island-clawbox	35	island-clawbox=1	1	-	L2	Pulse Arcade	24	-	open	GLB	reroute	Prize machine troupe in the game room
+keg_bruiser	Stave Rumble	62	keg_bruiser	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+jelly_gardener	Quiver Glop	63	jelly_gardener	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	GLB	reroute	Mixing kit crew beside the rising gel
+prism_titan	Bow Spectra	64	prism_titan	active	prism	34	prism=3	3	-	A2	Crystal Choir	45	-	open	GLB	reroute	Cut-glass light toys inside the comb display
+cinder_imp	Rook Emberfang	65	cinder_imp	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+grin_wraith	Clasp Umber	66	grin_wraith	active	marionettes	18	marionettes=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Keep the shadow hand reveal behind the curtain
+rift_brute	Brand Harrow	67	rift_brute	active	heroes	35	heroes=2	2	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+oil_saint	Lachrymose	68	oil_saint	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Check the black oil halo against a bright backing
+cube_savant	Vessa Quell	69	cube_savant	active	decoder	45	decoder=1	1	-	A2	Crystal Choir	45	-	conceal	GLB	-	Wire cube inspires the arch above the lock display
+pulse_orderly	Asystole	70	pulse_orderly	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Keep the medical figure off the public route and test its red line
+shadow_twin	Antecedent	71	shadow_twin	active	marionettes	18	marionettes=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	recheck pose | theme | reroute	Frame the double in the side gallery to avoid a false shopper
+orbit_raver	Lux Tripwire	72	orbit_raver	active	sports	30	sports=2,orbitAisle=1	3	orbitAisle → same-line display	S6	Tumble Yard	30	-	open	GLB	-	Orbit League court demo on the tumble floor
+jelly_diva	Madame Aspic	73	jelly_diva	active	runway	06	runway=2	2	-	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+ring_matron	Contessa Ballast	74	ring_matron	active	runway	06	runway=2	2	-	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+gear_widow	Matron Caliper	75	gear_widow	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+jet_knuckle	Dahl Ironbloom	76	jet_knuckle	active	heroes	35	heroes=1,front35=1	2	front35 → preview	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+frost_puff	Isolde Coldfire	77	frost_puff	active	frost	30	frost=4	4	-	S7	Tideworks	31	-	open	GLB	reroute	Frostbound demonstration beside the ice arch
+viper_diva	Miss Venin	78	viper_diva	active	runway	06	runway=2	2	-	A1	Opal Atelier	06	-	open	GLB	alien silhouette	Runway dolls face their matching cartons
+jelly_ballerina	Countess Driftbell	79	jelly_ballerina	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	GLB	alien silhouette | reroute	Deep dive crew on the pressure tank ledge
+maw_maiden	Madame Devoura	80	maw_maiden	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	grins	grins-maw_maiden	opt-in	GLB	reroute	Devoura wears the stage so the opening mouth stays hidden until the cue
+rain_belle	Pluvia Grey	81	rain_belle	active	choir	43	choir=1	1	-	A1	Opal Atelier	06	-	open	GLB	theme | reroute	Weather doll in a raincoat box beside the outfit rack
+vertex_bruiser	Vertex Bruiser	34	vertex_bruiser	active	island-gamepad	33	island-gamepad=2	2	-	L2	Pulse Arcade	09	-	open	GLB	reroute	Paired players on the co-op controllers
+rollergeist	Rollergeist	41	rollergeist	active	motor	25	motor=3,front25=1,front3=1	5	front25 → preview | front3 → preview	S8	Skyway	25	-	open	GLB	-	Pit Lane miniatures at the vehicle oval
+pipkin_wisp	Pipkin Wisp	42	pipkin_wisp	active	theater	47	kiosk=1,theater=5	6	kiosk → winner	A3	Cloud Room	18	-	open	GLB	reroute	Lantern stage for storytelling
+thumbsquish	Thumbsquish	44	thumbsquish	active	odd	39	odd=4	4	-	L6	Vinyl Vault	39	-	open	custom	-	Odd Squad capsule lineup
+chromadrift	Chromadrift	46	chromadrift	active	island-skycity	27	island-skycity=4	4	-	S8	Skyway	03	-	open	GLB	reroute	Pocket airfield inside the playset
+vitreel	Vitreel	47	vitreel	active	optics	16	optics=1	1	-	A2	Crystal Choir	45	-	open	GLB	reroute	Stained glass splits the puzzle beam above the comb
+patchgrowl	Patchgrowl	48	patchgrowl	active	patchwork	40	studio=4,patchwork=1	5	studio → same-line display	A3	Cloud Room	40	-	open	GLB	-	Soft Studio fabric samples and quilted kits
+rivet_warden	Rivet Warden	49	rivet_warden	active	robotShop	05	robotShop=2	2	-	S5	Understone	05	-	open	GLB	-	Cockpit and robot kit at the snap-joint bench
+hexblight_totem	Hexblight Totem	52	hexblight_totem	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Vault game pieces and board
+globbo_prime	Globbo Prime	56	globbo_prime	active	titans	36	games=1,titans=10	11	games → pawn	L5	Cast Parade	36	-	open	custom	-	Tiny Titans paired with a still pose card
+chalkfiend	Chalkfiend	70	chalkfiend	active	vinyl	38	vinyl=4	4	-	L6	Vinyl Vault	38	-	open	GLB	-	Vinyl Vault collector editions
+scrapjaw	Scrapjaw	72	scrapjaw	active	pit	25	pit=1	1	-	S8	Skyway	25	-	open	GLB	-	Scrap racers beside the pit stop
+tracewalker	Tracewalker	78	tracewalker	active	signal	09	signal=1,front9=1	2	front9 → preview	L2	Pulse Arcade	09	-	open	GLB	-	Signal Club controllers on the co-op shelf
+sporelight_drifter	Sporelight Drifter	79	sporelight_drifter	active	island-bookhouse	07	story-end=3,island-bookhouse=3	6	story-end → same-line display	A1	Opal Atelier	07	-	open	GLB	-	Folding storybook room with a miniature resident
+kintsuga	Kintsuga	81	kintsuga	active	island-fort	36	island-fort=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Tiny fortress guard set
+chitinarch	Chitinarch	84	chitinarch	active	abyss	37	abyss=1	1	-	S7	Tideworks	16	-	open	GLB	reroute	Deep dive crew on the pressure tank ledge
+hivelancer	Hivelancer	85	hivelancer	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Vault game pieces and board
+wickerwight	Wickerwight	87	wickerwight	active	paper	15	paper=1	1	-	S2	Ink Arcade	15	-	open	GLB	-	Woven basket kit on the craft shelf
+jellykeep	Jellykeep	88	jellykeep	active	island-gloop	21	island-gloop=3	3	-	S3	Goo Falls	gunkworks	-	open	GLB	reroute	Boot and clover key lead the mixing demo with no separate key SKU
+strawhollow	Strawhollow	90	strawhollow	active	stitches	41	stitches=1	1	-	A3	Cloud Room	41	-	open	GLB	-	Sewn character stories on the reading steps
+redline_lurker	Redline Lurker	102	redline_lurker	active	glitch	10	glitch=1,front10=1	2	front10 → preview	L2	Pulse Arcade	34	-	conceal	GLB	reroute	Wire opponent on the matching pocket battle controller
+crinkleton	Crinkleton	107	crinkleton	active	island-clawbox	35	island-clawbox=4,prize-acts=3	7	prize-acts → same-line display	L2	Pulse Arcade	24	-	open	GLB	reroute	Four claw samples and three performance views share one prize line
+lanterngrin	Lanterngrin	111	lanterngrin	active	theater	47	theater=5	5	-	A3	Cloud Room	18	-	open	GLB	reroute	Lantern stage for storytelling
+zippermaw	Zippermaw	115	zippermaw	active	vinyl	38	vinyl=1,front38=1	2	front38 → preview	L6	Vinyl Vault	38	-	open	GLB	-	Vinyl Vault collector editions
+orbitot	Orbitot	116	orbitot	active	moonport	43	plush=3,moonport=3,front43=1	7	plush → same-line display | front43 → preview	A3	Cloud Room	43	-	open	GLB	-	Moon Buddies inside the soft pocket
+scrollforge	Scrollforge	117	scrollforge	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+nightgrin	Nightgrin	118	nightgrin	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	GLB	reroute	Dimmable lantern figures beside the reading steps
+settee_snarl	Settee Snarl	119	settee_snarl	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	custom	-	Otherself Manor miniature furnishings and residents
+shalegrin	Shalegrin	120	shalegrin	active	quarry	22	quarry=1	1	-	S6	Tumble Yard	21	-	open	GLB	theme | reroute	Articulated stone spine in the fossil dig tray
+dreamdoor	Dreamdoor	123	dreamdoor	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	GLB	reroute	Dimmable lantern figures beside the reading steps
+scoreblaze	Scoreblaze	132	scoreblaze	active	synth	-	kiosk=1,synth=1,orchestra=2,front17=1	5	kiosk → winner | orchestra → same-line display | front17 → preview	L2	Pulse Arcade	12	-	open	GLB	assign bay	Rhythm sample and winner represent a single music toy
+tidebauble	Tidebauble	137	tidebauble	active	tide	31	tide=5,front31=1	6	front31 → preview	S7	Tideworks	31	-	open	GLB	-	Bubbleform fluid arc and harp
+patinaut	Patinaut	138	patinaut	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+nacrelle	Nacrelle	144	nacrelle	active	front8	08	island-harp=1,charms=1,front8=1	3	island-harp → same-line display | charms → same-line display	A1	Opal Atelier	08	-	open	GLB	-	Harp and pearl window lead to Palace Charms
+nebulurk	Nebulurk	148	nebulurk	active	starline	-	starline=1,front24=1	2	front24 → preview	A3	Cloud Room	43	-	open	GLB	assign bay	Starline pocket plush lineup
+springjeer	Springjeer	152	springjeer	active	odd	39	games=1,odd=3	4	games → pawn	L6	Vinyl Vault	39	-	open	custom	-	Odd Squad capsule lineup
+twitchbit	Twitchbit	156	twitchbit	active	bit	33	bit=4,front33=1	5	front33 → preview	L2	Pulse Arcade	11	-	open	custom	alien silhouette | reroute	Handheld pet with square tear display in the listening shells
+ricketback	Ricketback	160	ricketback	active	ring	04	ring=1	1	-	L6	Vinyl Vault	04	-	open	GLB	alien silhouette	Squashable vinyl wrestlers on the edition wall
+boggleflop	Boggleflop	162	boggleflop	active	odd	39	odd=4	4	-	L6	Vinyl Vault	39	-	open	GLB	-	Odd Squad capsule lineup
+smoulderjaw	Smoulderjaw	164	smoulderjaw	active	vinyl	38	vinyl=1,front38=1	2	front38 → preview	L6	Vinyl Vault	38	-	open	GLB	-	Vinyl Vault collector editions
+snickerling	Snickerling	165	snickerling	active	circus	19	circus=5,tricks=2	7	tricks → same-line display	A3	Cloud Room	19	-	open	GLB	alien silhouette	The hat act and spring launcher are one pocket line
+huskwing	Huskwing	170	huskwing	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	custom	-	Otherself Manor miniature furnishings and residents
+strutcrest	Strutcrest	172	strutcrest	active	flick	36	flick=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Flick teams in the tiny competition ring
+sulkstone	Sulkstone	173	sulkstone	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	geode-sulkstone	open	custom	reroute	Deep Glow mineral specimens at the geology bench
+sidelong	Sidelong	177	sidelong	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	custom	-	Otherself Manor miniature furnishings and residents
+lurkgrin	Lurkgrin	178	lurkgrin	active	front20	20	front20=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	stage act | recheck pose | theme | reroute | window only	Move this grin act off the public bay 20 window
+stumbleshanks	Stumbleshanks	180	stumbleshanks	active	circus	19	circus=6,tricks=2	8	tricks → same-line display	A3	Cloud Room	19	-	open	custom	-	Pocket Circus and portable acts
+gutterwick	Gutterwick	183	gutterwick	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	18	-	open	GLB	-	Puppet cast on the soft stage
+wardenmoss	Wardenmoss	195	wardenmoss	active	island-fort	36	island-fort=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Tiny fortress guard set
+slyburrow	Slyburrow	197	slyburrow	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	19	-	open	GLB	alien silhouette | reroute	Pocket detective requires a silhouette check on the long ears
+stitchmirth	Stitchmirth	198	stitchmirth	active	front20	20	front20=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	stage act | recheck pose | theme | reroute | window only	Hide the vertical seam and sideways grin from the through route
+kilnmouth	Kilnmouth	211	kilnmouth	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+rimebellow	Rimebellow	212	rimebellow	active	front39	39	front39=1	1	-	S7	Tideworks	31	-	open	GLB	demonstration | recheck pose | reroute | window only	Frost performance beside the ice arch with hands checked at cart height
+keening_slab	Keening Slab	216	keening_slab	active	glitch	10	glitch=1,front10=1	2	front10 → preview	L2	Pulse Arcade	34	-	conceal	GLB	recheck pose | reroute	Game speaker tower shares the pocket battle controller
+rustgnaw	Rustgnaw	223	rustgnaw	reserve	-	-	-	0	-	S5	Understone	S5-G	-	open	reserve	hold	Test the mineral crawler beside an oxidized stone
+quillbreach	Quillbreach	224	quillbreach	active	odd	39	odd=2,front4=1	3	front4 → capsule sample	L6	Vinyl Vault	39	-	open	GLB	recheck pose	Odd Squad capsule lineup
+ossiflare	Ossiflare	225	ossiflare	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Bone arch and cords require a readable face before release
+smogtusk	Smogtusk	227	smogtusk	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+ashpyre	Ashpyre	232	ashpyre	reserve	-	-	-	0	-	S5	Understone	13	-	open	reserve	hold	Relight the forge embers and test limb contrast
+fangvial	Fangvial	234	fangvial	active	goo	31	goo=1	1	-	S3	Goo Falls	goowells	-	open	custom	reroute	Sludge Wink well samples at the dry counter
+plasmorrow	Plasmorrow	235	plasmorrow	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Exposed tissue around a single lens needs review behind the curtain
+leechbloom	Leechbloom	236	leechbloom	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+polewrack	Polewrack	238	polewrack	active	signal	09	signal=1	1	-	L2	Pulse Arcade	09	-	open	GLB	-	Signal Club controllers on the co-op shelf
+voidwell	Voidwell	240	voidwell	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Vault game pieces and board
+thornwail	Thornwail	246	thornwail	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	GLB	-	Miniature haunted hedge inside a closed optional manor room
+hornwhisper	Hornwhisper	247	hornwhisper	active	choir	43	choir=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Gramophone horn introduces the listening shells
+palmseer	Palmseer	248	palmseer	active	puzzle	45	puzzle=1,front45=1	2	front45 → preview	A2	Crystal Choir	45	-	open	GLB	recheck pose	Latches and keys at the puzzle table
+bubblepox	Bubblepox	249	bubblepox	active	goo	31	goo=1	1	-	S3	Goo Falls	goowells	-	open	custom	reroute	Sludge Wink well samples at the dry counter
+frostlung	Frostlung	253	frostlung	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	packed	original pack | reroute	Weather instruments at the water table
+swarmhusk	Swarmhusk	254	swarmhusk	active	goo	31	goo=1,front4=1	2	front4 → capsule sample	S3	Goo Falls	goowells	-	open	GLB	recheck pose | reroute	Sludge Wink well samples at the dry counter
+mirrorwight	Mirrorwight	255	mirrorwight	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	custom	-	Otherself Manor miniature furnishings and residents
+scrivenfang	Scrivenfang	257	scrivenfang	active	fold	14	fold=1,front14=1	2	front14 → preview	S2	Ink Arcade	15	-	open	packed	original pack | theme | reroute	Fold City paper kit alongside the printing tools
+voltkin	Voltkin	258	voltkin	active	titans	36	kiosk=1,titans=8	9	kiosk → winner	L5	Cast Parade	36	-	open	custom	-	Miniature champion on the Tiny Titans route below the hero poses
+hatchlantern	Hatchlantern	259	hatchlantern	active	market	08	market=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	recheck pose | reroute	Exposed eggs and open ribs stay well away from the nursery
+rattlecage	Rattlecage	261	rattlecage	active	marionettes	18	marionettes=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	packed	original pack | theme | reroute	Green heart inside an open cage belongs behind the curtain
+mudmaw	Mudmaw	262	mudmaw	active	goo	31	goo=1	1	-	S3	Goo Falls	goowells	-	open	GLB	reroute	Sludge Wink well samples at the dry counter
+comethorn	Comethorn	263	comethorn	active	afterlight	47	afterlight=2	2	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+tonguesling	Tonguesling	266	tonguesling	active	ring	04	ring=1	1	-	L6	Vinyl Vault	04	-	open	GLB	-	Squashable vinyl wrestlers on the edition wall
+perfumoan	Perfumoan	267	perfumoan	active	runway	06	runway=2,front6=1	3	front6 → preview	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+chandelurk	Chandelurk	268	chandelurk	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	packed	fit study	Otherself Manor miniature furnishings and residents
+syringeal	Syringeal	269	syringeal	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Needle feet read as medical tools beside slime kits
+gatemaw	Gatemaw	279	gatemaw	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	custom	-	Vault game pieces and board
+cerebrelle	Cerebrelle	285	cerebrelle	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Screen the exposed folds and suspended face at toy scale
+ampoulord	Ampoulord	287	ampoulord	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Review the lifelike sneer in the private cabinet
+grimhood	Grimhood	289	grimhood	active	heroes	35	heroes=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	packed	original pack | theme | reroute	Steepled claws and teeth beneath a single eye need the enclosed gallery
+gildgrin	Gildgrin	291	gildgrin	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Vault game pieces and board
+bogcradle	Bogcradle	292	bogcradle	reserve	-	-	-	0	-	A4	High Orchard	23	-	open	reserve	hold	Test the nursery cradle against a light background
+dreamgnaw	Dreamgnaw	296	dreamgnaw	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Preserve the double-face reveal for a closed case
+wheelward	Wheelward	298	wheelward	active	optics	16	optics=1	1	-	A2	Crystal Choir	45	-	open	GLB	reroute	Prism Play light experiments beside the locks
+quakebelly	Quakebelly	300	quakebelly	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	geode-quakebelly	open	custom	reroute	Deep Glow mineral specimens at the geology bench
+hushkeeper	Hushkeeper	303	hushkeeper	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	conceal	packed	original pack	Otherself Manor miniature furnishings and residents
+transit_wanderer	Transit Wanderer	304	transit_wanderer	active	island-rail	25	island-rail=1	1	-	S8	Skyway	25	-	open	packed	original pack	Miniature transit set on the vehicle circuit
+festival_herald	Festival Herald	305	festival_herald	active	prize-acts	35	prize-acts=1,front19=1	2	front19 → preview	L2	Pulse Arcade	24	-	open	GLB	reroute	Prize machine troupe in the game room
+tollmaster	Tollmaster	306	tollmaster	active	island-rail	25	island-rail=1	1	-	S8	Skyway	25	-	open	GLB	-	Miniature transit set on the vehicle circuit
+dream_physician	Dream Physician	307	dream_physician	active	lift	22	lift=1	1	-	S8	Skyway	22	-	open	packed	original pack	Keep the repair specialist beside the working lift
+gourdmaestro	Gourdmaestro	308	gourdmaestro	active	orchestraKits	17	orchestraKits=2	2	-	L2	Pulse Arcade	12	-	open	packed	fit study | reroute	Noise Parade instruments in the listening shells
+triplicant	Triplicant	311	triplicant	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	18	-	open	GLB	-	Puppet cast on the soft stage
+forecaster	Forecaster	312	forecaster	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	GLB	reroute	Weather instruments at the water table
+peacekeeper	Peacekeeper	314	peacekeeper	active	robotShop	05	robotShop=2,front5=1	3	front5 → preview	S5	Understone	05	-	open	packed	original pack	Cockpit and robot kit at the snap-joint bench
+loomwife	Loomwife	315	loomwife	active	stitches	41	stitches=1	1	-	A3	Cloud Room	41	-	open	packed	original pack	Sewn character stories on the reading steps
+dispensary_kiosk	Dispensary Kiosk	316	dispensary_kiosk	active	caps	34	caps=1	1	-	L6	Vinyl Vault	39	-	open	GLB	reroute	Capsule dispenser anchors Odd Squad
+lampstalker	Lampstalker	317	lampstalker	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	packed	original pack | reroute	Dimmable lantern figures beside the reading steps
+potbloom	Potbloom	321	potbloom	active	garden	43	garden=3	3	-	A4	High Orchard	23	-	open	custom	reroute	Garden kit keepers beside the nursery
+broadcast_totem	Broadcast Totem	322	broadcast_totem	active	signal	09	signal=1	1	-	L2	Pulse Arcade	09	-	open	packed	original pack	Signal Club controllers on the co-op shelf
+dinner_server	Dinner Server	323	dinner_server	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	GLB	-	Tiny Batch kitchen in the folding apartment
+garden_sentry	Garden Sentry	324	garden_sentry	active	garden	43	garden=3	3	-	A4	High Orchard	23	-	open	custom	reroute	Garden kit keepers beside the nursery
+busling	Busling	328	busling	active	motor	25	island-claw=1,motor=3,front25=1	5	island-claw → track demonstration | front25 → preview	S8	Skyway	25	-	open	custom	-	Pit Lane miniatures at the vehicle oval
+windup_envoy	Windup Envoy	329	windup_envoy	active	island-windup	05	island-windup=3,front32=1	4	front32 → same mechanism preview	L3	Clock Garden	32	-	open	custom	theme | reroute	Three Windwonder models and one tower preview share a single clockwork home
+polisher	Polisher	330	polisher	active	bubble-tricks	31	bubble-tricks=1	1	-	S7	Tideworks	31	-	open	GLB	-	Hoop tricks beside the bubble reservoir
+limiterbound	Limiterbound	331	limiterbound	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+overcharge	Overcharge	332	overcharge	active	metal	02	metal=2	2	-	L5	Cast Parade	02	-	open	custom	-	Metal and Moss pair each robot with its living counterpart
+collarvent	Collarvent	333	collarvent	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	GLB	-	Metal and Moss pair each robot with its living counterpart
+foresight	Foresight	335	foresight	active	decoder	45	decoder=1	1	-	A2	Crystal Choir	45	-	open	packed	original pack	Riddle pieces at the lock table
+antennarch	Antennarch	337	antennarch	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	18	-	open	GLB	-	Puppet cast on the soft stage
+frostwire	Frostwire	341	frostwire	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	packed	original pack | reroute	Frostbound family at the ice arch
+static_prefect	Static Prefect	342	static_prefect	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+dozepod	Dozepod	344	dozepod	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+loungelev	Loungelev	351	loungelev	active	front7	07	front7=2	2	-	A1	Opal Atelier	07	-	open	packed	original pack | window only	Nursery rocker inside the folding compact
+bellowcone	Bellowcone	358	bellowcone	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+keybrat	Keybrat	359	keybrat	active	puzzle	45	puzzle=2	2	-	A2	Crystal Choir	45	-	conceal	custom	-	Separate key slot beside the gate lock
+husklimit	Husklimit	361	husklimit	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	fit study	Wooden cuffs echo Limiterbound across the matched figure box
+seedsage	Seedsage	365	seedsage	active	kitchen	47	kitchen=3	3	-	A1	Opal Atelier	47	-	open	custom	-	Tea set in the miniature kitchen
+puffprefect	Puffprefect	371	puffprefect	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+lullacoon	Lullacoon	373	lullacoon	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Metal and Moss pair each robot with its living counterpart
+mirageleaf	Mirageleaf	374	mirageleaf	active	optics	16	optics=1	1	-	A2	Crystal Choir	45	-	open	custom	reroute	Prism Play light experiments beside the locks
+hourgourd	Hourgourd	375	hourgourd	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	packed	original pack	Vault game pieces and board
+hexbloom	Hexbloom	377	hexbloom	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	GLB	-	Metal and Moss pair each robot with its living counterpart
+ragebark	Ragebark	379	ragebark	active	metal	02	metal=2	2	-	L5	Cast Parade	02	-	open	custom	-	Metal and Moss pair each robot with its living counterpart
+fadefrond	Fadefrond	380	fadefrond	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	packed	original pack | reroute	Little Wild figures around the terrarium
+mendmoss	Mendmoss	381	mendmoss	active	oddle	40	island-drums=1,oddle=5	6	island-drums → lookout	S6	Tumble Yard	17	-	open	custom	reroute	Oddle soft hand sample at first play with a lookout cameo
+gazestone	Gazestone	383	gazestone	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	geode-gazestone	open	custom	reroute	Deep Glow mineral specimens at the geology bench
+stalkeye	Stalkeye	386	stalkeye	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	packed	original pack | reroute	Little Wild figures around the terrarium
+twinsprout	Twinsprout	387	twinsprout	active	vinyl	38	vinyl=4	4	-	L6	Vinyl Vault	38	-	open	custom	-	Vinyl Vault collector editions
+hornbloom	Hornbloom	389	hornbloom	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Floral trumpet opposite Bellowcone in the paired figure set
+tetherburr	Tetherburr	390	tetherburr	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	packed	original pack | reroute	Little Wild figures around the terrarium
+edgewright	Edgewright	451	edgewright	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	packed	fit study	Hero Hall pose sample and still figure share the same stage
+longsight	Longsight	457	longsight	active	expedition	42	front12=1,expedition=1	2	front12 → window preview	A4	High Orchard	37	-	open	GLB	recheck pose | reroute	Field kit crew for the orchard trail
+stringfellow	Stringfellow	460	stringfellow	active	marionettes	18	marionettes=1,front18=1	2	front18 → preview	A3	Cloud Room	18	-	open	custom	-	Puppet cast on the soft stage
+frostine	Frostine	461	frostine	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	packed	original pack | reroute	Weather instruments at the water table
+kindlejaw	Kindlejaw	462	kindlejaw	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+brother_null	Brother Null	463	brother_null	active	guild	29	guild=1	1	-	L3	Clock Garden	28	-	open	GLB	reroute	Marble guild demonstrates a single gravity run
+encore	Encore	464	encore	active	choir	43	choir=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Speaker face and ribbon stage lead the portable music lineup
+doctor_suture	Doctor Suture	466	doctor_suture	reserve	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold	Tool arms and zipper smile belong with the medical curios
+hushblade	Hushblade	467	hushblade	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+aegis_maru	Aegis Maru	468	aegis_maru	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+lucky_sevenfold	Lucky Sevenfold	469	lucky_sevenfold	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	custom	-	Vault game pieces and board
+mountain_pell	Mountain Pell	470	mountain_pell	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+mimeograph	Mimeograph	472	mimeograph	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+ossuary_vane	Ossuary Vane	473	ossuary_vane	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+thunder_yob	Thunder Yob	474	thunder_yob	active	choir	43	choir=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Rhythm performer beside the listening shells
+gorm_the_guzzler	Gorm the Guzzler	476	gorm_the_guzzler	active	ring	04	ring=2	2	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	recheck pose | theme | reroute	Exposed belly teeth and scars belong behind the scare threshold
+dozer	Dozer	477	dozer	active	patchwork	40	patchwork=1,front42=1	2	front42 → preview	A3	Cloud Room	42	-	open	custom	alien silhouette | reroute	Sleeping mascot in the blanket fort beside the reading steps
+prisma_donna	Prisma Donna	478	prisma_donna	active	runway	06	runway=2	2	-	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+kaiser_unbroken	Kaiser Unbroken	479	kaiser_unbroken	active	flick	36	flick=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Flick teams in the tiny competition ring
+meridian_ask	Meridian Ask	481	meridian_ask	active	rally	27	rally=1,front37=1	2	front37 → preview	S8	Skyway	25	-	open	custom	reroute	Ring railway beside the miniature transit circuit
+tollmother_gong	Tollmother Gong	482	tollmother_gong	active	choir	43	choir=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Shoulder bells join the percussion set
+phial	Phial	483	phial	active	guild	29	guild=1	1	-	L3	Clock Garden	28	-	open	custom	theme | reroute	Glassmaker catches the marble where the raised track turns
+lantern_vow	Lantern Vow	485	lantern_vow	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Splashworks drain and fountain sets
+strop	Strop	490	strop	reserve	-	-	-	0	-	A1	Opal Atelier	46	-	open	reserve	hold | alien silhouette	Alien silhouette must replace the human barber read before any release
+kettle_sen	Kettle Sen	491	kettle_sen	active	kitchen	47	kitchen=3	3	-	A1	Opal Atelier	47	-	open	custom	-	Tea set in the miniature kitchen
+maul_granite	Maul Granite	492	maul_granite	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+wickwarden_tallow	Wickwarden Tallow	495	wickwarden_tallow	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	GLB	reroute	Dimmable lantern figures beside the reading steps
+old_fathom	Old Fathom	496	old_fathom	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	GLB	reroute	Deep dive crew on the pressure tank ledge
+deepvein_kol	Deepvein Kol	498	deepvein_kol	active	minerals	16	minerals=1,front2=1	2	front2 → preview	S5	Understone	S5-G	-	open	GLB	reroute	Deep Glow mineral specimens at the geology bench
+kuro_one_stroke	Kuro One-Stroke	500	kuro_one_stroke	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+captain_brine_maw	Captain Brine Maw	502	captain_brine_maw	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	GLB	reroute	Deep dive crew on the pressure tank ledge
+sillage	Sillage	504	sillage	active	island-compact	06	island-compact=1,front6=1	2	front6 → preview	A1	Opal Atelier	46	-	open	custom	reroute	Mini fragrance compact beside the fashion case
+proof	Proof	505	proof	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	GLB	-	Tiny Batch kitchen in the folding apartment
+knotwright_belay	Knotwright Belay	508	knotwright_belay	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+cinder_voe	Cinder Voe	513	cinder_voe	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+hoarfrost_pane	Hoarfrost Pane	514	hoarfrost_pane	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+hark_ninefold	Hark Ninefold	515	hark_ninefold	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+gloamstitch	Gloamstitch	516	gloamstitch	active	relay	01	relay=1	1	-	A1	Opal Atelier	46	-	open	GLB	theme | reroute	Four arms sew a parade sash at the atelier
+plumb_deepwell	Plumb Deepwell	517	plumb_deepwell	active	guild	29	front28=1,guild=1	2	front28 → preview	L3	Clock Garden	28	-	open	GLB	theme | reroute	The lifting tool in the marble window points to this mechanism
+lustre_wane	Lustre Wane	518	lustre_wane	active	oddle	40	island-drums=1,oddle=2	3	island-drums → gatekeeper	S6	Tumble Yard	17	-	open	custom	reroute	Oddle tactile fleece demonstration with a gatekeeper cameo
+frizz_carder	Frizz Carder	522	frizz_carder	active	relay	01	relay=1	1	-	S5	Understone	29	-	open	GLB	reroute	Copper comb mechanism at the junior inventor station
+nod_corker	Nod Corker	523	nod_corker	active	oddle	40	oddle=2,front40=1	3	front40 → preview	S6	Tumble Yard	17	-	open	GLB	reroute	Oddle sleep sequence at Try Me beneath the crescent
+amber_spile	Amber Spile	529	amber_spile	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+prism_heddle	Prism Heddle	530	prism_heddle	active	charms	08	charms=1	1	-	A1	Opal Atelier	46	-	open	GLB	theme | reroute	Loom threads lead to finished clothes at Dress Circle
+dune_riddle	Dune Riddle	532	dune_riddle	active	island-windup	05	island-windup=1	1	-	L3	Clock Garden	32	-	open	GLB	reroute	Windwonder mechanism under the escapement
+murk_peddle	Murk Peddle	533	murk_peddle	active	market	08	market=1	1	-	L6	Vinyl Vault	20	-	open	GLB	reroute	Night Market collector edition on a hooded ledge
+knuckle_vesper	Knuckle Vesper	534	knuckle_vesper	active	titans	36	titans=1,front36=1	2	front36 → preview	L5	Cast Parade	36	-	open	GLB	-	Tiny Titans paired with a still pose card
+hollow_dray	Hollow Dray	535	hollow_dray	active	relay	01	relay=1	1	-	L5	Cast Parade	01	-	open	GLB	-	Relay Knights action figures
+lumen_dabb	Lumen Dabb	536	lumen_dabb	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	-	open	GLB	reroute	Deep Glow mineral specimens at the geology bench
+lode_bristle	Lode Bristle	537	lode_bristle	active	relay	01	relay=2	2	-	L5	Cast Parade	01	-	open	custom	-	Relay Knights action figures
+dame_clast	Dame Clast	538	dame_clast	active	geode	16	geode=1,front2=1	2	front2 → preview	S5	Understone	S5-G	-	open	GLB	reroute	Deep Glow rock cradle in the geology workshop
+whorl_soot	Whorl Soot	547	whorl_soot	active	prize-acts	35	prize-acts=1	1	-	L2	Pulse Arcade	24	-	open	GLB	reroute	Prize machine troupe in the game room
+tendril_plait	Tendril Plait	548	tendril_plait	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Little Wild figures around the terrarium
+mitt_bolide	Mitt Bolide	550	mitt_bolide	active	sports	30	sports=2,orbitAisle=1	3	orbitAisle → same-line display	S6	Tumble Yard	30	-	open	custom	-	Orbit League court demo on the tumble floor
+silt_mender	Silt Mender	551	silt_mender	active	front27	27	front27=2	2	-	S6	Tumble Yard	27	-	open	GLB	window only	Clay stacking demonstration with the floor blocks
+fleece_cumula	Fleece Cumula	552	fleece_cumula	active	choir	43	choir=1	1	-	A3	Cloud Room	41	-	open	custom	reroute	Fleece curls by the woven story display
+cram_yearn	Cram Yearn	553	cram_yearn	active	island-gamepad	33	island-gamepad=1	1	-	L2	Pulse Arcade	09	-	open	GLB	reroute	Paired players on the co-op controllers
+lintel_ajar	Lintel Ajar	554	lintel_ajar	active	starclock	45	starclock=2	2	-	A2	Crystal Choir	45	-	open	GLB	-	Orbital alignment puzzle beneath the cut-glass comb
+pledge_link	Pledge Link	555	pledge_link	active	rampart	01	rampart=2	2	-	L5	Cast Parade	01	-	open	GLB	-	Gate defenders sold with the fortress
+gloaming_daub	Gloaming Daub	559	gloaming_daub	active	island-crayons	15	island-crayons=2,front15=1	3	front15 → preview	S2	Ink Arcade	15	-	open	custom	-	Ink and pigment demonstrations at the paper mill
+trice_fulgur	Trice Fulgur	560	trice_fulgur	active	island-clawbox	35	island-clawbox=1	1	-	L2	Pulse Arcade	24	-	open	GLB	reroute	Prize machine troupe in the game room
+stock_still	Stock Still	561	stock_still	active	optics	16	optics=1,front21=1	2	front21 → preview	S6	Tumble Yard	21	-	open	GLB	reroute	Telescoping lenses focus on a petrified seed in Discovery
+boss_glower	Boss Glower	576	boss_glower	active	pit	25	pit=1	1	-	S8	Skyway	25	-	open	GLB	-	Scrap racers beside the pit stop
+senna_prick	Senna Prick	581	senna_prick	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+proctor_ashlar	Proctor Ashlar	582	proctor_ashlar	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	GLB	-	Hero Hall team inside the pose display
+quillon_hush	Quillon Hush	587	quillon_hush	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+tithe_magnate	Tithe Magnate	588	tithe_magnate	active	guild	29	guild=1	1	-	L3	Clock Garden	28	-	open	GLB	reroute	Marble guild demonstrates a single gravity run
+abbess_sere	Abbess Sere	590	abbess_sere	active	market	08	market=1	1	-	L6	Vinyl Vault	20	-	open	GLB	reroute	Night Market collector edition on a hooded ledge
+lord_gullet	Lord Gullet	592	lord_gullet	active	ring	04	ring=2	2	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Floating upper and lower fangs frame the tongue inside a deep case
+hush_behind	Hush-Behind	597	hush_behind	active	market	08	market=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Conceal the staring cloak from the jewelry aisle
+tessel_morrow	Tessel Morrow	610	tessel_morrow	active	heroes	35	heroes=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	A row of exposed teeth bisects the red half-mask beside Mab
+pell_gutterlight	Pell Gutterlight	611	pell_gutterlight	active	heroes	35	heroes=1	1	-	L6	Vinyl Vault	20	-	open	GLB	theme | reroute	Three blue wisps frame a subdued portrait for the collector case
+valet_sine	Valet Sine	629	valet_sine	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	open	custom	recheck pose	Otherself Manor miniature furnishings and residents
+hypnia_lull	Hypnia Lull	639	hypnia_lull	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Otherself Manor miniature furnishings and residents
+lady_aloft	Lady Aloft	655	lady_aloft	active	dollhouse	47	dollhouse=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Floating collar outfit in the apartment adjoining the runway
+mira_shoal	Mira Shoal	661	mira_shoal	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+bijou_elytra	Bijou Elytra	665	bijou_elytra	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+dame_thornveil	Dame Thornveil	666	dame_thornveil	active	runway	06	runway=2	2	-	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+clover_dell	Clover Dell	671	clover_dell	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+kiki_voltage	Kiki Voltage	673	kiki_voltage	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+lumi_velvet	Lumi Velvet	677	lumi_velvet	active	patchwork	40	patchwork=1,front41=1	2	front41 → preview	A3	Cloud Room	40	-	open	GLB	-	Sweater doll with the stitched cloth collection
+nova_twinkle	Nova Twinkle	685	nova_twinkle	active	charms	08	charms=2	2	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+truffle_dot	Truffle Dot	687	truffle_dot	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	GLB	-	Palace Charms accessories beside the pearl arch
+tundra_belle	Tundra Belle	689	tundra_belle	active	runway	06	front46=1,runway=2	3	front46 → preview	A1	Opal Atelier	06	-	open	GLB	-	Runway dolls face their matching cartons
+yolk	Yolk	693	yolk	active	nursery	23	nursery=1,front23=1	2	front23 → preview	A4	High Orchard	23	-	conceal	GLB	-	Hatchwood egg and shell sequence
+countess_carbuncle	Countess Carbuncle	694	countess_carbuncle	active	cabinet	20	cabinet=2	2	-	L6	Vinyl Vault	20	-	open	custom	theme	Ruby crown in the portrait cabinet with a doorway sample
+dribble	Dribble	695	dribble	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	custom	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+cinder_maud	Cinder Maud	696	cinder_maud	active	cabinet	20	cabinet=1	1	-	S5	Understone	13	-	open	custom	theme | reroute	Lava braid echoes molten tools in the forge kit
+sniffle	Sniffle	697	sniffle	active	cabinet	20	cabinet=1	1	-	S7	Tideworks	31	-	open	custom	theme | reroute	Floating silver tears make a gentle water bead demonstration
+mab_milktooth	Mab Milktooth	698	mab_milktooth	active	cabinet	20	cabinet=2	2	Latch workshop → replace with brass key	L1	Grin Theatre	grins	grins-mab_milktooth	opt-in	GLB	retire cameo | reroute	One mint-eyed performer with a boxed edition and no second Latch sale
+matron_clutch	Matron Clutch	701	matron_clutch	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Eyes inside the veined pods keep this family behind the curtain
+dame_pitch	Dame Pitch	705	dame_pitch	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+granny_tatter	Granny Tatter	711	granny_tatter	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Oversized lenses and hollow stitches share the eerie curio case
+lank	Lank	714	lank	active	cabinet	20	cabinet=1	1	-	L6	Vinyl Vault	20	-	conceal	GLB	theme	Bent stitched limbs and floating ball inside a recessed portrait cabinet
+madam_lining	Madam Lining	717	madam_lining	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+murmur	Murmur	718	murmur	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+calla_stare	Calla Stare	719	calla_stare	active	cabinet	20	cabinet=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Cabinet 13 curios in the opt-in case apart from the six performers
+dewdrop_minnow	Dewdrop Minnow	720	dewdrop_minnow	active	splash	28	splash=4,splashAisle=1	5	splashAisle → same-line display	S7	Tideworks	pondpals	pond-dewdrop_minnow	open	custom	alien silhouette | reroute	Pond crew beside their own water kits
+ember_wick	Ember Wick	721	ember_wick	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+opaline	Opaline	722	opaline	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	custom	-	Keep the gemstone set at the charm bench under the loom
+brine	Brine	723	brine	active	abyss	37	abyss=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+lather	Lather	727	lather	active	bubble-tricks	31	bubble-tricks=1	1	-	S7	Tideworks	31	-	open	GLB	-	Hoop tricks beside the bubble reservoir
+lumen	Lumen	728	lumen	active	marionettes	18	marionettes=1	1	-	A3	Cloud Room	18	-	open	custom	-	Puppet cast on the soft stage
+chew	Chew	729	chew	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	custom	reroute	Mixing kit crew beside the rising gel
+mistral	Mistral	730	mistral	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Weather instruments at the water table
+polyp	Polyp	731	polyp	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+blot	Blot	732	blot	active	island-crayons	15	island-crayons=1,front15=1	2	front15 → preview	S2	Ink Arcade	15	-	open	custom	-	Ink and pigment demonstrations at the paper mill
+globule	Globule	733	globule	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	custom	reroute	Mixing kit crew beside the rising gel
+nacre	Nacre	734	nacre	active	charms	08	charms=2	2	-	A1	Opal Atelier	08	-	open	custom	-	Palace Charms accessories beside the pearl arch
+resin	Resin	735	resin	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+peony	Peony	736	peony	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+cinderling	Cinderling	737	cinderling	active	island-hatch	43	island-hatch=1,front1=1	2	front1 → preview	A4	High Orchard	23	-	conceal	custom	theme | reroute	Gold nest in Orchard Dragons with the shell sequence
+rime	Rime	738	rime	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	custom	-	Palace Charms accessories beside the pearl arch
+selene	Selene	739	selene	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+thunderbud	Thunderbud	741	thunderbud	active	frost	30	frost=3	3	-	S7	Tideworks	31	-	open	custom	reroute	Frostbound demonstration beside the ice arch
+curdle	Curdle	742	curdle	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Tiny Batch kitchen in the folding apartment
+wrack	Wrack	743	wrack	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+corona	Corona	744	corona	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	geode-corona	open	custom	reroute	Deep Glow mineral specimens at the geology bench
+glim	Glim	746	glim	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	43	-	open	custom	reroute	Glowing silk bonnet on a pocket-scale plush
+brittle	Brittle	747	brittle	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Tiny Batch kitchen in the folding apartment
+blush	Blush	749	blush	active	charms	08	charms=2	2	-	A1	Opal Atelier	08	-	open	custom	-	Palace Charms accessories beside the pearl arch
+foxfire	Foxfire	750	foxfire	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	custom	alien silhouette | reroute	Dimmable lantern figures beside the reading steps
+papier	Papier	751	papier	active	afterlight	47	afterlight=2	2	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+vug	Vug	752	vug	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	-	open	custom	reroute	Deep Glow mineral specimens at the geology bench
+puddle	Puddle	753	puddle	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Weather instruments at the water table
+veil	Veil	754	veil	active	charms	08	charms=1	1	-	A1	Opal Atelier	08	-	open	custom	-	Palace Charms accessories beside the pearl arch
+brack	Brack	755	brack	active	abyss	37	abyss=2	2	-	S7	Tideworks	16	-	open	custom	reroute	Deep dive crew on the pressure tank ledge
+vitra	Vitra	757	vitra	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	custom	-	Limited portrait editions on the collector ledge
+puffclock	Puffclock	758	puffclock	active	thimble	42	thimble=2	2	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+plasmo	Plasmo	759	plasmo	active	island-gloop	21	island-gloop=1	1	-	S3	Goo Falls	gunkworks	-	open	custom	reroute	Mixing kit crew beside the rising gel
+pith	Pith	760	pith	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Tiny Batch kitchen in the folding apartment
+fume	Fume	761	fume	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+silica	Silica	762	silica	active	island-windup	05	island-windup=1	1	-	L3	Clock Garden	32	-	open	custom	reroute	Hourglass balances the escapement opposite the brass key
+lagoon	Lagoon	763	lagoon	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Weather instruments at the water table
+verdigris	Verdigris	764	verdigris	active	robotShop	05	robotShop=1,front5=1	2	front5 → preview	S5	Understone	05	-	open	custom	-	Cockpit and robot kit at the snap-joint bench
+spume	Spume	766	spume	active	tide	31	tide=1,front1=1	2	front1 → preview	S7	Tideworks	31	-	open	custom	-	Foam crest demonstrates a breaking wave with the bubble line
+lac	Lac	767	lac	active	island-crayons	15	island-crayons=1	1	-	S2	Ink Arcade	15	-	open	custom	-	Ink and pigment demonstrations at the paper mill
+stamen	Stamen	768	stamen	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	custom	reroute	Little Wild figures around the terrarium
+roe	Roe	769	roe	active	guild	29	guild=1	1	-	L3	Clock Garden	28	-	open	GLB	reroute	Marble guild demonstrates a single gravity run
+coma	Coma	770	coma	active	dreams	41	dreams=1	1	-	A3	Cloud Room	42	-	open	custom	reroute	Soft comet friend beneath the moon
+chrysalis	Chrysalis	771	chrysalis	active	nursery	23	nursery=1	1	-	A4	High Orchard	23	-	conceal	custom	-	Hatchwood egg and shell sequence
+geyser	Geyser	775	geyser	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	custom	reroute	Splashworks drain and fountain sets
+fulgur	Fulgur	777	fulgur	active	choir	43	choir=1	1	-	S7	Tideworks	16	-	open	custom	reroute	Weather instruments at the water table
+must	Must	778	must	active	bake	47	bake=2	2	-	A1	Opal Atelier	47	-	open	custom	-	Tiny Batch kitchen in the folding apartment
+nebula	Nebula	779	nebula	active	afterlight	47	afterlight=1	1	-	A3	Cloud Room	41	-	open	custom	reroute	Dimmable lantern figures beside the reading steps
+abbot_barnacle_3d	Brinekeeper Barnacle	companion	abbot_barnacle_3d	active	organ	17	organ=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Organ demonstration inside the listening shells
+acolyte_nil_3d	Novice Nil	companion	acolyte_nil_3d	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	recheck pose	Limited portrait editions on the collector ledge
+anubis_3d	The Gravehost	companion	anubis_3d	active	replay	33	replay=1	1	-	L2	Pulse Arcade	33	-	open	packed	original pack | alien silhouette	Replay Royale game pieces
+bastion_brow_3d	The Bastion Jaw · Brow	companion	bastion_wall_3d	held part	-	-	-	0	-	L5	Cast Parade	01	-	open	reserve	hold | set only	Keep separate duplicate off The Bastion Jaw · Fortress Wall
+bastion_jaw_3d	The Bastion Jaw · Fang Gate	companion	bastion_wall_3d	held part	-	-	-	0	-	L5	Cast Parade	01	-	open	reserve	hold | set only	Keep separate duplicate off The Bastion Jaw · Fortress Wall
+bastion_tusk_3d	The Bastion Jaw · Tusk	companion	bastion_wall_3d	held part	-	-	-	0	-	L5	Cast Parade	01	-	open	reserve	hold | set only	Keep separate duplicate off The Bastion Jaw · Fortress Wall
+bastion_wall_3d	The Bastion Jaw · Fortress Wall	companion	bastion_wall_3d	active	rampart	01	rampart=1	1	-	L5	Cast Parade	01	-	open	GLB	theme	Gate defenders sold with the fortress
+brunhilde_3d	Dame Clarion	companion	brunhilde_3d	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+bulwark_3d	The Bulwark	companion	bulwark_3d	active	robotShop	05	robotShop=1	1	-	S5	Understone	05	-	open	GLB	-	Cockpit and robot kit at the snap-joint bench
+captain_sump_3d	Captain Sump	companion	captain_sump_3d	active	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	GLB	reroute	Abyss Club crews beside the diving bell
+cerebrax_3d	The Magnificent Cerebrax	companion	cerebrax_3d	active	trial	10	front35=1,trial=3	4	front35 → retire boss preview	L2	Pulse Arcade	10	-	conceal	packed	original pack | retire cameo	Retain the game boss in the closed trial sleeve and retire the hero preview
+clerk_of_rime_3d	The Clerk of Rime	companion	clerk_of_rime_3d	active	frostfire	16	frostfire=1	1	-	S7	Tideworks	16	-	open	packed	original pack | recheck pose	Thermal experiment beside the ice arch
+eclipse_heart_3d	The Eclipse Heart	companion	eclipse_heart_3d	active	starclock	45	starclock=2	2	-	A2	Crystal Choir	45	-	open	GLB	-	Orbital alignment puzzle beneath the cut-glass comb
+el_dorado_3d	The Molten Minstrel	companion	el_dorado_3d	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	companion	el_dorado_3d	part	orchestraKits	17	orchestraKits=1,front8=1	2	front8 → accessory preview	L2	Pulse Arcade	12	-	open	packed	original pack | reroute | set only	Attach to The Molten Minstrel
+gale_warden_3d	The Gale Warden	companion	gale_warden_3d	active	island-skycity	27	island-skycity=1	1	-	S8	Skyway	03	-	open	GLB	reroute	Pocket airfield inside the playset
+gigawatt_gail_3d	Gigawatt Gail	companion	gigawatt_gail_3d	active	signal	09	signal=1	1	-	L2	Pulse Arcade	09	-	open	packed	original pack	Signal Club controllers on the co-op shelf
+grinning_pyrocumulus_3d	The Grinning Pyrocumulus	companion	grinning_pyrocumulus_3d	active	front16	16	front16=1	1	-	S7	Tideworks	16	-	open	GLB	demonstration | recheck pose | window only	Weather demonstration backlit to reveal the cloud face
+hollow_courier_3d	The Hollow Courier	companion	hollow_courier_3d	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+idol_hand_3d	Grand Idol Thrum · Hand	companion	idol_head_3d	part	idol	44	idol=2	2	-	S2	Ink Arcade	44	-	open	GLB	set only	Attach to Grand Idol Thrum · Head
+idol_head_3d	Grand Idol Thrum · Head	companion	idol_head_3d	active	idol	44	idol=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Cooperative board game with one assembled idol
+lady_nimbus_3d	Lady Nimbus	companion	lady_nimbus_3d	active	island-skycity	27	island-skycity=1	1	-	S8	Skyway	03	-	open	GLB	reroute	Pocket airfield inside the playset
+lamplighter_3d	The Lamplighter	companion	lamplighter_3d	active	starclock	45	starclock=2	2	-	A2	Crystal Choir	45	-	open	packed	original pack	Orbital alignment puzzle beneath the cut-glass comb
+little_tubbs_3d	Little Tubbs	companion	little_tubbs_3d	active	replay	33	replay=1	1	-	L2	Pulse Arcade	33	-	open	GLB	-	Replay Royale game pieces
+madame_perigee_3d	Madame Perigee, the Astrolabe Witch	companion	madame_perigee_3d	active	starclock	45	starclock=3	3	-	A2	Crystal Choir	45	-	open	GLB	-	Orbital alignment puzzle beneath the cut-glass comb
+madame_vesper_3d	Madame Vesper	companion	madame_vesper_3d	active	replay	33	replay=1	1	-	L2	Pulse Arcade	33	-	open	packed	original pack	Replay Royale game pieces
+maestro_ohm_3d	Conductor Ohm	companion	maestro_ohm_3d	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	packed	original pack | reroute	Noise Parade instruments in the listening shells
+molting_saint_3d	The Molting Monarch	companion	molting_saint_3d	active	curios	20	curios=2	2	-	L6	Vinyl Vault	20	-	open	packed	original pack	Limited portrait editions on the collector ledge
+pilot_quib_3d	Pilot Quib	companion	pilot_quib_3d	active	front24	24	robotShop=1,front24=1	2	robotShop → cockpit component	S5	Understone	05	-	open	GLB	recheck pose | theme | reroute	Cockpit pilot belongs with the robot kit and may guest at the simulator
+quakewright_3d	The Quakewright	companion	quakewright_3d	active	quarry	22	quarry=1,front22=1	2	front22 → preview	S5	Understone	14	-	open	GLB	reroute	Construction rig on the quarry side of the kit factory
+saint_rime_3d	Elder Rime	companion	saint_rime_3d	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Frostbound family at the ice arch
+sclera_magus_3d	The Sclera Seer	companion	sclera_magus_3d	active	curios	20	curios=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Single vertical eye needs a hidden sightline
+scrivener_3d	The Scrivener	companion	scrivener_3d	active	paper	15	paper=1	1	-	S2	Ink Arcade	15	-	open	GLB	-	Paper and woven craft kits
+sommelier_3d	The Decanter	companion	sommelier_3d	active	bake	47	bake=1,front47=1	2	front47 → preview	A1	Opal Atelier	47	-	open	GLB	-	Decanter and matching stopper in the miniature kitchen
+sommelier_head_3d	The Decanter · Skull Stopper	companion	sommelier_3d	held part	-	-	-	0	-	A1	Opal Atelier	47	-	open	reserve	hold | set only	Keep separate duplicate off The Decanter
+stitched_seraph_3d	The Stitched Sentinel	companion	stitched_seraph_3d	active	curios	20	curios=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Open ribs and exposed light suit the enclosed curio shelf
+taper_3d	Taper, the Living Wick	companion	taper_3d	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	packed	original pack	Limited portrait editions on the collector ledge
+the_ladder_3d	The Ladder	companion	the_ladder_3d	active	crane	22	crane=1	1	-	S8	Skyway	22	-	open	GLB	-	Crane load and recovery kit
+thornwire_3d	Thornwire	companion	thornwire_3d	active	signal	09	signal=1	1	-	L2	Pulse Arcade	09	-	open	GLB	-	Signal Club controllers on the co-op shelf
+thunderbell_3d	The Thunderbell	companion	thunderbell_3d	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+tolling_hollow_3d	The Tolling Hollow	companion	tolling_hollow_3d	active	orchestraKits	17	orchestraKits=1	1	-	L2	Pulse Arcade	12	-	open	GLB	reroute	Noise Parade instruments in the listening shells
+tolling_hollow_small_3d	The Tolling Hollow · Small Bell	companion	tolling_hollow_3d	part	organ	17	orchestraKits=3,organ=2	5	orchestraKits → instrument component	L2	Pulse Arcade	12	-	open	packed	original pack | reroute | set only	Attach to The Tolling Hollow
+unborn_sun_3d	The Unborn Sun	companion	unborn_sun_3d	active	starclock	45	starclock=2	2	-	A2	Crystal Choir	45	-	open	GLB	-	Orbital alignment puzzle beneath the cut-glass comb
+vesper_maw_3d	The Vesper Maw	companion	vesper_maw_3d	active	starclock	45	starclock=2	2	-	A2	Crystal Choir	45	-	open	GLB	-	Orbital alignment puzzle beneath the cut-glass comb
+weeping_palm_3d	The Weeping Frond	companion	weeping_palm_3d	active	paper	15	paper=1	1	-	A4	High Orchard	23	-	open	GLB	reroute	Turquoise canopy in the pocket forest
+anchor_annie_3d	Anchor Annie	companion	anchor_annie_3d	active	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	GLB	reroute	Abyss Club crews beside the diving bell
+anchor_annie_ball_3d	Anchor Annie · Cannonball	companion	anchor_annie_3d	part	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	GLB	reroute | set only	Attach to Anchor Annie
+ash_cartographer_3d	The Ash Cartographer	companion	ash_cartographer_3d	active	forge	13	forge=1,front13=1	2	front13 → preview	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+attendant_3d	The Attendant	companion	attendant_3d	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+bishop_bubblegulp_3d	Baron Bubblegulp	companion	bishop_bubblegulp_3d	active	bubble-tricks	31	bubble-tricks=1	1	-	S7	Tideworks	31	-	open	GLB	alien silhouette	Hoop tricks beside the bubble reservoir
+brazier_knight_3d	The Brazier Knight	companion	brazier_knight_3d	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+brood_heart_3d	The Brood Heart	companion	brood_heart_3d	active	nursery	23	nursery=1	1	-	A4	High Orchard	23	-	conceal	GLB	-	Hatchwood egg and shell sequence
+brood_pod_3d	The Brood Heart · Larva Pod	companion	brood_heart_3d	part	nursery	23	nursery=1	1	-	A4	High Orchard	23	-	conceal	packed	original pack | set only	Attach to The Brood Heart
+chochin_3d	The Lanternbloom	companion	chochin_3d	active	curios	20	curios=1	1	-	L6	Vinyl Vault	20	-	open	GLB	-	Limited portrait editions on the collector ledge
+copycat_marcel_3d	Copycat Mirro	companion	copycat_marcel_3d	active	tricks	19	tricks=2	2	-	A3	Cloud Room	19	-	open	GLB	recheck pose	Pocket Circus folded act
+cutter_kites_3d	The Cutter Kites · Cyan Eye	companion	cutter_kites_3d	active	island-skycity	27	island-skycity=1	1	-	S8	Skyway	26	-	open	GLB	pair | reroute	Cyan and Violet Eye share one kite pair on the race rail
+cutter_kites_twin_3d	The Cutter Kites · Violet Eye	companion	cutter_kites_twin_3d	active	kite	26	kite=1	1	-	S8	Skyway	26	-	open	GLB	pair	Violet and Cyan Eye share one kite pair on the race rail
+drain_wyrm_3d	The Drain Wyrm · Head	companion	set-splashworks-drain	part	front30	30	front30=1	1	-	S7	Tideworks	31	-	open	GLB	set part | theme | reroute | set only | window only	Splashworks drain pipe with the matched plug
+drowned_bather_3d	The Drowned Bather	companion	drowned_bather_3d	active	splash	28	splash=1,front16=1	2	front16 → window preview	S7	Tideworks	pondpals	pond-drowned_bather_3d	open	packed	original pack | recheck pose | reroute	Pond crew beside their own water kits
+four_phases_3d	The Four Phases	companion	four_phases_3d	active	plush	-	plush=1,front12=1	2	front12 → window preview	A3	Cloud Room	43	-	open	packed	original pack | recheck pose | assign bay	Moon Buddies inside the soft pocket
+frostbyte_3d	Frostbyte	companion	frostbyte_3d	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Frostbound family at the ice arch
+harvester_3d	The Harvester	companion	harvester_3d	active	trial	10	trial=3	3	-	L2	Pulse Arcade	10	-	conceal	GLB	recheck pose	Boss trials inside the game sleeve
+icebox_cubey_3d	Cubey	companion	icebox_cubey_3d	active	icebox	30	icebox=2	2	-	S7	Tideworks	31	-	open	packed	original pack | reroute	Frostbound family at the ice arch
+icebox_gran_3d	Grandma Freezerburn	companion	icebox_gran_3d	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	GLB	recheck pose | reroute	Frostbound family at the ice arch
+icebox_papa_3d	Papa Fridge	companion	icebox_papa_3d	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	packed	original pack | reroute	Frostbound family at the ice arch
+ion_gremlin_3d	The Ion Gremlin	companion	ion_gremlin_3d	active	signal	09	signal=1,front9=1	2	front9 → preview	L2	Pulse Arcade	09	-	open	GLB	-	Signal Club controllers on the co-op shelf
+kiln_cantor_3d	The Kiln Warbler	companion	kiln_cantor_3d	active	forge	13	forge=1	1	-	S5	Understone	13	-	open	GLB	-	Sky Forge tool crew around the model bench
+lady_gloss_3d	Lady Gloss	companion	lady_gloss_3d	active	vanity	06	vanity=1	1	-	A1	Opal Atelier	06	-	open	GLB	-	Mirror stand and doll pair on the runway
+lady_gloss_glass_3d	Lady Gloss · Reflection	companion	lady_gloss_3d	part	vanity	06	vanity=1	1	-	A1	Opal Atelier	06	-	conceal	GLB	set only	Attach to Lady Gloss
+lucky_bull_3d	The Lucky Bull	companion	lucky_bull_3d	active	replay	33	replay=1	1	-	L2	Pulse Arcade	33	-	open	GLB	-	Replay Royale game pieces
+midas_jinn_3d	The Gilt Wraith	companion	midas_jinn_3d	active	vaultgame	44	vaultgame=1,front44=1	2	front44 → preview	S2	Ink Arcade	44	-	open	packed	original pack | recheck pose	Vault game pieces and board
+mother_drain_3d	Little Mother Drain	companion	mother_drain_3d	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Splashworks drain and fountain sets
+ouroboros_engine_3d	The Tailbiter Engine	companion	ouroboros_engine_3d	active	rally	27	rally=3	3	-	S8	Skyway	25	-	open	GLB	reroute	Ring railway beside the miniature transit circuit
+ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	companion	ouroboros_engine_3d	part	rally	27	rally=1	1	-	S8	Skyway	25	-	open	GLB	reroute | set only	Attach to The Tailbiter Engine
+ozeki_kappa_3d	The Brimdish Brawler	companion	ozeki_kappa_3d	active	flick	36	flick=1	1	-	L5	Cast Parade	36	-	open	GLB	-	Flick teams in the tiny competition ring
+pallbearers_3d	The Pallbearers	companion	pallbearers_3d	active	market	08	market=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	theme | reroute	Seed casket belongs in the opt-in cabinet away from charms
+pallbearers_coffin_3d	The Pallbearers · Seed Casket	companion	pallbearers_3d	held part	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold | set only	Keep separate duplicate off The Pallbearers
+plague_cherubs_3d	The Plague Puffs	companion	plague_cherubs_3d	active	market	08	market=1	1	-	L6	Vinyl Vault	20	-	open	GLB	reroute	Night Market collector edition on a hooded ledge
+pompom_pyra_3d	Pom-Pom Pyra	companion	pompom_pyra_3d	active	flick	36	flick=1	1	-	L5	Cast Parade	36	-	open	GLB	alien silhouette	Flick teams in the tiny competition ring
+proprietress_3d	The Proprietress	companion	proprietress_3d	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Splashworks drain and fountain sets
+ronin_rewind_3d	Rogue Rewind	companion	ronin_rewind_3d	active	trial	10	trial=3	3	-	L2	Pulse Arcade	10	-	conceal	GLB	alien silhouette | recheck pose	Boss trials inside the game sleeve
+ser_aurelian_3d	Ser Aurelian, the Half-Gilt Duelist	companion	ser_aurelian_3d	active	rampart	01	rampart=2	2	-	L5	Cast Parade	01	-	open	GLB	-	Gate defenders sold with the fortress
+sever_3d	Sever	companion	sever_3d	active	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	GLB	recheck pose | pair | reroute	Abyss Club crews beside the diving bell
+siphon_3d	Siphon	companion	siphon_3d	active	divers	02	divers=1	1	-	S7	Tideworks	16	-	open	packed	original pack | pair | reroute	Abyss Club crews beside the diving bell
+snowglobe_oracle_3d	The Frostglass Oracle	companion	snowglobe_oracle_3d	active	icebox	30	icebox=1	1	-	S7	Tideworks	31	-	open	GLB	recheck pose | reroute	Frostbound family at the ice arch
+sphinxrechaun_3d	The Riddlehoard	companion	sphinxrechaun_3d	active	decoder	45	decoder=1	1	-	A2	Crystal Choir	45	-	conceal	GLB	-	Riddle pieces at the lock table
+sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	companion	sphinxrechaun_3d	part	decoder	45	decoder=1	1	-	A2	Crystal Choir	45	-	conceal	packed	original pack | set only	Attach to The Riddlehoard
+spore_abbot_3d	The Spore Elder	companion	spore_abbot_3d	active	paper	15	paper=1	1	-	A4	High Orchard	23	-	open	GLB	theme | reroute	Mushroom lamp inside the terrarium
+the_soak_3d	The Soak	companion	the_soak_3d	active	bath	03	bath=1	1	-	S7	Tideworks	31	-	open	GLB	reroute	Splashworks drain and fountain sets
+tide_contessa_3d	The Tide Countess	companion	tide_contessa_3d	active	vanity	06	vanity=1	1	-	A1	Opal Atelier	06	-	open	GLB	-	Coral gown beside the runway mirror
+widow_cake_3d	The Widow Cake	companion	widow_cake_3d	active	witching	01	witching=1	1	-	L1	Grin Theatre	curiopacks	-	opt-in	GLB	reroute	Witching Hour silhouettes behind the opt-in threshold
+widow_cake_wheel_3d	The Widow Cake · Rolling Tier	companion	widow_cake_3d	held part	-	-	-	0	-	L1	Grin Theatre	curiopacks	-	opt-in	reserve	hold | set only	Keep separate duplicate off The Widow Cake
+zip_zephyr_3d	Zip Zephyr	companion	zip_zephyr_3d	active	kite	26	kite=1	1	-	S8	Skyway	26	-	open	GLB	recheck pose	Kite racing crew above the launch rail

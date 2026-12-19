@@ -1,0 +1,152 @@
+set_id	kind	title	source_x	source_y	source_z	decision	zone	target_y	target_room	fit
+wall-forge	wall	Sky Forge	25.6	0	45.98	keep	S8	0	Skyway	Flight launch mural behind 03
+wall-geode	wall	Deep Glow	-29.83	0	30.18	keep	S5	0	Understone	Crack bench above the well turn
+wall-summit	wall	Summit Line	29.98	0	38.7	keep	S8	0	Skyway	Northern glider landing behind 22
+wall-printshop	wall	Ink Parade	-16	0	45.98	move	S2	0	Ink Arcade	Rollers into former slime shell. Convert west lining to mech parts
+wall-slime	wall	Gloop Lab	16	0	45.98	move	S3	0	Goo Falls	Pump into Goo north. Release whole east shell to printshop
+wall-tide	wall	Bubbleform • Tidebauble	-29.83	0	20.21	move	S7	0	Tideworks	Bubble demonstration to 31. West face becomes quiet well rock
+wall-motor	wall	Motor Pool • Pit Lane	29.98	0	4.07	keep	S8	0	Skyway	Twin circuit and trail deck
+wall-invent	wall	Little Inventors	-25.6	0	45.98	keep	S5	0	Understone	Gear test and snap joint at rear of garage
+wall-splash	wall	Splashworks	29.98	0	20	keep	S7	0	Tideworks	Water ribbon above dock. No drinks resale
+wall-frost	wall	Frostbound	-6.4	0	45.98	cameo	S6	0	Tumble Yard	Static snowy contour behind quiet course. No independent brand
+wall-sports	wall	Orbit League	6.4	0	45.98	keep	S8	0	Skyway	Closed oval and charge cradle behind 15. Fence ink side
+wall-cabinet	wall	Cabinet 13 • Split Grins	-25.6	5.4	45.98	keep	L1	5.4	Grin Theatre	Rear palm stage west of games
+wall-metal	wall	Metal & Moss	25.6	5.4	45.98	cameo	L3	5.4	Clock Garden	Salvage gears as marble lift frame. Strip former figure signage
+wall-relay	wall	Relay Knights	29.98	5.4	25.88	keep	L5	5.4	Cast Parade	Figure assembly return by 36
+wall-arcadewall	wall	Pocket Arcade	-29.83	5.4	20.45	keep	L2	5.4	Pulse Arcade	Handheld demonstration away from P4
+wall-botwall	wall	Robot Commander	29.98	5.4	18.39	cameo	L5	5.4	Cast Parade	Poseable commander silhouette only. Robot kits at S5
+wall-clockshop	wall	Windwonder	-16	5.4	45.98	move	L3	5.4	Clock Garden	Escapement to former bullies shell. West shell takes co-op
+wall-bullies	wall	Blockhead Bullies	16	5.4	45.98	move	L5	5.4	Cast Parade	Poses to relay upper tier. Release east shell for clockshop
+wall-vinyl	wall	Vinyl Vault	4.78	5.4	45.98	keep	L6	5.4	Vinyl Vault	East edition windows. Remove wax and finish counters
+wall-odd	wall	Odd Squad	-4.78	5.4	45.98	keep	L6	5.4	Vinyl Vault	West collector windows. Send scares to L1
+wall-bit	wall	Bit Parade	-29.83	5.4	4.32	keep	L2	5.4	Pulse Arcade	Quiet listening niches by 33
+wall-titans	wall	Tiny Titans	29.98	5.4	40.08	move	L5	5.4	Cast Parade	Tiny cast to 36. Replace northern panel with marble descent
+wall-abyss	wall	Abyss Club	-36.35	5.4	37.25	cameo	L1	5.4	Grin Theatre	Static theatre exit motif only. No queue into freight approach
+wall-prism	wall	Prism Play	29.98	5.4	3.57	cameo	L4	5.4	Sky Canteen	Wash the food counter with refracted light. No game kiosk
+wall-thimble	wall	Thimblewood	29.98	10.8	41.7	cameo	A4	10.8	High Orchard	Treehouse under greenhouse crown. No miniature sales
+wall-choir	wall	Cloud Choir	25.6	10.8	45.98	move	A2	10.8	Crystal Choir	Transplant crystal comb over 45. East lining becomes moon nursery
+wall-charms	wall	Palace Charms • Jewel Stair	-38.9	10.8	37.25	keep	A1	10.8	Opal Atelier	Jewel stair gallery. Protect freight landing
+wall-afterlight	wall	Afterlight • Night Lights	-25.6	10.8	45.98	move	A3	10.8	Cloud Room	Night lights into pillow display. West shell takes couture backdrop
+wall-dollhouse	wall	Otherself Manor	-29.83	10.8	20.34	keep	A1	10.8	Opal Atelier	Full-size room and compact counterpart
+wall-village	wall	Moss & Moon	29.98	10.8	32.17	keep	A4	10.8	High Orchard	Canopy trail behind ridge. No projection into quiet room
+wall-moonport	wall	Moon Buddies	16	10.8	45.98	keep	A4	10.8	High Orchard	Flight canopy over expedition outfitter
+wall-patchwork	wall	Soft Studio	-16	10.8	45.98	cameo	A1	10.8	Opal Atelier	Reuse sewing scenery as knit backdrop. Plush moves east to 18
+wall-oddle	wall	Oddle	29.98	10.8	19.47	move	S6	0	Tumble Yard	Crack action into 21. East wall takes soft squeeze demo
+wall-theater	wall	Afterlight	-29.83	10.8	32.33	cameo	A1	10.8	Opal Atelier	Keep a lit dollhouse proscenium. No night light stock
+wall-puzzle	wall	Puzzle Palace	-4.78	10.8	45.98	keep	A2	10.8	Crystal Choir	Lock table and crystal comb
+wall-circus	wall	Pocket Circus	4.78	10.8	45.98	cameo	A3	10.8	Cloud Room	Folded page theatre above 19
+wall-kitchen	wall	Tiny Batch	-29.83	10.8	3.97	cameo	A1	10.8	Opal Atelier	Kitchen interior for tiny apartment. No food counter
+wall-garden	wall	Little Wild	29.98	10.8	3.4	keep	A4	10.8	High Orchard	Window terrarium. Preserve mountain view
+island-rail	island	Alpine Express	4.8	0	12.35	move	S8	0	Skyway	Train into flight deck model town. Strip entry pedestal to wayfinding
+island-crayons	island	Ink Parade	-5	0	13.15	move	S2	0	Ink Arcade	Pigments into roller wall. No second craft stand by door
+island-claw	island	Ladder Track	14.1	0	10	keep	S8	0	Skyway	Motor approach. Keep ladder travel inside island
+island-drums	island	Cozy Construct	-14.1	0	11	keep	S6	0	Tumble Yard	Cozy Construct and existing Stage 03 approach
+island-skycity	island	Skypost	14.1	0	20.35	cameo	S7	0	Tideworks	Turn tower into dock beacon. No flight sales
+island-gloop	island	Gloop Lab	-14.3	0	20	keep	S3	0	Goo Falls	Mixer and monster return. No arch spill
+island-gamepad	island	Two Player	-14.4	5.4	10.4	keep	L2	5.4	Pulse Arcade	Two-player demo with local sound
+island-clawbox	island	Catch Me	14.25	5.4	11	cameo	L5	5.4	Cast Parade	Prize pose window. No vend or pickup
+island-fort	island	Brick Gate	14.3	5.4	20.9	cameo	L5	5.4	Cast Parade	Rebuild the hero pose. Brick stock stays at 27
+island-windup	island	Windwonder	-14.1	5.4	19.7	move	L3	5.4	Clock Garden	Mechanism into east gravity worktop. Clear old P4 advert and interaction
+island-harp	island	Palace Charms	-14.36	10.8	20.55	keep	A1	10.8	Opal Atelier	Attach charm rail to harp return
+island-bookhouse	island	Afterlight	14.42	10.8	11	keep	A3	10.8	Cloud Room	Reading steps and book return
+island-compact	island	Dress Circle	-14.3	10.8	10	keep	A1	10.8	Opal Atelier	Fragrance tester and tiny flat
+island-hatch	island	Orchard Dragons	14.05	10.8	20	keep	A4	10.8	High Orchard	Floating seed reveal inside crown
+visit-show	visit	Wander Stage	0	0	30.75	keep	S9	0	Falls Terrace	Watch the stage from the bank
+visit-snacks	visit	Snack Express	10.5	0	4.61	keep	S1	0	Star Post	Cold return on east spur
+visit-checkout	visit	Star Post Checkout	-9.6	0	13.68	keep	S1	0	Star Post	Two registers share one assortment
+visit-tasting	visit	Tasting Counter	5.58	0	4.02	move	L4	5.4	Sky Canteen	Sample only at foodline pickup. Retire Bolt Crew pinch
+visit-listening	visit	Aster Duet • Listening table	-10.85	0	29.5	move	L2	5.4	Pulse Arcade	Front headphone controls and Aftertone press only. Keep geology bench at S5
+visit-solweft	visit	Solweft	-16.45	0	29.2	move	A1	10.8	Opal Atelier	Thread samples into loom return. Remove blocked old pin
+visit-patchbay	visit	Patchbay • Bend the beat	10.54	0	29.29	move	L2	5.4	Pulse Arcade	Rear co-op beat pad with patchjam
+visit-salvage	visit	Bolt Crew • Salvage Yard	15.1	0	15.89	move	S5	0	Understone	Salvage tray into kit factory at 05
+visit-chill	visit	Star Post • Cold Snap	-9.19	0	13.322	move	S1	0	Star Post	Dry A and Void tray. Send drinks to cooler
+visit-cooler	visit	Snack Express • Cold drinks	9.008	0	2.37	keep	S1	0	Star Post	Include Sunpogo section
+visit-treats	visit	Snack Express • Sweets and crisps	10.224	0	2.38	move	S1	0	Star Post	Dry A and B per checkout.tsv
+visit-frostbox	visit	Snack Express • Frost chest	11.597	0	2.23	keep	S1	0	Star Post	Dedicated frozen chest
+visit-sipzip	visit	Splashworks • SipZip	26.79	0	23.26	keep	S7	0	Tideworks	Repoint beside P1 east. Updrop press
+visit-rainfilm	visit	Splashworks • The Rain Catcher	25.82	0	21.216	keep	S7	0	Tideworks	Rear projection onto splash lining
+visit-canal	visit	Splashworks • Canal Races	26.995	0	18.906	keep	S7	0	Tideworks	Canal race. Separate splash from dry pickup
+visit-boatyard	visit	Splashworks • Blueberry Current	26.85	0	19.988	keep	S7	0	Tideworks	Boat rack above dock
+visit-pondpals	visit	Splashworks • Pond Pals	26.868	0	19.703	keep	S7	0	Tideworks	Dock return beside race
+visit-gearbench	visit	Little Inventors • Gear bench	-25.553	0	42.793	keep	S5	0	Understone	Invent wall left worktop
+visit-traildeck	visit	Motor Pool • Trail deck	26.69	0	4.251	keep	S8	0	Skyway	Pit wall shelf
+visit-cradle	visit	Calyx Orbit • Crystal Cradle	-11.876	0	30.32	keep	S5	0	Understone	Mineral case. No second boxed puzzle
+visit-deepglow	visit	Deep Glow • Crack the geode	-27.127	0	26.128	keep	S5	0	Understone	Geode hinge at bench
+visit-milktooth	visit	Split Grins • Mab Milktooth	-27.15	5.4	43.754	keep	L1	5.4	Grin Theatre	Ring action behind curtains
+visit-grins	visit	Split Grins • Box office	-27.15	5.4	43.38	keep	L1	5.4	Grin Theatre	Steady box office and Night Pearl press
+visit-curiopacks	visit	Cabinet 13 • The curio counter	-13.953	5.4	33.81	move	L1	5.4	Grin Theatre	West curio return in lit gallery. Clear old co-op address
+visit-lockworks	visit	Puzzle Palace • Three little locks	-5.329	10.8	43.356	keep	A2	10.8	Crystal Choir	Lock demo with boxed latch
+visit-workshop	visit	The hidden workshop	-25.061	0	37.8	keep	S5	0	Understone	Beyond new shutter. Demo latch only
+visit-riftwick	visit	Starstone • Riftwick	-24.7	0	28.76	keep	S5	0	Understone	Carry visit east with shifted bench
+visit-finders	visit	Puzzle Palace • Finders and Keepers	-7.621	10.8	42.92	keep	A2	10.8	Crystal Choir	Lock table left shared shelf
+visit-keepsake	visit	Little Wild • Spring Seed press	26.36	10.8	5.96	keep	A4	10.8	High Orchard	Repoint Spring Seed press south of P5
+visit-reelroom	visit	Pillow Forts • Rooms on a Reel	20.7	10.8	2.082	keep	A3	10.8	Cloud Room	Reel bin in pillow room
+visit-updraft	visit	Moon Buddies • Flight toys	19.26	10.8	42.783	keep	A4	10.8	High Orchard	Flight gear at moonport
+visit-firstcrack	visit	Oddle • The First Crack	26.607	10.8	15.164	move	S6	0	Tumble Yard	Discovery Lab test tray at 21
+visit-pogoform	visit	Pogoform • Sofa and fort	14.682	10.8	6.142	keep	A3	10.8	Cloud Room	Shared fort shelf and Soft Portal press
+visit-pillowforts	visit	Pillow Forts • Night lights and cushions	14.92	10.8	2.207	keep	A3	10.8	Cloud Room	Lamp and cushion rail
+visit-sproutlab	visit	Little Wild • Sprout lab	27.24	10.8	1.644	keep	A4	10.8	High Orchard	Garden window grow tray
+visit-gardenbench	visit	Stillgrove • Garden bench	22.059	10.8	7.805	keep	A4	10.8	High Orchard	Specimen bench end
+visit-seedgames	visit	Stillgrove • Seed games	22.059	10.8	6	keep	A4	10.8	High Orchard	Shift pin north of P5 west
+visit-stillgrove	visit	Stillgrove • Specimen house	22.059	10.8	4.195	keep	A4	10.8	High Orchard	Front specimen drawers
+visit-lunarvine	visit	Stillgrove • Lunar Vine	26.97	10.8	7.23	keep	A4	10.8	High Orchard	Vine shelf north of arch
+visit-readingroom	visit	Stillgrove • Reading room	22.03	10.8	7.89	keep	A3	10.8	Cloud Room	Reading chair side only. Keep planting zone distinct
+visit-lampstudio	visit	Stillgrove • Lamp studio	26.583	10.8	8.21	keep	A4	10.8	High Orchard	Seed lantern on east glass
+visit-climatehatch	visit	Little Wild • Filter hatch	27.243	10.8	1.878	keep	A4	10.8	High Orchard	Filter service behind lab
+visit-scentbar	visit	Dress Circle • Fragrance bar	-15.437	10.8	12.47	keep	A1	10.8	Opal Atelier	Compact return tester
+visit-atomizers	visit	Fashion Dolls • Pocket scents	-20.925	10.8	10.506	keep	A1	10.8	Opal Atelier	Pocket scents on 06
+visit-knitrail	visit	Dress Circle • Knit rail	-15.47	10.8	2.865	keep	A1	10.8	Opal Atelier	Knitwear only. Transfer expedition pack to updraft
+visit-charmbar	visit	Palace Charms • Charm bar	-13.42	10.8	22.609	keep	A1	10.8	Opal Atelier	Harp counter
+visit-goowells	visit	Gloop Lab • Sludge Wink	11.535	0	43.127	move	S3	0	Goo Falls	Dry Sludge Wink stock at Arch 5. Wet demo only at well
+visit-gunkworks	visit	Goo Crew • Gunkworks	-22.338	0	28.343	move	S3	0	Goo Falls	Copper Scoop and bead bins recessed in Goo north facing south
+visit-monstermaker	visit	Gloop Lab • Monster Maker	20.053	0	42.835	move	S3	0	Goo Falls	Gloop island mixer return
+visit-zipper	visit	Soft Apocalypse • Four little squeezes	25.42	10.8	14.31	keep	A3	10.8	Cloud Room	Soft squeeze wall. No fright cue
+visit-pitlane	visit	Motor Pool • Veyr Twin Circuit	24.8	0	3.55	keep	S8	0	Skyway	Pit wall trial paired with 25
+visit-pocketduo	visit	Pocket Arcade • Heart lock & Night Sweep	-27.14	5.4	17.887	keep	L2	5.4	Pulse Arcade	Handheld cabinet facing arcade
+visit-powerbay	visit	Video Games • Power bay	4.857	5.4	33.67	move	L2	5.4	Pulse Arcade	Charging shelf on co-op side at 12
+visit-sweepvolt	visit	Crew • SweepVolt SV-42	-33.65	0	21.445	keep	S9	0	Falls Terrace	Crew only. Cleaning dock behind west service door
+visit-patchjam	visit	Noise Parade • Wave studio	10.686	0	29.23	move	L2	5.4	Pulse Arcade	Wave studio on beat pad left
+visit-patchloop	visit	Noise Parade • Patchbay Loop	11.654	0	29.816	move	L2	5.4	Pulse Arcade	Loop audition on beat pad right
+visit-pocketjam	visit	Noise Parade • Pocket ensemble	5.618	0	29.099	move	L2	5.4	Pulse Arcade	Mini instruments into rear keyboard return
+visit-softcourse	visit	Marble Guild • Soft courses	-13.93	0	39.75	keep	S6	0	Tumble Yard	Quiet floor trial. No marble stock
+visit-glidebay	visit	Orbit League • Glide bay	6.926	0	43.18	keep	S8	0	Skyway	Glider rack and Track Flare press
+visit-zoomkin	visit	Zoomkin • Kickturn Circuit	5.317	0	42.85	keep	S8	0	Skyway	Kickturn in fenced oval
+visit-vitratrack	visit	Orbit League • Vitra track	6.1	0	41.254	keep	S8	0	Skyway	Track trial within fence
+visit-ridecharge	visit	Orbit League • Power Pro’s	5.13	0	42.76	keep	S8	0	Skyway	Charger within pit return
+visit-turboshift	visit	Flick Court • Turbo Shift	5.592	0	41.63	keep	S8	0	Skyway	Flick court at oval edge
+visit-pour	visit	The Daily Pour • Blue coffee	15.15	5.4	3.59	keep	L4	5.4	Sky Canteen	Coffee pickup
+visit-moonmilk	visit	Moonmilk • Night shakes	-7.095	5.4	3.874	keep	L4	5.4	Sky Canteen	Shake counter
+visit-jarbar	visit	Six Spoons • Preserves	-12.883	5.4	3.796	keep	L4	5.4	Sky Canteen	Preserves end facing. Clear restroom access
+visit-moonfilm	visit	Moonmilk • Balcony cinema	-7.733	5.4	4.108	keep	L4	5.4	Sky Canteen	Balcony film silent by default
+visit-foodline	visit	Sprout Riot • Plant burgers	10.69	5.4	3.72	keep	L4	5.4	Sky Canteen	Prepared line separate from pickup
+visit-fieldclub	visit	Adventure Club • Field Club	22.975	5.4	2.712	move	A4	10.8	High Orchard	Kit cubbies on 37
+visit-coatroom	visit	Vinyl Vault • Painted Rooms	5.52	5.4	41.302	move	S5	0	Understone	Model finish rail by 13
+visit-waxworks	visit	Vinyl Vault • Waxworks	8.48	5.4	41.302	move	S2	0	Ink Arcade	Wax stamps under rollers
+visit-inkmaze	visit	Puzzle Palace • Maker table	-9.095	10.8	29.55	move	S2	0	Ink Arcade	Board trial at 44
+visit-trailmap	visit	Adventure Club • Trail Map	25.645	5.4	3.262	move	A4	10.8	High Orchard	Trail map drawer and High Camp press on 37
+visit-orbitloom	visit	Orbit Loom • Bead patterns	-13.4	10.8	29.55	keep	A1	10.8	Opal Atelier	Loom demonstration
+visit-windveil	visit	Orbit Loom • Fans and pins	-15.915	10.8	29.547	keep	A1	10.8	Opal Atelier	Loom fan and pin return
+visit-terrain	visit	Archways • Camp or grove?	23.88	10.8	3.69	keep	A4	10.8	High Orchard	Window landscape trial
+set-arches	set	Bubbleworks reverse face at address 31	-20.5	0	26.4	retire	S4	0	Vinyl Arches	Remove embedded western sales face. Install five shells south of Brickworks. Arch 5 serves S3 only
+set-spring	set	Wonder Wheel	0	0	20	retire	S9	0	Falls Terrace	Replace rotor with Tidekeeper in same envelope. Keep rim seats
+set-stage	set	Wander Stage	0	0	36.2	keep	S9	0	Falls Terrace	Public stage only. Protect 4.63 m silhouette and open apron
+set-ollo	set	Ollo	-3.2	0	9.8	cameo	S1	0	Star Post	Still entrance guide. No queue
+set-boltW	set	Bolt Crew wheel bar	-4.58	0	5.88	cameo	S8	0	Skyway	Pit directions only. No kit stock
+set-boltE	set	Bolt Crew crane	4.58	0	5.88	cameo	S8	0	Skyway	Quiet crane points to pit wall
+set-speed	set	Speedway	20	0	1.675	keep	S8	0	Skyway	Closed pit circuit
+set-band	set	Noise Parade band	-5.3	0	32.423	move	L2	5.4	Pulse Arcade	Band controls to co-op west panel. Old shell becomes silent spring relief
+set-keys	set	Noise Parade keys	5.3	0	32.423	move	L2	5.4	Pulse Arcade	Keyboard to co-op east panel. Old shell becomes silent spring relief
+set-loop	set	Loopworks	21.44	0	22.12	move	L3	5.4	Clock Garden	Gearing into marble wall. Reuse tower for current reel beside P1
+set-foam	set	Bubbleform	-24.04	0	20.15	cameo	S3	0	Goo Falls	Reface as static well gauges. Preserve silhouette
+set-wandS	set	Wand bin south	-24.04	0	18.53	retire	S3	0	Goo Falls	Seal as rock. No detached wands
+set-wandN	set	Wand bin north	-24.04	0	21.77	retire	S3	0	Goo Falls	Seal as rock. Keep ledge free
+set-garage	set	Workshop frontage	-24.89	0	34	retire	S5	0	Understone	Replace old slate bevel and shutter. Retire projecting Science cap
+set-jaw	set	Jawbox Theater	-16.8	5.4	29.49	move	L1	5.4	Grin Theatre	Puppet into rear cabinet. Retire old trigger and use neutral screen
+set-west	set	Game kiosks west	-4.75	5.4	31.15	move	L2	5.4	Pulse Arcade	Controllers into 09. Quiet comparison case at former kiosk
+set-east	set	Game kiosks east	4.75	5.4	30.81	move	L2	5.4	Pulse Arcade	Power and cables into 12. Quiet edition case at former kiosk
+set-moon	set	Moon Buddies	-4.88	10.8	31.465	cameo	A2	10.8	Crystal Choir	Constellation puzzle clue only. No flight rack
+set-rover	set	Lunar Rover	4.88	10.8	30.47	cameo	A4	10.8	High Orchard	Terrain model for trail map
+set-star	set	Starline	4.88	10.8	32.9	cameo	A4	10.8	High Orchard	Lantern trail overhead. Preserve floor route
+set-soft	set	Soft Studio	22.68	10.8	21.98	keep	A3	10.8	Cloud Room	Room twin paired with 18
+set-board	set	Game Night	9.26	10.8	32.66	move	S2	0	Ink Arcade	Working board to 44. Old case shows greenhouse map
+set-pack	set	Packier Expedition Pack	-15.47	10.8	2.865	move	A4	10.8	High Orchard	Both units to updraft. No second stock on knit rail
