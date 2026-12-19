@@ -1,6 +1,6 @@
 # Image and document conversion history
 
-The [conversion table](../../../art-source/JPEGMINI-MAP.tsv) follows 1,960 paths through two compression passes. It contains 2,348 conversions, including all 361 casting portraits. Each row identifies the bytes immediately before and after one change. Keep original hashes in historical production records.
+The [conversion table](../../../art-source/JPEGMINI-MAP.tsv) follows 1,960 paths through two compression passes. It contains 2,348 conversions, including all 361 casting portraits. Use the last row’s `new_oid` and `new_size` for each path in live indexes, manifests, tests and reprints. JPEGmini files are the current masters. Earlier hashes document history only.
 
 | Reason | Commit | Files | What changed |
 | --- | --- | ---: | --- |
@@ -11,11 +11,11 @@ The [conversion table](../../../art-source/JPEGMINI-MAP.tsv) follows 1,960 paths
 
 Use the exact repository path and keep its rows in file order. Each row contains `path`, `old_oid`, `old_size`, `new_oid`, `new_size`, `commit` and `reason`. The hashes are SHA-256 of the actual contents. These are the Git LFS object IDs for images and models. The [rally PDF](../rally/new-arrivals.pdf) lives in Git directly, so the generator hashes its two binary blobs. Sizes are in bytes.
 
-For the 388 paths in both passes, the first row’s new hash and size must equal the next row’s old hash and size. Start at the recorded version and follow only later rows for that path. For example, an uncut Luna Line copy and its Neon master began with identical bytes. The uncut copy passed through both conversions. The Neon master used for [postcards](../postcards/README.md) went through JPEGmini alone. Substituting one for the other now breaks the check.
+For the 388 paths in both passes, the first row’s new hash and size must equal the next row’s old hash and size. An uncut Luna Line copy and its Neon master began with identical bytes. The uncut copy went through both conversions. The Neon master used for [postcards](../postcards/README.md) went through JPEGmini alone. Each has a different final checksum.
 
-The parent of each conversion holds that pass’s input. The JPEGmini parent is [a0b1643c](https://github.com/TmTvrn/esper-elfy-bopis/commit/a0b1643cc97019c2bb4fe118cdcdae4c471cf418). For a path with two rows, follow its first parent reference at [5c25f44f](https://github.com/TmTvrn/esper-elfy-bopis/commit/5c25f44f57a5520c541712e24aadc968561f80ad) to find the earlier original. New artwork needs a separate record.
+A receipt pinned to a historical commit identifies a past delivery. The last conversion of the same path supersedes that delivery for production. Keep any `superseded_by` annotation with the receipt. New artwork needs a separate record.
 
-The verifier accepts a record pinned to the latest edition only when the supplied file matches that exact hash and size. The postcard builder also checks that each production plate still names the original Neon master.
+The verifier checks the record against the conversion history for its path. The file must match the final digest and size, even when the receipt predates the conversion. A file without a conversion must match its recorded digest.
 
 ## Reproduce from the repository root
 

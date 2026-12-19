@@ -13,7 +13,7 @@ node --test coordination/vendor/jpegmini/*.test.mjs coordination/vendor/postcard
 
 The output opens offline. Keep it outside Git. Both sets of locations are renders from the private toy store. The builder reads [Claude’s plate records](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/), verifies the nine masters, then displays the two-to-one cuts at native width. Each frame holds the central 1,344 by 672 pixels of the checked-out JPEG. The vector artwork includes nine engraved stamps, a cancellation, the excursion ticket and space for an address.
 
-The plates pin the original master at each destination. The builder checks the path, SHA-256 and size against [both documented editions](../jpegmini/README.md). It embeds the file as supplied, so the current checkout uses the smaller JPEGmini edition. The original pixels are available at each plate’s recorded commit. The separately optimized uncut copy has its own checksum.
+Use the current JPEGmini editions for the album and every reprint. Each plate records which painting was submitted. The [conversion table](../jpegmini/README.md) gives the current SHA-256 and byte count for its exact Neon path. The builder rejects superseded copies, the separately compressed uncut images, and Git LFS pointers.
 
 ## Print the collection
 
