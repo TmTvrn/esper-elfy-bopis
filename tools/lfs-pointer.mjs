@@ -25,6 +25,7 @@ export function isLfsPointer(content) {
 export function parseLfsPointer(content) {
   if (!isLfsPointer(content)) return null
   const lines = text(content).split('\n')
+  if (lines[0] !== LFS_POINTER_PREFIX) return null
   let oid = null
   let size = null
   for (const line of lines.slice(1)) {

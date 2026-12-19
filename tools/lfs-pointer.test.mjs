@@ -23,6 +23,7 @@ test('rejects real binaries, empty input, oversized text and malformed pointers'
   assert.equal(isLfsPointer(pointer + ' '.repeat(LFS_POINTER_MAX_BYTES)), false)
   assert.equal(parseLfsPointer(pointer.replace(oid, 'xyz')), null)
   assert.equal(parseLfsPointer(pointer.replace('size 735308', 'size big')), null)
+  assert.equal(parseLfsPointer(pointer.replace('spec/v1\n', 'spec/v1-extra\n')), null)
 })
 
 test('reads only the head of a file and treats missing files as not pointers', () => {

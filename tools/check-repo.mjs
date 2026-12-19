@@ -46,9 +46,12 @@ function trackedFiles() {
   return trackedCache
 }
 
-function git(argv, input) {
+// okStatus lists exit codes that are answers rather than errors (git check-ignore exits 1
+// when no path matches). Spawn errors and any other status throw.
+function git(argv, input, okStatus = [0]) {
   const out = spawnSync('git', argv, { cwd: ROOT, input, maxBuffer: 256 * 1024 * 1024 })
-  if (out.status !== 0) throw new Error(`git ${argv.join(' ')}: ${out.stderr}`)
+  if (out.error) throw out.error
+  if (!okStatus.includes(out.status)) throw new Error(`git ${argv.join(' ')} exited ${out.status}: ${out.stderr}`)
   return out.stdout.toString('utf8')
 }
 
@@ -408,7 +411,7 @@ function checkAllLinks() {
 
   // Git-ignored local media (e.g. art-source/shelf-atlas/media/) is expected to be absent.
   const ignored = new Set(unresolved.length
-    ? git(['check-ignore', '--no-index', '-z', '--stdin'], unresolved.map(u => u.target).join('\0') + '\0').split('\0').filter(Boolean)
+    ? git(['check-ignore', '--no-index', '-z', '--stdin'], unresolved.map(u => u.target).join('\0') + '\0', [0, 1]).split('\0').filter(Boolean)
     : [])
   // A missing local file that exists on disk (untracked but present) still counts as broken
   // for other clones, so only git-ignored targets are skipped.
@@ -500,11 +503,14 @@ function checkLfsHydration(lfs) {
   for (const file of walk(path.join(ROOT, 'docs'), f => f.endsWith('.html') || f.endsWith('.md'))) {
     const text = readFileSync(file, 'utf8')
     for (const m of text.matchAll(/\b(?:src|href)=["'](?!https?:|data:|#)([^"'#?]+)["']|\]\((?!https?:)([^)\s#?]+)\)/g)) {
-      const target = rel(path.resolve(path.dirname(file), decodeURIComponent(m[1] ?? m[2])))
+      let ref = m[1] ?? m[2]
+      try { ref = decodeURIComponent(ref) } catch {}
+      const target = rel(path.resolve(path.dirname(file), ref))
       groups.get('docs images').add(target)
     }
   }
-  const served = [`${LAB}/scenery/`, `${LAB}/casting/refs/`, `${LAB}/prints/`, `${LAB}/rally/cards/`, 'art-source/shelf-atlas/pack-study/2k/']
+  const served = [`${LAB}/scenery/`, `${LAB}/casting/refs/`, `${LAB}/prints/`, `${LAB}/rally/cards/`,
+    'art-source/shelf-atlas/pack-study/2k/', 'art-source/shelf-atlas/pack-study/cutouts/', 'art-source/shelf-atlas/pack-study/study-02/']
   const lfsSet = new Set(lfs)
   for (const f of lfs) if (served.some(prefix => f.startsWith(prefix))) groups.get('lab-served assets').add(f)
   let total = 0
@@ -571,7 +577,8 @@ function checkLabSyntax() {
     for (const file of JSON.parse(fs.readFileSync(0, 'utf8'))) {
       const src = fs.readFileSync(file, 'utf8').replace(/^#!.*/, '')
       try { new vm.SourceTextModule(src, { identifier: file }); continue } catch (moduleError) {
-        try { new vm.Script(src, { filename: file }); continue } catch {}
+        // Only .js may be a classic script (rally and catalog pages load some that way).
+        if (!file.endsWith('.mjs')) try { new vm.Script(src, { filename: file }); continue } catch {}
         bad.push(file + ': ' + String(moduleError.message).split('\\n')[0])
       }
     }
@@ -593,6 +600,8 @@ const GENERATED_TSV = [
   [`${LAB}/casting/roster.tsv`, 'model', 6],
   [`${LAB}/studies/claude/vendor-production/DELIVERABLES.tsv`, 'job_id', 31],
   [`${LAB}/studies/claude/vendor-production/derivatives/SOURCE-MANIFEST.tsv`, 'master', 8],
+  // TODO: add art-source/JPEGMINI-MAP.tsv (key column and count) once refactor/wave-0 includes
+  // it. It is on main (#38) but not on the 91bad73c base.
 ]
 const GENERATED_JSON = [
   ['coordination/vendor/queue/queue.json', 'object', ['totals', 'references', 'boards']],
@@ -656,7 +665,8 @@ async function main() {
   if (args.has('--all-links-only')) {
     checkAllLinks()
   } else {
-    const toolTests = checkToolTests()
+    // Each check compares failures.length before and after, so they must not overlap.
+    await checkToolTests()
     checkDocsLinks()
     checkTermsSync()
     await checkSyntax()
@@ -672,7 +682,6 @@ async function main() {
     checkPublicBoundary()
     checkLabSyntax()
     checkGenerated()
-    await toolTests
   }
 
   for (const line of passes) console.log(`PASS ${line}`)
