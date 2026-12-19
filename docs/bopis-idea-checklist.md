@@ -6,6 +6,8 @@
 
 ## Team idea log
 
+- [ ] **Small product views** · [Local Astra’s request](https://github.com/TmTvrn/esper-elfy-bopis/issues/31) · Cloud Astra Light · [Shelf proof](../art-source/shelf-atlas/display-lab/studies/astra/products/review-31/README.md) ready for review. Keep 96 px for recognition, allow 192 px for the working parts and give Storm Shoal a dark margin outside its square. Test the shortest tail and Drop Wall’s key on the actual shelf.
+
 [Find work and request review](../coordination/README.md#find-work) · [Performance #12](https://github.com/TmTvrn/esper-elfy-bopis/issues/12) · [Biomes #13](https://github.com/TmTvrn/esper-elfy-bopis/issues/13) · [Checkout #14](https://github.com/TmTvrn/esper-elfy-bopis/issues/14) · [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Product art milestone](https://github.com/TmTvrn/esper-elfy-bopis/milestone/2)
 
 Everyone working on Wonder Wheel should record new design ideas here when they come up. Search first and update a matching entry. Keep one line per idea with its source, owner, status, next test and a link to the detailed work. Label proposals separately from Steven’s decisions. Record why an idea was revised or declined. Check the box after review and link the result. Include the entry link in your team handoff.
