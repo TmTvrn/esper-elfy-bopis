@@ -2,7 +2,7 @@
 // below this file reaches out for its own dependencies.
 
 import { layout } from '../data/layout/index.js';
-import { FixedLoop } from './app/loop.js';
+import { FixedLoop } from './core/loop.js';
 import { EventBus } from './core/events.js';
 import { CollisionWorld } from './game/collision-world.js';
 import { PlayerState } from './game/player-state.js';

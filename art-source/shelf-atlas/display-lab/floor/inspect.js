@@ -162,6 +162,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
   document.body.append(ui)
   const menu = document.getElementById('start'), canvas = ui.querySelector('canvas')
   const turnActions=ui.querySelector('.turn-actions'),scan=ui.querySelector('.touch-scan')
+  const promptText=ui.querySelector('.prompt span')
   const [left,putBack,right]=turnActions.children
   left.onclick=()=>turn(-1)
   right.onclick=()=>turn(1)
@@ -179,6 +180,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     if (request) { request.onload = request.onerror = null; request.removeAttribute('src'); request = null }
     ui.hidden = true
     ui.classList.remove('open','figure','shopping')
+    promptText.textContent = scan.textContent = ''
     opened = last = target = null
   }
 
@@ -279,8 +281,8 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     ui.hidden = !target
     if(target){
       const name=target.model?study.describe(target).name:'Inspect'
-      ui.querySelector('.prompt span').textContent=target.offer?.label??name
+      promptText.textContent=target.offer?.label??name
       scan.textContent=target.offer?.label??(target.model?'Inspect '+name:'Inspect package')
-    }
+    }else promptText.textContent=scan.textContent=''
   } })
 }
