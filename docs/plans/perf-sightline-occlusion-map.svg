@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e04f5f"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1fa89b"/>
+    </marker>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1240" height="620" fill="#0f172a"/>
+  <rect x="16" y="16" width="1208" height="588" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#f8fafc" font-size="19" font-weight="700">Issue #12 — Sightline, Occlusion &amp; Streaming Zone Evaluation (60 m × 46 m Floor Envelope)</text>
+  <text x="36" y="69" fill="#94a3b8" font-size="12.5">Comparing Current Un-occluded Grid vs. Plan A ("Braided Ribbon" + Serpentine Baffles) vs. Plan B ("Star-Hub Constellation" Radial Portals) · Scale: 1 m = 5.6 px</text>
+
+  <!-- ==================== PANEL 1: CURRENT BASELINE ==================== -->
+  <g transform="translate(36,92)">
+    <rect width="368" height="395" rx="8" fill="#0b1324" stroke="#475569" stroke-width="1.2"/>
+    <text x="14" y="24" fill="#fca5a5" font-size="13.5" font-weight="700">CURRENT BASELINE (6026f1be)</text>
+    <text x="14" y="40" fill="#94a3b8" font-size="10.5">40–46 m straight aisles + 432 m² open 3-floor atrium void</text>
+
+    <!-- 60x46m footprint = 336 x 257.6 px -->
+    <g transform="translate(16,56)">
+      <rect width="336" height="258" fill="url(#grid20)" stroke="#64748b" stroke-width="1.5"/>
+      <!-- Atrium void: [-10.8, 10.8] x [6, 26] -> x=107.5..228.5, y=33.6..145.6 -->
+      <rect x="107.5" y="33.6" width="121" height="112" fill="#dc2626" fill-opacity="0.16" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="168" y="84" fill="#fca5a5" font-size="10" font-weight="700" text-anchor="middle">OPEN 3-FLOOR VOID</text>
+      <text x="168" y="98" fill="#fca5a5" font-size="9" text-anchor="middle">21.6 × 20.0 m (432 m²)</text>
+      <text x="168" y="111" fill="#fecaca" font-size="8.5" text-anchor="middle">Exposes all 3 floors at once</text>
+
+      <!-- Long straight killer sightlines -->
+      <line x1="28" y1="16" x2="28" y2="244" stroke="#e04f5f" stroke-width="2.4" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+      <text x="34" y="185" fill="#f87171" font-size="9" font-weight="700">44 m aisle</text>
+
+      <line x1="308" y1="16" x2="308" y2="244" stroke="#e04f5f" stroke-width="2.4" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+      <text x="248" y="185" fill="#f87171" font-size="9" font-weight="700">44 m aisle</text>
+
+      <line x1="24" y1="226" x2="312" y2="226" stroke="#e04f5f" stroke-width="2.2" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+      <text x="168" y="242" fill="#f87171" font-size="9" font-weight="700" text-anchor="middle">58 m unbroken rear corridor</text>
+
+      <!-- Diagonal cross-void sightline -->
+      <line x1="168" y1="8" x2="168" y2="215" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowRed)"/>
+
+      <!-- Star Post checkout -->
+      <rect x="92" y="24" width="48" height="32" fill="#7c2d12" fill-opacity="0.65" stroke="#fb923c" stroke-width="1"/>
+      <text x="116" y="43" fill="#fed7aa" font-size="8" text-anchor="middle">Star Post</text>
+
+      <!-- Labels for bounds -->
+      <text x="4" y="11" fill="#94a3b8" font-size="8">z=0 Front (Doors)</text>
+      <text x="4" y="254" fill="#94a3b8" font-size="8">z=46 Rear Wall</text>
+    </g>
+
+    <!-- Metrics box -->
+    <g transform="translate(16,326)" font-size="10.2">
+      <text x="0" y="12" fill="#f8fafc" font-weight="700">Observed Risks:</text>
+      <text x="0" y="27" fill="#fca5a5">• Open atrium + 44–58 m runs → 600–1,100+ draws/view</text>
+      <text x="0" y="42" fill="#fca5a5">• 205 sculpt GLBs (4.56 GB VRAM) drained globally</text>
+      <text x="0" y="57" fill="#fca5a5">• 15–25 animated features visible across 3-floor shaft</text>
+    </g>
+  </g>
+
+  <!-- ==================== PANEL 2: PLAN A (BRAIDED RIBBON) ==================== -->
+  <g transform="translate(436,92)">
+    <rect width="368" height="395" rx="8" fill="#0b1324" stroke="#14b8a6" stroke-width="1.6"/>
+    <text x="14" y="24" fill="#5eead4" font-size="13.5" font-weight="700">PLAN A · "BRAIDED RIBBON" (Recommended)</text>
+    <text x="14" y="40" fill="#94a3b8" font-size="10.5">14–20 m sightlines via ≥ 6.4 m opaqueBacks + Express Spine</text>
+
+    <g transform="translate(16,56)">
+      <rect width="336" height="258" fill="url(#grid20)" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Zone tint boxes (streaming cells) -->
+      <rect x="2" y="110" width="90" height="58" fill="#7e22ce" fill-opacity="0.22" stroke="#a855f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="47" y="138" fill="#e9d5ff" font-size="8.5" font-weight="700" text-anchor="middle">Z4 Goo Terrace</text>
+      <text x="47" y="150" fill="#d8b4fe" font-size="7.5" text-anchor="middle">≤14 m view</text>
+
+      <rect x="2" y="170" width="150" height="86" fill="#92400e" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="77" y="220" fill="#fde68a" font-size="8.5" font-weight="700" text-anchor="middle">Z3 Basalt Workshop &amp; Forge</text>
+      <text x="77" y="232" fill="#fcd34d" font-size="7.5" text-anchor="middle">2.22 m Portal = 100% prefetch gate</text>
+
+      <rect x="236" y="34" width="98" height="145" fill="#0369a1" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="285" y="100" fill="#bae6fd" font-size="8.5" font-weight="700" text-anchor="middle">Z2 Cold Snap</text>
+      <text x="285" y="112" fill="#7dd3fc" font-size="7.5" text-anchor="middle">Ice Portal baffle</text>
+
+      <rect x="172" y="182" width="162" height="74" fill="#1e3a8a" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="253" y="220" fill="#bfdbfe" font-size="8.5" font-weight="700" text-anchor="middle">Z6 Ride-On Oval + Veyr</text>
+      <text x="253" y="232" fill="#93c5fd" font-size="7.5" text-anchor="middle">Curbed + Veyr hood occluder</text>
+
+      <!-- Atrium with solid parapets + soffits -->
+      <rect x="107.5" y="33.6" width="121" height="112" fill="#0f766e" fill-opacity="0.16" stroke="#2dd4bf" stroke-width="2.4"/>
+      <circle cx="168" cy="110" r="24" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="168" y="108" fill="#fef08a" font-size="8.5" font-weight="700" text-anchor="middle">WHEEL</text>
+      <text x="168" y="120" fill="#5eead4" font-size="7.5" text-anchor="middle">≥1.1m parapet</text>
+
+      <!-- West Express Spine -->
+      <rect x="86" y="4" width="18" height="145" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="1"/>
+      <text x="95" y="82" fill="#6ee7b7" font-size="7.5" font-weight="700" text-anchor="middle" transform="rotate(-90 95 82)">EXPRESS SPINE 3.2m</text>
+
+      <!-- 50-Vendor Checkout (Atlased ≤4 draws) -->
+      <rect x="105" y="24" width="44" height="50" fill="#b45309" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="127" y="47" fill="#fef3c7" font-size="7.8" font-weight="700" text-anchor="middle">50-Vendor</text>
+      <text x="127" y="58" fill="#fde68a" font-size="7" text-anchor="middle">≤4 draws</text>
+
+      <!-- Mandatory opaqueBacks baffles (thick bright amber bars) -->
+      <rect x="52" y="34" width="5" height="45" fill="#f59e0b"/>
+      <rect x="42" y="165" width="42" height="5" fill="#f59e0b"/>
+      <rect x="262" y="86" width="5" height="40" fill="#f59e0b"/>
+      <rect x="280" y="180" width="44" height="5" fill="#f59e0b"/>
+      <rect x="150" y="208" width="36" height="5" fill="#f59e0b"/>
+
+      <!-- Capped sightline indicator -->
+      <line x1="286" y1="42" x2="286" y2="128" stroke="#1fa89b" stroke-width="2" marker-start="url(#arrowTeal)" marker-end="url(#arrowTeal)"/>
+      <text x="291" y="70" fill="#5eead4" font-size="8" font-weight="700">≤17m</text>
+    </g>
+
+    <g transform="translate(16,326)" font-size="10.2">
+      <text x="0" y="12" fill="#f8fafc" font-weight="700">Perf Verdict (Needs Strict Baffle Enforcement):</text>
+      <text x="0" y="27" fill="#5eead4">• Max 2 biomes in frustum · ≤250 draws · ≤35 sculpts</text>
+      <text x="0" y="42" fill="#fde68a">• Risk: poking gaps in amber baffles reopens 40 m runs</text>
+      <text x="0" y="57" fill="#5eead4">• Canopy/baffle zones map cleanly to 6 m hall cells</text>
+    </g>
+  </g>
+
+  <!-- ==================== PANEL 3: PLAN B (STAR-HUB CONSTELLATION) ==================== -->
+  <g transform="translate(836,92)">
+    <rect width="368" height="395" rx="8" fill="#0b1324" stroke="#6366f1" stroke-width="1.4"/>
+    <text x="14" y="24" fill="#a5b4fc" font-size="13.5" font-weight="700">PLAN B · "STAR-HUB CONSTELLATION"</text>
+    <text x="14" y="40" fill="#94a3b8" font-size="10.5">Thick radial portal piers (6.5–12 m) = strongest occlusion</text>
+
+    <g transform="translate(16,56)">
+      <rect width="336" height="258" fill="url(#grid20)" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- SW BOPIS Express Ring -->
+      <rect x="2" y="4" width="18" height="140" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="1"/>
+      <text x="11" y="76" fill="#6ee7b7" font-size="7.2" font-weight="700" text-anchor="middle" transform="rotate(-90 11 76)">BOPIS RING 2.8m</text>
+
+      <!-- Octagonal Wonder Sanctuary Hub -->
+      <polygon points="118,24 218,24 244,50 244,142 218,162 118,162 92,142 92,50" fill="#312e81" fill-opacity="0.28" stroke="#818cf8" stroke-width="2"/>
+      <circle cx="168" cy="108" r="24" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="168" y="106" fill="#fef08a" font-size="8.5" font-weight="700" text-anchor="middle">HUB</text>
+      <text x="168" y="118" fill="#c7d2fe" font-size="7.2" text-anchor="middle">Portal Sanctuary</text>
+
+      <!-- Radial Worlds -->
+      <rect x="246" y="36" width="88" height="120" fill="#0369a1" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1"/>
+      <text x="290" y="96" fill="#bae6fd" font-size="8.5" font-weight="700" text-anchor="middle">W1 Cold Snap</text>
+      <text x="290" y="108" fill="#7dd3fc" font-size="7.5" text-anchor="middle">≤15 m cell</text>
+
+      <rect x="190" y="164" width="144" height="92" fill="#1e3a8a" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1"/>
+      <text x="262" y="212" fill="#bfdbfe" font-size="8.5" font-weight="700" text-anchor="middle">W2 Sky-Track Arena</text>
+      <text x="262" y="224" fill="#93c5fd" font-size="7.5" text-anchor="middle">≤18 m cell</text>
+
+      <rect x="22" y="164" width="164" height="92" fill="#92400e" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+      <text x="104" y="212" fill="#fde68a" font-size="8.5" font-weight="700" text-anchor="middle">W3 Basalt Workshop + Goo</text>
+      <text x="104" y="224" fill="#fcd34d" font-size="7.5" text-anchor="middle">≤14.5 m cell</text>
+
+      <!-- 50-Vendor Checkout Pavilion -->
+      <rect x="26" y="14" width="60" height="48" fill="#b45309" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="56" y="37" fill="#fef3c7" font-size="7.8" font-weight="700" text-anchor="middle">50-Vendor</text>
+      <text x="56" y="48" fill="#fde68a" font-size="7" text-anchor="middle">≤4 draws</text>
+
+      <!-- Thick radial portal baffle walls (amber) -->
+      <rect x="242" y="36" width="6" height="46" fill="#f59e0b"/>
+      <rect x="242" y="110" width="6" height="46" fill="#f59e0b"/>
+      <rect x="226" y="160" width="56" height="6" fill="#f59e0b"/>
+      <rect x="58" y="160" width="56" height="6" fill="#f59e0b"/>
+      <rect x="70" y="64" width="6" height="50" fill="#f59e0b"/>
+    </g>
+
+    <g transform="translate(16,326)" font-size="10.2">
+      <text x="0" y="12" fill="#f8fafc" font-weight="700">Perf Verdict (Best Native Isolation):</text>
+      <text x="0" y="27" fill="#a5b4fc">• Max 1.5 biomes in frustum · ≤200 draws · ≤28 sculpts</text>
+      <text x="0" y="42" fill="#a5b4fc">• Portal vestibules (1.8 m deep) hide all LOD swaps</text>
+      <text x="0" y="57" fill="#fde68a">• Tradeoff: heavier remodel (~26 relocated gondolas)</text>
+    </g>
+  </g>
+
+  <!-- ==================== LEGEND & HARD BUDGET BAR ==================== -->
+  <g transform="translate(36,502)">
+    <rect width="1168" height="86" rx="8" fill="#0b1324" stroke="#334155" stroke-width="1.2"/>
+    <text x="16" y="22" fill="#f8fafc" font-size="12" font-weight="700">LEGEND &amp; HARD ISSUE #12 BUDGETS FOR #13 / #14 / #15 BEFORE LAYOUT LOCK</text>
+
+    <!-- Legend swatches -->
+    <rect x="16" y="34" width="18" height="7" fill="#f59e0b"/>
+    <text x="40" y="41" fill="#e2e8f0" font-size="10.5">Mandatory opaqueBacks Occluder (w ≥ 6.4 m, h ≥ 2.6 m)</text>
+
+    <line x1="340" y1="37" x2="365" y2="37" stroke="#e04f5f" stroke-width="2.4" marker-end="url(#arrowRed)"/>
+    <text x="373" y="41" fill="#fca5a5" font-size="10.5">Expensive Un-Occluded Sightline (&gt; 25 m)</text>
+
+    <line x1="600" y1="37" x2="625" y2="37" stroke="#1fa89b" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+    <text x="633" y="41" fill="#5eead4" font-size="10.5">Capped Biome Sightline (≤ 18–22 m)</text>
+
+    <rect x="840" y="32" width="16" height="10" fill="#10b981" fill-opacity="0.35" stroke="#34d399"/>
+    <text x="862" y="41" fill="#6ee7b7" font-size="10.5">Low-Streaming BOPIS Express Spine / Ring</text>
+
+    <!-- Hard numeric constraints -->
+    <text x="16" y="68" fill="#cbd5e1" font-size="10.8" font-weight="600">
+      Hard Gates (Balanced MacBook Air):  60 FPS (p50 ≤ 16.7 ms · p95 ≤ 20 ms · 0 stalls &gt; 50 ms)  |  ≤ 250 draws (≤ 400 atrium)  |  ≤ 350k tris  |  ≤ 350–450 MB VRAM (vs 5.85 GB today!)  |  50-Vendor Checkout: ≤ 2 atlases, ≤ 4 draws, ≥ 14 cm pitch
+    </text>
+  </g>
+</svg>
