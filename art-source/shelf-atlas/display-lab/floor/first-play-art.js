@@ -1,20 +1,12 @@
-import {Mesh,MeshBasicMaterial,PlaneGeometry,SRGBColorSpace,TextureLoader} from 'three'
+import {Mesh,MeshBasicMaterial,PlaneGeometry} from 'three'
 import {W,H,cut} from './first-play-layout.js'
+import {loadInk} from './print-ink.js'
 
 let ink
 function sharedInk(){
   if(ink)return ink
   ink=new MeshBasicMaterial()
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/first-play.webp',import.meta.url)
-    ink.visible=false
-    new TextureLoader().load(url.href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=8
-      ink.map=t
-      ink.visible=ink.needsUpdate=true
-    })
-  }
+  loadInk(ink,new URL('../prints/vendors/first-play.webp',import.meta.url).href)
   return ink
 }
 

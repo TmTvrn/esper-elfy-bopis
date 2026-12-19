@@ -2,6 +2,7 @@ import { assetUrl, canTurn } from '../lab/api.js'
 import { ITEMS } from '../lab/items.js'
 import { ORIGINAL_ITEMS } from './originals.js'
 import { STOCK } from '../catalog/catalog.js'
+import { hiddenByBuilding } from './visibility.js'
 
 const catalog = new Map(STOCK.map(item => [item.id, item]))
 const range = 6.35
@@ -11,6 +12,9 @@ const range = 6.35
 export function inspectionTarget(bays, player, eye, turning) {
   let best = Infinity, hit
   const pitch = player.pitch, tilt = Math.cos(pitch)
+  const wdx = -Math.sin(player.yaw)*tilt, wdy = Math.sin(pitch), wdz = -Math.cos(player.yaw)*tilt
+  const eyePt = { x: player.x, y: player.y + eye, z: player.z }
+  const hitPt = { x: 0, y: 0, z: 0 }, hitBox = { min: hitPt, max: hitPt }
   for (const bay of bays) {
     const x = player.x - bay.x, z = player.z - bay.z
     const radius = range + (bay.radius || 0)
@@ -57,7 +61,10 @@ export function inspectionTarget(bays, player, eye, turning) {
       if (miss > 0.035 + distance*0.023) continue
       // A direct hit on a visible front wins over an adjacent near miss.
       const score = miss ? range + miss / distance + distance*0.002 : distance
-      if (score < best) { best = score; hit = { bay, p, miss, distance } }
+      if (score >= best) continue
+      hitPt.x = eyePt.x + wdx*distance; hitPt.y = eyePt.y + wdy*distance; hitPt.z = eyePt.z + wdz*distance
+      if (hiddenByBuilding(eyePt, hitBox)) continue
+      best = score; hit = { bay, p, miss, distance }
     }
   }
   return hit
@@ -155,6 +162,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
   document.body.append(ui)
   const menu = document.getElementById('start'), canvas = ui.querySelector('canvas')
   const turnActions=ui.querySelector('.turn-actions'),scan=ui.querySelector('.touch-scan')
+  const promptText=ui.querySelector('.prompt span')
   const [left,putBack,right]=turnActions.children
   left.onclick=()=>turn(-1)
   right.onclick=()=>turn(1)
@@ -172,6 +180,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     if (request) { request.onload = request.onerror = null; request.removeAttribute('src'); request = null }
     ui.hidden = true
     ui.classList.remove('open','figure','shopping')
+    promptText.textContent = scan.textContent = ''
     opened = last = target = null
   }
 
@@ -272,8 +281,8 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     ui.hidden = !target
     if(target){
       const name=target.model?study.describe(target).name:'Inspect'
-      ui.querySelector('.prompt span').textContent=target.offer?.label??name
+      promptText.textContent=target.offer?.label??name
       scan.textContent=target.offer?.label??(target.model?'Inspect '+name:'Inspect package')
-    }
+    }else promptText.textContent=scan.textContent=''
   } })
 }

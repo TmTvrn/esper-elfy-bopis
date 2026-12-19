@@ -1,6 +1,7 @@
 // Physical products used by Explore. A stock key identifies one price and
 // stock pool, even if several packages are visible on the same shelf.
 import {lanes,till} from './checkout.js'
+import {clampPitch} from '../../../../game/src/game/player-state.js'
 
 export function basket(){
   const items=new Map(),taken=[],sold=new Map()
@@ -78,19 +79,35 @@ export function shopTarget(banks,player,eye){
     // Wall fixtures can have a shared origin several aisles from a product.
     // Limit reach at the point under the crosshair, measured from the front.
     if(Math.abs(y)>.25)continue
-    const c=Math.cos(bank.yaw),s=Math.sin(bank.yaw)
-    const depth=x*s+z*c-bank.front,angle=player.yaw-bank.yaw
-    if(depth<.04||Math.cos(angle)<.45)continue
-    const d=depth/Math.cos(angle)
-    if(d>bank.reach)continue
-    const u=x*c-z*s-Math.sin(angle)*d,h=y+eye+Math.tan(player.pitch)*d
-    for(const slot of bank.slots){
-      const dx=Math.max(0,Math.abs(u-slot.u)-slot.w/2)
-      const dy=Math.max(0,Math.abs(h-slot.h)-slot.height/2)
+    const c=Math.cos(bank.yaw),s=Math.sin(bank.yaw),angle=player.yaw-bank.yaw,cos=Math.cos(angle)
+    if(cos<.45)continue
+    const sin=Math.sin(angle),tan=Math.tan(player.pitch)
+    const plane=front=>{
+      const depth=x*s+z*c-front
+      if(depth<.04)return
+      const d=depth/cos
+      if(d<=bank.reach)return {d,u:x*c-z*s-sin*d,h:y+eye+tan*d}
+    }
+    // Optional data, so far only on Star Post: opaque rails in front of the
+    // stock, price tickets on their own plane and exact (strict) boxes.
+    let occlude=Infinity
+    for(const r of bank.rails??[]){
+      const p=plane(r.front)
+      if(p&&Math.abs(p.u-r.u)<=r.w/2&&Math.abs(p.h-r.h)<=r.height/2)occlude=Math.min(occlude,p.d)
+    }
+    const test=(slot,p,box)=>{
+      if(!p||p.d>occlude+1e-6)return
+      const dx=Math.max(0,Math.abs(p.u-box.u)-box.w/2)
+      const dy=Math.max(0,Math.abs(p.h-box.h)-box.height/2)
       const miss=Math.hypot(dx,dy)
-      if(miss>.018+d*.009)continue
-      const score=miss*20+d
-      if(!best||score<best.score)best={...slot,score,distance:d,bank}
+      if(miss>(bank.strict?0:.018+p.d*.009))return
+      const score=miss*20+p.d
+      if(!best||score<best.score)best={...slot,score,distance:p.d,bank}
+    }
+    const stock=plane(bank.front)
+    for(const slot of bank.slots){
+      test(slot,stock,slot)
+      if(slot.ticket)test(slot,plane(slot.ticket.front),{u:slot.u,...slot.ticket})
     }
   }
   return best
@@ -101,7 +118,7 @@ export function shopTarget(banks,player,eye){
 export function shelfPitch(banks,player,from,to){
   const slot=shopTarget(banks,player,from)
   if(!slot||from===to)return player.pitch
-  return Math.atan(Math.tan(player.pitch)+(from-to)/slot.distance)
+  return clampPitch(Math.atan(Math.tan(player.pitch)+(from-to)/slot.distance))
 }
 
 // Approach the counter just in front of the belt. The aisle center remains

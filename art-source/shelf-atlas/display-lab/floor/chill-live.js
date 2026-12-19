@@ -6,7 +6,7 @@ import {
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bake,part} from './wonder.js'
 import {cooler} from './chill-feature.js'
-import {assortment,starPost} from './post-stock.js'
+import {assortment,starPost,ticket} from './post-stock.js'
 import {shelfGoods} from './post-packs.js'
 
 const {PI,sin,cos}=Math
@@ -69,7 +69,7 @@ function tickets(){
     c.font='bold 58px DejaVu Sans, sans-serif'
     c.fillText('$'+price,x+430,y+45)
     for(const s of starPost.slots.filter(s=>s.id===id))
-      panel(s.u,s.base-.016,.289,.14,.024,x+2,y+2,504,80)
+      panel(s.u,s.base+ticket.offset,ticket.front,ticket.w,ticket.height,x+2,y+2,504,80)
   }
   const map=new CanvasTexture(canvas)
   map.colorSpace=SRGBColorSpace

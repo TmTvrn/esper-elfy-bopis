@@ -1,11 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
+import {hookThree} from './three-loader.mjs'
 
-const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
-const hooks=registerHooks({resolve(id,ctx,next){
-  return id==='three'?{url,shortCircuit:true}:next(id,ctx)
-}})
+const hooks=hookThree()
 const {PerspectiveCamera}=await import('three')
 const {studyQueue}=await import('../floor/study-queue.js')
 hooks.deregister()

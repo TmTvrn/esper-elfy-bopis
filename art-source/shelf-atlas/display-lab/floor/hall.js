@@ -10,11 +10,14 @@ import { helix } from './marbles.js'
 import * as T from 'three'
 import { addPromenade } from './promenade.js'
 import { levels, STEP } from './levels.js'
-import { buildSite } from './site.js'
+import { buildSite, replaySite } from './site.js'
+import { FLOOR_HALF_X, FLOOR_DEPTH_Z, STAFF_WALL_X, ATRIUM, STAFF_OPENINGS } from './envelope.js'
 import { windows } from './windows.js'
+import { surroundings } from './surroundings.js'
 import { exhibits, ollo } from './plan.js'
 import { walls } from './walls.js'
 const ink='#211c47', plum='#3a295a', honey='#ffb842', gold='#f4a638', milk='#ffedbd', red='#cb3842', teal='#137078'
+const FLOOR_WIDTH = 2 * FLOOR_HALF_X
 function kit(scene) {
   const tint = new T.MeshLambertMaterial({vertexColors:true})
   const unlit = new T.MeshBasicMaterial()
@@ -40,7 +43,7 @@ function kit(scene) {
     dummy.scale.set(w,h,d)
     dummy.updateMatrix()
     const cell=Math.max(w,h,d)>13 ? 'shell' :
-      [Math.floor((x+30)/cellSize),Math.floor((y+.02)/STEP),Math.floor(z/cellSize)].join('/')
+      [Math.floor((x+FLOOR_HALF_X)/cellSize),Math.floor((y+.02)/STEP),Math.floor(z/cellSize)].join('/')
     if (!data.has(type)) data.set(type,new Map())
     const cells=data.get(type)
     if(!cells.has(cell)) cells.set(cell,[])
@@ -83,10 +86,10 @@ function floor(scene,level,bays) {
   const y=level*STEP, theme=levels[level], canvas=document.createElement('canvas')
   canvas.width=canvas.height=2048
   const ctx=canvas.getContext('2d')
-  ctx.scale(2048/60,2048/46)
-  ctx.translate(30,0)
-  ctx.fillStyle='#f1cca1'; ctx.fillRect(-30,0,60,46)
-  for (let i=-30;i<30;i++) for (let j=0;j<46;j++) {
+  ctx.scale(2048/FLOOR_WIDTH,2048/FLOOR_DEPTH_Z)
+  ctx.translate(FLOOR_HALF_X,0)
+  ctx.fillStyle='#f1cca1'; ctx.fillRect(-FLOOR_HALF_X,0,FLOOR_WIDTH,FLOOR_DEPTH_Z)
+  for (let i=-FLOOR_HALF_X;i<FLOOR_HALF_X;i++) for (let j=0;j<FLOOR_DEPTH_Z;j++) {
     ctx.fillStyle=(i+j)%2 ? '#ffebcd':'#f8dfbb'
     ctx.fillRect(i,j,0.992,0.992)
     if (i%2===0 && j%2===0) {
@@ -191,32 +194,34 @@ function floor(scene,level,bays) {
     else shade(wall.x,44.82,wall.width*.69,1.98,.71)
   }
   for (const b of bays.filter(b=>b.level===level)) shade(b.x,b.z,b.ry%Math.PI?3:5,b.ry%Math.PI?5:3,.55)
-  for(const x of [-10.8,10.8]) for(const z of [6,12.6,19.4,26]) shade(x,z,2.05,2.05,.5)
+  for(const x of [ATRIUM.minX,ATRIUM.maxX]) for(const z of [ATRIUM.minZ,12.6,19.4,ATRIUM.maxZ]) shade(x,z,2.05,2.05,.5)
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
   const mat=new T.MeshLambertMaterial({map:tex})
   function slab(x,z,w,d) {
     const geo = new T.PlaneGeometry(w,d)
     const p=geo.attributes.position, uv=geo.attributes.uv
-    for(let i=0;i<p.count;i++) uv.setXY(i,(x+30+p.getX(i))/60,1-(z-p.getY(i))/46)
+    for(let i=0;i<p.count;i++) uv.setXY(i,(x+FLOOR_HALF_X+p.getX(i))/FLOOR_WIDTH,1-(z-p.getY(i))/FLOOR_DEPTH_Z)
     const m = new T.Mesh(geo,mat); m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m)
   }
-  if (!level) slab(0,23,60,46)
+  if (!level) slab(0,FLOOR_DEPTH_Z/2,FLOOR_WIDTH,FLOOR_DEPTH_Z)
   else {
-    slab(0,3,60,6);slab(0,36,60,20)
+    slab(0,3,FLOOR_WIDTH,6);slab(0,36,FLOOR_WIDTH,20)
     for (const x of [-20.4,20.4]) slab(x,16,19.2,20)
   }
 }
 
-export function buildHall(scene,{bays,rails,decorate},label) {
+export function buildHall(scene,{bays,rails,decorate,siteDraw},label) {
   const {put,box,ball,build}=kit(scene)
   windows(scene,{box,ball,put})
   // Capture the same opaque, axis-aligned back we draw. A collision
   // volume can include empty space around the displays and above them.
   scene.userData.opaqueBacks=[]
-  buildSite({put,box,ball,label,face:()=>{},opaqueBack(x,y,z,w,h,d,color){
+  const siteApi={put,box,ball,label,face:()=>{},opaqueBack(x,y,z,w,h,d,color){
     box(x,y,z,w,h,d,color)
     scene.userData.opaqueBacks.push({x,y,z,w,h,d})
-  }})
+  }}
+  if(siteDraw)replaySite(siteDraw,siteApi)
+  else buildSite(siteApi)
   scene.add(lunaCrest())
   liftTower({put,box,label})
   freightTower({put,box,label})
@@ -224,9 +229,10 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   moonPalace({put,box,ball})
   liftLandings({put,box,label})
   decorate({put,box,ball,label})
-  for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
+  const [[frontLo,frontHi],[rearLo,rearHi]]=STAFF_OPENINGS
+  for(const [a,b] of [[0,frontLo],[frontHi,rearLo],[rearHi,FLOOR_DEPTH_Z]]) box(STAFF_WALL_X,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
   for(const [z,text] of [[4.7,'CREW ONLY'],[40.7,'SHIPPING   •   DOCK']]) {
-    box(-30,4.1,z,.34,1.8,3.4,ink)
+    box(STAFF_WALL_X,4.1,z,.34,1.8,3.4,ink)
     label(text,-29.8,z===4.7?3.88:3.75,z,Math.PI/2,3.35,.64,ink,milk)
     if(z===4.7) {
       box(-29.8,3.23,z,.116,.464,3.4,gold)
@@ -234,8 +240,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     }
     for(const k of [-1,1]) box(-29.82,1.7,z+1.72*k,.09,3.4,.08,gold)
   }
-  scene.background = new T.Color('#211c47')
   scene.fog=new T.FogExp2('#67507d',0.013)
+  surroundings(scene)
   const lights=scene.getObjectByName('Lights')
   lights.children[0].color.set('#fff1eb')
   lights.getObjectByName('Sun').color.set('#ffe1ac')
@@ -271,8 +277,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   for (const [l,t] of levels.entries()) {
     const y=l*STEP
     floor(scene,l,bays)
-    box(30.2,y+2.7,23,.4,5.4,46,t.dark)
-    if(l)box(-30,y+2.7,19.5,.3,5.4,39,t.dark)
+    box(FLOOR_HALF_X+.2,y+2.7,FLOOR_DEPTH_Z/2,.4,5.4,FLOOR_DEPTH_Z,t.dark)
+    if(l)box(STAFF_WALL_X,y+2.7,19.5,.3,5.4,39,t.dark)
     if(l===1){
       // Set the two wall skins back 14 cm behind the folded paper. The
       // gallery arch, the freight tower and both collision faces stay put.
@@ -286,12 +292,12 @@ export function buildHall(scene,{bays,rails,decorate},label) {
       box(.77,y+2.7,46.2,58.46,5.4,.4,t.dark)
       scene.add(moonTheatre())
     }else{
-      if(l)box(-30,y+2.7,44.2,.3,5.4,3.6,t.dark)
-      box(0,y+2.7,46.2,60,5.4,.4,t.dark)
+      if(l)box(STAFF_WALL_X,y+2.7,44.2,.3,5.4,3.6,t.dark)
+      box(0,y+2.7,FLOOR_DEPTH_Z+.2,FLOOR_WIDTH,5.4,.4,t.dark)
     }
     if (l) {
       // Balcony soffits, brass lips, toothed fascia and milk-glass bulbs.
-      for(const [x,z,w,d] of [[0,3,60,6],[0,36,60,20],[-20.4,16,19.2,20],[20.4,16,19.2,20]]) {
+      for(const [x,z,w,d] of [[0,3,FLOOR_WIDTH,6],[0,36,FLOOR_WIDTH,20],[-20.4,16,19.2,20],[20.4,16,19.2,20]]) {
         box(x,y-.24,z,w,.475,d,plum)
         box(x,y-.09,z,w+.04,.12,d+.04,gold)
         box(x,y-.45,z,w+.03,.06,d+.03,t.light)
@@ -320,7 +326,7 @@ export function buildHall(scene,{bays,rails,decorate},label) {
       }
     }
     // Lacquered pillars and the characteristically oversized capitals.
-    for(const x of [-10.8,10.8]) for(const z of [6,12.6,19.4,26]) {
+    for(const x of [ATRIUM.minX,ATRIUM.maxX]) for(const z of [ATRIUM.minZ,12.6,19.4,ATRIUM.maxZ]) {
       put('rod',x,y+2.5,z,.48,5,.48,t.main)
       for(const [off,w,h,c] of [[.23,.79,.46,t.dark],[.55,.64,.18,honey],[3.94,.54,.1,honey],[4.3,.72,.35,t.dark],[4.6,1.1,.25,t.main],[4.83,1.27,.25,honey]]) {
         // Two capitals would overhang the walking lane near head height.
@@ -336,9 +342,9 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     }
   }
   // Ceiling ribbons, altitude markers and a field of tiny warm pin lights.
-  box(0,18.65,23,61,.3,46.5,ink)
-  for(const x of [-30,30]) box(x,17.5,23,.5,3,46,ink)
-  for(const z of [0,46]) box(0,17.5,z,60,3,.2,ink)
+  box(0,18.65,FLOOR_DEPTH_Z/2,FLOOR_WIDTH+1,.3,FLOOR_DEPTH_Z+.5,ink)
+  for(const x of [-FLOOR_HALF_X,FLOOR_HALF_X]) box(x,17.5,FLOOR_DEPTH_Z/2,.5,3,FLOOR_DEPTH_Z,ink)
+  for(const z of [0,FLOOR_DEPTH_Z]) box(0,17.5,z,FLOOR_WIDTH,3,.2,ink)
   let seed=874
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   for(let i=0;i<760;i++) ball(rand()*59-29.5,18.45,rand()*45.5,.035+rand()**4*.14,i%4?'#fff5c1':'#ffa77e')

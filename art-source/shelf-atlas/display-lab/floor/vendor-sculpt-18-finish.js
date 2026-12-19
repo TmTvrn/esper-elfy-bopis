@@ -1,20 +1,8 @@
-import {Float32BufferAttribute,Matrix4} from 'three'
-import {drops} from './cast-drops.js'
 import {point,pose,pivot} from './cast-pose.js'
-
-function sole(g,level){
-  const p=g.attributes.position
-  for(let i=0;i<p.count;i++)if(p.getY(i)<level)p.setY(i,0)
-  p.needsUpdate=true
-}
+import {beadsOn,drop,finishBatch,scale,sole,tagRanges,x,y,z} from './sculpt-finish-kit.js'
 
 function dress(id,g){
-  const x=a=>new Matrix4().makeRotationX(a)
-  const y=a=>new Matrix4().makeRotationY(a)
-  const z=a=>new Matrix4().makeRotationZ(a)
-  const scale=(u,v,w)=>new Matrix4().makeScale(u,v,w)
-  const drop=(u,v,w,r,s=r,t=r*.82,a=0)=>z(a).multiply(scale(r,s,t)).setPosition(u,v,w)
-  const beads=(vertices,faces,matrices)=>drops(g,matrices,{vertices,faces,level:0,atlas:[.001,.012,1,.0058,.0031]})
+  const beads=beadsOn(g,[.001,.012,1,.0058,.0031])
   switch(id){
     case 'lintel_ajar':{
       // The stars swing with the open door. Its raised rim turns out
@@ -176,9 +164,7 @@ function dress(id,g){
 }
 
 function finishTags(id,tag){
-  const trim=(t,...pairs)=>{
-    for(let i=0;i<pairs.length;i+=2)tag.fill(t,pairs[i],pairs[i+1])
-  }
+  const trim=tagRanges(tag)
   switch(id){
     case 'lintel_ajar':
       tag.fill(20)
@@ -265,25 +251,8 @@ function finishTags(id,tag){
   }
 }
 
-export function finishVendorSculpt18(id,g,m){
-  dress(id,g)
-  const {position:p,normal:n}=g.attributes
-  const tag=new Float32Array(p.count)
-  const [red,green,blue]=finishTags(id,tag)
-  const color=new Float32BufferAttribute(new Float32Array(p.count*3),3)
-  for(let i=0;i<p.count;i++){
-    const k=.72+.64*Math.max(0,n.getY(i)-.47*n.getX(i)+.31*n.getZ(i))
-    color.setXYZ(i,red*k,green*k,blue*k)
-  }
-  g.setAttribute('color',color)
-  g.setAttribute('finish',new Float32BufferAttribute(tag,1))
-  m.vertexColors=true
-  m.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute float finish; varying float shine;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      shine=finish;
-    `)
-    shader.fragmentShader='varying float shine;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+// Per-batch branches of the shared finish in sculpt-finish-kit.js.
+const glsl=`
       vec3 sight=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);
       vec3 ray=reflect(-sight,nonPerturbedNormal);
       float key=pow(max(0.,dot(nonPerturbedNormal,normalize(vec3(-.36,.5,.79)))),23.);
@@ -358,6 +327,8 @@ export function finishVendorSculpt18(id,g,m){
       float peak=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
       if(peak>.79)outgoingLight*=(.79+.185*(1.-exp(-5.4*(peak-.79))))/peak;
       #include <opaque_fragment>
-    `)
-  }
+    `
+
+export function finishVendorSculpt18(id,g,m){
+  finishBatch(id,g,m,{key:'vendor-sculpt-18',dress,tags:finishTags,glsl})
 }

@@ -3,6 +3,7 @@
 import {CanvasTexture,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {batch} from './toy-workshop.js'
 import {base,controls,deck,kits} from './firstcrack-feature.js'
+import {faceUrl} from './face-url.js'
 
 const W=1664,H=960
 const covers=kits.map((p,i)=>[6+416*i,6,404,Math.round(404*p.h/p.w)])
@@ -145,7 +146,7 @@ export function printRun(embedded,onReady){
   const images=kits.map(()=>({}))
   Promise.all(plates.map(async({i,key,kind},n)=>{
     const img=new Image()
-    img.src=embedded?.[n]??new URL('../studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[n]??faceUrl(key,kind)
     try{await img.decode()}catch{return}
     images[i][kind]=img
   })).then(()=>{

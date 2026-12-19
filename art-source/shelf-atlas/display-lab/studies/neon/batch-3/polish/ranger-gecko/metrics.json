@@ -81,5 +81,7 @@
     "  3456 triangles, 5212 positions, 5212 normals, 5212 UV0",
     "  Mesh-local XYZ [-0.5, 0, -0.362971] to [0.5, 0.948713, 0.362971], size [1, 0.948713, 0.725943]",
     "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
-  ]
+  ],
+  "removed_in": "claude/clean-weight",
+  "removed_note": "ranger_gecko_b3_v2.glb was superseded by ../ranger-gecko-v3/ranger_gecko_b3_v3.glb and removed from the tree. The .blend source stays here; the GLB remains in Git history at a69c61e3d4d0cbdf23dd22f4a8fd2938462fd816."
 }

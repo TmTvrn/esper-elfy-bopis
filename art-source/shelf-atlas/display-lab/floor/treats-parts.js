@@ -7,7 +7,7 @@ import {
 import {part} from './wonder.js'
 
 export const {PI,cos,sin}=Math
-export const brass=0xec9b36,light=0xffda6f,custard=0xfff0cd,ink=0x211438,berry=0xae2859
+export const brass=0xec9b36,light=0xffda6f,custard=0xfff0cd,ink=0x211438
 export const green=0x11413b,gold=0xffb338,mango=0xf98926,aqua=0x1ccdb3
 const cube=new BoxGeometry(),post=new CylinderGeometry(1,1,1,20)
 const pip=new SphereGeometry(1,6,4),thin=new CylinderGeometry(1,1,1,8)

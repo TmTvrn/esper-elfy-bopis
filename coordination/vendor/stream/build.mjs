@@ -7,6 +7,7 @@ import {constants,zstdCompressSync,zstdDecompressSync} from 'node:zlib'
 import {approved,studyPath} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 import {stageFile} from '../../../art-source/shelf-atlas/display-lab/floor/jawbox-site.js'
 import {optimize} from './model.mjs'
+import {isLfsPointer} from '../../../tools/lfs-pointer.mjs'
 
 const repo=resolve(import.meta.dirname,'../../..')
 const lab=join(repo,'art-source/shelf-atlas/display-lab')
@@ -44,7 +45,7 @@ export function build(destination,files,{http=false}={}){
     }catch(e){
       if(e.code!=='ENOENT')throw e
     }
-    if(!master||master.toString('ascii',0,42).startsWith('version https://git-lfs.github.com/spec/')){
+    if(!master||isLfsPointer(master)){
       skipped.push(rel)
       continue
     }

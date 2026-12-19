@@ -234,6 +234,8 @@
     "blender_scene": "jawbox_theater.blend",
     "animated_glb": "jawbox_theater.glb",
     "closed_glb": "jawbox_theater_closed.glb",
-    "open_glb": "jawbox_theater_open.glb"
+    "open_glb": "jawbox_theater_open.glb",
+    "removed_in": "claude/clean-weight",
+    "removed_note": "Round-1 animated_glb, closed_glb and open_glb were superseded by round-2/jawbox-theater/jawbox_theater_r2.glb and removed from the tree. They remain in Git history at a69c61e3d4d0cbdf23dd22f4a8fd2938462fd816."
   }
 }

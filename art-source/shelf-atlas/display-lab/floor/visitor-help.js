@@ -74,11 +74,13 @@ export function visitorHelp(browse,bus,cameras){
       if(!e.repeat)show(panel.hidden)
       return
     }
-    if(panel.hidden)return
+    if(panel.hidden||e.key==='Shift')return
+    // Keys pressed while help is open belong to help, not to the floor.
+    e.stopPropagation()
     if(e.code==='PageUp'||e.code==='PageDown'){
       e.preventDefault()
       panel.scrollTop+=(e.code==='PageUp'?-1:1)*panel.clientHeight*.75
-    }else if(e.key!=='Shift')show(false)
+    }else show(false)
   },true)
   // The regular shortcut strip has its own keycaps. Leave the last
   // text node empty until a ride or a lift needs instructions.

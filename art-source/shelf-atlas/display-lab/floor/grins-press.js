@@ -1,11 +1,12 @@
 // Four measured samples on Cabinet 13. The clear PET is separate from
 // the die, the inset paper and the raised foil details of each edition.
 import {CylinderGeometry,ExtrudeGeometry,Group,Mesh,MeshBasicMaterial,MeshPhongMaterial,
-  PlaneGeometry,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader} from 'three'
+  PlaneGeometry,Shape,ShapeGeometry} from 'three'
 import {bake,part} from './wonder.js'
 import {box,disc,panel,post,rounded} from './gearbench-parts.js'
 import {emblem,hanger,sheet} from './grins-dies.js'
 import {film,inset,line,polygon} from './grins-pet.js'
+import {loadInk} from './print-ink.js'
 
 const ink=0x1e0f2d,cream=0xffe7bc,brass=0xad6634,grape=0x65195f
 const metal=new MeshPhongMaterial({vertexColors:true,shininess:42,specular:0x493643})
@@ -14,16 +15,7 @@ let print
 function tag(rect,w,h){
   if(!print){
     print=new MeshBasicMaterial({alphaTest:.42})
-    if(typeof document!=='undefined'){
-      print.visible=false
-      const src=new URL('../prints/vendors/grins-fit.webp',import.meta.url)
-      new TextureLoader().load(src.href,map=>{
-        map.colorSpace=SRGBColorSpace
-        map.anisotropy=8
-        print.map=map
-        print.visible=print.needsUpdate=true
-      })
-    }
+    loadInk(print,new URL('../prints/vendors/grins-fit.webp',import.meta.url).href)
   }
   const [x,y,W,H]=rect,geometry=new PlaneGeometry(w,h)
   const {uv}=geometry.attributes

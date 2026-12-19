@@ -22,11 +22,6 @@ function enamel(shape, depth, round = 0.024) {
     bevelSize: round, bevelThickness: round }).translate(0, 0, -depth / 2)
 }
 
-function curve(points, r, segments = 18) {
-  const path = new CatmullRomCurve3(points.map(([x,y,z]) => new Vector3(x,y,z)))
-  return new TubeGeometry(path, segments, r, 6, false)
-}
-
 function shell(g) {
   const rim = [[-2.73,0.43],[-2.59,1.06],[-2.745,1.9],[-2.35,2.5],[-2.28,3.42],
     [-1.25,3.57],[-0.23,4.26],[0.54,3.85],[1.53,3.94],[1.98,3.25],

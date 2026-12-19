@@ -13,10 +13,13 @@ function sample(p){
 // A small bounded pool leaves room for stock photos and the rest of the
 // shop. Finish the queue even if the camera never moves. Screenshots and
 // inspection can keep awaiting a single promise for the complete store.
-export async function studyQueue(groups,byModel,camera,install,paint){
+// A deep-linked `first` model always loads ahead of the camera's choice.
+export async function studyQueue(groups,byModel,camera,install,paint,first){
   const queue=groups.map(ids=>({
-    ids,places:ids.flatMap(id=>(byModel.get(id)??[]).map(sample)),rank:0
+    ids,places:ids.flatMap(id=>(byModel.get(id)??[]).map(sample)),rank:0,
+    pinned:ids.includes(first)
   }))
+  queue.sort((a,b)=>b.pinned-a.pinned)
   const eye=new Vector3(),frustum=new Frustum()
   const clip=new Matrix4(),last=new Matrix4()
   let positioned=false
@@ -38,7 +41,7 @@ export async function studyQueue(groups,byModel,camera,install,paint){
     last.copy(clip)
     eye.setFromMatrixPosition(view.matrixWorld)
     frustum.setFromProjectionMatrix(clip)
-    for(const job of queue)job.rank=Math.max(...job.places.map(priority))
+    for(const job of queue)job.rank=job.pinned?Infinity:Math.max(...job.places.map(priority))
     queue.sort((a,b)=>b.rank-a.rank)
   }
   order()

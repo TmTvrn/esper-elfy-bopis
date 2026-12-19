@@ -3,6 +3,7 @@
 import {
   BoxGeometry,CanvasTexture,CircleGeometry,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,PlaneGeometry,SRGBColorSpace
 } from 'three'
+import {faceUrl} from './face-url.js'
 
 const cell=384,H=640,ink='#112d32',cream='#fff2c1'
 const extra={'juanitos-furrow':'mark','noahs-ark-terrace':'mark','garden-eden':'face-2'}
@@ -100,7 +101,7 @@ function paint(kits,W){
   mat.map.anisotropy=4
   async function load(job,plate){
     const img=new Image()
-    img.src=new URL('../studies/claude/vendor-production/derivatives/game/faces/'+job+'/'+plate+'-512.webp',import.meta.url).href
+    img.src=faceUrl(job,plate)
     return img.decode().then(()=>img,()=>null)
   }
   Promise.all(kits.map(async({folder,id},i)=>{

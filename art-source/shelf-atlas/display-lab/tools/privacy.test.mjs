@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict'
-import { registerHooks } from 'node:module'
+import { hookThree } from './three-loader.mjs'
 import test from 'node:test'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { buildFloor } from '../floor/plan.js'
 
-const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
-const hook=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
+const hook=hookThree()
 const { Scene, Box3, Vector3, Raycaster }=await import('three')
 const { addPrivacy }=await import('../floor/privacy.js')
 hook.deregister()

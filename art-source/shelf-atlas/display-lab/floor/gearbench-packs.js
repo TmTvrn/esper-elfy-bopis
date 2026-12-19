@@ -2,25 +2,17 @@
 // front row first, including its handle, inset tray and window film.
 import {
   BoxGeometry,BufferGeometry,CylinderGeometry,Float32BufferAttribute,Group,InstancedMesh,Matrix4,
-  Mesh,MeshBasicMaterial,MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader
+  Mesh,MeshBasicMaterial,MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry
 } from 'three'
 import {aperture,kits,panels,traffic} from './gearbench-feature.js'
 import {box,merge,panel,rounded,ink,iron,honey} from './gearbench-parts.js'
 import {mechanic} from './gearbench-van.js'
+import {loadInk} from './print-ink.js'
 
 const {PI}=Math
 function inkLayer(){
   const material=new MeshBasicMaterial({alphaTest:.4})
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/gearbench.webp',import.meta.url)
-    material.visible=false
-    new TextureLoader().load(url.href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=8
-      material.map=t
-      material.visible=material.needsUpdate=true
-    })
-  }
+  loadInk(material,new URL('../prints/vendors/gearbench.webp',import.meta.url).href)
   return material
 }
 function uv([x,y,w,h],u,v){

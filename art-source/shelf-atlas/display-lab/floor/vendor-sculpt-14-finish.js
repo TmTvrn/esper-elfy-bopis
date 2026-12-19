@@ -1,6 +1,7 @@
-import {Float32BufferAttribute,Matrix4,OctahedronGeometry,Quaternion,Vector3} from 'three'
+import {Matrix4,OctahedronGeometry,Quaternion,Vector3} from 'three'
 import {drops} from './cast-drops.js'
 import {point,pose,pivot} from './cast-pose.js'
+import {finishBatch,tagRanges,x,y,z} from './sculpt-finish-kit.js'
 
 // A spark jumps from each of the fourteen copper teeth to a second,
 // jagged line above the comb. Build short, overlapping glass links so
@@ -32,9 +33,6 @@ function chargeCombs(g){
 }
 
 function dress(id,g){
-  const x=a=>new Matrix4().makeRotationX(a)
-  const y=a=>new Matrix4().makeRotationY(a)
-  const z=a=>new Matrix4().makeRotationZ(a)
   const stud=(u,v,w,r,h=r,d=r)=>new Matrix4().makeScale(r,h,d).setPosition(u,v,w)
   const atlas=[.001,.012,1,.008,.009]
   switch(id){
@@ -147,9 +145,7 @@ function dress(id,g){
 // All ranges follow complete material islands. The same opaque mesh
 // carries the carved parts, luminous marks and reflective enamel.
 function paint(id,tag){
-  const trim=(value,...ranges)=>{
-    for(let k=0;k<ranges.length;k+=2)tag.fill(value,ranges[k],ranges[k+1])
-  }
+  const trim=tagRanges(tag)
   switch(id){
     case 'dispensary_kiosk':
       tag.fill(2)
@@ -223,25 +219,8 @@ function paint(id,tag){
   }
 }
 
-export function finishVendorSculpt14(id,g,m){
-  dress(id,g)
-  const {position:p,normal:n}=g.attributes
-  const tag=new Float32Array(p.count)
-  const [red,green,blue]=paint(id,tag)
-  const color=new Float32BufferAttribute(new Float32Array(p.count*3),3)
-  for(let i=0;i<p.count;i++){
-    const k=.754+.61*Math.max(0,n.getY(i)-.46*n.getX(i)+.28*n.getZ(i))
-    color.setXYZ(i,red*k,green*k,blue*k)
-  }
-  g.setAttribute('color',color)
-  g.setAttribute('finish',new Float32BufferAttribute(tag,1))
-  m.vertexColors=true
-  m.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute float finish; varying float shine;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      shine=finish;
-    `)
-    shader.fragmentShader='varying float shine;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+// Per-batch branches of the shared finish in sculpt-finish-kit.js.
+const glsl=`
       vec3 sight=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);
       vec3 ray=reflect(-sight,nonPerturbedNormal);
       float key=pow(max(0.,dot(nonPerturbedNormal,normalize(vec3(-.36,.49,.83)))),25.);
@@ -308,6 +287,8 @@ export function finishVendorSculpt14(id,g,m){
       float peak=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
       if(peak>.79)outgoingLight*=(.79+.185*(1.-exp(-5.4*(peak-.79))))/peak;
       #include <opaque_fragment>
-    `)
-  }
+    `
+
+export function finishVendorSculpt14(id,g,m){
+  finishBatch(id,g,m,{key:'vendor-sculpt-14',dress,tags:paint,glsl,shade:[.754,.61,.46,.28]})
 }

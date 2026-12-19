@@ -161,7 +161,7 @@ export function pondSample({bus,reduced}){
   return {exhibit,racer,push,pose}
 }
 
-export default function launch({scene,track,shop,bus,reduced}){
+export default function boatyardLive({scene,track,shop,bus,reduced}){
   const root=new Group()
   root.name='Splashworks • The boatyard'
   root.position.set(tideBank.x,0,tideBank.z)

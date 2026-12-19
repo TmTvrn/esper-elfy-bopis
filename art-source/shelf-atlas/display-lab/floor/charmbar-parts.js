@@ -2,7 +2,7 @@ import {MeshPhongMaterial,TorusGeometry} from 'three'
 import {part} from './wonder.js'
 import {ball,box,pipe,smooth} from './toy-workshop.js'
 export const wine=0x571533,plum=0x371333,night=0x130c34,slate=0x1c2139
-export const gold=0xffb323,brass=0xcd6e17,ivory=0xffedbf,cream=0xffdda3
+export const gold=0xffb323,brass=0xcd6e17,ivory=0xffedbf
 export const steel=0x8595ac,chrome=0xd8eeff,white=0xffffff
 export const lemon=0xc8f910,rose=0xff4f93,berry=0xd3005e,lilac=0xb478ff
 export const blue=0x153dae,cyan=0x43efdf,teal=0x075760,red=0xfc093e

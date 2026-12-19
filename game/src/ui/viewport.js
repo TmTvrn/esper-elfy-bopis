@@ -2,12 +2,12 @@
 
 const MAX_PIXEL_RATIO = 2;
 
-export function fitToWindow(renderer, cameras) {
+export function fitToWindow(renderer, cameras, maxPixelRatio = MAX_PIXEL_RATIO) {
   const fit = () => {
     const width = window.innerWidth;
     const height = window.innerHeight;
     if (!width || !height) return;
-    renderer.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
+    renderer.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
     renderer.setSize(width, height, false);
     cameras.resize(width / height);
   };

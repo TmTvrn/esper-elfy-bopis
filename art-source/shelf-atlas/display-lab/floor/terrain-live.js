@@ -217,7 +217,7 @@ function flag(g,s){
   for(const y of [.021,.165])part(g,drum,gold,0,y,0,.036,.028,.036)
 }
 
-export default function motion(ctx){
+export default function terrainLive(ctx){
   const {scene,track,player,reduced}=ctx
   const group=new Group(),paint=new MeshPhongMaterial({vertexColors:true,shininess:12})
   group.name='Archways • The fork in the trail'

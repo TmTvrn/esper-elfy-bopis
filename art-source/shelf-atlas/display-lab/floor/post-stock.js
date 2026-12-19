@@ -20,15 +20,19 @@ export const assortment=[
 }))
 
 export const rows=[.8,1.053]
-const slots=[]
+// Price tickets on the shelf lip, shared by the printed strip and picking.
+export const ticket={front:.289,offset:-.016,w:.14,height:.024}
+const slots=[],label=base=>({front:ticket.front,h:base+ticket.offset,w:ticket.w,height:ticket.height})
 for(const item of assortment){
   const {id,tile}=item
   if(tile<8){
     const u=.342+((tile%4)-1.5)*.159,base=rows[tile<4?1:0]
-    slots.push({id,u,base,w:.157,h:base+.093,height:.225})
+    slots.push({id,u,base,w:.157,h:base+.103,height:.206,ticket:label(base)})
   }else{
-    for(const base of rows)slots.push({id,u:-.342+(tile-9)*.208,base,w:.207,h:base+.09,height:.222})
+    for(const base of rows)slots.push({id,u:-.342+(tile-9)*.208,base,w:.207,h:base+.102,height:.204,ticket:label(base)})
   }
 }
-export const starPost={...cooler,reach:2.12,front:.25,slots}
+// One brass rail spans each shelf lip and hides the stock behind it.
+const rails=rows.map(base=>({front:ticket.front,u:0,w:1.38,h:base-.015,height:.032}))
+export const starPost={...cooler,reach:2.12,front:.25,strict:true,rails,slots}
 export const shelfStudy={from:[-9.694,1.132,cooler.z-.152],to:[-10.28,1.025,cooler.z-.295]}

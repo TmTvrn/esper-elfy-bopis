@@ -2,7 +2,7 @@
 // below this file reaches out for its own dependencies.
 
 import { layout } from '../data/layout/index.js';
-import { FixedLoop } from './app/loop.js';
+import { FixedLoop } from './core/loop.js';
 import { EventBus } from './core/events.js';
 import { CollisionWorld } from './game/collision-world.js';
 import { PlayerState } from './game/player-state.js';
@@ -35,7 +35,7 @@ import { buildWorld } from './world/build-world.js';
 // Supply a floor and its game systems at the entry point. The production build
 // only imports the standard layout, renderer and order.
 export async function runGame({ createRenderer, world = buildWorld(layout), job = flashfold,
-  otherArt, setup, views = layout.views, colorBrowse = false }) {
+  otherArt, setup, views = layout.views, colorBrowse = false, maxPixelRatio }) {
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('view');
   if (!canvas) throw new Error('Missing #view canvas.');
@@ -52,108 +52,130 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   }
 
   // The world: data first, then something to draw it with.
-  const { renderer, backendName, dispose: disposeRenderer } = await createRenderer(canvas, {
-    forceWebGL: rendererParam === 'webgl',
-    onDeviceLost: () => startError(new Error('Graphics device was lost. Reload to continue.')),
-  });
-  const scene = createWorldScene(world);
-
-  // The player and the cameras.
-  const spawn = world.spawn ?? layout.player;
-  const player = new PlayerState(spawn);
-  const playerView = new PlayerView(layout.palette.player);
-  scene.add(playerView.object);
-  const overview = makeOverviewCamera(layout.overview);
-  const shotName = query.get('shot');
-  const fixed = shotName === 'overview' ? overview : makeShotCamera(views, shotName);
-  if (shotName && !fixed) console.warn(`Unknown shot "${shotName}".`);
-  const cameras = new CameraDirector({ eyes: playerView.camera, overview, fixed });
-  cleanups.push(fitToWindow(renderer, cameras));
-
-  // Input and on-screen text.
-  const keyboard = new Keyboard(window, BINDINGS, bus);
-  const pointerLook = new PointerLook(canvas, bus);
-  const controls = new Controls(keyboard, pointerLook);
-  const hud = document.getElementById('hud');
-  const start = document.getElementById('start');
-  const baseline = new CollisionWorld(world.solids);
-  const movement = new MovementSystem({ player, controls, collision: baseline, bus });
-  movement.onMove = world.onMove;
-  const loop = new FixedLoop().add(movement);
-  if (fixed) {
-    if ((lookParam ?? (colorBrowse ? 'color' : 'gray')) === 'color') createStoreLook(scene)(true);
-    pointerLook.enabled = false;
-    if (start) start.hidden = true;
-    if (hud) hud.hidden = false;
-  } else {
-    const artEl = document.querySelector('.hero img');
-    await Promise.allSettled([artEl?.decode?.(), otherArt?.decode?.()]);
-    const art = artEl?.naturalWidth > 0 ? artEl : null;
-    const safeOtherArt = otherArt ? (otherArt.naturalWidth > 0 ? otherArt : null) : undefined;
-    const audio = createScanAudio();
-    let muted = false;
-    cleanups.push(bus.on('action', name => {
-      if (name !== 'mute' || !controls.active) return;
-      muted = !muted;
-      audio.setMuted(muted);
-      bus.emit('audio:muted', muted);
-    }));
-    cleanups.push(bus.on('sound', id => audio.play(id)));
-    cleanups.push(() => audio.dispose());
-
-    const applyLook = createStoreLook(scene);
-    let color = false;
-    cleanups.push(bus.on('action', action => {
-      if (action === 'toggleColor') applyLook(color = !color);
-    }));
-    // Each collision grid owns its query stamps. Keep exploration and fixed shots unchanged.
-    const solids = [...world.solids, job.display].map(s => ({ ...s }));
-    const collision = new CollisionWorld(solids);
-    const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job,
-      canScan: () => cameras.active === cameras.eyes });
-    const shiftView = new ShiftView({ scene, shift, bus, art, otherArt: safeOtherArt });
-    const ticket = new OrderHud({ shift, cameras, bus });
-    const startScreen = new StartScreen(start, pointerLook, bus, audio);
-    cleanups.push(() => shiftView.dispose(), () => ticket.dispose(), () => startScreen.dispose());
-    cleanups.push(bus.on('start', ({ mode, practice }) => {
-      Object.assign(player, new PlayerState(spawn));
-      cameras.active = playerView.camera;
-      color = mode === 'order' || colorBrowse;
-      applyLook(color);
-      movement.collision = mode === 'order' ? collision : baseline;
-      if (hud) hud.hidden = mode === 'order';
-      if (mode === 'order') shift.start(practice);
-      else shift.active = false;
-    }));
-    loop.add(shift, shiftView, ticket);
-  }
-
-  setup?.({ renderer, scene, world, player, cameras, controls, bus, loop });
-  // The systems, in the order they run each step and each frame.
-  const stopwatch = new Stopwatch();
-  const areas = new AreaSystem({ player, zoneMap: new ZoneMap(world.zones), bus });
-  loop.add(
-    new StopwatchSystem({ stopwatch, bus }),
-    areas,
-    new RenderSystem({ renderer, scene, cameras, player, playerView, bus }),
-    new HudSystem({ hud: new Hud(hud), player, areas, stopwatch, backendName, pointerLook }),
-  );
-  renderer.setAnimationLoop((now) => {
-    if (!start || start.hidden) loop.tick(now);
-    else loop.reset();
-  });
-
-  const s = world.stats;
-  console.log(`Gray box built on ${backendName}: ${s.departments} departments, ${s.fixtures} fixture boxes, ${s.products} product boxes, ${s.solids} solids.`);
-  // For scripted checks from the browser console.
-  window.bopis = { layout, world, scene, player, controls, cameras, renderer, bus, loop };
-
-  return function dispose() {
-    renderer.setAnimationLoop(null);
+  let renderer, backendName, disposeRenderer, pointerLook;
+  const dispose = () => {
+    renderer?.setAnimationLoop?.(null);
     for (const fn of cleanups) fn?.();
     cleanups.length = 0;
     disposeRenderer?.();
   };
+  ({ renderer, backendName, dispose: disposeRenderer } = await createRenderer(canvas, {
+    forceWebGL: rendererParam === 'webgl',
+    onDeviceLost: () => {
+      renderer?.setAnimationLoop?.(null);
+      if (pointerLook) {
+        pointerLook.enabled = false;
+        pointerLook.release();
+      }
+      startError(new Error('Graphics device was lost. Reload to continue.'));
+    },
+  }));
+  try {
+    const scene = createWorldScene(world);
+
+    // The player and the cameras.
+    const spawn = world.spawn ?? layout.player;
+    const player = new PlayerState(spawn);
+    const playerView = new PlayerView(layout.palette.player);
+    scene.add(playerView.object);
+    const overview = makeOverviewCamera(layout.overview);
+    const shotName = query.get('shot');
+    const fixed = shotName === 'overview' ? overview : makeShotCamera(views, shotName);
+    if (shotName && !fixed) console.warn(`Unknown shot "${shotName}".`);
+    const cameras = new CameraDirector({ eyes: playerView.camera, overview, fixed });
+    cleanups.push(fitToWindow(renderer, cameras, maxPixelRatio));
+
+    // Input and on-screen text.
+    const keyboard = new Keyboard(window, BINDINGS, bus);
+    pointerLook = new PointerLook(canvas, bus);
+    const controls = new Controls(keyboard, pointerLook);
+    const hud = document.getElementById('hud');
+    const start = document.getElementById('start');
+    const baseline = new CollisionWorld(world.solids);
+    const movement = new MovementSystem({ player, controls, collision: baseline, bus });
+    movement.onMove = world.onMove;
+    const loop = new FixedLoop().add(movement);
+    if (fixed) {
+      if ((lookParam ?? (colorBrowse ? 'color' : 'gray')) === 'color') createStoreLook(scene)(true);
+      pointerLook.enabled = false;
+      if (start) start.hidden = true;
+      if (hud) hud.hidden = false;
+    } else {
+      const artEl = document.querySelector('.hero img');
+      await Promise.allSettled([artEl?.decode?.(), otherArt?.decode?.()]);
+      const art = artEl?.naturalWidth > 0 ? artEl : null;
+      const safeOtherArt = otherArt ? (otherArt.naturalWidth > 0 ? otherArt : null) : undefined;
+      const audio = createScanAudio();
+      let muted = false;
+      cleanups.push(bus.on('action', name => {
+        if (name !== 'mute' || !controls.active) return;
+        muted = !muted;
+        audio.setMuted(muted);
+        bus.emit('audio:muted', muted);
+      }));
+      cleanups.push(bus.on('sound', id => audio.play(id)));
+      cleanups.push(() => audio.dispose());
+
+      const applyLook = createStoreLook(scene);
+      let color = false;
+      cleanups.push(bus.on('action', action => {
+        if (action === 'toggleColor') applyLook(color = !color);
+      }));
+      // Each collision grid owns its query stamps. Keep exploration and fixed shots unchanged.
+      const solids = [...world.solids, job.display].map(s => ({ ...s }));
+      const collision = new CollisionWorld(solids);
+      const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job,
+        canScan: () => cameras.active === cameras.eyes });
+      let shiftView = null;
+      const ensureShiftView = () => {
+        if (!shiftView) shiftView = new ShiftView({ scene, shift, bus, art, otherArt: safeOtherArt });
+        return shiftView;
+      };
+      const shiftViewSlot = { frame() { shiftView?.frame(); } };
+      const ticket = new OrderHud({ shift, cameras, bus });
+      const startScreen = new StartScreen(start, pointerLook, bus, audio);
+      cleanups.push(() => shiftView?.dispose(), () => ticket.dispose(), () => startScreen.dispose());
+      cleanups.push(bus.on('start', ({ mode, practice }) => {
+        Object.assign(player, new PlayerState(spawn));
+        cameras.active = playerView.camera;
+        color = mode === 'order' || colorBrowse;
+        applyLook(color);
+        movement.collision = mode === 'order' ? collision : baseline;
+        if (hud) hud.hidden = mode === 'order';
+        if (mode === 'order') {
+          ensureShiftView();
+          shift.start(practice);
+        } else {
+          shift.active = false;
+        }
+      }));
+      loop.add(shift, shiftViewSlot, ticket);
+    }
+
+    setup?.({ renderer, scene, world, player, cameras, controls, bus, loop });
+    // The systems, in the order they run each step and each frame.
+    const stopwatch = new Stopwatch();
+    const areas = new AreaSystem({ player, zoneMap: new ZoneMap(world.zones), bus });
+    loop.add(
+      new StopwatchSystem({ stopwatch, bus }),
+      areas,
+      new RenderSystem({ renderer, scene, cameras, player, playerView, bus }),
+      new HudSystem({ hud: new Hud(hud), player, areas, stopwatch, backendName, pointerLook }),
+    );
+    renderer.setAnimationLoop((now) => {
+      if (!start || start.hidden) loop.tick(now);
+      else loop.reset();
+    });
+
+    const s = world.stats;
+    console.log(`Gray box built on ${backendName}: ${s.departments} departments, ${s.fixtures} fixture boxes, ${s.products} product boxes, ${s.solids} solids.`);
+    // For scripted checks from the browser console.
+    window.bopis = { layout, world, scene, player, controls, cameras, renderer, bus, loop };
+    return dispose;
+  } catch (error) {
+    dispose();
+    throw error;
+  }
 }
 
 export function startError(error) {

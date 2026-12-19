@@ -41,7 +41,7 @@ export const sitePlaces={
 export const stops=Object.values(sitePlaces)
 const noop=()=>{}
 export function buildSite(overrides) {
-  const api={box:noop,put:noop,ball:noop,logo:noop,figure:noop,label:noop,art:noop,solid:noop,prop:noop,...overrides}
+  const api={box:noop,put:noop,ball:noop,logo:noop,figure:noop,label:noop,art:noop,face:noop,solid:noop,prop:noop,...overrides}
   staff(api)
   gallery(api)
   holding(api)
@@ -63,6 +63,25 @@ export function buildSite(overrides) {
   addTabletop(api)
   addMarbles(api)
   addBubbles(api)
+}
+
+export function recordSite(overrides) {
+  const ops=[]
+  buildSite({
+    ...overrides,
+    put:(...args)=>ops.push(['put',args]),
+    box:(...args)=>ops.push(['box',args]),
+    ball:(...args)=>ops.push(['ball',args]),
+    label:(...args)=>ops.push(['label',args]),
+    opaqueBack:(...args)=>ops.push(['opaqueBack',args]),
+  })
+  return ops
+}
+
+export function replaySite(ops,overrides) {
+  const api={box:noop,put:noop,ball:noop,label:noop,...overrides}
+  if(!api.opaqueBack)api.opaqueBack=api.box
+  for(const [op,args] of ops)api[op](...args)
 }
 
 // Two gallery floors share the dock's footprint. The freight tower fills

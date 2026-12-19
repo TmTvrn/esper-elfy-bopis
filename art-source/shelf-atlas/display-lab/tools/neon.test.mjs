@@ -6,8 +6,14 @@ import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 import {cabinetWall} from '../floor/cabinet-wall.js'
+import {isLfsPointer,isLfsPointerFile,parseLfsPointer} from '../../../../tools/lfs-pointer.mjs'
 
 import {cabinetCasts,cabinetPair,batch2,batch3,gallery,approved,polished} from '../floor/cabinet-casts.js'
+
+// A Git LFS pointer is a short text file. Hydrated files are compared byte for byte.
+const hydrateHint=name=>'Git LFS pointer for '+name+'. Run git lfs pull --include="art-source/shelf-atlas/display-lab/studies/neon/**/*.glb" to check the mesh.'
+// Reads at most 1 KiB, so hydrated GLBs are only read in full by the checks themselves.
+const glbIsPointer=name=>isLfsPointerFile(new URL('../studies/neon/'+name+'.glb',import.meta.url))
 
 test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
   // Editing a Gallery path must not silently swap in an unreviewed default.
@@ -17,7 +23,11 @@ test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
     const file=approved[model]
     assert.equal(glb_relpath,'art-source/shelf-atlas/display-lab/studies/neon/'+file)
     const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
-    assert.equal(createHash('sha256').update(bytes).digest('hex'),git_lfs.lfs_oid_sha256,model)
+    // An unhydrated checkout still proves identity through the pointer's oid (M05).
+    const pointer=parseLfsPointer(bytes)
+    if(isLfsPointer(bytes))assert.ok(pointer,'malformed Git LFS pointer for '+model)
+    const oid=pointer?pointer.oid:createHash('sha256').update(bytes).digest('hex')
+    assert.equal(oid,git_lfs.lfs_oid_sha256,model)
   }
 })
 
@@ -135,6 +145,11 @@ function intersections(triangles){
 
 const {accents}=buildFloor()
 for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two placements and self-contained PBR maps',t=>{
+  // Mesh checks need the real bytes. Skip with a visible reason when unhydrated (M05).
+  // A round-3 normal fix is compared with its round-2 source, so both must be hydrated.
+  const source2=name.startsWith('round-3/normal-recess-check/')?studies.find(([path,model])=>path.startsWith('round-2/')&&model===id)[0]:null
+  const missing=[name,source2].filter(n=>n&&glbIsPointer(n))
+  if(missing.length)return t.skip(hydrateHint(missing.join(', ')))
   const {doc,bytes,pos,uv,normals,indices}=read(name)
   const revised=name.startsWith('round-')
   const study=name.startsWith('round-3/hero-zero-crossing-fix/')?'neon-round-3':'neon-round-2'
@@ -152,7 +167,7 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
   if(name.startsWith('round-3/normal-recess-check/')){
     // A normal split can renumber vertices but every painted triangle
     // should still have exactly the same footprint on the surface.
-    const source=read(studies.find(([path,model])=>path.startsWith('round-2/')&&model===id)[0])
+    const source=read(source2)
     for(const key of ['POSITION','TEXCOORD_0']){
       const fixed=key==='POSITION'?pos:uv,old=key==='POSITION'?source.pos:source.uv
       assert.deepEqual(indices.map(i=>fixed[i]),source.indices.map(i=>old[i]),key)
@@ -226,6 +241,8 @@ test('the zero-crossing pair stays inside the existing Split Grins carton fit',t
     }
   })
   assert.equal(slots.size,2)
+  const missing=[...slots.keys()].flatMap(id=>[cabinetCasts.neon3[id],cabinetCasts.zero[id]]).map(f=>f.slice(0,-4)).filter(glbIsPointer)
+  if(missing.length)return t.skip(hydrateHint(missing.join(', ')))
   for(const [id,{size,yaw,depth}] of slots){
     const c=Math.cos(yaw),s=Math.sin(yaw)
     function bounds(pair){

@@ -21,13 +21,18 @@ export default function pondPals({scene,track,shop}){
   for(const p of pondEditions){
     const fixtures=pondTrays.filter(slot=>slot.id===p.id)
     if(p.portrait){
+      const mat=new MeshBasicMaterial()
       const texture=typeof document==='undefined'?null:new TextureLoader().load(
-        new URL('../casting/refs/'+p.model+'.jpg',import.meta.url).href)
+        new URL('../casting/refs/'+p.model+'.jpg',import.meta.url).href,
+        undefined,
+        undefined,
+        ()=>{mat.map=null;mat.color.set(p.foil);mat.needsUpdate=true})
       if(texture){
         texture.colorSpace=SRGBColorSpace
         texture.anisotropy=4
-      }
-      const portraits=new InstancedMesh(paper,new MeshBasicMaterial({map:texture}),fixtures.length)
+        mat.map=texture
+      }else mat.color.set(p.foil)
+      const portraits=new InstancedMesh(paper,mat,fixtures.length)
       portraits.name=p.name+' • Gallery card'
       fixtures.forEach(({u,hand},i)=>portraits.setMatrixAt(i,new Matrix4().makeTranslation(u+hand*.21,1.183,1.47)))
       root.add(portraits)

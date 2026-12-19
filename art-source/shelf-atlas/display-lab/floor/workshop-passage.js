@@ -1,12 +1,13 @@
 // Station level. The long return points from Science toward the free end
 // of Bubbleworks. Keep the shorter side open to the Deep Glow bypass.
-import {Group,Mesh,MeshBasicMaterial,PlaneGeometry,SRGBColorSpace,TextureLoader} from 'three'
+import {Group,Mesh,MeshBasicMaterial,PlaneGeometry} from 'three'
 import {bake} from './wonder.js'
 import {beam,box,merge,panel} from './gearbench-parts.js'
 import {cutCorner,portal,recesses} from './workshop-passage-site.js'
 import {group,ink,lead,copper,gilt,ice,opal,quartz,rock} from './workshop-passage-slate.js'
 import {surrounds} from './workshop-passage-surround.js'
 import {gate} from './workshop-passage-gate.js'
+import {loadInk} from './print-ink.js'
 
 function threshold(){
   // Claude's registered game plate occupies the middle 524 rows. Keep
@@ -15,16 +16,7 @@ function threshold(){
   const uv=g.attributes.uv
   for(let i=0;i<uv.count;i++)uv.setY(i,(250+524*uv.getY(i))/1024)
   const mat=new MeshBasicMaterial({color:0xffffff})
-  if(typeof document!=='undefined'){
-    mat.visible=false
-    const src=new URL('../studies/claude/vendor-production/derivatives/surfaces/workshop-threshold/plate-game.webp',import.meta.url)
-    new TextureLoader().load(src.href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      mat.map=map
-      mat.visible=mat.needsUpdate=true
-    })
-  }
+  loadInk(mat,new URL('../studies/claude/vendor-production/derivatives/surfaces/workshop-threshold/plate-game.webp',import.meta.url).href)
   const wall=new Mesh(g,mat)
   wall.name='workshop-threshold'
   wall.rotation.y=Math.PI/2

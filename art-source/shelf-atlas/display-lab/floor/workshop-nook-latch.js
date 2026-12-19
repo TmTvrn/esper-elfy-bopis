@@ -2,13 +2,15 @@
 // Its spring, casements and roller all follow the same thumb slider.
 import {
   CatmullRomCurve3,Group,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,
-  OctahedronGeometry,PlaneGeometry,SRGBColorSpace,TextureLoader,TubeGeometry,Vector3
+  OctahedronGeometry,PlaneGeometry,TubeGeometry,Vector3
 } from 'three'
 import {bake,part} from './wonder.js'
 import {beam,box,disc,hoop,merge,panel,post,rounded,step} from './gearbench-parts.js'
 import {
   ink,lead,copper,bronze,gilt,opal,quartz,lilac,cream,rock,slab,stud
 } from './workshop-passage-slate.js'
+import {faceUrl} from './face-url.js'
+import {loadInk} from './print-ink.js'
 
 const red=0xdd2b29,oxide=0x771028,lacquer=0xff6042,gold=0xffce57,silver=0xc6d1ef
 const jewel=new OctahedronGeometry()
@@ -17,15 +19,7 @@ function type(root){
   const g=new PlaneGeometry(364,364*104/331),uv=g.attributes.uv
   for(let i=0;i<uv.count;i++)uv.setXY(i,(99+331*uv.getX(i))/512,(54+104*uv.getY(i))/512)
   const mat=new MeshBasicMaterial({visible:false})
-  if(typeof document!=='undefined'){
-    const file='../studies/claude/vendor-production/derivatives/game/faces/studies__matts-latch-hideout/face-512.webp'
-    new TextureLoader().load(new URL(file,import.meta.url).href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      mat.map=map
-      mat.needsUpdate=mat.visible=true
-    })
-  }
+  loadInk(mat,faceUrl('studies__matts-latch-hideout','face'))
   const face=new Mesh(g,mat)
   face.name='Latch workshop • Pocket Hideout'
   face.position.set(0,138,175)

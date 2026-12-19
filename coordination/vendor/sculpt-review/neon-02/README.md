@@ -25,7 +25,7 @@ Read each row from the square Gallery portrait through packed, source, finished 
 
 ![Finished casts at their display heights, including both the large and pocket editions of Orbitot](fixtures.webp)
 
-These isolated close views use the hall’s poses, fixture solids and lights. Neighboring figures, signs and the rest of the room are omitted. The seven figures occupy 30 positions at ten stops, all with direct pickup at both 1.65 m walking and 0.95 m cart eye height. The [focused test](../../../../art-source/shelf-atlas/display-lab/tools/vendor-sculpts-2.test.mjs) checks bottom vertices against a single level support in both editions at the 22 wall positions. The [shared floor suite](../../../../art-source/shelf-atlas/display-lab/tools/batch-casts.test.mjs) covers the remaining displays, the rest of the installed creatures and the pickup rays.
+These isolated close views use the hall’s poses, fixture solids and lights. Neighboring figures, signs and the rest of the room are omitted. The seven figures occupy 30 positions at ten stops, all with direct pickup at both 1.65 m walking and 0.95 m cart eye height. The [focused test](https://github.com/TmTvrn/esper-elfy-bopis/blob/c192e476cdbf38c3bfe91ddb0dc8faafd181fdbe/art-source/shelf-atlas/display-lab/tools/vendor-sculpts-2.test.mjs) checks bottom vertices against a single level support in both editions at the 22 wall positions. The [shared floor suite](https://github.com/TmTvrn/esper-elfy-bopis/blob/c192e476cdbf38c3bfe91ddb0dc8faafd181fdbe/art-source/shelf-atlas/display-lab/tools/batch-casts.test.mjs) covers the remaining displays, the rest of the installed creatures and the pickup rays.
 
 | Display | Change and result |
 | --- | --- |

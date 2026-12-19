@@ -5,6 +5,7 @@ import {CanvasTexture,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {batch} from './toy-workshop.js'
 import {cutStamp} from './cut-stamp.js'
 import {controls,kits} from './pillowforts-feature.js'
+import {faceUrl} from './face-url.js'
 
 const W=2048,H=1216
 const cover=kits.map(({w,h},i)=>[9+i*404,8,384,Math.round(384*h/w)])
@@ -113,7 +114,7 @@ export function printRun(embedded,onReady){
   const images=Array.from({length:6},()=>({}))
   Promise.all(plates.map(async({i,key,kind},n)=>{
     const img=new Image()
-    img.src=embedded?.[n]??new URL('../studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[n]??faceUrl(key,kind)
     try{await img.decode()}catch{return}
     images[i][kind]=img
   })).then(()=>{

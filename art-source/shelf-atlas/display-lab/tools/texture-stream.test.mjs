@@ -1,9 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
+import {hookThree} from './three-loader.mjs'
 import {setImmediate} from 'node:timers/promises'
-const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
-const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
+const hooks=hookThree()
 const {LabScene}=await import('../lab/render.js')
 const {MeshBasicMaterial}=await import('three')
 hooks.deregister()

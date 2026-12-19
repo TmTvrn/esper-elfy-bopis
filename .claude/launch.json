@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "bible",
+      "name": "docs",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",
@@ -21,6 +21,15 @@
         "dev"
       ],
       "port": 5173
+    },
+    {
+      "name": "display-lab",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "art-source/shelf-atlas/display-lab/tools/serve.mjs",
+        "5199"
+      ],
+      "port": 5199
     }
   ]
 }

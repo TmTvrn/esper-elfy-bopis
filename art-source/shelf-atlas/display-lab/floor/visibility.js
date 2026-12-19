@@ -2,8 +2,10 @@
 // entire box through a floor slab, never just its center. The atrium, both
 // ramps, front windows and the doors into the crew wing remain sightlines.
 import { STEP } from './levels.js'
+import { FLOOR_HALF_X, FLOOR_DEPTH_Z, STAFF_WALL_X, ATRIUM_CLEAR, STAFF_OPENINGS } from './envelope.js'
 
-const inside=(x,z)=>x>=-30 && x<=30 && z>=0 && z<=46
+const inside=(x,z)=>x>=-FLOOR_HALF_X && x<=FLOOR_HALF_X && z>=0 && z<=FLOOR_DEPTH_Z
+const [[staffFrontLo,staffFrontHi],[staffRearLo,staffRearHi]]=STAFF_OPENINGS
 function misses(eye,start,end,near,far,low,high){
   // Both fractions are within (0,1). At a given depth the endpoints
   // bracket the projection of every point in the box.
@@ -29,7 +31,7 @@ function behindFront(p,a,b){
 }
 
 export function hiddenByBuilding(p,{min:a,max:b}){
-  const outside=p.z<0 && p.x>=-29.94 && p.x<=29.94
+  const outside=p.z<0 && p.x>=-(FLOOR_HALF_X-.06) && p.x<=FLOOR_HALF_X-.06
   if((inside(p.x,p.z)||outside) && inside(a.x,a.z) && inside(b.x,b.z)){
     if(outside&&behindFront(p,a,b))return true
     // The balcony occupies 0.0025 to 0.4775 m below each floor.
@@ -42,22 +44,22 @@ export function hiddenByBuilding(p,{min:a,max:b}){
       // An outside eye may cross this height before reaching the
       // building. Require every projected corner to be over the slab.
       if(outside && p.z+(a.z-p.z)*Math.min(r,s)<.06)continue
-      if(misses(p.x,a.x,b.x,r,s,-10.88,10.88) || misses(p.z,a.z,b.z,r,s,5.92,26.08)) return true
+      if(misses(p.x,a.x,b.x,r,s,ATRIUM_CLEAR.minX,ATRIUM_CLEAR.maxX) || misses(p.z,a.z,b.z,r,s,ATRIUM_CLEAR.minZ,ATRIUM_CLEAR.maxZ)) return true
     }
   }
-  if(p.z<.01 || p.z>45.99 || a.z<0 || b.z>46) return false
-  if(!((p.x<-30 && a.x>-30)||(p.x>-30 && b.x< -30))) return false
+  if(p.z<.01 || p.z>FLOOR_DEPTH_Z-.01 || a.z<0 || b.z>FLOOR_DEPTH_Z) return false
+  if(!((p.x<STAFF_WALL_X && a.x>STAFF_WALL_X)||(p.x>STAFF_WALL_X && b.x<STAFF_WALL_X))) return false
   if(Math.max(p.y,b.y)>16.1) return false
-  const r=(-30-p.x)/(a.x-p.x), s=(-30-p.x)/(b.x-p.x)
+  const r=(STAFF_WALL_X-p.x)/(a.x-p.x), s=(STAFF_WALL_X-p.x)/(b.x-p.x)
   // The shipping portal repeats upstairs for the two galleries.
   // Keep ground-only crew batches culled from the upper floors.
-  if((p.x<-30?p.y:b.y)>=STEP-.1 && !misses(p.z,a.z,b.z,r,s,38.94,42.46)){
+  if((p.x<STAFF_WALL_X?p.y:b.y)>=STEP-.1 && !misses(p.z,a.z,b.z,r,s,staffRearLo-.06,staffRearHi+.06)){
     for(const floor of [STEP,2*STEP]){
       if(!misses(p.y,a.y,b.y,r,s,floor-.1,floor+3.25))return false
     }
   }
   return misses(p.y,a.y,b.y,r,s,-.1,4.95) ||
-    (misses(p.z,a.z,b.z,r,s,2.94,6.46)&&misses(p.z,a.z,b.z,r,s,38.94,42.46))
+    (misses(p.z,a.z,b.z,r,s,staffFrontLo-.06,staffFrontHi+.06)&&misses(p.z,a.z,b.z,r,s,staffRearLo-.06,staffRearHi+.06))
 }
 
 // The full-width spine between two rows of toys is always solid. Take its
@@ -66,10 +68,14 @@ export function hiddenByBuilding(p,{min:a,max:b}){
 export function shelfScreens(extras,opaqueBacks=[]){
   // For a thick kiosk, choose a plane just inside the face nearest the
   // viewer. Inset all four edges too. No side or end trim contributes.
-  const boards=opaqueBacks.map(({x,y,z,w,h,d})=>({
-    across:false,plane:z,center:x,half:w*.5-.04,bottom:y-h*.5+.04,
-    top:y+h*.5-.04,depth:Math.max(0,d*.5-.04)
-  }))
+  const boards=opaqueBacks.map(({x,y,z,w,h,d})=>{
+    const across=d>w
+    return {
+      across,plane:across?x:z,center:across?z:x,
+      half:(across?d:w)*.5-.04,bottom:y-h*.5+.04,
+      top:y+h*.5-.04,depth:Math.max(0,(across?w:d)*.5-.04)
+    }
+  })
   for(const {x,y,z,ry,prims} of extras){
     const panel=prims.find(p=>p.kind==='box' && p.w>6 && p.h>2 && p.d<.1 &&
       !p.ry && !p.rx && !p.rz && p.x===0)
