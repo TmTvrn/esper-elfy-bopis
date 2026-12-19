@@ -1,6 +1,6 @@
 # BOPIS · Studio artwork
 
-The [master index](inventory.tsv) lists 149 finished images, their native dimensions, SHA-256 hashes and the matching prompts. These are private art sources for the toy store. Scene placement and print approval are separate decisions.
+The [master index](inventory.tsv) lists 149 finished images, their native dimensions, current file sizes and SHA-256 hashes, and the matching prompts. These are private art sources for the toy store. Scene placement and print approval are separate decisions.
 
 | Collection | Source | Images | First image |
 | --- | --- | ---: | --- |
@@ -18,6 +18,10 @@ The [master index](inventory.tsv) lists 149 finished images, their native dimens
 | [Curio Bar](chatgpt/curio-bar/) | ChatGPT Images | 9 | [Mist Alcove](chatgpt/curio-bar/01-mist-alcove.png) |
 | [Curio Cabinet](chatgpt/curio-cabinet/) | ChatGPT Images | 7 | [Daytide](chatgpt/curio-cabinet/01-daytide.png) |
 | [Under the Lens](chatgpt/under-the-lens/) | ChatGPT Images | 11 | [Sipzip Bubble Gel](chatgpt/under-the-lens/01-sipzip-bubble-gel.png) |
+
+## Choosing artwork for reprints
+
+For reprints, use the files in the [master index](inventory.tsv). The 55 studio JPEGs processed by JPEGmini are the current masters. Check each file’s size and SHA-256 against its index row. The [conversion table](../../../../../JPEGMINI-MAP.tsv) records how these files changed. The older checksums are for history only.
 
 ## Working with the files
 

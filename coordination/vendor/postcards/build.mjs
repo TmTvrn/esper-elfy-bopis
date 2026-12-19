@@ -25,7 +25,7 @@ export function cards(view=false){
    assert.deepEqual(r.plate_crop_px,[0,42,1344,672])
    assert.deepEqual(r.master.pixels,[1344,756])
    assert.equal(r.master.path,lab+'neon/vendor-art/surfaces/07-luna-line/'+q.slug+'/'+q.slug+'.jpg')
-   assert.equal(r.master.sha256,editions.get(r.master.path)?.[0].original,'Preserve the original Luna Line plate hash for '+q.slug)
+   assert.ok(editions.has(r.master.path),'Missing Luna Line conversion for '+q.slug)
    const bytes=read(r.master.path)
    verifyMaster(r.master,bytes,editions)
    const image=uri('jpeg',bytes)
