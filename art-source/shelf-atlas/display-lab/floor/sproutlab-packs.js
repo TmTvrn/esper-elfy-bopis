@@ -1,6 +1,7 @@
 import {BoxGeometry,CanvasTexture,InstancedMesh,Matrix4,MeshBasicMaterial,SRGBColorSpace} from 'three'
 import {kits} from './sproutlab-feature.js'
 import {nurseryWindow} from './first-play-case.js'
+import {faceUrl} from './face-url.js'
 
 // Three approved faces and one character side stamp share a single sheet.
 // The RGB face exports include black gutters and stray registration lines.
@@ -62,7 +63,7 @@ function print(){
   }
   const load=async(id,plate='face')=>{
     const img=new Image()
-    img.src=new URL('../studies/claude/vendor-production/derivatives/game/faces/toys__'+id+'/'+plate+'-512.webp',import.meta.url).href
+    img.src=faceUrl('toys__'+id,plate)
     return img.decode().then(()=>img,()=>null)
   }
   kits.forEach((kit,i)=>draw(kit,i))

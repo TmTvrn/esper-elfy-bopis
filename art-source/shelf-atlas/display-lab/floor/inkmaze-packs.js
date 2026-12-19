@@ -3,6 +3,7 @@ import {
   PlaneGeometry,SRGBColorSpace
 } from 'three'
 import {kits} from './inkmaze-feature.js'
+import {faceUrl} from './face-url.js'
 
 const rectangles={
   sleeve:[0,0,512,512],drop:[512,0,512,512],solution:[0,512,512,338],
@@ -27,7 +28,7 @@ function print(){
   mat.map.anisotropy=4
   function load(i,plate,draw){
     const img=new Image()
-    img.src=new URL('../studies/claude/vendor-production/derivatives/game/faces/'+kits[i].folder+'/'+plate+'-512.webp',import.meta.url).href
+    img.src=faceUrl(kits[i].folder,plate)
     return img.decode().then(()=>draw(img),()=>{})
   }
   Promise.all([

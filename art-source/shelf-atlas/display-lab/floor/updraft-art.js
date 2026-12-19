@@ -5,6 +5,7 @@ import {
 } from 'three'
 import {batch} from './toy-workshop.js'
 import {base,centers,controls,deck,kits} from './updraft-feature.js'
+import {faceUrl} from './face-url.js'
 
 const W=1536,H=768
 const covers=[0,1,2].map(i=>[6+i*355,5,344,440])
@@ -104,7 +105,7 @@ export function printRun(embedded,onReady){
   art.map.anisotropy=4
   const jobs=plates.map(({i,key,kind},n)=>{
     const img=new Image()
-    img.src=embedded?.[n]??new URL('../studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[n]??faceUrl(key,kind)
     return img.decode().then(()=>{
       if(i===3){
         c.clearRect(...duo)

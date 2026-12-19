@@ -4,6 +4,7 @@ import {
   BufferGeometry,CanvasTexture,Float32BufferAttribute,MeshBasicMaterial,SRGBColorSpace
 } from 'three'
 import {games,heart,sweep} from './pocket-feature.js'
+import {faceUrl} from './face-url.js'
 
 const face=i=>[6+i*512,6,500,500]
 const logo=i=>[8+i*512,528,496,i?291:264]
@@ -86,7 +87,7 @@ export function screenPrint(embedded,onReady){
   art.map.anisotropy=4
   const jobs=games.flatMap(({id},i)=>['face','mark'].map(kind=>{
     const img=new Image()
-    img.src=embedded?.[id]?.[kind]??new URL('../studies/claude/vendor-production/derivatives/game/faces/toys__'+id+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[id]?.[kind]??faceUrl('toys__'+id,kind)
     return img.decode().then(()=>{
       if(kind==='face')box(i,img)
       else{
