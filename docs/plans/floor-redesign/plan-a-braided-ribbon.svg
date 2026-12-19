@@ -195,39 +195,39 @@
       <text x="289" y="166" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">B1 Ravine Club</text>
       <text x="289" y="178" fill="#86efac" font-size="6.8" text-anchor="middle">Canopy thins→Trail</text>
 
-      <!-- Night Orchard Crown + 23 Hatchwood at x=0, z=31.4..36.5 (px=168, py=175.8..204.4) -->
+      <!-- Night Orchard Crown + 23 Hatchwood scan (0.54, 10.8, 29.75) + R1 seam [11.55..14.45] -->
       <rect x="92.4" y="148.4" width="151.2" height="108.0" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-width="1.6"/>
       <text x="168" y="182" fill="#ccfbf1" font-size="8.2" font-weight="700" text-anchor="middle">23 HATCHWOOD</text>
-      <text x="168" y="194" fill="#5eead4" font-size="7" text-anchor="middle">(0, 10.8, 31.4) + R1</text>
+      <text x="168" y="194" fill="#5eead4" font-size="7" text-anchor="middle">scan (0.54,29.75) · R1</text>
       <text x="168" y="206" fill="#99f6e4" font-size="6.6" text-anchor="middle">Orchard Dragons · Puzzles</text>
 
-      <!-- Extended L-shaped Phase 1A Prototype Outline covering actual Hatchwood x=[-4,+29.98] -->
-      <polygon points="243.6,2.8 335.9,2.8 335.9,210.0 145.6,210.0 145.6,148.4 243.6,148.4" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6,3"/>
-      <text x="289" y="16" fill="#fef08a" font-size="6.8" font-weight="700" text-anchor="middle">★ PHASE 1A (incl. x=-4..+30)</text>
+      <!-- Extended Phase 1A Prototype Outline: Attic West control (-13.5) through Hatchwood & R1 seam into Attic East (+29.98) -->
+      <polygon points="243.6,2.8 335.9,2.8 335.9,210.0 92.4,210.0 92.4,148.4 243.6,148.4" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="289" y="16" fill="#fef08a" font-size="6.5" font-weight="700" text-anchor="middle">★ PHASE 1A (W ctrl→E)</text>
 
       <!-- B1W Soft-Play Meadow (SW) -->
       <rect x="2" y="126" width="90" height="130" fill="#be185d" fill-opacity="0.26" stroke="#f472b6"/>
       <text x="47" y="186" fill="#fce7f3" font-size="8" font-weight="700" text-anchor="middle">B1 Soft-Play</text>
       <text x="47" y="198" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform 360° +</text>
-      <text x="47" y="209" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Cozy Construct!</text>
+      <text x="47" y="209" fill="#f9a8d4" font-size="6.8" text-anchor="middle">firstcrack · Cozy</text>
 
       <!-- B5W Odd Orchid 19.5m Fashion Runway (NW) -->
       <rect x="2" y="4" width="94" height="120" fill="#86198f" fill-opacity="0.3" stroke="#e879f9"/>
       <line x1="48" y1="12" x2="48" y2="118" stroke="#f0abfc" stroke-width="1.6" stroke-dasharray="3,2"/>
       <text x="48" y="54" fill="#fae8ff" font-size="7.8" font-weight="700" text-anchor="middle">B5 Odd Orchid</text>
       <text x="48" y="66" fill="#f0abfc" font-size="6.8" text-anchor="middle">19.5 m Runway</text>
-      <text x="48" y="77" fill="#f0abfc" font-size="6.6" text-anchor="middle">Bohemian · Scents</text>
+      <text x="48" y="77" fill="#f0abfc" font-size="6.6" text-anchor="middle">windveil · charmbar</text>
 
-      <!-- Baffles -->
-      <rect x="272" y="56" width="5" height="39" fill="#f59e0b"/>
-      <rect x="262" y="176" width="36" height="5" fill="#f59e0b"/>
-      <rect x="150" y="206" width="36" height="5" fill="#f59e0b"/>
+      <!-- Native constant-z opaqueBacks baffles capping East sightline <=18.5 m (art.md fix!) -->
+      <rect x="266.0" y="103.6" width="39.2" height="4.48" fill="#f59e0b"/>
+      <rect x="263.2" y="173.6" width="36.4" height="4.48" fill="#f59e0b"/>
+      <rect x="150.08" y="206.0" width="35.84" height="4.48" fill="#f59e0b"/>
     </g>
 
-    <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ Phase 1A: L-shaped Attic East + Crown [-4..+30, 26.5..37.5]</text>
-    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Directly reaches 23 Hatchwood (0, 10.8, 31.4) + Reserve R1</text>
-    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Order 4472: 103.9 m ramp (32.0 s) / 33.7 s step-free lift</text>
-    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Odd Orchid gets dedicated 19.5 m sunlit portrait runway</text>
+    <text x="14" y="324" fill="#fde047" font-size="9.5" font-weight="700">★ Phase 1A: Attic W control → Hatchwood/R1 → Attic E</text>
+    <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Constant-z trellis caps E sightline ≤18.5 m (paired cues)</text>
+    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Near seed relief visible at 0.95 m before turn (both ways)</text>
+    <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• West Compass Lift decoupled as separate future test</text>
   </g>
 
   <!-- Summary Strip -->

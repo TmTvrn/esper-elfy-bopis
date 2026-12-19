@@ -105,8 +105,8 @@
       <text x="250" y="25" fill="#fed7aa" font-size="6.4" text-anchor="middle">Sprout→Melt→Pour</text>
 
       <rect x="44" y="2" width="84" height="30" fill="#7c2d12" fill-opacity="0.4" stroke="#fb923c"/>
-      <text x="86" y="15" fill="#ffedd5" font-size="7.2" font-weight="700" text-anchor="middle">Moonmilk + Family WC</text>
-      <text x="86" y="25" fill="#fed7aa" font-size="6.4" text-anchor="middle">2.6m pass lane</text>
+      <text x="86" y="14" fill="#ffedd5" font-size="6.9" font-weight="700" text-anchor="middle">Moonmilk + 6 Spoons</text>
+      <text x="86" y="25" fill="#fed7aa" font-size="6.1" text-anchor="middle">jarbar · sep. WC door</text>
 
       <!-- Octagonal Atrium Void -->
       <polygon points="118,34 218,34 242,58 242,140 218,158 118,158 94,140 94,58" fill="#020617" stroke="#818cf8" stroke-width="2.4"/>
@@ -124,7 +124,7 @@
       <rect x="246" y="36" width="88" height="220" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
       <text x="290" y="138" fill="#dbeafe" font-size="8" font-weight="700" text-anchor="middle">W4 Hero Hall</text>
       <text x="290" y="150" fill="#93c5fd" font-size="7" text-anchor="middle">&amp; Clockwork</text>
-      <text x="290" y="162" fill="#93c5fd" font-size="6.8" text-anchor="middle">Vinyl Vault</text>
+      <text x="290" y="162" fill="#93c5fd" font-size="6.8" text-anchor="middle">Vinyl→L0 Goo</text>
 
       <!-- W5 West-Front -->
       <rect x="2" y="36" width="88" height="108" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
@@ -144,7 +144,7 @@
 
     <text x="14" y="324" fill="#a5b4fc" font-size="9.5">• Each world sits behind an isolated 1.8 m portal vestibule</text>
     <text x="14" y="339" fill="#cbd5e1" font-size="9.5">• Max 1.5 biomes ever in frustum (≤180–200 draws!)</text>
-    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Instant hub return to Twin Lifts from every portal</text>
+    <text x="14" y="354" fill="#cbd5e1" font-size="9.5">• Food Row prep recessed ≥1.6 m; jarbar reinstated w/ Moonmilk</text>
     <text x="14" y="368" fill="#cbd5e1" font-size="9.5">• Lowest cognitive decision count (8 hub choices total)</text>
   </g>
 
@@ -170,10 +170,10 @@
 
       <!-- W7 East: Little Wild + Stillgrove + Ravine Club -->
       <rect x="246" y="4" width="88" height="198" fill="#15803d" fill-opacity="0.36" stroke="#4ade80" stroke-width="1.6"/>
-      <text x="290" y="76" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">W7 Little Wild</text>
-      <text x="290" y="88" fill="#86efac" font-size="7" text-anchor="middle">Living Roof +</text>
-      <text x="290" y="100" fill="#86efac" font-size="7" text-anchor="middle">Quiet Room +</text>
-      <text x="290" y="112" fill="#bbf7d0" font-size="7" text-anchor="middle">Ravine Club</text>
+      <text x="290" y="64" fill="#dcfce7" font-size="8" font-weight="700" text-anchor="middle">W7 Little Wild</text>
+      <text x="290" y="76" fill="#86efac" font-size="7" text-anchor="middle">Living Roof +</text>
+      <text x="290" y="88" fill="#86efac" font-size="7" text-anchor="middle">Quiet Room +</text>
+      <text x="290" y="142" fill="#bbf7d0" font-size="7" text-anchor="middle">Ravine · terrain</text>
 
       <!-- Central Night Orchard Crown (Hatchwood) -->
       <rect x="94" y="160" width="150" height="96" fill="#0f766e" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="1.6"/>
@@ -184,16 +184,17 @@
       <!-- W8 West: Odd Orchid + Soft Play -->
       <rect x="2" y="4" width="88" height="122" fill="#86198f" fill-opacity="0.3" stroke="#e879f9"/>
       <text x="46" y="64" fill="#fae8ff" font-size="7.8" font-weight="700" text-anchor="middle">W8 Odd Orchid</text>
-      <text x="46" y="76" fill="#f0abfc" font-size="6.8" text-anchor="middle">19 m Runway</text>
+      <text x="46" y="76" fill="#f0abfc" font-size="6.8" text-anchor="middle">19 m · windveil</text>
 
       <rect x="2" y="128" width="88" height="128" fill="#be185d" fill-opacity="0.28" stroke="#f472b6"/>
       <text x="46" y="190" fill="#fce7f3" font-size="7.8" font-weight="700" text-anchor="middle">W8 Soft-Play</text>
-      <text x="46" y="202" fill="#f9a8d4" font-size="6.8" text-anchor="middle">Pogoform/Cozy</text>
+      <text x="46" y="202" fill="#f9a8d4" font-size="6.8" text-anchor="middle">firstcrack/Cozy</text>
 
-      <!-- Baffles -->
+      <!-- Baffles: added native constant-z folded pier across W7 (z=19.0..19.8, 7.5 m wide -> caps sightline <=19.0 m!) -->
       <rect x="242" y="34" width="6" height="44" fill="#f59e0b"/>
+      <rect x="260.4" y="106.4" width="42.0" height="4.48" fill="#f59e0b"/>
       <rect x="2" y="124" width="46" height="6" fill="#f59e0b"/>
-      <rect x="150" y="206" width="36" height="5" fill="#f59e0b"/>
+      <rect x="150.08" y="206" width="35.84" height="4.48" fill="#f59e0b"/>
     </g>
 
     <text x="14" y="324" fill="#a5b4fc" font-size="9.5">• Order 4472: 103.9 m ramp (32.0 s) / 33.7 s step-free lift</text>

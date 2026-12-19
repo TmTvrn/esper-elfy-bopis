@@ -3,7 +3,7 @@
   <rect x="16" y="16" width="1208" height="648" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
 
   <text x="36" y="46" fill="#f8fafc" font-size="18.5" font-weight="700">Architectural Cross-Sections &amp; Bidirectional Eye-Level Reveals (Standing 1.65 m &amp; Cart 0.95 m)</text>
-  <text x="36" y="66" fill="#94a3b8" font-size="12">Verifying vertical clearances (≥ 2.40 m global / ≥ 2.55 m icicles / 2.28 m basalt shutter + 3.10 m bright bypass), #12 atrium parapets/soffits, and 3-layer depth with Sound &amp; Motion OFF.</text>
+  <text x="36" y="66" fill="#94a3b8" font-size="12">Verifying vertical clearances (≥ 2.40 m global / ≥ 2.55 m icicles / 2.40 m basalt shutter + 3.10 m bright bypass), #12 atrium parapets/soffits, and 3-layer depth with Sound &amp; Motion OFF.</text>
 
   <!-- ==================== SECTION A: LITTLE WILD LIVING ROOF ==================== -->
   <g transform="translate(36,84)">
@@ -101,7 +101,7 @@
   <g transform="translate(828,84)">
     <rect width="376" height="274" rx="8" fill="#0b1324" stroke="#f59e0b" stroke-width="1.3"/>
     <text x="14" y="22" fill="#fde68a" font-size="13" font-weight="700">SECTION 3 · LEVEL BASALT WORKSHOP (Station y=0 m)</text>
-    <text x="14" y="37" fill="#94a3b8" font-size="9.8">0 mm step basalt seams · 2.22×2.28 m shutter + 3.10 m bright bypass</text>
+    <text x="14" y="37" fill="#94a3b8" font-size="9.8">0 mm step basalt seams · 2.22×2.40 m shutter + 3.10 m bright bypass</text>
 
     <g transform="translate(18,46)">
       <rect width="340" height="190" fill="#14141d" stroke="#1e293b"/>
@@ -119,7 +119,7 @@
       <rect x="195" y="102" width="20" height="12" fill="#ffc867"/>
       <rect x="222" y="102" width="20" height="12" fill="#ffc867"/>
       <rect x="249" y="102" width="20" height="12" fill="#ffc867"/>
-      <text x="218" y="90" fill="#fde68a" font-size="7.4" font-weight="700" text-anchor="middle">Mike's Shutter (2.28 m clear · 2.22 m wide)</text>
+      <text x="218" y="90" fill="#fde68a" font-size="7.4" font-weight="700" text-anchor="middle">Mike's Shutter (2.40 m clear · 2.22 m wide)</text>
 
       <!-- Recessed wall alcoves (0mm intrusion!) -->
       <rect x="136" y="140" width="22" height="18" fill="#0c4a6e" stroke="#38bdf8"/>
