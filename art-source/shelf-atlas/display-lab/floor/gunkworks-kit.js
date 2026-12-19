@@ -2,11 +2,12 @@
 // board so the crown and stirrer sit behind the same clear film.
 import {
   BoxGeometry,BufferGeometry,CylinderGeometry,ExtrudeGeometry,Float32BufferAttribute,Group,
-  InstancedMesh,Matrix4,MeshBasicMaterial,Path,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader
+  InstancedMesh,Matrix4,MeshBasicMaterial,Path,Shape,ShapeGeometry
 } from 'three'
 import {bake,part} from './wonder.js'
 import {mixingSet,enamel,plastic} from './gunkworks-pump.js'
 import {columns,deck,edges,kit,opening,rows,stock,tiles} from './gunkworks-feature.js'
+import {loadInk} from './print-ink.js'
 
 const {PI}=Math,board=0x341f39,plum=0x1f1429,crease=0x80627b
 const box=new BoxGeometry()
@@ -97,16 +98,7 @@ export function printFaces(piece='all'){
 
 export function print(){
   const ink=new MeshBasicMaterial({alphaTest:.31})
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/gunkworks-kit.webp',import.meta.url)
-    ink.visible=false
-    new TextureLoader().load(url.href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      ink.map=map
-      ink.visible=ink.needsUpdate=true
-    })
-  }
+  loadInk(ink,new URL('../prints/vendors/gunkworks-kit.webp',import.meta.url).href)
   return ink
 }
 

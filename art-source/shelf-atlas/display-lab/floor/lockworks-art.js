@@ -2,6 +2,7 @@ import {
   BufferGeometry,CanvasTexture,Float32BufferAttribute,MeshBasicMaterial,SRGBColorSpace
 } from 'three'
 import {kits,rooms} from './lockworks-feature.js'
+import {faceUrl} from './face-url.js'
 
 const width=2048,height=1152
 const cover=i=>[8+i*408,8,392,i<3?392:431]
@@ -49,7 +50,7 @@ export function printRun(embedded,onReady){
   art.map.anisotropy=4
   const jobs=editions.map(([key,kind],i)=>{
     const img=new Image()
-    img.src=embedded?.[i]??new URL('../studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[i]??faceUrl(key,kind)
     return img.decode().then(()=>{
       const rect=cover(i),[x,y,w,h]=rect
       c.fillStyle='#100f1f'

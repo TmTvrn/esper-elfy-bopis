@@ -2,23 +2,16 @@
 // millimetres for each product, world metres for its place on the peg.
 import {
   CylinderGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,MeshPhongMaterial,
-  Path,PlaneGeometry,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader
+  Path,PlaneGeometry,Shape,ShapeGeometry
 } from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {box,disc,merge,steel} from './gearbench-parts.js'
+import {loadInk} from './print-ink.js'
 
 const {PI}=Math
 export function artLayer(group,url,stamps,[width,height]){
   const paint=new MeshBasicMaterial({alphaTest:.37}),inventory=new Map()
-  if(typeof document!=='undefined'){
-    paint.visible=false
-    new TextureLoader().load(url.href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=8
-      paint.map=t
-      paint.visible=paint.needsUpdate=true
-    })
-  }
+  loadInk(paint,url.href)
   function uv([x,y,w,h],u,v){
     return [(x+w*u)/width,1-(y+(1-v)*h)/height]
   }

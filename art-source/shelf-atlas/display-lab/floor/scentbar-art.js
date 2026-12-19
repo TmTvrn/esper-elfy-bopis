@@ -2,6 +2,7 @@ import {CanvasTexture,Float32BufferAttribute,MeshPhongMaterial,SRGBColorSpace} f
 import {bake} from './wonder.js'
 import {scents} from './scentbar-feature.js'
 import {paintGift} from './personal-gifts-print.js'
+import {faceUrl} from './face-url.js'
 
 // The source rectangles omit the repeated border texels on the four
 // power-of-two plates. The sampler and the take-home boxes share a sheet.
@@ -54,7 +55,7 @@ function paper(surface,layout,embedded,onReady){
   surface.map.anisotropy=4
   const requests=editions.map(([job,kind,crop],i)=>{
     const image=new Image()
-    image.src=embedded?.[i]??new URL('../studies/claude/vendor-production/derivatives/game/faces/'+job+'/'+kind+'-512.webp',import.meta.url).href
+    image.src=embedded?.[i]??faceUrl(job,kind)
     return image.decode().then(()=>{
       if(kind==='mark')c.clearRect(...cells[i])
       c.drawImage(image,...crop,...cells[i])

@@ -159,7 +159,7 @@ const notes=[
 const chorus=[0,5,9,12,17].map((note,i)=>[note,.28+i*.143,.58,.35,2850])
 const deck=.777
 
-export default function motion({scene,track,bus,player,cameras,controls,reduced}){
+export default function zipperLive({scene,track,bus,player,cameras,controls,reduced}){
   const root=new Group()
   root.name='Oddsock Club & Soft Apocalypse'
   root.position.set(at.x,at.y,at.z)

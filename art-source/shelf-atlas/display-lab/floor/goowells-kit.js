@@ -3,10 +3,11 @@
 import {
   BoxGeometry,BufferGeometry,CylinderGeometry,ExtrudeGeometry,Float32BufferAttribute,Group,
   InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,MeshPhongMaterial,OctahedronGeometry,PlaneGeometry,
-  Shape,ShapeGeometry,SRGBColorSpace,TextureLoader,Vector2
+  Shape,ShapeGeometry,Vector2
 } from 'three'
 import {part,bake} from './wonder.js'
 import {atlas,stock,tiers,columns,kit} from './goowells-feature.js'
+import {loadInk} from './print-ink.js'
 
 const plum=0x48165a,rim=0x280e38,tray=0x8040ab,foil=0xb7fff6
 const lime=0xc7f81a,pink=0xff62ba,ivory=0xffeed9,berry=0xf4298d,mint=0x59faff
@@ -135,16 +136,7 @@ function inkFaces(){
 
 function print(){
   const ink=new MeshBasicMaterial({alphaTest:.38})
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/goowells-kit.webp',import.meta.url)
-    ink.visible=false
-    new TextureLoader().load(url.href,map=>{
-      map.colorSpace=SRGBColorSpace
-      map.anisotropy=8
-      ink.map=map
-      ink.visible=ink.needsUpdate=true
-    })
-  }
+  loadInk(ink,new URL('../prints/vendors/goowells-kit.webp',import.meta.url).href)
   return ink
 }
 

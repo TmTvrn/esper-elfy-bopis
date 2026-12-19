@@ -3,14 +3,14 @@
 // packages use the central axis so the tub can actually stack.
 import {
   BoxGeometry,BufferGeometry,CylinderGeometry,ExtrudeGeometry,Float32BufferAttribute,Group,InstancedMesh,
-  Matrix4,Mesh,MeshBasicMaterial,MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry,
-  SRGBColorSpace,TextureLoader
+  Matrix4,Mesh,MeshBasicMaterial,MeshPhongMaterial,Path,PlaneGeometry,Shape,ShapeGeometry
 } from 'three'
 import {bake,part} from './wonder.js'
 import {letters,dough,pouches,tiles,cartonTiles} from './monster-feature.js'
 import {letterToy,crest,connector} from './monster-letters.js'
 import {cartonSeams} from './monster-enamel.js'
 import {doughTub} from './monster-mold.js'
+import {loadInk} from './print-ink.js'
 
 const {PI,sin,cos}=Math
 const resin=()=>new MeshPhongMaterial({vertexColors:true,specular:0x453549,shininess:46})
@@ -69,16 +69,7 @@ function film(){
 
 function ink(){
   const m=new MeshBasicMaterial({alphaTest:.38})
-  if(typeof document!=='undefined'){
-    const url=new URL('../prints/vendors/monster-maker.webp',import.meta.url)
-    m.visible=false
-    new TextureLoader().load(url.href,t=>{
-      t.colorSpace=SRGBColorSpace
-      t.anisotropy=8
-      m.map=t
-      m.visible=m.needsUpdate=true
-    })
-  }
+  loadInk(m,new URL('../prints/vendors/monster-maker.webp',import.meta.url).href)
   return m
 }
 function coord(rect,u,v){

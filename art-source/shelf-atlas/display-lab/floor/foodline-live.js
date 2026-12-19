@@ -109,7 +109,7 @@ const tones=[
   [[16,0,.07,.14,1800],[14,.12,.08,.09,1800],[11,.42,.28,.15,1600]],
   [[14,.05,.08,.12,2350],[17,.27,.08,.12,2350],[22,.51,.1,.12,2350],[17,.76,.14,.12,2350],[26,1,.28,.11,2100]]
 ]
-export default function service({scene,track,bus,shop,reduced,cameras,art=stampSheet()}){
+export default function foodlineLive({scene,track,bus,shop,reduced,cameras,art=stampSheet()}){
   const paint=new MeshPhongMaterial({vertexColors:true,shininess:42,specular:0x57445e})
   const root=new Group()
   root.position.set(stand.x,stand.y,stand.z)

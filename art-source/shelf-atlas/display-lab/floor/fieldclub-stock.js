@@ -6,6 +6,7 @@ import {
 } from 'three'
 import {box,merge,panel,rounded} from './gearbench-parts.js'
 import {wire} from './sproutlab-parts.js'
+import {faceUrl} from './face-url.js'
 
 const cell=512,H=600
 const fronts={
@@ -70,7 +71,7 @@ function paint(kits){
   mat.map.anisotropy=4
   Promise.all(kits.map((kit,i)=>{
     const img=new Image()
-    img.src=new URL('../studies/claude/vendor-production/derivatives/game/faces/'+kit.folder+'/face-512.webp',import.meta.url).href
+    img.src=faceUrl(kit.folder,'face')
     return img.decode().then(()=>draw(kit,i,img),()=>{})
   })).then(()=>mat.map.needsUpdate=true)
   return mat

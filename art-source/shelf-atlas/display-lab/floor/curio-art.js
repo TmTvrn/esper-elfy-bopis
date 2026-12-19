@@ -4,6 +4,7 @@ import {
   BufferGeometry,CanvasTexture,Float32BufferAttribute,MeshBasicMaterial,SRGBColorSpace
 } from 'three'
 import {blister,files,pixel,pouch,puzzles,tub} from './curio-feature.js'
+import {faceUrl} from './face-url.js'
 
 const W=1536,H=1248
 const areas=new Map([
@@ -52,7 +53,7 @@ export function printRun(embedded,onReady){
     const id=p==='ticket'?pixel.id:p===blister?pouch.id:p.id
     const kind=p==='ticket'||p===pouch?'face-2':'face'
     const img=new Image()
-    img.src=embedded?.[id]?.[kind]??new URL('../studies/claude/vendor-production/derivatives/game/faces/toys__'+id+'/'+kind+'-512.webp',import.meta.url).href
+    img.src=embedded?.[id]?.[kind]??faceUrl('toys__'+id,kind)
     return img.decode().then(()=>{
       const [x,y,w,h]=area
       if(p===files)c.drawImage(img,...area)
