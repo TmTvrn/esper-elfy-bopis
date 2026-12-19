@@ -57,6 +57,12 @@ At A1, Prism Heddle’s thread runs across the ceiling into six wardrobes. Find 
 
 At P5 let the roof part over the east window trail. Move from a little model room into its enormous soft twin at A3. A drifting moon crosses translucent fins. Follow the window to A4 for garden kits, camping gear, the tall orchard, a framed mountain and the return ramp. The quiet room near the rear is separate from the reading display.
 
+## Take the guide offline
+
+Open the paintings, jump to their locations and select a numbered bay. Search the three maps by product, bay or research ID. The **Floor changes** filter lists just the 26 products or five bay families moving between floors. The **Details** page has the arrival and well drawings.
+
+With the paintings available via Git LFS, run `node docs/plans/park/book.mjs /tmp/Mountain-Park.html` from the repository root. Choose a fresh filename each time. Open the single HTML file in a browser. Keep generated copies outside Git. The [eight additional views for Neon](neon-shots.md) have their own art brief.
+
 ## Evidence for review
 
 - [Starting designs](../phase2-redesign-index.md) · retain [A’s promenade](../floor-redesign/plan-a-braided-ribbon.svg), [B’s shortcuts](../floor-redesign/plan-b-star-hub-constellation.svg), the [hidden workshop](../../bopis-floor-plan-revisions.md#a-hidden-workshop-at-the-corner) and [Neon’s portal study](https://github.com/TmTvrn/esper-elfy-bopis/blob/6e9cb111/docs/plans/phase2-wonka-disney-geometry-blueprint.md).
