@@ -6,6 +6,8 @@ Test one shared assortment for both registers. In Explore, let a visitor scan a 
 
 ## Stock at full capacity
 
+The [3D rehearsal](study/post/README.md) fits the 16 dry products, including the Void tray. Six original sample packs fill the remaining briefs for design review. They carry no stock and the stamp album is free to explore.
+
 | Location | Current IDs | Visible units | Behind the front | Off-display reserve | Total units |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A and B · 14 makers + 6 unfilled briefs | 14 | 14 | 0 | 35 | 49 |

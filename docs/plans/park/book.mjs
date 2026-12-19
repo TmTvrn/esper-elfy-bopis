@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {rows} from './sketch.mjs'
 import {renderStudy} from './study/build.mjs'
+import {renderPost} from './study/post/build.mjs'
 
 const out=process.argv[2]
 assert.ok(out?.endsWith('.html'),'Provide an output path ending in .html')
@@ -22,10 +23,14 @@ const image=(id,path,mime)=>{
   images.push('<template id="'+id+'"><img alt="" src="data:image/'+mime+';base64,'+bytes.toString('base64')+'"></template>')
 }
 const level={0:'Station',5.4:'Loop',10.8:'Attic'}
+const dry=Object.fromEntries(rows('checkout').filter(r=>r.product_id&&/^[AB] |^Void /.test(r.fixture))
+  .map(r=>[r.product_id,r.slot]))
+assert.equal(Object.keys(dry).length,16)
 for(const r of rows('products')){
   const target={S:'The Station',L:'The Loop',A:'The Attic'}[r.zone[0]]
   data.push([r.zone,'Stock',r.product,r.current_stop+' · '+r.current_floor+' → '+r.proposed_home,
-    r.product_id+' · '+r.fixture+' · '+r.current_units+' units',target!==r.current_floor])
+    r.product_id+' · '+r.fixture+' · '+r.current_units+' units',target!==r.current_floor,
+    '',dry[r.product_id]?{slot:dry[r.product_id]}:undefined])
 }
 for(const r of rows('bays')){
   data.push([r.zone,'Bays',r.title,'Bay '+r.bay_id+' · '+level[r.current_y]+' → '+r.proposed_family_home+' · '+r.room,
@@ -73,7 +78,7 @@ assert.equal(new Set(art.map(a=>a.path)).size,art.length,'Duplicate painting')
 for(const key of Object.keys(zones))assert.ok(art.some(a=>a.keys.includes(key)),'Missing painting for '+key)
 const boards=['station','loop','attic'].map((key,i)=>'<div id="'+'SLA'[i]+'">'+read(key+'.svg')+'</div>')
 const blob=JSON.stringify({zones,data,art,rest:rows('amenities')}).replaceAll('<','\\u003c')
-const studies={spring:await renderStudy()}
+const studies={spring:await renderStudy(),post:await renderPost()}
 if(exterior)studies.crossing=await renderStudy({exterior,terrain:process.argv[4]})
 const model=JSON.stringify(studies).replaceAll('<','\\u003c')
 const html=read('book.html.in').replace('%%BOARDS%%',()=>boards.join('')).replace('%%DATA%%',()=>blob)

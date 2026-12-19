@@ -38,7 +38,7 @@ Use this painting for the final head, broken brass crescents, glass fingers, ope
 
 Read the two lane numbers from the approach. Follow a parcel through the glass elbow and inspect the star on its wrapping through a round magnifier. On the rack, a single maker gets one facing alongside its neighbours. Keep the spirit of the [existing counter](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) and [original treat molds](../../../art-source/shelf-atlas/display-lab/studies/astra/production/store/treats.webp).
 
-Use the [20-slot ledger](checkout.tsv) for actual stock, labels and order. Remove the repeated chocolate and popcorn faces in the painting. Keep Ghost Cream in the frozen chest. The left-hand rack and exit are composed for the painting. The floor plan controls their locations.
+Use the [20-slot ledger](checkout.tsv) and [interactive shelf](study/post/README.md) for actual stock, labels and order. Remove the repeated chocolate and popcorn faces in the painting. Keep Ghost Cream in the frozen chest. The left-hand rack and exit are composed for the painting. The floor plan controls their locations.
 
 ## Pond · Under the pond
 

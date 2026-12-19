@@ -90,7 +90,7 @@ button.active,.tabs [aria-pressed=true]{background:#a8efd5;color:#171633}
 <header><b>✦ &nbsp; WONDER WHEEL &nbsp; / &nbsp; EXPLORE</b><span>Mountain Park &nbsp; · &nbsp; Design study</span></header>
 <div class="title"><h1>The <em>sixth boat</em></h1>
 <nav class="tabs" aria-label="View"><button data-page="scenes">Paintings</button><button data-page="model">3D tour</button><button data-page="atlas">Floor plan</button><button data-page="drawings">Details</button></nav></div>
-<section id="model" hidden aria-label="3D tour"><nav id="venues" aria-label="3D locations" hidden><button data-venue="crossing">Crescent crossing</button><button data-venue="spring">The Tidekeeper</button></nav><div id="theatre"></div></section>
+<section id="model" hidden aria-label="3D tour"><nav id="venues" aria-label="3D locations"><button data-venue="crossing">Crescent crossing</button><button data-venue="spring">The Tidekeeper</button><button data-venue="post">Star Post</button></nav><div id="theatre"></div></section>
 <section id="scenes">
 <div id="canvas"><img id="hero" alt=""><div class="controls"><button id="prev" aria-label="Previous painting">←</button><button id="zoom">Enlarge</button><button id="next" aria-label="Next painting">→</button></div></div>
 <div class="reader"><div><div class="paging"><span id="index" class="label"></span><button class="aux" id="locate">Find on map →</button><button class="aux" id="takeTour" hidden>See in 3D →</button></div><h2 id="sceneTitle"></h2></div><p id="caption"></p></div>
@@ -131,7 +131,8 @@ const tours={
  'front-garden.png':['crossing','Petal gate'],
  'tidekeeper.png':['spring','Spring'],
  'sixth-boat.png':['spring','Loop'],
- 'falls-terrace.png':['spring','Terrace']
+ 'falls-terrace.png':['spring','Terrace'],
+ 'star-post.png':['post']
 }
 const categories={Stock:'items · current stop → proposed home',Bays:'bays · floor → proposed home',Cast:'figures and parts · select to inspect',Sets:'displays and visits · proposed use',Studies:'source families · art review'}
 const add=(parent,tag,text,cls='')=>{
@@ -153,8 +154,10 @@ function visits(floor){
 }
 q('[data-rest]').forEach(b=>b.onclick=()=>visits(b.dataset.rest))
 visits('Station')
-id('venues').hidden=!study.crossing
-for(const b of q('[data-venue]'))b.onclick=()=>showModel(true,b.dataset.venue)
+for(const b of q('[data-venue]')){
+ b.hidden=!study[b.dataset.venue]
+ b.onclick=()=>showModel(true,b.dataset.venue)
+}
 function showModel(visible,location=venue,pose){
  const theatre=id('theatre')
  if(visible&&theatre.firstChild&&location===venue&&!pose)return
@@ -171,7 +174,17 @@ function showModel(visible,location=venue,pose){
  viewer.onload=()=>{
    const root=viewer.contentDocument?.querySelector('main')
    if(!viewer.isConnected||!root)return
-   if(pose)Array.from(root.querySelectorAll('#poses button')).find(b=>b.textContent===pose)?.click()
+   if(pose&&location==='post'){
+     const canvas=root.querySelector('#scene')
+     const inspectPack=()=>{
+       const menu=root.querySelector('#maker')
+       menu.value=pose
+       menu.dispatchEvent(new viewer.contentWindow.Event('change'))
+       root.querySelector('#look').click()
+     }
+     if(canvas.dataset.ready==='yes')inspectPack()
+     else canvas.addEventListener('ready',inspectPack,{once:true})
+   }else if(pose)Array.from(root.querySelectorAll('#poses button')).find(b=>b.textContent===pose)?.click()
    resizeStudy=new ResizeObserver(()=>{viewer.style.height=Math.ceil(root.getBoundingClientRect().height)+'px'})
    resizeStudy.observe(root)
  }
@@ -265,6 +278,13 @@ function inspect(r){
  card.hidden=!r?.[7]
  if(card.hidden)return
  const c=r[7]
+ if(c.slot){
+   add(card,'small','Star Post · '+c.slot)
+   add(card,'h3',r[2])
+   add(card,'p',r[4])
+   add(card,'button','Turn the pack in 3D').onclick=()=>{page('model','post',c.slot);window.scrollTo(0,0)}
+   return
+ }
  add(card,'small',r[0]+' · '+c.access)
  add(card,'h3',r[2])
  add(card,'p',r[3])
