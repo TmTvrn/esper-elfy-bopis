@@ -1,11 +1,11 @@
 product_id	product	current_stop	current_floor	zone	proposed_home	fixture	current_units
-cookies	Quantum Cookies	chill	The Station	S1	Star Post	checkout 06	3
-ribbons	Licoria	chill	The Station	S1	Star Post	checkout 11	3
-rings	Void Snacks · Rings	chill	The Station	S1	Star Post	checkout 01	3
-solar	Solarchew	chill	The Station	S1	Star Post	checkout 12	3
-crisps	Chromabyte	chill	The Station	S1	Star Post	checkout 02	3
+cookies	Quantum Cookies	chill	The Station	S1	Star Post	checkout 01	3
+ribbons	Licoria	chill	The Station	S1	Star Post	checkout 16	3
+rings	Void Snacks · Rings	chill	The Station	S1	Star Post	checkout 06	3
+solar	Solarchew	chill	The Station	S1	Star Post	checkout 17	3
+crisps	Chromabyte	chill	The Station	S1	Star Post	checkout 07	3
 wedges	Void Snacks · Wedges	chill	The Station	S1	Star Post	Void variants	3
-mints	Mintkind	chill	The Station	S1	Star Post	checkout 16	3
+mints	Mintkind	chill	The Station	S1	Star Post	checkout 12	3
 moons	Void Snacks · Crescents	chill	The Station	S1	Star Post	Void variants	3
 petals	Sunpogo · Petals	chill	The Station	S1	Star Post	cold case	4
 coil	Sunpogo · Coil	chill	The Station	S1	Star Post	cold case	4
@@ -27,14 +27,14 @@ car-milk-0	Prismmilk Cascade	cooler	The Station	S1	Star Post	cold case	2
 car-milk-1	Prismmilk Twilight	cooler	The Station	S1	Star Post	cold case	2
 car-milk-2	Prismmilk Sunspark	cooler	The Station	S1	Star Post	cold case	2
 car-milk-3	Prismmilk Gleam	cooler	The Station	S1	Star Post	cold case	2
-express-corn	Star Popcorn	treats	The Station	S1	Star Post	checkout 03	4
-express-sun	Sunspill	treats	The Station	S1	Star Post	checkout 08	6
-express-curl	Curlcrop	treats	The Station	S1	Star Post	checkout 07	2
-express-puff	Chimepuff	treats	The Station	S1	Star Post	checkout 04	4
-express-zoom	Zoomchews	treats	The Station	S1	Star Post	checkout 13	6
-express-braid	Sunbraid	treats	The Station	S1	Star Post	checkout 14	3
-express-truffle	Sweet Mycelia	treats	The Station	S1	Star Post	checkout 17	4
-express-spark	Sparktwist	treats	The Station	S1	Star Post	checkout 18	2
+express-corn	Star Popcorn	treats	The Station	S1	Star Post	checkout 09	4
+express-sun	Sunspill	treats	The Station	S1	Star Post	checkout 10	6
+express-curl	Curlcrop	treats	The Station	S1	Star Post	checkout 08	2
+express-puff	Chimepuff	treats	The Station	S1	Star Post	checkout 02	4
+express-zoom	Zoomchews	treats	The Station	S1	Star Post	checkout 18	6
+express-braid	Sunbraid	treats	The Station	S1	Star Post	checkout 03	3
+express-truffle	Sweet Mycelia	treats	The Station	S1	Star Post	checkout 11	4
+express-spark	Sparktwist	treats	The Station	S1	Star Post	checkout 13	2
 car-prismelt	Prismelt	frostbox	The Station	S1	Star Post	cold case	3
 car-ghost	Ghost Cream	frostbox	The Station	S1	Star Post	cold case	2
 sip-blue	Cobalt Straw	sipzip	The Station	S7	Tideworks	family assortment	3
