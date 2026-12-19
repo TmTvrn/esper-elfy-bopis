@@ -2,9 +2,9 @@
 
 [Local boards](boards.html) · [All reference images](index.html) · [Sources](sources.tsv) · [Alternate paths](aliases.tsv) · [Draft prompts](../prompts/README.md)
 
-Open the HTML files locally with the Git LFS originals present. On GitHub, use the source and prompt links below. Each source is a visual reference. The proposed products, names and placements are open for review.
+Open the HTML files locally with the current Git LFS images downloaded. On GitHub, use the source and prompt links below. Each source is a visual reference. The proposed products, names and placements are open for review.
 
-Some .jpg sources contain PNG data. Copies use the extension matching the original bytes. The source index keeps the original filenames, sizes and checksums. For [Solbird Sun](solbird/solbird-sun.jpg), JPEGmini changed the working copy. The [conversion table](../../../../../../JPEGMINI-MAP.tsv) links its current checksum to the [original submission](https://github.com/TmTvrn/esper-elfy-bopis/blob/a0b1643cc97019c2bb4fe118cdcdae4c471cf418/art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solbird/solbird-sun.jpg).
+Some submitted .jpg files contain PNG data. The copies here use the extension that matches their contents. The [source index](sources.tsv) lists the submitted filenames alongside the current sizes and checksums. For [Solbird Sun](solbird/solbird-sun.jpg), use the JPEGmini file for artwork and reprints. Its previous checksum appears in the [conversion table](../../../../../../JPEGMINI-MAP.tsv) for historical reference.
 
 ## The snack market
 

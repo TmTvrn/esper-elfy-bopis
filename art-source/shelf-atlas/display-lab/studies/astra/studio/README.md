@@ -19,9 +19,9 @@ The [master index](inventory.tsv) lists 149 finished images, their native dimens
 | [Curio Cabinet](chatgpt/curio-cabinet/) | ChatGPT Images | 7 | [Daytide](chatgpt/curio-cabinet/01-daytide.png) |
 | [Under the Lens](chatgpt/under-the-lens/) | ChatGPT Images | 11 | [Sipzip Bubble Gel](chatgpt/under-the-lens/01-sipzip-bubble-gel.png) |
 
-## Finding the original artwork
+## Choosing artwork for reprints
 
-The [conversion table](../../../../../JPEGMINI-MAP.tsv) records the original and working editions of the 55 studio JPEGs changed by JPEGmini. The inventory describes the current files. For a reprint, use the original at [a0b1643c](https://github.com/TmTvrn/esper-elfy-bopis/tree/a0b1643cc97019c2bb4fe118cdcdae4c471cf418/art-source/shelf-atlas/display-lab/studies/astra/studio) and check its SHA-256 against the entry for its repository path. Both editions have the same dimensions. Compression can change the pixels.
+For reprints, use the files in the [master index](inventory.tsv). The 55 studio JPEGs processed by JPEGmini are the current masters. Check each file’s size and SHA-256 against its index row. The [conversion table](../../../../../JPEGMINI-MAP.tsv) records how these files changed. The older checksums are for history only.
 
 ## Working with the files
 

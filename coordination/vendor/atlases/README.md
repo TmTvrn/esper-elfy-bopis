@@ -8,4 +8,4 @@ For a card, load its sheet's `file` next to the index and crop `rect` as `[x, y,
 
 Each card records the job `id`, primary `board`, preview status, repository-relative `source`, source file `sha256` and native `[width, height]` in pixels. Use the full source files for close review. The sheets are sRGB previews with alpha, at most 2048 × 2048 pixels.
 
-Run `node --test coordination/vendor/jpegmini/indexes.test.mjs` from the repository root to check the preview sources against the final masters in the queue. Keep regenerated sheets and their index together. The check also verifies the studio inventory and traces original packaging receipts through the [conversion table](../../../art-source/JPEGMINI-MAP.tsv).
+Run `node --test coordination/vendor/jpegmini/indexes.test.mjs` from the repository root to check the preview sources against the final masters in the queue. Keep regenerated sheets and their index together. The check also verifies the studio inventory and packaging sources. For each converted file, the current size and checksum must match the last entry for its path in the [conversion table](../../../art-source/JPEGMINI-MAP.tsv).
