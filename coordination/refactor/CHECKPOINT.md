@@ -92,24 +92,26 @@ tools/refactor-gate.sh --no-browser             # skip the Explore smoke (minute
 
 1. **LFS.** Requires 0 pointers. With a pointer-only checkout the Display Lab suite generates 130 fewer tests and fails 575 more, so its counts mean nothing.
 2. `npm --prefix game run check:repo` and `npm --prefix game run verify`. The public game gets no more than this (decision 8).
-3. The Display Lab glob: `cd art-source/shelf-atlas/display-lab && node --test tools/*.test.mjs`. This includes `neon.test.mjs`, which must run 15/15 with no skips when hydrated.
+3. The Display Lab glob: `cd art-source/shelf-atlas/display-lab && node --test tools/*.test.mjs`. `neon.test.mjs` also runs as its own step and must be 15/15 with 0 skipped.
 4. **Explore smoke.** [`tools/gate-floor-smoke.mjs`](../../tools/gate-floor-smoke.mjs) uses headless Chromium on `floor/?qa=1`. Run browsers one at a time on shared VMs. It checks:
+   - A `Target crashed` runner error is the browser running out of memory, not a regression. Rerun the gate with no other browser running on the VM.
    - Every `floor/?…shot=` link in tracked files names a known view. `overview` comes from `game/src/run.js`.
    - `?qa=1&shot=gate` and Explore from the menu settle with 0 HTTP errors, 0 page errors, 0 `Unknown shot` warnings, 0 failed textures and 0 LFS pointers served.
    - **Walk.** Two simulated seconds of `W` move the visitor more than 1 m. Movement uses `floorQA.stepSim`, so it doesn't depend on the frame rate.
    - **Star Post price selection.** `Q` twice reaches the shelf. The aimed pack and then its neighbour (`floorQA.turnToNeighbor`) each land in the basket with the name and price the prompt showed (`Take <name>  ·  $<price>`).
    - **Lantern Lift.** From `O`, walk into the cabin, press `2`, and the eye rises more than 3 m.
    - **Restart and return.** `Esc` → End run → Explore returns to the Station. The Star Post shelf then resolves a pack again. Live texture growth between the two shelf visits is recorded for review, not judged; collectibles are never disposed today, see the [performance plan](../../docs/plans/explore-performance-overhaul.md).
-5. **Counts.** [`tools/gate-compare.mjs`](../../tools/gate-compare.mjs) compares the TAP totals with [`gate-baseline.json`](gate-baseline.json). Totals and passes may not drop, fails and skips may not rise, and any failure not listed in the baseline fails the gate. Raise the baseline only in a commit that says why.
+5. **Counts.** [`tools/gate-compare.mjs`](../../tools/gate-compare.mjs) compares the TAP totals with [`gate-baseline.json`](gate-baseline.json). Totals and passes may not drop, fails and skips may not rise, and any failure not listed in the baseline fails the gate. A `not ok … # TODO` is an expected failure and doesn't count; a cancelled test does. After an intentional change to the suites, such as removing tests, regenerate the counts from a passing run with `node tools/gate-compare.mjs <GATE_OUT> coordination/refactor/gate-baseline.json --rebaseline`, then commit with a reason.
 
 Baseline at `b62b710a` (`refactor/wave-0` plus M05), 0 pointers / 5,598 hydrated:
 
 | Step | Result |
 |---|---|
-| `check:repo` | 7/7 |
+| `check:repo` | 15/15 |
 | `verify` | 65 tests, 65 pass, 0 fail, 0 skip; layout has no overlaps; build OK |
 | Display Lab glob | 2,277 tests, 2,276 pass, 0 fail, 1 skip (local store photographs), about 70 s |
-| Explore smoke | 147 cited shots, 0 unknown; 0 HTTP errors, page errors, console errors or pointers; walk, Star Post (2 adjacent packs), lift, restart and return all pass; Explore at the Station 534 draws, 1.18 M triangles; about 6 min (SwiftShader, 1280×800, DPR 1) |
+| `neon.test.mjs` | 15 tests, 15 pass, 0 fail, 0 skip |
+| Explore smoke | 148 cited shots, 0 unknown; 0 HTTP errors, page errors, console errors or pointers; walk, Star Post (2 adjacent packs), lift, restart and return all pass; Explore at the Station 534 draws, 1.18 M triangles; about 6 min (SwiftShader, 1280×800, DPR 1) |
 
 Not in the gate:
 

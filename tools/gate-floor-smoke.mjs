@@ -4,7 +4,7 @@
 // node tools/gate-floor-smoke.mjs OUT_JSON
 //   GATE_PORT (default 5397), GATE_CHANNEL (e.g. "chrome" on a Mac; default: Playwright's Chromium)
 // Checks:
-//   1. Every `floor/?…shot=NAME` link in tracked text files names a known fixed view
+//   1. Every `floor/?…shot=<name>` link in tracked text files names a known fixed view
 //      (floorQA.settle rejects unknown keys before its first await; `overview` is handled by run.js).
 //   2. `floor/?qa=1&shot=gate` and `floor/?qa=1` + Explore settle with 0 HTTP 4xx/5xx, 0 page errors,
 //      0 "Unknown shot" warnings and 0 LFS pointers served as images or models.
@@ -38,7 +38,8 @@ const server = spawn(process.execPath, [path.join(ROOT, 'art-source/shelf-atlas/
   { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] })
 let browser
 try {
-  await once(server.stdout, 'data')
+  await Promise.race([once(server.stdout, 'data'),
+    once(server, 'exit').then(() => { throw Error('serve.mjs exited before listening on port ' + port) })])
   browser = await chromium.launch({ channel: process.env.GATE_CHANNEL || undefined, headless: true,
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
   report.browser = browser.version()
@@ -52,9 +53,13 @@ try {
     page.on('response', async r => {
       if (r.status() >= 400) report.http.push(`${r.status()} ${r.url()}`)
       const type = r.headers()['content-type'] || ''
-      const size = Number(r.headers()['content-length'] || 0)
-      if (r.status() === 200 && /image|gltf|octet/.test(type) && size > 0 && size < 1024) {
-        try { if ((await r.text()).startsWith('version https://git-lfs')) report.lfsPointers.push(r.url()) } catch {}
+      // serve.mjs streams images and models chunked, often without content-length, so read the body.
+      const length = r.headers()['content-length']
+      if (r.status() === 200 && /image|gltf|octet/.test(type) && (length === undefined || Number(length) < 1024)) {
+        try {
+          const body = await r.body()
+          if (body.length < 1024 && body.subarray(0, 24).toString() === 'version https://git-lfs') report.lfsPointers.push(r.url())
+        } catch {}
       }
     })
     const started = Date.now()
@@ -72,7 +77,7 @@ try {
         if (name === 'overview') continue
         let rejected = null
         window.floorQA.settle(name).catch(e => { if (rejected === null) rejected = e.message })
-        await new Promise(r => setTimeout(r, 0))
+        await Promise.resolve()
         if (rejected && /^Unknown fixed shot/.test(rejected)) unknown.push(name)
       }
       return unknown
