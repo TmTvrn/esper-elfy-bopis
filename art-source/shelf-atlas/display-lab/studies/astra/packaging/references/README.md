@@ -4,7 +4,7 @@
 
 Open the HTML files locally with the current Git LFS images downloaded. On GitHub, use the source and prompt links below. Each source is a visual reference. The proposed products, names and placements are open for review.
 
-Some submitted .jpg files contain PNG data. The copies here use the extension that matches their contents. The [source index](sources.tsv) lists the submitted filenames alongside the current sizes and checksums. For [Solbird Sun](solbird/solbird-sun.jpg), use the JPEGmini file for artwork and reprints. Its previous checksum appears in the [conversion table](../../../../../../JPEGMINI-MAP.tsv) for historical reference.
+Some submitted .jpg files contain PNG data. The copies here use the extension that matches their contents. The [source index](sources.tsv) lists the submitted filenames alongside the current sizes and checksums. For [Solbird Sun](solbird/solbird-sun.jpg), use the JPEGmini file for artwork and reprints. The [conversion table](../../../../../../JPEGMINI-MAP.tsv) records the superseded submission’s checksum for historical reference.
 
 ## The snack market
 

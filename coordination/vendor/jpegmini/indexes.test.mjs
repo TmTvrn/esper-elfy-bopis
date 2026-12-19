@@ -42,13 +42,19 @@ test('the studio inventory describes the current editions of the master files', 
   }
 })
 
-test('packaging sources list the current sizes and hashes, including Solbird Sun', () => {
+test('the packaging index and production queue agree on the current files, including Solbird Sun', () => {
   const refs = astra + 'packaging/references/'
   const rows = table(refs + 'sources.tsv')
+  const queue = JSON.parse(read('coordination/vendor/queue/queue.json'))
+  assert.equal(queue.references, refs)
+  const images = new Map(queue.images.map(image => [image.id, image.sha256]))
+  assert.equal(images.size, queue.images.length)
+  assert.equal(images.size, rows.length)
   assert.ok(rows.some(r => r.file === 'solbird/solbird-sun.jpg'))
   assert.equal(new Set(rows.map(r => r.file)).size, rows.length)
   for (const r of rows) {
     const path = refs + r.file
+    assert.equal(images.get(r.file), r.sha256, path)
     assert.deepEqual(identity(path), [r.sha256, Number(r.bytes)], path)
   }
 })

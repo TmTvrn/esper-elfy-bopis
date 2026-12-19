@@ -460,7 +460,7 @@
 {"id":"soft-apocalypse/soft-apocalypse-logo.png","group":"soft-apocalypse","pixels":"1536×1024","sha256":"3037ce46e2ef350bacec1fff801deb00e79faffaf876b419f38ddfdcb605298d","excluded":false},
 {"id":"solarchew/solarchew-pack.png","group":"solarchew","pixels":"1024×1024","sha256":"1187afb11a803190839e566ce77375a3875bbc63fa1bdf7bbfbf449a01c3edc2","excluded":false},
 {"id":"solbird/solbird-logo.png","group":"solbird","pixels":"1024×1024","sha256":"988fd56500a12f8fc5f5f288fadb862088cac71a737fc39ce1188cda585ebe76","excluded":false},
-{"id":"solbird/solbird-sun.jpg","group":"solbird","pixels":"4800×4000","sha256":"260a67815da0ef46917e182281671eccc5e12633e56e520d102784c2fd04e711","excluded":false},
+{"id":"solbird/solbird-sun.jpg","group":"solbird","pixels":"4800×4000","sha256":"31c608e198f930f0de576d17d95f5151623d638ae02c7b061ca2c8ae0828996d","excluded":false},
 {"id":"solghee/solghee-drop.png","group":"solghee","pixels":"1280×896","sha256":"8ba8cb2e902fc57b6a931786c5f154c972007c02a596ffc2484de77ad1a16628","excluded":false},
 {"id":"solthread/solthread-logo.png","group":"solthread","pixels":"1024×1024","sha256":"6120621a23e3b03b1b54f272482b475d712e37c9e41784ee7936ff2d4fc4d613","excluded":false},
 {"id":"spartan/spartan-logo.png","group":"spartan","pixels":"1254×1254","sha256":"fb87440908aaf800269fcd752794ce88caed8eb16f9c16aed40ddc305059c757","excluded":false},
