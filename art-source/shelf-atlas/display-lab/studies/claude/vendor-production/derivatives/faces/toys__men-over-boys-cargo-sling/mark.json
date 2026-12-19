@@ -26,5 +26,6 @@
     100
   ],
   "method": "rectangular crop",
-  "face": "Bolt Crew name plate badge (plate kept opaque; logo too small to key cleanly)"
+  "face": "Bolt Crew name plate badge (plate kept opaque; logo too small to key cleanly)",
+  "superseded_by": "3d97025cf73325030d09706c30420fde95867fdbd9b0eb23599b1eefd241c6d4 (JPEGmini canonical, decision 6)"
 }

@@ -30,6 +30,7 @@
   "job": "retail/moonmilk-night-shakes",
   "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e"
+  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "superseded_by": "204b542cb731cf8439d4244e7cdd05d4a69f3c88c2ac4adeca2e40242dad5e5f (JPEGmini canonical, decision 6)"
  }
 }

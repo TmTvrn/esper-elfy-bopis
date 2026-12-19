@@ -26,5 +26,6 @@
     "title": "Specimen window"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "16d225a7bdc550e882c79d76944afd05e453901a130c95f081675d9e3362e875 (JPEGmini canonical, decision 6)"
 }

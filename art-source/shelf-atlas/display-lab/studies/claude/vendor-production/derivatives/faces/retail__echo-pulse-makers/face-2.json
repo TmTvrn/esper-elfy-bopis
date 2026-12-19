@@ -39,5 +39,6 @@
     "title": "Echo Pulse · wave drum"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "867b006d2864c0f85216c3b13ce75461510d90cf6b9abfa15f53cbfa83bcec5c (JPEGmini canonical, decision 6)"
 }

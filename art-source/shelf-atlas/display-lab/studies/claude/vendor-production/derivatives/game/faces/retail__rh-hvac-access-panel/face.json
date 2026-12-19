@@ -10,7 +10,8 @@
     "bytes": 116036,
     "width": 225,
     "height": 329,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "381535d9024a4eb7a83c41bf2adb70dbeae4df6fa43b91593fc55e422fc684ae (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -116,7 +117,8 @@
       1152,
       864
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "ddabf3b29861ada3a555ef8af2bb7e91d49f03e365281167d2e193b634d75af8 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "plants",

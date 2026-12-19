@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "cbc78a3d15a53341646eafa39ac002f16e67bb35bb62e32922a59ba6709f2440 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/soft-portal/master-uncut.jpg",
-  "sha256": "3a7b5587beaa3777ef6334fa00c467713916acc37ab7be5cc4ed851fc4b54676",
+  "sha256": "0f65008b5b5cc0eaaa604a11bda9a9f3b401c5caeeb1cbd8eff209e03aa36188",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

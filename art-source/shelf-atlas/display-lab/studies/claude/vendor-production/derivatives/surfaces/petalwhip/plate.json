@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "f226fb051248c3c5d820df82c584dd3aeb152872e18b8bae01397169f17343d2 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1277,
@@ -76,7 +77,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/prompt.txt",
   "prompt_sha256": "38ba6cf23d2804f071b726c7cfe46835f2e87ba8fec28e2de569b245c21c8b0e",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nSwirl raspberry mousse into a speckled blossom. At the last turn one creamy leaf folds into the shape of a tiny spoon. A slim ivory ring frames the flower. Keep the blossom and spoon inside the circle.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nSwirl raspberry mousse into a speckled blossom. At the last turn one creamy leaf folds into the shape of a tiny spoon. A slim ivory ring frames the flower. Keep the blossom and spoon inside the circle.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "f226fb051248c3c5d820df82c584dd3aeb152872e18b8bae01397169f17343d2 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "e68fb1d75cf7284b51ca6ccbff7898a4605e137d8ddbec644b123680c5014ebd (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py petalwhip --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg --branch neon/vendor-art --commit f69494f162fd800000a18fcc5c5bb969ae351360 --size 212x212 --clear-dia 170 --demo-scale 1.8 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -99,7 +102,7 @@
  "made": "2026-12-18T00:12:53Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/petalwhip/master-uncut.jpg",
-  "sha256": "c126cf3680d415dbdba7c2da40c7f72e80773109690462bdaf762b70ddf84308",
+  "sha256": "e68fb1d75cf7284b51ca6ccbff7898a4605e137d8ddbec644b123680c5014ebd",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

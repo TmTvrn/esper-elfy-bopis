@@ -107,7 +107,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8"
+  "sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+  "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__fort-collins-turn-gate --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
 }

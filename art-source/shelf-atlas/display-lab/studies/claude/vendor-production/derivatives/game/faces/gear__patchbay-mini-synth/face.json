@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
     "commit": null,
-    "sha256": "0da44d1795f42ad7cb474ddc513706adbc5034fd3b770c009f25f1c507b01408",
-    "bytes": 1324858,
+    "sha256": "ab5d7062ee6a02d3a10556cf11bab90b60ea1b7fa28095075bd7c1f3d6b6d147",
+    "bytes": 1207331,
     "width": 1152,
     "height": 864,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "859a8411f5e11b80b8f1ac5bcccdb60a4537d0369058cb8dea07da3a899cc5b9 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "music",

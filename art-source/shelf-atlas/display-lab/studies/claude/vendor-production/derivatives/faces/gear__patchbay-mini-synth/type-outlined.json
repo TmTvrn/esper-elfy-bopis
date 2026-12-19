@@ -44,5 +44,6 @@
     "title": "Pocket patch synth"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "859a8411f5e11b80b8f1ac5bcccdb60a4537d0369058cb8dea07da3a899cc5b9 (JPEGmini canonical, decision 6)"
 }

@@ -44,5 +44,6 @@
     0
   ],
   "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; polygon die-cut mask (source coords, warped)",
-  "face": "front panel, chamfered top corners"
+  "face": "front panel, chamfered top corners",
+  "superseded_by": "0532b9a289b08a9b7354a18d4fb3e54fa4416961d463a5f109d213b0bfe6870b (JPEGmini canonical, decision 6)"
 }

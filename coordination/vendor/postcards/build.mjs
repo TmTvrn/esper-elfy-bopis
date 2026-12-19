@@ -2,7 +2,8 @@
 // "letter" or "a4", or use the default for the portable collection.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
-import {createHash} from 'node:crypto'
+import {readMap} from '../jpegmini/map.mjs'
+import {verifyMaster} from '../jpegmini/verify.mjs'
 import assert from 'node:assert/strict'
 import {places} from './places.mjs'
 import {front,back,ticket} from './artwork.mjs'
@@ -13,6 +14,7 @@ const read=(s,encoding)=>readFileSync(new URL(s,root),encoding)
 const asset=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const uri=(type,bytes)=>'data:image/'+type+';base64,'+bytes.toString('base64')
 export function cards(view=false){
+ const editions=readMap()
  const jobs=places.map(q=>{
    const folder=lab+'claude/vendor-production/derivatives/surfaces/'+q.slug+'/'
    const r=JSON.parse(read(folder+'plate.json','utf8'))
@@ -22,8 +24,10 @@ export function cards(view=false){
    assert.equal(r.slug,q.slug)
    assert.deepEqual(r.plate_crop_px,[0,42,1344,672])
    assert.deepEqual(r.master.pixels,[1344,756])
+   assert.equal(r.master.path,lab+'neon/vendor-art/surfaces/07-luna-line/'+q.slug+'/'+q.slug+'.jpg')
+   assert.ok(editions.has(r.master.path),'Missing Luna Line conversion for '+q.slug)
    const bytes=read(r.master.path)
-   assert.equal(createHash('sha256').update(bytes).digest('hex'),r.master.sha256)
+   verifyMaster(r.master,bytes,editions)
    const image=uri('jpeg',bytes)
    const record={...q,front:front(q,image),back:back(q)}
    if(view){

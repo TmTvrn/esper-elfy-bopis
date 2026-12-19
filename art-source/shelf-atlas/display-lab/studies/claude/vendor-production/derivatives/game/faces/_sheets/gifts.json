@@ -127,7 +127,8 @@
         "bytes": 2512575,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "8745becf0b4100a075ef9098fcc398709e61d025507bccd2856fcb824218abd5 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/bad-apple-fragrance",
       "face": "face",
@@ -214,14 +215,16 @@
         "bytes": 94083,
         "width": 726,
         "height": 96,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "5063cce095ff0e22703390a0f72f08ca9ab96a2d9e9a49ed08c4288449ae1993 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/clearspace-grove",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__clearspace-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8"
+      "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+      "superseded_by": "79a2873e5a44cd8edd9c19a1a20f47f39b1dfd4c6521f8d3406e4c938179c5c5 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 6,
@@ -272,7 +275,8 @@
         "bytes": 129588,
         "width": 224,
         "height": 417,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "1213fbf5d08f3c492cfd48881630fe6ce5e064958a2972b501a6e83a5de7cf62 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/common-scent-gift-set",
       "face": "face",
@@ -301,7 +305,8 @@
         "bytes": 699279,
         "width": 563,
         "height": 456,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "1c7dae9fca6b13f87e708f40eac0a5e76c8b3cf34144525ae86afb35dd00d729 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/daytide-scent-pair",
       "face": "face",
@@ -330,7 +335,8 @@
         "bytes": 3309576,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "849558c117c0b1c97e805d54ded62633f0ce82b9b7e69fe69b8b386a59c735a8 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/dead-battery-society-fragrance",
       "face": "face",
@@ -359,7 +365,8 @@
         "bytes": 131269,
         "width": 922,
         "height": 113,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "fea544a7defe5148b97385cba4923e81f28e099fc94bfab318464932da1c5d53 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/eclipse-atelier-grove",
       "face": "face-2",
@@ -417,14 +424,16 @@
         "bytes": 76069,
         "width": 355,
         "height": 132,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "56a5453f4554a4b774ea04fe22eb081ef486e9e7bd4c1579220c2ad63908adf9 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/ember-glass-grove",
       "face": "face-2",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ember-glass-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+      "superseded_by": "ca49cec4ecbe41a5c99768ac32f3610b54c53c77ad0103f8bf89db682e4e4b91 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 13,
@@ -446,14 +455,16 @@
         "bytes": 52267,
         "width": 172,
         "height": 184,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "abb1213032431b39f8653f267bca3812f6262212ce85fc3607b5b99536494ba3 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/ember-glass-grove",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ember-glass-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+      "superseded_by": "ca49cec4ecbe41a5c99768ac32f3610b54c53c77ad0103f8bf89db682e4e4b91 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 14,
@@ -482,7 +493,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+      "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 15,
@@ -504,14 +516,16 @@
         "bytes": 66197,
         "width": 277,
         "height": 113,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "f0c82db673cdec97d54950a3f6faf44e8a1f2e3b7bbf7a2956126864e812adff (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/fern-spiral-grove",
       "face": "face-3",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+      "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 16,
@@ -540,7 +554,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+      "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 17,
@@ -562,14 +577,16 @@
         "bytes": 156695,
         "width": 308,
         "height": 355,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "ce4b236ff7192c3bef9508495814143c0c1fc4cb4c681e1969260f53e8c50c34 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/glass-grove-grove",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__glass-grove-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa"
+      "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+      "superseded_by": "3b14a02f9e77fe470d2fbda31ef834076eee960f31782280f49fea02e14815c7 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 18,
@@ -591,7 +608,8 @@
         "bytes": 403999,
         "width": 507,
         "height": 546,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "baadf235064eb80702bbf23cea93f52a7b7d06390f9e349a337331207ef89f30 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/lunar-vine-grove",
       "face": "face",
@@ -620,7 +638,8 @@
         "bytes": 1558404,
         "width": 816,
         "height": 1170,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "deb9a2994aed4dd8034561ba3d4708200a148d9ab84f7c2a383da253817394a2 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/plume-shard-kiosk",
       "face": "face",
@@ -656,7 +675,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__plume-shard-makers",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee"
+      "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+      "superseded_by": "8081c771eac8f93e98e2d51b92ead749cb2174447d2b093b84df6e7d68d8dc0a (JPEGmini canonical, decision 6)"
     },
     {
       "index": 21,
@@ -685,7 +705,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__prana-pulse-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82"
+      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82",
+      "superseded_by": "61ca645606eb1b7d921bc99098e53fb34d78f032815d0f470be653231bd50398 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 22,
@@ -714,7 +735,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__prana-pulse-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82"
+      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82",
+      "superseded_by": "61ca645606eb1b7d921bc99098e53fb34d78f032815d0f470be653231bd50398 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 23,
@@ -736,14 +758,16 @@
         "bytes": 216418,
         "width": 355,
         "height": 402,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "32704b995848f61fe939fc25ae0a4638b16a41985265961c1e54418ed705018c (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/root-rising-grove",
       "face": "face",
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__root-rising-grove",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8"
+      "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
+      "superseded_by": "67628bab4689a0cddf1d9cd89e779d38d6f94469a24be8cbb6e0b9a4f7727996 (JPEGmini canonical, decision 6)"
     },
     {
       "index": 24,
@@ -794,7 +818,8 @@
         "bytes": 618418,
         "width": 915,
         "height": 318,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "5f8eaa9af5fde1699cc0fe8ea570dfc3815a786d6229a3d81a89a790c908ab4e (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/sewer-mermaid-valve-mist",
       "face": "face",
@@ -852,7 +877,8 @@
         "bytes": 2167196,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "50c9b9d2995d64df2934974e471b9df9319aa5c7a1b39331aac9716b69bbb2e6 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/sunpogo-portrait",
       "face": "face",
@@ -881,7 +907,8 @@
         "bytes": 198409,
         "width": 932,
         "height": 135,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "3c7d2025268debdd30d4898f5a0f69384498be78f0a4eb294e787698564c9b4d (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/velvet-chainsaw-scent-trio",
       "face": "face-2",
@@ -910,7 +937,8 @@
         "bytes": 1069048,
         "width": 873,
         "height": 490,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "d5893f5c078eaca7a391dfa289a54f5348cdc591ba5809771bef0883ce235d9a (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/velvet-chainsaw-scent-trio",
       "face": "face",
@@ -968,7 +996,8 @@
         "bytes": 351579,
         "width": 766,
         "height": 455,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "3cc59bf113feb72b169798181ffaa5e3150f2ad1206b398d911f288a0f88fac2 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/virelight-grove",
       "face": "face",
@@ -1004,7 +1033,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__windveil-makers",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+      "superseded_by": "1f62c6402c2fcb1ebc4efb30a57989e97343f0deecd57fa746fd370b0e3dc4bf (JPEGmini canonical, decision 6)"
     },
     {
       "index": 33,
@@ -1033,7 +1063,8 @@
       "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__windveil-makers",
       "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
       "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+      "superseded_by": "1f62c6402c2fcb1ebc4efb30a57989e97343f0deecd57fa746fd370b0e3dc4bf (JPEGmini canonical, decision 6)"
     }
   ],
   "family": "gifts",

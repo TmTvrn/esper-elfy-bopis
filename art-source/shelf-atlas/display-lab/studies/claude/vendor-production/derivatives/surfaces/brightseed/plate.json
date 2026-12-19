@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "05d2f6567e7c04bb93cc9bb0cb03f3e62811a9e43f4a518e8a2e90242cb5cf4c (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   918,
@@ -73,7 +74,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/prompt.txt",
   "prompt_sha256": "4b744a607521dc8622fefda6e5bcb702b93e4e21169be54e68527ef4571a06b4",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nCut through one plump ruby seed to reveal its tart crystalline pith. Imagine translucent garnet glass over a gold field with a single ruby drop about to fall. Keep the contour bold at the size of a thumbnail.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nCut through one plump ruby seed to reveal its tart crystalline pith. Imagine translucent garnet glass over a gold field with a single ruby drop about to fall. Keep the contour bold at the size of a thumbnail.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "05d2f6567e7c04bb93cc9bb0cb03f3e62811a9e43f4a518e8a2e90242cb5cf4c (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "a8ae5ec7120632b0ed54eb2176c00908d39f9323ee353999c01c3752552806e0 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py brightseed --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg --branch neon/vendor-art --commit e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/brightseed/brightseed.jpg",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -96,7 +99,7 @@
  "made": "2026-12-18T00:12:21Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/brightseed/master-uncut.jpg",
-  "sha256": "ab6ba05f67e12a3d99112ab38809bce4ab899445c5b55f181f43cf869f9c42c8",
+  "sha256": "a8ae5ec7120632b0ed54eb2176c00908d39f9323ee353999c01c3752552806e0",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

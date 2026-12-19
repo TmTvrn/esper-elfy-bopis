@@ -16,7 +16,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/face.png",
    "sha256": "5307530bbb3414fdeb5a23f043b557ef836d341b2d33f30db8e88d963f125314",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "8c364295a38ee488958ad8461beeeb4bca4a628e2eb1408ceba7cef060330407 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",

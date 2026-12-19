@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/face.png",
    "sha256": "e5a70fb64e7d01ff8b1851dddfcb157482ca792d9846ed73099d012af069f864",
-   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+   "superseded_by": "22f83090b635fcf23de86ac8810adc613990ccb4c00622b780c5f1037b96516a (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",

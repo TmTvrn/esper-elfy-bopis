@@ -18,6 +18,7 @@ Generation provenance & resolution honesty (per docs/production.html)
 - Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "chimepuff_picnic_plate"`).
 - Native resolution: 1344 x 756 px (16:9, 300 DPI).
 - Raw file integrity: SHA-256 `803b25461e527b87a3c992e391dc44981fc941d518db0294bea0dfe10927cce6` (byte-identical unmodified raw `generate_image` output).
+  Superseded by: 54942ca77379dddc16e4dd4fd674fc4f868d5f851fb65951c44fec000609a8f8 (JPEGmini canonical, decision 6)
 - Zero artificial upscaling: `chimepuff-picnic-plate.jpg` and `chimepuff-picnic-preview.png` are preserved strictly at native 1344 x 756 resolution (0x upscale).
 - Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 127.1, 127.2, 127.1), zero perspective skew, zero cast shadows on the gray ground.
 - Verbatim generation prompt (exact string passed to `generate_image`):

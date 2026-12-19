@@ -121,7 +121,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "88697159dbce088de2c86dd652e30cd57a0041c4367dd7142209de336a0a9ae9 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "plants",

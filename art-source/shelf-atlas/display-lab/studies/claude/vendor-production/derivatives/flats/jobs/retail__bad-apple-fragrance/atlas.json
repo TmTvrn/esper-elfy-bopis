@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/face.png",
    "sha256": "7442e8a95687c0f696f9dd7efe7c384cc6c044017899d940b9400b9cabce6b83",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "8745becf0b4100a075ef9098fcc398709e61d025507bccd2856fcb824218abd5 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",

@@ -41,5 +41,6 @@
     "title": "Stillgrove · Furrow"
   },
   "status": "ready",
-  "worker": "W7"
+  "worker": "W7",
+  "superseded_by": "a3cb58262bd3d266ffa504279ab132f2494912e8d4f99f31b3dfa7fed3b39079 (JPEGmini canonical, decision 6)"
 }

@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "fcc58905dfac8cbe864f866725378931da6219b9264262ece3889c0bc1cd9062 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   813,
@@ -73,7 +74,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/prompt.txt",
   "prompt_sha256": "6de96efe63f8fa463be0322f967261c4c04c6300dd411ca3ade81f8f1c1d8e8c",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFloat a clear sapphire mushroom cap above a tiny cluster of suspended prism gills. Make a luminous turquoise silhouette with two large beads of condensation. Leave a deep ultramarine field behind it for the light box.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFloat a clear sapphire mushroom cap above a tiny cluster of suspended prism gills. Make a luminous turquoise silhouette with two large beads of condensation. Leave a deep ultramarine field behind it for the light box.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "fcc58905dfac8cbe864f866725378931da6219b9264262ece3889c0bc1cd9062 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "1c3c9c3f9e3b610b8fa3df74141200e8cc4d1735309de367db41b2751b561dc5 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py icespore --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg --branch neon/vendor-art --commit f69494f162fd800000a18fcc5c5bb969ae351360 --role \"inner decal (100 x 120 teardrop inside the slush handle)\" --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -96,7 +99,7 @@
  "made": "2026-12-18T00:12:58Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/icespore/master-uncut.jpg",
-  "sha256": "9b8e751059fa97be44d3537134661ecb8fe1b633dd1964527de04231db06ad60",
+  "sha256": "1c3c9c3f9e3b610b8fa3df74141200e8cc4d1735309de367db41b2751b561dc5",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

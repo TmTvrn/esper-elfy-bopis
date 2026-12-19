@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "48f3927f3b1704d05ba35499b5de5d6fcc57db83482f608ab9f75c1759d15acc (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/pocket-twins/prompt.txt",
   "prompt_sha256": "f649cefeafe15250013db70cc1c23a63e7424995567161309634c7856a9318b1",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nOne expressive full-size plush resident and its tiny companion curl toward each other across two separate fabric patches. Use the reference creature exactly. Trace a chunky running stitch around both shapes, loops ending in contrasting thread.\n\nAspect 2:1. Keep both separate left and right fabric patches cleanly centered vertically within the 2:1 band and clear of the central vertical cut."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nOne expressive full-size plush resident and its tiny companion curl toward each other across two separate fabric patches. Use the reference creature exactly. Trace a chunky running stitch around both shapes, loops ending in contrasting thread.\n\nAspect 2:1. Keep both separate left and right fabric patches cleanly centered vertically within the 2:1 band and clear of the central vertical cut.",
+  "input_sha256_superseded_by": "49a69187a31549106f7d0e42959eb375080a976e4c6f1d6331134e70e787460e (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "48f3927f3b1704d05ba35499b5de5d6fcc57db83482f608ab9f75c1759d15acc (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "90fc2c2e88ce8534b9e39d7c20796cc8c4f6078a5ec61db7e35d04549a3bcff1 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py pocket-twins   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
  "render_note": null,
@@ -128,7 +132,7 @@
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/pocket-twins/master-uncut.jpg",
-  "sha256": "e13c94d15029e59cc5a41a30e8d66c6649e6286292d1b0d0c00b49850140244a",
+  "sha256": "90fc2c2e88ce8534b9e39d7c20796cc8c4f6078a5ec61db7e35d04549a3bcff1",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

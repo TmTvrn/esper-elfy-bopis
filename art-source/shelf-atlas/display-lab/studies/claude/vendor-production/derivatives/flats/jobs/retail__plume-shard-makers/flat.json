@@ -81,7 +81,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee"
+  "sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+  "superseded_by": "8081c771eac8f93e98e2d51b92ead749cb2174447d2b093b84df6e7d68d8dc0a (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-makers --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-makers --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "8081c771eac8f93e98e2d51b92ead749cb2174447d2b093b84df6e7d68d8dc0a (JPEGmini canonical, decision 6)"
 }

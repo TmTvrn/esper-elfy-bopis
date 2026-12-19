@@ -61,7 +61,8 @@
         "bytes": 2353613,
         "width": 1774,
         "height": 887,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "d840d8679c1aaa296bea57cf12dba516dc96ffd73d9fe4adc22bcde38d9997f7 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/arc-forge-hoverboard",
       "face": "face",
@@ -90,7 +91,8 @@
         "bytes": 3626494,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "864ee85c03e2edb7a685b45b948121bd04539284302710f1c481b9f931b03c0d (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/asphalt-jelly-splat-course",
       "face": "face",
@@ -119,7 +121,8 @@
         "bytes": 3200797,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "3ef18f41a32bcbe11a32c940e3a78aa5d83af1dd0c92c3b00b650d5a62517270 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/bramblepop-step-trail",
       "face": "face",
@@ -180,7 +183,8 @@
         "bytes": 2052417,
         "width": 957,
         "height": 1243,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "0e286ea37e4a39fcf81f3504da73913d1e2e7a3befb6fc4df5a0a7945e875cc2 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/foamline-foam-track",
       "face": "face",
@@ -209,7 +213,8 @@
         "bytes": 1389088,
         "width": 1365,
         "height": 757,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "921e97d971136f712b83c3983547e73a9dde695ed4c2b8ce14a1cad8eaf13806 (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/gloss-garage-shell-kit",
       "face": "face",
@@ -238,7 +243,8 @@
         "bytes": 2257259,
         "width": 1536,
         "height": 1024,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "56e275011670645f6f221e08e5ae38088d09e15eccefb1c7a7a39e1c4fae6f7d (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/ponderosa-trail-ride",
       "face": "face",
@@ -296,7 +302,8 @@
         "bytes": 2267069,
         "width": 1774,
         "height": 887,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "da4ce47d1e429a4d1c17069f44df5a31462b9f6bd1015c1901704815b48c9d8b (JPEGmini canonical, decision 6)"
       },
       "job_id": "gear/zoomkin-hover-scooter",
       "face": "face",

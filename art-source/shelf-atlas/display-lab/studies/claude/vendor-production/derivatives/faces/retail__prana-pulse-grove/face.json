@@ -41,5 +41,6 @@
   "status": "ready",
   "worker": "W10",
   "face": "rhythm lamp: fibre fronds around a lit column on a round base",
-  "cutout_confidence": 0.488
+  "cutout_confidence": 0.488,
+  "superseded_by": "61ca645606eb1b7d921bc99098e53fb34d78f032815d0f470be653231bd50398 (JPEGmini canonical, decision 6)"
 }

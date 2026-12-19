@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "cec4e3596c3691c979ef23f3d413aaa5905113329bb29884aea52038cf00a257 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/prompt.txt",
   "prompt_sha256": "2d1de37fa42c1c0f71d62fc595e3d521ce9603a2726abb8caa7474615df2f84c",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA current flows from a split pearlescent shell on the left to a checkered buoy on the right. Turquoise and blueberry streams meet around two coral shoals. A dashed wake follows a single navigable route across a top-down nautical chart.\n\nAspect 2:1. Keep the shell, checkered buoy, coral shoals, and dashed wake route centered cleanly within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA current flows from a split pearlescent shell on the left to a checkered buoy on the right. Turquoise and blueberry streams meet around two coral shoals. A dashed wake follows a single navigable route across a top-down nautical chart.\n\nAspect 2:1. Keep the shell, checkered buoy, coral shoals, and dashed wake route centered cleanly within the 2:1 band.",
+  "input_sha256_superseded_by": "dfaeca0b5978a9f8be5c3925117bb044572db586d5df4f8fc98debff7524fa5e (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "cec4e3596c3691c979ef23f3d413aaa5905113329bb29884aea52038cf00a257 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "d519e9a3817326e96eac3f128d6c577cd9a99f3e6b8bfbb2b20a1f903b54247a (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py blueberry-channel  # calls tools/surface_plate.py blueberry-channel --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg --branch neon/vendor-art --commit 634a8cee79c1417f18a8b2bcfe59bed060a0f736 --size 468x234",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -124,13 +128,14 @@
  "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/blueberry-channel/master-uncut.jpg",
-  "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+  "sha256": "d519e9a3817326e96eac3f128d6c577cd9a99f3e6b8bfbb2b20a1f903b54247a",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/blueberry-channel/blueberry-channel.jpg",
    "branch": "neon/vendor-art",
    "commit": "634a8cee79c1417f18a8b2bcfe59bed060a0f736",
-   "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92"
+   "sha256": "ca3378cb4588fade2d43d61f5179b2251bacf4a05e57c4642590b2539f207c92",
+   "superseded_by": "cec4e3596c3691c979ef23f3d413aaa5905113329bb29884aea52038cf00a257 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  }

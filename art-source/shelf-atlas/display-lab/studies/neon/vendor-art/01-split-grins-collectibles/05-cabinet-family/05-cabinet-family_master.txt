@@ -8,8 +8,8 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split
 Aspect Ratio: 16:9
 Native Dimensions: 1344 x 756
 Format: JPEG (RGB)
-File Size Bytes: 687355
-SHA-256: d11bda6138e1828d380e36f2bc045ea13820047a859d40785c006d25f726f00a
+File Size Bytes: 184000
+SHA-256: 2742fd75fc20012d01016b06d89def514c866fcc9fe8c869c810611887e29ec6
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/casting/refs/seam_stalker.jpg

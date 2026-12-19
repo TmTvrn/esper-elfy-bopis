@@ -8,8 +8,8 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split
 Aspect Ratio: 4:3
 Native Dimensions: 1152 x 864
 Format: JPEG (RGB)
-File Size Bytes: 688302
-SHA-256: b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8
+File Size Bytes: 258215
+SHA-256: 2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d
 
 Resolved Reference Repo Paths (3 core refs passed; 4th source ref plant-room-scene.png omitted due to 3-image tool cap and no-Earth-plants rule):
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/renewal/renewal-logo.png

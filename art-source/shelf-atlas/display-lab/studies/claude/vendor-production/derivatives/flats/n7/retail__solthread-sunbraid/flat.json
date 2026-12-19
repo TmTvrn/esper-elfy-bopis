@@ -23,7 +23,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/face.png",
-   "sha256": "4486cfd0379be938b82581a4361e8f765700351fba8e66b3ba24a23047d5027c",
+   "sha256": "c8d478159e550f76c7617526fdfd6d7ebca9705816f7b45ee24a9c2c6ae21cca",
    "px": [
     480,
     660
@@ -62,5 +62,6 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "tools/workers/n7-B/flatbuild.py (from F4 build.py)"
- ]
+ ],
+ "superseded_by": "d581bb99a0fa04f445e0983fce2443b56b18a86f00022f4cfe429a9510de1496 (JPEGmini canonical, decision 6)"
 }

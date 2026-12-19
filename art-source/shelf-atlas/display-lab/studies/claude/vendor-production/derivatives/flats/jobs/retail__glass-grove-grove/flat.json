@@ -17,7 +17,7 @@
  "faces": [
   {
    "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/face.png",
-   "sha256": "dd791d341116347e6e7751ef177b6c91f82c171b0365aa0cec8b73722dd57857",
+   "sha256": "ce4b236ff7192c3bef9508495814143c0c1fc4cb4c681e1969260f53e8c50c34",
    "px": [
     308,
     355
@@ -103,7 +103,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa"
+  "sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+  "superseded_by": "3b14a02f9e77fe470d2fbda31ef834076eee960f31782280f49fea02e14815c7 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "3b14a02f9e77fe470d2fbda31ef834076eee960f31782280f49fea02e14815c7 (JPEGmini canonical, decision 6)"
 }

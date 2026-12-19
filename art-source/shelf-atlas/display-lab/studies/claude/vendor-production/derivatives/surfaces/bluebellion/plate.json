@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "39127370edebac9225974e2c23fcee6909ccf5f3c3b5e17c1e208bc9600b736e (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/bluebellion/prompt.txt",
   "prompt_sha256": "0d18ff7d8977fdf48f0e22bccac2235812bfabfc3f8eca2a6fc00884aa7ca976",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal square fields. In the left, a tight curling spoon flicks flakes against pale blue with a flash of yellow. In the right, the same spoon carries a glossy midnight swirl against deep indigo. Keep the spoon designs clear of the central cut.\n\nAspect 2:1. Keep both equal left and right fields cleanly centered vertically within the 2:1 band and clear of the central vertical cut."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal square fields. In the left, a tight curling spoon flicks flakes against pale blue with a flash of yellow. In the right, the same spoon carries a glossy midnight swirl against deep indigo. Keep the spoon designs clear of the central cut.\n\nAspect 2:1. Keep both equal left and right fields cleanly centered vertically within the 2:1 band and clear of the central vertical cut.",
+  "input_sha256_superseded_by": "29aac37312fe9e01d1114c4989ec11f43b2d3d59f8864bfe23f544527c92f609 (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "39127370edebac9225974e2c23fcee6909ccf5f3c3b5e17c1e208bc9600b736e (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "ff428b122caa3be4b88a040dd00c58fde0e02e174318391a210ce3ec47fcd794 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py bluebellion --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/bluebellion/bluebellion.jpg --branch neon/vendor-art --commit e4b5c9aad257f3b20bd7bff2436acc2cbd2512fc --fields round --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/bluebellion/bluebellion.jpg",
  "render_note": null,
@@ -110,7 +114,7 @@
  "made": "2026-12-18T00:12:16Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/bluebellion/master-uncut.jpg",
-  "sha256": "4f83b40362a77feae75c67a74f37b55524c6f1dd5c5ffd244c697c9fd84d5dec",
+  "sha256": "ff428b122caa3be4b88a040dd00c58fde0e02e174318391a210ce3ec47fcd794",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

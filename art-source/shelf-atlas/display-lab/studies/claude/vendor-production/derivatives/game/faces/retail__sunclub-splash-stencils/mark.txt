@@ -16,6 +16,7 @@ Dimensions: 864x1152
 Format: JPEG
 Bytes: 829678
 SHA-256: f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036
+Superseded by: 9686f7fec7b4f429ee18e19e5608104db612af447ac5419044630f28c5714de2 (JPEGmini canonical, decision 6)
 Would Benefit From 2K: false
 
 Input References (2):

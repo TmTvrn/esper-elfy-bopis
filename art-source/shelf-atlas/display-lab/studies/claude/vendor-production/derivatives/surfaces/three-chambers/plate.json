@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "e0a9c1bab6c186ac16521e0fe6edc03365ecb23a7d21f107d598857a3a4c3340 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/three-chambers/master-uncut.jpg",
-  "sha256": "53d072cfc29a467b186f58eb066716874f1bf1a40b1b4fba661dab608c8e1e66",
+  "sha256": "ea80b24e948a9678aa9d8f78d0f7a5baab78fb0328bc12785a8f74df2f5d1fbb",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

@@ -26,5 +26,6 @@
     185
   ],
   "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [258, 98, 861, 331]",
-  "face": "Bolt Crew lockup with Twin Claws strip"
+  "face": "Bolt Crew lockup with Twin Claws strip",
+  "superseded_by": "67e098c4fb905140ece43355ef9fd3babf2c0b4e96c5a600c7e3b227a955e456 (JPEGmini canonical, decision 6)"
 }

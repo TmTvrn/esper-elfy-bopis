@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "e22e70e617e8afe3facdd1b2a61e129d7f54a0336d5f97678b3366e26fef241c (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/nectar-keeper/master-uncut.jpg",
-  "sha256": "6b17365f1ce634a49bc5c2393155985a7e2c0ef698fbe09b6170bf87807afe04",
+  "sha256": "c1420af3d186fec42b14da4742728f2ad1796e73abe99361970a50abcb57d19c",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

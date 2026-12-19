@@ -10,7 +10,8 @@
     "bytes": 1717534,
     "width": 1248,
     "height": 832,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "d4b9620399f6282027851a1a3e08a8248cd07d678bb41059c2b2beb77d4df213 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",
@@ -133,7 +134,8 @@
         0,
         832
       ]
-    ]
+    ],
+    "superseded_by": "28957f61a644da333acb736f6b41be2765668b8680af5e19e3394066dfd35c8a (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "water",

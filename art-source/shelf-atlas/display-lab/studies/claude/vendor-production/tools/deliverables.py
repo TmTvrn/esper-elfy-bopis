@@ -8,8 +8,8 @@ Usage (from anywhere; re-runnable, read-only except for the two outputs):
 Inputs
   --queue          the vendor queue JSON (tasks[] with id, title, board, owner, processor, stage,
                    masters[]). Default: coordination/vendor/queue/queue.json in the repo.
-  --masters-root   checkout holding the masters (codex/vendor-production @ 3fc7db0), used only
-                   to hash a master when no face.json already records its sha256. Default: repo root.
+  --masters-root   extra checkout to hash a master the repository does not hold. Default and normal
+                   production use: the current checkout, whose JPEGmini bytes are canonical (decision 6).
   derivatives/faces/<job>/          face*.png, mark.png, type.svg, face.json, notes.md
   derivatives/faces/_status/W*.tsv  per-worker status and notes (best status wins: ready > partial > skipped)
   derivatives/faces/face-specs.tsv  package format and mm, px/mm, aspect flags
@@ -61,11 +61,42 @@ CATS = {
 
 
 def sha(p):
-    h = hashlib.sha256()
+    """SHA-256 of the content. An unhydrated Git LFS pointer yields its recorded oid, as in check_provenance.py."""
     with open(p, 'rb') as f:
+        head = f.read(200)
+        if head.startswith(b'version https://git-lfs'):
+            m = re.search(rb'oid sha256:([0-9a-f]{64})', head + f.read(1024))
+            if m:
+                return m.group(1).decode()
+        f.seek(0)
+        h = hashlib.sha256()
         for b in iter(lambda: f.read(1 << 20), b''):
             h.update(b)
     return h.hexdigest()
+
+
+_CANON = None
+
+
+def canonical(path, oid):
+    """Follow art-source/JPEGMINI-MAP.tsv from a recorded oid to the compressed bytes now in the repository.
+    The compressed files are canonical (decision 6); oids the map does not convert are returned unchanged."""
+    global _CANON
+    if _CANON is None:
+        _CANON = {}
+        mp = os.path.join(REPO, 'art-source/JPEGMINI-MAP.tsv')
+        if os.path.exists(mp):
+            chains = defaultdict(list)
+            for r in csv.DictReader(open(mp, newline=''), delimiter='\t'):
+                chains[r['path']].append(r)
+            for p, rs in chains.items():
+                for i, r in enumerate(rs):
+                    _CANON[(p, r['old_oid'])] = rs[-1]['new_oid']
+    return _CANON.get((path, oid), oid)
+
+
+def _git(*a):
+    return subprocess.run(['git', '-C', REPO, *a], capture_output=True, text=True)
 
 
 def rel(p):
@@ -257,15 +288,17 @@ def source_manifest(rows_q, tasks, masters_root):
     for p, v in sorted(by.items()):
         recs = {r for r in recorded.get(p, set()) if r[1]}
         commits = sorted({c for c, _ in recs if c}) or []
-        shas = sorted({s for _, s in recs})
+        shas = sorted({canonical(p, s) for _, s in recs})
         sha_m, check = '', ''
-        for root in (masters_root, REPO):
+        for root in (REPO, masters_root):  # the repository copy is canonical (decision 6)
             f = os.path.join(root, p)
             if os.path.exists(f):
                 sha_m = sha(f); check = 'hashed'
                 break
         if shas and sha_m:
             check = 'matches' if sha_m in shas else 'DIFFERS from recorded'
+            if check == 'matches' and any(canonical(p, s) != s for _, s in recs):
+                check = 'matches JPEGmini canonical (JPEGMINI-MAP; the recorded commit holds the pre-conversion bytes)'
         elif shas:
             check = 'recorded only'
         jobs = sorted(v['jobs'])
@@ -278,8 +311,17 @@ def source_manifest(rows_q, tasks, masters_root):
         for x in FITS:
             if any(x['product'] in j for j in jobs):
                 dirs.append(rel(os.path.dirname(os.path.join(REPO, x['fit_json']))))
-        out.append({'master': p, 'branch': 'codex/vendor-production', 'commit': ' '.join(commits) or MCOMMIT,
-                    'commit_source': 'recorded' if commits else 'queue (codex/vendor-production @ 3fc7db0)',
+        branch, commit, csrc = 'codex/vendor-production', ' '.join(commits), 'recorded'
+        if not commits:
+            if _git('cat-file', '-e', f'{MCOMMIT}:{p}').returncode == 0:
+                commit, csrc = MCOMMIT, 'queue (codex/vendor-production @ 3fc7db0)'
+            else:
+                # a master added after the 3fc7db0 queue snapshot: cite the commit that first added it
+                first = _git('log', '--diff-filter=A', '--format=%H', 'HEAD', '--', p).stdout.split()
+                branch = 'main'
+                commit, csrc = (first[-1], 'first added at ' + first[-1][:8]) if first else ('', 'not in history')
+        out.append({'master': p, 'branch': branch, 'commit': commit,
+                    'commit_source': csrc,
                     'sha256': ' '.join(shas) or sha_m, 'sha256_check': check or 'not found',
                     'jobs': ' '.join(jobs), 'derivatives': ' '.join(dict.fromkeys(dirs))})
     with open(os.path.join(DER, 'SOURCE-MANIFEST.tsv'), 'w', newline='') as f:
@@ -362,8 +404,10 @@ def main():
                 msha = json.load(open(fj)).get('master_sha256', '') or ''
             except Exception:
                 pass
+        if msha and mpath:
+            msha = canonical(mpath, msha)
         if not msha and mpath:
-            for root in (a.masters_root, REPO):
+            for root in (REPO, a.masters_root):  # the repository copy is canonical (decision 6)
                 if os.path.exists(os.path.join(root, mpath)):
                     msha = sha(os.path.join(root, mpath)); break
         faces = sorted(glob.glob(os.path.join(fd, 'face*.png')), key=lambda p: (len(p), p))
@@ -634,9 +678,9 @@ def main():
     nreg = sum(1 for r in rows if r['regenerate'])
     L += ['', '## Regenerating textures', '',
           f'The `regenerate` column holds {nreg} rows of commands, one per texture (game WebP, flat or hang atlas, fit atlas, mark-small). Each is labelled `file: command`, separated by ` || `, and taken from the JSON `tool` (or `regenerate` / `art_note`) beside the texture. '
-          'Run them from the repo root with `VP_MASTERS` pointing at a checkout of `codex/vendor-production` at `3fc7db0` (LFS pulled) and `VP_QUEUE` at the queue JSON. Builders whose own JSON names only a script are given as `python <script> <job>`, which is how the worker scripts select jobs. Faces themselves are worker extractions; their method is recorded in each face JSON.', '',
+          'Run them from the repo root of the current checkout (LFS pulled), with no `VP_MASTERS` or `VP_QUEUE`: the defaults are this checkout and its `coordination/vendor/queue/queue.json`, and its JPEGmini bytes are canonical (decision 6). Builders whose own JSON names only a script are given as `python <script> <job>`, which is how the worker scripts select jobs. Faces themselves are worker extractions; their method is recorded in each face JSON.', '',
           '## Source manifest', '',
-          f'`derivatives/SOURCE-MANIFEST.tsv` lists {len(manifest)} masters, one row per master file. Each row gives the path, the `codex/vendor-production` commit, the sha256 (recorded by a face, flat or game JSON, or hashed from `--masters-root`), whether that hash was checked, and the jobs and derivative folders that use it.', '',
+          f'`derivatives/SOURCE-MANIFEST.tsv` lists {len(manifest)} masters, one row per master file. Each row gives the path, the commit (recorded by a face, flat or game JSON; else `codex/vendor-production` `3fc7db0` when the master is there, or the commit that first added it), the canonical sha256 (a recorded hash followed through `art-source/JPEGMINI-MAP.tsv`, or hashed from the checkout), whether that hash was checked, and the jobs and derivative folders that use it.', '',
           '| Master | Commit | sha256 | Jobs | Derivative folders |', '|---|---|---|---|---|']
     L += [f'| `{m["master"].split("display-lab/studies/")[-1]}` | `{m["commit"][:7]}` | `{m["sha256"][:12]}` | {len(m["jobs"].split())} | {len(m["derivatives"].split())} |' for m in manifest[:400]]
     pt, rc = provenance_totals()

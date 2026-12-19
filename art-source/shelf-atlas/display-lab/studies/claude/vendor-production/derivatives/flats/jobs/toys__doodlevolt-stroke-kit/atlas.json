@@ -16,12 +16,14 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.png",
    "sha256": "efc652f4e2b8118bb91c8fa1d29b8a4e82ab9dccbc2ec734d9d829f7122c7752",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "38fc2814ee4caf03a4c530f9991afe3b99cd1d9fc1732884a6d81bcb4efbec40 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face.png",
    "sha256": "6c4f536169a949da3d821b51ec5f3a01d5dda658b8372281cf56d1fc525545fe",
-   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+   "commit": "233405c2f4d041d86de3514021325451f50b7867",
+   "superseded_by": "721aaf56bbefffb5bcc4add015241ea42b781abdce6e1a42f7ab4f2424d25082 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",

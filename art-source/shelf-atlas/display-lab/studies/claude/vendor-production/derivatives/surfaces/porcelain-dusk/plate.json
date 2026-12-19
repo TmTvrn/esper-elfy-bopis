@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "f35add69902c8e3cd0937d57e3a5c6a6e404baa5985a75923c2fd3bddc8d363f (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/porcelain-dusk/master-uncut.jpg",
-  "sha256": "dc435bec697c8821d3e8b3b5d7d8509d22672f8ecd9dfacffbf5ca54c5e45e4f",
+  "sha256": "7841f42e0be9b6d9783d787288913543c9de946938e1ad3a48f661d8fede0d77",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

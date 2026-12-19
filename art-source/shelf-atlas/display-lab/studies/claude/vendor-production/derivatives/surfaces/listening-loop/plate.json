@@ -26,11 +26,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "cc56510ae190f77ed02a079aa1c0c0012609be9373b8cd0471425be546500e7c (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/listening-loop/master-uncut.jpg",
-  "sha256": "21852e819e16cee5df9401ebe71b55d4671508c321f07e61d4ba8cb13c6f5229",
+  "sha256": "ae32df4c528f587f5eed624c860bca3942147dd9ceb876b93ea9a42edb0f01da",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [
@@ -78,7 +79,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/listening-loop/prompt.txt",
   "prompt_sha256": "880a3a4b49521027f0e645438ae771f03d39a925a168c5c24f1825f0adf841c9",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA lavender rain loop catches three suspended drops and converts them into small wavefronts in a sea-green membrane. Use a dense embroidered border, wide stitches and a high contrast center that reads on folded cloth.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nA lavender rain loop catches three suspended drops and converts them into small wavefronts in a sea-green membrane. Use a dense embroidered border, wide stitches and a high contrast center that reads on folded cloth.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "cc56510ae190f77ed02a079aa1c0c0012609be9373b8cd0471425be546500e7c (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "ae32df4c528f587f5eed624c860bca3942147dd9ceb876b93ea9a42edb0f01da (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py listening-loop",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

@@ -15,7 +15,7 @@
  "proxy": {
   "what": "PROXY, not a product model: the racer silhouette segmented from face.png (crop px [310, 310, 615, 605]), extruded 120 mm with the cutout as its cap texture",
   "source_face": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
-  "source_face_sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+  "source_face_sha256": "401a012e824eb20be9bf44edeea0f505b91071a3766b5ba342cb6606298c8b60",
   "scale": "340 mm tall (sail tip), chosen to leave >=30 mm headroom",
   "size_mm": [
    335.24,

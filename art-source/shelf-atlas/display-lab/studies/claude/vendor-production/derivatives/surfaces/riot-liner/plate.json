@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "fbcc0aec94dc987b82c3e99948a4b8a9b045831305df9f9257fa97f4bcdf296f (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1301,
@@ -81,7 +82,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/02-first-play/riot-liner/prompt.txt",
   "prompt_sha256": "bc1b956fedaeb5203663fbbba03ed1d7fa85b518fdcb3dfeeed6e5679fd96a16",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nBuild a repeating block print of sprouted burger layers, coiled fries and arcing droplets of blue soda. Use only plum and leaf green inks on warm straw paper. The largest sprout points toward the top right. Let the pattern run off the edges.\n\nAspect 2:1. Keep the repeating block print running cleanly edge-to-edge across the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nBuild a repeating block print of sprouted burger layers, coiled fries and arcing droplets of blue soda. Use only plum and leaf green inks on warm straw paper. The largest sprout points toward the top right. Let the pattern run off the edges.\n\nAspect 2:1. Keep the repeating block print running cleanly edge-to-edge across the 2:1 band.",
+  "input_sha256_superseded_by": "9b431a477e1cb13277d74c03e05b662ad09fd997e92edaa2f237fb0650bba86f (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "fbcc0aec94dc987b82c3e99948a4b8a9b045831305df9f9257fa97f4bcdf296f (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "e47df22094fcdd949071c2e1d10b7656efc866f52e42b2f5671babcc1cf3de05 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-B/plate_b.py riot-liner   # fetch origin neon/vendor-art first; set VP_MASTERS to read a neon checkout instead of git lfs smudge",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -122,7 +126,7 @@
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/riot-liner/master-uncut.jpg",
-  "sha256": "3679429bde77a7c657e7075628cdd8f394c1ce26d50a43cf07f948c596bc8392",
+  "sha256": "e47df22094fcdd949071c2e1d10b7656efc866f52e42b2f5671babcc1cf3de05",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

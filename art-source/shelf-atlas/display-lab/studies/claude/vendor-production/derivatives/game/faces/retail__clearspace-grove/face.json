@@ -6,8 +6,8 @@
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.png",
     "commit": null,
-    "sha256": "92cbca563bd60a78c9a63468b5160d25a2f9117e55ea347bb63af3aa90395cae",
-    "bytes": 94083,
+    "sha256": "5063cce095ff0e22703390a0f72f08ca9ab96a2d9e9a49ed08c4288449ae1993",
+    "bytes": 86782,
     "width": 726,
     "height": 96,
     "mode": "RGBA"
@@ -113,7 +113,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "79a2873e5a44cd8edd9c19a1a20f47f39b1dfd4c6521f8d3406e4c938179c5c5 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "grove",

@@ -26,11 +26,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "13b066aac3ba25162db58ab68397bc8350245de7697ef1029b99acc8033d9103 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/sapstone-rings/master-uncut.jpg",
-  "sha256": "bec7052f07e4b38f3124f3cc1564fac6f7ee030ea8a7d8fc3c076ebe444da298",
+  "sha256": "ef82508b037cb6efa0ac4499d070d55271acc6cd24e9b4ea38a2d4be9eda2ab5",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [
@@ -78,7 +79,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/sapstone-rings/prompt.txt",
   "prompt_sha256": "32f1f1b413b993daf4837e63d08d0efbcbe6d56bdbb39c64d2fcac3e22444c18",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFollow offset tree rings around a honey amber center with a single turquoise mineral inclusion near the rim. Match the grain fork of the wood lid. The rings should be easy to line up by turning the mug.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFollow offset tree rings around a honey amber center with a single turquoise mineral inclusion near the rim. Match the grain fork of the wood lid. The rings should be easy to line up by turning the mug.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "13b066aac3ba25162db58ab68397bc8350245de7697ef1029b99acc8033d9103 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "ef82508b037cb6efa0ac4499d070d55271acc6cd24e9b4ea38a2d4be9eda2ab5 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py sapstone-rings",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

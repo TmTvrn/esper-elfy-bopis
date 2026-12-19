@@ -98,7 +98,8 @@
         "bytes": 2560968,
         "width": 1254,
         "height": 1254,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "89ce3712af8201644ecd87724476afa1a60c52b21252f53e68dfee23e596f9ee (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/chromabyte-kiosk",
       "face": "face",
@@ -127,7 +128,8 @@
         "bytes": 1067022,
         "width": 700,
         "height": 700,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "6653e405e07492a66bb7a72a4497be8e31c8f26d349ef05b514d77ddc638f2dc (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/quantum-cookies-pack",
       "face": "face-2",
@@ -156,7 +158,8 @@
         "bytes": 3498480,
         "width": 1254,
         "height": 1254,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "498b6047e80ef7a68cc4fe5a32a8c98d556145b7bb4061fa504e0fd0c01ca056 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/quantum-cookies-pack",
       "face": "face",
@@ -185,7 +188,8 @@
         "bytes": 3388657,
         "width": 1254,
         "height": 1254,
-        "mode": "RGBA"
+        "mode": "RGBA",
+        "superseded_by": "cee1ee2d58e27aac62d056839a518396bc9436dce6e0fea5bf02ca57d4b5ba69 (JPEGmini canonical, decision 6)"
       },
       "job_id": "retail/thrum-nectar",
       "face": "face",

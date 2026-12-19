@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "871c1a5c67742e9d0d2588a9b30e05d8835a9fda613685280c953ffe287638a6 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1292,
@@ -81,7 +82,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/bloom-finish/prompt.txt",
   "prompt_sha256": "f20b36e9fe0e8b7c6d7d5ed8562715d72b6506b32b890de661e52d93e16c2019",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFling luminous seed pods along two gently curved stems toward a checkerboard of violet and gold petals. A tall translucent seed wing leans across the finish on the right. Leave both approach lanes distinct.\n\nAspect 2:1. Keep both curved approach lanes, luminous seed pods, violet-gold checkerboard petals, and translucent seed wing cleanly within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFling luminous seed pods along two gently curved stems toward a checkerboard of violet and gold petals. A tall translucent seed wing leans across the finish on the right. Leave both approach lanes distinct.\n\nAspect 2:1. Keep both curved approach lanes, luminous seed pods, violet-gold checkerboard petals, and translucent seed wing cleanly within the 2:1 band.",
+  "neon_output_sha256_superseded_by": "871c1a5c67742e9d0d2588a9b30e05d8835a9fda613685280c953ffe287638a6 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "2d61371bfd27651df071a91bf2ffece797093f3951354ca8153c2f57a17bebd3 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py bloom-finish",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

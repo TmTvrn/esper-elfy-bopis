@@ -41,5 +41,6 @@
   "status": "ready",
   "worker": "W10",
   "face": "feather shoulder clasp on the cloak",
-  "cutout_confidence": 0.651
+  "cutout_confidence": 0.651,
+  "superseded_by": "8081c771eac8f93e98e2d51b92ead749cb2174447d2b093b84df6e7d68d8dc0a (JPEGmini canonical, decision 6)"
 }

@@ -3,7 +3,7 @@
   "lane": 2,
   "slug": "starfall-span",
   "parent": "visit/mountain",
-  "application": "Starfall Pass \u00b7 the falling river",
+  "application": "Starfall Pass · the falling river",
   "requested_aspect": "2:1",
   "submitted_aspect_ratio": "16:9",
   "native_master_file": "starfall-span.jpg",
@@ -11,8 +11,8 @@
   "native_format": "JPEG",
   "pixel_width": 1344,
   "pixel_height": 756,
-  "file_bytes": 933080,
-  "output_sha256": "8672d53113b095844877f52e38ce183f0d4d32e57e1db4507b030c92762a1aea",
+  "file_bytes": 280968,
+  "output_sha256": "c3c802cda461ecfe00c7f66a7e5030d7e39b7dd65b7eda778cde619aa3f6f58b",
   "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/scouting/mountain.webp",
   "input_sha256": "c7975a2835f1b61e73cf3c64b9a454461e4090d6ad49d3d9d8ea139214abd95d",
   "input_bytes": 128976,
@@ -21,5 +21,5 @@
   "tool": "generate_image",
   "model": "Nano Banana 3",
   "host_aspect_note": "Host generate_image supports 16:9 (closest wide ratio to 2:1, no 2K toggle); native untouched 1344x756 JPEG composed cleanly inside central 2:1 band.",
-  "prompt": "Paint one rich full-bleed, large-format travel poster for the Wonder Wheel. The supplied image is a location scout from our 3D toy store. Draw the fictional world that inspired the place, matching its telltale shapes, materials and colors. Stage it like a treasured lithograph with subtle ink grain, crisp shapes, luminous atmospheric depth, one dominant focal point and adventurous silhouettes. Exclude words, marks, lettering, maps, borders, mockups, humans and familiar Earth creatures. Keep important details clear of the edges of the central 2:1 cut.\n\nStand at the foot of the twin arches as an improbable turquoise waterfall runs up through a golden star. The shop\u2019s miniature passenger train crosses over the top at the instant the first glowing wheel touches the bridge. Make the arch nearest us immense. Use night blue sky, a single slash of coral and finely stippled gold mist.\n\nAspect 2:1."
+  "prompt": "Paint one rich full-bleed, large-format travel poster for the Wonder Wheel. The supplied image is a location scout from our 3D toy store. Draw the fictional world that inspired the place, matching its telltale shapes, materials and colors. Stage it like a treasured lithograph with subtle ink grain, crisp shapes, luminous atmospheric depth, one dominant focal point and adventurous silhouettes. Exclude words, marks, lettering, maps, borders, mockups, humans and familiar Earth creatures. Keep important details clear of the edges of the central 2:1 cut.\n\nStand at the foot of the twin arches as an improbable turquoise waterfall runs up through a golden star. The shop’s miniature passenger train crosses over the top at the instant the first glowing wheel touches the bridge. Make the arch nearest us immense. Use night blue sky, a single slash of coral and finely stippled gold mist.\n\nAspect 2:1."
 }

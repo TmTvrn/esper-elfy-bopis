@@ -15,14 +15,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
    "sha256": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
-   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+   "superseded_by": "401a012e824eb20be9bf44edeea0f505b91071a3766b5ba342cb6606298c8b60 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "dfaeca0b5978a9f8be5c3925117bb044572db586d5df4f8fc98debff7524fa5e (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

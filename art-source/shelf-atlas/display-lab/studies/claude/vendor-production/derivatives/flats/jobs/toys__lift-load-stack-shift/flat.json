@@ -484,7 +484,9 @@
   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
   "branch": "codex/vendor-production",
   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868"
+  "sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+  "superseded_by": "6a6ad9428e7cce58152922be7b15220b05d335c5ed50baf779fb8bb82cd4c076 (JPEGmini canonical, decision 6)"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render",
+ "superseded_by": "6a6ad9428e7cce58152922be7b15220b05d335c5ed50baf779fb8bb82cd4c076 (JPEGmini canonical, decision 6)"
 }

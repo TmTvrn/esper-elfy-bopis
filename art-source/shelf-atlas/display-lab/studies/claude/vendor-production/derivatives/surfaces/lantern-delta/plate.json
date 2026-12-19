@@ -35,11 +35,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "409823ce05847710c67b41a5726dacf9178c0d96ff0444295c4f3d328e64041d (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/lantern-delta/master-uncut.jpg",
-  "sha256": "6a24c1cc5a57a515aa31af4e99cd7fddc21d4d17eb6c761641927ee8c2b35428",
+  "sha256": "f768e48a83cdce435ad985778ba74e0a1936463859395900ac0518c73ff573ad",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

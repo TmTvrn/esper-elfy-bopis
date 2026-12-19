@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face.png",
    "sha256": "e9ecce8abae8f300d266041a58c10322ce86a1b75f1b7c874d70f7a632a7ba62",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "1213fbf5d08f3c492cfd48881630fe6ce5e064958a2972b501a6e83a5de7cf62 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",

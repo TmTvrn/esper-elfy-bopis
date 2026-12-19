@@ -44,5 +44,6 @@
     0
   ],
   "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
-  "face": "raised Bolt Crew / LOOP HAULER emblem panel on the transporter side (no carton in the master)"
+  "face": "raised Bolt Crew / LOOP HAULER emblem panel on the transporter side (no carton in the master)",
+  "superseded_by": "8aa1e52fe3bb8786e1416cbb8c89a2ab8e6b609643a13a161bc07d1cd44263f1 (JPEGmini canonical, decision 6)"
 }

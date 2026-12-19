@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "c095da057a1d0f0e4df61b125866fde793c6c615b23b8689e95186341cb94986 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/workshop-threshold/prompt.txt",
   "prompt_sha256": "e6ace5ac14a33c4b9d228085e7c3c0c91570e74099efc1c9d8ef0fbd40204554",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFollow a trail of amethyst shards through a cut seam in warm shale to a small gold gear half-hidden under the rightmost ledge. Two unequally sized sockets hint at the concealed entrance. Wide stone fascia with a luminous central crack.\n\nAspect 2:1. Keep the shale fascia, luminous central crack, amethyst shard trail, two unequally sized sockets, and half-hidden gold gear cleanly within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFollow a trail of amethyst shards through a cut seam in warm shale to a small gold gear half-hidden under the rightmost ledge. Two unequally sized sockets hint at the concealed entrance. Wide stone fascia with a luminous central crack.\n\nAspect 2:1. Keep the shale fascia, luminous central crack, amethyst shard trail, two unequally sized sockets, and half-hidden gold gear cleanly within the 2:1 band.",
+  "input_sha256_superseded_by": "be8da48ceca36cefbfec3dfe20a7240ed55a9adeaa400e60445d06359ed4c325 (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "c095da057a1d0f0e4df61b125866fde793c6c615b23b8689e95186341cb94986 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "01536015ffaf33ed9558191a5085d04de0077387de07893cac2f27f845e748a8 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py workshop-threshold  # calls tools/surface_plate.py workshop-threshold --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/workshop-threshold/workshop-threshold.jpg --branch neon/vendor-art --commit 680dc9e7560a670a35ab4586c6826c96b0a0562d",
  "render_note": null,
@@ -119,13 +123,14 @@
  "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/workshop-threshold/master-uncut.jpg",
-  "sha256": "69838f103d19edbb017d7d8bdc294b789bd9c38d1ad24929dfa5a7a8351dec91",
+  "sha256": "01536015ffaf33ed9558191a5085d04de0077387de07893cac2f27f845e748a8",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/workshop-threshold/workshop-threshold.jpg",
    "branch": "neon/vendor-art",
    "commit": "680dc9e7560a670a35ab4586c6826c96b0a0562d",
-   "sha256": "69838f103d19edbb017d7d8bdc294b789bd9c38d1ad24929dfa5a7a8351dec91"
+   "sha256": "69838f103d19edbb017d7d8bdc294b789bd9c38d1ad24929dfa5a7a8351dec91",
+   "superseded_by": "c095da057a1d0f0e4df61b125866fde793c6c615b23b8689e95186341cb94986 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  }

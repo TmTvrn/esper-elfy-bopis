@@ -21,7 +21,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face.png",
    "sha256": "379c90337d1089d77236f2a5afc67a1bed864d5b9fc5558740d6d2a3aa33659a",
-   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "superseded_by": "5f8eaa9af5fde1699cc0fe8ea570dfc3815a786d6229a3d81a89a790c908ab4e (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",

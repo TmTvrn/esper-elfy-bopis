@@ -15,5 +15,6 @@
     "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png"
   ],
   "status": "ready",
-  "worker": "W10"
+  "worker": "W10",
+  "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
 }

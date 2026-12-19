@@ -17,6 +17,7 @@ Native Dimensions: 864 x 1152
 Format: JPEG (RGB)
 File Size Bytes: 702850
 SHA-256: 518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647
+Superseded by: 57580c2be10e912c260f63ef1168b435688a519873c288e88a2afcfd2e9d92ec (JPEGmini canonical, decision 6)
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo-lift.png

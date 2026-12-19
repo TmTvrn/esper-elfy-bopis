@@ -15,14 +15,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
    "sha256": "4fb873579998db0f9cd12a1432d97ee3213c21e44147060ea334085a2ac60910",
-   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+   "superseded_by": "41f989ea9499b28f219d49c223454b288528b38c96a9a8df714bdac2f0218401 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "f1d3d8d4ec2a4de08eaa465c951d9be5a5e3e7b492e42cb4347e1524e545e406 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

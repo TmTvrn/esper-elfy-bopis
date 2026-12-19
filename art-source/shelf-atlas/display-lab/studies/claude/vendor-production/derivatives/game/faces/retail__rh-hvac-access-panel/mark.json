@@ -124,7 +124,8 @@
       1152,
       864
     ],
-    "quad": null
+    "quad": null,
+    "superseded_by": "ddabf3b29861ada3a555ef8af2bb7e91d49f03e365281167d2e193b634d75af8 (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "plants",

@@ -33,5 +33,6 @@
   "tmax_deg": 70
  },
  "unwrap_width_px": 525,
- "unwrap_height_px": 223
+ "unwrap_height_px": 223,
+ "superseded_by": "2cb36d07683354f2e538e6eacaa13812d8af2f7f764dc034bc5f2bb322e4e068 (JPEGmini canonical, decision 6)"
 }

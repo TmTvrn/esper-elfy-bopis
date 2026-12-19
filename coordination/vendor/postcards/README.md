@@ -8,10 +8,12 @@ Use Node 24 and a checkout with the Git LFS art. Run from the repository root.
 
 ```sh
 node coordination/vendor/postcards/build.mjs /tmp/Luna-Line-Album.html
-node --test coordination/vendor/postcards/postcards.test.mjs
+node --test coordination/vendor/jpegmini/*.test.mjs coordination/vendor/postcards/postcards.test.mjs
 ```
 
-The output opens offline. Keep it outside Git. Both sets of locations are renders from the private toy store. The builder reads [Claude’s plate records](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/), verifies the nine masters, then displays the two-to-one cuts at native width. Each frame holds the central 1,344 by 672 pixels of the unmodified JPEG. The vector artwork includes nine engraved stamps, a cancellation, the excursion ticket and space for an address.
+The output opens offline. Keep it outside Git. Both sets of locations are renders from the private toy store. The builder reads [Claude’s plate records](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/), verifies the nine masters, then displays the two-to-one cuts at native width. Each frame holds the central 1,344 by 672 pixels of the checked-out JPEG. The vector artwork includes nine engraved stamps, a cancellation, the excursion ticket and space for an address.
+
+Use the current JPEGmini editions for the album and every reprint. Each plate records which painting was submitted. The [conversion table](../jpegmini/README.md) gives the current SHA-256 and byte count for its exact Neon path. The builder rejects superseded copies, the separately compressed uncut images, and Git LFS pointers.
 
 ## Print the collection
 

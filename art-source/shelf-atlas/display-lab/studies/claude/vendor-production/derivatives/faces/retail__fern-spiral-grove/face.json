@@ -40,5 +40,6 @@
   },
   "status": "ready",
   "worker": "W10",
-  "face": "round wall puzzle: fern spiral in a walnut ring, Glowcurl on the rim"
+  "face": "round wall puzzle: fern spiral in a walnut ring, Glowcurl on the rim",
+  "superseded_by": "3f4401b958453b34cdef6f250c4280845813e4f0c8ac2ee595a290ee51fbb1b7 (JPEGmini canonical, decision 6)"
 }

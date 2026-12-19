@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "c3c802cda461ecfe00c7f66a7e5030d7e39b7dd65b7eda778cde619aa3f6f58b (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/starfall-span/master-uncut.jpg",
-  "sha256": "8672d53113b095844877f52e38ce183f0d4d32e57e1db4507b030c92762a1aea",
+  "sha256": "16e6cb3554003a7ad27102437d19b40e14a1d7a5a0ee8fe25eb4b4d879dd9264",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

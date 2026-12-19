@@ -15,14 +15,16 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/face.png",
    "sha256": "3c34dd8c42cd39a934169a71ceae8a59609b94ba2bd7b4e31bcec1b5659cc402",
-   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+   "superseded_by": "e4079e189cf2a583c4e62c29ec8ad97ca578e113fef39e009ecb78f15940c305 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
    "branch": "codex/vendor-production",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
-   "note": "master image; on codex/vendor-production only"
+   "note": "master image; on codex/vendor-production only",
+   "superseded_by": "75ab8d75559a95ec10412d5c141af0aae9ffbbce862c081016e17e45e7344949 (JPEGmini canonical, decision 6)"
   }
  ],
  "output": {

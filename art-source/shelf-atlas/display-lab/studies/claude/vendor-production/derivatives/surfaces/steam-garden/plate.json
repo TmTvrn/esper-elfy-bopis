@@ -27,11 +27,12 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "3a70457ffa6fd188aaaf6542f2d6aea968f3d20a65a1787db451b9b4bdbf6939 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/steam-garden/master-uncut.jpg",
-  "sha256": "d08ffd6c80f5ee62bef7c486a4a40735febc3ed9e8e1252c9ab81a678269d477",
+  "sha256": "07a797275b9c8a28e6bc8266b23ef1c17dc6064c3f2384a8e8d1c41e6c5bf295",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [

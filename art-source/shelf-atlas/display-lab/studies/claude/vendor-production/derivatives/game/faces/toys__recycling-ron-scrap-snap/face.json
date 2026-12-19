@@ -10,7 +10,8 @@
     "bytes": 3407873,
     "width": 1448,
     "height": 1086,
-    "mode": "RGBA"
+    "mode": "RGBA",
+    "superseded_by": "4fea0285093b55efe39b712ac69c98972522ca5bc93be9f5e743500149e62a77 (JPEGmini canonical, decision 6)"
   },
   "tool": {
     "script": "tools/game_derivative.py",

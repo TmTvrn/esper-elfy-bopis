@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "1f29bf6f6d8e25e52a3f445b843b76657f0becd30c54b5c75e0b480eb3c570f9 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/flock-seasons/prompt.txt",
   "prompt_sha256": "1489d5c590e5b131805599c8e4ca0f88d7a6e5dc2d70b96859348e9256e27411",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal fields of tufted alien ground cover. At left, ochre curls hold bright lemon spores. At right, curled mint fronds cradle indigo dew. Echo the roller’s reverse pairing and keep the central cut clean.\n\nAspect 2:1. Keep both equal left and right fields cleanly split across the vertical center line and centered within the 2:1 band."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo equal fields of tufted alien ground cover. At left, ochre curls hold bright lemon spores. At right, curled mint fronds cradle indigo dew. Echo the roller’s reverse pairing and keep the central cut clean.\n\nAspect 2:1. Keep both equal left and right fields cleanly split across the vertical center line and centered within the 2:1 band.",
+  "neon_output_sha256_superseded_by": "1f29bf6f6d8e25e52a3f445b843b76657f0becd30c54b5c75e0b480eb3c570f9 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "b58a705610505a222e73c6400d4e579aa869f0cde26ac1f390bb8a1ab8d6a689 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py flock-seasons  # calls tools/surface_plate.py flock-seasons --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/flock-seasons/flock-seasons.jpg --branch neon/vendor-art --commit 7f4d30846a1cb473688d84963f75c286e84fbd3f --size 300x150",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -123,13 +126,14 @@
  "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/flock-seasons/master-uncut.jpg",
-  "sha256": "64baba0788eb625cd4c973b8542b6bb9fd7051dd127b8b9fce9b55cb6a809845",
+  "sha256": "b58a705610505a222e73c6400d4e579aa869f0cde26ac1f390bb8a1ab8d6a689",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/flock-seasons/flock-seasons.jpg",
    "branch": "neon/vendor-art",
    "commit": "7f4d30846a1cb473688d84963f75c286e84fbd3f",
-   "sha256": "64baba0788eb625cd4c973b8542b6bb9fd7051dd127b8b9fce9b55cb6a809845"
+   "sha256": "64baba0788eb625cd4c973b8542b6bb9fd7051dd127b8b9fce9b55cb6a809845",
+   "superseded_by": "1f29bf6f6d8e25e52a3f445b843b76657f0becd30c54b5c75e0b480eb3c570f9 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  }

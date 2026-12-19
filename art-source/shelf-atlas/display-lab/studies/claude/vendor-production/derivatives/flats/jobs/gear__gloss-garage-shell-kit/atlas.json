@@ -15,7 +15,8 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/face.png",
    "sha256": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
-   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+   "superseded_by": "921e97d971136f712b83c3983547e73a9dde695ed4c2b8ce14a1cad8eaf13806 (JPEGmini canonical, decision 6)"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",

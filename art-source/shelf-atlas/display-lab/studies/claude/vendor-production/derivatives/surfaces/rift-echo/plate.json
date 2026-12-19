@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "88b38e6ed701c6dfaf13df63c84d72d9f6aad6f9580770549f9c4596840f4509 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1012,
@@ -73,7 +74,10 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/rift-echo/prompt.txt",
   "prompt_sha256": "6adf41bae7fb567f80768e66e19f035683ceb2f031600fc60c8b1c52099a58b1",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nAn isolated brilliant shockwave spreads across a midnight purple membrane. Leave two broken arcs in orange and mint. At the center, a crisp double strike curls into an asymmetrical glyph. The outer rim is quiet dark violet.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nAn isolated brilliant shockwave spreads across a midnight purple membrane. Leave two broken arcs in orange and mint. At the center, a crisp double strike curls into an asymmetrical glyph. The outer rim is quiet dark violet.\n\nAspect 1:1.",
+  "input_sha256_superseded_by": "c9c50820148d90ad0cd8ad04000868efedea6cd07b720e83ba20e364b9123b8a (JPEGmini canonical, decision 6)",
+  "neon_output_sha256_superseded_by": "88b38e6ed701c6dfaf13df63c84d72d9f6aad6f9580770549f9c4596840f4509 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "52f90aec014e422df3e57c63b1c2ccf8fb5d63c105d8f6fb02ffcbdf9bb7a588 (JPEGmini canonical, decision 6)"
  },
  "regenerate": "NEON=<checkout of neon/vendor-art> VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py rift-echo  # calls tools/surface_plate.py rift-echo --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/rift-echo/rift-echo.jpg --branch neon/vendor-art --commit 7f4d30846a1cb473688d84963f75c286e84fbd3f --size 486x486",
  "render_note": null,
@@ -109,13 +113,14 @@
  "helper": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-c/run_c.py",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/rift-echo/master-uncut.jpg",
-  "sha256": "58fc189e28271ad7cdd86d95f64212e5e6bc4ce7e6ee478ae9489abfeb8c0634",
+  "sha256": "52f90aec014e422df3e57c63b1c2ccf8fb5d63c105d8f6fb02ffcbdf9bb7a588",
   "equals_master_sha256": true,
   "source": {
    "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/03-colour-and-motion/rift-echo/rift-echo.jpg",
    "branch": "neon/vendor-art",
    "commit": "7f4d30846a1cb473688d84963f75c286e84fbd3f",
-   "sha256": "58fc189e28271ad7cdd86d95f64212e5e6bc4ce7e6ee478ae9489abfeb8c0634"
+   "sha256": "58fc189e28271ad7cdd86d95f64212e5e6bc4ce7e6ee478ae9489abfeb8c0634",
+   "superseded_by": "88b38e6ed701c6dfaf13df63c84d72d9f6aad6f9580770549f9c4596840f4509 (JPEGmini canonical, decision 6)"
   },
   "note": "byte-identical copy of the uncut Neon master (Astra: save the uncut master and text-free plates for each)"
  }

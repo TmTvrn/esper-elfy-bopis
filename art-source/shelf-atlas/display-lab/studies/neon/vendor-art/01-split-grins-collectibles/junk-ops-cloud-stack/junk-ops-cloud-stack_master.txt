@@ -8,8 +8,8 @@ Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split
 Aspect Ratio: 3:4
 Native Dimensions: 864 x 1152
 Format: JPEG (RGB)
-File Size Bytes: 639522
-SHA-256: fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6
+File Size Bytes: 373435
+SHA-256: a27ce58e827dae5b5d520cc21ddb65cf5d881304c860c30aa2057604206a281e
 
 Resolved Reference Repo Paths:
 - art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-burst.png

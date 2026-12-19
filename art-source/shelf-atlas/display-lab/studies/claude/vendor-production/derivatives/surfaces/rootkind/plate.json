@@ -26,7 +26,8 @@
   "pixels": [
    1344,
    756
-  ]
+  ],
+  "superseded_by": "c433bd03d693b515128e83bf9eabfdcdab813394ebdb3763da5d110b29bf0c17 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   1344,
@@ -87,7 +88,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/rootkind/prompt.txt",
   "prompt_sha256": "8e1e1e3a8d2001925a4961060b556b77dd30f4b4a1fd1488453bba068e0728b1",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo related block prints on warm cream. Left, one fluted curved chip in a fluid plum contour. Right, the same chip after the bottom edge dips into glowing plum sauce. One heavy drop hangs from the curl. Keep each half independent.\n\nAspect 2:1. Keep both left and right halves cleanly centered vertically within the 2:1 band and independent across the central cut."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nTwo related block prints on warm cream. Left, one fluted curved chip in a fluid plum contour. Right, the same chip after the bottom edge dips into glowing plum sauce. One heavy drop hangs from the curl. Keep each half independent.\n\nAspect 2:1. Keep both left and right halves cleanly centered vertically within the 2:1 band and independent across the central cut.",
+  "neon_output_sha256_superseded_by": "c433bd03d693b515128e83bf9eabfdcdab813394ebdb3763da5d110b29bf0c17 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "36dfff8e4d710c46e2e1fccdace13724c91615137553f8b9862890137defca9b (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py rootkind --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/rootkind/rootkind.jpg --branch neon/vendor-art --commit 53de2b7f1bf87d9130b6173d7e0619b04e20b8e7 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/rootkind/rootkind.jpg",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
@@ -110,7 +113,7 @@
  "made": "2026-12-18T00:12:47Z",
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/rootkind/master-uncut.jpg",
-  "sha256": "4ff3ebffbb6bcf418d093f4dda0724829bcf5268f55b6afee12389be32a018b6",
+  "sha256": "36dfff8e4d710c46e2e1fccdace13724c91615137553f8b9862890137defca9b",
   "note": "byte-identical copy of the master as committed on neon/vendor-art (backfilled by worker A)"
  }
 }

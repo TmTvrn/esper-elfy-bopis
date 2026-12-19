@@ -121,7 +121,8 @@
     "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
     "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
     "master_px": null,
-    "quad": null
+    "quad": null,
+    "superseded_by": "35c84b6d8e6b13ced4129e68a85e11169eb8abdfa431a473bbb4f2b74f542f1e (JPEGmini canonical, decision 6)"
   },
   "placement": {
     "board": "makers",

@@ -24,7 +24,8 @@
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.png": {
    "branch": "claude/vendor-production",
    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-   "sha256": "f3227af61dee6323ba93805d7fd8fad00118b0605a08a902cc0679172aa6acb5"
+   "sha256": "f3227af61dee6323ba93805d7fd8fad00118b0605a08a902cc0679172aa6acb5",
+   "superseded_by": "5f96f2f5e6a888bbb7b596a62900247fae9d7bf5030cff1738a97e7c3f05ba5d (JPEGmini canonical, decision 6)"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/mark.png": {
    "branch": "claude/vendor-production",

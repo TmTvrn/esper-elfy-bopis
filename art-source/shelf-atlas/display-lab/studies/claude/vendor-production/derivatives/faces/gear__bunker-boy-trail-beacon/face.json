@@ -39,5 +39,6 @@
     "title": "Clip-on trail beacon"
   },
   "status": "ready",
-  "worker": "W8"
+  "worker": "W8",
+  "superseded_by": "4f8a1dca955d178451086fad1205e6f86647dfe9e5875bc5434433dcdd468425 (JPEGmini canonical, decision 6)"
 }

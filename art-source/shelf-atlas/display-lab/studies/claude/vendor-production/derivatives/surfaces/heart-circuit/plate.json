@@ -26,7 +26,8 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "e19767a02c55dd815334fd69f8019f790d14109edfcc7a7c0994b688d3606c90 (JPEGmini canonical, decision 6)"
  },
  "plate_px": [
   975,
@@ -73,7 +74,9 @@
   "sha256_match": true,
   "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/04-last-light/heart-circuit/prompt.txt",
   "prompt_sha256": "19e5f7d4e6eb5bb488ce9eceb57705748baa5ed091c8980f9904529670216911",
-  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nHot pink pixel traces feed an empty heart socket in the center of a dense blue-black circuit. Two copper pads catch the light. Leave the heart dark and large enough for the physical piece.\n\nAspect 1:1."
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nHot pink pixel traces feed an empty heart socket in the center of a dense blue-black circuit. Two copper pads catch the light. Leave the heart dark and large enough for the physical piece.\n\nAspect 1:1.",
+  "neon_output_sha256_superseded_by": "e19767a02c55dd815334fd69f8019f790d14109edfcc7a7c0994b688d3606c90 (JPEGmini canonical, decision 6)",
+  "our_sha256_superseded_by": "25f10380fae4debf786a17618d6fa32c07694402ee9cd197a6d19c19fa4eed8b (JPEGmini canonical, decision 6)"
  },
  "regenerate": "VP_MASTERS=<checkout of neon/vendor-art or any dir> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/surfaces-D/plates_d.py heart-circuit",
  "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",

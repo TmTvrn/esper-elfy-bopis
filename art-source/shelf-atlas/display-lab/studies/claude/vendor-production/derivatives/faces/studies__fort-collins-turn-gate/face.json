@@ -41,5 +41,6 @@
       815
     ]
   ],
-  "method": "tools/cutout.py auto (grabcut, pad 0) of the whole portal toy; master is already straight-on, so the quad is the axis-aligned box (identity warp)"
+  "method": "tools/cutout.py auto (grabcut, pad 0) of the whole portal toy; master is already straight-on, so the quad is the axis-aligned box (identity warp)",
+  "superseded_by": "2b71692e0e13f81d1dc125f88ef2ba196cedd5bb468d17c0499eb4654968983d (JPEGmini canonical, decision 6)"
 }

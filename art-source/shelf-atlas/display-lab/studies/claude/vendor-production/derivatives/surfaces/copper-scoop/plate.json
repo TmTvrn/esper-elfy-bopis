@@ -35,11 +35,12 @@
   "pixels": [
    1024,
    1024
-  ]
+  ],
+  "superseded_by": "289aa2ec9ae46d331be32721f27f62015f2b3671c14d214890447523a5976746 (JPEGmini canonical, decision 6)"
  },
  "master_uncut": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/surfaces/copper-scoop/master-uncut.jpg",
-  "sha256": "3ef075f79bba9c0c438c018b19e0d1274016d536468aac0902b9e834dbf84443",
+  "sha256": "8eadd29ce5fea389e1c55fd5b40de33965e04f07143dab4d5e39cb39a0aae6e9",
   "note": "byte-identical copy of the master as committed on neon/vendor-art"
  },
  "plate_px": [
