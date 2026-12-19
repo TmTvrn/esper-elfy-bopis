@@ -1,17 +1,17 @@
 # The things you notice on the way back
 
-[Team idea log](../../docs/bopis-idea-checklist.md#team-idea-log) · [Neon’s updated plan](https://github.com/TmTvrn/esper-elfy-bopis/blob/45ed1e13/docs/plans/wonder-wheel-floor-redesign.md) · [Existing floor](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be) · [Independent layout review](revised.md)
+[Team idea log](../../docs/bopis-idea-checklist.md#team-idea-log) · [Neon’s updated plan](https://github.com/TmTvrn/esper-elfy-bopis/blob/64b99b19/docs/plans/wonder-wheel-floor-redesign.md) · [Existing floor](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be) · [Independent layout review](revised.md)
 
 **Give each toy one place to buy it.** Elsewhere it can leave a footprint, drop a button or turn up in a story. Cost those appearances as scenery. Keep familiar traits that Steven likes. Give a creature an origin in this world through what it does, how it moves or what it steals.
 
-Local Astra supplied these 37 numbered references in [#13](https://github.com/TmTvrn/esper-elfy-bopis/issues/13). The rows below are proposed tests based on those descriptions and the current fixtures. They do not assign production, promise a new SKU or replace a live display. **160 stays unplaced.** Locations use the current floor as a control while the alternative plans are under review.
+Local Astra supplied these 37 numbered references in [#13](https://github.com/TmTvrn/esper-elfy-bopis/issues/13). These are **Critter reference** numbers. In particular, Critters 160 and 180 are separate from the correspondingly numbered Save Sparky roster entries. The rows below are proposed tests based on those descriptions and the current fixtures. They do not assign production, promise a new SKU or replace a live display. **160 stays unplaced.** Locations use the current floor as a control while the alternative plans are under review.
 
 ## The three big reveals
 
 | Stop | On the way in | On the way back | Keep clear |
 |---|---|---|---|
-| **Splashworks · 159** | Green loops peek above the far bank in time with the waterwheel spokes. A giant goofy yellow grin breaks the pattern at the bend. | Show the tail in a second loop over the other dock. The race goes both ways. The gap in the grin frames a different boat each time. | Keep both moving [finish lines](../../art-source/shelf-atlas/display-lab/floor/canal-live.js#L55-L61), the gate, spray, lever and three buttons. Leave the near face low. Test at 0.95 m from the approach. |
-| **Moon Buddies · 165** | A crescent floats above a peach-lit cloud. One blue finger just touches its edge. | At the bend a blue cheek pushes the cloud up. The other hand holds the moon. A dotted trail leads down to the small Cloud Stack toy. | Use the [launch wall](../../art-source/shelf-atlas/display-lab/floor/sky-walls.js#L31-L106). Retain the rocket, its passenger and all three gates. Try folding the cheek into the smoke at the left. Keep the logo, launch path and four Updraft controls readable. |
+| **Splashworks · 159** | Green loops peek above the far bank in time with the waterwheel spokes. A giant goofy yellow grin breaks the pattern at the bend. | Show the tail in a second loop over the other dock. The race goes both ways. The [underside smile](canal-test.md) survives the view from the controls even when the forehead leaves the frame. | Keep both moving [finish lines](../../art-source/shelf-atlas/display-lab/floor/canal-live.js#L55-L61), the gate, spray, lever and three buttons. Suspend the head entirely over the existing table. Keep the lower portholes and tie signal. The upper pool is above the cart eye. |
+| **Moon Buddies · 165** | A crescent floats above a peach-lit cloud. One blue finger just touches its edge. | At the bend a blue cheek pushes the cloud up. The other hand holds the moon. A dotted trail leads down to the small Cloud Stack toy. | Use the [launch wall](../../art-source/shelf-atlas/display-lab/floor/sky-walls.js#L31-L106). Retain the rocket, its passenger and all three gates. Put the cheek [above the left fin](moon-test.md) and [tilt its top back](moon-more.md). Keep the logo, launch path and four Updraft controls readable. |
 | **Luna Line · 178** | A coral mooring winds around a bollard. A case hangs at the end of a tender coil. | Reveal that the whole craft is alive. Tanglefin is visiting, and has picked up someone’s luggage. | Test an offset berth. Keep Veyro and the [center approach](../../art-source/shelf-atlas/display-lab/floor/arrival.js#L483-L507) intact. The [side pockets](../../art-source/shelf-atlas/display-lab/floor/arrival-links.js) already have a cart return and a sign. Check the shipping dock separately with [#35](https://github.com/TmTvrn/esper-elfy-bopis/issues/35). |
 
 Steven asked for a big yellow snake, a big cloud creature and a floating ship at the dock. Local Astra proposed the names Moon Tickler and Tanglefin and the Luna Line interpretation. The exact berths, poses and finishes are open.
@@ -64,10 +64,14 @@ The [six-card rail](../../art-source/shelf-atlas/display-lab/floor/grins-feature
 I compared the private fixed shots on main in Chromium 156 with reduced motion at 960 × 640, then used the cart variants at 0.95 m. The standard views use different heights. The [cart switch](../../art-source/shelf-atlas/display-lab/floor/play.js#L738-L752) preserves the original pitch for these close-ups. Compare each named shot with a walk from both sides before declaring a sightline clear.
 
 - **canal and splashAisle** · The 2.02 m oblique view looks down into both pools. The matching cart crop mostly sees the rail and boxes. Judge the big grin from the long aisle, then test looking up from the lever. Avoid a second row of foreground coils.
-- **moonport, updraft, plush and plush-head** · The cart view cuts into the top of the rocket, and the near mascot already dominates the plush island. Lower the smiling cheek into the left cloud. Keep the Cloud Stack name visible below ROCKET HIGHER.
+- **moonport, updraft, plush and plush-head** · The cart view cuts into the top of the rocket, and the near mascot already dominates the plush island. Keep the smiling cheek above the left fin and use low stars to invite a glance up. Keep the Cloud Stack name visible below ROCKET HIGHER.
 - **grins, cabinet, gunkworks and pondpals** · The small labels already occupy most of the lower views. Try the false balcony, paddle surround and porthole in the framing surfaces first.
 - **sproutlab, lampstudio, firstcrack, traildeck and pitlane** · Keep the front strips for prices and verbs. Check that moving displays never become the only cue.
 - **shuttle and dock** · A passenger ship and a shipping truck are already strong landmarks. Test a third silhouette from the path and reject it if it hides either destination.
+
+- **mix, bay18, front18, fieldclub, trailmap, stillgrove, workshop, geode, deepglow and terrain** · The broad views and close approaches serve different purposes. Keep the cross-aisle trail visible well before the case, then test the little details at the case itself. Use bay18 and front18 as the chorus controls.
+
+All 27 views settled from both camera presets at 960 × 640. The first attempt at mix timed out in both passes. Opening mix first in a fresh session succeeded. The last ten also settled at 810 × 540 in both presets. These observations cover the existing scenery. The proposed additions are measured separately in the linked drawings.
 
 ## Source notes from Local Astra
 

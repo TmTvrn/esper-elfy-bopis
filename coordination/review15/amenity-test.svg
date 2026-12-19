@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 974" width="1200" height="974" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, sans-serif" fill="#eff6fc">
+<title id="title">Pond family restroom, Snack Express and Motor Pool</title>
+<desc id="desc">Dimensioned Station floor study. Park at A beyond the waiting family. A second cart turns toward Ladder Track and passes the crane family. Parking at B would block the side route and the new viewing position.</desc>
+<defs>
+<pattern id="grid" patternUnits="userSpaceOnUse" x="50" y="130" width="48" height="48"><rect width="48" height="48" fill="#15283e"/><path d="M0 48V0H48" fill="none" stroke="#30455b" stroke-width="1.3"/></pattern>
+<pattern id="stripe" width=".18" height=".18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".18" height=".18" fill="#682e4c"/><path d="M0 0V.18" stroke="#ff8387" stroke-width=".08"/></pattern>
+</defs>
+<rect width="1200" height="974" fill="#0d192b"/>
+<text x="50" y="43" font-size="27" font-weight="700">A clear doorway at the Pond</text>
+<text x="50" y="73" font-size="16" fill="#b1c7dc">Station · customer approach study · 6026f1be · x increases right, z increases down · metres</text>
+<rect x="50" y="130" width="624" height="768" fill="url(#grid)" stroke="#94aab9"/>
+<g font-size="14" fill="#b1c7dc" text-anchor="middle">
+<text x="50" y="118">9</text><text x="146" y="118">11</text><text x="242" y="118">13</text><text x="338" y="118">15</text><text x="434" y="118">17</text><text x="530" y="118">19</text><text x="626" y="118">21</text>
+<text x="29" y="136">0</text><text x="29" y="232">2</text><text x="29" y="328">4</text><text x="29" y="424">6</text><text x="29" y="520">8</text><text x="29" y="616">10</text><text x="29" y="712">12</text><text x="29" y="808">14</text><text x="29" y="899">16</text>
+</g>
+<g transform="translate(-382 130) scale(48)">
+<g fill="#30435b" stroke="#7291af" stroke-width=".022">
+<rect x="9" y=".12" width="3.59" height=".90"/><rect x="10.47" y="5.67" width=".66" height=".66"/>
+<rect x="10.23" y="5.93" width=".14" height="10.07"/>
+<rect x="19.05" y=".8" width="1.90" height="1.75"/>
+<rect x="19.54" y="2.52" width="1.73" height="6.16"/><rect x="19.63" y="8.68" width="1.88" height=".55"/>
+<rect x="19.14" y="12.92" width="2.86" height="3.08"/><rect x="19.23" y="12.37" width="1.88" height=".55"/>
+<path d="M12.33 8.43H14.78V8.88H16.112V10.61H15.78V11.44H12.13V9.81H12.33Z"/>
+</g>
+<path d="M14.35 4.26H13.435V.295H17.065V4.26H16.15" fill="#193f50" stroke="#529eac" stroke-width=".17"/>
+<path d="M13.35 4.26H14.35M16.15 4.26H17.15" stroke="#529eac" stroke-width=".36"/>
+<g fill="#51818c"><rect x="13.52" y=".38" width=".89" height="1.02"/><rect x="15.35" y=".38" width=".78" height=".57"/><rect x="16.24" y=".55" width=".74" height="2.04"/></g>
+<path d="M14.35 4.58H16.15M14.35 4.45V4.71M16.15 4.45V4.71" stroke="#fff" stroke-width=".028"/>
+<circle cx="15.25" cy="2.6" r=".8832" stroke="#ffcf76" stroke-dasharray=".10 .09" stroke-width=".036" fill="none"/>
+<path d="M14 2.1L16.98 3.54" stroke="#ff8387" stroke-width=".04" stroke-dasharray=".12 .08"/>
+<path d="M13.89 1.99l.22 .22m0 -.22l-.22 .22" stroke="#ff8387" stroke-width=".065"/>
+<rect x="17.73" y="2.44" width=".90" height="1.52" fill="url(#stripe)" stroke="#ff8387" stroke-width=".03"/>
+<rect x="17.40" y="3.35" width=".5" height=".5" fill="#efe8ff" stroke="#aa88ff" stroke-width=".045"/>
+<path d="M17.65 3.6L19.56 2.54" stroke="#dac3ff" stroke-width=".055"/>
+<rect x="16.45" y="7.2" width="1.2" height=".7" fill="#fbb964" stroke="#ffe0b8" stroke-width=".03"/>
+<rect x="17.99" y="10.04" width=".90" height="1.52" stroke="#adffee" stroke-width=".045" fill="#207365"/>
+<rect x="17.68" y="13.23" width=".9" height="1.52" transform="rotate(8.594 18.13 13.99)" fill="#8b74bd" stroke="#cebcff" stroke-width=".03"/>
+<path d="M15.25 6.1V2.6" stroke="#ffcf76" stroke-width=".069" stroke-dasharray=".2 .12" fill="none"/>
+<path d="M18.45 6.1V1.65" stroke="#dac3ff" stroke-width=".052" stroke-dasharray=".15 .1"/>
+<path d="M10.5 4.61H12.20V6.10H18.44V8.95H17.34L16.85 14.90" stroke="#68ebd1" stroke-width=".085" stroke-linejoin="round" fill="none"/>
+<g fill="#68ebd1"><circle cx="10.5" cy="4.61" r=".108"/><circle cx="18.44" cy="8.95" r=".093"/><circle cx="17.34" cy="8.95" r=".093"/><path d="M16.85 15.12l-.15-.39 .37 .03Z"/></g>
+<g fill="#ffd483" stroke="#0d192b" stroke-width=".038"><circle cx="15.25" cy="6.1" r=".102"/><circle cx="15.25" cy="2.6" r=".102"/></g>
+<path d="M17.34 8.95L16.85 14.9" stroke="#68ebd1" opacity=".14" stroke-width=".9" stroke-linecap="square"/>
+</g>
+<g font-size="14" text-anchor="middle">
+<text x="136" y="163">Snack Express</text><text x="137" y="334">X stop</text><text x="350" y="226">Pond</text>
+<text x="349" y="251" font-size="12">turn</text><text x="318" y="373" font-size="13">1.80 m</text>
+<text x="579" y="202">Speedway</text><text x="596" y="382" transform="rotate(90 596 382)">Motor Pool</text>
+<text x="298" y="612">Ladder Track</text><text x="298" y="641" font-size="13">x ≤ 16.11</text><text x="606" y="823">Build &amp; Rescue</text>
+<text x="490" y="278" font-weight="bold">B</text><text x="503" y="654" font-weight="bold" font-size="19">A</text>
+<text x="436" y="499" fill="#1c2536" font-size="12" font-weight="bold">Wait</text>
+<text x="342" y="453">Keep clear</text><text x="362" y="808" fill="#68ebd1">Pass</text>
+<text x="517" y="873" fill="#cebcff">Crane family</text><text x="593" y="644">Pit</text><text x="593" y="667">Quarry</text>
+</g>
+<g transform="translate(710 130)">
+<rect width="442" height="768" rx="12" fill="#162841"/>
+<g transform="translate(23 39)">
+<text font-size="19" font-weight="bold" fill="#68ebd1">A · Keep the side aisle open</text>
+<g font-size="15"><text y="32">Park at (18.44, 10.80), long axis along z.</text><text y="56">Both carts occupy 0.90 × 1.52 m each,</text><text y="80">including their buffers.</text></g>
+<path d="M0 107H395" stroke="#395677"/>
+<text y="145" font-size="18" font-weight="bold" fill="#ff9699">B · Reject the closer bay</text>
+<g font-size="15"><text y="177">At (18.18, 3.20), the cart crosses the</text><text y="201">side route and overlaps the proposed</text><text y="225">Motor Pool viewing position.</text></g>
+<path d="M0 255H395" stroke="#395677"/>
+<text y="291" font-size="18" font-weight="bold">Tested paths</text>
+<g font-size="15">
+<path d="M0 320H45" stroke="#68ebd1" stroke-width="4"/><text x="57" y="325">Second cart · 19.35 m</text>
+<text x="57" y="348">127 mm spare by the crane family</text>
+<path d="M0 380H45" stroke="#ffcf76" stroke-width="3" stroke-dasharray="8 5"/><text x="57" y="385">Pond branch · 9.74 m from X</text>
+<text x="57" y="408">1.77 m turn diameter inside</text>
+<path d="M0 440H45" stroke="#dac3ff" stroke-width="3" stroke-dasharray="7 5"/><text x="57" y="445">Side aisle · x = 18.45</text>
+<text x="57" y="468">100 mm spare with a viewer at G</text>
+</g>
+<path d="M0 500H395" stroke="#395677"/>
+<text y="537" font-size="18" font-weight="bold">Move the Motor Pool view</text>
+<path d="M2 566l11 11m0-11L2 577" stroke="#ff8387" stroke-width="3"/>
+<rect x="0" y="626" width="15" height="15" fill="#efe8ff" stroke="#aa88ff"/>
+<g font-size="15"><text x="27" y="577">Current G stop · (14.00, 2.10)</text><text x="27" y="601">Faces the restroom wall.</text>
+<text x="27" y="640">Test point · (17.65, 3.60)</text><text x="27" y="664">Faces the overhead magnetic track.</text>
+<text y="707" fill="#abc3db">Candidate B is shown for comparison only.</text></g>
+</g></g>
+<path d="M50 938H146M50 931V945M98 931V945M146 931V945" stroke="#d1e2f1" stroke-width="2"/>
+<text x="158" y="943" font-size="14">2 m</text><text x="249" y="943" font-size="14" fill="#b1c7dc">Selected footprints and test paths only · one grid square = 1 m · entrance side at top</text>
+</svg>

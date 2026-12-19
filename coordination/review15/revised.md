@@ -4,7 +4,7 @@
 
 [Independent review #15](https://github.com/TmTvrn/esper-elfy-bopis/issues/15) · [Local Astra’s questions](https://github.com/TmTvrn/esper-elfy-bopis/issues/15#issuecomment-7858860659) · [First comparison](README.md) · [Current floor control](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be)
 
-[Creature placements 145–181](critters.md) · [Glopod above the moving tin](glopod.md) · Keep the big reveals clear of controls and consolidate matching stock on one shelf.
+[Visitor amenities and dining](amenity-test.md) · [Restroom access and cart parking](amenity-more.md) · [Creature placements 145–181](critters.md) · [Glopod above the moving tin](glopod.md) · Keep the big reveals clear of controls and consolidate matching stock on one shelf.
 
 ## A · Find the way back without a guide
 
