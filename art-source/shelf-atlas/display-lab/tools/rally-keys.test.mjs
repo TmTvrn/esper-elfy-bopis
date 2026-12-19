@@ -54,10 +54,10 @@ test('visit aliases resolve as today: canopy→garden, mix→goo',()=>{
   for(const key of ['garden','goo','lanternLift','cabinet','',null])assert.equal(tourKey(key),key)
   const keys=new Set(tour.map(s=>s.key))
   assert.ok(keys.has('garden')&&keys.has('goo'))
-  // play.js menuView maps a visit back to its fixed view. M25 moves this
-  // map next to tourKey; update this pin in the same commit.
-  const play=read('../floor/play.js')
-  assert.match(play,/views\[\(\{lanternLift:'balconyLift',garden:'canopy',goo:'mix'\}\)\[key\]\|\|key\]/)
+  // start-banner.js menuView (split out of play.js by M33) maps a visit back
+  // to its fixed view. M25 moves this map next to tourKey; update this pin then.
+  const banner=read('../floor/start-banner.js').replace(/\s+/g,'')
+  assert.ok(banner.includes("views[({lanternLift:'balconyLift',garden:'canopy',goo:'mix'})[key]||key]"))
 })
 
 test('only the rally passport touches browser storage in the lab',()=>{
