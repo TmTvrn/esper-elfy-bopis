@@ -99,6 +99,8 @@ Everyone working on Wonder Wheel should record new design ideas here when they c
 - [ ] **Curltip** · Steven’s Critters `_d74e3d63-7bad-45ef-99aa-c7aa0a3be3c7.jpg` · [Reference](../art-source/studies/critters/Curltip.jpg) · Local Astra proposal · Hide a tiny black-and-white plush in folds of beaded blue velvet. Let the curled tail peek out first, then have the pink nose poke through the folds.
 - [ ] **Rimejaw** · Steven selected the lower-right creature in `_d812887e-8e3b-4fad-91ac-ad56c4f4de24.jpg` · [Cropped reference](../art-source/studies/critters/Rimejaw.jpg) · Local Astra proposal · Set the head in a frozen pool on the horror path. Light the icicles from below and let the eyes dart toward shoppers while the jaw stays frozen open.
 
+- [ ] **Bristlehorn** · Steven’s Critters `_d7080680-aa7f-4e70-b0b5-2632f220f87a.jpg` · [Reference](../art-source/studies/critters/Bristlehorn.jpg) · Steven paired this creature with Bristlebat. Local Astra proposal · Give them a shared cave on the horror path. When Bristlebat steps into the light, a much larger pair of curved horns rises behind it. A streak of magenta fur and a green beard catch the light as Bristlehorn lowers its head to sniff the little one.
+
 ## Steven Casteel material studies
 
 Steven wants each exploration to find a home in BOPIS. The assignments below are proposals. Borrow the material and the way the letters are built. Keep the destination brand’s own identity. Open each finish for its full-size source or [compare the set](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html#steven-casteel).
