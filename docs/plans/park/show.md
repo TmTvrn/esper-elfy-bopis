@@ -4,7 +4,7 @@
 
 **Bridge.** Keep the mountain close enough that visitors lose its summit as they pass under a shelf of blue basalt. Look through a slit between two fans of luminous leaves. A pod glides out over empty air, and a second curved rail catches it a beat later. Daylight between the crescents is essential. Retain the winged wheel crest at the entrance. Split the brass pavement inlay into three arcs with the same gaps. Put six pink pips in it. One is dark.
 
-**Threshold.** Let the low lintel temporarily cut off the creature's eyes. Through it, the spring looks like an ordinary fountain until a drop climbs. After two more steps the whole face appears. Keep a broad area of dark plum rock behind the eyes. Remove competing starbursts in that cone. Use the ramp for a long, oblique view of the translucent fin. Leave clear glass around the lift for an equivalent reveal.
+**Threshold.** Let the low lintel temporarily cut off the creature's eyes. Through it, the spring looks like an ordinary fountain until a drop climbs. After two more steps the whole face appears. Keep a broad area of dark plum rock behind the eyes. Remove competing starbursts in that cone. Use the ramp for a long, oblique view of the translucent vanes. Leave clear glass around the lift for an equivalent reveal.
 
 **Loop.** The boat appears to come to the railing. It actually holds well inside the void. Line up a small empty gold cradle on the near side of the glazing so that the boat appears to dock for a visitor looking across it. Show a miniature sleeping seed in that cradle for visitors outside the alignment. Etch a shallow map of the six berths in the top. Keep the handrail continuous.
 
@@ -14,13 +14,13 @@
 
 | Time in a 90 s cycle | Action | Light and sound |
 | --- | --- | --- |
-| 0–36 s | A single droplet hangs crookedly. The seed sleeps on an open fin. | Warm eyes, quiet water and constant shelf light. |
+| 0–36 s | A single droplet hangs crookedly. The seed sleeps on an open palm. | Warm eyes, quiet water and constant shelf light. |
 | 36–44 s | The last droplet climbs. The gaze follows it. | A soft rising interval travels up the spring. |
-| 44–55 s | The fin turns slightly. A seam opens and the seed blinks. | The pink hull lights the underside of the face. |
+| 44–55 s | The palm turns slightly. A seam opens and the seed blinks. | The pink hull lights the underside of the face. |
 | 55–70 s | A tiny carriage crests the orchard. One window answers, then a whole street. | Three warm notes. Keep the rail, floor and prices steady. |
-| 70–90 s | The seed curls up. The fin settles. | Hold one window lit as the clue for late arrivals. |
+| 70–90 s | The seed curls up. The palm settles. | Hold one window lit as the clue for late arrivals. |
 
-Reduced motion holds the open seed, hanging drop and lit street. Muting preserves the full story. Use emissive surfaces for the water streaks, opaque faceted cobalt for the head, small translucent fin edges and a single soft light at the boat. Test the warm eyes against the background in grayscale. Prefer one readably dark recess to stacked glowing signs.
+Reduced motion holds the open seed, hanging drop and lit street. Muting preserves the full story. Use emissive surfaces for the water streaks, opaque faceted cobalt for the head, small translucent vanes edges and a single soft light at the boat. Test the warm eyes against the background in grayscale. Prefer one readably dark recess to stacked glowing signs.
 
 ## Different tricks in different rooms
 
@@ -33,11 +33,20 @@ The painting opens up the wall for the camera. Keep the actual portal narrow eno
 - **Couture.** From across the void a large suspended jewel reads as a pearl. Up close it is six open lacquer wardrobes seen edge-on. Walking past the curved cases changes the silhouette from a pearl to a fan of complete outfits. Use parallax so the effect survives reduced motion.
 - **Goo Falls.** Echo the rising spring in miniature. Follow one lime bead from the well up to the nozzle, then behind the [five arches](well.svg). Leave the two selling faces still. Hold this sequence during the Tidekeeper reveal where both are visible.
 
-## Blockout checks
+## Test the reveals
 
-All dimensions below are proposals in metres. Keep the current wheel and train assets available for comparison.
+The first paintings describe a mood. For the mock-up, keep the current store shell, the painted barrel ceiling and the original spiral. [The section test](sightlines.mjs) traces centre rays, checks the rail locations in the real floor and measures nominal colour swatches. Run it with `node docs/plans/park/sightlines.mjs`.
 
-- Put the spring at (x 0, z 20). Retain the [existing wheel collision rectangle](../../../art-source/shelf-atlas/display-lab/floor/plan.js) of 11.30 × 5.00 for the first walk. Mark the full footprint with a shallow island so the boundary is visible. Keep every pose within x ±5.50 and z 17.60–22.40. Try the boat at y 6.65, eyes at 9.10, first windows at 11.35 and highest spire at 15.00. Replace the old 12.50 m height in the blockout. Verify shadows, cameras and clipping at the new top.
-- The [roof train](../../../art-source/shelf-atlas/display-lab/floor/train.js) follows an ellipse at y 14.55 around (0, 16.8). At the crown's far corner (5.50, 22.40), (5.50/9)² + (5.60/11.70)² ≈ 0.60, inside the track centreline. Check swept car volumes, suspended scenery and roof supports before freezing the crown.
-- Test the exterior orbit centred at (80, −22) beside the [stream](../../../art-source/shelf-atlas/display-lab/floor/surroundings.js). Pitch the orbit plane 32° above horizontal. Try a 28 × 14 m ellipse centred 11 m above the local waterline. At 14 m maximum radius the centreline stays east of x 62. Check pod overhang, terrain, sightline from Luna and the bridge approach. Start with scenery only. Boarding and new traversable paths need separate tests.
-- At P3 the gold pedestrian trace cuts too close to the west pier for a buffered cart. Keep the centre path open. Visit the well via the optional reversing spur in [walk.mjs](walk.mjs), turning at z 19.74. A stopped 1.80 × 1.10 m group at (−20.50, 21.40) leaves 0.227 m minimum sampled clearance to the rotating cart envelope. The group size is assumed. Still test a second moving cart, queue spill and actual crowd steering.
+- **Outside.** Mask the eyes from the south without blocking the ground-floor doors. Try a thin opaque frieze on the Loop glass at z 0.19, x −6 to 2.2 from y 5.40 to 8.40. Integrate the west end into the back of Moonmilk. From z −30 and −40, the central rays from both 0.95 and 1.65 m arrive between y 6.12 and 6.85. Show a pink reflection below the mask. Test off-axis views before wrapping the ends.
+- **Portal.** P0 stays 3.40 m wide and 2.85 m high. Suspend a second layer of foliage as a garden canopy ending at z 4.87, underside y 2.40. Keep the walk clear below. At spawn z 1.60 the eye rays hit it at 2.62 and 3.17 m. After the step into the light at z 4.20 both rays pass underneath. Keep a pool of still light on the spring so the fountain reads first.
+- **Loop north.** Put the seed at (0, 6.20, 21.80) for the presentation pose. Aim the cradle at x 0 and z 23.15 from z 24.20. At 1.10 m eye height the match line crosses the guard 0.969 m above the floor. At 0.95 and 1.65 m it crosses at 0.884 and 1.278 m. Make the cradle a pair of small marks on the clear guard, leaving the middle transparent so the higher view sees the open seed.
+- **Attic north.** First responding window at (0, 12.20, 21.80). The 0.95 m view from z 27.20 hits the guard at z 26.00 exactly 1.05 m above the floor. Retaining the old top rail would hide it. At both overlooks use a 2.4 m wide clear guard bay centred on x 0, with opaque posts at the edges. Carry a clear cap across the opening. Preserve continuous collision and hand support. Check reflections, the ramp behind the fin and seated views from either side.
+- **Body.** Use a faceted opal core suspended inside a hollow cobalt water shell. Three independently folded glass vanes open around the seed socket like gloved fingers. Give the face a pair of asymmetrically set amber lenses. Repeat the broken crescent motif at the shoulders. Drop the coral antlers, fish tail and fins from the early study. Separate the blue plane `#4083e8` from the plum backdrop `#211535` with a thin mint edge `#7eeae7`. Nominal contrast is 4.60 to 1 for blue and 12.11 to 1 for mint. Measure the lit result in grayscale as well.
+- **Clearances.** Retain the 11.30 × 5.00 m island at (0, 20). Below y 3.00 restrict all movement to |x| ≤ 4.00 so people can sit on the ends. From y 3.00 to 12.80 stay within |x| ≤ 5.20 and z 17.60–22.00. This leaves 1.08 m to the overlook rail and avoids the six lanterns. The eyes sit at y 9.10. Above y 12.80 taper to |x| ≤ 4.80 and z 18.00–22.00. Cap the highest spire at 15.00. Minimum sampled horizontal distance to the [train axis](../../../art-source/shelf-atlas/display-lab/floor/train.js) is 2.98 m. Verify the complete swept car, lamp and show meshes separately.
+- **Focus.** At 36 s berth the train behind the far ridge. Pause the tube launches, other bright shows in view and the bank of signs. Release the train first after 70 s. Keep the track clock continuous through each pause. Hold nearby effects in their quiet poses until the face settles.
+
+## Southern stream bend
+
+Test (x 34, y 11.69, z −68) instead of the original east site, hidden by [Starfall](../../../art-source/shelf-atlas/display-lab/floor/arrival.js). Picture the orbit coming up out of the water. Pitch the 28 × 14 m ellipse about the x-axis, its south end high by 32°. For angle t, use x = 34 + 7 cos(t), z = −68 + 14 cos(32°) sin(t), y = 11.69 − 14 sin(32°) sin(t). Hold the pods upright. Keep the south side free of supporting spokes. The low pass is on the stream side.
+
+At 0.1° intervals on the existing [ground](../../../art-source/shelf-atlas/display-lab/floor/surroundings.js) at 7adffe61, a 1.80 m hanging pod clears terrain by at least 3.26 m down the centreline. A nine-point footprint at x offsets 0 and ±1.20, z offsets 0 and ±1.60 gives a 2.54 m minimum including water. The alternate x 40 scores 2.85 m for the footprint. Re-evaluate both with the new terrain, tree heights, viaduct and night sightlines. Reserve an 18 m planting exclusion around the winning orbit. The five vessels are scenery in this phase.

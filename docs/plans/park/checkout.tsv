@@ -1,0 +1,45 @@
+fixture	slot	product_id	product	width_mm	height_mm	depth_mm	pitch_mm	center_mm	depth_step_mm	visible_units	behind_units	reserve_units	current_units
+A upper	01	cookies	Quantum Cookies	141	176	65	200	120		1	0	2	3
+A upper	02	express-puff	Chimepuff	232	271	166	270	355		1	0	3	4
+A upper	03	express-braid	Sunbraid	223	344	135	260	620		1	0	2	3
+A upper	04		New 02	145	260	120	215	857.5		0	0	0	0
+A upper	05		New 03	145	260	120	215	1072.5		0	0	0	0
+A lower	06	rings	Void Snacks · Rings	138	204	65	232	136		1	0	2	3
+A lower	07	crisps	Chromabyte	142	185	65	232	368		1	0	2	3
+A lower	08	express-curl	Curlcrop	202	260	203	240	604		1	0	1	2
+A lower	09	express-corn	Star Popcorn	165	244	178	232	840		1	0	3	4
+A lower	10	express-sun	Sunspill	130	235	133	224	1068		1	0	5	6
+B upper	11	express-truffle	Sweet Mycelia	351	361	54	390	215		1	0	3	4
+B upper	12	ribbons	Licoria	108	197	47	170	495		1	0	2	3
+B upper	13	express-spark	Sparktwist	202	260	203	240	700		1	0	1	2
+B upper	14		New 05	145	260	120	180	910		0	0	0	0
+B upper	15		New 06	145	260	120	180	1090		0	0	0	0
+B lower	16	mints	Mintkind	133	54	82	232	136		1	0	2	3
+B lower	17	solar	Solarchew	118	185	53	232	368		1	0	2	3
+B lower	18	express-zoom	Zoomchews	127	290	127	232	600		1	0	5	6
+B lower	19		New 01	145	260	120	232	832		0	0	0	0
+B lower	20		New 04	145	260	120	232	1064		0	0	0	0
+Void variants	V1	wedges	Void Snacks · Wedges	138	204	65	200	100		1	0	2	3
+Void variants	V2	moons	Void Snacks · Crescents	138	204	65	200	300		1	0	2	3
+chilled drinks	Sunpogo 1	petals	Sunpogo · Petals	96	189	96		-208		4	0	0	4
+chilled drinks	Sunpogo 2	coil	Sunpogo · Coil	96	189	96		0		4	0	0	4
+chilled drinks	Sunpogo 3	stars	Sunpogo · Stars	96	189	96		208		4	0	0	4
+chilled drinks	deck 4	car-wave-0	Tideglass Still	175	281	175		-219	233	1	1	0	2
+chilled drinks	deck 4	car-wave-1	Tideglass Ripple	175	281	175		0	233	1	1	0	2
+chilled drinks	deck 4	car-wave-2	Tideglass Surge	175	281	175		219	233	1	1	0	2
+chilled drinks	deck 3	car-can	Sporesip Sun	134	222	134		-298	233	1	1	0	2
+chilled drinks	deck 3	car-sip-0	Sporesip Blush	98	171	99		-168	233	1	1	0	2
+chilled drinks	deck 3	car-sip-1	Sporesip Dusk	98	171	99		-47	233	1	1	0	2
+chilled drinks	deck 3	car-sip-2	Sporesip Zest	98	171	99		74	233	1	1	0	2
+chilled drinks	deck 3	car-sip-3	Sporesip Flare	98	171	99		195	233	1	1	0	2
+chilled drinks	deck 3	car-sip-4	Sporesip Leaf	98	171	99		316	233	1	1	0	2
+chilled drinks	deck 2	car-bloom-0	Bloom Tonic Bud	147	268	147		-276	233	1	1	0	2
+chilled drinks	deck 2	car-bloom-1	Bloom Tonic Blush	147	268	147		-96	233	1	1	0	2
+chilled drinks	deck 2	car-cap-0	Cap Fizz Honey	133	267	133		96	233	1	1	0	2
+chilled drinks	deck 2	car-cap-1	Cap Fizz Spice	133	267	133		276	233	1	1	0	2
+chilled drinks	deck 1	car-milk-0	Prismmilk Cascade	154	236	154		-268.5	233	1	1	0	2
+chilled drinks	deck 1	car-milk-1	Prismmilk Twilight	154	236	154		-89.5	233	1	1	0	2
+chilled drinks	deck 1	car-milk-2	Prismmilk Sunspark	154	236	154		89.5	233	1	1	0	2
+chilled drinks	deck 1	car-milk-3	Prismmilk Gleam	154	236	154		268.5	233	1	1	0	2
+frozen chest	left	car-prismelt	Prismelt	143	306	73		-219	106	1	2	0	3
+frozen chest	right	car-ghost	Ghost Cream	150	293	150		219	162	1	1	0	2

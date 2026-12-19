@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" font-family="DejaVu Sans, sans-serif">
 <title>Vinyl Arches and Goo Falls · Station display elevation and side section</title>
-<desc>Five 1.24 metre arches bridge a well. The center is scenery. Merchandise stays on the two ends. The shell recedes into the back of the wall.</desc>
+<desc>Five 1.24 metre arches bridge a well. The centre is scenery. The dry demo sits on the right. The shell recedes into the back of the wall.</desc>
 <defs>
  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#513576"/><stop offset="1" stop-color="#16132d"/></linearGradient>
  <linearGradient id="wash" x2=".2" y2="1"><stop stop-color="#9d70c0"/><stop offset="1" stop-color="#20355a"/></linearGradient>
@@ -304,9 +304,9 @@
 <text x="65" y="499" font-size="12" fill="#c8b2ef" text-anchor="end" font-weight="500">0.95</text>
 <path d="M74 590h19" fill="none" stroke="#c8b2ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
 <text x="65" y="594" font-size="12" fill="#c8b2ef" text-anchor="end" font-weight="500">0 m</text>
-<text x="160" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">01   /   PICK</text>
-<text x="424" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">02   /   SHOW ONLY</text>
-<text x="688" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">03   /   PICK</text>
+<text x="160" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">01   /   SAMPLE</text>
+<text x="424" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">02–04   /   SHOW ONLY</text>
+<text x="688" y="618" font-size="13" fill="#a5f6ce" text-anchor="middle" font-weight="700">05   /   DRY DEMO</text>
 <rect x="831" y="205" width="399" height="432" rx="14" fill="#211e40" stroke="none"/>
 <path d="M849 590H1211" fill="none" stroke="#ffdf9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="1140" y="220" width="36" height="370" rx="2" fill="url(#night)" stroke="#ae83d6"/>
@@ -337,6 +337,6 @@
 <text x="465" y="735" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">No motion needed to read the gag.</text>
 <text x="465" y="760" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">Suspend three beads above the rim.</text>
 <text x="861" y="701" font-size="14" fill="#ffdf9c" text-anchor="start" font-weight="700">03    /    KEEP HANDS CLEAR</text>
-<text x="861" y="735" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">Use the two ends for merchandise.</text>
-<text x="861" y="760" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">Check both approach pockets on site.</text>
+<text x="861" y="735" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">Match the sample to the kit on the right.</text>
+<text x="861" y="760" font-size="16" fill="#fff3d5" text-anchor="start" font-weight="500">Sell the vinyl editions upstairs.</text>
 </svg>

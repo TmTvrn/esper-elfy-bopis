@@ -1,32 +1,32 @@
 product_id	product	current_stop	current_floor	zone	proposed_home	fixture	current_units
 cookies	Quantum Cookies	chill	The Station	S1	Star Post	checkout 01	3
-ribbons	Licoria	chill	The Station	S1	Star Post	checkout 16	3
+ribbons	Licoria	chill	The Station	S1	Star Post	checkout 12	3
 rings	Void Snacks · Rings	chill	The Station	S1	Star Post	checkout 06	3
 solar	Solarchew	chill	The Station	S1	Star Post	checkout 17	3
 crisps	Chromabyte	chill	The Station	S1	Star Post	checkout 07	3
 wedges	Void Snacks · Wedges	chill	The Station	S1	Star Post	Void variants	3
-mints	Mintkind	chill	The Station	S1	Star Post	checkout 12	3
+mints	Mintkind	chill	The Station	S1	Star Post	checkout 16	3
 moons	Void Snacks · Crescents	chill	The Station	S1	Star Post	Void variants	3
-petals	Sunpogo · Petals	chill	The Station	S1	Star Post	cold case	4
-coil	Sunpogo · Coil	chill	The Station	S1	Star Post	cold case	4
-stars	Sunpogo · Stars	chill	The Station	S1	Star Post	cold case	4
-car-wave-0	Tideglass Still	cooler	The Station	S1	Star Post	cold case	2
-car-wave-1	Tideglass Ripple	cooler	The Station	S1	Star Post	cold case	2
-car-wave-2	Tideglass Surge	cooler	The Station	S1	Star Post	cold case	2
-car-can	Sporesip Sun	cooler	The Station	S1	Star Post	cold case	2
-car-sip-0	Sporesip Blush	cooler	The Station	S1	Star Post	cold case	2
-car-sip-1	Sporesip Dusk	cooler	The Station	S1	Star Post	cold case	2
-car-sip-2	Sporesip Zest	cooler	The Station	S1	Star Post	cold case	2
-car-sip-3	Sporesip Flare	cooler	The Station	S1	Star Post	cold case	2
-car-sip-4	Sporesip Leaf	cooler	The Station	S1	Star Post	cold case	2
-car-bloom-0	Bloom Tonic Bud	cooler	The Station	S1	Star Post	cold case	2
-car-bloom-1	Bloom Tonic Blush	cooler	The Station	S1	Star Post	cold case	2
-car-cap-0	Cap Fizz Honey	cooler	The Station	S1	Star Post	cold case	2
-car-cap-1	Cap Fizz Spice	cooler	The Station	S1	Star Post	cold case	2
-car-milk-0	Prismmilk Cascade	cooler	The Station	S1	Star Post	cold case	2
-car-milk-1	Prismmilk Twilight	cooler	The Station	S1	Star Post	cold case	2
-car-milk-2	Prismmilk Sunspark	cooler	The Station	S1	Star Post	cold case	2
-car-milk-3	Prismmilk Gleam	cooler	The Station	S1	Star Post	cold case	2
+petals	Sunpogo · Petals	chill	The Station	S1	Star Post	chilled drinks	4
+coil	Sunpogo · Coil	chill	The Station	S1	Star Post	chilled drinks	4
+stars	Sunpogo · Stars	chill	The Station	S1	Star Post	chilled drinks	4
+car-wave-0	Tideglass Still	cooler	The Station	S1	Star Post	chilled drinks	2
+car-wave-1	Tideglass Ripple	cooler	The Station	S1	Star Post	chilled drinks	2
+car-wave-2	Tideglass Surge	cooler	The Station	S1	Star Post	chilled drinks	2
+car-can	Sporesip Sun	cooler	The Station	S1	Star Post	chilled drinks	2
+car-sip-0	Sporesip Blush	cooler	The Station	S1	Star Post	chilled drinks	2
+car-sip-1	Sporesip Dusk	cooler	The Station	S1	Star Post	chilled drinks	2
+car-sip-2	Sporesip Zest	cooler	The Station	S1	Star Post	chilled drinks	2
+car-sip-3	Sporesip Flare	cooler	The Station	S1	Star Post	chilled drinks	2
+car-sip-4	Sporesip Leaf	cooler	The Station	S1	Star Post	chilled drinks	2
+car-bloom-0	Bloom Tonic Bud	cooler	The Station	S1	Star Post	chilled drinks	2
+car-bloom-1	Bloom Tonic Blush	cooler	The Station	S1	Star Post	chilled drinks	2
+car-cap-0	Cap Fizz Honey	cooler	The Station	S1	Star Post	chilled drinks	2
+car-cap-1	Cap Fizz Spice	cooler	The Station	S1	Star Post	chilled drinks	2
+car-milk-0	Prismmilk Cascade	cooler	The Station	S1	Star Post	chilled drinks	2
+car-milk-1	Prismmilk Twilight	cooler	The Station	S1	Star Post	chilled drinks	2
+car-milk-2	Prismmilk Sunspark	cooler	The Station	S1	Star Post	chilled drinks	2
+car-milk-3	Prismmilk Gleam	cooler	The Station	S1	Star Post	chilled drinks	2
 express-corn	Star Popcorn	treats	The Station	S1	Star Post	checkout 09	4
 express-sun	Sunspill	treats	The Station	S1	Star Post	checkout 10	6
 express-curl	Curlcrop	treats	The Station	S1	Star Post	checkout 08	2
@@ -35,8 +35,8 @@ express-zoom	Zoomchews	treats	The Station	S1	Star Post	checkout 18	6
 express-braid	Sunbraid	treats	The Station	S1	Star Post	checkout 03	3
 express-truffle	Sweet Mycelia	treats	The Station	S1	Star Post	checkout 11	4
 express-spark	Sparktwist	treats	The Station	S1	Star Post	checkout 13	2
-car-prismelt	Prismelt	frostbox	The Station	S1	Star Post	cold case	3
-car-ghost	Ghost Cream	frostbox	The Station	S1	Star Post	cold case	2
+car-prismelt	Prismelt	frostbox	The Station	S1	Star Post	frozen chest	3
+car-ghost	Ghost Cream	frostbox	The Station	S1	Star Post	frozen chest	2
 sip-blue	Cobalt Straw	sipzip	The Station	S7	Tideworks	family assortment	3
 sip-pink	Fuchsia Sip	sipzip	The Station	S7	Tideworks	family assortment	3
 sip-lime	Lime Loop	sipzip	The Station	S7	Tideworks	family assortment	3
@@ -56,29 +56,29 @@ mobile-mechanic	Mobile Mechanic	gearbench	The Station	S5	Understone	family assor
 loop-hauler	Loop Hauler	traildeck	The Station	S8	Skyway	family assortment	3
 dirt-angel-14	Dirt Angel #14	traildeck	The Station	S8	Skyway	family assortment	6
 loopwood-cycle	Loopwood Cycle	traildeck	The Station	S8	Skyway	family assortment	3
-calyx-dawn	Dawn Prism	cradle	The Station	A2	Crystal Choir	family assortment	3
-calyx-tide	Tide Prism	cradle	The Station	A2	Crystal Choir	family assortment	3
-calyx-dusk	Dusk Prism	cradle	The Station	A2	Crystal Choir	family assortment	3
-geode-gazestone	Gazestone	deepglow	The Station	A2	Crystal Choir	family assortment	3
-geode-quakebelly	Quakebelly	deepglow	The Station	A2	Crystal Choir	family assortment	3
-geode-corona	Corona	deepglow	The Station	A2	Crystal Choir	family assortment	3
-geode-sulkstone	Sulkstone	deepglow	The Station	A2	Crystal Choir	family assortment	3
-plume-shard	Plume Shard	deepglow	The Station	A2	Crystal Choir	family assortment	3
-grins-frill_gulper	Mirebelly	grins	The Loop	L1	Grin Theatre	enamel stage	3
-grins-maw_maiden	Madame Devoura	grins	The Loop	L1	Grin Theatre	enamel stage	3
-grins-ribcage_brute	Gorehusk	grins	The Loop	L1	Grin Theatre	enamel stage	3
-grins-seam_stalker	Hushlurk	grins	The Loop	L1	Grin Theatre	enamel stage	3
-grins-mab_milktooth	Mab Milktooth	grins	The Loop	L1	Grin Theatre	enamel stage	3
-grins-apron_ghoul	Tallowgob	grins	The Loop	L1	Grin Theatre	enamel stage	3
+calyx-dawn	Dawn Prism	cradle	The Station	S5	Understone	geology bench	3
+calyx-tide	Tide Prism	cradle	The Station	S5	Understone	geology bench	3
+calyx-dusk	Dusk Prism	cradle	The Station	S5	Understone	geology bench	3
+geode-gazestone	Gazestone	deepglow	The Station	S5	Understone	geology bench	3
+geode-quakebelly	Quakebelly	deepglow	The Station	S5	Understone	geology bench	3
+geode-corona	Corona	deepglow	The Station	S5	Understone	geology bench	3
+geode-sulkstone	Sulkstone	deepglow	The Station	S5	Understone	geology bench	3
+plume-shard	Plume Shard	deepglow	The Station	S5	Understone	geology bench	3
+grins-frill_gulper	Mirebelly	grins	The Loop	L1	Grin Theatre	lit side gallery	3
+grins-maw_maiden	Madame Devoura	grins	The Loop	L1	Grin Theatre	lit side gallery	3
+grins-ribcage_brute	Gorehusk	grins	The Loop	L1	Grin Theatre	lit side gallery	3
+grins-seam_stalker	Hushlurk	grins	The Loop	L1	Grin Theatre	lit side gallery	3
+grins-mab_milktooth	Mab Milktooth	grins	The Loop	L1	Grin Theatre	lit side gallery	3
+grins-apron_ghoul	Tallowgob	grins	The Loop	L1	Grin Theatre	lit side gallery	3
 cryptid-department-evidence	Cryptid Department	curiopacks	The Loop	L1	Grin Theatre	family assortment	3
 hazard-berry-charm-set	Hazard Pulse	curiopacks	The Loop	L1	Grin Theatre	family assortment	2
 parasite-picnic-pack-comparison	Parasite Picnic pouch	curiopacks	The Loop	L1	Grin Theatre	family assortment	6
 parasite-picnic-pack-comparison-blister	Parasite Picnic blister	curiopacks	The Loop	L1	Grin Theatre	family assortment	4
 rotten-cherry-arcade-mystery-pack	Rotten Glitch Arcade	curiopacks	The Loop	L1	Grin Theatre	family assortment	4
-matts-latch-hideout	Latch Pocket Hideout	lockworks	The Attic	S5	Understone	garage exit	2
-sector-13-puzzle-vault	Sector 13	lockworks	The Attic	A2	Crystal Choir	family assortment	2
-renewal-portal	Renewal Turn Gate	lockworks	The Attic	A2	Crystal Choir	family assortment	2
-riftwick-box	Riftwick	riftwick	The Station	A2	Crystal Choir	shared shelf	4
+matts-latch-hideout	Latch Pocket Hideout	lockworks	The Attic	A2	Crystal Choir	lock table	2
+sector-13-puzzle-vault	Sector 13	lockworks	The Attic	A2	Crystal Choir	lock table	2
+renewal-portal	Renewal Turn Gate	lockworks	The Attic	A2	Crystal Choir	lock table	2
+riftwick-box	Riftwick	riftwick	The Station	S5	Understone	geology bench	4
 finders-and-keepers	Finders and Keepers	finders	The Attic	A2	Crystal Choir	shared shelf	4
 ravine-club-trail-pack	Canyon Daypack	trailmap	The Loop	A4	High Orchard	family assortment	4
 field-office-press-pocket-guide	Vitreel Guide	trailmap	The Loop	A4	High Orchard	family assortment	8
@@ -89,10 +89,10 @@ gloss-garage	Glide Shells	glidebay	The Station	S8	Skyway	family assortment	5
 zoomkin	Zoomkin	glidebay	The Station	S8	Skyway	family assortment	3
 pogoform-play-furniture	Pogoform Play Furniture	pogoform	The Attic	A3	Cloud Room	shared shelf	3
 rooms-on-a-reel	Rooms on a Reel	reelroom	The Attic	A3	Cloud Room	shared shelf	3
-jireh-updraft	Updraft Sky Seeds	updraft	The Attic	S8	Skyway	family assortment	2
-junk-ops-rock-drop	Pop Ops Rock Drop	updraft	The Attic	S8	Skyway	family assortment	2
-junk-ops-cloud-stack	Pop Ops Cloud Stack	updraft	The Attic	S8	Skyway	family assortment	2
-wingman-pilot-duo	Wingman Pilot Duo	updraft	The Attic	S8	Skyway	family assortment	4
+jireh-updraft	Updraft Sky Seeds	updraft	The Attic	A4	High Orchard	trail gear	2
+junk-ops-rock-drop	Pop Ops Rock Drop	updraft	The Attic	A4	High Orchard	trail gear	2
+junk-ops-cloud-stack	Pop Ops Cloud Stack	updraft	The Attic	A4	High Orchard	trail gear	2
+wingman-pilot-duo	Wingman Pilot Duo	updraft	The Attic	A4	High Orchard	trail gear	4
 fuzzy-theory-plush-and-clip	Fuzzy Theory Plush & Clip	firstcrack	The Attic	S6	Tumble Yard	family assortment	2
 baby-muscles-grip-rattle	Baby Muscles Grip Rattle	firstcrack	The Attic	S6	Tumble Yard	family assortment	2
 nibbin-letter-board	Nibbin Letter Board	firstcrack	The Attic	S6	Tumble Yard	family assortment	2
@@ -135,14 +135,14 @@ odd-orchid-apparel-sorbet	Odd Orchid Sorbet Sweater	knitrail	The Attic	A1	Opal A
 odd-orchid-apparel-heart	Odd Orchid Heart Sweater	knitrail	The Attic	A1	Opal Atelier	family assortment	2
 bohemian-blends-hangtag	Bohemian Blends Wrap	knitrail	The Attic	A1	Opal Atelier	family assortment	2
 velvet-zip-letter-pockets	Velvet Zip Letter Pockets	knitrail	The Attic	A1	Opal Atelier	family assortment	2
-packier-expedition-pack	Packier Expedition Pack	knitrail	The Attic	A1	Opal Atelier	family assortment	2
+packier-expedition-pack	Packier Expedition Pack	knitrail	The Attic	A4	High Orchard	trail gear	2
 blinkcase-orbit-charm	blinkcase Orbit Charm	charmbar	The Attic	A1	Opal Atelier	family assortment	3
 static-bloom-ear-cuffs	Static Bloom Ear Cuffs	charmbar	The Attic	A1	Opal Atelier	family assortment	3
 clink-club-chime-bracelet	Clink Club Chime Bracelet	charmbar	The Attic	A1	Opal Atelier	family assortment	2
 charmstorm-letter-studio	Charmstorm Studio	charmbar	The Attic	A1	Opal Atelier	family assortment	2
 loopie-charm-stand	Loopie Charm Stand	charmbar	The Attic	A1	Opal Atelier	family assortment	2
 velvet-comet-orbit-pouch	Velvet Comet Pouch	charmbar	The Attic	A1	Opal Atelier	family assortment	2
-sludge-wink	Sludge Wink Kit	goowells	The Station	S3	Goo Falls	shared shelf	12
+sludge-wink	Sludge Wink Kit	goowells	The Station	S3	Goo Falls	Arch 5 dry counter	12
 mutation-station	Mutation Station	monstermaker	The Station	S3	Goo Falls	family assortment	2
 mondomold	Mondomold	monstermaker	The Station	S3	Goo Falls	family assortment	4
 swamp-club	Swamp Club	monstermaker	The Station	S3	Goo Falls	family assortment	6
@@ -157,9 +157,9 @@ crown-chimes	Crown Chimes	pocketjam	The Station	L2	Pulse Arcade	family assortmen
 ribbon-vase	Wildflower Frequency	pocketjam	The Station	L2	Pulse Arcade	family assortment	2
 rift-drums	Rift Echo Drums	pocketjam	The Station	L2	Pulse Arcade	family assortment	3
 taffy-pod	Pixel Pod	pocketjam	The Station	L2	Pulse Arcade	family assortment	6
-asphalt-jelly	Asphalt Jelly	softcourse	The Station	L3	Clock Garden	family assortment	5
-bramblepop	Bramblepop	softcourse	The Station	L3	Clock Garden	family assortment	2
-foamline	Foamline	softcourse	The Station	L3	Clock Garden	family assortment	1
+asphalt-jelly	Asphalt Jelly	softcourse	The Station	S6	Tumble Yard	floor course	5
+bramblepop	Bramblepop	softcourse	The Station	S6	Tumble Yard	floor course	2
+foamline	Foamline	softcourse	The Station	S6	Tumble Yard	floor course	1
 melt-cloud	Melt Cup Cloud	pour	The Loop	L4	Sky Canteen	family assortment	2
 melt-vanilla	Melt Cup Vanilla	pour	The Loop	L4	Sky Canteen	family assortment	2
 melt-berry	Melt Cup Berry	pour	The Loop	L4	Sky Canteen	family assortment	2
@@ -189,12 +189,12 @@ arrowhead-ranch-trail-shelter	Fold-out Shelter	fieldclub	The Loop	A4	High Orchar
 campoodle-nesting-flask	Map Flask & Mug	fieldclub	The Loop	A4	High Orchard	family assortment	6
 buck-wild-camp-kitchen	Flipstone Kitchen	fieldclub	The Loop	A4	High Orchard	family assortment	4
 bunker-boy-trail-beacon	Clip-on Beacon	fieldclub	The Loop	A4	High Orchard	family assortment	6
-coat-field-folding-room	Folding Paint Room	coatroom	The Loop	S4	Vinyl Arches	family assortment	4
-precision-finish-craft-paints	Model Paints	coatroom	The Loop	S4	Vinyl Arches	family assortment	4
-kiln-and-line-light-tiles	Turning Light Tiles	coatroom	The Loop	S4	Vinyl Arches	family assortment	6
-doodlevolt-stroke-kit	Three Stroke Kit	waxworks	The Loop	S4	Vinyl Arches	family assortment	6
-paintpuddle-studio-roller-pods	Roller Paint Pods	waxworks	The Loop	S4	Vinyl Arches	family assortment	8
-scribblepop-star-stamps	Wax Star Stamps	waxworks	The Loop	S4	Vinyl Arches	family assortment	8
+coat-field-folding-room	Folding Paint Room	coatroom	The Loop	S5	Understone	model finishes	4
+precision-finish-craft-paints	Model Paints	coatroom	The Loop	S5	Understone	model finishes	4
+kiln-and-line-light-tiles	Turning Light Tiles	coatroom	The Loop	S5	Understone	model finishes	6
+doodlevolt-stroke-kit	Three Stroke Kit	waxworks	The Loop	S2	Ink Arcade	print counter	6
+paintpuddle-studio-roller-pods	Roller Paint Pods	waxworks	The Loop	S2	Ink Arcade	print counter	8
+scribblepop-star-stamps	Wax Star Stamps	waxworks	The Loop	S2	Ink Arcade	print counter	8
 think-drip-makers	Think Drip	inkmaze	The Attic	S2	Ink Arcade	family assortment	8
 tideform-makers	Tideform	inkmaze	The Attic	S2	Ink Arcade	family assortment	8
 windveil-makers	Windveil • Folding fan	windveil	The Attic	A1	Opal Atelier	family assortment	6

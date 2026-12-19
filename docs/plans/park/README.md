@@ -1,70 +1,65 @@
 # Wonder Wheel · The mountain comes inside
 
-Explore • Astra concept 02 · [Team baseline](../phase2-redesign-index.md) · [Neon geometry](https://github.com/TmTvrn/esper-elfy-bopis/blob/6e9cb111/docs/plans/phase2-wonka-disney-geometry-blueprint.md) · [Existing workshop references](../../bopis-floor-plan-revisions.md#a-hidden-workshop-at-the-corner)
+[Scene gallery](gallery.md) · [The sixth boat](show.md) · [First review decisions](review.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)
 
-![Crescent orbit beyond the park entrance](orbit.png)
+**Explore · second review draft.** A parent can walk straight to a register or take the lift. A child who follows the water finds an entire world hidden under the mountain. The same clue works from both paths.
 
-**Find the missing boat.** Five pink boats slip off a tilted track above the stream. In the curve of the nearest crescent, one gilded berth sits empty. Across the bridge, a pink point of light is moving behind the glass.
+![Five seed boats over the stream beside the mountain store](orbit.png)
 
-![The Tidekeeper offering the sixth boat to the Loop](tidekeeper.png)
+## Arrival · Find the missing boat
 
-The sixth boat is a nursery. The Tidekeeper has caught it on a fin. From the ground a visitor sees a glowing seed. On the Loop, eyelids open in the seed. In the Attic, the same eyes look out from the lit houses on the creature’s crown. Now the whole mountain looks inhabited. Give the visitor a pocket version with a thumbwheel that cracks the seed open, shelved alongside the other mechanical toys at L3.
+Five pink boats slip off a tilted track. In the nearest crescent one gilded berth sits empty. The same six sockets appear in the brass crossing medallion. One glows pink, pointing toward the doors.
 
-These two GPT Image paintings explore mood and scale. The drawings below govern the plan. Preserve the accessible spiral, actual balcony edges and lift. [Show sequence, clearances and sightlines](show.md).
+![Arrival plan with customer crossing, Luna Line and south bend in front of Starfall](arrival.svg)
 
-Follow one stream. Outside, it flashes between two banks of candy meadow. At the entrance, it disappears under the crossing. Inside, visitors hear it before they see it falling through three floors beside the Tidekeeper. The same turquoise ribbon flows under the glass, turns lime and appears to climb the last metre into a giant mushroom. A child leaving with a pocket well can tip it upside down to make the same impossible stream.
+Look southeast from Luna Line to see the boats cross the stream. Turn back toward the entrance and the summit fills the sky. Pull the planting forward to the curb islands. Leave the crossing, pickup lanes, driver sight triangles, accessible spaces and staff path clear. Give the lettering a dark treeline behind it. The first painting puts both attractions side by side. The plan gives each its own reveal.
 
-[Scene gallery](gallery.md) · [47 bay moves and holds](bays.tsv) · [204 product assignments](products.tsv) · [Photo replacement briefs](research.md) · [All 530 source views](research.tsv)
+![Tidekeeper lifting a single pink vessel under the inhabited crown](tidekeeper.png)
 
-## Station · The water changes colour
+The sixth boat is a nursery. Look up as you leave the low entry garden. A seed glows on the Tidekeeper’s outstretched hand. On the Loop, eyelids open in the seed. In the Attic, tiny windows answer from the islands overhead. Now the mountain looks inhabited. A little wind-up at Clock Garden lets a visitor take the trick home. That toy is a concept and has no stock ID yet.
 
-![Station proposal with walking loop, shortcuts and portals](station.svg)
+## How to read the drawings
 
-North is deeper inside. The outline is 60 × 46 m. The grid is 5 m. The outer purple sweep suggests the browsing route. Coloured areas and badges label neighbourhoods, independent of shelf footprints. Use [Neon’s six portal coordinates](https://github.com/TmTvrn/esper-elfy-bopis/blob/6e9cb111/docs/plans/phase2-wonka-disney-geometry-blueprint.md) for P0–P5. S, L and A identify these review zones. Keep all existing product IDs.
+North is deeper inside. The public floor is 60 × 46 m. Each grid square measures 5 m. The numbered bars represent the 6.16 m bay fronts. A bright edge faces the visitor. The badges name destinations, including places without a numbered bay. A small gold bench marks a seat. Dashed rooms are additions. See the [access and seating plan](amenities.md) for entries, approaches, lifts and the west service connection.
 
-**Walk from the park.** Frame the crossing with deep planting on both ends of each car row. Let canopies lean in above the pavement. Keep all driver sight triangles, accessible bays, the central path, employee approach, west tunnel and loading road clear. Retain the violet peaks and test a near shoulder behind the eastern roof at (34, 82). Compare Claude’s closer pass from the drop-off, crossing and Attic window. From each, show foreground plants, a mid-distance rock face and a distant ridge. The letters above the doors still need an uncluttered outline.
+A bay number travels with its family. The **address** in [bays.tsv](bays.tsv) identifies the original floor pad to refit. This lets the artist use the destination’s depth, turn space and back panel. The plan reuses all 47 addresses exactly once. Fifteen families change address, five change floor. Each cluster of fronts sits within 10 m of its room centre. Larger neighbourhoods have two rooms connected by a path. The hero props, sales counters and portals have [separate positions](review.md). A proposed stock home reserves a department. Final model fit and pick points follow in the blockout.
 
-1. **P0 to S2.** Pass beneath a 3.40 × 2.85 m canopy into the 18.65 m atrium. Keep the center walk open. Shallow craft cases on the edges show a drawing becoming a folding game. Keep Stage 03, Tumble Yard and Cozy Construct intact. Go straight to the spring or take the short checkout or lift route.
-2. **P3 to S3 and S4.** Turn west at z 15.70. Hide the bottom of Gloxnor’s pipe until the last two steps. Bring its outline from the wall across the ceiling and down into the existing Neon well kit. A tilted mirror lets seated visitors see inside. Rear light travels behind five blister arches, one at a time. Keep the center arch high over the pour and the two ends readable at child height. Place the controls and labels on still surfaces. Retain 29 usable Sofubi studies in rotation. Hold Waxpool for redesign and distinguish the two Honeycap IDs.
-3. **The longer discovery path to S5.** Follow a bright bypass around the west end of the wall into P2. The rock shoulder folds over Mike’s four-pane garage shutter. Beyond it is a collector’s workshop. A giant jointed mech folds into the ceiling, leaving one illuminated joint on the workbench to copy in a snap-fit kit. A side window shows the smaller room within the room. Pull the spring on Matt’s Latch Pocket Hideout at the exit. Test a 2.50 × 2.40 m opening and separate 3.10 m bright bypass. The live opening is 2.22 × 2.28 m. Preserve the sightline back out.
-4. **East bank.** P1 is the ice arch into Tideworks. The SipZip figure guides visitors to sail toys. A floating formation of translucent racers banks into the vehicle oval. The activity loop remains inside a curb. Leave the center rear terrace for rest, replenishment access and an unobstructed look back at Starfall. Keep Cold Snap as the checkout name.
-5. **S1 return.** Follow the parcels overhead back to Star Post. Enter from the north, exit towards the front glass and keep the east–west crossing free. Two active registers share the assortment below. No merchandise or queue in the direct through route.
+## Station · Follow the water
 
-![Goo Falls wall and well section](well.svg)
+![Station with one-way well loop, register shortcut and lift](station.svg)
 
-For S3–4, reserve 60 mm behind the wall for shells, to z 25.09. Five shells 1.24 m wide on 1.32 m centres leave 40 mm at each end. The 20 mm gap at the front is a construction seam. Only the outer two bays have picks. Verify reach from both ends. The centre three supply the illusion.
+1. **P0 to the spring.** The 2.85 m arch gives way to a hanging garden with a clear low edge at 2.40 m. The space opens to 18.65 m. The express route turns left before the show. Keep Stage 03, Cozy Construct and the three existing pickup addresses together.
+2. **S3 and S4.** Take the gold path west, then north through P3. A clover key rises through lime drops into a mushroom. A light chases it across five giant blister shells. Watch from the west ledge or take the east-hand route to the dry Sludge Wink counter. Exit east without reversing. The central shells are scenery. Keep Arch 1 free of picks and reserve all vinyl sales for L6.
+3. **S5.** Take the longer route past Deep Glow and Riftwick. The mountain folds over the workshop shutter at P2. A tiny pilot is taking tea inside a giant mech. A snap joint hangs from its hand over the kit below. Keep the jewel cradle on the listening bench in this geology wing. Try the hideout latch on the way out and find the packaged version with the locks upstairs.
+4. **S2 and S9.** A drawing rolls up the back wall and folds itself into a tabletop game. A little farther on, a recessed terrace faces Starfall. Keep the back corridor open for replenishment and the route around the spring.
+5. **East bank.** P1 frames the blue SipZip alien as it launches a sail racer into a rising ribbon of water. Water toys live here. The low vehicles stay inside Skyway’s curb. Keep full-size ride-ons away from the ice arch and keep the pit stop at the front.
+6. **S1.** Follow the parcels to Star Post. Browse a single mixed rack before committing to either register. Each snack earns one facing. A separate tray holds the two other Void shapes. Place drinks on the return and keep the frost chest separate. See the [checked 20-slot layout and reserve counts](checkout.md).
 
-### Checkout trial · one facing per maker
+![Goo Falls wall and twin well section](well.svg)
 
-Two recessed 1.20 m bays, 450 mm deep. Allow two 20 mm posts per bay. Each row uses 1,160 mm including dividers. Pitches below are in mm, sized from the 14 existing meshes. Put decks at 840 and 1,200 mm, allowing 330 mm clear below the upper deck and 410 above it. Sweet Mycelia measures 351 × 361 × 54 mm. A uniform 240 mm pitch would lose that pack. Limit new packs to 145 × 260 × 120 mm. Reserve stock stays off the display. Rebind pick targets to actual facings and try the [queue mockup](../../../coordination/review14/merch/README.md) away from active tills first.
+Five 1.24 m shells on 1.32 m centres leave 40 mm at the ends. Sink the last 60 mm of shell depth into the rear cap, ending at z 25.09. The 20 mm gap to the well is a construction seam. Keep the samples fixed and accessible for service from the front. Brickworks faces away from the arches along the return aisle.
 
-| Shelf · slot numbers | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- |
-| A upper · bakery 01–05 | Quantum Cookies 200 | Chimepuff 270 | Sunbraid 260 | New 02 215 | New 03 215 |
-| A lower · crunch 06–10 | Void Rings 232 | Chromabyte 232 | Curlcrop 232 | Star Popcorn 232 | Sunspill 232 |
-| B upper · candy 11–15 | Sweet Mycelia 390 | Mintkind 170 | Sparktwist 240 | New 05 180 | New 06 180 |
-| B lower · chews 16–20 | Licoria 232 | Solarchew 232 | Zoomchews 232 | New 01 232 | New 04 232 |
+## Loop · Choose a performance
 
-Fourteen candidate lines, six open briefs. Confirm each maker and food grouping before art. House Void’s other shapes in a shared variant tray, Sunpogo in the cold case and drinks on the return. Keep prepared food upstairs. Try a stopped family, opposing cart and both lines busy. Repeat [price and seam checks](../starpost-price-selection-diagnosis.md) at both eye heights.
+![Loop with a rear-west horror end bay and a separate collecting gallery](loop.svg)
 
-## Loop · The mountain has a backstage
+- **L1 Grin Theatre.** The arch at P4 is neutral. To see the show, turn into the rear-west end bay. Press the brass palm. Madame Devoura lifts her skirt curtain. Mab spins a ring while Hushlurk steals a look. Keep Tallowgob, Mirebelly and Gorehusk with them. The entire cast sells from a steadily lit side gallery. No forced scare on the through route.
+- **L2 Pulse Arcade.** Put the listening shells at the front near the glass. Headsets and lined walls keep sound local. Beyond P4, a co-op room uses silent shared screens. No speaker faces the theatre.
+- **L6 Vinyl Vault.** Seven arches, one collector gallery. Walk from the study samples to colour variants and the edition cabinet. Rotate only cleared alien silhouettes. Keep the adult collecting case separate from the scare entrance. Station visitors see samples, never a second shelf of the same stock.
+- **L3 Clock Garden and L5 Cast Parade.** A wall escapement hands a marble to the ceiling. Follow its path to a wind-up the size of your palm. Across the east wing, a paper silhouette strikes a heroic pose. Match it to a boxed action figure and rebuild the scene on a small stage.
+- **L4 Sky Canteen.** Order near the front windows. Follow the lit tabletops to the balcony, keeping the collection bay, return tray, wash point, refill and lift landing clear. Orient seats toward the void. Use the two picnic booths for the sheltered view.
 
-![Loop proposal with an optional scare theatre and sheltered dining](loop.svg)
+## Attic · Enter the crown
 
-Take the lift past the cave pair. Look back across the void to find them again. The frieze at L5 is the friendly character parade. L1 is an opt-in performance. Enter P4 under a glowing zipper. An enormous enamel grin opens onto Mab Milktooth, Madame Devoura, Hushlurk, Tallowgob, Mirebelly and Gorehusk, with Cabinet 13 sharing the midway. Give the frightening cast one home. A lit outer path keeps a view of the products without triggering a scare. Keep a static pose for reduced motion. No flash, sudden sound, moving ticket or reach into an aisle.
+![Attic with the Opal Atelier runway, lock puzzles, soft reading room, High Orchard and quiet room](attic.svg)
 
-L2 combines handhelds, power, arcade and music around quiet listening shells. L3 shows clockwork at three scales, from pocket wind-ups to a ceiling marble run. L4 combines the food counters on the eastern balcony. Orient tables towards Starfall. Separate ordering, collection, waste, refill and the lift landing. Retain family washrooms and clear wayfinding to the quiet room on each applicable route.
+At A1, Prism Heddle’s thread runs across the ceiling into six wardrobes. Find Lady Aloft’s outfit in the little apartment inside a compact. Fit an original adult alien couture collection beside bay 06. Put scents on this west side away from soft play. At A2 a lightweight cut-glass comb throws lines onto the puzzle table. Match the reflections to unlock the room.
 
-## Attic · The roof opens into a garden
+At P5 let the roof part over the east window trail. Move from a little model room into its enormous soft twin at A3. A drifting moon crosses translucent fins. Follow the window to A4 for garden kits, camping gear, the tall orchard, a framed mountain and the return ramp. The quiet room near the rear is separate from the reading display.
 
-![Attic proposal with jewel gallery, couture, soft play and a mountain garden](attic.svg)
+## Evidence for review
 
-At P5 let the living roof part overhead. The east window trail connects a shaded soft reading room to a luminous indoor orchard. Move gardening and camping out of plush displays and into the trail. Keep the tested trellis setback and the quiet lift bypass. At A1 let lacquer wardrobes open into a pearlescent runway for jewellery, dress-up, charms, miniature homes and fashion dolls. Add a separate collector case for glamorous adult alien couture figures. Explore Japanese soft vinyl, articulated figures, blind boxes and model-building traditions with original casts. Across the west aisle, the crystal cradle at A2 splits to throw a pattern across the matching puzzle. Test the move of this heavy landmark against keeping it at the basalt workshop before cutting any geometry.
-
-## Review conditions
-
-- **One home per item.** The [inventory](../../../coordination/vendor/stock/inventory.tsv) retains 690 units across 204 IDs. 43 items and 11 of the 47 bays change floor in this proposal. A single product earns room for a demonstration when it has a distinctive action. Most singles sell alongside related products. Check brand duplication across the two lists. An image, alternate pack or demo prop never creates a second SKU.
-- **Using the earlier plans.** Keep [A’s](../floor-redesign/plan-a-braided-ribbon.svg) generous promenade and [B’s](../floor-redesign/plan-b-star-hub-constellation.svg) short atrium connections. Avoid the old checkout encroachment on Cozy Construct. Trial five arches at Station as the only sellable vinyl wall, consolidating the planned upstairs seven-arch expansion into this location. Try a low sample plinth for smaller figures. P5 connects to the east window trail past Cloud Room. Review these departures with both teams.
-- **On foot.** Run `node docs/plans/park/walk.mjs`. Gold is a 72.50 m round trip with ten proposed solid rectangles, compared with 72.21 m without them. Coral is the 16.09 m checkout shortcut. Lavender dots lead 10.83 m to the lift. Upper dotted paths are conceptual. The pedestrian test excludes carts, crowds, moved shelves and overhead clearance. It ends the sale in the express lane, avoiding the solid till center.
-- **Round 1.** Neon checks P3 turning room, queue clearance, both cart directions and the 0.42 m shells against a 0.36 m wall with only 0.02 m gap to the well. Claude checks adjacencies, single-brand duplication, relocated crystal, 29 Sofubi options and the park arrival. Return annotated conflicts and alternate coordinates.
-- **Round 2.** After revisions, replay at 0.95 and 1.65 m, in both directions, still and moving. Compare full colour and grayscale, fixed and turning art, show timing, short routes, lift access, seating, glare, draw calls and stalls. Keep amber route lights, purple shadows, neutral merchandise light and one moving accent per view. Both teams review the revision before final design approval. No live layout changes in this draft.
+- [Starting designs](../phase2-redesign-index.md) · retain [A’s promenade](../floor-redesign/plan-a-braided-ribbon.svg), [B’s shortcuts](../floor-redesign/plan-b-star-hub-constellation.svg), the [hidden workshop](../../bopis-floor-plan-revisions.md#a-hidden-workshop-at-the-corner) and [Neon’s portal study](https://github.com/TmTvrn/esper-elfy-bopis/blob/6e9cb111/docs/plans/phase2-wonka-disney-geometry-blueprint.md).
+- Run `node docs/plans/park/verify.mjs` after the game dependencies are installed. All 204 IDs and 690 units are retained. Twenty-six IDs change floor. The 530 source photos resolve to 237 research families. The [register](research.tsv) distinguishes 118 live candidates from comparisons, reuse, studies and archive-only work.
+- Run `node docs/plans/park/walk.mjs`. Gold is a 79.68 m loop with proposed obstacles versus 79.48 m on the same waypoints today. Coral is the 16.09 m checkout shortcut. Lavender dots go 10.83 m to the lift. The upper paths are conceptual. The P3 cart segment is checked separately. [Sightline tests](sightlines.mjs) use proposed sections. Rebuild the four SVG maps with `python3 docs/plans/park/maps.py`.
+- This branch holds design and review material only. The live game, employee slice, old art and original master files remain intact.

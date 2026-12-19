@@ -1,0 +1,19 @@
+floor	y	status	use	name	min_x	max_x	min_z	max_z	entry_side	entry_x	entry_z	approach_x	approach_z	walk_m	clear_radius_m
+Station	0	built	public	Lantern Lift	5.30	7.40	6.30	8.54	north	6.35	8.54	6.35	9.47	0.00	1.227
+Station	0	built	public	Pond family restroom	13.35	17.15	0.20	4.44	north	15.25	4.26	15.25	5.55	19.62	1.429
+Station	0	proposed	public	Spring west ledge	-5.65	-5.15	19.25	20.75	west			-6.65	20	17.53	1.000
+Station	0	proposed	public	Spring east ledge	5.15	5.65	19.25	20.75	east			6.65	20	10.67	1.000
+Station	0	proposed	public	Well ledge	-24.35	-22.85	22.20	22.70	north			-23.60	23.67	47.18	0.970
+Station	0	built	crew	Sun washroom	-50	-45.50	0	4	north	-47.75	4	-47.75	4	55.76	0.935
+Station	0	built	crew	Moon washroom	-45.50	-41	0	4	north	-43.25	4	-43.25	4	51.26	0.935
+Station	0	built	service	Freight Lift	-33.45	-30.35	42.80	45.60	south	-31.90	42.60	-31.90	41.55	52.14	1.595
+Loop	5.4	built	public	Lantern Lift	5.30	7.40	6.30	8.54	south	6.35	6	6.35	5	0.00	1.247
+Loop	5.4	built	public	Chimepuff Picnic west booth	-3.725	-1.895	0.245	0.895	north			-2.81	3.05	9.37	0.995
+Loop	5.4	built	public	Chimepuff Picnic east booth	1.495	3.325	0.245	0.895	north			2.41	3.05	4.40	0.995
+Loop	5.4	proposed	public	Loop family restroom	-16.80	-12.95	4.90	8.25	west	-16.80	6.575	-17.90	6.575	25.74	1.360
+Loop	5.4	built	service	Freight Lift	-33.45	-30.35	42.80	45.60	south	-31.90	42.60	-31.90	41.55	61.43	1.595
+Attic	10.8	built	public	Lantern Lift	5.30	7.40	6.30	8.54	south	6.35	6	6.35	5	0.00	1.247
+Attic	10.8	built	display	Stillgrove reading chair	23.00	23.74	8.917	9.737	west			22.03	7.89	18.21	1.260
+Attic	10.8	proposed	public	Attic family restroom	-16.80	-12.95	4.90	8.25	west	-16.80	6.575	-17.90	6.575	25.58	1.360
+Attic	10.8	proposed	public	Orchard quiet room	13	16.80	32.90	36.60	east	16.80	34.75	17.90	34.75	36.15	1.360
+Attic	10.8	built	service	Freight Lift	-33.45	-30.35	42.80	45.60	south	-31.90	42.60	-31.90	41.55	61.22	1.595
