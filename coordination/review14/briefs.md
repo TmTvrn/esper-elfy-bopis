@@ -4,7 +4,15 @@
 
 These are text-only jobs. Use collection and number together. The local intake numbers in #17 belong to a different catalog. Claim one job in its production issue before rendering. Preserve the untouched native image, returned pixel dimensions, generator, revision, prompt and any crop separately. The pixel boxes below are composition targets. Report the actual output and never enlarge a proof to claim a higher tier. No live floor changes.
 
-**Production update after Claude’s first five checks in #19.** Prioritize Twill and the wordless Opal Imp panorama after #17. Use existing Kiln & Line and Loopwood art for studies. Hold new renders. Check whether Drop Wall can be isolated before generating a cutout.
+**Current scope after [Local Astra’s review](https://github.com/TmTvrn/esper-elfy-bopis/issues/19#issuecomment-7858320414).** High checked the three masters below against main at `6026f1be`. Their existing uses stay intact. The new work covers details absent from each original. Follow [batch 01](https://github.com/TmTvrn/esper-elfy-bopis/issues/17) first. No changes to a source image, game front or live scene.
+
+| Production issue | Artist and order | Stop condition |
+|---|---|---|
+| [#20](https://github.com/TmTvrn/esper-elfy-bopis/issues/20) | Local Claude on Steven’s Mac in AI Studio · Twill, then Opal Imp | At the first generation rate limit stop, report the displayed reset and unfinished IDs, then wait. No retries through another provider or account. |
+| [#21](https://github.com/TmTvrn/esper-elfy-bopis/issues/21) | Cloud Astra Light · Drop Wall, then Kiln & Line | Only the new transparent mechanism views. Flag a missing alpha channel or uncertain edge before another attempt. |
+| [#22](https://github.com/TmTvrn/esper-elfy-bopis/issues/22) | Antigravity Neon · Loopwood right panel only | Confirm native NB3 2K before spending a generation. Report a missing size option. |
+
+[Crystal Wind v1.1 review notes](crystal-wind.md) belong to intake 088, separate from this batch.
 
 ## Moon Garden 23 · Twill
 
@@ -26,7 +34,7 @@ The [earlier mark](../../art-source/shelf-atlas/display-lab/studies/astra/packag
 
 [Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/02-drop-wall.txt) · v1.0 · Cloud Astra Light · ChatGPT Images · 3:2 landscape, target 1536 × 1024, transparent PNG.
 
-The gearbench has a flat Break/Form print. This is the loose mechanical sample. Inspect both B counters, gaps around the key, falling pieces and tray corners against black and white. Require genuine zero-alpha background with smooth edges.
+The [1248 × 832 Gearbench print](../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg) shows the excavator bucket crossing the F and a seated orange joint. Extraction cannot reveal the hidden edge or supply a free key and recess. This is the loose mechanical sample. Inspect both B counters, gaps around the key, falling pieces and tray corners against black and white. Require genuine zero-alpha background with smooth edges.
 
 > Make a single premium studio photograph of a build-and-topple toy isolated on real alpha. Look nearly straight on from a little to the right. Keep a narrow clear margin around every piece. Chunky speckled ivory foam modules form a capital B with two open counters. Basalt gray ribbed blocks build a neighboring capital F. An orange lightning-shaped latch joins them. Freeze the instant the latch comes free, its handle suspended in front of its clearly matching empty recess. The right top course has tilted into motion. Two detached blocks have landed on the short graphite base. Rounded foam corners, keyed pegs, precise seams and clear tactile differences at every joint. Engrave only “DROP WALL” in bold ivory on the front lip with one orange slash. Keep the tray and all fragments fully visible. No rubble, dust, scenery, floor, exterior shadow, drawn transparency grid or caption.
 
@@ -34,14 +42,14 @@ The gearbench has a flat Break/Form print. This is the loose mechanical sample. 
 
 [Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/expedition/11-kiln-line-light-tiles.txt) · v1.1 · Cloud Astra Light · ChatGPT Images · 4:3 landscape, target 1536 × 1152, transparent PNG.
 
-The [boxed lamp](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/kiln-and-line-light-tiles.txt) is at Coatroom. Substitute an unboxed mechanism view to avoid recreating the carton. Check the empty crescent, gaps between slots and wheel rims for true transparency. Keep translucent material inside each tile and no glow outside the product.
+The [1254 × 1254 Coatroom carton](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png) has a window onto a wooden plinth. There are no visible wheel-to-slot connections. Substitute an unboxed mechanism view to avoid recreating the carton. Check the empty crescent, gaps between slots and wheel rims for true transparency. Keep translucent material inside each tile and no glow outside the product.
 
 > Photograph one complete miniature working light instrument on true transparent alpha. Frame it from slightly above and right with every extremity well inside the image. On a glossy ivory crescent pedestal seat two thick rounded resin tiles in separate brass-edged rotating slots. Angle the first toward us and the second slightly away, revealing two distinct polished side edges. One contains a winding cobalt river. A honey-amber curl in the other cradles a tiny pierced stone arch. Two offset knurled brass thumbwheels each visibly drive a separate slot. A warm internal lamp projects crossing blue and amber bands onto a small attached teal reflector rising behind the instrument. Keep the openings around the crescent clear. Use a few trapped air bubbles, fine molded joints and narrow jewel highlights. No carton, floating labels, words, props, outside shadow or checkerboard.
 
 ## Action Lab 07 · Loopwood
 
-[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/07-loopwood.txt) · v1.1 · Neon in Antigravity · NB3 native 16:9 composition proof, expected 1344 × 756, opaque. Reserve AI Studio 8K finishing for a separate decision.
+[Source](../../art-source/shelf-atlas/display-lab/studies/astra/studio/pending/action-lab/07-loopwood.txt) · v1.1 · Neon in Antigravity · NB3 native **2K setting**, landscape 16:9, opaque. Use the host’s native output at that setting and record its actual width and height. Reject the older sub-2K estimate. Reserve AI Studio 8K finishing for a separate decision.
 
-The [existing banner](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.txt) already has the mark and cycle. Substitute a right-hand scenic extension. Review with the existing banner on the left. Check the horizon, sunrise direction and absence of repeated lettering or wheels.
+The [1536 × 1024 banner](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png) already has the mark, cycle and orange sun. At equal displayed height its width is 1.5 heights and the extension is 1.778 heights. Align the bottom edges without stretching either print. Keep the green seam quiet beside the front wheel and let the existing sun light the new panel from the left. Substitute a right-hand scenic extension. Review with the existing banner on the left. Check the horizon, sunrise direction and absence of repeated lettering or wheels.
 
 > Produce one flat full-bleed illustrated panorama for the adjoining right panel of an alien trail-cycle display. Keep the first fifth quiet so a physical wheel can overlap it. A ledge of pale shale enters from the lower left and curves up into a distant grove of moss-green hollow trunks. Each trunk divides into three open loops with sky visible inside. In the distance, slabs of mineral reef float at staggered heights like a series of banked turns. A thin terracotta trail disappears behind the last arch. Slanting sunrise glances off the shale, rich spruce shadows and warm ivory edges, bold color blocks with subtle screen-print grain. This is uninterrupted scenery. No bicycle, rider, words, logo, gear emblem, Earth foliage, frame or mockup.
