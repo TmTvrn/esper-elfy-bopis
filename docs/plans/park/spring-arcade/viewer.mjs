@@ -1,6 +1,7 @@
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
+import {boh} from './boh.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
@@ -14,7 +15,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-fit();signs();nightRig();ctx.finish()
+fit();boh();signs();nightRig();ctx.finish()
 const views={
  'Devoura':['Devoura’s Theatre','G',[-29,3,65],[-30,4.95,76],50,'Thirty-two seats. A row of tiny jaws. One very peculiar dress.'],
  'Sluice':['Goo Sluice','0',[-34,1.45,19],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],

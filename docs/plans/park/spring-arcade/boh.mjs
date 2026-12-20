@@ -1,0 +1,20 @@
+// Back-of-house overhaul (crew campus, dock, freight basin, Underway, Tanglefin).
+// Each seat owns one module. Shared anchors live here so seats agree on placement.
+import tanglefin from './tanglefin.mjs'
+import dock from './dock.mjs'
+import basin from './basin.mjs'
+import underway from './underway.mjs'
+import crew from './crew.mjs'
+import crewfit from './crewfit.mjs'
+import bohlook from './bohlook.mjs'
+// Plan metres, x east, z north, y up. The freight basin sits north-west of the apron; the hover berth is over the apron.
+export const ANCHOR={
+ basin:[-150,80,36,32],          // [x,z,w,d] freight basin water surface, y -0.6
+ basinQuay:[-114,80,2,4],        // quay link from the basin to the apron at x -112
+ hover:[-91,18,70],              // Tanglefin hover-unload pose, hull centre (x,y,z)
+ water:[-132,-0.6,96],           // Tanglefin water-landed pose, waterline centre (x,y,z)
+ hull:[26,11,13]                 // Tanglefin hull length (x), height, width
+}
+export function boh(){
+ for(const f of [basin,dock,tanglefin,underway,crew,crewfit,bohlook])f()
+}
