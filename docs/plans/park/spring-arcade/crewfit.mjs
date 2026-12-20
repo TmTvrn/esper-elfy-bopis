@@ -1,0 +1,751 @@
+// Back-of-house overhaul seat: crewfit. Called once from boh.mjs before ctx.finish().
+// Use ctx helpers (group, put, box, pad, beam, tube, sign) from model.mjs. Coordinates are x, height, north (plan metres).
+//
+// The working crew rooms, dressed as a Google-campus-grade employee floor (guide §15: the machinery hides, the crew
+// side is still a designed place). One colour per job so a new starter can read the building from the lift:
+//   orange sunrise = clock in and briefing      teal / sky / indigo = lockers (standard, compact, bulky)
+//   aqua = showers, washrooms, laundry          plum, rose and gold = wardrobe and the stage door
+//   indigo and signal cyan = show control       hazard yellow and ink = maintenance
+// Shape language (§9): the crew side is square and stepped like the west works, with round "welcome" gestures
+// (sun disc, seed lanterns) so the one soft form in each room tells you where to look first.
+import * as T from 'three'
+import {V,ctx,cos,sin,plant} from './model.mjs'
+
+const INK='#231d40', IVORY='#fff2cd', BRASS='#f8cc73', STEEL='#e8eef2', GLASS='#d2f2fb'
+const SUN='#ff964d', BUTTER='#ffd9a0', RUST='#c2552b', BLUE='#365876', MIST='#b5cfd2'
+const TEAL='#2f9a98', TEAL2='#4fc0b8', TEALD='#1b6663', SKY='#bfe9f5', SKY2='#8fd2ea', SKYD='#5aa6c4', INDIGO='#4b4fa8', INDIGO2='#6a6fc9', INDIGOD='#2d2f73'
+const PLUM='#6e3863', PLUM2='#8a4a7e', PLUMD='#4a2644', ROSE='#c993af', GOLD='#f6db83'
+const AQUA='#6fe0d4', AQUA2='#a4e9d9', AQUAD='#297990', WHITE='#f4fbfb'
+const CORAL='#ff9a73', HAZ='#ffd54a', SIG='#58e6f0', GREEN='#6dff9a', AMBER='#ffb845', RED='#ff5a5f'
+const JEWEL=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3']
+const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+const mixc=(p,q,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(p.slice(i,i+2),16)*(1-t)+parseInt(q.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')
+const PI=Math.PI
+
+export default function build(){
+ const {put,box,beam,tube,sign,group}=ctx
+ // extents box: x0..x1, y0..y1, z0..z1 (absolute), optional lit and yaw
+ const bx=(x0,x1,y0,y1,z0,z1,c,lit=false,ry=0)=>box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,c,0,ry,0,lit)
+ const cyl=(x,y0,y1,z,r,c,lit=false)=>put('post',x,(y0+y1)/2,z,r,y1-y0,r,c,0,0,0,lit)
+ const dot=(x,y,z,r,c,lit=false)=>put('seed',x,y,z,r,r,r,c,0,0,0,lit)
+ const discX=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,0,0,PI/2,lit)   // flat disc, face on x
+ const discZ=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,PI/2,0,0,lit)   // flat disc, face on z
+ const row=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ // chevron lying on the floor and pointing east (+x) when dir=1, west when dir=-1
+ const chevron=(x,y,z,len,wid,c,dir=1,lit=false)=>put('tri',x+(dir>0?0:0),y,z,wid,len,.014,c,PI/2,0,dir>0?-PI/2:PI/2,lit)
+ const rect=(a,b,y,c,h=.012,lit=false)=>bx(a[0],b[0],y,y+h,a[1],b[1],c,lit)
+ // wall mirror facing north or south with brass frame and dressing-room bulbs
+ function mirror(x0,x1,y0,y1,z,face,bulbs=true){
+    const s=face>0?1:-1
+    bx(x0-.07,x1+.07,y0-.07,y1+.07,Math.min(z,z+s*.06),Math.max(z,z+s*.06),BRASS)
+    bx(x0,x1,y0,y1,Math.min(z+s*.06,z+s*.075),Math.max(z+s*.06,z+s*.075),GLASS,true)
+    // two soft diagonal reflection streaks, flat colour
+    for(const k of [.3,.62]){
+       box((x0+x1)/2+(x1-x0)*(k-.5),(y0+y1)/2,z+s*.08,.12,y1-y0,.004,'#eefcff',0,0,.5)
+    }
+    if(bulbs){
+       const n=Math.max(4,Math.round((x1-x0)/.5))
+       for(let i=0;i<=n;i++)dot(x0+(x1-x0)*i/n,y1+.14,z+s*.1,.065,'#ffe9b4',true)
+    }
+ }
+
+
+ // the same, on a wall that faces east (face=1) or west (face=-1)
+ function mirrorX(z0,z1,y0,y1,x,face){
+    const s=face>0?1:-1
+    bx(Math.min(x,x+s*.06),Math.max(x,x+s*.06),y0-.06,y1+.06,z0-.06,z1+.06,BRASS)
+    bx(Math.min(x+s*.06,x+s*.075),Math.max(x+s*.06,x+s*.075),y0,y1,z0,z1,GLASS,true)
+    box(x+s*.08,(y0+y1)/2,(z0+z1)/2,.004,y1-y0,.1,'#eefcff',0,0,0)
+    for(let i=0;i<=3;i++)dot(x+s*.1,y1+.12,z0+(z1-z0)*i/3,.055,'#ffe9b4',true)
+ }
+ // =====================================================================================================
+ // STATION: CRW0 CLOCK IN  (x -70..-63, z 27..42)    orange sunrise
+ // Squeeze at the door (low soffit between two jambs), then the room opens to 5.2 m (§2 squeeze-and-reveal).
+ // =====================================================================================================
+ group('crewfit0')
+ {
+  const S=.08
+  // threshold squeeze: lowered soffit, jambs with a lit orange seam, gateway header and sun crest
+  bx(-70,-67.4,2.8,3.1,33.6,38.4,BLUE)
+  for(const z of [34.4,36,37.6])bx(-69.9,-67.5,2.77,2.8,z-.04,z+.04,'#ffe2a8',true)
+  bx(-70,-67.4,S,3.1,33.6,34.1,BLUE);bx(-70,-67.4,S,3.1,37.9,38.4,BLUE)
+  bx(-70,-67.4,S,3.1,34.1,34.14,SUN);bx(-70,-67.4,S,3.1,37.86,37.9,SUN)
+  bx(-70.14,-69.72,2.78,4.55,33.2,38.8,SUN)
+  bx(-70.16,-69.7,4.55,4.62,33.2,38.8,RUST)
+  put('half',-69.92,4.62,36,4.8,.55,.24,SUN,0,PI/2,0)
+  put('half',-69.9,4.62,36,3.4,.4,.2,BUTTER,0,PI/2,0)
+  dot(-70.05,5.0,36,.07,'#fff1c4',true)
+  sign('Clock in',-70.17,3.66,36,4.0,.78,INK,-PI/2,'#ffdf94')
+  // doormat, brass-orange sill
+  bx(-69.7,-68.4,S,S+.02,34.2,37.8,'#2b2f4a')
+  for(let i=0;i<5;i++)bx(-69.6+i*.25,-69.5+i*.25,S+.02,S+.03,34.3,37.7,'#3b4064')
+  bx(-70,-69.7,S,S+.02,33.6,38.4,SUN,true)
+  // time clocks: two pylons that make a tap-in gate, readers on both faces
+  for(const z of [34.65,37.35]){
+     bx(-67.15,-66.65,S,S+1.0,z-.25,z+.25,BLUE)
+     bx(-67.17,-66.63,S+.95,S+1.0,z-.27,z+.27,SUN)
+     for(const [px,face] of [[-67.28,-1],[-66.52,1]]){
+        box(px+face*.0,S+1.2,z,.1,.42,.4,INK,0,0,-.28*face)
+        box(px+face*.06,S+1.22,z,.025,.34,.32,SIG,0,0,-.28*face,true)
+        discX(px+face*.04,S+.66,z,.14,.03,IVORY)
+        box(px+face*.062,S+.68,z,.01,.12,.012,INK);box(px+face*.062,S+.66,z+.03,.01,.012,.06,INK)
+        dot(px+face*.06,S+.9,z+.18,.03,GREEN,true)
+     }
+  }
+  // seed lantern pendants along the entry
+  for(const [x,z,y,c] of [[-68.6,34.7,3.9,BUTTER],[-67.2,36,4.0,SUN],[-68.6,37.3,3.9,BUTTER],[-65.6,35,4.3,SUN],[-65.4,37.1,4.2,BUTTER]]){
+     beam([x,5.2,z],[x,y+.2,z],.012,INK);put('seed',x,y,z,.2,.26,.2,c,0,0,0,true)
+  }
+
+  // ---- Welcome grove wall: the first thing the door sees. Living wall, planter, sun disc, hanging lanterns.
+  bx(-63.78,-63.56,S,4.5,34.85,38.15,'#2b6f5e')
+  bx(-64.6,-63.56,S,S+.55,34.65,38.35,SUN)
+  bx(-64.66,-63.5,S+.55,S+.6,34.6,38.4,BUTTER)
+  for(let i=0;i<22;i++){
+     const gz=34.95+3.0*rnd(i*3)+.1, gy=S+.9+1.3*rnd(i*7+1)
+     put('stone',-63.9,gy,gz,.12,.2+.12*rnd(i),.26+.1*rnd(i+4),['#245656','#47a67c','#aace60','#75d9b4'][i%4],rnd(i)*3,0,rnd(i+9)*3)
+  }
+  plant(-64.0,S+.6,35.4,.42,0);plant(-64.0,S+.6,36.5,.6,1);plant(-64.0,S+.6,37.6,.46,2)
+  sign('Welcome in',-64.62,S+.3,36.5,2.6,.4,INK,-PI/2,'#ffdf94')
+  discX(-63.8,S+3.15,36.5,1.0,.05,RUST);discX(-63.83,S+3.15,36.5,.86,.05,SUN);discX(-63.86,S+3.15,36.5,.6,.05,BUTTER);discX(-63.89,S+3.15,36.5,.28,.05,'#fff1c4',true)
+  for(let i=0;i<16;i++){
+     const a=i*PI/8
+     box(-63.82,S+3.15+cos(a)*1.22,36.5+sin(a)*1.22,.05,.46,.12,i%2?SUN:BUTTER,a,0,0)
+  }
+  for(let i=0;i<7;i++){
+     const z=34.9+.5*i, y=3.3+.38*sin(i*1.7)+.5, x=-65.1-.28*(i%3)
+     beam([x,5.2,z],[x,y+.2,z],.012,INK);put('seed',x,y,z,.15,.2,.15,i%2?BUTTER:SUN,0,0,0,true)
+  }
+
+  // ---- Notice wall (faces north), rota grid, notes, shout-outs
+  bx(-69.6,-63.6,S+.25,S+2.95,27.1,27.24,BLUE)
+  bx(-69.6,-63.6,S+2.95,S+3.32,27.05,27.28,SUN)
+  bx(-69.62,-69.5,S,S+3.32,27.05,27.3,BLUE);bx(-63.7,-63.58,S,S+3.32,27.05,27.3,BLUE)
+  sign('Notices',-67.5,S+3.13,27.3,2.3,.54,INK,PI,'#ffdf94')
+  for(let c=0;c<7;c++)for(let r=0;r<5;r++){
+     const col=[SUN,TEAL2,PLUM2,'#2c3550',BUTTER][(c*2+r*3)%5]
+     bx(-69.4+c*.27,-69.4+c*.27+.23,S+1.1+r*.34,S+1.1+r*.34+.28,27.24,27.265,col)
+  }
+  bx(-69.44,-67.5,S+2.8,S+2.85,27.24,27.27,IVORY)
+  for(let i=0;i<14;i++){
+     const x=-67.3+1.95*rnd(i*2+1), y=S+.5+2.0*rnd(i*5+2), w=.22+.18*rnd(i), h=.26+.14*rnd(i+3)
+     box(x,y,27.27,w,h,.02,['#fff1c4','#ffd9a0','#ffb6c8','#b6f0e6','#cfd8ff'][i%5],0,0,(rnd(i+6)-.5)*.3)
+     dot(x,y+h*.4,27.29,.022,RED)
+  }
+  // radio charging rack: two rows of six cradles, one LED each, charge bar underneath
+  bx(-66.3,-64.9,S+.2,S+2.1,27.24,27.85,INK)
+  bx(-66.3,-64.9,S+.2,S+.28,27.24,27.9,SUN)
+  sign('Radios',-65.6,S+2.3,27.88,1.3,.4,SUN,PI,INK)
+  for(let r=0;r<2;r++)for(let c=0;c<6;c++){
+     const x=-66.15+c*.23, y=S+1.2+r*.55
+     bx(x-.09,x+.09,y-.2,y+.22,27.85,27.9,'#11101f')
+     box(x,y,27.905,.11,.24,.05,rnd(c+r*7)>.5?'#46506e':'#2c3550')
+     beam([x+.03,y+.12,27.905],[x+.03,y+.3,27.905],.01,'#46506e')
+     dot(x,y+.16,27.935,.022,(c+r)%3?GREEN:AMBER,true)
+  }
+  bx(-66.25,-64.95,S+.78,S+.82,27.9,27.93,SIG,true)
+  // lanyard and key shelf under the notices
+  bx(-69.5,-67.4,S+.8,S+.86,27.25,27.62,'#e7c9a0')
+
+  // ---- Directory totem at the lift mouth (reads from the entry, from the lift and from the stair)
+  bx(-64.7,-63.25,S,S+2.9,30.2,30.6,INK)
+  bx(-64.78,-63.17,S+2.9,S+3.0,30.14,30.66,SUN)
+  dot(-63.97,S+3.2,30.4,.13,'#fff1c4',true)
+  for(const [i,[txt,bg,fg]] of [['Lockers',TEAL,IVORY],['Wardrobe',PLUM,GOLD],['Show control',INDIGOD,SIG],['Freight dock',HAZ,INK],['Laundry, Fix-it','#2c6b4a','#c2f7bf'],['Team briefing','#ffc247',INK]].entries()){
+     const y=S+2.5-i*.46
+     sign(txt,-63.975,y,30.625,1.28,.38,bg,PI,fg);sign(txt,-64.72,y,30.4,.78,.38,bg,-PI/2,fg)
+     bx(-64.7,-63.25,y-.21,y-.19,30.2,30.6,'#8a96a8')
+  }
+  // route bundle: four colour stripes, one per destination, door to lift. Left-offset of each stripe d.
+  for(const [i,c] of [SUN,TEAL,PLUM2,INDIGO].entries()){
+     const d=-.3+i*.2
+     rect([-69.7,36+d-.07],[-65.8+d+.07,36+d+.07],S,c)
+     rect([-65.8+d-.07,28.8+d-.07],[-65.8+d+.07,36+d+.07],S,c)
+     rect([-65.8+d-.07,28.8+d-.07],[-59.6,28.8+d+.07],S,c)
+  }
+  for(let i=0;i<3;i++)chevron(-68.6+i*1.1,S+.012,36,.5,.32,SUN,1)
+
+  // ---- Today corner: the screen shows the shift, a bench and poufs for a quiet minute. The full team briefing is in BRIEF.
+  bx(-69.9,-63.6,S,S+3.6,41.6,41.8,BLUE)
+  bx(-69.0,-65.1,S+.9,S+3.2,41.48,41.6,INK)
+  bx(-68.9,-65.2,S+1.0,S+3.1,41.45,41.48,'#7fe8ff',true)
+  bx(-68.8,-65.3,S+2.75,S+3.0,41.43,41.45,SUN,true)
+  for(let i=0;i<4;i++)bx(-68.8+i*.95,-68.8+i*.95+.82,S+1.15,S+2.5,41.43,41.45,[WHITE,AMBER,'#ff9ab8',GREEN][i],true)
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++)bx(-68.7+i*.95,-68.7+i*.95+.5-j*.07,S+1.35+j*.28,S+1.42+j*.28,41.42,41.43,'#2c3550',true)
+  sign('Today',-67.05,S+3.42,41.45,1.6,.42,SUN,0,INK)
+  rect([-69.5,39.1],[-63.8,41.6],S,BUTTER,.02)
+  rect([-69.5,39.1],[-63.8,39.2],S+.02,SUN,.006);rect([-69.5,41.5],[-63.8,41.6],S+.02,SUN,.006)
+  bx(-69.2,-66.2,S+.4,S+.46,39.4,39.95,BUTTER);for(const x of [-69.1,-67.7,-66.3])bx(x,x+.06,S,S+.4,39.45,39.9,'#8a96a8')
+  for(let i=0;i<3;i++)bx(-69.0+i*1.0,-69.0+i*1.0+.7,S+.46,S+.55,39.45,39.9,[SUN,TEAL2,PLUM2][i])
+  for(let i=0;i<9;i++)bx(-69.4+.72*i,-69.4+.72*i+.06,S+3.7,S+5.1,39.2,41.4,[SUN,BUTTER,BLUE,TEAL2][i%4])
+  for(let i=0;i<3;i++)put('round',-65.6+.9*i,S+.22,40.3,.3,.22,.3,[SUN,TEAL2,PLUM2][i])
+  // amber route stripe to BRIEF (team briefing) along the east edge, then east and north
+  const AMB='#ffc247'
+  rect([-63.85,38.6],[-63.75,43.55],S,AMB);rect([-63.85,43.45],[-58.4,43.55],S,AMB);rect([-58.5,43.45],[-58.4,44.6],S,AMB)
+  for(let i=0;i<3;i++)chevron(-62.8+i*1.4,S+.012,43.5,.45,.28,AMB,1)
+ }
+
+// =====================================================================================================
+ // STATION: MEP POWER (x -70..-66, z 14..26)    switchgear behind hazard tape, cable tray overhead
+ // =====================================================================================================
+ {
+  const S=.08
+  for(let i=0;i<4;i++){
+     const z=14.8+i*2.4
+     bx(-69.9,-69.2,S,S+2.3,z,z+2.1,i%2?'#3a4a8c':INK)
+     bx(-69.2,-69.17,S+.1,S+2.2,z+.05,z+2.05,'#46506e')
+     for(let k=0;k<5;k++)dot(-69.15,S+1.9-k*.12,z+.3,.03,[GREEN,GREEN,AMBER,GREEN,RED][(k+i)%5],true)
+     bx(-69.17,-69.14,S+1.0,S+1.3,z+.7,z+1.7,'#11101f');bx(-69.14,-69.12,S+1.05,S+1.25,z+.75,z+1.65,SIG,true)
+     put('tri',-69.13,S+1.6,z+1.6,.34,.3,.02,HAZ,0,PI/2,0)
+  }
+  rect([-69.9,14.4],[-66.4,14.5],S,HAZ,.01);rect([-66.5,14.4],[-66.4,25.6],S,HAZ,.01);rect([-69.9,25.5],[-66.4,25.6],S,HAZ,.01)
+  tube([[-69.5,4.35,14.3],[-69.5,4.35,25.6]],.14,'#8a96a8');tube([[-68.9,4.35,14.3],[-68.9,4.35,25.6]],.14,HAZ);tube([[-68.3,4.35,14.3],[-68.3,4.35,25.6]],.14,'#8a96a8')
+  sign('Power',-68,S+3.4,14.4,1.4,.42,INK,0,HAZ)
+ }
+
+ // =====================================================================================================
+ // LOOP: LOCK CHANGING (x -70..-42, z 19.6..31)    lockers in three sizes, showers, ready walk
+ // =====================================================================================================
+ group('crewfit1')
+ const Y=6.08
+ const XB=[-68,-65.1,-62.2,-59.3,-56.4,-53.5], KIND=['bulky','bulky','std','std','compact','compact']
+ const ZON={bulky:[INDIGO,INDIGO2,INDIGOD],std:[TEAL,TEAL2,TEALD],compact:[SKY,SKY2,SKYD]}
+ const ZNAME={bulky:'Bulky gear',std:'Standard',compact:'Compact'}
+ {
+  // drying cupboards for bulky gear, west wall (boots, helmets, rain capes)
+  bx(-69.95,-69.1,Y,Y+2.3,21.2,29.6,INDIGOD)
+  for(let i=0;i<4;i++){
+     const z=21.2+i*2.1
+     bx(-69.1,-69.06,Y+.08,Y+2.2,z+.06,z+2.04,i%2?INDIGO:INDIGO2)
+     for(let k=0;k<5;k++)bx(-69.06,-69.03,Y+1.6+.08*k,Y+1.64+.08*k,z+.4,z+1.7,INK)
+     bx(-69.06,-69.03,Y+1.0,Y+1.04,z+.3,z+1.8,AMBER,true)
+     bx(-69.03,-69.0,Y+.9,Y+1.2,z+.15,z+.22,STEEL)
+  }
+  sign('Drying',-69.04,Y+2.55,25.4,2.2,.4,INDIGOD,PI/2,SIG)
+  for(const [k,x] of XB.entries()){
+     const kind=KIND[k], [a,b,dk]=ZON[kind], fx=x+.72+.035
+     const n=kind==='bulky'?7:kind==='std'?14:22, tiers=kind==='bulky'?1:kind==='std'?2:3
+     const pitch=8.8/n, th=(2.0)/tiers
+     for(let i=0;i<n;i++){
+        const z=21+pitch*(i+.5)
+        for(let t=0;t<tiers;t++){
+           const y=Y+.06+th*(t+.5)
+           box(fx,y,z,.04,th-.03,pitch-.04,(i+t)%2?b:a)
+           box(fx+.03,y+(kind==='bulky'?0:th*.05),z+pitch*.32,.03,kind==='bulky'?.36:.12,.04,kind==='compact'?INK:IVORY)
+        }
+        if(kind==='bulky'){
+           box(fx+.012,Y+.3,z,.04,.38,pitch-.1,dk)
+           for(let j=0;j<4;j++)box(fx+.012,Y+1.78+.07*j,z,.045,.025,pitch*.55,INK)
+        }
+        if(kind==='std'&&i%3===0)bx(fx-.01,fx+.04,Y+1.04,Y+1.08,z-pitch*.3,z+pitch*.3,dk)
+        if(kind==='compact'&&i%2===0)dot(fx+.025,Y+.06+th*2.5-.12,z,.018,SUN,true)
+     }
+     bx(x-.03,x+.76,Y+2.1,Y+2.16,20.97,29.83,dk)
+     bx(x-.03,x+.78,Y,Y+.07,20.97,29.83,INK)
+     // back panel painted in the colour of the aisle it faces, with a hook rail and a few bags
+     const back=k>0?ZON[KIND[k-1]][0]:INDIGO
+     bx(x-.05,x-.012,Y+.05,Y+2.06,21,29.8,back)
+     beam([x-.07,Y+1.62,21.2],[x-.07,Y+1.62,29.6],.025,STEEL)
+     for(let i=0;i<19;i++)bx(x-.12,x-.06,Y+1.57,Y+1.62,21.3+i*.44,21.34+i*.44,AMBER)
+     for(let i=0;i<5;i++){const z=21.6+rnd(k*9+i)*7.6;put('round',x-.15,Y+1.28,z,.08,.17,.07,JEWEL[(i+k)%7])}
+     // shoe tray under the bench side
+     bx(x-.22,x-.05,Y+.08,Y+.12,21.2,29.6,'#46506e')
+  }
+  // benches in the aisles, two runs with a 1.4 m turning gap at the middle, accessible height
+  for(const k of [0,1,2,3,4]){
+     const [a,b,dk]=ZON[KIND[k]], cx=XB[k]+.72+1.28
+     for(const [z0,z1] of [[21.5,25.0],[26.4,29.2]]){
+        bx(cx-.23,cx+.23,Y+.43,Y+.5,z0,z1,b)
+        bx(cx-.2,cx+.2,Y+.12,Y+.14,z0+.1,z1-.1,dk)
+        for(const z of [z0+.2,z1-.2])bx(cx-.2,cx+.2,Y,Y+.43,z-.04,z+.04,dk)
+     }
+     // walking lane stripe
+     rect([cx+.35,20.4],[cx+.65,30.2],Y,a)
+     bx(cx+.35,cx+.65,Y+.012,Y+.02,20.4,20.46,dk)
+  }
+  // zone blades above the pairs, both faces
+  for(const [x,kind] of [[-64.74,'bulky'],[-58.94,'std'],[-53.14,'compact']]){
+     const [a,b,dk]=ZON[kind], fg=kind==='compact'?INK:IVORY
+     for(const sx of [-.9,.9])beam([x+sx,11.2,30.3],[x+sx,Y+4.1,30.3],.02,INK)
+     bx(x-1.1,x+1.1,Y+3.5,Y+4.12,30.22,30.38,dk)
+     sign(ZNAME[kind],x,Y+3.81,30.4,2.0,.56,a,PI,fg);sign(ZNAME[kind],x,Y+3.81,30.2,2.0,.56,a,0,fg)
+  }
+  // full-length mirrors at the south ends of the aisles
+  for(const x of [-66.19,-60.39,-54.59]){
+     mirror(x-.5,x+.5,Y+.2,Y+2.2,20.5,1,false)
+     bx(x-.45,x-.38,Y,Y+.2,20.35,20.7,BRASS);bx(x+.38,x+.45,Y,Y+.2,20.35,20.7,BRASS)
+  }
+  // lobby between the lockers and the showers: wet/dry mat, towel return bins, drying bench, universal change room
+  bx(-52.6,-50.2,Y,Y+.02,23.7,26.4,'#2b2f4a')
+  for(let i=0;i<7;i++)bx(-52.5+i*.33,-52.4+i*.33,Y+.02,Y+.03,23.8,26.3,'#3b4064')
+  for(let i=0;i<3;i++){bx(-51.7+i*.5,-51.3+i*.5,Y,Y+.7,29.0,29.5,[AQUA,AQUA2,WHITE][i]);bx(-51.72+i*.5,-51.28+i*.5,Y+.7,Y+.74,28.98,29.52,AQUAD)}
+  bx(-52.6,-52.2,Y+.43,Y+.5,26.8,28.6,AQUA2);for(const z of [26.9,28.5])bx(-52.55,-52.5,Y,Y+.43,z,z+.05,AQUAD)
+  // universal change room (blue wheel badge, fold-down bench, hoist track, open door leaf)
+  bx(-52.12,-52.04,Y,Y+2.5,20.1,22.5,MIST);bx(-50.2,-50.12,Y,Y+2.5,20.1,22.5,MIST);bx(-52.12,-50.12,Y,Y+2.5,20.04,20.12,MIST)
+  bx(-52.12,-50.12,Y+2.5,Y+2.56,20.04,22.5,AQUAD)
+  bx(-52.04,-51.4,Y+.46,Y+.52,20.12,21.6,AQUA2)
+  beam([-51.8,Y+2.4,20.2],[-51.8,Y+2.4,22.2],.03,STEEL);beam([-51.8,Y+2.4,21.2],[-51.0,Y+2.4,21.2],.03,STEEL)
+  for(const z of [20.8,21.7])beam([-52.0,Y+1.0,z],[-52.0,Y+1.65,z],.015,STEEL)
+  bx(-51.6,-51.0,Y,Y+.012,20.2,22.4,'#d7e6ea')
+  box(-50.2+.45,Y+1.1,22.5+.4,.04,2.0,.9,AQUA,0,.9,0)
+  discZ(-51.1,Y+2.2,22.46,.2,.03,'#2f6fe0',true);discZ(-51.1,Y+2.2,22.48,.15,.03,WHITE,true);discZ(-51.1,Y+2.2,22.5,.09,.03,'#2f6fe0',true);dot(-51.1,Y+2.2,22.53,.03,WHITE,true)
+  sign('Universal change',-51.1,Y+2.0,22.55,1.7,.34,AQUAD,PI,WHITE)
+ }
+
+ // ---- Showers and washrooms inside the Showers suite (x -50..-42.2, z 20..30), step-free, one roll-in stall
+ {
+  const W=3.0, WH=Y+2.77
+  rect([-50,20],[-42.2,30],Y,AQUA2,.012)
+  rect([-49.95,27.4],[-42.3,30],Y+.012,'#5db9c9',.006)
+  // perimeter, the west side open for the door
+  bx(-50,-42.2,Y,WH,29.98,30.1,AQUA2);bx(-50,-42.2,Y,Y+.18,30.1,30.14,AQUAD)
+  bx(-42.3,-42.18,Y,WH,20,30,AQUA2)
+  bx(-50,-42.2,Y,WH,20,20.12,AQUA2)
+  bx(-50.1,-49.97,Y,WH,20,22.6,AQUA2);bx(-50.1,-49.97,Y,WH,27.4,30,AQUA2)
+  bx(-50.1,-49.97,Y+2.2,WH,22.6,27.4,AQUAD)
+  bx(-50.12,-49.95,Y+2.17,Y+2.2,22.6,27.4,'#ffe2a8',true)
+  sign('Showers and WC',-50.14,Y+2.5,25,2.7,.5,AQUAD,-PI/2,WHITE)
+  // shower stalls along the north wall; stall A is the roll-in
+  const stalls=[[-49.9,-47.7,'A'],[-47.6,-45.95,'S'],[-45.85,-44.2,'S'],[-44.1,-42.45,'S']]
+  for(const [i,[x0,x1,t]] of stalls.entries()){
+     bx(x1+.05-.04,x1+.05+.04,Y,Y+2.1,27.4,29.98,AQUAD)
+     const xc=(x0+x1)/2
+     cyl(xc+.35,Y+1.6,Y+2.1,29.82,.025,STEEL);beam([xc+.35,Y+2.05,29.82],[xc+.35,Y+2.1,29.5],.025,STEEL)
+     put('post',xc+.35,Y+2.05,29.45,.14,.03,.14,STEEL)
+     bx(xc-.12,xc+.12,Y+.002,Y+.02,29.45,29.7,INK)
+     dot(xc-.4,Y+1.1,29.95,.04,SUN);dot(xc-.7,Y+1.1,29.95,.04,TEAL2)
+     if(t==='S'){
+        // curtain closed, half drawn, open and gathered
+        const cw=[x1-x0-.1,(x1-x0)*.5,.3][Math.min(i-1,2)]
+        const cxp=i===1?xc:i===2?x0+.05+cw/2:x1-.2
+        bx(cxp-cw/2,cxp+cw/2,Y+.28,Y+2.05,27.5,27.54,[ '#ff9a73','#7bd2e8','#ffd35a'][i-1])
+        bx(x0,x1,Y+2.05,Y+2.1,27.48,27.56,AQUAD)
+        for(let k=0;k<5;k++)bx(x0+.1+k*(x1-x0-.2)/4,x0+.14+k*(x1-x0-.2)/4,Y+2.0,Y+2.06,27.5,27.53,STEEL)
+     }
+  }
+  // roll-in stall A: flush floor, fold-down seat, L grab rails, lowered handset, wheel badge, lit pull cord
+  bx(-49.9,-49.4,Y+.46,Y+.52,28.15,29.35,WHITE);for(const z of [28.3,29.2])bx(-49.88,-49.82,Y+.2,Y+.46,z-.02,z+.02,STEEL)
+  beam([-49.3,Y+.85,29.9],[-48.0,Y+.85,29.9],.025,STEEL);beam([-48.05,Y+.85,29.9],[-48.05,Y+1.5,29.9],.025,STEEL)
+  beam([-49.85,Y+.85,28.1],[-49.85,Y+.85,29.4],.025,STEEL)
+  beam([-48.9,Y+.9,29.9],[-48.9,Y+1.8,29.9],.018,STEEL);box(-48.9,Y+1.2,29.84,.06,.15,.07,INK)
+  box(-48.8,Y+.9,27.46,2.1,.07,.04,IVORY)
+  discZ(-48.8,Y+2.3,27.4,.22,.03,'#2f6fe0',true);discZ(-48.8,Y+2.3,27.38,.16,.03,WHITE,true);discZ(-48.8,Y+2.3,27.36,.1,.03,'#2f6fe0',true);dot(-48.8,Y+2.3,27.33,.03,WHITE,true)
+  bx(-49.4,-47.8,Y+2.1,Y+2.14,27.44,27.5,AQUAD)
+  // dry-off bench
+  bx(-47.4,-44.2,Y+.43,Y+.5,24.9,25.4,AQUA);for(const x of [-47.3,-44.3])bx(x-.03,x+.03,Y,Y+.43,24.95,25.35,AQUAD)
+  // accessible WC (wide, lit pull cord, drop-down rail, door leaf swung open)
+  bx(-47.55,-47.47,Y,Y+2.1,20.12,22.4,AQUAD);bx(-49.95,-48.95,Y,Y+2.1,22.35,22.43,AQUAD);bx(-48.0,-47.5,Y,Y+2.1,22.35,22.43,AQUAD)
+  box(-48.0+.0,Y+1.0,23.0,.04,2.0,.95,CORAL,0,-.9,0)
+  put('round',-48.6,Y+.24,20.8,.22,.2,.34,IVORY);bx(-48.9,-48.3,Y+.35,Y+1.0,20.14,20.34,IVORY);bx(-48.8,-48.4,Y+.3,Y+.34,20.4,21,IVORY)
+  beam([-49.8,Y+.78,20.2],[-49.8,Y+.78,21.6],.025,STEEL);beam([-49.0,Y+.75,20.7],[-49.0,Y+.75,21.5],.025,STEEL);beam([-48.0,Y+.75,20.2],[-48.0,Y+.75,21.6],.025,STEEL)
+  beam([-47.7,Y+2.7,21.6],[-47.7,Y+.25,21.6],.008,RED);dot(-47.7,Y+.22,21.6,.04,RED,true)
+  put('round',-49.6,Y+.78,22.1,.17,.08,.14,IVORY);cyl(-49.6,Y,Y+.7,22.1,.04,STEEL)
+  discZ(-48.45,Y+2.2,22.46,.2,.03,'#2f6fe0',true);discZ(-48.45,Y+2.2,22.48,.15,.03,WHITE,true);dot(-48.45,Y+2.2,22.52,.04,'#2f6fe0',true)
+  // three standard cubicles
+  for(let i=0;i<3;i++){
+     const x0=-47.4+i*.95, x1=x0+.95
+     bx(x1-.04,x1+.04,Y,Y+2.1,20.12,22.1,AQUAD)
+     bx(x0+.06,x1-.06,Y+.15,Y+2.0,22.06,22.12,[CORAL,'#7bd2e8',CORAL][i])
+     dot(x0+.2,Y+1.55,22.14,.035,i===1?RED:GREEN,true)
+     put('round',(x0+x1)/2,Y+.24,20.75,.2,.2,.3,IVORY);bx((x0+x1)/2-.2,(x0+x1)/2+.2,Y+.4,Y+.95,20.14,20.3,IVORY)
+  }
+  bx(-44.4,-44.32,Y,Y+2.1,20.12,22.1,AQUAD)
+  // basin run on the east wall with three bowls, the middle at wheelchair height with knee space
+  for(const [z,acc] of [[23.1,false],[24.55,true],[26.0,false]]){
+     if(!acc){bx(-43.4,-42.4,Y,Y+.85,z-.5,z+.5,AQUA);bx(-43.42,-42.38,Y+.85,Y+.9,z-.52,z+.52,WHITE)}
+     else{bx(-43.4,-42.4,Y+.74,Y+.8,z-.5,z+.5,WHITE);for(const s of [-1,1])bx(-43.0,-42.4,Y,Y+.74,z+s*.5-.03,z+s*.5+.03,AQUA)}
+     const yy=acc?Y+.8:Y+.9
+     put('round',-42.95,yy+.03,z,.22,.07,.2,IVORY);beam([-42.5,yy,z],[-42.5,yy+.3,z],.018,STEEL);beam([-42.5,yy+.3,z],[-42.78,yy+.3,z],.018,STEEL)
+     bx(-42.5,-42.4,yy+.12,yy+.22,z-.1,z+.1,WHITE)
+  }
+  for(const z of [23.1,24.55,26.0])mirrorX(z-.55,z+.55,Y+(z===24.55?1.05:1.2),Y+2.5,-42.3,-1)
+ }
+
+ // =====================================================================================================
+ // THE READY WALK: lockers to the floor. A gradient ribbon (teal to gold) on the cross aisle, the dressing-room
+ // mirror ("ready to go on stage") on the suite wall, then the stage-door threshold into the park (§2, §14).
+ // =====================================================================================================
+ group('crewfit1')
+ {
+  // destination stripes from the lift door: indigo to show control, plum to wardrobe
+  rect([-61.3,30.25],[-55.8,30.33],Y,INDIGO,.016);rect([-55.88,30.25],[-55.78,31.4],Y,INDIGO,.016)
+  rect([-61.3,30.39],[-49.6,30.49],Y,PLUM2,.016);rect([-49.66,30.39],[-49.56,33.2],Y,PLUM2,.016)
+  // the ribbon itself
+  for(let i=0;i<25;i++){
+     const t=i/24, c=t<.5?mixc('#2fb59f',AMBER,t*2):mixc(AMBER,'#fff1c4',(t-.5)*2)
+     bx(-61.2+i*.8,-61.2+i*.8+.78,Y,Y+.012,30.6,30.9,c,i>16)
+  }
+  rect([-41.45,30.6],[-41.15,33.65],Y,'#fff1c4',.012,true)
+  rect([-41.45,33.35],[-39.6,33.65],Y,'#ffe2a8',.012,true)
+  for(let i=0;i<8;i++)chevron(-60+i*2.6,Y+.013,30.75,.5,.28,mixc('#1b8f86',AMBER,i/8),1)
+  chevron(-41.3,Y+.013,31.6,.5,.26,'#fff1c4',1)
+  // the mirror: three panels, brass mullions, bulbs on the top edge, a floor marker to stand on
+  mirror(-49.4,-43.0,Y+.35,Y+2.25,30.12,1,true)
+  for(const x of [-47.27,-45.13])bx(x-.04,x+.04,Y+.3,Y+2.3,30.12,30.2,BRASS)
+  sign('Ready to go on stage',-46.2,Y+2.68,30.2,4.6,.34,PLUM,PI,GOLD)
+  put('post',-46.2,Y+.012,31.2,.72,.02,.72,BRASS);put('post',-46.2,Y+.02,31.2,.6,.02,.6,'#fff1c4',0,0,0,true)
+  put('post',-46.2,Y+.026,31.2,.45,.02,.45,BRASS)
+  // wardrobe-colour runner to the doorway
+  rect([-43.6,31.4],[-40.6,35.6],Y,PLUMD,.008)
+  // stage door: plum jambs, brass edge, lintel, crest, curtains tied back, swags, sill that lights
+  for(const [z0,z1] of [[30.85,31.4],[35.6,36.15]]){
+     bx(-40.6,-39.7,Y,Y+3.3,z0,z1,PLUM);bx(-40.64,-40.6,Y,Y+3.3,z0,z1,BRASS)
+  }
+  bx(-40.6,-39.7,Y+3.3,Y+3.85,30.85,36.15,PLUM2);bx(-40.64,-40.6,Y+3.3,Y+3.85,30.85,36.15,BRASS)
+  bx(-40.5,-39.8,Y+3.27,Y+3.3,31.4,35.6,'#ffe2a8',true)
+  put('half',-40.15,Y+3.85,33.5,5.0,.9,.5,PLUM2,0,PI/2,0);put('half',-40.15,Y+3.85,33.5,3.8,.62,.56,GOLD,0,PI/2,0)
+  for(let i=0;i<7;i++)dot(-40.64,Y+4.0+.28*sin(PI*i/6),32.2+i*.52,.07,'#ffe9b4',true)
+  sign('Showtime',-40.66,Y+3.57,33.5,3.2,.44,PLUM,-PI/2,GOLD)
+  for(const [z,s] of [[31.68,1],[35.32,-1]]){
+     put('flute',-40.28,Y+1.65,z,.32,3.3,.26,PLUM)
+     put('flute',-40.3,Y+2.6,z+s*.12,.2,1.5,.18,PLUM2)
+     put('band',-40.28,Y+1.3,z,.3,.3,.3,GOLD,PI/2,0,0)
+     put('seed',-40.28,Y+1.0,z+s*.16,.07,.14,.07,GOLD,0,0,0,true)
+  }
+  for(let i=0;i<5;i++)put('half',-40.68,Y+3.3,32.0+i*.78,.76,.3,.1,i%2?ROSE:GOLD,0,PI/2,PI)
+  bx(-40.5,-39.8,Y,Y+.02,31.4,35.6,'#ffd27a',true)
+  for(const z of [32.2,34.8]){beam([-43.4,11.2,z],[-43.4,Y+3.3,z],.012,INK);put('seed',-43.4,Y+3.1,z,.17,.22,.17,GOLD,0,0,0,true)}
+  for(const z of [31.9,35.1]){bx(-43.2,-42.2,Y,Y+.45,z-.3,z+.3,PLUM);bx(-43.25,-42.15,Y+.45,Y+.5,z-.35,z+.35,GOLD);plant(-42.7,Y+.5,z,.45,z<33?2:0)}
+ }
+
+ // =====================================================================================================
+ // LOOP: PERF WARDROBE (x -54..-44.2, z 32..56)    plum, rose and gold; costume care in the north end
+ // =====================================================================================================
+ {
+  // fitting area: dais, three-panel mirror with dressing bulbs, folding screen, stool, pin table, steamer
+  put('post',-49.6,Y+.1,34.6,1.2,.2,1.2,PLUM2);put('post',-49.6,Y+.205,34.6,1.05,.012,1.05,GOLD)
+  mirror(-50.35,-48.85,Y+.25,Y+2.3,32.5,1,true)
+  for(const s of [-1,1]){
+     const a=s*.61, cx=-49.6+s*1.364, cz=32.98
+     box(cx,Y+1.3,cz,1.12,2.2,.07,BRASS,0,a,0)
+     box(cx-Math.sin(a)*.045,Y+1.3,cz+Math.cos(a)*.045,1.0,2.1,.03,GLASS,0,a,0,true)
+     for(let i=0;i<4;i++)dot(cx+(i-1.5)*.26*Math.cos(a),Y+2.5,cz+(i-1.5)*.26*Math.sin(a),.05,'#ffe9b4',true)
+  }
+  sign('Fitting',-49.6,Y+3.4,33.0,1.9,.46,PLUM,0,GOLD)
+  for(const x of [-50.4,-48.8])beam([x,11.2,33.0],[x,Y+3.65,33.0],.012,INK)
+  for(const [i,[x,z]] of [[-46.2,33.2],[-45.6,33.55],[-45.0,33.2]].entries())box(x,Y+.97,z,.6,1.9,.05,i%2?PLUM2:ROSE,0,i%2?-.5:.5,0)
+  for(const [i,[x,z]] of [[-46.2,33.2],[-45.6,33.55],[-45.0,33.2]].entries())box(x,Y+1.93,z,.62,.04,.07,GOLD,0,i%2?-.5:.5,0)
+  put('post',-47.8,Y+.52,34.5,.2,.04,.2,PLUM);cyl(-47.8,Y,Y+.5,34.5,.03,BRASS);put('post',-47.8,Y+.04,34.5,.2,.03,.2,BRASS)
+  bx(-52.2,-50.8,Y+.84,Y+.9,33.2,34.2,'#e7c9a0');for(const [x,z] of [[-52.1,33.3],[-50.9,33.3],[-52.1,34.1],[-50.9,34.1]])bx(x-.03,x+.03,Y,Y+.84,z-.03,z+.03,PLUMD)
+  put('round',-51.9,Y+.93,33.5,.07,.05,.07,RED);box(-51.4,Y+.92,33.9,.3,.025,.1,GOLD);for(let i=0;i<4;i++)box(-51.2+i*.07,Y+.96,33.4,.2,.05,.14,JEWEL[i])
+  cyl(-52.5,Y,Y+1.5,34.9,.03,STEEL);put('round',-52.5,Y+1.58,34.9,.12,.14,.12,STEEL);tube([[-52.5,Y+1.5,34.9],[-52.3,Y+.95,34.9],[-52.0,Y+.75,34.7]],.025,INK,false,true)
+  // costume lockers: plum, rose and gold doors with crests, hat boxes and plumes on top
+  for(const x of [-53,-48.5]){
+     const fx=x+.8+.035
+     for(let i=0;i<6;i++){
+        const z=36+1.067*(i+.5)
+        box(fx,Y+1.15,z,.04,2.0,1.0,[PLUM2,ROSE,GOLD][i%3])
+        put('half',fx+.03,Y+1.95,z,.6,.18,.04,[GOLD,PLUMD,PLUMD][i%3],0,PI/2,0)
+        box(fx+.03,Y+1.1,z+.36,.03,.34,.04,IVORY);dot(fx+.04,Y+1.5,z,.03,GOLD,true)
+     }
+     bx(x-.03,x+.84,Y+2.2,Y+2.26,35.97,42.43,PLUMD)
+     for(let i=0;i<4;i++){
+        const z=36.6+i*1.55
+        cyl(x+.4,Y+2.26,Y+2.5,z,.22,[PLUM2,ROSE,GOLD,JEWEL[i]][i]);cyl(x+.4,Y+2.4,Y+2.44,z,.235,BRASS)
+        if(i%2)put('spire',x+.4,Y+2.9,z,.07,.7,.07,JEWEL[(i+3)%7],0,0,.2)
+     }
+  }
+  sign('Costume lockers',-50.7,Y+3.45,35.85,2.6,.46,PLUM,0,GOLD)
+  for(const x of [-51.6,-49.8])beam([x,11.2,35.85],[x,Y+3.7,35.85],.012,INK)
+  // three garment rails (quick-change show A, B, C), brass bars, gowns, coats and bells on hangers
+  for(const [r,z] of [44,45.8,47.6].entries()){
+     const pal=[[ '#2fb59f','#4da1d9','#95dba3','#39c6cb'],[PLUM2,ROSE,GOLD,'#d84178'],['#ff8063','#f9bd44','#ff9ab8','#ad73db']][r]
+     for(const x of [-53.2,-49.9,-46.6]){cyl(x,Y,Y+1.88,z,.035,BRASS);bx(x-.3,x+.3,Y,Y+.04,z-.05,z+.05,BRASS)}
+     beam([-53.2,Y+1.86,z],[-46.6,Y+1.86,z],.03,BRASS)
+     dot(-53.2,Y+1.92,z,.06,pal[0],true);dot(-46.6,Y+1.92,z,.06,pal[1],true)
+     for(let i=0;i<15;i++){
+        const x=-53.0+.44*i, c=pal[(i+Math.floor(rnd(r*40+i)*3))%4], k=(i+r)%3
+        box(x,Y+1.84,z,.05,.05,.03,BRASS)
+        if(k===0)put('flute',x,Y+1.18,z,.2,1.3,.18,c)
+        if(k===1){box(x,Y+1.3,z,.3,.9,.12,c);box(x,Y+1.0,z+.01,.32,.07,.14,mixc(c,'#ffffff',.4))}
+        if(k===2){put('spire',x,Y+1.14,z,.2,1.4,.18,c)}
+     }
+  }
+  sign('Quick change',-53.6,Y+2.2,45.8,2.5,.44,PLUM,-PI/2,GOLD);bx(-53.64,-53.6,Y+.1,Y+2.5,43.3,48.3,PLUMD)
+  // wig wall and prop wall along the east edge, back panel in deep plum, shelves in rose
+  bx(-44.5,-44.42,Y,Y+3.5,36.2,47.6,PLUMD)
+  for(const t of [.5,1.15,1.8,2.45])bx(-45.1,-44.5,Y+t,Y+t+.05,36.2,47.6,ROSE)
+  for(let i=0;i<=8;i++)bx(-45.1,-44.5,Y,Y+2.5,36.2+i*1.425-.03,36.2+i*1.425+.03,PLUM2)
+  for(let t=0;t<3;t++)for(let i=0;i<12;i++){
+     const z=36.55+i*.43, y=Y+.55+.65*t, c=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3','#fff1c4'][Math.floor(rnd(i*5+t)*8)]
+     put('round',-44.85,y+.12,z,.09,.12,.09,'#d8c7e6')
+     const k=(i+t)%4
+     if(k===0)put('round',-44.85,y+.2,z,.14,.14,.14,c)
+     if(k===1)put('spire',-44.85,y+.32,z,.12,.38,.12,c)
+     if(k===2){put('round',-44.85,y+.19,z,.13,.12,.13,c);put('flute',-44.84,y+.0,z,.1,.2,.1,c)}
+     if(k===3){put('round',-44.85,y+.22,z,.12,.2,.12,c);put('seed',-44.85,y+.4,z,.07,.07,.07,mixc(c,'#ffffff',.5))}
+  }
+  sign('Wigs',-44.52,Y+3.1,39,1.8,.5,PLUM,-PI/2,GOLD)
+  for(let t=0;t<3;t++)for(let i=0;i<7;i++){
+     const z=42.5+i*.7, y=Y+.55+.65*t, k=(i*2+t)%6, c=JEWEL[(i+t*2)%7]
+     if(k===0){put('band',-44.85,y+.1,z,.17,.17,.17,GOLD,PI/2);for(let s=0;s<5;s++)put('spire',-44.85+.17*cos(s*1.25),y+.2,z+.17*sin(s*1.25),.03,.14,.03,GOLD)}
+     if(k===1){beam([-44.95,y,z-.15],[-44.7,y+.5,z+.15],.015,c);dot(-44.7,y+.52,z+.15,.04,c,true)}
+     if(k===2)dot(-44.85,y+.14,z,.13,c,i%2===0)
+     if(k===3){put('half',-44.85,y,z,.3,.25,.1,c,0,0,0);put('spire',-44.85,y+.3,z-.1,.04,.2,.04,IVORY);put('spire',-44.85,y+.3,z+.1,.04,.2,.04,IVORY)}
+     if(k===4){put('band',-44.84,y+.22,z,.18,.18,.18,c,0,PI/2,0);put('band',-44.85,y+.22,z,.12,.12,.12,GOLD,0,PI/2,0)}
+     if(k===5)put('stone',-44.85,y+.13,z,.15,.12,.15,c,rnd(i)*3,0,0)
+  }
+  sign('Props',-44.52,Y+3.1,45,1.8,.5,PLUM,-PI/2,GOLD)
+  for(const z of [38.6,45.4])bx(-44.52,-44.46,Y+2.88,Y+3.34,z-1.0,z+1.0,PLUM2)
+  // costume care, north end: rose floor and a folding table for show linens, spare rail, chute hatch to the Laundry below
+  rect([-54,49.4],[-44.2,55.9],Y,mixc(ROSE,'#ffffff',.3),.01);rect([-54,49.35],[-44.2,49.45],Y+.01,GOLD,.01)
+  bx(-49.6,-44.2,Y,Y+2.8,55.76,55.9,PLUM2);bx(-49.6,-44.2,Y,Y+.15,55.7,55.9,PLUMD)
+  bx(-53.8,-45.0,Y+1.65,Y+1.71,55.1,55.8,'#e7c9a0')
+  for(let i=0;i<14;i++)bx(-53.6+.55*i,-53.6+.55*i+.4,Y+1.71,Y+1.74+.1*rnd(i),55.2,55.7,[PLUM2,GOLD,ROSE,'#d84178',WHITE][i%5])
+  for(const [x,z] of [[-52.6,52.0],[-49.4,52.0],[-52.6,52.9],[-49.4,52.9]])bx(x-.03,x+.03,Y,Y+.88,z-.03,z+.03,'#8a96a8')
+  bx(-52.7,-49.3,Y+.88,Y+.94,51.9,53.0,WHITE)
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)bx(-52.55+i*.78,-52.55+i*.78+.5,Y+.94+j*.07,Y+1.0+j*.07,52.2,52.7,[PLUM2,GOLD,ROSE,AQUA,WHITE,'#d84178'][(i+j*2)%6])
+  // spare-costume rail along the west edge
+  cyl(-53.7,Y,Y+1.8,53.2,.035,BRASS);cyl(-53.7,Y,Y+1.8,55.4,.035,BRASS);beam([-53.7,Y+1.78,53.2],[-53.7,Y+1.78,55.4],.03,BRASS)
+  for(let i=0;i<5;i++)put('flute',-53.7,Y+1.12,53.45+.4*i,.18,1.2,.16,JEWEL[(i*2)%7])
+  // chute hatch: a down-arrow hatch to the Laundry at level B
+  bx(-47.4,-45.4,Y+.2,Y+1.4,55.62,55.78,AQUAD);bx(-47.3,-45.5,Y+.3,Y+1.3,55.58,55.62,AQUA)
+  put('tri',-46.4,Y+.8,55.56,.5,.5,.02,WHITE,0,0,PI)
+  sign('To laundry',-46.4,Y+1.62,55.56,1.4,.3,AQUAD,PI,WHITE)
+  // repair desk with sewing machine, spools and a blank dress form
+  bx(-49.0,-46.9,Y+.78,Y+.84,50.0,50.9,'#e7c9a0');for(const [x,z] of [[-48.95,50.05],[-46.95,50.05],[-48.95,50.85],[-46.95,50.85]])bx(x-.03,x+.03,Y,Y+.78,z-.03,z+.03,'#8a96a8')
+  bx(-48.4,-47.8,Y+.84,Y+1.0,50.3,50.6,INK);bx(-48.4,-48.3,Y+1.0,Y+1.3,50.3,50.6,INK);bx(-48.4,-47.8,Y+1.25,Y+1.32,50.3,50.6,INK)
+  dot(-48.05,Y+1.1,50.45,.05,SIG,true);for(let i=0;i<5;i++)put('post',-47.3+.12*i,Y+.9,50.7,.04,.12,.04,JEWEL[i])
+  put('flute',-47.3,Y+1.13,50.3,.2,.3,.16,GOLD)
+  cyl(-46.4,Y,Y+1.1,50.5,.03,STEEL);put('flute',-46.4,Y+1.35,50.5,.2,.5,.15,'#d8c7e6');put('round',-46.4,Y+1.7,50.5,.09,.09,.09,'#d8c7e6')
+  bx(-46.55,-46.25,Y,Y+.03,50.35,50.65,STEEL)
+  sign('Costume care',-49.1,Y+3.25,49.5,2.6,.5,PLUM,0,GOLD)
+  for(const x of [-50.4,-47.8])beam([x,11.2,49.5],[x,Y+3.5,49.5],.012,INK)
+ }
+
+ // =====================================================================================================
+ // LOOP: CTRL SHOW CONTROL (x -57.5..-54, z 31..37)    indigo and signal cyan
+ // =====================================================================================================
+ {
+  rect([-57.5,31],[-54,37],Y,'#2c3550',.012)
+  rect([-57.4,31],[-57.0,37],Y+.012,INK,.006)
+  // monitor wall: backing, 3 rows by 5 columns of lit screens, the centre pair joined into one big overview
+  bx(-57.5,-57.36,Y+.6,Y+3.95,31.3,36.7,INK)
+  for(let r=0;r<3;r++)for(let c=0;c<5;c++){
+     const z0=31.4+c*1.0, y0=Y+.8+r*.84
+     const big=(r===1&&(c===2))
+     if(r===1&&c===3)continue
+     const zz1=z0+.93+(big?1.0:0)
+     bx(-57.36,-57.3,y0,y0+.74,z0,zz1,'#11101f')
+     const col=[SIG,GREEN,AMBER,'#ff6fb3','#9aa8ff',SIG][Math.floor(rnd(r*7+c*3)*6)]
+     bx(-57.3,-57.275,y0+.05,y0+.69,z0+.05,zz1-.05,big?'#1f3a58':mixc(col,'#102030',.45),true)
+     if(big){
+        for(let k=0;k<5;k++)bx(-57.275,-57.26,y0+.12+.1*k,y0+.17+.1*k,z0+.2,z0+.2+.4+.3*rnd(k+3),k%2?SIG:AMBER,true)
+        for(let k=0;k<4;k++)bx(-57.275,-57.26,y0+.1,y0+.58,z0+1.1+.2*k,z0+1.15+.2*k,GREEN,true)
+     }else for(let k=0;k<3;k++)bx(-57.275,-57.26,y0+.1+.18*k,y0+.14+.18*k,z0+.12,z0+.12+.3+.45*rnd(r*11+c*5+k),col,true)
+  }
+  // status lights across the top, a stack tower, on-air lamp
+  const stat=[GREEN,GREEN,GREEN,AMBER,GREEN,GREEN,RED,GREEN,GREEN,AMBER,GREEN,GREEN,GREEN,SIG,GREEN]
+  stat.forEach((c,i)=>dot(-57.28,Y+3.7,31.5+i*.3,.07,c,true))
+  cyl(-54.35,Y,Y+1.5,31.4,.03,STEEL);bx(-54.5,-54.2,Y,Y+.05,31.25,31.55,INK)
+  for(const [i,c] of [GREEN,AMBER,RED].entries())put('seed',-54.35,Y+1.62+.2*i,31.4,.1,.1,.1,c,0,0,0,true)
+  bx(-55.2,-53.9,Y+3.0,Y+3.35,31.05,31.15,INK);sign('Show live',-54.55,Y+3.18,31.04,1.1,.28,'#7a1d2f',0,'#ffe3d0')
+  // console desk: centre bank plus two angled wings, fader bank, buttons, two desk screens
+  bx(-56.2,-55.3,Y+.7,Y+.76,32.3,35.7,'#3a4a8c');bx(-56.2,-55.3,Y,Y+.7,32.3,35.7,INK)
+  bx(-56.24,-56.2,Y+.12,Y+.62,32.4,35.6,'#1b1a33');bx(-56.26,-56.2,Y+.62,Y+.7,32.3,35.7,SIG,true)
+  for(const s of [-1,1]){
+     const cz=s<0?31.9:36.1
+     box(-55.75,Y+.35,cz,.9,.7,.9,INK,0,s*.5,0);box(-55.75,Y+.73,cz,.9,.06,.9,'#3a4a8c',0,s*.5,0)
+  }
+  for(let i=0;i<12;i++){
+     const z=32.5+i*.26;bx(-55.95,-55.5,Y+.76,Y+.775,z-.02,z+.02,'#11101f')
+     bx(-55.84+.28*((i*5)%3)*.3-.1,-55.8+.28*((i*5)%3)*.3-.1,Y+.775,Y+.83,z-.04,z+.04,i%4===0?AMBER:IVORY)
+  }
+  for(let i=0;i<4;i++)for(let j=0;j<8;j++)bx(-55.42-i*.1,-55.37-i*.1,Y+.76,Y+.79,32.5+j*.35,32.5+j*.35+.2,[SIG,GREEN,AMBER,RED][(i+j)%4],true)
+  put('seed',-55.55,Y+.82,35.45,.06,.04,.06,INK);put('seed',-55.55,Y+.82,32.4,.06,.04,.06,INK)
+  for(const z of [33.1,34.9]){bx(-56.12,-56.08,Y+.76,Y+1.3,z-.3,z+.3,INK);bx(-56.08,-56.06,Y+.8,Y+1.26,z-.26,z+.26,'#1f3a58',true)}
+  for(const z of [32.9,34.0,35.1]){
+     cyl(-54.85,Y,Y+.4,z,.03,STEEL);put('post',-54.85,Y+.42,z,.24,.07,.24,PLUM2);bx(-54.65,-54.57,Y+.5,Y+.95,z-.2,z+.2,PLUM2)
+     for(let k=0;k<5;k++)beam([-54.85,Y+.04,z],[-54.85+.22*cos(k*1.26),Y+.01,z+.22*sin(k*1.26)],.014,STEEL)
+  }
+  // glazed gallery wall on the east, with a clear door opening at the south end
+  const glassM=new T.MeshBasicMaterial({color:'#9eeee4',transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide})
+  const gl=new T.Mesh(new T.BoxGeometry(.04,2.2,2.7),glassM);gl.position.copy(V(-54.04,Y+1.9,35.35));ctx.group('crewfit1').add(gl)
+  for(const z of [34,36.7])bx(-54.08,-54.0,Y+.8,Y+3.0,z-.03,z+.03,SIG)
+  bx(-54.08,-54.0,Y+.78,Y+.82,34,36.7,SIG);bx(-54.08,-54.0,Y+2.98,Y+3.02,34,36.7,SIG)
+ }
+
+
+ // =====================================================================================================
+ // STATION: BRIEF TEAM BRIEFING (x -65.5..-57, z 44..55.5)    amber and slate blue
+ // Screen and dais at the south end, benches facing it, perch rail behind, radio wall, drinks station.
+ // =====================================================================================================
+ group('crewfit0')
+ {
+  const S=.08, AMB='#ffc247', SL='#3b4f7c', PALE='#d9deea'
+  // screen wall (west part of the south edge, entrance stays open on the east) facing north
+  bx(-65.0,-59.6,S,S+3.9,44.12,44.3,SL)
+  bx(-64.6,-60.0,S+.95,S+3.55,44.3,44.4,INK)
+  bx(-64.5,-60.1,S+1.05,S+3.45,44.4,44.43,'#7fe8ff',true)
+  bx(-64.4,-60.2,S+3.05,S+3.3,44.43,44.45,AMB,true)
+  for(let i=0;i<4;i++)bx(-64.4+i*1.1,-64.4+i*1.1+.95,S+1.25,S+2.8,44.43,44.45,[WHITE,AMBER,'#ff9ab8',GREEN][i],true)
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)bx(-64.3+i*1.1,-64.3+i*1.1+.55-j*.05,S+1.45+j*.3,S+1.52+j*.3,44.45,44.46,'#2c3550',true)
+  discZ(-64.1,S+3.18,44.5,.09,.02,IVORY,true)
+  sign('Team briefing',-62.3,S+3.7,44.46,3.0,.46,AMB,PI,INK)
+  // presenter dais, lectern with a lit mark, mic on a boom
+  bx(-64.6,-59.4,S,S+.14,44.4,46.3,SL);bx(-64.6,-59.4,S+.14,S+.17,44.4,46.3,AMB)
+  bx(-61.0,-60.4,S+.17,S+1.2,45.3,45.9,SL);bx(-61.04,-60.36,S+1.2,S+1.25,45.26,45.94,AMB)
+  discZ(-60.7,S+.8,45.27,.14,.02,AMB,true)
+  beam([-60.7,S+1.25,45.6],[-60.7,S+1.65,45.6],.012,STEEL);dot(-60.7,S+1.7,45.6,.04,INK)
+  // radio wall: overlay the Radios locker with cradles, LEDs and a charge bar
+  for(let r=0;r<2;r++)for(let c=0;c<13;c++){
+     const z=45.7+c*.49, y=S+.95+r*.7
+     bx(-64.69,-64.65,y-.2,y+.3,z-.17,z+.17,'#11101f')
+     box(-64.63,y,z,.04,.3,.12,rnd(c+r*9)>.5?'#46506e':'#2c3550')
+     dot(-64.61,y+.2,z+.07,.022,(c+r)%3?GREEN:AMBER,true)
+  }
+  bx(-64.66,-64.62,S+.62,S+.66,45.6,52,SIG,true)
+  sign('Radios',-64.64,S+2.42,48.8,1.6,.4,AMB,PI/2,INK)
+  // bench cushions in amber and blue, plus a little lamp on each bench end
+  for(const bz of [47.4,49.6,51.8])for(const bxx of [-64.2,-59.7])for(let k=0;k<2;k++)
+     bx(bxx+.1+k*1.1,bxx+1.2+k*1.1,S+.58,S+.64,bz+.05,bz+.55,(k+(bz>49?1:0))%2?AMB:'#6d86c4')
+  rect([-61.3,46.6],[-60.2,53],S,AMB,.012)
+  for(let i=0;i<6;i++)dot(-60.75,S+.03,47.2+i*1.0,.045,'#fff1c4',true)
+  // perch rail behind the last row, aisle left open
+  for(const [x0,x1] of [[-64.2,-61.9],[-59.6,-57.5]]){
+     const n=Math.ceil((x1-x0)/1.1)
+     for(let i=0;i<=n;i++)cyl(x0+(x1-x0)*i/n,S,S+.9,53.3,.035,'#8a96a8')
+     bx(x0-.05,x1+.05,S+.9,S+.96,53.25,53.35,AMB);bx(x0,x1,S+.2,S+.23,53.27,53.33,'#8a96a8')
+  }
+  // rota cards over the briefing board
+  bx(-63.6,-58.2,S+2.3,S+3.9,55.36,55.46,SL)
+  for(let c=0;c<12;c++)for(let r=0;r<4;r++)bx(-63.5+c*.44,-63.5+c*.44+.38,S+2.4+r*.36,S+2.4+r*.36+.3,55.32,55.36,[AMB,TEAL2,'#ff9ab8','#2c3550',PALE][(c*2+r*3)%5])
+  sign('Rota',-60.9,S+4.1,55.3,1.4,.34,AMB,0,INK)
+  // acoustic baffles and pendants, planters, drinks station by the door
+  for(let i=0;i<8;i++)bx(-64.3+.9*i,-64.3+.9*i+.06,S+3.9,S+5.1,46.4,53.2,[AMB,PALE,SL,'#6d86c4'][i%4])
+  for(const [x,z] of [[-62.8,46.2],[-58.6,46.2],[-62.8,52.9],[-58.6,52.9]]){beam([x,5.2,z],[x,S+3.7,z],.012,INK);put('seed',x,S+3.5,z,.2,.26,.2,AMB,0,0,0,true)}
+  for(const [x,z,h] of [[-57.7,54.7,0],[-65.1,54.3,1]]){bx(x-.45,x+.45,S,S+.5,z-.45,z+.45,SL);bx(x-.5,x+.5,S+.5,S+.55,z-.5,z+.5,AMB);plant(x,S+.55,z,.5,h+1)}
+  bx(-58.5,-57.2,S,S+.95,44.7,46.4,SL);bx(-58.55,-57.15,S+.95,S+1.0,44.65,46.45,PALE)
+  put('post',-57.75,S+1.25,45.0,.12,.5,.12,STEEL);put('round',-57.75,S+1.55,45.0,.14,.1,.14,AMB)
+  for(let i=0;i<4;i++)put('post',-58.3+.12*i,S+1.07,45.9,.045,.1,.045,[AMB,WHITE,'#ff9ab8',TEAL2][i])
+  sign('Tea and coffee',-57.85,S+2.0,44.62,1.3,.3,SL,0,AMB)
+  sign('Welcome',-58.8,S+2.6,43.95,1.5,.36,AMB,0,INK)
+  bx(-59.9,-57.6,S+2.4,S+2.8,43.9,44.0,AMB)
+ }
+
+ // =====================================================================================================
+ // LEVEL B: LAUN LAUNDRY (x -70..-63.6, z 31..41)    laundry aqua, bubble wall
+ // Washers and dryers face each other across a drained aisle; clean costume rail by the lift.
+ // =====================================================================================================
+ group('crewfitB')
+ const SB=-4.42, CB=-.52
+ {
+  rect([-70,31],[-63.6,41],SB,AQUA2,.01)
+  rect([-69.6,38.45],[-64,38.6],SB+.01,'#3a4a5c',.008)
+  bx(-70,-63.6,SB,SB+.15,40.9,41,AQUAD)
+  // bubble wall on the north end
+  bx(-70,-63.6,SB+.15,SB+3.7,40.9,41,mixc(AQUAD,'#ffffff',.12))
+  for(let i=0;i<22;i++){
+     const x=-69.7+6.0*rnd(i*3+1), y=SB+.6+2.9*rnd(i*5+2), r=.12+.34*rnd(i*7+3)
+     discZ(x,y,40.88,r,.03,[AQUA,WHITE,'#9edff0',AQUA2,'#b9a8e8'][i%5]);discZ(x-r*.3,y+r*.3,40.86,r*.28,.03,WHITE,true)
+  }
+  // washers (south faces) and dryers (north faces) as full fronts
+  for(let i=0;i<6;i++){
+     const x=-69.13+.93*i
+     discZ(x,SB+.58,39.16,.29,.05,AQUAD);discZ(x,SB+.58,39.13,.23,.03,'#9edff0');discZ(x,SB+.58,39.11,.14,.03,mixc('#9edff0',['#ff8063','#ad73db','#f9bd44','#39c6cb','#d84178','#95dba3'][i],.65))
+     bx(x-.38,x+.38,SB+1.0,SB+1.25,39.13,39.16,INK);dot(x-.22,SB+1.12,39.12,.022,i%2?GREEN:AMBER,true);dot(x-.1,SB+1.12,39.12,.022,SIG,true)
+     discZ(x,SB+.58,38.04,.29,.05,AQUAD);discZ(x,SB+.58,38.07,.23,.03,i%2?'#ffd9a0':'#ffb36a',i%2===0)
+     bx(x-.38,x+.38,SB+1.0,SB+1.25,38.04,38.07,INK);dot(x-.22,SB+1.12,38.08,.022,AMBER,true)
+  }
+  // folding table: stacks of towels and costume linen, plus a clean rail by the lift side
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++)bx(-68.4+i*.95,-68.4+i*.95+.6,SB+1.38+j*.07,SB+1.44+j*.07,33.2,33.9,[AQUA,WHITE,PLUM2,GOLD,'#d84178'][(i+j*2)%5])
+  for(const x of [-69.3,-66.5,-64.1])cyl(x,SB,SB+1.9,31.5,.035,BRASS);beam([-69.3,SB+1.88,31.5],[-64.1,SB+1.88,31.5],.03,BRASS)
+  for(let i=0;i<12;i++){const x=-69.1+.42*i;const c=JEWEL[(i*3)%7];if(i%2)put('flute',x,SB+1.2,31.5,.18,1.3,.16,c);else put('spire',x,SB+1.18,31.5,.18,1.3,.16,c)}
+  // sorting trolleys at the south edge, costume chute from the Wardrobe above
+  for(const [i,x] of [-69.2,-68.3,-67.4].entries()){
+     bx(x-.3,x+.3,SB+.2,SB+.8,32.0,32.6,[AQUA,PLUM2,GOLD][i]);bx(x-.32,x+.32,SB+.8,SB+.84,31.98,32.62,AQUAD)
+     put('round',x,SB+.9,32.3,.25,.12,.22,[WHITE,ROSE,'#fff1c4'][i])
+     for(const [dx,dz] of [[-.25,-.2],[.25,-.2],[-.25,.2],[.25,.2]])dot(x+dx,SB+.1,32.3+dz,.06,INK)
+  }
+  put('post',-64.6,(SB+1.2+CB)/2,35.2,.34,CB-SB-1.2,.34,'#8a96a8');put('post',-64.6,SB+1.2,35.2,.45,.06,.45,AQUAD)
+  bx(-65.1,-64.1,SB,SB+1.0,34.7,35.7,AQUA);bx(-65.15,-64.05,SB+1.0,SB+1.05,34.65,35.75,AQUAD)
+  sign('From wardrobe',-64.6,SB+2.9,34.6,1.5,.3,AQUAD,0,WHITE)
+  for(const x of [-65.2,-64.0])beam([x,CB,34.6],[x,SB+3.05,34.6],.012,INK)
+  // overhead: duct and pipes, hanging sign
+  tube([[-69.8,CB-.25,31.3],[-69.8,CB-.25,40.7]],.17,'#8a96a8');tube([[-68.3,CB-.2,31.3],[-68.3,CB-.2,40.7]],.1,AQUA);tube([[-66.0,CB-.2,31.3],[-66.0,CB-.2,40.7]],.1,AQUAD)
+  sign('Laundry',-66.8,SB+3.2,31.1,2.2,.5,AQUAD,0,WHITE)
+  for(const x of [-67.6,-66.0])beam([x,CB,31.1],[x,SB+3.45,31.1],.012,INK)
+  for(const z of [34.5,37.5])bx(-69.9,-63.8,CB-.1,CB,z,z+.2,'#fffbe8',true)
+ }
+
+ // =====================================================================================================
+ // LEVEL B: MAINT MAINTENANCE (x -59.4..-48, z 31..41)    hazard yellow and ink
+ // Hoist over the machine, shadow boards over the benches, a tugger cart on stands, eyewash by the door.
+ // =====================================================================================================
+ {
+  rect([-59.4,31],[-48,41],SB,'#3a3f58',.01)
+  for(const [a,b] of [[[-59.4,31],[-59.3,41]],[[-48.1,31],[-48,41]],[[-59.4,31],[-48,31.1]],[[-59.4,40.9],[-48,41]]])rect(a,b,SB+.01,HAZ,.008)
+  rect([-51.4,31.6],[-48.2,36.2],SB+.01,'#2c3550',.006)
+  for(const [a,b] of [[[-51.4,31.6],[-51.3,36.2]],[[-51.4,31.6],[-48.2,31.7]],[[-51.4,36.1],[-48.2,36.2]]])rect(a,b,SB+.016,HAZ,.008)
+  for(let i=0;i<6;i++)box(-51.1+i*.5,SB+.02,36.0,.2,.008,.12,INK,0,.78)
+  // shadow boards above the two benches (benches sit at z 37.4..38.8)
+  const board=(x0,x1)=>{
+     bx(x0,x1,SB+1.55,SB+2.95,38.78,38.86,'#2c3550')
+     for(let i=0;i<Math.floor((x1-x0)/.4);i++)bx(x0+i*.4,x0+i*.4+.02,SB+1.55,SB+2.95,38.76,38.78,'#3b4064')
+     const tool=(kind,x,y)=>{
+        const z=38.745
+        if(kind==='wrench'){box(x,y,z,.07,.62,.014,HAZ);box(x,y,z-.012,.045,.56,.014,INK);put('post',x,y+.34,z,.1,.02,.1,HAZ,PI/2)}
+        if(kind==='hammer'){box(x,y,z,.09,.5,.014,HAZ);box(x,y-.06,z-.012,.045,.44,.014,INK);box(x,y+.25,z,.3,.14,.014,HAZ);box(x,y+.25,z-.012,.26,.1,.014,INK)}
+        if(kind==='pliers'){box(x-.04,y,z,.08,.5,.014,HAZ,0,0,.12);box(x+.04,y,z,.08,.5,.014,HAZ,0,0,-.12);box(x-.04,y,z-.012,.05,.46,.014,INK,0,0,.12);box(x+.04,y,z-.012,.05,.46,.014,INK,0,0,-.12)}
+        if(kind==='saw'){box(x,y,z,.3,.6,.014,HAZ);box(x,y,z-.012,.25,.54,.014,'#8a96a8');box(x,y-.34,z-.012,.1,.16,.02,INK)}
+        if(kind==='tape'){put('post',x,y,z,.14,.02,.14,HAZ,PI/2);put('post',x,y,z-.012,.115,.02,.115,AMBER,PI/2)}
+        if(kind==='driver'){box(x,y,z,.05,.55,.014,HAZ);box(x,y-.05,z-.012,.03,.5,.014,SUN);box(x,y-.25,z-.012,.07,.16,.014,INK)}
+     }
+     const kinds=['wrench','hammer','pliers','saw','tape','driver','wrench','hammer','pliers','tape','saw']
+     for(let i=0;i<Math.floor((x1-x0)/.4);i++){tool(kinds[(i*3)%11],x0+.25+i*.4,SB+2.55+(i%2?-.04:.04));tool(kinds[(i*5+2)%11],x0+.25+i*.4,SB+1.85+(i%2?.05:-.02))}
+     sign('Tools',(x0+x1)/2,SB+3.1,38.74,1.2,.3,HAZ,0,INK)
+  }
+  board(-58.6,-54.2);board(-53.4,-49)
+  // bench dressing: vice, mat, bins, task lamps (benches z 37.4..38.8, tops at 1.1 + trays)
+  for(const x0 of [-58.6,-53.4]){
+     bx(x0+.2,x0+.5,SB+1.5,SB+1.6,37.5,37.9,'#8a96a8')
+     for(let i=0;i<3;i++)beam([x0+1.2+i*1.1,SB+1.5,38.55],[x0+1.2+i*1.1,SB+2.0,38.4],.02,'#8a96a8')
+     for(let i=0;i<3;i++)put('spire',x0+1.2+i*1.1,SB+2.0,38.3,.14,.16,.14,HAZ,PI,0,0,true)
+  }
+  // parts: bins on top of the lockers and a shelving run on the west wall
+  for(let i=0;i<4;i++)bx(-59.15,-58.6,SB+2.28,SB+2.5,32.1+i*1.2,32.1+i*1.2+1.0,[HAZ,SUN,TEAL2,'#ff9ab8'][i])
+  for(let s=0;s<4;s++)bx(-59.4,-58.8,SB+.4+s*.7,SB+.45+s*.7,36.0,40.8,'#46506e')
+  for(const z of [36.0,37.6,39.2,40.77])bx(-59.4,-58.8,SB,SB+2.9,z-.03,z+.03,'#46506e')
+  for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.15+i*.92;bx(-59.35,-58.9,SB+.45+s*.7,SB+.45+s*.7+.3+.1*rnd(i+s*9),z,z+.7,[HAZ,SUN,TEAL2,'#ff9ab8',SKY,'#8a96a8'][(i+s*2)%6])}
+  sign('Parts',-59.0,SB+3.1,38.4,1.4,.34,HAZ,PI/2,INK)
+  // E-stop and a lit status on the machine, yellow guard posts at its corners
+  dot(-55.2,SB+1.3,32.55,.06,RED,true);bx(-55.5,-51.5,SB+1.8,SB+1.88,32.6,34.6,HAZ)
+  for(const [x,z] of [[-55.45,32.65],[-51.55,32.65],[-55.45,34.55],[-51.55,34.55]])cyl(x,SB+1.8,SB+2.6,z,.04,HAZ)
+  // overhead hoist: yellow beam on a rail, block, chain and hook, over the machine and the cart bay
+  bx(-58.0,-48.6,CB-.45,CB-.3,33.5,33.8,HAZ);for(const x of [-58,-48.6])bx(x-.05,x+.05,CB-.45,CB,33.5,33.8,INK)
+  bx(-52.8,-51.8,CB-.85,CB-.45,33.45,33.85,INK);bx(-52.8,-51.8,CB-.55,CB-.5,33.4,33.9,HAZ)
+  beam([-52.3,CB-.85,33.65],[-52.3,SB+1.6,33.65],.025,'#8a96a8');dot(-52.3,SB+1.55,33.65,.07,HAZ)
+  // tugger cart on jack stands in the marked bay, cones either side
+  bx(-50.9,-48.7,SB+.55,SB+.65,32.3,35.6,'#46506e');bx(-50.9,-48.7,SB+.65,SB+1.05,32.3,33.6,SUN);bx(-50.9,-48.7,SB+1.05,SB+1.12,32.3,33.6,INK)
+  bx(-50.7,-48.9,SB+.65,SB+.9,34.0,35.5,'#da8976')
+  for(const [x,z] of [[-51.0,32.9],[-48.6,32.9],[-51.0,34.9],[-48.6,34.9]])put('post',x,SB+.34,z,.32,.12,.32,INK,0,0,PI/2)
+  for(const [x,z] of [[-50.6,32.4],[-49.0,35.5]]){bx(x-.08,x+.08,SB,SB+.55,z-.08,z+.08,HAZ);bx(x-.15,x+.15,SB+.55,SB+.6,z-.15,z+.15,HAZ)}
+  for(const [x,z] of [[-51.7,31.5],[-47.8,36.4]]){put('spire',x,SB+.28,z,.12,.56,.12,SUN);bx(x-.13,x+.13,SB,SB+.03,z-.13,z+.13,INK)}
+  // red tool chests behind the benches, eyewash and extinguisher beside the door
+  for(const x of [-57.5,-52.0]){bx(x-.4,x+.4,SB,SB+1.1,39.4,40.1,'#d9433f');bx(x-.42,x+.42,SB+1.1,SB+1.15,39.37,40.13,'#3a3f58');for(let i=0;i<5;i++)bx(x-.35,x+.35,SB+.1+i*.2,SB+.28+i*.2,39.35,39.38,mixc('#d9433f','#ffffff',.12*(i%2)))}
+  cyl(-48.7,SB,SB+1.0,31.8,.09,RED);put('seed',-48.7,SB+1.04,31.8,.085,.07,.085,INK)
+  cyl(-48.4,SB,SB+1.1,32.5,.035,'#3b8f6c');bx(-48.6,-48.2,SB+1.1,SB+1.5,32.45,32.55,'#2c6b4a')
+  bx(-48.42,-48.38,SB+1.2,SB+1.4,32.4,32.45,WHITE);bx(-48.5,-48.3,SB+1.28,SB+1.32,32.4,32.45,WHITE)
+  // east doorway: hazard-striped jambs and a yellow lintel signed for the Underway side
+  for(const [z0,z1] of [[31.9,32.3],[35.7,36.1]]){bx(-48.2,-47.95,SB,SB+3.2,z0,z1,INK);for(let k=0;k<6;k++)bx(-48.22,-47.93,SB+.2+k*.5,SB+.4+k*.5,z0,z1,HAZ)}
+  bx(-48.2,-47.95,SB+3.2,SB+3.7,31.9,36.1,HAZ)
+  sign('Maintenance',-47.92,SB+3.45,34,3.0,.44,HAZ,PI/2,INK)
+  sign('Maintenance',-55.0,SB+3.35,31.1,2.6,.46,HAZ,0,INK)
+  for(const x of [-56.2,-53.8])beam([x,CB,31.1],[x,SB+3.6,31.1],.012,INK)
+  for(const z of [34.0,39.0])bx(-58.6,-49.5,CB-.1,CB,z,z+.2,'#fffbe8',true)
+ }
+
+ // =====================================================================================================
+ // NIGHT: a different mood, not a dimmer (guide §12). One coloured pool per zone, hidden by day.
+ // =====================================================================================================
+ {
+  const lamp=(g,c,i,d,x,y,z)=>{const p=new T.PointLight(c,i,d,2);p.position.copy(V(x,y,z));g.add(p)}
+  let g=group('nightcrewfit0')
+  lamp(g,'#ffb070',38,16,-66.2,3.8,35.5);lamp(g,'#ffc247',34,15,-61,3.9,49.5);lamp(g,'#ffe9a0',20,10,-68,3.2,20)
+  g=group('nightcrewfit1')
+  lamp(g,'#ffe3bc',44,22,-60,9.6,25.5);lamp(g,'#a8fff0',26,13,-46,9.0,25);lamp(g,'#ffb8e8',40,18,-49,9.8,41)
+  lamp(g,'#8ff4ff',24,11,-55.7,9.3,34);lamp(g,'#ffb8e8',22,12,-49,9.6,53);lamp(g,'#ffcf7a',32,14,-41.8,9.2,33.5)
+  g=group('nightcrewfitB')
+  lamp(g,'#a8fff0',28,14,-66.5,-1.6,36);lamp(g,'#fff0a8',34,16,-53.5,-1.5,36)
+ }
+}

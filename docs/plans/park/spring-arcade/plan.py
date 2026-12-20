@@ -63,7 +63,13 @@ A4 387568 a77a95 ffda6f
 HUSH 433c6e 658591 fbc19e
 PLAY fab06d 7c3683 a2ffce
 CAFE cce4a9 49736f f6aa53
-PERF 6e3863 c993af f6db83""".splitlines():
+PERF 6e3863 c993af f6db83
+BRIEF d9deea 3b4f7c ffc247
+TUG ffd23f 3d3d4d ffc21f
+WALK 9be7dc 2a5f66 2fd0c0
+SECW b9efe7 1d6a73 2fd0c0
+SECS ffe6a8 8a5a14 ffb21e
+SECN f4c6ea 7a2f6a e56bd0""".splitlines():
     key,*cols=row.split()
     palette[key]=['#'+c for c in cols]
 rooms={}; solids=[]; floor={}; holes={}; shafts={}; exits={}; clearings=[]
@@ -74,7 +80,14 @@ floor['1']=[[-40,0,80,80],[-70,0,30,56]]
 floor['2']=[[-40,0,80,55.5]]
 floor['G']=[[-40,56,20,26],[-44,56,4,26]]
 floor['B']=[[-48,11,10,44],[-38,11,78,7],[-38,47,78,8],[-40,0,6,11],
-            [34,0,6,11],[-38,42,6,5],[34,42,6,5],[8,55,6,27],[-29,18,21,10],[-38,18,9,10]]
+            [34,0,6,11],[-38,42,6,5],[34,42,6,5],[8,55,6,27],[-29,18,21,10],[-38,18,9,10],
+            # Utilidor overhaul. The south corridor gains a 3 m tugger lane south of its lift islands (z 9-12) and
+            # the north corridor grows 2 m north, so each carries a 3 m tugger lane beside a 1.8 m walking lane.
+            [-34,9,68,2],[-38,55,78,2],[-17,43,10,4],[13,43,10,4],
+            # West utilidor under the crew campus: tugger depot, corridor, laundry, maintenance and the crew lift.
+            [-70,17,22,24],
+            # Plaza bulge east of the spine, the dock lift lobby north-west and three break niches.
+            [-38,28,10,12],[-53,50,15,14],[0,18,6,5.2],[-14,57,6,5.2],[24,57,6,5.2]]
 holes={'0':[[-40,60,20,22]],'1':[[-40,60,20,20],[14,56,26,24],[-37,20,6,16],[-13,38,3,3]],'2':[],'B':[],'G':[]}
 spring=Point(0,28).buffer(14.2,quad_segs=100)
 def plate(l):
@@ -151,6 +164,9 @@ for l in '01B':
     for i,z in enumerate([40.3,45.5]):shaft(l,'OPS'+str(i),[-44.15,z,3.8,3.4])
     shaft(l,'WL-W',[-47.9,16.5,3,3])
     shaft(l,'DW-SW',[-38,13,2.8,3])
+# Crew links down: two freight lifts in a 4 m lift tower on the dock's south face, outside the DOCK room (the Underway twin is added below) and the crew lift to the Underway.
+for i,x in enumerate([-51.8,-48]):shaft('0','FL-DK'+str(i),[x,56.2,3.4,3.6])
+shaft('B','CREW',[-63,31,3.4,3.6])
 for k,b in list(shafts.items()):
     l,t=k
     if l=='0' and t.startswith(('FL-','ST-S','ST-N')):shaft('B',t,b,'stair' if t.startswith('ST') else 'lift')
@@ -193,14 +209,23 @@ add('2','holding',[-14,52.1,28,3],.04,'S9','TREE',False)
 for l,k,n,b in [
  ('0','DUG','Drive up',[-65.5,0,16,26]),('0','FIRE','Fire pumps',[-49.5,0,9.5,11]),
  ('0','CRW0','Clock in',[-70,27,7,15]),('0','OPS','Stock control',[-57,29,12.8,26]),
- ('0','MEP','Power',[-70,14,4,12]),('0','DOCK','Air freight',[-65,56,21,28]),
+ ('0','MEP','Power',[-70,14,4,12]),('0','DOCK','Air freight',[-65,60,21,24]),
  ('0','SWV','Waste bay',[-70,62,5,10]),('0','BACK','Stage service',[-44,56,4,26]),
- ('1','HUSH','Sleep garden',[-65.5,0,13,18]),('1','CAFE','Free kitchen',[-52.5,0,12.5,11.5]),
+ ('0','BRIEF','Team briefing',[-65.5,44,8.5,11.5]),
+ ('1','HUSH','Sleep garden',[-65.5,0,13,18]),
+ # CAFE takes the annex strip (micro-kitchen, coffee bar, hydration) up to z 16.3, just short of lift WL-W at z 16.5.
+ ('1','CAFE','Free kitchen',[-52.5,0,12.5,16.3]),
  ('1','LOCK','Changing',[-70,19.6,28,11.4]),('1','PLAY','Crew games',[-65.5,37,11,19]),
  ('1','PERF','Wardrobe',[-54,32,9.8,24]),('1','CTRL','Show control',[-57.5,31,3.5,6]),
  ('B','PUMP','Tide pumps',[-20,18,12,10]),('B','GOO','Goo plant',[-29,18,9,10]),
- ('B','WET','Lagoon plant',[-38,18,9,10])]:
-    room(l,k,n,b,8.1 if k=='DOCK' else 4 if l=='B' else 5.2,k if k in palette else 'WORK' if l=='B' or k in ['OPS','DOCK','SWV','DUG'] else 'CREW')
+ ('B','WET','Lagoon plant',[-38,18,9,10]),
+ # Utilidor rooms. Every one fronts its corridor on the south edge, where model.mjs prints the room sign.
+ ('B','LAUN','Laundry',[-70,31,6.4,10]),('B','MAINT','Maintenance',[-59.4,31,11.4,10]),
+ ('B','PLAZ','Utilidor plaza',[-48,28.3,20,11.5]),
+ ('B','NICHE1','Break niche',[0,18.2,6,4.8]),('B','NICHE2','Break niche',[-14,57.2,6,4.8]),
+ ('B','NICHE3','Break niche',[24,57.2,6,4.8])]:
+    # Rooms on level B use WORK or CREW so model.mjs crest() (which assumes a deck 6 m above) never fires there.
+    room(l,k,n,b,8.1 if k=='DOCK' else 4 if l=='B' else 5.2,k if k in palette else 'CREW' if k in ['LAUN','NICHE1','NICHE2','NICHE3'] else 'WORK' if l=='B' or k in ['OPS','DOCK','SWV','DUG'] else 'CREW')
 
 stock=json.loads((HERE/'stock.json').read_text())
 for k,runs in stock.items():
@@ -262,7 +287,8 @@ for i in range(5):
 for i,n in enumerate(['Cold','QA','Totes']):add('0','prep',[-56.8+i*4.1,29,4,8.6],2,'WORK',n)
 for i,n in enumerate(['Ambient','Chill','Frozen']):add('0','prep',[-55,1+i*8,5,7],2.1,'CREW',n)
 for i in range(12):add('0','park',[-64.8+1.3*(i%6),2+3*(i//6),1.2,1.8],.05,'CREW','1',False)
-for i,n in enumerate(['Reject','Unpack','Inspection']):add('0','prep',[-64+i*6.6,57,5,4],1.8,'CREW',n)
+# The inspection line sits north of the new freight lifts (x -51.8 to -44.6, z 56.2 to 59.8), whose doors open south onto the 2.8 m lobby.
+for i,n in enumerate(['Reject','Unpack','Inspection']):add('0','prep',[-64+i*6.6,61,4.6,3.4],1.8,'CREW',n)
 add('0','cage',[-57,66,13,16],8,'WORK','Aerial')
 # Passing bay at the drive-up to stock-control corner: 4.5 m clear beside the 1.8 m cart strip, so oncoming carts wait off the line.
 add('0','bay',[-61.6,37.6,4.5,5.6],.04,'CREW','Passing',False)
@@ -272,6 +298,40 @@ add('1','suite',[-50,20,7.8,10],3.1,'CARE','Showers')
 for i in range(3):add('1','pod',[-65.3+i*4.15,1.75,3.5,3.1],2.7,'HUSH')
 for i in range(2):add('1','locker',[-53+i*4.5,36,.8,6.4],2.2,'PERF','Costume')
 add('1','table',[-62,45,3,1.6],.85,'PLAY')
+# Crew campus overhaul. HUSH, its three pods and the eight CAFE tables stay put; the crew seat dresses the quiet lounge
+# inside HUSH's freed space (zones below) and the CAFE annex. This plan adds the briefing room and the Underway.
+# Team briefing at Station beside Clock in: radio charging on the west wall, three rows of bench, a briefing board.
+add('0','locker',[-65.4,45.5,.7,6.5],2.2,'BRIEF','Radios')
+for j in range(3):
+    for x in (-64.2,-59.7):add('0','bench',[x,47.4+2.2*j,2.4,.62],.6,'BRIEF')
+add('0','prep',[-63.6,54.4,5.4,.6],1.9,'BRIEF','Briefing board')
+# Underway. Lane paint: tugger lanes 3 m, walking lanes 1.8 m, one sector colour per corridor. Non-solid, so verify.py
+# can prove they stay clear of every lift, stair and room.
+add('B','lane',[-38,9,76,3],.03,'TUG','Tugger south',False)
+add('B','lane',[-38,16.2,76,1.8],.03,'WALK','Walk south',False)
+add('B','stripe',[-31.5,12.1,63,.25],.03,'SECS','South sector',False)
+add('B','lane',[-35.5,51.8,71,3],.03,'TUG','Tugger north',False)
+add('B','lane',[-35.5,55.2,71,1.8],.03,'WALK','Walk north',False)
+add('B','stripe',[-35.5,54.9,71,.25],.03,'SECN','North sector',False)
+add('B','lane',[-70,24,22,3],.03,'TUG','Tugger west',False)
+add('B','lane',[-70,28,22,1.8],.03,'WALK','Walk west',False)
+add('B','stripe',[-70,27.2,22,.25],.03,'SECW','West sector',False)
+# Tugger depot on the south side of the west corridor: six charging berths.
+for i in range(3):
+    for j in range(2):add('B','park',[-69.4+4.6*i,18+2.8*j,4.2,1.6],.03,'CREW','Tugger',False)
+# Laundry (washers, dryers, a folding table), maintenance (benches, parts wall, a machine) and the plaza (desk, planters).
+for n,z in [('Washers',39.2),('Dryers',36.8)]:add('B','prep',[-69.6,z,5.6,1.2],1.6,'CREW',n)
+add('B','prep',[-68.6,33,4,1.4],1.0,'CREW','Folding')
+for x in (-58.6,-53.4):add('B','prep',[x,37.4,4.4,1.4],1.1,'WORK','Bench')
+add('B','locker',[-59.2,32,.7,5],2.2,'WORK','Parts')
+add('B','machine',[-55.5,32.6,4,2],1.8,'WORK')
+add('B','help',[-39.6,35.4,2.4,1.2],1.05,'WORK','Crew desk')
+for x,z in [(-35.5,29.4),(-35.5,37.2)]:add('B','grove',[x,z,4.2,1.8],1.6,'WORK')
+add('B','bench',[-34,32.5,2.4,.62],.6,'WORK')
+for x,z in [(0,18.2),(-14,57.2),(24,57.2)]:
+    for dx in (.5,3.1):add('B','bench',[x+dx,z+3.9,2.4,.62],.6,'CREW')
+    for dx in (.3,3.9):add('B','grove',[x+dx,z+.5,1.8,1.4],1.6,'CREW')
+
 # Lined galleries and solid returns. The coil stays inside radius 14.2.
 for l in '012':
     walls=[(-18,14,5,.6),(11,13.5,7,.55),(-22,37,1,3),(19.8,36,.65,4),
@@ -326,6 +386,12 @@ exitpoint('1','ST-SW crew',-41,4.5,2)
 # Retain the three-level track. Widen the shelf, protect the south lane, relocate flight.
 train.SITE.update(Shelf=(40,62,0,55),Air=(55,71,-70,-54),Fire=(-40,40,-9,0),Drop=(-63,-40,-13,-6),Cage=(-57,-44,66,82))
 train.SITE.update(Walk=(-8,8,-36,-9))
+# Freight basin and shore. Same numbers as ANCHOR in boh.mjs (verify.py compares them). Site tuples are (x0,x1,z0,z1):
+# the water basin, the 2 m quay link to the apron at x -112, and a 5 m shore walk joining the freight road to both.
+BOH=dict(basin=[-150,80,36,32],basinQuay=[-114,80,2,4],hover=[-91,23,70],water=[-132,-.6,96],hull=[26,11,13],surface=-.6)
+ZONES=dict(quiet=['HUSH'],lounge=[-65.5,6,13,12],social=['CAFE','PLAY'],noisy=['LAUN','MAINT','DUG','DOCK'],
+           note='HUSH and CAFE share a wall (the crew seat buffers it); PLAY stays 19 m north of the pods.')
+train.SITE.update(Basin=(-150,-114,80,112),Quay=(-114,-112,80,84),Shore=(-150,-114,75,80))
 # The programmed terraces are cuts in the new rock shelf. Check its outer edges separately.
 shelf=train.SITE.pop('Shelf')
 terrain=[ # [x,z,radius x,radius z,summit]
@@ -333,7 +399,7 @@ terrain=[ # [x,z,radius x,radius z,summit]
  (78,6,5,10,22),(82,80,7,12,24),(53,55,8,2,14),(-65,122,40,8,23),(-55,-3,14,2.5,6)]
 def write():
     D=dict(rooms=rooms,items=solids,palette=palette,floors=floor,holes=holes,levels=Y,exits=exits,clearings=clearings,
-        terrain=terrain,site=train.SITE|{'Shelf':shelf},stops=train.STOPS,platforms=train.PLATFORMS,
+        terrain=terrain,boh=BOH,zones=ZONES,site=train.SITE|{'Shelf':shelf},stops=train.STOPS,platforms=train.PLATFORMS,
         stalls=train.STALLS,track=[[round(v,4) for v in p] for p in train.TRACK])
     (HERE/'layout.json').write_text(json.dumps(D,separators=(',',':'))+'\n')
     with open(HERE/'palette.tsv','w') as f:
