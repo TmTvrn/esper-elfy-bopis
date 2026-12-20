@@ -1,0 +1,7 @@
+# Image direction and production
+
+Steven’s direction from Products & Brands #25. Tool access and available resolutions can change.
+
+1. Explore and refine the visual style with the current ChatGPT Images model. Start from the original artwork and review notes. Select the design before producing final assets.
+2. Use Nano Banana in Google AI Studio to produce clean assets from the selected design. Use the cloud Neon or Antigravity workflow for 2K where available. For 4K or 8K, use an authorized local session in Steven’s Chrome profile with AI Studio when the requested resolution is available. Check the actual output dimensions.
+3. Use only as many reference images as the task needs, up to four or five at either stage. Zero or one is fine. When combining references, describe what to preserve from each. For spatial work, the floor plan governs placement.
