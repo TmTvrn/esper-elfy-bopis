@@ -47,3 +47,18 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 41 | [Plume Shard Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plume-shard/plume-shard-pack.png>) | Astra |  |
 | 42 | [Prismmilk · cooler flight](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/prismmilk-nectar.png>) | Astra |  |
 | 43 | [Prismmilk Line](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/prismmilk/prismmilk-line.png>) | Astra |  |
+| 44 | [Quantum Cookies · complete the portal](<../../art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png>) | Astra |  |
+| 45 | [Quantum Cookies · complete the portal](<../../art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-portal.png>) | Astra |  |
+| 46 | [Quantum Cookies](<../../art-source/shelf-atlas/display-lab/prints/vendors/quantum-cookies.webp>) | Project |  |
+| 47 | [Quantum Cookies Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/quantum-cookies/quantum-cookies-pack.jpg>) | Astra |  |
+| 48 | [Spark Twist · sour centers](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rare-candy-nectar.png>) | Astra |  |
+| 49 | [Rare Candy Jar](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rare-candy/rare-candy-jar.png>) | Astra |  |
+| 50 | [House seasoning tin](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png>) | Astra |  |
+| 51 | [Red Mill Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/red-mill/red-mill-logo.png>) | Astra |  |
+| 52 | [Red Mill Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/red-mill/red-mill-scene.png>) | Astra |  |
+| 53 | [Rootkind dip](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rootkind-kiosk.png>) | Astra |  |
+| 54 | [Rootkind Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rootkind/rootkind-pack.png>) | Astra |  |
+| 55 | [Sapstone broth](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png>) | Astra |  |
+| 56 | [Sap Soil Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sap-soil/sap-soil-pack.png>) | Astra |  |
+| 57 | [Secret Menu Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/secret-menu/secret-menu-logo.png>) | Astra |  |
+| 58 | [Secret Menu Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/secret-menu/secret-menu-scene.png>) | Astra |  |
