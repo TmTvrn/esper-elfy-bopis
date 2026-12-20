@@ -1,0 +1,44 @@
+diff --git a/docs/plans/park/spring-arcade/model.mjs b/docs/plans/park/spring-arcade/model.mjs
+index 1cb12e14..a36603ed 100644
+--- a/docs/plans/park/spring-arcade/model.mjs
++++ b/docs/plans/park/spring-arcade/model.mjs
+@@ -101,9 +101,16 @@ function saddles(){
+ export function site(){
+  const {put,box,pad,beam,tube,sign,group}=ctx
+  group('Site')
++ // The freight basin (D.site.Basin) is left open so its water at y -0.6 shows; the ground slabs split around it.
++ const ground=(cx,cy,cz,w,h,d,col)=>{
++    const [hx,hX,hz,hZ]=D.site.Basin,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2
++    for(const [a,A,b,B] of [[x0,x1,z0,Math.min(hz,z1)],[x0,x1,Math.max(hZ,z0),z1],
++        [x0,Math.min(hx,x1),Math.max(hz,z0),Math.min(hZ,z1)],[Math.max(hX,x0),x1,Math.max(hz,z0),Math.min(hZ,z1)]])
++      if(A>a+.01&&B>b+.01)box((a+A)/2,cy,(b+B)/2,A-a,h,B-b,col)
++ }
+  box(0,-1.8,0,520,1,500,'#276275')
+- box(-15,-.75,29,303,1.2,228,'#377573')
+- box(-22,-.32,18,260,.44,160,'#559386')
++ ground(-15,-.75,29,303,1.2,228,'#377573')
++ ground(-22,-.32,18,260,.44,160,'#559386')
+  // One landform: every tier and saddle shares the same strata dip, so the bands read through the whole range.
+  // Recessed tiers under projecting ledges give shadowed overhangs; detail runs big, medium and small.
+  for(let [i,[x,z,w,d,h]] of D.terrain.entries()){
+@@ -130,9 +137,10 @@ export function site(){
+  for(let i=0;i<100;i++){
+     const x=107+9*sin(i*2.1)+5*cos(i*.31),z=115-i*1.15
+     plant(x,0,z,1.7+sin(i),i%3)
+-    if(i<42)plant(-137+i*2.3,0,88+sin(i)*2,2+.7*cos(i),i%2)
++    if(i>=11&&i<42)plant(-137+i*2.3,0,88+sin(i)*2,2+.7*cos(i),i%2) // i<11 would stand in the basin (x -150 to -114)
+  }
+  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
++    if(k==='Basin')continue // open water, not paving
+     const y=k==='Bridge'?6:k==='Shelf'?-.12:0
+     pad([x,z,X-x,Z-z],y-.24,.23,/Coral|Moon|Dock|Bridge|Walk|Veranda/.test(k)?'#dcad8a':k==='Shelf'?'#967c99':'#4c506c')
+     if(['Moon','Coral','Dock'].includes(k)){
+@@ -399,7 +407,7 @@ function overlook(item){
+ }
+ // Shopfront crest above each public fascia, in the shape language of its land. Height stays under the deck above.
+ function crest(k,r,y,edge,accent){
+- if(['WORK','CREW','HUSH','CAFE','PLAY','PERF'].includes(r.p)||r.level==='G')return
++ if(['WORK','CREW','HUSH','CAFE','PLAY','PERF'].includes(r.p)||r.level==='G'||r.level==='B')return
+  const [x,z,w]=r.b, top=y+r.h, next=r.level==='2'?19.67:D.levels[r.level]+6, gap=next-.36-top-.3
+  if(gap<.45)return
+  const h=Math.min(gap,1.7), cx=x+w/2, kind=LAND(cx), W=Math.min(w*.46,5)
