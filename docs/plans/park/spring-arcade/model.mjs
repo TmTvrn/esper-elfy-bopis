@@ -353,7 +353,8 @@ export function structure(){
  for(let i=0;i<3;i++)put('band',0,12.4,-.8,4.7-i*.69,4.7-i*.69,2,C[3+i],0,0,0,i===2)
  sign('Wonder Wheel',0,12.4,-1,19,3.3)
  for(let x=-70;x<36;x+=6){
-   box(x+3,x<0?5:2.85,81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
+   // The dock hall (x -65..-44) runs to z 84, so the rear facade steps back behind it there.
+   box(x+3,x<0?5:2.85,x>=-64&&x<-44?84.15:81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
  }
  group('shell0')
  sign('The sixth berth',0,3.36,8.55,5.8,.91)
