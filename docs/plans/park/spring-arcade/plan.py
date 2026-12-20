@@ -22,7 +22,7 @@ def light(c):
     f=[int(c[i:i+2],16)/255 for i in (1,3,5)]
     y=sum(w*(v/12.92 if v<.04045 else ((v+.055)/1.055)**2.4) for v,w in zip(f,(.2126,.7152,.0722)))
     return round(116*y**(1/3)-16 if y>.008856 else 903.3*y,1)
-# Palette keys are material groups. Individual districts override field, frame and focal colour.
+# Palette keys are material groups. Grey review: S1F, S7, S2 and L5 swap floor and wall; A4 and G1 walls lifted. Individual districts override field, frame and focal colour.
 palette={}
 for row in """PLAZA e6d5b2 744dac ffbd49
 CREW b5cfd2 365876 ff964d
@@ -32,17 +32,17 @@ NIGHT 39274d 8063b8 ffc96c
 RIDGE 585378 9987a7 f8af63
 WATER 17618a 3ebcc4 f6de9b
 S1 523271 e57350 ffda63
-S1F fdd893 b84853 86dada
-S2 f6bfa6 863e75 65fce3
+S1F b84853 fdd893 86dada
+S2 863e75 f6bfa6 65fce3
 S3 18404a bd5738 c1f734
 S4 9d6886 9478b0 f4aa69
 S5 29283b 95634f ffc06a
 S6 f5c858 00838b fd695e
-S7 86d4c3 2e788d ffe2a2
+S7 2e788d 86d4c3 ffe2a2
 S8 404273 9684c9 f97f56
 S9 65469c 1e8693 ffd65e
 SD d99764 74364a dcff81
-G1 a1dbea 30548a ff602e
+G1 a1dbea 5279b3 ff602e
 GX 5e347d d880c8 f5db47
 R1 5692a3 343e5b f7e773
 R2 7a3844 dd8054 89e8dc
@@ -52,14 +52,14 @@ L2 2b3759 886999 e6ff9a
 L3 d9ba71 6b3c6c 74ffec
 L4 ffdcb5 9b4964 36ae97
 DIN 53747f 7c9898 ffd587
-L5 48405c 899bb5 ffe06c
+L5 899bb5 48405c ffe06c
 L6 ebb999 824858 b22251
 SHOW 5e2878 dc4191 66ffe4
 A1 f6aabc 96376c 82fff0
 A2 374979 4eb8c4 fff4a1
 A3 e3c4f8 9f6dac ffd878
 A3S ae4b62 eb9a77 e0ff85
-A4 387568 744763 ffda6f
+A4 387568 a77a95 ffda6f
 HUSH 433c6e 658591 fbc19e
 PLAY fab06d 7c3683 a2ffce
 CAFE cce4a9 49736f f6aa53
@@ -104,16 +104,32 @@ for l in '012':
         shaft(l,'FL-'+k,[x,z,3.2,3])
         add(l,'stage',[x+(3.2 if k in ['SW','NW','NE'] else -3.2),z,3.2,3],.04,'WORK',k,False)
     for i,(x,z) in enumerate([(-28.6,13),(26.6,12),(-7.3,48),(23,48)]):shaft(l,'MEP'+str(i),[x,z,2,3],'riser')
-    for t,x,z,w,d in [('SE',22,0,13.5,11.5),('NW',-26,42,12,10)]:
+    # Pond stair. A protected south stair beside the baths shortens Canopy and Paper houses travel
+    # and discharges straight through the facade onto the south fire lane at Station.
+    shaft(l,'ST-P',[22,0,4.5,9],'stair')
+    add(l,'refuge',[22.45,9,3.6,2.4],.03,'CARE','ST-P',False)
+    exitpoint(l,'ST-P',24.25,10.3,2)
+    if l!='0':exitpoint(l,'ST-P west',21.25,4.5,1.2)
+    for t,x,z,w,d in [('SE',26.5,0,9,11.5),('NW',-26,42,12,10)]:
         key=('WC' if t=='SE' else 'REED')+l
         room(l,key,'Pond' if t=='SE' else 'Reed baths',[x,z,w,d],4,'CARE')
+        if t=='SE':
+            # Two rows in the narrower court: five stalls on the facade, two wet rooms behind a clear aisle.
+            # Wet room and changing place flank a 2.3 m central link from the open frontage to the stall aisle.
+            for i in range(5):add(l,'stall',[x+.3+i*1.38,z+.25,1.35,2.4],2.3,'CARE')
+            add(l,'stall',[x+.3,z+3.9,2.2,2.4],2.3,'CARE')
+            add(l,'change',[x+5,z+3.9,3.8,3.5],2.5,'CARE')
+            add(l,'stall',[x+.3,z+8.8,2.2,2.4],2.3,'CARE')
+            add(l,'basins',[x+5,z+8,4,.75],1,'CARE')
+            continue
         for i in range(7):add(l,'stall',[x+.3+min(i,5)*1.38+max(i-5,0)*2.25,z+.25,1.35 if i<5 else 2.2,2.4],2.3,'CARE')
         add(l,'basins',[x+.5,z+4.8,4,.75],1,'CARE')
         add(l,'change',[x+w-4,z+4,3.8,3.5],2.5,'CARE')
     add(l,'help',[-5.25,46,1.65,1.2],1.2,'S2','Reunion')
     for j,(x,z) in enumerate([(-18,13),(-18,41),(15,12.1),(13,43),(-24,35),(23,35),(-5,11.7),(10,9)]):
         add(l,'bench',[x-1.2,z,2.4,.62],.6,'PLAZA')
-    for x,z in [(-27.8,18),(-26.8,32),(25,24),(25,32),(-14,43),(12,46)]:
+    # Hover-cart bays sit in lee of lift cores, off the Rail to north-lift and checkout routes.
+    for x,z in [(-27.8,18),(-26.8,32),(25,24),(25,21.8),(-14,43),(12,46)]:
         add(l,'park',[x,z,2.4,1.8],.04,'CREW','2',False)
     for x,z,n in [(-14,15,'Spindle'),(14,15,'Sundial'),(0,44,'Seed')]:
         clearings.append([l,x,z,n])
@@ -213,7 +229,7 @@ add('2','mat',[-35,20,2.5,1.45],.07,'A3','Pogoform',False)
 for i in range(10):
     add('0','counter',[-35.2+2.4*i,3,.7,3],1.05,'S1',str(i+1))
     for j in range(2):add('0','queue',[-34.4+2.4*i,6+2.4*j,1.35,2.4],.035,'S1','',False)
-for x in (-35.4,-16):
+for x in (-35.4,-25.5):
     add('0','park',[x,.2,4.8,2.55],.05,'S1','12',False)
 add('0','locker',[8.2,.2,6,.55],2,'HELP','60')
 add('0','locker',[15,.2,3,.55],1.4,'HELP','12')
@@ -231,13 +247,15 @@ for x in (-34.7,-28.5):
 add('G','stageMass',[-39.95,74.4,19.9,7.55],.6,'L1')
 add('0','tank',[-39.85,20,3.75,16],4.6,'S3')
 add('0','screen',[-39.85,39.9,6.85,.35],5.4,'S3')
-for x in [-40,-28.15]:add('0','screen',[x,18,.15,24],5.4,'S3')
-add('0','screen',[-39.85,18,3.65,.24],5.4,'S3')
-add('0','screen',[-31.8,18,3.65,.24],5.4,'S3')
+for x in [-40,-28.15]:add('0','screen',[x,18.8,.15,23.2],5.4,'S3')
+# Sluice mouth set back 0.8 m: a 2.8 m cart band clears the freight lift and riser fronts.
+add('0','screen',[-39.85,18.8,3.65,.24],5.4,'S3')
+add('0','screen',[-31.8,18.8,3.65,.24],5.4,'S3')
 for i in range(2):
     for j in range(11):add('1','table',[-12.8+3*j,1+i*3.35,1.55,.9],.84,'DIN')
 for i in range(2):
-    for j in range(6):add('1','table',[-52+2*j,1.6+3*i,1.1,.84],.8,'CAFE')
+    # Café rows tightened 0.2 m per bay for a 1.9 m aisle to the ST-SW crew door; 1.26 m cross aisle with chairs pulled.
+    for j in range(6):add('1','table',[-52+1.8*j,1.3+3.3*i,1.1,.84],.8,'CAFE')
 add('1','prep',[-35.5,.4,13.3,10.6],1.7,'L4','Plant kitchen')
 add('1','prep',[-50.4,7.1,10,4.3],1.6,'CAFE','Free meals')
 for i in range(5):
@@ -247,6 +265,8 @@ for i,n in enumerate(['Ambient','Chill','Frozen']):add('0','prep',[-55,1+i*8,5,7
 for i in range(12):add('0','park',[-64.8+1.3*(i%6),2+3*(i//6),1.2,1.8],.05,'CREW','1',False)
 for i,n in enumerate(['Reject','Unpack','Inspection']):add('0','prep',[-64+i*6.6,57,5,4],1.8,'CREW',n)
 add('0','cage',[-57,66,13,16],8,'WORK','Aerial')
+# Passing bay at the drive-up to stock-control corner: 4.5 m clear beside the 1.8 m cart strip, so oncoming carts wait off the line.
+add('0','bay',[-61.6,37.6,4.5,5.6],.04,'CREW','Passing',False)
 add('0','compactor',[-69,63,3.4,8],3,'WORK')
 for i in range(6):add('1','locker',[-68+i*2.9,21,.72,8.8],2.1,'CREW',str(i))
 add('1','suite',[-50,20,7.8,10],3.1,'CARE','Showers')
@@ -267,19 +287,21 @@ for l in '012':
         if tag=='S' and l!='0':continue
         add(l,'lintel',[x,z,6,2.8],1,'RIDGE',tag,False,2.85 if tag=='S' else 3.15)
 # On the street the back of a shop becomes the edge of the next land.
-for l,k,b,p in [('0','screen',[-26,42,12,.25],'CARE'),('0','screen',[-4.1,60,.2,9],'S5'),
+for l,k,b,p in [('0','screen',[-25,42,11,.25],'CARE'),('0','screen',[-4.1,60,.2,9],'S5'),
                 ('0','screen',[15,59,.45,8],'R3'),('1','screen',[-31,24.8,6.6,.2],'NIGHT'),
                 ('1','screen',[26,34.9,9.5,.12],'SHOW'),('2','screen',[-26.1,21,.2,8],'A3'),
                 ('2','screen',[26,34.8,10,.2],'A1'),('2','screen',[-.2,1,.3,4.2],'A3S')]:
     add(l,k,b,4.7,p)
 
 add('G','palm',[-34.8,72,1.2,1.2],2.4,'L1')
+# Step-free Grin. A 1:13 house-side ramp to the 0.6 m stage and a lift-lobby refuge beside the descent.
+add('G','ramp',[-23.7,66.6,1.3,7.8],.6,'L1','Stage',False)
+add('G','refuge',[-27.6,56.4,3.6,2.4],.03,'CARE','GR',False)
 # Off-axis planted islands close the long diagonals, never across a lift mouth.
 for l in '012':
     for i,(x,z,w,d) in enumerate([(-22.6,19,3.6,2.4),(19,16,4.6,2.8),(-11,41.2,3,1.7),(11,39.75,3.4,2.7)]):
         add(l,'grove',[x+(int(l)-1)*.85,z,w,d],4.3,'S7' if i%2 else 'A4')
-    for x,z in [(-26,42),(22,0)]:
-        add(l,'screen',[x+4.5,z+7.15,3.1,.16],3,'CARE')
+    add(l,'screen',[-21.5,49.15,3.1,.16],3,'CARE')
 add('0','rock',[16,59,3.6,6],6.4,'RIDGE')
 add('0','play',[31,26,4,3.5],1.5,'S6')
 add('0','machine',[-16,71,4,2],1.8,'G1')
@@ -292,8 +314,10 @@ add('2','screen',[-27,30,.35,7.5],4.9,'A2')
 add('2','screen',[22,19,.3,3.5],4.2,'A1')
 # Real walls with interruptions into lift courts and exits.
 for l in '01':
-    for a,c in [(0,9),(16,31),(36,42),(43,52)]:
+    # Loop leaves a 2 m crew door into ST-SW so the free kitchen no longer walks round the sleep pods.
+    for a,c in ([(0,9)] if l=='0' else [(0,3.5),(5.5,9)])+[(16,31),(36,42),(43,52)]:
         add(l,'partition',[-40.15,a,.15,c-a],5.55,'RIDGE')
+exitpoint('1','ST-SW crew',-41,4.5,2)
 
 # Retain the three-level track. Widen the shelf, protect the south lane, relocate flight.
 train.SITE.update(Shelf=(40,62,0,55),Air=(55,71,-70,-54),Fire=(-40,40,-9,0),Drop=(-63,-40,-13,-6),Cage=(-57,-44,66,82))
