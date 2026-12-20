@@ -53,7 +53,26 @@ def kits():
             fixtures.append(dict(id=f'{z}/{code}', kind=spec[i+3], length=float(spec[i]),
                                  depth=depth, height=[2.1,1.6,1.8][i], growth=growth, faces=[]))
         result[z] = fixtures
+    # Art-rendered fixtures: displays that an art module draws, so plan.py emits no `run` solid
+    # and fittings.mjs never shelves them. They carry inventory faces (key and facing count only).
+    for fid,kind,length,depth,height,art in ART_FIXTURES:
+        z = fid.split('/')[0]
+        result.setdefault(z, []).append(dict(id=fid, kind=kind, length=length, depth=depth,
+                                             height=height, growth=0, faces=[], art=art))
     return result
+
+# id, kind, length, depth, height (m, envelope only) and the module that draws it. Zone PR has no room in
+# plan.py: Pantry Row stands on the Loop (level 1, x -26.2..-17.7, z 12.4..19.0), north of the Sky Canteen.
+ART_FIXTURES = [
+    ('PR/W', 'art-rendered Pantry Row', 8.5, 6.6, 2.1,
+     'art-products.mjs, art-snacks.mjs: level 1, x -26.2..-17.7, z 12.4..19.0 (coolers, snack gondolas, jam, Valve Mist, Spark Twist)'),
+    ('A1/J', 'art-rendered jewelry counter', 4.5, .9, 1.6,
+     'art-jewelry2.mjs, art-jewelry.mjs, art-sound.mjs: Opal Atelier east wall, level 2, x 39.1..40.0, z 28.9..33.4'),
+    ('S3/G', 'art-rendered goo display', 3.0, 1.0, 1.0,
+     'art-goo.mjs: Asphalt Jelly case in the pocket between S3/I and S3/E, x -29.9, z 27..32'),
+    ('A4/S', 'art-rendered SipZip tower', 1.0, 1.0, 2.6,
+     'art-products.mjs sipzip(): beside the Canyon Daypack, High Orchard trail wall, level 2, x 34.8, z 35.85'),
+]
 
 def save(data):
     (HERE/'stock.json').write_text(json.dumps(data, indent=1)+'\n', encoding='utf8')
@@ -145,7 +164,7 @@ def compile_plan():
                        rationale='Package work order follows the sale point.')
     for key,zone,note in [
             ('visit-pondpals','S7','Dock cameo. Still cases sell at L5 and L6.'),
-            ('visit-cradle','L6','Prism releases at the collector counter.'),
+            ('visit-cradle','A1','Calyx prisms sit in the Opal Atelier jewelry section with the Orbit wands.'),
             ('visit-deepglow','SD','Geode opening on the dig tray.'),
             ('visit-reelroom','A3S','Reel bin beside the small interiors.'),
             ('visit-seedgames','GX','Two garden games on the shared table.'),
@@ -389,7 +408,7 @@ def compile_plan():
     # Assign reversible demonstration props only where the kit would otherwise
     # be empty. None carries a product identity, count, price or research photo.
     for fid,f in runs.items():
-        if not f['faces']:
+        if not f['faces'] and not f.get('art'):
             for i in range(int(f['length']/.45)):
                 place(fid,f'demo/{fid}/{i}',240+450*i,750,420,(380,280,240))
 
@@ -399,6 +418,7 @@ def compile_plan():
             r['width_vs_240']='over' if width>240 else 'at' if width==240 else 'under'
     rename_rooms(rows)
     apply_decisions(rows)
+    relocate(rows,runs)
     reserve(records)
     verify(rows,runs)
     return rows,data
@@ -436,6 +456,84 @@ def apply_decisions(rows):
         if d['rationale_note']:
             r['rationale'] += ' '+d['rationale_note']
 
+# Stock rows whose display an art module already draws. Pantry Row and SipZip are found by their
+# art_status text in art-room-decisions.tsv; the rest are named here.
+ART_MOVES = {
+    'calyx-dawn': 'A1/J', 'calyx-tide': 'A1/J', 'calyx-dusk': 'A1/J',   # Calyx Crystal Cradle (Products #38-41 area, art-jewelry2.mjs)
+    'glass-grove-grove': 'A1/J',                                        # Glass Grove light tree (Products #111)
+    'plume-shard': 'A1/J',                                              # Plume Shard spinner (Products #38): Steven wants it with the Calyx and the wands
+    'asphalt-jelly': 'S3/G',                                            # Asphalt Jelly case (Products #155)
+}
+ART_SCHEDULE_NOTE = {
+    'PR/W': 'Pantry Row (art-rendered, art-products.mjs and art-snacks.mjs)',
+    'A1/J': 'Opal Atelier jewelry counter (art-rendered, art-jewelry2.mjs)',
+    'S3/G': 'Goo area Asphalt Jelly case (art-rendered, art-goo.mjs)',
+    'A4/S': 'High Orchard SipZip tower (art-rendered, art-products.mjs)',
+}
+
+def relocate(rows,runs):
+    """Apply the plan seat's geometry decisions after placement and the Art Room tags.
+
+    Placement above stays untouched, so every other face keeps its exact position.
+    - Retired stock rows (disposition retire) lose their face. The row and its capacity_units stay,
+      with facings, behind and reserve all 0 and fixture 'off floor'.
+    - Pantry Row rows, the three SipZip bottles and the ART_MOVES rows move to an art-rendered
+      fixture. The old face is dropped and a face holding only the key and facing count is added.
+    - Menu cards that became Pantry Row products (disposition shelf, facings 0) get one facing.
+    """
+    index = {(r['source'],r['key']):r for r in rows}
+    records = [r for r in rows if r['source']=='stock']
+
+    def drop(r):
+        old = r['fixture']
+        if old in runs:
+            runs[old]['faces'] = [p for p in runs[old]['faces'] if p['key']!='stock/'+r['key']]
+        return old
+
+    for r in records:
+        if r['disposition']=='retire':
+            drop(r)
+            r.update(fixture='off floor',center_mm='-',deck_mm='-',pitch_mm='-',depth_mm='-',
+                     facings=0,behind=0,reserve=0,pick='-')
+
+    moves = {}
+    for r in records:
+        if r['disposition']=='retire':
+            continue
+        if r['key'] in ART_MOVES:
+            moves[r['key']] = ART_MOVES[r['key']]
+        elif 'SipZip water bottle' in r['art_status']:
+            moves[r['key']] = 'A4/S'
+        elif 'Pantry Row' in r['art_status']:
+            moves[r['key']] = 'PR/W'
+    assert Counter(moves.values())=={'PR/W':48,'A1/J':5,'S3/G':1,'A4/S':3}, Counter(moves.values())
+
+    for r in records:
+        fid = moves.get(r['key'])
+        if not fid:
+            continue
+        k = r['key']
+        old = drop(r)
+        zone = fid.split('/')[0]
+        if r['disposition']=='shelf' and r['facings']==0 and r['reserve']>0:
+            # A menu card turned packaged product: one facing, the rest in reserve.
+            r.update(facings=1,reserve=r['reserve']-1,pick='front')
+        r.update(new_zone=zone,fixture=fid,center_mm='-',deck_mm='-',pitch_mm='-',depth_mm='-')
+        r['rationale'] += ' [Plan: '+ART_SCHEDULE_NOTE[fid]+'.]'
+        if fid=='A4/S':
+            r['rationale'] += ' [Second SipZip tower: Pantry Row east end, art-products.mjs.]'
+        runs[fid]['faces'].append(dict(key='stock/'+k,n=r['facings'],art=True))
+        # Work orders, reuse fronts and linked rows follow their stock row.
+        for o in rows:
+            if o is r or o['link']!='stock/'+k:
+                continue
+            o['new_zone'] = zone
+            for field in ('fixture','billboard_fixture'):
+                if o[field]==old:
+                    o[field] = fid
+            if o['fixture']==fid:
+                o.update(center_mm='-',deck_mm='-',depth_mm='-')
+
 def reserve(records):
     # Ten 5 m bays, three tiers per bay. Store one ID deep in each lane.
     # First nine bays carry the baseline. Leave the tenth clear for intake.
@@ -471,12 +569,15 @@ def reserve(records):
 
 def verify(rows,runs):
     records=[r for r in rows if r['source']=='stock']
-    assert all(r['facings']+r['behind']+r['reserve']==r['capacity_units'] for r in rows)
+    # Retired stock keeps its capacity_units (the 204 IDs / 690 units) with nothing placed.
+    live = [r for r in records if r['disposition']!='retire']
+    assert all(r['facings']+r['behind']+r['reserve']==(0 if r['disposition']=='retire' else r['capacity_units']) for r in rows)
     assert all((r['capacity_units']>0)==(r['source']=='stock') for r in rows)
     assert sum(r['capacity_units'] for r in records)==690
     assert {r['new_zone'] for r in records}=={f.split('/')[0] for f in runs}
-    assert all(r['fixture'] in runs for r in records)
-    assert Counter(r['disposition'] for r in records)=={'claim':11,'shelf':152,'menu':25,'retire':16}
+    assert all(r['fixture'] in runs for r in live)
+    assert all(r['fixture']=='off floor' for r in records if r['disposition']=='retire')
+    assert Counter(r['disposition'] for r in records)=={'claim':11,'shelf':165,'menu':14,'retire':14}
     assert sum(r['disposition']=='square portrait' for r in rows)==410
     assert sum(r['disposition']=='linked' for r in rows)==13
     assert Counter(r['art_status'] for r in rows if r['source']=='research')=={
@@ -485,7 +586,7 @@ def verify(rows,runs):
     faces=[p for f in runs.values() for p in f['faces']]
     assert len({p['key'] for p in faces})==len(faces)
     assert sum(p['key'].startswith('brief/') for p in faces)==100
-    assert {p['key'][6:] for p in faces if p['key'].startswith('stock/')}=={r['key'] for r in records}
+    assert {p['key'][6:] for p in faces if p['key'].startswith('stock/')}=={r['key'] for r in live}
     assert all(r['fixture'].startswith(r['new_zone']+'/') for r in rows if r['fixture']!='off floor')
     assert all(r['route_note']!='-' for r in rows if r['source']=='research')
     assert all(r['billboard_fixture']!='-' for r in rows if r['approved_art']!='-')
@@ -493,6 +594,8 @@ def verify(rows,runs):
     assert sum(p['n'] for p in faces)==sum(r['facings'] for r in records)
     # Independently check emitted geometry including blank growth boards.
     for f in runs.values():
+        if f.get('art'):
+            continue
         rectangles=[]
         for p in f['faces']:
             a,b = p['x']-p['w']/2,p['x']+p['w']/2
@@ -502,14 +605,16 @@ def verify(rows,runs):
             rectangles.append((a,b,c,e))
     assert len({p['x']//1.2 for p in runs['L6/W']['faces']})==7
     post = {r['product_id']:r for r in read('checkout.tsv') if r['product_id']}
-    for r in records:
+    for r in live:
         d = dimensions(r['whd_mm'])[2]
+        shelved = not runs[r['fixture']].get('art')
         if r['key'] in post:
             cell=post[r['key']]
-            assert d+r['behind']*int(cell['depth_step_mm'] or 0)+60<=r['depth_mm']
+            if shelved:
+                assert d+r['behind']*int(cell['depth_step_mm'] or 0)+60<=r['depth_mm']
             assert tuple(r[c] for c in NUMS)==tuple(int(cell[c+'_units']) for c in
                                                       ('visible','behind','reserve','current'))
-        elif r['facings']:
+        elif r['facings'] and shelved:
             lanes = (r['behind']+r['facings']-1)//r['facings']
             assert d+lanes*(d+30)+60<=r['depth_mm']
             assert r['reserve']>=1 or r['capacity_units']==1

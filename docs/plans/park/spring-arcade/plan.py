@@ -229,6 +229,10 @@ for l,k,n,b in [
 
 stock=json.loads((HERE/'stock.json').read_text())
 for k,runs in stock.items():
+    # Art-rendered fixtures (run['art'], merch.py ART_FIXTURES) hold inventory faces only. An art module draws the
+    # display, so no `run` solid is emitted and fittings.mjs never shelves it. Zone PR (Pantry Row) has no room here.
+    runs=[run for run in runs if not run.get('art')]
+    if not runs:continue
     R=rooms[k]; l=R['level']
     x,z,w,d=R['b']
     for i,run in enumerate(runs):
