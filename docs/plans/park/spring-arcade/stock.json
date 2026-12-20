@@ -9,424 +9,6 @@
    "growth": 0,
    "faces": [
     {
-     "key": "stock/cookies",
-     "x": 1.08,
-     "y": 1.2,
-     "w": 0.141,
-     "h": 0.176,
-     "d": 0.065,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/ribbons",
-     "x": 1.905,
-     "y": 1.2,
-     "w": 0.108,
-     "h": 0.197,
-     "d": 0.047,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/rings",
-     "x": 1.064,
-     "y": 0.84,
-     "w": 0.138,
-     "h": 0.204,
-     "d": 0.065,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/solar",
-     "x": 1.49,
-     "y": 1.2,
-     "w": 0.118,
-     "h": 0.185,
-     "d": 0.053,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/crisps",
-     "x": 0.832,
-     "y": 0.84,
-     "w": 0.142,
-     "h": 0.185,
-     "d": 0.065,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/wedges",
-     "x": 1.1,
-     "y": 0.5,
-     "w": 0.138,
-     "h": 0.204,
-     "d": 0.065,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/mints",
-     "x": 0.1275,
-     "y": 1.2,
-     "w": 0.133,
-     "h": 0.054,
-     "d": 0.082,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/moons",
-     "x": 0.9,
-     "y": 0.5,
-     "w": 0.138,
-     "h": 0.204,
-     "d": 0.065,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/petals",
-     "x": 3.058,
-     "y": 0.72,
-     "w": 0.2,
-     "h": 0.409,
-     "d": 0.096,
-     "n": 4,
-     "cols": 2,
-     "rows": 2
-    },
-    {
-     "key": "stock/coil",
-     "x": 2.85,
-     "y": 0.72,
-     "w": 0.2,
-     "h": 0.409,
-     "d": 0.096,
-     "n": 4,
-     "cols": 2,
-     "rows": 2
-    },
-    {
-     "key": "stock/stars",
-     "x": 2.642,
-     "y": 0.72,
-     "w": 0.2,
-     "h": 0.409,
-     "d": 0.096,
-     "n": 4,
-     "cols": 2,
-     "rows": 2
-    },
-    {
-     "key": "stock/car-wave-0",
-     "x": 4.219,
-     "y": 1.3,
-     "w": 0.175,
-     "h": 0.281,
-     "d": 0.175,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-wave-1",
-     "x": 4.0,
-     "y": 1.3,
-     "w": 0.175,
-     "h": 0.281,
-     "d": 0.175,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-wave-2",
-     "x": 3.781,
-     "y": 1.3,
-     "w": 0.175,
-     "h": 0.281,
-     "d": 0.175,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-can",
-     "x": 4.298,
-     "y": 1.03,
-     "w": 0.134,
-     "h": 0.222,
-     "d": 0.134,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-sip-0",
-     "x": 4.168,
-     "y": 1.03,
-     "w": 0.098,
-     "h": 0.171,
-     "d": 0.099,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-sip-1",
-     "x": 4.047,
-     "y": 1.03,
-     "w": 0.098,
-     "h": 0.171,
-     "d": 0.099,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-sip-2",
-     "x": 3.926,
-     "y": 1.03,
-     "w": 0.098,
-     "h": 0.171,
-     "d": 0.099,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-sip-3",
-     "x": 3.805,
-     "y": 1.03,
-     "w": 0.098,
-     "h": 0.171,
-     "d": 0.099,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-sip-4",
-     "x": 3.684,
-     "y": 1.03,
-     "w": 0.098,
-     "h": 0.171,
-     "d": 0.099,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-bloom-0",
-     "x": 4.276,
-     "y": 0.71,
-     "w": 0.147,
-     "h": 0.268,
-     "d": 0.147,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-bloom-1",
-     "x": 4.096,
-     "y": 0.71,
-     "w": 0.147,
-     "h": 0.268,
-     "d": 0.147,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-cap-0",
-     "x": 3.904,
-     "y": 0.71,
-     "w": 0.133,
-     "h": 0.267,
-     "d": 0.133,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-cap-1",
-     "x": 3.724,
-     "y": 0.71,
-     "w": 0.133,
-     "h": 0.267,
-     "d": 0.133,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-milk-0",
-     "x": 4.2685,
-     "y": 0.42,
-     "w": 0.154,
-     "h": 0.236,
-     "d": 0.154,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-milk-1",
-     "x": 4.0895,
-     "y": 0.42,
-     "w": 0.154,
-     "h": 0.236,
-     "d": 0.154,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-milk-2",
-     "x": 3.9105,
-     "y": 0.42,
-     "w": 0.154,
-     "h": 0.236,
-     "d": 0.154,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-milk-3",
-     "x": 3.7315,
-     "y": 0.42,
-     "w": 0.154,
-     "h": 0.236,
-     "d": 0.154,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-corn",
-     "x": 0.36,
-     "y": 0.84,
-     "w": 0.165,
-     "h": 0.244,
-     "d": 0.178,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-sun",
-     "x": 0.3425,
-     "y": 1.2,
-     "w": 0.13,
-     "h": 0.235,
-     "d": 0.133,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-curl",
-     "x": 0.596,
-     "y": 0.84,
-     "w": 0.202,
-     "h": 0.26,
-     "d": 0.203,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-puff",
-     "x": 0.845,
-     "y": 1.2,
-     "w": 0.232,
-     "h": 0.271,
-     "d": 0.166,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-zoom",
-     "x": 1.31,
-     "y": 1.2,
-     "w": 0.127,
-     "h": 0.29,
-     "d": 0.127,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-braid",
-     "x": 0.58,
-     "y": 1.2,
-     "w": 0.223,
-     "h": 0.344,
-     "d": 0.135,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-truffle",
-     "x": 2.185,
-     "y": 1.2,
-     "w": 0.351,
-     "h": 0.361,
-     "d": 0.054,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/express-spark",
-     "x": 1.7,
-     "y": 1.2,
-     "w": 0.202,
-     "h": 0.26,
-     "d": 0.203,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-prismelt",
-     "x": 5.669,
-     "y": 0.74,
-     "w": 0.143,
-     "h": 0.306,
-     "d": 0.073,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/car-ghost",
-     "x": 5.231,
-     "y": 0.74,
-     "w": 0.15,
-     "h": 0.293,
-     "d": 0.15,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
      "key": "sample/04",
      "x": 0.132,
      "y": 0.84,
@@ -931,17 +513,6 @@
      "rows": 1
     },
     {
-     "key": "stock/swamp-club",
-     "x": 4.08,
-     "y": 1.0,
-     "w": 1.56,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 3,
-     "cols": 3,
-     "rows": 1
-    },
-    {
      "key": "cast/chew",
      "x": 0.155,
      "y": 1.6,
@@ -1292,6 +863,22 @@
      "rows": 1
     }
    ]
+  },
+  {
+   "id": "S3/G",
+   "kind": "art-rendered goo display",
+   "length": 3.0,
+   "depth": 1.0,
+   "height": 1.0,
+   "growth": 0,
+   "faces": [
+    {
+     "key": "stock/asphalt-jelly",
+     "n": 3,
+     "art": true
+    }
+   ],
+   "art": "art-goo.mjs: Asphalt Jelly case in the pocket between S3/I and S3/E, x -29.9, z 27..32"
   }
  ],
  "S4": [
@@ -1399,17 +986,6 @@
      "d": 0.227,
      "n": 3,
      "cols": 3,
-     "rows": 1
-    },
-    {
-     "key": "stock/plume-shard",
-     "x": 1.416,
-     "y": 1.0,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
      "rows": 1
     },
     {
@@ -2389,17 +1965,6 @@
      "rows": 1
     },
     {
-     "key": "stock/asphalt-jelly",
-     "x": 0.997,
-     "y": 1.0,
-     "w": 0.96,
-     "h": 0.28,
-     "d": 0.03,
-     "n": 3,
-     "cols": 3,
-     "rows": 1
-    },
-    {
      "key": "cast/orbit_raver",
      "x": 0.612,
      "y": 1.3,
@@ -2531,17 +2096,6 @@
    "height": 2.1,
    "growth": 0,
    "faces": [
-    {
-     "key": "stock/sip-blue",
-     "x": 0.57,
-     "y": 1.0,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
     {
      "key": "stock/tide-rings",
      "x": 1.549,
@@ -3279,17 +2833,6 @@
    "growth": 0,
    "faces": [
     {
-     "key": "stock/sip-pink",
-     "x": 0.57,
-     "y": 1.0,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
-    {
      "key": "stock/tide-tide",
      "x": 1.47,
      "y": 1.0,
@@ -3541,17 +3084,6 @@
    "height": 1.8,
    "growth": 0,
    "faces": [
-    {
-     "key": "stock/sip-lime",
-     "x": 0.57,
-     "y": 1.0,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
     {
      "key": "cast/frostlung",
      "x": 1.235,
@@ -5609,17 +5141,6 @@
      "rows": 1
     },
     {
-     "key": "stock/tulip-turbo-seed-race",
-     "x": 0.88,
-     "y": 1.0,
-     "w": 0.96,
-     "h": 0.4,
-     "d": 0.16,
-     "n": 3,
-     "cols": 3,
-     "rows": 1
-    },
-    {
      "key": "atlas/070-05",
      "x": 1.56,
      "y": 1.0,
@@ -5782,19 +5303,7 @@
    "depth": 0.6,
    "height": 2.1,
    "growth": 0,
-   "faces": [
-    {
-     "key": "stock/loopwood-cycle",
-     "x": 0.57,
-     "y": 1.0,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    }
-   ]
+   "faces": []
   },
   {
    "id": "R1/I",
@@ -5892,17 +5401,6 @@
    "height": 2.1,
    "growth": 0,
    "faces": [
-    {
-     "key": "stock/loop-hauler",
-     "x": 0.55,
-     "y": 1.0,
-     "w": 0.99,
-     "h": 0.36,
-     "d": 0.24,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
     {
      "key": "atlas/192-01",
      "x": 1.27,
@@ -6122,17 +5620,6 @@
    "height": 2.1,
    "growth": 0,
    "faces": [
-    {
-     "key": "stock/gloss-garage",
-     "x": 0.42,
-     "y": 1.0,
-     "w": 0.72,
-     "h": 0.3,
-     "d": 0.04,
-     "n": 3,
-     "cols": 3,
-     "rows": 1
-    },
     {
      "key": "atlas/070-03",
      "x": 0.98,
@@ -6900,17 +6387,6 @@
    "growth": 0,
    "faces": [
     {
-     "key": "stock/patchbay",
-     "x": 0.43,
-     "y": 1.0,
-     "w": 0.75,
-     "h": 0.3,
-     "d": 0.12,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
-    {
      "key": "stock/rift-drums",
      "x": 1.41,
      "y": 1.0,
@@ -7386,127 +6862,6 @@
     {
      "key": "stock/ring-pearl",
      "x": 1.68,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/night-nutricoven-embercup",
-     "x": 1.98,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/night-wildcell-brightseed",
-     "x": 2.28,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/night-moonmilk-night-shakes",
-     "x": 2.58,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/night-icespore-nectar",
-     "x": 2.88,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/night-petalfast-kiosk",
-     "x": 3.18,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-bluebellion",
-     "x": 3.48,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-bluebellion-sugar",
-     "x": 3.78,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-rootkind",
-     "x": 4.08,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-fireroot",
-     "x": 4.38,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-citralore",
-     "x": 4.68,
-     "y": 0.9,
-     "w": 0.26,
-     "h": 0.33,
-     "d": 0.02,
-     "n": 0,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/spoon-sap-soil",
-     "x": 4.98,
      "y": 0.9,
      "w": 0.26,
      "h": 0.33,
@@ -9556,39 +8911,6 @@
      "n": 1,
      "cols": 1,
      "rows": 1
-    },
-    {
-     "key": "stock/calyx-dawn",
-     "x": 1.11,
-     "y": 1.2,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
-    {
-     "key": "stock/calyx-tide",
-     "x": 2.19,
-     "y": 1.2,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
-    {
-     "key": "stock/calyx-dusk",
-     "x": 0.57,
-     "y": 0.6,
-     "w": 1.03,
-     "h": 0.54,
-     "d": 0.45,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
     }
    ]
   }
@@ -9955,34 +9277,12 @@
      "rows": 1
     },
     {
-     "key": "stock/clink-club-chime-bracelet",
-     "x": 0.79,
-     "y": 1.0,
-     "w": 0.2,
-     "h": 0.2,
-     "d": 0.08,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
      "key": "stock/charmstorm-letter-studio",
      "x": 1.08,
      "y": 1.0,
      "w": 0.3,
      "h": 0.2,
      "d": 0.08,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/loopie-charm-stand",
-     "x": 1.42,
-     "y": 1.0,
-     "w": 0.3,
-     "h": 0.4,
-     "d": 0.2,
      "n": 1,
      "cols": 1,
      "rows": 1
@@ -10470,28 +9770,6 @@
    "growth": 0,
    "faces": [
     {
-     "key": "stock/daytide-scent-pair",
-     "x": 0.15,
-     "y": 1.0,
-     "w": 0.2,
-     "h": 0.12,
-     "d": 0.09,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/sewer-mermaid-valve-mist",
-     "x": 0.335,
-     "y": 1.0,
-     "w": 0.09,
-     "h": 0.16,
-     "d": 0.09,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
      "key": "stock/velvet-chainsaw-scent-trio",
      "x": 0.54,
      "y": 1.0,
@@ -10602,6 +9880,42 @@
      "rows": 1
     }
    ]
+  },
+  {
+   "id": "A1/J",
+   "kind": "art-rendered jewelry counter",
+   "length": 4.5,
+   "depth": 0.9,
+   "height": 1.6,
+   "growth": 0,
+   "faces": [
+    {
+     "key": "stock/calyx-dawn",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/calyx-tide",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/calyx-dusk",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/plume-shard",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/glass-grove-grove",
+     "n": 1,
+     "art": true
+    }
+   ],
+   "art": "art-jewelry2.mjs, art-jewelry.mjs, art-sound.mjs: Opal Atelier east wall, level 2, x 39.1..40.0, z 28.9..33.4"
   }
  ],
  "A2": [
@@ -12734,34 +12048,12 @@
      "rows": 1
     },
     {
-     "key": "stock/juanitos-furrow",
-     "x": 2.748,
-     "y": 1.0,
-     "w": 0.42,
-     "h": 0.3,
-     "d": 0.2,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
      "key": "stock/mudberry-garden-club-clay-letters",
      "x": 3.578,
      "y": 1.0,
      "w": 1.14,
      "h": 0.24,
      "d": 0.12,
-     "n": 3,
-     "cols": 3,
-     "rows": 1
-    },
-    {
-     "key": "stock/neat-and-green-flock-roller",
-     "x": 4.463,
-     "y": 1.0,
-     "w": 0.51,
-     "h": 0.4,
-     "d": 0.15,
      "n": 3,
      "cols": 3,
      "rows": 1
@@ -12784,17 +12076,6 @@
      "w": 0.4,
      "h": 0.12,
      "d": 0.4,
-     "n": 1,
-     "cols": 1,
-     "rows": 1
-    },
-    {
-     "key": "stock/glass-grove-grove",
-     "x": 0.225,
-     "y": 0.35,
-     "w": 0.35,
-     "h": 0.55,
-     "d": 0.35,
      "n": 1,
      "cols": 1,
      "rows": 1
@@ -13294,17 +12575,6 @@
      "rows": 1
     },
     {
-     "key": "stock/lunar-vine-grove",
-     "x": 3.158,
-     "y": 1.0,
-     "w": 0.63,
-     "h": 0.3,
-     "d": 0.3,
-     "n": 2,
-     "cols": 2,
-     "rows": 1
-    },
-    {
      "key": "stock/prana-pulse-grove",
      "x": 3.668,
      "y": 1.0,
@@ -13744,6 +13014,285 @@
      "rows": 1
     }
    ]
+  },
+  {
+   "id": "A4/S",
+   "kind": "art-rendered SipZip tower",
+   "length": 1.0,
+   "depth": 1.0,
+   "height": 2.6,
+   "growth": 0,
+   "faces": [
+    {
+     "key": "stock/sip-blue",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/sip-pink",
+     "n": 2,
+     "art": true
+    },
+    {
+     "key": "stock/sip-lime",
+     "n": 2,
+     "art": true
+    }
+   ],
+   "art": "art-products.mjs sipzip(): beside the Canyon Daypack, High Orchard trail wall, level 2, x 34.8, z 35.85"
+  }
+ ],
+ "PR": [
+  {
+   "id": "PR/W",
+   "kind": "art-rendered Pantry Row",
+   "length": 8.5,
+   "depth": 6.6,
+   "height": 2.1,
+   "growth": 0,
+   "faces": [
+    {
+     "key": "stock/cookies",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/ribbons",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/rings",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/solar",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/crisps",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/wedges",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/mints",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/moons",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/petals",
+     "n": 4,
+     "art": true
+    },
+    {
+     "key": "stock/coil",
+     "n": 4,
+     "art": true
+    },
+    {
+     "key": "stock/stars",
+     "n": 4,
+     "art": true
+    },
+    {
+     "key": "stock/car-wave-0",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-wave-1",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-wave-2",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-sip-0",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-sip-1",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-sip-2",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-sip-3",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-sip-4",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-bloom-0",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-bloom-1",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-cap-0",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-cap-1",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-milk-0",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-milk-1",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-milk-2",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-milk-3",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-corn",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-sun",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-curl",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-puff",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-zoom",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-braid",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-truffle",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/express-spark",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-prismelt",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/car-ghost",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/night-nutricoven-embercup",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/night-wildcell-brightseed",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/night-moonmilk-night-shakes",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/night-icespore-nectar",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/night-petalfast-kiosk",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-bluebellion",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-bluebellion-sugar",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-rootkind",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-fireroot",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-citralore",
+     "n": 1,
+     "art": true
+    },
+    {
+     "key": "stock/spoon-sap-soil",
+     "n": 1,
+     "art": true
+    }
+   ],
+   "art": "art-products.mjs, art-snacks.mjs: level 1, x -26.2..-17.7, z 12.4..19.0 (coolers, snack gondolas, jam, Valve Mist, Spark Twist)"
   }
  ]
 }
