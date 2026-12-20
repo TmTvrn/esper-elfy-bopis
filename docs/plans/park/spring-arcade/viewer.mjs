@@ -56,8 +56,76 @@ const views={
  'bohCrewKitchen':['Crew · kitchen','1',[-41.2,7.4,2.4],[-49,6.8,6.5],72,'The free kitchen from its south-east corner.'],
  'bohLocker':['Crew · lockers','1',[-57.5,7.7,30.3],[-57.5,7.2,21],66,'Down an aisle of the changing hall: locker rows, benches, showers at the far end.'],
  'bohBriefing':['Crew · team briefing','0',[-58,1.65,45.2],[-63.5,2.3,53.5],74,'Where the shift huddles before the floor: the room between clock-in and the stairs.'],
- 'bohClockIn':['Crew · clock in','0',[-76,1.75,30.6],[-66,2.6,36],74,'The crew entrance: the first place a shift starts.']
+ 'bohClockIn':['Crew · clock in','0',[-76,1.75,30.6],[-66,2.6,36],74,'The crew entrance: the first place a shift starts.'],
+ // Art Room review (issue #45): one camera per new display area, in walking order. Framed on room coordinates, with the lines of sight checked by screenshot.
+ // Seats still running (atelier, sound2, foodpolish, goo2, polish2) may move things, so re-aim the views named in applied/tour.md after they merge.
+ 'artPantryCoolers':["Pantry Row · chilled drinks",'1',[-19.4,7.65,14.6],[-23.2,7.2,12.7],66,"The back row of the new food court: bottled drinks, Petalwhip and the four-drink Prismmilk carriers."],
+ 'artPantryGondola':["Pantry Row · Chromabyte and jams",'1',[-26.0,7.65,13.5],[-23,7.4,15.3],70,"The front row from the west end, with the Chromabyte platform, the jam jars and the snack gondola."],
+ 'artPantryBay':["Pantry Row · cookies and mints",'1',[-21.5,7.65,17.9],[-24.5,7.1,16.4],70,"Quantum Cookies, Mintkind, Rootkind and the Sapstone broth sit together in the pantry bay."],
+ 'artPantrySnacks':["Pantry Row · Zoomchews and Void Snacks",'1',[-26.0,7.65,17.4],[-21.5,7.3,18.7],66,"The snack gondola across the lane, with the jaw-shaped candy rail, Void Snacks pouches and Thrum honey."],
+ 'artPantrySip':["Pantry Row · SipZip, Icespore, Daily Pour",'1',[-16.5,7.65,17.8],[-19.0,7.2,15.0],70,"The SipZip water bottle tower at the east end of the food court, next to the slush machine and the cup stand."],
+ 'artBurgerCourt':["Sky Canteen · burger place",'1',[-9,7.7,3.7],[-19,7.2,6.5],74,"The vegetarian burger place seen from the dining tables."],
+ 'artBurgerDessert':["Sky Canteen · Melt House and Jelly Milk",'1',[-15,7.65,5.4],[-18.8,7.4,3.9],58,"The dessert counter with its cone menu, next to the Jelly Milk cart."],
+ 'artSoundRoom':["Listening Room · Echo Mix and Echo Drums",'1',[-8,7.65,61.5],[-12,7.2,71],66,"Two hands-on demo stations: the palm mixer and the big drum pads."],
+ 'artSoundPod':["Listening Room · Pixel Pod",'1',[-16.2,7.65,74.2],[-16.4,7.2,77.3],60,"The pocket rhythm pod, built in the Taffy Circuit look as a comparison candidate."],
+ 'artCurioGrin':["Grin Theatre · Split Grins logo",'1',[-30,7.65,53.5],[-30,8.0,59.7],60,"The Split Grins sign over the theatre entrance, read from the Loop."],
+ 'artCastGrins':["Grin Theatre · Split Grins cast",'G',[-37.4,2.5,64.3],[-37.4,2.2,61.0],70,"The six retail character figures on their plum plinth in the south-west corner of the theatre."],
+ 'artCastLining':["Grin Theatre · Madam Lining",'G',[-36.6,2.5,65.6],[-37,2.0,68.4],62,"Madam Lining and her trinket cupboard in the cabinet 13 nook."],
+ 'artCastSniffle':["Agate Lagoon · Sniffle",'0',[-31,1.7,48.3],[-35,1.05,48.3],62,"Sniffle floating in her own little cabinet at the end of the Tideworks aisle."],
+ 'artGooQuiver':["Goo Sluice · Quiver Glop",'0',[-33.2,1.7,30.8],[-38.3,2.8,30.6],66,"The pink Quiver Glop peeks over the green tank between two goo falls."],
+ 'artGooNightsilk':["Goo Sluice · black goo",'0',[-33.5,1.7,22.5],[-28.6,0.9,26],60,"A glossy black goo trough runs beside the shelves, with a standing wave and steel crossing plates."],
+ 'artGooMondo':["Goo Sluice · Mondomold island",'0',[-34.0,1.7,31.5],[-30.4,1.3,36.2],66,"The Mondomold feature island at the north end of the sluice, with the black goo crest in front."],
+ 'artWorkshop':["Understone · Bolt Crew workshop",'0',[-1.8,1.7,58.6],[-3.4,1.0,64.5],62,"Seven demo tables of building toys under the Bolt Crew banner."],
+ 'artVehDirt':["Cycles · Dirt Angel",'0',[20.5,1.7,76.5],[17.3,1.0,74],70,"An alien rider on a hover dirt bike with pads in place of wheels."],
+ 'artVehCanyon':["Crawler Canyon · hover toys",'0',[29,1.7,72],[29,1,78.3],70,"Turbo Shift, Turbo Puff and the Radbug stunt buggy in a row."],
+ 'artVehGear':["Skiff Works · hover gear stage",'0',[33,1.7,57],[33,1.4,63.4],70,"A round demo stage for the hover gear, with the Cloud Racers behind."],
+ 'artAtelierCounter':["Opal Atelier · jewelry counter",'2',[37.6,13.7,31.2],[39.6,13.5,31.0],74,"The one jewelry counter: Glass Grove, Virelight and the Calyx crystal prisms."],
+ 'artAtelierPins':["Opal Atelier · Plume Shard and Calyx Orbit",'2',[35.7,13.7,35.4],[38.6,13.2,38.0],66,"The Plume Shard pin spinner and the Calyx Orbit demo with its reversible wand, beside the jewelry counter."],
+ 'artAtelierCharms':["Opal Atelier · charm row",'2',[27.2,13.7,30.1],[33,14.2,31.3],64,"Charmstorm Studio, Static Bloom and blinkcase along the charm row."],
+ 'artAtelierScent':["Opal Atelier · fragrance row",'2',[32.2,13.7,21.5],[32.2,13.9,25.5],65,"Bad Apple, Velvet Chainsaw and the other scent displays under the Bohemian Blends sign."],
+ 'artOrchardAtrium':["High Orchard · Stillgrove atrium",'2',[28,13.7,50.5],[31,14,40],66,"Looking down the atrium aisle to the stone wall, the Ravine Club panel and the hanging seed lanterns."],
+ 'artOrchardLamp':["High Orchard · Pulse Garden lamp",'2',[29.9,13.7,46.5],[27.9,13.5,45],74,"The lamp studio alcove with the tall beaded rhythm lamp."],
+ 'artOrchardTwinmoon':["High Orchard · Twinmoon Ridge and Turning Tree",'2',[27.7,13.7,41.5],[27.9,13.2,37.2],56,"The Twinmoon Ridge panel, the Fuzzwick camp pantry and the bonsai on its stone plinth."],
+ 'artOrchardTrail':["High Orchard · trail wall and SipZip",'2',[33,13.7,43.2],[34,13.2,36.8],62,"The Ravine Club pack wall, with a SipZip bottle tower beside the Canyon Daypack."],
+ 'artPlazaTerrace':["Attic plaza · Drifting Terrace",'2',[16.5,13.7,47.4],[10.0,14.2,50.2],62,"Three stone terraces climb to a twisted tree behind the ridge screen."],
+ 'artApronCart':["Dock apron · Stillgrove field cart",'0',[-85,1.7,55.5],[-88,1.0,58.5],55,"A full-size hover cart with the grove emblem, parked next to a Stack Shift forklift."],
+ 'artDockSweep':["Dock · SweepVolt station",'0',[-57,1.7,79.5],[-62.5,1.0,83.3],66,"The floor scrubber bay, sink and mop wall in the corner of the receiving hall."],
+ 'artCrewTea':["Crew kitchen · tea station",'1',[-47,7.65,15.2],[-52,7.2,15.2],62,"The rock-platform tea dispenser in the crew kitchen annex."],
+ 'artVeyr':["Guest lot · VEYR Scouts",'0',[-29.5,1.7,-27.8],[-32.5,1.2,-31.9],62,"Hover cars with big round eyes, parked nose-in along the lane."]
 }
+const artTour=['artPantryCoolers',
+ 'artPantryGondola',
+ 'artPantryBay',
+ 'artPantrySnacks',
+ 'artPantrySip',
+ 'artBurgerCourt',
+ 'artBurgerDessert',
+ 'artSoundRoom',
+ 'artSoundPod',
+ 'artCurioGrin',
+ 'artCastGrins',
+ 'artCastLining',
+ 'artCastSniffle',
+ 'artGooQuiver',
+ 'artGooNightsilk',
+ 'artGooMondo',
+ 'artWorkshop',
+ 'artVehDirt',
+ 'artVehCanyon',
+ 'artVehGear',
+ 'artAtelierCounter',
+ 'artAtelierPins',
+ 'artAtelierCharms',
+ 'artAtelierScent',
+ 'artOrchardAtrium',
+ 'artOrchardLamp',
+ 'artOrchardTwinmoon',
+ 'artOrchardTrail',
+ 'artPlazaTerrace',
+ 'artApronCart',
+ 'artDockSweep',
+ 'artCrewTea',
+ 'artVeyr']
 const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
@@ -120,7 +188,7 @@ function choose(id){
 }
 for(const [k,[name]] of Object.entries(views))$('goto').add(new Option(name,k))
 for(const k of Object.keys(views)){
- if((k.startsWith('room')&&!shortcuts[k])||k.startsWith('boh')||['TREE','Arrival','Clock'].includes(k))continue
+ if((k.startsWith('room')&&!shortcuts[k])||k.startsWith('boh')||k.startsWith('art')||['TREE','Arrival','Clock'].includes(k))continue
  const b=document.createElement('button')
  b.textContent=shortcuts[k]|| (k.startsWith('deck')?levels[k.slice(4)]:k);b.dataset.id=k
  b.onclick=()=>choose(k)
@@ -132,6 +200,17 @@ for(const k of Object.keys(views)){
  let at=-1
  b.onclick=()=>{at=(at+1)%bohTour.length;choose(bohTour[at])}
  $('tours').append(b)
+}
+// Art Room tour: the arrows step through every view in artTour, starting from the current one if it is on the list.
+{
+ const step=d=>{
+   const i=artTour.indexOf(selected),n=artTour.length
+   choose(artTour[i<0?(d>0?0:n-1):(i+d+n)%n])
+ }
+ const b=document.createElement('button');b.textContent='Art Room ▸';b.title='Step through every new Art Room display in walking order'
+ const p=document.createElement('button');p.textContent='◂';p.title='Previous Art Room view'
+ b.onclick=()=>step(1);p.onclick=()=>step(-1)
+ $('tours').append(p,b)
 }
 $('sit').onclick=()=>{
  if(seated){
