@@ -1,0 +1,158 @@
+source	key	name	zone	fixture	old_disposition	new_disposition	old_art_status	new_art_status	rationale_appended
+stock	cookies	Quantum Cookies	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	ribbons	Licoria	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	rings	Void Snacks · Rings	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	solar	Solarchew	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	crisps	Chromabyte	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	wedges	Void Snacks · Wedges	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	mints	Mintkind	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	moons	Void Snacks · Crescents	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	petals	Sunpogo · Petals	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	coil	Sunpogo · Coil	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	stars	Sunpogo · Stars	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-wave-0	Tideglass Still	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-wave-1	Tideglass Ripple	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-wave-2	Tideglass Surge	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-can	Sporesip Sun	S1	S1/W	shelf	retire	-	retired · Products #67-68 (Sporesip can; vials replace it) · Pantry Row (pending plan seat)	yes
+stock	car-sip-0	Sporesip Blush	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-sip-1	Sporesip Dusk	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-sip-2	Sporesip Zest	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-sip-3	Sporesip Flare	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-sip-4	Sporesip Leaf	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-bloom-0	Bloom Tonic Bud	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-bloom-1	Bloom Tonic Blush	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-cap-0	Cap Fizz Honey	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-cap-1	Cap Fizz Spice	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-milk-0	Prismmilk Cascade	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-milk-1	Prismmilk Twilight	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-milk-2	Prismmilk Sunspark	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-milk-3	Prismmilk Gleam	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-corn	Star Popcorn	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-sun	Sunspill	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-curl	Curlcrop	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-puff	Chimepuff	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-zoom	Zoomchews	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-braid	Sunbraid	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-truffle	Sweet Mycelia	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	express-spark	Sparktwist	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-prismelt	Prismelt	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	car-ghost	Ghost Cream	S1	S1/W	shelf	shelf	-	Pantry Row (pending plan seat)	yes
+stock	sip-blue	Cobalt Straw	S7	S7/W	shelf	shelf	-	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	yes
+stock	sip-pink	Fuchsia Sip	S7	S7/I	shelf	shelf	-	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	yes
+stock	sip-lime	Lime Loop	S7	S7/E	shelf	shelf	-	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	yes
+stock	loop-hauler	Loop Hauler	R2	R2/W	shelf	retire	-	retired · Studio #132, Vehicles #53-54	yes
+stock	loopwood-cycle	Loopwood Cycle	R1	R1/W	shelf	retire	-	retired · Products #132	yes
+stock	gloss-garage	Glide Shells	R3	R3/W	shelf	retire	-	retired · Studio #144, Vehicles #22 (Glide Shells)	yes
+stock	relax-ripple	Stillgrove Ripple	A4	A4/E	shelf	retire	-	retired · Studio #55 (name match)	yes
+stock	juanitos-furrow	Furrow	A4	A4/W	shelf	retire	-	retired · Studio #53, Products #115	yes
+stock	neat-and-green-flock-roller	Flock Roller	A4	A4/W	shelf	retire	-	retired · Studio #59	yes
+stock	tulip-turbo-seed-race	Bloom Turbo	GX	GX/W	shelf	retire	-	retired · Studio #35, Vehicles #24 (Bloom Turbo)	yes
+stock	lunar-vine-grove	Lunar Vine • Trellis kit	A4	A4/I	shelf	retire	-	retired · Products #117-118	yes
+stock	daytide-scent-pair	Daytide • Twin scents	A1	A1/E	shelf	retire	-	retired · Studio #42	yes
+stock	sewer-mermaid-valve-mist	Drainlight	A1	A1/E	shelf	retire	-	retired · Studio #47 (Drainlight)	yes
+stock	clink-club-chime-bracelet	Clink Club Chime Bracelet	A1	A1/W	shelf	retire	-	retired · Studio #125 (name match)	yes
+stock	loopie-charm-stand	Loopie Charm Stand	A1	A1/W	shelf	retire	-	retired · Studio #38	yes
+stock	swamp-club	Swamp Club	S3	S3/W	shelf	retire	-	retired · Studio #36	yes
+stock	patchbay	Patchbay	L2	L2/E	shelf	retire	-	retired · Studio #111 (name match)	yes
+stock	foamline	Foamline	S6	S6/W	shelf	retire	-	retired · Studio #82, #134 (name match)	yes
+stock	melt-cloud	Melt Cup Cloud	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	melt-vanilla	Melt Cup Vanilla	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	melt-berry	Melt Cup Berry	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	ring-mint	Ring Cup Mint	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	ring-cobalt	Ring Cup Cobalt	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	ring-pearl	Ring Cup Pearl	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	night-nutricoven-embercup	Embercup Cocoa	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	night-wildcell-brightseed	Brightseed Drops	L4	L4/W	menu	menu	-	Pantry Row hold (pending plan seat)	yes
+stock	night-moonmilk-night-shakes	Moonmilk Night Shake	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	night-icespore-nectar	Icespore Slush	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	night-petalfast-kiosk	Petalwhip Mousse	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-bluebellion	Bluebellion Night Jam	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-bluebellion-sugar	Bluebellion Storm Sugar	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-rootkind	Rootkind Curl Dip	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-fireroot	Fireroot Fire Ribbons	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-citralore	Citralore Loop Peel	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	spoon-sap-soil	Sapstone Amber Steep	L4	L4/W	menu	menu	-	Pantry Row (pending plan seat)	yes
+stock	riot-house	House Stack	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-double	Crunch Double	L4	L4/W	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-fries	Twist Fries	L4	L4/I	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-loaded	Loaded Twists	L4	L4/I	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-cloud	Cloud Fizz	L4	L4/I	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-pop	Blue Pop	L4	L4/I	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-jelly	Jelly Milk	L4	L4/E	menu	menu	-	burger place (stays at L4)	yes
+stock	riot-heart	Jelly Pudding	L4	L4/E	menu	menu	-	burger place (stays at L4)	yes
+master	chatgpt/curio-bar/03-seed-race.png	Bloom Turbo	A4	off floor	design file	retire	-	retired · Studio #35 Bloom Turbo	
+master	chatgpt/curio-bar/04-swamp-club.png	Swamp Club	S3	off floor	design file	retire	-	retired · Studio #36 Swamp Club	
+master	chatgpt/curio-bar/06-loopie.png	Loopie	A1	off floor	design file	retire	-	retired · Studio #38 Loopie	
+master	chatgpt/curio-cabinet/01-daytide.png	Daytide	A1	off floor	design file	retire	-	retired · Studio #42 Daytide	
+master	chatgpt/curio-cabinet/06-valve-mist.png	Drainlight	A1	off floor	design file	retire	-	retired · Studio #47 Drainlight	
+master	chatgpt/plant-toys/01-furrow.png	Furrow	A4	off floor	design file	retire	-	retired · Studio #53 Furrow	
+master	chatgpt/plant-toys/03-ripple.png	Ripple	A4	off floor	design file	retire	-	retired · Studio #55 Ripple	
+master	chatgpt/plant-toys/07-flock-roller.png	Flock Roller	A4	off floor	design file	retire	-	retired · Studio #59 Flock Roller	
+master	chatgpt/plant-toys/08-field-cart.png	Field Cart	A4	off floor	design file	retire	-	retired · Studio #60 Field Cart	
+master	chatgpt/tasting-toys/02-bluebellion.png	Bluebellion	L4	off floor	design file	retire	-	retired · Studio #70 Bluebellion	
+master	chatgpt/tasting-toys/03-citralore.png	Citralore	L4	off floor	design file	retire	-	retired · Studio #71 Citralore	
+master	chatgpt/tasting-toys/04-fireroot.png	Fireroot	L4	off floor	design file	retire	-	retired · Studio #72 Fireroot	
+master	chatgpt/tasting-toys/05-rootkind.png	Rootkind	L4	off floor	design file	retire	-	retired · Studio #73 Rootkind	
+master	chatgpt/under-the-lens/07-fuzzy-theory-orange-blue-flock.png	Fuzzy Theory Orange Blue Flock	S6	off floor	design file	retire	-	retired · Studio #81 Fuzzy Theory Orange Blue Flock	
+master	chatgpt/under-the-lens/08-foamline-packed-beads.png	Foamline Packed Beads	S6	off floor	design file	retire	-	retired · Studio #82 Foamline Packed Beads	
+master	chatgpt/under-the-lens/10-melt-house-red-lacquer.png	Melt House Red Lacquer	L4	off floor	design file	retire	-	retired · Studio #84 Melt House Red Lacquer	
+master	chatgpt/utility-toys/02-brightseed.png	Brightseed	L4	off floor	design file	retire	-	retired · Studio #87 Brightseed	
+master	nb3/market/05-chromabyte-tricolor.png	Chromabyte Tricolor	S1	off floor	design file	retire	-	retired · Studio #98 Chromabyte Tricolor	
+master	nb3/market/06-chromabyte-arcade.jpg	Chromabyte Arcade	S1	off floor	design file	retire	-	retired · Studio #99 Chromabyte Arcade	
+master	nb3/market/10-quantum-fugitive.jpg	Quantum Fugitive	S1	off floor	design file	retire	-	retired · Studio #103 Quantum Fugitive	
+master	nb3/market/11-prismmilk-flight.png	Prismmilk Flight	S1	off floor	design file	retire	-	retired · Studio #104 Prismmilk Flight	
+master	nb3/moon-garden/02-aster-duet.jpg	Aster Duet	L2	off floor	design file	retire	-	retired · Studio #108 Aster Duet	
+master	nb3/moon-garden/03-pellune-writes-a-note.jpg	Pellune Writes A Note	S2	off floor	design file	retire	-	retired · Studio #109 Pellune Writes A Note	
+master	nb3/moon-garden/04-night-bloom-orrery.jpg	Night Bloom Orrery	A3	off floor	design file	retire	-	retired · Studio #110 Night Bloom Orrery	
+master	nb3/moon-garden/05-patchbay-synth.jpg	Patchbay Synth	L2	off floor	design file	retire	-	retired · Studio #111 Patchbay Synth	
+master	nb3/moon-garden/06-bend-the-beat.jpg	Bend The Beat	L2	off floor	design file	retire	-	retired · Studio #112 Bend The Beat	
+master	nb3/moon-garden/08-glass-grove.jpg	Glass Grove	A4	off floor	design file	retire	-	retired · Studio #114 Glass Grove	
+master	nb3/moon-garden/10-wildflower-frequency.jpg	Wildflower Frequency	L2	off floor	design file	retire	-	retired · Studio #116 Wildflower Frequency	
+master	nb3/moon-garden/15-garden-eden.jpg	Garden Eden	A4	off floor	design file	retire	-	retired · Studio #121 Garden Eden	
+master	nb3/moon-garden/18-aster-ensemble.jpg	Aster Ensemble	L2	off floor	design file	retire	-	retired · Studio #124 Aster Ensemble	
+master	nb3/moon-garden/19-clink-club.jpg	Clink Club	A1	off floor	design file	retire	-	retired · Studio #125 Clink Club	
+master	nb3/moon-garden/20-two-phases.jpg	Two Phases	G1	off floor	design file	retire	-	retired · Studio #126 Two Phases	
+master	nb3/playsets/05-loop-hauler.jpg	Loop Hauler	R2	off floor	design file	retire	-	retired · Studio #132 Loop Hauler	
+master	nb3/playsets/07-foamline-roll-track.jpg	Foamline Roll Track	S6	off floor	design file	retire	-	retired · Studio #134 Foamline Roll Track	
+master	nb3/playsets/09-turbo-puff.png	Turbo Puff	R2	off floor	design file	retire	-	retired · Studio #136 Turbo Puff	
+master	nb3/playsets/13-cut-and-grade.png	Cut And Grade	S8	off floor	design file	retire	-	retired · Studio #140 Cut And Grade	
+master	nb3/playsets/16-radbug.png	Radbug	R2	off floor	design file	retire	-	retired · Studio #143 Radbug	
+master	nb3/playsets/17-glide-shells.png	Glide Shells	R3	off floor	design file	retire	-	retired · Studio #144 Glide Shells	
+master	nb3/soft-toys/14-fuzzy-theory.png	Fuzzy Theory	S6	off floor	design file	retire	-	retired · Studio #147 Fuzzy Theory	
+master	nb3/soft-toys/16-fuzzy-knot.png	Fuzzy Knot	S6	off floor	design file	retire	-	retired · Studio #149 Fuzzy Knot	
+master	nb3/toy-print/01-mab-stage.jpg	Mab Stage	L1	off floor	design file	retire	-	retired · Studio #1 Mab Stage	
+master	nb3/toy-print/20-cabinet-stage.jpg	Cabinet Stage	L1	off floor	design file	retire	-	retired · Studio #20 Cabinet Stage	
+vendor	gear/clink-club-chime-bracelet	clink club chime bracelet	A1	off floor	design file	retire	-	retired · follows retired stock row clink-club-chime-bracelet	
+vendor	gear/neat-and-green-flock-roller	neat and green flock roller	A4	off floor	design file	retire	-	retired · follows retired stock row neat-and-green-flock-roller	
+vendor	gear/ponderosa-trail-ride	ponderosa trail ride	R1	off floor	design file	retire	-	retired · Products #132 (Loopwood trail cycle)	
+vendor	retail/daytide-scent-pair	daytide scent pair	A1	off floor	design file	retire	-	retired · follows retired stock row daytide-scent-pair	
+vendor	retail/lunar-vine-grove	lunar vine grove	A4	off floor	design file	retire	-	retired · follows retired stock row lunar-vine-grove	
+vendor	retail/sewer-mermaid-valve-mist	sewer mermaid valve mist	A1	off floor	design file	retire	-	retired · follows retired stock row sewer-mermaid-valve-mist	
+vendor	retail/tulip-turbo-seed-race	tulip turbo seed race	GX	off floor	design file	retire	-	retired · follows retired stock row tulip-turbo-seed-race	
+vendor	toys/juanitos-furrow	juanitos furrow	A4	off floor	design file	retire	-	retired · follows retired stock row juanitos-furrow	
+vendor	toys/loopie-charm-stand	loopie charm stand	A1	off floor	design file	retire	-	retired · follows retired stock row loopie-charm-stand	
+vendor	toys/relax-ripple	relax ripple	A4	off floor	design file	retire	-	retired · follows retired stock row relax-ripple	
+pack art	bluebellion/bluebellion-spread.png	bluebellion-spread	L4	off floor	design file	retire	-	retired · Products #5 Bluebellion Spread	
+pack art	chromabyte/chromabyte-pack.png	chromabyte-pack	S1	off floor	design file	retire	-	retired · Products #8 Chromabyte Pack	
+pack art	citralore/citralore-pack.png	citralore-pack	L4	off floor	design file	retire	-	retired · Products #10 Citralore Pack	
+pack art	forest-gut/forest-gut-logo.png	forest-gut-logo	S1	off floor	design file	retire	-	retired · Products #108	
+pack art	hanson/hanson-logo.png	hanson-logo	A4	off floor	design file	retire	-	retired · Products #114	
+pack art	juanitos/juanitos-logo.png	juanitos-logo	A4	off floor	design file	retire	-	retired · Products #116	
+pack art	licoria/licoria-pack.png	licoria-pack	S1	off floor	design file	retire	-	retired · Products #22 Licoria Pack	
+pack art	lunar-vine/lunar-vine-stall.png	lunar-vine-stall	A4	off floor	design file	retire	-	retired · Products #118	
+pack art	mintkind/mintkind-pack.png	mintkind-pack	S1	off floor	design file	retire	-	retired · Products #26 Mintkind Pack	
+pack art	mycobucha/mycobucha-pack.png	mycobucha-pack	S1	off floor	design file	retire	-	retired · Products #32 Mycobucha Pack	
+pack art	petalfast/petalfast-pack.png	petalfast-pack	L4	off floor	design file	retire	-	retired · Products #37 Petalfast Pack	
+pack art	plume-shard/plume-shard-pack.png	plume-shard-pack	S5	off floor	design file	retire	-	retired · Products #41 Plume Shard Pack	
+pack art	ponderosa-bike-works/ponderosa-bike-works-scene.png	ponderosa-bike-works-scene	R1	off floor	design file	retire	-	retired · Products #133	
+pack art	prismmilk/prismmilk-line.png	prismmilk-line	S1	off floor	design file	retire	-	retired · Products #43 Prismmilk Line	
+pack art	rare-candy/rare-candy-jar.png	rare-candy-jar	S1	off floor	design file	retire	-	retired · Products #49 Rare Candy Jar	
+pack art	red-mill/red-mill-logo.png	red-mill-logo	L4	off floor	design file	retire	-	retired · Products #51 Red Mill Logo	
+pack art	red-mill/red-mill-scene.png	red-mill-scene	L4	off floor	design file	retire	-	retired · Products #52 Red Mill Scene	
+pack art	sap-soil/sap-soil-pack.png	sap-soil-pack	L4	off floor	design file	retire	-	retired · Products #56 Sap Soil Pack	
+pack art	secret-menu/secret-menu-logo.png	secret-menu-logo	L4	off floor	design file	retire	-	retired · Products #57 Secret Menu Logo	
+pack art	solarchew/solarchew-pack.png	solarchew-pack	S1	off floor	design file	retire	-	retired · Products #66 Solarchew Pack	
+pack art	spartan/spartan-logo.png	spartan-logo	A4	off floor	design file	retire	-	retired · Products #140	
+pack art	sporesip/sporesip-can.png	sporesip-can	S1	off floor	design file	retire	-	retired · Products #68 Sporesip Can	
+pack art	sporesip/sporesip-flight.png	sporesip-flight	S1	off floor	design file	retire	-	retired · Products #69 Sporesip Flight	
+pack art	virelight/virelight-sign.png	virelight-sign	A1	off floor	design file	retire	-	retired · Products #147	
