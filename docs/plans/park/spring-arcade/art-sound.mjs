@@ -403,7 +403,7 @@ export default function build(){
  // =====================================================================================================
  // OPAL ATELIER JEWELRY SECTION (A1, level 2). Floor y 12.08, east aisle, facing west. Moved from Understone (3.0, 0, 61.0).
  // =====================================================================================================
- group('sound0')
+ group('sound2')   // Calyx Orbit now in the Opal Atelier, level 2
 
  // ---- Calyx Orbit (Studio #107): six cupped ivory petals round a moonstone held by copper claws, a copper turn-ring on rollers
  // with one bright satellite, a plum base on three feet, and the reversible wand in a felt cradle at the near edge:

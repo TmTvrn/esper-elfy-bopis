@@ -17,7 +17,7 @@ const WAYS=[
 ]
 export default function build(){
  const {put,sign,group}=ctx
- group('jewelry1')
+ group('jewelry2')   // spinner now stands in the Opal Atelier, level 2
  const Y0=12.08                              // level 2 floor finish
  const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
  const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)

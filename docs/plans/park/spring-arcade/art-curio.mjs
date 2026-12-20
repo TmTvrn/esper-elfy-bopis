@@ -20,7 +20,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
-const GROUP='curio1'
+let GROUP='curio2'   // Opal Atelier content is level 2; the Goo Sluice block switches to curio0 and the Grin logo to curio1 (viewer deck cut uses the suffix)
 
 // ---- canvas plates: cached multi-colour lettering, drawn on transparent canvases -------------------------------------
 const mats=new Map()
@@ -542,6 +542,7 @@ export default function build(){
 
  // ======================================================================================================================
  // GOO SLUICE: Mondomold feature island (#62), now in the west outfall room of the Sluice (art-goo2 moved it)
+ GROUP='curio0';ctx.group(GROUP)
  // ======================================================================================================================
  // Moved from (-30.4, 36.2) because that spot clipped the Nightsilk pool plinth, the Mutation Station display and the Goo Crew stand,
  // and sat in the walk to the Agate Lagoon door. It now stands on the west wall of the outfall room, facing east, at 0.8 scale:
@@ -587,6 +588,7 @@ export default function build(){
 
  // ======================================================================================================================
  // GRIN THEATRE: Split Grins Glow Fangs mascot logo (#78) on the entrance header above the name sign
+ GROUP='curio1';ctx.group(GROUP)
  // ======================================================================================================================
  {
   const f=frame(-30,0,59.7,SOUTH),Y=8.1
