@@ -103,8 +103,10 @@ export function site(){
  group('Site')
  // The ground plates are cut round the freight basin and its entrance channel so the water at y -0.6 shows;
  // the basin floor sits 1.5 m below the surface (basin.mjs draws the quay).
- const basinCut=[[-150,80,36,32],[-125,112,9,27]]
- const plate=(x0,x1,z0,z1,y,h,c)=>{for(const [x,z,w,d] of cutRects([[x0,z0,x1-x0,z1-z0]],basinCut))box(x+w/2,y,z+d/2,w,h,d,c)}
+ const [bx0,bx1,bz0,bz1]=D.site.Basin, basinCut=[[bx0,bz0,bx1-bx0,bz1-bz0],[-125,bz1,9,27]]   // basin (D.site.Basin) plus its entrance channel
+  // Under the Station the ground plates are cut away too (the Station slab covers them), so the Underway is a real room, not a slot in the rock.
+ const hole=basinCut.concat(cutRects([[-40,0,80,82],[-70,0,30,84]],D.holes['0']))
+ const plate=(x0,x1,z0,z1,y,h,c)=>{for(const [x,z,w,d] of cutRects([[x0,z0,x1-x0,z1-z0]],hole))box(x+w/2,y,z+d/2,w,h,d,c)}
  plate(-260,260,-250,250,-1.8,1,'#276275')
  plate(-166.5,136.5,-85,143,-.75,1.2,'#377573')
  plate(-152,108,-62,98,-.32,.44,'#559386')
@@ -138,6 +140,7 @@ export function site(){
     if(i<42&&-137+i*2.3>-112)plant(-137+i*2.3,0,88+sin(i)*2,2+.7*cos(i),i%2)
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
+    if(k==='Basin')continue // open water, not paving
     const y=k==='Bridge'?6:k==='Shelf'?-.12:0
     pad([x,z,X-x,Z-z],y-.24,.23,/Coral|Moon|Dock|Bridge|Walk|Veranda/.test(k)?'#dcad8a':k==='Shelf'?'#967c99':'#4c506c')
     if(['Moon','Coral','Dock'].includes(k)){
@@ -290,7 +293,7 @@ export function structure(){
          for(let b of [[-40,18,3,24],[-31,18,3,24],[-37,18,6,2],[-37,36,6,6]])pad(b,5.4,.18,edge)
        }else if(k==='A4'){
          for(const b of [[26,35,9.5,2],[26,47,9.5,5],[33,37,2.5,10]])pad(b,y+r.h,.19,edge)
-       }else if(k==='DOCK')pad([x,z,w,7.5],y+r.h,.19,edge)   // the hangar hall carries its own roof (dockHall)
+       }else if(k==='DOCK')pad([x,z,w,63.5-z],y+r.h,.19,edge)   // the hangar hall carries its own roof (dockHall)
        else pad(r.b,y+r.h,.19,edge)
        group('shell'+l)
     }
@@ -438,7 +441,7 @@ function underBase(){
  }
  // Soffit and ribs hide in the plan cutaway with the other lids.
  group('lidB')
- for(const [x,z,w,d] of D.floors.B)pad([x,z,w,d],top-.2,.2,'#7f9d99',true)
+ for(const [x,z,w,d] of D.floors.B)pad([x,z,w,d],top-.2,.2,'#6d8a88',true)
  const ribs=(axis,from,to,x0,x1,skip)=>{
    // axis 'x': the corridor runs along x and spans z x0..x1; axis 'z': runs along z and spans x x0..x1.
    const half=(x1-x0)/2, centre=(x0+x1)/2, ys=top-1.95, R=(half*half+1.6*1.6)/(2*1.6), cy=ys-Math.sqrt(R*R-half*half)
@@ -448,7 +451,7 @@ function underBase(){
      for(const side of [-1,1])for(let k=0;k<K;k++){
        const u0=half*k/K,u1=half*(k+1)/K,um=(u0+u1)/2
        const yc=cy+Math.sqrt(R*R-um*um), h=top-.2-yc, uc=centre+side*um
-       if(axis==='x')box(p,yc+h/2,uc,.34,h,u1-u0,'#cfdccf',0,0,0,true);else box(uc,yc+h/2,p,u1-u0,h,.34,'#cfdccf',0,0,0,true)
+       if(axis==='x')box(p,yc+h/2,uc,.34,h,u1-u0,'#a9bdb4',0,0,0,true);else box(uc,yc+h/2,p,u1-u0,h,.34,'#a9bdb4',0,0,0,true)
      }
      // Pilaster to the floor where there is a wall, a short corbel where the side is open.
      for(const side of [-1,1]){
@@ -460,13 +463,13 @@ function underBase(){
    }
  }
  // Straight runs only; the junction squares stay flat so the cross routes open cleanly.
- ribs('x',-33,32,11,18,[])
- ribs('x',-33,32,47,55,[[8,14]])
+ ribs('x',-33,32,9,18,[])
+ ribs('x',-33,32,47,57,[[8,14]])
  ribs('z',20,45,-48,-38,[])
- ribs('z',57.5,80,8,14,[])
+ ribs('z',60.5,80,8,14,[])
  ribs('z',1.5,9,-40,-34,[]);ribs('z',1.5,9,34,40,[])
  // Cove strips at the spring: a soft wash up the vault, the corridor's own light (§12).
- for(const [x,z,w,d,ax] of [[-37,11,76,7,'x'],[-37,47,76,8,'x'],[-48,20,10,24,'z'],[8,57,6,23,'z']])for(const s of [0,1]){
+ for(const [x,z,w,d,ax] of [[-37,9,76,9,'x'],[-37,47,76,10,'x'],[-48,20,10,24,'z'],[8,57,6,23,'z']])for(const s of [0,1]){
    if(ax==='x')box(x+w/2,top-2.1,z+(s?d-.35:.35),w,.08,.12,'#ffe4a6',0,0,0,true);else box(x+(s?w-.35:.35),top-2.1,z+d/2,.12,.08,d,'#ffe4a6',0,0,0,true)
  }
  group('shellB')
@@ -617,6 +620,23 @@ function crewWing(){
  group('shell0')
 }
 
+// FL-DK0 and FL-DK1: the freight lift head on the dock's south face. A Go Away Green tower with ribs, a lit hazard-striped shaft band and a
+// down chevron, tall enough to be a landmark from the crew yard and held under the train's envelope (top 9.9 m; the rail runs along z 60 at y 12).
+function liftTower(){
+ const {put,box,pad,beam,group,sign}=ctx
+ group('shell0')
+ const x0=-52.3,x1=-44.3,z0=56,z1=60.1,top=9.55
+ box((x0+x1)/2,(3.2+top)/2,z1-.2,x1-x0,top-3.2,.4,GAG[1])                 // back wall onto the hall
+ for(const x of [x0,x1])box(x,(3.2+top)/2,(z0+z1)/2,.4,top-3.2,z1-z0,GAG[1])
+ for(const x of [x0+.2,-48.2,x1-.2])box(x,(3.2+top)/2,z0+.1,.5,top-3.2,.5,GAG[0])   // deep piers
+ for(const y of [5.4,7.6])box((x0+x1)/2,y,z0+.05,x1-x0,.3,.45,GAG[3])    // courses
+ for(let k=0;k<8;k++)box(x0+.7+k*1.0,8.55,z0+.12,.7,.7,.14,k%2?'#2b3558':SAFE)    // hazard chevrons under the roof
+ box((x0+x1)/2,6.5,z0+.08,x1-x0-1.4,.8,.1,'#9eeee4',0,0,0,true)                // lit shaft window
+ box((x0+x1)/2,top+.18,(z0+z1)/2,x1-x0+1.0,.36,z1-z0+.8,NAVY)             // flat hood, held below 10.1 m
+ box((x0+x1)/2,top-.12,z0-.38,x1-x0+1.0,.1,.1,ORANGE,0,0,0,true)
+ sign('Freight lift',(x0+x1)/2,5.0,z0-.45,5.6,.8,'#251e40',0,'#ffdf94')
+ for(const x of [x0,x1])for(let j=0,y=0;j<3;j++){const th=[1.1,.6,.9][j];box(x+(x<-48?-.4:.4)*(1-j*.2),y+th/2,z0-.35+j*.1,1.2-.2*j,th,1.1-.15*j,STRATA[j+1]);y+=th}
+}
 // DOCK air freight: a hangar hall with ribbed walls and roof, a big roof hatch whose two leaves stand open for the Tanglefin's
 // tentacles, and a gantry that catches the pallet. The hall skin is Go Away Green (§15); only the hatch, the door and the hazard
 // stripes are warm. The low inspection zone to the south stays under the train's envelope (the track runs along z 60 at y 12).
@@ -624,9 +644,15 @@ function dockHall(){
  const {put,box,pad,beam,group,sign}=ctx
  const x0=-65,x1=-44,z0=63.5,z1=84,H=12.6
  group('shell0')
+ liftTower()
+ // Low inspection zone: closed ends under the train's envelope, open to the crew side to the south.
+ box(-65.2,4.8,61,.4,9.6,2,GAG[1]);box(-44.2,4.8,61.75,.4,9.6,3.5,GAG[1])
  // Walls: west with a cargo mouth (z 72.5 to 82.5, 6.4 tall), north solid, east with a service opening to BACK.
  const wall=(x,za,zb,ya,yb,c=GAG[1],t=.4)=>box(x,(ya+yb)/2,(za+zb)/2,t,yb-ya,zb-za,c)
- wall(-65.2,z0,72.5,0,H);wall(-65.2,82.5,z1,0,H);wall(-65.2,72.5,82.5,6.4,H)
+ // West wall: three roll-up doors for inbound berths 1 (returns, z 62 to 67), 3 (z 71 to 76) and 4 (z 78 to 83), each 4.8 m tall.
+ for(const [a,b] of [[67,71],[76,78],[83,z1]])wall(-65.2,a,b,0,H)
+ for(const [a,b] of [[z0,67],[71,76],[78,83]])wall(-65.2,a,b,4.8,H)
+ wall(-65.2,62,z0,4.8,9.6)
  wall(-44.2,z0,70,0,H);wall(-44.2,78,z1,0,H);wall(-44.2,70,78,4.6,H)
  box((x0+x1)/2-.2,H/2,z1+.2,x1-x0+.8,H,.4,GAG[1])
  // High south wall of the hall above the low zone: glazed band under the eave, so the train sees light and not a blank wall.
@@ -634,7 +660,7 @@ function dockHall(){
  for(let x=x0;x<=x1+.01;x+=3.5)box(x,11.35,z0,.26,2.7,.3,GAG[0])
  // Pilasters and bands give the ribbed rhythm (§9): deep piers, three horizontal courses, a lit clerestory.
  for(let z=z0+1.2;z<z1;z+=3.5){
-   if(z>72.5&&z<82.5)continue
+   if((z>62&&z<67)||(z>71&&z<76)||(z>78&&z<83))continue
    box(-65.7,6.3,z,.7,12.6,.6,GAG[0])
  }
  for(let x=x0+1.8;x<x1-1;x+=3.5)box(x,6.3,z1+.65,.6,12.6,.7,GAG[0])
@@ -643,15 +669,19 @@ function dockHall(){
  // Rock where the hangar meets the landform: strata at the north and west feet (§3).
  brow([x0-.8,z1+.8],[x1+.6,z1+.8],[0,1],0,0,2.0,2.8,41)
  brow([x0-1.4,z0],[x0-1.4,72.4],[-1,0],0,0,1.6,2.2,47)
- // Cargo mouth: deep header, jambs with hazard chevrons, a half-raised roll-up door, a lit threshold sign.
- box(-65.8,6.9,77.5,.9,.9,10.8,NAVY)
- box(-66.3,7.4,77.5,.14,.14,10.8,ORANGE,0,0,0,true)
- for(const z of [72.5,82.5])box(-65.8,3.2,z,.7,6.4,.7,NAVY)
- for(const z of [72.8,82.2])for(let k=0;k<12;k++)box(-66.18,.35+k*.5,z+(z<80?.05:-.05),.06,.25,.25,k%2?'#2b3558':SAFE)
- put('post',-65.7,6.15,77.5,.55,10.4,.55,'#4d5068',Math.PI/2)         // roll-up drum
- box(-65.6,5.4,77.5,.08,1.4,10.2,'#6a6f86')                           // door curtain, one third lowered
- for(let k=0;k<5;k++)box(-65.67,5.0+k*.28,77.5,.05,.06,10.2,GAG[0])
- sign('Air freight',-66.4,8.2,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
+// Door fittings: a deep header, hazard-chevron jambs, a half-raised roll-up curtain and a lit lane number over each berth.
+ for(const [a,b,n] of [[62,67,1],[71,76,3],[78,83,4]]){
+   const zc=(a+b)/2,w=b-a
+   box(-65.8,5.25,zc,.9,.9,w+1.0,NAVY)
+   box(-66.3,5.75,zc,.14,.14,w+1.0,ORANGE,0,0,0,true)
+   for(const z of [a,b])box(-65.8,2.4,z,.6,4.8,.5,NAVY)
+   for(const z of [a+.15,b-.15])for(let k=0;k<9;k++)box(-66.18,.3+k*.5,z,.06,.25,.25,k%2?'#2b3558':SAFE)
+   put('post',-65.7,4.7,zc,.5,w,.5,'#4d5068',Math.PI/2)
+   box(-65.6,4.0,zc,.08,1.5,w-.2,'#6a6f86')
+   for(let k=0;k<4;k++)box(-65.67,3.4+k*.3,zc,.05,.06,w-.2,GAG[0])
+   put('seed',-66.2,6.35,zc,.35,.35,.35,SAFE,0,0,0,true)
+ }
+ sign('Air freight',-66.4,8.4,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
  // ---- Roof (group roof hides in the plan cutaways)
  group('roof')
  const hx0=-60.5,hx1=-48.5,hz0=67,hz1=81, cz=(hz0+hz1)/2
@@ -762,7 +792,7 @@ function yard(){
 }
 
 function bohShell(){
- for(const [i,f] of [underBase,portals,crewWing,dockHall,yard].entries())try{f()}catch(e){console.error("STEP"+i,e.stack.split("\n").slice(0,3).join("|"))}
+ underBase();portals();crewWing();dockHall();yard()
 }
 
 // ---- Skyline, brow and ground (architecture pass) ----
@@ -784,7 +814,7 @@ function overlook(item){
 }
 // Shopfront crest above each public fascia, in the shape language of its land. Height stays under the deck above.
 function crest(k,r,y,edge,accent){
- if(['WORK','CREW','HUSH','CAFE','PLAY','PERF'].includes(r.p)||r.level==='G')return
+ if(['WORK','CREW','HUSH','CAFE','PLAY','PERF'].includes(r.p)||r.level==='G'||r.level==='B')return
  const [x,z,w]=r.b, top=y+r.h, next=r.level==='2'?19.67:D.levels[r.level]+6, gap=next-.36-top-.3
  if(gap<.45)return
  const h=Math.min(gap,1.7), cx=x+w/2, kind=LAND(cx), W=Math.min(w*.46,5)
