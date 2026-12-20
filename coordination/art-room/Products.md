@@ -161,3 +161,26 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 155 | [Peel-up course](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png>) | Astra |  |
 | 156 | [Asphalt Jelly Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-logo.png>) | Astra |  |
 | 157 | [Asphalt Jelly Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-scene.png>) | Astra |  |
+| 158 | [Black Lagoon tin](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg>) | Neon |  |
+| 159 | [Black Lagoon Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/black-lagoon/black-lagoon-logo.png>) | Astra |  |
+| 160 | [Pocket tide puzzle](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg>) | Neon |  |
+| 161 | [Blue Basin Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blue-basin/blue-basin-logo.png>) | Astra |  |
+| 162 | [Blue Basin Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blue-basin/blue-basin-scene.png>) | Astra |  |
+| 163 | [Split-hull sail racer](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg>) | Neon |  |
+| 164 | [Blueberry Current Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-logo.png>) | Astra |  |
+| 165 | [Blueberry Current Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blueberry-current/blueberry-current-scene.png>) | Astra |  |
+| 166 | [Tideglass · sparkling water](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg>) | Neon |  |
+| 167 | [Flowstate Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png>) | Astra |  |
+| 168 | [Snap-together ball run](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png>) | Astra |  |
+| 169 | [Foamline Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-logo.png>) | Astra |  |
+| 170 | [Foamline Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/foamline/foamline-scene.png>) | Astra |  |
+| 171 | [Make your own goo](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg>) | Neon |  |
+| 172 | [Gunkworks Kit](<../../art-source/shelf-atlas/display-lab/prints/vendors/gunkworks-kit.webp>) | Project |  |
+| 173 | [Gunkworks Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png>) | Astra |  |
+| 174 | [Gunkworks Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-scene.png>) | Astra |  |
+| 175 | [Spiral press](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg>) | Neon |  |
+| 176 | [Mondomold Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mondomold/mondomold-scene.png>) | Astra |  |
+| 177 | [Stillgrove · Ripple](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg>) | Neon |  |
+| 178 | [Relax Plumbing Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/relax-plumbing/relax-plumbing-logo.png>) | Astra |  |
+| 179 | [Valve mist](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png>) | Astra |  |
+| 180 | [Sewer Mermaid Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sewer-mermaid/sewer-mermaid-logo.png>) | Astra |  |
