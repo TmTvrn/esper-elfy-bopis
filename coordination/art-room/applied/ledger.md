@@ -62,7 +62,6 @@ Answer in a line each. Tick when answered.
 
 - [ ] **Sprout Riot (Studio #29).** The button says Trash; the note says keep Sprout Riot in food service. Retire only this image, or keep it?
 - [ ] **Cabinet 13 cast (Studio #15, #16, #18).** "Keep Cabinet 13 youthful" and "rejecting a stage rendering does not reject the cast." Wind Up Cabinet (#15) got Trash. Are Wind Up Cabinet, Yolk and Dribble in the cast to keep?
-- [ ] **Black Lagoon (Studio #80).** The note cites Venom, Billie Eilish and Lucy as visual references. These are real marks or people. How should they inform the design, given the no-real-marks rule?
 - [ ] **Names that disagree.** Pixel Pod or Taffy Circuit (Studio #66)? Rock Drop or Pop-Ops (Studio #137)? Gritvow Plate or SweepVolt for the equipment (Studio #89, Vehicles #34)?
 - [ ] **Melt House replacement (Studio #84).** Which earlier logo and scene should be the base?
 - [ ] **Confirm the refinements** where an earlier "keep" lost to a later comparison: Turbo Puff (retire #1, keep #2), Clickle (follow #58, keep the cardboard-base packaging idea from #138), Arc Forge (follow #18).
