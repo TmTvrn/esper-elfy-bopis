@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans,sans-serif"><title>Where the train appears</title>
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#aecad9" opacity=".09"/></pattern><pattern id="crew" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="12" height="12" fill="#344250"/><path d="M2 0V12" stroke="#44596c" stroke-width="4"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#091421" stroke="none" stroke-width="1"/>
+<text x="54" y="50" font-weight="700" font-size="17" text-anchor="start" letter-spacing="2" fill="#68f9db">MOUNTAIN PARK    /    02     +     08    /    SKY HALL</text>
+<text x="54" y="104" font-weight="700" font-size="46" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Where the train appears</text>
+<text x="1546" y="100" font-weight="600" font-size="18" text-anchor="end" letter-spacing="1" fill="#a6bdcc">SECTION    /    LOOKING NORTH AT z 49</text>
+<path d="M54 126H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M54 942H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="54" y="978" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#a6bdcc">ESPER ELFY     /     EXPLORE      •      PROPOSAL ONLY</text>
+<rect x="80" y="196" width="1440" height="384" rx="0" fill="#11263b" stroke="#344b62" stroke-width="1"/>
+<rect x="80" y="196" width="1440" height="384" rx="0" fill="url(#g)" stroke="none" stroke-width="1"/>
+<rect x="80" y="373.6" width="624" height="76.8" rx="0" fill="#392535" stroke="none" stroke-width="1"/>
+<text x="157" y="407.2" font-weight="700" font-size="18" text-anchor="start" letter-spacing="1" fill="#ff84bd">GRIN THEATRE    /    QUIET SIDE</text>
+<path d="M80 450.4H704" stroke="#ff84bd" stroke-width="7" fill="none" stroke-dasharray="none"/>
+<path d="M704 450.4V373.6" stroke="#ff84bd" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M80 320.79999999999995H1520" stroke="#68f9db" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<rect x="584" y="256.0" width="140" height="61" rx="25" fill="#ffcc69" stroke="#091421" stroke-width="3"/>
+<rect x="598" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="637" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="676" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="730" y="256.0" width="140" height="61" rx="25" fill="#ff84bd" stroke="#091421" stroke-width="3"/>
+<rect x="744" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="783" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="822" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="876" y="256.0" width="140" height="61" rx="25" fill="#8acfff" stroke="#091421" stroke-width="3"/>
+<rect x="890" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="929" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<rect x="968" y="269.20000000000005" width="32" height="31" rx="9" fill="#173651" stroke="#f4f0dc" stroke-width="1.6"/>
+<path d="M1040 286H1145 M1051 276L1040 286L1051 296" stroke="#68f9db" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="1170" y="292" font-weight="700" font-size="17" text-anchor="start" letter-spacing="1" fill="#68f9db">WESTBOUND</text>
+<text x="105" y="301.6" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#68f9db">ATTIC    /    +10.8 m</text>
+<text x="105" y="356.79999999999995" font-weight="400" font-size="16" text-anchor="start" letter-spacing="0" fill="#a6bdcc">+8.6 m ceiling target</text>
+<text x="104" y="479.2" font-weight="700" font-size="17" text-anchor="start" letter-spacing="0" fill="#ff84bd">LOOP    /    +5.4 m</text>
+<path d="M80 580H1520" stroke="#68f9db" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M80 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M140 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M200 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M260 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M320 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M380 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M440 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M500 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M560 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M620 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M680 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M740 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M800 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M860 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M920 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M980 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1040 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1100 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1160 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1220 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1280 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1340 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1400 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1460 598q15 -8 30 0t30 0" stroke="#68f9db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="360.79999999999995" y="634" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">GARAGE</text>
+<text x="360.79999999999995" y="661" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">x -18.3</text>
+<text x="704" y="634" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">DECK ENDS</text>
+<text x="704" y="661" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">x -4</text>
+<text x="800" y="634" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">STOP</text>
+<text x="800" y="661" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">x 0</text>
+<text x="1239.2" y="634" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">SKYWAY</text>
+<text x="1239.2" y="661" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">x 18.3</text>
+<path d="M360.79999999999995 557.2L559.2203045685278 450.4" stroke="#ff735d" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+<circle cx="360.79999999999995" cy="557.2" r="6" fill="#ff735d" stroke="#091421" stroke-width="2"/>
+<circle cx="559.2203045685278" cy="450.4" r="6" fill="#ff735d" stroke="#091421" stroke-width="2"/>
+<path d="M1239.2 557.2L800 320.79999999999995" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+<circle cx="1239.2" cy="557.2" r="6" fill="#ffcc69" stroke="#091421" stroke-width="2"/>
+<circle cx="800" cy="320.79999999999995" r="6" fill="#ffcc69" stroke="#091421" stroke-width="2"/>
+<path d="M360.79999999999995 540.4L540.8 450.4" stroke="#ff735d" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="360.79999999999995" cy="540.4" r="6" fill="#ff735d" stroke="#091421" stroke-width="2"/>
+<circle cx="540.8" cy="450.4" r="6" fill="#ff735d" stroke="#091421" stroke-width="2"/>
+<path d="M1239.2 540.4L800 320.79999999999995" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1239.2" cy="540.4" r="6" fill="#ffcc69" stroke="#091421" stroke-width="2"/>
+<circle cx="800" cy="320.79999999999995" r="6" fill="#ffcc69" stroke="#091421" stroke-width="2"/>
+<text x="800" y="190" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">Three car silhouettes for scale only</text>
+<text x="1239" y="472" font-weight="700" font-size="19" text-anchor="start" letter-spacing="0" fill="#ffcc69">Open to the roof</text>
+<path d="M80 695H1520" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="80" y="731" width="6" height="23" rx="0" fill="#ff735d" stroke="none" stroke-width="1"/>
+<text x="99" y="750" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ff735d">01    /    Hear it first</text>
+<text x="80" y="786" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">At the west gate both eye lines</text>
+<text x="80" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">meet the Loop slab. Let a chime</text>
+<text x="80" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">travel under the gallery before</text>
+<text x="80" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">the cars come into view.</text>
+<rect x="568" y="731" width="6" height="23" rx="0" fill="#68f9db" stroke="none" stroke-width="1"/>
+<text x="587" y="750" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#68f9db">02    /    Keep the crossing</text>
+<text x="568" y="786" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Centre the train and stream at z 49.</text>
+<text x="568" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">A 2.1 m half-width leaves 0.40 m</text>
+<text x="568" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">to the old wall. Boarding will need</text>
+<text x="568" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">its own opening and platform.</text>
+<rect x="1060" y="731" width="6" height="23" rx="0" fill="#ffcc69" stroke="none" stroke-width="1"/>
+<text x="1079" y="750" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ffcc69">03    /    Watch it pass</text>
+<text x="1060" y="786" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Both east sightlines clear the slab.</text>
+<text x="1060" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Check the skiff, canopy and bridge</text>
+<text x="1060" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">structure against this view before</text>
+<text x="1060" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">placing any scenery.</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">Eyes at 0.95 and 1.65 m    •    target at guideway centre    /    no platform or supports modelled</text>
+</svg>

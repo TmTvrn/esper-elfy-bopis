@@ -90,7 +90,7 @@ patchgrowl	Patchgrowl	48	Gallery	GLB	in use	patchwork	5	0	5	1.931	studio=4,patch
 rivet_warden	Rivet Warden	49	Gallery	GLB	in use	robotShop	2	0	2	0.535	robotShop=2	casting/refs/rivet_warden.jpg	studies/neon/vendor-art/sculpts/rivet_warden/rivet_warden.glb	1792				scenery/station.glb	1375	0
 hexblight_totem	Hexblight Totem	52	Gallery	GLB	in use	vaultgame	1	0	1	0.43	vaultgame=1	casting/refs/hexblight_totem.jpg	studies/neon/vendor-art/sculpts/hexblight_totem/hexblight_totem.glb	2032				scenery/attic.glb	2908	0
 globbo_prime	Globbo Prime	56	Gallery	custom	in use	titans	11	0	11	1.562	games=1,titans=10	casting/refs/globbo_prime.jpg	floor/globbo-cast.js					scenery/collectibles.glb	4978	0
-chalkfiend	Chalkfiend	70	Gallery	GLB	in use	vinyl	4	0	4	2.404	vinyl=4	casting/refs/chalkfiend.jpg	studies/neon/vendor-art/sculpts/chalkfiend/chalkfiend.glb	2584				scenery/collectibles.glb	5344	0
+chalkfiend	Chalkfiend	70	Gallery	GLB	in use	vinyl	1	0	1	2.404	vinyl=1	casting/refs/chalkfiend.jpg	studies/neon/vendor-art/sculpts/chalkfiend/chalkfiend.glb	2584				scenery/collectibles.glb	5344	0
 scrapjaw	Scrapjaw	72	Gallery	GLB	in use	pit	1	0	1	0.504	pit=1	casting/refs/scrapjaw.jpg	studies/neon/vendor-art/sculpts/scrapjaw/scrapjaw.glb	2536				scenery/station.glb	4020	0
 tracewalker	Tracewalker	78	Gallery	GLB	in use	signal	1	1	2	0.606	signal=1,front9=1	casting/refs/tracewalker.jpg	studies/neon/vendor-art/sculpts/tracewalker/tracewalker.glb	2056				scenery/loop.glb	4331	0
 sporelight_drifter	Sporelight Drifter	79	Gallery	GLB	in use	island-bookhouse	6	0	6	1.599	story-end=3,island-bookhouse=3	casting/refs/sporelight_drifter.jpg	studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb	2436				scenery/collectibles.glb	5329	0
@@ -212,7 +212,7 @@ fadefrond	Fadefrond	380	Gallery	packed	Gallery 251+	thimble	1	0	1	0.399	thimble=
 mendmoss	Mendmoss	381	Gallery	custom	in use	oddle	6	0	6	1.476	island-drums=1,oddle=5	casting/refs/mendmoss.jpg	floor/mendmoss-cast.js					scenery/collectibles.glb	4653	0
 gazestone	Gazestone	383	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	casting/refs/gazestone.jpg	floor/gazestone-cast.js					scenery/station.glb	974	0
 stalkeye	Stalkeye	386	Gallery	packed	Gallery 251+	thimble	1	0	1	0.446	thimble=1	casting/refs/stalkeye.jpg	scenery/attic.glb					scenery/attic.glb	518	0
-twinsprout	Twinsprout	387	Gallery	custom	in use	vinyl	4	0	4	1.969	vinyl=4	casting/refs/twinsprout.jpg	floor/twinsprout-cast.js					scenery/collectibles.glb	2410	0
+twinsprout	Twinsprout	387	Gallery	custom	in use	vinyl	1	0	1	1.969	vinyl=1	casting/refs/twinsprout.jpg	floor/twinsprout-cast.js					scenery/collectibles.glb	2410	0
 hornbloom	Hornbloom	389	Gallery	packed	Gallery 251+	metal	1	0	1	0.512	metal=1	casting/refs/hornbloom.jpg	scenery/loop.glb					scenery/loop.glb	704	0
 tetherburr	Tetherburr	390	Gallery	packed	Gallery 251+	thimble	1	0	1	0.399	thimble=1	casting/refs/tetherburr.jpg	scenery/attic.glb					scenery/attic.glb	888	0
 edgewright	Edgewright	451	Gallery	packed	review study	heroes	1	0	1	0.551	heroes=1	casting/refs/edgewright.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/edgewright/edgewright.glb	1132		scenery/loop.glb	1894	0

@@ -19,9 +19,9 @@
 
 - [ ] [Serpent action figures · 068–070](esper-elfy-world.md#serpent-action-figures) · Steven selected all three for figures. Test Venoma, Vez and Serpent Wrought together on the action figure shelf with room for the scythe, cobra hood and twin cannons.
 
-- [ ] [Cronen · 343](esper-elfy-world.md#cronen--pulsating-sac) · Test a giant pulsing sac beyond the goo gatherer, with green reflections in the stream and hanging eyes that watch the aisle.
+- [ ] [Cronen · 343](esper-elfy-world.md#cronen-and-the-pulsating-sac) · Test a giant pulsing sac beyond the goo gatherer, with green reflections in the stream and hanging eyes that watch the aisle.
 
-- [ ] [Lithoid B · 319](esper-elfy-world.md#lithoid-b--crystal-lancer) · Test a wide billboard with the full lance arc, braced stance and extended hand visible.
+- [ ] [Lithoid B · 319](esper-elfy-world.md#lithoid-b-with-the-crystal-lance) · Test a wide billboard with the full lance arc, braced stance and extended hand visible.
 
 - [ ] [Desert market](esper-elfy-world.md#desert-market) · Test a shaded low toy demonstration beside the stalls.
 - [ ] [Garden walkway](esper-elfy-world.md#garden-walkway) · Check lava and dining views through two floor panels from a bench and on foot.

@@ -102,7 +102,7 @@ Violet and orange vines curl around terracotta columns and trail across slatted 
 
 **Placement study** · Try the tall domes behind the garden walkway and the low pods among dark leaves at the edges of the steps. Keep the center clear and the doorway warm so the route stays visible. For The Plant Room, try a miniature pod in a clay pot and repeat its split pink leaves on the trail patch.
 
-## Lithoid B · Crystal lancer
+## Lithoid B with the crystal lance
 
 ![Lithoid B braces in a wide stance with a glowing lance against violet crystals](../art-source/studies/esper-elfy/319-lithoid-b.jpg)
 
@@ -112,7 +112,7 @@ The bent leg on the right takes the weight while the opposite leg stretches almo
 
 **Pose study** · Try a landscape billboard or wide window carton. Leave room beyond the fingertips and beneath the lance flare where the energy curls down to the floor. Keep both feet planted and the gap between the legs open. Test the silhouette at shelf size before adding the glow. The reflective violet floor also suggests a backdrop for the [amphitheater](#amphitheater).
 
-## Cronen · Pulsating sac
+## Cronen and the pulsating sac
 
 ![A pale, veined sac towers over two figures beneath dripping eyes](../art-source/studies/esper-elfy/343-cronen.jpg)
 

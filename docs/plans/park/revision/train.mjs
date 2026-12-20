@@ -50,9 +50,9 @@ function bend(dir) {add(9*Math.PI,dir/18)}
 function stop(name,y) {stops.push({name,x,z,y,s})}
 
 stop('Luna Garden',7)
-add(71); bend(1); add(58.5); bend(1); add(47)
+add(71); bend(1); add(59); bend(1); add(47)
 stop('Sky Hall',10.8)
-add(50); bend(-1); add(11.5); bend(-1); add(41)
+add(50); bend(-1); add(11); bend(-1); add(41)
 stop('Crown Fern',18)
 add(88); bend(-1); add(105)
 stop('Glass River',11)
@@ -111,7 +111,8 @@ for(let i=1;i<stops.length;i++) {
     }
     maxDepth=Math.max(maxDepth,h-y)
     if(Math.abs(x)<=30 && z>0 && z<70) {
-      assert(Math.abs(z-48.5)<1e-6)
+      assert(Math.abs(z-49)<1e-6)
+      assert(z-2.1>46.5, "Sky Hall clips the Attic rear wall")
       sky+=ds;lowest=Math.min(lowest,y);top=Math.max(top,y)
     }
     clock+=2*ds/(v+prev.v)

@@ -4,12 +4,12 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 104 | 211 | 30 | 16 | 561 | 54 | 614 |
+| Gallery | 361 | 104 | 211 | 30 | 16 | 555 | 54 | 608 |
 | boss/companion | 78 | 0 | 63 | 15 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 5 | 4 | 6 | 13 | 2 | 15 |
-| All | 454 | 104 | 279 | 49 | 22 | 669 | 66 | 733 |
+| All | 454 | 104 | 279 | 49 | 22 | 663 | 66 | 727 |
 
-432 IDs on the floor across 735 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
+432 IDs on the floor across 729 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
 ## Glass companion figures
 

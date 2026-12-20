@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans,sans-serif"><title>A house behind a sliver of stone</title>
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#aecad9" opacity=".09"/></pattern><pattern id="crew" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="12" height="12" fill="#344250"/><path d="M2 0V12" stroke="#44596c" stroke-width="4"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#091421" stroke="none" stroke-width="1"/>
+<text x="54" y="50" font-weight="700" font-size="17" text-anchor="start" letter-spacing="2" fill="#68f9db">MOUNTAIN PARK    /    02     +     07    /    GOO FALLS</text>
+<text x="54" y="104" font-weight="700" font-size="46" text-anchor="start" letter-spacing="0" fill="#f4f0dc">A house behind a sliver of stone</text>
+<text x="1546" y="100" font-weight="600" font-size="18" text-anchor="end" letter-spacing="1" fill="#a6bdcc">S3    /    BUBBLEFORM EAST FACE</text>
+<path d="M54 126H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M54 942H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="54" y="978" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#a6bdcc">ESPER ELFY     /     EXPLORE      •      PROPOSAL ONLY</text>
+<rect x="75.0" y="166.0" width="688.75" height="667.0000000000002" rx="2" fill="#122a3b" stroke="#40576c" stroke-width="2"/>
+<rect x="75.0" y="166.0" width="688.75" height="667.0000000000002" rx="2" fill="url(#g)" stroke="none" stroke-width="2"/>
+<rect x="75.0" y="273.3000000000003" width="178.35000000000005" height="495.89999999999975" rx="2" fill="#394a61" stroke="#a6bdcc" stroke-width="2"/>
+<rect x="151.85000000000016" y="369.00000000000034" width="101.4999999999999" height="304.4999999999997" rx="2" fill="#662844" stroke="#ff84bd" stroke-width="2"/>
+<rect x="256.25" y="383.5" width="173.9999999999999" height="413.2500000000002" rx="2" fill="#3b2945" stroke="#a378be" stroke-width="2"/>
+<rect x="430.2499999999999" y="187.7500000000003" width="232.0000000000002" height="608.9999999999999" rx="2" fill="#13433e" stroke="#68f9db" stroke-width="2"/>
+<rect x="669.5000000000002" y="187.7500000000003" width="79.74999999999959" height="188.5000000000001" rx="2" fill="#48536e" stroke="#a6bdcc" stroke-width="2"/>
+<rect x="75.0" y="166.0" width="94.2499999999998" height="58.00000000000031" rx="2" fill="#48536e" stroke="#a6bdcc" stroke-width="2"/>
+<rect x="427.34999999999997" y="806.9000000000002" width="272.59999999999985" height="26.09999999999996" rx="2" fill="#48536e" stroke="#a6bdcc" stroke-width="2"/>
+<text x="710.0999999999999" y="282.0000000000001" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">P3</text>
+<text x="121.40000000000003" y="206.60000000000016" font-weight="700" font-size="15" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">LEDGE</text>
+<path d="M517.2500000000001 253.0000000000002 L188.10000000000016 615.5000000000002" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+<circle cx="517.2500000000001" cy="253.0000000000002" r="18" fill="#ffcc69" stroke="#091421" stroke-width="2"/>
+<text x="517.2500000000001" y="260.0000000000002" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="0" fill="#091421">1</text>
+<path d="M372.2500000000001 615.5000000000002 L188.10000000000016 615.5000000000002" stroke="#68f9db" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+<circle cx="372.2500000000001" cy="615.5000000000002" r="18" fill="#68f9db" stroke="#091421" stroke-width="2"/>
+<text x="372.2500000000001" y="622.5000000000002" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="0" fill="#091421">2</text>
+<rect x="153.29999999999987" y="551.7" width="100.05000000000018" height="5.8000000000003915" rx="2" fill="#ffcc69" stroke="#ffcc69" stroke-width="2"/>
+<circle cx="188.10000000000016" cy="615.5000000000002" r="21" fill="#ff84bd" stroke="#f4f0dc" stroke-width="2"/>
+<path d="M517.2500000000001 289.2500000000002V521.2500000000005Q517.2500000000001 615.5000000000002 402.7000000000002 615.5000000000002" stroke="#f4f0dc" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M414.29999999999995 606.5000000000002l-12 9 12 9" stroke="#f4f0dc" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="202.59999999999985" y="434.2500000000002" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">CASE</text>
+<text x="202.59999999999985" y="466.15000000000003" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">0.70 m</text>
+<text x="343.2500000000002" y="701.0500000000002" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">VIEW</text>
+<text x="343.2500000000002" y="732.95" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">1.20 m</text>
+<text x="546.25" y="701.0500000000002" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#68f9db">PASS</text>
+<text x="546.25" y="732.95" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">1.60 m</text>
+<text x="75" y="872" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#a6bdcc">PLAN    /    NORTH ↑</text>
+<text x="75" y="907" font-weight="400" font-size="18" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Follow the white turn. Keep the P3 frame and the well ledge clear.</text>
+<text x="830" y="189" font-weight="700" font-size="29" text-anchor="start" letter-spacing="0" fill="#ffcc69">01    /    Hide the base</text>
+<text x="830" y="228" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#a6bdcc">Diagonal section from the approach to the shell</text>
+<path d="M830 613H1520" stroke="#a6bdcc" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M845 432.5L1486.595425482445 442.0" stroke="#68f9db" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M845 432.5L1486.595425482445 337.5" stroke="#68f9db" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="845" cy="432.5" r="8" fill="#68f9db" stroke="none" stroke-width="2"/>
+<text x="843" y="412.5" font-weight="700" font-size="17" text-anchor="start" letter-spacing="0" fill="#68f9db">0.95 m</text>
+<path d="M845 299.5L1486.595425482445 442.0" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M845 299.5L1486.595425482445 337.5" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="845" cy="299.5" r="8" fill="#ffcc69" stroke="none" stroke-width="2"/>
+<text x="843" y="279.5" font-weight="700" font-size="17" text-anchor="start" letter-spacing="0" fill="#ffcc69">1.65 m</text>
+<rect x="1376.9401574052542" y="400.2" width="10" height="41.8" rx="0" fill="#ffcc69" stroke="none" stroke-width="1"/>
+<rect x="1376.9401574052542" y="442.0" width="125.65526807719084" height="171.0" rx="0" fill="#602946" stroke="#ff84bd" stroke-width="1"/>
+<path d="M1486.595425482445 442.0V337.5" stroke="#ff84bd" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<text x="1477.595425482445" y="320.5" font-weight="700" font-size="17" text-anchor="end" letter-spacing="0" fill="#ff84bd">Roof   1.45 m</text>
+<text x="1190" y="533" font-weight="700" font-size="19" text-anchor="end" letter-spacing="0" fill="#ffcc69">1.12 m fin</text>
+<path d="M1200 527L1377.9401574052542 411.6" stroke="#ffcc69" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1190" y="569" font-weight="600" font-size="18" text-anchor="end" letter-spacing="0" fill="#f4f0dc">0.90 m table</text>
+<rect x="830" y="668" width="6" height="23" rx="0" fill="#68f9db" stroke="none" stroke-width="1"/>
+<text x="849" y="687" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#68f9db">02    /    Turn toward the villa</text>
+<text x="830" y="723" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Turn at the case to reveal the tabletop. Put the red sofa</text>
+<text x="830" y="750" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">beside the shell and paint the distant lagoon on the backing.</text>
+<text x="830" y="777" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Keep the 2.10 m display inside the case. Rehang its east stock.</text>
+<text x="830" y="852" font-weight="600" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Both eyes see the roof first. Dashed rays hit the fin.</text>
+<text x="830" y="886" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#a6bdcc">Test the full model, hands and shelf lighting next.</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">Two eye heights    /    fixed target points    •    no garden footprint added</text>
+</svg>

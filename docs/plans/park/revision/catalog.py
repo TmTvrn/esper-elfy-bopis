@@ -62,7 +62,8 @@ def digest(path):
 def compile_plan():
     names = {r['zone']: r['name'] for r in read(PARK / 'zones.tsv')}
     names.update(G1='Relay Works', R1='Cycles', R2='Crawlers', R3='Hovercraft',
-                 L2='Listening Room', S2='Print Shop', **{'-': 'Unplaced'})
+                 L2='Listening Room', S2='Print Shop', REF='Reference library',
+                 **{'-': 'Unplaced'})
     rows, keys = [], set()
     issues = []
 
@@ -152,6 +153,10 @@ def compile_plan():
             state = 'proposal'
             if kind == 'image':
                 path = STUDIES / key
+                if z == 'REF':
+                    state = 'archive only' if key.startswith('esper-elfy/logo/') else 'reference only'
+                if key.startswith('esper-elfy/logo/') and z != 'REF':
+                    issues.append('Logo must stay in the reference archive ' + key)
                 h = scenes.get(str(path.relative_to(ROOT)))
                 if h:
                     detail, z = h['home'], h['zone']

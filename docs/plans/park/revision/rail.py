@@ -4,6 +4,7 @@ import math
 import subprocess
 import tempfile
 from pathlib import Path
+from sky import section
 from plates import HERE, put, text, rect, path, circle, start, finish, mint, paper, red, gold, blue, faint, ink, pink
 
 
@@ -15,6 +16,7 @@ def sample():
 
 
 def draw(data):
+    section(data)
     start('04    /    LANDSCAPE', 'A railway through the forest', 'HOVER TRAIN     /     TERRAIN STUDY    •    NORTH ↑')
     # 3.25 px per metre. The animated marker uses the same projection.
     X = lambda x: 448+3.25*x
@@ -78,7 +80,7 @@ def draw(data):
         x,z=p['x'],p['z']
         circle(X(x),Y(z),18,paper,ink,3)
         text(X(x),Y(z)+6,str(i+1),18,ink,700,'middle')
-    for x,z,d in [(-89,-98,180),(-50,96,0),(65,-6,270),(97,-53,90),(-42,48.5,180),(25,-46,0)]:
+    for x,z,d in [(-89,-98,180),(-50,96,0),(65,-6,270),(97,-53,90),(-42,49,180),(25,-46,0)]:
         put(f'<g transform="translate({X(x)} {Y(z)}) rotate({d})">')
         path('M-6 -8L4 0L-6 8',paper,4)
         put('</g>')
@@ -106,7 +108,7 @@ def draw(data):
     path('M875 714H1540','#375365')
     text(875,751,'The ground rises through the guideway.',23,gold,700)
     text(875,788,f'Allow about {data["cut"]:.0f} m of cut or tunnel on the terrain sample.',19,paper)
-    text(875,817,'Starfall adds 53 m of possible overlap at two red portals.',19,paper)
+    text(875,817,f'Starfall adds {data["rockRun"]:.0f} m of possible overlap at two red portals.',19,paper)
     text(875,846,'Keep the west freight road open beneath a clear span.',19,paper)
     finish('rail','Arrival times from Luna    •    allow 6 s at each platform    /    single-train study')
 

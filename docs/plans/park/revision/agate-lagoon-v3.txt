@@ -1,0 +1,25 @@
+agate-lagoon-v3 • Mountain Park • concept reference only
+Nano Banana 3 • AI Studio • 4K setting • 5440 × 3060
+Local master in BOPIS Studio/Mountain Park/Connected Worlds/agate-lagoon-v3-nb3-4k-5440x3060.jpg
+The reader uses a 1600 px WebP. The measured plan takes precedence over these images.
+
+Inputs in order
+agate-lagoon-v2-gpt-key.png
+art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_194.jpg
+art-source/studies/frutiger-liminal/frutiger_aero_y2k_outdoor_void_liminal_space_137.jpg
+art-source/studies/esper-elfy/199-mycel.jpg
+lagoon-turn.png
+docs/plans/park/revision/pocket.png
+
+Saved run and prompt
+https://aistudio.google.com/prompts/1YsaXA0ymxwVEdDvDY-HOPevH--X-OTfq
+
+Use the six attachments to reconcile the shell villa, its miniature sofa, Mycel and the palms in one lagoon reveal. Keep the key’s framing and clarify the finished surfaces. The floor plan governs usable space.
+
+Generation prompt
+
+Deliver ONE single full-bleed 16:9 high resolution production background for an original, illustrated alien toy park. The supplied finished color painting with a tall mushroom shopper offering a red sofa to a pink model house (agate-lagoon-v2-gpt-key.png) is the approved style and composition. Preserve its gorgeous hand-painted gouache, selective ink contours, warmth, shadows in blues and violets, rich layered shapes, graceful agate frame, angle, character gesture and intimate storytelling. The gray graphic (lagoon-turn) is blocking only. No gray diagram in the output. Clean up and unify this painting as a finished background for animation, with disciplined edges, convincing contact shadows, beautifully designed reflections and clean forms, retaining its soul and all major placements. Do not turn it into photography, a shiny 3D render or smooth airbrush.
+
+Use the original visual references systematically: the square view of the pink Bubble Villa, liminal 194, defines the exact toy house. Pearl pink round bulb lifted on sculpted feet, generous blue asymmetric portholes, central glowing arched bay above the keyhole entrance and its flowing pink staircase, kidney pool. Retain that shape and adopt its clean, readable, translucent plastic surfaces. The colorful square lagoon 137 defines molded transparent jelly palms in shades of emerald and gold, coral-colored trunks, fluted turquoise round cabanas with translucent pink parasol roofs across the water on the left. Use pocket.png ONLY for convincing small-scale polished toy materials. No other toys. The two views on white of Mycel 199 define a SINGLE adult alien on the right: orange cap-shaped fluted crown with very dark gills, charcoal planes of his sculpted face, small amber eyes, violet crossover coat trimmed with delicately tooled bronze, russet trousers and bronze boots. His head is part of him, no hat. Calm expression looking down at the toy. Full figure, natural weight on his feet. He gently balances ONE miniature vermilion two-cushion sofa, palm up, touching it from below with an elegant natural hand. Make real contact. The little sofa is clearly silhouetted in the blue between the dollhouse and his chest. This instantly tells us the entire villa is a tabletop toy. Keep the table's brushed brass rim, miniature pool, dark fluted body, and Mycel safely off the walkway.
+
+A dry, level, comfortably generous path curves out at the left beside the lagoon. Inlay softly colored translucent oval shapes flush with the pavement with NO raised stones or lips. Continue the slim brass railing all the way along the water edge in the distance, including behind the visitor. Leave a clean opening in the sky behind the acting hand. Keep fine crisp detail where his hand meets the red sofa, eyes, toy and arch strata. Allow atmospheric simplification of the distant cabanas and light. Same view from just inside the banded blue-violet rock arch, a soft frame of jewel leaves and geode clusters at the margins. No lettering, graphic marks, logos, signage, reference frames, split panels, extra characters or diagrams.

@@ -2,6 +2,8 @@
 
 17 December 2026 · Design notes for the next remodel · [Brand direction](bopis-brand-direction.md) · [Idea checklist](bopis-idea-checklist.md)
 
+[Connected worlds](plans/park/connected-worlds.md) brings the theme park research, walk-under spaces and return views together. Compare the [two routes under Sky Hall](plans/park/revision/crossing-walks.svg) with the north wing paintings.
+
 [Desert market](esper-elfy-world.md#desert-market) and [garden walkway](esper-elfy-world.md#garden-walkway) · Try following the lava channel from the stalls to floor windows above dining.
 
 [Amphitheater](esper-elfy-world.md#amphitheater) · Check stage views from the upper stair.

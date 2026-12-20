@@ -1,5 +1,9 @@
 # Explore · Mountain Park review
 
+[Theme Park Visual Design · next pass](park/theme-park-visual-design.md)
+
+**[Connected worlds](park/connected-worlds.md)** · Six design principles, the art behind the transitions and a [walk under Sky Hall](park/revision/crossing-walks.svg). Start here to compare the guest experience across drafts.
+
 **Open study 02** · Compare the [hover train, larger hall, darker theatre and product inventory](park/revision/README.md) with the first draft below. These remain alternatives for review.
 
 **Start with the [seven blueprints and new cutaway](park/atlas/README.md).** Compare the [Pond room](park/atlas/pond.md) with its [painting](park/pond.png), then follow the [three walks](park/atlas/README.md#three-walks). See the [24 scene studies](park/gallery.md) and the [earlier plans](park/README.md) for the full design history. The close mountain is in Explore. The new store layout, show, packaging and checkout are proposals for Steven’s review. The single [team TODO](../../coordination/README.md) tracks work across agents. The [decision log](../../coordination/refactor/README.md) records the refactor and the scope of Explore.

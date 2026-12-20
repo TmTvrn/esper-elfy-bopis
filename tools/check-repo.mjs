@@ -77,7 +77,7 @@ function walk(dir, predicate, out = []) {
 function mdHeadingSlugs(text) {
   const slugs = new Set()
   for (const match of text.matchAll(/^#{1,6}\s+(.+)$/gm)) {
-    const slug = match[1].trim().toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-')
+    const slug = match[1].toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
     slugs.add(slug)
   }
   return slugs

@@ -11,57 +11,66 @@
 <rect x="90" y="191" width="754" height="551" rx="0" fill="url(#g)" stroke="none" stroke-width="1"/>
 <rect x="90" y="155" width="754" height="36" rx="0" fill="url(#crew)" stroke="none" stroke-width="1"/>
 <text x="467" y="179" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="2" fill="#f4f0dc">SCENIC SERVICE     /     LOCKED</text>
-<rect x="90" y="742" width="754" height="145" rx="0" fill="#15393b" stroke="#68f9db" stroke-width="1"/>
-<text x="467" y="831" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="1" fill="#68f9db">←     QUIET LOOP     /     5 m CLEAR     →</text>
-<text x="467" y="862" font-weight="400" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Music   •   Vinyl windows   •   Lift connection</text>
-<rect x="97.25" y="356.3" width="137.75" height="126.14999999999999" rx="12" fill="#331d2a" stroke="#ff735d" stroke-width="2"/>
+<rect x="90" y="800" width="754" height="116" rx="0" fill="#15393b" stroke="#68f9db" stroke-width="1"/>
+<text x="467" y="860" font-weight="700" font-size="20" text-anchor="middle" letter-spacing="1" fill="#68f9db">←     QUIET LOOP     /     4 m CLEAR     →</text>
+<text x="467" y="897" font-weight="400" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">z 40–44   •   Retain bay 39 south of the walk</text>
+<rect x="97.25" y="356.30000000000007" width="137.75" height="126.14999999999984" rx="12" fill="#331d2a" stroke="#ff735d" stroke-width="2"/>
 <text x="166.125" y="416.375" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff735d">H3   •   TEETH</text>
 <text x="166.125" y="441.375" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Mab + five</text>
-<rect x="97.25" y="199.70000000000005" width="223.3" height="136.3" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
+<rect x="97.25" y="199.69999999999993" width="223.29999999999998" height="136.30000000000007" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
 <text x="208.89999999999998" y="264.84999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">H4   /   Cabinet 13</text>
 <text x="208.89999999999998" y="289.84999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Tessel faces Mab</text>
-<rect x="333.6" y="199.70000000000005" width="268.25" height="107.30000000000001" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
-<text x="467.725" y="250.34999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ffcc69">H5   /   Play yard</text>
-<text x="467.725" y="275.34999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Window + drain</text>
-<rect x="612" y="199.70000000000005" width="223.3" height="136.3" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
+<rect x="333.59999999999997" y="199.69999999999993" width="268.25000000000006" height="107.30000000000008" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
+<text x="467.72499999999997" y="250.34999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ffcc69">H5   /   Play yard</text>
+<text x="467.72499999999997" y="275.34999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Window + drain</text>
+<rect x="612" y="199.69999999999993" width="223.3" height="136.30000000000007" rx="12" fill="#331d2a" stroke="#ffcc69" stroke-width="2"/>
 <text x="723.6500000000001" y="264.84999999999997" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ffcc69">H6   /   Bridge den</text>
 <text x="723.6500000000001" y="289.84999999999997" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Two silhouettes</text>
-<rect x="699" y="356.3" width="136.3" height="126.14999999999999" rx="12" fill="#331d2a" stroke="#82dcff" stroke-width="2"/>
+<rect x="699" y="356.30000000000007" width="136.3" height="126.14999999999984" rx="12" fill="#331d2a" stroke="#82dcff" stroke-width="2"/>
 <text x="767.1500000000001" y="416.375" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#82dcff">H7   •   ICE</text>
 <text x="767.1500000000001" y="441.375" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Rimejaw</text>
-<rect x="97.25" y="488.25" width="137.75" height="33.349999999999994" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
-<text x="166.125" y="510.92500000000007" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">H2   •   STUB</text>
-<text x="166.125" y="526.9250000000001" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
-<rect x="699" y="488.25" width="136.3" height="33.349999999999994" rx="12" fill="#331d2a" stroke="#bbfa3b" stroke-width="2"/>
-<text x="767.1500000000001" y="510.92500000000007" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#bbfa3b">H8   •   BUD</text>
-<text x="767.1500000000001" y="526.9250000000001" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
-<rect x="359.70000000000005" y="466.5" width="214.60000000000002" height="101.5" rx="12" fill="#331d2a" stroke="#a3877a" stroke-width="2"/>
+<rect x="97.25" y="488.25" width="137.75" height="33.34999999999996" rx="12" fill="#331d2a" stroke="#ff84bd" stroke-width="2"/>
+<text x="166.125" y="510.92499999999995" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#ff84bd">H2   •   STUB</text>
+<text x="166.125" y="526.925" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
+<rect x="699" y="488.25" width="136.3" height="33.34999999999996" rx="12" fill="#331d2a" stroke="#bbfa3b" stroke-width="2"/>
+<text x="767.1500000000001" y="510.92499999999995" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#bbfa3b">H8   •   BUD</text>
+<text x="767.1500000000001" y="526.925" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc"></text>
+<rect x="359.70000000000005" y="466.5" width="214.59999999999997" height="101.5" rx="12" fill="#331d2a" stroke="#a3877a" stroke-width="2"/>
 <text x="467.0" y="514.25" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="0" fill="#a3877a">PROP CELLAR</text>
 <text x="467.0" y="539.25" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">Closed to guests</text>
-<path d="M90 742h116 M339.4 742h12" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
-<path d="M583 742h116 M832.4000000000001 742h12" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
-<path d="M340 625H190 M595 625H744" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
-<path d="M340 625V486 M595 625V486 M340 742H595" stroke="#f4f0dc" stroke-width="9" fill="none" stroke-dasharray="none"/>
-<path d="M265 797 V685 H140 V582 H284 V403 Q284 363 324 363 H611 Q650 363 650 404 V582 H792 V685 H670 V797" stroke="#ffcc69" stroke-width="3" fill="none" stroke-dasharray="6 7"/>
-<g transform="translate(265 757)rotate(0)">
+<rect x="90" y="727.5" width="81.20000000000002" height="14.5" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="235" y="727.5" width="379.9" height="14.5" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="678.7" y="727.5" width="165.29999999999998" height="14.5" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="162.5" y="620.1999999999999" width="171.68000000000006" height="5.800000000000082" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="600.69" y="620.1999999999999" width="143.26000000000002" height="5.800000000000082" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="93.33499999999995" y="536.0999999999999" width="141.66500000000005" height="5.800000000000082" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="687.4000000000001" y="536.0999999999999" width="156.60000000000002" height="5.800000000000082" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="334.18000000000006" y="466.5" width="5.799999999999979" height="261.0" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="594.89" y="466.5" width="5.799999999999979" height="261.0" rx="0" fill="#f4f0dc" stroke="none" stroke-width="1"/>
+<rect x="243.70000000000002" y="742.58" width="365.4" height="47.84999999999996" rx="0" fill="#3c495e" stroke="none" stroke-width="1"/>
+<rect x="683.05" y="742.58" width="160.95000000000002" height="47.84999999999996" rx="0" fill="#3c495e" stroke="none" stroke-width="1"/>
+<text x="426" y="773" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">MUSIC   /   12.6 m</text>
+<text x="760" y="773" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">ODD SQUAD</text>
+<path d="M203.09999999999997,858 203.09999999999997,678.1999999999999 129.15000000000003,678.1999999999999 129.15000000000003,581.0500000000001 284.29999999999995,581.0500000000001 284.29999999999995,388.19999999999993 646.8,388.19999999999993 646.8,581.0500000000001 791.8,581.0500000000001 791.8,678.1999999999999 646.8,678.1999999999999 646.8,858" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="6 7"/>
+<g transform="translate(203.09999999999997 742)rotate(0)">
 <path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
-<g transform="translate(284 440)rotate(0)">
+<g transform="translate(284.29999999999995 481)rotate(0)">
 <path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
-<g transform="translate(465 363)rotate(90)">
+<g transform="translate(467 388.19999999999993)rotate(90)">
 <path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
-<g transform="translate(650 452)rotate(180)">
+<g transform="translate(646.8 510)rotate(180)">
 <path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
-<g transform="translate(670 787)rotate(180)">
+<g transform="translate(646.8 742)rotate(180)">
 <path d="M-7 6L0 -6L7 6" stroke="#ffcc69" stroke-width="4" fill="none" stroke-dasharray="none"/>
 </g>
-<text x="122" y="780" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">H1   /   IN</text>
-<text x="711" y="780" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">OUT</text>
+<text x="113" y="778" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">IN</text>
+<text x="584" y="778" font-weight="700" font-size="18" text-anchor="start" letter-spacing="0" fill="#ffcc69">OUT</text>
 <text x="467" y="681" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="2" fill="#a6bdcc">LIGHT LOCK</text>
-<text x="467" y="706" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">Test both views</text>
+<text x="467" y="706" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">2.2 m doors</text>
 <text x="467" y="411" font-weight="400" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">3.2 m headroom</text>
 <text x="910" y="192" font-weight="700" font-size="34" text-anchor="start" letter-spacing="0" fill="#f4f0dc">A theatre with a secret yard</text>
 <rect x="910" y="235" width="6" height="23" rx="0" fill="#ff735d" stroke="none" stroke-width="1"/>
@@ -84,5 +93,5 @@
 <text x="910" y="785" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The ice drips. A bud unzips into a molar. A little</text>
 <text x="910" y="812" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">flame picks out the way back to the music. Keep</text>
 <text x="910" y="839" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">all moving parts inside the display boundary.</text>
-<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">26 × 19 m gross theatre    /    entrance and sight baffles require a two-height test</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">26 × 19 m gross theatre    /    opaque screens block direct views    •    check spill light in 3D</text>
 </svg>

@@ -21,7 +21,7 @@ Reserve a **2.60 m square** per lift table. The nearest side of the new passage 
 
 - **Front fit.** A intersects Cozy Construct. Slide that display south 5.80 m. D intersects Ladder Track. Move the demonstration to R2. These two moves clear the tables against the existing shell plus [reviewed obstacles](../sketch.mjs). Recheck the moved demo, price targets and checkout walk in the new layout.
 - **Passing space.** At each table hold |x| 11.30–14.50 as the inner aisle and 17.10–18.90 as the outer bypass. Protect z 8.40–12.40 in front and 56.40–60.40 at the back. Two 0.90 m buffered carts and a 0.50 m player proxy leave 0.90 m total in the 3.20 m straight aisle. Give way at turns. Keep the 1.80 m bypass free of queues. Use a reservation light on the cart, with no waiting line or unguarded pit.
-- **Other routes.** Preserve the full surface walk, 5 m central link and 5 m east–west cross aisle at z 46–51. Maintain step-free boarding with a flush threshold and a stationary hold until the visitor accepts. The Lantern Lift stays available for Loop and Attic. This first circuit only serves Station. Staff take the separate freight lift.
+- **Other routes.** Preserve the full surface walk, 5 m central link and 5 m east–west cross aisle at z 46.5–51.5. Maintain step-free boarding with a flush threshold and a stationary hold until the visitor accepts. The Lantern Lift stays available for Loop and Attic. This first circuit only serves Station. Staff take the separate freight lift.
 
 ## Dispatch and time
 

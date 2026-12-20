@@ -90,7 +90,7 @@ patchgrowl	Patchgrowl	48	patchgrowl	active	patchwork	40	studio=4,patchwork=1	5	s
 rivet_warden	Rivet Warden	49	rivet_warden	active	robotShop	05	robotShop=2	2	-	S5	Understone	05	-	open	GLB	-	Cockpit and robot kit at the snap-joint bench
 hexblight_totem	Hexblight Totem	52	hexblight_totem	active	vaultgame	44	vaultgame=1	1	-	S2	Ink Arcade	44	-	open	GLB	-	Vault game pieces and board
 globbo_prime	Globbo Prime	56	globbo_prime	active	titans	36	games=1,titans=10	11	games → pawn	L5	Cast Parade	36	-	open	custom	-	Tiny Titans paired with a still pose card
-chalkfiend	Chalkfiend	70	chalkfiend	active	vinyl	38	vinyl=4	4	-	L6	Vinyl Vault	38	-	open	GLB	-	Vinyl Vault collector editions
+chalkfiend	Chalkfiend	70	chalkfiend	active	vinyl	38	vinyl=1	1	-	L6	Vinyl Vault	38	-	open	GLB	-	Vinyl Vault collector editions
 scrapjaw	Scrapjaw	72	scrapjaw	active	pit	25	pit=1	1	-	S8	Skyway	25	-	open	GLB	-	Scrap racers beside the pit stop
 tracewalker	Tracewalker	78	tracewalker	active	signal	09	signal=1,front9=1	2	front9 → preview	L2	Pulse Arcade	09	-	open	GLB	-	Signal Club controllers on the co-op shelf
 sporelight_drifter	Sporelight Drifter	79	sporelight_drifter	active	island-bookhouse	07	story-end=3,island-bookhouse=3	6	story-end → same-line display	A1	Opal Atelier	07	-	open	GLB	-	Folding storybook room with a miniature resident
@@ -212,7 +212,7 @@ fadefrond	Fadefrond	380	fadefrond	active	thimble	42	thimble=1	1	-	A4	High Orchar
 mendmoss	Mendmoss	381	mendmoss	active	oddle	40	island-drums=1,oddle=5	6	island-drums → lookout	S6	Tumble Yard	17	-	open	custom	reroute	Oddle soft hand sample at first play with a lookout cameo
 gazestone	Gazestone	383	gazestone	active	minerals	16	minerals=1	1	-	S5	Understone	S5-G	geode-gazestone	open	custom	reroute	Deep Glow mineral specimens at the geology bench
 stalkeye	Stalkeye	386	stalkeye	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	packed	original pack | reroute	Little Wild figures around the terrarium
-twinsprout	Twinsprout	387	twinsprout	active	vinyl	38	vinyl=4	4	-	L6	Vinyl Vault	38	-	open	custom	-	Vinyl Vault collector editions
+twinsprout	Twinsprout	387	twinsprout	active	vinyl	38	vinyl=1	1	-	L6	Vinyl Vault	38	-	open	custom	-	Vinyl Vault collector editions
 hornbloom	Hornbloom	389	hornbloom	active	metal	02	metal=1	1	-	L5	Cast Parade	02	-	open	packed	original pack	Floral trumpet opposite Bellowcone in the paired figure set
 tetherburr	Tetherburr	390	tetherburr	active	thimble	42	thimble=1	1	-	A4	High Orchard	23	-	open	packed	original pack | reroute	Little Wild figures around the terrarium
 edgewright	Edgewright	451	edgewright	active	heroes	35	heroes=1	1	-	L5	Cast Parade	35	-	open	packed	fit study	Hero Hall pose sample and still figure share the same stage

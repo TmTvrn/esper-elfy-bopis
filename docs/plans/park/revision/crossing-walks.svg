@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans,sans-serif"><title>Two walks home to the water</title>
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#aecad9" opacity=".09"/></pattern><pattern id="crew" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="12" height="12" fill="#344250"/><path d="M2 0V12" stroke="#44596c" stroke-width="4"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#091421" stroke="none" stroke-width="1"/>
+<text x="54" y="50" font-weight="700" font-size="17" text-anchor="start" letter-spacing="2" fill="#68f9db">MOUNTAIN PARK    /    02     +     05    /    SKY HALL</text>
+<text x="54" y="104" font-weight="700" font-size="46" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Two walks home to the water</text>
+<text x="1546" y="100" font-weight="600" font-size="18" text-anchor="end" letter-spacing="1" fill="#a6bdcc">STATION    /    FLOOR INLAY STUDY     •     NORTH ↑</text>
+<path d="M54 126H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M54 942H1546" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="54" y="978" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1" fill="#a6bdcc">ESPER ELFY     /     EXPLORE      •      PROPOSAL ONLY</text>
+<text x="80" y="175" font-weight="700" font-size="21" text-anchor="start" letter-spacing="1" fill="#88ccff">WEST    /    RELAY WORKS</text>
+<text x="800" y="175" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="1" fill="#a6bdcc">STAFF CORRIDOR BEYOND</text>
+<text x="1520" y="175" font-weight="700" font-size="21" text-anchor="end" letter-spacing="1" fill="#ffb55d">EAST    /    DRY CANYON</text>
+<rect x="80" y="202" width="1440" height="456" rx="4" fill="#112439" stroke="#425671" stroke-width="1.5"/>
+<rect x="80" y="526.0" width="1440" height="120.0" rx="4" fill="#163b43" stroke="none" stroke-width="1.5"/>
+<rect x="740.0" y="202" width="120.0" height="324.0" rx="4" fill="#163b43" stroke="none" stroke-width="1.5"/>
+<text x="62" y="664" font-weight="500" font-size="16" text-anchor="end" letter-spacing="0" fill="#a6bdcc">46</text>
+<text x="62" y="532.0" font-weight="500" font-size="16" text-anchor="end" letter-spacing="0" fill="#a6bdcc">51.5</text>
+<text x="62" y="376" font-weight="500" font-size="16" text-anchor="end" letter-spacing="0" fill="#a6bdcc">58</text>
+<text x="62" y="208" font-weight="500" font-size="16" text-anchor="end" letter-spacing="0" fill="#a6bdcc">65</text>
+<rect x="565.76" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(639.6800000000001 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">12  •  Tech</text>
+</g>
+<rect x="409.76000000000005" y="202.0" width="147.83999999999997" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(483.68 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">09  •  Decks</text>
+</g>
+<rect x="253.76" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(327.68 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">10  •  Games</text>
+</g>
+<rect x="97.75999999999999" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(171.68000000000006 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">24  •  Studio</text>
+</g>
+<rect x="572.96" y="350.7999999999999" width="147.84000000000003" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(646.88 370.0) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">44  •  Table</text>
+</g>
+<rect x="161.36" y="350.7999999999999" width="147.84" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(235.27999999999997 370.0) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">05  •  Mechs</text>
+</g>
+<rect x="572.96" y="487.59999999999997" width="147.84000000000003" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(646.88 506.80000000000007) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">11  •  Pocket</text>
+</g>
+<rect x="161.36" y="487.59999999999997" width="147.84" height="38.400000000000034" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(235.27999999999997 506.80000000000007) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">34  •  Pixels</text>
+</g>
+<rect x="80.0" y="318.1600000000001" width="38.400000000000034" height="147.83999999999992" rx="4" fill="#233f66" stroke="#88ccff" stroke-width="1.5"/>
+<g transform="translate(99.20000000000005 392.08000000000004) rotate(-90)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">33  •  Bits</text>
+</g>
+<rect x="346.40000000000003" y="312.40000000000003" width="182.39999999999995" height="96.0" rx="4" fill="#133b42" stroke="#68f9db" stroke-width="1.5"/>
+<rect x="389.59999999999997" y="338.8" width="62.4" height="62.4" rx="6" fill="#68f9db" stroke="none" stroke-width="1"/>
+<text x="420.79999999999995" y="377" font-weight="700" font-size="21" text-anchor="middle" letter-spacing="0" fill="#091421">B</text>
+<text x="368" y="376" font-weight="600" font-size="15" text-anchor="middle" letter-spacing="0" fill="#68f9db">1.8</text>
+<text x="224" y="300.40000000000003" font-weight="500" font-size="17" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">3 m behind the lift</text>
+<text x="224" y="448.0" font-weight="500" font-size="17" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">4.1 m between rows</text>
+<rect x="886.4" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(960.3199999999999 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R1  •  Trail</text>
+</g>
+<rect x="1042.4" y="202.0" width="147.83999999999997" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1116.32 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R1  •  Cycles</text>
+</g>
+<rect x="1198.4" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1272.32 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R2  •  Ladder</text>
+</g>
+<rect x="1354.4" y="202.0" width="147.84" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1428.32 221.19999999999993) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">25  •  4×4</text>
+</g>
+<rect x="879.2" y="350.7999999999999" width="147.84000000000003" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(953.12 370.0) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R1  •  Odd</text>
+</g>
+<rect x="1290.8" y="350.7999999999999" width="147.84" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1364.72 370.0) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R2  •  Trucks</text>
+</g>
+<rect x="879.2" y="487.59999999999997" width="147.84000000000003" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(953.12 506.80000000000007) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R3  •  Boards</text>
+</g>
+<rect x="1290.8" y="487.59999999999997" width="147.84" height="38.400000000000034" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1364.72 506.80000000000007) rotate(0)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R3  •  Skiffs</text>
+</g>
+<rect x="1481.6" y="318.1600000000001" width="38.400000000000034" height="147.83999999999992" rx="4" fill="#623923" stroke="#ffb55d" stroke-width="1.5"/>
+<g transform="translate(1500.8 392.08000000000004) rotate(-90)">
+<text x="0" y="6" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">R3  •  Pods</text>
+</g>
+<rect x="1071.2" y="312.40000000000003" width="182.39999999999995" height="96.0" rx="4" fill="#133b42" stroke="#68f9db" stroke-width="1.5"/>
+<rect x="1148.0" y="338.8" width="62.4" height="62.4" rx="6" fill="#68f9db" stroke="none" stroke-width="1"/>
+<text x="1179.2" y="377" font-weight="700" font-size="21" text-anchor="middle" letter-spacing="0" fill="#091421">C</text>
+<text x="1232" y="376" font-weight="600" font-size="15" text-anchor="middle" letter-spacing="0" fill="#68f9db">1.8</text>
+<text x="1376" y="300.40000000000003" font-weight="500" font-size="17" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">3 m behind the lift</text>
+<text x="1376" y="448.0" font-weight="500" font-size="17" text-anchor="middle" letter-spacing="0" fill="#a6bdcc">4.1 m between rows</text>
+<path d="M82 584H1518" stroke="#0e2431" stroke-width="24" fill="none" stroke-dasharray="none"/>
+<path d="M82 578H1518 M82 590H1518" stroke="#68f9db" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M93 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M165 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M237 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M309 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M381 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M453 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M525 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M597 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M669 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M741 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M813 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M885 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M957 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1029 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1101 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1173 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1245 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1317 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1389 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M1461 584q15 -6 30 0t30 0" stroke="#54c1c5" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M360.80,658.00 360.80,526.00 428.00,458.80 490.40,458.80 490.40,302.80 516.80,276.40 738.80,276.40 772.40,310.00 772.40,586.00" stroke="#091421" stroke-width="15" fill="none" stroke-dasharray="none"/>
+<path d="M360.80,658.00 360.80,526.00 428.00,458.80 490.40,458.80 490.40,302.80 516.80,276.40 738.80,276.40 772.40,310.00 772.40,586.00" stroke="#88ccff" stroke-width="10" fill="none" stroke-dasharray="none"/>
+<path d="M360.80,658.00 360.80,526.00 428.00,458.80 490.40,458.80 490.40,302.80 516.80,276.40 738.80,276.40 772.40,310.00 772.40,586.00" stroke="#091421" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<g transform="translate(360.79999999999995 586) rotate(0)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(490.4 364.0) rotate(0)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(632 276.40000000000003) rotate(90)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(772.4 432.40000000000003) rotate(180)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<circle cx="772.4" cy="586" r="10" fill="#c8adff" stroke="#091421" stroke-width="3"/>
+<path d="M1239.20,658.00 1239.20,586.00 1239.14,580.67 1238.95,575.46 1238.63,570.39 1238.19,565.45 1237.62,560.64 1236.92,555.96 1236.10,551.42 1235.15,547.00 1234.07,542.72 1232.87,538.56 1231.54,534.54 1230.09,530.65 1228.51,526.89 1226.80,523.26 1224.96,519.77 1223.00,516.40 1220.91,513.17 1218.70,510.06 1216.36,507.09 1213.89,504.25 1211.29,501.54 1208.57,498.96 1205.72,496.52 1202.75,494.20 1199.65,492.02 1196.42,489.96 1193.07,488.04 1189.59,486.25 1185.98,484.59 1182.25,483.06 1178.39,481.67 1174.40,480.40 1170.41,479.17 1166.55,477.87 1162.82,476.50 1159.21,475.07 1155.73,473.58 1152.38,472.02 1149.15,470.39 1146.05,468.70 1143.08,466.94 1140.23,465.12 1137.51,463.23 1134.91,461.28 1132.44,459.25 1130.10,457.17 1127.89,455.02 1125.80,452.80 1123.84,450.52 1122.00,448.17 1120.29,445.75 1118.71,443.28 1117.26,440.73 1115.93,438.12 1114.73,435.44 1113.65,432.70 1112.70,429.89 1111.88,427.02 1111.18,424.08 1110.61,421.07 1110.17,418.00 1109.85,414.87 1109.66,411.67 1109.60,408.40 1109.60,329.20 1109.55,325.95 1109.39,322.81 1109.14,319.76 1108.78,316.82 1108.31,313.99 1107.74,311.26 1107.07,308.63 1106.30,306.10 1105.42,303.68 1104.44,301.36 1103.36,299.14 1102.17,297.03 1100.89,295.01 1099.49,293.11 1098.00,291.30 1096.40,289.60 1094.70,288.00 1092.89,286.51 1090.99,285.11 1088.97,283.82 1086.86,282.64 1084.64,281.56 1082.32,280.58 1079.90,279.70 1077.37,278.93 1074.74,278.26 1072.01,277.69 1069.17,277.22 1066.24,276.86 1063.19,276.61 1060.05,276.45 1056.80,276.40 892.40,276.40 888.41,276.46 884.55,276.65 880.82,276.97 877.21,277.41 873.73,277.98 870.38,278.68 867.15,279.50 864.05,280.45 861.08,281.53 858.23,282.73 855.51,284.06 852.91,285.51 850.44,287.09 848.10,288.80 845.89,290.64 843.80,292.60 841.84,294.69 840.00,296.90 838.29,299.24 836.71,301.71 835.26,304.31 833.93,307.03 832.73,309.88 831.65,312.85 830.70,315.95 829.88,319.18 829.18,322.53 828.61,326.01 828.17,329.62 827.85,333.35 827.66,337.21 827.60,341.20 827.60,586.00" stroke="#091421" stroke-width="15" fill="none" stroke-dasharray="none"/>
+<path d="M1239.20,658.00 1239.20,586.00 1239.14,580.67 1238.95,575.46 1238.63,570.39 1238.19,565.45 1237.62,560.64 1236.92,555.96 1236.10,551.42 1235.15,547.00 1234.07,542.72 1232.87,538.56 1231.54,534.54 1230.09,530.65 1228.51,526.89 1226.80,523.26 1224.96,519.77 1223.00,516.40 1220.91,513.17 1218.70,510.06 1216.36,507.09 1213.89,504.25 1211.29,501.54 1208.57,498.96 1205.72,496.52 1202.75,494.20 1199.65,492.02 1196.42,489.96 1193.07,488.04 1189.59,486.25 1185.98,484.59 1182.25,483.06 1178.39,481.67 1174.40,480.40 1170.41,479.17 1166.55,477.87 1162.82,476.50 1159.21,475.07 1155.73,473.58 1152.38,472.02 1149.15,470.39 1146.05,468.70 1143.08,466.94 1140.23,465.12 1137.51,463.23 1134.91,461.28 1132.44,459.25 1130.10,457.17 1127.89,455.02 1125.80,452.80 1123.84,450.52 1122.00,448.17 1120.29,445.75 1118.71,443.28 1117.26,440.73 1115.93,438.12 1114.73,435.44 1113.65,432.70 1112.70,429.89 1111.88,427.02 1111.18,424.08 1110.61,421.07 1110.17,418.00 1109.85,414.87 1109.66,411.67 1109.60,408.40 1109.60,329.20 1109.55,325.95 1109.39,322.81 1109.14,319.76 1108.78,316.82 1108.31,313.99 1107.74,311.26 1107.07,308.63 1106.30,306.10 1105.42,303.68 1104.44,301.36 1103.36,299.14 1102.17,297.03 1100.89,295.01 1099.49,293.11 1098.00,291.30 1096.40,289.60 1094.70,288.00 1092.89,286.51 1090.99,285.11 1088.97,283.82 1086.86,282.64 1084.64,281.56 1082.32,280.58 1079.90,279.70 1077.37,278.93 1074.74,278.26 1072.01,277.69 1069.17,277.22 1066.24,276.86 1063.19,276.61 1060.05,276.45 1056.80,276.40 892.40,276.40 888.41,276.46 884.55,276.65 880.82,276.97 877.21,277.41 873.73,277.98 870.38,278.68 867.15,279.50 864.05,280.45 861.08,281.53 858.23,282.73 855.51,284.06 852.91,285.51 850.44,287.09 848.10,288.80 845.89,290.64 843.80,292.60 841.84,294.69 840.00,296.90 838.29,299.24 836.71,301.71 835.26,304.31 833.93,307.03 832.73,309.88 831.65,312.85 830.70,315.95 829.88,319.18 829.18,322.53 828.61,326.01 828.17,329.62 827.85,333.35 827.66,337.21 827.60,341.20 827.60,586.00" stroke="#ffb55d" stroke-width="10" fill="none" stroke-dasharray="none"/>
+<path d="M1239.20,658.00 1239.20,586.00 1239.14,580.67 1238.95,575.46 1238.63,570.39 1238.19,565.45 1237.62,560.64 1236.92,555.96 1236.10,551.42 1235.15,547.00 1234.07,542.72 1232.87,538.56 1231.54,534.54 1230.09,530.65 1228.51,526.89 1226.80,523.26 1224.96,519.77 1223.00,516.40 1220.91,513.17 1218.70,510.06 1216.36,507.09 1213.89,504.25 1211.29,501.54 1208.57,498.96 1205.72,496.52 1202.75,494.20 1199.65,492.02 1196.42,489.96 1193.07,488.04 1189.59,486.25 1185.98,484.59 1182.25,483.06 1178.39,481.67 1174.40,480.40 1170.41,479.17 1166.55,477.87 1162.82,476.50 1159.21,475.07 1155.73,473.58 1152.38,472.02 1149.15,470.39 1146.05,468.70 1143.08,466.94 1140.23,465.12 1137.51,463.23 1134.91,461.28 1132.44,459.25 1130.10,457.17 1127.89,455.02 1125.80,452.80 1123.84,450.52 1122.00,448.17 1120.29,445.75 1118.71,443.28 1117.26,440.73 1115.93,438.12 1114.73,435.44 1113.65,432.70 1112.70,429.89 1111.88,427.02 1111.18,424.08 1110.61,421.07 1110.17,418.00 1109.85,414.87 1109.66,411.67 1109.60,408.40 1109.60,329.20 1109.55,325.95 1109.39,322.81 1109.14,319.76 1108.78,316.82 1108.31,313.99 1107.74,311.26 1107.07,308.63 1106.30,306.10 1105.42,303.68 1104.44,301.36 1103.36,299.14 1102.17,297.03 1100.89,295.01 1099.49,293.11 1098.00,291.30 1096.40,289.60 1094.70,288.00 1092.89,286.51 1090.99,285.11 1088.97,283.82 1086.86,282.64 1084.64,281.56 1082.32,280.58 1079.90,279.70 1077.37,278.93 1074.74,278.26 1072.01,277.69 1069.17,277.22 1066.24,276.86 1063.19,276.61 1060.05,276.45 1056.80,276.40 892.40,276.40 888.41,276.46 884.55,276.65 880.82,276.97 877.21,277.41 873.73,277.98 870.38,278.68 867.15,279.50 864.05,280.45 861.08,281.53 858.23,282.73 855.51,284.06 852.91,285.51 850.44,287.09 848.10,288.80 845.89,290.64 843.80,292.60 841.84,294.69 840.00,296.90 838.29,299.24 836.71,301.71 835.26,304.31 833.93,307.03 832.73,309.88 831.65,312.85 830.70,315.95 829.88,319.18 829.18,322.53 828.61,326.01 828.17,329.62 827.85,333.35 827.66,337.21 827.60,341.20 827.60,586.00" stroke="#091421" stroke-width="3" fill="none" stroke-dasharray="1 15"/>
+<g transform="translate(1239.2 586) rotate(0)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(1109.6 364.0) rotate(0)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(968 276.40000000000003) rotate(-90)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<g transform="translate(827.6 432.40000000000003) rotate(180)">
+<path d="M-9 6L0 -6L9 6" stroke="#091421" stroke-width="9" fill="none" stroke-dasharray="none"/>
+<path d="M-9 6L0 -6L9 6" stroke="#f4f0dc" stroke-width="4" fill="none" stroke-dasharray="none"/>
+</g>
+<circle cx="827.6" cy="586" r="10" fill="#c8adff" stroke="#091421" stroke-width="3"/>
+<rect x="80" y="646.0" width="220.79999999999998" height="12.0" rx="4" fill="#a6bdcc" stroke="none" stroke-width="1.5"/>
+<rect x="420.79999999999995" y="646.0" width="758.4000000000001" height="12.0" rx="4" fill="#a6bdcc" stroke="none" stroke-width="1.5"/>
+<rect x="1299.2" y="646.0" width="220.79999999999998" height="12.0" rx="4" fill="#a6bdcc" stroke="none" stroke-width="1.5"/>
+<text x="360.79999999999995" y="697" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="1" fill="#f4f0dc">S5    /    GARAGE</text>
+<text x="1239.2" y="697" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="1" fill="#f4f0dc">S8    /    SKYWAY</text>
+<text x="584" y="555" font-weight="600" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">5 m public crossing</text>
+<text x="1016" y="555" font-weight="600" font-size="18" text-anchor="middle" letter-spacing="0" fill="#f4f0dc">5 m public crossing</text>
+<text x="800" y="635" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="1" fill="#68f9db">SKY HALL ABOVE    /    WATER UNDER GLASS</text>
+<text x="800" y="697" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="1" fill="#c8adff">RETURN TO THE SPRING VIA EITHER GATE</text>
+<path d="M80 728H1520" stroke="#385063" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="80" y="758" width="6" height="23" rx="0" fill="#88ccff" stroke="none" stroke-width="1"/>
+<text x="99" y="777" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#88ccff">01    /    Follow the contacts</text>
+<text x="80" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Two traces turn at the robot elbow.</text>
+<text x="80" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Hear them click at the game table.</text>
+<text x="80" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Keep the demo off the through lane.</text>
+<rect x="568" y="758" width="6" height="23" rx="0" fill="#68f9db" stroke="none" stroke-width="1"/>
+<text x="587" y="777" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#68f9db">02    /    Meet beneath the train</text>
+<text x="568" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Walk back down the shared middle.</text>
+<text x="568" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">The glass line is flush. Either gate</text>
+<text x="568" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">leads south to the spring and tills.</text>
+<rect x="1060" y="758" width="6" height="23" rx="0" fill="#ffb55d" stroke="none" stroke-width="1"/>
+<text x="1079" y="777" font-weight="700" font-size="24" text-anchor="start" letter-spacing="0" fill="#ffb55d">03    /    Bank under the skiff</text>
+<text x="1060" y="813" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Tire marks widen into a smooth bend.</text>
+<text x="1060" y="840" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Look past the ladder to the mesas.</text>
+<text x="1060" y="867" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#f4f0dc">Leave the full height open above.</text>
+<text x="1546" y="978" font-weight="400" font-size="17" text-anchor="end" letter-spacing="0" fill="#a6bdcc">Inlays show direction only    /    lift bypasses 1.8 m    •    test the old wall openings, queues and sightlines in 3D</text>
+</svg>
