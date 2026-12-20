@@ -125,7 +125,12 @@ try {
     await page.keyboard.press('KeyQ'); const shelf = await settle()
     const picks = []
     for (const turn of [false, true]) {
-      if (turn) { await page.evaluate(() => window.floorQA.turnToNeighbor()); await page.waitForTimeout(500) }
+      if (turn) {
+        await page.evaluate(() => window.floorQA.turnToNeighbor())
+        // The look event precedes the HUD refresh. On software WebGL even one
+        // frame can exceed 500 ms. Sample the same settled view as the first pick.
+        await settle()
+      }
       const aimed = await prompt()
       await page.keyboard.press('KeyE'); await page.waitForTimeout(500)
       picks.push({ aimed, basket: await basket() })
