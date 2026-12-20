@@ -96,14 +96,14 @@ function steed3d(x,y,z,a,s,c){
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// 088-089  TWINMOON RIDGE (was Arrowhead Ranch). South-west corner of A4, on the A1/A4 screen wall (z 35.0), facing north.
-//   Plum panel x 26.35-29.05, y +1.5..+3.7, no outer vector outline. Viewer's left (east): emblem, name, tag line.
+// 088-089  TWINMOON RIDGE (was Arrowhead Ranch). polish2: moved from the A4 south-west wall to the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza.
+//   Plum panel z 36.65-39.35, y +1.6..+3.8, no outer vector outline. Viewer's left (east): emblem, name, tag line.
 //   Viewer's right (west, towards the Mudberry yard): a lens-shaped window onto the steed at a rail fence under twin moons.
 //   The gold steed statue stands on a plinth in front of the east half.
 // ---------------------------------------------------------------------------------------------------------------------
 function twinmoon(){
  const {put,box,sign}=ctx
- const PX=27.7,PY=FY+2.6,PZ=35.05,A=PI,F=frame(PX,PY,PZ,A)
+ const PX=20.55,PY=FY+2.7,PZ=38.0,A=-PI/2,F=frame(PX,PY,PZ,A)    // polish2: on the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza
  put('box',...F(0,0,0),2.7,2.2,.1,PLUM,0,A,0)
  const WIN=[.65,.06],WW=1.12,WH=1.84,win=lens(WW,WH)
  plate('twinmoon-face',1350,1100,(a,w,h)=>{
@@ -120,7 +120,7 @@ function twinmoon(){
    a.letterSpacing='6px';a.fillText('TWINMOON',330,650,560)
    a.fillStyle=GOLD;a.font='bold 78px Georgia, serif';a.letterSpacing='34px';a.fillText('RIDGE',344,760)
    a.fillStyle=GOLD;for(const x of [92,568]){a.beginPath();a.moveTo(x,760);a.lineTo(x+(x<300?44:-44),744);a.lineTo(x+(x<300?44:-44),776);a.fill()}   // barbs flank the word
-   a.fillStyle=CREAM;a.font='34px Georgia, serif';a.letterSpacing='5px';a.fillText('TRAIL SHELTERS  ·  FIELD GEAR',330,870,600)
+   a.fillStyle=CREAM;a.font='34px Georgia, serif';a.letterSpacing='5px';a.fillText('TRAIL SHELTERS  ·  FIELD GEAR',330,870,520)
    // inset window: dusk sky, twin crescent moons, canyon arches, rail fence, the steed in a gold rim light
    const [wcx,wcy]=[(WIN[0]+1.35)*500,(1.1-WIN[1])*500],wx=wcx-WW*250,wy=wcy-WH*250,ww=WW*500,wh=WH*500
    a.save();path(wcx,wcy,ww,wh,win);a.clip()
@@ -140,25 +140,27 @@ function twinmoon(){
  slab(win.map(([u,v])=>[u*1.09+WIN[0],v*1.06+WIN[1]]),.05,GOLD,...F(0,0,.05),A,win.map(([u,v])=>[u+WIN[0],v+WIN[1]]).reverse())
  // panel edge trim: a thin brass lip on the top edge only (the outline of #88 is dropped)
  put('box',...F(0,1.12,.01),2.74,.04,.14,GOLD,0,A,0)
+ // polish2: a plum skirt under the panel (y 0.1 to 1.5) is the dark ground the gold steed reads against; the bare lavender screen matched its grey value
+ put('box',...F(0,-1.85,.0),2.7,1.5,.1,'#3a2352',0,A,0);put('box',...F(0,-1.1,.0),2.74,.04,.12,GOLD,0,A,0)
  // hero steed: gold statue on a plum stone plinth in front of the emblem half, head west
- const sx=28.3,sz=36.45,top=FY+.4
- put('box',sx,FY+.2,sz,.95,.4,.7,'#4a3260');put('box',sx,top+.01,sz,1.0,.04,.75,GOLD)
- steed3d(sx,top+.46,sz,A,.46,'#e2b54a')
- sign('Twinmoon Ridge',sx,FY+.2,sz-.355,.82,.15,PLUM,A,CREAM)
- // a rail fence stub behind the statue echoes the window
- for(const dx of [-.55,0,.55])put('post',sx+dx,FY+.28,35.35,.025,.28,.025,'#3d2438')
- put('box',sx,FY+.42,35.35,1.3,.03,.03,'#3d2438');put('box',sx,FY+.3,35.35,1.3,.03,.03,'#3d2438')
+ const G=frame(PX,FY,PZ,A),top=FY+.4,SU=-.6,SW=1.0                // statue: u -.6 (the emblem half), 1.0 m in front of the panel
+ put('box',...G(SU,.2,SW),.95,.4,.7,'#4a3260',0,A,0);put('box',...G(SU,top-FY+.01,SW),1.0,.04,.75,GOLD,0,A,0)
+ steed3d(...G(SU,top-FY+.46,SW),A,.46,'#e2b54a')
+ sign('Twinmoon Ridge',...G(SU,.2,SW+.355),.82,.15,PLUM,A,CREAM)       // on the plinth's front face (it faced into the plinth before polish2)
+ // a rail fence stub between the statue and the screen echoes the window
+ for(const du of [-.55,0,.55])put('post',...G(SU+du,.28,.25),.025,.28,.025,'#c9a24a')
+ put('box',...G(SU,.42,.25),1.3,.03,.03,'#c9a24a',0,A,0);put('box',...G(SU,.3,.25),1.3,.03,.03,'#c9a24a',0,A,0)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 090-094  FUZZWICK PROVISIONS (was Buck Wild Provisions). Camp pantry table at x 29.3-31.9, z 38.0-38.8 (just north of the
-//   Adventure Club tent, Canyon Daypack and SipZip). Mascot placeholder stands at its west end (28.5, 38.4).
+//   Adventure Club tent, Canyon Daypack and SipZip). Mascot placeholder stands at its west end (28.95, 38.4; polish2 moved it 0.45 m east so the bonsai plaque is clear).
 // ---------------------------------------------------------------------------------------------------------------------
 const FUR='#f1dfbf', FUR2='#fff3d6', SADDLE='#6d8fa6', TEAL='#5ee6d3', AMB='#ffb845'
 function fuzzwick(){
  const {put,tube,beam,sign}=ctx
  // ---- the mascot: fluffy alien, crossed eyes on the nose pod (#91), spoon across the muzzle and a sack on the head (#94)
- const A=PI,F=frame(28.5,FY,38.4,A),R=(k,u,v,w,rx,ry,rz,c,lit=false,rot=0)=>put(k,...F(u,v,w),rx,ry,rz,c,0,A,rot,lit)
+ const A=PI,F=frame(28.95,FY,38.4,A),R=(k,u,v,w,rx,ry,rz,c,lit=false,rot=0)=>put(k,...F(u,v,w),rx,ry,rz,c,0,A,rot,lit)
  for(const s of [-1,1]){R('round',s*.2,.07,.07,.14,.08,.17,FUR);R('round',s*.38,.6,.24,.1,.12,.1,FUR2)}                      // feet, paws
  R('round',0,.6,0,.42,.5,.36,FUR);R('round',0,.5,.2,.3,.36,.2,FUR2);R('round',-.02,.84,-.12,.3,.2,.2,SADDLE)                  // body, belly, saddle
  R('round',0,1.25,0,.4,.34,.34,FUR);R('round',-.12,1.4,-.1,.22,.12,.2,SADDLE)                                                 // head, cap patch
@@ -217,7 +219,7 @@ function fuzzwick(){
 //   its black card with red and blue offset shadows; the person and the creature of #104 and #106 are left out.
 // ---------------------------------------------------------------------------------------------------------------------
 function tallymark(){
- const {put,beam,box}=ctx,A=PI,F=frame(32.9,FY,38.3,A)
+ const {put,beam,box}=ctx,A=-PI/2,F=frame(20.3,FY,36.5,A)           // polish2: on the plaza beside the Twinmoon panel, facing west
  const cover=(i)=>(a,w,h)=>{
    a.fillStyle='#0b0b0d';a.fillRect(0,0,w,h)
    a.fillStyle='#1d4fe0';a.fillRect(14,14,w-14,h-14);a.fillStyle='#f0391f';a.fillRect(0,0,w-14,h-14);a.fillStyle='#f4efe3';a.fillRect(6,6,w-26,h-26)
@@ -241,12 +243,20 @@ function tallymark(){
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 098-099, 103  PLANT SECTION in A4's open west half: Rootlight bloom bench, leaf-badge placeholder, frond spiral planter.
-//   Bench x 27.35-28.25, z 45.2-47.0. Spiral planter round r 0.85 at (27.8, 43.9). Badge pole at (27.8, 47.15).
+//   polish2: bench centre (28.6, 40.2), spiral planter r 0.85 at (27.2, 40.2), badge pole at (28.6, 41.35) (were inside the lamp alcove).
 //   Complements the garden seat's tall Rootlight glass case in the north bay (34.0, 50.5): that is one retail unit, this is
 //   a bed of blooms; and its Stillgrove brass inlay passes 0.85 m clear to the south (z <= 42.2).
 // ---------------------------------------------------------------------------------------------------------------------
 function plants(){
- const {put,box,tube,beam,sign}=ctx,A=-PI/2
+ // polish2: the whole section moved out of the lamp alcove to the south side of the threshold corridor. Each piece is authored at its
+ // old spot and shifted: the spiral planter to (27.2, 40.2), the bench to (28.6, 40.2) and the badge pole to (28.6, 41.35).
+ let DX=0,DZ=0
+ const sh=p=>[p[0]+DX,p[1],p[2]+DZ]
+ const put=(k,x,y,z,...r)=>ctx.put(k,x+DX,y,z+DZ,...r),box=(x,y,z,...r)=>ctx.box(x+DX,y,z+DZ,...r)
+ const tube=(pts,...r)=>ctx.tube(pts.map(sh),...r),beam=(a,b,...r)=>ctx.beam(sh(a),sh(b),...r)
+ const sign=(t,x,y,z,...r)=>ctx.sign(t,x+DX,y,z+DZ,...r),slabS=(pts,d,c,x,y,z,a,...r)=>slab(pts,d,c,x+DX,y,z+DZ,a,...r)
+ const A=-PI/2
+ DX=.8;DZ=-5.9
  // ---- #98 Rootlight bloom bench: soil bed with seven stemmed three-petal blooms facing west (the Attic threshold side)
  put('box',27.8,FY+.25,46.1,.9,.5,1.8,'#d6c39f');put('box',27.8,FY+.52,46.1,.96,.05,1.86,'#d9a93c')
  put('box',27.8,FY+.57,46.1,.8,.08,1.7,'#4a3020');put('round',27.8,FY+.62,46.1,.34,.07,.8,'#3d281a')
@@ -260,15 +270,17 @@ function plants(){
  // trowel stand-in (the Earth-style trowel of #99 is pending): a grey rod and flat blade in the soil
  beam([27.95,FY+.62,45.35],[27.95,FY+.92,45.35],.017,'#8b8b94');put('tri',27.95,FY+.6,45.35,.08,.14,.012,'#a6a6af',0,A,0)
  sign('Rootlight',27.33,FY+.3,46.1,1.1,.2,'#2f6c4f',A,'#ffe9a8')
+ DX=.8;DZ=-5.8
  // ---- #99 leaf badge placeholder: silhouette only (a curled leaf, a flower at top right, a tool at top left, a banner, roots)
  const bx=27.8,bz=47.15,by=FY+2.15,B=frame(bx-.06,by,bz,A)
  beam([bx,FY+.05,bz],[bx,by+.5,bz],.035,'#5a4a2a')
  const leaf=lens(.9,1.3,16,7).map(([u,v])=>[u+.12*(v+.65)*(v+.65)*.5,v])
- slab(leaf,.05,'#1f5a35',...B(0,0,0),A);slab(leaf.map(([u,v])=>[u*.86,v*.9]),.015,'#2d6e46',...B(0,0,.05),A)
+ slabS(leaf,.05,'#1f5a35',...B(0,0,0),A);slabS(leaf.map(([u,v])=>[u*.86,v*.9]),.015,'#2d6e46',...B(0,0,.05),A)
  put('round',...B(.13,.3,.075),.15,.15,.025,'#ec4c9c',0,A,0);put('seed',...B(.13,.3,.09),.05,.05,.03,'#ff9a2f',0,A,0,true)
  beam(B(-.32,.18,.07),B(-.2,.4,.07),.02,'#8b8b94');put('tri',...B(-.36,.1,.07),.1,.16,.012,'#a6a6af',0,A,.5)
  sign('Name pending',...B(0,-.16,.07),.66,.13,'#e9dbb5',A,'#2a1d18')
  for(const dx of [-.14,0,.14])beam(B(dx,-.34,.06),B(dx*1.7,-.52,.06),.012,AMB_ROOT)
+ DX=-.6;DZ=-3.7
  // ---- #103 frond spiral planter: a bark drum carrying a lid tilted 32 degrees towards the threshold, three turns of fronds
  //      swept along a spiral on dark soil, amber core. Tilting lets the spiral read from cart height.
  const cx=27.8,cz=43.9,lc=[cx,FY+.7,cz],be=.56,e1=[cos(be),sin(be),0],nn=[-sin(be),cos(be),0]

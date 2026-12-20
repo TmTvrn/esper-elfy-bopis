@@ -114,8 +114,10 @@ function table(F,accent){
  box(0,-.56,.0,.5,.1,.5,C.chr)                            // crate under the shelf
  // back panel on the screen with a colour keyed header bar
  box(0,.5,-.485,1.04,1.0,.03,C.wall)
- box(0,.95,-.468,1.04,.1,.008,accent)
+ box(0,.46,-.467,.92,.76,.006,'#5d6e88',0,0,0,true)        // polish2: lit mid-slate inset behind the toy, so dark and pale toys both read in grey and at night
+ box(0,.95,-.468,1.04,.1,.008,accent,0,0,0,true)
  box(0,.015,-.47,.96,.03,.04,C.sild)                       // ledge strip under the toy
+ box(0,.004,.0,.94,.008,.9,'#aab4c2')                      // polish2: pale display mat on the dark table top
  return F
 }
 

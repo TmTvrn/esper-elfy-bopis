@@ -87,7 +87,7 @@ const logoTurboPuff=(g,w,h)=>{
  g.fillStyle='#c4151c';g.fillRect(0,0,w,h)
  g.fillStyle='#ffe9b8';g.beginPath();for(let i=0;i<28;i++){const t=i*PI/14,r=i%2?h*.42:h*.7;g.lineTo(w*.62+cos(t)*r*1.1,h*.5+sin(t)*r*.8)};g.fill()
  for(let i=0;i<4;i++){g.fillStyle=['#ff8a1c','#ffc23a','#ff5a1c','#ffd96b'][i];g.beginPath();g.moveTo(0,h*(.25+i*.15));g.lineTo(w*.42,h*(.35+i*.1));g.lineTo(0,h*(.38+i*.15));g.fill()}
- word(g,'TURBO',w*.52,h*.3,h*.36,'#ff8a1c','#3a0d10',14);word(g,'PUFF',w*.6,h*.7,h*.4,'#fff3d0','#3a0d10',14)
+ word(g,'TURBO',w*.52,h*.3,h*.36,'#c8300c','#2a0709',16);word(g,'PUFF',w*.6,h*.7,h*.4,'#fff3d0','#2a0709',18)   // polish2: deeper orange and a heavier outline so TURBO reads in grey
 }
 // Radbug: each letter a different primary on black, as the box shows.
 const logoRadbug=(g,w,h)=>{
@@ -96,9 +96,9 @@ const logoRadbug=(g,w,h)=>{
  for(let i=0;i<6;i++)word(g,L[i],w*(.1+i*.16),h*.52,h*.78,cols[i],'#0b0b12',12,'italic 900')
 }
 const logoCloudRacers=(g,w,h)=>{
- const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#9fd6ff');bg.addColorStop(1,'#e9f6ff');g.fillStyle=bg;g.fillRect(0,0,w,h)
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#16237a');bg.addColorStop(1,'#2d4bc4');g.fillStyle=bg;g.fillRect(0,0,w,h)     // polish2: deep sky blue, the pale gradient lost the white RACERS
  g.strokeStyle='#ff4a5e';g.lineWidth=14;g.beginPath();g.ellipse(w*.5,h*.52,w*.46,h*.3,-.12,0,PI*2);g.stroke()
- word(g,'CLOUD',w*.27,h*.48,h*.4,'#2234c8','#ffffff',10);word(g,'RACERS',w*.7,h*.54,h*.4,'#ffffff','#1b2a8a',10)
+ word(g,'CLOUD',w*.3,h*.38,h*.3,'#ffffff','#0b1450',10);word(g,'RACERS',w*.6,h*.66,h*.3,'#ffd23a','#0b1450',10)     // polish2: stacked, the two words overlapped at one size
  g.fillStyle='#ffffff';for(const [x,y,r] of [[.06,.8,.09],[.12,.84,.07],[.19,.86,.06]]){g.beginPath();g.arc(w*x,h*y,h*r,0,PI*2);g.fill()}
 }
 const logoArcForge=(g,w,h)=>{
@@ -325,10 +325,10 @@ function radbug(g){
  RK('box',.2,.24,0,.04,.04,.18,LIME)
  // header board: the rainbow RADBUG on a black bar with a roll-bar arc, at the back wall of the stage
  const bd=rig(35.5,0,80.9,0,1)
- bd.K('box',0,1.9,0,3.8,.2,.1,'#171720')
- bd.PL(g,'radbug',1024,300,logoRadbug,0,2.45,-.08,3.5,1.0,-PI/2)
- bd.K('box',0,2.45,0,3.6,1.1,.08,'#171720')
- bd.K('box',0,1.7,0,3.6,2.6,.06,'#101018')
+ bd.K('box',0,2.9,0,3.8,.2,.1,'#171720')
+ bd.PL(g,'radbug',1024,300,logoRadbug,0,3.55,-.08,3.5,1.0,-PI/2)       // polish2: raised 1.1 m, the buggy's roll cage (top about 2.3 m) hid the U and G
+ bd.K('box',0,3.55,0,3.6,1.1,.08,'#171720')
+ bd.K('box',0,2.1,0,3.6,4.2,.06,'#101018')
  for(const sx of [-1,1])for(let i=0;i<5;i++)bd.K('post',sx*1.75,1.5-i*.4+.4,-.1,.2,.14,.2,'#1b1a20',false,PI/2)
  ctx.sign('Radbug  ·  Remote stunt buggy',35.5,.14,76.62,2.9,.2,'#171720',0,'#b8ff2a')
 }
