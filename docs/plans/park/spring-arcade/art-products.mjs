@@ -14,6 +14,8 @@
 //      Bluebellion, Citralore), Ghost Cream freezer, Icespore counter, Daily Pour cup stand.
 //    Shared language: plum body, teal top, ivory sign plates, a header rail with teal / ivory / orange pennants, one
 //    "Pantry Row" sign. Brand pieces keep their own colours.
+//  Products 59-79 (pantry2 seat): Solarchew sits in the cookie bay beside Quantum Cookies; a new north-facing drinks bay east of it
+//    (x -21.6..-18.0, z 15.95..16.55) holds the Sunpogo cooler section and the Sporesip vial rack; SipZip towers are capsule bottles.
 //  The vegetarian burger place (Sprout Riot, Melt House, Jelly Milk) belongs to the burger seat (art-burger.mjs), not this file.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
@@ -38,9 +40,42 @@ function frame(nx,nz,phi){
  const discX=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,0,0,PI/2,lit)      // disc facing the front
  const ball=(x,y,z,rx,ry,rz,c,lit=false,kind='round')=>put(kind,x,y,z,rx,ry,rz,c,0,0,0,lit)
  const mesh=(o,x,y,z)=>{const [X,Z]=P(x,z);o.position.copy(V(X,y,Z));o.rotation.y+=phi;ctx.groups.details1.add(o)}
- return {put,box,beam,sign,col,discX,ball,mesh,P}
+ // A flat canvas plate for logos that need more than one colour (sign() draws a single-colour word).
+ const plate=(key,cw,ch,draw,x,y,z,w,h,angle=W)=>{
+  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw))
+  o.position.copy(V(X,y,Z));o.rotation.y=angle+phi;ctx.groups.details1.add(o)
+ }
+ return {put,box,beam,sign,col,discX,ball,mesh,plate,P}
 }
 const W=-PI/2   // sign angle that faces the authored front (west)
+
+// ---- canvas plates: logos with a different colour per letter, cached like sign() does ---------------------------------
+const mats=new Map()
+function canvasMat(key,cw,ch,draw){
+ if(!mats.has(key)){
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+  draw(cv.getContext('2d'),cw,ch)
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  mats.set(key,new T.MeshBasicMaterial({map:t}))
+ }
+ return mats.get(key)
+}
+// Bubble lettering: each letter its own colour, a soft glow and a pale rim so it reads as gel. Fits the canvas width.
+function bubble(a,str,cols,cw,ch,glow=16,font='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'){
+ let px=ch*.82;a.font=`900 ${px}px ${font}`
+ const wd=[...str].map(c=>a.measureText(c).width), tot=wd.reduce((u,v)=>u+v,0)
+ if(tot>cw*.92){px*=cw*.92/tot;a.font=`900 ${px}px ${font}`;for(let i=0;i<wd.length;i++)wd[i]=a.measureText(str[i]).width}
+ let x=(cw-wd.reduce((u,v)=>u+v,0))/2
+ a.textBaseline='middle';a.textAlign='left';a.lineJoin='round'
+ ;[...str].forEach((c,i)=>{
+  a.shadowColor=cols[i%cols.length];a.shadowBlur=glow;a.fillStyle=cols[i%cols.length]
+  a.strokeStyle='rgba(255,255,255,.7)';a.lineWidth=px*.045
+  a.strokeText(c,x,ch*.54);a.fillText(c,x,ch*.54)
+  a.shadowBlur=0;a.fillStyle='rgba(255,255,255,.32)';a.fillText(c,x-px*.012,ch*.54-px*.028)
+  x+=wd[i]
+ })
+ a.shadowBlur=0
+}
 
 // ---- Chromabyte platform display (Products #7) --------------------------------------------------------------------
 function chromabyte(F,B){
@@ -212,30 +247,48 @@ function icespore(F,B){
  box(-.395,B+.82,0,.01,.03,1.05,CY,0,0,0,true)
 }
 
-// ---- SipZip bottle tower (Steven, Products review): SipZip is a reusable water bottle, not a toy and not a drink. ----
-// Three tiers of capsule bottles in the three schedule colours (Cobalt Straw, Fuchsia Sip, Lime Loop), bubble-gel
-// shells with a zip-loop cap and a straw. One tower stands beside the Canyon Daypack on the Adventure Club trail wall
-// (High Orchard), one at the east end of Pantry Row by the food court.
+// ---- SipZip bottle tower (Steven, Products review #60-64): SipZip is a reusable water bottle, not a toy and not a drink. ----
+// Restyled toward #64: tall capsule bottles with a half-full glowing liquid, a pale gel shell above the waterline and a
+// clear tape band wrapped on a slant, in the six colours of the #62 logo (cyan, blue, pink, orange, green, purple). Caps
+// follow #60: a bent straw (blue, orange), a pink spout, a carry loop (green, cyan). The #62 logo sits on a dark plate with
+// the two round i-dots as lit balls on the pole. Two towers (the blockout's whole SipZip stock): one beside the Canyon
+// Daypack on the Adventure Club trail wall (High Orchard), one at the east end of Pantry Row, near the Sky Canteen cafe.
+const SZ=[['#18c8e8','#bff1fa','loop'],['#2a5cff','#b8c9ff','straw'],['#ff3fa0','#ffc0df','spout'],['#ff8a1f','#ffd2a0','straw'],['#7fe030','#d4f6a8','loop'],['#8a4cf0','#d8c4fa','spout']]
+function capsule(F,x,y,z,k,tilt){
+ const {put,beam,col,ball}=F
+ const [c,pale,cap]=SZ[k%6], r=.08, H=.34, Lq=.17
+ ball(x,y+r,z,r*.99,r*.9,r*.99,c,true)                               // glowing liquid, round bottom
+ col(x,y+r,z,r*.99,Lq,c,true)
+ col(x,y+r+Lq-.004,z,r*1.0,.012,'#ffffff',true)                      // waterline
+ col(x,y+r+Lq+.008,z,r*.985,H-2*r-Lq-.008,pale)                      // pale gel shell above the water
+ ball(x,y+H-r,z,r*.985,r*.9,r*.985,pale)                             // capsule top
+ col(x,y+H-.02,z,r*.72,.05,c)                                        // cap
+ col(x,y+H+.03,z,r*.78,.012,'#ffffff')
+ // clear tape band wrapped on a slant, as on the #60 pink bottle and the #64 capsules
+ put('post',x,y+.2,z,r*1.13,.032,r*1.13,'#f3ecff',.42*tilt,0,.3*tilt)
+ const t=y+H+.03
+ if(cap==='straw'){beam([x,t,z],[x+.015,t+.12,z],.0075,c);beam([x+.015,t+.12,z],[x+.065,t+.16,z],.0075,c)}
+ else if(cap==='spout'){beam([x,t,z],[x,t+.04,z],.016,c);beam([x,t+.04,z],[x-.04,t+.075,z],.014,c)}
+ else{beam([x,t,z-.03],[x,t+.06,z-.03],.007,c);beam([x,t,z+.03],[x,t+.06,z+.03],.007,c);beam([x,t+.06,z-.03],[x,t+.06,z+.03],.007,c)}
+}
 function sipzip(F,B){
- const {put,box,sign,col,ball}=F
- const COL=[['#2f6cff','#9cc3ff'],['#ff4fa8','#ffc2e2'],['#8fe03a','#dcf7a8']]
- col(0,B,0,.5,.08,'#24314f'); col(0,B,0,.07,1.9,'#d9e4f2')
+ const {put,box,sign,col,ball,plate}=F
+ col(0,B,0,.5,.08,'#2a0f4a'); col(0,B+.08,0,.52,.015,'#18c8e8',true); col(0,B,0,.07,1.9,'#d9e4f2')
  for(let t=0;t<3;t++){
   const y=B+.35+t*.52, r=.36-t*.06
-  col(0,y,0,r*2+.1,.04,'#eef6ff')
+  col(0,y,0,r*2+.1,.04,'#efe6ff')
   const n=8-t*2
   for(let k=0;k<n;k++){
-   const a=k*tau/n+t*.3, x=cos(a)*r*.78, z=sin(a)*r*.78, [c,g]=COL[(k+t)%3]
-   put('round',x,y+.16,z,.075,.15,.075,c)                    // bubble-gel body
-   put('round',x,y+.12,z,.082,.05,.082,g,0,0,0,true)         // glossy gel band
-   col(x,y+.3,z,.07,.04,'#fafafa')                           // cap
-   put('band',x+.03,y+.36,z,.04,.04,.04,c,PI/2,0,0)          // zip loop
-   col(x-.02,y+.33,z,.012,.1,c)                              // straw
+   const a=k*tau/n+t*.3
+   capsule(F,cos(a)*r*.78,y+.04,sin(a)*r*.78,k+t*2,k%2?1:-1)
   }
  }
- ball(0,B+1.98,0,.16,.16,.16,'#9cc3ff',true)
- sign('SipZip',-.3,B+2.25,0,.7,.22,'#2f6cff',W,'#ffffff')
- sign('Water bottles',-.3,B+2.03,0,.7,.12,'#ffffff',W,'#24314f')
+ ball(0,B+2.02,-.13,.1,.1,.1,'#ff8a1f',true)                          // the two i-dots from the logo
+ ball(0,B+2.02,.13,.1,.1,.1,'#7fe030',true)
+ box(-.31,B+2.42,0,.04,.34,.9,'#2a0f4a')
+ plate('sipzip-logo',512,128,(a,w,h)=>{a.fillStyle='#1c0a33';a.fillRect(0,0,w,h);bubble(a,'SipZip',['#18c8e8','#2a5cff','#ff3fa0','#ff8a1f','#7fe030','#8a4cf0'],w,h)},-.335,B+2.42,0,.86,.3)
+ SZ.forEach(([c],i)=>{box(-.31,B+2.2,-.3+i*.12,.03,.05,.09,c,0,0,0,true);ball(-.31,B+2.2,-.3+i*.12,.015,.05,.045,c,true)})
+ sign('Water bottles',-.31,B+2.08,0,.7,.12,'#ffffff',W,'#2a0f4a')
 }
 
 // ---- Daily Pour cup stand (Studio #25/#76 + Products #11): blue speckled donut stand, cobalt bowl; no "coffee" ----
@@ -325,6 +378,59 @@ function prismmilk(F,B){
  sign('Prismmilk',-d/2-.0,B+2.25,0,w,.3,'#2d8f9a',W,'#e9fbff')
 }
 
+// ---- Solarchew (Products #65; #66 retired): sugar-coated cubes with green gel centres and starry eyes --------------------
+// Steven kept the starry eyes, the sugar-coated cubes with green centres and a bitten cube shown on the pack, and asked for
+// a new sun and new packaging. Original take: the sun is a "cube sun", a tilted square of sugar-crystal gold with sugar-crystal
+// rays instead of wavy flames, three pink star eyes and a wide grin; the pouch is sunrise gold with an indigo band and a round
+// window that shows a bitten cube. Drawn inside bay2 beside Quantum Cookies: a lower-shelf row of pouches, one big pouch and a
+// tray of loose cubes on the bay's top (kept below the header sign), local x -0.05..0.1, lz -1.7..0.7.
+const SOL={gold:'#ffc233',sun:'#ff8a1f',indigo:'#4b2a9a',pink:'#ff5f93',gel:'#a6f03a',sugar:'#fff6dd',star:'#ff2f7a',cream:'#fff0c8'}
+function cube(F,x,y,z,s,bitten=false){
+ const {box,put}=F
+ if(!bitten){box(x,y+s/2,z,s,s,s,SOL.pink);for(const [a,b,c] of [[.3,.5,.51],[-.2,.51,-.1],[.1,-.51,.3]])put('seed',x+a*s,y+s*(.5+b*.9),z+c*s*.9,s*.07,s*.07,s*.07,SOL.sugar);return}
+ // bitten: an L of pink with the corner nearest the guest missing, lime gel showing in the bite
+ box(x,y+s*.25,z,s,s*.5,s,SOL.pink)
+ box(x+s*.25,y+s*.75,z,s*.5,s*.5,s,SOL.pink)
+ box(x-s*.25,y+s*.75,z+s*.25,s*.5,s*.5,s*.5,SOL.pink)
+ box(x-s*.2,y+s*.76,z-s*.25,s*.62,s*.5,s*.5,SOL.gel,0,0,0,true)
+ put('seed',x-s*.5,y+s*.9,z-s*.05,s*.07,s*.05,s*.07,SOL.sugar)
+ put('seed',x-s*.1,y+s*1.02,z+s*.35,s*.07,s*.07,s*.07,SOL.sugar)
+}
+function cubeSun(F,x,y,z,r){
+ const {put,box,ball}=F
+ box(x,y,z,.012,r*2,r*2,SOL.sun,PI/4,0,0)                              // tilted square sun, edge toward the front
+ box(x-.004,y,z,.012,r*1.5,r*1.5,SOL.gold,PI/4,0,0)
+ for(let i=0;i<8;i++){const a=i*PI/4+PI/8;put('stone',x,y+cos(a)*r*1.55,z+sin(a)*r*1.55,r*.1,r*.2,r*.2,SOL.sugar,a,0,0)}   // sugar-crystal rays
+ for(const s of [-1,0,1]){                                             // three starry eyes
+  put('post',x-.008,y+r*.32+(s?0:r*.16),z+s*r*.52,r*.17,.01,r*.17,'#ffffff',0,0,PI/2)
+  box(x-.016,y+r*.32+(s?0:r*.16),z+s*r*.52,.006,r*.2,r*.05,SOL.star,PI/4,0,0,true);box(x-.016,y+r*.32+(s?0:r*.16),z+s*r*.52,.006,r*.05,r*.2,SOL.star,PI/4,0,0,true)
+ }
+ ball(x-.01,y-r*.35,z,.008,r*.2,r*.55,SOL.star,false,'seed')            // grin
+}
+function solarchew(F,B){
+ const {box,put,sign,col}=F
+ // top of the bay: one big pouch and a tray of loose cubes
+ const yb=B+1.445, zc=-.12
+ box(0,yb+.19,zc,.09,.38,.32,SOL.gold)
+ box(0,yb+.05,zc,.095,.1,.325,SOL.indigo)
+ box(0,yb+.385,zc,.09,.02,.32,SOL.cream)
+ cubeSun(F,-.05,yb+.26,zc,.065)
+ put('post',-.05,yb+.05,zc-.09,.042,.012,.042,'#16121f',0,0,PI/2)
+ box(-.058,yb+.04,zc-.09,.006,.05,.05,SOL.pink); box(-.062,yb+.057,zc-.075,.006,.026,.026,SOL.gel,0,0,0,true)    // bitten cube in the window
+ sign('Solarchew',-.049,yb+.05,zc+.07,.19,.065,SOL.indigo,W,'#ffd23a')
+ box(0,yb+.012,.46,.28,.024,.36,SOL.cream)
+ for(let i=0;i<4;i++)cube(F,-.05+(i%2)*.1-.02,yb+.024,.36+(i>>1)*.2,.065)
+ cube(F,-.04,yb+.024,.56,.075,true)
+ // lower shelf: a row of pouches, front to the guest, with the sun and a pink cube
+ for(let i=0;i<7;i++){
+  const z=-1.62+i*.2
+  box(-.03,B+.45+.13,z,.07,.25,.15,SOL.gold); box(-.03,B+.45+.035,z,.073,.07,.153,SOL.indigo)
+  box(-.068,B+.45+.17,z,.008,.09,.09,SOL.sun,PI/4,0,0); box(-.073,B+.45+.17,z,.008,.045,.045,SOL.gold,PI/4,0,0)
+  box(-.072,B+.45+.035,z,.006,.03,.09,SOL.cream)
+ }
+ box(-.305,B+.41,-.9,.02,.06,1.5,SOL.indigo); sign('Solarchew',-.317,B+.41,-.9,1.4,.06,SOL.indigo,W,'#ffd23a')
+}
+
 // ---- Cookie, mint and pantry bay (faces the through lane): Quantum Cookies #44/#45/#102, Mintkind #25, Red Mill #50,
 // Rootkind #53/#54, Sapstone broth #55 -------------------------------------------------------------------------------
 function bay2(F,B){
@@ -382,10 +488,70 @@ function bay2(F,B){
   col(-.04,B+.45+.05,z,.085,.17,'#c9701c'); col(-.04,B+.45+.1,z,.0875,.06,'#fff0d0'); col(-.04,B+.45+.22,z,.07,.025,'#d9b27c')
  }
  sign('Sapstone broth',-.2,B+.7,1.2,.7,.1,'#7a3f1c',W,'#fff0d0')
+
+ solarchew(F,B)
  // header
  box(.14,B+2.0,0,.04,.32,L,'#3a2230')
- sign('Cookies, mints and pantry',0,B+2.0,0,L-.2,.28,'#3a2230',W,IVORY)
+ sign('Cookies, chews, mints and pantry',0,B+2.0,0,L-.2,.28,'#3a2230',W,IVORY)
  for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
+}
+
+// ---- Drinks bay: Sunpogo cans (Products #70-72) and Sporesip vials (#67), faces the through lane ---------------------------
+// Slim shelf unit 3.6 m long and 0.6 m deep, level with the cookie bay, so it keeps the 2.4 m lane clear. West half is
+// a lit cooler section for Sunpogo, east half a vial rack for Sporesip. lz -1.8..0 Sunpogo, lz 0.05..1.8 Sporesip.
+const SUN3=[ // [top colour, base colour, mid band]
+ ['#6b2fb0','#2f1170','#4a1f8e'],['#37c97d','#0f6b45','#1f9a60'],['#ff7a2b','#a8340f','#e0561d']]
+function sunCan(F,x,y,z,k){
+ const {put,col,beam,ball}=F, [top,base,mid]=SUN3[k%3], h=.15, r=.042
+ col(x,y,z,r,h*.3,base); col(x,y+h*.3,z,r,h*.2,mid); col(x,y+h*.5,z,r,h*.5,top)     // gradient that darkens toward the base
+ col(x,y,z,r*.9,.006,'#c3ccd6'); col(x,y+h,z,r*.86,.008,'#c3ccd6')
+ const fx=x-r-.002
+ if(k%3===0)for(let i=0;i<3;i++)put('post',fx,y+h*.62+i*.014,z+(i-1)*.004,.016,.006,.018,'#ff6fb5',0,0,PI/2+.25,true)   // gel discs
+ if(k%3===1)for(let i=0;i<4;i++)beam([fx,y+h*(.8-i*.08),z+(i%2?.02:-.02)],[fx,y+h*(.72-i*.08),z+(i%2?-.02:.02)],.004,'#ffe23a',true)   // yellow spiral
+ if(k%3===2)for(let i=0;i<5;i++){const a=i*tau/5;put('seed',fx,y+h*.66+sin(a)*.016,z+cos(a)*.016,.004,.011,.008,'#5aa9ff',0,0,0,true)}   // blue gel flower
+ put('seed',fx,y+h*.2,z+r*.4,.012,.014,.014,k%3===2?'#9be13a':'#ff9a1f'); put('stone',fx,y+h*.2+.016,z+r*.4,.004,.012,.006,'#5ac43a')   // the fruit and its leaf
+ put('box',fx-.001,y+h*.84,z,.003,.016,.062,'#fff0c8')                                                                 // name stripe
+}
+function vial(F,x,y,z,k,s=1){
+ const {put,col,ball}=F, c=['#c64cff','#ff3f8e','#ffd21f','#ff8a1f','#5df050'][k%5], r=.026*s, h=.075*s
+ col(x,y,z,r,h,c,true)                                                              // glowing liquid
+ col(x,y+h*.36,z,r*1.07,h*.4,'#9fdcf2')                                             // pale blue label wrap with the cloud
+ const fx=x-r*1.08
+ put('seed',fx,y+h*.62,z,.004*s,.011*s,.013*s,'#ff8a1f'); put('seed',fx,y+h*.55,z,.003*s,.008*s,.007*s,'#ffb15a')   // cloud cap
+ put('box',fx,y+h*.47,z,.004*s,.01*s,.004*s,'#ffd8a0'); put('seed',fx,y+h*.4,z-.009*s,.003*s,.005*s,.007*s,'#ff8a1f'); put('seed',fx,y+h*.4,z+.009*s,.003*s,.005*s,.007*s,'#ff8a1f')
+ put('dome',x,y+h,z,r,.018*s,r,'#dff3ff'); col(x,y+h+.016*s,z,r*.55,.012*s,'#dff3ff'); col(x,y+h+.026*s,z,r*.78,.02*s,'#f6f6f6')
+}
+function drinks(F,B){
+ const {box,put,sign,col,plate}=F
+ const L=3.6, D=.6
+ box(0,B+.15,0,D,.3,L,PLUM)
+ box(D/2-.03,B+.9,0,.06,1.8,L,'#3a2230')
+ for(const s of [-1,1])box(0,B+.9,s*(L/2-.025),D,1.8,.05,PLUM)
+ for(const y of [.45,.85,1.2])box(-.02,B+y,0,D-.1,.03,L-.1,'#c3ccd6')
+ box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
+ box(.0,B+.9,0,.03,1.8,.03,'#3a2230')                                                // divider between the two halves
+ // ---- Sunpogo cooler section, lit pale back and glowing shelf edges
+ box(.235,B+.88,-.9,.01,.8,1.7,'#9fe6ff',0,0,0,true)
+ for(const y of [.45,.85,1.2])box(-.27,B+y,-.9,.012,.012,1.7,'#46dff0',0,0,0,true)
+ for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(F,-.16+row*.1,B+y+.016,-1.72+i*.12+row*.06,i%3)
+ for(let i=0;i<3;i++)box(-.03,B+.45+.1,-1.55+i*.57,.3,.2,.5,SUN3[i][1])
+ // ---- Sporesip vial rack: two stepped risers (shelf .85 and shelf .45), a giant hero vial on the top shelf
+ for(const [y,steps] of [[.85,3],[.45,3]])for(let st=0;st<steps;st++){
+  const sx=-.16+st*.11, hy=.045*(st+1)
+  box(sx,B+y+.016+hy/2,.95,.1,hy,1.62,'#3a2230')
+  for(let i=0;i<13;i++)vial(F,sx-.0,B+y+.016+hy,.2+i*.12,i+st*2+(y===.85?0:1))
+ }
+ for(const [hz,k] of [[.45,0],[.95,2],[1.45,4]])vial(F,0,B+1.2+.016,hz,k,1.55)                 // hero vials on the top shelf
+ // ---- header: two logo plates
+ box(.14,B+2.0,0,.04,.34,L,'#14101f')
+ plate('sunpogo-logo',512,128,(a,w,h)=>{a.fillStyle='#14101f';a.fillRect(0,0,w,h);bubble(a,'Sunpogo',['#2a5cff','#ff7a4a','#ffd21f','#ff3fa0','#18c3c3','#ff8f1f','#1aa9a9'],w,h,22)},.105,B+2.0,-.9,1.6,.32)
+ plate('sporesip-logo',512,128,(a,w,h)=>{
+  a.fillStyle='#7fcff0';a.fillRect(0,0,w,h);a.fillStyle='#ff9a2f'
+  for(const [x,y,r] of [[256,46,50],[200,60,38],[312,60,38],[240,34,34],[286,36,32],[150,98,36],[210,104,40],[270,108,40],[330,102,38],[390,96,34]]){a.beginPath();a.arc(x,y,r,0,tau);a.fill()}
+  a.fillStyle='#14101f';a.font='900 70px "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif';a.textAlign='center';a.textBaseline='middle';a.fillText('sporesip',256,72,420)
+ },.105,B+2.0,.9,1.6,.32)
+ for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
+ box(.14,B+1.7,0,.05,.6,.04,'#3a2230')
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -411,6 +577,7 @@ export default function build(){
  sipzip(frame(34.8,35.85,-PI/4),ctx.D.levels['2']+.08)      // SipZip beside the Canyon Daypack, Adventure Club trail wall (A4)
 
  bay2(frame(-23.6,16.25,NORTH),Y1)
+ drinks(frame(-19.8,16.25,NORTH),Y1)                          // Sunpogo cans and Sporesip vials, east of the cookie bay
  // ---- shared identity: header rail, pennants and one sign ---------------------------------------------------
  {
   const x0=-26.0, x1=-17.7, zr=15.85, y=Y1+3.0
