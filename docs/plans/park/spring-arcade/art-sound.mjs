@@ -1,10 +1,10 @@
-// Art Room (#45) seat: art-sound. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Sound garden hero stations, rough blockout, each beside the product's own shelf run:
-//   Listening Room (L2, level 1, y 6): Echo Mix (Studio #65) by the island L2/I, Rift Echo Drums (Studio #67) by the east run L2/E,
-//   Pixel Pod in the Taffy Circuit look (Products #77, a comparison candidate against Studio #66) by the north run L2/W.
-//   Opal Atelier (A1, level 2): Calyx Orbit flower demo with its reversible wand (Studio #107), moved from Understone into the
-//   jewelry section on the east aisle (see art-jewelry2.mjs).
-// Hero pieces are built oversize so they read at cart height: Echo Mix 3x, Drums 1.6x, Pixel Pod 2.2x, Calyx Orbit 2.6x.
+// Art Room (#45) seat: art-sound, reworked by the sound2 seat. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
+// Listening Room (L2, level 1, y 6): a small alien SOUND GARDEN in a warm, rebuilt room (direction b of coordination/art-room/applied/instruments-review.md):
+//   three ribbed listening shells with headphones at the front glass, a warm board floor and walnut soffit, seven bloom-pad floor path (the old Noise Parade keys),
+//   the Pulse Garden room landmark, felt wall on the Grin side, a Glowcurl echo on the north wall, and the three hero stations beside their shelf runs:
+//   Rift Echo Drums (three domed leaf-skin drums split from one stone), Echo Mix (spiral-shell add-on on its hanging card), Taffy Circuit Pixel Pod (candy-tube wordmark).
+// Opal Atelier (A1, level 2): the Calyx Orbit block below belongs to the jewelry seat's section and is left exactly as moved (see art-jewelry2.mjs).
+// Details: coordination/art-room/applied/sound2.md (and sound.md for the first pass).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
@@ -12,7 +12,7 @@ const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
 const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
 const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
 export default function build(){
- const {put,sign,group,tube}=ctx
+ const {put,sign,group,tube,beam}=ctx
  // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 = east, anticlockwise to north).
  // Local u runs left-to-right as seen from outside, h is height above fy, v is out of the face (toward the shopper).
  function frame(cx,fy,cz,th){
@@ -40,24 +40,236 @@ export default function build(){
  }
 
  // =====================================================================================================
- // LISTENING ROOM (L2, level 1). Floor y 6. Room x -19..-7, z 60..80. Aisles of at least 1.2 m kept round every station.
+ // LISTENING ROOM (L2, level 1): a small alien SOUND GARDEN in a warm, rebuilt room (sound2 seat, direction b of the instruments review).
+ // Floor finish y 6.08. Room x -19..-7, z 60..80, ceiling y 9.2. The front (open) side is south, z 60; the west screen (x -19) is the Grin Theatre wall.
+ // Aisles of at least 1.2 m kept round every solid. All sound is local: headphones in the shells, a felt wall on the Grin side, no speaker faces west.
+ //   Front   : three ribbed listening shells with headphones (z 61.6 to 62.95), a walnut soffit with a string of warm bulbs over the threshold.
+ //   Path    : seven flush bloom pads (the old Noise Parade keys) wind from the front glass up the west side to the Taffy Circuit pod.
+ //   Centre  : Pulse Garden room landmark at (-14.0, 66.4), 2.4 m tall, on a round rug under a warm medallion.
+ //   Stations: Rift Echo Drums (-10.5, 65.0), Echo Mix (-9.7, 70.0), Taffy Circuit Pixel Pod (-16.4, 77.3), each beside its shelf run.
+ //   Walls   : felt fins on the Grin wall, a small Glowcurl wheel echo on the north wall.
  // =====================================================================================================
- group('sound1')
- const Y1=6
+ const G1=group('sound1')
+ const Y1=6,FL=Y1+.08
+ const tau=PI*2
+ const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+ const LIME='#b6ff1f',AMETH='#b050ff',COB='#2a6bff',TAN='#ff8a1f',PINK='#ff5fb8',YEL='#ffd43a',AQUA='#47e4ff',VIO='#b88aff',CORAL='#ff6a52'
+ // A flat painted plane in this room (canvas texture, cached by key). ang 0 faces south, like sign().
+ const mats=new Map()
+ function plate(x,y,z,w,h,ang,key,paint){
+  if(!mats.has(key)){
+   const cw=512,ch=Math.max(64,Math.round(512*h/w))
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+   paint(cv.getContext('2d'),cw,ch)
+   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+   mats.set(key,new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true,alphaTest:.04}))
+  }
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),mats.get(key));m.position.copy(V(x,y,z));m.rotation.y=ang;G1.add(m)
+ }
+ // Letters pressed into stone: dark ink with a thin line of light spilling from the lower edge.
+ const carved=(str,bg,ink,glow)=>(a,cw,ch)=>{
+  if(bg){a.fillStyle=bg;a.fillRect(0,0,cw,ch)}
+  a.font=`900 ${Math.round(ch*.78)}px sans-serif`;a.textAlign='center';a.textBaseline='middle'
+  a.fillStyle=glow;a.fillText(str,cw/2+5,ch/2+9,cw*.9)
+  a.fillStyle=ink;a.fillText(str,cw/2,ch/2+2,cw*.9)
+ }
+ // An orbiting spiral drawn on canvas (Echo Mix badge): cobalt on the outside, tangerine at the heart, three ping rings.
+ function spiralInk(a,cx,cy,R,lw){
+  const g=a.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,'#2a6bff');g.addColorStop(1,'#ff8a1f')
+  a.strokeStyle=g;a.lineCap='round';a.lineJoin='round';a.lineWidth=lw;a.beginPath()
+  for(let t=0;t<=4.2*PI;t+=.12){const r=R*Math.exp(-.17*t),x=cx+r*Math.cos(t),y=cy+r*Math.sin(t);t?a.lineTo(x,y):a.moveTo(x,y)}
+  a.stroke()
+  a.lineWidth=lw*.35;a.strokeStyle='#2ce6ff'
+  for(const k of [1.25,1.5,1.75]){a.globalAlpha=1.45-k*.6;a.beginPath();a.arc(cx,cy,R*k,-.9,.5);a.stroke()}
+  a.globalAlpha=1
+ }
+ // A palm-sized spiral shell (Echo Mix device, the snap-on echo add-on) in a face plane pl, centre (a0,b0), out at c0, size S (1 = 0.40 m across).
+ // Pearl chambers wind into one silver dial; a light pipe follows the whorl, cobalt outside and tangerine inside.
+ function spiralShell(pl,a0,b0,c0,S){
+  const pt=th=>{const r=.2*S*Math.exp(-.19*th);return [a0+r*cos(th),b0+r*sin(th),.3*r+.012*S]}
+  for(let i=0;i<12;i++){
+   const [x,y,s]=pt(.2+i*.72)
+   pl.p('seed',x,y,c0,s,s,s*.8,i%3===2?'#ead3b2':i%3===1?'#e3d0f0':'#f8eee0')
+  }
+  const run=(t0,t1,col)=>{const P=[];for(let th=t0;th<=t1;th+=.3){const [x,y,s]=pt(th);P.push(pl.P(x,y,c0+s*.8))};tube(P,.011*S+.004,col,true,true)}
+  run(.2,4.3,COB);run(4.2,8.2,TAN)
+  pl.p('post',a0,b0,c0+.045*S,.06*S,.035*S,.06*S,'#c6ccd4',0,false,PI/2)
+  pl.p('post',a0,b0,c0+.07*S,.04*S,.012*S,.04*S,'#8a929c',0,false,PI/2)
+  pl.p('band',a0,b0,c0+.02*S,.085*S,.085*S,.4*S,COB,0,true)
+ }
 
- // ---- Echo Mix (Studio #65): palm control deck, brushed steel, black inset with three cyan bars, knurled dial,
- // a recessed meter (3 blue + 2 orange), an amber power switch, a cobalt-to-tangerine light pipe and the lime lead with its snap plug.
- // Station at (-9.7, 70.0), facing south. East of the island L2/I (x -14.5..-11.5, z 69.55..70.45): 1.25 m aisle to the plinth.
+ // ---- Warm floor: honey boards run front to back with a few rugs, so the room reads warm and light against the dark walls.
+ const WOOD=['#c98f55','#bf8449','#d49a5f','#b97c44']
+ for(let i=0;i<20;i++)put('box',-18.5+i*.58,Y1+.086,70,.57,.012,19.6,WOOD[(i*7+(i>>2))%4])
+ // ---- Warm ceiling: a walnut soffit with a string of bulbs over the threshold, and a medallion above the Pulse Garden.
+ put('box',-13,8.7,60.75,11.6,.3,.9,'#8c5a3a')
+ put('box',-13,8.52,60.75,11.6,.03,.88,'#ffbd5c',0,0,0,true)
+ for(let i=0;i<14;i++)put('seed',-18.5+i*.85,8.43,60.75+(i%2?.18:-.18),.065,.07,.065,'#ffe3a0',0,0,0,true)
+ const GX=-14.0,GZ=66.4
+ put('post',GX,9.12,GZ,2.2,.16,2.2,'#7b4a5e')
+ put('post',GX,9.03,GZ,1.75,.03,1.75,'#e9b76a')
+ put('band',GX,9.03,GZ,1.55,1.55,.7,'#ffbd5c',PI/2,0,0,true)
+ put('band',GX,9.03,GZ,.95,.95,.7,'#ffbd5c',PI/2,0,0,true)
+ // ---- Quiet wall: felt fins on the Grin Theatre side, away from every speaker.
+ for(let i=0;i<19;i++)put('box',-18.53,Y1+1.45,64.5+i*.7,.24,2.7,.16,['#a05a52','#c07a4a','#7b4863'][i%3])
+ for(let i=0;i<19;i++)put('seed',-18.4,Y1+2.85+(i%2)*.1,64.5+i*.7,.05,.05,.05,'#ffbd5c',0,0,0,true)
+
+ // =====================================================================================================
+ // Listening shells at the front glass: three ribbed cocoons open to the entrance, one per hero product.
+ // Hoops taper to a closed back panel; each carries a felt bench, a hook with headphones at cart height, and the product's colours.
+ // x centres -17.0, -13.4, -9.8; open front z 61.6, back panel z 63.1; aisles between shells 1.9 m, 1.7 m to the Rift plinth.
+ // =====================================================================================================
+ function shell(cx,accent,accent2,name,emblem){
+  const ZF=61.6
+  for(let i=0;i<6;i++){
+   const t=i/5,W=1.8*(1-.32*t*t),H=2.0*(1-.34*t*t)
+   put('band',cx,FL,ZF+i*.27,W/2,H,2,i===0?accent:i%2?'#f0e0c6':'#d98f6a',0,0,0,i===0)
+  }
+  put('half',cx,FL,ZF+1.5,1.2,1.3,.1,'#5a3a5c')
+  put('half',cx,FL,ZF+1.44,1.0,1.1,.03,'#7a5078')
+  // bench and felt mat
+  put('round',cx,FL+.27,ZF+.9,.55,.22,.36,accent2)
+  put('box',cx,FL+.012,ZF-.55,1.5,.02,.95,accent,0,0,0,false)
+  put('box',cx,FL+.024,ZF-.55,1.36,.012,.81,accent2)
+  // hook, headphones: leaf cups on one band, at 1.15 m
+  put('post',cx,FL+1.12,ZF+1.36,.025,.12,.025,'#e9b76a',PI/2)
+  put('band',cx,FL+1.25,ZF+1.28,.15,.17,.9,'#2b2036')
+  for(const s of [-1,1])put('seed',cx+s*.15,FL+1.2,ZF+1.28,.055,.085,.05,accent,0,0,0,true)
+  plate(cx,FL+.72,ZF+1.418,.8,.16,0,'shell-'+name,carved(name.toUpperCase(),'#5a3a5c','#ffe3a0','#2b1a2e'))
+  // outside back: the product emblem in light
+  emblem(cx,ZF+1.57)
+ }
+ // emblems on the backs of the shells (seen from inside the room), lit
+ const embTaffy=(cx,z)=>{for(const [dx,dy,c] of [[-.3,0,PINK],[0,.15,YEL],[.3,0,AQUA]])put('seed',cx+dx,FL+.95+dy,z,.13,.13,.05,c,0,0,0,true);put('band',cx,FL+.98,z,.48,.28,.05,VIO,0,0,0,true)}
+ const embRift=(cx,z)=>{for(const [dx,s] of [[-.34,.17],[0,.24],[.34,.17]]){put('dome',cx+dx,FL+.8,z,s,s*.5,s,'#58b043',-PI/2,0,0);put('band',cx+dx,FL+.8,z-.01,s,s,.4,LIME,0,0,0,true)}}
+ const embEcho=(cx,z)=>{for(let i=0;i<14;i++){const th=.2+i*.5,r=.3*Math.exp(-.17*th);put('seed',cx+r*cos(th),FL+1.0+r*sin(th),z,.04+.35*r*.5,.04+.35*r*.5,.04,i<8?COB:TAN,0,0,0,true)}}
+ shell(-17.0,PINK,'#ff9ccf','Taffy Circuit',embTaffy)
+ shell(-13.4,LIME,'#9a6bd8','Rift',embRift)
+ shell(-9.8,COB,TAN,'Echo Mix',embEcho)
+
+ // =====================================================================================================
+ // Noise Parade keys, reworked: seven flush bloom pads wind from the front glass to the Taffy Circuit pod (no piano). Pad radius 0.3.
+ // =====================================================================================================
+ {
+  const PAD=[[-15.2,60.9,CORAL],[-16.0,63.2,YEL],[-16.8,65.5,LIME],[-17.1,67.8,AQUA],[-16.8,70.1,COB],[-16.4,72.4,AMETH],[-16.3,74.7,PINK]]
+  PAD.forEach(([x,z,c],i)=>{
+   put('post',x,FL+.014,z,.3,.028,.3,'#f3e7cf')
+   put('post',x,FL+.032,z,.23,.012,.23,'#4a2f4f')
+   for(let k=0;k<6;k++){const a=k*tau/6+i*.5;put('seed',x+.15*cos(a),FL+.046,z+.15*sin(a),.085,.022,.05,c,0,a,0,true)}
+   put('seed',x,FL+.05,z,.065,.03,.065,'#fff3c4',0,0,0,true)
+   if(i<PAD.length-1){const [x2,z2]=PAD[i+1];for(const t of [.38,.5,.62])put('seed',x+(x2-x)*t,FL+.03,z+(z2-z)*t,.032,.012,.032,c,0,0,0,true)}
+  })
+ }
+
+ // =====================================================================================================
+ // PULSE GARDEN, room landmark (Studio #117 look: turquoise spring spine, beaded coral tendrils, hollow diamond hearts). Stock stays in High Orchard.
+ // Not the A4 alcove lamp: this is a free-standing fountain tree. Round rug 3.8 m across, stone ring with eight floor drum pads, spine to 2.4 m,
+ // two tiers of arched beaded tendrils that fall to 0.9 m, so the glowing curtain sits at cart-eye height. At (-14.0, 66.4).
+ // =====================================================================================================
+ {
+  put('post',GX,FL+.012,GZ,1.9,.024,1.9,'#efe2c4')
+  put('post',GX,FL+.026,GZ,1.62,.012,1.62,'#6a3c6c')
+  put('post',GX,FL+.036,GZ,1.34,.012,1.34,'#d98f6a')
+  put('band',GX,FL+.05,GZ,1.48,1.48,.5,'#6fe3e6',PI/2,0,0,true)
+  put('flute',GX,FL+.2,GZ,.85,.4,.85,'#3d6e74')
+  put('post',GX,FL+.43,GZ,.7,.06,.7,'#e9dcc0')
+  put('post',GX,FL+.47,GZ,.5,.04,.5,'#2e7f95')
+  for(let k=0;k<8;k++){const a=k*tau/8+.2;put('post',GX+1.15*cos(a),FL+.04,GZ+1.15*sin(a),.19,.03,.19,'#f3e7cf');put('post',GX+1.15*cos(a),FL+.058,GZ+1.15*sin(a),.15,.02,.15,CORAL,0,0,0,true)}
+  const yb=FL+.5
+  beam([GX,yb,GZ],[GX,yb+.7,GZ],.075,'#6fe3e6',true);beam([GX,yb+1.15,GZ],[GX,yb+1.75,GZ],.075,'#6fe3e6',true)
+  put('seed',GX,yb+.92,GZ,.12,.22,.12,'#aef5f6',0,0,0,true)
+  put('seed',GX,yb+1.92,GZ,.2,.28,.2,'#aef5f6',0,0,0,true)
+  put('seed',GX,yb+1.92,GZ,.09,.15,.09,'#fff1e8',0,0,0,true)
+  for(let k=0;k<10;k++){put('band',GX,yb+.05+k*.065,GZ,.11,.11,.11,'#e6ffff',PI/2,0,0,true);put('band',GX,yb+1.2+k*.05,GZ,.11,.11,.11,'#e6ffff',PI/2,0,0,true)}
+  // tendrils: tier 1 from the crown (12), tier 2 from the heart (8)
+  const strand=(a,y0,R,lift,drop,col,beads)=>{
+   const at=t=>[GX+cos(a)*(.1+R*t),y0+lift*Math.sin(t*2.2)-drop*t*t*t,GZ+sin(a)*(.1+R*t)]
+   const P=[];for(let k=0;k<=8;k++)P.push(at(k/8))
+   tube(P,.011,'#cdeff1',false,true)
+   for(let k=0;k<beads;k++){
+    const t=.22+k/beads*.78,s=.014+.04*Math.pow(t,1.5)
+    put('seed',...at(t),s,s,s,k%3===0?'#ffd2c4':col,0,0,0,true)
+   }
+   put('seed',...at(1),.062,.062,.062,'#fff1e8',0,0,0,true)
+  }
+  for(let i=0;i<12;i++)strand(i*tau/12,yb+1.95,1.0+.15*(i%2),.32,1.75+.1*(i%3),i%4===1?'#ffb845':CORAL,11)
+  for(let i=0;i<8;i++)strand(i*tau/8+.26,yb+.95,.78,.2,.9,i%2?'#ff7ab0':CORAL,9)
+  plate(GX,FL+.2,GZ-.855,.78,.15,0,'pg',carved('PULSE GARDEN','#3d6e74','#ffe8d0','#1d3f44'))
+  plate(GX,FL+.2,GZ+.855,.78,.15,PI,'pg',carved('PULSE GARDEN','#3d6e74','#ffe8d0','#1d3f44'))
+ }
+
+ // =====================================================================================================
+ // Glowcurl wheel echo (Studio #113, the oversized carved wall ornament): 0.9 m, on the solid north wall at x -14.4, centre y 8.68 (above the L2/W run, under the 9.2 ceiling)
+ // =====================================================================================================
+ {
+  const x=-14.4,y=Y1+2.68,z=79.78
+  put('post',x,y,z,.46,.1,.46,'#6e4126',PI/2);put('post',x,y,z-.04,.42,.05,.42,'#4a2a1a',PI/2)
+  for(let k=0;k<14;k++){const a=k*tau/14;put('round',x+cos(a)*.34,y+sin(a)*.34,z-.1,.065,.055,.03,'#3fa6a3',0,0,a)}
+  for(let k=0;k<12;k++){const a=k*tau/12+.2;put('round',x+cos(a)*.22,y+sin(a)*.22,z-.11,.04,.05,.03,'#9aa83a',0,0,a)}
+  for(let k=0;k<10;k++){const a=k*tau/10;put('spire',x+cos(a)*.08,y+sin(a)*.08,z-.12,.02,.1,.02,'#e0b040',0,0,a-PI/2)}
+  put('seed',x,y,z-.12,.05,.05,.03,'#ffd56a',0,0,0,true)
+ }
+
+ // =====================================================================================================
+ // RIFT ECHO DRUMS (Studio #67, rebuilt): three domed drums split from one stone. Leaf-membrane skins with lime ripples, an amethyst rim on the
+ // centre drum, the wordmark carved into the split stone behind with lime light in the crack. No chrome, no script, nothing like the old lettering.
+ // Station at (-10.5, 65.0), facing south. Plinth 1.8 x 0.8 m, x -11.4..-9.6, z 64.6..65.4, top y 6.58. West of the east run L2/E (x -8.2): 1.4 m aisle.
+ // Drums tilt back 30 degrees so the skins face a cart at 1.03 m. Centre drum 0.56 m across (1.6x), flanks 0.40 m.
+ // =====================================================================================================
+ {
+  const f=frame(-10.5,Y1,65.0,-PI/2)
+  const STONE='#d9d2c2',DSTONE='#a79f93',SLAB='#c3bcd2',SKIN='#58b043',SKIN2='#4a9e3a'
+  f.part('box',0,.28,0,1.8,.55,.8,STONE)
+  f.part('box',0,.07,0,1.86,.14,.86,DSTONE)
+  f.part('box',0,.565,0,1.82,.03,.82,'#efe9db')
+  f.part('box',0,.4,.401,1.6,.02,.006,LIME,0,0,true)
+  sign('Echo Drums',...f.at(0,.24,.402),1.1,.16,STONE,f.ry,'#3a2f48')
+  // the split stone behind: two slabs leaning apart, a zigzag of lime light in the crack, one word cut across both halves
+  for(const s of [-1,1])f.part('box',s*.46,1.3,-.37,.84,1.44,.12,SLAB,s*.035)
+  for(let j=0;j<7;j++)f.part('box',(j%2?.012:-.012),.64+j*.2,-.37,.035+.01*j,.24,.1,LIME,(j%2?.18:-.18),0,true)
+  plate(...f.at(-.47,1.58,-.308),.7,.46,f.ry,'rift-ri',carved('RI',null,'#2d2240',LIME))
+  plate(...f.at(.47,1.58,-.308),.7,.46,f.ry,'rift-ft',carved('FT',null,'#2d2240',LIME))
+  f.part('box',-.46,1.03,-.3,.7,.025,.006,DSTONE)
+  f.part('box',.46,1.03,-.3,.7,.025,.006,DSTONE)
+  // the one stone the drums are split from, then the drums on the 30 degree plane
+  f.part('stone',0,.6,-.12,.92,.1,.28,DSTONE)
+  const y=f.plane(0,.62,.06,-.52)
+  const drum=(a,b,r,skin,rim)=>{
+   y.p('round',a,b,-.05,r+.06,.13,r+.06,'#bdb5a6',0,false,PI/2)            // stone puck
+   y.p('dome',a,b,.05,r*.93,.05,r*.93,skin,0,false,PI/2)                   // leaf membrane
+   y.p('box',a,b,.1,.016,r*1.7,.012,'#2f7a26')                             // midrib
+   for(const k of [-.55,-.2,.15,.5])for(const s of [-1,1])y.p('box',a+s*r*.22,b+k*r,.098,.012,r*.8,.01,'#2f7a26',-s*.85)
+   for(const [i,k] of [[0,.4],[1,.62],[2,.84]])y.p('band',a,b,.1,r*k,r*k,.2,LIME,0,true)
+   y.p('band',a,b,.075,r*1.0,r*1.0,r*(rim?.5:.35),rim||'#7e776c',0,!!rim)
+   y.p('band',a,b,.07,r*1.06,r*1.06,r*.3,rim||'#8f887c',0,false)
+  }
+  drum(0,.32,.28,SKIN,AMETH)
+  drum(-.62,.2,.2,SKIN2,null)
+  drum(.62,.2,.2,SKIN2,null)
+  y.p('box',-.34,.24,-.02,.03,.52,.08,LIME,0,true)
+  y.p('box',.34,.24,-.02,.03,.52,.08,LIME,0,true)
+  // snap-on dock for Echo Mix on the front right of the plinth, with a mini shell snapped in
+  f.part('post',.62,.3,.405,.1,.03,.1,'#8a8aa8',0,PI/2)
+  f.part('band',.62,.3,.425,.1,.1,.3,COB,0,0,true)
+  const dk=f.plane(.62,.3,.43,0)
+  spiralShell(dk,0,0,.01,.5)
+ }
+
+ // =====================================================================================================
+ // ECHO MIX (Studio #65, redrawn): keep the charcoal hanging card, the blister and the sound-wave shoulder. The device is now a palm-sized spiral
+ // shell with one dial that snaps onto RIFT and the Pixel Pod. The old dial badge, three bars, meter and lead are gone.
+ // Station at (-9.7, 70.0), facing south. Plinth 1.1 x 0.8 m (x -10.25..-9.15, z 69.6..70.4), 1.25 m east of the island L2/I.
+ // =====================================================================================================
  {
   const f=frame(-9.7,Y1,70.0,-PI/2)
-  const COB='#2a6bff',TAN='#ff8a1f',CY='#2ce6ff',SL='#aeb7c1',CH='#232634'
-  // plinth, 1.1 x 0.8 x 0.8 m: charcoal with a slate top and a split cobalt / tangerine light line
-  f.part('box',0,.4,0,1.1,.8,.8,CH)
-  f.part('box',0,.79,0,1.12,.03,.82,'#8d99a8')
+  const CH='#232634'
+  f.part('box',0,.4,0,1.1,.8,.8,'#e1dcec')
+  f.part('box',0,.06,0,1.14,.12,.84,'#9d98b4')
+  f.part('box',0,.805,0,1.12,.03,.82,'#f6f2fa')
   f.part('box',-.28,.7,.401,.52,.025,.006,COB,0,0,true)
   f.part('box',.28,.7,.401,.52,.025,.006,TAN,0,0,true)
-  sign('Echo Mix',...f.at(0,.5,.402),.9,.17,CH,f.ry,'#d9dee4')
-  // die-cut card behind the deck: sound-wave shoulder along the top, glowing cobalt on the left and tangerine on the right
+  sign('Echo Mix',...f.at(0,.45,.402),.9,.17,'#e1dcec',f.ry,'#232634')
+  // card and wave shoulder
   f.part('box',0,1.3,-.33,1.1,1.0,.04,'#1b1d28')
   const WAVE=[.04,.1,.05,.14,.08,.03,.09,.15,.06,.11,.04]
   WAVE.forEach((hh,i)=>{
@@ -65,119 +277,128 @@ export default function build(){
    f.part('box',u,1.8+hh/2,-.33,.1,hh,.04,'#1b1d28')
    f.part('box',u,1.8+hh+.006,-.31,.1,.014,.012,u<0?COB:TAN,0,0,true)
   })
-  f.part('box',0,1.74,-.305,.2,.05,.012,'#3a3f52')            // hang slot
-  sign('Echo Mix',...f.at(0,1.52,-.308),.9,.16,'#232634',f.ry,'#d9dee4')
-  // the deck, tilted back 20 degrees and 3x palm size (1.0 x 0.36 x 0.07 m)
-  const d=f.plane(0,1.1,-.07,-.35)
-  f.part('box',0,.87,-.07,.9,.13,.2,'#3a3f52')                    // stand under the deck
-  d.p('box',0,0,0,1.0,.36,.07,SL)
-  d.p('box',-.29,0,.037,.38,.31,.012,'#14161d')                  // black left inset
-  for(const b of [.09,0,-.09])d.p('box',-.4,b,.047,.1,.03,.012,CY,0,true)
-  d.p('post',-.14,0,.055,.1,.06,.1,'#c6ccd4',0,false,PI/2)        // knurled silver dial
-  d.p('post',-.14,0,.088,.07,.01,.07,'#8a929c',0,false,PI/2)
-  d.p('box',-.14,.05,.096,.012,.05,.008,'#14161d')                // pointer
-  d.p('band',-.14,0,.045,.125,.125,.03,COB,0,true)                 // cobalt dial halo
-  d.p('band',-.14,0,.045,.118,.118,.03,COB,0,true)
-  d.p('box',.18,.05,.039,.3,.17,.012,'#0b0d12')                    // recessed meter, two columns
-  for(const b of [.09,.05,.01])d.p('box',.11,b,.048,.1,.026,.012,'#2f8bff',0,true)
-  for(const b of [.07,.03])d.p('box',.25,b,.048,.1,.026,.012,TAN,0,true)
-  d.p('post',.42,.05,.04,.055,.016,.055,'#1a1612',0,false,PI/2)      // amber power switch
-  d.p('post',.42,.05,.05,.04,.01,.04,'#ffb71f',0,true,PI/2)
-  // the inlaid light pipe: cobalt from the upper edge past the dial, curling to tangerine at the lower right
-  tube([d.P(-.2,.17,.04),d.P(-.04,.08,.04),d.P(.05,-.04,.04),d.P(.17,-.13,.04)],.012,COB,true,true)
-  tube([d.P(.17,-.13,.04),d.P(.3,-.12,.04),d.P(.46,-.07,.04)],.012,TAN,true,true)
-  // the lime lead curls from the lower left of the deck along the plinth top to one chunky snap plug
-  tube([d.P(-.42,-.19,.02),f.at(-.46,.81,.16),f.at(-.32,.83,.3),f.at(-.1,.83,.27),f.at(.12,.83,.27)],.03,'#7cff2a',false,true)
-  f.part('post',.36,.835,.27,.052,.17,.052,'#c3cad2',PI/2)         // knurled silver sleeve
-  f.part('post',.2,.835,.27,.058,.02,.058,'#7b3fe4',PI/2)          // purple collars
-  f.part('post',.53,.835,.27,.058,.02,.058,'#7b3fe4',PI/2)
-  f.part('post',.575,.835,.27,.05,.03,.05,'#20232a',PI/2)
+  f.part('box',0,1.74,-.305,.2,.05,.012,'#3a3f52')
+  plate(...f.at(0,1.58,-.308),.96,.26,f.ry,'echo-head',(a,cw,ch)=>{
+   a.fillStyle=CH;a.fillRect(0,0,cw,ch)
+   spiralInk(a,ch*.52,ch*.5,ch*.34,ch*.075)
+   a.fillStyle='#e8ecf2';a.font=`900 ${Math.round(ch*.5)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
+   a.fillText('ECHO MIX',ch*1.06,ch*.52,cw-ch*1.15)
+  })
+  // clear blister: a pale rounded frame round the shell
+  for(const [u,h,w,hh] of [[0,.84,.7,.025],[0,1.4,.7,.025],[-.35,1.12,.025,.58],[.35,1.12,.025,.58]])f.part('box',u,h,-.27,w,hh,.03,'#bfe6f2')
+  for(const [u,h] of [[-.33,.86],[.33,.86],[-.33,1.38],[.33,1.38]])f.part('seed',u,h,-.27,.045,.045,.03,'#bfe6f2')
+  // the shell, leaning back, in a low cradle
+  f.part('post',0,.835,-.12,.2,.04,.2,'#8d99a8')
+  const d=f.plane(0,1.1,-.14,-.3)
+  spiralShell(d,0,0,.03,1.15)
+  // snap-on dock on the plinth top with its cobalt ring, and two short motion ticks
+  f.part('post',.4,.826,.2,.1,.02,.1,'#8a8aa8')
+  f.part('band',.4,.84,.2,.1,.1,.3,COB,0,PI/2,true)
+  f.part('box',.27,.9,.2,.012,.07,.012,YEL,.5,0,true)
+  f.part('box',.5,.9,.2,.012,.07,.012,YEL,-.5,0,true)
  }
 
- // ---- Rift Echo Drums (Studio #67): three joined pads, a big centre pad with an amethyst rim sitting higher than the flanks,
- // each membrane dimpled with lime ripples, matte charcoal; silver RIFT over a black rail reading ECHO DRUMS.
- // Station at (-10.4, 65.0), facing south. West of the east run L2/E (x -8.2..-7.6, z 64..66): 1.45 m aisle to the plinth.
+ // =====================================================================================================
+ // TAFFY CIRCUIT PIXEL POD (Products #77, name still open against Studio #66): the kids' hero. Coral arched shell, iridescent rim round a black pixel
+ // screen, lime cross pad, blue dial, one clear bead loop with a fourth bead about to slide on. New: plump candy-tube wordmark on the backdrop,
+ // the #79 charging disc on the plinth, an Echo Mix snap socket on the pod's east side with a mini shell docked.
+ // Station at (-16.2, 77.3), facing south: backdrop panel 1.39 m south of the north run L2/W (z 79.05), 1.28 m clear of the felt fins (x -18.41).
+ // =====================================================================================================
  {
-  const f=frame(-10.4,Y1,65.0,-PI/2)
-  const LIME='#b6ff1f',AM='#b050ff',CH='#2c2d34'
-  f.part('box',0,.31,0,1.5,.62,.9,'#15161b')
-  f.part('box',0,.63,0,1.52,.03,.92,'#2b2d35')
-  f.part('box',0,.52,.451,1.4,.03,.006,LIME,0,0,true)
-  // board behind, with a silver RIFT sign and the black rail
-  f.part('box',0,1.3,-.38,1.5,1.36,.05,'#0c0c0f')
-  f.part('box',0,1.99,-.38,1.2,.04,.05,'#0c0c0f')
-  f.part('box',0,1.64,-.35,1.46,.02,.012,LIME,0,0,true)           // lime return along the top of the lettering
-  sign('Rift',...f.at(0,1.82,-.352),1.2,.3,'#0c0c0f',f.ry,'#d6dade')
-  f.part('box',0,1.5,-.35,1.4,.22,.02,'#17181d')                  // curved rail (flat blockout)
-  f.part('box',0,1.5,-.338,1.36,.2,.008,'#202228')
-  sign('Echo Drums',...f.at(0,1.5,-.332),1.3,.2,'#0f0f12',f.ry,'#c6ff1a')
-  f.part('box',-.45,1.34,-.35,.5,.025,.012,LIME,0,0,true)         // blunt underline starting left
-  for(const [i,w] of [[0,.2],[1,.15],[2,.11]])f.part('box',-.15+i*.11+w/2-.05,1.34-i*.005,-.35,w,.012,.012,LIME,0,0,true)
-  f.part('seed',.62,1.34,-.35,.07,.026,.012,LIME,0,0,true)        // the single pulse
-  // the instrument: charcoal yoke, then pads tilted toward the shopper
-  const y=f.plane(0,.99,-.02,-1.0)
-  y.p('box',0,.02,-.07,1.42,.42,.1,'#202127')
-  y.p('box',0,.22,-.07,.7,.38,.1,'#202127')
-  y.p('box',-.74,0,-.06,.1,.36,.08,'#1a1b20')
-  y.p('box',.74,0,-.06,.1,.36,.08,'#1a1b20')
-  for(const sg of [-1,1])for(const dy of [.1,.04,-.02])y.p('box',sg*.78,dy-.05,-.005,.07,.022,.02,'#0c0c0f')   // grip slots on the shoulders
-  const pad=(a,b,r,rim,rimLit,rip)=>{
-   y.p('post',a,b,0,r,.05,r,CH,0,false,PI/2)
-   y.p('post',a,b,.026,r*.5,.012,r*.5,'#1a1a1f',0,false,PI/2)    // dimple
-   for(const k of [1.03,1,.97,.94])y.p('band',a,b,.03,r*k,r*k,r*.5,rim,0,rimLit)
-   rip.forEach((k,i)=>y.p('band',a,b,.032,r*(.34+.24*i),r*(.34+.24*i),.02,k,0,true))
-  }
-  pad(0,.2,.3,AM,true,[LIME,LIME,'#8fcc1a'])
-  pad(-.5,.04,.21,'#44454d',false,['#9fe01a','#6e9a14'])
-  pad(.5,.04,.21,'#44454d',false,['#9fe01a','#6e9a14'])
-  // a chunky foot so the yoke stands on the plinth
-  f.part('box',0,.76,-.12,1.1,.22,.3,'#1a1b20')
- }
-
- // ---- Pixel Pod in the Taffy Circuit look (Products #77), a COMPARISON CANDIDATE against Studio #66 Pixel Pod ----
- // Coral arched shell, iridescent rim round a black pixel screen (pink, yellow, aqua, hollow violet), cyan side window, lime cross pad,
- // blue dial; one clear loop latched on the left with three beads and a fourth about to slide on at the free tip.
- // Station at (-16.4, 77.3), facing south: 1.35 m south of the north run L2/W (z 79.05), 1.65 m clear of the west screen (x -18.65).
- {
-  const f=frame(-16.4,Y1,77.3,-PI/2)
+  const f=frame(-16.2,Y1,77.3,-PI/2)
   const H=.7,PLUM='#3a1550'
   f.part('box',0,.35,0,1.2,.7,.8,PLUM)
   f.part('box',0,.705,0,1.22,.03,.82,'#f4dfc0')
-  for(const [u,c] of [[-.45,'#ff5fb8'],[-.15,'#ffd43a'],[.15,'#47e4ff'],[.45,'#b88aff']])f.part('box',u,.6,.401,.22,.03,.006,c,0,0,true)
+  for(const [u,c] of [[-.45,PINK],[-.15,YEL],[.15,AQUA],[.45,VIO]])f.part('box',u,.6,.401,.22,.03,.006,c,0,0,true)
   sign('Pixel Pod',...f.at(0,.4,.402),.9,.17,PLUM,f.ry,'#fff1c8')
-  // backdrop panel and the Taffy Circuit logo inside a thin orbit with three candy points
-  f.part('box',0,1.65,-.34,1.26,1.9,.04,'#2a0f3d')
-  sign('Taffy Circuit',...f.at(0,2.3,-.318),1.0,.24,'#2a0f3d',f.ry,'#ff7fc8')
-  put('band',...f.at(0,2.3,-.31),.62,.2,.02,'#d79aff',0,f.ry,0,true)
-  for(const [u,h,c] of [[-.58,2.24,'#ff5fb8'],[.5,2.47,'#47e4ff'],[.2,2.13,'#b8ff4a']])f.part('seed',u,h,-.31,.028,.028,.028,c,0,0,true)
+  // the #79 charging disc: a glowing teal ring and pink core set into the plinth top, right front
+  f.part('post',.42,.724,.24,.11,.012,.11,'#2a0f3d')
+  f.part('band',.42,.735,.24,.105,.105,.3,AQUA,0,PI/2,true)
+  f.part('seed',.42,.738,.24,.05,.016,.05,PINK,0,0,0,true)
+  // backdrop and the candy-tube wordmark, two rows inside a thin orbit with three candy points
+  f.part('box',0,1.85,-.34,1.8,2.3,.04,'#2a0f3d')
+  const LET={
+   T:[[[0,1],[1,1]],[[.5,1],[.5,0]]],A:[[[0,0],[.5,1],[1,0]],[[.2,.38],[.8,.38]]],
+   F:[[[1,1],[0,1],[0,0]],[[0,.55],[.75,.55]]],Y:[[[0,1],[.5,.5],[1,1]],[[.5,.5],[.5,0]]],
+   C:[[[1,.85],[.7,1],[.3,1],[0,.75],[0,.25],[.3,0],[.7,0],[1,.15]]],I:[[[.5,1],[.5,0]]],
+   R:[[[0,0],[0,1]],[[0,1],[.7,1],[1,.78],[.7,.52],[0,.52]],[[.45,.52],[1,0]]],
+   U:[[[0,1],[0,.25],[.3,0],[.7,0],[1,.25],[1,1]]]}
+  const SMOOTH={C:[0],R:[1],U:[0]}
+  const CAND=[PINK,YEL,AQUA,VIO,'#b8ff4a']
+  const word=(str,u0,h0,cw,chh,v)=>{
+   [...str].forEach((ch,i)=>{
+    const col=CAND[i%5],ux=u0+i*(cw+.06)
+    LET[ch].forEach((pts,si)=>{
+     const sm=(SMOOTH[ch]||[]).includes(si)
+     const P=pts.map(([x,y])=>f.at(ux+x*cw,h0+y*chh,v))
+     tube(P,.026,col,true,sm)
+     for(const p of (sm?[P[0],P[P.length-1]]:P))put('seed',...p,.03,.03,.03,col,0,0,0,true)
+    })
+   })
+  }
+  word('TAFFY',-.545,2.55,.17,.25,-.3)
+  word('CIRCUIT',-.775,2.15,.17,.25,-.3)
+  f.part('seed',-.8,2.85,-.31,.03,.03,.03,PINK,0,0,true)
+  f.part('seed',.82,2.9,-.31,.03,.03,.03,AQUA,0,0,true)
+  f.part('seed',.1,1.95,-.31,.03,.03,.03,'#b8ff4a',0,0,true)
+  put('band',...f.at(0,2.45,-.31),.86,.52,.02,VIO,0,f.ry,0,true)
   // shell
   f.part('seed',-.24,H+.03,0,.055,.04,.055,'#ffb0d8')
   f.part('seed',.24,H+.03,0,.055,.04,.055,'#ffb0d8')
   f.part('box',0,H+.31,0,.72,.5,.28,'#ff8a66')
   f.part('half',0,H+.56,0,.72,.26,.28,'#ff9a78')
-  f.part('box',0,H+.31,.141,.66,.46,.012,'#ff9378')              // faceplate
-  f.part('box',-.365,H+.34,.02,.016,.26,.1,'#47e4ff',0,0,true)    // cyan side window
-  f.part('box',0,H+.17,.152,.62,.15,.02,'#ff9a3c')                // orange control strip
-  f.part('box',-.14,H+.17,.168,.12,.04,.02,'#9ee832')             // lime cross pad
+  f.part('box',0,H+.31,.141,.66,.46,.012,'#ff9378')
+  f.part('box',-.365,H+.34,.02,.016,.26,.1,AQUA,0,0,true)
+  f.part('box',0,H+.17,.152,.62,.15,.02,'#ff9a3c')
+  f.part('box',-.14,H+.17,.168,.12,.04,.02,'#9ee832')
   f.part('box',-.14,H+.17,.168,.04,.12,.02,'#9ee832')
   put('post',...f.at(.2,H+.17,.17),.062,.05,.062,'#2a5bff',qy(f.ry).multiply(qx(PI/2)))
   f.part('seed',-.29,H+.33,.15,.02,.02,.02,'#2a5bff')
-  // pixel screen: black disc, iridescent rim, four chunky squares
   const sx=.06,sy=H+.55
   put('post',...f.at(sx,sy,.15),.22,.04,.22,'#0b0b12',qy(f.ry).multiply(qx(PI/2)))
   for(const [r,c] of [[.245,'#c9a2ff'],[.236,'#8fffe0'],[.227,'#ffb0e0']])f.part('band',sx,sy,.172,r,r,.03,c,0,0,true)
-  for(const [i,c] of [[0,'#ff3fc8'],[1,'#ffd43a'],[2,'#35e8ff']])f.part('box',sx-.09+i*.06,sy,.18,.042,.042,.012,c,0,0,true)
+  for(const [i,c] of [[0,'#ff3fc8'],[1,YEL],[2,AQUA]])f.part('box',sx-.09+i*.06,sy,.18,.042,.042,.012,c,0,0,true)
   for(const [u,h,w,hh] of [[0,.025,.05,.008],[0,-.025,.05,.008],[-.025,0,.008,.05],[.025,0,.008,.05]])f.part('box',sx+.09+u*.85,sy+h*.85,.18,w*.85,hh*.85,.012,'#8a4dff',0,0,true)
-  // the loop: pale clear tube, left end latched, right end free above and outside the empty socket
+  // clear loop with beads
   for(const u of [-.2,.2])f.part('post',u,H+.77,0,.036,.05,.036,'#241528')
   const LP=[[-.2,H+.78],[-.3,H+.98],[-.18,H+1.2],[.08,H+1.27],[.3,H+1.15],[.44,H+1.0]]
   tube(LP.map(([u,h])=>f.at(u,h,0)),.022,'#b8f2ff',false,true)
   const cv=new T.CatmullRomCurve3(LP.map(([u,h])=>new T.Vector3(u,h,0)))
-  for(const [t,c] of [[.5,'#ff4fb0'],[.65,'#ffd43a'],[.8,'#35e8ff']]){const p=cv.getPoint(t);f.part('seed',p.x,p.y,0,.075,.075,.075,c)}
-  f.part('seed',.55,H+.94,0,.075,.075,.075,'#8a3dff')              // violet bead about to slide on
-  f.part('box',.5,H+1.1,0,.012,.07,.012,'#ffd43a',0,.0,true)       // two small motion ticks
-  f.part('box',.58,H+1.08,0,.012,.07,.012,'#ffd43a',-.5,0,true)
+  for(const [t,c] of [[.5,'#ff4fb0'],[.65,YEL],[.8,AQUA]]){const p=cv.getPoint(t);f.part('seed',p.x,p.y,0,.075,.075,.075,c)}
+  f.part('seed',.55,H+.94,0,.075,.075,.075,'#8a3dff')
+  f.part('box',.5,H+1.1,0,.012,.07,.012,YEL,0,.0,true)
+  f.part('box',.58,H+1.08,0,.012,.07,.012,YEL,-.5,0,true)
+  // Echo Mix snap socket on the pod's east side, with a mini shell docked
+  const fe=frame(-16.2,Y1,77.3,0)
+  fe.part('post',0,H+.3,.37,.1,.03,.1,'#8a8aa8',0,PI/2)
+  fe.part('band',0,H+.3,.39,.1,.1,.3,COB,0,0,true)
+  const ds=fe.plane(0,H+.3,.4,0)
+  spiralShell(ds,0,0,.01,.5)
  }
+
+ // ---- Night (guide section 12): warm pools under the shells and stations, coral and teal under the Pulse Garden, a glow along each bloom pad,
+ // three soft lamps. Shown with the Night button only (group night1).
+ {
+  const pm={}
+  const pmat=rgb=>pm[rgb]??=(()=>{
+   const cv=document.createElement('canvas');cv.width=cv.height=128
+   const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
+   g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
+   a.fillStyle=g;a.fillRect(0,0,128,128)
+   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
+   return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
+  })()
+  const disc=new T.CircleGeometry(1,24)
+  const N=group('night1')
+  const pool=(x,z,r,rgb)=>{const m=new T.Mesh(disc,pmat(rgb));m.position.copy(V(x,FL+.03,z));m.rotation.x=-PI/2;m.scale.setScalar(r);N.add(m)}
+  const lamp=(x,y,z,col,pw,range)=>{const l=new T.PointLight(col,pw,range,2);l.position.copy(V(x,y,z));N.add(l)}
+  pool(GX,GZ,3.4,'255,120,90');pool(GX,GZ,2.2,'110,230,230')
+  for(const [x,rgb] of [[-17.0,'255,95,184'],[-13.4,'182,255,31'],[-9.8,'42,107,255']])pool(x,61.5,1.9,rgb)
+  for(const [x,z] of [[-15.2,60.9],[-16.0,63.2],[-16.8,65.5],[-17.1,67.8],[-16.8,70.1],[-16.4,72.4],[-16.3,74.7]])pool(x,z,.8,'255,200,140')
+  pool(-10.5,63.4,1.8,'182,255,31');pool(-9.7,68.6,1.7,'80,140,255');pool(-16.2,75.6,2.0,'255,110,190')
+  lamp(-13,8.4,63.5,'#ffbd6a',9,8);lamp(-13,8.4,73,'#ffbd6a',9,8);lamp(GX,FL+2.0,GZ,'#ff8a6a',7,6);lamp(-16.2,8.3,75.2,'#ffc0e0',8,6)
+ }
+ group('sound1')
 
  // =====================================================================================================
  // OPAL ATELIER JEWELRY SECTION (A1, level 2). Floor y 12.08, east aisle, facing west. Moved from Understone (3.0, 0, 61.0).
