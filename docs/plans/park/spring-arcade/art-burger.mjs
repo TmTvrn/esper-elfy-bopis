@@ -386,6 +386,7 @@ export default function build(){
  {
   group('night1')
   B(-34.3,-22.9,2.7,2.75,11.18,11.24,PINK,true)
+  B(-34.3,-22.9,3.96,4.0,11.16,11.24,LIME,true)                    // lime lit top edge: the marquee reads from the Loop at night
   S('post',-16.75,.04,7.9,.95,.01,.95,'#ffd9a0',true)
   S('post',-17.0,.04,3.9,.9,.01,.9,'#ffb2c8',true)
   group('burger1')
