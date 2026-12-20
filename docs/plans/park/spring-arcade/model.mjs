@@ -3,11 +3,18 @@ import * as T from 'three'
 import D from './layout.json'
 export const V=(x,y,z)=>new T.Vector3(x,y,-z)
 export const ctx={D}
+// Unit prisms for roof and crest silhouettes: a profile in x/y, extruded one metre along z and centred.
+function prism(pts){
+ const sh=new T.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath()
+ const g=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g
+}
 export function kit(scene){
  const groups={}, batches=new Map(), dummy=new T.Object3D(), cache=new Map()
  const flat=new T.MeshStandardMaterial({roughness:.89,flatShading:true,side:T.DoubleSide})
  const light=new T.MeshBasicMaterial({side:T.DoubleSide})
- const shapes={box:new T.BoxGeometry(),stone:new T.IcosahedronGeometry(1,0),round:new T.IcosahedronGeometry(1,1),seed:new T.SphereGeometry(1,16,12),post:new T.CylinderGeometry(1,1,1,12),spire:new T.ConeGeometry(1,1,8),flute:new T.CylinderGeometry(.62,1,1,9),band:new T.TorusGeometry(1,.034,6,48)}
+ const shapes={box:new T.BoxGeometry(),stone:new T.IcosahedronGeometry(1,0),round:new T.IcosahedronGeometry(1,1),seed:new T.SphereGeometry(1,16,12),post:new T.CylinderGeometry(1,1,1,12),spire:new T.ConeGeometry(1,1,8),flute:new T.CylinderGeometry(.62,1,1,9),band:new T.TorusGeometry(1,.034,6,48),
+   tri:prism([[-.5,0],[.5,0],[0,1]]),saw:prism([[-.5,0],[.5,0],[.5,1]]),half:prism(Array.from({length:13},(_,i)=>[.5*Math.cos(Math.PI*i/12),Math.sin(Math.PI*i/12)])),
+   dome:new T.SphereGeometry(1,18,8,0,Math.PI*2,0,Math.PI/2)}
  let g
  const group=k=>{if(!groups[k]){let o=new T.Group();o.name=k;groups[k]=o;scene.add(o)}g=groups[k];return g}
  function put(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false){
@@ -64,24 +71,58 @@ export function plant(x,y,z,r,hue=0){
  }
  put('seed',x,y+2.8*r,z,.15*r,.26*r,.15*r,C[6],0,0,0,true)
 }
+const DIP=-.06
+const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+// Keep every added mass out of the swept train envelope (2.251 m) with a 0.5 m margin and 4.6 m of car height.
+let railPts
+export function railClear(x,y,z,r){
+ railPts??=D.track.filter((_,i)=>i%3===0)
+ for(const [u,v,t] of railPts)
+   if(Math.hypot(x-u,z-v)<2.75+r&&y-r<t+4.6&&y+r>t-1.4)return false
+ return true
+}
+// Low strata ridges join the peaks; the rail cuts through them as a railway cutting rather than dodging round.
+function saddles(){
+ const {put}=ctx, T_=D.terrain
+ for(const [a,b,top] of [[0,6,10],[0,1,15],[1,2,20],[3,5,9],[0,5,12]]){
+    const [x0,z0,,,h0]=T_[a],[x1,z1,,,h1]=T_[b], n=Math.ceil(Math.hypot(x1-x0,z1-z0)/2.2)
+    for(let k=0;k<=n;k++){
+       const s=k/n, x=x0+(x1-x0)*s, z=z0+(z1-z0)*s, crest=Math.min(top,Math.min(h0,h1)*.6)*(.75+.25*Math.sin(Math.PI*s))
+       for(let j=0;j<4;j++){
+          const y=crest*(j+.5)/4, wide=(7-j*1.4)*(1+.25*rnd(k*7+j))
+          if(!railClear(x,y,z,wide*.6))continue
+          put('box',x,y,z,wide,crest/4*(j===2?.7:1.05),wide*.8,['#353651','#50426d','#614d77','#7f6685'][j],DIP,Math.atan2(z1-z0,x1-x0)+rnd(k+j)*.4,0)
+          if(j===1)put('box',x,y+crest/8,z,wide*1.12,crest/20,wide*.9,'#241d38',DIP,Math.atan2(z1-z0,x1-x0))
+       }
+       if(k%3===0&&railClear(x,crest+1,z,1))plant(x+2*rnd(k),crest,z,.7,1)
+    }
+ }
+}
 export function site(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  group('Site')
  box(0,-1.8,0,520,1,500,'#276275')
  box(-15,-.75,29,303,1.2,228,'#377573')
  box(-22,-.32,18,260,.44,160,'#559386')
+ // One landform: every tier and saddle shares the same strata dip, so the bands read through the whole range.
+ // Recessed tiers under projecting ledges give shadowed overhangs; detail runs big, medium and small.
  for(let [i,[x,z,w,d,h]] of D.terrain.entries()){
     for(let j=0;j<9;j++){
-        let f=1-j*.09
-        put('flute',x+w*.065*sin(j),h*(j+.5)/9-.36,z+d*.065*cos(j),w*f,h*.15,d*f,
-            ['#353651','#50426d','#614d77','#7f6685','#947e98'][Math.floor(j/2)],0,.04*j)
-        for(let a=0;a<7;a++){
-            let t=a*tau/7+j*.2
-            if(i<6&&j<7&&a%2==1)plant(x+w*f*.75*cos(t),h*(j+.45)/9,z+d*f*.73*sin(t),.57+.09*(7-j),i%2)
-            put('stone',x+w*f*.6*cos(t),h*(j+.5)/9,z+d*f*.6*sin(t),w*f*.39,h*.145,d*f*.34,j>6?'#eab98d':'#75618b',0,t*.1,.13)
+        let f=(1-j*.09)*(j%3===1?.88:1)
+        const y=h*(j+.5)/9-.36, band=['#353651','#50426d','#614d77','#7f6685','#947e98'][Math.floor(j/2)]
+        put('flute',x+w*.03*sin(j),y,z+d*.03*cos(j),w*f,h*(j%3===2?.1:.15),d*f,band,DIP,.04*j,0)
+        if(j%3===2)put('flute',x,y-h*.06,z,w*f*1.02,h*.025,d*f*1.02,'#241d38',DIP)
+        const n=j<3?11:j<6?8:6
+        for(let a=0;a<n;a++){
+            let t=a*tau/n+j*.37+i, size=a%5===0?.5:a%2?.17:.3, r=f*(.62+size*.4)
+            if(i<6&&j<7&&a%3===1)plant(x+w*f*.8*cos(t),h*(j+.45)/9,z+d*f*.78*sin(t),(.5+.09*(7-j))*(1-j*.05),i%2)
+            const m=Math.min(w,d), px=x+w*r*cos(t), pz=z+d*r*sin(t)
+            if(size<.2)put('stone',px,y+h*.04,pz,m*size,h*.05,m*size*.8,j>6?'#eab98d':'#8a76a0',DIP,t,0)
+            else put('box',px,y,pz,m*size*1.5,h*(size>.4?.07:.045),m*size*.6,j>6?'#eab98d':size>.4?'#5d4a78':'#75618b',DIP,t+Math.PI/2,0)
         }
     }
  }
+ saddles()
  for(let i=0;i<76;i++){
    let t=tau*i/76, h=18+13*sin(7*t)+9*cos(13*t)
    put('spire',193*cos(t),h/2-4,30+165*sin(t),27,h+3,25,'#536285')
@@ -210,6 +251,12 @@ function deck(l){
    }
  })
 }
+// CIE L* of an sRGB hex colour (D65).
+function lstar(hex){
+ const v=[1,3,5].map(i=>{const c=parseInt(hex.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4})
+ const Y=.2126*v[0]+.7152*v[1]+.0722*v[2]
+ return Y>.008856?116*Math.cbrt(Y)-16:903.3*Y
+}
 export function structure(){
  const {group,pad,box,sign,put,beam}=ctx
  for(const l of Object.keys(D.floors)){
@@ -229,7 +276,9 @@ export function structure(){
             box(x+width/2,y+r.h*.47,z+d-.1,width,r.h*.94,.16,edge)
           box(x+w/2,y+r.h-.23,z+.2,w-.2,.42,.38,edge)
           box(x+w/2,y+r.h-.45,z+.02,w-.25,.07,.08,accent,0,0,0,true)
-          sign(r.name,x+w/2,y+r.h-.5,z-.04,Math.min(w-.5,6),.94,'#292242',0,accent)
+          // Dark accents fail a 40 L* contrast floor on the dark plate; print those names in warm cream.
+          sign(r.name,x+w/2,y+r.h-.5,z-.04,Math.min(w-.5,6),.94,'#292242',0,lstar(accent)<60?'#ffe7b0':accent)
+          crest(k,r,y,edge,accent)
        }
        group('lid'+l)
        if(k==='S3'){
@@ -266,6 +315,7 @@ export function structure(){
  box(-55,11.84,28,30,.32,56,C[2])
  for(const x of [-32,32])box(x,20.75,9,14,1.5,13,C[0])
  box(-15,10.21,69,110,.41,26,C[2])
+ skyline()
  group('shell0')
  for(const x of [-4.25,4.25])for(let j=0;j<4;j++)
    put('stone',x,.92+j*.58,5+j,1.2+j*.12,1.25,4,C[1+j%2])
@@ -276,17 +326,19 @@ export function structure(){
        let x=side*(6+4.5*j)
        box(x,9.6,0,.58,19.2,.65,C[1])
        box(x,10.1,-.5,.19,18.3,.38,C[6])
-       if(j<7)for(let a=0;a<3;a++)box(x+side*2.25,4.4+a*6,-.03,4.56,2,.32,[C[1],C[2],C[1]][a])
-       put('stone',x,19.4,-.5,2.8,2.65+2.3*cos(j*.79),2.3,j%2?C[2]:C[1])
+       // Bands thin with height so the upper storeys read further away (guide §4).
+       if(j<7)for(let a=0;a<3;a++)box(x+side*2.25,4.4+a*6-a*.25,-.03,4.56,[2.2,1.65,1.15][a],.32,[C[1],C[2],C[1]][a])
        plant(x,-.06,-.32,.74+.3*sin(j),j%2)
     }
     for(let j=0;j<9;j++){
        let z=3+j*6
        box(side*40.18,9.8,z,.42,19.6,.68,C[1])
-       box(side*40.18,17,z,.45,5,5.95,C[2])
-       for(let a=0;a<3;a++)box(side*40.18,4.96+a*6,z,.48,1.95,6,C[1])
+       box(side*40.18,17,z,.45,j%3===1?3.4:5,5.95,C[2])
+       for(let a=0;a<3;a++)box(side*40.18,4.96+a*6,z,.48,[2.1,1.6,1.15][a],6,C[1])
+       if(j%3===1)box(side*40.5,10.6,z,.9,21.2,1.5,C[0])
     }
-    for(let k=0;k<6;k++)put('stone',side*(4.8+.32*k),k*1.74+1,.25,2.15,2.5,1.34,C[1+k%2])
+    // Portal jambs: thick strata at the foot, thinner and paler towards the brow.
+    for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.2+.18*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
  }
  box(0,12.4,-.12,13,15,.5,C[1])
  for(let i=0;i<3;i++)put('band',0,12.4,-.8,4.7-i*.69,4.7-i*.69,2,C[3+i],0,0,0,i===2)
@@ -299,7 +351,10 @@ export function structure(){
  for(const item of D.items){
    const {k,b,h,l,p,tag}=item,[x,z,w,d]=b,[a,c,f]=D.palette[p]||D.palette.CREW,y=D.levels[l]+item.y
    group('shell'+l)
-   if(['screen','lintel','partition','suite','riser','rock'].includes(k)){
+   if(k==='screen'&&overlook(item)){
+      // Overlook edge: keep the full-height guard but glaze it above a kerb so the void can be seen.
+      pad(b,y,1.05,c);pad(b,y+1.05,.07,f,true);glass(b,y+1.12,h-1.12,'shell'+l);group('shell'+l)
+   }else if(['screen','lintel','partition','suite','riser','rock'].includes(k)){
       pad(b,y,k==='lintel'?5.5-item.y:h,p==='S3'?a:c)
       if(k==='screen'||k==='lintel')pad(b,y+h*.77,.07,f,true)
    }
@@ -322,6 +377,159 @@ export function structure(){
    }
    if(!item.solid&&k!=='lintel')pad(b,y+.08,.035,k==='refuge'?'#4ee4d4':k==='stage'?'#f59450':f)
  }
+}
+// ---- Skyline, brow and ground (architecture pass) ----
+// Three lands, three shape languages (guide §9): the west works are square and stepped, the spring court
+// is round, the east orchard side is pointed. The rock brow is the mountain's own strata carried across
+// the front and up the east parapet to the north-east spur, so the building sits inside one landform (§3).
+const STRATA=['#3a2c52','#4a3866','#5b4677','#6f5888','#86709a','#9d88ac','#b7a2b8']
+const LAND=cx=>cx<-14?'square':cx>14?'pointed':'round'
+let glassMat
+function glass(b,y,h,grp){
+ const [x,z,w,d]=b
+ glassMat??=new T.MeshBasicMaterial({color:'#9eeee4',transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide})
+ const m=new T.Mesh(new T.BoxGeometry(w,h,d),glassMat);m.position.copy(V(x+w/2,y+h/2,z+d/2));ctx.group(grp).add(m)
+ return m
+}
+function overlook(item){
+ const [x,z,w,d]=item.b
+ return (D.holes[item.l]||[]).some(([a,b,u,v])=>x<a+u+.6&&x+w>a-.6&&z<b+v+.6&&z+d>b-.6)
+}
+// Shopfront crest above each public fascia, in the shape language of its land. Height stays under the deck above.
+function crest(k,r,y,edge,accent){
+ if(['WORK','CREW','HUSH','CAFE','PLAY','PERF'].includes(r.p)||r.level==='G')return
+ const [x,z,w]=r.b, top=y+r.h, next=r.level==='2'?19.67:D.levels[r.level]+6, gap=next-.36-top-.3
+ if(gap<.45)return
+ const h=Math.min(gap,1.7), cx=x+w/2, kind=LAND(cx), W=Math.min(w*.46,5)
+ const {put,box}=ctx
+ if(kind==='square'){
+    box(cx,top+h/2,z+.2,W*.5,h,.18,edge)
+    for(const s of [-1,1]){box(cx+s*W*.42,top+h*.32,z+.2,W*.34,h*.64,.18,edge);box(cx+s*W*.68,top+h*.15,z+.2,W*.18,h*.3,.18,edge)}
+    box(cx,top+h-.06,z+.08,W*.5,.07,.05,accent,0,0,0,true)
+ }else if(kind==='round'){
+    put('half',cx,top,z+.2,W*1.15,h,.18,edge)
+    put('seed',cx,top+h*.62,z+.07,.18,.18,.06,accent,0,0,0,true)
+ }else{
+    put('tri',cx,top,z+.2,W,h,.18,edge)
+    put('spire',cx,top+h+.25,z+.2,.14,.5,.14,accent,0,0,0,true)
+ }
+}
+// A stratified rock run along a wall from a to b, projecting along out. Varied strata thickness,
+// a recessed layer under a projecting ledge (overhang shadow), and big, medium and small pieces.
+function brow(a,b,out,y0,y1,h0,h1,seed){
+ const {box,put}=ctx
+ const L=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L, ang=Math.atan2(uz,ux)
+ const layers=[1.1,.5,1.5,.7,1.2,.45,.9], reach=[.7,.15,1.7,.9,2.3,.5,1.1], sum=layers.reduce((p,q)=>p+q)
+ for(let s=0,k=0;s<L-.01;k++){
+    const r=rnd(seed+k), len=Math.min(r<.3?7+5*r:r<.75?2.6+2*r:1+r,L-s), m=s+len/2, t=m/L
+    let y=y0+(y1-y0)*t
+    const H=(h0+(h1-h0)*t)*(r<.12?1.6:.8+.4*rnd(seed+k*5))
+    for(let j=0;j<layers.length;j++){
+       const th=H*layers[j]/sum, proj=reach[j]*(.6+.8*rnd(k*13+j+seed))*H/6
+       const cx=a[0]+ux*m+out[0]*(proj/2-.4), cz=a[1]+uz*m+out[1]*(proj/2-.4)
+       if(railClear(cx,y+th/2,cz,Math.max(len,proj)/2))
+         box(cx,y+th/2,cz,len*(.9+.12*rnd(k+j*3)),th,proj+.8,j===layers.length-1&&r>.5?'#eab98d':STRATA[j],0,ang,DIP*.6)
+       y+=th
+    }
+    // Small chips sit on the projecting ledge; a few hanging roots soften the lip (§3 draped edges).
+    if(r>.45)put('stone',a[0]+ux*(s+len*.3)+out[0]*H*.35,y0+(y1-y0)*t+H*.62,a[1]+uz*(s+len*.3)+out[1]*H*.35,.5+r,.45,.6,STRATA[5],0,r*3,0)
+    if(r<.3)for(let v=0;v<3;v++)ctx.beam([a[0]+ux*(m+v-1)+out[0]*H*.4,y0+(y1-y0)*t+H*.42,a[1]+uz*(m+v-1)+out[1]*H*.4],
+          [a[0]+ux*(m+v-1)+out[0]*H*.42,y0+(y1-y0)*t+H*.42-1.2-v*.6,a[1]+uz*(m+v-1)+out[1]*H*.42],.06,'#2f6b52')
+    s+=len
+ }
+}
+// Plan-space rectangles minus holes, as in deck().
+function cutRects(parts,holes){
+ for(const [a,b,u,v] of holes){
+   const res=[]
+   for(const [i,j,r,s] of parts){
+     const X=i+r,Z=j+s
+     if(a>=X||b>=Z||a+u<=i||b+v<=j){res.push([i,j,r,s]);continue}
+     if(j<b)res.push([i,j,r,b-j])
+     if(Z>b+v)res.push([i,b+v,r,Z-b-v])
+     const p=Math.max(b,j),q=Math.min(Z,b+v)
+     if(i<a)res.push([i,p,a-i,q-p])
+     if(X>a+u)res.push([a+u,p,X-a-u,q-p])
+   }
+   parts=res
+ }
+ return parts
+}
+function ring(y,r0,r1,c,name){
+ const m=new T.Mesh(new T.RingGeometry(r0,r1,64),new T.MeshStandardMaterial({color:c,roughness:.9,side:T.DoubleSide}))
+ m.rotation.x=-Math.PI/2;m.position.copy(V(0,y,28));m.name=name;ctx.group(name).add(m)
+}
+function skyline(){
+ const {box,put,pad,beam,group}=ctx
+ // Street paving changes at each land border (§11): grated slate in the works, warm stone round the spring,
+ // terracotta on the orchard side, a brass threshold at each border and a kerb ring around the spring court.
+ for(const l of ['0','1','2']){
+    const y=D.levels[l], top=D.floors[l][0][3], holes=D.holes[l].slice()
+    if(l==='0')holes.push(D.rooms.S3.b)
+    group('pave'+l)
+    for(const [x0,x1,c] of [[-40,-14.5,'#8f8aa0'],[14.5,40,'#d49a80']])
+      for(const [x,z,w,d] of cutRects([[x0,0,x1-x0,top]],holes)){
+        pad([x,z,w,d],y+.004,.018,c)
+        if(x0<0)for(let g=x+.75;g<x+w;g+=1.5)pad([g,z,.09,d],y+.022,.006,'#6d6880')
+        else for(let g=z+1;g<z+d;g+=2.2)box(x+w/2,y+.025,g,w,.006,.09,'#b97b66')
+      }
+    for(const xb of [-14.95,14.05])
+      for(const r of cutRects([[xb,0,.9,top]],holes))pad(r,y+.006,.024,C[6])
+    ring(y+.03,14.25,15.05,'#c9a35d','pave'+l)
+ }
+ group('roof')
+ const R=20.01
+ // West works: north-light sawtooth over the Sluice block, with stepped stacks that shrink upward.
+ for(let z=15;z<52;z+=5.2)put('saw',-27,R,z+2.6,5.2,2.3+(z%3)*.3,26,'#4d5068',0,Math.PI/2)
+ for(let z=15;z<52;z+=5.2)box(-27,R+1.25,z+5.15,25.6,1.9,.12,'#6fa7b3')
+ for(const [x,z,h] of [[-36,10,7.5],[-22,30,5],[-31,47,6.2],[-17,8,3.6]]){
+    for(let j=0,y=R;j<3;j++){const hh=h*[.5,.3,.2][j],rr=[1.2,.9,.65][j];put('post',x,y+hh/2,z,rr,hh,rr,[C[1],'#5c5f78','#7a7d93'][j]);box(x,y+hh,z,rr*2.3,.22,rr*2.3,C[6]);y+=hh}
+ }
+ // Spring court: a low drum and dome over the eye, with a seed lantern on its crown.
+ put('post',0,R+.8,28,13,1.6,13,C[1])
+ put('dome',0,R+1.6,28,12,4.6,12,'#8d76a5')
+ for(let i=0;i<12;i++){const a=tau*i/12;beam([12.1*cos(a),R+1.6,28+12.1*sin(a)],[4*cos(a),R+5.9,28+4*sin(a)],.16,C[6])}
+ put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1]);put('seed',0,R+7,28,1.2,1,1.2,C[6],0,0,0,true)
+ // Orchard side: pointed gables of different heights, finials at every ridge end.
+ for(const [x0,x1,z0,z1,h,along] of [[14,26,14,24,3.4,0],[14,26,25,36,4.6,0],[14,25,38,54,2.8,0],[33.5,40,17,36,3.9,1],[33.5,40,47.5,55,2.6,1],[-14,14,44,54,2.2,0]]){
+    const cx=(x0+x1)/2,cz=(z0+z1)/2
+    if(along)put('tri',cx,R,cz,x1-x0,h,z1-z0,'#7d5b86')
+    else put('tri',cx,R,cz,z1-z0,h,x1-x0,'#7d5b86',0,Math.PI/2)
+    for(const e of [0,1]){
+      const ex=along?cx:(e?x1:x0), ez=along?(e?z1:z0):cz
+      put('spire',ex,R+h+.5,ez,.35,1.1,.35,C[6])
+    }
+ }
+ // The skylight becomes a pitched glass lantern: a lit landmark from outside and a bright volume inside.
+ {const g=new T.Mesh(prism([[-.5,0],[.5,0],[0,1]]),new T.MeshBasicMaterial({color:'#c7fff3',transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}))
+  g.scale.set(7.4,4.2,10.4);g.position.copy(V(29.5,R,42));group('roof').add(g)
+  for(let i=0;i<5;i++){const z=37+i*2.5;beam([25.8,R,z],[29.5,R+4.2,z],.09,C[6]);beam([33.2,R,z],[29.5,R+4.2,z],.09,C[6])}
+  beam([29.5,R+4.2,36.8],[29.5,R+4.2,47.2],.13,C[6]);put('spire',29.5,R+5.2,42,.5,2,.5,C[6],0,0,0,true)}
+ // North working roof under the rail: sawtooth over the receiving dock, boat-shed gables over the skiff works.
+ for(let z=64;z<82;z+=4.5){
+    if(railClear(-55,11.4,z+2.25,2.5))put('saw',-55,10.41,z+2.25,4.5,1.8,20,'#4d5068',0,Math.PI/2)
+    for(const [x0,x1] of [[15,23],[23,31.5],[31.5,40]])if(railClear((x0+x1)/2,11.5,z+2.25,2.5))put('tri',(x0+x1)/2,10.41,z+2.25,x1-x0,2.1,4.4,'#7d5b86')
+ }
+ // Receiving yard: a cantilevered canopy over the apron and a pair of goo tanks (round, but service grey).
+ group('shell0')
+ box(-74,7.2,72.5,8,.35,19,'#4d5068')
+ for(let z=63.5;z<82;z+=4.5)beam([-70,4.2,z],[-77.6,7.05,z],.12,C[1])
+ for(const [x,z] of [[-60,10],[-64,10]]){put('post',x,12.01+2.2,z,1.6,4.4,1.6,'#6a6f86');put('dome',x,16.4,z,1.6,.7,1.6,'#6a6f86');box(x,13.2,z,3.5,.18,3.5,C[6])}
+ group('Facade')
+ // Brow: the mountain's strata run in from the south-west rock, along the front and up the east side.
+ brow([-58,-.4],[-40,-.4],[0,-1],11.4,12.6,2.2,3.6,11)
+ brow([-40,-.2],[40,-.2],[0,-1],17.1,17.6,3.6,7.6,31)
+ brow([40.2,0],[40.2,52.5],[1,0],17.6,16.4,7.6,10,57)
+ for(let q=0;q<5;q++){
+    // Step the rock down from the parapet to the north-east spur, staying south of the rail envelope.
+    const x=41.5+q*2.2, topY=26-q*2.6, bot=Math.max(5.5,topY-8)
+    for(let j=0,y=bot;j<3;j++){const th=(topY-bot)*[.45,.2,.35][j];if(railClear(x,y+th/2,53.6,2.4))box(x,y+th/2,53.6,2.6+(2-j)*.5,th,3.4+(j===1?-.8:.4),STRATA[j*2],DIP,0,DIP);y+=th}
+ }
+ // Over the portal, one deep lip frames the sign like the top edge of a picture (§3 overhang framing).
+ box(0,17.3,-2.6,17,1.3,5.4,STRATA[2],0,0,DIP*.4)
+ box(0,16.5,-1.9,15.6,.35,3.9,'#241d38')
+ for(let i=0;i<9;i++)beam([-7+i*1.75,16.4,-4.6+.3*sin(i)],[-7+i*1.75,14.6-.6*(i%3),-4.6+.3*sin(i)],.06,'#2f6b52')
+ for(const [x0,x1] of [[-58,-52],[-54,-50]])for(let y=6.1,j=0;y<11.4;j++){const th=[1.6,.8,1.3,.9][j%4];box((x0+x1)/2+j*.3,y+th/2,-1,x1-x0-j*.5,th,1.8-j*.15,STRATA[j%7]);y+=th}
 }
 export function spring(){
  const {put,group,beam,box,tube}=ctx
