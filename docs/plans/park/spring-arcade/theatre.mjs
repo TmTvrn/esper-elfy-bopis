@@ -64,7 +64,7 @@ export function theatre(group) {
 
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
-    curve(gold, [[1.45*s,.028,.1],[3.15*s,.028,1.4],[3.15*s,.028,3.0],[1.45*s,.028,4.3],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[(s<0?8:6.9)*s,.028,14.4]], .028)
+    curve(gold, [[1.45*s,.028,.1],[3.15*s,.028,1.4],[3.15*s,.028,3.0],[1.45*s,.028,4.3],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[(s<0?8:5.9)*s,.028,14.4]], .028)
     for (const z of [4.5, 6, 7.5, 9]) for (let i = 0; i < 4; i++) {
       const x = (1.9 + .8*i)*s
       box(ink, [x,.22,z], .55,.43,.58)
@@ -124,17 +124,19 @@ export function theatre(group) {
 
   // East exit lock. The side door at z 9.7-12.3 stays open for discharge, but a full-height
   // lined baffle and north return mean no straight line from the bypass reaches the stage.
-  // Guests turn south out of the house, walk 2.7 m wide past the baffle and leave east.
-  box(ink, [7.1,3.8,10.87], .16, 7.6, 5.74)
-  box(ink, [8.5,3.8,13.82], 2.84, 7.6, .16)
-  box(ink, [8.53,5.3,8.0], 2.78, 4.6, .16)
-  for (let i = 0; i < 14; i++) bulb(i%2 ? cherry : 0x380f23, [6.98,3.6,8.25+i*.4], .2, 3.5, .22)
-  for (let i = 0; i < 7; i++) bulb(i%2 ? cherry : 0x380f23, [7.5+i*.4,5.3,7.88], .2, 2.2, .14)
-  rod(gold, [6.92,.1,8.0], [6.92,.1,13.75], .04)
-  rod(gold, [6.92,7.2,8.0], [6.92,7.2,13.75], .05)
-  rod(gold, [7.2,3.0,7.86], [9.86,3.0,7.86], .06)
-  box(exitGreen, [8.53,3.12,7.84], 1.6, .08, .03)
-  curve(gold, [[4.9,.028,7.1],[7.6,.028,7.25],[8.55,.028,8.3],[8.55,.028,11]], .022)
+  // Guests turn south out of the house, pass the baffle in a 2.1 m lock and leave east.
+  // The baffle sits east of flow's 1:13 stage ramp (plan x -23.7...-22.4, z 66.6...74.4).
+  box(ink, [7.68,3.8,10.87], .16, 7.6, 5.74)
+  box(ink, [8.8,3.8,13.82], 2.24, 7.6, .16)
+  box(ink, [8.8,5.3,8.0], 2.22, 4.6, .16)
+  for (let i = 0; i < 14; i++) bulb(i%2 ? cherry : 0x380f23, [7.6,3.95,8.25+i*.4], .08, 3.2, .22)
+  for (let i = 0; i < 5; i++) bulb(i%2 ? cherry : 0x380f23, [8.0+i*.4,5.3,7.88], .2, 2.2, .14)
+  rod(gold, [7.56,.8,8.0], [7.56,.8,13.75], .035)
+  rod(gold, [7.56,7.2,8.0], [7.56,7.2,13.75], .05)
+  rod(gold, [7.76,3.0,7.86], [9.86,3.0,7.86], .06)
+  box(exitGreen, [8.8,3.12,7.84], 1.4, .08, .03)
+  curve(gold, [[4.9,.028,6.2],[7.9,.028,6.3],[8.75,.028,7.4],[8.75,.028,11]], .022)
+
   // The stage is a segment of a large oval. Hide the crossover behind its back drape.
   box(ink, [0,.3,16.7], 19.8,.6,2.5)
   box(ink, [0,3.95,17.9], 15,6.7,.12)
