@@ -1,6 +1,6 @@
 # Art Room ledger
 
-Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 1-149, Vehicles 1-67 and Products 1-16 (232 rows, checkpoint through Products and Brands 16). The data lives in [ledger.tsv](ledger.tsv); this page summarises it. Source notes: [README](../README.md) and the batch notes linked from it. Nothing here deletes or overwrites artwork. This is documentation only; it is not a claim that anything is implemented.
+Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 1-149, Vehicles 1-67 and Products 1-58 (274 reviewed rows, checkpoint through Products and Brands 58). Row 275 is a placeholder for Products #59, which has no artwork-table entry and no verdict yet, so it is marked unclear (275 rows in all). The data lives in [ledger.tsv](ledger.tsv); this page summarises it. Source notes: [README](../README.md) and the batch notes linked from it. Nothing here deletes or overwrites artwork. This is documentation only; it is not a claim that anything is implemented.
 
 ## How to read the ledger
 
@@ -16,41 +16,46 @@ Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 
   - `reference-only`: kept as a reference or as the second choice, not the version to build. Used where a later comparison picked another image.
   - `unclear`: no verdict, an ambiguous recording or an unresolved conflict.
 - **Later comparisons refine earlier calls.** Where a Studio image and a Vehicles image are the same file, both rows carry the same final status. The ones that changed: Clickle (Studio #138 and Vehicles #57 are reference-only; Vehicles #58 is preferred), Arc Forge (Studio #146 and Vehicles #17 reference-only; Vehicles #18 preferred), Turbo Puff (Studio #136 and Vehicles #1 reject; Vehicles #2 preferred), Loop Hauler (Studio #132 "maybe" became reject at Vehicles #53-54), and Cut and Grade, Glide Shells and Radbug (the "likely reject" calls are confirmed by Vehicles #60-62, #22 and #5).
-- Inferred statuses are marked "(Inferred)" in the action column: Studio #127, Vehicles #51.
+- Inferred statuses are marked "(Inferred)" in the action column: Studio #127, Vehicles #51, Products #40.
 
 ## Counts by status
 
-| Status | Studio (149) | Vehicles (67) | Products (16) | Total (232) |
+| Status | Studio (149) | Vehicles (67) | Products (59) | Total (275) |
 |---|---:|---:|---:|---:|
-| keep | 47 | 10 | 1 | 58 |
-| keep-preferred | 7 | 9 | 4 | 20 |
-| salvage-element | 10 | 1 | 1 | 12 |
-| rework | 13 | 8 | 3 | 24 |
-| reject | 47 | 15 | 5 | 67 |
-| reference-only | 4 | 6 | 1 | 11 |
-| unclear | 21 | 18 | 1 | 40 |
-| **All** | 149 | 67 | 16 | 232 |
+| keep | 47 | 10 | 5 | 62 |
+| keep-preferred | 7 | 9 | 9 | 25 |
+| salvage-element | 10 | 1 | 8 | 19 |
+| rework | 13 | 8 | 10 | 31 |
+| reject | 47 | 15 | 21 | 83 |
+| reference-only | 4 | 6 | 2 | 12 |
+| unclear | 21 | 18 | 4 | 43 |
+| **All** | 149 | 67 | 59 | 275 |
 
-Of the 40 unclear rows, 36 have no usable spoken verdict (silence, a number only or an unclear clip) and 4 carry a recording that conflicts or is ambiguous (Studio #29, #76, #96 and Vehicles #46). The checklist below groups them. Status `unclear` is also used for Studio #16 and #18 where a group note names no image.
+Of the 43 unclear rows, 39 have no usable spoken verdict (silence, a number only, an unintelligible clip or no artwork row) and 4 carry a recording that conflicts or is ambiguous (Studio #29, #76, #96 and Vehicles #46). The four unclear Products rows are #3 (no verdict), #17 (unintelligible), #46 (no separate verdict) and #59 (no artwork row, no verdict). The checklist below groups them. Status `unclear` is also used for Studio #16 and #18 where a group note names no image.
+
+Products 17-58 was added after the first ledger (Steven's newer calls applied): #22, #26, #32, #37, #43, #48, #49, #51, #52, #56 and #57 are retired; #42 is the preferred Prismmilk; #58 is the main vegetarian burger counter. #40 is recorded as an inferred retirement (its comment sounds like one but is less clear); see the checklist.
 
 ## Decisions: applied and pending
 
-At the time of writing no seat report has been merged. "Placing" below means the named seat is working on it in its worktree (`coordination/art-room/applied/<seat>.md` will carry coordinates and screenshots). The seat assignment is inferred from the brief; check the seat reports for the final split. Nothing is counted as applied until its seat report links before and after views.
+"Applied" means a seat has placed it in its worktree branch and linked before and after views in its report (`coordination/art-room/applied/<seat>.md`). None of these branches is merged to the main line yet, so "applied" below is applied on that seat's branch. State was read from the pushed branches and their reports at the time of writing (crew d90b1ae7, garden c1f564d6, parking c99bc27e, products 26c924d5, jewelry on `claude/art-jewelry`). No burger seat branch was pushed when this was written.
 
 | Decision | Source rows | Seat | State |
 |---|---|---|---|
-| Stack Shift #31 as a full-size working forklift with toy proportions | Studio #135, Vehicles #31 (packaging idea from #32 kept separate) | crew | Pending. No forklift, janitorial station or slush machine strings in the dock, crew, underway, fittings, crewfit or tanglefin modules at 0de97a3f. |
-| SweepVolt stations: one in the employee docking area, one underground, plus space for wheeled equipment | Studio #89-90, Vehicles #34-35 | crew | Pending. |
-| Rock-platform tea dispenser in the employee area, own identity, translucent yellow cups | Studio #74 | crew | Pending. crewfit.mjs line 621 already has a "Tea and coffee" sign (no dispenser). |
-| Icespore slush machine, one beside the tea dispenser and one in customer snacks, glowing | Products #16 (Studio #50 potential) | crew (employee) and products (customer) | Pending. |
-| Both VEYR models as customer vehicles with hover pads; hover pads carried into Dirt Angel | Vehicles #10-12, Studio #128, Studio #133 / Vehicles #13-15 | parking | Pending. Dirt Angel #14 already has a stock row (R1) in placement-schedule.tsv. |
-| Stillgrove glass-roofed atrium with stone shelving and focused downlights | Studio #68 | garden | Pending. Stock rows for Stillgrove exist in placement-schedule.tsv (zone A4). |
-| Mudberry climb-through playground near Ravine Club, with branded product and price signs | Studio #61 | garden | Pending. |
-| Sunpogo (mascot candidate, colours and scarf reference) | Studio #32 | products | Pending. Stock rows for Sunpogo products already exist (zone S1). No final mascot selection. |
-| Chromabyte display: alien tuber, package, platform, stock below | Products #7 (Studio #98-99 retired, #6 and #8 retired, Studio #100 salvage as a stand-alone toy) | products | Pending. Chromabyte crisps already have a stock row (S1). |
-| Ghost Cream #14 in the snack-area freezer | Products #14 | products | Pending. A Ghost Cream stock row exists (S1-FROST-RIGHT). |
+| Stack Shift #31 as a full-size working forklift with toy proportions | Studio #135, Vehicles #31 (packaging idea from #32 kept separate) | crew | Applied on `claude/art-crew`: three forklifts on the dock apron (scan road, charge bay, berth 4). |
+| SweepVolt stations: one in the employee docking area, one underground, plus space for wheeled equipment | Studio #89-90, Vehicles #34-35 | crew | Applied on `claude/art-crew`: dock receiving hall and Underway lobby pocket. |
+| Rock-platform tea dispenser in the employee area, own identity, translucent yellow cups | Studio #74 | crew | Applied on `claude/art-crew`: crew cafe annex, west wall. |
+| Icespore slush machine, one beside the tea dispenser and one in customer snacks, glowing | Products #16 (Studio #50 potential) | crew (employee) and products (customer) | Applied on both branches: employee machine beside the tea (crew); customer machine on the Pantry Row counter (products). |
+| Both VEYR models as customer vehicles with hover pads; hover pads carried into Dirt Angel | Vehicles #10-12, Studio #128, Studio #133 / Vehicles #13-15 | parking | Partly applied on `claude/art-parking`: VEYR Scout #10 and #11 parked in the guest lot. Dirt Angel with hover pads documented, not placed (the redesign is not drawn). |
+| Stillgrove glass-roofed atrium with stone shelving and focused downlights | Studio #68 | garden | Applied on `claude/art-garden`. |
+| Mudberry climb-through playground near Ravine Club, with branded product and price signs | Studio #61 | garden | Applied on `claude/art-garden`. |
+| Sunpogo (mascot candidate, colours and scarf reference) | Studio #32 | garden (brief listed products) | Applied as a candidate figure on `claude/art-garden`; not a chosen mascot. |
+| Chromabyte display: alien tuber, package, platform, stock below | Products #7 (Studio #98-99 retired, #6 and #8 retired, Studio #100 salvage as a stand-alone toy) | products | Applied on `claude/art-products`: platform in Pantry Row. |
+| Ghost Cream #14 in the snack-area freezer | Products #14 | products | Applied on `claude/art-products`: freezer in Pantry Row. |
+| One small food court near the cafe and restaurant for every food and drink product (Pantry Row) | Steven's food direction; Products #2, #4, #7, #9, #12-14, #16, #21, #25, #29-31, #33-36, #42, #44-45, #50, #53-55 | products | Applied on `claude/art-products`: Pantry Row, level 1, x -26.2 to -17.7, z 12.4 to 16.6, north of the Sky Canteen. Coolers (Bloom Tonic, Fireroot, Cap Fizz, Moonmilk, Petalwhip), Prismmilk endcap (#42, two columns of four), snack gondola (Licoria beside Chromabyte, Embercup, Bluebellion and Citralore jars), cookie, mint and pantry bay. |
+| Vegetarian burger place, main counter, with Jelly Milk and Melt House side by side | Products #58, #18-20, #23-24 (Studio #27-28, #84-85); #57 retired | burger | Pending. The products seat removed its Melt House counter, Jelly Milk cart and sandwich board and handed positions to the burger seat; `art-burger.mjs` is empty on the scaffold and no burger branch had been pushed at the time of writing. |
+| Plume Shard #38 kept; more small pins in its language near the Calyx jewelry | Products #38 (#39, #41 retired; #40 flagged) | jewelry | Applied on `claude/art-jewelry`: pin spinner with a #38 hero card beside the Calyx release glass, Vinyl Vault, level 1. See [jewelry.md](jewelry.md). |
 
-Not assigned to a seat, still open for the next pass: Bluebellion beside Quantum Cookies (Products #4), Citralore beside Bluebellion (#9), Fireroot rework (#12-13), Bloom Tonic bottles at the cafe (#2), Jelly Milk and vegetarian burger menu (Studio #28, #85), Mutation Station characters (Studio #83), HVAC access panel (Studio #88), Melt House replacement (Studio #84).
+Not placed by any seat report at the time of writing: Mutation Station characters (Studio #83), HVAC access panel (Studio #88), Melt House replacement base (Studio #84, now answered by Products #23-24), Daily Pour naming for the blue drink, and a Quantum Cookies image-prompt rewrite (Products #44, an art task, not a blockout one).
 
 Found while building this: `docs/plans/park/spring-arcade/placement-schedule.tsv` still carries shelf rows for rejected designs, including Bloom Turbo, Swamp Club, Drainlight, Furrow, Flock Roller, Field Cart, Wildflower Frequency, Garden Eden, Loop Hauler and Glide Shells (disposition "shelf"), and design-file rows for most other rejects. No change made here; the products seat or the next pass should reconcile them.
 
@@ -63,7 +68,7 @@ Answer in a line each. Tick when answered.
 - [ ] **Sprout Riot (Studio #29).** The button says Trash; the note says keep Sprout Riot in food service. Retire only this image, or keep it?
 - [ ] **Cabinet 13 cast (Studio #15, #16, #18).** "Keep Cabinet 13 youthful" and "rejecting a stage rendering does not reject the cast." Wind Up Cabinet (#15) got Trash. Are Wind Up Cabinet, Yolk and Dribble in the cast to keep?
 - [ ] **Names that disagree.** Pixel Pod or Taffy Circuit (Studio #66)? Rock Drop or Pop-Ops (Studio #137)? Gritvow Plate or SweepVolt for the equipment (Studio #89, Vehicles #34)?
-- [ ] **Melt House replacement (Studio #84).** Which earlier logo and scene should be the base?
+- [x] **Melt House replacement (Studio #84).** Answered by Products #23 (logo approved as is) and #24 (keep the splash art, palette and graphic design, adapt to a vertical menu). No new question.
 - [ ] **Confirm the refinements** where an earlier "keep" lost to a later comparison: Turbo Puff (retire #1, keep #2), Clickle (follow #58, keep the cardboard-base packaging idea from #138), Arc Forge (follow #18).
 - [ ] **Sunpogo (Studio #31, #32).** Is the portrait the only mascot candidate, or do the cooler cans (no verdict) stay in the set?
 
@@ -75,7 +80,7 @@ Answer in a line each. Tick when answered.
 - [ ] Studio #63-64 Aster Ribbon Baton and Timekeeper: audio transcribed poorly; confirm the dislike.
 - [ ] Studio #86 Embercup: what was the "subtle reference"?
 - [ ] Studio #51 and #52: does the long-strip candy maker belong to Zoomchews or Rare Candy?
-- [ ] Studio #104 Prismmilk Flight: which earlier Prismmilk rendering is preferred?
+- [x] Studio #104 Prismmilk Flight: answered by Products #42 (preferred cooler flight; #43 retired).
 - [ ] Studio #113 Glowcurl: one audio clip was unclear; anything more to add?
 - [ ] Studio #122-123 Aster Color Finder and Loop Shuttle: numbers heard, no verdict.
 - [ ] Studio #127 Moonrise Cuff: likely reject (inferred); confirm.
@@ -84,12 +89,24 @@ Answer in a line each. Tick when answered.
 - [ ] Vehicles #51 Salvage Truck: "boring"; retire (inferred)?
 - [ ] Vehicles #27-28: does the Turbo Shift direction cover them individually?
 - [ ] Products #4 Bluebellion Flakes: which is the "middle option"?
+- [ ] Products #40 Plume Shard Open: the comment sounds like a retirement but is less clear. The ledger records it as an inferred retire. Confirm, or keep it as the open-fan reference.
+- [ ] Products #46 Quantum Cookies (project print): no separate verdict. Follow #44 and #45, or retire?
+- [ ] Products #50 vs Studio #91 (Red Mill tin): which container wins? #50's lid may make it the stronger one.
+- [ ] Products #59: no artwork row and no Bluebellion verdict. Is there an image to add to the table?
+- [ ] Vegetarian burger place (Products #58): the new name and logo are still to be found. Confirm the alien-girl smiley sticker direction once drawn.
 
 ### No recording (silence; the choice stays open)
 
 - [ ] Studio #21-24 (Geode Stage, Gloop Stage, Deep Glow Pool, Split Grins Theatre), #27 (Jelly Milk Queue Board; Side Menu #28 is favoured), #30 Void Snacks, #33-34, #45-46, #115, #118, #148.
 - [ ] Vehicles #3-4, #7-9, #16, #19-20, #29-30, #36, #48-49, #59, #65-67.
-- [ ] Products #3 Bluebellion Flakes (Neon).
+- [ ] Products #3 Bluebellion Flakes (Neon), #17 Icespore Drop (unintelligible; #16 stands).
+
+## Food direction (Steven, latest)
+
+- **One small food court.** Every food and drink product clusters as a small food court near the cafe and restaurant (the products seat): bottled beverages, snacks (the tricolor Chromabyte crisps, Licoria, Mintkind, Quantum Cookies), the Icespore machine, Ghost Cream, Prismmilk, Moonmilk, Cap Fizz and the rest sit near each other. It is like a food court, only smaller.
+- **Jelly Milk and Melt House belong to the vegetarian burger place.** The Jelly Milk products and the Melt House ice cream are part of the burger place, side by side (the burger seat). #58 is its main counter.
+- **Bluebellion and Citralore are food-court products, not menu items.** They are packaged products near the cafe, beside each other as separate brands (Products #4 and #9), not cafe menu entries.
+- Applies to Products #2, #4, #7, #9, #12-14, #16, #21, #25, #29-31, #33-36, #42, #44-45, #50, #53-55 (food court) and #18-20, #23-24, #57-58 (burger place).
 
 ## Character and branding choices for the next art pass
 
@@ -97,4 +114,4 @@ Answer in a line each. Tick when answered.
 - **Selected elements survive a rejected design** (the rule in the README): Mab and the toy-print cast survive their stage renders (Studio #1, #15, #20 Trash); Pod Guard silhouette, Rootlight flower, Drifting Terrace miniature garden and the Archways robot and teal-orb forms (Studio #54, #56-58, letter A dropped); Chromabyte Chomp's face, tongue, crank, gears and colours, without chips or Chromabyte branding (#100); Quantum Cookies creature (#101); Pellune as a plush (#105); Split Grins horned zipper character with tiny feet, explored as a logo (#78); Static Bloom dial or earring idea (#39); blinkcase soft bag and charms (#40); Mondomold right-hand sculpture (#62); Stack Shift packaging idea (Vehicles #32); logos kept from rejected renders: Bolt Crew (Vehicles #41), Mobile Mechanic (#45), Tulip Turbo (#25-26), Dirt Angel (#15), Prismmilk (Studio #106).
 - **No Esper Elfy logo in park branding.** Park brands (Sunpogo, Stillgrove, Mudberry, Icespore and the rest) use their own marks. The tea station takes no Sapstone branding (Studio #74).
 - **Brand rules from the brief:** original alien designs, no humans or Earth animals in new art, no real marks. Studio #133 (Dirt Angel) asks for an alien girl rider; keep her alien.
-- **Keep food products in food service** (Products #7, #14; Studio #29 pending); Chromabyte, Ghost Cream and Icespore are not toys.
+- **Keep food products in food service** (Products #7, #14; Studio #29 pending); Chromabyte, Ghost Cream and Icespore are not toys. See the food direction above for where they stand.
