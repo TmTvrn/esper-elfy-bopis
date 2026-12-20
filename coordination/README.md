@@ -24,7 +24,7 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 ### First priority · Apply Steven’s Art Room review
 
-[Task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Decisions and numbered artwork](art-room/README.md) · [Image workflow](art-room/Image-workflow.md) · Review continues at Products & Brands 181.
+[Task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Decisions and numbered artwork](art-room/README.md) · [Image workflow](art-room/Image-workflow.md) · Review continues at Products & Brands 210.
 
 - [ ] Compare the current back-of-house blockout with the chosen forklift, both janitorial stations, employee tea and both Icespore placements. Check customer VEYR parking and routes.
 - [ ] Carry Stillgrove lighting, Mudberry play, character placements and the selected café and product designs into the next pass. Start with Chromabyte #7 and Ghost Cream #14 in Products & Brands.
