@@ -376,6 +376,161 @@ export default function build(){
   spiralShell(ds,0,0,.01,.5)
  }
 
+ // =====================================================================================================
+ // ECHO PULSE (Products #281, active again; #282 retired) and EFFECTS DIAL (Products #283) -- music2 seat.
+ // Echo Pulse: an alien drum for the bohemian music corner of the north run L2/W. The rawhide skin, surf wave, kraft tag and typed lettering are gone.
+ // A pearl membrane takes a multicoloured psychedelic wave that wraps the whole head. Shown in its TAP state: rings of light lift off the head (static).
+ //   Station at (-10.9, 77.3), facing south, mirrored from the Taffy pod. Plinth 1.8 x 1.0 m (x -11.8..-10.0, z 76.8..77.8), top y 6.37.
+ //   Head 0.92 m across (about 2.3x), tilted back 29 degrees to face a cart. 1.25 m to the run L2/W (z 79.05); open on the other three sides.
+ // Effects dial: #283's slim device (knurled dial, bars, power ring, cable, hanging blister card) kept whole in its own small display beside Echo Mix.
+ //   The Fix & Flow wordmark and scene are gone; the card carries the Echo Mix spiral badge and "Effects Dial". Plinth (-8.2, 70.0), 0.53 m east of Echo Mix, 0.55 m from the east wall.
+ // =====================================================================================================
+ const PAL8=['#ff5a4a','#ff9a2a','#ffd43a','#9be82a','#2ee6c8','#2a8bff','#7a4dff','#ff4fb8']
+ // A tilted painted plane on a frame plane pl (tilt as in frame.plane), centre (a,b) at c, size w x h, optionally ignoring depth writes for overlays.
+ function tplate(f,pl,tilt,a,b,c,w,h,key,paint){
+  if(!mats.has(key)){
+   const cw=512,ch=Math.max(64,Math.round(512*h/w))
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+   paint(cv.getContext('2d'),cw,ch)
+   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+   mats.set(key,new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true,alphaTest:.04}))
+  }
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),mats.get(key));m.position.copy(V(...pl.P(a,b,c)))
+  m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
+ }
+ // Translucent ring of light on a frame plane: torus in the plane's XY, lifted by c.
+ function lightRing(f,pl,tilt,a,b,c,rad,tube,col,op){
+  const m=new T.Mesh(new T.TorusGeometry(rad,tube,6,72),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}))
+  m.position.copy(V(...pl.P(a,b,c)));m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
+ }
+ // The psychedelic wave head: wobbling concentric bands in a hot-to-cool cycle, outlined in cream, with three curling crest arms. No lettering.
+ const waveHead=(a,cw,ch)=>{
+  const cx=cw/2,cy=ch/2,R=cw/2
+  a.clearRect(0,0,cw,ch);a.save();a.beginPath();a.arc(cx,cy,R-1,0,tau);a.clip()
+  const N=17
+  for(let i=0;i<N;i++){
+   const r0=R*(1.04-i/N)
+   a.beginPath()
+   for(let t=0;t<=tau+.05;t+=.035){
+    const r=r0*(1+.09*Math.sin(4*t+i*.7)+.035*Math.sin(7*t-i*.9))
+    t?a.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t)):a.moveTo(cx+r,cy)
+   }
+   a.closePath();a.fillStyle=PAL8[(i*3+i%2)%8];a.fill();a.lineWidth=3;a.strokeStyle='rgba(255,246,225,.85)';a.stroke()
+  }
+  for(let k=0;k<3;k++){
+   a.beginPath()
+   for(let s=0;s<=1;s+=.01){
+    const th=k*tau/3+3.4*s+.22*Math.sin(15*s),r=R*(.12+.82*s)
+    s?a.lineTo(cx+r*Math.cos(th),cy+r*Math.sin(th)):a.moveTo(cx+r*Math.cos(th),cy+r*Math.sin(th))
+   }
+   a.lineCap='round';a.strokeStyle=['#fff3d6','#2a1a5e','#fff3d6'][k];a.lineWidth=R*.07;a.stroke()
+   a.strokeStyle=PAL8[(k*3+2)%8];a.lineWidth=R*.035;a.stroke()
+  }
+  a.beginPath();a.arc(cx,cy,R*.09,0,tau);a.fillStyle='#fff8e8';a.fill();a.lineWidth=4;a.strokeStyle='#2a1a5e';a.stroke()
+  a.restore();a.lineWidth=5;a.strokeStyle='#2a1a5e';a.beginPath();a.arc(cx,cy,R-3,0,tau);a.stroke()
+ }
+ {
+  const f=frame(-10.9,Y1,77.3,-PI/2)
+  const TILT=-.5,R=.46,BODY='#47328c'
+  // plinth: oatmeal, pale in grayscale, with a rainbow dash trim and a plain name plate
+  f.part('box',0,.18,0,1.8,.36,1.0,'#e8d6b8')
+  f.part('box',0,.05,0,1.86,.1,1.06,'#b79a74')
+  f.part('box',0,.365,0,1.82,.03,1.02,'#f7ecd6')
+  for(let i=0;i<9;i++)f.part('box',-.8+i*.2,.27,.501,.15,.035,.006,PAL8[i%8],0,0,true)
+  sign('Echo Pulse',...f.at(0,.13,.502),1.0,.15,'#e8d6b8',f.ry,'#3a2858')
+  // the hero drum: root legs, indigo body, amber hoop, petal lugs, pearl skin with the wave
+  const h=f.plane(0,1.0,-.1,TILT)
+  const lg=(u,v0)=>beam(f.at(u*1.25,.39,v0),h.P(u,-.34,-.1),.03,'#6b3b4f')
+  lg(-.34,.12);lg(.34,.12)
+  beam(f.at(0,.39,-.4),h.P(0,.05,-.16),.03,'#6b3b4f')
+  h.p('post',0,0,-.08,R,.16,R,BODY,0,false,PI/2)
+  h.p('post',0,0,-.015,R*1.05,.035,R*1.05,'#ffb35a',0,false,PI/2)
+  h.p('post',0,0,.006,R*.985,.012,R*.985,'#fdf3dc',0,false,PI/2)
+  for(let k=0;k<16;k++){
+   const an=k*tau/16+.1,c=[CORAL,YEL,AQUA,VIO][k%4]
+   h.p('stone',R*1.1*cos(an),R*1.1*sin(an),-.06,.05,.045,.05,c)
+  }
+  tplate(f,h,TILT,0,0,.014,R*1.97,R*1.97,'ep-head',waveHead)
+  // TAP state: a bright contact flare and two ripples on the skin, then five rings of light lifting off and widening, fading as they rise
+  h.p('seed',0,0,.03,.06,.06,.03,'#ffffff',0,true)
+  lightRing(f,h,TILT,0,0,.022,.12,.011,'#ffffff',.95)
+  lightRing(f,h,TILT,0,0,.022,.24,.009,'#fff6d6',.8)
+  const RING=[[.07,.36,.024,AQUA,.95],[.2,.46,.02,'#7dffb0',.8],[.35,.57,.017,YEL,.62],[.53,.69,.014,PINK,.45],[.74,.82,.011,VIO,.3]]
+  for(const [c,r,t,col,op] of RING)lightRing(f,h,TILT,0,0,c,r,t,col,op)
+  // two idle stock-size drums on the plinth: no rings, so the tap reads as the event
+  for(const u of [-.68,.68]){
+   const m=f.plane(u,.38,.14,TILT),r=.16
+   m.p('post',0,.17,-.05,r,.06,r,BODY,0,false,PI/2)
+   m.p('post',0,.17,-.012,r*1.06,.02,r*1.06,'#ffb35a',0,false,PI/2)
+   m.p('post',0,.17,.004,r*.985,.008,r*.985,'#fdf3dc',0,false,PI/2)
+   tplate(f,m,TILT,0,.17,.01,r*1.97,r*1.97,'ep-head',waveHead)
+   m.p('stone',0,.0,-.07,.2,.06,.1,'#6b3b4f')
+  }
+  // floor ripples: the tap travels into the room
+  for(const [r,c] of [[1.3,'#f3b5d3'],[1.6,'#a9e6ef']])put('band',-10.9,FL+.012,77.3-.2,r,r,.12,c,PI/2)
+ }
+
+ {
+  const f=frame(-8.2,Y1,70.0,-PI/2)
+  const CH='#1b1d28',GL='#bfe6f2',STEEL='#c9cfd8',PEARL='#f1ecf7',DARK='#2c2e40'
+  f.part('box',0,.31,0,.8,.62,.55,'#e1dcec')
+  f.part('box',0,.05,0,.86,.1,.61,'#9d98b4')
+  f.part('box',0,.635,0,.82,.03,.57,'#f6f2fa')
+  f.part('box',-.2,.5,.276,.32,.025,.006,COB,0,0,true)
+  f.part('box',.2,.5,.276,.32,.025,.006,TAN,0,0,true)
+  sign('Effects Dial',...f.at(0,.26,.277),.62,.13,'#e1dcec',f.ry,'#232634')
+  f.part('box',0,.655,-.17,.5,.03,.16,'#9d98b4')
+  const TL=-.12,pl=f.plane(0,.67,-.14,TL)
+  // the hanging card, its sound-wave shoulder and hang slot
+  pl.p('box',0,.4,0,.78,.8,.035,CH)
+  const WAVE=[.04,.1,.05,.14,.08,.03,.09,.15,.06,.11,.04]
+  WAVE.forEach((hh,i)=>{
+   const u=-.45+i*.09
+   if(Math.abs(u)>.41)return
+   pl.p('box',u,.8+hh/2,0,.09,hh,.035,CH)
+   pl.p('box',u,.8+hh+.004,.012,.09,.01,.012,u<0?COB:TAN,0,true)
+  })
+  pl.p('box',0,.86,.02,.16,.035,.012,'#4a4560')
+  tplate(f,pl,TL,0,.72,.0195,.7,.14,'dial-head',(a,cw,ch)=>{
+   a.fillStyle=CH;a.fillRect(0,0,cw,ch)
+   spiralInk(a,ch*.52,ch*.5,ch*.34,ch*.075)
+   a.fillStyle='#e8ecf2';a.font=`900 ${Math.round(ch*.42)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
+   a.fillText('EFFECTS DIAL',ch*1.05,ch*.52,cw-ch*1.15)
+  })
+  tplate(f,pl,TL,0,.05,.0195,.5,.06,'dial-foot',(a,cw,ch)=>{
+   a.fillStyle=CH;a.fillRect(0,0,cw,ch)
+   a.fillStyle='#aeb6c4';a.font=`700 ${Math.round(ch*.62)}px sans-serif`;a.textAlign='center';a.textBaseline='middle'
+   a.fillText('E C H O   M I X',cw/2,ch*.54,cw*.9)
+  })
+  // clear blister: two cavities, one for the device and one for the cable
+  for(const [b0,b1] of [[.34,.58],[.09,.3]])for(const [a,b,w,hh] of [[0,b0,.72,.02],[0,b1,.72,.02],[-.36,(b0+b1)/2,.02,b1-b0],[.36,(b0+b1)/2,.02,b1-b0]])pl.p('box',a,b,.03,w,hh,.03,GL)
+  // the device, kept whole: pearl slab with rounded ends, dark control panel, knurled dial, three bars, display, power ring
+  const B=.46
+  pl.p('box',0,B,.04,.56,.17,.05,PEARL)
+  for(const s of [-1,1])pl.p('post',s*.28,B,.04,.085,.05,.085,PEARL,0,false,PI/2)
+  pl.p('box',-.14,B,.067,.27,.15,.01,DARK)
+  for(const k of [-1,0,1])pl.p('box',-.235,B+k*.042,.075,.065,.014,.008,COB,0,true)
+  pl.p('post',-.12,B,.082,.066,.025,.066,STEEL,0,false,PI/2)
+  for(let k=0;k<14;k++){const an=k*tau/14;pl.p('seed',-.12+.07*cos(an),B+.07*sin(an),.074,.008,.008,.008,'#8f98a6')}
+  pl.p('box',-.12,B+.03,.097,.008,.03,.006,TAN,0,true)
+  pl.p('band',-.12,B,.076,.078,.078,.3,COB,0,true)
+  pl.p('box',.1,B+.01,.067,.15,.095,.008,'#232536')
+  for(const k of [-1,0,1])pl.p('box',.075,B+.01+k*.028,.074,.07,.013,.006,COB,0,true)
+  for(const k of [-.5,.5])pl.p('box',.145,B+.01+k*.03,.074,.04,.013,.006,TAN,0,true)
+  pl.p('post',.225,B+.01,.07,.036,.012,.036,DARK,0,false,PI/2)
+  pl.p('band',.225,B+.01,.078,.04,.04,.3,TAN,0,true)
+  // the flowing light pipe that crosses the slab: cobalt, then tangerine
+  const SP=[[-.01,.51],[.01,.49],[.04,.44],[.09,.405],[.16,.395],[.22,.4],[.26,.39]]
+  tube(SP.slice(0,4).map(([a,b])=>pl.P(a,b,.072)),.007,COB,true,true)
+  tube(SP.slice(3).map(([a,b])=>pl.P(a,b,.072)),.007,TAN,true,true)
+  // the cable in its own cavity, ending in a ringed plug
+  const CB=[[-.22,.12],[-.31,.17],[-.31,.25],[-.2,.28],[-.06,.2],[.04,.13],[.14,.16],[.2,.2]]
+  tube(CB.map(([a,b])=>pl.P(a,b,.05)),.014,'#6a6590',false,true)
+  pl.p('post',.26,.2,.05,.034,.1,.034,'#4a4668',PI/2)
+  pl.p('post',.225,.2,.05,.038,.012,.038,'#aeb6c4',PI/2)
+  pl.p('post',.3,.2,.05,.04,.012,.04,LIME,PI/2,true)
+ }
+
  // ---- Night (guide section 12): warm pools under the shells and stations, coral and teal under the Pulse Garden, a glow along each bloom pad,
  // three soft lamps. Shown with the Night button only (group night1).
  {
@@ -396,6 +551,8 @@ export default function build(){
   for(const [x,rgb] of [[-17.0,'255,95,184'],[-13.4,'182,255,31'],[-9.8,'42,107,255']])pool(x,61.5,1.9,rgb)
   for(const [x,z] of [[-15.2,60.9],[-16.0,63.2],[-16.8,65.5],[-17.1,67.8],[-16.8,70.1],[-16.4,72.4],[-16.3,74.7]])pool(x,z,.8,'255,200,140')
   pool(-10.5,63.4,1.8,'182,255,31');pool(-9.7,68.6,1.7,'80,140,255');pool(-16.2,75.6,2.0,'255,110,190')
+  pool(-10.9,76.4,2.4,'170,120,255');pool(-10.9,76.4,1.4,'60,230,200');pool(-8.2,68.9,1.3,'80,140,255')
+  lamp(-10.9,8.3,75.6,'#c8b0ff',8,6)
   lamp(-13,8.4,63.5,'#ffbd6a',9,8);lamp(-13,8.4,73,'#ffbd6a',9,8);lamp(GX,FL+2.0,GZ,'#ff8a6a',7,6);lamp(-16.2,8.3,75.2,'#ffc0e0',8,6)
  }
  group('sound1')
