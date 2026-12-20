@@ -2,8 +2,9 @@
 // Jewelry counter on the east wall of the Opal Atelier (A1, level 2, floor y 12.08), facing west into the aisle.
 //   Glass Grove light tree (Products #111; the sign #112 is a design reference only and is not built), Virelight brooch with its
 //   glow (#146; the sign #147 is retired and not built) and the Calyx Crystal Cradle that carries the Dawn, Tide and Dusk Prisms.
-// The same wall also carries the Plume Shard spinner (art-jewelry.mjs) and the Calyx Orbit demo (art-sound.mjs), moved here by Steven's
-// "one jewelry section" call.
+// The Plume Shard spinner (art-jewelry.mjs) and the Calyx Orbit demo (art-sound.mjs) were moved here by Steven's "one jewelry section"
+// call. The atelier seat then pulled the whole section inside A1: see the "Atelier court" block at the end of this file (rug, turntable
+// dais under the Calyx Orbit demo at (37.0, 31.7), Plume Shard pad at (39.4, 28.3), chandelier and sign).
 // Counter x 39.1..40.0, z 28.9..33.4, bays from the north end: Glass Grove (z 32.65), Virelight (31.15), Calyx Crystal Cradle (29.65). Aisle in front: 2.1 m to the charm row end (x 37.0), 1.6 m to the island end (x 37.5).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
@@ -148,5 +149,120 @@ export default function build(){
    }
    sign(name,...f.at(u,DECK+.045,.835),.34,.07,'#2a1540',f.ry,'#ffd98a')
   })
+ }
+
+ // =====================================================================================================================
+ // TIDEFORM (Products #193, crop of the sign and the display base; #194 is reference only). Just north of the A1 doorway, centre (37.3, 36.3):
+ // a wood and iron table with a sloped slate base edged in brass, three lit rune rings floating and stepping up above it (on interaction the
+ // real display raises and rotates them; here they are static), and the black iron-arm sign with the lit teardrop swirl. Faces south.
+ // Table x 36.7..37.9, z 35.9..36.7. 1.25 m of floor between the A1/W run face (z 34.65) and the table, 1.55 m of aisle to the west (x 35.15).
+ // =====================================================================================================================
+ {
+  const TX=37.3,TZ=36.3,TY=FY,TB='#6a3f24',TB2='#8a5a34',IRON='#23262c',BRASS='#c9a24a',CY2='#38e6ff'
+  const cv=document.createElement('canvas');cv.width=cv.height=256
+  const c2=cv.getContext('2d');c2.fillStyle='#14171c';c2.fillRect(0,0,256,256)
+  c2.strokeStyle='#38e6ff';c2.fillStyle='#38e6ff';c2.shadowColor='#38e6ff';c2.shadowBlur=10;c2.lineWidth=5;c2.lineCap='round'
+  c2.beginPath();c2.moveTo(128,28);c2.bezierCurveTo(100,80,76,104,76,136);c2.bezierCurveTo(76,168,100,190,128,190);c2.bezierCurveTo(156,190,180,168,180,136);c2.bezierCurveTo(180,104,156,80,128,28);c2.stroke()
+  c2.beginPath();for(let t=0;t<=4.6*PI;t+=.06){const r=4+t*5.2,x=128+Math.cos(t)*r*.92,y=140+Math.sin(t)*r*.92;t?c2.lineTo(x,y):c2.moveTo(x,y)};c2.stroke()
+  c2.shadowBlur=6;c2.font='bold 34px Georgia,serif';c2.textAlign='center';c2.fillText('TIDEFORM',128,236)
+  const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace
+  const mat=new T.MeshBasicMaterial({map:tx,side:T.DoubleSide})
+  // table body: wood top, iron corner posts, an open lower shelf
+  put('box',TX,TY+.77,TZ,1.2,.06,.8,TB2)
+  put('box',TX,TY+.73,TZ,1.14,.04,.74,IRON)
+  for(const sx of [-1,1])for(const sz of [-1,1])put('box',TX+sx*.56,TY+.38,TZ+sz*.36,.05,.74,.05,IRON)
+  put('box',TX,TY+.22,TZ,1.12,.04,.7,TB);put('box',TX,TY+.5,TZ,1.12,.03,.7,TB)
+  put('box',TX,TY+.36,TZ-.35,1.1,.5,.02,'#2a1a10')
+  // sloped slate base with brass corners, rising to the north (tilt t)
+  const t=.42,ct=cos(t),st=sin(t),BY=TY+.86,e2=[0,st,ct],nrm=[0,ct,-st]
+  const qn=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),V(...nrm).normalize())
+  put('box',TX,BY+.04,TZ,.98,.03,.66,'#1b1f26',new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),t),0,0)
+  const P=(a,b,h)=>[TX+a,BY+.06+b*st+h*ct,TZ+b*ct-h*st]       // a along x, b up the slope, h along the surface normal
+  for(const [a,b] of [[-.5,-.34],[.5,-.34],[-.5,.34],[.5,.34]])put('box',...P(a,b,.02),.07,.04,.07,BRASS,0,0,0)
+  // three floating lit rune rings, stepping up and shrinking, with rune ticks and a lit drop in the middle
+  for(const [R,h,n] of [[.38,.14,18],[.28,.3,14],[.18,.46,9]]){
+   const [cx,cy,cz]=P(0,0,h)
+   put('band',cx,cy,cz,R,R,R,CY2,qn,0,0,true)
+   put('band',cx,cy,cz,R*.9,R*.9,R*.9,BRASS,qn,0,0,false)
+   for(let k=0;k<n;k++){const a=k*2*PI/n+h*3;const [x,y,z]=P(R*.95*cos(a),R*.95*sin(a),h);put('seed',x,y,z,.014,.014,.014,k%2?'#ffffff':CY2,0,0,0,true)}
+  }
+  {const [x,y,z]=P(0,0,.06);put('stone',x,y,z,.05,.09,.05,CY2,0,0,0,true)}
+  // iron post on the west side with an arm over the table, and the hanging sign
+  put('box',TX-.66,TY+1.4,TZ,.05,2.8,.05,IRON)
+  put('box',TX-.2,TY+2.75,TZ,1.0,.05,.05,IRON)
+  put('box',TX-.5,TY+2.6,TZ,.04,.28,.04,IRON,0,0,PI/4)
+  for(const u of [-.42,.42])put('box',TX+u,TY+2.66,TZ,.012,.18,.012,IRON)
+  const sg=new T.Mesh(new T.PlaneGeometry(.88,.88),mat);sg.position.copy(V(TX,TY+2.15,TZ));ctx.groups.jewelry2.add(sg)
+  put('box',TX,TY+2.15,TZ+.021,.94,.94,.03,'#14171c')
+  for(const sx of [-1,1])for(const sy of [-1,1])put('seed',TX+sx*.43,TY+2.15+sy*.43,TZ-.04,.014,.014,.01,BRASS)
+ }
+
+ // =====================================================================================================================
+ // ATELIER COURT (atelier seat). One jewelry cluster on the east side of A1 around the counter: the Calyx Orbit demo on a turntable
+ // dais, the Plume Shard spinner as the south bookend of the counter, and the Static Bloom ear cuffs ending the charm row beside it
+ // (art-curio.mjs, x 33.75..35.95). A plum rug with a gold border ties them together; a crystal chandelier and a hanging sign mark
+ // the court from across the room. Aisles: dais to counter 1.2 m, dais to the knit-rail island 1.35 m, dais to the north run 1.45 m.
+ // =====================================================================================================================
+ {
+  const DX=37.0,DZ=31.7,DH=.14,CY=15.35,CEIL=17.15
+  const PINK='#ff8fd0',LILAC='#d9c2ff',ROSE='#ffc2e8'
+  // rug under the court, x 35.95..39.1 (to the counter front), z 29.9..33.6
+  put('box',37.525,FY+.01,31.75,3.15,.02,3.7,GOLD2)
+  put('box',37.525,FY+.011,31.75,3.07,.02,3.62,PLUM2)
+  put('box',37.525,FY+.012,31.75,2.9,.02,3.45,'#5a3a86')
+  // runway lights: a ring of lit beads inlaid in the rug round the dais
+  for(let k=0;k<28;k++){const a=k*PI/14;put('post',DX+1.04*cos(a),FY+.03,DZ+1.04*sin(a),.045,.012,.045,k%2?ROSE:WARM,0,0,0,true)}
+  // turntable dais, 0.14 m high and 1.8 m across, with a lit gold top rim, a lit pink foot ring and marquee bulbs round the side
+  put('post',DX,FY+DH/2,DZ,.9,DH,.9,PLUM2)
+  put('post',DX,FY+DH+.006,DZ,.87,.012,.87,CREAM)
+  put('band',DX,FY+DH,DZ,.9,.9,.9,'#ffd98a',PI/2,0,0,true)
+  put('band',DX,FY+.03,DZ,.91,.91,.91,PINK,PI/2,0,0,true)
+  for(let k=0;k<24;k++){const a=k*PI/12;put('seed',DX+.915*cos(a),FY+.085,DZ+.915*sin(a),.022,.022,.022,k%3?WARM:'#ffffff',0,0,0,true)}
+  // Plume Shard pad: the spinner stands on a small lit round pad, the south bookend of the counter (spinner centre 39.4, 28.3)
+  put('post',39.4,FY+.025,28.3,.6,.05,.6,PLUM2)
+  put('post',39.4,FY+.052,28.3,.56,.012,.56,CREAM)
+  put('band',39.4,FY+.05,28.3,.6,.6,.6,'#ffd98a',PI/2,0,0,true)
+  // crystal chandelier over the dais: two gold rings, 32 hanging crystals and a tall crown crystal, hung from the ceiling on three strands
+  put('post',DX,CEIL-.03,DZ,.2,.06,.2,GOLD)
+  put('band',DX,CY,DZ,1.1,1.1,1.1,GOLD,PI/2,0,0,false)
+  put('band',DX,CY+.3,DZ,.55,.55,.55,GOLD,PI/2,0,0,false)
+  for(const a of [PI/2,PI/2+2*PI/3,PI/2+4*PI/3]){
+   beam([DX,CEIL-.05,DZ],[DX+1.1*cos(a),CY,DZ+1.1*sin(a)],.012,GOLD)
+   beam([DX+1.1*cos(a),CY,DZ+1.1*sin(a)],[DX+.55*cos(a),CY+.3,DZ+.55*sin(a)],.008,GOLD)
+  }
+  const HUE=[ICE,WARM,ROSE,LILAC]
+  for(let k=0;k<22;k++){
+   const a=k*2*PI/22,x=DX+1.1*cos(a),z=DZ+1.1*sin(a),L=.2+.09*(k%3)
+   beam([x,CY,z],[x,CY-L,z],.004,GOLD)
+   put('stone',x,CY-L-.07,z,.05,.1,.05,HUE[k%4],0,a,0,true)
+   if(k%2)put('seed',x,CY+.03,z,.022,.022,.022,'#ffffff',0,0,0,true)
+  }
+  for(let k=0;k<10;k++){
+   const a=k*PI/5+.3,x=DX+.55*cos(a),z=DZ+.55*sin(a),L=.16+.06*(k%2)
+   beam([x,CY+.3,z],[x,CY+.3-L,z],.004,GOLD)
+   put('stone',x,CY+.3-L-.06,z,.04,.08,.04,HUE[(k+1)%4],0,a,0,true)
+  }
+  beam([DX,CEIL-.05,DZ],[DX,CY+.05,DZ],.012,GOLD)
+  put('stone',DX,CY-.12,DZ,.13,.3,.13,'#ffffff',0,0,0,true)
+  for(let k=0;k<6;k++){const a=k*PI/3,x=DX+.24*cos(a),z=DZ+.24*sin(a);put('stone',x,CY-.02-(k%2)*.06,z,.04,.1,.04,HUE[k%4],0,a,0,true)}
+  // hanging sign over the south side of the court, two faces, on two gold rods
+  for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',DX,FY+2.2,30.2+dz,2.2,.4,'#2a1540',ry,'#ffd98a')
+  for(const u of [-.95,.95]){beam([DX+u,FY+2.4,30.2],[DX+u,CEIL-.05,30.2],.01,GOLD)}
+  put('box',DX,FY+2.42,30.2,2.3,.04,.06,GOLD)
+  // night: a lilac-pink pool on the rug, an ice pool at the spinner pad and one soft light inside the chandelier
+  group('night2')
+  const cv=document.createElement('canvas');cv.width=cv.height=128
+  const a2=cv.getContext('2d'),gr=a2.createRadialGradient(64,64,0,64,64,64)
+  gr.addColorStop(0,'rgba(255,170,230,0.7)');gr.addColorStop(.5,'rgba(215,160,255,0.3)');gr.addColorStop(1,'rgba(200,150,255,0)')
+  a2.fillStyle=gr;a2.fillRect(0,0,128,128)
+  const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace
+  const pm=new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
+  const disc=new T.CircleGeometry(1,24)
+  for(const [x,z,r] of [[DX+.4,DZ,2.2],[39.4,28.3,1.3]]){
+   const m=new T.Mesh(disc,pm);m.rotation.x=-PI/2;m.position.copy(V(x,FY+.06,z));m.scale.setScalar(r);ctx.groups.night2.add(m)
+  }
+  const pl=new T.PointLight('#ffe0f5',9,8,2);pl.position.copy(V(DX,CY-.5,DZ));ctx.groups.night2.add(pl)
+  const pl2=new T.PointLight('#d4efff',4,4.5,2);pl2.position.copy(V(38.9,FY+2.4,28.3));ctx.groups.night2.add(pl2)
+  group('jewelry2')
  }
 }

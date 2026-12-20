@@ -1,6 +1,7 @@
 // Art Room (#45) seat: art-jewelry. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
 // Plume Shard pin spinner (Products #38), in the Opal Atelier jewelry section (A1, level 2) with the Calyx Orbit demo and the jewelry
-// counter (art-jewelry2.mjs). Moved here from the L6 release-glass end (15.1, 6, 53.3) by Steven's "one jewelry section" call.
+// counter (art-jewelry2.mjs). Moved here from the L6 release-glass end (15.1, 6, 53.3) by Steven's "one jewelry section" call, then
+// (atelier seat) tucked inside A1 as the south bookend of the jewelry counter, on its own lit pad at (39.4, 28.3).
 // Plume Shard language, read from #38: a black card, a fine silver triangle, an overlapping fan of iridescent
 // teal vanes, one tall pale opal vane, silver rivets and a single contrasting jewel. Every pin below reuses those parts.
 import * as T from 'three'
@@ -101,11 +102,10 @@ export default function build(){
  const PINS=[fan,quill,tri,orbit,wing,clasp]
 
  // ---- The spinner ----------------------------------------------------------------------------------------
- // Stands in the east aisle of the Opal Atelier, 2.0 m off the east wall so all four faces can be reached (footprint x 37.4..38.6,
- // z 35.8..37.0), north of the jewelry counter (x 39.1..40, z 28.9..33.4) and south of the Calyx Orbit demo (z 38.1..39.3).
- // The route past the A1/W run end (x 38.5..40, z 34.05..34.65) stays 1.4 m wide, 1.15 m of aisle runs between the run face and the
- // spinner, and 2.2 m of aisle lies west of it (A4 west run at x 35.15).
- const CX=38.0,CZ=36.4,TH0=PI+.35
+ // Stands at the south end of the jewelry counter (x 39.1..40, z 28.9..33.4), centre (39.4, 28.3), footprint about x 38.85..39.95,
+ // z 27.75..28.85, on a lit round pad (art-jewelry2.mjs). 1.3 m of aisle to the knit-rail island end (x 37.5), 0.2 m to the end of the
+ // A1/E run (z 27.5, so the two read as one wall), and the cards stay inside the open east edge (x 40).
+ const CX=39.4,CZ=28.3,TH0=PI+.35
  const base=frame(CX,Y0,CZ,0)
  // plinth: black drum with a silver band and a top collar
  base.part('post',0,.17,0,.4,.34,.4,ink)
