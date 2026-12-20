@@ -1,6 +1,770 @@
 // Back-of-house overhaul seat: underway. Called once from boh.mjs before ctx.finish().
-// Use ctx helpers (group, put, box, pad, beam, tube, sign) from model.mjs. Coordinates are x, height, north (plan metres).
+// The Underway is our Disney "utilidor" (guide §15): a working service tunnel that is still a designed place.
+// Six colour-coded sectors, each with its own wall band, floor stripe, ceiling and shape language (§9: square west
+// works, round spring, pointed orchard). Tugger lane and walking lane are kerbed apart. Props tell stories (§9).
+// Coordinates are x, height, north (plan metres). Groups: shellB (visible in the Underway cutaway), lidB (ceiling,
+// hidden in the cutaway) and nightB (night accents only).
 import * as T from 'three'
-import {V,ctx,cos,sin} from './model.mjs'
+import {V,ctx,cos,sin,plant} from './model.mjs'
+const {D}=ctx
+const Y0=D.levels.B, TOP=4.1, PI=Math.PI
+const hex=c=>c.length===4?'#'+[1,2,3].map(i=>c[i]+c[i]).join(''):c
+const mix=(p,q,t)=>{p=hex(p);q=hex(q);return '#'+[1,3,5].map(i=>Math.round(parseInt(p.slice(i,i+2),16)*(1-t)+parseInt(q.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
+const INK='#1f2433', NAVY='#2a3350', STEEL='#c3ccd6', GRAPH='#3e4757', CONC='#8b95a3', YEL='#ffd23a', CREAM='#f4efe0', WARM='#ffe2a6', COOL='#e6f6ff'
+const PIPE={water:'#3b8fe8',air:'#f0c928',steam:'#ee7b30',chill:'#2cc5b8',drain:'#8bd44a',fire:'#dd3b3b',power:'#4b5670'}
+const JEWEL=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3']
+// ---- Sectors: colour, shape language and street name. Stripe colours come from the plan's palettes -----------------
+const PAL=D.palette
+const CREW={n:1,name:'CREW',street:'Crew Row',c:PAL.SECW[2],shape:'square'}
+const SPINE={n:2,name:'SPINE',street:'Spine Street',c:'#3b82e8',shape:'square'}
+const TIDE={n:3,name:'TIDE',street:'Tide Way',c:PAL.SECS[2],shape:'round'}
+const WORKS={n:4,name:'WORKS',street:'Works Walk',c:PAL.SECN[2],shape:'square'}
+const DOCK={n:5,name:'DOCK',street:'Dock Lobby',c:'#43c25a',shape:'pointed'}
+const SEED={n:6,name:'SEED',street:'Seed Spur',c:'#9a67e6',shape:'pointed'}
+const SECS=[CREW,SPINE,TIDE,WORKS,DOCK,SEED]
+function sec(x,z){
+ if(x>=8&&x<=14&&z>=57)return SEED
+ if((x<-38&&z>=55)||(x<-48&&z>=50))return DOCK
+ if(x<-48)return CREW
+ if(x<-38)return SPINE
+ if(z<=28)return TIDE
+ if(z<40)return SPINE
+ return WORKS
+}
+const tint=s=>mix('#ebe5d6',s.c,.2)
+// ---- Lane rectangles [x0,x1,z0,z1]: south, north and west come from layout.json (plan seat); the spine jogs are ours --
+const rects=(k,p)=>D.items.filter(i=>i.l==='B'&&i.k===k&&(!p||i.p===p)).map(i=>[i.b[0],i.b[0]+i.b[2],i.b[1],i.b[1]+i.b[3]])
+const SPINE_TUG=[[-44.6,-38,11,14],[-44.6,-41.6,14,37],[-48,-44.6,24,27],[-47.9,-41.6,37,40],[-47.9,-44.95,40,54.8],[-52,-47.9,51.8,54.8],[-47.9,-35.5,52.05,54.8]]
+const SPINE_PED=[[-41.4,-38,16.2,18],[-41.4,-39.6,14,36.6],[-44.85,-44.15,40.3,52]]
+const SPUR_TUG=[[11.85,13.85,54.8,70.4]]
+const SPUR_PED=[[8.15,9.9,57,62],[8.15,11.4,66.2,70.4]]
+const TUG=[...rects('lane','TUG'),...SPINE_TUG,...SPUR_TUG]
+const PED=[...rects('lane','WALK'),...SPINE_PED,...SPUR_PED]
+const CORES=D.items.filter(i=>i.l==='B'&&i.solid).map(i=>[i.b[0],i.b[0]+i.b[2],i.b[1],i.b[1]+i.b[3]])
+const SOUTH_ISLAND=[-31.8,31.8,12.35,16]
+const L0=.115   // the plan paints its lane pads up to 0.115 m; our paint sits on top of them
+// ---- Niches: recesses beyond the boundary wall (the shell seat leaves matching openings) ------------------------
+const NICHES=[
+ {n:'S',fx:9,a:-31,b:-26,t:'cart',id:'T-1'},{n:'S',fx:9,a:-21,b:-14,t:'break',id:'T-2'},{n:'S',fx:9,a:-9,b:-4,t:'cart',id:'T-3'},
+ {n:'S',fx:9,a:7,b:14,t:'break',id:'T-4'},{n:'S',fx:9,a:20,b:25,t:'cart',id:'T-5'},
+ {n:'N',fx:18,a:12,b:17,t:'cart',id:'T-6'},{n:'N',fx:18,a:26,b:33,t:'break',id:'T-7'},
+ {n:'S',fx:47,a:-30,b:-23,t:'break',id:'W-1'},{n:'S',fx:47,a:-4,b:1,t:'cart',id:'W-2'},{n:'S',fx:47,a:26.5,b:33,t:'break',id:'W-3'},
+ {n:'N',fx:57,a:-33,b:-27,t:'cart',id:'W-4'},{n:'N',fx:57,a:-23,b:-16,t:'break',id:'W-5'},{n:'N',fx:57,a:-5,b:2,t:'break',id:'W-6'},{n:'N',fx:57,a:16,b:21,t:'cart',id:'W-7'},{n:'N',fx:57,a:32.5,b:39,t:'break',id:'W-8'},
+ {n:'W',fx:-48,a:12,b:16,t:'cart',id:'S-1'},{n:'W',fx:-48,a:42.5,b:48.5,t:'break',id:'S-2'},{n:'E',fx:-28,a:30,b:37,t:'break',id:'S-3'},
+ {n:'E',fx:14,a:57.8,b:62.2,t:'cart',id:'D-1'}
+]
+const FACE={S:'N',N:'S',W:'E',E:'W'}
+let cur
+const grp=k=>{cur=ctx.group(k);return cur}
+// Absolute box: plan extents, heights above the Underway floor.
+const bx=(x0,x1,z0,z1,h0,h1,c,lit=false)=>ctx.put('box',(x0+x1)/2,Y0+(h0+h1)/2,(z0+z1)/2,x1-x0,h1-h0,z1-z0,c,0,0,0,lit)
+const pipe=(a,b,r,c,lit=false)=>ctx.beam([a[0],Y0+a[1],a[2]],[b[0],Y0+b[1],b[2]],r,c,lit)
+const QY=new T.Vector3(0,1,0), QX=new T.Vector3(1,0,0)
+// A frame sits at plan (x,z), looking along `face` (the direction its front points). u runs to the viewer's right, v out
+// of the face, h up. Boxes are centred; heights are above the Underway floor.
+const ROT={S:0,N:PI,E:PI/2,W:-PI/2}
+function F(x,z,face){
+ const f=ROT[face],c=Math.cos(f),s=Math.sin(f)
+ const loc=(u,v)=>[x+c*u+s*v,z+s*u-c*v]
+ const disc=new T.Quaternion().setFromAxisAngle(QY,f).multiply(new T.Quaternion().setFromAxisAngle(QX,PI/2))
+ const o={f,loc,x,z,face,
+  b:(u,h,v,w,hh,d,col,lit=false)=>{const [X,Z]=loc(u,v);ctx.put('box',X,Y0+h,Z,w,hh,d,col,0,f,0,lit)},
+  k:(kind,u,h,v,w,hh,d,col,lit=false,rx=0,rz=0)=>{const [X,Z]=loc(u,v);ctx.put(kind,X,Y0+h,Z,w,hh,d,col,rx,f,rz,lit)},
+  // Disc facing out of the face; r radius, d thickness.
+  d:(u,h,v,r,d,col,lit=false)=>{const [X,Z]=loc(u,v);ctx.put('post',X,Y0+h,Z,r,d,r,col,disc,0,0,lit)},
+  ball:(u,h,v,r,col,lit=false)=>{const [X,Z]=loc(u,v);ctx.put('seed',X,Y0+h,Z,r,r,r,col,0,0,0,lit)},
+  cyl:(u,h,v,r,hh,col,lit=false)=>{const [X,Z]=loc(u,v);ctx.put('post',X,Y0+h,Z,r,hh,r,col,0,0,0,lit)},
+  // Wheel or roller whose axis runs along u.
+  wheel:(u,h,v,r,wd,col)=>{const [X,Z]=loc(u,v);ctx.put('post',X,Y0+h,Z,r,wd,r,col,0,f,PI/2)}
+ }
+ return o
+}
+// ---- Text plates and badges (canvas, sign-style) ------------------------------------------------------------------
+const mats=new Map()
+function plateMat(str,w,h,bg,fg,shape,double){
+ const key=[str,w,h,bg,fg,shape,double].join('|')
+ if(!mats.has(key)){
+   const K=170,cw=Math.max(64,Math.round(w*K)),ch=Math.max(64,Math.round(h*K))
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+   const a=cv.getContext('2d')
+   a.fillStyle=bg;a.fillRect(0,0,cw,ch)
+   if(shape){
+     // Badge: the sector's shape language carries the number.
+     a.fillStyle=fg;a.strokeStyle='#fff6dc';a.lineWidth=ch*.05
+     const cx=cw/2,cy=ch/2,r=Math.min(cw,ch)*.42
+     a.beginPath()
+     if(shape==='round')a.arc(cx,cy,r,0,PI*2)
+     else if(shape==='square')a.rect(cx-r*.9,cy-r*.9,r*1.8,r*1.8)
+     else{a.moveTo(cx,cy-r*1.05);a.lineTo(cx+r*1.0,cy+r*.8);a.lineTo(cx-r*1.0,cy+r*.8);a.closePath()}
+     a.fill();a.stroke()
+     a.fillStyle=bg;a.font='bold '+Math.round(ch*(shape==='pointed'?.4:.52))+'px sans-serif';a.textAlign='center';a.textBaseline='middle'
+     a.fillText(str,cx,cy+(shape==='pointed'?ch*.1:ch*.03))
+   }else{
+     a.fillStyle=fg;a.fillRect(ch*.1,ch*.1,ch*.06,ch*.8);a.fillRect(cw-ch*.16,ch*.1,ch*.06,ch*.8)
+     a.font='bold '+Math.round(ch*.5)+'px sans-serif';a.textAlign='center';a.textBaseline='middle'
+     a.fillText(str.toUpperCase(),cw/2,ch*.54,cw*.86)
+   }
+   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+   mats.set(key,new T.MeshBasicMaterial({map:t,side:double?T.DoubleSide:T.FrontSide}))
+ }
+ return mats.get(key)
+}
+// Plate in a frame: u,h,v are its centre; faces the frame's front.
+function plate(fr,str,u,h,v,w,hh,bg=NAVY,fg=WARM,shape=null,double=false){
+ const o=new T.Mesh(new T.PlaneGeometry(w,hh),plateMat(str,w,hh,bg,fg,shape,double))
+ const [X,Z]=fr.loc(u,v);o.position.copy(V(X,Y0+h,Z));o.rotation.y=fr.f;cur.add(o);return o
+}
+const badge=(fr,s,u,h,v,size,double=false)=>plate(fr,String(s.n),u,h,v,size,size,NAVY,s.c,s.shape,double)
+// ---- Boundary of the Underway floors -----------------------------------------------------------------------------
+const FL=D.floors.B
+const inFl=(x,z)=>FL.some(([a,b,w,d])=>x>=a-1e-6&&x<=a+w+1e-6&&z>=b-1e-6&&z<=b+d+1e-6)
+function edges(){
+ const raw=[]
+ for(const [a,b,w,d] of FL)for(const [n,fx,s,e] of [['S',b,a,a+w],['N',b+d,a,a+w],['W',a,b,b+d],['E',a+w,b,b+d]]){
+   const nx=n==='E'?1:n==='W'?-1:0, nz=n==='N'?1:n==='S'?-1:0
+   let run=null
+   for(let t=s;t<e-1e-9;t+=.25){
+     const m=Math.min(t+.25,e),mid=(t+m)/2
+     if(!inFl(nx?fx+nx*.05:mid,nz?fx+nz*.05:mid)){
+       if(run&&Math.abs(run[3]-t)<1e-9)run[3]=m;else raw.push(run=[n,fx,t,m])
+     }
+   }
+ }
+ raw.sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:p[1]-q[1]||p[2]-q[2])
+ const out=[]
+ for(const r of raw){const l=out[out.length-1];if(l&&l[0]===r[0]&&l[1]===r[1]&&r[2]<=l[3]+1e-9)l[3]=Math.max(l[3],r[3]);else out.push(r.slice())}
+ return out
+}
+const EDGES=edges()
+// Intervals of one edge not given to niches, split wherever the sector changes.
+function runs(n,fx,s,e){
+ const gaps=NICHES.filter(q=>q.n===n&&q.fx===fx)
+ const along=t=>n==='S'||n==='N'
+ const sg=n==='S'||n==='W'?.3:-.3
+ const at=t=>{const [x,z]=along()?[t,fx+sg]:[fx+sg,t];return sec(x,z)}
+ const out=[]
+ let a=null,sc=null
+ for(let t=s;t<e-1e-9;t+=.25){
+   const m=Math.min(t+.25,e),mid=(t+m)/2
+   const gap=gaps.some(q=>mid>q.a&&mid<q.b), c=at(mid)
+   if(gap||(a!==null&&c!==sc)){if(a!==null){out.push([a,t,sc]);a=null}}
+   if(!gap&&a===null){a=t;sc=c}
+ }
+ if(a!==null)out.push([a,e,sc])
+ return out
+}
+// ---- Walls: two-tone dado, sector stripe, pilasters in the sector's shape language ------------------------------
+function walls(){
+ grp('shellB')
+ for(const [n,fx,s,e] of EDGES){
+   const ax=n==='S'||n==='N', sg=n==='S'||n==='W'?1:-1
+   // wall box with inset i0..i1 from the boundary
+   const W=(a,b,i0,i1,h0,h1,c,lit=false)=>{
+     const p0=fx+sg*i0,p1=fx+sg*i1
+     if(ax)bx(a,b,Math.min(p0,p1),Math.max(p0,p1),h0,h1,c,lit);else bx(Math.min(p0,p1),Math.max(p0,p1),a,b,h0,h1,c,lit)
+   }
+   for(const [a,b,S] of runs(n,fx,s,e)){
+     if(b-a<.2)continue
+     const body=tint(S), deep=mix(S.c,INK,.25)
+     W(a,b,0,.14,0,TOP,body)
+     W(a,b,0,.2,0,.95,'#2c3446')
+     W(a,b,0,.17,1.06,1.5,S.c)                        // sector stripe at hand height
+     W(a,b,0,.16,1.56,1.6,CREAM)
+     W(a,b,0,.17,3.12,3.3,deep)                       // frieze under the vault springing
+     W(a,b,0,.3,3.92,TOP,'#222a3c')                   // cornice
+     W(a,b,.2,.33,.34,.46,YEL)                        // bumper rail
+     W(a,b,.2,.3,.66,.76,'#1d2230')
+     // pilasters every 6 m
+     for(let t=Math.ceil(a/6)*6+(ax?0:3);t<b-.3;t+=6){
+       if(t<a+.4)continue
+       if(S.shape==='round')for(const [h,r] of [[1.95,.3]])ctx.put('post',...(ax?[t,Y0+h,fx+sg*.2]:[fx+sg*.2,Y0+h,t]),r,3.9,r,mix(body,S.c,.35))
+       else W(t-.3,t+.3,0,.3,0,3.9,mix(body,S.c,.3))
+       W(t-.42,t+.42,0,.38,3.5,3.9,S.c)
+       if(S.shape==='pointed')ctx.put('tri',...(ax?[t,Y0+3.9+.0,fx+sg*.2]:[fx+sg*.2,Y0+3.9,t]),.8,.2,.3,deep,0,ax?0:PI/2)
+     }
+   }
+ }
+}
+// ---- Floors: tugger lane, walking lane, kerbs, bollards, sector stripes and thresholds ---------------------------
+const CURBS=[[-35.5,35.5,54.8,55.2],[-35.5,35.5,51.45,51.8],[-70,-48,27.05,27.75],[-41.6,-41.4,14,36.6],[-45.05,-44.85,40.3,52]]
+const ZEBRA=[[-37.6,-35.6,9,12,'x'],[35.8,37.8,9,12,'x'],[-39.6,-36.6,52.05,54.8,'x'],[11.85,13.85,55.2,57,'z']]
+const hit=(r,x,z,m=0)=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m
+// Visible stretches of one side of a lane rectangle: skip where another lane takes the edge.
+function side(r,which,others,wd,hA,hB,col){
+ const [x0,x1,z0,z1]=r, alongX=which==='S'||which==='N'
+ const lo=alongX?x0:z0, hi=alongX?x1:z1
+ const fx=which==='S'?z0:which==='N'?z1:which==='W'?x0:x1
+ const outSg=which==='S'||which==='W'?-1:1
+ let a=null
+ for(let t=lo;t<=hi+1e-9;t+=.25){
+   const [px,pz]=alongX?[Math.min(t,hi-.01),fx+outSg*.15]:[fx+outSg*.15,Math.min(t,hi-.01)]
+   const blocked=t>hi-1e-9||others.some(o=>o!==r&&hit(o,px,pz))
+   if(!blocked&&a===null)a=t
+   if((blocked||t>=hi-1e-9)&&a!==null){
+     const e=Math.min(t,hi)
+     if(e-a>.3){
+       const q=outSg>0?fx-wd-.03:fx+.03
+       alongX?bx(a,e,q,q+wd,hA,hB,col):bx(q,q+wd,a,e,hA,hB,col)
+     }
+     a=null
+   }
+ }
+}
+function bollard(x,z,S,tall=1,h0=0){
+ ctx.put('post',x,Y0+h0+.5*tall,z,.085,1*tall,.085,mix(S.c,INK,.15))
+ ctx.put('post',x,Y0+h0+.8*tall,z,.092,.14,.092,'#f7f2e4')
+ ctx.put('seed',x,Y0+h0+1.02*tall,z,.09,.05,.09,YEL,0,0,0,true)
+}
+function cutZebra([x0,x1,z0,z1],long){
+ let out=[[long?x0:z0,long?x1:z1]]
+ for(const [a,b,c,d] of ZEBRA){
+   const [lo,hi,on]=long?[a,b,c<=z1&&d>=z0]:[c,d,a<=x1&&b>=x0]
+   if(!on)continue
+   out=out.flatMap(([s,e])=>e<=lo||s>=hi?[[s,e]]:[[s,lo],[hi,e]].filter(q=>q[1]-q[0]>.3))
+ }
+ return out
+}
+function lanes(){
+ grp('shellB')
+ const H=L0
+ for(const r of TUG){
+   const [x0,x1,z0,z1]=r
+   bx(x0,x1,z0,z1,H,H+.012,GRAPH)
+   for(const w of ['S','N','W','E'])side(r,w,TUG,.12,H+.012,H+.024,YEL)
+   if((x1-x0)>(z1-z0)){if(z1-z0>2.5)for(let t=x0+.8;t<x1-1;t+=2.4)bx(t,t+1.1,(z0+z1)/2-.04,(z0+z1)/2+.04,H+.012,H+.022,CREAM)}
+   else if(x1-x0>2.5)for(let t=z0+.8;t<z1-1;t+=2.4)bx((x0+x1)/2-.04,(x0+x1)/2+.04,t,t+1.1,H+.012,H+.022,CREAM)
+ }
+ for(const r of PED){
+   const [x0,x1,z0,z1]=r,S=sec((x0+x1)/2,(z0+z1)/2),long=(x1-x0)>(z1-z0)
+   bx(x0,x1,z0,z1,H,H+.012,mix('#d9dde0',S.c,.22))
+   if(Math.min(x1-x0,z1-z0)>1){
+     if(long){bx(x0,x1,z0+.04,z0+.18,H+.012,H+.026,S.c);bx(x0,x1,z1-.18,z1-.04,H+.012,H+.026,S.c)}
+     else{bx(x0+.04,x0+.18,z0,z1,H+.012,H+.026,S.c);bx(x1-.18,x1-.04,z0,z1,H+.012,H+.026,S.c)}
+   }
+   const L=long?x1-x0:z1-z0
+   for(let t=3.5;t<L-1;t+=7){
+     for(const sd of [-1,1]){
+       const [px,pz]=long?[x0+t+(sd>0?.35:0),(z0+z1)/2+sd*.26]:[(x0+x1)/2+sd*.26,z0+t+(sd>0?.35:0)]
+       if(Math.min(x1-x0,z1-z0)<1)continue
+       ctx.put('seed',px,Y0+H+.03,pz,.11,.012,.16,S.c,0,long?PI/2:0)
+       for(const j of [-1,0,1]){const [tx,tz]=long?[px+.2,pz+j*.07]:[px+j*.07,pz+.2];ctx.put('seed',tx,Y0+H+.03,tz,.035,.012,.04,S.c)}
+     }
+   }
+ }
+ // the plan's sector stripes, drawn bolder in the sector colour
+ for(const i of D.items)if(i.l==='B'&&i.k==='stripe'){
+   const [x,z,w,d]=i.b,S=sec(x+w/2,z+d/2)
+   bx(x,x+w,z-.08,z+d+.08,H,H+.03,S.c)
+ }
+ // a hatched shared zone where the spine tugger jog meets the plaza walk
+ for(let t=-47.9;t<-39.8;t+=.9)ctx.put('box',t+.45,Y0+H+.03,38.1,.22,.01,4.0,YEL,0,0,0)
+ // raised kerbs and bollards
+ for(const [x0,x1,z0,z1] of CURBS){
+   const long=(x1-x0)>(z1-z0)
+   for(const [a,b] of cutZebra([x0,x1,z0,z1],long)){
+     const S=sec(...(long?[(a+b)/2,(z0+z1)/2]:[(x0+x1)/2,(a+b)/2]))
+     long?bx(a,b,z0,z1,0,.26,'#d7dce2'):bx(x0,x1,a,b,0,.26,'#d7dce2')
+     long?bx(a,b,(z0+z1)/2-.06,(z0+z1)/2+.06,.26,.28,S.c):bx((x0+x1)/2-.06,(x0+x1)/2+.06,a,b,.26,.28,S.c)
+     for(let t=a+.6;t<b-.3;t+=2.4)long?bollard(t,(z0+z1)/2,S,1,.26):bollard((x0+x1)/2,t,S,1,.26)
+   }
+ }
+ for(let t=57.8;t<62;t+=2.4)bollard(11.6,t,SEED)
+ for(let t=66.6;t<70.2;t+=2.4)bollard(11.6,t,SEED)
+ // the south island: raised median that carries the lift cores, hazard-striped edges, doors face the tugger lane
+ const [i0,i1,j0,j1]=SOUTH_ISLAND
+ bx(i0,i1,j0,j1,0,.24,'#b8aa8c')
+ for(let x=i0;x<i1;x+=3)bx(x+.12,x+2.88,(j0+j1)/2-.04,(j0+j1)/2+.04,.24,.252,mix('#b8aa8c','#7a6d52',.5))
+ for(const z of [j0,j1-.14]){
+   bx(i0,i1,z,z+.14,.24,.255,YEL)
+   for(let x=i0;x<i1-.5;x+=1.0)bx(x+.5,x+1.0,z,z+.14,.255,.265,INK)
+ }
+ for(const [a,b] of [[i0,i0+.7],[i1-.7,i1]])bx(a,b,j0,j1,.24,.34,YEL)
+ for(let x=i0+1;x<i1;x+=2.4){
+   const S=sec(x,14)
+   bollard(x,j0+.16,S,1,.24)
+   if(x%4.8<2.4)bollard(x,j1-.16,S,1,.24)
+ }
+ for(const [x0,x1,z0,z1,ax] of ZEBRA){
+   if(ax==='x')for(let t=x0;t<x1-.05;t+=.7)bx(t,t+.4,z0+.05,z1-.05,H+.012,H+.03,CREAM)
+   else for(let t=z0;t<z1-.05;t+=.5)bx(x0+.05,x1-.05,t,t+.28,H+.012,H+.03,CREAM)
+ }
+ // tugger depot: a charge post and a green lamp in every berth
+ for(const i of D.items)if(i.l==='B'&&i.k==='park'){
+   const [x,z,w,d]=i.b
+   bx(x+w-.35,x+w-.1,z+d-.35,z+d-.1,0,1.05,'#2c3446');bx(x+w-.33,x+w-.12,z+d-.37,z+d-.33,.6,.95,'#6df0a0',true)
+   bx(x,x+w,z,z+.06,L0,L0+.02,YEL);bx(x,x+w,z+d-.06,z+d,L0,L0+.02,YEL)
+ }
+}
+// ---- Ceilings (group lidB): barrel vault, pointed ribs, coffers, medallions, rotundas ------------------------------
+function prof(half,ys,rise,pointed,n){
+ const pts=[]
+ for(let i=0;i<=n;i++){
+   const t=PI*i/n,u=cos(t)
+   pts.push([half*u,pointed?ys+rise*Math.pow(1-Math.abs(u),.7):ys+rise*sin(t)])
+ }
+ return pts
+}
+// One run of facets (or a rib) across a corridor. axis 'x': corridor runs along x, profile spans z about c.
+function facets(axis,l0,l1,c,half,ys,rise,pointed,th,col,n=10,len=null){
+ const pts=prof(half,ys,rise,pointed,n),L=len??(l1-l0),m=(l0+l1)/2
+ for(let i=0;i<n;i++){
+   const [a0,y0]=pts[i],[a1,y1]=pts[i+1]
+   const ch=Math.hypot(a1-a0,y1-y0)+.04,am=(a0+a1)/2,ym=(y0+y1)/2,ang=Math.atan2(y1-y0,a1-a0)
+   if(axis==='x')ctx.put('box',m,Y0+ym,c+am,L,th,ch,col,ang,0,0)
+   else ctx.put('box',c+am,Y0+ym,m,ch,th,L,col,0,0,ang)
+ }
+}
+const ribs=(axis,list,c,half,ys,rise,pointed,col)=>{for(const t of list)facets(axis,t-.15,t+.15,c,half,ys,rise,pointed,.2,col,10,.3)}
+const range=(a,b,st)=>{const o=[];for(let t=a;t<b;t+=st)o.push(t);return o}
+function ceilings(){
+ grp('lidB')
+ const dark='#262d44'
+ // TIDE west half: shallow round barrel vault over the nine-metre south corridor, pale amber soffit, lit coves
+ facets('x',-33.6,-.4,13.5,4.4,3.3,.7,false,.07,mix('#fff8e8',TIDE.c,.05))
+ ribs('x',range(-31.7,-.4,3.7),13.5,4.4,3.3,.7,false,TIDE.c)
+ bx(-33.6,-.4,9.1,9.2,3.22,3.3,'#fff0c4',true);bx(-33.6,-.4,17.8,17.9,3.22,3.3,'#fff0c4',true)
+ // TIDE east half (Orchard Row): pointed ribs, lit ridge
+ facets('x',.4,33.6,13.5,4.4,3.0,1.0,true,.07,mix('#fff8e8',TIDE.c,.05))
+ ribs('x',range(2.35,33.6,3.9),13.5,4.4,3.0,1.0,true,TIDE.c)
+ bx(.4,33.6,13.4,13.6,3.98,4.03,'#fff2c4',true)
+ bx(.4,33.6,9.1,9.2,2.94,3.02,'#fff0c4',true);bx(.4,33.6,17.8,17.9,2.94,3.02,'#fff0c4',true)
+ // corridor ends and the three recess rooms get a flat soffit
+ for(const [x0,x1] of [[-37.6,-33.6],[33.6,39.6]])bx(x0,x1,11.1,17.9,4.0,TOP,mix('#3a3224',TIDE.c,.15))
+ // WORKS west half: flat soffit with deep square beams and lit coffers
+ bx(-37.6,-.4,47.1,56.9,4.0,TOP,dark)
+ for(let t=-35.75;t<0;t+=3.7)bx(t-.16,t+.16,47.1,56.9,3.6,4.0,mix(WORKS.c,INK,.2))
+ for(const z of [49.6,54.4])bx(-37.6,-.4,z-.16,z+.16,3.7,4.0,mix(WORKS.c,INK,.35))
+ for(let t=-33.9;t<-1;t+=3.7)for(const z of [48.4,52,55.6])bx(t-.9,t+.9,z-.45,z+.45,3.96,4.0,'#fff0cc',true)
+ // WORKS east half (Clock Lane): dark soffit with clock medallions; every dial shows a different hour
+ bx(.4,39.6,47.1,56.9,4.0,TOP,'#2e2038')
+ for(let k=0;k<5;k++){
+   const cx=4.2+k*7.9,cz=52,y=Y0+3.93
+   ctx.put('post',cx,y,cz,3.8,.08,3.8,WORKS.c);ctx.put('post',cx,y-.04,cz,3.4,.08,3.4,'#1e1426')
+   ctx.put('post',cx,y-.08,cz,2.9,.06,2.9,'#fff2e8',0,0,0,true)
+   for(let j=0;j<12;j++)ctx.put('seed',cx+2.5*cos(j*PI/6),y-.1,cz+2.5*sin(j*PI/6),.1,.04,.1,j%3?'#1e1426':WORKS.c)
+   const a=k*1.3+.4,b=k*3.1+1.2
+   ctx.put('box',cx+.5*cos(a),y-.12,cz+.5*sin(a),1.0,.04,.12,'#1e1426',0,-a,0)
+   ctx.put('box',cx+.8*cos(b),y-.12,cz+.8*sin(b),1.6,.04,.08,WORKS.c,0,-b,0)
+   ctx.put('seed',cx,y-.14,cz,.14,.06,.14,'#1e1426')
+ }
+ // SPINE: stepped coffers with blue coves along both walls
+ bx(-47.8,-38.2,11.1,54.9,4.0,TOP,'#222c42')
+ for(let t=14;t<55;t+=4)bx(-47.8,-38.2,t-.16,t+.16,3.62,4.0,mix(SPINE.c,INK,.3))
+ for(const x of [-47.6,-38.4])bx(x-.12,x+.12,11.1,54.9,3.82,3.95,'#d6e6ff',true)
+ // CREW west utilidor: teal coffers, long lit coves, soffit over the rooms
+ bx(-69.8,-48.2,17.2,40.8,4.0,TOP,'#1a3438')
+ for(let t=-68;t<-48;t+=3)bx(t-.15,t+.15,17.2,40.8,3.62,4.0,mix(CREW.c,INK,.4))
+ for(const z of [24.1,27.1,29.9])bx(-69.8,-48.2,z-.1,z+.1,3.8,3.98,'#c8fff4',true)
+ // DOCK lobby: pointed vault over the lift lobby, green ridge
+ facets('x',-52.8,-38.2,59.5,4.4,3.0,1.1,true,.07,mix('#e6f2e0',DOCK.c,.15))
+ ribs('x',range(-51.2,-38.2,3.6),59.5,4.4,3.0,1.1,true,DOCK.c)
+ bx(-52.8,-38.2,59.4,59.6,4.0,4.06,'#dcffd8',true)
+ bx(-52.8,-48.2,50.1,55,4.0,TOP,'#1f3a28')
+ // SEED: narrow pointed vault, violet ridge
+ facets('z',57.1,81.9,11,2.9,3.1,.95,true,.07,mix('#e2d6fa',SEED.c,.2))
+ ribs('z',range(58.6,81.9,3),11,2.9,3.1,.95,true,SEED.c)
+ bx(10.9,11.1,57.1,81.9,4.02,4.07,'#e6d6ff',true)
+ // Rotundas over the plaza and the corner plazas
+ for(const [cx,cz,rx,rz,col,big] of [[-33.5,34,8.6,5.5,SPINE.c,1],[-43.5,13.8,4.8,2.9,SPINE.c],[-43,52.4,4.6,2.8,SPINE.c],[11,52,3.2,3.4,SEED.c]]){
+   ctx.put('dome',cx,Y0+3.25,cz,rx,.82,rz,mix('#f1e7d2',col,.2))
+   ctx.put('dome',cx,Y0+3.38,cz,rx*.55,.6,rz*.55,mix('#f1e7d2',col,.4))
+   ctx.put('post',cx,Y0+3.2,cz,big?1.6:.9,.08,big?1.6:.9,col)
+   ctx.put('seed',cx,Y0+3.12,cz,big?.8:.5,big?.4:.28,big?.8:.5,'#fff3cf',0,0,0,true)
+ }
+ trunks()
+}
+// Overhead trunks: spiral duct on hangers, square duct, branch tees; the machinery crew see (guide §15)
+function trunks(){
+ const duct=(x0,x1,z,h,r,c)=>{
+   pipe([x0,h,z],[x1,h,z],r,c)
+   for(let t=x0+2;t<x1;t+=3.1)ctx.put('post',t,Y0+h,z,r*1.12,.1,r*1.12,mix(c,'#fff',.25),0,0,PI/2)
+   for(let t=x0+1.5;t<x1;t+=6.2){pipe([t,h+r,z-.08],[t,4.02,z-.08],.025,'#566178');pipe([t,h+r,z+.08],[t,4.02,z+.08],.025,'#566178')}
+ }
+ duct(-33,-1,14.2,3.52,.3,STEEL)
+ duct(1,33,14.2,3.62,.34,'#d4cdb8')
+ duct(-68,-49,25.5,3.5,.32,'#b8d6d4')
+ bx(-37,-1,49.8,50.7,3.18,3.78,'#9aa7b6')
+ for(let t=-35;t<-1;t+=3.6)bx(t-.05,t+.05,49.72,50.78,3.14,3.82,'#5a6679')
+ duct(1,39,49.3,3.6,.4,'#b8c9cf')
+ for(const [x,z] of [[-14,16.9],[16,10.2],[-24,52.8],[26,52.8],[-58,19.5]]){pipe([x,3.5,z],[x,TOP,z],.16,PIPE.steam);ctx.put('post',x,Y0+3.3,z,.22,.1,.22,'#fff2cd')}
+}
+// Wall racks: colour-coded pipes (blue water, yellow air, orange steam, teal chilled, green drain, red fire, slate power)
+const RACKS={
+ [TIDE.n]:[[.34,3.45,.14,PIPE.water],[.66,3.42,.09,PIPE.chill],[.94,3.4,.07,PIPE.air],[1.2,3.38,.1,PIPE.steam]],
+ [WORKS.n]:[[.34,3.45,.16,PIPE.steam],[.72,3.4,.1,PIPE.fire],[1.0,3.4,.1,PIPE.water],[1.26,3.38,.07,PIPE.power]],
+ [SPINE.n]:[[.34,3.45,.12,PIPE.drain],[.6,3.45,.08,PIPE.fire],[.86,3.43,.12,PIPE.steam]],
+ [CREW.n]:[[.34,3.45,.1,PIPE.chill],[.6,3.45,.1,PIPE.air],[.86,3.42,.12,PIPE.water],[1.12,3.4,.07,PIPE.power]],
+ [DOCK.n]:[[.34,3.4,.12,PIPE.air],[.64,3.4,.1,PIPE.power],[.92,3.38,.09,PIPE.fire]],
+ [SEED.n]:[[.34,3.4,.09,PIPE.air],[.64,3.4,.11,PIPE.water]]
+}
+function racks(){
+ grp('shellB')
+ for(const [n,fx,s,e] of EDGES){
+   const ax=n==='S'||n==='N', sg=n==='S'||n==='W'?1:-1
+   const at=t=>ax?[t,fx+sg*.3]:[fx+sg*.3,t]
+   const spans=[];let a=null,sc=null
+   for(let t=s;t<e-1e-9;t+=.25){
+     const c=sec(...at(t+.125))
+     if(a!==null&&c!==sc){spans.push([a,t,sc]);a=null}
+     if(a===null){a=t;sc=c}
+   }
+   if(a!==null)spans.push([a,e,sc])
+   for(const [p,q,S] of spans){
+     if(q-p<2)continue
+     const P=(t,h,off)=>ax?[t,h,fx+sg*off]:[fx+sg*off,h,t]
+     for(const [off,h,r,col] of RACKS[S.n]){
+       pipe(P(p+.15,h,off),P(q-.15,h,off),r,col)
+       for(let t=p+1.4;t<q-.5;t+=4.7)pipe(P(t-.06,h,off),P(t+.06,h,off),r*1.35,mix(col,'#ffffff',.4))
+       // a valve wheel here and there
+       const vt=p+(q-p)*(.31+.17*off)
+       pipe(P(vt,h,off),P(vt,h-.35,off),.025,'#444b5e');pipe(P(vt,h-.35,off-.14),P(vt,h-.35,off+.14),.02,PIPE.fire)
+     }
+     // brackets
+     for(let t=p+1;t<q-.4;t+=3){
+       const [a1,b1,c1]=P(t,3.25,0),[a2,b2,c2]=P(t,3.25,1.15)
+       pipe([a1,b1,c1],[a2,b2,c2],.04,'#3a4256')
+     }
+     // cable tray
+     const to=.62
+     const lo=p+.2,hi=q-.2
+     const along=(o0,o1,h0,h1,c)=>ax?bx(lo,hi,fx+sg*Math.min(o0,o1),fx+sg*Math.max(o0,o1),h0,h1,c):bx(fx+sg*Math.min(o0,o1),fx+sg*Math.max(o0,o1),lo,hi,h0,h1,c)
+     along(to-.27,to+.27,3.0,3.04,'#7b879a');along(to-.29,to-.25,3.04,3.14,'#7b879a');along(to+.25,to+.29,3.04,3.14,'#7b879a')
+     for(const [o,c] of [[-.12,'#1d2230'],[0,'#ff9a3c'],[.12,'#5c6b86']])pipe(P(lo,3.08,to+o),P(hi,3.08,to+o),.03,c)
+   }
+ }
+}
+
+// ---- Niches: break rooms with a water station, and wardrobe / prop carts parked in recesses ----------------------
+let nicheN=0
+function niche(q){
+ const {n,fx,a,b,t,id}=q, W=b-a, Dp=t==='break'?3.1:2.6, mid=(a+b)/2, ax=n==='S'||n==='N'
+ const fr=F(...(ax?[mid,fx]:[fx,mid]),FACE[n])
+ const S=sec(...(ax?[mid,fx+(n==='S'?.6:-.6)]:[fx+(n==='W'?.6:-.6),mid]))
+ const body=tint(S),deep=mix(S.c,INK,.3),wood='#c28b52',k=nicheN++
+ grp('shellB')
+ fr.b(0,.015,-Dp/2,W,.03,Dp,t==='break'?'#b98a5e':mix('#8d99a8',S.c,.2))
+ fr.b(0,2.05,-Dp+.06,W,4.1,.12,body)
+ for(const sd of [-1,1])fr.b(sd*(W/2-.06),2.05,-Dp/2,.12,4.1,Dp,body)
+ fr.b(0,.5,-Dp+.14,W-.2,1.0,.05,'#2c3446');fr.b(0,1.28,-Dp+.14,W-.2,.44,.05,S.c)
+ for(const sd of [-1,1]){fr.b(sd*(W/2-.14),.5,-Dp/2,.05,1.0,Dp-.2,'#2c3446');fr.b(sd*(W/2-.14),1.28,-Dp/2,.05,.44,Dp-.2,S.c)}
+ // jambs and header carry the sector's shape language over the opening
+ for(const sd of [-1,1]){fr.b(sd*(W/2+.02),1.45,.05,.28,2.9,.36,deep);fr.b(sd*(W/2+.02),1.45,.2,.06,2.9,.06,WARM,true)}
+ fr.b(0,3.45,-.02,W+.3,1.3,.34,deep);fr.b(0,2.82,.2,W+.1,.05,.05,WARM,true)
+ const hw=Math.min(W*.62,4.2)
+ if(S.shape==='round'){fr.k('half',0,2.95,.2,hw,.95,.05,S.c);fr.k('half',0,2.95,.23,hw*.78,.72,.05,mix(S.c,'#fff',.55))}
+ else if(S.shape==='pointed'){fr.k('tri',0,2.9,.2,hw,1.05,.05,S.c);fr.k('tri',0,2.93,.23,hw*.74,.76,.05,mix(S.c,'#fff',.55))}
+ else{fr.b(0,3.2,.2,hw,.5,.05,S.c);fr.b(0,3.25,.23,hw*.7,.36,.05,mix(S.c,'#fff',.55));fr.b(0,3.62,.2,hw*.5,.3,.05,S.c)}
+ plate(fr,(t==='break'?'Break ':'Cart ')+id,0,3.5,.25,Math.min(W*.5,2.6),.4,'#262042',WARM)
+ fr.d(-hw/2.3,3.5,.25,.16,.04,S.c,true);fr.d(hw/2.3,3.5,.25,.16,.04,S.c,true)
+ grp('lidB')
+ fr.b(0,3.98,-Dp/2,W,.12,Dp,'#2b2433')
+ fr.b(0,3.9,-Dp/2,W-.6,.03,Dp-.6,WARM,true)
+ grp('shellB')
+ const world=(u,v)=>fr.loc(u,v)
+ if(t==='break'){
+   // bench along the back wall, round table and stools, notice board, coat hooks
+   for(const sd of [-1,1]){
+     const u=sd*(W/2-1.65)+0
+     fr.b(u,.46,-Dp+.4,2.2,.08,.55,wood);fr.b(u,.26,-Dp+.4,2.0,.24,.45,mix(S.c,INK,.1));fr.b(u,.98,-Dp+.14,2.2,.5,.06,wood)
+     fr.b(u,.98,-Dp+.18,2.0,.38,.05,S.c)
+   }
+   fr.cyl(0,.38,-1.4,.07,.74,'#4a4f5c');fr.cyl(0,.76,-1.4,.5,.05,CREAM)
+   for(const sd of [-1,1]){fr.cyl(sd*.85,.22,-1.4,.24,.44,S.c);fr.cyl(sd*.85,.45,-1.4,.26,.05,CREAM)}
+   // water station: steel cooler, blue bottle, tap, drip tray, cup tube
+   const wu=-W/2+.55
+   fr.b(wu,.58,-1.0,.52,1.16,.44,'#d6dee6');fr.b(wu,1.1,-.77,.4,.12,.03,'#2f78e6');fr.b(wu,.38,-.77,.4,.05,.04,'#4a4f5c')
+   fr.b(wu,.25,-.77,.36,.04,.1,'#4a4f5c')
+   fr.cyl(wu,1.38,-1.0,.22,.46,'#9fdcff');fr.ball(wu,1.62,-1.0,.22,'#9fdcff')
+   fr.cyl(wu+.0,.96,-.76,.025,.1,'#2f78e6');fr.cyl(wu+.34,1.0,-1.0,.05,.4,'#fffaf0')
+   plate(fr,'Water',wu,2.35,-.5,.95,.3,'#1b4f9a','#e8f6ff')
+   fr.ball(wu+.7,.07,-.75,.05,'#8fd3ff')   // a puddle drip: someone was thirsty
+   // notice board with pinned slips
+   fr.b(.9,1.85,-Dp+.12,1.4,.9,.04,'#8a6a45');fr.b(.9,1.85,-Dp+.14,1.5,1.0,.03,'#4a3a2a')
+   for(let i=0;i<7;i++)fr.b(.35+.2*(i%4)+.07*(i>3),1.6+.3*Math.floor(i/4)+.04*(i%3),-Dp+.16,.15+.03*(i%2),.2,.01,JEWEL[(i+k)%7])
+   // coat hooks with a jacket, helmet and lunch bag
+   fr.b(-.95,1.55,-Dp+.12,1.2,.05,.06,'#2c3446')
+   fr.b(-1.25,1.2,-Dp+.17,.42,.7,.12,JEWEL[(k+1)%7]);fr.b(-1.25,1.2,-Dp+.2,.1,.5,.06,'#fff6dc')
+   fr.k('dome',-.75,1.55,-Dp+.2,.2,.18,.2,'#ffc83a')
+   fr.b(-.6,.95,-Dp+.16,.2,.25,.1,'#ad73db')
+   // vending cabinet with a lit window
+   fr.b(W/2-.55,.95,-Dp+.45,.75,1.9,.6,mix(S.c,INK,.35));fr.b(W/2-.55,1.25,-Dp+.76,.5,1.0,.02,'#ffe9b0',true)
+   for(let i=0;i<4;i++)fr.b(W/2-.7+.12*(i%2),.95+.28*Math.floor(i/2)*1,-Dp+.77,.09,.18,.01,JEWEL[(i+k)%7])
+   // the story: a mascot head left on the bench beside a half-eaten lunch
+   const hx=(k%2?1:-1)*(W/2-1.5)
+   fr.ball(hx,.95,-Dp+.55,.3,'#7ad6c4');fr.ball(hx-.1,1.02,-Dp+.54+.27,.07,'#ffffff');fr.ball(hx+.1,1.02,-Dp+.54+.27,.07,'#ffffff')
+   fr.ball(hx-.1,1.02,-Dp+.54+.33,.035,INK);fr.ball(hx+.1,1.02,-Dp+.54+.33,.035,INK);fr.ball(hx,.88,-Dp+.54+.3,.05,'#ff7583')
+   fr.cyl(hx-.14,1.3,-Dp+.5,.012,.18,'#7ad6c4');fr.ball(hx-.14,1.42,-Dp+.5,.04,'#ffb845',true)
+   fr.b(hx+.55,.54,-Dp+.4,.3,.08,.22,'#f2d6a2');fr.b(hx+.55,.59,-Dp+.4,.22,.04,.16,'#ff7583');fr.cyl(hx+.95,.54,-Dp+.4,.06,.1,'#fff6dc')
+   // plant in a pot and a pendant lamp
+   const [px,pz]=world(-W/2+.45,-Dp+.5)
+   fr.cyl(-W/2+.45,.25,-Dp+.5,.24,.5,'#6a4c3a');plant(px,Y0+.5,pz,.5,k%3)
+   fr.cyl(0,3.35,-1.4,.012,1.3,'#444');fr.ball(0,2.62,-1.4,.24,WARM,true)
+ }else{
+   cart(fr,W,Dp,S,k,id)
+ }
+}
+// A wardrobe cart or a prop cart: rails of garments, hat shelf, spilled trim, a hand-lettered tag.
+function cart(fr,W,Dp,S,k,id){
+ const prop=k%2===1,v=-Dp/2-.15,L=Math.min(2.4,W-1.0)
+ fr.b(0,.33,v,L,.08,.9,prop?'#4a6a5a':'#5a4a68')
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+   fr.wheel(sx*(L/2-.2),.1,v+sz*.34,.1,.06,INK);fr.b(sx*(L/2-.05),.9,v+sz*.4,.06,1.15,.06,STEEL)
+ }
+ fr.b(0,1.5,v+.4,L,.05,.05,STEEL);fr.b(0,1.5,v-.4,L,.05,.05,STEEL);fr.b(0,.34+.12,v,L-.1,.2,.8,mix(S.c,INK,.3))
+ if(!prop){
+   for(let i=0;i<7;i++){
+     const u=-L/2+.3+i*(L-.6)/6
+     fr.b(u,1.05,v,.28,.95,.1,JEWEL[(i+k)%7]);fr.b(u,.65,v,.34,.3,.12,mix(JEWEL[(i+k)%7],'#fff',.25))
+     fr.k('tri',u,1.52,v,.3,.14,.1,STEEL)
+   }
+   fr.b(0,1.75,v,L,.05,.8,'#3a3050')
+   for(let i=0;i<4;i++){const u=-L/2+.4+i*.55;fr.k(i%2?'dome':'spire',u,1.78,v,.25,.2,.25,JEWEL[(i+k+2)%7])}
+   fr.b(.0,1.9,v,.1,.2,.1,'#ffd23a')
+ }else{
+   fr.ball(-L/2+.55,1.2,v,.4,'#f4efe0');fr.ball(-L/2+.55,1.2,v+.3,.2,'#ff8063');fr.ball(-L/2+.55,1.2,v+.38,.1,INK)
+   fr.cyl(-L/2+.55,1.65,v,.02,.5,'#f4efe0');fr.ball(-L/2+.55,1.9,v,.07,'#ffb845',true)
+   fr.k('spire',.1,1.05,v,.4,.9,.4,'#ffffff');fr.k('spire',.1,1.52,v,.18,.2,.18,JEWEL[k%7])
+   fr.cyl(L/2-.7,1.1,v,.15,1.3,'#ad73db');fr.ball(L/2-.7,1.85,v,.2,'#ffd23a',true)
+   fr.cyl(L/2-.25,.9,v+.1,.07,1.1,'#ff7583');fr.cyl(L/2-.25,.9,v-.15,.07,1.0,'#39c6cb')
+ }
+ plate(fr,(prop?'Props ':'Wardrobe ')+id,0,2.25,-Dp+.2,1.5,.34,'#262042',WARM)
+ // hat stand and a bin of trim
+ fr.cyl(-W/2+.55,.7,-Dp+.5,.025,1.4,STEEL);for(let i=0;i<3;i++)fr.k(i%2?'dome':'spire',-W/2+.55,1.0+.18*i,-Dp+.5,.16,.12,.16,JEWEL[(k+i)%7])
+ fr.b(W/2-.5,.22,-Dp+.5,.6,.44,.5,'#3d4a63');fr.ball(W/2-.5,.5,-Dp+.5,.26,JEWEL[(k+3)%7]);fr.ball(W/2-.38,.52,-Dp+.4,.15,JEWEL[(k+5)%7])
+}
+// ---- Portals: every stair and lift landing reads as a lit station ---------------------------------------------------
+const PORTALS=[
+ ['stair',-37.75,9,'N',3.1,'Stair ST-SW'],['stair',37.75,9,'N',3.1,'Stair ST-SE'],
+ ['stair',-37.75,52,'N',3.1,'Stair ST-NW'],['stair',37.75,52,'N',3.1,'Stair ST-NE'],['stair',10.25,71,'S',3.0,'Stair ST-N2'],
+ ['lift',-46.4,16.5,'S',2.5,'Lift WL-W'],['lift',-42.25,40.3,'S',2.9,'Lift OPS0'],['lift',-44.15,47.2,'W',2.9,'Lift OPS1'],
+ ['lift',-36.6,13,'S',2.4,'Lift DW-SW'],['lift',-33.4,13,'S',2.7,'Lift FL-SW'],['lift',33.4,12,'S',2.7,'Lift FL-SE'],
+ ['lift',-12.1,48,'S',2.7,'Lift FL-NW'],['lift',18.1,48,'S',2.7,'Lift FL-NE'],['lift',10.1,63,'S',2.7,'Lift FL-N'],
+ ['lift',-50.1,56.2,'S',2.7,'Lift FL-DK0'],['lift',-46.3,56.2,'S',2.7,'Lift FL-DK1'],['lift',-61.3,31,'S',2.7,'Lift CREW']
+]
+function portal([kind,x,z,face,w,label]){
+ const fr=F(x,z,face),S=sec(...fr.loc(0,1.2)),deep=mix(S.c,INK,.2)
+ grp('shellB')
+ fr.b(0,L0+.02,.75,w+.9,.02,1.2,mix('#f5e8c4',S.c,.12));fr.b(0,L0+.04,1.31,w+.9,.02,.12,YEL)
+ for(const sd of [-1,1]){fr.b(sd*(w/2+.12),1.55,.14,.3,3.1,.36,deep);fr.b(sd*(w/2-.05),1.55,.33,.05,3.0,.04,WARM,true)}
+ const pts=[],n=8,r=w/2+.12
+ for(let i=0;i<=n;i++){
+   const t=PI*i/n,u=cos(t)
+   pts.push([r*u,S.shape==='pointed'?2.75+.95*Math.pow(1-Math.abs(u),.7):S.shape==='round'?2.75+.7*sin(t):2.75+((i>0&&i<n)?.28:0)])
+ }
+ for(let i=0;i<n;i++){
+   const [u0,h0]=pts[i],[u1,h1]=pts[i+1],ch=Math.hypot(u1-u0,h1-h0)+.03,ang=Math.atan2(h1-h0,u1-u0)
+   fr.k('box',(u0+u1)/2,(h0+h1)/2,.16,ch,.26,.34,deep,false,0,ang)
+   fr.k('box',(u0+u1)/2,(h0+h1)/2-.04,.34,ch,.07,.04,WARM,true,0,ang)
+ }
+ if(kind==='stair'){
+   fr.b(0,1.4,.3,w-.1,2.8,.04,'#0f1b22');fr.k('half',0,2.78,.3,w-.1,.78,.04,'#0f1b22')
+   for(let j=0;j<7;j++)fr.b(0,.45+j*.36,.33,(w-.5)*(1-.04*j),.05,.02,j%2?WARM:'#ffffff',true)
+   fr.b(0,1.4,.33,.06,2.5,.02,mix(S.c,'#fff',.35),true)
+ }else{
+   fr.b(w/2-.2,1.2,.36,.14,.26,.05,'#fff6dc',true);fr.b(w/2-.2,1.45,.36,.14,.05,.06,S.c,true)
+ }
+ plate(fr,label,0,3.86,.36,Math.min(w+.4,3.2),.34,'#232038',WARM)
+ grp('lidB');fr.b(0,3.78,.7,w+1.3,.07,1.1,deep);fr.b(0,3.73,.7,w+.9,.03,.9,WARM,true)
+ grp('shellB')
+}
+const BOARDS=[[-47.85,14.5,'E',-43,13],[-69.85,21,'E',-66,25.5],[-28.1,34,'W',-33,34.3,true],[-52.85,60,'E',-46,53],[2.5,9.1,'N',0,10.5],[1,56.85,'S',0,53.5],[39.85,14.5,'W',37,10.5],[39.85,51,'W',37,53.3],[13.85,67.5,'W',11,66]]
+// ---- Sector gates: a split beam where one street hands over to the next -----------------------------------------
+const streetAt=(S,x,z)=>S===TIDE&&x>=0?'Orchard Row':S===WORKS&&x>=0?'Clock Lane':S.street
+const GATES=[
+ ['z',0,13.5,8.8,TIDE,TIDE,'Tide Way','Orchard Row'],['z',0,52,9.6,WORKS,WORKS,'Works Walk','Clock Lane'],
+ ['z',-38.6,14.5,6.6,SPINE,TIDE],['z',-38.2,54.9,4.0,SPINE,WORKS],['z',-48.5,23.6,12.4,CREW,SPINE],['x',11,57.7,5.6,WORKS,SEED]
+]
+function gate([axis,x,z,len,before,after,sb,sa]){
+ const half=len/2,along=t=>axis==='z'?[x,z+t]:[x+t,z]
+ grp('shellB')
+ for(const sd of [-1,1]){
+   const [px,pz]=along(sd*(half-.15))
+   bx(px-.15,px+.15,pz-.15,pz+.15,0,3.95,mix('#d9d2c0','#2c3446',.5));bx(px-.2,px+.2,pz-.2,pz+.2,0,.2,'#2c3446')
+ }
+ grp('lidB')
+ const c1=mix(after.c,'#fff',before===after?.25:0)
+ if(axis==='z'){bx(x-.17,x,z-half,z+half,3.3,3.95,c1);bx(x,x+.17,z-half,z+half,3.3,3.95,before.c)}
+ else{bx(x-half,x+half,z-.17,z,3.3,3.95,after.c);bx(x-half,x+half,z,z+.17,3.3,3.95,before.c)}
+ // west (or south) face is read by people entering `after`; east (or north) face by people entering `before`
+ const faces=axis==='z'?[[F(x-.18,z,'W'),after,sa],[F(x+.18,z,'E'),before,sb]]:[[F(x,z-.18,'S'),after,sa],[F(x,z+.18,'N'),before,sb]]
+ for(const [fr,S,st] of faces){
+   plate(fr,String(S.n),0,3.62,0,.56,.56,NAVY,S.c,S.shape)
+   plate(fr,st??S.street,1.5,3.62,0,2.0,.4,mix(S.c,INK,.55),CREAM)
+   plate(fr,S.name,-1.5,3.62,0,1.8,.4,S.c,mix(S.c,'#fff',.97))
+ }
+ grp('shellB')
+}
+// ---- "You are here" boards: the Underway in sector colours, red pin, pipe colour key --------------------------------
+const MX=-15,MZ=41
+const MAPR=D.floors.B.slice().sort((a,b)=>b[2]*b[3]-a[2]*a[3])
+function board(x,z,face,hx,hz,big=false){
+ const fr=F(x,z,face),sc=(big?1.5:1)*.0158,S=sec(hx,hz),k=big?1.5:1
+ const m=(px,pz)=>[(px-MX)*sc,1.95+.0*k+(pz-MZ)*sc]
+ grp('shellB')
+ const W=2.2*k,H=2.2*k
+ fr.b(0,1.95,.26,W+.1,H+.1,.05,S.c);fr.b(0,1.95,.29,W,H,.05,'#1b2036')
+ const v=.33
+ MAPR.forEach(([a,b,w,d],i)=>{
+   const [u0,h0]=m(a,b),cx=(a+w/2),cz=(b+d/2),col=sec(cx,cz)
+   const plant=cx>-38&&cx<-8&&cz>18&&cz<28
+   fr.b(u0+w*sc/2,h0+d*sc/2,v+i*.0006,w*sc,d*sc,.01,plant?'#7d8aa0':mix(col.c,'#20263a',.1))
+ })
+ for(const it of D.items)if(it.l==='B'&&it.solid&&(it.k==='lift'||it.k==='stair')){
+   const [a,b,w,d]=it.b,[u,h]=m(a+w/2,b+d/2),z2=.02+(it.k==='stair'?.01:0)
+   fr.b(u,h,v+.012,Math.max(w*sc,.05),Math.max(d*sc,.05),.01,it.k==='stair'?'#ffffff':'#ffd23a')
+ }
+ const [pu,ph]=m(hx,hz)
+ fr.d(pu,ph,v+.02,.1*k,.01,'#ffffff',true);fr.d(pu,ph,v+.03,.065*k,.01,'#ff3b3b',true);fr.cyl(pu,ph,v+.04,.02,.02,'#fff',true)
+ plate(fr,'You are here',0,1.95+1.0*k,.34,W*.8,.22*k,S.c,'#fff6e0')
+ SECS.forEach((s2,i)=>{plate(fr,String(s2.n),(-2.5+i)*.2*k*1.05,1.95-.98*k,.34,.18*k,.18*k,'#1b2036',s2.c,s2.shape)})
+ Object.values(PIPE).forEach((c,i)=>fr.b(.45*k+i*.075*k,1.95-.98*k,.34,.06*k,.2*k,.01,c))
+ plate(fr,streetAt(S,hx,hz),0,1.95-.78*k,.34,W*.8,.2*k,mix(S.c,INK,.4),CREAM)
+}
+// ---- Electric tuggers pulling tote trains ----------------------------------------------------------------------------
+function tugger(x,z,dir,cars=3,body='#ffcc33',k=0){
+ const f=F(x,z,dir)
+ f.b(0,.3,0,.86,.2,1.6,'#2a3040');f.b(0,.6,.42,.84,.5,.72,body);f.b(0,.9,.3,.8,.06,.5,mix(body,'#fff',.2))
+ for(const sd of [-1,1])f.b(sd*.28,.62,.8,.14,.1,.03,WARM,true)
+ f.b(0,.56,-.3,.7,.08,.6,body);f.b(0,.76,-.4,.5,.12,.4,'#444b5e');f.b(0,1.0,-.62,.5,.4,.08,'#444b5e')
+ f.b(0,1.05,.1,.04,.4,.04,INK);f.b(0,1.22,.06,.3,.03,.03,INK)
+ for(const sx of [-1,1])for(const sz of [-1,1]){f.b(sx*.38,1.35,sz*.55-.05,.05,1.0,.05,'#666f86');f.wheel(sx*.44,.17,sz*.5,.17,.1,INK)}
+ f.b(0,1.76,-.05,.94,.06,1.25,mix(body,INK,.15));f.ball(0,1.86,-.05,.07,'#ffb340',true)
+ for(const sd of [-1,1])f.b(sd*.3,.45,-.82,.1,.08,.03,'#ff4040',true)
+ for(let i=0;i<cars;i++){
+   const v0=-1.45-i*1.45
+   f.b(0,.28,v0,.8,.08,1.15,'#3d4a63');f.b(0,.33,v0+.7,.05,.05,.55,STEEL)
+   for(const sx of [-1,1])for(const sz of [-1,1])f.wheel(sx*.4,.12,v0+sz*.42,.12,.07,INK)
+   const c1=JEWEL[(i+k)%7],c2=JEWEL[(i+k+3)%7]
+   f.b(0,.5,v0,.62,.3,.92,c1);f.b(0,.67,v0,.66,.05,.96,mix(c1,'#000',.3))
+   if((i+k)%3)f.b(0,.88,v0,.62,.3,.92,c2),f.b(0,1.05,v0,.66,.05,.96,mix(c2,'#000',.3))
+ }
+}
+function mirror(x,z,h=2.55,r=.3){
+ grp('shellB')
+ ctx.beam([x,Y0,z],[x,Y0+h,z],.04,'#3a4256')
+ ctx.put('seed',x,Y0+h+.1,z,r,r,r,'#cfeaf4')
+ ctx.put('post',x,Y0+h-.2,z,.07,.08,.07,YEL)
+}
+const wood='#c28b52'
+function bench(x0,x1,z0,z1,S,faceN=true){
+ const long=(x1-x0)>(z1-z0)
+ bx(x0,x1,z0,z1,.22,.3,wood)
+ const back=faceN?[x0,x1,z0,z0+.07]:[x0,x1,z1-.07,z1]
+ bx(back[0],back[1],back[2],back[3],.3,.8,mix(S.c,INK,.1))
+ for(const [a,b] of long?[[x0+.15,z0+.1],[x1-.15,z0+.1]]:[[x0+.1,z0+.15],[x0+.1,z1-.15]])bx(a-.05,a+.05,b-.05,b+.05,0,.22,'#444b5e')
+}
+function props(){
+ grp('shellB')
+ const [i0,i1,j0,j1]=SOUTH_ISLAND
+ // island: planters, benches that face the walking lane, a tote staging pad, a fire cabinet
+ for(const [x,h] of [[-14,0],[14,1],[-1,2]]){bx(x-.8,x+.8,13.0,14.4,.24,.7,'#6a4c3a');plant(x,Y0+.7,13.7,.65,h)}
+ for(const x of [-7.5,8.5]){bench(x-1.1,x+1.1,14.6,15.2,TIDE,true)}
+ // a lunch left on the island bench, with a tooth-shaped cookie
+ bx(-7.2,-6.8,14.8,15.1,.3,.36,'#f2d6a2');ctx.put('spire',-7.0,Y0+.45,14.95,.09,.16,.09,'#ffffff')
+ bx(-26,-20.5,13.1,13.2,.24,.27,YEL);bx(-26,-20.5,15.2,15.3,.24,.27,YEL);bx(-26,-25.9,13.1,15.3,.24,.27,YEL);bx(-20.6,-20.5,13.1,15.3,.24,.27,YEL)
+ for(const [x,z,c,n] of [[-25.2,13.8,JEWEL[1],3],[-23.6,14.5,JEWEL[3],2],[-21.8,13.9,JEWEL[5],3]])for(let j=0;j<n;j++){bx(x-.4,x+.4,z-.3,z+.3,.24+j*.3,.52+j*.3,c);bx(x-.42,x+.42,z-.32,z+.32,.5+j*.3,.55+j*.3,mix(c,'#000',.3))}
+ bx(17.4,18.6,15.3,15.9,.24,1.5,'#c9302c');bx(17.6,18.4,15.2,15.3,.9,1.3,'#ffffff');ctx.put('post',18.6,Y0+.9,15.8,.07,.5,.07,'#c9302c')
+ for(const sx of [-1,1])mirror(sx*31.0,14.2)
+ // pendant globes over the island, in the ceiling group
+ grp('lidB')
+ for(let x=-30;x<=30;x+=6){ctx.beam([x,Y0+3.95,14.2],[x,Y0+3.1,14.2],.012,'#444');ctx.put('seed',x,Y0+3.0,14.2,.2,.2,.2,WARM,0,0,0,true)}
+ grp('shellB')
+ // north lounge row: benches, planters and a water cooler between the lift islands
+ for(const x of [-28,-2,6,21,31])bench(x-1.1,x+1.1,47.3,47.9,WORKS,false)
+ for(const [x,h] of [[-22,1],[-6,2],[13,0],[27,1]]){bx(x-.6,x+.6,48.2,49.0,0,.55,'#6a4c3a');plant(x,Y0+.55,48.6,.6,h)}
+ // plaza: sector compass rose and sign tree at the heart of the Underway
+ const [cx,cz]=[-31.2,35.3]
+ ctx.put('post',cx,Y0+L0+.01,cz,2.2,.02,2.2,'#2a3350');ctx.put('post',cx,Y0+L0+.03,cz,2.05,.02,2.05,CREAM)
+ SECS.forEach((s2,i)=>{
+   const a=i*PI/3
+   ctx.put('box',cx+1.1*cos(a),Y0+L0+.05,cz+1.1*sin(a),1.9,.02,.5,s2.c,0,-a,0)
+   ctx.put('seed',cx+1.95*cos(a),Y0+L0+.05,cz+1.95*sin(a),.2,.03,.2,s2.c)
+ })
+ ctx.put('post',cx,Y0+L0+.07,cz,.45,.03,.45,'#ff5a4d')
+ ctx.beam([cx,Y0,cz],[cx,Y0+3.0,cz],.07,'#2c3446')
+ SECS.forEach((s2,i)=>{
+   const a=i*PI/3-PI/2+.3,fr=F(cx+.2*cos(a),cz+.2*sin(a),['E','N','W','S','E','N'][i]) // arms point roughly outward
+   plate(fr,s2.name,0,2.3+.28*(i%3),.02,1.3,.28,s2.c,mix(s2.c,'#fff',.97),null,true)
+   plate(fr,String(s2.n),-.85,2.3+.28*(i%3),.02,.28,.28,NAVY,s2.c,s2.shape,true)
+ })
+ ctx.put('seed',cx,Y0+3.15,cz,.2,.2,.2,'#ffd9a0',0,0,0,true)
+ // west utilidor: laundry, maintenance and the depot
+ const lf=F(-66.8,31,'S')
+ for(let i=0;i<4;i++)lf.b(-1.6+i*.8,.3,.9+.4*(i%2),.55,.4,.45,mix(JEWEL[i],'#ffffff',.2))
+ lf.cyl(-1.6,.55,.9,.2,.1,'#f4efe0')
+ // costume drying line: sleeves and capes pinned out
+ for(let i=0;i<6;i++){lf.b(-2.2+i*.75,2.6,.35,.5,.9+.2*(i%3),.04,JEWEL[(i*2)%7]);lf.b(-2.2+i*.75,3.1,.35,.5,.04,.05,STEEL)}
+ ctx.beam([-69.6,Y0+3.15,31.3],[-64,Y0+3.15,31.3],.015,'#555')
+ const mf=F(-53.7,31,'S')
+ for(let i=0;i<5;i++){mf.k('post',-3+i*.5+.0,.3+(i%2)*.0,.2,.3,.1,.3,INK);mf.wheel(-3+i*.5,.45,.7,.22,.1,'#2a2f3d')}
+ mf.b(2.9,1.2,.2,.9,.1,.5,'#f2c230');mf.b(2.9,.6,.2,.08,1.2,.08,STEEL)
+ const df=F(-62.7,24,'N')
+ plate(df,'Tugger depot',0,3.3,-.3,4.0,.42,'#232038',WARM,null,true)
+ // a parked tugger and a charging cable
+ tugger(-67.3,18.8,'E',0,'#ffcc33',1);tugger(-62.7,21.6,'E',0,'#39c6cb',2)
+ pipe([-66.0,.2,18.6],[-64.6,.5,18.9],.03,'#6df0a0')
+ // trains on the lanes
+ tugger(-20,9.9,'E',3,'#ffcc33',0);tugger(18,11.2,'W',4,'#39c6cb',1)
+ tugger(-22,52.6,'E',3,'#ffcc33',2);tugger(26,54.0,'W',3,'#ff8063',3)
+ tugger(-60,25.0,'E',2,'#ffcc33',4);tugger(-53,26.2,'W',3,'#39c6cb',5)
+ tugger(-43.1,20,'N',2,'#ff8063',6);tugger(-46.4,47,'S',3,'#ffcc33',7)
+ tugger(12.85,62.5,'N',2,'#ad73db',8)
+ // mirror domes at blind corners
+ for(const [x,z] of [[-37.7,18.15],[-31.8,47.2],[8.2,57.2],[13.8,57.2],[-38.2,40.6],[-47.6,42.4],[-47.7,24.1]])mirror(x,z)
+}
+// ---- Night: LED lines on kerbs, island and walls, so the lanes read in the dark (guide §12) -------------------------
+function night(){
+ grp('nightB')
+ for(const [x0,x1,z0,z1] of CURBS){
+   const S=sec((x0+x1)/2,(z0+z1)/2),long=(x1-x0)>(z1-z0)
+   long?bx(x0,x1,(z0+z1)/2-.03,(z0+z1)/2+.03,.28,.3,S.c,true):bx((x0+x1)/2-.03,(x0+x1)/2+.03,z0,z1,.28,.3,S.c,true)
+ }
+ const [i0,i1,j0,j1]=SOUTH_ISLAND
+ bx(i0,i1,j0-.06,j0,0,.06,'#8fe8ff',true);bx(i0,i1,j1,j1+.06,0,.06,'#8fe8ff',true)
+ for(const [n,fx,s,e] of EDGES){
+   const ax=n==='S'||n==='N',sg=n==='S'||n==='W'?1:-1
+   for(const [a,b,S] of runs(n,fx,s,e)){
+     const p0=fx+sg*.2,p1=fx+sg*.26
+     ax?bx(a,b,Math.min(p0,p1),Math.max(p0,p1),.02,.07,S.c,true):bx(Math.min(p0,p1),Math.max(p0,p1),a,b,.02,.07,S.c,true)
+   }
+ }
+ for(const [kind,x,z,face,w] of PORTALS){const fr=F(x,z,face);fr.b(0,L0+.03,.75,w+.5,.02,.9,'#fff1c0',true)}
+ for(const [cx,cz] of [[-31.2,35.3]])ctx.put('post',cx,Y0+L0+.09,cz,.9,.02,.9,'#ffe2a6',0,0,0,true)
+}
+// The three ground layers in site() are 520 and 300 m boxes that run straight through the Underway at 2.2 to 4 m above its
+// floor, so every ceiling would read as soil. After the batches are built, split each layer around the Underway footprint.
+// (A proper fix belongs in model.mjs site(); the Station slab at y 0 covers this whole hole from above.)
+function carve(){
+ const site=ctx.groups.Site
+ if(!site)return
+ const M=new T.Matrix4(),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),C=new T.Color(),off=new T.Vector3(0,0,0)
+ const big=[]
+ for(const im of site.children){
+   if(!im.isInstancedMesh||im.name!=='box')continue
+   for(let i=0;i<im.count;i++){
+     im.getMatrixAt(i,M);M.decompose(p,q,s)
+     if(s.x<200||s.y>1.3||s.y<.4)continue
+     im.getColorAt(i,C);big.push({im,p:p.clone(),s:s.clone(),c:C.clone()})
+     M.compose(p,q,off);im.setMatrixAt(i,M)
+   }
+   im.instanceMatrix.needsUpdate=true
+ }
+ const [hx0,hx1,hz0,hz1]=[-71,41,-83,1]
+ for(const {im,p:c,s:z,c:col} of big){
+   const x0=c.x-z.x/2,x1=c.x+z.x/2,z0=c.z-z.z/2,z1=c.z+z.z/2,pieces=[]
+   const add=(a,b,e,f)=>{if(b-a>.01&&f-e>.01)pieces.push([(a+b)/2,(e+f)/2,b-a,f-e])}
+   add(x0,hx0,z0,z1);add(hx1,x1,z0,z1);add(hx0,hx1,z0,hz0);add(hx0,hx1,hz1,z1)
+   const m=new T.InstancedMesh(im.geometry,im.material,pieces.length)
+   pieces.forEach(([px,pz,sx,sz],i)=>{M.compose(new T.Vector3(px,c.y,pz),new T.Quaternion(),new T.Vector3(sx,z.y,sz));m.setMatrixAt(i,M);m.setColorAt(i,col)})
+   m.name='box';site.add(m)
+ }
+}
 export default function build(){
+ const fin=ctx.finish
+ ctx.finish=(...a)=>{fin(...a);carve()}
+ walls();lanes();racks();ceilings();for(const q of NICHES)niche(q)
+ for(const p of PORTALS)portal(p)
+ for(const g of GATES)gate(g)
+ props();night()
+ for(const [x,z,face,hx,hz,big] of BOARDS)board(x,z,face,hx,hz,big)
 }
