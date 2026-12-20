@@ -3,7 +3,7 @@
 //   062-068 Stillgrove atrium: glass-roofed High Orchard (A4) with stone shelving, focused downlights, light shafts.
 //   001-061 Mudberry Garden Club tactile letter playground on the Attic plaza beside A4, next to the Ravine Club trail wall.
 //   Salvaged character elements (Pod Guard, Rootlight, Drifting Terrace, Archways), Glowcurl wall ornament,
-//   and the Sunpogo mascot candidate at the Star Post.
+//   and a mascot candidate at the Star Post (Studio 032 character; renamed Scarfling because Sunpogo is now reserved for the drink).
 // Planting layers follow guide §5 (landform, canopy, middle, ground, edge, hero, air), the lighting §12 (base, path, feature,
 // accent, landmark) and the reveals §2 (squeeze at the west threshold, then the atrium opens under the glass).
 import * as T from 'three'
@@ -296,7 +296,8 @@ export default function build(){
  spot([19,Y+5.2,38.6],[19.05,Y+1.3,45.6],70,.65,14,'#ffd9a8')
 
  // =====================================================================================
- // 3. SUNPOGO, a park mascot CANDIDATE (Studio 032, "no final mascot selection yet"). Star Post, north-east corner dais.
+ // 3. SCARFLING, a park mascot CANDIDATE (Studio 032, "no final mascot selection yet"). Star Post, north-east corner dais.
+ //    Renamed from "Sunpogo" (Products 70-72: Sunpogo is reserved for the drink). Same sculpture, working name only.
  //    Teal-blue crescent body, translucent ribbon curls with a pink star, three yellow eyes, coral "o" mouth, coral knit scarf.
  //    Leaves out the perfume bottle (decision: leave the perfume out).
  // =====================================================================================
@@ -321,6 +322,6 @@ export default function build(){
    const st=L(-.78,2.1,.04);for(let k=0;k<2;k++)put('box',...st,.2,.06,.04,'#f2559f',0,ry,k*.785+.4);put('round',...L(.82,1.75,.04),.13,.05,.05,'#ff8a2c',0,ry,0)
    // Candidate placard: a clear sign so nobody reads this as the chosen mascot.
    const pl=L(0,.4,1.35);beam([pl[0],.08,pl[2]],[pl[0],.3,pl[2]],.03,'#2b2160')
-   sign('Mascot candidate',...pl,1.4,.3,'#2b2160',Math.atan2(fx,-fz),'#ffe9a8')
+   sign('Scarfling · candidate',...pl,1.6,.3,'#2b2160',Math.atan2(fx,-fz),'#ffe9a8')
  }
 }

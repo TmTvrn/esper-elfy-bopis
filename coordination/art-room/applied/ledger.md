@@ -1,6 +1,6 @@
 # Art Room ledger
 
-Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 1-149, Vehicles 1-67 and Products 1-58 (274 reviewed rows, checkpoint through Products and Brands 58). Row 275 is a placeholder for Products #59, which has no artwork-table entry and no verdict yet, so it is marked unclear (275 rows in all). The data lives in [ledger.tsv](ledger.tsv); this page summarises it. Source notes: [README](../README.md) and the batch notes linked from it. Nothing here deletes or overwrites artwork. This is documentation only; it is not a claim that anything is implemented.
+Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 1-149, Vehicles 1-67 and Products 1-79 (295 reviewed rows, checkpoint through Products and Brands 79). Products #59 now has an artwork row and a verdict (set aside for possible reuse). The data lives in [ledger.tsv](ledger.tsv); this page summarises it. Source notes: [README](../README.md) and the batch notes linked from it. Nothing here deletes or overwrites artwork. This is documentation only; it is not a claim that anything is implemented.
 
 ## How to read the ledger
 
@@ -20,20 +20,22 @@ Master ledger of Steven's Art Room verdicts for every reviewed position: Studio 
 
 ## Counts by status
 
-| Status | Studio (149) | Vehicles (67) | Products (59) | Total (275) |
+| Status | Studio (149) | Vehicles (67) | Products (79) | Total (295) |
 |---|---:|---:|---:|---:|
-| keep | 47 | 10 | 5 | 62 |
-| keep-preferred | 7 | 9 | 9 | 25 |
-| salvage-element | 10 | 1 | 8 | 19 |
-| rework | 13 | 8 | 10 | 31 |
-| reject | 47 | 15 | 21 | 83 |
-| reference-only | 4 | 6 | 2 | 12 |
-| unclear | 21 | 18 | 4 | 43 |
-| **All** | 149 | 67 | 59 | 275 |
+| keep | 47 | 10 | 10 | 67 |
+| keep-preferred | 7 | 9 | 11 | 27 |
+| salvage-element | 10 | 1 | 10 | 21 |
+| rework | 13 | 8 | 12 | 33 |
+| reject | 47 | 15 | 25 | 87 |
+| reference-only | 4 | 6 | 5 | 15 |
+| unclear | 21 | 18 | 6 | 45 |
+| **All** | 149 | 67 | 79 | 295 |
 
-Of the 43 unclear rows, 39 have no usable spoken verdict (silence, a number only, an unintelligible clip or no artwork row) and 4 carry a recording that conflicts or is ambiguous (Studio #29, #76, #96 and Vehicles #46). The four unclear Products rows are #3 (no verdict), #17 (unintelligible), #46 (no separate verdict) and #59 (no artwork row, no verdict). The checklist below groups them. Status `unclear` is also used for Studio #16 and #18 where a group note names no image.
+Of the 45 unclear rows, 41 have no usable spoken verdict (silence, a number only, an unintelligible clip or a held item) and 4 carry a recording that conflicts or is ambiguous (Studio #29, #76, #96 and Vehicles #46). The six unclear Products rows are #3 (no verdict), #17 (unintelligible), #46 (no separate verdict), #75 and #76 (Veinlight and Sweet Mycelia, on hold) and #78 (no clear logo direction). The checklist below groups them. Status `unclear` is also used for Studio #16 and #18 where a group note names no image.
 
 Products 17-58 was added after the first ledger (Steven's newer calls applied): #22, #26, #32, #37, #43, #48, #49, #51, #52, #56 and #57 are retired; #42 is the preferred Prismmilk; #58 is the main vegetarian burger counter. #40 is recorded as an inferred retirement (its comment sounds like one but is less clear); see the checklist.
+
+Products 59-79 (the newest batch): #59 Six Spoons creature set aside; SipZip is a water bottle line (#60 lineup, #62 logo, #63-64 scenes, #64 styling preferred, #61 skipped); Solarchew is redesigned (#66 retired); Sporesip becomes tiny emissive vials (#68 and #69 retired); Sunpogo is reserved for the drink (#70-72), with the S isolated for graphics (#73) and the alien girl (#74) kept as inspiration for a separate product; Veinlight and Sweet Mycelia are on hold; Taffy Circuit #77 is tentatively preferred over Studio #66 Pixel Pod; #79 is a design reference.
 
 ## Decisions: applied and pending
 
@@ -48,10 +50,15 @@ Products 17-58 was added after the first ledger (Steven's newer calls applied): 
 | Both VEYR models as customer vehicles with hover pads; hover pads carried into Dirt Angel | Vehicles #10-12, Studio #128, Studio #133 / Vehicles #13-15 | parking | Partly applied on `claude/art-parking`: VEYR Scout #10 and #11 parked in the guest lot. Dirt Angel with hover pads documented, not placed (the redesign is not drawn). |
 | Stillgrove glass-roofed atrium with stone shelving and focused downlights | Studio #68 | garden | Applied on `claude/art-garden`. |
 | Mudberry climb-through playground near Ravine Club, with branded product and price signs | Studio #61 | garden | Applied on `claude/art-garden`. |
-| Sunpogo (mascot candidate, colours and scarf reference) | Studio #32 | garden (brief listed products) | Applied as a candidate figure on `claude/art-garden`; not a chosen mascot. |
+| Sunpogo (mascot candidate, colours and scarf reference) | Studio #32 | garden (brief listed products) | Applied as a candidate figure on `claude/art-garden`; not a chosen mascot. Since Products #70-72 reserve Sunpogo for the drink, the pantry2 seat renamed the placard and code comments to Scarfling (working name). |
 | Chromabyte display: alien tuber, package, platform, stock below | Products #7 (Studio #98-99 retired, #6 and #8 retired, Studio #100 salvage as a stand-alone toy) | products | Applied on `claude/art-products`: platform in Pantry Row. |
 | Ghost Cream #14 in the snack-area freezer | Products #14 | products | Applied on `claude/art-products`: freezer in Pantry Row. |
 | One small food court near the cafe and restaurant for every food and drink product (Pantry Row) | Steven's food direction; Products #2, #4, #7, #9, #12-14, #16, #21, #25, #29-31, #33-36, #42, #44-45, #50, #53-55 | products | Applied on `claude/art-products`: Pantry Row, level 1, x -26.2 to -17.7, z 12.4 to 16.6, north of the Sky Canteen. Coolers (Bloom Tonic, Fireroot, Cap Fizz, Moonmilk, Petalwhip), Prismmilk endcap (#42, two columns of four), snack gondola (Licoria beside Chromabyte, Embercup, Bluebellion and Citralore jars), cookie, mint and pantry bay. |
+| SipZip water bottles restyled toward #64 (capsule bottles, slanted clear tape, #62 logo), two towers | Products #60, #62-64 (#61 skipped) | pantry2 | Applied on `claude/art-pantry2`: towers at (34.8, 35.85) beside the Canyon Daypack (level 2) and (-17.05, 15.35) at Pantry Row's east end. See [pantry2.md](pantry2.md). |
+| Solarchew: sugar cubes with green gel centres, starry eyes, bitten cube on the pack, redesigned sun and pouch | Products #65 (#66 retired) | pantry2 | Applied on `claude/art-pantry2`: in the cookie bay beside Quantum Cookies, Pantry Row. |
+| Sporesip as tiny glowing vials with the mushroom cloud on each | Products #67 (#68, #69 retired) | pantry2 | Applied on `claude/art-pantry2`: vial rack in the new Pantry Row drinks bay. |
+| Sunpogo reserved for the drink, #71 logo, three can colourways with fruit and a green gradient | Products #70-72 | pantry2 | Applied on `claude/art-pantry2`: cooler section in the Pantry Row drinks bay. The garden seat's "Sunpogo mascot candidate" was renamed Scarfling (a working name, same sculpture). |
+| Set aside, graphic or hold, no placement | Products #59, #73, #74, #75-76, #77, #78, #79 | pantry2 (ledger only) | Recorded in the ledger only. |
 | Vegetarian burger place, main counter, with Jelly Milk and Melt House side by side | Products #58, #18-20, #23-24 (Studio #27-28, #84-85); #57 retired | burger | Pending. The products seat removed its Melt House counter, Jelly Milk cart and sandwich board and handed positions to the burger seat; `art-burger.mjs` is empty on the scaffold and no burger branch had been pushed at the time of writing. |
 | Plume Shard #38 kept; more small pins in its language near the Calyx jewelry | Products #38 (#39, #41 retired; #40 flagged) | jewelry | Applied on `claude/art-jewelry`: pin spinner with a #38 hero card beside the Calyx release glass, Vinyl Vault, level 1. See [jewelry.md](jewelry.md). |
 
@@ -70,7 +77,7 @@ Answer in a line each. Tick when answered.
 - [ ] **Names that disagree.** Pixel Pod or Taffy Circuit (Studio #66)? Rock Drop or Pop-Ops (Studio #137)? Gritvow Plate or SweepVolt for the equipment (Studio #89, Vehicles #34)?
 - [x] **Melt House replacement (Studio #84).** Answered by Products #23 (logo approved as is) and #24 (keep the splash art, palette and graphic design, adapt to a vertical menu). No new question.
 - [ ] **Confirm the refinements** where an earlier "keep" lost to a later comparison: Turbo Puff (retire #1, keep #2), Clickle (follow #58, keep the cardboard-base packaging idea from #138), Arc Forge (follow #18).
-- [ ] **Sunpogo (Studio #31, #32).** Is the portrait the only mascot candidate, or do the cooler cans (no verdict) stay in the set?
+- [ ] **Sunpogo (Studio #31, #32).** Products #70-72 reserve Sunpogo for the drink, so the Studio #32 character no longer carries that name (placed as Scarfling for now). Does the character stay a mascot candidate under a new name, or retire? Do the cooler cans (Studio #31) now belong to the drink line?
 
 ### Ambiguous recordings
 
@@ -92,7 +99,11 @@ Answer in a line each. Tick when answered.
 - [ ] Products #40 Plume Shard Open: the comment sounds like a retirement but is less clear. The ledger records it as an inferred retire. Confirm, or keep it as the open-fan reference.
 - [ ] Products #46 Quantum Cookies (project print): no separate verdict. Follow #44 and #45, or retire?
 - [ ] Products #50 vs Studio #91 (Red Mill tin): which container wins? #50's lid may make it the stronger one.
-- [ ] Products #59: no artwork row and no Bluebellion verdict. Is there an image to add to the table?
+- [x] Products #59: answered. The artwork row is the Six Spoons creature (file `sipfruit.png`), set aside for possible reuse; the Bluebellion jam decision is unchanged.
+- [ ] Products #75-76 Veinlight and Sweet Mycelia: held. Is there a use, or retire?
+- [ ] Products #77 Taffy Circuit vs Studio #66 Pixel Pod: tentatively #77. Confirm, and answer the Pixel Pod / Taffy Circuit name question above.
+- [ ] Products #78 Taffy Circuit logo: no direction. What should change?
+- [ ] Products #74 alien girl: a new name and a product other than perfume are still to be found.
 - [ ] Vegetarian burger place (Products #58): the new name and logo are still to be found. Confirm the alien-girl smiley sticker direction once drawn.
 
 ### No recording (silence; the choice stays open)
@@ -106,7 +117,7 @@ Answer in a line each. Tick when answered.
 - **One small food court.** Every food and drink product clusters as a small food court near the cafe and restaurant (the products seat): bottled beverages, snacks (the tricolor Chromabyte crisps, Licoria, Mintkind, Quantum Cookies), the Icespore machine, Ghost Cream, Prismmilk, Moonmilk, Cap Fizz and the rest sit near each other. It is like a food court, only smaller.
 - **Jelly Milk and Melt House belong to the vegetarian burger place.** The Jelly Milk products and the Melt House ice cream are part of the burger place, side by side (the burger seat). #58 is its main counter.
 - **Bluebellion and Citralore are food-court products, not menu items.** They are packaged products near the cafe, beside each other as separate brands (Products #4 and #9), not cafe menu entries.
-- Applies to Products #2, #4, #7, #9, #12-14, #16, #21, #25, #29-31, #33-36, #42, #44-45, #50, #53-55 (food court) and #18-20, #23-24, #57-58 (burger place).
+- Applies to Products #2, #4, #7, #9, #12-14, #16, #21, #25, #29-31, #33-36, #42, #44-45, #50, #53-55, #65, #67, #70-72 (food court; SipZip water bottles #60-64 stand beside outdoor gear and at the east end of the court) and #18-20, #23-24, #57-58 (burger place).
 
 ## Character and branding choices for the next art pass
 
