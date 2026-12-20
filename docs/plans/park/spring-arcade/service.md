@@ -106,6 +106,27 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 | 50 / 300 / 4 | 72 | 0 | 0/0/0 | 123/123/123 |
 | 50 / 480 / 4 | 72 | 12 | 0/0/0 | 443/763/763 |
 
+### Cargo interlock with late trains
+
+| Grant rule / trains | Requests | Cycles inside lock | Wait |
+| --- | --- | --- | --- |
+| timetable / on time | 30 | 0 | 62/149/215 |
+| timetable / 30% late | 30 | 10 | 62/149/215 |
+| timetable / 30% late + 240 s stall | 30 | 14 | 62/149/215 |
+| timetable / on time + 300 s position loss | 30 | 0 | 62/149/215 |
+| event / on time | 30 | 0 | 62/149/215 |
+| event / 30% late | 30 | 0 | 62/149/154 |
+| event / 30% late + 240 s stall | 30 | 0 | 127/330/403 |
+| event / on time + 300 s position loss | 30 | 0 | 167/475/541 |
+
+### West service spine
+
+| Runner / stock trips per hour | Passes | Head-on meetings | Wait |
+| --- | --- | --- | --- |
+| 24 / 12 | 72 | 26 | 6/27/31 |
+| 24 / 24 | 96 | 39 | 7/28/31 |
+| 72 / 24 | 192 | 104 | 10/30/31 |
+
 <!-- replay -->
 
 ## How to read the lift test
@@ -118,6 +139,13 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 - Nominal pace is 0.9 m/s. Allow 12 m from each show to its bank and 30/57/66/80 m from W/E/N/Grin to checkout. Use 35 s on the short stair plus 80 m to tills. A change of court adds a 48 m allowance. These are approach budgets for the massing, subject to routing with walls, companions and counterflow. Timed dispatch holds visitors at source until they can reach the landing ten seconds early. Peak held counts are simultaneous parties still at the show. Each bank has two waiting cells per level. Projected arrivals assume calls are kept. Rebook missed calls and pause admissions if a safe wait is unavailable. Keep emergency releases immediate.
 - **Failure action.** A single west or Grin car out still fits the landing allowance with timing. Losing just one west car gives late audiences in 23 of 30 ordinary demand patterns. Use the limited programme even then. Closing the west bank and its approach sends west calls another 45 m toward north and slows walking to 0.7 m/s as a reduced-motion sensitivity. The full programme fails. Halve show frequency and prebook upper trips so one party transfers from each RAIL arrival in this test. Keep the 120 ordinary trips and protect accessible calls. With both west cars down, this still misses seating time in five of 30 runs. Call incoming audiences nine minutes before release in this case. The early test has zero late runs across the same patterns. Delay new reservations or throttle entry instead of directing anyone to stairs. A second stress combines 35 s legs, surge and one Grin car off. Suspend that programme.
 - The family starts inside the door at 0.7 m/s, walks 45 m via Pond, spends three minutes there, requests Loop, takes 55 m plus three minutes for the bright bypass and a stop, rides to Attic, spends 38 m and four minutes browsing and returns to pay. This partial visit excludes parking, full meals and extended play. The first ten minutes include the lift up, the first stocker return and multiple curbside handoffs. The clock continues through payment.
+
+## Late trains and the west spine
+
+Claude's operations pass (blockout review, ops-light seat) replayed two risks the colour study left as prose.
+
+- **Grant cargo cycles from the train, never from the clock.** The `grant()` rule in [envelope.py](envelope.py) reads the timetable. It passes on time, but when 30% of departures run 5–90 s late it starts **10 of 30** cycles while a train is inside the 6 m buffer, and 14 with one 240 s stall. With lost train position it keeps granting blind. The event rule starts a 45 s cycle only after positive clearance of the last train, and only if the cycle ends before the departed train reaches the buffer. It produced no cycle inside the lock in any case. Because the lock closes 68.5 s after departure, a cycle that starts before the train leaves RAIL always finishes first, so the rule never needs to hold a train. The cost is waiting: the p95 rises to 330 s with a stall and 475 s after five minutes without position. Queue cargo, never the train. Keep envelope.py's assertion as the scheduled-case check and treat this table as the operating rule.
+- **The DUG–OPS strip takes one cart.** The swept route in `check_layout()` is 1.8 m wide and 31 m long. With 24 runner and 12 stock round trips an hour, 26 of 72 passes meet a cart coming the other way. At the 72/h curbside surge, 104 of 192 passes do. Each meeting costs up to 31 s of reversing or waiting, and a loaded trolley cannot back out safely. Widen the strip to 3.6 m, add a passing bay at its corner (−58, 42), or run it one way with the return through CRW0. The Grin rear crossover (BACK, 4 m clear) can pass two carts and is not the limit, but keep performer escorts off it during the dock's waste runs.
 
 ## Checkout and dispatch
 
