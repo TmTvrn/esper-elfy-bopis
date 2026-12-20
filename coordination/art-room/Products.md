@@ -83,3 +83,30 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 77 | [Pixel rhythm pod](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png>) | Astra |  |
 | 78 | [Taffy Circuit Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-logo.png>) | Astra |  |
 | 79 | [Taffy Circuit Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-scene.png>) | Astra |  |
+| 80 | [Thrum · nectar](<../../art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png>) | Astra |  |
+| 81 | [Thrum · nectar](<../../art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-pantry.png>) | Astra |  |
+| 82 | [Thrum Nectar](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/thrum/thrum-nectar.png>) | Astra |  |
+| 83 | [Void Snacks Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/void-snacks/void-snacks-logo.png>) | Astra |  |
+| 84 | [Void Snacks Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/void-snacks/void-snacks-scene.png>) | Astra |  |
+| 85 | [Zoomchews · spiral sours](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zoomchews-nectar.png>) | Astra |  |
+| 86 | [Zoomchews Mouth](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomchews/zoomchews-mouth.png>) | Astra |  |
+| 87 | [Zoomchews Wrapper](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomchews/zoomchews-wrapper.png>) | Astra |  |
+| 88 | [Fold-out shelter](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg>) | Neon |  |
+| 89 | [Arrowhead Ranch Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arrowhead-ranch/arrowhead-ranch-scene.png>) | Astra |  |
+| 90 | [Flipstone camp kitchen](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png>) | Astra |  |
+| 91 | [Buck Wild Logo Coffee Jar](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-coffee-jar.png>) | Astra |  |
+| 92 | [Buck Wild Logo Loaf](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-loaf.png>) | Astra |  |
+| 93 | [Buck Wild Logo Skillet](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-skillet.png>) | Astra |  |
+| 94 | [Buck Wild Logo Spoon](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/buck-wild/buck-wild-logo-spoon.png>) | Astra |  |
+| 95 | [Map flask and mug](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg>) | Neon |  |
+| 96 | [Campoodle Outdoors Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-logo.png>) | Astra |  |
+| 97 | [Campoodle Outdoors Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-scene.png>) | Astra |  |
+| 98 | [Rootlight](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg>) | Neon |  |
+| 99 | [Earth Love Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/earth-love/earth-love-logo.png>) | Astra |  |
+| 100 | [Stillgrove · Lantern Terrace](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png>) | Astra |  |
+| 101 | [Elk And Bear Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/elk-and-bear/elk-and-bear-logo.png>) | Astra |  |
+| 102 | [Glowcurl · wall puzzle](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg>) | Neon |  |
+| 103 | [Fern Spiral Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fern-spiral/fern-spiral-logo.png>) | Astra |  |
+| 104 | [Vitreel pocket guide](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png>) | Astra |  |
+| 105 | [Field Office Press Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-logo.png>) | Astra |  |
+| 106 | [Field Office Press Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-scene.png>) | Astra |  |
