@@ -3,15 +3,19 @@
 //
 //  OPAL ATELIER (A1, level 2, floor y 12.08, x 26..40, z 23..35). The room opens to the south, so every display faces south.
 //    Charm row (z 31.3, faces south, between the knit-rail island z 28.55..29.45 and the north charm run z 34.05):
-//      Charmstorm Studio (#37) x 28.0..31.4  |  Static Bloom dial (#39) x 32.0..34.2  |  blinkcase bag and charms (#40) x 34.8..37.0
+//      Charmstorm Studio (#37) x 27.55..30.95  |  blinkcase bag and charms (#40) x 31.3..33.5  |  Static Bloom dial (#39) x 33.75..35.95
+//      (atelier seat: Static Bloom, the ear cuffs, now ends the row beside the jewelry court; the Calyx Orbit dais starts at x 36.1)
 //    Scent row (z 25.5, faces south, 1.9 m behind the frontage, 1.6 m from the east run at x 38.8):
-//      Chrome Fang (#43) x 27.0..28.8 | Bad Apple (#44) x 29.1..30.9 | Odd Orchid pair (#123) x 31.2..33.0 | Velvet Chainsaw (#48) x 33.3..35.3 | Velvet Comet (#41) x 35.6..37.4
+//      Chrome Fang (#43) x 27.0..28.8 | Odd Orchid pair (#123) x 29.1..30.9 | Velvet Chainsaw (#48) x 31.2..33.2 | Velvet Comet (#41) x 33.5..35.3
+//      (atelier seat: Bad Apple left the scent row for the frontage accessory corner, so the three right-hand pieces slid one slot west)
 //      The two velvet cases are neighbours on purpose: Steven asked to explore the Chainsaw case alongside the earlier purse.
-//    Bohemian Blends lettering (#79): a two-faced hanging plate over the knit-rail island, centre (33, 29).
+//    Bohemian Blends lettering (#79): a two-faced hanging plate over the knit-rail island, centre (33, 29), with the #207 hang tag under it (atelier seat).
+//    Basement UFO saucer jacket form (#201-203): plinth against the west end of the knit-rail island, centre (27.95, 29.0).
+//    Bad Apple accessories (#44, #198-200): frontage corner, centre (36.5, 24.2), x 35.5..37.5, z 23.7..24.7. Blinkcase gel-phone platform (#204-206) is on the blinkcase plinth.
 //  GOO SLUICE (S3, level 0, x -40..-28, z 18..42): Mondomold feature island in the north nook, centre (-30.4, 36.2).
 //  GRIN THEATRE (L1): Split Grins Glow Fangs mascot logo on the entrance header block above the name sign, centre (-30, 59.7).
 // Aisles: both Opal Atelier rows leave at least 1.2 m to the island, the north run and the east run (1.4 m to the east run at the scent row); the west end of the charm
-// row keeps a 2.0 m gap and the east end 3.0 m, so shoppers can still reach the north run.
+// row keeps a 1.5 m gap and the east end meets the jewelry court, so shoppers can still reach the north run.
 // Not placed on purpose: Rare Candy Spark Twist (#52) is a snack/drink product and belongs in Pantry Row (see applied/curio.md).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
@@ -154,6 +158,38 @@ function mondoWord(a,cw,ch){
  let x=(cw-tot*k)/2
  ;[...word].forEach((c,i)=>{a.strokeStyle='#ffffff';a.lineWidth=ch*.07;a.strokeText(c,x,ch*.52);a.fillStyle=cols[i];a.fillText(c,x,ch*.52);x+=w[i]*k})
 }
+// #203 BASEMENT UFO: lime bubble script over chunky purple capitals with a silver edge.
+function basementUfo(a,cw,ch){
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ a.font=`italic 900 ${ch*.46}px ${FONT}`
+ a.strokeStyle='#0b3a1e';a.lineWidth=ch*.07;a.strokeText('Basement',cw/2,ch*.27,cw*.92)
+ const g=a.createLinearGradient(0,ch*.05,0,ch*.5);g.addColorStop(0,'#e8ff5a');g.addColorStop(1,'#8be020')
+ a.fillStyle=g;a.fillText('Basement',cw/2,ch*.27,cw*.92)
+ a.font=`900 ${ch*.5}px ${FONT}`
+ a.strokeStyle='#d2d9df';a.lineWidth=ch*.08;a.strokeText('UFO',cw/2,ch*.74)
+ const g2=a.createLinearGradient(0,ch*.5,0,ch*.98);g2.addColorStop(0,'#9a5cf0');g2.addColorStop(1,'#5a2ab0')
+ a.fillStyle=g2;a.fillText('UFO',cw/2,ch*.74)
+}
+// #206 blinkcase: bubble "pop" in a rainbow run, and a tall "joy".
+function popWord(a,cw,ch){
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${ch*.9}px ${FONT}`
+ a.strokeStyle='#ffffff';a.lineWidth=ch*.1;a.strokeText('pop',cw/2,ch*.54)
+ const g=a.createLinearGradient(0,0,cw,0);g.addColorStop(0,'#ff6ac8');g.addColorStop(.4,'#ffd24a');g.addColorStop(.7,'#6ae0ff');g.addColorStop(1,'#b78cff')
+ a.fillStyle=g;a.fillText('pop',cw/2,ch*.54)
+}
+function joyWord(a,cw,ch){
+ a.save();a.translate(cw/2,ch/2);a.rotate(-Math.PI/2);a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${cw*.8}px ${FONT}`
+ a.strokeStyle='#e6e0ff';a.lineWidth=cw*.07;a.strokeText('joy',0,0)
+ const g=a.createLinearGradient(-ch/2,0,ch/2,0);g.addColorStop(0,'#b78cff');g.addColorStop(.5,'#ff8ad6');g.addColorStop(1,'#7ad6ff')
+ a.fillStyle=g;a.fillText('joy',0,0);a.restore()
+}
+// #207 Bohemian Blends tag: a purple-to-gold spiral on the orange tag (the tag's printed spiral only; the wordmark is #79's plate).
+function bohemianSpiral(a,cw,ch){
+ const g=a.createLinearGradient(0,0,cw,ch);g.addColorStop(0,'#7a3fb8');g.addColorStop(1,'#e8c23a')
+ a.strokeStyle=g;a.lineWidth=cw*.045;a.lineCap='round';a.beginPath()
+ for(let t=0;t<=6.2*Math.PI;t+=.05){const r=cw*.03+t*cw*.0145,x=cw/2+Math.cos(t)*r,y=ch/2+Math.sin(t)*r;t?a.lineTo(x,y):a.moveTo(x,y)}
+ a.stroke()
+}
 function nameWord(str,fg){return (a,cw,ch)=>{a.font=`900 ${ch*.7}px ${FONT}`;a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.fillText(str,cw/2,ch*.54,cw*.94)}}
 
 export default function build(){
@@ -203,7 +239,7 @@ export default function build(){
 
  // ---- #37 Charmstorm Studio (keep): the whole board is the display. Lanes of teal in a purple tray, lettered charms on a cord.
  {
-  const f=frame(29.7,FY,31.3,SOUTH)
+  const f=frame(29.25,FY,31.3,SOUTH)
   ped(f,3.4,1.1,'#4a1f7a','#ff4fb0','Charmstorm Studio')
   f.box(0,1.55,-.32,3.4,2.1,.14,'#5a2a90')                                       // purple tray board
   for(const [h,w,hh] of [[2.12,3.1,.74],[1.52,2.0,.5],[.93,3.1,.6]])f.box(0,h,-.24,w,hh,.04,'#18b4b2')   // three teal lanes
@@ -229,7 +265,7 @@ export default function build(){
 
  // ---- #39 Static Bloom (salvage-element: the dial or earring idea only). A lit four-petal bloom dial, and two ear-cuff dials on navy horns.
  {
-  const f=frame(33.1,FY,31.3,SOUTH)
+  const f=frame(34.85,FY,31.3,SOUTH)
   ped(f,2.2,1.1,'#14264d','#c8ff2a','Static Bloom')
   f.ball(0,.52,0,1.0,.24,.52,'#1a2f63',false,'dome')                              // knit mound
   const dial=(u,h,v,r)=>{
@@ -253,7 +289,7 @@ export default function build(){
 
  // ---- #40 blinkcase (salvage-element: the soft bag and the charms only; no wordmark). Holographic puffy bag and oval acrylic charms.
  {
-  const f=frame(35.9,FY,31.3,SOUTH)
+  const f=frame(32.4,FY,31.3,SOUTH)
   ped(f,2.2,1.1,'#1c1250','#b78cff','blinkcase')
   f.box(0,1.6,-.45,2.2,2.3,.06,'#2a1a7a')                                       // indigo backdrop
   for(let i=0;i<5;i++)f.box(-.8+i*.4,.62,-.4,.34,.07,.04,['#ff7ad0','#ffd24a','#6ae0ff','#b78cff','#8dffb0'][i],0,true)
@@ -278,6 +314,23 @@ export default function build(){
   // three small round charms on a rail
   f.rod(-.28,2.3,-.2,.012,1.0,'#d2d9df')
   ;[[-.6,'#6ae0ff'],[-.28,'#ff7ad0'],[.04,'#ffd24a']].forEach(([u,c])=>{f.col(u,2.06,-.2,.008,.24,'#d2d9df');f.ball(u,1.96,-.2,.1,.1,.03,c);f.ball(u,1.96,-.17,.06,.06,.03,'#f0e6ff')})
+  // atelier seat (#204-206): a small gel-phone platform after the style of #206. A round iridescent stage on the plinth with three puffy gel-covered
+  // phones (pink heart, lavender bubbles, lime star), a rainbow "pop" bubble on the backdrop, a tall "joy" at the left edge and the lime gel
+  // puddle at the lower right. The oval planet charm above stays #204 / Studio #40; #205 (the logo) stays reference.
+  f.part('post',.5,.63,.26,.4,.1,.4,'#c6b2ff')
+  f.part('post',.5,.69,.26,.37,.03,.37,'#e8f0ff')
+  f.ring(.5,.68,.26,.37,3,'#9ee8ff',true,PI/2,0)
+  f.ring(.5,.72,.26,.37,3,'#ffb3ec',false,PI/2,0)
+  ;[[.34,'#ff9ac4',.2,'#ff5f9e'],[.5,'#b9a0ff',.0,'#9a7af0'],[.66,'#c8ff6a',-.2,'#8fd62a']].forEach(([u,c,lean,k])=>{
+   f.box(u,.88,.22,.1,.3,.04,'#2a1a5a',lean)                                     // the phone
+   f.ball(u,.88,.255,.062,.17,.03,c,false,'round',lean)                           // puffy gel cover
+   f.ball(u-.02,.96,.275,.02,.02,.015,k)
+   f.ball(u,.85,.275,.03,.03,.015,'#ffffff',true,'seed')                          // heart / bubble / star glint
+  })
+  f.ball(.9,.62,.38,.12,.02,.09,'#9be82a',false,'seed')                           // green gel puddle, lower right
+  f.ball(.86,.64,.4,.04,.03,.03,'#c8ff6a')
+  f.plate('pop',360,160,popWord,.5,1.2,-.38,.8,.34)
+  f.plate('joy',160,420,joyWord,-1.02,1.5,-.4,.3,.8)
  }
 
  // ======================================================================================================================
@@ -301,34 +354,50 @@ export default function build(){
   f.ball(0,2.3,.17,.035,.035,.03,'#0b0b12')
  }
 
- // ---- #44 Bad Apple (rework): keep the purple and the spooky eyes, swap the apple for a simple invented fruit.
- //      The fruit here is a squat three-lobed "gloombulb" in glossy magenta with a lime ring orbiting it. No bite, no plaster, no apple.
+ // ---- #44 / #198-200 Bad Apple (atelier seat: no longer a perfume). Steven asked for a product other than perfume, so the line is now
+ //      dark-pop accessories: a bitten "gloombulb" hero fruit, pendant necklaces, hair clips and striped arm warmers. The fruit is an invented
+ //      three-lobed gloombulb in purple (lower lobes) and green (upper lobes) with the bite, the plaster and a lime drip kept from #198;
+ //      the alien girl in the arch is a PLACEHOLDER panel until the GPT Image face rework (#198) arrives. #199 and #200 stay reference.
+ //      Corner of the frontage, centre (36.5, 24.2), 2.0 x 1.0 m, facing south.
  {
-  const f=frame(30.0,FY,25.5,SOUTH)
-  ped(f,1.8,1.2,'#1c1226','#c8ff2a','Bad Apple')
-  f.ball(0,1.05,0,.46,.5,.4,'#a31d78')                                           // three overlapping lobes
-  f.ball(-.33,.98,.02,.36,.43,.34,'#8f1a6c')
-  f.ball(.33,.98,.02,.36,.43,.34,'#8f1a6c')
-  f.ball(-.18,1.2,.34,.1,.14,.03,'#f2a6dc')                                       // gloss
-  f.plate('badapple',420,230,nameWord('Bad Apple','#ffffff'),0,.96,.43,.78,.38)
-  f.col(0,1.5,0,.3,.1,'#16101e')
-  for(let k=-3;k<=3;k++)f.box(k*.082,1.55,.3,.05,.1,.03,k%2?'#16101e':'#ff3fa8')   // hazard collar
-  f.ball(0,1.72,.04,.34,.22,.3,'#0c0614',false,'dome')                            // dark mouth
-  for(const s of [-1,1])f.ball(s*.1,1.72,.16,.035,.1,.02,'#ffd21a',true,'seed',-s*.4)   // spooky eyes
-  f.ball(.34,1.62,0,.2,.14,.26,'#7c3fe0',false,'stone')                           // purple gem cap, hinged open
-  f.ball(-.12,1.98,0,.42,.26,.36,'#8a4df0',false,'stone',.5)
-  f.box(.28,1.7,.04,.08,.1,.08,'#d9a63a')                                         // brass hinge
-  f.ball(.55,2.05,0,.3,.07,.14,'#9be82a',false,'seed',.5)                         // lime leaf
-  f.col(.5,1.78,0,.015,.22,'#d9a63a')
-  f.disc(.62,1.9,.05,.1,.04,'#d9a63a')
-  f.ring(0,1.25,0,.86,2.4,'#c8ff2a',true,1.32,.22)                                 // lime orbit
+  const f=frame(36.5,FY,24.2,SOUTH)
+  ped(f,2.0,1.0,'#1c1226','#c8ff2a','Bad Apple')
+  const PU='#8a2fd0',PU2='#6e22b0',GR='#8ad82a',GR2='#6cb81e',FU=-.55,FH=1.06
+  f.ball(FU,FH-.1,0,.3,.26,.26,PU);f.ball(FU-.2,FH-.12,.02,.22,.24,.22,PU2);f.ball(FU+.2,FH-.12,.02,.22,.24,.22,PU2)      // lower lobes, purple
+  f.ball(FU,FH+.16,0,.28,.2,.24,GR);f.ball(FU-.17,FH+.14,.02,.2,.19,.2,GR2);f.ball(FU+.17,FH+.14,.02,.2,.19,.2,GR2)         // upper lobes, green
+  f.ball(FU-.1,FH+.22,.2,.07,.09,.03,'#e9ffb0')                                      // gloss
+  f.ball(FU+.3,FH+.02,.1,.12,.17,.13,'#25102f')                                       // the bite: a dark scalloped cavity
+  for(const [du,dh] of [[.2,.19],[.3,.2],[.4,.14],[.43,.04],[.41,-.07],[.33,-.14]])f.ball(FU+du,FH+dh-.02,.14,.04,.04,.04,'#f3e9d2')   // tooth marks
+  f.box(FU-.18,FH-.12,.24,.16,.05,.02,'#f2c49a',.6);f.box(FU-.18,FH-.12,.245,.16,.05,.02,'#f2c49a',-.6)   // plaster
+  f.ball(FU+.38,FH-.26,.1,.03,.07,.03,'#b6ff3a',true)                                // lime drip
+  f.col(FU,FH+.32,0,.014,.2,'#d9a63a');f.ball(FU+.14,FH+.54,0,.14,.04,.08,'#9be82a',false,'seed',.5)   // stem and leaf
+  f.ring(FU,FH+.04,0,.62,2.2,'#c8ff2a',true,1.32,.22)                                // lime orbit, as the reworked fruit had
+  f.plate('badapple',420,230,nameWord('Bad Apple','#ffffff'),FU,.72,.3,.6,.3)
+  // arch panel: PLACEHOLDER for the alien girl (a crystal-shard head and two glowing slit eyes), cream frame, dark glass
+  const AU=.12
+  f.box(AU,1.3,-.1,.76,1.5,.05,'#f3e9d2');f.part('half',AU,2.05,-.1,.76,.4,.05,'#f3e9d2')
+  f.box(AU,1.3,-.07,.66,1.48,.03,'#1a1020');f.part('half',AU,2.04,-.07,.66,.34,.03,'#1a1020')
+  f.ball(AU,1.58,-.03,.2,.24,.05,'#b98a4a',false,'stone');f.ball(AU-.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone');f.ball(AU+.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone')
+  for(const s of [-1,1])f.ball(AU+s*.07,1.56,.01,.03,.012,.01,'#ffd21a',true)
+  f.box(AU,1.22,-.02,.5,.4,.03,'#3a2a44');f.box(AU-.16,1.22,0,.1,.38,.02,'#7a3a5a');f.box(AU+.0,1.22,0,.1,.38,.02,'#2a1a30');f.box(AU+.16,1.22,0,.1,.38,.02,'#7a3a5a')   // striped top
+  f.label('(face pending)',AU,.78,-.04,.6,.14,'#1a1020','#ffd98a')
+  // pendant stand: three bitten-fruit pendants on chains
+  f.col(.84,.5,-.05,.016,1.5,'#d9a63a');f.box(.8,1.98,-.05,.36,.03,.03,'#d9a63a')
+  for(const [u,L] of [[.68,.62],[.8,.8],[.92,.62]]){
+   f.box(u,1.98-L/2,-.05,.006,L,.006,'#d2d9df')
+   f.ball(u,1.98-L-.04,-.05,.045,.05,.03,PU);f.ball(u,1.98-L+.01,-.05,.035,.025,.025,GR)
+  }
+  // on the plinth: hair clips and striped arm warmers
+  for(const [u,c] of [[.2,'#c8ff2a'],[.34,'#8a2fd0'],[.48,'#ff3fa8']]){f.box(u,.64,.32,.11,.025,.04,'#d2d9df',.3);f.ball(u,.66,.34,.03,.03,.02,c,true)}
+  for(let k=0;k<6;k++)f.rod(.56+k*.045,.6,.3,.04,.045,k%2?'#16101e':'#b85a8a')
+  for(let k=0;k<6;k++)f.rod(.56+k*.045,.6,.18,.04,.045,k%2?'#16101e':'#b85a8a')
  }
 
  // ---- #123 Odd Orchid (keep the two characters; #124 logo and #125 scene stay reference only; name and logo are pending a GPT Image rethink).
  //      Two original alien friends in knits on one plinth between Bad Apple and Velvet Chainsaw: a tall teal one in a pink and lime stripe
  //      jumper with long braids and looped antennae, and a lilac one in a blue collared jumper with a heart cut-out and a faceted bubble helm.
  {
-  const f=frame(32.1,FY,25.5,SOUTH)
+  const f=frame(30.0,FY,25.5,SOUTH)
   ped(f,1.8,1.2,'#5a2a5e','#ffd21a','(new name)')
   const H=.56
   // teal friend
@@ -367,7 +436,7 @@ export default function build(){
 
  // ---- #48 Velvet Chainsaw (keep): black velvet case with a fuzzy pink lid and a drawer of three scent minis, heart pull.
  {
-  const f=frame(34.3,FY,25.5,SOUTH)
+  const f=frame(32.2,FY,25.5,SOUTH)
   ped(f,2.0,1.2,'#17101a','#ff2f8a','Velvet Chainsaw')
   f.box(0,.65,0,1.85,.3,.9,'#120c14')
   f.box(0,.81,0,1.68,.02,.72,'#7a1038')                                          // maroon velvet tray
@@ -393,7 +462,7 @@ export default function build(){
 
  // ---- #41 Velvet Comet (keep): quilted royal-blue oval pouch, gold zip, pink cord with a rose-glass bead and a comet wing, tag.
  {
-  const f=frame(36.5,FY,25.5,SOUTH)
+  const f=frame(34.4,FY,25.5,SOUTH)
   ped(f,1.8,1.2,'#4a0f33','#ff5a8a','Velvet Comet')
   f.box(0,1.3,-.45,1.8,1.6,.08,'#5b1040')                                        // plum velvet drape
   f.plate('comet',900,360,comet,0,2.22,-.38,1.7,.68)
@@ -422,6 +491,53 @@ export default function build(){
    f.box(0,3.7,0,4.0,1.2,.1,'#14061a')
    f.plate('bohemian',1200,380,bohemian,0,3.7,v,3.92,1.12)
   }
+ }
+
+ // ---- #207 Bohemian Blends tag (atelier seat): the printed hang tag grouped with the #79 lettering plate. An orange-to-magenta tag with the purple and gold
+ //      spiral, brass eyelet and two cords, hung under the plate on its centre line at (33, 29), facing both aisles. #208 is retired.
+ for(const [th,v] of [[SOUTH,.07],[NORTH,.07]]){
+  const f=frame(33,FY,29,th)
+  const TH=FY+2.4
+  f.box(0,2.4,.02,.8,1.1,.03,'#ff6a1a');f.box(0,2.12,.02,.8,.55,.031,'#e8307a');f.box(0,2.62,.02,.8,.35,.031,'#ff8a1a')
+  for(const s of [-1,1])f.box(s*.36,2.9,.02,.12,.12,.032,'#14061a',s*.78)
+  f.plate('bohspiral',360,360,bohemianSpiral,0,2.34,.045,.56,.56)
+  f.ring(0,2.88,.04,.05,2,'#d9a63a')
+  for(const s of [-1,1])f.box(s*.05,3.06,.02,.01,.38,.01,'#d9a63a',s*.12)       // cords up to the plate
+ }
+
+ // ---- #201-203 Basement UFO saucer jacket (atelier seat). Placement-schedule says Dress Circle knit rail (A1/I), so the hero form stands against the
+ //      west end of the knit-rail island, facing south, centre (27.95, 29.0), plinth R 0.55 (x 27.4..28.5). It is a sell-through jacket on a form in the
+ //      Sip alien's species: slim teal gel body, long neck, a small bulb head with five magenta eyes, a purple metal cropped jacket with a high
+ //      lime-lined collar, dotted mesh sleeves, an embroidered saucer patch and the little grey pilot under its dome. Lettering after #203.
+ {
+  const f=frame(27.95,FY,29.0,SOUTH)
+  const TEAL='#6fd8cf',TEAL2='#8ee8df',JK='#4b1fa8',JK2='#7a3de0',LIME='#c8ff2a'
+  f.part('post',0,.11,0,.55,.22,.55,'#1a0f33')
+  f.part('post',0,.23,0,.5,.03,.5,'#2a1550')
+  f.ring(0,.05,0,.56,2,LIME,true,PI/2,0)
+  f.rod(0,.92,-.34,.02,1.3,'#d2d9df');for(const s of [-1,1])f.col(s*.62,.22,-.34,.02,.7,'#d2d9df')     // chrome rail behind
+  f.ball(0,.5,0,.26,.5,.26,TEAL,false,'flute')                                    // gel body pooling at the base
+  f.ball(0,.3,0,.34,.08,.34,TEAL2)
+  f.col(0,1.45,0,.05,.5,TEAL)                                                      // long neck
+  f.ball(0,2.08,0,.1,.12,.1,TEAL2)                                                 // bulb head
+  for(let k=0;k<5;k++)f.ball((k-2)*.065,2.2-.025*Math.abs(k-2),.06,.035,.035,.035,'#e63fb0')   // five magenta eyes across the crest
+  f.ball(0,1.25,0,.31,.27,.2,JK,false,'round')                                      // cropped jacket body
+  f.ball(-.04,1.3,.06,.24,.18,.16,JK2,false,'round')                                // metallic sheen
+  f.part('post',0,1.0,0,.28,.06,.2,'#2a1070')                                       // elastic hem
+  for(const s of [-1,1]){f.box(s*.17,1.58,-.1,.17,.3,.04,'#3a168a',s*.35);f.box(s*.17,1.58,-.07,.12,.26,.02,LIME,s*.35)}   // high collar, lime lining
+  f.ball(-.4,1.1,0,.1,.26,.1,JK,false,'round',.3);f.ball(-.47,.88,.01,.11,.06,.1,LIME)      // resting sleeve and lime cuff
+  f.ball(-.43,.74,.01,.05,.1,.05,TEAL)                                              // teal hand on the rail
+  f.ball(.42,1.38,0,.1,.24,.1,JK,false,'round',-.7);f.ball(.55,1.52,0,.11,.06,.1,LIME,false,'seed',-.7)   // raised sleeve and cuff
+  f.ball(.62,1.64,.02,.05,.08,.04,TEAL);for(const k of [-1,0,1])f.part('spire',.63+k*.025,1.74,.03,.012,.07,.012,TEAL,k*.25)
+  for(let k=0;k<8;k++)f.ball(-.4+(k%4)*.02,1.04+Math.floor(k/4)*.1+(k%4)*.05,.095,.01,.01,.01,'#0a0a12')   // dotted mesh
+  // saucer patch: silver disc with three lime windows, lilac dome with the little grey pilot, and the purple star above
+  f.ball(0,1.2,.17,.2,.05,.03,'#aab2bd');f.ball(0,1.19,.19,.2,.03,.01,'#d2d9df')
+  for(const u of [-.1,0,.1])f.ball(u,1.18,.2,.035,.014,.012,LIME,true)
+  f.ball(0,1.22,.17,.1,.1,.06,'#c9b8ff',false,'dome')
+  f.ball(0,1.255,.185,.026,.03,.02,'#b8bfcb');f.ball(-.01,1.26,.205,.006,.008,.004,'#0a0a12');f.ball(.01,1.26,.205,.006,.008,.004,'#0a0a12')   // little grey pilot
+  f.part('tri',.0,1.46,.2,.1,.1,.02,'#b05cff',0,0,true);f.part('tri',.0,1.42,.2,.1,.1,.02,'#b05cff',PI,0,true)   // star
+  f.col(.45,.22,-.34,.016,2.62,'#d2d9df')                                          // sign post
+  f.plate('basementufo',560,300,basementUfo,.1,2.72,-.28,1.5,.8)
  }
 
  // ======================================================================================================================
