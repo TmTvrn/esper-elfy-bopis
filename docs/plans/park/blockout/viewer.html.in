@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wonder Wheel · Field trip 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#110d23;color:#fff2d7;font:15px/1.4 system-ui,sans-serif;--mint:#83f0dc;--panel:#18162af5;--line:#ffffff26;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:#28253e;border-radius:8px;padding:9px 14px;cursor:pointer;white-space:nowrap}button:hover,button:focus-visible,button.on{background:var(--mint);color:#16152c}button:disabled{opacity:.4;cursor:default}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#stage{position:fixed;inset:0}header,footer,#hint,#load,#pad{position:fixed;display:flex;align-items:center;gap:8px}
+header{left:0;right:0;top:0;padding:13px 20px;background:linear-gradient(#110d23ee,#110d2355,transparent);z-index:2}
+#brand{font-size:21px;letter-spacing:-.8px;font-weight:850;text-shadow:0 2px 8px #111;margin-right:auto}
+#brand i{font:900 11px monospace;letter-spacing:1.7px;color:#92fcde;margin-left:11px}
+footer{left:18px;bottom:18px;max-width:min(620px,calc(100vw - 38px));padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:var(--panel);gap:14px}
+#caption{flex:1}h1{margin:0;font-size:24px;letter-spacing:-.7px}#story{color:#dad6e7;font-size:14px;margin-top:4px}
+#hint{bottom:20px;right:18px;background:var(--panel);padding:10px 14px;border-radius:9px;font-size:13px;color:#d8d7ea}
+small,#meta{color:var(--mint);font:700 11px/1.45 monospace;text-transform:uppercase;letter-spacing:1.1px}
+#load{top:74px;left:50%;transform:translateX(-50%);border-radius:6px;padding:8px 12px;background:var(--panel);font-weight:bold}
+dialog{color:inherit;background:#151429;border:1px solid #59506b;border-radius:16px;width:min(96vw,1120px);padding:22px;max-height:93dvh;overflow:auto}
+dialog::backdrop{background:#07041698;backdrop-filter:blur(6px)}
+h2{margin:0;font-size:28px;letter-spacing:-1px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}.row>*:first-child{margin-right:auto}
+#close{position:sticky;top:0;float:right;z-index:2}
+#map{width:100%;max-height:64dvh;min-height:300px;background:#0c1426;border:1px solid var(--line);border-radius:9px}
+#map g[data-go]{cursor:pointer}#map g[data-go]:hover rect{stroke:#fff;stroke-width:3}
+#links{display:flex;gap:6px;flex-wrap:wrap}#links button{font-size:13px}
+input{background:#0a1020;border:1px solid #55516a;border-radius:7px;padding:10px;min-width:160px;flex:auto}
+#results{height:55vh;overflow:auto}#results button{display:grid;grid-template-columns:1fr 1fr 1fr;white-space:normal;width:100%;text-align:left;border:0;border-radius:0;gap:12px;background:transparent;border-bottom:1px solid var(--line);align-items:center}
+#results button:hover{background:#352c55;color:#fff}#results b{font-size:15px}#results small{display:block;font-size:11px}#results span{overflow-wrap:anywhere;font-size:14px}
+#panel p{max-width:85ch;color:#d5d4e6}#panel img{display:block;max-width:100%;max-height:65vh;margin:14px auto;object-fit:contain}
+#pad{right:14px;bottom:70px;display:grid;grid-template-columns:repeat(3,42px);gap:3px}
+#pad button{touch-action:none;font-size:18px;padding:7px;background:#18162adb}
+#pad button:hover{color:var(--mint)}
+#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+#playkeys button{width:20%;height:120px;border-radius:18px;background:var(--c);color:#111a2c;font-size:28px}
+#playkeys button.lit{outline:6px solid white;filter:brightness(1.5)}
+#action{background:#ffe39a;color:#28142c;font-weight:750}
+[hidden]{display:none!important}
+@media(max-width:1020px){#hint{display:none}#pad{bottom:176px}#brand i{display:none}header{overflow:auto;padding:8px}#brand{font-size:16px;min-width:70px}header button{padding:8px}}
+@media(max-width:640px){footer{bottom:8px;left:8px;max-width:calc(100% - 16px);padding:10px;gap:5px}h1{font-size:20px}#story{font-size:12px}#meta{font-size:10px}dialog{padding:12px}#pad{bottom:158px}#brand{display:none}button{font-size:13px;padding:8px}#results button{grid-template-columns:1fr 1fr}#results span:nth-child(2){display:none}#load{width:80vw}}
+</style></head><body>
+<div id="stage"></div>
+<header><div id="brand">Wonder Wheel <i>FIELD TRIP 03</i></div>
+<button id="mapbtn">Map</button><button id="find">Catalog</button><button id="height">Cart</button><button id="ride">Train</button><button id="quiet">Pause</button><button id="info">Guide</button></header>
+<div id="load">Unpacking the cast…</div>
+<footer><button id="prev" aria-label="Previous viewpoint">‹</button><div id="caption"><div id="meta"></div><h1 id="title"></h1><div id="story"></div></div><button id="action" hidden></button><button id="next" aria-label="Next viewpoint">›</button></footer>
+<div id="hint">Drag to look · WASD to walk · E to use · M for map</div>
+<div id="pad"><button data-key="w" aria-label="Forward">↑</button><button data-key="a" aria-label="Left">←</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button></div>
+<dialog id="panel"><button id="close">Close ×</button><div id="contents"></div></dialog>
+<!-- /*LICENSE*/ -->
+<script>window.park=/*DATA*/</script><script>/*CODE*/</script></body></html>
