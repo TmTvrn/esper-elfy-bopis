@@ -4,6 +4,82 @@ How Disney, Universal and similar parks build sculpted landscapes, biomes, color
 
 **How to read this:** linked points come from the source shown. Points marked † are general design knowledge, not taken from a specific source. Researched December 2026.
 
+## Wonder Wheel design brief
+
+**Steven’s direction · 20 December 2026 · Open for review**
+
+[Connected walks](connected-worlds.md) · [Floor and train alternatives](revision/README.md) · [Catalogue](revision/catalog.tsv) · [Shared TODO](../../../coordination/README.md) · [Design techniques below](#contents)
+
+**Build a toy park where you can spend the day, finish a five-minute errand or work a whole shift.** A child should be able to tell a friend how to find the tooth girl by describing what they walked under. A parent should be able to skip the show, find a bathroom and get to checkout. The person stocking the tooth girl should know which lift to take and where to park the cart.
+
+This is the project brief. The research below explains the techniques. The room names, capacities and routes are working proposals. Keep the existing playable store intact while we compare them.
+
+### What the walk should feel like
+
+Bring the mountain close. A visitor arriving by road or air should see the train disappear into planting and reappear high inside the building. Give the landscape depth with near leaves, a walkable shelf of rock, a moving line of passengers and a distant ridge. Reserve separate approaches for guest parking and drop-off, staff arrivals, pickup and freight.
+
+At the entrance, let the rock ceiling hide the top of the spring. A drop rises, the ceiling opens and the Tidekeeper lifts a boat toward a village overhead. Try the spiral ramp around that view. Test the wheel tilted out in the park as a second discovery. **Keep one clear tall landmark at the center.** Let the spring symbol, a violet edge and warm brass route markers lead people home.
+
+Use the extra floor area for bends, bridges, tunnels you actually enter, places to stop and quieter alternate walks. Keep a wide path under a visually low ceiling. Put the audience in a recess so a family with a cart can pass during the best part of a show. Sketch each transition in section as well as plan and check it in both directions.
+
+| [Grin Theatre · Devoura](revision/masters/grin-theatre-devoura-nb3-4k.jpg) | [Goo Falls · the sluice](revision/sluice.png) |
+| --- | --- |
+| ![Devoura and the tooth curtain frame the theatre](revision/grin-theatre-devoura.webp) | ![The goo channel and overhead machinery surround a dry route](revision/sluice.png) |
+| Devoura’s dress becomes the curtain. A tooth in the trim turns out to be part of a mouth. Keep the black cherry shadows, aged brass and bone highlights. Put Mab Milktooth on a mechanical stage with Tessel Morrow and the other horror figures close by. Give visitors a clear choice before the first scare. | Let acid green ooze collect in joints, sag from rusty pipes and run beside a dry grated walk. A huge hand reaches over the channel. Try scrolling textures, offset foam strips and a few moving drips. The silhouette and route must still read with motion paused. |
+
+These are the visual benchmarks. **Change the ceiling, floor, light, materials and rhythm at each threshold.** Save the brightest contrast for the action and the way through. Let a quiet jade lagoon follow a noisy machine room. Check each district as a thumbnail, in grayscale, at cart height, after dark and with sound off.
+
+### Give the whole collection a home
+
+Start with the [catalogue and its counting rules](revision/README.md#what-is-actually-placed). The current 3,629 records include 204 sellable product IDs, 423 active cast entries within 454 cast records, 47 fixture families and 151 scenes. They overlap. A portrait, a packaged figure and a stage appearance can describe the same character.
+
+Give every item a primary home or an explicit reason for holding it. Record department, fixture, shelf position, source and replacement status. Give customers, performers, carts and set pieces routes or operating spaces. Keep alternate appearances linked to the original. Leave space for incoming studies and unmodeled horror and sofubi concepts. Preserve the [existing holds and archives](revision/README.md#what-is-actually-placed).
+
+| Destination | Merchandise and the reason to stop |
+| --- | --- |
+| Relay Works and Game Night | Robots, mecha kits, video games, consoles, handhelds and adjacent board games. A projected machine assembles overhead. Reserve playable demo stations with controls at two heights, space for companions and a way to leave mid-game. |
+| Trail cycles, Crawler Canyon and Skiff Works | Separate kid-sized bikes, ride-in trucks and hovercraft by how they move. Give the test course a return lane and a fitting area. Keep miniature die-cast racers on their own looping track at Skyway. |
+| Fossil Dig and Understone | Alien prehistoric giants, excavation kits and construction sets. Follow a long neck overhead to the dig. Slip under the rock lip at Matt’s Garage into a hidden workshop. |
+| Opal Atelier and Cloud Room | Fashion dolls, miniature homes, jewelry and dress-up get a turning runway. Plush and pocket companions get a sheltered reading den. Let softness and sparkle occupy as much space as machines. |
+| Crystal Choir, Agate Lagoon and Goo Falls | Split a geode to enter the puzzle room. Discover a lagoon in miniature on a play table. Let messy experiments escape their tubs in the sluice. |
+| Grin Theatre, Cast Parade and Vinyl Vault | Keep the horror family together. Give action figures, collector editions and original soft vinyl distinct shelves. A small release can share a case. |
+| Print Shop, Listening Room and Clock Garden | Put crafts under a curling ribbon of printed paper. Give instruments a listening booth. Let one note set off a marble run through the wind-up toys. |
+| Tumble Yard and High Orchard | Give early play and soft construction a gentle floor with a sightline to the seats. Take camping and garden toys under a canopy where a miniature habitat echoes the full-size plants. |
+| The midway | A mechanical band, game cabinets and a clearly costumed performer with an escort. Distinguish the performer from an animatronic with visible suit seams, a staff badge and unscripted greetings. Plan a greeting pocket, backstage entry, changing space and a quiet route around the show. |
+
+**Build cheaply while placement changes.** Reuse the existing models, packaging, logos, shelves, sign systems, hologram studies and motion panels. Fill gaps with colored low-poly volumes and [transparent package fronts](https://github.com/TmTvrn/esper-elfy-bopis/issues/44). Mix blister cards, sleeves, cartons, capsules, header bags, tins and open trays. Keep Save Sparky portraits square. Compare a real shelf and its stand-ins from the aisle before spending time on final meshes.
+
+Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for a native creature redesign. Label the stand-in in the review catalogue, link its intended replacement and keep it available for scale checks. Keep the appealing gesture and invent the anatomy. Use SipZip’s expression and unusual proportions as a guide. Record licensed research such as Marvel or Mego by the retail job it demonstrates. Reserve the shelf space for an original figure or game. Keep private store photography local. Review every placeholder before promotion.
+
+### Make a busy day believable
+
+**Guest trip.** Offer a continuous hover train around, up and through the property with boarding on Station, Loop and Attic. Let riders see their destination approaching. Keep an accessible walking and lift route when service stops. Give the hover cart a quicker through route, with slow approaches and parking at doors, shows and kiosks. Keep map jumps confined to design review.
+
+**Everyday care.** Put a readable map at arrival, each landing and major forks. Show exits, checkout, customer service, returns, lost guests, first aid, mobility hire, water, seating and quiet rooms. Carry the [Pond’s petal boat and pearl trail](atlas/pond.md) into family and accessible bathrooms. Plan nursing, changing and cleaning access. Locate waste sorting, extinguishers and emergency equipment where people can find and reach them even with a queue.
+
+**Food and checkout.** All guest and staff food follows the same zero-suffering rule. No animal is killed for food. Show where meals come from, label allergens and provide handwashing, tray return and a clear waste route. Give diners a view of the show and a quieter seating choice. Small brands share [Star Post](checkout.md) by category. Its 20 dry positions currently represent 14 stocked makers and six samples. Keep variants together, drinks chilled and frozen items in a separate chest. Preserve a direct exit for people who bought nothing.
+
+**A shift worth working.** Give the crew a generous entrance, accessible washrooms, showers, changing benches and lockers sized for personal items, bags and bulky gear. Put free meals, hydration, table tennis and staff games together. Buffer the sleep garden and private rest spaces from noise. Include team briefing, radio charging, laundry, maintenance and a route to the floor that works during a shift change.
+
+**Follow a carton.** An aerial carrier delivers pallets to a large freight apron. Workers unload, scan, inspect and unpack them. Separate damaged or returned goods from clean stock. Move full carts via a staff tunnel, shuttle and freight lifts to recessed staging near each department. Show the last worker opening a case and filling the shelf. Trace empty totes, cardboard, dirty trays and waste back out. Keep loading machines clear of people and public arrivals.
+
+**Follow an order.** Give Drive Up & Go its own team base, pick carts, packing benches and ambient, chilled and frozen staging. Match the order to a numbered bay, verify the handoff and bring the cart back under cover. Reserve room for late arrivals, substitutions, cancellations and returns without blocking dispatch.
+
+### What to test before choosing a plan
+
+| Working assumption in the rough sketch | Decision test |
+| --- | --- |
+| Six staffed tills and four self-checks | Measure arrivals and basket times by lane type. Release a show crowd as a train arrives. Record waits, queue spill, staffed assistance and whether the exit stays clear. |
+| Eight pickup bays and four freight berths | Time simultaneous handoffs, an oversized delivery and a rejected pallet. Trace crossings, cold storage time and the return of empty carts. |
+| 144 lockers in three sizes | Compare with overlapping shifts, costume storage, accessible reach and the number of people changing at once. |
+| Three passenger stops and a separate staff route | Compare with the [five-stop study](revision/README.md). Time a full trip including waits, boarding with carts and one lift out of service. |
+
+**Current coverage.** The local blockout draft assigns 627 rack addresses across the 204 stock IDs and 423 active cast entries. These lists overlap. The stock count stays the same. Of 3,629 source records, 76 have no room assignment in that draft. Review the 71 visual references for possible use as scenery, characters or merchandise. Keep the three archived logo files and two deliberately held concepts out of circulation. A room assignment alone says nothing about whether an asset appears in the scene or is ready to ship.
+
+**Next review.** Walk the same busy ten minutes as a family, a pickup runner and a stocker. Mark where someone waits, loses the route, misses a product or has to back up. Repeat with reduced motion and a closed passage. Review those conflicts, the unresolved catalogue entries and the rendering cost before fixing the footprint or commissioning final art. These tests still need to happen.
+
+---
+
 ## Contents
 
 1. [The core idea](#1-the-core-idea)

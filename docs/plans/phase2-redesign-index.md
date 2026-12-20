@@ -1,6 +1,6 @@
 # Explore · Mountain Park review
 
-[Theme Park Visual Design · next pass](park/theme-park-visual-design.md)
+**[Wonder Wheel design brief](park/theme-park-visual-design.md#wonder-wheel-design-brief)** · Steven’s direction for the next blockout, the guest and crew journeys, and the capacity tests still to run. [Theme park design techniques](park/theme-park-visual-design.md#contents)
 
 **[Connected worlds](park/connected-worlds.md)** · Six design principles, the art behind the transitions and a [walk under Sky Hall](park/revision/crossing-walks.svg). Start here to compare the guest experience across drafts.
 
