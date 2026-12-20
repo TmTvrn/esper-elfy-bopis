@@ -37,3 +37,11 @@ test('a link that differs only in case fails on every platform', () => {
   assert.equal(out.status, 1)
   assert.match(out.stderr, /README\.md -> "\.\/Notes\.md" differs in case from notes\.md/)
 })
+
+test('embedded JavaScript calls in HTML are not Markdown links, but HTML links still resolve', () => {
+  const code = '<script>plugins[i](c)</script>'
+  const out = scan({ 'guide.html': code + '<a href="missing.html">Open</a>' })
+  assert.equal(out.status, 1)
+  assert.match(out.stderr, /guide\.html -> missing target "missing\.html"/)
+  assert.doesNotMatch(out.stderr, /missing target "c"/)
+})

@@ -363,7 +363,7 @@ function checkAllLinks() {
     [code, /(?:^|[\s;{}(])import\s*['"](\.\.?\/[^'"]+)['"]/gm],
     [code, /import\(\s*['"](\.\.?\/[^'"]+)['"]\s*\)/g],
     [code, /new URL\(\s*['"`](\.\.?\/[^'"`$]+)['"`]\s*,\s*import\.meta\.url\s*\)/g],
-    [doc, /\]\((?!https?:|mailto:|#|data:|javascript:)<?([^)\s>]+)>?/g],
+    [/\.md$/, /\]\((?!https?:|mailto:|#|data:|javascript:)<?([^)\s>]+)>?/g],
     [doc, /\b(?:href|src)=["'](?!https?:|mailto:|#|data:|javascript:|\/)([^"']+)["']/g],
   ]
   const labUrl = /https?:\/\/(?:127\.0\.0\.1|localhost):5199\/([^\s)"'<>`\]]*)/g
