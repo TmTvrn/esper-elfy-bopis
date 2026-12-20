@@ -185,9 +185,9 @@ export default function build(){
  //   left to a refined placeholder sign. Small display east of the bonsai: platform x 29.85–31.15, z 38.6–39.6.
  // =====================================================================================
  {
-   const vx=30.5,vz=39.1,vy=Y+.16
-   blk(vx,Y,vz,1.4,.1,1.1,'#9c4524');blk(vx,Y+.1,vz,1.3,.06,1.0,'#b4502a')
-   for(let k=0;k<26;k++)put('seed',vx-.55+rnd(k)*1.1,vy+.005,vz-.4+rnd(k+40)*.8,.05+.03*rnd(k+9),.012,.04,k%2?'#c86238':'#a24a28')   // fired-clay grain
+   const vx=32.7,vz=38.5,vy=Y+.16        // polish2: east end of the camp row (was beside the bonsai, overlapping the Fuzzwick pantry table)
+   blk(vx,Y,vz,1.3,.1,1.0,'#9c4524');blk(vx,Y+.1,vz,1.2,.06,.9,'#b4502a')
+   for(let k=0;k<26;k++)put('seed',vx-.5+rnd(k)*1.0,vy+.005,vz-.35+rnd(k+40)*.7,.05+.03*rnd(k+9),.012,.04,k%2?'#c86238':'#a24a28')   // fired-clay grain
    put('post',vx,vy+.04,vz,.24,.08,.24,'#1f3fb0')                                  // broad rounded foot
    put('round',vx,vy+.34,vz,.33,.3,.33,'#2848c4')                                  // belly
    put('post',vx,vy+.66,vz,.22,.2,.22,'#2848c4')                                   // shoulder, no handles
@@ -199,9 +199,9 @@ export default function build(){
    put('post',vx,vy+.78,vz,.25,.04,.25,'#efe4cc')                                  // cream cap
    for(const a of [0,tau/3,2*tau/3])put('post',vx+cos(a+.5)*.12,vy+.805,vz+sin(a+.5)*.12,.045,.012,.045,'#2a2230')   // three flush sockets
    put('post',vx+.12*cos(.5+tau/3*2),vy+.81,vz+.12*sin(.5+tau/3*2),.05,.012,.05,'#b8892c')                         // brass collar on the front socket
-   box(vx,Y+.42,vz+.62,.9,.34,.04,'#14392c');box(vx,Y+.42,vz+.598,.94,.38,.02,BRASS)
-   sign('Hum Pot',vx,Y+.5,vz+.645,.8,.2,'#14392c',Math.PI,'#f2ead2')
-   sign('Placeholder name',vx,Y+.33,vz+.645,.8,.1,'#14392c',Math.PI,'#e7b830')
+   box(vx,Y+.42,vz+.57,.9,.34,.04,'#14392c');box(vx,Y+.42,vz+.548,.94,.38,.02,BRASS)
+   sign('Hum Pot',vx,Y+.5,vz+.595,.8,.2,'#14392c',Math.PI,'#f2ead2')
+   sign('Placeholder name',vx,Y+.33,vz+.595,.8,.1,'#14392c',Math.PI,'#e7b830')
    group('night2')
    pool(vx,vy+.02,vz,1.0,'255,150,90');spot([vx,Y+3.3,vz],[vx,vy+.5,vz],20,.4,7,'#ffe6c8')
    group('garden2')
