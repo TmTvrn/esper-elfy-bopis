@@ -1,4 +1,6 @@
 import {fit} from './fittings.mjs'
+import {signs} from './signs.mjs'
+import {nightRig} from './lights.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
@@ -12,7 +14,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-fit();ctx.finish()
+fit();signs();nightRig();ctx.finish()
 const views={
  'Devoura':['Devoura’s Theatre','G',[-29,3,65],[-30,4.95,76],50,'Thirty-two seats. A row of tiny jaws. One very peculiar dress.'],
  'Sluice':['Goo Sluice','0',[-34,1.45,18.42],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],
@@ -35,6 +37,8 @@ const views={
  'roomCage':['Air freight','0',[-59,1.7,61],[-50,2.84,73],64,'The cage opens off the receiving floor.'],
  'roomCrew':['Sleep garden','1',[-60.5,7.7,17],[-61,7.8,6],72,'Eight rest pods along a crew-only aisle.'],
  'roomUnder':['Underway','B',[-13,-2.9,29],[-21,-2.6,23],70,'Pump galleries under the spring.'],
+ 'roomSpindle':['Spindle court','0',[-22,1.62,5],[-16.4,2.5,12.4],62,'The finger post names the court and points to the next landmarks.'],
+ 'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
  'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.']
 }
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
@@ -44,14 +48,29 @@ for(const [k,v] of Object.entries(levels)){
 }
 let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
 const draw=()=>{cam.updateMatrixWorld();renderer.render(world,cam);dirty=false}
+// Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
+// for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
- world.background=new T.Color(night?'#131836':'#aacfe3')
- world.fog=new T.Fog(night?'#171b39':'#aed7e8',night?54:142,night?228:354)
- sky.intensity=night?.47:1.93;sun.intensity=night?.37:1.78
- sky.color.set(night?'#adbaff':'#f3f7ff');sun.color.set(night?'#c7aaff':'#ffe6bc')
+ world.background=new T.Color(night?'#0a1424':'#aacfe3')
+ world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)
+ sky.intensity=night?.36:1.93;sun.intensity=night?.42:1.78
+ sky.color.set(night?'#5470ae':'#f3f7ff');sky.groundColor.set(night?'#1c1530':'#d09599')
+ sun.color.set(night?'#9fe6d2':'#ffe6bc')
+ if(night)sun.position.set(-90,24,70);else sun.position.set(-45,75,29)
  canvas.style.filter=gray?'grayscale(1)':''
  for(const [k,b] of Object.entries({night,gray,eye:cart}))$(k).classList.toggle('active',b)
+ show()
  dirty=true
+}
+// Group visibility for the current view, doors, figures and time of day.
+function show(){
+ const l=deck
+ for(let [k,g] of Object.entries(ctx.groups)){
+   g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
+   if(k==='doorsG')g.visible=g.visible&&!openDoors
+   if(k.startsWith('people'))g.visible=g.visible&&!hidePeople
+   if(k.startsWith('night'))g.visible=g.visible&&night
+ }
 }
 function aim(){
  const dir=V(sin(yaw)*cos(tilt),sin(tilt),cos(yaw)*cos(tilt))
@@ -64,11 +83,7 @@ function choose(id){
  selected=id
  const [name,l,at,tgt,fov,desc]=views[id]
  deck=l; cut=id.startsWith('deck')
- for(let [k,g] of Object.entries(ctx.groups)){
-   g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
-   if(k==='doorsG')g.visible=g.visible&&!openDoors
-   if(k.startsWith('people'))g.visible=g.visible&&!hidePeople
- }
+ show()
  origin=V(...tgt)
  const pos=V(...at)
  if(!cut&&cart&&l!=='all')pos.y=D.levels[l]+1.03

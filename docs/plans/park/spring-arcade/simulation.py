@@ -212,6 +212,73 @@ def curb(interval, dwell, runners):
     return [len(done), peak(line), stats(pulls), stats(done)]
 
 
+# Train phase from envelope.py: cage lock closes 68.50 s and releases 128.20 s after
+# RAIL departure, at a 163.03 s headway. Copied so this script stays dependency-free.
+CLOSE, RELEASE, HEADWAY, CYCLE = 68.50, 128.20, 163.03, 45
+
+
+def cargo(policy, late=0.0, seed=4, stall=0, blind=0):
+    """Replay air-cargo requests against trains that can run late.
+
+    timetable: envelope.py's grant(), which reads the clock against scheduled departures.
+    event: grant only from the actual departure and positive clearance of the last train.
+    late: share of departures delayed 5-90 s. stall: one train held this long at 1,800 s.
+    blind: seconds of lost train position at 2,400 s, when the event rule must deny.
+    """
+    rng = Random(seed)
+    sched = [k*HEADWAY for k in range(-4, int(HOUR/HEADWAY)+6)]
+    actual, prev = [], -1e9
+    for t in sched:
+        d = rng.uniform(5, 90) if rng.random() < late else 0
+        if stall and t <= 1800 < t + HEADWAY:
+            d += stall
+        prev = max(t + d, prev + 120)
+        actual.append(prev)
+    ask = Random(seed + 100)
+    requests = sorted(ask.uniform(0, HOUR) for _ in range(30))
+    hits = 0
+    waits, cycles = [], []
+    for r in requests:
+        t = r
+        while t < HOUR + 900:
+            if policy == "timetable":
+                ok = (t - RELEASE) % HEADWAY + CYCLE <= HEADWAY - (RELEASE - CLOSE)
+            else:
+                ok = not (blind and 2400 <= t < 2400 + blind) and not any(
+                    dep <= t < dep + RELEASE and t + CYCLE > dep + CLOSE for dep in actual)
+            # One handler, so cycles never overlap under either rule.
+            if ok and not any(a < t + CYCLE and t < b for a, b in cycles):
+                break
+            t += 1
+        end = t + CYCLE
+        cycles.append((t, end))
+        waits.append(round(t - r))
+        hits += any(dep + CLOSE < end and t < dep + RELEASE for dep in actual)
+        # A train not yet departed needs no hold: CLOSE exceeds CYCLE.
+        assert not any(t < dep and dep + CLOSE < end for dep in actual)
+    return [len(requests), hits, stats(waits)]
+
+
+def spine(runners_h, stock_h, length=31, speed=1.0, seed=7):
+    """Count head-on meetings in the 1.8 m DUG-OPS strip, which takes one cart."""
+    rng = Random(seed)
+    trips = []
+    for rate, kind in ((runners_h, "runner"), (stock_h, "stock")):
+        for _ in range(rate):
+            t = rng.uniform(0, HOUR)
+            trips += [(t, +1), (t + length/speed + 60, -1)]
+    trips.sort()
+    meets, waits = 0, []
+    busy = {+1: [], -1: []}
+    for t, way in trips:
+        clash = [b for a, b in busy[-way] if a <= t < b]
+        start = max([t] + clash)
+        meets += bool(clash)
+        waits.append(round(start - t))
+        busy[way].append((start, start + length/speed))
+    return [len(trips), meets, stats(waits)]
+
+
 def table(headers, rows):
     def row(values):
         return "| " + " | ".join(map(str, values)) + " |"
@@ -322,6 +389,16 @@ def report():
          [[f"{interval} / {dwell} / {crew}", *curb(interval, dwell, crew)]
           for interval, dwell, crew in ((150, 300, 3), (0, 300, 4), (50, 300, 3),
                                         (50, 300, 4), (50, 480, 4))]),
+        ("Cargo interlock with late trains", ["Grant rule / trains", "Requests", "Cycles inside lock",
+                                              "Wait"],
+         [[f"{policy} / {label}", *cargo(policy, **kw)]
+          for policy in ("timetable", "event")
+          for label, kw in (("on time", {}), ("30% late", dict(late=.3)),
+                            ("30% late + 240 s stall", dict(late=.3, stall=240)),
+                            ("on time + 300 s position loss", dict(blind=300)))]),
+        ("West service spine", ["Runner / stock trips per hour", "Passes", "Head-on meetings",
+                                "Wait"],
+         [[f"{r} / {k}", *spine(r, k)] for r, k in ((24, 12), (24, 24), (72, 24))]),
     ]
     return "\n\n".join(f"### {name}\n\n{table(headers, rows)}"
                         for name, headers, rows in tables)
