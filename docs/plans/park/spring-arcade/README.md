@@ -42,3 +42,11 @@ sh print.sh
 ```
 
 [Editable geometry](plan.py) · [Checks](verify.py) · [Drawing source](sheets.py) · [Stock compiler](merch.py) · [Demand model](simulation.py)
+
+## Colour study · Stage 1
+
+[Download the self-contained study](Sixth-Berth.html) via the raw file button and open the saved HTML in a WebGL 2 browser. Pick a view from the top menu or jump to a floor below. Drag to look around or orbit a cutaway. Scroll to zoom, use WASD to travel, Q/E to descend or rise and Shift for speed. H hides the interface. Reset restores the selected view. Cart eye resets to 1.03 m above its floor. The free camera passes through scenery. Explore runs independently.
+
+[Mountain and rail](views/01-ridge.webp) · [Spiral through the Loop](views/01-clock.webp) · [Station structure](views/01-station.webp)
+
+The southern ramp tread is clear in the study to open a view of the face. The rails remain opaque. The train is parked at the three stops to check scale. Site support locations, the envelope, glazings and massing of the unoccupied slopes are schematic. Rebuild with `node build.mjs` after installing the game dependencies. [Scene geometry](model.mjs) · [View controls](viewer.mjs) · [Plan data](layout.json)

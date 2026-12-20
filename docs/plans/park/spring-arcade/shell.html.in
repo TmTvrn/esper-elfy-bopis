@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wonder Wheel · The Sixth Berth</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#0d1a28;color:#fff8e8;overflow:hidden}#view{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:none}#view:active{cursor:grabbing}
+header,footer,#readout,#hint,#error{position:absolute}header,footer{left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;gap:12px;pointer-events:none}
+header{top:0;background:linear-gradient(#0e172bce,transparent);padding-bottom:50px}
+footer{bottom:0;background:linear-gradient(transparent,#0b1223d9 78%);padding-top:60px}
+header>*,button,select,input{pointer-events:auto}button,select{border:1px solid #fff4;border-radius:7px;background:#142039e3;color:inherit;padding:10px 12px;font:600 13px system-ui;cursor:pointer}
+button:hover,select:hover{background:#304561}button.active{color:#141e36;background:#ffda85;border-color:#ffda85}select{max-width:30vw}nav{display:flex;gap:5px;flex-wrap:wrap}
+b{display:block;font:bold 24px Georgia,serif;letter-spacing:-.8px}small{color:#a2f8e5;font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase}
+#readout{bottom:83px;left:26px;text-shadow:0 1px 6px #15203f,0 2px 16px #162448;pointer-events:none}
+h1{font:600 clamp(28px,3vw,45px) Georgia;margin:4px 0 7px;letter-spacing:-1px}#hint{right:26px;bottom:87px;font-size:12px;color:#fff;text-shadow:0 1px 5px #000;pointer-events:none}#error{top:30%;left:10%;right:10%;background:#290e39;padding:24px}
+#key{max-width:min(58vw,670px);font-weight:550}body.clean header,body.clean footer,body.clean #readout,body.clean #hint{display:none}
+@media(max-width:850px){header,footer{padding:12px;flex-wrap:wrap}b{font-size:19px}small{font-size:9px}#readout{bottom:118px;left:12px}#key{max-width:90vw}#hint{display:none}button,select{font-size:12px;padding:7px}select{max-width:50vw}}
+</style>
+<canvas id="view" aria-label="Three dimensional floor study"></canvas>
+<header><div><small>Wonder Wheel &nbsp; / &nbsp; 03</small><b>The Sixth Berth</b></div>
+<select id="goto" aria-label="Choose a viewpoint"></select>
+<nav><button id="eye">Cart eye</button><button id="night">Night</button><button id="gray">Grayscale</button><button id="reset">Reset</button></nav></header>
+<div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
+<div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; H hides controls</div>
+<footer><nav id="tours"></nav><nav id="decks"></nav></footer><div id="error" hidden></div>
+<script>window.onerror=m=>{const e=document.querySelector('#error');e.hidden=false;e.textContent=m}</script>
+<!-- /*license*/ --><script>/*viewer*/</script></html>
