@@ -1,3 +1,5 @@
+import {fit} from './fittings.mjs'
+import {theatre,sluice} from './theatre.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 const D=ctx.D, $=id=>document.getElementById(id)
@@ -6,13 +8,33 @@ const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
 const sun=new T.DirectionalLight('#ffe6bc',1.78), sky=new T.HemisphereLight('#f3f7ff','#d09599',1.93)
 sun.position.set(-45,75,29);world.add(sun,sky)
 kit(world);site();structure();spring()
-ctx.finish()
+for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
+ const hall=ctx.group(key)
+ hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
+}
+fit();ctx.finish()
 const views={
+ 'Devoura':['Devoura’s Theatre','G',[-29,3,65],[-30,4.95,76],50,'Thirty-two seats. A row of tiny jaws. One very peculiar dress.'],
+ 'Sluice':['Goo Sluice','0',[-34,1.45,18.42],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],
  'Spring':['Tidekeeper','0',[0,1.62,13.65],[0,7.65,28],62,'Six boats turn beneath a village of seed lanterns.'],
  'Ridge':['The shoulder','all',[92,63,-109],[1,6,29],55,'Follow the rail from the arrival arch to the orchard.'],
  'Arrival':['Under the viaduct','0',[2,1.65,-34],[6,4,-5],70,'A rock seam leads from the dock into the mountain.'],
  'TREE':['Orchard station','2',[-12,13.65,53],[0,14,60],66,'The train crosses above the old working roof.'],
  'Canyon':['Skiff overlook','1',[12,7.65,62],[34,4,68],65,'Look down onto the skiff floor.'],
+ 'roomFossil':['Fossil Dig','0',[-9,1.68,58.2],[-11,3.22,64],71,'See the neck under the Loop soffit.'],
+ 'roomFruit':['High Orchard','2',[28.65,13.68,35.7],[29.5,17.46,42.4],78,'Four boughs reach for the skylight.'],
+ 'roomBypass':['Bright bypass','0',[-29.2,1.62,52.64],[-30,3.52,60.8],67,'Open Grin to check the view from the family route.'],
+ 'roomVault':['Vinyl Vault','1',[9,7.65,48.35],[10,9.1,54],73,'Seven lunettes mark the collector editions.'],
+ 'roomGrin':['Behind the curtain','G',[-38,3.13,80.1],[-30,3.4,79.2],67,'West crossover behind the stage.'],
+ 'roomGoo':['Return to the pipe','0',[-33,1.68,36],[-34,3.25,24],73,'Reverse view along the dry grating.'],
+ 'roomMarket':['Star Post','0',[-19,1.7,11.7],[-21,1.6,4],70,'Ten lanes with independent returns and a shared snack wall.'],
+ 'roomKits':['Relay Works','0',[-9,1.7,70.5],[-12,2.7,75.3],69,'The suspended builder marks the model shop beside Game Night.'],
+ 'roomCrystal':['Crystal Choir','2',[-32,13.7,36.7],[-32,15.34,44],68,'The ceiling is the inside of a geode.'],
+ 'roomBath':['Pond','0',[30,1.7,7.9],[26,2,4.2],68,'Pearls ring the basin court.'],
+ 'roomDining':['Canopy dining','1',[-9,7.7,6.85],[3,7.8,2.64],66,'Twenty-two tables under the seed lamps.'],
+ 'roomCage':['Air freight','0',[-59,1.7,61],[-50,2.84,73],64,'The cage opens off the receiving floor.'],
+ 'roomCrew':['Sleep garden','1',[-60.5,7.7,17],[-61,7.8,6],72,'Eight rest pods along a crew-only aisle.'],
+ 'roomUnder':['Underway','B',[-13,-2.9,29],[-21,-2.6,23],70,'Pump galleries under the spring.'],
  'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.']
 }
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
@@ -20,7 +42,7 @@ for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
  views['deck'+k]=[v,k,[b[0]+(k==='G'?7:22),b[1]+(k==='G'?34:k==='2'?96:123),b[2]-(k==='G'?13:49)],b,55,'Cutaway    /    Drag to orbit. Scroll to inspect.']
 }
-let selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
+let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
 const draw=()=>{cam.updateMatrixWorld();renderer.render(world,cam);dirty=false}
 function lighting(){
  world.background=new T.Color(night?'#131836':'#aacfe3')
@@ -38,13 +60,14 @@ function aim(){
  dirty=true
 }
 function choose(id){
- if(!views[id])id='Spring'
+ if(!views[id])id='Devoura'
  selected=id
  const [name,l,at,tgt,fov,desc]=views[id]
  deck=l; cut=id.startsWith('deck')
  for(let [k,g] of Object.entries(ctx.groups)){
    g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
-   if(k==='spring'&&cut)g.visible=l==='0'||l==='1'||l==='2'
+   if(k==='doorsG')g.visible=g.visible&&!openDoors
+   if(k.startsWith('people'))g.visible=g.visible&&!hidePeople
  }
  origin=V(...tgt)
  const pos=V(...at)
@@ -59,7 +82,7 @@ function choose(id){
 }
 for(const [k,[name]] of Object.entries(views))$('goto').add(new Option(name,k))
 for(const k of Object.keys(views)){
- if(k.startsWith('room'))continue
+ if(k.startsWith('room')||['TREE','Arrival','Clock'].includes(k))continue
  const b=document.createElement('button')
  b.textContent=k.startsWith('deck')?levels[k.slice(4)]:k;b.dataset.id=k
  b.onclick=()=>choose(k)
@@ -67,9 +90,11 @@ for(const k of Object.keys(views)){
 }
 $('goto').onchange=e=>choose(e.target.value)
 $('eye').onclick=()=>{cart=!cart;choose(selected);lighting()}
+$('doors').onclick=()=>{openDoors=!openDoors;$('doors').classList.toggle('active',openDoors);ctx.groups.doorsG.visible=!openDoors&&(!cut||deck==='G');dirty=true}
+$('people').onclick=()=>{hidePeople=!hidePeople;$('people').classList.toggle('active',hidePeople);choose(selected)}
 $('gray').onclick=()=>{gray=!gray;lighting()}
 $('night').onclick=()=>{night=!night;lighting()}
-$('reset').onclick=()=>{night=gray=cart=false;lighting();choose(selected)}
+$('reset').onclick=()=>{night=gray=cart=hidePeople=openDoors=false;$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){
@@ -102,4 +127,23 @@ function tick(t){
  requestAnimationFrame(tick)
 }
 resize();lighting();choose(location.hash.slice(1));draw();requestAnimationFrame(tick)
-window.study={choose,draw,views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+// Pupil-centre checks include rails, sign planes, show pieces and opaque walls.
+// The renderer masks circular apertures in a shader, so mirror that rule for CPU rays.
+function eyeTest(){
+ world.updateMatrixWorld(true)
+ const rows=[]
+ for(const z of [1.6,13.65])for(const h of [1.03,1.62])for(const x of (z<2?[0]:[-6,-4,-2,0,2,4,6])){
+    const from=V(x,h,z),row=[x,h,z]
+    for(const side of [-1,1]){
+       const end=V(side*1.62+.15,8.9,23.58)
+       const dir=end.clone().sub(from),dist=dir.length()
+       const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.32).intersectObjects(world.children,true)
+       const block=hits.find(({object:o,point:p})=>!o.material.transparent&&
+         !(o.name==='floor'&&p.y>4&&Math.hypot(p.x,p.z+28)<14.2))
+       row.push(block?(block.object.parent.name+'/'+(block.object.name||'mesh')+'@'+block.distance.toFixed(2)):'clear')
+    }
+    rows.push(row)
+ }
+ return rows
+}
+window.study={eyeTest,choose,draw,views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

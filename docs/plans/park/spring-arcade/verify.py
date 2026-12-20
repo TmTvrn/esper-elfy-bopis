@@ -37,10 +37,22 @@ def walk(l,crew=False):
     if l in '01':space=space.intersection(box(-70,0,-40,84) if crew else box(-40,0,40,84))
     if l=='0':space=space.difference(spring)
     obstacles=[B(s['b']) for s in solids if s['l']==l and s['solid']]
+    # Model the same end returns, recessed stage sides and tucked seating as the WebGL pass.
+    for k,r in rooms.items():
+        if r['level']!=l or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1'):continue
+        x,z,w,d=r['b']
+        obstacles.append(box(x,z+d-.18,x+w*.45,z+d-.02))
+    for s in solids:
+        if s['l']!=l or s['k']!='table' or s['p']=='PLAY':continue
+        x,z,w,d=s['b']
+        tuck=.2 if s['p']=='CAFE' else .24
+        obstacles.append(box(x,z-tuck,x+w,z+d+tuck))
+    if l=='G':obstacles += [box(-40,60,-39.88,78),box(-40,81,-39.88,82),box(-40,81.88,-20,82),
+                           box(-20.12,60,-20,69.7),box(-20.12,72.3,-20,82)]
     if l=='G':obstacles += [box(-40,60,-32,60.3),box(-28,60,-20,60.3)]
     if l=='1':obstacles.append(box(-32,56,-28,59.6))
     floor=space.difference(unary_union(obstacles))
-    # Every 25 cm on a clear floor, including corners, a 0.9 m diameter body.
+    # Every 25 cm on a clear floor, including corners, a 1.0 m diameter body.
     x,z,X,Z=floor.bounds
     xs,zs=np.meshgrid(np.arange(x,X+.01,.25),np.arange(z,Z+.01,.25))
     ok=shapely.contains_xy(floor.buffer(-.50),xs,zs)

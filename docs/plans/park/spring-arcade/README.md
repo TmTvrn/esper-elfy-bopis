@@ -1,8 +1,16 @@
 # The Sixth Berth · Spring Arcade, Round 3
 
-[Six drawings in one PDF](Sixth-Berth.pdf) · [Stock ledger](placement-schedule.tsv) · [Service tests](service.md) · [Two show sections](benchmarks.md) · [Colour values](palette.tsv)
+[Start with the 14-page review](Review.pdf) · [Download the standalone 3D study](Sixth-Berth.html) · [Walk the scenes and inspect the tests](colour-review.md) · [Six drawings in one PDF](Sixth-Berth.pdf) · [Stock ledger](placement-schedule.tsv) · [Service tests](service.md) · [Two show sections](benchmarks.md) · [Colour values](palette.tsv)
 
 **Director’s decision** · Keep the spring, spiral and Night Circuit. Cut the floor for two major reveals and make the west aisle a continuous journey from the industrial sluice to a quiet lagoon. Seen from below, the looming hand carries a whole floor on its wrist. Upstairs the same stream of colour becomes the brass ball in Clock Garden. The last passenger in the spring is a seed. Its village now hangs above a standing adult on the top deck.
+
+![Devoura’s Theatre from the seating aisle](views/02-Devoura.webp)
+
+![The Sluice and its elevated pipe chase](views/02-Sluice.webp)
+
+## Colour study · Stage 2
+
+Save the raw HTML and open it locally. Start at Devoura, then visit Sluice and Spring. Use the menu for the bright bypass, checkout, crew garden, baths, freight, collectors and the orchard. **Open Grin** compares curtain positions. **Hide figures** clears the scale figures. Floor buttons cut the roof away. The [review](colour-review.md) records remaining blind spots, travel distances and the train interlock. The Stage 1 controls below still apply.
 
 ![Station plan](sheets/02-station.svg)
 
@@ -10,7 +18,7 @@
 
 ## What changed after Claude’s review
 
-[Decision 15](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7882233031) authorizes a final plan pass and a separate colour study. Three Astra specialists challenged shows, merchandising and operations. This package builds on [Claude’s five reports](../claude-floorplan-review/README.md) at b16ce621 and [Round 2](../astra-floorplan/README.md) at a7f16655. The [visual guide](../theme-park-visual-design.md) controls. Read the [area worksheets](../astra-floorplan/worksheets.md) with the replacements below. These are executive design choices for the study. Construction, mechanical safety and permanent asset release remain open.
+[Decision 15](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7882233031) authorizes a final plan pass and a separate colour study. Three Astra specialists challenged shows, merchandising and operations. This package builds on [Claude’s five reports](../claude-floorplan-review/README.md) at b16ce621 and [Round 2](../astra-floorplan/README.md) at a7f16655. The [visual guide](../theme-park-visual-design.md) controls. Read the [area worksheets](../astra-floorplan/worksheets.md) with the replacements below. These decisions govern the study. Construction, mechanical safety and permanent asset release remain open.
 
 | Decision | Chosen geometry and operation | Remaining test |
 |---|---|---|
@@ -29,7 +37,7 @@
 
 The 9,080 m² footprint remains. Net horizontal plates from the drawing union before ramp, outside links or internal shaft deductions are Station 8,640, Loop 6,317.6, Attic 3,806.6, Underway 2,264 and raised theatre plus support 624 m². Count the raised section separately for pricing. The two lower routes overlap in projection over the entrance. Allow the full service connections and test that section before treating any floor below it as usable space. The area premium buys the undercroft connection to the north stair, divided wet plant and a real theatre volume.
 
-[Access samples](access.tsv) cover the 54 room envelopes at 250 mm spacing after subtracting hard furnishings and a 0.5 m inward offset. Follow orthogonal and diagonal links to the closest tagged approach, then add 1.3 m. Staff use the west wing. The theatre side landing still needs its continuation to discharge. The [verifier](verify.py) tests hard fixtures for conflicts separately from host boxes and embedded fixtures, checks each run, terrain, track and lift axes, and rejects disconnected room samples. It excludes unplaced walls, patrons, seats pulled out, scenery beyond the blocking shapes, slab construction, loaded turns and simultaneous collisions. The analytic tests are for design comparison only.
+[Access samples](access.tsv) cover the 54 room envelopes at 250 mm spacing after subtracting hard furnishings and a 0.5 m inward offset. Follow orthogonal and diagonal links to the closest tagged approach, then add 1.3 m. Staff use the west wing. The theatre side landing still needs its continuation to discharge. The [verifier](verify.py) tests hard fixtures for conflicts separately from host boxes and embedded fixtures, checks each run, terrain, track and lift axes, and rejects disconnected room samples. The updated run includes modelled end returns and tucked seats. It excludes unplaced walls, patrons, seats pulled out, scenery beyond the blocking shapes, slab construction, loaded turns and simultaneous collisions. The analytic tests are for design comparison only.
 
 Use Python 3.12, Shapely 2, NumPy and SciPy in this checkout. Run the following from this directory. The print step needs Inkscape and Poppler.
 

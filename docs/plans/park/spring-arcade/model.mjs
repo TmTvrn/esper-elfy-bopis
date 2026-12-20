@@ -142,14 +142,14 @@ export function site(){
  for(let x of [-17,17])for(let j=0;j<4;j++)
     put('stone',x,17.2+j*.6,60,5-j*.6,1.3,4-j*.48,C[1+j%2])
  for(const x of [-10,10]){
-   put('flute',x,1.85,-22,2.6,4.45,3,C[1])
+   put('flute',x,1.77,-22,1.77,3.54,1.3,C[1])
    for(let j=0;j<5;j++){
-     const z=-18+j*4.3
-     put('stone',x*(1-j*.12),1.8,z,1.9,2.6,2.9,C[1+j%2])
-     plant(x*(1-j*.12),3.4,z,.9,j%2)
+     const z=-15.8+j*3.85
+     put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2])
+     plant(x*(1-j*.032),3.4,z,.9,j%2)
    }
  }
- box(0,4.25,-22,22,.38,5,C[1]);sign('Wonder Wheel',0,3.9,-24.6,11,1.45)
+ box(0,3.37,-22,22,.34,3,C[1]);sign('Wonder Wheel',0,3.48,-23.54,8,.55)
  // Reuse the checked eased centreline; avoid thousands of tiny draw calls.
  const path=D.track.filter((_,i)=>i%5===0).map(([x,z,y])=>[x,y-.58,z])
  path.push(path[0])
@@ -157,8 +157,10 @@ export function site(){
     beam(path[i-1],path[i],.43,C[1])
     if(i%3===0)put('seed',...path[i],.49,.46,.49,C[5],0,0,0,true)
  }
- for(let [x,z,y] of [[70,49,2.8],[-74,60,11.4],[42,60,11.4],[-23,90,5.6],[96,12,6.2],[-44,89,5.85]]){
-    put('flute',x,y/2,z,1.3,y,1.3,C[1]);put('flute',x,y-1,z,1.75,1.4,1.75,C[2],Math.PI)
+ for(let [x,z] of [[-74,60],[42,60],[-23,90],[96,12],[-44,90]]){
+    const rail=D.track.find(([u,v])=>Math.abs(x-u)<.001&&Math.abs(z-v)<.001)
+    const y=rail[2]-1.12
+    put('flute',x,y/2,z,.93,y,.93,C[1]);put('flute',x,y-.35,z,1.24,.7,1.24,C[2],Math.PI)
  }
  for(let [x,z,y,ang] of [[70,18,0,Math.PI/2],[0,90,6,0],[0,60,12,0]]){
    for(let i=-1;i<=1;i++){
@@ -173,7 +175,9 @@ export function site(){
 function deck(l){
  const {pad,group}=ctx
  // Split only at actual orthogonal cuts, then cut the circular eye analytically.
- const h=D.levels[l],holes=D.holes[l]
+ // Keep stairs in the gross plate take-off, but replace the flat landing with treads here.
+ const h=D.levels[l],holes=D.holes[l].slice()
+ if(l==='G')holes.push(D.items.find(i=>i.k==='stairs'&&i.tag==='Grin'&&i.l==='0').b)
  D.floors[l].forEach(([x,z,w,d])=>{
    let parts=[[x,z,w,d]]
    for(let [a,b,u,v] of holes){
@@ -215,12 +219,13 @@ export function structure(){
     for(const [k,r] of Object.entries(D.rooms)){
        if(r.level!==l)continue
        const [x,z,w,d]=r.b, [field,edge,accent]=D.palette[r.p]
-       pad(r.b,y,.055,edge)
-       pad([x+.19,z+.19,w-.38,d-.38],y+.055,.025,field)
+       const finishY=y-(['L1','S3'].includes(k)?.076:0)
+       pad(r.b,finishY,.055,edge)
+       pad([x+.19,z+.19,w-.38,d-.38],finishY+.055,.025,field)
        if(k!=='S3'&&k!=='L1'){
           // Open frontage, solid end return, and a raised fascia that sets the ceiling datum.
           const width=w*.45
-          if(k!=='S7'&&k!=='DOCK'&&k!=='BACK'&&k!=='DIN')
+          if(k!=='S7'&&k!=='SD'&&k!=='L4'&&k!=='CAFE'&&k!=='DOCK'&&k!=='BACK'&&k!=='DIN')
             box(x+width/2,y+r.h*.47,z+d-.1,width,r.h*.94,.16,edge)
           box(x+w/2,y+r.h-.23,z+.2,w-.2,.42,.38,edge)
           box(x+w/2,y+r.h-.45,z+.02,w-.25,.07,.08,accent,0,0,0,true)
@@ -229,12 +234,35 @@ export function structure(){
        group('lid'+l)
        if(k==='S3'){
          for(let b of [[-40,18,3,24],[-31,18,3,24],[-37,18,6,2],[-37,36,6,6]])pad(b,5.4,.18,edge)
+       }else if(k==='A4'){
+         for(const b of [[26,35,9.5,2],[26,47,9.5,5],[33,37,2.5,10]])pad(b,y+r.h,.19,edge)
        }else pad(r.b,y+r.h,.19,edge)
        group('shell'+l)
     }
  }
+ group('shellG')
+ for(const [x,z,w,d] of [[-40,60,.12,18],[-40,81,.12,1],[-40,81.88,20,.12],[-20.12,60,.12,9.7],[-20.12,72.3,.12,9.7]]){
+   pad([x,z,w,d],1.5,7.6,'#43112a')
+ }
+ sign('Wings',-39.82,4.5,79.5,2.4,.58,'#381729',Math.PI/2)
+ for(let s of [-1,1])for(let i=0;i<3;i++)
+   put('post',-30+s*(2.16+i*.34),5.24,60.28,.27,7.46,.25,i%2?'#7b164a':'#b12749')
+ box(-30,8.1,60,4,2,.33,'#541635')
+ // Closed for the public route. Side exit opens towards the side stair.
+ group('doorsG')
+ box(-20.06,5.29,71,.12,7.58,2.6,'#461937')
+ for(const z of [70.36,71.64]){
+   box(-20.14,2.8,z,.06,2.6,1.24,'#752543')
+   box(-20.19,2.54,z,.05,.09,1.13,C[3])
+ }
+ sign('Exit',-20.2,4.37,71,1.8,.41,'#18535a',-Math.PI/2,'#c2f7bf')
+ for(let j=0;j<12;j++)put('post',-31.84+j*.334,4.25,60.03,.226,5.47,.17,j%2?'#61143d':'#872248')
+ sign('Grin Theatre',-30,5.4,59.79,3.86,.84)
  group('roof')
- box(0,19.84,27.6,80,.34,55.2,C[1])
+ // Leave a seven by ten metre orchard skylight directly in the roof.
+ for(const b of [[-40,0,66,55.2],[33,0,7,55.2],[26,0,7,37],[26,47,7,8.2]])pad(b,19.67,.34,C[1])
+ for(let i=0;i<4;i++)box(26+i*7/3,19.94,42,.13,.31,10,C[6])
+ for(let z of [37,47])box(29.5,19.94,z,7.1,.31,.13,C[1])
  box(-55,11.84,28,30,.32,56,C[2])
  for(const x of [-32,32])box(x,20.75,9,14,1.5,13,C[0])
  box(-15,10.21,69,110,.41,26,C[2])
@@ -264,7 +292,7 @@ export function structure(){
  for(let i=0;i<3;i++)put('band',0,12.4,-.8,4.7-i*.69,4.7-i*.69,2,C[3+i],0,0,0,i===2)
  sign('Wonder Wheel',0,12.4,-1,19,3.3)
  for(let x=-70;x<36;x+=6){
-   box(x+3,5,81.85,5.85,10,.2,x<0?C[0]:'#286584')
+   box(x+3,x<0?5:2.85,81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
  }
  group('shell0')
  sign('The sixth berth',0,3.36,8.55,5.8,.91)
@@ -272,7 +300,7 @@ export function structure(){
    const {k,b,h,l,p,tag}=item,[x,z,w,d]=b,[a,c,f]=D.palette[p]||D.palette.CREW,y=D.levels[l]+item.y
    group('shell'+l)
    if(['screen','lintel','partition','suite','riser','rock'].includes(k)){
-      pad(b,y,k==='lintel'?5.5-item.y:h,c)
+      pad(b,y,k==='lintel'?5.5-item.y:h,p==='S3'?a:c)
       if(k==='screen'||k==='lintel')pad(b,y+h*.77,.07,f,true)
    }
    if(k==='root')put('flute',x+.18,y+3,z+.18,.19,6,.19,C[1])
@@ -335,11 +363,11 @@ export function spring(){
    box(...p(a,14.08,6*i-.06),1.04,.12,1.98,C[6],0,a)
  }
  for(let i=0;i<6;i++){
-    const a=tau*i/6+.25
+    const a=tau*i/6
     let pts=[]
-    for(let j=0;j<28;j++)pts.push(p(a+j*.095,4.1+.73*sin(j*.3),.8+j*.433))
+    for(let j=0;j<28;j++)pts.push(p(a+j*.095,4.1+.73*sin(j*.3)-Math.min(2.5,Math.max(0,(j-8)*.34)),.8+j*.433))
     tube(pts,.27,i%2?'#385286':'#55dcc6',false,true)
-    for(let j=0;j<5;j++)put('round',...p(a+j*.19,7.5-j*.68,1+j*1.35),.52,.77,.51,[C[6],C[2],C[5]][j%3])
+    for(let j=0;j<5;j++)put('round',...p(a+j*.05,7.5-j*.72,1+j*1.35),.52,.77,.51,[C[6],C[2],C[5]][j%3])
     put('stone',...p(a,7.6,5.97),1.27,.49,.73,C[6],0,a-Math.PI/2)
     put('seed',...p(a,7.6,6.53),.29,.64,.29,C[7],0,0,.36,true)
  }
