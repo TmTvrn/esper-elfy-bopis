@@ -36,6 +36,56 @@ def collision():
         assert hill.distance(track)>2.26,(x,z,hill.distance(track))
     return pairs
 
+def boh():
+    """Back-of-house overhaul: freight basin, utilidor lanes, crew zoning and quick ways down."""
+    import re
+    src=(HERE/'boh.mjs').read_text()
+    for k,v in BOH.items():
+        m=re.search(k+r':\[([^\]]*)\]',src)
+        if m:assert [float(x) for x in m.group(1).split(',')]==[float(x) for x in v],('ANCHOR differs from plan.py',k)
+    S=train.SITE
+    basin,quay,apron=[train.rect(S[k]) for k in ('Basin','Quay','Apron')]
+    assert size(basin)==BOH['basin'] and size(quay)==BOH['basinQuay'] and quay.distance(basin)==0 and quay.distance(apron)==0
+    assert train.rect(S['Shore']).distance(train.rect(S['Freight']))==0
+    for k,a in S.items():
+        if k not in ('Basin','Quay','Shore'):assert basin.intersection(train.rect(a)).area==0,k
+    track=LineString([p[:2] for p in train.TRACK])
+    assert basin.distance(track)>10,basin.distance(track)
+    for x,z,w,d,h in terrain:
+        gap=scale(Point(x,z).buffer(1,quad_segs=128),w,d).distance(basin)
+        assert gap>.25*min(w,d),('terrain bands reach the basin',x,z,gap)
+    hl,hh,hw=BOH['hull']
+    wx,wy,wz=BOH['water']
+    assert basin.buffer(-4).covers(box(wx-hl/2,wz-hw/2,wx+hl/2,wz+hw/2)),'water-landed hull needs 4 m of open water'
+    hx,hy,hz=BOH['hover']
+    air=box(hx-hl/2,hz-hw/2,hx+hl/2,hz+hw/2)
+    assert apron.covers(air),'hover hull stays over the apron'
+    bad=[p for p in train.TRACK if air.buffer(2.3).contains(Point(p[:2])) and hy-hh/2<p[2]+3.7+.5]
+    if bad:print('NOTE hover hull at y',hy,'is inside the train envelope for',len(bad),'track points at y',round(min(p[2] for p in bad),1),'-',round(max(p[2] for p in bad),1),'; raise hover to y >=',round(max(p[2] for p in bad)+3.7+.5+hh/2,1))
+    # Lanes: widths, inside the slab, clear of every solid, room and shaft on the level.
+    slab=plate('B')
+    lanes=[q for q in solids if q['k']=='lane']
+    assert {q['tag'] for q in lanes}=={'Tugger south','Walk south','Tugger north','Walk north','Tugger west','Walk west'}
+    for q in lanes:
+        g=B(q['b'])
+        assert g.difference(slab).area<1e-5,q
+        assert min(q['b'][2:])>=(3 if q['p']=='TUG' else 1.8)-1e-9,q
+        assert not any(g.intersection(B(o['b'])).area>1e-6 for o in solids if o['l']=='B' and o['solid']),q
+        assert not any(g.intersection(B(r['b'])).area>1e-6 for r in rooms.values() if r['level']=='B'),q
+        assert not any(g.intersection(B(b)).area>1e-6 for (l,_),b in shafts.items() if l=='B'),q
+    assert sum(1 for r in rooms if r.startswith('NICHE'))==3
+    # Zoning: games keep 18 m from the sleepers (HUSH and CAFE share a wall that crew.mjs buffers).
+    assert B(rooms['HUSH']['b']).distance(B(rooms['PLAY']['b']))>=18
+    assert B(rooms['CAFE']['b']).covers(box(-52.5,11.5,-40.2,16.3)),'CAFE annex'
+    assert B(rooms['CAFE']['b']).distance(B(shafts['1','WL-W']))>0
+    # Every crew room is within 15 m of a lift or stair that reaches the Underway.
+    links={l:[B(b) for (a,k),b in shafts.items() if a==l and ('B',k) in shafts] for l in '01'}
+    for k,r in rooms.items():
+        if r['level'] in '01' and r['b'][0]<-40:
+            d=min(B(r['b']).distance(g) for g in links[r['level']])
+            assert d<=15,('no quick way down',k,d)
+    for need in ('LAUN','MAINT','BRIEF','PLAZ'):assert need in rooms,need
+
 def walk(l,crew=False):
     # Do not allow through paths across the public / back-of-house boundary.
     space=plate(l)
@@ -95,6 +145,7 @@ if __name__=='__main__':
     assert __debug__
     write()
     count=collision()
+    boh()
     train.verify()
     rows=sum([walk(l) for l in Y]+[walk(l,True) for l in '01'],[])
     with open(HERE/'access.tsv','w') as f:
