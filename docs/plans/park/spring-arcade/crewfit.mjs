@@ -736,12 +736,237 @@ export default function build(){
  }
 
  // =====================================================================================================
+ // THE WORKING ROOMS, second pass (Art Room crew2 seat). One identity piece per room, plus clutter that tells you the job.
+ //   OPS stock control : receiving desk with scanners, an RFID scan gate over the cart route, a taped cage bay, pallet jack
+ //   FIRE pumps        : two red fire pumps on a skid line, controllers, riser pipework, jockey pump, red keep-clear floor
+ //   MEP power         : cable drops from the tray into the switchgear, insulating mat, lockout locker, cable drums
+ //   CTRL show control : a lit show clock over the monitor wall, flight cases
+ //   LAUN laundry      : the costume rail gets a hat shelf, garment covers and a sign; pressing counter and ironing board
+ //   MAINT maintenance : work-order board, tyre stacks, a rolling parts cart
+ // Aisles stay 1.2 m or more; the cart route (x -58 to -45.25 along z 42, 1.8 m swept) and the fire lane (x -45..-43, z 0..4) stay open.
+ // =====================================================================================================
+ const SLATE='#2c3550', STEELD='#8a96a8', FIREQ='#d9433f', FIREQD='#9a2a28', WATER='#2f78e6', PAPER='#eef3f2'
+ // roll cage: wire sides, a base deck, four castors, a coloured tote load and a yellow label card on the +z (aisle) face
+ const rollCage=(x,z,col,y0,lh=.6)=>{
+    const w=.4,d=.35,hh=1.7
+    bx(x-w,x+w,y0+.1,y0+.16,z-d,z+d,STEELD)
+    for(const sx of [-1,1])for(const sz of [-1,1]){
+       cyl(x+sx*w,y0+.16,y0+hh,z+sz*d,.02,STEELD)
+       discX(x+sx*(w-.06),y0+.06,z+sz*(d-.06),.06,.05,INK)
+    }
+    for(const yy of [.55,1.05,1.5,hh-.02]){
+       bx(x-w,x+w,y0+yy,y0+yy+.02,z-d,z-d+.02,STEELD);bx(x-w,x+w,y0+yy,y0+yy+.02,z+d-.02,z+d,STEELD)
+       bx(x-w,x-w+.02,y0+yy,y0+yy+.02,z-d,z+d,STEELD);bx(x+w-.02,x+w,y0+yy,y0+yy+.02,z-d,z+d,STEELD)
+    }
+    for(let i=0;i<6;i++)bx(x-w+.1+i*.12,x-w+.11+i*.12,y0+.2,y0+hh-.02,z+d-.012,z+d-.004,'#b9c3d0')
+    bx(x-w+.04,x+w-.04,y0+.18,y0+.18+lh,z-d+.04,z+d-.04,col)
+    bx(x-w+.04,x+w-.04,y0+.18+lh,y0+.22+lh,z-d+.04,z+d-.04,mixc(col,'#ffffff',.35))
+    bx(x-.13,x+.13,y0+1.02,y0+1.24,z+d,z+d+.02,HAZ);bx(x-.1,x+.1,y0+1.1,y0+1.14,z+d+.02,z+d+.03,INK);bx(x-.1,x+.02,y0+1.17,y0+1.19,z+d+.02,z+d+.03,INK)
+ }
+ // ---------------------------------------------------------------------------------------------------
+ // OPS STOCK CONTROL (L0, x -57..-44.2): slate and hazard yellow
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfit0')
+ {
+  const F=0
+  // the 1.8 m cart route, marked: dashed edge lines and east-pointing chevrons (route z 41.1..42.9, x -58 to -45.25)
+  for(let x=-57.6;x<-45.6;x+=1.6){rect([x,41.04],[x+.8,41.12],F,HAZ,.012);rect([x,42.88],[x+.8,42.96],F,HAZ,.012)}
+  for(let x=-56.6;x<-46;x+=2.6)chevron(x,F+.012,42,.5,.36,HAZ,1)
+  // scan gate: an RFID arch over the route, hazard feet, reader faces, lit cyan scan strip, "Scan in" both ways
+  {
+   const gx=-55.2
+   for(const z of [40.1,43.0]){
+      bx(gx-.15,gx+.15,F,3.3,z-.15,z+.15,SLATE)
+      bx(gx-.2,gx+.2,F,F+.28,z-.2,z+.2,HAZ);bx(gx-.205,gx+.205,F+.09,F+.14,z-.205,z+.205,INK)
+      bx(gx-.1,gx+.1,F+1.1,F+1.55,z+(z<41?.15:-.15)-.01,z+(z<41?.15:-.15)+.01,INK)
+      bx(gx-.07,gx+.07,F+1.15,F+1.5,z+(z<41?.16:-.16)-.005,z+(z<41?.16:-.16)+.005,SIG,true)
+   }
+   bx(gx-.2,gx+.2,3.3,3.78,39.9,43.2,SLATE);bx(gx-.205,gx+.205,3.74,3.78,39.9,43.2,HAZ)
+   bx(gx-.06,gx+.06,3.27,3.3,40.3,42.8,SIG,true)
+   sign('Scan in',gx-.22,3.54,41.55,2.2,.36,HAZ,-PI/2,INK);sign('Scan in',gx+.22,3.54,41.55,2.2,.36,HAZ,PI/2,INK)
+   for(const z of [40.1,43.0])chevron(gx,F+.014,z,.3,.24,INK,1)
+  }
+  // receiving desk against the QA block: scanners in cradles, label printer, two monitors, the heading plate above
+  {
+   bx(-53.4,-49.8,F,F+1.04,37.62,38.45,SLATE);bx(-53.4,-49.8,F+.62,F+.66,38.45,38.5,HAZ)
+   bx(-53.46,-49.74,F+1.04,F+1.1,37.62,38.52,'#d9dee6');bx(-53.46,-49.74,F+1.04,F+1.1,38.5,38.55,HAZ)
+   for(const [x,z0] of [[-52.7,0],[-51.3,0]]){
+      bx(x-.04,x+.04,F+1.1,F+1.2,37.95,38.03,INK);bx(x-.3,x+.3,F+1.2,F+1.62,38.03,38.09,INK)
+      bx(x-.27,x+.27,F+1.23,F+1.59,38.09,38.1,'#1f3a58',true)
+      for(let k=0;k<3;k++)bx(x-.22,x-.22+.2+.14*k,F+1.3+.09*k,F+1.33+.09*k,38.1,38.11,k%2?SIG:AMBER,true)
+   }
+   for(const x of [-50.5,-50.2,-49.9]){
+      bx(x-.04,x+.04,F+1.1,F+1.22,38.2,38.32,INK)
+      put('box',x,F+1.3,38.26,.045,.2,.05,HAZ,.5,0,0);dot(x,F+1.35,38.2,.014,RED,true)
+   }
+   bx(-50.95,-50.6,F+1.1,F+1.3,38.12,38.36,PAPER);bx(-50.9,-50.65,F+1.1,F+1.12,38.36,38.58,'#ffffff');dot(-50.7,F+1.25,38.37,.014,GREEN,true)
+   put('post',-52.0,F+1.12,38.25,.16,.04,.16,INK);put('post',-52.0,F+1.15,38.25,.13,.02,.13,HAZ)
+   sign('Stock control',-51.6,F+1.8,37.64,3.3,.34,HAZ,PI,INK)
+  }
+  // tote scale beside the desk
+  bx(-49.7,-48.8,F,F+.12,37.95,38.85,STEELD);bx(-49.7,-48.8,F+.12,F+.15,37.95,38.85,HAZ)
+  bx(-49.7,-49.6,F+.15,F+1.15,38.7,38.8,INK);bx(-49.78,-49.55,F+1.15,F+1.4,38.6,38.9,INK);bx(-49.77,-49.56,F+1.2,F+1.35,38.6,38.61,AMBER,true)
+  bx(-49.5,-49.0,F+.15,F+.45,38.1,38.6,SUN);bx(-49.52,-48.98,F+.45,F+.48,38.08,38.62,mixc(SUN,'#ffffff',.3))
+  // blade sign hung over the desk aisle, readable down the cross aisle from both ends
+  for(const z of [38.4,40.0])beam([-51.6,5.1,z],[-51.6,4.05,z],.012,INK)
+  bx(-51.66,-51.54,3.55,4.05,38.2,40.2,SLATE);bx(-51.67,-51.53,3.55,3.58,38.2,40.2,HAZ)
+  sign('Stock control',-51.68,3.8,39.2,1.9,.4,HAZ,-PI/2,INK);sign('Stock control',-51.52,3.8,39.2,1.9,.4,HAZ,PI/2,INK)
+  // cage bay: taped outline, four loaded cages in a row against the Totes block, two nested empties by the cold block
+  rect([-48.5,37.75],[-48.42,39.2],F,HAZ,.012);rect([-44.8,37.75],[-44.72,39.2],F,HAZ,.012);rect([-48.5,39.12],[-44.72,39.2],F,HAZ,.012)
+  rollCage(-48.0,38.45,TEAL2,F,.9);rollCage(-47.1,38.45,SUN,F,.5);rollCage(-46.2,38.45,PLUM2,F,1.0);rollCage(-45.3,38.45,SKY2,F,.7)
+  sign('Cage bay',-46.65,F+1.78,37.64,1.7,.3,SLATE,PI,HAZ)
+  rollCage(-56.3,38.45,'#8a96a8',F,.0);rollCage(-56.15,38.65,'#8a96a8',F,.0)
+  // pallet jack parked with its forks to the aisle, next to the cold block
+  {
+   const x=-54.2
+   for(const s of [-1,1]){bx(x+s*.2-.07,x+s*.2+.07,F+.06,F+.14,37.9,39.0,'#5a6577');discX(x+s*.2,F+.06,38.95,.06,.1,INK)}
+   bx(x-.28,x+.28,F+.12,F+.34,37.75,38.15,FIREQ);beam([x,F+.3,37.95],[x,F+1.15,37.78],.025,STEELD);bx(x-.14,x+.14,F+1.12,F+1.2,37.7,37.82,HAZ)
+  }
+  // a loose tote stack on the cold block's face and a "Cold stock" plate
+  for(let i=0;i<4;i++){bx(-55.65,-55.15,F+i*.2,F+.18+i*.2,37.8,38.4,i%2?WHITE:TEAL2);bx(-55.67,-55.13,F+.16+i*.2,F+.2+i*.2,37.78,38.42,TEAL)}
+  sign('Cold stock',-54.8,F+1.75,37.64,1.6,.3,TEAL,PI,IVORY)
+ }
+
+ // ---------------------------------------------------------------------------------------------------
+ // FIRE PUMPS (L0, x -49.5..-40.15, z 0..11): fire red and water blue. Pumps on the east partition (z 0..9), lane x -45..-43 kept clear
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfit0')
+ {
+  const F=0, XW=-40.15
+  // floor: red keep-clear border round the pump zone and a hatched lane edge
+  rect([-44.7,3.95],[-44.6,9.9],F,FIREQ,.012);rect([-44.7,3.95],[-40.2,4.05],F,FIREQ,.012);rect([-44.7,9.8],[-40.2,9.9],F,FIREQ,.012)
+  for(let z=4.2;z<9.7;z+=.55)put('box',-44.65,F+.014,z+.2,.12,.01,.45,PAPER,0,.6,0)
+  // controllers: two tall red enclosures on the wall, lamps and a window
+  for(const z0 of [.5,1.45]){
+     bx(XW-.45,XW,F,F+1.95,z0,z0+.85,FIREQ);bx(XW-.47,XW-.45,F+.1,F+1.85,z0+.05,z0+.8,FIREQD)
+     bx(XW-.48,XW-.47,F+1.3,F+1.7,z0+.15,z0+.7,'#1f3a58',true);bx(XW-.485,XW-.48,F+1.4,F+1.45,z0+.2,z0+.55,SIG,true)
+     dot(XW-.49,F+1.1,z0+.2,.03,GREEN,true);dot(XW-.49,F+1.1,z0+.34,.03,AMBER,true);dot(XW-.49,F+1.1,z0+.48,.03,RED,true)
+     bx(XW-.5,XW-.47,F+.8,F+.95,z0+.7,z0+.76,STEEL)
+  }
+  // hose reel cabinet
+  bx(XW-.35,XW,F+.8,F+1.95,3.05,3.95,FIREQ);bx(XW-.37,XW-.35,F+.95,F+1.8,3.12,3.88,GLASS);discX(XW-.4,F+1.37,3.5,.3,.05,FIREQD);discX(XW-.43,F+1.37,3.5,.18,.05,'#ffe0b0')
+  bx(XW-.4,XW-.35,F+1.82,F+1.92,3.3,3.7,IVORY)
+  // two fire pumps on skids, water supply header from the west
+  for(const [zc,tag] of [[5.0,'Pump 1'],[7.0,'Pump 2']]){
+     bx(-43.05,XW-.1,F,F+.14,zc-.55,zc+.55,'#3a3f58')
+     put('post',-41.5,F+.55,zc,.34,1.1,.34,FIREQ,0,0,PI/2)
+     for(let k=0;k<6;k++)discX(-41.95+k*.18,F+.55,zc,.365,.04,FIREQD)
+     discX(-40.62,F+.55,zc,.3,.05,STEELD)
+     discX(-42.5,F+.55,zc,.5,.3,FIREQ);discX(-42.7,F+.55,zc,.35,.06,FIREQD)
+     discZ(-42.5,F+.75,zc-.32,.1,.03,PAPER);discZ(-42.5,F+.75,zc-.335,.075,.02,INK)
+     beam([-42.5,F+.9,zc],[-42.5,2.2,zc],.11,FIREQ);for(const y of [F+1.5]){discX(-42.5,y,zc,.17,.05,STEELD)}
+     beam([-44.3,F+.55,zc],[-42.65,F+.55,zc],.13,WATER);discX(-43.05,F+.55,zc,.2,.06,STEELD);discX(-43.9,F+.55,zc,.17,.05,STEELD)
+     sign(tag,-43.07,F+.38,zc,.85,.2,FIREQD,-PI/2,IVORY)
+  }
+  beam([-42.5,2.2,4.9],[-42.5,2.2,7.1],.12,FIREQ);beam([-42.5,2.2,7.1],[-42.5,4.1,7.1],.12,FIREQ);beam([-42.5,4.1,.6],[-42.5,4.1,9.6],.12,FIREQ)
+  for(const z of [.6,2.6,4.6,6.6,8.6])beam([-42.5,4.1,z],[-42.5,5.0,z],.015,INK)
+  beam([-44.3,F+.55,4.4],[-44.3,F+.55,9.0],.2,WATER);beam([-44.3,F+.55,9.0],[-44.3,4.6,9.0],.18,WATER);beam([-44.3,4.6,9.0],[-42.6,4.1,9.0],.18,WATER)
+  for(const z of [4.4,9.0])discZ(-44.3,F+.55,z+(z<5?-.05:.05),.24,.06,STEELD)
+  for(const y of [1.2,2.2]){discZ(-44.3,y,9.0-.0,.14,.04,FIREQ);discZ(-44.3,y,9.04,.05,.05,STEELD)}
+  // jockey pump and a pressure vessel at the end of the wall
+  bx(-42.4,XW-.1,F,F+.1,8.25,8.95,'#3a3f58');put('post',-41.3,F+.35,8.6,.17,.7,.17,WATER,0,0,PI/2);discX(-42.0,F+.35,8.6,.26,.2,WATER)
+  // heading plates: on the wall over the pumps, and a blade over the lane that the south door sees first
+  sign('Fire pumps',XW-.05,F+1.95,5.95,1.9,.4,FIREQ,-PI/2,IVORY)
+  for(const x of [-44.7,-43.3])beam([x,5.1,3.6],[x,4.0,3.6],.012,INK)
+  bx(-45.1,-42.9,3.45,3.95,3.54,3.66,FIREQD);sign('Fire pumps',-44,3.7,3.52,2.1,.4,FIREQ,0,IVORY);sign('Fire pumps',-44,3.7,3.68,2.1,.4,FIREQ,PI,IVORY)
+ }
+
+ // ---------------------------------------------------------------------------------------------------
+ // MEP POWER (L0, x -70..-66): the switchgear gets its feeds, a mat, a lockout locker and cable drums
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfit0')
+ {
+  const S=.08
+  rect([-69.1,14.9],[-67.9,25.1],S,'#1b1a33',.012);rect([-67.96,14.9],[-67.9,25.1],S+.012,HAZ,.006)
+  for(const zc of [15.85,18.25,20.65,23.05]){
+     tube([[-69.55,4.2,zc],[-69.55,3.4,zc],[-69.55,2.45,zc]],.06,INK)
+     for(const y of [2.6,3.5])bx(-69.64,-69.46,y,y+.06,zc-.09,zc+.09,HAZ)
+  }
+  // lockout locker with padlocks and an arc-flash hood, extinguisher at the south end
+  bx(-69.9,-69.4,S,S+1.9,24.35,25.15,FIREQ);bx(-69.4,-69.38,S+.1,S+1.8,24.4,25.1,FIREQD)
+  bx(-69.38,-69.34,S+1.45,S+1.5,24.4,25.1,STEEL);for(let i=0;i<6;i++)bx(-69.36,-69.32,S+1.32,S+1.45,24.45+.11*i,24.49+.11*i,i%2?HAZ:RED)
+  sign('Lockout',-69.33,S+1.7,24.75,.7,.2,INK,PI/2,HAZ)
+  put('dome',-69.65,S+1.9,24.75,.24,.16,.24,HAZ)
+  cyl(-69.7,S,S+.55,14.55,.09,FIREQ);put('seed',-69.7,S+.57,14.55,.08,.06,.08,INK);bx(-69.6,-69.58,S+.6,S+.9,14.5,14.6,PAPER)
+  for(const [x,z] of [[-67.5,24.75],[-66.8,24.8]]){
+     put('post',x,S+.04,z,.42,.08,.42,'#5a6577');put('post',x,S+.52,z,.42,.08,.42,'#5a6577');put('post',x,S+.28,z,.24,.48,.24,'#e06a1f')
+     for(let k=0;k<3;k++)put('post',x,S+.14+k*.14,z,.27,.03,.27,'#c25517')
+  }
+ }
+
+ // ---------------------------------------------------------------------------------------------------
+ // CTRL SHOW CONTROL (L1): a show clock hung over the monitor wall and flight cases in the corner
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfit1')
+ {
+  const Yc=6.08
+  bx(-57.5,-57.3,Yc+3.98,Yc+4.72,32.7,35.3,INK);bx(-57.3,-57.28,Yc+4.0,Yc+4.7,32.75,35.25,'#11101f')
+  const seg={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'}
+  const yb=Yc+4.12,t=.04,h=.2,w=.22,p=h+t
+  const digit=(d,zc)=>{
+     const P={a:[0,yb+2*p,1],g:[0,yb+p,1],d:[0,yb,1],f:[-w/2,yb+1.5*p,0],b:[w/2,yb+1.5*p,0],e:[-w/2,yb+.5*p,0],c:[w/2,yb+.5*p,0]}
+     for(const k of seg[d]){const [dz,y,hor]=P[k];bx(-57.28,-57.265,y-(hor?t/2:p/2),y+(hor?t/2:p/2),zc+dz-(hor?w/2+t/2:t/2),zc+dz+(hor?w/2+t/2:t/2),AMBER,true)}
+  }
+  digit(1,33.35);digit(9,33.72);digit(3,34.38);digit(0,34.75);dot(-57.268,yb+.5*p,34.05,.026,AMBER,true);dot(-57.268,yb+1.5*p,34.05,.026,AMBER,true)
+  sign('Show clock',-57.28,Yc+4.82,34.0,1.1,.2,INK,PI/2,SIG)
+  beam([-57.42,Yc+4.72,32.8],[-57.42,Yc+5.2,32.8],.012,INK);beam([-57.42,Yc+4.72,35.2],[-57.42,Yc+5.2,35.2],.012,INK)
+  // flight cases: black with chrome corners and a yellow stencil bar, stacked in the south-west corner
+  for(const [x,z,y,w,d,h] of [[-56.85,31.55,0,.9,.55,.6],[-56.8,31.55,.6,.8,.5,.45],[-57.05,32.2,0,.45,.55,.5]]){
+     bx(x-w/2,x+w/2,Yc+y,Yc+y+h,z-d/2,z+d/2,'#1d1c2c')
+     for(const sx of [-1,1])for(const sz of [-1,1])bx(x+sx*(w/2)-.03,x+sx*(w/2)+.03,Yc+y,Yc+y+h,z+sz*d/2-.03,z+sz*d/2+.03,'#c9d0da')
+     bx(x-w/2+.06,x+w/2-.06,Yc+y+h*.45,Yc+y+h*.45+.05,z+d/2,z+d/2+.012,HAZ)
+  }
+ }
+
+ // ---------------------------------------------------------------------------------------------------
+ // LAUN LAUNDRY (B, x -70..-63.6): the costume rail becomes a landmark; a pressing counter, an ironing board and baskets
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfitB')
+ {
+  // hat shelf over the rail, hat boxes, and a plate for the rail
+  bx(-69.4,-64.0,SB+2.14,SB+2.2,31.15,31.85,'#46506e')
+  for(let i=0;i<9;i++){const x=-69.1+.56*i,r=.14+.04*(i%3);put('post',x,SB+2.2+.1,31.5,r,.2,r,[PLUM2,GOLD,ROSE,TEAL2,'#d84178'][i%5]);put('post',x,SB+2.31,31.5,r+.01,.03,r+.01,IVORY)}
+  for(const x of [-67.6,-65.8])bx(x-.03,x+.03,SB+2.2,SB+2.32,31.82,31.88,'#46506e')
+  sign('Costume rail',-66.7,SB+2.47,31.9,2.0,.3,PLUM,PI,GOLD)
+  for(let k=0;k<6;k++){const x=-68.89+.84*k;bx(x-.1,x+.1,SB+.4,SB+1.7,31.4,31.6,'#e8f3f2');bx(x-.01,x+.01,SB+.4,SB+1.7,31.6,31.61,'#b8d0d0')}
+  // pressing counter: steam press head, ironing board, and a laundry basket by the folding table
+  bx(-69.6,-67.9,SB,SB+.9,35.95,36.65,SLATE);bx(-69.65,-67.85,SB+.9,SB+.94,35.9,36.7,'#e8f3f2')
+  bx(-69.4,-68.4,SB+.94,SB+1.2,36.05,36.55,STEELD);bx(-69.4,-68.4,SB+1.2,SB+1.26,36.05,36.55,INK);beam([-68.4,SB+1.1,36.3],[-68.0,SB+1.35,36.3],.03,HAZ)
+  for(let i=0;i<4;i++)dot(-69.45+.1*i,SB+.94+.14,36.58,.02,i%2?AQUA:AMBER,true)
+  bx(-67.6,-66.0,SB+.88,SB+.93,35.85,36.25,'#fff1c4');for(const x of [-67.4,-66.2])beam([x,SB+.88,36.05],[x+.15,SB,36.05],.02,STEELD)
+  for(const z of [33.2,33.85]){bx(-69.35,-68.8,SB,SB+.42,z-.27,z+.27,'#c58f5a');bx(-69.37,-68.78,SB+.42,SB+.45,z-.29,z+.29,'#8a5a30');bx(-69.3,-68.85,SB+.45,SB+.58,z-.22,z+.22,[WHITE,AQUA][z>33.5?1:0])}
+ }
+
+ // ---------------------------------------------------------------------------------------------------
+ // MAINT MAINTENANCE (B): a work-order board on the parts locker, tyre stacks in the south-west corner, a rolling parts cart
+ // ---------------------------------------------------------------------------------------------------
+ group('crewfitB')
+ {
+  // work-order board on the east face of the parts locker, where the walk from the door ends; header plate over it
+  bx(-58.5,-58.44,SB+1.1,SB+2.1,33.0,35.6,SLATE);bx(-58.5,-58.43,SB+2.1,SB+2.15,32.95,35.65,HAZ);bx(-58.5,-58.43,SB+1.05,SB+1.1,32.95,35.65,HAZ)
+  sign('Work orders',-58.4,SB+2.3,34.3,1.5,.24,INK,PI/2,HAZ)
+  for(const [i,[t,c]] of [['To do',HAZ],['Doing',SUN],['Done',GREEN]].entries()){
+     const z=33.45+i*.85
+     sign(t,-58.41,SB+1.95,z,.7,.16,INK,PI/2,c)
+     for(let k=0;k<4;k++)if(rnd(i*9+k)>.3-.12*i)box(-58.4,SB+1.7-k*.17,z+(rnd(k*4+i)-.5)*.05,.012,.13,.4,[IVORY,'#ffd9a0','#cfd8ff','#ffb6c8'][(i+k)%4],(rnd(i+k*7)-.5)*.08,0,0)
+  }
+  // tyre stacks in the south-west corner, a spare wheel on top of one
+  for(const [x,n] of [[-58.0,4],[-57.35,3]]){
+     for(let i=0;i<n;i++){put('post',x,SB+.12+i*.22,31.65,.36,.2,.36,'#1c1d23');put('post',x,SB+.12+i*.22,31.65,.2,.21,.2,'#5a6577')}
+  }
+  bx(-56.9,-56.0,SB+.12,SB+.16,35.6,36.2,'#46506e');bx(-56.9,-56.0,SB+.16,SB+.55,35.6,35.65,HAZ);bx(-56.9,-56.0,SB+.16,SB+.55,36.15,36.2,HAZ)
+  bx(-56.86,-56.56,SB+.16,SB+.5,35.65,36.15,SUN);bx(-56.32,-56.02,SB+.16,SB+.5,35.65,36.15,TEAL2)
+  beam([-56.9,SB+.5,35.62],[-57.15,SB+1.05,35.62],.02,STEELD);beam([-56.9,SB+.5,36.18],[-57.15,SB+1.05,36.18],.02,STEELD);bx(-57.2,-57.1,SB+1.0,SB+1.08,35.6,36.2,HAZ)
+  for(const [x,z] of [[-56.85,35.7],[-56.05,35.7],[-56.85,36.1],[-56.05,36.1]])discX(x,SB+.08,z,.05,.04,INK)
+ }
+
+ // =====================================================================================================
  // NIGHT: a different mood, not a dimmer (guide §12). One coloured pool per zone, hidden by day.
  // =====================================================================================================
  {
   const lamp=(g,c,i,d,x,y,z)=>{const p=new T.PointLight(c,i,d,2);p.position.copy(V(x,y,z));g.add(p)}
   let g=group('nightcrewfit0')
-  lamp(g,'#ffb070',38,16,-66.2,3.8,35.5);lamp(g,'#ffc247',34,15,-61,3.9,49.5);lamp(g,'#ffe9a0',20,10,-68,3.2,20)
+  lamp(g,'#ffb070',38,16,-66.2,3.8,35.5);lamp(g,'#ffc247',34,15,-61,3.9,49.5);lamp(g,'#ffe9a0',20,10,-68,3.2,20);lamp(g,'#d8ecff',26,11,-51.6,3.0,39.4);lamp(g,'#ff9a80',28,10,-43.4,3.2,6.2)
   g=group('nightcrewfit1')
   lamp(g,'#ffe3bc',44,22,-60,9.6,25.5);lamp(g,'#a8fff0',26,13,-46,9.0,25);lamp(g,'#ffb8e8',40,18,-49,9.8,41)
   lamp(g,'#8ff4ff',24,11,-55.7,9.3,34);lamp(g,'#ffb8e8',22,12,-49,9.6,53);lamp(g,'#ffcf7a',32,14,-41.8,9.2,33.5)

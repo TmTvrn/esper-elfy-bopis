@@ -234,6 +234,31 @@ export default function build(){
   accessPanel(x,z,face,yb,{duct,s});placed.crew.push([x,z,face])
  }
 
+ // ---- Crew working rooms and the kitchen / locker hall (second pass, crew2 seat): the same panel, on the solid wall faces that
+ //      crewfit.mjs and layout.json leave. Each y is the bottom edge, absolute. Every spot is above the dressing on that face and
+ //      clear of doors, lifts, equipment and the crew tea annex (art-crew.mjs, x -52.4..-51.5, z 14.1..16.27).
+ placed.crewfit=[]
+ const Yc1=ctx.D.levels['1']
+ for(const [grp,x,z,face,yb,duct] of [
+  // MEP power (L0): west wall inner face x -69.84, above the switchgear tops (2.38) and below the cable tray (4.2)
+  ['crewfit0',-69.84,17.05,'E',2.7,.3],['crewfit0',-69.84,21.85,'E',2.7,.3],
+  // OPS stock control (L0): west face of the OPS1 cart lift core, above its light rings, door is on the south face
+  ['crewfit0',-44.15,47.2,'W',3.45,.3],
+  // FIRE pumps (L0): east partition, west face x -40.15, above the pump skids and controllers
+  ['crewfit0',-40.15,2.0,'W',2.5,.3],['crewfit0',-40.15,7.8,'W',2.5,.3],
+  // LOCK changing hall (L1): west wall inner face x -69.96, above the drying cupboards (2.3) and their sign (to 2.75)
+  ['crewfit1',-69.96,22.3,'E',Yc1+2.95,.3],['crewfit1',-69.96,28.4,'E',Yc1+2.95,.3],
+  // CAFE free kitchen (L1): east partition, west face x -40.15; booth backs top out at 1.55, lanterns hang 1 m off the wall
+  ['crew1',-40.15,1.9,'W',Yc1+2.45,.3],['crew1',-40.15,7.75,'W',Yc1+2.45,.3],
+  // CTRL show control (L1): the service back of the monitor wall, x -57.5, facing west
+  ['crewfit1',-57.5,32.5,'W',Yc1+2.1,0],['crewfit1',-57.5,35.4,'W',Yc1+2.1,0],
+  // LAUN laundry (B): west wall, mid-bay between pilasters (z 30 and 36 and 42), under the frieze like the Underway runs
+  ['crewfitB',-69.83,33.1,'E',Y0B+2.15,.2],['crewfitB',-69.83,38.9,'E',Y0B+2.15,.2],
+  // MAINT maintenance (B): north wall inner face z 40.83, mid-bay between pilasters, above the red tool chests
+  ['crewfitB',-57,40.83,'S',Y0B+2.15,.2],['crewfitB',-51,40.83,'S',Y0B+2.15,.2]]){
+  use(grp);accessPanel(x,z,face,yb,{duct});placed.crewfit.push([x,z,face])
+ }
+
  // =======================================================================================================
  // 2. GRITVOW PLATE UNIT (Studio #89 / Vehicles #34): the wheeled SV equipment caddy. Keeps from the image: charcoal housing, the
  //    angular yellow stripe, the maker's plate, black corrugated hose, yellow brush, wheels and handle. Refined S and V on the side.
