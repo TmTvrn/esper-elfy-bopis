@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 1180" style="font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif">
+<defs><pattern id="grid1" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2d2745"/></pattern></defs>
+<rect x="0.00" y="0.00" width="1660.00" height="1180.00" rx="0" fill="#100f23" stroke="none" stroke-width="0"/>
+<rect x="0.00" y="0.00" width="1660.00" height="1180.00" rx="0" fill="url(#grid1)" stroke="none" stroke-width="0"/>
+<circle cx="66.00" cy="48.00" r="21.00" fill="#272046" stroke="#c0a0ff" stroke-width="1.6"/>
+<circle cx="79.00" cy="48.00" r="3.40" fill="#65efcb" stroke="none" stroke-width="1.5"/>
+<circle cx="72.50" cy="59.26" r="3.40" fill="#ffd183" stroke="none" stroke-width="1.5"/>
+<circle cx="59.50" cy="59.26" r="3.40" fill="#ff9080" stroke="none" stroke-width="1.5"/>
+<circle cx="53.00" cy="48.00" r="3.40" fill="#7addff" stroke="none" stroke-width="1.5"/>
+<circle cx="59.50" cy="36.74" r="3.40" fill="#c0a0ff" stroke="none" stroke-width="1.5"/>
+<circle cx="72.50" cy="36.74" r="3.40" fill="#9ae685" stroke="none" stroke-width="1.5"/>
+<circle cx="66.00" cy="48.00" r="5.50" fill="#ffd183" stroke="none" stroke-width="1.5"/>
+<text x="102.00" y="54.00" fill="#fff2d9" font-size="15" font-weight="700" text-anchor="start" letter-spacing="2.0">WONDER WHEEL   /   NEON ROUND 1 FLOOR PLAN OVERHAUL</text>
+<text x="45.00" y="118.00" fill="#fff2d9" font-size="44" font-weight="750" text-anchor="start" letter-spacing="-0.8">Opening Sheet — The Stacked Radial Compass</text>
+<text x="1612.00" y="54.00" fill="#65efcb" font-size="14" font-weight="700" text-anchor="end" letter-spacing="2.0">STACKED RADIAL COMPASS   /   SHEET 01 — 08</text>
+<text x="1612.00" y="112.00" fill="#c5c2dc" font-size="20" font-weight="500" text-anchor="end">Compact 3-level + underway overhaul vs. Study 03  ·  9 Neon specialists</text>
+<path d="M45 140 H1615" fill="none" stroke="#50496c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 1134 H1615" fill="none" stroke="#50496c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45.00" y="1162.00" fill="#8d8cae" font-size="12.5" font-weight="700" text-anchor="start" letter-spacing="1.3">ESPER ELFY / BOPIS   ·   BASE MAIN 7b0a0ac9   ·   2D FLOOR PLAN ONLY</text>
+<text x="1615.00" y="1162.00" fill="#c5c2dc" font-size="13.5" font-weight="500" text-anchor="end">All metrics computed directly from plan_data.py &amp; verify_and_simulate.py</text>
+<rect x="48.00" y="162.00" width="850.00" height="748.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.4"/>
+<text x="68.00" y="192.00" fill="#ffd183" font-size="13.5" font-weight="800" text-anchor="start" letter-spacing="1.4">RECOMMENDED MASTER FOOTPRINT (STATION L0 + STACKED +6m WEST CREW)</text>
+<rect x="301.60" y="288.80" width="516.80" height="571.20" rx="10" fill="#23213c" stroke="#c0a0ff" stroke-width="2.0"/>
+<rect x="70.40" y="288.80" width="231.20" height="571.20" rx="10" fill="#18283b" stroke="#65efcb" stroke-width="2.0"/>
+<rect x="70.40" y="479.20" width="231.20" height="380.80" rx="8" fill="none" stroke="#ffd183" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="335.60" y="775.00" width="40.80" height="79.56" rx="8" fill="#7b3928" stroke="#ffd587" stroke-width="1.7" opacity="0.92"/>
+<text x="356.00" y="810.78" fill="#ffd587" font-size="11" font-weight="800" text-anchor="middle">S1F</text>
+<rect x="379.80" y="766.16" width="163.20" height="88.40" rx="8" fill="#693452" stroke="#ffbc62" stroke-width="1.7" opacity="0.92"/>
+<text x="461.40" y="806.36" fill="#ffbc62" font-size="13" font-weight="800" text-anchor="middle">S1</text>
+<text x="461.40" y="821.36" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Star Post</text>
+<rect x="488.60" y="598.20" width="142.80" height="142.80" rx="8" fill="#392068" stroke="#71e8fd" stroke-width="1.7" opacity="0.92"/>
+<text x="560.00" y="665.60" fill="#71e8fd" font-size="13" font-weight="800" text-anchor="middle">S9</text>
+<text x="560.00" y="680.60" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Tidekeeper Spring &amp; …</text>
+<rect x="604.20" y="783.84" width="95.20" height="70.72" rx="8" fill="#145169" stroke="#ffe59b" stroke-width="1.7" opacity="0.92"/>
+<text x="651.80" y="815.20" fill="#ffe59b" font-size="13" font-weight="800" text-anchor="middle">HELP</text>
+<text x="651.80" y="830.20" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Guest Help, First Ai…</text>
+<rect x="713.00" y="775.00" width="71.40" height="74.80" rx="8" fill="#116060" stroke="#fea5c9" stroke-width="1.7" opacity="0.92"/>
+<text x="748.70" y="808.40" fill="#fea5c9" font-size="11" font-weight="800" text-anchor="middle">WC0</text>
+<rect x="709.60" y="625.40" width="98.60" height="102.00" rx="8" fill="#1c515f" stroke="#ffc457" stroke-width="1.7" opacity="0.92"/>
+<text x="758.90" y="672.40" fill="#ffc457" font-size="13" font-weight="800" text-anchor="middle">S6</text>
+<text x="758.90" y="687.40" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Tumble Yard &amp; Soft P…</text>
+<rect x="311.80" y="598.20" width="105.40" height="119.00" rx="8" fill="#163e35" stroke="#bdff32" stroke-width="1.7" opacity="0.92"/>
+<text x="364.50" y="653.70" fill="#bdff32" font-size="13" font-weight="800" text-anchor="middle">S3</text>
+<text x="364.50" y="668.70" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Goo Falls &amp; Cronen C…</text>
+<rect x="335.60" y="475.80" width="81.60" height="122.40" rx="8" fill="#0f485c" stroke="#4cffda" stroke-width="1.7" opacity="0.92"/>
+<text x="376.40" y="533.00" fill="#4cffda" font-size="13" font-weight="800" text-anchor="middle">S7</text>
+<text x="376.40" y="548.00" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Lucky Tree, Agate La…</text>
+<rect x="447.80" y="539.04" width="74.80" height="34.00" rx="8" fill="#6e245a" stroke="#ffa1cf" stroke-width="1.7" opacity="0.92"/>
+<text x="485.20" y="560.04" fill="#ffa1cf" font-size="11" font-weight="800" text-anchor="middle">S2</text>
+<rect x="461.40" y="482.60" width="68.00" height="51.00" rx="8" fill="#472955" stroke="#cf91ff" stroke-width="1.7" opacity="0.92"/>
+<text x="495.40" y="512.10" fill="#cf91ff" font-size="11" font-weight="800" text-anchor="middle">S4</text>
+<rect x="702.80" y="540.40" width="105.40" height="74.80" rx="8" fill="#184665" stroke="#fdab35" stroke-width="1.7" opacity="0.92"/>
+<text x="755.50" y="573.80" fill="#fdab35" font-size="13" font-weight="800" text-anchor="middle">S8</text>
+<text x="755.50" y="588.80" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Skyway</text>
+<rect x="311.80" y="387.40" width="115.60" height="81.60" rx="8" fill="#55302f" stroke="#ffbd4b" stroke-width="1.7" opacity="0.92"/>
+<text x="369.60" y="424.20" fill="#ffbd4b" font-size="13" font-weight="800" text-anchor="middle">S5</text>
+<text x="369.60" y="439.20" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Understone &amp; Matt&#x27;s …</text>
+<rect x="447.80" y="387.40" width="88.40" height="81.60" rx="8" fill="#423626" stroke="#ffd276" stroke-width="1.7" opacity="0.92"/>
+<text x="492.00" y="424.20" fill="#ffd276" font-size="13" font-weight="800" text-anchor="middle">SD</text>
+<text x="492.00" y="439.20" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Fossil Dig &amp; Buildin…</text>
+<rect x="311.80" y="295.60" width="115.60" height="71.40" rx="8" fill="#18266e" stroke="#38efff" stroke-width="1.7" opacity="0.92"/>
+<text x="369.60" y="327.30" fill="#38efff" font-size="13" font-weight="800" text-anchor="middle">G1</text>
+<text x="369.60" y="342.30" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Relay Works</text>
+<rect x="464.80" y="295.60" width="125.80" height="71.40" rx="8" fill="#2e1b63" stroke="#fc76d8" stroke-width="1.7" opacity="0.92"/>
+<text x="527.70" y="327.30" fill="#fc76d8" font-size="13" font-weight="800" text-anchor="middle">GX</text>
+<text x="527.70" y="342.30" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Game Night</text>
+<rect x="597.40" y="295.60" width="74.80" height="68.00" rx="8" fill="#75361d" stroke="#ffda62" stroke-width="1.7" opacity="0.92"/>
+<text x="634.80" y="325.60" fill="#ffda62" font-size="11" font-weight="800" text-anchor="middle">R1</text>
+<rect x="682.40" y="295.60" width="125.80" height="81.60" rx="8" fill="#6b271d" stroke="#ff8955" stroke-width="1.7" opacity="0.92"/>
+<text x="745.30" y="332.40" fill="#ff8955" font-size="13" font-weight="800" text-anchor="middle">R2</text>
+<text x="745.30" y="347.40" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Crawler Canyon</text>
+<rect x="658.60" y="380.60" width="149.60" height="88.40" rx="8" fill="#11545f" stroke="#7bf2f0" stroke-width="1.7" opacity="0.92"/>
+<text x="733.40" y="420.80" fill="#7bf2f0" font-size="13" font-weight="800" text-anchor="middle">R3</text>
+<text x="733.40" y="435.80" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Skiff Works &amp; 68m Te…</text>
+<rect x="104.40" y="683.20" width="112.20" height="171.36" rx="8" fill="#144863" stroke="#66f8ed" stroke-width="1.7" opacity="0.92"/>
+<text x="160.50" y="764.88" fill="#66f8ed" font-size="13" font-weight="800" text-anchor="middle">DUG</text>
+<text x="160.50" y="779.88" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Drive Up &amp; Go Base</text>
+<rect x="220.00" y="754.60" width="78.20" height="99.96" rx="8" fill="#2f394c" stroke="#9ec4d9" stroke-width="1.7" opacity="0.92"/>
+<text x="259.10" y="800.58" fill="#9ec4d9" font-size="11" font-weight="800" text-anchor="middle">MEP</text>
+<text x="259.10" y="815.58" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">MEP, Charging, Sweep…</text>
+<rect x="220.00" y="669.60" width="78.20" height="57.80" rx="8" fill="#26404f" stroke="#7be3d0" stroke-width="1.7" opacity="0.92"/>
+<text x="259.10" y="694.50" fill="#7be3d0" font-size="11" font-weight="800" text-anchor="middle">SWV</text>
+<text x="259.10" y="709.50" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">SweepVolt SV-42 &amp; BO…</text>
+<rect x="73.80" y="574.40" width="105.40" height="81.60" rx="8" fill="#233b54" stroke="#a4e6ff" stroke-width="1.7" opacity="0.92"/>
+<text x="126.50" y="611.20" fill="#a4e6ff" font-size="13" font-weight="800" text-anchor="middle">CRW0</text>
+<text x="126.50" y="626.20" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Crew Entry &amp; Badging</text>
+<rect x="73.80" y="530.20" width="105.40" height="40.80" rx="8" fill="#2b3648" stroke="#9ec4d9" stroke-width="1.7" opacity="0.92"/>
+<text x="126.50" y="554.60" fill="#9ec4d9" font-size="13" font-weight="800" text-anchor="middle">MEP2</text>
+<rect x="182.60" y="482.60" width="115.60" height="183.60" rx="8" fill="#3a3952" stroke="#ffb85e" stroke-width="1.7" opacity="0.92"/>
+<text x="240.40" y="570.40" fill="#ffb85e" font-size="13" font-weight="800" text-anchor="middle">OPS</text>
+<text x="240.40" y="585.40" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Stock Control, Quara…</text>
+<rect x="73.80" y="292.20" width="224.40" height="183.60" rx="8" fill="#233954" stroke="#ffd553" stroke-width="1.7" opacity="0.92"/>
+<text x="186.00" y="380.00" fill="#ffd553" font-size="13" font-weight="800" text-anchor="middle">DOCK</text>
+<text x="186.00" y="395.00" fill="#fff2d9" font-size="10.5" font-weight="600" text-anchor="middle">Air &amp; Ground Freight</text>
+<ellipse cx="560.00" cy="669.60" rx="71.40" ry="75.48" fill="#14102b" stroke="#7addff" stroke-width="2.2"/>
+<circle cx="560.00" cy="669.60" r="93.84" fill="none" stroke="#ffd183" stroke-width="2.2" stroke-dasharray="5 3"/>
+<text x="560.00" y="665.60" fill="#fff2d9" font-size="12" font-weight="800" text-anchor="middle">Tidekeeper</text>
+<text x="560.00" y="680.60" fill="#ffd183" font-size="9.5" font-weight="700" text-anchor="middle">ADA 1:12.25 Ramp</text>
+<rect x="-79.20" y="669.60" width="149.60" height="217.60" rx="6" fill="#103547" stroke="#65efcb" stroke-width="1.6"/>
+<text x="-4.40" y="778.40" fill="#65efcb" font-size="10.5" font-weight="700" text-anchor="middle">8 DUG + 4 OV</text>
+<circle cx="447.80" cy="669.60" r="11.00" fill="#100f23" stroke="#ffd183" stroke-width="2.0"/>
+<text x="447.80" y="673.60" fill="#ffd183" font-size="11.5" font-weight="800" text-anchor="middle">L</text>
+<circle cx="672.20" cy="669.60" r="11.00" fill="#100f23" stroke="#ffd183" stroke-width="2.0"/>
+<text x="672.20" y="673.60" fill="#ffd183" font-size="11.5" font-weight="800" text-anchor="middle">L</text>
+<circle cx="560.00" cy="543.80" r="11.00" fill="#100f23" stroke="#ffd183" stroke-width="2.0"/>
+<text x="560.00" y="547.80" fill="#ffd183" font-size="11.5" font-weight="800" text-anchor="middle">L</text>
+<circle cx="138.40" cy="615.20" r="11.00" fill="#100f23" stroke="#ffd183" stroke-width="2.0"/>
+<text x="138.40" y="619.20" fill="#ffd183" font-size="11.5" font-weight="800" text-anchor="middle">L</text>
+<rect x="384.40" y="732.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="393.40" y="745.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="687.00" y="732.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="696.00" y="745.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="425.20" y="511.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="434.20" y="524.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="676.80" y="504.20" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="685.80" y="517.20" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="619.00" y="368.20" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="628.00" y="381.20" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="272.20" y="565.40" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="281.20" y="578.40" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="408.20" y="732.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#ff9080" stroke-width="1.8"/>
+<text x="417.20" y="745.00" fill="#ff9080" font-size="11" font-weight="800" text-anchor="middle">D</text>
+<rect x="272.20" y="732.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="281.20" y="745.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="308.60" y="826.20" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="318.60" y="840.20" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="791.40" y="826.20" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="801.40" y="840.20" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="308.60" y="506.60" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="318.60" y="520.60" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="791.40" y="506.60" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="801.40" y="520.60" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="77.40" y="826.20" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="87.40" y="840.20" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="77.40" y="496.40" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="87.40" y="510.40" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="437.80" y="329.80" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="447.80" y="343.80" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<path d="M301.6 288.8 L301.6 266.8 M818.4 288.8 L818.4 266.8" fill="none" stroke="#c0a0ff" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M301.6 266.8 L818.4 266.8" fill="none" stroke="#c0a0ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<rect x="528.00" y="256.80" width="64.00" height="18.00" rx="4" fill="#100f23" stroke="#c0a0ff" stroke-width="0.8"/>
+<text x="560.00" y="270.80" fill="#c0a0ff" font-size="11.5" font-weight="700" text-anchor="middle">76.0 m Public</text>
+<path d="M70.4 288.8 L70.4 266.8 M301.6 288.8 L301.6 266.8" fill="none" stroke="#65efcb" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M70.4 266.8 L301.6 266.8" fill="none" stroke="#65efcb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<rect x="154.00" y="256.80" width="64.00" height="18.00" rx="4" fill="#100f23" stroke="#65efcb" stroke-width="0.8"/>
+<text x="186.00" y="270.80" fill="#65efcb" font-size="11.5" font-weight="700" text-anchor="middle">34.0 m Ops</text>
+<path d="M818.4 860.0 L842.4 860.0 M818.4 288.8 L842.4 288.8" fill="none" stroke="#ffd183" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M842.4 860.0 L842.4 288.8" fill="none" stroke="#ffd183" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<rect x="810.40" y="564.40" width="64.00" height="18.00" rx="4" fill="#100f23" stroke="#ffd183" stroke-width="0.8"/>
+<text x="842.40" y="578.40" fill="#ffd183" font-size="11.5" font-weight="700" text-anchor="middle">84.0 m</text>
+<path d="M852 206 L842 238 L852 231 L862 238 Z" fill="#ffd183" stroke="#ffd183" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="852.00" y="200.00" fill="#ffd183" font-size="13" font-weight="800" text-anchor="middle">N (+z)</text>
+<rect x="66.00" y="886.00" width="34.00" height="7.00" rx="0" fill="#fff2d9" stroke="none" stroke-width="0"/>
+<rect x="100.00" y="886.00" width="34.00" height="7.00" rx="0" fill="#8d8cae" stroke="none" stroke-width="0"/>
+<rect x="134.00" y="886.00" width="34.00" height="7.00" rx="0" fill="#fff2d9" stroke="none" stroke-width="0"/>
+<rect x="168.00" y="886.00" width="34.00" height="7.00" rx="0" fill="#8d8cae" stroke="none" stroke-width="0"/>
+<text x="66.00" y="880.00" fill="#fff2d9" font-size="12" font-weight="700" text-anchor="start">0</text>
+<text x="134.00" y="880.00" fill="#c5c2dc" font-size="12" font-weight="600" text-anchor="middle">10 m</text>
+<text x="202.00" y="880.00" fill="#fff2d9" font-size="12" font-weight="700" text-anchor="end">20 m</text>
+<rect x="48.00" y="924.00" width="850.00" height="194.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.3"/>
+<text x="68.00" y="952.00" fill="#65efcb" font-size="13.5" font-weight="800" text-anchor="start" letter-spacing="1.4">LEVEL DATUMS &amp; REJECTED ALTERNATIVE</text>
+<text x="68.00" y="978.00" fill="#ffd183" font-size="12.5" font-weight="800" text-anchor="start">L-1  −4.5 m</text>
+<text x="178.00" y="978.00" fill="#fff2d9" font-size="12.5" font-weight="700" text-anchor="start">H-Underpass + N Spur + Pump Vault (1,221 m²)</text>
+<text x="510.00" y="978.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">Compact −4.5 m excavation; STC-65 Tidekeeper pump vault; feeds 5 guest FLs + DW-SW + dual exits</text>
+<text x="68.00" y="1005.00" fill="#ffd183" font-size="12.5" font-weight="800" text-anchor="start">L0    0.0 m</text>
+<text x="178.00" y="1005.00" fill="#fff2d9" font-size="12.5" font-weight="700" text-anchor="start">Station Public (6,384 m²) + West Ops (2,856 m²)</text>
+<text x="510.00" y="1005.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">6+4 Star Post &amp; 50-vendor aisle, screened Pond WC, unified S3/S7, 12m Ride-On Canyon, 4 berths</text>
+<text x="68.00" y="1032.00" fill="#ffd183" font-size="12.5" font-weight="800" text-anchor="start">L1   +6.0 m</text>
+<text x="178.00" y="1032.00" fill="#fff2d9" font-size="12.5" font-weight="700" text-anchor="start">Loop Public (5,186 m²) + Quiet Crew Deck (1,904 m²)</text>
+<text x="510.00" y="1032.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">6th Boat at rail height! South L4/DIN plant kitchen, screened L1 Grin, 182 lockers, &lt;=32 dBA Sleep Garden</text>
+<text x="68.00" y="1059.00" fill="#ffd183" font-size="12.5" font-weight="800" text-anchor="start">L2  +12.0 m</text>
+<text x="178.00" y="1059.00" fill="#fff2d9" font-size="12.5" font-weight="700" text-anchor="start">Attic Canopy (3,738 m², stepped back at z=54)</text>
+<text x="510.00" y="1059.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">Floating Village at eye height! Opal Atelier, Crystal Choir, Cloud Room, High Orchard, full REST sanctuary</text>
+<text x="68.00" y="1086.00" fill="#ff9080" font-size="12.5" font-weight="800" text-anchor="start">REJECTED B</text>
+<text x="178.00" y="1086.00" fill="#fff2d9" font-size="12.5" font-weight="700" text-anchor="start">Stepped Mountain Terraces (17,642 m², 6.5 m decks)</text>
+<text x="510.00" y="1086.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">Eliminated basement but left −887 m² crew/ops deficit, Sleep Garden beside freight &amp; 42 m stocking push</text>
+<rect x="918.00" y="162.00" width="694.00" height="520.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.4"/>
+<text x="940.00" y="192.00" fill="#ffd183" font-size="13.5" font-weight="800" text-anchor="start" letter-spacing="1.2">STUDY 03 vs. NEON UNIFIED REV 2 (MEASURED GEOMETRY &amp; ESTIMATES)</text>
+<text x="940.00" y="222.00" fill="#8d8cae" font-size="11.5" font-weight="800" text-anchor="start">METRIC</text>
+<text x="1165.00" y="222.00" fill="#8d8cae" font-size="11.5" font-weight="800" text-anchor="start">STUDY 03</text>
+<text x="1330.00" y="222.00" fill="#65efcb" font-size="11.5" font-weight="800" text-anchor="start">NEON REV 2</text>
+<text x="1588.00" y="222.00" fill="#ffd183" font-size="11.5" font-weight="800" text-anchor="end">DELTA</text>
+<path d="M940 230 H1592" fill="none" stroke="#50496c" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="942.00" y="254.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Ground footprint</text>
+<text x="1165.00" y="254.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">17,064 m²</text>
+<text x="1330.00" y="254.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">9,240 m²</text>
+<text x="1588.00" y="254.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">-45.9%</text>
+<rect x="936.00" y="266.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="284.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Total GFA (L-1..L2)</text>
+<text x="1165.00" y="284.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">32,448 m²</text>
+<text x="1330.00" y="284.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">21,289 m²</text>
+<text x="1588.00" y="284.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">-34.4%</text>
+<text x="942.00" y="314.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Ground perimeter</text>
+<text x="1165.00" y="314.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">532 m</text>
+<text x="1330.00" y="314.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">388 m</text>
+<text x="1588.00" y="314.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">-27.1%</text>
+<rect x="936.00" y="326.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="344.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Conditioned volume</text>
+<text x="1165.00" y="344.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">267,630 m³</text>
+<text x="1330.00" y="344.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">129,411 m³</text>
+<text x="1588.00" y="344.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">-51.6%</text>
+<text x="942.00" y="374.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Floor-to-floor height</text>
+<text x="1165.00" y="374.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">8.0 m (strands show)</text>
+<text x="1330.00" y="374.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">6.0 m (aligns 6th boat)</text>
+<text x="1588.00" y="374.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">−25% ramp</text>
+<rect x="936.00" y="386.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="404.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Real ADA spiral ramp</text>
+<text x="1165.00" y="404.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">None (ball markers)</text>
+<text x="1330.00" y="404.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">1:12.25 inner (4.26m clr)</text>
+<text x="1588.00" y="404.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">ADDED</text>
+<text x="942.00" y="434.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Fire stairs + Refuge</text>
+<text x="1165.00" y="434.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">0 (life-safety fail)</text>
+<text x="1330.00" y="434.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">7 enclosed (≤39.0m)</text>
+<text x="1588.00" y="434.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">ADDED</text>
+<rect x="936.00" y="446.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="464.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Max stocking push</text>
+<text x="1165.00" y="464.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">64.5 m</text>
+<text x="1330.00" y="464.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">31.2 m (5 guest FLs)</text>
+<text x="1588.00" y="464.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">-51.6%</text>
+<text x="942.00" y="494.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">5-min errand round trip</text>
+<text x="1165.00" y="494.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">133 m</text>
+<text x="1330.00" y="494.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">45.5–58.8 m</text>
+<text x="1588.00" y="494.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">−60%</text>
+<rect x="936.00" y="506.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="524.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">3-Level Night Circuit</text>
+<text x="1165.00" y="524.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">1,006m @ 8.43%, R7.1</text>
+<text x="1330.00" y="524.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">860.1m @ 6.64%, R20.0</text>
+<text x="1588.00" y="524.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">+3.9m Luna</text>
+<text x="942.00" y="554.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Checkout impulse</text>
+<text x="1165.00" y="554.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">20 facings / 0.36/m²</text>
+<text x="1330.00" y="554.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">50 vendors / 4.63/m²</text>
+<text x="1588.00" y="554.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">12.9× denser</text>
+<rect x="936.00" y="566.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="584.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Indoor dining + kitchen</text>
+<text x="1165.00" y="584.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">20 seats / no kitchen</text>
+<text x="1330.00" y="584.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">88 seats + 140m² kit</text>
+<text x="1588.00" y="584.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">4.4× seats</text>
+<text x="942.00" y="614.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Ergonomic crew lockers</text>
+<text x="1165.00" y="614.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">72 usable (144 nom.)</text>
+<text x="1330.00" y="614.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">182 personal + 16 cost.</text>
+<text x="1588.00" y="614.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">89.0% peak</text>
+<rect x="936.00" y="626.00" width="660.00" height="26.00" rx="3" fill="#201d3a" stroke="none" stroke-width="0"/>
+<text x="942.00" y="644.00" fill="#fff2d9" font-size="12.5" font-weight="650" text-anchor="start">Catalog reconciliation</text>
+<text x="1165.00" y="644.00" fill="#c5c2dc" font-size="11.5" font-weight="500" text-anchor="start">76 unassigned</text>
+<text x="1330.00" y="644.00" fill="#65efcb" font-size="12.0" font-weight="700" text-anchor="start">3,629/3,629 (690 units)</text>
+<text x="1588.00" y="644.00" fill="#ffd183" font-size="12.0" font-weight="750" text-anchor="end">0 orphans</text>
+<rect x="918.00" y="698.00" width="694.00" height="420.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.4"/>
+<text x="940.00" y="728.00" fill="#ff9080" font-size="13.5" font-weight="800" text-anchor="start" letter-spacing="1.1">SEVEN STRONGEST ARCHITECTURAL CHANGES (POST-CHALLENGE REV 2)</text>
+<text x="940.00" y="758.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">1. Stacked 2-Storey West Wing: Quiet Crew + 182 Lockers (465 m²) + SW &lt;=32 dBA Sleep</text>
+<text x="956.00" y="775.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">Garden (36 m+ from Dock) at +6 m above DUG/Ops (−57% ground ops).</text>
+<text x="940.00" y="802.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">2. 6.0 m Storeys Align the Show: Brings 6th Boat (6.17 m) to Loop rail &amp; Floating</text>
+<text x="956.00" y="819.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">Village (13.6 m) to Attic eye; unlocks Single-Helix ADA 1:12.25 ramp (4.26 m clr).</text>
+<text x="940.00" y="846.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">3. Separated 4-Approach Site: West-wall DUG abuts W-S 8-bay Canopy + 4 overflow; CRW0</text>
+<text x="956.00" y="863.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">directly fronts Crew Lot (84 sp); 0 guest/BOPIS/crew/train crossings.</text>
+<text x="940.00" y="890.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">4. 3-Floor Stacked Pond WCs (SE Riser) + 7 Enclosed 2-Hr Stairs: Eliminates train-to-WC</text>
+<text x="956.00" y="907.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">sightline (0%), eliminates Crew Deck dead-end, egress &lt;=39.0 m.</text>
+<text x="940.00" y="934.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">5. South Front-Glass L4 Sky Canteen + 140 m² Plant Kitchen: Moves dining 70 m south</text>
+<text x="956.00" y="951.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">onto FL-SW/DW-SW (hot cookline east of REST); WL-W isolates soiled waste.</text>
+<text x="940.00" y="978.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">6. Tighter Themed Links: Goo 52° bend -&gt; Lucky Tree -&gt; Agate Lagoon/1.18 m Villa fin;</text>
+<text x="956.00" y="995.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">S4 stacked under L6; L3 Clock Garden flush north of L2; A1/A3 South Gallery.</text>
+<text x="940.00" y="1022.00" fill="#fff2d9" font-size="12.2" font-weight="600" text-anchor="start">7. Repositioned Tilted Wonder Wheel (+106, −42): Hydraulic aqueduct landmark feeding S9</text>
+<text x="956.00" y="1039.00" fill="#c5c2dc" font-size="11.8" font-weight="500" text-anchor="start">Spring, +8.55 m clear of track &amp; +76 m clear of Luna 18 m Orbit.</text>
+<path d="M940 1072 H1592" fill="none" stroke="#50496c" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="954.00" cy="1094.00" r="9.00" fill="#100f23" stroke="#ffd183" stroke-width="2.0"/>
+<text x="954.00" y="1098.00" fill="#ffd183" font-size="10" font-weight="800" text-anchor="middle">L</text>
+<text x="970.00" y="1099.00" fill="#fff2d9" font-size="12" font-weight="600" text-anchor="start">Public Lift (4)</text>
+<rect x="1090.00" y="1085.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="1099.00" y="1098.00" fill="#65efcb" font-size="10" font-weight="800" text-anchor="middle">F</text>
+<text x="1115.00" y="1099.00" fill="#fff2d9" font-size="12" font-weight="600" text-anchor="start">Freight/Waste (7)</text>
+<rect x="1250.00" y="1085.00" width="18.00" height="18.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="1259.00" y="1098.00" fill="#fff2d9" font-size="10" font-weight="800" text-anchor="middle">S</text>
+<text x="1275.00" y="1099.00" fill="#fff2d9" font-size="12" font-weight="600" text-anchor="start">Fire Stair (7)</text>
+<rect x="1395.00" y="1085.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#ff9080" stroke-width="1.8"/>
+<text x="1404.00" y="1098.00" fill="#ff9080" font-size="10" font-weight="800" text-anchor="middle">D</text>
+<text x="1420.00" y="1099.00" fill="#fff2d9" font-size="12" font-weight="600" text-anchor="start">NFPA-96 Shaft</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 1180" style="font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif">
+<defs><pattern id="grid6" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2d2745"/></pattern></defs>
+<rect x="0.00" y="0.00" width="1660.00" height="1180.00" rx="0" fill="#100f23" stroke="none" stroke-width="0"/>
+<rect x="0.00" y="0.00" width="1660.00" height="1180.00" rx="0" fill="url(#grid6)" stroke="none" stroke-width="0"/>
+<circle cx="66.00" cy="48.00" r="21.00" fill="#272046" stroke="#c0a0ff" stroke-width="1.6"/>
+<circle cx="79.00" cy="48.00" r="3.40" fill="#65efcb" stroke="none" stroke-width="1.5"/>
+<circle cx="72.50" cy="59.26" r="3.40" fill="#ffd183" stroke="none" stroke-width="1.5"/>
+<circle cx="59.50" cy="59.26" r="3.40" fill="#ff9080" stroke="none" stroke-width="1.5"/>
+<circle cx="53.00" cy="48.00" r="3.40" fill="#7addff" stroke="none" stroke-width="1.5"/>
+<circle cx="59.50" cy="36.74" r="3.40" fill="#c0a0ff" stroke="none" stroke-width="1.5"/>
+<circle cx="72.50" cy="36.74" r="3.40" fill="#9ae685" stroke="none" stroke-width="1.5"/>
+<circle cx="66.00" cy="48.00" r="5.50" fill="#ffd183" stroke="none" stroke-width="1.5"/>
+<text x="102.00" y="54.00" fill="#fff2d9" font-size="15" font-weight="700" text-anchor="start" letter-spacing="2.0">WONDER WHEEL   /   NEON ROUND 1 FLOOR PLAN OVERHAUL</text>
+<text x="45.00" y="118.00" fill="#fff2d9" font-size="44" font-weight="750" text-anchor="start" letter-spacing="-0.8">Underway (−4.5 m) &amp; Backstage Logistics</text>
+<text x="1612.00" y="54.00" fill="#65efcb" font-size="14" font-weight="700" text-anchor="end" letter-spacing="2.0">STACKED RADIAL COMPASS   /   SHEET 06 — 08</text>
+<text x="1612.00" y="112.00" fill="#c5c2dc" font-size="20" font-weight="500" text-anchor="end">Compact H-Spine + Pump Vault (1,221 m²)  ·  Max push 31.2 m  ·  WL-W soiled isolation</text>
+<path d="M45 140 H1615" fill="none" stroke="#50496c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 1134 H1615" fill="none" stroke="#50496c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45.00" y="1162.00" fill="#8d8cae" font-size="12.5" font-weight="700" text-anchor="start" letter-spacing="1.3">ESPER ELFY / BOPIS   ·   BASE MAIN 7b0a0ac9   ·   2D FLOOR PLAN ONLY</text>
+<text x="1615.00" y="1162.00" fill="#c5c2dc" font-size="13.5" font-weight="500" text-anchor="end">Closes Issue #35 (Follow a Carton / Follow an Order) &amp; tests 8+4 DUG, 4 berths, 182+16 lockers</text>
+<rect x="48.00" y="162.00" width="860.00" height="790.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.4"/>
+<text x="68.00" y="192.00" fill="#65efcb" font-size="13" font-weight="800" text-anchor="start" letter-spacing="1.1">LEVEL −1 SERVICE UNDERWAY (y = −4.5 m, 3.8 m CLEAR, DUAL EGRESS ST-NW &amp; ST-NE)</text>
+<rect x="335.00" y="270.00" width="570.00" height="630.00" rx="8" fill="none" stroke="#50496c" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="80.00" y="270.00" width="255.00" height="630.00" rx="8" fill="none" stroke="#50496c" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="290.00" y="472.50" width="45.00" height="322.50" rx="4" fill="#163d4a" stroke="#65efcb" stroke-width="2.2"/>
+<rect x="335.00" y="742.50" width="450.00" height="45.00" rx="4" fill="#163d4a" stroke="#65efcb" stroke-width="2.2"/>
+<rect x="335.00" y="495.00" width="555.00" height="45.00" rx="4" fill="#163d4a" stroke="#65efcb" stroke-width="2.2"/>
+<rect x="676.25" y="352.50" width="37.50" height="142.50" rx="4" fill="#163d4a" stroke="#65efcb" stroke-width="2.2"/>
+<path d="M462.50 780.00 L312.50 780.00 L312.50 768.75" fill="none" stroke="#ff9080" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="387.50" y="802.50" fill="#ff9080" font-size="9.2" font-weight="700" text-anchor="middle">1.8m Curbed Soiled Lane -&gt; WL-W (0m toy cross)</text>
+<path d="M312.50 585.00 L312.50 765.00 L770.00 765.00" fill="none" stroke="#ffd183" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.50 517.50 L770.00 517.50" fill="none" stroke="#ffd183" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M695.00 517.50 L695.00 367.50" fill="none" stroke="#ffd183" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="500.00" y="682.50" width="60.00" height="60.00" rx="5" fill="#1d2d4a" stroke="#7addff" stroke-width="1.6"/>
+<text x="530.00" y="708.50" fill="#7addff" font-size="9.5" font-weight="700" text-anchor="middle">Tidekeeper</text>
+<text x="530.00" y="721.50" fill="#c5c2dc" font-size="8.5" font-weight="600" text-anchor="middle">Pump Vault (STC65)</text>
+<rect x="427.25" y="759.75" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="436.25" y="772.75" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="761.00" y="759.75" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="770.00" y="772.75" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="472.25" y="516.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="481.25" y="529.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="749.75" y="508.50" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="758.75" y="521.50" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="686.00" y="358.50" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="695.00" y="371.50" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="303.50" y="576.00" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="312.50" y="589.00" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="453.50" y="759.75" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#ff9080" stroke-width="1.8"/>
+<text x="462.50" y="772.75" fill="#ff9080" font-size="11" font-weight="800" text-anchor="middle">D</text>
+<rect x="303.50" y="759.75" width="18.00" height="18.00" rx="3" fill="#100f23" stroke="#65efcb" stroke-width="1.8"/>
+<text x="312.50" y="772.75" fill="#65efcb" font-size="11" font-weight="800" text-anchor="middle">F</text>
+<rect x="343.75" y="511.25" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="353.75" y="525.25" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<rect x="876.25" y="511.25" width="20.00" height="20.00" rx="2" fill="#3b1728" stroke="#ff6b7a" stroke-width="1.8"/>
+<text x="886.25" y="525.25" fill="#fff2d9" font-size="11" font-weight="800" text-anchor="middle">S</text>
+<text x="436.25" y="800.25" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-SW</text>
+<text x="770.00" y="800.25" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-SE</text>
+<text x="481.25" y="556.50" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-NW</text>
+<text x="758.75" y="549.00" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-NE</text>
+<text x="695.00" y="399.00" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-N</text>
+<text x="312.50" y="616.50" fill="#65efcb" font-size="9.5" font-weight="800" text-anchor="middle">FL-OPS</text>
+<text x="462.50" y="800.25" fill="#ff9080" font-size="9.5" font-weight="800" text-anchor="middle">DW-SW</text>
+<text x="312.50" y="800.25" fill="#ff9080" font-size="9.5" font-weight="800" text-anchor="middle">WL-W</text>
+<path d="M860 204 L850 236 L860 229 L870 236 Z" fill="#ffd183" stroke="#ffd183" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860.00" y="198.00" fill="#ffd183" font-size="13" font-weight="800" text-anchor="middle">N (+z)</text>
+<rect x="68.00" y="926.00" width="37.50" height="7.00" rx="0" fill="#fff2d9" stroke="none" stroke-width="0"/>
+<rect x="105.50" y="926.00" width="37.50" height="7.00" rx="0" fill="#8d8cae" stroke="none" stroke-width="0"/>
+<rect x="143.00" y="926.00" width="37.50" height="7.00" rx="0" fill="#fff2d9" stroke="none" stroke-width="0"/>
+<rect x="180.50" y="926.00" width="37.50" height="7.00" rx="0" fill="#8d8cae" stroke="none" stroke-width="0"/>
+<text x="68.00" y="920.00" fill="#fff2d9" font-size="12" font-weight="700" text-anchor="start">0</text>
+<text x="143.00" y="920.00" fill="#c5c2dc" font-size="12" font-weight="600" text-anchor="middle">10 m</text>
+<text x="218.00" y="920.00" fill="#fff2d9" font-size="12" font-weight="700" text-anchor="end">20 m</text>
+<path d="M335.0 495.0 L335.0 477.0 M890.0 495.0 L890.0 477.0" fill="none" stroke="#65efcb" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M335.0 477.0 L890.0 477.0" fill="none" stroke="#65efcb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<rect x="580.50" y="467.00" width="64.00" height="18.00" rx="4" fill="#100f23" stroke="#65efcb" stroke-width="0.8"/>
+<text x="612.50" y="481.00" fill="#65efcb" font-size="11.5" font-weight="700" text-anchor="middle">74 m N-Tunnel (Dual Egress)</text>
+<path d="M290.0 795.0 L268.0 795.0 M290.0 472.5 L268.0 472.5" fill="none" stroke="#ffd183" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M268.0 795.0 L268.0 472.5" fill="none" stroke="#ffd183" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<rect x="236.00" y="623.75" width="64.00" height="18.00" rx="4" fill="#100f23" stroke="#ffd183" stroke-width="0.8"/>
+<text x="268.00" y="637.75" fill="#ffd183" font-size="11.5" font-weight="700" text-anchor="middle">43 m Spine</text>
+<rect x="48.00" y="968.00" width="860.00" height="150.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.3"/>
+<text x="68.00" y="994.00" fill="#ffd183" font-size="13" font-weight="800" text-anchor="start" letter-spacing="1.2">KEY BACKSTAGE &amp; RECEIVING DETAILS (REV 2 BOUNDARY FIXES)</text>
+<text x="68.00" y="1020.00" fill="#c5c2dc" font-size="11.6" font-weight="550" text-anchor="start">• Full 28 m West Dock Wall (4 Berths; Berth 4 Oversized 4.8×4.5 m) + 4.5 m apron -&gt; 850 mm jack clearance (fixes 40 mm pinch); Aerial Cage SE-Dock.</text>
+<text x="68.00" y="1044.00" fill="#c5c2dc" font-size="11.6" font-weight="550" text-anchor="start">• West-Wall DUG directly abuts W-S 8-bay Canopy (11 m straight Order 4472 handoff, 0 MEP cut); CRW0 fronts Crew Lot north of 6 m sound wall.</text>
+<text x="68.00" y="1068.00" fill="#c5c2dc" font-size="11.6" font-weight="550" text-anchor="start">• Dedicated WL-W Waste/Grease Lift receives curbed 1.8 m soiled lane from DW-SW straight into sealed WST-BAL baler/compactor (0 clean toy overlap).</text>
+<text x="68.00" y="1092.00" fill="#c5c2dc" font-size="11.6" font-weight="550" text-anchor="start">• SweepVolt SV-42 (38 m², 30° tank angle, mop sink, drying arc) + 2 authentic RH HVAC manufacturer plates + 8 AEDs + &lt;=22.8 m extinguisher grid.</text>
+<rect x="928.00" y="162.00" width="684.00" height="956.00" rx="12" fill="#191731" stroke="#50496c" stroke-width="1.4"/>
+<text x="950.00" y="194.00" fill="#ffd183" font-size="14" font-weight="800" text-anchor="start" letter-spacing="1.3">LOGISTICS &amp; WORKFORCE CAPACITY PROOFS</text>
+<text x="950.00" y="230.00" fill="#65efcb" font-size="13" font-weight="800" text-anchor="start" letter-spacing="0.8">1. DRIVE UP &amp; GO (8 BAYS + 4 OVERFLOW)</text>
+<text x="950.00" y="254.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• West-wall DUG directly opens onto W-S Covered Canopy (0 guest/MEP cross).</text>
+<text x="950.00" y="276.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• 8 bays @ 5 min cycle = 96 cars/hr (32/hr sustained, 72/hr 15-min burst).</text>
+<text x="950.00" y="298.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• 4-Bay Overflow Pocket absorbs late/substitution/return holds without</text>
+<text x="950.00" y="320.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  blocking dispatch (without overflow, 3 blocked bays cause +20% spillback).</text>
+<text x="950.00" y="342.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• 3-Temp Staging: Ambient 36 m² / Chilled 16 m² / Frozen 12 m² (−18 °C).</text>
+<text x="950.00" y="364.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• Order 4472 preserved: 11.0 m straight Stage 03 -&gt; Bay 03; frozen 2.02 min.</text>
+<text x="950.00" y="404.00" fill="#ffd183" font-size="13" font-weight="800" text-anchor="start" letter-spacing="0.8">2. FREIGHT &amp; RECEIVING (4 BERTHS + AERIAL CAGE)</text>
+<text x="950.00" y="428.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• Linear N-&gt;S flow: Unload -&gt; Scan/QA -&gt; Locked Quarantine (36 m²) vs</text>
+<text x="950.00" y="450.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  Bulk Reserve (192 m²) + Cold Walk-ins (144 m²) -&gt; Unbox (chute to baler).</text>
+<text x="950.00" y="472.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• Simultaneous Stress Test PASSED: Aerial drop + Berth 1 chilled (5.75 min</text>
+<text x="950.00" y="494.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  truck-to-cooler) + Berth 2 rejected pallet (2.5 min to Quarantine) +</text>
+<text x="950.00" y="516.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  Berth 4 oversized crate -&gt; FL-NW (3.6×3.4×3.2 m, 4,500 kg).</text>
+<text x="950.00" y="538.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• 5 Guest-Hall Recessed Alcove Lifts cut max push 64.5 m -&gt; 31.2 m (−51.6%).</text>
+<text x="950.00" y="578.00" fill="#ff9080" font-size="13" font-weight="800" text-anchor="start" letter-spacing="0.8">3. CREW LOCKERS (144 REJECTED -&gt; 182 + 16 COSTUME)</text>
+<text x="950.00" y="602.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• Study 03&#x27;s 144 lockers fail BOTH demand (162 peak shift-overlap staff =</text>
+<text x="950.00" y="624.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  112.5% saturation) AND ergonomics (72/144 above 1.85 m in operations.mjs).</text>
+<text x="950.00" y="646.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• Stacked +6 m Quiet Crew Deck provides 465 m² LOCK hall w/ 182 personal</text>
+<text x="950.00" y="668.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  lockers (80 S / 56 M / 32 L + 14 ADA strictly 0.42–1.10 m = 89.0% peak)</text>
+<text x="950.00" y="690.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  + 16 ventilated Costume Lockers in 383 m² Performer Suite.</text>
+<text x="950.00" y="712.00" fill="#fff2d9" font-size="12.2" font-weight="550" text-anchor="start">• 2 independent Crew Deck fire stairs (ST-CRW-S &amp; ST-CRW-N); Sleep Garden</text>
+<text x="950.00" y="734.00" fill="#c5c2dc" font-size="12.2" font-weight="550" text-anchor="start">  relocated SW (36 m+ from Dock/train, STC-55 + 3.6 m vestibule, &lt;=32 dBA).</text>
+</svg>
