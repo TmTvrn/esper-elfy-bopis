@@ -2,7 +2,7 @@
 
 Steven’s reference pass · 17 December 2026
 
-Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html), [original file index](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sources.tsv) and [draft prompts](../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md). The references and prompt drafts are private studies. Store locations below describe design intent. The live floor and product list have not changed.
+Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html), [original file index](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sources.tsv) and [draft prompts](../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md). The references and prompt drafts are design studies. Store locations below describe design intent. The live floor and product list have not changed.
 
 For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor plan revisions](bopis-floor-plan-revisions.md). The checklist keeps the Steven Casteel material studies separate so each can find a use.
 
@@ -84,7 +84,7 @@ Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids,
 1. **Start with [Mab Milktooth](../art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg).** Compare a formed blister and a folding window carton at the same toy scale before settling on artwork. Check Hushlurk and Tallowgob with her. The [packaging brief](../coordination/local-astra.md) has the dimensions, original and Neon checks and fit tool.
 2. **Use the references deliberately.** For a later Nano Banana 3 pass in AI Studio, pair the indicated mark and scene with the relevant gray-background studies. The marked source images belong to the archive. Keep outputs, prompts and iterations separate. Store each used prompt as a sibling text file with its image, including inputs, version, native dimensions and any upscale.
 3. **Build flat artwork for the physical piece.** Use a measured, unfolded template to keep faces, folds, windows and seams aligned. Keep lettering and cut guides editable. Test the art wrapped on the real geometry at cart height, standing height and in hand. Check the silhouette in grayscale, the sides and rear, the window glare, and whether eyes, mouth or hands disappear behind print.
-4. **Keep the project playable.** An order picker must be able to distinguish similar items and find, lift and turn the right package. Separate private studies from runtime assets. Review new floor positions, the restaurant queue and a ride test area with the floor owner.
+4. **Keep the project playable.** An order picker must be able to distinguish similar items and find, lift and turn the right package. Separate design studies from runtime assets. Review new floor positions, the restaurant queue and a ride test area with the floor owner.
 
 ## When more references arrive
 

@@ -1,4 +1,4 @@
-// Rebuild the private shelf atlas without Blender or a local texture cache.
+// Rebuild the shelf atlas without Blender or a local texture cache.
 // Extract the delivered print layers by name, keeping the seal alpha intact.
 import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'

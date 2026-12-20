@@ -54,7 +54,7 @@ All unchanged since eba82d8.
 
 **Checks.**
 
-- `node --test tools/*.test.mjs` in the patched worktree: **317/318**, the same as unpatched 45480f9. The one failure needs the private atlas photos, which are not in Git.
+- `node --test tools/*.test.mjs` in the patched worktree: **317/318**, the same as unpatched 45480f9. The one failure needs the local atlas photos, which are not in Git.
 - From outside at (0, −8), the tickets stay visible through the door with the patch (`p-out-eye-c.png`).
 - No test asserts the old marquee text.
 

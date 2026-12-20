@@ -141,7 +141,7 @@ A hand jack with 1220 mm forks carrying a 1219 × 1016 pallet is about 2.3 m lon
 6. Can Loop Abyss Club and Attic Palace Charms give up about 3 m at z 40–43 for a goods-lift landing?
 
 ## Screenshots worth keeping (≤3)
-These are not committed because they show private Display Lab art. Reproduce them with `?shot=dock`, a walk to the crew wall at x −30, z 4.7, and `?shot=lot`.
+These are not committed because they show Display Lab art. Reproduce them with `?shot=dock`, a walk to the crew wall at x −30, z 4.7, and `?shot=lot`.
 - `staff-dock.png`: truck parked side-on to the dock inside a closed apron.
 - `staff-entry.png`: the doorless "CREW • RESTROOMS" opening seen from the sales floor.
 - `staff-lot.png`: the forecourt with Bays 03 and 06 beside the only entrance.

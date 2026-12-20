@@ -13,7 +13,7 @@ The lab now loads eleven reviewed Neon sculpts when present, including the two l
 [Local Astra starts here](local-astra.md) · [Assignment on issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7810460701)
 
 * Steven chose **Split Grins, Deep Glow, then goo** for packaging, logos and graphics. The first task is a real fit comparison around Mab Milktooth. Use the [measurement tool](../art-source/shelf-atlas/display-lab/studies/astra-kit/measure.mjs) for the six figures and the two installed Neon variants. The user is gathering visual references. Keep the sky study on hold.
-* Ink Parade now hangs the original square Thumbsquish and Vitreel JPEGs at 1:1. See `3a24560` and open the [Stamp Bar comparison](../art-source/shelf-atlas/display-lab/studies/astra-kit/proof.html) locally after pulling LFS. Both older illustration assignments are superseded. The floor suite passed 536 of 537 checks. The remaining archive check stops at the private store photograph `media/scenes/023.jpg`.
+* Ink Parade now hangs the original square Thumbsquish and Vitreel JPEGs at 1:1. See `3a24560` and open the [Stamp Bar comparison](../art-source/shelf-atlas/display-lab/studies/astra-kit/proof.html) locally after pulling LFS. Both older illustration assignments are superseded. The floor suite passed 536 of 537 checks. The remaining archive check stops at the local store photograph `media/scenes/023.jpg`.
 * [Five Batch 5 models](https://github.com/TmTvrn/esper-elfy-bopis/tree/ae6ac97/art-source/shelf-atlas/display-lab/studies/neon/batch-5) and [five reviews](https://github.com/TmTvrn/esper-elfy-bopis/blob/ee0e702/coordination/claude/round-3/batch5-review.md) landed on separate branches. Before adoption, check Scoreblaze’s dark housing, Roe’s hood and proportions, and Tundra Belle’s jacket and silhouette. Lather and Lux Tripwire each replace a glass shell. Exclude duplicate glass when testing them. None of these five has been promoted by this handoff.
 
 ## Dec 17 · 2749711 · Character handoff
@@ -38,7 +38,7 @@ The [ledger](../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) now reco
 | `?shot=pickup`, `?visit=guest`, `?shot=terrace` | Quires handle pickup tags. A ring of 20 glass drops lights above the basin. Four queue spots at Chimepuff leave a 2.80 m crossing, with 1.49 m after a stopped cart and adult. |
 | Three-stop pickup | The last target is a Stadium Set from Orbit League at 17. The scanner, tote and ticket use the live edition. `?archive=1` keeps the museum order. |
 
-All 391 flagged prints from the earlier creature review are absent from the live stands. There are still historical brands, labels and photos to recast. The private lab remains distinct from the public game. The 08:50 suite passed 449 of 450 tests. The missing store photographs described below still block the strict archive check.
+All 391 flagged prints from the earlier creature review are absent from the live stands. There are still historical brands, labels and photos to recast. The Display Lab remains distinct from the public game. The 08:50 suite passed 449 of 450 tests. The missing store photographs described below still block the strict archive check.
 
 ## Dec 17 · 08:04 UTC · 88d77d8
 

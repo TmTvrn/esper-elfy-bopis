@@ -1,6 +1,6 @@
 # Groundkeep through Pluvia Grey · nine floor editions
 
-The [private Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md) uses these nine studies when their GLBs are present. The [shared finish](../../../../art-source/shelf-atlas/display-lab/floor/cast-finish.js) applies [the group’s repairs](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-3-finish.js) once to each freshly loaded figure. Each placement and pickup shares that result. The source files and their four 1024 × 1024 maps are unchanged.
+The [Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md) uses these nine studies when their GLBs are present. The [shared finish](../../../../art-source/shelf-atlas/display-lab/floor/cast-finish.js) applies [the group’s repairs](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-3-finish.js) once to each freshly loaded figure. Each placement and pickup shares that result. The source files and their four 1024 × 1024 maps are unchanged.
 
 Each row starts with the square Save Sparky Gallery image. The three model columns use the lab’s hand renderer and hall lights. Compare the current floor with `&cast=vendor3` for the original Neon inputs or `&cast=original` for the packed figures.
 

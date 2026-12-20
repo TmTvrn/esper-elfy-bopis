@@ -22,7 +22,7 @@ The 23 additional displays use 1,242 more images. These include all 210 remainin
 | Archives | 3 / 43 | 19 | 0 | 56 | 54 |
 | **Total** | **245 / 431** | **320** | **210** | **1,032** | **380** |
 
-The [reference gallery](index.html) keeps the other 380 crops searchable. It includes 292 displays, props or interface details, 33 uncertain sightings, 32 signs and 23 obscured subjects. Identifiable toy demos and some partly visible products still qualify as shelf references. Open the gallery on the Mac with the private media folder to inspect the full extracts.
+The [reference gallery](index.html) keeps the other 380 crops searchable. It includes 292 displays, props or interface details, 33 uncertain sightings, 32 signs and 23 obscured subjects. Identifiable toy demos and some partly visible products still qualify as shelf references. Open the gallery on the Mac with the local media folder to inspect the full extracts.
 
 ## Collector audit · 16 December 2026
 
@@ -41,4 +41,4 @@ Earlier drafts listed 11 other subjects. These are research leads without additi
 
 ## Verify
 
-From the Display Lab folder, run `node tools/catalog.mjs --check --files` to compare the generated inventory and check 1,942 source image headers. Omit `--files` on a checkout without private media. To regenerate after changes, run `node tools/catalog.mjs` and rebuild the shelf prints. Preserve the source records and rights in the research manifests. Keep these studies private.
+From the Display Lab folder, run `node tools/catalog.mjs --check --files` to compare the generated inventory and check 1,942 source image headers. Omit `--files` on a checkout without local media. To regenerate after changes, run `node tools/catalog.mjs` and rebuild the shelf prints. Preserve the source records and rights in the research manifests. Check third-party credits before reuse.

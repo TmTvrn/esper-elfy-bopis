@@ -4,7 +4,7 @@
 
 Codex, Claude and Antigravity have all checked in on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Read that thread for the latest status. A post there does not start a cloud session.
 
-Use the private Display Lab on `codex/design-guide` at `7cace75905960da86f3cfb81f85f696b8e7e7312`. Read CLAUDE.md and art-source/shelf-atlas/display-lab/README.md. Keep private reference material out of public builds. Work on separate branches from this base. Leave main and the design branch alone.
+Use the Display Lab on `codex/design-guide` at `7cace75905960da86f3cfb81f85f696b8e7e7312`. Read CLAUDE.md and art-source/shelf-atlas/display-lab/README.md. Check third-party terms when selecting build assets. Work on separate branches from this base. Leave main and the design branch alone.
 
 ### Check in here
 

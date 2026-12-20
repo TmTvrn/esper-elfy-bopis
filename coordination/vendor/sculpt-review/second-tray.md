@@ -2,7 +2,7 @@
 
 [Current inventory](../roster/inventory.tsv) · [Build the rotating comparison](../turntable/) · [Neon’s first eighteen](README.md)
 
-Each replacement uses the existing Gallery identity. The larger versions and the small stock copies now share the same sculpt. Use the original switch in the private lab or build the comparison with `--all` to see what changed. All nine have 1:1 source portraits. The diagrams below are stills from the reviews.
+Each replacement uses the existing Gallery identity. The larger versions and the small stock copies now share the same sculpt. Use the original switch in the Display Lab or build the comparison with `--all` to see what changed. All nine have 1:1 source portraits. The diagrams below are stills from the reviews.
 
 ### Dewdrop Minnow
 

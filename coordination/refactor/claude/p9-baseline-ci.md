@@ -38,7 +38,7 @@ Astra's figure of **2,276** = 2,270 pass + the 6 current failures. The 6 failure
 | Suite | Test | Cause |
 |---|---|---|
 | Display Lab | `gallery-glass.test.mjs:46`, ×6: stock_still, forecaster, mira_shoal, lumen_dabb, hatchlantern, proctor_ashlar ("uses the square reference…") | `:49` compares `sha256(casting/refs/<id>.jpg)` with `metrics.json.referenceSHA256`. JPEGmini `ad22f8ab` rewrote the refs: stock_still is `6c06d6bf…` before and `b1702dd8…` now |
-| Display Lab | 1 skip: "private tour photographs are present in the local archive" | Local-only photos, as expected |
+| Display Lab | 1 skip: local tour image availability check | Local-only photos, as expected |
 | Suites no script runs | `postcards.test.mjs:6,19,31` (3) | `postcards/build.mjs:26` asserts the `plate.json` `master.sha256`. The master `…/06-keepsakes/aftertone/aftertone.jpg` was rewritten by `ad22f8ab` |
 | Suites no script runs | `boatyard.test.mjs:112,119`, `showroom.test.mjs:6`, `stream.test.mjs:39` (4) | `spawnSync magick ENOENT`. The VM has ImageMagick 6 (`/usr/bin/convert`) but no IM7 `magick`. Environment gap |
 

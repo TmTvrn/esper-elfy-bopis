@@ -8,7 +8,7 @@ Steven wants one compact, buildable plan that could stand up to a capital review
 
 ## Start here
 
-1. Fetch the latest private `TmTvrn/esper-elfy-bopis` **main**. Record the starting SHA. Use this [design brief and the complete Theme Park Visual Design document](../../docs/plans/park/theme-park-visual-design.md), including sections 1–18, as the review rubric. Compare [Connected worlds](../../docs/plans/park/connected-worlds.md) and [Study 02](../../docs/plans/park/revision/README.md) for ideas lost in the simplified grid.
+1. Fetch the latest `TmTvrn/esper-elfy-bopis` **main**. Record the starting SHA. Use this [design brief and the complete Theme Park Visual Design document](../../docs/plans/park/theme-park-visual-design.md), including sections 1–18, as the review rubric. Compare [Connected worlds](../../docs/plans/park/connected-worlds.md) and [Study 02](../../docs/plans/park/revision/README.md) for ideas lost in the simplified grid.
 2. Inspect the same [six sheets](study-03/Wonder-Wheel-Plans.pdf) and [interactive floor plan](study-03/Wonder-Wheel-Plans.html) Steven reviewed. Start with the [ground floor](study-03/Wonder-Wheel-Plans.png). Open the HTML locally, select rooms for rack positions, and toggle the proposed walks. Dashed walks are hypotheses.
 3. Open the [unchanged 3D walkthrough](study-03/Wonder-Wheel-03.html) in a desktop browser with WebGL 2. Use the downloaded file, since GitHub shows source or an LFS pointer. From a checkout, the following downloads the exact walkthrough without fetching the whole art library.
 
@@ -18,7 +18,7 @@ git lfs pull --include="coordination/park-review/study-03/Wonder-Wheel-03.html"
 
 Walk at both eye heights. Drag to look, use WASD to walk, C for cart height, M for the map, / for the catalogue, E for lifts and kiosks, F for the train. On Underway use Shuttle. Test ordinary approaches in both directions. Map jumps, fixed cameras and summoning the train can hide poor access. If rendering is unavailable, inspect the [captured views](study-03/views/), [room coordinates](../../docs/plans/park/blockout/plan.mjs), [movement limits](../../docs/plans/park/blockout/navigation.mjs) and [train and service paths](../../docs/plans/park/blockout/mobility.mjs). Report exactly what you inspected.
 
-4. Reconcile the [source catalogue](../../docs/plans/park/revision/catalog.tsv), [Study 03 addresses](../../docs/plans/park/blockout/addresses.tsv), [inventory](../vendor/stock/inventory.tsv), [bays](../../docs/plans/park/bays.tsv), [scenes](../../docs/plans/park/sets.tsv) and [checkout ledger](../../docs/plans/park/checkout.md). Recheck incoming additions on main before returning. Use the pair of source type and key as the identifier. Preserve holds, archive restrictions and private photography boundaries.
+4. Reconcile the [source catalogue](../../docs/plans/park/revision/catalog.tsv), [Study 03 addresses](../../docs/plans/park/blockout/addresses.tsv), [inventory](../vendor/stock/inventory.tsv), [bays](../../docs/plans/park/bays.tsv), [scenes](../../docs/plans/park/sets.tsv) and [checkout ledger](../../docs/plans/park/checkout.md). Recheck incoming additions on main before returning. Use the pair of source type and key as the identifier. Preserve holds, archive restrictions and third-party source terms.
 
 ## The problem to solve
 
@@ -48,7 +48,7 @@ You direct **exactly nine Neon sub-agents**, in addition to yourself. Give all n
 
 Compare the candidates under the same demand assumptions. Decide on **one** plan. Have the nine reviewers challenge it at their interfaces. Trace one simultaneous busy ten-minute interval with a family, pickup runner, stocker, arriving train and theatre release. Repeat with a lift or passage closed. Show queue spill, pinch points, alternatives and residual risks directly on the plans. Distinguish measured geometry, calculated estimates and untested assumptions. Flag questions requiring professional code review.
 
-Publish a self-contained **2D floor plan package** under `docs/plans/park/neon-floorplan/` in the private repository. Include the following in the review.
+Publish a self-contained **2D floor plan package** under `docs/plans/park/neon-floorplan/` in the repository. Include the following in the review.
 
 - **One opening sheet** with the recommended plan, north arrow, scale, level key, strongest changes and a comparison with Study 03. Show area by use, fixture capacity, shortest practical trip lengths, minimum clear widths, queue and staging capacity. Explain rejected alternatives briefly.
 - **Editable, dimensioned plans** and one readable PDF or SVG set. Include the site, every public level, staff and service levels, doors, fixtures, crossings and overlays for guests, carts, staff, freight, shows and emergency routes. Use small 2D sections where vertical clearance matters.

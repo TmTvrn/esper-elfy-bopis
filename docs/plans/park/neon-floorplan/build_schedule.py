@@ -1266,9 +1266,9 @@ def main() -> None:
             is_front = "front " in detail.lower()
             disp = "ATLAS_FRONT_STUDY" if is_front else "ATLAS_RESEARCH_REF"
             rat = (
-                f"Shelf atlas front-package study ({state}, {detail}); informs #44 transparent billboard proportions (research only, private photos excluded)."
+                f"Shelf atlas front-package study ({state}, {detail}); informs #44 transparent billboard proportions (research only, scene photos omitted)."
                 if is_front
-                else f"Shelf atlas sighting ({state}, {detail}); filing reference for {nz} assortment grammar (research only, private photos excluded)."
+                else f"Shelf atlas sighting ({state}, {detail}); filing reference for {nz} assortment grammar (research only, scene photos omitted)."
             )
             rec = dict(
                 source=src, key=key, name=name, old_stop=old_stop, new_zone=nz,

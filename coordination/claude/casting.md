@@ -154,7 +154,7 @@ These were taken in Explore at default eye height with a debug HUD. Placeholder 
 
 ## Screenshots to keep (max 4)
 
-Captures are not committed (private Display Lab art). Reproduce in Explore at 1280×720, eye height 1.62 m. View 1 is at x −27.3, z 34.0, yaw −165°, pitch 0 (Loop, looking up the Signal Club / Abyss Club aisle). Fixed-view check: `?shot=cabinet` and `&look=gray`.
+Captures are not committed (Display Lab art). Reproduce in Explore at 1280×720, eye height 1.62 m. View 1 is at x −27.3, z 34.0, yaw −165°, pitch 0 (Loop, looking up the Signal Club / Abyss Club aisle). Fixed-view check: `?shot=cabinet` and `&look=gray`.
 
 1. `casting-approach-signal-color.png`: **Shopper's view up the Signal Club aisle. Mab stands inside the Cabinet 13 arch under its crest, and Split Grins is a separate teal booth to her right.**
 2. `casting-approach-signal-gray.png`: the same view in gray. The brand colours disappear, but the frame and the brass post keep Mab with Cabinet 13, and her seam still rhymes with the zipper.

@@ -1,8 +1,8 @@
-# BOPIS · private main integration
+# BOPIS · main integration
 
 17 December 2026 · [All 57 source tips and outcomes](astra/main-integrated.tsv) · [Original branch inventory and conflict paths](astra/main-branches.tsv) · [Desktop handoff](astra/main-handoff.md)
 
-The starting main was `826d5b6`. Every source tip in the integration table is an ancestor of the candidate. Only `astra/local-art` advanced from the inventory, from `73026f1` to `5a2d920`. Historical branches and their assets remain available. Start new work from the latest private `origin/main` after this merge.
+The starting main was `826d5b6`. Every source tip in the integration table is an ancestor of the candidate. Only `astra/local-art` advanced from the inventory, from `73026f1` to `5a2d920`. Historical branches and their assets remain available. Start new work from the latest `origin/main` after this merge.
 
 ## Included
 
@@ -34,10 +34,10 @@ Node 24.22.3, fresh game dependencies and a fresh LFS cache. All 1,203 unique hi
 | Check | Result |
 | --- | --- |
 | Public game | 45/45 tests including both 4471 paths. Layout passed with no fixture overlaps. Vite built the HTML, CSS, JS and one FLASHFOLD WebP. |
-| Private Display Lab | 540/541 tests including both 4472 paths. All 20 display smoke tests passed. 432 models, 737 placements, zero recorded retail overlaps. |
+| Display Lab | 540/541 tests including both 4472 paths. All 20 display smoke tests passed. 432 models, 737 placements, zero recorded retail overlaps. |
 | Atlas and team tools | 197 scenes and 1,412 sightings passed metadata checks. All four coordination tests passed. |
 
-The remaining test requires local store photography. Its first missing image in cloud is `media/scenes/023.jpg`. The strict check is unchanged. The 134 numbered photos remain local and ignored. Use a private clone with LFS for the art library. Source archives omit internal art, research and team records. Publish only the built game.
+The remaining test requires local store photography. Its first missing image in cloud is `media/scenes/023.jpg`. The strict check is unchanged. The 134 numbered photos remain local and ignored. Use a clone with LFS for the art library. Source archives omit internal art, research and team records. Publish only the built game.
 
 **Local Astra** — follow [the Desktop steps](astra/main-handoff.md#local-astra-after-github-lands) with the full merged SHA returned by Cloud Astra. Before switching, copy the 361 modified JPEGs outside the checkout and record their hashes. Preserve them on a separate local checkpoint with Git LFS enabled. Compare the checkpoint’s pointer OIDs and stored bytes with those hashes. Leave the JPEGmini variants local for comparison with the committed set. Preserve unrelated edits and ignored photos. Fast-forward only after checking ancestry. Verify both `HEAD` and `origin/main` against the returned SHA, hydrate LFS and run the archive checks in the Desktop checkout.
 

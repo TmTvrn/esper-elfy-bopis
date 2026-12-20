@@ -2,7 +2,7 @@
 
 [Start the 14-stop rally](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/rally/) · [Jump into the 3D route](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pitlane&rally=1) · [Card sources](credits.tsv)
 
-In a private checkout with LFS and game dependencies installed, run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` from the repository root. The display lab menu and pause screen both link to the rally. Its separate 2D edition works without WebGL.
+In a checkout with LFS and game dependencies installed, run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` from the repository root. The display lab menu and pause screen both link to the rally. Its separate 2D edition works without WebGL.
 
 Pick a picture to answer a clue. Try the magnifier for small details. The number keys choose cards and the left and right arrows move between stops. Visit **My stamps** to jump to a missing clue or print a souvenir sheet. Only the completed stop IDs are saved in browser storage. Where the browser blocks storage, progress lasts for the page session.
 

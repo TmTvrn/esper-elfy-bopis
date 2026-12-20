@@ -1,6 +1,6 @@
 # Game derivatives
 
-Runtime-ready textures for the private Display Lab, made from approved masters by [`tools/game_derivative.py`](../../tools/game_derivative.py). They are not wired in. Astra decides when to place them. See [CONVENTIONS.md](CONVENTIONS.md) for the formats, the sheet layout and the reasons behind each choice.
+Runtime-ready textures for the Display Lab, made from approved masters by [`tools/game_derivative.py`](../../tools/game_derivative.py). They are not wired in. Astra decides when to place them. See [CONVENTIONS.md](CONVENTIONS.md) for the formats, the sheet layout and the reasons behind each choice.
 
 ```sh
 PY=python3   # with Pillow and numpy

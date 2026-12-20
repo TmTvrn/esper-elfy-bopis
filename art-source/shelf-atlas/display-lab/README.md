@@ -2,7 +2,7 @@
 
 Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root. On a fresh checkout, install the game's dependencies once with `npm --prefix game ci`. The server runs on loopback and uses local assets.
 
-**Private reference only.** The [collector photos](../research/README.md) stay in their original folders. The viewer and photos are excluded from Git archives and live outside the game. Keep both out of any public repository, game build or CC0 release. Prices are sample text. A few stand-ins use catalog photos or loose toys on boxes.
+**Third-party collector references.** The [collector photos](../research/README.md) stay in their original folders. The viewer and collector photos are excluded from Git archives and live outside the game. Keep third-party photos out of any public repository, game build or CC0 release. Prices are sample text. A few stand-ins use catalog photos or loose toys on boxes.
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
@@ -147,7 +147,7 @@ To compare sightlines, add `&eye=cart` to a named `?shot=` link. This lowers the
 
 The [inventory](catalog/README.md) covers all 530 saved [collector photos](http://127.0.0.1:5199/art-source/shelf-atlas/research/index.html), 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
 
-The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=bolt`, `wheel`, `crane`, `marbles`, `bubbles`, `show`, `parade`, `kiosk`, `studio`, `plush`, `games`, `lot`, `mountain`, `crew`, `dock`, `gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
+The WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=bolt`, `wheel`, `crane`, `marbles`, `bubbles`, `show`, `parade`, `kiosk`, `studio`, `plush`, `games`, `lot`, `mountain`, `crew`, `dock`, `gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
 
 [Compare rendering modes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?perf) from the same position with **Y**. Three.js keeps its native frustum checks in both modes. The extra pass skips batches outside the view or fully behind shelf backs, floor slabs or the staff wall, keeps openings visible, simplifies distant round parts and merges distant package fronts onto one preview sheet per group. The counter reports draw calls and triangles per frame.
 
@@ -186,7 +186,7 @@ The packed [figures](scenery/collectibles.glb) and three additional [floor packs
 
 From this folder, `node --test tools/*.test.mjs` runs the lean core: store-wide walks, lift access, privacy doors, culling, picking, shelf stock and the guide. See [the lean test list](../../../coordination/refactor/LEAN-TESTS.md). Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 
-Keep the scene photographs in the private local `media/scenes/` folder.
+Keep the scene photographs in the local `media/scenes/` folder.
 
 Run `node tools/smoke.mjs` to check all 20 reference modules, their file references, crops, geometry and photo reuse. Pass a two-digit bay number to narrow the check.
 

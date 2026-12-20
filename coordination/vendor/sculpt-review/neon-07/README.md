@@ -1,6 +1,6 @@
 # Gallowsprig through Sowerby Drift
 
-The [private Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md) has eleven copies of these nine characters. Each plate starts with the square Gallery portrait and compares the packed toy, the Neon export and the [finished toy](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-7-finish.js) under the same pickup lights.
+The [Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md) has eleven copies of these nine characters. Each plate starts with the square Gallery portrait and compares the packed toy, the Neon export and the [finished toy](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-7-finish.js) under the same pickup lights.
 
 ## Pulled by three strings
 

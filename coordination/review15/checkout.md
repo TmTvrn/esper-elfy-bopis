@@ -12,7 +12,7 @@ The six samples are Quantum Cookies, Licoria, Void Snacks Rings, Solarchew, Chro
 
 On [main at 6026f1be](https://github.com/TmTvrn/esper-elfy-bopis/tree/6026f1be), I reproduced [#27](https://github.com/TmTvrn/esper-elfy-bopis/issues/27) twice. At Cold Snap, aim at the Quantum Cookies price. E adds **Chromabyte**. Backspace empties the basket. Aim at the original pack instead and E adds Quantum Cookies. Both cost $3. Check receipt IDs as well as totals.
 
-- Linux Chromium 156.0.8078.79, headless, DPR 1, reduced motion. Default cast 1280 × 800 with `floorQA.settle()` and original cast 1024 × 640. Use the private lab’s `floor/?qa=1&visit=checkout&perf`, then repeat with `&cast=original`.
+- Linux Chromium 156.0.8078.79, headless, DPR 1, reduced motion. Default cast 1280 × 800 with `floorQA.settle()` and original cast 1024 × 640. Use the lab’s `floor/?qa=1&visit=checkout&perf`, then repeat with `&cast=original`.
 - Choose Explore, press Q once, stand at (−9.19, 1.65, 13.322) and move the locked pointer +21 horizontally and +56 vertically at default sensitivity. Observe the prompt and basket before and after each action. No state override.
 - The [ticket](../../art-source/shelf-atlas/display-lab/floor/chill-live.js#L60-L72) sits at local depth .289 m, the [hit plane](../../art-source/shelf-atlas/display-lab/floor/post-stock.js) at .250 m. At a downward slope of about .62, that 39 mm gap moves the hit roughly 24 mm lower. A label can intersect the wrong selection region even when a centered pack always works.
 

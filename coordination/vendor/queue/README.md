@@ -2,7 +2,7 @@
 
 [Open the local queue](index.html) · [Department boards](../../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html) · [Brand notes](../../../docs/bopis-brand-notes.md) · [Prompt index](../../../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1)
 
-Open `index.html` directly in a private checkout with Git LFS files present. Select a studio, filter by board or stage, and choose a job. The numbered images show **source inputs in prompt order**. Open the draft to see the intended product, type and camera. Copy the page URL fragment to point a teammate to the same job in their own checkout.
+Open `index.html` directly in a checkout with Git LFS files present. Select a studio, filter by board or stage, and choose a job. The numbered images show **source inputs in prompt order**. Open the draft to see the intended product, type and camera. Copy the page URL fragment to point a teammate to the same job in their own checkout.
 
 ## First assignments
 

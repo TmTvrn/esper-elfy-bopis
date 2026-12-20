@@ -1,4 +1,4 @@
-// Private runtime sheets only. The source images remain untouched. macOS + cwebp.
+// Runtime sheets only. The source images remain untouched. macOS + cwebp.
 import { miniatures } from '../floor/miniatures.js'
 import { buildFloor } from '../floor/plan.js'
 import { assetUrl } from '../lab/api.js'

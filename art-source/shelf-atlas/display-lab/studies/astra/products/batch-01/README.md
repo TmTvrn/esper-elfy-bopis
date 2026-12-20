@@ -1,6 +1,6 @@
 # Batch 01 · two kinetic toys
 
-[Private source packet](https://github.com/TmTvrn/esper-elfy-bopis/tree/2b000467c335cb8295f6fa17ffb626d98741adb3/art-source/shelf-atlas/display-lab/studies/astra/intake/batch-01) · [Production review #17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17)
+[Source packet](https://github.com/TmTvrn/esper-elfy-bopis/tree/2b000467c335cb8295f6fa17ffb626d98741adb3/art-source/shelf-atlas/display-lab/studies/astra/intake/batch-01) · [Production review #17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17)
 
 Cloud Astra Light generated one native PNG per CC0 reference using ChatGPT Images and High’s v1.0 prompts. No crop, recolor or resize. Both are studies for review. The JSON beside each image records the submitted prompt, source digest and returned size. Run `sha256sum -c SHA256SUMS` here after Git LFS hydration.
 

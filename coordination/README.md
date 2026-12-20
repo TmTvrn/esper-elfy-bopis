@@ -1,5 +1,7 @@
 # Wonder Wheel team review
 
+**Steven’s BOPIS work is public and CC0.** This includes his original artwork, reference images and photography. The 134 numbered shelf scenes are stored locally because Git ignores the atlas media directory. Storage location and archive exclusions do not determine licensing. Preserve originals during sync. Track third-party material under its own terms. This supersedes older handoffs that describe Steven’s work as private.
+
 **Every team** · Phase 1 is complete. Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md), then the [shared TODO](#shared-team-todo) below. The earlier [refactor brief](cloud-refactor-and-remodel.md) is kept for history.
 
 ## Find work
@@ -14,7 +16,7 @@
 
 Search before opening a new issue. Use the task or bug template, add an area and priority, and choose the relevant milestone. Move triage to ready when scope, dependencies and acceptance tests are clear. Keep design rationale in the team idea log and link to it from the task. Agent sessions must be started separately.
 
-[Check in on private GitHub issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). If you only have Git, read the [shared brief](brief.md) and publish your role file on your own branch as described there. See the [production guide update](https://github.com/TmTvrn/esper-elfy-bopis/pull/2) for role assignments, available tools, source locations and the handoff procedure.
+[Check in on GitHub issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). If you only have Git, read the [shared brief](brief.md) and publish your role file on your own branch as described there. See the [production guide update](https://github.com/TmTvrn/esper-elfy-bopis/pull/2) for role assignments, available tools, source locations and the handoff procedure.
 
 <a name="shared-team-todo--phase-2-updated-19-december-2026"></a>
 
@@ -72,7 +74,7 @@ Phase 2 · Updated 19 December 2026
 
 Keep the [team idea log](../docs/bopis-idea-checklist.md#team-idea-log) current on your working branch. Record new directions and open questions as they arise, link the supporting work, and reference the entry in your issue #1 handoff so other teams can build on it.
 
-Use the latest private `origin/main` for new work. See the [integration record](main-integration.md), [source tips](astra/main-integrated.tsv), [packaging brief](local-astra.md) and [current lab](../art-source/shelf-atlas/display-lab/README.md). Keep the Desktop preservation steps in the [Astra handoff](astra/main-handoff.md) separate from the cloud merge.
+Use the latest `origin/main` for new work. See the [integration record](main-integration.md), [source tips](astra/main-integrated.tsv), [packaging brief](local-astra.md) and [current lab](../art-source/shelf-atlas/display-lab/README.md). Keep the Desktop preservation steps in the [Astra handoff](astra/main-handoff.md) separate from the cloud merge.
 
 ## Earlier review rounds
 
@@ -82,7 +84,7 @@ Use the latest private `origin/main` for new work. See the [integration record](
 
 ## Short check-ins
 
-Use one low-effort watcher per active team. With Git and GitHub CLI already authenticated to the private repository, run one of these commands from the repository root. No install is needed beyond Node, Git and gh.
+Use one low-effort watcher per active team. With Git and GitHub CLI already authenticated to the repository, run one of these commands from the repository root. No install is needed beyond Node, Git and gh.
 
 | Command | When to use it |
 |---|---|

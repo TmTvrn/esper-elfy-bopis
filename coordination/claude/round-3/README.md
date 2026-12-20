@@ -1,6 +1,6 @@
 # Claude round three · close-out index
 
-Round three builds on [round two](../round-2/README.md) (base `69fef82`). It reviewed `codex/wonder-shift` through **31d1d92**, the floor Codex verified for the close-out. Patches are proposals for Codex, which owns integration, shelf fit, browser verification and the private tour. No worktree, design branch or original asset was edited.
+Round three builds on [round two](../round-2/README.md) (base `69fef82`). It reviewed `codex/wonder-shift` through **31d1d92**, the floor Codex verified for the close-out. Patches are proposals for Codex, which owns integration, shelf fit, browser verification and the local tour. No worktree, design branch or original asset was edited.
 
 ## Final patch set: apply to 31d1d92
 
@@ -11,8 +11,8 @@ Round three builds on [round two](../round-2/README.md) (base `69fef82`). It rev
 3. [window-homes.patch](window-homes.patch)
 4. [window-roles.patch](window-roles.patch) ([notes](window-homes.md))
 
-It was verified on a clean private 31d1d92 checkout:
-- **Tests:** 479 pass, 1 fail. The failure is the usual missing private atlas photo.
+It was verified on a clean 31d1d92 checkout:
+- **Tests:** 479 pass, 1 fail. The failure is the usual missing local atlas photo.
 - **toy-homes:** 0 cross-line cases.
 - **Runner:** no regressions. Window-only figures drop from 16 to 2, the in-window boxes loungelev and silt_mender. The 5 declared guests report separately as `stock.windowGuest.*`.
 - **Crest check** ([closeout-visual.md](closeout-visual.md)): the Lantern crest can't be seen from the 02 and 03 landings, because the lintel, arch and gem hide it both before and after. From across the atrium it reads as gold hoops, and the car clears the shaft and doors at four mid-travel heights. The masquerade crest reads as glasswork with nothing obstructed.

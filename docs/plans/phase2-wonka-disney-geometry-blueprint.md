@@ -15,7 +15,7 @@
 - **Building Shell:** `60 × 46 m × 3` (`x ∈ [-30, +30]`, `z ∈ [0, 46]`, `STEP = 5.40 m`: L0 Station `y = 0.0`, L1 Loop `y = 5.4`, L2 Attic `y = 10.8`; clear soffits `4.91 m` L0/L1, `7.85 m` L2 barrel vault to `18.65 m`).
 - **Central Atrium & Structural Columns:** `x ∈ [-10.8, +10.8], z ∈ [6.0, 26.0]`; 8 columns at `x ∈ {±10.8}, z ∈ {6.0, 12.6, 19.4, 26.0}` (`±0.33 m` collision, `±0.40 m` plinth).
 - **Decisions Locked:**
-  - **Decision 8 (Explore-First):** First visual blockout targets private Explore (`art-source/shelf-atlas/display-lab/floor/`); zero edits to public `game/` shift mechanics.
+  - **Decision 8 (Explore-First):** First visual blockout targets Explore (`art-source/shelf-atlas/display-lab/floor/`); zero edits to public `game/` shift mechanics.
   - **Decision 11 (Lush Exterior Indoors):** Exterior mountain/meadow/stream (`floor/surroundings.js`) flows across the front glazing into interior botanical & water features.
   - **Decision 12 (Willy Wonka + Disney Whimsical Set Design):** Compression-then-reveal portals, oversized edible-looking alien flora + indoor water channel, visible working display whimsy (pipes, chutes, conveyors), and ride-like vertical travel — **100% original Esper Elfy IP, zero humans, zero Earth animals, zero licensed marks or recreated sets**.
   - **M57 + M58 Active:** `floor/visibility.js` now occludes both E–W (`w ≥ d`) and constant-`x` N–S (`d > w`) `opaqueBacks`, and `floor/figure-aim.js` + `floor/inspect.js` block picking through walls.

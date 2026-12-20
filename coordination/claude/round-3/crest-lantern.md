@@ -42,7 +42,7 @@ Add `&eye=cart` or `&look=gray` to any of them.
 The new crest is inside the original box on every axis: 19 mm narrower on each side, 56 mm lower and 8 mm thinner. It adds no collision solid and does not touch the cabin, gates, shaft frame, lintels or the ride.
 
 **Tests and route checks:**
-- `node --test tools/*.test.mjs` in liftwt: **473 / 474**. The usual failure is "island stock and tour photos…", which needs private atlas photos.
+- `node --test tools/*.test.mjs` in liftwt: **473 / 474**. The usual failure is "island stock and tour photos…", which needs local atlas photos.
 - `recheck.mjs --root liftwt --only route,timed,liftpass` against the same run on 468ee0f: **no changes** (53 rows, 0 failing, 2 info).
 
 **Before/after captures.** The files are in `/tmp/claude-0/s/188646723268/scratchpad/r10/`; `B` is before, `A` after, same views.

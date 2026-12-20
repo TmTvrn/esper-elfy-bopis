@@ -1,5 +1,7 @@
 # Esper Elfy BOPIS
 
+**Steven’s BOPIS work is public and CC0.** This includes his original artwork, reference images and photography. The 134 numbered shelf scenes are stored locally because Git ignores the atlas media directory. Storage location and archive exclusions do not determine licensing. Preserve originals during sync. Track third-party material under its own terms. This supersedes older handoffs that describe Steven’s work as private.
+
 Open [the design guide](docs/index.html) directly in a browser. The four local pages replace the earlier wiki. Its private Claude artifact is historical and may contain older answers. Keep decisions on the game page, label experiments and put deferred ideas under the relevant topic. Edit the HTML directly. Only the [term filter](docs/terms.js) needs JavaScript. Avoid duplicating the guide in agent instructions. [STRUCTURE.md](STRUCTURE.md) maps the top-level folders.
 
 ## Working together
@@ -20,4 +22,4 @@ Run `npm --prefix game test` for orders and routes, `npm --prefix game run check
 - `game/src/world/` builds plain data. Register fixtures under `fixtures/`. Keep game state and fixed-step systems in `src/game/`, input actions in `src/input/`, drawing in `src/render/` and HUD in `src/ui/`. Wire systems in `src/run.js`. The public entry is `src/main.js`.
 - Simulation runs at 60 Hz with interpolated rendering. Keep stock independent of visibility and preserve the WebGL 2 fallback. Run the layout check and inspect affected views after layout changes.
 
-The [private Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 across 47 displays and three levels around the Wonder Wheel. Keep its third-party references outside the release.
+The [Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 across 47 displays and three levels around the Wonder Wheel. Keep its third-party references outside the release.

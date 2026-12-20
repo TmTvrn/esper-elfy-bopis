@@ -1,6 +1,6 @@
 # Visitor experiment • December 17
 
-[Claude’s four reviews](https://github.com/TmTvrn/esper-elfy-bopis/tree/e8dfdceec26cb39eec424bcd5b14b427befee657/coordination/claude) and the [base](https://github.com/TmTvrn/esper-elfy-bopis/tree/7cace75) share the same floor. The following are experiments on [codex/wonder-visit](https://github.com/TmTvrn/esper-elfy-bopis/pull/4). The game and design guide remain unchanged. Private images stay in the lab.
+[Claude’s four reviews](https://github.com/TmTvrn/esper-elfy-bopis/tree/e8dfdceec26cb39eec424bcd5b14b427befee657/coordination/claude) and the [base](https://github.com/TmTvrn/esper-elfy-bopis/tree/7cace75) share the same floor. The following are experiments on [codex/wonder-visit](https://github.com/TmTvrn/esper-elfy-bopis/pull/4). The game and design guide remain unchanged. Check the source terms for third-party images.
 
 ## How to see it
 
@@ -23,4 +23,4 @@ On the visitor branch, install the game dependencies with `npm --prefix game ci`
 - **Grounds.** Claude found that the staff washrooms had a public sign, the lot lacked a vehicle opening and the marked crossing belonged across the drive aisle. These findings replace the original assumptions. The west access opens onto a bounded street set. The separate truck route leads through the west wall of the rear apron.
 - **Vertical circulation.** The curved U still has a steep inner edge. Keep it scenic. Claude’s suggested public lift shaft at x 5.3…7.4 and z 6.3…8.6 clears the collision boxes in the base. The [Lantern Lift prototype](https://github.com/TmTvrn/esper-elfy-bopis/pull/5) splits both rails, moves the hanging candy and connects the balconies. Press O in Explore, walk in, then press 2 or 3. The tested lift branch keeps 1.60 m clear through the upper thresholds. A service lift would also require new landings through the crew wall. Keep the current timed order on the tested ramps for now.
 
-Run `node --test tools/*.test.mjs` from the lab. The full atlas media check still needs the original local store images, starting at `media/scenes/023.jpg`. The private lab is a design prototype. None of these dimensions amounts to a building-code review.
+Run `node --test tools/*.test.mjs` from the lab. The full atlas media check still needs the original local store images, starting at `media/scenes/023.jpg`. The Display Lab is a design prototype. None of these dimensions amounts to a building-code review.

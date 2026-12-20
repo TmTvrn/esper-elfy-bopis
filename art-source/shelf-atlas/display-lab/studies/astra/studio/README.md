@@ -1,6 +1,6 @@
 # BOPIS · Studio artwork
 
-The [master index](inventory.tsv) lists 149 finished images, their native dimensions, current file sizes and SHA-256 hashes, and the matching prompts. These are private art sources for the toy store. Scene placement and print approval are separate decisions.
+The [master index](inventory.tsv) lists 149 finished images, their native dimensions, current file sizes and SHA-256 hashes, and the matching prompts. These are CC0 art sources for the toy store. Scene placement and print approval are separate decisions.
 
 | Collection | Source | Images | First image |
 | --- | --- | ---: | --- |
@@ -28,4 +28,4 @@ For reprints, use the files in the [master index](inventory.tsv). The 55 studio 
 - Google AI Studio produced 61 images at the 4K setting and 19 at 8K. The dimensions vary by aspect ratio. All 69 ChatGPT images use their original PNG dimensions.
 - Each master uses Git LFS. Keep the native file and use a derivative for display. Each adjacent text file preserves the art brief, with workstation locations and private chat links removed. The older prompts may refer to the original collection names.
 - The [109 outstanding briefs](pending.tsv) are text only. They were parked at the end of the session. The 8K Pogoform request returned a rate limit and produced no image. The list records no active runs.
-- The [packaging references](../packaging/references/) and [production queue](../../../../../../coordination/vendor/queue/) show the source collection and work already on the floor. No private store photography is included.
+- The [packaging references](../packaging/references/) and [production queue](../../../../../../coordination/vendor/queue/) show the source collection and work already on the floor. No local store photography is included.

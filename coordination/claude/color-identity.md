@@ -79,7 +79,7 @@ All captures are 1280×720 at eye height 0.95 m. The colour image is on top and 
 | `island-compact` Dress Circle | ◆ | Pink island over a violet runner, in front of the pink 06 Fashion Dolls and pink Otherself | The arch bulbs read well in gray | The heart arch is good | **Fails on identity.** One name appears three times and everything is pink. Proposal: rename one of 06 or 46 (for example "Costume Closet" for 06) and re-key it to `orchard` or `lagoon`. Keep the island pink with a gold arch, and give 46 a gold/ivory carousel (its window is a snowflake carousel) |
 | `bay07` Mini Worlds | ◆ | Teal fixture, otherwise mid-value | Everything is mid-gray. The Tiny Batch logo next door is the brightest object | Small pocket-house cutouts | **Fails.** Proposal: give it its own brand (resolve Little Homes with 47) and a logo. Use a 1.5 m roofline silhouette with lit windows (warm amber) on the cornice for a value peak |
 
-**Screenshots worth keeping (colour/gray pairs, not committed: private Display Lab art):**
+**Screenshots worth keeping (colour/gray pairs, not committed: Display Lab art):**
 Each pair is the same `?shot=` view, first in colour and then with `&look=gray`, captured at cart height with [cart-shot.cjs](../../art-source/shelf-atlas/display-lab/tools/cart-shot.cjs).
 1. `island-compact`: Attic pink and violet blur, three Dress Circles.
 2. `loop`: the wheel rim disappears into the ceiling in gray.

@@ -77,6 +77,6 @@ Tags: **[V]** measured in that copy · **[P]** proposal.
 ## Integration check (Claude lead)
 
 - I applied the one-line patch to a full dcfee6f worktree with all LFS files present.
-- `node --test tools/*.test.mjs` gives 264 pass and 1 fail, both before and after the patch. The one failure is the private atlas photo test ("island stock and tour photos point back to the original atlas"), which fails with or without the patch.
+- `node --test tools/*.test.mjs` gives 264 pass and 1 fail, both before and after the patch. The one failure is the local atlas photo test ("island stock and tour photos point back to the original atlas"), which fails with or without the patch.
 - On the full 69fef82 checkout the result is the same: 182 pass and 1 fail, before and after.
 - `?shot=gate&eye=cart` renders cleanly with the patch, with Ollo standing clear of the Bolt Crew shelves.

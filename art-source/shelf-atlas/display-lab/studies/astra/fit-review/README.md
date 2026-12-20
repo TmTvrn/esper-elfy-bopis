@@ -10,7 +10,7 @@ Build from the Display Lab with its game dependencies and LFS sources installed.
 node studies/astra/fit-review/build.mjs > /tmp/mab.html
 ```
 
-Open the resulting file in a browser with WebGL 2. The private page contains its renderer, both mesh editions, the Gallery portrait and three complete Neon proposals. It works offline. Keep the generated file out of the public game.
+Open the resulting file in a browser with WebGL 2. The study page contains its renderer, both mesh editions, the Gallery portrait and three complete Neon proposals. It works offline. Keep the generated file out of the public game.
 
 - Drag either pack to rotate both. Use **Front** or **Profile** for a level orthographic view.
 - Compare the same mark on each pack with **Aisle**, **Coral**, **Lumina** or **Blank**. The two proposed marks use the central 300 rows of their original 864 × 1152 PNGs on the same 230 × 75 panel. No art is baked into the figure.

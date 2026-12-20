@@ -2,7 +2,7 @@
 
 [Store tour PDF](rally/new-arrivals.pdf) · [Illustrated catalog](gallery/README.md) · [Stamp Rally](rally/README.md) · [Production queue](queue/README.md) · [Print workshop](../../art-source/shelf-atlas/display-lab/studies/astra/finishing/README.md)
 
-This private collection lives on `codex/vendor-production`. [The illustration checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/d224cfc) covers all 214 briefs. [The floor checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/5c88e59) connects the fourteen stops. The store changes are in the private display lab. The integrated main branch, public game, personal checkout and private store photography are outside this delivery.
+This collection lives on `codex/vendor-production`. [The illustration checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/d224cfc) covers all 214 briefs. [The floor checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/5c88e59) connects the fourteen stops. The store changes are in the Display Lab. The integrated main branch, public game, personal checkout and local store photography are outside this delivery.
 
 See [ongoing floor production](FLOOR.md) for playable shopping, sculpt replacements and new integrations since this checkpoint.
 

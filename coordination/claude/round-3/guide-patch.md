@@ -48,7 +48,7 @@ Eastbound walks (with the flow) are untouched.
 | counter → door (0, −1.5) | 0 | 0 | 3.20 s (unchanged; with the flow) |
 
 - **Timed runs, unchanged:** Hatchwood shelf **15.50 / 34.60 s**, reserve **44.24 / 66.82 s**, curbside 1.46 s. Three-stop pickup, `pickup-route.test.mjs`: passes.
-- **Lab suite:** `node --test tools/*.test.mjs` in guidewt gives **349 / 350**. The usual failure is "island stock and tour photos…", which needs the private atlas photos.
+- **Lab suite:** `node --test tools/*.test.mjs` in guidewt gives **349 / 350**. The usual failure is "island stock and tour photos…", which needs the local atlas photos.
 - **On dd5a7ae (port 5211):** c8f3e32 did **not** change the planner route. It is still 22 / 60 on door → pickup, with the same (−1.29, 1.68) first stall. With guide.patch applied to a copy of shift8's floor it is 0 / 60 on all four routes. route, pickup-route, pickup-order, front-doors and checkout tests pass, apart from the asset-only HUD crop test.
 - **Upper floors:** unaffected. The hint applies to floor 0 only.
 

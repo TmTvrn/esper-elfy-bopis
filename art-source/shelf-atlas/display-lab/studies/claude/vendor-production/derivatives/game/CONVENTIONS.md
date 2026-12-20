@@ -1,6 +1,6 @@
 # Display Lab texture conventions
 
-Read-only survey of how the private Display Lab ships and loads images, so game derivatives drop in without code changes. Paths are relative to `art-source/shelf-atlas/display-lab/` unless they start at the repo root. Line numbers are at `e1d2787`. Nothing here is wired into the floor; Astra owns that code.
+Read-only survey of how the Display Lab ships and loads images, so game derivatives drop in without code changes. Paths are relative to `art-source/shelf-atlas/display-lab/` unless they start at the repo root. Line numbers are at `e1d2787`. Nothing here is wired into the floor; Astra owns that code.
 
 ## Formats and colour
 

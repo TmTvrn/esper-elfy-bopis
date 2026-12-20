@@ -1,6 +1,6 @@
 # Argent Drover through Lather Brill
 
-Seven figures appear at nine stops in the [private Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md). The left column uses the original square Gallery portraits. The remaining columns use the in-hand renderer with the packed model, the exported study and the [installed finish](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-6-finish.js).
+Seven figures appear at nine stops in the [Display Lab](../../../../art-source/shelf-atlas/display-lab/README.md). The left column uses the original square Gallery portraits. The remaining columns use the in-hand renderer with the packed model, the exported study and the [installed finish](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-6-finish.js).
 
 ## A falling arc of silver
 

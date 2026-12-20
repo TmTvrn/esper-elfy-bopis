@@ -51,7 +51,7 @@ Give every item a primary home or an explicit reason for holding it. Record depa
 
 **Build cheaply while placement changes.** Reuse the existing models, packaging, logos, shelves, sign systems, hologram studies and motion panels. Fill gaps with colored low-poly volumes and [transparent package fronts](https://github.com/TmTvrn/esper-elfy-bopis/issues/44). Mix blister cards, sleeves, cartons, capsules, header bags, tins and open trays. Keep Save Sparky portraits square. Compare a real shelf and its stand-ins from the aisle before spending time on final meshes.
 
-Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for a native creature redesign. Label the stand-in in the review catalogue, link its intended replacement and keep it available for scale checks. Keep the appealing gesture and invent the anatomy. Use SipZip’s expression and unusual proportions as a guide. Record licensed research such as Marvel or Mego by the retail job it demonstrates. Reserve the shelf space for an original figure or game. Keep private store photography local. Review every placeholder before promotion.
+Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for a native creature redesign. Label the stand-in in the review catalogue, link its intended replacement and keep it available for scale checks. Keep the appealing gesture and invent the anatomy. Use SipZip’s expression and unusual proportions as a guide. Record licensed research such as Marvel or Mego by the retail job it demonstrates. Reserve the shelf space for an original figure or game. Steven’s original photography is public CC0. Review every placeholder before promotion.
 
 ### Make a busy day believable
 

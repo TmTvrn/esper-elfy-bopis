@@ -1,6 +1,6 @@
 // node tools/gauntlet.mjs NEW_PRIVATE_DIR [--smoke | --pickup | --figures | --views | --bays | --tour key ...]
 // Uses an installed Playwright and a temporary headless Chrome profile.
-// The packet includes private art. Keep it outside the repo.
+// Write generated review captures outside the repo.
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'

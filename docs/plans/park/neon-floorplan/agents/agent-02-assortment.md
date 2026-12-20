@@ -28,7 +28,7 @@ Running `python3 docs/plans/park/neon-floorplan/build_schedule.py` compiles [`pl
 | **Study 03 rack addresses** | **627** | **627** | `204 stock + 423 active cast`; **13 exact character-identity overlaps** (`6` L1 Split Grins, `4` S5 Deep Glow Geodes, `3` S7 Pond Pals) → **614 distinct entities**, `0` duplicate linear width |
 | **Fixture families (`bay`)** | **47** | **47** | All 47 anchored; **Bay 14 Building Sets** shifted `S5 → SD` to anchor Fossil Dig |
 | **Scenes & sets (`scene`)** | **151** | **151** | `145` keep/move/cameo + `5` `RETIRED_SCENE` holds + `1` `alien_pass` (`island-hatch` Orchard Dragons) |
-| **Shelf atlas (`atlas`)** | **1,412** | **1,412** | Includes all **50 front studies** (`48` non-IP/non-alien-pass); private photos excluded |
+| **Shelf atlas (`atlas`)** | **1,412** | **1,412** | Includes all **50 front studies** (`48` non-IP/non-alien-pass); scene photos omitted |
 | **Research families (`research`)** | **237** | **237** | 100% locked as `RESEARCH_ONLY_DO_NOT_STOCK` (`facings = 0`, `capacity_units = 0`) |
 | **Study images (`image`)** | **273** | **273** | `84` Esper Elfy (`30` customers, `35` monster studies, `3` Serpent, `2` pose/chamber, `10` T6 scenes, `1` external AI, `3` logos), `61` critters, `57` sofubi, `27` liminal, `19` panoramas, `19` fixtures, `4` sludge, `2` elves |
 | **Production & concept lineage** | **851** | **851** | `305` pack art, `214` vendor, `149` master, `109` brief, `37` number (`35` active + `2` holds), `23` note, `6` Star Post samples, `6` batch-01, `2` sketches (`Night Jelly`, `Pocket Weather`) |

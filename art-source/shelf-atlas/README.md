@@ -1,5 +1,7 @@
 # BOPIS shelf atlas
 
+**Steven’s BOPIS work is public and CC0.** This includes his original artwork, reference images and photography. The 134 numbered shelf scenes are stored locally because Git ignores the atlas media directory. Storage location and archive exclusions do not determine licensing. Preserve originals during sync. Track third-party material under its own terms. This supersedes older handoffs that describe Steven’s work as private.
+
 [Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Package fronts](pack-study/index.html) · [Collector archive](research/index.html) · [3D display studies](display-lab/README.md) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
 
 Open the HTML files directly. Search for a line like Cosmic Sprout, a scene like `#047` or an item like `043-01`. Select a card to see the location in the original. Arrow keys step through results. Export CSV includes every filtered result across pages.
@@ -35,7 +37,7 @@ Treat the 1,412 entries as visual sightings. Search across them before assigning
 
 Use the existing [1.2 m shelf bay](../../game/data/layout/shelving.json) as a trial ruler. For 12 pegs across, the pitch would be 100 mm. Check the actual card including finger clearance. Widen the run or reduce the count when it does not fit. The diagrams show front views. They cannot establish carton depth or prove a tie is present.
 
-1. For a private density test, use a flat face on a shallow carton. Add the spine when visible from the side. Repeat fronts behind one independent stock slot. Keep the ticket when the last unit leaves.
+1. For a layout density test, use a flat face on a shallow carton. Add the spine when visible from the side. Repeat fronts behind one independent stock slot. Keep the ticket when the last unit leaves.
 2. Give a blister a projecting bubble, a window a recessed figure and an open tray an actual toy with a footprint. Reserve the most geometry for reachable toys and working displays. Test the top clearance by lifting the pack.
 3. Keep the play action and shelf footprint as references. Design new names, silhouettes, local creatures, clothing and illustrations. Tie the demo to the same toy as the package. Track the replacement by sighting ID. Keep brand art and reference crops out of public builds and CC0 exports.
 
@@ -43,4 +45,4 @@ Use the existing [1.2 m shelf bay](../../game/data/layout/shelving.json) as a tr
 
 `data.js` contains the source names, shelf notes and percentage bounds from the top left. `box` is the hand-marked rectangle. `extent` includes the small margin needed for JPEG block alignment. Preserve the ordering within scenes used by the five shelf studies when adding entries.
 
-Git ignores the private `media/` folder and the four generated atlas tables. The separate `research/` tables and image manifests are tracked for private review. On another checkout the inventory text and exports work independently. To restore the visuals, copy the local `media/scenes/` directory with the numbered JPEGs 001–134, fetch the project's Git LFS art and run `node art-source/shelf-atlas/prepare.mjs` on macOS with jpegtran installed. It creates the individual extracts in `media/isolated/` and the four tables (sightings, scenes, fictional and real). Use `--force` to refresh unchanged bounds after replacing a source. Run `node art-source/shelf-atlas/prepare.mjs --check` to check metadata, plus file sizes in pixels when the private images are available.
+Git ignores the local `media/` folder and the four generated atlas tables. The separate `research/` tables and image manifests are tracked for private review. On another checkout the inventory text and exports work independently. To restore the visuals, copy the local `media/scenes/` directory with the numbered JPEGs 001–134, fetch the project's Git LFS art and run `node art-source/shelf-atlas/prepare.mjs` on macOS with jpegtran installed. It creates the individual extracts in `media/isolated/` and the four tables (sightings, scenes, fictional and real). Use `--force` to refresh unchanged bounds after replacing a source. Run `node art-source/shelf-atlas/prepare.mjs --check` to check metadata, plus file sizes in pixels when the local images are available.

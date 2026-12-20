@@ -138,7 +138,7 @@ This covers the listed ledgers. It cannot count loose ideas still in chat, unpus
 
 ### Local Astra intake
 
-Keep private photography local. Put approved product references under the existing groups in `art-source/studies/` or an `inbox/<batch>/` subfolder. Run the catalog before assigning space. It writes unknown rows and reports them with a nonzero exit. Check exact duplicates and alternate views by eye. For an approved proposal add a row to [assign.tsv](assign.tsv) with source `image`, the relative filename, working name, zone and a short detail including the parent product for an alternate. Rebuild and review the diff. This scan includes untracked images in the study tree. Stage only intended files.
+Steven’s original photography is public CC0. Put approved product references under the existing groups in `art-source/studies/` or an `inbox/<batch>/` subfolder. Run the catalog before assigning space. It writes unknown rows and reports them with a nonzero exit. Check exact duplicates and alternate views by eye. For an approved proposal add a row to [assign.tsv](assign.tsv) with source `image`, the relative filename, working name, zone and a short detail including the parent product for an alternate. Rebuild and review the diff. This scan includes untracked images in the study tree. Stage only intended files.
 
 Try ten 1.5 m inserts with two rows of six 25 cm packages. Start with two each in Goo, Relay, Vinyl and Atelier, one each in Cloud and Skyway. That gives 120 theoretical front faces before spacing. Oversize boxes, ride-ons and working demonstrations need separate fit tests. Reallocate inserts when the actual mix arrives.
 

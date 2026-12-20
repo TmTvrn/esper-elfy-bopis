@@ -2,7 +2,7 @@
 
 17 December 2026 · [Branch inventory](main-branches.tsv) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Packaging brief](../local-astra.md)
 
-Steven wants the BOPIS work brought together on **main** in the private [TmTvrn/esper-elfy-bopis](https://github.com/TmTvrn/esper-elfy-bopis) repository and in the Desktop checkout below. Cloud Astra owns the GitHub integration. Local Astra owns the Desktop sync. Coordinate one integration PR and one final SHA. No main ref has moved as part of this handoff.
+Steven wants the BOPIS work brought together on **main** in the [TmTvrn/esper-elfy-bopis](https://github.com/TmTvrn/esper-elfy-bopis) repository and in the Desktop checkout below. Cloud Astra owns the GitHub integration. Local Astra owns the Desktop sync. Coordinate one integration PR and one final SHA. No main ref has moved as part of this handoff.
 
 ## Cloud Astra
 
@@ -18,7 +18,7 @@ Steven wants the BOPIS work brought together on **main** in the private [TmTvrn/
 | 5 | `neon/wonder-pilot` | `ae6ac97` | Model studies and provenance. Keep opt-in, parked and unreviewed models in their current roles. |
 
 3. Review the [57-head inventory](main-branches.tsv) against the fresh refs. It compares each head independently with the packaging commit. “No tree change” means the merge produced the same files despite distinct history. “Clean delta” means Git can combine the trees. It does not establish that an older version belongs in production. Eight older branches have 30 conflicting paths in total. The table lists the exact paths. Check older Neon pack results and study notes for unique art or provenance, especially `codex/neon-study2-04` and its three PNG conflicts. Check the two research notes, the older Claude branches and `main-bwh0ey` for still-useful work. Preserve original sources when resolving overlaps. Record what was included, superseded or deferred, with the source SHA. Keep unmerged refs intact.
-4. Verify Git LFS before reviewing assets. Check the game build, layout, tests and Display Lab with the merged tree. Compare the private lab’s order 4472 and the public game’s order 4471 independently. Preserve the export exclusions for the Display Lab and research. Keep store photos out of Git and the private art library out of public builds. A missing local photo in cloud is a separate archive check. Record it explicitly.
+4. Verify Git LFS before reviewing assets. Check the game build, layout, tests and Display Lab with the merged tree. Compare the lab’s order 4472 and the public game’s order 4471 independently. Preserve the export exclusions for the Display Lab and research. Use the atlas storage instructions for local scene files. A missing local photo in cloud is a separate archive check. Record it explicitly.
 5. Use the repository’s normal PR checks and merge policy. After integration, return the PR link, full `origin/main` SHA, checks, LFS status and remaining decisions to Steven. Let Local Astra handle the Mac checkout from that exact SHA. Avoid force pushes, branch deletion or a parallel main update.
 
 ## Local Astra after GitHub lands
@@ -26,7 +26,7 @@ Steven wants the BOPIS work brought together on **main** in the private [TmTvrn/
 The exact destination is `/Users/stevencasteel/Desktop/Technomancy Tavern/repos/esper-elfy-bopis`. This is the BOPIS checkout. The packaging worktree lives separately under `~/.codex/worktrees/bopis-packaging/esper-elfy-bopis`.
 
 - The Desktop checkout was on `codex/design-guide` at `7cace75`. Its local `main` was `826d5b6`. **361 tracked JPEGs under `art-source/shelf-atlas/display-lab/casting/refs/` have unstaged changes.** They carry JPEGmini metadata. The packaging checkout retains the committed versions. Preserve the Desktop versions on a separate local checkpoint with verified LFS bytes before switching branches. Compare the two sets before adopting any optimized copies. Keep unrelated work intact.
-- All 134 numbered private photos in `art-source/shelf-atlas/media/scenes/` are local and ignored. Keep them there. Do not clean ignored files, stage the photo directory or upload those photos.
+- All 134 numbered shelf scenes in `art-source/shelf-atlas/media/scenes/` are local and ignored. Preserve local copies during sync. Steven’s originals are public CC0.
 - Recheck status, worktrees and local-only commits. After safeguarding local work, fetch the final SHA, switch the Desktop checkout to `main` and fast-forward only to the verified GitHub main. If the histories diverged, preserve both lines and reconcile them before continuing. Hydrate LFS, compare `HEAD` and `origin/main` with the SHA returned by Cloud Astra, rerun the archive checks and open the gallery from this checkout.
 
 ## Evidence and follow-up

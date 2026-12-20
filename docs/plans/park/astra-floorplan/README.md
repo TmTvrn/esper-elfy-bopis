@@ -54,7 +54,7 @@ Budget exterior works separately. Three platforms take 392 m², the SKY bridge 1
 
 - One destination or holding reason for each of 3,629 original source/key pairs. No new stock introduced. Of 454 cast records, 410 use square cards and 13 share stock positions. The 627 previous rack addresses count 423 active cast plus 204 stock IDs. Keep the 47 fixture headers and 151 scenes separate from inventory.
 - 25 runs take 149.4 linear metres and 91.94 m². At capacity, 177 visible + 213 behind + 300 reserve = **690 units**. The reserve splits into 204 in OPS and 96 food portions. Use 20 dry positions at checkout, including six sample briefs. The other small brands share by category.
-- Keep 71 studies for review and five intentional holds. Keep 445 licensed research records off stock. Track 72 native replacements and 12 held images. Preserve the gesture of an Earth-like stand-in while replacing its anatomy. No private photography. Route incoming work through a separate intake with source, rights, intended use and measured pack dimensions before changing a baseline key.
+- Keep 71 studies for review and five intentional holds. Keep 445 licensed research records off stock. Track 72 native replacements and 12 held images. Preserve the gesture of an Earth-like stand-in while replacing its anatomy. Use Steven’s CC0 references. Route incoming work through a separate intake with source, rights, intended use and measured pack dimensions before changing a baseline key.
 
 ## Review record and reproduction
 

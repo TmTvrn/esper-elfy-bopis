@@ -8,7 +8,7 @@ All 102 packaging manifests say **[CC BY 4.0](https://creativecommons.org/licens
 
 - Each package contains a geometry payload. Keep its textures and directory structure. Test one rack for scale, Z-up orientation, pivots, appearance and simplified collision before repeating it.
 - The source drive already lacked some vendor files listed in the original manifests. Text USD layers reference missing OmniPBR and OmniGlass MDL shaders. Check the preview material or rebuild it from the maps. The waste bin also references a missing glossy-metal ORM map. Use a constant roughness there. Preserve the numbered UDIM tiles on the magazines, kiosk, forklift and second basic shelf.
-- The [private Wonder Wheel store](art-source/shelf-atlas/display-lab/scenery/operations.md) uses a reduced GLB from 25 packages. Its racks, cartons and carts share geometry. The remaining packages have only had a file and reference audit.
+- The [Wonder Wheel store](art-source/shelf-atlas/display-lab/scenery/operations.md) uses a reduced GLB from 25 packages. Its racks, cartons and carts share geometry. The remaining packages have only had a file and reference audit.
 
 ## Initial shortlist
 

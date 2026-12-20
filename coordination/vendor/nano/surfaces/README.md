@@ -40,7 +40,7 @@ Keep these little finds with the existing toys or tasting counters. No extra sho
 
 ## A trip on the Luna Line
 
-The nine wide postcards in **wave 07** use [game captures](../../../../art-source/shelf-atlas/display-lab/studies/astra/production/scouting/) from our own store. No private photographs are involved. Each row has a parent such as `visit/guest` indicating where the picture came from. Preserve that exact ID in the metadata. Imagine the place that inspired the toy architecture. Even the crew on the late shift should have a view beyond the walls. In the store, keep wayfinding text and safety information clear of the illustration.
+The nine wide postcards in **wave 07** use [game captures](../../../../art-source/shelf-atlas/display-lab/studies/astra/production/scouting/) from our own store. No atlas photographs are involved. Each row has a parent such as `visit/guest` indicating where the picture came from. Preserve that exact ID in the metadata. Imagine the place that inspired the toy architecture. Even the crew on the late shift should have a view beyond the walls. In the store, keep wayfinding text and safety information clear of the illustration.
 
 ## Finders and Keepers
 
@@ -81,9 +81,9 @@ node coordination/vendor/nano/surfaces/briefs.mjs --check
 
 Attach the listed full-size parent master. Verify its actual bytes and record the input revision. A missing SHA means the source is absent. Restore it from private LFS before generation. Preserve the marks on the original packages. We will set typography and cut paths on a separate layer. Check once that the illustration reads at shelf size and can be cut as directed. If the host lacks a requested size or aspect, report what it provided. Keep native results, recording any adapted crop separately.
 
-On `neon/vendor-art`, use the suggested destination inside `studies/neon/vendor-art/surfaces/`. Include the native master in LFS, actual submitted prompt, input path and SHA-256, parent job, source revision, actual tool and model, output dimensions and intended physical use. Send the first three and later small batches to the shared private issue with commit and paths. Leave the parent master, old manifest, private photography and public build untouched. If you already started a job from the issue, finish that edition once.
+On `neon/vendor-art`, use the suggested destination inside `studies/neon/vendor-art/surfaces/`. Include the native master in LFS, actual submitted prompt, input path and SHA-256, parent job, source revision, actual tool and model, output dimensions and intended physical use. Send the first three and later small batches to the shared private issue with commit and paths. Leave the parent master, old manifest, atlas photography and public build untouched. If you already started a job from the issue, finish that edition once.
 
-**Claude** can prepare separate WebP plates with a transparent perimeter where needed, preserving the native art and documenting the crop. Keep paired graphics registered to their own halves. **Astra** handles the opening, folding and moving parts in the private lab and checks that the final art lands on the right face.
+**Claude** can prepare separate WebP plates with a transparent perimeter where needed, preserving the native art and documenting the crop. Keep paired graphics registered to their own halves. **Astra** handles the opening, folding and moving parts in the Display Lab and checks that the final art lands on the right face.
 
 ## Rooms on a Reel
 

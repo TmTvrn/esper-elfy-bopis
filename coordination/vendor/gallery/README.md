@@ -1,6 +1,6 @@
 # BOPIS · New arrivals
 
-Open [the contact sheets](index.html) in a private checkout with Git LFS files present. No server or network is needed. Choose a section or studio, or search by product name or queue ID. Open any image to see its native size, generation prompt and project files. Use the arrow keys to step through the selection. Escape returns to the sheet. **Print sheets** prints the current selection by section.
+Open [the contact sheets](index.html) in a checkout with Git LFS files present. No server or network is needed. Choose a section or studio, or search by product name or queue ID. Open any image to see its native size, generation prompt and project files. Use the arrow keys to step through the selection. Escape returns to the sheet. **Print sheets** prints the current selection by section.
 
 **Meet the makers** pairs original character portraits with their design notes. These are the sculpt references for Riftwick, Little Dipper and Sipfruit.
 
@@ -8,7 +8,7 @@ The **Second prints** sections show artwork made to fit an existing item. Search
 
 The **Print workshop** section presents five supervised finishing passes. Open a print set for its editable SVG and workshop notes. The other views link to the original generation or to a specific camera.
 
-The store views are captures from the private display lab. Open a view for its `?shot=` parameter. Product plates show generated artwork. A design brief describes the idea for a product, and the [production queue](../queue/index.html) tracks placement separately.
+The store views are captures from the Display Lab. Open a view for its `?shot=` parameter. Product plates show generated artwork. A design brief describes the idea for a product, and the [production queue](../queue/index.html) tracks placement separately.
 
 ## Refresh after a batch
 
@@ -27,4 +27,4 @@ The generator reads the queue’s delivered master records as well as editable p
 node coordination/vendor/gallery/build.mjs --portable /workspace/BOPIS-vendors.html
 ```
 
-The export also refreshes the local sheets. The single file includes reduced WebP previews, source paths, native pixel sizes and exact prompts. The reference images and full-resolution masters stay in the checkout. The preview edition is private project material and should stay outside the public game build.
+The export also refreshes the local sheets. The single file includes reduced WebP previews, source paths, native pixel sizes and exact prompts. The reference images and full-resolution masters stay in the checkout. The preview edition is project material and should stay outside the public game build.

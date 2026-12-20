@@ -10,7 +10,7 @@ Four parallel reviewers checked [the combined lab](https://github.com/TmTvrn/esp
 - the scenic promenade has a separate glass lift;
 - the 44 s race stays on the promenade.
 
-Each file tags its claims as verified (with file:line or a capture) or proposal. Screenshots stay local because they show private Display Lab art. Every file gives its repro queries.
+Each file tags its claims as verified (with file:line or a capture) or proposal. Screenshots stay local because they show Display Lab art. Every file gives its repro queries.
 
 | # | File | Result |
 |---|---|---|

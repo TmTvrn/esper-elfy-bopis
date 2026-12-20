@@ -13,7 +13,7 @@
 *.webm binary
 *.pdf  binary
 
-# A full private clone keeps the source art and internal work. Source archives
+# A full clone keeps the source art and internal work. Source archives
 # omit them. The public game ships only the contents of game/dist.
 /art-source export-ignore
 /art-source/** export-ignore

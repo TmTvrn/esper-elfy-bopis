@@ -2,17 +2,17 @@
 
 **Superseded by [the Explore-only direction](../docs/plans/phase2-redesign-index.md#direction-from-steven).** The employee order and pickup modes are parked. Use shopper visits and checkout for walkthroughs.
 
-Steven’s earlier assignment for both directors. Start from the latest private `origin/main` containing `28cfdcf9` and this brief. Record the actual shared SHA. **First review together, then refactor together, then build and walk the redesigned store.** Finish with a playable rough floor covering the whole store. Final toy modeling can continue after the blockout.
+Steven’s earlier assignment for both directors. Start from the latest `origin/main` containing `28cfdcf9` and this brief. Record the actual shared SHA. **First review together, then refactor together, then build and walk the redesigned store.** Finish with a playable rough floor covering the whole store. Final toy modeling can continue after the blockout.
 
 ## Start together
 
 Cloud Neon’s director launches **9 Neon cloud subagents**. Cloud Claude’s director launches **9 Claude cloud subagents using Opus at medium effort**. Directors coordinate outside those 18 seats. Each director owns launches in their environment. If concurrency is limited, run numbered assignments in waves and record any unavailable capability. Steven will direct both teams here.
 
-Use the [team queue](README.md#find-work) and [shared thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Agree on one integration lead, one shared decision log and one baseline before edits. Record each pair’s owners, touched paths, branch, dependencies, reviewer and next checkpoint. Keep earlier planning-only issues as evidence. Track implementation separately and link the relevant reviews. Keep private sources and captures in the private project.
+Use the [team queue](README.md#find-work) and [shared thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Agree on one integration lead, one shared decision log and one baseline before edits. Record each pair’s owners, touched paths, branch, dependencies, reviewer and next checkpoint. Keep earlier planning-only issues as evidence. Track implementation separately and link the relevant reviews. Preserve source files and document third-party credits.
 
 Two surfaces need explicit coverage.
 
-* [Private Explore Store](../art-source/shelf-atlas/display-lab/floor/play.js) is the detailed walkthrough and first visual blockout target. Trace its actual placement, loading, billboard, visibility, picking and cart paths.
+* [Explore Store](../art-source/shelf-atlas/display-lab/floor/play.js) is the detailed walkthrough and first visual blockout target. Trace its actual placement, loading, billboard, visibility, picking and cart paths.
 * [Game](../game/src/) and [layout data](../game/data/layout/) drive the playable shift and public build. Trace how the two surfaces share or diverge in coordinates, IDs, floors, collision and routes. Pick one authoritative placement source or a tested translation between them. Keep the public version playable with cleared art or neutral stand-ins.
 
 ## Phase 1 • Independent audits, then one refactor
@@ -38,7 +38,7 @@ Assign one writer per shared file and a reviewer from the other team. Land chara
 ### Refactor checkpoint
 
 * Start with the [performance diagnosis](../docs/plans/explore-performance-overhaul.md), [Star Post diagnosis](../docs/plans/starpost-price-selection-diagnosis.md) and [fix blueprint](../docs/plans/starpost-27-fix-blueprint.md). Verify findings against current code. Record known failures separately from regressions.
-* From `game/`, run `npm ci`, `npm run check:repo` and `npm run verify`. Update these instructions if paths move. Smoke-test private Explore separately. Verify navigation, a complete Explore visit, correct price selection beside adjacent packs, lift and ramp travel, restart, and return visits. Check for missing files, stale links, console errors and LFS pointers served as images.
+* From `game/`, run `npm ci`, `npm run check:repo` and `npm run verify`. Update these instructions if paths move. Smoke-test Explore separately. Verify navigation, a complete Explore visit, correct price selection beside adjacent packs, lift and ramp travel, restart, and return visits. Check for missing files, stale links, console errors and LFS pointers served as images.
 * Replay the same Station → dense shelf → Star Post → return walk cold and warm. Record device, browser, backend, resolution, pixel ratio, route, sample duration, median FPS, p95 frame time, stalls, draw calls, visible triangles, transferred bytes and memory estimates. Compare identical conditions. Name unmeasured values and reserve target-device checks for actual hardware.
 * Both directors review the integrated commit, record results and agree on budgets for frame time, loading, memory and traffic. Resolve blocking regressions and document deferred items. **Merge the verified refactor before starting layout edits.** Record the accepted SHA and branch the remodel from it.
 
