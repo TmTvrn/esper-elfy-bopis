@@ -2,7 +2,7 @@
 // Presentation only: nothing here touches the 3,629-row schedule, stock.json or the 204 IDs / 690 units.
 //
 // Steven's direction: all packaged food and drink sits together in one small food court beside the Sky Canteen and Canopy
-// dining, and the vegetarian burger place (Sprout Riot) keeps Melt House ice cream and Jelly Milk side by side as its desserts.
+// dining, and the vegetarian burger place has its own seat (art-burger.mjs).
 //
 //  PANTRY ROW (level 1 plaza, x -26.2..-17.7, z 12.4..16.0, against the north wall of the Sky Canteen)
 //    The plaza north of L4 is a grey floor with a free pocket between the west lift lobby (x <= -26.6), the bench at
@@ -14,8 +14,7 @@
 //      Bluebellion, Citralore), Ghost Cream freezer, Icespore counter, Daily Pour cup stand.
 //    Shared language: plum body, teal top, ivory sign plates, a header rail with teal / ivory / orange pennants, one
 //    "Pantry Row" sign. Brand pieces keep their own colours.
-//  SPROUT RIOT (Sky Canteen, the L4/W menu wall at x -20.8..-20.2): Melt House dessert counter with a vertical menu at
-//    the north end (-20.5, 11.05) and the Jelly Milk cart beside it (-19.1, 11.3).
+//  The vegetarian burger place (Sprout Riot, Melt House, Jelly Milk) belongs to the burger seat (art-burger.mjs), not this file.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 
@@ -108,7 +107,7 @@ function chromabyte(F,B){
  ball(cx+.44,B+3.17,cz,.15,.15,.15,MAGENTA,true)
 }
 
-// ---- Snack and jam gondola: Licoria #21, Mintkind #25, Embercup/Nutricoven #33-35, Bluebellion #4, Citralore #9 -------
+// ---- Snack and jam gondola: Licoria #21 (beside Chromabyte), Embercup/Nutricoven #33-35, Bluebellion #4, Citralore #9 -------
 function gondola(F,B){
  const {box,put,sign,col,discX,ball}=F
  const L=2.0, D=.6
@@ -125,6 +124,7 @@ function gondola(F,B){
   box(-.105,B+.45+.1,z,.012,.1,.06,'#b11e4f')
   put('seed',-.12,B+.45+.08,z+.02,.02,.04,.012,'#e0306a')
  }
+ box(.2,B+.45+.14,.4,.03,.26,.8,'#ff9a3a',0,0,0,true)                   // warm glow and mushroom-coloured panel behind the tins (#33, #35)
  // Embercup and Nutricoven tins: maroon and brown cylinders with gold lids and glowing cauldron marks (#33-35)
  for(let i=0;i<3;i++){
   const z=.15+i*.26
@@ -133,14 +133,10 @@ function gondola(F,B){
   discX(-.126,B+.45+.09,z,.032,.01,'#ff9a3a',true)
   if(i===2)ball(-.05,B+.45+.215,z,.04,.025,.04,'#e24fa8',true,'seed')   // mushroom atop the lid
  }
- // middle shelf: Mintkind sliding tins on a glass platform, a leaf mint showing in the open slot (#25)
- box(-.02,B+.85+.02,-.35,.34,.02,1.1,'#a9f0e0',0,0,0,true)
- for(let i=0;i<5;i++){
+ // middle shelf: stock jars of Bluebellion (blue) and Citralore (amber), the same pair as the oversized jars above
+ for(let i=0;i<4;i++){
   const z=-.78+i*.2
-  box(-.03,B+.85+.06,z,.14,.04,.17,TEAL)
-  box(-.105,B+.85+.063,z,.01,.025,.1,'#2a8070')
-  put('seed',-.105,B+.85+.07,z+.035,.012,.012,.028,'#8de05a')
-  put('seed',-.105,B+.85+.07,z-.04,.012,.012,.012,'#ffffff')
+  col(-.04,B+.85+.015,z,.06,.13,i%2?'#f2a23c':'#4b3fb0'); col(-.04,B+.85+.08,z,.0615,.05,i%2?'#f7a48c':'#cfd8ff'); col(-.04,B+.85+.145,z,.062,.02,'#1e1a2b')
  }
  // jam shelf: Bluebellion and Citralore as retail jars, oversized so they read across the court (#4 middle jar with bolt, #9)
  {
@@ -303,50 +299,67 @@ function prismmilk(F,B){
  sign('Prismmilk',-d/2-.0,B+2.25,0,w,.3,'#2d8f9a',W,'#e9fbff')
 }
 
-// ---- Melt House dessert counter (Products #23 logo as approved, #24 scene as a vertical menu) -------------------------
-function meltHouse(F,B){
- const {box,put,sign,col,ball,beam}=F
- const CHOC='#4a2420', CREAM='#fff2d6', RED='#c93a2f', TEALM='#2fa3a8', GOLDW='#f0a030'
- // counter
- box(0,B+.5,0,.8,1.0,1.7,PLUM); box(0,B+1.02,0,.86,.05,1.76,TEAL)
- box(-.44,B+.8,0,.02,.06,1.7,RED,0,0,0,true)
- // recognisable cone, one subtle change: a ribbon-twist cone band and a pale-mint top scoop (#24)
- put('spire',-.15,B+1.3,.35,.12,.4,.12,'#d9a45c',PI,0,0)
- for(const h of [.07,.13])box(-.15,B+1.3+h,.35,.245-h*.5,.012,.245-h*.5,'#b07a38')
- ball(-.15,B+1.57,.35,.16,.13,.16,'#fff2d6'); ball(-.15,B+1.7,.35,.12,.1,.12,'#8a4a2a')
- ball(-.15,B+1.8,.35,.035,.035,.035,'#e8283c',true,'seed')
- put('post',-.15,B+1.07,-.4,.07,.02,.07,'#c3ccd6')
- // vertical menu behind the counter: brown board, teal side column with a cone, red side column with a scoop, yellow wave
- const mx=.38
- box(mx,B+1.6,0,.06,2.2,1.9,CHOC)
- box(mx-.04,B+1.65,-.7,.03,1.9,.42,TEALM); box(mx-.04,B+1.65,.7,.03,1.9,.42,RED)
- box(mx-.04,B+1.7,0,.03,1.7,.9,TEALM)                                    // teal panel behind the logo
- for(let i=0;i<4;i++)box(mx-.045,B+.62+i*.07,-.0,.03,.05,1.9,i%2?GOLDW:'#f7c34a')   // splash wave along the bottom
- // logo badge: cream cloud, chocolate wordmark, red ribbon, cherry on top (#23)
- put('seed',mx-.07,B+2.0,0,.025,.38,.62,CREAM)
- sign('Melt House',mx-.1,B+2.04,0,.95,.3,CREAM,W,CHOC)
- sign('Ice Cream',mx-.1,B+1.8,0,.72,.17,RED,W,CREAM)
- ball(mx-.1,B+2.4,0,.05,.05,.05,'#e8283c',true,'seed')
- for(const z of [-.7,.7]){                                               // little cone and scoop motifs on the side columns
-  put('spire',mx-.07,B+1.55,z,.06,.25,.06,'#d9a45c',PI,0,0)
-  ball(mx-.07,B+1.73,z,.075,.06,.075,z<0?'#fff2d6':'#8a4a2a')
+// ---- Cookie, mint and pantry bay (faces the through lane): Quantum Cookies #44/#45/#102, Mintkind #25, Red Mill #50,
+// Rootkind #53/#54, Sapstone broth #55 -------------------------------------------------------------------------------
+function bay2(F,B){
+ const {box,put,sign,col,discX,ball,beam}=F
+ const L=3.6, D=.6
+ box(0,B+.15,0,D,.3,L,PLUM)
+ box(D/2-.03,B+.9,0,.06,1.8,L,'#3a2230')
+ for(const s of [-1,1])box(0,B+.9,s*(L/2-.025),D,1.8,.05,PLUM)
+ for(const y of [.45,.85,1.2])box(-.02,B+y,0,D-.1,.03,L-.1,'#c3ccd6')
+ box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
+ // Quantum Cookies: purple pouch with the creature and swirl, the cutout card with the creature peeking over it, unusual colours
+ {
+  const z0=-1.3, SW=['#2bc4b4','#e0307f','#ff9a3a','#8d5cf0']
+  box(-.02,B+1.42+.25,z0-.18,.12,.5,.32,'#3a1a78')
+  box(-.085,B+1.42+.1,z0-.18,.012,.16,.24,'#2bc4b4'); box(-.088,B+1.42+.3,z0-.18,.012,.2,.24,'#e0307f'); box(-.09,B+1.42+.2,z0-.18,.012,.05,.2,'#ff9a3a')
+  ball(-.092,B+1.42+.26,z0-.18,.012,.07,.09,'#7ec7ff',false,'seed')
+  for(const s of [-1,1]){put('seed',-.098,B+1.42+.285,z0-.18+s*.032,.01,.026,.026,'#ffffff');put('seed',-.106,B+1.42+.285,z0-.18+s*.032,.006,.013,.013,'#4a2a18')}
+  sign('Quantum Cookies',-.087,B+1.42+.45,z0-.18,.26,.07,'#3a1a78',W,'#ffe7b0')
+  box(-.02,B+1.42+.3,z0+.28,.05,.6,.6,'#3a1a78')                                  // cutout card
+  discX(-.05,B+1.42+.3,z0+.28,.22,.02,SW[0]); discX(-.054,B+1.42+.3,z0+.28,.15,.02,SW[1]); discX(-.058,B+1.42+.3,z0+.28,.08,.02,SW[2])
+  for(const [dy,dz] of [[.12,-.04],[-.08,.12],[.03,.09],[-.12,-.08]])put('seed',-.062,B+1.42+.3+dy,z0+.28+dz,.014,.022,.022,'#3a2010')
+  ball(-.04,B+1.42+.66,z0+.28,.05,.07,.09,'#7ec7ff',false,'seed')                  // creature over the card edge
+  for(const s of [-1,1]){put('seed',-.09,B+1.42+.68,z0+.28+s*.035,.012,.025,.025,'#ffffff');put('seed',-.1,B+1.42+.68,z0+.28+s*.035,.006,.012,.012,'#4a2a18')}
+  for(const s of [-1,0,1]){beam([-.03,B+1.42+.72,z0+.28+s*.035],[-.03,B+1.42+.8,z0+.28+s*.07],.006,'#e8c8ff');ball(-.03,B+1.42+.81,z0+.28+s*.07,.014,.014,.014,'#ffd23a',true,'seed')}
+  // three-cookie pack (Studio #102): one tray, exactly three single-portion cookies in unusual colours
+  box(-.03,B+.85+.03,z0,.2,.03,.62,'#3a1a78')
+  SW.slice(0,3).forEach((c,i)=>{put('post',-.03,B+.85+.06,z0-.2+i*.2,.075,.03,.075,c);for(const [a,b2] of [[.02,.02],[-.025,.01],[.0,-.03]])put('seed',-.03+a,B+.85+.08,z0-.2+i*.2+b2,.01,.008,.01,'#3a2010')})
  }
- sign('Scoops that hit home',mx-.07,B+2.45,0,1.5,.18,TEALM,W,CREAM)
-}
-
-// ---- Jelly Milk dessert cart (Studio #85, #28; Products #18-20): pudding cups with red heart gummies ---------------
-function jelly(F,B){
- const {box,put,sign,col,ball}=F
- box(0,B+.48,0,.8,.96,1.5,'#7a3a6a'); box(0,B+.99,0,.86,.06,1.56,TEAL)
- for(let i=0;i<5;i++){
-  const cz=-.58+i*.29
-  col(0,B+1.02,cz,.095,.1,'#fbe39a'); put('flute',0,B+1.1,cz,.1,.13,.1,'#e9fbff',PI,0,0)
-  ball(0,B+1.18,cz,.065,.032,.065,'#e8283c',true,'seed')
+ // Mintkind (#25): sliding metal tins on a glass display platform, a leaf mint showing in the open slot
+ box(-.02,B+.85+.02,-.12,.36,.02,1.0,'#a9f0e0',0,0,0,true)
+ box(-.02,B+.85+.012,-.12,.4,.016,1.04,'#6dd5c0')
+ for(let i=0;i<4;i++){
+  const z=-.5+i*.24
+  box(-.03,B+.85+.06,z,.14,.04,.17,TEAL); box(-.105,B+.85+.063,z,.01,.025,.1,'#2a8070')
+  put('seed',-.105,B+.85+.07,z+.035,.012,.012,.028,'#8de05a'); put('seed',-.105,B+.85+.07,z-.04,.012,.012,.012,'#ffffff')
  }
- box(.3,B+1.55,0,.04,1.1,1.5,'#4a1f4a')
- sign('Jelly Milk',.27,B+1.75,0,1.3,.4,'#4a1f4a',W,'#ffd6e6')
- sign('Pudding cups',.27,B+1.4,0,1.2,.2,'#7a3a6a',W,'#fff1c4')
- ball(-.05,B+1.92,-.55,.07,.065,.07,'#e8283c',true,'seed')
+ sign('Mintkind',-.2,B+1.1,-.12,.8,.12,TEAL,W,'#e9fbff')
+ // Red Mill (#50): black-brown tin with a brass band, a lidded top with a knob, the big red R on a cream band
+ for(let i=0;i<3;i++){
+  const z=.78+i*.2
+  col(-.04,B+.45+.015,z,.075,.15,'#2a1a14'); col(-.04,B+.45+.07,z,.0765,.05,'#c8a04a'); col(-.04,B+.45+.165,z,.065,.03,'#c8a04a')
+  put('seed',-.04,B+.45+.2,z,.018,.018,.018,'#16121f'); discX(-.118,B+.45+.09,z,.04,.008,'#c93a2f')
+ }
+ // Rootkind (#53 jar, #54 beet-like root): amber dip, cream label, gold lid, a magenta root with a tapering tail
+ for(let i=0;i<3;i++){
+  const z=1.35+i*.2
+  col(-.04,B+.85+.015,z,.08,.12,'#f0a040'); col(-.04,B+.85+.06,z,.083,.06,'#fff0d0'); col(-.04,B+.85+.135,z,.085,.025,'#c8a04a')
+  ball(-.125,B+.85+.07,z,.008,.025,.02,'#b0306a',false,'seed'); put('spire',-.125,B+.85+.043,z,.007,.025,.007,'#b0306a',0,0,PI)
+ }
+ sign('Rootkind',-.2,B+1.1,1.55,.7,.12,'#7a1f4a',W,'#fff0d0')
+ // Sapstone broth (#55): amber glass jar, wooden lid, cream wave label, on a small rock plinth
+ put('stone',-.04,B+.45+.02,1.2,.2,.04,.4,'#4a3f3a')
+ for(let i=0;i<2;i++){
+  const z=1.1+i*.2
+  col(-.04,B+.45+.05,z,.085,.17,'#c9701c'); col(-.04,B+.45+.1,z,.0875,.06,'#fff0d0'); col(-.04,B+.45+.22,z,.07,.025,'#d9b27c')
+ }
+ sign('Sapstone broth',-.2,B+.7,1.2,.7,.1,'#7a3f1c',W,'#fff0d0')
+ // header
+ box(.14,B+2.0,0,.04,.32,L,'#3a2230')
+ sign('Cookies, mints and pantry',0,B+2.0,0,L-.2,.28,'#3a2230',W,IVORY)
+ for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -368,6 +381,8 @@ export default function build(){
  ghost(frame(-21.2,zf,SOUTH),Y1)
  icespore(frame(-19.35,zf,SOUTH),Y1)
  dailyPour(frame(-18.1,zf,SOUTH),Y1)
+
+ bay2(frame(-23.6,16.25,NORTH),Y1)
  // ---- shared identity: header rail, pennants and one sign ---------------------------------------------------
  {
   const x0=-26.0, x1=-17.7, zr=15.85, y=Y1+3.0
@@ -385,12 +400,4 @@ export default function build(){
   sign('Pantry Row',-22.2,Y1+2.7,12.45,2.0,.34,'#7a3a6a',PI,'#ffe7b0')
  }
 
- // ---- Sprout Riot, the vegetarian burger place (Sky Canteen L4/W menu wall): Melt House and Jelly Milk side by side -----
- meltHouse(frame(-20.5,11.05,EAST),Y1)
- jelly(frame(-19.1,11.3,SOUTH),Y1)
- sign('Sprout Riot',-20.45,Y1+2.65,6,3.4,.5,'#3b8a4a',PI/2,'#fff1c4')
- sign('Plant burgers',-20.43,Y1+2.28,6,2.0,.22,'#2a5f34',PI/2,'#fff1c4')
- // sandwich board for Melt House along the queue (#24)
- for(const s of [-1,1])beam([-19.0,Y1,9.7+s*.22],[-19.0+0,Y1+.95,9.7],.02,'#4a2420')
- box(-18.99,Y1+.55,9.7,.03,.7,.5,'#fff2d6'); sign('Melt House',-18.97,Y1+.72,9.7,.46,.14,'#4a2420',PI/2,'#fff2d6'); sign('Scoops',-18.97,Y1+.5,9.7,.4,.1,'#c93a2f',PI/2,'#fff2d6')
 }
