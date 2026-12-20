@@ -62,3 +62,24 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 56 | [Sap Soil Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sap-soil/sap-soil-pack.png>) | Astra |  |
 | 57 | [Secret Menu Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/secret-menu/secret-menu-logo.png>) | Astra |  |
 | 58 | [Secret Menu Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/secret-menu/secret-menu-scene.png>) | Astra |  |
+| 59 | [Bluebellion flakes](<../../art-source/shelf-atlas/display-lab/studies/astra/production/six-spoons/sipfruit.png>) | Astra |  |
+| 60 | [Reusable bottle lineup](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-bottle-lineup.png>) | Astra |  |
+| 61 | [Sipzip Line](<../../art-source/shelf-atlas/display-lab/prints/vendors/sipzip-line.webp>) | Project |  |
+| 62 | [Sipzip Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png>) | Astra |  |
+| 63 | [Sipzip Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene.png>) | Astra |  |
+| 64 | [Sipzip Scene Bottles](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene-bottles.png>) | Astra |  |
+| 65 | [Solarchew](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png>) | Astra |  |
+| 66 | [Solarchew Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solarchew/solarchew-pack.png>) | Astra |  |
+| 67 | [Sporesip · cloud fizz](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sporesip-nectar.png>) | Astra |  |
+| 68 | [Sporesip Can](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sporesip/sporesip-can.png>) | Astra |  |
+| 69 | [Sporesip Flight](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sporesip/sporesip-flight.png>) | Astra |  |
+| 70 | [Chill Sunpogo](<../../art-source/shelf-atlas/display-lab/prints/vendors/chill-sunpogo.webp>) | Project |  |
+| 71 | [Sunpogo Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-logo.png>) | Astra |  |
+| 72 | [Sunpogo Scene Drinks](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-drinks.png>) | Astra |  |
+| 73 | [Sunpogo Scene Home](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-home.png>) | Astra |  |
+| 74 | [Sunpogo Scene Mist](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-mist.png>) | Astra |  |
+| 75 | [Veinlight](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png>) | Astra |  |
+| 76 | [Sweet Mycelia Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sweet-mycelia/sweet-mycelia-pack.png>) | Astra |  |
+| 77 | [Pixel rhythm pod](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png>) | Astra |  |
+| 78 | [Taffy Circuit Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-logo.png>) | Astra |  |
+| 79 | [Taffy Circuit Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-scene.png>) | Astra |  |
