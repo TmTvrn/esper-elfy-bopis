@@ -186,7 +186,7 @@ for k,n,b,h in [
  ('S1','Star Post',[-35.5,0,28.5,12.5],4.6),('S1F','Collect',[3,0,4,7.9],3.3),
  ('HELP','Guest care',[7,0,15,8],4),('S3','Goo Sluice',[-40,18,12,24],10.8),
  ('S7','Agate Lagoon',[-35.5,42,9.5,10],4.7),('S2','Print Shop',[-14,52,7,4],3.5),
- ('S4','Vinyl Keys',[-7,52,7,4],3.2),('S5','Understone',[-4,57,11,13],5.1),
+ ('S4','Figure Nook',[-7,52,7,4],3.2),('S5','Understone',[-4,57,11,13],5.1),
  ('SD','Fossil Dig',[-18,57,14,13],5.4),('G1','Relay Works',[-20,70,16,12],5.3),
  ('GX','Game Night',[-4,70,12,12],4.6),('R1','Cycles',[15,70,8,12],8.3),
  ('R2','Crawler Canyon',[23,70,17,12],8.3),('R3','Skiff Works',[15,56,25,14],8.3),
@@ -196,7 +196,7 @@ room('G','L1','Grin Theatre',[-40,60,20,22],7.6)
 for k,n,b,h in [
  ('L4','Sky Canteen',[-35.5,0,22,12],4.8),('DIN','Canopy dining',[-13.5,0,34,7.5],4),
  ('L2','Listening Room',[-19,60,12,20],3.2),('L3','Clock Garden',[-35.5,39,9.5,13],4.7),
- ('L5','Cast Parade',[26,35,9.5,17],4.6),('L6','Vinyl Vault',[5,48,11,8],4.8),
+ ('L5','Cast Parade',[26,35,9.5,17],4.6),('L6','Figure Vault',[5,48,11,8],4.8),
  ('SHOW','Midway',[26,24,14,11],5.3),('REST1','Hushed cove',[-30.8,25,6,10],3.8)]:
     room('1',k,n,b,h,'CARE' if k=='REST1' else None)
 for k,n,b,h in [

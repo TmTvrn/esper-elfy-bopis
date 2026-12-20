@@ -10,7 +10,7 @@ const glyph={Spindle:'✦',Sundial:'☼',Seed:'●'}
 // Next landmarks per level, by plan position. Names are the room and show names on the drawings.
 const goals={
  '0':[['Tidekeeper',0,28],['Goo Sluice',-34,22],['Grin Theatre',-30,58],['Star Post',-17,1.4],['Fossil Dig',-11,57],['Skiff Works',27,56],['Train',38.6,18],['Exit',0,1.4]],
- '1':[['Tidekeeper',0,28],['Canopy dining',3,4],['Clock Garden',-31,45],['Midway',33,29],['Vinyl Vault',10,52],['Listening Room',-13,60]],
+ '1':[['Tidekeeper',0,28],['Canopy dining',3,4],['Clock Garden',-31,45],['Midway',33,29],['Figure Vault',10,52],['Listening Room',-13,60]],
  '2':[['Tidekeeper',0,28],['High Orchard',30,43],['Crystal Choir',-31,44],['Cloud Room',-33,26],['Opal Atelier',33,29],['Paper houses',0,4]]
 }
 // Reader faces plan north on the south face and plan south on the north face.
