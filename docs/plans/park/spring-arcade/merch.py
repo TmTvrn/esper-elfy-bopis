@@ -15,23 +15,23 @@ S2 3 1.5 1 print-peg ink-tray stamp-bin
 S3 5 3 2 rock-ledge slime-vat flask-tower
 S4 2 1 1 blister-peg stencil-tray preview-kiosk
 S5 7 5 2 tool-peg repair-bench kit-stack
-SD 6 4 2 strata-ledge dig-tray geode-bin
+SD 10.5 4 2 strata-ledge dig-tray geode-bin
 S6 13 7 2 soft-cubby nest-table plush-bin
 S7 8 4 2 tide-ledge hull-tray buoy-tower
-S8 5 3 2 racer-peg track-table pit-bin
+S8 6.2 3 2 racer-peg track-table pit-bin
 G1 10 6 2 kit-wall builder-bench console-tower
 GX 8 4 2 game-wall box-table card-bin
 R1 4 2 1 wheel-hooks fitting-bench helmet-stand
 R2 6 4 2 haul-wall ramp-table parts-bin
 R3 6 4 2 shell-peg skiff-cradle launch-tower
 L1 7 2 1 gallery-glass oddity-tray scare-peg
-L2 5 3 2 spectrum-peg rhythm-table pod-bin
-L3 4 2 1 gear-wall orbit-table pendulum-stand
+L2 11 3 2 spectrum-peg rhythm-table pod-bin
+L3 7 2 1 gear-wall orbit-table pendulum-stand
 L4 8 2 1 menu-wall service-table order-kiosk
 L5 6 6 2 stepped-glass stepped-glass pose-tower
 L6 8.4 6 3 lunette-glass edition-glass release-glass
 A1 11 9 3 fashion-rail wardrobe scent-peg
-A2 5 3 2 puzzle-wall trick-table key-peg
+A2 8 3 2 puzzle-wall trick-table key-peg
 A3 12 8 2 moon-cubby fort-platform pillow-bin
 A3S 14 10 2 townhouse-wall miniature-table tile-peg
 A4 10 6 3 trail-hooks seed-table pack-stand
@@ -48,7 +48,8 @@ def kits():
         fixtures = []
         for i, code in enumerate('WIE'):
             depth = [.7 if z=='S1' else .8 if z=='L1' else .6, .9, .6][i]
-            growth = {'A1/W':6, 'G1/W':6, 'L6/I':6, 'L5/I':2}.get(f'{z}/{code}',0)
+            # Flow seat: wall runs lengthened as empty growth for density (selling hand-off), no new units.
+            growth = {'A1/W':6, 'G1/W':6, 'L6/I':6, 'L5/I':2, 'L2/W':6, 'SD/W':4.5, 'A2/W':3, 'L3/W':3, 'S8/W':1.2}.get(f'{z}/{code}',0)
             fixtures.append(dict(id=f'{z}/{code}', kind=spec[i+3], length=float(spec[i]),
                                  depth=depth, height=[2.1,1.6,1.8][i], growth=growth, faces=[]))
         result[z] = fixtures

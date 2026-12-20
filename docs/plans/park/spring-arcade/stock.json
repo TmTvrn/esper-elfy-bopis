@@ -1802,10 +1802,10 @@
   {
    "id": "SD/W",
    "kind": "strata-ledge",
-   "length": 6.0,
+   "length": 10.5,
    "depth": 0.6,
    "height": 2.1,
-   "growth": 0,
+   "growth": 4.5,
    "faces": [
     {
      "key": "stock/geode-gazestone",
@@ -3636,10 +3636,10 @@
   {
    "id": "S8/W",
    "kind": "racer-peg",
-   "length": 5.0,
+   "length": 6.2,
    "depth": 0.6,
    "height": 2.1,
-   "growth": 0,
+   "growth": 1.2,
    "faces": [
     {
      "key": "stock/dirt-angel-14",
@@ -6698,10 +6698,10 @@
   {
    "id": "L2/W",
    "kind": "spectrum-peg",
-   "length": 5.0,
+   "length": 11.0,
    "depth": 0.6,
    "height": 2.1,
-   "growth": 0,
+   "growth": 6,
    "faces": [
     {
      "key": "stock/echo-pulse",
@@ -6928,10 +6928,10 @@
   {
    "id": "L3/W",
    "kind": "gear-wall",
-   "length": 4.0,
+   "length": 7.0,
    "depth": 0.6,
    "height": 2.1,
-   "growth": 0,
+   "growth": 3,
    "faces": [
     {
      "key": "stock/drop-wall",
@@ -10608,10 +10608,10 @@
   {
    "id": "A2/W",
    "kind": "puzzle-wall",
-   "length": 5.0,
+   "length": 8.0,
    "depth": 0.6,
    "height": 2.1,
-   "growth": 0,
+   "growth": 3,
    "faces": [
     {
      "key": "stock/matts-latch-hideout",

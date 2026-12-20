@@ -25,6 +25,11 @@ def collision():
     for a,b in [('G1','S5'),('S4','L1'),('L1','L6'),('L6','S4'),('S3','S7'),('L5','CARE')]:
         assert abs(light(palette[a][0])-light(palette[b][0]))>=20
     assert B(size(train.rect(train.SITE['Air']))).distance(Point(34,-68))>18
+    for item in solids:
+        if item['k']=='bay':
+            # Service passing bays stay clear of hard fixtures, shafts and the strip's cart width.
+            g=B(item['b']);assert min(item['b'][2:])>=3.6
+            assert not any(g.intersects(B(q['b'])) for q in solids if q['l']==item['l'] and q['solid']),item
     track=LineString([s[:2] for s in train.TRACK])
     for x,z,w,d,h in terrain:
         hill=scale(Point(x,z).buffer(1,quad_segs=128),w,d)
