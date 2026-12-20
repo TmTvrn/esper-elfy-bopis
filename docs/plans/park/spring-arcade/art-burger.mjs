@@ -211,11 +211,9 @@ export default function build(){
   for(const [u,v,t] of [[-.14,2.72,.5],[.05,2.62,-.4],[.12,2.84,.6]])m.q('box',u,v,.18,.03,.22,.015,CHOC,false,t)   // chocolate drizzle
   m.q('seed',.02,2.95,.15,.045,.045,.04,RUBY,true)                           // cherry
   m.q('box',.1,2.45,.1,.12,.03,.02,'#e7b26a',false,.5)
-  // logo plate (#23 approved as is), top, with the cloud-shaped cream badge
-  m.q('seed',0,3.6,.03,.7,.34,.04,'#bfe3f2');m.q('seed',0,3.6,.05,.65,.3,.03,CREAM)
-  m.text('Melt House',0,3.62,.085,.85,.19,CREAM,BROWN)
-  m.q('box',0,3.38,.07,.5,.09,.03,RED);m.text('ICE CREAM',0,3.38,.095,.46,.07,RED,CREAM)
-  m.q('seed',0,3.85,.05,.05,.05,.04,RUBY,true)
+  // logo plate (#23 approved as is), top. The approved logo texture (art-logos.mjs, 0.95 x 0.78 m, 4 cm in front of x -20.155)
+  // is the sign: the old oval badge, name sign, ICE CREAM strip and finial are gone, replaced by a clean chocolate board with a cream trim.
+  m.q('box',0,3.72,.055,1.12,.94,.03,CREAM);m.q('box',0,3.72,.075,1.04,.86,.03,BROWN)
   // menu rows
   ;[['MELT CUP CLOUD  4',1.62],['MELT CUP VANILLA  4',1.38],['MELT CUP BERRY  4',1.14]].forEach(([t,v])=>m.text(t,-.02,v,.06,1.3,.2,CREAM,BROWN))
   m.q('box',.45,1.0,.04,.5,.12,.03,BLUE,false,-.1);m.text('SCOOPS THAT HIT HOME',.45,1.0,.06,.48,.1,BLUE,CREAM)
@@ -325,8 +323,8 @@ export default function build(){
   n.q('box',0,3.36,.07,11.0,1.05,.04,'#38206a')
   // wordmark: offset shadow plates, crown, sticker
   n.q('box',.35,3.4,.1,6.0,.9,.05,LIME,false,.012);n.q('box',0,3.37,.14,5.9,.84,.04,INK);n.text('PETALSTACK',0,3.38,.17,5.5,1.2,INK,LIME)
-  for(const [u,c] of [[-2.2,PINK],[-.7,CYAN],[.8,LIME],[2.3,PINK]])n.q('box',u,3.98,.16,.5,.28,.03,c,false,.15)   // crown of paper tabs
-  n.q('box',-3.85,3.35,.14,1.75,.42,.04,CYAN,false,.05);n.text('ZERO SUFFERING',-3.85,3.35,.17,1.65,.37,CYAN,INK)
+  for(const [u,c] of [[-2.2,PINK],[-.7,LIME],[.8,PINK],[2.3,LIME]])n.q('box',u,3.98,.16,.5,.28,.03,c,false,.15)   // crown of paper tabs
+  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('ZERO SUFFERING',-3.85,3.35,.17,1.65,.37,PINK,INK)   // PETALSTACK palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
   n.q('box',3.85,3.3,.14,1.75,.42,.04,CREAM,false,-.04);n.text('GROWN RIGHT HERE',3.85,3.3,.17,1.65,.37,CREAM,INK)
   // alien sticker at the left end and a big burger relief at the right end
   pip('n',-28.6-5.4,3.4,11.3,.42)
