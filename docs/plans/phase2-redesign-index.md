@@ -35,6 +35,8 @@ The [review record](park/review.md) separates study checks from work that still 
 
 ## Direction from Steven
 
+**[Theme park visual design guide](theme-park-visual-design.md) · the highest point of truth.** Steven's guide to how Disney, Universal and similar parks build landscapes, biomes, colour worlds and controlled views. Every floor plan, blockout, refinement and review is held to it. Where any other plan, painting or note conflicts with it, the guide wins, unless Steven decides otherwise. Use its [design worksheet](theme-park-visual-design.md#18-design-worksheet) for every area and its final checks before sign-off.
+
 **[Leave room to breathe](../bopis-floor-plan-revisions.md#leave-room-to-breathe)** · Reserve generous walks and open views between busy biomes. Use the latest panoramas as palette and spatial references. Test a roomier layout if the current footprint feels crowded.
 
 **[Perimeter hover train](../bopis-floor-plan-revisions.md#perimeter-hover-train)** · Steven wants a quiet scenic ride circling the park and climbing through Station, Loop and Attic. Reserve its path and landings in the first blockout.
@@ -45,6 +47,7 @@ The [review record](park/review.md) separates study checks from work that still 
 | 11 | A huge, close mountain and colourful lush nature around the building | The mountain, stream and candy meadow frame the store. |
 | 12 | Willy Wonka joins Disney as the set-design reference | Small door into a vast room, an edible-looking landscape with a river and waterfall, working machines in view, and lifts and tunnels as rides. Use these as principles only, with no characters, names, marks or recreated sets. |
 | 13 | Short path | The refactor is done (main `be26a345`). Layout-specific tuning moves into the redesign. |
+| 14 | The theme park visual design guide is the highest point of truth | Plans, blockouts and refinements follow it. Each area gets a filled-in worksheet and passes its final checks. |
 
 ## Plans and research
 
