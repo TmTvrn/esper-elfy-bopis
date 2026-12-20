@@ -213,3 +213,74 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 207 | [Spiral knit tag](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png>) | Astra |  |
 | 208 | [Bohemian Blends Hangtag](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg>) | Astra |  |
 | 209 | [Letter bead studio](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png>) | Astra |  |
+| 210 | [Charmstorm Studio Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/charmstorm-studio/charmstorm-studio-logo.png>) | Astra |  |
+| 211 | [Charmstorm Studio Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/charmstorm-studio/charmstorm-studio-scene.png>) | Astra |  |
+| 212 | [Twist atomizer](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png>) | Astra |  |
+| 213 | [Chrome Fang Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chrome-fang/chrome-fang-logo.png>) | Astra |  |
+| 214 | [Chrome Fang Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chrome-fang/chrome-fang-scene.png>) | Astra |  |
+| 215 | [Mix a Chime](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png>) | Astra |  |
+| 216 | [Clink Club Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clink-club/clink-club-logo.png>) | Astra |  |
+| 217 | [Clink Club Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clink-club/clink-club-scene.png>) | Astra |  |
+| 218 | [Listening loop cape](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png>) | Astra |  |
+| 219 | [Cloudberry Rain Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cloudberry-rain/cloudberry-rain-logo.png>) | Astra |  |
+| 220 | [Cloudberry Rain Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cloudberry-rain/cloudberry-rain-scene.png>) | Astra |  |
+| 221 | [Folding paint room](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png>) | Astra |  |
+| 222 | [Coat Field Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coat-field/coat-field-logo.png>) | Astra |  |
+| 223 | [Coat Field Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coat-field/coat-field-scene.png>) | Astra |  |
+| 224 | [Amber and stone](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png>) | Astra |  |
+| 225 | [Common Scent Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/common-scent/common-scent-scene.png>) | Astra |  |
+| 226 | [Daytide · travel scents](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png>) | Astra |  |
+| 227 | [The daydream pose](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png>) | Astra |  |
+| 228 | [Dead Battery Society Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-logo.png>) | Astra |  |
+| 229 | [Dead Battery Society Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png>) | Astra |  |
+| 230 | [Hazard Pulse](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png>) | Astra |  |
+| 231 | [Hazard Berry Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-logo.png>) | Astra |  |
+| 232 | [Hazard Berry Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene.png>) | Astra |  |
+| 233 | [Hazard Berry Scene Accessories](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene-accessories.png>) | Astra |  |
+| 234 | [Hazard Berry Scene Jar](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene-jar.png>) | Astra |  |
+| 235 | [Chain and spiral stand](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png>) | Astra |  |
+| 236 | [Loopie Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/loopie/loopie-logo.png>) | Astra |  |
+| 237 | [Loopie Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/loopie/loopie-scene.png>) | Astra |  |
+| 238 | [Sock drawer alphabet](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png>) | Astra |  |
+| 239 | [Oddsock Club Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/oddsock-club/oddsock-club-logo.png>) | Astra |  |
+| 240 | [Oddsock Club Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/oddsock-club/oddsock-club-scene.png>) | Astra |  |
+| 241 | [Guests for Two](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg>) | Neon |  |
+| 242 | [Phantom Picnic Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/phantom-picnic/phantom-picnic-logo.png>) | Astra |  |
+| 243 | [Phantom Picnic Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/phantom-picnic/phantom-picnic-scene.png>) | Astra |  |
+| 244 | [Light-up ear cuffs](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png>) | Astra |  |
+| 245 | [Static Bloom Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/static-bloom/static-bloom-logo.png>) | Astra |  |
+| 246 | [Heart-pull scent trio](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png>) | Astra |  |
+| 247 | [Velvet Chainsaw Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-chainsaw/velvet-chainsaw-logo.png>) | Astra |  |
+| 248 | [Velvet Chainsaw Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-chainsaw/velvet-chainsaw-scene.png>) | Astra |  |
+| 249 | [Hidden orbit pocket](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png>) | Astra |  |
+| 250 | [Velvet Comet Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-comet/velvet-comet-logo.png>) | Astra |  |
+| 251 | [Velvet Comet Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-comet/velvet-comet-scene.png>) | Astra |  |
+| 252 | [Initial pockets](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png>) | Astra |  |
+| 253 | [Velvet Zip Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-zip/velvet-zip-logo.png>) | Astra |  |
+| 254 | [Velvet Zip Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-zip/velvet-zip-scene.png>) | Astra |  |
+| 255 | [Two pools of light](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg>) | Neon |  |
+| 256 | [Bloblight Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-logo.png>) | Astra |  |
+| 257 | [Bloblight Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-scene.png>) | Astra |  |
+| 258 | [Bloblight Scene Wordmark](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloblight/bloblight-scene-wordmark.png>) | Astra |  |
+| 259 | [Moonrise · open cuff](<../../art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-cuff.png>) | Astra |  |
+| 260 | [Listening flower · floor demo](<../../art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-flower.png>) | Astra |  |
+| 261 | [Orrery · rotating stand](<../../art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-mobile.png>) | Astra |  |
+| 262 | [Night bloom · cloak pin](<../../art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.png>) | Astra |  |
+| 263 | [Two phases · ring pair](<../../art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-rings.png>) | Astra |  |
+| 264 | [Calyx Orbit Cuff](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-cuff.png>) | Astra |  |
+| 265 | [Calyx Orbit Flower](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png>) | Astra |  |
+| 266 | [Calyx Orbit Mobile](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-mobile.png>) | Astra |  |
+| 267 | [Calyx Orbit Pin](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-pin.png>) | Astra |  |
+| 268 | [Calyx Orbit Rings](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-rings.png>) | Astra |  |
+| 269 | [Aster · ribbon baton](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-baton.png>) | Astra |  |
+| 270 | [Aster Duet · write and lift](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-duet.png>) | Astra |  |
+| 271 | [Aster · color finder](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-lens.png>) | Astra |  |
+| 272 | [Aster · loop shuttle](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-spindle.png>) | Astra |  |
+| 273 | [Aster · timekeeper](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-tempo.png>) | Astra |  |
+| 274 | [Aster · ensemble case](<../../art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-trio.png>) | Astra |  |
+| 275 | [Core Pulse Baton](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-baton.png>) | Astra |  |
+| 276 | [Core Pulse Duet](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-duet.png>) | Astra |  |
+| 277 | [Core Pulse Lens](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-lens.png>) | Astra |  |
+| 278 | [Core Pulse Spindle](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-spindle.png>) | Astra |  |
+| 279 | [Core Pulse Tempo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-tempo.png>) | Astra |  |
+| 280 | [Core Pulse Trio](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/core-pulse/core-pulse-trio.png>) | Astra |  |
