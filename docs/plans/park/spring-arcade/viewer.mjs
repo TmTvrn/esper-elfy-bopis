@@ -144,8 +144,12 @@ function tick(t){
 resize();lighting();choose(location.hash.slice(1));draw();requestAnimationFrame(tick)
 // Pupil-centre checks include rails, sign planes, show pieces and opaque walls.
 // The renderer masks circular apertures in a shader, so mirror that rule for CPU rays.
-function eyeTest(){
+// eyeTest('grin') instead counts clear rays to the six dress eyes and two guardian eyes from
+// level 0 at a 1.62 m eye: the Fossil Dig, Relay Works and side stair east of the side exit,
+// and the bright bypass south of the admission curtain, with Grin shut and open.
+function eyeTest(mode){
  world.updateMatrixWorld(true)
+ if(mode==='grin')return grinTest()
  const rows=[]
  for(const z of [1.6,13.65])for(const h of [1.03,1.62])for(const x of (z<2?[0]:[-6,-4,-2,0,2,4,6])){
     const from=V(x,h,z),row=[x,h,z]
@@ -159,6 +163,32 @@ function eyeTest(){
     }
     rows.push(row)
  }
+ return rows
+}
+function grinTest(){
+ const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true}
+ const eyes=[]
+ for(const s of [-1,1])for(const [x,y] of [[3.67,5.02],[4.97,3.79],[5.6,2.34]])eyes.push([-28.55+s*x,1.5+y,75])
+ for(const s of [-1,1])eyes.push([-36.89+s*.58,7.08,74.45])
+ const rows=[],doors=ctx.groups.doorsG,was=doors.visible
+ for(const open of [false,true]){
+    doors.visible=!open
+   for(const [zone,x0,x1,z0,z1] of [['side',-19,-9,62,80],['bypass',-34,-26,50,58]]){
+    let n=0,seen=0
+    const where=new Set()
+    for(let x=x0;x<=x1;x+=2)for(let z=z0;z<=z1;z+=2){
+       const from=V(x,1.62,z)
+       for(const e of eyes){
+          const dir=V(...e).sub(from),dist=dir.length()
+          const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.02).intersectObjects(world.children,true)
+          n++
+          if(!hits.some(({object:o})=>!o.material.transparent&&shown(o)&&!o.parent.name.startsWith('people'))){seen++;where.add(x+','+z)}
+       }
+    }
+    rows.push([open?'open':'shut',zone,n,seen,[...where].join(' ')||'none'])
+   }
+ }
+ doors.visible=was
  return rows
 }
 window.study={eyeTest,choose,draw,views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

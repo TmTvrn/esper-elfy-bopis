@@ -550,9 +550,14 @@ export function spring(){
         if(previous){
            let [u,v,h,k]=previous
            for(let b of [[u,v,outer],[u,outer,inner]])for(let a of b)(sin(t)<-.73?glass:geometry).push(...V(...a).toArray())
-           beam(u,inner,.15,C[1]);beam(v,outer,.15,C[1])
+           // Over the south glass the inner edge is a clear laminated fin and glass guard, so
+           // standing guests west of centre keep both Tidekeeper highlights (eyes.tsv).
+           const clear=sin(t)<-.73
+           if(clear)for(let a of [u,inner,q,u,q,h])glass.push(...V(...a).toArray())
+           else beam(u,inner,.15,C[1])
+           beam(v,outer,.15,C[1])
            beam(h,q,.045,C[6],true);beam(k,r,.045,C[3])
-           if(i%3===0){beam(inner,q,.031,C[1]);beam(outer,r,.031,C[1])}
+           if(i%3===0){if(!clear)beam(inner,q,.031,C[1]);beam(outer,r,.031,C[1])}
         }
         path.push([s,...p(t,12.5,y)])
         previous=[inner,outer,q,r]

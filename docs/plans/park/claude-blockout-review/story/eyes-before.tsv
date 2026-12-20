@@ -1,0 +1,16 @@
+0	1.03	1.6	shell0/mesh@7.40	shell0/mesh@7.40
+0	1.62	1.6	shell0/box@7.39	shell0/box@7.40
+-6	1.03	13.65	shell0/flute@1.16	clear
+-4	1.03	13.65	clear	clear
+-2	1.03	13.65	clear	clear
+0	1.03	13.65	clear	clear
+2	1.03	13.65	clear	clear
+4	1.03	13.65	clear	clear
+6	1.03	13.65	clear	clear
+-6	1.62	13.65	shell0/flute@1.14	spring/post@5.26
+-4	1.62	13.65	spring/post@4.48	spring/post@4.60
+-2	1.62	13.65	spring/post@4.14	clear
+0	1.62	13.65	clear	clear
+2	1.62	13.65	clear	clear
+4	1.62	13.65	clear	clear
+6	1.62	13.65	clear	spring/post@5.25
