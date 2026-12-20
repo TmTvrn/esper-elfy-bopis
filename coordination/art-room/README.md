@@ -2,7 +2,7 @@
 
 [Priority task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Shared team TODO](../README.md#shared-team-todo)
 
-**Checkpoint through Products & Brands 106.** The next image is 107. Each batch restarts numbering. Use the links below to match a decision to the exact image. The review covers 322 positions with some repeat comparisons. Silence and unclear recordings leave the choice open.
+**Checkpoint through Products & Brands 147.** The next image is 148. Each batch restarts numbering. Use the links below to match a decision to the exact image. The review covers 363 positions with some repeat comparisons. Silence and unclear recordings leave the choice open.
 
 [Image production workflow](Image-workflow.md) · Use up to four or five reference images when useful. No minimum applies.
 
@@ -20,6 +20,7 @@
 | Main vegetarian burger counter | Adapt #58’s burger photo and sauce graphics for menu boards and signage. Develop a new name and logo. | [44–58](Products-044-058.md) |
 | Drink packaging | Keep Sunpogo for the drink, use the #71 logo and combine #70 with #72. Develop Sporesip as glowing vials. | [59–79](Products-059-079.md) |
 | Displays and outdoor goods | Hang foil-wrapped Zoomchews along the lower jaw. Reunite Thrum with its honey creature and develop a recurring alien mascot for the outdoor provisions line. | [80–106](Products-080-106.md) |
+| Dock and garden | Develop #113 as a hover cart for the dock. Group Ravine Club and Packier near Mudberry. Place #111 and #146 in jewelry. | [107–147](Products-107-147.md) |
 | Characters and graphics | Preserve selected character elements even when a surrounding design is rejected. Sunpogo is a mascot candidate. Keep the Esper Elfy logo out of park branding. | [Early review](001-061.md) · [Character and product details](101-114.md) |
 
 Later comparisons refine earlier calls. Favor Vehicles #58 for Clickle and #18 for Arc Forge. Keep the packaging idea from #32 separate from the selected forklift. “Trash” retires that version from consideration. Preserve originals, including rejected work. These are design notes, not claims of implementation.
@@ -28,4 +29,4 @@ Later comparisons refine earlier calls. Favor Vehicles #58 for Clickle and #18 f
 
 - [Studio Masters artwork](Studio.md) — [1–61](001-061.md), [62–68](062-068.md), [69–74](069-074.md), [75–80](075-080.md), [81–86](081-086.md), [87–90](087-090.md), [91–100](091-100.md), [101–114](101-114.md), [115–133](115-133.md), [134–135](134-135.md), [136–149](136-149.md)
 - [Vehicles & Workshop artwork](Vehicles.md) — [1–39](Vehicles-01-39.md), [40–67](Vehicles-40-67.md)
-- [Products & Brands artwork](Products.md) — [1–8](Products-001-008.md), [9–16](Products-009-016.md), [17–21](Products-017-021.md), [22–26](Products-022-026.md), [27–43](Products-027-043.md), [44–58](Products-044-058.md), [59–79](Products-059-079.md), [80–106](Products-080-106.md)
+- [Products & Brands artwork](Products.md) — [1–8](Products-001-008.md), [9–16](Products-009-016.md), [17–21](Products-017-021.md), [22–26](Products-022-026.md), [27–43](Products-027-043.md), [44–58](Products-044-058.md), [59–79](Products-059-079.md), [80–106](Products-080-106.md), [107–147](Products-107-147.md)
