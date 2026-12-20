@@ -38,7 +38,7 @@ level	room	samples	disconnected	x	z	nearest	max_m	worst_alternative_m
 B	PUMP	1665	0	-8.75	27.25	SW	37.34	62.7
 B	GOO	1295	0	-20.25	27.25	SW	27.89	57.13
 B	WET	1295	0	-29.25	27.25	SW	22.65	48.13
-G	L1	2901	0	-38.5	73.75	Side	19.44	25.54
+G	L1	2659	0	-38.5	73.75	Return	20.61	25.54
 0	DUG	3945	0	-49.75	25.75	ST-CS	26.75	50.37
 0	FIRE	1398	0	-49.25	10.25	Fire lane	12.47	54.33
 0	CRW0	1418	0	-63.25	27.25	ST-CN	20.66	34.66

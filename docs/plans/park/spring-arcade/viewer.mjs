@@ -17,7 +17,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
 fit();signs();nightRig();ctx.finish()
 const views={
  'Devoura':['Devoura’s Theatre','G',[-29,3,65],[-30,4.95,76],50,'Thirty-two seats. A row of tiny jaws. One very peculiar dress.'],
- 'Sluice':['Goo Sluice','0',[-34,1.45,18.42],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],
+ 'Sluice':['Goo Sluice','0',[-34,1.45,19],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],
  'Spring':['Tidekeeper','0',[0,1.62,13.65],[0,7.65,28],62,'Six boats turn beneath a village of seed lanterns.'],
  'Ridge':['The shoulder','all',[92,63,-109],[1,6,29],55,'Follow the rail from the arrival arch to the orchard.'],
  'Arrival':['Under the viaduct','0',[2,1.65,-34],[6,4,-5],70,'A rock seam leads from the dock into the mountain.'],

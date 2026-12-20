@@ -190,7 +190,7 @@ export function site(){
      plant(x*(1-j*.032),3.4,z,.9,j%2)
    }
  }
- box(0,3.37,-22,22,.34,3,C[1]);sign('Wonder Wheel',0,3.48,-23.54,8,.55)
+ box(0,3.37,-22,22,.34,3,C[1]) // The facade sign carries the name; the rail beam stays clear so the portal lip reads (integrator)
  // Reuse the checked eased centreline; avoid thousands of tiny draw calls.
  const path=D.track.filter((_,i)=>i%5===0).map(([x,z,y])=>[x,y-.58,z])
  path.push(path[0])
@@ -362,7 +362,9 @@ export function structure(){
    if(k==='lift'||k==='stair'){
       pad(b,y,h,k==='stair'?'#416d75':c)
       for(let j=0;j<3;j++)pad([x-.04,z-.04,w+.08,d+.08],y+.3+j*1.37,.09,f,true)
-      sign(tag,x+w/2,y+2.3,z-.07,Math.min(3,w),.69)
+      // South cores sign their north face so the floor, not the facade glass, can read them (flow seat).
+      if(k==='stair'&&z+d/2<20)sign(tag,x+w/2,y+2.3,z+d+.07,Math.min(3,w),.69,undefined,Math.PI)
+      else sign(tag,x+w/2,y+2.3,z-.07,Math.min(3,w),.69)
       if(k==='lift'){
         let side=tag.startsWith('PL-E')?-1:tag.startsWith('PL-W')?1:0
         if(side){
@@ -488,8 +490,10 @@ function skyline(){
  // Spring court: a low drum and dome over the eye, with a seed lantern on its crown.
  put('post',0,R+.8,28,13,1.6,13,C[1])
  put('dome',0,R+1.6,28,12,4.6,12,'#8d76a5')
- for(let i=0;i<12;i++){const a=tau*i/12;beam([12.1*cos(a),R+1.6,28+12.1*sin(a)],[4*cos(a),R+5.9,28+4*sin(a)],.16,C[6])}
- put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1]);put('seed',0,R+7,28,1.2,1,1.2,C[6],0,0,0,true)
+ // Six ribs on the six boat bearings. Five seed pods stay dark; only the sixth berth is lit (story seat).
+ for(let i=0;i<6;i++){const a=tau*i/6;beam([12.1*cos(a),R+1.6,28+12.1*sin(a)],[4*cos(a),R+5.9,28+4*sin(a)],.16,C[6])}
+ put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1])
+ for(let i=0;i<6;i++){const a=tau*i/6,lit=i==5;put('seed',3*cos(a),R+6.3,28+3*sin(a),.9,.8,.9,lit?C[6]:C[7],0,0,0,lit)}
  // Orchard side: pointed gables of different heights, finials at every ridge end.
  for(const [x0,x1,z0,z1,h,along] of [[14,26,14,24,3.4,0],[14,26,25,36,4.6,0],[14,25,38,54,2.8,0],[33.5,40,17,36,3.9,1],[33.5,40,47.5,55,2.6,1],[-14,14,44,54,2.2,0]]){
     const cx=(x0+x1)/2,cz=(z0+z1)/2

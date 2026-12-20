@@ -282,6 +282,7 @@ for l in '012':
     for i in range(12):
         a=radians(i*30+7)
         x,z=14.5*cos(a),28+14.5*sin(a)
+        if i==8:x-=.6  # clears the Tidekeeper's left eye from a standing guest at x -6 (story seat)
         add(l,'root',[x-.18,z-.18,.36,.36],6,'RIDGE',str(i))
     for tag,x,z in [('S',-3,8.6),('W',-28,16),('E',24,19),('N',-3,42.6)]:
         if tag=='S' and l!='0':continue
@@ -295,7 +296,11 @@ for l,k,b,p in [('0','screen',[-25,42,11,.25],'CARE'),('0','screen',[-4.1,60,.2,
 
 add('G','palm',[-34.8,72,1.2,1.2],2.4,'L1')
 # Step-free Grin. A 1:13 house-side ramp to the 0.6 m stage and a lift-lobby refuge beside the descent.
-add('G','ramp',[-23.7,66.6,1.3,7.8],.6,'L1','Stage',False)
+add('G','ramp',[-24.5,66.6,1.3,7.8],.6,'L1','Stage',False)
+# Story seat (theatre.mjs): the east exit lock baffle, its north return and the admission reveal flat are solid.
+add('G','screen',[-22.98,68.0,.16,5.9],7.6,'L1','Exit lock')
+add('G','screen',[-22.82,73.74,2.7,.16],7.6,'L1','Exit lock return')
+add('G','screen',[-32.7,62.15,5.4,.14],3,'L1','Reveal flat')
 add('G','refuge',[-27.6,56.4,3.6,2.4],.03,'CARE','GR',False)
 # Off-axis planted islands close the long diagonals, never across a lift mouth.
 for l in '012':

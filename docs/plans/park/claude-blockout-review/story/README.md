@@ -55,7 +55,7 @@ S = street or approach, R = room, H = hand distance. ✓ pass, ~ weak, ✗ fail.
 
 ## Objections and changes
 
-**1. The side exit exposed the stage eyes. Fixed.** [Before](before-SideFossil-open.jpg) · [after](after-SideFossil-open.jpg). With Grin open, 22 floor points east of the theatre saw dress eyes through the 2.6 m side door. I added a full-height lined exit lock inside the door (`theatre.mjs`, "East exit lock"). It has a baffle at local x 7.1 running z 8.0–13.9, a north return and a header over a 2.7 m south mouth. Guests leave the house southward, pass the baffle and exit east. Any straight ray through the door now meets fabric or leaves through the mouth facing the seats. The east floor stitch is trimmed so it stays clear of the baffle. A short brass stitch and a green-lit lintel mark the way out. This is guide §15 (hide the machinery) together with §2 hide-and-show.
+**1. The side exit exposed the stage eyes. Fixed.** [Before](before-SideFossil-open.jpg) · [after](after-SideFossil-open.jpg). With Grin open, 22 floor points east of the theatre saw dress eyes through the 2.6 m side door. I added a full-height lined exit lock inside the door (`theatre.mjs`, "East exit lock"). It has a baffle at local x 7.1 running z 8.0–13.9, a north return and a header over a south mouth (2.1 m clear after the flow ramp check). Guests leave the house southward, pass the baffle and exit east. Any straight ray through the door now meets fabric or leaves through the mouth facing the seats. The east floor stitch is trimmed so it stays clear of the baffle. A short brass stitch and a green-lit lintel mark the way out. This is guide §15 (hide the machinery) together with §2 hide-and-show.
 
 **2. Opening the admission curtain showed the whole stage to the bright bypass. Fixed.** [Before](before-roomBypass-open.jpg) · [after](after-roomBypass-open.jpg). This was worse than the side exit: 71 of 200 rays reached the eyes, and the reveal was spent before entry. I added a 5.4 × 3.0 m reveal flat 2.2 m inside the aperture, dressed as a closed velvet lip with small teeth. The brass stitch now splits around it on 2.1 m lanes and then rejoins the 3 m aisle. The first full view of the mouth comes as the guest rounds the flat ([after-GrinEntry](after-GrinEntry.jpg)). This follows guide §2 squeeze and reveal and foreground framing.
 
@@ -93,10 +93,20 @@ S = street or approach, R = room, H = hand distance. ✓ pass, ~ weak, ✗ fail.
 
 None of this affects the eye rays, because the dome sits above the 20 m roof, outside every interior sightline tested here.
 
+## Checked against flow (`claude/blk-flow` @ `44034395`)
+
+I built this branch with flow's `layout.json` and re-ran every test.
+- **Sluice mouth at plan z 18.8.** No conflict. All Sluice geometry starts at local z ≥ 2, which is plan z ≥ 20. From the new threshold, the claw tips are 3.5 m ahead and 3.50 m up. The hand still fills the top third of the reveal frame at both z 18.42 and z 19.0 ([check](after-flow-Sluice.jpg)). The outfall room, bulkhead and exit frame are unaffected because the lagoon gap at z 39.9, x −33…−28.15 is unchanged. Astra's `Sluice` camera at z 18.42 now stands 0.38 m outside the mouth screens. Ops-light may want to move it to z 19.0.
+- **Grin 1:13 ramp** (plan x −23.7…−22.4, z 66.6…74.4). **This conflicted with my first exit lock, so I fixed it.**
+  - The baffle moves east to plan x −22.32, against the ramp's east edge. The lock mouth is now **2.1 m** clear, down from 2.7 m.
+  - The east stage stitch and the exit stitch move off the ramp.
+  - The Grin rays are still 0 / 680 with the theatre open ([check](after-flow-GrinEntry.jpg)).
+  - Revised exit-lock solids for flow's grid: plan x −22.40…−22.24, z 68.0…73.9 and x −22.32…−20.08, z 73.74…73.9. These replace the coordinates in the integrator notes below. Re-check discharge through the 2.1 m lock. If it is too narrow, flow can shift the ramp west by up to 1.5 m, since the seat blocks end at plan x −25.3.
+
 ## Integrator notes
 
 - **Root column 8** (`plan.py` ring, plan x −5.85, z 14.47) still blocks the left highlight for both eye heights at x −6. Rotating the 12-root ring by about 4° or moving root 8 about 0.6 m west would clear it. That change belongs to flow or architecture.
-- **Layout items for flow's grid.** Please add solids for the exit lock: plan x −22.98…−22.82, z 68.0…73.9 and x −22.9…−20.12, z 73.74…73.9. Also add the reveal flat at plan x −32.7…−27.3, z 62.15…62.29. Then re-run discharge and the accessible route. The flat leaves 2.1 m lanes and the lock a 2.7 m mouth.
+- **Layout items for flow's grid.** Please add solids for the exit lock: plan x −22.98…−22.82, z 68.0…73.9 and x −22.9…−20.12, z 73.74…73.9. Also add the reveal flat at plan x −32.7…−27.3, z 62.15…62.29. Then re-run discharge and the accessible route. The flat leaves 2.1 m lanes and the lock a 2.1 m mouth.
 - **Sluice exit frame.** Steel posts at plan x −33.18 and −28.05, z 39.75. They assume the lagoon gap stays at x −33…−28.15. If flow moves the gap, move the posts too.
 - **Signs.** The green exit lintel is a blank lit bar. Wording belongs to ops-light.
 - Do not commit `Sixth-Berth.html`, `views/` or `Review.pdf` from this branch. `eyes.tsv` needs a fresh `proof.mjs` run after merging.
