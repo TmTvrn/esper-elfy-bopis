@@ -13,11 +13,13 @@ h1{font:600 clamp(28px,3vw,45px) Georgia;margin:4px 0 7px;letter-spacing:-1px}#h
 #key{max-width:min(58vw,670px);font-weight:550}body.clean header,body.clean footer,body.clean #readout,body.clean #hint{display:none}
 @media(max-width:1000px){header,footer{padding:12px;flex-wrap:wrap}b{font-size:19px}small{font-size:9px}#readout{bottom:118px;left:12px}#key{max-width:90vw}#hint{display:none}button,select{font-size:12px;padding:7px}select{max-width:50vw}}
 @media(max-width:550px){header{gap:4px}header nav,footer nav{gap:3px}#readout{bottom:103px}b{font-size:16px}#key{font-size:12px}button{padding:6px;font-size:11px}footer{gap:4px}}
+@media(max-width:1250px){footer{flex-wrap:wrap;padding:10px;gap:5px}footer button{padding:6px 8px}#readout{bottom:116px}#hint{display:none}header{flex-wrap:wrap}}
+@media(max-width:600px){footer nav{flex-wrap:nowrap;overflow:auto;max-width:95vw;pointer-events:auto}#readout{bottom:100px}#goto{max-width:45vw}}
 </style>
 <canvas id="view" aria-label="Three dimensional floor study"></canvas>
 <header><div><small>Wonder Wheel &nbsp; / &nbsp; 03</small><b>The Sixth Berth</b></div>
 <select id="goto" aria-label="Choose a viewpoint"></select>
-<nav><button id="eye">Cart eye</button><button id="night">Night</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="gray">Grayscale</button><button id="reset">Reset</button></nav></header>
+<nav><button id="sit" class="active" hidden>Sit</button><button id="eye">Cart eye</button><button id="night">Night</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="gray">Grayscale</button><button id="reset">Reset</button></nav></header>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
 <div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; H hides controls</div>
 <footer><nav id="tours"></nav><nav id="decks"></nav></footer><div id="error" hidden></div>

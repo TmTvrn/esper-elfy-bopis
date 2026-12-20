@@ -327,6 +327,7 @@ function shelve(item,y){
  }
  return faces.length
 }
+export const seats=[]
 export function fit(){
  const {box,pad,put,beam,sign,group}=ctx
  let runs=0,count=0
@@ -342,16 +343,21 @@ export function fit(){
        }
     }
     if(k==='table'){
-       pad(b,y+h-.13,.13,p==='PLAY'?'#168894':f)
+       pad(b,y+h-.065,.065,p==='PLAY'?'#168894':f)
        put('post',u,y+h/2,v,.14,h,.14,e)
        if(p==='PLAY'){
          box(u,y+h+.12,v,.04,.25,d,ivory)
          box(u,y+h+.03,v,w,.025,.04,ivory)
        }else{
-         const off=p==='DIN'?.24:.2
-         for(let s of [-1,1]){
-           box(u,y+.4,v+s*(d/2+off-.21),w-.09,.22,.42,e)
-           box(u,y+.62,v+s*(d/2+off-.055),w-.09,.62,.11,e)
+         for(const s of [-1,1])for(const side of [-1,1]){
+           const cx=u+side*w/4,cz=v+s*(d/2+.34)
+           seats.push({x:cx,y:y+1.16,z:cz,s,area:p})
+           // Separate upholstered seats, 10 cm daylight at the table edge.
+           box(cx,y+.425,cz,.51,.09,.48,e)
+           box(cx,y+.71,cz+s*.22,.51,.49,.08,a)
+           box(cx,y+.96,cz+s*.22,.51,.035,.08,f)
+           for(const dx of [-.18,.18])for(const dz of [-.17,.17])
+             box(cx+dx,y+.19,cz+dz,.045,.38,.045,ink)
          }
          put('spire',u,y+.99,v,.115,.42,.115,ivory,0,0,0,true)
          put('flute',u,y+3.47,v,.41,.48,.41,e)
@@ -503,7 +509,7 @@ function scenic(){
     put('band',31+3.9*cos(t),3.74,46+3.54*sin(t),1,.47,.4,jewel[j%7],0,-t,0,true)
  }
  // Shipping trolleys and staff scale figures. All figures may be hidden at once.
- for(let [l,x,z,crew] of [['0',-25,8],['0',-11,14],['0',9,16],['0',-31,38],['0',-30,45],['0',28,60],['0',-8,74],['0',-44,31,1],['0',-58,61,1],['0',-58,13,1],['1',10,6],['1',-54,33,1],['2',-29,38],['G',-36,71]]){
+ for(let [l,x,z,crew] of [['0',-25,8],['0',-11,14],['0',9,16],['0',-31,38],['0',-30,45],['0',28,60],['0',-8,74],['0',-44,31,1],['0',-58,61,1],['0',-58,13,1],['1',10,3.75],['1',-54,33,1],['2',-29,38],['G',-36,71]]){
    group('people'+l)
    const y=D.levels[l]+.08
    for(let s of [-1,1]){
@@ -518,6 +524,21 @@ function scenic(){
      box(x,y+.49,z-.89,.78,.54,1.12,C[1])
      box(x,y+.71,z-.89,.86,.105,1.2,C[6])
      box(x,y+.22,z-.89,.71,.081,1,C[5],0,0,0,true)
+   }
+ }
+ group('people1')
+ for(const q of seats){
+   if(q.s!==1||![-8,-7.2,3.9,-48.7].some(x=>Math.abs(x-q.x)<.08))continue
+   q.occupied=true
+   const {x,z}=q,y=q.y-1.16
+   put('flute',x,y+.76,z,.32,.54,.23,tint(String(x)),Math.PI)
+   put('round',x,y+1.19,z,.23,.22,.2,'#55babb')
+   for(const s of [-1,1]){
+     const a=x+s*.115
+     beam([a,y+.52,z],[a,y+.52,z-.38],.072,ink)
+     beam([a,y+.52,z-.38],[a,y+.08,z-.41],.065,ink)
+     beam([x+s*.19,y+.96,z],[x+s*.2,y+.83,z-.38],.055,C[3])
+     put('seed',x+s*.085,y+1.2,z-.18,.05,.06,.04,ink)
    }
  }
  group('details1')

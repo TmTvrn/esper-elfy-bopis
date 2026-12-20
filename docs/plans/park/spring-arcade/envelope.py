@@ -1,7 +1,7 @@
 """Check the arrival arch, service interlock and dining aisles in the colour study.
 A paper timing test at the proposed headway. No external equipment is controlled.
 """
-from plan import B, train, solids
+from plan import B, train, solids, rooms
 from math import dist, sqrt
 from shapely.geometry import LineString, Point
 from itertools import pairwise
@@ -53,14 +53,15 @@ def rail():
           [round(x,2) for x in [close,release,headway,headway-release+close,headway-release+close-45]])
 
 def dining():
-    tables=[s['b'] for s in solids if s['p']=='DIN' and s['k']=='table']
-    assert len(tables)==22
-    for offset in (.24,.60):
-        shapes=[B([x,z-offset,w,d+2*offset]) for x,z,w,d in tables]
-        along=min(g.distance(h) for g,h in pairwise(shapes[:11]))
-        between=min(g.distance(h) for g,h in zip(shapes[:11],shapes[11:]))
-        print('DIN seat projection, side gap, cross aisle',offset,round(along,2),round(between,2))
-        assert min(along,between)>1.2
+    for area,n in [('DIN',9),('CAFE',4)]:
+        tables=[s['b'] for s in solids if s['p']==area and s['k']=='table']
+        assert len(tables)==2*n
+        shapes=[B([x,z-.60,w,d+1.20]) for x,z,w,d in tables]
+        along=min(g.distance(h) for g,h in pairwise(shapes[:n]))
+        between=min(g.distance(h) for g,h in zip(shapes[:n],shapes[n:]))
+        print(area,'side gap, cross aisle',round(along,2),round(between,2))
+        assert min(along,between)>=(2.09 if area=='DIN' else 1.39)
+        assert all(B(rooms[area]['b']).covers(g) for g in shapes)
 
 if __name__=='__main__':
     rail()

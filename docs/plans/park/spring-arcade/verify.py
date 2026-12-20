@@ -42,7 +42,7 @@ def walk(l,crew=False):
     if l in '01':space=space.intersection(box(-70,0,-40,84) if crew else box(-40,0,40,84))
     if l=='0':space=space.difference(spring)
     obstacles=[B(s['b']) for s in solids if s['l']==l and s['solid']]
-    # Model the same end returns, recessed stage sides and tucked seating as the WebGL pass.
+    # Model the same end returns, recessed stage sides and chair backs as the WebGL pass.
     for k,r in rooms.items():
         if r['level']!=l or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1'):continue
         x,z,w,d=r['b']
@@ -50,7 +50,7 @@ def walk(l,crew=False):
     for s in solids:
         if s['l']!=l or s['k']!='table' or s['p']=='PLAY':continue
         x,z,w,d=s['b']
-        tuck=.2 if s['p']=='CAFE' else .24
+        tuck=.60
         obstacles.append(box(x,z-tuck,x+w,z+d+tuck))
     if l=='G':obstacles += [box(-40,60,-39.88,78),box(-40,81,-39.88,82),box(-40,81.88,-20,82),
                            box(-20.12,60,-20,69.7),box(-20.12,72.3,-20,82)]

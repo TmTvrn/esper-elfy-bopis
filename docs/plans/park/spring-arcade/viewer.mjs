@@ -1,4 +1,4 @@
-import {fit} from './fittings.mjs'
+import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
 import {theatre,sluice} from './theatre.mjs'
@@ -33,9 +33,13 @@ const views={
  'roomKits':['Relay Works','0',[-9,1.7,70.5],[-12,2.7,75.3],69,'The suspended builder marks the model shop beside Game Night.'],
  'roomCrystal':['Crystal Choir','2',[-32,13.7,36.7],[-32,15.34,44],68,'The ceiling is the inside of a geode.'],
  'roomBath':['Pond','0',[30,1.7,7.9],[26,2,4.2],68,'Pearls ring the basin court.'],
- 'roomDining':['Canopy dining','1',[-9,7.7,6.85],[3,7.8,2.64],66,'Twenty-two tables under the seed lamps.'],
- 'roomCage':['Air freight','0',[-59,1.7,61],[-50,2.84,73],64,'The cage opens off the receiving floor.'],
- 'roomCrew':['Sleep garden','1',[-60.5,7.7,17],[-61,7.8,6],72,'Eight rest pods along a crew-only aisle.'],
+ 'roomDining':['Canopy dining','1',[-12.8,7.65,3.75],[-5,6.97,3.1],68,'18 tables · 72 chairs. Walk up to an empty chair and choose Sit.'],
+ 'roomDock':['Arrival dock','0',[18,2.1,-44],[30,1.2,-34],68,'The outside landing south of Station. Freight arrives separately on the west side.'],
+ 'roomCage':['Freight dock','0',[-45.5,2.1,72],[-53,1.6,70],78,'The cage opens off receiving in the northwest corner of Station.'],
+ 'roomStock':['Crew · Stock control','0',[-58.6,1.65,40.5],[-48,1.2,45],72,'West service spine · totes, quality checks and the passing bay.'],
+ 'roomCrew':['Crew · Sleep garden','1',[-59.4,7.7,13],[-59.4,7.35,4.85],78,'Three rest pods on the west Loop. Choose Crew kitchen or Crew changing in the menu.'],
+ 'roomKitchen':['Crew kitchen','1',[-41.2,7.65,3],[-48,7,3.7],69,'32 chairs beside the staff kitchen. Choose Sit to take a seat.'],
+ 'roomLock':['Crew changing','1',[-51,7.65,25],[-62,7.2,25],70,'Changing rooms and showers on the crew side of the Loop.'],
  'roomUnder':['Underway','B',[-13,-2.9,29],[-21,-2.6,23],70,'Pump galleries under the spring.'],
  'roomSpindle':['Spindle court','0',[-22,1.62,5],[-16.4,2.5,12.4],62,'The finger post names the court and points to the next landmarks.'],
  'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
@@ -78,7 +82,12 @@ function aim(){
  cam.lookAt(cam.position.clone().add(dir))
  dirty=true
 }
+const shortcuts={roomDock:'Dock',roomCage:'Freight',roomCrew:'Crew',roomDining:'Dining'}
+let seated=null
 function choose(id){
+ seated=null
+ $('sit').hidden=!['roomDining','roomKitchen'].includes(id)
+ $('sit').textContent='Sit'
  if(!views[id])id='Devoura'
  selected=id
  const [name,l,at,tgt,fov,desc]=views[id]
@@ -97,11 +106,28 @@ function choose(id){
 }
 for(const [k,[name]] of Object.entries(views))$('goto').add(new Option(name,k))
 for(const k of Object.keys(views)){
- if(k.startsWith('room')||['TREE','Arrival','Clock'].includes(k))continue
+ if((k.startsWith('room')&&!shortcuts[k])||['TREE','Arrival','Clock'].includes(k))continue
  const b=document.createElement('button')
- b.textContent=k.startsWith('deck')?levels[k.slice(4)]:k;b.dataset.id=k
+ b.textContent=shortcuts[k]|| (k.startsWith('deck')?levels[k.slice(4)]:k);b.dataset.id=k
  b.onclick=()=>choose(k)
  $(k.startsWith('deck')?'decks':'tours').append(b)
+}
+$('sit').onclick=()=>{
+ if(seated){
+   const restore=seated
+   choose(selected)
+   cam.position.copy(restore.pos);yaw=restore.yaw;tilt=restore.tilt;aim()
+   return
+ }
+ const area=selected==='roomKitchen'?'CAFE':'DIN'
+ const distance=q=>Math.hypot(q.x-cam.position.x,q.z+cam.position.z)
+ const chair=seats.filter(q=>q.area===area&&!q.occupied).sort((a,b)=>distance(a)-distance(b))[0]
+ seated={pos:cam.position.clone(),yaw,tilt}
+ cam.position.set(chair.x,chair.y,-chair.z)
+ yaw=chair.s>0?Math.PI:0;tilt=-.22;aim()
+ $('sit').textContent='Stand up'
+ $('tag').textContent='Loop   /   Seated'
+ $('key').textContent='Drag to look around. Stand up to return to the aisle.'
 }
 $('goto').onchange=e=>choose(e.target.value)
 $('eye').onclick=()=>{cart=!cart;choose(selected);lighting()}
@@ -133,7 +159,7 @@ function tick(t){
  const speed=Math.min(.08,(t-prev)/1000)*(key.ShiftLeft?9:3)
  prev=t
  let f=(+!!key.KeyW)-(+!!key.KeyS),r=(+!!key.KeyD)-(+!!key.KeyA),h=(+!!key.KeyE)-(+!!key.KeyQ)
- if(f||r||h){
+ if(!seated&&(f||r||h)){
    const v=V((sin(yaw)*f+cos(yaw)*r)*speed,h*speed,(cos(yaw)*f-sin(yaw)*r)*speed)
    if(cut){origin.add(v);aim()}else cam.position.add(v)
    dirty=true
@@ -141,6 +167,7 @@ function tick(t){
  if(dirty)draw()
  requestAnimationFrame(tick)
 }
+window.onhashchange=()=>choose(location.hash.slice(1))
 resize();lighting();choose(location.hash.slice(1));draw();requestAnimationFrame(tick)
 // Pupil-centre checks include rails, sign planes, show pieces and opaque walls.
 // The renderer masks circular apertures in a shader, so mirror that rule for CPU rays.

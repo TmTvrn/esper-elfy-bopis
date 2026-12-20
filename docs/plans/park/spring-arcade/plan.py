@@ -251,11 +251,10 @@ for x in [-40,-28.15]:add('0','screen',[x,18.8,.15,23.2],5.4,'S3')
 # Sluice mouth set back 0.8 m: a 2.8 m cart band clears the freight lift and riser fronts.
 add('0','screen',[-39.85,18.8,3.65,.24],5.4,'S3')
 add('0','screen',[-31.8,18.8,3.65,.24],5.4,'S3')
+# Individual chairs project 0.60 m from the tabletop on both long sides.
 for i in range(2):
-    for j in range(11):add('1','table',[-12.8+3*j,1+i*3.35,1.55,.9],.84,'DIN')
-for i in range(2):
-    # Café rows tightened 0.2 m per bay for a 1.9 m aisle to the ST-SW crew door; 1.26 m cross aisle with chairs pulled.
-    for j in range(6):add('1','table',[-52+1.8*j,1.3+3.3*i,1.1,.84],.8,'CAFE')
+    for j in range(9):add('1','table',[-12.1+3.7*j,1.3+i*4.1,1.6,.8],.76,'DIN')
+    for j in range(4):add('1','table',[-51.9+2.85*j,.9+i*3.4,1.4,.8],.76,'CAFE')
 add('1','prep',[-35.5,.4,13.3,10.6],1.7,'L4','Plant kitchen')
 add('1','prep',[-50.4,7.1,10,4.3],1.6,'CAFE','Free meals')
 for i in range(5):
@@ -270,7 +269,7 @@ add('0','bay',[-61.6,37.6,4.5,5.6],.04,'CREW','Passing',False)
 add('0','compactor',[-69,63,3.4,8],3,'WORK')
 for i in range(6):add('1','locker',[-68+i*2.9,21,.72,8.8],2.1,'CREW',str(i))
 add('1','suite',[-50,20,7.8,10],3.1,'CARE','Showers')
-for i in range(8):add('1','pod',[-65.3+(i%2)*6.1,1.75+(i//2)*4,3.5,3.1],2.7,'HUSH')
+for i in range(3):add('1','pod',[-65.3+i*4.15,1.75,3.5,3.1],2.7,'HUSH')
 for i in range(2):add('1','locker',[-53+i*4.5,36,.8,6.4],2.2,'PERF','Costume')
 add('1','table',[-62,45,3,1.6],.85,'PLAY')
 # Lined galleries and solid returns. The coil stays inside radius 14.2.

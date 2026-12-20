@@ -305,7 +305,7 @@ def check_layout():
     for level in "012":
         assert len(boxes(level, "bench")) >= 8 and len(boxes(level, "stall")) >= 14
     assert len(boxes("0", "counter")) == 10 and len(boxes("0", "queue")) == 20
-    assert len(boxes("1", "table", "DIN")) == 22 and len(boxes("1", "table", "CAFE")) == 12
+    assert len(boxes("1", "table", "DIN")) == 18 and len(boxes("1", "table", "CAFE")) == 8
     assert len(boxes("G", "seats")) == 8 and len(boxes("0", "bulk")) == 10
     assert sum(w*d for _, _, w, d in boxes("2", "holding")) >= 36*1.2
 

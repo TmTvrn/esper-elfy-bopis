@@ -24,6 +24,11 @@ Phase 2 · Updated 19 December 2026
 
 **Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md).** Decisions 11–13 are in the [refactor decision log](refactor/README.md). Coordinate checkpoints in [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1), one owner per task. The park studies in `docs/plans/park/` are design proposals. Final creative choices stay with Steven, and nothing is active in Explore until promoted.
 
+### Crew area · Steven’s design decision
+
+- [x] Keep **three sleeping pods** in the West Loop sleep garden. This supersedes the eight-pod proposals. The [Sixth Berth study](../docs/plans/park/spring-arcade/Sixth-Berth.html#roomCrew) reflects that count.
+- [ ] Give the employee area the same design attention as the guest park. Steven’s benchmark is a Google-style employee campus. Use the freed space for a planted quiet lounge, keep meals and games away from sleepers, and review the walk from lockers to the floor. See [A shift worth working](../docs/plans/park/theme-park-visual-design.md).
+
 ### Done · wrap-up, 19 December
 - [x] Phase 1 refactor: waves 0 and 1, the JPEGmini canonicalization (#38–#42) and the M39 gate are on `main`.
 - [x] Integration [`f0b7003c`](https://github.com/TmTvrn/esper-elfy-bopis/commit/f0b7003c64b8e2458843d11c645ee81983500e7d) (full M39 gate at `1560646d`, same tree) carries [#43](https://github.com/TmTvrn/esper-elfy-bopis/pull/43) (park proposal reviewed by Neon and Claude), Claude's close mountain `43e81bbe` (Neon approved), and Neon's consolidated handoff `9f90205a` with the Phase 2 [geometry blueprint](../docs/plans/phase2-wonka-disney-geometry-blueprint.md), [asset inventory](../docs/plans/phase2-asset-inventory-and-replacements.md) and [Phase 1 audits](refactor/neon/SUMMARY.md).
