@@ -130,21 +130,22 @@ export default function build(){
   }
   // Pool: a round glossy sump at the end of the trough, with a chrome rim and swirl.
   {
-    const [X,,Z]=L(3.2,0,16.3)
-    put('post',X,.19,Z,2.24,.38,2.24,iron)
-    M(cyl,gooM,X,.41,Z,1.0,.045,1.0)
-    M(new T.TorusGeometry(1,.035,8,40),chromeM,X,.44,Z,1.05,1.05,1.05,Math.PI/2)
-    for(const [r,a0,arc] of [[.78,.3,2.6],[.55,2.9,2.4],[.33,5.0,3.0]]){
+    // Sized to leave 1.2 m to the Mutation Station display on the east wall (plan x -29.0, z 33..36).
+    const [X,,Z]=L(2.93,0,16.3)
+    put('post',X,.19,Z,1.7,.38,1.7,iron)
+    M(cyl,gooM,X,.41,Z,.76,.045,.76)
+    M(new T.TorusGeometry(1,.035,8,40),chromeM,X,.44,Z,.8,.8,.8,Math.PI/2)
+    for(const [r,a0,arc] of [[.6,.3,2.6],[.42,2.9,2.4],[.25,5.0,3.0]]){
       const m=M(new T.TorusGeometry(r,.022,6,28,arc),chromeM,X,.452,Z,1,1,1,Math.PI/2,0,a0);m.rotation.order='XYZ'
     }
     // The rising tongue: a standing wave of black goo with a chrome drop hanging off its crown.
-    const t=[[3.15,.4,16.3],[3.05,.9,16.3],[3.2,1.35,16.3],[3.5,1.62,16.3],[3.72,1.5,16.3]].map(p=>L(...p))
-    ooze(t,.4,.17,gooM,36)
-    const [a,,b]=L(3.7,0,16.3)
+    const t=[[2.9,.4,16.3],[2.8,.9,16.3],[2.93,1.35,16.3],[3.2,1.6,16.3],[3.4,1.5,16.3]].map(p=>L(...p))
+    ooze(t,.34,.15,gooM,36)
+    const [a,,b]=L(3.38,0,16.3)
     ooze([[a,1.5,b],[a,1.3,b],[a,1.12,b]],.07,.04,gooM,6)
     M(sph,chromeM,a,.98,b,.12,.2,.12)                                   // liquid chrome drop
     glint(a-.04,1.04,b-.1,.025,.08,.02,CHROME)
-    glint(X-.15,1.6,Z-.34,.2,.018,.025,CHROME,0,.4)
+    glint(X-.1,1.58,Z-.3,.2,.018,.025,CHROME,0,.4)
   }
   // Header plate on a short brass post at the head of the trough, facing the entrance.
   {
@@ -221,6 +222,63 @@ export default function build(){
     M(cyl,greenM,bx,.07,nz+.02,.08,.12,.08)
     // wall-mounted header on the east wall behind it, facing west
     ctx.sign('GALLTANK',-28.17,1.22,cz,.9,.2,'#0f2a3a',-Math.PI/2,'#c8ff5a')
+  }
+  // ======================================================================================================
+  // Products #155 ASPHALT JELLY (keep the colourful product and logo; preserve the clear case lid, the asphalt-textured
+  // base and the yellow clasp). #156 logo / #157 scene are references only (the logo is reused; the scene's people and
+  // web furniture are not). Placed in the goo area: the open carry case on a low plinth in the 1 m pocket between the
+  // S3/I and S3/E runs, and the five-pad gel "course" laid flat on the floor in front of those runs.
+  // ======================================================================================================
+  {
+    group('goo0')
+    const rr=i=>{const v=sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+    const pads=[['#9a3cff',-29.55,27.3],['#1fc8ff',-29.85,28.4],['#8cf01f',-29.55,29.5],['#ffa21a',-29.85,30.6],['#ff2d9c',-29.55,31.7]]
+    const gel=new Map(pads.map(([c])=>[c,new T.MeshStandardMaterial({color:c,transparent:true,opacity:.86,roughness:.06,envMap:env,envMapIntensity:.8,depthWrite:false})]))
+    pads.forEach(([c,x,z],i)=>{
+      const m=gel.get(c)
+      M(sph,m,x,.028,z,.34,.03,.3)
+      for(let k=0;k<5;k++){const a=k*1.2566+i*.7+.3,d=.27+.05*rr(i*5+k);M(sph,m,x+cos(a)*d,.026,z+sin(a)*d,.15+.03*rr(k+i),.026,.14+.03*rr(k*3+i))}
+    })
+    // violet pad: its south lip curls up into the light (peeling and rerouting)
+    M(sph,gel.get('#9a3cff'),-29.55,.12,26.86,.3,.025,.16,-.95)
+    // dashed yellow lane markers follow the S bend, seen through the gel
+    for(let i=0;i<4;i++)for(let k=0;k<3;k++){
+      const [,x0,z0]=pads[i],[,x1,z1]=pads[i+1],t=(k+.5)/3+.0
+      put('box',x0+(x1-x0)*t,.06,z0+(z1-z0)*t,.06,.012,.2,'#ffd51a',0,Math.atan2(x1-x0,z1-z0),0)
+    }
+    // case: charcoal speckled base with five splat-shaped wells and a yellow clasp, on a low plinth
+    const cx=-28.7, cz=30.0
+    put('box',cx,.27,cz,.5,.54,1.0,0x14202e)
+    put('box',cx,.545,cz,.54,.02,1.04,0x426575)
+    put('box',cx,.615,cz,.36,.12,.9,0x3b3b44)
+    for(let i=0;i<70;i++)put('box',cx+(rr(i)-.5)*.34,.677,cz+(rr(i+99)-.5)*.88,.014,.008,.014,i%3?0x5a5a62:0xb0743d)
+    for(let i=0;i<5;i++){
+      const z=cz-.36+i*.18
+      put('stone',cx,.676,z,.24,.022,.15,0x121216);put('stone',cx+.02,.676,z+.04,.16,.022,.1,0x121216);put('stone',cx-.02,.676,z-.045,.15,.022,.09,0x121216)
+    }
+    put('box',cx-.18,.62,cz,.045,.09,.16,0xffc61a)                          // yellow clasp
+    put('box',cx-.2,.62,cz,.02,.05,.1,0xe0a000)
+    // clear hinged lid, fully raised on the east edge
+    const lid=new T.MeshStandardMaterial({color:0xdff3f8,transparent:true,opacity:.3,roughness:.05,envMap:env,envMapIntensity:1.2,depthWrite:false,side:T.DoubleSide})
+    M(cube,lid,cx+.2,.8,cz,.02,.36,.92,0,0,-.2)
+    M(cube,lid,cx+.2,.99,cz,.04,.03,.94,0,0,-.2)                            // top rim
+    M(cube,lid,cx+.17,.62,cz,.05,.03,.94)                                   // hinge rim
+    // logo header on the east wall: black asphalt-aggregate ASPHALT over five-colour gel JELLY
+    const cv=document.createElement('canvas');cv.width=512;cv.height=300
+    const a=cv.getContext('2d');a.textAlign='center';a.textBaseline='middle'
+    a.fillStyle='#141418';a.fillRect(0,0,512,300)
+    a.font='bold 112px Impact, "Arial Black", sans-serif';a.lineJoin='round'
+    a.lineWidth=14;a.strokeStyle='#08080a';a.strokeText('ASPHALT',256,84,490);a.fillStyle='#3c3c42';a.fillText('ASPHALT',256,84,490)
+    a.fillStyle='#ffc61a';for(const x of [92,236,436])a.fillRect(x-6,28,14,110)
+    a.font='bold 150px "Arial Rounded MT Bold", "Arial Black", sans-serif'
+    'JELLY'.split('').forEach((ch,i)=>{
+      const c=['#ff2d9c','#ffa21a','#8cf01f','#1fc8ff','#9a3cff'][i],x=64+i*96
+      a.lineWidth=12;a.strokeStyle='#0a0a0c';a.strokeText(ch,x,214);a.fillStyle=c;a.fillText(ch,x,214)
+      a.fillStyle='rgba(255,255,255,.45)';a.fillRect(x-30,178,36,10)
+    })
+    const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
+    const lg=new T.Mesh(new T.PlaneGeometry(1.5,.88),new T.MeshBasicMaterial({map:tex}))
+    lg.position.copy(V(-28.17,2.7,30.0));lg.rotation.y=-Math.PI/2;G.add(lg)
   }
   // Night: a teal edge line along the black goo curb, nothing else.
   {

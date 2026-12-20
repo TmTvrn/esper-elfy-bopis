@@ -38,14 +38,39 @@ Shots are in `applied/goo/`: `before-*` and `after-*`, day and `-night`.
   - **Crest.** One standing wave curls towards the aisle at plan z 25.0 to 25.6, with a chrome streak and a teal sheen.
   - **Plates.** Three steel crossing plates with amber guides, at z 22.3, 27.9 and 31.6, bridge the trough to the S3/W, S3/I and S3/E runs. The clear walk from the trough to the shelf faces is 1.25 m, so the 1.2 m aisle is kept.
   - **Drips.** Six strands weep from the overhead pipe at x -30.55: a sagging lump at the pipe, a thin strand, a teardrop bead, a frozen falling drop and a landing ripple. One long strand reaches the crest.
-  - **Pool.** A round glossy sump at the end of the trough, centre (-30.8, 0, 34.3), r about 1.0 inside an iron plinth r 1.12. It has a chrome rim and three chrome swirl arcs. A black standing tongue rises to y 1.65 with a hanging liquid-chrome drop at (-30.3, 0.98, 34.3). The room has no shelf run past z 32.5 here.
+  - **Pool.** A round glossy sump at the end of the trough, centre (-31.07, 0, 34.3), r 0.76 inside an iron plinth r 0.85 (resized after the cast seat put the Mutation Station display at x -29.0, z 33..36, so the walk between them is 1.22 m). It has a chrome rim and three chrome swirl arcs. A black standing tongue rises to y 1.6 with a hanging liquid-chrome drop at (-30.62, 0.98, 34.3).
   - **Header.** A "NIGHTSILK" plate on two brass posts at the trough head, facing the entrance, at (-31, 0.84, 20.05).
   - **Night.** A teal edge line along the curb in `night0`, nothing else. Day and night both read as glossy black with chrome flashes (see the `-night` shots).
 - Shots: `g0-sluice`, `g2-east`, `g6-pool-close`.
 
+## Products #155 Asphalt Jelly: keep (added after Products 148-157)
+- Verdict (Products-148-157.md): keep the colourful product and logo. Preserve the transparent case lid, the asphalt-textured base and the yellow clasp. Place it in the goo area.
+- Already present: nothing in the scene. The product exists only as stock (`asphalt-jelly`, S6/I, Marble Guild soft courses) in `placement-schedule.tsv`.
+- Built (`art-goo.mjs`, same `goo0` group):
+  - **Open carry case** on a low plinth in the 1 m pocket between the S3/I and S3/E runs, centre plan (-28.7, 0, 30.0), long axis north-south, about 0.9 x 0.36.
+    - Charcoal base with orange and grey aggregate specks, five splat-shaped wells and a yellow clasp on the aisle face at (-28.88, 0.62, 30.0).
+    - Clear hinged lid fully raised on the east edge, a translucent panel with a rim (y 0.62 to 1.0).
+  - **Gel course** laid flat on the floor in front of the I and E runs, plan x about -29.7, z 26.9 to 32.0. Five connected lobed translucent pads run south to north: violet (-29.55, 27.3), cyan (-29.85, 28.4), lime (-29.55, 29.5), amber (-29.85, 30.6), pink (-29.55, 31.7). Dashed yellow lane markers follow the S bend, and the violet pad's south lip is curled up (peeling). Pads are 3 cm thick and walkable, so the 1.25 m clear walk beside the black goo trough is unaffected.
+  - **Logo header** on the east wall at (-28.17, 2.7, 30.0), facing west, 1.5 x 0.88: black asphalt-aggregate "ASPHALT" with yellow stripes over a five-colour "JELLY" (pink, amber, lime, cyan, violet).
+- #156 logo and #157 scene are references only. The logo was reused; the scene's children, web page furniture and "AJ" badge were not.
+- Clear of the cast seat's pieces (Mutation Station display z 33.0..36.0, Goo Crew stand z 36.5..38.5) and of the Nightsilk pool.
+- Shots: `before-aj-a1-course`, `after-aj-a1-course` (and `-night`), `before-aj-a2-case`, `after-aj-a2-case` (and `-night`).
+- Flags for Steven:
+  - Asphalt Jelly is also scheduled as stock in S6/I (floor course). This is a display piece only, so the stock row is unchanged. The director may want to move the stock or its feature tag into the goo area.
+  - The case is empty, as in the reference, with the splats laid out beside it.
+
+## Ledger rows to add (tab-separated; columns as in `ledger.tsv`)
+I did not edit `ledger.tsv` (not my file). Copy these into the ledger seat's file.
+
+```
+Products	155	Peel-up course	art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png		Keep the colorful product and logo. Preserve the transparent case lid, asphalt-textured base and yellow clasp. Place it in the goo area.	keep	Goo area (Asphalt Jelly)	Keep. Placed in the goo area: open carry case with clear raised lid, speckled base and yellow clasp, plus a five-pad gel course on the floor (art-goo.mjs, applied/goo.md).		
+Products	156	Asphalt Jelly Logo	art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-logo.png		Keep the logo as a supporting reference.	reference-only	Design reference (Asphalt Jelly logo)	Logo reused on the Asphalt Jelly header in the goo area.		
+Products	157	Asphalt Jelly Scene	art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-scene.png		Keep the scene as a supporting reference.	reference-only	Design reference (Asphalt Jelly scene)	Design reference only. Not placed. No people, web UI or badge reused.		
+```
+
 ## Checks
 - `node build.mjs` passes. One load of the page gave no page errors, day and night, in the shots above.
-- The pool plinth edge sits at sluice-local x 2.08, only just outside the amber guide strip at 2.018 to 2.076. Nothing in `layout.json` was touched.
+- The pool plinth edge sits at sluice-local x 2.08, just outside the amber guide strip at 2.018 to 2.076, and its east edge (plan x -30.22) leaves 1.22 m to the cast seat's Mutation Station display. The Asphalt Jelly case (z 29.5..30.5) and course (z to 32.0) end before the display starts at z 33.0. Nothing in `layout.json` was touched.
 
 ## Flags for Steven
 1. **Name.** Nightsilk is my invention for the black goo. Say if you want a different original name.
