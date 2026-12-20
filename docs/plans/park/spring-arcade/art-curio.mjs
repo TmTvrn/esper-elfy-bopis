@@ -12,7 +12,7 @@
 //    Bohemian Blends lettering (#79): a two-faced hanging plate over the knit-rail island, centre (33, 29), with the #207 hang tag under it (atelier seat).
 //    Basement UFO saucer jacket form (#201-203): plinth against the west end of the knit-rail island, centre (27.95, 29.0).
 //    Bad Apple accessories (#44, #198-200): frontage corner, centre (36.5, 24.2), x 35.5..37.5, z 23.7..24.7. Blinkcase gel-phone platform (#204-206) is on the blinkcase plinth.
-//  GOO SLUICE (S3, level 0, x -40..-28, z 18..42): Mondomold feature island in the north nook, centre (-30.4, 36.2).
+//  GOO SLUICE (S3, level 0, x -40..-28, z 18..42): Mondomold feature island on the west wall of the outfall room, x -39.82..-37.74, z 36.9..39.3, facing east (goo2 seat; spiral press retired).
 //  GRIN THEATRE (L1): Split Grins Glow Fangs mascot logo on the entrance header block above the name sign, centre (-30, 59.7).
 // Aisles: both Opal Atelier rows leave at least 1.2 m to the island, the north run and the east run (1.4 m to the east run at the scent row); the west end of the charm
 // row keeps a 1.5 m gap and the east end meets the jewelry court, so shoppers can still reach the north run.
