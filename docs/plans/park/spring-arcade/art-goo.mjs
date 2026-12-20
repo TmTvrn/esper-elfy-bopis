@@ -28,6 +28,160 @@ function sky(){
   return t
 }
 
+// ======================================================================================================================
+// goo2 seat (Products #158-176): canvas artwork helpers. Flat plates only; everything is drawn here, nothing is a copied image.
+// ======================================================================================================================
+const PI=Math.PI
+const FONT2='"Arial Rounded MT Bold","Arial Black","Trebuchet MS",Verdana,Arial,sans-serif'
+const SERIF='Georgia,"Times New Roman",serif'
+const plateMats=new Map()
+function plateMat(key,cw,ch,draw){
+  if(!plateMats.has(key)){
+    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+    draw(cv.getContext('2d'),cw,ch)
+    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+    plateMats.set(key,new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:T.DoubleSide}))
+  }
+  return plateMats.get(key)
+}
+function rng(seed){let s=seed;return()=>((s=(s*16807)%2147483647)/2147483647)}
+function shade(hex,k){ // k in -1..1, lighten or darken a #rrggbb
+  const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k)))))
+  return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')
+}
+// A slime drip: round-capped stem and a bead at the end.
+function drip(a,x,y,len,w,col){
+  a.strokeStyle=col;a.fillStyle=col;a.lineCap='round';a.lineWidth=w
+  a.beginPath();a.moveTo(x,y);a.lineTo(x,y+len);a.stroke()
+  a.beginPath();a.arc(x,y+len,w*.85,0,PI*2);a.fill()
+}
+
+// #158 logo LOOK (cream drippy capitals with teal lower halves and drips, an orange sun, ripples on black), drawn on a round slip cover.
+// The two words are one constant so the name can be swapped back in one line: ['BLACK','LAGOON'] is the original, see applied/goo2.md.
+const TIN_WORDS=['NIGHT','SILK']
+function tinLid(a,cw,ch){
+  const R=cw/2,rand=rng(158)
+  a.save();a.beginPath();a.arc(R,R,R,0,PI*2);a.clip()
+  a.fillStyle='#0b0e13';a.fillRect(0,0,cw,ch)
+  for(let i=0;i<520;i++){a.fillStyle=`rgba(255,255,255,${.015+.03*rand()})`;a.fillRect(rand()*cw,rand()*ch,60+120*rand(),1.5)}   // brushed metal grain
+  // sun on a ripple
+  a.fillStyle='#f4a62a';a.beginPath();a.arc(R,ch*.215,cw*.085,PI,PI*2);a.fill()
+  a.strokeStyle='#ff4fa0';a.lineWidth=4
+  for(const [w,h] of [[.15,.014],[.2,.02]]){a.beginPath();a.ellipse(R,ch*.215,cw*w,ch*h,0,0,PI*2);a.stroke()}
+  a.textAlign='center';a.textBaseline='alphabetic';a.lineJoin='round'
+  const rows=[[TIN_WORDS[0],ch*.455,cw*.22],[TIN_WORDS[1],ch*.7,cw*.24]]
+  for(const [word,base,size] of rows){
+    a.font=`900 ${size}px ${FONT2}`
+    let px=size;const wd=a.measureText(word).width;if(wd>cw*.74){px=size*cw*.74/wd;a.font=`900 ${px}px ${FONT2}`}
+    a.strokeStyle='#04070a';a.lineWidth=px*.12;a.strokeText(word,R,base)
+    a.fillStyle='#f2ecd2';a.fillText(word,R,base)
+    a.save();a.beginPath();a.rect(0,base-px*.32,cw,px);a.clip()                       // the teal lower third
+    const g=a.createLinearGradient(0,base-px*.32,0,base);g.addColorStop(0,'#2ec8b8');g.addColorStop(1,'#0f8f94')
+    a.fillStyle=g;a.fillText(word,R,base);a.restore()
+    a.fillStyle='rgba(255,170,40,.9)';a.fillRect(R-wd*.4,base-px*.74,px*.12,px*.045)   // an amber glint on the first letter
+    // drips off the baseline, with ripples where they land
+    const x0=R-wd/2,n=word.length
+    for(let i=0;i<n;i++){
+      if(rand()<.35)continue
+      const x=x0+wd*(i+.3+.4*rand())/n,len=px*(.18+.28*rand())
+      drip(a,x,base-px*.1,len,px*.075,'#1fb9b0')
+      a.strokeStyle='rgba(120,230,220,.55)';a.lineWidth=2.5
+      a.beginPath();a.ellipse(x,base-px*.1+len+px*.07,px*.16,px*.04,0,0,PI*2);a.stroke()
+      a.beginPath();a.ellipse(x,base-px*.1+len+px*.07,px*.26,px*.065,0,0,PI*2);a.stroke()
+    }
+  }
+  a.strokeStyle='rgba(120,230,220,.4)';a.lineWidth=2.5
+  for(let i=0;i<7;i++){a.beginPath();a.ellipse(R+(rand()-.5)*cw*.5,ch*(.84+.06*rand()),cw*(.03+.04*rand()),ch*.008,0,0,PI*2);a.stroke()}
+  a.restore()
+}
+
+// #160 Blue Basin: the printed lower panel of the box (the tilt icon at left, serif lettering at right).
+function basinFront(a,cw,ch){
+  a.fillStyle='#1d3a6b';a.fillRect(0,0,cw,ch)
+  a.strokeStyle='rgba(235,235,225,.85)';a.lineWidth=5;a.lineCap='round';a.lineJoin='round'
+  a.save();a.translate(cw*.13,ch*.5);a.rotate(-.3)                         // the tilt icon: a tipped basin outline
+  a.beginPath();a.ellipse(0,0,cw*.075,ch*.26,0,0,PI*2);a.stroke()
+  a.beginPath();a.moveTo(-cw*.045,-ch*.12);a.lineTo(-cw*.045,ch*.08);a.moveTo(0,-ch*.2);a.lineTo(0,ch*.12);a.moveTo(cw*.04,-ch*.12);a.lineTo(cw*.04,ch*.08);a.stroke();a.restore()
+  a.beginPath();a.arc(cw*.13,ch*.5,cw*.1,.5,1.9);a.stroke()               // rocking arrow
+  a.beginPath();a.moveTo(cw*.13+cw*.1*Math.cos(1.9),ch*.5+cw*.1*Math.sin(1.9));a.lineTo(cw*.05,ch*.8);a.stroke()
+  a.fillStyle='#f4efe0';a.textAlign='center';a.textBaseline='middle'
+  a.font=`bold ${ch*.42}px ${SERIF}`;a.fillText('BLUE BASIN',cw*.62,ch*.36,cw*.5)
+  a.fillStyle='#e8622c';a.save();a.translate(cw*.62,ch*.6);a.rotate(PI/4);a.fillRect(-7,-7,14,14);a.restore()
+  a.strokeStyle='rgba(235,235,225,.7)';a.lineWidth=3
+  a.beginPath();a.moveTo(cw*.4,ch*.6);a.lineTo(cw*.595,ch*.6);a.moveTo(cw*.645,ch*.6);a.lineTo(cw*.84,ch*.6);a.stroke()
+  a.fillStyle='#f4efe0';a.font=`${ch*.2}px ${FONT2}`;a.fillText('TIDE PUZZLE',cw*.62,ch*.8,cw*.36)
+}
+function basinHead(a,cw,ch){
+  a.fillStyle='#10264a';a.fillRect(0,0,cw,ch)
+  a.fillStyle='#f4efe0';a.textAlign='center';a.textBaseline='middle'
+  a.font=`bold ${ch*.52}px ${SERIF}`;a.fillText('BLUE BASIN',cw/2,ch*.4,cw*.88)
+  a.strokeStyle='rgba(235,235,225,.7)';a.lineWidth=4
+  a.beginPath();a.moveTo(cw*.2,ch*.8);a.lineTo(cw*.46,ch*.8);a.moveTo(cw*.54,ch*.8);a.lineTo(cw*.8,ch*.8);a.stroke()
+  a.fillStyle='#e8622c';a.save();a.translate(cw/2,ch*.8);a.rotate(PI/4);a.fillRect(-10,-10,20,20);a.restore()
+  a.fillStyle='#bcd2ee';a.font=`${ch*.15}px ${FONT2}`;a.fillText('POCKET TIDE PUZZLE  ·  TILT TO CARRY THE TOKEN HOME',cw/2,ch*.94,cw*.85)
+}
+
+// #170 crop: the F badge only, redrawn. A shield in steel and orange, the F cut out of a field of foam beads.
+function fBadge(a,cw,ch){
+  const sh=(i)=>{a.beginPath();a.moveTo(40+i,40+i);a.lineTo(cw-40-i,40+i);a.lineTo(cw-40-i,ch*.66);a.lineTo(cw/2,ch-40-i*1.4);a.lineTo(40+i,ch*.66);a.closePath()}
+  sh(0);a.fillStyle='#d8dde2';a.fill();sh(14);a.fillStyle='#e5461b';a.fill();sh(30);a.fillStyle='#14181e';a.fill()
+  // F built from slanted bars
+  const F=()=>{a.beginPath()
+    a.moveTo(cw*.26,ch*.2);a.lineTo(cw*.8,ch*.2);a.lineTo(cw*.76,ch*.34);a.lineTo(cw*.45,ch*.34);a.lineTo(cw*.43,ch*.44)
+    a.lineTo(cw*.7,ch*.44);a.lineTo(cw*.66,ch*.57);a.lineTo(cw*.39,ch*.57);a.lineTo(cw*.34,ch*.8);a.lineTo(cw*.2,ch*.8);a.closePath()}
+  a.save();F();a.fillStyle='#e5461b';a.fill();a.clip()
+  const rand=rng(170)
+  a.fillStyle='#f3ead0'
+  for(let i=0;i<140;i++){const x=cw*(.2+.6*rand()),y=ch*(.2+.3*rand()),r=9+10*rand();a.beginPath();a.arc(x,y,r,0,PI*2);a.fill()}
+  a.fillStyle='rgba(255,255,255,.55)'
+  for(let i=0;i<40;i++){a.beginPath();a.arc(cw*(.2+.6*rand())-3,ch*(.2+.3*rand())-3,3,0,PI*2);a.fill()}
+  a.restore()
+  F();a.strokeStyle='#05070a';a.lineWidth=7;a.lineJoin='round';a.stroke()
+}
+
+// #173 Gunkworks logo, refined: nine plain capitals (the old W and K were hard to read), one porthole O, no hazard trefoil.
+function gunkWord(a,cw,ch){
+  const word='GUNKWORKS',cols=['#8cf01f','#8b3fd6','#ff7a1a','#2f8cff','#c6ff2a','#8cf01f','#8b3fd6','#ff7a1a','#2f8cff'],rand=rng(173)
+  const cell=cw/9.4,x0=cw*.02,base=ch*.8,px=ch*.78
+  a.textAlign='center';a.textBaseline='alphabetic';a.lineJoin='round';a.font=`900 ${px}px ${FONT2}`
+  // slime drips first, so the letters sit on top
+  for(let i=0;i<16;i++){drip(a,x0+cell*(.2+9*rand()),base-px*.2,px*(.1+.2*rand()),px*.07,['#8cf01f','#8b3fd6','#c6ff2a'][i%3])}
+  ;[...word].forEach((c,i)=>{
+    const cx=x0+cell*(i+.5)+cell*.35*(i>=5?.0:0)
+    if(c==='O'){
+      a.fillStyle='#05050a';a.beginPath();a.arc(cx,base-px*.36,px*.43,0,PI*2);a.fill()
+      a.fillStyle='#aab3bd';a.beginPath();a.arc(cx,base-px*.36,px*.38,0,PI*2);a.fill()
+      a.fillStyle='#8cf01f';a.beginPath();a.arc(cx,base-px*.36,px*.29,0,PI*2);a.fill()
+      a.fillStyle='rgba(255,255,255,.5)';a.beginPath();a.arc(cx-px*.1,base-px*.46,px*.07,0,PI*2);a.fill()
+      a.fillStyle='#4aa30f';for(const [dx,dy,r] of [[.08,-.3,.05],[-.12,-.2,.035],[.12,-.12,.04]]){a.beginPath();a.arc(cx+px*dx,base-px*(.36-dy*1.0),px*r,0,PI*2);a.fill()}
+      for(let k=0;k<8;k++){a.fillStyle='#6b7480';const t=k*PI/4;a.beginPath();a.arc(cx+Math.cos(t)*px*.34,base-px*.36+Math.sin(t)*px*.34,px*.025,0,PI*2);a.fill()}
+      return
+    }
+    const sx=Math.min(1,cell*.9/a.measureText(c).width)                                   // squeeze wide letters into their cell
+    a.save();a.translate(cx,base);a.scale(sx,1)
+    a.strokeStyle='#07050d';a.lineWidth=px*.13;a.strokeText(c,0,0)
+    const g=a.createLinearGradient(0,-px*.75,0,0);g.addColorStop(0,shade(cols[i],.35));g.addColorStop(.5,cols[i]);g.addColorStop(1,shade(cols[i],-.3))
+    a.fillStyle=g;a.fillText(c,0,0)
+    a.fillStyle='rgba(255,255,255,.4)';a.fillRect(-cell*.3,-px*.66,cell*.18,px*.05)
+    a.restore()
+    if('UNR'.includes(c)){a.fillStyle='#aab3bd';a.strokeStyle='#07050d';a.lineWidth=5      // a pipe clamp at the cap line
+      a.fillRect(cx-cell*.3,base-px*.74,cell*.6,px*.05);a.strokeRect(cx-cell*.3,base-px*.74,cell*.6,px*.05)}
+  })
+}
+function gunkStrip(a,cw,ch){
+  a.fillStyle='#07050d';a.beginPath();a.roundRect?a.roundRect(0,0,cw,ch,ch*.2):a.rect(0,0,cw,ch);a.fill()
+  a.fillStyle='#e8e2cc';a.fillRect(ch*.1,ch*.12,cw-ch*.2,ch*.76)
+  a.fillStyle='#ffd51a';a.beginPath();a.moveTo(ch*.5,ch*.2);a.lineTo(ch*.85,ch*.8);a.lineTo(ch*.15,ch*.8);a.closePath();a.fill()
+  a.fillStyle='#07050d';a.font=`900 ${ch*.5}px ${FONT2}`;a.textAlign='center';a.textBaseline='middle';a.fillText('!',ch*.5,ch*.58)
+  a.fillText('EXPERIMENTAL KIT',cw*.5,ch*.46,cw*.56)
+  a.fillStyle='#ff7a1a';a.fillRect(cw*.8,ch*.2,cw*.1,ch*.6);a.fillStyle='#07050d';a.fillText('01',cw*.85,ch*.5,cw*.08)
+  for(let i=0;i<22;i++){a.fillStyle=i%2?'#07050d':'#ff7a1a';a.fillRect(cw*.2+i*cw*.027,ch*.7,cw*.0135,ch*.14)}
+}
+function gunkHead(a,cw,ch){
+  gunkWord(a,cw,ch*.78)
+  a.save();a.translate(cw*.22,ch*.78);gunkStrip(a,cw*.56,ch*.2);a.restore()
+}
+
 export default function build(){
   const {put,group}=ctx
   const G=group('goo0')
@@ -286,5 +440,239 @@ export default function build(){
     const [X,,Z]=L(cx,0,8.75)
     for(const s of [-1,1])put('box',X+s*.63,.43,Z,.025,.02,13.0,0x2fd0c0,0,0,0,true)
     group('goo0')
+  }
+  // ======================================================================================================
+  // goo2 seat, Products #158-176 (new verdicts). Rough blocking, same 'goo0' group.
+  //   #158-159 Black Lagoon tin (look kept, radio retired): entrance pocket of the Sluice, beside the Nightsilk header.
+  //   #160 Blue Basin: Agate Lagoon (S7), east side, beside the S7/I island (home of its stock).
+  //   #169-170 Foam blaster (F badge only): exit pocket on the Sluice east wall.
+  //   #171-174 Gunkworks: west outfall room of the Sluice, facing the Mondomold island (art-curio.mjs).
+  //   #175-176 Mondomold spiral press retired (removed in art-curio.mjs).
+  // ======================================================================================================
+  {
+    group('goo0')
+    const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
+    const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
+    const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+    // frame(cx,fy,cz,th): local u runs along (-sin th, cos th), local v runs out of the front along (cos th, sin th), h is up.
+    function frame(cx,fy,cz,th,k=1){            // k scales the whole local space (positions and sizes)
+      const ry=th+PI/2,tx=-sin(th),tz=cos(th),nx=cos(th),nz=sin(th)
+      const at=(u,h,v)=>[cx+(u*tx+v*nx)*k,fy+h*k,cz+(u*tz+v*nz)*k]
+      const part=(kd,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
+        const [X,Y,Z]=at(u,h,v)
+        if(!roll&&!tilt)put(kd,X,Y,Z,w*k,hh*k,d*k,c,0,ry,0,lit)
+        else put(kd,X,Y,Z,w*k,hh*k,d*k,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+      }
+      const box=(u,h,v,w,hh,d,c,roll=0,lit=false)=>part('box',u,h,v,w,hh,d,c,roll,0,lit)
+      const ball=(u,h,v,w,hh,d,c,lit=false,kind='seed',roll=0)=>part(kind,u,h,v,w,hh,d,c,roll,0,lit)
+      const disc=(u,h,v,r,t,c,lit=false)=>part('post',u,h,v,r,t,r,c,0,PI/2,lit)            // round plate facing out of the front
+      const col=(u,h0,v,r,len,c,lit=false)=>part('post',u,h0+len/2,v,r,len,r,c,0,0,lit)      // upright cylinder, h0 is its foot
+      const tube=(pts,r,c)=>ctx.tube(pts.map(p=>at(...p)),r*k,c,false,true)
+      // a flat canvas plate; flip faces the back of the frame
+      const plate=(key,cw,ch,draw,u,h,v,w,hh,flip=false)=>{
+        const [X,Y,Z]=at(u,h,v),o=new T.Mesh(new T.PlaneGeometry(w*k,hh*k),plateMat(key,cw,ch,draw))
+        o.position.copy(V(X,Y,Z));o.rotation.y=ry+(flip?PI:0);G.add(o);return o
+      }
+      // a glossy mesh in frame coordinates; ql is an optional local rotation
+      const mesh=(geo,mat,u,h,v,sx,sy,sz,ql)=>{
+        const [X,Y,Z]=at(u,h,v),m=new T.Mesh(geo,mat);m.position.copy(V(X,Y,Z));m.scale.set(sx*k,sy*k,sz*k)
+        m.quaternion.copy(qy(ry));if(ql)m.quaternion.multiply(ql);G.add(m);return m
+      }
+      return {at,part,box,ball,disc,col,tube,plate,mesh,ry,k}
+    }
+    const torusG=new T.TorusGeometry(1,.06,10,40)
+    const flatQ=qx(PI/2)                                                              // lies a torus flat (axis up)
+    const domeM=new T.MeshStandardMaterial({color:0xe8f6fa,transparent:true,opacity:.16,roughness:.04,envMap:env,envMapIntensity:1.3,depthWrite:false,side:T.DoubleSide})
+    const coverM=new T.MeshStandardMaterial({color:0xcfe8ff,transparent:true,opacity:.1,roughness:.1,envMap:env,envMapIntensity:.25,depthWrite:false})
+    const lidM=std(0xaab3bd,{roughness:.25,metalness:.9,envMapIntensity:1.1})
+    const rr=rng(158)
+
+    // ====================================================================================================
+    // #158-159 BLACK LAGOON tin. Keep the #158 logo LOOK, retire the radio treatment (#159). The case has a clear dome so the black
+    // goo shows, and the goo is faintly aware: an eye-like swirl on the crown, one tendril reaching for the glass, faint glints.
+    // Tied to the Nightsilk channel: it stands at the trough head, beside the NIGHTSILK header, and is poured from the same goo.
+    // Plan: plinth x -29.16..-28.24, z 19.32..20.24; walk to the trough curb (x -30.4) is 1.24 m; wall slip-cover disc at x -28.22.
+    // ====================================================================================================
+    {
+      const f=frame(-28.7,0,19.78,PI,1.15)       // front faces west, toward the entrance; u runs south; the whole tin is 1.15 scale
+      const kk=f.k
+      f.box(0,.3,0,.8,.6,.8,'#0b1118')
+      f.box(0,.62,0,.86,.04,.86,'#8fa2ad')
+      f.box(0,.075,.402,.62,.03,.01,'#2fd0c0',0,true)                                  // teal edge, same as the Nightsilk curb
+      ctx.sign('NIGHTSILK TIN',-29.173,.33*kk,19.78,.62*kk,.17*kk,'#05070c',-PI/2,'#dff7f5')
+      // tin: matte black ribbed body, chrome rim, goo, clear dome
+      f.col(0,.64,0,.42,.17,'#0d1218')
+      f.col(0,.7,0,.427,.014,'#222c36');f.col(0,.75,0,.427,.014,'#222c36')
+      f.mesh(torusG,chromeM,0,.815,0,.42,.42,.42,flatQ)
+      f.mesh(cyl,gooM,0,.795,0,.4,.02,.4)
+      f.mesh(sph,gooM,0,.79,0,.34,.17,.34)
+      f.mesh(sph,gooM,-.2,.8,-.1,.15,.09,.15)
+      f.mesh(sph,gooM,.18,.8,.2,.13,.08,.13)
+      // the eye: a teal iris ring and a chrome pupil in a swirl, two chrome lids; no more than a hint
+      f.mesh(torusG,chromeM,0,.968,0,.1,.1,.1,flatQ)
+      f.part('band',0,.972,0,.115,.115,.115,'#35e8d4',0,PI/2,true)
+      f.mesh(sph,chromeM,0,.968,0,.04,.018,.04)
+      for(const [r,a0,arc] of [[.17,.2,2.4],[.17,PI+.2,2.4],[.24,1.6,2.0],[.3,4.2,1.8]])
+        f.mesh(new T.TorusGeometry(r,.014,6,28,arc),chromeM,0,.935-.04*(r-.17),0,1,1,1,flatQ.clone().multiply(qz(a0)))
+      put('seed',...f.at(.015,.98,.02),.014*kk,.008*kk,.014*kk,'#ffffff',0,0,0,true)             // the glint in the pupil
+      // the tendril: grows from the mound and reaches for the glass, towards whoever walks in
+      {
+        ooze([[.12,.84,.14],[.16,.92,.2],[.2,.99,.27],[.21,1.04,.33]].map(p=>f.at(...p)),.05*kk,.022*kk,gooM,20)
+        const [X,Y,Z]=f.at(.21,1.045,.345);M(sph,gooM,X,Y,Z,.032*kk,.04*kk,.032*kk)
+        const [X2,Y2,Z2]=f.at(.2,1.0,.36);M(sph,gooM,X2,Y2-.02*kk,Z2,.012*kk,.02*kk,.012*kk)           // a bead let go
+      }
+      // faint glints on the surface: teal and pink specks only
+      for(let i=0;i<9;i++){
+        const a=rr()*PI*2,r=.07+.25*rr(),y=.79+.17*Math.sqrt(Math.max(0,1-(r/.34)**2))+.006
+        put('seed',...f.at(cos(a)*r,y,sin(a)*r),.011*kk,.006*kk,.011*kk,i%3?'#46e8d6':'#ff5aa8',0,0,0,true)
+      }
+      glint(...f.at(-.1,.953,-.16),.12*kk,.012*kk,.02*kk,CHROME,0,.3)
+      // clear dome on a chrome collar
+      f.mesh(dome,domeM,0,.82,0,.41,.3,.41)
+      f.mesh(torusG,lidM,0,.82,0,.415,.415,.415,flatQ)
+      // slip cover: the printed lid stands on the wall behind, lettering facing the entrance (#158 look)
+      {
+        const x=-28.225,y=2.0,z=19.78
+        put('post',x+.035,y,z,.67,.05,.67,'#0b0e13',0,0,PI/2)
+        const lid=new T.Mesh(new T.CircleGeometry(.64,56),plateMat('tinlid',1024,1024,tinLid))
+        lid.position.copy(V(x,y,z));lid.rotation.y=-PI/2;G.add(lid)
+        const rim=new T.Mesh(new T.TorusGeometry(.66,.026,8,56),chromeM);rim.position.copy(V(x-.005,y,z));rim.rotation.y=-PI/2;G.add(rim)
+      }
+    }
+
+    // ====================================================================================================
+    // #160 BLUE BASIN pocket tide puzzle: keep the pack, minor refinement. A hero box on a plinth on the east side of Agate Lagoon
+    // (S7), by the S7/I island that holds its stock. Plan: x -27.53..-26.6, z 47.95..49.65, back to the east wall.
+    // Refinements: a clear cover over the window, a tide-gauge scale along the frame, a stronger token and a brighter water
+    // floor. The two orange corner tiles, the stepped walls and the white goal pocket are kept.
+    // ====================================================================================================
+    {
+      const f=frame(-27.05,0,48.8,PI)           // front faces west; u runs south
+      const NAVY='#1d3a6b',CREAM='#e8dfc8',ORANGE='#e8622c',WATER='#1aa8e0'
+      f.box(0,.28,0,1.7,.56,.95,'#16315a')
+      f.box(0,.575,0,1.74,.04,.99,'#e7dfcb')
+      f.box(0,1.62,-.43,1.7,2.1,.06,'#10264a')                                        // backboard, h .57..2.67
+      f.plate('bbhead',1700,430,basinHead,0,2.2,-.395,1.55,.39)
+      // the box: opening 1.22 x .58 centred at h 1.26; the bottom panel carries the printed lettering and tilt icon
+      const BV=-.33
+      f.box(0,.7775,BV,1.5,.385,.1,NAVY);f.plate('bbfront',1500,385,basinFront,0,.7775,BV+.052,1.5,.385)   // box front, h .585..1.585
+      f.box(0,1.5675,BV,1.5,.035,.1,NAVY)
+      f.box(-.68,1.26,BV,.14,.58,.1,NAVY);f.box(.68,1.26,BV,.14,.58,.1,NAVY)
+      f.box(0,1.26,BV-.04,1.22,.58,.02,'#060b16')                                     // the dark cut-out behind the window
+      // cream stadium frame and the water floor
+      const FV=BV+.012
+      f.box(0,1.26,FV,.62,.5,.03,CREAM);for(const s of [-1,1])f.disc(s*.31,1.26,FV,.25,.03,CREAM)
+      f.box(0,1.26,FV+.014,.62,.4,.02,WATER);for(const s of [-1,1])f.disc(s*.31,1.26,FV+.014,.2,.02,WATER)
+      const wr=rng(160)                                                              // lighter caustic strokes on the water
+      for(let i=0;i<22;i++)f.box((wr()-.5)*.92,1.26+(wr()-.5)*.34,FV+.026,.05+.07*wr(),.006,.004,'#8fe0ff',wr()*PI)
+      // stepped walls: [u, hangs from top or stands on the bottom, length, step side]
+      for(const [u,from,len,side] of [[-.2,'top',.2,1],[.02,'bot',.22,-1],[.22,'top',.2,1],[.24,'bot',.12,-1],[-.4,'bot',.14,1]]){
+        const hTop=1.26+.2,hBot=1.26-.2,top=from==='top'
+        f.box(u,top?hTop-len/2:hBot+len/2,FV+.04,.034,len,.06,CREAM)
+        const end=top?hTop-len:hBot+len
+        for(let k=0;k<3;k++)f.box(u+side*(k+1)*.026,end+(top?1:-1)*(k*.03+.015),FV+.04,.022,.03,.06,CREAM)
+      }
+      // left ramp (pale, ridged) and the right goal pocket with its white diamond
+      f.box(-.46,1.26,FV+.016,.2,.38,.02,'#d5dcd8');for(let k=0;k<4;k++)f.box(-.54+k*.05,1.26,FV+.03,.012,.36,.012,CREAM)
+      f.box(.46,1.26,FV+.016,.2,.38,.02,'#dfe3df');f.box(.47,1.26,FV+.03,.07,.07,.012,'#f7f4ea',PI/4);f.box(.47,1.26,FV+.036,.04,.04,.01,'#97a4a8',PI/4)
+      // orange corner tiles outside the frame, and the token in the water (stronger than in the print)
+      for(const h of [1.26+.23,1.26-.23])f.box(-.57,h,FV+.03,.07,.07,.025,ORANGE,PI/4)
+      f.box(-.04,1.31,FV+.05,.075,.075,.03,'#f5f1e4',PI/4);f.box(-.04,1.31,FV+.062,.055,.055,.03,ORANGE,PI/4)
+      // tide gauge: tick marks along the top of the frame, longer every fifth
+      for(let k=-8;k<=8;k++)f.box(k*.06,1.26+.262,FV+.02,.006,k%5?.016:.03,.008,'#1d3a6b')
+      f.mesh(cube,coverM,0,1.26,FV+.07,1.2,.58,.006)                                   // clear cover
+      for(const s of [-1,1])f.box(s*.7,.62,.05,.06,.1,.5,'#16315a')                  // easel feet
+    }
+
+    // ====================================================================================================
+    // #169-170 FOAM BLASTER. A toy foam blaster in the Goo Sluice exit pocket on the east wall. The visual reference is the rising foam
+    // from #169: a thin stream that puffs and swells up a steel channel. Only the F badge is cropped from #170 (redrawn; the wordmark,
+    // the sprayer scene, the web page and the person are set aside). Plan: plinth x -28.98..-28.18, z 38.75..39.55; foam to y 2.15.
+    // ====================================================================================================
+    {
+      const f=frame(-28.58,0,39.15,PI)          // front faces west
+      const STEEL='#8d98a4',OR='#ff6a1a',FOAM='#f6e7a0',FOAM2='#fff3c0'
+      f.box(0,.25,0,.8,.5,.8,'#2a323c');f.box(0,.52,0,.84,.04,.84,'#8e99a5')
+      f.box(0,.3,.402,.7,.06,.01,OR)
+      ctx.sign('FOAM BLASTER',-28.99,.2,39.15,.62,.16,'#10151c',-PI/2,'#ff9a50')
+      // the gun lies along the front-back axis with its nozzle turned up under the channel
+      f.box(0,.72,.02,.24,.26,.5,STEEL);f.box(0,.86,.02,.12,.03,.46,OR)
+      f.part('box',0,.58,.17,.1,.26,.1,OR,0,.35)
+      f.box(0,.77,.3,.12,.12,.12,'#3b4652')
+      f.col(0,.8,-.22,.055,.17,'#3b4652')
+      f.box(0,.97,-.22,.2,.07,.2,OR);put('seed',...f.at(0,1.01,-.22),.04,.015,.04,'#ffb060',0,0,0,true)
+      f.tube([[0,.72,.28],[.18,.68,.4],[.32,.56,.36],[.34,.53,.2]],.025,'#1c232b')   // feed hose
+      // the channel: steel back plate, two rails with lips, a top cap
+      f.box(0,1.58,-.36,.5,1.24,.03,'#7f8a96')
+      for(const s of [-1,1]){f.box(s*.24,1.58,-.22,.045,1.24,.3,'#98a3ae');f.box(s*.215,1.58,-.07,.05,1.24,.025,'#aab4bf')}
+      f.box(0,2.2,-.22,.56,.04,.34,'#98a3ae');f.box(0,2.235,-.22,.4,.03,.2,OR)
+      // the foam: a thin stream from the nozzle, then lumps that swell and fold as they rise
+      const fr=rng(169)
+      for(let k=0;k<7;k++)f.ball(0,1.02+k*.045,-.22,.014+.002*k,.03,.014+.002*k,FOAM)
+      for(let k=0;k<34;k++){
+        const t=k/33,h=1.3+t*.76,r=.03+.155*Math.pow(t,.7),u=.05*sin(k*1.9)*t
+        f.ball(u,h,-.22+.01*sin(k),r,r*.9,r*.75,k%3?FOAM:FOAM2)
+        if(k%2)f.ball(u+(fr()-.5)*.2*t,h+(fr()-.5)*.1,-.22+(fr()-.5)*.06,r*.62,r*.58,r*.5,FOAM2)
+      }
+      for(let i=0;i<16;i++){const a=fr()*PI*2,d=.12+.28*fr(),r=.025+.03*fr();f.ball(cos(a)*d*.9,.54+r,sin(a)*d*.9,r,r,r,i%2?FOAM:FOAM2)}   // spilled beads
+      // the badge on the east wall, above the column
+      const bd=new T.Mesh(new T.PlaneGeometry(.66,.78),plateMat('fbadge',512,600,fBadge));bd.position.copy(V(-28.19,2.78,39.15));bd.rotation.y=-PI/2;G.add(bd)
+    }
+
+    // ====================================================================================================
+    // #171-174 GUNKWORKS. Keep the little gunk creature (#171), redesign its packaging, refine the logo (#173); #172 retired, #174 is a
+    // reference only. New pack: a purple lab crate with a bubble window, a hazard-stripe band, a carry handle and the refined logo.
+    // The creature stands beside it at 1.3 scale, piped to a lime beaker. West outfall room: bench x -36.5..-35.0, z 36.85..39.35, the
+    // front faces west (towards Mondomold, 1.24 m aisle); a two-faced logo header on the back faces the walk.
+    // ====================================================================================================
+    {
+      const f=frame(-35.75,0,38.1,PI)           // front faces west; u runs south
+      const LIME='#8cf01f',PURP='#3b1d6e'
+      f.box(0,.38,0,2.5,.76,1.4,'#2f1a55');f.box(0,.78,0,2.54,.04,1.44,'#5b3596')
+      f.box(0,.7,.722,2.5,.05,.02,'#9bff2a',0,true)
+      f.box(0,1.76,-.74,2.5,2.0,.06,'#1c0f33')                                       // back panel, h .76..2.76
+      f.plate('gunkhead',1600,660,gunkHead,0,2.14,-.705,2.1,.87)
+      f.plate('gunkhead',1600,660,gunkHead,0,2.14,-.775,2.1,.87,true)
+      f.tube([[-1.2,2.7,-.7],[-.4,2.74,-.7],[.4,2.74,-.7],[1.2,2.7,-.7]],.045,'#ff7a1a')
+      for(const s of [-1,1]){f.disc(s*1.12,2.3,-.7,.11,.03,'#d8d2b0');f.disc(s*1.12,2.3,-.68,.12,.02,'#6b7480')}
+      // the crate: purple body, steel studs, hazard band, bubble window, logo band, handle
+      const CV=0,CU=-.45
+      f.box(CU,1.21,CV,1.0,.86,.6,PURP);f.box(CU,1.67,CV,1.04,.06,.64,'#2a1450')
+      for(const su of [-1,1])for(const sh of [.82,1.6])f.box(CU+su*.5,sh,CV+.3,.07,.07,.07,'#9aa5b0')
+      for(let k=0;k<14;k++)f.box(CU-.455+k*.07,.86,CV+.303,.035,.07,.01,k%2?'#ff7a1a':'#150a22')
+      f.plate('gunkword',1600,440,gunkWord,CU,1.5,CV+.304,.94,.26)
+      f.plate('gunkstrip',1000,150,gunkStrip,CU,.96,CV+.304,.7,.1)
+      f.disc(CU,1.14,CV+.304,.22,.012,'#150a22')
+      f.disc(CU,1.14,CV+.31,.19,.012,'#2b6d12',true)
+      f.mesh(dome,domeM,CU,1.14,CV+.31,.21,.21,.2,qx(PI/2))
+      f.mesh(torusG,lidM,CU,1.14,CV+.312,.215,.215,.215)
+      f.tube([[CU-.45,1.71,0],[CU-.38,1.84,0],[CU-.2,1.9,0],[CU-.02,1.84,0],[CU+.05,1.71,0]],.034,'#ff7a1a')
+      for(const [du,len] of [[-.47,.1],[.46,.13]])f.ball(CU+du,1.62-len*.7,CV+.31,.03,len,.025,LIME)
+      // the gunk creature (#171 kept): an alien blob, olive and mottled with a pink belly, teal crown plates, sleepy eyes, tongue out
+      const creature=(u,h0,v,s)=>{
+        const B=(du,dh,dv,w,hh,d,c,lit=false)=>f.ball(u+du*s,h0+dh*s,v+dv*s,w*s,hh*s,d*s,c,lit)
+        B(0,.24,0,.3,.24,.27,'#c7ad45');B(0,.19,.12,.25,.19,.17,'#ee8c93')
+        for(const [du,dv,r] of [[-.1,0,.09],[.1,.02,.09],[0,.07,.08],[0,-.08,.09],[-.17,-.04,.065],[.17,-.03,.065]])B(du,.45,dv,r,r*.5,r,'#57c8a8')
+        B(-.29,.3,0,.07,.07,.07,'#57c8a8');B(.29,.3,0,.07,.07,.07,'#57c8a8')
+        for(const sd of [-1,1]){
+          B(sd*.15,.2,.2,.095,.085,.08,'#f2959d')
+          B(sd*.1,.33,.225,.052,.052,.03,'#e9efc0');B(sd*.1,.332,.248,.012,.04,.01,'#2a1830')
+          B(sd*.1,.362,.232,.06,.03,.04,'#a08e32')
+          B(sd*.15,.04,.12,.065,.04,.07,'#e98a90');B(sd*.15,.04,-.1,.065,.04,.07,'#e98a90')
+        }
+        for(let k=-3;k<=3;k++)B(k*.03,.14+.016*(k*k/9),.3,.019,.014,.012,'#5a1c34')
+        B(.03,.11,.31,.032,.012,.05,'#ff6f9a');B(.03,.108,.36,.026,.014,.026,'#ff6f9a')
+        for(const [du,dh,dv] of [[-.2,.3,.1],[.18,.32,.08],[-.1,.38,-.1],[.1,.15,-.2],[-.22,.18,-.1],[.2,.2,-.12],[0,.36,.12],[-.05,.1,-.25]])B(du,dh,dv,.028,.016,.028,'#9c8a30')
+        B(.29,.22,0,.045,.04,.04,'#8d98a4')                                              // side port
+      }
+      creature(.5,.8,0,1.3)
+      creature(CU,.97,.4,.4)                    // a small one in the bubble window
+      // piped to a lime beaker with a purple spatula
+      f.tube([[.9,1.08,0],[1.0,1.12,0],[1.06,1.1,0],[1.06,1.0,0]],.03,'#cfe8e8')
+      f.col(1.06,.8,0,.13,.22,'#7ed321');f.ball(1.06,1.0,0,.115,.03,.115,'#b6ff3a')
+      f.part('box',1.12,1.1,.04,.03,.3,.012,'#9a6bd8',0,.3)
+      f.box(-1.12,.805,.35,.26,.02,.38,'#201030');f.box(-1.12,.818,.35,.2,.004,.06,LIME)    // the lab guide
+      for(const [u,h,r] of [[.2,.82,.04],[.75,.815,.05],[-1.0,.81,.035]])f.ball(u,h,.5,r,r*.3,r,LIME)  // gunk puddles on the bench
+    }
   }
 }
