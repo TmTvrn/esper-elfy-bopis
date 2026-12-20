@@ -60,7 +60,7 @@ def save(data):
 
 # Only an existing inventory key can move. Keep identifying keys and parent links.
 MOVES = {
-    'S4': ('Stencil takeaway at the preview kiosk. Vinyl editions remain upstairs.', 'tide-stencil'),
+    'S4': ('Stencil takeaway at the preview kiosk. Figure editions remain upstairs.', 'tide-stencil'),
     'SD': ('Extract and sort four specimens at Fossil Dig.',
            'geode-gazestone geode-quakebelly geode-corona geode-sulkstone'),
     'G1': ('Paint and fold-out booth at the kit bench.',
@@ -80,6 +80,11 @@ GROW = {'A1/W':'fashion', 'G1/W':'mecha', 'L5/I':'figures', 'L6/I':'collector'}
 NUMS = 'facings behind reserve capacity_units'.split()
 POST = {'04':'10','05':'16','14':'17','15':'18'}
 POST.update({v:k for k,v in POST.items()})
+
+# Room names changed after the Round 2 catalogue was frozen (applied/rooms.md).
+# IDs, keys and fixture paths stay the same. Only display names and the current
+# rationale text are renamed. The frozen round2_* columns keep the old words.
+RENAMES = {'Vinyl Vault': 'Figure Vault', 'Vinyl Keys': 'Figure Nook'}
 
 def dimensions(s):
     return tuple(map(float, s.split('x')))
@@ -392,9 +397,44 @@ def compile_plan():
         if r['source']=='stock' and r['width_vs_240']!='-':
             width = dimensions(r['whd_mm'])[0]
             r['width_vs_240']='over' if width>240 else 'at' if width==240 else 'under'
+    rename_rooms(rows)
+    apply_decisions(rows)
     reserve(records)
     verify(rows,runs)
     return rows,data
+
+def rename_rooms(rows):
+    for r in rows:
+        for field in ('name','rationale'):
+            for old,new in RENAMES.items():
+                r[field] = r[field].replace(old,new)
+
+def decisions():
+    """Rows of art-room-decisions.tsv, without its leading # comment lines."""
+    with (HERE/'art-room-decisions.tsv').open(encoding='utf8',newline='') as f:
+        lines = [l for l in f if not l.startswith('#')]
+    return list(csv.DictReader(lines,delimiter='\t'))
+
+def apply_decisions(rows):
+    """Art Room verdicts (retire, art status, Pantry Row, burger, SipZip tags).
+
+    Data lives in art-room-decisions.tsv. Provenance is in
+    coordination/art-room/applied/ledger.tsv and applied/schedule.md. Only
+    disposition, art_status and a rationale note are touched; zone, fixture and
+    geometry columns never change here, so plan.py and stock.json are unaffected.
+    """
+    index = {(r['source'],r['key']):r for r in rows}
+    seen = set()
+    for d in decisions():
+        k = d['source'],d['key']
+        assert k in index and k not in seen, k
+        seen.add(k)
+        r = index[k]
+        assert r['name']==d['name'] and r['disposition']==d['expect_disposition'], k
+        r['disposition'] = d['disposition']
+        r['art_status'] = d['art_status']
+        if d['rationale_note']:
+            r['rationale'] += ' '+d['rationale_note']
 
 def reserve(records):
     # Ten 5 m bays, three tiers per bay. Store one ID deep in each lane.
@@ -436,7 +476,7 @@ def verify(rows,runs):
     assert sum(r['capacity_units'] for r in records)==690
     assert {r['new_zone'] for r in records}=={f.split('/')[0] for f in runs}
     assert all(r['fixture'] in runs for r in records)
-    assert Counter(r['disposition'] for r in records)=={'claim':11,'shelf':168,'menu':25}
+    assert Counter(r['disposition'] for r in records)=={'claim':11,'shelf':152,'menu':25,'retire':16}
     assert sum(r['disposition']=='square portrait' for r in rows)==410
     assert sum(r['disposition']=='linked' for r in rows)==13
     assert Counter(r['art_status'] for r in rows if r['source']=='research')=={

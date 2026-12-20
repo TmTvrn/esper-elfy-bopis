@@ -1,0 +1,163 @@
+# Art Room decisions that merch.py applies to the compiled schedule (apply_decisions).
+# Verdict source: coordination/art-room/applied/ledger.tsv. Row-by-row history: applied/schedule-applied.tsv and applied/schedule.md.
+# Columns: source key name expect_disposition disposition art_status rationale_note
+# expect_disposition and name are checked so a stale row fails loudly. rationale_note is appended to the generated rationale.
+# Never put zone, fixture or geometry here: those belong to plan.py and the plan seat.
+source	key	name	expect_disposition	disposition	art_status	rationale_note
+stock	cookies	Quantum Cookies	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	ribbons	Licoria	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	rings	Void Snacks · Rings	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	solar	Solarchew	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	crisps	Chromabyte	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	wedges	Void Snacks · Wedges	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	mints	Mintkind	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	moons	Void Snacks · Crescents	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	petals	Sunpogo · Petals	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	coil	Sunpogo · Coil	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	stars	Sunpogo · Stars	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-wave-0	Tideglass Still	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-wave-1	Tideglass Ripple	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-wave-2	Tideglass Surge	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-can	Sporesip Sun	shelf	retire	retired · Products #67-68 (Sporesip can; vials replace it) · Pantry Row (pending plan seat)	[Art Room: retired, Products #67-68 (Sporesip can; vials replace it). Floor columns unchanged until the plan seat removes the face.] [Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-sip-0	Sporesip Blush	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-sip-1	Sporesip Dusk	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-sip-2	Sporesip Zest	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-sip-3	Sporesip Flare	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-sip-4	Sporesip Leaf	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-bloom-0	Bloom Tonic Bud	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-bloom-1	Bloom Tonic Blush	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-cap-0	Cap Fizz Honey	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-cap-1	Cap Fizz Spice	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-milk-0	Prismmilk Cascade	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-milk-1	Prismmilk Twilight	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-milk-2	Prismmilk Sunspark	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-milk-3	Prismmilk Gleam	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-corn	Star Popcorn	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-sun	Sunspill	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-curl	Curlcrop	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-puff	Chimepuff	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-zoom	Zoomchews	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-braid	Sunbraid	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-truffle	Sweet Mycelia	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	express-spark	Sparktwist	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-prismelt	Prismelt	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	car-ghost	Ghost Cream	shelf	shelf	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	sip-blue	Cobalt Straw	shelf	shelf	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	[Art Room: SipZip water bottle: A4 trail wall + Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	sip-pink	Fuchsia Sip	shelf	shelf	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	[Art Room: SipZip water bottle: A4 trail wall + Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	sip-lime	Lime Loop	shelf	shelf	SipZip water bottle: A4 trail wall + Pantry Row (pending plan seat)	[Art Room: SipZip water bottle: A4 trail wall + Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	loop-hauler	Loop Hauler	shelf	retire	retired · Studio #132, Vehicles #53-54	[Art Room: retired, Studio #132, Vehicles #53-54. Floor columns unchanged until the plan seat removes the face.]
+stock	loopwood-cycle	Loopwood Cycle	shelf	retire	retired · Products #132	[Art Room: retired, Products #132. Floor columns unchanged until the plan seat removes the face.]
+stock	gloss-garage	Glide Shells	shelf	retire	retired · Studio #144, Vehicles #22 (Glide Shells)	[Art Room: retired, Studio #144, Vehicles #22 (Glide Shells). Floor columns unchanged until the plan seat removes the face.]
+stock	relax-ripple	Stillgrove Ripple	shelf	retire	retired · Studio #55 (name match)	[Art Room: retired, Studio #55 (name match). Floor columns unchanged until the plan seat removes the face.]
+stock	juanitos-furrow	Furrow	shelf	retire	retired · Studio #53, Products #115	[Art Room: retired, Studio #53, Products #115. Floor columns unchanged until the plan seat removes the face.]
+stock	neat-and-green-flock-roller	Flock Roller	shelf	retire	retired · Studio #59	[Art Room: retired, Studio #59. Floor columns unchanged until the plan seat removes the face.]
+stock	tulip-turbo-seed-race	Bloom Turbo	shelf	retire	retired · Studio #35, Vehicles #24 (Bloom Turbo)	[Art Room: retired, Studio #35, Vehicles #24 (Bloom Turbo). Floor columns unchanged until the plan seat removes the face.]
+stock	lunar-vine-grove	Lunar Vine • Trellis kit	shelf	retire	retired · Products #117-118	[Art Room: retired, Products #117-118. Floor columns unchanged until the plan seat removes the face.]
+stock	daytide-scent-pair	Daytide • Twin scents	shelf	retire	retired · Studio #42	[Art Room: retired, Studio #42. Floor columns unchanged until the plan seat removes the face.]
+stock	sewer-mermaid-valve-mist	Drainlight	shelf	retire	retired · Studio #47 (Drainlight)	[Art Room: retired, Studio #47 (Drainlight). Floor columns unchanged until the plan seat removes the face.]
+stock	clink-club-chime-bracelet	Clink Club Chime Bracelet	shelf	retire	retired · Studio #125 (name match)	[Art Room: retired, Studio #125 (name match). Floor columns unchanged until the plan seat removes the face.]
+stock	loopie-charm-stand	Loopie Charm Stand	shelf	retire	retired · Studio #38	[Art Room: retired, Studio #38. Floor columns unchanged until the plan seat removes the face.]
+stock	swamp-club	Swamp Club	shelf	retire	retired · Studio #36	[Art Room: retired, Studio #36. Floor columns unchanged until the plan seat removes the face.]
+stock	patchbay	Patchbay	shelf	retire	retired · Studio #111 (name match)	[Art Room: retired, Studio #111 (name match). Floor columns unchanged until the plan seat removes the face.]
+stock	foamline	Foamline	shelf	retire	retired · Studio #82, #134 (name match)	[Art Room: retired, Studio #82, #134 (name match). Floor columns unchanged until the plan seat removes the face.]
+stock	melt-cloud	Melt Cup Cloud	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	melt-vanilla	Melt Cup Vanilla	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	melt-berry	Melt Cup Berry	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	ring-mint	Ring Cup Mint	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	ring-cobalt	Ring Cup Cobalt	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	ring-pearl	Ring Cup Pearl	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	night-nutricoven-embercup	Embercup Cocoa	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	night-wildcell-brightseed	Brightseed Drops	menu	menu	Pantry Row hold (pending plan seat)	[Art Room: Pantry Row hold; zone and fixture unchanged until the plan seat applies the move.]
+stock	night-moonmilk-night-shakes	Moonmilk Night Shake	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	night-icespore-nectar	Icespore Slush	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	night-petalfast-kiosk	Petalwhip Mousse	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-bluebellion	Bluebellion Night Jam	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-bluebellion-sugar	Bluebellion Storm Sugar	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-rootkind	Rootkind Curl Dip	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-fireroot	Fireroot Fire Ribbons	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-citralore	Citralore Loop Peel	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	spoon-sap-soil	Sapstone Amber Steep	menu	menu	Pantry Row (pending plan seat)	[Art Room: Pantry Row; zone and fixture unchanged until the plan seat applies the move.]
+stock	riot-house	House Stack	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-double	Crunch Double	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-fries	Twist Fries	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-loaded	Loaded Twists	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-cloud	Cloud Fizz	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-pop	Blue Pop	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-jelly	Jelly Milk	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+stock	riot-heart	Jelly Pudding	menu	menu	burger place (stays at L4)	[Art Room: burger place item, stays at L4.]
+master	chatgpt/curio-bar/03-seed-race.png	Bloom Turbo	design file	retire	retired · Studio #35 Bloom Turbo	
+master	chatgpt/curio-bar/04-swamp-club.png	Swamp Club	design file	retire	retired · Studio #36 Swamp Club	
+master	chatgpt/curio-bar/06-loopie.png	Loopie	design file	retire	retired · Studio #38 Loopie	
+master	chatgpt/curio-cabinet/01-daytide.png	Daytide	design file	retire	retired · Studio #42 Daytide	
+master	chatgpt/curio-cabinet/06-valve-mist.png	Drainlight	design file	retire	retired · Studio #47 Drainlight	
+master	chatgpt/plant-toys/01-furrow.png	Furrow	design file	retire	retired · Studio #53 Furrow	
+master	chatgpt/plant-toys/03-ripple.png	Ripple	design file	retire	retired · Studio #55 Ripple	
+master	chatgpt/plant-toys/07-flock-roller.png	Flock Roller	design file	retire	retired · Studio #59 Flock Roller	
+master	chatgpt/plant-toys/08-field-cart.png	Field Cart	design file	retire	retired · Studio #60 Field Cart	
+master	chatgpt/tasting-toys/02-bluebellion.png	Bluebellion	design file	retire	retired · Studio #70 Bluebellion	
+master	chatgpt/tasting-toys/03-citralore.png	Citralore	design file	retire	retired · Studio #71 Citralore	
+master	chatgpt/tasting-toys/04-fireroot.png	Fireroot	design file	retire	retired · Studio #72 Fireroot	
+master	chatgpt/tasting-toys/05-rootkind.png	Rootkind	design file	retire	retired · Studio #73 Rootkind	
+master	chatgpt/under-the-lens/07-fuzzy-theory-orange-blue-flock.png	Fuzzy Theory Orange Blue Flock	design file	retire	retired · Studio #81 Fuzzy Theory Orange Blue Flock	
+master	chatgpt/under-the-lens/08-foamline-packed-beads.png	Foamline Packed Beads	design file	retire	retired · Studio #82 Foamline Packed Beads	
+master	chatgpt/under-the-lens/10-melt-house-red-lacquer.png	Melt House Red Lacquer	design file	retire	retired · Studio #84 Melt House Red Lacquer	
+master	chatgpt/utility-toys/02-brightseed.png	Brightseed	design file	retire	retired · Studio #87 Brightseed	
+master	nb3/market/05-chromabyte-tricolor.png	Chromabyte Tricolor	design file	retire	retired · Studio #98 Chromabyte Tricolor	
+master	nb3/market/06-chromabyte-arcade.jpg	Chromabyte Arcade	design file	retire	retired · Studio #99 Chromabyte Arcade	
+master	nb3/market/10-quantum-fugitive.jpg	Quantum Fugitive	design file	retire	retired · Studio #103 Quantum Fugitive	
+master	nb3/market/11-prismmilk-flight.png	Prismmilk Flight	design file	retire	retired · Studio #104 Prismmilk Flight	
+master	nb3/moon-garden/02-aster-duet.jpg	Aster Duet	design file	retire	retired · Studio #108 Aster Duet	
+master	nb3/moon-garden/03-pellune-writes-a-note.jpg	Pellune Writes A Note	design file	retire	retired · Studio #109 Pellune Writes A Note	
+master	nb3/moon-garden/04-night-bloom-orrery.jpg	Night Bloom Orrery	design file	retire	retired · Studio #110 Night Bloom Orrery	
+master	nb3/moon-garden/05-patchbay-synth.jpg	Patchbay Synth	design file	retire	retired · Studio #111 Patchbay Synth	
+master	nb3/moon-garden/06-bend-the-beat.jpg	Bend The Beat	design file	retire	retired · Studio #112 Bend The Beat	
+master	nb3/moon-garden/08-glass-grove.jpg	Glass Grove	design file	retire	retired · Studio #114 Glass Grove	
+master	nb3/moon-garden/10-wildflower-frequency.jpg	Wildflower Frequency	design file	retire	retired · Studio #116 Wildflower Frequency	
+master	nb3/moon-garden/15-garden-eden.jpg	Garden Eden	design file	retire	retired · Studio #121 Garden Eden	
+master	nb3/moon-garden/18-aster-ensemble.jpg	Aster Ensemble	design file	retire	retired · Studio #124 Aster Ensemble	
+master	nb3/moon-garden/19-clink-club.jpg	Clink Club	design file	retire	retired · Studio #125 Clink Club	
+master	nb3/moon-garden/20-two-phases.jpg	Two Phases	design file	retire	retired · Studio #126 Two Phases	
+master	nb3/playsets/05-loop-hauler.jpg	Loop Hauler	design file	retire	retired · Studio #132 Loop Hauler	
+master	nb3/playsets/07-foamline-roll-track.jpg	Foamline Roll Track	design file	retire	retired · Studio #134 Foamline Roll Track	
+master	nb3/playsets/09-turbo-puff.png	Turbo Puff	design file	retire	retired · Studio #136 Turbo Puff	
+master	nb3/playsets/13-cut-and-grade.png	Cut And Grade	design file	retire	retired · Studio #140 Cut And Grade	
+master	nb3/playsets/16-radbug.png	Radbug	design file	retire	retired · Studio #143 Radbug	
+master	nb3/playsets/17-glide-shells.png	Glide Shells	design file	retire	retired · Studio #144 Glide Shells	
+master	nb3/soft-toys/14-fuzzy-theory.png	Fuzzy Theory	design file	retire	retired · Studio #147 Fuzzy Theory	
+master	nb3/soft-toys/16-fuzzy-knot.png	Fuzzy Knot	design file	retire	retired · Studio #149 Fuzzy Knot	
+master	nb3/toy-print/01-mab-stage.jpg	Mab Stage	design file	retire	retired · Studio #1 Mab Stage	
+master	nb3/toy-print/20-cabinet-stage.jpg	Cabinet Stage	design file	retire	retired · Studio #20 Cabinet Stage	
+vendor	gear/clink-club-chime-bracelet	clink club chime bracelet	design file	retire	retired · follows retired stock row clink-club-chime-bracelet	
+vendor	gear/neat-and-green-flock-roller	neat and green flock roller	design file	retire	retired · follows retired stock row neat-and-green-flock-roller	
+vendor	gear/ponderosa-trail-ride	ponderosa trail ride	design file	retire	retired · Products #132 (Loopwood trail cycle)	
+vendor	retail/daytide-scent-pair	daytide scent pair	design file	retire	retired · follows retired stock row daytide-scent-pair	
+vendor	retail/lunar-vine-grove	lunar vine grove	design file	retire	retired · follows retired stock row lunar-vine-grove	
+vendor	retail/sewer-mermaid-valve-mist	sewer mermaid valve mist	design file	retire	retired · follows retired stock row sewer-mermaid-valve-mist	
+vendor	retail/tulip-turbo-seed-race	tulip turbo seed race	design file	retire	retired · follows retired stock row tulip-turbo-seed-race	
+vendor	toys/juanitos-furrow	juanitos furrow	design file	retire	retired · follows retired stock row juanitos-furrow	
+vendor	toys/loopie-charm-stand	loopie charm stand	design file	retire	retired · follows retired stock row loopie-charm-stand	
+vendor	toys/relax-ripple	relax ripple	design file	retire	retired · follows retired stock row relax-ripple	
+pack art	bluebellion/bluebellion-spread.png	bluebellion-spread	design file	retire	retired · Products #5 Bluebellion Spread	
+pack art	chromabyte/chromabyte-pack.png	chromabyte-pack	design file	retire	retired · Products #8 Chromabyte Pack	
+pack art	citralore/citralore-pack.png	citralore-pack	design file	retire	retired · Products #10 Citralore Pack	
+pack art	forest-gut/forest-gut-logo.png	forest-gut-logo	design file	retire	retired · Products #108	
+pack art	hanson/hanson-logo.png	hanson-logo	design file	retire	retired · Products #114	
+pack art	juanitos/juanitos-logo.png	juanitos-logo	design file	retire	retired · Products #116	
+pack art	licoria/licoria-pack.png	licoria-pack	design file	retire	retired · Products #22 Licoria Pack	
+pack art	lunar-vine/lunar-vine-stall.png	lunar-vine-stall	design file	retire	retired · Products #118	
+pack art	mintkind/mintkind-pack.png	mintkind-pack	design file	retire	retired · Products #26 Mintkind Pack	
+pack art	mycobucha/mycobucha-pack.png	mycobucha-pack	design file	retire	retired · Products #32 Mycobucha Pack	
+pack art	petalfast/petalfast-pack.png	petalfast-pack	design file	retire	retired · Products #37 Petalfast Pack	
+pack art	plume-shard/plume-shard-pack.png	plume-shard-pack	design file	retire	retired · Products #41 Plume Shard Pack	
+pack art	ponderosa-bike-works/ponderosa-bike-works-scene.png	ponderosa-bike-works-scene	design file	retire	retired · Products #133	
+pack art	prismmilk/prismmilk-line.png	prismmilk-line	design file	retire	retired · Products #43 Prismmilk Line	
+pack art	rare-candy/rare-candy-jar.png	rare-candy-jar	design file	retire	retired · Products #49 Rare Candy Jar	
+pack art	red-mill/red-mill-logo.png	red-mill-logo	design file	retire	retired · Products #51 Red Mill Logo	
+pack art	red-mill/red-mill-scene.png	red-mill-scene	design file	retire	retired · Products #52 Red Mill Scene	
+pack art	sap-soil/sap-soil-pack.png	sap-soil-pack	design file	retire	retired · Products #56 Sap Soil Pack	
+pack art	secret-menu/secret-menu-logo.png	secret-menu-logo	design file	retire	retired · Products #57 Secret Menu Logo	
+pack art	solarchew/solarchew-pack.png	solarchew-pack	design file	retire	retired · Products #66 Solarchew Pack	
+pack art	spartan/spartan-logo.png	spartan-logo	design file	retire	retired · Products #140	
+pack art	sporesip/sporesip-can.png	sporesip-can	design file	retire	retired · Products #68 Sporesip Can	
+pack art	sporesip/sporesip-flight.png	sporesip-flight	design file	retire	retired · Products #69 Sporesip Flight	
+pack art	virelight/virelight-sign.png	virelight-sign	design file	retire	retired · Products #147	
