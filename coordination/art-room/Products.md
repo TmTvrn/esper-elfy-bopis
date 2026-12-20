@@ -20,3 +20,13 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 14 | [Ghost Cream](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png>) | Astra |  |
 | 15 | [Ghost Cream Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ghost-cream/ghost-cream-pack.png>) | Astra |  |
 | 16 | [Icespore · crushed ice](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/icespore-nectar.png>) | Astra |  |
+| 17 | [Icespore Drop](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/icespore/icespore-drop.png>) | Astra |  |
+| 18 | [Jelly Milk Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-logo.png>) | Astra |  |
+| 19 | [Jelly Milk Scene Cup](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-cup.png>) | Astra |  |
+| 20 | [Jelly Milk Scene Menu](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-menu.png>) | Astra |  |
+| 21 | [Licoria](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/licoria-kiosk.png>) | Astra |  |
+| 22 | [Licoria Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/licoria/licoria-pack.png>) | Astra |  |
+| 23 | [Melt House Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-logo.png>) | Astra |  |
+| 24 | [Melt House Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-scene.png>) | Astra |  |
+| 25 | [Mintkind](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png>) | Astra |  |
+| 26 | [Mintkind Pack](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mintkind/mintkind-pack.png>) | Astra |  |
