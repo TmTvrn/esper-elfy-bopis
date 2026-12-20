@@ -349,6 +349,54 @@ function curlcrop(F,B){
  }
 }
 
+// ---- Rare Candy / Spark Twist (Studio Masters #52, kept; Products #48-49 retired) -------------------------------------
+// Astra's display: a clear jar of translucent red-centred twists under a fluted gold lid with candy-wrapper handles at the
+// sides, a cream-to-coral marbled label band with a flame cross and a candy emblem, a small red triangle where the lid
+// lines up with the flame, and a scalloped red tray with gold trim holding three wrapped sample twists (amber, orange,
+// peach, each with a ruby centre). Built as the west bookend of the snack gondola, mirroring the Curlcrop jar at the east
+// end, on the same plum plinth. Brand name is Spark Twist only; "Rare Candy" stays unused.
+const SPK={gold:'#e8b030',gold2:'#f6d070',red:'#d9482f',ruby:'#d3222a',cream:'#fbe3c4',peach:'#ffb89a',amber:'#ffb52e',orange:'#ff7a2b'}
+function sparkLabel(a,w,h){
+ const g=a.createLinearGradient(0,0,0,h);g.addColorStop(0,'#cfe39a');g.addColorStop(.35,'#fbe3c4');g.addColorStop(.7,'#ffb89a');g.addColorStop(1,'#ff7a5a')
+ a.fillStyle=g;a.fillRect(0,0,w,h)
+ a.strokeStyle='rgba(255,255,255,.5)';a.lineWidth=5
+ for(let k=0;k<4;k++){a.beginPath();for(let x=0;x<=w;x+=8){const y=h*(.2+k*.2)+Math.sin(x/28+k)*7;x?a.lineTo(x,y):a.moveTo(x,y)};a.stroke()}
+ const cx=w/2,cy=h/2
+ a.strokeStyle=SPK.gold;a.lineWidth=3;a.beginPath();a.arc(cx,cy,h*.42,0,tau);a.stroke()
+ // flame cross: flames up and down, candy wings left and right, a ruby disc with an eye mark
+ a.fillStyle=SPK.red
+ for(const sgn of [-1,1]){a.beginPath();a.moveTo(cx-h*.1,cy);a.quadraticCurveTo(cx-h*.14,cy+sgn*h*.25,cx,cy+sgn*h*.42);a.quadraticCurveTo(cx+h*.14,cy+sgn*h*.25,cx+h*.1,cy);a.fill()}
+ a.fillStyle='#e8553a'
+ for(const sgn of [-1,1]){a.beginPath();a.moveTo(cx,cy);a.lineTo(cx+sgn*h*.4,cy-h*.2);a.lineTo(cx+sgn*h*.4,cy+h*.2);a.closePath();a.fill()}
+ a.fillStyle=SPK.ruby;a.beginPath();a.arc(cx,cy,h*.15,0,tau);a.fill()
+ a.strokeStyle=SPK.cream;a.lineWidth=3;a.beginPath();a.moveTo(cx,cy-h*.09);a.lineTo(cx+h*.08,cy+h*.06);a.lineTo(cx-h*.08,cy+h*.06);a.closePath();a.stroke()
+}
+function wrappedTwist(F,x,y,z,c){
+ const {put,ball}=F
+ for(const s of [-1,1]){put('stone',x,y,z+s*.058,.024,.02,.04,c,s*.5,0,0);put('spire',x,y,z+s*.036,.014,.02,.014,c,-s*PI/2,0,0)}
+ ball(x,y,z,.03,.03,.03,SPK.ruby,true)
+}
+function sparkTwist(F,B){
+ const {box,col,put,sign,mesh,plate}=F
+ const r=.17, y0=B+.8, H=.3
+ col(0,B,0,.3,.7,PLUM); col(0,B+.7,0,.32,.035,IVORY); col(0,B+.46,0,.305,.04,TEAL)
+ sign('Spark Twist',-.31,B+.27,0,.4,.11,SPK.red,W,'#fff2dc')
+ col(0,B+.735,0,.3,.03,SPK.red); col(0,B+.765,0,.305,.012,SPK.gold)                       // scalloped tray, gold trim
+ const glass=new T.Mesh(new T.CylinderGeometry(r,r*1.02,H,12,1,true),new T.MeshStandardMaterial({color:'#ffd9cc',transparent:true,opacity:.28,side:T.DoubleSide,flatShading:true,depthWrite:false}))
+ mesh(glass,0,y0+H/2,0)
+ col(0,y0-.006,0,r,.012,'#ffe3d6')
+ for(let i=0;i<13;i++){const a=i*2.4,rr=(i%3)*.04+.02,h=.03+((i*37)%10)/10*.2           // translucent twists with red centres
+  put('stone',cos(a)*rr,y0+h,sin(a)*rr,.045,.03,.03,[SPK.amber,SPK.orange,SPK.peach,SPK.red][i%4],a,a*2,0)}
+ col(0,y0+.08,0,r+.007,.012,SPK.gold); col(0,y0+.22,0,r+.007,.012,SPK.gold)
+ col(0,y0+.09,0,r+.004,.13,SPK.cream)                                                       // paper label band
+ plate('snk-spark-label',360,160,sparkLabel,-(r+.01),y0+.155,0,.2,.115)
+ col(0,y0+H,0,r+.016,.065,SPK.gold); col(0,y0+H+.065,0,r+.006,.012,SPK.gold2)              // fluted lid
+ for(let i=0;i<8;i++){const a=i*tau/8;box((r+.016)*cos(a),y0+H+.03,(r+.016)*sin(a),.012,.06,.012,SPK.gold2,0,-a,0)}   // flutes
+ for(const s of [-1,1]){put('stone',0,y0+H+.035,s*(r+.075),.04,.028,.055,SPK.gold);put('spire',0,y0+H+.035,s*(r+.03),.02,.05,.02,SPK.gold2,-s*PI/2,0,0)}   // wrapper handles
+ box(-(r+.026),y0+H-.015,0,.008,.04,.04,SPK.red,PI/4,0,0,true)                              // triangle that lines up with the flame (lit accent)
+ for(const [z,c] of [[-.16,SPK.amber],[0,SPK.orange],[.16,SPK.peach]])wrappedTwist(F,-.2,B+.79,z,c)
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 export default function build(){
  const {group,beam,sign,put,box}=ctx
@@ -370,6 +418,7 @@ export default function build(){
  thrum(F,T0,T1,B)
  voidSnacks(F,T1,V1,B)
  zoomchews(F,V1,Z1,B)
+ sparkTwist(frame(-26.05,18.7,PI/2),B)                                             // Spark Twist jar, west end (Studio #52)
  curlcrop(frame(-19.75,18.7,PI/2),B)                                               // Curlcrop jar on its plinth, east end
  // shared identity: pennant rail on short arms over the front edge, teal / ivory / orange pennants, one sign
  {

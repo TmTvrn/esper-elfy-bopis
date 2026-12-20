@@ -77,6 +77,18 @@ function bubble(a,str,cols,cw,ch,glow=16,font='"Arial Rounded MT Bold","Trebuche
  a.shadowBlur=0
 }
 
+// Pantry Row banner: plum plate, ivory name, a teal strip and three tiny pack silhouettes (jar, bottle, pouch) in the court's colours.
+function prBanner(a,w,h){
+ a.fillStyle='#7a3a6a';a.fillRect(0,0,w,h)
+ a.fillStyle='#36ae97';a.fillRect(0,h*.78,w,h*.22)
+ a.fillStyle='#ffe7b0';a.font='900 104px "Arial Black","Trebuchet MS",Verdana,sans-serif';a.textAlign='center';a.textBaseline='middle'
+ a.fillText('PANTRY ROW',w*.5,h*.4,w*.86)
+ a.fillStyle='#fff1c4';a.font='700 28px "Trebuchet MS",Verdana,sans-serif'
+ if(a.letterSpacing!==undefined)a.letterSpacing='6px'
+ a.fillText('PACKAGED FOOD AND DRINK',w*.5,h*.89,w*.8)
+ a.fillStyle='#ff964d';a.fillRect(w*.04,h*.12,w*.05,h*.5);a.fillRect(w*.91,h*.12,w*.05,h*.5)
+}
+
 // ---- Chromabyte platform display (Products #7) --------------------------------------------------------------------
 function chromabyte(F,B){
  const {box,put,beam,sign,ball}=F
@@ -186,6 +198,7 @@ function gondola(F,B){
   discX(-.03-r-.01,B+1.6,z,.05,.01,'#27a39a',true)
   sign('Citralore',-.03-r-.01,B+1.5,z,.27,.06,'#f7a48c',W,'#7a2f3a')
  }
+ blueberry(F,B)
  // header
  box(.1,B+2.12,0,.04,.34,L,'#3a2230')
  sign('Snacks and jams',-.0,B+2.12,0,L-.1,.3,'#3a2230',W,IVORY)
@@ -358,6 +371,78 @@ function cooler(F,B,len,kind){
  sign(kind==='tonic'?'Bottles':'Chilled',-d/2-.01,B+2.15,0,Math.min(len-.2,2.2),.3,'#36ae97',W,'#fff1c4')
 }
 
+
+// ---- Blueberry Current (Products #164; #163 and #165 retired): an alien gel snack, not a swim school -----------------------
+// #164 gives the starting point: glossy cobalt lettering with teal waves, purple berry blobs, a coral tail and gold and violet
+// swooshes. The swim-school line is gone. New packaging: stand-up squeeze pouches with an orange screw spout, a teal wave band
+// and a window of cobalt gel with a lit berry blob. The mascot is Tangy, an orange jelly-bean alien (orange sits opposite the
+// cobalt blue): two antennae, big eyes, a wide grin, little foot nubs. Stock on the gondola's middle shelf, Tangy and an easel
+// card on the 1.2 m shelf above, at gondola local lz 0.1..0.9.
+const BC={blue:'#1f3bd8',deep:'#0f2090',teal:'#16a6b8',purple:'#8a4cf0',org:'#ff8a2a',cream:'#fff6e0',gel:'#7fe8f0'}
+function bcLogo(a,w,h){
+ a.fillStyle=BC.cream;a.fillRect(0,0,w,h)
+ a.fillStyle=BC.org;a.beginPath();a.ellipse(w*.86,h*.2,w*.1,h*.12,-.5,0,tau);a.fill()                 // coral-orange tail from #164
+ bubble(a,'Blueberry',[BC.blue,BC.blue,BC.blue,BC.purple,BC.blue,BC.blue,BC.blue,BC.blue,BC.blue],w,h*.52,10)
+ a.save();a.translate(0,h*.46);bubble(a,'Current',[BC.blue,BC.teal,BC.teal,BC.teal,BC.teal,BC.teal,BC.teal],w,h*.52,10);a.restore()
+ a.fillStyle=BC.teal;a.fillRect(w*.12,h*.93,w*.76,5)
+ a.fillStyle='#ffc233';a.fillRect(w*.12,h*.93,w*.2,5);a.fillStyle=BC.purple;a.fillRect(w*.68,h*.93,w*.2,5)
+}
+function blueberry(F,B){
+ const {box,put,col,ball,beam,plate}=F
+ const y=B+.865
+ for(let i=0;i<4;i++){
+  const z=.12+i*.17
+  box(-.04,y+.1,z,.07,.2,.15,BC.blue)                                             // stand-up pouch
+  box(-.04,y+.012,z,.075,.024,.155,BC.deep)
+  box(-.04,y+.206,z,.075,.012,.155,'#cfd8ff')                                     // sealed top
+  col(-.04,y+.212,z,.02,.032,BC.org); col(-.04,y+.244,z,.024,.01,'#ffd9a8')       // orange screw spout
+  box(-.0765,y+.05,z,.006,.075,.15,BC.teal)                                       // wave band
+  put('seed',-.08,y+.135,z-.028,.006,.022,.02,BC.purple); put('seed',-.08,y+.16,z+.03,.006,.015,.015,BC.purple)
+  put('seed',-.08,y+.115,z+.012,.008,.028,.034,BC.gel,0,0,0,i===1)                // gel window: one lit berry blob per row
+ }
+ // Tangy the mascot on the 1.2 m shelf
+ const my=B+1.2+.015, mz=.2
+ put('seed',-.05,my+.075,mz,.075,.075,.075,BC.org)                                // body
+ put('seed',-.05,my+.025,mz,.08,.03,.08,'#e06a10')                                // darker belly
+ for(const s of [-1,1]){
+  put('seed',-.118,my+.095,mz+s*.032,.012,.026,.026,'#ffffff'); put('seed',-.126,my+.095,mz+s*.032,.006,.013,.013,'#1a1040')   // eyes
+  beam([-.05,my+.14,mz+s*.03],[-.06,my+.185,mz+s*.055],.006,'#e06a10'); ball(-.06,my+.19,mz+s*.055,.012,.012,.012,BC.gel,false,'seed')   // antennae
+  put('seed',-.1,my+.005,mz+s*.04,.03,.012,.03,'#e06a10')                         // foot nubs
+ }
+ put('seed',-.125,my+.055,mz,.008,.012,.034,'#7a2a00')                            // grin
+ // easel card with the new logo, standing on the same shelf
+ box(.0,B+1.2+.085,.62,.016,.17,.5,'#ffffff')
+ plate('bc-logo',512,256,bcLogo,-.0085,B+1.2+.085,.62,.34,.17)
+ box(-.07,B+1.2+.018,.62,.12,.01,.46,BC.blue)                                       // easel foot
+}
+
+// ---- Valve Mist (Products #179): a potion bottle, the glass body and colours kept, a new drinking spout -------------------
+// From Astra's Sewer Mermaid study: a wide oblate glass body that runs teal to lilac with small rising bubbles, and two
+// curling iridescent fins at the shoulders. Dropped: the spray nozzle, the valve wheel and the Drainlight plinth and logo.
+// New spout: a cork stopper with a bent glass sip tube that ends in a flared lip, so it drinks rather than sprays.
+// Four bottles on a lit teal tray on top of the drinks bay (east half) with an ivory tag, drinks bay local lz 0.35..1.6.
+function valveBottle(F,x,y,z,k=1){
+ const {put,col,beam,ball}=F
+ put('round',x,y+.075*k,z,.115*k,.04*k,.115*k,'#a98af0')                           // lilac belly
+ put('round',x,y+.098*k,z,.112*k,.06*k,.112*k,'#53d8c6',0,0,0,true)               // teal upper body, softly lit
+ put('dome',x,y+.12*k,z,.075*k,.03*k,.075*k,'#d4f1f2')                            // glass shoulder
+ for(const [dz,dy,r] of [[-.04,.06,.012],[.02,.08,.008],[-.01,.045,.006]])ball(x-.108*k,y+dy*k,z+dz*k,r*k*.6,r*k,r*k,'#e8fbff',false,'seed')   // bubbles
+ col(x,y+.13*k,z,.028*k,.045*k,'#cfeefa')                                         // neck
+ col(x,y+.172*k,z,.034*k,.014*k,'#d8c8ff')                                        // collar
+ col(x,y+.185*k,z,.026*k,.03*k,'#c89a62')                                         // cork
+ beam([x,y+.2*k,z],[x,y+.25*k,z],.008*k,'#cfeefa'); beam([x,y+.25*k,z],[x-.055*k,y+.27*k,z],.008*k,'#cfeefa')   // bent sip tube
+ put('post',x-.065*k,y+.272*k,z,.014*k,.012*k,.014*k,'#d8c8ff',0,0,PI/3)           // flared lip
+ for(const s of [-1,1])put('stone',x,y+.148*k,z+s*.095*k,.014*k,.05*k,.04*k,s>0?'#cdb8ff':'#b6f0ea',s*.7,0,0)   // curling shoulder fins
+}
+function valveMist(F,B){
+ const {box,sign,plate}=F
+ const y=B+1.445
+ box(-.02,y+.006,.98,.54,.012,1.5,'#9fe6ff',0,0,0,true)                           // lit tray
+ box(-.02,y+.014,.98,.5,.008,1.46,'#36ae97')
+ for(let i=0;i<4;i++)valveBottle(F,-.03,y+.014,.4+i*.3,1)
+ box(-.1,y+.05,1.6,.02,.1,.3,'#36ae97'); sign('Valve Mist',-.112,y+.05,1.6,.28,.08,'#36ae97',W,'#fff1c4')
+}
+
 // ---- Prismmilk endcap (Products #42): four-drink carrier, blue purple orange pink with glowing bases, two columns ---
 function prismmilk(F,B){
  const {box,put,sign,col}=F
@@ -470,10 +555,11 @@ function bay2(F,B){
  sign('Mintkind',-.2,B+1.1,-.12,.8,.12,TEAL,W,'#e9fbff')
  // Red Mill (#50): black-brown tin with a brass band, a lidded top with a knob, the big red R on a cream band
  for(let i=0;i<3;i++){
-  const z=.78+i*.2
+  const z=.25+i*.2                                                    // z .175..725: clear of the Sapstone plinth (z 1.0..1.4)
   col(-.04,B+.45+.015,z,.075,.15,'#2a1a14'); col(-.04,B+.45+.07,z,.0765,.05,'#c8a04a'); col(-.04,B+.45+.165,z,.065,.03,'#c8a04a')
   put('seed',-.04,B+.45+.2,z,.018,.018,.018,'#16121f'); discX(-.118,B+.45+.09,z,.04,.008,'#c93a2f')
  }
+ sign('Red Mill',-.305,B+.41,.45,.6,.06,'#2a1a14',W,'#e0b85a')
  // Rootkind (#53 jar, #54 beet-like root): amber dip, cream label, gold lid, a magenta root with a tapering tail
  for(let i=0;i<3;i++){
   const z=1.35+i*.2
@@ -552,6 +638,7 @@ function drinks(F,B){
  },.105,B+2.0,.9,1.6,.32)
  for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
  box(.14,B+1.7,0,.05,.6,.04,'#3a2230')
+ valveMist(F,B)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -578,7 +665,10 @@ export default function build(){
 
  bay2(frame(-23.6,16.25,NORTH),Y1)
  drinks(frame(-19.8,16.25,NORTH),Y1)                          // Sunpogo cans and Sporesip vials, east of the cookie bay
- // ---- shared identity: header rail, pennants and one sign ---------------------------------------------------
+
+ // ---- shared identity: header rail, pennants, signs and one mast ------------------------------------------------
+ // From the Loop east and from Canopy dining the mast reads "PANTRY ROW" over the Spindle screen; from the Loop north and
+ // the lane a lower tier reads the same name; the rail sign faces the shopping aisle and a long plate sits on the back row.
  {
   const x0=-26.0, x1=-17.7, zr=15.85, y=Y1+3.0
   beam([x0,y,zr],[x1,y,zr],.035,INK)
@@ -589,10 +679,20 @@ export default function build(){
   }
   sign('Pantry Row',-22.1,y+.32,zr-.03,2.8,.5,'#7a3a6a',0,'#ffe7b0')
   sign('Packaged food and drink',-22.1,y+.0,zr-.03,2.2,.22,'#36ae97',0,'#fff1c4')
-  box(-17.62,Y1+1.4,15.25,.06,2.8,.06,INK)
-  sign('Pantry Row',-17.6,Y1+2.6,15.25,1.5,.3,'#7a3a6a',PI/2,'#ffe7b0')
-  box(-26.0,y+.05,12.5,.04,.06,.04,INK)
-  sign('Pantry Row',-22.2,Y1+2.7,12.45,2.0,.34,'#7a3a6a',PI,'#ffe7b0')
+  box(-22.1,y+.58,zr-.03,2.9,.03,.04,TEAL,0,0,0,true)                                        // lit underline for night
+  // back row: one long plate standing on the cooler tops, facing the Loop north. It sits below the burger marquee (2.7 m).
+  for(const x of [-24.8,-21.9])box(x,Y1+2.1,12.45,.05,.1,.05,INK)
+  sign('Pantry Row',-23.35,Y1+2.35,12.45,3.0,.5,'#7a3a6a',PI,'#ffe7b0')
+  // mast at the east end: two tiers, east/west on top, north/south below, a lit finial
+  const mx=-17.62, mz=15.25
+  beam([mx,Y1,mz],[mx,Y1+5.3,mz],.035,INK)
+  const bn=(ang,x,yy,z,w,h)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat('pr-banner',512,176,prBanner));o.position.copy(V(x,yy,z));o.rotation.y=ang;ctx.groups.details1.add(o)}
+  bn(PI/2,mx+.04,Y1+4.5,mz,2.6,.9);bn(-PI/2,mx-.04,Y1+4.5,mz,2.6,.9)
+  box(mx,Y1+4.5,mz,.05,.9,2.6,'#3a2230')
+  box(mx,Y1+4.97,mz,.07,.04,2.6,TEAL,0,0,0,true)                                             // lit top edge
+  sign('Pantry Row',mx,Y1+3.5,mz+.04,2.0,.4,'#7a3a6a',PI,'#ffe7b0')   // north face
+  sign('Pantry Row',mx,Y1+3.5,mz-.04,2.0,.4,'#7a3a6a',0,'#ffe7b0')    // south face
+  box(mx,Y1+3.5,mz,2.0,.4,.06,'#3a2230')
+  put('seed',mx,Y1+5.38,mz,.1,.1,.1,ORANGE,0,0,0,true)
  }
-
 }
