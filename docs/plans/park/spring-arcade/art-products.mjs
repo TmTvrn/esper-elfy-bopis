@@ -660,7 +660,10 @@ export default function build(){
  ghost(frame(-21.2,zf,SOUTH),Y1)
  icespore(frame(-19.35,zf,SOUTH),Y1)
  dailyPour(frame(-18.1,zf,SOUTH),Y1)
- sipzip(frame(-17.05,15.35,SOUTH),Y1)                         // SipZip water bottles: east end of Pantry Row, north of the Spindle screen
+ // SipZip water bottles: east end of Pantry Row, north of the Spindle screen. The header's authored front is local -x, so SOUTH used to
+ // aim it into the Spindle core wall; -PI/4 turns it north-west, toward the shopping aisle, Pantry Row's coolers and the lane.
+ // Nudged 0.1 m east and 0.2 m north so the header's south-west tip clears the Pantry Row mast (-17.62, 15.25).
+ sipzip(frame(-16.95,15.55,-PI/4),Y1)
  sipzip(frame(34.8,35.85,-PI/4),ctx.D.levels['2']+.08)      // SipZip beside the Canyon Daypack, Adventure Club trail wall (A4)
 
  bay2(frame(-23.6,16.25,NORTH),Y1)
