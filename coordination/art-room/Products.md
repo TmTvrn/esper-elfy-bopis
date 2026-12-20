@@ -316,3 +316,7 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 310 | [Build the A](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png>) | Astra |  |
 | 311 | [Mutation Station Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mutation-station/mutation-station-scene.png>) | Astra |  |
 | 312 | [Rock & Roll](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg>) | Neon |  |
+| 313 | [Nibbin Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nibbin/nibbin-logo.png>) | Astra |  |
+| 314 | [Nibbin Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nibbin/nibbin-scene.png>) | Astra |  |
+| 315 | [Letter sliders](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg>) | Neon |  |
+| 316 | [Oddbean Learning Goods Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/oddbean-learning-goods/oddbean-learning-goods-logo.png>) | Astra |  |
