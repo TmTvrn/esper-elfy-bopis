@@ -541,10 +541,22 @@ export default function build(){
  }
 
  // ======================================================================================================================
- // GOO SLUICE: Mondomold feature island (#62), north nook under the lid, beside the S3/E run
+ // GOO SLUICE: Mondomold feature island (#62), now in the west outfall room of the Sluice (art-goo2 moved it)
  // ======================================================================================================================
+ // Moved from (-30.4, 36.2) because that spot clipped the Nightsilk pool plinth, the Mutation Station display and the Goo Crew stand,
+ // and sat in the walk to the Agate Lagoon door. It now stands on the west wall of the outfall room, facing east, at 0.8 scale:
+ // footprint x -39.82..-37.74, z 36.9..39.3. The spiral press and its pink coil (Products #175-176, retired) are gone.
  {
-  const f=frame(-30.4,.02,36.2,PI+.5)
+  const K=.8,raw=frame(-38.78,.02,38.1,0)
+  const sc=(u,h,v)=>[u*K,h*K,v*K]
+  const f={
+   box:(u,h,v,w,hh,d,...r)=>raw.box(...sc(u,h,v),w*K,hh*K,d*K,...r),
+   ball:(u,h,v,w,hh,d,...r)=>raw.ball(...sc(u,h,v),w*K,hh*K,d*K,...r),
+   col:(u,h0,v,r,len,...c)=>raw.col(u*K,h0*K,v*K,r*K,len*K,...c),
+   ring:(u,h,v,R,th,...r)=>raw.ring(...sc(u,h,v),R*K,th*K,...r),
+   tube:(pts,r,c)=>raw.tube(pts.map(p=>sc(...p)),r*K,c),
+   plate:(key,cw,ch,draw,u,h,v,w,hh)=>raw.plate(key,cw,ch,draw,...sc(u,h,v),w*K,hh*K)
+  }
   const CREAM='#f1e5cc',YEL='#ffc21a',TEAL='#18b6b0',PINK='#ff4a9a',PURP='#4b2a9a',BRICK='#e6a85c'
   f.box(0,.22,0,3.0,.44,2.6,CREAM)
   f.box(0,.46,0,3.04,.04,2.64,'#d8c8a6')
@@ -556,12 +568,6 @@ export default function build(){
   f.ball(-.95,1.3,.2,.5,.17,.5,'#e8a90f',false,'dome')
   f.col(-.95,.74,.2,.565,.34,CREAM)
   f.plate('mondoband',620,150,mondoWord,-.95,.91,.78,.95,.26)
-  // teal spiral mould standing on its edge, with the pink coil beside it
-  f.disc(0,1.28,-.45,.8,.18,TEAL)
-  for(const R of [.56,.38,.2])f.ring(0,1.28,-.33,R,3.2,'#0e8a86')
-  f.ball(0,1.28,-.31,.07,.07,.07,'#0e8a86')
-  f.tube([[.3,.52,.4],[.1,.55,.7],[.15,.62,.95],[.0,.68,1.0],[-.2,.62,.8]],.085,PINK)
-  f.tube([[.28,1.55,.15],[.32,1.0,.25],[.18,.7,.35],[.3,.52,.4]],.085,PINK)
   // the right-hand sculpture from #62, built as its own reusable piece: brick-ringed purple island, three curled tentacles
   const island=(u,v,s)=>{
    const h0=.46
@@ -576,7 +582,7 @@ export default function build(){
    }
    curl(-.22,1.0,PINK,1);curl(0,1.5,YEL,-1);curl(.24,1.1,TEAL,1)
   }
-  island(.95,.25,1)
+  island(.5,.15,1)
  }
 
  // ======================================================================================================================
