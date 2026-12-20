@@ -35,7 +35,7 @@ The [review record](park/review.md) separates study checks from work that still 
 
 ## Direction from Steven
 
-**[Theme park visual design guide](theme-park-visual-design.md) · the highest point of truth.** Steven's guide to how Disney, Universal and similar parks build landscapes, biomes, colour worlds and controlled views. Every floor plan, blockout, refinement and review is held to it. Where any other plan, painting or note conflicts with it, the guide wins, unless Steven decides otherwise. Use its [design worksheet](theme-park-visual-design.md#18-design-worksheet) for every area and its final checks before sign-off.
+**[Theme park visual design guide](park/theme-park-visual-design.md) · the highest point of truth.** Steven's guide to how Disney, Universal and similar parks build landscapes, biomes, colour worlds and controlled views. Every floor plan, blockout, refinement and review is held to it. Where any other plan, painting or note conflicts with it, the guide wins, unless Steven decides otherwise. Use its [design worksheet](park/theme-park-visual-design.md#18-design-worksheet) for every area and its final checks before sign-off.
 
 **[Leave room to breathe](../bopis-floor-plan-revisions.md#leave-room-to-breathe)** · Reserve generous walks and open views between busy biomes. Use the latest panoramas as palette and spatial references. Test a roomier layout if the current footprint feels crowded.
 

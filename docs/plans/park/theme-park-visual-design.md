@@ -2,13 +2,15 @@
 
 How Disney, Universal and similar parks build sculpted landscapes, biomes, color worlds and controlled views.
 
+**This is the official copy** and the highest design authority (decision 14). The project brief comes first; the general techniques follow from [§1](#1-the-core-idea). Where a plan, painting or note conflicts with this guide, the guide wins unless Steven decides otherwise.
+
 **How to read this:** linked points come from the source shown. Points marked † are general design knowledge, not taken from a specific source. Researched December 2026.
 
 ## Wonder Wheel design brief
 
-**Steven’s direction · 20 December 2026 · Open for review**
+**Steven’s direction · updated 20 December 2026 · Open for review**
 
-[Connected walks](connected-worlds.md) · [Floor and train alternatives](revision/README.md) · [Catalogue](revision/catalog.tsv) · [Shared TODO](../../../coordination/README.md) · [Design techniques below](#contents)
+[Current plan: the Sixth Berth](spring-arcade/README.md) · [Claude refinement](claude-blockout-review/README.md) · [Connected walks](connected-worlds.md) · [Floor and train alternatives](revision/README.md) · [Catalogue](revision/catalog.tsv) · [Shared TODO](../../../coordination/README.md) · [Design techniques below](#contents)
 
 **Build a toy park where you can spend the day, finish a five-minute errand or work a whole shift.** A child should be able to tell a friend how to find the tooth girl by describing what they walked under. A parent should be able to skip the show, find a bathroom and get to checkout. The person stocking the tooth girl should know which lift to take and where to park the cart.
 
@@ -18,7 +20,7 @@ This is the project brief. The research below explains the techniques. The room 
 
 Bring the mountain close. A visitor arriving by road or air should see the train disappear into planting and reappear high inside the building. Give the landscape depth with near leaves, a walkable shelf of rock, a moving line of passengers and a distant ridge. Reserve separate approaches for guest parking and drop-off, staff arrivals, pickup and freight.
 
-At the entrance, let the rock ceiling hide the top of the spring. A drop rises, the ceiling opens and the Tidekeeper lifts a boat toward a village overhead. Try the spiral ramp around that view. Test the wheel tilted out in the park as a second discovery. **Keep one clear tall landmark at the center.** Let the spring symbol, a violet edge and warm brass route markers lead people home.
+At the entrance, let the rock ceiling hide the top of the spring. A drop rises, the ceiling opens and the Tidekeeper lifts a boat toward a village overhead. Try the spiral ramp around that view. Test the wheel tilted out in the park as a second discovery. **Keep one clear tall landmark at the center**, but reveal it at the entrance threshold and let side streets frame it rather than expose it from every spot on every floor (§2 hide and show, §17). Let the spring symbol, a violet edge and warm brass route markers lead people home.
 
 Use the extra floor area for bends, bridges, tunnels you actually enter, places to stop and quieter alternate walks. Keep a wide path under a visually low ceiling. Put the audience in a recess so a family with a cart can pass during the best part of a show. Sketch each transition in section as well as plan and check it in both directions.
 
@@ -59,11 +61,27 @@ Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for
 
 **Food and checkout.** All guest and staff food follows the same zero-suffering rule. No animal is killed for food. Show where meals come from, label allergens and provide handwashing, tray return and a clear waste route. Give diners a view of the show and a quieter seating choice. Small brands share [Star Post](checkout.md) by category. Its 20 dry positions currently represent 14 stocked makers and six samples. Keep variants together, drinks chilled and frozen items in a separate chest. Preserve a direct exit for people who bought nothing.
 
-**A shift worth working.** Give the crew a generous entrance, accessible washrooms, showers, changing benches and lockers sized for personal items, bags and bulky gear. Put free meals, hydration, table tennis and staff games together. Give the sleep garden three sleeping pods and space to unwind among plants. Buffer it and private rest spaces from noise. Include team briefing, radio charging, laundry, maintenance and a route to the floor that works during a shift change.
+**A shift worth working.** Give the employee area the same design attention as the guest park. The benchmark is a Google-style employee campus. Give the crew a generous entrance, accessible washrooms, showers, changing benches and lockers sized for personal items, bags and bulky gear. Put free meals, hydration, table tennis and staff games together. Give the sleep garden three sleeping pods and space to unwind among plants, with a planted quiet lounge in the freed space. Keep meals and games away from the sleepers, and buffer the sleep garden and private rest spaces from noise. Review the walk from lockers to the floor. Include team briefing, radio charging, laundry, maintenance and a route to the floor that works during a shift change.
 
 **Follow a carton.** An aerial carrier delivers pallets to a large freight apron. Workers unload, scan, inspect and unpack them. Separate damaged or returned goods from clean stock. Move full carts via a staff tunnel, shuttle and freight lifts to recessed staging near each department. Show the last worker opening a case and filling the shelf. Trace empty totes, cardboard, dirty trays and waste back out. Keep loading machines clear of people and public arrivals.
 
 **Follow an order.** Give Drive Up & Go its own team base, pick carts, packing benches and ambient, chilled and frozen staging. Match the order to a numbered bay, verify the handoff and bring the cart back under cover. Reserve room for late arrivals, substitutions, cancellations and returns without blocking dispatch.
+
+### Decided so far
+
+These choices govern the current study, [the Sixth Berth](spring-arcade/README.md), until Steven signs off. Details and remaining tests are in its decision ledger.
+
+- **Grin Theatre** sits in a recess at +1.5 m with 7.6 m to the soffit, so the family bypass passes above the scare. A lined exit lock and an admission flat keep the stage hidden from the open doors, and the guest exit stays 2.7 m wide.
+- **Goo Sluice** gets a 6 × 16 m double-height slot and a 24 m dry path, handing over to a quiet Agate Lagoon.
+- **The mountain** is real terrain on the arrival side. The train runs through rock cuttings and a rock shed, and a rock lip frames the entrance.
+- **Streets and courts** (Pipe Row, the Switchyard, Spindle, Sundial and Seed courts) replace the field of pods. Each land has its own roof and paving.
+- **The store** carries stock in all 25 departments on 75 mixed runs, with ten fixture families, original department marks and marked reserves for feminine lines, mecha builders and collector editions.
+- **Movement:** six pooled lift cars, the spiral as the step-free bypass, and a hub kept 6 m clear.
+- **Care:** two wet stacks serving every floor, and planning figures of 3,600 visits per day, 900 guests at once and 162 crew at changeover.
+- **Dining** has 72 seats at 18 tables with 2.1 m aisles. Seats run close to full at peak, so watch surge capacity.
+- **Crew:** three sleep pods, a free crew kitchen with 32 seats, and a second cart lift. Online orders are picked from stock control, not the public shelves.
+- **Night:** six light layers per area. Signs and characters must read in grey and with motion off.
+- **Safety and operations:** a south fire lane, refuges at the public stairs, and the cargo drop locked against trains by confirmed clearance rather than the timetable alone.
 
 ### What to test before choosing a plan
 
@@ -74,9 +92,19 @@ Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for
 | 144 lockers in three sizes | Compare with overlapping shifts, costume storage, accessible reach and the number of people changing at once. |
 | Three passenger stops and a separate staff route | Compare with the [five-stop study](revision/README.md). Time a full trip including waits, boarding with carts and one lift out of service. |
 
-**Current coverage.** The local blockout draft assigns 627 rack addresses across the 204 stock IDs and 423 active cast entries. These lists overlap. The stock count stays the same. Of 3,629 source records, 76 have no room assignment in that draft. Review the 71 visual references for possible use as scenery, characters or merchandise. Keep the three archived logo files and two deliberately held concepts out of circulation. A room assignment alone says nothing about whether an asset appears in the scene or is ready to ship.
+**Current coverage.** In the [current placement schedule](spring-arcade/placement-schedule.tsv), each of the 3,629 source records has a destination or a stated reason for being held. The store carries 204 stock IDs and 690 units on 75 runs, with 1,177 face blocks including reserves for future designs. Shelf density is 9.37 m per 100 m², short of the 10 m goal. Review the visual references for use as scenery, characters or merchandise. Keep the archived logo files and deliberately held concepts out of circulation. A room assignment alone says nothing about whether an asset appears in the scene or is ready to ship.
 
-**Next review.** Walk the same busy ten minutes as a family, a pickup runner and a stocker. Mark where someone waits, loses the route, misses a product or has to back up. Repeat with reduced motion and a closed passage. Review those conflicts, the unresolved catalogue entries and the rendering cost before fixing the footprint or commissioning final art. These tests still need to happen.
+**Next review.** Walk the same busy ten minutes as a family, a pickup runner and a stocker. Mark where someone waits, loses the route, misses a product or has to back up. Repeat with reduced motion and a closed passage. The paper replays of the busy hour and a lost lift are done; the walked versions still need to happen. Also resolve these items from the [Claude refinement](claude-blockout-review/README.md#open-for-the-next-pass):
+
+- a sculpted pass on the rock up close;
+- shaped shop boxes;
+- a stepped rake in Grin;
+- night lamp fixtures and the orchard sky;
+- island back faces;
+- the reduced lift programme;
+- the Grin side-stair discharge.
+
+Settle these before fixing the footprint or commissioning final art.
 
 ---
 
