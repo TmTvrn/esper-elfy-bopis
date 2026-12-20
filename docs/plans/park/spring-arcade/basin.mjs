@@ -11,7 +11,7 @@ const [X0,Z0,BW,BD]=[-150,80,36,32], X1=X0+BW, Z1=Z0+BD
 const [HX,HZ]=[-132,96], [LX,LZ]=[26,13]
 // The park ground (model.mjs site()) tops out at y -0.10 and would bury a -0.6 surface, so the water sits just above it.
 // Integrator: cut the ground boxes here, then set WY=-0.6 and QY=0.0 and the whole basin follows.
-const WY=-0.02, QY=0.4, DIP=-.06
+const WY=-0.6, QY=0, DIP=-.06
 const ST=['#353651','#50426d','#614d77','#7f6685','#947e98'], SAND='#eab98d'
 const TIM=['#7a4d3e','#9a6446','#c28d5c','#e3bd8a'], CORAL='#ff7583', MINT='#4cd6c5', AMB='#ffb845', CREAM='#fff1c4'
 const LEAF=[['#245656','#2f8f86','#75d9b4'],['#3a3f7a','#5a58a8','#b79ae0'],['#8a3f66','#d05f84','#ffb0a8']]

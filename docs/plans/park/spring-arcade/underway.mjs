@@ -21,8 +21,8 @@ const TIDE={n:3,name:'TIDE',street:'Tide Way',c:PAL.SECS[2],shape:'round'}
 const WORKS={n:4,name:'WORKS',street:'Works Walk',c:PAL.SECN[2],shape:'square'}
 const DOCK={n:5,name:'DOCK',street:'Dock Lobby',c:'#43c25a',shape:'pointed'}
 const SEED={n:6,name:'SEED',street:'Seed Spur',c:'#9a67e6',shape:'pointed'}
-const SECS=[CREW,SPINE,TIDE,WORKS,DOCK,SEED]
-function sec(x,z){
+export const SECS=[CREW,SPINE,TIDE,WORKS,DOCK,SEED]
+export function sec(x,z){
  if(x>=8&&x<=14&&z>=57)return SEED
  if((x<-38&&z>=55)||(x<-48&&z>=50))return DOCK
  if(x<-48)return CREW

@@ -388,7 +388,7 @@ train.SITE.update(Shelf=(40,62,0,55),Air=(55,71,-70,-54),Fire=(-40,40,-9,0),Drop
 train.SITE.update(Walk=(-8,8,-36,-9))
 # Freight basin and shore. Same numbers as ANCHOR in boh.mjs (verify.py compares them). Site tuples are (x0,x1,z0,z1):
 # the water basin, the 2 m quay link to the apron at x -112, and a 5 m shore walk joining the freight road to both.
-BOH=dict(basin=[-150,80,36,32],basinQuay=[-114,80,2,4],hover=[-91,18,70],water=[-132,-.6,96],hull=[26,11,13],surface=-.6)
+BOH=dict(basin=[-150,80,36,32],basinQuay=[-114,80,2,4],hover=[-91,23,70],water=[-132,-.6,96],hull=[26,11,13],surface=-.6)
 ZONES=dict(quiet=['HUSH'],lounge=[-65.5,6,13,12],social=['CAFE','PLAY'],noisy=['LAUN','MAINT','DUG','DOCK'],
            note='HUSH and CAFE share a wall (the crew seat buffers it); PLAY stays 19 m north of the pods.')
 train.SITE.update(Basin=(-150,-114,80,112),Quay=(-114,-112,80,84),Shore=(-150,-114,75,80))

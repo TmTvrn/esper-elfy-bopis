@@ -14,26 +14,20 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import {ANCHOR} from './boh.mjs'
+import {SECS,sec as uwSec} from './underway.mjs'
 
 const D=ctx.D
 const PLATE='#e7efe8', INK='#15262c', SLATE='#2a3842', PLINTH='#1d2830'
-const SECT={
- spine:{c:'#f59a1d',shape:'square',name:'Spine Street'},
- tide:{c:'#2f78e6',shape:'disc',name:'Tide Way'},
- orchard:{c:'#3fbf55',shape:'tri',name:'Orchard Row'},
- works:{c:'#e8457f',shape:'square',name:'Works Walk'},
- clock:{c:'#17c3b2',shape:'disc',name:'Clock Lane'},
- seed:{c:'#9a67e6',shape:'tri',name:'Seed Spur'},
- coral:{c:'#ff6f61',shape:'cross',name:'Waste and returns'}
-}
-// Same rule as underway.mjs sec(x,z): which sector owns a point on level B.
-function sector(x,z){
- if(z>=55)return 'seed'
- if(x<-38)return 'spine'
- if(z<=20||(x<-8&&z<=28))return x<0?'tide':'orchard'
- if(z>=42)return x<0?'works':'clock'
- return 'spine'
-}
+// Sector colours, shapes and names come straight from underway.mjs, so signs above ground always match the stripes below.
+// Keys kept from the first pass: clock = crew side (CREW), spine/tide/works/seed as in the Underway, dock = freight side,
+// orchard folds into Tide Way (the Underway has no separate Orchard sector). Coral is ours, for waste and returns.
+const SHAPE={square:'square',round:'disc',pointed:'tri'}
+const UW=Object.fromEntries(SECS.map(s=>[s.name,s]))
+const from=s=>({c:s.c,shape:SHAPE[s.shape],name:s.street})
+const SECT={clock:from(UW.CREW),spine:from(UW.SPINE),tide:from(UW.TIDE),orchard:from(UW.TIDE),works:from(UW.WORKS),
+ dock:from(UW.DOCK),seed:from(UW.SEED),coral:{c:'#ff6f61',shape:'cross',name:'Waste and returns'}}
+const KEY={CREW:'clock',SPINE:'spine',TIDE:'tide',WORKS:'works',DOCK:'dock',SEED:'seed'}
+const sector=(x,z)=>KEY[uwSec(x,z).name]
 const WARM='#ffb35c', LAMP='#ffd9a0', COOL='#d8ecff', TIDE='#8fe3cf', ACID='#cdf26a'
 const hash=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+17.3)*43758.5453;return v-Math.floor(v)}
 const col=(c,k)=>new T.Color(c).multiplyScalar(k)
@@ -267,23 +261,23 @@ export default function build(){
  // --- pylons: the crew-side wayfinding family ---
  const CL=[-70,34.5], BAS=[-132,96], APR=[-91,70]
  pylon('bohSite0',-146.5,44,Math.PI/2,
-   [['Clock in',   'clock', CL],['Freight basin','spine',BAS],['Drive up & go','tide',[-80,12]]],
+   [['Clock in',   'clock', CL],['Freight basin','dock',BAS],['Drive up & go','tide',[-80,12]]],
    [['Crew entrance','clock',null],['Staff parking','tide',null]],'clock')
  pylon('bohSite0',-79,50,-Math.PI/2,
    [['Clock in','clock',CL],['Lockers · lifts','clock',[-62,32]]],
-   [['Gate','clock',[-143,44]],['Apron · dock','spine',APR]],'clock')
+   [['Gate','clock',[-143,44]],['Apron · dock','dock',APR]],'clock')
  pylon('bohSite0',-88,33.6,0,
-   [['Crew entrance','clock',CL],['Dock','spine',[-65,72]]],
+   [['Crew entrance','clock',CL],['Dock','dock',[-65,72]]],
    [['Drive up & go','tide',[-65,13]],['Fire pumps','tide',[-49,5]]],'tide')
  pylon('bohSite0',-114.5,59.5,Math.PI/2,
-   [['Apron · hi-vis','spine',APR],['Freight basin','spine',BAS]],
-   [['Clock in','clock',CL],['Dock','spine',[-65,72]]],'spine',5.2)
+   [['Apron · hi-vis','dock',APR],['Freight basin','dock',BAS]],
+   [['Clock in','clock',CL],['Dock','dock',[-65,72]]],'dock',5.2)
  pylon('bohSite0',-116.8,77.2,0,
-   [['Freight basin','spine',BAS],['Quay · vests on','coral',null]],
-   [['Apron','spine',APR],['Clock in','clock',CL]],'spine',4.2)
+   [['Freight basin','dock',BAS],['Quay · vests on','coral',null]],
+   [['Apron','dock',APR],['Clock in','clock',CL]],'dock',4.2)
 
  // --- headers on the buildings: wall plates, flush to the facade lines in the brief ---
- plate(()=>'Air freight',-65.38,6.9,72,4.6,.95,-Math.PI/2,'spine',{only:1})
+ plate(()=>'Air freight',-65.38,6.9,72,4.6,.95,-Math.PI/2,'dock',{only:1})
  plate(()=>'Drive up & go',-65.88,4.2,13,4.0,.84,-Math.PI/2,'tide',{only:1})
  plate(()=>'Waste · returns',-70.38,3.5,67,4.0,.8,-Math.PI/2,'coral',{only:1})
 
@@ -422,7 +416,7 @@ export default function build(){
    }
    // Landmark: the west junction, the Underway's brightest point. A ring of the sector colours over the crossing.
    const jx=-43,jz=14.5
-   for(const [i,sec] of ['spine','tide','works','orchard'].entries()){
+   for(const [i,sec] of ['spine','tide','works','clock'].entries()){
      const t=i*Math.PI/2
      put('box',jx+cos(t)*1.5,ceil-.25,jz+sin(t)*1.5,1.5,.09,.28,SECT[sec].c,0,-t,0,true)
    }

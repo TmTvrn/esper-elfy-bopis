@@ -46,11 +46,11 @@ const views={
  'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
  'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.'],
  // Back of house (boh overhaul). Framed on the room coordinates and boh.mjs ANCHOR, not on props, so the shots survive other seats' edits.
- 'bohTanglefinHover':['Tanglefin · hover unload','all',[-128,2.4,46],[-100,19,68],68,'The freight carrier hangs over the apron and sets pallets down with its front tentacles.'],
+ 'bohTanglefinHover':['Tanglefin · hover unload','all',[-52,15,104],[-91,17,68],66,'The freight carrier hangs over the apron and sets pallets down with its front tentacles.'],
  'bohTanglefinWater':['Tanglefin · basin landing','all',[-110.8,2.3,81.5],[-131,4.2,95.5],66,'The same carrier settled on the freight basin. Amber portholes and buoy lanterns are the night landmarks.'],
  'bohApron':['Apron · unloading','all',[-97,7.2,45.5],[-92,3,70],70,'The pallet pad, the dock face and the carrier overhead, seen from the crew yard.'],
  'bohBasin':['Freight basin','all',[-148,4.6,71.6],[-129,1,97],66,'Buoy lights mark the channel from the quay to the berth.'],
- 'bohUnderway':['Underway · Tide Way','B',[-34,-2.85,12.4],[36,-3.3,12.8],60,'Look down the south corridor: sector colour first, sign second.'],
+ 'bohUnderway':['Underway · Tide Way','B',[-33,-2.9,10.5],[30,-3.2,10.5],64,'Look down the south corridor: sector colour first, sign second.'],
  'bohUnderwayJunction':['Underway · Spine and the plaza','B',[-44.5,-2.85,22.5],[-34,-3.2,34],72,'Spine Street opens east into the utilidor plaza. Read the colour before the sign.'],
  'bohCrewLounge':['Crew · lounge','1',[-64.6,9.1,16.6],[-57,6.9,3.4],70,'Sleep pods and a planted quiet lounge, kept away from the games and the kitchen.'],
  'bohCrewKitchen':['Crew · kitchen','1',[-41.2,7.4,2.4],[-49,6.8,6.5],72,'The free kitchen from its south-east corner.'],

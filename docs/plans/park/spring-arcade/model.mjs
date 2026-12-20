@@ -496,7 +496,8 @@ function portals(){
    }
    box(cx,3.55,fz+s*.2,hw*2+.7,.5,.5,frame)
    box(cx,3.34,fz+s*.46,hw*2,.1,.06,col,0,0,0,true)
-   sign('Underway',cx,3.95,fz+s*.27,Math.min(hw*2+.2,3.4),.44,crewSide?'#251e40':GAG[0],north?Math.PI:0,crewSide?'#ffdf94':GAG[4])
+   // Guests never see the word Underway (§15): park-side portals stay plain Go Away Green (integrator).
+   if(crewSide)sign('Underway',cx,3.95,fz+s*.27,Math.min(hw*2+.2,3.4),.44,'#251e40',north?Math.PI:0,'#ffdf94')
    // Down chevrons painted on the floor lead to the door.
    for(let k=0;k<3;k++)put('tri',cx,.03,fz+s*(1+k*.7),.9,.5,.04,col,s*Math.PI/2)
    if(crewSide)pad([cx-hw,fz+(north?.4:-1.2),hw*2,.8],.0,.03,col)
@@ -792,7 +793,8 @@ function yard(){
 }
 
 function bohShell(){
- underBase();portals();crewWing();dockHall();yard()
+ // The underway seat draws the tunnel's walls, vaults and dressing from the same floors, so the plain base shell stays off (integrator).
+ portals();crewWing();dockHall();yard()
 }
 
 // ---- Skyline, brow and ground (architecture pass) ----
