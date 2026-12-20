@@ -1,5 +1,6 @@
 // Art Room (#45) seat: art-jewelry. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Plume Shard pin spinner (Products #38) beside the Calyx release glass, Vinyl Vault (L6), level 1.
+// Plume Shard pin spinner (Products #38), in the Opal Atelier jewelry section (A1, level 2) with the Calyx Orbit demo and the jewelry
+// counter (art-jewelry2.mjs). Moved here from the L6 release-glass end (15.1, 6, 53.3) by Steven's "one jewelry section" call.
 // Plume Shard language, read from #38: a black card, a fine silver triangle, an overlapping fan of iridescent
 // teal vanes, one tall pale opal vane, silver rivets and a single contrasting jewel. Every pin below reuses those parts.
 import * as T from 'three'
@@ -16,7 +17,7 @@ const WAYS=[
 export default function build(){
  const {put,sign,group}=ctx
  group('jewelry1')
- const Y0=6                                  // level 1 floor
+ const Y0=12.08                              // level 2 floor finish
  const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
  const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
  const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
@@ -100,9 +101,11 @@ export default function build(){
  const PINS=[fan,quill,tri,orbit,wing,clasp]
 
  // ---- The spinner ----------------------------------------------------------------------------------------
- // Sits beside the Calyx release glass (L6/E: x 14.8 to 15.4, z 48.5 to 51.5), on the east wall, clear of the
- // island (ends x 13.5) and the north run (z 55.05). Aisle clearance: 1.4 m to the glass end, 1.4 m to the run.
- const CX=15.1,CZ=53.3,TH0=PI+.35
+ // Stands in the east aisle of the Opal Atelier, 2.0 m off the east wall so all four faces can be reached (footprint x 37.4..38.6,
+ // z 35.8..37.0), north of the jewelry counter (x 39.1..40, z 28.9..33.4) and south of the Calyx Orbit demo (z 38.1..39.3).
+ // The route past the A1/W run end (x 38.5..40, z 34.05..34.65) stays 1.4 m wide, 1.15 m of aisle runs between the run face and the
+ // spinner, and 2.2 m of aisle lies west of it (A4 west run at x 35.15).
+ const CX=38.0,CZ=36.4,TH0=PI+.35
  const base=frame(CX,Y0,CZ,0)
  // plinth: black drum with a silver band and a top collar
  base.part('post',0,.17,0,.4,.34,.4,ink)
