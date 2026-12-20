@@ -320,3 +320,17 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 314 | [Nibbin Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/nibbin/nibbin-scene.png>) | Astra |  |
 | 315 | [Letter sliders](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg>) | Neon |  |
 | 316 | [Oddbean Learning Goods Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/oddbean-learning-goods/oddbean-learning-goods-logo.png>) | Astra |  |
+| 317 | [Roller paint pods](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png>) | Astra |  |
+| 318 | [Paintpuddle Studio Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-logo.png>) | Astra |  |
+| 319 | [Paintpuddle Studio Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-scene.png>) | Astra |  |
+| 320 | [Pillow wrap](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg>) | Neon |  |
+| 321 | [Plushtosh Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plushtosh/plushtosh-scene.png>) | Astra |  |
+| 322 | [Riftwick](<../../art-source/shelf-atlas/display-lab/studies/astra/production/workshop/riftwick.png>) | Astra |  |
+| 323 | [Rotten Glitch Arcade](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png>) | Astra |  |
+| 324 | [Rotten Cherry Arcade Scene Blind Bag](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rotten-cherry-arcade/rotten-cherry-arcade-scene-blind-bag.png>) | Astra |  |
+| 325 | [Rotten Cherry Arcade Scene Perfume](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rotten-cherry-arcade/rotten-cherry-arcade-scene-perfume.png>) | Astra |  |
+| 326 | [Nested wax stars](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png>) | Astra |  |
+| 327 | [Scribblepop Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-logo.png>) | Astra |  |
+| 328 | [Scribblepop Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-scene.png>) | Astra |  |
+| 329 | [Vault 13](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg>) | Neon |  |
+| 330 | [Sector 13 Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sector-13/sector-13-logo.png>) | Astra |  |
