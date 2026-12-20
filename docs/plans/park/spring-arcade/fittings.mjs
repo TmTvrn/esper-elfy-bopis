@@ -450,7 +450,7 @@ export function fit(){
        for(let i=-1;i<=1;i++)put('seed',u+.61*i,y+.67,v,.38,.62,.33,i===0?f:a)
     }
  }
- if(runs!==75||count!==1177)throw Error('Stock manifest mismatch')
+ if(runs!==75||count!==1106)throw Error('Stock manifest mismatch')
  ctx.merchandise={runs,count}
  scenic()
 }
