@@ -55,7 +55,7 @@ I did not change `merch.py`, `stock.json` or the schedule, so the 3,629 / 204 / 
 | L4 Sky Canteen, packaged items | 10 | Pantry Row: Icespore, Embercup, Moonmilk, Petalwhip, Bluebellion ×2, Citralore, Fireroot, Rootkind, Sapstone broth |
 | L4 Sky Canteen, Brightseed Drops | 1 | Hold in Pantry Row. Studio #87 trashed the art |
 | L4 Sky Canteen, Melt House (6) and Sprout Riot (8) | 14 | Stay put, burger seat |
-| S7 Tideworks, SipZip (3) | 3 | Leave on the toy floor, flagged below |
+| S7 Tideworks, SipZip (3) | 3 | **Answered:** water bottles. Towers beside the Canyon Daypack (A4 trail wall) and at Pantry Row's east end |
 
 No clearly edible product sits on a toy floor. The toy rows with food-like names are Bramblepop and Asphalt Jelly (S6 soft play), Phantom Picnic (A3), Flipstone Kitchen and Map Flask & Mug (A4) and Parasite Picnic (L1 curio packs).
 
@@ -131,7 +131,7 @@ No clearly edible product sits on a toy floor. The toy rows with food-like names
 6. **Quantum Cookies #44/#45** are blockout stand-ins. The creature is a blue blob with chocolate-chip pupils and orb stalks. The three-cookie colours (teal, magenta, orange) are my first guess at "unusual".
 7. **Sapstone.** Studio #74 puts a Sapstone-style station in the employee area, "without Sapstone branding". #55 is the retail broth jar, so it is in Pantry Row. The employee tea station remains the crew seat's piece.
 8. **Brightseed Drops** (L4, Studio #87 trashed its art) has a schedule row but no art, so it is on hold with no model.
-9. **SipZip (S7 Tideworks).** Cobalt Straw, Fuchsia Sip and Lime Loop might be drinks. The Tideworks text treats the blue SipZip alien as a water toy with a drink prop, so I left them. Studio #75, #92 and #93 were kept, so please confirm.
+9. **SipZip: answered by Steven.** SipZip are reusable water bottles, not toys and not drinks. They belong beside the outdoor gear (backpacks) and also near the café. Two bottle towers in the three colours are in `art-products.mjs`: one beside the Canyon Daypack on the Adventure Club trail wall (A4, 34.8, 35.85), one at the east end of Pantry Row (-17.05, 15.35). Shots are in `products/sipzip/`. The three S7 schedule rows still need the plan seat to move.
 10. **Chromabyte wall face.** The S1/W stock face (z 2.33) stays in the schedule. The platform moved to Pantry Row. When the schedule moves the row, that face should go with it.
 11. **Quantum Cookies and Mintkind adjacency (#25).** I put them side by side in the pantry bay. The schedule still homes Quantum Cookies at S1 until the moves in section 4 are made.
 12. **Bay height.** The pantry bay faces the through lane and its back is 0.1 m from the header rail's posts. It stays below the lintel (underside 3.15 m). Check clearance at 3 m with the plan seat if the lintel is lowered.

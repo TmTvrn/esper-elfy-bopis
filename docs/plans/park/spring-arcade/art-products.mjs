@@ -212,6 +212,32 @@ function icespore(F,B){
  box(-.395,B+.82,0,.01,.03,1.05,CY,0,0,0,true)
 }
 
+// ---- SipZip bottle tower (Steven, Products review): SipZip is a reusable water bottle, not a toy and not a drink. ----
+// Three tiers of capsule bottles in the three schedule colours (Cobalt Straw, Fuchsia Sip, Lime Loop), bubble-gel
+// shells with a zip-loop cap and a straw. One tower stands beside the Canyon Daypack on the Adventure Club trail wall
+// (High Orchard), one at the east end of Pantry Row by the food court.
+function sipzip(F,B){
+ const {put,box,sign,col,ball}=F
+ const COL=[['#2f6cff','#9cc3ff'],['#ff4fa8','#ffc2e2'],['#8fe03a','#dcf7a8']]
+ col(0,B,0,.5,.08,'#24314f'); col(0,B,0,.07,1.9,'#d9e4f2')
+ for(let t=0;t<3;t++){
+  const y=B+.35+t*.52, r=.36-t*.06
+  col(0,y,0,r*2+.1,.04,'#eef6ff')
+  const n=8-t*2
+  for(let k=0;k<n;k++){
+   const a=k*tau/n+t*.3, x=cos(a)*r*.78, z=sin(a)*r*.78, [c,g]=COL[(k+t)%3]
+   put('round',x,y+.16,z,.075,.15,.075,c)                    // bubble-gel body
+   put('round',x,y+.12,z,.082,.05,.082,g,0,0,0,true)         // glossy gel band
+   col(x,y+.3,z,.07,.04,'#fafafa')                           // cap
+   put('band',x+.03,y+.36,z,.04,.04,.04,c,PI/2,0,0)          // zip loop
+   col(x-.02,y+.33,z,.012,.1,c)                              // straw
+  }
+ }
+ ball(0,B+1.98,0,.16,.16,.16,'#9cc3ff',true)
+ sign('SipZip',-.3,B+2.25,0,.7,.22,'#2f6cff',W,'#ffffff')
+ sign('Water bottles',-.3,B+2.03,0,.7,.12,'#ffffff',W,'#24314f')
+}
+
 // ---- Daily Pour cup stand (Studio #25/#76 + Products #11): blue speckled donut stand, cobalt bowl; no "coffee" ----
 function dailyPour(F,B){
  const {put,beam,sign,mesh}=F
@@ -381,6 +407,8 @@ export default function build(){
  ghost(frame(-21.2,zf,SOUTH),Y1)
  icespore(frame(-19.35,zf,SOUTH),Y1)
  dailyPour(frame(-18.1,zf,SOUTH),Y1)
+ sipzip(frame(-17.05,15.35,SOUTH),Y1)                         // SipZip water bottles: east end of Pantry Row, north of the Spindle screen
+ sipzip(frame(34.8,35.85,-PI/4),ctx.D.levels['2']+.08)      // SipZip beside the Canyon Daypack, Adventure Club trail wall (A4)
 
  bay2(frame(-23.6,16.25,NORTH),Y1)
  // ---- shared identity: header rail, pennants and one sign ---------------------------------------------------
