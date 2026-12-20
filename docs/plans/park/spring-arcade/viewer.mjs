@@ -44,8 +44,21 @@ const views={
  'roomUnder':['Underway','B',[-13,-2.9,29],[-21,-2.6,23],70,'Pump galleries under the spring.'],
  'roomSpindle':['Spindle court','0',[-22,1.62,5],[-16.4,2.5,12.4],62,'The finger post names the court and points to the next landmarks.'],
  'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
- 'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.']
+ 'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.'],
+ // Back of house (boh overhaul). Framed on the room coordinates and boh.mjs ANCHOR, not on props, so the shots survive other seats' edits.
+ 'bohTanglefinHover':['Tanglefin · hover unload','all',[-128,2.4,46],[-100,19,68],68,'The freight carrier hangs over the apron and sets pallets down with its front tentacles.'],
+ 'bohTanglefinWater':['Tanglefin · basin landing','all',[-110.8,2.3,81.5],[-131,4.2,95.5],66,'The same carrier settled on the freight basin. Amber portholes and buoy lanterns are the night landmarks.'],
+ 'bohApron':['Apron · unloading','all',[-97,7.2,45.5],[-92,3,70],70,'The pallet pad, the dock face and the carrier overhead, seen from the crew yard.'],
+ 'bohBasin':['Freight basin','all',[-148,4.6,71.6],[-129,1,97],66,'Buoy lights mark the channel from the quay to the berth.'],
+ 'bohUnderway':['Underway · Tide Way','B',[-34,-2.85,12.4],[36,-3.3,12.8],60,'Look down the south corridor: sector colour first, sign second.'],
+ 'bohUnderwayJunction':['Underway · Spine and the plaza','B',[-44.5,-2.85,22.5],[-34,-3.2,34],72,'Spine Street opens east into the utilidor plaza. Read the colour before the sign.'],
+ 'bohCrewLounge':['Crew · lounge','1',[-64.6,9.1,16.6],[-57,6.9,3.4],70,'Sleep pods and a planted quiet lounge, kept away from the games and the kitchen.'],
+ 'bohCrewKitchen':['Crew · kitchen','1',[-41.2,7.4,2.4],[-49,6.8,6.5],72,'The free kitchen from its south-east corner.'],
+ 'bohLocker':['Crew · lockers','1',[-57.5,7.7,30.3],[-57.5,7.2,21],66,'Down an aisle of the changing hall: locker rows, benches, showers at the far end.'],
+ 'bohBriefing':['Crew · team briefing','0',[-58,1.65,45.2],[-63.5,2.3,53.5],74,'Where the shift huddles before the floor: the room between clock-in and the stairs.'],
+ 'bohClockIn':['Crew · clock in','0',[-76,1.75,30.6],[-66,2.6,36],74,'The crew entrance: the first place a shift starts.']
 }
+const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
@@ -107,11 +120,18 @@ function choose(id){
 }
 for(const [k,[name]] of Object.entries(views))$('goto').add(new Option(name,k))
 for(const k of Object.keys(views)){
- if((k.startsWith('room')&&!shortcuts[k])||['TREE','Arrival','Clock'].includes(k))continue
+ if((k.startsWith('room')&&!shortcuts[k])||k.startsWith('boh')||['TREE','Arrival','Clock'].includes(k))continue
  const b=document.createElement('button')
  b.textContent=shortcuts[k]|| (k.startsWith('deck')?levels[k.slice(4)]:k);b.dataset.id=k
  b.onclick=()=>choose(k)
  $(k.startsWith('deck')?'decks':'tours').append(b)
+}
+// One footer button walks the back-of-house views in shift order: clock in, crew rooms, apron and carrier, basin, Underway.
+{
+ const b=document.createElement('button');b.textContent='Back of house ▸';b.title='Step through the crew campus, dock, basin and Underway'
+ let at=-1
+ b.onclick=()=>{at=(at+1)%bohTour.length;choose(bohTour[at])}
+ $('tours').append(b)
 }
 $('sit').onclick=()=>{
  if(seated){
