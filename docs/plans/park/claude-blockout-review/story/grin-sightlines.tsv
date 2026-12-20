@@ -1,0 +1,5 @@
+state	zone	rays	clear_before	clear_after
+shut	side	480	0	0
+shut	bypass	200	0	0
+open	side	480	83	0
+open	bypass	200	71	0

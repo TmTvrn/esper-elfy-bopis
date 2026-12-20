@@ -6,7 +6,8 @@ const vec = p => new THREE.Vector3(...p)
 const gold = 0xb0743d, gilt = 0xffbc53, bone = 0xffe9b8, ink = 0x1c1020
 const cherry = 0x541635, red = 0xb32144, garnet = 0x801331
 const teal = 0x18404a, rust = 0xbd5738, acid = 0xc1f734, iron = 0x112234
-const lamps = new Set([bone, gilt, acid, 0xff7817, 0xfffbd9])
+const exitGreen = 0xc2f7bf, amber = 0xffb845
+const lamps = new Set([bone, gilt, acid, 0xff7817, 0xfffbd9, exitGreen, amber])
 
 // Batch the static study by lighting treatment. Bake individual primitive transforms
 // into vertex positions so the dozens of tiny enamel stitches need no extra draws.
@@ -63,7 +64,7 @@ export function theatre(group) {
 
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
-    curve(gold, [[1.45*s,.028,.1],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[8*s,.028,14.4]], .028)
+    curve(gold, [[1.45*s,.028,.1],[3.15*s,.028,1.4],[3.15*s,.028,3.0],[1.45*s,.028,4.3],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[(s<0?8:6.9)*s,.028,14.4]], .028)
     for (const z of [4.5, 6, 7.5, 9]) for (let i = 0; i < 4; i++) {
       const x = (1.9 + .8*i)*s
       box(ink, [x,.22,z], .55,.43,.58)
@@ -74,6 +75,66 @@ export function theatre(group) {
       box(gold, [x+.35*s,.6,z], .07,.1,.78)
     }
   }
+
+  // House dressing. Draped bays recede along both walls, and swags darken the ceiling
+  // so the lit mouth is the brightest, most detailed plane in the room (guide §2, §12).
+  for (const s of sides) for (const z of [1.4, 3.9, 6.4, 8.9, 11.4]) {
+    if (s > 0 && z > 7) continue
+    rod(gold, [9.72*s,2.3,z], [9.72*s,7.25,z], .1, .075)
+    bulb(gilt, [9.6*s,4.1,z], .11, .16, .11)
+    bulb(gold, [9.62*s,2.3,z], .16, .1, .16)
+    if (z < 11) {
+      curve(cherry, [[9.6*s,7.3,z],[9.55*s,6.55,z+1.25],[9.6*s,7.3,z+2.5]], .26)
+      curve(gold, [[9.45*s,7.0,z+.15],[9.4*s,6.3,z+1.25],[9.45*s,7.0,z+2.35]], .035)
+    }
+  }
+  // A dark tent of radial swags over the house, kept north of z 12.3 out of the sight cone.
+  bulb(gold, [0,7.42,6.5], .55, .18, .55)
+  bulb(gilt, [0,7.3,6.5], .2, .1, .2)
+  for (let i = 0; i < 12; i++) {
+    const a = i*pi/6, ex = Math.max(-9.5, Math.min(9.5, 13*Math.sin(a))), ez = Math.max(.6, Math.min(12.2, 6.5 + 13*Math.cos(a)))
+    curve(i%2 ? garnet : cherry, [[0,7.38,6.5],[ex*.5,6.75,6.5+(ez-6.5)*.5],[ex,7.4,ez]], .3)
+  }
+  // Fringed valance on both sides of the forked mask, the top edge of the reveal frame.
+  for (const s of sides) {
+    for (let i = 0; i < 4; i++) {
+      const x0 = 2.4 + i*1.9
+      curve(i%2 ? garnet : cherry, [[x0*s,7.45,14.1],[(x0+.95)*s,6.75,14.05],[(x0+1.9)*s,7.45,14.1]], .3)
+      curve(gold, [[x0*s,7.15,13.8],[(x0+.95)*s,6.42,13.76],[(x0+1.9)*s,7.15,13.8]], .045)
+      for (let k = 1; k < 5; k++) bulb(gold, [(x0+k*.38)*s,6.62-.18*Math.sin(k*pi/5),13.74], .045, .12, .045)
+    }
+    // Rigging pulleys above the wings, the overhead hint of a working stage.
+    ring(iron, [(8.6)*s,6.6,15.9], .55, .09)
+    bulb(gold, [(8.6)*s,6.6,15.9], .14)
+    rod(iron, [(8.6)*s,6.05,15.9], [(8.6)*s,1.2,15.9], .022)
+    bulb(iron, [(8.6)*s,1.15,15.9], .16, .3, .16)
+  }
+
+
+  // Reveal flat 2.2 m inside the south aperture. With the admission curtain open, the bright
+  // bypass sees a closed velvet lip, not the stage (opt-in). Guests round it on 2.1 m lanes
+  // following the split stitch, then the mouth opens in one view (guide §2 squeeze and reveal).
+  box(ink, [0,1.5,2.22], 5.4, 3.0, .14)
+  for (let i = 0; i < 14; i++) bulb(i%2 ? cherry : 0x380f23, [-2.6+i*.4,1.45,2.1], .2, 1.42, .14)
+  rod(gold, [-2.72,3.02,2.08], [2.72,3.02,2.08], .06)
+  rod(gold, [-2.72,.08,2.08], [2.72,.08,2.08], .04)
+  curve(red, [[-2.5,2.55,2.0],[0,2.05,1.96],[2.5,2.55,2.0]], .2)
+  curve(red, [[-2.5,2.55,2.0],[0,2.9,1.96],[2.5,2.55,2.0]], .14)
+  for (let i = -5; i <= 5; i++) box(bone, [i*.4,2.32+.0026*i*i*4,1.86], .2,.22,.06)
+
+  // East exit lock. The side door at z 9.7-12.3 stays open for discharge, but a full-height
+  // lined baffle and north return mean no straight line from the bypass reaches the stage.
+  // Guests turn south out of the house, walk 2.7 m wide past the baffle and leave east.
+  box(ink, [7.1,3.8,10.87], .16, 7.6, 5.74)
+  box(ink, [8.5,3.8,13.82], 2.84, 7.6, .16)
+  box(ink, [8.53,5.3,8.0], 2.78, 4.6, .16)
+  for (let i = 0; i < 14; i++) bulb(i%2 ? cherry : 0x380f23, [6.98,3.6,8.25+i*.4], .2, 3.5, .22)
+  for (let i = 0; i < 7; i++) bulb(i%2 ? cherry : 0x380f23, [7.5+i*.4,5.3,7.88], .2, 2.2, .14)
+  rod(gold, [6.92,.1,8.0], [6.92,.1,13.75], .04)
+  rod(gold, [6.92,7.2,8.0], [6.92,7.2,13.75], .05)
+  rod(gold, [7.2,3.0,7.86], [9.86,3.0,7.86], .06)
+  box(exitGreen, [8.53,3.12,7.84], 1.6, .08, .03)
+  curve(gold, [[4.9,.028,7.1],[7.6,.028,7.25],[8.55,.028,8.3],[8.55,.028,11]], .022)
   // The stage is a segment of a large oval. Hide the crossover behind its back drape.
   box(ink, [0,.3,16.7], 19.8,.6,2.5)
   box(ink, [0,3.95,17.9], 15,6.7,.12)
@@ -135,8 +196,10 @@ export function theatre(group) {
       const t=(i+.65)*.21, x=4.96*Math.sin(t), y=.71+5.16*Math.cos(t)
       const dx=.43*Math.sin(t), dy=(i===1 || i===5 ? 1.07 : .77)*Math.cos(t)+.12
       const a=point(x,y,15.51), b=point(x-dx*.44,y-dy*.6,15.49)
-      rod(0xffcc97,a,b,.4,.27)
-      rod(bone,b,point(x-dx,y-dy,15.48),.28,.03)
+      // Fangs at 1.5x the first study so the hem reads as a mouth from the back row.
+      const k=i ? 1.5 : 1.2, c=point(x-dx*.66,y-dy*.9,15.49)
+      rod(0xffcc97,a,c,.46,.31)
+      rod(bone,c,point(x-dx*k,y-dy*k,15.48),.32,.03)
       bulb(gilt,point(x,y+.2,15.22),.082)
     }
     // A high forked mask over a pleated fan collar.
@@ -153,9 +216,12 @@ export function theatre(group) {
 
 
   // Mab Milktooth. All points on her split porcelain face share a cocked head axis.
-  const doll = (x,y,z=15.95) => [centre+x,y,z]
+  // Lifted 0.3 m on a taller spindle so her shoes clear the heads of the row in front.
+  const lift = .3, doll = (x,y,z=15.95) => [centre+x,y+(y>.6?lift:0),z]
   rod(gold,doll(0,.57),doll(0,.8),1.43,1.27,32)
   rod(silk,doll(0,.8),doll(0,.87),1.25,1.25,32)
+  // Pale follow-spot pool keeps her red shoes readable after dark and in grey.
+  rod(0xfffbd9,doll(0,.87),doll(0,.885),.92,.92,32)
   const face = (x,y,d=0) => doll(.39+.92*x+.39*y,3.41-.39*x+.92*y,15.8-d)
   for (const s of sides) {
     const hip=doll(.15*s,1.93), knee=doll(.18*s-.18,1.52), foot=doll(.27*s-.29,1.07)
@@ -362,22 +428,86 @@ export function sluice(group) {
     curve(slate,[[x,1.95,5.48],[x+.15,1.98,4.87],[x+.25,1.43,4.61]],.141)
     curve(i%2?slime:moss,[[x,2.04,5.6],[x+.1,2.12,4.82],[x+.34,1.39,4.53]],.059)
   }
-  rod(hide,[-3.07,4.16,8.76],[-.86,4.69,7.54],.889,.68)
-  bulb(slate,[-.86,4.69,7.54],.76,.75,.76)
-  rod(hide,[-.86,4.69,7.54],[-.21,4.51,5.64],.63,.5)
-  bulb(slate,[-.07,4.46,5.59],.81,.49,.62)
+  // The reaching arm arcs up over the brim and the hand comes down towards the guest.
+  // A 1.4x palm, splayed knuckles and curled fingers hang 4-6 m ahead of the reveal camera,
+  // in the top third of its frame. Claw tips stop at 3.5 m, above the 3.4 m dry-lane limit.
+  const H = (x,y,z) => [x,y-.1,z+1.45]
+  rod(hide,[-3.07,4.16,8.76],H(-1.35,5.45,8.05),.95,.74)
+  bulb(slate,H(-1.35,5.45,8.05),.82,.8,.82)
+  rod(hide,H(-1.35,5.45,8.05),H(.05,5.0,5.25),.7,.55)
+  bulb(slime,H(-.62,5.62,6.6),.09,.24,.09)
+  bulb(slate,H(.2,4.85,4.75),1.12,.6,.92,-.12)
+  bulb(hide,H(.2,5.2,4.9),.85,.35,.7)
   for(let i=0;i<4;i++) {
-    const x=-.6+.39*i, y=4.46-.12*Math.abs(i-1), z=4.52+.108*Math.abs(i-1)
-    const knuckle=[x*1.22,y,z], tip=[x*1.36,y-.62,z-.11]
-    rod(hide,[x,4.54,5.5],knuckle,.22,.177)
-    bulb(slate,knuckle,.21)
-    rod(slate,knuckle,tip,.191,.12)
-    rod(iron,tip,[tip[0],tip[1]-.12,z+.18],.132,.01)
-    if(i===1 || i===2) bulb(slime,[x*1.2,y-.53,z-.26],.072,.166,.072)
+    const x=-.72+.62*i, spread=(i-1.5)*.16
+    const knuckle=H(x,4.72+.05*Math.abs(i-1.5),3.92), mid=H(x+spread,4.45,3.18), tip=H(x+spread*1.4,3.88,2.86)
+    rod(hide,H(x*.6+.08,4.85,4.6),knuckle,.31,.27)
+    bulb(slate,knuckle,.31)
+    rod(slate,knuckle,mid,.27,.23)
+    bulb(slate,mid,.24)
+    rod(slate,mid,tip,.22,.15)
+    rod(0xe3c756,tip,[tip[0],3.5,tip[2]+.2],.15,.01)
+    curve(i%2?slime:moss,[H(x,4.98,3.98),H(x+spread,4.7,3.2),H(x+spread*1.3,4.1,2.88)],.07)
+    if(i===1 || i===2) {
+      bulb(slime,[tip[0]+.05,3.64,tip[2]-.04],.08,.13,.08)
+      bulb(acid,[tip[0]+.02,4.15,tip[2]-.12],.06,.12,.06)
+    }
   }
+  // Thumb hooks low on the wet side so the hand reads as gripping, not floating.
+  rod(hide,H(-.6,4.7,4.9),H(-1.35,4.2,4.15),.3,.24)
+  rod(slate,H(-1.35,4.2,4.15),H(-1.55,3.85,3.7),.24,.15)
+  rod(0xe3c756,H(-1.55,3.85,3.7),[-1.62,3.52,5.27],.14,.01)
   for(let i=0;i<4;i++) {
     const x=-4.55+.37*i, y=4.29+.09*Math.sin(2*i)
     curve(i%2?slime:moss,[[x,y,7.84],[x-.13,y-.17,6.94],[x+.07,3.42,6.35],[x+.18,2.36+i*.21,6.19]],.093)
   }
+
+  // Receding falls over the wet bank. Spacing tightens like the ribs so the run feels longer.
+  for (const [i,z] of [9.9,11.9,13.6,15.0,16.15,17.1].entries()) {
+    const r=.13-.012*i
+    rod(acid,[-2.95,4.3,z],[-2.95,1.32,z],r)
+    bulb(slime,[-2.95,1.3,z],r*3.2,.07,r*3.2)
+    rod(rust,[-3.2,4.42,z],[-2.85,4.42,z],r+.12)
+  }
+  ribs.forEach((z,i) => {
+    curve(slime,[[-2.45,4.62,z],[-2.55,4.0,z+.05],[-2.6,3.1+.1*i,z+.08]],.06)
+    bulb(acid,[-2.6,3.05+.1*i,z+.08],.08,.15,.08)
+  })
+
+  // The last 6 m. A bulkhead closes the vault end, so no upper-floor sign breaks the story.
+  // A riveted pipe mouth then squeezes the guest to 5.1 m before the quieter outfall room,
+  // where the leak runs right along the ceiling and the floor chevrons turn to the exit.
+  box(teal,[0,8.05,18.12],6.0,5.5,.2)
+  ring(rust,[0,8.0,18.0],1.7,.24)
+  bulb(shadow,[0,8.0,18.02],1.6,1.6,.06)
+  for(let i=0;i<12;i++) bulb(gold,[1.7*Math.cos(i*pi/6),8+1.7*Math.sin(i*pi/6),17.86],.07)
+  const arch=[]
+  for(let i=0;i<=12;i++){const a=i*pi/12; arch.push([-2.65*Math.cos(a),Math.max(.05,4.95*Math.sin(a)),18.05])}
+  curve(iron,arch,.3)
+  curve(rust,arch.map(([x,y,z])=>[x*.93,y*.95,z-.2]),.12)
+  for(let i=1;i<12;i++) bulb(gold,[arch[i][0]*.97,arch[i][1]*.97,17.78],.075)
+  // Copper main carries the leak over the outfall room and bends towards the lagoon door.
+  curve(copper,[[-2.2,4.7,18.4],[.2,4.75,19.2],[2.6,4.7,20.6],[3.4,4.75,21.6]],.42)
+  flange(3.4,4.75,21.68,.42)
+  for(let i=0;i<3;i++) bulb(gilt,[-1.2+i*1.7,4.12,18.9+i*.8],.28,.08,.28)
+  // Chevrons bend from the dry centreline towards the lagoon door.
+  for(let i=0;i<4;i++){
+    const t=i/3, x=.3+t*3.0, z=18.7+t*2.5, a=.25+t*.7, dx=Math.sin(a), dz=Math.cos(a)
+    for(const s of sides) rod(0xe2903c,[x-dx*.45+s*dz*.61,.067,z-dz*.45-s*dx*.61],[x,.067,z],.063,.065,6)
+  }
+  // Dressing on the blank north screen: valve wheel, gauge and one slow drip into a drain.
+  ring(iron,[-2.6,2.4,21.72],1.05,.09)
+  for(let i=0;i<6;i++) rod(iron,[-2.6,2.4,21.72],[-2.6+1.0*Math.cos(i*pi/3),2.4+1.0*Math.sin(i*pi/3),21.72],.05)
+  bulb(rust,[-2.6,2.4,21.68],.2,.2,.12)
+  bulb(iron,[-.8,3.4,21.76],.42,.42,.1)
+  bulb(bone,[-.8,3.4,21.69],.34,.34,.05)
+  rod(acid,[-.8,3.4,21.64],[-.6,3.62,21.64],.025)
+  rod(rust,[-4.4,3.8,21.6],[-4.4,3.8,21.1],.12)
+  bulb(acid,[-4.4,3.45,21.1],.08,.16,.08)
+  box(iron,[-4.4,.03,21.1],.9,.03,.9)
+  // Pipe-collar frame around the exit, the foreground edge of the next reveal.
+  for(const x of [.82,5.95]) rod(steel,[x,0,21.75],[x,4.3,21.75],.16)
+  rod(steel,[.82,4.3,21.75],[5.95,4.3,21.75],.19)
+  bulb(amber,[3.38,4.05,21.7],.32,.1,.24)
   finish()
 }
