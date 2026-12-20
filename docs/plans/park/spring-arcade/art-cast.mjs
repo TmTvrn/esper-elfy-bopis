@@ -7,8 +7,8 @@
 //    Hushlurk, Mirebelly, Mab Milktooth, Tallowgob, Madame Devoura, Gorehusk. Mab and Devoura are toy-scale retail editions
 //    for the lit case; the stage giants stay in theatre.mjs and are not touched.
 //    Cabinet 13 nook: Madam Lining on a plinth at x -37.6..-36.4, z 67.9..69.1, facing south, beside the L1/W run.
-//  GOO SLUICE (level 0)            Mutation Station rainbow-panel wall display on the east wall, x -29.0..-28.15, z 38.6..41.6 (polish2: moved south of the curio Mondomold island).
-//    Goo Crew / Gloop Lab stand (Jellykeep, Bubblepox), x -28.9..-28.2, z 32.7..34.4 (polish2: moved north, beside the S3/E run).
+//  GOO SLUICE (level 0)            Mutation Station rainbow-panel wall display on the east wall, x -29.0..-28.15, z 33.0..36.0 (back in place: goo2 moved Mondomold to the outfall west wall; the foam blaster now holds z 38.75..39.55).
+//    Goo Crew / Gloop Lab stand (Jellykeep, Bubblepox), x -28.9..-28.2, z 36.5..38.3.
 //  UNDERSTONE (level 0)            Deep Glow cradle against the south wall pocket, x 2.1..5.4, z 57.5..59.0: Shardling, Dame Clast, Vug.
 //  AGATE LAGOON (level 0)          Sniffle's walnut cabinet at the west end of the aisle, x -35.3..-34.5, z 47.5..49.0.
 import * as T from 'three'
@@ -511,10 +511,10 @@ export default function build(){
  // ---- GOO SLUICE (level 0): east wall, x -29.0..-28.15 ---------------------------------------------------------------
  ctx.group('details0')
  {
-  const f=frame(-28.18,L0,40.1,0,1)      // polish2: was z 34.5; the curio Mondomold island (centre -30.4, 36.2, rotated) reaches x -28.54 at z 35.5 and sat inside the display
+  const f=frame(-28.18,L0,34.5,0,1)      // polish2 had moved this to z 40.1 to dodge the old Mondomold island; goo2 has since moved Mondomold away and put the foam blaster at z 38.75..39.55
   mutation(f)
   // Goo Crew / Gloop Lab stand
-  const nz=33.55, ex=-28.18         // polish2: was z 37.5, 0.45 m from the island's south-east edge; now beside the S3/E run (z 30.5..32.5)
+  const nz=37.5, ex=-28.18
   ctx.put('box',ex-.04,L0+1.2,nz,.06,1.8,1.9,'#12383a',0,0,0,false)
   ctx.sign('Goo Crew',ex-.1,L0+1.95,nz+.5,.8,.2,'#12383a',-PI/2,'#d4f06a')
   ctx.sign('Gloop Lab',ex-.1,L0+1.95,nz-.5,.8,.2,'#12383a',-PI/2,'#7ee8ff')
