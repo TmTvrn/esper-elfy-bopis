@@ -179,7 +179,7 @@ const allow = [
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
   /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
-  /^art-source\/shelf-atlas\/display-lab\/(?:(?:catalog|staging)\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
+  /^art-source\/shelf-atlas\/display-lab\/(?:(?:catalog|staging)\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/(?:\d\d|sofubi-0[1-6])\.webp|scenery\/[a-z]+\.glb)$/,
   /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
   /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,

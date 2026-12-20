@@ -183,3 +183,18 @@ test('M07 & P5-4: trailing-slash 302 redirects preserve query strings; static as
     assert.equal(second.body, '')
   })
 })
+
+test('the private floor serves the six named Sofubi brand sheets and keeps unrelated print paths closed', async () => {
+  await withServer({}, async ({ request }) => {
+    for (let n = 1; n <= 6; n++) {
+      const url = `${LAB}prints/sofubi-0${n}.webp`
+      const res = await request(url, { method: 'HEAD' })
+      assert.equal(res.status, 200, url)
+      assert.equal(res.headers['content-type'], 'image/webp')
+      assert.equal(res.headers['cross-origin-resource-policy'], 'same-origin')
+    }
+    for (const path of ['sofubi-00.webp', 'sofubi-07.webp', 'sofubi-01.webp.bak', 'vendors/']) {
+      assert.equal((await request(LAB + 'prints/' + path)).status, 404, path)
+    }
+  })
+})
