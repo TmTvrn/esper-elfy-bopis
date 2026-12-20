@@ -2,7 +2,8 @@
 // Sound garden hero stations, rough blockout, each beside the product's own shelf run:
 //   Listening Room (L2, level 1, y 6): Echo Mix (Studio #65) by the island L2/I, Rift Echo Drums (Studio #67) by the east run L2/E,
 //   Pixel Pod in the Taffy Circuit look (Products #77, a comparison candidate against Studio #66) by the north run L2/W.
-//   Understone (S5, level 0): Calyx Orbit flower demo with its reversible wand (Studio #107) south of the island S5/I.
+//   Opal Atelier (A1, level 2): Calyx Orbit flower demo with its reversible wand (Studio #107), moved from Understone into the
+//   jewelry section on the east aisle (see art-jewelry2.mjs).
 // Hero pieces are built oversize so they read at cart height: Echo Mix 3x, Drums 1.6x, Pixel Pod 2.2x, Calyx Orbit 2.6x.
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
@@ -179,16 +180,17 @@ export default function build(){
  }
 
  // =====================================================================================================
- // UNDERSTONE (S5, level 0). Floor y 0. Room x -4..7, z 57..70.
+ // OPAL ATELIER JEWELRY SECTION (A1, level 2). Floor y 12.08, east aisle, facing west. Moved from Understone (3.0, 0, 61.0).
  // =====================================================================================================
  group('sound0')
 
  // ---- Calyx Orbit (Studio #107): six cupped ivory petals round a moonstone held by copper claws, a copper turn-ring on rollers
  // with one bright satellite, a plum base on three feet, and the reversible wand in a felt cradle at the near edge:
  // violet amethyst writing tip at one end, white pearl eraser at the other.
- // Demo at (3.0, 61.0), facing south. 1.45 m south of the island S5/I (z 63.05..63.95), 2.2 m west of the east run S5/E (x 5.8).
+ // Demo at (39.0, 38.7) on level 2, facing west into the aisle. Table 1.2 m across: x 38.4..39.6, z 38.1..39.3. East wall x 40,
+ // 1.3 m clear of the ST-NE refuge (z 40.6), 2.8 m of aisle to the west (A4 west run x 35.15), 1.1 m north of the Plume Shard spinner.
  {
-  const f=frame(3.0,0,61.0,-PI/2)
+  const f=frame(39.0,12.08,38.7,PI)
   const COP='#c47a4a',IV='#f1e6cc',PLUM='#4a1f48'
   // mulberry table, 1.2 m across the top, 0.8 m high
   f.part('post',0,.37,0,.3,.74,.3,'#5b2c4f')
