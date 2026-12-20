@@ -22,7 +22,15 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 ## Shared team TODO
 
-Phase 2 · Updated 19 December 2026
+### First priority · Apply Steven’s Art Room review
+
+[Task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Decisions and numbered artwork](art-room/README.md) · Review continues at Products & Brands 17.
+
+- [ ] Compare the current back-of-house blockout with the chosen forklift, both janitorial stations, employee tea and both Icespore placements. Check customer VEYR parking and routes.
+- [ ] Carry Stillgrove lighting, Mudberry play, character placements and the selected café and product designs into the next pass. Start with Chromabyte #7 and Ghost Cream #14 in Products & Brands.
+- [ ] Link changes and review evidence in #45. Preserve originals and flag unclear verdicts for Steven.
+
+Phase 2 · Updated 20 December 2026
 
 **Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md).** Decisions 11–13 are in the [refactor decision log](refactor/README.md). Coordinate checkpoints in [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1), one owner per task. The park studies in `docs/plans/park/` are design proposals. Final creative choices stay with Steven, and nothing is active in Explore until promoted.
 
