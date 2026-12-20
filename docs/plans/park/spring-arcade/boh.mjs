@@ -27,6 +27,7 @@ import artLandscape from './art-landscape.mjs'
 import artJewelry2 from './art-jewelry2.mjs'
 import artLogos from './art-logos.mjs'
 import artWater from './art-water.mjs'
+import artWands from './art-wands.mjs'
 // Plan metres, x east, z north, y up. The freight basin sits north-west of the apron; the hover berth is over the apron.
 export const ANCHOR={
  basin:[-150,80,36,32],          // [x,z,w,d] freight basin water surface, y -0.6
@@ -36,5 +37,5 @@ export const ANCHOR={
  hull:[26,11,13]                 // Tanglefin hull length (x), height, width
 }
 export function boh(){
- for(const f of [basin,dock,tanglefin,underway,crew,crewfit,artCrew,artParking,artGarden,artProducts,artBurger,artJewelry,artSnacks,artOutdoor,artCast,artGoo,artCurio,artSound,artWorkshop,artVehicles,artGarden2,artStaff2,artLandscape,artJewelry2,artLogos,artWater,bohlook])f()
+ for(const f of [basin,dock,tanglefin,underway,crew,crewfit,artCrew,artParking,artGarden,artProducts,artBurger,artJewelry,artSnacks,artOutdoor,artCast,artGoo,artCurio,artSound,artWorkshop,artVehicles,artGarden2,artStaff2,artLandscape,artJewelry2,artLogos,artWater,artWands,bohlook])f()
 }
