@@ -73,7 +73,7 @@ A dark rock-and-violet cradle on the south wall pocket, x 2.1..5.4, z 57.5..59.0
 ## Flags for Steven
 
 1. **#15 Wind Up Cabinet** got Trash. Its note says to keep Cabinet 13 youthful. The ledger asks whether #15 is a stage render (cast kept) or a cast member. I built nothing for it.
-2. **#16 Yolk and #18 Dribble** have no verdict (status unclear). No figures were built. Both are on the L1/W shelf as portraits already (Dribble at 3505 mm). Yolk's schedule entry was not checked. Please decide if both are kept youthful cast so I can add them.
+2. **#16 Yolk and #18 Dribble** have no verdict (status unclear). No figures were built. Dribble's portrait is on L1/W (3505 mm). Yolk's portrait is at High Orchard (A4/W, 3143 mm). Please decide if both are kept youthful cast so I can add them.
 3. **Mab and Devoura** appear twice: giant on stage (`theatre.mjs`) and as small retail editions in the case. Say if you want one of them removed.
 4. **Letter-monster heads in #83**: the print shows four of the letter characters (A, T bone, I, O). I extended them to eight bodies with swappable heads for the six to ten ask. Please say if the extra bodies are wrong.
 5. **Madam Lining at L1 vs Sniffle at S7**: the schedule puts them in different rooms. They are ~30 m apart, so the caretaker link is not visible. A small Lining plinth at the reef would fix that if you want.
