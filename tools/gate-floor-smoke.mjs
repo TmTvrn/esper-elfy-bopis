@@ -3,6 +3,8 @@
 // memory-hungry under software WebGL: run it alone, never in parallel with another browser.
 // node tools/gate-floor-smoke.mjs OUT_JSON
 //   GATE_PORT (default 5397), GATE_CHANNEL (e.g. "chrome" on a Mac; default: Playwright's Chromium)
+//   GATE_ACTION_TIMEOUT_MS extends the Playwright action budget on CPU-only hosts.
+//   Default is Playwright's 30 seconds. Navigation and all pass conditions are unchanged.
 // Checks:
 //   1. Every `floor/?…shot=<name>` link in tracked text files names a known fixed view
 //      (floorQA.settle rejects unknown keys before its first await; `overview` is handled by run.js).
@@ -25,6 +27,10 @@ const ROOT = process.env.GATE_TREE || path.resolve(path.dirname(fileURLToPath(im
 const outFile = process.argv[2]
 if (!outFile) throw Error('usage: node tools/gate-floor-smoke.mjs OUT_JSON')
 const port = process.env.GATE_PORT || '5397'
+const actionTimeout = Number(process.env.GATE_ACTION_TIMEOUT_MS ?? 30000)
+if (!Number.isSafeInteger(actionTimeout) || actionTimeout < 30000 || actionTimeout > 600000) {
+  throw Error('GATE_ACTION_TIMEOUT_MS must be an integer from 30000 to 600000')
+}
 const base = `http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/floor/`
 const { chromium } = createRequire(import.meta.url)('playwright')
 
@@ -33,7 +39,7 @@ const grep = execFileSync('git', ['grep', '-h', '-o', '-I', '-E', 'floor/\\?[^ )
   { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString()
 const shots = [...new Set([...grep.matchAll(/shot=([A-Za-z0-9_-]+)/g)].map(m => m[1]))].sort()
 
-const report = { base, shots: shots.length, unknownShots: [], pages: {}, http: [], pageErrors: [],
+const report = { base, actionTimeout, shots: shots.length, unknownShots: [], pages: {}, http: [], pageErrors: [],
   consoleErrors: [], unknownShotWarnings: [], lfsPointers: [] }
 const server = spawn(process.execPath, [path.join(ROOT, 'art-source/shelf-atlas/display-lab/tools/serve.mjs'), port],
   { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] })
@@ -46,6 +52,7 @@ try {
   report.browser = browser.version()
   async function open(query) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+    page.setDefaultTimeout(actionTimeout)
     page.on('pageerror', e => report.pageErrors.push(`${query}: ${e.message}`))
     page.on('console', m => {
       if (m.type() === 'error') report.consoleErrors.push(`${query}: ${m.text()}`)
