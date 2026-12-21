@@ -1302,6 +1302,73 @@ function gloxnor(group){
       [x-.074,2.21,4.49,.075,.085,acid],[x-.032,1.65,4.44,.054,.052,lime]],'z',6)
     part('seed',x-.07,2.18,4.40,.028,.075,.022,0xf6ff9e,0,true)
   }
+  // ---- Pass 3 (Claude): long arm, independent claws, heavy lime sheets, bubbling tubs, bold chevrons ----
+  // Flat lime curtain that thins into a bead; width runs across the aisle, thickness along it.
+  const sheet=(x,y,z,w,len,th=.07,ax=0)=>{
+    const end=y-len
+    shell([[x,y,z,w,th*.55,lime],[x,y-len*.35,z,w*.9,th,acid],[x+ax*.5,y-len*.72,z,w*.72,th*1.2,lime],
+      [x+ax,end+.13,z,w*.46,th*1.5,acid],[x+ax,end,z,0,0,lime]],'y',8)
+    beadPip(x+ax-w*.35,end+.1,z-th,.038);beadPip(x+ax+w*.4,end+.18,z-th,.032)
+  }
+  // Residue settles only on the tank skin, the pan and the rim ledge, never on the dry lane.
+  const splat=(x,z,r,y=1.345)=>{lump(x,y,z,r,.022,r*.78,0x9dec16,0,true);lump(x+r*.2,y+.012,z-r*.1,r*.5,.02,r*.38,0xd4ff3c,0,true)}
+  // Upper arm: the forearm runs back along the west wall over the tubs to a knobbed elbow.
+  shell([[-4.95,3.0,10.75,.5,.55,bruise],[-4.92,3.2,9.7,.68,.72,plum],[-4.82,3.34,8.7,.8,.84,bruise],
+    [-4.62,3.36,7.95,.92,.92,plum]],'z',8)
+  shell([[-4.93,3.63,10.6,.13,.1,lav],[-4.9,3.9,9.7,.2,.14,lav],[-4.78,4.08,8.7,.22,.15,lav],[-4.6,4.14,8.0,.2,.14,plum]],'z',5)
+  lump(-4.98,3.0,10.9,.58,.54,.54,0x944098)
+  for(let i=0;i<4;i++){
+    const z=8.3+i*.78
+    part('stone',-4.9+.03*i,3.72+.08*(i%2)+.1*i*.4-.02*i,z,.14,.36,.14,i%2?0xc972c8:lav)
+  }
+  // Slime ropes and sheets sliding off the arm onto the tank
+  sheet(-4.4,2.6,9.75,.2,1.15,.08)
+  sheet(-5.1,2.55,10.1,.16,1.0,.07)
+  leak(-4.75,2.56,8.4,.95,.09)
+  splat(-4.4,9.75,.38);splat(-5.1,10.1,.3);splat(-4.75,8.4,.3)
+  // The rail hand digs claws into the goo, each finger its own hook
+  for(let i=0;i<4;i++){
+    const x=-3.926+.362*i+.1
+    shell([[x,1.72,4.56,.13,.18,deep],[x+.01,1.58,4.5,.15,.18,gold],[x+.01,1.4,4.4,.1,.12,0xee9832],[x,1.26,4.33,0,0,0xffd66b]],'y',6)
+    shell([[x-.04,1.56,4.38,.04,.03,ivory],[x-.04,1.38,4.3,.0,.0,0xffd66b]],'y',4)
+  }
+  for(const x of [-3.72,-3.36,-3.0]) sheet(x,2.0,4.4,.15,.62,.06)
+  splat(-3.5,4.2,.42);splat(-3.0,4.35,.3)
+  // Chin and brow sheets
+  sheet(-3.15,2.6,5.36,.13,1.2,.06)
+  sheet(-2.6,2.6,5.36,.2,.95,.07)
+  splat(-3.1,5.2,.3);splat(-2.62,5.15,.3)
+  // Overhead hand: wet webs between the knuckles (stay above 3.44 m)
+  for(let i=0;i<3;i++){
+    const x=-.93+.81*i+.405
+    sheet(x,4.2,4.66+.119*i,.085,.5+.08*i,.045)
+  }
+  // Pipes shed wide sheets into the west tank
+  sheet(-3.64,2.55,9.2,.3,1.2,.1)
+  for(let i=0;i<3;i++) sheet(-3.0,2.85,11.5+i*2.4-.4,.25,1.5,.09)
+  splat(-3.64,9.0,.5);for(let i=0;i<3;i++) splat(-3.0,11.1+i*2.4,.42)
+  // Bubbling tubs: big glossy bubbles with specular pips
+  for(let i=0;i<40;i++){
+    const z=2.5+i*.37+.12*sin(i*3.1),x=-2.95-.5*((i*7)%5)-.12*sin(i*1.3),r=.09+.09*sin(i*2.3)**2
+    const c=[0xa6f028,0x7fdc1a,0xc8ff3a,0x66c81e][i%4]
+    lump(x,1.34+r*.5,z,r,r*.8,r,c,0,true)
+    part('seed',x-r*.28,1.34+r*.95,z-r*.55,r*.3,r*.34,r*.2,0xf7ffc0,0,true)
+  }
+  // Pouring return: pipe mouth with a hand valve and a thicker, brighter stream
+  lump(2.54,5.02,5.66,.58,.3,.24,0xd4ff08,0,true)
+  sheet(2.54,4.78,4.52,.4,.9,.14)
+  part('post',2.54,5.82,7.0,.07,.34,.07,0xffb541)
+  part('post',2.54,6.02,7.0,.4,.045,.4,0xd4382a)
+  part('post',2.54,6.06,7.0,.09,.06,.09,0xffb541)
+  part('box',2.54,6.04,7.0,.7,.04,.06,0xd4382a)
+  part('box',2.54,6.04,7.0,.06,.04,.7,0xd4382a)
+  splat(2.54,4.2,.52,3.87)
+  // Bold flat chevrons painted on the grating, pointing along the walk (replace the old tube ones)
+  for(let i=0;i<5;i++) for(const s of [-1,1]){
+    const z0=3+i*3.3, dx=-s*.9, dz=1.15, n=Math.hypot(dx,dz), th=Math.atan2(-dx,-dz)
+    ctx.put('box',...L(s*.46,.052,z0+.55),.3,.03,n,0xff9a24,0,th,0)
+    ctx.put('box',...L(s*.46,.056,z0+.55),.12,.03,n*.92,0xffc45a,0,th,0)
+  }
   // Return spout, with a bright multi-tone specular crest and a deep copper catch pan.
   shell([[2.54,4.96,5.72,.38,.23],[2.53,4.92,5.19,.443,.29,acid],
     [2.52,4.69,4.65,.434,.284,lime],[2.51,4.39,4.37,.373,.211,lime],
