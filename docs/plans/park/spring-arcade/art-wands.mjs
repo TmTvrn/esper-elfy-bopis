@@ -1,15 +1,15 @@
 // Art Room (#45) seat: art-wands. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
 // Products #210-211, #227-229, #255-258, #269-280 (Charmstorm promo, Dead Battery Society device, Bloblight, Aster, Core Pulse).
 //
-// WANDS & LIGHT ANNEX, Opal Atelier (A1) east edge, level 2 (floor y 12.08). It continues the jewelry cluster north of the counter
-// (x 39.1..40.0, z 28.9..33.4), on the vacated corridor floor between the A1/W run end and the ST-NE refuge. One wall bay along the
-// open east edge, 0.9 m deep (x 39.1..40.0), z 35.3..40.2, every piece facing west into the corridor:
-//   Aster demonstrator dais   x 39.1..40.0  z 35.30..36.20   (alien guide holding a wand, 2.0 m tall)
-//   Core Pulse family counter x 39.1..40.0  z 36.35..38.00   (six wands, the opened trio-case lid behind)
-//   Bloblight lamp table      x 39.08..39.92 z 38.13..38.97  (two lit lamps, lit logo cloud)
-//   Dead Battery Society curio x 39.1..40.0 z 39.10..40.20   (alien, outfit, torn-paper wall, and the Last Bar pocket charger)
-// Aisle: 1.2 m from the Tideform table (x 37.9, z 35.9..36.7) to the annex face; 1.9 m from the counter end (z 33.4) to the dais; the
-// corridor x 35.15..39.1 stays open to the ST-NE refuge (z 40.6, x 35.95..39.55).
+// JEWELRY COURT, Opal Atelier (A1, level 2, floor y 12.08). jewelry3 seat: Steven said Core Pulse and the wands belong in the jewelry section next to the
+// Calyx, so the old "Wands & Light" annex in the north corridor is gone. Every display below was modelled facing west at x 39.1..40.0 and is now moved
+// whole by the placement layer in build() (setTF), so only its place changed, not its design:
+//   Aster demonstrator dais   centre (34.00, 32.35) facing south, dais R 0.45     (behind-left of the counter, ribbon arcs to its west end)
+//   Core Pulse family counter x 34.325..35.975  z 30.85..31.75, facing south    (six wands, the opened trio-case lid behind, with a finished back)
+//   Calyx Orbit dais          centre (37.0, 31.7), R 0.9 (art-jewelry2.mjs / art-sound.mjs, unchanged), 0.125 m east of the counter end
+//   Bloblight lamp table      R 0.42 at (39.5, 38.0), z 37.58..38.42, with its own short backing panel on the east edge, z 37.15..38.85
+//   Dead Battery Society curio centre (39.4, 23.85), x 38.85..39.95, z 23.4..24.3, facing south, at the south end of the A1/E run (its stock row)
+// Corridor: nothing of this seat stands within 1.7 m of the ST-NE refuge (z 40.6), the Tideform table keeps its place, and the A1 doorway is untouched.
 // Charmstorm promo panel: x 26.1..26.4, z 31.5..32.9 (faces west to the cart lifts), 1.2 m west of the Charmstorm board (x 27.55).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
@@ -23,7 +23,21 @@ const qd=(a,b)=>new T.Quaternion().setFromUnitVectors(up,new T.Vector3(b[0]-a[0]
 const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
 
 export default function build(){
- const {put,beam,tube,group,groups}=ctx
+ const {put:rawPut,beam:rawBeam,tube:rawTube,group,groups}=ctx
+ // Rigid placement layer (jewelry3 seat). Each display below was modelled in the old annex frame (every piece facing west at x 39.1..40.0).
+ // setTF(th,px,pz,tx,tz) turns what follows by th (plan, anticlockwise) about (px,pz) and moves it to (tx,tz); clr() ends it. Geometry,
+ // beams, tubes, plates, pools and lamps all go through it, so a display keeps its design and only its place changes.
+ let TF=null
+ const setTF=(th,px,pz,tx,tz)=>{TF={th,c:cos(th),s:sin(th),px,pz,tx,tz}}
+ const clr=()=>{TF=null}
+ const tp=(x,y,z)=>{if(!TF)return [x,y,z];const a=x-TF.px,b=z-TF.pz;return [TF.tx+a*TF.c-b*TF.s,y,TF.tz+a*TF.s+b*TF.c]}
+ const put=(k,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false)=>{
+  if(!TF)return rawPut(k,x,y,z,w,h,d,c,rx,ry,rz,lit)
+  const q=rx&&rx.isQuaternion?rx.clone():new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
+  rawPut(k,...tp(x,y,z),w,h,d,c,qy(TF.th).multiply(q),0,0,lit)
+ }
+ const beam=(a,b,r,c,lit=false)=>rawBeam(tp(...a),tp(...b),r,c,lit)
+ const tube=(pts,r,c,lit=false,smooth=false)=>rawTube(pts.map(q=>tp(...q)),r,c,lit,smooth)
  group('wands2')
  const own=()=>group('wands2'),night=()=>group('night2')
  // aligned primitive from a to b (cone, cylinder, flute...) with radius r; apex or top at b
@@ -40,7 +54,7 @@ export default function build(){
    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
    cache.set(key,new T.MeshBasicMaterial({map:t,transparent:true}))
   }
-  const m=new T.Mesh(new T.PlaneGeometry(w,h),cache.get(key));m.position.copy(V(x,y,z));m.rotation.y=ry;own().add(m);return m
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),cache.get(key));m.position.copy(V(...tp(x,y,z)));m.rotation.y=ry+(TF?TF.th:0);own().add(m);return m
  }
  const label=(txt,bg,fg,x,y,z,w,h,ry=WEST,font='bold')=>plate('L'+txt+bg+fg+w,Math.round(w*400),Math.round(h*400),(a,cw,ch)=>{
   a.fillStyle=bg;a.fillRect(0,0,cw,ch);a.fillStyle=fg;a.fillRect(5,5,3,ch-10);a.fillRect(cw-8,5,3,ch-10)
@@ -53,21 +67,21 @@ export default function build(){
   a.fillStyle=g;a.fillRect(0,0,128,128)
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
   const m=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2}))
-  m.rotation.x=-PI/2;m.position.copy(V(x,y,z));m.scale.setScalar(r);night().add(m);own()
+  m.rotation.x=-PI/2;m.position.copy(V(...tp(x,y,z)));m.scale.setScalar(r);night().add(m);own()
  }
- const lamp=(x,y,z,col,power,range)=>{const p=new T.PointLight(col,power,range,2);p.position.copy(V(x,y,z));night().add(p);own()}
+ const lamp=(x,y,z,col,power,range)=>{const p=new T.PointLight(col,power,range,2);p.position.copy(V(...tp(x,y,z)));night().add(p);own()}
  const rgba=(r,g,b)=>k=>`rgba(${r},${g},${b},${k})`
 
  // =====================================================================================================================
- // ANNEX BACK WALL: a plum panel on the open east edge, gold coping, header sign "Wands & Light".
+ // BLOBLIGHT BACKING PANEL (was the annex back wall; the annex is gone, see the header). A short plum panel with gold coping on the open
+ // east edge behind the Bloblight table only. Drawn in Bloblight space (z 37.7..39.4) and moved by TFB, so it ends at z 38.85 in the world.
  // =====================================================================================================================
- put('box',39.97,FY+1.45,37.75,.06,2.9,4.95,PLUM2)                       // back panel x 39.94..40.0, z 35.28..40.22
- put('box',39.95,FY+2.92,37.75,.1,.05,5.0,GOLD)
- put('box',39.95,FY+.02,37.75,.1,.04,5.0,GOLD)
- // thin gold posts between the four bays
- for(const z of [36.28,38.06,39.04])put('box',39.55,FY+.5,z,.9,1.0,.03,GOLD,0,0,0)
- label('Wands & Light','#1a0c2a','#ffd98a',39.9,FY+2.62,36.5,2.6,.44)
- put('box',39.93,FY+2.62,36.5,.02,.48,2.66,GOLD,0,0,0,true)
+ const TFB=[0,0,0,0,-.55]
+ setTF(...TFB)
+ put('box',39.97,FY+1.15,38.55,.06,2.3,1.7,PLUM2)
+ put('box',39.95,FY+2.32,38.55,.1,.05,1.75,GOLD)
+ put('box',39.95,FY+.02,38.55,.1,.04,1.75,GOLD)
+ clr()
 
  // =====================================================================================================================
  // ASTER DEMONSTRATOR (#273-274; the hand emerging from the ensemble case). Original alien guide, 2.0 m tall, standing on a lit dais,
@@ -75,6 +89,7 @@ export default function build(){
  // copper trim and a petal ruff, antennae with violet bulbs, a teal crescent mark. Right arm (north) raises the wand and a ribbon of
  // light arcs to the Core Pulse counter; left arm (south) offers a floating pearl-petal flower. Faces west.
  // =====================================================================================================================
+ setTF(PI/2,39.55,35.75,34.0,32.35)           // jewelry3: Aster now stands in the court, facing south, behind-left of the Core Pulse counter
  {
   const cx=39.55,cz=35.75,yD=FY+.12
   put('post',cx,FY+.06,cz,.45,.12,.45,PLUM2)
@@ -120,12 +135,12 @@ export default function build(){
   beam(at(-.1),at(.5),.017,COPPER);beam(at(.18),at(.26),.021,COPPER2)
   beam(at(.5),at(.62),.022,'#3b1d5a');put('seed',...at(.64),.027,.034,.027,AMETHL,0,0,0,true)
   for(const f of [-1,0,1])beam(hd,[hd[0]-.05,hd[1]+.04,hd[2]+f*.03+.02],.006,MINT)    // fingers
-  // ribbon of light from the baton tip over to the Core Pulse counter, with sparkles along it
-  const tip=at(.66)
-  const rib=[tip,[39.2,tip[1]+.12,36.35],[39.4,tip[1]+.17,36.95],[39.52,tip[1]+.05,37.4],[39.55,FY+1.7,37.7]]
-  tube(rib,.011,'#c9a0ff',true,true)
-  for(const t of [.15,.3,.5,.7,.9]){const i=t*(rib.length-1),a=Math.floor(i),b=Math.min(a+1,rib.length-1),f=i-a
-   put('seed',rib[a][0]+(rib[b][0]-rib[a][0])*f,rib[a][1]+(rib[b][1]-rib[a][1])*f+.05,rib[a][2]+(rib[b][2]-rib[a][2])*f,.018,.018,.018,t>.5?WARM:'#ffffff',0,0,0,true)}
+  // ribbon of light from the baton tip, up over her head and east to the west end of the Core Pulse counter (world coordinates), with sparkles
+  const tw=tp(...at(.66))
+  const rib=[tw,[tw[0]+.2,tw[1]+.38,tw[2]-.06],[tw[0]+.62,tw[1]+.42,tw[2]-.16],[tw[0]+.95,tw[1]+.12,tw[2]-.4],[34.62,FY+1.72,31.3]]
+  rawTube(rib,.011,'#c9a0ff',true,true)
+  for(const t of [.12,.25,.38,.5,.62,.75,.9]){const i=t*(rib.length-1),a=Math.floor(i),b=Math.min(a+1,rib.length-1),f=i-a
+   rawPut('seed',rib[a][0]+(rib[b][0]-rib[a][0])*f,rib[a][1]+(rib[b][1]-rib[a][1])*f+.05,rib[a][2]+(rib[b][2]-rib[a][2])*f,.018,.018,.018,t>.5?WARM:'#ffffff',0,0,0,true)}
   // left arm (south), palm up, with a floating pearl-petal flower (the Aster Duet disc)
   const sh2=[cx,yD+1.32,cz-.17],el2=[cx-.12,yD+1.1,cz-.3],hd2=[cx-.3,yD+1.2,cz-.32]
   put('seed',...sh2,.06,.05,.05,PLUM3)
@@ -142,6 +157,7 @@ export default function build(){
   lamp(cx-.3,yD+1.7,cz,'#e0c8ff',2.5,3.5)
   own()
  }
+ clr()
 
  // =====================================================================================================================
  // CORE PULSE FAMILY (#275-280; production wands #269-274). A plum velvet counter 0.8 m high with the opened trio-case lid (a fluted
@@ -149,6 +165,7 @@ export default function build(){
  //   Baton (ribbon baton, amethyst tip) | Duet (quartz end, amethyst end) | Lens (oval amethyst loop) | Spindle (diamond, copper spiral)
  //   | Tempo (long copper rod, amber dot buttons) | Trio (three small wands in one collar). Counter x 39.1..40.0, z 36.35..38.0.
  // =====================================================================================================================
+ setTF(PI/2,39.55,37.18,35.15,31.3)           // jewelry3: Core Pulse counter now in the court, facing south, between Aster and the Calyx dais
  {
   const TOP=FY+.8,X=39.58,Z0=36.62,DZ=.275
   put('box',39.55,FY+.4,37.18,.9,.8,1.65,PLUM)
@@ -159,6 +176,10 @@ export default function build(){
   put('half',39.9,TOP+.04,37.18,1.62,.92,.05,'#5a1f4d',0,PI/2,0)
   for(let k=-4;k<=4;k++){const a=k*PI/10;beam([39.88,TOP+.05,37.18],[39.88,TOP+.05+.86*cos(a),37.18+.8*sin(a)],.007,COPPER)}
   for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.88,TOP+.05+.88*sin(a),37.18+.81*cos(a),.014,.014,.014,COPPER2)}
+  // back of the case lid (it faces north in the court, toward the aisle by the doorway): a lit gold rim and a name plate so the back reads as finished
+  for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.935,TOP+.05+.9*sin(a),37.18+.8*cos(a),.016,.016,.016,GOLD,0,0,0,true)}
+  label('Core Pulse','#1a0c2a','#ffd98a',39.94,TOP+.4,37.18,1.1,.2,PI/2)
+  label('Core Pulse wands · Aster','#2a1540','#ffd98a',39.94,TOP+.18,37.18,1.0,.1,PI/2)
   // tilted tops: each wand leans west by t
   const t=.17,D=[-sin(t),cos(t),0]
   const wand=(i,kind)=>{
@@ -216,12 +237,14 @@ export default function build(){
   pool(39.3,FY+.06,37.18,1.6,rgba(255,170,110))
   lamp(39.2,FY+1.9,37.18,'#ffd0a0',3,4)
  }
+ clr()
 
  // =====================================================================================================================
  // BLOBLIGHT LAMP TABLE (#255 glows; #257 products are the models; #256 and #258 retired). Round wood table, two lamps: the big
  // orange blob with a cream-lit oval hole and the small blue blob on two books with a cyan-lit hole. Lit logo cloud above (#255).
  // Table R 0.42 at (39.5, 38.55); top at 0.74 m.
  // =====================================================================================================================
+ setTF(...TFB)                                // jewelry3: Bloblight table moved 0.55 m south, 1.75 m clear of the ST-NE refuge
  {
   const TX=39.5,TZ=38.55,TY=FY+.74
   put('post',TX,TY-.025,TZ,.42,.05,.42,'#8a5a34')
@@ -263,6 +286,7 @@ export default function build(){
   pool(TX-.3,FY+.06,TZ,1.2,rgba(255,170,70))
   pool(TX-.1,FY+.07,TZ+.3,.9,rgba(80,200,255))
  }
+ clr()
 
  // =====================================================================================================================
  // DEAD BATTERY SOCIETY CURIO (#227 alien, outfit and background kept; the perfume replaced by a device; #228 logo kept; #229 style
@@ -271,6 +295,7 @@ export default function build(){
  // wrinkled purple one with sleepy amber eyes, bun of dark hair, a tie-dye tank and a lime sleeve with black hearts; two arms only:
  // the left hand props the chin, the right holds the device. Torn purple and orange paper wall behind.
  // =====================================================================================================================
+ setTF(PI/2,39.55,39.65,39.4,23.85)           // jewelry3: Dead Battery curio at the south end of the A1/E run, facing south
  {
   const Z=39.65,LY=FY+.88
   // torn-paper wall: base panel with tilted purple and orange shards
@@ -345,6 +370,7 @@ export default function build(){
    a.fillStyle='#ffd23a';a.beginPath();a.moveTo(30,330);a.lineTo(70,330);a.lineTo(50,300);a.closePath();a.fill()
   },39.9,FY+2.05,Z,1.0,.56,WEST)
  }
+ clr()
 
  // =====================================================================================================================
  // CHARMSTORM STUDIO PROMOTION PANEL (#210-211; #211 is the key reference for signage, palette and graphics). A big-box endcap

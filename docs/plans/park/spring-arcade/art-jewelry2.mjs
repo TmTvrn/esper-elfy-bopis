@@ -206,10 +206,10 @@ export default function build(){
  {
   const DX=37.0,DZ=31.7,DH=.14,CY=15.35,CEIL=17.15
   const PINK='#ff8fd0',LILAC='#d9c2ff',ROSE='#ffc2e8'
-  // rug under the court, x 35.95..39.1 (to the counter front), z 29.9..33.6
-  put('box',37.525,FY+.01,31.75,3.15,.02,3.7,GOLD2)
-  put('box',37.525,FY+.011,31.75,3.07,.02,3.62,PLUM2)
-  put('box',37.525,FY+.012,31.75,2.9,.02,3.45,'#5a3a86')
+  // rug under the court, x 33.55..39.1 (west end now under Aster and the Core Pulse counter, east end at the jewelry counter front), z 29.9..33.6
+  put('box',36.325,FY+.01,31.75,5.55,.02,3.7,GOLD2)
+  put('box',36.325,FY+.011,31.75,5.47,.02,3.62,PLUM2)
+  put('box',36.325,FY+.012,31.75,5.3,.02,3.45,'#5a3a86')
   // runway lights: a ring of lit beads inlaid in the rug round the dais
   for(let k=0;k<28;k++){const a=k*PI/14;put('post',DX+1.04*cos(a),FY+.03,DZ+1.04*sin(a),.045,.012,.045,k%2?ROSE:WARM,0,0,0,true)}
   // turntable dais, 0.14 m high and 1.8 m across, with a lit gold top rim, a lit pink foot ring and marquee bulbs round the side
@@ -246,9 +246,82 @@ export default function build(){
   put('stone',DX,CY-.12,DZ,.13,.3,.13,'#ffffff',0,0,0,true)
   for(let k=0;k<6;k++){const a=k*PI/3,x=DX+.24*cos(a),z=DZ+.24*sin(a);put('stone',x,CY-.02-(k%2)*.06,z,.04,.1,.04,HUE[k%4],0,a,0,true)}
   // hanging sign over the south side of the court, two faces, on two gold rods
-  for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',DX,FY+2.2,30.2+dz,2.2,.4,'#2a1540',ry,'#ffd98a')
-  for(const u of [-.95,.95]){beam([DX+u,FY+2.4,30.2],[DX+u,CEIL-.05,30.2],.01,GOLD)}
-  put('box',DX,FY+2.42,30.2,2.3,.04,.06,GOLD)
+  // (jewelry3: widened to 3.4 m and centred on x 36.1 so it spans the Core Pulse counter and the Calyx dais)
+  const SX=36.1
+  for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',SX,FY+2.2,30.2+dz,3.4,.5,'#2a1540',ry,'#ffd98a')
+  for(const u of [-1.55,1.55]){beam([SX+u,FY+2.45,30.2],[SX+u,CEIL-.05,30.2],.01,GOLD)}
+  put('box',SX,FY+2.47,30.2,3.5,.04,.06,GOLD)
+  // crystal mobile over the wand pair (jewelry3): a smaller sister of the chandelier at (34.65, 31.75), same height, with a lit crown drop,
+  // and two garlands of lit beads that swag between the two rings, so Calyx, Core Pulse and Aster read as one lit canopy
+  const MX=34.65,MZ=31.75,MR=.62
+  put('post',MX,CEIL-.03,MZ,.14,.06,.14,GOLD)
+  put('band',MX,CY,MZ,MR,MR,MR,GOLD,PI/2,0,0,false)
+  put('band',MX,CY+.22,MZ,.3,.3,.3,GOLD,PI/2,0,0,false)
+  for(const a of [PI/2,PI/2+2*PI/3,PI/2+4*PI/3]){
+   beam([MX,CEIL-.05,MZ],[MX+MR*cos(a),CY,MZ+MR*sin(a)],.01,GOLD)
+   beam([MX+MR*cos(a),CY,MZ+MR*sin(a)],[MX+.3*cos(a),CY+.22,MZ+.3*sin(a)],.007,GOLD)
+  }
+  beam([MX,CEIL-.05,MZ],[MX,CY+.25,MZ],.01,GOLD)
+  for(let k=0;k<16;k++){
+   const a=k*PI/8,x=MX+MR*cos(a),z=MZ+MR*sin(a),L=.16+.08*(k%3)
+   beam([x,CY,z],[x,CY-L,z],.004,GOLD)
+   put('stone',x,CY-L-.06,z,.04,.09,.04,HUE[k%4],0,a,0,true)
+  }
+  put('stone',MX,CY-.12,MZ,.1,.26,.1,'#ffffff',0,0,0,true)
+  for(const [ma,ca] of [[.55,PI-.5],[-.55,PI+.5]]){
+   const A=[MX+MR*cos(ma),CY,MZ+MR*sin(ma)],B=[DX+1.1*cos(ca),CY,DZ+1.1*sin(ca)]
+   for(let k=1;k<12;k++){
+    const t=k/12,sag=.16*sin(t*PI)
+    put('seed',A[0]+(B[0]-A[0])*t,CY-sag,A[2]+(B[2]-A[2])*t,.024,.024,.024,k%3===0?'#ffffff':k%3===1?WARM:ROSE,0,0,0,true)
+   }
+  }
+  // ---------------------------------------------------------------------------------------------------------------------
+  // ECLIPSE ATELIER alcove (Products #368 keep; #369 poster retired; Steven: the cloak goes with the wands and wearable accessories go in jewelry).
+  // After #368: an ivory hooded cloak, no wearer, hung on a slim open brass crescent from two near-invisible lines in a black arched alcove, three thin
+  // hoops on the back wall (one large warm-white lit ring round two gold ones, one a smoked mirror), on a shallow dark stone plinth lettered ECLIPSE
+  // ATELIER. Free-standing, facing north to the north aisle, backed on the blinkcase: centre (32.6, 32.0), x 31.8..33.4, z 31.98..32.67, 1.4 m of
+  // aisle left to the north run. Accessories (jewelry): fan clasp, eclipse hoop pendant and crescent pin, on a velvet tray on the plinth at 2x.
+  // ---------------------------------------------------------------------------------------------------------------------
+  {
+   const e=frame(32.6,FY,32.0,PI/2),OAK2='#1a1511',INK='#0b0a0d',STONE='#1a191e',STONE2='#2b2931',IVORY='#efe8d6',IVORY2='#e3dac4',BRASS='#d8b46a'
+   for(const u of [-.8,.8])e.part('box',u,1.05,.1,.14,2.1,.3,OAK2)                         // oak jambs and arched header
+   e.part('half',0,2.1,.1,1.74,.82,.3,OAK2)
+   e.part('box',0,1.05,.0,1.5,2.1,.05,INK)                                                // black back wall and arch
+   e.part('half',0,2.1,.02,1.5,.7,.05,INK)
+   e.part('box',0,.14,.34,1.6,.28,.6,STONE)                                                // shallow dark stone plinth
+   e.part('box',0,.285,.34,1.62,.025,.62,STONE2)
+   sign('Eclipse Atelier',...e.at(0,.14,.645),1.1,.17,STONE,e.ry,BRASS)
+   // three hoops: one large lit warm-white ring embracing two gold ones, the right a smoked fitting mirror
+   e.part('band',0,1.72,.07,.58,.58,.6,'#fff0c8',0,0,true)
+   e.part('band',-.32,1.6,.075,.34,.34,.5,BRASS)
+   e.part('band',.32,1.6,.075,.34,.34,.5,BRASS)
+   e.part('post',.32,1.6,.06,.33,.012,.33,'#23242d',0,PI/2)
+   e.part('seed',.34,1.62,.075,.11,.2,.012,'#b8b2a6',-.5,0,false)                          // a sliver of the cloak back in the mirror
+   // slim open brass crescent hanger on two near-invisible lines
+   e.part('band',0,1.98,.24,.27,.27,.35,BRASS)
+   for(const u of [-.26,.26])beam(e.at(u,1.98,.24),e.at(u*.9,2.7,.24),.0035,'#d9d2c0')
+   // the cloak: hood turned right with a pale inner fold, tall crown, sweeping asymmetric bell hem, pearl satin flash in the open front
+   e.part('seed',.04,1.84,.26,.22,.31,.21,IVORY)                                            // hood
+   e.part('seed',.12,1.83,.36,.1,.2,.07,'#2c2a2e')                                          // hollow opening
+   e.part('seed',.12,1.84,.34,.12,.22,.06,IVORY2)
+   e.part('seed',0,1.55,.24,.36,.17,.23,IVORY)                                              // shoulders
+   e.part('flute',.03,.98,.24,.52,1.3,.34,IVORY)                                            // main bell
+   e.part('flute',-.2,.66,.26,.5,.78,.3,IVORY2,.2)                                          // sweeping low hem on the left (viewer's right)
+   e.part('flute',.14,.9,.3,.3,1.0,.16,IVORY,-.05)
+   e.part('tri',.14,.95,.42,.12,.9,.02,'#f8f1e2',0,0,false)                                 // pearl satin flash
+   for(const u of [-.22,-.08,.2])e.part('box',u,.95,.46+Math.abs(u)*.1,.012,1.0,.02,'#d8cfb8')   // deep rolling pleats
+   e.part('half',-.02,1.5,.43,.17,.12,.025,'#10302f')                                       // fan clasp: teal-black vanes round a rose jewel on a gold hook
+   e.part('seed',-.02,1.5,.46,.025,.025,.02,'#ff8fb0',0,0,true)
+   e.part('box',.06,1.5,.45,.12,.012,.012,GOLD)
+   // accessories on a velvet tray, jewelry at 2x: fan clasp | eclipse hoop pendant | crescent pin
+   e.part('box',0,.31,.34,1.3,.02,.42,'#1b1830')
+   e.part('half',-.42,.35,.4,.2,.14,.03,'#10302f'); e.part('seed',-.42,.345,.42,.03,.03,.025,'#ff8fb0',0,0,true); e.part('box',-.36,.34,.41,.16,.015,.015,GOLD)
+   e.part('post',0,.42,.3,.012,.2,.012,GOLD)
+   e.part('band',0,.52,.34,.11,.11,.5,'#fff0c8',0,0,true); e.part('band',-.07,.5,.345,.07,.07,.5,BRASS); e.part('band',.07,.5,.345,.07,.07,.5,BRASS)
+   e.part('band',.42,.4,.38,.1,.1,.6,BRASS); e.part('post',.46,.4,.4,.09,.025,.09,'#1b1830',0,PI/2)   // crescent pin: a brass ring with a velvet bite
+   // night: a warm-white wash on the plinth and wall from the lit hoop
+   const pe=new T.PointLight('#ffe7c2',3,4,2);pe.position.copy(V(32.6,FY+1.7,32.6));group('night2');ctx.groups.night2.add(pe);group('jewelry2')
+  }
   // night: a lilac-pink pool on the rug, an ice pool at the spinner pad and one soft light inside the chandelier
   group('night2')
   const cv=document.createElement('canvas');cv.width=cv.height=128
@@ -263,6 +336,20 @@ export default function build(){
   }
   const pl=new T.PointLight('#ffe0f5',9,8,2);pl.position.copy(V(DX,CY-.5,DZ));ctx.groups.night2.add(pl)
   const pl2=new T.PointLight('#d4efff',4,4.5,2);pl2.position.copy(V(38.9,FY+2.4,28.3));ctx.groups.night2.add(pl2)
+  const pl3=new T.PointLight('#ffeaf8',6,5,2);pl3.position.copy(V(MX,CY-.45,MZ));ctx.groups.night2.add(pl3)
+  // sparkle: 46 star glints (three crossed lit bars) drifting through the court, seeded so every build is the same; night only
+  {
+   let sd=11;const rnd=()=>((sd=(sd*16807)%2147483647)/2147483647)
+   const SP=['#ffffff',WARM,ROSE,ICE,LILAC]
+   for(let k=0;k<46;k++){
+    const x=33.7+rnd()*5.2,z=29.85+rnd()*3.6,y=FY+1.1+rnd()*2.3,r=.022+.02*rnd(),c=SP[k%5]
+    if(x>38.9&&z<33.4)continue
+    put('box',x,y,z,r*2.6,r*.3,r*.3,c,0,0,0,true);put('box',x,y,z,r*.3,r*2.6,r*.3,c,0,0,0,true);put('box',x,y,z,r*.3,r*.3,r*2.6,c,0,0,0,true)
+    put('seed',x,y,z,r*.55,r*.55,r*.55,'#ffffff',0,0,0,true)
+   }
+   // a few more at the rug level, glinting among the runway beads
+   for(let k=0;k<14;k++){const a=rnd()*2*PI,rr=1.2+rnd()*.9;put('seed',DX+rr*cos(a),FY+.05+rnd()*.12,DZ+rr*sin(a),.02,.02,.02,k%2?ROSE:'#ffffff',0,0,0,true)}
+  }
   group('jewelry2')
  }
 }
