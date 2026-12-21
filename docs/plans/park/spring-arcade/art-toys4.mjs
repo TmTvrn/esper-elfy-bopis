@@ -72,18 +72,41 @@ const tuggleEmblem=(a,W,H)=>{
  a.fillStyle='#fff3d0';a.beginPath();a.arc(cx+W*.255,cy-W*.12,W*.022,0,PI*2);a.fill()
 }
 const tuggleHeader=(a,W,H)=>{
- a.fillStyle='#ff7a1a';rr(a,0,0,W,H,H*.16);a.fill()
- a.fillStyle='#16224a';rr(a,H*.05,H*.05,W-H*.1,H-H*.1,H*.12);a.fill()
- word(a,'TUGGLE',W*.5,H*.36,H*.42,'#ff7a1a','#0a1130',H*.05)
- word(a,'telekinesis toy',W*.5,H*.62,H*.12,'#c8f060',null,0,'800',FONT)
- a.fillStyle='#b6f23a';rr(a,W*.08,H*.75,W*.84,H*.14,H*.07);a.fill()
- word(a,'PULL BACK  ·  AIM  ·  RELEASE',W*.5,H*.82,H*.095,'#16224a',null,0,'900',BLACK)
+ const grad=(top,bottom)=>{const g=a.createLinearGradient(0,0,0,H*.66);g.addColorStop(0,top);g.addColorStop(1,bottom);return g}
+ a.fillStyle=grad('#ffd366','#fc6516');rr(a,0,0,W,H,45);a.fill()
+ a.fillStyle=grad('#31305b','#121129');rr(a,13,14,W-26,H-26,37);a.fill()
+ // Fit the full name inside the arch even on browsers without Arial Black.
+ a.save()
+ a.font='900 158px '+BLACK
+ a.transform((W-115)/a.measureText('TUGGLE').width,0,-.14,1,W/2+10,0)
+ for(let i=13;i>=0;i--)word(a,'TUGGLE',i,102+i,158,i?'#bc350d':grad('#fff384','#ff6300'),i>1?'#5f1723':i?'#ffe0a2':'#ff8510',i>1?14:5)
+ a.restore()
+ word(a,'telekinesis toy',W*.42,H*.805,45,'#cdff45','#141431',6,'900',FONT)
+ a.save();a.translate(W*.833,H*.79);a.rotate(-.31)
+ a.strokeStyle='#ffdb64';a.lineWidth=4;a.beginPath();a.ellipse(0,0,65,18,0,0,2*PI);a.stroke()
+ star(a,63,0,13,4,4,0,'#fffba8');star(a,-60,-8,10,3,4,0,'#fffba8')
+ a.rotate(.58);a.fillStyle='#fff3b3';a.fillRect(-18,-19,36,40);a.fillRect(-14,-26,28,9)
+ a.fillStyle='#ff6747';a.fillRect(-18,9,36,12);a.restore()
 }
 const tuggleFront=(a,W,H)=>{
- a.fillStyle='#16224a';rr(a,0,0,W,H,H*.2);a.fill()
- a.strokeStyle='#ff7a1a';a.lineWidth=H*.06;rr(a,H*.05,H*.05,W-H*.1,H-H*.1,H*.16);a.stroke()
- word(a,'TUGGLE',W*.5,H*.37,H*.42,'#f6ecd2',null,0,'900',BLACK)
- word(a,'demo model · aim at the shelf',W*.5,H*.76,H*.17,'#c8f060',null,0,'700',FONT)
+ a.fillStyle='#241839';rr(a,0,0,W,H,23);a.fill()
+ a.fillStyle='#ffe276';rr(a,7,7,W-14,H-14,19);a.fill()
+ const ink='#161634'
+ for(let i=0;i<3;i++){
+  const x=[.205,.505,.8][i]*W
+  word(a,['PULL BACK','AIM','RELEASE'][i],x,H*.73,42,ink)
+  if(i<2)word(a,'›',(.37+.25*i)*W,H*.4,63,'#277764')
+  a.save();a.translate(x,45);a.lineWidth=5;a.lineCap='round';a.strokeStyle=ink;a.fillStyle='#ff7512'
+  if(i===1){
+   a.beginPath();a.arc(0,0,21,0,PI*2);a.stroke()
+   star(a,0,0,32,4,4,0,'#df4421')
+  }else{
+   a.beginPath();a.arc(33,0,22,-PI/2,PI/2);a.closePath();a.fill();a.stroke()
+   if(!i){a.beginPath();a.moveTo(-33,-15);a.lineTo(-60,0);a.lineTo(-33,15);a.moveTo(-60,0);a.lineTo(24,0);a.stroke()}
+   for(let j=0;j<4;j++){a.beginPath();a.arc(0-j*(i?15:7),0,11+j*2,-1.25,1.25);a.stroke()}
+  }
+  a.restore()
+ }
 }
 const moterayHeader=(a,W,H)=>{
  a.fillStyle='#f4ead2';rr(a,0,0,W,H,H*.2);a.fill()
@@ -871,45 +894,367 @@ export default function build(){
  //  side, helix curling toward a carton 0.8 m out. The proposed shopping interaction is written up in applied/toys4.md.
  // =====================================================================================================================
  {
-  const g=rig('toys42',33.0,F2,42.12)
-  const {K,M,TU,mesh,plate,cone,ring}=g
-  const top=.46, by=top+.38
-  const NAVY='#1b2b57', NAVY2='#2a4180', ORANGE='#ff7a1a', LIME='#b6f23a'
-  K('box',0,.23,0,.86,.46,1.36,'#16224a');K('box',0,.47,0,.9,.04,1.4,ORANGE);K('box',0,.03,0,.92,.06,1.42,'#0c1330')
-  plate('tgfront',512,128,tuggleFront,0,.22,-.705,.84,.3,0)
-  K('box',-.43,top+.58,0,.04,1.1,1.3,'#16224a')                                       // header board behind the toy, facing the aisle
-  plate('tghead',640,420,tuggleHeader,-.405,top+.7,0,1.2,.79,PI/2)
-  K('box',-.43,top+1.16,0,.06,.05,1.34,ORANGE)
-  K('box',-.02,top+.1,0,.12,.2,.34,'#0c1330');K('box',.1,top+.1,0,.1,.2,.34,'#0c1330')   // cradle blocks
-  // disc body: axis along f, radius .3, f -.08 .. .12, with a stepped lid ring and ribs
-  M([-.08,by,0],[.12,by,0],.3,NAVY)
-  M([-.1,by,0],[-.06,by,0],.33,NAVY2)
-  for(let i=0;i<20;i++){const t=i*2*PI/20;K('box',-.09,by+.3*sin(t),.3*cos(t),.07,.05,.07,NAVY2,false,t-PI/2)}
-  M([.11,by,0],[.14,by,0],.27,'#0e1a3c')
-  K('box',.02,by+.31,0,.1,.06,.12,LIME);K('box',.02,by+.34,0,.06,.025,.06,'#6e8f1a')            // lime clasp on top
-  for(const sd of [-1,1]){K('seed',.06,by+.02,sd*.26,.06,.06,.06,LIME,true);K('box',.12,by-.1,sd*.26,.012,.01,.1,'#35d6ff',true)}   // lamps, cyan strips
-  // emitter: lit lime rings on the face, a clear chamber ring just in front
-  ring(.2,.145,by,0,LIME,.018,true,28);ring(.13,.15,by,0,'#e0ff8a',.012,true,22)
-  mesh(new T.CylinderGeometry(1,1,1,24,1,true),new T.MeshStandardMaterial({color:'#bfeaff',transparent:true,opacity:.22,roughness:.1,depthWrite:false,side:T.DoubleSide}),.2,by,0,.2,.12,.2,0,0,PI/2)
-  // pull-back plunger, extended out of the back: chrome rod, orange bellows rings, mushroom cap
-  M([-.34,by,0],[-.08,by,0],.04,'#cfd5e2')
-  for(let i=0;i<5;i++)K('post',-.12-.032*i,by,0,.1-.006*i,.03,.1-.006*i,ORANGE,false,0,0,PI/2)
-  K('flute',-.35,by,0,.15,.05,.15,ORANGE,false,0,0,-PI/2);K('post',-.38,by,0,.11,.04,.11,'#e06410',false,0,0,PI/2)
-  // two navy U-arms with fat ribbed orange rubber grips, one each side
-  for(const sd of [-1,1]){
-   TU([[.0,by+.03,sd*.28],[.04,by+.05,sd*.45],[.1,by-.02,sd*.55],[.12,by-.16,sd*.55],[.08,by-.25,sd*.47],[.02,by-.2,sd*.34],[.0,by-.1,sd*.28]],.05,NAVY,false,true)
-   for(let i=0;i<5;i++)K('round',.12,by-.01-.05*i,sd*.555,.11,.07,.11,ORANGE)
+  const g=rig('toys42',33,F2,42.12),{K,plate,mesh}=g
+  const ink='#14132f',blue='#39427c',lapis='#676ab4',navy='#232550',plum='#573069',
+        hot='#ff6a11',peach='#ffb14b',red='#d93613',lime='#bbff13',ice='#78fffc',
+        gold='#f69e21',butter='#fff094',teal='#19bfbe',cream='#fff0b9'
+  const by=.886, tau=2*PI
+  // Local (east, up, north). Two batches, with hand-painted light breaks
+  // on the rubber, foil and enamel. The second uses RGBA for haze and AO.
+  const batches=[0,1].map(()=>({pos:[],rgb:[],idx:[]})),inks=new Map()
+  const identity=p=>p
+  let frame=identity
+  function face(v,c,k=1,alpha){
+   if(!inks.has(c))inks.set(c,new T.Color(c))
+   const col=inks.get(c),{pos,rgb,idx}=batches[alpha==null?0:1],start=pos.length/3
+   for(let i=0;i<v.length;i++){
+    const [x,y,z]=frame(v[i]),b=Array.isArray(k)?k[i]:k
+    pos.push(x,y,-z)
+    rgb.push(col.r*b,col.g*b,col.b*(.18+.82*b)+.022*Math.max(0,1-b))
+    if(alpha!=null)rgb.push(Array.isArray(alpha)?alpha[i]:alpha)
+    if(i>1)idx.push(start,start+i-1,start+i)
+   }
   }
-  // the lift: a lime helix from the emitter to the carton, with a faint cone of light behind it
-  const hel=(R0,R1,ph,r,col)=>{const pts=[];for(let i=0;i<=30;i++){const t=i/30,a=ph+t*3.1*2*PI,R=R0+(R1-R0)*t;pts.push([.16+.66*t,by+R*sin(a),R*cos(a)])};TU(pts,r,col,true,true)}
-  hel(.16,.06,0,.014,LIME);hel(.12,.05,PI,.009,'#e0ff8a')
-  cone([.16,by,0],[.9,by,0],.2,glow(LIME,.1))
-  // loose miniature carton floating in the curl: cream gable box with a coral band and a violet swirl, tilted
-  const cx=.84, ex=.35, ez=.45
-  K('box',cx,by,0,.11,.15,.11,'#f6ecd2',false,ex,.3,ez);K('box',cx,by-.045,0,.114,.06,.114,'#ff7f6e',false,ex,.3,ez)
-  K('tri',cx+.01,by+.1,0,.11,.05,.11,'#e6d8b8',false,ex,.3,ez)
-  K('seed',cx-.058,by+.0,0,.018,.04,.04,'#9b5be0',false,ex,.3,ez)
-  for(let i=0;i<6;i++)K('box',cx+(rnd(i+30)-.5)*.3,by+(rnd(i+44)-.5)*.3,(rnd(i+55)-.5)*.3,.02,.02,.02,i%2?'#ffffff':'#e0ff8a',true,rnd(i)*3,rnd(i+2)*3,0)
+  function shell(rows,cuts,shine=.2){
+   const rings=rows.map(([x,y,z,w,d])=>{const r=Math.min(cuts,w/2,d/2),a=w/2,b=d/2
+    const corners=r?[[a-r,b],[-a+r,b],[-a,b-r],[-a,r-b],[r-a,-b],[a-r,-b],[a,r-b],[a,b-r]]:[[a,b],[-a,b],[-a,-b],[a,-b]]
+    return corners.map(([dx,dz])=>[x+dx,y,z+dz])})
+   face(rings[0],rows[0][5],.37)
+   for(let i=1;i<rows.length;i++){
+    const A=rings[i-1],B=rings[i]
+    for(let j=0;j<A.length;j++){
+     const n=(j+1)%A.length,k=A.length===4?[.92,.51,.51,.79][j]:[.97,1.2,.51,.4,.49,.58,.78,1.09][j]
+     face([A[j],A[n],B[n],B[j]],rows[i-1][5],[k-shine,k-shine,k,k])
+    }
+   }
+   face(rings.at(-1),rows.at(-1)[5],1.12)
+  }
+  const box=(x,y,z,w,h,d,c,r=0)=>shell([[x,y-h/2,z,w,d,c],[x,y+h/2,z,w,d,c]],r)
+  // Profile along the axle, or upright. A row's paint runs to the next row.
+  function turn(x,y,z,profile,N=12,up=false){
+   const point=([h,r],a)=>up?[x+r*sin(a),y+h,z+r*cos(a)]:[x+h,y+r*sin(a),z+r*cos(a)]
+   for(let j=0;j<N;j++){
+    const a=j*tau/N,b=(j+1)*tau/N,k=.75+.33*sin(a+.27)+.16*cos(a+.4)
+    for(let i=1;i<profile.length;i++){
+     const A=profile[i-1],B=profile[i],s=A[3]??k
+     const v=[point(A,a)]
+     if(A[1])v.push(point(A,b))
+     v.push(point(B,b))
+     if(B[1])v.push(point(B,a))
+     face(v,A[2],s)
+    }
+   }
+  }
+  const drop=(x,y,z,w,d,c,opacity)=>{
+   const p=a=>[x+w*cos(a),y,z+d*sin(a)]
+   for(let j=0;j<14;j++)face([[x,y,z],p(j*tau/14),p((j+1)*tau/14)],c,1,[opacity,0,0])
+  }
+  // Variable-width curved sections. Transport the profile perpendicular to
+  // each chord so the two open handles and their rubber sleeves stay joined.
+  function pipe(rows,N,axis,opacity){
+   let last
+   for(let i=0;i<rows.length;i++){
+    const [x,y,z,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(i+1,rows.length-1)]
+    const tangent=new T.Vector3(B[0]-A[0],B[1]-A[1],B[2]-A[2]).normalize()
+    const n=tangent.clone().cross(axis).normalize(),m=n.clone().cross(tangent)
+    const next=Array.from({length:N},(_,j)=>{const a=j*tau/N,l=r*cos(a),h=r*sin(a)
+     return [x+m.x*l+n.x*h,y+m.y*l+n.y*h,z+m.z*l+n.z*h]})
+    if(last)for(let j=0;j<N;j++){
+     const v=(j+1)%N,a=(j+.5)*tau/N,k=.73+.33*(m.y*cos(a)+n.y*sin(a))+.17*(m.x*cos(a)+n.x*sin(a))
+     const paint=rows[i-1][4]
+     face([last[j],last[v],next[v],next[j]],Array.isArray(paint)?paint[j]:paint,rows[i-1][5]??k,opacity)
+    }
+    last=next
+   }
+  }
+  const rod=(a,b,r,c,axis=Y3)=>pipe([[...a,r,c],[...b,r]],5,axis)
+  // Oversize carrying case. Keep the original .92 x 1.42 boot and deck height.
+  drop(0,.007,0,.78,1.04,ink,.54)
+  shell([[0,0,0,.88,1.37,ink],[0,.048,0,.92,1.42,blue],[0,.066,0,.88,1.38,plum],
+         [0,.196,0,.88,1.38,lapis],[0,.211,0,.86,1.36,ink],[-.024,.37,0,.812,1.36,blue],
+         [-.062,.407,0,.736,1.38,red],[-.068,.473,0,.752,1.4,peach],[-.068,.49,0,.735,1.37,hot]],.045)
+  for(const s of [-1,1]){
+   box(0,.292,s*.683,.663,.152,.022,blue)
+   box(.09,.294,s*.697,.27,.125,.012,ink)
+   for(let j=0;j<3;j++)box(.021+j*.07,.296,s*.705,.055,.075,.008,j===2?'#739b35':lime)
+   for(const x of [-.363,.355]){
+    box(x,.327,s*.664,.115,.193,.078,hot,.015)
+    box(x,.35,s*.704,.092,.068,.01,red)
+    box(x,.355,s*.707,.065,.026,.006,peach)
+    box(x,.09,s*.659,.119,.11,.088,hot,.016)
+   }
+   box(.433,.185,s*.497,.036,.125,.104,blue)
+   box(.452,.173,s*.497,.012,.063,.078,'#fb515b')
+   // Screw heads, recessed into sockets at the four corners.
+   for(const x of [-.324,.294])turn(x,.491,s*.622,[[0,.031,ink],[.006,.027,'#b6b2df'],[.012,.02,'#efe8ee'],[.012,.01,ink],[.012,0]],8,true)
+  }
+  // The slope recedes INTO the deck to avoid projecting into the trail.
+  const pitch=.603
+  face([[.45,.282,-.58],[.45,.282,.58],[.309,.487,.58],[.309,.487,-.58]],blue)
+  for(const s of [-1,1])face([[.45,.282,s*.58],[.31,.487,s*.58],[.31,.282,s*.58]],red)
+  const steps=plate('tgfront',768,152,tuggleFront,.385,.392,0,1.116,.219,PI/2)
+  steps.quaternion.multiply(new T.Quaternion().setFromAxisAngle(X3,-pitch))
+  box(.431,.224,0,.037,.085,.52,ink)
+  box(.452,.232,0,.009,.022,.406,ice)
+  // Above the piston the original nameboard bridges two corner posts.
+  for(const s of [-1,1]){
+   box(-.423,.815,s*.586,.046,.66,.105,navy)
+   box(-.394,.808,s*.586,.016,.58,.035,blue)
+  }
+  box(-.426,1.322,0,.048,.542,1.301,navy)
+  box(-.417,1.614,0,.073,.052,1.34,hot)
+  box(-.378,1.627,0,.007,.009,1.298,peach)
+  plate('tghead',768,304,tuggleHeader,-.394,1.325,0,1.273,.515,PI/2)
+  plate('tghead',768,304,tuggleHeader,-.454,1.325,0,1.273,.515,-PI/2)
+  // Inset landing mat, shadowed cradle and rocking pin.
+  turn(0,.491,0,[[0,.306,red],[.004,.29,peach],[.004,.272,hot],[.004,.23,'#ff9234'],[.004,0]],20,true)
+  drop(.014,.496,.026,.321,.483,'#842034',.88)
+  for(const s of [-1,1])drop(.08,.496,s*.455,.16,.18,'#782440',.67)
+  shell([[0,.494,0,.319,.301,navy],[0,.552,0,.269,.278,lapis],[0,.568,0,.225,.238,blue],
+         [0,.571,0,.172,.167,navy],[0,.657,0,.173,.167,ink]],.021)
+  box(.121,.54,0,.035,.033,.059,ink)
+  for(const s of [-1,1])K('post',0,.605,.102*s,.031,.032,.031,gold,true,PI/2)
+  // Chrome return rod. The sliding grip sits below the nameboard with the
+  // last 70 mm of shaft exposed. Grooves and highlight wedges on the cap.
+  const axle=(rows,n=14)=>turn(0,by,0,rows,n)
+  axle([[-.45,0,red],[-.45,.077,hot],[-.436,.115,hot],[-.405,.142,peach],[-.375,.149,hot],
+        [-.358,.143,red],[-.358,.118,'#94242b'],[-.381,.093,red],[-.381,.055,'#4a3062'],
+        [-.361,.048,'#eee4ff'],[-.12,.048,ink],[-.12,0]])
+  for(let j=0;j<12;j++){
+   const a=j*tau/12,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
+   face([p(-.443,.104,a),p(-.405,.144,a-.029),p(-.371,.151,a),p(-.405,.144,a+.04)],j%2?peach:red)
+  }
+  axle([[-.308,.048,blue],[-.305,.052,'#b4bafa'],[-.297,.052,ink],[-.294,.048]],10)
+  for(let i=0;i<5;i++){
+   const f=-.127-.031*i,r=.114-.006*i
+   axle([[f,.047,red],[f-.007,r-.012,hot],[f-.014,r,peach],[f-.021,r-.002,hot],[f-.032,.049]],10)
+  }
+  for(let i=0;i<3;i++)box(-.342+.012*i,by+.01,.047,.005,.018,.004,lime)
+  // Toothed lid, two nested hard shells, anodised ridge and a hinged latch.
+  axle([[-.134,0,ink],[-.134,.217,blue],[-.109,.268,navy],[-.006,.27,ink],[.004,.274,lapis],
+        [.02,.281,blue],[.036,.274,ink],[.04,.26,navy],[.107,.26,blue],[.129,.242,ink],[.129,0]],18)
+  for(let j=0;j<14;j++){
+   const a=tau*j/14,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
+   const row=(x,r,w)=>[p(x,r,a-w),p(x,r,a+w)]
+   const A=row(-.124,.25,.149),B=row(-.081,.296,.156),C=row(-.009,.291,.156),D=row(.006,.267,.167)
+   const k=.78+.4*sin(a+.29)
+   face([...A,B[1],B[0]],lapis,k)
+   face([...B,C[1],C[0]],blue,k)
+   face([...C,D[1],D[0]],lapis,k)
+   for(const i of [0,1])face([A[i],B[i],C[i],D[i]],i?navy:ink)
+  }
+  box(.05,by+.272,0,.147,.061,.122,ink,.018)
+  box(.088,by+.283,0,.111,.049,.096,'#a6d916',.013)
+  box(.135,by+.267,0,.033,.06,.09,lime,.008)
+  box(.154,by+.273,0,.009,.034,.054,'#648511')
+  box(.161,by+.257,0,.013,.011,.048,butter)
+  for(const s of [-1,1]){
+   const path=(rows,N=8)=>pipe(rows.map(([z,y,r,c])=>[.048,by+y,s*z,r,c]),N,X3)
+   path([[.191,.094,.085,navy],[.298,.109,.078,blue],[.403,.146,.066,blue],
+         [.47,.15,.061,navy],[.523,.128,.058,blue],[.552,.087,.064,ink],[.555,.073,.062]])
+   const grip=[]
+   for(let j=0;j<5;j++){
+    const profile=(t,r,c)=>{const a=(j+t)/5
+     grip.push([.55+.038*sin(PI*a)-.019*a,.09-.302*a,r,c])}
+    profile(0,.067,'#ff8e24');profile(.21,.079,hot);profile(.69,.08,'#ed4e0b')
+   }
+   grip.push([.531,-.212,.067])
+   path(grip,10)
+   path([[.535,-.201,.063,ink],[.516,-.236,.064,blue],[.473,-.261,.052,navy],
+         [.412,-.266,.049,navy],[.358,-.245,.047,blue],[.295,-.166,.051,navy],[.19,-.07,.065]])
+   // Raised twin switch pods, each with three narrow vents.
+   const z=s*.294
+   turn(0,by+.078,z,[[-.04,0,navy],[-.04,.069,blue],[.05,.087,lapis],[.104,.082,navy],
+        [.135,.069,ink],[.138,.062,blue],[.138,0]],10)
+   turn(0,by+.094,z,[[.139,.047,ink],[.143,.039,'#8ece10',1],[.15,.033,lime,1],[.16,.022,'#ffff9f',1],[.163,0]],10)
+   box(.14,by+.05,z,.01,.026,.098,ink)
+   box(.148,by+.052,z,.01,.012,.086,ice)
+   for(let j=0;j<3;j++)box(.144,by+.081+.011*j,z+s*.051,.013,.005,.011,ink)
+  }
+  // Prismatic bell. Staggered radial vanes show through a tinted glass wall.
+  axle([[.127,.231,lapis],[.139,.219,ink],[.139,.198,'#819432'],[.145,.19,navy],
+        [.154,.174,'#84cc28',1],[.156,.154,'#43551b'],[.159,.113,lime,1],[.16,.098,'#fcff51',1],[.191,.069,'#fffcc2',1],[.206,0]],20)
+  axle([[.227,.15,'#dcff55',1],[.23,.14,'#fcffaf',1],[.231,.132,'#a4ff12',1],[.226,.123]],20)
+  for(let j=0;j<20;j++){
+   const a=j*tau/20,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
+   face([p(.153,.174,a),p(.153,.174,a+.313),p(.226,.149,a+.313),p(.226,.149,a)],'#8cf6b2',1,.17)
+   face([p(.155,.169,a),p(.155,.13,a+.19),p(.226,.145,a+.1)],j%4===0?'#fffaa5':j%2?'#71c676':'#485688')
+  }
+  // The opposed strands lie in a slightly flattened helix so each crossing
+  // stays distinct from this three-quarter angle. White cores and lime bloom.
+  for(const s of [-1,1]){
+   const pts=[]
+   const edge=s>0?'#cdff17':'#a1ff0a'
+   for(let j=0;j<=48;j++){
+    const t=j/48,a=t*PI*6,r=(.096-.027*t)*(1-.63*t**9)
+    pts.push([.205+.619*t,by-.023*t+s*r*sin(a),s*.34*r*cos(a),.0103-.002*t,['#ffffdf',edge,'#e2ff66',edge],1])
+   }
+   pipe(pts,4,Z3)
+   pipe(pts.map(([x,y,z,r])=>[x,y,z,r*2.35,lime,1]),4,Z3,.22)
+  }
+  g.cone([.231,by,0],[.897,by-.028,0],.145,glow(lime,.071))
+  // A rockered gable carton, folded gussets, scalloped print and barcode.
+  const parcel=(x,y,z)=>{
+   const u=y*cos(.29)-z*sin(.29),v=z*cos(.29)+y*sin(.29)
+   return [.85+x*cos(.53)-v*sin(.53),by-.03+u,x*sin(.53)+v*cos(.53)]
+  }
+  frame=p=>parcel(...p)
+  box(0,0,0,.143,.179,.134,cream)
+  for(const s of [-1,1]){
+   const x=.072*s
+   face([[x,.089,-.068],[x,.089,.068],[x,.138,0]],'#c47c41')
+   face([[-.074,.09,s*.069],[.074,.09,s*.069],[.074,.138,0],[-.074,.138,0]],s===1?'#fffbcb':'#e7b459')
+   for(let j=0;j<7;j++){
+    const a=j/7,b=(j+1)/7
+    const wave=(t,base)=>[x,base?-.089:-.032+.013*sin(t*tau),.134*(t-.5)]
+    face([wave(a,1),wave(b,1),wave(b),wave(a)],'#ff6147',[.79,.79,1,1])
+   }
+   face([[-.072,-.089,s*.068],[.072,-.089,s*.068],[.072,-.032,s*.068],[-.072,-.032,s*.068]],'#fa483b')
+   for(const side of [-1,1]){
+    const swirl=[]
+    for(let j=0;j<=10;j++){
+     const a=-.68+j*.398
+     swirl.push([x*1.063,.024+side*.022*sin(a),side*(.023+.022*cos(a)),.008,'#af35cb',1])
+    }
+    pipe(swirl,4,X3)
+   }
+  }
+  box(0,.15,0,.148,.026,.014,'#ffeab2')
+  box(0,.147,.008,.138,.002,.002,'#d6a552')
+  box(.005,-.023,.07,.083,.049,.004,cream)
+  for(let j=0;j<10;j++)box(-.029+j*.0075,-.022,.073,j%3?.003:.006,.035,.002,ink)
+  frame=identity
+  drop(.84,.009,0,.17,.118,ink,.57)
+  for(const [x,y,z,r] of [[.953,.945,.014,.05],[.856,.716,.039,.041],[.758,1.022,.085,.031],[.982,.818,.053,.024]]){
+   const p=(u,v)=>[x-.87*u*r,y+v*r,z+.5*u*r]
+   for(const d of [-1,1])for(const s of [-1,1]){
+    face([p(0,0),p(d,0),p(.18*d,.19*s),p(0,s*1.24)],'#ffff9f')
+    face([p(0,0),p(d*1.6,0),p(1.12*d,1.12*s),p(0,s*1.6)],lime,1,[.66,0,0,0])
+   }
+  }
+  frame=([x,y,z])=>[.724-x,.676+y+.48*z-.31*x,.036+z+.28*x]
+  box(0,0,0,.094,.003,.105,cream)
+  for(let j=0;j<4;j++)box(-.006,.0025,-.033+j*.019,j%2?.037:.056,.001,.007,'#c24d86')
+  frame=identity
+  // Miniature shipment assortment in a narrow fitted tray beyond the grip.
+  box(-.177,.508,.548,.392,.034,.168,gold,.021)
+  box(-.177,.525,.548,.366,.01,.147,'#763241',.016)
+  for(const side of [-1,1])box(-.177,.536,.548+.072*side,.353,.017,.011,butter)
+  const tip=[-.045,.713,.544]
+  const base=[[-.105,.53,.493],[.014,.53,.493],[.014,.53,.605],[-.105,.53,.605]]
+  for(let j=0;j<4;j++){
+   const A=base[j],B=base[(j+1)%4],P=A.map((n,i)=>(B[i]+n)*.35+tip[i]*.3)
+   face([A,B,P],'#cc3c97');face([A,P,tip],'#ff8ed1');face([B,P,tip],'#953bc5')
+   rod(A,tip,.004,gold,X3)
+  }
+  K('stone',-.043,.589,.592,.021,.021,.012,gold,true)
+  box(-.174,.59,.549,.105,.116,.106,'#35dacc',.012)
+  box(-.174,.641,.549,.111,.026,.114,'#81f6df',.01)
+  box(-.174,.595,.549,.019,.123,.116,gold)
+  box(-.174,.595,.549,.115,.124,.017,peach)
+  K('stone',-.174,.668,.55,.03,.014,.018,butter,true)
+  turn(-.297,.53,.546,[[0,.047,gold],[.014,.047,'#6425ac'],[.024,.04,'#c951ef'],[.129,.04,plum],
+       [.142,.042,gold],[.155,.048,butter],[.155,0]],9,true)
+  for(let j=0;j<6;j++){
+   const a=j*PI/3
+   K('stone',-.297+.033*cos(a),.69,.546+.033*sin(a),.011,.026,.013,gold,true)
+   K('stone',-.297+.039*cos(a),.599+.014*cos(a*3),.546+.039*sin(a),.014,.029,.013,'#ffacc8',true,.43)
+  }
+  // Busling 07: narrow enough to stand under the hovering sample in the
+  // clear gap between the leaf inlays at z 41.70 and 42.40. Local +x = nose.
+  const bus=(x,y,z)=>[.79+z,y,-.069+x]
+  frame=p=>bus(...p)
+  drop(0,.008,0,.277,.209,'#260e39',.77)
+  drop(.022,.01,0,.202,.176,lime,.24)
+  for(const s of [-1,1])for(const d of [-1,1]){
+   const y=d>0?0:.064,x=d*.162,z=.135*s
+   const knee=[d*.118,y+.082,.14*s]
+   rod([d*.09,.128,.081*s],knee,.021,peach,X3)
+   rod(knee,[x,y+.029,z],.018,butter,Z3)
+   shell([[x,y+.002,z,.069,.062,ink],[x,y+.02,z,.076,.062,plum],[x-.008*d,y+.05,z,.052,.044,blue]],.009)
+   box(x+.023,y+.029,z,.009,.019,.03,gold)
+   if(d===1)drop(x,.009,z,.066,.046,ink,.65)
+  }
+  shell([[0,.082,0,.218,.17,navy],[0,.118,0,.322,.228,teal],[0,.181,0,.342,.252,gold],
+         [0,.198,0,.344,.254,'#0b5965'],[-.005,.267,0,.302,.232,butter],[-.012,.293,0,.264,.194,'#ffbd28']],.044)
+  // Porthole bezels, custard glass, moving pupils and tiny return glints.
+  function eye(x,z,a,r){
+   frame=([f,u,l])=>bus(x+f*cos(a)-l*sin(a),.233+u,z+l*cos(a)+f*sin(a))
+   turn(0,0,0,[[-.021,1.1*r,ink],[.006,1.08*r,gold],[.008,r,'#482031'],[.012,.89*r,'#ffbf54'],
+         [.019,.71*r,cream,1],[.023,0]],8)
+   turn(0,.009,.003,[[.018,r*.54,'#9f3525'],[.026,r*.44,'#371329'],[.027,0]],8)
+   turn(0,.015,.008,[[.028,.005,'#fffef1',1],[.028,0]],5)
+   frame=p=>bus(...p)
+  }
+  eye(.162,0,0,.034)
+  for(const s of [-1,1]){
+   eye(.16,s*.061,s*.15,.029)
+   eye(.141,s*.097,s*.77,.028)
+   for(let j=0;j<3;j++)eye(.073-.069*j,s*.122,s*PI/2,.028)
+   // Round headlamps and coral wraparound bumper.
+   turn(0,.15,.089*s,[[.148,.027,ink],[.169,.029,gold],[.18,.021,butter,1],[.183,.013,'#ffffef',1],[.185,0]],9)
+   box(-.036,.145,s*.124,.157,.018,.009,'#ff5c4a')
+   box(-.103,.162,s*.122,.06,.007,.009,cream)
+   turn(0,.165,s*.087,[[-.199,0,'#ff3640'],[-.192,.024,gold],[-.184,.031,red],[-.14,.031]],8)
+  }
+  // A smiling grille with separately cut teeth. Seven enamel strokes make
+  // the small fleet badge readable even with the night lighting off.
+  box(.167,.151,0,.026,.067,.126,peach,.009)
+  box(.182,.151,0,.009,.061,.116,ink)
+  for(let i=-2;i<=2;i++){
+   const h=.046-.004*i*i
+   for(const d of [-1,1])box(.187,.15+.0017*i*i+d*.26*h,.021*i,.005,.44*h,.017,cream)
+  }
+  box(-.013,.15,.13,.084,.059,.008,ink)
+  box(-.013,.15,.135,.079,.054,.005,cream)
+  for(const s of [-1,1]){
+   box(-.031,.15+s*.017,.139,.021,.006,.004,ink)
+   box(-.031+s*.009,.15,.139,.006,.036,.004,ink)
+  }
+  box(.002,.167,.139,.023,.006,.004,ink)
+  rod([.013,.167,.141],[.001,.131,.141],.004,ink,Z3)
+  // Brass luggage bars, a strapped plum overnight case, and the missing
+  // parcel's deliberately vacant front half. The visor kicks up to the right.
+  for(const s of [-1,1]){
+   for(const x of [-.116,.006,.082])box(x,.312,.08*s,.014,.059,.013,gold)
+   box(-.017,.337,.08*s,.224,.013,.013,butter)
+   box(-.083,.331,.04*s,.11,.064,.015,plum)
+  }
+  for(let j=0;j<4;j++)box(-.115+.065*j,.312,0,.014,.012,.173,gold)
+  box(-.077,.363,.017,.099,.099,.117,'#8025b5',.016)
+  box(-.077,.362,.017,.106,.013,.121,'#d96bf6')
+  for(const x of [-.103,-.056]){
+   box(x,.366,.017,.009,.099,.126,gold)
+   box(x,.364,.081,.013,.014,.004,butter)
+  }
+  rod([-.101,.432,.01],[-.052,.432,.01],.008,'#792f24')
+  for(const x of [-.101,-.052])box(x,.422,.01,.011,.025,.012,gold)
+  turn(0,.357,-.078,[[-.144,0,gold],[-.14,.031,'#46f6bf'],[-.023,.031,peach],[-.02,.03,butter],[-.02,0]],8)
+  for(const x of [-.116,-.043])turn(0,.357,-.078,[[x,.033,gold],[x+.009,.033]],8)
+  // Small star on the thermos end.
+  for(let i=0;i<5;i++){
+   const p=(t,r)=>[-.019,.357+r*cos(t),-.078+r*sin(t)],a=i*tau/5
+   face([p(a,.021),p(a+1.96,.014),p(a-1.96,.014)],teal)
+  }
+  shell([[.117,.28,0,.092,.133,ink],[.131,.303,0,.139,.156,'#ed2658'],[.086,.321,0,.077,.108,'#922888']],.025)
+  box(.2,.304,0,.012,.008,.09,peach)
+  turn(0,.312,0,[[.148,.021,gold],[.156,.015,plum],[.157,0]],8)
+  // Tiny comic surprise marks.
+  for(let j=0;j<3;j++){
+   const a=.48+.43*j
+   face([[.189,.291,.093],[.205+.057*cos(a),.291+.079*sin(a),.097],
+         [.211+.065*cos(a),.28+.071*sin(a),.095]],butter)
+  }
+  frame=identity
+  batches.forEach(({pos,rgb,idx},i)=>{
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,i?4:3))
+   geo.setIndex(idx)
+   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:!!i,depthWrite:!i})
+   mat.forceSinglePass=true
+   mesh(geo,mat,0,0,0,1,1,1).name=i?'Tuggle • lift scatter':'Tuggle • enamel and courier'
+  })
   pool('night2',33.0,F2+.02,42.1,1.4,LIME,.22);lamp('night2',33.3,F2+1.4,42.1,'#d8ff6a',2.5,4)
  }
 }
