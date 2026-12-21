@@ -186,8 +186,14 @@ export default function build(){
   // tape
   for(const z of [5.95,7.55,9.0])f.q('box',z+.2,1.0,.04,.3,.09,.02,LILAC,false,.35)
   wink('e',-17.55,.83,10.0,.38,.075)                           // A1 winking alien girl die-cut sticker, bottom-right of the face (top edge 1.02, under the laminate)
-  // registers (two) and a card tablet, lit cyan
-  for(const z of [6.4,8.7]){B(-18.1,-17.85,1.12,1.2,z,z+.3,INK2);B(-18.1,-17.88,1.2,1.42,z+.02,z+.28,INK2,false);S('box',-17.89,1.31,z+.15,.02,.17,.22,CYAN,true)}
+  // Guest-facing readers. Keep the cyan glass proud of its bezel, with a receipt slot below.
+  for(const z of [6.4,8.7]){
+    B(-18.1,-17.85,1.12,1.2,z,z+.3,INK2)
+    B(-18.1,-17.88,1.2,1.42,z+.02,z+.28,INK2)
+    B(-17.88,-17.872,1.225,1.395,z+.04,z+.26,CYAN,true)
+    B(-17.85,-17.842,1.15,1.17,z+.06,z+.24,STEEL)
+    B(-17.842,-17.837,1.155,1.165,z+.07,z+.23,INK2)
+  }
   // display: a hero stack on a cake riser, flanked by drink cups
   S('post',-17.95,1.2,7.95,.32,.16,.32,INK2);S('post',-17.95,1.29,7.95,.36,.03,.36,LIME)
   burger(-17.95,1.31,7.95,.27,0,2)
@@ -200,21 +206,32 @@ export default function build(){
   B(-18.45,-17.57,.12,1.0,2.7,5.4,RED)
   B(-18.55,-17.4,1.0,1.06,2.65,5.45,CREAM)
   // scalloped cream awning-trim along the face (teeth)
-  for(let i=0;i<13;i++)S('half',-17.55,.9,2.8+i*.2,.2,.2,.04,CREAM,false,0,Math.PI/2*0,0)
+  for(let i=0;i<13;i++)S('half',-17.555,1,2.85+i*.2,.2,.13,.04,CREAM,false,0,Math.PI/2,Math.PI)
   const f=F('e',-17.55,0,0)
   f.q('box',4.05,.55,.02,2.5,.3,.03,YEL)                         // golden band
   f.text('SCOOPS THAT HIT HOME',3.35,.55,.045,1.05,.22,BLUE,CREAM)
   f.disc(4.8,.5,.03,.17,.03,YEL);f.text('FRESH DAILY',4.8,.5,.065,.3,.07,YEL,BROWN)
-  // dipping cabinet: four lit tubs sunk into the top, with scoops
-  ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{const z=3.15+i*.52;S('post',-18.0,1.06,z,.2,.04,.2,c);S('seed',-18.0,1.1,z,.17,.08,.17,c);S('post',-18.0,1.08,z,.23,.02,.23,STEEL)})
-  // cone rack: faceted waffle cones with a teal paper cuff (the subtle cone change), scoops, drizzle and a cherry on top
-  for(let i=0;i<5;i++){const z=2.95+i*.5
-    S('spire',-17.85,1.2,z,.07,.3,.07,WAFFLE,false,Math.PI,0,0)
-    S('post',-17.85,1.36,z,.085,.07,.085,TEAL)
-    S('seed',-17.85,1.45,z,.1,.1,.1,i%2?CREAM:'#f2d3a4');S('seed',-17.85,1.58,z,.08,.08,.08,CHOC)
-    S('seed',-17.85,1.67,z,.035,.035,.035,RUBY,true)}
-  // scoop tool resting on the counter
-  B(-17.7,-17.5,1.07,1.1,5.1,5.3,CHOC);B(-17.55,-17.4,1.07,1.12,5.18,5.24,STEEL)
+  // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
+  ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{
+    const z=3.15+i*.52
+    S('post',-18.17,1.07,z,.23,.02,.23,STEEL)
+    S('post',-18.17,1.085,z,.2,.01,.2,c)
+    S('seed',-18.17,1.09,z,.17,.08,.17,c)
+  })
+  // Five individual cone holders on a low teal rail.
+  B(-17.85,-17.61,1.06,1.085,2.81,5.09,TEAL)
+  for(let i=0;i<5;i++){
+    const z=2.95+i*.5, x=-17.73
+    S('flute',x,1.14,z,.085,.11,.085,STEEL)
+    S('spire',x,1.22,z,.07,.3,.07,WAFFLE,false,Math.PI,0,0)
+    S('post',x,1.36,z,.085,.07,.085,TEAL)
+    S('seed',x,1.45,z,.1,.1,.1,i%2?CREAM:'#f2d3a4');S('seed',x,1.58,z,.08,.08,.08,CHOC)
+    S('seed',x,1.67,z,.035,.035,.035,RUBY,true)
+  }
+  // Scoop resting beside the rack, handle toward the server.
+  S('seed',-17.65,1.101,5.24,.085,.041,.075,STEEL)
+  beam([-17.69,Y+1.09,5.24],[-17.99,Y+1.09,5.24],.016,STEEL)
+  beam([-17.86,Y+1.09,5.24],[-18.04,Y+1.09,5.24],.03,CHOC)
   // vertical menu behind the counter (#24 palette: chocolate band, red field, cream wave, teal photo, yellow blob)
   const m=F('e',-20.155,0,4.05)
   m.q('box',0,2.0,0,1.5,2.7,.04,RED)
@@ -246,15 +263,21 @@ export default function build(){
   B(-18.4,-17.65,1.0,1.04,.95,2.45,'#d7e8f2')
   B(-18.4,-18.35,1.0,1.95,.95,2.45,'#86c6d6',true)
   for(const z of [.95,2.4])B(-18.4,-17.65,1.0,1.95,z,z+.05,'#f8cc73')
-  for(const hh of [1.0,1.35,1.7])B(-18.4,-17.65,hh,hh+.025,.95,2.45,'#f8cc73')
+  for(const hh of [1.29,1.56])B(-18.4,-17.65,hh,hh+.025,.95,2.45,'#f8cc73')
   B(-18.4,-17.65,1.93,1.99,.95,2.45,'#f8cc73')
-  // top shelf: jelly milk cups (pink milk, lilac lid, straw); middle: ruby gummies; bottom: flans with red jam
-  for(let i=0;i<5;i++){const z=1.1+i*.28
-    S('flute',-18.05,1.82,z,.07,.2,.07,'#ffc2dc');S('post',-18.05,1.94,z,.075,.03,.075,JLILAC);beam([-18.05,Y+1.9,z],[-18.0,Y+2.1,z+.03],.01,PINK)}
-  for(let i=0;i<5;i++){const z=1.08+i*.28
-    S('box',-18.05,1.46,z,.14,.14,.14,RUBY,false,.4,.7,.3);S('box',-18.05,1.47,z,.07,.08,.07,'#ff7a90',true,.4,.7,.3)}
-  for(let i=0;i<5;i++){const z=1.1+i*.28
-    S('post',-18.05,1.15,z,.1,.1,.1,FLAN);S('post',-18.05,1.2,z,.1,.02,.1,'#f6c866');S('seed',-18.05,1.23,z,.06,.035,.06,JAM,true)}
+  // Align the three rows at the glass. Leave space for the straws under the canopy.
+  for(let i=0;i<5;i++){
+    const z=1.18+i*.26, x=-17.83
+    S('flute',x,1.685,z,.07,.2,.07,'#ffc2dc',false,Math.PI)
+    S('post',x,1.8,z,.075,.03,.075,JLILAC)
+    beam([x,Y+1.8,z],[x+.05,Y+1.9,z+.03],.01,PINK)
+    S('box',x,1.43,z,.14,.14,.14,RUBY,false,.4,.7,.3)
+    S('seed',x+.07,1.46,z,.016,.012,.022,'#ff7a90',true)
+    S('post',x,1.05,z,.116,.02,.116,CREAM)
+    S('post',x,1.11,z,.1,.1,.1,FLAN)
+    S('post',x,1.17,z,.1,.02,.1,'#f6c866')
+    S('seed',x,1.2,z,.06,.035,.06,JAM,true)
+  }
  }
  // dividers between the three stations (fins carry the brand colour above the counters)
  for(const [z,c] of [[2.6,INK],[5.55,INK]]){B(-18.5,-17.45,0,1.12,z-.025,z+.025,c);B(-18.5,-18.45,1.12,2.2,z-.025,z+.025,c)}
@@ -270,8 +293,11 @@ export default function build(){
     g.q('box',zc,3.68,0,w,1.2,.12,INK)
     g.q('box',zc,3.68,.07,w-.08,1.12,.02,'#38206a')
     g.q('box',zc,4.0,.09,w-.1,.26,.03,hc);g.text(head,zc,4.0,.115,Math.min(w-.12,1.15),Math.min(.26,Math.min(w-.12,1.15)/4.4),hc,hf)
-    rows.forEach((t,i)=>g.text(t,zc,3.52-i*.3,.1,w-.14,Math.min(.26,(w-.14)/4.4),INK2,CREAM))
-    g.q('box',zc,3.14,.09,w-.14,.04,LIME,true)
+    // The taped relief uses the left half of the middle panel. Keep both
+    // prices to its right and give the bottom row room above the lit edge.
+    const hero=head==='BURGERS', width=hero ? .86 : w-.14
+    rows.forEach((t,i)=>g.text(t,hero?zc+.432:zc,3.595-i*.283,.1,width,Math.min(.23,width/4.4),INK2,CREAM))
+    g.q('box',zc,3.14,.09,w-.14,.04,.02,LIME,true)
   }
   // burger "photograph": cream polaroid with tape on the hero panel, a real stacked relief inside
   g.q('box',7.75,3.45,.12,.75,.62,.03,CREAM,false,-.05);g.q('box',7.75,3.52,.145,.67,.5,.03,'#4a2a7a')

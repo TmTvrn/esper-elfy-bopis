@@ -102,11 +102,13 @@ export default function build(){
   f.k('round',.74,1.82,0,.12,.14,.18,C.seat,false,-.2)                      // head rest
   f.b(1.05,.9,0,.3,.14,.4,C.bodyD)
   // steering column and wheel (black ring), left of centre like the render
-  f.m([1.5,.95,.2],[1.38,1.38,.2],.035,C.ink)
+  f.m([1.55,.8,.2],[1.32,1.45,.2],.035,C.ink)
   {
    // wheel ring lies in a tilted plane facing the seat
    const ring=[];for(let i=0;i<=14;i++){const t=i/14*tau;ring.push([1.32+sin(t)*.08,1.45+cos(t)*.19,.2+sin(t)*.2])}
-   f.tube(ring,.022,C.ink)}
+   f.tube(ring,.022,C.ink)
+   for(const i of [3,7,11])f.m([1.32,1.45,.2],ring[i],.014,C.silver)
+   f.k('seed',1.32,1.45,.2,.052,.052,.052,C.frame)}
   // roll hoop: a dark-green arch over the driver, braced at the cowl
   for(const s of [-1,1])f.tube([[.55,.8,s*.7],[.5,1.7,s*.7],[.7,2.3,s*.62],[1.25,2.38,s*.4],[1.7,1.95,s*.7],[1.75,1.2,s*.7]],.05,C.body)
   f.b(.9,2.36,0,.1,.08,1.4,C.body)
@@ -137,8 +139,8 @@ export default function build(){
   // tail-gate emblem
   f.wx(-2.0,1.05,0,.2,.03,C.silver);f.wx(-2.02,1.05,0,.16,.03,C.body);f.k('round',-2.04,1.0,0,.02,.1,.1,C.frame);f.k('seed',-2.05,1.1,0,.02,.04,.04,AMBER,true)
   // cowl emblem and hover-pad glow strips under the rails
-  f.wx(2.07,1.2,0,.17,.03,C.silver);f.wx(2.065,1.2,0,.14,.03,C.body)
-  f.k('round',2.09,1.18,0,.025,.1,.1,C.frame);f.k('seed',2.1,1.3,0,.02,.04,.04,AMBER,true)
+  f.wx(2.07,1.2,0,.17,.03,C.silver);f.wx(2.095,1.2,0,.14,.03,C.body)
+  f.k('round',2.11,1.18,0,.025,.1,.1,C.frame);f.k('seed',2.124,1.3,0,.02,.04,.04,AMBER,true)
   for(const s of [-1,1])f.b(-.05,.52,s*.7,3.5,.025,.02,C.glow,true)
  }
  // Cart A: parked on the apron's south margin, nose east toward the dock, beside the lift charge bay (clear of the shift board x -86.6).
@@ -181,19 +183,22 @@ export default function build(){
   for(let c=0;c<6;c++)put('box',x+(c%2?.2:0),FY+(c+.5)*.25,BACK+.1,.62,.252,.4,STONE[(i+c*2)%5])
   put('round',x,FY+1.53,BACK+.1,.34,.08,.27,STONE[0])
  }
- // steps through each wall gap: two risers a half-metre apart
+ // Three equal rises per tier. Keep the tread caps seated even on the upper beds.
  for(let k=0;k<3;k++){
-  const [xa,xb]=gaps[k],xm=(xa+xb)/2,w=xb-xa-.05,z=ZS[k],lo=HS[k]-.5
-  put('box',xm,FY+(lo+.25)/2+lo/2*0+.0,z-.5,w,.25+lo-.001,.55,STONE[1])
-  put('box',xm,FY+(lo+.5)/2,z,w,.5-.0,.5,STONE[3])
-  put('box',xm,FY+lo+.255,z-.5,w,.01,.55,STONE[2]);put('box',xm,FY+lo+.505,z,w,.01,.5,STONE[2])
+  const [xa,xb]=gaps[k],xm=(xa+xb)/2,w=xb-xa-.05,lo=HS[k]-.5
+  for(let i=0;i<3;i++){
+   const z=zc(k,xm)-.68+i*.34,top=lo+(i+1)/6
+   put('box',xm,FY+(lo+top)/2,z,w,top-lo,.34,STONE[3])
+   put('box',xm,FY+top+.005,z,w,.01,.34,STONE[2])
+   put('box',xm,FY+top-.025,z-.17,w-.06,.035,.01,BRASS)
+  }
  }
  // path flagstones: bed 0 west-to-east, bed 1 back east-to-west, bed 2 up to the tree
  const PATHS=[[[8.6,48.85],[9.8,48.9],[11.0,48.82],[12.3,48.95]],[[12.6,49.95],[11.4,50.05],[10.2,49.95],[9.2,50.05]],[[9.2,51.0],[9.9,51.0]]]
  PATHS.forEach((pp,k)=>{
   for(let s=0;s<pp.length-1;s++){
    const [x0,z0]=pp[s],[x1,z1]=pp[s+1],n=Math.max(2,Math.round(Math.hypot(x1-x0,z1-z0)/.42))
-   for(let i=0;i<=n;i++){const t=i/n;put('box',x0+(x1-x0)*t,FY+HS[k]-.03,z0+(z1-z0)*t,.4,.05,.32,STONE[(i+s+k)%5],0,rnd(i+s*7)*.5-.25,0)}
+   for(let i=s?1:0;i<=n;i++){const t=i/n;put('box',x0+(x1-x0)*t,FY+HS[k]-.03,z0+(z1-z0)*t,.4,.05,.32,STONE[(i+s+k)%5],0,rnd(i+s*7)*.5-.25,0)}
   }
  })
  // planting: mossy shrubs and grass tufts in every bed, kept off the path
@@ -230,7 +235,13 @@ export default function build(){
   for(const [dx,dy,dz] of tips)tube([[tx,y0+2.1,tz],[tx+dx*.5,y0+dy-.5,tz+dz*.5],[tx+dx,y0+dy,tz+dz]],.07,BARK,false,true)
   const blobs=[[0,3.9,0,1.5,.85],[-1.25,3.45,-.3,1.05,.62],[1.35,3.5,-.2,1.1,.62],[-.4,3.55,.6,1.0,.6],[.9,3.6,.55,.95,.58],[0,4.45,-.1,.9,.55],[-.9,4.2,.2,.8,.5],[.85,4.15,0,.85,.5]]
   blobs.forEach(([dx,dy,dz,r,h],i)=>put('round',tx+dx,y0+dy,tz+dz,r,h,r*.9,LEAFG[i%4]))
-  for(const [dx,dy,dz] of [[-1.3,2.7,-.3],[.2,3.0,.55],[1.3,2.75,-.1],[-.4,2.9,.7]]){beam([tx+dx,y0+dy+.35,tz+dz],[tx+dx,y0+dy+.05,tz+dz],.008,'#5a4a2a');put('seed',tx+dx,y0+dy,tz+dz,.05,.07,.05,AMBER,0,0,0,true)}
+  // Amber seeds in parted husks echo the lanterns in High Orchard.
+  for(const [dx,dy,dz] of tips){
+   const x=tx+dx,y=y0+dy-.38,z=tz+dz
+   beam([x,y+.38,z],[x,y+.11,z],.016,BARKD)
+   put('stone',x,y,z,.105,.18,.105,AMBER,0,0,0,true)
+   for(const s of [-1,1])put('stone',x,y+.07,z+s*.1,.11,.2,.055,LEAFG[0],s*.45)
+  }
   put('round',tx+1.0,y0+.1,tz-.4,.26,.16,.2,STONE[3]);put('round',tx-.9,y0+.08,tz-.3,.22,.14,.18,STONE[2])
   glow(tx,FY+1.55,tz-.2,2.1)
  }
@@ -249,12 +260,20 @@ export default function build(){
    [4.5,[[.0,.5],[.0,1.1],[.12,1.65],[.45,1.95],[.8,1.85],[.9,1.5]]]]
   leaves.forEach(([phi,pp],li)=>{
    const pts=pp.map(([u,y])=>[px+cos(phi)*u,FY+.5+y,pz+sin(phi)*u*.8])
+   pts.unshift([px,FY+.51,pz])
    ribbon('landscape2',pts,.3,['#8aa83c','#6f9a2f','#9bb946'][li],[-sin(phi),0,cos(phi)])
-   for(const i of [2,3,4]){const p=pts[i];put('dome',p[0],p[1]+.03,p[2],.07,.05,.07,'#5e8a32');put('seed',p[0],p[1]+.07,p[2],.04,.04,.04,AMBER,0,0,0,true)}
+   for(const i of [3,4,5]){const p=pts[i];put('dome',p[0],p[1]+.03,p[2],.07,.05,.07,'#5e8a32');put('seed',p[0],p[1]+.07,p[2],.04,.04,.04,AMBER,0,0,0,true)}
   })
-  beam([px+.98*cos(.55),FY+.5+1.3,pz+.98*sin(.55)*.8],[px+.98*cos(.55),FY+.5+1.05,pz+.98*sin(.55)*.8],.006,'#5a4a2a')
+  beam([px+.98*cos(.55),FY+.5+1.35,pz+.98*sin(.55)*.8],[px+.98*cos(.55),FY+.5+1.05,pz+.98*sin(.55)*.8],.006,'#5a4a2a')
   put('seed',px+.98*cos(.55),FY+.5+1.0,pz+.98*sin(.55)*.8,.04,.065,.04,AMBER,0,0,0,true)
-  tube([[px-.95,FY,47.65],[px-.95,FY+1.8,47.65],[px-.5,FY+2.5,47.65],[px,FY+2.7,47.65],[px+.5,FY+2.5,47.65],[px+.95,FY+1.8,47.65],[px+.95,FY,47.65]],.025,BRASS,false,true)
+  // Face the brass frame toward the east approach, with both feet on the tile.
+  const arch=(u,h)=>[px-.46+.63*u,FY+h,pz-.06+.77*u]
+  const framePts=[[-.95,0],[-.95,1.8],[-.5,2.5],[0,2.7],[.5,2.5],[.95,1.8],[.95,0]]
+  tube(framePts.map(([u,h])=>arch(u,h)),.036,BRASS,false,true)
+  for(const s of [-1,1]){
+   put('flute',...arch(.95*s,.16),.12,.26,.12,'#874423')
+   put('post',...arch(.95*s,.29),.084,.045,.084,BRASS)
+  }
   glow(px,FY+.04,pz,1.1)
  }
 

@@ -5,7 +5,7 @@
 //  THE LITTLE LAGOON play table  x -31.75..-28.8 (2.95 m), z 43.5..45.1 (1.6 m), directly in the line of sight out of the Goo Sluice
 //    (the sluice mouth is x -33..-28.15 at z 42). The long side facing the Sluice (z 43.5) is the wheelchair side.
 //    z 43.5..44.15  TIDE SHELF   rim 0.85 m, open knee space under it (0.72 m clear, 0.65 m deep, posts only at the two ends)
-//    z 44.1..45.1   LAGOON       rim 0.60 m, child height; jade water, the Tidekeeper island, pearl stepping stones
+//    z 44.15..45.1   LAGOON       rim 0.60 m, child height; jade water, the Tidekeeper island, pearl stepping stones
 //    a spill of water runs from the shelf down into the lagoon; five petal boats float on the two pools.
 //  RIPPLE PANEL  3.3 x 1.8 m translucent panel hung at 3.6 m (north edge 3.45, south edge 3.75, so its face tips toward the exit),
 //    on four hangers to the ceiling, with a plaque; it throws jade light down: a floor pool, a faint shaft, caustics on the water.
@@ -33,7 +33,7 @@ const PEARL='#f2f8ee', JADE='#1f7f74', JADE2='#2a9d8c', WATER='#3fd4b4', DEEP='#
 // ---- table geometry ----------------------------------------------------------------------------------------------------
 const X0=-31.75, X1=-28.8, CX=(X0+X1)/2, W=X1-X0
 const SZ0=43.5, SZ1=44.15          // tide shelf z range (near side, wheelchair side)
-const LZ0=44.1, LZ1=45.1           // lagoon block z range
+const LZ0=44.15, LZ1=45.1           // lagoon block z range
 const HI=F+.85, LO=F+.60           // working heights: rim tops
 const WHI=F+.83, WLO=F+.575        // water surfaces
 const IX=-29.95, IZ=44.64          // Tidekeeper island
@@ -67,8 +67,8 @@ export default function build(){
 
  // tide shelf (0.85 m rim). Open underneath: posts at the two ends only.
  const sy=F+.72
- pad([X0,SZ0,W,SZ1-SZ0],sy,.10,JADE2)                       // slab body
- pad([X0+.02,SZ0+.02,W-.04,.03],sy-.02,.03,'#0f4f4c')        // dark lower lip along the knee side
+ pad([X0,SZ0+.002,W,SZ1-SZ0-.002],sy,.10,JADE2)                       // slab body
+ pad([X0+.02,SZ0+.001,W-.04,.012],sy,.03,'#0f4f4c')        // dark lower lip along the knee side
  rim(X0,SZ0,W,.06,F+.82,HI)                                  // near rim (wheelchair edge)
  rim(X0,SZ0,.07,SZ1-SZ0,F+.82,HI)                            // west rim
  rim(X1-.07,SZ0,.07,SZ1-SZ0,F+.82,HI)                        // east rim
@@ -76,15 +76,15 @@ export default function build(){
  rim(X0+1.8,SZ1-.06,W-1.8,.06,F+.82,HI)                      // far rim, east part
  pad([X0+.07,SZ0+.06,W-.14,SZ1-SZ0-.06],F+.82,.012,SHALLOW) // pool floor of the shelf
  pad([X0+.16,SZ0+.14,W-.32,SZ1-SZ0-.2],F+.82,.016,WATER)
- // two end frames (knee clearance 0.72 m, 1.7 m wide between them)
+ // two end frames (knee clearance 0.72 m, 2.65 m wide between them)
  for(const x of [X0+.05,X1-.15])pad([x,SZ0+.04,.1,SZ1-SZ0-.08],F,.72,JADE)
  pad([X0+.05,SZ0+.04,.1,.08],F,.02,'#0f4f4c')
  // support wall behind the knee space (the lagoon block's near face), painted pale so the knee space reads as intentional
- pad([X0,SZ1-.07,W,.06],F,.72,'#16615c')
+ pad([X0,SZ1,W,.06],F+.54,.18,'#16615c')
  // pearl nosing on the wheelchair edge: a row of pearls on the near rim
  for(let i=0;i<11;i++)put('seed',X0+.22+i*(W-.44)/10,HI+.012,SZ0+.03,.07,.06,.07,PEARL)
  // wheelchair marker: a small coral inlay plate in the middle of the near rim
- box(CX,F+.78,SZ0-.002,.5,.045,.01,CORAL)
+ box(CX,F+.78,SZ0+.006,.5,.045,.012,CORAL)
 
  // =====================================================================================================================
  // Spill from the shelf down into the lagoon
@@ -97,9 +97,9 @@ export default function build(){
  // =====================================================================================================================
  // Ripples on the lagoon and shelf (flat lit rings, pale so they read in grayscale)
  // =====================================================================================================================
- for(const [x,z,r] of [[IX,IZ,.40],[IX,IZ,.50],[-31.15,44.78,.12],[-30.55,44.96,.10],[-29.2,44.9,.12],[-28.95,44.5,.09]])
-   put('band',x,WLO+.004,z,r,r,.4,PEARL,PI/2,0,0,true)
- for(const [x,z,r] of [[-30.9,43.85,.09],[-29.6,43.82,.11]])put('band',x,WHI+.004,z,r,r,.4,PEARL,PI/2,0,0,true)
+ for(const [x,z,r] of [[IX,IZ,.40],[IX,IZ,.50],[-31.15,44.78,.12],[-30.55,44.9,.10],[-29.2,44.9,.12],[-29.05,44.5,.09]])
+   put('band',x,WLO+.006,z,r,r*.68,.1,PEARL,PI/2,0,0,true)
+ for(const [x,z,r] of [[-30.9,43.85,.09],[-29.6,43.82,.11]])put('band',x,WHI+.01,z,r,r,.1,PEARL,PI/2,0,0,true)
 
  // =====================================================================================================================
  // Tidekeeper island
@@ -154,7 +154,8 @@ export default function build(){
  sput('round',hx,hh,hz,.05,.025,.04,MINT)                                       // hand
  sput('round',hx,hh+.03,hz,.17,.04,.085,PINK,0,.3,0)                           // pink sixth boat (hull)
  sput('round',hx,hh+.045,hz,.11,.03,.055,'#ffd9e6',0,.3,0)                      // cup
- sput('seed',hx,hh+.075,hz,.04,.045,.04,AMBER,0,0,0,true)                      // seed lantern
+ sput('tri',hx,hh+.058,hz,.114,.125,.012,PINK,0,.3)
+ sput('seed',hx,hh+.18,hz,.032,.032,.032,AMBER,0,0,0,true)                      // seed lantern
  // the little floating orchard held above the head by three water jets
  const dy=hy+.34
  for(const [dx,dz] of [[-.05,.0],[.05,.02],[.0,-.05]])sbeam([IX+dx*.4,hy+.10,IZ+dz*.4],[IX+dx*1.6,dy-.02,IZ+dz*1.6],.005,'#bff6ff',true)
@@ -183,10 +184,13 @@ export default function build(){
  // petal boat: curved petal hull, cream cup, little sail, lantern. h = heading
  const boat=(x,y,z,h,c,sail,lantern=true)=>{
    put('round',x,y+.018,z,.22,.038,.10,c,0,h,0)
-   put('round',x+cos(h)*.10,y+.026,z-sin(h)*.10,.07,.028,.05,c,0,h,0)             // raised prow
+   put('round',x+cos(h)*.10,y+.026,z+sin(h)*.10,.07,.028,.05,c,0,h,0)             // raised prow
    put('round',x,y+.034,z,.14,.03,.062,'#fff0d8',0,h,0)                           // cup
-   put('tri',x,y+.04,z,.075,.115,.006,sail,0,h+PI/2,0)                           // sail
-   if(lantern)put('seed',x-cos(h)*.085,y+.058,z+sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
+   // Broadside to the Sluice, with a contrasting folded edge and seed finial.
+   put('tri',x,y+.044,z,.14,.16,.012,sail,0,h)
+   beam([x-.07*cos(h),y+.044,z-.07*sin(h)],[x,y+.204,z],.007,INDIGO)
+   put('seed',x,y+.204,z,.032,.032,.032,AMBER,0,0,0,true)
+   if(lantern)put('seed',x-cos(h)*.085,y+.058,z-sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
  }
  boat(-30.85,WHI,43.86,.3,PINK,CORAL)                  // shelf: easy reach for the wheelchair side
  boat(-29.45,WHI,43.96,-.4,AMBER,'#fff0d8')

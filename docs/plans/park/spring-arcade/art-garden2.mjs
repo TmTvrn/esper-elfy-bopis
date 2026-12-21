@@ -100,7 +100,7 @@ export default function build(){
    sign('Lamp studio',28.615,Y+3.14,lz,2.3,.28,NAVY,Math.PI/2,'#ff9a86')                   // east face of the lintel
    sign('Lamp studio',26.37,Y+2.2,lz,1.9,.3,NAVY,-Math.PI/2,'#ff9a86')                      // west face, readable from the Attic plaza
    // star-points in the lacquer (lit): a quiet sky behind the lamp
-   for(let k=0;k<16;k++)put('seed',26.7,Y+.5+rnd(k+2)*2.3,lz-1.4+rnd(k+9)*2.8,.022,.022,.022,k%3?'#9fe9ee':'#ffc4b4',0,0,0,true)
+   for(let k=0;k<16;k++)put('seed',26.738,Y+.5+rnd(k+2)*2.3,lz-1.4+rnd(k+9)*2.8,.022,.022,.022,k%3?'#9fe9ee':'#ffc4b4',0,0,0,true)
    // Low navy lacquer table with a brass edge and a floor step.
    blk(lx,Y,lz,1.7,.42,2.6,NAVY2);box(lx,y0-.02,lz,1.74,.04,2.64,BRASS)
    // Base: a low ribbed navy bell with one big coral silicone drum pad on its front lip and the blue striker across it.
@@ -110,7 +110,7 @@ export default function build(){
    put('post',lx+.4,y0+.2,lz,.36,.05,.36,'#1d2b52')                           // front lip
    put('post',lx+.4,y0+.245,lz,.3,.04,.3,'#f0644e')                            // coral drum pad
    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(Math.abs(i)+Math.abs(j)<4)put('seed',lx+.4+i*.09,y0+.275,lz+j*.09,.02,.012,.02,'#ff8a74')
-   beam([lx+.5,y0+.29,lz-.05],[lx+1.0,y0+.1,lz+.38],.022,'#4a7fb0');put('seed',lx+.5,y0+.29,lz-.05,.05,.05,.05,'#4a7fb0')
+   beam([lx+.61,y0+.32,lz-.05],[lx+.78,y0+.03,lz+.52],.022,'#4a7fb0');put('seed',lx+.61,y0+.32,lz-.05,.055,.055,.055,'#4a7fb0')
    // Spine: translucent turquoise spring spine, hollow diamond heart in the middle (lit so it glows).
    const yb=y0+.3
    beam([lx,yb,lz],[lx,yb+.46,lz],.075,TURQ,true);beam([lx,yb+.94,lz],[lx,yb+1.3,lz],.075,TURQ,true)
@@ -126,15 +126,17 @@ export default function build(){
      const fibre=[];for(let k=0;k<=8;k++)fibre.push(at(k/8))
      tube(fibre,.0085,'#bfe6ea',false,true)
      const band=i>=3&&i<=5
-     for(let k=0;k<12;k++){
-       const t=.16+k/12*.84,p=at(t),sz=.012+.036*Math.pow(t,1.7)
+     // Space the beads by arm length so the short upper rows keep a visible gap.
+     const count=Math.round(4+REACH[i]*4)
+     for(let k=0;k<count;k++){
+       const t=.16+k/count*.84,p=at(t),sz=.012+.031*Math.pow(t,1.7)
        if(k%3===0)put('seed',...p,sz*1.35,sz*1.35,sz*1.35,'#e8c9cc',0,0,0,true)
        else if(band&&t<.86)put('seed',...p,sz*1.15,sz*1.15,sz*1.15,CORAL,0,0,0,true)
        else put('seed',...p,sz*.8,sz*.8,sz*.8,'#f08674',0,0,0,true)
      }
      const e=at(1);put('seed',...e,.058,.058,.058,'#ffdccf',0,0,0,true)
    }
-   sign('Pulse Garden',28.67,y0-.2,lz,1.3,.26,NAVY,Math.PI/2,'#ffd9c9')
+   sign('Pulse Garden',28.71,y0-.2,lz,1.3,.26,NAVY,Math.PI/2,'#ffd9c9')
    // Night: coral glow on the table, the floor and the lacquer; one coral point light and a cool downlight from the lintel.
    group('night2')
    pool(lx,y0+.02,lz,1.35,'255,110,80');pool(lx+.6,Y+.03,lz,1.9,'255,100,70');pool(26.73,Y+1.7,lz,1.7,'255,110,90',Math.PI/2)
@@ -268,15 +270,15 @@ export default function build(){
    {
      const px=Wx,pz=Wz,pb=top+.04
      put('flute',px,pb+.09,pz,.31,.18,.31,'#b5603a',Math.PI)                    // wider at the lip
-     put('post',px,pb+.17,pz,.27,.02,.27,'#34261d')
      put('tri',px,pb+.04,pz+.3,.2,.12,.12,'#b5603a',0,Math.PI,0)                // triangular index tab
-     const base=[px,pb+.17,pz]
+     put('post',px,pb+.18,pz,.315,.034,.315,'#d77e4c')
+     put('post',px,pb+.198,pz,.264,.012,.264,'#34261d')
      for(let k=0;k<6;k++){const a=k*tau/6+.3;tube([[px,pb+.3,pz],[px+cos(a)*.1,pb+.2,pz+sin(a)*.1],[px+cos(a)*.24,pb+.17,pz+sin(a)*.24]],.034,'#a9703a',false,true)}
      put('flute',px,pb+.3,pz,.15,.3,.15,'#9a6232')
      const trunk=[[0,.28,0],[.05,.5,.02],[-.04,.78,0],[.06,1.05,-.02],[.0,1.28,0]].map(p=>[px+p[0],pb+.17+p[1],pz+p[2]])
      tube(trunk,.065,'#7d4b27',false,true)
      for(let k=0;k<8;k++){const y=.3+k*.12;beam([px+.06*sin(k*1.7),pb+.17+y,pz+.07],[px+.06*sin(k*1.7)+.02,pb+.17+y+.07,pz+.07],.012,'#5a3418')}
-     // [trunk height, direction, loop-plane hint, loop length, collar colour]
+     // Each hollow bough cradles one seed, echoing the split lanterns overhead.
      const boughs=[[.68,[.9,.45,.45],[0,1,0],.8],[.95,[-.4,.9,.1],[1,0,0],.58],[.5,[-.9,.2,.1],[0,1,0],.62]]
      boughs.forEach(([h,d,pp,L],i)=>{
        const c0=[px+.02,pb+.17+h,pz],dn=V(...d).normalize()
@@ -285,7 +287,11 @@ export default function build(){
        tube([c0,[c0[0]+dv[0]*.15,c0[1]+dv[1]*.15,c0[2]+dv[2]*.15],c1],.052,'#7d4b27',false,true)
        beam([c1[0]-dv[0]*.06,c1[1]-dv[1]*.06,c1[2]-dv[2]*.06],[c1[0]+dv[0]*.06,c1[1]+dv[1]*.06,c1[2]+dv[2]*.06],.075,BRASS)
        beam([c1[0]-dv[0]*.02,c1[1]-dv[1]*.02,c1[2]-dv[2]*.02],[c1[0]+dv[0]*.02,c1[1]+dv[1]*.02,c1[2]+dv[2]*.02],.085,'#b88a2c')
-       loopRibbon([c1[0]+dv[0]*.06,c1[1]+dv[1]*.06,c1[2]+dv[2]*.06],d,pp,L,L*.62,.27,['#a9d96a','#8fc65a'])
+       const start=c1.map((v,j)=>v+dv[j]*.06)
+       loopRibbon(start,d,pp,L,L*.72,.21,['#aed960','#65a942'],false)
+       const seed=start.map((v,j)=>v+dv[j]*L*.64)
+       beam(seed,start.map((v,j)=>v+dv[j]*L),.012,BRASS)
+       put('stone',...seed,.075,.095,.075,AMBER,0,i,0,true)
      })
    }
    // Plaques on the plinth front (north face): green enamel with raised gold letters.

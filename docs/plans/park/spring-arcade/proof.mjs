@@ -11,6 +11,17 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.setContent(readFileSync('Sixth-Berth.html','utf8'),{timeout:120000})
+ // One missing dimension spoils the bounds of a whole instanced batch.
+ // Include hidden floors and night details before accepting the contact sheets.
+ const invalid=await page.evaluate(()=>{
+    const batches=[]
+    study.world.traverse(m=>{
+       if(m.isInstancedMesh&&!m.instanceMatrix.array.every(Number.isFinite))
+          batches.push(m.parent.name+'/'+m.name)
+    })
+    return batches
+ })
+ assert.deepEqual(invalid,[],'Invalid instance transforms in '+invalid.join(', '))
  const rays=await page.evaluate(()=>study.eyeTest())
  console.table(rays)
  assert.deepEqual(errors,[])

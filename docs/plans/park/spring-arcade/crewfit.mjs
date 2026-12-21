@@ -328,9 +328,13 @@ export default function build(){
   beam([-49.3,Y+.85,29.9],[-48.0,Y+.85,29.9],.025,STEEL);beam([-48.05,Y+.85,29.9],[-48.05,Y+1.5,29.9],.025,STEEL)
   beam([-49.85,Y+.85,28.1],[-49.85,Y+.85,29.4],.025,STEEL)
   beam([-48.9,Y+.9,29.9],[-48.9,Y+1.8,29.9],.018,STEEL);box(-48.9,Y+1.2,29.84,.06,.15,.07,INK)
-  box(-48.8,Y+.9,27.46,2.1,.07,.04,IVORY)
+  // Gather the privacy curtain beside the seat, leaving the roll-in approach clear.
+  bx(-49.9,-47.7,Y+2.05,Y+2.1,27.44,27.52,AQUAD)
+  bx(-49.88,-49.63,Y+.18,Y+2.05,27.46,27.55,IVORY)
+  beam([-49.74,Y+2.05,27.84],[-49.74,Y+.1,27.84],.008,RED)
+  for(const h of [.12,.9])dot(-49.74,Y+h,27.84,.04,RED,true)
+  beam([-49.74,Y+2.05,27.84],[-49.74,Y+2.07,27.48],.016,STEEL)
   discZ(-48.8,Y+2.3,27.4,.22,.03,'#2f6fe0',true);discZ(-48.8,Y+2.3,27.38,.16,.03,WHITE,true);discZ(-48.8,Y+2.3,27.36,.1,.03,'#2f6fe0',true);dot(-48.8,Y+2.3,27.33,.03,WHITE,true)
-  bx(-49.4,-47.8,Y+2.1,Y+2.14,27.44,27.5,AQUAD)
   // dry-off bench
   bx(-47.4,-44.2,Y+.43,Y+.5,24.9,25.4,AQUA);for(const x of [-47.3,-44.3])bx(x-.03,x+.03,Y,Y+.43,24.95,25.35,AQUAD)
   // accessible WC (wide, lit pull cord, drop-down rail, door leaf swung open)
@@ -461,7 +465,8 @@ export default function build(){
         if(k===2){put('spire',x,Y+1.14,z,.2,1.4,.18,c)}
      }
   }
-  sign('Quick change',-53.6,Y+2.2,45.8,2.5,.44,PLUM,-PI/2,GOLD);bx(-53.64,-53.6,Y+.1,Y+2.5,43.3,48.3,PLUMD)
+  bx(-53.64,-53.6,Y+.1,Y+2.5,43.3,48.3,PLUMD)
+  sign('Quick change',-53.58,Y+2.2,45.8,2.5,.44,PLUM,PI/2,GOLD)
   // wig wall and prop wall along the east edge, back panel in deep plum, shelves in rose
   bx(-44.5,-44.42,Y,Y+3.5,36.2,47.6,PLUMD)
   for(const t of [.5,1.15,1.8,2.45])bx(-45.1,-44.5,Y+t,Y+t+.05,36.2,47.6,ROSE)
@@ -475,7 +480,7 @@ export default function build(){
      if(k===2){put('round',-44.85,y+.19,z,.13,.12,.13,c);put('flute',-44.84,y+.0,z,.1,.2,.1,c)}
      if(k===3){put('round',-44.85,y+.22,z,.12,.2,.12,c);put('seed',-44.85,y+.4,z,.07,.07,.07,mixc(c,'#ffffff',.5))}
   }
-  sign('Wigs',-44.52,Y+3.1,39,1.8,.5,PLUM,-PI/2,GOLD)
+  sign('Wigs',-44.54,Y+3.1,39,1.8,.5,PLUM,-PI/2,GOLD)
   for(let t=0;t<3;t++)for(let i=0;i<7;i++){
      const z=42.5+i*.7, y=Y+.55+.65*t, k=(i*2+t)%6, c=JEWEL[(i+t*2)%7]
      if(k===0){put('band',-44.85,y+.1,z,.17,.17,.17,GOLD,PI/2);for(let s=0;s<5;s++)put('spire',-44.85+.17*cos(s*1.25),y+.2,z+.17*sin(s*1.25),.03,.14,.03,GOLD)}
@@ -485,8 +490,8 @@ export default function build(){
      if(k===4){put('band',-44.84,y+.22,z,.18,.18,.18,c,0,PI/2,0);put('band',-44.85,y+.22,z,.12,.12,.12,GOLD,0,PI/2,0)}
      if(k===5)put('stone',-44.85,y+.13,z,.15,.12,.15,c,rnd(i)*3,0,0)
   }
-  sign('Props',-44.52,Y+3.1,45,1.8,.5,PLUM,-PI/2,GOLD)
-  for(const z of [38.6,45.4])bx(-44.52,-44.46,Y+2.88,Y+3.34,z-1.0,z+1.0,PLUM2)
+  sign('Props',-44.54,Y+3.1,45,1.8,.5,PLUM,-PI/2,GOLD)
+  for(const z of [39,45])bx(-44.52,-44.46,Y+2.88,Y+3.34,z-1.0,z+1.0,PLUM2)
   // costume care, north end: rose floor and a folding table for show linens, spare rail, chute hatch to the Laundry below
   rect([-54,49.4],[-44.2,55.9],Y,mixc(ROSE,'#ffffff',.3),.01);rect([-54,49.35],[-44.2,49.45],Y+.01,GOLD,.01)
   bx(-49.6,-44.2,Y,Y+2.8,55.76,55.9,PLUM2);bx(-49.6,-44.2,Y,Y+.15,55.7,55.9,PLUMD)
@@ -585,8 +590,11 @@ export default function build(){
   // presenter dais, lectern with a lit mark, mic on a boom
   bx(-64.6,-59.4,S,S+.14,44.4,46.3,SL);bx(-64.6,-59.4,S+.14,S+.17,44.4,46.3,AMB)
   bx(-61.0,-60.4,S+.17,S+1.2,45.3,45.9,SL);bx(-61.04,-60.36,S+1.2,S+1.25,45.26,45.94,AMB)
-  discZ(-60.7,S+.8,45.27,.14,.02,AMB,true)
-  beam([-60.7,S+1.25,45.6],[-60.7,S+1.65,45.6],.012,STEEL);dot(-60.7,S+1.7,45.6,.04,INK)
+  // Mark faces the benches to the north. Mic reaches the presenter on the screen side.
+  discZ(-60.7,S+.8,45.91,.14,.03,AMB,true)
+  cyl(-60.5,S+1.25,S+1.49,45.7,.018,STEEL)
+  beam([-60.5,S+1.49,45.7],[-60.7,S+1.65,45.3],.018,STEEL)
+  dot(-60.7,S+1.65,45.3,.055,INK)
   // radio wall: overlay the Radios locker with cradles, LEDs and a charge bar
   for(let r=0;r<2;r++)for(let c=0;c<13;c++){
      const z=45.7+c*.49, y=S+.95+r*.7

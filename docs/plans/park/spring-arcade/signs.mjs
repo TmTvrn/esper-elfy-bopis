@@ -2,7 +2,8 @@
 // a glyph and a compass letter, and a two-faced finger post pointing to the next landmarks.
 // Arrows are computed from the reader's facing direction, so both faces stay correct.
 // Signs are self-lit blockout plates (accent layer at night) with at least 60 L* contrast.
-import {ctx} from './model.mjs'
+import * as T from 'three'
+import {ctx,V} from './model.mjs'
 const D=ctx.D
 const INK='#1d1a33', TEXT='#ffe7b0', COURT='#2c5560', COURT_TEXT='#e9fff4'
 const post={Spindle:[-11.2,12.3],Sundial:[17.4,11.2],Seed:[4.2,46.2]}
@@ -13,18 +14,68 @@ const goals={
  '1':[['Tidekeeper',0,28],['Canopy dining',3,4],['Clock Garden',-31,45],['Midway',33,29],['Figure Vault',10,52],['Listening Room',-13,60]],
  '2':[['Tidekeeper',0,28],['High Orchard',30,43],['Crystal Choir',-31,44],['Cloud Room',-33,26],['Opal Atelier',33,29],['Paper houses',0,4]]
 }
+// The same colour and silhouette repeat at each landing. A visitor can follow
+// the crown from another approach, then use the small map at child eye level.
+const flashes={Spindle:'#ffd07a',Sundial:'#ff9780',Seed:'#81f2cc'}
+const landmarks=[
+ [['G1','KITS'],['R2','RIDES'],['SD','DIG'],['S5','CAVE'],['R3','SKIFF'],['S3','GOO'],['S8','RACE'],['S1','TILLS'],['HELP','HELP']],
+ [['L2','SOUND'],['L6','VAULT'],['L3','TIME'],['L5','CAST'],['SHOW','SHOW'],['L4','FOOD'],['DIN','CAFE']],
+ [['A2','GEMS'],['A4','GROVE'],['A3','CLOUD'],['A1','OPAL'],['A3S','PAPER']]
+]
+// Rotate the whole plan for the reader, including the locator and the compass.
+// Labels stay upright. Points are derived from the layout so changes travel with it.
+function courtMap(group,l,px,y,pz,face){
+ const cv=document.createElement('canvas')
+ cv.width=480;cv.height=560
+ const g=cv.getContext('2d'),mint='#86f1cf',gold='#ffcc66'
+ const X=x=>240+face*x*5.3,Z=z=>268-face*(z-41)*5.3
+ const text=(t,x,z,size,col,max=440)=>{
+   g.fillStyle=col;g.font='bold '+size+'px sans-serif';g.textAlign='center'
+   g.textBaseline='middle';g.fillText(t,x,z,max)
+ }
+ const disc=(x,z,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,z,r,0,2*Math.PI);g.fill()}
+ g.fillStyle=INK;g.fillRect(0,0,480,560)
+ text(['STATION','LOOP','ATTIC'][+l]+'   /   '+(face===1?'N ↑':'N ↓'),240,27,30,TEXT)
+ g.fillStyle='#31445a';g.fillRect(22,46,436,444)
+ const rooms=[...landmarks[l],['WC'+l,'WC'],['REED'+l,'WC']]
+ for(const [id,title] of rooms){
+   const [x,z,w,d]=D.rooms[id].b, u=X(x+w/2),v=Z(z+d/2)
+   g.fillStyle=title==='WC'?'#116451':'#554577'
+   g.fillRect(u-w*2.65,v-d*2.65,w*5.3,d*5.3)
+   text(title,u,v,23,title==='WC'?mint:'#ffffff',5.3*w-6)
+ }
+ disc(X(0),Z(28),73,'#267584');disc(X(0),Z(28),61,INK)
+ text('TIDE',X(0),Z(28),24,TEXT)
+ for(const item of D.items)if(item.l===l&&item.k==='lift'&&item.tag.startsWith('PL-')){
+   const [x,z,w,d]=item.b
+   g.fillStyle=mint;g.fillRect(X(x+w/2)-7,Z(z+d/2)-7,14,14)
+ }
+ const x=X(px),z=Z(pz)
+ disc(x,z,15,INK);disc(x,z,11,gold);disc(x,z,4,INK)
+ text('●  YOU ARE HERE',151,524,26,gold,235)
+ text('■  LIFT',373,524,26,mint)
+ const map=new T.CanvasTexture(cv)
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const panel=new T.Mesh(new T.PlaneGeometry(.756,.882),new T.MeshBasicMaterial({map}))
+ panel.rotation.y=face===1?0:Math.PI
+ panel.position.copy(V(px,y+1.225,pz-.111*face))
+ group.add(panel)
+}
 // Reader faces plan north on the south face and plan south on the north face.
-function arrow(dx,dz,face){
- const ahead=face*dz, right=face*dx
- if(Math.abs(ahead)>=Math.abs(right)*1.7)return ahead>0?'↑':'↓'
- if(Math.abs(right)>=Math.abs(ahead)*1.7)return right>0?'→':'←'
- return ahead>0?(right>0?'↗':'↖'):(right>0?'↘':'↙')
+// Some offline viewers lack diagonal arrow glyphs. Use a shaft and a
+// triangular tip, snapped to eight directions in the horizontal plan.
+function arrow(dx,dz,px,h,pz,face){
+ const angle=Math.round(Math.atan2(dx,dz)*4/Math.PI)*Math.PI/4
+ const x=px-face*.84,z=pz-face*.093
+ const vx=Math.sin(angle),vy=Math.cos(angle)*face, rotation=-Math.atan2(vx,vy)
+ ctx.box(x-vx*.03,h-vy*.03,z,.036,.135,.012,TEXT,0,0,rotation,true)
+ ctx.put('tri',x+vx*.018,h+vy*.018,z,.146,.098,.012,TEXT,0,0,rotation,true)
 }
 export function signs(){
- const {box,sign,group}=ctx
+ const {box,sign,group,put,beam}=ctx
  for(const [l,x,z,name] of D.clearings){
     if(!goals[l])continue
-    group('signs'+l)
+    const court=group('signs'+l)
     const y=D.levels[l]
     // Post positions sit off the court centre, away from the spring's glass edge (14.2 m
     // radius), the turning circle, benches and the north lift doors.
@@ -33,15 +84,41 @@ export function signs(){
       const [bx,bz,bw,bd]=it.b
       if(px>bx-.4&&px<bx+bw+.4&&pz>bz-.4&&pz<bz+bd+.4)throw Error(`Post ${name}${l} hits ${it.k} ${it.tag||''}`)
     }
-    box(px,y+1.6,pz,.16,3.2,.16,INK)
+    const light=flashes[name]
+    box(px,y+1.8,pz,.16,3.6,.16,INK)
+    put('post',px,y+.17,pz,.28,.34,.28,COURT)
+    put('post',px,y+.34,pz,.265,.045,.265,light,0,0,0,true)
+    box(px,y+1.225,pz,.79,.93,.215,light)
+    for(const face of [1,-1])courtMap(court,l,px,y,pz,face)
+    // Edge-on, the spindle, sun and open seed still have different profiles.
+    const cy=y+3.99
+    if(name==='Spindle'){
+      for(const s of [-1,1])put('spire',px,cy+s*.18,pz,.22,.4,.22,light,s<0?Math.PI:0,0,0,true)
+      put('band',px,cy,pz,.35,.35,.9,COURT,Math.PI/2,0,.32)
+    }else if(name==='Sundial'){
+      put('round',px,cy,pz,.23,.23,.23,light,0,0,0,true)
+      for(let j=0;j<8;j++){
+        const a=j*Math.PI/4,dx=Math.cos(a),dz=Math.sin(a)
+        beam([px+dx*.25,cy,pz+dz*.25],[px+dx*.45,cy+.08,pz+dz*.45],.041,light,true)
+      }
+    }else{
+      for(const s of [-1,1])put('stone',px+s*.16,cy,pz,.14,.39,.22,light,0,0,-s*.53,true)
+      put('seed',px,cy+.13,pz,.1,.15,.1,TEXT,0,0,0,true)
+    }
+    box(px,y+3.42,pz,2.34,.52,.16,COURT)
     // Court plate: glyph, name and level, read from both sides.
     const head=`${glyph[name]||''} ${name} court · ${'SLA'[+l]}${l}`
-    for(const face of [1,-1])sign(head,px,y+3.05,pz-face*.09,2.3,.5,COURT,face>0?0:Math.PI,COURT_TEXT)
-    // Three nearest-first fingers per face, excluding the court it stands in.
+    for(const face of [1,-1])sign(head,px,y+3.42,pz-face*.09,2.3,.5,COURT,face>0?0:Math.PI,COURT_TEXT)
+    // Four nearest-first fingers per face, excluding the court it stands in.
     const list=goals[l].map(([n,gx,gz])=>[n,gx-px,gz-pz,Math.hypot(gx-px,gz-pz)])
        .filter(g=>g[3]>6).sort((a,b)=>a[3]-b[3])
     for(const face of [1,-1]){
-       list.slice(0,4).forEach(([n,dx,dz],i)=>sign(`${arrow(dx,dz,face)} ${n}`,px,y+2.55-i*.38,pz-face*.09,2,.32,INK,face>0?0:Math.PI,TEXT))
+       list.slice(0,4).forEach(([n,dx,dz],i)=>{
+          const h=y+2.95-i*.343
+          if(face===1)box(px,h,pz,2.02,.31,.155,INK)
+          arrow(dx,dz,px,h,pz,face)
+          sign(n,px+.154*face,h,pz-face*.09,1.7,.31,INK,face>0?0:Math.PI,TEXT)
+       })
     }
  }
 }

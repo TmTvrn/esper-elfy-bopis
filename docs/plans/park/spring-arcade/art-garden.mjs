@@ -110,7 +110,20 @@ export default function build(){
  tube([[34.66,Y+3.5,44.9],[34.66,Y+3.1,44.4],[34.66,Y+2.65,44.9],[34.66,Y+2.2,44.2],[34.62,Y+2.12,43.6]],.045,'#2f7bff',false,true)
  for(const z of [41.5,42.4,45.6])put('spire',34.7,Y+3.78,z,.08,.34,.08,'#9a6a4a')
  // Ravine Club camp: orange canvas tent and a Canyon Daypack (#134 line) on a plinth, at the south end of the trail wall, beside the threshold.
- put('tri',33.15,Y+.8,36.9,1.9,1.6,1.6,'#e5833a');box(33.15,Y+.4,36.08,.7,.8,.08,'#f4e7c3')
+ // Open the fly toward the aisle. Two canvas slopes frame a seed lantern inside.
+ {
+   const x=33.15,z=36.9,h=1.6,r=.91
+   box(x,Y+.035,z,1.89,.07,1.6,'#753729')
+   put('tri',x,Y+.06,z-.77,1.82,h-.06,.05,'#9a4626')
+   for(const side of [-1,1]){
+     box(x+side*r/2,Y+h/2,z,Math.hypot(r,h),.07,1.6,side<0?'#e5833a':'#bf5426',0,0,-side*Math.atan2(h,r))
+     beam([x,Y+h,z+.77],[x+side*r,Y+.035,z+.77],.03,'#ffe6a6')
+     put('round',x+side*.32,Y+.19,z+.18,.19,.13,.44,'#587049')
+   }
+   beam([x,Y+h,z-.78],[x,Y+h,z+.78],.035,'#592c28')
+   beam([x,Y+h,z+.38],[x,Y+1.13,z+.38],.014,BRASS)
+   put('stone',x,Y+1.02,z+.38,.12,.18,.12,AMBER,0,0,0,true)
+ }
  // polish3: the pack is now the #134 Ravine Club daypack (the same builder the outdoor seat uses in the nook): canyon-orange body, rust lower pocket,
  // olive base and straps, strata ridges, a cobalt river that is also the zipper from a dark arch to the pull. Turned north-west (yaw -3PI/4) so the
  // tent beside it does not hide the river from the camp row or the atrium; its name plate is on the plinth's north face.
@@ -155,8 +168,14 @@ export default function build(){
  for(let i=0;i<7;i++){
    const x=26.9+rnd(i+20)*5.6,z=38.2+i*1.35,y=15.6+rnd(i)*1.6,s=.28+.14*rnd(i+4)
    beam([x,18.35,z],[x,y+s,z],.012,'#5a4a2a')
-   put('stone',x,y,z,s,s*1.15,s,COPPER,0,i,0);put('stone',x,y+s*.75,z,s*.7,s*.4,s*.7,'#8e4a28',0,i)
-   for(let k=0;k<6;k++)put('seed',x+cos(k*1.05)*s*.7,y-s*.5,z+sin(k*1.05)*s*.7,.04,.04,.04,AMBER,0,0,0,true)
+   // Copper husks split to expose the same amber seed as the camp lantern.
+   put('stone',x,y-s*.25,z,s*.63,s*1.14,s*.63,'#ffbd58',0,i,0,true)
+   put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
+   for(let k=0;k<4;k++){
+     const a=i+k*tau/4,dx=cos(a),dz=sin(a)
+     put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,COPPER,0,a,.27)
+     put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,AMBER,0,0,0,true)
+   }
  }
  // --- Terrace stage and display islands in the north bay (z 49–52): Drifting Terrace garden, Pod Guard, Rootlight.
  // Drifting Terrace (057): a stepped brick terrace under Glowcurl with a looped bonsai, downlit.

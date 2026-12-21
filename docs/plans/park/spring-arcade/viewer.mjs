@@ -357,4 +357,6 @@ function grinTest(){
  doors.visible=was
  return rows
 }
-window.study={eyeTest,choose,draw,views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+// Texture callbacks call study.draw() in bursts while the offline art decodes.
+// Queue one frame in tick. Proofs use settings(), which still draws synchronously.
+window.study={eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
