@@ -1009,7 +1009,7 @@ export function spring(){
            if(clear)for(let a of [u,inner,q,u,q,h])glass.push(...V(...a).toArray())
            else beam(u,inner,.15,C[1])
            beam(v,outer,.15,C[1])
-           beam(h,q,.045,C[6],true);beam(k,r,.045,C[3])
+           beam(h,q,.045,C[3]);beam(k,r,.045,C[3])   // inner rail pale like the outer: lit orange sat exactly at cart eye (1.03 m) and slashed every ramp view (C12)
            if(i%3===0){if(!clear)beam(inner,q,.031,C[1]);beam(outer,r,.031,C[1])}
         }
         path.push([s,...p(t,12.5,y)])
