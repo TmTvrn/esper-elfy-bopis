@@ -293,8 +293,8 @@ export default function build(){
   bx(-51.6,-50.3,Y+.9,Y+1.0,29.18,29.32,AQUAD)
   sign('Towels in',-50.95,Y+.95,29.17,1.2,.18,AQUAD,0,WHITE);sign('Towels in',-50.95,Y+.95,29.33,1.2,.18,AQUAD,PI,WHITE)
   // modesty baffle inside the shower entrance: frosted panel on feet, 2.1 m clear on both sides of the open door
-  bx(-49.55,-49.5,Y+.2,Y+1.75,24.7,25.9,MIST);bx(-49.58,-49.47,Y+1.75,Y+1.8,24.65,25.95,AQUAD);bx(-49.58,-49.47,Y+.15,Y+.2,24.65,25.95,AQUAD)
-  for(const z of [24.68,25.92])bx(-49.7,-49.35,Y,Y+.04,z-.05,z+.05,AQUAD),bx(-49.57,-49.48,Y,Y+1.8,z-.03,z+.03,AQUAD)
+  bx(-49.55,-49.5,Y+.2,Y+1.75,24.5,25.7,MIST);bx(-49.58,-49.47,Y+1.75,Y+1.8,24.45,25.75,AQUAD);bx(-49.58,-49.47,Y+.15,Y+.2,24.45,25.75,AQUAD)
+  for(const z of [24.48,25.72])bx(-49.7,-49.35,Y,Y+.04,z-.05,z+.05,AQUAD),bx(-49.57,-49.48,Y,Y+1.8,z-.03,z+.03,AQUAD)
   bx(-52.6,-52.2,Y+.43,Y+.5,26.8,28.6,AQUA2);for(const z of [26.9,28.5])bx(-52.55,-52.5,Y,Y+.43,z,z+.05,AQUAD)
   // universal change room (blue wheel badge, fold-down bench, hoist track, open door leaf)
   bx(-52.12,-52.04,Y,Y+2.5,20.1,22.5,MIST);bx(-50.2,-50.12,Y,Y+2.5,20.1,22.5,MIST);bx(-52.12,-50.12,Y,Y+2.5,20.04,20.12,MIST)
@@ -344,12 +344,13 @@ export default function build(){
   beam([-49.3,Y+.85,29.9],[-48.0,Y+.85,29.9],.025,STEEL);beam([-48.05,Y+.85,29.9],[-48.05,Y+1.5,29.9],.025,STEEL)
   beam([-49.85,Y+.85,28.1],[-49.85,Y+.85,29.4],.025,STEEL)
   beam([-48.9,Y+.9,29.9],[-48.9,Y+1.8,29.9],.018,STEEL);box(-48.9,Y+1.2,29.84,.06,.15,.07,INK)
-  // Gather the privacy curtain beside the seat, leaving the roll-in approach clear.
+  // Privacy curtain half drawn on its rail: pleated panel from the seat side, 1.15 m clear to roll in, rings and a weighted leading edge.
   bx(-49.9,-47.7,Y+2.05,Y+2.1,27.44,27.52,AQUAD)
-  bx(-49.88,-49.63,Y+.18,Y+2.05,27.46,27.55,IVORY)
-  beam([-49.74,Y+2.05,27.84],[-49.74,Y+.1,27.84],.008,RED)
-  for(const h of [.12,.9])dot(-49.74,Y+h,27.84,.04,RED,true)
-  beam([-49.74,Y+2.05,27.84],[-49.74,Y+2.07,27.48],.016,STEEL)
+  for(let k=0;k<7;k++){const xa=-49.88+k*.14;bx(xa,xa+.13,Y+.18,Y+2.05,27.46+(k%2)*.04,27.5+(k%2)*.04,k%2?'#f3dba0':IVORY)}
+  bx(-48.9,-48.86,Y+.18,Y+2.05,27.45,27.55,AQUAD)
+  for(let k=0;k<7;k++)bx(-49.86+k*.14,-49.82+k*.14,Y+2.0,Y+2.06,27.5,27.53,STEEL)
+  // pull cord at the seat's front corner, hanging to 0.12 m with a red ring
+  beam([-49.3,Y+2.05,28.0],[-49.3,Y+.14,28.0],.008,RED);discZ(-49.3,Y+.14,28.0,.05,.015,RED,true);dot(-49.3,Y+1.0,28.0,.035,RED,true)
   discZ(-48.8,Y+2.3,27.4,.22,.03,'#2f6fe0',true);discZ(-48.8,Y+2.3,27.38,.16,.03,WHITE,true);discZ(-48.8,Y+2.3,27.36,.1,.03,'#2f6fe0',true);dot(-48.8,Y+2.3,27.33,.03,WHITE,true)
   // dry-off bench
   bx(-47.4,-44.2,Y+.43,Y+.5,24.9,25.4,AQUA);for(const x of [-47.3,-44.3])bx(x-.03,x+.03,Y,Y+.43,24.95,25.35,AQUAD)

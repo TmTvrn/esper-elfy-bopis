@@ -164,7 +164,13 @@ export default function build(){
     }
     for(const z of [1.6,6.4,10.6])tree(-53.9,z,.9,1,3.2,Y,z)
     // north half of the same boundary: thick planting with a clear route to the kitchen
-    for(let i=0;i<5;i++){planter(-53.3,11.8+i*1.2,-52.8,12.8+i*1.2,.4,WOOD[2]);bush(-53.05,Y+.4,12.3+i*1.2,.5,i%3,i%2?'#ff964d':null,i)}
+    // i===1 is left out: a 1.4 m gap (z 12.8..14.2) is the route to the kitchen, framed by a low timber arch
+    for(let i=0;i<5;i++){if(i===1)continue;planter(-53.3,11.8+i*1.2,-52.8,12.8+i*1.2,.4,WOOD[2]);bush(-53.05,Y+.4,12.3+i*1.2,.5,i%3,i%2?'#ff964d':null,i)}
+    // timber fins raise the screen to 2.2 m above the planters, z 11.8..16.6, so the lounge is not seen from the kitchen
+    for(let k=0;k<4;k++)box(-53.05,Y+1.1,11.9+k*.25,.12,2.2,.14,WOOD[k%3])
+    for(let k=0;k<10;k++)box(-53.05,Y+1.1,14.3+k*.25,.12,2.2,.14,WOOD[(k+1)%3])
+    for(const z of [12.85,14.15])box(-53.05,Y+1.05,z,.16,2.1,.16,WOOD[0])
+    box(-53.05,Y+2.12,13.5,.2,.1,1.5,WOOD[0]);box(-53.05,Y+2.0,13.5,.14,.06,1.3,AMBER,0,0,0,true)
     // ---- quiet lounge ----
     const hx=-59.2,hz=12.2
     well(hx,hz,4.4,4.4,'#c9bf9c',true,false)
@@ -439,12 +445,17 @@ export default function build(){
        for(let k=0;k<6;k++){
           if((j+k)%3===0)continue
           const x=-43.075+k*.45
-          box(x,h+.045,15.08,.4,.05,.34,[CREAM,TEAL,ORG][k%3])
+          box(x,h+.045,15.08,.4,.05,.34,['#5d6a68','#6f7c79','#4f5a5a'][k%3]);box(x+.08,h+.075,15.1,.12,.012,.1,'#b98a5a')
        }
     }
     for(const x of [-43.3,-40.6])box(x,Y+1.6,15.05,.05,1.5,.5,'#8aa09e')
-    sign('Trays',-41.95,Y+3.1,15.1,1.4,.42,'#2b5c5a',Math.PI,'#fff1c4')
+    sign('Used trays',-41.95,Y+3.1,15.1,1.6,.42,'#3a3f3f',Math.PI,'#fff1c4')
     beam([-41.95,Y+2.95,15.1],[-41.95,CEIL,15.1],.012,BARK)
+    // clean trays start the line at its west end, far from the used-tray rack and bins at the east exit
+    box(-50.85,Y+.45,6.9,.55,.9,.42,'#cfd8d0');box(-50.85,Y+.92,6.9,.6,.04,.46,CREAM)
+    for(let k=0;k<5;k++)box(-50.85,Y+.97+k*.03,6.9,.5,.025,.38,[CREAM,'#f7e7bf'][k%2])
+    beam([-51.12,Y+.94,6.7],[-51.12,Y+2.0,6.7],.015,'#cfd8d0');beam([-50.58,Y+.94,6.7],[-50.58,Y+2.0,6.7],.015,'#cfd8d0')
+    sign('Clean trays',-50.85,Y+2.05,6.7,1.1,.3,'#2b5c5a',0,'#fff1c4')
     // lantern trees, planter dividers (the thread)
     planter(-43.4,13.3,-42.6,14.0,.4,WOOD[2])
     tree(-41.2,13.55,.8,0,2.5,Y+.4,4);planter(-41.7,13.2,-40.7,14.2,.4,WOOD[2])

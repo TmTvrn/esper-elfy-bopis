@@ -1123,4 +1123,38 @@ export default function build(){
   {const p=ends(-.21);put('seed',p[0],p[1],p[2],.034,.016,.016,'#9b6bff',qy(f.ry-wa),0,0,true)}   // violet amethyst writing tip
   {const p=ends(.21);put('seed',p[0],p[1],p[2],.022,.022,.022,'#f6f0ea')}                         // white pearl eraser tip
  }
+ // =====================================================================================================
+ // HUSHED COVE (REST1, level 1, room b [-30.8, 25, 6, 10], ceiling y 9.8): the park's quiet seat for the Sluice, Wheel and Midway crowds (rotation 2, seat c21).
+ // The shell was empty: the CARE quiet room had no seat, and its west edge looks straight down the Goo void. Floor finish y 6.085.
+ //   Walls   : south screen (z 25.0) and the north return (z 34.82, x -30.8 to -28.1) are the existing shell; the entry is the 3.3 m gap east of the return.
+ //   Seats   : a 3.0 m settee on the south screen facing the entry, a 1.8 m settee on the north return facing south, two poufs; at least 4.5 m clear between them.
+ //   Screen  : a 0.5 m planter hedge along the west edge (x -30.75 to -30.25, z 26 to 34), 1.75 m tall, so a seated guest never sees the Goo void; it is also the edge guard.
+ //   Light   : one warm steady lamp, no moving or flashing light. Nothing in here points toward the Sluice or the Midway.
+ // =====================================================================================================
+ {
+  group('cove1')
+  const F=6.085,PL='#7a5aa0',SG='#5fa58f',BS='#3a2a4f',CR='#e8d9bd',LF=['#245656','#47a67c','#aace60']
+  const settee=(x0,len,wall,dir)=>{
+   const n=Math.round(len/.6),cw=len/n
+   put('box',x0+len/2,F+.13,wall+dir*.27,len-.1,.26,.46,BS)
+   for(let i=0;i<n;i++)put('box',x0+cw*(i+.5),F+.43,wall+dir*.3,cw-.03,.3,.5,PL)
+   put('box',x0+len/2,F+.69,wall+dir*.05,len,.67,.1,SG)
+  }
+  settee(-29.9,3.0,25.0,1)
+  settee(-30.5,1.8,34.82,-1)
+  put('post',-27.8,F+.011,29.8,2.0,.02,2.0,CR)
+  for(const [x,z,c] of [[-25.8,28.2,PL],[-25.7,29.5,SG]]){
+   put('post',x,F+.17,z,.3,.34,.3,BS)
+   put('post',x,F+.38,z,.31,.08,.31,c)
+  }
+  put('box',-30.5,F+.25,30,.5,.5,8,'#79567a')
+  put('box',-30.5,F+1.1,30,.38,1.2,7.8,'#2c6b5c')
+  for(let k=0,z=26.2;z<33.9;z+=.55,k++){
+   put('stone',-30.5,F+1.78,z,.3,.24,.34,LF[k%3],0,k*2.1,.3)
+   put('stone',-30.5+.2*(k%2?1:-1),F+1.3+.25*(k%3),z+.2,.22,.22,.26,LF[(k+1)%3],0,k*1.3,.4)
+  }
+  beam([-29.2,F,33.5],[-29.2,F+1.5,33.5],.03,'#604457')
+  put('seed',-29.2,F+1.62,33.5,.26,.22,.26,'#ffd9a0',0,0,0,true)
+  sign('Quiet seats',-29.45,F+2.35,34.79,2.0,.42,'#2a3d3b',0,CR)
+ }
 }

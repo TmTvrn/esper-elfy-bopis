@@ -1,0 +1,5 @@
+# c32 crew rotation 2
+Stop 1 (roll-in shower, crewfit.mjs): 1.5 m turning circle fits (stall A interior 1.7 x 2.4 m); pull cord hung to 0.1-0.2 m but stall A had no usable curtain (a gathered 0.25 m slab). Now a pleated curtain is half drawn from the seat side (x -49.88..-48.86) leaving 1.15 m clear; cord moved to the seat's front corner (x -49.3, z 28.0) with a red ring at 0.14 m; baffle shifted to z 24.5..25.7 so the clear gaps are 1.9 m (south) and 1.7 m (north).
+Stop 2 (crew.mjs cafe): the cream/teal/orange "Trays" shelf stood right over the dirty return bins. It is now a slate "Used trays" rack; a "Clean trays" stand with stacked cream trays starts the serving line at its west end (x -50.85, z 6.9).
+Garden (hush): planter z 13.0-14.0 and its bush removed, 1.4 m gap framed by a timber arch (z 12.85/14.15, lintel 2.1 m); remaining row (z 11.8-12.8, 14.2-16.6) raised with 2.2 m timber fins. The tree at (-53.9,10.6) was left: it is south of the gap, not in the route. The lounge is still visible through the gap itself.
+Shots in blk-c32/.
