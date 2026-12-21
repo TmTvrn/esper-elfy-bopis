@@ -6,6 +6,8 @@
 // Original names and art only: no humans, no Earth animals, no real marks, the Esper Elfy logo stays out.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import mgLogo from './logos/mothgoo-logo.png?inline'
+import mgWord from './logos/mothgoo-word.png?inline'
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -23,6 +25,12 @@ function canvasMat(key,cw,ch,draw,alpha=true){
  }
  return mats.get(key)
 }
+// Runtime copies of two crops of the B1 Mothgoo master (logos/mothgoo-logo.png 512 px, mothgoo-word.png 256 px), inlined by Vite.
+const loader=new T.TextureLoader(), texes=new Map()
+function texture(url){
+ if(!texes.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texes.set(url,t)}
+ return texes.get(url)
+}
 const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
 const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
 const SERIF='Georgia,"Times New Roman",serif'
@@ -30,38 +38,8 @@ const rr=(a,x,y,w,h,r)=>{a.beginPath();a.moveTo(x+r,y);a.arcTo(x+w,y,x+w,y+h,r);
 function star(a,cx,cy,r,r2,pts=5,rot=-PI/2){a.beginPath();for(let i=0;i<pts*2;i++){const rad=i%2?r2:r,an=rot+i*PI/pts;a.lineTo(cx+rad*cos(an),cy+rad*sin(an))};a.closePath()}
 function bolt(a,x,y,s,c,o='#14101e'){a.beginPath();a.moveTo(x+.1*s,y-.5*s);a.lineTo(x-.28*s,y+.06*s);a.lineTo(x-.02*s,y+.06*s);a.lineTo(x-.14*s,y+.52*s);a.lineTo(x+.3*s,y-.1*s);a.lineTo(x+.04*s,y-.1*s);a.closePath();a.fillStyle=c;a.fill();if(o){a.lineWidth=s*.07;a.strokeStyle=o;a.lineJoin='round';a.stroke()}}
 
-// ---- Nightcrawler Club (#287 logo: purple dripping letters edged in lime, wooden CLUB sign, crescent, stars). The skull moth is
-// replaced by an original alien glyph with three eyes; the paw print is dropped.
-function ncLogo(a,W,H){
- const g=a.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d0d3d');g.addColorStop(1,'#34156b');a.fillStyle=g;rr(a,0,0,W,H,H*.04);a.fill()
- a.strokeStyle='#b6f23a';a.lineWidth=H*.012;rr(a,H*.03,H*.03,W-H*.06,H-H*.06,H*.03);a.stroke()
- for(const [x,y,r] of [[.08,.12,5],[.9,.1,6],[.2,.55,4],[.93,.5,4],[.5,.07,4],[.7,.16,3],[.12,.85,4],[.9,.85,5]]){a.fillStyle='#d8ff6a';star(a,W*x,H*y,r*1.6,r*.55,4);a.fill()}
- // crescent
- a.fillStyle='#c8ff3c';a.beginPath();a.arc(W*.13,H*.2,H*.12,0,tau);a.fill();a.fillStyle='#24104a';a.beginPath();a.arc(W*.155,H*.17,H*.105,0,tau);a.fill()
- // dripping title
- a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
- a.font=`900 ${H*.34}px ${FONT}`
- a.strokeStyle='#0d0620';a.lineWidth=H*.1;a.strokeText('Nightcrawler',W*.5,H*.4,W*.88)
- a.strokeStyle='#b6f23a';a.lineWidth=H*.045;a.strokeText('Nightcrawler',W*.5,H*.4,W*.88)
- a.fillStyle='#8a3fe6';a.fillText('Nightcrawler',W*.5,H*.4,W*.88)
- a.fillStyle='rgba(255,255,255,.22)';a.fillRect(W*.1,H*.27,W*.8,H*.02)
- for(const [x,l] of [[.14,.1],[.24,.17],[.33,.08],[.44,.15],[.53,.09],[.63,.18],[.72,.1],[.81,.14],[.88,.08]]){
-  a.fillStyle='#b6f23a';rr(a,W*x,H*.55,W*.014,H*l,W*.007);a.fill();a.beginPath();a.arc(W*x+W*.007,H*(.55+l),W*.012,0,tau);a.fill()}
- // wooden hanging sign
- a.strokeStyle='#c9a35a';a.lineWidth=H*.012;a.beginPath();a.moveTo(W*.4,H*.58);a.lineTo(W*.4,H*.68);a.moveTo(W*.6,H*.58);a.lineTo(W*.6,H*.68);a.stroke()
- a.fillStyle='#4a2c62';rr(a,W*.3,H*.68,W*.4,H*.2,H*.02);a.fill();a.strokeStyle='#7a5a8e';a.lineWidth=H*.012;a.stroke()
- a.fillStyle='#b6f23a';a.font=`900 ${H*.16}px ${FONT}`;a.fillText('Club',W*.5,H*.79,W*.34)
- a.fillRect(W*.37,H*.865,W*.26,H*.012)
- // alien glyph: three eyes over a round body with two feathered antennae
- const gx=W*.84,gy=H*.72
- a.fillStyle='#8a3fe6';a.strokeStyle='#b6f23a';a.lineWidth=H*.012
- for(const s of [-1,1]){a.beginPath();a.ellipse(gx+s*H*.12,gy-H*.02,H*.11,H*.065,s*.5,0,tau);a.fill();a.stroke();bolt(a,gx+s*H*.12,gy-H*.02,H*.1,'#c8ff3c',null)}
- a.beginPath();a.ellipse(gx,gy,H*.05,H*.075,0,0,tau);a.fillStyle='#5a22a8';a.fill();a.stroke()
- for(const [dx,r] of [[-.022,.012],[.022,.012],[0,.017]]){a.fillStyle='#d8ff3c';a.beginPath();a.arc(gx+dx*H*2,gy-H*.03+(dx?0:-H*.012),H*r*1.6,0,tau);a.fill()}
- a.strokeStyle='#b6f23a';a.lineWidth=H*.01;for(const s of [-1,1]){a.beginPath();a.moveTo(gx+s*H*.02,gy-H*.07);a.quadraticCurveTo(gx+s*H*.06,gy-H*.15,gx+s*H*.1,gy-H*.16);a.stroke()}
- // mushrooms
- for(const [x,y,s] of [[.09,.78,1],[.15,.82,.7]]){a.fillStyle='#d8ff3c';a.fillRect(W*x-3,H*y,6,H*.06*s);a.fillStyle='#9d4cf0';a.beginPath();a.ellipse(W*x,H*y,H*.045*s,H*.03*s,0,PI,tau);a.fill()}
-}
+// ---- Nightcrawler Club (#286-287, B1 master): the logo and MOTHGOO lettering are cropped runtime PNGs (see build()); the creature is rebuilt
+// from the master with an original alien glyph on its left wing in place of the master's skull. The pot and pack labels below stay drawn in code.
 // Product labels: a goo pot top and the blister card art.
 function ncFace(a,W,H){
  a.fillStyle='#34156b';a.fillRect(0,0,W,H)
@@ -71,12 +49,14 @@ function ncFace(a,W,H){
  a.strokeStyle='#b6f23a';a.lineWidth=H*.025;for(const s of [-1,1]){a.beginPath();a.moveTo(W*(.5+s*.1),H*.34);a.quadraticCurveTo(W*(.5+s*.2),H*.14,W*(.5+s*.3),H*.12);a.stroke()}
  a.fillStyle='#b6f23a';a.font=`900 ${H*.13}px ${BLACK}`;a.textAlign='center';a.fillText('MOTHGOO',W/2,H*.93,W*.9)
 }
-function ncCard(a,W,H){
- a.fillStyle='#1d0d3d';rr(a,0,0,W,H,H*.04);a.fill();a.strokeStyle='#b6f23a';a.lineWidth=H*.015;rr(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.03);a.stroke()
- a.fillStyle='#b6f23a';a.font=`900 ${H*.12}px ${FONT}`;a.textAlign='center';a.textBaseline='middle'
- a.fillText('Nightcrawler',W/2,H*.12,W*.86)
- a.fillStyle='#d8ff3c';a.font=`900 ${H*.08}px ${BLACK}`;a.fillText('CLUB',W/2,H*.23)
- a.fillStyle='#b6f23a';a.font=`700 ${H*.06}px ${FONT}`;a.fillText('MOTHGOO WING PACK',W/2,H*.93,W*.9)
+function ncCard(a,W,H){      // the master's blister card: plum card, lime keyline, crescent, stars, dripping title, clear moth blister, lime MOTHGOO
+ a.fillStyle='#2a0b52';rr(a,0,0,W,H,H*.04);a.fill();a.strokeStyle='#b6f23a';a.lineWidth=H*.012;rr(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.03);a.stroke()
+ a.fillStyle='#d8ff6a';for(const [x,y] of [[.15,.2],[.85,.17],[.8,.34],[.18,.35]])star(a,W*x,H*y,H*.018,H*.006,4),a.fill()
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${H*.115}px ${FONT}`
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.02;a.strokeText('Nightcrawler',W/2,H*.11,W*.9);a.fillStyle='#8a3fe6';a.fillText('Nightcrawler',W/2,H*.11,W*.9)
+ a.fillStyle='#4a2c62';rr(a,W*.3,H*.19,W*.4,H*.06,H*.01);a.fill();a.fillStyle='#b6f23a';a.font=`900 ${H*.05}px ${FONT}`;a.fillText('Club',W/2,H*.222)
+ a.strokeStyle='rgba(220,200,255,.7)';a.lineWidth=H*.008;a.beginPath();a.moveTo(W*.3,H*.3);a.bezierCurveTo(W*.1,H*.3,W*.02,H*.5,W*.06,H*.68);a.bezierCurveTo(W*.1,H*.8,W*.3,H*.82,W*.5,H*.78);a.bezierCurveTo(W*.7,H*.82,W*.9,H*.8,W*.94,H*.68);a.bezierCurveTo(W*.98,H*.5,W*.9,H*.3,W*.7,H*.3);a.bezierCurveTo(W*.6,H*.34,W*.4,H*.34,W*.3,H*.3);a.stroke()
+ a.fillStyle='#b6f23a';a.font=`900 ${H*.085}px ${BLACK}`;a.fillText('MOTHGOO',W/2,H*.9,W*.86)
 }
 // Footprints for the floor trail: two lime rings.
 function prints(a,W,H){a.strokeStyle='#c8ff3c';a.lineWidth=H*.11;for(const x of [.3,.7]){a.beginPath();a.ellipse(W*x,H/2,W*.17,H*.3,0,0,tau);a.stroke()}}
@@ -223,6 +203,7 @@ export default function build(){
   const u=V(...b).sub(V(...a)),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u.clone().normalize())
   const m=new T.Mesh(geoCone,mat);m.position.copy(V(...a.map((v,i)=>(v+b[i])/2)));m.scale.set(r,u.length(),r);m.quaternion.copy(q);G.add(m);return m}
  const plate=(key,cw,ch,draw,x,y,z,w,h,angle)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw));o.position.copy(V(x,y,z));o.rotation.y=angle;G.add(o);return o}
+ const imgPlane=(url,x,y,z,w,h,angle)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture(url),side:T.FrontSide}));o.position.copy(V(x,y,z));o.rotation.y=angle;G.add(o);return o}
  const flat=(key,cw,ch,draw,x,y,z,w,h,spin=0)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw));o.position.copy(V(x,y,z));o.rotation.set(-PI/2,0,spin);G.add(o);return o}
  // A display frame: local a runs to the viewer's right along the wall, d runs out from the wall, y is height above the floor fy.
  function disp(ox,oz,face,fy){
@@ -237,6 +218,7 @@ export default function build(){
    bm:(a0,d0,y0,a1,d1,y1,r,c,lit=false)=>beam([X(a0,d0),fy+y0,Z(a0,d0)],[X(a1,d1),fy+y1,Z(a1,d1)],r,c,lit),
    w:(a,d,y)=>[X(a,d),fy+y,Z(a,d)],
    pl:(key,cw,ch,draw,a,d,y,w,h)=>plate(key,cw,ch,draw,X(a,d),fy+y,Z(a,d),w,h,ang),
+   pl2:(url,a,d,y,w,h)=>imgPlane(url,X(a,d),fy+y,Z(a,d),w,h,ang),
    fl:(key,cw,ch,draw,a,d,y,w,h,spin=0)=>flat(key,cw,ch,draw,X(a,d),fy+y,Z(a,d),w,h,spin),
    tb:(pts,r,c,lit,smooth)=>tube(pts.map(([a,d,y])=>[X(a,d),fy+y,Z(a,d)]),r,c,lit,smooth),
    cn:(a0,d0,y0,a1,d1,y1,r,mat)=>cone([X(a0,d0),fy+y0,Z(a0,d0)],[X(a1,d1),fy+y1,Z(a1,d1)],r,mat)}
@@ -257,39 +239,95 @@ export default function build(){
   d.b(0,0,.25,3.0,.06,2.8,'#2a1258')                                                  // purple card backboard
   d.b(0,.02,.2,3.04,.1,.06,DPUR);d.b(0,.02,3.0,3.04,.1,.06,DPUR)                       // top and bottom rails
   d.b(0,.07,2.97,3.0,.03,.03,LIME,true)                                               // UV lime strip along the top
-  d.pl('nclogo',1024,512,ncLogo,0,.075,2.25,2.1,1.05)
+  d.b(0,.075,1.965,1.94,.02,.97,'#2a0b52')                                            // card-coloured backing under the logo
+  d.pl2(mgLogo,0,.09,2.45,1.9,1.9*252/512)                                             // #287 logo art (cropped from the B1 master), natural aspect
   // plinth and the creature
   d.b(0,.1,0,1.1,.75,.62,'#2a1258');d.b(0,.1,.62,1.16,.8,.05,'#3e1c80')
   d.b(0,.5,.12,1.04,.02,.05,LIME,true)
-  d.pl('ncplinth',512,110,(a,w,h)=>header(a,w,h,'MOTHGOO','#b6f23a','#1d0d3d','#8a3fe6','NIGHTCRAWLER CLUB GLOW CREATURE'),0,.505,.36,.96,.22)
-  const A=0,D=.46,Y=.67
-  d.s('round',A,D,Y+.01,.46,.045,.4,'#4b1f8a')                                         // goo pool
-  d.s('round',A+.3,D+.12,Y+.015,.12,.03,.1,'#4b1f8a');d.s('round',A-.32,D-.1,Y+.015,.1,.025,.09,'#4b1f8a')
-  d.s('round',A,D,Y+.27,.23,.29,.21,'#8a45e8')                                        // body
-  d.s('round',A,D+.1,Y+.22,.15,.2,.12,'#c49bff',true)                                       // pale belly
-  for(let i=0;i<9;i++){const an=i*tau/9;d.s('stone',A+.19*sin(an),D+.1*cos(an)+.03,Y+.44,.065,.05,.06,i%2?'#d8ff6a':'#b6f23a',true)}   // ruff
-  d.s('round',A,D,Y+.62,.17,.15,.15,'#8a45e8')                                        // head
-  for(const [dx,dy,r] of [[0,.03,.06],[-.1,-.02,.045],[.1,-.02,.045]]){                // three eyes
-   d.s('seed',A+dx,D+.13,Y+.64+dy,r,r*1.2,r*.6,'#e8ff5a',true)
-   d.b(A+dx,D+.19,Y+.64+dy-r,.012,.01,r*2,'#14101e')}
-  d.p(A,D+.1,Y+.5,.06,.012,'#14101e')
-  // wings: two goo membranes, each three overlapping lobes edged in lime, lightning on the face
-  for(const s of [-1,1]){
-   for(const [da,dy,w2,h2] of [[.28,.42,.26,.2],[.43,.62,.22,.22],[.34,.2,.2,.14]]){
-    d.s('round',A+s*da,D-.02,Y+dy,w2,h2,.035,LIME,true)
-    d.s('round',A+s*da,D,Y+dy,w2*.9,h2*.88,.03,'#7a3fd8',true)}
-   d.bm(A+s*.2,D+.04,Y+.5,A+s*.38,D+.04,Y+.62,.012,'#e8ff5a',true);d.bm(A+s*.38,D+.04,Y+.62,A+s*.3,D+.04,Y+.52,.012,'#e8ff5a',true);d.bm(A+s*.3,D+.04,Y+.52,A+s*.46,D+.04,Y+.7,.012,'#e8ff5a',true)
-   for(let k=0;k<3;k++)d.s('seed',A+s*(.5-k*.09),D-.02,Y+.1-k*.02,.018,.05,.018,LIME,true)       // drips from the wing edges
+  d.b(0,.485,.235,.98,.01,.25,'#1d0d3d');d.b(0,.482,.225,1.0,.006,.27,PUR)               // MOTHGOO lettering plate (plum, violet rim)
+  d.pl2(mgWord,0,.495,.36,.9,.9*55/256)                                                 // #286 MOTHGOO bubble lettering, natural aspect
+
+  // ---- the Mothgoo creature, rebuilt from the B1 master (blister card art). Built in a local frame: x = a (along the wall), y = height
+  // above the floor tile, z = d (out from the wall). One master pixel is MS metres; (px, py) are master pixels, so the model reads like the art:
+  // a clear clamshell outline, translucent purple wings with lime feather stripes, drips and veins, an alien glyph (not a skull) on the left wing,
+  // a lime lightning bolt on the right, a fluffy three-eyed purple ruff, a pale segmented abdomen and feathered lime antennae with a lure bulb.
+  {
+   const MS=.00141, Y0=.70, D0=.2
+   const px=x=>(x-512)*MS, py=y=>Y0+(1260-y)*MS
+   const root=new T.Group();root.position.copy(V(d.X(0,0),F0,d.Z(0,0)));root.rotation.y=d.ang;G.add(root)
+   const L=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);root.add(m);return m}
+   const gl=(c,o,em,ei=.55)=>new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,roughness:.25,emissive:em,emissiveIntensity:ei,depthWrite:false,side:T.DoubleSide})
+   const bas=(c,o=1)=>new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1,side:T.DoubleSide})
+   const wingM=gl('#8a3fe6',.7,'#4a14a0'), foreM=gl('#5c22b0',.78,'#3a0f80'), clearM=gl('#e2d4ff',.12,'#8a6ad0',.2), bodyM=gl('#e4f58a',.82,'#8aa818'), ruffM=gl('#b46cf0',.92,'#6a2cc0')
+   const limeM=bas('#b6f23a'), limeHi=bas('#e8ff5a'), blk=bas('#14101e'), rimM=bas('#c58bff',.85), haloM=bas('#b6f23a',.28), bubM=bas('#f4ecff',.38)
+   const sph=geoSph
+   // smooth closed outline through master pixels (mirrored for the right-hand side), as a 2D point list in the local x,y plane
+   const outline=(pts,sd,n=90)=>{const c=new T.CatmullRomCurve3(pts.map(([x,y])=>new T.Vector3(px(sd<0?x:1024-x),py(y),0)),true,'centripetal');return c.getPoints(n).slice(0,-1)}
+   const fill=(pts2,mat,z)=>{const sh=new T.Shape(pts2.map(p=>new T.Vector2(p.x,p.y)));const m=new T.Mesh(new T.ShapeGeometry(sh),mat);m.position.z=z;root.add(m);return m}
+   const rim=(pts2,r,mat,z)=>{const c=new T.CatmullRomCurve3(pts2.map(p=>new T.Vector3(p.x,p.y,z)),true);const m=new T.Mesh(new T.TubeGeometry(c,pts2.length*2,r,5,true),mat);root.add(m);return m}
+   const rod=(pts,r,mat,z,n=24)=>{const c=new T.CatmullRomCurve3(pts.map(([x,y,zz=0])=>new T.Vector3(px(x),py(y),z+zz)));const m=new T.Mesh(new T.TubeGeometry(c,n,r,6,false),mat);root.add(m);return c}
+   // 1. clear clamshell: the blister silhouette around the whole creature, a faint pane with a lilac rim
+   const shellHalf=[[330,525],[245,555],[205,660],[135,775],[62,900],[48,1050],[72,1190],[170,1282],[330,1288],[430,1252],[512,1238]]
+   const shellL=outline(shellHalf.concat(shellHalf.slice(0,-1).reverse().map(([x,y])=>[1024-x,y]),[[512,612]]),-1,160)
+   fill(shellL,clearM,D0-.05);rim(shellL,.006,rimM,D0-.05)
+   // 2. wings, one per side: main membrane, darker inner forewing, lime feather stripes, drips, bubbles, glyph or bolt
+   const mainW=[[440,765],[340,742],[235,770],[145,845],[88,945],[72,1048],[88,1140],[135,1178],[215,1165],[300,1172],[372,1135],[418,1030],[442,900]]
+   const foreW=[[440,785],[395,800],[318,880],[285,990],[300,1085],[345,1115],[390,1050],[425,930]]
+   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647
+   for(const sd of [-1,1]){
+    const X=x=>px(sd<0?x:1024-x), sgn=sd<0?1:-1
+    const mp=outline(mainW,sd);fill(mp,wingM,D0);rim(mp,.007,rimM,D0+.004)
+    const fp=outline(foreW,sd,60);fill(fp,foreM,D0+.02);rim(fp,.004,rimM,D0+.024)
+    // veins: lilac ribs fanning from the shoulder
+    for(const [ex,ey] of [[130,900],[110,1010],[170,1120],[300,1140],[240,830]])rod([[sd<0?440:584,790],[sd<0?(440+ex)/2:1024-(440+ex)/2,(790+ey)/2-14],[sd<0?ex:1024-ex,ey]],.0035,rimM,D0+.012,12)
+    // lime feather stripes: two fanned rows of four slanted ovals
+    for(const [row,cy] of [[0,968],[1,1064]])for(let i=0;i<4;i++){
+     const cx=165+i*42+row*-8, lean=-.5*sgn
+     L(sph,limeM,X(cx),py(cy+(i%2)*6-i*3),D0+.03,.02,.05,.004,0,0,lean)
+     L(sph,limeHi,X(cx),py(cy-(row?8:12)+(i%2)*6-i*3),D0+.032,.004,.024,.004,0,0,lean)}
+    // drips: lime teardrops hanging below the lower edge
+    for(const [dx,dy,len] of [[128,1176,64],[205,1170,38],[330,1170,56],[385,1130,26]]){
+     const top=py(dy-6),bot=py(dy+len)
+     L(new T.CylinderGeometry(.007,.012,top-bot,6),limeM,X(dx),(top+bot)/2,D0+.03)
+     L(sph,limeM,X(dx),bot+.004,D0+.03,.019,.027,.016)
+     L(sph,limeHi,X(dx)+.004*sgn,bot+.01,D0+.04,.005,.008,.004)}
+    // bubbles beaded on the membrane
+    for(let i=0;i<16;i++){const bx=90+rnd()*300,by=1030+rnd()*130,r=(3+rnd()*5)*MS*1.4;L(sph,bubM,X(bx),py(by),D0+.035,r,r,r*.6)}
+   }
+   // alien glyph on the LEFT wing (in place of the master's skull): a round lime head, three dark eyes, two curled antennae, three tendrils
+   {const gx=px(292),gy=py(872)
+    L(sph,limeM,gx,gy,D0+.04,.047,.05,.01);L(sph,limeM,gx,gy-.052,D0+.04,.03,.02,.008)
+    for(const [ex,ey,r] of [[-.02,.004,.0085],[.02,.004,.0085],[0,.026,.0095]])L(sph,blk,gx+ex,gy+ey,D0+.052,r,r*1.3,.004)
+    for(const s2 of [-1,1]){const c=new T.CatmullRomCurve3([new T.Vector3(gx+s2*.022,gy+.044,D0+.042),new T.Vector3(gx+s2*.045,gy+.07,D0+.042),new T.Vector3(gx+s2*.07,gy+.062,D0+.042)]);root.add(new T.Mesh(new T.TubeGeometry(c,8,.0045,5,false),limeM))}
+    for(const dx of [-.02,0,.02]){L(new T.CylinderGeometry(.004,.007,.04,5),limeM,gx+dx,gy-.082,D0+.04)}}
+   // lime lightning bolt on the RIGHT wing
+   {const bx=px(1024-292),by=py(862),b=new T.Shape();[[.012,.07],[-.035,-.005],[-.004,-.005],[-.02,-.07],[.034,.012],[.004,.012]].forEach(([x,y],i)=>i?b.lineTo(bx+x*1.2,by+y*1.2):b.moveTo(bx+x*1.2,by+y*1.2))
+    const m=new T.Mesh(new T.ShapeGeometry(b),limeHi);m.position.z=D0+.04;root.add(m)}
+   // 3. pale segmented abdomen (translucent lime) with a bright core, and curling goo tendril legs
+   {const hw=[92,100,100,92,78,56];for(let i=0;i<6;i++)L(sph,bodyM,px(512),py(885+i*56),D0+.07,hw[i]*MS,33*MS,40*MS)
+    L(sph,haloM,px(512),py(1030),D0+.1,.055,.2,.03)
+    for(let i=0;i<10;i++){const r=(4+rnd()*4)*MS*1.4;L(sph,bubM,px(450+rnd()*124),py(900+rnd()*270),D0+.115,r,r,r)}
+    const legs=[[[446,925],[412,955],[392,1010],[392,1085]],[[452,985],[425,1030],[420,1100],[432,1150]],[[470,1030],[455,1090],[470,1150],[480,1195]]]
+    for(const sd of [-1,1])for(const lg of legs){const pts=lg.map(([x,y])=>[sd<0?x:1024-x,y,.09]);rod(pts,.0085,gl('#dff27a',.86,'#7a9a10'),D0,16);const e=pts[pts.length-1];L(sph,bas('#d5ee6a'),px(e[0]),py(e[1]),D0+.09,.012,.012,.012)}}
+   // 4. head: fluffy purple ruff, three vertical-slit lime eyes, lilac muzzle
+   {const cx=px(512),cy=py(725)
+    for(let i=0;i<12;i++){const an=i*tau/12;L(sph,ruffM,cx+sin(an)*.1,cy+cos(an)*.09,D0+.1,.037,.032,.03,0,0,-an)}
+    L(sph,gl('#9f4fe0',.95,'#5a1ca8'),cx,cy,D0+.125,.1,.09,.04)
+    L(sph,gl('#c9a0ff',.95,'#8a5ad8'),px(508),py(776),D0+.17,.044,.03,.022);L(sph,gl('#c9a0ff',.95,'#8a5ad8'),px(509),py(800),D0+.17,.016,.036,.012)
+    for(const [ex,ey,r] of [[458,732,1],[512,720,1.1],[560,740,1]]){const e=L(sph,limeHi,px(ex),py(ey),D0+.19,.024*r,.032*r,.012);L(new T.BoxGeometry(1,1,1),blk,px(ex),py(ey),D0+.2,.004,.04*r,.004)}
+    // fluff tufts on the ruff
+    for(let i=0;i<7;i++){const an=-1.2+i*.4;L(sph,ruffM,cx+sin(an)*.115,cy+.07+cos(an)*.06,D0+.11,.022,.022,.02)}}
+   // 5. feathered lime antennae; the right one dips into a glowing lure bulb
+   {const frond=(pts,tip)=>{const c=rod(pts,.007,bas('#9fdc2a'),D0+.1,24)
+     const n=9;for(let k=1;k<=n;k++){const t=k/(n+1)*.97,p=c.getPoint(t),tg=c.getTangent(t),ang=Math.atan2(tg.y,tg.x),len=(1-.45*t)*.095
+      for(const s2 of [-1,1])L(sph,bas(k%2?'#b6f23a':'#a2dc2a'),p.x+cos(ang+s2*.95)*len*.5,p.y+sin(ang+s2*.95)*len*.5,p.z,len*.5,.0048,.003,0,0,ang+s2*.95)}
+     return c}
+    frond([[440,648],[385,602],[318,582],[266,596]]);frond([[586,648],[645,600],[712,570],[742,590]])
+    rod([[712,570],[748,580],[760,612],[748,650]],.0035,bas('#9fdc2a'),D0+.1,12)
+    L(sph,haloM,px(742),py(670),D0+.11,.058,.058,.05);L(sph,limeHi,px(742),py(670),D0+.115,.034,.04,.03)}
+   // low lip on the plinth edge keeps the goo from sliding off
+   d.b(0,.47,.67,1.16,.02,.05,'#c8ced6')
   }
-  // feathered antennae, the left one ends in a glowing lure bulb
-  d.bm(A-.06,D+.02,Y+.74,A-.22,D+.04,Y+.9,.012,LIME);d.bm(A+.06,D+.02,Y+.74,A+.2,D+.04,Y+.88,.012,LIME)
-  for(let k=0;k<5;k++){const t=.2+k*.16;for(const s of [-1,1])d.s('stone',A-.06-.16*t+s*.035,D+.03,Y+.74+.16*t,.014,.04,.006,'#d8ff6a')}
-  d.s('seed',A-.23,D+.04,Y+.93,.045,.045,.045,'#e8ff5a',true)
-  d.s('seed',A-.23,D+.04,Y+.93,.075,.075,.075,'#b6f23a',true)
-  // five dripping tendril legs back into the pool
-  for(let i=0;i<5;i++){const an=-.9+i*.45;d.bm(A+.12*sin(an),D+.06*cos(an),Y+.12,A+.34*sin(an),D+.16*cos(an)+.02,Y+.03,.025,'#8a45e8');d.s('seed',A+.34*sin(an),D+.16*cos(an)+.02,Y+.03,.035,.03,.035,'#8a45e8')}
-  // clear UV dome over nothing: a rail on the plinth edge keeps hands off the goo
-  d.b(-.58,.75,.67,.02,.02,.28,'#c8ced6');d.b(.58,.75,.67,.02,.02,.28,'#c8ced6');d.b(0,.75,.95,1.18,.02,.02,'#c8ced6')
 
   // product line left: Mothgoo pots on two wall shelves
   for(const y of [.85,1.3]){d.b(-1.1,.2,y,.8,.3,.03,'#3e1c80');d.b(-1.1,.07,y-.1,.8,.02,.1,DPUR);d.b(-1.1,.35,y,.8,.02,.03,LIME,true)
@@ -297,9 +335,11 @@ export default function build(){
   d.pl('ncshelfl',640,100,(a,w,h)=>header(a,w,h,'GLOW GOO POTS','#b6f23a','#1d0d3d','#8a3fe6'),-1.1,.33,1.62,.8,.12)
   // product line right: blister wing packs on a peg rail with a creature in each
   d.b(1.1,.04,.95,.85,.03,.03,'#c8ced6');d.b(1.1,.04,1.45,.85,.03,.03,'#c8ced6')
-  for(const y of [.95,1.45])for(let i=0;i<3;i++){const a=.8+i*.3
+  for(const y of [.95,1.45])for(let i=0;i<3;i++){const a=.83+i*.27
    d.pl('nccard',256,384,ncCard,a,.1,y+.03,.24,.36)
-   d.s('round',a,.13,y+.1,.045,.04,.03,'#8a45e8');d.s('seed',a,.16,y+.12,.012,.012,.008,'#e8ff5a',true);d.s('round',a-.06,.13,y+.12,.04,.03,.01,LIME);d.s('round',a+.06,.13,y+.12,.04,.03,.01,LIME)
+   for(const sd of [-1,1]){d.s('round',a+sd*.052,.13,y+.01,.05,.045,.012,'#8a45e8');d.s('seed',a+sd*.055,.14,y,.012,.026,.006,LIME,true);d.s('seed',a+sd*.04,.14,y+.025,.01,.02,.006,LIME,true)}
+   d.s('round',a,.14,y,.016,.042,.014,'#e4f58a',true);d.s('round',a,.14,y+.045,.018,.016,.014,'#8a45e8');d.s('seed',a,.16,y+.047,.008,.01,.004,'#e8ff5a',true)
+   M(geoCube,glass('#e2d4ff',.2),d.X(a,.165),F0+y+.01,d.Z(a,.165),.006,.17,.16)      // clear blister over the moth
    d.b(a,.05,y+.33,.02,.03,.04,'#c8ced6')}
   d.pl('ncshelfr',640,100,(a,w,h)=>header(a,w,h,'WING PACKS','#b6f23a','#1d0d3d','#8a3fe6'),1.1,.08,1.9,.8,.12)
   // creepy floor trail: lime double-ring footprints wander from the concourse to the plinth
