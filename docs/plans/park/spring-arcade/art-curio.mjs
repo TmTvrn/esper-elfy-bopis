@@ -3,10 +3,11 @@
 //
 //  OPAL ATELIER (A1, level 2, floor y 12.08, x 26..40, z 23..35). The room opens to the south, so every display faces south.
 //    Charm row (z 31.3, faces south, between the knit-rail island z 28.55..29.45 and the north charm run z 34.05):
-//      Charmstorm Studio (#37) x 27.55..30.95  |  blinkcase bag and charms (#40) x 31.3..33.5  |  Static Bloom dial (#39) x 33.75..35.95
-//      (atelier seat: Static Bloom, the ear cuffs, now ends the row beside the jewelry court; the Calyx Orbit dais starts at x 36.1)
+//      Charmstorm Studio (#37) x 27.55..30.95  |  blinkcase bag and charms (#40) x 31.3..33.5  |  then the jewelry court: Aster (behind-left), the Core Pulse
+//      counter x 34.3..36.0 and the Calyx Orbit dais from x 36.1 (jewelry3 seat: the wands came in; Static Bloom, the ear cuffs, moved to the south-east pocket, see below)
 //    Scent row (z 25.5, faces south, 1.9 m behind the frontage, 1.6 m from the east run at x 38.8):
 //      Chrome Fang (#43) x 27.0..28.8 | Odd Orchid pair (#123) x 29.1..30.9 | Velvet Chainsaw (#48) x 31.2..33.2 | Velvet Comet (#41) x 33.5..35.3
+//      | Static Bloom ear cuffs (#39) x 35.4..37.6, z 24.95..26.05, FACING NORTH to the main aisle, back to back with Bad Apple (jewelry3 seat)
 //      (atelier seat: Bad Apple left the scent row for the frontage accessory corner, so the three right-hand pieces slid one slot west)
 //      The two velvet cases are neighbours on purpose: Steven asked to explore the Chainsaw case alongside the earlier purse.
 //    Bohemian Blends lettering (#79): a two-faced hanging plate over the knit-rail island, centre (33, 29), with the #207 hang tag under it (atelier seat).
@@ -190,6 +191,20 @@ function bohemianSpiral(a,cw,ch){
  for(let t=0;t<=6.2*Math.PI;t+=.05){const r=cw*.03+t*cw*.0145,x=cw/2+Math.cos(t)*r,y=ch/2+Math.sin(t)*r;t?a.lineTo(x,y):a.moveTo(x,y)}
  a.stroke()
 }
+// #358 STATIC BLOOM: chrome italic STATIC crossed by a red neon line, lime bubble Bloom, and the comet (coral bead, three lime trails) on a navy patch.
+function staticLogo(a,cw,ch){
+ round(a,10,10,cw-20,ch-20,70);a.fillStyle='#0a1030';a.fill();a.lineWidth=12;a.strokeStyle='#ff2a5a';a.stroke()
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ a.font=`italic 900 ${ch*.3}px ${FONT}`
+ const g=a.createLinearGradient(0,ch*.2,0,ch*.5);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#aeb6c2');g.addColorStop(1,'#e4e8ee')
+ a.lineWidth=14;a.strokeStyle='#2a2f4a';a.strokeText('STATIC',cw*.45,ch*.36,cw*.78);a.fillStyle=g;a.fillText('STATIC',cw*.45,ch*.36,cw*.78)
+ a.fillStyle='#ff3a4a';a.fillRect(cw*.06,ch*.355,cw*.78,6)
+ a.font=`italic 900 ${ch*.42}px ${FONT}`
+ a.lineWidth=16;a.strokeStyle='#15240a';a.strokeText('Bloom',cw*.5,ch*.72,cw*.86);a.fillStyle='#c8ff2a';a.fillText('Bloom',cw*.5,ch*.72,cw*.86)
+ a.lineCap='round';a.strokeStyle='#b8f030';a.lineWidth=9
+ for(const [y,l] of [[.11,.2],[.17,.26],[.23,.2]]){a.beginPath();a.moveTo(cw*.9,ch*.15);a.quadraticCurveTo(cw*(.9-l*.5),ch*(y-.02),cw*(.9-l-.12),ch*(y+.07));a.stroke()}
+ a.fillStyle='#ff6a4a';a.beginPath();a.arc(cw*.9,ch*.15,ch*.055,0,PI*2);a.fill();a.fillStyle='#ffd0b0';a.beginPath();a.arc(cw*.9-5,ch*.15-6,ch*.018,0,PI*2);a.fill()
+}
 function nameWord(str,fg){return (a,cw,ch)=>{a.font=`900 ${ch*.7}px ${FONT}`;a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.fillText(str,cw/2,ch*.54,cw*.94)}}
 
 export default function build(){
@@ -263,28 +278,42 @@ export default function build(){
   f.rod(1.1,.62,.3,.12,.2,'#ff4fa0')
  }
 
- // ---- #39 Static Bloom (salvage-element: the dial or earring idea only). A lit four-petal bloom dial, and two ear-cuff dials on navy horns.
+ // ---- #39 / #244-245 / #358 Static Bloom ear cuffs. jewelry3 seat: Products #358 is the A+ preferred version, grouped with Products #244-245 and Studio #39
+ //      (all one display). Preserved: the STATIC / Bloom logo with the comet (a hot coral bead with three lime trails; no flower glyph anywhere),
+ //      the hot red, white chrome, chartreuse and deep ink velvet colours, and the display: two deep purple-blue flocked ear fins on a low oval plinth,
+ //      a matching pair of open spring cuffs on them, each with a smoke-violet teardrop canopy, three lime fibre-optic fins streaming to a coral bead,
+ //      a silver thumbwheel and a red bolt on the strap. The old four-petal dial and navy horns are retired. Earbuds (#358 note) go to an electronics seat.
+ //      Pedestal 2.2 x 1.1 m at (36.5, 25.5), facing north to the main aisle.
  {
-  const f=frame(34.85,FY,31.3,SOUTH)
-  ped(f,2.2,1.1,'#14264d','#c8ff2a','Static Bloom')
-  f.ball(0,.52,0,1.0,.24,.52,'#1a2f63',false,'dome')                              // knit mound
-  const dial=(u,h,v,r)=>{
-   f.disc(u,h,v,r,.1,'#d2d9df')                                                  // silver bezel
-   f.disc(u,h,v+.012,r*.9,.1,'#18281a')
-   f.disc(u,h,v+.02,r*.82,.1,'#5f8f10',true)
-   for(const [dx,dy,w,hh] of [[0,.4,.26,.46],[0,-.4,.26,.46],[.4,0,.46,.26],[-.4,0,.46,.26]])
-    f.ball(u+dx*r,h+dy*r,v+.07,r*w,r*hh,.05,'#d4ff3a',true)
-   f.ball(u,h,v+.1,r*.14,r*.14,.06,'#e6ebf5')
-   f.part('tri',u+r*.62,h+r*.72,v+.08,r*.26,r*.34,.03,'#ff6b5a',-.35,0,true)       // coral bolt
-   f.box(u+r*1.05,h,v,r*.2,r*.5,r*.4,'#aab2bd')                                   // knurled nub
+  const f=frame(36.5,FY,25.5,NORTH)
+  ped(f,2.2,1.1,'#14264d','#ff2a4a','Static Bloom')
+  const PT=.56,VEL='#2a2a78',VEL2='#35358f',CHR='#dfe4ea'
+  f.part('post',0,PT+.09,0,.96,.18,.44,'#1f1f66')                                  // low oval flocked plinth
+  f.part('post',0,PT+.185,0,.9,.012,.4,VEL)
+  f.part('post',0,PT+.19,.04,.2,.01,.11,'#ff3a2a',0,0,true)                        // the red and lime caustic kiss on the velvet
+  f.part('post',-.55,PT+.19,.1,.18,.01,.08,'#c8ff2a',0,0,true)
+  f.part('post',.55,PT+.19,.1,.18,.01,.08,'#c8ff2a',0,0,true)
+  // two flared ear fins, flocked deep purple-blue, mirror images, tips curling outward
+  for(const s of [-1,1]){
+   f.part('spire',s*.5,PT+.19+.4,-.14,.36,.8,.13,VEL,s*.3)
+   f.part('spire',s*.7,PT+.19+.72,-.14,.18,.4,.11,VEL2,s*.85)
   }
-  f.col(0,.5,-.3,.03,1.75,'#8a95a1')
-  dial(0,2.3,-.3,.66)
-  for(const [u,hh,ww,lean,dh,dr] of [[-.62,1.0,.36,.22,.92,.2],[.56,.8,.32,-.28,.76,.18]]){
-   f.part('spire',u,.5+hh/2,0,ww,hh,ww,'#13264f',lean)                              // navy velvet horn
-   dial(u+lean*-.12,dh+.2,.28,dr)
-   for(const [R,c] of [[.27,'#f2f2f2'],[.24,'#16161c']])f.ring(u+lean*-.12-dr*1.15,dh+.2,.18,R*dr/.2*.8,2.2,c)   // striped cuff behind
+  // the cuffs: chrome teardrop rim, smoke-violet canopy, three lime fibre-optic fins fanning to a coral bead, silver thumbwheel, red bolt on the strap, open clip
+  for(const s of [-1,1]){
+   const cu=s*.5,ch=PT+.38,cv=.26
+   f.part('seed',cu,ch,cv,.3,.17,.07,CHR)                                           // chrome rim
+   f.part('seed',cu,ch,cv+.025,.26,.135,.06,'#4b2f84')                              // smoke-violet crystal canopy
+   for(let k=-1;k<=1;k++)f.part('box',cu-s*.02,ch+k*.045,cv+.075,.27,.016,.012,'#c8ff2a',-s*k*.2,0,true)   // three lime fins, fanned
+   f.part('seed',cu-s*.2,ch-.01,cv+.08,.05,.05,.04,'#ff5a3a',0,0,true)             // coral bead at the narrow tip
+   f.part('post',cu+s*.1,ch+.16,cv,.045,.05,.045,'#c9ced6')                         // fluted silver thumbwheel
+   f.part('box',cu+s*.4,ch,cv-.015,.3,.075,.03,CHR)                                 // spring strap
+   f.part('tri',cu+s*.38,ch,cv+.005,.07,.11,.02,'#ff2a2a',-s*.4,0,true)             // red enamel bolt
+   f.part('band',cu+s*.6,ch-.03,cv-.04,.13,.13,.7,CHR)                              // open padded clip
   }
+  // logo badge on a slim post at the back: STATIC in chrome italics over lime Bloom, with the comet; hot-red lit rim
+  f.col(0,PT+.18,-.42,.03,.9,'#8a95a1')
+  f.box(0,2.2,-.45,2.04,1.1,.04,'#ff2a5a',0,true)
+  f.plate('staticlogo',900,470,staticLogo,0,2.2,-.42,1.96,1.02)
  }
 
  // ---- #40 blinkcase (salvage-element: the soft bag and the charms only; no wordmark). Holographic puffy bag and oval acrylic charms.
