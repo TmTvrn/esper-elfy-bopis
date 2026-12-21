@@ -273,34 +273,214 @@ function crystal(f,x,y,z,h,r,col=VIO,tip='#e3b8ff',lean=0){
  f.K('spire',x,y+h/2,z,r,h,r,col,0,0,lean,false)
  f.K('spire',x-sin(lean)*h*.4,y+h*.88,z,r*.4,h*.26,r*.4,tip,0,0,lean,true)
 }
-// Riftwick: a wedge-hatted rock with four amber eyes on a red coil, copper arms and a hex-stone tripod. The key is gone:
-// the right claw is open and waving, the left holds an amethyst.
+// Local material & frame-space helpers for Riftwick (N44) and Rotten Glitch (N45)
+const pmatCache=new Map()
+function pmat(key,make){if(!pmatCache.has(key))pmatCache.set(key,make());return pmatCache.get(key)}
+function localGroup(f){
+ const [ox,oz]=f.P(0,0), g=new T.Group()
+ g.position.copy(V(ox,f.y0,oz)); g.rotation.y=f.phi; g.scale.setScalar(f.s)
+ ctx.group(f.grp); ctx.groups[f.grp].add(g); return g
+}
+function extrudeCentered(pts,depth,bv=0,bevelSegments=2,holes=[]){
+ const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])))
+ for(const hp of holes) sh.holes.push(new T.Path(hp.map(p=>new T.Vector2(p[0],p[1]))))
+ const o=bv?{depth:Math.max(depth-2*bv,.001),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelOffset:-bv,bevelSegments,curveSegments:4}:{depth,bevelEnabled:false,curveSegments:4}
+ const g=new T.ExtrudeGeometry(sh,o); g.translate(0,0,bv-depth/2); return g
+}
+function gemSpire(parent,x,y,z,h,r,rotX=0,rotZ=0,matOuter,matCore){
+ const g=new T.Group(); g.position.set(x,y,z); g.rotation.set(rotX,0,rotZ)
+ const bodyH=h*.62, tipH=h*.38
+ const body=new T.Mesh(new T.CylinderGeometry(r*.92,r*.72,bodyH,6),matOuter); body.position.y=bodyH/2; g.add(body)
+ const tip=new T.Mesh(new T.ConeGeometry(r*.92,tipH,6),matOuter); tip.position.y=bodyH+tipH/2; g.add(tip)
+ const coreB=new T.Mesh(new T.CylinderGeometry(r*.45,r*.32,bodyH*.85,6),matCore); coreB.position.y=bodyH*.48; g.add(coreB)
+ const coreT=new T.Mesh(new T.ConeGeometry(r*.45,tipH*.72,6),matCore); coreT.position.y=bodyH*.9+tipH*.32; g.add(coreT)
+ parent.add(g); return g
+}
+function copperClaw(parent,x,y,z,rotX,matCop,matJoint){
+ const g=new T.Group(); g.position.set(x,y,z); g.rotation.x=rotX
+ const wrist=new T.Mesh(new T.SphereGeometry(.025,12,10),matCop); g.add(wrist)
+ const cap=new T.Mesh(new T.CylinderGeometry(.014,.014,.054,12),matJoint); cap.rotation.z=PI/2; g.add(cap)
+ const prong=[[0.004,-0.014],[0.036,-0.006],[0.056,0.018],[0.054,0.052],[0.034,0.074],[0.020,0.065],[0.034,0.044],[0.034,0.020],[0.018,0.004],[0.004,0.002]]
+ const prongL=prong.map(([u,v])=>[-u,v]).reverse()
+ for(const pts of [prong,prongL]){
+  const m=new T.Mesh(extrudeCentered(pts,.026,.0045,2),matCop)
+  m.rotation.y=-PI/2; g.add(m)
+ }
+ parent.add(g); return g
+}
+// Riftwick (N44): asymmetric dark slate wedge head, sweeping amethyst crest + side crystal cluster, 4 glowing amber eyes
+// looking toward the crystal under a curved copper brow bar, mint zigzag grin, coiled red spring neck, copper wire arms
+// tucked inside the 1.2 m plinth (left holds translucent amethyst, right is an empty open two-prong claw — no gold key),
+// faceted purple stone base and 4 stone feet tipped with glowing teal toes.
 function riftwick(f){
- const {B,R,S,L,C,K}=f
- const rock='#31496a', rock2='#5a3f95', teal='#2fcdc0', purple='#4a3470'
- for(const [a,sc] of [[.8,1],[2.4,1],[3.9,1],[5.5,1]]){                           // four legs with teal crystal feet
-  const lx=.1*cos(a), lz=.1*sin(a), ox=.17*cos(a), oz=.17*sin(a)
-  L([lx,.2,lz],[ox,.03,oz],.032,'#5b3f86'); B(ox,.02,oz,.07,.04,.07,teal,true)
+ const root=localGroup(f)
+ const mSlate=pmat('rw-slate',()=>new T.MeshStandardMaterial({color:'#2c435b',roughness:.76,metalness:.06,flatShading:true}))
+ const mSlateHi=pmat('rw-slate-hi',()=>new T.MeshStandardMaterial({color:'#385672',roughness:.72,metalness:.08,flatShading:true}))
+ const mSlateVio=pmat('rw-slate-vio',()=>new T.MeshStandardMaterial({color:'#533886',roughness:.68,metalness:.06,flatShading:true}))
+ const mCrestTeal=pmat('rw-crest-t',()=>new T.MeshStandardMaterial({color:'#2f6378',roughness:.58,metalness:.10,flatShading:true}))
+ const mCrestVio=pmat('rw-crest-v',()=>new T.MeshStandardMaterial({color:'#7f36d8',emissive:'#381072',emissiveIntensity:.38,roughness:.38,metalness:.08,flatShading:true}))
+ const mCrestLip=pmat('rw-crest-l',()=>new T.MeshBasicMaterial({color:'#b962ff'}))
+ const mBasePad=pmat('rw-pad',()=>new T.MeshStandardMaterial({color:'#3b3e4c',roughness:.82,metalness:.04,flatShading:true}))
+ const mStoneP=pmat('rw-stone-p',()=>new T.MeshStandardMaterial({color:'#4c2f78',roughness:.68,metalness:.06,flatShading:true}))
+ const mStoneP2=pmat('rw-stone-p2',()=>new T.MeshStandardMaterial({color:'#5e3d90',roughness:.64,metalness:.06,flatShading:true}))
+ const mWell=pmat('rw-well',()=>new T.MeshStandardMaterial({color:'#221238',roughness:.85}))
+ const mTealToe=pmat('rw-teal',()=>new T.MeshStandardMaterial({color:'#26e6d2',emissive:'#18b8a8',emissiveIntensity:.65,roughness:.24,flatShading:true}))
+ const mTealHi=pmat('rw-teal-hi',()=>new T.MeshBasicMaterial({color:'#7afff0'}))
+ const mCoil=pmat('rw-coil',()=>new T.MeshStandardMaterial({color:'#e32818',emissive:'#420703',emissiveIntensity:.22,roughness:.22,metalness:.08}))
+ const mCoilIn=pmat('rw-coil-in',()=>new T.MeshStandardMaterial({color:'#7d1109',roughness:.55}))
+ const mCop=pmat('rw-cop',()=>new T.MeshStandardMaterial({color:'#d27642',emissive:'#2f1204',emissiveIntensity:.16,roughness:.26,metalness:.42}))
+ const mCopDk=pmat('rw-cop-dk',()=>new T.MeshStandardMaterial({color:'#8f4820',roughness:.38,metalness:.38}))
+ const mGem=pmat('rw-gem',()=>new T.MeshStandardMaterial({color:'#ab40f4',emissive:'#6818b8',emissiveIntensity:.58,roughness:.14,metalness:.06,transparent:true,opacity:.78,flatShading:true}))
+ const mGemCore=pmat('rw-gem-core',()=>new T.MeshBasicMaterial({color:'#f6c2ff'}))
+ const mAmber=pmat('rw-amber',()=>new T.MeshBasicMaterial({color:'#ffb61c'}))
+ const mAmberHi=pmat('rw-amber-hi',()=>new T.MeshBasicMaterial({color:'#ffe86e'}))
+ const mPupil=pmat('rw-pupil',()=>new T.MeshStandardMaterial({color:'#360c47',roughness:.22,metalness:.1}))
+ const mWhite=pmat('rw-white',()=>new T.MeshBasicMaterial({color:'#ffffff'}))
+ const mMint=pmat('rw-mint',()=>new T.MeshBasicMaterial({color:'#96ffdc'}))
+ const mMintRim=pmat('rw-mint-r',()=>new T.MeshBasicMaterial({color:'#28c49a'}))
+
+ // Chiseled dark slate base slab resting cleanly on plinth y = 0
+ const pad=new T.Mesh(new T.CylinderGeometry(.31,.33,.022,8),mBasePad)
+ pad.position.y=.011; pad.rotation.y=PI/8; pad.scale.set(.86,1,1.02); root.add(pad)
+
+ // Faceted purple stone cup (waisted octagon + dark well for the red spring)
+ const cupLo=new T.Mesh(new T.CylinderGeometry(.198,.154,.068,8),mStoneP); cupLo.position.y=.184; cupLo.rotation.y=PI/8; root.add(cupLo)
+ const cupHi=new T.Mesh(new T.CylinderGeometry(.162,.198,.072,8),mStoneP2); cupHi.position.y=.254; cupHi.rotation.y=PI/8; root.add(cupHi)
+ const cupWell=new T.Mesh(new T.CylinderGeometry(.128,.128,.024,8),mWell); cupWell.position.y=.282; cupWell.rotation.y=PI/8; root.add(cupWell)
+
+ // Four splayed dark-purple stone feet tipped with glowing teal toes (3 fanned across front + 1 rear support)
+ for(const ang of [-1.18,0,1.18,PI-.32]){
+  const legG=new T.Group(); legG.rotation.y=-ang
+  // Faceted purple stone strut angling outward from cup down to ankle
+  const strut=new T.Mesh(new T.CylinderGeometry(.044,.054,.215,6),mStoneP2)
+  strut.position.set(-.175,.118,0); strut.rotation.z=-.72; legG.add(strut)
+  // Faceted glowing teal wedge toe cap planted flush on the slate pad at y = 0.02
+  const toe=new T.Mesh(new T.CylinderGeometry(.032,.058,.044,6),mTealToe)
+  toe.position.set(-.248,.042,0); toe.scale.set(1.18,1,.92); legG.add(toe)
+  const toeCap=new T.Mesh(new T.CylinderGeometry(.024,.034,.012,6),mTealHi)
+  toeCap.position.set(-.252,.064,0); toeCap.scale.set(1.15,1,.88); legG.add(toeCap)
+  // Small facet bevel bridge at knee
+  const knee=new T.Mesh(new T.BoxGeometry(.055,.052,.062),mStoneP)
+  knee.position.set(-.14,.175,0); knee.rotation.z=-.35; legG.add(knee)
+  root.add(legG)
  }
- C(0,.19,0,.2,.1,purple); C(0,.29,0,.17,.03,'#3a2a5a')                              // hexagonal stone cup
- for(let i=0;i<5;i++) R((i%2?.012:-.012),.34+i*.052,0,.115,.034,.115,i%2?'#c01d13':RED)    // coil neck
- R(0,.62,0,.21,.09,.27,rock)                                                        // underside of the head
- R(-.01,.7,0,.2,.15,.3,'#3b5578')                                                   // head wedge
- R(.07,.84,.0,.2,.1,.27,rock2,false,.0); f.put('round',.0,.8,-.02,.19,.09,.3,'#3b5578',0,0,0,false)
- f.put('round',.11,.95,.1,.14,.11,.12,'#7a52b8',0,0,.5,false); f.K('spire',.15,1.04,.15,.07,.28,.07,'#6a3fa8',0,0,-.9,false)   // swept crest
- B(-.205,.78,0,.03,.03,.36,COP); B(-.2,.795,-.14,.025,.03,.1,COP,false,.4); B(-.2,.795,.14,.025,.03,.1,COP,false,-.4)   // copper brow
- for(const [z,r] of [[-.125,.056],[-.043,.068],[.043,.068],[.125,.056]]){       // four amber eyes
-  B(-.205,.71,z,.03,r*2.3,r*2.3,COP); K('round',-.225,.71,z,.012,r*.95,r*.95,AMBER,0,0,0,true)
-  S(-.236,.705,z+.012,r*.4,'#2a0f3c'); S(-.246,.72,z+.02,r*.12,'#ffffff')
+
+ // Stacked coiled red spring neck: glossy 3.6-turn helical TubeGeometry + dark inner core
+ const coilPts=[]
+ for(let i=0;i<=64;i++){
+  const t=i/64, a=t*TAU*3.6+.55, r=.098+.024*sin(t*PI)
+  coilPts.push(new T.Vector3(-cos(a)*r,.276+t*.292,sin(a)*r+.007*sin(t*TAU)))
  }
- for(const [z,y,rz] of [[-.075,.6,-.3],[-.025,.585,.25],[.025,.585,-.25],[.075,.6,.3]]) B(-.19,y,z,.02,.015,.05,'#7dffb0',true,rz)   // glowing crack smile
- crystal(f,.0,.9,.15,.13,.025,VIO,'#e3b8ff',-.15); crystal(f,.02,.9,.2,.1,.02,'#b06ae8','#e3b8ff',-.4); crystal(f,.0,.9,.12,.09,.02,'#7c3fc0','#e3b8ff',.2)
- // left arm: down and out holding an amethyst
- L([0,.5,-.1],[-.04,.45,-.22],.014,COP); L([-.04,.45,-.22],[-.07,.55,-.3],.014,COP); S(-.04,.45,-.22,.02,'#8a4a22')
- B(-.075,.56,-.3,.04,.03,.06,COP); crystal(f,-.09,.57,-.3,.14,.03,VIO,'#e3b8ff')
- // right arm: raised and open, no key
- L([0,.5,.1],[-.03,.46,.24],.014,COP); L([-.03,.46,.24],[-.06,.7,.34],.014,COP); S(-.03,.46,.24,.02,'#8a4a22')
- B(-.07,.72,.31,.035,.07,.02,COP,false,.5); B(-.07,.72,.39,.035,.07,.02,COP,false,-.5); S(-.06,.69,.35,.016,'#8a4a22')
+ const coil=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coilPts),96,.035,10,false),mCoil)
+ root.add(coil)
+ const coilCore=new T.Mesh(new T.CylinderGeometry(.064,.068,.27,10),mCoilIn); coilCore.position.y=.42; root.add(coilCore)
+
+ // Sculptural asymmetric dark slate wedge head (front face at gx ≈ -0.113, viewer's left = -gz, right = +gz)
+ const headPts=[
+  [0,.555],[.145,.588],[.265,.668],[.355,.788],[.335,.830],[.185,.898],
+  [.015,.926],[-.145,.916],[-.272,.942],[-.338,.812],[-.288,.682],[-.152,.585]
+ ]
+ const headMesh=new T.Mesh(extrudeCentered(headPts,.255,.046,1),mSlate)
+ headMesh.rotation.y=-PI/2; headMesh.position.set(.015,0,0); root.add(headMesh)
+ // Overhanging chiseled slate brow shelf / right eave jutting slightly forward over the eyes
+ const eavePts=[[-.295,.852],[-.12,.892],[.05,.904],[.22,.876],[.372,.792],[.332,.842],[.175,.912],[-.01,.936],[-.265,.948]]
+ const eave=new T.Mesh(extrudeCentered(eavePts,.165,.028,1),mSlateHi)
+ eave.rotation.y=-PI/2; eave.position.set(-.052,0,0); root.add(eave)
+ // Subtle violet-lit left cheek facet echoing N44's amethyst rim
+ const cheekPts=[[-.336,.810],[-.272,.932],[-.22,.895],[-.275,.790],[-.248,.675],[-.288,.682]]
+ const cheek=new T.Mesh(extrudeCentered(cheekPts,.155,.02,1),mSlateVio)
+ cheek.rotation.y=-PI/2; cheek.position.set(-.018,0,0); root.add(cheek)
+
+ // Sweeping amethyst-slate wave crest on viewer's left (-gz)
+ const crestOuter=[[-.32,.83],[-.395,.935],[-.365,1.035],[-.295,1.115],[-.205,1.162],[-.235,1.072],[-.175,1.005],[-.02,.942],[.04,.918],[-.18,.905],[-.275,.922]]
+ const crestT=new T.Mesh(extrudeCentered(crestOuter,.155,.024,1),mCrestTeal)
+ crestT.rotation.y=-PI/2; crestT.position.set(.02,0,0); root.add(crestT)
+ const crestInner=[[-.362,.865],[-.368,.955],[-.302,1.045],[-.208,1.155],[-.242,1.062],[-.182,.995],[-.04,.945],[-.225,.918],[-.298,.932]]
+ const crestV=new T.Mesh(extrudeCentered(crestInner,.115,.018,1),mCrestVio)
+ crestV.rotation.y=-PI/2; crestV.position.set(-.012,0,0); root.add(crestV)
+ const lipPts=[new T.Vector3(-.06,.895,-.358),new T.Vector3(-.055,.975,-.342),new T.Vector3(-.048,1.075,-.275),new T.Vector3(-.04,1.155,-.208)]
+ root.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(lipPts),18,.011,6,false),mCrestLip))
+
+ // Side amethyst crystal cluster on viewer's right crown (+gz)
+ const nest=new T.Mesh(new T.CylinderGeometry(.062,.076,.024,7),mSlateHi)
+ nest.position.set(-.035,.898,.162); nest.rotation.x=.22; root.add(nest)
+ gemSpire(root,-.038,.896,.162,.152,.033,.08,.04,mGem,mGemCore)
+ gemSpire(root,-.030,.888,.205,.102,.024,.44,.06,mGem,mGemCore)
+ gemSpire(root,-.042,.894,.118,.086,.021,-.36,.08,mGem,mGemCore)
+
+ // One sleek curved copper brow bar spanning all 4 eyes
+ const browPts=[]
+ for(let i=0;i<=16;i++){
+  const t=i/16, u=-.248+t*.462, v=.802+.064*sin(t*PI)+t*.024
+  browPts.push(new T.Vector3(-.130-.028*sin(t*PI),v,u))
+ }
+ const brow=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(browPts),24,.0165,8,false),mCop)
+ brow.scale.set(1,.72,1); brow.position.y=.235; root.add(brow)
+
+ // Four glowing amber eyes (varying sizes, inner pupils looking down-left toward the crystal!)
+ const eyes=[[-.202,.726,.084,.074],[-.080,.742,.122,.106],[.064,.748,.116,.112],[.178,.748,.078,.080]]
+ for(const [u,v,w,h] of eyes){
+  const rx=Math.min(w,h)*.32, ex=-.122-.014*(1-Math.abs(u)/.24)
+  // Rounded-rect copper bezel frame seated cleanly into the slate face
+  const bezel=new T.Mesh(extrudeCentered(rrect(-w/2,w/2,-h/2,h/2,rx),.044,.007,2),mCop)
+  bezel.rotation.y=-PI/2; bezel.position.set(ex,v,u); root.add(bezel)
+  // Glowing golden-amber lens + warm top specular glow
+  const iw=w*.78, ih=h*.76
+  const iris=new T.Mesh(extrudeCentered(rrect(-iw/2,iw/2,-ih/2,ih/2,rx*.7),.022,.005,2),mAmber)
+  iris.rotation.y=-PI/2; iris.position.set(ex-.015,v,u); root.add(iris)
+  const glow=new T.Mesh(extrudeCentered(rrect(-iw*.38,iw*.38,-ih*.34,ih*.34,rx*.45),.008,.002,1),mAmberHi)
+  glow.rotation.y=-PI/2; glow.position.set(ex-.024,v+ih*.12,u); root.add(glow)
+  const hlBar=new T.Mesh(new T.BoxGeometry(.005,ih*.14,iw*.46),mWhite)
+  hlBar.position.set(ex-.029,v+ih*.26,u+iw*.04); root.add(hlBar)
+  // Dark plum pupil shifted down-left (-u, -v) looking toward the held amethyst crystal
+  const pu=u-w*.16, pv=v-h*.09, pr=Math.min(w,h)*.24
+  const pupil=new T.Mesh(new T.SphereGeometry(pr,12,10),mPupil)
+  pupil.scale.set(.48,1.08,1); pupil.position.set(ex-.026,pv,pu); root.add(pupil)
+  const dot=new T.Mesh(new T.SphereGeometry(pr*.30,8,6),mWhite)
+  dot.position.set(ex-.036,pv+pr*.36,pu-pr*.28); root.add(dot)
+ }
+
+ // Glowing mint zigzag crack grin carved directly on the dark slate chin
+ const grinPts=[
+  new T.Vector3(-.115,.652,-.140),new T.Vector3(-.120,.634,-.090),new T.Vector3(-.121,.644,-.045),
+  new T.Vector3(-.122,.620,.000),new T.Vector3(-.121,.636,.048),new T.Vector3(-.119,.648,.096),
+  new T.Vector3(-.115,.660,.142)
+ ]
+ const grinPath=new T.CurvePath()
+ for(let i=1;i<grinPts.length;i++) grinPath.add(new T.LineCurve3(grinPts[i-1],grinPts[i]))
+ root.add(new T.Mesh(new T.TubeGeometry(grinPath,24,.0072,6,false),mMint))
+ const grinBack=new T.Mesh(new T.TubeGeometry(grinPath,24,.0115,6,false),mMintRim)
+ grinBack.position.x=.004; root.add(grinBack)
+
+ // Copper wire arms tucked strictly inside the 1.2 m plinth footprint (NO gold key!)
+ // Viewer's left arm (-gz): curves down-out and up into two-prong claw cradling glowing translucent amethyst
+ const armLPts=[
+  new T.Vector3(.01,.44,-.095),new T.Vector3(-.02,.365,-.185),new T.Vector3(-.068,.335,-.265),
+  new T.Vector3(-.108,.382,-.318),new T.Vector3(-.118,.438,-.328)
+ ]
+ const armLCurve=new T.CatmullRomCurve3(armLPts)
+ root.add(new T.Mesh(new T.TubeGeometry(armLCurve,24,.0185,10,false),mCop))
+ for(const t of [.25,.5,.75]){
+  const p=armLCurve.getPoint(t), tan=armLCurve.getTangent(t)
+  const band=new T.Mesh(new T.CylinderGeometry(.022,.022,.010,10),mCopDk)
+  band.position.copy(p); band.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tan); root.add(band)
+ }
+ copperClaw(root,-.118,.448,-.330,-.14,mCop,mCopDk)
+ gemSpire(root,-.118,.468,-.336,.182,.038,-.20,.08,mGem,mGemCore)
+
+ // Viewer's right arm (+gz): loops forward across the spring to an EMPTY open two-prong copper claw framing the crystal
+ const armRPts=[
+  new T.Vector3(.01,.455,.095),new T.Vector3(.00,.435,.215),new T.Vector3(-.052,.398,.275),
+  new T.Vector3(-.132,.384,.235),new T.Vector3(-.168,.392,.145)
+ ]
+ const armRCurve=new T.CatmullRomCurve3(armRPts)
+ root.add(new T.Mesh(new T.TubeGeometry(armRCurve,24,.0185,10,false),mCop))
+ for(const t of [.25,.5,.75]){
+  const p=armRCurve.getPoint(t), tan=armRCurve.getTangent(t)
+  const band=new T.Mesh(new T.CylinderGeometry(.022,.022,.010,10),mCopDk)
+  band.position.copy(p); band.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tan); root.add(band)
+ }
+ copperClaw(root,-.170,.394,.138,-PI/2-.08,mCop,mCopDk)
 }
 function rockLump(x,z,s,col='#3b3550',ry=0){ctx.group('art30');ctx.put('stone',x,L0+.1+s*.4,z,s,s*.8,s*.95,col,0,ry,0,false)}
 function understone(){
@@ -369,23 +549,130 @@ function understone(){
 // A stepped purple glass chip with orange traces, a dark screen with one yellow pixel eye and a red pixel grin, silver legs.
 // ================================================================================================================
 function glitch(f){
- const U=.05, ROWS=[[-3,3],[-4,3],[-4,4],[-5,4],[-5,5],[-5,5],[-5,4],[-4,4],[-4,3],[-4,3],[1,3],[2,3]]
- const BODY='#9a3cf0', y0=.14
- ROWS.forEach(([a,b],r)=>f.B(0,y0+(r+.5)*U,(a+b)/2*U,.07,U*1.02,(b-a)*U,BODY,true))
- // dark screen with a purple frame, eye and smile
- const sx=-.04, sy=(r)=>y0+r*U
- f.B(sx,sy(6),-.5*U,.012,5*U,5.2*U,'#0b0614')
- for(const [y,z,dz,dy] of [[sy(3.5),-.5*U,5.4*U,.5*U],[sy(8.5),-.5*U,5.4*U,.5*U],[sy(6),-3.1*U,.5*U,5*U],[sy(6),2.1*U,.5*U,5*U]]) f.B(sx-.005,y,z,.012,dy,dz,'#c06bff',true)
- f.B(sx-.01,sy(7.2),1.2*U,.012,U,U,'#fff23a',true)                                   // yellow pixel eye
- for(const [z,r] of [[-2.2,4.1],[-1.2,3.6],[-.2,3.5],[.8,3.6],[1.5,4.1]]) f.B(sx-.01,sy(r),z*U,.012,U*.9,U*.9,'#ff2f4f',true)   // pixel grin
- // chips, caps and traces
- f.B(-.04,sy(8.2),-3.3*U,.016,U*1.2,U*1.8,'#15101c'); f.B(-.04,sy(2.3),3.2*U,.016,U*1.5,U*1.1,'#15101c')
- for(const z of [-3.9,-2.7]) f.B(-.04,sy(8.2),z*U,.02,U*1.4,.006,'#c9ced6')
- for(const [y,z] of [[9.4,-1.2],[9.4,-.4]]) f.B(-.04,sy(y),z*U,.018,U*.45,U*.6,'#e6b44a')
- for(const [y,z,h,w] of [[5,-4.4,3,.18],[7.5,3.6,3.2,.18],[1.8,-1,.2,4.5]]) f.B(-.037,sy(y),z*U,.008,h*U,w*U,'#ff9a2e',true)
- // legs: four silver bends with feet
- for(const z of [-2.6,-1.2,1.3,2.7]){f.B(0,y0-.06,z*U,.025,.12,.03,'#c9ced6'); f.B(-.035,.012,z*U,.08,.025,.03,'#d9dde4')}
- f.B(.04,y0+4.4*U,0,.012,12*U,10*U,'#6a2fb0')                                         // shadow plate behind, gives the glass a back
+ const root=localGroup(f), U=.043, TILT=.18, PIVY=.125
+ const mShell=pmat('rg-shell',()=>new T.MeshStandardMaterial({color:'#9b3df5',emissive:'#46128e',emissiveIntensity:.42,roughness:.14,metalness:.08,transparent:true,opacity:.66}))
+ const mCore=pmat('rg-core',()=>new T.MeshStandardMaterial({color:'#4a1288',emissive:'#260652',emissiveIntensity:.42,roughness:.34,metalness:.05}))
+ const mRim=pmat('rg-rim',()=>new T.MeshStandardMaterial({color:'#b860ff',emissive:'#5a1ca8',emissiveIntensity:.35,roughness:.18,metalness:.10,transparent:true,opacity:.82}))
+ const mScreen=pmat('rg-scr',()=>new T.MeshStandardMaterial({color:'#08060e',roughness:.08,metalness:.22}))
+ const mSheen=pmat('rg-sheen',()=>new T.MeshBasicMaterial({color:'#4c3f6e',transparent:true,opacity:.24}))
+ const mEye=pmat('rg-eye',()=>new T.MeshBasicMaterial({color:'#fff238'}))
+ const mEyeGlow=pmat('rg-eye-g',()=>new T.MeshBasicMaterial({color:'#ffbb16'}))
+ const mRedOut=pmat('rg-red-o',()=>new T.MeshBasicMaterial({color:'#dc0e32'}))
+ const mRed=pmat('rg-red',()=>new T.MeshBasicMaterial({color:'#ff2448'}))
+ const mRedHot=pmat('rg-red-h',()=>new T.MeshBasicMaterial({color:'#ffa4b2'}))
+ const mIC=pmat('rg-ic',()=>new T.MeshStandardMaterial({color:'#191722',roughness:.58,metalness:.08}))
+ const mGold=pmat('rg-gold',()=>new T.MeshStandardMaterial({color:'#eca934',emissive:'#3d2404',emissiveIntensity:.22,roughness:.24,metalness:.44}))
+ const mSilver=pmat('rg-silv',()=>new T.MeshStandardMaterial({color:'#d4dbe4',emissive:'#242933',emissiveIntensity:.16,roughness:.22,metalness:.46}))
+
+ // Tilted microchip housing sub-group (sly clockwise lean toward viewer's right: +gz)
+ const body=new T.Group()
+ body.position.set(0,PIVY,0); body.rotation.x=TILT; root.add(body)
+
+ // Multi-tier chunky stepped translucent-purple microchip housing (real 3D pixel depth)
+ const scaleU=pts=>pts.map(([u,v])=>[u*U,v*U])
+ const outerPts=scaleU([
+  [-3.2,0],[3.4,0],[3.4,1],[4.2,1],[4.2,2.2],[4.8,2.2],[4.8,6.2],[4,6.2],[4,8.2],[3.2,8.2],
+  [3.2,12.2],[2,12.2],[2,10.6],[1.2,10.6],[1.2,11.2],[.3,11.2],[.3,9.8],[-2.8,9.8],
+  [-2.8,8.8],[-3.8,8.8],[-3.8,7.2],[-4.8,7.2],[-4.8,2.6],[-4,2.6],[-4,1],[-3.2,1]
+ ])
+ const shell=new T.Mesh(extrudeCentered(outerPts,.126,.008,2),mShell)
+ shell.rotation.y=-PI/2; body.add(shell)
+
+ // Inset solid deep-violet inner core so the translucent shell shows real internal thickness
+ const innerPts=scaleU([
+  [-2.6,.65],[2.8,.65],[2.8,1.5],[3.6,1.5],[3.6,2.7],[4.1,2.7],[4.1,5.7],[3.4,5.7],[3.4,7.7],[2.6,7.7],
+  [2.6,11.5],[2.2,11.5],[2.2,9.2],[-2.2,9.2],[-2.2,8.2],[-3.2,8.2],[-3.2,6.6],[-4.1,6.6],
+  [-4.1,3.1],[-3.4,3.1],[-3.4,1.5],[-2.6,1.5]
+ ])
+ const core=new T.Mesh(extrudeCentered(innerPts,.070,.005,1),mCore)
+ core.rotation.y=-PI/2; core.position.x=.008; body.add(core)
+
+ // Raised front stepped pixel plateau giving multi-tier 3D face depth
+ const tierPts=scaleU([
+  [-2.8,.45],[3,.45],[3,1.4],[3.9,1.4],[3.9,6],[3.3,6],[3.3,8],[2.7,8],[2.7,9.5],
+  [-2.5,9.5],[-2.5,8.4],[-3.5,8.4],[-3.5,6.8],[-4.3,6.8],[-4.3,2.9],[-3.5,2.9],[-3.5,1.4],[-2.8,1.4]
+ ])
+ const tier=new T.Mesh(extrudeCentered(tierPts,.018,.004,2),mShell)
+ tier.rotation.y=-PI/2; tier.position.x=-.060; body.add(tier)
+
+ // Glossy black recessed screen face + raised translucent purple bezel + 1 bright yellow square pixel eye
+ const su=.25*U, sv=5.4*U, sw=3.85*U, sh=3.85*U
+ const scrRim=new T.Mesh(extrudeCentered(rrect(-2.22*U,2.22*U,-2.22*U,2.22*U,.30*U),.022,.004,2,[rrect(-1.96*U,1.96*U,-1.96*U,1.96*U,.24*U)]),mRim)
+ scrRim.rotation.y=-PI/2; scrRim.position.set(-.068,sv,su); body.add(scrRim)
+ const scr=new T.Mesh(extrudeCentered(rrect(-sw/2,sw/2,-sh/2,sh/2,.24*U),.014,.003,2),mScreen)
+ scr.rotation.y=-PI/2; scr.position.set(-.064,sv,su); body.add(scr)
+ const sheen=new T.Mesh(new T.BoxGeometry(.002,sh*.22,sw*.52),mSheen)
+ sheen.position.set(-.0715,sv+sh*.28,su+sw*.14); sheen.rotation.x=-.35; body.add(sheen)
+ // 1 bright yellow square pixel eye on viewer's right inside the black screen
+ const eu=su+1.04*U, ev=sv-.12*U
+ const eyeGlow=new T.Mesh(new T.BoxGeometry(.005,1.24*U,1.24*U),mEyeGlow); eyeGlow.position.set(-.0725,ev,eu); body.add(eyeGlow)
+ const eye=new T.Mesh(new T.BoxGeometry(.006,1.06*U,1.06*U),mEye); eye.position.set(-.0745,ev,eu); body.add(eye)
+
+ // 6-pixel crooked glowing red smile across the translucent purple housing directly below the black screen
+ const smile=[[-2.25,2.75],[-1.35,2.02],[-.45,1.48],[.50,1.46],[1.40,1.98],[2.25,2.58]]
+ for(const [u,v] of smile){
+  const g0=new T.Mesh(new T.BoxGeometry(.005,.82*U,.82*U),mRedOut); g0.position.set(-.071,v*U,u*U); body.add(g0)
+  const g1=new T.Mesh(new T.BoxGeometry(.006,.66*U,.66*U),mRed); g1.position.set(-.073,v*U,u*U); body.add(g1)
+  const g2=new T.Mesh(new T.BoxGeometry(.005,.36*U,.36*U),mRedHot); g2.position.set(-.0745,v*U,u*U); body.add(g2)
+ }
+
+ // Surface-mount black IC chips with metallic silver pins on all 4 sides
+ const icChip=(u,v,sz)=>{
+  const g=new T.Group(); g.position.set(-.075,v*U,u*U)
+  g.add(new T.Mesh(new T.BoxGeometry(.020,sz*U,sz*U),mIC))
+  const top=new T.Mesh(new T.BoxGeometry(.006,sz*.84*U,sz*.84*U),mIC); top.position.x=-.011; g.add(top)
+  for(const k of [-.33,-.11,.11,.33]){
+   const pV=new T.Mesh(new T.BoxGeometry(.012,sz*.22*U,.007),mSilver)
+   pV.position.set(.003,sz*.56*U,k*sz*U); g.add(pV)
+   const pV2=pV.clone(); pV2.position.y=-sz*.56*U; g.add(pV2)
+   const pH=new T.Mesh(new T.BoxGeometry(.012,.007,sz*.22*U),mSilver)
+   pH.position.set(.003,k*sz*U,sz*.56*U); g.add(pH)
+   const pH2=pH.clone(); pH2.position.z=-sz*.56*U; g.add(pH2)
+  }
+  body.add(g)
+ }
+ icChip(-2.65,7.65,1.62)
+ icChip(3.15,2.65,1.38)
+
+ // Gold SMD rectangular components above screen + silver SMD capacitor below right IC
+ for(const [u,v] of [[-.45,9.08],[-.35,8.44]]){
+  const smd=new T.Mesh(new T.BoxGeometry(.014,.36*U,1.02*U),mGold); smd.position.set(-.074,v*U,u*U); body.add(smd)
+  for(const s of [-1,1]){
+   const cap=new T.Mesh(new T.BoxGeometry(.015,.38*U,.14*U),mSilver); cap.position.set(-.074,v*U,(u+s*.48)*U); body.add(cap)
+  }
+ }
+ const smdS=new T.Mesh(new T.BoxGeometry(.014,.52*U,.52*U),mSilver); smdS.position.set(-.074,1.62*U,2.35*U); body.add(smdS)
+
+ // Metallic gold PCB circuit traces with 45° routing bends + silver solder beads + gold terminal rings
+ const trace=pts=>{
+  const cp=new T.CurvePath()
+  for(let i=1;i<pts.length;i++) cp.add(new T.LineCurve3(new T.Vector3(-.0705,pts[i-1][1]*U,pts[i-1][0]*U),new T.Vector3(-.0705,pts[i][1]*U,pts[i][0]*U)))
+  body.add(new T.Mesh(new T.TubeGeometry(cp,pts.length*6,.0040,6,false),mGold))
+ }
+ trace([[-2.85,6.8],[-2.85,6.1],[-3.75,5.2],[-3.75,3.8],[-3.0,3.05],[-3.0,1.25],[-1.75,.95],[-.45,.72]])
+ trace([[-2.30,6.8],[-2.30,5.4],[-3.10,4.6],[-2.60,3.9],[-2.60,1.65],[-2.05,1.15]])
+ trace([[-2.55,9.08],[-1.05,9.08],[1.25,9.08]])
+ trace([[-2.55,8.44],[-.90,8.44],[2.45,8.44],[3.45,7.45],[3.45,5.0],[3.85,4.6],[3.85,3.45]])
+ trace([[3.05,1.95],[2.35,1.62],[1.90,.82],[1.05,.82]])
+ for(const [u,v] of [[-2.55,9.08],[-3.75,4.55],[-3.10,4.6],[-3.0,2.0],[3.45,7.45],[4.05,3.55],[1.90,.82],[1.20,.82]]){
+  const via=new T.Mesh(new T.SphereGeometry(.0095,10,8),mSilver); via.position.set(-.072,v*U,u*U); body.add(via)
+ }
+ for(const [u,v] of [[-.45,.72],[1.25,9.08],[.25,9.08]]){
+  const pad=new T.Mesh(new T.TorusGeometry(.009,.0032,6,12),mGold); pad.rotation.y=PI/2; pad.position.set(-.072,v*U,u*U); body.add(pad)
+ }
+
+ // Four sturdy bent metallic silver microchip-pin legs with clean ground contact at y = 0.000
+ const legs=[[-3.35,.85,-.016,-.10],[-1.55,.10,-.006,-.04],[1.35,.10,.006,.04],[2.85,.10,.016,.10]]
+ for(const [ua,va,zOff,yaw] of legs){
+  const yTop=PIVY+(va*U)*cos(TILT)-(ua*U)*sin(TILT)
+  const zTop=(va*U)*sin(TILT)+(ua*U)*cos(TILT)
+  const pinPts=[
+   [.018,yTop+.016],[-.044,yTop-.022],[-.050,.016],[-.104,.015],
+   [-.104,0],[-.032,0],[-.026,yTop-.036],[.022,yTop-.002]
+  ]
+  const leg=new T.Mesh(extrudeCentered(pinPts,.030,.0025,2),mSilver)
+  leg.position.set(0,0,zTop+zOff); leg.rotation.y=yaw; root.add(leg)
+ }
 }
 function rotten(){
  const x0=-37.5, x1=-36.3, z0=70.3, z1=71.5, cx=(x0+x1)/2, cz=(z0+z1)/2
