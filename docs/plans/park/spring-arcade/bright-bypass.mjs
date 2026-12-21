@@ -443,7 +443,7 @@ export function brightBypass(){
    }
  })
  // Pirouetting paper usher. A floating opal, a pleated ruff and three tickets.
- local([-2.09,1.561,57.784],pi/2,.95,()=>{
+ local([-2.104,1.561,57.784],pi/2,.95,()=>{
    box([0,0,0],1.291,.078,.184,brass,lemon)
    box([0,.076,0],.677,.089,.168,plum,rose)
    for(let j=-2;j<=2;j++)star([j*.123,.073,-.09],.024,.035)

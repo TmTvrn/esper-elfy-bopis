@@ -238,18 +238,18 @@ export function tideWay(){
      box(x+s*.23,.48+i*.3,z-.32,.117,.043,.036,lemon)
    }
  }
- box(-25.3,.95,14.5,.305,1.415,.26,navy)
- box(-25.27,1.43,14.51,.407,.26,.334,sun)
+ box(-25.62,1.166,15.04,.305,1.846,.26,navy)
+ box(-25.59,1.87,15.05,.407,.26,.334,sun)
  // Rotary gauge on the approaching end, normal to the lane.
- const dial=[-25.48,1.69,14.51]
- rod(dial,[-25.23,1.69,14.51],.428,navy)
+ const dial=[-25.8,2.13,15.05]
+ rod(dial,[-25.55,2.13,15.05],.428,navy)
  for(const [d,r,C,D] of [[.01,.414,rust,sun],[.02,.335,teal,navy],[.03,.29,ice,petrol]])disk(add(dial,[-d,0,0]),[0,r,0],[0,0,r],C,D,20)
  for(let i=0;i<15;i++){
    const p=(f,r)=>add(dial,[-.038,r*sin(f*tau/15),r*cos(f*tau/15)])
    tri(p(i,.27),p(i,.325),p(i+.23,.312),ice,white,lemon)
  }
- tri([-25.54,1.61,14.66],[-25.54,1.91,14.49],[-25.57,1.61,14.49],red,white,pink)
- tri([-25.54,1.61,14.34],[-25.54,1.91,14.48],[-25.57,1.61,14.48],pink,lemon,'#e31d72')
+ tri([-25.86,2.05,15.2],[-25.86,2.35,15.03],[-25.89,2.05,15.03],red,white,pink)
+ tri([-25.86,2.05,14.88],[-25.86,2.35,15.02],[-25.89,2.05,15.02],pink,lemon,'#e31d72')
  // Low split-prow cradle, latched to the existing T-1 costume cart. Keep
  // the coloured wardrobe visible through the guards and retain the wheels.
  const cx=-28.5

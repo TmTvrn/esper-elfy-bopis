@@ -314,8 +314,9 @@ export default function build(){
   const ink='#16142b',navy='#262345',rubber='#24202d',graph='#423b52',steel='#7d7897',silver='#d2cee1',
    copper='#b95849',brass='#ff9950',gold='#ffb704',lemon='#ffe465',milk='#fffadb',pink='#ff5385',coral='#ff5842',
    plum='#772460',lilac='#ca93ff',mint='#6bffdf',aqua='#26ccd0',teal='#157b88',ice='#e4fffe',S=[-1,1],tau=PI*2
-  // Bake gradients, contact shade and specular strips into two local batches.
-  const hard={p:[],c:[]},soft={p:[],c:[]},colors=new Map()
+  // Keep the crew independently switchable, with one shared draw per surface type.
+  const hard={p:[],c:[]},people={p:[],c:[]},soft={p:[],c:[]},colors=new Map()
+  let solid=hard
   function color(c){
    if(typeof c!=='string')return c
    if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
@@ -324,7 +325,7 @@ export default function build(){
   const tint=(c,k)=>color(c).map(v=>v*k)
   const add=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t)
   function face(p,c,opacity){
-   const b=opacity?soft:hard
+   const b=opacity?soft:solid
    for(let i=2;i<p.length;i++)for(const j of [0,i-1,i]){
     b.p.push(p[j][0],p[j][1],-p[j][2]);b.c.push(...color(c[j]||c[0]))
     if(opacity)b.c.push(opacity[j]??opacity[0])
@@ -582,7 +583,7 @@ export default function build(){
   function worker(x,z,tech){
    const y=tech?1.257:1.221,c=tech?plum:'#9e1632',C=tech?lilac:coral
    const X=x+(tech ? .047:.156),Z=z-(tech ? .036:.127),w=tech ? .167:.218
-   pool(x,-.03,z,.395,.281)
+   face(ring(10,t=>[x+.238*cos(t),-.03,z+.151*sin(t)]),[ink])
    for(const s of S){
     const u=x+s*.106
     block(u+.024,.033,z-.016,.175,.138,.274,ink,brass,.033)
@@ -616,8 +617,10 @@ export default function build(){
     line([[X-.048,y-.083,Z-.199],[X+.008,y-.105,Z-.196],[X+.074,y-.081,Z-.196]],.008,ink)
    }
   }
+  solid=people
   worker(-3.797,.026,true)
   worker(-.989,.173,false)
+  solid=hard
   // Dress both faces of the existing freestanding folding sign.
   for(const s of S){
    const p=(u,h,d=.148)=>[-3+u*cos(.5)+s*d*sin(.5),h-.035,-1.15+u*sin(.5)-s*d*cos(.5)]
@@ -644,7 +647,8 @@ export default function build(){
    face([p(.66,.54,-.5),p(.89,.45,-.17),p(.87,.58,-.1),p(.625,.66,-.431)],[ice])
   }
   const bx=.092,bz=-3.39
-  pool(bx,.901,bz,.19,.137,ink,.7)
+  solid=people
+  face(ring(10,t=>[bx+.084*cos(t),.901,bz+.076*sin(t)]),[copper])
   for(const s of S){
    bubble(bx+s*.051,.926,bz+s*.036,.022,5)
    bar([bx+s*.051,.932,bz+s*.036],[bx,.994,bz],.012,pink,ice)
@@ -667,6 +671,7 @@ export default function build(){
    orb(bx+.012+r*cos(a),1.252-.032*i/15+.026*sin(a),bz+r*sin(a),.033,.032,.032,i%2?silver:'#ffa7c7',milk,6)
   }
   for(let i=0;i<4;i++)bubble(.094+i*.017,1.266+.044*sin(i),-3.299+i*.021,.019-.003*i)
+  solid=hard
   // Spare keyed hub, folded towels and a polishing cloth at the raised hand.
   pool(.128,.902,-3.126,.117,.151)
   disk(.146,1.015,-3.139,.115,.073,navy,steel,0,10)
@@ -705,13 +710,17 @@ export default function build(){
    const p=(j,w)=>[.403-j*.073,.007,-.373-.035*sin(j*.238)+w]
    face([p(i,0),p(i+1,0),p(i+1,.084),p(i,.084)],[ice,mint,teal,pink],[.74,.29,0,0])
   }
-  for(const b of [hard,soft]){
+  for(const b of [hard,soft,people]){
    const geo=new T.BufferGeometry(),fade=b===soft
    geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3))
    geo.setAttribute('color',new T.Float32BufferAttribute(b.c,fade?4:3))
    const m=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:fade,depthWrite:!fade,forceSinglePass:true}))
-   m.position.copy(V(-58.4,top,83.4));m.name=fade?'SweepVolt • reflections':'SweepVolt • SV-42 wash bay';cur.add(m)
+   m.position.copy(V(-58.4,top,83.4))
+   m.name=fade?'SweepVolt • reflections':b===people?'SweepVolt • crew':'SweepVolt • SV-42 wash bay'
+   if(b===people)group('peopleSweep0').add(m)
+   else cur.add(m)
   }
+  use('shell0')
   plateUnit(-56.82,83.43,0,top,{brush:false})
  }
  // Underway: west pocket bay on the same north wall, west of the first pilaster (x -48), clear of the bay-1 machine
