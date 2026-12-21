@@ -413,25 +413,32 @@ export default function build(){
   posts.forEach(z=>{rod(-16.3,z,0,.95,.03,INK2);S('seed',-16.3,.99,z,.06,.06,.06,PINK)})
   for(let i=1;i<posts.length;i++)beam([-16.3,Y+.88,posts[i-1]],[-16.3,Y+.8,posts[i]],.012,PINK)
   // sandwich boards (A-frames, faces to north and south so the queue reads them head-on)
+  // c35 (dining pass): the legs lean 0.18 rad but the face plate hung flat at 0.15 m, so the lower half of the face sat inside the board and the
+  // sub-line (v .28, 0.11 m tall) showed only as a thin white bar at cart eye. The lean is now 0.06 rad, the face stands 0.17 m out (clear of the board
+  // at every height) and the sub-line is one or two lines, 0.12 m each at v .30 / .18, so it reads at cart eye. Footprint (0.62 x 0.24) is unchanged.
   function aframe(x,z,c,head,sub,kind){
+    const lines=Array.isArray(sub)?sub:[sub]
     for(const s of [-1,1]){
-      S('box',x,.55,z+s*.12,.62,1.0,.04,INK2,false,s*.18,0,0)
-      const f=F(s>0?'n':'s',x,0,z+s*.15)
+      S('box',x,.55,z+s*.12,.62,1.0,.04,INK2,false,s*.06,0,0)
+      const f=F(s>0?'n':'s',x,0,z+s*.17)
       f.q('box',0,.58,.0,.56,.92,.03,c,false,0)
       f.text(head,0,.9,.02,.5,.16,INK,CREAM)
-      f.text(sub,0,.28,.02,.5,.11,CREAM,INK)
-      if(kind==='stack')burger(x,.4,z+s*.17,.1,0,1)
-      if(kind==='melt'){S('spire',x,.45,z+s*.17,.045,.18,.045,WAFFLE,false,Math.PI);S('seed',x,.62,z+s*.17,.07,.07,.07,CREAM);S('seed',x,.72,z+s*.17,.03,.03,.03,RUBY,true)}
-      if(kind==='jelly'){S('flute',x,.5,z+s*.17,.05,.17,.05,'#ffc2dc');S('box',x+.1,.43,z+s*.17,.08,.08,.08,RUBY,false,.4,.7,.3)}
+      lines.forEach((t,i)=>f.text(t,0,lines.length>1?.30-i*.13:.24,.02,.5,.12,CREAM,INK))
+      if(kind==='stack')burger(x,.4,z+s*.19,.1,0,1)
+      if(kind==='melt'){S('spire',x,.45,z+s*.19,.045,.18,.045,WAFFLE,false,Math.PI);S('seed',x,.62,z+s*.19,.07,.07,.07,CREAM);S('seed',x,.72,z+s*.19,.03,.03,.03,RUBY,true)}
+      if(kind==='jelly'){S('flute',x,.5,z+s*.19,.05,.17,.05,'#ffc2dc');S('box',x+.1,.43,z+s*.19,.08,.08,.08,RUBY,false,.4,.7,.3)}
     }
   }
   aframe(-16.9,11.2,INK,'DRIPBURGER','HOUSE STACKS','stack')
-  aframe(-15.75,5.2,JLILAC,'JELLY MILK','PUDDING  GUMMY  CUP','jelly')
-  aframe(-15.75,3.2,RED,'MELT HOUSE','SCOOPS THAT HIT HOME','melt')
+  aframe(-15.75,5.2,JLILAC,'JELLY MILK',['PUDDING','GUMMY  CUP'],'jelly')
+  aframe(-15.75,3.2,RED,'MELT HOUSE',['SCOOPS THAT','HIT HOME'],'melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.text('ORDER HERE',0,1.93,.01,.95,.2,PINK,CREAM)}
   B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
+  // c35: allergen / ingredients cue at the order point, on both faces of the kiosk pedestal (lane side and dining side), below the tablet, in the
+  // cream-on-ink sign style the counters use. Plain wording only: guests ask staff, no dietary claims.
+  for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.q('box',0,.98,0,.84,.36,.02,LIME);k.text('ASK ABOUT',0,1.06,.012,.76,.14,CREAM,INK);k.text('INGREDIENTS',0,.9,.012,.76,.14,CREAM,INK)}
   // pickup (the L4/I table at x -15.45..-14.55, z 10.25..11.95 after the canteen seat): separate from ordering. Burger2 seat, issue 1: the old two-post gantry
   // (a 2.4 m wide header at 2.5..2.75 m with orange ready lights on its east face) stood in the sightline from the dining edge to the
   // Dripburger wordmark. It is now a single-post blade at the north end of the table (z 10.15; a post at z 7.9 split the wordmark in the dining-edge view), 1 m across and edge-on from the east, so it
@@ -458,6 +465,29 @@ export default function build(){
   const top=burger(-16.75,3.45,SZ,.8,.06,0)
   for(const [dx,dz] of [[-.55,-.55],[.55,.55]])rod(-16.75+dx,SZ+dz,top-.1,4.78,.02,'#3b2a5e')
   S('band',-16.75,3.36,SZ,.9,.9,2.5,LIME,true,Math.PI/2)
+ }
+ // c35 (dining pass): TRAY RETURN for the guest canteen. There was none: a guest finishing at the Canopy dining tables had nowhere to take the trays.
+ // A three-shelf rack on the open deck just north of the dining carpet (x -13.0..-12.4, z 7.8..9.0; the carpet ends at z 7.5, the Loop is z 12+, so
+ // the pickup-to-tables route and the lift approach stay clear). The sign header is 2.2 m up on both east and west faces so it reads over the chair
+ // backs from the seating; shelves are open on all four sides so a trolley or a child can reach any one.
+ {
+  group('burger1')
+  const X0=-13.0,X1=-12.4,Z0=7.8,Z1=9.0,xm=(X0+X1)/2,zm=(Z0+Z1)/2
+  for(const x of [X0+.03,X1-.03])for(const z of [Z0+.03,Z1-.03])rod(x,z,0,2.2,.022,INK2)
+  for(const h of [.28,.6,.92])B(X0,X1,h,h+.035,Z0,Z1,h===.92?CREAM:TEAL)
+  B(X0,X1,0,.06,Z0,Z1,INK2)
+  // stacked trays lying flat on each shelf: ink, violet, cyan rims, slightly offset so the stack reads as handled
+  const tc=[VIOLET,CYAN,PINK,LIME]
+  for(const [i,h] of [.28,.6,.92].entries())for(let k=0;k<3;k++){
+    const z=Z0+.12+k*.34+rnd(i*3+k)*.05,x=xm-.2+rnd(i*5+k+1)*.1
+    B(x,x+.36,h+.035,h+.075,z,z+.28,INK);B(x+.02,x+.34,h+.075,h+.09,z+.02,z+.26,tc[(i+k)%4])
+  }
+  for(const [f,x] of [['e',X1+.02],['w',X0-.02]]){
+    const k=F(f,x,0,zm)
+    k.q('box',0,2.05,0,1.14,.34,.03,INK)
+    k.text('TRAY RETURN',.08,2.05,.02,.92,.26,INK,LIME)
+    k.q('box',-.45,2.05,.02,.1,.2,.02,LIME);k.q('box',-.45,2.05,.035,.07,.14,.02,INK)            // tray icon: rim and well
+  }
  }
  // night: warm glow behind the line, pink halo behind the marquee, lime ring under the stack
  {
