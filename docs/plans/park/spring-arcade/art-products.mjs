@@ -496,6 +496,10 @@ function prismmilk(F,B){
   })
  }
  sign('Prismmilk',-d/2-.0,B+2.25,0,w,.3,'#2d8f9a',W,'#e9fbff')
+ // Back face (C07): guests walking Pantry Row from the south met a blank maroon slab. Repeat the header and the four
+ // flavour colours on the back panel (its face is at x d/2+.02) so the unit reads from both lanes.
+ sign('Prismmilk',d/2+.03,B+2.25,0,w,.3,'#2d8f9a',W+PI,'#e9fbff')
+ COL.forEach((c,i)=>{const z=-.39+i*.26;box(d/2+.03,B+1.72,z,.012,.2,.2,c,0,0,0,true);box(d/2+.03,B+1.5,z,.012,.03,.2,'#fff1c4')})
 }
 
 // ---- Solarchew (Products #65; #66 retired): sugar-coated cubes with green gel centres and starry eyes --------------------
