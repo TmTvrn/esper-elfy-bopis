@@ -462,6 +462,8 @@ function scenic(){
     const [x,z,w,d]=r.b,[a,e,f]=D.palette[r.p],y=D.levels[r.level],u=x+w/2,v=z+d/2
     group('details'+r.level)
     if(k==='L1'||k==='S3'||k==='A4')continue
+    // Clock Garden and Skyway carry their own hero lines overhead (art-clock marble run, art-skyway racer lap): no generic ceiling strips there.
+    if(k==='L3'||k==='S8')continue
     for(let j=0;j<Math.max(2,Math.floor(w/3));j++){
        const i=x+1.5+j*3
        if(i>x+w-.32)break
@@ -504,10 +506,8 @@ function scenic(){
     put('seed',a,5.31,64,.85,.71,1.58,ink)
     for(let s of [-1,1])put('stone',a+s*1.21,4.35,65,.41,.63,1.92,ivory)
  }
- for(let j=0;j<13;j++){
-    const t=tau*j/13
-    put('band',31+3.9*cos(t),3.74,46+3.54*sin(t),1,.47,.4,jewel[j%7],0,-t,0,true)
- }
+ // Skyway: three gate hoops on the racer lap's z 43 straight (the ribbon runs along x at about 2.8 m). They replace the old 13-hoop oval that tangled with the track.
+ for(const [j,x] of [29.65,31.5,33.55].entries())put('band',x,3.3,43,.7,.7,.4,jewel[(j*2)%7],0,Math.PI/2,0,true)
  // Shipping trolleys and staff scale figures. All figures may be hidden at once.
  for(let [l,x,z,crew] of [['0',-25,8],['0',-11,14],['0',9,16],['0',-31,38],['0',-30,45.85],['0',28,60],['0',-8,74],['0',-44,31,1],['0',-58,61,1],['0',-58,13,1],['1',10,3.75],['1',-54,33,1],['2',-29,38],['G',-36,71]]){
    group('people'+l)
@@ -542,11 +542,8 @@ function scenic(){
    }
  }
  group('details1')
- for(let i=0;i<9;i++){
-    const a=tau*i/9
-    put('band',-31+3*cos(a),9.9,45.2+3*sin(a),.67,.67,.67,C[6],0,-a,0,true)
-    put('post',33,9.81,25+i,1+.5*sin(i),.52,1.52,jewel[i%7])
- }
+ // The old overhead disc chain over the Midway (x 33, z 25..33) and the nine hoops over the Clock Garden were removed: both now sit under hero pieces
+ // (the MIDWAY header and the marble run) that they z-fought and crossed.
  // Brass fan vault above the seven collector bays at L6.
  for(let j=0;j<7;j++){
    const x=6.9+1.2*j

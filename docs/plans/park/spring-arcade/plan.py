@@ -243,6 +243,8 @@ for k,runs in stock.items():
         if k in ['A4','L5','L3','A2','S8','S6','R1','R2','R3']:
             u,v=[(x+w-.65,z+d/2),(x+w*.5,z+d*.64),(x+w*.5,z+1)][i]
             vertical=i!=2
+        # Clock Garden: L3/E stood dead centre in the open south frontage. It now stands against the east wall, just south of L3/W.
+        if k=='L3' and i==2:u,v,vertical=x+w-.65,z+2.15,True
         if k=='S3':u,v,vertical=-28.7,[23,28,31.5][i],True
         if k=='L1':u,v,vertical=-39.45,[66,71,73][i],True
         if k=='S1':u,v,vertical=[-7.5,-10,-10][i],[6,10,3][i],True
