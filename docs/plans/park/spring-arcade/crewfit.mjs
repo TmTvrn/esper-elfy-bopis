@@ -304,7 +304,7 @@ export default function build(){
   // Notice case outside, and a repeat of the interior directory through the glass.
   slab([-70.26,1.59,39.24],.14,1.09,.71,ink,ochre)
   slab([-70.412,1.59,39.24],.024,1.034,.66,plum,night)
-  sign('Today',-70.445,2.37,39.24,1.21,.39,night,cream)
+  sign('Today',-70.445,2.37,39.24,1.21,.39,night,-PI/2,cream)
   for(let i=0;i<3;i++){
     const z=39.24+(i-1)*.39
     for(const d of [-1,1])rod([-70.482,1.49,z+d*.072],[-70.474,.982,z],.014,gold,SUN)
