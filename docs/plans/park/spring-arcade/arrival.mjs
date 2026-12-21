@@ -347,6 +347,61 @@ export function arrival(){
  // Delicate glowing lantern festoon beneath the front arch brow (well above walkway clearance, y >= 3.55).
  garland([-3.8,4.02,-13.1],[3.8,4.02,-13.1],.34,5,.22)
 
+ // Viaduct dressing: hanging gardens and swallowtail banners along the beam's avenue face. Planters sit inside the beam
+ // height band and pennants stay above y 3.7, so the walk and the arch lintel (open under the beam at |x|<6) stay clear.
+ {
+   const rail=ctx.D.track.filter(([x,z])=>z===-22&&x>-36&&x<49).sort((a,b)=>a[0]-b[0])
+   const railY=x=>{
+     const k=rail.findIndex(q=>q[0]>=x)
+     if(k<=0)return rail[0][2]
+     if(k>=rail.length)return rail[rail.length-1][2]
+     const [xa,,ya]=rail[k-1],[xb,,yb]=rail[k]
+     return ya+(yb-ya)*(x-xa)/(xb-xa)
+   }
+   const bloom=['#ff4f87','#ffb23a','#8be8ff','#c77cff','#ff7a4a']
+   const leaf=['#3fbf4a','#9be22d','#1c9a6b']
+   const wheel=[['#e8325c','#ffb29a'],['#12b8b0','#9bfff0'],['#f3a321','#fff0a0'],['#8a45e8','#e1c2ff']]
+   for(let i=-13;i<=17;i++){
+     const x=i*2.5+(i%2?0:0)
+     if(Math.abs(x)<6.3||Math.abs(Math.abs(x)-10)<2.6)continue
+     const y=railY(x),z=-22.72
+     if(i%2===0){
+       // Hanging planter box: plum body, gold rim, bloom heads and long trailing leaf vines.
+       const rimCol=i%4?honey:gold
+       cutBox([x,y-.63,z],1.5,.5,.42,'#6a3b72')
+       cutBox([x,y-.36,z-.01],1.58,.08,.46,rimCol)
+       for(let k=0;k<4;k++){
+         const u=x-.55+k*.37
+         jewel([u,y-.2,z-.08],.1+.03*(k%2),bloom[(i+k+30)%5])
+         pipe([[u,y-.38,z],[u,y-.15,z-.05]],.02,leaf[k%3],3)
+       }
+       tuft(x,y-.37,z-.05,.42,i%3===0?1:0)
+       for(let k=0;k<4;k++){
+         const u=x-.6+k*.4,len=.9+.55*((i+k*3+30)%4)
+         const vine=Array.from({length:6},(_,m)=>[u+.07*sin(m*1.7+k+i),y-.88-len*m/5,z-.1+.03*m%1])
+         pipe(vine,.022,leaf[(k+i+30)%3],3)
+         for(let m=1;m<6;m++){
+           const q=vine[m],sd=(m+k)%2?1:-1
+           tri(q,plus(q,[.2*sd,.05,-.02]),plus(q,[.07*sd,-.26,-.02]),leaf[(m+k)%3],'#d8ff5a',leaf[(m+1)%3])
+         }
+         jewel(vine[5],.06+.02*(k%2),bloom[(k+i+31)%5])
+       }
+     }else{
+       // Swallowtail banner on a gold pole, one fabric colour per bay, with a glowing medallion.
+       const [c1,c2]=wheel[(i+40)%4],h=Math.min(2.5,y-.95-3.75)
+       if(h<1.2)continue
+       const top=y-.9,bot=top-h
+       cutBox([x,top+.04,z],1.1,.09,.12,gold)
+       quad([x-.5,top,z-.02],[x+.5,top,z-.02],[x+.5,bot,z-.02],[x-.5,bot,z-.02],c2,c2,c1,c1)
+       tri([x-.5,bot,z-.02],[x+.5,bot,z-.02],[x,bot+.5,z-.02],c1,c1,tone(c1,.6))
+       quad([x-.5,top-.18,z-.04],[x+.5,top-.18,z-.04],[x+.5,top-.3,z-.04],[x-.5,top-.3,z-.04],honey,honey,gold,gold)
+       oval([x,top-h*.45,z-.08],.22,.27,.06,honey,light,6)
+       jewel([x,top-h*.45,z-.14],.08,mint)
+       for(const s of seams)jewel([x+s*.5,top,z-.04],.06,light)
+     }
+   }
+ }
+
  // Finned, brass-shod express used both in the window demonstration and in the child's arms.
  function engine(x,y,z,r,body=teal){
    const p=(a,b,c=0)=>[x+r*a,y+r*b,z+r*c]
