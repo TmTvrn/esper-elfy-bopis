@@ -1,0 +1,110 @@
+{
+ "Spring": {
+  "tri": 4725424,
+  "calls": 2086
+ },
+ "Spring-cart": {
+  "tri": 4727876,
+  "calls": 2079
+ },
+ "Spring-night": {
+  "tri": 4762638,
+  "calls": 2244
+ },
+ "Sluice": {
+  "tri": 4842913,
+  "calls": 2496
+ },
+ "Sluice-cart": {
+  "tri": 4863081,
+  "calls": 2498
+ },
+ "Sluice-night": {
+  "tri": 4886219,
+  "calls": 2670
+ },
+ "Devoura": {
+  "tri": 1933244,
+  "calls": 193
+ },
+ "Devoura-cart": {
+  "tri": 1935884,
+  "calls": 194
+ },
+ "Devoura-night": {
+  "tri": 1938120,
+  "calls": 213
+ },
+ "artLagoon": {
+  "tri": 3362270,
+  "calls": 1065
+ },
+ "artLagoon-cart": {
+  "tri": 3454992,
+  "calls": 1080
+ },
+ "artLagoon-night": {
+  "tri": 3398710,
+  "calls": 1157
+ },
+ "artChoirCrown": {
+  "tri": 3194347,
+  "calls": 335
+ },
+ "artChoirCrown-cart": {
+  "tri": 3175109,
+  "calls": 314
+ },
+ "artChoirCrown-night": {
+  "tri": 3226219,
+  "calls": 375
+ },
+ "artOrchardAtrium": {
+  "tri": 3700450,
+  "calls": 1241
+ },
+ "artOrchardAtrium-cart": {
+  "tri": 3700650,
+  "calls": 1237
+ },
+ "artOrchardAtrium-night": {
+  "tri": 3733438,
+  "calls": 1419
+ },
+ "artPondBoat": {
+  "tri": 1557148,
+  "calls": 162
+ },
+ "artPondBoat-cart": {
+  "tri": 1557820,
+  "calls": 163
+ },
+ "artPondBoat-night": {
+  "tri": 1583422,
+  "calls": 193
+ },
+ "artCanteenMenu": {
+  "tri": 4735049,
+  "calls": 2295
+ },
+ "artCanteenMenu-cart": {
+  "tri": 4653341,
+  "calls": 2024
+ },
+ "artCanteenMenu-night": {
+  "tri": 4785105,
+  "calls": 2494
+ },
+ "artSkywayLaunch": {
+  "tri": 3383611,
+  "calls": 1035
+ },
+ "artSkywayLaunch-cart": {
+  "tri": 3382685,
+  "calls": 1036
+ },
+ "artSkywayLaunch-night": {
+  "tri": 3417527,
+  "calls": 1128
+ }
+}

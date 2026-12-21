@@ -1130,12 +1130,26 @@ export function spring(){
         put('band',pp[0],.84,pp[2],.86,.86,.9,'#b87924',Math.PI/2,0,0)
         put('round',pp[0],1.26,pp[2],.86,1.02,.82,'#f6af2b')
         put('stone',pp[0],.96,pp[2],.82,.42,.78,'#c77a16',0,a,0)
+        {const cc=['#f0608f','#8fd65f','#5aa8e8'][i%3]
+         put('round',pp[0],1.86,pp[2],.42,.46,.4,cc)
+         for(const k of [-1,1])put('seed',pp[0]+k*.1,1.93,pp[2]-.19,.06,.085,.05,'#26163e')}
       }else{
-        const col=['#f4ab2a','#7c508e','#40baa5'][j%3], dark=['#be7418','#523163','#206d72'][j%3]
+        // Six-colour pod set rotated per arm so neighbours differ; the last pod swings wide so the face stays clear.
+        const PC=[['#f4ab2a','#be7418'],['#7c508e','#523163'],['#40baa5','#206d72'],['#f0608f','#a8305f'],['#8fd65f','#4d8a35'],['#5aa8e8','#2f5f9e']]
+        const [col,dark]=PC[(i+j*2)%6]
         const sc=j===1?1.24:j===2?1.08:.98
-        put('round',pp[0],pp[1],pp[2],.54*sc,.79*sc,.52*sc,col,0,a+j*.4,0)
-        put('stone',pp[0],pp[1]-.28*sc,pp[2],.44*sc,.34*sc,.44*sc,dark,0,a,0)
-        put('post',pp[0],pp[1]-.56*sc,pp[2],.22,.14,.22,'#c88e3a')
+        let px=pp[0],py=pp[1],pz=pp[2]
+        if(j===4){const w=p(a+.2,5.7,5.9);px=w[0];py=w[1];pz=w[2]}
+        put('round',px,py,pz,.54*sc,.79*sc,.52*sc,col,0,a+j*.4,0)
+        put('stone',px,py-.28*sc,pz,.44*sc,.34*sc,.44*sc,dark,0,a,0)
+        put('post',px,py-.56*sc,pz,.22,.14,.22,'#c88e3a')
+        // Little creature perched on the pod: bean body, two glossy eyes, one antenna bulb.
+        if(j===2||j===4){
+          const cc=PC[(i+j*2+3)%6][0]
+          put('round',px,py+.52*sc,pz,.34,.38,.32,cc)
+          for(const k of [-1,1])put('seed',px+k*.075,py+.58*sc,pz-.15,.05,.07,.04,'#26163e')
+          beam([px,py+.7*sc,pz],[px+.05,py+.95*sc,pz],.012,'#e7be6d');put('seed',px+.05,py+.98*sc,pz,.05,.05,.05,'#ffe58c',0,0,0,true)
+        }
       }
     }
     // Radial arm boat (strictly kept at y = 5.97 / passenger y = 6.53 so front arms stay below eyeTest rays).
@@ -1245,8 +1259,8 @@ export function spring(){
     put('round',...p(a,6,y+.42),1.44,.36,1.26,i%2?'#4ab780':'#7ec758')
     for(const k of [-1,1])put('stone',...p(a+k*.14,6,y+.82),.44,.70,.40,k>0?'#f36ca8':'#ff99c6',0,a,k*.30)
     put('post',...p(a,6,y+1.10),.64,1.42,.64,'#ecd2a7')
-    put('box',...p(a,6,y+1.08),.84,.68,.84,'#ffda6c',0,a,0,true)
-    put('spire',...p(a,6,y+2.28),1.06,1.48,1.06,['#42a8b2','#54bcc2','#66c8c9'][i%3])
+    put('box',...p(a,6,y+1.08),.84,.68,.84,['#ffda6c','#ffc9a0','#ffe9a0'][i%3],0,a,0,true)
+    put('spire',...p(a,6,y+2.28),1.06,1.48,1.06,['#42a8b2','#f2748f','#8a6bd0','#ffb23c','#66c8c9','#ff8a6b'][i%6])
     put('spire',...p(a,6,y+2.56),.64,.72,.64,'#dcf5f2')
  }
  // Three hero floating village islands perched cleanly above Tidekeeper's crown in the Spring view.
@@ -1259,7 +1273,7 @@ export function spring(){
      const h=dx<0?.78:.92
      put('box',ix+dx*sc,iy+(.30+h/2)*sc,iz,.82*sc,h*sc,.74*sc,'#edd3a6')
      put('box',ix+dx*sc,iy+(.30+h*.48)*sc,iz-.37*sc,.52*sc,.44*sc,.06,'#ffd966',0,0,0,true)
-     put('tri',ix+dx*sc,iy+(.30+h)*sc,iz,1.06*sc,.70*sc,.90*sc,'#44aeb6')
+     put('tri',ix+dx*sc,iy+(.30+h)*sc,iz,1.06*sc,.70*sc,.90*sc,[['#44aeb6','#f2748f'],['#8a6bd0','#ffb23c'],['#f2748f','#44aeb6']][ix<-1?0:ix>1?2:1][dx<0?0:1])
      put('tri',ix+dx*sc,iy+(.48+h)*sc,iz,.64*sc,.44*sc,.94*sc,'#e3f7f4')
    }
    // Flanking cherry-blossom trees with dark stems and multi-puff pink canopies.
@@ -1269,6 +1283,18 @@ export function spring(){
      put('round',tx,iy+1.16*sc,iz,.48*sc,.44*sc,.42*sc,'#f26aa6')
      put('round',tx-s*.24*sc,iy+1.00*sc,iz-.10*sc,.34*sc,.32*sc,.32*sc,'#ff97c5')
    }
+ }
+ // Hero-island extras: hanging lantern drop, a mushroom and a pebble moon each; plus two small outer islets.
+ for(const [ix,iy,iz,sc] of [[-4.3,15.65,28.8,.94],[0,16.15,29.4,1.02],[4.3,15.65,28.8,.94]]){
+   beam([ix,iy-1.0*sc,iz],[ix,iy-2.3*sc,iz],.012,'#e7be6d');put('seed',ix,iy-2.45*sc,iz,.16,.2,.16,'#ffe58c',0,0,0,true)
+   put('post',ix+.2*sc,iy+.42*sc,iz-.7*sc,.07,.22,.07,'#f6e6c8');put('round',ix+.2*sc,iy+.56*sc,iz-.7*sc,.26,.14,.26,'#ff7583')
+   put('stone',ix+1.9*sc,iy+.9*sc,iz-.2,.34,.28,.3,'#8a6bd0')
+ }
+ for(const s of [-1,1]){
+   const ix=s*8.2,iy=14.4,iz=29.6
+   put('flute',ix,iy-.4,iz,.9,.6,.8,'#39204f',Math.PI);put('stone',ix,iy-.1,iz,1.4,.4,1.1,'#5f3976');put('round',ix,iy+.12,iz,1.35,.2,1.05,'#7ec758')
+   put('box',ix,iy+.5,iz,.5,.5,.46,'#edd3a6');put('tri',ix,iy+.9,iz,.7,.45,.6,s>0?'#f2748f':'#ffb23c')
+   put('round',ix+s*.5,iy+.45,iz,.28,.26,.26,s>0?'#8fd65f':'#f26aa6')
  }
  // Floating warm firefly lantern motes drifting across the upper dome.
  for(let i=0;i<43;i++){let t=tau*i/43;put('seed',...p(t,8.4,11+sin(t*7)*2),.085,.17,.085,'#fff2c6',0,0,0,true)}

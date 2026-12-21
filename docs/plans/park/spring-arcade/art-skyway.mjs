@@ -310,6 +310,52 @@ function angel(K,p,road=false){
  }
 }
 
+// ---- collectible shelf racers: each has its own silhouette and palette (body, accent) ---------------------------------------------
+// Wedge dragster: long needle nose, oversize rear slicks, tall split wing.
+function wedge(K,c,a){
+ K('box',0,.05,0,.46,.03,.12,C.ink)
+ K('box',-.02,.098,0,.4,.07,.15,c,false,0,0,-.06)
+ K('spire',.255,.09,0,.1,.26,.1,c,false,0,0,-PI/2)
+ K('round',-.08,.15,0,.16,.07,.09,C.cream)
+ K('box',-.235,.235,0,.045,.015,.22,a,true)
+ for(const z of [-.07,.07])K('box',-.235,.19,z,.016,.1,.016,C.silver)
+ for(const z of [-.1,.1]){K('post',-.14,.075,z,.15,.06,.15,C.ink,false,PI/2);K('post',-.14,.075,z*1.12,.08,.03,.08,a,false,PI/2)}
+ for(const z of [-.085,.085])K('post',.17,.04,z,.08,.04,.08,C.ink,false,PI/2)
+}
+// Bubble bug: round shell with two dome headlight eyes, spots, antennae and four chunky wheels.
+function bug(K,c,a){
+ K('round',0,.115,0,.36,.22,.24,c)
+ K('round',.06,.17,0,.2,.12,.2,'#bff6ff')
+ for(const z of [-1,1]){K('dome',.17,.16,z*.07,.09,.07,.09,C.cream,false);K('seed',.205,.16,z*.07,.03,.04,.04,C.ink)}
+ for(const [x,z] of [[-.08,.05],[-.02,-.07],[.07,.03]])K('post',x,.226,z,.045,.012,.045,a,false)
+ for(const z of [-1,1])K('post',.22,.26,z*.04,.01,.09,.01,C.ink,false,0,0,.25*z)
+ for(const x of [-.12,.12])for(const z of [-.115,.115])K('post',x,.06,z,.11,.05,.11,C.ink,false,PI/2)
+ K('box',0,.035,0,.34,.03,.18,a)
+}
+// Rocket sled: striped cylinder body, nose cone, three tail fins, exposed side wheels, flame tail.
+function sled(K,c,a){
+ K('post',0,.115,0,.14,.4,.14,c,false,0,0,PI/2)
+ K('post',-.04,.115,0,.145,.07,.145,a,false,0,0,PI/2)
+ K('post',.07,.115,0,.145,.05,.145,C.white,false,0,0,PI/2)
+ K('spire',.25,.115,0,.14,.18,.14,a,false,0,0,-PI/2)
+ for(const z of [-1,1])K('box',-.15,.16,z*.07,.12,.09,.015,a,false,0,0,.5)
+ K('box',-.15,.2,0,.12,.1,.015,a,false,0,0,.5)
+ K('spire',-.27,.115,0,.07,.12,.07,C.yellow,true,0,0,PI/2)
+ for(const z of [-.11,.11])for(const x of [-.1,.12])K('post',x,.06,z,.1,.03,.1,C.ink,false,PI/2)
+}
+// Cab-over coupe (the original shelf racer): body, glass canopy, swept fin.
+function coupe(K,c,a){
+ K('box',0,.048,0,.42,.034,.175,C.ink)
+ K('round',0,.09,0,.47,.148,.204,c)
+ K('box',.205,.058,0,.055,.022,.192,C.ink)
+ K('box',.225,.085,0,.018,.024,.138,C.cyanH,true)
+ K('box',-.22,.085,0,.02,.026,.115,'#ff5a1c',true)
+ K('round',-.025,.144,0,.25,.106,.168,'#95eaff')
+ K('tri',-.14,.122,0,.12,.142,.04,a,false,0,0,.43)
+ for(const x of [-.133,.132]){K('post',x,.055,0,.108,.236,.108,C.ink,false,PI/2);K('post',x,.055,0,.062,.248,.062,C.silver,false,PI/2)}
+}
+const RACERS=[[coupe,C.pink,C.yellow],[wedge,C.lime,C.coral],[bug,C.cyan,C.pink],[sled,C.orange,C.blue]]
+
 // The same arrow stencil appears on the deck fascia and the two outward
 // faces of the rail. Local X follows the racer, including through the banks.
 function arrows(K,side,s,col=C.cyanH){
@@ -411,6 +457,26 @@ function raceDetails(F,S,at,paint){
      put('post',u+dir*.05,p.y,p.z,.034,.033,.034,C.ink,0,0,PI/2)
    }
  }
+ // Loop frame: twin orange rim hoops either side of the ribbon with dark cross-ties, so the loop reads from the launch gates
+ {
+  const cx=X0+LD/2, cy=YB+R, N=28
+  for(const side of [-1,1]){
+   const x=cx+side*.33, pt=(i,r)=>[x,cy-r*cos(i*2*PI/N),Z0+r*sin(i*2*PI/N)]
+   for(let i=0;i<N;i++){
+    const a=pt(i,R+.2),b=pt(i+1,R+.2)
+    if(a[1]<.9||b[1]<.9)continue
+    beam(a,b,.06,C.orangeH)
+    beam(pt(i,R+.25),pt(i+1,R+.25),.03,C.inkL)
+   }
+  }
+  for(let i=0;i<N;i+=2){
+   const a=[cx-.33,cy-(R+.2)*cos(i*2*PI/N),Z0+(R+.2)*sin(i*2*PI/N)]
+   if(a[1]<.9)continue
+   beam(a,[cx+.33,a[1],a[2]],.03,C.inkL)
+   put('box',cx-.33,a[1],a[2],.08,.08,.08,C.amber,0,0,0,true)
+   put('box',cx+.33,a[1],a[2],.08,.08,.08,C.amber,0,0,0,true)
+  }
+ }
  // Borrow the original R2 canvas materials and the approved Dirt Angel cutout from R1.
  // These already exist by the time Skyway builds. Share them, including the pending PNG decode.
  const {rod,face,orb,plate}=paint
@@ -499,6 +565,26 @@ function raceDetails(F,S,at,paint){
   rod([x,1.197,46.26],[x,1.197,46.218],.051,C.ink,.045,C.orangeH)
   rod([x,1.197,46.217],[x,1.197,46.195],.033,C.steel,.031,C.ink)
   rod([x,1.134,46.251],[x+.024*d,1.08,46.23],.026,C.ink,.023,lime)
+ }
+ // Turn the top of the west peg rail into a lit parade for the four castings.
+ // S8/I is 900 mm wide. Leave the lower pick faces and branded cards intact.
+ box(30.523,1.006,47.779,.333,.06,2.39,C.inkL)
+ box(30.354,1.017,47.779,.009,.025,2.39,C.amber,0,0,0,true)
+ for(let i=0;i<4;i++){
+   const z=46.91+i*.573,[shape,body,accent]=RACERS[i]
+   box(30.52,1.042,z,.284,.012,.511,'#492971')
+   shape(place(v3(30.52,1.048,z),v3(0,0,-1),UP,.73),body,accent)
+ }
+ // A fitted trophy and halo over the existing Radbug crawler. Keep the
+ // burst inside the width of the gondola and let the launch logo read.
+ box(ix,1.609,46.359,.77,.053,.314,C.inkL)
+ box(ix,1.644,46.359,.746,.017,.312,C.amber,0,0,0,true)
+ puff(place(v3(ix,1.655,46.359),v3(-1,0,0),UP,1.05),paint,2)
+ const halo=t=>[ix+.372*cos(t),1.955+.323*sin(t),46.538]
+ for(let i=0;i<16;i++){
+    const a=i*PI/8
+    beam(halo(a),halo(a+PI/8),.022,C.coral)
+    if(i<10||i>14)put('spire',ix+.399*cos(a),1.955+.36*sin(a),46.538,.032,.084,.032,i%2?C.yellow:C.cyanH,0,0,a-PI/2,true)
  }
  // Dirt Angel occupies the northern bay. Twin boxes, a freestanding prototype and a service rail.
  const wz=48.402
@@ -911,6 +997,7 @@ export default function build(){
  }
  hang(at('loop',.5))
  for(const x of [31.8,33.55])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
+ hang(at('climb',.86));hang(at('climb',.96))
  hang(at('ne',.5))
  hang(at('se',.5))
  for(const x of [32.6,30.4,28.9,27.45])hang(nearest(x,43.0,S.south[0],S.south[1]))
@@ -926,6 +1013,16 @@ export default function build(){
   // Crisp bright-orange cantilever knee-brace accent echoing 09.png's right-side coaster brackets (y >= 2.25 m, over S8/W)
   beam([35.28,armY-.46,q.p.z],[34.78,armY-.04,q.p.z],.028,C.orangeH)
   box(34.8,armY-.032,q.p.z,.58,.038,.125,C.orangeH)
+ }
+
+ // maintenance access: a cage-free service ladder up the rear of the east pylon at z 50.24, landing on the cantilever arm, with a hatch plate and lamp
+ {
+  const q=F[nearest(34.8,50.0,S.east[0],S.east[1])],top=q.p.y-.125
+  for(const x of [35.2,35.34])box(x,top/2,50.24,.03,top,.03,C.steel)
+  for(let y=.3;y<top-.1;y+=.26)box(35.27,y,50.24,.16,.026,.026,C.silver)
+  box(35.2,top+.012,50.1,.3,.026,.4,C.orangeH,0,0,0,true)
+  box(35.27,top+.5,50.24,.3,.07,.07,C.yellow,0,0,0,true)
+  box(35.2,.085,50.24,.3,.005,.3,C.shadowD)
  }
  // entrance sign hung above the gantry, readable from the corridor and from the room
  for(const x of [32.0,34.0]){

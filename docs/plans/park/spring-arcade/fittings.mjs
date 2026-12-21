@@ -2211,6 +2211,7 @@ function choir(){
  // Alternating dark-light-dark N15 prism cadence (adjacent pipe ΔL* 49.1–71.2)
  // keeps chimes crisp against both the dark geode vault and A3 Cloud Room canopy.
  const notes=['#3b2078','#78e8f8','#1c3c7a','#ffea94','#521b5e','#7ef5dc','#751b42','#f09ef2']
+ const gems=['#3f6bff','#ffc21a','#18b9a6','#a05cff','#ff4f8b','#ff8a1f','#2fd17a','#e83a3a'], crystals=[]
  const count=40, cavity='#140a29', bezel='#24153d', spine='#23163b'
  const brassRail='#ebae3d', brassCap='#f2bc4e', brassHi='#ffe28a'
  const pt=(rx,rz,t,y)=>[-31+rx*cos(t),y,44+rz*sin(t)]
@@ -2292,8 +2293,7 @@ function choir(){
  for(let i=0;i<count;i++){
     const [x,y,z]=pos(i), [nxp,nyp,nzp]=pos(i+1), t=tau*i/count
     const ang=Math.atan2(5.28*cos(t),-3.59*sin(t)), even=i%2===0
-    const len=.65+.56*(1+cos(4*t+.34)), c=notes[i%notes.length]
-    const c2=even?mix(c,'#160a2c',.22):mix(c,'#ffffff',.18)
+    const len=.95+.41*(1+cos(4*t+.34))
     // Arched suspension rail: dark obsidian structural spine + dual brushed-brass track bars + specular lip.
     beam([x,y+.04,z],[nxp,nyp+.04,nzp],.078,spine)
     for(const k of [-1,1]){
@@ -2313,18 +2313,67 @@ function choir(){
     put('flute',x,y-.140,z,.192,.065,.192,brassCap)
     put('post',x,y-.172,z,.196,.018,.196,'#ffe394',0,0,0,true)
     put('post',x,y-.215,z,.174,.076,.174,bezel)
-    // Upper internal gleam ring separating dark bezel from crystal shaft.
-    put('post',x,y-.262,z,.158,.024,.158,even?'#ffe8a8':'#e6a83c',0,0,0,even)
-    // Interlocking 45-degree faceted crystal prism body + inward-facing luminous specular ridge.
-    const topBody=y-.270, botBody=y-len+.020, bodyH=topBody-botBody, midBody=(topBody+botBody)/2
-    box(x,midBody,z,.218,bodyH,.218,c,0,ang)
-    box(x,midBody,z,.212,bodyH-.008,.212,c2,0,ang+Math.PI/4)
-    const rx=-cos(t), rz=-sin(t)
-    beam([x+rx*.144,topBody-.02,z+rz*.144],[x+rx*.144,botBody+.02,z+rz*.144],even?.017:.013,even?ivory:'#ffffff',true)
-    // Lower warm internal gleam ring + crisp tapered crystal point (alternating bright/dark for N15 contrast).
-    put('post',x,botBody-.012,z,.158,.032,.158,even?'#ffe8a8':'#e8a83c',0,0,0,true)
-    put('spire',x,botBody-.155,z,.152,.265,.152,even?ivory:bezel,Math.PI,ang,0,even)
+    // One faceted hexagonal crystal per chime (instanced below): saturated hue, pointed lower facet.
+    const top=y-.25, h=len-.25-.1*0, r=.1+.05*(h-.7)/.82
+    crystals.push([x,top-h,-z,r,h,-ang+Math.PI/6,mix(gems[i%gems.length],i%2?'#1a0c33':'#ffffff',i%2?.16:.05)])
  }
+ // Shared hexagonal crystal geometry: tip (0), lower bevel, six-sided shaft, top bevel, flat cap; flat shading
+ // plus per-facet vertex tones give each prism six readable faces for 34 triangles.
+ const ring=(y,r)=>Array.from({length:6},(_,k)=>[r*cos(tau*k/6),y,r*sin(tau*k/6)])
+ const levels=[[0,0],[.2,1],[.88,1],[1,.62]], pos3=[], col3=[]
+ const tone=(k,lift)=>{const v=Math.min(1.2,Math.max(.4,.66+.4*cos(tau*(k+.5)/6-.9)+lift));return [v,v,v]}
+ const tri=(p,q,w,t)=>{for(const v of [p,q,w]){pos3.push(...v);col3.push(...t)}}
+ const rg=levels.map(([y,r])=>r?ring(y,r):null)
+ for(let k=0;k<6;k++){
+    const k1=(k+1)%6
+    tri([0,0,0],rg[1][k1],rg[1][k],tone(k,-.16))
+    for(const [p,q] of [[1,2],[2,3]]){
+       const a=rg[p][k],b=rg[p][k1],c=rg[q][k],d=rg[q][k1], t=tone(k,q===3?.2:0)
+       tri(a,b,c,t);tri(b,d,c,t)
+    }
+    tri([0,1,0],rg[3][k],rg[3][k1],[1.2,1.2,1.2])
+ }
+ const cg=new THREE.BufferGeometry()
+ cg.setAttribute('position',new THREE.Float32BufferAttribute(pos3,3))
+ cg.setAttribute('color',new THREE.Float32BufferAttribute(col3,3))
+ cg.computeVertexNormals()
+ const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.35,metalness:.08,emissive:'#1c1c2a',side:THREE.DoubleSide}),crystals.length)
+ const o=new THREE.Object3D()
+ crystals.forEach(([x,y,z,r,h,ry,c],i)=>{
+    o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(r,h,r);o.updateMatrix()
+    cm.setMatrixAt(i,o.matrix);cm.setColorAt(i,new THREE.Color(c))
+ })
+ // Local hero and collectibles on the A2/I lock-table (top y 13.6, x -31.2..-30.3, z 44.74..47.74): the aisle stays clear.
+ {
+    const X=-30.75, Y=13.6, Z=46.2
+    // Chime Keeper: bell-bodied teal figure, three amber crystal horns, lit pearl eyes, brass mallet. Original alien, no animal.
+    put('box',X,Y+.03,Z,.62,.06,.62,'#2b1850')
+    put('box',X,Y+.075,Z,.5,.03,.5,'#f2b744',0,.4)
+    put('flute',X,Y+.36,Z,.52,.62,.52,'#19b4a3',Math.PI)
+    put('flute',X,Y+.17,Z,.6,.14,.6,'#ff8a1f',Math.PI)
+    put('stone',X,Y+.78,Z,.3,.26,.3,'#58e0cf',0,.3,0)
+    for(const s of [-1,1]){
+       put('seed',X+.1,Y+.8,Z+s*.095,.05,.07,.05,'#fff7d1',0,0,0,true)
+       put('spire',X-.02,Y+1.0,Z+s*.14,.07,.3,.07,'#ffc21a',0,0,s*.35,true)
+       beam([X,Y+.46,Z+s*.26],[X+.22,Y+.5,Z+s*.34],.045,'#0f8f85')
+    }
+    put('spire',X-.02,Y+1.06,Z,.08,.42,.08,'#ff4f8b',0,0,0,true)
+    beam([X+.22,Y+.28,Z+.34],[X+.22,Y+.72,Z+.34],.03,'#f2b744')
+    put('stone',X+.22,Y+.76,Z+.34,.09,.09,.09,'#a05cff',0,0,0,true)
+    // Eight collectible-scale figures, each its own silhouette, vivid hues, on gold coin bases.
+    const row=[
+       ['spire','#3f6bff',.14,.34],['flute','#ff4f8b',.17,.3],['stone','#2fd17a',.2,.24],['half','#ffc21a',.22,.2],
+       ['spire','#a05cff',.13,.4],['flute','#ff8a1f',.18,.34],['stone','#18b9a6',.19,.26],['half','#e83a3a',.23,.22],
+    ]
+    row.forEach(([k,c,w,h],j)=>{
+       const z=j<4?44.98+.22*j:47.0+.22*(j-4), x=j%2?-30.95:-30.55
+       put('post',x,Y+.015,z,.1,.03,.1,'#f2b744')
+       put(k,x,Y+.03+(k==='spire'||k==='flute'?h/2:k==='half'?0:h*.5),z,w*.55,h,w*.55,c,0,j,0)
+       put('seed',x,Y+.03+h*(k==='half'?.62:.82),z,.022,.022,.022,'#fff7d1',0,0,0,true)
+    })
+ }
+ cm.name='crystals';cm.frustumCulled=false
+ ctx.group('details2').add(cm)
 }
 
 // Two slim lights frame the street of folded houses. The gap between

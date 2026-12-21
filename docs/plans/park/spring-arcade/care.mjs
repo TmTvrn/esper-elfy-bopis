@@ -145,11 +145,11 @@ export function washstand([x,z,w,d],y,l){
        [.91,.156,.91,.148,'#54331b']
      ])face(c,glass(t,r,D),glass(u,r,D),glass(u,R,E),glass(t,R,E))
      // Graduated mirror glass tint from sky-aqua top to deep slate-teal bottom.
-     const gc=i>=2&&i<10?'#6a95a6':i<12?'#5a8395':i<20?'#486b7e':'#517588'
+     const gc=i>=2&&i<10?'#7ea8b6':i<12?'#6f98a8':i<20?'#5f8497':'#688ea0'
      face(gc,glass(t,.912,.148),glass(u,.912,.148),glass(0,0,.148))
    }
    // Two crisp diagonal specular bevel streaks across each mirror.
-   face('#98bdc9',...[1.6,3.8,13.6,15.8].map(i=>glass(i*tau/24,.902,.151)))
+   face('#a9ccd6',...[2.4,3.8,14.4,15.8].map(i=>glass(i*tau/24,.902,.151)))
    face('#c7e3ea',...[4.3,5.1,16.3,17.1].map(i=>glass(i*tau/24,.902,.151)))
    // Twelve subtle brass porthole rivets around each stepped bezel.
    for(let i=0;i<12;i++){

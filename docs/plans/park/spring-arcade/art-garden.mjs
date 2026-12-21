@@ -111,8 +111,10 @@ function scrollPlant(x,y,z,s,c1,c2,beads=true,turn=0){
 // paired with one unlit emissive batch for the faceted golden-amber inner seed cores.
 function orchard(){
  const {beam,put,box}=ctx,positions=[],colors=[],glowPos=[],glowCol=[]
+ let hueShift=0,satShift=0
  function pushFace(arrP,arrC,a,b,c,tint){
    const col=new T.Color(tint)
+   if(hueShift)col.offsetHSL(hueShift,satShift,0)
    for(const [x,y,z] of [a,b,c]){
      arrP.push(x,y,-z)
      arrC.push(col.r,col.g,col.b)
@@ -123,10 +125,10 @@ function orchard(){
 
  // Deep emerald-to-olive-to-sunlit-sage 4-stop palettes: [base, shade, lit, ridge].
  const greens=[
-   ['#133d2e','#1e5741','#327756','#579f64'],
-   ['#1b4e3c','#2c6f52','#498f59','#78b863'],
-   ['#2d643d','#468947','#71af51','#9ed161'],
-   ['#143a3a','#225855','#35786c','#5aa083']
+   ['#1f6a45','#2f8a57','#52ad66','#8cd37a'],
+   ['#2a7a4a','#3f9a58','#68be66','#a6e27a'],
+   ['#3f8a3f','#5fa84a','#8acb5a','#c1ec78'],
+   ['#1f6760','#2f8878','#4fae8a','#86d4a4']
  ]
  // Sculpted midrib-ridged alien leaf blade: raised central spine keel arches over bevelled margins
  // with 4-tone color graduation from dark bough base to sunlit olive-sage ridge.
@@ -150,9 +152,9 @@ function orchard(){
    for(let n=0;n<3;n++){
      const u=x+side*(n-1)*.71,h=17.62-n*.36,v=z+.42*(n-1)
      beam([x,17.32,z],[u,h,v],.074,DKGREEN)
-     for(let k=0;k<7;k++){
+     for(let k=0;k<5;k++){
        const m=100*j+10*n+k+side
-       leaf(u,h,v,k*tau/7+j*.71+n,1.15+rnd(m)*.80,.30+.82*rnd(m+32),[0,1,3,2,1,0,3][(k+j+n)%7])
+       leaf(u,h,v,k*tau/5+j*.71+n,1.3+rnd(m)*.75,.30+.82*rnd(m+32),[0,2,3,1,2][(k+j+n)%5])
      }
    }
    // Upper skylight-framing leaf sprays arching cleanly along the skylight flanks while leaving
@@ -210,18 +212,20 @@ function orchard(){
    beam(t0,t1,.018,'#607638');beam(t1,t2,.015,'#728940');beam(t2,t3,.012,'#859a4a')
  }
 
- // Eight hero split-rind lantern fruits: thick faceted amber/peach/coral split husks with dark
- // cupped inner walls framing the glowing faceted golden seed core. Lowest petal base >= 15.14 m.
- for(const [x,y,z,s,angle] of [
-   [33.83,15.98,45.95,.78,0],[32.28,16.14,44.65,.43,.12],
-   [28.22,16.05,45.18,.55,-.53],[32.53,15.97,42.27,.54,.06],
-   [28.52,15.8,42.43,.46,-.42],[31.83,15.72,39.7,.43,-.1],
-   [28.7,16.12,39.5,.55,-.6],[30.31,15.41,37.8,.39,-.32]
+ // Seven hero split-rind lantern fruits. Each is its own design: a different size, tilt and husk hue (peach, coral,
+ // terracotta, ochre) hanging on its own vine, framing the glowing faceted seed. All are raised to y >= 16.0 so none crosses the
+ // Ravine Club sign (x 34.7, y 14.5-15.6), the shelf sprouts or the aisle sightline down to the far wall.
+ for(const [x,y,z,s,angle,hue,sat] of [
+   [33.20,16.80,46.30,.60,0,0,0],[32.00,16.45,43.90,.44,.3,.035,.05],
+   [27.95,16.50,46.20,.56,-.5,-.012,0],[32.70,16.55,41.10,.44,.1,-.02,.04],
+   [28.20,16.40,43.30,.44,-.4,.05,.06],[28.85,16.60,39.70,.40,-.6,.02,0],
+   [32.55,16.55,38.60,.38,.5,-.03,.03]
  ]){
+   hueShift=hue;satShift=sat
    const join=[x+(x>30?.16:-.16),y+s+.28,z-.12]
    const bough=[x>30?32.68:27.52,17.39,z-.14]
    calyxAndTendril(x,y,z,s,angle,join,bough)
-   seedCore(x,y,z,s,angle)
+   seedCore(x,y,z,s*1.12,angle)
    const crown=[x,y+s*.82,z]
    for(let k=0;k<3;k++){
      const a=angle+tau*k/3
@@ -231,12 +235,12 @@ function orchard(){
      for(const side of [-1,1]){
        const eTop=point(.54,.54,.78*side),eMid=point(.84,.12,.72*side),eLow=point(.66,-.44,.50*side)
        // Outer sunlit coral/peach/terracotta facets
-       face(crown,shoulder,eTop,side>0?'#ffa360':'#e66c33')
-       face(shoulder,spine,eTop,side>0?'#ff924f':'#d95c29')
-       face(eTop,spine,eMid,side>0?'#f67b3c':'#cc4f24')
-       face(spine,tip,eMid,side>0?'#dc5929':'#f48342')
-       face(eMid,tip,eLow,side>0?'#ba441d':'#d85a2a')
-       face(tip,eLow,base,side>0?'#9e3718':'#be4820')
+       face(crown,shoulder,eTop,side>0?'#ffb070':'#ee7a3c')
+       face(shoulder,spine,eTop,side>0?'#ff9c58':'#e2662f')
+       face(eTop,spine,eMid,side>0?'#fa8444':'#d65a2a')
+       face(spine,tip,eMid,side>0?'#e86432':'#f78e4a')
+       face(eMid,tip,eLow,side>0?'#c64d22':'#e06431')
+       face(tip,eLow,base,side>0?'#a93e1c':'#c9501f')
        // Recessed warm mahogany inner husk cavity + golden rim catchlight
        face(crown,eTop,innerMid,side>0?'#8d3319':'#6f2512')
        face(innerMid,eTop,eMid,'#a23e1e')
@@ -246,13 +250,12 @@ function orchard(){
      }
    }
  }
+ hueShift=0;satShift=0
 
- // Six closed faceted ribbed lantern buds hanging along the outer canopy boughs (all y >= 16.0 m,
- // >= 1.38 m clear of Wave 2 skylight-anchored lanterns and completely clear of Ravine Club).
+ // Five closed faceted ribbed lantern buds, small and set well down the aisle so they read as depth and rhythm (y >= 16.8 m).
  for(const [x,y,z,s,angle] of [
-   [31.95,16.75,45.55,.30,.2],[32.85,16.35,43.45,.32,-.15],
-   [27.55,16.55,45.85,.34,.4],[28.85,16.45,43.75,.28,-.3],
-   [31.55,16.25,40.95,.27,.1],[28.95,16.30,40.85,.28,-.25]
+   [31.20,16.95,41.90,.30,.2],[29.00,16.85,44.60,.30,.4],
+   [27.60,17.00,41.50,.28,-.3],[32.00,16.95,39.30,.26,.1],[29.40,16.90,38.60,.26,-.2]
  ]){
    const stem=[x,y+s*.88,z],bough=[x>30?32.45:27.65,17.45,z-.12]
    beam(stem,bough,.028,'#8f4a22')
@@ -263,11 +266,26 @@ function orchard(){
    const cols=['#f78d4e','#e46b31','#cb5224','#b3411b','#d85e2a','#f07c3d']
    for(let k=0;k<6;k++){
      const t0=k*tau/6,t1=(k+1)*tau/6
-     const u0=pt(.42,.36,t0),u1=pt(.42,.36,t1)
-     const m0=pt(.56,-.12,t0),m1=pt(.56,-.12,t1)
+     const u0=pt(.36,.40,t0),u1=pt(.36,.40,t1)
+     const m0=pt(.52,-.02,t0),m1=pt(.52,-.02,t1)
+     const l0=pt(.34,-.52,t0+.26),l1=pt(.34,-.52,t1+.26)
      face(top,u0,u1,cols[k])
      face(u0,m0,m1,cols[(k+1)%6]);face(u0,m1,u1,cols[k])
-     face(m0,bot,m1,cols[(k+2)%6])
+     face(m0,l0,m1,cols[(k+2)%6]);face(m1,l0,l1,cols[(k+3)%6])
+     face(l0,bot,l1,cols[(k+4)%6])
+   }
+ }
+
+ // Potted sprout toys along the upper stone shelves (the creature-toy row from the reference): each pot and sprout pair
+ // has its own pot hue, stalk colour and bead colours, spaced clear of the two hanging planters.
+ {
+   const potC=['#c8643a','#e0894a','#b5503a','#d9a04a'],stalk=['#6abac9','#edb432','#ea6fa0','#8fb23a','#ff8a3c','#b58cf0']
+   let n=0
+   for(const [z0,z1] of [[37.9,40.7],[46.4,49.3]])for(let z=z0+.25;z<z1-.1;z+=.42,n++){
+     if(Math.abs(z-39.9)<.3||Math.abs(z-47.8)<.3)continue
+     const yy=FY+3.0
+     box(34.84,yy+.075,z,.26,.15,.26,potC[n%4]);box(34.84,yy+.155,z,.30,.03,.30,'#6a3a24')
+     sprout(34.84,yy+.17,z,.30+.06*rnd(n+4),stalk[n%6],n%3!==2)
    }
  }
 
@@ -447,7 +465,7 @@ function orchard(){
  }
 
  // --- Narrow botanical display ledges in front of the east stone courses ---
- for(const z of [40.13,42.17,46.61]){
+ for(const z of [40.13,46.61]){   // the z 42.17 ledge stood directly in front of the Ravine Club sign, so it is gone
    box(34.46,FY+2.22,z,.48,.073,1.68,'#efca96')
    box(34.44,FY+2.256,z,.50,.016,1.70,'#fae0b6')
    box(34.48,FY+2.174,z,.42,.024,1.64,'#9e704b')
@@ -530,7 +548,7 @@ export default function build(){
      blk(34.96,Y+yy-.12,cz,.34,.09,.10,'#cdb58e')
      blk(35.04,Y+yy-.20,cz,.20,.08,.09,'#ab8e68')
    }
-   for(let z=z0+.25;z<z1-.1;z+=.42){
+   if(t===0)for(let z=z0+.25;z<z1-.1;z+=.42){   // the upper shelf carries potted sprout toys instead (orchard())
      const j=Math.floor(z*3)
      blk(34.85,Y+yy+.1,z,.3,.26+.08*rnd(j),.3,j%3?LEAF:DKGREEN)
      put('tri',34.7,Y+yy+.24,z,.14,.12,.3,COPPER,0,0,0)
@@ -628,14 +646,12 @@ export default function build(){
      put('seed',x,y+s*1.02,z,s*.14,s*.16,s*.14,BRASS)
      put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
      put('post',x,y+s*.52,z,s*.58,s*.09,s*.58,BRASS)
-     put('stone',x,y-s*.24,z,s*.62,s*1.12,s*.62,'#ffae2a',0,i,0,true)
-     put('seed',x,y-s*.20,z,s*.42,s*.82,s*.42,'#fff08c',0,0,0,true)
-     for(let k=0;k<4;k++){
-       const a=i+k*tau/4,dx=cos(a),dz=sin(a)
-       put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,k%2?'#df6b35':'#c25326',0,a,.27)
-       beam([x+dx*s*.42,y+s*.52,z+dz*s*.42],[x+dx*s*.78,y-s*.48,z+dz*s*.78],.018,'#8c4220')
-       put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,'#ffe16b',0,0,0,true)
-     }
+     // A glowing amber faceted lamp in a brass cage: reads as a lantern, distinct from the husked pods.
+     put('stone',x,y-s*.24,z,s*.84,s*1.3,s*.84,'#ffae2a',0,i,0,true)
+     put('seed',x,y-s*.20,z,s*.58,s*.98,s*.58,'#fff08c',0,0,0,true)
+     put('post',x,y-s*.92,z,s*.36,s*.07,s*.36,BRASS)
+     put('seed',x,y-s*1.0,z,s*.1,s*.14,s*.1,BRASS)
+     for(let k=0;k<4;k++){const a=i+k*tau/4+.4;beam([x+cos(a)*s*.30,y+s*.5,z+sin(a)*s*.30],[x+cos(a)*s*.4,y-s*.88,z+sin(a)*s*.4],.012,BRASS)}
    })
  }
  // --- Terrace stage and display islands in the north bay (z 49–52): Drifting Terrace garden, Pod Guard, Rootlight.
@@ -657,16 +673,16 @@ export default function build(){
  }
  // Pod Guard (054): the armoured eye with a red crest and a spring arm tossing a seed, on seed duty before three clay pots.
  {
-   const px=31.7,pz=50.5
+   const px=32.95,pz=50.5
    blk(px,Y,pz,1.6,.5,1.0,STONE[2]);box(px,Y+.52,pz,1.64,.05,1.04,BRASS)
    put('round',px-.35,Y+1.0,pz,.5,.45,.45,'#a86a2f');put('seed',px-.35,Y+1.0,pz-.32,.26,.26,.1,'#f4c542');put('seed',px-.35,Y+1.0,pz-.4,.12,.12,.06,'#241a1a')
-   put('tri',px-.5,Y+1.5,pz,.9,.75,.12,'#c92a3d',0,0,-.25)
+   put('tri',px-.5,Y+1.5,pz,1.1,.9,.14,'#d0283c',0,0,-.25)
    for(const [dx,h] of [[.15,.3],[.45,.3],[.75,.3]])put('flute',px+dx,Y+.52+h/2,pz-.15,.14,h,.14,'#b5603a')
    tube([[px-.05,Y+.85,pz],[px+.15,Y+1.0,pz-.1],[px+.3,Y+1.15,pz-.2]],.03,BRASS,false,true);put('seed',px+.35,Y+1.2,pz-.22,.09,.09,.09,'#a02d5a')
  }
  // Rootlight (056): a tall leaf-shaped glass case, soil line, glowing magenta flower above and amber roots below.
  {
-   const rx=34.0,rz=50.5
+   const rx=34.55,rz=50.5
    blk(rx,Y,rz,1.1,.6,.8,STONE[1]);box(rx,Y+.62,rz,1.14,.05,.84,BRASS);put('post',rx,Y+.69,rz,.22,.12,.22,BRASS)
    put('round',rx,Y+1.9,rz,.62,1.2,.38,'#2f6c4f');put('round',rx,Y+1.9,rz-.12,.5,1.08,.3,'#101a1a')
    put('seed',rx,Y+1.35,rz-.2,.34,.3,.1,'#4a3020');put('seed',rx,Y+2.3,rz-.2,.32,.3,.08,'#e23c9a',0,0,0,true)
@@ -686,7 +702,7 @@ export default function build(){
      [30.36,42.94,.17,.17],[31.14,42.94,.17,.17],
      // Atrium furniture & display plinths
      [33.15,36.9,1.12,.96],[34.75,37.0,.56,.56],
-     [28.15,50.7,1.56,.95],[31.7,50.5,.96,.66],[34.0,50.5,.72,.56],
+     [28.15,50.7,1.56,.95],[32.95,50.5,.96,.66],[34.55,50.5,.72,.56],
      // East shelf base contact AO run
      [34.48,39.5,.28,1.2],[34.48,41.5,.28,1.2],[34.48,43.5,.28,1.2],[34.48,45.5,.28,1.2],[34.48,47.5,.28,1.2]
    ]

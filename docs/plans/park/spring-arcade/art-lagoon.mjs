@@ -185,6 +185,17 @@ export default function build(){
  for(const [x,y,z,h,tx] of [[-34.25,2.95,44.32,.22,.08],[-32.25,2.92,44.98,.20,.05],[-29.25,2.96,45.12,.21,-.06],[-27.95,3.06,44.68,.24,-.09]])
    crystal(x,y-.06,z,h,tx,-.06,['#dca0ff','#ffffff','#7d3bb3'])
 
+ // Extra colour: wall-grown aqua, rose and citrine sprays, and hanging stalactite crystals along the arch lip (all above 1.9 m, clear of the sightline).
+ const AQUA=['#4fe3d6','#e8fffb','#127c86'], ROSE=['#ff7fb0','#ffe0ee','#a02f66'], CITRINE=['#ffcf4d','#fff3b8','#b57812'], LILAC=['#c36bff','#f8d9ff','#5e2391']
+ for(const [x,y,z,h,tx,pal] of [[-35.12,2.15,44.35,.46,.20,AQUA],[-35.12,2.0,44.62,.34,.16,ROSE],[-35.1,2.32,44.1,.30,.14,CITRINE],[-35.1,1.95,43.95,.26,.14,LILAC],
+   [-26.2,2.05,44.1,.44,-.2,ROSE],[-26.2,1.9,44.34,.32,-.16,AQUA],[-26.2,2.22,43.86,.28,-.14,CITRINE]])
+   crystal(x,y,z,h,tx,0,pal)
+ arch.slice(4,19).forEach(([x,y,z],i)=>{
+   if(i%2)return
+   const pal=[LILAC,AQUA,ROSE,CITRINE][i/2%4|0]
+   crystal(x,y-.015,z+.1,-(.2+.12*((i*7)%3)/2),.03*sin(i),0,pal)
+ })
+
  // West-wall cutaway. A narrow relief above Splash Targets with layered mountain headlands,
  // waterfront boardwalk balustrade, stilt cabanas, sky clouds and closer fruiting palm trees.
  const wall=-35.31
@@ -287,6 +298,8 @@ export default function build(){
  for(const [i,[x,z,r]] of [[-31.47,42.18,.094],[-31.17,42.39,.142],[-30.72,42.69,.155],[-30.25,42.99,.14],[-29.94,43.31,.083]].entries()){
    shadowDisc(x+.016,z+.016,r*1.12,r*1.12,F+.0026,'#0b3f4e',14)
    ripple(x,F+.008,z,r*1.7,.021,'#78ebea',i*.31)
+   ripple(x,F+.009,z,r*2.45,.018,'#5ee0ff',i*.31+.9)
+   ripple(x,F+.0095,z,r*3.2,.013,i%2?'#ff9ad0':'#b69cff',i*.31+1.7)
    put('post',x,F+.006,z,r*2.04,.012,r*2.04,'#dfd3b2')
    put('post',x,F+.0125,z,r*1.90,.005,r*1.90,'#fff4d8')
    put('post',x,F+.0155,z,r*1.65,.002,r*1.65,'#fff9e8',0,0,0,true)
@@ -542,9 +555,13 @@ export default function build(){
  })
  // petal boat: beveled chine hull, cream gunwale & cup, two-panel cambered main sail + foresail jib, boom spar, lantern,
  // plus swept bow-wave & directional V-wake (N06b preserved). h = heading
- const boat=(x,y,z,h,c,sail,lantern=true)=>{
+ const boat=(x,y,z,h,c,sail,lantern=true,kind='sloop')=>{
    const fx=cos(h), fz=sin(h), px=-fz, pz=fx
    const pt3=(f,s,yy)=>[x+f*fx+s*px, y+yy, z+f*fz+s*pz]
+   // kind: sloop (two-panel sail + jib), cat (twin hulls, wing sail), shell (clam-fan sail), junk (battened lug sail), schooner (two small masts), pod (wide drum hull, lantern mast)
+   const HL=kind==='cat'?[[-.07,'#7ce9cf',.8,.5],[.07,PINK,.8,.5]]:kind==='pod'?[[0,c,.8,1.35]]:kind==='junk'?[[0,c,1.05,1.1]]:[[0,c,1,1]]
+   for(const [lat,c,fs,ws] of HL){
+   const pt3=(f,s,yy)=>[x+f*fs*fx+(s*ws+lat)*px, y+yy, z+f*fs*fz+(s*ws+lat)*pz]
    // Faceted beveled low-poly hull chine with crisp sunlit upper sheer, shaded lower chine, cream gunwale & dark keel shadow
    const bowTop=pt3(.132,0,.048), bowWat=pt3(.112,0,.014)
    const stnTopL=pt3(-.104,-.038,.042), stnTopR=pt3(-.104,.038,.042)
@@ -564,9 +581,12 @@ export default function build(){
      quad(midTop,stnTop,gunInS,gunInM,'#fff4dc',.96)
    }
    quad(stnTopL,stnTopR,stnWatR,stnWatL,c,.72)                                      // bevelled transom stern
+   }
    put('round',x,y+.034,z,.14,.028,.062,'#fff0d8',0,h,0)                            // inner cream petal cup
+   const mastBase=(f,yy=.034)=>pt3(f,0,yy)
+   if(kind==='sloop'){
    // Two-panel cambered main sail + triangular foresail jib with sunlit/shaded facet contrast, boom spar & masthead pennant
-   const mastTop=pt3(.005,0,.252), boomFwd=pt3(.005,0,.064), boomAft=pt3(-.096,0,.060)
+   const mastTop=pt3(.005,0,kind==='pod'?.2:.252), boomFwd=pt3(.005,0,.064), boomAft=pt3(-.096,0,.060)
    const belly=pt3(-.044,.024,.138), jibFoot=pt3(.110,0,.056), jibMid=pt3(.048,-.014,.118)
    face(mastTop,boomFwd,belly,sail,1.16)                                            // sunlit luff facet of main sail
    face(mastTop,belly,boomAft,sail,.84)                                             // shaded leech facet of main sail
@@ -576,8 +596,46 @@ export default function build(){
    face(mastTop,pt3(.005,0,.232),pt3(-.052,.010,.242),c,1.18)                       // tiny fluttering masthead pennant
    beam(pt3(.005,0,.034),mastTop,.0055,INDIGO)                                      // mast
    beam(boomFwd,boomAft,.0045,'#5e3b5c')                                            // horizontal boom spar
+   }
+   if(kind==='pod'){                                   // drum hull: ring of port lamps and a striped awning instead of a main sail
+     for(let i=0;i<6;i++){const a=i*tau/6;put('seed',x+fx*.07*cos(a)+px*.08*sin(a),y+.055,z+fz*.07*cos(a)+pz*.08*sin(a),.026,.026,.026,i%2?AMBER:MINT,0,0,0,true)}
+     const top=pt3(.005,0,.205)
+     for(let i=0;i<6;i++){const a0=i*tau/6,a1=(i+1)*tau/6
+       face(top,pt3(.005+.1*cos(a0),.11*sin(a0),.1),pt3(.005+.1*cos(a1),.11*sin(a1),.1),['#ff6096','#ffe278','#7ce9cf'][i%3],1+.1*(i%2))}
+   }
+   if(kind==='junk'){                                  // battened lug sail: three stacked coloured panels
+     const mt=pt3(.005,0,.27)
+     beam(pt3(.0,0,.034),mt,.006,INDIGO)
+     for(let k=0;k<3;k++){const y0=.07+k*.065,y1=y0+.062,w0=.092-k*.018,w1=.092-(k+1)*.018
+       quad(pt3(.0,.004,y0),pt3(-.095*w0/.092,.004,y0),pt3(-.095*w1/.092,.004,y1),pt3(.0,.004,y1),['#ff5266','#ffe278','#7ce9cf'][k],1.05)
+       beam(pt3(-.095*w1/.092,.004,y1),pt3(.0,.004,y1),.004,'#5e3b5c')}
+   }
+   if(kind==='cat'){                                   // wing sail on a short crossbar, plus two pennant streamers
+     beam(pt3(.02,-.07,.05),pt3(.02,.07,.05),.007,'#5e3b5c')
+     const wt=pt3(.0,0,.24)
+     face(wt,pt3(.04,0,.06),pt3(-.1,0,.06),sail,1.12)
+     face(wt,pt3(-.1,0,.06),pt3(-.02,.012,.14),'#fff6e3',.9)
+     beam(pt3(.0,0,.05),wt,.005,INDIGO)
+     for(const s2 of [-1,1])face(pt3(.02,s2*.07,.05),pt3(.02,s2*.07,.15),pt3(-.05,s2*.07,.10),s2<0?'#7ce9cf':PINK,1.1)
+   }
+   if(kind==='shell'){                                 // scallop-fan sail: seven rainbow wedges from the mast foot
+     const root=pt3(.0,0,.07)
+     const cols=['#ff5266','#ff9a4d','#ffe278','#8cf0a0','#7ce9cf','#7aa0ff','#c8b3ff']
+     for(let i=0;i<7;i++){const a0=-1.25+i*.36,a1=a0+.36,rr=.17
+       face(root,pt3(.005+rr*.2*sin(a0),rr*sin(a0)*.9,.07+rr*cos(a0)),pt3(.005+rr*.2*sin(a1),rr*sin(a1)*.9,.07+rr*cos(a1)),cols[i],1+.1*(i%2))}
+     beam(mastBase(.0),pt3(.0,0,.07),.006,INDIGO)
+   }
+   if(kind==='schooner'){                              // fore and aft small masts, one tall triangular sail each, mismatched colours
+     for(const [f,hh,sc] of [[.07,.2,sail],[-.055,.16,'#fff6e3']]){
+       const mt=pt3(f,0,hh), bf=pt3(f+.0,0,.062), ba=pt3(f-.075,0,.06)
+       beam(pt3(f,0,.034),mt,.0045,INDIGO)
+       face(mt,bf,pt3(f-.03,.014,.1),sc,1.12);face(mt,pt3(f-.03,.014,.1),ba,sc,.82)
+       face(mt,pt3(f,0,hh-.02),pt3(f+.05,.01,hh-.03),'#ff5266',1.1)
+     }
+   }
    ripple(x,y+.012,z,.146,.01,PEARL,h)
-   put('seed',x+fx*.005,y+.254,z+fz*.005,.030,.030,.030,AMBER,0,0,0,true)           // masthead seed finial
+   if(kind==='sloop')put('seed',x+fx*.005,y+.254,z+fz*.005,.030,.030,.030,AMBER,0,0,0,true)           // masthead seed finial
+   if(kind==='junk')put('seed',x+fx*.005,y+.275,z+fz*.005,.030,.030,.030,CORAL,0,0,0,true)
    if(lantern)put('seed',x-cos(h)*.085,y+.058,z-sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
    // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons (N06b)
    // Shelf WATER pad top is WHI+.006 (glow WHI+.010); Lagoon WATER pad top is WLO+.002 (glow WLO+.010)
@@ -601,10 +659,29 @@ export default function build(){
    }
  }
  boat(-30.85,WHI,43.86,.3,PINK,'#ff5266')                  // shelf: easy reach for the wheelchair side
- boat(-29.45,WHI,43.96,-.4,AMBER,'#ffe278')
- boat(-31.3,WLO,44.9,.7,CORAL,'#fff0d8')
- boat(-29.25,WLO,44.4,-.8,PEACH,PINK)
- boat(-30.7,WLO,44.52,1.9,'#c8b3ff','#fff0d8')
+ boat(-29.45,WHI,43.96,-.4,AMBER,'#ffe278',true,'junk')
+ boat(-31.3,WLO,44.9,.7,CORAL,'#fff0d8',true,'shell')
+ boat(-29.25,WLO,44.4,-.8,PEACH,PINK,true,'cat')
+ boat(-30.7,WLO,44.52,1.9,'#c8b3ff','#fff0d8',true,'schooner')
+ boat(-31.38,WHI,43.9,-2.5,'#7aa0ff','#fff0d8',false,'pod')
+ // Lagoon toys, each its own design: striped lighthouse, pearl-diver bell, buoys, lily pads with gold buds.
+ { const lx=-29.06, lz=44.92
+   put('round',lx,WLO+.012,lz,.14,.05,.14,'#f4e5bc')
+   for(let i=0;i<4;i++)put('post',lx,WLO+.04+i*.04,lz,.085-i*.012,.04,.085-i*.012,i%2?PEARL:'#ff5266')
+   put('post',lx,WLO+.2,lz,.1,.012,.1,'#2b3aa0')
+   put('seed',lx,WLO+.225,lz,.05,.05,.05,AMBER,0,0,0,true)
+   put('dome',lx,WLO+.206,lz,.06,.03,.06,'#ff5266') }
+ { const bx=-31.58, bz=44.7
+   put('round',bx,WLO+.07,bz,.11,.10,.11,'#c8b3ff')
+   put('post',bx,WLO+.02,bz,.14,.02,.14,GOLD)
+   for(const a of [0,2.1,4.2])put('seed',bx+.056*cos(a),WLO+.075,bz+.056*sin(a),.03,.03,.03,MINT,0,0,0,true)
+   put('seed',bx,WLO+.14,bz,.03,.03,.03,CORAL,0,0,0,true) }
+ for(const [x,z,c] of [[-30.45,44.95,CORAL],[-29.62,44.28,AMBER],[-30.38,44.3,'#7aa0ff']]){
+   put('round',x,WLO+.028,z,.07,.07,.07,c); put('post',x,WLO+.03,z,.074,.016,.074,PEARL); put('seed',x,WLO+.075,z,.02,.02,.02,PEARL,0,0,0,true) }
+ for(const [x,z,c,r] of [[-29.9,43.72,'#6cc978',.15],[-30.6,43.98,'#8cf0a0',.12],[-29.25,43.68,'#b3ec8d',.11]]){
+   put('round',x,WHI+.012,z,r,.014,r*.8,c,0,x*3,0); put('seed',x+.01,WHI+.035,z,.035,.05,.035,i_c(x),0,0,0,true) }
+ function i_c(x){return x>-29.5?GOLD:x>-30.2?PINK:'#ffd9e6'}
+
  // a docked basket of spare petals on the shelf, at the near edge
  for(let i=0;i<4;i++)put('round',-29.0+(i%2)*.06,WHI+.012+i*.014,43.8+(i>1?.05:0),.10,.016,.05,[PINK,PEACH,'#c8b3ff',AMBER][i],0,.5+i*.7,0)
 
@@ -617,19 +694,20 @@ export default function build(){
  g.add(new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})))
  const PW=3.3, PD=1.8, PCY=3.6, PCZ=44.3, tilt=-.17               // north edge lower so the face tips toward the Sluice exit
  const ceil=F+4.64
- const yS=PCY+PD/2*Math.sin(-tilt), yN=PCY-PD/2*Math.sin(-tilt)
- const zS=PCZ-PD/2*Math.cos(tilt), zN=PCZ+PD/2*Math.cos(tilt)
- // Sculpted double-stepped architectural skylight bezel frame (pale mint outer lip + recessed inner teal step) and hangers
+ // Hexagonal skylight bezel (flat-top hexagon, pale mint outer lip + recessed teal step), hung from six hangers.
  const fr=(a,b,r,ink)=>beam(a,b,r,ink)
- const c=[[CX-PW/2,yS,zS],[CX+PW/2,yS,zS],[CX+PW/2,yN,zN],[CX-PW/2,yN,zN]]
- const cIn=[[CX-PW/2+.09,yS-.025,zS+.06],[CX+PW/2-.09,yS-.025,zS+.06],[CX+PW/2-.09,yN-.025,zN-.06],[CX-PW/2+.09,yN-.025,zN-.06]]
- for(let i=0;i<4;i++){
-   fr(c[i],c[(i+1)%4],.052,'#dff5ee')
-   fr(cIn[i],cIn[(i+1)%4],.028,'#75beb2')
+ const HEX=[[-PW/2,0],[-PW/4,-PD/2],[PW/4,-PD/2],[PW/2,0],[PW/4,PD/2],[-PW/4,PD/2]]
+ const wp=(u,v,k=1,dy=0,dz=0)=>[CX+u*k,PCY+v*k*Math.sin(tilt)+dy,PCZ+v*k*Math.cos(tilt)+dz]
+ const c=HEX.map(([u,v])=>wp(u,v)), cIn=HEX.map(([u,v])=>wp(u,v,.94,-.025,0))
+ const zS=PCZ-PD/2*Math.cos(tilt), yS=PCY-PD/2*Math.sin(tilt)
+ for(let i=0;i<6;i++){
+   fr(c[i],c[(i+1)%6],.052,'#dff5ee')
+   fr(cIn[i],cIn[(i+1)%6],.028,i%2?'#75beb2':'#ffd36b')
  }
  for(const p of c){
    beam(p,[p[0],ceil,p[2]],.012,'#d8f3ea')
    put('flute',p[0],ceil,p[2],.07,.04,.07,'#bfe9dc')
+   put('seed',p[0],p[1]-.03,p[2],.07,.07,.07,'#ffd36b',0,0,0,true)
  }
  // panel with crisp concentric turquoise & white agate-ripple rings
  const rip=(()=>{
@@ -656,7 +734,10 @@ export default function build(){
    }
    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
  })()
- const panel=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.74,depthWrite:false,side:T.DoubleSide}))
+ const hexGeo=(()=>{const sh=new T.Shape(HEX.map(([u,v])=>new T.Vector2(u,v)));const gg=new T.ShapeGeometry(sh),uv=gg.attributes.uv,ps=gg.attributes.position
+   for(let i=0;i<uv.count;i++)uv.setXY(i,ps.getX(i)/PW+.5,ps.getY(i)/PD+.5)
+   return gg})()
+ const panel=new T.Mesh(hexGeo,new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.74,depthWrite:false,side:T.DoubleSide}))
  panel.position.copy(V(CX,PCY,PCZ));panel.rotation.x=-PI/2+tilt;panel.name='ripplePanel';g.add(panel)
  // plaque hung under the south edge, readable from the Sluice exit
  sign('Little Lagoon',CX,yS-.34,zS-.01,1.5,.3,'#124f55',0,'#d8fbe9')
@@ -691,6 +772,59 @@ export default function build(){
  shaft.rotation.y=PI/4;shaft.scale.set(1.75,1,.95);shaft.position.copy(V(CX,(PCY+WLO)/2-.04,PCZ));shaft.name='lagoonShaft';g.add(shaft)
 
  // =====================================================================================================================
+ // Back-wall display (S7/W top, y 2.04): one hero silhouette (the Pearl Beacon) and eight collectible-scale characters,
+ // plus a high glow ledge on the north wall. All presentation only: they stand on the shelf top (above 2 m) and the ledge (2.9 m).
+ // =====================================================================================================================
+ {
+  const TOP=F+2.04, BZ=51.3
+  const eyes=(x,y,z,r,c=PEARL,pc='#2b1a4a')=>{for(const s of [-1,1]){put('round',x+s*r*.55,y,z-r*.2,r*.7,r*.8,r*.32,c);put('seed',x+s*r*.55,y-r*.03,z-r*.38,r*.34,r*.42,r*.14,pc,0,0,0,true)}}
+  const eye1=(x,y,z,r)=>{put('round',x,y,z,r*1.2,r*1.3,r*.4,PEARL);put('seed',x,y-r*.05,z-r*.2,r*.6,r*.7,r*.18,'#2b1a4a',0,0,0,true)}
+  // HERO: Pearl Beacon. wide scalloped plinth, three telescoping tiers in coral, gold and teal, four swept fins, a big glowing pearl.
+  { const bx=-31.9
+    put('round',bx,TOP+.05,BZ,.95,.12,.95,'#ff6096'); put('round',bx,TOP+.11,BZ,.75,.1,.75,'#ffc83d')
+    for(const [r,h,y,c] of [[.5,.5,.2,'#2fc7cf'],[.38,.5,.62,'#ff7f8f'],[.27,.45,1.04,'#ffc83d'],[.17,.4,1.4,'#8cf0e0']]){
+      put('flute',bx,TOP+y,BZ,r*2,h,r*2,c); put('post',bx,TOP+y+h,BZ,r*2.3,.04,r*2.3,PEARL)}
+    for(let i=0;i<4;i++){const a=i*PI/2+.6
+      put('tri',bx+.34*cos(a),TOP+.6,BZ+.34*sin(a),.28,1.05,.04,i%2?'#c36bff':'#ff9dbb',0,-a+PI/2,0)}
+    put('seed',bx,TOP+1.95,BZ,.5,.56,.5,'#ffffff',0,0,0,true)
+    put('seed',bx,TOP+1.95,BZ,.62,.7,.62,'#bff6ff',0,0,0,true)
+    for(let i=0;i<5;i++){const a=i*tau/5;put('seed',bx+.38*cos(a),TOP+1.95+.1*sin(a*2),BZ+.38*sin(a),.07,.07,.07,[AMBER,CORAL,MINT,PINK,GOLD][i],0,0,0,true)}
+  }
+  // eight collectible characters, each a different silhouette and palette
+  const row=[-34.2,-33.3,-32.3,-29.6,-28.6,-27.8,-27.1]
+  // 1 Bloop: teardrop of stacked cones with antenna bulb
+  { const x=-34.45; put('round',x,TOP+.16,BZ,.34,.30,.30,'#ff2f8e'); put('round',x,TOP+.38,BZ,.24,.22,.22,'#ff5fae'); put('flute',x,TOP+.5,BZ,.12,.2,.12,'#ff9ad0')
+    eye1(x,TOP+.22,BZ-.12,.09); beam([x,TOP+.7,BZ],[x+.05,TOP+.82,BZ],.012,'#7c9434'); put('seed',x+.05,TOP+.85,BZ,.07,.07,.07,GOLD,0,0,0,true) }
+  // 2 Tri-pod: three stacked spheres, arms
+  { const x=-33.75; put('round',x,TOP+.11,BZ,.26,.22,.26,'#ff9a4d'); put('round',x,TOP+.3,BZ,.20,.18,.20,'#ffe278'); put('round',x,TOP+.46,BZ,.14,.14,.14,PEARL)
+    eyes(x,TOP+.31,BZ-.08,.07); for(const s of [-1,1])beam([x+s*.09,TOP+.3,BZ],[x+s*.22,TOP+.45,BZ],.012,'#c26b2a') }
+  // 3 Fan-head: round indigo body, big fan tail of tris
+  { const x=-33.05; put('round',x,TOP+.14,BZ,.30,.26,.28,INDIGO); eyes(x,TOP+.18,BZ-.1,.08,'#bff6ff')
+    for(let i=-3;i<=3;i++)put('tri',x+i*.075,TOP+.36+.06*(3-Math.abs(i))*.4,BZ+.05,.07,.28-Math.abs(i)*.02,.015,['#ff5266','#ff9a4d','#ffe278','#8cf0a0','#7ce9cf','#7aa0ff','#c8b3ff'][i+3],0,0,i*.1) }
+  // 4 Tower: four cubes in rainbow, one eye each
+  { const x=-29.6; for(let i=0;i<4;i++){const w=.26-i*.03; box(x+(i%2?.02:-.02),TOP+.05+i*.2+.08,BZ,w,.2,w,['#ff5266','#ffc83d','#3fd4b4','#7aa0ff'][i]); eye1(x+(i%2?.02:-.02),TOP+.13+i*.2,BZ-w/2-.002,.05)} }
+  // 5 Crescent: arc of seven beads, gold with pink studs
+  { const x=-28.6; for(let i=0;i<7;i++){const a=-1.25+i*.42;put('round',x+.2*sin(a),TOP+.12+.2*(1-cos(a))*1.6,BZ,.1+.04*Math.sin(i*.45*3),.1,.1,i%2?'#ffc83d':'#ff9dbb')}
+    put('round',x,TOP+.07,BZ,.34,.06,.2,'#2b3aa0'); eye1(x,TOP+.2,BZ-.05,.05) }
+  // 6 Mushroom-dome: lilac cap with spots, thin stalk
+  { const x=-27.8; put('flute',x,TOP,BZ,.07,.3,.07,'#f4e5bc'); put('dome',x,TOP+.3,BZ,.38,.2,.38,'#a956cf')
+    for(const [dx,dz] of [[-.1,-.05],[.08,-.08],[.0,.08]])put('seed',x+dx,TOP+.46,BZ+dz,.06,.04,.06,PEARL,0,0,0,true); eyes(x,TOP+.2,BZ-.04,.04,PEARL) }
+  // 7 Lantern-tripod: three legs and a glowing glass body
+  { const x=-27.1; for(const a of [0,2.1,4.2])beam([x+.13*cos(a),TOP,BZ+.13*sin(a)],[x,TOP+.3,BZ],.012,'#5e3b5c')
+    put('seed',x,TOP+.42,BZ,.26,.28,.26,'#8cf0e0',0,0,0,true); put('seed',x,TOP+.42,BZ,.12,.14,.12,AMBER,0,0,0,true); put('round',x,TOP+.58,BZ,.16,.04,.16,CORAL) }
+  // 8 Star-flower: five petals around a face (fills the gap west of the beacon)
+  { const x=-32.95-.0; /* placed east of the beacon at -31.7 */ const fx=-30.75
+    for(let i=0;i<5;i++){const a=i*tau/5+PI/2;put('seed',fx+.17*cos(a),TOP+.26+.17*sin(a),BZ,.15,.15,.06,[CORAL,PEACH,PINK,'#ffd9e6',CORAL][i])}
+    put('round',fx,TOP+.26,BZ-.02,.2,.2,.1,GOLD); eyes(fx,TOP+.28,BZ-.07,.04); put('flute',fx,TOP,BZ+.02,.05,.1,.05,'#3c9e74') }
+  // north-wall glow ledge at 2.9 m (over the shelf run, clear of the Splash target) with seven beads and gems
+  const LY=F+2.95
+  box(-30.95,LY,51.88,7.2,.05,.2,'#2c1e52'); box(-30.95,LY+.03,51.86,7.2,.02,.22,'#ffc83d')
+  for(let i=0;i<9;i++){const x=-34.1+i*.82
+    put('seed',x,LY+.15,51.86,.2,.26,.2,[AMBER,'#ff5fae','#3fd4b4','#a956cf'][i%4],0,0,0,true)
+    put('post',x,LY+.04,51.86,.26,.03,.26,PEARL) }
+ }
+
+ // =====================================================================================================================
  // Night layer (cool and dim; the viewer shows every group named night* only at night)
  // =====================================================================================================================
  const n=group('night0')
@@ -698,7 +832,7 @@ export default function build(){
  glow.rotation.x=-PI/2;glow.position.copy(V(CX,WLO+.01,(LZ0+LZ1)/2+.02));glow.name='lagoonWaterGlow';n.add(glow)
  const glow2=new T.Mesh(new T.PlaneGeometry(W-.38,SZ1-SZ0-.24),glow.material)
  glow2.rotation.x=-PI/2;glow2.position.copy(V(CX,WHI+.01,(SZ0+SZ1)/2+.04));glow2.name='shelfWaterGlow';n.add(glow2)
- const pg=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+ const pg=new T.Mesh(hexGeo,new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
  pg.position.copy(V(CX,PCY-.005,PCZ));pg.rotation.x=-PI/2+tilt;pg.name='ripplePanelGlow';n.add(pg)
  const nPool=new T.Mesh(new T.PlaneGeometry(3.8,2.7),new T.MeshBasicMaterial({map:floorLight,transparent:true,opacity:.45,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3}));nPool.rotation.x=-PI/2;nPool.position.copy(V(CX,F+.018,43.7));n.add(nPool)
  const sp=new T.SpotLight('#7fe8d0',60,8,.75,.6,2);sp.position.copy(V(CX,PCY-.1,PCZ));sp.target.position.copy(V(CX,WLO,PCZ+.2));n.add(sp,sp.target)

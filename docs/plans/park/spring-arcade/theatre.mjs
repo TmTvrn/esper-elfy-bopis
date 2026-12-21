@@ -611,6 +611,61 @@ export function theatre(group) {
   }
   box(ink,doll(2.44,2.75,16),.057,.77,.08,-.52)
   for (let i=-3;i<=3;i++) box(bone,doll(2.44+.054*i,2.75+.089*i,15.94),.05,.05,.045)
+  // PASS 3 (Grin): hanging brass lanterns, toothed fly gears, jester bell horns and a crest fan.
+  // Everything sits north of the z 13.8 valance line, so the bypass sees none of it.
+  for (const s of sides) {
+    // Faceted hanging lantern on a double chain from the side valance rail.
+    const lx = centre + s*3.22, lz = 14.6
+    rod(iron, [lx-.07,7.3,14.4], [lx-.03,6.72,lz], .016, .016, 5)
+    rod(iron, [lx+.07,7.3,14.4], [lx+.03,6.72,lz], .016, .016, 5)
+    rod(gold, [lx,6.72,lz], [lx,6.55,lz], .045, .06, 6)
+    rod(goldWarm, [lx,6.55,lz], [lx,6.34,lz], .06, .27, 6)
+    rod(gilt, [lx,6.34,lz], [lx,5.62,lz], .27, .2, 6)
+    bulb(0xfffbd9, [lx,5.98,lz], .13, .3, .13)
+    for (let k = 0; k < 6; k++) {
+      const a = k*pi/3 + pi/6
+      rod(gold, [lx+.275*Math.cos(a),6.34,lz+.275*Math.sin(a)], [lx+.205*Math.cos(a),5.62,lz+.205*Math.sin(a)], .024, .024, 4)
+    }
+    rod(gold, [lx,5.62,lz], [lx,5.5,lz], .23, .12, 6)
+    bulb(gilt, [lx,5.4,lz], .06, .1, .06)
+    // Brass fly gear bolted on the valance rail, in front of the velvet so it reads from the house:
+    // toothed ring, spokes and hub, with a small meshing pinion.
+    const gx = centre + s*5.55, gy = 6.9, gz = 13.7
+    for (let k = 0; k < 20; k++) {
+      const a = k*pi/10
+      box(gilt, [gx + .6*Math.cos(a), gy + .6*Math.sin(a), gz], .12, .1, .07, a)
+    }
+    ring(amber, [gx,gy,gz], .52, .05)
+    ring(gold, [gx,gy,gz-.05], .52, .02)
+    for (let k = 0; k < 6; k++) {
+      const a = k*pi/3 + .26
+      rod(amber, [gx,gy,gz-.02], [gx + .5*Math.cos(a), gy + .5*Math.sin(a), gz-.02], .035, .03, 5)
+    }
+    bulb(gilt, [gx,gy,gz-.04], .13, .13, .06)
+    bulb(goldWarm, [gx,gy,gz-.09], .05)
+    const px = gx - s*.95, py = 7.05
+    ring(amber, [px,py,gz], .24, .045)
+    for (let k = 0; k < 9; k++) {
+      const a = k*2*pi/9
+      box(gilt, [px + .29*Math.cos(a), py + .29*Math.sin(a), gz], .09, .07, .06, a)
+    }
+    bulb(gilt, [px,py,gz-.04], .08, .08, .05)
+    // Jester horn tips arcing out from the crest, each ending in a gilt bell.
+    const hx = centre + s*1.5, tipx = centre + s*2.5
+    curve(crimsonMid, [[hx,7.0,14.86],[centre+s*1.9,7.28,14.9],[tipx,7.22,14.96]], .075)
+    curve(gold, [[hx,7.04,14.82],[centre+s*1.9,7.32,14.86],[tipx,7.26,14.92]], .02)
+    bulb(gilt, [tipx+s*.05,7.14,14.96], .07)
+    bulb(gold, [tipx+s*.05,7.14,14.9], .035)
+  }
+  // Outer ruff: a second ring of warm gold petals behind the teeth tips widens the collar into the
+  // golden jester ruff of the reference.
+  for (let k = 0; k < 14; k++) {
+    const a0 = (k-7)*.2, a1 = (k-6)*.2, am = (k-6.5)*.2
+    const rim2 = (a, r) => [centre + r*Math.sin(a)*1.2, 6.54 - r*Math.cos(a)*.78, 15.62]
+    const c = k%2 ? 0xffcf5c : 0xc68230
+    panel(c, rim2(a0, .9), rim2(a1, .9), rim2(am, 1.55))
+    panel(k%2 ? 0xc68230 : 0xe0a03e, rim2(a0, .9), rim2(a1, .9), rim2(am, 1.3))
+  }
   // Brass palm activator pedestal, centred in its 1.2 m bay.
   rod(velvetDark,[-4.2,0,12.6],[-4.2,.016,12.6],.69,.66,20)
   rod(gold,[-4.2,0,12.6],[-4.2,.09,12.6],.58,.55)
@@ -636,10 +691,10 @@ export function theatre(group) {
     const bctx = beamCv.getContext('2d')
     const vGrad = bctx.createLinearGradient(0, 0, 0, 256)
     vGrad.addColorStop(0.0, 'rgba(255, 212, 130, 0.0)')
-    vGrad.addColorStop(0.10, 'rgba(255, 212, 130, 0.08)')
-    vGrad.addColorStop(0.45, 'rgba(255, 194, 102, 0.11)')
-    vGrad.addColorStop(0.76, 'rgba(255, 186, 92, 0.24)')
-    vGrad.addColorStop(0.94, 'rgba(255, 180, 84, 0.18)')
+    vGrad.addColorStop(0.10, 'rgba(255, 212, 130, 0.14)')
+    vGrad.addColorStop(0.45, 'rgba(255, 194, 102, 0.20)')
+    vGrad.addColorStop(0.76, 'rgba(255, 186, 92, 0.36)')
+    vGrad.addColorStop(0.94, 'rgba(255, 180, 84, 0.28)')
     vGrad.addColorStop(1.0, 'rgba(255, 180, 84, 0.0)')
     bctx.fillStyle = vGrad
     bctx.fillRect(0, 0, 128, 256)
@@ -717,6 +772,74 @@ export function theatre(group) {
     poolMesh.scale.set(1.05, 0.68, 1)
     poolMesh.position.set(centre, 0.628, 16.18)
     group.add(poolMesh)
+
+    // PASS 3: warm stage light. A hot trapezoid cone from the pin-spot to Mab's turntable, a lit
+    // wash on the back drape, a brighter stage pool and soft halos on lanterns, footlights and eyes.
+    const glow = (stops, w, h) => {
+      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64
+      const c = cv.getContext('2d'), g = c.createRadialGradient(32, 32, 0, 32, 32, 32)
+      for (const [o, col] of stops) g.addColorStop(o, col)
+      c.fillStyle = g; c.fillRect(0, 0, 64, 64)
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace
+      return t
+    }
+    const addMat = map => new THREE.MeshBasicMaterial({map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide})
+    const halo = glow([[0,'rgba(255,214,120,.85)'],[.35,'rgba(255,170,70,.42)'],[1,'rgba(255,140,50,0)']])
+    const wash = glow([[0,'rgba(255,190,100,.5)'],[.5,'rgba(255,140,70,.22)'],[1,'rgba(255,110,50,0)']])
+    // Halo quads share one texture each, so merge them into a single draw per texture.
+    const quads = new Map()
+    const spot = (x, y, z, w, h, map = halo) => {
+      if (!quads.has(map)) quads.set(map, [])
+      quads.get(map).push([x, y, z, w, h])
+    }
+    // Cone: apex at the pin-spot, base across the turntable. Horizontal soft edges, bright core.
+    const coneCv = document.createElement('canvas'); coneCv.width = 64; coneCv.height = 128
+    const cctx = coneCv.getContext('2d')
+    const cg = cctx.createLinearGradient(0, 0, 64, 0)
+    cg.addColorStop(0, 'rgba(255,196,110,0)'); cg.addColorStop(.3, 'rgba(255,196,110,.5)')
+    cg.addColorStop(.5, 'rgba(255,226,150,.95)'); cg.addColorStop(.7, 'rgba(255,196,110,.5)'); cg.addColorStop(1, 'rgba(255,196,110,0)')
+    cctx.fillStyle = cg; cctx.fillRect(0, 0, 64, 128)
+    cctx.globalCompositeOperation = 'destination-in'
+    const vg = cctx.createLinearGradient(0, 0, 0, 128)
+    vg.addColorStop(0, 'rgba(0,0,0,.55)'); vg.addColorStop(.5, 'rgba(0,0,0,.4)'); vg.addColorStop(1, 'rgba(0,0,0,.7)')
+    cctx.fillStyle = vg; cctx.fillRect(0, 0, 64, 128)
+    const coneTex = new THREE.CanvasTexture(coneCv); coneTex.colorSpace = THREE.SRGBColorSpace
+    const cone = (zc, top, bot) => {
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.Float32BufferAttribute([
+        centre-top,5.66,zc, centre+top,5.66,zc, centre+bot,1.25,zc, centre-bot,1.25,zc], 3))
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([0,1, 1,1, 1,0, 0,0], 2))
+      g.setIndex([0,1,2, 0,2,3])
+      const m = new THREE.Mesh(g, addMat(coneTex)); group.add(m)
+    }
+    cone(16.0, .2, 1.45)
+    cone(16.3, .35, 1.85)
+    // Wash over the back drape, brightest behind Mab's head, plus a wider low pool on the boards.
+    spot(centre, 3.1, 17.3, 8.6, 6.2, wash)
+    spot(centre, 1.0, 15.2, 6.4, 1.1, wash)
+    // Lantern halos, footlight halos and the pin-spot lens.
+    for (const sd of sides) {
+      spot(centre + sd*3.22, 5.98, 14.45, 1.5, 1.5)
+      for (const [x, y] of [[3.92,5.03],[4.96,3.71],[5.65,2.26]]) spot(centre + sd*x, y, 15.1, 1.9, 1.1, wash)
+    }
+    for (let i = -2.5; i < 3; i++) {
+      const [x, z] = rim(i*.28)
+      spot(x, .86, z - .22, .85, .5)
+    }
+    spot(centre, 5.68, 15.85, .9, .5)
+    for (const [map, list] of quads) {
+      const pos = [], uv = [], idx = []
+      list.forEach(([x, y, z, w, h], i) => {
+        pos.push(x-w/2,y-h/2,z, x+w/2,y-h/2,z, x+w/2,y+h/2,z, x-w/2,y+h/2,z)
+        uv.push(0,0, 1,0, 1,1, 0,1)
+        idx.push(i*4,i*4+1,i*4+2, i*4,i*4+2,i*4+3)
+      })
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+      g.setIndex(idx)
+      group.add(new THREE.Mesh(g, addMat(map)))
+    }
   }
 
   // The one-metre R3 GLB faces +Z. Cancel the hall's north-axis reflection.
@@ -766,10 +889,6 @@ export function sluice(group) {
   box(iron,[0,.012,10],3.55,.024,16)
   for(let i=0;i<96;i++) box(teal,[0,.029,2.08+i/6],3.5,.011,.092)
   for(let i=-7;i<=7;i++) box(teal,[i*.24,.035,10],.042,.009,16)
-  for(let i=0;i<5;i++) for(const s of sides) {
-    const z=3+i*3.3
-    for(const offset of [0,.15]) rod(0xf5982a,[s*.62,.067,z+offset],[0,.067,z+.45+offset],.08,.08,6)
-  }
 
   // Pipe ribs tighten from 4.64 m pitch to 1.35 m. Their ends turn into the side mains.
   const ribs = [2.53,7.17,9.9,12.65,14.75,16.25,17.6]
