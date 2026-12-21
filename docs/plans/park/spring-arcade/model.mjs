@@ -181,7 +181,7 @@ export function site(){
    pad([x,z,X-x,Z-z],y-.4,.4,C[3])
    sign(k,(x+X)/2,y+3.1,z+.1,5,1.1)
  }
- for(let x=-16;x<=16;x+=4) {
+ for(const x of [-16,-10.5,-3.5,3.5,10.5,16]) { // posts stand at the car joints, clear of the doors
     beam([x,12,55.6],[x,16.6,56],.21,C[1])
     beam([x,16.6,56],[x,17.6,59.5],.24,C[6])
     beam([x,17.6,59.5],[x,16.6,63],.24,C[6])
@@ -211,13 +211,37 @@ export function site(){
     const y=rail[2]-1.12
     put('flute',x,y/2,z,.93,y,.93,C[1]);put('flute',x,y-.35,z,1.24,.7,1.24,C[2],Math.PI)
  }
- for(let [x,z,y,ang] of [[70,18,0,Math.PI/2],[0,90,6,0],[0,60,12,0]]){
+ for(let [x,z,y,ang,pk] of [[70,18,0,Math.PI/2,'RAIL'],[0,90,6,0,'SKY'],[0,60,12,0,'TREE']]){
+   const [px,pX,pz,pZ]=D.platforms[pk]
+   // ps: +1 when the platform lies on the car's +lz side (lz runs along (-sin,cos)).
+   const ps=Math.sign(((px+pX)/2-x)*-sin(ang)+((pz+pZ)/2-z)*cos(ang))
    for(let i=-1;i<=1;i++){
       const a=x+7*i*cos(ang),b=z+7*i*sin(ang)
-      box(a,y+1.35,b,6.2,2.7,3.3,'#ffe4a6',0,ang)
-      box(a,y+1.65,b,6.27,1.28,3.32,'#292950',0,ang)
-      for(let side of [-1,1])for(let j=-1;j<=1;j++)
-         box(a+1.8*j*cos(ang)-side*1.67*sin(ang),y+1.7,b+1.8*j*sin(ang)+side*1.67*cos(ang),1.35,.87,.08,'#76e7d2',0,ang,0,true)
+      // Hollow car: floor, roof, end walls, a full far wall and a platform wall with two real door gaps.
+      const P=(lx,ly,lz,w,h,d,c,lit=false)=>box(a+lx*cos(ang)-lz*sin(ang),y+ly,b+lx*sin(ang)+lz*cos(ang),w,h,d,c,0,ang,0,lit)
+      const tan='#ffe4a6',dk='#292950'
+      P(0,.1,0,6.2,.2,3.3,tan);P(0,.215,0,5.9,.03,3.0,dk);P(0,2.55,0,6.2,.3,3.3,tan)
+      for(const e of [-1,1]){
+        P(e*3.025,.605,0,.15,.81,3.3,tan);P(e*3.025,1.65,0,.15,1.28,3.32,dk);P(e*3.025,2.345,0,.15,.11,3.3,tan)
+      }
+      const wall=(x0,x1,lz,door)=>{
+        const w=x1-x0,cx=(x0+x1)/2
+        if(door){P(cx,2.25,lz,w,.3,.14,tan);return}
+        P(cx,.605,lz,w,.81,.14,tan);P(cx,1.65,lz,w,1.28,.14,dk);P(cx,2.345,lz,w,.11,.14,tan)
+      }
+      for(const [x0,x1] of [[-2.95,-2.5],[-1.1,1.1],[2.5,2.95]])wall(x0,x1,ps*1.58)
+      for(const c of [-1.8,1.8])wall(c-.7,c+.7,ps*1.58,true)
+      wall(-2.95,2.95,-ps*1.58)
+      for(let side of [-1,1])for(let j=-1;j<=1;j++){
+         if(side===ps&&j)continue
+         P(1.8*j,1.7,side*1.67,1.35,.87,.08,'#76e7d2',true)
+      }
+      // Benches: along the far wall and on the platform-side pier, aisle and door bays kept clear.
+      const bench=(cx,lz,w,wallSide)=>{
+        P(cx,.325,lz,w,.25,.46,dk);P(cx,.51,lz,w,.12,.5,'#c04f7e');P(cx,.95,lz+wallSide*.2,w,.7,.08,'#c04f7e')
+      }
+      bench(0,-ps*1.25,5.4,-ps);bench(0,ps*1.26,2.0,ps)
+      P(0,2.36,0,5.4,.05,1.2,'#fff3c4',true)
    }
  }
 }
