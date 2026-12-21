@@ -1,5 +1,5 @@
 // Art Room (#45) seat: art-burger. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Burger bar (the name is pending, the first name is retired) + Melt House + Jelly Milk in the Sky Canteen (L4, x -35.5..-13.5, z 0..12, floor y 6).
+// Dripburger (the burger bar; its first name is retired) + Melt House + Jelly Milk in the Sky Canteen (L4, x -35.5..-13.5, z 0..12, floor y 6).
 // Layout notes (see coordination/art-room/applied/burger.md):
 //   - the layout's solid kitchen block (x -35.5..-22.2, h 1.7) carries the Source Garden on its roof
 //   - the L4/W menu wall (x -20.8..-20.2, z 2..10) is the back of the visible kitchen line
@@ -7,8 +7,10 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,plant,tau} from './model.mjs'
 // Art Room #45 A1: the winking alien girl die-cut sticker from Local Astra's sticker sheet (Products 58), split off as its own runtime copy
-// in ./logos/ (alpha cleaned, die-cut edge kept). The sheet's wordmark and slogan stickers are NOT used (name retired, see applied/imgA1.md).
-import alienArt from './logos/burgerbar-alien-wink.png?inline'
+// in ./logos/ (alpha cleaned, die-cut edge kept), and the DRIPBURGER wordmark art (C1, Products 58, r2, same cleanup). The sheet's slogan
+// stickers are NOT used (see applied/imgA1.md).
+import alienArt from './logos/dripburger-alien-wink.png?inline'
+import wordmarkArt from './logos/dripburger-wordmark.png?inline'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
@@ -46,47 +48,23 @@ export default function build(){
      W
    }
  }
- // Placeholder wordmark plate: "BURGER BAR" with a small "(name pending)" line, lime letters, ink outline and a pink offset shadow on an ink
- // plate. The canvas matches the plane's aspect (wu x wv) so nothing is stretched, and the letters are fitted to the width.
- const marks=new Map()
- function wordmark(f,x,h,z,n,wu,wv){
-   const key=`wordmark-${wu}x${wv}`
-   if(!marks.has(key)){
-     const cw=1792,ch=Math.round(cw*wv/wu),cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-     const a=cv.getContext('2d'),str='BURGER BAR',font='"Arial Black","Arial Rounded MT Bold",Impact,sans-serif'
-     a.fillStyle=INK;a.fillRect(0,0,cw,ch)
-     let px=ch*.62;a.font=`900 ${px}px ${font}`
-     const sp=px*.04,wd=[...str].map(c=>a.measureText(c).width+sp),tot=wd.reduce((u,v)=>u+v,0)-sp
-     if(tot>cw*.94){px*=cw*.94/tot;a.font=`900 ${px}px ${font}`;for(let i=0;i<wd.length;i++)wd[i]=a.measureText(str[i]).width+px*.04}
-     const t2=wd.reduce((u,v)=>u+v,0)-px*.04
-     a.textBaseline='middle';a.textAlign='left';a.lineJoin='round'
-     for(const [dx,dy,fill] of [[px*.045,px*.045,PINK],[0,0,LIME]]){
-       let X=(cw-t2)/2
-       ;[...str].forEach((c,i)=>{
-         if(fill===LIME){a.lineWidth=px*.08;a.strokeStyle=INK2;a.strokeText(c,X,ch*.4)}
-         a.fillStyle=fill;a.fillText(c,X+dx,ch*.4+dy);X+=wd[i]
-       })
-     }
-     const sx=ch*.17;a.font=`700 ${sx}px ${font}`;a.textAlign='center';a.fillStyle=CREAM;a.fillText('(name pending)',cw/2,ch*.855)
-     const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
-     marks.set(key,new T.MeshBasicMaterial({map:tex}))
+ // Textured plane for the A1/C1 art: a transparent PNG at its natural aspect (aw : ah, never stretched), hh metres tall, n m off the face. MeshBasic
+ // like the art-logos planes, so it reads the same by day and at night.
+ const loader=new T.TextureLoader(),texCache=new Map()
+ function decal(url,aw,ah,f,x,h,z,hh,n,name){
+   if(!texCache.has(url)){
+     const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)
    }
-   const nn=NRM[f],X=x+nn[0]*n,Z=z+nn[1]*n
-   const o=new T.Mesh(new T.PlaneGeometry(wu,wv),marks.get(key));o.position.copy(V(X,Y+h,Z));o.rotation.y=ANG[f]
-   ctx.groups.burger1.add(o)
- }
- // Die-cut winking alien girl sticker, hh metres tall at its natural aspect (251 x 256, never stretched), n m off the face. MeshBasic like
- // the art-logos planes, so it reads the same by day and at night.
- const alienTex=new T.TextureLoader().load(alienArt,()=>globalThis.study?.draw?.())
- alienTex.colorSpace=T.SRGBColorSpace;alienTex.anisotropy=4
- function wink(f,x,h,z,hh,n=.05){
    const [X,Yy,Z]=F(f,x,h,z).W(0,0,n)
-   const o=new T.Mesh(new T.PlaneGeometry(hh*251/256,hh),new T.MeshBasicMaterial({map:alienTex,transparent:true,alphaTest:.02,side:T.FrontSide}))
-   o.position.copy(V(X,Yy,Z));o.rotation.y=ANG[f];o.name='alien-wink-sticker';ctx.groups.burger1.add(o)
+   const o=new T.Mesh(new T.PlaneGeometry(hh*aw/ah,hh),new T.MeshBasicMaterial({map:texCache.get(url),transparent:true,alphaTest:.02,side:T.FrontSide}))
+   o.position.copy(V(X,Yy,Z));o.rotation.y=ANG[f];o.name=name;ctx.groups.burger1.add(o)
  }
+ // Die-cut winking alien girl sticker (251 x 256) and the DRIPBURGER torn-paper wordmark (512 x 157).
+ const wink=(f,x,h,z,hh,n=.05)=>decal(alienArt,251,256,f,x,h,z,hh,n,'alien-wink-sticker')
+ const dripmark=(f,x,h,z,hh,n)=>decal(wordmarkArt,512,157,f,x,h,z,hh,n,'dripburger-wordmark')
  // ---------------------------------------------------------------------------------------------------------
  // Alien girl "Pip": periwinkle skin, two antenna bobbles, jelly topknot, big glossy eyes, rosy cheeks, tongue-out wink.
- // Fronts the Jelly Milk ad only (portrait with cup). The burger bar's stickers are the A1 die-cut art (wink() above).
+ // Fronts the Jelly Milk ad only (portrait with cup). The Dripburger stickers are the A1 die-cut art (wink() above).
  function pip(f,x,h,z,r,mode='portrait'){
    const a=F(f,x,h,z)
    const n=0
@@ -183,9 +161,9 @@ export default function build(){
   B(-20.2,-19.45,4.3,4.4,7.4,8.6,LIME,true)
  }
  // =========================================================================================================
- // 2. THE COUNTERS, side by side (south to north): Jelly Milk, Melt House, burger bar. Faces east, x -18.45..-17.55.
+ // 2. THE COUNTERS, side by side (south to north): Jelly Milk, Melt House, Dripburger. Faces east, x -18.45..-17.55.
  // =========================================================================================================
- // ---- burger bar counter z 5.7..10.3 ---------------------------------------------------------------------
+ // ---- Dripburger counter z 5.7..10.3 ---------------------------------------------------------------------
  {
   B(-18.45,-17.55,0,.12,5.7,10.3,INK2)
   B(-18.45,-17.57,.12,1.06,5.7,10.3,INK)
@@ -212,7 +190,7 @@ export default function build(){
   for(const [z,c] of [[7.3,PINK],[8.6,CYAN]]){S('flute',-17.9,1.26,z,.07,.28,.07,c);S('post',-17.9,1.42,z,.075,.03,.075,CREAM);beam([-17.9,Y+1.38,z],[-17.86,Y+1.62,z+.02],.012,PINK)}
   // pickup bag stack on the pickup end is handled with the L4/I table below
  }
- // ---- MELT HOUSE counter z 2.7..5.4, side by side with the burger bar ---------------------------------------------
+ // ---- MELT HOUSE counter z 2.7..5.4, side by side with Dripburger ---------------------------------------------
  {
   B(-18.45,-17.55,0,.12,2.7,5.4,'#3a1a14')
   B(-18.45,-17.57,.12,1.0,2.7,5.4,RED)
@@ -282,7 +260,7 @@ export default function build(){
  // dividers between the three stations (fins carry the brand colour above the counters)
  for(const [z,c] of [[2.6,INK],[5.55,INK]]){B(-18.5,-17.45,0,1.12,z-.025,z+.025,c);B(-18.5,-18.45,1.12,2.2,z-.025,z+.025,c)}
  // =========================================================================================================
- // 3. OVERHEAD MENU GANTRY over the burger bar (h 3.05..4.3, faces east) + the Jelly Milk ad + wordmark
+ // 3. OVERHEAD MENU GANTRY over Dripburger (h 3.05..4.3, faces east) + the Jelly Milk ad + wordmark
  // =========================================================================================================
  {
   for(const z of [5.85,7.2,9.2,10.25])rod(-18.0,z,3.05,4.75,.03,INK2)
@@ -300,18 +278,17 @@ export default function build(){
   g.q('box',7.75,3.45,.12,.75,.62,.03,CREAM,false,-.05);g.q('box',7.75,3.52,.145,.67,.5,.03,'#4a2a7a')
   burger(-17.8,3.34,7.75,.12,0,5)
   g.q('box',7.4,3.85,.14,.28,.08,.02,LILAC,false,.4)
-  // wordmark above: the name is pending (Steven retired the first name), so this is a neutral placeholder plate reading BURGER BAR with a small
-  // "(name pending)" line, same spot and style as the burger2 seat's canvas plate (lime letters, ink outline, pink offset shadow, ink
-  // plate; the old sign() lettering was a 0.16 m smudge from the dining edge). The plate is 2.7 x 0.46 m, centred on the 3.7 x 0.5 m ink
-  // backing (h 4.28..4.78, ceiling 4.8) with lime and violet checker flanks either side, the splash page's floor motif, and the winking
-  // alien girl die-cut sticker (A1) at the south end. The canvas matches the plane's aspect so nothing is stretched.
+  // wordmark above (C1): the DRIPBURGER torn-paper wordmark art at its natural aspect, 0.5 m tall x 1.63 m, centred on the 3.7 x 0.5 m ink
+  // plate (h 4.28..4.78; the Sky Canteen ceiling is 4.8, so the plate cannot grow taller; the art's own lettering band is about 0.25 m).
+  // Lime and violet checker flanks fill the rest of the plate, the splash page's floor motif, and the A1 winking alien girl die-cut
+  // sticker sits at the south end. The earlier canvas lettering (burger2 seat, then the BURGER BAR placeholder) is gone.
   const w=F('e',-17.93,0,0)
   w.q('box',8.22,4.52,.06,3.78,.54,.06,PINK,false,.0)
   w.q('box',8.2,4.53,.1,3.7,.5,.04,INK)
-  for(const [z0,z1] of [[6.4,6.85],[9.55,10.0]])for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-    w.q('box',z0+(i+.5)*(z1-z0)/3,4.53+(j-1)*.15,.115,(z1-z0)/3,.15,.02,(i+j)%2?LIME:VIOLET)
+  for(const [z0,z1] of [[6.45,7.3],[9.1,9.95]])for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+    w.q('box',z0+(i+.5)*(z1-z0)/5,4.53+(j-1)*.15,.115,(z1-z0)/5,.15,.02,(i+j)%2?LIME:VIOLET)
   }
-  wordmark('e',-17.93,4.53,8.2,.125,2.7,.46)
+  dripmark('e',-17.93,4.53,8.2,.5,.13)
   wink('e',-17.93,4.53,6.1,.52,.13)
   // spicy sauce bottle charm hanging from the gantry end
   beam([-17.9,Y+3.05,10.28],[-17.9,Y+2.85,10.28],.01,PINK)
@@ -365,14 +342,14 @@ export default function build(){
   n.q('box',-.15,3.32,-.06,10.9,.95,.04,PINK,false,.0)
   n.q('box',0,3.36,.07,11.0,1.05,.04,'#38206a')
   // wordmark: offset shadow plates, crown, sticker
-  // placeholder BURGER BAR plate (name pending) with checker flanks, same style as the gantry
+  // C1: the DRIPBURGER wordmark art at natural aspect (0.96 m tall x 3.13 m) on the ink plate, lime/violet checker flanks either side as on the gantry
   n.q('box',.35,3.4,.1,6.0,.9,.05,LIME,false,.012);n.q('box',0,3.37,.14,5.9,.84,.04,INK)
-  for(const [u0,u1] of [[-2.9,-2.1],[2.1,2.9]])for(let i=0;i<5;i++)for(let j=0;j<4;j++){
-    n.q('box',u0+(i+.5)*(u1-u0)/5,3.37+(j-1.5)*.18,.165,(u1-u0)/5,.18,.02,(i+j)%2?LIME:VIOLET)
+  for(const [u0,u1] of [[-2.9,-1.85],[1.85,2.9]])for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+    n.q('box',u0+(i+.5)*(u1-u0)/6,3.34+(j-1.5)*.17,.165,(u1-u0)/6,.17,.02,(i+j)%2?LIME:VIOLET)
   }
-  wordmark('n',-28.6,3.37,11.12,.17,4.2,.8)
+  dripmark('n',-28.6,3.34,11.12,.96,.19)
   for(const [u,c] of [[-2.2,PINK],[-.7,LIME],[.8,PINK],[2.3,LIME]])n.q('box',u,3.98,.16,.5,.28,.03,c,false,.15)   // crown of paper tabs
-  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE GRILLED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // burger bar palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
+  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE GRILLED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // Dripburger palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
   n.q('box',3.85,3.3,.14,1.75,.42,.04,CREAM,false,-.04);n.text('STACKED HIGH',3.85,3.3,.17,1.65,.37,CREAM,INK)
   // alien sticker at the left end and a big burger relief at the right end
   wink('n',-28.6-5.4,3.4,11.3,.95,.0);wink('n',-28.6+5.4,3.4,11.3,.95,.0)
@@ -405,7 +382,7 @@ export default function build(){
       if(kind==='jelly'){S('flute',x,.5,z+s*.17,.05,.17,.05,'#ffc2dc');S('box',x+.1,.43,z+s*.17,.08,.08,.08,RUBY,false,.4,.7,.3)}
     }
   }
-  aframe(-16.9,11.2,INK,'BURGER BAR','HOUSE STACKS','stack')
+  aframe(-16.9,11.2,INK,'DRIPBURGER','HOUSE STACKS','stack')
   aframe(-15.75,5.2,JLILAC,'JELLY MILK','FLAN  GUMMY  CUP','jelly')
   aframe(-15.75,3.2,RED,'MELT HOUSE','SCOOPS THAT HIT HOME','melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
@@ -414,7 +391,7 @@ export default function build(){
   B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
   // pickup (the L4/I table at x -15.45..-14.55, z 10.25..11.95 after the canteen seat): separate from ordering. Burger2 seat, issue 1: the old two-post gantry
   // (a 2.4 m wide header at 2.5..2.75 m with orange ready lights on its east face) stood in the sightline from the dining edge to the
-  // Burger bar wordmark. It is now a single-post blade at the north end of the table (z 10.15; a post at z 7.9 split the wordmark in the dining-edge view), 1 m across and edge-on from the east, so it
+  // Dripburger wordmark. It is now a single-post blade at the north end of the table (z 10.15; a post at z 7.9 split the wordmark in the dining-edge view), 1 m across and edge-on from the east, so it
   // reads from the lane (both faces, north and south) and from the Loop but hides nothing behind it. Bags lie flat at 0.9..1.0 m.
   rod(-15.0,10.15,0,2.2,.04,INK)
   B(-15.5,-14.5,2.19,2.81,10.12,10.18,INK)                                     // the blade, 0.06 m thick, edge-on from the east
@@ -428,11 +405,11 @@ export default function build(){
   S('seed',-15.0,.97,11.8,.07,.05,.07,LEAF,true)
   // tray-slide on the east side toward DIN with a "now serving" board visible from the tables
   // Hung from the ceiling (burger2 seat, issue 1): it used to stand on two posts at 2.15..2.65 m, right in the sightline from the
-  // dining edge to the burger bar wordmark. Now 3.75..4.3 m, double-sided, on two short ceiling rods; nothing below 3.7 m remains here.
+  // dining edge to the Dripburger wordmark. Now 3.75..4.3 m, double-sided, on two short ceiling rods; nothing below 3.7 m remains here.
   for(const [f,x] of [['e',-14.1],['w',-14.1]]){const ns=F(f,x,0,9.0);ns.q('box',0,4.02,0,1.5,.56,.05,INK);ns.text('NOW SERVING',0,4.02,.04,1.36,.3,INK,LIME)}
   rod(-14.1,8.35,4.25,4.78,.025,INK2);rod(-14.1,9.65,4.25,4.78,.025,INK2)
   // the floating Sprout stack: the burger rebuilt in the air above the queue (gallery: look up), exploded, held by lit rods
-  // Moved north from z 7.9 to the queue head (burger2 seat, issue 1): at 7.9 it hung exactly between the dining edge and the burger bar
+  // Moved north from z 7.9 to the queue head (burger2 seat, issue 1): at 7.9 it hung exactly between the dining edge and the Dripburger
   // wordmark and hid its middle. At z 10.55 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
   const SZ=10.55
   const top=burger(-16.75,3.45,SZ,.8,.06,0)
