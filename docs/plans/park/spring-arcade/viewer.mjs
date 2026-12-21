@@ -1,3 +1,7 @@
+import {horizon} from './horizon.mjs'
+import {treeStation} from './tree-station.mjs'
+import {arrival} from './arrival.mjs'
+import {skyCoach} from './sky-coach.mjs'
 import {visibleInstances} from './visible-instances.mjs'
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
@@ -12,7 +16,8 @@ const canvas=$('view'), renderer=new T.WebGLRenderer({canvas,antialias:true,pres
 const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
 const sun=new T.DirectionalLight('#ffe6bc',1.78), sky=new T.HemisphereLight('#f3f7ff','#d09599',1.93)
 sun.position.set(-45,75,29);world.add(sun,sky)
-kit(world);site();structure();spring()
+kit(world);site();structure();spring();arrival();skyCoach();treeStation()
+const skyPaint=horizon()
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
@@ -187,6 +192,7 @@ const draw=()=>{cam.updateMatrixWorld();visible(cam,paint);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
+ skyPaint.color.set(night?'#233450':'#ffffff')
  world.background=new T.Color(night?'#0a1424':'#aacfe3')
  world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)
  sky.intensity=night?.36:1.93;sun.intensity=night?.42:1.78

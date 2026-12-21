@@ -1361,143 +1361,508 @@ function turboShift(g){
 }
 
 // ===== R3 · Hover gear demo (Vehicles #18 Arc Forge, #21 Zoomkin, #23 Cloud Racers) ============================================================
-// Round demo stage (x=33, z=63.4): Arc Forge & Zoomkin lifted on slim tapered takeoff risers cleanly left/right of the front Chrome Fang plate,
-// panoramic 3-panel brand marquee above them so all 3 logos face the viewer cleanly without clipping or z-fighting, and Cloud Racers soaring on top.
+
+// The #23 lockup is the approved transparent print. All other surfaces below are modelled.
+import cloudRacersMark from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cloud-racers.webp?inline'
+
 function hoverGear(g){
- const CX=33.0, CZ=63.4, GL='#46d6ff'
- const f=rig(CX,0,CZ,0,1)
- const top=drum(f,2.3,.32,'#26233b','#3a3560',GL)                           // top = 0.36 (matches Chrome Fang legs at z=61.35)
- const B=rig(CX,top,CZ,0,1), {K,M}=B
- // Central totem shifted 0.44 m north of stage center so the 3-panel marquee sits cleanly in front of the mast
- const TZ=.44
- K('post',0,.06,TZ,.34,.12,.34,'#2b2742')
- K('band',0,.02,TZ,.44,.44,.22,GL,true,PI/2)
- K('post',0,1.72,TZ,.11,3.44,.11,'#2b2742')                                  // terminates cleanly inside the cloud at y = 3.44
- for(let i=0;i<4;i++)K('post',0,.55+i*.55,TZ,.155,.04,.155,GL,true)
- // Panoramic 3-panel marquee header at y_local = 2.60 (y_world = 2.96 m, clear above Zoomkin bars & Arc Forge even from cart eye!)
- const marquee=(key,fn,lx,ly,lz,w,h,yaw)=>{
-  // yaw = 0 faces due South (f = -PI/2); +yaw tilts inward from left, -yaw tilts inward from right
-  const nx=sin(yaw), nz=-cos(yaw)
-  // dark backing plate offset 3.2 cm behind the canvas plane so there is zero z-fighting
-  K('box',lx-nx*.032,ly,lz-nz*.032,w+.08,h+.08,.04,'#15131c',false,0,yaw,0)
-  K('box',lx-nx*.032,ly+h/2+.048,lz-nz*.032,w+.10,.024,.05,GL,true,0,yaw,0)
-  K('box',lx-nx*.032,ly-h/2-.048,lz-nz*.032,w+.10,.024,.05,GL,true,0,yaw,0)
-  B.PL(g,key,1024,420,fn,lx,ly,lz,w,h,-PI/2+yaw)
+ const CX=33, CZ=63.4, GL='#50e8ff', HULL='#202d4a', CHINE='#172036'
+ const ink='#18152d',petrol='#0c4660',teal='#13859e',blue='#2657b6',violet='#9451ec',
+       orange='#ff7218',red='#ef263f',cream='#fff2d5',ice='#c5fffd',gold='#ffb02b',lime='#caff23'
+ const f=rig(CX,0,CZ), top=.36, B=rig(CX,top,CZ), {K,M}=B
+ const pos=[],rgb=[],idx=[],palette=new Map(),sides=[-1,1],tau=2*PI
+ const paint=c=>{
+  if(c.isColor)return c
+  if(!palette.has(c))palette.set(c,new T.Color(c))
+  return palette.get(c)
  }
- marquee('arcforge',logoArcForge,-1.16,2.60,.08,1.06,.44,.26)
- marquee('cloudracers',logoCloudRacers,0,2.66,.27,1.12,.46,0)
- marquee('zoomkin',logoZoomkin,1.16,2.60,.08,1.06,.44,-.26)
- // Sleek steel support arms tying all 3 marquee panels cleanly into the totem mast from behind
- M([0,2.66,TZ],[0,2.66,.31],.04,STEEL)
- for(const sx of [-1,1]){
-  M([0,2.60,TZ],[sx*1.12,2.60,.15],.03,STEEL)
-  M([0,2.24,TZ],[sx*.80,2.58,.25],.022,'#2b2742')
+ const mix=(a,b,k)=>paint(a).clone().lerp(paint(b),k)
+ const dim=(a,k)=>paint(a).clone().multiplyScalar(k)
+ function face(pts,...colors){
+  const o=pos.length/3
+  pts.forEach(([x,y,z],i)=>{
+   const c=paint(colors[i]??colors[0])
+   pos.push(x,y,-z);rgb.push(c.r,c.g,c.b)
+   if(i>1)idx.push(o,o+i-1,o+i)
+  })
  }
- // Cloud Racers (#23): fluffy cloud atop the mast, red orbit ring braced to the cloud, 3 symmetric swept-wing jets on flight pylons
- const CY=3.50
- for(const [x,y,z,r] of [[0,CY,TZ,.34],[.28,CY-.07,TZ+.08,.24],[-.26,CY-.05,TZ-.08,.26],[.05,CY-.10,TZ+.26,.20],[-.08,CY+.14,TZ-.18,.20]]){
-  K('round',x,y,z,r,r*.78,r,'#ffffff')
- }
- K('band',0,CY,TZ,1.25,1.25,1.25,'#ff4a5e',true,PI/2)
- for(let j=0;j<3;j++){
-  const t=j*2*PI/3+.45, R=1.25, dy=[.08,.22,.08][j], jy=CY+dy
-  const jx=cos(t)*R, jz=TZ+sin(t)*R
-  // radial brace anchoring the red orbit ring to the cloud hub + slim vertical flight pylon holding each jet
-  M([0,CY,TZ],[cos(t)*1.23,CY,TZ+sin(t)*1.23],.016,'#cfe8ff')
-  M([jx,CY,jz],[jx,jy-.04,jz],.016,'#cfe8ff')
-  const J=rig(CX+jx,top+jy,CZ+jz,-t-PI/2,1.45,{roll:.22,pitch:.08})
-  J.K('round',0,0,0,.34,.075,.075,'#ffffff')
-  J.K('seed',.18,.045,0,.11,.055,.058,'#4aa8ff')
-  // symmetric swept-back left & right wings with aligned orange wingtip pods
-  for(const sx of [-1,1]){
-   J.K('box',-.04,0,sx*.20,.16,.024,.34,'#ffffff',false,0,sx*.42,0)
-   J.K('box',-.11,0,sx*.36,.10,.028,.12,'#ff7a2a',false,0,sx*.42,0)
+ const quad=(a,b,c,d,...cols)=>face([a,b,c,d],...cols)
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
+ function belt(a,b,col,hi=col,shine=0){
+  for(let i=0;i<a.length;i++){
+   const j=(i+1)%a.length,m=1-shine*(1+cos(tau*(i+.5)/a.length))*.5
+   const c=shine?dim(col,m):col,d=shine?dim(hi,m):hi
+   quad(a[i],a[j],b[j],b[i],c,c,d,d)
   }
-  J.K('box',-.27,.10,0,.14,.16,.024,'#ff7a2a',false,0,0,-.30)
-  J.K('seed',-.34,0,0,.045,.045,.045,'#5cf0ff',true)
  }
- // Sleek curved maritime-aerodynamic swept hull-cradle (curved twin keel ribs, flared chine pads, boat-bow keel shoe & dorsal hydrofoil)
- // Stark contrast to Radbug's rugged faceted wheel-chock rock cradle: smooth curved nautical lines matching the skiff/hover silhouette.
- const HULL='#202d4a', CHINE='#172036'
- const hullCradle=(baseRig,craftRig,h,halfLen,chineZ,accent)=>{
-  const {K:BK,TU:BTU}=baseRig, {K:CK,TU:CTU}=craftRig
-  // Tapered boat-bow keel plinth shoe + glowing waterline loop flush on the stage deck
-  BK('round',0,.022,0,halfLen+.20,.028,.22,HULL)
-  BK('round',halfLen+.10,.020,0,.16,.024,.12,STEEL)
-  BK('round',-halfLen-.10,.020,0,.14,.022,.10,HULL)
-  const wloop=[]
-  for(let i=0;i<=20;i++){const t=i*2*PI/20;wloop.push([cos(t)*(halfLen+.18),.024,sin(t)*(.20-Math.abs(cos(t))*.06)])}
-  BTU(wloop,.012,accent,true,true)
-  // Curved twin keel ribs sweeping from bow shoe up along the hull belly to the stern shoe (steel outer rib + lit keel pinstripe)
-  for(const sz of [-1,1]){
-   const keelPts=[
-    baseRig.W(halfLen+.14,.032,sz*.05),
-    baseRig.W(halfLen*.56,h*.30,sz*.13),
-    craftRig.W(halfLen*.76,-.082,sz*(chineZ-.025)),
-    craftRig.W(0,-.118,sz*(chineZ-.055)),
-    craftRig.W(-halfLen*.76,-.082,sz*(chineZ-.025)),
-    baseRig.W(-halfLen*.56,h*.26,sz*.13),
-    baseRig.W(-halfLen-.14,.032,sz*.05)
-   ]
-   ctx.tube(keelPts,.034,STEEL,false,true)
-   const innerPts=[
-    baseRig.W(halfLen+.06,.042,sz*.03),
-    baseRig.W(halfLen*.48,h*.32,sz*.09),
-    craftRig.W(halfLen*.68,-.102,sz*(chineZ-.055)),
-    craftRig.W(0,-.135,sz*(chineZ-.08)),
-    craftRig.W(-halfLen*.68,-.102,sz*(chineZ-.055)),
-    baseRig.W(-halfLen*.48,h*.28,sz*.09),
-    baseRig.W(-halfLen-.06,.042,sz*.03)
-   ]
-   ctx.tube(innerPts,.022,HULL,false,true)
-   ctx.tube([keelPts[1],keelPts[2],keelPts[3],keelPts[4],keelPts[5]],.011,GL,true,true)
+ // Low-sided sections with painted edge lighting. Round details use two rings and two poles.
+ const lens=(p,x,y,z,w,h,d,c,n=7,glint=cream)=>{
+  const a=seq(n,t=>p(x+.86*w*cos(t),y-.42*h,z+.86*d*sin(t)))
+  const b=seq(n,t=>p(x+.85*w*cos(t+.23),y+.44*h,z+.85*d*sin(t+.23)))
+  const base=mix(dim(c,.29),petrol,.14),light=mix(c,glint,.27)
+  belt(a,b,c,light,.48)
+  for(let i=0;i<n;i++){
+   const j=(i+1)%n
+   face([p(x,y-h,z),a[i],a[j]],base,dim(c,.72),c)
+   face([p(x,y+h,z),b[i],b[j]],light,c,light)
   }
-  // Swept curved dorsal hydrofoil spine tying the deck keel shoe cleanly into the craft underside
-  ctx.tube([baseRig.W(-.18,.035,0),baseRig.W(-.08,h*.44,0),craftRig.W(.06,-.115,0)],.042,HULL,false,true)
-  ctx.tube([baseRig.W(-.10,.045,0),baseRig.W(0,h*.46,0),craftRig.W(.14,-.105,0)],.014,GL,true,true)
-  // Two transverse curved U-hull ribs + 4 sculpted flared chine pads hugging the craft's port & starboard hull chines
-  for(const lx of [halfLen*.70,-halfLen*.70]){
-   CTU([[lx,-.025,-chineZ-.035],[lx,-.088,-chineZ*.62],[lx,-.125,0],[lx,-.088,chineZ*.62],[lx,-.025,chineZ+.035]],.026,HULL,false,true)
-   for(const sz of [-1,1]){
-    CK('box',lx,-.042,sz*(chineZ+.02),.34,.040,.13,CHINE,false,sz*.44,0,0)     // cushioned flared maritime chine pad
-    CK('box',lx,-.056,sz*(chineZ+.028),.36,.020,.145,STEEL,false,sz*.44,0,0)  // polished curved chine backing shell
-    CK('box',lx,-.018,sz*(chineZ+.072),.32,.016,.024,accent,true,sz*.44,0,0)  // glowing flared chine edge lip
+ }
+ const world=(x,y,z)=>[x,y,z]
+ function bar(a,b,r,c,r2=r,n=5){
+  const u=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
+  const v=new T.Vector3(...(Math.abs(u.y)>.95?[1,0,0]:[0,1,0])).cross(u).normalize()
+  const w=v.clone().cross(u)
+  const end=(at,r)=>seq(n,t=>new T.Vector3(...at).addScaledVector(v,r*cos(t)).addScaledVector(w,r*sin(t)).toArray())
+  const l=end(a,r),h=end(b,r2)
+  belt(l,h,dim(c,.76),c,.48)
+  face(l,c);face(h,mix(c,cream,.18))
+ }
+ const path=(points,r,col)=>points.slice(1).forEach((q,i)=>bar(points[i],q,r,col))
+ function starlet(P,n=5,c=gold){
+  const pt=i=>P(sin(i*PI/n)*(i%2?.41:1),cos(i*PI/n)*(i%2?.41:1),0)
+  for(let i=0;i<2*n;i++)face([P(0,0,.1),pt(i),pt(i+1)],i%2?cream:c,c,i%2?c:dim(c,.62))
+ }
+ function rim(P,profiles,n=14){
+  let last
+  for(const [r,h,c,hi] of profiles){
+   const row=seq(n,t=>P(r*cos(t),h,r*sin(t)))
+   if(last)belt(last,row,c,hi)
+   last=row
+  }
+ }
+ // Two recessed gold catches on each side of the indigo stage. Keep the SW step open.
+ const ring=(r,y,n=32)=>seq(n,t=>f.W(r*cos(t),y,r*sin(t)))
+ rim(f.W,[[2.13,.08],[2.29,.119,ink],[2.31,.163,'#433963','#9d80bb'],[2.31,.286,'#201d46','#514a86'],
+    [2.34,.31,ink],[2.32,.346,'#6d5fb9',ice],[2.28,.36,GL],[2.055,.36,GL,ice],[2,.349,blue],[1.4,.349,'#504476',CHINE]],32)
+ face(ring(1.4,.349),CHINE)
+ for(let i=0;i<16;i++){
+  const t=(i+.5)*PI/8
+  const r=(u,y,d=2.319)=>f.W(d*cos(t+u),y,d*sin(t+u))
+  quad(r(-.117,.18),r(.123,.18),r(.147,.257),r(-.09,.257),'#653cc4','#7c57de','#cf92fc','#9463ea')
+  if(i%2&&i!==9){
+   f.K('box',2.313*cos(t),.226,2.313*sin(t),.09,.264,.125,gold,false,0,t)
+   f.K('box',2.291*cos(t),.365,2.291*sin(t),.145,.051,.17,'#ffc349',false,0,t)
+  }
+ }
+ const TZ=.44,CY=3.24
+ K('post',0,.06,TZ,.34,.12,.34,CHINE)
+ K('post',0,1.65,TZ,.132,3.30,.132,ink)
+ for(let i=0;i<6;i++)K('post',0,.27+i*.535,TZ,.152,.05,.152,GL,true)
+ const badge=(x,y,z,w,h,lean=0)=>{
+  const p=(u,v,d)=>B.W(x+u*cos(lean)-d*sin(lean),y+v,z+u*sin(lean)+d*cos(lean))
+  const row=(scale,d)=>[[-1,.79],[-.93,1],[.93,1],[1,.79],[.82,-.81],[.73,-1],[-.73,-1],[-.82,-.81]].map(([a,b])=>p(w*a*scale*.5,h*b*scale*.5,d))
+  const front=row(.965,0),edge=row(1,.026),rear=row(1,.132)
+  belt(front,edge,'#7182c0','#eae9ff');belt(edge,rear,blue,ink)
+  face(front,ink,petrol,CHINE,ink,ink,ink,ink,ink);face(rear,CHINE)
+ }
+ badge(0,2.6,-.05,2.3,.702)
+ const map=new T.TextureLoader().load(cloudRacersMark,()=>globalThis.study?.draw?.())
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const sign=new T.Mesh(new T.PlaneGeometry(1.96,.66),new T.MeshBasicMaterial({map,alphaTest:.25}))
+ sign.position.copy(V(...B.W(0,2.6,-.065)));g.add(sign)
+ for(const s of sides){
+  M([0,2.5,TZ],[s*1.28,2.55,.16],.044,petrol)
+  for(let j=0;j<3;j++){
+   const y=2.74-j*.127,a=1.76-j*.144
+   quad(B.W(s*.92,y,.055),B.W(s*a,y,.055),B.W(s*(a-.11),y-.118,.055),B.W(s*.92,y-.118,.055),blue,'#747de6','#182965','#203979')
+   quad(B.W(s*.92,y-.03,.047),B.W(s*(a-.13),y-.03,.047),B.W(s*(a-.2),y-.092,.047),B.W(s*.92,y-.092,.047),gold,cream,orange,orange)
+  }
+  const yaw=-s*.16
+  // Outboard badges sit below the swept fins, with enough gap for the scooter grips.
+  const y=2.091
+  badge(s*1.13,y,.12,1.16,.339,yaw)
+  B.PL(g,s<0?'arcforge':'zoomkin',512,128,s<0?logoArcForge:logoZoomkin,s*1.13,y,.107,.966,.245,-PI/2+yaw)
+  M([0,y,TZ],[s*1.1,y,.244],.036,STEEL)
+ }
+ for(const [x,y,z,r] of [[0,CY,TZ,.303],[.28,CY-.07,TZ+.08,.199],[-.26,CY-.05,TZ-.08,.222],[.05,CY-.1,TZ+.26,.18],[-.08,CY+.1,TZ-.18,.165]]){
+  lens(B.W,x,y,z,r,r*.724,r,'#fff4eb',8)
+ }
+ rim((x,y,z)=>B.W(x,CY+y,TZ+z*.78),[[1.186,.019],[1.243,.019,'#ff797f'],[1.243,-.024,'#ff143b'],[1.186,-.024,'#ff5768'],[1.186,.019,'#ff143b']],32)
+ // White shells share a foil section with the two outriders and the little shelf toys.
+ function fuselage(P,deck,bottom){
+  let prev
+  for(const [x,y,r,w] of [[-1.15,0,.091,.188],[-.91,.012,.193,.371],[-.37,0,.288,.505],[.36,.006,.246,.454],[.95,.048,.158,.29],[1.177,.082,.103,.207]]){
+   const row=[[-.61,.97],[.58,.97],[1,.39],[.98,-.24],[.56,-1],[-.56,-1],[-.98,-.24],[-1,.39]].map(([z,h])=>P(x,y+h*r,z*w))
+   if(prev)for(let i=0;i<8;i++){
+    const a=[deck,dim(deck,.76),deck,bottom,dim(bottom,.59),bottom,deck,deck][i],j=(i+1)%8
+    quad(prev[i],row[i],row[j],prev[j],a,dim(a,.8),i===5?teal:a,mix(a,i===4?blue:cream,.23))
+   }
+   else face(row,deck)
+   prev=row
+  }
+  face(prev,bottom)
+ }
+ function jet(p,coat,visor){
+  fuselage(p,coat,petrol)
+  lens(p,-.28,.256,0,.47,.251,.348,visor,7,ice)
+  for(const s of sides){
+   quad(p(-.52,.012,s*.32),p(.08,.01,s*1.07),p(.54,.01,s*1.12),p(.4,0,s*.23),cream,coat,orange,coat)
+   quad(p(.44,.12,s*.188),p(.85,.59,s*.24),p(1.12,.59,s*.24),p(.99,.095,s*.19),red,orange,gold,orange)
+  }
+ }
+ for(const s of sides){
+  bar(B.W(0,CY,TZ),B.W(s*1.43,CY,TZ),.012,STEEL)
+  jet(rig(CX+s*1.48,top+CY,CZ+TZ,s<0?PI+.19:-.19,.313,{roll:s*.34,pitch:-.06}).W,cream,blue)
+ }
+ // Number seven banks just south of the gas cells. Fan ducts remain open all the way through.
+ const plane=rig(33,3.76,62.42,.216,1,{roll:.081,pitch:-.078}),P=plane.W
+ fuselage(P,cream,petrol)
+ lens(P,-.325,.225,0,.638,.298,.396,'#135cd1',10,'#4bffe1')
+ bar(P(-.918,.18,0),P(-.791,.302,0),.022,ice)
+ for(const s of sides){
+  const p=(x,y,z)=>P(x,y,z*s)
+  // Padded cockpit arch, lightning bolt and two service stars.
+  path([p(-.105,.217,.362),p(-.114,.44,.208),p(-.12,.52,0)],.024,cream)
+  quad(p(-.934,.095,.36),p(-.343,.234,.444),p(-.16,.21,.456),p(-.547,.097,.5),red,orange,red,red)
+  quad(p(-.49,.014,.503),p(-.293,.201,.464),p(.735,.158,.376),p(-.019,.086,.504),red,'#b91736',orange,red)
+  for(let j=0;j<2;j++)starlet((u,v,d)=>p(.031+.191*j+u*.093,-.062+.085*v,.492-.017*j-.01*u+.087*d),5)
+  quad(p(.414,.023,.478),p(.756,.056,.376),p(.835,-.063,.338),p(.541,-.12,.454),cream,cream,'#edaf8d','#cd8665')
+  bar(p(-.982,-.116,.246),p(-.661,-.209,.246),.041,gold)
+  for(let j=0;j<4;j++)bar(p(-.382+j*.164,-.279,.282),p(-.444+j*.164,-.257,.404),.023,j%2?GL:orange)
+  // Split orange tail and painted racing numeral.
+  const fin=(x,y,d=0)=>p(x,y,.213+.39*y+d)
+  quad(fin(.349,.15),fin(.963,.674),fin(1.422,.662),fin(1.124,.147),orange,red,orange,orange)
+  quad(fin(.511,.186,.01),fin(.98,.607,.01),fin(1.342,.607,.01),fin(1.102,.191,.01),blue,petrol,teal,petrol)
+  quad(fin(.965,.535,.018),fin(1.242,.535,.018),fin(1.208,.465,.018),fin(.921,.465,.018),cream)
+  quad(fin(1.111,.475,.018),fin(1.204,.475,.018),fin(.967,.242,.018),fin(.831,.242,.018),cream)
+  // Notched roots wrap only the outside of each fan case.
+  const wing=[[-.297,.02,.566],[-.315,.078,1.224],[.351,.025,1.244],[.83,.064,1.151],[.593,.062,.957],[.527,.084,.294]]
+  const foil=(x,y,z)=>P(s*z,y,x-.15*s*z)
+  const a=wing.map(q=>foil(...q)),b=wing.map(([x,y,z])=>foil(x,y-.125,z))
+  belt(a,b,cream,orange);face(a,cream);face(b,teal,petrol,blue,petrol,petrol,ink)
+  const rotor=(x,y,z)=>foil(.07+x,y,1.936+z)
+  rim(rotor,[[.565,-.036],[.565,.067,GL,blue],[.604,.104,cream],[.727,.073,orange,red],[.754,.03,red],[.751,-.041,'#cb1c40',red],[.692,-.086,orange,red],[.645,-.093,'#e02030'],[.596,-.084,ice,GL],[.565,-.036,blue,GL]],20)
+  for(let j=0;j<3;j++){
+   const arm=(u,v,h)=>{const t=j*tau/3+.72;return rotor(u*cos(t)-v*sin(t),h,u*sin(t)+v*cos(t))}
+   quad(arm(.063,-.041,-.039),arm(.537,-.073,-.043),arm(.52,.122,.04),arm(.098,.043,.022),blue,'#e9a4ff',violet,'#754cff')
+   quad(arm(.063,-.041,-.039),arm(.537,-.073,-.043),arm(.51,-.018,-.052),arm(.082,.004,-.06),violet,ice,'#c692ff','#753bce')
+  }
+  bar(rotor(0,.073,0),rotor(0,-.103,0),.117,gold,.127,8)
+  bar(rotor(0,-.102,0),rotor(0,-.134,0),.079,orange)
+  const [x,y,z]=foil(.09,.07,1.117)
+  bar([x,y,z],[x,8.18,z],.015,'#97a1b2')
+  bar([x,y-.055,z],[x,y+.087,z],.051,gold)
+ }
+ bar(P(-1.16,-.067,-.16),P(-1.16,-.067,.16),.055,gold)
+
+ // Flared cradles, with each polished rail picked out in its vehicle's colour.
+ function cradle(R,x,light){
+  for(const s of sides){
+   const a=B.W(x+s*.53,.022,-.55),b=B.W(x+s*.279,.146,-.55),c=R(s*.367,-.109,0)
+   path([a,b,c],.053,CHINE)
+   path([a,[b[0],b[1],b[2]-.052],[c[0],c[1],c[2]-.052]],.014,light)
+   bar(R(s*.367,-.102,-.168),R(s*.367,-.102,.168),.041,STEEL)
+  }
+  K('box',x,.026,-.55,1.15,.052,.39,ink)
+ }
+ const A=rig(CX-1.31,top+1.015,CZ-.55,.18,1,{roll:.78,pitch:.165}).W
+ cradle(A,-1.31,lime)
+ // Arc Forge: silver edge along a carbon swallowtail, kicked up behind the heel.
+ const board=[[-1,0,.014],[-.79,0,.274],[-.473,0,.354],[.22,0,.32],[.473,0,.163],[.64,.062,.198],[.94,.189,.165],[1,.211,.077]]
+ const outline=(y,t)=>sides.flatMap(s=>(s===1?board:board.slice().reverse()).map(([x,h,w])=>A(x*t,h+y,s*w*t)))
+ let prev
+ for(const [y,t,c] of [[-.113,.92],[-.038,1,CHINE],[0,1,cream],[.032,.972,STEEL]]){
+  const row=outline(y,t)
+  if(prev)belt(prev,row,c,mix(c,cream,.28),.35)
+  for(let i=0;i<7;i++)quad(row[i],row[i+1],row[14-i],row[15-i],i%2?'#202037':'#24243d',ink,CHINE,ink)
+  prev=row
+ }
+ const pad=(x,y,w,d,rise)=>{
+  const p=(u,v,h)=>A(x+u*w,y+rise*w*u+h,v*d)
+  const row=seq(8,t=>p(cos(t),sin(t),.058))
+  belt(row,seq(8,t=>p(cos(t),sin(t),.036)),orange,'#962725')
+  face(row,orange,orange,'#ffab29',orange,'#df4413',orange,orange,'#df4413')
+  starlet((u,v,h)=>p(u*.713,v*.711,.064+h*.012),4,'#992918')
+ }
+ pad(-.084,0,.355,.269,0);pad(.752,.111,.168,.145,.38)
+ starlet((u,v,h)=>A(-.598+.36*u,.051+h*.32,.328*v),4,STEEL)
+ for(const s of sides){
+  face([A(-.988,.064,0),A(-.581,.112,0),A(-.574,.073,s*.077)],lime,'#fcffad',lime)
+  for(const x of [-.65,.215,.914])lens(A,x,x>.9?.236:.044,s*(x>.9?.113:.272),.024,.012,.024,cream,4)
+ }
+ // Zoomkin: amber headlamp, throttle sleeve and two blue lift fields.
+ const Z=rig(CX+1.346,top+.797,CZ-.55,PI+.343,1,{roll:.387,pitch:.09}).W
+ cradle(Z,1.346,GL)
+ const deck=(y,k)=>[[-.808,.145],[-.69,.219],[.532,.224],[.85,.105],[.85,-.105],[.532,-.224],[-.69,-.219],[-.808,-.145]].map(([x,z])=>Z(x*k,y+Math.max(-x-.64,0)*.57,z*k))
+ belt(deck(-.084,.95),deck(.041,1),ink,'#344559')
+ belt(deck(.041,1),deck(.072,1),red,orange);face(deck(.072,1),ink)
+ for(const s of sides){
+  const x=s*.476
+  rim((u,h,v)=>Z(x+u,h,v),[[.224,-.033],[.241,-.105,CHINE],[.219,-.155,petrol],[.182,-.174,blue,GL],[.15,-.177,ice],[.106,-.145,teal,ink]],14)
+  const [a,,b]=Z(x,0,0)
+  rim((u,h,v)=>[a+u,h,b+v],[[.4,.353],[.262,.353,CHINE,blue],[.248,.353,GL],[.11,.353,blue,CHINE]],12)
+  bar(Z(.207,.902,s*.196),Z(.207,.902,s*.374),.061,blue,.069)
+  bar(Z(.207,.902,s*.355),Z(.207,.902,s*.377),.074,GL)
+  for(let i=0;i<4;i++)bar(Z(.463+i*.06,.07,s*.185),Z(.406+i*.06,.174,s*.169),.015,orange)
+ }
+ bar(Z(.527,.026,0),Z(.207,.902,0),.052,CHINE)
+ bar(Z(.487,.055,.043),Z(.182,.9,.043),.021,orange)
+ bar(Z(.207,.902,-.338),Z(.207,.902,.338),.041,STEEL)
+ bar(Z(.447,.113,0),Z(.813,.161,0),.168,CHINE,.14,8)
+ bar(Z(.801,.161,0),Z(.838,.161,0),.136,gold,.123,8)
+ bar(Z(.834,.161,0),Z(.85,.161,0),.095,'#fffcc7',.095,8)
+ for(const s of sides)bar(Z(.856,.083,.04*s),Z(.856,.237,.04*s),.008,orange)
+
+ // Little pilots sit on the two existing fixtures. Faces are local -z, controls sit in the hands.
+ const mint='#3de7cc',coral='#ff775f',plum='#7c2f76',lilac='#ce8dff',lemon='#ffe637'
+ function helmet(p,c){
+  lens(p,0,.117,.037,.394,.337,.355,c,9)
+  lens(p,0,.015,-.172,.332,.245,.203,ink,8)
+  for(const s of sides){
+   bar(p(.32*s,.018,0),p(.391*s,.018,0),.122,orange,.105,8)
+   bar(p(.393*s,.018,0),p(.411*s,.018,0),.071,petrol)
+   for(let i=0;i<2;i++){
+    quad(p(.321*s,.071-.078*i,.018),p(.628*s-.051*s*i,.21-.117*i,.117),p(.547*s,.102-.089*i,.103),p(.322*s,-.012-.076*i,.021),gold,cream,c,orange)
+   }
+   path([p(.134*s,.349,-.159),p(.123*s,.429,.043),p(.122*s,.324,.253)],.023,cream)
+  }
+ }
+ function pilot(x,y,z,yaw,k,kind){
+  const isCoach=kind===2, coralKid=kind===1
+  const skin=[mint,coral,'#b065ec'][kind],suit=[violet,'#9cd967','#13718e'][kind]
+  const p=rig(x,y,z,yaw,k,{pitch:[.169,-.085,.128][kind],roll:[-.018,-.121,.094][kind]}).W
+  const o=(...q)=>lens(p,...q)
+  o(0,-.491,.022,.293,.362,.235,suit,8)
+  o(0,-.32,.016,.213,.106,.193,kind?cream:lemon)
+  if(!kind)helmet((u,h,d)=>p(u,h+.025,d+.068),lemon)
+  o(0,0,-.047,.33,.32,.316,skin,10)
+  if(isCoach){
+   for(let j=-1;j<=1;j++){
+    const a=j*.182
+    bar(p(a,.146,.056),p(a*1.53,.32,.223),.117,skin,.139)
+    bar(p(a*1.53,.32,.223),p(a*1.74,.378,.549),.139,lilac,.012)
+   }
+   bar(p(-.241,.222,-.115),p(.241,.222,-.115),.046,ink)
+  }
+  if(coralKid)for(const s of sides){
+   bar(p(0,.242,-.011),p(.142*s,.376,.182),.106,coral,.008)
+   bar(p(.021*s,.285,.026),p(.115*s,.365,.142),.023,cream)
+  }
+  for(const s of sides){
+   if(!isCoach){
+    for(let i=0;i<2;i++){
+     const a=.312*s,b=(.703-.076*i)*s,h=.076-.094*i
+     face([p(a,h,-.03),p(b,h+.149-.073*i,.179),p(.483*s,h-.049,.087),p(a,h-.084,0)],skin,cream,skin,skin)
+    }
+   }else{
+    o(s*.128,.233,-.218,.135,.107,.084,ink)
+    o(s*.128,.238,-.262,.115,.092,.074,orange)
+    o(s*.102,.27,-.309,.051,.031,.025,lemon,5)
+   }
+   o(.184*s,-.092,-.238,.109,.064,.082,coralKid?'#ff5269':'#ff9f94',6)
+   o(.13*s,.018,-.309,.092,.114,.063,cream,8)
+   const dx=.13*s+(isCoach?-.012:.019),dy=coralKid?.046:.02
+   o(dx,dy,-.338,.078,.1,.049,ink,8)
+   o(dx+.014,dy-.035,-.376,.052,.046,.013,coralKid?'#b34220':petrol,6)
+   o(dx-.019,dy+.044,-.374,.026,.029,.017,'#ffffff',5)
+   o(dx+.033,dy-.024,-.382,.014,.014,.009,cream,4)
+   bar(p(s*.06,.136,-.297),p(s*.175,.167,-.245),.021,isCoach?plum:petrol,.01)
+   const strap=kind?petrol:'#eaaaff'
+   path([p(.165*s,-.292,-.071),p(.126*s,-.388,-.185),p(.079*s,-.634,-.167)],.039,strap)
+   bar(p(s*.13,-.427,-.179),p(s*.122,-.487,-.177),.049,gold)
+   const hand=isCoach?[s*.247,-.612,-.561]:coralKid?[s*.144,-.467,-.246]:[s*.274,-.393,-.518]
+   const elbow=[s*.32,-.615,-.194]
+   bar(p(.204*s,-.376,0),p(...elbow),.111,suit,.098)
+   bar(p(...elbow),p(...hand),.094,suit,.073)
+   bar(p(...elbow),p(...elbow.map((a,i)=>a*.55+hand[i]*.45)),.1,kind?gold:blue,.095)
+   if(!kind)bar(p(hand[0],-.818,hand[2]-.061),p(hand[0],hand[1]+.104,hand[2]),.036,ink)
+   o(...hand,.096,.1,.085,skin)
+   for(let j=-1;j<=1;j++)o(hand[0]+.013*s,hand[1]+j*.042,hand[2]-.061,.069,.028,.033,skin,5)
+  }
+  o(0,-.137,-.305,.115,isCoach?.046:.079,.038,'#611633')
+  o(0,-.169,-.331,.063,.024,.016,'#ff6764',6)
+  o(0,-.111,-.338,.088,.02,.009,cream,6)
+  o(0,-.592,-.197,.092,.072,.047,gold,6)
+  if(isCoach){
+   helmet((u,h,d)=>p(.05+u*.853,-.508+h*.85,-.692+d*.851),cream)
+   for(const s of sides){
+    const foot=[39.054+s*.037,1.24,z+s*.225]
+    const hip=p(.14*s,-.712,0)
+    const knee=[38.673,1.354,z+s*.19]
+    bar(hip,knee,.151,petrol,.14)
+    bar(knee,foot,.138,petrol,.115)
+    lens(world,foot[0]-.043,1.245,foot[2],.202,.148,.157,ink)
+    bar(p(.241*s,-.674,.047),p(.244*s,-.793,.026),.107,'#b15927')
+    bar(p(.252*s,-.655,.03),p(.244*s,-.694,.027),.117,gold)
+   }
+  }else{
+   for(const s of sides){
+    bar(p(.105*s,-.741,0),p(.153*s,-.681,-.353),.116,suit,.084)
+    bar(p(.153*s,-.681,-.353),p(.146*s,-.935,-.329),.079,petrol)
+    o(.141*s,-.933,-.391,.101,.091,.147,cream)
    }
   }
  }
- // Arc Forge hoverboard (#18) — Left swept hull-cradle: lifted & banked toward the guest, clear of Chrome Fang & inside stage rim
- {
-  const AX=-1.35, AZ=-.55, AY=1.02
-  const AC=rig(CX+AX,top,CZ+AZ,-.35,1)
-  const A=rig(CX+AX,top+AY,CZ+AZ,-.35,1.02,{roll:.42,pitch:.14}), {K:AK,M:AM}=A
-  hullCradle(AC,A,AY,.48,.24,'#b8ff2a')
-  const dia=(lx,w,y,col,lit=false)=>AK('box',lx,y,0,w,.02,w,col,lit,0,PI/4,0)
-  dia(.72,.5,.0,STEEL);dia(.72,.44,.025,'#1b1b22');dia(-.72,.4,0,STEEL);dia(-.72,.34,.025,'#1b1b22')
-  AK('box',0,.0,0,1.5,.05,.5,STEEL);AK('box',0,.03,0,1.5,.03,.43,'#1b1b22')
-  AK('box',.45,.052,0,.5,.015,.36,'#ff5a1f',false,0,PI/4,0);AK('box',-.55,.052,0,.3,.015,.2,'#ff5a1f',false,0,PI/4,0)
-  AK('box',.45,.06,0,.2,.012,.02,'#9a2f10');AK('box',.45,.06,0,.02,.012,.2,'#9a2f10')
-  AM([1.05,.045,0],[.5,.06,.0],.03,STEEL);AM([1.0,.055,0],[.45,.055,.14],.018,'#b8ff2a',true);AM([1.0,.055,0],[.45,.055,-.14],.018,'#b8ff2a',true)
-  for(const [x,z] of [[.2,.19],[.2,-.19],[-.6,.12],[-.6,-.12],[.75,0]])AK('seed',x,.062,z,.02,.02,.02,STEEL)
-  AK('post',0,-.045,0,.36,.025,.28,'#b8ff2a',true)                            // integrated under-deck hover thruster flush to belly
+ function trainer(x,y,z,yaw,left){
+  const r=rig(x,y,z,yaw,1,{pitch:left?.169:.047,roll:left?.113:0}),p=r.W
+  const base=left?'#932a67':'#33318c', trim=left?'#ff6536':lime
+  for(const s of sides){
+   const mount=[left?27.717+s*.144:39.057+s*.149,left?1.063:1.109,z+s*.274]
+   bar(mount,p(s*.507,-.174,0),.077,petrol)
+   bar(p(.321,-.203,s*.181),p(.321,-.203,s*.398),.127,gold,.104,8)
+   bar(p(.321,-.203,s*.396),p(.321,-.203,s*.427),.061,ink)
+   const profile=[[ -1.02,.021,.166],[-.76,-.034,.347],[-.018,-.05,.423],[.686,.064,.347],[1,.155,.073]]
+   for(let j=1;j<profile.length;j++){
+    const section=([a,b,c])=>[p(a,b+.226,s*c),p(a,b+.017,s*c),p(a,b-.157,s*c*.718),p(a,b-.189,0)]
+    const a=section(profile[j-1]),b=section(profile[j])
+    quad(a[0],b[0],b[1],a[1],j===1?cream:trim,base,base,j===3?trim:cream)
+    quad(a[1],b[1],b[2],a[2],base,base,ink,petrol)
+    quad(a[2],b[2],b[3],a[3],petrol,ink,ink,ink)
+    bar(a[0],b[0],.019,cream)
+   }
+   quad(p(-.987,.096,.165*s),p(-.951,.39,.333*s),p(-.688,.376,.33*s),p(-.418,.136,.321*s),base,trim,base,base)
+   if(!left)quad(p(-.45,.055,.342*s),p(-.657,.066,.645*s),p(-.36,.101,.617*s),p(.12,.02,.37*s),trim,blue,trim,base)
+   starlet((u,v,h)=>p(-.498+.123*u,.046+.123*v,(.41+h*.11)*s),5)
+   for(let i=0;i<3;i++)bar(p(-.86+i*.06,.199,.353*s),p(-.81+i*.06,.225,.372*s),.012,gold)
+   if(left){
+    // Stencilled 24, on both chines, follows the angle of the old hull.
+    for(const [i,segments] of ['abged','fgbc'].entries()){
+     const digit=(u,v)=>p(.176+i*.189+u*.123,.014+v*.196,s*(.418-.102*(.176+i*.189+u*.123)))
+     const strokes={a:[0,1,1,1],b:[1,1,1,.5],c:[1,.5,1,0],d:[0,0,1,0],e:[0,0,0,.5],f:[0,1,0,.5],g:[0,.5,1,.5]}
+     for(const seg of segments){const [x,y,a,b]=strokes[seg];bar(digit(x,y),digit(a,b),.021,cream,.021,4)}
+    }
+   }
+  }
+  r.K('box',-.369,.21,0,.178,.566,.538,ink,false,0,0,.21)
+  r.K('box',-.034,.023,0,.802,.14,.543,petrol)
+  r.K('box',.634,.177,0,.376,.168,.51,base,false,0,0,.123)
+  for(const s of sides)lens(p,.78,.277,.129*s,.151,.079,.089,cream)
+  bar(p(.722,.259,.196),p(.681,.788,.237),.012,STEEL)
+  quad(p(.68,.781,.237),p(.981,.832,.29),p(1.137,.707,.31),p(.689,.661,.237),gold,lemon,orange,red)
  }
- // Zoomkin hover scooter (#21) — Right swept hull-cradle: lifted & angled clearly above Chrome Fang and inside stage rim
- {
-  const ZX=1.35, ZZ=-.55, ZY=.80
-  const ZC=rig(CX+ZX,top,CZ+ZZ,PI+.35,1)
-  const Z=rig(CX+ZX,top+ZY,CZ+ZZ,PI+.35,1.02,{roll:-.24,pitch:.12}), {K:ZK,M:ZM}=Z
-  hullCradle(ZC,Z,ZY,.42,.20,'#2f7bff')
-  ZK('box',0,0,0,1.3,.07,.4,'#14141c');ZK('box',.7,0,0,.3,.07,.3,'#14141c',false,0,PI/4,0)
-  ZK('box',-.7,.04,0,.14,.04,.36,'#14141c',false,0,0,.4)
-  ZK('box',0,.042,.185,1.2,.015,.024,'#ff5a1f',true);ZK('box',0,.042,-.185,1.2,.015,.024,'#ff5a1f',true)
-  ZK('box',.84,.01,0,.05,.05,.26,'#ffffff',true)
-  for(const lx of [.5,-.5]){ZK('post',lx,-.055,0,.2,.03,.2,'#2f7bff',true);ZK('post',lx,-.075,0,.12,.02,.12,STEEL)}
-  ZM([.5,.04,0],[.36,1.14,0],.04,'#14141c');ZM([.52,.04,.04],[.38,1.14,.04],.014,'#ff5a1f',true)
-  ZM([.36,1.14,-.32],[.36,1.14,.32],.035,'#14141c')
-  for(const sx of [-1,1])ZM([.36,1.14,sx*.2],[.36,1.14,sx*.34],.058,'#2a6cff')
+ // West cradle stays above the existing stock slots. East gantry carries the training tub.
+ trainer(27.807,1.597,64.361,1.32,true)
+ pilot(27.894,2.417,64.156,.818,1.092,0)
+ trainer(38.92,1.366,64.91,-1.35,false)
+ pilot(38.781,2.143,65.076,-.198,1.038,1)
+ pilot(38.755,2.328,62.992,-1.692,1.151,2)
+
+ // Warm sealed tile floor. Paint long diagonal sunlight and pools of reflected colour
+ // into its shared corners, then lay the lane markings and the projected wing silhouette.
+ const {box}=ctx
+ const tile=(x,z)=>{
+  const r=Math.hypot(x-CX,z-CZ),k=Math.max(0,Math.min(1,r-2.01))
+  const ray=Math.max(0,sin(x*2.143-z*1.033))**4
+  const shade=mix('#b75f59','#ffd47c',.48+.17*sin(x*.811+z)+.33*ray)
+  return mix('#533550',shade,k)
+ }
+ for(let j=0;j<10;j++)for(let i=0;i<12;i++){
+  const x=24+i*1.32,z=56.24+j*1.36
+  const a=[[x,.086,z],[x+1.309,.086,z],[x+1.309,.086,z+1.348],[x,.086,z+1.348]]
+  face(a,...a.map(([x,,z])=>tile(x,z)))
+ }
+ const arc=(a,b,x,z,r,w,c)=>{
+  const at=(t,v)=>[x+cos(t)*(r+v),.092,z+sin(t)*(r+v)]
+  for(let i=0;i<42;i++){
+   const t=a+(b-a)*i/42,u=a+(b-a)*(i+1)/42
+   quad(at(t,0),at(u,0),at(u,w),at(t,w),c,c,mix(c,cream,.116),c)
+  }
+ }
+ arc(-PI*.896,PI*.543,CX,CZ,3.661,.207,'#186278')
+ arc(-PI*.896,PI*.543,CX,CZ,3.893,.051,cream)
+ arc(-.371,1.256,24.94,58.09,4.842,.118,petrol)
+ arc(-.371,1.256,24.94,58.09,5.024,.031,cream)
+ for(const x of [31.4,33,34.6])for(const z of [59.438,59.648])for(const s of sides){
+  quad([x,.106,z],[x+s*.274,.106,z-.132],[x+s*.274,.106,z-.048],[x,.106,z+.095],gold,orange,gold,lemon)
+ }
+ for(const s of sides){
+  const shadow=(u,v)=>[32.788+u*s,.097,60.272+v+.093*u*s]
+  quad(shadow(0,-.248),shadow(1.412,-.118),shadow(1.704,.228),shadow(0,.479),'#80434d','#a35346','#b7624b','#864156')
+  rim((u,h,v)=>shadow(1.734+u,v*.72),[[.32,0],[.505,0,'#ab5a4e','#994f48']],12)
+ }
+ box(35.487,.111,59.469,.698,.029,.257,ink)
+ for(let i=0;i<3;i++)lens(world,35.28+i*.204,.131,59.465,.083,.032,.094,[red,lemon,lime][i],7)
+ // Laminated sandstone service bays. Small pilots can inspect the jets from either side.
+ for(const s of sides){
+  const west=s<0,x=west?27.166:39.388,z=west?65.078:63.341
+  const material=west?'#b34836':'#5a366f',edge=west?'#ff8350':'#ad5d9d'
+  const wall=(u,h,d)=>[x-s*d,h,z+u]
+  const W=west?1.786:2.456
+  for(let j=0;j<5;j++){
+   const p=j/5*2*W-W,q=p+2*W/5
+   quad(wall(p,1.091,.015),wall(q,1.091,.015),wall(q,3.834,.015),wall(p,3.834,.015),ink,material,ink,CHINE)
+   const A=wall(p,3.791,.362),B=wall(q,3.824,.356),C=wall(q,4.364+.33*sin(j),.145),D=wall(p,4.364+.33*sin(j-1),.145)
+   const E=wall((p+q)*.5,4.033,.411)
+   face([A,B,E],material,edge,material)
+   face([B,C,E],material,material,edge);quad(C,D,A,E,material,edge,material,material)
+  }
+  for(const h of [2.921,3.781]){
+   box(...wall(0,h,.241),.536,.092,2*W,material)
+   bar(wall(-W,h-.02,.498),wall(W,h-.02,.498),.026,'#ffda83',.026,4)
+   for(let j=0;j<4;j++){
+    const u=(j-1.5)*W*.485
+    bar(wall(u-.283,h-.054,.344),wall(u+.283,h-.054,.344),.023,'#fff6ae')
+   }
+  }
+  const coats=[mint,lemon,cream,'#fb4261',violet,orange]
+  for(let j=0;j<4;j++){
+   const u=(j-1.5)*W*.494,coat=coats[j+(west?0:2)]
+   const [a,b,c]=wall(u,3.215,.307)
+   jet(rig(a,b,c,PI/2-s*.295,west?.335:.42,{roll:.16*s,pitch:.065*j-.07}).W,coat,j%2?blue:teal)
+   bar(wall(u,2.96,.295),wall(u,3.137,.295),.041,petrol)
+  }
+  if(west){
+   for(let j=0;j<4;j++){
+    const p=(u,h,d)=>wall(1.413+.06*j+.314*u-.201*j*h,1.078+h*(1.062+.13*j),.23+j*.119+d)
+    const a=coats[j+1]
+    quad(p(-.29,0,0),p(.25,0,0),p(.29,.79,0),p(-.347,.9,0),a,material,a,a)
+    face([p(-.347,.9,0),p(-.194,1.05,0),p(.29,.79,0)],a,cream,a)
+    starlet((u,v,h)=>p(.245*u,.69+v*.104,.018+h*.043),4,lemon)
+   }
+   for(let j=0;j<4;j++){
+    const [a,b,c]=wall(-1.304+j*.692,.536,.397)
+    box(a,.35,c,.53,.088,.665,material)
+    helmet(rig(a,b,c,1.008,.477).W,coats[j+2])
+   }
+   box(27.929,.966,64.96,.051,.056,3.791,orange,0,0,0,true)
+  }else{
+   // Exposed panel diamonds, a tethered driver in its service recess, and a wing charm.
+   box(39.125,1.056,63,.67,.105,5.949,plum)
+   box(39.198,.553,63,.292,.943,5.916,material)
+   for(let j=0;j<6;j++){
+    const a=60.544+j*.98
+    box(39.041,.55,a,.015,.816,.93,j===1?ink:'#bc7151')
+    if(j!==1)box(39.027,.537,a,.02,.312,.312,CHINE,PI/4)
+    bar([39.011,.981,a-.412],[39.011,.981,a+.406],.019,gold)
+    if(j===1){
+     bar([38.824,.668,a-.118],[38.824,.668,a+.171],.089,orange)
+     bar([38.823,.668,a+.167],[38.823,.668,a+.291],.029,STEEL)
+     bar([38.817,.652,a],[38.817,.396,a-.025],.063,teal)
+     path([[38.817,.396,a-.025],[38.813,.274,a-.016],[38.816,.264,a+.163],[38.815,.564,a+.057]],.013,gold)
+    }
+   }
+   bar([38.787,1.081,62.416],[38.783,.681,62.416],.013,gold)
+   for(const sign of sides)for(let j=0;j<3;j++){
+    const a=.67-j*.058
+    face([[38.751,a,62.416],[38.756,a+.149,62.416+sign*(.328-.054*j)],[38.756,a-.08,62.416+sign*.071]],orange,cream,gold)
+   }
+   starlet((u,v,h)=>[38.723-h*.14,.615+v*.147,62.416+u*.147])
+   for(let j=0;j<4;j++)helmet(rig(39.147,1.793,60.83+j*.584,-1.315,.519).W,coats[j])
+  }
+ }
+ // A brass light well and ivory keel straps dress each existing gas cell at its original height.
+ for(let j=0;j<4;j++){
+  const x=20+5.3*j,c=['#ff3956','#1cded3','#c05af4','#ffbb1f'][j]
+  const bulb=(u,h,v)=>[x+u,h,64+v*1.231]
+  rim(bulb,[[1.49,4.499],[1.034,3.997,c,cream],[.879,3.936,cream,'#bd6a39'],[.711,3.913,'#a9522c',gold],[.58,3.902,orange,lemon],[.188,3.901,'#ffda60','#fffdd4']],12)
+  face(seq(12,t=>bulb(.192*cos(t),3.901,.192*sin(t))),'#fffdd4')
+  for(let i=0;i<8;i++){
+   const a=i*PI/4
+   const knee=(r,t,y)=>bulb(r*cos(a+t),y,r*sin(a+t))
+   quad(knee(.88,-.051,3.921),knee(.88,.051,3.921),knee(1.828,.033,4.747),knee(1.828,-.033,4.747),gold,cream,cream,'#d38159')
+  }
+  bar([x,5.581,64],[x,8.185,64],.053,petrol)
+ }
+ for(const h of [4.71,5.021])box(32.87,h,68.626,13.8,.084,.133,petrol)
+ for(let j=0;j<26;j++){
+  const x=26.24+j*.517
+  bar([x,4.714,68.627],[x+.28,5.033,68.627],.017,teal)
+  if(j>8&&j<17)continue
+  face([[x,4.69,68.64],[x+.405,4.69,68.64],[x+.263,4.176-.317*sin(j),68.517]],[orange,blue,cream,mint][j%4],gold,[red,blue,ink,teal][j%4])
  }
  // Central low maritime skiff demo hull-cradle deck pad (lx in [-0.58, +0.58], lz in [-1.44, -0.44], clear of Chrome Fang & totem)
  {
-  const {TU}=B
+  const TU=(pts,r,c)=>path(pts.map(q=>B.W(...q)),r,c)
   K('round',0,.028,-.94,.46,.032,.52,HULL)                                    // sculpted maritime hull-floor deck base
   K('box',0,.052,-.94,.56,.014,.64,'#171b28')                                 // non-slip stand-on skiff demo pad
   for(let i=0;i<3;i++)K('box',0,.062,-1.14+i*.20,.38-i*.04,.008,.026,GL,true) // aqua deck grip stripes
@@ -1528,16 +1893,23 @@ function hoverGear(g){
   for(const sz of [-1,1]){
    ST.K('post',2.48,.20,sz*.31,.042,.04,.042,HULL)
    ST.K('post',2.02,.38,sz*.31,.042,.04,.042,HULL)
-   ST.TU([[2.48,.18,sz*.31],[2.48,.68,sz*.31],[2.42,.73,sz*.31],[2.08,.89,sz*.31],[2.02,.87,sz*.31],[2.02,.36,sz*.31]],.022,GL,false,true)
+   path([[2.48,.18,sz*.31],[2.48,.68,sz*.31],[2.42,.73,sz*.31],[2.08,.89,sz*.31],[2.02,.87,sz*.31],[2.02,.36,sz*.31]].map(q=>ST.W(...q)),.022,GL)
    ST.M([2.48,.44,sz*.31],[2.02,.60,sz*.31],.014,STEEL)
    ST.M([2.34,.77,sz*.31],[2.16,.85,sz*.31],.028,'#b8ff2a')                   // high-vis lime child grip sleeve
   }
  }
  // Grounded front stage sign with backing bar & mounting brackets into the drum (no floating sign ends)
  const sg=rig(CX,0,CZ-2.36,0,1)
- sg.K('box',0,.17,.035,2.62,.24,.04,'#26233b')
+ sg.K('box',0,.2,.035,3.15,.228,.04,'#26233b')
  for(const sx of [-1,1])sg.M([sx*1.12,.17,.05],[sx*1.12,.17,.42],.028,'#3a3560')
- ctx.sign('Hover gear  ·  Arc Forge · Zoomkin · Cloud Racers',CX,.17,CZ-2.385,2.56,.2,'#26233b',0,'#9fe8ff')
+ ctx.sign('Hover gear  ·  Arc Forge · Zoomkin · Cloud Racers',CX,.2,CZ-2.385,3.142,.213,'#26233b',0,'#fff2cd')
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ geo.setIndex(idx)
+ const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
+ mesh.name='R3 · Skiff Works · banking school'
+ g.add(mesh)
 }
 
 // ===== A4 · Moon Buddies run: Pop Ops Rock Drop (Studio #137) and Updraft Sky Seeds (Studio #145) ====================================================

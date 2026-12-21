@@ -137,7 +137,8 @@ export function site(){
  for(let i=0;i<100;i++){
     const x=107+9*sin(i*2.1)+5*cos(i*.31),z=115-i*1.15
     plant(x,0,z,1.7+sin(i),i%3)
-    if(i<42&&-137+i*2.3>-112)plant(-137+i*2.3,0,88+sin(i)*2,2+.7*cos(i),i%2)
+    // A low shore plant at the boarding lookout keeps the two ramps visible.
+    if(i<42&&-137+i*2.3>-112)plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
     if(k==='Basin')continue // open water, not paving
@@ -152,7 +153,7 @@ export function site(){
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.stalls)){
    pad([x+.1,z+.1,X-x-.2,Z-z-.2],0,.055,k.startsWith('Bay')?'#b98993':'#8b92a4')
-   if(k[0]==='B'||parseInt(k.slice(1))%3===1)continue
+   if(k[0]==='B'||parseInt(k.slice(1))%3===1||['G06','G08','G09'].includes(k))continue
    let a=(x+X)/2,b=(z+Z)/2
    put('stone',a,.73,b,1.25,.75,2.16,C[k.charCodeAt(2)%8]);put('round',a,1.14,b,.87,.59,1.4,'#233856')
  }
@@ -164,7 +165,7 @@ export function site(){
     put('stone',21+22*cos(t),-.49,-46+10*sin(t),4,1.15,2.5,'#716384')
  }
  put('post',21,-.22,-46,22,.5,11,'#35afb9')
- const water=[[0,.12,28],[-3,.12,19],[-3,.12,12],[-3,.12,1],[-3,.12,-14],[-2,.12,-26],[10,.12,-34],[21,.12,-40]]
+ const water=[[0,.12,28],[-3,.12,19],[-3,.12,12],[-3,.12,1]]
  tube(water,.28,'#53efe0',true,true)
  for(let n=0;n<2;n++){
     const [x,z,r]=n?[116,-42,14]:[34,-68,17.5]
@@ -191,14 +192,14 @@ export function site(){
  for(let x of [-17,17])for(let j=0;j<4;j++)
     put('stone',x,17.2+j*.6,60,5-j*.6,1.3,4-j*.48,C[1+j%2])
  for(const x of [-10,10]){
-   put('flute',x,1.77,-22,1.77,3.54,1.3,C[1])
+   put('flute',x,1.96,-22,1.77,3.92,1.3,C[1])
    for(let j=0;j<5;j++){
      const z=-15.8+j*3.85
      put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2])
      plant(x*(1-j*.032),3.4,z,.9,j%2)
    }
  }
- box(0,3.37,-22,22,.34,3,C[1]) // The facade sign carries the name; the rail beam stays clear so the portal lip reads (integrator)
+ box(0,3.95,-22,22,.34,.8,C[1]) // The facade sign carries the name; the rail beam stays clear so the portal lip reads (integrator)
  // Reuse the checked eased centreline; avoid thousands of tiny draw calls.
  const path=D.track.filter((_,i)=>i%5===0).map(([x,z,y])=>[x,y-.58,z])
  path.push(path[0])
@@ -374,8 +375,7 @@ export function structure(){
     for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.2+.18*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
  }
  box(0,12.4,-.12,13,15,.5,C[1])
- for(let i=0;i<3;i++)put('band',0,12.4,-.8,4.7-i*.69,4.7-i*.69,2,C[3+i],0,0,0,i===2)
- sign('Wonder Wheel',0,12.4,-1,19,3.3)
+ // The portal rings and dimensional marquee are fitted in sky-coach.mjs.
  for(let x=-70;x<36;x+=6){
    // The dock hall (x -65..-44) runs to z 84, so the rear facade steps back behind it there.
    box(x+3,x<0?5:2.85,x>=-64&&x<-44?84.15:81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')

@@ -213,7 +213,7 @@ function side(r,which,others,wd,hA,hB,col){
 function bollard(x,z,S,tall=1,h0=0){
  ctx.put('post',x,Y0+h0+.5*tall,z,.085,1*tall,.085,mix(S.c,INK,.15))
  ctx.put('post',x,Y0+h0+.8*tall,z,.092,.14,.092,'#f7f2e4')
- ctx.put('seed',x,Y0+h0+1.02*tall,z,.09,.05,.09,YEL,0,0,0,true)
+ if(x!==-41.5||z<24)ctx.put('seed',x,Y0+h0+1.02*tall,z,.09,.05,.09,YEL,0,0,0,true)
 }
 function cutZebra([x0,x1,z0,z1],long){
  let out=[[long?x0:z0,long?x1:z1]]
@@ -247,7 +247,8 @@ function lanes(){
    for(let t=3.5;t<L-1;t+=7){
      for(const sd of [-1,1]){
        const [px,pz]=long?[x0+t+(sd>0?.35:0),(z0+z1)/2+sd*.26]:[(x0+x1)/2+sd*.26,z0+t+(sd>0?.35:0)]
-       if(Math.min(x1-x0,z1-z0)<1)continue
+       // The plaza stretch has flush low-poly prints in shiftChange().
+       if(Math.min(x1-x0,z1-z0)<1||(x0===-41.4&&pz>22))continue
        ctx.put('seed',px,Y0+H+.03,pz,.11,.012,.16,S.c,0,long?PI/2:0)
        for(const j of [-1,0,1]){const [tx,tz]=long?[px+.2,pz+j*.07]:[px+j*.07,pz+.2];ctx.put('seed',tx,Y0+H+.03,tz,.035,.012,.04,S.c)}
      }
@@ -741,7 +742,8 @@ function tugger(x,z,dir,cars=3,body='#ffcc33',k=0){
 function mirror(x,z,h=2.55,r=.3){
  grp('shellB')
  ctx.beam([x,Y0,z],[x,Y0+h,z],.04,'#3a4256')
- ctx.put('seed',x,Y0+h+.1,z,r,r,r,'#cfeaf4')
+ const spine=x>=-48&&x<=-38&&z>22&&z<43
+ ctx.put(spine?'round':'seed',x,Y0+h+.1,z,r,r,r,'#cfeaf4')
  ctx.put('post',x,Y0+h-.2,z,.07,.08,.07,YEL)
 }
 const wood='#c28b52'
@@ -752,6 +754,479 @@ function bench(x0,x1,z0,z1,S,faceN=true){
  bx(back[0],back[1],back[2],back[3],.3,.8,mix(S.c,INK,.1))
  for(const [a,b] of long?[[x0+.15,z0+.1],[x1-.15,z0+.1]]:[[x0+.1,z0+.15],[x0+.1,z1-.15]])bx(a-.05,a+.05,b-.05,b+.05,0,.22,'#444b5e')
 }
+
+// Spine Street at the plaza. All the enamel, painted illumination and glass share
+// vertex colours. Keep the roof and staff in their own switchable deck groups.
+function shiftChange(){
+ const buckets=new Map(),colors=new Map()
+ const dark='#18162c',iron='#353552',blue='#2450bd',gold='#ffc236',hot='#ff681f',red='#eb3340',aqua='#32fff4',milk='#fffad5'
+ const shade=(c,t)=>mix(c,'#161331',t),light=(c,t)=>mix(c,'#fff6de',t)
+ const tau=2*PI,ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+ function local(x,z,a=0,group='shellB',base=0){
+   grp(group)
+   if(!buckets.has(group))buckets.set(group,{p:[],c:[]})
+   const {p,c}=buckets.get(group),co=cos(a),si=sin(a)
+   function point([u,h,v],color){
+     p.push(x+co*u+si*v,Y0+h+base,-z-si*u+co*v)
+     if(!colors.has(color))colors.set(color,new T.Color(color))
+     const rgb=colors.get(color);c.push(rgb.r,rgb.g,rgb.b)
+   }
+   function face(q,col){
+     const add=i=>point(q[i],Array.isArray(col)?col[i]:col)
+     for(let i=1;i<q.length-1;i++){add(0);add(i);add(i+1)}
+   }
+   const front=(pts,v,col)=>face(pts.map(([u,h])=>[u,h,v]),col)
+   const floor=(pts,h,col)=>face(pts.map(([u,v])=>[u,h,v]),col)
+   const join=(A,B,col)=>{
+     for(let i=0;i<A.length;i++){
+       const j=(i+1)%A.length
+       face([A[i],A[j],B[j],B[i]],typeof col==='function'?col(i):col)
+     }
+   }
+   // Loft convex panels with a dark return and a bevel tapering to the front.
+   function panel(q,v,d,col,b=0){
+     const mid=k=>q.reduce((t,r)=>t+r[k],0)/q.length
+     const u=mid(0),h=mid(1),back=q.map(([x,y])=>[x,y,v-d]),rim=q.map(([x,y])=>[x,y,v-b*.25])
+     face(back,shade(col,.38))
+     join(back,rim,i=>shade(col,.28+.15*sin(i*2)))
+     const edge=q.map(([x,y])=>[x+(u-x)*b,y+(h-y)*b,v])
+     if(b)join(rim,edge,i=>q[i][1]>h?light(col,.36):shade(col,.18))
+     face(edge,edge.map(t=>t[1]>h?col:shade(col,.23)))
+   }
+   const oct=(u,h,w,H,r)=>[[u-w/2+r,h-H/2],[u+w/2-r,h-H/2],[u+w/2,h-H/2+r],[u+w/2,h+H/2-r],[u+w/2-r,h+H/2],[u-w/2+r,h+H/2],[u-w/2,h+H/2-r],[u-w/2,h-H/2+r]]
+   function box(u,h,v,w,H,d,col){
+     ctx.put('box',x+co*u+si*v,Y0+h+base,z+si*u-co*v,w,H,d,col,0,a)
+   }
+   function rect(u,h,v,w,H,col){
+     front([[u-w/2,h-H/2],[u+w/2,h-H/2],[u+w/2,h+H/2],[u-w/2,h+H/2]],v,col)
+   }
+   const disc=(u,h,v,r,col,n=12,ry=r)=>front(ring(n,t=>[u+cos(t)*r,h+sin(t)*ry]),v,col)
+   function rod(A,B,r,col,n=6,R=r,cap=true){
+     const axis=new T.Vector3(...B).sub(new T.Vector3(...A)).normalize()
+     const U=new T.Vector3(0,Math.abs(axis.y)>.95?0:1,Math.abs(axis.y)>.95?1:0).cross(axis).normalize()
+     const W=axis.clone().cross(U)
+     const loop=(O,l)=>ring(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
+     const P=loop(A,r),Q=loop(B,R)
+     join(P,Q,i=>{
+       const k=cos(tau*(i+.5)/n-.55),br=k>.72?light(col,.34):shade(col,.19-.18*k)
+       return [shade(br,.15),shade(br,.15),br,br]
+     })
+     if(cap){face(P,shade(col,.2));face(Q,light(col,.12))}
+   }
+   const tube=(pts,r,col,n=6)=>{for(let i=1;i<pts.length;i++)rod(pts[i-1],pts[i],r,col,n)}
+   const cyl=(u,h,v,r,H,col,n=8,R=r)=>rod([u,h-H/2,v],[u,h+H/2,v],r,col,n,R)
+   function oval(u,h,v,w,H,d,col,n=7){
+     const row=(y,s)=>ring(n,t=>[u+w*cos(t)*s,h+H*y,v+d*sin(t)*s])
+     const a=row(-.51,.78),b=row(.27,1),e=row(.81,.61)
+     join(a,b,i=>[shade(col,.56),shade(col,.56),shade(col,.12),col])
+     join(b,e,i=>[shade(col,.15),col,light(col,.36),light(col,.22)])
+     for(let i=0;i<n;i++){
+       face([a[i],a[(i+1)%n],[u,h-H,v]],shade(col,.56))
+       face([e[i],e[(i+1)%n],[u,h+H,v]],light(col,.32))
+     }
+   }
+   function pool(u,h,v,w,d,col,edge,n=12){
+     const q=ring(n,t=>[u+w*cos(t),h,v+d*sin(t)])
+     for(let i=0;i<n;i++)face([[u,h,v],q[i],q[(i+1)%n]],[col,edge,edge])
+   }
+   return {face,front,floor,panel,oct,box,rect,disc,rod,tube,cyl,oval,pool}
+ }
+ // Cutaway on the west end of the lagoon plant's existing north return.
+ {
+   const {panel,oct,rect,disc,rod,tube,front,cyl,face}=local(-37.68,27.23,-.93)
+   panel(oct(0,1.94,2.53,3.61,.28),.11,.55,iron,.06)
+   panel(oct(0,.46,2.68,.81,.12),.61,.87,'#39448d',.1)
+   panel(oct(-.31,.22,2.21,.41,.11),.77,1.1,'#247395',.16)
+   rect(-.31,.36,.783,1.81,.034,aqua)
+   panel(oct(-.34,1.84,1.89,2.34,.38),.58,.65,hot,.08)
+   panel(oct(-.34,1.85,1.72,2.19,.33),.615,.07,dark,.07)
+   panel(oct(-.34,1.85,1.60,2.1,.34),.67,.07,gold,.08)
+   const glass=oct(-.34,1.85,1.37,1.92,.30)
+   front(glass,.678,['#39eff1','#2fead5','#0d838d','#006698','#0a4380','#159eae','#08416e','#0d698d'])
+   // Blades, countershaded faces on the twisted water ribbon and a folded skiff.
+   for(let i=0;i<6;i++){
+     const a=i*PI/3
+     const pt=(t,r)=>[-.34+r*cos(t),1.35+r*sin(t)]
+     front([pt(a,.055),pt(a+.3,.41),pt(a+.69,.44),pt(a+.85,.24)],.691,['#d77419','#ffe857',milk,gold])
+   }
+   disc(-.34,1.35,.70,.13,'#dd6b27');disc(-.34,1.35,.705,.083,milk,8)
+   let last
+   for(let i=0;i<=23;i++){
+     const t=i/23,h=.94+t*1.82,a=t*8.4-.74,u=-.35+.445*sin(a)
+     const row=[-.09,-.048,-.019,.09].map(dx=>[u+dx,h,.715+.018*cos(a)])
+     if(last)for(let j=0;j<3;j++){
+       const col=['#0dc9de','#fbffff',aqua][j],edge=['#4cfeff','#beffff','#17c3bc'][j]
+       face([last[j],last[j+1],row[j+1],row[j]],[col,edge,edge,col])
+     }
+     last=row
+   }
+   front([[-.49,1.97],[.07,1.94],[-.02,1.84],[-.39,1.86]],.75,['#ff90e4','#fff6ee','#951c85','#f4238a'])
+   front([[-.17,2],[-.17,2.38],[-.44,2.01]],.751,['#ff38a6','#ffe5fc','#ff289f'])
+   front([[-.13,2.31],[-.12,2],[.05,1.99]],.752,'#ff79de')
+   for(let i=0;i<16;i++){
+     const u=-.34+.55*sin(i*13.77),h=1.17+1.38*(i%9)/9,r=.018+.032*(i%3)/2
+     disc(u,h,.74,r,'#92ffff',6);disc(u+.007,h-.008,.742,r*.63,'#169ca8',6)
+   }
+   for(const u of [-.97,.284])rect(u,1.85,.757,.016,1.27,'#adffff')
+   for(const [u,h] of oct(-.34,1.85,1.51,2.005,.33))disc(u,h,.69,.041,STEEL,6)
+   panel([[-1.28,2.82],[-1.26,3.13],[-.65,3.63],[.2,3.63],[.58,3.26],[1.18,3.08],[1.25,2.8]],.54,.77,hot,.13)
+   for(const [h,r,H,c] of [[3.65,.49,.18,dark],[3.79,.42,.2,hot],[3.91,.51,.12,iron]])cyl(-.29,h,.07,r,H,c,10)
+   for(const [u,h,r,s] of [[.79,2.48,.353,1],[1.075,1.99,.246,-1]]){
+     rod([u,h,.1],[u,h,.46],r,dark,12)
+     disc(u,h,.465,r*.93,gold);disc(u,h,.47,r*.81,'#ffeec3')
+     for(let i=0;i<7;i++){
+       const a=(i-3)*.59
+       disc(u+.687*r*sin(a),h+.687*r*cos(a),.475,r*.052,iron,4)
+     }
+     front([[u-.035,h+s*.032],[u+.035,h-s*.029],[u+s*r*.485,h+r*.48]],.48,dark)
+     disc(u,h,.49,r*.115,dark,7)
+   }
+   panel(oct(.75,1.63,.65,.34,.067),.43,.36,gold,.14)
+   for(let i=0;i<3;i++)rect(.75,1.54+i*.087,.44,.4+.04*i,.054,dark)
+   rod([.93,1.05,.11],[.93,1.05,.6],.145,gold)
+   const wheel=ring(14,t=>[.93+.402*cos(t),1.05+.402*sin(t),.63])
+   tube([...wheel,wheel[0]],.058,red,5)
+   for(let i=0;i<5;i++)rod([.93,1.05,.63],[.93+.4*cos(i*tau/5),1.05+.4*sin(i*tau/5),.63],.039,red,5)
+   disc(.93,1.05,.693,.095,red,8);disc(.93,1.05,.697,.051,STEEL,6)
+   tube([[.76,.57,.56],[.76,.57,.84],[.86,.44,.92],[.86,.18,.92]],.105,'#18cdd5',8)
+   cyl(.86,.18,.92,.17,.2,iron);cyl(.86,.29,.92,.15,.058,gold)
+   rect(-.34,.56,.622,.338,.318,COOL);rect(-.34,.56,.626,.252,.252,blue)
+   for(const u of [-1.15,-.72,.12,.47])disc(u,.53,.625,.054,STEEL,6)
+ }
+
+ // Main, sight sections and service lines. Keep the Spine and plaza headers clear.
+ {
+   const {rod,tube,box,front,disc,rect,face}=local(0,0,0,'lidB')
+   const main=(x0,x1,h,z,r,c)=>{
+     rod([x0,h,-z],[x1,h,-z],r,c,10)
+     for(const x of [x0+.035,x1-.035]){
+       rod([x-.055,h,-z],[x+.055,h,-z],r*1.17,iron,10)
+       rod([x-.032,h,-z],[x+.032,h,-z],r*1.22,gold,10)
+     }
+     if(c===blue)return
+     const v=-z+r*1.004
+     rect((x0+x1)/2,h+.026,v,x1-x0-.2,.028,aqua)
+     for(let i=0;i<7;i++){
+       const u=x0+.24+(x1-x0-.48)*i/6
+       disc(u,h+r*.55*sin(i*1.7),v,.028+i%3*.013,'#d3ffff',6)
+     }
+     const m=(x0+x1)/2
+     front([[m-.07,h+.093],[m+.084,h],[m-.07,h-.093]],v+.007,milk)
+   }
+   for(const [x0,x1,c] of [[-48,-45.9,blue],[-45.9,-44.38,'#11bec8'],[-44.38,-41.1,blue],[-41.1,-39.5,'#12adbf'],[-39.5,-38,blue]])main(x0,x1,3.66,25.64,.25,c)
+   tube([[-38,3.66,-25.64],[-37.72,3.66,-25.94],[-37.72,3.66,-27.43]],.25,blue,9)
+   tube([[-37.73,3.62,-27.44],[-37.73,3.62,-24.7],[-38.24,3.62,-24.18],[-38.24,3.62,-18.42]],.275,blue,9)
+   for(const z of [19,21,22.7,24.84,26.46]){
+     rod([z<24?-38.24:-37.73,3.62,-z-.07],[z<24?-38.24:-37.73,3.62,-z+.07],.31,gold,10)
+   }
+   for(const [z,h,r,c] of [[24.62,3.82,.125,hot],[24.26,3.78,.092,'#ed5230'],[24.01,3.65,.058,gold],[30.36,3.45,.083,hot],[30.63,3.46,.055,gold],[35.5,3.53,.13,blue]]){
+     rod([-48,h,-z],[-37.65,h,-z],r,c,7)
+     rod([-37.65,h,-z],[-37.65,4,-z],r,c,7)
+     for(let x=-47;x<-38;x+=2.85)rod([x,h,-z],[x+.105,h,-z],r*1.32,iron,6)
+   }
+   for(const x of [-46.52,-43.68,-40.74,-39.33]){
+     box(x,3.965,-31.1,.115,.135,16.2,iron)
+     for(const z of [24.4,25.65,30.5,35.5])box(x,3.76,-z,.078,.51,.089,iron)
+   }
+   for(const x of [-36.1,-35.48,-35.14,-33.88,-32.1]){
+     const c=x===-36.1?hot:x===-35.48?gold:x===-32.1?blue:'#be5238'
+     rod([x,3.37,-27.76],[x,3.37,-18.3],.105,c,7)
+     for(const z of [20.3,23.6,26.68])rod([x,3.37,-z-.08],[x,3.37,-z+.08],.14,iron,7)
+   }
+   for(const [i,[x,z,h]] of [[-44.1,26.52,3.76],[-40.36,25,3.48],[-46.31,30.5,3.2],[-43,32.7,3.43],[-41,36.3,3.57],[-46.5,38.6,3.44],[-34.48,24,3.16],[-31.4,21,3.12],[-37.3,21.9,3.32]].entries()){
+     box(x,h,-z,1.19,.15,.48,iron)
+     box(x,(h+4)/2,-z,.16,4-h,.16,dark)
+     for(const s of [-1,1])face([[x-.515,h-.08,-z+s*.027],[x+.515,h-.08,-z+s*.027],[x+.515,h-.08,-z+s*.176],[x-.515,h-.08,-z+s*.176]],i%5===1?'#d7ffff':'#ffdc89')
+   }
+   // Layered amber arcs under the existing saucer.
+   const ringAt=(r,t,y)=>[-33.5+r*cos(t),y,-34+r*.64*sin(t)]
+   for(let i=0;i<30;i++){
+     const a=tau*i/30,b=a+tau/30
+     face([ringAt(8.59,a,3.22),ringAt(8.59,b,3.22),ringAt(8.59,b,3.31),ringAt(8.59,a,3.31)],i%3?'#955c98':'#ffcaed')
+     if(i%2)face([ringAt(8.2,a,3.19),ringAt(8.2,b,3.19),ringAt(7.71,b,3.19),ringAt(7.71,a,3.19)],'#ffce85')
+   }
+ }
+ // A finned crew. The lead wears a headset, the floorkeeper has a coral crest.
+ function head(f,x,h,v,r,c,dir,kind){
+   const {oval,disc,rod}=f
+   oval(x,h,v,r,r*.85,r*.88,c,9)
+   for(let i=0;i<(kind===2?5:3);i++){
+     const a=.04+i*.4,dx=dir*r*cos(a),dy=r*sin(a)
+     const A=[x-dx*.48,h+dy*.56,v],B=[x-1.48*dx,h+dy*1.31,v],C=[x-1.99*dx,h+dy*1.56-.065,v]
+     rod(A,B,r*.34,c,5,r*.24);rod(B,C,r*.24,kind===1?'#ff5d70':kind===2?hot:c,5,.005)
+   }
+   for(const s of [-1,1]){
+     const u=x+r*(s*.4+dir*.24),d=v+r*(s===dir?.73:.897)
+     oval(u,h+.02,d,.215*r,.32*r,.102*r,dark,6)
+     disc(u-.013,h+.037,d+.102*r,.062*r,COOL,5)
+   }
+   if(kind===0){
+     disc(x-dir*r*.8,h-.022,v+.14,.089,iron);disc(x-dir*r*.8,h-.022,v+.15,.056,gold)
+     rod([x-dir*r*.8,h-.022,v+.153],[x,h-.11,v+.26],.014,dark,5)
+   }
+ }
+ // The dispatched tug and two individually latched trailers fit the original 1.8 x 5.6 m bay.
+ {
+   const x=-46.23,z=32.99
+   const {box,panel,oct,rod,disc,cyl,front,pool}=local(x,z)
+   pool(0,.13,0,.71,1.09,'#0d0d25','#36394c')
+   const wheels=(h,v,r)=>{for(const s of [-1,1]){
+     rod([s*.345,h,v],[s*.54,h,v],r,dark,10)
+     rod([s*.54,h,v],[s*.553,h,v],r*.65,STEEL,8)
+     rod([s*.553,h,v],[s*.566,h,v],r*.38,iron,8)
+   }}
+   for(const v of [-.57,.52])wheels(.34,v,.217)
+   box(0,.44,0,.94,.23,1.61,iron)
+   panel(oct(0,.737,1.04,.55,.11),.88,.65,'#ff4927',.09)
+   panel(oct(0,.445,1.14,.228,.041),.966,.22,iron,.06)
+   for(let i=0;i<4;i++){
+     const u=-.5+i*.255
+     front([[u,.36],[u+.14,.36],[u+.248,.53],[u+.108,.53]],.97,gold)
+   }
+   for(const s of [-1,1]){
+     panel(oct(.315*s,.762,.32,.235,.046),.92,.058,dark)
+     front(oct(.315*s,.762,.257,.176,.039),.924,milk)
+     box(.478*s,.7,-.43,.105,.34,.72,'#ff522d')
+     for(const v of [-.713,.428])rod([s*.43,.54,v],[s*.43,1.97,v],.028,STEEL,5)
+   }
+   box(0,.79,-.34,.7,.154,.61,iron);box(0,1.065,-.666,.64,.63,.105,iron)
+   rod([0,.864,.38],[0,1.24,.15],.034,dark)
+   rod([-.27,1.24,.15],[.27,1.24,.15],.031,iron)
+   panel([[-.611,1.91],[.611,1.91],[.611,1.98],[.417,2.16],[-.417,2.16],[-.611,1.98]],.638,1.54,gold,.075)
+   cyl(0,2.175,-.14,.132,.076,dark);cyl(0,2.272,-.14,.115,.146,'#ff821d',8,.069)
+   disc(0,2.267,-.037,.053,milk,6)
+   for(let i=0;i<2;i++){
+     const v=-1.449-i*1.144
+     pool(0,.13,v,.59,.57,dark,'#37384b')
+     for(const q of [-.329,.329])wheels(.265,v+q,.14)
+     box(0,.423,v,.97,.145,1.015,'#6a4685')
+     box(0,.406,v+.58,.095,.086,.304,STEEL)
+     for(let j=0;j<=i;j++){
+       const h=.704+.435*j,c=[['#1ac9b8'],['#eb357c','#ff774b']][i][j]
+       box(0,h,v,.833,.377,.936,c);box(0,h+.187,v,.86,.071,.973,shade(c,.24))
+       for(const s of [-1,1]){
+         box(s*.446,h+.058,v,.055,.044,.41,STEEL)
+         box(s*.449,h,v+.28,.05,.411,.073,gold)
+         box(s*.425,h-.046,v-.291,.03,.198,.19,CREAM)
+         box(s*.444,h-.046,v-.291,.015,.139,.131,blue)
+       }
+     }
+   }
+   // Cable runs to a socket on the rear wagon, along the buried charge rail.
+   rod([-.46,.62,-2.87],[-.95,.742,-2.96],.034,aqua)
+   const f=local(x,z,0,'peopleB')
+   f.oval(.067,1.17,-.333,.289,.414,.214,blue)
+   f.rod([-.151,1.36,-.217],[.256,.984,-.132],.045,gold)
+   for(const s of [-1,1]){
+     f.rod([s*.188+.063,1.27,-.305],[s*.22,1.205,.073],.095,blue,6,.069)
+     f.oval(s*.22,1.24,.144,.085,.074,.086,'#c893ff',5)
+   }
+   head(f,.1,1.598,-.29,.265,'#c384ff',1,0)
+ }
+ // SweepVolt in the plant-room recess, with its brush facing the open apron.
+ {
+   const x=-36.95,z=24.03,a=-1.27
+   const {panel,rod,disc,rect,front,pool,tube,cyl,floor,box}=local(x,z,a,'shellB',.083)
+   const H=.008
+   floor([[-1.31,-.71],[1.02,-.71],[1.02,.69],[-1.31,.69]],H,'#474663')
+   for(const s of [-1,1])floor([[-1.31,s*.72],[1.05,s*.72],[1.05,s*.647],[-1.31,s*.647]],.011,gold)
+   pool(-.14,.014,0,1.16,.663,'#100d22','#474663')
+   for(const s of [-1,1]){
+     rod([-.214,.226,s*.229],[-.214,.226,s*.405],.21,dark,10)
+     rod([-.214,.226,s*.406],[-.214,.226,s*.421],.145,'#848591',10)
+     rod([-.214,.226,s*.42],[-.214,.226,s*.445],.103,iron,8)
+   }
+   cyl(.537,.082,0,.465,.129,gold,16,.4);cyl(.537,.214,0,.42,.14,dark,14,.39)
+   cyl(.537,.292,0,.334,.037,STEEL,12)
+   panel([[-.421,.39],[.15,.294],[.75,.411],[.76,.62],[.62,.945],[.414,1.094],[-.23,1.167],[-.355,1.082]],.34,.68,'#646176',.105)
+   tube([[-.246,1.088,.351],[-.127,.66,.351],[.69,.51,.351]],.028,gold,5)
+   for(const s of [-1,1])tube([[-.25,1.06,s*.216],[-.47,1.24,s*.216],[-.65,1.24,s*.216]],.046,dark)
+   rod([-.64,1.24,-.25],[-.64,1.24,.25],.045,iron)
+   tube([[-.33,1,.31],[-.526,.82,.31],[-.63,.56,.31],[-.611,.35,.31],[-.428,.31,.31]],.052,dark,7)
+   for(let j=0;j<4;j++)disc(-.539-.022*j,.781-.062*j,.365,.038,GRAPH,6,.014)
+   // Nested SV badge, cut from silver and golden enamel.
+   const sv=[[.253,.989],[.026,.989],[-.026,.951],[-.034,.857],[.128,.826],[.105,.796],[-.05,.796],[-.078,.739],[.17,.739],[.214,.781],[.22,.864],[.05,.899],[.067,.93],[.225,.93]]
+   for(const [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])front([sv[i],sv[j],sv[13-j],sv[13-i]],.358,COOL)
+   front([[.244,.94],[.313,.94],[.348,.811],[.289,.74]],.36,gold)
+   front([[.289,.74],[.377,.74],[.558,.94],[.471,.94]],.36,gold)
+   rect(.678,.579,.354,.14,.062,'#fff37b')
+   box(-.505,.091,0,.13,.15,.8,gold)
+   const f=local(x,z,a,'peopleB',.083)
+   for(const s of [-1,1]){
+     const u=-.965+s*.155
+     f.oval(u,.138,s*.172,.221,.139,.122,dark)
+     f.rod([u-.046,.212,s*.172],[-.992,.934,s*.145],.127,'#9a4477',6,.154)
+     f.cyl(u-.034,.366,s*.172,.146,.094,'#e7749e')
+   }
+   f.rod([-.999,.797,0],[-.762,1.401,0],.249,'#96376f',8,.226)
+   f.rod([-.822,1.252,0],[-.772,1.392,0],.245,hot,7)
+   for(const s of [-1,1]){
+     f.rod([-.82,1.327,s*.172],[-.659,1.222,s*.23],.102,blue,6,.079)
+     f.oval(-.624,1.259,s*.23,.089,.072,.074,'#80ffd6')
+   }
+   head(f,-.653,1.61,.017,.281,'#66e7c7',1,1)
+ }
+
+ // Transfer wall at the bend. Its security mirror and mascot face approaching traffic.
+ function emblem(f,u,h,v,r){
+   const {disc,front}=f
+   disc(u,h,v,r,gold,16)
+   disc(u,h,v+.006,r*.813,dark,16)
+   for(const s of [-1,1]){
+     disc(u+s*r*.306,h+r*.244,v+.011,.122*r,milk,7,.19*r)
+     disc(u+s*r*.306,h+r*.241,v+.014,.058*r,dark,5,.121*r)
+   }
+   front([[u-.52*r,h],[u+.52*r,h],[u+.32*r,h-.4*r],[u,h-.49*r],[u-.32*r,h-.4*r]],v+.018,gold)
+   for(let i=0;i<10;i++){
+     const t=i*tau/10,p=(a,s)=>[u+r*s*cos(a),h+r*s*sin(a)]
+     front([p(t,.949),p(t+.25,.949),p(t+.25,1.124),p(t,1.124)],v,gold)
+   }
+   front([[u-1.55*r,h-.977*r],[u-.64*r,h-.869*r],[u+.555*r,h-1.144*r],[u+1.251*r,h-.851*r],[u+.522*r,h-1.41*r]],v+.027,['#aaffff',aqua,'#49c0ff',aqua,'#368ad4'])
+ }
+ {
+   const f=local(-43.5,39.59)
+   const {rect,disc,front,panel,oct}=f
+   for(let i=0;i<6;i++){
+     const u=-3.75+i*1.5,c=i%2?'#373e81':'#313871'
+     rect(u,1.971,.011,1.486,3.51,[dark,iron,c,'#232557'])
+     if(i%2)front([[u-.39,3.526],[u+.394,3.526],[u+1.053,.976],[u-1,.976]],.017,['#96536a','#744567',iron,c])
+     rect(u,3.59,.052,.79,.078,WARM)
+     rect(u,.47,.048,1.5,.159,gold)
+   }
+   emblem(f,-1.1,1.897,.082,.893)
+   for(let i=0;i<3;i++){
+     const u=.321+i*.573
+     for(const s of [-1,1])front([[u,1.743],[u-.422,1.743+s*.58],[u-.063,1.743+s*.58],[u+.374,1.743]],.075,gold)
+   }
+   panel(oct(3.345,1.298,1.478,2.484,.122),.061,.054,blue,.096)
+   rect(3.845,1.266,.081,.112,.335,gold)
+   for(let i=0;i<4;i++)rect(3.32,2.89+i*.115,.064,1.065,.079,dark)
+   for(const [r,v,c] of [[.841,.051,hot],[.751,.06,dark],[.681,.077,'#6f8cce']])disc(-3.464,2.662,v,r,c,16)
+   front([[-4.03,2.421],[-3.485,2.715],[-3.001,2.314],[-3.42,2.053]],.086,['#5c51a0',milk,'#c15269',dark])
+   rect(-3.415,2.759,.097,.894,.061,COOL)
+ }
+ // Warm transfer bench and charging cupboard in the service recess.
+ {
+   const {box,rect,front,rod,panel,oct,tube}=local(-28.68,24.15,-PI/2)
+   for(const s of [-1,1]){
+     const u=1.53*s
+     rect(u,1.73,.004,3.046,3.33,[iron,dark,'#a76355','#ff9852'])
+     panel(oct(u,2.946,2.972,.783,.037),.755,.715,'#514666',.075)
+     for(let i=0;i<7;i++){
+       const a=u-1.428+.391*i
+       front([[a,2.69],[a+.231,2.69],[a+.493,3.201],[a+.262,3.201]],.769,gold)
+     }
+     rect(u,2.465,.707,1.464,.095,milk)
+   }
+   for(const u of [-3,0,3])box(u,1.612,.35,.125,3.21,.811,iron)
+   for(let i=0;i<3;i++){
+     const h=.312+i*.689
+     box(-1.55,h,.416,2.34,.092,.72,iron)
+     for(const u of [-2.09,-.96]){
+       box(u,h+.307,.435,.893,.484,.613,i%2?'#ea4872':'#e85644')
+       box(u,h+.552,.439,.945,.107,.653,gold)
+       rect(u,h+.365,.754,.31,.082,dark)
+     }
+   }
+   box(1.21,.885,.411,1.64,.31,.702,STEEL)
+   tube([[.94,1.042,.389],[.94,1.645,.389],[1.097,1.808,.389],[1.413,1.808,.389],[1.561,1.646,.389],[1.561,1.385,.389]],.035,STEEL)
+   rod([1.561,1.49,.389],[1.561,1.383,.389],.058,gold)
+   for(const u of [.51,1.92])box(u,.466,.61,.072,.842,.084,iron)
+   for(const u of [2.28,2.631]){
+     rod([u,.45,.418],[u,2.17,.418],.034,gold)
+     rod([u,.198,.418],[u,.541,.418],.153,milk,7,.069)
+   }
+ }
+ // Crew desk and bench, retaining the plan's terminal, sign and planting.
+ {
+   const f=local(-38.4,35.39)
+   const {panel,oct,rect,disc,box,cyl}=f
+   panel(oct(0,.568,2.387,.951,.102),.143,.174,'#49467a',.088)
+   emblem(f,-.15,.583,.155,.32)
+   rect(0,1.033,.167,2.38,.075,'#ffbd77')
+   for(const u of [-1.068,1.068])rect(u,.56,.167,.046,.689,hot)
+   for(const u of [.634,.861,1.084]){
+     box(u,1.265,-.135,.189,.29,.151,CREAM)
+     rect(u,1.327,-.048,.117,.033,hot)
+     disc(u,1.216,-.045,.027,iron,6)
+   }
+   cyl(-.312,1.224,-.109,.075,.209,'#ed557c');cyl(-.312,1.346,-.109,.087,.049,CREAM)
+   box(-.824,1.214,-.131,.278,.131,.189,hot)
+   box(-.824,1.323,-.131,.269,.059,.18,gold)
+   for(const u of [-.909,-.735])disc(u,1.177,-.021,.049,dark,7)
+   const d=local(-38.4,35.39,0,'peopleB')
+   d.oval(.573,1.34,-.726,.297,.413,.228,blue)
+   d.rod([.72,1.33,-.71],[1.068,1.575,-.482],.092,blue,7,.061)
+   d.rod([1.068,1.522,-.482],[1.151,1.94,-.473],.024,hot)
+   d.oval(1.14,1.86,-.482,.118,.164,.07,gold)
+   d.disc(1.14,1.87,-.397,.083,milk,8,.121)
+   head(d,.542,1.689,-.726,.251,'#ffb060',-1,2)
+ }
+ {
+   const f=local(-33.676,32.76,-.69)
+   f.oval(0,.948,0,.38,.377,.344,gold)
+   emblem(f,0,.977,.316,.293)
+   for(const s of [-1,1])f.oval(s*.343,.878,.059,.117,.142,.142,iron)
+ }
+ for(const z of [30.3,38.1]){
+   const {rod,box}=local(-33.4,z)
+   box(0,.524,.905,4.2,.074,.068,hot)
+   for(let i=0;i<9;i++){
+     const u=-1.71+.427*i,h=1.538+.616*(1+sin(i*6.889+z)),v=.532+.116*sin(i)
+     const c=['#49a97a','#57df96','#258691'][i%3]
+     rod([u,.523,v],[u,h*.733,v],.044,c,5,.311)
+     rod([u,h*.733,v],[u+.068,h,v],.311,c,5,.077)
+     rod([u+.068,h,v],[u+.083,h+.166,v],.077,'#ffb684',5,.006)
+   }
+ }
+ // Adjacent surfaces meet below the existing four-millimetre road paint.
+ {
+   const {pool,floor,cyl}=local(0,0)
+   const road='#393950',path='#b5bddc',slate='#54516d'
+   const paving=(x0,x1,z0,z1,y,c)=>floor([[x0,-z0],[x1,-z0],[x1,-z1],[x0,-z1]],y,c)
+   for(let i=0;i<10;i++){
+     const z=22+i*1.48,glow=i%3?'#4a435e':'#695165'
+     paving(-44.466,-41.724,z,z+1.48,.128,[road,glow,road,road])
+     paving(-41.29,-39.74,z,Math.min(36.2,z+1.463),.129,[path,light(path,.19),path,'#8b9bc9'])
+     if(i%2)for(const u of [-43.852,-42.41])paving(u,u+.046,z+.14,z+1.31,.129,'#4a435a')
+   }
+   for(const [x,z,w,d] of [[-39.592,22,1.59,13.37],[-38,18.2,9.14,9.69],[-38,28.5,9.16,6.84],[-45.56,28,1.02,8.52]]){
+     const y=x===-39.592||x===-45.56?.087:.082
+     paving(x,x+w,z,z+d,y,'#302e46')
+     for(let i=0;i<w;i+=1.52)for(let j=0;j<d;j+=1.54){
+       const k=sin(i+2*j)*.5+.5
+       paving(x+i,x+Math.min(w,i+1.501),z+j,z+Math.min(d,j+1.522),y+.001,[slate,mix(slate,'#806374',.51*k),mix(slate,'#676d8a',k),slate])
+     }
+   }
+   for(const z of [26.7,33.7])for(const s of [-1,1]){
+     const x=-40.5+s*.26,v=-z-(s>0?.35:0)
+     floor(ring(9,t=>[x+.115*cos(t),v+.154*sin(t)]),.14,blue)
+     for(const j of [-1,0,1])floor(ring(6,t=>[x+.084*j+.037*cos(t),v-.203+.041*sin(t)]),.14,blue)
+   }
+   pool(-38.14,.093,-26.677,1.44,1.15,'#15c9cb',slate)
+   pool(-38.543,.096,-35.278,1.53,.843,'#db845e',slate)
+   for(let i=0;i<5;i++){
+     const z=24.2+i*2.4
+     cyl(-41.5,.304,-z,.144,.071,'#213e93')
+     cyl(-41.5,.405,-z,.093,.175,blue)
+     cyl(-41.5,1.273,-z,.098,.096,gold,8,.064)
+     floor([[-41.43,-z-.073],[-41.43,-z+.072],[-40.47,-z+.661],[-40.415,-z+.555]],.142,['#485788','#596190','#9daacf','#a1acd2'])
+     for(const s of [-1,1])cyl(-41.5+s*.098,.356,-z-.053,.019,.04,STEEL,5)
+   }
+   for(let i=0;i<5;i++)paving(-45.49,-44.816,31.79+i*.101,31.838+i*.101,.099,dark)
+ }
+ const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ for(const [group,{p,c}] of buckets){
+   const geometry=new T.BufferGeometry()
+   geometry.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
+   const mesh=new T.Mesh(geometry,material)
+   mesh.name='Spine Street · shift change'
+   grp(group).add(mesh)
+ }
+ grp('shellB')
+}
+
 function props(){
  grp('shellB')
  const [i0,i1,j0,j1]=SOUTH_ISLAND
@@ -777,7 +1252,7 @@ function props(){
  SECS.forEach((s2,i)=>{
    const a=i*PI/3
    ctx.put('box',cx+1.1*cos(a),Y0+L0+.05,cz+1.1*sin(a),1.9,.02,.5,s2.c,0,-a,0)
-   ctx.put('seed',cx+1.95*cos(a),Y0+L0+.05,cz+1.95*sin(a),.2,.03,.2,s2.c)
+   ctx.put('post',cx+1.95*cos(a),Y0+L0+.05,cz+1.95*sin(a),.2,.06,.2,s2.c)
  })
  ctx.put('post',cx,Y0+L0+.07,cz,.45,.03,.45,'#ff5a4d')
  ctx.beam([cx,Y0,cz],[cx,Y0+3.0,cz],.07,'#2c3446')
@@ -786,7 +1261,7 @@ function props(){
    plate(fr,s2.name,0,2.3+.28*(i%3),.02,1.3,.28,s2.c,mix(s2.c,'#fff',.97),null,true)
    plate(fr,String(s2.n),-.85,2.3+.28*(i%3),.02,.28,.28,NAVY,s2.c,s2.shape,true)
  })
- ctx.put('seed',cx,Y0+3.15,cz,.2,.2,.2,'#ffd9a0',0,0,0,true)
+ ctx.put('round',cx,Y0+3.15,cz,.2,.2,.2,'#ffd9a0',0,0,0,true)
  // west utilidor: laundry, maintenance and the depot
  const lf=F(-66.8,31,'S')
  for(let i=0;i<4;i++)lf.b(-1.6+i*.8,.3,.9+.4*(i%2),.55,.4,.45,mix(JEWEL[i],'#ffffff',.2))
@@ -814,13 +1289,7 @@ function props(){
    ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.038,'#39c6cb',false,true)
  }
  // Parked vehicles tucked cleanly inside dedicated recessed charging bays (full turning room beside them)
- tugger(-46.5,34.8,'N',2,'#ff8063',6)
- {
-   const nose=F(-46.5,35.58,'N'),post=F(-47.06,35.95,'E')
-   nose.d(0,.6,.025,.11,.06,INK);nose.d(0,.6,.085,.07,.09,YEL);post.d(0,.79,.02,.09,.07,STEEL)
-   const lead=[[-46.5,.6,35.66],[-46.68,.48,35.78],[-46.92,.44,35.88],[-47.04,.79,35.95]]
-   ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.035,'#39c6cb',false,true)
- }
+ shiftChange()
  tugger(-39.52,38.68,'W',0,'#39c6cb',9)
  {
    const tail=F(-38.70,38.68,'E'),post=F(-38.40,39.08,'S')
