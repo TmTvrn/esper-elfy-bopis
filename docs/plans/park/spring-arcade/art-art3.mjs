@@ -670,6 +670,10 @@ function printCounter(){
   quad([1.43,ry+.016,.59],[1.55,ry+.016,.59],[1.55,ry+.044,.75],[1.43,ry+.044,.75],c2,c1)
  }
 
+ // Pass 3: lit ink bands on the upper drum and a loose fresh print curling forward off the nip
+ for(const [bx,bc] of [[-.18,berry],[.37,'#ffb10a'],[.92,aqua]])disc(bx,high,shaft,.238,.07,bc,true)
+ for(const [bx,bc] of [[.1,aqua],[.64,berry]])disc(bx,low,shaft,.238,.05,bc,true)
+ print([[.62,1.74,.30],[.62,1.83,.17],[.62,1.9,.03],[.62,1.9,-.07],[.62,1.84,-.13],[.62,1.75,-.12],[.62,1.7,-.06]].map(([x,y,z],j)=>[x,y,z,.62,j*.2,['#ffffff','#fff1cb','#ffe7ae','#ffffff','#ffd79a','#fff6cd','#ffe7ae'][j],.03]))
  // Paper stock and output tray. The web advances from the rear roll into the nip, bends down, then concertinas.
  disc(.354,1.916,.834,.182,1.55,'#ffe3bb',true)
  for(const x of [-.442,1.144]){
@@ -684,7 +688,7 @@ function printCounter(){
  // Oversize folded proof, hung clear of the canopy sign, with crisp brass binder rings at every hanger.
  const zig=[]
  for(let j=0;j<=16;j++){
-  const x=-1.59+j*.208,y=(j%2?2.88:3.124)+.074*cos(j*.36),z=1.04
+  const x=-1.59+j*.208,y=(j%2?2.78:3.2)+.074*cos(j*.36),z=1.04
   if(j%4===0){
    jar(x,(3.425+y)/2,z,.015,3.425-y,gold)
    box(x,y,z,.068,.079,.079,lemon,true)
@@ -694,7 +698,7 @@ function printCounter(){
   zig.push([x,y,z])
  }
  for(let j=1;j<zig.length;j++){
-  const edge=(i,t)=>{const [x,y,z]=zig[i];point(paper,[x,y+.078*t,z+.51*t],i%2?'#fff6d4':'#df865e',[t,i*.5])}
+  const edge=(i,t)=>{const [x,y,z]=zig[i];point(paper,[x,y+.1*t,z+.64*t],i%2?'#fff0b8':'#ff5a3c',[t,i*.5])}
   edge(j-1,0);edge(j-1,1);edge(j,1);edge(j,1);edge(j,0);edge(j-1,0)
  }
  // Brass incoming Star Post parcel tube with clear faceted glass sleeve, bolted flanges & star-sealed capsule inside.
@@ -721,6 +725,13 @@ function printCounter(){
  for(const x of [-1.38,-.66])box(x,2.791,2.35,.045,.09,.14,'#8f4a24')
  flatStar(-1.02,2.792,2.155,.064,.028,5,berry,'#ff7bb2','xy',.18)
 
+ const seg0=seg,gem0=gem,spire0=spire,tri0=tri
+ {
+  const S=1.55,PX=1.0,PY=1.164,PZ=.1,Tp=([x,y,z])=>[PX+(x-PX-.05)*S,PY+(y-PY)*S,PZ+(z-PZ)*S]
+  const seg=(p,q,r,c,l)=>seg0(Tp(p),Tp(q),r*S,c,l)
+  const gem=(x,y,z,a,b,d,c,l)=>gem0(...Tp([x,y,z]),a*S,b*S,d*S,c,l)
+  const spire=(x,y,z,w,h,d,c,rx,ry,rz,l)=>spire0(...Tp([x,y,z]),w*S,h*S,d*S,c,rx,ry,rz,l)
+  const tri=(a,b,c,col,hi)=>tri0(Tp(a),Tp(b),Tp(c),col,hi)
  // ---- Folded Origami Proof Minder with pleated collar & paint-dipped brushes ----
  const origami='#edaa82'
  for(const s of [-1,1]){
@@ -759,6 +770,8 @@ function printCounter(){
  }
  seg([.946,1.485,.008],[.996,1.47,.007],.006,wine)
  seg([.996,1.47,.007],[1.055,1.51,.005],.006,wine)
+
+ }
 
  // ---- Chrome-Violet Elastic Splat Mascot rising from its half-open brass-rimmed red ink tin ----
  const tx=1.431
@@ -806,65 +819,6 @@ function printCounter(){
  }
  inkDropMascot(-1.16,.82,.04,berry,'#ff7ec2','#8c1242',aqua,.92)                        // Berry-Pink helper beside Paintpuddle swatch
  inkDropMascot(-.35,1.15,.14,'#16d5da','#83fff0','#0a6b8a',lemon,.96)                   // Cyan helper perched on west press tray lip
-
- // ---- Pass 3: Toy Parade ledge on the Paintpuddle plaque (six individually designed art toys) and a kinetic Wavy Stars mobile ----
- {
-  logo.B(-.04,3.225,0,.22,.03,2.12,'#5e2a52')                                            // plum display plank sitting on the plaque top
-  logo.B(-.153,3.225,0,.012,.034,2.12,gold,true)                                         // gilded front lip
-  for(const z of [-.98,.98]){logo.L([-.04,3.24,z],[-.04,3.45,z],.012,gold,true);logo.B(-.04,3.2,z,.2,.04,.05,'#b55a2c');logo.S(-.04,3.455,z,.02,lemon,true)}   // brass hanger rods up to the canopy line
-  for(const z of [-.82,-.5,-.12,.28,.66,.97])logo.B(-.045,3.242,z,.15,.004,.15,'#2e1840') // painted contact shadows
-  const eye=(z,y,x,r=.02,c='#ffffff')=>{logo.S(x,y,z,r,c,true);logo.S(x-r*.55,y-r*.1,z,r*.5,'#241038')}
-  // 1. Dripdrop: a cobalt teardrop on two orange feet with a lemon splash curl
-  logo.R(-.045,3.36,-.82,.085,.1,.085,'#2f6bff',true)
-  logo.K('spire',-.045,3.52,-.82,.05,.1,.05,'#8db0ff',0,0,.18,true)
-  eye(-.855,3.38,-.125);eye(-.785,3.38,-.125)
-  logo.B(-.13,3.31,-.82,.012,.02,.05,'#241038')
-  for(const dz of [-.04,.04])logo.B(-.07,3.26,-.82+dz,.07,.026,.04,'#ff8a1f',true)
-  // 2. Stencil Bot: boxy coral body, pink head, star-cut chest, spring antenna and teal shoulder bolts
-  logo.B(-.045,3.31,-.5,.13,.13,.13,'#ff5a2c')
-  logo.B(-.045,3.43,-.5,.105,.09,.105,'#ff6fb4')
-  logo.B(-.1,3.44,-.53,.014,.03,.03,'#241038');logo.B(-.1,3.44,-.47,.014,.03,.03,'#241038')
-  logo.B(-.108,3.41,-.5,.012,.012,.055,lemon,true)
-  logo.K('stone',-.112,3.31,-.5,.014,.042,.042,'#ffe28b',0,0,0,true)                    // star-cut chest window
-  logo.K('stone',-.112,3.31,-.5,.014,.014,.06,'#ffe28b',0,0,0,true)
-  logo.L([-.045,3.475,-.5],[-.045,3.56,-.5],.008,gold,true)
-  logo.S(-.045,3.585,-.5,.03,'#16d5da',true)
-  for(const dz of [-.095,.095]){logo.S(-.045,3.34,-.5+dz,.022,'#16d5da',true);logo.L([-.045,3.33,-.5+dz],[-.1,3.28,-.5+dz*1.15],.012,'#ffe28b')}
-  // 3. Press Rocket: cream paper tube, coral nose cone, three teal fins and a porthole
-  logo.C(-.045,3.24,-.12,.05,.2,'#fff0cc')
-  logo.K('spire',-.045,3.52,-.12,.055,.13,.055,'#fb553f',0,0,0,true)
-  for(const a of [0,2.09,4.19]){logo.K('box',-.045+.055*Math.cos(a),3.3,-.12+.055*Math.sin(a),.07*(Math.abs(Math.sin(a))>.5?.25:1),.1,.07*(Math.abs(Math.sin(a))>.5?1:.25),'#16b5a8',0,0,0,false)}
-  logo.S(-.1,3.38,-.12,.02,'#37e7dc',true)
-  logo.B(-.098,3.33,-.12,.01,.012,.08,'#ec4779',true)
-  // 4. Crayon Chief: stubby yolk crayon with a crown of three tips, magenta band and a smile
-  logo.C(-.045,3.24,.28,.052,.19,'#ffbe24')
-  logo.C(-.045,3.33,.28,.056,.03,'#eb2366',true)
-  logo.K('spire',-.045,3.495,.28,.05,.07,.05,'#6a2fa0',0,0,0,true)
-  for(const dz of [-.05,.05])logo.K('spire',-.045,3.505,.28+dz,.02,.05,.02,'#ffe28b',0,0,0,true)
-  eye(.255,3.42,-.1,.016);eye(.305,3.42,-.1,.016)
-  logo.B(-.098,3.385,.28,.01,.008,.04,'#241038')
-  // 5. Stack-a-Splat: three squashed discs of teal, violet and pink with a cheeky face
-  for(const [y,r,c] of [[3.27,.085,'#16d5da'],[3.335,.07,'#8b5be0'],[3.39,.054,'#ff7ec2']])logo.R(-.045,y,.66,r,.032,r,c,true)
-  eye(.64,3.395,-.095,.014);eye(.68,3.395,-.095,.014)
-  logo.K('spire',-.045,3.46,.66,.03,.06,.03,lemon,0,0,.3,true)
-  // 6. Pinwheel pal: striped paper blades around a brass hub on a candy stick
-  logo.L([-.05,3.24,.97],[-.05,3.43,.97],.01,'#f7c244')
-  for(let k=0;k<5;k++){
-   const a=k*TAU/5+.3
-   logo.K('box',-.1,3.46+.05*Math.sin(a),.97+.05*Math.cos(a),.012,.07,.045,['#ff5a2c','#37e7dc','#ffbe24','#ec4779','#8b5be0'][k],0,0,a,true)
-  }
-  logo.S(-.112,3.46,.97,.016,gold,true)
-  // Kinetic mobile hung from the canopy hanger line, clear of the aisle and the zigzag proof
-  seg([-1.12,3.425,.5],[-1.35,3.0,.5],.006,gold);seg([-1.12,3.425,.5],[-.9,3.0,.5],.006,gold)
-  seg([-1.35,3.0,.5],[-.9,3.0,.5],.012,gold,true)
-  for(const [mx,my,mr,c1,c2,rot] of [[-1.35,2.78,.085,coral,'#ff9642',.1],[-1.125,2.86,.065,aqua,'#d6fffb',.5],[-.9,2.78,.085,lemon,'#ffffff',.9]]){
-   seg([mx,3.0,.5],[mx,my+mr,.5],.005,gold)
-   flatStar(mx,my,.5,mr,mr*.45,5,c1,c2,'xy',rot)
-   flatStar(mx,my,.5,mr*.62,mr*.28,5,'#241038',c1,'xy',rot+.3)
-  }
-  seg([-1.125,3.0,.5],[-1.125,2.93,.5],.005,gold)
-  gem(-1.125,2.835,.5,.03,.03,.03,berry,true)
- }
 
  // ---- Foreground Graphic Print Rack & Crisp Operable Lift FL-NW Reveal ----
  // Rack backing is trimmed back 11 cm on the north side (z_world <= 50.86) to cleanly reveal FL-NW's NW corner,
@@ -917,8 +871,8 @@ function printCounter(){
   rack.B(-.018,y+.24,-.045,.026,.028,.834,gold,true)                                    // gleaming brass horizontal hanger rail
   rack.B(-.028,y+.248,-.045,.009,.009,.82,lemon,true)                                   // specular highlight strip on rail
   for(const bz of [-.435,.345])rack.B(-.022,y+.24,bz,.04,.044,.026,'#b55a2c')           // bronze rail end brackets
-  for(let j=0;j<5;j++)rack.K('box',-.020-j*.009,y-.009+j*.003,z+.009*j,.010,.415,.618,[plum,'#9c5e5a','#c5836b','#edc594','#ffe0af'][j],tilt*(j-1.5)*.45,0,0,false)
-  const m=new T.Mesh(new T.PlaneGeometry(.613,.411),canvasMat('press-imprint-'+i,288,192,(g,w,h)=>rackInk(g,w,h,i)))
+  for(let j=0;j<5;j++)rack.K('box',-.020-j*.009,y-.009+j*.003,z+.009*j,.010,.30,.45,[plum,'#9c5e5a','#c5836b','#edc594','#ffe0af'][j],tilt*(j-1.5)*.45,0,0,false)
+  const m=new T.Mesh(new T.PlaneGeometry(.45,.30),canvasMat('press-imprint-'+i,288,192,(g,w,h)=>rackInk(g,w,h,i)))
   m.position.copy(V(-13.769,y,z+50.522));m.quaternion.setFromEuler(new T.Euler(0,-PI/2,-tilt,'YXZ'));grp.add(m)
   // Chunky brass binder clip + twin angled spring wire loops
   rack.B(-.067,y+.205,z,.033,.067,.088,'#cc6028')
