@@ -447,8 +447,16 @@ export default function build(){
    put('flute',mx+nx*off+(rnd(j+3)-.5)*.06,fy+h/2,mz+nz*off+(rnd(j+4)-.5)*.06,sz*.5,h,sz*.5,pick(rnd(j+1)>.8?ROCKHI:ROCK,j),0,rnd(j+8)*3,0)
   }
   if(i%3===1)put('seed',mx+nx*(rnd(i)-.5)*.9,FY+.02,mz+nz*(rnd(i)-.5)*.9,.035,.02,.035,CORE,0,0,0,true)   // cinders in the gaps
-  for(const s of [-1,1]){                                      // edging rocks
+  for(const s of [-1,1]){                                      // edging rocks + volcanic curb trim & contact shadows
    const j=i*2+(s>0?1:0)
+   const cx=mx+nx*s*.96,cz=mz+nz*s*.96
+   if(clear(cx,cz)&&!flush(cx,cz)){
+    put('box',mx+nx*s*1.04,FY+.005,mz+nz*s*1.04,l+.06,.009,.24,'#180d1f',0,th,0)                // dark floor contact shadow apron
+    if(i%2===0){
+     put('box',cx,FY+.038,cz,l*.86,.072,.14,i%4?'#311d38':'#422546',0,th,0)                    // faceted obsidian curb trim block
+     put('box',cx,FY+.016,cz,l*.74,.018,.155,i%4?SEAM:LAVA,0,th,0,true)                        // warm ember seam beneath curb
+    }
+   }
    if(i%1===0&&rnd(j+70)>.28){
     const ex=mx+nx*s*(.98+.1*rnd(j)),ez=mz+nz*s*(.98+.1*rnd(j))
     if(!clear(ex,ez)||flush(ex,ez))continue
@@ -484,7 +492,10 @@ export default function build(){
  // The plate stood at x 19.15, inside the lift landing strip (1.5 m from the PL-E doors); it now stands on the path's west edge.
  const PX=15.7
  sign('Ember Peak',PX,FY+.74,25.4,1.0,.23,'#241a2b',Math.PI,HOT)
- put('box',PX,FY+.3,25.4,1.04,.6,.16,'#2f2935');put('box',PX,FY+.61,25.4,1.1,.04,.22,'#4b3f55')
+ put('box',PX,FY+.01,25.4,1.26,.016,.34,'#1a0f22')
+ put('box',PX,FY+.06,25.4,1.14,.09,.24,'#261830');put('box',PX,FY+.11,25.4,1.08,.02,.20,LAVA,0,0,0,true)
+ put('box',PX,FY+.34,25.4,1.04,.52,.16,'#34203b');put('box',PX,FY+.61,25.4,1.12,.045,.23,'#a45127')
+ for(const sx of [-1,1])put('box',PX+sx*.54,FY+.36,25.4,.045,.56,.19,'#f4a64c')
 
  // ================= VOLCANO (Ember Peak) =================
  const H=3.1,brass='#f4a64c',glint='#ffe498',bronze='#a45127',wine='#532440',ink='#22142c'
@@ -498,10 +509,32 @@ export default function build(){
  const lip=(k,j)=>angle(k)+shift(k,j)
  const height=(k,j)=>strata[j]+(j&&j!==strata.length-1?.08*(rnd(17*k+j)-.5):0)
  const melt=(k,j)=>(streams.get(k)||0)*(.069+.011*cos(k+j*2))
+ // Local tangent-up-outward frame and compact faceted prism/crystal helpers (zero extra draw calls).
+ const frame=(ox,oy,oz,a)=>(u,v,w)=>[ox+w*cos(a)-u*sin(a),oy+v,oz+w*sin(a)+u*cos(a)]
+ function vPrism(pt,u0,v0,w0,su,sv,sw,lo,hi,topCol=hi,botCol=shade(lo,.45)){
+  const hu=su/2,hv=sv/2,hw=sw/2
+  const p=(du,dv,dw)=>pt(u0+du,v0+dv,w0+dw)
+  const b0=p(-hu,-hv,-hw),b1=p(hu,-hv,-hw),b2=p(hu,-hv,hw),b3=p(-hu,-hv,hw)
+  const t0=p(-hu,hv,-hw),t1=p(hu,hv,-hw),t2=p(hu,hv,hw),t3=p(-hu,hv,hw)
+  quad(b3,b2,t2,t3,lo,shade(lo,.86),hi,shade(hi,1.08))
+  quad(b1,b0,t0,t1,shade(lo,.68),shade(lo,.62),shade(hi,.74),shade(hi,.7))
+  quad(b2,b1,t1,t2,shade(lo,.82),shade(lo,.72),shade(hi,.92),shade(hi,.82))
+  quad(b0,b3,t3,t0,shade(lo,.74),shade(lo,.84),shade(hi,.82),shade(hi,.94))
+  quad(t3,t2,t1,t0,topCol,shade(topCol,.9),shade(topCol,.82),shade(topCol,.94))
+  quad(b0,b1,b2,b3,botCol,botCol,botCol,botCol)
+ }
+ function gemShard(a,b,r,lo,mid,hi,n=5){
+  const va=new T.Vector3(...a),vb=new T.Vector3(...b),vec=vb.clone().sub(va),dir=vec.clone().normalize()
+  const x=new T.Vector3().crossVectors(dir,Math.abs(dir.y)<.94?new T.Vector3(0,1,0):new T.Vector3(1,0,0)).normalize()
+  const y=new T.Vector3().crossVectors(x,dir)
+  const ring=(t,w)=>{const c=va.clone().addScaledVector(vec,t);return loop(n,u=>c.clone().addScaledVector(x,w*cos(u)).addScaledVector(y,w*sin(u)).toArray())}
+  const r1=ring(.26,r),r2=ring(.64,r*.78)
+  lid(r1,a,lo,shade(lo,.62));join(r1,r2,mid,hi,true);lid(r2,b,hi,mix(hi,'#fffef0',.45))
+ }
  // Each line of basalt flanks a recessed channel. All three strata share the
  // same folded channel edges, even where the basalt sticks out over the flow.
  for(let k=0;k<count;k++){
-  const next=(k+1)%count,stoneInk=pick(['#37223f','#452743','#30223e','#4f2e52','#412441','#291e38'],k+52)
+  const next=(k+1)%count,stoneInk=pick(['#341d3d','#492446','#2d1c3c','#542b56','#432144','#271936'],k+52)
   const bands=[0,3+(k%3),7+(k%2),11]
   for(let l=0;l<3;l++){
    const first=bands[l],last=bands[l+1],lift=.045+rnd(21*k+l)*.115
@@ -514,22 +547,34 @@ export default function build(){
    }
    const face=j=>[0,.18,.77,1].map(t=>shoulder(j,t))
    let prev=face(first)
+   // Dramatic warm lava-bounce underside bevel along overhanging basalt ledges.
+   if(l>0){
+    const tuck=[0,.18,.77,1].map(t=>{
+     const y=height(k,first)*(1-t)+height(next,first)*t-.045
+     const a=lip(k,first)+melt(k,first),b=angle(k+1)+shift(next,first)-melt(next,first)
+     return radial(a+(b-a)*t,radius(y)-.035,y)
+    })
+    for(let z=0;z<3;z++){
+     const bCol=(hotL||hotR)?'#ff6d1c':'#9a324d'
+     quad(tuck[z],tuck[z+1],prev[z+1],prev[z],shade(bCol,.45),shade(bCol,.52),bCol,mix(bCol,'#ffbe48',(hotL||hotR)?.38:.1))
+    }
+   }
    for(let j=first+1;j<=last;j++){
-    const row=face(j),c=shade(stoneInk,.77+l*.25+rnd(k*20+j)*.18)
+    const row=face(j),c=shade(stoneInk,.72+l*.28+rnd(k*20+j)*.18)
     for(let z=0;z<3;z++){
      const warm=z===0&&hotL||z===2&&hotR
-     const col=warm?mix(c,'#f63b22',.27):shade(c,[.49,1.08,.39][z])
-     const low=shade(col,j===first+1?.34:.83),high=j===last?mix(col,'#f65484',l===2?.22:.086):col
-     quad(prev[z],prev[z+1],row[z+1],row[z],low,shade(low,.8),high,shade(high,1.22))
+     const col=warm?mix(c,'#ff5418',.38):shade(c,[.46,1.12,.37][z])
+     const low=shade(col,j===first+1?.31:.82),high=j===last?mix(col,'#f85c88',l===2?.28:.12):col
+     quad(prev[z],prev[z+1],row[z+1],row[z],low,shade(low,.8),high,shade(high,1.24))
     }
     prev=row
    }
    const peak=radial(angle(k+.5),radius(strata[last])-.15,strata[last]-.028)
-   for(let j=0;j<3;j++)tri(prev[j],prev[j+1],peak,shade('#c05274',.45+.4*rnd(k+j)),l===2?'#eb5361':'#834266',wine)
+   for(let j=0;j<3;j++)tri(prev[j],prev[j+1],peak,shade('#c85478',.48+.4*rnd(k+j)),l===2?'#ff6368':'#8e426c',wine)
   }
   // A dark core closes little gaps at the ledges and the broken crown.
   const base=radial(angle(k),1.75,-.058),rim=radial(angle(k),.44,H)
-  quad(base,radial(angle(k+1),1.75,-.058),radial(angle(k+1),.44,H),rim,'#170f23','#190f20','#422035','#381c34')
+  quad(base,radial(angle(k+1),1.75,-.058),radial(angle(k+1),.44,H),rim,'#150d20','#180d1e','#482138','#3b1c36')
   if(!streams.has(k))continue
   const heat=['#b41620','#ff5c09','#ffb410','#fff18b','#ffb410','#ff5c09','#bd151c']
   let prev
@@ -541,10 +586,55 @@ export default function build(){
   }
   const a=lip(k,0),w=.32*streams.get(k)+.035
   const puddle=(r,y)=>loop(9,(t,i)=>radial(a,2.014+cos(t)*r*(.33+.09*rnd(k+i)),y,r*w*sin(t)*(.89+.16*rnd(k+i))))
+  join(puddle(1.18,-.052),puddle(.99,.028),'#1e1026','#7c211a',true)   // cooled obsidian splash-crust collar
   join(puddle(1,-.048),puddle(.8,.078),'#c02d19','#ff7809',true)
   join(puddle(.8,.078),puddle(.47,.104),'#ff7e0d','#ffdd31')
-  lid(puddle(.47,.104),radial(a,2.014,.128),'#ffda27','#fffcc0')
+  lid(puddle(.47,.104),radial(a,2.014,.132),'#ffe030','#fffee0')
+  gem(radial(a,2.14,.095,w*.32),.06,.024,.055,'#26142e','#7d2d34')    // floating cooled basalt islet
   pool(VX+2*cos(a),VZ+2*sin(a),1.24)
+ }
+ // Terraced cooling caldera rim & recessed blazing molten cauldron at the summit.
+ {
+  const nRim=18,calR=(r,y)=>loop(nRim,(t,i)=>radial(-1.085+t,r+.03*sin(i*2.3),y))
+  join(calR(.55,H-.09),calR(.50,H+.05),'#451f3d','#b53d5e',true)
+  join(calR(.50,H+.05),calR(.41,H+.02),'#ff6614','#ffbb28',true)
+  join(calR(.41,H+.02),calR(.25,H+.065),'#ff8010','#ffe858')
+  lid(calR(.25,H+.065),radial(0,0,H+.105),'#ffea60','#fffce0')
+  for(let i=0;i<nRim;i++){
+   const a=-1.085+tau*i/nRim
+   let nearStream=false
+   for(const k of streams.keys()){
+    const d=Math.atan2(sin(a-lip(k,11)),cos(a-lip(k,11)))
+    if(Math.abs(d)<.14)nearStream=true
+   }
+   const cragH=nearStream?.07:.16+.12*rnd(i+31),r0=.51+.04*rnd(i+9)
+   const baseR=loop(5,u=>radial(a+u*.001,r0+.095*cos(u),H-.06,.105*sin(u)))
+   const topR=loop(5,u=>radial(a,r0-.02+.058*cos(u),H+cragH,.062*sin(u)))
+   join(baseR,topR,nearStream?'#82232c':'#2c1836',nearStream?'#ff6e1c':'#a83c63',true)
+   lid(topR,radial(a,r0-.03,H+cragH+.045),nearStream?'#ff8e24':'#d45276',nearStream?'#ffdf6a':'#692c4d')
+   // Warm magma bounce strip along the inner caldera wall facing the molten cauldron.
+   const p0=radial(a-.12,.45,H-.01),p1=radial(a+.12,.45,H-.01)
+   const q0=radial(a-.1,.47,H+cragH*.75),q1=radial(a+.1,.47,H+cragH*.75)
+   quad(p0,p1,q1,q0,'#ff6812','#ff8a1e','#c2333e','#94263b')
+  }
+  for(let i=0;i<4;i++)gem(radial(i*1.6+.4,.21,H+.095),.068,.028,.052,'#28142f','#8c2934')
+ }
+ // Stepped hexagonal basalt buttress columns ringing clear pockets at the volcano foot.
+ for(const [a,rOff,h,w,tilt] of [
+  [-2.10,.06,.78,.22,.16],[-1.95,.14,.52,.19,.12],[-1.78,.18,.38,.17,.08],[-1.36,.08,.74,.21,.15],
+  [-1.24,.15,.44,.18,.10],[-.93,.10,.62,.19,.14],[-.82,.16,.38,.16,.09],[.58,.12,.66,.20,.14],
+  [.72,.16,.44,.17,.10],[1.26,.10,.72,.21,.14],[1.42,.15,.46,.18,.09],[1.78,.12,.68,.20,.14],
+  [2.56,.10,.76,.22,.15],[2.74,.16,.48,.18,.10],[2.98,.12,.60,.19,.12],[3.64,.10,.70,.21,.14],[3.84,.16,.44,.18,.09]
+ ]){
+  const rr=1.82+rOff,n=6
+  const bot=loop(n,u=>radial(a,rr+w*cos(u),-.045,w*sin(u)))
+  const mid=loop(n,u=>radial(a,rr-tilt*.4+w*.86*cos(u),h*.78,w*.86*sin(u)))
+  const top=loop(n,u=>radial(a,rr-tilt+w*.64*cos(u),h,w*.64*sin(u)))
+  join(bot,mid,'#1d1129','#49274c',true)
+  join(mid,top,'#562b55','#b84770',true)
+  lid(top,radial(a,rr-tilt,h+.04),'#cf5579','#7d335a')
+  // Subtle molten crevice sliver at the foot of front-facing buttresses.
+  if(a>-2.2&&a<1.0)rod(radial(a,rr+w*.52,.015,-w*.42),radial(a,rr+w*.52,.015,w*.42),.016,'#ff6614',4,.014,'#ffcf48')
  }
  // Broken foot columns and little mineral nests on two projecting crust plates.
  function crystals(a,r,y,s){
@@ -645,6 +735,7 @@ export default function build(){
  // Enamelled risers keep both original footprints and tread heights.
  for(const [x,z,d,w,h] of [[1.95,0,1.06,1.56,.565],[2.62,-.05,.5,1.06,.29]]){
   const front=x+d/2
+  slab(VX+x,.002,VZ+z,d+.12,.012,w+.12,'#190d20')                    // dark floor contact-shadow skirt
   slab(VX+x,0,VZ+z,d-.052,h-.05,w-.05,'#5e2c50')
   slab(VX+x,h-.052,VZ+z,d,.052,w,'#a95171')
   for(let j=0;j<15;j++){
@@ -661,11 +752,217 @@ export default function build(){
    slab(VX+front+.014,h-.174,q,.016,.059,.191,'#ffbb39',0,true)
    slab(VX+front+.023,h-.163,q,.005,.035,.161,'#fff5a1',0,true)
    slab(VX+front-.022,h-.066,VZ+z+s*(w*.5-.053),.082,.077,.104,'#ffd077')
+   slab(VX+x,h-.062,VZ+z+s*(w*.5+.008),d-.04,.048,.024,bronze)       // beveled bronze side-rail trim
+   slab(VX+x,h-.026,VZ+z+s*(w*.5+.016),d-.08,.014,.012,brass)
   }
  }
- // A spray opens out before the plume curls back. The amber tails are
- // tapered facets, so the silhouette also reads from below the atrium.
+ // Glowing obsidian, amber & jewel crystal clusters bursting out of carved rocky alcoves.
+ function crystalAlcove(a,y,s,cLo,cMid,cHi){
+  const r=radius(y)+.03,pt=frame(VX+r*cos(a),y,VZ+r*sin(a),a)
+  // Recessed dark obsidian pocket + overhanging basalt brow with warm magma bounce underneath.
+  vPrism(pt,0,0,-.06,.48*s,.38*s,.14*s,'#11091a','#21122e','#2d183b','#0c0612')
+  vPrism(pt,0,.20*s,.09*s,.56*s,.11*s,.28*s,'#341b3c','#7d335c','#c44d74','#ff6f1c')
+  vPrism(pt,0,-.20*s,.07*s,.52*s,.09*s,.24*s,'#241430','#59284f','#963b64','#160c1f')
+  for(const sx of [-1,1])vPrism(pt,sx*.25*s,0,.04*s,.10*s,.38*s,.20*s,'#291636','#662d55','#9b3f67','#1a0d24')
+  // Glowing molten seam inside the alcove cavity illuminating the overhang.
+  vPrism(pt,0,-.12*s,.02*s,.32*s,.04*s,.06*s,'#ff5e0c','#ffdc58','#fff8b0','#ff4800')
+  // Bursting multi-spire obsidian-ember and jewel crystal cluster.
+  const spires=[
+   [0,-.08,.02,0,.18,.34,.068],
+   [-.11,-.10,.02,-.24,.10,.26,.050],
+   [.12,-.09,.02,.25,.12,.27,.052],
+   [-.05,-.12,.04,-.12,-.04,.30,.044],
+   [.06,-.11,.04,.16,-.02,.28,.042]
+  ]
+  for(let i=0;i<spires.length;i++){
+   const [u0,v0,w0,u1,v1,w1,rr]=spires[i]
+   const obs=i===1||i===4
+   gemShard(pt(u0*s,v0*s,w0*s),pt(u1*s,v1*s,w1*s),rr*s,obs?'#1b1029':cLo,obs?'#ff6e14':cMid,obs?'#fff078':cHi,5)
+  }
+ }
+ crystalAlcove(-1.30,1.08,.92,'#5d1b7d','#d444b8','#ffa8f2')         // front-left amethyst & obsidian-ember alcove
+ crystalAlcove(-.88,1.44,.86,'#085866','#29e0cc','#b8fff3')          // front-center teal & obsidian-ember alcove
+ crystalAlcove(.68,1.22,.88,'#a3162a','#ff6d1c','#ffe86e')           // northeast ruby-amber alcove
+ crystalAlcove(2.12,1.32,.92,'#0b5e68','#38f2d4','#d6fff6')          // northwest emerald-obsidian alcove
+ // Tiny readable shelf stories: individually crafted fiery alien critters, glowing lava-core eggs,
+ // faceted ember-gem prisms, volcanic rock-creature toys, and colorful miniature display placards.
+ function critterMagmaPip(pt,u,v,w,sc=1){
+  const o=(du,dv,dw)=>pt(u+du*sc,v+dv*sc,w+dw*sc)
+  gem(o(0,.078,0),.064*sc,.068*sc,.060*sc,'#d42c12','#ffaa24',.008*sc)                // plump fiery tangerine body
+  gem(o(0,.145,.006),.052*sc,.046*sc,.050*sc,'#eb4614','#ffc838',.006*sc)             // expressive round head
+  for(const s of [-1,1]){
+   gem(o(s*.036,.02,.018),.024*sc,.020*sc,.030*sc,'#26142e','#6a2d54')               // stubby volcanic feet
+   gem(o(s*.064,.082,.016),.020*sc,.034*sc,.020*sc,'#c42812','#ff8a1e',s*.012*sc)    // raised cheer arms
+   rod(o(s*.028,.178,0),o(s*.056,.225,-.012),.014*sc,'#1f122b',5,.005*sc,'#7a3562')  // curved obsidian horns
+   gem(o(s*.021,.152,.048),.015*sc,.017*sc,.010*sc,'#0b7a85','#64fff0')              // bright turquoise-cyan eyes
+   gem(o(s*.018,.157,.057),.005*sc,.005*sc,.004*sc,'#ffffff','#ffffff')              // eye catchlights
+   gem(o(s*.034,.134,.044),.008*sc,.007*sc,.006*sc,'#ff477e','#ff9ec2')              // rosy cheek gems
+  }
+  gemShard(o(0,.185,-.006),o(0,.262,-.018),.020*sc,'#ff4a08','#ffae1a','#fff9a6',4)  // blazing flame mohawk crest
+  gemShard(o(-.018,.18,-.008),o(-.032,.238,-.024),.014*sc,'#e6340c','#ff8514','#ffe666',4)
+  gemShard(o(.018,.18,-.008),o(.032,.238,-.024),.014*sc,'#e6340c','#ff8514','#ffe666',4)
+  rod(o(0,.052,-.048),o(.038,.095,-.095),.014*sc,'#e63a10',5,.007*sc,'#ffd940')      // curled ember tail
+ }
+ function critterCinderPuff(pt,u,v,w,sc=1){
+  const o=(du,dv,dw)=>pt(u+du*sc,v+dv*sc,w+dw*sc)
+  gem(o(0,.076,0),.066*sc,.070*sc,.062*sc,'#0a6873','#4ffce0',-.006*sc)              // round teal-emerald crystal torso
+  gem(o(0,.145,.004),.054*sc,.046*sc,.052*sc,'#0d7f88','#82fff0',-.004*sc)           // cute sprite head
+  for(const s of [-1,1]){
+   gem(o(s*.034,.018,.014),.022*sc,.018*sc,.028*sc,'#3b1a4a','#9c3d7c')              // plum stubby feet
+   gem(o(s*.064,.152,-.004),.034*sc,.020*sc,.016*sc,'#691f6e','#f268b8',s*.015*sc)   // floppy magenta ear-fins
+   gem(o(s*.020,.150,.049),.015*sc,.016*sc,.009*sc,'#ff9a14','#fff278')              // warm golden button eyes
+   gem(o(s*.019,.150,.057),.008*sc,.009*sc,.005*sc,'#1c1026','#1c1026')              // dark pupils
+   gem(o(s*.015,.155,.061),.004*sc,.004*sc,.003*sc,'#ffffff','#ffffff')              // catchlights
+  }
+  gemShard(o(0,.186,0),o(0,.246,-.008),.018*sc,'#7a228c','#f55ec4','#ffd6f5',4)      // amethyst crown tuft
+  gem(o(0,.078,.058),.026*sc,.024*sc,.024*sc,'#ff5408','#fff078')                    // hugged glowing ember pebble
+ }
+ function toyRockGolem(pt,u,v,w,sc=1){
+  const o=(du,dv,dw)=>pt(u+du*sc,v+dv*sc,w+dw*sc)
+  vPrism(pt,u,v+.082*sc,w,.124*sc,.105*sc,.092*sc,'#211330','#6e3578','#9a4e9e','#140b20')    // boxy boulder torso
+  vPrism(pt,u,v+.172*sc,w+.004*sc,.102*sc,.078*sc,.084*sc,'#2a173d','#85408f','#b860b5','#190e26') // faceted rock head
+  // Glowing molten-orange diamond chest core & smiling crack (pure geometric, zero glyphs).
+  gem(o(0,.085,.049),.024*sc,.028*sc,.012*sc,'#ff5908','#fff385')
+  vPrism(pt,u,v+.148*sc,w+.045*sc,.046*sc,.011*sc,.008*sc,'#ff6a0c','#ffe55c','#fff7a8','#ff4800')
+  for(const s of [-1,1]){
+   vPrism(pt,u+s*.038*sc,v+.022*sc,w,.042*sc,.044*sc,.052*sc,'#1a0f26','#4d2559')    // sturdy basalt boots
+   vPrism(pt,u+s*.084*sc,v+.082*sc,w+.010*sc,.036*sc,.086*sc,.046*sc,'#261538','#783982') // chunky rock arms
+   gem(o(s*.024,.180,.045),.014*sc,.015*sc,.010*sc,'#ffb814','#ffff8c')              // glowing lemon-yellow eyes
+   gem(o(s*.024,.180,.053),.006*sc,.006*sc,.004*sc,'#21102e','#21102e')
+   gemShard(o(s*.034,.208,-.008),o(s*.050,.252,-.018),.015*sc,'#0a5f6b','#3cf5d8','#c8fff4',4) // shoulder/brow crystal horns
+  }
+ }
+ function lavaEgg(pt,u,v,w,sc=1,shellLo='#281433',shellHi='#8f2b52'){
+  const o=(du,dv,dw)=>pt(u+du*sc,v+dv*sc,w+dw*sc)
+  // Miniature 4-claw bronze nest cradle + cracked glowing lava-core collectible egg.
+  rod(o(0,.008,0),o(0,.028,0),.054*sc,bronze,8,.062*sc,brass)
+  for(let k=0;k<4;k++){
+   const a=k*tau/4+.4
+   rod(o(.046*cos(a),.024,.046*sin(a)),o(.058*cos(a),.082,.058*sin(a)),.011*sc,bronze,4,.006*sc,glint)
+  }
+  gem(o(0,.095,0),.056*sc,.078*sc,.056*sc,'#ff4c06','#fff385')                       // blazing molten inner egg core
+  gem(o(0,.072,0),.062*sc,.048*sc,.062*sc,shellLo,shellHi)                           // cracked lower obsidian shell
+  gem(o(.008,.142,-.005),.052*sc,.040*sc,.052*sc,shellLo,shellHi,.008*sc)            // tilted upper shell cap
+  for(let k=0;k<3;k++){
+   const a=(k-1)*.75
+   gem(o(.052*sin(a),.106,.052*cos(a)),.016*sc,.020*sc,.014*sc,'#ff7a0c','#fff8a6')  // glowing lava fissure beads
+  }
+ }
+ function emberPrism(pt,u,v,w,sc,lo,mid,hi,tilt=0){
+  const o=(du,dv,dw)=>pt(u+du*sc,v+dv*sc,w+dw*sc)
+  rod(o(0,.006,0),o(0,.026,0),.044*sc,'#261833',6,.038*sc,bronze)                    // dark iron specimen base
+  for(let k=0;k<3;k++){
+   const a=k*tau/3+.3
+   rod(o(.032*cos(a),.024,.032*sin(a)),o(.038*cos(a),.068,.038*sin(a)),.008*sc,brass,4,.005*sc,glint)
+  }
+  gemShard(o(0,.024,0),o(tilt*.08,.225,.035),.046*sc,lo,mid,hi,6)
+  gemShard(o(-.035,.022,.010),o(-.072+tilt*.04,.138,.038),.026*sc,lo,mid,hi,5)
+ }
+ function miniPlacard(pt,u,v,w,bgLo,bgHi,emblemCol,kind=0){
+  // Miniature brass-bezel tabletop enameled display placard with abstract geometric icon (zero lettering).
+  vPrism(pt,u,v+.012,w,.11,.022,.065,'#261530','#592c54',bronze,'#160b1f')
+  const p=(du,dv,dw)=>pt(u+du,v+.022+dv,w+dw-dv*.35)                                 // gentle backward easel tilt
+  quad(p(-.078,0,.004),p(.078,0,.004),p(.078,.116,.004),p(-.078,.116,.004),bronze,brass,glint,brass)
+  quad(p(-.065,.012,.011),p(.065,.012,.011),p(.065,.104,.011),p(-.065,.104,.011),bgLo,bgLo,bgHi,bgHi)
+  if(kind===0){                                                                      // geometric volcano peak emblem
+   tri(p(-.042,.022,.017),p(.042,.022,.017),p(0,.088,.017),emblemCol,emblemCol,'#fff6b0')
+   tri(p(-.016,.056,.019),p(.016,.056,.019),p(0,.092,.019),'#ff6614','#ff6614','#fff9c4')
+  }else if(kind===1){                                                                // geometric faceted crystal diamond
+   tri(p(-.028,.058,.018),p(.028,.058,.018),p(0,.095,.018),emblemCol,emblemCol,'#ffffff')
+   tri(p(-.028,.058,.018),p(0,.020,.018),p(.028,.058,.018),shade(emblemCol,.65),emblemCol,emblemCol)
+  }else{                                                                             // geometric glowing egg & twin stars
+   tri(p(-.024,.030,.018),p(.024,.030,.018),p(0,.086,.018),'#ff5e0c','#ff9a1c','#fff7a8')
+   for(const sx of [-1,1])tri(p(sx*.040,.068,.018),p(sx*.049,.055,.018),p(sx*.031,.055,.018),emblemCol,emblemCol,'#ffffff')
+  }
+ }
+ // Carved stepped volcanic display ledges around the lava-rock base.
+ function displayLedge(ox,oy,oz,a,w,d){
+  const pt=frame(ox,oy,oz,a)
+  // Dark stepped obsidian corbel bracket + warm amber under-bounce + beveled plum deck + brass front lip.
+  vPrism(pt,0,-.155,-.04,w*.68,.15,d*.65,'#190e24','#3a1f42','#522a52','#100818')
+  vPrism(pt,0,-.065,.02,w*.88,.085,d*.88,'#261533','#5e2c57','#8f3f69','#ff6b18')
+  vPrism(pt,0,-.022,.05,w,.052,d,'#3b1e44','#8a3d66','#b5517a','#ff8a24')
+  vPrism(pt,0,-.008,.05+d/2+.014,w+.03,.036,.028,bronze,brass,glint,bronze)          // riveted brass front lip
+  for(const sx of [-1,0,1])gem(pt(sx*w*.38,-.008,.05+d/2+.030),.013,.013,.010,bronze,glint)
+  return pt
+ }
+ // Ledge A (Front-Left foreground, between lava streams k=0 and k=28).
+ {
+  const a=-1.30,y=.42,r=radius(y)+.12
+  const pt=displayLedge(VX+r*cos(a),y,VZ+r*sin(a),a,.64,.30)
+  critterCinderPuff(pt,-.15,.006,.05,.96)
+  emberPrism(pt,.06,.006,.04,.95,'#9e122c','#ff5c1a','#ffeb6e',.22)
+  miniPlacard(pt,.22,.006,.09,'#0c4f5c','#29c7b8','#ffe866',1)
+ }
+ // Ledge B (Front-Center stage right between the two hero front lava flows k=0 and k=2).
+ {
+  const a=-.88,y=.50,r=radius(y)+.12
+  const pt=displayLedge(VX+r*cos(a),y,VZ+r*sin(a),a,.68,.30)
+  critterMagmaPip(pt,-.16,.006,.05,1.0)
+  lavaEgg(pt,.07,.006,.05,1.02,'#261333','#a12e58')
+  miniPlacard(pt,.24,.006,.09,'#7d1838','#e6495c','#ffea70',0)
+ }
+ // Ledge C (South Step-Cheek Curio Shelf hugging the south edge of the upper riser step).
+ {
+  const pt=displayLedge(19.06,.56,21.14,-1.48,.76,.28)
+  toyRockGolem(pt,-.20,.006,.04,.98)
+  lavaEgg(pt,.01,.006,.05,.90,'#1c112b','#5e276b')
+  emberPrism(pt,.17,.006,.04,.88,'#4f1875','#c844d4','#ffb8f5',-.18)
+  miniPlacard(pt,.30,.006,.08,'#421a5c','#9c3fa6','#ffdf66',2)
+ }
+ // Ledge D (North-Flank Arrival Shelf beside the north viewing port).
+ {
+  const a=1.95,y=.46,r=radius(y)+.12
+  const pt=displayLedge(VX+r*cos(a),y,VZ+r*sin(a),a,.70,.30)
+  critterMagmaPip(pt,-.19,.006,.05,.92)
+  toyRockGolem(pt,.01,.006,.04,.90)
+  lavaEgg(pt,.19,.006,.05,.92,'#0d4a54','#2eb5a8')
+  miniPlacard(pt,.30,.006,.09,'#145c52','#34d1a8','#ffea70',1)
+ }
+ // Ornate volcanic brass & wrought-iron observation lantern posts (strictly outside PL-E lift zone).
+ function lanternPost(x,z,aim,h=1.68){
+  const pt=frame(x,0,z,aim),fy=Math.hypot(x-VX,z-VZ)<3.4?12.038-FY:.004
+  // Dark floor contact shadow apron + stepped octagonal basalt plinth + bronze bolted collar.
+  const base=(r,y)=>loop(8,t=>pt(r*sin(t),y,r*cos(t)))
+  lid(base(.30,fy),pt(0,fy+.002,0),'#1a0d22','#13081a')
+  join(base(.22,12.034-FY),base(.19,.18),'#21122e','#4d2650',true)
+  join(base(.19,.18),base(.14,.28),'#522952','#9c4068',true)
+  lid(base(.14,.28),pt(0,.30,0),'#b84d72',wine)
+  rod(pt(0,.27,0),pt(0,.35,0),.125,bronze,8,.105,brass)
+  // Tapered fluted volcanic iron shaft with ornate brass waist collar & diamond spire finial.
+  rod(pt(0,.34,0),pt(0,h,0),.064,'#261834',7,.044,'#52325c')
+  rod(pt(0,h*.54,0),pt(0,h*.59,0),.078,bronze,8,.078,glint)
+  rod(pt(0,h-.04,0),pt(0,h+.04,0),.066,bronze,8,.056,glint)
+  gemShard(pt(0,h+.03,0),pt(0,h+.24,0),.048,bronze,brass,glint,6)
+  // Curved wrought-iron & brass scroll bracket arm + suspended octagonal brass-cage volcanic lantern.
+  const arm=[pt(0,h-.10,.02),pt(0,h+.04,.16),pt(0,h+.08,.30),pt(0,h-.02,.38)]
+  for(let i=0;i<arm.length-1;i++)rod(arm[i],arm[i+1],.024,i===1?brass:bronze,5,.020,glint)
+  rod(pt(0,h-.32,.03),pt(0,h-.02,.24),.016,bronze,4,.014,brass)       // diagonal scroll brace
+  rod(pt(0,h-.02,.38),pt(0,h-.13,.38),.012,brass,5,.012,glint)        // hanger chain link
+  // Suspended brass-cage lantern housing a blazing faceted amber-gold ember crystal core.
+  const ly=h-.33,lw=.38
+  rod(pt(0,ly+.15,lw),pt(0,ly+.20,lw),.125,bronze,8,.032,glint)       // domed bronze lantern hood
+  rod(pt(0,ly+.13,lw),pt(0,ly+.155,lw),.136,brass,8,.130,glint)       // upper brass gallery rim
+  rod(pt(0,ly-.09,lw),pt(0,ly-.06,lw),.110,bronze,8,.122,brass)       // lower brass saucer
+  gemShard(pt(0,ly-.08,lw),pt(0,ly-.18,lw),.036,bronze,brass,glint,6) // bottom pendant drop
+  gemShard(pt(0,ly-.06,lw),pt(0,ly+.14,lw),.088,'#ff5a08','#ffb81c','#fff8b0',6) // blazing amber crystal core
+  for(let k=0;k<4;k++){                                               // 4 vertical brass lantern cage mullions
+   const a=k*tau/4+.4
+   rod(pt(.105*sin(a),ly-.06,lw+.105*cos(a)),pt(.118*sin(a),ly+.14,lw+.118*cos(a)),.012,bronze,4,.011,glint)
+  }
+ }
+ lanternPost(VX+2.38*cos(-1.74),VZ+2.38*sin(-1.74),-.35,1.72)        // south-left flank (frames left silhouette of artEmberPeak)
+ lanternPost(VX+2.38*cos(-2.45),VZ+2.38*sin(-2.45),.70,1.68)         // west-southwest plaza flank
+ lanternPost(16.15,26.05,.15,1.74)                                   // west curb of lava path north of Ember Peak sign
+ lanternPost(15.55,28.45,.05,1.74)                                   // west curb of lava path bend (visible right of artEmberPeak)
+ // A spray opens out before the plume curls back. The amber tails and crisp
+ // bi-pyramidal ember crystals read sharply against the purple coffered ceiling.
  for(let j=0;j<3;j++)put('post',VX,FY+H+.012+j*.035,VZ,.48-j*.114,.054,.48-j*.114,[LAVA,HOT,CORE][j],0,0,0,true)
+ for(let j=0;j<12;j++){
+  const a=-1.05+j*tau/12+.14*sin(j*3),r0=.34+.10*rnd(j+17),r1=.82+.44*rnd(j+29)
+  const y0=H+.16+.12*rnd(j+3),y1=H+.56+.46*rnd(j+7)
+  gemShard(radial(a,r0,y0),radial(a,r1,y1),.078+.036*rnd(j+5),'#e0330a','#ff9a14','#fff7a0',5)
+ }
  for(let j=0;j<19;j++){
   const a=j*2.4,r=.25+rnd(j+44)*.92,y=H+.2+.62*rnd(91+j),s=.047+.061*rnd(8+j)
   const tip=radial(a,r,y),tail=radial(a,r*.64,y-.22)
@@ -680,21 +977,23 @@ export default function build(){
   const y=H+.27+j*.33,r=.21+.054*j,a=1.51*j
   for(let k=0;k<3;k++){
    const p=radial(a,r*.46,y+.082*k,r*.47*(k-1))
-   gem(p,r,r*.79,r*.85,j<3?'#ff9e2f':'#ff8762',k===0?'#ffdfa5':j<4?'#ffced9':'#d5a0df',.11*cos(a))
+   gem(p,r,r*.79,r*.85,j<4?'#ff8628':'#f5876e',k===0?'#ffe5b0':j<4?'#ffd4d0':'#d9a5e6',.11*cos(a))
   }
  }
- // Bevelled peach flags with baked shadow at the foot and amber spill under
- // the outlets. They sit above the existing paver joints and below the steps.
+ // Bevelled peach flags with baked contact shadows at the foot, steps and plinths,
+ // plus vivid amber spill under the outlets.
  const floorY=12.034-FY
  const tile=(x,z,y=0)=>[x,floorY+y,z]
  function ground(x,z){
   const r=Math.hypot(x-VX,z-VZ)
-  let c=mix('#53243e','#dc977c',T.MathUtils.smoothstep(r,1.84,2.83))
+  let c=mix('#3c1830','#dc977c',T.MathUtils.smoothstep(r,1.82,2.88))
+  if(r<2.02)c=shade(c,.72)
   for(const k of streams.keys()){
    const a=lip(k,0),d=Math.hypot(x-VX-2.16*cos(a),z-VZ-2.16*sin(a))
-   if(d<.84)c=mix(c,'#ffb541',.87*(1-d/.84))
+   if(d<.88)c=mix(c,'#ffb944',.90*(1-d/.88))
   }
-  if(x>18.68&&x<20.16&&Math.abs(z-VZ)<.94)c=shade(c,.62)
+  if(x>18.58&&x<20.18&&Math.abs(z-VZ)<.96)c=shade(c,.54)
+  if(Math.hypot(x-(VX+2.38*cos(-1.74)),z-(VZ+2.38*sin(-1.74)))<.48)c=shade(c,.66)
   return c
  }
  for(let i=0;i<6;i++)for(let j=0;j<8;j++){
@@ -840,7 +1139,10 @@ export default function build(){
  light(22.6,FY+.7,32.8,3.5,5);light(17.1,FY+.9,28.5,4.5,6);light(17.4,FY+.9,25.6,3.5,4.5)
  for(const [x,z] of puffs)pool(x,z,.8,'255,150,90')
  pool(VX,VZ,3.4,'255,100,35');pool(VX,VZ+2.1,1.4,'255,170,60')
+ pool(18.1,20.4,1.35,'255,155,55')           // warm glow across front volcanic display ledges
+ for(const [lx,lz] of [[VX+2.38*cos(-1.74),VZ+2.38*sin(-1.74)],[VX+2.38*cos(-2.45),VZ+2.38*sin(-2.45)],[16.15,26.05],[15.55,28.45]])pool(lx,lz,1.15,'255,175,75')
  light(VX,FY+H+.5,VZ,10,9);light(VX,FY+1.0,VZ+2.0,4.5,4);light(VX+2.1,FY+1.1,VZ,3,4)
+ light(VX+2.2*cos(-1.74),FY+1.5,VZ+2.2*sin(-1.74),3.2,4.5,'#ffab48');light(16.15,FY+1.5,26.05,2.8,4.2,'#ffab48')
  column(VX,FY+H,VZ,.55,.2,3.4,.13)
  pool(17.6,36.0,1.4,'160,200,255',FY+.02)    // the Bramblepop trail catches a little moonlight-cool fill
 

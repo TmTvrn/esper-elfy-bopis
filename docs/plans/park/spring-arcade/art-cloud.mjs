@@ -116,6 +116,45 @@ function sewing(){
        panel([a,b,shift(b),shift(a)],c,.83,1.15)
     }
  }
+ // Cross-stitches along a seam path: crisp hand-sewn 'X' marks in the merged fabric mesh.
+ function xstitch(path,sideVec,c=THREAD,thick=.012){
+    const addV=(p,q,s=1)=>p.map((v,i)=>v+q[i]*s)
+    for(let i=1;i<path.length;i++){
+       const a=path[i-1],b=mixPoint(a,path[i],.56)
+       const seg=b.map((v,j)=>v-a[j]), len=Math.hypot(...seg)||1
+       const t=seg.map(v=>v/len*thick)
+       for(const sg of [-1,1]){
+          const p0=addV(a,sideVec,sg),p1=addV(b,sideVec,-sg)
+          panel([p0,p1,addV(p1,t,1),addV(p0,t,1)],c,.86,1.16)
+       }
+    }
+ }
+ // Two-tone vertically shaded faceted orb (warm glowing underside into soft upper tint).
+ function orb([x,y,z],rx,ry,rz,cBot,cTop,n=12){
+    const lo=new T.Color(cBot),hi=new T.Color(cTop)
+    let prev
+    for(const [dy,r,t,k] of [[-1,0,0,1.08],[-.62,.8,.18,1.05],[0,1,.48,.96],[.62,.8,.82,.84],[1,0,1,.74]]){
+       const col=lo.clone().lerp(hi,t)
+       const row=r?steps(n,i=>{
+          const a=tau*i/n
+          return pin([x+rx*cos(a)*r,y+ry*dy,z+rz*sin(a)*r],col,k+.09*sin(a*3+dy*4)-.08*cos(a))
+       }):Array(n).fill(pin([x,y+ry*dy,z],col,k))
+       if(prev)sew(prev,row)
+       prev=row
+    }
+ }
+ // Plump faceted plush star (facing -z at yaw=0) for pillows, badges and celestial canopy charms.
+ function star([x,y,z],r,thick,c,yaw=0,pts=5){
+    const cy=cos(yaw),sy=sin(yaw),m=pts*2
+    const pt=(u,v,w)=>[x+u*cy-w*sy,y+v,z-u*sy-w*cy]
+    const rim=steps(m,i=>{
+       const a=PI/2+i*tau/m, rad=i%2?r*.46:r
+       return pin(pt(cos(a)*rad,sin(a)*rad,0),c,i%2?.76:.98)
+    })
+    const front=Array(m).fill(pin(pt(0,0,thick),c,1.18))
+    const back=Array(m).fill(pin(pt(0,0,-thick),c,.68))
+    sew(rim,front);sew(back,rim)
+ }
  function bead([x,y,z],rx,ry,rz,c,n=8){
     let prev
     for(const [dy,r,k] of [[-1,0,.25],[-.61,.8,.45],[0,1,.76],[.64,.79,1],[1,0,1.3]]){
@@ -140,7 +179,7 @@ function sewing(){
     m.name='Cloud Room · stitched quilts and nightlights'
     add('cloud2',m)
  }
- return {pin,sew,cord,hem,panel,bead,oval,finish}
+ return {pin,sew,cord,hem,xstitch,panel,bead,orb,star,oval,finish}
 }
 
 // Faceted crescent with a folded ridge. Its tips meet at the outer arc's endpoints.
@@ -157,7 +196,7 @@ function crescent({pin,sew},pt){
 }
 
 function canopy(fabric){
- const {x:cx,z:cz}=PIT,{pin,sew,cord,bead,hem}=fabric
+ const {x:cx,z:cz}=PIT,{pin,sew,cord,bead,orb,star,hem,xstitch,panel}=fabric
  // Four tiers, from a lilac field of distant puffs down to the warm central quilt.
  // Each gore's pinched boundaries lift and narrow at the piped perimeter.
  function quilt(x,y,z,rx,rz,h,n,turn,detail){
@@ -166,14 +205,14 @@ function canopy(fabric){
        const puff=(1-cos((a-turn)*n))*.5, width=r*(.91+.09*puff*r)
        return [x+rx*width*cos(a),y+h*(.79*r*r+.21*r*r*r*r-.2*puff*r)+lift,z+rz*width*sin(a)]
     }
-    let prev=Array(m).fill(pin([x,y,z],detail===2?'#fff3b9':'#e9c5ec'))
-    const colors=detail===2?['#fff5ba','#ffe0a9','#ffbc9c','#e695a7','#ffc1b8','#e397a8']:
-       detail?['#ffdbab','#f4b7ad','#e69fb8','#b57db4','#e7a2b7','#c078a5']:['#e1c1eb','#c59bcf','#995b90']
+    let prev=Array(m).fill(pin([x,y,z],detail===2?'#fff5c4':'#f3d2f2'))
+    const colors=detail===2?['#fff7c6','#ffe4ae','#ffc4a0','#eb9bb0','#ffc7bd','#e59ab0']:
+       detail?['#ffe2b4','#f7beae','#eab0c6','#bd86be','#ecabc2','#c580ae']:['#e6c8f0','#c9a0d4','#9e6196']
     const radii=detail?[.24,.51,.74,.89,.97,1]:[.43,.82,1]
     for(const [j,r] of radii.entries()){
        const row=steps(m,i=>{
           const a=i*tau/m+turn
-          return pin(point(a,r),colors[j],.94-.12*cos(n*a-n*turn)+.15*sin(i*73+j*51))
+          return pin(point(a,r),colors[j],.95-.12*cos(n*a-n*turn)+.14*sin(i*73+j*51))
        })
        sew(prev,row);prev=row
     }
@@ -181,16 +220,20 @@ function canopy(fabric){
     sew(prev,top);sew(top,Array(m).fill(pin([x,y+1.15*h,z],'#793861')))
     if(!detail)return
     const edge=along(m,t=>point(t*tau+turn,1))
-    cord(edge,detail===2?.041:.03,PEACH,5)
-    bead([x,y-.026,z],.13,.09,.13,GOLD)
+    cord(edge,detail===2?.043:.031,PEACH,5)
+    bead([x,y-.026,z],.135,.092,.135,GOLD)
     for(let i=0;i<n;i++){
        const a=i*tau/n+turn
        cord([ [x,y,z],...radii.map(r=>point(a,r,-.008)) ],.016,'#e69777')
        if(detail===2){
-          hem(along(16,t=>point(a,.12+t*.86,-.025)),[.015*sin(a),-.004,-.015*cos(a)])
-          bead(point(a,1),.082,.071,.082,GOLD)
+          const seam=along(14,t=>point(a,.12+t*.86,-.025))
+          hem(seam,[.015*sin(a),-.004,-.015*cos(a)])
+          xstitch(along(6,t=>point(a,.28+t*.68,-.032)),[.028*sin(a),-.003,-.028*cos(a)],'#ffe5a3',.01)
+          bead(point(a,1),.084,.073,.084,GOLD)
           const b=a+tau/n
           cord(along(8,t=>point(a+(b-a)*t,1.025,.05+.62*(t-.5)**2)),.016,GOLD)
+       }else if(i%2===0){
+          hem(along(7,t=>point(a,.2+t*.74,-.022)),[.013*sin(a),-.003,-.013*cos(a)])
        }
     }
  }
@@ -205,37 +248,67 @@ function canopy(fabric){
        quilt(cx+radius*cos(a),y+.11*sin(3*a),cz+radius*sin(a),w,w*.94,h,6,a,1)
        const line=along(8,t=>[cx+radius*cos(a+(b-a)*t),y+.45-.66*sin(t*PI),cz+radius*sin(a+(b-a)*t)])
        cord(line,.016,GOLD);bead(line[4],.075,.117,.075,'#7dd6ac')
+       // Twinkling pearl drops & ringed celestial stars suspended high from the gold swags.
+       if(radius<3&&i%2===0){
+          const [sx,sy,sz]=line[4], dropY=sy-.28
+          cord([[sx,sy-.09,sz],[sx,dropY,sz]],.008,GOLD,4)
+          star([sx,dropY-.04,sz],.105,.034,'#ffe894',(sx-cx)*.18,5)
+          cord(along(10,t=>[sx+.135*cos(t*tau),dropY-.04+.035*sin(t*tau),sz+.135*sin(t*tau)]),.01,GOLD,4)
+       }else if(i%2===1){
+          const [sx,sy,sz]=line[4]
+          cord([[sx,sy-.08,sz],[sx,sy-.25,sz]],.007,GOLD,4)
+          bead([sx,sy-.28,sz],.042,.058,.042,i%3?'#fff3d6':'#ffd2e0',6)
+       }
        cord([track(a),[cx+radius*cos(a),5.54,cz+radius*sin(a)]],.014,GOLD)
     }
  }
  quilt(cx,2.78,cz-.24,2.33,1.89,.87,8,-PI/2,2)
- // Two sprout plushes tucked in the near hem.
- for(const s of [-1,1]){
-    const x=cx+s*1.09, z=cz-1.77, y=3.64+.07*s
-    bead([x,y,z],.18,.18,.16,s<0?'#ff98c3':'#ffcc98',10)
-    for(const d of [-1,1]){
-       bead([x+.06*d,y+.027,z-.146],.026,.03,.019,'#331c39',6)
-       cord([[x,y+.15,z],[x+.11*d,y+.245,z]],.018,'#96ad47')
-       put('round',x+.11*d,y0(y+.235),z,.094,.049,.047,'#c1e466',0,0,d*.46)
+ // Central boss delicate pearl-and-star drop (stays high above 2.52 m, clear of Pellune).
+ cord([[cx,2.74,cz-.24],[cx,2.56,cz-.24]],.009,GOLD,4)
+ bead([cx,2.63,cz-.24],.038,.044,.038,'#82dcb0',6)
+ star([cx,2.52,cz-.24],.072,.024,'#fff2a6',0,5)
+ // Pastel vertical ribbon streamers draping behind the central canopy hem (z 25.55, behind Pellune, y 2.15..2.92).
+ {
+    const rCols=['#ff9cb2','#ffe08a','#8ce0be','#cbb4f2','#ffab84','#6dc9c7','#f7c5dc']
+    for(let i=0;i<15;i++){
+       const rx=cx-1.35+i*.193, rz=25.52+.08*sin(i*1.7), len=.46+.28*rnd(i*11+3)
+       const yTop=2.92, yBot=yTop-len, col=rCols[i%rCols.length]
+       const w=.036
+       panel([[rx-w,yBot,rz],[rx+w,yBot,rz],[rx+w,yTop,rz+.03],[rx-w,yTop,rz+.03]],col,.84,1.12)
+       bead([rx,yBot-.018,rz],.024,.026,.024,GOLD,5)
     }
  }
- // Original light anchors. Inset the warm crescent into a faceted rose glass orb.
+ // Two expressive sprout plushes tucked in the near hem.
+ for(const s of [-1,1]){
+    const x=cx+s*1.09, z=cz-1.77, y=3.64+.07*s
+    orb([x,y,z],.185,.185,.165,s<0?'#ff86ba':'#ffbe86',s<0?'#ffc6e0':'#ffebd2',10)
+    for(const d of [-1,1]){
+       bead([x+.06*d,y+.027,z-.148],.026,.03,.019,'#331c39',6)
+       bead([x+.06*d+.008,y+.037,z-.163],.009,.009,.008,WHITE,5)
+       bead([x+.105*d,y-.012,z-.132],.028,.018,.015,'#ff7b96',6)
+       cord([[x,y+.15,z],[x+.115*d,y+.255,z]],.018,'#8fa844')
+       put('round',x+.115*d,y0(y+.245),z,.098,.05,.048,'#c1e466',0,0,d*.46)
+    }
+    cord(along(5,t=>[x+.05*(t-.5),y-.025-.018*sin(PI*t),z-.158]),.007,INK,4)
+ }
+ // Original light anchors. Inset the warm crescent into a multi-tone glowing rose-glass orb.
  for(const [x,z,s,flip] of [[-33.6,22,.9,1],[-28,23.2,.75,-1],[-30.9,25.3,.8,1]]){
     const y=2.44,r=.275*s
-    cord([[x,4.4,z],[x,y+r,z]],.015,GOLD,5)
-    for(const [h,size,col] of [[.03,.065,GOLD],[.145,.077,'#82dcb0'],[.26,.042,GOLD]])bead([x,y+r+h,z],size,size,size,col)
-    bead([x,y,z],r,r,r,'#e79f96',12)
+    cord([[x,4.4,z],[x,y+r,z]],.016,GOLD,5)
+    for(const [h,size,col] of [[.028,.075,GOLD],[.145,.08,'#82dcb0'],[.255,.046,GOLD]])bead([x,y+r+h,z],size,size,size,col)
+    orb([x,y,z],r,r,r,'#ffdd9e','#d888a0',12)
+    bead([x,y-r-.035,z],.034,.045,.034,GOLD,6)
     // Face each lantern into the room, with the front crescent turned toward the door.
     const yaw=(x-cx)*.16
     crescent(fabric,(u,v,w)=>{
-       const a=flip*(u-.17)*r*.81,b=(w+.97)*r
-       return [x+a*cos(yaw)-b*sin(yaw),y+v*r*.78,z-a*sin(yaw)-b*cos(yaw)]
+       const a=flip*(u-.17)*r*.82,b=(w+.98)*r
+       return [x+a*cos(yaw)-b*sin(yaw),y+v*r*.79,z-a*sin(yaw)-b*cos(yaw)]
     })
  }
 }
 
 function pit(fabric){
- const {x:cx,z:cz}=PIT,{pin,sew,cord,hem,bead,oval,panel}=fabric
+ const {x:cx,z:cz}=PIT,{pin,sew,cord,hem,xstitch,bead,orb,star,oval,panel}=fabric
  const P=(x,y,z)=>[cx+x,y,cz+z]
  const orbit=(rx,rz,y,n)=>along(n,t=>P(rx*cos(t*tau),y,rz*sin(t*tau)))
  // Quiet facets in the lilac carpet fade out at the edges of the room.
@@ -250,8 +323,21 @@ function pit(fabric){
     if(previous)sew(previous,line,false)
     previous=line
  }
- for(const [x,z,rx,rz,n] of [[cx,cz,3.21,2.705,12],[-37.1,24.1,.97,.94,12],[-36.08,26.48,1.53,.68,12]]){
+ for(const [x,z,rx,rz,n] of [[cx,cz,3.21,2.705,12],[-37.1,24.1,.97,.94,12],[-36.08,26.48,1.53,.68,12],[-26.9,21.75,.55,1.18,10]]){
     oval(x,.006,z,rx,rz,'#71406a','#c589bd',n)
+ }
+ // Quilted chamfered golden overlay & running-stitch border atop the Pogoform mat (x -35..-32.5, z 20..21.45, h 0.07).
+ {
+    const x0=-35.0, x1=-32.5, z0=20.0, z1=21.45, xm=(x0+x1)/2, zm=(z0+z1)/2, ch=.36
+    const oct=[[x0+ch,z0],[x1-ch,z0],[x1,z0+ch],[x1,z1-ch],[x1-ch,z1],[x0+ch,z1],[x0,z1-ch],[x0,z0+ch]]
+    const topRing=oct.map(([x,z],i)=>pin([x,.076,z],'#f6c453',.92+.1*sin(i*2.3)))
+    const edgeRing=oct.map(([x,z])=>pin([x,.012,z],'#d48d36',.75))
+    sew(Array(8).fill(pin([xm,.082,zm],'#ffe07d',1.04)),topRing)
+    sew(topRing,edgeRing)
+    const stitchLoop=oct.map(([x,z])=>[xm+(x-xm)*.91,.081,zm+(z-zm)*.88])
+    stitchLoop.push(stitchLoop[0])
+    cord(stitchLoop,.009,'#d48938',4)
+    for(let i=1;i<stitchLoop.length;i++)hem(along(i%2?8:14,t=>mixPoint(stitchLoop[i-1],stitchLoop[i],t)),[0,.012,.008],'#fff1b8')
  }
  // Low oval mat, with a piped outer selvage and concentrically stitched game board.
  put('post',cx,y0(.02),cz,3.1,.04,2.6,'#c295bd')
@@ -265,7 +351,7 @@ function pit(fabric){
     cord(orbit(r,r*.82,.142,36),.015,'#cd8a78',4)
     hem(orbit(r,r*.82,.159,64),[.017,0,.016])
  }
- // Eight-ray stuffed sun with two moons and loose game counters.
+ // Eight-ray stuffed sun with two moons and quilted game counters.
  for(let i=0;i<8;i++){
     const a=i*PI/4
     const pt=(t,r,h)=>P(r*cos(t),h,r*sin(t))
@@ -273,6 +359,7 @@ function pit(fabric){
     sew([pin(pt(a-.4,.225,.148),'#d57837'),pin(pt(a,.235,.225),BUTTER),pin(pt(a+.4,.225,.148),'#d57837')],[tip,tip,tip],false)
  }
  bead(P(0,.19,0),.27,.055,.27,'#ffbf42',16)
+ bead(P(0,.235,0),.105,.022,.105,'#ffe68a',10)
  cord(orbit(.235,.235,.221,20),.009,'#ffec95')
  for(const s of [-1,1]){
     crescent(fabric,(u,v,w)=>P(s*(.92-u*.26),.154+w*.145,v*.33))
@@ -280,12 +367,33 @@ function pit(fabric){
     oval(cx+x,.14,cz+z,.17,.16,'#6a3456','#bd85a1')
     put('post',cx+x,y0(.19),cz+z,.115,.105,.115,c)
     bead(P(x,.242,z),.092,.012,.092,c)
+    cord(along(12,t=>P(x+.098*cos(t*tau),.244,z+.098*sin(t*tau))),.007,THREAD,4)
  }
- // Each stuffed sausage is bent along the ellipse. The tucked ends, seam
- // bands and paired handles use the same local cross-section as the upholstery.
+ // Three low themed throw pillows nestled cleanly inside the pit rim (<= 0.34 m, leaving the sun-and-moons game board open).
+ {
+    // Scalloped cream-and-blush cloud pillow (east inner rim).
+    const [kx,ky,kz]=P(1.16,.20,.56)
+    oval(kx,.142,kz,.32,.22,'#7a4168','#c996b5',10)
+    for(const [dx,dz,rx,ry,rz,col] of [[0,0,.17,.105,.14,'#fff4e0'],[-.14,-.02,.11,.088,.11,'#ffd9e6'],[.14,-.01,.11,.088,.11,'#fff0d6'],[0,.06,.12,.095,.11,'#ffe9d2']]){
+       bead([kx+dx,ky+ry*.55,kz+dz],rx,ry,rz,col,8)
+    }
+    bead([kx-.07,ky+.12,kz-.11],.018,.012,.012,'#ff8ca0',5);bead([kx+.07,ky+.12,kz-.11],.018,.012,.012,'#ff8ca0',5)
+    // Plump butter crescent moon pillow (west inner rim).
+    const [mx,my,mz]=P(-1.16,.21,.56)
+    oval(mx,.142,mz,.30,.24,'#7a4168','#c996b5',10)
+    crescent(fabric,(u,v,w)=>[mx+(u-.15)*.28,my+.05+w*.11,mz+v*.28])
+    // Lavender starry mini-cushion tucked on the inner west curve.
+    const [sx,sy,sz]=P(-1.26,.19,-.16)
+    oval(sx,.142,sz,.24,.22,'#7a4168','#c996b5',10)
+    orb([sx,sy+.03,sz],.19,.088,.17,'#b596e0','#e0cdf8',10)
+    star([sx,sy+.118,sz],.075,.018,'#ffe38a',.3,5)
+ }
+ // Each stuffed sausage is bent along the ellipse. Contrasting patchwork end caps,
+ // seam bands, cross-stitches and paired handles use the same local cross-section.
  const colors=['#f587ab','#a3cd99','#ffce74','#bd83c1','#85c5ae','#ed8a9a']
+ const patches=['#ffd6a5','#e4c6f5','#ff9eb8','#a9e0c6','#ffe794','#c5b3ee']
  for(const side of [-1,1])for(let i=0;i<6;i++){
-    const a0=-1.115+i*.366,c=colors[(i+(side>0&&i===0?3:0))%6]
+    const a0=-1.115+i*.366,c=colors[(i+(side>0&&i===0?3:0))%6],pc=patches[(i+(side>0?2:0))%6]
     function Ploop(t,u,r=1){
        const a=a0+.366*t
        return P(side*(1.91+.315*r*cos(u))*cos(a),.235+.204*r*sin(u),(1.49+.31*r*cos(u))*sin(a))
@@ -294,19 +402,24 @@ function pit(fabric){
     oval(x,.047,z,.44,.42,'#703c67','#ce91ae')
     let prev
     for(const [t,r,k] of [[0,.46,.31],[.057,.84,.71],[.15,.97,.94],[.5,1.02,1],[.83,.98,.94],[.93,.88,.79],[1,.46,.35]]){
+       const segCol=(i%2===1&&(t<=.15||t>=.83))?pc:c
        const row=steps(10,j=>{
           const a=tau*(j-.5)/10
-          return pin(Ploop(t,a,r),c,k*(.76+.34*sin(a)+.045*cos(j*17+i)))
+          return pin(Ploop(t,a,r),segCol,k*(.76+.34*sin(a)+.045*cos(j*17+i)))
        })
        if(prev)sew(prev,row)
        prev=row
     }
-    const band=t=>Ploop(.15,t*tau,.98)
-    cord(along(16,band),.011,'#8d5363')
-    hem(along(22,t=>Ploop(.16,t*tau,1.018)),[.008,.004,.012])
+    for(const seamT of [.15,.83]){
+       cord(along(16,t=>Ploop(seamT,t*tau,.985)),.011,'#8d5363')
+       if(seamT===.15)hem(along(22,t=>Ploop(.16,t*tau,1.018)),[.008,.004,.012])
+    }
     if(i===0||i===2||i===4){
        const handle=[[.31,1],[.31,1.13],[.38,1.2],[.65,1.2],[.71,1.13],[.71,1]].map(([t,r])=>Ploop(t,.18,r))
-       for(const p of [handle[0],handle[5]])bead(p,.046,.047,.046,'#a35b5d',6)
+       for(const p of [handle[0],handle[5]]){
+          bead(p,.046,.047,.046,'#a35b5d',6)
+          bead([p[0],p[1]+.012,p[2]],.022,.022,.022,GOLD,5)
+       }
        cord(handle,.025,'#faab73',5)
     }
  }
@@ -344,12 +457,14 @@ function pit(fabric){
        if(prev)sew(prev,row,false)
        prev=row
     }
+    if(i%2===1)hem(along(10,t=>[mid,.35+t*(Math.min(y,v)-.44),z-.095]),[.012,0,0],'#ffe8b0')
     panel([[x,.145,cz+1.83],[u,.145,cz+1.83],[u,v,cz+1.83],[x,y,cz+1.83]],'#ed9b87')
     panel([[x,y,cz+1.62],[u,v,cz+1.62],[u,v,cz+1.83],[x,y,cz+1.83]],'#ffc99a')
  }
  cord(cloth,.049,PEACH,6)
  hem(along(58,t=>{const v=arch(t);v[2]-=.055;return v}),[0,.015,0])
  cushion(.92,.47,1.71,.07,.371,'#ffaf85',.032)
+ for(const dx of [-.42,0,.42])bead(P(dx,.26,.47),.032,.032,.018,'#ffdc9c',6)
  oval(cx,.447,cz+.98,.69,.38,'#7a375e','#ed956f')
  for(const s of [-1,1]){
     const scroll=t=>{
@@ -364,26 +479,61 @@ function pit(fabric){
  }
  // The little sewn satin care label remains clear of Pellune's reaching arm.
  panel([P(.54,.46,.674),P(.65,.54,.675),P(.54,.705,.725),P(.43,.625,.724)],'#ffe4a4')
+ cord([P(.54,.55,.685),P(.56,.62,.705)],.008,'#d4834b',4)
+ // Warm grounded bedside cloud-cap lanterns at the original Wave 1 rim-lamp anchors.
  for(const [lx,lz] of [[cx-1.92,cz],[cx+1.92,cz]]){
-    blob(lx,y0(.44),lz,.14,.06,.14,WHITE)
-    blob(lx,y0(.52),lz,.068,.076,.068,'#fff0c8')
+    put('post',lx,y0(.425),lz,.13,.045,.13,'#e7b472')
+    bead([lx,.448,lz],.12,.024,.12,GOLD,10)
+    orb([lx,.51,lz],.074,.078,.074,'#fff4c2','#ffbe72',10)
+    // Sculpted billowy cloud cap + golden star finial perched above the glowing globe.
+    for(const [dx,dy,dz,rx,ry,rz,col] of [[0,.572,0,.115,.046,.115,WHITE],[-.075,.565,.02,.072,.04,.072,BLUSH],[.075,.565,-.02,.072,.04,.072,CREAM],[0,.568,-.065,.07,.038,.068,LAV]]){
+       bead([lx+dx,dy,lz+dz],rx,ry,rz,col,8)
+    }
+    star([lx,.635,lz],.042,.014,GOLD,0,5)
  }
 }
 
 // Pellune: tall fuzzy periwinkle egg, three stacked amber eyes, hoop ears with dangling jade beads, a lighter belly, a long reaching arm
 // and little toed feet. Seated on the throne, facing south (the door). Studio 105 (creature only).
-function pellune(px,ty,pz){
+function pellune(px,ty,pz,fabric){
+ const base=ty-FY
  const bodyY=ty+.62
  blob(px,bodyY,pz,.55,.62,.48,PERI)                                // body and head in one egg
  blob(px,ty+.433,pz-.333,.345,.298,.179,PERI2)                            // belly patch
- // Face: three stacked eyes (one over two), cheek blush and a small smile.
+ // Expressive plush stitchwork: blanket-stitched belly rim, subtle starry tummy badge, and hip cross-stitches.
+ if(fabric){
+    const {cord,hem,xstitch,star,bead}=fabric
+    const bellyRim=along(18,t=>{
+       const a=t*tau, ca=cos(a), sa=sin(a)
+       const dz=.184*Math.sqrt(Math.max(.04,1-.81*ca*ca-.79*sa*sa))
+       return [px+.31*ca,base+.433+.265*sa,pz-.333-dz]
+    })
+    hem(bellyRim,[0,.012,-.008],'#ffe7a8')
+    star([px,base+.395,pz-.516],.068,.018,'#ffe396',0,5)
+    // Plush embroidered cross-stitches along lower right & left hip curves (matching 05.png).
+    for(const s of [-1,1]){
+       xstitch(along(4,t=>[px+s*(.30+.05*sin(t*PI)),base+.26+t*.28,pz-.435+.05*t]),[.024,0,.008],'#ffe299',.009)
+    }
+    // Stitched satin paw-pad dot on Pellune's reaching right paw.
+    bead([px+.62,base+.25,pz-.92],.038,.032,.018,'#ffd8e4',6)
+    // Ear-hoop golden bead collars & stitched stalk cuffs.
+    for(const s of [-1,1]){
+       const cxr=px+s*.52, cyr=base+1.27, R=.27
+       bead([cxr,cyr+R-.03,pz],.028,.028,.028,GOLD,6)
+       bead([cxr,cyr+R-.19,pz],.032,.024,.032,GOLD,6)
+       cord(along(8,t=>[px+s*.36+.05*cos(t*tau),base+1.03+.055*sin(t*tau),pz+.05*sin(t*tau)]),.012,'#ffe4a0',4)
+    }
+ }
+ // Face: three stacked eyes (one over two), warm amber sheen, twin catchlights, cheek blush and a small smile.
  for(const [ex,ey] of [[0,1.0],[-.17,.84],[.17,.84]]){
     blob(px+ex,ty+ey,pz-.4,.111,.111,.06,'#512c72')                  // lilac socket
     blob(px+ex,ty+ey,pz-.44,.095,.095,.06,AMBER)
+    blob(px+ex,ty+ey-.022,pz-.455,.072,.052,.042,'#ffd868')          // warm golden lower-iris glow
     blob(px+ex,ty+ey,pz-.47,.058,.06,.046,'#1d1229')
-    blob(px+ex+.02,ty+ey+.025,pz-.514,.018,.018,.01,WHITE,true)
+    blob(px+ex+.02,ty+ey+.025,pz-.514,.019,.019,.01,WHITE,true)
+    blob(px+ex-.022,ty+ey-.018,pz-.512,.01,.01,.008,'#fff4cc',true)  // secondary soft catchlight
  }
- blob(px-.27,ty+.722,pz-.407,.056,.053,.035,'#ff8999');blob(px+.27,ty+.722,pz-.407,.056,.053,.035,'#ff8999')
+ blob(px-.27,ty+.722,pz-.407,.062,.055,.036,'#ff8999');blob(px+.27,ty+.722,pz-.407,.062,.055,.036,'#ff8999')
  loop([[px-.1,ty+.62,pz-.43],[px,ty+.58,pz-.46],[px+.1,ty+.62,pz-.43]],.012,'#3a2040')
  // Hoop ears: a curved stalk rises from each side of the head into an open ring, with a jade bead on a thread.
  for(const s of [-1,1]){
@@ -404,10 +554,11 @@ function pellune(px,ty,pz){
  blob(px-.55,ty+.5,pz-.1,.13,.3,.14,PERI)
  loop([[px+.5,ty+.72,pz-.1],[px+.7,ty+.55,pz-.42],[px+.62,ty+.28,pz-.8]],.09,PERI)
  blob(px+.62,ty+.26,pz-.83,.1,.08,.1,PERI2)
- // Legs seated cleanly on the throne cushion and front lip, with three toes on each foot.
+ // Legs seated cleanly on the throne cushion and front lip, with three toes and soft pad beads on each foot.
  for(const s of [-1,1]){
     blob(px+s*.28,ty+.08,pz-.48,.17,.13,.32,PERI)
     for(const t of [-1,0,1])blob(px+s*.28+t*.07,ty+.045,pz-.78,.05,.045,.055,PERI2)
+    blob(px+s*.28,ty+.03,pz-.77,.09,.028,.025,'#f3c0dc')
  }
  // A soft tail curl behind her for the silhouette from the east.
  blob(px,ty+.2,pz+.52,.2,.2,.18,PERI)
@@ -416,7 +567,7 @@ function pellune(px,ty,pz){
 // The east partition is only eight metres long. Keep the cases on its face,
 // behind the footprint of A3/E. Their light is sewn into the vertex colours.
 function moonCases(fabric){
- const {pin,sew,panel,cord,hem,bead}=fabric
+ const {pin,sew,panel,cord,hem,bead,orb,star}=fabric
  const X=-26.11
  const E=(z,y,d=0)=>[X-d,y,z]
  function strip(z,y,d,w,h,depth,c,lit=false){
@@ -440,18 +591,20 @@ function moonCases(fabric){
     const path=outline(.273)
     for(let i=1;i<path.length;i++)hem(along(i===1||i===path.length-1?19:3,t=>mixPoint(path[i-1],path[i],t)),[.005,.014,.008])
     for(const j of [-1,1])bead(E(z+j*r,h,.265),.054,.087,.087,GOLD)
-    // Enamel cloud cameo at the crown of each deep bay.
+    for(const t of [.25,.5,.75])bead(curve(t,.26),.036,.048,.048,GOLD,6)
+    // Enamel cloud cameo at the crown of each deep bay, flanked by twin twinkling gold stars.
     const my=h+r*.41, scale=Math.min(.34,r*.225)
     for(const [d,k,c] of [[.085,1.08,GOLD],[.102,.95,'#351435']]){
        put('post',X-d,y0(my),z,scale*k,.023,scale*k,c,0,0,PI/2)
     }
     for(const j of [-1,0,1])bead(E(z+j*scale*.34,my+scale*(j?-.062:.122),.132),.039,scale*(j?.29:.37),scale*.334,GOLD)
     strip(z,my-scale*.225,.13,scale*.865,scale*.216,.05,GOLD)
+    for(const s of [-1,1])star(E(z+s*scale*1.55,my-.04,.135),.062,.02,GOLD,PI/2,5)
  }
- // Lower nests hold smiling and sleeping jelly toys. The upper cartons
- // each house a different crown, with open rings and three button eyes.
- const coats=['#97d7b9','#ffbe48','#ef8bae','#ab93ed','#f68f73']
- const inks=['#308d87','#cc6343','#ca507e','#7e4999','#a65980']
+ // Lower woven nests hold individually styled smiling & sleeping jelly plushies.
+ // Upper shadowboxes house five distinct miniature character plushies.
+ const coats=['#9e86e6','#97d7b9','#f494b6','#8eb6ee','#f8a484']
+ const inks=['#6c4ea8','#308d87','#ca507e','#5a54a8','#c45d62']
  function sample(z,y,i,boxed){
     const c=coats[i],ink=inks[i]
     const pt=(u,v,d)=>E(z+u,y+v,d)
@@ -468,22 +621,49 @@ function moonCases(fabric){
           const size=j?.042:.072
           put('box',X-.35,y0(y+.064),z+j*.115,.011,size,size,GOLD,PI/4)
        }
+       // Distinct ear silhouettes per boxed plushie (rings, sprout leaves, bunny hoops, crescent horn).
        for(const s of [-1,1]){
-          cord(along(11,t=>pt(s*.119+.078*cos(t*tau),.452+.081*sin(t*tau),.24)),.026,c,5)
-          bead(pt(s*.119,.456,.245),.025,.026,.025,GOLD,5)
+          if(i===2){
+             cord(along(10,t=>pt(s*.13+.07*cos(t*tau),.45+.095*sin(t*tau),.24)),.028,c,5)
+          }else{
+             cord(along(11,t=>pt(s*.119+.078*cos(t*tau),.452+.081*sin(t*tau),.24)),.026,c,5)
+             bead(pt(s*.119,.456,.245),.025,.026,.025,i===0?'#2fdaa6':GOLD,5)
+          }
        }
+       if(i===1)for(const s of [-1,1])put('round',X-.24,y0(y+.49),z+s*.055,.035,.045,.075,'#b8e468',0,0,s*.4)
+       if(i===3)star(pt(0,.50,.25),.055,.018,GOLD,PI/2,5)
        bead(pt(0,.259,.211),.114,.192,.2,c,10)
-       bead(pt(0,.156,.294),.029,.081,.122,'#ffd1bf')
-       for(const [u,v] of [[0,.363],[.077,.297],[-.077,.297]]){
-          bead(pt(u,v,.323),.019,.046,.046,GOLD,6)
-          bead(pt(u,v,.343),.01,.028,.026,'#221634',6)
-          bead(pt(u+.009,v+.01,.354),.005,.009,.009,WHITE,5)
+       bead(pt(0,.156,.294),.029,.081,.122,i===2?'#ffe0ec':'#ffd1bf')
+       if(i===0||i===4)star(pt(0,.18,.328),.036,.012,'#ffe99c',PI/2,5)
+       if(i===2){
+          // Smiling blush plush with closed curved '^ ^' eyes and rosy cheeks (matches 05.png right upper bay).
+          for(const s of [-1,1]){
+             cord(along(5,t=>pt(s*.085+.048*(t-.5),.335+.024*sin(PI*t),.334)),.012,INK,4)
+             bead(pt(s*.135,.285,.315),.016,.02,.034,'#ff6f8c',6)
+          }
+          cord(along(5,t=>pt(.055*(t-.5),.285-.016*sin(PI*t),.34)),.01,INK,4)
+       }else{
+          const eyes=i===4?[[-.075,.32],[.075,.32]]:[[0,.363],[.077,.297],[-.077,.297]]
+          for(const [u,v] of eyes){
+             bead(pt(u,v,.323),.019,.046,.046,GOLD,6)
+             bead(pt(u,v,.343),.01,.028,.026,'#221634',6)
+             bead(pt(u+.009,v+.01,.354),.005,.009,.009,WHITE,5)
+          }
+          if(i===1||i===4)for(const s of [-1,1])bead(pt(s*.125,.255,.318),.014,.018,.028,'#ff8399',5)
        }
     }else{
-       bead(pt(0,.132,.201),.144,.178,.368,ink,12)
-       bead(pt(0,.239,.21),.146,.065,.355,c,12)
-       bead(pt(0,.33,.21),.127,.214,.257,c,10)
-       for(let j=-2;j<=2;j++)bead(pt(j*.11,.293,.275-.013*j*j),.065,.062,.064,c,6)
+       const jCols=['#97d7b9','#ffbe48','#f28fb4','#ab93ed','#f68f73']
+       const jInks=['#c49464','#8e68b4','#9c68a4','#6f559e','#b46874']
+       const jc=jCols[i], jink=jInks[i]
+       // Woven cross-hatched plush nest basket.
+       bead(pt(0,.132,.201),.144,.178,.368,jink,12)
+       for(let k=-2;k<=2;k++){
+          cord(along(6,t=>pt(k*.115+.06*(t-.5),.04+.17*t,.345-.018*k*k)),.009,'#e8be8c',4)
+       }
+       bead(pt(0,.239,.21),.146,.065,.355,jc,12)
+       orb(pt(0,.33,.21),.127,.214,.257,jc,'#fff0e4',10)
+       for(let j=-2;j<=2;j++)bead(pt(j*.11,.293,.275-.013*j*j),.065,.062,.064,jc,6)
+       if(i===4)for(const s of [-1,1])put('round',X-.23,y0(y+.54),z+s*.05,.028,.038,.062,'#b8e468',0,0,s*.4)
        for(const s of [-1,1]){
           if(i===2)cord(along(5,t=>pt(s*.088+.051*(t-.5),.404-.025*sin(PI*t),.339)),.013,INK)
           else{
@@ -512,21 +692,32 @@ function moonCases(fabric){
        }
     }
  }
- // Dress the existing low plinth's boxes, leaving the medallion and stock row exposed.
- for(const [z,y,w,h] of [[21.1,.63,.565,.522],[20.969,1.165,.319,.308]]){
-    const d=1.11
-    strip(z,y+h*.37,d,w,.043,.038,'#fe9e69')
-    strip(z,y,d+.013,w*.55,h*.51,.032,'#ffd09a')
-    strip(z,y+h*.268,d+.022,w*.166,h*.13,.042,'#8d4737')
-    strip(z,y+h*.267,d+.041,w*.124,h*.076,.026,GOLD)
-    for(const i of [-1,0,1])bead(E(z+i*.056*w,y+(i?-.025:.022)*h,d+.039),.013,h*.074,w*.065,'#a95648',6)
-    for(const j of [-1,1])hem(along(8,t=>E(z+j*.452*w,y+h*(t-.5)*.89,d+.005)),[0,0,.007])
+ // Dress the existing low plinth's boxes + add a grounded third coral steamer trunk below the 1.30 m stock row (leaving medallion & stock exposed).
+ function trunkTrim(z,y,w,h,d,lidCol){
+    strip(z,y+h*.37,d,w,.045,.04,lidCol)
+    strip(z,y,d+.014,w*.55,h*.51,.032,'#ffd09a')
+    strip(z,y+h*.268,d+.022,w*.17,h*.13,.042,'#8d4737')
+    strip(z,y+h*.267,d+.042,w*.128,h*.078,.026,GOLD)
+    for(const i of [-1,0,1])bead(E(z+i*.06*w,y+(i?-.025:.024)*h,d+.04),.014,h*.078,w*.068,'#a95648',6)
+    for(const j of [-1,1]){
+       hem(along(8,t=>E(z+j*.452*w,y+h*(t-.5)*.89,d+.006)),[0,0,.007])
+       for(const v of [-1,1])bead(E(z+j*.46*w,y+v*.43*h,d+.018),.02,.034,.034,GOLD,5)
+    }
+    hem(along(8,t=>E(z+(t-.5)*.88*w,y-h*.42,d+.006)),[0,.008,0])
  }
+ for(const [z,y,w,h,lid] of [[21.1,.63,.565,.522,'#fe9e69'],[20.969,1.165,.319,.308,'#7fd4d4']]){
+    trunkTrim(z,y,w,h,1.11,lid)
+ }
+ // Companion coral steamer-trunk chest seated flush on the A3/E plinth north half (y 0.37..0.81, clear below 1.30 m portraits, x >= -27.18).
+ put('box',-26.92,y0(.59),21.96,.48,.44,.72,'#e36f7d')
+ put('box',-26.92,y0(.82),21.96,.50,.05,.74,'#f7968a')
+ trunkTrim(21.96,.59,.72,.44,1.06,'#fe9e69')
 }
 
 // The two lower product envelopes double as drawers. All decoration follows
 // the original front edges. Leave the narrow portrait row at 1.30 m clear.
-function islandTrim({cord,hem,panel,bead}){
+function islandTrim(fabric){
+ const {pin,sew,cord,hem,panel,bead,orb,star}=fabric
  for(const [x,w,h,c] of [[-36.04,1.68,.56,'#ee9e41'],[-34.34,1.31,.459,'#3d9ea9']]){
     const y=.1+h/2,z=26.044
     const front=(u,v,d=0)=>[x+u*w,y+v*h,z-d]
@@ -536,6 +727,7 @@ function islandTrim({cord,hem,panel,bead}){
     border.push(border[0])
     cord(border,.016,'#845146')
     for(let i=1;i<5;i++)hem(along(i%2?16:5,t=>mixPoint(border[i-1],border[i],t)),[.009,.012,-.009])
+    for(const [u,v] of [[-.44,-.4],[.44,-.4],[-.44,.4],[.44,.4]])bead(front(u,v,.018),.026,.026,.018,GOLD,5)
     cord([front(-.125,.06),front(-.105,-.064,.072),front(-.06,-.105,.084),front(.06,-.105,.084),front(.105,-.064,.072),front(.125,.06)],.028,GOLD,5)
     for(const i of [-1,1])bead(front(.125*i,.06,.012),.052,.053,.038,GOLD)
  }
@@ -546,29 +738,129 @@ function islandTrim({cord,hem,panel,bead}){
        const y=.975+.103*k,z=26.153
        const col=[['#fbc3a6','#ffcc90','#fff3cb'],['#bf84be','#faabb4','#c2a3e7']][j][k]
        put('box',x,y0(y),z,.84,.103,.24,col)
-       for(const s of [-1,1])bead([x+.42*s,y,z],.063,.053,.121,col)
+       for(const s of [-1,1]){
+          bead([x+.42*s,y,z],.063,.053,.121,col)
+          cord(along(8,t=>[x+.485*s,y+.028*sin(t*tau),z+.06*cos(t*tau)]),.007,'#9f6d74',4)
+       }
        cord([ [x-.42,y+.026,z-.124],[x+.42,y+.026,z-.124] ],.009,'#ffe0b1')
     }
     put('box',x,y0(1.075),26.15,.106,.324,.286,'#955346')
     put('box',x,y0(1.075),25.997,.126,.096,.023,GOLD)
     put('box',x,y0(1.075),25.979,.081,.056,.018,'#633447')
+    put('box',x,y0(1.075),25.969,.018,.07,.014,GOLD)
  }
- for(let i=0;i<7;i++){
-    const x=-33.891+i*.126,h=.283+.061*sin(i*1.45)
-    put('box',x,y0(.925+h*.5),26.153,.117,h,.244,[PERI,'#309c9a','#e47578',AMBER][i%4])
-    for(const t of [.06,.785])put('box',x,y0(.925+h*t),26.024,.089,.013,.014,GOLD)
+ // Illustrated storybooks with distinct spines, gold bands, cream page tops & a leaning cover beside miniature stitched blocks.
+ const bookCols=[PERI,'#309c9a','#e47578',AMBER,'#8e5cb8','#59b698','#f08ea8','#e6a944','#4c7ec8','#c45a7a']
+ for(let i=0;i<10;i++){
+    const x=-33.891+i*.122,h=.275+.058*sin(i*1.45)
+    put('box',x,y0(.925+h*.5),26.153,.112,h,.244,bookCols[i%bookCols.length])
+    put('box',x,y0(.925+h+.006),26.165,.092,.014,.215,CREAM)
+    for(const t of [.09,.78])put('box',x,y0(.925+h*t),26.024,.086,.014,.014,GOLD)
+    if(i%3===0)star([x,.925+h*.45,26.018],.028,.008,GOLD,0,5)
  }
- // The same warm thread runs round the lilac Fuzzy Theory plinth.
+ // Leaning picture book + tiny pastel stitched blocks on the shelf right of the book row (stays below 1.26 m).
+ put('box',-32.54,y0(1.055),26.16,.11,.27,.24,'#3e9aa0',0,0,-.28)
+ put('box',-32.54,y0(1.055),26.032,.075,.18,.012,GOLD,0,0,-.28)
+ for(const [bx,by,col] of [[-32.28,.98,'#ffbe8a'],[-32.14,.98,'#a8dbb8'],[-32.21,1.10,'#d7b8f2']]){
+    put('box',bx,y0(by),26.15,.12,.12,.12,col)
+    hem(along(4,t=>[bx-.05+t*.1,by+.05,26.085]),[0,-.012,0],THREAD)
+ }
+ // Quilted plum scalloped arch & golden cloud medallion rising above the island back spine (y 1.60..2.75, clear of 1.30 m portraits).
+ {
+    const ax=-34.6, az=26.76, r=1.18, hb=1.60
+    const arcPts=along(16,t=>[ax+r*cos(t*PI),hb+r*.88*sin(t*PI),az])
+    const backPts=arcPts.map(p=>pin(p,'#4a1f42'))
+    sew(backPts,Array(backPts.length).fill(pin([ax,hb+.42,az+.02],'#6f3158')))
+    cord(arcPts,.11,'#8c3e68',8)
+    cord(arcPts.map(([x,y,z])=>[x,y,z-.095]),.016,'#c26c84',4)
+    hem(along(26,t=>[ax+r*cos(t*PI),hb+r*.88*sin(t*PI),az-.11]),[0,.016,0],THREAD)
+    const my=hb+.62, sc=.27
+    put('post',ax,y0(my),az-.05,sc*1.08,.025,sc*1.08,GOLD,PI/2,0,0)
+    put('post',ax,y0(my),az-.065,sc*.94,.025,sc*.94,'#351435',PI/2,0,0)
+    for(const j of [-1,0,1])bead([ax+j*sc*.34,my+sc*(j?-.06:.11),az-.09],sc*.32,sc*(j?.28:.36),.035,GOLD,7)
+    put('box',ax,y0(my-sc*.22),az-.085,sc*.84,sc*.20,.04,GOLD)
+    for(const s of [-1,1])bead([ax+s*r,hb+.06,az-.1],.065,.065,.055,GOLD,6)
+ }
+ // Tiny readable shelf stories perched along the island upper crest (y 1.62..1.88, above the 1.30 m portrait row).
+ for(const [tx,col,earCol,sleepy] of [[-36.25,'#ff9ec2','#ffd6e6',true],[-35.35,'#9be0c0','#d9f7e8',false],[-33.20,'#ffd482','#fff1c2',true]]){
+    orb([tx,1.72,26.52],.12,.14,.11,col,earCol,8)
+    for(const s of [-1,1]){
+       bead([tx+s*.08,1.84,26.52],.042,.052,.038,col,6)
+       if(sleepy)cord(along(4,t=>[tx+s*.042+.028*(t-.5),1.74-.012*sin(PI*t),26.405]),.007,INK,4)
+       else bead([tx+s*.042,1.75,26.41],.014,.018,.012,'#2a1830',5)
+       bead([tx+s*.075,1.71,26.42],.014,.01,.01,'#ff7f98',5)
+    }
+ }
+ // Far-left tasseled velvet curtain alcove & glowing golden star pillow (west edge z 25.0..27.6, cleanly between Baby section & reading nooks).
+ {
+    const xw=-39.92, zc=26.3
+    // Deep plum recessed velvet backing + warm cubby shelf at y 0.88.
+    panel([[xw,.05,25.05],[xw,.05,27.55],[xw,2.95,27.55],[xw,2.95,25.05]],'#481c40',.65,.95)
+    put('box',xw+.16,y0(.92),zc,.34,.08,1.55,'#7c3962')
+    put('box',xw+.16,y0(1.78),zc,.34,.06,1.65,'#7c3962')
+    // Tufted butter & lilac floor-shelf cushion holding a glowing 5-point golden star pillow (matching far-left of 05.png).
+    orb([xw+.19,1.03,zc],.15,.085,.34,'#b692d8','#e5d2f8',10)
+    orb([xw+.21,1.12,zc],.13,.065,.26,'#f6c972','#ffebb0',10)
+    star([xw+.20,1.38,zc],.25,.085,'#ffd34d',-PI/2,5)
+    // Scalloped plum velvet theatre drapes & braided gold tiebacks + tassel fringe along top valance.
+    for(const s of [-1,1]){
+       const zd=zc+s*1.08
+       const drape=along(8,t=>[xw+.16+.11*sin(t*PI),2.9-t*2.15,zd-s*.18*sin(t*PI)])
+       cord(drape,.14,'#7a2b52',7)
+       cord(along(7,t=>[xw+.26,1.58+.06*cos(t*PI),zd-s*(.18-.22*t)]),.022,GOLD,4)
+       bead([xw+.29,1.46,zd-s*.08],.04,.075,.04,GOLD,6)
+    }
+    const valTop=along(12,t=>[xw+.22,2.95,25.0+t*2.6])
+    const valBot=along(12,t=>[xw+.26,2.52-.12*Math.abs(sin(t*3*PI)),25.0+t*2.6])
+    sew(valTop.map(p=>pin(p,'#5f2247',.85)),valBot.map(p=>pin(p,'#943c65',1.08)),false)
+    cord(valBot,.022,GOLD,4)
+    for(let i=1;i<12;i+=2)bead([valBot[i][0]+.01,valBot[i][1]-.065,valBot[i][2]],.026,.058,.026,GOLD,5)
+ }
+ // The same warm thread and quilted drum fluting run round the lilac Fuzzy Theory plinth.
  const ring=along(12,t=>[-37.1+.779*cos(t*tau),.325,24.1+.779*sin(t*tau)])
  cord(ring,.012,GOLD)
  for(let i=1;i<ring.length;i++)hem(along(6,t=>mixPoint(ring[i-1],ring[i],t)),[.005,.022,0])
+ for(let i=0;i<12;i++){
+    const a=i*tau/12
+    cord([[-37.1+.825*cos(a),.02,24.1+.825*sin(a)],[-37.1+.825*cos(a),.32,24.1+.825*sin(a)]],.008,'#a387cf',4)
+ }
 }
 
-function nooks(){
+function nooks(fabric){
  // Three nooks along the west edge of the room, openings 1.2 m, each with a back felt panel, a cloud roof and a grounded floor cushion.
  const zs=[28.9,31.2,33.5], bcol=[BLUSH,LAV,MINT]
+ const plushCols=[['#9ae0c4','#d8f8ea'],['#ff9ec2','#ffd8e8'],['#bfa4ee','#e8dcfb']]
  for(const [i,z] of zs.entries()){
     const xb=-39.9
+    if(fabric){
+       const {oval,cord,hem,bead,orb,star}=fabric
+       oval(-39.2,.006,z,.68,.88,'#71406a','#c589bd',10)
+       // Scalloped quilted arch header trim along the child-height nook opening.
+       const archPts=along(10,t=>[-38.52,1.22+.12*sin(t*PI),z-.88+t*1.76])
+       cord(archPts,.024,'#e8a8be',5)
+       hem(archPts,[.014,.012,0],THREAD)
+       // Dream-catcher / crescent-star mobile suspended gently inside the nook opening.
+       const mx=-38.76, mz=z+.42, my=1.04
+       cord([[mx,1.20,mz],[mx,my+.09,mz]],.006,GOLD,4)
+       cord(along(12,t=>[mx,my+.09*sin(t*tau),mz+.09*cos(t*tau)]),.01,GOLD,4)
+       star([mx,my,mz],.048,.014,'#ffe58a',-PI/2,5)
+       for(const s of [-1,0,1]){
+          const dz=s*.055, dy=.14+(s?-.03:0)
+          cord([[mx,my-.08,mz+dz],[mx,my-.08-dy,mz+dz]],.005,THREAD,4)
+          bead([mx,my-.09-dy,mz+dz],.018,.024,.018,s?BLUSH:MINT,5)
+       }
+       // Miniature sleepy alien plushie tucked on the floor cushion.
+       const [pc,pt]=plushCols[i], px=-39.46, pz=z-.28
+       orb([px,.24,pz],.11,.13,.11,pc,pt,8)
+       for(const s of [-1,1]){
+          bead([px,.35,pz+s*.065],.036,.046,.038,pc,6)
+          cord(along(4,t=>[px+.102,.25-.012*sin(PI*t),pz+s*.036+.024*(t-.5)]),.006,INK,4)
+          bead([px+.096,.215,pz+s*.062],.012,.012,.016,'#ff7f98',5)
+       }
+       // Tiny folded knitted blanket draped over the cushion corner.
+       put('box',-38.94,y0(.145),z+.34,.28,.055,.32,bcol[(i+2)%3],0,.12,0)
+       for(const off of [-.08,0,.08])cord([[-39.06,.176,z+.34+off],[-38.82,.176,z+.34+off]],.007,CREAM,4)
+    }
     put('box',xb,y0(1.0),z,.1,2.0,2.0,bcol[i])                                  // back panel, 2.0 tall
     for(const dz of [-1.0,1.0])put('box',-39.2,y0(.6),z+dz*.95,1.4,1.2,.12,CREAM)  // side walls 1.2 high (a 0.1 gap shared between neighbours)
     put('box',-39.2,y0(1.22),z,1.35,.08,1.9,bcol[(i+1)%3])                         // roof board
@@ -579,9 +871,11 @@ function nooks(){
     blob(-39.2,y0(.12),z,.55,.07,.61,'#fdf1d6',false,'round')
     blob(-39.72,y0(.28),z,.14,.18,.48,bcol[(i+2)%3],false,'round')
     blob(-39.46,y0(.25),z+.30,.20,.13,.20,BUTTER,false,'round')
-    // Stacked picture books grounded cleanly on the floor beside the cushion.
-    put('box',-39.42,y0(.025),z-.72,.3,.05,.22,'#a9c9e6',0,.2,0)
-    put('box',-39.42,y0(.07),z-.72,.26,.04,.2,'#e7a6b8',0,-.15,0)
+    // Stacked illustrated picture books grounded cleanly on the floor beside the cushion.
+    put('box',-39.42,y0(.025),z-.72,.30,.05,.22,'#6c9fd4',0,.2,0)
+    put('box',-39.42,y0(.070),z-.72,.26,.042,.20,'#e78aa8',0,-.15,0)
+    put('box',-39.42,y0(.110),z-.72,.22,.038,.18,'#f2c566',0,.08,0)
+    put('box',-39.28,y0(.070),z-.72,.015,.032,.18,GOLD,0,-.15,0)
     // Low reading lamp mounted on a cloud wall-sconce backplate (no floating bulb).
     blob(-39.83,y0(.78),z,.05,.12,.16,WHITE)
     ctx.beam([-39.84,y0(.78),z],[-39.71,y0(.78),z],.014,'#d8c9ee')
@@ -592,13 +886,31 @@ function nooks(){
 }
 
 // Nest rims: a row of cream puffs along the top edge of the north run and the island, nest-shaped end caps on the island.
-function nests(){
+function nests(fabric){
  for(let x=-38.7;x<=-27.3;x+=.62)blob(x,y0(2.2),34.7,.17,.1,.15,x%1.2<.6?CREAM:BLUSH)    // A3/W top, front edge (run z 35.05..35.65)
  for(let x=-36.7;x<=-29.2;x+=.55)for(const z of [26.15,26.85])blob(x,y0(1.65),z,.15,.09,.14,x%1.1<.55?CREAM:LAV)
- for(const [x,z] of [[-37.55,26.5],[-28.5,26.5]]){                                           // end-cap nests: a deep bowl of fluff with an egg-soft plush in it
+ for(const [idx,[x,z]] of [[-37.55,26.5],[-28.5,26.5]].entries()){                          // end-cap nests: a deep bowl of fluff with a trio of pastel plushies
     put('dome',x,y0(1.05),z,.5,.38,.5,'#ead8bd',PI,0,0)
     for(let i=0;i<10;i++){const a=i/10*tau;blob(x+cos(a)*.46,y0(1.05),z+sin(a)*.46,.12,.09,.12,i%2?CREAM:BLUSH)}
-    blob(x,y0(1.06),z,.3,.2,.3,PERI2);blob(x,y0(1.24),z,.2,.19,.2,PERI2)
+    if(fabric){
+       const {orb,bead,cord,hem,pin,sew}=fabric
+       // Trio of pastel plushie orbs nestled cleanly inside each fluff bowl (matching the pastel bowl beside Pellune in 05.png).
+       for(const [dx,dy,dz,r,c1,c2] of [[0,1.26,.04,.20,'#b59be6','#e8dafc'],[-.21,1.14,-.14,.145,'#88d9be','#d6f7ec'],[.21,1.14,-.12,.145,'#ffce78','#fff2c4'],[0,1.12,-.24,.13,'#f698ba','#ffdce8']]){
+          orb([x+dx,dy,z+dz],r,r*.92,r,c1,c2,8)
+          bead([x+dx-.045,dy+.02,z+dz-r*.92],.014,.016,.012,INK,5)
+          bead([x+dx+.045,dy+.02,z+dz-r*.92],.014,.016,.012,INK,5)
+       }
+       // West end-cap cozy quilted plum storybook arch hood (grounded on the nest rim, echoing far-left island cubby in 05.png).
+       if(idx===0){
+          const arch=along(14,t=>[x+.48*cos(t*PI),1.28+.62*sin(t*PI),z-.04])
+          const back=arch.map(p=>pin(p,'#4e1e44'))
+          sew(back,Array(back.length).fill(pin([x,1.42,z+.24],'#72325b')))
+          cord(arch,.075,'#8d416a',6)
+          hem(along(18,t=>[x+.48*cos(t*PI),1.28+.62*sin(t*PI),z-.115]),[0,.012,0],THREAD)
+       }
+    }else{
+       blob(x,y0(1.06),z,.3,.2,.3,PERI2);blob(x,y0(1.24),z,.2,.19,.2,PERI2)
+    }
  }
 }
 
@@ -730,7 +1042,7 @@ function wordmark(x,y,z,w,h){
 // ---- Products 303: Fuzzy Theory plush --------------------------------------------------------------------------------------------
 // The creature only: a patchwork plush with an orange knit cap, cream face with star eyes, teal and pink ears, a green and a blue arm,
 // a big purple belly, a blue leg and an orange leg. 0.9 m tall on a lilac felt perch, facing south.
-function fuzzy(px,pz){
+function fuzzy(px,pz,fabric){
  put('post',px,y0(.16),pz,.82,.32,.82,'#c9b8ee')
  put('post',px,y0(.34),pz,.7,.04,.7,'#e2d6f7')
  const b=y0(.36)
@@ -746,6 +1058,18 @@ function fuzzy(px,pz){
  for(const [ex,c] of [[-.1,'#a8d84a'],[.1,'#f58fb4']]){
     blob(px+ex,b+.78,pz-.22,.065,.07,.03,'#101018');blob(px+ex,b+.79,pz-.245,.024,.03,.012,c,true)
  }
+ if(fabric){
+    const {cord,hem,bead}=fabric
+    // Chunky knit-cap pom-pom, cuff stitch trim, patchwork belly piping & rosy cheeks.
+    bead([px,.36+1.06,pz+.01],.075,.07,.075,'#ff9a42',8)
+    hem(along(10,t=>[px-.22+t*.44,.36+.86,pz-.225]),[0,.014,0],'#ffd89c')
+    const belly=along(14,t=>{
+       const a=t*tau, ca=cos(a), sa=sin(a)
+       return [px+.21*ca,.36+.38+.19*sa,pz-.17-.146*Math.sqrt(Math.max(.04,1-.77*ca*ca-.75*sa*sa))]
+    })
+    cord(belly,.008,'#ffdc9c',4)
+    for(const s of [-1,1])bead([px+s*.17,.36+.72,pz-.21],.032,.022,.018,'#ff8ca0',6)
+ }
  loop([[px-.07,b+.68,pz-.22],[px,b+.655,pz-.23],[px+.07,b+.68,pz-.22]],.008,'#401a30',false)
  ctx.sign('Fuzzy Theory',px,y0(1.45),pz-.35,1.1,.26,'#f1e6ff',0,'#4a2e8a')
  pool(px,y0(.03),pz,1.2,1.1,'255,205,140')
@@ -758,7 +1082,7 @@ function fuzzy(px,pz){
 // face, a small blue corduroy sofa with a yellow arch back inside, and a nest of loose nap cushions at the door. Beside it, the long
 // sleepy blue moon pillow from the art. x -35.6..-31.4, z 29.4..32.8, in the den north of the island run and next to the reading nooks.
 const SAGE='#a9c49a', SKY='#a9c9ea', GING='#f5d56a', CORAL='#f4a090', CORD='#2f5fb0'
-function pillowFort(){
+function pillowFort(fabric){
  const x0=-36.2, x1=-32.0, z0=29.4, z1=32.8, xm=(x0+x1)/2, cols=[SAGE,SKY,GING,CORAL,CREAM,LAV]
  let k=0
  const cush=(x,y,z,w,d)=>{blob(x,y,z,w/2,.19,d/2,cols[k++%cols.length],false,'round')}
@@ -798,6 +1122,24 @@ function pillowFort(){
  blob(x1-.75,y0(.81),z0+.9,.11,.045,.11,WHITE)
  blob(x1-.75,y0(.75),z0+.9,.075,.075,.075,'#ffe08a',true)
  pool(sx,y0(.04),(z0+z1)/2,1.7,1.3,'255,195,120');glow(sx,y0(.92),(z0+z1)/2,3,4)
+ // Cozy stitched pennant bunting across the doorway arch + folded knitted throw blanket on sofa arm + pastel toy blocks by entry nest.
+ if(fabric){
+    const {cord,pin,sew,hem}=fabric
+    const swag=along(12,t=>[xm-.70+t*1.40,1.04-.09*sin(t*PI),z0-.06])
+    cord(swag,.009,GOLD,4)
+    const pCols=[CORAL,MINT,GING,LAV,BLUSH,SKY]
+    for(let i=0;i<6;i++){
+       const a=swag[i*2],b=swag[i*2+2],mid=mixPoint(a,b,.5)
+       const tip=[mid[0],mid[1]-.13,mid[2]]
+       sew([pin(a,pCols[i],.95),pin(b,pCols[i],.95)],[pin(tip,pCols[i],1.1),pin(tip,pCols[i],1.1)],false)
+    }
+    put('box',sx+.78,y0(.62),sz,.22,.055,.46,CORAL)
+    for(const dz of [-.14,0,.14])cord([[sx+.67,.652,sz+dz],[sx+.89,.652,sz+dz]],.007,CREAM,4)
+    for(const [bx,by,bz,col] of [[xm+1.02,.085,28.88,MINT],[xm+1.21,.085,28.92,BLUSH],[xm+1.11,.245,28.90,BUTTER]]){
+       put('box',bx,y0(by),bz,.16,.16,.16,col,0,.18,0)
+       hem(along(4,t=>[bx-.06+t*.12,by+.07,bz-.085]),[0,-.012,0],THREAD)
+    }
+ }
  // The nest at the door: nap cushions on a quilted rug, the sleepy moon pillow curled round it.
  blob(xm,y0(.03),28.85,1.5,.03,.5,'#e6dcfa')
  for(const [dx,dz,c] of [[-.4,.1,CORAL],[.4,.2,SAGE],[0,-.2,GING],[-.8,.5,SKY]])blob(xm+dx,y0(.15),28.85+dz*.5,.34,.14,.3,c,false,'round')
@@ -912,10 +1254,12 @@ function nightPit(){
  glow(cx,y0(1.1),cz,3.2,5.5)
  spot([-29.2,y0(2.3),28.9],[-29.2,y0(.90),31.4],9,.62,6,'#ffd9b0')                  // soft key light on the four felt cubes and front card
  for(const [x,z] of [[cx-1.92,cz],[cx+1.92,cz]]){
-    blob(x,y0(.52),z,.074,.082,.074,'#ffe6a8',true)                                // glowing warm glass inside the grounded daytime rim-lamp caps
+    blob(x,y0(.51),z,.076,.080,.076,'#ffe6a8',true)                                // glowing warm glass inside the grounded bedside cloud-cap lanterns
     glow(x,y0(.64),z,1.4,2.8)
     pool(x,y0(.04),z,1.0,1.0,'255,185,110')
  }
+ glow(-39.55,y0(1.38),26.3,1.8,3.0,'#ffd994')                                      // warm glow for far-left star-pillow curtain alcove
+ pool(-39.2,y0(.03),26.3,1.1,1.1,'255,195,120')
 }
 
 export default function build(){
@@ -926,14 +1270,14 @@ export default function build(){
  pit(fabric)
  moonCases(fabric)
  islandTrim(fabric)
- fabric.finish()
- pellune(PIT.x,y0(.44),PIT.z+1.30)
- nooks()
- nests()
+ pellune(PIT.x,y0(.44),PIT.z+1.30,fabric)
+ nooks(fabric)
+ nests(fabric)
  babyPanel()
  nibbin()
- fuzzy(-37.1,24.1)
- pillowFort()
+ fuzzy(-37.1,24.1,fabric)
+ pillowFort(fabric)
  softApocalypse()
+ fabric.finish()
  group('night2');nightPit();group('cloud2')
 }

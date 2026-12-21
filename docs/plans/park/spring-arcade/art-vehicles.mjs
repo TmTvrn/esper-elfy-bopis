@@ -375,20 +375,41 @@ function launchPits(g){
  // An inset cyclorama with broken spires, a sandstone bridge and a banked elevated circuit.
  // Everything stays inside the existing north shell, below the 8.3 metre roof.
  xy(23.02,4.28,81.66,16.94,3.95,'#ffe6bd','#3a9fff')
+ // Soft sunlit canyon sky clouds & warm distant horizon strata bands.
+ for(const [cx,cy,cw,ch] of [[24.2,6.95,2.4,.32],[28.8,7.35,3.2,.36],[34.4,7.05,2.9,.34],[37.9,6.65,1.8,.28]]){
+  xy(cx,cy,81.63,cw,ch,'#ffdcb2','#fff5e2')
+  xy(cx+.25,cy+ch*.72,81.62,cw*.62,ch*.48,'#fff0d4','#ffffff')
+ }
+ // Deep stepped horizontal sandstone canyon wall strata ribs behind the foreground spires.
+ for(let r=0;r<4;r++){
+  const y0=4.34+r*.42, h=.34-r*.03, z0=81.58-r*.025
+  const bot=['#6b2640','#8a2f46','#b83f3a','#d85535'][r]
+  const top=['#a63844','#d94e38','#f37b42','#ffb866'][r]
+  for(let s=0;s<8;s++){
+   const sx=23.1+s*2.1, sw=2.12, dip=.14*sin(s*1.7+r)
+   quad([sx,y0,z0],[sx+sw,y0,z0],[sx+sw,y0+h+dip,z0-.04],[sx,y0+h-dip,z0-.04],bot,bot,top,top)
+   quad([sx,y0+h-dip,z0-.04],[sx+sw,y0+h+dip,z0-.04],[sx+sw,y0+h+dip+.06,z0+.02],[sx,y0+h-dip+.06,z0+.02],'#ffd08a','#ffad5c','#ff9a4a','#ffe0a6')
+  }
+ }
  function stack(x,z,r,h){
   let last
-  for(const [k,s,dx] of [[0,1,0],[.32,.78,-.08],[.4,.91,-.04],[.64,.49,.12],[.91,.32,.15],[1,.16,.23]]){
-   const row=[-1,-.36,.5,1].map((p,i)=>[x+r*(dx+p*s),4.44+h*k+p*.08,z-[0,.16,.12,0][i]*s])
+  for(const [k,s,dx] of [[0,1,0],[.26,.86,-.06],[.32,.78,-.08],[.4,.93,-.04],[.64,.52,.12],[.72,.58,.13],[.91,.32,.15],[1,.16,.23]]){
+   const row=[-1,-.36,.5,1].map((p,i)=>[x+r*(dx+p*s),4.44+h*k+p*.08,z-[0,.18,.14,0][i]*s])
    if(last)for(let i=0;i<3;i++){
-    const batten=k===.4
+    const batten=k===.4||k===.72
     quad(last[i],last[i+1],row[i+1],row[i],...(
-     batten?['#883249','#772b47','#ce4c36','#eb6741']:
-     [['#e55330','#ed6535','#ffb35d','#ffd18a'],['#a73547','#8c2742','#ef5536','#fc7b43'],['#592443','#89304c','#b73945','#a5354f']][i]))
+     batten?['#7d2c48','#6a2442','#da5238','#ff8c4c']:
+     [['#e55330','#ed6535','#ffb35d','#ffd694'],['#a73547','#8c2742','#ef5536','#fc7b43'],['#4d1e3d','#7e2b49','#ad3646','#9a324d']][i]))
    }
    last=row
   }
  }
  for(const [x,r,h] of [[23.9,.85,2.69],[25.1,.47,1.47],[27.4,1.1,2.36],[29,.54,1.57],[30.3,.7,2.75],[32.1,.48,1.3],[34.6,1.23,2.91],[36.8,.6,2.46],[38.6,1.25,3.18]])stack(x,81.46,r,h)
+ // Stylized low-poly canyon pine perched on the sunlit right mesa ridge.
+ for(const [ty,tr,th,c0,c1] of [[5.08,.36,.44,'#185c58','#38a87a'],[5.40,.28,.40,'#1f7064','#4bc48a'],[5.68,.19,.34,'#2b8a72','#7ce098']]){
+  face([[37.82-tr,ty,81.24],[37.82+tr,ty,81.24],[37.82,ty+th,81.18]],c0,c1,c1)
+ }
+ quad([37.76,4.82,81.25],[37.88,4.82,81.25],[37.86,5.12,81.24],[37.78,5.12,81.24],'#5c2d34','#8c4a38','#7a3c34','#4a222c')
  for(const [x,w] of [[24,3.4],[30.3,4.45],[36.76,2.3]]){
   let prev
   for(let i=0;i<=7;i++){
@@ -412,7 +433,10 @@ function launchPits(g){
     quad(last[1],row[1],row[2],last[2],i%2?'#fff2c4':'#ff8a30')
     quad(last[0],row[0],row[3],last[3],i%3?'#642c44':'#e27435','#562440','#1c2141','#202346')
    }
-   if(i%7===0)beam([u,y,z],[u,4.71,80.62],.067,'#285565')
+   if(i%6===0){
+    beam([u,y,z],[u,4.71,80.62],.067,'#285565')
+    if(i%12===0)beam([u,y-.28,z],[u-.55*s,4.71,80.62],.036,'#1c4154')
+   }
    last=row
   }
  }
@@ -420,8 +444,9 @@ function launchPits(g){
  const bays=[23.18,26.68,30.16,32.87,37.84,39.82]
  const workLight=(x,y,z,r)=>{
   put('flute',x,y,z,r,.16,r,'#443049')
-  put('post',x,y-.075,z,r*1.04,.04,r*1.04,honey,true)
-  put('post',x,y-.102,z,r*.83,.024,r*.83,lamp,true)
+  put('post',x,y+.07,z,r*.52,.05,r*.52,'#262436')
+  put('post',x,y-.075,z,r*1.04,.04,r*1.04,honey,0,0,0,true)
+  put('post',x,y-.102,z,r*.83,.024,r*.83,lamp,0,0,0,true)
  }
  for(let i=0;i<bays.length-1;i++){
   const a=bays[i], b=bays[i+1], x=(a+b)/2, w=b-a
@@ -436,24 +461,57 @@ function launchPits(g){
   for(let j=0;j<arc.length-1;j++){
    const [u,y]=arc[j],[v,h]=arc[j+1]
    quad([u,y,lip],[v,h,lip],[v,4.7,lip],[u,4.7,lip],'#15344d',j%2?'#204860':'#122c47',j%2?blue:'#35859a','#276279')
+   // Stepped inner beveled arch rib molding catching cool cyan edge light and deep navy reveal.
+   quad([u,y-.06,lip-.04],[v,h-.06,lip-.04],[v,h,lip],[u,y,lip],'#3da3b8','#27788e','#15344d','#122842')
    quad([u,y,lip],[v,h,lip],[v,h,back],[u,y,back],'#10172e','#211931','#4b2446','#221631')
   }
   for(const s of [-1,1]){
    const u=x+s*(w/2-.12)
    quad([u,.08,lip],[u,3.13,lip],[u,3.13,back],[u,.08,back],'#161831','#214058','#251932','#151328')
   }
+  // Stepped architectural back-wall framing tailored per bay (Turbo Shift, Turbo Puff, Pop Ops, Radbug).
+  if(i===0){
+   // Turbo Shift bay: stepped plum vertical architectural wall ribs framing the dark neon sign & badge.
+   for(const sx of [-1.22,-.82,.82,1.22])xy(x+sx-.06,.12,back-.04,.12,3.75,'#231336','#4c2664')
+   xy(a+.28,3.92,back-.03,w-.56,.10,'#3b1f54','#6a3488')
+  }else if(i===1){
+   // Turbo Puff bay: stepped chamfered crimson garage recess + warm golden sunburst rays.
+   for(const s of [-1,1]){
+    quad([x+s*1.58,3.62,back-.06],[x+s*1.26,4.08,back-.06],[x+s*1.58,4.08,back-.06],[x+s*1.58,3.62,back-.06],'#5e0e22','#7a1228','#480a1b','#5e0e22')
+    xy(x+s*1.52-.04,.12,back-.06,.08,3.56,'#5e0e22','#a81c2c')
+   }
+   for(let k=0;k<7;k++){
+    const ang=-.95+k*.315
+    face([[x,1.55,back-.04],[x+sin(ang)*1.45,1.55+cos(ang)*1.75,back-.04],[x+sin(ang+.12)*1.45,1.55+cos(ang+.12)*1.75,back-.04]],'#ffae3d','#d83824','#b31a26')
+   }
+  }else if(i===3){
+   // Radbug bay: stepped architectural shadow ribs & recessed dark gunmetal marquee beam strictly BELOW the RADBUG logo.
+   for(const ry of [.75,1.45,2.15])xy(a+.20,ry,back-.04,w-.40,.08,'#1b142c','#432856')
+   box(x,2.92,80.78,w-.36,.16,.44,'#18273e')
+   xy(a+.20,2.97,80.555,w-.40,.05,'#2e7b91','#4ec0cf')
+  }
   workLight(x,4.38,80.25,.208)
  }
  for(const x of bays){
   box(x,2.39,80.64,.25,4.62,1.08,'#13516a')
   xy(x-.12,.1,80.088,.24,4.58,'#14283f','#38889a')
+  // Fluted pilaster highlight rib & stepped chamfered pedestal base.
+  xy(x-.04,.62,80.074,.08,3.72,'#193b55','#4ea6b8')
   box(x,.34,80.12,.305,.51,.27,'#142943')
+  box(x,.16,80.08,.36,.20,.32,'#102136')
+  box(x,.59,80.10,.33,.06,.29,'#26687f')
+  // Column sconce housing with glowing amber glass & dark horizontal louver bars.
   box(x,2.88,80.01,.208,.42,.17,'#542c39')
   xy(x-.063,2.74,79.916,.126,.28,honey,lamp)
+  for(const ly of [2.79,2.88,2.97])box(x,ly,79.908,.15,.018,.025,'#3d1e2b')
   box(x,4.61,80.03,.22,.18,.38,blue)
+  box(x,4.78,80.01,.28,.12,.30,'#3796aa')
   workLight(x,4.45,79.89,.164)
  }
  box(31.46,4.71,80.61,16.92,.09,1.21,'#28869a')
+ // Stepped parapet fascia rib & dark recessed shadow reveal across the full pit-lane header.
+ xy(23.02,4.75,79.99,16.92,.14,'#163c54','#45a7ba')
+ xy(23.02,4.66,79.995,16.92,.06,'#0e2036','#16334a')
  // The under-marquee spots rake the crawler's backboard, leaving the original logotype untouched.
  for(const x of [34.74,36.26]){
   const hot=x<35?'#bc3870':'#8844bc'
@@ -465,21 +523,30 @@ function launchPits(g){
   }
   workLight(x,2.83,80.705,.141)
  }
- // Draped checker pennants with a slight twist at the tips.
- for(const [a,b,h,n] of [[23.18,26.68,5.26,6],[30.16,32.87,4.51,5],[32.87,39.82,5.21,9]]){
-  const P=t=>[a+(b-a)*t,h-.33*sin(t*PI),79.82+.15*sin(t*PI)]
-  if(h>4.7)for(const t of [0,1])beam(P(t),[P(t)[0],4.7,80.13],.026,'#965034')
+ // Draped checker pennants along the bay cornice plus dramatic upper-left & upper-right canyon festival runs.
+ const pennantRun=(p0,p1,sag,n,scale=1)=>{
+  const P=t=>[p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t-sag*sin(t*PI),p0[2]+(p1[2]-p0[2])*t+.14*sin(t*PI)]
   for(let i=0;i<n;i++){
    const [x,y,z]=P((i+.5)/n),[u,v,w]=P((i+1)/n)
    beam(P(i/n),[u,v,w],.014,'#d88e60')
-   const flag=(j,k)=>[x+.142*j*(1-k*.3)+.025*k,y-k*.162+j*(v-y)*.47,z-.038*k-.022*(j===0)]
+   const flag=(j,k)=>[x+.142*scale*j*(1-k*.3)+.025*k,y-k*.162*scale+j*(v-y)*.47,z-.038*k-.022*(j===0)]
    for(let j=-1;j<1;j++)for(let k=0;k<3;k++)
     quad(flag(j,k),flag(j+1,k),flag(j+1,k+1),flag(j,k+1),(i+j+k)%2?'#211828':'#fff0cf')
   }
  }
+ for(const [a,b,h,n] of [[23.18,26.68,5.26,6],[30.16,32.87,4.51,5],[32.87,39.82,5.21,9]]){
+  if(h>4.7)for(const tx of [a,b])beam([tx,h,79.82],[tx,4.7,80.13],.026,'#965034')
+  pennantRun([a,h,79.82],[b,h,79.82],.33,n,1)
+ }
+ // Dramatic high-angle pit-lane checkered pennant diagonals sweeping down from left & right canyon sky.
+ pennantRun([23.08,6.22,79.35],[27.15,4.96,79.82],.26,9,1.05)
+ pennantRun([36.35,4.96,79.82],[39.88,6.05,79.38],.22,7,1.0)
  // Turquoise duct suspended from two track outriggers. Broken gold lights on its underside.
  const rotor=(a,r,y)=>[28.63+r*cos(a),y,77.45+r*sin(a)]
- for(const s of [-1,1])beam([28.63+1.05*s,4.73,77.45],[28.63+2.64*s,5.6,79.3],.11,'#19404f')
+ for(const s of [-1,1]){
+  beam([28.63+1.05*s,4.73,77.45],[28.63+2.64*s,5.6,79.3],.11,'#19404f')
+  beam([28.63+1.42*s,4.82,77.45],[28.63+2.10*s,5.38,78.55],.055,'#2f92a6')
+ }
  const cross=[[1.53,4.97],[1.61,4.73],[1.5,4.56],[1.26,4.5],[1.23,4.49],[1.06,4.49],[.98,4.56],[.98,4.86]]
  for(let i=0;i<32;i++){
   const a=i*PI/16,b=a+PI/16
@@ -489,34 +556,59 @@ function launchPits(g){
    quad(rotor(a,...p),rotor(b,...p),rotor(b,...q),rotor(a,...q),c,c,d,d)
   }
   if(i%4===0)quad(rotor(a,.21,4.59),rotor(a+.43,.21,4.61),rotor(a+.82,.995,4.81),rotor(a+.4,.995,4.62),'#773f39','#2f2030','#262137','#a96645')
+  // Four sculpted outward-swept turquoise aero fairing fins gripping the rotor rim.
+  if(i%8===2){
+   quad(rotor(a,1.56,4.88),rotor(a+.32,1.56,4.88),rotor(a+.28,1.94,4.74),rotor(a+.04,1.94,4.74),'#4de0df','#229cb0','#186d80','#2fb8c4')
+   quad(rotor(a,1.52,4.62),rotor(a+.32,1.52,4.62),rotor(a+.28,1.94,4.74),rotor(a+.04,1.94,4.74),'#123146','#1c4860','#26768c','#183d54')
+  }
  }
  put('flute',28.63,4.64,77.45,.33,.26,.33,'#d17437',PI)
  put('post',28.63,4.51,77.45,.172,.04,.172,shade)
- // Fired tile with directional canopy shade and warm spill from the garage doors.
+ put('band',28.63,4.50,77.45,.25,.25,.18,'#ffbe54',PI/2,0,0,true)
+ // Fired tile with directional canopy shade, deep painted contact shadows and warm spill from the garage doors.
  const floorColor=(x,z)=>{
   const light=Math.max(0,Math.min(1,.57+.65*sin(x*1.24+z*1.85)+.28*cos(z*3.3)))
-  const sun=ink('#733447').clone().lerp(ink('#fa8052'),light)
-  for(const [u,v,r] of [[25.1,78.3,1.6],[28.37,78.3,1.72],[31.5,76.2,1.22],[31.5,78.4,1.5],[35.55,78.3,1.8]]){
-   const d=Math.hypot((x-u)/r,(z-v)/1.42)
-   sun.lerp(ink('#331e3d'),Math.max(0,Math.min(1,1.7-d)))
+  const sun=ink('#6a2d42').clone().lerp(ink('#fc8352'),light)
+  // Warm pit-bay light spill pools in front of Turbo Puff and beneath the under-marquee spots.
+  const puffGlow=Math.max(0,1-Math.hypot((x-28.37)/2.1,(z-76.75)/1.15))
+  sun.lerp(ink('#ffaa60'),puffGlow*.38)
+  const shiftGlow=Math.max(0,1-Math.hypot((x-25.1)/1.55,(z-76.95)/1.05))
+  sun.lerp(ink('#63b6bf'),shiftGlow*.22)
+  // Tight grounded contact shadows hugging each hero plinth, pit cabinet, remote tray & rock terrace.
+  for(const [u,v,r,dz,str] of [
+   [25.1,78.3,1.58,1.38,.92],[28.37,78.3,1.76,1.25,.95],[31.5,76.35,1.02,1.35,.92],
+   [31.5,78.4,1.35,1.55,.90],[34.4,76.0,.82,.72,.78],[35.55,78.3,1.88,1.42,.95]
+  ]){
+   const d=Math.hypot((x-u)/r,(z-v)/dz)
+   sun.lerp(ink('#261533'),Math.max(0,Math.min(str,1.62-d)))
   }
   return sun
  }
- ground(23.2,70.2,16.6,11.6,.082,'#632f42','#41203a')
+ ground(23.2,70.2,16.6,11.6,.082,'#5a273c','#361934')
  for(let j=0;j<10;j++)for(let i=0;i<14;i++){
   const x=23.2+i*16.6/14,z=70.2+j*1.16,w=16.6/14-.016,d=1.144
   const corners=[[x,.085,z],[x+w,.085,z],[x+w,.085,z+d],[x,.085,z+d]]
   face(corners,...corners.map(([u,,v])=>floorColor(u,v)))
   ground(x,z,w,.014,.087,floorColor(x,z).multiplyScalar(1.55))
  }
+ // Crisp dark contact shadow skirts directly under each display footprint.
+ for(const [x,z,w,d] of [[26.86,77.52,3.02,1.58],[30.98,75.60,1.04,4.14],[34.12,77.08,2.85,2.42]]){
+  ground(x,z,w,d,.088,'#1d1028','#2a1738')
+ }
  for(const x of [25.73,31.12,35.85]){
   ground(x,75.44,.76,.29,.09,'#352033','#f5a672')
   ground(x+.025,75.46,.71,.25,.092,'#2c192f')
   for(let i=1;i<9;i++)ground(x+.08*i,75.47,.03,.23,.094,'#673744','#c17968')
  }
- for(const r of [4.72,5.06])for(let i=0;i<14;i++){
-  const p=(j,d)=>[23.25+(r+d)*sin(.108*j),.09,70.24+(r+d)*cos(.108*j)]
-  quad(p(i,0),p(i+1,0),p(i+1,.142),p(i,.142),'#ecaa7e','#f5bd91','#ffd69c','#f4ba87')
+ // Bold weathered cream-and-ochre curved racing track stripes sweeping across the left foreground.
+ for(const [r,w] of [[4.66,.165],[5.06,.155]])for(let i=0;i<16;i++){
+  const p=(j,d)=>[23.22+(r+d)*sin(.098*j),.091,70.20+(r+d)*cos(.098*j)]
+  const worn=i%5===2
+  quad(p(i,0),p(i+1,0),p(i+1,w),p(i,w),worn?'#cc7f62':'#f4bf92','#ffdda8',worn?'#d88c68':'#ffebc0','#f2b686')
+ }
+ // Painted pit-lane bay threshold guide dashes along the front of the launch bays.
+ for(const bx of [23.85,26.62,27.02,29.88,33.75,37.15]){
+  ground(bx,76.82,.38,.065,.091,'#f2ae6e','#ffd99a')
  }
  pitStation(face,xy)
  turboPuff(g,face)
@@ -532,14 +624,20 @@ function launchPits(g){
 // A cabinet inside the existing R2/I table. The ten west-facing cast cards and their shelf stay clear.
 function pitStation(face,xy){
  const {put,box,beam}=ctx
- const teal='#1a7488',navy='#14253f',orange='#ff8025'
+ const teal='#1a7488',navy='#14253f',orange='#ff8025',oak='#b86d3b',oakHi='#df9a5a'
  box(31.5,.756,77.68,.797,1.086,3.897,navy)
  box(31.5,1.292,77.68,.896,.083,3.996,orange)
+ // Warm honey-oak workbench inlay top & recessed steel trim lip (clears west cast cards at x=31.07).
+ box(31.55,1.339,77.68,.68,.014,3.82,oak)
+ box(31.55,1.348,77.68,.64,.008,3.76,oakHi)
  box(31.5,.259,77.68,.884,.093,3.996,orange)
  for(const z of [75.744,79.61])for(const x of [31.115,31.885]){
   put('post',x,.768,z,.064,1.112,.064,orange)
   put('post',x,.192,z,.074,.193,.074,'#554456')
   put('round',x,1.285,z,.078,.076,.078,orange)
+  // Anodized steel corner bolt caps & bumper collars on the tubular orange cabinet frame.
+  put('post',x,1.21,z,.072,.028,.072,navy)
+  put('post',x,.34,z,.072,.028,.072,navy)
  }
  for(let i=0;i<3;i++){
   const y=.333+i*.299
@@ -547,13 +645,20 @@ function pitStation(face,xy){
   xy(31.2,y+.253,75.712,.6,.019,'#69bcbd')
   box(31.5,y+.152,75.706,.325,.088,.039,'#17203a')
   xy(31.35,y+.153,75.683,.3,.055,'#b06f64','#ffe6b3')
+  // Corner drawer rivets on south-facing tool chest fronts.
+  for(const sx of [-.26,.26])put('seed',31.5+sx,y+.22,75.708,.012,.012,.012,STEEL)
   for(const z of [76.22,77.055,79.08]){
    box(31.097,y+.134,z,.043,.263,.777,teal)
    box(31.074,y+.17,z,.045,.074,.416,'#35253c')
    box(31.06,y+.196,z,.02,.045,.396,'#ffcf93')
   }
  }
- // A graduated row of spanners on the long side of the tool chest.
+ // A graduated row of spanners on the long side of the tool chest + top magnetic socket rail.
+ box(31.075,1.175,78.11,.035,.045,.94,navy)
+ for(let i=0;i<7;i++){
+  const sz=77.72+i*.13
+  put('post',31.052,1.175,sz,.022,.038,.022,i%2?STEEL:orange,0,0,PI/2)
+ }
  for(let i=0;i<5;i++){
   const z=77.72+i*.197,y=.477+i*.047
   box(31.091,.817,z,.05,.74,.08,'#41263d')
@@ -569,13 +674,196 @@ function pitStation(face,xy){
   put('post',31.338,1.392+h,z,.079,.048,.079,STEEL)
   put('post',31.338,1.4,z,.093,.062,.093,navy)
  }
+ // Workbench boost-oil canister & colorful anodized bolt parts tray (south of the power cells, well clear of cast cards).
+ put('post',31.38,1.425,77.52,.058,.15,.058,'#e89c28')
+ put('post',31.38,1.425,77.52,.061,.045,.061,'#d4202a')
+ put('spire',31.38,1.535,77.52,.042,.08,.042,STEEL)
+ beam([31.38,1.54,77.52],[31.36,1.60,77.45],.009,STEEL)
+ box(31.39,1.364,77.18,.15,.026,.22,'#26293a')
+ for(const [dx,dz,c] of [[-.035,-.05,'#d9ff2e'],[.035,-.04,'#2fd8f2'],[-.02,.04,'#ff3fa4'],[.03,.05,'#ff8a1c']]){
+  put('post',31.39+dx,1.384,77.18+dz,.018,.024,.018,c)
+ }
  const joint=[31.292,1.865,79.47],head=[31.29,2.027,79.117]
  beam([31.292,1.37,79.38],joint,.036,orange)
  beam(joint,head,.038,orange)
  put('round',...joint,.078,.078,.078,navy)
  put('flute',...head,.151,.15,.151,teal)
  put('post',head[0],head[1]-.08,head[2],.129,.019,.129,'#fff59e',0,0,0,true)
- // A little three-eyed pit attendant, peeking over the near edge.
+
+ // ---- Stepped wooden/metal collectible display rack along the east half of the pit workbench (x=31.52..31.89, z=76.62..79.28) ----
+ // Keeps all 10 west-facing cast cards (x=31.07), the 6 power cells (x=31.34) and the 3-eyed attendant (z=76.11) 100% clear!
+ box(31.68,1.462,77.96,.34,.026,2.64,oak)
+ box(31.68,1.477,77.96,.32,.008,2.60,oakHi)
+ box(31.515,1.462,77.96,.016,.032,2.66,teal)                                   // teal steel front shelf edge rail
+ box(31.78,1.662,78.00,.22,.024,2.46,oak)
+ box(31.78,1.676,78.00,.20,.008,2.42,oakHi)
+ box(31.675,1.662,78.00,.014,.030,2.48,orange)                                 // orange steel upper shelf trim rail
+ for(const rz of [76.70,77.56,78.42,79.22]){
+  put('post',31.55,1.40,rz,.018,.12,.018,navy)
+  put('post',31.86,1.52,rz,.020,.36,.020,navy)
+  put('post',31.86,1.72,rz,.024,.03,.024,orange)
+ }
+ beam([31.86,1.71,76.70],[31.86,1.71,79.22],.014,teal)                         // slim upper rear guard rail
+ // Small angled pit-lane telemetry mini-screen mounted on the north rack stanchion.
+ const mon=rig(31.78,1.79,79.16,-.55,1)
+ mon.K('box',0,0,0,.22,.16,.03,navy)
+ mon.K('box',0,0,-.018,.18,.11,.01,'#142a48')
+ mon.K('box',-.03,.01,-.024,.09,.018,.008,'#2fd8f2',true)
+ mon.K('box',.02,-.025,-.024,.11,.016,.008,'#d9ff2e',true)
+ mon.K('seed',.06,.025,-.024,.014,.014,.014,'#ff8025',true)
+
+ // ---- Tiny readable shelf story 1: Three individually designed mini collectible buggies on Tier 1 (y = 1.482) ----
+ // 1a) Mini Turbo Puff micro-racer (tangerine body, 4 black wheels with gold hubs, silver turbo + cream puff cone)
+ {
+  const m=rig(31.61,1.482,76.86,-.62,1), {K:MK}=m
+  MK('box',0,.004,0,.24,.006,.16,'#1e192a')                                    // tiny checkered display mat
+  for(let i=0;i<5;i++)MK('box',-.09+i*.045,.008,.06,.022,.004,.022,i%2?'#fff0cf':'#1e192a')
+  MK('box',.01,.052,0,.17,.052,.092,'#ff8a1c')
+  MK('round',.055,.068,0,.048,.032,.042,'#ffaa38')
+  MK('box',-.02,.085,0,.045,.038,.062,INK)                                     // tiny seat + roll hoop
+  MK('box',-.04,.106,0,.014,.044,.068,'#ff8a1c')
+  for(const wx of [-.055,.058])for(const sz of [-1,1]){
+   MK('post',wx,.032,sz*.055,.030,.024,.030,'#1e1a26',false,PI/2)
+   MK('post',wx,.032,sz*.068,.015,.008,.015,'#ffd778',false,PI/2)
+  }
+  for(const sz of [-1,1])MK('seed',.095,.058,sz*.026,.014,.014,.014,'#fff4be',true)
+  MK('post',-.07,.082,0,.028,.055,.028,STEEL,false,PI/2)                       // micro snail turbo + cream puff tail
+  MK('post',-.10,.082,0,.020,.022,.020,'#d4202a',false,0,0,PI/2)
+  for(let i=0;i<3;i++)MK('round',-.122-i*.022,.082,0,.016,.022-i*.005,.022-i*.005,'#fff0d0')
+ }
+ // 1b) Mini Radbug micro-crawler (royal-blue body, tall lime roll cage, 4 oversized knobby wheels with orange hubs & red shocks)
+ {
+  const m=rig(31.61,1.482,77.40,-.58,1), {K:MK,M:MM}=m
+  MK('box',0,.004,0,.24,.006,.16,'#282338')
+  MK('box',0,.078,0,.15,.034,.082,'#2349e8')
+  MK('box',.055,.084,0,.042,.022,.088,'#b8ff2a')                               // tiny lime brush guard
+  MK('box',-.02,.102,0,.055,.032,.058,INK)
+  for(const sx of [-1,1]){
+   MM([.04,.095,sx*.032],[.02,.142,sx*.030],.006,GUN)
+   MM([-.05,.095,sx*.032],[-.05,.142,sx*.030],.006,GUN)
+   MM([.02,.142,sx*.030],[-.05,.142,sx*.030],.006,GUN)
+  }
+  MK('box',-.015,.146,0,.082,.010,.066,'#b8ff2a')                              // tiny lime roof rack + amber lamps
+  for(const lz of [-.02,0,.02])MK('seed',.03,.152,lz,.009,.009,.009,'#ffcc43',true)
+  for(const wx of [-.062,.062])for(const sz of [-1,1]){
+   MK('post',wx,.038,sz*.060,.038,.032,.038,'#1b1a20',false,PI/2)
+   MK('post',wx,.038,sz*.077,.020,.008,.020,'#ff8a1c',false,PI/2)
+   MM([wx*.7,.082,sz*.030],[wx,.048,sz*.046],.008,'#e8212a')                   // tiny red coilover link
+  }
+ }
+ // 1c) Mini Turbo Shift micro-trike (lime/pink delta hull, 3 glowing cyan hover-pads, green infinity crest)
+ {
+  const m=rig(31.61,1.482,77.95,-.52,1), {K:MK}=m
+  MK('post',0,.005,0,.11,.008,.11,'#1a1522')
+  MK('band',0,.010,0,.095,.095,.095,'#d9ff2e',true,PI/2)
+  for(const [px,pz] of [[.062,0],[-.048,.060],[-.048,-.060]]){
+   MK('round',px,.024,pz,.036,.012,.036,'#22212b')
+   MK('post',px,.026,pz,.040,.006,.040,'#ff3fa4')
+   MK('post',px,.014,pz,.026,.006,.026,'#2fd8f2',true)
+  }
+  MK('box',0,.048,0,.14,.024,.082,'#d9ff2e')
+  MK('round',.05,.058,0,.044,.018,.040,'#2fd8f2')
+  MK('box',-.035,.072,0,.048,.038,.056,'#2fd8f2')
+  for(const sz of [-1,1]){
+   MK('box',-.08,.054,sz*.034,.055,.010,.022,'#ff3fa4',true,0,sz*-.28,0)
+   MK('round',-.065,.118,sz*.024,.024,.020,.010,'#2fbe5a')                     // tiny green infinity lobes
+  }
+ }
+
+ // ---- Tiny readable shelf story 2: Colorful spare hover-pads parts tray on Tier 1 north (z = 78.48..79.02) ----
+ {
+  box(31.61,1.490,78.75,.24,.024,.56,'#242234')
+  box(31.61,1.498,78.75,.21,.014,.52,'#161522')
+  const miniPad=(x,y,z,rim,glow,rx=0,ry=0,rz=0)=>{
+   const mp=rig(x,y,z,ry,1,{pitch:rz,roll:rx}), {K:PK}=mp
+   PK('round',0,0,0,.056,.018,.056,'#22212b')
+   PK('post',0,.004,0,.060,.008,.060,rim)
+   PK('dome',0,.010,0,.032,.016,.032,GUN)
+   PK('post',0,.020,0,.022,.006,.022,glow,true)
+   PK('post',0,-.016,0,.042,.006,.042,glow,true)
+  }
+  // Stacked pair + flat reserve + angled hero showcase pad on a tiny easel cradle!
+  miniPad(31.59,1.518,78.57,'#ff3fa4','#2fd8f2')
+  miniPad(31.59,1.552,78.57,'#d9ff2e','#2fd8f2')
+  miniPad(31.62,1.518,78.74,'#ff8a1c','#ffd933')
+  miniPad(31.61,1.556,78.91,'#2fd8f2','#ff3fa4',.58,-.45,.18)
+  beam([31.64,1.498,78.94],[31.62,1.565,78.92],.008,STEEL)
+ }
+
+ // ---- Tiny readable shelf story 3: Stacked pit-cone sets on front-east corner & workbench edge ----
+ const pitCone=(x,y,z,col='#ff7020',s=1)=>{
+  box(x,y+.008*s,z,.095*s,.016*s,.095*s,'#1f1c2b')
+  put('spire',x,y+.078*s,z,.038*s,.135*s,.038*s,col)
+  put('post',x,y+.082*s,z,.024*s,.024*s,.024*s,'#fff6dc',0,0,0,true)
+ }
+ // Nested 3-cone stack tucked neatly on the front-east workbench corner beside the 3-eyed attendant.
+ for(let i=0;i<3;i++)pitCone(31.82,1.352+i*.036,75.88,'#ff7020',.95)
+ // Twin upright safety pit-cones flanking the front edge of the micro-racer shelf.
+ pitCone(31.43,1.352,76.54,'#ff7020',.88)
+ pitCone(31.43,1.352,76.72,'#b8ff2a',.82)
+
+ // ---- Tiny readable shelf story 4: Two bespoke alien pit-crew figurines on Tier 2 (y = 1.682) ----
+ // 4a) "Gears" — mint-teal cyclops pit-crew mechanic in an orange vest waving a tiny checkered racing flag!
+ {
+  const f1=rig(31.76,1.682,76.96,-.65,1), {K:FK,M:FM}=f1
+  FK('post',0,.008,0,.052,.016,.052,navy)
+  for(const sz of [-1,1])FK('post',0,.038,sz*.020,.016,.048,.016,'#263854')
+  FK('round',0,.090,0,.042,.044,.038,orange)                                   // tangerine pit-crew vest
+  FK('box',0,.090,-.032,.018,.048,.012,teal)                                   // vest chest stripe
+  FK('round',0,.156,0,.050,.046,.046,'#5ce0b8')                                // mint-teal alien head
+  FK('round',0,.160,-.040,.030,.030,.016,'#fff2b3',true)                       // big glowing cyclops eye
+  FK('round',0,.160,-.050,.016,.018,.010,'#121630')
+  FK('stone',-.005,.166,-.056,.006,.006,.005,'#ffffff',true)
+  FK('box',0,.186,0,.056,.016,.054,'#1b1928')                                  // pit cap + goggle strap
+  for(const sz of [-1,1]){
+   FM([0,.192,sz*.022],[0,.232,sz*.036],.006,'#33ad95')
+   FK('seed',0,.234,sz*.036,.014,.014,.014,'#d9ff2e',true)
+  }
+  FM([0,.105,-.038],[.032,.158,-.058],.012,'#5ce0b8')                          // raised arm waving tiny checkered flag
+  FM([.032,.152,-.058],[.036,.265,-.062],.005,STEEL)
+  for(let r=0;r<2;r++)for(let c=0;c<3;c++){
+   FK('box',.054+c*.018,.246-r*.018,-.062,.017,.017,.006,(r+c)%2?'#1b1928':'#fff6dc')
+  }
+ }
+ // 4b) "Beeps" — lavender-violet alien mechanic in a cyan jumpsuit holding a glowing cyan torque cell!
+ {
+  const f2=rig(31.76,1.682,78.26,-.52,1), {K:FK,M:FM}=f2
+  FK('post',0,.008,0,.052,.016,.052,navy)
+  for(const sz of [-1,1])FK('post',0,.036,sz*.018,.015,.046,.015,'#196880')
+  FK('round',0,.086,0,.040,.042,.036,'#2fd8f2')                                // cyan mechanic jumpsuit
+  FK('post',0,.066,0,.043,.014,.040,'#b8ff2a')                                 // bright lime toolbelt
+  FK('round',0,.148,0,.048,.044,.044,'#c97ef2')                                // lavender-violet alien head
+  for(const sx of [-1,1]){
+   FK('round',sx*.022,.152,-.038,.016,.020,.012,'#141022')                     // twin glinting dark alien eyes
+   FK('stone',sx*.020,.157,-.046,.006,.006,.005,'#ffffff',true)
+   FM([sx*.022,.182,0],[sx*.038,.224,-.01],.006,'#9b54c4')
+   FK('seed',sx*.038,.226,-.01,.013,.013,.013,'#ff66b8',true)
+  }
+  FM([-.032,.094,-.025],[-.048,.118,-.056],.011,'#c97ef2')
+  FK('post',-.048,.126,-.062,.018,.042,.018,'#2fd8f2',true)                    // tiny glowing torque cell in hand
+  FK('post',-.048,.148,-.062,.020,.010,.020,STEEL)
+ }
+
+ // ---- Tiny readable shelf story 5: Six crisp miniature retail toy cartons on Tier 2 & workbench north ----
+ const toyCarton=(x,y,z,w,h,d,body,band,win,yaw)=>{
+  const c=rig(x,y,z,yaw,1), {K:CK}=c
+  CK('box',0,h/2,0,w,h,d,body)
+  CK('box',0,h*.82,-d/2-.003,w*.92,h*.22,.008,band)                            // crisp brand header banner
+  CK('box',0,h*.38,-d/2-.003,w*.78,h*.48,.008,win,true)                        // window-box display pane
+  CK('box',-w*.12,h*.42,-d/2-.008,w*.12,h*.38,.004,'#ffffff',true,0,0,.35)     // diagonal cellophane sheen
+  CK('box',0,h+.016,0,w*.32,.032,.010,band)                                    // crisp top hang-tab
+ }
+ // Merchandising cluster A on Tier 2 center (between Gears & Beeps): Turbo Shift, Turbo Puff, Radbug, Pop Ops cartons!
+ toyCarton(31.76,1.682,77.32,.14,.19,.10,'#12101a','#d9ff2e','#5cf0ff',-.48)   // Turbo Shift mini carton
+ toyCarton(31.78,1.682,77.56,.15,.20,.10,'#c4151c','#ffd23a','#ffe9b8',-.55)   // Turbo Puff mini carton
+ toyCarton(31.76,1.682,77.82,.16,.18,.11,'#171720','#2349e8','#b8ff2a',-.52)   // Radbug mini carton
+ toyCarton(31.77,1.862,77.82,.13,.15,.09,'#1d2f5e','#8ee32e','#ff9a2a',-.42)   // Stacked Pop Ops mini carton
+ // Merchandising cluster B on Tier 2 north & workbench north-east: Hover-Pad Refill & Pit-Crew 2-Pack cartons!
+ toyCarton(31.76,1.682,78.64,.14,.17,.10,'#1a7488','#ff3fa4','#7cf6ff',-.58)   // Hover-Pad Refill carton
+ toyCarton(31.76,1.682,78.88,.14,.19,.10,'#3b1f54','#ffad3e','#79ec90',-.50)   // Pit-Crew 2-Pack carton
+ toyCarton(31.56,1.352,79.34,.18,.21,.13,'#c4151c','#ff8a1c','#ffe9b8',-.35)   // Bonus workbench Turbo Puff gift box
+
+ // A little three-eyed pit attendant, peeking over the near edge (now holding a tiny silver pit wrench!).
  const {K,M,W}=rig(31.572,1.371,76.114,-.51)
  for(let i=-4;i<=4;i++){
   const a=i*.415, x=sin(a),y=cos(a)
@@ -585,6 +873,8 @@ function pitStation(face,xy){
    '#ffbe54',s>0?'#ed559a':'#993b94',s>0?'#ff9ac7':'#eb77be','#ffc4c9')
  }
  K('round',0,.116,0,.179,.155,.128,orange)
+ K('post',0,.205,-.02,.13,.026,.11,teal)                                       // pit-crew collar ring
+ K('seed',0,.198,-.125,.024,.024,.014,'#ffd933',true)                          // glowing collar badge pin
  K('round',0,.346,0,.25,.206,.177,'#67e298')
  for(const s of [-1,1]){
   M([s*.101,.49,.008],[s*.14,.669,0],.015,'#33ad95')
@@ -592,6 +882,10 @@ function pitStation(face,xy){
   K('round',s*.183,.051,-.16,.088,.06,.082,'#79ec90')
   K('round',s*.152,.276,-.131,.04,.017,.013,'#ff946c',true)
  }
+ // Tiny gleaming silver spanner held upright in the attendant's right hand!
+ M([-.19,.04,-.17],[-.23,.24,-.19],.012,STEEL)
+ K('post',-.235,.255,-.195,.028,.014,.028,STEEL,false,PI/2)
+ K('post',-.235,.255,-.195,.014,.020,.014,INK,false,PI/2)
  for(const i of [-1,0,1]){
   const x=i*.126,y=.428-.04*Math.abs(i),z=-.157+.025*Math.abs(i)
   K('round',x,y,z,.078,.084,.047,'#fff2b3',true)
@@ -607,6 +901,16 @@ function turboPuff(g,face){
  const OR='#ff8a1c', RED='#d4202a', CREAM='#fff0d0'
  const f=rig(28.8,0,78.3,0,1)
  const top=slab(f,-.43,0,2.9,1.5,.28,'#2d1f2a','#ffd9a0','#ff7a3a')
+ // Warm honey-wood pit-lane deck planks & dark steel corner bumper blocks (matches 03.png slatted pit deck).
+ for(let i=0;i<6;i++){
+  const pz=-.62+i*.248
+  const p0=f.W(-1.82,top+.006,pz), p1=f.W(.96,top+.006,pz), p2=f.W(.96,top+.006,pz+.21), p3=f.W(-1.82,top+.006,pz+.21)
+  face([p0,p1,p2,p3],i%2?'#d6833e':'#e4964c',i%2?'#f2ad62':'#ffbe74',i%2?'#f2ad62':'#ffbe74',i%2?'#c67334':'#d88642')
+ }
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  f.K('box',-.43+sx*1.46,.15,sz*.75,.12,.30,.12,'#1b1622')
+  f.K('seed',-.43+sx*1.46,.30,sz*.75,.028,.028,.028,STEEL)
+ }
  const B=rig(28.8,top,78.3,-.125,1), {K,M,W}=B
  const wheels=[-.557,.519]
  // Tangerine flanks taper under the nose. A three-plane chamfer catches the sunset above the bolt.
@@ -621,7 +925,10 @@ function turboPuff(g,face){
    if(j===sections.length-1)face([...q,W(sections[j][0],.279,0)],'#953437','#d84b16','#ff7f14','#ffaf44','#ff8b21','#b52f1a')
   }
  }
+ // Sculpted hood air scoop ridge & chamfered nose cowl.
  K('round',.76,.56,0,.174,.226,.337,OR)
+ K('box',.54,.875,0,.34,.055,.20,'#ffad32',false,0,0,-.14)
+ K('box',.68,.855,0,.04,.045,.15,'#261928',false,0,0,-.14)
  K('box',-.019,.322,0,1.524,.118,.56,'#893129')
  for(const wx of wheels)M([wx,.336,-.42],[wx,.336,.42],.056,GUN)
  // Ribbed bucket, padded safety hoop and a tilted steering yoke.
@@ -652,12 +959,30 @@ function turboPuff(g,face){
    }
    K('stone',wx,.336,sx*.597,.062,.062,.028,RED)
   }
-  K('post',.907,.576,sx*.174,.098,.057,.098,GUN,false,0,0,PI/2)
-  K('post',.94,.576,sx*.174,.075,.022,.075,'#fff4be',true,0,0,PI/2)
+  // Expressive alien pit-buggy face: stacked twin glowing amber headlamp pods per side + protective cowls.
+  for(const [hy,hr] of [[.625,.084],[.515,.072]]){
+   K('post',.912,hy,sx*.178,hr,.062,hr,GUN,false,0,0,PI/2)
+   K('post',.948,hy,sx*.178,hr*.78,.024,hr*.78,'#ffdf77',true,0,0,PI/2)
+   K('seed',.960,hy+.01,sx*.178,hr*.34,hr*.34,hr*.22,'#fff9e0',true)
+  }
+  // Sculpted twin curved chrome exhaust header pipes snaking from the flank into the snail turbo.
+  M([-.22,.46,sx*.36],[-.46,.54,sx*.42],.030,STEEL)
+  M([-.46,.54,sx*.42],[-.66,.74,sx*.37],.032,'#c97b42')
+  M([-.66,.74,sx*.37],[-.72,.88,sx*.28],.030,STEEL)
+  M([-.34,.42,sx*.35],[-.56,.52,sx*.43],.024,'#9da5b8')
+  M([-.56,.52,sx*.43],[-.74,.74,sx*.36],.026,'#c97b42')
+  K('post',-.46,.54,sx*.42,.042,.038,.042,'#e76622',false,0,0,.55)
+  K('post',-.66,.74,sx*.37,.044,.036,.044,'#e76622',false,0,0,.85)
  }
+ // Cheeky sculpted front bumper smile, central radiator mesh & chrome bumperette rivets.
  K('box',.855,.436,0,.132,.081,.664,'#923429')
- // the turbo: a silver snail housing, red fan face on both sides, a red collar, then the swirled cream exhaust cone
+ K('box',.92,.438,0,.045,.068,.46,'#251b2a')
+ for(let i=-2;i<=2;i++)K('box',.942,.438,i*.078,.014,.052,.024,'#ffad32')
+ for(const sx of [-1,1])K('seed',.92,.438,sx*.28,.026,.026,.026,STEEL)
+ // the turbo: a silver snail housing, red fan face on both sides, a red collar, wastegate cap, then the swirled cream exhaust cone
  K('post',-.7,.928,0,.271,.56,.271,STEEL,false,PI/2)
+ K('post',-.7,1.22,0,.085,.08,.085,RED)                                        // anodized red turbo wastegate cap
+ K('post',-.7,1.27,0,.052,.03,.052,'#ffad32')
  for(const sx of [-1,1]){
   K('post',-.7,.928,sx*.305,.276,.068,.276,'#e76622',false,PI/2)
   K('post',-.7,.928,sx*.344,.223,.032,.223,'#691633',false,PI/2)
@@ -667,23 +992,31 @@ function turboPuff(g,face){
    face([fan(a,.035,.398),fan(a+.143,.218,.364),fan(a+.388,.218,.365)],'#ffc770','#e12e18','#ff7450')
   }
   K('round',-.7,.928,sx*.393,.067,.067,.052,STEEL)
+  for(let i=0;i<6;i++){
+   const a=i*PI/3
+   K('seed',-.7+cos(a)*.26,.928+sin(a)*.26,sx*.336,.016,.016,.016,STEEL)        // riveted turbo shroud bolts
+  }
  }
  K('post',-.99,.93,0,.177,.193,.177,RED,false,0,0,PI/2)
  for(let i=0;i<6;i++){
   const r=.229-i*.034
   K('round',-1.127-i*.121,.93+.018*sin(i*2),.02*cos(i*2),.135-i*.013,r,r,i%2?CREAM:'#ffdfad',false,i*.7,0,-.28)
+  K('band',-1.10-i*.121,.93+.016*sin(i*2),.018*cos(i*2),r*.92,r*.92,.14,'#d99559',false,0,PI/2,-.22)
  }
  K('stone',-1.79,.932,0,.048,.042,.042,CREAM)
- // header: a red burst board behind the toy with flames, facing the aisle
+ // header: a red burst board behind the toy with flames, facing the aisle (logoTurboPuff preserved 100%!)
  const bd=rig(28.37,0,80.5,0,1)
  bd.K('box',0,2.01,0,3.14,3.774,.1,'#88122c');bd.K('box',0,2.01,-.06,3.0,3.62,.03,'#c4151c')
  bd.PL(g,'turbopuff',1024,520,logoTurboPuff,0,2.602,-.12,2.95,1.77,-PI/2)
  for(const s of [-1,1]){
   bd.K('box',s*1.511,2.891,-.089,.021,1.818,.018,'#ff6141',true)
   f.K('box',-.43+s*1.306,.18,-.76,.059,.146,.018,'#ffad32',true)
+  // Symmetrical sculpted 3D flame wedges framing both lower corners of the crimson Turbo Puff backdrop.
+  for(let i=0;i<5;i++){
+   bd.K('tri',s*(-1.32+i*.15),.54+i*.08,-.092,.32,.76-i*.09,.035,i%2?'#ffc23a':'#ff8a1c',false,0,0,s*PI/2.4)
+  }
  }
  bd.K('box',0,3.832,-.076,2.929,.025,.035,'#ff8057',true)
- for(let i=0;i<6;i++){bd.K('tri',-1.3+i*.12,.58+i*.07,-.088,.34,.82-i*.09,.03,i%2?'#ffc23a':'#ff8a1c',false,0,0,PI/2.4)}
  for(const sx of [-1,1])bd.K('post',sx*1.55,.9,-.2,.07,1.8,.07,'#2d1f2a')
  ctx.sign('Turbo Puff  ·  Pitlane',28.37,.184,77.47,2.4,.18,'#2d1f2a',0,'#ffd9a0')
 }
@@ -706,10 +1039,15 @@ function radbug(g){
  // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
  G.K('box',0,.43,.175,2.08,.10,1.27,'#4f4864')
  for(const sx of [-1,1])G.K('box',sx*.65,.43,-.635,.78,.10,.35,'#4f4864')
+ // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the SW -lz climb-on stair notch & aisles!).
  const boulders=[
   [-1.02,.18,.68,.42,.22,.36,'#6d6580'],[1.00,.18,-.64,.40,.22,.34,'#7a7290'],
   [-1.00,.16,-.68,.38,.20,.34,'#5f5873'],[1.02,.16,.66,.40,.20,.36,'#58516c'],
-  [0,.15,.92,.56,.18,.22,'#5d5573']                                          // SW mid-side boulder replaced by recessed climb-on step
+  [0,.15,.92,.56,.18,.22,'#5d5573'],                                          // SW mid-side boulder replaced by recessed climb-on step
+  [-.62,.20,.90,.34,.24,.24,'#7c7194'],[.62,.20,.88,.36,.22,.24,'#696082'],
+  [1.16,.14,.14,.26,.18,.34,'#786d90'],[-1.16,.14,.12,.26,.18,.32,'#544c69'],
+  [.72,.24,-.84,.24,.18,.18,'#7c7292'],[-.72,.22,-.84,.24,.17,.18,'#645c7a'],
+  [1.06,.34,.42,.22,.14,.22,'#897ca0'],[-1.06,.34,.44,.22,.14,.20,'#72678a']
  ]
  for(const [x,y,z,rx,ry,rz,c] of boulders)G.K('stone',x,y,z,rx,ry,rz,c)
  // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
@@ -786,6 +1124,12 @@ function radbug(g){
   K('post',lx,.38,lz+s*.155,.22,.03,.22,STEEL,false,PI/2)
   K('post',lx,.38,lz+s*.17,.16,.035,.16,OR,false,PI/2)
   K('seed',lx,.38,lz+s*.19,.065,.065,.065,GUN)
+  // Beadlock rim bolts & silver hub lug nuts around each off-road crawler wheel.
+  for(let i=0;i<6;i++){
+   const a=i*PI/3
+   K('seed',lx+cos(a)*.115,.38+sin(a)*.115,lz+s*.192,.018,.018,.015,STEEL)
+   K('seed',lx+cos(a+.52)*.20,.38+sin(a+.52)*.20,lz+s*.172,.014,.014,.012,'#ffad32')
+  }
   // inboard articulated portal gearbox housing & armored lime rock-deflector brow
   K('box',lx,.46,lz-s*.19,.18,.24,.12,GUN)
   K('seed',lx,.55,lz-s*.19,.06,.06,.06,OR)
@@ -799,30 +1143,56 @@ function radbug(g){
  K('box',.44,.80,0,.44,.04,.38,'#4f5466')                                    // front armored belly skid plate
  K('post',0,.88,0,.17,.26,.17,OR,false,0,0,PI/2)                             // central articulated chassis oscillation joint
  for(const sx of [-1,1])K('post',sx*.14,.88,0,.19,.05,.19,GUN,false,0,0,PI/2)
- // Articulated long-travel trailing arms + wishbones + tall red coilover shocks up to high shock towers
+ // Front articulated steering tie-rod & sway-bar cross-linkage with orange Heim-joint rod ends!
+ M([.72,.44,-.36],[.72,.44,.36],.018,STEEL)
+ M([.52,.78,-.24],[.52,.78,.24],.016,'#ffad32')
+ for(const sx of [-1,1]){
+  K('seed',.72,.44,sx*.36,.032,.032,.032,OR)
+  M([.52,.78,sx*.24],[.66,.56,sx*.36],.014,STEEL)
+ }
+ // Articulated long-travel trailing arms + wishbones + tall red coilover shocks + anodized collars & billet reservoirs
  for(const sx of [-1,1])for(const lx of [.66,-.66]){
   const px=lx>0?.18:-.18, tx=lx>0?.52:-.52
-  // lower articulated trailing arm & upper control link
+  // lower articulated trailing arm, upper control link & Heim-joint rod ends
   M([px,.82,sx*.16],[lx,.46,sx*.37],.032,GUN)
   M([tx,.92,sx*.22],[lx,.56,sx*.37],.024,'#4f5466')
   K('seed',px,.82,sx*.16,.05,.05,.05,OR)
-  // tall shock tower + angled coilover damper with bright red coil rings
+  K('seed',lx,.46,sx*.37,.038,.038,.038,'#ffad32')
+  // tall shock tower + angled coilover damper with anodized gold/orange collars & bright red coil rings
   K('box',tx,1.06,sx*.26,.12,.22,.08,GUN);K('box',tx,1.18,sx*.26,.14,.035,.10,LIME)
   M([tx,1.15,sx*.28],[lx,.56,sx*.40],.022,STEEL)
+  // Anodized upper & lower spring retainer collars capping the coilover stack
+  K('post',tx+(lx-tx)*.11,1.15+(.56-1.15)*.11,sx*(.28+.12*.11),.068,.030,.068,'#ffad32')
+  K('post',tx+(lx-tx)*.88,1.15+(.56-1.15)*.88,sx*(.28+.12*.88),.066,.028,.066,'#ffad32')
   for(let i=0;i<6;i++){
    const t=.16+i*.13
    K('post',tx+(lx-tx)*t,1.15+(.56-1.15)*t,sx*(.28+.12*t),.062,.028,.062,RED,false,0,0,0)
   }
+  // Piggyback billet shock reservoir canister & braided steel line beside each shock tower
+  const rx=tx+(lx>0?-.09:.09)
+  K('post',rx,1.04,sx*.31,.036,.17,.036,STEEL)
+  K('post',rx,1.13,sx*.31,.040,.028,.040,LIME)
+  K('post',rx,.95,sx*.31,.040,.024,.040,OR)
+  M([rx,1.11,sx*.31],[tx,1.12,sx*.28],.010,GUN)
  }
- // Sculpted royal-blue crawler hood, lime brush guard, headlights, and rear power pack
+ // Sculpted royal-blue crawler hood, lime brush guard, front recovery winch, headlights, and rear power pack
  K('box',.58,1.06,0,.50,.24,.46,BL,false,0,0,-.12)
+ for(let i=0;i<3;i++)K('box',.46+i*.09,1.195-i*.012,0,.04,.014,.26,'#182d88',false,0,0,-.12) // recessed hood vents
  K('box',.86,.98,0,.14,.20,.64,LIME);K('box',.92,.98,0,.08,.10,.48,INK)
+ // Front steel recovery winch drum with spooled silver cable & bright red tow-hook inside brush guard
+ K('post',.92,.97,0,.048,.22,.048,STEEL,false,PI/2)
+ K('box',.97,.95,0,.045,.045,.065,RED)
  for(const sx of [-1,1]){
   K('box',.56,1.04,sx*.245,.38,.12,.03,LIME)
-  K('seed',.88,1.08,sx*.20,.055,.055,.055,'#fff7c0',true)
+  K('post',.87,1.08,sx*.20,.066,.042,.066,GUN,false,0,0,PI/2)
+  K('seed',.89,1.08,sx*.20,.054,.054,.054,'#fff7c0',true)
+  // Twin hood-mounted off-road ditch-lamp pods perched cleanly at the A-pillar bases
+  K('post',.45,1.19,sx*.255,.044,.048,.044,'#ca621c',false,0,0,PI/2)
+  K('round',.48,1.19,sx*.255,.020,.034,.034,'#ffcc43',true)
  }
  K('round',-.56,1.14,0,.34,.22,.28,BL)
  K('box',-.82,1.02,0,.12,.20,.50,OR)
+ for(const sx of [-1,1])K('box',-.89,1.03,sx*.18,.025,.075,.095,'#ff3848',true) // glowing rear trail tail-lamp pods
  // High cockpit floor & elevated upright operator bucket seat (seat y_local = 1.08 => y_world = 1.56 m!)
  K('box',-.04,.96,0,.78,.06,.50,'#1b1924')
  K('box',-.14,1.08,0,.36,.10,.38,'#181620')                                  // upright seat base
@@ -859,17 +1229,21 @@ function radbug(g){
   K('post',.344,1.928,lz,.069,.079,.069,'#ca621c',false,0,0,PI/2)
   K('round',.383,1.928,lz,.026,.052,.052,'#ffcc43',true)
   K('stone',.397,1.949,lz,.016,.018,.022,'#fff7c0',true)
+  // Dark steel rock-guard bezel ring around each roof expedition lamp pod.
+  K('band',.382,1.928,lz,.068,.068,.18,GUN,false,0,PI/2,0)
  }
  // The remote: its own tray in front, seated flush at y = 0 and tilted toward the guest
  const R=rig(34.4,0,76.0,-.45,1.35), RK=R.K
  RK('box',0,.03,0,.82,.06,.62,'#223fcf')
  RK('round',0,.14,0,.36,.07,.26,'#17151f');RK('round',0,.18,0,.2,.04,.18,'#2349e8')
+ RK('box',-.02,.206,0,.05,.012,.14,'#2fd8f2',true)                           // glowing remote telemetry LED bar
  for(const sx of [-1,1]){
   RK('post',.1,.23,sx*.15,.075,.03,.075,OR);RK('post',.1,.265,sx*.15,.045,.03,.045,'#17151f')
   RK('box',-.22,.18,sx*.2,.06,.04,.2,LIME,false,sx*.5)
+  RK('post',-.08,.215,sx*.07,.014,.03,.014,STEEL)                            // micro toggle switches
  }
  RK('box',.2,.22,0,.04,.04,.18,LIME)
- // header board: the rainbow RADBUG on a black bar, at the back wall of the stage
+ // header board: the rainbow RADBUG on a black bar, at the back wall of the stage (authored logoRadbug preserved 100%!)
  const bd=rig(35.5,0,80.9,0,1)
  bd.K('box',0,2.9,0,3.8,.2,.1,'#171720')
  bd.PL(g,'radbug',1024,300,logoRadbug,0,3.55,-.08,3.5,1.0,-PI/2)             // stays cleanly above crawler roof (2.40 m) even from cart eye
@@ -889,30 +1263,45 @@ function turboShift(g){
  const LIME='#d9ff2e', CY='#2fd8f2', PK='#ff3fa4', GR='#2fbe5a', PADGR='#46d76e'
  const f=rig(25.1,0,78.3,0,1)
  const top=drum(f,1.18,.24,'#1a1522','#34283f','#d9ff2e')                    // top = 0.28
+ // Glowing cyan inner plinth aura & vertical amber side hazard ribs (clear of SE climb-on step at -38 deg & front sign).
+ f.K('band',0,top+.006,0,.84,.84,.22,CY,true,PI/2)
+ for(const ang of [-160,-142,-128,-62,-14,15,45,145,175]){
+  const rad=ang*PI/180
+  f.K('box',cos(rad)*1.195,.14,sin(rad)*1.195,.028,.15,.055,'#ffcf3a',true,0,rad,0)
+ }
  // Three-quarter front facing ESE into the aisle so side profile + wide delta stance read clearly
  const B=rig(25.1,top,78.3,-.28,1), {K,M,TU}=B
  // 1 front steering hover pad + 2 wide-set rear stability pads at low kid-safe hover height (pad bottom ~0.07 m above plinth)
  hoverPad(B,.44,0,.16,PK,CY,.62)
+ K('band',.44,.175,0,.27,.27,.18,LIME,true,PI/2)
  K('post',.44,.012,0,.28,.012,.28,CY,true);K('band',.44,.014,0,.35,.35,.18,CY,true,PI/2)
  for(const sx of [-1,1]){
   hoverPad(B,-.36,sx*.46,.16,PK,CY,.68)
+  K('band',-.36,.175,sx*.46,.295,.295,.18,LIME,true,PI/2)
   K('post',-.36,.012,sx*.46,.31,.012,.31,CY,true);K('band',-.36,.014,sx*.46,.38,.38,.18,CY,true,PI/2)
   // sturdy suspension links connecting every hover pad solidly into the low delta chassis
   M([.44,.22,sx*.07],[.34,.42,sx*.07],.028,GUN)
   M([-.36,.22,sx*.46],[-.20,.28,sx*.16],.034,GUN)
   M([-.36,.22,sx*.46],[-.44,.28,sx*.18],.028,GUN)
-  // wide rear pod fenders & low step-in kid floorboards
+  // wide rear pod fenders, layered glowing aero fairing cheek facets & low step-in kid floorboards
   K('round',-.36,.35,sx*.46,.28,.085,.25,LIME)
   K('box',-.36,.39,sx*.46,.32,.022,.08,CY)
-  K('box',.06,.26,sx*.28,.46,.045,.20,'#252134')                             // wide kid footwell
+  K('saw',.36,.40,sx*.22,.36,.11,.06,LIME,false,sx*.22,0,-.12)                // sculpted layered lime fairing cheek
+  K('box',.22,.36,sx*.255,.30,.055,.04,PK,false,0,sx*-.14,-.08)               // hot-pink angled side intake scoop
+  K('box',.34,.36,sx*.265,.06,.042,.045,CY,true,0,sx*-.14,-.08)               // glowing cyan intake gill
+  K('box',.06,.26,sx*.28,.46,.045,.20,'#252134')                              // wide kid footwell
   for(let i=0;i<3;i++)K('box',-.06+i*.12,.288,sx*.28,.04,.014,.15,LIME)
  }
- // Compact stubby delta chassis pan & rounded kid-friendly nose cowl
+ // Compact stubby delta chassis pan & rounded kid-friendly nose cowl with recessed headlamp bezels
  K('box',-.02,.27,0,.86,.08,.42,'#221e30')
  K('round',.36,.39,0,.34,.14,.28,LIME)
  K('round',.54,.36,0,.20,.10,.22,CY)
- K('seed',.66,.39,.12,.052,.052,.052,'#fffbd0',true);K('seed',.66,.39,-.12,.052,.052,.052,'#fffbd0',true)
- for(const sx of [-1,1])K('box',.04,.32,sx*.22,.64,.06,.03,PK,true)
+ K('box',.44,.47,0,.34,.024,.065,CY,true,0,0,-.22)                            // glowing cyan nose spine ridge
+ for(const sx of [-1,1]){
+  K('post',.63,.39,sx*.12,.062,.042,.062,'#1b1826',false,0,0,PI/2)            // dark sculpted headlamp bezel
+  K('seed',.66,.39,sx*.12,.050,.050,.048,'#fffbd0',true)
+  K('box',.04,.32,sx*.22,.64,.06,.03,PK,true)
+ }
  // Wide protective padded bumper ring (delta-egg loop) bolted to the chassis by 6 radial struts
  const ring=[]
  for(let i=0;i<=24;i++){
@@ -921,18 +1310,23 @@ function turboShift(g){
   ring.push([cx*.74-.02,.22,sz*w])
  }
  TU(ring,.078,PADGR,false,true)
+ // Playful metallic & glowing anodized bumper rivets around the padded perimeter ring
+ for(let i=0;i<12;i++){
+  const t=(i+.5)*2*PI/12, cx=cos(t), sz=sin(t), w=cx<0?.70:.48+(1-cx)*.20
+  K('seed',cx*.76-.02,.245,sz*(w+.03),.024,.024,.024,i%3===0?LIME:i%3===1?CY:STEEL,i%3!==2)
+ }
  for(const [bx,bz,ix,iz] of [[.70,0,.46,0],[-.72,0,-.42,0],[.36,.52,.22,.22],[.36,-.52,.22,-.22],[-.36,.68,-.36,.44],[-.36,-.68,-.36,-.44]]){
   M([ix,.25,iz],[bx,.22,bz],.026,GUN)
  }
  for(const [bx,bz] of [[.66,.26],[.66,-.26],[-.32,.69],[-.32,-.69],[-.68,.32],[-.68,-.32]]){
-  K('seed',bx,.22,bz,.092,.088,.092,PK)                                      // soft padded corner bumper cushions
+  K('seed',bx,.22,bz,.092,.088,.092,PK)                                       // soft padded corner bumper cushions
  }
  // Low, wide, kid-ergonomic bucket seat (y_local = 0.37 => y_world = 0.65 m) with curved backrest & wrap-around grab bar
- K('round',-.18,.37,0,.26,.08,.26,CY)                                        // wide comfortable bucket cushion
- for(const sx of [-1,1])K('round',-.20,.44,sx*.23,.22,.075,.065,LIME)        // hugging side hip bolsters
- K('box',-.42,.57,0,.08,.34,.44,CY,false,0,0,.24)                            // contoured reclined kid backrest
- K('box',-.38,.57,0,.05,.25,.32,LIME,false,0,0,.24)                          // soft inner backrest pad
- K('round',-.47,.73,0,.085,.065,.22,PADGR)                                   // padded headrest bolster
+ K('round',-.18,.37,0,.26,.08,.26,CY)                                         // wide comfortable bucket cushion
+ for(const sx of [-1,1])K('round',-.20,.44,sx*.23,.22,.075,.065,LIME)         // hugging side hip bolsters
+ K('box',-.42,.57,0,.08,.34,.44,CY,false,0,0,.24)                             // contoured reclined kid backrest
+ K('box',-.38,.57,0,.05,.25,.32,LIME,false,0,0,.24)                           // soft inner backrest pad
+ K('round',-.47,.73,0,.085,.065,.22,PADGR)                                    // padded headrest bolster
  // Wrap-around safety/parent grab bar behind and around the backrest
  TU([[-.28,.46,-.26],[-.45,.76,-.24],[-.51,.84,0],[-.45,.76,.24],[-.28,.46,.26]],.028,PK,false,true)
  for(const sx of [-1,1])M([-.49,.82,sx*.14],[-.50,.32,sx*.18],.022,GUN)
@@ -944,24 +1338,31 @@ function turboShift(g){
  // Lower swept-back handlebar / steering yoke at child reach (y_local = 0.68 => y_world = 0.96 m!)
  M([.36,.39,0],[.24,.67,0],.036,GUN)
  K('round',.27,.68,0,.085,.048,.13,'#1a1726');K('box',.24,.71,0,.03,.02,.10,LIME,true)
+ for(const sz of [-.035,.035])K('seed',.26,.71,sz,.014,.014,.014,sz>0?CY:PK,true) // playful dash boost LEDs
  TU([[.08,.70,-.32],[.18,.70,-.21],[.24,.67,0],[.18,.70,.21],[.08,.70,.32]],.026,GUN,false,true)
  for(const sx of [-1,1]){
-  K('round',.07,.70,sx*.33,.075,.046,.046,PK,false,0,sx*.5,0)                // chunky soft child grips
+  K('round',.07,.70,sx*.33,.075,.046,.046,PK,false,0,sx*.5,0)                 // chunky soft child grips
   K('seed',.02,.70,sx*.37,.04,.04,.04,LIME)
-  // compact swept tail fins & short lit speed streaks (staying cleanly inside the r = 1.18 plinth)
+  // Layered sculpted speed fins & glowing aero wing blades (staying cleanly inside the r = 1.18 plinth)
+  K('tri',-.68,.46,sx*.22,.36,.18,.032,PK,false,sx*.35,0,PI/2.1)
+  K('tri',-.62,.52,sx*.16,.28,.14,.026,LIME,false,sx*.28,0,PI/2.15)
   K('box',-.64,.42,sx*.28,.34,.035,.12,sx>0?CY:LIME,false,0,sx*-.32,sx*.10)
   K('box',-.84,.36,sx*.16,.36,.028,.045,PK,true)
  }
  for(let i=0;i<3;i++)K('box',-.92,.32+i*.08,(i-1)*.20,.30,.026,.04,i%2?CY:PK,true)
- // header: black board with the logo, the speed badge above it
+ // header: black board with the logo, the speed badge above it (logoTurboShift preserved 100%!)
  const bd=rig(25.1,0,80.4,0,1)
  bd.K('box',0,2.2,0,2.9,1.2,.08,'#08070c')
  for(const sx of [-1,1])bd.K('post',sx*1.35,1.1,0,.06,2.2,.06,GUN)
  bd.PL(g,'turboshift',1024,380,logoTurboShift,0,2.2,-.05,2.8,1.04,-PI/2)
- // the speed badge (#27): round, lime-ringed, three magenta chevrons
+ // the speed badge (#27): faceted chunky lime octagonal bezel framing the three glowing chevrons
  const bg=rig(25.1,0,80.3,0,1)
  const BY=3.45
  bg.K('post',0,BY,0,.62,.06,.62,'#08070c',false,PI/2);bg.K('post',0,BY,-.02,.68,.04,.68,LIME,false,PI/2)
+ for(let i=0;i<8;i++){
+  const a=i*PI/4+PI/8
+  bg.K('box',cos(a)*.65,BY+sin(a)*.65,-.03,.12,.56,.09,i%2?'#c6f020':LIME,false,0,0,a)
+ }
  bg.K('post',0,BY,-.045,.54,.03,.54,'#08070c',false,PI/2)
  for(let i=0;i<3;i++)for(const sy of [-1,1])bg.K('box',-.24+i*.21,BY+sy*.11,-.065,.26,.06,.03,i%2?PK:CY,true,0,0,-sy*.5)
  for(const sx of [-.5,.5])bg.M([sx,2.8,0],[sx*.6,BY-.3,0],.03,GUN)

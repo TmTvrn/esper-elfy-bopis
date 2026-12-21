@@ -75,6 +75,73 @@ function turn(b,F,profile,n=12){
    b.quad(p(a,i),p(a,i+1),p(c,i+1),p(c,i),c[2],k*.79,k,k*1.16,k)
  }
 }
+// Flat painted floor contact shadow (zero height / zero barrier, sits below queue pads).
+function shadow(b,x,z,w,d,skirt=.11){
+ const y=Y+.002,hw=w/2,hd=d/2,ow=hw+skirt,od=hd+skirt
+ const ic='#180e2c',oc='#2e1c4c'
+ const a=[x-hw,y,z-hd],c=[x+hw,y,z-hd],e=[x+hw,y,z+hd],g=[x-hw,y,z+hd]
+ const A=[x-ow,y,z-od],C=[x+ow,y,z-od],E=[x+ow,y,z+od],G=[x-ow,y,z+od]
+ b.quad(a,c,e,g,ic,.95,.95,.95,.95)
+ b.quad(A,C,c,a,oc,.85,.85,.55,.55);b.quad(C,E,e,c,oc,.85,.85,.55,.55)
+ b.quad(E,G,g,e,oc,.85,.85,.55,.55);b.quad(G,A,a,g,oc,.85,.85,.55,.55)
+}
+// Faceted translucent gacha dome/globe shell in the shared glass batch + crisp specular glints.
+function gachaGlobe(glass,b,cx,cy,cz,r,n=10,stacks=5){
+ const pt=(j,i)=>{
+   const ph=PI*(j/stacks-.5),t=i*TAU/n
+   return [cx+r*cos(ph)*cos(t),cy+r*sin(ph),cz+r*cos(ph)*sin(t)]
+ }
+ const hues=['#e8d4ff','#a6eeff','#fff0d4','#c8b6ff','#b4f8ec']
+ for(let j=0;j<stacks;j++)for(let i=0;i<n;i++){
+   const p0=pt(j,i),p1=pt(j,i+1),p2=pt(j+1,i+1),p3=pt(j+1,i)
+   glass.quad(p0,p1,p2,p3,hues[(i+j)%5],.78,1,.92,1.15)
+ }
+ // Two slim west-facing specular glint ribbons so each dome reads as glossy acrylic.
+ for(const [ang,w,col] of [[PI+.42,.08,'#ffffff'],[PI-.55,.055,'#d4f8ff']]){
+   for(let j=1;j<stacks-1;j++){
+     const p=(k,da)=>{const ph=PI*(k/stacks-.5),a=ang+da;return [cx+(r+.004)*cos(ph)*cos(a),cy+(r+.004)*sin(ph),cz+(r+.004)*cos(ph)*sin(a)]}
+     b.quad(p(j,-w),p(j,w),p(j+1,w),p(j+1,-w),col,1,1,.95,.95)
+   }
+ }
+}
+// Translucent glass candy/capsule jar filled with colorful spheres and a fluted brass lid.
+function candyJar(b,glass,x,y,z,r,h,pal,seed,rx=r){
+ const {put}=ctx
+ const jar=(t,a,c)=>[x+a*(rx/r),y+t,z+c]
+ // Brass base ring and fluted cap in solid metal batch; jar barrel in shared glass batch.
+ turn(b,jar,[[0,r*.88],[.03,r,teal],[.055,r*1.02,GOLD]],9)
+ turn(b,jar,[[h*.78,r*.82,teal],[h*.84,r*.98,GOLD],[h*.98,r*.98,amber],[h,0,shine]],9)
+ turn(glass,jar,[[.04,r*.99],[h*.8,r*.99,'#d4f4ff']],10)
+ for(let j=0;j<10;j++){
+   const a=j*2.35+seed,rr=r*(j%3===0?.18:.52),yy=y+h*(.18+Math.floor(j/3)*.175)
+   put('stone',x+cos(a)*rr*(rx/r),yy,z+sin(a)*rr,rx*.35,r*.34,r*.35,pal[(j+seed)%pal.length],0,a,0,true)
+ }
+ // Specular vertical glass glint facing west/south.
+ b.quad([x-rx*.72,y+.07,z-r*.68],[x-rx*.58,y+.07,z-r*.78],[x-rx*.58,y+h*.76,z-r*.78],[x-rx*.72,y+h*.76,z-r*.68],'#ffffff',1,1,.92,.92)
+}
+// Wrapped star-ribbon gift box (used inside pneumatic tubes & at checkout bag wells).
+function giftBox(b,F,w,h,d,col,rib=GOLD){
+ const hw=w/2,hh=h/2,hd=d/2
+ const c=(sx,sy,sz)=>F(sx*hw,sy*hh,sz*hd)
+ b.quad(c(-1,-1,1),c(1,-1,1),c(1,1,1),c(-1,1,1),col,1.05,1.15,1.25,1.1)
+ b.quad(c(1,-1,-1),c(-1,-1,-1),c(-1,1,-1),c(1,1,-1),col,.62,.68,.85,.8)
+ b.quad(c(-1,-1,-1),c(-1,-1,1),c(-1,1,1),c(-1,1,-1),col,.74,.86,1,.88)
+ b.quad(c(1,-1,1),c(1,-1,-1),c(1,1,-1),c(1,1,1),col,.88,.76,.95,1.08)
+ b.quad(c(-1,1,1),c(1,1,1),c(1,1,-1),c(-1,1,-1),col,1.15,1.25,1.1,1.05)
+ // Cross-ribbons on all sides + star emblem + twin bow loops on top.
+ const rw=w*.17,rd=d*.17
+ for(const s of [-1,1]){
+   b.quad(F(-rw,-hh,s*(hd+.004)),F(rw,-hh,s*(hd+.004)),F(rw,hh,s*(hd+.004)),F(-rw,hh,s*(hd+.004)),rib,1,1.15,1.25,1.1)
+   b.quad(F(s*(hw+.004),-hh,-rd),F(s*(hw+.004),-hh,rd),F(s*(hw+.004),hh,rd),F(s*(hw+.004),hh,-rd),rib,.9,1,1.15,1.05)
+ }
+ b.quad(F(-rw,hh+.004,-hd),F(rw,hh+.004,-hd),F(rw,hh+.004,hd),F(-rw,hh+.004,hd),shine)
+ b.quad(F(-hw,hh+.004,-rd),F(hw,hh+.004,-rd),F(hw,hh+.004,rd),F(-hw,hh+.004,rd),shine)
+ for(const s of [-1,1]){
+   b.tri(F(0,hh+.006,0),F(s*w*.34,hh+h*.34,rd*.8),F(s*w*.34,hh+h*.34,-rd*.8),shine,1.2,1,.85)
+   b.tri(F(0,hh+.006,0),F(s*w*.34,hh+h*.34,-rd*.8),F(s*w*.2,hh+.01,0),amber,.85,1,1.1)
+ }
+ compass(b,(u,v,t)=>F(u,v,hd+.007+t),w*.28,h*.28,.014)
+}
 
 function dispatch(b,glass){
  const {box,beam,put,sign}=ctx
@@ -94,6 +161,9 @@ function dispatch(b,glass){
    [3.88,1.22,amber],[3.88,1.17,shine],[3.96,1.14,bronze],[3.96,.87,deep],
    [3.91,.84,teal],[3.9,.78,amber],[3.88,.59,deep],[3.8,.54,teal],[3.77,.45,GOLD],
    [3.76,.41,bronze],[3.76,0,deep]],32)
+ // Warm cove glow rings recessed into the sorting drum underside.
+ put('band',X,3.885,Z,1.2,1.2,.4,shine,PI/2,0,0,true)
+ put('band',X,3.905,Z,.81,.81,.35,'#ffcf6b',PI/2,0,0,true)
  for(let i=0;i<16;i++){
    const a=TAU*i/16+.24,at=(r,y)=>hub(y,r*cos(a),r*sin(a))
    box(...at(.99,3.946),.33,.068,.09,i%2?amber:teal,0,a)
@@ -128,13 +198,14 @@ function dispatch(b,glass){
      b.tri(p(i,.13,.092),p(i+1,.13,.092),at(0,0,s*.092),deep)
    }
    sign('S T A R   P O S T',...at(0,0,s*.095),2.075,.402,deep,yaw+(s<0?PI:0),CREAM)
+   for(const e of [-1,1])put('stone',...at(e*1.12,0,s*.096),.03,.03,.02,shine,0,yaw,0,true)
  }
  wings(b,(u,v,d)=>at(u,v+.26,d+.1),.03,.255,.045)
  compass(b,(u,v,d)=>at(u,v+.262,d+.125),.139,.16,.045)
 
  // Continuous polygon glazing with two fine reflection lines. Each coupling
  // follows the local tangent so the gaskets also meet cleanly at the elbows.
- function conduit(points,r,n,collars,mail){
+ function conduit(points,r,n,collars,mail,gifts=[]){
    const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
    const frames=curve.computeFrenetFrames(n,false)
    const frame=i=>{
@@ -162,9 +233,13 @@ function dispatch(b,glass){
      turn(b,f,[[-.019,r*.56],[.019,r*.56,GOLD]],8)
      compass(b,(u,y,d)=>parcel(u,y,r*.55+d),r*.49,r*.47,.028)
    }
+   for(const [i,c] of gifts){
+     const o=curve.getPointAt(i/n)
+     giftBox(b,face(o.x,o.y,o.z,yaw),r*1.12,r*.96,r*.88,c,GOLD)
+   }
  }
- conduit([[X,4.12,Z],[-19.42,4.09,9],[-19.37,4.2,10.21],[-19.38,4.05,11.36],[-19.12,3.94,11.98],[-18.43,3.84,12.12],[-15.4,3.8,12.06],[-13.45,3.6,11.9],[-11.44,3.54,11.71],[-10.83,3.83,11.6],[-10.78,4.6,11.6]],.224,48,[6,12,16,23,30,37,45],[[9,'#ff329f'],[14,'#1dcdda'],[20,'#ac45fb'],[27,'#ff5499'],[34,'#52fab5'],[41,'#ff8267']])
- conduit([[X,4.12,Z],[-20.28,4.07,6.1],[-20.39,4.02,5.1],[-20.68,4.15,4.49],[-20.82,4.6,4.36]],.246,20,[8,16],[[12,'#cb36ed']])
+ conduit([[X,4.12,Z],[-19.42,4.09,9],[-19.37,4.2,10.21],[-19.38,4.05,11.36],[-19.12,3.94,11.98],[-18.43,3.84,12.12],[-15.4,3.8,12.06],[-13.45,3.6,11.9],[-11.44,3.54,11.71],[-10.83,3.83,11.6],[-10.78,4.6,11.6]],.224,48,[6,12,16,23,30,37,45],[[9,'#ff329f'],[14,'#1dcdda'],[20,'#ac45fb'],[27,'#ff5499'],[34,'#52fab5'],[41,'#ff8267']],[[11,'#ff4fa0']])
+ conduit([[X,4.12,Z],[-20.28,4.07,6.1],[-20.39,4.02,5.1],[-20.68,4.15,4.49],[-20.82,4.6,4.36]],.246,20,[8,16],[],[[11,'#9d32e8']])
  conduit([[-20.37,4.02,5.15],[-20.23,3.59,5.1],[-20.08,3.28,4.72],[-20.08,3.05,4.25],[-20.08,2.91,3.78],[-20.41,2.65,3.38],[-20.45,1.64,3.34]],.155,22,[3,11,16,22],[[7,'#ffac32'],[19,'#1ad5dc']])
 }
 
@@ -193,26 +268,43 @@ function pack(b,prints,F,id,w,h,depth){
  const u=id%3/3,v=id<3?.5:0,a=u+2/288,c=u+94/288,d=v+2/288,e=v+142/288
  prints.uv.push(a,d,c,d,c,e,a,d,c,e,a,e)
 }
-function spindle(b,prints){
+function spindle(b,glass,prints){
  const {box,put}=ctx
- // On the south face of the existing Spindle screen, well above the bench.
+ // On the south face of the existing Spindle screen, well above the bench (bench ends at z 13.62).
  // The little lit header projects under the original court lettering.
+ shadow(b,-15.5,13.84,4.94,.32,.07)
+ // Faceted plum-purple lower plinth with stepped brass toe-kick (z 13.70..13.98, behind the bench).
+ box(-15.5,.375,13.88,4.86,.59,.22,PLUM)
+ box(-15.5,.115,13.84,4.9,.07,.28,deep)
+ box(-15.5,.16,13.73,4.9,.03,.04,GOLD,0,0,0,true)
+ box(-15.5,.645,13.74,4.9,.03,.04,amber)
+ for(let k=0;k<6;k++){
+   const x0=-17.86+k*.787,x1=x0+.76,xm=(x0+x1)/2
+   b.quad([x0,.18,13.76],[x1,.18,13.76],[x1,.62,13.76],[x0,.62,13.76],'#5c2c85',.72,.82,1.08,.96)
+   b.tri([x0,.18,13.76],[xm,.4,13.715],[x1,.18,13.76],'#6e349e',.8,1.15,.85)
+   b.tri([x0,.62,13.76],[x1,.62,13.76],[xm,.4,13.715],'#8b46bd',1.15,1.05,.92)
+   b.tri([x0,.18,13.76],[x0,.62,13.76],[xm,.4,13.715],'#47206b',.7,.95,1.05)
+   b.tri([x1,.62,13.76],[x1,.18,13.76],[xm,.4,13.715],'#55287c',.95,.75,1.1)
+ }
  box(-15.5,1.792,13.97,4.86,2.336,.07,deep)
- for(const x of [-17.91,-13.09])box(x,1.81,13.861,.15,2.44,.28,teal)
+ for(const x of [-17.91,-13.09]){
+   box(x,1.81,13.861,.15,2.44,.28,teal)
+   box(x,1.81,13.715,.035,2.44,.025,amber)
+   for(const y of [.22,1.1,2.0,2.92])put('stone',x,y,13.705,.022,.022,.02,shine,0,0,0,true)
+ }
  for(let row=0;row<3;row++){
    const y=.714+row*.73
    box(-15.5,y,13.832,4.69,.104,.324,row===0?amber:PLUM)
    box(-15.5,y+.04,13.666,4.69,.017,.012,shine,0,0,0,true)
    box(-15.5,y+.682,13.786,4.47,.029,.075,'#ffe2a0',0,0,0,true)
+   const divs=[[4],[4,8],[6]][row]
+   for(const d of divs)box(-17.728+d*.446,y+.35,13.82,.022,.58,.24,bronze)
    const goods=[[4,4,4,4,5,5,5,5,5,5],[0,0,0,0,1,1,1,1,2,2],[3,3,3,3,3,3,1,1,0,0]][row]
    goods.forEach((id,i)=>{
      const x=-17.505+i*.446
      if(row===2&&i>=6){
-       // Filled jewel jars under fluted caps, with a narrow glass glint.
-       const jar=(t,a,c)=>[x+a,y+.05+t,13.816+c]
-       turn(b,jar,[[0,.117],[.035,.136,teal],[.361,.136,'#293360'],[.395,.104,teal],[.42,.13,GOLD],[.49,.13,amber],[.49,0,shine]],9)
-       for(let j=0;j<9;j++)put('stone',x+(j%3-1)*.07,y+.149+Math.floor(j/3)*.098,13.7,.052,.054,.049,CAP[i%6][j%3],0,j,0,true)
-       box(x-.072,y+.265,13.646,.015,.276,.008,'#f7dfff',0,0,.06,true)
+       // Translucent glass jewel jars packed with bright candy spheres under fluted brass caps.
+       candyJar(b,glass,x,y+.052,13.816,.136,.49,CAP[i%6],i*3)
      }else pack(b,prints,face(x,y+.057,13.692,0),id,.408,.614-(id===4?.073:0),.21)
      if(i%2===0){
        box(x+.224,y,13.65,.319,.087,.019,CREAM,0,0,0,true)
@@ -221,8 +313,12 @@ function spindle(b,prints){
      }
    })
  }
+ // Sculpted teal-and-brass upper canopy & celestial valance (stays below the y 4.067 Spindle clearing sign).
  box(-15.5,2.982,13.846,4.93,.199,.365,teal)
  box(-15.5,3.092,13.846,4.93,.026,.354,GOLD,0,0,0,true)
+ box(-15.5,3.21,13.86,4.66,.21,.22,deep)
+ box(-15.5,3.32,13.84,4.78,.038,.27,amber)
+ for(const x of [-17.42,-13.58])compass(b,face(x,3.21,13.74,0),.12,.12,.02)
  for(const s of [-1,1])box(-14+1.615*s,4.067,15,.042,.727,.05,GOLD)
  for(const s of [-1,1])box(-14,4.067+.349*s,15,3.25,.047,.05,GOLD)
 }
@@ -238,6 +334,7 @@ function postmaster(b){
  put('flute',...F(0,.213),.207,.334,.207,uniform,PI)
  oval(0,.394,0,.225,.08,.177,teal)
  oval(0,.657,0,.268,.241,.228,aqua)
+ for(const y of [.21,.29,.36])put('stone',...F(0,y,.215),.016,.016,.016,shine,0,yaw,0,true)
  for(const s of [-1,1]){
    // A folded gradient runs out from the cheek along each rib.
    const edges=[[.47,.56],[.46,.639],[.499,.737],[.533,.864],[.518,.956]]
@@ -250,6 +347,7 @@ function postmaster(b){
    oval(s*.102,.703,.234,.016,.021,.012,CREAM,true)
    oval(s*.16,.59,.175,.043,.018,.018,'#ff8999',true)
    b.tri(F(s*.127,.447,.154),F(s*.196,.39,.153),F(0,.223,.217),GOLD)
+   put('stone',...F(s*.14,.405,.175),.014,.014,.014,shine,0,yaw,0,true)
    const shoulder=F(s*.178,.366,.052),elbow=F(s*.251,.247,.102),hand=F(s*.206-.11,.295,.28)
    beam(shoulder,elbow,.078,uniform)
    beam(elbow,hand,.066,uniform)
@@ -268,11 +366,17 @@ function postmaster(b){
  box(...pkg(0,0),.27,.239,.354,'#bd37da')
  box(...pkg(0,0),.277,.249,.048,GOLD)
  box(...pkg(0,0),.279,.042,.363,amber)
+ for(const s of [-1,1]){
+   b.tri(pkg(0,.122,0),pkg(s*.09,.195,.03),pkg(s*.09,.195,-.03),shine,1.2,1,.85)
+   b.tri(pkg(0,.122,0),pkg(s*.09,.195,-.03),pkg(s*.045,.126,0),amber,.85,1,1.1)
+ }
  compass(b,(u,y,d)=>pkg(u,y,d+.145),.088,.095,.018)
 }
 
-function lane(b,prints,x0,i){
+function lane(b,glass,prints,x0,i){
  const {box,put,beam}=ctx,x=x0+.35,px=x0+1.475
+ // Painted floor contact shadow under each checkout counter pod (flat inlay, zero barrier).
+ shadow(b,x,4.5,.74,3.04,.08)
  // Inset stripes end short of the existing JOIN arrows.
  for(const s of [-1,1]){
    for(const [off,w] of [[.57,.023],[.63,.04]])box(px+s*off,.117,8.064,w,.003,4.045,'#dd893a')
@@ -291,6 +395,11 @@ function lane(b,prints,x0,i){
      b.quad(a[k],a[t],d[t],d[k],edge[j][3],k%2?.56:.84,.72,k%2?.94:1.28,1)
    }
  }
+ // End-panel brass bump-guards & corner rivets on north and south faces of each counter pod.
+ for(const t of [-1,1]){
+   box(x,.208,4.5+t*1.516,.48,.045,.018,bronze)
+   for(const s of [-1,1])put('stone',x+s*.24,.208,4.5+t*1.52,.02,.024,.018,GOLD,0,0,0,true)
+ }
  for(const s of [-1,1]){
    const fx=x+s*.333,dir=s<0?W:PI/2
    box(fx,.678,4.5,.01,.596,2.649,'#371932',0,0,0,true)
@@ -298,23 +407,69 @@ function lane(b,prints,x0,i){
    for(const t of [-1,1]){
      box(x+s*.351,.677,4.5+t*1.362,.014,.604,.145,'#fb704e')
      put('stone',x+s*.362,.208,4.5+t*1.303,.018,.027,.027,GOLD,0,0,0,true)
+     put('stone',x+s*.362,.208,4.5+t*.58,.015,.022,.022,GOLD,0,0,0,true)
    }
    for(let j=0;j<5;j++){
      const z=4.5+(2-j)*.509,id=[3,0,1,4,5][(j+i+4)%5]
-     pack(b,prints,face(fx+s*.017,.453,z,dir),id,.449,id===4?.425:.47,.012)
+     // Lane 8 foreground-left slot & alternate non-hero slots show a translucent glass candy jar; all other slots carry Midnight Mail packs.
+     if(s<0&&j===0&&i!==6&&(i===7||i%2===1)){
+       candyJar(b,glass,fx-.01,.453,z,.128,.415,CAP[(i+j)%6],i*5+j,.026)
+     }else{
+       pack(b,prints,face(fx+s*.017,.453,z,dir),id,.449,id===4?.425:.47,.012)
+     }
      box(fx+s*.01,.955,z,.022,.015,.149,'#fff7a0',0,0,0,true)
+     // Crisp brass price-rail tick & tiny hanging blind-box charm accent on alternating slots.
+     if(j<4)box(fx+s*.02,.435,z-.255,.016,.042,.016,GOLD)
+     if((i+j)%3===1)put('stone',fx+s*.026,.905,z+.17,.022,.028,.022,CAP[(i+j)%6][j%4],0,0,0,true)
    }
  }
+ // Tactile conveyor brass trim rails, glowing scanner pad bezel, crimson upright scanner, and POS visor hood.
  for(const s of [-1,1]){
-   // Preserve both original seven-segment faces and frame the pole beacon.
+   box(x+s*.282,1.205,4.5,.028,.031,2.856,bronze)
+   box(x+s*.282,1.224,4.5,.016,.009,2.82,shine,0,0,0,true)
+   for(const tz of [3.12,4.35,5.15,5.88])put('stone',x+s*.282,1.228,tz,.018,.014,.018,GOLD,0,0,0,true)
+   // Glowing scanner pad brass/navy collar & status corner LEDs around z 4.961.
+   box(x+s*.198,1.218,4.961,.026,.024,.43,deep)
+   box(x+s*.198,1.232,4.961,.014,.008,.41,amber)
+   for(const tz of [4.76,5.16])put('stone',x+s*.198,1.238,tz,.014,.01,.014,'#6ef8e2',0,0,0,true)
+ }
+ // Crimson upright barcode scanner beside the receipt slot (matches lane 7 & 8 red scanner silhouette).
+ box(x+.135,1.275,4.765,.115,.135,.095,'#b81e3b')
+ box(x+.135,1.345,4.765,.122,.028,.102,'#e63452')
+ box(x+.135,1.305,4.815,.085,.048,.012,'#ff829c',0,0,0,true)
+ // POS monitor beveled navy-and-brass visor hood (keeps both cyan screens 100% clear).
+ box(x,1.824,4.5,.555,.046,.165,deep)
+ box(x,1.85,4.5,.568,.018,.155,amber)
+ put('stone',x-.22,1.855,4.5,.016,.016,.016,'#43e963',0,0,0,true)
+
+ // Celestial brass-and-navy lane header frame, fluted mast collars, and glowing star-orb finial.
+ // Preserves BOTH original seven-segment faces (|dx|<=.29, |dy|<=.28, z=5.456±.077) completely clear.
+ for(const s of [-1,1]){
    wings(b,face(x,2.53,5.456+s*.072,s<0?0:PI),.328,.257,.128)
    box(x+s*.318,2.53,5.456,.033,.557,.178,amber)
-   box(x+s*.282,1.205,4.5,.028,.031,2.856,bronze)
+   box(x+s*.336,2.53,5.456,.016,.58,.15,shine,0,0,0,true)
+   box(x,2.53+s*.332,5.456,.71,.048,.195,deep)
+   box(x,2.53+s*.352,5.456,.735,.022,.182,amber)
+   for(const t of [-1,1])put('stone',x+t*.338,2.53+s*.325,5.456,.024,.024,.095,shine,0,0,0,true)
  }
- put('post',x,2.868,5.456,.112,.048,.112,bronze)
- put('post',x,2.941,5.456,.094,.116,.094,'#43e963',0,0,0,true)
- put('dome',x,2.996,5.456,.095,.054,.095,'#bcff75',0,0,0,true)
+ // Fluted mast pedestal, mid-ring collar, and flared capital socket cradling the sign.
  put('post',x,1.249,5.456,.104,.085,.104,GOLD)
+ put('flute',x,1.335,5.456,.085,.095,.085,deep)
+ put('post',x,1.78,5.456,.068,.038,.068,amber)
+ put('flute',x,2.165,5.456,.088,.085,.088,deep,PI)
+ put('post',x,2.21,5.456,.106,.028,.106,GOLD)
+ // Glowing emerald star-orb lane beacon finial caged by 4 brass ribs + golden star apex.
+ put('post',x,2.872,5.456,.116,.048,.116,bronze)
+ put('post',x,2.902,5.456,.108,.018,.108,GOLD)
+ put('post',x,2.96,5.456,.088,.11,.088,'#43e963',0,0,0,true)
+ put('dome',x,3.012,5.456,.089,.055,.089,'#bcff75',0,0,0,true)
+ put('band',x,3.025,5.456,.092,.092,.35,GOLD,PI/2,0,0,true)
+ for(let r=0;r<4;r++){
+   const a=r*PI/2+PI/4
+   beam([x+cos(a)*.095,2.895,5.456+sin(a)*.095],[x+cos(a)*.082,3.035,5.456+sin(a)*.082],.012,amber)
+ }
+ put('spire',x,3.095,5.456,.045,.075,.045,shine,0,0,0,true)
+
  // A curled ticket with separate printed fines, feeding out beside the screen.
  if(i%3===0){
    const paper=[[4.53,1.369],[4.632,1.451],[4.694,1.443],[4.731,1.399],[4.783,1.259],[4.848,1.232],[4.912,1.244]]
@@ -322,8 +477,10 @@ function lane(b,prints,x0,i){
    for(let j=1;j<paper.length;j++)b.quad(p(j-1,-1),p(j-1,1),p(j,1),p(j,-1),CREAM,.83,.91,1,1)
    for(let j=0;j<4;j++)box(x-.15,1.384-j*.023,4.742+j*.009,.093,.009,.004,'#a1604c')
  }
+ // Bag-well props (strictly inside counter footprint x±.26, z=3.15..4.10, zero aisle overhang).
  if(i===6){
    box(x,1.414,3.34,.409,.389,.441,deep)
+   box(x,1.414,3.34,.416,.045,.448,amber)
    put('post',x,1.635,3.34,.207,.063,.207,GOLD)
    compass(b,face(x-.206,1.434,3.34,W),.12,.126,.018)
  }
@@ -341,7 +498,41 @@ function lane(b,prints,x0,i){
        prev=q
      }
    }
+   // Pastel tissue paper peek tucked inside the shopping bag.
+   b.tri(F(-.12,.41,0),F(.04,.52,.03),F(.11,.41,-.02),CAP[i%6][0],1.1,1.2,1)
+   b.tri(F(-.08,.41,-.02),F(-.04,.50,.04),F(.13,.41,.02),CAP[i%6][2],1,1.15,1.05)
    compass(b,(u,v,d)=>F(u,.192+v,.14-v*.096+d),.107,.134,.018)
+ }else if(i%3===1){
+   // Colorful reusable Esper Elfy shopping tote + compact woven basket at the bag well.
+   const tc=['#16b5a8','#ff627e','#7b4ae2','#f7a828'][i%4]
+   const F=face(x,1.228,3.66,W)
+   const p=(s,t,y)=>F(s*(.195-y*.02),y*.34,t*(.145-y*.02))
+   for(const s of [-1,1]){
+     b.quad(p(-1,s,0),p(1,s,0),p(1,s,1),p(-1,s,1),tc,.76,.9,1.18,1.04)
+     b.quad(p(s,-1,0),p(s,1,0),p(s,1,1),p(s,-1,1),tc,.64,.78,.98,.85)
+     let prev
+     for(let j=0;j<6;j++){
+       const q=F(.085*cos(j*PI/5),.335+.12*sin(j*PI/5),s*.075)
+       if(prev)beam(prev,q,.011,CREAM)
+       prev=q
+     }
+   }
+   compass(b,(u,v,d)=>F(u,.165+v,.138-v*.05+d),.085,.095,.014)
+   // Compact stacked woven basket on the south end of the bag well (including Lane 8!).
+   const bx=x,bz=3.26,by=1.228
+   box(bx,by+.09,bz,.34,.18,.26,i===7?'#ff6b7c':'#1a9c9a')
+   box(bx,by+.185,bz,.36,.024,.28,CREAM)
+   box(bx,by+.09,bz,.35,.03,.27,GOLD)
+   for(const s of [-1,1])beam([bx+s*.13,by+.195,bz-.11],[bx+s*.13,by+.195,bz+.11],.012,amber)
+ }else{
+   // Pair of colorful reusable baskets holding a tiny wrapped blind-box purchase.
+   const bc=['#8e4ce8','#1db8a6','#ff6482','#ff9e36'][i%4]
+   const bx=x,bz=3.52,by=1.228
+   box(bx,by+.095,bz,.36,.19,.32,bc)
+   box(bx,by+.195,bz,.385,.026,.345,shine)
+   box(bx,by+.095,bz,.37,.035,.33,deep)
+   for(const s of [-1,1])beam([bx+s*.14,by+.21,bz-.13],[bx+s*.14,by+.21,bz+.13],.012,GOLD)
+   giftBox(b,face(bx,by+.22,bz,W),.18,.15,.18,CAP[i%6][0],GOLD)
  }
 }
 
@@ -350,7 +541,7 @@ export default function build(){
  group('starpost0')
  const metal=batch('Post office | enamel and brass'),glass=batch('Post office | pneumatic tubes'),prints=batch('Post office | pack labels')
  dispatch(metal,glass)
- spindle(metal,prints)
+ spindle(metal,glass,prints)
  postmaster(metal)
  // Local helpers: f = forward from the wall's back plane (west is forward), z = plan north, y = height above the level origin.
  const P=(k,f,y,z,sx,sy,sz,c,rx=0,ry=0,rz=0,lit=false)=>put(k,XB-f,y,z,sx,sy,sz,c,rx,ry,rz,lit)
@@ -364,22 +555,39 @@ export default function build(){
    for(let i=0;i<ico.count;i+=3)metal.tri(p(i),p(i+1),p(i+2),c,k(i),k(i+1),k(i+2))
  }
 
- // ---------------- Backing panel and tier boards over the old cooler fronts ----------------
+ // ---------------- Backing panel and brass architectural framing over the old cooler fronts ----------------
  // The lit chiller panel and the cans of S1/W are food-era leftovers; this panel stands in front and hides them completely.
  const tiers=[Y,Y+.84,Y+1.68], TOP=Y+2.42
  const tint=['#fffaf0','#f4fff8','#faf4ff']
+ shadow(metal,XB-.32,6,.72,9.08,.11)
  tiers.forEach((yt,t)=>P('box',.015,yt+.42,6,.03,.84,9.0,tint[t],0,0,0,true))
  P('box',.015,TOP+.03,6,.03,.06,9.0,'#fffaf0',0,0,0,true)
- // Boards: plum shelf with a lit gold front edge under tiers 1 and 2, and a capping board with a lit marquee strip.
+ // Navy-and-brass floor plinth along the capsule wall toe-kick.
+ P('box',.26,Y+.028,6,.52,.056,9.06,deep)
+ P('box',.525,Y+.032,6,.02,.032,9.08,GOLD,0,0,0,true)
+ // Boards: plum shelf with crisp brass front molding and warm under-shelf marquee glow.
  for(const yb of [tiers[1]-.025,tiers[2]-.025,TOP+.03]){
    P('box',.26,yb,6,.5,.05,9.0,PLUM)
-   P('box',.51,yb+.005,6,.02,.035,9.0,GOLD,0,0,0,true)
+   P('box',.51,yb+.005,6,.024,.038,9.04,GOLD,0,0,0,true)
+   P('box',.524,yb+.024,6,.014,.014,9.04,shine,0,0,0,true)
+   P('box',.34,yb-.032,6,.24,.016,8.88,'#ffe9ad',0,0,0,true)
  }
- // Uprights between the south block, the hero and the north block, and at both ends.
- for(const z of [1.5,5.25,6.75,10.5])P('box',.25,(Y+TOP)/2,z,.5,TOP-Y,.06,PLUM)
+ // Sculpted navy-and-brass architectural pilasters between blocks and at both ends.
+ for(const z of [1.5,5.25,6.75,10.5]){
+   P('box',.25,(Y+TOP)/2,z,.52,TOP-Y,.09,deep)
+   P('box',.515,(Y+TOP)/2,z,.03,TOP-Y+.04,.065,amber)
+   P('box',.53,(Y+TOP)/2,z,.014,TOP-Y,.024,shine,0,0,0,true)
+   for(const y of [Y+.1,tiers[1],tiers[2],TOP+.02])P('stone',.535,y,z,.022,.024,.032,GOLD,0,0,0,true)
+ }
+ // Slim vertical brass bay dividers framing each of the 5 columns per block.
+ for(const z0 of [1.55,6.75])for(let k=1;k<5;k++){
+   const z=z0+k*.74
+   P('box',.26,(Y+TOP)/2,z,.46,TOP-Y,.022,deep)
+   P('box',.495,(Y+TOP)/2,z,.018,TOP-Y,.024,amber)
+ }
 
  // ---------------- Thirty small alien machines ----------------
- // Each one: plinth with a face (eyes, crank knob, chute), a globe of capsules and a cap. Six species vary plinth, cap and eyes.
+ // Each one: plinth with a face (eyes, blush, crank knob, chute), packed colorful capsules inside a faceted glass gacha dome, and a species cap.
  function machine(zc,yt,n){
    const sp=n%6, set=CAP[(n*5+(n>>2))%6], body=BODY[(n*7+(n>>1))%6]
    const cf=.21, wd=sp===1?.6:.66
@@ -388,26 +596,32 @@ export default function build(){
    else if(sp===3)P('post',cf,yt+.11,zc,.32,.22,.32,body)
    else P('box',cf,yt+.11,zc,.42,.22,wd,body)
    P('box',.43,yt+.05,zc,.02,.04,.62,set[1],0,0,0,true)                 // lit trim at the foot
-   // face: 1 to 3 eyes with dark pupils
+   // face: 1 to 3 eyes with dark pupils + rosy alien cheek pips
    const eyes=[1,2,3,2,3,1][sp], sx=.14
    for(let e=0;e<eyes;e++){
      const z=zc+(e-(eyes-1)/2)*sx
      disc(.435,yt+.15,z,.04,.01,'#ffffff',true)
      disc(.44,yt+.15,z,.02,.01,INK)
    }
-   // crank knob and chute
-   disc(.44,yt+.075,zc+.2,.035,.012,GOLD,true)
+   for(const s of [-1,1])disc(.436,yt+.118,zc+s*.21,.018,.008,'#ff8ea8',true)
+   // crank knob (with brass lip) and prize chute
+   disc(.44,yt+.075,zc+.2,.036,.014,GOLD,true)
+   disc(.448,yt+.075,zc+.2,.014,.012,CREAM,true)
    P('box',.43,yt+.06,zc-.12,.03,.08,.2,INK)
-   // globe: a shell of lit capsule balls round a few inner ones, with a pale collar and a cap
+   P('box',.442,yt+.085,zc-.12,.012,.018,.16,amber)
+   // globe: packed individually colored capsule spheres inside a gleaming faceted transparent glass gacha dome
    const gy=yt+.46, gx=cf
-   P('post',gx,yt+.225,zc,.2,.02,.2,'#f3ecff',0,0,0,true)
+   P('post',gx,yt+.225,zc,.215,.026,.215,GOLD,0,0,0,true)
+   P('post',gx,yt+.245,zc,.195,.018,.195,'#f3ecff',0,0,0,true)
    for(let k=0;k<14;k++){
      const ph=Math.acos(1-2*(k+.5)/14), th=k*2.4+n
-     ball(gx-sin(ph)*cos(th)*.17,gy+cos(ph)*.17,zc+sin(ph)*sin(th)*.17,.085,set[(k+sp)%4])
+     ball(gx-sin(ph)*cos(th)*.155,gy+cos(ph)*.155,zc+sin(ph)*sin(th)*.155,.076,set[(k+sp)%4])
    }
-   for(let k=0;k<3;k++)ball(gx,gy-.05+k*.08,zc+(k-1)*.09,.075,set[(k+1)%4])
-   // cap, one of six silhouettes
+   for(let k=0;k<4;k++)ball(gx-.02,gy-.07+k*.055,zc+(k%2?.065:-.065),.068,set[(k+2)%4])
+   gachaGlobe(glass,metal,XB-gx,gy,zc,.235,10,4)
+   // cap, one of six alien silhouettes with a brass collar
    const cy=yt+.715
+   P('post',gx,cy-.028,zc,.165,.022,.165,amber)
    if(sp===0)P('post',gx,cy,zc,.15,.04,.15,set[1],0,0,0,true)
    else if(sp===1)P('spire',gx,cy+.015,zc,.15,.1,.15,set[0],0,0,0,true)
    else if(sp===2)for(const s of [-.1,0,.1])P('box',gx,cy+.01,zc+s,.07,.06+(s?0:.02),.06,set[2],0,0,0,true)
@@ -420,15 +634,39 @@ export default function build(){
    machine(block[0]+.74*i,tiers[t],n++)
  }
 
- // ---------------- COMET: the 2.4 m crank machine on the wall centre ----------------
+ // ---------------- COMET: the 2.4 m sculptural crank machine centerpiece on the wall centre ----------------
  const zc=6.0
- // halo behind it, lit, so it reads as one big warm shape from the far end of the lane row
+ shadow(metal,XB-.52,zc,1.08,1.52,.12)
+ // Celestial star-arch crown backplate + sunburst halo behind the globe so it commands the centre aisle sightline.
  disc(.02,Y+1.7,zc,.98,.01,'#ffb040',true)
- disc(.03,Y+1.7,zc,.72,.01,'#2a1550',true)
- // cabinet: violet, 1.4 wide, 0.95 deep, 1.1 high
+ disc(.03,Y+1.7,zc,.76,.012,deep,true)
+ put('band',XB-.04,Y+1.7,zc,.88,.88,.4,shine,0,PI/2,0,true)
+ for(let r=0;r<12;r++){
+   const a=r*TAU/12
+   beam([XB-.05,Y+1.7+sin(a)*.74,zc+cos(a)*.74],[XB-.05,Y+1.7+sin(a)*.98,zc+cos(a)*.98],.018,r%2?GOLD:shine,true)
+ }
+ // Golden pointed celestial arch & raised 4-point brass star peak rising cleanly above the capping board.
+ {
+   const archF=face(XB-.26,TOP+.05,zc,W)
+   metal.tri(archF(-.78,0,0),archF(.78,0,0),archF(0,.52,0),deep,.9,.9,1.1)
+   metal.quad(archF(-.82,0,.02),archF(-.72,0,.02),archF(0,.5,.02),archF(0,.6,.02),amber,.85,1.1,1.25,1.15)
+   metal.quad(archF(.72,0,.02),archF(.82,0,.02),archF(0,.6,.02),archF(0,.5,.02),shine,1.1,.85,1.15,1.25)
+   compass(metal,(u,v,d)=>archF(u,.36+v,.05+d),.24,.24,.04)
+ }
+ // Beveled brass-and-teal framed violet cabinet: 1.4 wide, 0.95 deep, 1.1 high.
  P('box',.475,Y+.55,zc,.95,1.1,1.4,'#6a2fb0')
- P('box',.97,Y+.05,zc,.04,.1,1.44,GOLD,0,0,0,true)                      // lit foot strip
- P('box',.972,Y+.12,zc,.02,.04,1.36,'#2a0f4a')
+ P('box',.485,Y+.11,zc,.98,.22,1.44,teal)
+ P('box',.97,Y+.05,zc,.04,.1,1.46,GOLD,0,0,0,true)                      // lit foot strip
+ P('box',.972,Y+.12,zc,.02,.04,1.38,'#2a0f4a')
+ P('box',.49,Y+.235,zc,.99,.032,1.45,amber)
+ P('box',.49,Y+1.09,zc,.99,.042,1.45,amber)
+ for(const s of [-1,1]){
+   P('box',.955,Y+.56,zc+s*.705,.065,1.12,.065,deep)
+   P('box',.978,Y+.56,zc+s*.715,.032,1.12,.038,GOLD)
+   for(const y of [Y+.18,Y+.56,Y+.98])P('stone',.992,y,zc+s*.715,.024,.024,.024,shine,0,0,0,true)
+   // Star-embossed brass side cheeks facing north & south.
+   compass(metal,face(XB-.5,Y+.62,zc+s*.71,s>0?PI:0),.18,.18,.02)
+ }
  // plaque: COMET, dark with gold letters (same sign style as the lane numbers)
  sign('Comet',XB-.975,Y+.88,zc,1.2,.28,'#2a1550',W,'#fff0a6')
  // From the lane, read left to right: token, turn, catch. A token waits halfway in the slot.
@@ -460,39 +698,63 @@ export default function build(){
  }
  P('box',1.1,Y+.27,mouth,.26,.045,.37,mint,0,0,0,true)
  P('dome',1.13,Y+.38,mouth,.089,.089,.089,pink,0,0,0,true)
- P('dome',1.13,Y+.38,mouth,.089,.089,.089,CREAM,PI,0,0,true)
+ P('dome',1.13,Y+.38,mouth,.089,.089,.089,CREAM,PI,0,0,0,true)
  P('post',1.13,Y+.38,mouth,.092,.014,.092,INK)
- // collar, globe of capsules, lid and finial
+ // Sculpted brass collar, densely packed vibrant capsules inside a gleaming transparent glass globe, dome lid & star finial.
  const gx=.5,gy=Y+1.7
- P('post',gx,Y+1.15,zc,.52,.1,.52,'#fff1c4',0,0,0,true)
+ P('post',gx,Y+1.13,zc,.56,.06,.56,deep)
+ P('post',gx,Y+1.175,zc,.53,.05,.53,GOLD,0,0,0,true)
+ P('post',gx,Y+1.21,zc,.49,.03,.49,'#fff1c4',0,0,0,true)
  const hues=[...CAP[0],...CAP[1],...CAP[2],...CAP[3],...CAP[4],...CAP[5]]
- for(let k=0;k<38;k++){
-   const ph=Math.acos(1-2*(k+.5)/38), th=k*2.4
-   ball(gx-sin(ph)*cos(th)*.4,gy+cos(ph)*.4,zc+sin(ph)*sin(th)*.4,.105,hues[(k*7)%24])
+ for(let k=0;k<44;k++){
+   const ph=Math.acos(1-2*(k+.5)/44), th=k*2.4
+   ball(gx-sin(ph)*cos(th)*.38,gy+cos(ph)*.38,zc+sin(ph)*sin(th)*.38,.098,hues[(k*7)%24])
  }
- for(let k=0;k<9;k++){
+ for(let k=0;k<12;k++){
    const a=k*2.4
-   ball(gx-cos(a)*.14,gy+(k-4)*.09,zc+sin(a)*.17,.09,hues[(k*5+3)%24])
+   ball(gx-cos(a)*.17,gy+(k-5.5)*.065,zc+sin(a)*.18,.085,hues[(k*5+3)%24])
  }
- P('post',gx,Y+2.24,zc,.34,.08,.34,'#6a2fb0')
- P('spire',gx,Y+2.34,zc,.1,.12,.1,GOLD,0,0,0,true)
- // orbit ring round the globe, tilted like a saturn ring, with two lit moons on it
- put('band',XB-gx,gy,zc,.62,.62,.62,GOLD,0,PI/2-.6,0,true)
- for(const a of [.9,4.1]){
+ gachaGlobe(glass,metal,XB-gx,gy,zc,.51,14,6)
+ // Sculpted crown cap & glowing 4-point compass star finial on top of the Comet globe.
+ P('post',gx,Y+2.215,zc,.37,.045,.37,GOLD,0,0,0,true)
+ P('flute',gx,Y+2.275,zc,.31,.09,.31,'#6a2fb0')
+ P('post',gx,Y+2.33,zc,.2,.03,.2,amber)
+ P('spire',gx,Y+2.395,zc,.085,.12,.085,GOLD,0,0,0,true)
+ compass(metal,face(XB-gx,Y+2.42,zc,W),.15,.15,.03)
+ // Dual intersecting glowing orbital rings (gold + cyan-mint) studded with colorful moons & comet sparks.
+ put('band',XB-gx,gy,zc,.63,.63,.63,GOLD,0,PI/2-.6,0,true)
+ put('band',XB-gx,gy,zc,.71,.71,.71,'#4ef2e0',.38,PI/2+.55,0,true)
+ for(const [a,col] of [[.9,'#ff4f87'],[4.1,'#27d6c7'],[2.5,'#ffe26a']]){
    const al=PI/2-.6
-   put('seed',XB-gx+.62*cos(a)*cos(al),gy+.62*sin(a),zc+.62*cos(a)*sin(al),.07,.07,.07,a<2?'#ff4f87':'#27d6c7',0,0,0,true)
+   put('seed',XB-gx+.63*cos(a)*cos(al),gy+.63*sin(a),zc+.63*cos(a)*sin(al),.068,.068,.068,col,0,0,0,true)
  }
- // sign above the wall: two thin posts from the capping board to a dark header, lit gold lettering
- for(const z of [4.15,7.85])P('box',.3,(TOP+.06+3.38)/2,z,.05,3.38-TOP-.06,.05,PLUM)
- sign('Comet capsules',XB-.3,3.8,6,4.0,.875,'#2a1550',W,'#fff0a6')
+ for(const [a,col] of [[.4,'#c88aff'],[3.5,'#ff8c42']]){
+   const al=PI/2+.55
+   put('stone',XB-gx+.71*cos(a)*cos(al),gy+.71*sin(a)*.92,zc+.71*cos(a)*sin(al),.062,.062,.062,col,0,a,0,true)
+ }
+ // Sculpted brass-and-navy marquee header framing the 'Comet capsules' sign above the wall.
+ for(const z of [4.15,7.85]){
+   P('box',.3,(TOP+.06+3.38)/2,z,.07,3.38-TOP-.06,.07,deep)
+   P('box',.34,(TOP+.06+3.38)/2,z,.024,3.38-TOP-.06,.032,amber)
+   compass(metal,face(XB-.35,TOP+.38,z,W),.13,.13,.02)
+ }
+ P('box',.26,3.8,6,.08,1.02,4.24,deep)
+ for(const s of [-1,1]){
+   P('box',.31,3.8+s*.49,6,.06,.065,4.3,amber)
+   P('box',.33,3.8+s*.51,6,.025,.022,4.32,shine,0,0,0,true)
+   P('box',.31,3.8,6+s*2.09,.06,.98,.07,amber)
+   for(const t of [-1,1])P('stone',.34,3.8+t*.48,6+s*2.09,.035,.035,.035,shine,0,0,0,true)
+ }
+ wings(metal,face(XB-.3,3.8,6,W),2.12,.52,.14)
+ sign('Comet capsules',XB-.31,3.8,6,4.0,.875,'#2a1550',W,'#fff0a6')
 
- // ---------------- Queue entrance and service end of the ten lanes ----------------
+ // ---------------- Queue entrance and service end of the ten lanes (C03 preserved verbatim) ----------------
  // Floor inlays and overhead tabs only: nothing stands in the lanes. The north end of each queue pad (z 10.8) takes gold
  // chevrons pointing south and a hanging JOIN tab; the south end below each till (z 3) takes a mint PAY bar with a token ring.
  const LX=[-35.2,-32.8,-30.4,-28.0,-25.6,-23.2,-20.8,-18.4,-16.0,-13.6]
  const PAD=Y+.035
  LX.forEach((x0,i)=>{
-   lane(metal,prints,x0,i)
+   lane(metal,glass,prints,x0,i)
    const px=x0+1.475                                     // queue pad centre (pad x0+.8 .. x0+2.15)
    // entrance: ink plate with two chevrons whose points face the till
    box(px,PAD+.004,10.45,1.25,.008,.7,INK)
@@ -511,15 +773,17 @@ export default function build(){
    put('post',sx,PAD+.016,2.35,.09,.008,.09,INK)
  })
 
- // ---------------- Pay exit cue (x -20..-14, z 0..3) ----------------
+ // ---------------- Pay exit cue (C18 preserved verbatim, x -20..-14, z 0..3) ----------------
  // Paid guests leave south through this bay. A lit blade sign hangs over the bay and reads from both sides of the pay strip, a header
  // reads from the tills, and three lit mint chevrons on the floor point at the door. All overhead (y >= 2.85) or inlaid flat: no barrier.
  const EXX=-17
  for(const s of [-1,1])beam([EXX+s*1.3,3.3,1.0],[EXX+s*1.3,3.95,1.0],.012,PLUM)
  put('box',EXX,3.05,1.0,.06,.52,2.6,PLUM)                                   // blade core between the two faces
+ put('box',EXX,3.32,1.0,.085,.03,2.66,GOLD,0,0,0,true)                      // overhead brass cap rail (y >= 2.85)
  sign('Exit',EXX-.04,3.05,1.0,2.3,.44,'#12504c',W,'#c2f7bf')                 // seen from the west tills
  sign('Exit',EXX+.04,3.05,1.0,2.3,.44,'#12504c',PI/2,'#c2f7bf')              // seen from till 10 and the east end
  sign('Exit',EXX,2.9,2.7,2.6,.4,'#12504c',PI,'#c2f7bf')                      // header facing the tills
+ put('box',EXX,3.115,2.7,2.66,.03,.06,GOLD,0,0,0,true)                      // overhead header brass rail (y >= 2.85)
  for(const zz of [2.2,1.55,.9])for(const s of [-1,1])
    box(EXX+s*.26,Y+.012,zz+.09,.6,.008,.1,'#38efd2',0,s*.7,0,true)
  // Staged queue burst for review shots only (STARPOST_BURST=1 at build time): low-poly alien queue figures, never visible by default.
@@ -530,32 +794,68 @@ export default function build(){
      for(const s of [-1,1])beam([fx+s*.08,Y+1.25,fz],[fx+s*.16,Y+1.55,fz],.015,c)}})
  }
 
- // ---------------- S1/I: maker pin and sticker rail ----------------
+ // ---------------- S1/I: maker pin, keychain, blind-box and sticker rail ----------------
  const IX=-10.0
-
- for(const z of [9.04,10.96])put('box',IX,(.8+1.95)/2,z,.06,1.15,.06,PLUM)
- put('box',IX,1.76,10,.1,.05,2.0,PLUM)
- put('box',IX,1.8,10,.12,.015,2.0,GOLD,0,0,0,true)
+ shadow(metal,IX,10,.92,2.04,.09)
+ for(const z of [9.04,10.96]){
+   put('box',IX,(.8+1.95)/2,z,.08,1.15,.08,deep)
+   put('box',IX,(.8+1.95)/2,z,.095,1.15,.03,amber)
+   put('stone',IX,2.16,z,.042,.042,.042,shine,0,0,0,true)
+ }
+ put('box',IX,1.76,10,.12,.055,2.02,deep)
+ put('box',IX,1.8,10,.135,.018,2.04,GOLD,0,0,0,true)
+ // Brass-and-navy cornice capping the Maker pins / Stickers header.
+ put('box',IX,2.16,10,.16,.042,1.62,amber)
+ put('box',IX,2.185,10,.14,.016,1.64,shine,0,0,0,true)
  sign('Maker pins',IX-.07,1.98,10,1.5,.33,'#2a1550',W,'#fff0a6')
  sign('Stickers',IX+.07,1.98,10,1.5,.33,'#2a1550',PI/2,'#fff0a6')
+ // Central framed brass 4-point star medallion on both faces (matches MAKER PINS centrepiece in 07.png).
+ for(const s of [-1,1]){
+   put('box',IX+s*.2,1.36,10,.035,.68,.46,deep)
+   put('box',IX+s*.215,1.36,10,.018,.72,.5,amber)
+   put('box',IX+s*.222,1.36,10,.012,.62,.4,INK)
+   compass(metal,face(IX+s*.232,1.36,10,s<0?W:PI/2),.19,.24,.025)
+ }
+ // Color-coded collector blind-box cubbies underneath (strictly inside S1/I footprint x -10.45..-9.55, z 9..11).
+ put('box',IX,.49,10,.44,.82,1.94,deep)
+ put('box',IX,.115,10,.46,.07,1.98,PLUM)
+ put('box',IX,.15,10,.475,.02,2.0,GOLD,0,0,0,true)
+ put('box',IX,.91,10,.48,.045,2.0,amber)
+ const BINS=['#18b5a8','#ff5c8a','#8a4cf0','#ffb436']
+ for(const s of [-1,1])for(let bIdx=0;bIdx<4;bIdx++){
+   const bz=9.28+bIdx*.48, col=BINS[(bIdx+(s>0?2:0))%4]
+   put('box',IX+s*.225,.42,bz,.06,.34,.38,col)
+   put('box',IX+s*.255,.51,bz,.014,.07,.2,CREAM,0,0,0,true)
+   put('box',IX+s*.26,.41,bz,.014,.02,.12,GOLD)
+   // Upper cubby row of tiny packed collectible blind-box cubes.
+   for(let q=0;q<2;q++){
+     const qz=bz+(q-.5)*.18
+     put('box',IX+s*.22,.73,qz,.11,.16,.15,CAP[(bIdx+q)%6][q*2])
+     put('box',IX+s*.278,.73,qz,.01,.05,.09,GOLD,0,0,0,true)
+   }
+ }
  const CARD=['#f6ecff','#ffeadf','#e3fbf1','#fff7d0']
  let c=0
  for(const s of [-1,1])for(const [z0,z1] of [[9.08,9.74],[10.26,10.92]]){
    const xb=IX+s*.2
    put('box',xb,1.36,(z0+z1)/2,.03,.74,z1-z0,'#4a2c6a')                    // pegboard wing
-   put('box',xb+s*.016,1.0,(z0+z1)/2,.04,.03,z1-z0+.04,GOLD,0,0,0,true)     // lit lower lip
+   put('box',xb+s*.016,1.0,(z0+z1)/2,.045,.032,z1-z0+.04,GOLD,0,0,0,true)   // lit lower lip
    for(const [row,y] of [[0,1.58],[1,1.33]])for(let i=0;i<4;i++){
      const z=z0+.09+i*.16, k=c++
      put('box',xb+s*.02,y,z,.012,.21,.14,CARD[k%4])
-     // enamel pins: eyeball, ringed planet, crescent, blob with two dots
-     const px=xb+s*.03, m=k%4
+     // Six distinct collectible enamel pins & keychains: eyeball, ringed planet, crescent, alien blob, mini rocket, golden star.
+     const px=xb+s*.03, m=k%6
      if(m===0){put('post',px,y+.02,z,.05,.01,.05,'#ffffff',0,0,PI/2,true);put('post',px+s*.006,y+.02,z,.022,.01,.022,INK,0,0,PI/2)}
-     else if(m===1){put('post',px,y+.02,z,.04,.01,.04,'#ff7aa8',0,0,PI/2,true);put('band',px+s*.006,y+.02,z,.055,.055,.055,'#27d6c7',0,PI/2,0.4,true)}
+     else if(m===1){put('post',px,y+.02,z,.04,.01,.04,'#ff7aa8',0,0,PI/2,true);put('band',px+s*.006,y+.02,z,.055,.055,.055,'#27d6c7',0,PI/2,.4,true)}
      else if(m===2){put('post',px,y+.02,z,.05,.01,.05,'#ffd23a',0,0,PI/2,true);put('post',px+s*.006,y+.03,z+.02,.04,.01,.04,CARD[k%4],0,0,PI/2)}
-     else {put('seed',px,y+.02,z,.012,.045,.05,'#7fe030',0,0,0,true);for(const e of [-.015,.015])put('post',px+s*.008,y+.04,z+e,.01,.01,.01,INK,0,0,PI/2)}
-     put('post',px,y-.07,z,.014,.01,.014,GOLD,0,0,PI/2,true)                  // dangling sticker dot
+     else if(m===3){put('seed',px,y+.02,z,.012,.045,.05,'#7fe030',0,0,0,true);for(const e of [-.015,.015])put('post',px+s*.008,y+.04,z+e,.01,.01,.01,INK,0,0,PI/2)}
+     else if(m===4){put('spire',px,y+.035,z,.026,.065,.026,'#ff5478',0,0,0,true);put('box',px,y-.015,z,.014,.03,.042,'#44d8f2',0,0,0,true)}
+     else {compass(metal,face(px+s*.004,y+.02,z,s<0?W:PI/2),.052,.052,.01)}
+     // Tiny brass keychain ring & colorful dangling charm dot.
+     put('band',px,y-.055,z,.016,.016,.016,GOLD,0,PI/2,0,true)
+     put('post',px,y-.078,z,.015,.01,.015,CAP[k%6][k%4],0,0,PI/2,true)
    }
-   // sticker sheets
+   // Sticker sheets + tiny blind-box cubes perched along the brass rail.
    for(let i=0;i<2;i++){
      const z=z0+.17+i*.32
      put('box',xb+s*.02,1.1,z,.012,.15,.26,['#ffe6b0','#d6fbe6','#e8d8ff','#ffd9e6'][(c+i)%4],0,0,0,true)
@@ -563,45 +863,77 @@ export default function build(){
    }
  }
 
- // ---------------- Optional: a small SipZip water-bottle spot (reusable bottles, neither toy nor drink) ----------------
- // South side beside till 10's exit leg, west of the Site rock that pushes into the south-east corner (x -10.3..-7.1, z up to 2.07) and clear of the Pay exit (x -20..-14). Bottles in the six logo colours.
+ // ---------------- Separate SipZip water-bottle spot (reusable bottles, preserving C09 cold-storage separation) ----------------
+ // South side beside till 10's exit leg, west of the Site rock (x -10.3..-7.1, z up to 2.07) and clear of the Pay exit (x -20..-14).
  const SX=-11.6, SZ=1.35
+ shadow(metal,SX,SZ,.94,.94,.09)
  put('post',SX,Y+.28,SZ,.42,.56,.42,'#2a0f4a')
  put('post',SX,Y+.575,SZ,.44,.03,.44,'#efe6ff')
+ put('post',SX,Y+.595,SZ,.455,.016,.455,GOLD,0,0,0,true)
  put('post',SX,Y+.04,SZ,.45,.02,.45,'#18c8e8',0,0,0,true)
+ put('post',SX,Y+.31,SZ,.435,.025,.435,amber)
  const SIP=['#18c8e8','#2a5cff','#ff3fa0','#ff8a1f','#7fe030','#8a4cf0']
  for(let k=0;k<6;k++){
-   const a=k*TAU/6, x=SX+cos(a)*.26, z=SZ+sin(a)*.26, y=Y+.59, c=SIP[k]
+   const a=k*TAU/6, x=SX+cos(a)*.29, z=SZ+sin(a)*.29, y=Y+.6, c=SIP[k]
    put('post',x,y+.13,z,.055,.26,.055,c,0,0,0,true)                      // glowing liquid and body
    put('post',x,y+.3,z,.05,.1,.05,'#d4f6e8')                              // pale shell above the waterline
    put('post',x,y+.37,z,.034,.04,.034,c)                                  // cap
+   put('band',x,y+.405,z,.022,.022,.022,GOLD,0,a,0,true)                  // carry loop ring
    put('post',x,y+.18,z,.062,.025,.062,'#f3ecff',.35*(k%2?1:-1),0,.3)    // tape band
+   // Compact inner ring of chilled-style reusable mini-bottles neatly grouped on the riser collar.
+   const ma=a+PI/6, mx=SX+cos(ma)*.155, mz=SZ+sin(ma)*.155, mc=SIP[(k+2)%6]
+   put('post',mx,y+.1,mz,.042,.2,.042,mc,0,0,0,true)
+   put('post',mx,y+.22,mz,.038,.065,.038,'#e2fbff',0,0,0,true)
+   put('post',mx,y+.265,mz,.026,.03,.026,GOLD)
+   turn(glass,(t,u,v)=>[mx+u,y+t,mz+v],[[.01,.046],[.245,.046,'#b8f4ff']],8)
  }
- put('post',SX,Y+.59+.2,SZ,.075,.4,.075,SIP[3],0,0,0,true)                  // centre bottle
- put('post',SX,Y+.59+.43,SZ,.04,.05,.04,'#ffffff')
+ put('post',SX,Y+.6+.2,SZ,.075,.4,.075,SIP[3],0,0,0,true)                  // centre bottle
+ put('post',SX,Y+.6+.43,SZ,.04,.05,.04,'#ffffff')
+ put('band',SX,Y+.6+.47,SZ,.028,.028,.028,GOLD,0,0,0,true)
  put('post',SX+.42,Y+.95,SZ-.2,.025,1.9,.025,'#d9e4f2')                    // mast with the plate
+ put('stone',SX+.42,Y+1.92,SZ-.2,.038,.038,.038,GOLD,0,0,0,true)
  sign('SipZip',SX+.4,Y+1.7,SZ-.2,.9,.3,'#12061f',-3*PI/4,'#18c8e8')
  sign('Water bottles',SX+.4,Y+1.45,SZ-.2,.8,.14,'#ffffff',-3*PI/4,'#2a0f4a')
 
- // ---------------- Quick-grab tower (S1/E): west face dressed for the queue ----------------
+ // ---------------- Quick-grab tower (S1/E, C09 preserved): west face dressed for the queue ----------------
  // fittings.mjs faces the tower's stock east, toward the capsule wall, so from the till lanes it read as a bare orange frame.
- // A plum back panel and three lit ledges on its west face carry abstract impulse packs, grouped one category per row
- // (sweets, mints, chews), with a header. Decor only: no stock, run size or footprint changes (tower x -10.3..-9.7, z 2.5..3.5).
+ // A plum back panel and three lit ledges on its west face carry impulse stories grouped strictly one category per row
+ // (row 0 pink sweets, row 1 teal mints, row 2 gold chews/blind-boxes). Decor only: zero stock, run size or footprint changes (x -10.3..-9.7, z 2.5..3.5).
  {
    const TX=-10.3, TZ=3.0
+   shadow(metal,TX+.3,TZ,.66,1.06,.08)
    put('box',TX-.02,Y+.95,TZ,.03,1.22,.9,'#3b2554')                            // back panel inside the frame posts
-   put('box',TX-.03,Y+1.58,TZ,.012,.05,.9,GOLD,0,0,0,true)                      // lit top edge
+   for(const s of [-1,1])put('box',TX-.032,Y+.95,TZ+s*.45,.022,1.26,.028,amber) // crisp brass side trim
+   put('box',TX-.03,Y+1.58,TZ,.016,.05,.92,GOLD,0,0,0,true)                     // lit top edge
    sign('Quick grabs',TX-.045,Y+1.74,TZ,.86,.2,'#2a1550',W,'#fff0a6')
+   compass(metal,face(TX-.05,Y+1.9,TZ,W),.085,.085,.016)
    const ROWS=[['#ff7aa8','#ffe0ee'],['#2fe0c8','#d8fff6'],['#ffb03a','#fff0c8']]
    ROWS.forEach(([c1,c2],r)=>{
      const yl=Y+.52+r*.4
      put('box',TX-.12,yl,TZ,.2,.04,.86,'#241040')                               // ledge
-     put('box',TX-.225,yl+.005,TZ,.016,.03,.86,GOLD,0,0,0,true)                  // lit front lip
+     put('box',TX-.225,yl+.005,TZ,.016,.03,.86,GOLD,0,0,0,true)                 // lit front lip
      for(let i=0;i<4;i++){
        const z=TZ+(i-1.5)*.2
-       put('box',TX-.11,yl+.14,z,.07,.24,.17,i%2?c2:c1,0,0,.06)                // pack leaning on the panel
-       put('box',TX-.148,yl+.17,z,.012,.06,.14,INK)                            // label window
-       put('box',TX-.15,yl+.09,z,.012,.03,.12,i%2?c1:c2,0,0,0,true)             // category stripe
+       if(r===0&&i%2===1){
+         // Sweets row: miniature translucent pink candy jar paired with sweet packs.
+         candyJar(metal,glass,TX-.12,yl+.02,z,.068,.24,['#ff6fa3','#ffd4e6','#ff9ec0','#ffffff'],i+r)
+       }else if(r===1&&i%2===0){
+         // Mints row: sleek stacked teal mint tins & glowing mint-drop cylinder.
+         put('box',TX-.12,yl+.075,z,.11,.11,.15,c1)
+         put('box',TX-.12,yl+.135,z,.115,.018,.155,shine,0,0,0,true)
+         put('post',TX-.12,yl+.21,z,.052,.13,.052,c2,0,0,0,true)
+         put('post',TX-.12,yl+.28,z,.056,.018,.056,GOLD)
+       }else if(r===2&&i%2===1){
+         // Chews & trinkets row: collectible golden blind-box cube with raised star emblem.
+         put('box',TX-.12,yl+.12,z,.14,.18,.16,c1)
+         put('box',TX-.195,yl+.12,z,.012,.14,.12,INK)
+         compass(metal,face(TX-.205,yl+.12,z,W),.045,.045,.01)
+         put('box',TX-.12,yl+.215,z,.148,.02,.168,c2,0,0,0,true)
+       }else{
+         put('box',TX-.11,yl+.14,z,.07,.24,.17,i%2?c2:c1,0,0,.06)               // pack leaning on the panel
+         put('box',TX-.148,yl+.17,z,.012,.06,.14,INK)                           // label window
+         put('box',TX-.15,yl+.09,z,.012,.03,.12,i%2?c1:c2,0,0,0,true)           // category stripe
+       }
      }
    })
  }
