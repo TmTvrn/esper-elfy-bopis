@@ -331,6 +331,171 @@ function sipzip(F,B){
  sign('Water bottles',-.31,B+2.08,0,.7,.12,'#ffffff',W,'#2a0f4a')
 }
 
+// Pantry Row enamel work. Local u runs west along the displays, d projects towards the cart lane.
+// The glass colours include the lit edges and reflected teal / warm highlights, so even the tiny
+// stock can share one opaque batch without sorting nested transparent shells or adding lights.
+const enamel=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+function enamelShop(X,B,Z){
+ const pos=[], rgb=[], indices=[], pigments=new Map()
+ function vertex([u,y,d],paint,strength=1){
+  if(!pigments.has(paint))pigments.set(paint,new T.Color(paint))
+  const c=pigments.get(paint)
+  rgb.push(c.r*strength,c.g*strength,c.b*strength)
+  pos.push(-u,y,-d)
+  return pos.length/3-1
+ }
+ function join(a,b){
+  for(let i=0;i<a.length;i++){
+   const j=(i+1)%a.length
+   if(a[i]!==a[j])indices.push(a[i],a[j],b[i])
+   if(b[i]!==b[j])indices.push(b[i],a[j],b[j])
+  }
+ }
+ // Sections of a turned piece: [height, radius, rim colour, optional offset along u].
+ function lathe(u,y,d,sections,n=10,depth=1,sheen=0){
+  let prev
+  for(const [h,r,c,shift=0] of sections){
+   const row=r===0?Array(n).fill(vertex([u+shift,y+h,d],c)):
+    Array.from({length:n},(_,i)=>{
+     const a=tau*i/n
+     const v=vertex([u+shift+r*sin(a),y+h,d+r*depth*cos(a)],c,.77+.23*cos(a+.95))
+     if(sheen&&(i===n-1||i===2))for(let k=v*3;k<v*3+3;k++)rgb[k]+=sheen*(i===2?.32:1)
+     return v
+    })
+   if(prev)join(prev,row)
+   prev=row
+  }
+ }
+ // Swept polygonal ribbon or hose. Cross sections follow the spine in u/y and may taper to points.
+ function hose(path,col,n=7,depth=1){
+  let prev
+  for(let j=0;j<path.length;j++){
+   const [u,y,d,r,c=col]=path[j],a=path[Math.max(j-1,0)],b=path[Math.min(j+1,path.length-1)]
+   const ang=Math.atan2(b[1]-a[1],b[0]-a[0])
+   const row=r===0?Array(n).fill(vertex([u,y,d],c)):Array.from({length:n},(_,i)=>{
+    const t=tau*i/n,q=r*sin(t),k=.35+.65*Math.max(0,cos(t-.85))
+    const v=vertex([u-q*sin(ang),y+q*cos(ang),d+depth*r*cos(t)],c,k)
+    if(i===1||i===n-1){
+     const l=i===1?.24:.06
+     rgb[3*v]+=l*.7;rgb[3*v+1]+=l;rgb[3*v+2]+=l
+    }
+    return v
+   })
+   if(prev)join(prev,row)
+   prev=row
+  }
+ }
+ function gem(u,y,d,rx,ry,rd,c,rim=c,n=10){
+  let prev
+  for(const [r,h,color] of [[0,-1,rim],[1,0,rim],[.8,.65,c],[0,1,c]]){
+   const row=r===0?Array(n).fill(vertex([u,y,d+h*rd],color)):Array.from({length:n},(_,i)=>{
+    const t=tau*i/n
+    return vertex([u+r*rx*sin(t),y+r*ry*cos(t),d+h*rd],color,.72+.27*cos(t+.65))
+   })
+   if(prev)join(prev,row)
+   prev=row
+  }
+ }
+ function star(u,y,d,r,c,points=5,inner=.35,ratio=1){
+  const center=vertex([u,y,d+.002],c)
+  const row=Array.from({length:points*2},(_,i)=>{
+   const a=i*PI/points,b=i%2?r*inner:r
+   return vertex([u+b*sin(a),y+b*cos(a)*ratio,d],c)
+  })
+  join(row,Array(row.length).fill(center))
+ }
+ function finish(name){
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  g.setIndex(indices)
+  const o=new T.Mesh(g,enamel)
+  o.position.copy(V(X,B,Z));o.name=name;ctx.groups.details1.add(o)
+ }
+ return {lathe,hose,gem,star,finish}
+}
+
+const BRASS='#ffb335', COPPER='#ad4933', ICE='#e9fffc'
+// Water-wisp shop sculpture, perched on the left of the top tier. The crest curls back over
+// the visor, with the scarf blowing out beneath the original #62 logo.
+function waterWisp(S){
+ const {hose,gem,lathe}=S
+ const blue='#167ce8', tide='#00d6ee', aqua='#62f9ff', deep='#114fbb', lime='#d3e722'
+ hose([[.11,1.43,0,.205,deep],[.06,1.51,.01,.166,blue],[-.015,1.615,0,.13,tide],[-.026,1.76,0,.084],[0,1.89,0,.074],[.036,1.965,.01,.139],[.025,2.08,0,.186],[.005,2.18,0,.168],[-.043,2.275,0,.127,blue],[-.037,2.363,.005,.097],[.022,2.45,.005,.071],[.113,2.483,.018,.05,aqua],[.2,2.46,.02,.031],[.258,2.407,.03,0]],tide,12,.86)
+ hose([[.252,2.27,.04,0],[.252,2.286,.04,.028,deep],[.252,2.312,.04,.031],[.252,2.38,.04,0,aqua]],tide,8)
+ // Splash curling up from the base, and the caustic glint following the crest.
+ hose([[.24,1.431,.045,.015],[.114,1.494,.1,.096],[-.076,1.536,.11,.093],[-.198,1.622,.064,.067],[-.219,1.717,.055,.052],[-.17,1.785,.065,.041,tide],[-.092,1.805,.074,.018,aqua],[-.056,1.778,.08,0,aqua]],blue,9)
+ hose([[-.135,2.237,.088,0],[-.116,2.345,.078,.009],[-.017,2.46,.055,.007],[.066,2.503,.051,.004],[.163,2.503,.037,0]],ICE,4)
+ // Curved coral visor with a polished edge and three plum lenses.
+ lathe(.023,2.068,.019,[[-.091,.184,'#ff952d'],[-.078,.219,'#ffcd55'],[-.066,.226,'#ff4625'],[.048,.226,'#ff7960'],[.061,.222,'#ffb080'],[.073,.197,'#ff633a']],16,.9,.05)
+ for(const i of [-1,0,1]){
+  const u=.065+i*.141,y=2.066-i*.008,d=[.211,.223,.12][i+1],r=i?.047:.094
+  gem(u,y,d,r,r,.025,'#ffbf76','#dc2f48')
+  gem(u,y,d+.014,r*.9,r*.9,.037,i?'#ef0076':'#7f0047','#490034')
+  gem(u-.32*r,y+.42*r,d+.048,.21*r,.12*r,.005,'#fff2e9','#ffa2db',6)
+ }
+ hose([[-.001,2.038,.279,0],[.025,2.062,.28,.008],[.06,2.076,.281,.013],[.095,2.07,.28,.009],[.127,2.046,.279,0]],'#fffa86',6)
+ // Rib knit collar and striped rippling tail.
+ for(let i=0;i<5;i++){
+  const y=1.745+i*.026,r=.124-.018*sin(i*PI/4)
+  lathe(-.016,y,0,[[-.017,r-.008,'#77891a'],[-.003,r+.004,lime],[.014,r,'#fffa48']],14,.93)
+  hose([[.04,y,-.023,.018],[.173,y+.041,-.02,.019],[.296,y+.01,-.016,.018],[.44,y+.082,-.008,.019],[.543,y+.059,0,.019],[.663,y-.015,.025,.017],[.731,y+.037-.012*i,.035,0]],i===4?'#fff843':lime,5)
+ }
+ // Drinking flask and mouthpiece. The offset of successive rings inclines the flask into the grip.
+ lathe(.325,1.53,.166,[[0,0,'#66002e'],[0,.073,'#a10042'],[.018,.09,'#ff317a'],[.034,.089,'#9b0035'],[.182,.09,'#ff0072',-.024],[.185,.091,'#ffdfec',-.024],[.194,.091,'#fa409f',-.025],[.239,.085,'#c70058',-.03],[.261,.057,'#ff69b2',-.032],[.268,.065,'#86002d',-.033],[.306,.058,'#ff2686',-.038],[.318,0,'#ff95d4',-.039]],12,1,.22)
+ hose([[.286,1.836,.166,.019],[.269,1.893,.171,.021],[.223,1.926,.18,.02],[.137,1.95,.14,.02],[.102,1.953,.115,.023]],'#ff0c7c',8)
+ gem(.104,1.95,.122,.033,.033,.019,'#e91273','#7c004e')
+ hose([[-.049,1.64,.042,.061],[.025,1.54,.124,.063],[.133,1.542,.19,.05],[.202,1.612,.218,.039],[.226,1.681,.22,.045]],tide,9)
+ for(let j=0;j<3;j++){
+  const y=1.58+.064*j,u=.245-j*.012
+  hose([[.2,y-.01,.204,.029],[u,y+.018,.237,.026],[u+.053,y+.042,.253,.02,aqua],[u+.078,y+.037,.259,0,aqua]],tide,7)
+ }
+}
+
+function sipzipKiosk(F,B){
+ const {box,sign,beam,put}=F, S=enamelShop(-16.55,B,15.4)
+ const {lathe,hose,gem,star}=S
+ lathe(.4,0,.15,[[0,.49,'#220e39'],[.071,.5,'#503377'],[.08,.52,'#2ed1ff'],[.094,.52,ICE],[.1,0,'#372052']],16)
+ for(const u of [.16,.64]){
+  lathe(u,.1,-.075,[[0,.04,COPPER],[.08,.032,BRASS],[.09,.028,'#24415e'],[1.31,.028,'#73b1c2']],8)
+  for(const y of [.35,.87,1.39])hose([[u-.02,y-.164,-.073,.023],[u+.066,y-.028,.061,.036]],BRASS,5)
+ }
+ for(let t=0;t<3;t++){
+  const y=.35+t*.52, r=.82-.12*t
+  lathe(.4,y,.15,[[-.026,0,'#463057'],[-.026,r-.054,'#905477'],[-.018,r-.012,'#ffc280'],[-.011,r,'#e3c9eb'],[.014,r,ICE],[.019,r,'#adfaff'],[.034,r,'#e6bde2'],[.04,r-.017,'#ffeedf'],[.04,0,'#ae8ab7']],20)
+  const set=[[1,2,3,4,0,4,5,2],[3,4,5,2,0,1],[4,5,0,2]][t]
+  for(const [i,k] of set.entries()){
+   const front=i<(t?3:4)
+   const u=front?[.087,.184,.407][t]+i*[.211,.221,.181][t]:[.117,.195,.698][t]+(i-(t?3:4))*.217
+   const d=front?[.543,.45,.346][t]-.031*(i-1)**2:[.084,.108,.064][t]
+   const h=y+.04,[c,pale,cap]=SZ[k]
+   lathe(u,h+.001,d,[[0,0,'#4e225b'],[0,.084,'#945582'],[0,.118,'#e4bad5']],10,.88)
+   lathe(u,h+.002,d,[[0,.062,c],[.017,.087,pale],[.035,.088,c],[.207,.088,c],[.212,.088,ICE],[.217,.088,c],[.257,.087,c],[.284,.055,pale],[.296,.055,c],[.298,.064,'#4d2349'],[.303,.067,pale],[.337,.067,c],[.347,.059,pale],[.347,0,c]],10,1,.15)
+   if(cap==='loop')hose([[u-.029,h+.342,d,.009],[u-.029,h+.389,d,.01],[u-.014,h+.412,d,.01],[u+.023,h+.421,d,.01],[u+.046,h+.409,d,.009],[u+.047,h+.381,d,.009],[u+.021,h+.349,d,.009]],c,6)
+   else hose([[u,h+.342,d,.017],[u,h+.388,d,.014],[u+.018,h+.407,d,.014],[u+(cap==='spout'?.045:.08),h+.43,d,.014],[u+(cap==='spout'?.045:.08),h+.432,d,.009,'#3f1e54']],c,7)
+   // Slightly slanted silk grip around each flask, with a molded charm hanging off the near end.
+   for(let j=0;j<3;j++)hose(Array.from({length:11},(_,l)=>{
+    const a=tau*l/10;return [u+.09*sin(a),h+.16+.049*sin(a)+.011*j,d+.09*cos(a),.007]
+   }),['#dfafd8','#fff5e9','#ffdee5'][j],4)
+   gem(u-.038,h+.12,d+.087,.032,.04,.01,ICE,'#f9be90',8)
+   star(u-.038,h+.12,d+.099,.025,c,k===4?4:6,.43,1.3)
+  }
+ }
+ waterWisp(S)
+ S.finish('SipZip • water wisp and flask carousel')
+ // The approved art-logos overlay stays in its original position, floating just above the enamel.
+ box(-.302,B+2.42,0,.063,.374,.93,'#5a103e')
+ box(-.323,B+2.42,0,.023,.343,.891,'#1c0a33')
+ for(const s of [-1,1]){
+  beam([-.27,B+2.29,.394*s],[-.27,B+2.74,.394*s],.009,BRASS)
+  box(-.338,B+2.4,s*.457,.033,.049,.037,BRASS)
+  box(-.316,B+2.154,s*.346,.047,.157,.022,BRASS)
+  put('stone',-.348,B+2.157,s*.345,.009,.014,.014,IVORY)
+ }
+ box(-.305,B+2.156,0,.04,.154,.699,COPPER)
+ sign('Water bottles',-.328,B+2.156,0,.68,.129,'#fff1d9',W,'#281034')
+}
+
 // ---- Daily Pour cup stand (Studio #25/#76 + Products #11): blue speckled donut stand, cobalt bowl; no "coffee" ----
 function dailyPour(F,B){
  const {put,beam,sign,mesh}=F
@@ -582,6 +747,7 @@ function carton(F,lzc,yb,Wc,detail){
 // ---- Cookie, mint and pantry bay (faces the through lane): Quantum Cookies #44/#45/#102, Mintkind #25, Red Mill #50,
 // Rootkind #53/#54, Sapstone broth #55 -------------------------------------------------------------------------------
 function bay2(F,B){
+ cabinet(F,B)
  const {box,put,sign,col,discX,ball,beam,face,tubeP,spiral}=F
  const L=3.6, D=.6
  box(0,B+.15,0,D,.3,L,PLUM)
@@ -702,27 +868,144 @@ function bay2(F,B){
 // a lit cooler section for Sunpogo, east half a vial rack for Sporesip. lz -1.8..0 Sunpogo, lz 0.05..1.8 Sporesip.
 const SUN3=[ // [top colour, base colour, mid band]
  ['#6b2fb0','#2f1170','#4a1f8e'],['#37c97d','#0f6b45','#1f9a60'],['#ff7a2b','#a8340f','#e0561d']]
-function sunCan(F,x,y,z,k){
- const {put,col,beam,ball}=F, [top,base,mid]=SUN3[k%3], h=.15, r=.042
- col(x,y,z,r,h*.3,base); col(x,y+h*.3,z,r,h*.2,mid); col(x,y+h*.5,z,r,h*.5,top)     // gradient that darkens toward the base
- col(x,y,z,r*.9,.006,'#c3ccd6'); col(x,y+h,z,r*.86,.008,'#c3ccd6')
- const fx=x-r-.002
- if(k%3===0)for(let i=0;i<3;i++)put('post',fx,y+h*.62+i*.014,z+(i-1)*.004,.016,.006,.018,'#ff6fb5',0,0,PI/2+.25,true)   // gel discs
- if(k%3===1)for(let i=0;i<4;i++)beam([fx,y+h*(.8-i*.08),z+(i%2?.02:-.02)],[fx,y+h*(.72-i*.08),z+(i%2?-.02:.02)],.004,'#ffe23a',true)   // yellow spiral
- if(k%3===2)for(let i=0;i<5;i++){const a=i*tau/5;put('seed',fx,y+h*.66+sin(a)*.016,z+cos(a)*.016,.004,.011,.008,'#5aa9ff',0,0,0,true)}   // blue gel flower
- put('seed',fx,y+h*.2,z+r*.4,.012,.014,.014,k%3===2?'#9be13a':'#ff9a1f'); put('stone',fx,y+h*.2+.016,z+r*.4,.004,.012,.006,'#5ac43a')   // the fruit and its leaf
- put('box',fx-.001,y+h*.84,z,.003,.016,.062,'#fff0c8')                                                                 // name stripe
+// The east side is especially visible from the tower. Flutes and stitched teal edging continue
+// along both gondolas, keeping the bottom shelf and its product labels accessible.
+function cabinet(F,B,canopy=false){
+ const {box,put}=F
+ for(const end of [-1,1]){
+  const z=end*1.805
+  box(0,B+1.03,z,.53,1.49,.015,'#843553')
+  for(let i=-2;i<=2;i++){
+   const x=i*.092
+   box(x,B+1.03,z+end*.012,.054,1.41,.012,'#531b3d')
+   box(x-.026,B+1.03,z+end*.02,.01,1.38,.009,'#c85c67')
+  }
+  for(const y of [.305,.85,1.42,1.78]){
+   box(0,B+y,z,.635,.061,.059,y>.31?'#318d8f':COPPER)
+   for(const k of [-1,1]){
+    box(k*.266,B+y,z,.086,.086,.064,BRASS)
+    put('stone',k*.266,B+y,z+end*.036,.018,.018,.01,'#ffef9a')
+   }
+  }
+  for(const x of [-.281,.281])box(x,B+1.03,z,.018,1.44,.026,'#cc5265')
+ }
+ box(-.298,B+.155,0,.016,.216,3.5,'#6b2041')
+ box(-.306,B+.257,0,.028,.027,3.53,'#c8485b')
+ box(-.308,B+.027,0,.016,.052,3.56,'#411933')
+ for(const z of [-.9,.9]){
+  box(-.314,B+.161,z,.026,.11,.36,BRASS)
+  box(-.331,B+.162,z,.012,.077,.319,'#502139')
+  box(-.34,B+.182,z,.015,.018,.294,'#ffdb87',0,0,0,true)
+ }
+ for(const y of [.45,.85,1.2,1.42,1.792]){
+  if(y>1.5&&!canopy)continue // open clearance for Quantum Cookies and Solarchew
+  const lip=y===1.42?-.33:-.281
+  if(y===1.792)box(-.02,B+y,0,.522,.032,3.493,'#74314b')
+  box(lip,B+y,0,.024,.032,3.48,'#267885')
+  box(lip-.014,B+y+.01,0,.007,.012,3.482,'#71e6c6')
+  if(y<.8)continue
+  box(-.127,B+y-.022,0,.22,.012,3.46,'#f99758')
+  for(let i=0;i<8;i++){
+   const z=-1.51+i*.43
+   put('post',-.264,B+y-.026,z,.039,.009,.039,COPPER)
+   put('post',-.264,B+y-.032,z,.032,.005,.032,'#ffe493',0,0,0,true)
+   box(-.222,B+y-.034,z,.1,.013,.29,'#ffcd76',0,0,0,true)
+  }
+ }
 }
-function vial(F,x,y,z,k,s=1){
- const {put,col,ball}=F, c=['#c64cff','#ff3f8e','#ffd21f','#ff8a1f','#5df050'][k%5], r=.026*s, h=.075*s
- col(x,y,z,r,h,c,true)                                                              // glowing liquid
- col(x,y+h*.36,z,r*1.07,h*.4,'#9fdcf2')                                             // pale blue label wrap with the cloud
- const fx=x-r*1.08
- put('seed',fx,y+h*.62,z,.004*s,.011*s,.013*s,'#ff8a1f'); put('seed',fx,y+h*.55,z,.003*s,.008*s,.007*s,'#ffb15a')   // cloud cap
- put('box',fx,y+h*.47,z,.004*s,.01*s,.004*s,'#ffd8a0'); put('seed',fx,y+h*.4,z-.009*s,.003*s,.005*s,.007*s,'#ff8a1f'); put('seed',fx,y+h*.4,z+.009*s,.003*s,.005*s,.007*s,'#ff8a1f')
- put('dome',x,y+h,z,r,.018*s,r,'#dff3ff'); col(x,y+h+.016*s,z,r*.55,.012*s,'#dff3ff'); col(x,y+h+.026*s,z,r*.78,.02*s,'#f6f6f6')
+
+// Gold compression joints, suspended sliced fruits, linked syrup spheres and pressure gauges.
+// Everything is above the header on the stock side of the rail.
+function sodaWorks(B){
+ const S=enamelShop(-18,B,16.25),{lathe,hose,star,gem}=S
+ const pink='#ff1389', orange='#ff9d09'
+ function collar(u,y,d,r=.066){
+  hose([[u-.061,y,d,r*.74,COPPER],[u-.047,y,d,r,BRASS],[u-.027,y,d,r,'#ffe484'],[u-.021,y,d,r*.93,COPPER],[u+.027,y,d,r*.93,BRASS],[u+.04,y,d,r,'#ffed93'],[u+.052,y,d,r,COPPER],[u+.06,y,d,r*.72]],BRASS,8)
+ }
+ function fruit(u,y,d,r,k){
+  const c=[orange,pink,'#bade18','#eb4bcc'][k], rind=['#da5219','#aa104d','#386736','#691458'][k]
+  gem(u,y,d,r,r,.125,c,rind,12)
+  gem(u,y,d+.084,.88*r,.88*r,.049,c,IVORY,12)
+  for(let i=0;i<8;i++){
+   const a=i*tau/8,dx=sin(a)*r,dy=cos(a)*r
+   hose([[u+dx*.2,y+dy*.2,d+.138,.009],[u+dx*.75,y+dy*.75,d+.117,.006]],k===2?rind:'#fff1aa',4)
+   if(k)gem(u+dx*.53,y+dy*.53,d+.132,.012,.021,.01,rind,rind,5)
+  }
+  star(u,y,d+.143,r*.57,'#fff995',7)
+  if(k===1||k===3)for(let i=-1;i<=1;i++)hose([[u,y+.74*r,d+.076,.009],[u+i*.079,y+r+.02,d+.088,.048],[u+i*.163,y+r+.084-.047*Math.abs(i),d+.086,0]],'#87cd18')
+  ctx.beam([-18-u,B+y+r*.82,16.25+d],[-18-u,B+3,15.85],.012,BRASS)
+ }
+ // The feed descends from the pennant rod, then loops up into the first flask.
+ hose([[-.24,2.77,-.37,.035],[-.24,2.45,-.37,.035],[-.2,2.334,-.34,.035],[-.119,2.29,-.31,.035],[.064,2.29,-.26,.035],[.126,2.351,-.235,.035],[.14,2.47,-.205,.035],[.23,2.49,-.15,.035],[1.15,2.49,0,.035]],pink)
+ fruit(-.232,2.59,-.37,.166,0)
+ fruit(.298,2.51,-.138,.193,1)
+ for(const [u,y,d] of [[-.09,2.29,-.296],[.562,2.49,-.096],[.833,2.49,-.056]])collar(u,y,d)
+ for(const [u,c,shadow,edge] of [[1.155,pink,'#911349','#ffaddd'],[2.63,orange,'#bd4820','#ffe15d']]){
+  lathe(u,2.176,0,[[0,.21,'#512654'],[.036,.242,'#8b3d4b'],[.059,.245,BRASS],[.069,.234,'#ffeb82'],[.08,.18,'#3e273e'],[.102,.18,shadow],[.165,.25,c],[.296,.29,c],[.342,.29,edge],[.356,.29,'#fff7d1'],[.368,.29,'#865986'],[.487,.257,'#ba81bc'],[.574,.17,'#eebcf5'],[.594,.102,'#ffe0fe'],[.664,.106,'#9364c5'],[.665,.141,COPPER],[.728,.142,BRASS],[.751,.131,'#ffe370'],[.751,0,COPPER]],14,.92,.17)
+  for(let i=0;i<12;i++){
+   const a=i*2.4,h=.161+(i%6)*.031,r=.011+(i%3)*.007
+   gem(u+.205*sin(a),2.176+h,.265-.09*sin(a)**2,r,r,r,'#fffecb',edge,6)
+  }
+  for(const side of [-1,1]){
+   hose([[u+side*.223,2.41,.123,0],[u+side*.217,2.57,.17,.013],[u+side*.168,2.68,.174,.009],[u+side*.084,2.733,.146,0]],ICE,5)
+   for(let j=0;j<3;j++){
+    const x=side*(.032+j*.045)
+    gem(u+x,2.88,.134-2*x*x,.015,.015,.012,ICE,COPPER,6)
+    gem(u+x*1.5,2.217,.221-1.3*x*x,.014,.014,.012,BRASS,'#703636',6)
+   }
+  }
+  for(let j=0;j<5;j++){
+   const x=u+.164+.059*sin(j*4),y=2.834+j*.089,r=.021+.01*(j%3)
+   gem(x,y,.025,r,r,r,'#b574df','#94faef',8)
+   gem(x-.009,y+.012,.025+r,.007,.009,.004,ICE,ICE,5)
+  }
+  // Gauge faces tilt towards the cream edge of the cabinet.
+  const g=u+.43
+  hose([[g,2.173,0,.011],[g,2.67,0,.014]],TEAL)
+  gem(g,2.65,.044,.129,.135,.064,BRASS,COPPER)
+  gem(g,2.65,.097,.109,.114,.022,ICE,INK)
+  hose([[g-.022,2.614,.121,.01],[g+.063,2.715,.121,.006]],'#ee283d',4)
+  gem(g,2.65,.125,.019,.019,.01,INK,INK,6)
+  for(const k of [-1,1])collar(u+k*.326,2.49,0,.087)
+ }
+ hose([[1.395,2.49,0,.044],[1.846,2.49,0,.043],[1.95,2.56,0,.043],[1.95,2.88,0,.043],[1.994,2.992,0,.043],[2.13,3.081,0,.043],[2.32,3.09,0,.043],[2.49,3.053,0,.043],[2.619,2.977,0,.043],[2.63,2.88,0,.045]],pink)
+ for(const [u,y] of [[1.77,2.49],[2.189,3.083],[2.388,3.082]])collar(u,y,0)
+ hose([[2.859,2.49,0,.044],[3.51,2.49,0,.044],[3.646,2.56,0,.045],[3.823,2.602,0,.043],[4.16,2.602,0,.044],[4.267,2.536,0,.046],[4.54,2.5,0,.046],[5.52,2.5,0,.045],[5.716,2.586,0,.045],[5.83,2.725,0,.045],[5.83,3,0,.045]],orange)
+ fruit(3.525,2.49,0,.233,2)
+ fruit(4.414,2.522,0,.201,3)
+ for(const [u,y] of [[3.861,2.6],[4.782,2.5],[5.397,2.5]])collar(u,y,0,.082)
+ // High siphon over the cookie bay, fixed to the header rail at both ends.
+ hose([[1.155,2.9,0,.037],[1.155,3.028,0,.036],[1.055,3.132,0,.036],[.877,3.15,0,.036],[.715,3.081,-.04,.036],[.694,3,-.39,.036]],pink)
+ ctx.beam([-23.83,B+3,16.25],[-23.83,B+3,15.85],.047,BRASS)
+ S.finish('Pantry Row • juice siphons')
+}
+
+// Small turned packs share the same coloured mesh. No high-resolution spheres on the labels.
+function sunCan(S,u,y,d,k){
+ const {lathe,hose,star}=S,[top,base,mid]=SUN3[k],r=.047
+ lathe(u,y,d,[[0,r*.86,base],[.013,r,'#ffdbaa'],[.023,r,base],[.094,r,mid],[.168,r,top],[.177,r*.91,'#ffa6b8'],[.185,r*.92,ICE],[.185,0,'#81afc0']],8,1,.075)
+ if(d<.1)return
+ // Fruit mark and the gel-disc, spiral and flower emblems.
+ star(u-.013,y+.035,d+.048,.014,k===2?'#95ff48':ORANGE,6,.84)
+ const f=d+.05
+ if(k===0)for(let j=0;j<3;j++)star(u,y+.075+j*.019,f,.022,'#ff8bc8',4,.88,.36)
+ if(k===1)hose(Array.from({length:5},(_,j)=>[u+(j%2?.019:-.019),y+.071+j*.014,f,.005]),'#fff423',4)
+ if(k===2)star(u,y+.101,f,.027,'#73bfff',5,.55)
+ hose([[u-.028,y+.147,f,.006],[u+.028,y+.147,f,.006]],IVORY,4)
+}
+function vial(S,u,y,d,k,s=1){
+ const {lathe,hose,star}=S,c=['#c64cff','#ff3f8e','#ffd21f','#ff8a1f','#5df050'][k%5],r=.039*s,h=.14*s
+ lathe(u,y,d,[[0,r*.78,'#4d2044'],[h*.054,r,BRASS],[h*.16,r,c],[h*.21,r*1.03,'#a9deff'],[h*.26,r*1.03,'#5d287c'],[h*.57,r*1.03,'#b231c2'],[h*.63,r,'#d8faff'],[h*.73,r,c],[h*.815,r*.48,c],[h*.85,r*.48,ICE],[h*.86,r*.66,COPPER],[h*.98,r*.66,BRASS],[h,r*.51,'#ffefad'],[h,0,BRASS]],8,1,.07)
+ if(d<.05)return
+ const f=d+r*1.06
+ hose([[u,y+h*.27,f,.003*s],[u,y+h*.46,f,.004*s]],ICE,4)
+ for(const i of [-1,0,1])star(u+.011*s*i,y+h*(i?.457:.508),f,i?.009*s:.012*s,ICE,4,.84,.85)
+ star(u,y+h*.271,f,.012*s,ICE,4,.76,.35)
 }
 function drinks(F,B){
+ cabinet(F,B,true)
+ sodaWorks(B)
+ const S=enamelShop(-19.8,B,16.25)
  const {box,put,sign,col,plate}=F
  const L=3.6, D=.6
  box(0,B+.15,0,D,.3,L,PLUM)
@@ -734,23 +1017,30 @@ function drinks(F,B){
  // ---- Sunpogo cooler section, lit pale back and glowing shelf edges
  box(.235,B+.88,-.9,.01,.8,1.7,'#2fb3b6',0,0,0,true)      // burger2 seat: coloured lit back, not a pale void
  for(const y of [.45,.85,1.2])box(-.27,B+y,-.9,.012,.012,1.7,'#46dff0',0,0,0,true)
- for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(F,-.16+row*.1,B+y+.016,-1.72+i*.12+row*.06,i%3)
+ for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(S,1.72-i*.12-row*.06,y+.016,.16-row*.1,i%3)
  for(let i=0;i<3;i++)box(-.03,B+.45+.1,-1.55+i*.57,.3,.2,.5,SUN3[i][1])
  // ---- Sporesip vial rack: two stepped risers (shelf .85 and shelf .45), a giant hero vial on the top shelf
  for(const [y,steps] of [[.85,3],[.45,3]])for(let st=0;st<steps;st++){
   const sx=-.16+st*.11, hy=.045*(st+1)
   box(sx,B+y+.016+hy/2,.95,.1,hy,1.62,'#3a2230')
-  for(let i=0;i<13;i++)vial(F,sx-.0,B+y+.016+hy,.2+i*.12,i+st*2+(y===.85?0:1))
+  for(let i=0;i<13;i++)vial(S,-.2-i*.12,y+.016+hy,-sx,i+st*2+(y===.85?0:1))
  }
- for(const [hz,k] of [[.45,0],[.95,2],[1.45,4]])vial(F,0,B+1.2+.016,hz,k,1.55)                 // hero vials on the top shelf
+ for(const [hz,k] of [[.45,0],[.95,2],[1.45,4]])vial(S,-hz,1.216,.125,k,1.24)                 // hero vials on the top shelf
  // ---- header: two logo plates
  box(.14,B+2.0,0,.04,.34,L,'#14101f')
+ box(.119,B+2.0,.9,.054,.386,1.714,COPPER)
+ box(.085,B+2.0,.9,.024,.354,1.675,BRASS)
+ box(.137,B+2.0,-.9,.055,.388,1.74,'#177865')
+ for(const z of [-1.735,-.065,.065,1.735])put('stone',.078,B+2.0,z,.025,.035,.035,BRASS)
+ S.finish('Pantry Row • drinks')
  plate('sunpogo-logo',512,128,(a,w,h)=>{a.fillStyle='#14101f';a.fillRect(0,0,w,h);bubble(a,'Sunpogo',['#2a5cff','#ff7a4a','#ffd21f','#ff3fa0','#18c3c3','#ff8f1f','#1aa9a9'],w,h,22)},.105,B+2.0,-.9,1.6,.32)
  plate('sporesip-logo',512,128,(a,w,h)=>{
-  a.fillStyle='#7fcff0';a.fillRect(0,0,w,h);a.fillStyle='#ff9a2f'
-  for(const [x,y,r] of [[256,46,50],[200,60,38],[312,60,38],[240,34,34],[286,36,32],[150,98,36],[210,104,40],[270,108,40],[330,102,38],[390,96,34]]){a.beginPath();a.arc(x,y,r,0,tau);a.fill()}
-  a.fillStyle='#14101f';a.font='900 70px "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif';a.textAlign='center';a.textBaseline='middle';a.fillText('sporesip',256,72,420)
- },.105,B+2.0,.9,1.6,.32)
+  a.fillStyle='#ffbb51';a.fillRect(0,0,w,h)
+  a.fillStyle='#391036';a.font='900 86px "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif';a.textAlign='center';a.textBaseline='middle';a.fillText('Sporesip',305,68,369)
+  a.fillStyle='#702188';a.beginPath();a.arc(62,64,52,0,tau);a.fill()
+  a.fillStyle='#ffecff';a.fillRect(57,51,9,42)
+  for(const [x,y,r] of [[62,42,16],[45,52,13],[79,52,13],[54,91,7],[65,91,8],[74,91,6]]){a.beginPath();a.arc(x,y,r,0,tau);a.fill()}
+ },.071,B+2.0,.9,1.6,.32)
  for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
  box(.14,B+1.7,0,.05,.6,.04,'#3a2230')
  valveMist(F,B)
@@ -778,7 +1068,7 @@ export default function build(){
  // SipZip water bottles: east end of Pantry Row, north of the Spindle screen. The header's authored front is local -x, so SOUTH used to
  // aim it into the Spindle core wall; -PI/4 turns it north-west, toward the shopping aisle, Pantry Row's coolers and the lane.
  // Nudged 0.1 m east and 0.2 m north so the header's south-west tip clears the Pantry Row mast (-17.62, 15.25).
- sipzip(frame(-16.95,15.55,-PI/4),Y1)
+ sipzipKiosk(frame(-16.95,15.55,-PI/4),Y1)
  sipzip(frame(34.8,35.85,-PI/4),ctx.D.levels['2']+.08)      // SipZip beside the Canyon Daypack, Adventure Club trail wall (A4)
 
  bay2(frame(-23.6,16.25,NORTH),Y1)

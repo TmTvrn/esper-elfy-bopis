@@ -19,6 +19,7 @@ export default function build(){
  const {put,sign,group}=ctx
  group('jewelry2')   // spinner now stands in the Opal Atelier, level 2
  const Y0=12.08                              // level 2 floor finish
+ atelier(Y0)
  const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
  const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
  const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
@@ -30,6 +31,8 @@ export default function build(){
   // part(kind, centre u,h,v, half-extents or size w,h,d, colour, roll in face plane, tilt about local x, lit, local yaw)
   const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false,yaw=0)=>{
    const [X,Y,Z]=at(u,h,v)
+   // Use the shared low-poly kit for the tiny enamel parts on the four-sided spinner.
+   if(k==='seed'&&Math.max(w,hh,d)<.09)k=Math.max(w,hh,d)<.014?'stone':'round'
    if(!roll&&!tilt&&!yaw)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
    else put(k,X,Y,Z,w,hh,d,c,qy(ry+yaw).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
   }
@@ -242,4 +245,407 @@ export default function build(){
    sign('Plume Shard',...f.at(0,2.14,HCARD+.009),.5,.1,'#14131b',f.ry,'#d2d9df')
   }
  }
+}
+
+// The pick face and the court share one opaque, vertex-painted batch. Coordinates
+// are plan metres relative to the finished floor. Folds and stone cuts have
+// discontinuous colours at their ridges, with softer gradients inside a facet.
+function atelier(floor){
+ const xyz=[],rgb=[],colors=new Map(),tau=2*PI
+ const cream='#fff4cd',shine='#fffdf7',gold='#ffbd50',bronze='#a95024',plum='#391638',berry='#8c2554'
+ const opal=['#7bf9ff','#74b4ff','#b896ff','#ff98e2','#ffca98','#fffcc1']
+ const paints=['#cf3986','#ff6585','#ff972a','#42dabb','#14abd3','#8882ff','#c953ec','#fe61b3','#f07940','#922ece']
+ const point=(p,c)=>{
+  if(!colors.has(c))colors.set(c,new T.Color(c))
+  const k=colors.get(c)
+  xyz.push(p[0],p[1],-p[2]);rgb.push(k.r,k.g,k.b)
+ }
+ const tri=(a,b,c,A,B=A,C=A)=>{point(a,A);point(b,B);point(c,C)}
+ const quad=(a,b,c,d,A,B=A,C=A,D=A)=>{tri(a,b,c,A,B,C);tri(a,c,d,A,C,D)}
+ const box=(x,y,z,w,h,d,col)=>ctx.box(x,floor+y,z,w,h,d,col)
+ const bead=(x,y,z,r,h,d,col)=>ctx.put('stone',x,floor+y,z,r,h,d,col,0,0,0,true)
+ const rod=(a,b,r,c)=>ctx.beam([a[0],floor+a[1],a[2]],[b[0],floor+b[1],b[2]],r,c)
+ const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
+ const around=(pts,fn)=>pts.forEach((a,i)=>fn(a,pts[(i+1)%pts.length],i))
+ function fan(o,pts,col,rim=col){
+  around(pts,(a,b)=>tri(o,a,b,col,rim,rim))
+ }
+ function strip(a,b,c,d=c){
+  around(a,(p,q,i)=>quad(p,q,b[(i+1)%a.length],b[i],c,c,d,d))
+ }
+ const circle=(x,y,z,r,d,n=16)=>ring(n,a=>[x+r*cos(a),y,z+d*sin(a)])
+ function base(x,y,z,r,d,h,col,rim=cream){
+  const bottom=circle(x,y,z,r,d),top=circle(x,y+h,z,r*.96,d*.96)
+  strip(bottom,top,col,rim);fan([x,y+h,z],top,col,rim)
+ }
+ // Cut bicone with off-axis pavilion highlights. Also used as the faceted
+ // enamel in the small blister packs and as the crown's central prism.
+ function drop(x,y,z,r,h,c=opal,d=r){
+  around(ring(6,a=>[x+r*cos(a),y,z+d*sin(a)]),(a,b,k)=>{
+   tri(a,b,[x,y+h,z],c[k],c[(k+1)%6],shine)
+   tri(a,b,[x,y-h,z],c[(k+3)%6],c[k],k%2?cream:opal[1])
+  })
+ }
+ function star(p,r,n=4,col=gold){
+  const rim=ring(2*n,(a,k)=>p(sin(a)*r*(k%2?.36:1),cos(a)*r*(k%2?.36:1),0))
+  around(rim,(a,b,i)=>tri(p(0,0,.008),a,b,i%2?col:cream,col,i%2?bronze:shine))
+ }
+ const front=(x,y,z)=>(a,b,v=0)=>[x+a,y+b,z-v]
+ const wall=(x,y,z)=>(a,b,v=0)=>[x-v,y+b,z-a]
+ function hoop(p,r,b,w,angle=0,n=18){
+  const loop=(a,k)=>p(r*cos(a)*k*cos(angle)-b*sin(a)*k*sin(angle),r*cos(a)*k*sin(angle)+b*sin(a)*k*cos(angle),-.051*sin(a))
+  const outer=ring(n,a=>loop(a,1)),inner=ring(n,a=>loop(a,1-w/r))
+  strip(outer,inner,gold,cream)
+ }
+ function planet(x,y,z,r,col){
+  const p=front(x,y,z)
+  const rim=ring(10,a=>p(r*cos(a),r*sin(a)))
+  around(rim,(a,b,i)=>tri(a,b,p(-.21*r,.33*r,.039),i<5?col:plum,col,i===3?shine:col))
+  hoop(p,r*1.53,r*.65,.026,.46)
+  star(front(x-.28*r,y+.61*r,z-.032),r*.25)
+ }
+
+ // Knit rail, south face. The shallow lip at 1.3 m retains the original
+ // hanging tab positions. Hooks, cards and pins fit behind the fascia.
+ const left=32.38,right=37.5,m=(left+right)/2,L=right-left
+ box(m,.79,28.835,L,1.3,.19,berry)
+ quad([left,.21,28.736],[right,.21,28.736],[right,1.4,28.736],[left,1.4,28.736],plum,'#5b1033','#b3375b','#78143f')
+ box(m,.115,28.767,L,.23,.42,plum)
+ box(m,1.451,28.69,L,.302,.272,berry)
+ box(m,1.392,28.555,L-.08,.127,.005,'#54132e')
+ box(m,1.605,28.997,L,.014,.88,'#bc437c')
+ for(const y of [.2,1.322,1.574]){
+  box(m,y,28.659,L,.064,.21,bronze)
+  quad([left,y-.019,28.552],[right,y-.019,28.552],[right,y+.026,28.552],[left,y+.026,28.552],bronze,gold,cream,gold)
+  box(m,y+.028,28.557,L,.009,.012,cream)
+  box(right-.017,y,29,.04,.064,.9,gold)
+ }
+ for(const x of [left+.038,right-.038]){
+  box(x,.89,28.647,.072,1.38,.19,gold)
+  box(x,.08,28.586,.084,.12,.068,gold)
+  for(const y of [.2,1.55]){
+   drop(x,y,28.544,.053,.112,[gold,bronze,gold,bronze,cream,gold],.008)
+   drop(x,y,28.536,.044,.085,opal,.01)
+  }
+ }
+ // Gem set end panel.
+ quad([37.503,.24,28.59],[37.503,.24,29.41],[37.503,1.53,29.41],[37.503,1.53,28.59],plum,berry,'#b84b77','#701039')
+ for(const z of [28.62,29.38])box(37.505,.88,z,.014,1.32,.021,gold)
+ drop(37.503,.84,29,.012,.22,opal,.12)
+ for(let i=0;i<10;i++){
+  const x=m+(i-4.5)*.489
+  star(front(x,1.446,28.549),.058)
+  for(let row=0;row<2;row++){
+   const y=1.041-row*.54,c=paints[(i+row*3)%10]
+   const corners=[[-.18,.228],[.18,.228],[.215,.19],[.215,-.19],[.18,-.228],[-.18,-.228],[-.215,-.19],[-.215,.19]]
+   const plate=(z,s=1,dx=0,dy=0)=>corners.map(([a,b])=>[x+dx+a*s,y+dy+b*s,z])
+   const face=plate(28.651),inner=plate(28.644,.95)
+   fan([x,y,28.732],plate(28.732,1.02,.02,-.036),'#48112b')
+   strip(plate(28.674),face,plum,c);strip(face,inner,c,cream)
+   fan([x,y+.08,28.644],inner,c,c)
+   const Y=y+.167
+   box(x,Y,28.641,.117,.032,.006,plum)
+   rod([x,Y,28.76],[x,Y,28.591],.016,gold)
+   rod([x,Y,28.591],[x-.026,Y+.057,28.571],.017,gold)
+   for(const a of [-1,1])star(front(x+.153*a,y+.115*a,28.638),.032)
+   const pin=paints[(i+2)%10],h=y-.04
+   fan([x,h-.03,28.639],ring(8,a=>[x+.132*cos(a),h-.03+.122*sin(a),28.639]),plum,'#772554')
+   if(!row)planet(x,h,28.618,.123,pin)
+   else if(i<5){
+    for(const side of [-1,1])for(let k=0;k<3;k++){
+     tri([x,h,28.628],[x+.18*side,h+.085-k*.067,28.618],[x+.072*side,h-.064-k*.031,28.61],pin,cream,pin)
+    }
+    bead(x,h,28.603,.14,.117,.034,pin)
+    for(let j=-1;j<=1;j++){
+     const ex=x+.064*j,ey=h+.04-.029*Math.abs(j)
+     bead(ex,ey,28.57,.032,.041,.01,cream)
+     bead(ex+.005,ey,28.563,.019,.026,.008,plum)
+    }
+    tri([x-.029,h-.037,28.565],[x+.025,h-.037,28.565],[x,h-.07,28.56],plum,plum,cream)
+   }else if(i<8){
+    for(let k=-2;k<=2;k++)drop(x+k*.066,h-.017,28.598,.04,.15-.032*Math.abs(k),opal,.024)
+    box(x,h-.099,28.578,.312,.039,.031,gold)
+   }else for(const s of [-1,1]){
+    rod([x+.05,h+.124,28.616],[x+s*.085,h-.04,28.598],.01,gold)
+    star(front(x+s*.085,h-.056,28.59),.09,5)
+   }
+  }
+ }
+
+ // Calyx Orbit sample. Its inclined enamel bowl sits over the existing
+ // wardrobe finial. Two copper ribs and a raised vein fold each pearl blade.
+ const brooch=(a,b,d=0)=>[36.72+.88*a+.47*d,2.037+b,28.86+.47*a-.88*d+.16*b]
+ const oval=(r,d)=>ring(24,a=>brooch(.585*r*cos(a),.466*r*sin(a)-.074*r*cos(a),d))
+ strip(oval(1,-.035),oval(1,.062),plum,bronze)
+ strip(oval(1,.062),oval(.948,.071),gold,cream)
+ fan(brooch(0,0,.034),oval(.948,.071),'#3e102f','#9d2855')
+ for(const angle of [0,1.8,-1.8]){
+  const petal=(w,l,h)=>brooch(w*cos(angle)+l*sin(angle),l*cos(angle)-w*sin(angle),h)
+  const shape=[[0,.025,.148],[.15,.145,.18],[.191,.312,.16],[.12,.48,.185],[0,.628,.228]]
+  for(const s of [-1,1]){
+   for(let i=0;i<4;i++){
+    const [w,a,h]=shape[i],[r,b,k]=shape[i+1]
+    const A=petal(s*w,a,h),B=petal(s*r,b,k)
+    quad(A,B,petal(s*r*1.1,b,k-.047),petal(s*w*1.1,a,h-.047),cream,gold,bronze,'#77301f')
+    const C=petal(0,a,h+.052),D=petal(0,b,k+.052)
+    quad(A,B,D,C,s>0?'#d89685':'#ebbad7',cream,shine,i%2?'#ffe8cf':'#ddd3ff')
+    tri(C,petal(.006*s,a,h+.054),B,gold,bronze,cream)
+   }
+  }
+ }
+ const [bx,by,bz]=brooch(0,.04,.245)
+ bead(bx,by,bz,.154,.154,.13,gold)
+ drop(bx+.045,by,bz-.086,.133,.158,opal,.122)
+ star(front(bx+.032,by+.046,bz-.185),.061)
+ for(const s of [-1,1])for(const i of [0,1]){
+  const a=brooch(s*(.26+i*.14),-.145,.16),b=[a[0],a[1]-.065-i*.038,a[2]]
+  rod(a,b,.007,gold);drop(b[0],b[1]-.08,b[2],.047,.091)
+ }
+
+ // Hinge case and spiral candy-link stand.
+ base(35.9,1.611,28.79,.31,.18,.027,plum)
+ base(35.9,1.638,28.79,.288,.17,.041,berry,gold)
+ const lid=(r,d)=>ring(16,a=>[35.9+.274*r*cos(a),1.81+.18*r*sin(a),28.927+.04*sin(a)-d])
+ strip(lid(1,0),lid(.925,.015),gold,cream)
+ fan([35.9,1.81,28.917],lid(.925,.015),berry,plum)
+ star(front(35.9,1.81,28.88),.09)
+ base(37.277,1.611,28.89,.174,.18,.058,bronze,gold)
+ rod([37.277,1.664,28.89],[37.277,2.15,28.89],.014,gold)
+ const coil=a=>[37.277+.17*cos(a),1.706+.033*a,28.89+.15*sin(a)]
+ for(let i=0;i<38;i++){
+  const a=coil(i*.33),b=coil((i+1)*.33)
+  quad(a,b,[b[0],b[1]+.016,b[2]],[a[0],a[1]+.016,a[2]],bronze,gold,cream,gold)
+ }
+ for(let j=0;j<5;j++){
+  const p=front(37.16+.066*j,2.1-.05*j,28.74-.018*(j%2))
+  const link=r=>ring(10,a=>p(.07*r*cos(a),.048*r*sin(a),0))
+  strip(link(1),link(.6),paints[j],cream)
+ }
+ drop(37.42,1.783,28.74,.046,.078)
+
+ // The silk is gathered at the north end of the court. Alternate high
+ // valleys with low ridges. Tint one side of each fold with its adjacent
+ // colour so the cyan seams and honey highlights turn across the cloth.
+ const silk=['#9d4aa9','#ff79b8','#ffb392','#fff2aa','#84eff9','#68acff','#d8acff','#fd8cdc']
+ const shade=['#661e68','#b33b7e','#ed738c','#e39067','#45aecd','#5c65b2','#935bc1','#b05bbb']
+ for(let j=0;j<5;j++){
+  const axis=j===4?38.73:27.64+3*j
+  const width=j===4?1.03:2.14
+  function fold(i,k){
+   const t=i/12,spread=.37+.63*sin(.46+2.25*t)
+   const z=24.98+9.4*t+.22*sin(k*1.58)*sin(PI*t)
+   const x=axis+width*(k/6)*spread+.14*sin(2*PI*t+j)
+   const y=5.035-(.28+.56*sin(PI*t))*(k%2?.59:1)*sin(PI*t)-.18*sin(PI*k/6)
+   return [x,y,z]
+  }
+  for(let i=0;i<12;i++)for(let k=0;k<6;k++){
+   const a=fold(i,k),b=fold(i+1,k),c=fold(i+1,k+1),d=fold(i,k+1)
+   const n=(i+Math.floor(k*.5)+j*3)%8,m=(n+1)%8,l=(n+7)%8
+   const P=k%2?shade:silk
+   tri(a,b,c,P[n],silk[m],P[l]);tri(a,c,d,P[m],silk[n],shade[l])
+  }
+ }
+ // The new settings share the existing suspension points and surround
+ // the two gold hoops and the original crystal pendants.
+ for(const [x,z,r,N] of [[37,31.7,1.1,22],[34.65,31.75,.62,16]]){
+  const y=3.27
+  const rim=(rr,h)=>circle(x,h,z,rr,rr,32)
+  strip(rim(r+.041,y-.053),rim(r+.041,y+.056),bronze,gold)
+  strip(rim(r+.042,y+.035),rim(r+.042,y+.055),gold,cream)
+  strip(rim(r-.043,y-.053),rim(r+.041,y-.053),bronze,cream)
+  for(let k=0;k<N;k++){
+   const a=k*tau/N,X=x+r*cos(a),Z=z+r*sin(a),big=r>1
+   const len=big?.2+.09*(k%3):.16+.08*(k%3)
+   const h=.125+(k%2?.006:.072)
+   drop(X,y-len-(big?.07:.06),Z,big?.084:.063,h)
+   if(!(k%2)){
+    drop(X,y+.16,Z,.079,.157,[gold,cream,gold,bronze,cream,gold])
+    drop(X,y+.16,Z,.083,.112)
+   }
+   // Pearl festoons between alternate raised settings.
+   if(k%2)for(let i=1;i<9;i++){
+    const t=i/9,ang=a+(t*2-1)*tau/N
+    const B=y-.055-.202*sin(t*PI)
+    bead(x+r*cos(ang),B,z+r*sin(ang),.025,.028,.025,i%2?cream:'#ffbfde')
+   }
+  }
+  drop(x,y-.12,z,r*.116+.046,r*.19+.188)
+ }
+ for(const s of [-1,1])star(front(36.1+s*1.88,2.205,30.2),.128)
+ for(const y of [1.956,2.45])box(36.1,y,30.214,3.53,.028,.046,gold)
+
+ // Tiara bands wrap around each of the three Calyx presentation boxes.
+ // The rear boxes stay open to view and all three nameplates stay in place.
+ const tones=[['#ff712c','#ffb326','#fff58c'],['#139797','#21e2de','#afffee'],['#8738cf','#d87fff','#ffc4ef']]
+ for(let k=0;k<3;k++){
+  const z=30.11-k*.46,[deep,c,light]=tones[k]
+  base(39.247,.958,z,.13,.19,.015,plum)
+  base(39.247,.973,z,.122,.181,.055,'#cf927f','#fff2d2')
+  const wrap=(a,h)=>[39.338-.214*cos(a),1.032+h+.027*(1-cos(a)),z-.177*sin(a)]
+  for(let j=0;j<12;j++){
+   const a=-PI/2+j*PI/12,b=a+PI/12
+   const h=i=>.06+.102*Math.abs(cos(i*PI/4))
+   quad(wrap(a,0),wrap(b,0),wrap(b,.034),wrap(a,.034),bronze,gold,cream,gold)
+   quad(wrap(a,.034),wrap(b,.034),wrap(b,h(j+1)),wrap(a,h(j)),deep,c,light,c)
+   quad(wrap(a,h(j)),wrap(b,h(j+1)),wrap(b,h(j+1)+.021),wrap(a,h(j)+.021),bronze,gold,cream,gold)
+   if(!(j%4)){
+    const u=wrap(a,h(j)+.026)
+    drop(...u,.027,.046)
+   }
+  }
+  drop(39.146,1.171,z,.04,.147,[c,light,deep,gold,cream,c],.083)
+  drop(39.132,1.18,z,.044,.123,[deep,light,c,cream,'#fffaf1',c],.062)
+  star(wall(39.093,1.217,z+.014),.033)
+ }
+ // Accent jewels are placed beyond the text area of the original fascia.
+ for(const z of [28.99,30.31,30.5,31.8,32,33.3])star(wall(39.079,.51,z),.068)
+ box(39.091,.803,31.15,.023,.039,4.5,gold)
+ box(39.093,.764,31.15,.016,.04,4.5,plum)
+
+ // Faceted plum busts and hanging pendants, six individual velvet bays.
+ for(let i=0;i<6;i++){
+  const z=29.265+i*.751,x=39.685,p=wall(39.874,1.641,z)
+  const [deep,c,light]=tones[i%3]
+  const corners=[p(-.36,-.39),p(.36,-.39),p(.36,.37),p(-.36,.37)]
+  around(corners,(a,b)=>tri(a,b,p(0,.19),plum,'#602255','#e994ab'))
+  box(x,1.312,z,.42,.052,.74,gold)
+  box(39.82,1.644,z-.368,.13,.739,.017,gold)
+  box(x,2.015,z,.406,.035,.742,bronze)
+  base(x,1.968,z,.081,.081,.031,cream,gold)
+  base(x,1.339,z,.121,.187,.05,'#935684','#ffd3be')
+  const contour=(r,h)=>circle(x,h,z,r*.57,r,8)
+  const rings=[[.128,1.389],[.165,1.572],[.23,1.732],[.13,1.831],[.113,1.902]]
+  for(let j=1;j<rings.length;j++){
+   const A=contour(...rings[j-1]),B=contour(...rings[j])
+   around(A,(a,b,n)=>quad(a,b,B[(n+1)%8],B[n],plum,'#461735',n===4?'#ad5288':'#66284f','#883566'))
+  }
+  fan([x,1.902,z],contour(.113,1.902),'#62214e','#d989af')
+  for(let t=-8;t<=8;t++){
+   const u=t/8
+   bead(x-.138+.069*u*u,1.635+.168*u*u,z+u*.176,.016,.02,.018,t%2?gold:light)
+  }
+  drop(x-.147,1.561,z,.04,.106,[deep,c,light,c,light,gold],.073)
+ }
+ for(const s of [-1,1])star(wall(39.856,2.29,31.15+s*1.59),.102)
+
+ // Dress-up alcoves and boxes on the north stock run.
+ // Pleats descend in layered scallops from each miniature's gold clasp.
+ const cape=[['#ff675c','#ffba94','#9f3159'],['#42d5c2','#c3ffd0','#1f6385'],['#9780fa','#e1dbff','#584097']]
+ for(let j=0;j<3;j++){
+  const x=36.1+j*.96,[c,l,d]=cape[j]
+  const outline=[[-.465,.16],[-.465,2.172],[-.324,2.406],[0,2.66],[.324,2.406],[.465,2.172],[.465,.16]]
+  const P=(a,b,v=0)=>[x+a,b,34.026-v]
+  const points=outline.map(([a,b])=>P(a,b))
+  around(points,(a,b)=>{tri(a,b,P(0,1.608,.002),plum,'#56234a','#a35b86');rod(a,b,.021,gold)})
+  for(const y of [.17,.51,.877,2.135])box(x,y,34,.919,.032,.074,gold)
+  for(const y of [.344,.695])for(const s of [-1,1]){
+   const X=x+s*.218
+   box(X,y,33.99,.389,.296,.072,d)
+   quad([X-.18,y-.13,33.95],[X+.18,y-.13,33.95],[X+.18,y+.13,33.95],[X-.18,y+.13,33.95],d,c,l,c)
+   box(X,y+.031,33.943,.38,.022,.015,gold)
+   star(front(X,y+.021,33.927),.06)
+  }
+  star(front(x,2.322,34.013),.165)
+  rod(P(0,.87,.084),P(0,1.85,.084),.026,gold)
+  bead(x,1.86,33.915,.165,.182,.111,l)
+  for(const s of [-1,1])ctx.put('stone',x+s*.064,floor+1.856,33.826,.045,.067,.019,plum,0,0,-.53*s,true)
+  for(let k=0;k<2;k++)for(let n=-3;n<=3;n++){
+   const w=1-k*.24,b=n*.104*w,h=1.024+Math.abs(n)*.064+k*.215
+   const a=P(0,1.686,.134),B=P(b-.07,h+.147,.142+.066*k),C=P(b,h,.178+.066*k),D=P(b+.071,h+.147,.142+.066*k)
+   tri(a,B,C,l,d,c);tri(a,C,D,cream,l,c)
+  }
+  drop(x,1.665,33.846,.053,.086)
+ }
+
+ // The new wand holder clips to the back of the existing Calyx dish.
+ // The reversible stylus and original six-petal demonstration stay free.
+ for(const y of [.206,.856,1.125])base(37,y,31.7,y>.98?.479:y>.7?.609:.505,y>.98?.479:y>.7?.609:.505,.024,bronze,gold)
+ base(37.07,1.14,32.075,.264,.077,.109,berry,gold)
+ for(let j=-2;j<=2;j++){
+  const X=37.07+.249*j,Y=1.807+.073*(2-Math.abs(j))+.108*(j%2),Z=32.073
+  const stick=t=>[37.07+.099*j+.15*j*t,1.23+(Y-1.23)*t,Z]
+  rod(stick(0),stick(1),.025,gold)
+  for(let n=0;n<7;n++){
+   const a=stick(n/7),b=stick((n+.5)/7)
+   quad([a[0]-.03,a[1],Z-.024],[a[0]+.029,a[1]+.036,Z-.024],[b[0]+.026,b[1]+.03,Z-.025],[b[0]-.026,b[1],Z-.025],paints[4+j],shine,paints[4+j],cream)
+  }
+  if(j===-1)planet(X,Y,Z,.108,'#e47bff')
+  else if(j===1)for(let n=-2;n<=2;n++){
+   tri([X,Y-.097,Z],[X+.08*n-.047,Y+.127-.045*Math.abs(n),Z],[X+.08*n+.047,Y+.128-.045*Math.abs(n),Z],cream,opal[n+2],opal[n+3])
+  }
+  else star(front(X,Y,Z),j?.1:.177,5,j?opal[2+j]:gold)
+ }
+
+ // A small counter mascot perched on a velvet stand. The fan is split
+ // into folded opal vanes, with warm colour reflected on the undersides.
+ {
+  const x=33.98,z=28.92
+  const local=(a,y,d=0)=>[x+.59*a+.807*d,y,z+.807*a-.59*d]
+  base(x,1.611,z,.28,.22,.033,plum,gold)
+  const blob=(a,y,d,w,h,r,col,roll=0)=>{
+   const [X,Y,Z]=local(a,y,d)
+   const q=new T.Quaternion().setFromEuler(new T.Euler(0,.939,roll,'YXZ'))
+   ctx.put('round',X,floor+Y,Z,w,h,r,col,q,0,0,true)
+  }
+  blob(0,1.842,0,.221,.29,.159,'#713068')
+  for(let k=-5;k<=5;k++){
+   const a=k*.363,r=.554+.051*cos(k*2.24)
+   const vane=(b,l,d)=>local(sin(b)*l,2.219+cos(b)*l,d)
+   const root=vane(a,.159,-.121),tip=vane(a,r,-.1),R=vane(a+.204,r*.773,-.144),L=vane(a-.204,r*.773,-.144)
+   tri(root,L,tip,'#7866c9',opal[(k+6)%6],shine)
+   tri(root,tip,R,'#584992',opal[(k+7)%6],'#c2b9ff')
+  }
+  blob(0,2.209,0,.34,.263,.233,'#c1bcff')
+  blob(0,2.123,.047,.265,.187,.197,'#dddcff')
+  for(const s of [-1,1]){
+   blob(s*.152,2.207,.193,.102,.07,.038,'#51204d',s*.23)
+   blob(s*.141,2.205,.226,.042,.053,.018,'#e68550',s*.23)
+   blob(s*.135,2.214,.244,.024,.039,.011,plum,s*.23)
+   blob(s*.145,2.238,.252,.011,.017,.007,shine)
+   blob(s*.158,1.799,.075,.075,.163,.081,gold,-s*.28)
+   blob(s*.213,1.916,.111,.053,.153,.064,'#adaefa',s*.333)
+   blob(s*.207,2.021,.114,.106,.056,.083,'#c3caff',s*.46)
+   blob(s*.201,2.099,.181,.041,.019,.019,'#ffa3cb')
+  }
+  drop(...local(0,2.376,.199),.043,.071)
+  tri(local(-.056,2.109,.249),local(.056,2.107,.249),local(.006,2.072,.248),plum,plum,berry)
+  star((a,b,d)=>local(a,1.886+b,.161+d),.081)
+ }
+
+ // Shards of chandelier light in the cut pink tile. The dark inset runs
+ // to the toes of the counters. The stars and orbit are flush carpet inlays.
+ const tile=['#f7a2bb','#f9b5bc','#e984a6','#ffcab2','#efa0b2','#e08bb2']
+ for(let i=0;i<16;i++)for(let k=0;k<15;k++){
+  const x=32.5+.45*i,z=26.5+.5*k
+  if(z>=30&&z<=33&&x<38.7)continue
+  const at=(a,b)=>[x+a*.45,.003,z+b*.5]
+  const corners=[at(0,0),at(1,0),at(1,1),at(0,1)]
+  const n=(k*13+i*5)%6,o=at(.5+.14*sin(k+i),.5+.13*cos(i*3-k))
+  const dark=z===28&&x<37.5||x>=38.8&&z>=29
+  around(corners,(a,b,j)=>tri(a,b,o,tile[n],tile[(j+n)%6],dark?'#b85c81':(k+i*7+j)%9?'#f799b0':'#ffdfac'))
+ }
+ // Darken the leading tile edges under the two counters.
+ quad([left,.005,28.556],[right,.005,28.556],[right,.005,28.368],[left,.005,28.368],'#753359','#82324c','#d880a3','#d985a2')
+ quad([39.11,.006,28.9],[39.11,.006,33.4],[38.923,.006,33.4],[38.923,.006,28.9],'#79324c','#9b4667','#d78098','#e594a3')
+ const rug=(x,z)=>(a,b)=>[x+a,.027,z+b]
+ for(const z of [30.086,33.414])box(36.325,.026,z,5.156,.002,.016,'#df975d')
+ for(const x of [33.757,38.893])box(x,.026,31.75,.016,.002,3.327,'#df975d')
+ for(const [x,z,r] of [[38.084,30.619,.633],[35.516,32.981,.674]]){
+  const P=rug(x,z)
+  const loop=s=>ring(42,a=>P(r*s*cos(a),r*s*(.489*sin(a)+.22*cos(a))))
+  strip(loop(1),loop(.977),'#eeab70','#bb7597')
+  star(rug(x+.301,z+.057),.171)
+  star(rug(x-.177,z-.024),.084)
+ }
+ for(let n=0;n<13;n++){
+  star(rug(33.997+n*.38,30.218+.08*sin(n*4)),n%3?.044:.082)
+  star(rug(38.528+.139*sin(n*5),30.995+n*.187),n%3?.039:.082)
+ }
+ const geom=new T.BufferGeometry()
+ geom.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ geom.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ const mesh=new T.Mesh(geom,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ mesh.position.y=floor
+ mesh.name='Opal Atelier · cut silk, enamel pins and dress-up gallery'
+ ctx.groups.jewelry2.add(mesh)
 }

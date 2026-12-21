@@ -560,42 +560,367 @@ function scenic(){
     }
  }
  group('details0')
- // An excavator fossil arcs from the kit island toward Understone. Keep the
- // shell below the soffit, the scoops above 3.4 m and the skull west of the cave.
- const arc=[]
- for(let i=0;i<13;i++){
-   const x=-16+i*.701,y=4.22+.49*sin(i*.32),z=64+.8*sin(i*.5)
-   arc.push([x,y,z])
-   put('stone',x,y,z,.54,.34,.44,ivory,0,.18*cos(i*.5),.12*cos(i*.32))
-   if(i<8)for(const s of [-1,1]){
-     const spread=.97+.63*sin(i*.39)
-     const elbow=[x-.07,y+.04,z+s*.83], tip=[x+.18,y-.56,z+s*spread]
-     beam([x,y,z],elbow,.104,'#e3bf89')
-     beam(elbow,tip,.091,ivory)
-     put('stone',...tip,.128,.131,.168,'#edb16d')
+ // Fossil Dig. The suspended sky-sieve faces the low approach to the lab.
+ // One batch of cut planes with painted light, plus a separate removable lid.
+ {
+   const pos=[],rgb=[],colors=new Map()
+   const chalk='#ffedc2',cream='#fff8df',peach='#ffb47b',honey='#ee843d',umber='#843f42',
+     plum='#522441',cut='#27152b',gold='#ffb332',gleam='#ffdb75',blue='#365694',navy='#242a55',teal='#129f9f'
+   function vertex([x,y,z],c){
+     if(!colors.has(c))colors.set(c,new THREE.Color(c))
+     pos.push(x,y,-z)
+     colors.get(c).toArray(rgb,rgb.length)
    }
-   if(i%3===1)beam([x,y+.18,z],[x,5.38,z],.023,ink)
-   if(i>1&&i<11)put('stone',x,y+.275,z,.32,.29,.13,'#ffb55a',0,0,.4)
- }
- tube(arc,.158,ink)
- const skull=-7.61
- put('stone',skull,4.24,63.15,1.12,.64,.92,ivory)
- put('stone',skull,3.97,62.4,.75,.32,.62,'#e3bf89')
- for(const s of [-1,1]){
-   const socket=skull+s*.49
-   put('round',socket,4.29,62.5,.3,.29,.18,'#452c41')
-   put('band',socket,4.29,62.35,.287,.264,1.45,brass,0,0,0,true)
-   put('round',socket,4.29,62.316,.071,.169,.042,'#caff99',0,0,0,true)
-   // Paired digging scoops curl forward under its jaw.
-   beam([socket,4.01,62.47],[skull+s*.71,3.66,62.07],.108,ivory)
-   put('stone',skull+s*.59,3.66,61.89,.29,.132,.383,ivory,-.28,-s*.46)
-   for(let j=0;j<3;j++){
-      const t=j*.19
-      put('stone',skull+s*(.86+t),4.51-.22*j,63.2,.18,.53-.063*j,.29,ivory,0,0,-s*(.56+j*.46))
+   function tri(a,b,c,p,q=p,r=p){vertex(a,p);vertex(b,q);vertex(c,r)}
+   function quad(a,b,c,d,p,q=p,r=q,s=p){
+     tri(a,b,c,p,q,r);tri(a,c,d,p,r,s)
    }
+   const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})
+   function finish(groupName,name){
+     const g=new THREE.BufferGeometry()
+     g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+     g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
+     const obj=new THREE.Mesh(g,mat)
+     obj.name=name;group(groupName).add(obj)
+     pos.length=rgb.length=0
+   }
+   // Staggered velvet swags. Raised edges run between the hanging points.
+   for(let i=0;i<4;i++)for(let j=0;j<6;j++){
+     const pleat=(u,v)=>{
+       const sag=sin(u*Math.PI)
+       return [-18+3.5*(i+u),5.39-sag*(.1+.21*sin(v*Math.PI))-.1*sin(v*Math.PI)**2,
+         57.5+2.01*(j+v)+.4*sag]
+     }
+     const folds=['#321127','#57132d','#8c203d','#51132c','#2e0e25']
+     for(let k=0;k<6;k++)for(let m=0;m<4;m++){
+       const u=k/6,v=m/4
+       quad(pleat(u,v),pleat(u+1/6,v),pleat(u+1/6,v+.25),pleat(u,v+.25),
+         k?folds[m]:cut,folds[m],k===5?cut:folds[m+1],folds[m+1])
+     }
+   }
+   finish('lid0','Fossil Dig · folded canopy')
+   group('details0')
+   // Loft a sequence of closed cross-sections. Shading follows the cut edges.
+   function join(a,b,col){
+     for(let i=0;i<a.length;i++){
+       const j=(i+1)%a.length
+       quad(a[i],b[i],b[j],a[j],col[i%col.length],col[i%col.length],col[j%col.length],col[j%col.length])
+     }
+   }
+   const circle=(P,x,y,z,w,h,n=12,lean=0)=>R(n,(_,t)=>P(x+w*cos(t),y+h*sin(t)+lean*cos(t),z))
+   function rim(P,x,y,z,w,h,profile,n=12,lean=0){
+     let prev
+     for(const [r,d,c] of profile){
+       const row=circle(P,x,y,z+d,r*w,r*h,n,r*lean)
+       if(r===0)prev.forEach((pt,j)=>tri(pt,prev[(j+1)%n],row[0],c))
+       else if(prev)join(prev,row,[c])
+       prev=row
+     }
+   }
+   const front=(x,y,z)=>[x,y,z]
+   function wire([x,y,z]){
+     box(x,(y+5.38)/2,z,.016,5.38-y,.016,'#9a7181')
+     box(x,y+.045,z,.064,.1,.064,gold)
+   }
+   // Thin struts and exposed bones use a pentagonal section.
+   function strut(a,b,r,c){
+     const dir=new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).normalize()
+     const side=new THREE.Vector3(0,Math.abs(dir.y)>.9?0:1,Math.abs(dir.y)>.9?1:0).cross(dir).normalize()
+     const up=dir.clone().cross(side)
+     const ends=p=>R(5,(_,t)=>new THREE.Vector3(...p).addScaledVector(side,r*cos(t)).addScaledVector(up,r*sin(t)).toArray())
+     const lo=ends(a),hi=ends(b)
+     join(lo,hi,[c,mix(c,cream,.27),c,mix(c,plum,.31),mix(c,plum,.55)])
+     for(const e of [lo,hi])for(let i=1;i<4;i++)tri(e[0],e[i],e[i+1],c)
+   }
+   // Three exploded rib sets. The inlay at the leading edge follows the
+   // lowest curve, with the remaining bones suspended on twin cables.
+   for(const [x,z,w,c,shade] of [[-15.87,61.12,1.08,'#ff599e','#bc2053'],[-12.92,61.04,.91,'#dbff39','#99b31c'],[-9.99,61.18,.77,'#4784ff','#293eb1']]){
+     for(let i=0;i<5;i++){
+       const cx=x+i*.075,cz=z+i*.214,rad=w-i*.045,y=4.9-i*.042
+       let prev
+       for(let j=0;j<=12;j++){
+         const t=j*tau/24
+         const pt=(a,b)=>[cx-(rad+a)*cos(t),y-(.98+a-.045*i)*sin(t),cz+b]
+         const row=[pt(-.045,-.06),pt(.05,-.06),pt(.05,.06),pt(-.045,.06)]
+         if(prev)join(prev,row,i?[cream,peach,umber,honey]:[cream,c,shade,c])
+         if(!j||j===12){
+           quad(...row,gleam);wire(pt(0,0))
+         }
+         prev=row
+       }
+     }
+   }
+
+   // Open saddle vertebrae with ochre cartilage and a split ventral fork.
+   const arc=[]
+   for(let i=0;i<13;i++){
+     const x=-16.28+i*.68,y=4.22+.43*sin(i*.31),z=64+.71*sin(i*.49),r=.64+i*.032
+     const bone=(a,b,d)=>[x+r*a,y+r*b+.11*a*cos(i*.31),z+r*d+.28*a*cos(i*.49)]
+     arc.push([x,y,z])
+     if(i)strut(arc[i-1],arc[i],.094*r,honey)
+     const row=(k,d)=>R(8,(j,t)=>bone(.38*k*cos(t),.27*k*sin(t)*(j%2?.78:1),d))
+     let prev=row(.53,.2)
+     for(const [k,d,co] of [[1,.16,[honey,chalk,peach,umber]],[1,-.15,[peach,cream,chalk,peach]],[.86,-.235,[chalk,cream,chalk,peach]],[.56,-.218,[peach,chalk,honey,peach]],[.53,.2,[umber,plum,umber,honey]]]){
+       const next=row(k,d);join(prev,next,co);prev=next
+     }
+     if(i%3===1)wire(bone(0,.24,0))
+     if(i<9)for(const s of [-1,1]){
+       const A=bone(.02,-.06,s*.15),B=bone(-.06,-.13,s*.64),C=bone(.26,-.69,s*1.04)
+       strut(A,B,.092*r,peach);strut(B,C,.07*r,chalk)
+       put('stone',...C,.128*r,.105*r,.143*r,peach)
+     }
+   }
+   // Local axes tilt the shovel, sockets and hinged jaw down as a unit.
+   const face=(u,v,d)=>[-7.68+.962*u-.011*v+.27*d,4.28+.847*v-.135*u+.51*d,62.48-.232*u-.526*v+.817*d]
+   strut(arc.at(-1),face(0,0,.27),.155,honey)
+   put('stone',...face(0,.08,.5),.77,.389,.366,peach)
+   const bezel=[[1,.15],[1,0,peach],[.9,-.052,cream],[.79,-.057,gold],[.735,-.025,honey],[.67,.075,umber],[0,.079,cut]]
+   const hinge=[[1,.063],[1,0,umber],[.8,-.02,gleam],[.52,-.02,plum],[0,-.037,gold]]
+   for(const s of [-1,1]){
+     const u=s*.477,v=.21+s*.036
+     rim(face,u,v,0,.446,.317+s*.031,bezel,16,s*.092)
+     const gem=circle(face,u,v,-.061,.134,.187,6,.02)
+     const shades=['#b0da21','#e8ff87','#fcffd1','#c1f535','#81cd30','#64aa21']
+     for(let j=0;j<6;j++){
+       tri(gem[j],gem[(j+1)%6],face(u-.046,v+.043,-.153),shades[j],shades[j],j===1?cream:'#d7ff49')
+       tri(gem[j],gem[(j+1)%6],face(u,v,.083),'#66992e')
+     }
+     // Perforated cheek fans. Each opening is a recessed triangular cell.
+     const fan=(a,b,d=0)=>face(s*a,b,.03+d+.17*(a-.8))
+     const A=[.58,-.08],B=[1.43,.29],C=[1.21,-.27],D=[1.04,-.03],E=[1.24,.085]
+     for(const cell of [[A,B,E],[A,E,D],[B,C,E],[C,D,E],[A,C,D]]){
+       const outline=[],lip=[],hole=[]
+       for(let i=0;i<3;i++){
+         const p=cell[i],q=cell[(i+1)%3],r=cell[(i+2)%3]
+         for(const k of [.1,.9]){
+           const [a,b]=p.map((v,j)=>v*(1-k)+q[j]*k)
+           const center=p.map((v,j)=>(v+q[j]+r[j])/3)
+           outline.push(fan(a,b));lip.push(fan(a*.69+.31*center[0],b*.69+.31*center[1],-.035))
+           hole.push(fan(a*.69+.31*center[0],b*.69+.31*center[1],.09))
+         }
+         tri(fan(...p),fan(...p.map((v,j)=>v*.9+q[j]*.1)),fan(...p.map((v,j)=>v*.9+r[j]*.1)),chalk)
+       }
+       join(outline,lip,[peach,chalk,cream]);join(lip,hole,[umber,plum,honey])
+     }
+     wire(fan(1.35,.23))
+     for(let j=0;j<3;j++){
+       const a=.14+j*.187
+       const base=face(s*a,.32,.145),tip=face(s*(a+.32+j*.05),.73-.089*j,.18)
+       const knee=face(s*(a+.137),.596-j*.043,.063)
+       tri(base,knee,tip,honey,gleam,peach)
+       tri(base,face(s*(a+.31),.35,.215),tip,umber,honey,gold)
+       tri(knee,face(s*(a+.31),.35,.215),tip,gold,honey,gleam)
+     }
+     let prev
+     for(const [a,b,d,r] of [[.73,-.06,-.015,.082],[.602,-.365,-.05,.086],[.376,-.54,-.093,.069],[.046,-.62,-.149,.024]]){
+       const row=R(6,(_,t)=>face(s*a,b+r*cos(t),d+r*sin(t)))
+       if(prev)join(prev,row,[chalk,peach,umber,peach,chalk,cream])
+       prev=row
+     }
+     for(const [a,b,d] of [[.729,-.066,-.094],[.607,-.351,-.137]])rim(face,s*a,b,d,.087,.087,hinge,8)
+   }
+   // A broad chisel bridge and two curved rows of small sieve plates.
+   let prev
+   const smile=t=>-.218+.19*t*t
+   for(let j=0;j<=16;j++){
+     const t=j/8-1,u=.688*t,y=smile(t),z=-.214+.168*t*t
+     const row=[face(u,y+.04,.235),face(u,.105+.115*Math.exp(-t*t*12),z+.078),face(u,.019+.079*t*t,z-.05),face(u,y,z),face(u,y-.002,z+.024),face(u,y-.143,z+.06),face(u,y-.148,z+.025),face(u,y-.212,z+.025),face(u,y-.17,.185)]
+     if(prev)join(prev,row,[honey,chalk,cream,peach,cut,cut,peach,chalk,umber])
+     if(j){
+       for(const k of [0,1]){
+         const tooth=(e,h)=>{
+           const a=t-.117+e+.011*k
+           return face(.68*a,smile(a)-.146*k+h,-.231+.16*a*a+.024*k)
+         }
+         quad(tooth(0,0),tooth(.1,0),tooth(.092,k?.05:-.063),tooth(.009,k?.05:-.063),k?peach:chalk,k?chalk:gleam)
+       }
+     }
+     prev=row
+   }
+   for(const j of [-1,0,1])rim(face,j*.133,.057-.025*Math.abs(j),-.27,.049,.068,
+     [[1,.064],[1,.001,peach],[.8,-.008,gleam],[.65,0,umber],[0,.004,cut]],8)
+
+   // Oxide slabs with two flush lane inlays. No posts or steps in either route.
+   const slab=(x,z)=>[x,.086,z]
+   for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+     const x=-17.8+i*1.7,z=57.2+j*1.575
+     const shade=['#a7563c','#bd613d','#ac583b','#975038'][(i*3+j*7)%4]
+     quad(slab(x,z),slab(x+1.684,z),slab(x+1.684,z+1.56),slab(x,z+1.56),
+       shade,'#dd844a',(i+j)%3?'#f5ae5c':'#dc7943','#d67b41')
+   }
+   for(const s of [-1,1]){
+     for(const [a,b,c] of [[-.167,.167,gleam],[-.142,.142,'#1a9a9a']]){
+       const track=(i,t)=>{
+         const [w,z]=[[3.17,57.25],[3.17,64.53],[5.84,66.61],[5.84,69.8]][i]
+         return [-11+s*(w+t),a<-.15?.092:.096,z]
+       }
+       for(let i=0;i<3;i++)quad(track(i,a),track(i,b),track(i+1,b),track(i+1,a),c)
+     }
+   }
+   box(-11,.103,63.5,4.38,.008,1.19,'#803f35')
+   box(-11,.11,63.5,4.12,.006,1.025,'#48223a')
+   box(-11,.103,69.35,10.88,.008,.9,'#733434')
+
+   // The theatre screen is the backing of the west rock cut. Keep the
+   // relief tight to it and hang the three raking lights above the lane.
+   const strata=['#57243b','#b44336','#f67842','#178b90','#125562','#b44932','#f08645','#9a3831','#df5536','#622037']
+   const ledge=(j,k)=>{
+     const z=61.02+k*.527
+     return [-19.409+.076*(1+sin(k*37+j*1.7)),j?.16+j*.459+.14*sin(k*.72)+.12*cos(j*4.6+k*.3):.14,z]
+   }
+   for(let k=0;k<16;k++)for(let j=0;j<9;j++){
+     const hot=(1+cos((k-2)*tau/5))*.24*(1-Math.abs(j-5)*.111)
+     quad(ledge(j,k),ledge(j,k+1),ledge(j+1,k+1),ledge(j+1,k),
+       strata[j],mix(strata[j],peach,hot),mix(strata[j+1],peach,hot),mix(strata[j+1],cut,.49))
+   }
+   const wallBeam=(y,h,c)=>box(-19.29,y,65.25,.29,h,8.47,c)
+   wallBeam(.31,.51,blue);wallBeam(.59,.055,gold);wallBeam(4.33,.34,blue);wallBeam(4.15,.087,navy)
+   for(let k=0;k<3;k++){
+     const z=62.38+2.6*k
+     box(-19.1,4.24,z,.17,.36,.38,navy)
+     strut([-19,4.24,z],[-18.6,3.92,z],.082,blue)
+     box(-18.61,3.924,z,.22,.18,.27,gold)
+     put('flute',-18.62,3.795,z,.27,.22,.26,navy,0,0,-.49)
+     put('post',-18.685,3.68,z,.237,.047,.237,gold,0,0,-.49)
+     put('post',-18.71,3.652,z,.188,.02,.188,cream,0,0,-.49,true)
+   }
+   let trail
+   for(let i=0;i<=30;i++){
+     const t=i*.39,r=.11+.077*t
+     const p=[-19.19,2.06+r*sin(t),64.42+r*cos(t)]
+     if(i)strut(trail,p,.036+.004*i,i%4?peach:chalk)
+     trail=p
+   }
+   for(let i=0;i<6;i++){
+     const [x,y,z]=trail
+     const next=[x,y+.112,z+.52]
+     strut(trail,next,.097,chalk);strut(next,[x,y+.63,z+.77],.061,peach)
+     trail=next
+   }
+   // Riveted lintel at Relay Works. Leave the orange lettering clear.
+   box(-11.01,5.053,70.009,13.84,.383,.069,blue)
+   box(-11.01,5.306,69.921,13.84,.064,.052,gleam,0,0,0,true)
+   for(const s of [-1,1]){
+     const x=-12+s*4.72
+     box(x,4.28,69.96,.17,1.21,.21,navy)
+     box(x,3.72,69.96,.35,.21,.31,gold)
+     put('flute',x,3.644,69.96,.358,.234,.357,blue)
+     put('post',x,3.522,69.96,.31,.032,.31,cream,0,0,0,true)
+     box(x+s*.545,4.421,69.967,.125,1.49,.129,blue,0,0,-s*.82)
+   }
+
+   // The rear strata-ledge has three unused bays east of the last pack.
+   // Cross sections are cut through each mineral seam inside the brass bezel.
+   for(const y of [.29,2.105]){
+     box(-11,y,69.118,10.48,.224,.132,plum)
+     box(-11,y+.114,69.052,10.48,.043,.042,honey)
+   }
+   for(let i=0;i<3;i++){
+     const x=-9.614+i*1.497,y=1.195
+     box(x,y,69.425,1.482,1.587,.38,'#92422e')
+     rim(front,x,y,69.16,.614,.614,[[1,.103],[1,.01,umber],[.942,-.036,gold],[.84,-.028,gleam],[.805,.044,plum]],20)
+     const section=(j,k)=>{
+       const t=(j/5-.5)*Math.PI,r=.502*cos(t),p=k/3-1
+       return [x+r*p,y+.5*sin(t)+r*.114*sin(k*2.3+i+j),69.197]
+     }
+     for(let j=0;j<5;j++)for(let k=0;k<6;k++){
+       const c=['#b663b7','#ed8d55','#1a9c9a','#944139','#f67948'][j]
+       if(j>0)tri(section(j,k),section(j,k+1),section(j+1,k+1),c,mix(c,cut,.34),mix(c,chalk,.22))
+       if(j<4)tri(section(j,k),section(j+1,k+1),section(j+1,k),c,mix(c,chalk,.22),c)
+     }
+     for(let k=0;k<6;k++){
+       const a=tau*k/6
+       put('stone',x+.554*cos(a),y+.554*sin(a),69.113,.047,.047,.033,gleam)
+     }
+   }
+   const shard=(x,y,z,h,a)=>{
+     const ring=R(5,(_,t)=>[x+h*.187*cos(t),y+h*.32,z+h*.159*sin(t)])
+     for(let k=0;k<5;k++){
+       const p=ring[k],q=ring[(k+1)%5]
+       tri(p,q,[x+a*h,y+h,z],['#f687e6','#b173fc','#49c3fa','#9dedff','#ff9ce5'][k],'#9d65ef',cream)
+       tri(p,q,[x,y,z],'#997ced','#72f2eb','#743877')
+     }
+   }
+   for(let i=0;i<23;i++){
+     const x=-15.945+i*.448
+     put('stone',x,2.198,69.332,.369,.17+.113*cos(i*7),.279,i%3===0?honey:'#ba4e36',0,i,.47)
+     if(i===2||i===18||i===21)for(let k=-1;k<=1;k++)shard(x+.12*k,2.21,69.32,.715-.244*Math.abs(k),.38*k)
+   }
+   for(let i=0;i<4;i++){
+     let end
+     for(let k=0;k<7;k++){
+       const a=k*tau/12,p=[-8.969+.338*cos(a)+i*.346,2.278+.56*sin(a)-i*.059,69.354+.17*cos(a)]
+       if(k)strut(end,p,.047,chalk)
+       end=p
+     }
+   }
+
+   // Field lab. Retain the two pack positions, the two portrait cards
+   // and the five atlas facings. A shallow sample tray caps the latter.
+   for(const x of [-12.935,-9.065]){
+     box(x,.568,63.126,.121,.965,.121,plum)
+     for(const y of [.204,1.005])box(x,y,63.102,.138,.135,.097,gold)
+   }
+   box(-11,1.01,63.066,3.99,.154,.055,plum)
+   box(-11,1.09,63.06,3.99,.033,.04,gold)
+   for(let i=0;i<2;i++){
+     const x=-12.687+i*.516
+     box(x,1.59,63.291,.496,.084,.472,teal)
+     box(x,1.487,63.283,.501,.033,.466,navy)
+     box(x,1.415,63.06,.236,.202,.022,teal)
+     for(const s of [-1,1]){
+       box(x+s*.151,1.473,63.062,.093,.169,.032,gold)
+       box(x+s*.151,1.473,63.046,.064,.096,.012,navy)
+       box(x+s*.151,1.491,63.036,.053,.04,.014,gleam)
+     }
+     box(x,1.663,63.238,.236,.066,.069,gold)
+   }
+   for(let i=0;i<5;i++){
+     const x=-11.19+i*.4
+     box(x,1.231,63.058,.359,.277,.021,i%2?'#af542f':'#d47435')
+     box(x,1.31,63.042,.31,.039,.021,peach)
+     put('stone',x,1.21,63.03,.052,.054,.023,gleam)
+   }
+   box(-10.415,1.553,63.468,2.118,.073,.793,'#d48647')
+   for(const z of [63.096,63.83])box(-10.415,1.585,z,2.125,.118,.066,gold)
+   for(const x of [-11.452,-9.389])box(x,1.59,63.47,.066,.117,.778,honey)
+   for(let i=0;i<11;i++){
+     const x=-11.35+.184*i
+     put('stone',x,1.588,63.37,.23,.063+.039*sin(i),.211,i%2?'#cf8441':'#eb9f51')
+     if(i<9){
+       const y=1.624+.106*sin(i*.38),z=63.344+.089*sin(i*.6)
+       put('stone',x+.107,y,z,.129,.068,.073,chalk)
+       if(i>0)strut([x+.073,y,z],[x+.122,y-.114,z-.121],.022,chalk)
+     }
+   }
+   put('stone',-9.707,1.696,63.3,.195,.121,.139,chalk)
+   for(const s of [-1,1])put('stone',-9.707+.079*s,1.734,63.186,.046,.052,.038,cut)
+   for(const [x,c] of [[-11.369,'#f554ab'],[-10.533,'#bcf121'],[-9.766,'#ff5db1']]){
+     box(x,1.778,63.51,.019,.384,.019,gleam)
+     tri([x,1.969,63.51],[x+.202,1.918,63.548],[x,1.842,63.51],c,c,gleam)
+   }
+   // Specimen rack, brush, scoop and articulated magnifier.
+   box(-11.886,1.331,63.665,.713,.484,.267,teal)
+   for(let i=0;i<4;i++){
+     const x=-12.136+i*.166
+     put('post',x,1.739,63.655,.063,.318,.063,['#dc375f','#57eaff',gold,'#b555ff'][i])
+     put('post',x,1.902,63.655,.071,.052,.071,gleam)
+     box(x-.023,1.751,63.59,.016,.183,.014,cream,0,0,0,true)
+   }
+   box(-10.103,1.662,63.115,.41,.058,.07,'#ad234e',0,.085,-.07)
+   box(-10.338,1.68,63.1,.112,.091,.093,navy)
+   for(let i=0;i<5;i++)box(-10.449,1.635+i*.021,63.102,.135,.019,.089,chalk,0,0,(i-2)*.083)
+   put('stone',-9.533,1.647,63.207,.068,.029,.103,'#d5d8ea')
+   strut([-9.539,1.653,63.281],[-9.444,1.785,63.572],.029,navy)
+   put('post',-9.184,1.141,63.246,.116,.099,.116,navy)
+   strut([-9.184,1.184,63.246],[-9.127,1.531,63.26],.049,gold)
+   strut([-9.127,1.531,63.26],[-9.312,1.748,63.211],.037,navy)
+   rim(front,-9.132,1.53,63.176,.076,.076,hinge,8)
+   const lens=(u,v,d)=>[-9.444+u,1.869+v-.38*u,63.241+d+.35*v]
+   rim(lens,0,0,0,.236,.184,[[1,.063],[1,-.015,honey],[.942,-.037,gleam],[.81,-.037,gold],[.77,.039,navy]],16)
+   tri(lens(-.178,-.014,0),lens(-.118,.099,0),lens(.104,.097,0),'#6aafff',cream,'#bcfff1')
+   finish('details0','Fossil Dig · sky-sieve and field lab')
  }
- for(let j=-1;j<=1;j++)put('stone',skull+j*.18,4.72,63.08,.12,.52-.14*Math.abs(j),.28,'#ffbb66',-.31,0,-j*.38)
- for(let j=-1;j<=1;j++)put('stone',skull+j*.186,4.01,61.879,.049,.084,.066,ink)
 
  // Relay Works. The suspended builder holds an unfinished gear in two clamps.
  // The gear sits off-centre, clearing the visor from the entrance.

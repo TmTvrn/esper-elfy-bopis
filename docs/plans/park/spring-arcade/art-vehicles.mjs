@@ -349,54 +349,343 @@ function dirtAngel(g){
  bd.K('post',.2,1.1,-1.8,.08,2.2,.08,STEEL)
 }
 
+// ===== R2 · the launch pits ===========================================================================================================
+// Static painted light: the scenery, the floor, and the little stamped parts on the buggy share one draw.
+function launchPits(g){
+ const {box,put,beam}=ctx
+ const positions=[],colors=[],indices=[],inks=new Map()
+ const ink=c=>{
+  if(c.isColor)return c
+  if(!inks.has(c))inks.set(c,new T.Color(c))
+  return inks.get(c)
+ }
+ const face=(pts,...shades)=>{
+  const base=positions.length/3
+  pts.forEach(([x,y,z],i)=>{
+   positions.push(x,y,-z)
+   const c=ink(shades[i]??shades[0])
+   colors.push(c.r,c.g,c.b)
+   if(i>=2)indices.push(base,base+i-1,base+i)
+  })
+ }
+ const quad=(a,b,c,d,...shades)=>face([a,b,c,d],...shades)
+ const xy=(x,y,z,w,h,b,t=b)=>quad([x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],b,b,t,t)
+ const ground=(x,z,w,d,y,b,t=b)=>quad([x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],b,b,t,t)
+ const honey='#ffad3e',lamp='#fff3be',blue='#25748a',shade='#241936'
+ // An inset cyclorama with broken spires, a sandstone bridge and a banked elevated circuit.
+ // Everything stays inside the existing north shell, below the 8.3 metre roof.
+ xy(23.02,4.28,81.66,16.94,3.95,'#ffe6bd','#3a9fff')
+ function stack(x,z,r,h){
+  let last
+  for(const [k,s,dx] of [[0,1,0],[.32,.78,-.08],[.4,.91,-.04],[.64,.49,.12],[.91,.32,.15],[1,.16,.23]]){
+   const row=[-1,-.36,.5,1].map((p,i)=>[x+r*(dx+p*s),4.44+h*k+p*.08,z-[0,.16,.12,0][i]*s])
+   if(last)for(let i=0;i<3;i++){
+    const batten=k===.4
+    quad(last[i],last[i+1],row[i+1],row[i],...(
+     batten?['#883249','#772b47','#ce4c36','#eb6741']:
+     [['#e55330','#ed6535','#ffb35d','#ffd18a'],['#a73547','#8c2742','#ef5536','#fc7b43'],['#592443','#89304c','#b73945','#a5354f']][i]))
+   }
+   last=row
+  }
+ }
+ for(const [x,r,h] of [[23.9,.85,2.69],[25.1,.47,1.47],[27.4,1.1,2.36],[29,.54,1.57],[30.3,.7,2.75],[32.1,.48,1.3],[34.6,1.23,2.91],[36.8,.6,2.46],[38.6,1.25,3.18]])stack(x,81.46,r,h)
+ for(const [x,w] of [[24,3.4],[30.3,4.45],[36.76,2.3]]){
+  let prev
+  for(let i=0;i<=7;i++){
+   const t=i/7, y=4.65+1.68*sin(PI*t)+.34*t, u=x+w*t
+   const row=[[u,y,81.15],[u,y+.34+.12*cos(i*2),81.09],[u,y+.45+.12*cos(i*2),81.21],[u,y-.12,81.38]]
+   if(prev){
+    quad(prev[0],row[0],row[1],prev[1],'#8d3047','#ab3242',i%2?'#fa683c':'#d84a33','#ff8750')
+    quad(prev[1],row[1],row[2],prev[2],'#ffad66','#ff8a4f','#ff6040','#ffb05e')
+    quad(prev[0],row[0],row[3],prev[3],'#7e2543','#8e2d44','#451c3c','#421939')
+   }
+   prev=row
+  }
+ }
+ for(const [x,r,s] of [[26.9,3.78,-1],[33.9,4.54,1]]){
+  let last
+  for(let i=0;i<=26;i++){
+   const t=i*PI/13, u=x+r*cos(t), z=79.75+1.04*sin(t), y=6.03+s*.9*cos(t)+.56*sin(t)
+   const row=[[u,y,z],[u,y+.18,z],[u,y+.252,z],[u-.41*cos(t),y-.09,z-.4*sin(t)]]
+   if(last){
+    quad(last[0],row[0],row[1],last[1],'#192546','#433052','#158fa2','#47c5c5')
+    quad(last[1],row[1],row[2],last[2],i%2?'#fff2c4':'#ff8a30')
+    quad(last[0],row[0],row[3],last[3],i%3?'#642c44':'#e27435','#562440','#1c2141','#202346')
+   }
+   if(i%7===0)beam([u,y,z],[u,4.71,80.62],.067,'#285565')
+   last=row
+  }
+ }
+ // Faceted arch soffits. The warm centre vertices are the pools below the work lights.
+ const bays=[23.18,26.68,30.16,32.87,37.84,39.82]
+ const workLight=(x,y,z,r)=>{
+  put('flute',x,y,z,r,.16,r,'#443049')
+  put('post',x,y-.075,z,r*1.04,.04,r*1.04,honey,true)
+  put('post',x,y-.102,z,r*.83,.024,r*.83,lamp,true)
+ }
+ for(let i=0;i<bays.length-1;i++){
+  const a=bays[i], b=bays[i+1], x=(a+b)/2, w=b-a
+  const back=81.23, lip=80.12, hot=['#bd5093','#f54938','#cc579b','#9450bb','#da515e'][i]
+  const rim=[[a,.081],[b,.081],[b,3.2],[b,4.66],[a,4.66],[a,3.2],[a,.081]]
+  for(let j=0;j<rim.length-1;j++){
+   const [u,y]=rim[j], [v,h]=rim[j+1]
+   face([[x,3.63,back-.01],[u,y,back-.01],[v,h,back-.01]],hot,y>3?'#361c45':'#191329',h>3?'#361c45':'#191329')
+  }
+  const shoulder=i===3?4.16:3.83
+  const arc=[[a+.12,3.13],[a+.45,shoulder],[x-.52,4.31],[x,4.46],[x+.52,4.31],[b-.45,shoulder],[b-.12,3.13]]
+  for(let j=0;j<arc.length-1;j++){
+   const [u,y]=arc[j],[v,h]=arc[j+1]
+   quad([u,y,lip],[v,h,lip],[v,4.7,lip],[u,4.7,lip],'#15344d',j%2?'#204860':'#122c47',j%2?blue:'#35859a','#276279')
+   quad([u,y,lip],[v,h,lip],[v,h,back],[u,y,back],'#10172e','#211931','#4b2446','#221631')
+  }
+  for(const s of [-1,1]){
+   const u=x+s*(w/2-.12)
+   quad([u,.08,lip],[u,3.13,lip],[u,3.13,back],[u,.08,back],'#161831','#214058','#251932','#151328')
+  }
+  workLight(x,4.38,80.25,.208)
+ }
+ for(const x of bays){
+  box(x,2.39,80.64,.25,4.62,1.08,'#13516a')
+  xy(x-.12,.1,80.088,.24,4.58,'#14283f','#38889a')
+  box(x,.34,80.12,.305,.51,.27,'#142943')
+  box(x,2.88,80.01,.208,.42,.17,'#542c39')
+  xy(x-.063,2.74,79.916,.126,.28,honey,lamp)
+  box(x,4.61,80.03,.22,.18,.38,blue)
+  workLight(x,4.45,79.89,.164)
+ }
+ box(31.46,4.71,80.61,16.92,.09,1.21,'#28869a')
+ // The under-marquee spots rake the crawler's backboard, leaving the original logotype untouched.
+ for(const x of [34.74,36.26]){
+  const hot=x<35?'#bc3870':'#8844bc'
+  const p=[x,2.64,80.842]
+  for(const s of [-1,1]){
+   face([p,[x+s*.754,2.79,80.842],[x+s*.754,.127,80.842]],hot,'#28192f','#211734')
+   face([p,[x+s*.754,.127,80.842],[x,.127,80.842]],hot,'#211734','#322038')
+   face([p,[x,2.79,80.842],[x+s*.754,2.79,80.842]],hot,'#f785bb','#28192f')
+  }
+  workLight(x,2.83,80.705,.141)
+ }
+ // Draped checker pennants with a slight twist at the tips.
+ for(const [a,b,h,n] of [[23.18,26.68,5.26,6],[30.16,32.87,4.51,5],[32.87,39.82,5.21,9]]){
+  const P=t=>[a+(b-a)*t,h-.33*sin(t*PI),79.82+.15*sin(t*PI)]
+  if(h>4.7)for(const t of [0,1])beam(P(t),[P(t)[0],4.7,80.13],.026,'#965034')
+  for(let i=0;i<n;i++){
+   const [x,y,z]=P((i+.5)/n),[u,v,w]=P((i+1)/n)
+   beam(P(i/n),[u,v,w],.014,'#d88e60')
+   const flag=(j,k)=>[x+.142*j*(1-k*.3)+.025*k,y-k*.162+j*(v-y)*.47,z-.038*k-.022*(j===0)]
+   for(let j=-1;j<1;j++)for(let k=0;k<3;k++)
+    quad(flag(j,k),flag(j+1,k),flag(j+1,k+1),flag(j,k+1),(i+j+k)%2?'#211828':'#fff0cf')
+  }
+ }
+ // Turquoise duct suspended from two track outriggers. Broken gold lights on its underside.
+ const rotor=(a,r,y)=>[28.63+r*cos(a),y,77.45+r*sin(a)]
+ for(const s of [-1,1])beam([28.63+1.05*s,4.73,77.45],[28.63+2.64*s,5.6,79.3],.11,'#19404f')
+ const cross=[[1.53,4.97],[1.61,4.73],[1.5,4.56],[1.26,4.5],[1.23,4.49],[1.06,4.49],[.98,4.56],[.98,4.86]]
+ for(let i=0;i<32;i++){
+  const a=i*PI/16,b=a+PI/16
+  const bands=['#38cccf',i%8===0?'#ee7832':'#137b8d','#13344a','#d26c28',i%8<5?'#ffdf77':'#341e33','#b3532d','#533455']
+  for(let j=0;j<cross.length-1;j++){
+   const p=cross[j],q=cross[j+1],c=bands[j],d=ink(c).clone().multiplyScalar(j===4?1.15:.56+.25*cos(a))
+   quad(rotor(a,...p),rotor(b,...p),rotor(b,...q),rotor(a,...q),c,c,d,d)
+  }
+  if(i%4===0)quad(rotor(a,.21,4.59),rotor(a+.43,.21,4.61),rotor(a+.82,.995,4.81),rotor(a+.4,.995,4.62),'#773f39','#2f2030','#262137','#a96645')
+ }
+ put('flute',28.63,4.64,77.45,.33,.26,.33,'#d17437',PI)
+ put('post',28.63,4.51,77.45,.172,.04,.172,shade)
+ // Fired tile with directional canopy shade and warm spill from the garage doors.
+ const floorColor=(x,z)=>{
+  const light=Math.max(0,Math.min(1,.57+.65*sin(x*1.24+z*1.85)+.28*cos(z*3.3)))
+  const sun=ink('#733447').clone().lerp(ink('#fa8052'),light)
+  for(const [u,v,r] of [[25.1,78.3,1.6],[28.37,78.3,1.72],[31.5,76.2,1.22],[31.5,78.4,1.5],[35.55,78.3,1.8]]){
+   const d=Math.hypot((x-u)/r,(z-v)/1.42)
+   sun.lerp(ink('#331e3d'),Math.max(0,Math.min(1,1.7-d)))
+  }
+  return sun
+ }
+ ground(23.2,70.2,16.6,11.6,.082,'#632f42','#41203a')
+ for(let j=0;j<10;j++)for(let i=0;i<14;i++){
+  const x=23.2+i*16.6/14,z=70.2+j*1.16,w=16.6/14-.016,d=1.144
+  const corners=[[x,.085,z],[x+w,.085,z],[x+w,.085,z+d],[x,.085,z+d]]
+  face(corners,...corners.map(([u,,v])=>floorColor(u,v)))
+  ground(x,z,w,.014,.087,floorColor(x,z).multiplyScalar(1.55))
+ }
+ for(const x of [25.73,31.12,35.85]){
+  ground(x,75.44,.76,.29,.09,'#352033','#f5a672')
+  ground(x+.025,75.46,.71,.25,.092,'#2c192f')
+  for(let i=1;i<9;i++)ground(x+.08*i,75.47,.03,.23,.094,'#673744','#c17968')
+ }
+ for(const r of [4.72,5.06])for(let i=0;i<14;i++){
+  const p=(j,d)=>[23.25+(r+d)*sin(.108*j),.09,70.24+(r+d)*cos(.108*j)]
+  quad(p(i,0),p(i+1,0),p(i+1,.142),p(i,.142),'#ecaa7e','#f5bd91','#ffd69c','#f4ba87')
+ }
+ pitStation(face,xy)
+ turboPuff(g,face)
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ geo.setIndex(indices)
+ const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ mesh.name='Crawler Canyon · launch pits'
+ g.add(mesh)
+}
+
+// A cabinet inside the existing R2/I table. The ten west-facing cast cards and their shelf stay clear.
+function pitStation(face,xy){
+ const {put,box,beam}=ctx
+ const teal='#1a7488',navy='#14253f',orange='#ff8025'
+ box(31.5,.756,77.68,.797,1.086,3.897,navy)
+ box(31.5,1.292,77.68,.896,.083,3.996,orange)
+ box(31.5,.259,77.68,.884,.093,3.996,orange)
+ for(const z of [75.744,79.61])for(const x of [31.115,31.885]){
+  put('post',x,.768,z,.064,1.112,.064,orange)
+  put('post',x,.192,z,.074,.193,.074,'#554456')
+  put('round',x,1.285,z,.078,.076,.078,orange)
+ }
+ for(let i=0;i<3;i++){
+  const y=.333+i*.299
+  xy(31.18,y,75.716,.64,.278,'#13445e','#358c97')
+  xy(31.2,y+.253,75.712,.6,.019,'#69bcbd')
+  box(31.5,y+.152,75.706,.325,.088,.039,'#17203a')
+  xy(31.35,y+.153,75.683,.3,.055,'#b06f64','#ffe6b3')
+  for(const z of [76.22,77.055,79.08]){
+   box(31.097,y+.134,z,.043,.263,.777,teal)
+   box(31.074,y+.17,z,.045,.074,.416,'#35253c')
+   box(31.06,y+.196,z,.02,.045,.396,'#ffcf93')
+  }
+ }
+ // A graduated row of spanners on the long side of the tool chest.
+ for(let i=0;i<5;i++){
+  const z=77.72+i*.197,y=.477+i*.047
+  box(31.091,.817,z,.05,.74,.08,'#41263d')
+  put('post',31.054,1.094,z,.062,.031,.062,STEEL,0,0,PI/2)
+  put('post',31.054,1.094,z,.035,.049,.035,'#2b1e33',0,0,PI/2)
+  box(31.07,(1.058+y)/2,z,.03,1.058-y,.049,STEEL)
+  for(const s of [-1,1])beam([31.07,y+.04,z],[31.07,y-.051,z+s*.056],.022,STEEL)
+ }
+ // Power cells bolted to the deck behind the portraits with an articulated task lamp.
+ for(const [i,c] of ['#ee3e78','#ff6827','#ffd933','#19ccac','#37bbff','#cc53ef'].entries()){
+  const z=77.85+i*.218,h=.218+i*.024
+  put('post',31.338,1.38+h/2,z,.081,h,.081,c,0,0,0,true)
+  put('post',31.338,1.392+h,z,.079,.048,.079,STEEL)
+  put('post',31.338,1.4,z,.093,.062,.093,navy)
+ }
+ const joint=[31.292,1.865,79.47],head=[31.29,2.027,79.117]
+ beam([31.292,1.37,79.38],joint,.036,orange)
+ beam(joint,head,.038,orange)
+ put('round',...joint,.078,.078,.078,navy)
+ put('flute',...head,.151,.15,.151,teal)
+ put('post',head[0],head[1]-.08,head[2],.129,.019,.129,'#fff59e',0,0,0,true)
+ // A little three-eyed pit attendant, peeking over the near edge.
+ const {K,M,W}=rig(31.572,1.371,76.114,-.51)
+ for(let i=-4;i<=4;i++){
+  const a=i*.415, x=sin(a),y=cos(a)
+  const petal=(r,s,d)=>W(r*x+s*y,.317+r*y-s*x,d)
+  const outer=petal(.405,0,.071), inner=petal(.156,0,.053)
+  for(const s of [-1,1])face([inner,petal(.271,s*.081,.063),petal(.367,s*.055,.058),outer],
+   '#ffbe54',s>0?'#ed559a':'#993b94',s>0?'#ff9ac7':'#eb77be','#ffc4c9')
+ }
+ K('round',0,.116,0,.179,.155,.128,orange)
+ K('round',0,.346,0,.25,.206,.177,'#67e298')
+ for(const s of [-1,1]){
+  M([s*.101,.49,.008],[s*.14,.669,0],.015,'#33ad95')
+  K('round',s*.14,.672,0,.054,.054,.054,'#ffcc4a',true)
+  K('round',s*.183,.051,-.16,.088,.06,.082,'#79ec90')
+  K('round',s*.152,.276,-.131,.04,.017,.013,'#ff946c',true)
+ }
+ for(const i of [-1,0,1]){
+  const x=i*.126,y=.428-.04*Math.abs(i),z=-.157+.025*Math.abs(i)
+  K('round',x,y,z,.078,.084,.047,'#fff2b3',true)
+  K('round',x,y,z-.03,.052,.062,.03,'#121630')
+  K('stone',x-.013,y+.021,z-.06,.015,.015,.009,'#ffffff',true)
+ }
+ K('round',0,.273,-.156,.101,.046,.017,INK)
+ K('round',0,.252,-.171,.052,.016,.007,'#f46785',true)
+}
+
 // ===== R2 · Turbo Puff, Pitlane Puff (Vehicles #2) ==================================================================================
-function turboPuff(g){
+function turboPuff(g,face){
  const OR='#ff8a1c', RED='#d4202a', CREAM='#fff0d0'
  const f=rig(28.8,0,78.3,0,1)
  const top=slab(f,-.43,0,2.9,1.5,.28,'#2d1f2a','#ffd9a0','#ff7a3a')
- const B=rig(28.8,top-.004,78.3,0,1), {K,M,S}=B
- // chubby orange body, cabin bubble, black visor with the white bolt
- K('round',.18,.62,0,.66,.3,.44,OR)
- K('round',.28,.9,0,.36,.2,.32,OR)
- K('box',-.3,.46,0,.8,.1,.5,'#d86a10')
- for(const wx of [.58,-.4]){
-  M([wx,.3,-.4],[wx,.3,.4],.045,GUN)
-  for(const sx of [-1,1])M([wx,.3,sx*.22],[wx,.46,sx*.22],.03,GUN)
- }
- for(const sx of [-1,1]){
-  K('box',.34,.92,sx*.28,.4,.14,.03,INK,false,0,0,-.1)
-  K('box',.38,.93,sx*.31,.05,.14,.02,'#ffffff',true,0,0,.5);K('box',.31,.9,sx*.31,.05,.1,.02,'#ffffff',true,0,0,.5)
-  // wheels: black tyre resting flush on slab top, silver hub, spokes
-  for(const wx of [.58,-.4]){
-   K('post',wx,.3,sx*.4,.3,.15,.3,'#151319',false,PI/2)
-   K('post',wx,.3,sx*.49,.17,.03,.17,STEEL,false,PI/2);K('post',wx,.3,sx*.5,.06,.03,.06,GUN,false,PI/2)
-   K('round',wx,.55,sx*.36,.3,.12,.18,OR)       // arch
+ const B=rig(28.8,top,78.3,-.125,1), {K,M,W}=B
+ const wheels=[-.557,.519]
+ // Tangerine flanks taper under the nose. A three-plane chamfer catches the sunset above the bolt.
+ const sections=[[-.872,.286,.748],[-.604,.384,.826],[-.286,.37,.761],[.162,.367,.76],[.49,.398,.857],[.745,.326,.803],[.917,.265,.654]]
+ for(let j=1;j<sections.length;j++){
+  const flank=([x,r,y],s)=>[[x,.279,r*.71*s],[x,.411,r*s],[x,y-.082,r*s],[x,y,r*.78*s],[x,y,0]].map(p=>W(...p))
+  const tones=[['#773033','#ac3222','#df4617','#c03413'],['#b83713','#dc4815','#ff9725','#fb751a'],['#ff981d','#ffa425','#ffe092','#ffc95c'],['#ff9b1b','#ffbf39','#ff9b1b','#ff9d24']]
+  for(const s of [-1,1]){
+   const p=flank(sections[j-1],s),q=flank(sections[j],s)
+   for(let k=0;k<4;k++)face([p[k],q[k],q[k+1],p[k+1]],...tones[k])
+   if(j===1)face([...p,W(sections[0][0],.279,0)],'#8c2426','#b32c16','#d34d1a','#ffae34','#ff8021','#772031')
+   if(j===sections.length-1)face([...q,W(sections[j][0],.279,0)],'#953437','#d84b16','#ff7f14','#ffaf44','#ff8b21','#b52f1a')
   }
  }
- K('box',.74,.5,0,.1,.12,.6,'#d86a10')
- K('seed',.8,.62,.2,.05,.05,.05,'#fff7c0',true);K('seed',.8,.62,-.2,.05,.05,.05,'#fff7c0',true)
- // the turbo: a silver snail housing, red fan face on both sides, a red collar, then the swirled cream exhaust cone
- K('post',-.62,.9,0,.27,.3,.27,STEEL,false,PI/2)
+ K('round',.76,.56,0,.174,.226,.337,OR)
+ K('box',-.019,.322,0,1.524,.118,.56,'#893129')
+ for(const wx of wheels)M([wx,.336,-.42],[wx,.336,.42],.056,GUN)
+ // Ribbed bucket, padded safety hoop and a tilted steering yoke.
+ K('box',-.084,.768,0,.395,.094,.395,INK)
+ K('box',-.285,.9,0,.103,.347,.432,GUN,false,0,0,.181)
+ for(let i=-2;i<=2;i++)K('round',-.235,.908,i*.074,.057,.167,.043,'#473646',false,0,0,.181)
+ M([-.376,1.206,-.202],[-.376,1.206,.202],.038,OR)
+ M([.339,.75,0],[.24,.967,0],.035,GUN)
+ M([.24,.967,-.14],[.24,.967,.14],.026,'#da4435')
  for(const sx of [-1,1]){
-  K('post',-.62,.9,sx*.17,.2,.02,.2,RED,false,PI/2)
-  for(let i=0;i<6;i++)K('box',-.62,.9,sx*.19,.36,.03,.015,'#ff6a70',false,0,0,i*PI/6)
-  K('seed',-.62,.9,sx*.2,.04,.04,.04,STEEL)
+  M([-.33,.745,sx*.247],[-.376,1.206,sx*.202],.038,OR)
+  M([.177,.936,sx*.145],[.32,1.01,sx*.145],.046,INK)
+  M([.32,1.01,sx*.145],[.326,1.016,0],.029,GUN)
+  const zap=[[-.322,.396],[.023,.574],[-.137,.577],[.203,.725],[.34,.738],[.019,.62],[.169,.614]]
+  const bolt=(...ids)=>face(ids.map(i=>W(...zap[i],sx*.396)),'#ffe199','#fff9db','#ffedc3')
+  bolt(0,1,6);bolt(1,2,5);bolt(1,5,6);bolt(2,3,5);bolt(3,4,5)
+  // Cast fenders and knobby tyres with inset six-point turbine hubs.
+  for(const wx of wheels){
+   K('round',wx,.651,sx*.381,.353,.155,.194,OR)
+   K('post',wx,.336,sx*.425,.314,.219,.314,'#211927',false,PI/2)
+   K('post',wx,.336,sx*.542,.214,.036,.214,'#613548',false,PI/2)
+   const polar=(t,r,d)=>W(wx+r*cos(t),.336+r*sin(t),sx*d)
+   for(let i=0;i<12;i++){
+    const a=i*PI/6,b=a+PI/6
+    K('box',wx+.313*cos(a),.336+.313*sin(a),sx*.427,.046,.125,.231,i%2?'#403144':'#312537',false,0,0,a)
+    face([polar(a,.209,.566),polar(b,.209,.566),polar(b,.168,.567),polar(a,.168,.567)],'#fbd18b','#fff6cb','#ad7359','#df9664')
+    face([polar(a,i%2?.084:.171,.578),polar(b,i%2?.171:.084,.578),polar(a,0,.594)],i%2?'#ffd778':'#ff9a20',i%2?'#f66b16':'#fff49a','#f83b17')
+   }
+   K('stone',wx,.336,sx*.597,.062,.062,.028,RED)
+  }
+  K('post',.907,.576,sx*.174,.098,.057,.098,GUN,false,0,0,PI/2)
+  K('post',.94,.576,sx*.174,.075,.022,.075,'#fff4be',true,0,0,PI/2)
  }
- K('post',-.88,.9,0,.12,.2,.12,RED,false,0,0,PI/2)
- for(let i=0;i<5;i++){
-  const r=.2-i*.03
-  K('round',-1.06-i*.14,.9,0,.15,r,r,i%2?CREAM:'#f3d9aa')
+ K('box',.855,.436,0,.132,.081,.664,'#923429')
+ // the turbo: a silver snail housing, red fan face on both sides, a red collar, then the swirled cream exhaust cone
+ K('post',-.7,.928,0,.271,.56,.271,STEEL,false,PI/2)
+ for(const sx of [-1,1]){
+  K('post',-.7,.928,sx*.305,.276,.068,.276,'#e76622',false,PI/2)
+  K('post',-.7,.928,sx*.344,.223,.032,.223,'#691633',false,PI/2)
+  const fan=(a,r,d)=>W(-.7+r*cos(a),.928+r*sin(a),sx*d)
+  for(let i=0;i<10;i++){
+   const a=i*PI/5
+   face([fan(a,.035,.398),fan(a+.143,.218,.364),fan(a+.388,.218,.365)],'#ffc770','#e12e18','#ff7450')
+  }
+  K('round',-.7,.928,sx*.393,.067,.067,.052,STEEL)
  }
- K('seed',-1.8,.9,0,.04,.04,.04,CREAM)
- // gloss highlight and a nose stripe
- K('round',.2,.84,0,.3,.04,.2,'#ffb560');K('box',.3,.74,0,.9,.02,.12,'#fff3d0')
+ K('post',-.99,.93,0,.177,.193,.177,RED,false,0,0,PI/2)
+ for(let i=0;i<6;i++){
+  const r=.229-i*.034
+  K('round',-1.127-i*.121,.93+.018*sin(i*2),.02*cos(i*2),.135-i*.013,r,r,i%2?CREAM:'#ffdfad',false,i*.7,0,-.28)
+ }
+ K('stone',-1.79,.932,0,.048,.042,.042,CREAM)
  // header: a red burst board behind the toy with flames, facing the aisle
  const bd=rig(28.37,0,80.5,0,1)
- bd.K('box',0,1.9,0,3.2,3.2,.1,'#a8141c');bd.K('box',0,1.9,-.06,3.0,2.9,.03,'#c4151c')
- bd.PL(g,'turbopuff',1024,520,logoTurboPuff,0,2.2,-.12,2.95,1.5,-PI/2)
+ bd.K('box',0,2.01,0,3.14,3.774,.1,'#88122c');bd.K('box',0,2.01,-.06,3.0,3.62,.03,'#c4151c')
+ bd.PL(g,'turbopuff',1024,520,logoTurboPuff,0,2.602,-.12,2.95,1.77,-PI/2)
+ for(const s of [-1,1]){
+  bd.K('box',s*1.511,2.891,-.089,.021,1.818,.018,'#ff6141',true)
+  f.K('box',-.43+s*1.306,.18,-.76,.059,.146,.018,'#ffad32',true)
+ }
+ bd.K('box',0,3.832,-.076,2.929,.025,.035,'#ff8057',true)
  for(let i=0;i<6;i++){bd.K('tri',-1.3+i*.12,.58+i*.07,-.088,.34,.82-i*.09,.03,i%2?'#ffc23a':'#ff8a1c',false,0,0,PI/2.4)}
  for(const sx of [-1,1])bd.K('post',sx*1.55,.9,-.2,.07,1.8,.07,'#2d1f2a')
- ctx.sign('Turbo Puff  ·  Pitlane',28.37,.14,77.47,2.4,.18,'#2d1f2a',0,'#ffd9a0')
+ ctx.sign('Turbo Puff  ·  Pitlane',28.37,.184,77.47,2.4,.18,'#2d1f2a',0,'#ffd9a0')
 }
 
 // ===== R2 · Radbug articulated rock crawler (Vehicles #6) ===============================================================================
@@ -566,7 +855,11 @@ function radbug(g){
  M([.28,1.84,-.22],[.28,1.84,.22],.03,GUN);M([-.36,1.84,-.22],[-.36,1.84,.22],.03,GUN)
  K('box',-.04,1.88,0,.72,.05,.48,LIME)                                       // lime expedition roof rack
  K('box',.30,1.91,0,.07,.06,.38,GUN)                                         // roof light bar
- for(const lz of [-.13,0,.13])K('seed',.34,1.92,lz,.042,.038,.042,'#fff7c0',true)
+ for(const lz of [-.15,0,.15]){
+  K('post',.344,1.928,lz,.069,.079,.069,'#ca621c',false,0,0,PI/2)
+  K('round',.383,1.928,lz,.026,.052,.052,'#ffcc43',true)
+  K('stone',.397,1.949,lz,.016,.018,.022,'#fff7c0',true)
+ }
  // The remote: its own tray in front, seated flush at y = 0 and tilted toward the guest
  const R=rig(34.4,0,76.0,-.45,1.35), RK=R.K
  RK('box',0,.03,0,.82,.06,.62,'#223fcf')
@@ -585,8 +878,8 @@ function radbug(g){
  for(const sx of [-1,1])for(let i=0;i<5;i++)bd.K('post',sx*1.75,1.5-i*.4+.4,-.1,.2,.14,.2,'#1b1a20',false,PI/2)
  // grounded front name plate
  const sg=rig(35.55,0,76.62,0,1)
- sg.K('box',0,.13,.04,2.84,.26,.06,'#171720')
- ctx.sign('Radbug  ·  Remote stunt buggy',35.55,.14,76.60,2.75,.2,'#171720',0,'#b8ff2a')
+ sg.K('box',0,.196,.04,2.84,.24,.06,'#171720')
+ ctx.sign('Radbug  ·  Remote stunt buggy',35.55,.20,76.60,2.75,.2,'#171720',0,'#b8ff2a')
 }
 
 // ===== R2 · Turbo Shift (Vehicles #27-28, rework of Turbo Fern) =========================================================================
@@ -644,7 +937,8 @@ function turboShift(g){
  TU([[-.28,.46,-.26],[-.45,.76,-.24],[-.51,.84,0],[-.45,.76,.24],[-.28,.46,.26]],.028,PK,false,true)
  for(const sx of [-1,1])M([-.49,.82,sx*.14],[-.50,.32,sx*.18],.022,GUN)
  // Compact signature green infinity ribbon crest mounted neatly above the grab bar (top y_world ~ 1.33 m)
- const lem=[];for(let i=0;i<=24;i++){const t=i*PI/12;lem.push([-.53,.98+sin(2*t)*.09,cos(t)*.24])}
+ // Turn the crest halfway toward the aisle so the two lobes separate at cart height.
+ const lem=[];for(let i=0;i<=24;i++){const t=i*PI/12;lem.push([-.53+.19*cos(t),.98+sin(2*t)*.104,cos(t)*.153])}
  TU(lem,.028,GR,false,true)
  M([-.51,.84,0],[-.53,.94,0],.022,GUN)
  // Lower swept-back handlebar / steering yoke at child reach (y_local = 0.68 => y_world = 0.96 m!)
@@ -673,9 +967,9 @@ function turboShift(g){
  for(const sx of [-.5,.5])bg.M([sx,2.8,0],[sx*.6,BY-.3,0],.03,GUN)
  // grounded front name plate
  const sg=rig(25.1,0,77.05,0,1)
- sg.K('box',0,.13,.04,1.94,.22,.05,'#08070c')
+ sg.K('box',0,.18,.04,1.94,.21,.05,'#08070c')
  for(const sx of [-1,1])sg.M([sx*.82,.13,.06],[sx*.82,.13,.22],.025,GUN)
- ctx.sign('Turbo Shift  ·  Hover trike',25.1,.13,77.02,1.88,.18,'#08070c',0,'#d9ff2e')
+ ctx.sign('Turbo Shift  ·  Hover trike',25.1,.184,77.02,1.88,.18,'#08070c',0,'#d9ff2e')
  // Compact child climb-on step & grab-rail landing tucked into the SE drum flank (-38 deg):
  // Strictly inside X <= 26.32 (drum east edge) & Z >= 77.27 (0.25 m north of front sign), zero aisle protrusion!
  // Step height = 0.16 m (w = 0.48 m, d = 0.24 m), splitting the 0.28 m drum into a 0.16 m + 0.12 m climb straight to the kid footwell.
@@ -934,7 +1228,7 @@ export default function build(){
  // Level 0 pieces share one group so the deck cutaways show them with the floor.
  const g0=group('vehicles0')
  dirtAngel(g0)
- turboPuff(g0)
+ launchPits(g0)
  radbug(g0)
  turboShift(g0)
  hoverGear(g0)
