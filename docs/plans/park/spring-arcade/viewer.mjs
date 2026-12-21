@@ -189,7 +189,7 @@ const ready=castReady().then(()=>{dirty=true})
 world.updateMatrixWorld(true)
 const visible=visibleInstances(ctx.instances,world)
 const paint=()=>renderer.render(world,cam)
-const draw=()=>{cam.updateMatrixWorld();visible(cam,paint);dirty=false}
+const draw=()=>{cam.updateMatrixWorld();visible(cam,paint,canvas.height);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){

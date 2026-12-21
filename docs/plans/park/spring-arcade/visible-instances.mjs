@@ -2,10 +2,22 @@
 // the building). Three normally submits every instance if any part is visible.
 // Compact static opaque instances only for the duration of the render. Keep
 // authored IDs, ray queries, full-scene bounds and inspection tools intact.
-import {Frustum, Matrix4, Sphere, DynamicDrawUsage} from 'three'
+import {Frustum, Matrix4, Sphere, DynamicDrawUsage,
+ SphereGeometry, TorusGeometry, CylinderGeometry, IcosahedronGeometry} from 'three'
+
+// Tiny enamel dots, wheels and trim repeat thousands of times. Choose a
+// coarser kit primitive only if the largest visible one in its entire batch
+// is small. This keeps the same shaders, order, colours and draw count.
+const detail=new Map([
+ ['seed',[[4,new SphereGeometry(1,8,6)],[12,new SphereGeometry(1,12,8)]]],
+ ['band',[[10,new TorusGeometry(1,.034,4,16)],[32,new TorusGeometry(1,.034,5,28)]]],
+ ['post',[[3,new CylinderGeometry(1,1,1,6)]]],
+ ['round',[[2,new IcosahedronGeometry(1,0)]]]
+])
 
 function batch(mesh) {
  const {geometry,instanceMatrix,instanceColor,count}=mesh
+ const levels=detail.get(mesh.name)
  if(!geometry.boundingSphere)geometry.computeBoundingSphere()
  mesh.computeBoundingSphere()
  const transform=new Matrix4(),sphere=new Sphere(),bounds=new Float64Array(4*count)
@@ -21,13 +33,20 @@ function batch(mesh) {
  const color=instanceColor.clone().setUsage(DynamicDrawUsage)
  const indices=new Uint32Array(count)
  let last=0
- function filter(frustum,slabs){
-   let n=0,changed=false
+ function filter(frustum,slabs,clip,focal){
+   let n=0,changed=false,radius=focal?0:Infinity
+   const e=clip.elements,scale=levels?mesh.matrixWorld.getMaxScaleOnAxis():0
+   const limit=levels?levels[levels.length-1][0]:0
    for(let i=0;i<count;i++){
      sphere.center.fromArray(bounds,4*i)
      sphere.radius=bounds[4*i+3]
      if(!frustum.intersectsSphere(sphere))continue
      if(slabs && slabs.blocked(sphere.applyMatrix4(mesh.matrixWorld)))continue
+     if(radius<limit){
+       const k=4*i,r=bounds[k+3]*scale
+       const front=e[3]*bounds[k]+e[7]*bounds[k+1]+e[11]*bounds[k+2]+e[15]-r
+       radius=front>0?Math.max(radius,focal*r/front):Infinity
+     }
      if(indices[n]!==i||n>=last){
        indices[n]=i
        matrix.copyAt(n,instanceMatrix,i)
@@ -37,6 +56,9 @@ function batch(mesh) {
      n++
    }
    if(!n){mesh.visible=false;return}
+   if(levels)for(const [threshold,coarse] of levels){
+     if(radius<=threshold){mesh.geometry=coarse;break}
+   }
    if(changed)for(const attribute of [matrix,color]){
      attribute.clearUpdateRanges()
      attribute.addUpdateRange(0,n*attribute.itemSize)
@@ -49,6 +71,7 @@ function batch(mesh) {
  }
  function restore(){
    mesh.visible=true
+   mesh.geometry=geometry
    mesh.instanceMatrix=instanceMatrix
    mesh.instanceColor=instanceColor
    mesh.count=count
@@ -60,8 +83,10 @@ export function visibleInstances(meshes,scene){
  const slabs=scene && slabTest(scene)
  const batches=meshes.filter(m=>m.count>=32 && !m.material.transparent).map(batch)
  const active=[],projection=new Matrix4(),clip=new Matrix4(),frustum=new Frustum()
- return function draw(camera,render){
+ return function draw(camera,render,height=720){
    projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+   // Use a minimum reference height to preserve small-screen detail.
+   const focal=camera.isPerspectiveCamera ? .5*Math.max(720,height)*camera.projectionMatrix.elements[5]:0
    try{
      slabs?.begin(camera)
      for(const b of batches){
@@ -70,7 +95,7 @@ export function visibleInstances(meshes,scene){
        clip.multiplyMatrices(projection,m.matrixWorld)
        frustum.setFromProjectionMatrix(clip)
        active.push(b)
-       b.filter(frustum,slabs)
+       b.filter(frustum,slabs,clip,focal)
      }
      return render()
    }finally{

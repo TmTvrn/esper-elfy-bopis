@@ -102,3 +102,36 @@ assert(rejected>100)
 assert.throws(()=>masked(cam,()=>{throw new Error('interrupted')}),/interrupted/)
 assert(leaf.visible);restored()
 console.log('64 frusta, 9 slab views, '+rejected+' occluded spheres and all post-render state checks passed.')
+
+// Kit detail is chosen for the largest visible member. Whether the draw
+// finishes or throws, subsequent pick tests must see the authored mesh.
+const beads=new T.InstancedMesh(new T.SphereGeometry(1,16,12),kit.material,64)
+beads.name='seed'
+const full=beads.geometry
+const parent=new T.Group()
+parent.add(beads)
+for(let i=0;i<beads.count;i++){
+ beads.setMatrixAt(i,new T.Matrix4().makeScale(.1,.1,.1).setPosition(0,0,i?-24:6))
+ beads.setColorAt(i,new T.Color(0xffae43))
+}
+const detail=visibleInstances([beads])
+const detailAt=(z,h)=>{
+ cam.position.set(0,0,z)
+ cam.lookAt(0,0,z-1)
+ cam.updateMatrixWorld()
+ const width=detail(cam,()=>beads.geometry.parameters.widthSegments,h)
+ assert.equal(beads.geometry,full)
+ return width
+}
+assert.equal(detailAt(0,720),8)
+assert.equal(detailAt(0,2160),12)
+assert.equal(detailAt(-18,720),12)
+assert.equal(detailAt(7,720),16)
+parent.scale.setScalar(2)
+parent.updateMatrixWorld(true)
+assert.equal(detailAt(14,720),16)
+detailAt(0,720)
+assert.throws(()=>detail(cam,()=>{assert.notEqual(beads.geometry,full);throw new Error('abort detail')}),/abort detail/)
+assert.equal(beads.geometry,full)
+assert.equal(beads.count,64)
+console.log('Distant kit, foreground protection, display resolution, scaled parents and detail restoration passed.')
