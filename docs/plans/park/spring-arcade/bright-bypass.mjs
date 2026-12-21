@@ -3,9 +3,10 @@
 import * as T from 'three'
 import {ctx, cos, sin, tau} from './model.mjs'
 
-const plum='#381335',dark='#211632',berry='#940d3b',rose='#cd1644',hot='#ff5160'
-const navy='#14354c',sea='#086677',jade='#16b9b4',mint='#92ffdd',iris='#9760cb'
+const plum='#381335',dark='#211632',velvet='#640827',berry='#940d3b',rose='#cd1644',hot='#ff5160'
+const navy='#14354c',sea='#086677',jade='#16b9b4',mint='#92ffdd',iris='#9760cb',lilac='#b99de0'
 const copper='#8d371f',brass='#ee8a29',gold='#ffbf47',lemon='#fff290',ivory='#fff4cb',silk='#ffd2aa'
+const cream='#fae0bc',stone='#dfc2a2'
 const both=[-1,1],pi=Math.PI
 const plus=(p,q,s=1)=>p.map((v,i)=>v+s*q[i]), mix=(p,q,t)=>plus(p,plus(q,p,-1),t)
 const around=(n,f)=>Array.from({length:n},(_,i)=>f(i*tau/n,i))
@@ -87,11 +88,19 @@ export function brightBypass(){
    const a=around(8,(u,i)=>[x+w*cos(u)*(i%2?.33:1),y+h*sin(u)*(i%2?.33:1),z])
    a.forEach((p,i)=>tri(p,a[(i+1)%8],[x,y,z-w*.33],i%2?c:shade(c,.66),c,t))
  }
+ // Faceted relief bell emblem for marquee fan panels, bunting pennants and tickets.
+ function bellEmblem([x,y,z],s,c=gold,t=ivory){
+   const p=(u,v,d=0)=>[x+u*s,y+v*s,z-d*s]
+   quad(p(-.52,-.46),p(.52,-.46),p(.36,.36,.14),p(-.36,.36,.14),shade(c,.72),c,t,c)
+   quad(p(-.66,-.62),p(.66,-.62),p(.52,-.46,.08),p(-.52,-.46,.08),copper,brass,t,c)
+   tri(p(-.36,.36,.14),p(.36,.36,.14),p(0,.78,.08),c,t,lemon)
+   tri(p(-.18,-.62),p(.18,-.62),p(0,-.88,.1),brass,gold,lemon)
+ }
  function bell(p,r,n=8){
    local(p,0,r,()=>{
-     turned([0,0,0],[[.16,0,copper],[.04,.83,plum],[-.07,1,brass],[0,1.02,lemon],[.1,.89,brass],[.31,.72,copper],[.89,.57,gold],[1.08,.42,lemon],[1.14,0,brass]],n)
-     wire([[0,.19,0],[0,-.18,0]],.065,brass)
-     jewel([0,-.18,0],.19,.22,gold)
+     turned([0,0,0],[[.16,0,copper],[.04,.84,plum],[-.08,1.03,brass],[0,1.06,lemon],[.11,.91,gold],[.33,.73,copper],[.89,.58,gold],[1.08,.44,lemon],[1.17,.16,gold],[1.22,0,brass]],n)
+     wire([[0,.22,0],[0,-.2,0]],.07,brass)
+     jewel([0,-.2,0],.21,.24,gold,ivory,6)
    })
  }
  // A new face on the original entrance plate and a companion blade on the arcade.
@@ -101,11 +110,23 @@ export function brightBypass(){
    const cv=source?.material.map.image||document.createElement('canvas')
    cv.width=768;cv.height=120
    const g=cv.getContext('2d'),bg=g.createLinearGradient(0,0,0,120)
-   bg.addColorStop(0,base);bg.addColorStop(.36,bend?'#552148':'#116273');bg.addColorStop(1,base)
+   bg.addColorStop(0,base)
+   bg.addColorStop(.42,bend?'#59214d':'#13687a')
+   bg.addColorStop(1,base)
    g.fillStyle=bg;g.fillRect(0,0,768,120)
-   g.textAlign='center';g.textBaseline='middle';g.font='bold 91px Georgia, serif'
-   for(const [dy,c] of [[6,'#1a0b29'],[3,'#ed8b26'],[0,ivory]]){
-     g.fillStyle=c;g.fillText(text,384,62+dy,720)
+   // Subtle inner gilt enamel pinstripe for clean crisp framing.
+   g.strokeStyle=bend?'#f5b841':'#ffcf6b';g.lineWidth=4
+   g.strokeRect(14,10,740,100)
+   if(bend){
+     g.fillStyle='#ffcf6b'
+     for(const cx of [38,730]){
+       g.beginPath();g.moveTo(cx,46);g.lineTo(cx+11,60);g.lineTo(cx,74);g.lineTo(cx-11,60);g.closePath();g.fill()
+     }
+   }
+   g.textAlign='center';g.textBaseline='middle'
+   g.font=bend?'bold 88px Georgia, serif':'bold 82px Georgia, serif'
+   for(const [dy,c] of [[6,'#160724'],[3,'#ee9329'],[0,ivory]]){
+     g.fillStyle=c;g.fillText(text,384,62+dy,680)
    }
    const geo=new T.PlaneGeometry(w,h,bend?24:1,1),p=geo.attributes.position
    if(bend)for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+arch(p.getX(i))-y)
@@ -115,135 +136,159 @@ export function brightBypass(){
    o.geometry=geo;o.position.set(x-30,y,-z);o.name=text;shell.add(o)
  }
  const plate=doors.children.find(o=>o.material?.map&&o.position.x===-30&&o.position.y===5.4)
- title('GRIN THEATRE',0,arch(0),58.808,3.46,.47,true,'#261435',plate)
- title('BRIGHT BYPASS  →',4.82,4.03,59.24,3.4,.47,false,'#093347')
- // Admission curtain. Variable-width knife pleats and directional footlight spill.
- // The twelve original opaque folds remain behind this skin, including at the seam.
+ title('GRIN THEATRE',0,arch(0),58.808,3.46,.47,true,'#241136',plate)
+ title('BRIGHT BYPASS  →',4.82,4.03,59.24,3.4,.47,false,'#083246')
+
+ // Admission curtain. Deeply pleated velvet pipe folds and warm directional footlight spill.
+ // The twelve original opaque folds remain behind this skin, including at the sealed center seam.
  for(const s of both){
-   const cols=[0,.18,.41,.77,1],depth=[0,.062,.119,.103,0],power=[.24,.71,1,.49,.24]
+   const cols=[0,.17,.42,.78,1],depth=[0,.076,.152,.118,0],power=[.18,.74,1.06,.46,.18]
    for(let j=0;j<8;j++){
-     const v=(k,y)=>[s*(j+cols[k])*.256,y,59.83-depth[k]+.014*sin(j*2+y)]
+     const v=(k,y)=>[s*(j+cols[k])*.256,y,59.84-depth[k]+.015*sin(j*2.1+y)]
      const light=(k,y)=>{
-       const beam=Math.exp(-((j-6.6)**2)/(1+1.5*(y-1.5))-(y-1.5)*2.6)
-       const glow=.48+.34*cos(.6*j+y*1.95)+.11*cos(j*7)
-       return blend(shade(blend(berry,hot,glow*.68),power[k]*(y>3.29?.48:1)),gold,beam*(.27+.61*power[k]))
+       const beam=Math.exp(-((j-6.4)**2)/(1.1+1.6*(y-1.5))-(y-1.5)*2.25)
+       const glow=.46+.36*cos(.62*j+y*1.9)+.12*cos(j*7)
+       const base=blend(velvet,blend(berry,hot,glow*.74),power[k])
+       return blend(shade(base,y>3.32?.45:1),gold,beam*(.32+.62*power[k]))
      }
-     const rows=[1.51,1.67,1.95,2.52,3.28,3.73,4.36,5.59]
+     const rows=[1.51,1.62,1.76,2.04,2.56,3.26,3.76,4.38,5.59]
      for(let k=0;k<4;k++){
        for(let i=1;i<rows.length;i++){
          const a=rows[i-1],b=rows[i]
          quad(v(k,a),v(k+1,a),v(k+1,b),v(k,b),light(k,a),light(k+1,a),light(k+1,b),light(k,b))
        }
-       for(const [y,h] of [[1.66,.046],[1.75,.014]]){
-         const q=(a,b)=>offset(v(a,b),-.014)
-         quad(q(k,y),q(k+1,y),q(k+1,y+h),q(k,y+h),shade(gold,power[k]),shade(gold,power[k+1]),shade(lemon,power[k+1]),shade(lemon,power[k]))
+       // Double gold bullion hem bands & subtle fringed base trim.
+       for(const [y,h,c1,c2] of [[1.51,.058,copper,brass],[1.62,.052,gold,lemon],[1.72,.018,brass,ivory]]){
+         const q=(a,b)=>offset(v(a,b),-.015)
+         quad(q(k,y),q(k+1,y),q(k+1,y+h),q(k,y+h),shade(c1,power[k]),shade(c1,power[k+1]),shade(c2,power[k+1]),shade(c2,power[k]))
        }
      }
      if(j<7){
-       star([s*(j+.52)*.256,2.18+.24*(j%3),59.674],.036,.086,gold)
-       if(j%2===1)star([s*(j+.52)*.256,2.93+.07*j,59.67],.023,.057,brass)
+       star([s*(j+.52)*.256,2.14+.22*(j%3),59.655],.038,.092,gold,ivory)
+       if(j%2===1)star([s*(j+.52)*.256,2.92+.08*j,59.655],.026,.064,brass,lemon)
      }
    }
-   wire([[s*.032,1.585,59.708],[s*.032,4.16,59.708]],.014,brass)
+   wire([[s*.03,1.56,59.695],[s*.03,4.16,59.695]],.016,gold)
  }
  flush(doors,'Admission · weighted silk and bullion')
- // Gathered swags. Shape the folds independently of the moving portière.
+
+ // Gathered velvet swags, braided gold tie-backs, valance tassels and scalloped marquee crown.
  for(const s of both){
-   const swag=(t,u)=>[s*t*2.19,4.17-.27*t-.63*sin(pi*t)**.8+u*(.55+.57*sin(pi*t)),59.33+.037*cos(17*u)+.12*t+.065*cos(t*9)]
+   const swag=(t,u)=>[s*t*2.19,4.17-.27*t-.65*sin(pi*t)**.8+u*(.55+.58*sin(pi*t)),59.32+.042*cos(17*u)+.12*t+.068*cos(t*9)]
    for(let i=0;i<16;i++){
      const a=i/16,b=(i+1)/16
      for(let k=0;k<8;k++){
-       const c=[berry,rose,plum,berry,hot,berry,plum,rose,plum]
-       quad(swag(a,k/8),swag(b,k/8),swag(b,(k+1)/8),swag(a,(k+1)/8),c[k],shade(c[k],.76),c[k+1],shade(c[k+1],.79))
+       const c=[velvet,rose,plum,berry,hot,berry,velvet,rose,plum]
+       quad(swag(a,k/8),swag(b,k/8),swag(b,(k+1)/8),swag(a,(k+1)/8),c[k],shade(c[k],.74),c[k+1],shade(c[k+1],.8))
      }
-     for(let k=0;k<3;k++){
-       const p=swag(a+k/48,0),q=swag(a+(k+1)/48,0)
-       quad(p,q,plus(q,[0,-.1,.008]),plus(p,[0,-.1,.008]),brass,copper,gold,lemon)
+     // Lush faceted golden bullion fringe tabs along the curved valance hem.
+     for(let k=0;k<4;k++){
+       const p=swag(a+k/64,0),q=swag(a+(k+1)/64,0),drop=.125+.018*(k%2)
+       quad(p,q,plus(q,[0,-drop,.012]),plus(p,[0,-drop,.012]),gold,brass,k%2?lemon:gold,k%2?copper:brass)
      }
    }
-   wire(Array.from({length:17},(_,i)=>swag(i/16,0)),.026,gold)
-   // Billowing returns gathered at the rosette, outside the stair and refuge.
-   const layers=[[1.51,2.15,.22,59.7],[1.97,2.19,.24,59.58],[2.43,2.21,.27,59.5],[3.17,2.04,.21,59.49],[3.66,1.98,.14,59.31],[4.07,2.08,.32,59.33],[4.58,2.12,.21,59.53]]
+   wire(Array.from({length:17},(_,i)=>swag(i/16,0)),.031,gold,5)
+   // Billowing side returns cinched at the brass rosette, outside the stair and refuge.
+   const layers=[[1.51,2.16,.24,59.7],[1.97,2.21,.27,59.56],[2.46,2.22,.31,59.47],[3.15,2.04,.22,59.46],[3.66,1.98,.14,59.29],[4.07,2.09,.34,59.31],[4.58,2.12,.22,59.52]]
    const side=(j,k)=>{
      const [y,x,w,z]=layers[j],t=k/12
-     return [s*(x+(2*t-1)*w),y+.21*sin(pi*t)*(j===2||j===5?1:0),z+.065*cos(pi*k)+.12*cos(t*tau)]
+     return [s*(x+(2*t-1)*w),y+.22*sin(pi*t)*(j===2||j===5?1:0),z+.072*cos(pi*k)+.13*cos(t*tau)]
    }
    for(let j=0;j<layers.length-1;j++)for(let k=0;k<12;k++){
-     const c=k%2?shade(rose,.09):blend(berry,hot,.22+.14*cos(k+j))
+     const c=k%2?shade(rose,.12):blend(velvet,hot,.24+.16*cos(k+j))
      const d=k%2?rose:plum
-     quad(side(j,k),side(j,k+1),side(j+1,k+1),side(j+1,k),c,d,shade(d,.7),shade(c,1.3))
+     quad(side(j,k),side(j,k+1),side(j+1,k+1),side(j+1,k),c,d,shade(d,.7),shade(c,1.32))
    }
-   wire(layers.map((_,i)=>side(i,0)),.025,brass)
+   wire(layers.map((_,i)=>side(i,0)),.028,gold)
+   // Sunburst brass rosette medallion, wrapped braided tie-back cord & plump multi-tier tassel.
    const x=1.98*s
-   turned([x,3.66,59.15],[[-.13,0,ivory],[-.11,.08,gold],[-.074,.13,copper],[-.043,.17,lemon],[.05,.16,brass],[.19,0,copper]],10,2)
-   wire([[x,3.64,59.08],[x,3.24,59.14]],.029,gold,6)
-   turned([x,3.24,59.14],[[-.28,0,copper],[-.28,.112,gold],[-.055,.064,brass],[0,.069,lemon],[.04,0,brass]],10)
-   // Recessed brass footlights, mounted on the landing.
+   turned([x,3.66,59.13],[[-.14,0,ivory],[-.11,.088,lemon],[-.075,.142,copper],[-.042,.184,gold],[.048,.172,brass],[.19,0,copper]],10,2)
+   // Braided tie-back belt embracing the cinched velvet waist.
+   wire(Array.from({length:9},(_,i)=>{
+     const a=pi*i/8
+     return [x+s*(.18*sin(a)),3.66-.11*sin(a),59.14+.38*(1-cos(a))*.5]
+   }),.032,gold,5)
+   wire([[x,3.62,59.06],[x,3.21,59.11]],.033,gold,6)
+   turned([x,3.21,59.11],[[-.34,0,copper],[-.34,.132,gold],[-.24,.118,lemon],[-.1,.078,brass],[-.03,.086,gold],[.03,.072,lemon],[.07,0,brass]],10)
+   // Recessed brass shell-hood footlights mounted on the landing with warm floor glow.
    for(let j=0;j<2;j++){
-     const o=[s*(1.74+j*.158),1.59,59.63]
-     turned(o,[[0,.08,copper],[.078,.092,brass],[.092,.087,lemon],[.107,0,'#fffed6']],7)
+     const o=[s*(1.74+j*.158),1.59,59.62]
+     turned(o,[[0,.09,copper],[.082,.102,brass],[.096,.092,lemon],[.114,0,'#fffed8']],8)
+     quad([o[0]-.11,1.592,59.54],[o[0]+.11,1.592,59.54],[o[0]+.15,1.592,59.72],[o[0]-.15,1.592,59.72],
+       blend(cream,gold,.35),blend(cream,gold,.35),lemon,lemon)
    }
  }
- // Each punched ticket has a lacquer face, rolled return and a row of sockets.
+ // Seven scalloped theatrical ticket panels with marquee bulbs on all three outer edges
+ // and alternating relief golden bells (center & ±2) and diamond stars (±1 & ±3).
  for(let i=-3;i<=3;i++){
-   const a=i*.387,r=1.592-.008*Math.abs(i),c=[berry,'#e43939','#ab2561','#e34428'][Math.abs(i)]
-   const fan=(u,v,d=0)=>[1.49*(v*sin(a)+u*cos(a)),4+v*cos(a)-u*sin(a),59.11+d+.014*Math.abs(i)]
-   const contour=[[-.093,.44],[-.27,r-.08],[-.218,r-.061],[-.196,r],[-.12,r],[-.066,r-.042],[0,r-.024],[.066,r-.042],[.12,r],[.196,r],[.218,r-.061],[.27,r-.08],[.093,.44]]
+   const a=i*.387,r=1.605-.008*Math.abs(i),c=[berry,'#e43939','#ab2561','#e34428'][Math.abs(i)]
+   const fan=(u,v,d=0)=>[1.49*(v*sin(a)+u*cos(a)),4+v*cos(a)-u*sin(a),59.1+d+.014*Math.abs(i)]
+   const contour=[[-.093,.44],[-.276,r-.08],[-.222,r-.062],[-.198,r+.008],[-.122,r+.008],[-.068,r-.044],[0,r-.022],[.068,r-.044],[.122,r+.008],[.198,r+.008],[.222,r-.062],[.276,r-.08],[.093,.44]]
    const ring=(k,d)=>contour.map(([u,v])=>fan(u*k,(v-1)*k+1,d))
-   const p=ring(1,0),q=ring(.83,-.017)
-   edge(p,ring(1,.15),brass,plum);edge(p,q,lemon,brass)
+   const p=ring(1,0),q=ring(.83,-.018)
+   edge(p,ring(1,.16),brass,plum);edge(p,q,lemon,gold)
    for(let j=0;j<q.length;j++){
-     tri(q[j],q[(j+1)%q.length],fan(0,.98,-.05),shade(c,.8),c,shade(c,1.4))
+     tri(q[j],q[(j+1)%q.length],fan(0,.98,-.052),shade(c,.76),c,shade(c,1.42))
    }
-   const back=ring(1,.15)
-   back.forEach((b,j)=>tri(b,back[(j+1)%p.length],fan(0,1,.15),plum,berry,plum))
+   const back=ring(1,.16)
+   back.forEach((b,j)=>tri(b,back[(j+1)%p.length],fan(0,1,.16),plum,berry,plum))
+   // Side marquee bulbs.
    for(const s of both)for(let j=0;j<5;j++){
-     const light=fan(s*(.247-.024*j),r-.087-.141*j,-.035)
-     jewel(light,.046,.046,brass,ivory,4)
-     jewel(offset(light,-.024),.031,.031,ivory,'#fffff6',4)
+     const light=fan(s*(.252-.024*j),r-.087-.142*j,-.038)
+     jewel(light,.047,.047,brass,ivory,4)
+     jewel(offset(light,-.025),.033,.033,lemon,'#fffff6',4)
    }
-   star(fan(0,1.304,-.067),.098,.15,gold)
+   // Top scalloped crown marquee bulbs matching 07.png's dazzling perimeter lights.
+   for(const u of [-.16,0,.16]){
+     const light=fan(u,r-.028,-.038)
+     jewel(light,.044,.044,brass,ivory,4)
+     jewel(offset(light,-.024),.03,.03,lemon,'#fffff6',4)
+   }
+   if(Math.abs(i)%2===0)bellEmblem(fan(0,1.28,-.068),.145,gold,ivory)
+   else star(fan(0,1.304,-.068),.106,.162,gold,ivory)
  }
- // Sunburst and hand-operated house bell.
- for(let j=0;j<24;j++){
-   const pt=(k,r)=>[r*cos(k*pi/24),4.44+.86*r*sin(k*pi/24),59.03-.075*(k%2)]
-   tri(pt(j,.8),pt(j+1,.8),[0,4.44,58.91],j%2?brass:lemon,j%2?copper:gold,j%2?plum:brass)
+ // Deeply pleated golden sunburst collar & backstage brass house bell with striker and cord.
+ for(let j=0;j<28;j++){
+   const pt=(k,rad)=>[rad*cos(k*pi/28),4.44+.88*rad*sin(k*pi/28),59.03-.088*(k%2)]
+   tri(pt(j,.84),pt(j+1,.84),[0,4.44,58.89],j%2?brass:lemon,j%2?copper:gold,j%2?plum:ivory)
  }
- bell([0,4.71,58.82],.351,14)
- wire(Array.from({length:13},(_,i)=>[.497*cos(pi*i/12),4.685+.564*sin(pi*i/12),58.9]),.045,brass,6)
- wire([[0,5.12,58.82],[0,5.21,58.82],[.74,5.13,58.81]],.039,gold,6)
- jewel([.74,5.13,58.81],.094,.1,gold)
- wire([[.74,5.13,58.81],[.728,4.82,58.76],[.763,4.604,58.79]],.021,gold)
- jewel([.763,4.604,58.79],.046,.073,gold)
+ bell([0,4.72,58.81],.362,14)
+ wire(Array.from({length:13},(_,i)=>[.505*cos(pi*i/12),4.69+.572*sin(pi*i/12),58.89]),.048,gold,6)
+ wire([[0,5.14,58.81],[0,5.23,58.81],[.75,5.14,58.8]],.042,gold,6)
+ jewel([.75,5.14,58.8],.1,.108,gold,ivory,6)
+ wire([[.75,5.14,58.8],[.736,4.82,58.75],[.768,4.58,58.78]],.024,gold,5)
+ turned([.768,4.58,58.78],[[-.11,0,copper],[-.11,.052,gold],[-.03,.038,lemon],[.03,0,brass]],6)
+ // Double-spun-gold curved cornice arch framing GRIN THEATRE.
  for(let j=0;j<24;j++){
    const point=(k,h,z)=>{const x=(k-12)*.161;return [x,arch(x)+h,z]}
    const strip=(y,z,v,w,c,t)=>quad(point(j,y,z),point(j+1,y,z),point(j+1,v,w),point(j,v,w),c,c,t,t)
-   strip(-.285,58.85,.285,58.85,dark,plum)
-   strip(-.285,59.47,-.285,58.85,plum,copper)
-   strip(.285,59.47,.285,58.85,plum,brass)
+   strip(-.288,58.85,.288,58.85,dark,plum)
+   strip(-.288,59.47,-.288,58.85,plum,copper)
+   strip(.288,59.47,.288,58.85,plum,brass)
    for(const s of both){
-     strip(s*.236,58.814,s*.253,58.814,brass,gold)
-     strip(s*.274,58.85,s*.296,58.797,copper,gold)
-     strip(s*.296,58.797,s*.328,58.8,gold,lemon)
-     strip(s*.328,58.8,s*.338,58.92,brass,copper)
+     strip(s*.236,58.814,s*.255,58.814,brass,gold)
+     strip(s*.274,58.85,s*.298,58.795,copper,gold)
+     strip(s*.298,58.795,s*.334,58.798,gold,lemon)
+     strip(s*.334,58.798,s*.344,58.92,brass,copper)
    }
  }
  for(const s of both){
-   star([1.816*s,arch(1.816),58.79],.071,.156)
-   box([1.925*s,arch(1.925),59.16],.044,.607,.69,brass,gold)
+   star([1.816*s,arch(1.816),58.785],.076,.165,gold,ivory)
+   box([1.928*s,arch(1.928),59.16],.052,.625,.7,brass,gold)
+   jewel([1.94*s,arch(1.94)+.34,58.82],.055,.075,gold,ivory,5)
  }
  flush(shell,'Grin · seven ticket fan, valance and house bell')
 
- // The existing reveal flat has a tooth motif on its public face. A foil print
- // over that band keeps the secret even when the admission curtain lifts.
+ // The existing reveal flat has a tooth motif on its public face. A solid foil print
+ // over that full band keeps the secret completely even when the admission curtain lifts.
  // Keep the original sides and the gold stitch leading around both ends.
  const print=(x,y)=>[x,y,61.737]
  for(let i=0;i<24;i++){
    const x=(i-12)*.222
-   quad(print(x,3.22),print(x+.222,3.22),print(x+.222,4.51),print(x,4.51),
+   quad(print(x,3.1),print(x+.222,3.1),print(x+.222,4.6),print(x,4.6),
      navy,navy,i%2?sea:'#126071',i%2?jade:sea)
  }
- for(const y of [3.25,4.468])wire([[-2.66,y,61.72],[2.66,y,61.72]],.018,gold)
+ for(const y of [3.16,3.25,4.468,4.55])wire([[-2.66,y,61.72],[2.66,y,61.72]],.018,gold)
  for(const s of both){
    for(let j=0;j<3;j++){
      const x=s*(1.73+j*.25)
@@ -259,95 +304,120 @@ export function brightBypass(){
  }
  flush(shell,'Opening night · foil print on the reveal flat')
 
- // The blind arcade. The pastel scenery is built in relief over the solid screen.
+ // The blind arcade along the bright bypass. Sunny pastel scenery built in relief over the solid wall.
  function lantern(x,y,z,r,c){
    local([x,y,z],0,r,()=>{
-     turned([0,0,0],[[-1.14,0,brass],[-.86,.34,lemon],[-.61,.79,ivory],[.12,.68,c],[.57,.46,c],[.64,0,brass]],9)
-     turned([0,0,0],[[.06,.87,copper],[.13,.88,lemon],[.17,.83,brass],[.68,.43,copper],[.73,.37,lemon],[.84,.29,brass],[.9,0,gold]],9)
+     // Pleated luminous polygonal glass skirt with alternating bright ridges & jewel valleys.
+     const n=10
+     const rows=[[-1.12,0,brass],[-.84,.36,lemon],[-.56,.82,ivory],[.08,.72,c],[.54,.48,c],[.62,0,brass]]
+     for(let j=1;j<rows.length;j++){
+       const [h0,r0,c0]=rows[j-1],[h1,r1,c1]=rows[j]
+       for(let i=0;i<n;i++){
+         const a0=i*tau/n,a1=(i+1)*tau/n
+         const pleat=k=>(k%2?1.08:.93)
+         const v=(h,rad,a,k)=>[rad*pleat(k)*cos(a),h,rad*pleat(k)*sin(a)]
+         const hi=i%2?blend(c1,ivory,.45):c1,lo=i%2?blend(c0,lemon,.35):c0
+         if(r0===0)tri([0,h0,0],v(h1,r1,a0,i),v(h1,r1,a1,i+1),c0,hi,c1)
+         else if(r1===0)tri(v(h0,r0,a0,i),v(h0,r0,a1,i+1),[0,h1,0],lo,c0,c1)
+         else quad(v(h0,r0,a0,i),v(h0,r0,a1,i+1),v(h1,r1,a1,i+1),v(h1,r1,a0,i),lo,c0,c1,hi)
+       }
+     }
+     // Flared golden bell canopy crown with stepped collar rings.
+     turned([0,0,0],[[.06,.92,copper],[.14,.94,lemon],[.19,.86,gold],[.54,.58,brass],[.69,.44,copper],[.75,.37,lemon],[.87,.29,gold],[.94,0,ivory]],10)
      for(let k=0;k<5;k++){
        const u=k*tau/5
-       wire([[.69*cos(u),.21,.69*sin(u)],[.84*cos(u),-.59,.84*sin(u)],[0,-1.04,0]],.045,brass,3)
+       wire([[.72*cos(u),.22,.72*sin(u)],[.88*cos(u),-.56,.88*sin(u)],[0,-1.04,0]],.044,gold,3)
      }
-     jewel([0,-1.17,0],.173,.24,gold)
+     jewel([0,-1.2,0],.185,.26,gold,ivory,6)
    })
  }
  function flight(x,y,r,i){
-   local([x,y,59.68],0,r,()=>{
-     const line=t=>[cos(t),.19*cos(t)+.25*sin(t),.39*sin(t)]
-     const shape=(t,k)=>[cos(t),.19*cos(t)+.419*sin(t)*cos(k),.24*sin(t)*sin(k)]
+   local([x,y,59.67],0,r,()=>{
+     const line=t=>[cos(t),.19*cos(t)+.26*sin(t),.4*sin(t)]
+     const shape=(t,k)=>[cos(t),.19*cos(t)+.425*sin(t)*cos(k),.24*sin(t)*sin(k)]
      for(let j=0;j<10;j++){
        const a=pi*j/10,b=pi*(j+1)/10
        for(let k=0;k<4;k++){
-         const c=[lemon,gold,brass,copper,brass]
+         const c=[ivory,lemon,gold,brass,copper]
          const p=(t,n)=>shape(t,-n*pi/4)
-         const f=.72+.31*sin(2*j+i)
+         const f=.74+.3*sin(2*j+i)
          quad(p(a,k),p(b,k),p(b,k+1),p(a,k+1),c[k],shade(c[k],f),shade(c[k+1],f),c[k+1])
        }
      }
-     wire(Array.from({length:17},(_,j)=>plus(line(j*tau/16),[.184*cos(j*tau/16),0,0])),.037,gold)
-     for(const s of both)wire([[.49*s,-.22,.01],[.22*s,-.585,.01]],.022,copper)
-     box([0,-.61,.013],.64,.131,.19,copper,gold)
-     for(const j of [-1,0,1])box([j*.176,-.594,-.092],.085,.067,.015,lemon)
+     // Sculpted Saturn-like golden planetary halo ring & stern fin.
+     wire(Array.from({length:17},(_,j)=>plus(line(j*tau/16),[.24*cos(j*tau/16),0,0])),.044,gold,5)
+     tri([-.92,.02,0],[-1.32,.36,.03],[-1.18,-.18,.03],gold,lemon,copper)
+     for(const s of both)wire([[.49*s,-.22,.01],[.22*s,-.585,.01]],.024,copper)
+     box([0,-.61,.013],.66,.138,.195,copper,gold)
+     for(const j of [-1,0,1])box([j*.18,-.594,-.095],.09,.07,.016,ivory)
    })
  }
  for(let i=0;i<3;i++){
    const x=3.576+i*2.48
-   box([x,3.54,59.97],2.529,4.04,.052,'#f49a65','#b75b48')
-   const sky='#69539d',low='#ffb886',lit='#ffcb83'
-   quad([x-1,1.69,59.91],[x+1,1.69,59.91],[x+1,3.03,59.91],[x-1,3.03,59.91],low,low,iris,iris)
+   // Luminous warm butter-cream architectural colonnade surround (solid & opaque).
+   box([x,3.54,59.97],2.529,4.04,.052,cream,'#f0c492')
+   const sky='#624e9a',mid='#8d68b8',low='#ffca94',lit='#ffda96'
+   // Warm sunny apricot-to-lavender mural sky panel.
+   quad([x-1,1.69,59.91],[x+1,1.69,59.91],[x+1,3.03,59.91],[x-1,3.03,59.91],low,low,mid,mid)
    const at=(j,r,z)=>[x+r*cos(pi*j/16),3.03+r*sin(pi*j/16),z]
    for(let j=0;j<16;j++){
-     tri(at(j,1,59.91),at(j+1,1,59.91),[x,3.03,59.91],sky,sky,iris)
+     tri(at(j,1,59.91),at(j+1,1,59.91),[x,3.03,59.91],sky,sky,mid)
      const trim=(r,z,t,w,c,d)=>quad(at(j,r,z),at(j+1,r,z),at(j+1,t,w),at(j,t,w),c,c,d,d)
      trim(.97,59.91,.98,59.77,plum,copper)
-     trim(.98,59.77,1.056,59.73,'#da5649',lit)
-     trim(1.056,59.73,1.135,59.8,brass,sea)
-     trim(1.135,59.8,1.19,59.75,sea,jade)
-     trim(1.19,59.75,1.246,59.78,brass,lemon)
-     trim(1.246,59.78,1.246,59.96,copper,plum)
+     trim(.98,59.77,1.058,59.725,'#e0584b',lit)
+     trim(1.058,59.725,1.138,59.795,gold,sea)
+     trim(1.138,59.795,1.196,59.745,sea,jade)
+     trim(1.196,59.745,1.252,59.775,brass,lemon)
+     trim(1.252,59.775,1.252,59.96,copper,plum)
    }
    for(const s of both){
-     box([x+s*1.108,2.35,59.846],.268,1.363,.207,copper,'#e68863')
-     box([x+s*1.159,2.35,59.728],.074,1.369,.036,sea,jade)
-     box([x+s*.997,2.35,59.726],.055,1.369,.035,brass,gold)
+     box([x+s*1.108,2.35,59.846],.274,1.363,.207,stone,cream)
+     box([x+s*1.159,2.35,59.726],.076,1.369,.038,sea,jade)
+     box([x+s*.995,2.35,59.724],.058,1.369,.038,brass,gold)
    }
+   // Layered faceted lavender & sunlit rose-peach mountain ridges.
    for(let j=0;j<7;j++){
-     const a=2.19+.37*sin(3.7*j+i)
-     const u=x-.977+j*.28
-     tri([u,1.69,59.85],[u+.15,a,59.816],[u+.28,1.69,59.85],navy,iris,plum)
-     tri([u+.15,a,59.816],[u+.28,1.69,59.85],[u+.363,1.96,59.84],silk,'#8b5d96',iris)
+     const a=2.22+.36*sin(3.7*j+i),u=x-.977+j*.28
+     tri([u,1.69,59.855],[u+.15,a,59.816],[u+.28,1.69,59.855],'#553c7c',lilac,plum)
+     tri([u+.15,a,59.816],[u+.28,1.69,59.855],[u+.363,1.98,59.84],cream,'#986aa8',iris)
    }
+   // Plump sunlit peach-and-ivory clouds & twinkling 4-point stars.
    for(const s of both){
-     const a=x+s*.56,b=2.23+.18*cos(i+s)
+     const a=x+s*.56,b=2.25+.18*cos(i+s)
      for(let j=0;j<3;j++){
-       const u=a+.21*(j-1),r=j===1?.19:.127
+       const u=a+.21*(j-1),r=j===1?.205:.138
        for(let k=0;k<7;k++){
          const p=t=>[u+r*cos(pi*t/7),b+r*sin(pi*t/7),59.78-.005*j]
-         tri(p(k),p(k+1),[u,b,59.77],silk,lit,'#fc8563')
+         tri(p(k),p(k+1),[u,b,59.77],ivory,lit,'#ff9a6e')
        }
      }
-     star([x+.714*s,3.038+.23*cos(i+s),59.81],.044,.088)
-     star([x+.423*s,3.52+.112*s,59.81],.029,.058)
+     star([x+.714*s,3.04+.22*cos(i+s),59.81],.048,.094,gold,ivory)
+     star([x+.423*s,3.53+.11*s,59.81],.032,.064,lemon,ivory)
    }
-   flight(x+.08*sin(2*i),2.89+.11*cos(2*i),[.504,.665,.423][i],i)
+   flight(x+.08*sin(2*i),2.91+.11*cos(2*i),[.52,.69,.44][i],i)
+   // Wall sconce medallion, curved gooseneck bracket, lantern & warm painted pier halo.
    const a=x+1.263
-   box([a,2.97,59.696],.151,.4,.158,copper,brass)
-   wire([[a,3.04,59.68],[a,3.14,59.418],[a,3.01,59.396]],.041,gold,5)
-   lantern(a,2.82,59.396,.218,i===1?jade:hot)
+   quad([a-.36,2.45,59.93],[Math.min(a+.36,9.96),2.45,59.93],[Math.min(a+.36,9.96),3.26,59.93],[a-.36,3.26,59.93],cream,cream,lemon,lemon)
+   box([a,2.97,59.696],.16,.42,.16,copper,gold)
+   turned([a,2.97,59.61],[[-.06,0,lemon],[-.02,.095,gold],[.04,.075,copper]],8,2)
+   wire([[a,3.04,59.66],[a,3.16,59.42],[a,3.02,59.39]],.044,gold,5)
+   lantern(a,2.82,59.39,.23,i===1?jade:hot)
  }
- for(const [y,h,c] of [[1.593,.135,sea],[1.668,.034,lemon],[1.721,.074,brass],[5.38,.239,sea],[5.21,.074,gold],[5.074,.074,copper]]){
+ for(const [y,h,c] of [[1.593,.135,sea],[1.668,.036,lemon],[1.724,.076,gold],[5.38,.239,sea],[5.21,.076,gold],[5.074,.074,copper]]){
    box([6.165,y,59.805],7.6,h,.365,c,gold)
  }
- // Double frame, pendant hooks and the bracket fixed to the wall above the frieze.
- box([4.82,4.03,59.405],3.82,.664,.231,copper,gold)
- box([4.82,4.03,59.273],3.747,.59,.05,navy,sea)
- wire([[2.777,4.722,59.46],[6.85,4.722,59.46]],.058,gold,7)
+ // Framed glowing cream-and-gold BRIGHT BYPASS plaque with wall-mounted scrolled brass bracket.
+ box([4.82,4.03,59.405],3.86,.69,.238,copper,gold)
+ box([4.82,4.03,59.272],3.76,.6,.052,navy,sea)
+ wire([[2.64,4.722,59.46],[6.98,4.722,59.46]],.062,gold,7)
  for(const s of both){
-   const x=4.82+1.48*s
-   box([x,4.59,59.773],.16,.5,.352,copper,gold)
-   wire([[x,4.35,59.367],[x,4.777,59.407],[x,4.777,59.86]],.036,gold,6)
-   star([4.82+1.79*s,4.03,59.225],.056,.114)
-   wire([[2.95,4.03+.26*s,59.236],[6.69,4.03+.26*s,59.236]],.015,gold)
+   const x=4.82+1.48*s,endX=4.82+2.17*s
+   turned([endX,4.722,59.46],[[-.06,0,copper],[-.04,.095,gold],[.06,.07,lemon],[.14,0,ivory]],8,0)
+   box([x,4.59,59.773],.18,.54,.355,copper,gold)
+   wire([[x,4.35,59.36],[x,4.78,59.41],[x,4.78,59.86]],.04,gold,6)
+   wire([[x,4.52,59.72],[x,4.45,59.56],[x,4.72,59.46]],.026,brass,5)
+   star([4.82+1.81*s,4.03,59.22],.06,.122,gold,ivory)
+   wire([[2.93,4.03+.27*s,59.234],[6.71,4.03+.27*s,59.234]],.018,gold)
  }
  flush(shell,'Bright Bypass · silk cloud regatta and enamel blade')
 
@@ -358,170 +428,289 @@ export function brightBypass(){
    const z=start+step*j,y=.08+rise*(j+1)
    const band=(x,w,c,t,v)=>{
      const a=x-w/2,b=x+w/2,front=z-.004-v,top=y+.004+v
-     quad([a,y-rise,front],[b,y-rise,front],[b,top,front],[a,top,front],shade(c,.4),shade(c,.5),c,c)
-     quad([a,top,front],[b,top,front],[b,top,z+step],[a,top,z+step],t,t,shade(t,.5),shade(t,.66))
+     quad([a,y-rise,front],[b,y-rise,front],[b,top,front],[a,top,front],shade(c,.46),shade(c,.54),c,c)
+     quad([a,top,front],[b,top,front],[b,top,z+step],[a,top,z+step],t,t,shade(t,.58),shade(t,.7))
    }
-   band(0,width,'#a34f45','#ffe0b3',0)
-   band(0,2.61,berry,'#d02649',.003)
+   // Warm cream-apricot marble treads with overhanging bullnose lip.
+   band(0,width,'#b8715e',cream,0)
+   box([0,y-.006,z-.011],width+.02,.032,.028,stone,ivory)
+   // Plush royal-crimson velvet carpet runner with deep riser occlusion & woven double-gold borders.
+   band(0,2.66,velvet,'#c81b44',.005)
+   quad([-1.08,y+.011,z+.04],[1.08,y+.011,z+.04],[1.08,y+.011,z+step-.04],[-1.08,y+.011,z+step-.04],
+     '#dd2951','#dd2951',berry,berry)
+   // Cylindrical golden brass stair nosing rod tucked in every riser-tread crease!
+   wire([[-1.35,y-rise+.02,z+.015],[1.35,y-rise+.02,z+.015]],.017,gold,6)
    for(const s of both){
-     for(const x of [1.186,1.253])band(s*x,.018,gold,lemon,.005)
-     box([s*1.647,y-.017,z-.009],.695,.044,.04,brass,lemon)
-     const u=s*(1.77-.08*cos(j*pi))
-     quad([s*1.99,y+.008,z],[s*1.925,y+.008,z],[u-.07*s,y+.008,z+step],[u,y+.008,z+step],'#9c5c59','#dd9b73','#a46a63','#ab6a4b')
+     jewel([s*1.365,y-rise+.02,z+.015],.028,.026,gold,ivory,5)
+     for(const x of [1.195,1.268])band(s*x,.02,gold,lemon,.007)
+     box([s*1.655,y-.012,z-.014],.685,.04,.038,brass,lemon)
+     // Clean painted balustrade shadow band along outer terrazzo margins.
+     quad([s*1.96,y+.009,z],[s*1.82,y+.009,z],[s*1.79,y+.009,z+step],[s*1.96,y+.009,z+step],
+       '#995e60','#cfa089','#8c5258','#a66d68')
    }
  }
+ // Flush royal-crimson carpet entry apron spilling smoothly onto the foreground paving.
+ quad([-1.33,.04,start-.78],[1.33,.04,start-.78],[1.33,.04,start+.01],[-1.33,.04,start+.01],berry,berry,'#d6224b','#d6224b')
+ for(const s of both)for(const x of [1.195,1.268]){
+   quad([s*(x-.01),.042,start-.78],[s*(x+.01),.042,start-.78],[s*(x+.01),.042,start+.01],[s*(x-.01),.042,start+.01],gold,lemon,lemon,gold)
+ }
+ // Ornate brass ball-finial balustrades with sloped peacock-teal & gold inlaid fascia panels.
+ // Strictly stays at or below handrail height (y=1.03..2.47) so left ticket press & usher stay 100% clear!
  for(const s of both){
-   const x=s*1.967,p=t=>[x,1.03+t*rise,start+.083+t*step]
-   wire([p(0),p(9.61)],.042,gold,8)
-   wire([p(0),p(9.61)].map(q=>plus(q,[0,-.538,0])),.019,brass)
-   for(const j of [0,3,6,9.61]){
-     const q=p(j)
-     wire([q,plus(q,[0,-.811,0])],.031,brass,6)
-     turned(plus(q,[0,-.811,0]),[[0,.068,copper],[.099,.062,gold],[.148,.029,lemon]],6)
-     jewel(q,.071,.093,gold)
+   const x=s*1.965,p=t=>[x,1.03+t*rise,start+.083+t*step]
+   const top0=p(0),top1=p(9.65),bot0=plus(top0,[0,-.58,0]),bot1=plus(top1,[0,-.58,0])
+   // Recessed peacock-teal sloped balustrade panel visible on both sides, framed in gold.
+   for(const f of both){
+     const o=f*.032
+     quad(plus(bot0,[o,0,0]),plus(bot1,[o,0,0]),plus(top1,[o,-.05,0]),plus(top0,[o,-.05,0]),
+       navy,sea,jade,sea)
+     wire([plus(bot0,[o*1.15,.06,0]),plus(bot1,[o*1.15,.06,0])],.015,gold,4)
+     wire([plus(top0,[o*1.15,-.1,0]),plus(top1,[o*1.15,-.1,0])],.015,gold,4)
    }
-   jewel(plus(p(0),[0,.097,0]),.098,.124,gold,ivory,7)
-   for(let i=0;i<3;i++)star(plus(p(i*3+1.5),[0,-.275,0]),.052,.11)
+   // Chunky beveled golden handrail & bottom brass stringer molding.
+   wire([top0,top1],.052,gold,8)
+   wire([plus(top0,[0,.028,0]),plus(top1,[0,.028,0])],.024,lemon,5)
+   wire([bot0,bot1],.042,brass,6)
+   // Four sculpted 4-point golden stars inlaid cleanly along the teal sloped balustrade panel.
+   for(let i=0;i<4;i++){
+     const q=plus(p(i*2.35+1.25),[0,-.295,0])
+     for(const f of both)local([q[0]+f*.042,q[1],q[2]],f*pi/2,1,()=>star([0,0,0],.062,.108,gold,ivory))
+   }
+   // Stout fluted brass newel posts (bottom & top) + intermediate vertical gold pilasters.
+   for(const j of [0,3.2,6.4,9.65]){
+     const q=p(j),foot=plus(q,[0,j===0?-.96:-.82,0])
+     const big=j===0||j===9.65
+     wire([q,foot],big?.055:.034,big?gold:brass,8)
+     turned(foot,[[0,big?.115:.072,copper],[.11,big?.102:.064,gold],[.18,big?.068:.038,lemon]],8)
+     jewel(q,big?.092:.068,big?.11:.085,gold,ivory,6)
+   }
+   // Hero faceted golden diamond-ball finial crowning the foreground bottom newel post.
+   turned(plus(top0,[0,.095,0]),[[-.09,0,copper],[-.06,.085,brass],[0,.132,gold],[.065,.118,lemon],[.155,0,ivory]],8)
  }
- // Flush stone under the edge of the raised gallery. No new kerb or path fixtures.
+ // Flush sunlit lavender & seafoam paving under the bypass. Zero curb, zero obstacles.
  function paving(x0,x1,z0,z1,y,c,d){
    quad([x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1],c,c,d,d)
  }
- for(let j=0;j<9;j++){
-   paving(-9,9,52+j,53+j,.032,j%2?'#9d98bb':'#93b5bb',j>=5?'#716688':'#b0b3c8')
-   for(let i=-8;i<=8;i++)paving(i,i+.009,52+j,53+j,.034,'#74668e','#716283')
+ for(let j=0;j<8;j++){
+   const c0=j%2?'#a99ec8':'#98b6c4',c1=j>=5?'#8a78ad':'#b8b5d2'
+   paving(-9,2,52+j,53+j,.032,c0,c1)
+   // Warmer sunlit lavender-cream paving across the right family bypass lane.
+   paving(2,10,52+j,53+j,.032,j%2?'#b7a4d2':'#a8b6cf',j>=5?'#9b82bd':'#cab8dc')
+   for(let i=-8;i<=9;i++)paving(i,i+.01,52+j,53+j,.034,'#7a6a98','#74638c')
  }
- for(const z of [52.22,55.38,56.83]){
-   paving(-9,9,z,z+.11,.036,brass,gold)
-   paving(-9,9,z+.083,z+.1,.037,lemon,lemon)
+ // Flush brass guidance ribbons (including z=57.95 & z=59.55 clearly visible in roomBypass).
+ for(const z of [52.22,55.38,56.83,57.95,59.55]){
+   const x0=z>57?2:-9
+   paving(x0,10,z,z+.115,.036,brass,gold)
+   paving(x0,10,z+.082,z+.102,.037,lemon,ivory)
  }
- for(const x of [-6,-3,0,3,6])for(const z of [53.82,55.99]){
+ // Crisp sunlit ivory-and-gold right-pointing floor chevrons guiding families down the right bypass!
+ function chevronRow(xStart,zMid,scale=1){
    for(let i=0;i<3;i++)for(const s of both){
-     const a=x+i*.274
-     quad([a,.041,z+s*.327],[a+.139,.041,z+s*.327],[a+.32,.041,z],[a+.181,.041,z],gold,ivory,lemon,lemon)
+     const a=xStart+i*.34*scale
+     quad([a,.042,zMid+s*.36*scale],[a+.16*scale,.042,zMid+s*.36*scale],
+       [a+.36*scale,.042,zMid],[a+.2*scale,.042,zMid],gold,ivory,ivory,lemon)
    }
  }
- box([6,1.298,56.006],7.994,.274,.026,'#a46962','#ffce96')
- box([6,1.173,56.002],7.994,.064,.033,copper,gold)
- box([6,1.476,56.009],7.994,.043,.036,gold,lemon)
- for(let i=0;i<16;i++)star([2.25+i*.5,1.338,55.985],.039,.067,brass)
+ chevronRow(3.25,58.68,1.08)
+ chevronRow(6.15,58.68,1.02)
+ for(const x of [-6,-3,0,3,6])for(const z of [53.82,55.99])chevronRow(x,z,.88)
+ // Right bypass warm cream-stone dado plinth, brass baseboard & Slab G fascia trim.
+ box([6,1.31,56.006],7.994,.29,.03,stone,cream)
+ box([6,1.165,56.002],7.994,.068,.038,copper,gold)
+ box([6,1.482,56.009],7.994,.048,.04,gold,lemon)
+ for(let i=0;i<16;i++)star([2.25+i*.5,1.338,55.982],.042,.072,gold,ivory)
+ // Warm sunlit cream-sandstone dado wall under Slab G closing any dark undercroft void cleanly.
+ quad([2.02,.03,59.91],[10,.03,59.91],[10,1.16,59.91],[2.02,1.16,59.91],stone,stone,cream,cream)
+ quad([2.02,.03,59.89],[10,.03,59.89],[10,.15,59.89],[2.02,.15,59.89],copper,brass,lemon,gold)
+ for(let i=0;i<6;i++){
+   const x=2.6+i*1.35
+   quad([x,.15,59.9],[x+.02,.15,59.9],[x+.02,1.15,59.9],[x,1.15,59.9],'#bda089','#bda089','#caa98f','#caa98f')
+ }
+ // Warm underside soffit beneath overhanging Slab G so no raw grey underside shows.
+ quad([2.02,1.135,56.01],[10,1.135,56.01],[10,1.135,59.92],[2.02,1.135,59.92],'#cbb095','#cbb095',stone,stone)
  flush(fit,'Bright Bypass · amber paving, brocade treads and rails')
 
- // Recessed ticket press on the east return of GR1. The entire assembly fits
- // between the lift casing and stair stringer, behind the z=56 public line.
+ // Recessed vintage brass ticket press on the east return of GR1.
+ // Strictly inside x=-2.20..-2.01 and behind the z=56.0 public line (clear of GR1 lift door & stairs).
  local([-2.17,1.52,56.512],pi/2,1,()=>{
-   box([0,.04,0],.971,.096,.178,brass,lemon)
-   box([0,.82,.034],.936,1.54,.069,plum,'#532446')
-   for(const s of both)box([s*.446,.82,-.014],.037,1.47,.04,copper,gold)
-   for(const s of both)box([s*.292,.412,-.054],.075,.644,.118,copper,gold)
-   for(const h of [.343,.585]){
-     turned([0,h,-.057],[[-.326,0,copper],[-.301,.083,gold],[-.251,.077,brass],[-.219,.075,lemon],[.219,.075,mint],[.25,.073,gold],[.305,.08,brass],[.326,0,lemon]],8,0)
+   // Stepped brass counter lip & underside wall corbels.
+   box([0,.042,0],.976,.102,.184,brass,lemon)
+   box([0,-.032,.018],.92,.048,.13,copper,brass)
+   for(const s of both)box([s*.38,-.072,.026],.07,.06,.1,copper,gold)
+   // Recessed dark plum backplate with double-beveled brass frame.
+   box([0,.82,.034],.936,1.54,.069,plum,'#56244a')
+   for(const s of both)box([s*.448,.82,-.014],.04,1.48,.044,copper,gold)
+   box([0,1.56,-.014],.936,.044,.044,brass,lemon)
+   // Cast-brass press side cheeks with top bridge arch & brass rivets.
+   for(const s of both){
+     box([s*.296,.425,-.054],.08,.67,.122,copper,gold)
+     for(const ry of [.2,.42,.64])jewel([s*.296,ry,-.118],.02,.018,lemon,ivory,4)
+   }
+   wire(Array.from({length:9},(_,i)=>{
+     const a=pi*i/8
+     return [.296*cos(a),.735+.13*sin(a),-.058]
+   }),.032,gold,5)
+   // Twin knurled brass ticket rollers + meshing 8-tooth side drive gears.
+   for(const h of [.345,.588]){
+     turned([0,h,-.057],[[-.334,0,copper],[-.308,.088,gold],[-.254,.08,brass],[-.218,.078,lemon],[.218,.078,mint],[.252,.076,gold],[.31,.084,brass],[.334,0,lemon]],10,0)
+     // Meshing brass gear teeth on both cheeks.
+     for(const s of both){
+       for(let g=0;g<8;g++){
+         const ga=g*tau/8+(h>.45?pi/8:0)
+         box([s*.315,h+.092*cos(ga),-.057+.092*sin(ga)],.028,.026,.026,gold,lemon)
+       }
+     }
      for(let j=0;j<8;j++){
        const x=(j-3.5)*.046
-       wire([[x,h-.035,-.122],[x+.025,h+.035,-.122]],.007,sea,3)
+       wire([[x,h-.036,-.124],[x+.025,h+.036,-.124]],.007,sea,3)
      }
    }
-   // Curled double ticket with punched perforation, gilt insets and star foil.
-   const strip=[[.52,-.121],[.398,-.14],[.298,-.136],[.164,-.082],[.128,-.104],[.135,-.146]]
+   // Shallow elliptical brass ticket catch tray beneath the lower roller, flush within x=-2.20..-2.01.
+   const tray=(r,y,zScale)=>around(10,a=>[r*cos(a),y,-.088+r*zScale*sin(a)])
+   edge(tray(.2,.094,.32),tray(.22,.135,.33),brass,gold,.9)
+   edge(tray(.22,.135,.33),tray(.19,.135,.28),lemon,copper,.9)
+   const tBot=tray(.19,.104,.28)
+   tBot.forEach((p,i)=>tri(p,tBot[(i+1)%10],[0,.102,-.088],copper,brass,gold))
+   // Curling emerald-and-cream printed ticket ribbon with perforations, gilt rules & mini bell icon.
+   const strip=[[.535,-.124],[.412,-.144],[.304,-.138],[.175,-.086],[.136,-.11],[.138,-.148]]
    for(let i=1;i<strip.length;i++){
      const pt=(x,k)=>[x,...strip[k]]
-     quad(pt(-.167,i-1),pt(.167,i-1),pt(.167,i),pt(-.167,i),mint,mint,ivory,jade)
-     for(const s of both)wire([pt(s*.136,i-1),pt(s*.136,i)],.006,brass,3)
+     const cA=i%2?mint:ivory,cB=i%2?ivory:mint
+     quad(pt(-.174,i-1),pt(.174,i-1),pt(.174,i),pt(-.174,i),cA,cA,cB,jade)
+     for(const s of both)wire([pt(s*.142,i-1),pt(s*.142,i)],.007,brass,3)
    }
-   for(let j=-3;j<=3;j++)box([j*.04,.305,-.141],.021,.009,.005,sea)
-   star([0,.399,-.143],.053,.069,brass)
-   const centre=[-.166,1.054,-.062],wheel=(a,r)=>plus(centre,[r*cos(a),r*sin(a),0])
-   wire(Array.from({length:17},(_,i)=>wheel(i*pi/8,.218)),.027,gold,6)
-   for(let j=0;j<6;j++)wire([centre,wheel(j*pi/3,.217)],.019,brass)
-   turned(centre,[[-.077,0,lemon],[-.052,.059,gold],[.046,.057,copper]],8,2)
-   wire([[.246,.705,-.078],[.266,.942,-.079],[.35,1.104,-.077]],.024,gold,5)
-   jewel([.35,1.115,-.076],.067,.077,hot,silk,7)
-   bell([-.17,1.342,-.069],.079)
-   for(let j=-3;j<=3;j++){
-     const q=t=>[.161+.138*sin(t*.225),1.33+.137*cos(t*.225),-.069]
-     tri([.161,1.33,-.066],q(j-.49),q(j+.49),brass,j%2?rose:hot,gold)
+   for(let j=-3;j<=3;j++)box([j*.042,.308,-.144],.022,.009,.006,sea)
+   bellEmblem([0,.406,-.147],.068,brass,gold)
+   // Gleaming spoked golden flywheel with beveled rim & copper axle boss.
+   const centre=[-.166,1.06,-.062],wheel=(a,r)=>plus(centre,[r*cos(a),r*sin(a),0])
+   wire(Array.from({length:17},(_,i)=>wheel(i*pi/8,.23)),.031,gold,6)
+   wire(Array.from({length:17},(_,i)=>wheel(i*pi/8,.195)),.016,lemon,4)
+   for(let j=0;j<6;j++)wire([centre,wheel(j*pi/3,.222)],.021,brass,5)
+   turned(centre,[[-.08,0,ivory],[-.056,.064,gold],[.048,.06,copper]],8,2)
+   // Vintage brass hand-crank lever with glossy coral ball knob.
+   wire([[.248,.705,-.078],[.272,.948,-.08],[.358,1.112,-.077]],.026,gold,6)
+   jewel([.358,1.124,-.076],.074,.082,hot,silk,8)
+   // Enamel souvenir pins above the press: golden bell & pleated crimson-and-gold fan.
+   bell([-.17,1.355,-.069],.086,10)
+   for(let j=-4;j<=4;j++){
+     const q=t=>[.166+.148*sin(t*.19),1.34+.146*cos(t*.19),-.069]
+     tri([.166,1.34,-.065],q(j-.49),q(j+.49),gold,j%2?rose:hot,lemon)
    }
  })
- // Pirouetting paper usher. A floating opal, a pleated ruff and three tickets.
+ // Cheerful dancing paper-craft usher on a round banded theatre drum pedestal.
+ // Strictly featureless faceted prismatic opal star head (zero eyes/mouth/scares!)
+ // and strictly inside x=-2.19..-2.01, z=57.17..58.38 (completely clear of press & stairs).
  local([-2.104,1.561,57.784],pi/2,.95,()=>{
    box([0,0,0],1.291,.078,.184,brass,lemon)
-   box([0,.076,0],.677,.089,.168,plum,rose)
-   for(let j=-2;j<=2;j++)star([j*.123,.073,-.09],.024,.035)
+   // Round banded theatre drum plinth with gold hoops & diamond stars.
+   turned([0,.042,0],[[0,.085,copper],[.01,.095,gold],[.09,.095,berry],[.11,.098,lemon],[.13,0,rose]],10)
+   box([0,.082,0],.64,.092,.168,plum,berry)
+   for(const h of [.044,.124])wire([[-.33,h,-.086],[.33,h,-.086]],.011,gold,4)
+   for(let j=-2;j<=2;j++)star([j*.124,.084,-.092],.025,.037,gold,ivory)
    const ribbon=(path,c,t)=>{
      for(let i=1;i<path.length;i++){
-       const p=(j,s)=>{const [x,y,r]=path[j];return [x,y+s*r,s*.017]}
-       quad(p(i-1,-1),p(i,-1),p(i,1),p(i-1,1),c,shade(c,.75),t,shade(t,.95))
+       const p=(j,s)=>{const [x,y,r]=path[j];return [x,y+s*r,s*.018]}
+       quad(p(i-1,-1),p(i,-1),p(i,1),p(i-1,1),c,shade(c,.76),t,shade(t,.98))
      }
    }
-   ribbon([[-.02,.882,.07],[-.23,.691,.065],[-.47,.747,.044],[-.655,.661,0]],sea,jade)
-   ribbon([[-.01,.816,.096],[-.22,.627,.06],[-.444,.562,.023],[-.598,.605,0]],iris,hot)
+   // Swirling double-curved satin coattail ribbons selling playful pirouette motion.
+   ribbon([[-.02,.885,.076],[-.235,.695,.07],[-.48,.755,.048],[-.675,.668,0]],sea,jade)
+   ribbon([[-.01,.818,.102],[-.225,.628,.066],[-.452,.562,.028],[-.615,.61,0]],iris,hot)
+   // Lively en-pointe dancing legs, curled coral slippers & joyfully raised arms with mitten hands.
    for(const s of both){
-     const ankle=s>0?[.046,.223,0]:[-.359,.4,0]
-     wire([[0,.702,0],[s*.115,.487,0],ankle],.052,silk,5)
-     wire([ankle,plus(ankle,[.02*s,-.071,0]),plus(ankle,[.11*s,-.082,0]),plus(ankle,[.129*s,-.049,0])],.035,hot)
-     const hand=[s*.462,1.084,-.026]
-     wire([[0,.935,0],[s*.277,.877,0],[s*.39,1.01,0]],.048,jade,5)
-     jewel(hand,.059,.064,ivory)
-     wire([hand,plus(hand,[s*.093,.064,0])],.025,ivory)
+     const ankle=s>0?[.046,.222,0]:[-.368,.415,0]
+     wire([[0,.705,0],[s*.118,.49,0],ankle],.054,silk,6)
+     // Curled coral-red theatrical slipper & tiny gold ankle cuff.
+     jewel(ankle,.044,.032,gold,lemon,5)
+     wire([ankle,plus(ankle,[.022*s,-.072,0]),plus(ankle,[.118*s,-.084,0]),plus(ankle,[.142*s,-.042,0])],.038,hot,5)
+     const elbow=[s*.285,.905,0],hand=[s*.485,1.12,-.028]
+     wire([[0,.942,0],elbow,[s*.405,1.035,-.01]],.05,jade,6)
+     jewel([s*.415,1.045,-.014],.052,.034,gold,lemon,5)
+     jewel(hand,.062,.068,ivory,'#ffffff',6)
+     wire([hand,plus(hand,[s*.098,.072,0])],.026,ivory,4)
    }
-   for(let j=0;j<10;j++){
-     const x=(k,w,y)=>[(k-5)*w,y,k%2?-.036:.04]
-     quad(x(j,.037,.614),x(j+1,.037,.614),x(j+1,.015,.801),x(j,.015,.801),j%2?sea:navy,jade,sea,gold)
-     tri(x(j,.015,.801),x(j+1,.015,.801),[(j-4.5)*.029,1.006,0],navy,jade,sea)
-     tri([0,.943,-.063],x(j,.044,1.037),x(j+1,.044,1.037),copper,lemon,brass)
+   // Flared pleated peacock-teal paper coat skirt & radiant 12-pleat golden concertina ruff collar.
+   for(let j=0;j<12;j++){
+     const x=(k,w,y)=>[(k-6)*w,y,k%2?-.04:.042]
+     quad(x(j,.035,.608),x(j+1,.035,.608),x(j+1,.014,.804),x(j,.014,.804),j%2?sea:navy,jade,sea,gold)
+     tri(x(j,.014,.804),x(j+1,.014,.804),[(j-5.5)*.026,1.01,0],navy,jade,sea)
+     // Pleated golden ruff fanning around the neck.
+     tri([0,.942,-.068],x(j,.041,1.045),x(j+1,.041,1.045),copper,lemon,gold)
    }
-   const hub=[-.048,1.215,-.02]
-   const opal=around(10,(a,i)=>plus(hub,[(i%2?.093:.184)*cos(a+.19),(i%2?.093:.184)*sin(a+.19),.018]))
-   opal.forEach((p,i)=>tri(p,opal[(i+1)%10],offset(hub,-.06),[mint,hot,iris,silk,ivory][i%5],ivory,i%2?iris:mint))
-   wire([[-.31,1.317,0],[-.028,1.442,0]],.022,gold)
-   quad([-.274,1.316,0],[-.059,1.417,0],[-.122,1.526,0],[-.328,1.435,0],plum,berry,rose,plum)
+   wire([[-.21,.612,-.046],[.21,.612,-.046]],.012,gold,4)
+   star([0,.73,-.048],.03,.046,gold,ivory)
+   // Featureless 3D faceted prismatic opal star-crystal head (front & back peaks, zero facial features).
+   const hub=[-.044,1.225,-.022]
+   const opal=around(10,(a,i)=>plus(hub,[(i%2?.098:.196)*cos(a+.19),(i%2?.098:.196)*sin(a+.19),.02]))
+   opal.forEach((p,i)=>{
+     const next=opal[(i+1)%10],c1=[mint,hot,iris,silk,ivory][i%5],c2=i%2?iris:mint
+     tri(p,next,offset(hub,-.068),c1,ivory,c2)
+     tri(next,p,offset(hub,.058),shade(c1,.8),c2,silk)
+   })
+   // Jaunty tilted plum-velvet pillbox bellhop hat with golden cord & crown stud.
+   wire([[-.315,1.328,-.01],[-.025,1.454,-.01]],.025,gold,5)
+   quad([-.282,1.326,-.01],[-.056,1.428,-.01],[-.122,1.545,-.01],[-.338,1.45,-.01],plum,berry,rose,plum)
+   wire([[-.295,1.356,-.02],[-.07,1.456,-.02]],.011,lemon,4)
+   jewel([-.232,1.515,-.012],.028,.032,gold,ivory,5)
+   // Three scalloped gold foil tickets juggling cleanly in a joyful arc overhead.
    for(let j=-1;j<=1;j++){
-     const x=j*.366,y=1.842-.172*j*j
-     const p=(u,v)=>[x+u+.52*j*v,y+v-.52*j*u,-.035]
-     quad(p(-.103,-.059),p(.103,-.059),p(.103,.059),p(-.103,.059),brass,gold,ivory,lemon)
-     star([x,y,-.038],.029,.041,berry)
+     const x=j*.38,y=1.86-.175*j*j
+     const p=(u,v)=>[x+u+.52*j*v,y+v-.52*j*u,-.036]
+     quad(p(-.112,-.064),p(.112,-.064),p(.112,.064),p(-.112,.064),brass,gold,ivory,lemon)
+     wire([p(-.112,-.064),p(.112,-.064),p(.112,.064),p(-.112,.064),p(-.112,-.064)],.008,gold,3)
+     star([x,y,-.04],.032,.045,berry,rose)
    }
  })
  flush(fit,'GR1 · ticket press and opal pirouette')
 
- // Soffit, copper ribs and articulated spots. Leave the Grin logo above the
- // slab and the corridor below the flying trim clear.
+ // Soffit, copper-gold ribs, articulated stage spots, glowing lotus lanterns & bunting garlands.
+ // Leave the Grin logo above the slab and both signs completely clear.
  for(let j=0;j<6;j++){
    const x=-3.22+j*2.32
    quad([x,5.627,52.16],[x+2.32,5.627,52.16],[x+2.32,5.627,59.993],[x,5.627,59.993],navy,dark,plum,'#442444')
-   box([x,5.562,56.03],.132,.124,7.78,navy,sea)
-   box([x,5.495,56.03],.057,.018,7.78,copper,gold)
+   box([x,5.562,56.03],.138,.126,7.78,navy,sea)
+   box([x,5.492,56.03],.064,.022,7.78,copper,gold)
  }
  for(let i=0;i<4;i++){
    const z=53.81+i*1.84
-   box([3.7,5.454,z],13.87,.073,.125,navy,sea)
-   box([3.7,5.406,z],13.87,.026,.074,brass,gold)
+   box([3.7,5.454,z],13.87,.076,.13,navy,sea)
+   box([3.7,5.404,z],13.87,.028,.078,brass,gold)
  }
  for(const x of [-.9,1.42,3.74,6.06,8.38]){
    const z=57.49+(x>3?1.84:0)
-   wire([[x,5.409,z],[x,5.234,z],[x+.097,5.193,z]],.023,gold)
-   turned([x+.097,5.193,z],[[-.149,0,ivory],[-.148,.084,lemon],[-.129,.101,brass],[-.07,.082,navy],[.056,.076,dark],[.076,0,copper]],7)
+   wire([[x,5.409,z],[x,5.23,z],[x+.097,5.19,z]],.025,gold,5)
+   turned([x+.097,5.19,z],[[-.154,0,ivory],[-.152,.088,lemon],[-.132,.106,gold],[-.07,.084,navy],[.056,.078,dark],[.078,0,copper]],8)
  }
- for(const [x,y,z,r,c] of [[-2.62,4.434,55.58,.333,hot],[2.69,4.676,56.8,.245,jade],[4.01,4.856,57.39,.213,hot],[6.66,4.786,58.73,.162,jade],[8.62,4.84,58.13,.24,hot]]){
-   wire([[x,5.58,z],[x,y+.71*r,z]],.019,gold)
+ // Hero foreground warm lotus lantern at upper-left plus graduated corridor star-lanterns on right.
+ for(const [x,y,z,r,c] of [
+   [-2.48,4.52,55.35,.42,hot],
+   [2.69,4.68,56.8,.26,hot],
+   [4.01,4.86,57.39,.24,jade],
+   [6.66,4.79,58.73,.19,hot],
+   [8.62,4.84,58.13,.22,jade]
+ ]){
+   wire([[x,5.58,z],[x,y+.74*r,z]],.021,gold,5)
    lantern(x,y,z,r,c)
  }
  const flags=[rose,iris,'#ff7536',sea]
  function garland(start,end,n,sag,width){
    const at=t=>plus(mix(start,end,t),[0,-sag*4*t*(1-t),0])
-   wire(Array.from({length:n+1},(_,j)=>at(j/n)),.014,gold)
+   wire(Array.from({length:n+1},(_,j)=>at(j/n)),.015,gold,4)
    for(let i=0;i<n;i++){
      const p=at((i+.5)/n),q=plus(at((i+.94)/n),p,-1)
      const c=flags[i%4],h=width*(1+.113*cos(13*i))
      const pt=(u,v)=>plus(plus(p,q,u),[.099*v*sin(3*i),-h*v,.068*sin(u*3+v+i)])
-     quad(pt(-1,0),pt(0,0),pt(0,.726),pt(-1,1),shade(c,.58),c,shade(c,1.23),c)
-     quad(pt(0,0),pt(1,0),pt(1,1),pt(0,.726),c,shade(c,.59),c,shade(c,1.35))
-     wire([pt(-1,0),pt(-1,1),pt(0,.726),pt(1,1),pt(1,0)],.008,gold,3)
-     star(offset(pt(0,.361),-.08),width*.106,width*.174)
-     if(i%2===0)bell(plus(pt(-1,1),[0,-.074,0]),.057,5)
+     quad(pt(-1,0),pt(0,0),pt(0,.73),pt(-1,1),shade(c,.6),c,shade(c,1.25),c)
+     quad(pt(0,0),pt(1,0),pt(1,1),pt(0,.73),c,shade(c,.6),c,shade(c,1.36))
+     wire([pt(-1,0),pt(-1,1),pt(0,.73),pt(1,1),pt(1,0)],.009,gold,3)
+     if(i%4===3)bellEmblem(offset(pt(0,.37),-.075),width*.18,gold,ivory)
+     else star(offset(pt(0,.365),-.075),width*.112,width*.18,gold,ivory)
+     if(i%2===0)bell(plus(pt(-1,1),[0,-.074,0]),.059,5)
    }
  }
- garland([-3.15,5.527,56.27],[1.48,5.496,55.738],9,.661,.482)
- garland([1.42,5.439,57.478],[8.532,5.447,56.219],13,.466,.421)
+ garland([-3.15,5.527,56.27],[1.48,5.496,55.738],9,.64,.48)
+ garland([1.42,5.439,57.478],[8.532,5.447,56.219],13,.45,.42)
+ garland([5.2,5.42,58.9],[9.4,5.44,57.9],9,.36,.32)
  flush(fit,'Flying silk · foil bells and lanterns')
 }
