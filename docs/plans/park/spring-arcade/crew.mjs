@@ -426,8 +426,11 @@ export default function build(){
        const x=-42.85+k*.9
        box(x,Y+.4,15.75,.7,.8,.7,['#4a9a5a','#4d86c4','#9aa4a4'][k])
        // The return is approached from the north. Give the bins different openings.
-       if(k===1)put('post',x,Y+.807,15.75,.18,.016,.18,INK)
-       else box(x,Y+.807,15.75,.52,.016,k===0?.38:.13,INK)
+       // a cream lid rim and a label plate on the north face tell the three streams apart from the approach
+       box(x,Y+.812,15.75,.64,.012,.64,CREAM)
+       sign(['Scraps','Cups','Cutlery'][k],x,Y+.55,16.11,.6,.2,['#2f6b3a','#2d5f9a','#4f5a5a'][k],Math.PI,'#fff1c4')
+       if(k===1)put('post',x,Y+.82,15.75,.18,.016,.18,INK)
+       else box(x,Y+.82,15.75,.52,.016,k===0?.38:.13,INK)
     }
     // Full-depth shelves support the trays, leaving empty bays to return more.
     for(let j=0;j<4;j++){
