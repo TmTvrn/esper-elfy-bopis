@@ -1479,6 +1479,12 @@ function scenic(){
        quad(cove1[i],cove1[k],cove2[k],cove2[i],midCol,midCol,inCol,inCol,.86+.14*cos(i*4))
        tri([0,cy+.08*h,-.034],cove2[i],cove2[k],brightCore,inCol,inCol)
      })
+     // Pass-3 painted sunburst rays inside each cove, so every medallion carries its own colour and depth.
+     {
+       const rr=ring(28,t=>[w*.5*cos(t),cy+h*.5*sin(t),-.014])
+       each(rr,(a,b,i)=>{if(i%2===0)tri([0,cy+.04*h,-.014],a,b,mix(c,chalk,.5),mix(c,gold,.2),mix(c,gold,.2))
+         else tri([0,cy+.04*h,-.014],a,b,mix(c,night,.45),mix(c,night,.2),mix(c,night,.2))})
+     }
      // Decorative gold keystone crown finial at the apex of each lunette arch.
      oval(0,cy+h*.97,.148,.075,.058,gold,glint,8)
      oval(0,cy+h*.97,.154,.032,.028,c,chalk,6)
@@ -1528,6 +1534,58 @@ function scenic(){
      // Hero collector character mould.
      at(x-(lift?.066:0),8.399+lift,55.164,hero?1.105:[1.008,1.058,.995,1,1.04,.99,1.072][j],-s*.104+(hero?.081:-.105))
      figure(j,true)
+     // Pass-3 silhouette crests: each collector gets one oversized, unmistakable alien appendage that breaks
+     // the lunette outline (all flat low-poly shapes, no new materials).
+     {
+       const spoke=(cx,cy2,r,n,pa,pb,z)=>each(ring(2*n,(t,i)=>[cx+r*cos(t),cy2+r*1.12*sin(t),z]),(a,b,i)=>{if(i%2===0)tri([cx,cy2,z],a,b,pa,pb,pb)})
+       if(j===0){
+         // Orbiting chalk-star halo and two raw slate shoulder crystals.
+         spoke(0,.74,.78,9,'#1e2a3c','#415568',-.3)
+         for(let i=0;i<9;i++){const t=i*tau/9+.3;star(.66*cos(t),.74+.74*sin(t),-.27,.07,.07,[mint,'#ff6ac1',lime,gold,chalk][i%5],4)}
+         for(const s of sides){shaft([s*.3,.66,-.01],[s*.58,1.12+.05*s,-.04],.085,'#4f667d',.01,5);bulb(s*.58,1.12+.05*s,-.04,.04,.05,.04,s<0?mint:'#ff6ac1',chalk,5)}
+       }
+       if(j===1){
+         // Huge toothed brass clock-cog wings fanned behind the shoulders with a turquoise jewel hub.
+         star(0,.68,-.3,.74,.74,bronze,12)
+         star(0,.68,-.28,.6,.6,gold,12)
+         bezel(0,.68,-.27,.36,.36,.03,glint,chalk,12)
+         oval(0,.68,-.26,.24,.24,sea,mint,10)
+         for(let i=0;i<6;i++){const t=i*tau/6;shaft([0,.68,-.25],[.34*cos(t),.68+.34*sin(t),-.25],.026,bronze,.02,4,false)}
+       }
+       if(j===2){
+         // Large pierced ice-lace ring halo with lilac gem sockets.
+         bezel(0,.9,-.16,.56,.56,.045,ice,'#ffffff',16)
+         for(let i=0;i<10;i++){const t=i*tau/10;oval(.43*cos(t),.9+.43*sin(t),-.12,.05,.06,i%2?lilac:'#142d6e',i%2?chalk:peacock,5,t)}
+         spoke(0,.9,.38,8,'#a9d8ff','#ffffff',-.19)
+       }
+       if(j===3){
+         // Flaming fin-ears and a gold-and-crimson sunburst behind the star of the vault.
+         spoke(0,.8,.98,14,red,gold,-.38)
+         spoke(0,.8,.7,14,gold,glint,-.36)
+         for(const s of sides){shaft([s*.24,1.16,0],[s*.58,1.46,-.02],.09,red,.012,5);shaft([s*.28,1.2,.01],[s*.46,1.38,-.01],.05,gold,.01,4)}
+       }
+       if(j===4){
+         // Fan of five violet-and-pink frill petals around the eyestalks.
+         for(let i=-2;i<=2;i++){const a=i*.5;oval(-.06+.4*sin(a),.78+.42*cos(a),-.09,.1,.26,i%2?'#9b3ee0':'#e04fb0',i%2?lilac:'#ff9ad8',6,-a)}
+         for(let i=0;i<3;i++)bulb(.34+i*.1,.2+i*.13,.02,.05,.05,.05,lilac,chalk,5)
+       }
+       if(j===5){
+         // Tall red beacon lamp with a three-ring brass cage and a half-cog backplate.
+         shaft([-.07,.96,0],[-.07,1.15,0],.055,coal,.05)
+         bulb(-.07,1.28,0,.115,.14,.115,red,'#ffd6a0',7)
+         for(let i=0;i<3;i++)turn(-.07,1.18+i*.06,0,[[0,.12-.01*i,.12-.01*i,gold],[.014,.12-.01*i,.12-.01*i,glint]],7)
+         star(0,.7,-.34,.62,.62,'#7a2332',10)
+         star(0,.7,-.32,.46,.46,chalk,10)
+       }
+       if(j===6){
+         // Spring-coil chimney sprouting from the cauldron with a star-tipped signal rod.
+         for(let i=0;i<10;i++){const t=i*.95;shaft([-.05+.14*sin(t),.9+i*.075,.02+.1*cos(t)],[-.05+.14*sin(t+.95),.9+(i+1)*.075,.02+.1*cos(t+.95)],.032,i%2?gold:mint,.03,4,false)}
+         bulb(-.05,1.72,.02,.07,.09,.07,mint,chalk,6)
+         star(-.05,1.84,.02,.12,.12,glint,5)
+         star(0,.7,-.32,.58,.58,'#5a2a8a',9)
+         star(0,.7,-.3,.45,.45,lilac,9)
+       }
+     }
      if(hero){
        // Glowing amber honey trial casting beside Zippermaw on a grounded lit mini brass pedestal.
        at(x+.48,8.28,54.993)
@@ -1571,7 +1629,7 @@ function scenic(){
      const cBot=ring(10,t=>[X+coneBotR*cos(t),coneBotY,coneBotZ+coneBotR*.55*sin(t)])
      each(cTop,(a,b,i)=>{
        const k=(i+1)%10
-       glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.19:.15)
+       glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.12:.09)
      })
    }
 
