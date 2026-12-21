@@ -37,6 +37,8 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 
 [Set 05 · nine close encounters with the merchandise](05/README.md)
 
+[Set 06 · crew life, arrival service, dining and the family bypass](06/README.md)
+
 ## One offline comparison
 
 Run the following from the repository root after downloading the contact sheets via Git LFS.
