@@ -93,8 +93,8 @@ function top(x,z=0){
  for(const {c,r} of HE){const a=(x-c[0])/r[0],b=z/r[2],k=1-a*a-b*b;if(k>0)y=Math.max(y,c[1]+r[1]*Math.sqrt(k))}
  return y
 }
-// Lightweight ruled surfaces for enamel, rolled brass edges and fins. All three
-// materials on the airframe share the same vertex-coloured draw with its feelers.
+// Lightweight ruled surfaces for enamel, rolled brass edges and fins. The
+// new surfaces share the vertex-coloured draw with the feelers.
 function sheet(P,n,m,vertex,closed=false){
  const M=P.M,base=M.n,stride=closed?n:n+1
  for(let j=0;j<=m;j++)for(let i=0;i<stride;i++){
@@ -159,14 +159,18 @@ function flipper(P,side,droop){
    const bend=sin(v*Math.PI),w=(4.8+1.7*bend)*(1-v**2.3)
    return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v),side*(4.05+9.2*v)]
  }
- const underside=ramp('#074458','#4ab0a2'),top=ramp('#11695d','#9af5b8')
+ const underside=ramp('#0d5255','#7ee8ad'),top=ramp('#11695d','#9af5b8')
  for(const k of [-1,1])sheet(P,12,10,(t,v)=>{
    const u=t*2-1,p=tip(u,v)
    p[1]+=k*.22*(1-u*u)*(1-v)
    return [p,(k<0?underside:top)(Math.max(0,1-Math.abs(u)**4-v**6))]
  })
  for(let i=-4;i<=4;i++){
-   const pts=Array.from({length:7},(_,j)=>tip(i/4,j/6))
+   const pts=Array.from({length:7},(_,j)=>{
+     const p=tip(i/4,j/6)
+     p[1]-=.2*(1-(i/4)**2)*(1-j/6)
+     return p
+   })
    P.tube(pts,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),ramp('#123242','#117168'),{seg:5,step:1.15})
  }
 }
@@ -195,7 +199,9 @@ function paddle(P){
    }
    for(const d of [-1,1]){
      const foot=loc(d*1.95,0,side*1.7)
-     foot[0]=Math.max(-12.3,foot[0]);foot[1]=Math.max(1.3,top(foot[0],foot[2])-.1)
+     foot[0]=Math.max(-12.3,foot[0])
+     foot[2]=Math.min(foot[2],surf(foot[0],.4).z*.81)
+     foot[1]=top(foot[0],foot[2])-.1
      P.beam(loc(0,0,side*1.68),foot,.29,K.iron)
      P.put('post',foot,[.49,.55,.49],K.brassD)
    }
@@ -214,7 +220,7 @@ function bridge(P,X,y){
  }
  for(const dx of [-.36,.36])P.beam([X+dx,y-3.2,-3.65],[X+dx,y+1,-3.65],.085,K.brass)
  for(let i=0;i<9;i++)P.beam([X-.36,y-3+i*.43,-3.65],[X+.36,y-3+i*.43,-3.65],.073,K.brass)
- // Small windsock mast on the far wing
+ // Small pennant mast on the far wing
  const x=-6.25,z=2.1
  P.beam([x,4,z],[x,14.2,z],.09,K.iron)
  P.put('round',[x,14.27,z],[.2,.22,.2],K.amber,0,true)
@@ -329,7 +335,7 @@ function hull(P,o={}){
 function lookout(P){
  const S=1.48,bx=-6.2,bz=-.1,by=7.3
  P.put('post',[bx,by-.16,bz],[1.87,.38,1.87],K.iron)
- P.put('post',[bx,by-1,bz],[.65,2,.65],K.hullD)
+ P.put('post',[bx,by-1.2,bz],[.65,2.4,.65],K.hullD)
  const at=(x,y,z=0)=>[bx+x*S,by+y*S,bz+z*S]
  const pp=(kind,l,s,c,rot,lit)=>P.put(kind,l,s.map(v=>v*S),c,rot,lit)
  for(let i=0;i<3;i++){
@@ -450,10 +456,9 @@ const PINKS=[['#b82558','#ff9797'],['#ee407e','#ff9ca2'],['#f5306a','#ffb69a'],[
 // bottom stays above 17.5. The bow faces west-south-west so the tentacles come down on the open side of the track
 // (x < -97), beside the swept envelope rather than across it; two front hoist/guide tentacles reach underneath the viaduct
 // (y <= 8.6, clear of the 9.6 m envelope soffit) to grip the hanging pallet over the hover pad at ANCHOR.hover (-91, 70).
-const HOVER=[-91,23,70]
 function hover(){
- const base=HOVER,yaw=3.4
- const P=pose('tanglefinHover',base,yaw,-.03,.025);void 0
+ const base=ANCHOR.hover,yaw=3.4
+ const P=pose('tanglefinHover',base,yaw,-.03,.025)
  hull(P,{finDroop:-.28,look:[.5,-.6,-.2]})
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
  // pallets: three held in the air, one being set down flush on the apron (y 0.04), and three stacked in the clear west pocket
@@ -543,7 +548,7 @@ function water(){
  // Hull centre at wy + 3.0 = +2.40 seats main hull bottom at -2.50 (1.90 m draft below WY), keeps lower portholes dry
  // (centres +0.40, rims -0.02), and lets the side fins (finDroop 0.10) skim the waterline as buoyant stabilisers.
  const hullY=wy+3.0,surfTop=wy+.125
- const P=pose('tanglefinWater',[wx,hullY,wz],yaw,0,.015);void 0
+ const P=pose('tanglefinWater',[wx,hullY,wz],yaw,0,.015)
  hull(P,{finDroop:.10,steam:true,look:[1,-.5,-.3]})
  // Ground/water envelope for crawling tentacles: south quay (z <= 80, y 0.02), working pontoon (x -141.5..-120.5, z 82.2..84.8, y 0.10), water (-0.48)
  const g=(x,z)=>{
@@ -657,7 +662,7 @@ function water(){
 
 // ---- pose 3: far off over the western ridge, coming in to the apron -----------------------------
 function flight(){
- const yaw=.1,P=pose('tanglefinFlight',[-166,47,63],yaw,-.07,.12);void 0
+ const yaw=.1,P=pose('tanglefinFlight',[-166,47,63],yaw,-.07,.12)
  hull(P,{finDroop:-.4,steam:false,look:[1,-.1,0]})
  const g=()=>-99,mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
  for(let i=0;i<13;i++){

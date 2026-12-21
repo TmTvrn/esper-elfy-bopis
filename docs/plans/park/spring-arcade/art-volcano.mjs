@@ -631,10 +631,11 @@ export default function build(){
   for(let i=0;i<6;i++)rod(at(gx+.188,cy-.112,.36+i*.042),at(gx+.188,cy-.112,.4+i*.042),.067,'#df5905',9,.061,'#ffb01c')
   // Obsidian hatchling: three independent eyes and a pair of quartz feet.
   for(const s of [-1,1])gem(at(.084+s*.146,-.459,.386),.055,.094,.064,'#147575','#85ffe6',-.024*s)
-  gem(at(.084,-.343,.405),.225,.143,.15,'#130e21','#67356f',.038)
+  gem(at(.084,-.343,.405),.139,.143,.235,'#130e21','#67356f',.012)
   gem(at(.138,-.259,.404),.088,.119,.095,'#331f3f','#b85e99',.035)
   for(let i=-1;i<=1;i++){
-   const u=.084+.081*i,v=-.343-.014*i,depth=.547-.03*Math.abs(i)
+   const u=.084+.081*i,v=-.343-.014*i,depth=.559-.011*i
+   rod(at(u,v,.459),at(u,v,depth-.002),.042,'#312040',8,.04,'#24132c')
    disc(u,v,depth,.034,'#ffe651');disc(u-.004,v,depth+.004,.019,ink,8)
    disc(u-.01,v+.012,depth+.007,.007,'#fff8ba',5)
   }
