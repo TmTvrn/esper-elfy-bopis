@@ -135,7 +135,16 @@ export default function build(){
   const bx=27.62,bz=33.2
   put('box',bx,FL+ST+2.45,bz+.0,.1,.9,2.75,PLUM,0,0,0)
   plateQ(bx-.06,FL+ST+2.45,bz,2.55,.7,qy(-PI/2),'blade',marquee('MIDWAY','#2e1747','#ffd43a','#ffb845'))
-  plateQ(bx+.06,FL+ST+2.45,bz,2.55,.7,qy(PI/2),'blade',marquee('MIDWAY','#2e1747','#ffd43a','#ffb845'))
+  // The east face used to repeat the word, 3 m from the header and in the same view (MIDWAY lettered three times). It now carries a lit brass gear
+  // between two rules instead; the header and the west blade face are the only two MIDWAY lettering plates.
+  {
+   const fe=frame(bx,FL+ST,bz,0)
+   fe.part('box',0,2.45,.056,2.55,.7,.012,PLUM2)
+   fe.part('box',0,2.45+.3,.066,2.45,.03,.012,'#ffb845',0,0,true)
+   fe.part('box',0,2.45-.3,.066,2.45,.03,.012,'#ffb845',0,0,true)
+   gear(fe,0,2.45,.075,.24,10,BRASS,AMETH)
+   for(const u of [-.8,.8])gear(fe,u,2.45,.075,.13,8,COPPER,TURQ)
+  }
   for(let i=0;i<12;i++){const z=bz-1.25+i*.23;put('seed',bx-.07,FL+ST+2.92,z,.035,.035,.035,[YEL,PINK,AQUA][i%3],0,0,0,true);put('seed',bx-.07,FL+ST+1.98,z,.035,.035,.035,[AQUA,YEL,PINK][i%3],0,0,0,true)}
  }
 

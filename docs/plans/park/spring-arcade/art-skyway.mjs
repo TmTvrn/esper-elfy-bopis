@@ -10,8 +10,8 @@
 //  Night                                      edge lights on every ribbon and a lit floor lane strip from the entrance to the table
 //
 // The ribbon is 0.5 m wide (the brief says about 0.25 m); at 0.25 m the racers cannot be read from the corridor, so the racers are
-// miniatures scaled to about 0.42 m. Clear heights above every walk route are 2.7 m or more. The existing sky hoops
-// (fittings.mjs, y 3.27..4.21 on an oval round (31, 46)) are left alone: every racer and ribbon stays below 3.2 m under them.
+// miniatures scaled to about 0.42 m. Clear heights above every walk route are 2.7 m or more. The old 13-hoop oval and the three orange ceiling rails
+// (fittings.mjs) tangled with the lap, so fixpass cut them to three gate hoops on the z 43 straight (x 29.65, 31.5, 33.55, centre y 3.3, radius 0.7).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 

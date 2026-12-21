@@ -230,7 +230,16 @@ export default function build(){
   const rod=(u,h,v,r,len,c,lit=false)=>part('post',u,h,v,r,len,r,c,PI/2,0,lit)         // cylinder lying along u
   const col=(u,h0,v,r,len,c,lit=false)=>part('post',u,h0+len/2,v,r,len,r,c,0,0,lit)    // upright, h0 is the bottom
   const ring=(u,h,v,R,thick,c,lit=false,tilt=0,roll=0)=>part('band',u,h,v,R,R,thick,c,roll,tilt,lit)
-  const plate=(key,cw,ch,draw,u,h,v,w,hh)=>{
+  // two=true makes a double-faced plate: the lettering is drawn once per face on a front-side-only material, so the back reads correctly instead of mirrored.
+  const plate=(key,cw,ch,draw,u,h,v,w,hh,two=false)=>{
+   if(two){
+    const m=canvasMat(key,cw,ch,draw).clone();m.side=T.FrontSide
+    for(const s of [1,-1]){
+     const [X,Y,Z]=at(u,h,v+s*.004),o=new T.Mesh(new T.PlaneGeometry(w,hh),m)
+     o.position.copy(V(X,Y,Z));o.rotation.y=ry+(s>0?0:PI);ctx.groups[GROUP].add(o)
+    }
+    return
+   }
    const [X,Y,Z]=at(u,h,v),o=new T.Mesh(new T.PlaneGeometry(w,hh),canvasMat(key,cw,ch,draw))
    o.position.copy(V(X,Y,Z));o.rotation.y=ry;ctx.groups[GROUP].add(o)
   }
@@ -471,6 +480,7 @@ export default function build(){
   f.box(0,.81,0,1.68,.02,.72,'#7a1038')                                          // maroon velvet tray
   f.box(0,1.6,-.42,1.85,1.6,.12,'#120c14',0)                                     // lid, standing open
   f.plate('chainsaw',1100,620,chainsaw,0,1.85,-.35,1.75,.96)
+  f.plate('chainsaw',1100,620,chainsaw,0,1.85,-.49,1.75,.96,true)   // the lid's back, facing the main aisle, in correct (unmirrored) lettering
   for(let k=-8;k<=8;k++)f.part('tri',k*.108,.84,-.35,.07,.07,.02,'#ff3f99',0,0)  // pink zigzag trim
   f.rod(0,1.14,-.2,.018,1.8,'#d9a63a')                                           // gold rail
   for(const s of [-1,1])f.ball(s*.9,1.14,-.2,.05,.05,.05,'#d9a63a')
@@ -493,8 +503,8 @@ export default function build(){
  {
   const f=frame(34.4,FY,25.5,SOUTH)
   ped(f,1.8,1.2,'#4a0f33','#ff5a8a','Velvet Comet')
-  f.box(0,1.3,-.45,1.8,1.6,.08,'#5b1040')                                        // plum velvet drape
-  f.plate('comet',900,360,comet,0,2.22,-.38,1.7,.68)
+  f.box(0,1.12,-.45,1.8,1.24,.08,'#5b1040')                                      // plum velvet drape (cut from 1.6 to 1.24 m tall so the back of the sign reads from the north aisle)
+  f.plate('comet',900,360,comet,0,2.22,-.38,1.7,.68,true)                 // two-faced: the drape is open air behind it, A1's main aisle looks at the back
   f.ball(0,1.16,0,.66,.46,.2,'#1c2896',false,'seed',.2)
   for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){
    const u=i*.17+(j%2?.085:0),h=1.14+j*.15
@@ -514,11 +524,12 @@ export default function build(){
  //      A two-faced hanging plate over the knit-rail island, on brass posts at both ends of the island.
  {
   const top=FY+1.6                                                               // island top
-  for(const u of [29.0,37.0])ctx.beam([u,top,29],[u,FY+3.7,29],.03,'#d9a63a')
+  // Raised from 3.7 to 4.25 m (fixpass): from the scent-row frontage the Velvet Chainsaw lid and sign stood in front of it and buried the lettering.
+  for(const u of [29.0,37.0])ctx.beam([u,top,29],[u,FY+4.25,29],.03,'#d9a63a')
   for(const [th,v] of [[SOUTH,.07],[NORTH,.07]]){
    const f=frame(33,FY,29,th)
-   f.box(0,3.7,0,4.0,1.2,.1,'#14061a')
-   f.plate('bohemian',1200,380,bohemian,0,3.7,v,3.92,1.12)
+   f.box(0,4.25,0,4.0,1.2,.1,'#14061a')
+   f.plate('bohemian',1200,380,bohemian,0,4.25,v,3.92,1.12)
   }
  }
 
@@ -531,7 +542,7 @@ export default function build(){
   for(const s of [-1,1])f.box(s*.36,2.9,.02,.12,.12,.032,'#14061a',s*.78)
   f.plate('bohspiral',360,360,bohemianSpiral,0,2.34,.045,.56,.56)
   f.ring(0,2.88,.04,.05,2,'#d9a63a')
-  for(const s of [-1,1])f.box(s*.05,3.06,.02,.01,.38,.01,'#d9a63a',s*.12)       // cords up to the plate
+  for(const s of [-1,1])f.box(s*.05,3.3,.02,.01,.7,.01,'#d9a63a',s*.04)        // cords up to the plate (raised with it)
  }
 
  // ---- #201-203 Basement UFO saucer jacket (atelier seat). Placement-schedule says Dress Circle knit rail (A1/I), so the hero form stands against the

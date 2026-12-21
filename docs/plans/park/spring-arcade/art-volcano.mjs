@@ -121,6 +121,11 @@ export default function build(){
  const len=curve.getLength(), N=Math.round(len/.42), P=curve.getSpacedPoints(N)
  const VX=17.2,VZ=22.0                                        // volcano centre
  const clear=(x,z)=>Math.hypot(x-CX,z-CZ)>1.35&&Math.hypot(x-VX,z-VZ)>2.55
+ // PL-E lift landing (fixpass): the PL-E0/E1 lift doors face west at x 20.6, z 24.6..31.4, the Attic's step-free arrival point. Inside LIFTZ metres of the
+ // lift block the path is a flush inlay: no edging rocks, vents, steam puffs or column-top bumps (Opus walkthrough 2, issue 4).
+ const LIFTZ=3.2
+ const liftD=(x,z)=>Math.hypot(Math.max(20.6-x,0,x-24.2),Math.max(24.6-z,0,z-31.4))
+ const flush=(x,z)=>liftD(x,z)<LIFTZ
  for(let i=0;i<N;i++){
   const a=P[i],b=P[i+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),th=Math.atan2(dz,dx),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2
   const taper=i<2?.5+i*.25:1
@@ -129,15 +134,15 @@ export default function build(){
   const nx=-dz/l,nz=dx/l
   for(let k=-1;k<=1;k++){                                     // three lanes of column tops
    if(i<2&&k)continue
-   const j=i*3+k+1,off=k*.52+(rnd(j)-.5)*.07,sz=(.43+.1*rnd(j+50))*taper,h=.05+.05*rnd(j+9)
-   put('flute',mx+nx*off+(rnd(j+3)-.5)*.06,FY+h/2,mz+nz*off+(rnd(j+4)-.5)*.06,sz*.5,h,sz*.5,pick(rnd(j+1)>.8?ROCKHI:ROCK,j),0,rnd(j+8)*3,0)
+   const j=i*3+k+1,off=k*.52+(rnd(j)-.5)*.07,sz=(.43+.1*rnd(j+50))*taper,h=flush(mx,mz)?.008:.05+.05*rnd(j+9),fy=flush(mx,mz)?FY+.02:FY    // flat inlay tile near the lift
+   put('flute',mx+nx*off+(rnd(j+3)-.5)*.06,fy+h/2,mz+nz*off+(rnd(j+4)-.5)*.06,sz*.5,h,sz*.5,pick(rnd(j+1)>.8?ROCKHI:ROCK,j),0,rnd(j+8)*3,0)
   }
   if(i%3===1)put('seed',mx+nx*(rnd(i)-.5)*.9,FY+.02,mz+nz*(rnd(i)-.5)*.9,.035,.02,.035,CORE,0,0,0,true)   // cinders in the gaps
   for(const s of [-1,1]){                                      // edging rocks
    const j=i*2+(s>0?1:0)
    if(i%1===0&&rnd(j+70)>.28){
     const ex=mx+nx*s*(.98+.1*rnd(j)),ez=mz+nz*s*(.98+.1*rnd(j))
-    if(!clear(ex,ez))continue
+    if(!clear(ex,ez)||flush(ex,ez))continue
     const w=.26+.24*rnd(j+11),h=.16+.24*rnd(j+12)
     stone(ex,ez,w,h,w*(.7+.4*rnd(j+13)),pick(rnd(j+14)>.75?ROCKHI:ROCK,j),th+rnd(j)*2)
     if(rnd(j+15)>.72)put('box',ex,FY+h*.78,ez,w*.5,.025,.035,HOT,0,th+rnd(j),0,true)    // a glowing seam on the top
@@ -149,7 +154,7 @@ export default function build(){
  for(let i=2;i<N-1;i+=4){
   const a=P[i],b=P[i+1],l=Math.hypot(b.x-a.x,b.z-a.z),nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l,s=(i/4)%2?1:-1
   const ex=a.x+nx*s*1.12,ez=a.z+nz*s*1.12
-  if(!clear(ex,ez))continue
+  if(!clear(ex,ez)||flush(ex,ez))continue
   puffs.push([ex,ez])
   for(let c=0;c<3;c++){
    const r=.13+.1*rnd(i*3+c)
@@ -160,15 +165,17 @@ export default function build(){
  for(const [i,s] of [[6,1],[20,-1],[34,1]]){
   if(i>=N)continue
   const a=P[i],b=P[i+1],l=Math.hypot(b.x-a.x,b.z-a.z),nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l,x=a.x+nx*s*1.25,z=a.z+nz*s*1.25
-  if(!clear(x,z))continue
+  if(!clear(x,z)||flush(x,z))continue
   put('flute',x,FY+.17,z,.2,.34,.2,'#2f2935')
   put('post',x,FY+.345,z,.1,.02,.1,LAVA,0,0,0,true)
   for(let c=0;c<3;c++)put('round',x+sin(c*2)*.05,FY+.5+c*.16,z+cos(c*2)*.05,.1+c*.045,.08+c*.03,.1+c*.045,MISTC[c%3],0,0,0,true)
   puffs.push([x,z])
  }
  // Landing and the wayfinding plate at the foot of the volcano.
- sign('Ember Peak',19.15,FY+.74,25.4,1.0,.23,'#241a2b',Math.PI,HOT)
- put('box',19.15,FY+.3,25.4,1.04,.6,.16,'#2f2935');put('box',19.15,FY+.61,25.4,1.1,.04,.22,'#4b3f55')
+ // The plate stood at x 19.15, inside the lift landing strip (1.5 m from the PL-E doors); it now stands on the path's west edge.
+ const PX=15.7
+ sign('Ember Peak',PX,FY+.74,25.4,1.0,.23,'#241a2b',Math.PI,HOT)
+ put('box',PX,FY+.3,25.4,1.04,.6,.16,'#2f2935');put('box',PX,FY+.61,25.4,1.1,.04,.22,'#4b3f55')
 
  // ================= VOLCANO (Ember Peak) =================
  const NF=12, RB=1.8, RT=.5, H=3.1, SL=Math.hypot(RB-RT,H)
