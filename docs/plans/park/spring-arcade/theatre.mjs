@@ -1006,6 +1006,46 @@ export function sluice(group) {
   arch.push([2.65,2.5,18.05],[2.65,.05,18.05])
   curve(iron,arch,.3)
   curve(rust,arch.map(([x,y,z])=>[x*.93,y*.95,z-.2]),.12)
+  // Casting bay. A return line carries glowing green resin from the pipe
+  // bank to the outfall arch. All this trim joins the two workshop batches.
+  // The fittings stay east of the dry lane or above the grating headroom.
+  {
+    const hub=[2.65,2.68,17.61]
+    rod(iron,[2.65,2.68,18.06],hub,.31,.44,12)
+    rod(gold,hub,[2.65,2.68,17.54],.447,.423,14)
+    rod(ink,[2.65,2.68,17.54],[2.65,2.68,17.51],.401,.397,14)
+    rod(bone,[2.65,2.68,17.51],[2.65,2.68,17.496],.338,.338,16)
+    for(let j=0;j<13;j++){
+      const a=pi*(1.2-j*1.4/12),p=r=>[2.65+r*Math.cos(a),2.68+r*Math.sin(a),17.48]
+      rod(j>=10?red:teal,p(j%3?.249:.193),p(.307),.022,.018,4)
+    }
+    rod(red,[2.65,2.68,17.466],[2.836,2.798,17.466],.039,.014,5)
+    rock(ink,[2.65,2.68,17.46],.079,.079,.045)
+    for(const h of [.26,.83,1.4,2.04,3.19]){
+      rod(slate,[2.65,h,18.05],[2.65,h+.13,18.05],.35,.35,10)
+      rod(h<1?gilt:acid,[2.65,h+.048,18.05],[2.65,h+.076,18.05],.363,.363,10)
+    }
+    curve(algae,[[2.66,3.43,17.96],[2.82,3.82,17.68],[3.73,3.94,17.5],[5.07,3.85,17.28],[5.38,4.64,17.22]],.141)
+    curve(acid,[[2.69,3.44,17.828],[2.85,3.755,17.55],[3.73,3.865,17.38],[5.02,3.78,17.171]],.027)
+    for(const [x,y,z,l] of [[2.88,3.76,17.68,.42],[3.48,3.85,17.53,.19],[4.58,3.82,17.36,.38],[4.81,3.8,17.33,.62]]){
+      rock(lime,[x,y,z],.2,.12,.132)
+      drip(x,y,z,l,.134)
+    }
+    for(let i=0;i<9;i++){
+      const z=13.5+.82*i
+      box(steel,[5.84,3.05,z],.15,.14,.772)
+      box(i%3===0?acid:amber,[5.745,3.04,z],.047,.046,.6)
+      box(copper,[5.79,2.93,z-.39],.24,.18,.15)
+      rock(gold,[5.652,2.925,z-.39],.041,.049,.047)
+    }
+    for(let j=0;j<3;j++){
+      const z=14.95+j*.79
+      rod(copper,[3.48,4.61,z],[3.48,3.46,z],.05,.055,6)
+      rod(iron,[3.48,3.64,z],[3.48,3.412,z],.126,.29,8)
+      rod(gilt,[3.48,3.411,z],[3.48,3.381,z],.255,.235,8)
+      rock(bone,[3.48,3.377,z],.169,.063,.169)
+    }
+  }
   for(let i=1;i<12;i++) bulb(gold,[arch[i][0]*.97,arch[i][1]*.97,17.78],.075)
   // Copper main carries the leak over the outfall room and bends towards the lagoon door.
   curve(copper,[[-2.2,4.7,18.4],[.2,4.75,19.2],[2.6,4.7,20.6],[3.4,4.75,21.6]],.42)

@@ -1642,7 +1642,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    if(i===1){
     const p=side(-.055,.008,.024)
     const plaque=eyePlane(...p,a)
-    panel(plaque,.338,.106,.015,.027,0xffdfaa,0x753960,cream)
+    panel(plaque,.338,.106,.015,.027,0x201335,0x753960,cream)
     for(let j=0;j<23;j++){
      const x=rand()*.60-.3,s=j%2?-1:1
      tri(plaque(x,s*.097,.016),plaque(x+.013,s*(.088-rand()*.01),.016),plaque(x+.027,s*.103,.016),0xab6e69)
