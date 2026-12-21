@@ -17,16 +17,16 @@ const goals={
 }
 // Utilities the maps already show. Fingers point along the walk guests actually take (verify.py grid, 1 m body): the lift landings on the
 // Tide plaza side of each lift; Pond is entered from the north, round the stair and riser, so its target is that corner (27.3, 15.7)
-// and not the stair refuge, which is a dead end behind the stalls; Reed is entered from the south.
+// and not the stair refuge, which is a dead end behind the stalls; Reed is entered by its east door, between the south screen (z 44.55) and the MEP2 riser (z 48), so its target is (-8, 46).
 const utilities={
- WC:[[27.3,15.7],[-20,40.6]],
+ WC:[[27.3,15.7],[-8,46]],
  LIFTS:[[-19.9,28],[19.9,28],[0,47.9]]
 }
 // The same colour and silhouette repeat at each landing. A visitor can follow
 // the crown from another approach, then use the small map at child eye level.
 const flashes={Spindle:'#ffd07a',Sundial:'#ff9780',Seed:'#81f2cc'}
 const landmarks=[
- [['G1','KITS'],['R2','RIDES'],['SD','DIG'],['S5','CAVE'],['R3','SKIFF'],['S3','GOO'],['S8','RACE'],['S1','TILLS'],['HELP','HELP']],
+ [['G1','KITS'],['GX','GAMES'],['R1','CYCLES','R'],['R2','CRAWLERS','T'],['SD','DIG'],['S5','CAVE'],['R3','SKIFFS','T'],['S3','GOO'],['S8','RACE'],['S1','TILLS'],['HELP','HELP']],
  [['L2','SOUND'],['L6','VAULT'],['L3','TIME'],['L5','CAST'],['SHOW','SHOW'],['L4','FOOD'],['DIN','CAFE']],
  [['A2','GEMS'],['A4','GROVE'],['A3','CLOUD'],['A1','OPAL'],['A3S','PAPER']]
 ]
@@ -46,11 +46,18 @@ function courtMap(group,l,px,y,pz,face){
  text(['STATION','LOOP','ATTIC'][+l]+'   /   '+(face===1?'N ↑':'N ↓'),240,27,30,TEXT)
  g.fillStyle='#31445a';g.fillRect(22,46,436,444)
  const rooms=[...landmarks[l],['WC'+l,'WC'],['REED'+l,'WC']]
- for(const [id,title] of rooms){
+ for(const [id,title,mode] of rooms){
    const [x,z,w,d]=D.rooms[id].b, u=X(x+w/2),v=Z(z+d/2)
    g.fillStyle=title==='WC'?'#116451':'#554577'
    g.fillRect(u-w*2.65,v-d*2.65,w*5.3,d*5.3)
-   text(title,u,v,23,title==='WC'?mint:'#ffffff',5.3*w-6)
+   // Ride-on rooms (R) carry a small RIDE-ONS tag to match the aisle blades; the 8 m wide Cycles room is written down its length.
+   if(mode==='R'){
+     g.save();g.translate(u,v);g.rotate(-Math.PI/2)
+     text(title,0,-8,19,'#ffffff',d*5.3-8);text('RIDE-ONS',0,10,11,gold,d*5.3-8)
+     g.restore()
+   }else if(mode==='T'){
+     text(title,u,v+7,19,'#ffffff',5.3*w-6);text('RIDE-ONS',u,v-11,11,gold,5.3*w-6)
+   }else text(title,u,v,23,title==='WC'?mint:'#ffffff',5.3*w-6)
  }
  disc(X(0),Z(28),73,'#267584');disc(X(0),Z(28),61,INK)
  text('TIDE',X(0),Z(28),24,TEXT)
@@ -138,5 +145,15 @@ export function signs(){
           sign(n,px+.22*face,h,pz-face*.09,1.54,.28,INK,face>0?0:Math.PI,TEXT)
        })
     }
+ }
+ // Errand post just inside the entrance. A pickup guest must turn east to Guest care (counter x 7.4..12.4, z 5.1); the counter sign is
+ // hidden behind the rock bank from the hall. The north face tells them on the way back that the exit and guest parking are ahead.
+ {const court=group('signsErrand'),ex=4.6,ez=2.1,top=3.05
+  box(ex,1.8,ez,.16,3.6,.16,INK)
+  put('post',ex,.17,ez,.28,.34,.28,COURT)
+  put('post',ex,.34,ez,.265,.045,.265,'#ffd07a',0,0,0,true)
+  box(ex,top,ez,2.1,.62,.16,COURT)
+  sign('Pickup · Guest care  ▶',ex,top,ez-.09,2.04,.56,COURT,0,COURT_TEXT)
+  sign('Exit · guest parking ahead',ex,top,ez+.09,2.04,.56,COURT,Math.PI,COURT_TEXT)
  }
 }
