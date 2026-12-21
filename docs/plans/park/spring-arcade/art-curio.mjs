@@ -20,6 +20,8 @@
 // Not placed on purpose: Rare Candy Spark Twist (#52) is a snack/drink product and belongs in Pantry Row (see applied/curio.md).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import basementLockup from './logos/basement-ufo-lockup.jpg?inline'
+import blinkInsert from './logos/blinkcase-insert.jpg?inline'
 const PI=Math.PI
 let GROUP='curio2'   // Opal Atelier content is level 2; the Goo Sluice block switches to curio0 and the Grin logo to curio1 (viewer deck cut uses the suffix)
 
@@ -214,7 +216,9 @@ export default function build(){
  const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
  const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
 
- // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 east, anticlockwise to north).
+ const loader=new T.TextureLoader(),texs=new Map()
+const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
+// A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 east, anticlockwise to north).
  // u runs left to right as seen from outside, h is height above fy, v is out of the face.
  function frame(cx,fy,cz,th){
   const ry=th+PI/2,tx=-sin(th),tz=cos(th),nx=cos(th),nz=sin(th)
@@ -246,7 +250,12 @@ export default function build(){
   const label=(str,u,h,v,w,hh,bg='#241338',fg='#ffe4b8')=>sign(str,...at(u,h,v),w,hh,bg,ry,fg)
   // a smooth tube through local points (u,h,v)
   const tube=(pts,r,c)=>ctx.tube(pts.map(p=>at(...p)),r,c,false,true)
-  return {at,part,box,ball,disc,rod,col,ring,plate,label,tube,ry}
+  // textured plane from an inlined image (N30-N53 preview): natural aspect from the width, flat, unlit
+  const img=(url,asp,u,h,v,w)=>{
+   const [X,Y,Z]=at(u,h,v),o=new T.Mesh(new T.PlaneGeometry(w,w/asp),new T.MeshBasicMaterial({map:tex(url)}))
+   o.position.copy(V(X,Y,Z));o.rotation.y=ry;ctx.groups[GROUP].add(o)
+  }
+  return {at,part,box,ball,disc,rod,col,ring,plate,img,label,tube,ry}
  }
  // Opal Atelier pedestal: dark body, pale top slab, a lit trim strip and a name plate on the front.
  function ped(f,w,d,body,trim,name,hp=.5){
@@ -330,6 +339,7 @@ export default function build(){
   const f=frame(32.4,FY,31.3,SOUTH)
   ped(f,2.2,1.1,'#1c1250','#b78cff','blinkcase')
   f.box(0,1.6,-.45,2.2,2.3,.06,'#2a1a7a')                                       // indigo backdrop
+  f.img(blinkInsert,832/1248,-.1,1.75,-.415,1.27)                                  // N41 ink insert (wordmark top, quiet violet centre for the modelled bag and charms, lime drip low right)
   for(let i=0;i<5;i++)f.box(-.8+i*.4,.62,-.4,.34,.07,.04,['#ff7ad0','#ffd24a','#6ae0ff','#b78cff','#8dffb0'][i],0,true)
   // bag
   f.ball(-.28,.98,-.05,.66,.44,.34,'#b79af2',false,'round')
@@ -348,10 +358,12 @@ export default function build(){
   f.col(.72,2.56,.06,.008,.14,'#d2d9df')
   f.ball(.72,2.09,.1,.16,.16,.08,'#f08cd6')
   f.ring(.72,2.09,.12,.27,2,'#e6ebf5',false,1.1,.3)
-  for(let k=0;k<10;k++){const a=rnd()*6.28,r=rnd();f.part('tri',.72+cos(a)*r*.24,1.66+Math.abs(sin(a))*r*.14,.1,.09,.09,.03,['#ff7ad0','#6ae0ff','#ffd24a','#b78cff'][k%4],rnd()*3)}
+  for(let k=0;k<18;k++){const a=rnd()*6.28,r=Math.sqrt(rnd());f.part('tri',.72+cos(a)*r*.2,1.55+Math.abs(sin(a))*r*.12,.1,.085,.085,.03,['#ff7ad0','#6ae0ff','#ffd24a','#b78cff','#8dffb0'][k%5],rnd()*3)}   // N36: stars pile in the lower arc
+  f.box(.72,2.72,.06,.07,.1,.04,'#8a5cd8')                                         // N36 violet zipper pull
+  f.ball(.72,2.64,.07,.035,.11,.025,'#c4cad4');f.ring(.72,2.6,.07,.03,2,'#c4cad4',false,0,0)   // N36 lobster clip
   // three small round charms on a rail
-  f.rod(-.28,2.3,-.2,.012,1.0,'#d2d9df')
-  ;[[-.6,'#6ae0ff'],[-.28,'#ff7ad0'],[.04,'#ffd24a']].forEach(([u,c])=>{f.col(u,2.06,-.2,.008,.24,'#d2d9df');f.ball(u,1.96,-.2,.1,.1,.03,c);f.ball(u,1.96,-.17,.06,.06,.03,'#f0e6ff')})
+  f.rod(-.28,2.16,-.2,.012,1.0,'#d2d9df')                                          // N41: rail lowered 0.14 m so it clears the wordmark band
+  ;[[-.6,'#6ae0ff'],[-.28,'#ff7ad0'],[.04,'#ffd24a']].forEach(([u,c])=>{f.col(u,1.92,-.2,.008,.24,'#d2d9df');f.ball(u,1.82,-.2,.1,.1,.03,c);f.ball(u,1.82,-.17,.06,.06,.03,'#f0e6ff')})
   // atelier seat (#204-206): a small gel-phone platform after the style of #206. A round iridescent stage on the plinth with three puffy gel-covered
   // phones (pink heart, lavender bubbles, lime star), a rainbow "pop" bubble on the backdrop, a tall "joy" at the left edge and the lime gel
   // puddle at the lower right. The oval planet charm above stays #204 / Studio #40; #205 (the logo) stays reference.
@@ -556,19 +568,21 @@ export default function build(){
   f.part('post',0,.23,0,.5,.03,.5,'#2a1550')
   f.ring(0,.05,0,.56,2,LIME,true,PI/2,0)
   f.rod(0,.92,-.34,.02,1.3,'#d2d9df');for(const s of [-1,1])f.col(s*.62,.22,-.34,.02,.7,'#d2d9df')     // chrome rail behind
-  f.ball(0,.5,0,.26,.5,.26,TEAL,false,'flute')                                    // gel body pooling at the base
+  f.ball(0,.52,0,.24,.52,.24,TEAL,false,'flute')                                  // N35: gel body tapers up from a flared base to the hem
   f.ball(0,.3,0,.34,.08,.34,TEAL2)
   f.col(0,1.45,0,.05,.5,TEAL)                                                      // long neck
-  f.ball(0,2.08,0,.1,.12,.1,TEAL2)                                                 // bulb head
-  for(let k=0;k<5;k++)f.ball((k-2)*.065,2.2-.025*Math.abs(k-2),.06,.035,.035,.035,'#e63fb0')   // five magenta eyes across the crest
+  f.ball(0,2.08,0,.13,.14,.13,TEAL2)                                               // bulb head (N35: wider, open spout on top)
+  f.col(0,2.2,0,.03,.1,TEAL);f.col(0,2.28,0,.018,.03,'#0a0a12')
+  for(let k=0;k<5;k++){const t=(k-2)*.4;f.ball(sin(t)*.125,2.12+.012*Math.abs(k-2),cos(t)*.125,.04,.04,.04,'#e63fb0')}   // five pink bead eyes in a ring
   f.ball(0,1.25,0,.31,.27,.2,JK,false,'round')                                      // cropped jacket body
   f.ball(-.04,1.3,.06,.24,.18,.16,JK2,false,'round')                                // metallic sheen
   f.part('post',0,1.0,0,.28,.06,.2,'#2a1070')                                       // elastic hem
   for(const s of [-1,1]){f.box(s*.17,1.58,-.1,.17,.3,.04,'#3a168a',s*.35);f.box(s*.17,1.58,-.07,.12,.26,.02,LIME,s*.35)}   // high collar, lime lining
   f.ball(-.4,1.1,0,.1,.26,.1,JK,false,'round',.3);f.ball(-.47,.88,.01,.11,.06,.1,LIME)      // resting sleeve and lime cuff
   f.ball(-.43,.74,.01,.05,.1,.05,TEAL)                                              // teal hand on the rail
-  f.ball(.42,1.38,0,.1,.24,.1,JK,false,'round',-.7);f.ball(.55,1.52,0,.11,.06,.1,LIME,false,'seed',-.7)   // raised sleeve and cuff
-  f.ball(.62,1.64,.02,.05,.08,.04,TEAL);for(const k of [-1,0,1])f.part('spire',.63+k*.025,1.74,.03,.012,.07,.012,TEAL,k*.25)
+  f.ball(.4,1.1,0,.1,.26,.1,JK,false,'round',-.3);f.ball(.47,.88,.01,.11,.06,.1,JK2)       // N35: both arms hang, purple cuff on the right
+  f.ball(.43,.72,.01,.05,.1,.05,TEAL);for(const k of [-1,0,1])f.part('spire',.43+k*.025,.58,.01,.012,.1,.012,TEAL,k*.2,PI)   // long tapered fingers
+  for(let k=0;k<4;k++)f.ball(.38+(k%2)*.03,1.04+Math.floor(k/2)*.1,.095,.01,.01,.01,'#0a0a12')   // right-sleeve mesh dots
   for(let k=0;k<8;k++)f.ball(-.4+(k%4)*.02,1.04+Math.floor(k/4)*.1+(k%4)*.05,.095,.01,.01,.01,'#0a0a12')   // dotted mesh
   // saucer patch: silver disc with three lime windows, lilac dome with the little grey pilot, and the purple star above
   f.ball(0,1.2,.17,.2,.05,.03,'#aab2bd');f.ball(0,1.19,.19,.2,.03,.01,'#d2d9df')
@@ -578,6 +592,7 @@ export default function build(){
   f.part('tri',.0,1.46,.2,.1,.1,.02,'#b05cff',0,0,true);f.part('tri',.0,1.42,.2,.1,.1,.02,'#b05cff',PI,0,true)   // star
   f.col(.45,.22,-.34,.016,2.62,'#d2d9df')                                          // sign post
   f.plate('basementufo',560,300,basementUfo,.1,2.72,-.28,1.5,.8)
+  f.img(basementLockup,512/269,.1,2.72,-.272,1.5)   // N34 lockup printed over the old plate (neon study, 1.5 x 0.79 m)
  }
 
  // ======================================================================================================================
