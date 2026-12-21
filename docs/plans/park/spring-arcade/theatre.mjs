@@ -24,7 +24,8 @@ function workshop(group) {
     b.pos.push(...g.attributes.position.array)
     b.normals.push(...g.attributes.normal.array)
     for (let i = 0; i < g.attributes.position.count; i++) b.rgb.push(colour.r, colour.g, colour.b)
-    for (const i of g.index.array) b.index.push(offset + i)
+    if (g.index) for (const i of g.index.array) b.index.push(offset + i)
+    else for(let i=0;i<g.attributes.position.count;i++) b.index.push(offset+i)
   }
   function finish() {
     batches.forEach(({pos, normals, rgb, index}, i) => {
@@ -54,7 +55,7 @@ function workshop(group) {
   function ring(c, p, r, t, yScale = 1) {
     add(new THREE.TorusGeometry(r, t, 6, 32).scale(1, yScale, 1), c, p)
   }
-  return {bulb, box, rod, curve, ring, finish}
+  return {add, bulb, box, rod, curve, ring, finish}
 }
 
 export function theatre(group) {
@@ -266,10 +267,23 @@ export function theatre(group) {
 }
 
 export function sluice(group) {
-  const {bulb, box, rod, curve, ring, finish} = workshop(group)
+  const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
   const sides = [-1, 1]
   const moss = 0x428e32, slime = 0x77dc2e, copper = 0x8d4436, steel = 0x426575
   const slate = 0x303444, shadow = 0x0e1620, hide = 0x405263
+
+  const berry=0xab2659, algae=0x197943, lime=0x8de623
+  // Flat facets catch cool light on Gloxnor's crust. Reuse the opaque workshop batch.
+  const rock=(c,p,w,h,d,angle=0)=>add(new THREE.IcosahedronGeometry(1,0)
+    .scale(w,h,d),c,p,angle)
+  // Taper a thick root into a hanging strand with a luminous meniscus.
+  function drip(x,y,z,length,r) {
+    const end=y-length+r*.65
+    rod(lime,[x,y,z],[x,y-length*.32,z],r,r*.34,7)
+    rod(slime,[x,y-length*.32,z],[x,end,z],r*.34,r*.18,6)
+    rod(acid,[x,end+r*.65,z],[x,end,z],r*.2,r*.48,7)
+    rod(acid,[x,end,z],[x,end-r*.56,z],r*.48,.004,7)
+  }
 
   // The 6 m slot sits above the walk. The shoulders are low enough for the Loop plate.
   for (const s of sides) {
@@ -297,7 +311,7 @@ export function sluice(group) {
   for(let i=-7;i<=7;i++) box(teal,[i*.24,.035,10],.042,.009,16)
   for(let i=0;i<5;i++) for(const s of sides) {
     const z=3+i*3.3
-    rod(0xe2903c,[s*.61,.067,z],[0,.067,z+.45],.063,.065,6)
+    for(const offset of [0,.15]) rod(0xf5982a,[s*.62,.067,z+offset],[0,.067,z+.45+offset],.08,.08,6)
   }
 
   // Pipe ribs tighten from 4.64 m pitch to 1.35 m. Their ends turn into the side mains.
@@ -306,16 +320,37 @@ export function sluice(group) {
     const r=.365-.018*i, y=9.17-i*.72
     const rib = [[-5.83,3.95,z],[-3.28,4.04,z],[-2.38,4.67,z],[-2.06,Math.max(y-1.67,4.85),z],
       [-1.5,y-.52,z],[0,y,z],[1.5,y-.52,z],[2.06,Math.max(y-1.67,4.85),z],[2.38,4.67,z],[3.28,4.04,z],[5.83,3.95,z]]
-    curve(i%2?copper:steel,rib,r)
+    curve(i%3===1?berry:steel,rib,r)
     for (const s of sides) {
       rod(iron,[3.87*s,4.04,z],[4.08*s,4.03,z],r+.076)
       rod(rust,[2.35*s,4.68,z],[2.25*s,4.85,z],r+.066)
       rod(iron,[1.38*s,y-.45,z],[1.16*s,y-.31,z],r+.075)
       rod(copper,[1.27*s,y-.39,z],[1.21*s,y-.35,z],r+.09)
     }
+    // Riveted sleeve and a sagging sheet of green on the far tunnel arches.
+    if(i>=2) {
+      for(const side of sides) {
+        rod(berry,[side*2.75,4.3,z],[side*2.58,4.49,z],r+.061)
+        bulb(gold,[side*2.62,4.37,z-r-.04],.06)
+      }
+      const h=Math.max(4.26,y-.83)
+      curve(moss,[[-1.92,h-.43,z],[ -1.33,h-.59,z],[ -.85,h-.48,z],[-.36,h+.33,z]],.068)
+      drip(-1.08,h-.51,z,.21+.08*(6-i),.105)
+    }
     rod(shadow,[0,y,z],[0,y-.62,z],.052)
     rod(iron,[0,y-.55,z],[0,y-.72,z],.14,.4-i*.023)
     bulb(gilt,[0,y-.711,z],.3-i*.02,.09,.29-i*.02)
+    for(const side of sides) {
+      const x=side*(.22-i*.012)
+      rod(iron,[x,y-.68,z],[x*.78,y-.83,z],.018)
+      rod(iron,[x*.78,y-.83,z],[0,y-.85,z],.018)
+    }
+    if(i>=2 && i<=5) {
+      const side=i%2?1:-1
+      curve(algae,[[side*2.14,y-1.33,z],[side*1.35,y-1.21,z-.14],[side*.58,y-.35,z]],.085)
+      drip(side*1.36,y-1.19,z-.14,.37+.14*(5-i),.114)
+      drip(side*1.04,y-.96,z-.13,.28,.068)
+    }
   })
 
   // West tank. A faceted green core is enclosed by slanted hoops, low guide lamps and valves.
@@ -332,34 +367,56 @@ export function sluice(group) {
   }
   for(let i=0;i<=8;i++) {
     const z=2.25+1.94*i
-    rod(iron,[-2.21,.54,z],[-2.46,1.53,z],.105)
+    rod(rust,[-2.21,.54,z],[-2.46,1.53,z],.105)
     rod(iron,[-2.46,1.53,z],[-5.84,1.53,z],.097)
-    bulb(gold,[-2.37,1.52,z],.055)
+    for(let j=0;j<3;j++) rod(gold,[-2.21-.1*j,.68+.35*j,z],[-2.106-.1*j,.68+.35*j,z],.046,.043,6)
     if (i===8) continue
+    // Green foam curls behind the rim. Cage lamps face out of the tank skin.
+    curve(slime,[[-2.195,.78,z],[-2.19,1.12,z+.55],[-2.2,.91,z+1.42],[-2.19,1.03,z+1.94]],.046)
+    for(let j=0;j<3;j++) {
+      const t=z+.56+j*.51
+      rod(gold,[-2.17,.61,t],[-2.093,.61,t],.046,.041,6)
+      box(j===1?berry:rust,[-2.093,.33,t],.02,.42,.39)
+    }
     bulb(copper,[-2.24,.34,z+.9],.129,.26,.44)
-    bulb(gilt,[-2.17,.34,z+.9],.067,.151,.321)
-    for (const dz of [.82,.98]) box(iron,[-2.127,.34,z+dz],.047,.37,.033)
+    bulb(gilt,[-2.09,.34,z+.9],.042,.151,.321)
+    for (const dz of [.82,.98]) box(iron,[-2.055,.34,z+dz],.047,.37,.033)
     rod(copper,[-2.73,.47,z+.22],[-2.15,.47,z+.22],.43)
     rod(iron,[-2.19,.47,z+.22],[-2.115,.47,z+.22],.31)
   }
 
-  // A cut pipe and a sealed high return across the aisle. Three falling beads freeze the cue.
+  // A cut pipe and a sealed high return across the aisle. The spill drains into the west tank.
   function flange(x,y,z,r) {
     ring(iron,[x,y,z],r,.139)
     ring(rust,[x,y,z-.075],r,.098)
     bulb(shadow,[x,y,z],r,.99*r,.05)
     for(let i=0;i<10;i++) bulb(gold,[x+r*Math.cos(i*pi/5),y+r*Math.sin(i*pi/5),z-.17],.049)
   }
-  curve(rust,[[-2.1,8,10],[.8,7,10],[2.16,6.26,9.2],[2.18,6.18,8]],.67)
-  flange(2.18,6.18,7.99,.67)
-  for(let i=0;i<3;i++) {
-    const x=1.84+i*.32, z=7.58-i*.17
-    curve(i===1?acid:slime,[[x,5.9,7.97],[x,5.63,z],[x,5.28,z-.04],[x,4.45-i*.13,z-.04]],.115)
-    bulb(acid,[x,4.47-i*.13,z-.04],.126,.21,.126)
+  // The mouth clears the silhouette of the hand from the entrance. A raised
+  // funnel keeps all runoff above the carts and away from the black-water trough.
+  curve(berry,[[-2.1,8,10],[.8,7,10],[2.16,6.26,9.2],[2.54,5.12,7.4],[2.54,5.12,5.8]],.61)
+  for(const z of [6.15,6.94]) rod(iron,[2.54,5.12,z],[2.54,5.12,z+.12],.695)
+  flange(2.54,5.12,5.79,.62)
+  ring(copper,[2.54,5.12,5.68],.47,.045)
+  for(let i=-2;i<=2;i++) {
+    const x=2.54+i*.133, edge=Math.abs(i)
+    const fall=[[x,4.96,5.71],[x,4.9,5.15],[x,4.66,4.76],[x-i*.044,4.21,4.56],[x-i*.066,3.78,4.56]]
+    curve([algae,lime,slime,acid,moss][i+2],fall,.117)
+    if(edge===1) curve(acid,fall.map(([a,b,c])=>[a-.045,b+.01,c-.11]),.023)
   }
-  rod(iron,[2.18,3.85,7.42],[2.18,4,7.42],.42,.83)
-  rod(slime,[2.18,4,7.42],[2.18,4.05,7.42],.78)
-  curve(rust,[[2.18,3.9,7.42],[1.91,3.76,8.91],[-1.31,3.76,9.42],[-3.34,3.76,9.42],[-3.64,2.62,9.42]],.21)
+  // A short splash guard and ribbed underside read from below the catch basin.
+  for(const s of sides) {
+    rod(gold,[2.54,3.52,4.78],[2.54+s*.56,3.73,4.78],.04)
+    rod(gold,[2.54,3.52,4.78],[2.54,3.73,4.78+s*.56],.04)
+  }
+  rod(iron,[2.54,3.57,4.78],[2.54,3.76,4.78],.29,.64)
+  rod(rust,[2.54,3.73,4.78],[2.54,3.8,4.78],.67)
+  rod(slime,[2.54,3.8,4.78],[2.54,3.84,4.78],.6)
+  for(let i=0;i<7;i++){
+    const x=2.54+.34*Math.cos(i*1.9), z=4.78+.31*Math.sin(i*1.9)
+    bulb(i%2?acid:lime,[x,3.86,z],.073,.095,.073)
+  }
+  curve(copper,[[2.54,3.65,4.78],[2.3,3.79,7.8],[1.91,3.76,8.91],[-1.31,3.76,9.42],[-3.34,3.76,9.42],[-3.64,2.62,9.42]],.18)
   rod(slime,[-3.64,2.66,9.42],[-3.64,1.29,9.42],.164)
   for(let i=0;i<3;i++) {
     const z=11.5+i*2.4
@@ -395,6 +452,28 @@ export function sluice(group) {
     curve(slime,[[x,2.85,6.41],[x+.09,2.6,6.28],[x+.07,2.22-i*.29,6.28]],.058)
     bulb(acid,[x+.07,2.17-i*.29,6.28],.078,.145,.067)
   }
+  // Broken basalt brow, cheek ridges and a channel through the crown.
+  for(const s of sides) {
+    rock(hide,[-3.34+s*.52,4.12,6.4],.64,.32,.41,s*.49)
+    rock(slate,[-3.34+s*.86,3.35,6.53],.39,.51,.38,-s*.32)
+    rock(steel,[-3.34+s*.75,3.54,6.32],.27,.11,.22,s*.65)
+    rock(hide,[-3.34+s*.29,2.91,6.33],.48,.27,.26,s*.22)
+    for(let i=0;i<3;i++) {
+      rock(i%2?hide:steel,[-3.37+s*(.14+.29*i),4.46-i*.06,6.86],.34,.43,.45,s*.3)
+    }
+  }
+  curve(slime,[[-3.13,4.77,7.86],[-3.36,4.7,6.94],[-3.26,4.42,6.34],[-3.32,3.98,6.28]],.074)
+  drip(-3.32,4.04,6.27,.31,.064)
+  curve(lime,[[-2.51,4.24,6.61],[-2.48,3.81,6.33],[-2.56,3.42,6.21]],.12)
+  drip(-2.56,3.45,6.21,.97,.121)
+  drip(-3.06,2.9,6.12,.75,.095)
+  curve(berry,[[-5.72,2.03,5.9],[-5.07,2.09,5.26],[-4.14,2.61,5.85],[-4.12,2.8,6.72]],.15)
+  // Planes on the braced forearm break up the smooth cylinders at cart height.
+  for(let i=0;i<4;i++){
+    rock(i%2?slate:hide,[-3.22-.22*i,2.12+i*.26,5.49+i*.33],.51,.46,.55,-.4)
+  }
+  curve(algae,[[-4.22,3.51,6.8],[-3.84,2.99,6.05],[-3.6,2.59,5.5],[-3.64,2.28,4.96]],.14)
+  drip(-3.64,2.36,4.96,.88,.1)
   // The hand nearest the rail carries the runoff into the tank.
   rod(slate,[-4.29,3.46,7.48],[-3.48,1.83,5.32],.93,.52)
   bulb(hide,[-3.43,1.9,5.47],.72,.48,.58)
@@ -415,17 +494,22 @@ export function sluice(group) {
   bulb(hide,H(.2,5.2,4.9),.85,.35,.7)
   for(let i=0;i<4;i++) {
     const x=-.72+.62*i, spread=(i-1.5)*.16
-    const knuckle=H(x,4.72+.05*Math.abs(i-1.5),3.92), mid=H(x+spread,4.45,3.18), tip=H(x+spread*1.4,3.88,2.86)
+    const knuckle=H(x,4.72+.05*Math.abs(i-1.5),3.92), mid=H(x+spread,4.54,3.55+.13*i), tip=H(x+spread*1.4,4.05+.12*(i%2),3.18+.13*i)
     rod(hide,H(x*.6+.08,4.85,4.6),knuckle,.31,.27)
     bulb(slate,knuckle,.31)
     rod(slate,knuckle,mid,.27,.23)
     bulb(slate,mid,.24)
-    rod(slate,mid,tip,.22,.15)
-    rod(0xe3c756,tip,[tip[0],3.5,tip[2]+.2],.15,.01)
-    curve(i%2?slime:moss,[H(x,4.98,3.98),H(x+spread,4.7,3.2),H(x+spread*1.3,4.1,2.88)],.07)
-    if(i===1 || i===2) {
-      bulb(slime,[tip[0]+.05,3.64,tip[2]-.04],.08,.13,.08)
-      bulb(acid,[tip[0]+.02,4.15,tip[2]-.12],.06,.12,.06)
+    rod(slate,mid,tip,.25,.205,7)
+    rock(hide,mid,.31,.29,.32,spread)
+    rock(slate,tip,.246,.236,.26,spread)
+    const [tx,ty,tz]=tip
+    rock(steel,[tx,ty+.07,tz-.18],.165,.17,.087)
+    curve(i%2?slime:algae,[H(x,4.98,3.98),[mid[0]-.13,mid[1]+.15,mid[2]],[tx-.16,ty+.15,tz-.07],[tx-.13,ty-.09,tz-.18]],.069)
+    curve(lime,[[tx-.13,ty-.09,tz-.18],[tx,ty-.18,tz-.145],[tx+.14,ty-.1,tz-.14]],.05)
+    drip(tx,ty-.16,tz-.145,ty-3.62-i*.032,.096)
+    if(i<3){
+      const next=tx+.844
+      curve(algae,[[tx+.12,ty+.03,tz],[tx+.42,3.92+.07*i,tz+.04],[next-.13,4.07,tz+.12]],.055)
     }
   }
   // Thumb hooks low on the wet side so the hand reads as gripping, not floating.
@@ -456,8 +540,13 @@ export function sluice(group) {
   ring(rust,[0,8.0,18.0],1.7,.24)
   bulb(shadow,[0,8.0,18.02],1.6,1.6,.06)
   for(let i=0;i<12;i++) bulb(gold,[1.7*Math.cos(i*pi/6),8+1.7*Math.sin(i*pi/6),17.86],.07)
-  const arch=[]
-  for(let i=0;i<=12;i++){const a=i*pi/12; arch.push([-2.65*Math.cos(a),Math.max(.05,4.95*Math.sin(a)),18.05])}
+  // Straight jambs keep the barrel clear of the four-metre cart envelope.
+  const arch=[[-2.65,.05,18.05],[-2.65,2.5,18.05]]
+  for(let i=0;i<=8;i++){
+    const a=i*pi/8
+    arch.push([-2.65*Math.cos(a),3.55+1.4*Math.sin(a),18.05])
+  }
+  arch.push([2.65,2.5,18.05],[2.65,.05,18.05])
   curve(iron,arch,.3)
   curve(rust,arch.map(([x,y,z])=>[x*.93,y*.95,z-.2]),.12)
   for(let i=1;i<12;i++) bulb(gold,[arch[i][0]*.97,arch[i][1]*.97,17.78],.075)
