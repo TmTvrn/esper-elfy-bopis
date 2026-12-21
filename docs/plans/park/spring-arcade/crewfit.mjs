@@ -10,6 +10,7 @@
 // (sun disc, seed lanterns) so the one soft form in each room tells you where to look first.
 import * as T from 'three'
 import {V,ctx,cos,sin,plant} from './model.mjs'
+import bathBrigade from '../../../../art-source/shelf-atlas/display-lab/prints/logos/bath-brigade.webp?url&inline'
 
 const INK='#231d40', IVORY='#fff2cd', BRASS='#f8cc73', STEEL='#e8eef2', GLASS='#d2f2fb'
 const SUN='#ff964d', BUTTER='#ffd9a0', RUST='#c2552b', BLUE='#365876', MIST='#b5cfd2'
@@ -222,51 +223,502 @@ export default function build(){
      bx(-69.03,-69.0,Y+.9,Y+1.2,z+.15,z+.22,STEEL)
   }
   sign('Drying',-69.04,Y+2.55,25.4,2.2,.4,INDIGOD,PI/2,SIG)
+  // All measurements below use the finished floor as datum. Bake the light on the
+  // enamel, cloth and translucent leaves into one double-sided mesh. The numbers
+  // and their tactile marks share a single small atlas for all six locker banks.
+  const pos=[],rgb=[],idx=[],colours=new Map(),numbers=[],uv=[]
+  function vertex([x,y,z],c){
+    let colour=colours.get(c)
+    if(!colour){colour=new T.Color(c);colours.set(c,colour)}
+    rgb.push(colour.r,colour.g,colour.b)
+    return pos.push(x,Y+y,-z)/3-1
+  }
+  function facet(points,...c){
+    const ids=points.map((p,i)=>vertex(p,c[i]||c[0]))
+    for(let i=2;i<ids.length;i++)idx.push(ids[0],ids[i-1],ids[i])
+  }
+  const panel=(x,y,z,w,h,a,b=a)=>facet([[x,y-h/2,z-w/2],[x,y-h/2,z+w/2],[x,y+h/2,z+w/2],[x,y+h/2,z-w/2]],a,a,b,b)
+  // A folded strip along a path, or a pipe with a square section for stamps and piping.
+  function line(path,r,c,axis=[1,0,0],depth=1){
+    let prev
+    for(const [i,p] of path.entries()){
+      const v=new T.Vector3(...p),dir=new T.Vector3(...path[Math.min(path.length-1,i+1)]).sub(new T.Vector3(...path[Math.max(0,i-1)])).normalize()
+      const n=new T.Vector3(...axis)
+      if(Math.abs(n.dot(dir))>.95)n.set(0,0,1)
+      const side=n.cross(dir).normalize(),up=dir.clone().cross(side)
+      const next=[side,up.multiplyScalar(depth),side.clone().negate(),up.clone().negate()].map(w=>v.clone().addScaledVector(w,r).toArray())
+      if(prev)for(let j=0;j<4;j++){
+        const t=(j+1)%4
+        facet([prev[j],prev[t],next[t],next[j]],Array.isArray(c)?c[j]:c)
+      }
+      prev=next
+    }
+  }
+  const bronze=['#ffe694','#ec9931','#b96830','#ffb740']
+  // Spun facets. Horizontal sections may shift vertically and laterally between rings.
+  function spin(x,z,rings,n=8){
+    let last
+    for(const [y,rx,rz,c,dx=0,dz=0] of rings){
+      const ring=row(n,j=>{
+        const a=j*2*PI/n,h=.12*(1+sin(a-.62))
+        return vertex([x+dx+rx*cos(a),y,z+dz+rz*sin(a)],mixc(c,INK,h))
+      })
+      if(last)for(let j=0;j<n;j++){
+        const k=(j+1)%n
+        if(rx&&rz)idx.push(last[j],ring[j],ring[k])
+        if(last.full)idx.push(last[j],ring[k],last[k])
+      }
+      last=ring;last.full=!!(rx&&rz)
+    }
+  }
+  function jewel(x,y,z,rx,ry,rz,c,glint=IVORY,n=7){
+    spin(x,z,[[y-ry,0,0,mixc(c,INK,.48)],[y-.21*ry,rx,rz,c],[y+.62*ry,.78*rx,.78*rz,mixc(c,glint,.27)],[y+ry,0,0,glint]],n)
+  }
+  function bloom(x,y,z,size,a,b){
+    for(const s of [-1,1,0]){
+      const h=size*(s?.66:1),w=.29*size
+      const mid=[x+.004,y+h*.5,z+s*h*.4],tip=[x,y+h,z+s*h*.82]
+      for(const k of [-1,1])facet([[x,y,z],[x,y+h*(.48-.22*k*s),mid[2]+w*k],tip,mid],a,b,b,a)
+    }
+  }
+  const atlas=document.createElement('canvas')
+  atlas.width=1024;atlas.height=512
+  const marks=atlas.getContext('2d')
+  marks.textAlign='center';marks.font='900 28px sans-serif'
+  function ID(id,x,y,z,w){
+    const u=(id-1)%16*64,v=Math.floor((id-1)/16)*39,h=w*39/64
+    const str=String(id).padStart(3,'0')
+    marks.fillStyle='#281633';marks.fillText(str,u+33,v+26)
+    marks.fillStyle='#ffe6a4';marks.fillText(str,u+32,v+24)
+    for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+      // Two-by-two numeric Braille cells.
+      if([14,1,5,3,11,9,7,15,13,6][+str[j]]&(1<<i))marks.fillRect(u+15+j*13+i%2*5,v+28+Math.floor(i/2)*5,3,3)
+    }
+    for(const j of [0,1,2,0,2,3]){
+      const a=[0,1,1,0][j],b=[0,0,1,1][j]
+      numbers.push(x,Y+y+(.5-b)*h,-z+(.5-a)*w)
+      uv.push((u+64*a)/1024,1-(v+39*b)/512)
+    }
+  }
+  const cx=-57.5
+  // Recess of the two adjoining compartments. Keep the opaque shell behind the
+  // shutter. Both bins keep separate number plates, sills and locks.
+  function workKit(x,z,y,t){
+    panel(x+.742,y,z,.615,.99,'#381e37','#ffac48')
+    for(const s of [-1,1]){
+      facet([[x+.742,y-.47,z+s*.26],[x+.742,y+.47,z+s*.26],[x+.777,y+.49,z+s*.304],[x+.777,y-.49,z+s*.304]],'#713931','#ffe49a','#ac622c','#542537')
+      box(x+.762,Y+y,z+s*.303,.033,.988,.025,TEALD)
+    }
+    for(let j=0;j<(t?4:2);j++){
+      const b=y+.47-.032*j
+      panel(x+.777,b,z,.57,.031,'#185463','#48d5b8')
+    }
+    box(x+.76,Y+y-.468,z,.049,.035,.6,BRASS)
+    panel(x+.777,y+(t?.349:.412),z,.55,.019,'#ff9141','#fffac3')
+    ID(t?66:65,x+.779,y+.442,z,.137)
+    if(t){
+      const base=y+.113
+      // Helmet with an amber visor and a two-pronged crest.
+      box(x+.764,Y+base,z,.046,.018,.54,BRASS)
+      spin(x+.756,z,[[base+.01,.012,.18,'#692148'],[base+.07,.015,.172,'#ffd480'],[base+.163,.014,.123,IVORY],[base+.205,0,0,WHITE]])
+      panel(x+.772,base+.04,z,.3,.046,INK,'#3c5683')
+      for(const s of [-1,1])facet([[x+.774,base+.072,z],[x+.774,base+.175,z+s*.067],[x+.774,base+.199,z+s*.048]],TEALD,AQUA2,AMBER)
+      panel(x+.756,y+.044,z,.53,.021,RUST,BRASS)
+      spin(x+.753,z,[[y-.444,.011,.167,INDIGOD],[y-.403,.013,.165,SUN],[y-.382,.012,.162,INDIGO],[y-.054,.012,.134,'#393270'],[y+.004,.01,.045,'#8586bd']])
+      for(const s of [-1,1])for(let j=0;j<2;j++){
+        const side=s*(.205-j*.096),cuff=y-.33-j*.086
+        spin(x+.765,z,[[cuff,.008,.049,INK,0,side],[cuff+.014,.009,.05,SUN,0,side],[cuff+.04,.009,.048,AMBER,0,side],[y-.074-j*.032,.008,.055,'#363575',0,side*.85],[y-.025,.004,.026,'#9495cc',0,side*.65]],6)
+      }
+      bloom(x+.778,y-.18,z,.065,BRASS,SUN)
+    }else{
+      for(let j=-6;j<=6;j++)panel(x+.774,y-.43,z+.04*j,.019,.036,INK,BLUE)
+      for(let j=0;j<4;j++){
+        const u=z-.174+j*.116
+        spin(x+.756,u,[[y-.411,.012,.055,INK],[y-.38,.015,.056,BRASS],[y-.345,.014,.054,SUN],[y-.319,.011,.038,RUST,0,.014],[y-.218,.012,.04,SUN,0,.014],[y-.207,.014,.045,AMBER,0,.014],[y-.19,.01,.037,INK,0,.014]],7)
+        panel(x+.772,y-.27,u+.015,.055,.011,IVORY)
+      }
+      for(let j=0;j<3;j++){
+        panel(x+.758,y-.108+j*.084,z,.45,.081,'#9a4c49','#ffdf99')
+        panel(x+.762,y-.108+j*.084,z-.117,.05,.081,TEALD,AQUA)
+      }
+      box(x+.754,Y+y-.169,z,.044,.022,.52,SUN)
+      for(const s of [-1,1])line([[x+.762,y+.33,z+s*.105],[x+.76,y+.16,z+s*.105],[x+.76,y+.128,z+s*.135]],.012,bronze)
+    }
+  }
   for(const [k,x] of XB.entries()){
-     const kind=KIND[k], [a,b,dk]=ZON[kind], fx=x+.72+.035
-     const n=kind==='bulky'?7:kind==='std'?14:22, tiers=kind==='bulky'?1:kind==='std'?2:3
-     const pitch=8.8/n, th=(2.0)/tiers
+     const kind=KIND[k], [a,b,dk]=ZON[kind], fx=x+.755
+     const bulky=kind==='bulky',small=kind==='compact',n=bulky?7:small?22:14,tiers=bulky?1:small?3:2
+     const pitch=8.8/n,th=2/tiers
+     // A single shadow reveal closes every sliver between the doors of each row.
+     bx(x+.736,x+.741,Y+.06,Y+2.105,21,29.8,'#192745')
      for(let i=0;i<n;i++){
-        const z=21+pitch*(i+.5)
+        const z=21+pitch*(i+.5),hero=k===3
         for(let t=0;t<tiers;t++){
-           const y=Y+.06+th*(t+.5)
-           box(fx,y,z,.04,th-.03,pitch-.04,(i+t)%2?b:a)
-           box(fx+.03,y+(kind==='bulky'?0:th*.05),z+pitch*.32,.03,kind==='bulky'?.36:.12,.04,kind==='compact'?INK:IVORY)
+           const y=.06+th*(t+.5),id=[1,8,15,43,71,137][k]+i*tiers+t
+           if(hero&&i===11){workKit(x,z,y,t);continue}
+           const shade=(i+t)%2,low=bulky?'#2a214e':small?'#467399':shade?'#074756':'#125058'
+           const top=bulky?'#9395dc':small?shade?'#b5dff7':'#dfebff':shade?'#41c89b':'#47b4c8'
+           const w=pitch-.021,h=th-.019
+           panel(fx,y,z,w,h,low,top)
+           panel(fx+.002,y+h/2-.006,z,w,.011,top,IVORY)
+           if(!small){
+             const grain=shade?'#075156':'#164366',glow=shade?'#b0ef7c':'#70dfec'
+             const edge=(v,d)=>[fx+.003,y+h*v,z+d*w]
+             if(!bulky){
+               for(const s of [-1,1]){
+                 const mid=[fx+.012,y-.063,z]
+                 const outline=[edge(-.49,s*.18),edge(-.36,s*.394),edge(-.073,s*.48),edge(.267,s*.438),edge(.43,s*.274),edge(.49,-s*.07)]
+                 const shades=[glow,shade?'#45b96a':'#248b9b',grain,grain,top,glow]
+                 for(let j=0;j<5;j++)facet([mid,outline[j],outline[j+1]],grain,shades[j],shades[j+1])
+                 facet([edge(-.49,s*.18),edge(-.49,-s*.18),mid],low,low,grain)
+                 facet([edge(.49,-s*.07),edge(.49,s*.07),mid],glow,glow,grain)
+                 if(hero)for(let j=0;j<5;j++){
+                   const p=outline[j],q=outline[j+1]
+                   facet([p,q,[q[0]+.001,q[1],q[2]-.005*s],[p[0]+.001,p[1],p[2]-.005*s]],'#cdeb89')
+                 }
+               }
+             }else{
+               panel(fx+.002,y-.73,z,.97,.336,INDIGOD,INDIGO2)
+               for(let j=0;j<3;j++)panel(fx+.002,y+.46+j*.058,z,.66,.043,INK,'#444275')
+             }
+             bloom(fx+.008,y+h*.282,z,bulky?.243:.143,BRASS,'#b27e28')
+             bloom(fx+.014,y+h*.294,z,bulky?.2:.115,INK,'#573647')
+             if(hero)for(const sy of [-1,1])panel(fx+.011,y+sy*.364,z-w*.477,.023,.115,PLUMD,BUTTER)
+           }
+           const pull=z+w*(i%2?-.255:.255),lockY=y-(small?.085:.098),width=small?.063:.083
+           panel(fx+.014,lockY-.009,pull,width+.022,.204,low,INK)
+           panel(fx+.015,lockY,pull,width,.177,'#92573d',GOLD)
+           panel(fx+.016,lockY,pull,width*.56,.145,'#713e37',INK)
+           if(small||hero||bulky)box(fx+.026,Y+lockY,pull+width*.39,.017,.133,.016,BRASS,true)
+           if(id%5===1||id%9===0)panel(fx+.015,y+.024,z+w*.415,.031,.115,'#b82954','#ff7971')
+           ID(id,fx+.015,y+(small?.115:bulky?.216:.143),z,small?.147:bulky?.302:.213)
+           if(hero&&t===1&&[5,9,12,13].includes(i)){
+             const s=i%2?1:-1,u=z+s*.098
+             jewel(fx+.021,y+.007,u,.008,.055,.057,i===12?'#acdb5e':'#ff8853')
+             for(const d of [-1,1])jewel(fx+.03,y+.01,u+d*.019,.003,.012,.008,INK,WHITE,5)
+             bloom(fx+.022,y+.051,u,.04,BRASS,GREEN)
+             if(i===12){
+               // Sunset postcard, linen bandage and its little repair stitches.
+               panel(fx+.015,y-.153,u,.213,.142,RUST,IVORY)
+               panel(fx+.017,y-.153,u,.193,.123,SUN,PLUM2)
+               jewel(fx+.021,y-.142,u+.043,.003,.031,.032,GOLD)
+               for(let j=0;j<3;j++)facet([[fx+.024,y-.211,u-.096+j*.048],[fx+.024,y-.115-j*.022,u-.048+j*.048],[fx+.024,y-.211,u+j*.048]],PLUMD,INDIGO,PLUMD)
+               panel(fx+.016,y-.297,u,.16,.08,'#694661',TEAL)
+               for(let j=0;j<8;j++)panel(fx+.018,y-.338,u-.071+.02*j,.009,.025,RUST,BRASS)
+               bloom(fx+.023,y-.316,u,.046,AMBER,RED)
+             }
+           }
         }
-        if(kind==='bulky'){
-           box(fx+.012,Y+.3,z,.04,.38,pitch-.1,dk)
-           for(let j=0;j<4;j++)box(fx+.012,Y+1.78+.07*j,z,.045,.025,pitch*.55,INK)
+        if(i%(small?3:bulky?1:2)===0){
+          panel(fx+.013,2.078,z,pitch*.8,.04,'#e58839','#ffe799')
+          jewel(fx+.024,2.076,z,.043,.068,.066,AMBER,IVORY,6)
+          bloom(fx+.066,2.034,z,.082,IVORY,'#ff9265')
         }
-        if(kind==='std'&&i%3===0)bx(fx-.01,fx+.04,Y+1.04,Y+1.08,z-pitch*.3,z+pitch*.3,dk)
-        if(kind==='compact'&&i%2===0)dot(fx+.025,Y+.06+th*2.5-.12,z,.018,SUN,true)
      }
      bx(x-.03,x+.76,Y+2.1,Y+2.16,20.97,29.83,dk)
      bx(x-.03,x+.78,Y,Y+.07,20.97,29.83,INK)
-     // back panel painted in the colour of the aisle it faces, with a hook rail and a few bags
+     panel(x+.782,.049,25.4,8.82,.027,'#b7693c','#ffd379')
      const back=k>0?ZON[KIND[k-1]][0]:INDIGO
      bx(x-.05,x-.012,Y+.05,Y+2.06,21,29.8,back)
+     panel(x-.051,.931,25.4,8.8,1.385,'#214158',k===4?'#349b8e':back)
      beam([x-.07,Y+1.62,21.2],[x-.07,Y+1.62,29.6],.025,STEEL)
-     for(let i=0;i<19;i++)bx(x-.12,x-.06,Y+1.57,Y+1.62,21.3+i*.44,21.34+i*.44,AMBER)
-     for(let i=0;i<5;i++){
-        const z=21.6+rnd(k*9+i)*7.6
-        // each bag hangs from a hook on its own strap
-        beam([x-.1,Y+1.6,z],[x-.15,Y+1.43,z],.012,INK);put('round',x-.15,Y+1.28,z,.08,.17,.07,JEWEL[(i+k)%7])
+     for(let i=0;i<19;i++){
+       const z=21.32+i*.44
+       bx(x-.12,x-.06,Y+1.57,Y+1.62,z-.02,z+.02,AMBER)
+       if(k===4)box(x-.126,Y+1.609,z,.023,.062,.04,BRASS,true)
      }
-     // shoe tray under the bench side
+     if(k!==4)for(let i=0;i<5;i++){
+       const z=21.32+(i*4+k%3)*.44,c=JEWEL[(i+k)%7]
+       line([[x-.09,1.411,z-.053],[x-.1,1.615,z],[x-.09,1.411,z+.053]],.012,INK)
+       spin(x-.14,z,[[.99,.042,.092,INK],[1.042,.075,.139,c],[1.35,.07,.124,c],[1.428,.04,.08,BUTTER],[1.44,0,0,c]],6)
+       panel(x-.216,1.15,z,.126,.058,PLUMD,AMBER)
+     }
      bx(x-.22,x-.05,Y+.08,Y+.12,21.2,29.6,'#46506e')
   }
-  // benches in the aisles, two runs with a 1.4 m turning gap at the middle, accessible height
-  for(const k of [0,1,2,3,4]){
-     const [a,b,dk]=ZON[KIND[k]], cx=XB[k]+.72+1.28
-     for(const [z0,z1] of [[21.5,25.0],[26.4,29.2]]){
-        bx(cx-.23,cx+.23,Y+.43,Y+.5,z0,z1,b)
-        bx(cx-.2,cx+.2,Y+.12,Y+.14,z0+.1,z1-.1,dk)
-        for(const z of [z0+.2,z1-.2])bx(cx-.2,cx+.2,Y,Y+.43,z-.04,z+.04,dk)
-     }
-     // walking lane stripe
-     rect([cx+.35,20.4],[cx+.65,30.2],Y,a)
-     bx(cx+.35,cx+.65,Y+.012,Y+.02,20.4,20.46,dk)
+  // The aisle rail. The nearest hooks have kit hung on them, rather than centred
+  // on the bench, so all the gear stays inside the existing shoe-tray profile.
+  {
+    const x=-56.4,hook=i=>21.32+.44*i
+    const loop=(z,w,y,c=bronze)=>line([[x-.139,y,z+w],[x-.121,1.584,z+.034],[x-.101,1.611,z],[x-.121,1.584,z-.034],[x-.139,y,z-w]],.014,c)
+    const shadow=(z,w,y,h)=>facet(row(10,i=>[x-.053,y+h*cos(i*PI/5),z+w*sin(i*PI/5)]),'#19505c')
+    const z=hook(18),u=hook(17)
+    shadow(z,.194,1.198,.289);shadow(u,.221,1.116,.342)
+    // Open raspberry wash capsule. Lid, hinge, rolled lip and three combs.
+    loop(z,.024,1.426,INK)
+    const rose='#ff3f73',wine='#810939'
+    spin(x-.146,z,[[.944,0,0,PLUMD],[.97,.061,.106,wine],[1.077,.081,.179,'#b10d4e'],[1.222,.074,.174,rose],[1.256,.066,.159,'#ff96a7'],[1.239,.059,.15,'#ac103f'],[1.211,0,0,wine]],12)
+    line([[x-.102,1.25,z-.139],[x-.102,1.25,z+.139]],.017,bronze)
+    // Concave underside faces the open rim.
+    spin(x-.1,z,[[1.254,.025,.142,wine],[1.32,.045,.174,'#bd1752'],[1.402,.047,.125,rose],[1.453,0,0,'#ff9579']],10)
+    jewel(x-.141,1.342,z,.012,.076,.135,'#8f1443',rose)
+    jewel(x-.14,1.427,z,.012,.017,.024,AMBER)
+    for(const [i,c] of [AQUA,'#ffac41','#ffeca6'].entries()){
+      const a=z+.011-i*.052,y=1.368+.02*sin(i*PI/2)
+      line([[x-.179,1.231,a+.024],[x-.177,y,a],[x-.177,y+.014,a-.02],[x-.177,y+.003,a-.037],[x-.177,y-.01,a-.022]],.008,c)
+      for(let j=0;j<5;j++)line([[x-.178,y-.026-j*.013,a+.005+j*.002],[x-.178,y-.03-j*.013,a-.026+j*.002]],.003,c)
+    }
+    for(const [i,c] of ['#7eade8','#ffbb79','#c686fc'].entries()){
+      const p=z+.109-i*.044
+      jewel(x-.156,1.251+i*.009,p,.044,.043,.044,c)
+      jewel(x-.192,1.272+i*.009,p+.009,.008,.01,.011,WHITE)
+    }
+    // Use the supplied wordmark only on the physical name patch. Vite embeds
+    // the source in the offline build. Downsample on decode for a tiny GPU map.
+    const patch=document.createElement('canvas')
+    patch.width=256;patch.height=84
+    const tex=new T.CanvasTexture(patch);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
+    const patchArt=new Image()
+    patchArt.onload=()=>{
+      patch.getContext('2d').drawImage(patchArt,0,0,256,84)
+      tex.needsUpdate=true;globalThis.study?.draw?.()
+    }
+    patchArt.src=bathBrigade
+    const badge=new T.Mesh(new T.PlaneGeometry(.287,.094),new T.MeshBasicMaterial({map:tex,alphaTest:.2,transparent:true}))
+    badge.position.copy(V(x-.234,Y+1.126,z+.007));badge.rotation.y=-PI/2
+    group('crewfit1').add(badge)
+    // Ravine Club. Three strata of sandstone, a stitched arch with a deep inset,
+    // river zip flowing out of it and a matching embroidered river crest.
+    const ochre='#fb7626',olive='#88702b',ox='#90282a'
+    loop(u,.055,1.417,olive)
+    spin(x-.141,u,[[.845,.053,.112,'#422637'],[.881,.079,.168,olive],[.941,.084,.19,'#a3402d'],[1.231,.083,.186,'#d5431a'],[1.346,.074,.153,ochre],[1.405,.049,.086,'#ffb037'],[1.424,0,0,AMBER]],10)
+    for(const s of [-1,1]){
+      const h=u+s*.165
+      line([[x-.133,1.34,h-s*.054],[x-.102,1.322,h],[x-.093,1.162,h+.028*s],[x-.084,.937,h],[x-.142,.89,h-s*.026]],.024,olive)
+      jewel(x-.153,1.054,h,.061,.119,.052,olive)
+      line([[x-.114,1.195,h+.029*s],[x-.18,1.195,h+.034*s],[x-.208,1.193,h-.058*s]],.015,bronze)
+      box(x-.147,Y+1.192,h+.035*s,.036,.063,.025,INK)
+      box(x-.147,Y+1.192,h+.05*s,.022,.041,.007,AMBER,true)
+    }
+    const stitch=(a,r,c,dx=.226)=>line(a.map(([v,h])=>[x-dx,h,u+v]),r,c)
+    stitch([[.143,1.144],[.131,1.26],[.089,1.34],[.043,1.371],[-.056,1.376],[-.129,1.3],[-.143,1.245]],.014,bronze,.207)
+    for(const [i,c] of [ox,'#c63d21',ochre].entries()){
+      const h=1.008+.081*i
+      stitch([[.132,h-.022],[.085,h+.026],[.034,h+.041],[-.058,h+.004],[-.105,h+.022],[-.138,h-.002]],.033,c,.212)
+      stitch([[.132,h-.009],[.085,h+.046],[.034,h+.061],[-.058,h+.024],[-.105,h+.042],[-.138,h+.018]],.005,AMBER,.241)
+    }
+    jewel(x-.217,1.27,u+.057,.015,.051,.05,'#522033',ox)
+    stitch([[.118,1.217],[.114,1.281],[.092,1.321],[.054,1.333],[.022,1.319],[.004,1.28],[.003,1.235]],.016,bronze,.228)
+    const river=[[.066,1.259],[.05,1.239],[-.007,1.216],[-.016,1.189],[.032,1.141],[.012,1.113],[-.095,1.078],[-.136,1.039]]
+    stitch(river,.021,'#082657',.245);stitch(river,.013,'#00beed',.254)
+    stitch(river,.003,SKY,.267)
+    stitch([[-.133,1.043],[-.138,1.007],[-.121,.99]],.009,bronze,.25)
+    jewel(x-.221,.954,u,.021,.056,.131,ox,RED)
+    stitch([[.035,.984],[-.006,.971],[.023,.954],[.041,.948],[.005,.93]],.013,AMBER,.243)
+    stitch([[.035,.984],[-.006,.971],[.023,.954],[.041,.948],[.005,.93]],.007,AQUAD,.251)
+    // Trioptic goggles, forked storm cape and towel through a brass ring.
+    const g=hook(16)
+    loop(g,.057,1.359,INK)
+    shadow(g,.166,1.27,.143)
+    for(const s of [-1,0,1]){
+      const h=1.249+.084*Math.abs(s),p=g+.087*s
+      jewel(x-.13,h,p,.069,.087,.085,INK)
+      jewel(x-.193,h,p,.021,.073,.075,AMBER)
+      jewel(x-.209,h,p,.016,.056,.056,'#2732a5',SIG)
+      jewel(x-.226,h+.025,p+.019,.003,.014,.015,WHITE)
+    }
+    for(const [i,a] of [[15,false],[14,true],[10,true],[6,false],[1,false]]){
+      const p=hook(i),h=a?.851:.58
+      shadow(p,.173,1.048,a?.302:.506)
+      line(row(13,j=>[x-.113,1.514+.088*cos(j*PI/6),p+.083*sin(j*PI/6)]),.013,bronze)
+      for(let j=0;j<6;j++){
+        const edge=(l,r)=>{
+           const bot=h+(a?.027*sin(l):.212*(1-Math.abs(l-3)/3)),spread=.065+.113*r
+           return [x-.142-(l%2)*.041,1.477*(1-r)+bot*r,p+(l-3)*spread/3]
+        }
+        const c=a?IVORY:INDIGO2
+        for(const [v,w,t] of [[0,.68,c],[.68,.77,a?SUN:PLUM],[.77,.85,c],[.85,.935,a?TEAL:INDIGO],[.935,.98,c],[.98,1,BRASS]]){
+          const d=mixc(t,INK,.46)
+          facet([edge(j,v),edge(j+1,v),edge(j+1,w),edge(j,w)],...((j%2)?[t,d,d,t]:[d,t,t,d]))
+        }
+      }
+    }
+    for(const [j,c] of [SUN,TEAL,RED].entries()){
+       const p=hook(13)+.079*(j-1),y=1.36-.088*j
+       line([[x-.122,1.605,hook(13)],[x-.122,y,p]],.007,bronze)
+       jewel(x-.124,y,p,.021,.073,.072,c)
+       for(let i=0;i<3;i++)jewel(x-.145,y+.025*sin(i*2.1),p+.025*cos(i*2.1),.003,.009,.009,INK,INK,5)
+    }
+    // Low guard and a family of different-size split sandal lasts.
+    line([[x-.058,.176,21.25],[x-.206,.176,21.25],[x-.206,.176,29.55],[x-.058,.176,29.55]],.018,bronze)
+    panel(x-.054,.236,25.4,8.7,.379,'#234054','#347d76')
+    for(let i=0;i<25;i++)bloom(x-.059,.184,21.43+i*.332,.16,'#dd8b66',IVORY)
+    for(const [j,p] of [27.85,27.42,27.18,26.94].entries()){
+      const s=j?.53:1
+      spin(x-.142,p,[[.121,.072*s,.19*s,INK],[.121+.045*s,.077*s,.2*s,SUN],[.121+.069*s,.072*s,.193*s,IVORY],[.121+.119*s,.057*s,.178*s,TEAL],[.121+.157*s,.037*s,.113*s,TEALD],[.121+.166*s,0,0,INK]],10)
+      line([[x-.194*s,.121+.093*s,p+.134*s],[x-.151,.121+.201*s,p+.055*s],[x-.117,.121+.197*s,p-.136*s],[x-.184,.121+.082*s,p-.135*s]],s*.019,IVORY)
+    }
   }
+  // Benches retain their 460 mm footprint, half-metre seat and clear 1.4 m break.
+  for(const k of [0,1,2,3,4]){
+     const [a,b,dk]=ZON[KIND[k]], bx0=XB[k]+2
+     for(const [z0,z1] of [[21.5,25.0],[26.4,29.2]]){
+        bx(bx0-.23,bx0+.23,Y+.416,Y+.491,z0,z1,'#ef733d')
+        bx(bx0-.2,bx0+.2,Y+.12,Y+.14,z0+.1,z1-.1,dk)
+        for(let j=0;j<5;j++){
+          const x=bx0-.207+j*.084
+          facet([[x,.5,z0+.029],[x+.08,.5,z0+.029],[x+.08,.5,z1-.029],[x,.5,z1-.029]],'#79cebd','#95e0c8','#c3f7d5','#84dacb')
+        }
+        for(const z of [z0+.2,z1-.2]){
+          bx(bx0-.2,bx0+.2,Y,Y+.43,z-.04,z+.04,dk)
+          bx(bx0-.186,bx0+.186,Y+.12,Y+.31,z-.045,z+.045,INK)
+          box(bx0,Y+.354,z,.31,.02,.099,BRASS,true)
+        }
+        for(const s of [-1,1])panel(bx0+s*.202,.369,(z0+z1)/2,z1-z0-.39,.094,'#884430','#ffda6d')
+        if(k===3){
+          for(const s of [-1,1]){
+            const z=s>0?z1-.542:z0+.534
+            spin(bx0,z,[[.141,.143,.196,INK],[.204,.174,.222,INDIGO],[.324,.141,.189,INDIGOD],[.345,.11,.178,AMBER]])
+            for(const d of [-1,1])panel(bx0+d*.177,.243,z,.069,.175,RUST,SUN)
+          }
+        }
+     }
+     rect([bx0+.35,20.4],[bx0+.65,30.2],Y,a)
+     bx(bx0+.35,bx0+.65,Y+.012,Y+.02,20.4,20.46,dk)
+  }
+  // The dry lane. Tint the terrazzo directly around each plinth and bench,
+  // with small irregular splashes of reflected light between the two gold seams.
+  {
+    const floor=(x,z)=>[x,.009,z],lo=-58.518,hi=-56.67
+    const xs=[lo,lo+.158,-57.94,-57.646,-57.504,-57.015,hi]
+    for(let j=0;j<19;j++){
+      const z=21+j*.46
+      const tile=(i,t)=>{
+        const gap=t>=9&&t<=11
+        return [i===0?'#bd7748':i===1?'#ffdd9d':i<4?'#b3d5d1':gap?'#a3c6be':i===4?'#596075':i===5?'#433856':'#7cae9f','#bad6d4'][i===2&&t%2?1:0]
+      }
+      for(let i=0;i<6;i++)facet([floor(xs[i],z),floor(xs[i+1],z),floor(xs[i+1],z+.46),floor(xs[i],z+.46)],tile(i,j),tile(i+1,j),tile(i+1,j+1),tile(i,j+1))
+      for(const s of [0,1]){
+        const at=(t,r)=>[lo+.125+s*.765+.03*sin(1.02*t)+r,.012,21+.46*t]
+        for(const [l,h,c] of [[0,.049,TEALD],[.049,.062,BRASS]])facet([at(j,l),at(j,h),at(j+1,h),at(j+1,l)],c)
+      }
+      for(let i=0;i<14;i++){
+        const x=lo+.214+rnd(j*33+i)*.57,p=z+.43*rnd(j*17+i+52),r=.005+.009*rnd(j*64+i)
+        facet([[x,.011,p-r],[x+r,.011,p],[x,.011,p+r]],i%3?'#95babb':'#fff8cb')
+      }
+      const x=lo+.33+.2*sin(j*1.63),c=j%2?'#ffedbb':'#95ffef'
+      for(let i=0;i<8;i++){
+        const p=t=>[x+.117*sin(t*PI/4),.011,z+.19+.172*cos(t*PI/4)+.05*sin(t*PI/4)]
+        facet([[x,.011,z+.19],p(i),p(i+1)],c,'#bad6d4','#bad6d4')
+      }
+    }
+  }
+  // One four-handed attendant with a folded towel stack, entirely to the dry
+  // side of the bench and clear of the turning gap.
+  {
+    const x=-56.832,z=24.57,skin='#a49bea',navy='#363676',lime='#d7f641'
+    for(let j=0;j<3;j++){
+      const y=.534+j*.067
+      box(-57.299,Y+y,24.748,.33,.063,.37,IVORY)
+      for(let i=0;i<3;i++)box(-57.244-.037*i,Y+y,24.748,.024,.066,.378,[SUN,TEAL,SUN][i])
+    }
+    for(const s of [-1,1]){
+      const p=z+s*.102
+      jewel(x-.027,.081,p,.163,.079,.082,SUN)
+      spin(x,p,[[.116,.091,.079,RUST],[.147,.1,.082,SUN],[.18,.083,.077,navy],[.38,.092,.085,INDIGO],[.57,.116,.084,INDIGOD]],7)
+    }
+    spin(x,z,[[.453,.117,.173,navy],[.53,.138,.18,INDIGO],[.579,.131,.162,SUN],[.62,.117,.144,INDIGOD],[.827,.146,.175,navy,-.048],[.89,.114,.136,SUN,-.083],[.913,.083,.078,skin,-.086]])
+    jewel(x-.066,.796,z+.16,.052,.045,.016,AMBER)
+    for(const s of [-1,1])for(const j of [0,1]){
+      const p=z+s*.136,h=.821-j*.148,d=-57.215-j*.143
+      const elbow=[-57.1,h+.028,p+.076*s]
+      line([[x-.056,h,p],elbow],.072,[INDIGO,navy,INDIGOD,INDIGO])
+      line([elbow,[-57.134,h+.023,p+.064*s]],.068,SUN)
+      line([elbow,[d,.745,p+.08]],.039,skin)
+      jewel(d,.729,p+.08,.062,.036,.051,skin)
+    }
+    const f=x-.127
+    jewel(f,1.056,z,.171,.191,.174,skin)
+    for(const s of [-1,0,1]){
+      const p=z+s*.085
+      spin(f,p,[[1.16,.05,.051,INDIGO],[1.257,.063,.061,skin,.02,s*.035],[1.343+.057*(1-Math.abs(s)),.062,.054,'#c5c2ff',.077,s*.058],[1.387+.045*(1-Math.abs(s)),0,0,WHITE,.123,s*.077]],7)
+    }
+    for(const s of [-1,1]){
+      const p=z+.113+s*.049,u=f-.115+s*.049
+      jewel(u,1.07,p,.046,.058,.043,INK)
+      jewel(u-.024,1.084,p+.03,.013,.017,.013,WHITE)
+      line(row(11,j=>[u-.03+.05*sin(j*PI/5),1.067+.067*cos(j*PI/5),p+.03+.05*sin(j*PI/5)]),.011,lime)
+    }
+    line([[f-.174,.964,z+.052],[f-.137,.947,z+.097],[f-.086,.966,z+.137]],.008,PLUMD)
+    sign('←  Showers',-56.736,Y+1.934,21.15,1.645,.327,'#087f87',PI,IVORY)
+  }
+  // An opening seed. Petal ribs follow the four light rails, with broad folded
+  // leaves in relief, a swimming aquamarine well and the little Pond pilot.
+  {
+    const x=cx,z=25.883
+    for(const s of [-1,1]){
+      for(const r of [1.27,2.19]){
+        box(x+s*r,Y+3.966,25.4,.105,.142,8.8,PLUMD)
+        box(x+s*r,Y+3.891,25.4,.053,.01,8.8,AMBER,true)
+        for(const p of [21.27,27.97,29.51])box(x+s*r,Y+4.565,p,.052,1.22,.062,PLUMD)
+      }
+      for(let i=0;i<15;i++){
+        const t=i/14,p=21.365+t*7.353,u=x+s*(.29+1.231*sin(t*PI*.763)),h=3.38+.33*t
+        if(i<14)line([[u,h,p],[x+s*(.29+1.231*sin((t+1/14)*PI*.763)),h+.024,p+.526]],.033,bronze)
+        jewel(u,h-.08,p,.065,.081,.065,'#ffd3a3',WHITE,7)
+      }
+    }
+    for(let i=0;i<16;i++)box(x,Y+4.109,21.25+i*.553,5.6,.211,.216,i%2?PLUMD:'#40254e')
+    const well=(a,r)=>[x+1.37*r*cos(a),3.546+.124*(1-r*r),z+3.488*r*sin(a)]
+    for(let j=0;j<32;j++){
+      const a=j*PI/16,b=a+PI/16
+      facet([well(a,0),well(a,.56),well(b,.56)],'#43e2ff','#0a8cc0','#19b6cf')
+      facet([well(a,.56),well(b,.56),well(b,1),well(a,1)],'#0a8cc0','#19b6cf','#61ffdd','#02b1b8')
+      line([well(a,1),well(b,1)],.047,bronze,[0,1,0])
+      const p=(a,r)=>{const q=well(a,r);q[1]-=.027;return q}
+      const r=.33+.2*sin(5*a)
+      facet([p(a,r),p(b,.33+.2*sin(5*b)),p(a,r+.048)],'#76faff',WHITE,SIG)
+      if(j%3===1)facet([p(a,r),p(b,.78),p(a+.084,r+.077)],AQUA,WHITE,SIG)
+    }
+    for(const s of [-1,1])for(let j=0;j<7;j++){
+      const pt=(i,k)=>{
+        const t=i/7,f=sin(t*PI),d=k*.5
+        return [x+s*(.09+1.29*f+.1*j+(j>2?.52:.26)*d*f),3.483-.15*f+.045*j+.16*d*f,z-3.57+7.132*t-.196*j+.43*d*f]
+      }
+      const tones=[['#ffc470','#fd4881','#ffac72'],['#fc8d63','#d42d76','#ffdb99'],['#fe7064','#e52c78','#ffdb7d'],['#fed15d','#64b87d','#65e6ba'],['#68dab8','#147b89','#b3ffcd'],['#95b73e','#117781','#45de98'],['#387786','#0c415c','#8cdfa6']][j]
+      for(let i=0;i<7;i++)for(const k of [0,1])facet([pt(i,k),pt(i,k+1),pt(i+1,k+1),pt(i+1,k)],tones[k],tones[k+1],tones[k+1],tones[k])
+      line(row(8,i=>pt(i,0)),.018,bronze,[0,1,0])
+    }
+    for(const s of [-1,1]){
+      const p=(t,h)=>[x+s*.67*t,3.162+.24*t*t+.068*h,z+.373*h+.126*t]
+      for(let i=0;i<6;i++){
+        const a=i/6,b=(i+1)/6
+        for(const d of [-1,1])facet([p(a,0),p(b,0),p(b,d*(1-b)),p(a,d*(1-a))],'#ff9e79','#ffefa5','#ef296f','#ff5c85')
+        line([p(a,1-a),p(b,1-b)],.02,bronze)
+      }
+    }
+    jewel(x,3.035,z+.267,.133,.158,.122,AMBER)
+    jewel(x,2.891,z+.287,.143,.126,.114,AMBER)
+    for(const s of [-1,1])jewel(x+s*.068,2.879,z+.383,.023,.031,.016,INK)
+    line([[x,2.779,z+.283],[x-.027,2.703,z+.306],[x-.11,2.676,z+.285]],.027,bronze)
+    // Tall overlapping privacy reeds rise from the partition trough.
+    bx(-56.486,-56.219,Y+2.063,Y+2.159,21,29.8,TEALD)
+    for(let i=0;i<47;i++){
+      const p=21.15+i*.182,s=i%2?1:-1,h=.27+rnd(52+i)*.481
+      const c=[TEAL,'#a5db58','#954487','#25869f','#56bca3'][i%5]
+      const root=[-56.353,2.122,p],mid=[-56.481,2.132+h*.51,p+s*.071],tip=[-56.514,2.168+h,p+s*.235]
+      for(const d of [-1,1]){
+        const e=[-56.4,2.129+h*.523,p+s*.07+d*.161]
+        facet([root,e,mid],INK,c,TEALD)
+        facet([mid,e,tip],TEALD,c,d>0?AQUA2:GOLD)
+      }
+      if(i%5===1){
+        const end=[-56.73,2.231,p+.162]
+        line([root,[-56.514,2.433,p+.044],[-56.68,2.362,p+.12],end],.014,bronze)
+        jewel(end[0],end[1]-.085,end[2],.073,.108,.074,'#ed286d',GOLD,6)
+      }
+    }
+  }
+  const coloursGeo=new T.BufferGeometry()
+  coloursGeo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  coloursGeo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  coloursGeo.setIndex(idx)
+  const hall=new T.Mesh(coloursGeo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+  hall.name='Changing Hall · Pond enamel and fittings'
+  const ids=new T.BufferGeometry(),map=new T.CanvasTexture(atlas)
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+  ids.setAttribute('position',new T.Float32BufferAttribute(numbers,3))
+  ids.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  group('crewfit1').add(hall,new T.Mesh(ids,new T.MeshBasicMaterial({map,alphaTest:.32,side:T.DoubleSide})))
   // zone blades above the pairs, both faces
   for(const [x,kind] of [[-64.74,'bulky'],[-58.94,'std'],[-53.14,'compact']]){
      const [a,b,dk]=ZON[kind], fg=kind==='compact'?INK:IVORY
@@ -800,16 +1252,17 @@ export default function build(){
   // scan gate: an RFID arch over the route, hazard feet, reader faces, lit cyan scan strip, "Scan in" both ways
   {
    const gx=-55.2
-   for(const z of [40.1,43.0]){
+   // The new reader boots line up with the columns. Their north foot's inside edge stays past 42.9 m.
+   for(const z of [40.155,43.132]){
       bx(gx-.15,gx+.15,F,3.3,z-.15,z+.15,SLATE)
       bx(gx-.2,gx+.2,F,F+.28,z-.2,z+.2,HAZ);bx(gx-.205,gx+.205,F+.09,F+.14,z-.205,z+.205,INK)
       bx(gx-.1,gx+.1,F+1.1,F+1.55,z+(z<41?.15:-.15)-.01,z+(z<41?.15:-.15)+.01,INK)
       bx(gx-.07,gx+.07,F+1.15,F+1.5,z+(z<41?.16:-.16)-.005,z+(z<41?.16:-.16)+.005,SIG,true)
    }
-   bx(gx-.2,gx+.2,3.3,3.78,39.9,43.2,SLATE);bx(gx-.205,gx+.205,3.74,3.78,39.9,43.2,HAZ)
-   bx(gx-.06,gx+.06,3.27,3.3,40.3,42.8,SIG,true)
-   sign('Scan in',gx-.22,3.54,41.55,2.2,.36,HAZ,-PI/2,INK);sign('Scan in',gx+.22,3.54,41.55,2.2,.36,HAZ,PI/2,INK)
-   for(const z of [40.1,43.0])chevron(gx,F+.014,z,.3,.24,INK,1)
+   bx(gx-.2,gx+.2,3.3,3.78,39.94,43.35,SLATE);bx(gx-.205,gx+.205,3.74,3.78,39.94,43.35,HAZ)
+   bx(gx-.06,gx+.06,3.27,3.3,40.36,42.93,SIG,true)
+   sign('Scan in',gx-.22,3.54,41.645,2.2,.36,HAZ,-PI/2,INK);sign('Scan in',gx+.22,3.54,41.645,2.2,.36,HAZ,PI/2,INK)
+   for(const z of [40.155,43.132])chevron(gx,F+.014,z,.3,.24,INK,1)
   }
   // receiving desk against the QA block: scanners in cradles, label printer, two monitors, the heading plate above
   {

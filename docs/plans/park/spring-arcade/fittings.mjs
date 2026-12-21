@@ -395,7 +395,7 @@ export function fit(){
           pad(bounds,y,h*i/10,i%2?e:f)
        }
     }
-    if(k==='table'){
+    if(k==='table'&&p!=='DIN'){ // canopyDining owns the guest hall furniture and seats
        pad(b,y+h-.065,.065,p==='PLAY'?'#168894':f)
        put('post',u,y+h/2,v,.14,h,.14,e)
        if(p==='PLAY'){

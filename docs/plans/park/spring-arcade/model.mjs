@@ -144,7 +144,7 @@ export function site(){
     if(k==='Basin')continue // open water, not paving
     const y=k==='Bridge'?6:k==='Shelf'?-.12:0
     pad([x,z,X-x,Z-z],y-.24,.23,/Coral|Moon|Dock|Bridge|Walk|Veranda/.test(k)?'#dcad8a':k==='Shelf'?'#967c99':'#4c506c')
-    if(['Moon','Coral','Dock'].includes(k)){
+    if(['Moon','Coral'].includes(k)){
        for(let a=x+1;a<X;a+=4){
           beam([a,0,z+3],[a,4,z+3],.19,C[3]);put('spire',a,4.1,z+3,3,1.6,3,k==='Coral'?C[7]:C[1])
        }
@@ -162,6 +162,7 @@ export function site(){
  }
  for(let i=0;i<34;i++){
     const t=tau*i/34
+    if(sin(t)>.25&&cos(t)>-.24)continue // arrivalDock lays coping here along the passenger deck
     put('stone',21+22*cos(t),-.49,-46+10*sin(t),4,1.15,2.5,'#716384')
  }
  put('post',21,-.22,-46,22,.5,11,'#35afb9')
