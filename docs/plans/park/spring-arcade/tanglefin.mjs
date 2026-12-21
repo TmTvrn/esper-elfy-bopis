@@ -930,19 +930,64 @@ function water(){
  const lamp=new T.PointLight('#ffb35c',200,38,2);lamp.position.copy(V(wx+9,wy+3,wz-9));n.add(lamp)
 }
 
+// ---- the second airship: the Lantern Skiff. A different build from the Tanglefin: a plum-and-peach gas-bag envelope with
+// amber cinch hoops, an underslung gondola on rigging, a ducted tail propeller, cross fins and trailing rose streamers.
+function skiff(P){
+ const E=[0,2.2,0],R=[9.4,4.3,4.3],axX=q_(0,0,Math.PI/2)
+ enamel(P,E,R,'#4a2b78','#b86fb4','#ffd7b8',20)
+ enamel(P,[7.2,1.6,0],[3.1,2.6,2.6],'#7a3d7a','#f08f84','#ffe0bb',12)
+ // amber cinch hoops following the envelope radius at each station
+ for(const [i,x] of [-6.4,-3.4,-.4,2.6,5.4].entries()){
+   const k=Math.sqrt(1-(x/R[0])**2),r=R[1]*k
+   P.put('post',[x,E[1],0],[r*1.035,.55,r*1.035],i%2?K.brass:K.orange,axX)
+   P.put('post',[x,E[1],0],[r*1.05,.16,r*1.05],K.brassL,axX)
+ }
+ // spine keel strip and a top lantern on a short mast with a coral pennant
+ P.put('box',[0,E[1]+R[1]*.93,0],[10,.3,.9],K.brassD)
+ P.beam([1,6.1,0],[1,9.2,0],.14,K.brassD)
+ P.put('round',[1,9.5,0],[.62,.62,.62],K.glow,0,true)
+ P.put('tri',[-.5,8.3,0],[2.2,1.3,.12],K.coral,[0,0,-.1])
+ // gondola: a wooden cabin with lit windows, slung from four rigging lines
+ const gy=-3.0
+ P.put('box',[.4,gy,0],[7.2,1.9,3.0],K.wood)
+ P.put('box',[.4,gy-.95,0],[7.6,.3,3.3],K.woodD)
+ P.put('box',[.4,gy+.98,0],[7.8,.28,3.5],K.brassD)
+ P.put('round',[4.3,gy-.1,0],[1.0,1.0,1.4],K.amber)
+ for(let i=0;i<4;i++)for(const sd of [-1,1])P.put('box',[-2+i*1.7,gy+.1,sd*1.52],[.9,.8,.1],K.glow,0,true)
+ for(const sx of [-2.6,3.2])for(const sz of [-1.2,1.2])P.beam([sx,gy+1.1,sz],[sx*.8,.9,sz*1.9],.13,K.brassD)
+ // ducted tail propeller and cross fins
+ P.put('post',[-10.3,2,0],[1.5,.5,1.5],K.brass,axX)
+ P.put('round',[-9.9,2,0],[.6,.6,.6],K.brassL)
+ for(let b=0;b<4;b++){
+   const a=b*Math.PI/2+.5
+   P.put('box',[-10.6,2+cos(a)*1.2,sin(a)*1.2],[.16,1.9,.5],K.orange,[a,0,0])
+ }
+ for(const [a,c] of [[0,'#2f8f87'],[Math.PI/2,'#2f8f87'],[Math.PI,'#8a4aa0'],[-Math.PI/2,'#8a4aa0']]){
+   const dy=cos(a),dz=sin(a)
+   P.put('tri',[-8.4,2+dy*2.9,dz*2.9],[3.4,2.6,.18],c,[a,0,Math.PI*.5])
+ }
+ // side sails: two folded amber vanes
+ for(const sd of [-1,1]){
+   P.put('tri',[1.5,.4,sd*4.7],[5.5,2.8,.2],K.amber,[sd*.5,0,.15])
+   P.put('tri',[1.5,.1,sd*4.9],[3.4,1.6,.24],K.coral,[sd*.5,0,.15])
+ }
+ // twin glow-lamps on stalks at the bow
+ for(const sd of [-1,1]){
+   P.tube([[9.4,2.2,sd*1],[11.8,3.4,sd*1.6],[12.8,2.6,sd*2.2]],s=>.2-.08*s,ramp('#ff9aa8','#ffc66d'),{seg:5,step:.6})
+   P.put('round',[12.8,2.4,sd*2.2],[.55,.55,.55],K.glow,0,true)
+ }
+ // eight rose streamers trail from the stern and belly
+ for(let i=0;i<8;i++){
+   const u=i/7-.5,root=[-4.5+i*1.2,gy-1,u*2.4]
+   P.tube([root,[root[0]-.8,root[1]-2.2,root[2]*1.2],[root[0]-2.4,root[1]-4.4-rnd(i)*1.6,root[2]*1.6+sin(i)],[root[0]-3.9,root[1]-6.2-rnd(i+3)*2,root[2]*2+sin(i*2)*.7]],
+     s=>.34*(1-s)+.05,ramp(PINKS[i%4][0],PINKS[i%4][1],1.1),{seg:6,step:.8})
+ }
+}
+
 // ---- pose 3: far off over the western ridge, coming in to the apron -----------------------------
 function flight(){
- const yaw=.1,P=pose('tanglefinFlight',[-166,47,63],yaw,-.07,.12)
- hull(P,{finDroop:-.4,steam:false,look:[1,-.1,0]})
- const g=()=>-99,mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
- for(let i=0;i<13;i++){
-   const r=mouth(.4+rnd(i+9)*2.6,i*2.4)
-   limb(P.M,crawl(r,{az:yaw+(rnd(i)-.5)*.9,L:10+rnd(i+3)*9,th0:-.05+rnd(i+5)*.3,th1:2.2+rnd(i)*.4,curl:3.2,u0:.65,wob:.5,ph:i*1.7,rad:.5-.12*rnd(i+2),g,n:36}),taper(.5-.12*rnd(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
- }
- for(let i=0;i<6;i++){
-   const r=P.W([-13.3,-.6+rnd(i)*1.4,(rnd(i+4)-.5)*3.6])
-   limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*.6,L:7+rnd(i+6)*6,th0:-.1,th1:.5,curl:4,wob:.5,ph:i,rad:.3,g}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,K.pink3,1.3))
- }
+ const yaw=.75,P=pose('tanglefinFlight',[-150,46,62],yaw,-.07,.12)
+ skiff(P)
  flush(P)
 }
 
