@@ -383,6 +383,14 @@ export function structure(){
           box(x+w/2+side*w*.505,y+1.3,z+d/2,.08,2.6,2.1,C[0])
           sign(tag,x+w/2+side*(w/2+.09),y+3,z+d/2,2.65,.57,C[0],side*Math.PI/2)
         }else box(x+w/2,y+1.26,z-.04,2.1,2.5,.08,C[0])
+        // Floor ID and return cue above every guest lift exit (C17). The tag alone read the same on all three levels.
+        // The plan-north (N) lifts open to the south; the W and E lifts open towards the Tide plaza.
+        if(tag.startsWith('PL-')){
+          const px=side?x+w/2+side*(w/2+.12):x+w/2, pz=side?z+d/2:z-.12, ang=side?side*Math.PI/2:0, sw=side?d-.2:w-.2
+          const lv=+l, fc=['#2c5560','#5a3f86','#7a4528'][lv]
+          sign(['S0 · GROUND · STATION','L1 · LOOP · LEVEL 1','A2 · ATTIC · LEVEL 2'][lv],px,y+4.25,pz,sw,.62,fc,ang,'#fff2cc')
+          sign(['▲ Up to Loop 1 · Attic 2','▼ Ground is S0 · Station','▼ Ground S0 · two levels down'][lv],px,y+3.68,pz,sw,.46,'#251e40',ang,'#86f1cf')
+        }
       }else for(let j=0;j<9;j++)box(x+w*.5,y+.11*j,z+.25+.4*j,w*.91,.23*j+.14,.4,'#70a39f')
    }
    if(k==='grove'){
