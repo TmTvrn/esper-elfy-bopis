@@ -208,11 +208,14 @@ export default function build(){
   // scalloped cream awning-trim along the face (teeth)
   for(let i=0;i<13;i++)S('half',-17.555,1,2.85+i*.2,.2,.13,.04,CREAM,false,0,Math.PI/2,Math.PI)
   const f=F('e',-17.55,0,0)
-  f.q('box',4.05,.36,.02,2.5,.3,.03,YEL)                         // golden band, lowered so the price plates sit under the scalloped trim
-  f.text('SCOOPS THAT HIT HOME',3.35,.36,.045,1.05,.22,BLUE,CREAM)
-  f.disc(4.8,.33,.03,.17,.03,YEL);f.text('FRESH DAILY',4.8,.33,.065,.3,.07,YEL,BROWN)
+  f.q('box',4.05,.5,.02,2.5,.28,.03,YEL)                         // golden band on the counter face
+  f.text('SCOOPS THAT HIT HOME',3.35,.5,.045,1.05,.21,BLUE,CREAM)
+  f.disc(4.8,.48,.03,.16,.03,YEL);f.text('FRESH DAILY',4.8,.48,.065,.29,.07,YEL,BROWN)
   // Prices on the counter face, below the golden band: the wall menu rows sit behind the cone rack and read hidden from queue and cart eye.
-  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,.7,.045,.78,.2,CREAM,BROWN))
+  // Price rail on the counter-top lip (x -17.4, top 1.06). The queue rope (x -16.3, ~0.85 m) is 1.25 m in front of the counter face, so it projects
+  // across any price on the face from either cart or standing eye; above the counter top the prices clear the rope from both.
+  f.q('box',4.05,1.135,.16,2.62,.15,.03,CREAM)
+  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,1.135,.18,.8,.13,BROWN,CREAM))
   // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
   ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{
     const z=3.15+i*.52
@@ -242,13 +245,12 @@ export default function build(){
   m.q('seed',-.5,1.35,.02,.5,.18,.03,CREAM)                                   // cream wave at the foot
   // Preview F3 (Art Room #45, f3-products-23-24-melt-house-r1): the 9:16 cone print fills the 1.17 m inset under the logo board, h 1.95..3.12, 0.658 m wide at
   // its natural aspect. It replaces the old hand-built teal photo, paper frame, faceted cone, drizzle and cherry, so no second scoop sits on the photograph.
-  // The cherry on the #23 logo plane above is untouched. The three price rows below stay live text.
+  // The cherry on the #23 logo plane above is untouched. The prices are live text on the counter face.
   decal(conePrint,288,512,'e',-20.155,2.535,4.05,1.17,.062,'melt-house-cone-print')
   // logo plate (#23 approved as is), top. The approved logo texture (art-logos.mjs, 0.95 x 0.78 m, 4 cm in front of x -20.155)
   // is the sign: the old oval badge, name sign, ICE CREAM strip and finial are gone, replaced by a clean chocolate board with a cream trim.
   m.q('box',0,3.72,.055,1.12,.94,.03,CREAM);m.q('box',0,3.72,.075,1.04,.86,.03,BROWN)
-  // menu rows
-  ;[['MELT CUP CLOUD  4',1.62],['MELT CUP VANILLA  4',1.38],['MELT CUP BERRY  4',1.14]].forEach(([t,v])=>m.text(t,-.02,v,.06,1.3,.2,CREAM,BROWN))
+  // (the old wall price rows were hidden behind the cone rack; the prices now live on the counter face)
   m.q('box',.45,1.0,.04,.5,.12,.03,BLUE,false,-.1);m.text('SCOOPS THAT HIT HOME',.45,1.0,.06,.48,.1,BLUE,CREAM)
   // sandwich board along the queue (cone illustration on one leg)
  }
