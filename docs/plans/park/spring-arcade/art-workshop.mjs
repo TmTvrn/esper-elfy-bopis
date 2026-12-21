@@ -17,8 +17,8 @@ const TOP=.78            // demo table height above the deck
 
 // Bake the workshop into indexed faceted enamel and a separate sheet of tinted glass.
 // In each face the cool underside gives way to a hot upper edge. No light or shadow passes.
-const gold='#ffb628',sun='#fff083',ink='#201733',mint='#6effe5',steel='#d4e1fc',fire='#ff531c',pear='#c6fa20',berry='#de46fc'
-let enamel,glass
+const gold='#ffb628',sun='#fff083',ink='#201733',mint='#6effe5',steel='#d4e1fc',fire='#ff531c',pear='#c6fa20',berry='#de46fc',neonPink='#ff3ec8'
+let enamel,glass,glow
 function batch(){
  const xyz=[],rgb=[],idx=[],cache=new Map()
  function vertex(p,c,k=1){
@@ -46,13 +46,16 @@ function batch(){
   if(g.index)for(const j of g.index.array)idx.push(base+j)
   else for(let j=0;j<position.count;j++)idx.push(base+j)
  }
- function finish(opacity=1){
+ function finish(opacity=1,additive=false){
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
   g.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   g.setIndex(idx)
-  const o=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:opacity<1,opacity,depthWrite:opacity===1}))
-  o.name=opacity<1?'Hood and beam':'Gantry, benches and cast'
+  const o=new T.Mesh(g,new T.MeshBasicMaterial({
+   vertexColors:true,side:T.DoubleSide,transparent:opacity<1||additive,opacity,
+   depthWrite:opacity===1&&!additive,blending:additive?T.AdditiveBlending:T.NormalBlending
+  }))
+  o.name=additive?'Sparks and light shafts':opacity<1?'Hood and beam':'Gantry, benches and cast'
   o.material.forceSinglePass=true
   ctx.groups.workshop0.add(o)
  }
@@ -74,6 +77,9 @@ function frame(nx,y0,nz,th=0,scale=1){
  const put=(k,lx,ly,lz,w,h,d,col,rx=0,ry2=0,rz=0,lit=false)=>{const [X,Z]=P(lx,lz),q=Q(rx,ry2,rz)
   ly*=scale;w*=scale;h*=scale;d*=scale
   if(k==='glass')glass.solid(shapes.box,X,y0+ly,Z,w,h,d,q,col,true)
+  else if(k==='glow')glow.solid(shapes.box,X,y0+ly,Z,w,h,d,q,col,true)
+  else if(k==='glowSeed')glow.solid(shapes.seed,X,y0+ly,Z,w,h,d,q,col,true)
+  else if(k==='glowGem')glow.solid(shapes.gem,X,y0+ly,Z,w,h,d,q,col,true)
   else if(shapes[k])enamel.solid(k==='post'&&w<.015?shapes.rod:shapes[k],X,y0+ly,Z,w,h,d,q,col,lit)
   else ctx.put(k,X,y0+ly,Z,w,h,d,col,q,0,0,lit)}
  const box=(lx,ly,lz,w,h,d,col,rx,ry2,rz,lit)=>put('box',lx,ly,lz,w,h,d,col,rx,ry2,rz,lit)
@@ -84,7 +90,7 @@ function frame(nx,y0,nz,th=0,scale=1){
   const [x1,z1]=P(a[0],a[2]),[x2,z2]=P(b[0],b[2]),v=new T.Vector3(x2-x1,(b[1]-a[1])*scale,z1-z2),h=v.length()
   enamel.solid(shapes[k],(x1+x2)/2,y0+scale*(a[1]+b[1])/2,(z1+z2)/2,r*scale,h,r*scale,new T.Quaternion().setFromUnitVectors(up,v.normalize()),col,lit)
  }
- const face=(points,colors,clear=false)=>(clear?glass:enamel).face(points.map(([x,y,z])=>{const [X,Z]=P(x,z);return [X,y*scale+y0,-Z]}),colors)
+ const face=(points,colors,clear=false)=>(clear==='glow'?glow:clear?glass:enamel).face(points.map(([x,y,z])=>{const [X,Z]=P(x,z);return [X,y*scale+y0,-Z]}),colors)
  const shadow=(x,y,z,w,d,col='#544762')=>face(Array.from({length:8},(_,i)=>[x+w*cos(i*PI/4),y,z+d*sin(i*PI/4)]),[col])
  const sign=(str,lx,ly,lz,w,h,bg,fg)=>{const [X,Z]=P(lx,lz);ctx.sign(str,X,y0+ly*scale,Z,w*scale,h*scale,bg,PI/2+th,fg)}
  const plate=(key,cw,ch,draw,lx,ly,lz,w,h,rx=0,ry2=0,rz=0)=>{
@@ -229,18 +235,22 @@ function eye(F,x,y,z,r,col){
  F.ball(x-r*.19,y+r*.2,z+r*.97,r*.19,r*.22,r*.08,'#ffffff',true,'seed')
 }
 function table(F,accent,i){
- const {box,face,cyl,shadow}=F
+ const {box,face,cyl,ball,beam,put,shadow}=F
  box(0,-.035,0,1.04,.07,1,C.navy)
  box(0,-.067,0,1.034,.016,.994,gold)
  box(0,-.096,.46,1.04,.058,.078,C.bd)
  box(0,-.126,.469,.861,.018,.028,'#22fee9',0,0,0,true)
- box(0,.004,0,.993,.008,.946,'#e2d2dd')
+ face([[-.44,-.138,.48],[.44,-.138,.48],[.46,-.24,.47],[-.46,-.24,.47]],['#22fee9','#22fee9','#082438','#082438'],'glow')
+ box(0,.004,0,.993,.008,.946,'#e4d7e6')
  shadow(0,.0086,.04,i===4?.34:.44,.215,'#ae94ab')
  shadow(0,.0088,.04,i===4?.27:.39,.17,'#796987')
  for(const sx of [-1,1])for(const sz of [-1,1]){
   box(sx*.47,-TOP/2-.03,sz*.44,.064,TOP-.06,.072,C.bl)
   box(sx*.47,-.72,sz*.44,.08,.104,.09,C.navy)
-  if(sz>0)box(sx*.47,-.093,.492,.04,.04,.017,sun,0,0,.785,true)
+  if(sz>0){
+   box(sx*.47,-.093,.492,.04,.04,.017,sun,0,0,.785,true)
+   box(sx*.47,-.035,.498,.05,.046,.012,gold)
+  }
  }
  box(0,-.55,0,.94,.03,.834,'#74647c')
  box(0,-.651,-.28,.82,.198,.27,'#422747')
@@ -250,44 +260,108 @@ function table(F,accent,i){
   box(x,-.377,.15,.224,.011,.387,ink)
   box(x,-.431,.363,.094,.034,.01,gold)
  }
- // A partly opened organizer, kept within the front legs.
+ // Partly opened organizer drawers with recognizable colorful mini-bot parts, kept cleanly within the front legs.
  if(!i){
-  box(0,-.293,.214,.735,.035,.506,C.navy)
-  for(let j=-2;j<=2;j++)box(j*.18,-.257,.213,.012,.104,.5,'#9d799a')
-  box(0,-.26,.465,.734,.105,.018,'#654661')
-  box(0,-.254,.48,.364,.018,.02,gold)
-  for(let j=0;j<4;j++)for(let k=0;k<2;k++){
-   const x=j*.18-.27,z=.268+k*.12
-   cyl(x,-.228,z,.059,.072,'y',[gold,fire,steel,berry][(j+k)%4])
-   cyl(x,-.19,z,.026,.006,'y',ink)
+  box(0,-.293,.224,.745,.035,.526,C.navy)
+  for(let j=-2;j<=2;j++)box(j*.18,-.257,.223,.012,.104,.52,'#9d799a')
+  box(0,-.26,.485,.744,.105,.018,'#654661')
+  box(0,-.254,.50,.364,.018,.02,gold)
+  // Bay 1: riveted silver panels; Bay 2: orange modular snap-torsos; Bay 3: violet mini-star + gears; Bay 4: golden rings & wheels
+  for(let k=0;k<2;k++){
+   box(-.27,-.226,.28+k*.115,.11,.024,.09,steel,0,.18*k,0)
+   for(const d of [-1,1])cyl(-.27+d*.035,-.212,.28+k*.115,.01,.006,'y',ink)
+   box(-.09,-.224,.28+k*.115,.088,.056,.078,fire,0,k*.2,0)
+   cyl(-.09,-.194,.28+k*.115,.026,.012,'y',gold)
   }
+  coupler(F,.09,-.215,.30,.052)
+  cyl(.09,-.228,.405,.046,.042,'y',gold);cyl(.09,-.206,.405,.02,.008,'y',ink)
+  for(let k=0;k<2;k++){
+   cyl(.27,-.228,.275+k*.12,.054,.064,'y',k?berry:C.cyan)
+   cyl(.27,-.194,.275+k*.12,.024,.008,'y',gold)
+  }
+ } else if(i===2){
+  box(0,-.31,.23,.52,.03,.42,C.navy)
+  box(0,-.285,.435,.52,.072,.016,'#8a5a3a')
+  box(0,-.285,.448,.22,.016,.016,gold)
+  for(let j=0;j<3;j++)cyl((j-1)*.14,-.27,.30,.042,.045,'y',[pear,berry,gold][j])
  }
+ // Glowing blue instruction backboard (strictly below the bay sign at ly=0.76)
  box(0,.5,-.486,1.04,1,.028,C.navy)
- face([[-.49,.01,-.47],[.49,.01,-.47],[.49,.9,-.47],[-.49,.9,-.47]],['#9b9dc4','#808dbf','#362352','#1b264c'])
+ face([[-.49,.01,-.47],[.49,.01,-.47],[.49,.635,-.47],[-.49,.635,-.47]],['#2f62d4','#2654be','#16296b','#1b327d'])
+ face([[-.49,.635,-.47],[.49,.635,-.47],[.49,.9,-.47],[-.49,.9,-.47]],['#192a66','#192a66','#111a44','#111a44'])
+ // Subtle schematic blue-cyan corner brackets on instruction board
+ for(const sx of [-1,1]){
+  box(sx*.445,.07,-.463,.06,.009,.006,C.cyan,0,0,0,true)
+  box(sx*.47,.10,-.463,.009,.06,.006,C.cyan,0,0,0,true)
+  box(sx*.445,.585,-.463,.06,.009,.006,C.cyan,0,0,0,true)
+ }
  box(0,.954,-.459,1.04,.091,.04,accent,0,0,0,true)
  for(const y of [.638,.89])box(0,y,-.459,1.015,.018,.018,gold)
- for(const j of [-1,1])box(j*.49,.32,-.452,.009,.54,.014,'#ed9963')
- // Pressed metal step-by-step icons and the sample parts on the corresponding mat.
- box(0,.528,-.449,.128,.031,.012,gold)
- for(const d of [-1,1])box(.06,.528+d*.021,-.448,.069,.032,.015,gold,0,0,-d*.71)
+ for(const j of [-1,1]){
+  box(j*.49,.32,-.452,.014,.61,.018,'#ed9963')
+  // Receding line of glowing diamond corner lamps on the backboard stanchions
+  put('seed',j*.488,.642,-.432,.024,.032,.022,sun,0,0,0,true)
+  put('glowSeed',j*.488,.642,-.432,.042,.052,.038,gold)
+ }
+ // Warm bench task light tucked cleanly under the gold divider bar (below bay sign)
+ box(0,.624,-.434,.76,.024,.044,C.navy)
+ box(0,.611,-.430,.70,.010,.024,sun,0,0,0,true)
+ face([[-.38,.608,-.448],[.38,.608,-.448],[.46,.22,-.464],[-.46,.22,-.464]],['#ffd868','#ffd868','#281408','#281408'],'glow')
+ // Tailored two-step assembly pictograms (step 1 -> bold yellow arrow -> step 2)
+ box(0,.498,-.449,.132,.032,.012,gold,0,0,0,true)
+ for(const d of [-1,1])box(.064,.498+d*.022,-.448,.072,.032,.015,gold,0,0,-d*.71,true)
  for(const d of [-1,1]){
-  const x=d*.218
-  if((i===1&&d<0)||(i===2&&d>0))coupler(F,x,.527,-.432,.083)
-  else{
-   box(x,.527,-.446,.108,.098,.018,d>0?accent:steel,0,0,d*(i+1)*.21)
-   cyl(x,.527,-.43,.031,.022,'z',d>0?mint:ink)
+  const x=d*.224, y=.498
+  if(i===0){
+   if(d<0){
+    box(x,y,-.446,.116,.106,.016,steel,0,0,.09)
+    for(const sx of [-1,1])for(const sy of [-1,1])cyl(x+sx*.038,y+sy*.034,-.435,.009,.008,'z',ink)
+   }else{
+    box(x,y,-.438,.102,.102,.042,steel,.22,-.32,.14)
+    for(const sx of [-1,1])for(const sy of [-1,1])box(x+sx*.044,y+sy*.044,-.416,.018,.018,.016,C.cyan,0,0,0,true)
+   }
+  } else if(i===1){
+   if(d<0)coupler(F,x,y,-.432,.078)
+   else{
+    coupler(F,x,y,-.434,.064)
+    for(const s of [-1,1])box(x+s*.075,y,-.436,.024,.095,.022,gold,0,0,s*.28)
+   }
+  } else if(i===2){
+   if(d<0){box(x,y,-.444,.12,.064,.022,C.lime,0,0,-.22);box(x-.04,y-.032,-.444,.045,.042,.024,C.ivo)}
+   else coupler(F,x,y,-.432,.078)
+  } else if(i===3){
+   if(d<0){box(x,y,-.444,.115,.024,.016,steel,0,0,.62);cyl(x+.042,y+.035,-.442,.028,.018,'z',steel)}
+   else{cyl(x,y,-.442,.056,.018,'z',C.cyan);cyl(x,y,-.432,.024,.014,'z',ink)}
+  } else if(i===4){
+   if(d<0){box(x-.025,y,-.444,.095,.022,.016,C.red,0,0,.85);box(x+.028,y,-.44,.095,.022,.016,steel,0,0,-.65)}
+   else{box(x,y+.012,-.442,.084,.054,.022,fire);for(const s of [-1,1])box(x+s*.038,y-.04,-.442,.018,.062,.018,C.red,0,0,s*.2)}
+  } else if(i===5){
+   if(d<0)put('band',x,y,-.442,.056,.056,.018,C.bl)
+   else ball(x,y,-.436,.052,.052,.024,neonPink,true)
+  } else {
+   if(d<0){box(x,y-.025,-.444,.105,.034,.022,'#c4623f');box(x,y+.015,-.444,.095,.032,.022,'#e8ddc6')}
+   else{box(x,y,-.444,.125,.022,.022,C.ivo,0,0,.35);ball(x-.048,y+.042,-.438,.024,.024,.018,pear,true,'seed')}
   }
-  box(x-.103,.569,-.448,.048,.048,.013,gold,0,0,.785)
-  for(let k=0;k<(d>0?2:1);k++)box(x-.103+(d>0?k*.014-.007:0),.57,-.44,.008,.026,.007,ink)
+  box(x-.112,.556,-.448,.05,.05,.013,gold,0,0,.785,true)
+  for(let k=0;k<(d>0?2:1);k++)box(x-.112+(d>0?k*.015-.0075:0),.557,-.439,.008,.026,.007,ink)
  }
- box(.126,.013,.397,.598,.01,.12,C.navy)
+ // Front dark-navy modular parts tray + colorful snap connectors, gears & loose robot limbs
+ box(.135,.013,.398,.605,.01,.126,C.navy)
+ box(.135,.018,.461,.605,.016,.01,gold)
  for(let j=0;j<5;j++){
-  const x=j*.115-.105
-  cyl(x,.02,.397,.039,.008,'y',ink)
-  cyl(x,.034,.397,.029,.026,'y',[gold,accent,steel,fire,mint][(i+j)%5])
-  cyl(x,.049,.397,.014,.007,'y',C.navy)
+  const x=j*.115-.095
+  cyl(x,.02,.398,.039,.008,'y',ink)
+  if(j===2&&i%2===0){
+   // tiny spare articulated snap-limb lying in tray
+   box(x-.018,.028,.398,.052,.016,.018,[fire,gold,C.cyan,pear][(i+j)%4],0,.35,0)
+   ball(x+.016,.030,.398,.016,.016,.016,steel)
+  }else{
+   cyl(x,.034,.398,.029,.026,'y',[gold,accent,steel,fire,mint][(i+j)%5])
+   cyl(x,.049,.398,.014,.007,'y',C.navy)
+  }
  }
- sprue(F,-.326,.021,.381,.104,i?accent:fire,true)
+ // Loose colorful injection sprue with missing piece slot on front-left of each bench
+ sprue(F,-.326,.021,.381,.106,[fire,C.cyan,pear,C.org,C.red,neonPink,gold][i],true)
  return F
 }
 
@@ -361,11 +435,20 @@ function scrapSnap(F){
   cyl(-.032+i*.091,.043,-.186,.041,.026,'z',C.navy2)
   cyl(-.032+i*.091,.043,-.201,.029,.007,'z',steel)
  }
- // half folded cube of panels inside the press
+ // Chunky caterpillar tracked roller base along the viewer-facing press edge (matches 03.png!)
+ box(x,.044,.166,.274,.054,.048,C.bl)
+ box(x,.044,.186,.246,.040,.020,ink)
+ for(let i=0;i<3;i++){
+  const rx=x+(i-1)*.082
+  cyl(rx,.044,.198,.024,.014,'z',gold)
+  cyl(rx,.044,.206,.011,.008,'z',ink)
+ }
+ // half folded cube of panels inside the press + glowing cyan interior core seam
  box(x-.02,.14,0,.09,.012,.09,C.sil,.5,.3,.6);box(x+.04,.16,.01,.09,.012,.09,C.sil,.2,.5,-.7)
  box(x,.1,0,.09,.012,.09,C.sil,0,.2,0)
  box(x+.03,.2,-.02,.03,.012,.03,C.org)
- // dark pallet and the finished cube
+ put('glowSeed',x,.15,0,.055,.055,.055,C.cyan)
+ // dark pallet and the finished glowing-cornered silver cube
  const qx=.285
  box(qx,.0775,0,.17,.012,.17,C.blk)
  for(const dz of [-.06,0,.06])box(qx,.07,dz,.17,.014,.03,C.chr2)
@@ -375,11 +458,19 @@ function scrapSnap(F){
   box(qx,.13,d*.051,.003,.097,.002,'#6b597c')
   box(qx+d*.058,.071,0,.02,.024,.155,gold)
  }
- // One-eyed riveter leans onto the pallet, boots planted behind the lip.
+ // Expressive one-eyed tangerine riveter leans onto the pallet, boots planted behind the lip.
  eye(F,.288,.227,.182,.057,fire)
- box(.289,.147,.201,.077,.073,.062,fire,.29)
+ for(const d of [-1,1]){
+  cyl(.288+d*.056,.227,.182,.018,.018,'x',gold)
+  cyl(.288+d*.066,.227,.182,.010,.010,'x',C.ivo)
+ }
+ cyl(.288,.279,.182,.018,.014,'y',C.ivo)
+ box(.289,.147,.201,.079,.075,.064,fire,.29)
+ box(.289,.149,.235,.046,.042,.012,C.ivo,.29)
+ cyl(.289,.149,.242,.014,.008,'z',gold)
  for(const d of [-1,1]){
   beam([.288+d*.03,.154,.199],[.289+d*.051,.122,.126],.016,ink)
+  ball(.289+d*.051,.122,.126,.019,.019,.019,gold)
   beam([.289+d*.051,.122,.126],[qx+d*.034,.137,.054],.013,fire)
   ball(qx+d*.034,.137,.063,.019,.019,.023,ink)
   beam([.288+d*.021,.113,.215],[.292+d*.038,.039,.248+d*.019],.018,ink)
@@ -387,7 +478,10 @@ function scrapSnap(F){
  }
  F.shadow(.29,.001,.234,.093,.074)
 
- for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]])box(qx+sx*.046,.178,sz*.046,.019,.019,.019,berry,0,0,0,true)
+ for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+  box(qx+sx*.046,.178,sz*.046,.019,.019,.019,berry,0,0,0,true)
+  put('glowSeed',qx+sx*.046,.178,sz*.046,.024,.024,.024,neonPink)
+ }
  for(const sx of [-1,1])box(qx+sx*.014,.2,0,.006,.034,.006,C.org)
  box(qx,.22,0,.034,.006,.006,C.org);box(qx,.184,0,.034,.006,.006,C.org)
  // maker badge on the front lip
@@ -418,7 +512,7 @@ function twinClaws(F){
  for(const lx of [-.2,.08,.2])for(const lz of [-.12,.12]){
   cyl(lx,.055,lz,.055,.045,'z',C.blk);cyl(lx,.055,lz+Math.sign(lz)*.024,.03,.01,'z',C.yel)
  }
- // two articulated arms and grey claw housings
+ // two articulated arms and grey claw housings with paired copper pincers
  for(const s of [-1,1]){
   const S=[s*.28,.14,0],E=[s*.245,.47,0],W=[s*.125,.545,0]
   beam(S,E,.024,C.yel);beam(E,W,.022,C.yel)
@@ -427,25 +521,35 @@ function twinClaws(F){
   beam([s*.1,.52,0],[s*.065,.465,0],.014,C.org)
   box(s*.062,.455,0,.03,.045,.03,C.org,0,0,s*.4)
   box(s*.07,.54,0,.034,.02,.03,C.yel)
+  // lower opposing pincer jaw for crisp claw silhouette gripping the star core
+  beam([s*.1,.49,0],[s*.064,.432,0],.012,gold)
  }
- // reworked grip object: a violet star coupler with a glowing cyan core and three orange lugs
+ // reworked grip object: a violet star coupler with a glowing cyan core, three orange lugs & beam reception spark
  const gx=0,gy=.455
  coupler(F,gx,gy,0,.077)
+ put('glowSeed',gx,gy,.01,.095,.095,.06,mint)
+ put('glowSeed',gx,gy,.02,.068,.068,.045,neonPink)
+ // Eager cyan goggled mini-bot pilot cheering from the rotating orange turret
  cyl(.041,.162,.045,.088,.062,'y',fire)
+ cyl(.041,.194,.045,.074,.014,'y',gold)
  eye(F,.023,.254,.011,.076,C.cyan)
  for(const d of [-1,1]){
   const x=.023+d*.057
-  beam([x,.2,.04],[x+d*.047,.264,.072],.012,C.teal)
-  ball(x+d*.047,.264,.072,.02,.02,.02,gold)
+  cyl(.023+d*.068,.254,.011,.022,.02,'x',gold)
+  beam([x,.2,.04],[x+d*.047,.278,.072],.013,C.teal)
+  ball(x+d*.047,.278,.072,.022,.022,.022,gold)
   cyl(d*.245,.47,.038,.021,.019,'z',ink)
   cyl(d*.245,.47,.049,.011,.009,'z',gold)
   beam([d*.25,.159,.031],[d*.217,.428,.031],.007,steel)
-  for(const x of [-.2,.08,.2]){
-   cyl(x,.055,d*.15,.021,.009,'z',fire)
-   cyl(x,.055,d*.157,.012,.008,'z',sun)
-   for(let k=0;k<8;k++)box(x+.054*cos(k*PI/4),.055+.054*sin(k*PI/4),d*.121,.006,.019,.042,C.chr2,0,0,k*PI/4)
+  for(const xw of [-.2,.08,.2]){
+   cyl(xw,.055,d*.15,.021,.009,'z',fire)
+   cyl(xw,.055,d*.157,.012,.008,'z',sun)
+   for(let k=0;k<8;k++)box(xw+.054*cos(k*PI/4),.055+.054*sin(k*PI/4),d*.121,.006,.019,.042,C.chr2,0,0,k*PI/4)
   }
  }
+ // Loose snap-claws resting on the mat beside the rover
+ box(-.29,.016,.24,.065,.018,.022,gold,0,.42,0)
+ box(.27,.016,.23,.058,.018,.022,fire,0,-.35,0)
 }
 
 // ---- 3. Salvage Truck (Studio #131 / Vehicles #50, keep) ------------------------------------------------------------------
@@ -457,11 +561,13 @@ function salvageTruck(F){
  box(X(-.19),.1,0,.145,.04,.185,C.bl)
  box(X(-.265),.16,0,.012,.05,.16,C.teal)
  box(X(-.268),.1,0,.02,.05,.17,C.chr)
+ box(X(-.272),.105,0,.010,.018,.14,mint,0,0,0,true)
  box(X(-.17),.175,.09,.08,.05,.006,C.teal)
  for(const dz of [-.05,0,.05])box(X(-.19),.222,dz,.025,.012,.025,C.org,0,0,0,true)
  cyl(X(-.03),.085,.105,.03,.12,'x',C.sil)
  for(const lx of [-.16,.1,.2])for(const lz of [-.095,.095]){
   cyl(X(lx),.06,lz,.06,.045,'z',C.blk);cyl(X(lx),.06,lz+Math.sign(lz)*.024,.034,.01,'z',C.bl)
+  cyl(X(lx),.06,lz+Math.sign(lz)*.030,.014,.008,'z',gold)
  }
  // lime dump bed raised on a hydraulic ram
  const a=.7,L=.32,hx=X(.245),hy=.105,cx=hx-L/2*cos(a),cy=hy+L/2*sin(a),nx=sin(a),ny=cos(a)
@@ -476,8 +582,14 @@ function salvageTruck(F){
  for(const sz of [-1,1])box(X(.4),.075,sz*.06,.28,.03,.012,'#8f5f2a',0,0,-.34)
  const kx=X(.455),ky=.065
  coupler(F,kx,ky+.045,0,.065)
+ put('glowSeed',kx,ky+.045,.01,.065,.065,.04,berry)
+ // Indigo helmeted mini-bot driver with gold overhead sensor hoop & ear-knobs
  eye(F,-.322,.277,0,.06,'#543ac9')
  put('band',-.322,.284,0,.089,.094,.067,gold)
+ for(const d of [-1,1]){
+  cyl(-.322+d*.058,.277,0,.018,.016,'x',gold)
+  beam([-.322+d*.042,.232,.02],[-.308+d*.048,.205,.065],.011,'#543ac9')
+ }
  box(-.387,.18,0,.044,.08,.188,C.ivo,0,0,.38)
  for(const d of [-1,1])beam([-.397,.13,d*.085],[-.374,.215,d*.085],.009,steel)
  // title tab
@@ -671,16 +783,25 @@ function mobileMechanic(F){
  // glowing lime energy orb suspended cleanly inside the 3-prong clamp + deck bounce glow
  ball(.315,.142,0,.034,.034,.034,LIME,true,'seed')
  ball(.315,.142,0,.020,.020,.020,LIMEC,true,'seed')
+ put('glowSeed',.315,.142,0,.056,.056,.056,LIME)
  cyl(.315,.094,0,.046,.003,'y','#6ce026',true)
+ // Expressive tripod repair bot adjusting the glowing lime orb
  eye(F,.243,.242,.009,.043,TEAL)
- for(const d of [-1,1])beam([.242,.218,0],[.222,.102,d*.08],.009,C.ivo)
+ cyl(.243,.202,.004,.044,.014,'y',gold)
+ for(const d of [-1,1]){
+  beam([.242,.218,0],[.222,.102,d*.08],.009,C.ivo)
+  beam([.243+d*.02,.275,.005],[.243+d*.038,.312,.01],.005,gold)
+  ball(.243+d*.038,.312,.01,.010,.010,.010,LIME,true,'seed')
+  beam([.243,.212,d*.028],[.285,.176,d*.028],.007,steel)
+ }
+ beam([.242,.218,0],[.265,.102,0],.009,C.ivo)
 }
 
 // ---- 5. Link Kit (Studio #139 / Vehicles #55 rework, #56 keep-preferred) ------------------------------------------------------
 // New product on the #56 shell: navy ribbed shield case, bronze bevel, silver peaks, nameplate and piston point. No L and K: the
 // parts are a red slotted link, a silver link and a bronze crank, so the hero is a working linkage.
 function linkKit(F){
- const {box,cyl,beam,sign,put}=F, cy=.23
+ const {box,cyl,ball,beam,sign,put}=F, cy=.23
  box(0,.015,-.02,.22,.03,.12,C.navy)
  box(0,cy-.055,-.04,.30,.17,.06,C.navy2)
  const hex=(dz,w,rect,tri1,tri2,col,d)=>{
@@ -698,18 +819,25 @@ function linkKit(F){
  for(const [x,y] of [[-.085,-.045],[-.03,.065],[.085,.07]])cyl(x,cy+y,.032,.008,.01,'z',C.sil)
  beam([.085,cy+.07,.028],[.075,cy-.03,.028],.005,C.brz)
  cyl(.075,cy-.04,.024,.032,.01,'z',C.brz);cyl(.09,cy-.055,.032,.009,.02,'z',C.org)
- // A crank-driven walker alongside the intact presentation shield.
+ // A chunky red crank-driven walking linkage robot alongside the intact presentation shield.
+ box(.287,.012,.054,.24,.014,.14,C.navy)
  eye(F,.284,.325,.052,.053,C.red)
- box(.287,.229,.054,.135,.069,.063,fire)
- cyl(.289,.226,.094,.047,.024,'z',ink)
- cyl(.289,.226,.113,.034,.013,'z',fire)
- cyl(.312,.24,.132,.012,.043,'z',gold)
+ for(const d of [-1,1]){
+  beam([.284+d*.028,.365,.052],[.284+d*.046,.404,.052],.006,gold)
+  ball(.284+d*.046,.404,.052,.012,.012,.012,sun,true,'seed')
+ }
+ box(.287,.229,.054,.138,.072,.066,fire)
+ cyl(.289,.226,.094,.052,.024,'z',ink)
+ cyl(.289,.226,.113,.038,.014,'z',gold)
+ cyl(.316,.242,.132,.014,.048,'z',fire)
  for(const d of [-1,1]){
   const x=.287+d*.076
-  beam([x,.232,.05],[x+d*.036,.134,.051],.018,C.red)
-  cyl(x+d*.036,.134,.051,.024,.062,'z',steel)
-  beam([x+d*.036,.134,.051],[x-d*.016,.024,.051],.017,C.red)
-  box(x-d*.016,.019,.052,.079,.038,.083,ink)
+  beam([x,.232,.05],[x+d*.038,.134,.051],.019,C.red)
+  cyl(x+d*.038,.134,.051,.026,.064,'z',steel)
+  cyl(x+d*.038,.134,.085,.012,.012,'z',gold)
+  beam([x+d*.038,.134,.051],[x-d*.016,.024,.051],.017,C.red)
+  box(x-d*.016,.019,.052,.082,.038,.086,ink)
+  box(x-d*.016,.032,.085,.064,.014,.026,gold)
  }
  // nameplate band, piston and clasps
  box(0,cy-.078,.022,.29,.032,.008,C.navy);box(0,cy-.058,.024,.29,.004,.006,C.brz);box(0,cy-.098,.024,.29,.004,.006,C.brz)
@@ -738,15 +866,18 @@ function clickle(F){
   if(i%2==0)ball(mx+cos(a+.2)*(R-.014),cy+sin(a+.2)*(R-.014),.01,.013,.013,.013,i%4?C.pink:C.org)
  }
  for(let i=0;i<7;i++){const a=a0+.1+(a1-a0-.2)*i/6;box(mx+cos(a)*(R+.052),cy+sin(a)*(R+.052),.0,.07,.014,.016,C.bl,0,0,a+PI/2)}
- // a built grabber from the same bars stands beside the pack
+ // A sprung two-finger pick-up droid proudly raising a luminous raspberry orb beside the pack
  const gx=.28
- box(gx,.03,.03,.1,.06,.1,C.bl)
- ball(gx,.1,.03,.02,.02,.02,C.pink)
- beam([gx,.1,.03],[gx-.045,.2,.03],.011,C.lime);beam([gx,.1,.03],[gx+.045,.2,.03],.011,C.teal)
- beam([gx-.045,.2,.03],[gx-.025,.255,.03],.01,C.org);beam([gx+.045,.2,.03],[gx+.025,.255,.03],.01,C.org)
- ball(gx,.284,.03,.042,.042,.042,C.pink)
- eye(F,gx,.116,.055,.046,C.bl)
- for(let i=0;i<4;i++)cyl(gx,.062+i*.011,.03,.036,.006,'y',steel)
+ box(gx,.03,.03,.11,.06,.11,C.bl)
+ box(gx,.062,.03,.116,.010,.116,gold)
+ ball(gx,.1,.03,.022,.022,.022,neonPink,true)
+ beam([gx,.1,.03],[gx-.055,.215,.03],.013,C.lime);beam([gx,.1,.03],[gx+.055,.215,.03],.013,C.teal)
+ ball(gx-.055,.215,.03,.016,.016,.016,gold);ball(gx+.055,.215,.03,.016,.016,.016,gold)
+ beam([gx-.055,.215,.03],[gx-.028,.28,.03],.011,C.org);beam([gx+.055,.215,.03],[gx+.028,.28,.03],.011,C.org)
+ ball(gx,.312,.03,.048,.048,.048,neonPink,true)
+ put('glowSeed',gx,.312,.03,.076,.076,.076,neonPink)
+ eye(F,gx,.126,.058,.046,C.bl)
+ for(let i=0;i<4;i++)cyl(gx,.068+i*.012,.03,.038,.006,'y',i%2?gold:steel)
 }
 
 // ---- 7. Bedrock Lift Bridge (Studio #142 / Vehicles #63 rework) ----------------------------------------------------------------
@@ -772,13 +903,18 @@ function bedrock(F){
  beam([-.205,.52,-.045],[px+L*cos(al),py+L*sin(al)+.01,-.03],.004,C.brz)
  beam([-.205,.52,-.045],[-.205+.0,.43,-.045],.002,C.brz)
  beam([-.205,.52,-.045],[-.285,.45,-.045],.004,C.brz)
- ball(-.285,.41,-.045,.04,.04,.04,'#b8f040',true,'seed')
- eye(F,.275,.423,0,.047,fire)
+ ball(-.285,.41,-.045,.044,.044,.044,'#b8f040',true,'seed')
+ put('glowSeed',-.285,.41,-.045,.068,.068,.068,pear)
+ // Expressive two-stilt surveying bot peering over the bridge
+ eye(F,.275,.423,0,.050,fire)
+ box(.275,.365,0,.068,.044,.052,gold)
  for(const d of [-1,1]){
-  beam([.275+d*.014,.391,0],[.275+d*.039,.248,0],.009,steel)
-  box(.275+d*.039,.257,0,.037,.021,.048,C.brz)
+  beam([.275+d*.018,.355,0],[.275+d*.042,.248,0],.010,steel)
+  box(.275+d*.042,.257,0,.040,.022,.052,C.brz)
+  beam([.275+d*.034,.372,.01],[.275+d*.062,.392,.038],.008,C.ivo)
  }
- cyl(.275,.462,0,.058,.013,'y',C.ivo)
+ cyl(.275,.466,0,.064,.014,'y',C.ivo)
+ ball(.275,.486,0,.018,.018,.018,pear,true,'seed')
 }
 
 // Looking south, the rail frame runs from the back of the stock wall toward the portal.
@@ -787,14 +923,18 @@ function foundry(){
  const red='#f03823',redHi='#ff7633',oxide='#9b1830',bone='#ffe1bc',brass='#c36520',hose='#b32eda'
  const line=(pts,r,c,lit=false)=>pts.slice(1).forEach((p,i)=>beam(pts[i],p,r,c,lit))
  const rock=['#491f4c','#301b3e','#6b2956','#391a3f','#5a295a','#251732','#451941']
- const gem=(x,y,z,r)=>{
-  for(const d of [-1,0,1]){
-   const v=[x+d*r*.78,y+(d?1.42:2.12)*r,z+d*r*.4],p=[x,y,z]
-   beam(p,v,r*.39,d?'#e139fe':'#a42ceb',false,'gem')
-   face([v,[x+r*d*.42-r*.23,y+.46*r,z+.29*r],[x+r*d*.42+r*.16,y+.56*r,z+.34*r]],['#fff3ff','#a727ec','#ff82fd'])
+ const gem=(x,y,z,r,halo=true)=>{
+  for(const [dx,dy,dz,s,c] of [
+   [0,2.18,0,.40,'#b830ff'],[-.82,1.46,.36,.34,'#e445ff'],[.84,1.38,-.28,.33,'#c938f8'],
+   [-.38,1.22,-.52,.28,'#8c24d8'],[.44,1.62,.48,.31,'#ff5ae8']
+  ]){
+   const v=[x+dx*r,y+dy*r,z+dz*r],p=[x,y,z]
+   beam(p,v,r*s,c,false,'gem')
+   face([v,[x+r*dx*.44-r*.18,y+.48*r,z+r*dz*.44+.22*r],[x+r*dx*.44+r*.18,y+.58*r,z+r*dz*.44+.26*r]],['#fff6ff','#b12cf2','#ff88fd'])
   }
+  if(halo)put('glowSeed',x,y+r*1.05,z,r*.92,r*1.18,r*.92,berry)
  }
- // Lava-cut geode wall, with shallow facets behind the existing wall signs.
+ // Lava-cut geode wall, with shallow facets behind the existing wall signs (BOLT CREW & ODD remain 100% clear).
  box(-3.888,2.85,4.42,.022,4.25,8.86,rock[0])
  box(-1.474,2.551,-.777,4.776,4.942,.043,rock[1])
  box(-1,4.995,4.27,5.77,.1,8.87,rock[1])
@@ -807,6 +947,7 @@ function foundry(){
    put('stone',-3.452+.543*j,4.854,1.05+i*1.54,.499,.24,1.33,rock[(r+2)%7],0,.028*(r-3))
   }
  }
+ // Slotted warm-amber ceiling gantry channels + slanted warm sunlight shafts
  for(const x of [-3.54,-1.24,.9]){
   box(x,4.588,4.45,.299,.204,8.52,ink)
   box(x,4.47,4.45,.247,.055,8.5,brass)
@@ -816,167 +957,365 @@ function foundry(){
    box(x,4.374,z,.098,.017,.523,sun,0,0,0,true)
   }
  }
+ for(const z of [2.1,4.3,6.4]){
+  face([[-2.8,4.36,z],[-2.25,4.36,z+.48],[-1.15,2.25,z+.95],[-1.75,2.25,z+.42]],['#ffcf64','#ffcf64','#1a0d04','#1a0d04'],'glow')
+ }
  for(let j=0;j<7;j++){
   box(-2.419,4.59,.817+j*1.235,2.89,.142,.12,'#613151')
   box(-3.688,3.991,.817+j*1.235,.139,1.01,.144,ink)
   beam([-3.69,4.085,.817+j*1.235],[-3.096,4.55,.817+j*1.235],.071,brass)
  }
- for(const [z,h] of [[.52,2.03],[2.98,1.93],[4.56,1.93],[6.39,1.87],[7.42,2.01],[8.2,1.86]]){
+ // Glowing purple-amethyst crystal ledges along upper west wall (clear of BOLT CREW & ODD)
+ for(const [z,h,s] of [[.52,2.03,.14],[2.98,1.93,.13],[4.56,1.93,.15],[6.39,1.87,.14],[7.42,2.01,.15],[8.2,1.86,.16]]){
   ball(-3.735,h,z,.171,.16,.36,rock[4],false,'stone')
-  gem(-3.651,h+.06,z,.127)
+  gem(-3.651,h+.06,z,s)
  }
- // The mechanic looks down and across the bench. Diamond sockets repeat on its tiny partner.
- ball(-.41,2.91,.348,1.34,.692,.719,oxide)
+ // ---- GIANT OVERHEAD GEODE AUTOMATON (chunky armored torso/shoulders + curious porcelain-shell head) ----
+ // Dark amethyst cutaway rock arch behind the automaton shoulders
+ for(let i=0;i<7;i++){
+  const a=PI*.12+i*PI*.76/6
+  put('stone',-.41+cos(a)*2.15,2.65+sin(a)*1.72,-.24,.64,.56,.46,rock[i%7],.3*i,0,a)
+ }
+ ball(-.41,2.91,.348,1.38,.74,.74,oxide)
+ // Layered red/copper armored pectoral collar & beveled gold rib plates
+ put('stone',-.41,2.66,.88,1.18,.42,.48,red,.12,0,0)
+ box(-.41,2.92,1.02,.88,.14,.22,brass)
  for(const d of [-1,1]){
-  ball(-.41+d*1.126,2.951,.746,.858,.753,.727,red)
-  put('stone',-.446+d*1.2,3.166,.782,.84,.667,.753,redHi,0,0,d*.31)
-  cyl(-.44+d*1.278,2.956,1.282,.29,.358,'z',brass)
-  cyl(-.44+d*1.278,2.956,1.469,.172,.061,'z',ink)
-  cyl(-.44+d*1.278,2.956,1.51,.085,.043,'z',mint,true)
+  ball(-.41+d*1.126,2.951,.746,.88,.78,.74,red)
+  put('stone',-.446+d*1.2,3.166,.782,.86,.69,.77,redHi,0,0,d*.31)
+  // Faceted shoulder armor chevrons + bolted gold trim ribs
+  box(-.41+d*1.04,3.52,.98,.74,.14,.32,gold,.14,d*-.22,d*.34)
+  box(-.41+d*.78,2.62,1.10,.56,.18,.26,redHi,.18,d*-.18,-d*.26)
+  cyl(-.44+d*1.278,2.956,1.282,.30,.36,'z',brass)
+  cyl(-.44+d*1.278,2.956,1.469,.18,.062,'z',ink)
+  cyl(-.44+d*1.278,2.956,1.51,.092,.045,'z',mint,true)
+  put('glowSeed',-.44+d*1.278,2.956,1.54,.16,.16,.08,mint)
  }
+ // Giant expressive head tilted toward the workshop benches
  const H=frame(-.535,3.574,67.85,-PI/2-.34)
- H.put('round',0,0,0,1.07,.843,.807,red,.1,0,.32)
- H.put('round',0,-.022,.402,.947,.758,.64,'#652034',0,0,.34)
- H.put('round',-.054,-.104,.554,.818,.656,.602,bone,.14,0,.277)
- H.put('stone',-.099,.483,.41,1.033,.44,.565,redHi,.09,0,.215)
- H.put('stone',-.37,.463,.687,.677,.24,.403,red,.02,.04,.28)
+ H.put('round',0,0,0,1.10,.86,.82,red,.1,0,.32)
+ H.put('round',0,-.022,.402,.96,.77,.65,'#652034',0,0,.34)
+ H.put('round',-.054,-.104,.554,.84,.67,.61,bone,.14,0,.277)
+ // Chunky faceted copper/orange armored brow cowl & gold crest ribs
+ H.put('stone',-.099,.483,.41,1.06,.46,.59,redHi,.09,0,.215)
+ H.put('stone',-.37,.463,.687,.70,.26,.42,red,.02,.04,.28)
+ H.box(-.06,.56,.62,.92,.11,.24,gold,.14,0,.22)
+ H.box(-.05,-.58,.66,.54,.14,.28,brass,.2,0,.22)
+ // Three luminous diamond mint eyes in a triangle with glowing halos
  for(const [u,v] of [[-.357,-.196],[.083,.061],[.195,-.321]]){
   const z=1.053-.345*(u*u+v*v)
-  H.box(u,v,z,.32,.32,.156,brass,.193,-.34,.97)
-  H.box(u-.02,v-.013,z+.089,.268,.268,.107,ink,.193,-.34,.97)
-  H.put('seed',u-.046,v-.037,z+.153,.161,.184,.067,mint,.12,-.18,.18,true)
-  H.put('seed',u-.067,v-.016,z+.196,.086,.12,.04,'#f6fff5',0,0,.178,true)
+  H.box(u,v,z,.33,.33,.16,brass,.193,-.34,.97)
+  H.box(u-.02,v-.013,z+.089,.275,.275,.11,ink,.193,-.34,.97)
+  H.put('seed',u-.046,v-.037,z+.153,.168,.192,.07,mint,.12,-.18,.18,true)
+  H.put('seed',u-.067,v-.016,z+.196,.092,.128,.042,'#f6fff5',0,0,.178,true)
+  H.put('glowSeed',u-.058,v-.024,z+.21,.22,.25,.09,mint)
  }
+ // Ear turbines & coiled copper wire antennae with glowing mint bulbs
  for(const d of [-1,1]){
-  H.cyl(d*.947,.06,.143,.248,.248,'x',ink)
-  H.cyl(d*1.078,.06,.143,.162,.103,'x',gold)
+  H.cyl(d*.947,.06,.143,.256,.256,'x',ink)
+  H.cyl(d*1.078,.06,.143,.172,.11,'x',gold)
+  H.cyl(d*1.14,.06,.143,.095,.05,'x',brass)
   const start=[d*.534,.634,.244]
-  H.cyl(...start,.139,.128,'y',brass)
+  H.cyl(...start,.152,.138,'y',brass)
+  H.cyl(start[0],start[1]+.09,start[2],.112,.045,'y',gold)
   let p=start
   for(let i=1;i<=7;i++){
-   const t=i/7,q=[d*(.534+.58*t*t),.665+.467*sin(t*2.52),.244+.29*t]
-   H.beam(p,q,.037,gold);p=q
+   const t=i/7,q=[d*(.534+.60*t*t),.665+.485*sin(t*2.52),.244+.30*t]
+   H.beam(p,q,.041,gold);p=q
   }
-  H.ball(...p,.101,.101,.101,mint,true)
+  H.ball(...p,.112,.112,.112,mint,true)
+  H.put('glowSeed',...p,.21,.21,.21,mint)
  }
- // Telescope follows the ceiling. Ratchet, conductor hoses, and a parts trolley behind it.
+ // ---- GIANT ARTICULATED OVERHEAD COPPER/ORANGE/GOLD MECHANICAL ARM & HAND ----
+ // Telescope arm follows ceiling gantry rail cleanly clear of BOLT CREW sign.
  const shoulder=[-1.439,3.092,1.199],elbow=[-1.582,3.868,3.943],palm=[-2.109,3.319,6.072]
- beam(shoulder,elbow,.432,red,false,'flute')
- beam(elbow,palm,.365,redHi,false,'tip')
+ beam(shoulder,elbow,.448,red,false,'flute')
+ beam(elbow,palm,.382,redHi,false,'tip')
  for(const [a,b] of [[shoulder,elbow],[elbow,palm]])for(let i=0;i<4;i++){
   const P=t=>a.map((v,k)=>v+(b[k]-v)*t)
-  beam(P(.142+i*.21),P(.192+i*.21),.453-.033*i,i%2?gold:ink,false,'post')
+  beam(P(.142+i*.21),P(.192+i*.21),.472-.034*i,i%2?gold:ink,false,'post')
  }
- ball(...elbow,.552,.571,.539,red)
- cyl(-1.582,3.868,4.221,.486,.214,'z',brass)
+ // Chunky armored elbow drum with steel ratchet gear teeth
+ ball(...elbow,.57,.59,.56,red)
+ cyl(-1.582,3.868,4.221,.505,.224,'z',brass)
  for(let i=0;i<14;i++){
   const a=i*PI/7
-  box(-1.582+.49*cos(a),3.868+.49*sin(a),4.228,.125,.1,.161,steel,0,0,a)
+  box(-1.582+.51*cos(a),3.868+.51*sin(a),4.228,.13,.105,.168,steel,0,0,a)
  }
- for(const d of [0,.16]){
-  const path=Array.from({length:11},(_,i)=>[-1.433+.498*sin(.1+i*.41)+d,3.769+.612*cos(i*.41+.1),3.49+.158*i])
-  line(path,.047,hose)
+ // Twin looping violet hydraulic flex hoses
+ for(const d of [0,.18]){
+  const path=Array.from({length:11},(_,i)=>[-1.433+.51*sin(.1+i*.41)+d,3.769+.62*cos(i*.41+.1),3.49+.165*i])
+  line(path,.052,hose)
  }
- box(-1.148,3.901,2.628,.77,.247,.744,fire)
+ // Golden-yellow lattice-cage parts trolley riding the ceiling rail with glowing amethyst crystal cargo
+ box(-1.148,3.901,2.628,.80,.24,.78,gold)
+ box(-1.148,3.82,2.628,.84,.08,.82,fire)
+ for(const dx of [-.36,0,.36])for(const dz of [-.34,.34])box(-1.148+dx,4.16,2.628+dz,.055,.32,.055,gold)
+ box(-1.148,4.31,2.628,.78,.055,.74,gold)
  for(const d of [-1,1]){
-  cyl(-1.148+d*.24,4.147,2.628,.193,.585,'z',ink)
-  cyl(-1.148+d*.24,4.147,2.932,.112,.049,'z',gold)
+  cyl(-1.148+d*.25,3.71,2.628,.16,.86,'z',ink)
+  cyl(-1.148+d*.25,3.71,3.06,.095,.05,'z',gold)
+  cyl(-1.148+d*.25,4.18,2.628,.17,.58,'z',ink)
+  cyl(-1.148+d*.25,4.18,2.93,.10,.05,'z',gold)
  }
- gem(-.959,3.957,2.58,.239)
- ball(...palm,.498,.359,.45,red)
+ gem(-1.10,4.02,2.62,.24)
+ // Sculpted copper/orange/gold mechanical wrist cuff, bolted knuckle bridge & faceted dorsal hand shell
+ const wrist=[-1.96,3.49,5.48]
+ beam(wrist,palm,.41,brass,false,'post')
+ cyl(-2.01,3.44,5.68,.43,.16,'z',ink)
+ cyl(-2.05,3.40,5.84,.45,.12,'z',gold)
+ ball(...palm,.54,.39,.50,redHi)
+ // Beveled orange-copper dorsal hand armor plate + gold spine ribs
+ box(-2.14,3.48,6.12,.76,.22,.62,fire,.16,.18,.18)
+ box(-2.12,3.58,6.14,.62,.10,.52,gold,.16,.18,.18)
+ box(-2.10,3.26,6.16,.58,.14,.48,ink,.16,.18,.18)
+ // Four chunky articulated mechanical fingers (thumb + index pinching core, dramatic curled middle & ring fingers)
  const core=[-2.341,2.49,6.536]
- for(const [a,b,c] of [
-  [[-2.43,3.316,6.17],[-2.635,2.838,6.471],[-2.491,2.552,6.542]],
-  [[-1.88,3.265,6.017],[-1.973,2.817,6.325],[-2.199,2.532,6.516]],
-  [[-2.119,3.374,6.311],[-2.283,2.936,6.668],[-2.291,2.763,6.681]]]){
-  ball(...a,.229,.205,.21,brass)
-  beam(a,b,.184,bone,false,'tip')
-  ball(...b,.126,.131,.122,ink)
-  beam(b,c,.129,bone,false,'tip')
-  ball(...c,.072,.069,.069,mint,true,'stone')
+ for(const [a,b,c,pinch] of [
+  [[-2.42,3.31,6.18],[-2.635,2.84,6.47],[-2.488,2.548,6.540],true],
+  [[-1.86,3.25,6.02],[-1.965,2.81,6.33],[-2.196,2.528,6.518],true],
+  [[-2.12,3.38,6.33],[-2.32,2.94,6.71],[-2.30,2.68,6.75],false],
+  [[-2.58,3.40,6.06],[-2.74,3.04,6.32],[-2.66,2.80,6.42],false]
+ ]){
+  // Brass knuckle housing + steel pivot bolt
+  ball(...a,.235,.21,.22,brass)
+  cyl(a[0],a[1],a[2]+.12,.09,.08,'z',gold)
+  // Upper faceted ivory phalanx + dorsal copper armor ridge
+  beam(a,b,.192,bone,false,'tip')
+  const mid1=[(a[0]+b[0])/2,(a[1]+b[1])/2+.06,(a[2]+b[2])/2+.04]
+  box(mid1[0],mid1[1],mid1[2],.18,.16,.14,redHi,.2,.15,.22)
+  // Middle gunmetal knuckle joint + brass pin
+  ball(...b,.142,.146,.138,ink)
+  cyl(b[0],b[1],b[2]+.09,.072,.06,'z',brass)
+  // Distal tapered ivory finger tip + mechanical pinch pad
+  beam(b,c,.138,bone,false,'tip')
+  ball(...c,.086,.082,.082,pinch?mint:steel,pinch,'stone')
  }
- coupler(F,...core,.193)
+ // Glowing translucent violet star core + crackling neon-pink/cyan energy spark between the fingertips!
+ coupler(F,...core,.205)
+ put('glowSeed',core[0],core[1],core[2],.32,.32,.24,neonPink)
+ put('glowSeed',core[0],core[1],core[2],.22,.22,.22,mint)
+ // Sharp star-burst spark spikes crackling around the pinched core
+ for(let i=0;i<8;i++){
+  const a=i*PI/4+.2, len=.26+(i%2)*.14
+  beam(core,[core[0]+cos(a)*len,core[1]+sin(a)*len,core[2]+(i%2?.05:-.05)],.016,i%2?neonPink:mint,true,'gem')
+ }
+ // Luminous mint/cyan tractor beam landing precisely on the Twin Claws socket + sparkling motes
  const socket=[-3.32,1.324,6.9]
- beam(core,socket,.008,mint,true)
+ beam(core,socket,.011,'#e6ffff',true)
  face([[-2.321,2.49,6.54],[-2.365,2.49,6.54],[-3.372,1.324,6.905],[-3.275,1.324,6.905]],[mint,'#19fbb6','#1ea5f9',mint],true)
- for(let i=0;i<14;i++)ball(-2.39-.064*i+.067*sin(i*14),2.407-.077*i,6.581+.023*i,.01,.018,.01,mint,true,'seed')
- // Mineral border rises out of the Northern rack cap, clear of the last table and sign.
- for(let j=0;j<8;j++){
-  const x=-1.833+j*.428
-  ball(x,2.275,.025,.425,.235,.333,rock[j%7],false,'stone')
-  if(j%2===0)gem(x,2.342,.158,.17)
+ face([[-2.30,2.49,6.55],[-2.38,2.49,6.55],[-3.40,1.324,6.91],[-3.24,1.324,6.91]],[neonPink,mint,mint,neonPink],'glow')
+ for(let i=0;i<14;i++){
+  const mx=-2.39-.064*i+.067*sin(i*14), my=2.407-.077*i, mz=6.581+.023*i
+  ball(mx,my,mz,.014,.022,.014,i%3?mint:neonPink,true,'seed')
+  if(i%2===0)put('glowSeed',mx,my,mz,.034,.044,.034,i%4?mint:neonPink)
+ }
+ // Mineral amethyst crystal border rising out of the Northern showcase crown, clear of the last table & sign.
+ for(let j=0;j<9;j++){
+  const x=-1.88+j*.43
+  ball(x,2.24,.04,.40,.22,.32,rock[j%7],false,'stone')
+  if(j%2===0)gem(x,2.28,.16,.18)
  }
 }
-// Keep the two builders visible past the cave return by using the vacant peg bay
-// between Clickle and the first card. All scheduled faces remain on the fixture.
+// Foreground-right alien kids admiring a miniature robot on a glowing crystal-base pedestal,
+// plus flanking faceted purple-amethyst crystal rock columns and the right inset test-pilot booth.
 function crew(){
- const F=frame(-.583,1.081,69.333,-PI/2-.119,1.31)
- const {ball,put,box,beam,cyl,shadow}=F
- box(0,-.006,0,.724,.021,.36,'#483054')
- for(const d of [-1,1])box(d*.263,-.055,-.053,.04,.107,.264,'#8e4e49')
- box(0,.007,.166,.718,.018,.02,gold)
- for(const d of [-1,1]){
-  const x=d*.207, h=d<0?.489:.403, body=d<0?gold:'#78e5bc',skin=d<0?'#27c6ca':'#d788ef'
-  shadow(x,.007,0,.127,.114,ink)
-  for(const k of [-1,1]){
-   box(x+k*.051,.044,.02,.079,.071,.124,ink)
-   box(x+k*.051,.062,.039,.073,.048,.115,'#a5533a')
-   beam([x+k*.05,.075,0],[x+k*.037,.167,0],.031,'#553768')
+ const rock=['#491f4c','#301b3e','#6b2956','#391a3f','#5a295a','#251732','#451941']
+ const crystal=(F,x,y,z,r,dir=1)=>{
+  for(const [dx,dy,dz,s,c] of [
+   [0,2.1,0,.38,'#b830ff'],[dir*.75,1.45,.32,.32,'#e94cff'],[-dir*.68,1.32,-.28,.30,'#9c28eb'],
+   [dir*.36,1.68,-.42,.28,'#ff66ea']
+  ]){
+   const v=[x+dx*r,y+dy*r,z+dz*r]
+   F.beam([x,y,z],v,r*s,c,false,'gem')
+   F.face([v,[x+r*dx*.42-r*.16,y+.45*r,z+r*dz*.42+.2*r],[x+r*dx*.42+r*.16,y+.55*r,z+r*dz*.42+.24*r]],['#fff6ff','#b12cf2','#ff88fd'])
   }
-  put('flute',x,(h+.025)*.5,0,.11,h-.237,.088,body,0,0,-d*.073)
-  box(x,.175,.086,.121,.068,.019,body)
-  box(x,.212,.085,.169,.018,.024,'#754035')
-  box(x,.212,.101,.043,.029,.01,sun)
-  cyl(x,h-.133,0,.089,.046,'y',d<0?'#6e2c54':'#227179')
-  ball(x,h,0,.137,.135,.115,skin)
-  for(let i=0;i<5;i++){
-   const a=i*.51-.86
-   const v=[x+d*(.151+.074*cos(a)),h+.113*sin(a)+.061,-.067]
-   beam([x+d*.045,h+.024,-.011],v,.071,i%2?skin:d<0?'#12869d':'#9f55ce',false,'gem')
-  }
-  if(d>0){
-   put('flute',x,h+.103,0,.137,.113,.102,'#ea9eff')
-   for(const s of [-1,1])put('gem',x+.116*s,h+.057,.037,.044,.158,.055,mint,0,0,-s*.58)
-  }
-  for(const k of [-1,1]){
-   const u=x+k*.049-d*.028
-   cyl(u,h+.004,.095,.039,.031,'z',d<0?gold:'#7c49af')
-   cyl(u,h+.005,.114,.031,.018,'z',ink)
-   ball(u-.009,h+.017,.124,.009,.012,.006,'#ffffee',true,'seed')
-   box(u,h-.047,.099,.022,.009,.012,'#ff8983',0,0,k*.41)
-  }
-  ball(x-d*.029,h-.058,.106,.023,.013,.016,'#62234c')
-  for(const k of [-1,1]){
-   const a=[x+k*.072,h-.15,.032],b=[x+k*.064-d*.032,h-.224,.112]
-   const c=d<0?[-.076+k*.041,.309+k*.009,.117]:[.056+k*.034,.161+k*.026,.117]
-   beam(a,b,.035,body);beam(b,c,.026,'#563367')
-   ball(...c,.031,.032,.028,skin)
-  }
+  F.put('glowSeed',x,y+r*.95,z,r*.88,r*1.12,r*.88,berry)
  }
- sprue(F,-.034,.35,.126,.076,'#fa704b')
- eye(F,.006,.188,.126,.041,fire)
- box(.006,.115,.125,.061,.061,.045,C.ivo)
+
+ // ---- 1. FOREGROUND-RIGHT VIGNETTE: TWO EXCITED ALIEN KIDS + GLOWING CRYSTAL-BASE PEDESTAL + MINI-ROBOT ----
+ // Placed cleanly off the wide yellow-dashed aisle (x >= -1.55) and clear of the right rock crag & S5/I (z <= 62.6).
+ const V=frame(-1.26,FLOOR,62.30,-PI/2-.16,1)
+ const {ball,put,box,beam,cyl,face,shadow}=V
+
+ // Glowing crystal-base display pedestal right in front of the two kids (lx=0.02, lz=0.16)
+ const px=.02, pz=.16
+ shadow(px,.004,pz,.26,.24,'#1a0f26')
+ box(px,.04,pz,.38,.08,.36,'#3a2046')                                // dark plum plinth base
+ box(px,.085,pz,.36,.02,.34,gold)                                    // lower gold frame trim
+ box(px,.44,pz,.38,.06,.36,'#4b2858')                                // beveled top cap
+ box(px,.474,pz,.35,.018,.33,'#e6d9e8')                              // light tabletop pad
+ box(px,.412,pz,.39,.022,.37,gold)                                   // upper gold trim lip
+ // Four corner pillars framing the open glowing crystal vitrine base
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  box(px+sx*.162,.25,pz+sz*.152,.052,.34,.052,'#442450')
+  box(px+sx*.168,.25,pz+sz*.158,.018,.32,.018,gold)
+ }
+ // Recessed dark-violet vitrine core packed with glowing faceted purple-amethyst crystals!
+ box(px,.25,pz,.26,.31,.24,'#221032')
+ crystal(V,px-.05,.10,pz+.04,.11,1)
+ crystal(V,px+.06,.10,pz-.01,.095,-1)
+ put('glass',px,.25,pz+.155,.28,.29,.008,'#f0b8ff')
+ put('glass',px-.165,.25,pz,.008,.29,.26,'#f0b8ff')
+ face([[px-.14,.11,pz+.162],[px+.14,.11,pz+.162],[px+.14,.39,pz+.162],[px-.14,.39,pz+.162]],[berry,neonPink,'#8a20d8',berry],'glow')
+ // Miniature articulated orange/ivory Bolt Crew robot standing proudly on the pedestal top!
+ const rx=px-.02, ry=.486, rz=pz+.01
+ shadow(rx,ry+.002,rz,.09,.08,'#7c6788')
+ eye(V,rx,ry+.192,rz,.044,fire)
+ cyl(rx,ry+.232,rz,.018,.012,'y',gold)
+ box(rx,ry+.122,rz,.082,.072,.054,C.ivo)
+ box(rx,ry+.126,rz+.029,.052,.042,.010,fire)
+ cyl(rx,ry+.126,rz+.036,.014,.008,'z',gold)
  for(const k of [-1,1]){
-  beam([.006+k*.018,.096,.125],[.006+k*.03,.032,.125],.014,ink)
-  box(.006+k*.034,.024,.135,.037,.033,.041,fire)
-  ball(.006+k*.038,.132,.132,.023,.021,.024,fire)
+  // articulated legs & chunky orange boots
+  beam([rx+k*.024,ry+.088,rz],[rx+k*.036,ry+.030,rz],.015,ink)
+  box(rx+k*.038,ry+.020,rz+.010,.042,.034,.056,fire)
+  box(rx+k*.038,ry+.008,rz+.014,.044,.012,.060,gold)
+  // left arm fitted, right shoulder waiting for the orange snap-pauldron Kid 2 is attaching!
+  beam([rx+k*.048,ry+.142,rz],[rx+k*.074,ry+.096,rz+.02],.013,ink)
+  ball(rx+k*.074,ry+.096,rz+.02,.018,.018,.018,k<0?fire:gold)
+  if(k<0)ball(rx+k*.052,ry+.146,rz,.026,.024,.026,fire)
  }
- // Riveted end cap and a small test pilot on the clear rear of the island.
- const G=frame(-.831,1.075,63.735,-PI/2-.42)
+ // Loose tiny snap-parts resting on the pedestal beside the mini-robot
+ box(px+.10,ry+.016,pz+.09,.036,.024,.028,fire,0,.4,0)
+ cyl(px+.12,ry+.016,pz+.03,.020,.022,'y',berry)
+
+ // ---- LEFT ALIEN KID (Turquoise crystal-fin builder in marigold utility smock holding salmon sprue) ----
+ const K1=frame(-1.54,FLOOR,62.34,-PI/2+.65,1)
+ K1.shadow(0,.005,0,.17,.16,ink)
+ for(const k of [-1,1]){
+  // chunky boots & trousers
+  K1.box(k*.064,.052,.022,.094,.086,.15,ink)
+  K1.box(k*.064,.074,.042,.088,.056,.138,'#a8563c')
+  K1.beam([k*.062,.092,0],[k*.046,.218,0],.038,'#523564')
+ }
+ // marigold utility smock, pockets, leather belt, satchel bag
+ K1.put('flute',0,.41,0,.145,.34,.118,gold,0,0,-.04)
+ K1.box(0,.275,.106,.155,.092,.024,'#f09b18')
+ K1.box(0,.33,.108,.215,.026,.030,'#754035')
+ K1.box(0,.33,.126,.056,.038,.012,sun)
+ K1.box(-.145,.295,-.02,.068,.135,.12,'#c87222',0,0,.16)             // side builder satchel
+ K1.box(-.148,.34,-.02,.072,.038,.124,gold,0,0,.16)
+ K1.cyl(0,.59,0,.108,.056,'y','#6e2c54')                             // plum collar scarf
+ // Expressive turquoise head with swept-back multi-layered crystal fins
+ K1.ball(0,.74,0,.165,.162,.142,'#26c6cf')
+ for(let i=0;i<6;i++){
+  const a=i*.48-.95
+  const v=[-.03,-.04+i*.012,-.02]
+  const tip=[-.06-.03*(i%2),.76+.17*sin(a)+.08,-.19-.14*cos(a)]
+  K1.beam([v[0],.74+v[1],v[2]],tip,.082,i%2?'#4de4e8':'#148ea6',false,'gem')
+ }
+ // Large glossy dark eye with bright gold iris ring & crisp catchlight
+ for(const k of [-1,1]){
+  const u=k*.074
+  K1.cyl(u,.745,.118,.048,.034,'z',gold)
+  K1.cyl(u,.746,.138,.038,.020,'z',ink)
+  K1.ball(u-.012,.762,.150,.012,.015,.008,'#ffffff',true,'seed')
+  K1.box(u,.688,.124,.026,.011,.012,'#ff8c86',0,0,k*.35)
+ }
+ K1.ball(0,.672,.132,.028,.015,.018,'#62234c')
+ // Articulated arms reaching forward holding up a bright salmon sprue with missing piece!
+ for(const k of [-1,1]){
+  const sh=[k*.115,.54,.03], el=[k*.105,.46,.16], hd=[k*.052,.535,.275]
+  K1.beam(sh,el,.042,gold);K1.beam(el,hd,.032,'#563367')
+  K1.ball(...hd,.038,.038,.034,'#26c6cf')
+ }
+ sprue(K1,0,.62,.295,.092,'#fa704b')
+
+ // ---- RIGHT ALIEN KID (Shorter lilac petal-crest builder in mint apron fitting shoulder piece onto mini-bot) ----
+ const K2=frame(-1.05,FLOOR,62.46,-PI/2-.72,1)
+ K2.shadow(0,.005,0,.15,.14,ink)
+ for(const k of [-1,1]){
+  K2.box(k*.056,.044,.018,.082,.072,.13,ink)
+  K2.box(k*.056,.062,.036,.076,.048,.12,'#a5533a')
+  K2.beam([k*.054,.080,0],[k*.040,.182,0],.033,'#5a3b70')
+ }
+ // violet tunic + cute mint-green craftsman apron with pocket
+ K2.put('flute',0,.34,0,.128,.275,.104,'#7a48b8',0,0,.05)
+ K2.box(0,.285,.092,.144,.165,.026,'#74e8bc')
+ K2.box(0,.235,.108,.112,.064,.016,'#52c69c')
+ K2.cyl(0,.49,0,.095,.046,'y','#227179')
+ // Expressive lilac head with bell-petal crest, triangular luminous aqua/mint ears & happy smile
+ K2.ball(0,.625,0,.152,.148,.128,'#d788ef')
+ K2.put('flute',0,.738,0,.158,.128,.118,'#ea9eff')
+ for(let i=0;i<5;i++){
+  const a=i*.54-1.08
+  K2.beam([0,.66,-.02],[sin(a)*.12,.72+.08*cos(a),-.15-.05*cos(a)],.068,i%2?'#e89eff':'#9f55ce',false,'gem')
+ }
+ for(const s of [-1,1]){
+  K2.put('gem',s*.152,.665,.02,.052,.185,.062,'#d788ef',0,0,-s*.72)
+  K2.put('gem',s*.156,.665,.042,.030,.128,.032,mint,0,0,-s*.72,true)
+ }
+ // Joyful squinting eyes & wide delighted smile
+ for(const k of [-1,1]){
+  const u=k*.058
+  K2.box(u,.632,.122,.042,.014,.016,ink,0,0,k*-.36)
+  K2.box(u,.642,.122,.042,.014,.016,ink,0,0,k*.36)
+  K2.box(u*1.25,.592,.118,.026,.011,.012,'#ff7ca8')
+ }
+ K2.box(0,.572,.126,.056,.024,.016,'#62234c')
+ K2.box(0,.564,.130,.034,.011,.012,'#ff8eb6')
+ // Arms reaching eagerly toward the miniature robot's shoulder holding the bright orange pauldron!
+ for(const k of [-1,1]){
+  const sh=[k*.098,.455,.028], el=[k*.088,.395,.145], hd=[k*.042,.445,.255]
+  K2.beam(sh,el,.036,'#7a48b8');K2.beam(el,hd,.028,'#8f5ad0')
+  K2.ball(...hd,.033,.033,.030,'#d788ef')
+ }
+ // Bright orange shoulder piece poised in Kid 2's hands right beside the mini-bot!
+ K2.ball(0,.46,.278,.038,.032,.034,fire)
+ K2.cyl(0,.46,.298,.016,.012,'z',gold)
+
+ // ---- 2. MINI WORKBENCH TEST-BOT STAND ON WEST END OF S5/I (matches right midground bot in 03.png) ----
+ const G=frame(-.88,1.075,63.65,-PI/2-.38)
  G.box(0,-.024,0,.241,.047,.252,'#48204b')
  G.box(0,.013,0,.242,.027,.241,gold)
- G.box(0,.165,-.081,.223,.285,.031,'#6e296e')
- G.box(0,.321,0,.238,.044,.241,C.navy)
- G.box(0,.297,0,.177,.015,.178,sun,0,0,0,true)
+ G.box(0,.105,0,.072,.14,.068,'#9a5a32')
+ G.box(0,.195,0,.155,.046,.11,gold)
+ eye(G,0,.275,.012,.060,fire)
+ G.cyl(0,.312,.014,.062,.020,'y',gold)
  for(const d of [-1,1]){
-  G.cyl(d*.096,.16,.089,.011,.299,'y',gold)
-  G.box(d*.036,.047,.016,.047,.041,.074,ink)
-  G.beam([d*.043,.113,.02],[d*.067,.15,.069],.015,fire)
+  G.beam([d*.072,.195,.01],[d*.135,.155,.065],.014,C.org)
+  G.ball(d*.135,.155,.065,.022,.022,.022,gold)
  }
- G.put('flute',0,.104,.016,.059,.095,.054,C.vio)
- eye(G,0,.202,.012,.066,fire)
- G.cyl(0,.239,.014,.066,.022,'y',gold)
- // Copper sample tree fixed to the return of the mineral portal.
+
+ // ---- 3. RIGHT FOREGROUND FACETED AMETHYST CRYSTAL COLUMN & GLOWING INSET TEST-PILOT BOOTH ----
+ // Hugs the west-facing edge of the right portal rock cheek (x=-1.26, z=60.48), zero aisle intrusion.
+ const RB=frame(-1.26,1.46,60.48,-PI/2-.35)
+ // Beveled dark-plum & gold inspection booth housing
+ RB.box(0,-.26,0,.38,.09,.30,'#44204c')
+ RB.box(0,-.205,.02,.39,.03,.32,gold)
+ RB.box(0,.28,0,.39,.10,.31,'#44204c')
+ RB.box(0,.225,.02,.39,.028,.32,gold)
+ RB.box(0,.01,-.12,.34,.44,.04,'#2b163b')
+ RB.box(0,.205,.0,.28,.024,.22,sun,0,0,0,true)
+ RB.face([[-.15,.19,.10],[.15,.19,.10],[.15,-.18,.10],[-.15,-.18,.10]],['#ffd868','#ffd868','#281408','#281408'],'glow')
+ for(const d of [-1,1]){
+  RB.box(d*.172,.01,.0,.042,.44,.28,'#4e2658')
+  RB.cyl(d*.152,.01,.132,.016,.42,'y',gold)
+ }
+ RB.put('glass',0,.01,.138,.30,.40,.008,'#d4f4ff')
+ // Cheerful waving cyan-faced, orange-helmeted test-pilot inside the glowing booth!
+ RB.put('flute',0,-.10,.01,.086,.13,.072,'#6e3ba8')
+ RB.box(0,-.08,.048,.076,.06,.02,gold)
+ eye(RB,0,.045,.012,.072,C.cyan)
+ RB.put('dome',0,.078,.006,.082,.072,.078,fire)
+ RB.cyl(0,.108,.012,.084,.018,'y',gold)
+ for(const d of [-1,1])RB.cyl(d*.078,.048,.012,.024,.024,'x',gold)
+ // Waving thumbs-up arm!
+ RB.beam([-.068,-.05,.02],[-.115,-.02,.085],.018,'#6e3ba8')
+ RB.ball(-.115,-.02,.085,.026,.026,.024,gold)
+ RB.box(-.115,.006,.088,.012,.028,.012,gold)
+ // Faceted amethyst rock column & glowing purple-magenta crystal spires above & below the right booth
+ const RC=frame(-1.26,0,60.48,-PI/2-.35)
+ for(const [y,s,c] of [[.34,.28,rock[0]],[.68,.30,rock[2]],[.98,.26,rock[4]],[1.98,.28,rock[1]],[2.38,.32,rock[2]],[2.78,.28,rock[4]]]){
+  RC.put('stone',.06,y,-.08,s*1.2,s*1.3,s,c,.4*y,.3,y*.5)
+ }
+ crystal(RC,.02,2.08,.06,.19,-1)
+ crystal(RC,-.04,2.46,.02,.17,1)
+ crystal(RC,-.02,.28,.08,.18,-1)
+ crystal(RC,.06,.72,.05,.15,1)
+
+ // ---- 4. LEFT FOREGROUND FACETED AMETHYST CRYSTAL COLUMN & COPPER GAUNTLET SAMPLE RACK ----
  const rack=frame(-3.665,1.491,60.206,-PI/2+.48)
  rack.box(0,0,0,.426,1.57,.042,'#371936')
  for(let j=-1;j<=1;j++){
@@ -989,51 +1328,121 @@ function crew(){
    for(let i=-1;i<=1;i++)rack.box(d*.097+.039*i,y-.048,.089,.031,.106,.065,gold,.32)
   }
  }
+ // Faceted purple-amethyst rock column & glowing crystal clusters flanking the left portal edge
+ const LC=frame(-3.68,0,60.12,-PI/2+.48)
+ for(const [y,s,c] of [[.30,.32,rock[2]],[.65,.28,rock[0]],[.95,.26,rock[4]],[2.32,.30,rock[2]],[2.72,.34,rock[4]],[3.08,.28,rock[1]]]){
+  LC.put('stone',-.08,y,-.06,s*1.3,s*1.2,s,c,.5*y,.2,y*.4)
+ }
+ crystal(LC,.04,2.30,.08,.20,1)
+ crystal(LC,-.06,2.68,.06,.18,-1)
+ crystal(LC,.04,.24,.08,.18,1)
+ crystal(LC,-.04,.64,.06,.15,-1)
+}
+// Helper for collectible low-poly mini-bots displayed inside the rear glowing showcase cubbies.
+function showcaseBot(R,x,y,z,style){
+ const pal=[
+  [fire,gold,C.ivo,mint],[C.cyan,C.bl,C.ivo,sun],[C.red,gold,ink,mint],
+  [berry,C.pink,C.cyan,sun],[C.brz,C.lime,C.ivo,pear],[C.teal,C.org,steel,mint],
+  [gold,fire,C.navy,sun]
+ ][style%7]
+ const [c1,c2,c3,glowCol]=pal
+ R.box(x,y+.012,z,.24,.024,.18,ink)                                  // dark display plinth
+ const k=style%4
+ if(k===0){
+  // Chunky upright mecha-bot
+  R.box(x,y+.15,z,.13,.13,.09,c1)
+  R.box(x,y+.15,z+.048,.08,.07,.016,c2)
+  R.ball(x,y+.255,z,.056,.052,.050,c3)
+  R.box(x,y+.255,z+.046,.054,.020,.014,glowCol,0,0,0,true)
+  for(const d of [-1,1]){
+   R.box(x+d*.092,y+.15,z,.042,.12,.048,c2,0,0,d*.18)
+   R.box(x+d*.046,y+.056,z,.046,.076,.062,c1)
+  }
+ } else if(k===1){
+  // Compact wheeled rover-bot with turret head
+  R.box(x,y+.082,z,.20,.068,.11,c1)
+  R.box(x-.04,y+.14,z,.09,.064,.095,c3)
+  R.box(x+.04,y+.145,z,.075,.075,.075,c2)
+  R.box(x+.04,y+.15,z+.042,.042,.024,.014,glowCol,0,0,0,true)
+  for(const d of [-1,1])R.cyl(x+d*.068,y+.048,z+.058,.034,.024,'z',ink)
+ } else if(k===2){
+  // Tall articulated strider-walker
+  R.box(x,y+.215,z,.12,.075,.075,c1)
+  R.ball(x,y+.285,z,.046,.042,.042,c2)
+  R.box(x,y+.285,z+.038,.038,.018,.012,glowCol,0,0,0,true)
+  for(const d of [-1,1]){
+   R.beam([x+d*.042,y+.185,z],[x+d*.078,y+.11,z],.018,c2)
+   R.beam([x+d*.078,y+.11,z],[x+d*.052,y+.028,z],.016,c1)
+   R.box(x+d*.052,y+.028,z,.048,.024,.064,c3)
+  }
+ } else {
+  // Twin-claw / stacked tower-bot
+  R.box(x,y+.075,z,.16,.075,.10,c1)
+  R.box(x,y+.15,z,.12,.070,.09,c2)
+  R.box(x,y+.22,z,.09,.065,.08,c3)
+  R.ball(x,y+.285,z,.042,.042,.042,glowCol,true,'seed')
+  for(const d of [-1,1])R.beam([x+d*.07,y+.14,z],[x+d*.105,y+.23,z+.02],.014,c2)
+ }
 }
 function shopFinish(){
  const F=frame(0,0,69,-PI/2),{box,face}=F
- // Split hex pavers with a broken line of reflected honey and violet highlights.
+ // Split hex pavers with a broken line of reflected honey, cyan and violet highlights (wide yellow-dashed aisle stays 100% open).
  const plum=['#392642','#422c4c','#34253f','#452b49','#32233f','#3c2743']
  box(-1.656,.0805,4.348,4.236,.001,8.744,'#251d33')
  for(let i=0;i<14;i++)for(let j=0;j<26;j++){
   const x=-3.61+i*.293,z=.239+.338*j+(i%2)*.169
   if(z>8.555)continue
   const k=(17*i+11*j)%6,p=plum[k]
-  const q=i===4&&j%4===1?'#9a5560':i===7&&j%3===0?'#5c5182':plum[(k+1)%6]
+  const q=i===4&&j%4===1?'#a45f5e':i===7&&j%3===0?'#65588c':i===2&&j%3===1?'#345668':plum[(k+1)%6]
   face(Array.from({length:6},(_,n)=>[x+.191*cos(n*PI/3),.082,z+.191*sin(n*PI/3)]),[p,p,q,q,p,p])
  }
  for(let i=0;i<7;i++){
   F.shadow(-3.306,.083,8.05-i*1.15,.648,.533,'#261831')
   for(let k=0;k<3;k++)box(-2.767+k*.124,.0832,8.15-i*1.15-.077*k,.126,.001,.054,['#2c7e86','#3f5470','#403456'][k],0,-.28)
  }
- // Small die-cut advertisements in the vacant upper band of the peg fixture.
- // Original hanging stock and the open lower hooks remain accessible.
+ // ---- REAR GLOWING SHOWCASE CUBBIES (2 rows x 7 illuminated cubbies packed with collectible bots) ----
  const R=frame(-2,.08,69.08,-PI/2)
- for(let i=0;i<9;i++){
-  if(i===2||i===3||i===4)continue
-  const x=.243+i*.395,c=[fire,'#41bce4',pear,'#11b3aa',C.red,berry,'#cf703c',gold,C.bl][i]
-  R.box(x,1.777,0,.36,.438,.051,c)
-  R.box(x,1.764,.029,.301,.344,.016,'#381c49')
-  R.box(x,1.656,.043,.261,.036,.011,steel)
-  R.box(x,1.775,.049,.134,.137,.026,c,0,0,.16)
-  R.box(x,1.866,.049,.156,.08,.024,'#ffeace')
-  R.box(x,1.865,.062,.092,.03,.012,ink)
-  for(const d of [-1,1]){
-   R.box(x+d*.091,1.786,.047,.048,.118,.029,c,0,0,d*(i%3-1)*.67)
-   R.box(x+d*.056,1.699,.053,.046,.083,.03,c,0,0,d*.32)
+ // Dark plum lower storage cabinetry with recessed drawers & brass handles
+ R.box(1.78,.42,-.12,3.62,.84,.36,'#2f213b')
+ R.box(1.78,.855,-.06,3.64,.045,.42,'#462d54')
+ R.box(1.78,.862,.152,3.62,.024,.02,gold)
+ for(let i=0;i<7;i++){
+  const cx=.28+i*.50
+  for(let r=0;r<2;r++){
+   const dy=.22+r*.36
+   R.box(cx,dy,.068,.43,.29,.02,'#3c2b4a')
+   R.box(cx,dy+.04,.082,.14,.024,.014,gold)
   }
-  R.cyl(x-.132,1.939,.029,.025,.012,'z',gold)
  }
- for(const [x,y,w] of [[.425,1.524,.795],[2.79,1.524,1.68],[1.829,2.042,3.597]]){
-  R.box(x,y,-.18,w,.052,.414,'#7a3042')
-  R.box(x,y-.008,.032,w-.012,.024,.017,gold)
+ // Two glowing golden-amber showcase cubby rows (y=0.88..1.42 and y=1.44..1.98)
+ R.box(1.78,1.45,-.18,3.62,1.18,.06,'#251633')
+ for(const sy of [.88,1.43,2.00]){
+  R.box(1.78,sy,-.04,3.64,.048,.42,'#6e3040')
+  R.box(1.78,sy-.006,.172,3.62,.026,.022,gold)
+ }
+ for(let i=0;i<=7;i++){
+  R.box(.03+i*.50,1.44,-.04,.042,1.14,.38,'#42244c')
+  R.box(.03+i*.50,1.44,.154,.018,1.12,.016,gold)
+ }
+ for(let row=0;row<2;row++){
+  const y0=row?1.455:.905
+  for(let i=0;i<7;i++){
+   const cx=.28+i*.50
+   // Vibrant cubby back card + warm amber overhead LED bar + soft additive golden showcase wash
+   const cardCol=['#1f4b9c','#246e8c','#72264e','#2c4c96','#522878','#1f6b6e','#7a3822'][(i+row*3)%7]
+   R.box(cx,y0+.24,-.12,.45,.48,.02,cardCol)
+   R.box(cx,y0+.465,.02,.41,.022,.05,sun,0,0,0,true)
+   R.face([[cx-.21,y0+.45,.04],[cx+.21,y0+.45,.04],[cx+.21,y0+.04,-.08],[cx-.21,y0+.04,-.08]],['#ffd868','#ffd868','#301606','#301606'],'glow')
+   // Individually sculpted colorful collectible mini-bot inside every cubby!
+   showcaseBot(R,cx,y0,.01,i+row*3)
+  }
  }
 }
 // ---- the display -----------------------------------------------------------------------------------------------------------
 export default function build(){
  const {group,box}=ctx
  group('workshop0')
- enamel=batch();glass=batch()
+ enamel=batch();glass=batch();glow=batch()
  const TX=-3.38, Z0=60.95, DZ=1.15
  const defs=[
   [scrapSnap,'Scrap Snap',C.bl,.03],
@@ -1064,6 +1473,6 @@ export default function build(){
  // hazard strip on the deck in front of the tables
  for(let i=0;i<19;i++)box(-2.72,FLOOR+.004,60.5+i*.43,.1,.006,.2,i%2?'#17181c':C.yel)
  foundry();crew();shopFinish()
- enamel.finish();glass.finish(.19)
- enamel=glass=null
+ enamel.finish();glass.finish(.19);glow.finish(.44,true)
+ enamel=glass=glow=null
 }
