@@ -55,14 +55,17 @@ function gear(a,x,y,r,col){
  for(let i=0;i<16;i++){const t=i*PI/8,rr=i%2?r*.82:r;a.lineTo(x+cos(t)*rr,y+sin(t)*rr)}
  a.closePath();a.fill();a.fillStyle='#163a86';a.beginPath();a.arc(x,y,r*.35,0,PI*2);a.fill()
 }
-// Bolt Crew wordmark (Vehicles #41, keep): yellow BOLT with a tyre for the O, ivory CREW, cobalt outline, hazard bars, two gears, a bucket.
+// Bolt Crew wordmark (Vehicles #41, keep): yellow BOLT with a wheel-hub O, ivory CREW, cobalt outline, hazard bars, two gears, a bucket.
+// polish3: the O used to be a black tyre with a thin tread ring on navy, so at cart distance it dropped out and the banner read "B LT CREW".
+// It is now a letter O in the same yellow, with the same dark outline and the same cap height as its neighbours, and a lit silver hub with
+// five bolts floating in the counter (a hub, not a tyre). The yellow ring is what reads in colour, grayscale and night.
 function boltCrewLogo(a,cw,ch){
  a.fillStyle='#1f4fb0';a.fillRect(0,0,cw,ch)
  a.fillStyle='#163a86';a.fillRect(14,14,cw-28,ch-28)
  hazard(a,70,34,300,46);hazard(a,420,34,250,46);hazard(a,740,34,220,46)
  hazard(a,60,ch-84,260,46);hazard(a,400,ch-84,300,46);hazard(a,740,ch-84,230,46)
  gear(a,545,52,58,'#c3cad2');gear(a,640,86,34,'#8c96a1')
- const face='900 100px Impact,"Arial Black",sans-serif',ty=ch*.78,tyre=214
+ const face='900 100px Impact,"Arial Black",sans-serif',ty=ch*.78,tyre=200
  a.font=face;a.textBaseline='alphabetic';a.lineJoin='round'
  const w1=a.measureText('B').width+a.measureText('LT').width+a.measureText('CREW').width        // widths at 100px
  const px=Math.min(250,(cw-80-tyre-24*2-50)/w1*100)
@@ -70,13 +73,17 @@ function boltCrewLogo(a,cw,ch){
  let x=44
  const word=(s,col)=>{a.lineWidth=16;a.strokeStyle='#0c1736';a.strokeText(s,x,ty);a.fillStyle=col;a.fillText(s,x,ty);x+=a.measureText(s).width}
  word('B','#f4b81f');x+=8
- const ox=x+tyre/2,oy=ch*.5,R=tyre/2
- a.fillStyle='#17181c';a.beginPath();a.arc(ox,oy,R,0,PI*2);a.fill()
- a.strokeStyle='#3c424b';a.lineWidth=12;for(let i=0;i<20;i++){const t=i*PI/10;a.beginPath();a.moveTo(ox+cos(t)*R*.82,oy+sin(t)*R*.82);a.lineTo(ox+cos(t)*R*.97,oy+sin(t)*R*.97);a.stroke()}
- a.fillStyle='#f4b81f';a.beginPath();a.arc(ox,oy,R*.54,0,PI*2);a.fill()
- a.fillStyle='#8c96a1';for(let i=0;i<5;i++){const t=i*PI*2/5;a.beginPath();a.arc(ox+cos(t)*R*.32,oy+sin(t)*R*.32,7,0,PI*2);a.fill()}
- a.fillStyle='#17181c';a.beginPath();a.arc(ox,oy,14,0,PI*2);a.fill()
- x=ox+R+8
+ // the O: cap height of the face is about .72 of px; centred on the cap line, slightly taller for optical overshoot
+ const R=px*.385,ox=x+R+6,oy=ty-px*.36
+ a.lineJoin='round'
+ a.fillStyle='#0c1736';a.beginPath();a.arc(ox,oy,R+8,0,PI*2);a.fill()                      // dark outline, same weight as the letters
+ a.fillStyle='#f4b81f';a.beginPath();a.arc(ox,oy,R,0,PI*2);a.fill()                       // yellow ring
+ a.fillStyle='#0c1736';a.beginPath();a.arc(ox,oy,R*.58+7,0,PI*2);a.fill()                 // counter outline
+ a.fillStyle='#163a86';a.beginPath();a.arc(ox,oy,R*.58,0,PI*2);a.fill()                   // counter, the banner navy
+ a.fillStyle='#c3cad2';a.beginPath();a.arc(ox,oy,R*.27,0,PI*2);a.fill()                   // lit hub
+ a.fillStyle='#8c96a1';for(let i=0;i<5;i++){const t=i*PI*2/5-PI/2;a.beginPath();a.arc(ox+cos(t)*R*.17,oy+sin(t)*R*.17,4,0,PI*2);a.fill()}
+ a.fillStyle='#0c1736';a.beginPath();a.arc(ox,oy,5,0,PI*2);a.fill()
+ x=ox+R+8+6
  word('LT','#f4b81f');x+=24
  word('CREW','#f4ead0')
  a.fillStyle='#f4b81f';a.beginPath();a.moveTo(x+6,196);a.lineTo(x+36,150);a.lineTo(x+46,224);a.lineTo(x+36,262);a.lineTo(x-6,262);a.closePath();a.fill()

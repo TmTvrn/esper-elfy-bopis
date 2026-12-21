@@ -8,6 +8,7 @@
 // accent, landmark) and the reveals §2 (squeeze at the west threshold, then the atrium opens under the glass).
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import {daypack} from './art-outdoor.mjs'
 
 const FY=12.08                       // Attic floor finish
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -108,9 +109,15 @@ export default function build(){
  sign('Ravine Club',34.69,Y+2.95,43.5,3.2,.5,'#7a3716',-Math.PI/2,'#ffd9a0')
  tube([[34.66,Y+3.5,44.9],[34.66,Y+3.1,44.4],[34.66,Y+2.65,44.9],[34.66,Y+2.2,44.2],[34.62,Y+2.12,43.6]],.045,'#2f7bff',false,true)
  for(const z of [41.5,42.4,45.6])put('spire',34.7,Y+3.78,z,.08,.34,.08,'#9a6a4a')
- // Ravine Club camp: orange canvas tent and a navy canyon daypack on a plinth, at the south end of the trail wall, beside the threshold.
+ // Ravine Club camp: orange canvas tent and a Canyon Daypack (#134 line) on a plinth, at the south end of the trail wall, beside the threshold.
  put('tri',33.15,Y+.8,36.9,1.9,1.6,1.6,'#e5833a');box(33.15,Y+.4,36.08,.7,.8,.08,'#f4e7c3')
- blk(34.75,Y,37.0,.8,.45,.6,STONE[2]);blk(34.75,Y+.45,37.0,.46,.7,.34,'#1d2f5e');blk(34.75,Y+.95,37.05,.46,.22,.36,'#e0702a')
+ // polish3: the pack is now the #134 Ravine Club daypack (the same builder the outdoor seat uses in the nook): canyon-orange body, rust lower pocket,
+ // olive base and straps, strata ridges, a cobalt river that is also the zipper from a dark arch to the pull. Turned north-west (yaw -3PI/4) so the
+ // tent beside it does not hide the river from the camp row or the atrium; its name plate is on the plinth's north face.
+ // (It used to be a navy box pack with an orange flap that matched nothing in Products #134.)
+ blk(34.75,Y,37.0,.8,.45,.8,STONE[2])
+ daypack(34.78,Y+.45,37.0,.92,'#e8731f','#9c3a20','#6b6b2f',-3*Math.PI/4)
+ sign('Canyon Daypack',34.75,Y+.22,37.42,.7,.16,'#2a1a3d',Math.PI,'#ffe9a8')
 
  // --- Focused lighting (§12 feature layer): a track of small brass downlights on the glazed lantern edge and wall,
  // each aimed at one piece of stone or stock. By day they read as brass cans; the Night button shows the cones and pools.
@@ -242,13 +249,14 @@ export default function build(){
  // Cream "Garden Club" strip with branded product and price cards (price lines left blank for Steven to set).
  blk(18.6,Y+.07,Z0+.62,7.6,.34,.62,'#f4e7c3');put('round',14.85,Y+.24,Z0+.62,.4,.34,.34,'#f4e7c3');put('round',22.35,Y+.24,Z0+.62,.4,.34,.34,'#f4e7c3')
  sign('Garden Club',18.6,Y+.27,Z0+.3,7.0,.34,'#f4e7c3',0,'#e0566a')
- // Wordmark banner over the letters, hung between two tall stalks.
- for(const x of [14.65,23.45]){beam([x,Y+.45,LZ+.6],[x,Y+4.3,LZ+.6],.06,'#6aa24a');put('seed',x,Y+4.4,LZ+.6,.14,.14,.14,'#f5c92e')}
- sign('Mudberry Garden Club',19.05,Y+3.9,LZ+.55,8.5,.95,'#2c3a1c',0,'#ffe9a8')
+ // Wordmark banner hung between two tall stalks, ABOVE the letters (polish3: it used to sit at letter-top height and cover the antennae
+ // and the clay strokes; the letters are the sign, the banner is only the name tag over them). Letter beads top out at Y+3.3.
+ for(const x of [14.65,23.45]){beam([x,Y+.45,LZ+.6],[x,Y+5.5,LZ+.6],.06,'#6aa24a');put('seed',x,Y+5.6,LZ+.6,.14,.14,.14,'#f5c92e')}
+ sign('Mudberry Garden Club',19.05,Y+4.95,LZ+.55,8.5,.95,'#2c3a1c',0,'#ffe9a8')
  // Product table: Clay Letter Bed stock with a standing card and three blank price tags.
  blk(22.9,Y,Z0+1.3,1.5,.78,.8,'#f4e7c3')
  for(let k=0;k<3;k++)blk(22.5+k*.4,Y+.78,Z0+1.3,.3,.2,.22,CLAY[k+1])
- sign('Clay Letter Bed',22.9,Y+1.28,Z0+.95,1.3,.34,'#2c3a1c',0,'#ffe9a8')
+ sign('Clay Letter Bed',22.9,Y+.5,Z0+.89,1.3,.34,'#2c3a1c',0,'#ffe9a8')   // polish3: fascia on the table front instead of a card standing up in the letters' sightline
  for(let k=0;k<3;k++){beam([22.5+k*.4,Y+.98,Z0+1.1],[22.5+k*.4,Y+1.12,Z0+1.1],.01,'#222');box(22.5+k*.4,Y+1.16,Z0+1.1,.22,.1,.02,'#fff1c4',0,0,0,true)}
  // Play: ball pit (clay ring, berry balls), crawl-through worm tunnel, step stones and grip mats.
  {
