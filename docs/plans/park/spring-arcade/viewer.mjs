@@ -1,3 +1,5 @@
+import {brightBypass} from './bright-bypass.mjs'
+import {tideWay} from './tide-way.mjs'
 import {shiftBriefing} from './shift-briefing.mjs'
 import {stockControl} from './stock-control.mjs'
 import {canopyDining} from './canopy-dining.mjs'
@@ -29,7 +31,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
 fit();boh();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
-signs();seedCourt();nightRig();ctx.finish()
+signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
 const views={
  'artStarPost':["Star Post · numbered tills","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first tills seen from the quick shopping route."],
  'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Take a chilled order from the service hatch to the bay."],

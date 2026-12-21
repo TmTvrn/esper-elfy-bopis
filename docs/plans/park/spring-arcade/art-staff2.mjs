@@ -308,7 +308,410 @@ export default function build(){
  use('shell0')
  {const top=.14
   equipBay(-59.2,82.95,3.1,.95,top,'Wheeled equipment',{stop:'n'})
-  plateUnit(-58.32,83.43,0,top)
+  // The working SV faces east. Keep the factory caddy next to it and both
+  // of the basement caddies in their parked configuration. Datum is the
+  // near stall top, x=-58.40, z=83.40. The door leveller ends at z=-.60.
+  const ink='#16142b',navy='#262345',rubber='#24202d',graph='#423b52',steel='#7d7897',silver='#d2cee1',
+   copper='#b95849',brass='#ff9950',gold='#ffb704',lemon='#ffe465',milk='#fffadb',pink='#ff5385',coral='#ff5842',
+   plum='#772460',lilac='#ca93ff',mint='#6bffdf',aqua='#26ccd0',teal='#157b88',ice='#e4fffe',S=[-1,1],tau=PI*2
+  // Bake gradients, contact shade and specular strips into two local batches.
+  const hard={p:[],c:[]},soft={p:[],c:[]},colors=new Map()
+  function color(c){
+   if(typeof c!=='string')return c
+   if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
+   return colors.get(c)
+  }
+  const tint=(c,k)=>color(c).map(v=>v*k)
+  const add=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t)
+  function face(p,c,opacity){
+   const b=opacity?soft:hard
+   for(let i=2;i<p.length;i++)for(const j of [0,i-1,i]){
+    b.p.push(p[j][0],p[j][1],-p[j][2]);b.c.push(...color(c[j]||c[0]))
+    if(opacity)b.c.push(opacity[j]??opacity[0])
+   }
+  }
+  const quad=(a,b,c,d,L,H=L)=>face([a,b,c,d],[L,L,H,H])
+  const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*tau/n,i))
+  function bridge(a,b,L,H){
+   for(let i=0;i<a.length;i++){
+    const j=(i+1)%a.length,k=.77+.22*cos((i+.5)*tau/a.length+.72)+.07*sin(i*12.13)
+    quad(a[i],a[j],b[j],b[i],tint(L,k),tint(H,k))
+   }
+  }
+  // Axis 2 places wheels, gauge faces and the hose drum in the wall plane.
+  function spin(x,y,z,profile,n=8,axis=1){
+   let prev,base
+   for(const [h,r,c,w=r] of profile){
+    const pts=ring(n,t=>axis===1?[x+r*cos(t),y+h,z+w*sin(t)]:axis===2?[x+r*cos(t),y+w*sin(t),z+h]:[x+h,y+r*cos(t),z+w*sin(t)])
+    if(prev)bridge(prev,pts,base,c)
+    else face(pts,[tint(c,.62)])
+    prev=pts;base=c
+   }
+   face(prev,[base])
+  }
+  const disk=(x,y,z,r,d,c,C=c,axis=1,n=8)=>spin(x,y,z,[[-d/2,r,c],[d/2,r,C]],n,axis)
+  function orb(x,y,z,w,h,d,c,C,n=7){
+   const l=ring(n,t=>[x+w*.85*cos(t),y-h*.43,z+d*.85*sin(t)])
+   const u=ring(n,t=>[x+w*cos(t),y+h*.24,z+d*sin(t)])
+   bridge(l,u,c,C)
+   for(let i=0;i<n;i++){
+    const j=(i+1)%n
+    face([l[i],l[j],[x,y-h,z]],[c,c,tint(c,.56)])
+    face([u[i],u[j],[x,y+h,z]],[C,tint(C,.9),tint(C,1.45)])
+   }
+  }
+  function block(x,y,z,w,h,d,c,C=c,b=0){
+   const a=w/2,k=h/2
+   const cross=b?[[-a+b,-k],[a-b,-k],[a,-k+b],[a,k-b],[a-b,k],[-a+b,k],[-a,k-b],[-a,-k+b]]:[[-a,-k],[a,-k],[a,k],[-a,k]]
+   const side=s=>cross.map(([u,v])=>[x+u,y+v,z+s*d/2])
+   const f=side(-1),g=side(1)
+   bridge(f,g,C,c)
+   for(const p of [f,g])face(p,cross.map(([,v])=>v<0?c:C))
+  }
+  function bar(p,q,r,c,C=c,R=r,n=5){
+   const a=new T.Vector3(...q).sub(new T.Vector3(...p)).normalize()
+   const u=a.clone().cross(Math.abs(a.y)>.98?QX:QY).normalize(),v=a.clone().cross(u)
+   const path=(o,s)=>ring(n,t=>add(add(o,u.toArray(),s*cos(t)),v.toArray(),s*sin(t)))
+   bridge(path(p,r),path(q,R),c,C)
+  }
+  function line(path,r,c,C=c){
+   for(let i=1;i<path.length;i++)bar(path[i-1],path[i],r,c,C,r,6)
+  }
+  function pool(x,y,z,w,d,c=ink,k=.8){
+   const a=ring(12,t=>[x+w*cos(t),y,z+d*sin(t)])
+   a.forEach((p,i)=>face([[x,y,z],p,a[(i+1)%a.length]],[c],[k,0,0]))
+  }
+  function glint(x,y,z,r,c=milk){
+   for(const s of S){
+    face([[x-r*s,y,z],[x,y-r*.13,z],[x,y+r*.13,z]],[c])
+    face([[x,y-r*1.4*s,z],[x-r*.13,y,z],[x+r*.13,y,z]],[c])
+   }
+  }
+  // Brushed silver S and the lightning V are raised metal inlays. The V
+  // becomes the wraparound nose stripe. Lettering reads from either flank.
+  function badge(x,y,z,s,w){
+   const p=(u,v)=>[x+w*(u-.5)*-s,y+v*w,z]
+   // Opposite edges of the S in a single continuous ribbon.
+   const stroke=[[.028,.041,.063,.098],[.239,.041,.205,.098],[.273,.06,.22,.108],
+    [.289,.102,.215,.125],[.279,.15,.099,.125],[.249,.18,.065,.143],
+    [.133,.18,.056,.188],[.126,.19,.071,.236],[.139,.207,.109,.265],[.313,.207,.35,.265]]
+   for(let i=1;i<stroke.length;i++){
+    const [a,b,c,d]=stroke[i-1],[e,f,g,h]=stroke[i]
+    quad(p(a,b),p(e,f),p(g,h),p(c,d),i<4?steel:milk,i<4?milk:silver)
+   }
+   quad(p(.399,.041),p(.465,.041),p(.36,.192),p(.287,.192),gold,lemon)
+   quad(p(.399,.041),p(.465,.041),p(.658,.279),p(.585,.279),brass,lemon)
+   quad(p(.63,.243),p(1,.243),p(1,.279),p(.658,.279),gold,lemon)
+  }
+  // A separate maker plate above the inlay, with a clear strip under the serial.
+  const unit=frame(-58.40,83.40,0,top)
+  block(.75,-.022,.025,3.096,.04,.946,ink,navy)
+  pool(.05,.003,0,1.03,.54)
+  block(.005,.294,0,1.03,.15,.47,ink,steel,.055)
+  const hull=[[-.425,.363],[-.34,.306],[.28,.308],[.516,.36],[.59,.476],[.538,.71],[.427,.86],[.21,.979],[-.19,1.02],[-.38,.982],[-.446,.86]]
+  const flank=(s,k,d)=>hull.map(([x,y])=>[x*k,.65+(y-.65)*k,s*d])
+  bridge(flank(-1,1,.241),flank(1,1,.241),graph,steel)
+  for(const s of S){
+   const a=flank(s,.934,.305)
+   bridge(flank(s,1,.241),a,steel,graph)
+   face(a,hull.map(([,h])=>h>.9?'#716783':h>.48?graph:'#251f37'))
+   badge(-.031,.405,.308*s,s,.768)
+   block(-.112,.791,.31*s,.515,.174,.025,ink,steel,.027)
+   unit.plane(svPlate(),-.112,.791,.324*s,.497,.154,s)
+   line([[-.407,.634,s*.309],[-.391,.436,s*.309],[-.32,.367,s*.309],[.22,.347,s*.309]],.012,brass,lemon)
+   // Sunburst drive wheels, chromed bosses and alternating raised tyre lugs.
+   const x=-.345,y=.179,z=s*.296
+   disk(x,y,z,.179,.122,rubber,graph,2,12)
+   for(let i=0;i<12;i++){
+    const t=i*tau/12,p=(u,d,r)=>[x+r*cos(t+u),y+r*sin(t+u),z+s*d]
+    quad(p(-.19,-.057,.182),p(.19,-.057,.182),p(.14,.055,.182),p(-.24,.055,.182),ink,steel)
+    if(i%2===0)face([p(0,.07,.115),p(-.8,.07,.032),p(.8,.07,.032)],[lemon,brass,gold])
+   }
+   disk(x,y,z+s*.062,.129,.01,ink,rubber,2,12)
+   disk(x,y,z+s*.076,.044,.024,gold,lemon,2)
+   disk(x,y,z+s*.091,.022,.012,graph,steel,2,6)
+   // Slotted pivot and flared grips on the folding yoke.
+   line([[-.34,.82,s*.227],[-.555,1.011,s*.24],[-.7,1.067,s*.25]],.046,ink,steel)
+   disk(-.433,.899,s*.271,.052,.044,steel,silver,2)
+   disk(-.433,.899,s*.298,.023,.012,ink,navy,2,6)
+  }
+  line([[.352,.605,-.308],[.492,.605,-.308],[.567,.605,-.241],[.567,.605,.241],[.49,.605,.308],[.353,.605,.308]],.013,gold,lemon)
+  for(const z of [-.20,0,.20]){
+   line([[-.54,1,z-.065],[-.648,1.072,z-.068],[-.74,1.071,z-.068],[-.754,1.071,z+.068],[-.617,1.069,z+.068],[-.54,1,z+.065]],.033,graph,ink)
+   bar([-.747,1.079,z-.066],[-.747,1.079,z+.066],.025,gold,lemon)
+  }
+  block(-.548,1.013,0,.17,.07,.43,graph,steel,.025)
+  orb(-.53,1.056,0,.073,.025,.061,'#17be4a',mint)
+  // Recycled plum detergent and a split-level mint reservoir.
+  for(const [x,y,z,c,C] of [[-.491,.58,-.164,plum,'#ff75ef'],[.265,.941,.035,teal,mint]]){
+   const H=x<0?.17:.104,w=x<0?.1:.152
+   spin(x,y,z,[[-H,w,graph],[-H+.026,w,steel],[-H+.032,w*.922,c],[H*.39,w*.92,C],[H*.47,w*.92,ice],[H,w*.74,c],[H+.018,w*.64,silver]],8)
+   disk(x,y+H+.039,z,w*.45,.045,ink,c)
+   for(let i=0;i<3;i++)block(x,y+i*.031-.055,z-w*.93,.05-i*.009,.007,.004,ice)
+   glint(x-.034,y+H*.5,z-w,.027)
+  }
+  // Pleated return hose from the tank to a bow-shaped vacuum lip.
+  const hose=new T.CatmullRomCurve3([[-.43,.86,-.16],[-.595,.785,-.241],[-.711,.52,-.261],[-.738,.267,-.211],[-.64,.133,-.093]].map(p=>new T.Vector3(...p)))
+  for(let i=0;i<24;i++)bar(hose.getPoint(i/24).toArray(),hose.getPoint((i+1)/24).toArray(),.062,ink,steel,.049,7)
+  for(const s of S){
+   for(const [h,c] of [[.036,coral],[.085,steel]])line([[-.635,h,0],[-.688,h,s*.266],[-.745,h,s*.349]],.032,c)
+   bar([-.67,.093,s*.221],[-.43,.27,s*.2],.033,steel,graph)
+  }
+  function head(x,z,r,h,c,C,n){
+   pool(x,.005,z,r*1.16,r*1.16)
+   for(let i=0;i<n;i++){
+    const p=(j,a)=>[x+r*cos((i+j)*tau/n)*a,0,z+r*sin((i+j)*tau/n)*a]
+    quad(p(.01,1),p(.99,1),add(p(.79,.81),[0,h,0]),add(p(-.21,.81),[0,h,0]),i%2?C:c,i%2?c:ink)
+   }
+   spin(x,h,z,[[0,r*.88,ink],[.042,r*.88,steel],[.05,r*.8,rubber],[.088,r*.73,graph],[.11,r*.58,steel]],n/2)
+   disk(x,h+.117,z,r*.36,.047,ink,graph)
+  }
+  head(.32,0,.355,.108,gold,lemon,32)
+  head(.614,-.307,.127,.064,coral,'#ffc8d6',18)
+  for(const s of S){
+   const arm=[[.313,.33,s*.22],[.556,.258,s*.29],[.614,.183,s*.307]]
+   line(arm,.035,brass,lemon)
+   for(const [x,y,z] of arm){
+    disk(x,y,z,.045,.084,graph,silver,2)
+    disk(x,y,z+s*.046,.023,.019,navy,ink,2,6)
+   }
+  }
+  for(let i=0;i<9;i++)disk(.725,.092,.015+i*.031,.094,.034,i%2?teal:mint,mint,2)
+  bar([.614,.185,.308],[.725,.092,.309],.032,steel)
+  disk(.725,.092,0,.05,.028,graph,silver,2)
+  for(const [z,r] of [[-.16,.065],[.003,.052],[.15,.039]]){
+   disk(.579,.458,z,r*1.16,.055,copper,gold,0,6)
+   disk(.611,.458,z,r*.81,.02,gold,milk,0,6)
+   pool(.704,.008,z,.219,.118,lemon,.46)
+  }
+  block(.585,.569,0,.031,.034,.297,ink,navy)
+  for(let i=0;i<9;i++)orb(.525-i*.034,.018+i%3*.018,-.411+.017*sin(i),.037,.022,.024,i%2?pink:lilac,ice,5)
+  glint(.48,.081,-.42,.045)
+
+  // Keep the RH panel, existing sign, light bars, hanging tools and actual
+  // sink in art-crew. Build up the wall behind their original mounting planes.
+  block(-2.59,2.52,.583,7.66,5.12,.026,navy,'#20516a')
+  for(let i=0;i<8;i++)block(-6.32+i*1.033,2.483,.553,.042,4.974,.041,navy,steel)
+  block(-3.6,3.16,.529,2.763,.547,.041,navy,steel,.068)
+  for(const x of [-4.6,-2.2]){
+   block(x,2.81,.523,1.618,.137,.079,copper,navy,.042)
+   for(const s of S)disk(x+s*.751,2.81,.481,.067,.181,brass,navy,2)
+   face([[x-.7,2.76,.39],[x+.7,2.76,.39],[x+1.07,.91,-.08],[x-1.07,.91,-.08]],[lemon],[.13,.13,0,0])
+  }
+  // Recovery riser, spiral sight glass, sediment cup, copper return and needle.
+  line([[-5.71,.22,.241],[-5.71,3.89,.241],[-5.53,4.07,.241],[.63,4.07,.241],[1.03,3.63,.241],[1.03,1.29,.241]],.116,graph,steel)
+  for(let i=0;i<8;i++)disk(-5.26+i*.76,4.07,.241,.14,.081,copper,brass,0)
+  line([[-2.6,.36,.42],[-3.65,.36,.42],[-3.65,1.84,.42],[-4.61,1.84,.42],[-4.61,1.57,.42],[-5.18,1.57,.42],[-5.36,1.75,.42],[-5.36,3.529,.42],[-5.174,3.715,.42],[-2.25,3.715,.42],[-2.08,3.526,.42],[-2.08,3.423,.42]],.048,copper,brass)
+  for(const [x,y,h,w,c,C] of [[-5.36,2.412,.615,.26,teal,mint],[-4.309,1.85,.301,.165,plum,lilac]]){
+   spin(x,y,.334,[[-h,w,graph],[-h+.079,w,brass],[-h+.094,w*.828,c],[h-.082,w*.828,c],[h-.06,w,brass],[h,w,steel]],10)
+   for(const s of S)bar([x+s*w*.695,y-h+.085,.194],[x+s*w*.695,y+h-.062,.194],.013,C,ice)
+   const spiral=Array.from({length:26},(_,i)=>[x+sin(i*.545)*w*.583,y-h+.089+i*(2*h-.166)/25,.105+w*.232*cos(i*.545)])
+   line(spiral,.042,C,ice)
+   for(let i=0;i<6;i++)orb(x+w*.45*cos(i*8),y+h*(i-2.5)/4,.042,.018,.019,.018,C,ice,4)
+   glint(x+.138,y+.12,.046,.059)
+  }
+  for(const [x,y] of [[-5.69,2.62],[-4.6,1.853],[-3.65,1.37]]){
+   disk(x,y,.27,.081,.28,navy,gold,2)
+   for(let i=0;i<3;i++)disk(x+.084*sin(i*tau/3),y+.084*cos(i*tau/3),.112,.062,.043,gold,lemon,2,6)
+   disk(x,y,.082,.036,.02,navy,ink,2)
+  }
+  block(-2.638,1.64,.513,1.736,1.975,.086,ink,steel,.199)
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++)block(-3.26+i*.314,1.15+j*.287,.452,.305,.278,.022,j%2?teal:'#319e9f',j===3?mint:'#54c3b0')
+  block(-2.396,2.327,.332,.97,.438,.338,teal,mint,.073)
+  block(-2.396,2.379,.157,.854,.028,.022,mint,ice)
+  glint(-2.096,2.399,.137,.065)
+  disk(-3.175,2.332,.287,.189,.23,brass,graph,2,12)
+  disk(-3.175,2.332,.159,.146,.035,milk,silver,2,12)
+  bar([-3.22,2.247,.124],[-3.109,2.451,.124],.017,ink,coral)
+  // Deep stainless apron beneath the worktop. The towel folds over its lip.
+  block(-2.60,.697,.264,1.417,.319,.578,graph,silver,.04)
+  block(-2.27,.719,-.052,.236,.404,.048,'#3345ae','#71a2fa',.033)
+  block(-2.27,.588,-.081,.234,.045,.009,gold,lemon)
+  for(const x of [-3.23,-1.968])block(x,.259,.017,.048,.593,.061,graph,silver)
+  block(-2.6,.907,.256,.803,.012,.339,teal,mint)
+  line([[-2.6,.889,.472],[-2.6,1.483,.472],[-2.6,1.591,.381],[-2.6,1.591,.274],[-2.6,1.481,.185]],.027,copper,brass)
+  for(const s of [-1,0,1])bar([-2.6+s*.011,1.243,.19],[-2.6+s*.052,.914,.191],.007,ice,aqua,.018)
+  for(let i=0;i<11;i++)orb(-2.6+.146*cos(i*2.41),.912+.028*(i%3),.209+.085*sin(i),.023,.022,.021,aqua,ice,5)
+  block(-2.83,-.032,-.237,.753,.005,.192,navy)
+  for(let i=0;i<12;i++)block(-3.174+i*.062,-.027,-.237,.022,.004,.157,steel)
+  // Wringer jaws, coiled hose, hanging split blade, star cutter and extension wand.
+  block(-1.64,.543,-.464,.313,.044,.382,gold,lemon)
+  for(const x of [-1.714,-1.566])disk(x,.611,-.479,.044,.292,navy,steel,2)
+  for(const [z,r,c] of [[.375,.308,navy],[.259,.274,aqua],[.166,.252,gold],[.124,.117,brass],[.062,.069,ink]])disk(-1.603,2.096,z,r,.097,c,c,2,12)
+  line([[-1.557,2.074,.005],[-1.667,1.557,.049],[-1.392,1.344,.072],[-1.252,1.457,.079],[-1.315,2.056,.277]],.023,ink,graph)
+  block(-.838,2.486,.421,2.179,.078,.211,graph,brass)
+  for(const x of [-1.076,-.769,-.412,.002]){
+   disk(x,2.368,.343,.056,.155,gold,navy,2)
+   line([[x,2.39,.219],[x+.049,2.254,.219],[x-.035,x<-.65?.988:1.795,.219]],.021,silver,gold)
+  }
+  for(let i=0;i<9;i++)bar([-1.117+.055*cos(i),1.282,.232+.041*sin(i)],[-1.105+.123*sin(i*4),.879+.026*sin(i),.23+.105*cos(i*4)],.019,silver,milk,.026)
+  block(-.416,1.761,.217,.354,.077,.078,steel,gold)
+  for(const s of S)block(-.416+s*.09,1.694,.218,.166,.065,.059,ink,lilac)
+  for(let i=0;i<8;i++)bar([-.017,1.675,.234],[-.017+.167*cos(i*tau/8),1.675+.167*sin(i*tau/8),.233],.027,teal,mint,.043)
+  disk(-.017,1.675,.206,.083,.091,brass,ink,2)
+  // Dry store stops below the existing louvre. Two arch doors with trefoil catches.
+  for(const x of [.48,.976]){
+   block(x,1.065,.442,.477,1.793,.211,graph,'#edb597',.104)
+   for(let i=0;i<3;i++){
+    block(x,.521+i*.064,.328,.212,.029,.018,ink,steel)
+    disk(x+.056*cos(i*tau/3),1.161+.056*sin(i*tau/3),.299,.053,.041,brass,milk,2,6)
+   }
+   disk(x,1.161,.277,.041,.027,navy,ink,2)
+  }
+  // A shelf with a distinct jug, squeeze rinse or sealed concentrate by colour.
+  block(-.855,2.64,.325,2.514,.093,.447,graph,silver,.031)
+  for(let i=0;i<8;i++){
+   const x=-1.94+i*.302,t=i<2?0:i<5?1:2,c=[plum,'#548009',navy][t],C=[pink,'#daff42','#b668d4'][t]
+   const h=[.318,.271,.423][t],y=2.69+h
+   block(x,2.69+h*.5,.283,.239,h,.209,c,C,.044)
+   disk(x-.043,y+.042,.285,.061,.102,C,c)
+   if(!t)line([[x-.057,y+.019,.282],[x+.099,y+.06,.283],[x+.103,y-.171,.283]],.024,pink)
+   if(t===1)line([[x-.043,y,.284],[x-.056,y+.124,.284],[x-.142,y+.182,.284]],.036,lemon,milk)
+   if(t===2)glint(x,y-.201,.163,.068)
+   else for(let j=0;j<(t?1:3);j++)disk(x+.044*sin(j*tau/3),y-.159+.036*cos(j*tau/3),.17,t?.045:.021,.016,milk,ice,2,6)
+  }
+
+  // The inspection tech looks towards the held cup. The operator leans
+  // over the throttle from the wall side of the yoke, away from the aisle.
+  function eye(x,y,z,r){
+   orb(x,y,z,r*1.18,r*1.19,r*.84,navy,aqua)
+   orb(x+.012,y,z-r*.42,r,r,r*.77,silver,ice)
+   orb(x+.023,y-.011,z-r*1.02,r*.58,r*.69,r*.32,ink,navy)
+   orb(x+.03,y+r*.22,z-r*1.31,r*.185,r*.186,r*.1,ice,milk,5)
+  }
+  function worker(x,z,tech){
+   const y=tech?1.257:1.221,c=tech?plum:'#9e1632',C=tech?lilac:coral
+   const X=x+(tech ? .047:.156),Z=z-(tech ? .036:.127),w=tech ? .167:.218
+   pool(x,-.03,z,.395,.281)
+   for(const s of S){
+    const u=x+s*.106
+    block(u+.024,.033,z-.016,.175,.138,.274,ink,brass,.033)
+    bar([u,.064,z],[u,.548,z],.069,navy,steel,.086)
+    disk(u,.149,z,.091,.083,gold,lemon)
+   }
+   spin(x,0,z,[[.306,w*1.21,navy],[.36,w*1.21,gold],[.385,w*1.21,teal],[.703,w*.73,navy],[.96,w,teal],[1.045,w*.63,aqua]])
+   disk(x,.744,z,w*.888,.046,brass,lemon)
+   bar([x,.992,z],[X,y-.132,Z],.084,c,C)
+   orb(X,y,Z,w*1.31,.194,w*1.11,c,C,10)
+   for(const s of S){
+    const hand=tech?[x+.379,1.035+s*.049,z-.084+s*.031]:[-.69+s*.122,1.116,-.018+s*.129]
+    const elbow=[x+s*.182,.812,z-.133]
+    bar([x+s*.118,.928,z],elbow,.072,C,c,.053)
+    bar(elbow,hand,.048,C,teal,.058)
+    orb(...hand,.076,.079,.086,teal,aqua)
+    for(let j=0;j<3;j++)orb(hand[0]-.048+.043*j,hand[1]-.013,hand[2]-.062,.022,.046,.032,teal,mint,5)
+   }
+   if(tech){
+    for(let i=0;i<3;i++){
+     const p=[X-.04,y+.114-.071*i,Z-.065]
+     bar(p,[X-.221,y+.165-.115*i,Z-.061],.085,lilac,'#eebcff',.074)
+     bar([X-.221,y+.165-.115*i,Z-.061],[X-.429+i*.058,y+.076-.115*i,Z-.061],.074,lilac,plum,.002)
+    }
+    eye(X+.111,y+.008,Z-.126,.079)
+    spin(x+.393,1.228,z-.089,[[-.177,.089,steel],[-.139,.093,milk],[-.119,.078,plum],[.042,.078,lilac],[.053,.078,ice],[.142,.078,teal],[.146,.099,milk],[.178,.099,brass]])
+    glint(x+.426,1.284,z-.178,.056)
+   }else{
+    for(const i of [-1,0,1])eye(X+.145*i,y+.023*Math.abs(i),Z-.208+.051*i*i,.067)
+    for(let i=0;i<6;i++)orb(X+.155*cos(i*2.4),y+.132+.028*sin(i),Z-.084,.023,.024,.023,lemon,milk,5)
+    line([[X-.048,y-.083,Z-.199],[X+.008,y-.105,Z-.196],[X+.074,y-.081,Z-.196]],.008,ink)
+   }
+  }
+  worker(-3.797,.026,true)
+  worker(-.989,.173,false)
+  // Dress both faces of the existing freestanding folding sign.
+  for(const s of S){
+   const p=(u,h,d=.148)=>[-3+u*cos(.5)+s*d*sin(.5),h-.035,-1.15+u*sin(.5)-s*d*cos(.5)]
+   face([p(-.157,.051),p(.157,.051),p(.056,.58),p(-.056,.58)],[brass,gold,lemon,lemon])
+   const f=(u,y)=>p(u,y,.152)
+   face([f(-.087,.241),f(.006,.389),f(.054,.234),f(-.017,.194)],[navy,teal,ink,navy])
+   for(const u of [-.038,.015])orb(...p(u,.255,.159),.015,.024,.014,ice,milk,5)
+   for(const u of [-.059,.034])bar(f(u,.187),f(u+.04,.163),.012,ink)
+   bar(f(-.103,.123),f(.11,.123),.009,ink)
+  }
+  // Lather on the ochre lid of the second inbound tug cart, y=1.04.
+  // Bubbles carry narrow bands of reflected light and a raspberry underside.
+  function bubble(x,y,z,r,n=7){
+   const p=(u,v,d)=>[x+r*u,y+r*v,z+r*d]
+   const a=ring(n,t=>p(.76*cos(t),-.65,.76*sin(t))),b=ring(n,t=>p(cos(t),.05,sin(t))),c=ring(n,t=>p(.71*cos(t),.71,.71*sin(t)))
+   const sheen=[aqua,lilac,pink,lemon,'#8dadff',pink,mint,lilac,brass,ice]
+   for(let i=0;i<n;i++){
+    const j=(i+1)%n
+    face([p(0,-1,0),a[i],a[j]],[pink,sheen[i],lemon])
+    face([a[i],a[j],b[j],b[i]],[sheen[i],sheen[j],lilac,aqua])
+    face([b[i],b[j],c[j],c[i]],[lilac,'#8492ed',sheen[j],ice])
+    face([c[i],c[j],p(0,1,0)],[mint,sheen[j],ice])
+   }
+   face([p(.66,.54,-.5),p(.89,.45,-.17),p(.87,.58,-.1),p(.625,.66,-.431)],[ice])
+  }
+  const bx=.092,bz=-3.39
+  pool(bx,.901,bz,.19,.137,ink,.7)
+  for(const s of S){
+   bubble(bx+s*.051,.926,bz+s*.036,.022,5)
+   bar([bx+s*.051,.932,bz+s*.036],[bx,.994,bz],.012,pink,ice)
+  }
+  bubble(bx,1.039,bz,.068)
+  spin(bx,.958,bz,[[0,.084,milk],[.049,.062,silver],[.06,.069,'#1544bb'],[.07,.068,aqua]],10)
+  for(let i=0;i<7;i++)bar([bx+.062*cos(i*.898),1.019,bz+.062*sin(i*.898)],[bx+.089*cos(i*.898),.953,bz+.089*sin(i*.898)],.011,gold,milk,.019)
+  bubble(bx+.02,1.162,bz+.009,.096,10)
+  for(const s of S){
+   const f=(u,v,d)=>[bx+.02+u*.425+d*.906,1.162+v,bz+.009+u*.906-d*.425]
+   orb(...f(s*.036,.006,.088),.016,.021,.018,plum,navy)
+   orb(...f(s*.036,.014,.103),.006,.006,.006,milk,ice,5)
+   bar(f(s*.009,-.147,.067),f(s*.037,-.085,.041),.006,navy,aqua)
+   for(let j=0;j<4;j++)bubble(...f(s*(.063+.021*j),-.13+.011*j,.013*j),.015+j*.002,5)
+   glint(bx+.053,1.211,bz+s*.062,.013)
+  }
+  for(let j=-2;j<=2;j++)orb(bx+.105,1.138+.003*j*j,bz-.031+.014*j,.005,.005,.005,pink,ice,4)
+  for(let i=0;i<15;i++){
+   const a=i*2.4,r=.081*Math.sqrt(i/15)
+   orb(bx+.012+r*cos(a),1.252-.032*i/15+.026*sin(a),bz+r*sin(a),.033,.032,.032,i%2?silver:'#ffa7c7',milk,6)
+  }
+  for(let i=0;i<4;i++)bubble(.094+i*.017,1.266+.044*sin(i),-3.299+i*.021,.019-.003*i)
+  // Spare keyed hub, folded towels and a polishing cloth at the raised hand.
+  pool(.128,.902,-3.126,.117,.151)
+  disk(.146,1.015,-3.139,.115,.073,navy,steel,0,10)
+  disk(.187,1.015,-3.139,.093,.014,ink,graph,0,10)
+  for(let i=0;i<7;i++)bar([.199,1.015,-3.139],[.199,1.015+.094*cos(i*tau/7),-3.139+.094*sin(i*tau/7)],.012,brass,lemon)
+  disk(.209,1.015,-3.139,.032,.043,steel,silver,0)
+  disk(.232,1.015,-3.139,.016,.007,ink,graph,0)
+  block(.19,1.004,-3.242,.062,.113,.077,'#1740a4','#82cdff',.021)
+  for(let i=0;i<2;i++){
+   block(.135,.921+i*.039,-3.578,.209,.037,.112,'#203187','#70b6ff',.013)
+   block(.135,.921+i*.039,-3.578,.037,.041,.114,brass,lemon)
+  }
+  disk(.282,.925,-3.007,.07,.05,navy,silver,1,8)
+  disk(.282,.953,-3.007,.041,.008,ink,navy)
+  for(const s of S)block(.282+.056*s,.935,-3.007,.022,.065,.04,brass,gold)
+  bubble(.31,.934,-3.242,.034)
+  // Daylight through Berth 4. Keep the complete width of the stock route.
+  for(let i=0;i<6;i++){
+   const a=-5.055+i*.65,b=a+(i%3===1?.17:.534),c=i%3===1?navy:'#ffb860'
+   const ray=(x,v,h)=>[x,h,v+.237*(x+6.3)]
+   for(const [x,X,h,l,r] of [[-5.78,-4.4,-.007,.48,.49],[-4.4,-1.008,-.031,.49,0]]){
+    face([ray(x,a,h),ray(x,b,h),ray(X,b,h),ray(X,a,h)],[c],[l,l,r,r])
+   }
+  }
+  for(const x of [-4.115,-3.887])for(const s of S)
+   quad([x,-.026,-2.384],[x+.126,-.026,-2.384],[x+.382,-.026,-2.384+s*.336],[x+.256,-.026,-2.384+s*.336],lemon,brass)
+  for(const [x,z,w,d] of [[-2.61,.1,.944,.46],[-3,-1.154,.313,.221],[-1.204,-.552,.39,.334],[-4.819,-.026,.827,.417]])pool(x,x<-4?-.007:-.029,z,w,d)
+  for(const [x,z,c] of [[-3.554,-.603,mint],[-2.413,-.69,lemon],[-1.622,-.536,pink]]){
+   pool(x,-.027,z,.282,1.197,c,.32)
+   for(let i=0;i<10;i++){
+    const u=x+.063*sin(i*11),v=z-i*.069
+    face([[u,-.024,v],[u+.145,-.024,v+.019],[u+.066,-.024,v+.027]],[c],[.15,.17,.62])
+   }
+  }
+  for(let i=0;i<17;i++){
+   const p=(j,w)=>[.403-j*.073,.007,-.373-.035*sin(j*.238)+w]
+   face([p(i,0),p(i+1,0),p(i+1,.084),p(i,.084)],[ice,mint,teal,pink],[.74,.29,0,0])
+  }
+  for(const b of [hard,soft]){
+   const geo=new T.BufferGeometry(),fade=b===soft
+   geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(b.c,fade?4:3))
+   const m=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:fade,depthWrite:!fade,forceSinglePass:true}))
+   m.position.copy(V(-58.4,top,83.4));m.name=fade?'SweepVolt • reflections':'SweepVolt • SV-42 wash bay';cur.add(m)
+  }
   plateUnit(-56.82,83.43,0,top,{brush:false})
  }
  // Underway: west pocket bay on the same north wall, west of the first pilaster (x -48), clear of the bay-1 machine

@@ -305,7 +305,7 @@ export default function build(){
      const k=sector(x,z),n=cnt[k]=(cnt[k]||0)+1
      const alongX=z===14.5||z===51
      for(const th of alongX?[-Math.PI/2,Math.PI/2]:[0,Math.PI])
-       plate(()=>`${SECT[k].name.split(' ')[0]} ${n}`,x,hy+.25,z,1.8,.42,th,k,{only:1,rod})
+       plate(()=>`${SECT[k].name.split(' ')[0]} ${n}`,x,hy+(alongX&&z===14.5&&x<0?-.085:.25),z,1.8,.42,th,k,{only:1,rod})
    }
  }
 

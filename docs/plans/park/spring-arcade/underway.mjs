@@ -213,7 +213,8 @@ function side(r,which,others,wd,hA,hB,col){
 function bollard(x,z,S,tall=1,h0=0){
  ctx.put('post',x,Y0+h0+.5*tall,z,.085,1*tall,.085,mix(S.c,INK,.15))
  ctx.put('post',x,Y0+h0+.8*tall,z,.092,.14,.092,'#f7f2e4')
- if(x!==-41.5||z<24)ctx.put('seed',x,Y0+h0+1.02*tall,z,.09,.05,.09,YEL,0,0,0,true)
+ // The west Tide island uses the flanged octagonal castings in tide-way.mjs.
+ if((x!==-41.5||z<24)&&!(x<0&&x>-32&&(z===12.51||z===15.84)))ctx.put('seed',x,Y0+h0+1.02*tall,z,.09,.05,.09,YEL,0,0,0,true)
 }
 function cutZebra([x0,x1,z0,z1],long){
  let out=[[long?x0:z0,long?x1:z1]]
@@ -416,7 +417,7 @@ function ceilings(){
  const dark='#262d44'
  // TIDE west half: shallow round barrel vault over the nine-metre south corridor, pale amber soffit, lit coves
  facets('x',-33.6,-.4,13.5,4.4,3.3,.7,false,.07,mix('#fff8e8',TIDE.c,.05))
- ribs('x',range(-31.7,-.4,3.7),13.5,4.4,3.3,.7,false,TIDE.c)
+ // The pressure ribs and glass below this liner are built in tide-way.mjs.
  bx(-33.6,-.4,9.1,9.2,3.22,3.3,'#fff0c4',true);bx(-33.6,-.4,17.8,17.9,3.22,3.3,'#fff0c4',true)
  // TIDE east half (Orchard Row): pointed ribs, lit ridge
  facets('x',.4,33.6,13.5,4.4,3.0,1.0,true,.07,mix('#fff8e8',TIDE.c,.05))
