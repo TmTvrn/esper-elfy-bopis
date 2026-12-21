@@ -364,7 +364,9 @@ export function structure(){
    if(k==='screen'&&overlook(item)){
       // Overlook edge: keep the full-height guard but glaze it above a kerb so the void can be seen.
       pad(b,y,1.05,c);pad(b,y+1.05,.07,f,true);glass(b,y+1.12,h-1.12,'shell'+l);group('shell'+l)
-   }else if(['screen','lintel','partition','suite','riser','rock'].includes(k)){
+   // Guest care and the crew shower suite have their own walls and openings
+   // in care.mjs and crewfit.mjs. Keep their floor-plan envelopes in D.items.
+   }else if(['screen','lintel','partition','riser','rock'].includes(k)){
       pad(b,y,k==='lintel'?5.5-item.y:h,p==='S3'?a:c)
       if(k==='screen'||k==='lintel')pad(b,y+h*.77,.07,f,true)
    }

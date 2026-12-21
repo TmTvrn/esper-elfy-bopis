@@ -156,7 +156,7 @@ export default function build(){
    // a lit dial among the north wheels: the garden's clock face
    disc(-35.0,Y(1.75),51.72,.42,.05,[0,0,-1],CREAM,true)
    disc(-35.0,Y(1.75),51.70,.34,.02,[0,0,-1],PLUM2)
-   for(let i=0;i<12;i++){const a=i/12*PI*2;box(-35.0+.29*cos(a),Y(1.75)+.29*sin(a),51.69,.03,.03,.02,CREAM,true)}
+   for(let i=0;i<12;i++){const a=i/12*PI*2;box(-35.0+.29*cos(a),Y(1.75)+.29*sin(a),51.69,.03,.03,.02,CREAM,0,0,0,true)}
    put('box',-35.0,Y(1.75)+.1,51.685,.025,.2,.015,CREAM,0,0,0,true);put('box',-34.93,Y(1.75)+.0,51.685,.17,.025,.015,CORAL,0,0,0,true)
  }
 
@@ -176,9 +176,11 @@ export default function build(){
    put('seed',CX+dx,Y(.99),CZ-.4,.045,.04,.045,BR2)
  })
  // mallet frozen mid-strike on the fourth tube, with three one-note ripples
- beam([CX+.7,Y(.98),CZ-.4],[CX+.4,Y(.6),CZ-.74],.012,TIM);put('seed',CX+.4,Y(.6),CZ-.74,.06,.06,.06,CORAL)
- ;[.1,.17,.24].forEach((r,i)=>put('band',CX+.27,Y(.56),CZ-.42,r,r,.5,i===1?CREAM:TEAL,0,PI/2*0,0,true))
- sign('One note',CX,Y(.22),CZ-.27,.62,.14,'#2a1c3c',0,'#ffdf94')
+ beam([CX+.61,Y(.98),CZ-.4],[CX+.31,Y(.65),CZ-.48],.018,TIM)
+ put('seed',CX+.31,Y(.65),CZ-.48,.06,.06,.06,CORAL)
+ ;[.1,.17,.24].forEach((r,i)=>put('band',CX+.27,Y(.65),CZ-.47,r,r,.5,i===1?CREAM:TEAL,0,PI/2*0,0,true))
+ box(CX,Y(.22),CZ-.21,.65,.17,.07,PLUM2)
+ sign('One note',CX,Y(.22),CZ-.25,.62,.14,'#2a1c3c',0,'#ffdf94')
  // corkscrew: the struck note spins the first marble up the mast, then the rail leaves over the west aisle at 2.4 m
  const hx=helix(CX,CZ,.3,1.0,2.4,0,PI*3,26)
  tube(hx,.03,BR,false,true);tube(helix(CX,CZ,.3,1.0,2.4,0,PI*3,26).map(p=>[CX+(p[0]-CX)*.78,p[1]+.05,CZ+(p[2]-CZ)*.78]),.012,BR,false,true)
@@ -307,19 +309,26 @@ export default function build(){
    // glass chute from the bloom, hugging the east post and falling to the bowl
    const chute=[[-26.6,3.38,51.05],[-26.58,3.1,50.85],[-26.55,2.5,50.62],[-26.55,1.9,50.4],[-26.62,1.4,50.28],[-26.85,1.05,50.3],[-27.1,.96,50.45]]
    tube(chute.map(p=>[p[0],Y(p[1]),p[2]]),.045,GLASS,false,true)
-   for(const h of [2.9,2.1,1.4])beam([-26.3,Y(h),50.5],[-26.52,Y(h-.02),50.45],.01,BR2)
-   marble(-26.55,2.05,50.5,'#c9a0ff')                              // marble 4: in the chute
+   box(-26.25,Y(1.32),50.45,.07,2.64,.45,TIM)
+   for(const [x,h,z] of chute.slice(2,5)){
+     beam([-26.25,Y(h),z],[x,Y(h),z],.018,BR2)
+     put('band',x,Y(h),z,.061,.061,.26,BR,PI/2,0,0)
+   }
+   marble(-26.55,2.05,50.45,'#c9a0ff')                              // marble 4: in the chute
    // bridge's last rail runs into the bloom
    track([[-26.65,3.74,51.45],[-26.56,3.55,51.25],[bx,bh+.08,bz]],{w:.15})
  }
  // catch bowl at child height (rim 0.82 m) on a pedestal, with a lit pearl at its heart
  {
    const bx=-27.25,bz=50.7
-   put('post',bx,Y(.04),bz,.3,.08,.3,BR2);put('post',bx,Y(.32),bz,.09,.56,.09,TIM)
-   put('dome',bx,Y(.62),bz,.42,.28,.42,BR,PI,0,0);put('band',bx,Y(.83),bz,.42,.42,.8,BR2,PI/2,0,0)
-   put('post',bx,Y(.83),bz,.43,.03,.43,TIM2)
-   put('seed',bx,Y(.62),bz,.06,.03,.06,'#ffffff',0,0,0,true)
-   sign('Catch bowl',bx,Y(.2),bz-.36,.56,.12,'#2a1c3c',0,'#ffdf94')
+   put('post',bx,Y(.04),bz,.3,.08,.3,BR2);put('post',bx,Y(.295),bz,.09,.49,.09,TIM)
+   // The open hemisphere meets the collar below and exposes the pearl from above.
+   put('post',bx,Y(.54),bz,.15,.06,.15,TIM2)
+   put('dome',bx,Y(.82),bz,.42,.25,.42,BR,PI,0,0)
+   put('band',bx,Y(.82),bz,.42,.42,.58,BR2,PI/2,0,0)
+   marble(bx,.67,bz,'#fff6cd')
+   box(bx,Y(.27),bz-.11,.6,.16,.08,PLUM2)
+   sign('Catch bowl',bx,Y(.27),bz-.155,.56,.12,'#2a1c3c',0,'#ffdf94')
  }
 
  // ====================================================================================================================

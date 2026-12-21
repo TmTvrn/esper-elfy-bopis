@@ -217,16 +217,18 @@ function voidSnacks(F,lz0,lz1,B){
  for(const y of [.45,.85,1.2])box(-.02,B+y,lc,.4,.03,w,'#c3ccd6')
  box(.235,B+.88,lc,.01,.8,w,'#2a1544')                                             // dark purple back, like the logo field
  for(const y of [.45,.85,1.2])box(-.2,B+y+.012,lc,.012,.012,w,'#a23cf0',0,0,0,true)   // glowing shelf edges
- // top shelf: one big pouch per flavour, viewer's left to right = west to east = onion, beet, cheeze
- ;[[.5,0],[0,1],[-.5,2]].forEach(([dz,f])=>pouch(F,lc+dz,B+1.2+.016,f,1,true))
- // middle shelf: two small pouches of each flavour
- ;[[.67,0],[.43,0],[.19,1],[-.05,1],[-.29,2],[-.53,2]].forEach(([dz,f])=>pouch(F,lc+dz,B+.85+.016,f,.7,false))
- // bottom shelf: three sample tubs heaped with the shapes
- ;[[.5,0],[0,1],[-.5,2]].forEach(([dz,f])=>{
-  const z=lc+dz, [name,foil,dark,sn,kind]=FLAV[f]
-  col(-.04,B+.45+.016,z,.12,.09,'#1a0d2e'); col(-.04,B+.45+.106,z,.125,.014,foil,true)
-  for(let i=0;i<5;i++)snack(F,kind,-.02,B+.45+.14+(i%2)*.016,z+(i-2)*.04,.9,sn)
-  sign(name,-.17,B+.45+.016+.03,z,.2,.04,dark,W,'#fff2cd')
+ // Align each printed hero with its stock pair and tasting tub. Leave finger
+ // space beside the dividers and headroom under the top shelf.
+ FLAV.forEach(([name,foil,dark,sn,kind],f)=>{
+  const z=lc+(1-f)*.5
+  pouch(F,z,B+1.216,f,1,true)
+  for(const side of [-1,1])pouch(F,z+side*.118,B+.866,f,.61,false)
+  col(-.04,B+.466,z,.12,.09,'#1a0d2e'); col(-.04,B+.556,z,.125,.014,foil,true)
+  // Stagger the shapes in two rows to keep the silhouettes distinct.
+  for(const [dx,dz] of [[-.05,-.065],[-.05,.065],[.045,0]])
+   snack(F,kind,-.04+dx,B+(kind==='wedge'?.57:.622),z+dz,.85,sn)
+  box(-.18,B+.51,z,.035,.09,.38,dark)
+  sign(name,-.199,B+.51,z,.36,.075,dark,W,'#fff2cd')
  })
  sign('Crisps · chews · nibbles',-.325,B+1.8,lc,w,.07,'#1f6f60',W,'#fff2cd')
  // header: the logo, with slime drips either side

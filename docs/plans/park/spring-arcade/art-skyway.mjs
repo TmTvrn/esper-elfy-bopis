@@ -53,7 +53,8 @@ function circuit(){
  push(arcP(33.6,44.2,1.2,0,-PI/2,2.8,2.82),'se')
  push(lineP([33.6,2.82,43.0],[27.2,2.86,43.0]),'south')
  push(arcP(27.2,43.9,.9,-PI/2,-PI,2.86,2.84),'sw')
- push(lineP([26.3,2.84,43.9],[26.3,.64,49.6],.16),'dive')
+ push([...lineP([26.3,2.84,43.9],[26.3,.64,49.6],.16),
+       ...splP([[26.3,.64,49.6],[26.32,.57,49.9],[26.53,.55,50.28]])],'dive')
  return {P,U,seg}
 }
 
@@ -236,7 +237,7 @@ export default function build(){
  }
  deck(TX0,TXM,TZ0,TZ1,.6)
  deck(TXM,TX1,TZ0,TZ1,.85)
- // the pad under the loop is solid, at the high deck height
+ // Keep the low lane above the leading edge of the solid loop pad.
  box((TX0+TX1)/2,.4,(TZ1+PZ1)/2,TX1-TX0,.8,PZ1-TZ1,C.wall)
  box((TX0+TX1)/2,.835,(TZ1+PZ1)/2,TX1-TX0+.04,.06,PZ1-TZ1+.04,C.wallL)
  box((TX0+TX1)/2,.8,PZ1+.02,TX1-TX0,.018,.02,C.orange,0,0,0,true)
@@ -244,7 +245,7 @@ export default function build(){
  // kid lane ramps up onto the pad; the adult lane runs straight in. Both are short ribbons laid in the same road kit.
  {
   const lane=(pts)=>{const P=pts,Fq=frames({P,U:P.map(()=>null)});ribbonFull(sk,Fq,0,Fq.length-1)}
-  const kid=[...lineP([27.3,.66,43.95],[27.3,.66,45.1]),...splP([[27.3,.66,45.1],[27.34,.7,45.45],[27.42,.84,45.85],[X0,YB,46.2]])]
+  const kid=[...lineP([27.3,.66,43.95],[27.3,.66,44.76]),...splP([[27.3,.66,44.76],[27.3,.78,45.1],[27.32,.92,45.48],[27.42,.92,45.85],[X0,YB,46.2]])]
   const adult=[...lineP([28.45,.91,43.95],[28.45,.91,45.1]),...splP([[28.45,.91,45.1],[28.2,.915,45.6],[27.8,.92,46.0],[X0,YB,46.3]])]
   lane([[27.3,.66,43.9],...kid]);lane([[28.45,.91,43.9],...adult])
  }
@@ -253,7 +254,7 @@ export default function build(){
   // A green start. Each racer has just crossed the chequered timing mat.
   for(const side of [-1,1]){
    box(x+side*.307,y+.355,45.09,.068,.71,.085,C.ink)
-   box(x+side*.307,y+.35,45.04,.04,.62,.018,team,true)
+   box(x+side*.307,y+.35,45.04,.04,.62,.018,team,0,0,0,true)
   }
   box(x,y+.72,45.09,.72,.164,.09,C.ink)
   for(let k=0;k<3;k++)put('post',x-.11+k*.11,y+.72,45.03,.043,.04,.043,C.lime,PI/2,0,0,true)
@@ -262,10 +263,11 @@ export default function build(){
   for(let i=0;i<6;i++)for(let j=0;j<2;j++)
    box(x+(i-2.5)*.062,y+.069,44.26+j*.062,.062,.006,.062,(i+j)%2?C.ink:C.white)
  }
+ for(const [x,y] of [[27.3,.44],[28.45,.69]])box(x,y,TZ0+.016,.94,.225,.044,C.ink)
  sign('Low lane',27.3,.44,TZ0-.01,.9,.2,C.wall,0,C.yellow)
  sign('High lane',28.45,.69,TZ0-.01,.9,.2,C.wall,0,C.yellow)
  // LAP counter on a stalk between the lanes, facing the person at the table
- beam([27.88,.85,44.45],[27.88,1.4,44.45],.025,C.ink)
+ beam([27.88,.85,44.45],[27.88,1.5,44.45],.025,C.ink)
  box(27.88,1.7,44.45,1.0,.44,.08,C.ink);sign('Lap 03',27.88,1.7,44.405,.9,.34,'#14101f',0,C.lime)
  sign('Lap 03',27.88,1.7,44.495,.9,.34,'#14101f',PI,C.lime)
 
@@ -305,12 +307,18 @@ export default function build(){
   box(PIT[0],.22,PIT[1],1.0,.44,.9,C.wall);box(PIT[0],.455,PIT[1],1.06,.05,.96,C.wallL)
   put('half',PIT[0],.47,PIT[1],.78,.22,.7,C.orange,0,0,PI)
   put('half',PIT[0],.455,PIT[1],.62,.1,.56,C.ink)
-  sign('Pit',PIT[0]+.52,.5,PIT[1],.5,.16,C.wall,-PI/2,C.yellow)
+  sign('Pit',PIT[0]+.51,.26,PIT[1],.65,.18,C.wall,PI/2,C.yellow)
   puff(place(v3(PIT[0],.56,PIT[1]),v3(1,0,0),UP,1.05))
  }
 
  // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
- const hang=(i,x=null)=>{const q=F[i],ya=q.p.y+.04;beam([q.p.x,ya,q.p.z],[q.p.x,4.3,q.p.z],.025,C.silver)}
+ // Paired rods pick up the underside, leaving the racing line clear.
+ const hang=i=>{
+  const {p,r,u}=F[i],saddle=p.clone().addScaledVector(u,-.125)
+  const [a,b]=[-1,1].map(side=>saddle.clone().addScaledVector(r,side*(HW+.055)))
+  beam(a.toArray(),b.toArray(),.024,C.silver)
+  for(const edge of [a,b])beam(edge.toArray(),[edge.x,4.3,edge.z],.018,C.silver)
+ }
  for(const x of [32.0,33.36,34.2])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
  for(const x of [32.6,30.4,28.9])hang(nearest(x,43.0,S.south[0],S.south[1]))
  for(const z of [43.4,48.9,50.0]){          // cantilever posts in the free strip behind the S8/W run
@@ -320,15 +328,15 @@ export default function build(){
  // entrance sign hung above the gantry, readable from the corridor and from the room
  for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,4.3,51.62],.022,C.silver)}
  box(33.0,3.82,51.62,2.5,.5,.06,C.ink)
- sign('Skyway circuit',33.0,3.82,51.65,2.4,.44,C.wall,PI,C.yellow)
- sign('Skyway circuit',33.0,3.82,51.59,2.4,.44,C.wall,0,C.yellow)
+ sign('Skyway circuit',33.0,3.82,51.656,2.4,.44,C.wall,PI,C.yellow)
+ sign('Skyway circuit',33.0,3.82,51.584,2.4,.44,C.wall,0,C.yellow)
  box(33.0,3.54,51.62,2.5,.025,.07,C.orange,0,0,0,true)
 
  // -- the lane strip: painted by day, lit at night --------------------------------------------------------------------------------------
  const STRIP=[[31.75,52.0],[31.75,44.4],[29.4,44.4]]
  const stripBoxes=(lit,g)=>{
   const bx=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.floor(L/.45);for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;
-    const alongZ=Math.abs(z1-z0)>Math.abs(x1-x0);put('box',x,.088,z,alongZ?.2:.3,.014,alongZ?.3:.2,lit?C.lime:'#6f8a24',0,0,0,lit)}}
+    const alongZ=Math.abs(z1-z0)>Math.abs(x1-x0);put('box',x,lit?.092:.088,z,alongZ?.2:.3,.014,alongZ?.3:.2,lit?C.lime:'#6f8a24',0,0,0,lit)}}
   for(let k=0;k<STRIP.length-1;k++)bx(...STRIP[k],...STRIP[k+1])
  }
  stripBoxes(false)

@@ -136,6 +136,8 @@ export default function build(){
        put('seed',cx+1.35,Y+.55,5.5,.12,.15,.12,AMBER,0,0,0,true);box(cx+1.35,Y+.25,5.5,.3,.5,.3,WOOD[2])
        // privacy: stepped slat screen across the front, open at one side so the cove is entered from the side
        const sx=i%2?cx-1.7:cx-.1
+       // Felt at seated and standing eye height interrupts sightlines through the slats.
+       box(sx+.9,Y+1.34,7.49,1.92,1.54,.045,'#37365d')
        slats(sx,7.55,sx+1.8,7.55,Y,2.35,9,[WOOD[0],WOOD[1],'#d6a874'],.07,.14)
        planter(sx-.15,7.4,sx+1.95,7.75,.35,WOOD[2])
        for(let j=0;j<3;j++)bush(sx+.2+j*.75,Y+.35,7.58,.38,i%2,'#ff964d',j+i)
@@ -264,17 +266,31 @@ export default function build(){
     for(let i=0;i<6;i++){
        const z=38.5+i*1.0, c=[PLUM2,TEAL,'#c8527a',PLUM2,TEAL,'#c8527a'][i], s=[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i]
        box(-55.3,Y+.9,z,.8,1.8,.85,c)
-       box(-55.55,Y+1.38,z,.1,.62,.7,'#1a1530');box(-55.62,Y+1.38,z,.05,.5,.58,s,0,0,.0,true)
-       // tiny abstract pixel shapes on each screen
-       for(let k=0;k<5;k++)box(-55.66,Y+1.22+(k%3)*.14,z-.2+k*.1,.03,.08,.08,i%2?INK:IVORY,0,0,0,true)
-       box(-55.74,Y+1.05,z,.4,.1,.7,'#2b2147',0,0,-.25)
-       put('seed',-55.8,Y+1.1,z-.15,.045,.03,.045,PINK,0,0,0,true);put('seed',-55.8,Y+1.1,z+.1,.045,.03,.045,'#ffd27a',0,0,0,true)
+       // The west face is at x -55.70. Keep the game ahead of the case and behind the stick.
+       box(-55.71,Y+1.4,z,.04,.64,.72,INK)
+       box(-55.738,Y+1.4,z,.02,.52,.6,'#321c52')
+       const pixel=(u,h,w,d,col)=>box(-55.755,Y+h,z+u,.02,d,w,col,0,0,0,true)
+       // A paddle returning a ball or a three-pronged ship crossing a gate.
+       if(i%2){
+          pixel(.06,1.21,.25,.045,s)
+          pixel(-.04,1.35,.065,.065,IVORY)
+          for(const u of [-.18,0,.18])pixel(u,1.56,.15,.08,u?s:ORG)
+       }else{
+          pixel(0,1.28,.2,.05,s)
+          pixel(0,1.32,.06,.13,s)
+          for(const u of [-.19,.19])pixel(u,1.54,.18,.065,ORG)
+          pixel(0,1.47,.04,.055,IVORY)
+       }
+       box(-55.74,Y+1.02,z,.4,.1,.7,'#2b2147')
+       put('post',-55.86,Y+1.135,z+.18,.018,.13,.018,IVORY)
+       put('seed',-55.86,Y+1.21,z+.18,.056,.056,.056,s,0,0,0,true)
+       for(const u of [-.19,-.065])put('post',-55.86,Y+1.084,z+u,.047,.03,.047,u<-.1?PINK:'#ffd27a',0,0,0,true)
        box(-55.4,Y+1.95,z,.8,.28,.85,s,0,0,0,true);box(-55.3,Y+.05,z,.7,.1,.7,'#1a1530')
     }
     // a pair of big racing cabs and a prize cabinet along the east wall
     for(const z of [45.4,47.3]){box(-55.3,Y+.55,z,.9,1.1,1.3,PLUM2);put('half',-55.35,Y+1.1,z,1.0,.7,1.3,TEAL);box(-55.8,Y+1.2,z,.05,.4,1.1,'#7fe6ff',0,0,0,true)}
-    box(-55.1,Y+1.1,49.8,.8,2.2,1.5,'#c8527a');box(-55.5,Y+1.4,49.8,.05,1.2,1.2,'#ffd27a',0,0,0,true)
-    for(let i=0;i<6;i++)put('round',-55.42,Y+.8+.25*(i%3)+.4*(i>2),49.5+.18*(i%3),.1,.1,.1,[MINT,PINK,ORG][i%3])
+    box(-55.1,Y+1.1,49.8,.8,2.2,1.5,'#c8527a');box(-55.5,Y+1.4,49.8,.05,1.2,1.2,INK)
+    for(let i=0;i<6;i++)put('round',-55.56,Y+1.12+.52*(i>2),49.46+.34*(i%3),.13,.15,.13,[MINT,PINK,ORG][i%3])
     // neon ceiling ribbon over the arcade
     for(let i=0;i<5;i++)box(-56+.1*i,CEIL-.08-.1*i,41.5+i*.01,.1,.08,7.5,[MINT,PINK,ORG,'#7fe6ff',MINT][i],0,0,0,true)
     // game table: round, hex inlay, four stools, game boxes on a shelf
@@ -396,7 +412,6 @@ export default function build(){
     for(let k=0;k<4;k++){put('post',-44.1+k*.9,Y+.38,13.05,.24,.76,.24,[ORG,TEAL][k%2]);put('post',-44.1+k*.9,Y+.78,13.05,.26,.05,.26,WOOD[1])}
     // hydration station: timber tower, three lit taps, cup stack, tiny planter crown
     rect(-52.3,12.6,-51.0,13.9,Y,1.15,WOOD[0]);rect(-52.3,12.6,-51.0,13.9,Y+1.15,.06,CREAM)
-    for(let k=0;k<3;k++){box(-51.65+.0,Y+.88,12.62,.1,.1,.04,'#7fe6ff',0,0,0,true)}
     for(let k=0;k<3;k++){box(-52.1+k*.45,Y+.75,12.58,.2,.4,.05,'#cfd8d0');box(-52.1+k*.45,Y+.9,12.55,.08,.08,.06,['#7fe6ff','#8ff0c8','#ffd27a'][k],0,0,0,true)}
     for(let k=0;k<4;k++)put('post',-51.4,Y+1.3+k*.05,13.3,.09,.05,.09,IVORY)
     bush(-51.65,Y+1.22,13.3,.35,1,null,1);sign('Water',-51.65,Y+2.3,13.5,1.3,.4,'#1d5d7a',-Math.PI/2*0,'#bff5ff')
@@ -407,8 +422,23 @@ export default function build(){
     for(let k=0;k<3;k++)lantern(-49+k*1.8,Y+2.7,14.35,[AMBER,'#ffd27a',AMBER][k],.15)
     // tray return and sorting bins by the east exit
     rect(-43.3,14.8,-40.6,15.3,Y,.9,'#8aa09e');rect(-43.3,14.8,-40.6,15.3,Y+.9,.04,CREAM)
-    for(let k=0;k<3;k++){rect(-43.2+k*.9,15.4,-42.5+k*.9,16.1,Y,.8,['#4a9a5a','#4d86c4','#9aa4a4'][k]);rect(-43.2+k*.9,15.4,-42.5+k*.9,15.47,Y+.8,.06,INK)}
-    for(let j=0;j<4;j++){rect(-43.3,14.85,-40.6,14.88,Y+1.2+j*.4,.03,'#cfd8d0');for(let k=0;k<6;k++)box(-43+k*.45,Y+1.3+j*.4,14.95,.4,.04,.3,[CREAM,TEAL,ORG][(j+k)%3])}
+    for(let k=0;k<3;k++){
+       const x=-42.85+k*.9
+       box(x,Y+.4,15.75,.7,.8,.7,['#4a9a5a','#4d86c4','#9aa4a4'][k])
+       // The return is approached from the north. Give the bins different openings.
+       if(k===1)put('post',x,Y+.807,15.75,.18,.016,.18,INK)
+       else box(x,Y+.807,15.75,.52,.016,k===0?.38:.13,INK)
+    }
+    // Full-depth shelves support the trays, leaving empty bays to return more.
+    for(let j=0;j<4;j++){
+       const h=Y+1.2+j*.4
+       box(-41.95,h,15.05,2.7,.04,.46,'#cfd8d0')
+       for(let k=0;k<6;k++){
+          if((j+k)%3===0)continue
+          const x=-43.075+k*.45
+          box(x,h+.045,15.08,.4,.05,.34,[CREAM,TEAL,ORG][k%3])
+       }
+    }
     for(const x of [-43.3,-40.6])box(x,Y+1.6,15.05,.05,1.5,.5,'#8aa09e')
     sign('Trays',-41.95,Y+3.1,15.1,1.4,.42,'#2b5c5a',Math.PI,'#fff1c4')
     beam([-41.95,Y+2.95,15.1],[-41.95,CEIL,15.1],.012,BARK)

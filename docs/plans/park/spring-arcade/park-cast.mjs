@@ -21,15 +21,20 @@ export const castReady=()=>Promise.all(pending)
 
 // One decode per sculpt. Share geometry and maps across the stage and shelf.
 // Size to the narrowest of the three clearances without distorting the figure.
-export function placeCast(parent,id,base,[w,h,d],yaw=0,mirror=false,turn=0){
- if(!cache.has(id)) cache.set(id,loader.loadAsync(models[id]))
+export function placeCast(parent,id,...pose){
+ return placeModel(parent,id,models[id],...pose)
+}
+
+// Scenery, such as the two gamepads, loads in the same pass as the cast.
+export function placeModel(parent,id,source,base,[w,h,d],yaw=0,mirror=false,turn=0){
+ if(!cache.has(id)) cache.set(id,loader.loadAsync(source))
  pending.push(cache.get(id).then(({scene})=>{
   const model=scene.clone()
   model.rotation.y=turn
   const bounds=new Box3().setFromObject(model,true)
   const size=bounds.getSize(new Vector3()), centre=bounds.getCenter(new Vector3())
   const scale=Math.min(w/size.x,h/size.y,d/size.z)
-  if(!(scale>0 && Number.isFinite(scale))) throw Error('Invalid cast bounds for '+id)
+  if(!(scale>0 && Number.isFinite(scale))) throw Error('Invalid model bounds for '+id)
   model.scale.set(scale,scale,mirror?-scale:scale)
   model.rotation.y=yaw+turn
   centre.y=bounds.min.y

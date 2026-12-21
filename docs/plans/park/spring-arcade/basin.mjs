@@ -151,16 +151,23 @@ function quay(){
  // working pontoon, parallel to the wall, with two short gangways
  const py=.1
  box(-131,py-.08,83.5,21,.16,2.6,TIM[1])
- for(let x=-141;x<=-121;x+=2.5)for(const s of [-1.3,1.3])put('round',x,WY+.04,83.5+s,.55,.24,.34,H(x/2.5,2)?CREAM:CORAL)
- for(let x=-141.4;x<=-120.6;x+=2.6)box(x,py+.005,83.5,1.2,.012,2.5,x%5<1?TIM[3]:TIM[2])
- for(const x of [-139,-123]){
-   slab('z',Z0,83.5-1.3,x,1.5,QY,py,.1,TIM[3])
-   for(const s of [-.8,.8])beam([x+s,QY+.9,Z0],[x+s,py+.9,83.5-1.3],.035,CREAM)
+ // Twin floats meet the deck underside and carry the outboard fenders.
+ for(const s of [-1,1]){
+   box(-131,(WY+py)/2-.2,83.5+s*.92,20.9,py-WY+.08,.62,'#34334f')
+   for(let x=-141;x<=-121;x+=2.5)put('round',x,WY+.2,83.5+s*1.3,.55,.29,.34,H(x/2.5,2)?CREAM:CORAL)
+ }
+ for(let i=0;i<8;i++)box(-140.7+i*2.6,py+.005,83.5,1.2,.012,2.5,i%2?TIM[3]:TIM[2])
+ for(const x of [-138,-123]){
+   slab('z',Z0,82.2,x,1.5,QY,py,.1,TIM[3])
+   for(const s of [-.73,.73]){
+     for(const [z,h] of [[Z0,QY],[82.2,py]])beam([x+s,h,z],[x+s,h+1,z],.035,TIM[0])
+     for(const h of [.5,1])beam([x+s,QY+h,Z0],[x+s,py+h,82.2],.035,CREAM)
+   }
  }
  for(const [x,z] of [[-141.4,83.5],[-120.6,83.5],[-131,84.9]]){
    beam([x,-1.2,z],[x,2.4,z],.14,TIM[0]);put('dome',x,2.4,z,.19,.12,.19,x<-130?MINT:CORAL,0,0,0,true)
  }
- for(const x of [-140,-131,-122]){put('post',x,py+.25,84.55,.2,.4,.2,'#3b3358');put('dome',x,py+.5,84.55,.26,.14,.26,x<-131?MINT:CORAL)}
+ for(const x of [-140,-131,-122]){put('post',x,py+.2,84.55,.2,.4,.2,'#3b3358');put('dome',x,py+.4,84.55,.26,.14,.26,x<-131?MINT:CORAL)}
  pallet(-136.5,py,83.4,[CORAL,CREAM,MINT],.1);pallet(-127,py,83.7,[MINT,AMB,CREAM],-.08,3)
  // freight-side props on the flat deck: stacked pallets, tugger train, crane, rope coils, planters
  const flatZ=Z0-1.2
@@ -385,10 +392,18 @@ function buoy(x,z,col,y=WY){
 function skiff(x,z,rot,col=MINT){ // pod skiff: bean hull, open top, amber prow lantern, fin sail
  const c=Math.cos(rot),s=Math.sin(rot)
  put('round',x,WY+.12,z,2.0,.6,.9,col,0,rot)
- put('round',x,WY+.32,z,1.7,.34,.64,CREAM,0,rot)
- put('seed',x+c*1.9,WY+.5,z+s*1.9,.18,.18,.18,AMB,0,0,0,true)
- beam([x,WY+.3,z],[x,WY+2.3,z],.05,TIM[1])
- put('tri',x,WY+1.5,z,1.0,1.4,.03,CORAL,0,rot,0)
+ const at=(u,h)=>[x+c*u,WY+h,z+s*u]
+ put('round',...at(0,.49),1.68,.29,.68,CREAM,0,rot)
+ put('round',...at(0,.61),1.48,.2,.53,'#292640',0,rot)
+ for(const u of [-.75,.15])box(...at(u,.81),.28,.09,.97,TIM[2],0,rot)
+ // A cut-back fin steps forward of the seats. Mount the lamp on a raked bow post.
+ beam(at(1.65,.3),at(1.9,.72),.065,TIM[0])
+ put('seed',...at(1.9,.77),.18,.18,.18,AMB,0,0,0,true)
+ beam(at(.74,.55),at(.74,2.9),.05,TIM[1])
+ put('saw',...at(.1,1.87),1.28,.93,.045,col===CORAL?MINT:CORAL,0,rot)
+ beam(at(-.72,1.87),at(.74,1.87),.045,TIM[3])
+ beam(at(-.54,1.87),at(.74,2.8),.034,CREAM)
+ put('seed',...at(.74,2.9),.09,.09,.09,AMB,0,0,0,true)
 }
 function office(){
  const x=OFX,z=OFZ,y=.02
@@ -397,21 +412,30 @@ function office(){
  put('post',x,y+2.5,z,3.2,1.9,3.2,'#f2dcb2')
  put('post',x,y+3.5,z,3.38,.14,3.38,TIM[1])
  for(let i=0;i<8;i++){
-   const a=i*tau/8+.2
+   const a=i*tau/8+tau/16
    put('box',x+3.2*cos(a),y+2.4,z+3.2*sin(a),.1,.95,1.0,'#2a2c50',0,a)
    put('box',x+3.12*cos(a),y+2.4,z+3.12*sin(a),.06,1.1,1.15,CREAM,0,a)
  }
- box(x-3.2,y+1.65,z,.16,1.55,1.2,CORAL)
+ // Four treads climb the flared stone base to the quay door.
+ for(let i=0;i<4;i++){
+   const h=(i+1)*.175
+   box(x-4.9+i*.45,y+h/2,z,.45,h,1.72,TIM[1])
+   box(x-5.09+i*.45,y+h,z,.065,.014,1.7,CREAM)
+ }
+ box(x-3.24,y+1.76,z,.18,2.12,1.4,CORAL)
+ box(x-3.34,y+2.08,z,.03,.94,1.12,'#2a2c50')
+ box(x-3.38,y+1.65,z-.58,.065,.35,.055,AMB)
  put('dome',x,y+3.55,z,4.2,1.9,4.2,CORAL)
  for(let i=0;i<8;i++){const a=i*tau/8;beam([x+4.15*cos(a),y+3.6,z+4.15*sin(a)],[x,y+5.45,z],.07,CREAM)}
  put('post',x,y+6.2,z,1.3,1.4,1.3,'#f2dcb2');put('post',x,y+6.25,z,1.36,.5,1.36,'#2a2c50')
  put('dome',x,y+6.9,z,1.7,1.0,1.7,'#5a58a8');put('spire',x,y+8.3,z,.12,1.6,.12,CREAM);put('seed',x,y+9.2,z,.22,.22,.22,AMB,0,0,0,true)
  // awning over the quay door, in coral and cream stripes
- for(let i=0;i<5;i++)slab('x',x-5.4,x-3.2,z-2+i*.8,.8,y+1.6,y+2.75,.06,i%2?CORAL:CREAM)
- for(const dz of [-2,2])beam([x-5.3,y,z+dz],[x-5.3,y+1.6,z+dz],.07,TIM[1])
- for(let i=0;i<2;i++)box(x-4.4,y+.45,z+1.8-i*3.6,1.3,.5,.7,TIM[2]) // benches
+ for(let i=0;i<5;i++)slab('x',x-5.4,x-3.2,z-1.6+i*.8,.8,y+2.65,y+3.28,.06,i%2?CORAL:CREAM)
+ for(const dz of [-2,2])beam([x-5.3,y,z+dz],[x-5.3,y+2.7,z+dz],.07,TIM[1])
+ for(let i=0;i<2;i++)box(x-4.4,y+.24,z+1.8-i*3.6,1.3,.48,.7,TIM[2]) // benches
  put('post',x-5.6,y+.4,z-2.6,.45,.8,.45,'#5b4a82');put('post',x-5.6,y+.8,z-2.6,.5,.08,.5,AMB)
- sign('Berth office',x-3.35,3.7,z-0,2.8,.62,'#251e40',-Math.PI/2,AMB)
+ box(x-5.38,y+2.98,z,.08,.69,2.88,TIM[0])
+ sign('Berth office',x-5.43,y+2.99,z,2.8,.62,'#251e40',-Math.PI/2,AMB)
  // signal mast on the quay edge with port and starboard lights and a pennant, wired back to the office roof
  const mx=X1+.9,mz=Z1-6.5
  beam([mx,QY,mz],[mx,11.4,mz],.2,CREAM);for(let i=0;i<4;i++)put('post',mx,QY+1.5+i*2.4,mz,.26,.3,.26,i%2?CORAL:TIM[2])
@@ -423,10 +447,10 @@ function office(){
  tube([[mx,10.8,mz],[mx+7,4.2,mz+5]],.025,CREAM)
 }
 function props(){
- for(const [x,z,c] of [[-147.6,85.2,CORAL],[-147.8,108.6,MINT],[-116,106.6,CORAL],[-116.2,85.4,MINT]])buoy(x,z,c)
+ for(const [x,z,c] of [[-148,84.15,CORAL],[-147.8,108.6,MINT],[-116,106.6,CORAL],[-116.2,85.4,MINT]])buoy(x,z,c)
  // channel gates: port and starboard pairs, then a far pair beyond the arch
  for(const [x1,x2,z] of [[-123.5,-118.5,117],[-123.7,-117.6,131]]){buoy(x1,z,CORAL);buoy(x2,z,MINT)}
- skiff(-147,86.4,.35,MINT);skiff(-142.5,81.3,1.3,CORAL);skiff(-117.8,83.4,-.2,'#9a8bd0')
+ skiff(-147,86.4,.35,MINT);skiff(-143.65,82.85,1.3,CORAL);skiff(-117.8,83.4,-.2,'#9a8bd0')
  // a few story props: net floats stacked beside the office, a coil of line and a cart of empty totes
  for(let i=0;i<6;i++)put('round',X1+.5+(i%3)*.75,QY+.38+(i>2)*.6,Z1-1.9+(i%2)*.1,.4,.38,.4,[CORAL,MINT,AMB][i%3])
  rope(X1+.8,Z1-5.2,.5)
@@ -453,8 +477,8 @@ function night(){
    o.position.copy(V(LHX,15.2,LHZ));o.rotation.set(0,a,Math.PI/2);ctx.groups.nightBasin.add(o)
  }
  // glowing window panes at the harbour office and the reed tips (lit instances)
- for(let i=0;i<8;i++){const a=i*tau/8+.2;put('box',OFX+3.3*cos(a),2.42,OFZ+3.3*sin(a),.04,.8,.9,'#f2b56c',0,a,0,true)}
- put('box',OFX-3.3,1.7,OFZ,.06,1.35,1.0,'#ffb35c',0,0,0,true)
+ for(let i=0;i<8;i++){const a=i*tau/8+tau/16;put('box',OFX+3.3*cos(a),2.42,OFZ+3.3*sin(a),.04,.8,.9,'#f2b56c',0,a,0,true)}
+ put('box',OFX-3.365,2.1,OFZ,.02,.84,1.0,'#ffb35c',0,0,0,true)
  for(let i=0;i<7;i++){const a=i*tau/7;put('seed',HX+17.5*cos(a),WY+.2,HZ+14.5*sin(a),.12,.1,.12,i%2?MINT:CORAL,0,0,0,true)}
  const pl=[[LHX,18,LHZ,AMB,1.6,60],[OFX,5.5,OFZ,'#ffb35c',1.1,28],[-132,2.5,Z0-.6,'#ffb35c',.9,36],[-113,4.4,Z1-6.5,'#ffb35c',.8,22]]
  for(const [x,y,z,c,i,d] of pl){const p=new T.PointLight(c,i,d,2);p.position.copy(V(x,y,z));ctx.groups.nightBasin.add(p)}

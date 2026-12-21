@@ -131,8 +131,35 @@ function guestWalk(){
  // zebra across the lane, centre of the lot
  for(let i=0;i<7;i++)pad([-36-.0+i*.9-.45,-29,.5,6.1],0,.032,'#fff1c4')
  // lane-mouth gantry (below the rail, y 6.6): posts either side, one banner each way
- const gx=mx0+.6
- for(const z of [lz[2]-.5,lz[3]+.5]){beam([gx,0,z],[gx,3.7,z],.14,'#434766');pad([gx-.35,z-.35,.7,.7],0,.04,'#ffb845')}
+ // Put both feet on the verge, outside the end stalls G15 and G30.
+ const gx=mx0-.55, centre=(lz[2]+lz[3])/2
+ const jade='#24b89f', honey='#ffc75a', plum='#343253'
+ // Flush pairs of luminous studs mark the two edges of the crossing.
+ for(const x of [-36.69,-30.31])for(let i=0;i<7;i++){
+   flat('box',x,.039,-28.55+.86*i,.42,.18,honey,0,true)
+ }
+ // A flight crest above the barrier borrows the twin fins and lit pads of the VEYRs.
+ // Its highest point is 4.94 m. The rail here is above 6.53 m.
+ for(const s of [-1,1]){
+   const foot=centre+s*4.5
+   for(const [y,h,r,col] of [[.49,.92,.26,plum],[1,.1,.27,honey],[2.23,2.34,.175,jade],[3.58,.67,.32,plum]]){
+     ctx.put('post',gx,y,foot,r,h,r,col,0,0,0,col===honey)
+   }
+   beam([gx,3.78,foot],[gx,4.25,centre+s*3.6],.115,plum)
+   beam([gx,4.25,centre+s*3.6],[gx,3.87,centre+s*.36],.115,plum)
+   for(let i=0;i<3;i++){
+     const z=centre+s*(.68+i*.68)
+     ctx.put('stone',gx,4.18-i*.032,z,.18,.18,.91,i===1?honey:jade,-s*.29,0,0,true)
+   }
+   for(let i=0;i<3;i++)box(gx,1.34+i*.28,foot,.44,.075,.375,honey,0,0,0,true)
+ }
+ ctx.put('round',gx,4.29,centre,.28,.65,.65,plum)
+ ctx.put('band',gx,4.29,centre,.54,.54,1.7,honey,0,Math.PI/2,0,true)
+ for(const s of [-1,1]){
+   ctx.put('stone',gx+s*.27,4.29,centre,.11,.4,.21,jade,0,0,0,true)
+   ctx.put('round',gx+s*.38,4.29,centre,.045,.095,.095,'#fff1c4',0,0,0,true)
+ }
+ for(const z of [lz[2]-.5,lz[3]+.5])pad([gx-.35,z-.35,.7,.7],0,.04,honey)
  box(gx,3.55,(lz[2]+lz[3])/2,.3,.5,lz[3]-lz[2]+1.4,'#434766')
  sign('Guest parking  ·  hover bays',gx-.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',-Math.PI/2,'#fff1c4')
  sign('Entrance  ▶',gx+.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',Math.PI/2,'#fff1c4')

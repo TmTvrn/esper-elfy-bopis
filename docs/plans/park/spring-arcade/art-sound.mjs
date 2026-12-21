@@ -192,9 +192,14 @@ export default function build(){
   for(let k=0;k<8;k++){const a=k*tau/8+.2;put('post',GX+1.15*cos(a),FL+.04,GZ+1.15*sin(a),.19,.03,.19,'#f3e7cf');put('post',GX+1.15*cos(a),FL+.058,GZ+1.15*sin(a),.15,.02,.15,CORAL,0,0,0,true)}
   const yb=FL+.5
   beam([GX,yb,GZ],[GX,yb+.7,GZ],.075,'#6fe3e6',true);beam([GX,yb+1.15,GZ],[GX,yb+1.75,GZ],.075,'#6fe3e6',true)
-  put('seed',GX,yb+.92,GZ,.12,.22,.12,'#aef5f6',0,0,0,true)
-  put('seed',GX,yb+1.92,GZ,.2,.28,.2,'#aef5f6',0,0,0,true)
-  put('seed',GX,yb+1.92,GZ,.09,.15,.09,'#fff1e8',0,0,0,true)
+  // Open turquoise diamonds frame floating pearl cores between the coils.
+  for(const [h,w,r] of [[.92,.2,.22],[1.92,.28,.25]]){
+   for(const s of [-1,1]){
+    const edge=[GX+s*w,yb+h,GZ]
+    for(const end of [-1,1])beam(edge,[GX,yb+h+end*r,GZ],.035,'#6fe3e6',true)
+   }
+   put('seed',GX,yb+h,GZ,.075,.1,.075,'#fff1e8',0,0,0,true)
+  }
   for(let k=0;k<10;k++){put('band',GX,yb+.05+k*.065,GZ,.11,.11,.11,'#e6ffff',PI/2,0,0,true);put('band',GX,yb+1.2+k*.05,GZ,.11,.11,.11,'#e6ffff',PI/2,0,0,true)}
   // tendrils: tier 1 from the crown (12), tier 2 from the heart (8)
   const strand=(a,y0,R,lift,drop,col,beads)=>{
@@ -202,13 +207,13 @@ export default function build(){
    const P=[];for(let k=0;k<=8;k++)P.push(at(k/8))
    tube(P,.011,'#cdeff1',false,true)
    for(let k=0;k<beads;k++){
-    const t=.22+k/beads*.78,s=.014+.04*Math.pow(t,1.5)
+    const t=.22+k/beads*.78,s=.023+.04*Math.pow(t,1.5)
     put('seed',...at(t),s,s,s,k%3===0?'#ffd2c4':col,0,0,0,true)
    }
-   put('seed',...at(1),.062,.062,.062,'#fff1e8',0,0,0,true)
+   put('seed',...at(1),.065,.096,.065,'#fff1e8',0,0,0,true)
   }
-  for(let i=0;i<12;i++)strand(i*tau/12,yb+1.95,1.0+.15*(i%2),.32,1.75+.1*(i%3),i%4===1?'#ffb845':CORAL,11)
-  for(let i=0;i<8;i++)strand(i*tau/8+.26,yb+.95,.78,.2,.9,i%2?'#ff7ab0':CORAL,9)
+  for(let i=0;i<12;i++)strand(i*tau/12,yb+1.95,1.0+.15*(i%2),.32,1.75+.1*(i%3),i%4===1?'#ffb845':CORAL,8)
+  for(let i=0;i<8;i++)strand(i*tau/8+.26,yb+.95,.78,.2,.9,i%2?'#ff7ab0':CORAL,6)
   plate(GX,FL+.2,GZ-.855,.78,.15,0,'pg',carved('PULSE GARDEN','#3d6e74','#ffe8d0','#1d3f44'))
   plate(GX,FL+.2,GZ+.855,.78,.15,PI,'pg',carved('PULSE GARDEN','#3d6e74','#ffe8d0','#1d3f44'))
  }
@@ -240,8 +245,15 @@ export default function build(){
   f.part('box',0,.4,.401,1.6,.02,.006,LIME,0,0,true)
   sign('Echo Drums',...f.at(0,.24,.402),1.1,.16,STONE,f.ry,'#3a2f48')
   // the split stone behind: two slabs leaning apart, a zigzag of lime light in the crack, one word cut across both halves
-  for(const s of [-1,1])f.part('box',s*.46,1.3,-.37,.84,1.44,.12,SLAB,s*.035)
-  for(let j=0;j<7;j++)f.part('box',(j%2?.012:-.012),.64+j*.2,-.37,.035+.01*j,.24,.1,LIME,(j%2?.18:-.18),0,true)
+  for(const s of [-1,1]){
+   f.part('box',s*.46,1.3,-.37,.84,1.44,.12,SLAB,-s*.045)
+   f.part('stone',s*.49,2,-.37,.41,s<0?.21:.12,.06,SLAB)
+  }
+  const crack=[[0,.62],[-.05,.97],[.06,1.22],[-.04,1.43],[.05,1.79],[-.025,2.02]]
+  for(let i=1;i<crack.length;i++){
+   const [u,h]=crack[i-1],[x,y]=crack[i]
+   beam(f.at(u,h,-.305),f.at(x,y,-.305),.023,LIME,true)
+  }
   plate(...f.at(-.47,1.58,-.308),.7,.46,f.ry,'rift-ri',carved('RI',null,'#2d2240',LIME))
   plate(...f.at(.47,1.58,-.308),.7,.46,f.ry,'rift-ft',carved('FT',null,'#2d2240',LIME))
   f.part('box',-.46,1.03,-.3,.7,.025,.006,DSTONE)

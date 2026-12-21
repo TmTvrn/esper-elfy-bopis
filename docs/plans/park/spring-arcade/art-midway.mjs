@@ -183,7 +183,10 @@ export default function build(){
    P('seed',u,hh+.2,v+.17,.09,.09,.06,e,0,0,true)
   }else if(o.head==='box'){
    P('box',u,hh+.14,v,.5,.38,.4,c2)
-   for(const s of [-1,1]){P('box',u+s*.13,hh+.18,v+.205,.14,.05,.02,e,0,0,true);for(const w of [-1,1])P('seed',u+w*.2,hh+.01,v+.2,.025,.025,.025,t)}
+   for(const s of [-1,1]){
+    P('box',u+s*.13,hh+.18,v+.205,.14,.05,.02,e,0,0,true)
+    P('seed',u+s*.2,hh+.01,v+.2,.025,.025,.025,t)
+   }
   }else{ // spire: the bandleader
    P('round',u,hh+.1,v,.25,.2,.23,c2)
    P('spire',u,hh+.34,v,.19,.4,.19,c)
@@ -282,8 +285,9 @@ export default function build(){
    tube([fS.at(U+s*.5,.12,Vv-.76),fS.at(U+s*.57,.5,Vv-.76),fS.at(U+s*.47,.85,Vv-.76),fS.at(U+s*.57,1.25,Vv-.76)],.014,LIME,true)
   }
   bot(U,.45,{c:'#6a3fa8',c2:'#cdbdf0',e:LIME,head:'box',t:BRASS,k:LIME})
-  arm(U,.45,-1,[U-.46,.95,1.2],BRASS,[U-.46,.62,1.35,LIME])
-  arm(U,.45,1,[U+.46,.95,1.2],BRASS,[U+.46,.62,1.35,LIME])
+  // Catch the upbeat on one side, with the other mallet just touching the skin.
+  arm(U,.45,-1,[U-.44,1.35,1.15],BRASS,[U-.71,1.74,1.35,LIME])
+  arm(U,.45,1,[U+.46,.95,1.2],BRASS,[U+.46,.7,1.71,LIME])
  }
  // ---- 5. The bandleader: tall spire head on a raised brass gear plate at front centre, baton arm up with a lit star tip, welcome arm out.
  {
@@ -292,9 +296,11 @@ export default function build(){
   for(let k=0;k<14;k++){const a=k*tau/14;fS.part('box',U+.74*cos(a),.1,Vv+.74*sin(a),.13,.18,.09,BRASS2,a)}
   fS.part('post',U,.205,Vv,.6,.012,.6,BRASS)
   bot(U,Vv,{c:'#ffb02e',c2:'#fff0c8',e:PINK,head:'spire',t:BRASS,k:PINK,dy})
-  const sh=fS.at(U+.33,1.1+dy,Vv),hd=fS.at(U+.7,1.8,Vv+.2),tip=fS.at(U+.85,2.0,Vv+.25)
+  const sh=fS.at(U+.33,1.1+dy,Vv),hd=fS.at(U+.7,1.8,Vv+.2),tip=fS.at(U+1.12,2.18,Vv+.25)
   beam(sh,hd,.045,BRASS);put('seed',...hd,.08,.08,.08,'#3a2850')
-  beam(hd,tip,.014,CREAM);put('seed',...tip,.07,.07,.07,YEL,0,0,0,true)
+  beam(hd,tip,.024,CREAM)
+  for(const roll of [0,PI/2])put('round',...tip,.045,.16,.045,YEL,0,0,roll,true)
+  put('seed',...tip,.068,.068,.068,CREAM,0,0,0,true)
   const w1=fS.at(U-.33,1.1+dy,Vv),w2=fS.at(U-.85,1.25,Vv+.35)
   beam(w1,w2,.045,BRASS);put('seed',...w2,.08,.08,.08,'#3a2850')
  }

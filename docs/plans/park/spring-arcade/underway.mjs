@@ -288,10 +288,11 @@ function lanes(){
    if(ax==='x')for(let t=x0;t<x1-.05;t+=.7)bx(t,t+.4,z0+.05,z1-.05,H+.012,H+.03,CREAM)
    else for(let t=z0;t<z1-.05;t+=.5)bx(x0+.05,x1-.05,t,t+.28,H+.012,H+.03,CREAM)
  }
- // tugger depot: a charge post and a green lamp in every berth
+ // Depot lamps wrap over each post so approaching drivers can see them from the lane.
  for(const i of D.items)if(i.l==='B'&&i.k==='park'){
    const [x,z,w,d]=i.b
    bx(x+w-.35,x+w-.1,z+d-.35,z+d-.1,0,1.05,'#2c3446');bx(x+w-.33,x+w-.12,z+d-.37,z+d-.33,.6,.95,'#6df0a0',true)
+   bx(x+w-.33,x+w-.12,z+d-.33,z+d-.12,1.05,1.1,'#6df0a0',true)
    bx(x,x+w,z,z+.06,L0,L0+.02,YEL);bx(x,x+w,z+d-.06,z+d,L0,L0+.02,YEL)
  }
 }
@@ -700,9 +701,20 @@ function props(){
  mf.b(2.9,1.2,.2,.9,.1,.5,'#f2c230');mf.b(2.9,.6,.2,.08,1.2,.08,STEEL)
  const df=F(-62.7,24,'N')
  plate(df,'Tugger depot',0,3.3,-.3,4.0,.42,'#232038',WARM,null,true)
- // a parked tugger and a charging cable
- tugger(-67.3,18.8,'E',0,'#ffcc33',1);tugger(-62.7,21.6,'E',0,'#39c6cb',2)
- pipe([-66.0,.2,18.6],[-64.6,.5,18.9],.03,'#6df0a0')
+ // Each occupied bay has a lead from its post to the socket between the headlights.
+ const parked=new Map([['-69.4,18','#ffcc33'],['-64.8,20.8','#39c6cb']])
+ for(const [x0,x1,z0,z1] of rects('park')){
+   const body=parked.get([x0,z0].join(','))
+   if(!body)continue
+   const x=(x0+x1)/2,z=(z0+z1)/2
+   tugger(x,z,'E',0,body)
+   const nose=F(x+.78,z,'E'),post=F(x1-.35,z1-.225,'W')
+   nose.d(0,.6,.025,.115,.06,INK)
+   nose.d(0,.6,.095,.075,.1,YEL)
+   post.d(0,.79,.035,.095,.08,STEEL)
+   const lead=[[x+.92,.6,z],[x+1.08,.54,z],[x+1.34,.32,z+.22],[x1-.56,.69,z1-.225],[x1-.42,.79,z1-.225]]
+   ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.038,'#39c6cb',false,true)
+ }
  // trains on the lanes
  tugger(-20,9.9,'E',3,'#ffcc33',0);tugger(18,11.2,'W',4,'#39c6cb',1)
  tugger(-22,52.6,'E',3,'#ffcc33',2);tugger(26,54.0,'W',3,'#ff8063',3)

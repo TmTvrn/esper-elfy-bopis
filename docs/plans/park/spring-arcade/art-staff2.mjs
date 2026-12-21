@@ -115,7 +115,7 @@ export default function build(){
 
  // =======================================================================================================
  // 1. RH ACCESS PANEL (Studio #88): the one HVAC access design. A shallow powder-coated enclosure on the wall: left a recessed
- //    return grille of six deep louvres with a ribbed brass thumb lever riding a curved slot; right a flush filter door with a
+ //    return grille of six deep louvres with a ribbed brass thumb lever riding a round-ended slot; right a flush filter door with a
  //    shadow reveal, two barrel hinges, two slotted quarter-turn fasteners (one with a worn crescent) and the small RH enamel
  //    badge at the lower corner by the hinge. Galvanised duct drops into the top left; two angle brackets carry it.
  //    1.1 x 0.58 m, 0.2 m deep. yb = height of the bottom edge above the level 0 datum of the wall it hangs on.
@@ -136,9 +136,11 @@ export default function build(){
   f.b(gu,yc,Dp+.012,gw,gh,.012,P.dark)
   for(let i=0;i<6;i++){const hy=yc-gh/2+.04+i*(gh-.07)/5;f.b(gu,hy,Dp+.026,gw-.02,.036,.044,P.slat);f.b(gu,hy+.018,Dp+.052,gw-.02,.008,.008,P.rim)}
   f.b(gu,yc-gh/2+.012,Dp+.03,gw-.02,.014,.03,'#9d9482')      // dust in the bottom lip
-  // curved slot and ribbed brass thumb lever beside the louvres
-  f.b(.0,yc,Dp+.014,.026,.34,.012,P.dark);f.b(.012,yc+.1,Dp+.016,.02,.1,.012,P.dark);f.b(.012,yc-.1,Dp+.016,.02,.1,.012,P.dark)
+  // round-ended slot and ribbed brass thumb lever beside the louvres
+  f.b(0,yc,Dp+.014,.026,.34,.012,P.dark)
+  for(const end of [-1,1])f.d(0,yc+end*.17,Dp+.014,.013,.012,P.dark)
   f.d(.005,yc-.02,Dp+.04,.036,.05,P.brass);f.d(.005,yc-.02,Dp+.068,.026,.014,'#e4c068')
+  for(const dh of [-.011,0,.011])f.b(.005,yc-.02+dh,Dp+.074,.036,.004,.004,P.brass)
   // filter door: flush, one narrow shadow reveal, two hinges, two slotted quarter-turn fasteners
   const du=.265,dw=.5,dh=.46
   f.b(du,yc,Dp+.001,dw+.03,dh+.03,.004,P.dark)
@@ -268,7 +270,8 @@ export default function build(){
   const f=frame(x,z,a,y0)
   for(const s of [-1,1]){
    f.wz(-.36,.1,s*.25,.1,.07,N.tyre);f.wz(-.36,.1,s*.285,.05,.05,N.chrome)         // rear wheels, chrome hubs
-   f.k('post',.34,.06,s*.2,.06,.07,.06,N.tyre)                                       // front castors
+   f.wz(.34,.06,s*.2,.06,.07,N.tyre)
+   f.cy(.34,.122,s*.2,.022,.055,N.steelL)                                           // castor stem
   }
   f.b(0,.19,0,.96,.1,.52,N.steelD)                                                   // chassis
   f.b(-.02,.52,0,.84,.56,.5,N.char)                                                  // housing
@@ -283,26 +286,30 @@ export default function build(){
   }
   // push handle with a yellow grip, controls pod
   f.m([-.4,.62,-.2],[-.62,.98,-.2],.026,N.steelD);f.m([-.4,.62,.2],[-.62,.98,.2],.026,N.steelD)
-  f.b(-.62,.99,0,.05,.05,.5,N.yellow);f.b(-.5,.88,0,.12,.07,.3,N.steelD);f.k('seed',-.5,.93,0,.03,.02,.03,'#6df0a0',true)
+  f.wz(-.62,.98,0,.026,.5,N.yellow)
+  f.b(-.54,.855,0,.12,.07,.41,N.steelD);f.k('seed',-.54,.9,0,.03,.02,.03,'#6df0a0',true)
   // black corrugated hose looped on a hook at the rear flank
   f.tube([[-.38,.86,.2],[-.56,.9,.27],[-.62,.66,.28],[-.58,.42,.26],[-.4,.36,.22]],.036,N.tyre)
   // brush deck: a yellow disc brush standing on edge at the front, a second spare on a hook, squeegee blade at the back
   if(brush){f.wz(.56,.2,0,.17,.05,N.tyre);f.wz(.56,.2,.0,.19,.04,N.yellow);f.wz(.56,.2,.045,.06,.04,N.steelL)}
   f.wz(-.5,.34,-.24,.14,.03,N.yellow)
+  f.wz(-.5,.34,-.255,.036,.04,N.steelL)
+  f.b(-.47,.34,-.205,.11,.04,.05,N.steelD)
+  f.b(-.54,.2,0,.15,.025,.06,N.steelD)
   f.b(-.62,.2,.0,.08,.04,.5,N.steelL)
  }
  // taped bay for wheeled equipment: yellow outline, wheel-stop bar on the wall side, floor label
  function equipBay(x,z,w,d,top,label,{yaw=0,stop='n'}={}){
   tape(x,z,w,d,top,N.yellow,.07)
-  pad(stop==='n'?[x+.1,z+d-.2,w-.2,.12]:[x+.1,z+.08,w-.2,.12],top,.07,N.yellow)
-  floorPlane(textPlate(label,'#221d3a',N.yellow,w*.7,.3,{font:.55}),x+w/2,top+.012,z+(stop==='n'?.34:d-.34),w*.7,.3,yaw)
+  pad(stop==='n'?[x+.1,z+d-.14,w-.2,.06]:[x+.1,z+.08,w-.2,.12],top,.07,N.yellow)
+  floorPlane(textPlate(label,'#221d3a',N.yellow,w*.43,.09,{font:.7}),x+w/2,top+.012,z+(stop==='n'?.12:d-.12),w*.43,.09,yaw)
  }
  // dock: east of the SweepVolt bay on the north wall, kept to the wall-side 0.9 m so the inbound aisle end stays clear
  use('shell0')
  {const top=.14
   equipBay(-59.2,82.95,3.1,.95,top,'Wheeled equipment',{stop:'n'})
-  plateUnit(-58.2,83.45,0,top)
-  plateUnit(-56.85,83.45,0,top,{brush:false})
+  plateUnit(-58.32,83.43,0,top)
+  plateUnit(-56.82,83.43,0,top,{brush:false})
  }
  // Underway: west pocket bay on the same north wall, west of the first pilaster (x -48), clear of the bay-1 machine
  use('shellB')
@@ -325,17 +332,24 @@ export default function build(){
  })
  function stackCarton(f,lx,y,lz){   // front face at local +x
   const x0=lx
-  f.b(x0,y+.23,lz,.22,.46,.36,N.char)
+  // Hollow front so the wheels and cargo read through the window from an angle.
+  f.b(x0-.055,y+.23,lz,.11,.46,.36,N.char)
+  for(const side of [-1,1])f.b(x0+.055,y+.19,lz+side*.155,.11,.28,.05,N.char)
+  f.b(x0+.055,y+.03,lz,.11,.06,.36,N.char)
+  f.b(x0+.055,y+.39,lz,.11,.14,.36,N.char)
   f.b(x0+.112,y+.4,lz,.004,.12,.35,'#1c1d23');f.plane(stackHeader(),x0+.116,y+.395,lz,.33,.075,0)
   // twin dark uprights with yellow keylines framing the window
   for(const s of [-1,1]){f.b(x0+.112,y+.19,lz+s*.152,.006,.26,.034,N.steelD);f.b(x0+.115,y+.19,lz+s*.128,.004,.26,.008,N.yellow)}
   f.b(x0+.112,y+.325,lz,.004,.012,.3,N.yellow);f.b(x0+.112,y+.045,lz,.004,.012,.3,N.yellow)
   // window onto the toy: cardboard backdrop, yellow lift truck, strapped crate
-  f.b(x0+.107,y+.185,lz,.002,.2,.24,'#b98c58')
-  f.b(x0+.104,y+.103,lz-.035,.06,.024,.12,N.yellow);f.b(x0+.103,y+.135,lz-.045,.05,.03,.06,N.yellow)
-  f.b(x0+.104,y+.18,lz-.075,.012,.16,.014,N.steelD)
-  for(const [wx,wz] of [[.02,-.095],[.02,.0],[-.02,-.095],[-.02,0]])f.k('post',x0+.098,y+.088,lz+wz,.022,.016,.022,N.tyre)
-  f.b(x0+.104,y+.215,lz+.06,.055,.062,.06,'#a8763c');for(const s of [-.018,.018])f.b(x0+.106,y+.215,lz+.06+s,.056,.062,.008,N.red)
+  f.b(x0+.003,y+.19,lz,.006,.26,.26,'#b98c58')
+  f.b(x0+.06,y+.103,lz-.045,.06,.024,.12,N.yellow)
+  f.b(x0+.06,y+.135,lz-.065,.05,.04,.07,N.yellow)
+  f.b(x0+.06,y+.18,lz+.012,.04,.16,.014,N.steelD)
+  for(const z of [-.084,-.008])f.wx(x0+.06,y+.082,lz+z,.022,.08,N.tyre)
+  f.b(x0+.06,y+.177,lz+.055,.05,.014,.08,N.steelD)
+  f.b(x0+.06,y+.215,lz+.06,.055,.062,.06,'#a8763c')
+  for(const dz of [-.018,.018])f.b(x0+.06,y+.215,lz+.06+dz,.058,.064,.008,N.red)
   for(const k of [0,1,2])f.k('seed',x0+.112,y+.1+k*.05,lz+.125,.009,.009,.006,N.amber,true)
  }
  // floor shipper beside the Playsets / Build & Rescue wall run (S8/W, x 34.55, z 42.9 to 49.1, fronts face west), at its south end
@@ -344,18 +358,21 @@ export default function build(){
   const f=frame(33.95,42.1,PI,g0)           // local +x points west into the room: front of the shipper
   f.b(0,.07,0,.78,.12,1.22,N.wood)
   for(const z of [-.5,0,.5])f.b(0,.01,z,.78,.03,.14,N.woodD)
-  f.b(-.04,.74,0,.62,1.3,1.14,N.steelD)         // the carton mass behind the faces
+  f.b(-.13,.82,0,.44,1.38,1.14,N.steelD)         // the carton mass behind the faces
   for(let r=0;r<3;r++)for(let c=0;c<3;c++)stackCarton(f,.2,.13+r*.46,(c-1)*.37)
   // header board over the stack: hazard-edged card with a toy lift truck standing on top, lit amber lamp
   f.b(.18,2.02,0,.06,.46,1.22,N.char);f.b(.215,2.02,0,.01,.40,1.16,N.yellow)
   f.plane(stackHeader(),.225,2.02,0,1.1,.26,0)
-  f.b(.1,1.66,0,.46,.08,1.2,N.char)
+  f.b(0,1.55,0,.68,.08,1.2,N.char)
+  for(const side of [-1,1])f.b(.18,1.69,side*.5,.055,.2,.055,N.steelD)
+  f.b(.04,2.235,0,.5,.03,1.22,N.char)
   // the display truck on top: a toy-scale lift truck with a red-strapped crate on raised forks
   f.b(.0,2.34,.3,.34,.08,.26,N.yellow);f.b(-.05,2.43,.3,.2,.1,.2,N.yellow);f.b(.1,2.43,.3,.1,.1,.2,N.steelD)
   f.b(.19,2.45,.3,.03,.3,.2,N.steelD)
   for(const s of [-1,1]){f.wz(.1,2.31,.3+s*.12,.06,.04,N.tyre);f.wz(-.1,2.31,.3+s*.12,.06,.04,N.tyre)}
-  f.b(.28,2.44,.3,.14,.03,.2,N.steelD);f.b(.34,2.55,.3,.14,.14,.18,'#a8763c');f.b(.34,2.55,.3,.145,.14,.03,N.red)
-  for(const k of [0,1,2])f.k('seed',.22,2.21+k*.0,-.35+k*.09,.02,.02,.012,N.amber,true)
+  f.b(.28,2.465,.3,.17,.03,.2,N.steelD)
+  f.b(.315,2.55,.3,.14,.14,.18,'#a8763c');f.b(.315,2.55,.3,.145,.142,.03,N.red)
+  for(const k of [0,1,2])f.k('seed',.22,2.21,-.35+k*.09,.02,.02,.012,N.amber,true)
  }
  return placed
 }
