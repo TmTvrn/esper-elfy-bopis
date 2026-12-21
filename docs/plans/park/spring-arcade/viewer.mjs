@@ -13,7 +13,7 @@ sun.position.set(-45,75,29);world.add(sun,sky)
 kit(world);site();structure();spring()
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
- hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
+ hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)?.then(()=>{dirty=true})
 }
 fit();boh();signs();nightRig();ctx.finish()
 const views={

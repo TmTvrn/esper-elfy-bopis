@@ -80,17 +80,17 @@ export default function build(){
  // A leaning slab (the reference's tilted blocks): rotated about z (leans along x) or x (leans along z).
  const lean=(x,y,z,w,h,d,col,rx,ry,rz)=>B(x,y,z,w,h,d,col,rx,ry,rz)
 
- // ===== South jamb: x -7 to -1, z 56.15 to 56.95, seven strata up to the roof at y 2.80 (west faces step out as they rise).
+ // ===== South jamb: x -7 to -1, z 56.15 to 56.98, six strata up to the roof at y 2.80 (west faces step out as they rise).
  const T_=[.5,.4,.55,.35,.5,.42]
  const WEST=[-5.6,-5.9,-5.7,-6.2,-6.0,-6.4]
  let y=Y0
  T_.forEach((t,i)=>{
-   slab(WEST[i],-1.0,56.15,56.95-rnd(i)*.05,y,t,rock(i))
-   seam(WEST[i],-1.0,56.15,56.95,y+t)
+   slab(WEST[i],-1.0,56.15,56.68-rnd(i)*.025,y,t,rock(i),.018)
+   seam(WEST[i],-1.0,56.15,56.71,y+t)
    y+=t
  })
  // toe boulders break up the foot
- for(const [x,z,r,h] of [[-6.1,56.62,.62,.34],[-5.2,56.85,.4,.24],[-3.0,56.8,.3,.22],[-6.4,57.1,.28,.2]])
+ for(const [x,z,r,h] of [[-6.1,56.62,.62,.34],[-5.2,56.6,.4,.24],[-3.0,56.64,.3,.22],[-6.4,56.68,.28,.2]])
    put('stone',x,Y0+h*.55,z,r,h,r*.85,rock(Math.floor(x*9)),rnd(x)*.5,rnd(z)*3,rnd(x+z)*.4)
 
  // ===== Roof (the lip): west of the screen it reaches z 61.5 so it swallows the SD/E run; east of the screen it stays at z 60.
@@ -111,8 +111,46 @@ export default function build(){
    put('stone',x,4.47+ry2*.3,z,rx,ry2,rz,rock(Math.floor(z*5)),.1,rnd(x)*3,.1)
  // underside: dark, so the lit lamps and slots read against it
  B(-3.9,2.785,58.1,5.8,.03,3.8,UNDER)
- // two dark ribs across the throat (headroom 2.70 then 2.66) and the lintel bar at the screen line (2.62, four amber slots)
- for(const [x,w] of [[-6.1,.2],[-5.0,.22]])B(x,2.73,58.55,w,.14,3.06,'#272238')
+ // One faceted cut through a mineral pocket, with its fault exposed across the soffit.
+ // Bake the facet colours so the recessed seams read even without the night lights.
+ const positions=[],colors=[]
+ const face=(a,b,c,ink)=>{
+   const col=new T.Color(ink)
+   for(const v of [a,b,c]){positions.push(v.x,v.y,v.z);colors.push(col.r,col.g,col.b)}
+ }
+ const strip=(a,b,inks)=>{
+   for(let i=1;i<a.length;i++){
+     face(a[i-1],a[i],b[i],inks[(i*2)%inks.length])
+     if(!b[i].equals(b[i-1]))face(a[i-1],b[i-1],b[i],inks[(i*2+1)%inks.length])
+   }
+ }
+ const basalt=['#413951','#665568','#302c43','#534460','#473c57']
+ const rind=['#337786','#65b5b0','#326174','#508e99','#285568']
+ const vein=['#a7ffe0','#59d6c8','#84ede1']
+ // Both halves show a six-rayed crystal seed inside uneven concentric growth bands.
+ const pocket=(point,phase)=>{
+   let prev
+   for(const [r,h,inks] of [[1,0,null],[.83,.24,basalt],[.69,.19,rind],[.63,.17,vein],
+     [.51,.09,rind],[.44,.07,['#171729','#25223b']],[.28,.14,vein],[0,.26,['#ffe9a8','#ff9650','#ffc36d']]]){
+     const ring=[]
+     for(let i=0;i<18;i++){
+       const a=i*PI/9+phase,k=r*(.83+.17*rnd(i+15))*(r===.28&&i%3===0?1.42:1)
+       ring.push(point(k*cos(a),k*sin(a),h))
+     }
+     ring.push(ring[0])
+     if(prev)strip(prev,ring,inks)
+     prev=ring
+   }
+ }
+ pocket((u,v,h)=>V(-4.96+.91*u,1.39+.78*v+.24*u,56.60+h*1.46),.14)
+ // Folded roof plates slope up into the bright split. Lowest edge y=2.64.
+ const fault=[[-6.76,57.42],[-6.15,57.94],[-5.72,57.82],[-5.45,58.61],[-4.94,58.86],[-4.69,59.49],[-4.21,59.63]]
+ let last
+ for(const [mix,yRoof,inks] of [[-1,2.76,null],[-.28,2.64,basalt],[-.04,2.72,rind],[.06,2.75,vein],[.39,2.65,rind],[1,2.76,basalt]]){
+   const row=fault.map(([x,z],i)=>V(x,yRoof+.008*rnd(i),z+Math.abs(mix)*((mix<0?56.7:60)-z)))
+   if(last)strip(last,row,inks)
+   last=row
+ }
  B(-4.0,2.71,58.55,.46,.18,3.06,'#14121d')
  for(let i=0;i<4;i++)B(-4.26,2.71,57.6+i*.6,.04,.08,.46,GLOW,0,0,0,true)
 
@@ -138,10 +176,11 @@ export default function build(){
 
  // ===== Floor of the passage: dark flag stones in the lane (lane itself unobstructed), warm light pools on top.
  pad([-6.95,57.05,3.0,2.95],Y0+.005,.012,'#2c2838')
- for(const [x,z,r,c] of [[-8.0,58.3,1.5,'#f2c488'],[-6.6,58.3,1.5,'#e8a860'],[-5.1,58.4,1.45,'#e8a860'],[-2.6,58.8,1.5,'#e8a860'],[-.9,58.6,1.1,'#e8a860']])
-   put('post',x,Y0+.018,z,r,.008,r*.88,c,0,0,0,true)
- for(const [x,z,r] of [[-7.9,58.3,.85],[-6.6,58.3,.85],[-5.1,58.4,.8],[-2.6,58.8,.85],[-.9,58.6,.62]])
-   put('post',x,Y0+.024,z,r,.008,r*.88,HOT,0,0,0,true)
+ for(const [x,z,r] of [[-7.5,58.3,1.45],[-5.6,58.3,1.2],[-2.6,58.8,1.25]]){
+   const glow=new T.Mesh(disc,pool())
+   glow.rotation.x=-PI/2;glow.position.copy(V(x,Y0+.025,z));glow.scale.setScalar(r)
+   groups.cave0.add(glow)
+ }
 
  // ===== Work lights (the reference's black barn lamps): one on the south jamb, one hanging at the north edge, one inside.
  const lamp=(x,y,z,face)=>{                // face: +1 faces north, -1 south, 0 hangs straight down
@@ -149,13 +188,9 @@ export default function build(){
    put('dome',x,y,z,.19,.1,.19,'#0c0c14',PI,0,0)                             // flared cap, opening down
    put('seed',x,y-.07,z,.065,.07,.065,HOT,0,0,0,true)                        // bulb
  }
- // south jamb lamp on a short arm at x -6.1
- B(-6.1,2.34,57.0,.05,.05,.12,'#0c0c14');lamp(-6.1,2.28,57.14)
- // north hanging lamp at the roof edge, bulb at 2.52 so headroom stays above 2.4
- B(-6.2,2.7,59.7,.03,.2,.03,'#0c0c14');lamp(-6.2,2.62,59.7)
- // glow halos on the rock around the lamps (lit, flat)
- B(-6.1,2.28,56.96,1.1,.6,.02,'#7a5a52',0,0,0,true)
- B(-6.1,2.28,56.95,.55,.3,.02,'#a8785a',0,0,0,true)
+ // Mount both fixtures clear of the opening.
+ B(-6.1,2.34,56.64,.05,.05,.34,'#0c0c14');lamp(-6.1,2.28,56.78)
+ lamp(-6.2,2.77,59.7)
 
  // ===== The glimpse: a workshop corner at the south wall just inside the screen line (x -3.65..-1.45, z 57.0..57.7; shifted 0.45 m west to clear the art3 Amber Forge).
  // Tool board (dark tools on a lit amber back panel), bench, anvil, vise, a hot work-piece and drifting sparks.
@@ -191,16 +226,24 @@ export default function build(){
    put('spire',x,2.8-len/2,z,.13+rnd(i+2)*.08,len,.13+rnd(i+4)*.08,rock(i+90),PI,0,0)
  }
 
- // ===== The bend: a warm-lit rock fin at the east end of the passage. It stands inside S5 (x -1.46..-0.84), shuts only the
+ // ===== The bend: a rock fin at the east end of the passage. It stands inside S5 (x -1.46..-0.84), shuts only the
  // north end of the line of sight, and leaves z 57.0..58.5 open beside it, so the glow reads as light spilling round a corner.
  const th=PI/2-.4, FX=-1.15, FZ=59.8, FT=.34   // FZ was 59.25; moved north to clear the art3 Amber Forge (z to 58.8)
  let yf=Y0
  ;[.5,.4,.55,.35,.5,.45].forEach((t,i)=>{
    B(FX,yf+t/2,FZ,1.6,t,FT,rock(i+110),0,th,0)
-   const o=FT/2+.012
-   B(FX-sin(th)*o,yf+t/2,FZ+cos(th)*o,1.5,t*.8,.03,i%2?'#e9a864':'#ffcf86',0,th,0,true)      // lit west face, banded like strata
    yf+=t
  })
+
+ // Keep the second cut inside the former amber facing.
+ pocket((u,v,h)=>{
+   const d=FT/2+.003+h*.084
+   return V(FX+cos(th)*u*.78-sin(th)*d,1.42+v*1.22,FZ+sin(th)*u*.78+cos(th)*d)
+ },.53)
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ groups.cave0.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
 
  // ===== Emblem: slab frame on the roof face, original badge on it, two lit slots below as eye-lamps.
  B(-6.51,3.85,58.5,.06,1.42,1.28,'#1a1726')                                     // dark frame flush with the rock face (x -6.50)

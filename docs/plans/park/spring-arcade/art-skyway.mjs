@@ -123,6 +123,11 @@ function place(P,f,u,s){
  return (kind,lx,ly,lz,w,h,d,col,lit=false,rx=0,ry=0,rz=0)=>{
   const p=P.clone().addScaledVector(f,lx*s).addScaledVector(u,ly*s).addScaledVector(r,lz*s)
   const ql=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
+  // K takes overall dimensions. The shared radial primitives use unit radii.
+  if(kind==='post'||kind==='spire'||kind==='round'||kind==='seed'||kind==='dome'){
+   w/=2;d/=2
+   if(kind==='round'||kind==='seed')h/=2
+  }
   ctx.put(kind,p.x,p.y,p.z,w*s,h*s,d*s,col,q0.clone().multiply(ql),0,0,lit)
  }
 }
@@ -130,20 +135,26 @@ function place(P,f,u,s){
 // ---- racers (original miniatures of the kept vehicles) -----------------------------------------------------------------------------
 // Turbo Puff (Pitlane Puff #2): chubby orange hover car, bubble cabin, black visor, white bolt, snail turbo with red fans, cream cone.
 function puff(K){
- K('box',0,.075,0,.34,.07,.22,'#d9560e')
- K('round',0,.14,0,.36,.19,.25,C.orange)
- K('seed',.02,.235,0,.17,.12,.15,C.cream)
- K('box',.09,.245,0,.04,.05,.15,C.ink)
- K('box',-.025,.31,0,.07,.014,.03,C.white,true,0,0,.5);K('box',.005,.3,0,.05,.014,.03,C.white,true,0,0,-.5)
- for(const sx of [-1,1])for(const sz of [-1,1]){
-  K('post',sx*.115,.055,sz*.14,.105,.05,.105,C.ink,false,PI/2)
-  K('post',sx*.115,.055,sz*.168,.05,.014,.05,C.silver,false,PI/2)
+ K('box',0,.07,0,.4,.045,.21,C.ink)
+ K('round',.015,.13,0,.41,.18,.245,C.orange)
+ K('round',-.01,.206,0,.245,.17,.204,C.cream)
+ K('round',.038,.211,0,.19,.126,.208,C.ink)
+ K('box',.113,.234,0,.015,.022,.123,C.cyan,true,0,0,.42)
+ K('box',.192,.078,0,.053,.024,.24,C.red)
+ for(const side of [-1,1]){
+  K('box',.18,.132,side*.065,.032,.033,.054,C.white,true,0,side*.29)
+  K('box',0,.121,side*.12,.092,.031,.015,C.cream,false,0,0,.41)
+  K('box',-.144,.207,side*.09,.026,.123,.02,C.red,false,0,0,.3)
+  for(const x of [-.131,.127]){
+   const dia=x<0?.154:.123
+   K('post',x,dia/2,side*.128,dia,.056,dia,C.ink,false,PI/2)
+   K('post',x,dia/2,side*.157,dia*.64,.009,dia*.64,C.silver,false,PI/2)
+   K('post',x,dia/2,side*.163,dia*.36,.006,dia*.36,C.red,false,PI/2)
+  }
  }
- K('round',-.19,.2,0,.12,.12,.12,C.silver)
- for(const sz of [-1,1])K('post',-.19,.2,sz*.058,.07,.012,.07,C.red,true,PI/2)
- K('box',-.145,.2,0,.02,.12,.17,C.red)
- K('spire',-.28,.17,0,.1,.2,.1,C.cream,false,0,0,PI/2)
- K('spire',-.34,.17,0,.05,.1,.05,C.red,false,0,0,PI/2)
+ K('box',-.173,.27,0,.078,.025,.304,C.red,false,0,0,-.17)
+ K('post',-.19,.165,0,.119,.08,.119,C.silver,false,0,0,PI/2)
+ K('spire',-.266,.165,0,.085,.105,.085,C.cream,true,0,0,PI/2)
 }
 // Zoomkin hover scooter: black deck with pointed nose, orange edge lines, blue glow rings, T stem, blue grips.
 function scooter(K){
@@ -153,8 +164,10 @@ function scooter(K){
  K('post',.2,.108,0,.025,.016,.025,C.white,true)
  for(const sx of [-1,1])K('post',sx*.1,.055,0,.14,.012,.14,C.cyan,true)
  for(const sx of [-1,1])K('post',sx*.1,.068,0,.07,.018,.07,'#1a4fb0',false)
- K('post',.13,.26,0,.022,.32,.022,C.ink,false,0,0,.1)
- K('box',.13,.26,0,.026,.2,.006,C.orange,false,0,0,.1)
+ K('post',.13,.26,0,.036,.32,.036,C.ink,false,0,0,.1)
+ K('box',.146,.26,0,.014,.2,.036,C.orange,false,0,0,.1)
+ K('round',.126,.341,0,.095,.112,.145,C.blue)
+ K('box',.17,.34,0,.02,.036,.093,C.cyan,true)
  K('post',.095,.42,0,.02,.19,.02,C.ink,false,PI/2)
  for(const sz of [-1,1])K('post',.095,.42,sz*.1,.03,.045,.03,C.blue,false,PI/2)
 }
@@ -162,13 +175,13 @@ function scooter(K){
 function jet(K){
  K('round',0,.2,0,.36,.08,.08,C.white)
  K('spire',.2,.2,0,.075,.14,.075,C.orange,false,0,0,-PI/2)
- K('round',.04,.245,0,.09,.05,.055,C.blue)
+ K('round',.04,.245,0,.149,.085,.084,C.blue)
  for(const sz of [-1,1]){
-  K('box',-.035,.2,sz*.095,.17,.012,.1,C.white,false,0,sz*.65,0)
-  K('box',-.075,.2,sz*.17,.06,.014,.04,C.orange,false,0,sz*.65,0)
+  K('box',-.035,.2,sz*.095,.14,.022,.145,C.white,false,0,sz*.65,0)
+  K('box',-.085,.216,sz*.161,.085,.069,.019,C.orange,false,0,sz*.65,0)
   K('box',-.15,.215,sz*.05,.09,.012,.06,C.white,false,0,sz*.5,0)
  }
- K('box',-.15,.255,0,.09,.09,.012,C.orange,false,0,0,.55)
+ K('box',-.15,.255,0,.09,.125,.019,C.orange,false,0,0,.55)
  K('post',-.19,.2,0,.055,.025,.055,'#ff5a1c',true,0,0,PI/2)
  K('post',.0,.1,0,.012,.2,.012,C.silver)
 }
@@ -183,16 +196,21 @@ function angel(K){
  K('round',-.19,.16,0,.12,.08,.1,C.pink)
  K('dome',.07,.125,0,.12,.08,.085,'#bfeaf5')
  K('post',.2,.12,0,.03,.03,.03,C.pink,true,0,0,PI/2)
- for(let i=0;i<9;i++)for(const sz of [-1,1])K('box',-.15+i*.037,.118,sz*.042,.037,.018,.008,i%2?C.pink:C.ink)
- K('box',-.01,.145,.044,.05,.03,.004,C.white);K('box',-.01,.145,-.044,.05,.03,.004,C.white)
+ for(let i=0;i<7;i++)for(const sz of [-1,1])K('box',-.126+i*.042,.111,sz*.044,.042,.026,.009,i%2?C.white:C.ink)
+ for(const side of [-1,1]){
+  K('box',-.048,.15,side*.053,.062,.104,.039,C.pink,false,0,0,-.55)
+  K('box',.006,.208,side*.048,.136,.038,.035,C.mint,false,0,0,-.27)
+  K('box',.069,.185,side*.048,.045,.047,.049,C.ink)
+ }
+ K('post',.069,.184,0,.021,.143,.021,C.silver,false,PI/2)
  // rider: mint skin, pink suit, big dark eyes, antennae with star bulbs, helmet band
- K('round',-.06,.2,0,.09,.09,.07,C.pink,false,0,0,-.5)
- K('seed',.0,.285,0,.075,.075,.07,C.mint)
- K('box',-.002,.318,0,.08,.02,.075,C.pink)
+ K('round',-.051,.204,0,.115,.13,.102,C.pink,false,0,0,-.5)
+ K('seed',.0,.285,0,.121,.12,.133,C.mint)
+ K('box',-.002,.318,0,.115,.026,.124,C.pink)
  for(const sz of [-1,1]){
-  K('seed',.035,.29,sz*.02,.02,.026,.022,C.ink)
-  K('post',.0,.34,sz*.025,.008,.07,.008,C.mint,false,sz*.3)
-  K('seed',.0,.38,sz*.045,.022,.022,.022,C.yellow,true)
+  K('seed',.052,.285,sz*.029,.024,.041,.031,C.ink)
+  K('post',.0,.354,sz*.034,.012,.075,.012,C.mint,false,sz*.3)
+  K('seed',.0,.38,sz*.045,.036,.036,.036,C.yellow,true)
   K('tri',-.04,.285,sz*.045,.03,.045,.01,C.teal,false,0,sz*PI/2)
  }
 }
@@ -231,10 +249,18 @@ export default function build(){
   lane([[27.3,.66,43.9],...kid]);lane([[28.45,.91,43.9],...adult])
  }
  // start gates and lights over both lanes
- for(const [x,y,mid] of [[27.3,.6,0],[28.45,.85,1]]){
-  for(const sx of [-1,1])box(x+sx*.3,y+.22,44.35,.04,.44,.04,C.ink)
-  box(x,y+.45,44.35,.64,.07,.05,C.wall);box(x,y+.45,44.31,.64,.02,.02,C.orange,0,0,0,true)
-  for(let k=0;k<3;k++)put('seed',x-.14+k*.14,y+.38,44.31,.05,.05,.03,['#ff3b30','#ffb800','#34e07a'][k],0,0,0,true)
+ for(const [x,y,team] of [[27.3,.6,C.orange],[28.45,.85,C.pink]]){
+  // A green start. Each racer has just crossed the chequered timing mat.
+  for(const side of [-1,1]){
+   box(x+side*.307,y+.355,45.09,.068,.71,.085,C.ink)
+   box(x+side*.307,y+.35,45.04,.04,.62,.018,team,true)
+  }
+  box(x,y+.72,45.09,.72,.164,.09,C.ink)
+  for(let k=0;k<3;k++)put('post',x-.11+k*.11,y+.72,45.03,.043,.04,.043,C.lime,PI/2,0,0,true)
+  for(const side of [-1,1])for(let i=0;i<2;i++)for(let j=0;j<2;j++)
+   box(x+side*(.226+.08*i),y+.68+j*.08,45.04,.08,.08,.015,(i+j)%2?team:C.white)
+  for(let i=0;i<6;i++)for(let j=0;j<2;j++)
+   box(x+(i-2.5)*.062,y+.069,44.26+j*.062,.062,.006,.062,(i+j)%2?C.ink:C.white)
  }
  sign('Low lane',27.3,.44,TZ0-.01,.9,.2,C.wall,0,C.yellow)
  sign('High lane',28.45,.69,TZ0-.01,.9,.2,C.wall,0,C.yellow)
@@ -246,14 +272,14 @@ export default function build(){
  // -- the racers, frozen mid-lap -------------------------------------------------------------------------------------------------------
  const mount=(i,fn,s=1,lift=.05,roll=0)=>{const q=F[i];fn(place(q.p.clone().addScaledVector(q.u,lift),q.f,q.u,s))}
  const mountXZ=(x,z,lo,hi,fn,s=1,lift=.05)=>mount(nearest(x,z,lo,hi),fn,s,lift)
- mount(at('loop',.5),puff,1.15,.02)                        // Turbo Puff upside down at the loop apex
- // on the table: Pitlane Puff waits in the low lane gate, Dirt Angel in the high lane gate
- puff(place(v3(27.3,.66,44.15),v3(0,0,1),UP,1.15))
- angel(place(v3(28.45,.91,44.15),v3(0,0,1),UP,1.15))
+ mount(at('loop',.5),puff,1.08,.038)                       // Turbo Puff upside down at the loop apex
+ // on the table: Dirt Angel takes a half-length lead over Pitlane Puff
+ puff(place(v3(27.3,.66,44.51),v3(0,0,1),UP,1.1))
+ angel(place(v3(28.45,.91,44.73),v3(0,0,1),UP,1.15))
  mount(at('climb',.45),angel,1.15,.04)                        // Dirt Angel on the climb
  mountXZ(32.4,51.4,S.gantry[0],S.gantry[1],scooter,1.2,.04)   // Zoomkin on the gantry crown
  mountXZ(33.0,51.4,S.gantry[0],S.gantry[1],jet,1.15,.0)       // Cloud Racers jet over the entrance
- mount(at('east',.85),jet,1.1,-.06)                            // second jet down the east side
+ mount(at('east',.85),jet,1.1,0)                            // second jet down the east side
  mount(at('south',.55),scooter,1.2,.04)                       // Zoomkin on the south leg
  mount(at('dive',.5),puff,1.15,.03)                           // Turbo Puff dives to the pit
 
@@ -285,7 +311,7 @@ export default function build(){
 
  // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
  const hang=(i,x=null)=>{const q=F[i],ya=q.p.y+.04;beam([q.p.x,ya,q.p.z],[q.p.x,4.3,q.p.z],.025,C.silver)}
- for(const x of [32.0,33.0,34.2])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
+ for(const x of [32.0,33.36,34.2])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
  for(const x of [32.6,30.4,28.9])hang(nearest(x,43.0,S.south[0],S.south[1]))
  for(const z of [43.4,48.9,50.0]){          // cantilever posts in the free strip behind the S8/W run
   const q=F[nearest(34.8,z,S.east[0],S.east[1])]

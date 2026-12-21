@@ -104,17 +104,37 @@ export default function build(){
  P('box',.972,Y+.12,zc,.02,.04,1.36,'#2a0f4a')
  // plaque: COMET, dark with gold letters (same sign style as the lane numbers)
  sign('Comet',XB-.975,Y+.88,zc,1.2,.28,'#2a1550',W,'#fff0a6')
- // crank wheel with a handle and a pink knob, a coin slot, and the capsule chute with a dark flap
- disc(.985,Y+.52,zc,.2,.03,GOLD,true)
- disc(.99,Y+.52,zc,.06,.04,'#ffffff',true)
- beam([XB-1.0,Y+.52,zc],[XB-1.2,Y+.52,zc],.02,'#fff1c4')
- beam([XB-1.2,Y+.52,zc],[XB-1.2,Y+.74,zc],.02,'#fff1c4')
- ball(1.2,Y+.76,zc,.055,'#ff4f87')
- P('box',.98,Y+.7,zc+.42,.02,.12,.03,INK)                               // coin slot
- disc(.985,Y+.7,zc+.42,.05,.015,'#ffffff',true)
- P('box',.97,Y+.2,zc,.05,.2,.5,INK)
- P('box',.99,Y+.19,zc,.02,.14,.4,'#6a2fb0')
- for(const [z,c] of [[-.62,'#ff4f87'],[.55,'#27d6c7'],[.6,'#ffd23a']])ball(1.08,Y+.06,zc+z,.055,c)   // spilled capsules on the floor
+ // From the lane, read left to right: token, turn, catch. A token waits halfway in the slot.
+ const mint='#38efd2', pink='#ff538d'
+ P('box',.96,Y+.43,zc,.04,.56,1.33,INK)
+ disc(1,Y+.46,zc+.45,.145,.05,GOLD,true)
+ disc(1.03,Y+.46,zc+.45,.114,.025,PLUM)
+ P('box',1.05,Y+.46,zc+.45,.02,.19,.055,INK,0,0,0,true)
+ P('post',1.075,Y+.46,zc+.45,.08,.026,.08,GOLD,PI/2,0,0,true)
+ // Clockwise sweep on the wheel. Keep the offset handle below the nameplate.
+ disc(1,Y+.43,zc,.235,.05,GOLD,true)
+ disc(1.03,Y+.43,zc,.19,.025,'#52268a')
+ for(const a of [-1.35,-.95,-.55,-.15])
+   disc(1.05,Y+.43+.15*cos(a),zc-.15*sin(a),.019,.02,CREAM,true)
+ P('spire',1.06,Y+.565,zc-.058,.047,.085,.047,CREAM,1.18,0,0,true)
+ disc(1.105,Y+.43,zc,.06,.13,CREAM,true)
+ beam([XB-1.16,Y+.43,zc],[XB-1.16,Y+.33,zc+.135],.033,CREAM,true)
+ ball(1.18,Y+.33,zc+.135,.074,pink)
+ // Two stalk eyes follow the split-shell prize onto a projecting lower jaw.
+ const mouth=zc-.45
+ P('box',.995,Y+.415,mouth,.05,.29,.37,mint,0,0,0,true)
+ P('box',1.025,Y+.405,mouth,.03,.225,.32,INK,0,0,0,true)
+ for(const side of [-1,1]){
+   const eye=mouth+side*.085
+   disc(1.01,Y+.595,eye,.081,.065,mint,true)
+   disc(1.05,Y+.595,eye,.058,.03,CREAM,true)
+   disc(1.075,Y+.575,eye-side*.014,.033,.025,INK)
+   P('box',1.11,Y+.32,mouth+side*.168,.2,.09,.034,mint)
+ }
+ P('box',1.1,Y+.27,mouth,.26,.045,.37,mint,0,0,0,true)
+ P('dome',1.13,Y+.38,mouth,.089,.089,.089,pink,0,0,0,true)
+ P('dome',1.13,Y+.38,mouth,.089,.089,.089,CREAM,PI,0,0,true)
+ P('post',1.13,Y+.38,mouth,.092,.014,.092,INK)
  // collar, globe of capsules, lid and finial
  const gx=.5,gy=Y+1.7
  P('post',gx,Y+1.15,zc,.52,.1,.52,'#fff1c4',0,0,0,true)
