@@ -323,8 +323,11 @@ function shelve(item,y){
  }
  // One native mark per run, centred above the stock; islands and endcaps show it on both sides.
  const Rad=wall?(L>=8?.45:L>=6?.38:.3):.25
- const markU=p==='G1'&&wall?L/2:L/2
- plate(markU,high+.12+Rad+(fam==='tower'?.35:0)+(fam==='wall'&&(MARKS[p]||MARKS.S1)[0]==='pointed'?.2:0),wall?T-.12:T/2,Rad,!wall)
+ // A2/I has a two-sided crest to one side of the bell figure, hung on the back rail.
+ if(tag==='A2/I'){
+   part(2.67,2.19,.054,.044,1.19,.046,brass)
+   plate(2.67,2.78,.054,Rad,true)
+ }else plate(L/2,high+.12+Rad+(fam==='tower'?.35:0)+(fam==='wall'&&(MARKS[p]||MARKS.S1)[0]==='pointed'?.2:0),wall?T-.12:T/2,Rad,!wall)
  if(p==='S7'&&tag==='S7/W'){
    // No accidental view into the open horror show from the sluice.
    box(x+w/2,y+2.34,z+d-.025,w,4.68,.05,edge)
@@ -2401,33 +2404,50 @@ function choir(){
     o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(r,h,r);o.updateMatrix()
     cm.setMatrixAt(i,o.matrix);cm.setColorAt(i,new THREE.Color(c))
  })
- // Local hero and collectibles on the A2/I lock-table (top y 13.6, x -31.2..-30.3, z 44.74..47.74): the aisle stays clear.
+ // A2/I. Hold the cutaway display above the 1.53 m card faces.
+ // Four inboard stanchions carry the entire coin shelf, including the end notes.
  {
-    const X=-30.75, Y=13.6, Z=46.2
-    // Chime Keeper: bell-bodied teal figure, three amber crystal horns, lit pearl eyes, brass mallet. Original alien, no animal.
-    put('box',X,Y+.03,Z,.62,.06,.62,'#2b1850')
-    put('box',X,Y+.075,Z,.5,.03,.5,'#f2b744',0,.4)
-    put('flute',X,Y+.36,Z,.52,.62,.52,'#19b4a3',Math.PI)
-    put('flute',X,Y+.17,Z,.6,.14,.6,'#ff8a1f',Math.PI)
-    put('stone',X,Y+.78,Z,.3,.26,.3,'#58e0cf',0,.3,0)
-    for(const s of [-1,1]){
-       put('seed',X+.1,Y+.8,Z+s*.095,.05,.07,.05,'#fff7d1',0,0,0,true)
-       put('spire',X-.02,Y+1.0,Z+s*.14,.07,.3,.07,'#ffc21a',0,0,s*.35,true)
-       beam([X,Y+.46,Z+s*.26],[X+.22,Y+.5,Z+s*.34],.045,'#0f8f85')
+    const X=-30.75,Y=12.08+1.60,Z=46.2,brass='#f2b744',lamp='#fff2a8',violet='#311741'
+    for(const z of [44.81,47.67])for(const x of [X-.14,X+.14]){
+       put('post',x,13.342,z,.022,.55,.022,brass)
+       put('post',x,13.586,z,.045,.056,.045,violet)
     }
-    put('spire',X-.02,Y+1.06,Z,.08,.42,.08,'#ff4f8b',0,0,0,true)
-    beam([X+.22,Y+.28,Z+.34],[X+.22,Y+.72,Z+.34],.03,'#f2b744')
+    box(X,Y-.037,46.24,.86,.074,2.994,violet)
+    box(X,Y-.008,46.24,.83,.016,2.95,'#64216a')
+    for(const x of [X-.43,X+.43])box(x,Y-.034,46.24,.01,.017,2.984,brass,0,0,0,true)
+    // An inverted bell with two pearl lenses, three crystal horns and a held mallet.
+    box(X,Y+.03,Z,.62,.06,.62,'#211336')
+    box(X,Y+.075,Z,.5,.03,.5,brass,0,.4)
+    put('flute',X,Y+.36,Z,.285,.546,.306,'#19b4a3')
+    put('flute',X,Y+.153,Z,.313,.121,.332,'#ff8a1f')
+    put('post',X,Y+.112,Z,.321,.034,.337,brass)
+    put('stone',X,Y+.781,Z,.27,.26,.3,'#58e0cf',0,.3,0)
+    for(const s of [-1,1]){
+       const z=Z+s*.11
+       put('round',X+.218,Y+.8,z,.064,.113,.1,'#2e1247')
+       put('round',X+.258,Y+.811,z,.045,.078,.07,lamp,0,0,0,true)
+       put('round',X+.295,Y+.817,z-.012,.014,.04,.033,'#571155')
+       put('spire',X-.02,Y+1.028,Z+s*.15,.07,.3,.07,'#ffc21a',s*.39,0,0,true)
+       beam([X,Y+.46,Z+s*.181],[X+.227,Y+.5,Z+s*.34],.043,'#0f8f85')
+       put('stone',X+.224,Y+.496,Z+s*.34,.056,.054,.053,lamp)
+       for(let j=0;j<3;j++)box(X+.225,Y+.265+.013*j,Z+s*(.042+.055*j),.02,.1+.047*j,.026,violet)
+    }
+    put('spire',X-.02,Y+1.096,Z,.08,.42,.08,'#ff4f8b',0,0,0,true)
+    beam([X+.22,Y+.28,Z+.34],[X+.22,Y+.72,Z+.34],.026,brass)
     put('stone',X+.22,Y+.76,Z+.34,.09,.09,.09,'#a05cff',0,0,0,true)
-    // Eight collectible-scale figures, each its own silhouette, vivid hues, on gold coin bases.
-    const row=[
-       ['spire','#3f6bff',.14,.34],['flute','#ff4f8b',.17,.3],['stone','#2fd17a',.2,.24],['half','#ffc21a',.22,.2],
-       ['spire','#a05cff',.13,.4],['flute','#ff8a1f',.18,.34],['stone','#18b9a6',.19,.26],['half','#e83a3a',.23,.22],
-    ]
-    row.forEach(([k,c,w,h],j)=>{
-       const z=j<4?44.98+.22*j:47.0+.22*(j-4), x=j%2?-30.95:-30.55
-       put('post',x,Y+.015,z,.1,.03,.1,'#f2b744')
-       put(k,x,Y+.03+(k==='spire'||k==='flute'?h/2:k==='half'?0:h*.5),z,w*.55,h,w*.55,c,0,j,0)
-       put('seed',x,Y+.03+h*(k==='half'?.62:.82),z,.022,.022,.022,'#fff7d1',0,0,0,true)
+    // The eight notes have individual pitches, timbres and lit faces.
+    const shapes=['spire','flute','stone','half'],heights=[.34,.30,.24,.20,.40,.34,.26,.22]
+    heights.forEach((h,j)=>{
+       const z=j<4?44.98+.22*j:47+.202*(j-4),x=j%2?X-.195:X+.195,k=shapes[j%4]
+       put('post',x,Y+.015,z,.104,.03,.104,brass)
+       const stone=k==='stone',half=k==='half',height=stone?h*.52:h
+       put(k,x,Y+.03+(half?0:h*.5),z,half?.18:.091,height,half?.14:.086,gems[j],0,half?Math.PI/2:0,0)
+       const ey=Y+.03+(half?.25:.43)*h
+       for(const side of [-1,1]){
+         const ex=x+(k==='spire'?.051:half?.071:.075)
+         put('stone',ex,ey,z+side*.027,.018,.022,.017,violet)
+         put('stone',ex+.012,ey+.008,z+side*.027,.009,.009,.009,lamp,0,0,0,true)
+       }
     })
  }
  cm.name='crystals';cm.frustumCulled=false

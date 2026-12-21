@@ -35,6 +35,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
 fit();boh();backstage();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
 signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
 const views={
+ 'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
  'artSkyInside':["Night Circuit · inside the carriage","1",[2.63,7.52,89.64],[-1.26,7.48,90.82],71,"A passenger’s view down the aisle at the upper stop."],
  'artCove':["Hushed Cove","1",[-26.79,7.55,26.4],[-28.22,7.68,30.1],72,"A quiet break between the upper galleries, facing the calm suite."],
@@ -191,6 +192,7 @@ const artTour=['artPantryCoolers',
  'artFigure',
  'artFirstAid',
  'artWet',
+ 'artChimeKeeper',
  'artSkyInside',
  'artCove',
  'artSwing',
