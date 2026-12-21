@@ -184,27 +184,25 @@ function dirtAngel(g){
  angelPit(g)
  const B=rig(17.3,top,74.0,0,1), {K,M,TU}=B
  const H=.16   // clean hover air gap above plinth (no chunky retail stand underneath)
- const y=v=>v+H
+ const KY=.84   // low-slung toy proportions: the whole machine and rider are squashed vertically, pads and parts stay chunky
+ const y=v=>v*KY+H
  // two sleek inline VEYR-style hover pads (front & rear): dark saucer housing, chrome collar, glowing hot-pink + turquoise plasma emitters
  const veyrPad=lx=>{
-  const py=y(.16)
-  // Faceted plated collar, intake vents and baked deck reflections are in angelPit.
-  K('post',lx,py,0,.404,.102,.404,DARK)
-  K('post',lx,py-.100,0,.33,.024,.33,'#ff72c6',true)
-  K('post',lx,py-.114,0,.205,.018,.205,AQUA,true)                // glowing turquoise hover-pad inner emitter core
-  K('band',lx,py-.094,0,.37,.37,.37,'#ff4fa8',true,PI/2)        // neon outer plasma ring
-  K('band',lx,py+.094,0,.255,.255,.255,AQUA,true,PI/2)          // upper turquoise emitter collar ring
-  // central dark gunmetal suspension hub dome + heavy articulated horizontal axle pivot drums
-  K('round',lx,py+.058,0,.232,.108,.232,GUN)
-  K('post',lx,py+.128,0,.104,.30,.104,STEEL,false,PI/2)
+  const py=y(.16), PS=1.65   // broad ~0.9 m anti-gravity pucks like the model sheet
+  K('post',lx,py,0,.404*PS,.11,.404*PS,DARK)                       // thick charcoal bumper
+  K('post',lx,py+.08,0,.36*PS,.05,.36*PS,'#a8a0bc')              // stepped silver bowl
+  K('post',lx,py+.115,0,.30*PS,.03,.30*PS,'#d9d2ea')
+  K('band',lx,py-.02,0,.39*PS,.39*PS,.39*PS,'#ff4fa8',true,PI/2) // magenta vent ring
+  K('post',lx,py-.095,0,.33*PS,.024,.33*PS,'#ff72c6',true)       // bright pink undersurface
+  K('post',lx,py-.108,0,.205*PS,.018,.205*PS,AQUA,true)
+  K('band',lx,py+.14,0,.255*PS,.255*PS,.255*PS,AQUA,true,PI/2)
+  K('round',lx,py+.10,0,.232*PS,.09,.232*PS,GUN)
   for(const sx of [-1,1]){
-   K('post',lx,py+.128,sx*.162,.094,.048,.094,'#b8c0d2',false,PI/2)
-   K('post',lx,py+.128,sx*.188,.056,.024,.056,PINK,false,PI/2)  // anodized pink axle pivot ring
-   K('post',lx,py+.128,sx*.200,.028,.018,.028,DARK,false,PI/2)
-   K('post',lx,py+.128,sx*.208,.014,.012,.014,STEEL,false,PI/2)
+   K('post',lx,py+.22,sx*.17,.094,.07,.094,'#b8c0d2',false,PI/2)
+   K('post',lx,py+.22,sx*.215,.056,.03,.056,PINK,false,PI/2)
   }
  }
- veyrPad(.76);veyrPad(-.78)
+ veyrPad(.80);veyrPad(-.82)
  // articulated front telescopic chrome forks with triple-clamp crowns, accordion dust boots & leading-link clevis arms; rear swingarm truss + coil monoshock
  K('box',.48,y(1.00),0,.11,.034,.35,STEEL,false,0,0,.38)        // upper machined triple-clamp crown
  K('box',.59,y(.76),0,.105,.030,.34,STEEL,false,0,0,.38)        // lower machined triple-clamp crown
@@ -317,17 +315,17 @@ function dirtAngel(g){
   // armored shoulders + upper arms + forearms reaching forward to gauntleted pink gloves on handlebars
   K('round',-.02,y(1.52),sx*.175,.092,.090,.090,SUIT)
   K('round',-.03,y(1.54),sx*.195,.072,.058,.055,PKHI,false,0,0,-.45) // sculpted shoulder pauldron cap
-  M([-.02,y(1.52),sx*.17],[.14,y(1.28),sx*.24],.058,SUIT)
+  M([-.02,y(1.52),sx*.17],[.14,y(1.28),sx*.24],.074,SUIT)
   K('round',.14,y(1.28),sx*.24,.064,.064,.064,SUITDK)
-  M([.14,y(1.28),sx*.24],[.34,y(1.10),sx*.28],.050,SUIT)
+  M([.14,y(1.28),sx*.24],[.34,y(1.10),sx*.28],.066,SUIT)
   K('post',.29,y(1.14),sx*.27,.056,.05,.056,DARK,false,0,0,.68) // racing glove gauntlet cuff
   K('post',.30,y(1.13),sx*.275,.058,.014,.058,AQUA,true,0,0,.68) // aqua cuff accent ring
   K('round',.34,y(1.10),sx*.29,.064,.058,.064,PINK)             // sculpted pink racing glove gripping bar
   K('box',.36,y(1.13),sx*.29,.042,.024,.065,PKHI,false,0,0,-.3) // armored glove knuckle ridge
   // legs: thighs angled forward to bent knees, shins down to buckled boots on silver footpegs (well clear of hover pads!)
-  M([-.38,y(1.13),sx*.13],[-.06,y(1.00),sx*.22],.074,SUIT)
+  M([-.38,y(1.13),sx*.13],[-.06,y(1.00),sx*.22],.092,SUIT)
   K('round',-.05,y(1.00),sx*.235,.072,.072,.064,PKHI)           // knee guard cap
-  M([-.06,y(1.00),sx*.22],[-.20,y(.64),sx*.22],.062,SUIT)
+  M([-.06,y(1.00),sx*.22],[-.20,y(.64),sx*.22],.080,SUIT)
   // silver footpeg & pink high-top racing boot at y(.58), >0.30m above & clear of both hover pads
   M([-.18,y(.54),sx*.14],[-.18,y(.54),sx*.27],.020,STEEL)
   K('box',-.17,y(.60),sx*.22,.165,.078,.098,PINK,false,0,0,-.12)
@@ -376,7 +374,9 @@ function dirtAngel(g){
  // twin curved mint-teal antennae tipped with glowing five-point warm-white star bulbs
  for(const sx of [-1,1]){
   TU([[.245,y(1.955),sx*.07],[.27,y(2.09),sx*.11],[.24,y(2.21),sx*.15],[.195,y(2.29),sx*.18]],.017,'#6fd6c2',false,true)
-  K('round',.195,y(2.30),sx*.18,.034,.034,.034,'#fff8cc',true)
+  K('round',.195,y(2.30),sx*.18,.06,.06,.06,'#fff8cc',true)
+  K('tri',.195,y(2.30),sx*.18,.12,.12,.02,'#ffd65a',true,0,sx*.3,0)
+  K('tri',.195,y(2.30),sx*.18,.12,.12,.02,'#ffd65a',true,PI/2,sx*.3,.6)
  }
  // plinth lettering and the backdrop with the original logo
  ctx.sign('Dirt Angel',17.3,.16,74.0-1.28,1.9,.2,'#2b2236',0,'#ff9ccf')
