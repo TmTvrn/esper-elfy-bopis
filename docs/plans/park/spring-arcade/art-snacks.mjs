@@ -17,6 +17,10 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import curlLabelArt from './logos/curlcrop-label.png?inline'
+import voidOnion from './logos/voidsnacks-onion.png?inline'
+import voidBeet from './logos/voidsnacks-beet.png?inline'
+import voidCheeze from './logos/voidsnacks-cheeze.png?inline'
+import zoomWrappers from './logos/zoomchews-wrappers.png?inline'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d', DARK='#3a2230'
 const Y1=ctx.D.levels['1']+.08
@@ -65,6 +69,12 @@ function canvasMat(key,cw,ch,draw){
   mats.set(key,new T.MeshBasicMaterial({map:t}))
  }
  return mats.get(key)
+}
+// F1 / F2 preview art (astra/art-room-45-proofs, reversible test): downscaled cut-outs, never stretched
+const texCache=new Map()
+function artTex(url){
+ if(!texCache.has(url)){const t=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)}
+ return texCache.get(url)
 }
 const FONT='900 %px "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
 // one row of glossy bubble letters, each its own colour (Void Snacks logo, Studio #30 / Products #83)
@@ -184,6 +194,7 @@ function snack(F,kind,x,y,z,s,c){
  else if(kind==='wedge')put('tri',x,y,z,.1*s,.09*s,.022*s,c,0,PI/2,0,true)
  else ring(x,y,z,.045*s,.02*s,c,1,1,4.2,{lit:true,roll:.9})
 }
+const PFACE=[voidOnion,voidBeet,voidCheeze], PFACE_W=159, PFACE_H=256   // runtime copies, 159 x 256 px each
 function pouch(F,lz,y,fl,s,named){
  const {box,put,plate,sign,col}=F
  const [name,foil,dark,sn,kind]=FLAV[fl], w=.34*s, h=.5*s, d=.06
@@ -191,11 +202,14 @@ function pouch(F,lz,y,fl,s,named){
  box(-.04,y+h-.03*s,lz,d+.004,.045*s,w,dark)                                       // zip seal
  box(-.04,y+.012,lz,d+.004,.024,w,dark)                                            // bottom weld
  for(const sz of [-1,1])box(-.04,y+h/2,lz+sz*(w/2-.006),d+.004,h,.012,dark)        // gusset edges
- plate('snk-void',512,300,voidLogo,-.0725,y+h*.64,lz,w*.82,w*.82*300/512)
  if(named){
-  sign(name,-.0725,y+h*.33,lz,w*.9,.07*s,dark,W,'#fff2cd')
-  snack(F,kind,-.075,y+h*.13,lz,s*.85,sn)
- }else snack(F,kind,-.075,y+h*.2,lz,s*.8,sn)
+  // F1: the aligned pouch face (logo, snack and flavour name in one cut-out) with 15 mm of plain foil each side
+  const fw=w-.03, fh=fw*PFACE_H/PFACE_W, o=new T.Mesh(new T.PlaneGeometry(fw,fh),new T.MeshBasicMaterial({map:artTex(PFACE[fl]),transparent:true,alphaTest:.05}))
+  o.rotation.y=W;F.mesh(o,-.0735,y+h/2,lz)
+ }else{
+  plate('snk-void',512,300,voidLogo,-.0725,y+h*.64,lz,w*.82,w*.82*300/512)
+  snack(F,kind,-.075,y+h*.2,lz,s*.8,sn)
+ }
 }
 function voidSnacks(F,lz0,lz1,B){
  const {box,put,col,ball,sign,plate,ring}=F
@@ -224,14 +238,20 @@ function voidSnacks(F,lz0,lz1,B){
 // The lower jaw is the display rail: a heavy lime smile-curve with ten foil candies hanging in a row from it. The upper lip,
 // white teeth and a swirl eye frame it from behind, a pink tongue lolls on the counter.
 const LIME='#8ee02a', MAGENTA='#a3235f', PINK='#ff6fb0', FOIL='#d6dde8', FOIL2='#f4f8ff', PURP='#5b1f9e'
+// atlas of the ten wrappers, left to right on the master; candy k hangs at the k-th lz from the east, so master index = 9 - k
+const ZW_SIZE=[780,148], ZW_M=.2/144   // atlas px -> metres: a 144 px wrapper is the 0.2 m candy
+const ZW_CELLS=[[1,1,76,146],[80,2,74,144],[158,3,73,141],[236,4,73,140],[314,4,74,139],[392,4,74,139],[470,4,74,140],[548,2,74,143],[626,3,73,141],[704,2,74,144]].reverse()
 function foilCandy(F,lx,ytop,lz,k){
  const {put,col,discX,ball,beam}=F
- const lab=['#ff4fa3','#3fa8ff','#8a4cf0','#9be21c'][k%4]
  col(lx,ytop-.2,lz,.036,.1,FOIL)                                                   // wrapper body
- put('box',lx-.033,ytop-.15,lz,.004,.1,.02,FOIL2)                                  // crinkle highlight
- for(const dy of [.0,.05])for(let j=0;j<2;j++)put('box',lx+.0,ytop-.2+dy+.05,lz+(j?.034:-.034),.012,.012,.012,'#aab4c4')
- discX(lx-.034,ytop-.15,lz,.026,.01,lab)                                           // swirl label disc
- discX(lx-.04,ytop-.15,lz,.014,.008,'#fff2cd')
+ // F2: the wrapped-sweet art (crinkled silver foil with the swirl label) as a cut-out in front of the body; hooks and body stay
+ {
+  const [ox,oy,cw,ch]=ZW_CELLS[k], [aw,ah]=ZW_SIZE, g=new T.PlaneGeometry(cw*ZW_M,ch*ZW_M), uv=g.attributes.uv
+  const u0=ox/aw,u1=(ox+cw)/aw,v0=1-(oy+ch)/ah,v1=1-oy/ah
+  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)?u1:u0,uv.getY(i)?v1:v0)
+  const o=new T.Mesh(g,new T.MeshBasicMaterial({map:artTex(zoomWrappers),transparent:true,alphaTest:.05}))
+  o.rotation.y=W;F.mesh(o,lx-.04,ytop-.15,lz)
+ }
  for(const [y0,dir] of [[ytop-.1,1],[ytop-.2,-1]]){                                // twisted spiral ends
   put('spire',lx,y0+dir*.026,lz,.022,.05,.022,FOIL,dir<0?PI:0)
   for(let i=0;i<3;i++)put('band',lx,y0+dir*(.012+i*.014),lz,.026-i*.007,.026-i*.007,.026-i*.007,'#aab4c4',PI/2,0,0.5*i)

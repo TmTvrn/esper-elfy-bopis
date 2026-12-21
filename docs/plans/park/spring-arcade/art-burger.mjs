@@ -13,6 +13,8 @@ import alienArt from './logos/dripburger-alien-wink.png?inline'
 import wordmarkArt from './logos/dripburger-wordmark.png?inline'
 // Art Room #45 N4: the DRIPBURGER #58 menu photograph (Products 58, NB3 4K 4672 x 3504, 4:3, no lettering in it), runtime copy 512 x 384 (see applied/imgN4.md).
 import menuPhoto from './logos/dripburger-menu.png?inline'
+// Preview F3: Melt House 9:16 cone print (Products 23-24, 288 x 512 runtime copy of the F3 proof; see applied/prevF3.md).
+import conePrint from './logos/melthouse-cone-print.png?inline'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
@@ -219,15 +221,10 @@ export default function build(){
   m.q('box',0,3.15,.02,1.5,.55,.04,BROWN)
   m.q('seed',-.05,2.35,.02,.62,.4,.03,YEL);m.q('seed',.38,1.65,.025,.4,.28,.03,YEL)
   m.q('seed',-.5,1.35,.02,.5,.18,.03,CREAM)                                   // cream wave at the foot
-  m.q('box',0,2.45,.045,.9,1.3,.03,CREAM)                                     // paper frame
-  m.q('box',0,2.45,.07,.8,1.2,.03,TEAL)                                       // teal photo
-  // the cone, subtly changed: faceted waffle, teal cuff
-  m.q('spire',0,2.12,.11,.14,.52,.05,WAFFLE,false,Math.PI)
-  m.disc(0,2.4,.11,.16,.04,TEAL)
-  m.q('seed',0,2.58,.13,.27,.22,.08,CREAM);m.q('seed',-.08,2.72,.14,.2,.16,.06,'#f2d3a4');m.q('seed',.07,2.78,.15,.17,.12,.05,CREAM)
-  for(const [u,v,t] of [[-.14,2.72,.5],[.05,2.62,-.4],[.12,2.84,.6]])m.q('box',u,v,.18,.03,.22,.015,CHOC,false,t)   // chocolate drizzle
-  m.q('seed',.02,2.95,.15,.045,.045,.04,RUBY,true)                           // cherry
-  m.q('box',.1,2.45,.1,.12,.03,.02,'#e7b26a',false,.5)
+  // Preview F3 (Art Room #45, f3-products-23-24-melt-house-r1): the 9:16 cone print fills the 1.17 m inset under the logo board, h 1.95..3.12, 0.658 m wide at
+  // its natural aspect. It replaces the old hand-built teal photo, paper frame, faceted cone, drizzle and cherry, so no second scoop sits on the photograph.
+  // The cherry on the #23 logo plane above is untouched. The three price rows below stay live text.
+  decal(conePrint,288,512,'e',-20.155,2.535,4.05,1.17,.062,'melt-house-cone-print')
   // logo plate (#23 approved as is), top. The approved logo texture (art-logos.mjs, 0.95 x 0.78 m, 4 cm in front of x -20.155)
   // is the sign: the old oval badge, name sign, ICE CREAM strip and finial are gone, replaced by a clean chocolate board with a cream trim.
   m.q('box',0,3.72,.055,1.12,.94,.03,CREAM);m.q('box',0,3.72,.075,1.04,.86,.03,BROWN)
