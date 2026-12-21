@@ -303,6 +303,10 @@ export default function build(){
    spin(p,Y,[[0,.084,ink],[.01,.08,bronze],[.044,.072,gold],[.056,.056,sun]],10)
    lamp(add(p,Y,.072),.062,i%2?'#ffe68a':'#ffad4d')
    halo(add(p,Y,.012),.28,TAN,Y,.38)
+   // Hooded footlight: a folded brass visor behind the bulb and a warm upward wash fanning over the players.
+   const wc=i%2?'#ffb86a':'#ff8fb0'
+   quad(add(p,[-.075,.05,-.07]),add(p,[.075,.05,-.07]),add(p,[.065,.19,-.03]),add(p,[-.065,.19,-.03]),bronze,gold)
+   face([add(p,[-.17,.07,.03]),add(p,[.17,.07,.03]),add(p,[.3,.8,-.45]),add(p,[-.3,.8,-.45])],[tint(wc,.12),tint(wc,.12),inkBlack,inkBlack],glow)
   }
   // Grounded front brass drive-shaft rail with bolted pillow-block brackets, jeweled cogs & beveled keyhole escutcheon.
   bar([-3.55,.147,3.39],[3.55,.147,3.39],.048,gold,.048,gold,10,true)
@@ -361,6 +365,8 @@ export default function build(){
   // terminates in a different layered enamel shell and a real winding arbor.
   function player(x,z,r,hip,shoulder,c,accent,s,flare){
    dais(x,z,r)
+   halo([x,.03,z],r*3.1,accent,Y,.3)
+   halo([x,.034,z+.12],r*1.9,mix(accent,white,.4),Y,.2)
    for(const side of sides){
     const shoe=[x+.18*side,.19,z-.074*side]
     const knee=lerp3(shoe,hip,.53)
@@ -383,6 +389,7 @@ export default function build(){
    const U=.1,v=2.85,P=(x,y,z=0)=>[U+x,y,v+z]
    dais(U,v,.75,.226)
    halo(P(0,.014),1.15,TAN,Y,.26)
+   halo(P(0,.03),2.3,PINK,Y,.34)
    spin(P(0,.226),Y,[[0,.435,ink],[.04,.418,bronze],[.066,.412,sun],[.10,.372,gold],[.422,.214,bronze],[.449,.242,gold],[.48,.228,sun],[.49,.168,ink],[.724,.162,ink]],16)
    for(let i=0;i<14;i++){
     const a=i*tau/14
@@ -881,7 +888,7 @@ export default function build(){
     for(const sy of sides)bar(add(p,[sy*.18,.16,0]),add(p,[sy*.18,0,0]),.022,bronze,.022,gold,5)
     spin(p,dir,[[0,.14,ink],[.081,.198,bronze],[.104,.208,gold],[.29,.204,navy],[.325,.208,gold],[.369,.175,ink],[.37,.14,c]],10)
     const q=add(p,dir,.375)
-    halo(q,.38,c,dir,.46)
+    halo(q,.34,c,dir,.26)
     const [su,sv,sw]=basis(dir),P=plane(q,su,sv,sw)
     // Four angled brass barn-door flaps around each theater spotlight lens.
     for(let k=0;k<4;k++){
@@ -891,7 +898,7 @@ export default function build(){
      quad(e0,e1,f1,f0,bronze,ink)
     }
     // Two-layer soft volumetric cone (tighter luminous core + wider soft outer feather).
-    for(const [r0,r1,len,op] of [[.10,.42,2.45,.13],[.14,.74,2.85,.075]]){
+    for(const [r0,r1,len,op] of [[.10,.42,2.45,.07],[.14,.74,2.85,.04]]){
      for(let i=0;i<8;i++){
       const a=i*tau/8,b=a+tau/8
       face([P(r0*cos(a),r0*sin(a)),P(r0*cos(b),r0*sin(b)),P(r1*cos(b),r1*sin(b),len),P(r1*cos(a),r1*sin(a),len)],[tint(c,op),tint(c,op),inkBlack,inkBlack],glow)

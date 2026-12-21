@@ -295,7 +295,16 @@ export default function build(){
      tri(prev,teeth[i],next,'#ff9b1c','#fff9b8','#ff7c10')
    }
    fan(q(0,0,-.055),teeth,['#1e071a','#0d0415'],'#05020b')
-   eyes(q,hero?1.14:1.0,true)
+   eyes(q,hero?1.5:1.0,true)
+   if(hero){
+     // N-pass3: dark pocket under the brow so the face reads, honey quartz fringe, and sawtooth fangs top and bottom
+     const plate=cycle(8,(a,i)=>q(.30*cos(a),.2*sin(a)-.01,.012))
+     fan(q(0,-.01,.014),plate,['#0a0412','#16081f'],'#040108')
+     join(plate,cycle(8,(a,i)=>q((.34+(i%2)*.03)*cos(a),(.235+(i%2)*.03)*sin(a)-.01,.004)),['#ffb83c','#ffe27a'],['#ff7a1a'])
+     for(let i=0;i<6;i++){const x=-.20+i*.08
+       tri(q(x,-.19,.03),q(x+.08,-.19,.03),q(x+.04,-.08,.06),'#ffb83c','#ffb83c','#fff6c8')
+       if(i&&i<5)tri(q(x,.17,.03),q(x+.08,.17,.03),q(x+.04,.09,.06),'#ffb83c','#ffb83c','#fff6c8')}
+   }
    if(hero){
      // Subtle inner fiery eye/maw glow + cool magenta crown aura
      glowDisc(q,.28,.19,.065,'#ff9a22',.24,'#ff5810',.08,14)
@@ -352,7 +361,26 @@ export default function build(){
  // Recess cut into south wall. Every vertex stays strictly outside z=57.0 cart lane.
  pocket((u,v,d)=>[-4.99-.94*u,1.391+.90*v-.098*u,Math.min(56.94,56.745+d)],true)
  const main=(u,v,d)=>[-4.91-.98*u-.78*d,1.46+1.12*v,Math.min(56.96,56.785-.12*u+.34*d)]
- crawler(main,1,0,true)
+ crawler(main,1.22,-.06,true)
+ // N-pass3: two chunky faceted crystal feet pushed out of the lower rim, toes gripping a rock ledge, and a glow rim under the limb
+ {
+  const fq=(x,y,h=0)=>main((x-.06*y)*1.22,(y-.07*x)*1.22,h*1.22)
+  for(const [fx0,fy0,fx1,fy1,r] of [[.62,-.34,.78,-.92,.27],[-.12,-.46,-.20,-.96,.25]]){
+   shard(fq,fx0,fy0,fx1,fy1,r,.2,orchid,candy)
+   for(const t of [-1,0,1])shard(fq,fx1+t*.10,fy1+.06,fx1+t*.18,fy1-.10,.075,.24,orchid,candy,5)
+  }
+  for(const [x,z,rx,ry,rz] of [[-5.82,56.80,.40,.12,.14],[-4.66,56.80,.30,.1,.12]])
+   put('stone',x,.38,z,rx,ry,rz,rock(Math.floor(x*7)),.1,rnd(x)*3,.1)
+  // two thin mint pulses and chips between the reaching claw and the coupler
+  const ringGl=(cx,cy,rx,ry,w,I)=>{const n=16
+   for(let i=0;i<n;i++){const a=i*2*PI/n,b=(i+1)*2*PI/n
+    const P=(r,t)=>[cx+(rx*r)*cos(t),cy+(ry*r)*sin(t),56.9]
+    glTri(P(1,a),P(1,b),P(1-w,b),'#7affdf',I,'#7affdf',I,'#7affdf',0);glTri(P(1,a),P(1-w,b),P(1-w,a),'#7affdf',I,'#7affdf',0,'#7affdf',0)
+    glTri(P(1+w,a),P(1+w,b),P(1,b),'#7affdf',0,'#7affdf',0,'#7affdf',I);glTri(P(1+w,a),P(1,b),P(1,a),'#7affdf',0,'#7affdf',I,'#7affdf',I)}}
+  ringGl(-4.30,.78,.13,.20,.35,.5);ringGl(-4.20,.74,.09,.14,.35,.4)
+  for(const [x,y,z,r,c] of [[-4.12,.98,56.9,.03,'#ffb83c'],[-4.36,1.06,56.9,.022,'#d38bff'],[-4.52,.9,56.9,.028,'#7affdf'],[-4.0,.6,56.9,.02,'#ffb83c'],[-4.27,1.2,56.9,.018,'#ffe27a']])
+   put('stone',x,y,z,r,r*1.3,r,c,.3,x*9,.6,true)
+ }
  // Four heavy bolted copper-and-gold containment clamps gripping the hero geode rim
  for(const a of [.56,-.14,-.94,2.38]){
    const x=-4.99-.87*cos(a),y=1.391+.83*sin(a)-.1*cos(a)
