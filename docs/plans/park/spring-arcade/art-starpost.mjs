@@ -179,6 +179,18 @@ function dispatch(b,glass){
      put('stone',...at(1.39,3.861),.074,.062,.074,['#ff429e','#52ffed',GOLD,'#04c9ff'][i/2%4],0,0,0,true)
    }
  }
+ // Medallion dressing: eight gilded spokes and gem studs on the soffit, a lit inner ring, and outward gilt braces that lock the rim into the ceiling.
+ for(let i=0;i<8;i++){
+   const a=TAU*i/8+PI/8,at=(r,y)=>hub(y,r*cos(a),r*sin(a)),gem=['#ff4fa0','#37e8d8',GOLD,'#7a8cff'][i%4]
+   box(...at(.98,3.722),.98,.036,.1,i%2?GOLD:amber,0,a)
+   box(...at(.98,3.7),.9,.012,.04,shine,0,a,0,true)
+   put('stone',...at(1.42,3.715),.07,.05,.07,gem,0,0,0,true)
+   put('stone',...at(.56,3.71),.045,.035,.045,shine,0,0,0,true)
+   const h=at(1.55,4.27),k=at(2.35,4.6)
+   beam(h,k,.04,bronze);beam(at(1.55,4.34),at(2.35,4.6),.012,shine,true)
+   box(k[0],4.585,k[2],.3,.03,.3,amber,0,a);put('stone',k[0],4.56,k[2],.045,.03,.045,shine,0,0,0,true)
+ }
+ put('band',X,3.745,Z,.5,.5,.2,'#ffe9a0',PI/2,0,0,true)
  const center=face(X,0,Z,yaw)
  // Cant the pivot out from the drum, with a gold boss behind the centre.
  beam([X,3.83,Z],center(0,3.56,.75),.103,bronze)
@@ -238,10 +250,29 @@ function dispatch(b,glass){
      const o=curve.getPointAt(i/n)
      giftBox(b,face(o.x,o.y,o.z,yaw),r*1.12,r*.96,r*.88,c,GOLD)
    }
+   return curve
  }
  conduit([[X,4.12,Z],[-19.42,4.09,9],[-19.37,4.2,10.21],[-19.38,4.05,11.36],[-19.12,3.94,11.98],[-18.43,3.84,12.12],[-15.4,3.8,12.06],[-13.45,3.6,11.9],[-11.44,3.54,11.71],[-10.83,3.83,11.6],[-10.78,4.6,11.6]],.224,48,[6,12,16,23,30,37,45],[[9,'#ff329f'],[14,'#1dcdda'],[20,'#ac45fb'],[27,'#ff5499'],[34,'#52fab5'],[41,'#ff8267']],[[11,'#ff4fa0']])
  conduit([[X,4.12,Z],[-20.28,4.07,6.1],[-20.39,4.02,5.1],[-20.68,4.15,4.49],[-20.82,4.6,4.36]],.246,20,[8,16],[],[[11,'#9d32e8']])
  conduit([[-20.37,4.02,5.15],[-20.23,3.59,5.1],[-20.08,3.28,4.72],[-20.08,3.05,4.25],[-20.08,2.91,3.78],[-20.41,2.65,3.38],[-20.45,1.64,3.34]],.155,22,[3,11,16,22],[[7,'#ffac32'],[19,'#1ad5dc']])
+ // Overhead capsule run: leaves the drum eastward over the till lanes in a lazy S, riding on paired rod hangers, and climbs into the ceiling
+ // above the island. Everything stays above y 3.9 so the queue, the lane marks and the departure are untouched.
+ {
+   const run=conduit([[X,4.12,Z],[-18.4,4.08,7.75],[-16.6,4.0,8.5],[-14.6,4.02,8.15],[-12.6,4.08,7.1],[-11.2,4.2,7.0],[-10.2,4.4,7.3],[-10.1,4.6,7.4]],.2,64,[13,34,52],
+     [[9,'#ffd23a'],[19,'#ff5ea8'],[28,'#38d8c8'],[38,'#8d6bff'],[47,'#ff8c3a'],[57,'#5ad0ff']],[[23,'#ff4fa0'],[43,'#37c9d8']])
+   for(const i of [5,13,22,31,40,50,58]){
+     const o=run.getPointAt(i/64),top=o.y+.23,len=4.6-top
+     if(len<.04)continue
+     // saddle yoke around the pipe, twin rods up to a brass ceiling plate with a star bolt
+     for(const s of [-1,1]){
+       box(o.x+s*.1,top+len/2,o.z,.026,len,.026,bronze)
+       put('stone',o.x+s*.1,top+.02,o.z,.03,.03,.03,GOLD,0,0,0,true)
+     }
+     box(o.x,o.y+.215,o.z,.28,.03,.07,GOLD)
+     box(o.x,4.585,o.z,.34,.03,.1,amber)
+     put('stone',o.x,4.565,o.z,.04,.025,.04,shine,0,0,0,true)
+   }
+ }
 }
 
 

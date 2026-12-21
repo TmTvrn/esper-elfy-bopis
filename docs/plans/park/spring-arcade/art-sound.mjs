@@ -587,8 +587,23 @@ export default function build(){
    face(pt(f.at(u-.11,h,-.302),'#b6ff1f',1,0),pt(f.at(u,h,-.302),'#dcff66',1,.52),pt(f.at(x,y,-.302),'#dcff66',1,.52),pt(f.at(x-.11,y,-.302),'#b6ff1f',1,0))
    face(pt(f.at(u,h,-.302),'#dcff66',1,.52),pt(f.at(u+.11,h,-.302),'#b6ff1f',1,0),pt(f.at(x+.11,y,-.302),'#b6ff1f',1,0),pt(f.at(x,y,-.302),'#dcff66',1,.52))
   }
-  plate(...f.at(-.47,1.58,-.306),.7,.46,f.ry,'rift-ri',carved('RI',null,'#251b38',LIME))
-  plate(...f.at(.47,1.58,-.306),.7,.46,f.ry,'rift-ft',carved('FT',null,'#251b38',LIME))
+  // One whole word on the camera-side slab (the east slab leaves the frame at both eye heights), a bevelled italic cut with a lime under-glow,
+  // and a bar-graph of lime pulses carved into the other slab so the crack still divides two finished faces.
+  plate(...f.at(-.45,1.6,-.306),.8,.3,f.ry,'rift-word',(a,cw,ch)=>{
+   a.font=`italic 900 ${Math.round(ch*.8)}px sans-serif`;a.textAlign='center';a.textBaseline='middle'
+   const x=cw/2,y=ch/2+3,mw=cw*.92
+   a.fillStyle=LIME;a.fillText('RIFT',x+7,y+9,mw)
+   a.fillStyle='#fffdf0';a.fillText('RIFT',x-4,y-4,mw)
+   const g=a.createLinearGradient(0,0,0,ch);g.addColorStop(0,'#5a4780');g.addColorStop(1,'#140d26')
+   a.fillStyle=g;a.fillText('RIFT',x,y,mw)
+   a.strokeStyle='#e8ff7a';a.lineWidth=2;a.strokeText('RIFT',x-1,y-1,mw)
+  })
+  plate(...f.at(.45,1.6,-.306),.56,.3,f.ry,'rift-bars',(a,cw,ch)=>{
+   const hs=[.3,.55,.85,.5,1,.65,.35,.7,.4]
+   hs.forEach((k,i)=>{const w=cw/hs.length,h=ch*.78*k
+    a.fillStyle='#2a2040';a.fillRect(i*w+w*.2+4,ch*.9-h+4,w*.6,h)
+    a.fillStyle=i%3===1?'#ff8ad8':LIME;a.fillRect(i*w+w*.2,ch*.9-h,w*.6,h)})
+  })
   f.part('box',-.46,1.03,-.3,.7,.025,.006,DSTONE)
   f.part('box',.46,1.03,-.3,.7,.025,.006,DSTONE)
   // the one stone the drums are split from, then the drums on the 30 degree plane (exact count: 3 drums)
@@ -2081,6 +2096,61 @@ export default function build(){
    wire([f.at(u,1.185,v),f.at(u,1.23,v)],.007,gold)
    wire([f.at(u-.03,1.28,v),f.at(u-.024,1.236,v),f.at(u,1.224,v),f.at(u+.024,1.236,v),f.at(u+.03,1.28,v)],.007,gold)
    f.part('stone',u+.06,1.095,v+.048,.024,.024,.024,CORAL,0,0,true)
+  }
+ }
+ // =====================================================================================================
+ // PASS 3 (s02-02): warmer golden light and hand-made company. Everything here is baked batch geometry or a handful of puts.
+ //   Over the Pulse Garden : three glowing amber ceiling rings round the medallion, a golden floor wash on the rug.
+ //   Hum-moths             : seven ceiling mobiles on threads (z 64.4 to 75.4, 8.3 to 8.9 m up, above head and cart height), each its own colour, antennae and wing cut.
+ //   Drum-pup              : a three-eyed headphone pup minding the west end of the Rift plinth counter.
+ // =====================================================================================================
+ {
+  group('sound1')
+  const WG='#ffc44a'
+  for(const [r,y,c] of [[1.15,9.1,'#ffd36a'],[1.85,9.12,WG],[2.55,9.14,'#ff9f3a']])put('band',GX,y,GZ,r*2,r*2,.1,c,PI/2,0,0,true)
+  pool(GX,FL+.03,GZ,3.6,3.6,'#ffc25a',.3,28)
+  pool(GX,FL+.035,GZ,2.2,2.2,'#ff8f5a',.22,24)
+  pool(-10.5,FL+.03,66.2,1.2,.9,'#ffd06e',.3,16)
+  const MC=[['#ff6c4a','#b33828','#ffd0b0'],['#4de0bc','#1e7c72','#d8fff4'],['#ffd43a','#c8841c','#fff6b0'],['#b88aff','#6a3fc0','#e8d8ff'],['#ff5fb8','#a8206c','#ffc0e4'],['#47e4ff','#1a7bb0','#d4f6ff'],['#d2eb36','#7c9a18','#f6ffb0']]
+  const moths=[[-12.3,64.4,8.55],[-16.6,65.2,8.85],[-11.4,69.5,8.4],[-9.0,67.6,8.7],[-13.1,73.6,8.5],[-16.4,71.3,8.8],[-9.9,75.4,8.35]]
+  moths.forEach(([x,z,y],i)=>{
+   const [c,lo,hi]=MC[i],ang=i*1.37
+   beam([x,9.2,z],[x,y+.09,z],.004,'#f2d9a0')
+   put('post',x,y+.085,z,.03,.012,.03,'#e8a846')
+   turned(x,y,z,8,[[0,-.075,lo],[.065,-.03,c],[.075,.025,c],[.04,.075,hi],[0,.085,hi]],ang)
+   // two wing pairs, a different cut for each moth (rounded, pointed, notched)
+   const wl=.16+.03*(i%3),ww=.1+.025*(i%2)
+   for(const s of [-1,1]){
+    put('stone',x+s*.12*cos(ang),y+.03,z+s*.12*sin(ang),wl,.012,ww,i%2?hi:c,0,-ang,s*.55)
+    put('stone',x+s*.1*cos(ang),y-.02,z+s*.1*sin(ang),wl*.7,.012,ww*.7,lo,0,-ang,s*.9)
+   }
+   // one glass eye on the near face, a pair of fork antennae in brass
+   const ex=x+.07*sin(ang),ez=z-.07*cos(ang)
+   put('round',ex,y+.03,ez,.028,.03,.02,'#1b0e26')
+   put('stone',ex+.004*sin(ang),y+.04,ez-.012*cos(ang),.008,.008,.008,'#fffbe0',0,0,0,true)
+   const fk=d=>[x+d*cos(ang),y+.085+Math.abs(d)*.6,z+d*sin(ang)]
+   wire([[x,y+.08,z],fk(-.03),fk(-.06)],.006,gold)
+   wire([[x,y+.08,z],fk(.03),fk(.06)],.006,gold)
+   put('seed',...fk(-.06),.016,.016,.016,i%2?AQUA:CORAL,0,0,0,true)
+   put('seed',...fk(.06),.016,.016,.016,i%2?CORAL:AQUA,0,0,0,true)
+   pool(x,y+.03,z,.0001,.0001,'#ffd06e',0,3)
+  })
+  // Drum-pup: a rose faceted body with three eyes, an aqua headphone arc and a mallet in each stub hand
+  {
+   const f=frame(-10.5,Y1,65.0,-PI/2),u=-.76,v=.22,h=.592
+   turned(...f.at(u,h+.03,v),10,[[0,-.03,'#7a1e5a'],[.1,0,'#ff5fb8'],[.115,.07,'#ff5fb8'],[.09,.15,'#ffa3d6'],[.04,.19,'#ffd0ea'],[0,.2,'#ffd0ea']])
+   for(const [du,dh,r] of [[-.045,.12,.03],[.045,.12,.03],[0,.17,.024]]){
+    f.part('round',u+du,h+.03+dh,v+.1-dh*.25,r,r*1.1,.02,'#1b0e26')
+    f.part('stone',u+du+.006,h+.03+dh+.01,v+.12-dh*.25,.009,.009,.009,'#fffbe0',0,0,true)
+   }
+   wire([f.at(u-.1,h+.11,v),f.at(u-.09,h+.2,v),f.at(u,h+.25,v),f.at(u+.09,h+.2,v),f.at(u+.1,h+.11,v)],.011,['#2ce6ff','#1a9bd0','#bff6ff','#1a9bd0'])
+   for(const s of [-1,1]){
+    f.part('seed',u+s*.11,h+.11,v,.05,.06,.05,AQUA,0,0,true)
+    f.part('seed',u+s*.12,h+.04,v+.08,.04,.04,.04,'#ff9fcf')
+    wire([f.at(u+s*.13,h+.04,v+.1),f.at(u+s*.15,h+.1,v+.2)],.006,gold)
+    f.part('seed',u+s*.15,h+.1,v+.2,.03,.03,.03,s<0?LIME:YEL,0,0,true)
+   }
+   f.part('stone',u,h+.01,v+.12,.1,.03,.05,'#7a1e5a')   // little feet
   }
  }
  // Publish two batches. Alpha is per vertex, so all the soft-edged washes

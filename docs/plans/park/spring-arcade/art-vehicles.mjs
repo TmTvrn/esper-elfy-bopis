@@ -1600,28 +1600,28 @@ function turboPuff(g,face){
 // high upright operator seat inside a tall expedition roll cage, and tall upright steering column + twin articulated control levers.
 function radbug(g){
  const BL='#2349e8', LIME='#b8ff2a', OR='#ff8a1c', RED='#e8212a'
- const CX=35.55, CZ=78.30, YAW=-1.15, TOP=.48
+ const CX=35.15, CZ=78.30, YAW=-.95, TOP=.48
  // Grounded stepped canyon-rock terrace aligned to the crawler footprint (exact top at y = TOP = 0.48),
  // with a recessed 0.52 m child climb-on stair notch carved strictly inside the SW (-lz) flank (zero aisle protrusion!).
  const G=rig(CX,0,CZ,YAW,1)
  // Bottom tier (y = 0..0.28), notched at lx in [-0.26, +0.26], lz in [-0.91, -0.66] for the 0.18 m lower climb-on step
- G.K('box',0,.14,.125,2.30,.28,1.57,'#47415b')
- for(const sx of [-1,1])G.K('box',sx*.705,.14,-.785,.89,.28,.25,'#47415b')
+ G.K('box',0,.14,.125,2.30,.28,1.57,'#8e6a68')
+ for(const sx of [-1,1])G.K('box',sx*.705,.14,-.785,.89,.28,.25,'#8e6a68')
  // Middle tier (y = 0.27..0.41), notched at lx in [-0.26, +0.26], lz in [-0.86, -0.46] for the 2-riser climb-on landing
- G.K('box',0,.34,.20,2.18,.14,1.32,'#5d5573')
- for(const sx of [-1,1])G.K('box',sx*.675,.34,-.66,.83,.14,.40,'#5d5573')
+ G.K('box',0,.34,.20,2.18,.14,1.32,'#a97b6e')
+ for(const sx of [-1,1])G.K('box',sx*.675,.34,-.66,.83,.14,.40,'#a97b6e')
  // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
- G.K('box',0,.43,.175,2.08,.10,1.27,'#4f4864')
- for(const sx of [-1,1])G.K('box',sx*.65,.43,-.635,.78,.10,.35,'#4f4864')
+ G.K('box',0,.43,.175,2.08,.10,1.27,'#c18d74')
+ for(const sx of [-1,1])G.K('box',sx*.65,.43,-.635,.78,.10,.35,'#c18d74')
  // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the SW -lz climb-on stair notch & aisles!).
  const boulders=[
-  [-1.02,.18,.68,.42,.22,.36,'#6d6580'],[1.00,.18,-.64,.40,.22,.34,'#7a7290'],
-  [-1.00,.16,-.68,.38,.20,.34,'#5f5873'],[1.02,.16,.66,.40,.20,.36,'#58516c'],
-  [0,.15,.92,.56,.18,.22,'#5d5573'],                                          // SW mid-side boulder replaced by recessed climb-on step
-  [-.62,.20,.90,.34,.24,.24,'#7c7194'],[.62,.20,.88,.36,.22,.24,'#696082'],
-  [1.16,.14,.14,.26,.18,.34,'#786d90'],[-1.16,.14,.12,.26,.18,.32,'#544c69'],
-  [.72,.24,-.84,.24,.18,.18,'#7c7292'],[-.72,.22,-.84,.24,.17,.18,'#645c7a'],
-  [1.06,.34,.42,.22,.14,.22,'#897ca0'],[-1.06,.34,.44,.22,.14,.20,'#72678a']
+  [-1.02,.18,.68,.42,.22,.36,'#b0806c'],[1.00,.18,-.64,.40,.22,.34,'#c9957a'],
+  [-1.00,.16,-.68,.38,.20,.34,'#9a6c62'],[1.02,.16,.66,.40,.20,.36,'#a5766a'],
+  [0,.15,.92,.56,.18,.22,'#a97b6e'],                                          // SW mid-side boulder replaced by recessed climb-on step
+  [-.62,.20,.90,.34,.24,.24,'#d09a7e'],[.62,.20,.88,.36,.22,.24,'#b88670'],
+  [1.16,.14,.14,.26,.18,.34,'#c28f76'],[-1.16,.14,.12,.26,.18,.32,'#946560'],
+  [.72,.24,-.84,.24,.18,.18,'#cf9c80'],[-.72,.22,-.84,.24,.17,.18,'#a4746a'],
+  [1.06,.34,.42,.22,.14,.22,'#dca486'],[-1.06,.34,.44,.22,.14,.20,'#b98672']
  ]
  for(const [x,y,z,rx,ry,rz,c] of boulders)G.K('stone',x,y,z,rx,ry,rz,c)
  // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
@@ -1675,7 +1675,7 @@ function radbug(g){
  }
  K('box',0,.022,.165,.12,.044,1.17,GUN)                                       // center cross-tie stops cleanly behind step landing
  for(const [rx,rz,sw,sh,sd] of [[-.32,0,.38,.10,.30],[.02,.06,.44,.11,.34],[.36,-.02,.36,.09,.28]]){
-  K('stone',rx,sh*.52,rz,sw*.55,sh*.65,sd*.55,'#433d57')
+  K('stone',rx,sh*.52,rz,sw*.55,sh*.65,sd*.55,'#7a5256')
  }
  // 8 angled faceted wedge wheel-chock pockets (fore & aft of every tyre, hugging R = 0.38 tread cleanly without clipping)
  const chock=(lx,lz,dir)=>{
@@ -1806,8 +1806,32 @@ function radbug(g){
   // Dark steel rock-guard bezel ring around each roof expedition lamp pod.
   K('band',.382,1.928,lz,.068,.068,.18,GUN,false,0,PI/2,0)
  }
+ // Pass 3: a proper painted body so the Radbug truck reads royal blue from the aisle (flares, flank panels, number roundel, whip flag, underglow).
+ const BL2='#3b78ff', BLD='#1c3fb8'
+ K('box',-.10,1.00,0,1.30,.20,.54,BL)                                        // lower body tub between the cage posts
+ for(const sx of [-1,1]){
+  K('box',-.10,1.05,sx*.275,1.22,.30,.03,BL2)                               // flank panel
+  K('box',-.10,.93,sx*.285,1.22,.04,.03,BLD)                                // dark rocker trim
+  K('saw',-.52,1.07,sx*.295,.40,.10,.016,LIME,false,0,0,.20)                // lime flame stripe, rear
+  K('saw',.12,1.07,sx*.295,.46,.10,.016,OR,false,0,0,-.18)                  // orange flame stripe, front
+  K('post',-.14,1.06,sx*.30,.21,.02,.21,'#fff5d6',false,PI/2)               // number roundel
+  K('post',-.14,1.06,sx*.312,.15,.02,.15,OR,false,PI/2)
+  K('seed',-.14,1.06,sx*.325,.045,.045,.045,'#17151f')
+  // fender flares arching over every wheel
+  for(const lx of [-.66,.66]){
+   K('box',lx,.80,sx*.56,.62,.06,.40,BL2)
+   K('box',lx,.84,sx*.56,.50,.025,.34,BLD)
+   K('box',lx,.73,sx*.745,.62,.15,.03,BL2)
+   K('box',lx,.80,sx*.775,.64,.04,.03,LIME)
+  }
+ }
+ for(const [lx,lz] of [[.66,.56],[.66,-.56],[-.66,.56],[-.66,-.56]])K('post',lx,.38,lz+Math.sign(lz)*.162,.31,.028,.31,'#ece4d0',false,PI/2) // cream tyre sidewall ring
+ // tall whip antenna with a red flag, and a lit blue underglow strip around the terrace foot
+ M([-.74,1.18,.20],[-.92,2.20,.26],.012,STEEL);K('box',-.94,2.14,.26,.02,.16,.24,RED,false,0,0,-.2)
+ for(const sz of [-1,1])G.K('box',0,.03,sz*.80+.125,2.34,.025,.03,'#3ad0ff',true)
+ for(const sx of [-1,1])G.K('box',sx*1.16,.03,.125,.03,.025,1.60,'#3ad0ff',true)
  // The remote: its own tray in front, seated flush at y = 0 and tilted toward the guest
- const R=rig(34.4,0,76.0,-.45,1.35), RK=R.K
+ const R=rig(33.45,0,76.15,-.45,1.35), RK=R.K
  RK('box',0,.03,0,.82,.06,.62,'#223fcf')
  RK('round',0,.14,0,.36,.07,.26,'#17151f');RK('round',0,.18,0,.2,.04,.18,'#2349e8')
  RK('box',-.02,.206,0,.05,.012,.14,'#2fd8f2',true)                           // glowing remote telemetry LED bar
@@ -1822,12 +1846,12 @@ function radbug(g){
  bd.K('box',0,2.9,0,3.8,.2,.1,'#171720')
  bd.PL(g,'radbug',1024,300,logoRadbug,0,3.55,-.08,3.5,1.0,-PI/2)             // stays cleanly above crawler roof (2.40 m) even from cart eye
  bd.K('box',0,3.55,0,3.6,1.1,.08,'#171720')
- bd.K('box',0,2.1,0,3.6,4.2,.06,'#101018')
+ bd.K('box',0,2.1,0,3.6,4.2,.06,'#3a2760')
  for(const sx of [-1,1])for(let i=0;i<5;i++)bd.K('post',sx*1.75,1.5-i*.4+.4,-.1,.2,.14,.2,'#1b1a20',false,PI/2)
  // grounded front name plate
- const sg=rig(35.55,0,76.62,0,1)
+ const sg=rig(35.15,0,76.62,0,1)
  sg.K('box',0,.196,.04,2.84,.24,.06,'#171720')
- ctx.sign('Radbug  ·  Remote stunt buggy',35.55,.20,76.60,2.75,.2,'#171720',0,'#b8ff2a')
+ ctx.sign('Radbug  ·  Remote stunt buggy',35.15,.20,76.60,2.75,.2,'#171720',0,'#b8ff2a')
 }
 
 // ===== R2 · Turbo Shift (Vehicles #27-28, rework of Turbo Fern) =========================================================================
@@ -1924,6 +1948,16 @@ function turboShift(g){
   K('box',-.84,.36,sx*.16,.36,.028,.045,PK,true)
  }
  for(let i=0;i<3;i++)K('box',-.92,.32+i*.08,(i-1)*.20,.30,.026,.04,i%2?CY:PK,true)
+ // Pass 3: four glowing rotor rings on slim arms so the trike reads as a hover drone from the aisle (lit rims, blurred blade crosses, hubs).
+ const rotor=(lx,lz,col,rad,y)=>{
+  const ring=[];for(let i=0;i<=20;i++){const t=i*PI/10;ring.push([lx+cos(t)*rad,y,lz+sin(t)*rad])}
+  TU(ring,.024,col,true,true)
+  const ph=lx*3+lz
+  for(const k of [0,1])M([lx+cos(ph+k*PI/2)*rad*.92,y,lz+sin(ph+k*PI/2)*rad*.92],[lx-cos(ph+k*PI/2)*rad*.92,y,lz-sin(ph+k*PI/2)*rad*.92],.012,'#e9f6ff')
+  K('post',lx,y,lz,.075,.05,.075,'#17151f');K('seed',lx,y+.03,lz,.03,.03,.03,col,true)
+  M([lx*.28,.40,lz*.28],[lx-Math.sign(lx)*.10,y-.02,lz-Math.sign(lz)*rad*.62],.022,GUN)
+ }
+ rotor(.58,.68,CY,.31,.60);rotor(.58,-.68,PK,.31,.60);rotor(-.62,.82,LIME,.33,.64);rotor(-.62,-.82,'#ffb02e',.33,.64)
  // header: black board with the logo, the speed badge above it (logoTurboShift preserved 100%!)
  const bd=rig(25.1,0,80.4,0,1)
  bd.K('box',0,2.2,0,2.9,1.2,.08,'#08070c')

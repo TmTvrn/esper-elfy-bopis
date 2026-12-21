@@ -353,15 +353,28 @@ function atelier(floor){
   const outer=ring(n,a=>loop(a,1)),inner=ring(n,a=>loop(a,1-w/r))
   strip(outer,inner,gold,cream)
  }
- function planet(x,y,z,r,col){
+ // Ten individual planets: each card gets its own ring tilt, surface pattern and companions (cheap flat beads, stars, one extra hoop).
+ const RING_TILT=[.46,-.5,.9,.18,-.95,.62,-.22,1.25,-.72,.05]
+ function planet(x,y,z,r,col,k=0){
   const p=front(x,y,z)
   const rim=ring(12,a=>p(r*cos(a),r*sin(a)))
   around(rim,(a,b,i)=>tri(a,b,p(-.24*r,.34*r,.044),i<6?col:plum,i%2?col:shine,i===3?shine:col))
-  // crisp faceted specular diamond glint on upper-left crown of planet
   star(front(x-.34*r,y+.38*r,z-.046),r*.22,4,shine)
-  hoop(p,r*1.56,r*.64,.028,.46)
-  // tiny orbiting pearl moon on the gold ring
-  bead(x+r*1.28,y+r*.52,z-.04,.019,.019,.016,cream)
+  const zf=z-.05,band=(dy,c,w=.012)=>bead(x,y+dy*r,zf,r*Math.sqrt(Math.max(.04,1-dy*dy))*.9,w,.006,c)
+  const dot=(a,b,rr,c)=>bead(x+a*r,y+b*r,zf-.004,rr,rr,.006,c)
+  const ang=RING_TILT[k%10]
+  if(k!==3&&k!==9)hoop(p,r*1.56,r*.64,.028,ang)
+  const sp=paints[(k+5)%10],sp2=paints[(k+7)%10]
+  if(k===0){band(.12,plum);band(-.3,cream,.01);bead(x+r*1.28,y+r*.52,z-.04,.019,.019,.016,cream)}
+  else if(k===1){bead(x+r*1.3,y+r*.4,z-.04,.02,.02,.016,cream);bead(x-r*1.18,y-r*.5,z-.04,.014,.014,.012,sp);dot(.28,-.28,.018,plum)}
+  else if(k===2){dot(.3,.1,.03,plum);dot(-.2,-.3,.022,plum);dot(.15,-.5,.016,plum);bead(x+r*1.3,y-r*.3,z-.04,.017,.017,.014,cream)}
+  else if(k===3){hoop(p,r*1.6,r*.4,.026,.12);hoop(p,r*1.32,r*.34,.02,-.5);star(front(x+r*1.45,y+r*.55,z-.045),.03,4,shine)}
+  else if(k===4){for(let j=0;j<4;j++){const a=1.2+j*1.5;star(front(x+r*1.45*cos(a),y+r*1.2*sin(a),z-.045),.02+.005*j,4,j%2?shine:sp)}}
+  else if(k===5){bead(x+r*.45,y+r*.35,zf-.01,r*.34,r*.34,.006,sp);bead(x+r*.55,y+r*.4,zf-.016,r*.3,r*.3,.006,col);bead(x-r*1.3,y-r*.6,z-.04,.018,.018,.014,cream)}
+  else if(k===6){band(.42,sp,.016);band(.05,cream,.01);band(-.32,sp2,.016);bead(x+r*1.25,y-r*.55,z-.04,.018,.018,.014,cream)}
+  else if(k===7){star(front(x+r*1.5,y+r*.7,z-.045),.04,4,gold);star(front(x-r*1.4,y-r*.6,z-.045),.028,4,sp);dot(-.1,-.1,.026,sp2)}
+  else if(k===8){for(let j=0;j<3;j++)bead(x+r*(1.3-j*.2)*cos(.4+j*2.2),y+r*(.8)*sin(.4+j*2.2),z-.04,.017,.017,.014,[cream,sp,sp2][j]);band(-.12,sp,.014)}
+  else {hoop(p,r*1.8,r*.5,.024,.9);hoop(p,r*1.45,r*.42,.02,.9);dot(0,.1,.05,cream);dot(0,.1,.025,sp);bead(x-r*1.3,y+r*.7,z-.04,.016,.016,.014,cream)}
   star(front(x-.32*r,y+.66*r,z-.034),r*.27)
  }
 
@@ -426,7 +439,7 @@ function atelier(floor){
    for(const a of [-1,1])star(front(x+.152*a,y+.118*a,28.637),.034,4,cream)
    const pin=paints[(i+2)%10],h=y-.04
    fan([x,h-.03,28.639],ring(8,a=>[x+.132*cos(a),h-.03+.122*sin(a),28.639]),plum,'#772554')
-   if(!row)planet(x,h,28.618,.125,pin)
+   if(!row)planet(x,h,28.618,.125,pin,i)
    else if(i<5){
     // Cute 3-eyed axolotl/alien mascot enamel pins with layered frill gills, rosy cheeks, eye catchlights & gold crown spark
     const mc=mascots[i]
@@ -435,18 +448,27 @@ function atelier(floor){
      tri([x+.03*side,h+.005,28.624],[x+.15*side,h+.062-k*.062,28.613],[x+.07*side,h-.042-k*.028,28.609],rose,mc,cream)
     }
     bead(x,h,28.603,.142,.118,.034,mc)
-    for(let j=-1;j<=1;j++){
-     const ex=x+.064*j,ey=h+.04-.029*Math.abs(j)
-     bead(ex,ey,28.57,.033,.042,.01,cream)
-     bead(ex+.004,ey,28.563,.02,.027,.008,plum)
+    // each critter has its own eye count and head gear (3 eyes, 2 big, cyclops, 4 eyes, 3 + spots)
+    const eyes=[[-1,0,1],[-.8,.8],[0],[-1.5,-.5,.5,1.5],[-1,0,1]][i],eb=[.033,.044,.062,.026,.033][i]
+    for(const j of eyes){
+     const ex=x+(i===3?.04:.064)*j*(i===1?1.2:1),ey=h+.04-.029*Math.abs(j)*(i===3?.4:1)
+     bead(ex,ey,28.57,eb,eb*1.27,.01,cream)
+     bead(ex+.004,ey,28.563,eb*.6,eb*.82,.008,plum)
      bead(ex-.008,ey+.012,28.556,.008,.009,.005,shine)
     }
+    if(i===1)for(const sd of [-1,1]){rod([x+sd*.05,h+.1,28.6],[x+sd*.1,h+.2,28.59],.008,gold);bead(x+sd*.1,h+.205,28.588,.017,.017,.012,i%2?cyan:rose)}
+    if(i===2)for(const sd of [-1,1])tri([x+sd*.03,h+.1,28.6],[x+sd*.09,h+.1,28.6],[x+sd*.08,h+.21,28.585],cream,gold,shine)
+    if(i===3){for(const sd of [-1,1])for(const t of [0,1])tri([x+sd*(.08+t*.05),h+.08-t*.01,28.6],[x+sd*(.12+t*.05),h+.08-t*.01,28.6],[x+sd*(.12+t*.05),h+.17-t*.02,28.588],cyan,shine,cream)}
+    if(i===4){for(const [a,b] of [[-.07,.06],[.08,-.01],[.02,.095],[-.09,-.04]])bead(x+a,h+b-.02,28.585,.011,.011,.008,cream)}
     for(const s of [-1,1])bead(x+s*.092,h-.032,28.568,.024,.014,.007,'#ff94bd')
     star(front(x,h+.118,28.562),.034,4,gold)
     tri([x-.029,h-.037,28.564],[x+.025,h-.037,28.564],[x,h-.072,28.559],plum,plum,cream)
    }else if(i<8){
     // Faceted crystal crown pins with sculpted curved gold band, gem studs & rainbow opal spires
-    for(let k=-2;k<=2;k++)drop(x+k*.064,h-.008,28.597,.042,.168-.035*Math.abs(k),opal,.025)
+    // three different crowns: 5-spire, tall 3-spire with jewels, and a 7-point tiara
+    const nS=i===5?2:i===6?1:3,sw=i===6?.1:i===7?.044:.064
+    for(let k=-nS;k<=nS;k++)drop(x+k*sw,h-.008,28.597,i===7?.03:.042,(i===6?.2-.05*Math.abs(k):.168)-(i===5?.035:i===7?.02:.0)*Math.abs(k),i===6?opal.slice().reverse():opal,.025)
+    if(i===6)for(const k of [-1,0,1])bead(x+k*.1,h+.19-.05*Math.abs(k),28.575,.017,.017,.012,paints[(k+4)%10])
     star(front(x,h+.145,28.572),.034,4,shine)
     const band=ring(9,a=>{const t=a/tau-.5;return [x+t*.31,h-.092+.024*cos(t*PI),28.576]})
     for(let k=0;k<8;k++){
