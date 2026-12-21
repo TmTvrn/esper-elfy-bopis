@@ -332,22 +332,22 @@ export function crewFeast(){
     }
  }
  // The tray faces the open seat by the aisle. The near booth masks the other half.
- const tx=-43.055,tz=1.434
+ const tx=-43.067,tz=1.45
  box(tx,.783,tz,.556,.032,.486,teal,true)
  for(const s of sides){
     box(tx+s*.27,.804,tz,.019,.03,.484,sea,true)
     box(tx,.804,tz+s*.234,.537,.03,.018,sea,true)
  }
  const base=.801
- disc(tx-.017,base,tz-.044,.15,.15,ink)
- soup(tx-.017,base+.003,tz-.044,.14)
+ disc(tx-.094,base,tz-.026,.127,.127,ink)
+ soup(tx-.094,base+.003,tz-.026,.117)
  mug(tx-.191,base,tz+.143,.064)
  box(tx+.182,.81,tz+.107,.151,.017,.2,'#ff543a',true)
  rod([tx+.15,.829,tz+.179],[tx+.194,.832,tz+.06],.008,silk)
  gem(tx+.196,.832,tz+.046,.024,.011,.034,bark,brass,silk)
  turn(tx+.188,base,tz-.108,[[0,.039,bark],[.054,.067,brass],[.06,.068,silk],[.059,0,'#db3b55']],9)
  for(let i=0;i<5;i++)gem(tx+.188+.034*cos(i*1.26),.861,tz-.108+.034*sin(i*1.26),.026,.026,.027,berry,'#fa64a0',cream,5)
- const roll=[tx+.012,.879,tz+.139]
+ const roll=[tx+.053,.879,tz+.145]
  disc(roll[0],base,roll[2],.093,.09,ink)
  gem(...roll,.084,.076,.071,'#963945','#ed6b28',gold,10)
  // Sliced face of the layered roll toward the entering worker.
