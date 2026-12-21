@@ -5,6 +5,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,tau,plant,C} from './model.mjs'
 import {ANCHOR} from './boh.mjs'
+import quantumCarton from './logos/quantum-carton.png?inline'
 
 // One working palette. Dark violet ground is the 60, freight colours are the 30, hazard and quarantine are the 10.
 const K={
@@ -430,7 +431,8 @@ function dockInterior(e){
    box(-64.94,4.92,zm,.12,.24,4.8,K.ink2);box(-64.875,4.83,zm,.02,.06,4.6,K.amber,0,0,0,true)
    box(-64.94,5.42,zm,.1,.6,2.3,K.ink2)
    box(-64.92,5.74,zm,.1,.04,2.34,K.teal,0,0,0,true);box(-64.92,5.1,zm,.1,.04,2.34,K.teal,0,0,0,true)
-   sign(`Door ${n}  ·  Berth ${n}`,-64.875,5.42,zm,2.12,.48,'#103e47',Math.PI/2,K.cream)
+   sign(`Door ${n}`,-64.875,5.45,zm,1.5,.5,'#103e47',Math.PI/2,K.cream)
+   sign(`Berth ${n}`,-64.875,4.99,zm,1.1,.17,'#145a66',Math.PI/2,K.cream)
    box(-64.9,6.04,zm,.2,.38,.86,K.ink2);put('round',-64.79,6.04,zm-.18,.04,.09,.09,K.green,0,0,0,true);put('round',-64.79,6.04,zm+.18,.04,.09,.09,K.red,0,0,0,true)
  }
  {const f=frame(-60.6,76.95,0);f.B(0,I1+.05,0,1.1,.06,.5,K.red);f.B(-.5,I1+.3,0,.06,.5,.4,K.red);f.M([-.5,I1+.45,0],[-.95,I1+.95,0],.03,K.ink)} // hand pallet jack
@@ -638,6 +640,27 @@ function receiving(e,G){
    block(-62.52,11.34,z,.24,.14,4.4,ink,navy)
    block(-62.52,11.24,z,.14,.06,4.15,gold,cream)
  }
+ // Runway supports: wall-braced balcony stanchions carry the runway girder, roof hanger rods tie it up, and trolley pylons join the crane to its carriage.
+ for(const z of [64.4,67.6,70.8,74.0,77.2,80.4,83.0]){
+   block(-63.55,10.25,z,.3,.44,.34,navy,steel,.04)                     // stanchion from the balcony deck to the girder soffit
+   block(-63.55,10.07,z,.62,.08,.5,plum,orange,.03)                    // base plate
+   bar([-64.7,9.55,z],[-63.7,10.2,z],.07,navy)                          // knee brace back to the wall
+   for(const s of both)drum(-63.2,10.1,z+s*.17,.045,.04,gold,1,6)       // anchor bolts
+ }
+ for(const z of [64.5,73.6,82.5]){
+   for(const s of both)bar([-63.55+s*.2,12.1,z],[-63.55+s*.2,11.06,z],.045,steel)
+   block(-63.55,11.06,z,.62,.07,.26,plum,orange)
+ }
+ for(const s of both){
+   block(X-.5,9.24,Z+s*1.22,.5,1.02,.5,plum,orange,.08)                // trolley pylon between crane housing and carriage
+   block(X-.5,9.74,Z+s*1.22,.62,.1,.62,navy,gold,.04)
+   block(X-.5,8.76,Z+s*1.22,.62,.1,.62,navy,gold,.04)
+   bar([X-.1,8.8,Z+s*.7],[X-.45,9.7,Z+s*1.1],.06,gold)
+ }
+ for(const z of [63.8,83.4]){                                          // runway end stops with bumpers
+   block(-63.55,10.9,z,.5,.8,.22,orange,gold,.05)
+   drum(-63.55,10.9,z+(z<70?.17:-.17),.14,.14,rose,2,8)
+ }
  for(const [z,xa,xb] of [[64.5,-64.4,-51.2],[82.5,-64.4,-54.6]]){
    const xm=(xa+xb)/2,w=xb-xa
    block(xm,12.14,z,w,.16,.28,ink,navy)
@@ -834,23 +857,25 @@ function receiving(e,G){
  // 2. RIGHT FOREGROUND STACKED PALLETS, QUANTUM COOKIES MASTER CASE & TINY YELLOW AUTONOMOUS PALLET/FORK-BOT
  // ======================================================================================================
  const cv=document.createElement('canvas');cv.width=512;cv.height=340
- const a2=cv.getContext('2d'),bg=a2.createLinearGradient(0,0,170,340)
- bg.addColorStop(0,'#3e106c');bg.addColorStop(.68,'#a31eb4');bg.addColorStop(1,'#2d0d5a')
+ const a2=cv.getContext('2d'),bg=a2.createLinearGradient(0,0,512,340)
+ bg.addColorStop(0,'#141a5c');bg.addColorStop(.6,'#1c2060');bg.addColorStop(1,'#0e1240')
  a2.fillStyle=bg;a2.fillRect(0,0,512,340)
  function spot(u,v,r,c){a2.fillStyle=c;a2.beginPath();a2.arc(u,v,r,0,tau);a2.fill()}
- for(let i=0;i<46;i++)spot(e.rnd(i)*512,e.rnd(i+71)*340,1.4+(i%4)*1.2,i%5?sun:'#9cfaff')
- a2.fillStyle=rose;a2.beginPath();a2.moveTo(0,340);a2.quadraticCurveTo(142,175,456,230);a2.quadraticCurveTo(212,222,86,340);a2.fill()
- a2.fillStyle=gold;a2.beginPath();a2.moveTo(0,322);a2.quadraticCurveTo(145,205,436,246);a2.quadraticCurveTo(210,235,58,340);a2.fill()
- a2.save();a2.rotate(-.13);a2.font='italic 900 72px sans-serif';a2.lineWidth=11;a2.strokeStyle=ink;a2.lineJoin='round'
- a2.strokeText('QUANTUM',10,112,334);a2.strokeText('COOKIES',24,188,278)
- a2.fillStyle=cream;a2.fillText('QUANTUM',10,112,334);a2.fillStyle=sun;a2.fillText('COOKIES',24,188,278);a2.restore()
- spot(388,252,92,ink);spot(388,252,84,gold)
- a2.lineWidth=13;a2.strokeStyle='#c54b20';a2.beginPath()
- for(let j=0;j<90;j++){const r=j*.88;a2.lineTo(388+r*cos(j*.2),252+r*sin(j*.2))}a2.stroke()
- for(const [u,v,c] of [[342,238,rose],[416,220,aqua],[366,286,plum],[428,274,cream],[388,252,rose]])spot(u,v,7,c)
- for(const [u,v] of [[348,164],[415,128],[472,174]]){
-   spot(u,v,34,gold);spot(u,v,28,cream);spot(u-4,v+2,19,aqua);spot(u-6,v+3,13,ink);spot(u-13,v-3,6,cream)
+ for(let i=0;i<46;i++)spot(e.rnd(i)*512,e.rnd(i+71)*340,1.2+(i%4)*1,i%5?sun:'#9cfaff')
+ // C2-r3 Quantum Cookies: the approved navy carton art, its three clear windows backed here by painted cookies (turquoise, raspberry, tangerine).
+ const QW=[[.52,.164,.299,.287,'#1fb0a0','#8ff0df'],[.258,.53,.289,.261,'#c4175f','#ff7aa8'],[.783,.53,.275,.253,'#f39a2b','#ffcf6a']],qs=340/347,qw=384*qs,qx=(512-qw)/2
+ function qWindows(){
+   for(const [fx,fy,fw,fh,c,l] of QW){
+     const u=qx+fx*qw,v=fy*340,rx=fw*qw/2,ry=fh*340/2
+     a2.fillStyle='#14184a';a2.beginPath();a2.ellipse(u,v,rx,ry,0,0,tau);a2.fill()
+     a2.fillStyle=c;a2.beginPath();a2.ellipse(u,v,rx*.92,ry*.92,0,0,tau);a2.fill()
+     a2.strokeStyle=l;a2.lineWidth=5;a2.beginPath()
+     for(let j=0;j<70;j++){const r=j/70;a2.lineTo(u+rx*.8*r*cos(j*.32),v+ry*.8*r*sin(j*.32))}a2.stroke()
+     for(let k=0;k<5;k++)spot(u+rx*.55*cos(k*1.3+fx*9),v+ry*.55*sin(k*1.3+fx*9),3.2,'#fff06a')
+   }
  }
+ qWindows()
+ const qimg=new Image();qimg.onload=()=>{a2.drawImage(qimg,qx,0,qw,340);tex.needsUpdate=true;globalThis.study?.draw?.()};qimg.src=quantumCarton
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  const packets=[],packetUV=[]
  function wrapper(x,y,z,w,h){
@@ -1019,6 +1044,40 @@ function receiving(e,G){
  shipment(-49.9,76.6,I1,'cargo','#7151e3')
  shipment(-63.7,76.95,I1,'cargo',gold)
  shipment(-62.2,76.95,I1,'ice','#69dcff')
+
+ // Individual carton character: every load gets its own colour code, hand-holes, stencils and stickers (all inside the pallet footprint).
+ const stick=[mint,rose,sky,lime,orange,sun,aqua,'#c9a2ff']
+ const loads=[[-52.9,73.6,I1,'frost'],[-55.9,73.6,I1,'ice'],[-55.9,76.6,I1,'tall'],[-55.9,76.6,I1+1.395,'ice'],[-52.9,76.6,I1,'cold'],[-49.9,76.6,I1,'cargo'],[-63.7,76.95,I1,'cargo'],[-62.2,76.95,I1,'ice']]
+ loads.forEach(([x,z,y,type],i)=>{
+   const c=stick[i%stick.length],c2=stick[(i*3+2)%stick.length]
+   if(type==='frost'){
+     for(const t of both)block(x+.6,y+.56,z+t*.2,.02,.1,.12,c2,tone(c2,1.3),.02)      // latch tags
+     block(x+.6,y+.38,z,.02,.07,.7,ink,navy)                                           // stencilled temperature rail
+     for(let k=0;k<5;k++)block(x+.612,y+.38,z-.26+k*.13,.008,.05,.05,k%2?sun:mint)
+     return
+   }
+   const top=y+1.395,mid=y+(type==='tall'?.62:.7)
+   // hand-holes with a lip on the north/south faces, and a hazard-coloured edge guard
+   for(const s of both)for(const q of [-.2,.2]){
+     block(x+q,mid+.22,z+s*.486,.2,.07,.012,ink,navy,.02)
+     block(x+q,mid+.185,z+s*.49,.22,.014,.012,tone(c,.9),c)
+   }
+   // stencil arrow and tape cross on the east face, a coloured corner sticker and a stamp
+   const sx=x+.592
+   tri([sx,mid-.05,z-.3],[sx,mid-.22,z-.36],[sx,mid-.22,z-.24],c2)
+   block(sx,mid-.3,z-.3,.01,.1,.045,c2)
+   for(const t of [-1,1])bar([sx,mid+.34,z+.12*t+.05],[sx,mid+.12,z+.12*t+.05+t*.0],.018,tone(paper,.95),.003)
+   drum(sx+.004,mid+.34,z+.34,.09,.012,c,0,6);drum(sx+.012,mid+.34,z+.34,.052,.012,ink,0,6)
+   drum(sx+.02,mid+.34,z+.34,.026,.008,c2,0,6)
+   if(i%2)for(let k=0;k<4;k++)block(sx+.003,mid-.46+k*.06,z+.28,.008,.032,.22-.03*k,k%2?c:ink)  // hazard ladder
+   // top flap: a coloured label and a handling arrow strip
+   block(x-.2,top+.006,z+(i%2?.22:-.22),.28,.014,.2,c,tone(c,1.25),.01)
+   for(let k=0;k<3;k++)block(x-.2,top+.016,z+(i%2?.22:-.22)-.06+k*.06,.2,.006,.025,ink)
+   if(type==='cargo'&&i===5){                                                          // one stamped-open flap with a loose foil pack
+     block(x+.45,top+.16,z-.2,.34,.012,.4,'#c98a56',paper,.01)
+     block(x+.2,top+.05,z+.3,.2,.035,.16,'#5f156f',tone('#5f156f',1.6),.01)
+   }
+ })
  const labels=new T.BufferGeometry()
  labels.setAttribute('position',new T.Float32BufferAttribute(packets,3))
  labels.setAttribute('uv',new T.Float32BufferAttribute(packetUV,2))
@@ -1295,6 +1354,20 @@ function receiving(e,G){
    for(let i=0;i<5;i++)block(-65.51,3.383+i*.28,z,.061,.256,4.768,'#514070','#949bd2')
    block(-65.498,3.293,z,.102,.071,4.8,navy,orange)
    for(let i=-4;i<=4;i++)block(-63.564,.133,z+.496*i,1.417,.008,.032,navy)
+ }
+
+ // Daylight through the open doors: a cool turquoise throat tint, floor spill and the Tanglefin tendril setting a pallet down outside Door 3.
+ for(const z of [73.5,80.5]){
+   overlay([[-64.84,.3,z-2.3],[-64.84,.3,z+2.3],[-64.84,4.6,z+2.3],[-64.84,4.6,z-2.3]],'#8aeaff',[.04,.04,.32,.32])
+   overlay([[-64.84,3.4,z-2.3],[-64.84,3.4,z+2.3],[-64.84,4.6,z+2.3],[-64.84,4.6,z-2.3]],'#ffb0c8',[.0,.0,.16,.16])
+   overlay([[-64.8,.172,z-2.2],[-64.8,.172,z+2.2],[-60.6,.172,z+3.3],[-60.6,.172,z-3.3]],'#c8f8ff',[.34,.34,0,0])
+   for(const s of both)overlay([[-64.8,.178,z+s*2.2],[-64.8,.178,z+s*1.6],[-61.6,.178,z+s*2.4],[-61.6,.178,z+s*3.2]],ink,[.3,.3,0,0])
+ }
+ {
+   const tp=[]
+   for(let i=0;i<=12;i++){const t=i/12;tp.push([-66.4-.5*sin(t*4.2)*(1-t*.4),.3+1.9*t-.25*sin(t*6),72.7+.55*cos(t*4.2)*(1-t*.6)])}
+   for(let i=1;i<tp.length;i++)bar(tp[i-1],tp[i],.17*(1-i/15),i%2?rose:'#ff9ec2')
+   orb(...tp[12],.1,.1,.1,sun,cream,6)
  }
  // Window light falls diagonally across the cage. Open triangular truss shadow between chords.
  const sunP=(x,u)=>[x,.148,68.84+(x+56)*.295+u]
