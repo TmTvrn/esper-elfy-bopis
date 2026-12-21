@@ -31,6 +31,14 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
 fit();boh();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
 signs();seedCourt();nightRig();ctx.finish()
 const views={
+ 'artStarPost':["Star Post · numbered tills","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first tills seen from the quick shopping route."],
+ 'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Take a chilled order from the service hatch to the bay."],
+ 'artCycles':["Cycles · number fourteen","0",[15.97,1.49,72.05],[19.2,1.5,75.68],69,"The two-wheel demonstration turn, with Skiff Works beyond."],
+ 'artTumble':["Tumble Yard · soft play","0",[29.38,1.66,24.3],[33.99,2.02,28.65],71,"A low tunnel at the edge of the play floor."],
+ 'artPaper':["Paper houses · folding street","2",[0.77,13.65,6.05],[5.62,13.45,3.2],67,"Look down the long side of the Attic paper toy aisle."],
+ 'bohShow':["Crew · show control","1",[-56.13,7.66,31.25],[-55.76,7.68,35.05],72,"The cue wall and mixing desk beside the costume room."],
+ 'artCalm':["Quiet garden · west end","2",[-20.01,13.5,9.42],[-25,13.88,6.6],67,"The respite room at the end of the Attic."],
+ 'artReed':["Reed baths · basin rail","0",[-23.52,1.4,44.98],[-23.5,1.62,47.4],65,"The mirrors and washstands next to Agate Lagoon."],
  'Devoura':['Devoura’s Theatre','G',[-29,3,65],[-30,4.95,76],50,'Thirty-two seats. A row of tiny jaws. One very peculiar dress.'],
  'Sluice':['Goo Sluice','0',[-34,1.45,19],[-34,3.38,28],66,'The pipe has sprung a leak. Follow the amber grating under the hand.'],
  'Spring':['Tidekeeper','0',[0,1.62,13.65],[0,7.65,28],62,'Six boats turn beneath a village of seed lanterns.'],
@@ -152,6 +160,13 @@ const artTour=['artPantryCoolers',
  'artSkyway',
  'artSkywayTable',
  'roomMarket',
+ 'artStarPost',
+ 'artDriveUp',
+ 'artCycles',
+ 'artTumble',
+ 'artPaper',
+ 'artCalm',
+ 'artReed',
  'artGooQuiver',
  'artGooNightsilk',
  'artGooMondo',
@@ -183,7 +198,7 @@ const artTour=['artPantryCoolers',
  'artDockSweep',
  'artCrewTea',
  'artVeyr']
-const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
+const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
