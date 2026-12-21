@@ -12,10 +12,10 @@ import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
 const Y0=.08                                   // level 0 deck surface
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
-const ROCK=['#34304a','#3f3955','#4a4262','#6a5560']   // charcoal-violet strata, dark enough to frame the lit opening in grey
-const ROCK2=['#27233a','#332e49','#473f5e','#7c6a74','#928086'] // N10 outer layer: deep basalt & weathered limestone ledges
+const ROCK=['#392543','#47284d','#542f62','#673355']   // charcoal-violet strata, dark enough to frame the lit opening in grey
+const ROCK2=['#221832','#361e3c','#502957','#73385f','#8f476c'] // N10 outer layer: deep basalt & weathered limestone ledges
 const SEAM='#15121f', UNDER='#1d1a2b', CLEFT='#110e1b'
-const GLOW='#ffcf86', HOT='#ffe6b0', AMB='#ffb845', EMB='#ff8a3c'
+const HOT='#ffe6b0', AMB='#ffb845', EMB='#ff8a3c'
 const LANE=[57.0,60.0]                         // the doorway: do not edit, do not build in it
 
 let poolMat
@@ -112,48 +112,145 @@ export default function build(){
    put('stone',x,4.47+ry2*.3,z,rx,ry2,rz,rock(Math.floor(z*5)),.1,rnd(x)*3,.1)
  // underside: dark, so the lit lamps and slots read against it
  B(-3.9,2.785,58.1,5.8,.03,3.8,UNDER)
- // One faceted cut through a mineral pocket, with its fault exposed across the soffit.
- // Bake the facet colours so the recessed seams read even without the night lights.
- const positions=[],colors=[]
- const face=(a,b,c,ink)=>{
-   const col=new T.Color(ink)
-   for(const v of [a,b,c]){positions.push(v.x,v.y,v.z);colors.push(col.r,col.g,col.b)}
- }
- const strip=(a,b,inks)=>{
-   for(let i=1;i<a.length;i++){
-     face(a[i-1],a[i],b[i],inks[(i*2)%inks.length])
-     if(!b[i].equals(b[i-1]))face(a[i-1],b[i-1],b[i],inks[(i*2+1)%inks.length])
+ // One baked mesh for the mineral cuts, tools and cast. Work in plan coordinates
+ // throughout. The local u,v plane faces the visitor and d points out of the cut.
+ const positions=[],colors=[],inks=new Map()
+ const ink=c=>{if(!inks.has(c))inks.set(c,new T.Color(c));return inks.get(c)}
+ function tri(a,b,c,i,j=i,k=i){
+   for(const [p,col] of [[a,i],[b,j],[c,k]]){
+     positions.push(p[0],p[1],-p[2])
+     const {r,g,b}=ink(col)
+     colors.push(r,g,b)
    }
  }
- const basalt=['#413951','#665568','#302c43','#534460','#473c57']
- const rind=['#337786','#65b5b0','#326174','#508e99','#285568']
- const vein=['#a7ffe0','#59d6c8','#84ede1']
- // Both halves show a six-rayed crystal seed inside uneven concentric growth bands.
- const pocket=(point,phase)=>{
+ const quad=(a,b,c,d,i,j=i)=>{tri(a,b,c,i,i,j);tri(a,c,d,i,j,j)}
+ const cycle=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*2*PI/n,i))
+ function join(a,b,palette,edge,closed=true){
+   for(let i=0;i<a.length-(closed?0:1);i++){
+     const j=(i+1)%a.length,c=palette[i%palette.length],e=edge?edge[i%edge.length]:c
+     tri(a[i],a[j],b[j],c,c,e)
+     tri(a[i],b[i],b[j],c,e,edge?edge[(i+1)%edge.length]:palette[(i+1)%palette.length])
+   }
+ }
+ const fan=(p,a,palette,core)=>a.forEach((v,i)=>tri(v,a[(i+1)%a.length],p,palette[i%palette.length],palette[(i+1)%palette.length],core))
+ const slate=['#27162f','#57305b','#482555','#321b41','#78345e','#281933','#3f2250']
+ const teal=['#154b64','#329da2','#17415a','#167288','#295165']
+ const mint=['#71ffd2','#39e2cf','#ecfff1','#58efbd','#00b8be']
+ const gold=['#a14b24','#fdaf26','#ffe782','#d56c14','#ffdc69']
+ const fire=['#ff7d13','#ffcf2b','#fff493','#ff9826']
+ const grape=['#541083','#250c43','#7d1caf','#aa22ce','#370855','#5f0e90']
+ const candy=['#c225da','#8421c6','#ffe1ff','#dd69ff','#7c1aba','#f428df']
+ const iron=['#231731','#613e58','#322245','#20172d','#392840']
+ const plane=(x,y,z)=>(u,v,d=0)=>[x-u,y+v,z+d]
+ const west=(x,y,z)=>(u,v,d=0)=>[x-d,y+v,z-u]
+ function ring(p,r,s,d,n=8,phase=0){
+   return cycle(n,a=>p(r*cos(a+phase),s*sin(a+phase),d))
+ }
+ function bezel(p,r,s,w,d,metal=gold,n=8,depth=.022){
+   const a=ring(p,r,s,d,n),b=ring(p,r-w,s-w,d,n)
+   join(ring(p,r,s,d-depth,n),a,iron,metal)
+   join(a,b,metal,metal)
+   join(b,ring(p,r-w,s-w,d-depth,n),metal,iron)
+ }
+ // A split six-sided crystal with a dark root and asymmetrical polished point.
+ function shard(p,x,y,X,Y,r,h=0,pal=grape,tip=candy,n=6){
+   const dx=X-x,dy=Y-y,l=Math.hypot(dx,dy)
+   const section=(t,w,d)=>cycle(n,(a,i)=>p(x+dx*t-dy/l*w*cos(a),y+dy*t+dx/l*w*cos(a),h+d+w*.48*sin(a)))
+   const root=section(.04,r*.48,-r*.27), rim=section(.62,r,0)
+   const apex=p(X,Y,h+r*.17)
+   join(root,rim,pal,tip)
+   fan(p(x,y,h-r*.35),root,pal,pal[0])
+   for(let i=0;i<n;i++)tri(rim[i],rim[(i+1)%n],apex,tip[i%tip.length],pal[(i+3)%pal.length],tip[2])
+ }
+ function eyes(p,s=1){
+   for(const side of [-1,1]){
+     const q=(x,y,d)=>p((x+side*(.104+.033*y/.057))*s,(y-.006)*s,d*s)
+     const edge=cycle(4,a=>q(.047*cos(a),.063*sin(a),.007))
+     fan(q(0,.003,.025),edge,fire,'#ffffa6')
+     tri(q(-.017,.014,.029),q(.007,.039,.029),q(.005,.001,.029),'#fffddd')
+   }
+ }
+ function crawler(p,s=1,lean=0){
+   const q=(x,y,h=0)=>p((x+lean*y)*s,(y-.085*x)*s,h*s)
+   // A fan of crystal plates and four bent legs behind the face.
+   const crest=[[-.12,.05,-.27,.47,.113],[.08,.1,.40,.97,.202],[.13,.08,.64,.57,.127],[-.02,.05,.013,.668,.13],[.08,.12,.33,.45,.125]]
+   for(const [x,y,X,Y,r] of crest)shard(q,x,y,X,Y,r,-.168)
+   for(const side of [-1,1]){
+     const y=side<0?-.11:.05
+     shard(q,.1*side,.045,.45*side,y,.142,-.18)
+     shard(q,.34*side,y,.64*side,y-.21,.108,-.134)
+     shard(q,.1*side,-.056,.337*side,-.25,.112,-.084)
+     shard(q,.32*side,-.19,side<0?-.61:.236,side<0?-.56:-.62,.131,-.052)
+   }
+   const outer=cycle(16,(a,i)=>q(.376*cos(a),(.289+(i%2)*.062)*sin(a),-.11))
+   const lip=cycle(16,(a,i)=>q(.313*cos(a),.223*sin(a),.023+(i%2)*.021))
+   const teeth=cycle(16,(a,i)=>q((i%2?.213:.259)*cos(a),(i%2?.138:.19)*sin(a),.036))
+   join(outer,lip,grape,candy)
+   join(lip,teeth,gold,fire)
+   fan(q(0,0,-.033),teeth,['#250a1d','#11081b'],'#080411')
+   eyes(q)
+ }
+ // Jagged sawn face of a geode. The eastern cut still carries its intact crystal seed.
+ function pocket(p,open){
    let prev
-   for(const [r,h,inks] of [[1,0,null],[.83,.24,basalt],[.69,.19,rind],[.63,.17,vein],
-     [.51,.09,rind],[.44,.07,['#171729','#25223b']],[.28,.14,vein],[0,.26,['#ffe9a8','#ff9650','#ffc36d']]]){
-     const ring=[]
-     for(let i=0;i<18;i++){
-       const a=i*PI/9+phase,k=r*(.83+.17*rnd(i+15))*(r===.28&&i%3===0?1.42:1)
-       ring.push(point(k*cos(a),k*sin(a),h))
-     }
-     ring.push(ring[0])
-     if(prev)strip(prev,ring,inks)
-     prev=ring
+   const bands=[[1.08,-.064],[.966,.014,slate,slate],[.938,.016,gold,fire],[.836,-.012,teal,teal],
+      [.771,.033,teal,mint],[.665,.02,mint,teal],[.573,-.043,teal,['#20112e']],[.33,-.047,['#130c22'],open?grape:mint]]
+   for(const [r,d,edge,inner] of bands){
+     const row=cycle(20,(a,i)=>{
+       const k=r*(.928+.101*rnd(i+9))+(r===.665&&i%2?.065:0)
+       return p(k*cos(a),k*sin(a),d+.01*rnd(i))
+     })
+     if(prev)join(prev,row,edge,inner)
+     prev=row
+   }
+   fan(p(0,0,.042),prev,open?grape:fire,open?'#651584':'#fff2b0')
+ }
+ // Recess is cut into the wall itself. Keep every tip behind the z=57 lane boundary.
+ pocket((u,v,d)=>[-4.99-.92*u,1.391+.88*v-.098*u,56.766+d],true)
+ const main=(u,v,d)=>[-4.87-.992*u-.7*d,1.444+1.1*v,56.904-.164*u+.39*d]
+ crawler(main)
+ for(const a of [.51,-.16,-.99]){
+   const x=-4.99-.837*cos(a),y=1.391+.813*sin(a)-.1*cos(a)
+   B(x,y,56.836,.263,.117,.083,'#bf642a',0,0,-a,true)
+   B(x,y+.042,56.88,.239,.014,.013,'#ffcc65',0,0,-a,true)
+   fan([x-.026,y,56.906],ring(plane(x-.026,y,56.888),.043,.043,0,6),gold,'#fff0a4')
+ }
+ // A low induction socket. The same coupler is gripped by the kit across the aisle.
+ function coupler(p,r){
+   const f=(u,v,d)=>p(u*r,v*r,d*r)
+   bezel(f,1,.99,.3,0,candy,6,.31)
+   bezel(f,.707,.704,.09,.011,mint,6,.13)
+   for(const a of [0,PI,PI/2]){
+     const t=(u,v,d)=>f(u+.958*cos(a),v+.892*sin(a),d)
+     const pin=ring(t,.225,.221,.073,6)
+     join(ring(t,.225,.221,-.19,6),pin,gold,fire)
+     fan(t(0,0,.103),pin,fire,'#ffd769')
    }
  }
- pocket((u,v,h)=>V(-4.96+.91*u,1.39+.78*v+.24*u,56.60+h*1.46),.14)
- // Folded roof plates slope up into the bright split. Lowest edge y=2.64.
- const fault=[[-6.76,57.42],[-6.15,57.94],[-5.72,57.82],[-5.45,58.61],[-4.94,58.86],[-4.69,59.49],[-4.21,59.63]]
- let last
- for(const [mix,yRoof,inks] of [[-1,2.76,null],[-.28,2.64,basalt],[-.04,2.72,rind],[.06,2.75,vein],[.39,2.65,rind],[1,2.76,basalt]]){
-   const row=fault.map(([x,z],i)=>V(x,yRoof+.008*rnd(i),z+Math.abs(mix)*((mix<0?56.7:60)-z)))
-   if(last)strip(last,row,inks)
-   last=row
+ const sx=-4.439
+ const base=(u,v,d)=>[sx+u,d,56.842+v*.44]
+ for(const [y,r,h,k,inks] of [[.084,.325,.175,.29,iron],[.175,.29,.28,.24,gold],[.28,.24,.302,.22,iron]]){
+   join(ring(base,r,r,y,10),ring(base,k,k,h,10),inks,inks)
  }
- B(-4.0,2.71,58.55,.46,.18,3.06,'#14121d')
- for(let i=0;i<4;i++)B(-4.26,2.71,57.6+i*.6,.04,.08,.46,GLOW,0,0,0,true)
+ fan(base(0,0,.31),ring(base,.222,.222,.302,10),mint,'#edffea')
+ coupler((u,v,d)=>[sx-.861*u-.42*d,.625+v,56.915-.29*u+.8*d],.168)
+ for(const [y,r] of [[.362,.179],[.44,.279]])join(ring(base,r,r,y,16),ring(base,r+.014,r+.014,y+.006,16),mint,mint)
+ for(let i=0;i<9;i++)put('stone',sx+(.27+rnd(i)*.086)*(i%2?1:-1),.4+rnd(i+16)*.418,56.954,.023,.034,.023,i%3?'#bd88e6':'#7affdf',.28,i,.7,true)
+ // Overhead fault in folded layers. False bounce on the adjoining slate plates.
+ const fault=[[-6.8,57.42],[-6.15,57.94],[-5.72,57.82],[-5.45,58.61],[-4.94,58.86],[-4.69,59.49],[-4.21,59.63]]
+ let last,edge
+ for(const [mix,yRoof,inks] of [[-1,2.76,slate],[-.61,2.651,slate],[-.29,2.682,slate],[-.11,2.638,teal],[-.043,2.682,mint],[.036,2.716,['#eefff0','#58fff0']],[.135,2.665,teal],[.43,2.709,slate],[.7,2.635,slate],[1,2.76,slate]]){
+   const row=fault.map(([x,z],i)=>[x,yRoof+.04*rnd(i+mix),z+Math.abs(mix)*((mix<0?56.71:60.41)-z)])
+   if(last)join(last,row,edge,inks,false)
+   last=row;edge=inks
+ }
+ B(-4.0,2.71,58.55,.46,.18,3.06,'#231525')
+ for(let i=0;i<4;i++){
+   const z=57.6+i*.6
+   B(-4.24,2.71,z,.062,.143,.522,'#96522e')
+   B(-4.281,2.71,z,.028,.092,.449,'#ffa020',0,0,0,true)
+   B(-4.296,2.707,z,.008,.049,.397,'#fff082',0,0,0,true)
+ }
 
  // ===== North mass: rock cladding on the west face of the screen (x -4.1), beyond the SD/E run (z 59.25..61.25). It leans out
  // at the top so the cliff reads as one overhanging face with the mouth cut into its south end.
@@ -175,57 +272,271 @@ export default function build(){
  lean(-5.0,.85,64.5,.18,1.6,.95,ROCK[1],0,.2,-.18)
  lean(-4.95,.7,65.6,.16,1.3,.8,ROCK[3],0,-.1,.28)
 
- // ===== Floor of the passage: dark flag stones in the lane (lane itself unobstructed), warm light pools on top.
- pad([-6.95,57.05,3.0,2.95],Y0+.005,.012,'#2c2838')
+ // Chisel planes crossing the courses of masonry. Recesses leave the two mineral
+ // cuts, fixture mark and workshop tools clear. Angled end walls read on the return.
+ function crag(p,w,h,cols,rows,seed){
+   let previous
+   for(let j=0;j<=rows;j++){
+     const verts=[]
+     for(let i=0;i<=cols;i++){
+       const id=seed+j*(cols+1)+i
+       const u=i+(i&&i<cols?.67*(rnd(id)-.5):0)
+       const v=j+(j&&j<rows?.86*(rnd(id+7)-.5):0)
+       verts.push(p(w*u/cols,h*v/rows,.013+rnd(id+14)*.049))
+     }
+     if(previous)join(previous,verts,slate.slice(j%4),j%2?slate:slate.slice(2),false)
+     previous=verts
+   }
+ }
+ crag(plane(-5.903,.081,56.914),1.12,2.705,4,6,5)
+ crag(plane(-3.87,.081,56.911),.276,2.62,2,7,16)
+ crag(plane(-4.129,2.314,56.926),1.78,.398,6,2,69)
+ crag(plane(-4.93,.084,56.913),.983,.355,4,2,55)
+ crag(west(-4.538,.082,61.32),1.28,2.66,3,6,82)
+ crag(west(-4.561,1.64,60.074),.794,1.056,3,4,43)
+ crag((u,v,d)=>[-4.7-u,.086+v,61.337-d],2.305,2.615,5,5,5)
+ for(const [x,y,z,size] of [[-5.974,1.845,56.945,.25],[-6.15,.502,56.952,.21],[-4.98,1.276,61.258,.26],[-5.06,2.286,61.258,.2]]){
+   const q=z>60?west(x,y,z):plane(x,y,z)
+   for(let i=-1;i<=1;i++)shard(q,0,0,i*size*.54,size*(1.3-.55*Math.abs(i)),size*.215,0,i?grape:teal,i?candy:mint)
+   put('stone',x,y,z,.133,.071,.051,'#763c74')
+ }
+ // Long, staggered paving joints and a flush inspection cover. Keep the
+ // original three warm light pools slightly above the new top surface.
+ pad([-6.95,57.05,3.0,2.95],Y0+.005,.012,'#2c2035')
+ const tile=['#31223d','#4d3756','#3f2c4b','#352341','#503759']
+ for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+   const x=-7.64+i*.772,z=56.99+j*.761
+   const p=(u,v)=>[x+u,.099,z+v]
+   const a=.012+.12*rnd(i*31+j),b=.023+.09*rnd(i+j*13+70)
+   const row=[[a,.006],[.765-b,.006],[.765,b],[.765,.755-a],[.765-a,.755],[b,.755],[.007,.755-b],[.007,a]].map(([u,v])=>p(u,v))
+   const c=tile[(i+j*3)%tile.length]
+   fan(p(.375,.382),row,[c],tile[(i*3+j)%tile.length])
+   quad(row[0],row[1],p(.762-b,.012),p(a,.012),'#6f4e68',c)
+ }
+ for(const z of [57.075,59.195])B(-4.671,.101,z,5.84,.002,.026,'#bb7142',0,0,0,true)
+ B(-4.531,.101,58.123,.487,.003,.368,'#d29758')
+ B(-4.531,.103,58.123,.439,.002,.321,'#352542')
+ for(const x of [-4.701,-4.361])for(const z of [58.01,58.236])B(x,.104,z,.021,.002,.021,'#ffe8a1',0,0,0,true)
  for(const [x,z,r] of [[-7.5,58.3,1.45],[-5.6,58.3,1.2],[-2.6,58.8,1.25]]){
    const glow=new T.Mesh(disc,pool())
-   glow.rotation.x=-PI/2;glow.position.copy(V(x,Y0+.025,z));glow.scale.setScalar(r)
+   glow.rotation.x=-PI/2;glow.position.copy(V(x,Y0+.027,z));glow.scale.setScalar(r)
    groups.cave0.add(glow)
  }
+ // Neck, spun shade, copper rim and cut-glass drop, eight sides each.
+ function lantern(x,y,z,top){
+   const p=(u,v,d)=>[x+u,y+d,z+v]
+   const section=(r,h)=>ring(p,r,r,h,8)
+   let prev=section(.031,top-y)
+   for(const [r,h,c] of [[.031,.133,gold],[.079,.098,iron],[.079,.069,gold],[.164,.002,iron],[.164,-.014,gold],[.058,.009,fire],[.054,-.056,['#fffcb3']],[.022,-.105,fire]]){
+     const here=section(r,h)
+     join(prev,here,c,c)
+     prev=here
+   }
+   fan(p(0,0,-.117),prev,fire,'#fff1ba')
+ }
+ lantern(-5.981,2.304,56.808,2.665)
+ lantern(-4.897,2.265,59.462,2.646)
+ lantern(-2.581,2.273,57.448,2.717)
+ function hose(points){
+   for(let i=1;i<points.length;i++){
+     const a=points[i-1],b=points[i]
+     const line=(t)=>a.map((v,j)=>v+t*(b[j]-v))
+     const span=(t,u,r,c)=>{
+       const v=V(...line(u)).sub(V(...line(t))),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize())
+       B(...line((t+u)/2),r,v.length(),r,c,q)
+     }
+     span(-.025,1.025,.048,'#241934')
+     span(.155,.265,.067,'#ff7825')
+   }
+ }
+ hose([[-6.49,2.695,60.07],[-5.71,2.494,60.135],[-5.18,2.456,60.06],[-4.897,2.58,59.462],[-4.61,2.67,59.377],[-4.21,2.68,59.22]])
+ hose([[-6.19,2.724,57.443],[-5.487,2.673,57.585],[-4.749,2.695,57.348],[-4.001,2.686,57.235],[-3.646,2.665,57.34],[-3.256,2.497,57.346],[-2.564,2.414,57.442]])
+ const junction=(u,v,d)=>[-5.32-d,2.687+.246*v-d*.175,57.62-u]
+ bezel(junction,.264,.209,.049,.049,gold,6,.082)
+ fan(junction(0,0,.027),ring(junction,.227,.175,.023,6),iron,'#733459')
+ fan(junction(0,0,.066),cycle(12,(a,i)=>junction((i%2?.069:.14)*cos(a),(i%2?.069:.14)*sin(a),.04)),fire,'#fff9ae')
+ crawler(west(-5.493,2.556,60.107),.177,-.197)
+ eyes(west(-5.252,2.424,61.191),.49)
+ // Brass-slotted amber tool wall with a fork wrench, jointed pliers, pin hammer,
+ // a jeweller's ring gauge and a clamp. Inset shadows sit just behind each tool.
+ B(-2.8,1.72,57.02,2.3,1.2,.06,'#211526')
+ B(-2.8,1.72,57.061,2.208,1.121,.04,'#d47833',0,0,0,true)
+ quad([-3.887,1.182,57.083],[-1.71,1.182,57.083],[-1.71,2.257,57.083],[-3.887,2.257,57.083],'#ab4931','#ffc35d')
+ for(let i=0;i<19;i++)for(let j=0;j<9;j++){
+   const p=plane(-3.791+i*.11,1.233+j*.119,57.085)
+   tri(p(-.009,.008),p(.009,.008),p(0,-.01),'#71352a')
+ }
+ const tool=(x,y,w,h,c,rz=0)=>{
+   B(x-.01,y-.021,57.09,w+.012,h+.01,.009,'#733027',0,0,rz,true)
+   B(x,y,57.132,w,h,.062,c,0,0,rz)
+ }
+ const steel='#a99bb3'
+ tool(-2.036,1.681,.068,.632,steel)
+ for(const s of [-1,1]){
+   tool(-2.036+s*.053,1.948,.1,.093,steel,-s*.71)
+   tool(-2.036+s*.096,2.027,.062,.163,steel)
+   tool(-2.49+s*.072,1.574,.056,.437,'#df3520',s*.22)
+   tool(-2.49+s*.044,1.943,.047,.262,'#5c5067',-s*.23)
+   tool(-3.474+s*.079,1.827,.063,.316,'#20162f',s*.184)
+   tool(-3.474+s*.117,1.587,.074,.193,'#ffb322',-s*.29)
+ }
+ tool(-2.49,1.811,.113,.116,steel,.77)
+ tool(-2.964,1.714,.058,.636,'#3d2032',.104)
+ tool(-2.999,2.036,.308,.096,steel,.104)
+ tool(-3.474,1.516,.056,.203,'#fe8423')
+ bezel(plane(-3.475,2.109,57.175),.11,.11,.033,0,iron)
+ // The old working surface, now fitted out on both long edges.
+ B(-2.55,.84,57.4,2.0,.08,.62,'#eba660')
+ B(-2.55,.879,57.405,1.924,.008,.548,'#613950')
+ for(const x of [-3.45,-1.65])for(const z of [57.18,57.62]){
+   B(x,.446,z,.082,.731,.082,'#30213c')
+   B(x,.114,z,.132,.064,.124,'#171229')
+   B(x,.721,z,.108,.074,.105,'#c16b2d')
+ }
+ for(let r=0;r<2;r++){
+   const y=.26+r*.258
+   B(-2.55,y,57.4,1.89,.059,.56,'#402947')
+   B(-2.55,y+.119,57.412,1.7,.18,.24,'#18102a')
+   for(let j=0;j<7;j++){
+     const x=-3.236+j*.229
+     B(x,y+.114,57.587,.178,.167,.183,(r?['#bc4ed7','#5ccdcc','#e5a937']:['#f86a22','#b72d35'])[j%(r?3:2)])
+     B(x,y+.131,57.687,.092,.055,.019,'#291b36')
+   }
+ }
+ // Alloy anvil and a hot blank under the punch.
+ B(-2.102,.962,57.421,.376,.153,.269,'#3c3453')
+ B(-2.102,1.064,57.421,.205,.102,.211,steel)
+ B(-2.102,1.134,57.421,.413,.071,.224,'#34263e')
+ put('stone',-2.102,1.185,57.421,.117,.047,.078,EMB,.04,.2,.11,true)
+ // An articulated porcelain service hand under repair in a cobalt vise.
+ B(-3.217,.928,57.47,.393,.089,.324,'#242056')
+ B(-3.217,1.048,57.47,.247,.184,.215,'#554387')
+ for(const z of [57.364,57.57])B(-3.217,1.143,z,.281,.119,.056,steel)
+ B(-3.008,1.175,57.474,.403,.122,.161,'#773b27',0,0,.251)
+ B(-2.772,1.245,57.476,.205,.176,.241,'#f04925',0,0,.358)
+ for(let j=0;j<4;j++){
+   const z=57.387+.061*j,h=.032*Math.sin(j)
+   B(-2.641,1.307+h,z,.128,.055,.053,'#fff2c0',0,0,.69)
+   B(-2.587,1.358+h,z,.043,.044,.052,'#df832a')
+   B(-2.539,1.406+h,z,.109,.048,.047,'#fff1dd',0,0,.85)
+   B(-2.496,1.452+h,z,.041,.049,.044,'#7fffd6',0,0,.849,true)
+ }
+ B(-2.711,1.353,57.612,.066,.153,.071,'#f8dba2',0,0,-.34)
+ B(-2.855,1.23,57.571,.103,.108,.028,'#ffb617',0,0,.234)
+ for(let i=0;i<8;i++)put('stone',-2.096+.286*(rnd(i)-.5),1.24+.354*rnd(i+2),57.492+sin(i)*.078,.016,.024,.012,i%3?AMB:HOT,i,.23,.32,true)
 
- // ===== Work lights (the reference's black barn lamps): one on the south jamb, one hanging at the north edge, one inside.
- const lamp=(x,y,z,face)=>{                // face: +1 faces north, -1 south, 0 hangs straight down
-   put('post',x,y+.03,z,.16,.16,.16,'#0c0c14',0,0,0)                         // shade
-   put('dome',x,y,z,.19,.1,.19,'#0c0c14',PI,0,0)                             // flared cap, opening down
-   put('seed',x,y-.07,z,.065,.07,.065,HOT,0,0,0,true)                        // bulb
+ // SD/E keeps its geode stock, bin footprint, and native four-pebble mark.
+ // Clip the new drawer bank to the skin, and use the free end for the demo.
+ const bronze='#df8431'
+ B(-5.209,.554,60.25,.023,.938,1.996,'#241830')
+ B(-4.905,.551,59.246,.599,.934,.017,'#382450')
+ B(-5.222,1.018,60.25,.052,.079,2.01,'#ffe5ae')
+ B(-4.901,1.02,59.242,.608,.078,.023,'#fbd995')
+ B(-4.901,1.081,60.799,.565,.024,.895,'#57815b')
+ for(let j=0;j<4;j++){
+   const z=59.542+j*.472
+   for(const y of [.321,.703]){
+     B(-5.228,y,z,.021,.345,.438,'#874021')
+     B(-5.242,y+.017,z,.021,.297,.42,j%2?'#f59825':'#feaf37')
+     B(-5.256,y+.093,z,.015,.078,.225,'#52243a')
+     B(-5.272,y+.108,z,.039,.033,.224,'#ffce65',0,0,0,true)
+   }
+   B(-5.235,.921,z,.042,.019,.328,'#87516b')
  }
- // Mount both fixtures clear of the opening.
- B(-6.1,2.34,56.64,.05,.05,.34,'#0c0c14');lamp(-6.1,2.28,56.78)
- lamp(-6.2,2.77,59.7)
-
- // ===== The glimpse: a workshop corner at the south wall just inside the screen line (x -3.65..-1.45, z 57.0..57.7; shifted 0.45 m west to clear the art3 Amber Forge).
- // Tool board (dark tools on a lit amber back panel), bench, anvil, vise, a hot work-piece and drifting sparks.
- B(-2.8,1.72,57.05,2.2,1.1,.05,'#d9964f',0,0,0,true)                         // lit backing
- B(-2.8,1.72,57.02,2.3,1.2,.03,'#14121d')                                     // frame
- const tool=(x,y,w,h,c='#1d1a2a',rz=0)=>B(x,y,57.1,w,h,.04,c,0,0,rz)
- tool(-3.55,1.8,.06,.62);tool(-3.55,2.17,.2,.16)                                 // spanner shaft and jaw
- tool(-3.25,1.7,.07,.55,'#1d1a2a',.15);tool(-3.25,2.0,.3,.14)                    // hammer
- put('saw',-2.85,1.5,57.1,.55,.4,.04,'#1d1a2a')                                // hand saw
- tool(-2.45,1.75,.05,.6,'#1d1a2a',-.12);tool(-2.35,2.12,.18,.1)                 // pliers pair
- put('post',-2.07,1.85,57.1,.18,.04,.18,'#1d1a2a',PI/2,0,0)                   // gear ring
- put('post',-2.07,1.85,57.1,.09,.045,.09,'#d9964f',PI/2,0,0,true)
- // bench
- B(-2.55,.84,57.4,2.0,.08,.62,'#6a4f48')
- for(const x of [-3.45,-1.65])for(const z of [57.18,57.62])B(x,.42,z,.08,.84,.08,'#2a2433')
- B(-2.55,.28,57.4,1.9,.05,.56,'#3a2f3c')                                         // under shelf
- // anvil: base block, waist, wedge top
- B(-2.95,.97,57.4,.34,.18,.24,'#3a3a48');B(-2.95,1.1,57.4,.2,.1,.2,'#4a4a5a');put('tri',-2.95,1.15,57.4,.5,.12,.2,'#5a5a6c',0,0,0)
- put('round',-2.95,1.3,57.4,.09,.05,.07,EMB,0,0,0,true)                         // the glowing work-piece
- // vise and a tiny half-built mech hand on the bench
- B(-2,.97,57.5,.2,.18,.24,'#2f4a6a');B(-2,1.08,57.5,.06,.12,.3,'#8c96a1')
- B(-2.4,.95,57.34,.14,.12,.1,'#c3cad2');B(-2.35,1.04,57.34,.05,.14,.05,'#c3cad2',0,0,.4)
- // work lamp over the bench
- B(-2.55,2.55,57.4,.03,.32,.03,'#0c0c14');lamp(-2.55,2.36,57.4)
- // sparks: a spray of tiny lit chips arcing off the anvil
- for(let i=0;i<12;i++){
-   const a=i*.62, r=.12+.09*i
-   put('box',-2.95+cos(a)*r*.7+rnd(i)*.1,1.38+rnd(i+3)*.7,57.48+sin(a*1.7)*.12+rnd(i+9)*.1,.03+.012*(i%3),.03,.03+.01*(i%2),i%3?AMB:HOT,rnd(i)*3,rnd(i+5)*3,rnd(i+8)*3,true)
+ for(const z of [59.298,61.202]){
+   B(-5.231,.528,z,.039,.896,.088,'#493466')
+   B(-5.231,1.019,z,.074,.11,.096,bronze)
+   B(-5.228,.151,z,.089,.131,.126,'#211628')
+   for(const y of [.21,.828,1.027])fan([-5.296,y,z],ring(west(-5.278,y,z),.026,.026,0,6),gold,'#fad664')
  }
- // chips of rock under the roof at the inside edge and a few stalactite fins beyond the bench (above 2.45 only over the lane)
- for(let i=0;i<7;i++){
-   const x=-4.4+i*.5, z=56.4+rnd(i)*.9, len=z<56.75?.75:.34
-   put('spire',x,2.8-len/2,z,.13+rnd(i+2)*.08,len,.13+rnd(i+4)*.08,rock(i+90),PI,0,0)
+ for(const y of [.29,.846])B(-4.905,y,59.212,.442,.049,.048,bronze)
+ // Thin, shared label atlas for the enamel plate and the two kit headers.
+ const labels=document.createElement('canvas');labels.width=512;labels.height=192
+ const pen=labels.getContext('2d')
+ pen.textAlign='center';pen.textBaseline='middle'
+ function letters(t,x,y,size,max,c){
+   pen.save();pen.translate(x,y);pen.transform(1,0,-.198,1,0,0)
+   pen.font='900 '+size+'px sans-serif'
+   pen.lineWidth=8;pen.strokeStyle='#270f29';pen.strokeText(t,0,3,max)
+   pen.fillStyle=c;pen.fillText(t,0,0,max);pen.restore()
  }
+ letters('UNDERSTONE',256,54,88,475,'#fff0bf')
+ letters('BOLT',105,142,80,187,'#ffd336')
+ letters('CREW',345,142,80,266,'#ffefaf')
+ const texture=new T.CanvasTexture(labels);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4
+ const type=new T.MeshBasicMaterial({map:texture,alphaTest:.32})
+ function label(x,y,z,w,h,first){
+   const geo=new T.PlaneGeometry(w,h),uv=geo.attributes.uv
+   for(let i=0;i<4;i++)uv.setY(i,(first?.45:0)+uv.getY(i)*(first?.55:.45))
+   const decal=new T.Mesh(geo,type)
+   decal.position.copy(V(x,y,z));decal.rotation.y=-PI/2;groups.cave0.add(decal)
+ }
+ // Maker's medallion stays visible over the chamfered plaque.
+ const med=west(-4.936,1.99,60.25)
+ bezel(med,.286,.286,.026,.014,gold,12,.048)
+ B(-4.964,1.737,60.25,.163,.097,.116,'#643342')
+ const maker=west(-5.122,1.739,60.25)
+ const cut=(w,h,d)=>[[w,h-.071],[w-.089,h],[-w+.089,h],[-w,h-.071],[-w,-h+.071],[-w+.089,-h],[w-.089,-h],[w,-h+.071]].map(([u,v])=>maker(u,v,d))
+ const edgePlate=cut(.693,.103,.013),centerPlate=cut(.665,.089,.016)
+ join(cut(.693,.103,-.119),edgePlate,iron,gold)
+ join(edgePlate,centerPlate,gold,fire)
+ fan(maker(0,0,.018),centerPlate,['#47122d','#95293d'],'#611825')
+ label(-5.148,1.737,60.25,1.184,.177,true)
+ for(const side of [-1,1])fan(maker(.619*side,0,.044),ring(west(-5.147,1.739,60.25-.619*side),.022,.022,0,6),gold,'#ffe69a')
+ // Windowed clip fronts with grippers, pins and a sample geode in each tray.
+ for(let k=0;k<2;k++){
+   const z=59.5625+k*.515,c=k?'#404ab1':'#189077'
+   B(-5.208,1.345,z,.028,.517,.49,c,0,0,0,true)
+   B(-4.981,1.608,z,.461,.018,.488,c)
+   B(-4.981,1.351,z-.244,.461,.498,.014,c)
+   B(-5.224,1.282,z,.014,.283,.422,'#201534')
+   B(-5.225,1.514,z,.015,.115,.454,'#261d45')
+   label(-5.242,1.516,z,.448,.101,false)
+   for(const s of [-1,1]){
+     const zz=z+s*.139
+     B(-5.248,1.291,zz,.034,.171,.044,'#ffc737',s*.503,0,0,true)
+     B(-5.242,1.346,zz-s*.067,.027,.124,.044,'#df7b20',-s*1.01,0,0,true)
+     B(-5.264,1.314,zz,.021,.044,.043,'#efe1ac')
+     B(-5.251,1.216,zz-s*.043,.033,.041,.089,'#ff7528')
+   }
+   shard(west(-5.258,1.271,z),0,-.092,.034,.112,.066,0,k?grape:teal,k?candy:mint)
+ }
+ // Twin Claws. The open knuckles and hex centre read through from the aisle.
+ const clawZ=60.598
+ for(const s of [-1,1]){
+   const z=clawZ+s*.173
+   B(-5.022,1.123,z,.215,.061,.118,'#151628')
+   B(-5.022,1.184,z,.137,.094,.092,'#3749ab')
+   B(-5.028,1.291,z+s*.011,.071,.212,.066,'#ffc122',s*.263,0,0,true)
+   B(-5.039,1.448,z-s*.021,.067,.214,.063,'#ffbc1f',-s*.671,0,0,true)
+   B(-5.12,1.449,z-s*.071,.112,.168,.036,'#302034',s*.184)
+   for(const [h,d] of [[1.199,.154],[1.384,.208],[1.515,.083]]){
+     const j=west(-5.084,h,clawZ+s*d)
+     bezel(j,.041,.041,.018,.03,iron,6)
+     fan(j(0,0,.036),ring(j,.022,.022,.028,6),gold,HOT)
+   }
+ }
+ coupler(west(-5.189,1.351,clawZ),.098)
+ // Sulkstone, compactly posed with lichen, a tool belt and a winding key.
+ const rockZ=61.064
+ for(const s of [-1,1]){
+   put('stone',-5.038,1.154,rockZ+s*.078,.108,.093,.072,'#58445a',.1,.2,.04)
+   put('stone',-5.057,1.279,rockZ+s*.138,.079,.097,.051,'#735969',.3,.21,.2)
+ }
+ put('stone',-4.981,1.359,rockZ,.174,.205,.173,'#86757b',.18,.213,.1)
+ put('stone',-5.117,1.318,rockZ,.082,.074,.141,'#735762',.21,-.151,.2)
+ for(const side of [-1,1]){
+   B(-5.141,1.41,rockZ+side*.058,.024,.039,.092,'#200d23',side*.28)
+   B(-5.157,1.409,rockZ+side*.058,.016,.022,.056,'#ffd966',side*.28,0,0,true)
+   B(-5.168,1.409,rockZ+side*.043,.011,.02,.012,'#18152a')
+ }
+ for(let i=0;i<8;i++)put('stone',-5.075+rnd(i)*.089,1.505+.032*rnd(i+1),rockZ+.044*(rnd(i+8)*2-1),.034,.023,.038,i%2?'#97b32a':'#e5bc3b',0,i,.32)
+ B(-5.113,1.234,rockZ,.082,.061,.274,'#af291a')
+ B(-5.162,1.234,rockZ,.033,.049,.07,bronze)
+ B(-5.173,1.21,60.88,.036,.238,.033,bronze)
+ bezel(west(-5.192,1.34,60.88),.068,.068,.026,0,gold,8,.038)
+ // Small sorted parts on the end ledge.
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(-4.749+i*.041,1.105,60.632+j*.049,.032,.021,.037,j?bronze:'#ae4edd')
 
  // ===== The bend: a rock fin at the east end of the passage. It stands inside S5 (x -1.46..-0.84), shuts only the
  // north end of the line of sight, and leaves z 57.0..58.5 open beside it, so the glow reads as light spilling round a corner.
@@ -236,11 +547,15 @@ export default function build(){
    yf+=t
  })
 
- // Keep the second cut inside the former amber facing.
- pocket((u,v,h)=>{
-   const d=FT/2+.003+h*.084
-   return V(FX+cos(th)*u*.78-sin(th)*d,1.42+v*1.22,FZ+sin(th)*u*.78+cos(th)*d)
- },.53)
+ // Two new hatchlings at the bend. The footprint remains inside the old fin.
+ const fin=(u,v,d)=>{
+   const depth=FT/2+.068+d
+   return [FX+cos(th)*u*.716-sin(th)*depth,1.42+v*1.134,FZ+sin(th)*u*.716+cos(th)*depth]
+ }
+ pocket(fin,false)
+ const hatch=(h,z)=>(u,v,d)=>[-1.621-.405*u-d,h+v,z-u]
+ crawler(hatch(1.916,59.448),.204,.19)
+ crawler(hatch(.831,59.467),.28,-.18)
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))

@@ -56,24 +56,6 @@ function canvasMat(key,cw,ch,draw){
  }
  return mats.get(key)
 }
-// a rounded lobed star (the Scribblepop shape): a centre disc and five lobes, flat, y is the bottom
-function star(f,x,yb,z,Rr,t,col,rot=0,lit=false){
- f.C(x,yb,z,Rr*.5,t,col,lit)
- for(let k=0;k<5;k++){
-  const a=rot+k*PI*2/5, q=new T.Quaternion().setFromEuler(new T.Euler(0,PI/2+a,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(PI/2,0,0)))
-  f.K('tri',x+Rr*.46*cos(a),yb+t/2,z+Rr*.46*sin(a),Rr*.8,Rr*.92,t,col,q,0,0,lit)
-  f.C(x+Rr*.82*cos(a),yb,z+Rr*.82*sin(a),Rr*.17,t,col,lit)
- }
-}
-// a sharp five-point star made of five flat prisms
-function sharpStar(f,x,yb,z,Rr,t,col,lit=false){
- f.C(x,yb,z,Rr*.4,t,col,lit)
- for(let k=0;k<5;k++){
-  const a=k*PI*2/5, q=new T.Quaternion().setFromEuler(new T.Euler(0,PI/2+a,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(PI/2,0,0)))
-  f.K('tri',x+Rr*.5*cos(a),yb+t/2,z+Rr*.5*sin(a),Rr*.5,Rr,t,col,q,0,0,lit)
- }
-}
-
 // ---- Image pass #45 (B2 Wavy Stars, B3 Paintpuddle): extruded slabs for the stencil rings, case, gel pods and tray -------------
 // Materials are shared by colour. A slab is an extruded 2D outline given in frame-local (lx, lz); yb is its bottom, h its height, bv a rounded bevel.
 const smat=new Map()
@@ -116,12 +98,12 @@ function texture(url){
  return textures.get(url)
 }
 // wavy five-lobed outline: tip radius R, valley 0.56 R (lobe at angle rot, theta from +lx toward +lz), minus a constant radial wall w for the inner edge
-const wavy=(cx,cz,R,rot=0,w=0,n=60)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(.78+.22*cos(5*(th-rot)))-w;return [cx+r*cos(th),cz+r*sin(th)]})
+const wavy=(cx,cz,R,rot=0,w=0,n=40)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(.78+.22*cos(5*(th-rot)))-w;return [cx+r*cos(th),cz+r*sin(th)]})
 // a puffy blob for the case: lobe at +v, amplitude a
-const lobed=(cx,cz,R,a,rot=0,n=60)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(1-a+a*cos(5*(th-rot)));return [cx+r*cos(th),cz+r*sin(th)]})
+const lobed=(cx,cz,R,a,rot=0,n=35)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(1-a+a*cos(5*(th-rot)));return [cx+r*cos(th),cz+r*sin(th)]})
 // a bean (kidney) outline along an arc about (cx, cz): radius ra, angles a0..a1, half width hw, fat toward the start
 function bean(cx,cz,ra,a0,a1,hw,grow=0,pad=0){
- const n=12,hwf=t=>(hw+grow)*(.82+.36*(1-t))*Math.pow(Math.sin(PI*t),.38), A=t=>a0-pad+(a1-a0+2*pad)*t, pts=[]
+ const n=8,hwf=t=>(hw+grow)*(.82+.36*(1-t))*Math.pow(Math.sin(PI*t),.38), A=t=>a0-pad+(a1-a0+2*pad)*t, pts=[]
  const at=(t,r)=>[cx+r*cos(A(t)),cz+r*sin(A(t))]
  pts.push(at(0,ra));for(let i=1;i<n;i++)pts.push(at(i/n,ra+hwf(i/n)));pts.push(at(1,ra));for(let i=n-1;i>0;i--)pts.push(at(i/n,ra-hwf(i/n)))
  return pts
@@ -148,14 +130,12 @@ function ppWall(g,w,h){
 const BEAN={ra:.18,a0:-.58,a1:.58,hw:.058}                       // arc radius, sweep (radians either side of its spoke), half width
 const beanAt=(cx,cz,spoke,grow=0,pad=0)=>bean(cx,cz,BEAN.ra,spoke+BEAN.a0,spoke+BEAN.a1,BEAN.hw,grow,pad)
 function paintpuddle(base){
- // base = frame at the counter's front centre (local lx runs south into the counter, lz east); counter top at y .8
+ // South-facing sample frame. Local +x is up the wedge and +z is west.
  const f=base, TOP=.82
- f.plane('pp-wall',1050,750,ppWall,.84,1.58,-.62,2.1,1.5)
- decal(f,ppLogo,512/264,.815,1.8,-.62,1.62)
  // ---- #317 / B3: cream five-seat pinwheel tray: four clipped gel pods and one empty seat, on a wedge so the cart eye sees into it ----
- const tx=.46, tz=-1.22, CREAM='#f1e6d0', WELL='#d6c8a8', clip='#f4fbfb', WH=.155, WL=.68
+ const tx=.46, tz=1.22, CREAM='#f1e6d0', WELL='#d6c8a8', clip='#f4fbfb', WH=.375, WL=.68
  f.K('saw',tx,TOP,tz,WL,WH,.7,'#e0d2b4',0,0,0,false)
- const spoke0=PI*1.25                                           // seat 0 (the empty one) points front-right (west), as in the proof
+ const spoke0=PI*1.25                                           // seat 0 (the empty one) points front-right (east), as in the proof
  const pods=[null,'#ff7a1c','#2547c6','#f2d21c','#f0338c']
  lean(f,tx-WL/2,TOP,tz,Math.atan(WH/WL),()=>{
   slab(f,lobed(tx,tz,.345,.06,PI*.4),TOP,.045,CREAM,{bv:.014})
@@ -168,14 +148,14 @@ function paintpuddle(base){
    }else{
     slab(f,beanAt(tx,tz,sp,.012,.04),TOP+.055,.012,'#f8f1e2',{bv:.004,holes:[beanAt(tx,tz,sp,.002,.02)]})   // raised lip round the empty socket
    }
-   for(const [da,dr] of [[-.4,1],[.4,1],[0,-1]]){const a=sp+da, r=BEAN.ra+dr*(BEAN.hw+.002);slab(f,rectAt(tx+r*cos(a),tz+r*sin(a),.03,.016,a+PI/2),TOP+(col?.07:.06),.03,clip,{bv:.004})}   // clear snap clips
+   for(const [da,dr] of [[-.4,1],[.4,1],[0,-1]]){const a=sp+da, r=BEAN.ra+dr*(BEAN.hw+.002);slab(f,rectAt(tx+r*cos(a),tz+r*sin(a),.03,.016,a+PI/2),TOP+(col?.07:.06),.03,clip)}   // clear snap clips
   })
  })
  // ---- the roller: a teal loop grip, ribbed drum and a refill bay holding the same teal bean ----
- const dm=[.26,-.64], hd=[.8,.6]                                   // drum centre on the counter and the handle heading, in counter-local (lx, lz)
+ const dm=[.27,.63], hd=[.98,-.20]                                   // drum centre on the counter and the handle heading, in counter-local (lx, lz)
  const [rx,rz]=f.P(dm[0],dm[1])                                       // roller frame: its +lx runs along the handle, +lz across the drum
  const [hx,hz]=f.P(dm[0]+hd[0],dm[1]+hd[1])
- const r=frame(rx,f.y0+TOP,rz,Math.atan2(hz-rz,hx-rx),.85,f.grp)
+ const r=frame(rx,f.y0+TOP*f.s,rz,Math.atan2(hz-rz,hx-rx),.77*f.s,f.grp)
  const TEAL='#17b8aa', TEAL2='#0f8e84', DRUM='#1ec9b9'
  r.K('post',0,.066,0,.058,.27,.058,TEAL2,PI/2,0,0,false)
  for(let k=-6;k<=6;k++) r.K('post',0,.066,k*.0205,.066,.0095,.066,DRUM,PI/2,0,0,false)       // grooved drum
@@ -190,15 +170,14 @@ function paintpuddle(base){
  slab(r,bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw,.012,.04),.159,.016,'#e6f6f4',{bv:.004,holes:[bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw,.002,.02)]})
  for(const [da,dr] of [[-.42,1],[.42,1],[-.42,-1],[.42,-1]]){const a=da, rr=BEAN.ra+dr*(BEAN.hw+.002);r.K('box',bx+rr*cos(a),.19,rr*sin(a),.03,.026,.016,clip,0,a+PI/2,0,false)}
  slab(r,[[.39,-.09],[.55,-.05],[.55,.05],[.39,.09]],.06,.06,TEAL,{bv:.018})                // neck
- r.path(Array.from({length:25},(_,i)=>{const a=i/24*TAU;return [.7+.16*cos(a),.04,.095*sin(a)]}),.032,TEAL,false,true)   // loop grip
+ r.path(Array.from({length:17},(_,i)=>{const a=i/16*TAU;return [.7+.16*cos(a),.04,.095*sin(a)]}),.032,TEAL)   // loop grip
  // paint trail: ten touching ridged strands swept out of the drum toward the front of the counter
- const tr=[[.21,-.675],[.15,-.72],[.10,-.80],[.078,-.91],[.078,-.98]]
+ const tr=[[.25,.63],[.18,.65],[.14,.72],[.12,.81],[.12,.94]]
  for(let j=0;j<10;j++){
   const o=(j-4.5)*.0225, pts=tr.map(([x,z],i)=>{const k=tr[Math.min(i+1,tr.length-1)],q=tr[Math.max(i-1,0)],dx=k[0]-q[0],dz=k[1]-q[1],l=Math.hypot(dx,dz);return [x-dz/l*o,TOP+.012,z+dx/l*o]})
-  f.path(pts,.0115,'#1fcfbe',false,true)
+  f.path(pts,.0115,j%2?'#22dcc9':'#149f9c')
  }
- // a cream name tile on the counter front
- f.sign('Puddle Pods',-.02,.46,-.62,1.2,.2,PP.ink,'#ffd24a')
+
 }
 
 // ================================================================================================================
@@ -211,10 +190,9 @@ function paintpuddle(base){
 const NEST={pink:[.27,.045],orange:[.184,.029],yellow:[.125,.0195]}
 function ring(f,cx,cz,[R,w],yb,t,col,rot,lit=true){slab(f,wavy(cx,cz,R,rot),yb,t,col,{bv:.009,lit,holes:[wavy(cx,cz,R,rot,w)]})}
 function scribblepop(f){
- const TOP=.82, cx=.46, cz=.8
- f.B(.88,1.55,1.05,.04,1.5,1.2,'#1f0f45')                                     // dark panel behind the kit
+ const TOP=.82, cx=.46, cz=0
  // open case on a wedge: floor and a raised rim, both the same puffy five-lobed outline, then the nested stencils
- const WH=.19, WL=.64, RISE=WH+.03
+ const WH=.42, WL=.64
  f.K('saw',cx,TOP,cz,WL,WH,.66,'#2a1260',0,0,0,false)
  lean(f,cx-WL/2,TOP,cz,Math.atan(WH/WL),()=>{
   slab(f,lobed(cx,cz,.31,.1,0),TOP,.03,'#3a1472',{bv:.006})
@@ -224,45 +202,365 @@ function scribblepop(f){
   ring(f,cx,cz,NEST.pink,TOP+.03,.042,'#f12c91',0)
   ring(f,cx,cz,NEST.yellow,TOP+.03,.042,'#ffd91a',0)
  })
- // hinge at the back of the case, lid standing on it
- for(const dz of [-.12,.12]){f.B(cx+.31,TOP+RISE-.02,cz+dz,.06,.05,.07,'#5a2aa0');f.C(cx+.325,TOP+RISE-.025,cz+dz,.012,.1,'#c9ced6')}
- // lid: an upright puffy plate, rim ring, the logo decal and the holographic disc
- const lf=cx+.3, LB=blob0(.3,.07), vmin=Math.min(...LB.map(p=>p[1])), yb=TOP+RISE-vmin
- plate(f,lf,yb,cz,LB,.03,'#3a1472',{bv:.006})
- plate(f,lf-.02,yb,cz,LB,.02,'#8a4be0',{bv:.008,holes:[blob0(.272,.07)]})
- decal(f,wsLogo,256/164,lf-.0225,yb+.07,cz,.42)
- for(const [r,c] of [[.075,'#9fd8ff'],[.06,'#f7a8ff'],[.045,'#fff59a'],[.03,'#a8ffd0']]) f.D(lf-.021-(.075-r)*.02,yb-.15,cz,r,.006,c,true)
- for(const [dz,dy,c] of [[-.2,-.04,'#ff4fa3'],[.19,-.1,'#3de0c8'],[.14,.2,'#ffd91a'],[-.17,.19,'#ff7a1c']]) f.S(lf-.03,yb+dy,cz+dz,.015,c,true)
+ // Side hinge. Both halves open towards the guest, like the B2 clamshell.
+ const [hx,hz]=f.P(.38,.62), lid=frame(hx,f.y0,hz,PI*.36,f.s,f.grp)
+ for(const dx of [-.12,.12])f.B(.4+dx,TOP+.23+dx*.65,.318,.09,.055,.105,'#b595de',false,.57)
+ const lf=0, LB=blob0(.3,.07), yb=TOP+.303
+ plate(lid,lf,yb,0,LB,.03,'#3a1472',{bv:.006})
+ plate(lid,lf-.02,yb,0,LB,.02,'#8a4be0',{bv:.008,holes:[blob0(.272,.07)]})
+ decal(lid,wsLogo,256/164,lf-.0225,yb+.07,0,.435)
+ for(const [r,c] of [[.075,'#9fd8ff'],[.06,'#f7a8ff'],[.045,'#fff59a'],[.03,'#a8ffd0']])lid.D(-.021-(.075-r)*.03,yb-.15,0,r,.006,c,true)
+ for(const [dz,dy,c] of [[-.2,-.04,'#ff4fa3'],[.19,-.1,'#3de0c8'],[.14,.2,'#ffd91a'],[-.17,.19,'#ff7a1c']])lid.D(-.028,yb+dy,dz,.015,.005,c,true)
  // paper with the orange stencil lifted out and the trace of its inner edge below it
- const px=.44, pz=1.37, pr=.05
+ const px=.44, pz=-.59, pr=.05
  f.K('box',px,TOP+.003,pz,.79,.006,.47,'#b9a07a',0,pr,0,false)
  f.K('box',px,TOP+.007,pz,.76,.006,.44,'#fffaf0',0,pr,0,false)
  const rot=(x,z)=>{const dx=x-px,dz=z-pz;return [px+dx*cos(pr)-dz*sin(pr),pz+dx*sin(pr)+dz*cos(pr)]}
  const [ox,oz]=rot(px+.19,pz+.0), [tx,tz]=rot(px-.2,pz)
  ring(f,ox,oz,NEST.orange,TOP+.011,.042,'#ff7a1c',pr)
- const tr=wavy(tx,tz,NEST.orange[0],pr,NEST.orange[1],60)                 // exactly the orange stencil's inner edge
+ const tr=wavy(tx,tz,NEST.orange[0],pr,NEST.orange[1],40)                 // exactly the orange stencil's inner edge
  f.path([...tr,tr[0]].map(([x,z])=>[x,TOP+.014,z]),.0045,'#ff7a1c',false,false)
- // gooey star (#328): purple, salmon, orange and yellow layers with a black star, at the west end of the kit
- const gz=.17, gx=.32
- star(f,gx,TOP,gz,.13,.04,'#6a2fbf',.2,true)
- star(f,gx,TOP+.04,gz,.108,.03,'#ff8a7a',.1,true)
- star(f,gx,TOP+.07,gz,.084,.03,'#ff9a1f',.3,true)
- star(f,gx,TOP+.1,gz,.06,.03,'#e6f03a',.2,true)
- sharpStar(f,gx,TOP+.13,gz,.04,.024,'#15101c')
- f.sign('Wavy Stars',-.02,.46,.88,1.0,.2,'#2b1658','#ffd24a')
+ // #328 gooey layered sample between the swatch and the lid.
+ for(const [i,col] of ['#6a2fbf','#ff8a7a','#ff9a1f','#e6f03a','#15101c'].entries()){
+  slab(f,wavy(.17,1.08,.132-i*.023,.22*i,0,20),TOP+i*.031,.031,col,{lit:true})
+ }
 }
 const blob0=(R,a)=>lobed(0,0,R,a,PI/2).map(([x,y])=>[-x,y])             // upright outline [viewer-right, up] with the lobe up
 
-// The Ink counter: indigo base, cream top, lit pink edge.
+// Shared two-ink block for the relief drums, continuous proof and overhead fanfold.
+function proofInk(g,w,h){
+ g.fillStyle='#ffedc7';g.fillRect(0,0,w,h)
+ for(const x of [.415,.5,.585]){
+  g.lineWidth=w*.059;g.strokeStyle='#00898b';g.beginPath()
+  for(let j=0;j<=36;j++)g.lineTo(w*(x+.12*sin(TAU*j/36)),h*j/36)
+  g.stroke()
+ }
+ for(const [x,y,r] of [[.195,.26,.14],[.80,.74,.14]]){
+  g.beginPath()
+  for(let j=0;j<10;j++){
+   const a=j*PI/5+.26,R=r*w*(j%2?.57:1)
+   g.lineTo(w*x+R*cos(a),h*y+R*sin(a))
+  }
+  g.closePath();g.lineJoin='round';g.strokeStyle='#ec3d20';g.lineWidth=.045*w;g.stroke()
+ }
+ for(const [x,y] of [[.79,.18],[.9,.29],[.21,.83],[.12,.68]]){
+  g.fillStyle='#ffa215';g.fillRect(x*w,y*h,.055*w,.055*w)
+ }
+ g.fillStyle='#aa6245'
+ for(let i=0;i<16;i++)for(let x of [.024,.96])g.fillRect(x*w,(i+.25)*h/16,w*.014,h*.027)
+}
+
+// The ink counter. Coordinates in metres from the centre of its south edge, +z into the shop.
 function printCounter(){
- const f=frame(-12.35,L0,53.15,-PI/2,1)
- f.B(.425,.38,0,.85,.76,3.24,'#3b2f7e')
- f.B(.43,.79,0,.9,.06,3.3,PP.cream)
- f.B(-.008,.55,0,.014,.05,3.24,'#ff4fa3',true)
- f.B(.43,.08,0,.9,.06,3.26,'#2b2060')
- f.B(.88,.99,-.62,.05,.4,2.1,'#3b2f7e')                // plinth under the logo wall, behind the pods
- paintpuddle(f)
- scribblepop(f)
+ const X=-12.35,Z=52.3,grp=ctx.group('art30')
+ const plum='#452455',wine='#281633',coral='#fb553f',gold='#ec9034',lemon='#ffe28b',aqua='#37e7dc',berry='#eb2366',ivory='#fff0cc'
+ const box=(x,y,z,w,h,d,c,L=false,ax=0,ay=0,az=0)=>ctx.box(X+x,L0+y,Z+z,w,h,d,c,ax,ay,az,L)
+ const seg=(p,q,r,c,l=false)=>ctx.beam([X+p[0],L0+p[1],Z+p[2]],[X+q[0],L0+q[1],Z+q[2]],r,c,l)
+ const disc=(x,y,z,r,d,c,l=false)=>seg([x-d/2,y,z],[x+d/2,y,z],r,c,l)
+ const jar=(x,y,z,r,d,c,l=false)=>seg([x,y-d/2,z],[x,y+d/2,z],r,c,l)
+ const gem=(x,y,z,a,b,d,c,l=false)=>ctx.put('stone',X+x,L0+y,Z+z,a,b,d,c,0,0,0,l)
+ // Two batches, one for shaded paper and one for the low-poly metal, glass and ink facets.
+ const geo=()=>({pos:[],color:[],uv:[]}),flat=geo(),paper=geo()
+ function point(M,[x,y,z],c,[u,v]=[0,0]){
+  M.pos.push(x,y,-z);M.color.push(...new T.Color(c).toArray());M.uv.push(u,v)
+ }
+ function tri(a,b,c,col,hi=col){point(flat,a,col);point(flat,b,col);point(flat,c,hi)}
+ function quad(a,b,c,d,lo,hi=lo){tri(a,b,c,lo,hi);tri(c,d,a,hi,lo)}
+ function mesh(batch,map){
+  const b=new T.BufferGeometry()
+  for(const [key,attr,n] of [['position','pos',3],['color','color',3],['uv','uv',2]])b.setAttribute(key,new T.Float32BufferAttribute(batch[attr],n))
+  const o=new T.Mesh(b,new T.MeshBasicMaterial({vertexColors:true,map,side:T.DoubleSide}))
+  o.position.copy(V(X,L0,Z));grp.add(o)
+ }
+ // Local paths give the cross-section of a strip. Adjacent panels share the same winding and print phase.
+ function print(path){
+  for(let i=1;i<path.length;i++){
+   const edge=(j,u)=>{const [x,y,z,w,v,c,t=0]=path[j];point(paper,[x+(u-.5)*w,y+(u-.5)*t,z],c,[u,v])}
+   edge(i-1,0);edge(i-1,1);edge(i,1);edge(i,1);edge(i,0);edge(i-1,0)
+  }
+ }
+ const head=(x,y,z,angle=0,s=1)=>frame(X+x,L0+y,Z+z,PI/2+angle,s)
+ // Recessed shelving. Stock stops short of the rim to leave real cast shadow gaps.
+ box(0,.39,.57,3.22,.73,.56,plum);box(0,.41,.303,3.21,.64,.045,'#200f37')
+ box(0,.063,.43,3.26,.126,.87,'#2b1c4b')
+ box(0,.79,.43,3.3,.06,.9,PP.cream)
+ box(0,.723,.43,3.29,.085,.9,'#462656')
+ for(const y of [.138,.752]){
+  box(0,y,.421,3.28,.038,.886,'#ab5260')
+  box(0,y+.009,-.023,3.29,.017,.014,lemon,true)
+ }
+ for(const x of [-1.587,-.77,-.004,.71,1.584]){
+  box(x,.41,.15,.07,.56,.32,plum)
+  box(x-.022,.41,-.012,.009,.55,.008,'#b85378',true)
+  gem(x,.682,-.03,.048,.058,.027,gold,true)
+ }
+ const face=head(0,0,0)
+ face.sign('Puddle Pods',-.029,.704,1.17,.71,.091,PP.ink,lemon)
+ face.sign('Wavy Stars',-.029,.704,.39,.65,.091,'#2b1658',lemon)
+ for(let j=0;j<6;j++){
+  const x=[-1.426,-1.18,-.934,-.617,-.397,-.177][j],z=.014+.012*(j%3),h=.458-.017*(j%2)
+  box(x,.158+h/2,z+.125,.211,h,.248,j<3?'#f7be7f':'#792266')
+  box(x,.158+h/2,z,.201,h-.016,.008,j<3?'#ffe8ba':'#561f69',true)
+  box(x,.164+h,z+.019,.103,.008,.038,gold,true)
+  if(j<3){
+   const path=Array.from({length:7},(_,i)=>[x+.039*cos(i*.94),.178+i*.045,z-.007])
+   // Cropped teal tracks on the pod cartons.
+   for(let i=1;i<7;i++)for(let k=-1;k<=1;k++){
+    const edge=(j,d)=>[path[j][0]+k*.023+d,path[j][1],z-.007]
+    quad(edge(i-1,-.009),edge(i-1,.009),edge(i,.009),edge(i,-.009),'#067f89',aqua)
+   }
+   seg([x-.064,.463,z-.018],[x+.064,.463,z-.018],.023,'#1bb3aa',true)
+   for(let k=0;k<8;k++){
+    const p=(a,t)=>[x+(.036+t)*cos(a*PI/4),.525+(.046+t)*sin(a*PI/4),z-.009]
+    quad(p(k,-.009),p(k+1,-.009),p(k+1,.009),p(k,.009),'#027580','#11bdbe')
+   }
+  }else{
+   for(const [r,c] of [[.104,'#fc2b85'],[.075,'#32123d'],[.06,'#ffbe24']]){
+    const star=k=>[x+r*(k%2?.59:1)*sin(k*PI/5),.385+r*1.28*(k%2?.59:1)*cos(k*PI/5),z-.014+r*.07]
+    for(let k=0;k<10;k++)tri(star(k),star(k+1),[x,.385,z-.014+r*.07],c)
+   }
+  }
+ }
+ for(let j=0;j<4;j++){
+  const y=.222+j*.13,z=j===2?.016:.05
+  box(.353,y,z+.118,.611,.113,.245,['#118691','#22bcaf','#ec4779','#fe9646'][j])
+  box(.353,y,z-.011,.225,.063,.024,gold,true);box(.353,y,z-.026,.17,.035,.01,ivory,true)
+  box(.353,y+.047,z-.011,.12,.021,.032,wine)
+ }
+ function roll(x,y,z,r,w,phase=0){
+  const path=[]
+  for(let i=0;i<=16;i++){
+   const a=TAU*i/16,l=Math.round(195+59*cos(a-.57))
+   path.push([x,y+r*sin(a),z-r*cos(a),w,phase+i/16,'rgb('+l+','+(l-10)+','+(l-16)+')'])
+  }
+  print(path)
+ }
+ for(const y of [.285,.54]){
+  roll(1.15,y,.154,.114,.619,.24)
+  disc(1.15,y,.154,.04,.79,gold)
+  for(const x of [.832,1.468])disc(x,y,.154,.115,.026,coral)
+ }
+ // West end, matching flat files face the cross aisle.
+ for(let j=0;j<3;j++){
+  const y=.23+j*.171
+  box(-1.617,y,.43,.024,.145,.797,['#633d79','#833965','#aa4969'][j])
+  box(-1.635,y+.04,.43,.02,.024,.69,'#d6706b')
+  box(-1.65,y,.43,.037,.062,.223,gold,true)
+  box(-1.67,y,.43,.01,.029,.145,ivory,true)
+ }
+ // The original merchandising proofs are on separate risers. Keep the swatch visible at the corner.
+ paintpuddle(head(-.35,.82*(1-.8),-.009,0,.8))
+ scribblepop(head(.011,.82*(1-.65),-.055,0,.65))
+ // The brand plaque fastens to the top of the peg bay. Leave the Doodlevolt tools below it.
+ const logo=head(-.50,0,2.53,-.35)
+ logo.B(.039,2.17,0,.107,1.053,2.016,'#923c62')
+ logo.plane('pp-wall',512,264,ppWall,-.018,2.17,0,1.978,1.01)
+ decal(logo,ppLogo,512/264,-.03,2.17,0,1.809)
+ for(const z of [-.94,.94])for(const y of [1.712,2.636])logo.D(-.031,y,z,.022,.019,gold,true)
+ for(const x of [-1.25,.213])box(x,1.94,2.89,.052,.685,.129,wine)
+
+ // Ink Parade. A pair of bronze-bearing cheek frames straddles the print nip.
+ const shaft=.557,low=1.486,high=1.95
+ for(const x of [-.545,1.293]){
+  box(x,.869,.608,.185,.096,.451,wine)
+  box(x,1.454,.715,.118,1.147,.147,plum)
+  box(x,1.799,.625,.112,.931,.126,plum,false,.293)
+  for(const y of [low,high,2.217]){
+   disc(x,y,shaft,.132,.146,plum)
+   disc(x,y,shaft,.09,.182,'#cf673d')
+   disc(x,y,shaft,.044,.235,lemon,true)
+  }
+  box(x,1.184,.521,.12,.14,.415,plum)
+  box(x,1.199,.302,.112,.062,.023,gold,true)
+  seg([x,.9,.398],[x,1.51,.56],.046,'#993658')
+ }
+ for(const y of [low,high]){
+  roll(.374,y,shaft,.23,1.504,y===high?.015:.49)
+  for(const s of [-1,1]){
+   disc(.374+s*.785,y,shaft,.232,.074,'#d63e26')
+   disc(.374+s*.76,y,shaft,.236,.015,'#ff9a59',true)
+   disc(.374+s*.835,y,shaft,.163,.04,'#803049')
+   disc(.374+s*.86,y,shaft,.065,.067,gold,true)
+  }
+ }
+ // Open-spoked wheel with keyed hubs, rim lights, driving pinion and hand crank.
+ function wheel(y,r,n){
+  const x=-.702,m=n*2
+  function at(i,s,dx=0){return [x+dx,y+s*r*sin(i*TAU/m),shaft+s*r*cos(i*TAU/m)]}
+  for(let i=0;i<m;i++){
+   const a=i*TAU/m
+   quad(at(i,.81,-.039),at(i+1,.81,-.039),at(i+1,1,-.039),at(i,1,-.039),gold,i%4?'#ffc25f':lemon)
+   quad(at(i,.81,.039),at(i+1,.81,.039),at(i+1,1,.039),at(i,1,.039),'#cf6632',gold)
+   for(const j of [.81,1])quad(at(i,j,-.039),at(i+1,j,-.039),at(i+1,j,.039),at(i,j,.039),i%3?'#e78a23':'#b5561e','#883524')
+   if(i%2===0)box(...at(i,1.036),.07,r*.121,.034,'#ffb229',false,a)
+  }
+  for(let i=0;i<6;i++)box(...at(i*m/6,.5),.055,r*.115,r*.8,'#faac39',false,i*PI/3)
+  disc(x,y,shaft,r*.27,.143,'#bd5e2a')
+  disc(x-.073,y,shaft,r*.219,.046,lemon,true)
+  disc(x-.103,y,shaft,r*.119,.03,'#832e24')
+ }
+ wheel(high,.292,24);wheel(low,.149,12)
+ seg([-.813,high,shaft],[-.813,1.766,.373],.029,gold,true)
+ disc(-.856,1.766,.373,.051,.103,gold)
+ seg([-.907,1.766,.373],[-.907,1.528,.441],.025,lemon,true)
+ disc(-.952,1.528,.441,.05,.132,coral,true)
+ disc(-1.021,1.528,.441,.037,.016,'#af143b')
+ // Under the valves the three colour stations have different ink levels, highlight slivers and trapped bubbles.
+ disc(.374,2.228,shaft,.043,1.74,gold)
+ const inks=[[berry,'#9d1243','#ff88b4'],['#ffb10a','#d34e0e','#fff985'],['#16d5da','#094f87','#83fff0']]
+ for(const [k,x] of [-.18,.37,.92].entries()){
+  const [c,shade,glint]=inks[k],h=2.395,l=[.26,.214,.161][k]
+  disc(x,2.233,shaft,.057,.48,shade)
+  for(let i=-3;i<=3;i++)disc(x+i*.061,2.233,shaft,.066,.038,c,true)
+  const route=[[x,h,.56],[x,h-.035,.347],[x+.099,h-.071,.321],[x+.099,2.206,.33]]
+  for(let j=1;j<route.length;j++)seg(route[j-1],route[j],.023,c,true)
+  for(const y of [h-.032,h+.371])jar(x,y,shaft,.095,.052,gold)
+  for(const y of [h-.003,h+.342])jar(x,y,shaft,.089,.013,lemon,true)
+  const profile=[[.063,0],[.133,.061],[.166,.143],[.17,l],[.166,.291],[.123,.33],[.063,.351]]
+  const v=(i,j)=>[x+profile[j][0]*cos(i*PI/5),h+profile[j][1],shaft+profile[j][0]*sin(i*PI/5)]
+  for(let i=0;i<10;i++)for(let j=0;j<6;j++){
+   const glass=j>=3,s=[1,2,7].includes(i)
+   const dark=glass?s?'#8685a8':'#4f385c':s?c:shade
+   const light=glass?s?'#f8f6ef':'#b58d9f':s||j===2?glint:c
+   quad(v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1),dark,light)
+  }
+  jar(x,h+l,shaft,.175,.014,glint,true)
+  for(const [dx,dy,r] of [[-.106,.074,.014],[-.093,.114,.021],[-.045,.131,.011]])gem(x+dx,h+dy,.424,r,r,r,glint,true)
+  gem(x-.156,h+.204,.52,.016,.073,.026,'#fff6ee',true)
+ }
+ // Paper stock and output tray. The web advances from the rear roll into the nip, bends down, then concertinas.
+ disc(.354,1.916,.834,.182,1.55,'#ffe3bb',true)
+ for(const x of [-.442,1.144])disc(x,1.916,.834,.068,.066,gold)
+ box(.331,1.121,.222,1.481,.056,.434,plum)
+ box(.331,1.136,.002,1.485,.039,.018,gold,true)
+ const pleats=[[.83,1.728],[.56,1.718],[.309,1.718],[.19,1.7],[.116,1.62],[.085,1.49],[.073,1.382],[.138,1.177],[.081,1.289],[.021,1.159],[-.027,1.19]]
+ print(pleats.map(([z,y],j)=>[.35,y,z,1.262,j*.17,['#c76753','#fff9ee','#ffe7ae','#ffe7ae','#ffffff','#fff1cb','#ffca83','#b86a46','#fff6cd','#ca784b','#fffce9'][j],j>5?.022*sin(j):0]))
+ // Oversize folded proof, hung clear of the canopy sign.
+ const zig=[]
+ for(let j=0;j<=16;j++){
+  const x=-1.59+j*.208,y=(j%2?2.88:3.124)+.074*cos(j*.36),z=1.04
+  if(j%4===0){
+   jar(x,(3.425+y)/2,z,.015,3.425-y,gold)
+   box(x,y,z,.068,.079,.079,lemon,true)
+  }
+  zig.push([x,y,z])
+ }
+ for(let j=1;j<zig.length;j++){
+  const edge=(i,t)=>{const [x,y,z]=zig[i];point(paper,[x,y+.078*t,z+.51*t],i%2?'#fff6d4':'#df865e',[t,i*.5])}
+  edge(j-1,0);edge(j-1,1);edge(j,1);edge(j,1);edge(j,0);edge(j-1,0)
+ }
+ // Brass incoming capsule run and the star seal on its sleeve.
+ const pipe=[[-1.47,3.41,2.24],[-1.47,2.902,2.24],[-1.36,2.791,2.24],[-.639,2.791,2.24],[-.528,2.773,2.119],[-.521,2.396,.852],[-.52,2.281,.581]]
+ for(let i=1;i<pipe.length;i++)seg(pipe[i-1],pipe[i],i===3?.072:.041,i===3?'#ffca88':gold)
+ for(const x of [-1.32,-1.29,-.743,-.713])disc(x,2.791,2.24,.08,.024,gold,true)
+ gem(-1.04,2.792,2.162,.061,.061,.026,berry,true)
+
+ // The folded proof minder pinches a corner with one hand and balances on the tray.
+ const origami='#edaa82'
+ for(const s of [-1,1]){
+  const f=[1.05+s*.103,1.164,.107],k=[1.054+s*.12,1.247,.077]
+  seg(f,k,.026,wine);seg(k,[1.045,1.297,.161],.033,'#703755')
+  gem(...f,.067,.026,.042,origami)
+  tri([1.041,1.457,.137],[1.051+s*.119,1.236,.143],[1.048,1.283,.032],s>0?origami:ivory,coral)
+  const arm=[1.035+s*.16,1.417,.102],hand=s<0?[.87,1.552,.083]:[1.226,1.322,.072]
+  seg([1.058,1.383,.182],arm,.024,origami,true);seg(arm,hand,.017,ivory,true)
+  gem(...hand,.026,.034,.032,ivory,true)
+ }
+ for(let i=0;i<3;i++){
+  const tip=[1.247+i*.037,1.59+i*.051,.217]
+  seg([1.047,1.287,.217],tip,.012,gold,true)
+  gem(...tip,.021,.065,.02,'#341e49')
+ }
+ const folds=[[.849,1.537,.12],[1.051,1.763,.148],[1.213,1.55,.124],[1.038,1.405,.073]]
+ for(let j=0;j<4;j++){
+  tri(folds[j],folds[(j+1)%4],[.978,1.562,-.02],['#ffdab6','#ffd3ab','#e8986b','#ffd49d'][j],ivory)
+  tri(folds[j],folds[(j+1)%4],[1.092,1.57,.289],origami,ivory)
+ }
+ tri(folds[1],[1.134,1.831,.156],[1.14,1.787,.145],ivory,origami)
+ tri([1.134,1.831,.156],[1.14,1.787,.145],[1.218,1.738,.141],wine,origami)
+ for(const x of [.922,1.04]){
+  const v=i=>[x+(i%2?.026:.052)*cos(i*PI/10),1.558+(i%2?.025:.058)*sin(i*PI/10),-.014]
+  for(let i=0;i<20;i++)tri(v(i),v(i+1),[x,1.558,-.016],'#6d3a55','#180e29')
+  gem(x-.005,1.572,-.022,.008,.011,.008,ivory,true)
+ }
+ seg([.946,1.485,.008],[.996,1.47,.007],.006,wine)
+ seg([.996,1.47,.007],[1.055,1.51,.005],.006,wine)
+ // Chrome splat, rising from the fresh ink.
+ const tx=1.431
+ jar(tx,.946,.218,.168,.22,'#c81349')
+ for(const y of [.846,1.05])jar(tx,y,.218,.178,.024,gold,true)
+ jar(tx,1.065,.218,.157,.01,wine)
+ seg([1.566,1.14,.226],[1.607,1.157,.226],.166,coral)
+ gem(tx,1.166,.186,.157,.149,.145,'#6d45b2',true)
+ for(const [x,y,z] of [[1.282,1.288,.149],[1.507,1.422,.216],[1.581,1.245,.196]]){
+  tri([tx-.118,1.199,.139],[tx+.089,1.207,.107],[x,y,z],'#492880','#bb96ff')
+  gem(x,y,z,.036,.041,.037,'#a897ff',true)
+  gem(x-.019,y+.017,z-.017,.011,.01,.014,ivory,true)
+ }
+ for(const x of [1.338,1.435]){
+  gem(x,1.2,.076,.039,.054,.033,'#311347',true)
+  gem(x-.005,1.205,.054,.021,.034,.024,'#ff6fc4',true)
+ }
+ tri([1.307,1.16,.069],[1.466,1.162,.046],[1.366,1.095,.037],wine,berry)
+ tri([1.322,1.15,.058],[1.453,1.155,.036],[1.363,1.129,.032],ivory)
+ // A shallow wrap clipped to FL-NW's west face. The shaft and both existing yellow safety bands remain intact.
+ const rack=frame(-13.707,0,50.492,0)
+ rack.B(0,1.745,0,.011,2.58,.964,'#2b1d46')
+ for(const z of [-.445,.445]){
+  rack.B(-.014,1.714,z,.02,2.34,.034,'#653667')
+  rack.B(-.027,1.714,z,.007,2.29,.008,'#bc5b72',true)
+ }
+ for(const [i,y] of [2.046,1.385,.879].entries()){
+  const tilt=[-.082,.067,-.044][i],z=[-.014,.014,-.006][i]
+  rack.B(-.018,y+.24,0,.026,.028,.944,'#a15165')
+  for(let j=0;j<4;j++)rack.K('box',-.021-j*.011,y-.009+j*.003,z+.01*j,.011,.415,.618,[plum,'#c5836b','#edc594','#ffe0af'][j],tilt*(j-1)*.5,0,0,false)
+  const m=new T.Mesh(new T.PlaneGeometry(.613,.411),canvasMat('press-imprint-'+i,288,192,(g,w,h)=>rackInk(g,w,h,i)))
+  m.position.copy(V(-13.769,y,z+50.522));m.quaternion.setFromEuler(new T.Euler(0,-PI/2,-tilt,'YXZ'));grp.add(m)
+  rack.B(-.067,y+.205,z,.033,.067,.088,'#cc6028')
+  rack.D(-.082,y+.242,z,.034,.028,gold,true)
+  rack.D(-.099,y+.242,z,.015,.014,wine)
+  rack.B(-.082,y+.181,z,.012,.014,.082,lemon,true)
+ }
+ // Plain label tape and a half-used reel of two-colour dot stickers.
+ for(const z of [-.406,.406])rack.B(-.042,.553,z,.09,.123,.034,plum)
+ rack.L([-.067,.553,-.406],[-.067,.553,.406],.022,gold,true)
+ for(const z of [-.182,.108]){
+  rack.K('post',-.067,.553,z,.097,.193,.097,ivory,PI/2,0,0,true)
+  rack.B(-.163,.48,z,.005,.155,.191,ivory,true)
+  for(let i=0;i<3;i++)for(const s of [-1,1])rack.D(-.169,.429+i*.058,z+s*.041,.025,.007,(s<0)!=(i%2===1)?berry:'#00afae',true)
+ }
+ const map=canvasMat('ink-parade-block',256,224,proofInk).map
+ map.wrapT=T.RepeatWrapping
+ mesh(flat,null);mesh(paper,map)
+}
+
+function rackInk(g,w,h,k){
+ const ink='#302259',mag='#e21d72',sea='#007b89',blue='#2551ba',cream='#ffebbf'
+ const dot=(x,y,a,b,c)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fillStyle=c;g.fill()}
+ const path=(pts,c)=>{g.beginPath();for(const p of pts)g.lineTo(...p);g.closePath();g.fillStyle=c;g.fill()}
+ const star=(x,y,r,c,n=5)=>path(Array.from({length:n*2},(_,i)=>[x+(i%2?.55:1)*r*sin(i*PI/n),y-(i%2?.55:1)*r*cos(i*PI/n)]),c)
+ g.fillStyle=cream;g.fillRect(0,0,w,h)
+ for(let i=0;i<27;i++)for(let j=0;j<7;j++)dot(31+8*i+3*j,147+5*j-38*sin(i*.15),.55+j*.45,.55+j*.45,[blue,sea,mag][k])
+ if(k===0){
+  for(const [x,y] of [[63,64],[147,28],[231,45],[249,102]]){
+   path([[113,128],[x,y],[184,123]],blue);dot(x,y,12,12,mag);dot(x-3,y-4,4,3,cream)
+  }
+  dot(149,107,74,47,mag);dot(148,98,68,41,ink)
+  for(const x of [115,157]){dot(x,86,13,18,cream);dot(x+1,93,7,12,mag)}
+  path([[98,110],[137,118],[193,98],[165,128],[123,131]],cream)
+ }else if(k===1){
+  g.save();g.translate(142,97);g.rotate(-.47)
+  for(let j=0;j<3;j++){g.beginPath();g.ellipse(0,0,119-10*j,42-10*j,0,0,TAU);g.strokeStyle=sea;g.lineWidth=6;g.stroke()}
+  g.restore();star(133,94,86,'#ef4a1c');star(133,94,58,cream)
+  star(221,129,24,'#f5981a',4);star(61,49,18,'#f5981a',4)
+ }else{
+  for(let j=0;j<7;j++)path([[16+j,164-j*9],[258-j*8,21+j*6],[185,83]],mag)
+  path([[172,86],[211,165],[150,132],[104,159],[146,81]],ink)
+  path([[80,70],[151,17],[212,74],[152,128]],'#dd8b61');path([[86,68],[151,17],[193,68],[152,123]],cream)
+  for(const x of [118,164])star(x,69,19,ink,12)
+  path([[119,93],[142,97],[164,87],[144,102]],ink)
+ }
+ for(const [x,y] of [[34,86],[237,79],[84,26],[248,157]])star(x,y,8,k===1?'#fb770e':mag,4)
 }
 
 // ================================================================================================================

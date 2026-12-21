@@ -268,6 +268,8 @@ function shelve(item,y){
     const W=f.w/f.cols,J=f.h/f.rows
     const count=Math.max(1,f.n)
     if(fam!=='peg'&&fam!=='rail')part(f.x,f.y-.014,T/2,f.w,.027,T,fam==='glass'?pane:accent)
+    // The L6 carousel builds the edition packs directly from these same reserved pitches.
+    if(tag==='L6/I'&&cat==='brief')continue
     for(let m=0;m<count;m++){
        const u=f.x-f.w/2+(m%f.cols+.5)*W,v=f.y+(Math.floor(m/f.cols)+.5)*J
        const flat=f.d<=.035,can=/cold|flask|scent|vat|pod/.test(kind)&&W<J*.8&&!flat
@@ -993,13 +995,529 @@ function scenic(){
  // The old overhead disc chain over the Midway (x 33, z 25..33) and the nine hoops over the Clock Garden were removed: both now sit under hero pieces
  // (the MIDWAY header and the marble run) that they z-fought and crossed.
  // Brass fan vault above the seven collector bays at L6.
- for(let j=0;j<7;j++){
-   const x=6.9+1.2*j
-   put('band',x,9.05,55.42,.51,.73,.5,'#f8cc73',0,0,0,true)
-   put('round',x,9.04,55.52,.48,.69,.12,jewel[j])
-   tube([[x,9.35,55.66],[x,10.32,54.36],[10.5,10.56,52.5]],.068,C[3],false,true)
+ {
+   // Local +Z points out of the cabinet. Bake the spots, brass glints and underside
+   // bounce into the surfaces so the whole case can share a single opaque material.
+   const pos=[],rgb=[],colors=new Map(),sides=[-1,1],night='#231333',wine='#62173f',
+     velvet='#c52b54',red='#f63239',gold='#ffb735',bronze='#a74b2a',glint='#fff29a',
+     mint='#55ffea',sea='#08626a',peacock='#073546',ice='#93eeff',blue='#3476ba',
+     chalk='#fffae1',coal='#15122b',lilac='#ba79ff',lime='#e3f936',petrol='#18617a',
+     halos=['#ff402d','#00d6c8','#a051ed','#ffaf22','#ef286e','#3177ef','#00b881']
+   let origin,scale,yaw
+   function at(x,y,z,r=1,angle=0){origin=[x,y,-z];scale=r;yaw=angle}
+   function vertex([x,y,z],color,f=1){
+     pos.push(origin[0]+scale*(x*cos(yaw)+z*sin(yaw)),origin[1]+scale*y,origin[2]+scale*(z*cos(yaw)-x*sin(yaw)))
+     if(!colors.has(color))colors.set(color,new THREE.Color(color))
+     const c=colors.get(color)
+     rgb.push(c.r*f,c.g*f,c.b*f)
+   }
+   function tri(a,b,c,p,q=p,r=p,f=1){
+     vertex(a,p,f);vertex(b,q,f);vertex(c,r,f)
+   }
+   function quad(a,b,c,d,p,q=p,r=q,s=p,f=1){
+     tri(a,b,c,p,q,r,f);tri(c,d,a,r,s,p,f)
+   }
+   const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+   const each=(list,fn)=>list.forEach((a,i)=>fn(a,list[(i+1)%list.length],i))
+   function panel(x,y,z,w,h,c,top=c,a=0){
+     const p=(i,j)=>[x+(i*w*cos(a)-j*h*sin(a))/2,y+(j*h*cos(a)+i*w*sin(a))/2,z]
+     quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),c,c,top,top)
+   }
+   function oval(x,y,z,w,h,c,hi=c,n=9,a=0){
+     const rim=ring(n,t=>[x+w*cos(t)*cos(a)-h*sin(t)*sin(a),y+w*cos(t)*sin(a)+h*sin(t)*cos(a),z])
+     each(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
+   }
+   function bezel(x,y,z,w,h,thick,c,hi,n=12,a=0){
+     const p=(t,r)=>[x+(w-r)*cos(t)*cos(a)-(h-r)*sin(t)*sin(a),y+(w-r)*cos(t)*sin(a)+(h-r)*sin(t)*cos(a),z+r*.22]
+     each(ring(n,t=>t),(t,u,i)=>quad(p(t,0),p(u,0),p(u,thick),p(t,thick),c,c,hi,hi,.66+.34*cos(t*3+.8)))
+   }
+   // Flat-sided turned forms. Each row specifies height, two radii and enamel.
+   function turn(x,y,z,rows,n=8){
+     let last,col
+     for(const [b,w,d,c] of rows){
+       const row=ring(n,t=>[x+w*sin(t),y+b,z+d*cos(t)])
+       if(last)each(last,(p,q,i)=>{
+         const j=(i+1)%n,f=.77+.22*cos((i+1)*tau/n)
+         if(!w)tri(p,q,row[i],col,col,c,f)
+         else if(p[0]===q[0]&&p[2]===q[2])tri(p,row[j],row[i],col,c,c,f)
+         else quad(p,q,row[j],row[i],col,col,c,c,f)
+       })
+       last=row;col=c
+     }
+   }
+   function bulb(x,y,z,w,h,d,c,hi=c,n=7){
+     turn(x,y,z,[[-h,0,0,mix(c,night,.62)],[-.34*h,w*.95,d*.95,c],[.42*h,w*.9,d*.9,hi],[h,0,0,mix(hi,chalk,.34)]],n)
+   }
+   function shaft(a,b,r,c,end=r,n=6,cap=true){
+     const axis=new THREE.Vector3().fromArray(b).sub(new THREE.Vector3().fromArray(a)).normalize()
+     const u=axis.clone().cross(new THREE.Vector3(0,0,1))
+     if(u.lengthSq()<.01)u.set(1,0,0)
+     u.normalize()
+     const v=axis.clone().cross(u)
+     const row=(p,w)=>ring(n,t=>p.map((k,i)=>k+w*(cos(t)*u.getComponent(i)+sin(t)*v.getComponent(i))))
+     const lo=row(a,r),hi=row(b,end)
+     each(lo,(p,q,i)=>{
+       const j=(i+1)%n,f=.69+.31*sin((i+.5)*tau/n)
+       if(end)quad(p,q,hi[j],hi[i],c,c,c,c,f)
+       else tri(p,q,b,c,c,c,f)
+       if(cap&&end)tri(hi[i],hi[j],b,c)
+     })
+   }
+   function stroke(x,y,u,v,z,w,c){
+     panel((x+u)/2,(y+v)/2,z,Math.hypot(u-x,v-y)+w*.35,w,c,c,Math.atan2(v-y,u-x))
+   }
+   function star(x,y,z,w,h,c,n=8){
+     const r=ring(2*n,(t,i)=>[x+w*cos(t)*(i%2?.61:1),y+h*sin(t)*(i%2?.61:1),z])
+     each(r,(p,q)=>tri([x,y,z],p,q,c))
+   }
+   function eye(x,y,z,r,dir=0,iris=coal){
+     oval(x,y,z,r,r,chalk,glint,10)
+     oval(x+dir*r,y+.03*r,z+.006,r*.65,r*.71,iris,coal)
+     oval(x+(dir-.21)*r,y+.33*r,z+.012,r*.18,r*.18,'#ffffff',chalk,6)
+   }
+   function key(x,y,z,r){
+     bezel(x,y,z,r,r,r*.32,gold,glint,8)
+     panel(x,y-1.82*r,z,.37*r,2*r,bronze,glint)
+     panel(x+.27*r,y-2.5*r,z+.003,.76*r,.38*r,gold,glint)
+   }
+   // Seven different sculpts. The loose editions keep the identifying outlines
+   // and face paint, with simplified limbs and mouldings at shelf scale.
+   function figure(j,full,trial=false){
+     if(j===0){
+       // Chalkfiend's slate is a chipped wedge with chalk lines on the flat bevel.
+       const outline=[[-.4,.24],[-.31,.16],[.34,.19],[.42,.31],[.1,1.02],[-.1,.99]]
+       const face=outline.map(([x,y])=>[x,y,.16])
+       each(face,(a,b,i)=>{
+         tri([0,.53,.16],a,b,'#243049','#425261','#253645')
+         tri([0,.48,-.24],a,b,i%2?'#253947':coal)
+       })
+       shaft([0,.95,0],[.16,1.22,0],.068,chalk)
+       for(const s of sides){
+         shaft([s*.22,.19,0],[s*.25,.013,.01],.075,coal,.134)
+         shaft([s*.27,.48,0],[s*.42,.78,.03],.07,'#38516a',.104)
+         if(full)for(let i=-1;i<=1;i++){
+           shaft([s*.42+i*.058,.76,.028],[s*.446+i*.065,.86+.04*cos(i*2),.068],.044,'#405872',.036,4)
+           panel(s*.25+i*.074,.064,.133,.017,.085,glint)
+         }
+         bezel(s*.106,.76,.172,s<0?.09:.057,s<0?.09:.057,.022,chalk,chalk,9)
+         oval(s*.106+.015,.76,.18,.019,.019,chalk,chalk,5)
+       }
+       const grin=[[-.19,.59],[-.09,.52],[-.03,.61],[.03,.51],[.12,.62],[.2,.59],[.12,.37],[.06,.42],[0,.34],[-.09,.45]]
+       each(grin,([a,b],[c,d])=>stroke(a,b,c,d,.18,.027,chalk))
+       star(-.25,.4,.18,.063,.063,'#ff76c2',5)
+       star(.25,.3,.18,.054,.054,lime,5)
+       if(full)for(let i=0;i<3;i++)stroke(-.08+i*.075,.865,-.11+i*.106,.937,.18,.026,[red,gold,mint][i])
+     }
+     if(j===1){
+       // Honeyknuckle's pod, folded vanes and ribbed gauntlet.
+       bulb(0,.45,-.04,.32,.32,.21,bronze,gold)
+       bulb(.035,.82,.04,.29,.27,.18,bronze,glint)
+       for(const s of sides){
+         const x=s*.14+.035
+         shaft([s*.14,.33,0],[s*.25,.04,.03],.074,coal,.105)
+         bulb(s*.25,.08,.07,.144,.095,.131,gold,chalk,6)
+         shaft([s*.16,.51,-.1],[s*.48,1.01,-.14],.138,glint,.029)
+         shaft([s*.17,.48,-.075],[s*.408,.897,-.09],.065,'#ff9741',.012,5)
+         bulb(s*.26,.58,.039,.13,.153,.147,gold,chalk)
+         oval(x,.848,.237,.145,.17,bronze,gold)
+         oval(x,.859,.244,.116,.14,sea,mint)
+         oval(x-.037,.912,.25,.032,.042,chalk,chalk,5)
+         if(full){
+           shaft([x,.975,0],[x+s*.06,1.143,.05],.024,gold,.01)
+           bulb(x+s*.06,1.143,.05,.037,.04,.035,red,glint)
+           for(let i=0;i<2;i++)bulb(s*.102,.368+i*.116,.139,.112,.094,.09,'#dc5907',gold,6)
+         }
+       }
+       shaft([-.25,.6,.09],[-.25,.34,.22],.072,peacock)
+       shaft([-.25,.34,.22],[.16,.49,.26],.103,gold,.078)
+       bulb(.203,.485,.26,.159,.131,.088,bronze,glint)
+       key(.385,.735,.26,.091)
+       if(full)for(let i=0;i<3;i++){
+         shaft([.152,.413+.065*i,.314],[.34,.44+.066*i,.321],.035,chalk,.031)
+         shaft([.34,.44+.066*i,.321],[.386,.465+.066*i,.293],.033,gold,.024)
+         panel(-.246,.385+.056*i,.293,.146,.021,glint)
+       }
+     }
+     if(j===2){
+       // Spiral Reef. Each tine loops back into a pierced ice-blue crown.
+       turn(0,0,0,[[.05,.29,.124,blue],[.28,.157,.155,ice],[.56,.192,.16,chalk],[.79,.066,.085,blue]],7)
+       bulb(0,.855,.055,.244,.223,.169,ice,chalk)
+       for(let i=-2;i<=2;i++){
+         const a=i*.562,x=.36*sin(a),y=.81+.364*cos(a)
+         shaft([.09*i,.86,-.02],[x,y,-.06],.064,ice,.031,5)
+         bezel(x,y,.005,.062,.11,.032,ice,chalk,8,-a)
+         if(full)bulb(x+.105*sin(a),y+.105*cos(a),.009,.029,.04,.029,lilac,chalk,5)
+       }
+       for(const s of sides){
+         bulb(.16*s,.061,.05,.115,.095,.135,ice,chalk,6)
+         oval(s*.094,.874,.219,.059,.079,peacock,coal)
+         oval(s*.094-.014,.901,.226,.014,.021,chalk,chalk,5)
+         const h=s<0?.634:.284
+         shaft([s*.128,.645,0],[s*.338,h+.07,.04],.076,ice,.05)
+         shaft([s*.29,h+.109,.03],[s*.383,h+.04,.066],.066,'#8445da',.107)
+         shaft([s*.37,h+.04,.06],[s*.476,h-.028,.12],.052,chalk,.026)
+         if(full)for(let i=0;i<3;i++)oval(s*(.063+i*.044),.314-i*.084,.137,.028,.039,sea,blue,6)
+       }
+       star(0,.504,.162,.16,.18,blue,12)
+       oval(0,.504,.166,.09,.11,peacock,mint)
+     }
+     if(j===3){
+       // Zippermaw. Five striped horns, a sunburst furnace and a zipper curving
+       // down the back. The honey casting is displayed facing away.
+       const hide=trial?'#fca029':petrol,trim=trial?gold:red,shade=trial?bronze:peacock
+       turn(0,0,0,[[.158,0,0,shade],[.29,.34,.239,shade],[.51,.388,.282,hide],[.8,.31,.203,hide],[1.072,.312,.2,hide],[1.243,.221,.18,trial?glint:'#3b90a4'],[1.28,0,0,hide]],full?12:8)
+       for(let i=-2;i<=2;i++){
+         const a=i*.672,t=r=>[r*sin(a),1.031+r*cos(a),.01]
+         shaft(t(.215),t(.455),.105,trial?glint:gold,.021)
+         shaft(t(.391),t(.478),.05,trim,.017)
+         if(full)shaft(t(.303),t(.351),.083,trim,.066)
+       }
+       for(const s of sides){
+         shaft([s*.208,.358,0],[s*.337,.106,.016],.14,hide,.102)
+         shaft([s*.297,.194,.023],[s*.339,.078,.033],.132,trim,.123)
+         bulb(s*.339,.067,.081,.153,.094,.164,shade,hide)
+         shaft([s*.207,.71,.01],[s*.41,.556+.081*s,.22],.13,shade,.09)
+         shaft([s*.35,.578+.081*s,.159],[s*.414,.552+.081*s,.225],.114,trim,.11)
+         bulb(s*.43,.574+.081*s,.243,.105,.109,.115,shade,hide)
+         if(full)for(let i=-1;i<=1;i++){
+           shaft([s*.43+.054*i,.588+.081*s+.044*cos(3*i),.312],[s*.444+.081*i,.568+.081*s+.047*cos(3*i),.405],.04,glint,.009,5)
+           bulb(s*.339+.079*i,.062,.201,.039,.043,.071,gold,chalk,5)
+         }
+       }
+       if(!trial){
+         star(0,.477,.286,.324,.249,trim,12)
+         star(0,.477,.289,.261,.228,glint,12)
+         oval(0,.477,.294,.154,.156,'#ed3816','#fff518',12)
+         oval(-.028,.487,.301,.077,.099,'#ff9e00',chalk)
+         star(0,1.083,.219,.303,.216,trim,11)
+         eye(0,1.105,.227,.15,-.05,sea)
+         oval(0,1.108,.246,.064,.062,coal)
+         oval(-.037,1.159,.254,.024,.024,chalk)
+         oval(0,.859,.237,.307,.159,red,wine,14)
+         oval(0,.851,.249,.272,.127,night,coal,14)
+         oval(.032,.791,.257,.143,.052,velvet,'#ff7e75')
+         for(const s of sides)for(let i=0;i<4;i++){
+           const x=(i-1.5)*.112,y=.852+s*(.132-x*x)
+           shaft([x,y,.271],[x*.94,y-s*.066,.282],.037,chalk,.01,5)
+         }
+       }
+       if(full||trial){
+         const teeth=[[.296,-.235],[.43,-.28],[.525,-.292],[.655,-.26],[.81,-.219],[1.034,-.215],[1.198,-.195]]
+         teeth.slice(1).forEach(([h,z],i)=>{
+           const [b,d]=teeth[i]
+           shaft([0,b,d],[0,h,z],.036,bronze,.036,5,false)
+           for(let k=0;k<3;k++)panel(k===1?.01:-.01,b+(h-b)*k/3,d+(z-d)*k/3-.039,.075,.02,glint)
+         })
+         bezel(.038,1.054,-.27,.046,.097,.021,gold,chalk,8,.32)
+       }
+     }
+     if(j===4){
+       // Thumbsquish ties itself in knots.
+       bulb(-.058,.288,0,.32,.321,.2,'#839a10',lime,9)
+       for(let i=-1;i<=1;i++){
+         const x=-.066+.264*i,y=i?.743-i*.03:.952
+         shaft([i*.093-.053,.41,0],[x,y,0],.066,lime,.039)
+         bulb(x,y,0,.159,.162,.11,'#9035ac',lilac)
+         eye(x,y,.114,.115,-.23)
+       }
+       oval(-.059,.401,.204,.183,.103,wine,coal)
+       panel(-.102,.454,.21,.067,.081,glint,chalk,.14)
+       panel(-.017,.452,.21,.066,.079,glint,chalk,.06)
+       for(const s of sides){
+         shaft([s*.233-.06,.173,.094],[s*.061-.06,.245,.235],.065,lime,.057)
+         bulb(s*.059-.06,.246,.232,.076,.068,.053,'#a0b514',lime,6)
+         oval(-.058+s*.136,.107,.156,.051,.047,lilac,velvet,6)
+       }
+       const coil=t=>[.333+(.185-.019*t)*sin(t),.31-(.185-.019*t)*cos(t),-.018]
+       for(let i=0;i<12;i++)shaft(coil(i*.632),coil((i+1)*.632),.056,i%2?lilac:lime,.054,5,false)
+     }
+     if(j===5){
+       // Coralhammer's offset knee pistons, dorsal armour and raised mallet.
+       shaft([.049,.3,0],[-.024,.715,0],.161,wine,.248)
+       bulb(-.068,.812,.054,.231,.202,.156,red,'#ff9762',7)
+       panel(-.09,.838,.234,.321,.092,coal,night,.19)
+       panel(-.115,.847,.24,.16,.045,glint,chalk,.19)
+       for(const s of sides){
+         const z=.089-s*.085
+         shaft([s*.122,.428,0],[s*.236,.31,z],.11,red,.108)
+         shaft([s*.236,.31,z],[s*.248,.084,z],.076,peacock,.056)
+         shaft([s*.242,.218,z],[s*.255,.069,z],.08,red,.133)
+         bulb(s*.259,.062,z+.045,.135,.088,.137,red,glint,6)
+         oval(s*.236,.305,z+.105,.084,.075,gold,red,6)
+       }
+       for(let i=0;i<4;i++)shaft([.19,.48+i*.099,-.076],[.441-.069*i,.643+i*.139,-.077],.076,chalk,.014,5)
+       shaft([.171,.643,0],[.361,.426,.082],.115,red,.079)
+       shaft([.361,.428,.082],[.277,.334,.218],.109,bronze,.076)
+       shaft([-.14,.617,0],[-.326,.663,.154],.112,red,.096)
+       shaft([-.325,.61,.157],[-.355,.935,.177],.064,peacock,.054)
+       shaft([-.269,1.113,.139],[-.387,.906,.221],.162,red,.157,6)
+       shaft([-.377,.93,.218],[-.427,.847,.244],.172,glint,.177,6)
+       oval(-.391,.88,.392,.087,.064,red,bronze,6)
+     }
+     if(j===6){
+       bulb(-.052,.339,0,.316,.226,.216,bronze,gold,8)
+       shaft([-.052,.348,0],[-.052,.395,0],.32,glint,.309,9,false)
+       for(let i=-1;i<=1;i++)shaft([-.052+i*.151,.27,0],[-.052+i*.257,.006,i?0:.126],.063,gold,.032)
+       for(const s of sides){
+         const x=-.052+s*.204,y=.815+s*.067
+         shaft([-.052+s*.046,.487,0],[x,y,0],.061,lilac,.039)
+         bulb(x,y,0,.206,.203,.143,'#9d52c4','#f7baff',8)
+         for(const k of sides)eye(x+.062*k+.019*s,y+.062,.145,.042,s*.22)
+         oval(x+s*.022,y-.05,.146,.132,.061,coal,wine,8,.16*s)
+         for(let i=-1;i<=1;i++)panel(x+.06*i+s*.02,y-.026+.01*i*s,.154,.033,.041,glint,chalk)
+       }
+       key(-.05,.354,.233,.06)
+       shaft([.21,.327,0],[.405,.327,.027],.037,gold)
+       for(let i=0;i<2;i++)bezel(.407,.244+i*.169,.063,.084,.091,.028,gold,glint,9)
+     }
+   }
+   // The rail is behind the island. Fan out from the original hub and lift
+   // the central elbow clear of the horn tips. The outer pupils look inward.
+   for(let j=0;j<7;j++){
+     const s=j-3,x=10.5+s*1.2,hero=!s,c=halos[j],w=hero?.68:.577,h=hero?.986:.821
+     at(x,8.28,55.51)
+     const cy=h+.018
+     oval(0,cy,-.035,w,h,bronze,glint,20)
+     const rim=ring(20,t=>[w*cos(t),cy+h*sin(t),.056])
+     each(rim,(a,b,i)=>{
+       const back=([u,v])=>[u,v,-.035],inner=([u,v])=>[u*.895,cy+(v-cy)*.895,.039]
+       quad(a,b,back(b),back(a),bronze,gold,bronze,bronze)
+       quad(a,b,inner(b),inner(a),gold,glint,bronze,gold,.74+.26*sin(i*1.2))
+       const p=inner(a),q=inner(b),r=([u,v])=>[u*.68,cy+(v-cy)*.68,.018]
+       const shadow=mix(c,night,.69)
+       quad(p,q,r(q),r(p),shadow,shadow,c,c,.78+.22*cos(i*4))
+       tri([0,cy,-.021],r(p),r(q),mix(c,chalk,.48),c,c)
+     })
+     // Recessed brass drive ring with a velvet pad and a dark contact pool.
+     const rad=hero?.621:.49
+     turn(0,0,.264,[[0,rad,.27,bronze],[.045,rad,.27,glint],[.071,rad*.93,.255,gold],[.114,rad*.91,.243,velvet],[.117,0,0,night]],12)
+     for(let k=-2;k<=2;k++)oval(k*rad*.356,.054,.265+.273*Math.sqrt(1-(k*.356)**2),.014,.018,bronze,glint,5)
+     // In the approach view the handwheel projects over bay five. A second
+     // step under the shortest casting puts its worried mouth above the rim.
+     const lift=j===4?.218:0
+     if(lift)turn(-.061,.117,.278,[[0,.35,.217,bronze],[.032,.355,.222,gold],[.175,.308,.203,wine],[.2,.344,.216,red],[lift,0,0,night]],10)
+     at(x-(lift?.066:0),8.397+lift,55.164,hero?1.099:[1.003,1.054,.99,1,1.036,.985,1.068][j],-s*.104+(hero?.081:-.105))
+     figure(j,true)
+     if(hero){at(x+.48,8.397,54.993,.304,2.83);figure(3,false,true)}
+     at(10.5,0,52.5)
+     const X=x-10.5,Y=hero?10.304:9.948
+     const path=[[0,10.294,0],[.67*X,10.427,-1.41],[.947*X,10.443,-2.094],[X,10.414,-2.331],[X,Y+.113,-2.407],[X,Y,-2.407]]
+     for(let i=1;i<path.length;i++){
+       const p=path[i-1],q=path[i]
+       shaft(p,q,.074,gold,.074,8,false)
+       if(i===2||i===4){
+         const band=t=>p.map((a,k)=>a+(q[k]-a)*t)
+         shaft(band(.18),band(.56),.095,bronze,.095,8,false)
+         shaft(band(.225),band(.518),.101,c,.101,8,false)
+         shaft(band(.502),band(.572),.103,glint,.104,8,false)
+       }
+     }
+     turn(X,Y,-2.407,[[.076,.107,.107,bronze],[.011,.082,.082,glint],[-.075,.159,.159,bronze],[-.091,.158,.158,gold],[-.095,0,0,chalk]],9)
+     bulb(X,Y-.102,-2.407,.101,.045,.096,glint,chalk,7)
+   }
+   // Underside of the vault. Recessed opal spirals are picked out in decreasing
+   // sizes over the graduating green panels. The original beams remain fluted.
+   at(10.5,0,52.5)
+   for(let i=0;i<4;i++){
+     const a=-4+i*3
+     box(a+10.5,10.604,52,.216,.067,7.4,wine)
+     box(a+10.5,10.56,52,.071,.024,7.4,gold,0,0,0,true)
+     for(const s of sides)box(a+10.5+s*.134,10.62,52,.039,.099,7.4,bronze)
+   }
+   for(let k=0;k<5;k++){
+     const x0=[-5.5,-4,-1,2,5][k],x1=[-4,-1,2,5,5.5][k],x=(x0+x1)/2
+     quad([x0,10.698,4.44],[x1,10.698,4.44],[x1,10.698,-3.41],[x0,10.698,-3.41],peacock,sea,'#389226',peacock)
+     if(k===4)continue
+     for(let r=0;r<3;r++){
+       const z=2.97-2.51*r,rad=Math.min(1.195,(x1-x0)*.443)
+       for(let m=0;m<2;m++){
+         let last
+         for(let i=0;i<=23;i++){
+           const a=i*.334+m*Math.PI,t=.059+.94*i/23
+           const p=(d,y)=>[x+rad*cos(a)*(t+d),y,z+1.154*sin(a)*(t+d)]
+           const row=[p(-.174*t,10.674),p(.171*t,10.674)]
+           if(last)quad(last[0],last[1],row[1],row[0],sea,'#80cd35','#b6df2a',sea)
+           if(i%2===1){
+             const aperture=ring(7,b=>[x+rad*(cos(a)*(t+.098*t*cos(b))-sin(a)*.245*t*sin(b)),10.657,z+1.154*(sin(a)*(t+.098*t*cos(b))+cos(a)*.245*t*sin(b))])
+             each(aperture,(u,v)=>tri(p(0,10.642),u,v,chalk,i%4===1?glint:'#cbfa4e',gold))
+           }
+           last=row
+         }
+       }
+     }
+   }
+   turn(0,0,0,[[10.716,1.994,1.27,sea],[10.549,1.99,1.266,peacock],[10.49,1.81,1.169,mint],[10.469,1.66,1.071,sea],[10.471,0,0,night]],24)
+   turn(0,0,0,[[10.59,.637,.637,bronze],[10.406,.65,.65,gold],[10.375,.518,.518,bronze],[10.279,.5,.5,glint],[10.053,.35,.35,'#fd8a05'],[9.971,.158,.158,glint],[9.94,0,0,chalk]],16)
+   for(let i=0;i<16;i++){
+     const a=tau*i/16
+     tri([.5*cos(a),10.278,.5*sin(a)],[.35*cos(a-.121),10.054,.35*sin(a-.121)],[.35*cos(a+.121),10.054,.35*sin(a+.121)],gold,glint,i%3?bronze:glint)
+   }
+   // Angled, gold-edged fascia. Stroke lettering gives the crest room in the centre.
+   at(10.5,10.34,51.228,1,-.245)
+   const edge=(t,h,z)=>[t*1.769,h+.144*(1-t*t),z-.308*t*t+h*.39]
+   for(let i=-6;i<6;i++){
+     const a=i/6,b=(i+1)/6
+     for(const [bottom,top,c,d] of [[-.321,-.25,bronze,glint],[-.25,.208,night,peacock],[.208,.252,gold,glint]])
+       quad(edge(a,bottom,0),edge(b,bottom,0),edge(b,top,0),edge(a,top,0),c,c,d,d)
+     quad(edge(a,-.321,0),edge(b,-.321,0),edge(b,-.321,-.18),edge(a,-.321,-.18),gold,bronze,peacock,peacock)
+     quad(edge(a,.252,-.18),edge(b,.252,-.18),edge(b,-.321,-.18),edge(a,-.321,-.18),peacock,peacock,sea,sea)
+   }
+   const letters={F:['602','34'],I:['02','17','68'],G:['20685','54'],U:['0682'],R:['60253','48'],E:['2068','34'],V:['072'],A:['618','35'],L:['068'],T:['02','17']}
+   for(const [word,start] of [['FIGURE',-1.576],['VAULT',.351]])[...word].forEach((letter,i)=>{
+     const point=n=>edge((start+i*(start<0?.238:.27)+(n%3-1)*.079)/1.769,.122-Math.floor(n/3)*.157,.04)
+     for(const path of letters[letter])for(let k=1;k<path.length;k++)
+       shaft(point(+path[k-1]),point(+path[k]),.029,chalk,.029,5)
+   })
+   bulb(0,.116,.054,.211,.241,.104,bronze,glint,9)
+   panel(0,-.078,.122,.115,.237,gold,glint)
+   oval(0,.109,.167,.172,.122,coal,wine,12)
+   eye(0,.113,.18,.101)
+   // The island is a second fixture, three metres closer to the low camera.
+   // Stock addresses, shelf pitch and pick direction come from the original run.
+   const {b:[ix,iz,iw]}=D.items.find(item=>item.tag==='L6/I')
+   const iy=D.levels['1']+.08
+   const packs=stock.L6.find(run=>run.id==='L6/I').faces
+   for(const f of packs){
+     if(!f.key.startsWith('brief/'))continue
+     const col=Math.round(f.x/.4-.5),j=Math.floor((col-(col>7?1:0))/2)
+     const top=f.y>.6,window=(col%2===1)!==(col>7),c=halos[j],dark=mix(c,night,.718)
+     const x=ix+f.x,y=iy+f.y
+     at(x,y,iz)
+     const w=f.w*.488
+     // Wraps extend to the rear. The printed side spines sit behind the raised face.
+     const depth=window?.118:.087
+     for(const s of sides){
+       const a=s*w
+       quad([a,.01,-f.d],[a,.01,-depth],[a,.477,-depth],[a,.477,-f.d],night,dark,c,dark)
+       tri([a,.164,-depth],[a,.322,-depth],[a,.411,-f.d],gold,glint,c)
+     }
+     quad([-w,.477,-depth],[w,.477,-depth],[w,.477,-f.d],[-w,.477,-f.d],c,c,dark,dark)
+     panel(0,.242,-f.d,w*2,.469,dark,c)
+     panel(0,.241,-depth,w*2,.469,dark,window?mix(c,chalk,.46):c)
+     panel(0,.043,-.001,w*2,.078,night,velvet)
+     quad([-w,.082,-.001],[w,.082,-.001],[w,.082,-depth],[-w,.082,-depth],velvet,red,velvet,wine)
+     oval(0,.26,-depth+.003,.154,.194,window?dark:night,c,12)
+     if(top&&window){
+       bezel(0,.487,-depth,.056,.041,.017,bronze,glint,8)
+       // Bevel glints on the clear shell, with an open field over the face.
+       for(const s of sides){
+         quad([s*w,.12,-depth],[s*w,.423,-depth],[s*.15,.381,.008],[s*.15,.084,.008],dark,ice,'#fff3e6',c)
+         stroke(s*.149,.391,s*.114,.429,.012,.014,chalk)
+       }
+     }else{
+       for(const s of sides){
+         tri([s*w,.463,-depth+.009],[s*w,.33,-depth+.009],[s*.056,.45,-depth+.009],gold,glint,c)
+         star(.13*s,.169,-depth+.011,.038,.044,glint,4)
+       }
+     }
+     if(top&&col===7){
+       // An articulated hand on the sample station, under the ruby wheel.
+       at(x,y,iz+.052)
+       turn(0,.079,0,[[0,.164,.088,bronze],[.035,.156,.087,gold],[.043,0,0,peacock]],10)
+       shaft([-.037,.11,0],[0,.229,.009],.064,peacock,.05)
+       bulb(0,.252,.012,.109,.086,.051,gold,chalk)
+       for(let i=-1;i<3;i++){
+         shaft([i*.048-.024,.255,.02],[i*.047-.021,.37+.016*cos(i*2),.025],.025,glint,.026)
+         shaft([i*.047-.021,.37+.016*cos(i*2),.025],[i*.047-.029,.325,.066],.026,gold,.02)
+       }
+       shaft([-.09,.231,.037],[-.044,.293,.082],.03,chalk)
+     }else if(window){
+       const trial=col===7
+       const size=[.273,.274,.276,.229,.292,.259,.286][j]
+       at(x,y+.079,iz+.048,size,trial?Math.PI:Math.sin(col*2)*.176)
+       figure(j,false,trial)
+     }else{
+       // Die-cut art with oversize character features. The bottom editions
+       // reverse the colour blocks and use the same eye/key registration marks.
+       const main=['#304454',gold,ice,petrol,lime,red,lilac][j]
+       at(x,y+.244,iz+depth-.021,1,0)
+       star(0,0,0,.163,.202,top?gold:mix(c,chalk,.37),9)
+       if(j===0){
+         tri([-.127,-.102,.008],[.127,-.102,.008],[0,.162,.008],coal,petrol,night)
+         eye(-.032,.026,.016,.029)
+         eye(.03,.026,.016,.018)
+         for(let i=0;i<4;i++)stroke(-.063+i*.032,-.036-.042*(i%2),-.031+i*.032,-.078+.042*(i%2),.027,.011,chalk)
+         panel(.014,.136,.016,.029,.071,chalk,chalk,-.31)
+       }else if(j===3){
+         star(0,.033,.008,.143,.152,red,7)
+         oval(0,.011,.013,.116,.125,peacock,petrol)
+         eye(0,.061,.022,.064,0,sea)
+         oval(0,-.05,.022,.089,.044,red,coal)
+         for(let i=-1;i<2;i++)panel(.041*i,-.029,.025,.017,.026,chalk)
+       }else if(j===4){
+         oval(0,-.061,.007,.108,.083,'#869e04',lime)
+         for(let i=-1;i<2;i++){
+           stroke(.04*i,-.061,i*.086,i?.06:.115,.011,.024,lime)
+           eye(i*.086,i?.06:.115,.026,.039)
+         }
+         oval(0,-.056,.025,.056,.031,wine,coal)
+         panel(-.006,-.046,.031,.029,.023,chalk)
+       }else{
+         if(j===2)star(0,.064,.009,.142,.11,ice,9)
+         oval(0,-.046,.011,.11,.081,bronze,j===6?gold:main)
+         if(j===6){
+           for(const s of sides){
+             oval(s*.067,.063+.016*s,.017,.063,.068,'#7e54c2',lilac)
+             eye(.067*s,.071+.016*s,.023,.034,s*.22)
+           }
+         }else{
+           oval(0,.037,.018,.113,.091,main,chalk)
+           if(j===5){
+             panel(0,.057,.024,.208,.046,coal,night,.173)
+             panel(-.01,.061,.03,.129,.013,glint,chalk,.173)
+             panel(-.094,-.017,.031,.072,.13,red,gold,-.543)
+           }else for(const s of sides){
+             oval(s*.055,.033,.027,j===1?.051:.026,.056,j===1?sea:peacock,j===1?mint:night)
+             oval(s*.055-.009,.053,.032,.012,.015,chalk,chalk,5)
+           }
+         }
+       }
+     }
+   }
+   // Continuous piped rails with scalloped brass tips, each centred on a pair of packs.
+   at(ix+iw/2,iy,iz)
+   for(const y of [.325,.925,1.62]){
+     panel(0,y,.008,iw,.093,night,wine)
+     panel(0,y+.028,.012,iw,.014,mint,chalk)
+     panel(0,y-.032,.014,iw,.018,bronze,gold)
+     for(let i=-3;i<=3;i++){
+       const x=i*.823
+       tri([x-.364,y-.025,.016],[x+.363,y-.025,.016],[x,y-.121,.016],bronze,gold,glint)
+       oval(x,y-.038,.018,.084,.079,gold,glint,8)
+       oval(x,y-.038,.022,.064,.061,peacock,night,8)
+       key(x,y-.024,.028,.021)
+     }
+   }
+   panel(0,.159,.006,iw,.197,night,wine)
+   for(const s of sides)for(const h of [.212,1.6])panel(s*2.961,h,.031,.078,.199,bronze,glint)
+   // Keep the original glyph on the reverse of the ratchet. The wheel follows
+   // its centre, set back from the front lip where it cannot obscure the hero.
+   at(10.5,iy+1.97,52)
+   shaft([0,-.263,0],[0,-.233,.338],.069,bronze,.07)
+   oval(0,0,.058,.277,.277,bronze,gold,20)
+   bezel(0,0,.064,.278,.278,.041,gold,glint,20)
+   oval(0,0,.077,.214,.214,night,wine,20)
+   bezel(0,0,.11,.211,.211,.038,red,'#ff9190',18)
+   for(let i=0;i<16;i++){
+     const a=tau*i/16
+     panel(.25*cos(a),.25*sin(a),.081,.03,.012,bronze,glint,a)
+     if(i%4===0)stroke(0,0,.19*cos(a),.19*sin(a),.122,.034,red)
+   }
+   oval(0,0,.132,.083,.083,gold,glint,10)
+   oval(0,.014,.139,.025,.025,night)
+   panel(0,-.013,.14,.025,.049,night)
+   // The key rack is carried on the end return of the rear case, out of the aisle.
+   at(14.526,7.628,55.036,1,-.332)
+   panel(0,0,0,.309,1.19,night,wine)
+   for(const s of sides)panel(s*.158,0,.009,.024,1.23,bronze,gold)
+   for(let i=0;i<4;i++)for(const s of sides)key(s*.07,.487-i*.272,.031,.049)
+   const g=new THREE.BufferGeometry()
+   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
+   g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
+   const vault=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))
+   vault.name='Figure Vault · the seven moulds'
+   group('details1').add(vault)
  }
- put('seed',10.5,10.34,52.5,.44,.27,.44,C[6],0,0,0,true)
  group('details2')
  for(let j=0;j<4;j++){
     const z=37.6+2.7*j
