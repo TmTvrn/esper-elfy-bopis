@@ -4,8 +4,6 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import {placeCast} from './park-cast.mjs'
-import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import spoutTortoiseUrl from '../../../../art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb?url&inline'
 import asphaltInsertUrl from './logos/asphalt-jelly-insert.png?inline'
 import blueBasinBackUrl from './logos/blue-basin-backplate.png?inline'
 import gunkPortholeUrl from './logos/gunkworks-porthole.png?inline'
@@ -22,25 +20,6 @@ function imgMat(url,side=T.DoubleSide,alphaTest=0){
   const k=url+'|'+side+'|'+alphaTest
   if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:alphaTest>0,alphaTest,side}))
   return imgMats.get(k)
-}
-
-const gltfLoader=new GLTFLoader()
-let spoutPromise=null
-function placeSpoutTortoise(parent,base,[w,h,d],yaw=0){
-  if(!spoutPromise)spoutPromise=gltfLoader.loadAsync(spoutTortoiseUrl)
-  spoutPromise.then(({scene})=>{
-    const model=scene.clone()
-    const bounds=new T.Box3().setFromObject(model,true)
-    const size=bounds.getSize(new T.Vector3()), centre=bounds.getCenter(new T.Vector3())
-    const scale=Math.min(w/size.x,h/size.y,d/size.z)
-    if(!(scale>0 && Number.isFinite(scale))) return
-    model.scale.set(scale,scale,scale)
-    model.rotation.y=yaw
-    centre.y=bounds.min.y
-    model.position.copy(base).sub(centre.multiply(model.scale).applyAxisAngle(new T.Vector3(0,1,0),yaw))
-    parent.add(model)
-    globalThis.study?.draw?.()
-  })
 }
 
 // A small sky/softbox cube map so glossy black and chrome have something to reflect. Dark, with bright strips,
@@ -376,8 +355,8 @@ export default function build(){
     // Low dark-iron & brass-rimmed floor pad inside the 1 m pocket.
     put('box',cx,.02,cz,.78,.04,.9,0x14202e)
     put('box',cx,.042,cz,.8,.012,.92,0xb0743d)
-    // Wired locally via GLTFLoader + ?url&inline (spout_tortoise_b3_v2.glb, 2.0 MB); 3/4 pose faces west-southwest toward aisle.
-    placeSpoutTortoise(G,V(cx,.04,cz),[.8,.9,.86],yaw)
+    // Shared park-cast.mjs registry entry (spout_tortoise_b3_v2.glb); 3/4 pose faces west-southwest toward aisle.
+    placeCast(G,'spout_tortoise',V(cx,.04,cz),[.8,.9,.86],yaw)
     // Pouring lime ooze stream from the raised spout mouth down into the glass beaker at the pocket edge.
     const sx=cx+.404*sin(yaw), sz=cz-.404*cos(yaw)
     const bx=cx+.45*sin(yaw), bz=cz-.45*cos(yaw)
