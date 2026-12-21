@@ -31,6 +31,6 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 
 [Set 02 · WebGL grid, GPT Image studies and source shots](02/README.md)
 
-[Set 03 · new target images and camera positions](03/README.md)
+[Set 03 · WebGL grid, GPT Image studies and camera positions](03/README.md)
 
 [Set 04 · arrival, rail, freight and staff areas](04/README.md)

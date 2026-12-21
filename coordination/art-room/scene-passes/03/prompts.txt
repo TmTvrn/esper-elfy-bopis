@@ -2,7 +2,7 @@ Wonder Wheel • Set 03 • GPT Image
 
 Input 1 is the matching numbered screenshot. Other paths are relative to the project root.
 
-01    Clockwork Quintet    (midwayFront)
+01    Clockwork Quintet    (artMidwayFront)
 1   screenshots/01.jpg
 2   docs/plans/park/clock-garden.png
 3   docs/plans/park/cast-parade.png
