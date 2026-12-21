@@ -73,6 +73,115 @@ function scrollPlant(x,y,z,s,c1,c2,beads=true,turn=0){
  }
 }
 
+// One batch for all folded leaf blades and copper shell panels. The keel of each
+// blade rises above the margins so the underside reads clearly from the aisle.
+function orchard(){
+ const {beam,put,box}=ctx,positions=[],colors=[]
+ function face(a,b,c,tint){
+   const col=new T.Color(tint)
+   for(const [x,y,z] of [a,b,c]){
+     positions.push(x,y,-z)
+     colors.push(col.r,col.g,col.b)
+   }
+ }
+ const greens=[['#184936','#28624b'],['#276751','#41845b'],['#458746','#80b650'],['#18423f','#2a645d']]
+ function leaf(x,y,z,a,L,drop,tone){
+   const point=(u,v,h)=>[x+L*(u*cos(a)-v*sin(a)),y+h*L-u*drop,z+L*(u*sin(a)+v*cos(a))]
+   const root=point(0,0,0),mid=point(.43,0,.24),tip=point(1,0,-.04)
+   for(const side of [-1,1]){
+     const p=point(.34,.25*side,.09),q=point(.68,.19*side,.045)
+     const [dark,light]=greens[tone]
+     face(root,p,mid,dark)
+     face(mid,p,q,side>0?dark:light)
+     face(mid,q,tip,side>0?light:dark)
+   }
+ }
+ for(let j=0;j<4;j++)for(const side of [-1,1]){
+   const z=37.6+2.7*j,x=30+side*2.69
+   for(let n=0;n<3;n++){
+     const u=x+side*(n-1)*.71,h=17.62-n*.36,v=z+.42*(n-1)
+     beam([x,17.32,z],[u,h,v],.074,DKGREEN)
+     for(let k=0;k<7;k++){
+       const m=100*j+10*n+k+side
+       leaf(u,h,v,k*tau/7+j*.71+n,1.13+rnd(m)*.82,.31+.86*rnd(m+32),[0,1,3,2,1,0,3][(k+j+n)%7])
+     }
+   }
+ }
+ // Three split panels, opening toward the north aisle. The darker lower
+ // facets fold back into the husk, framing the illuminated kernel.
+ for(const [x,y,z,s,angle] of [
+   [33.83,15.98,45.95,.78,0],[32.28,16.14,44.65,.43,.12],
+   [28.22,16.05,45.18,.55,-.53],[32.53,15.97,42.27,.54,.06],
+   [28.52,15.8,42.43,.46,-.42],[31.83,15.72,39.7,.43,-.1],
+   [28.7,16.12,39.5,.55,-.6],[30.31,15.41,37.8,.39,-.32]
+ ]){
+   const stem=[x,y+s,z],join=[x+.16,y+s+.29,z-.12]
+   beam(stem,join,.043,'#a75827')
+   beam(join,[x>30?32.68:27.52,17.39,z-.14],.049,'#965229')
+   put('stone',x,y-.14*s,z,.55*s,.88*s,.54*s,'#ffb327',0,angle)
+   put('stone',x,y-.12*s,z,.49*s,.78*s,.48*s,'#ffce43',0,angle+.38,0,true)
+   for(let k=0;k<3;k++){
+     const a=angle+tau*k/3
+     const point=(r,h,t)=>[x+s*r*cos(a+t),y+s*h,z+s*r*sin(a+t)]
+     const spine=point(.85,.46,0),tip=point(1.14,-.6,0),fold=point(.75,-.28,0),base=point(.22,-1.12,0)
+     for(const side of [-1,1]){
+       const edge=point(.62,.45,.8*side),lip=point(.81,.14,.72*side)
+       face(stem,spine,edge,side>0?'#ff9554':'#df632d')
+       face(edge,spine,lip,'#f4793a')
+       face(spine,lip,tip,side>0?'#d35128':'#ff8740')
+       face(tip,lip,fold,'#913e20')
+       face(fold,lip,base,side>0?'#ba4921':'#83331c')
+     }
+   }
+ }
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ geometry.computeVertexNormals()
+ add('garden2',new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.9})))
+
+ // Fit lids and lift handles around the three existing garden kit cartons.
+ const top=FY+1,x=30.453
+ for(const z of [47.738,48.158,48.578]){
+   box(x,top+.348,z,.307,.106,.405,'#efa532')
+   box(x,top+.285,z,.31,.031,.407,'#55312a')
+   box(x,top+.282,z+.21,.078,.103,.022,'#ffe1a0')
+   put('stone',x,top+.277,z+.226,.018,.018,.012,'#815036')
+   for(const dir of [-1,1]){
+     box(x+dir*.083,top+.435,z,.032,.08,.047,'#653529')
+     box(x+dir*.155,top+.286,z,.018,.098,.061,BRASS)
+   }
+   box(x,top+.47,z,.193,.03,.047,'#57362d')
+ }
+ function sprout(u,h,v,r,color,beads){
+   const p=(dx,dy)=>[u+dx*r,h+dy*r,v+dx*r*.38]
+   beam(p(0,0),p(0,.82),r*.125,color)
+   for(const d of [-1,0,1]){
+     const end=p(.43*d,d?.74:1)
+     beam(p(0,.32),p(.21*d,.65),r*.12,color)
+     beam(p(.21*d,.65),end,r*.12,color)
+     put('round',...end,r*.16,r*.16,r*.16,beads?BEAD[d+1]:color)
+   }
+ }
+ box(30.9,top+.017,48.655,.5,.034,.349,'#bb7862')
+ for(const dir of [-1,1]){
+   box(30.9+dir*.24,top+.04,48.655,.024,.074,.356,'#ffdbac')
+   box(30.9,top+.04,48.655+dir*.166,.49,.074,.023,'#efb780')
+   sprout(30.9+dir*.105,top+.032,48.65,.142,dir>0?'#ed7343':'#9ead48',false)
+ }
+ // A narrow display ledge in front of the stone courses.
+ for(const z of [40.13,42.17,46.61]){
+   box(34.46,FY+2.22,z,.48,.073,1.68,'#ecbd86')
+   for(let j=0;j<3;j++){
+     const v=z+(j-1)*.48
+     box(34.45,FY+2.35,v,.31,.19,.39,'#c66437')
+     box(34.45,FY+2.439,v,.34,.052,.418,'#ef8748')
+     if(j===1)scrollPlant(34.45,FY+2.45,v,.45,'#c2dc46','#8eb934',false,1.4)
+     else sprout(34.45,FY+2.45,v,.38,j?'#edb432':'#6abac9',true)
+   }
+ }
+}
+
 export default function build(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  const Y=FY
@@ -164,19 +273,7 @@ export default function build(){
    put('round',...c,.24,.24,.24,'#241a1a')
    put('seed',...c,.12,.12,.12,'#ffb845',0,0,0,true)
  }
- // --- Canopy (§5 layer 2): copper seed lanterns on cords from the lantern frame, each with a collar of amber drips.
- for(let i=0;i<7;i++){
-   const x=26.9+rnd(i+20)*5.6,z=38.2+i*1.35,y=15.6+rnd(i)*1.6,s=.28+.14*rnd(i+4)
-   beam([x,18.35,z],[x,y+s,z],.012,'#5a4a2a')
-   // Copper husks split to expose the same amber seed as the camp lantern.
-   put('stone',x,y-s*.25,z,s*.63,s*1.14,s*.63,'#ffbd58',0,i,0,true)
-   put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
-   for(let k=0;k<4;k++){
-     const a=i+k*tau/4,dx=cos(a),dz=sin(a)
-     put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,COPPER,0,a,.27)
-     put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,AMBER,0,0,0,true)
-   }
- }
+ orchard()
  // --- Terrace stage and display islands in the north bay (z 49–52): Drifting Terrace garden, Pod Guard, Rootlight.
  // Drifting Terrace (057): a stepped brick terrace under Glowcurl with a looped bonsai, downlit.
  for(const [w,d,h,y0,c] of [[2.7,1.5,.35,0,'#e8b07a'],[2.2,1.15,.35,.35,'#d99a62'],[1.7,.8,.3,.7,'#e8b07a']])

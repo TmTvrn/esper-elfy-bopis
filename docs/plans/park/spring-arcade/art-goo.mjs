@@ -185,6 +185,7 @@ function gunkHead(a,cw,ch){
 export default function build(){
   const {put,group}=ctx
   const G=group('goo0')
+  gloxnor(G)
   const env=sky()
   const std=(color,o={})=>new T.MeshStandardMaterial({color,envMap:env,roughness:.12,metalness:0,envMapIntensity:1,...o})
   const gooM=std(0x05060a,{roughness:.07,envMapIntensity:1.15})
@@ -675,4 +676,159 @@ export default function build(){
       for(const [u,h,r] of [[.2,.82,.04],[.75,.815,.05],[-1.0,.81,.035]])f.ball(u,h,.5,r,r*.3,r,LIME)  // gunk puddles on the bench
     }
   }
+}
+
+// A second skin over the theatre armature. Bake colour by facet so the underside
+// of the hand stays legible against the dark vault, even without local lights.
+function gloxnor(group){
+  const pos=[],rgb=[]
+  const plum=0x8a438a, bruise=0x542754, shadow=0x331b39, lime=0xd4ff08, acid=0xb5ea08, gold=0xffb541
+  // Sections run down, toward the viewer, or across the room. The last
+  // two dimensions are radii in the section plane.
+  function shell(rows,axis='y',n=8){
+    let prev
+    for(const [x,y,z,w,d,c] of rows){
+      const ring=Array.from({length:n},(_,j)=>{
+        const a=2*PI*(j+.5)/n,u=w*cos(a),v=d*sin(a)
+        return axis==='y'?[x+u,y,z+v]:axis==='z'?[x+u,y+v,z]:[x,y+u,z+v]
+      })
+      if(prev) for(let j=0;j<n;j++){
+        const k=(j+1)%n,a=2*PI*k/n
+        const brightness=.69+.23*(axis==='z'?sin(a):-sin(a))-.12*cos(a)
+        const col=new T.Color(c).multiplyScalar(brightness)
+        for(const p of [prev[j],prev[k],ring[k],ring[k],ring[j],prev[j]]){
+          pos.push(p[0]-34,p[1],-18-p[2]);rgb.push(col.r,col.g,col.b)
+        }
+      }
+      prev=ring
+    }
+  }
+  const part=(shape,x,y,z,w,h,d,c,roll=0,lit=false)=>ctx.put(shape,...L(x,y,z),w,h,d,c,0,0,roll,lit)
+  const lump=(...args)=>part('round',...args)
+  function leak(x,y,z,h,r){
+    const end=y-h
+    shell([[x,y,z,r*1.8,r],[x,y-h*.19,z,r*.64,r*.55,lime],
+      [x,end+r*1.4,z,r*.33,r*.32,acid],[x,end+r*.65,z,r*.7,r*.68,lime],
+      [x,end+r*.23,z,r*.53,r*.51,lime],[x,end,z,0,0,acid]],'y',7)
+  }
+  // Arch of the forearm and broad heel of the palm.
+  shell([[-3.6,3.23,8.15,.94,1.2],[-2.65,3.39,8.05,1.27,1.46,bruise],
+    [-2.04,3.9,7.65,1.06,1.24,plum],[-1.33,4.24,7.02,.87,1.1,bruise],
+    [-.75,4.68,6.43,.76,1.05,plum],[.18,4.82,5.96,.6,.71,bruise]],'x')
+  shell([[.04,4.81,6.55,.4,.4],[.08,4.84,6,1.17,.81,bruise],
+    [.18,4.8,5.45,1.47,.85,shadow],[.17,4.72,5.03,1.25,.68,bruise],
+    [.18,4.7,4.82,.76,.36,shadow]],'z')
+  for(let i=0;i<4;i++){
+    const x=-.93+.81*i,z=4.48+.119*i,y=4.03+.09*(i%2),root=(x-.2)*.7+.18
+    shell([[root,4.8,5.85,.35,.35],[root,4.72,5.39,.44,.48,bruise],
+      [x,4.47,z+.31,.42,.59,shadow],[x,4.32,z-.05,.4,.54,plum],
+      [x,4.25,z-.28,.33,.37,bruise],[x,4.22,z-.37,.16,.17,shadow],
+      [x,4.21,z-.38,0,0,shadow]],'z')
+    shell([[x,y+.28,z-.18,.15,.15],[x,y+.05,z-.17,.224,.22,gold],
+      [x+.01,y-.21,z-.12,.13,.15,gold],[x-.04,y-.49,z+.04,0,0,0xee9832]],'y',6)
+    if(i===3)continue
+    // Two stretched membranes meet at a pendant tear over the lane.
+    for(const offset of [0,.15]){
+      const bridge=[]
+      for(let j=0;j<=6;j++){
+        const t=j/6,bow=4*t*(1-t)
+        bridge.push([x+.69*t+.06,4.22+offset-(.25+offset*.55)*bow,z+.03+t*.12+offset,
+          (.099-.057*bow)*(offset?.58:1),.052,offset?lime:acid])
+      }
+      shell(bridge,'x',5)
+    }
+    leak(x+.405,4.04,z+.09,.41+i*.098,.081)
+  }
+  shell([[-.75,4.75,6,.36,.41],[-1.22,4.47,5.91,.41,.39,plum],
+    [-1.49,4.12,5.38,.31,.33,bruise],[-1.55,3.77,5.14,.22,.24,shadow]])
+  shell([[-1.55,3.82,5.14,.19,.22],[-1.62,3.58,5.19,.095,.11,gold],[-1.57,3.47,5.36,0,0,gold]])
+  leak(-1.38,4.3,5.04,.71,.089)
+  // The face tilts toward the aisle. Deep sockets frame a pair of hot slits.
+  lump(-4.25,3.06,7.71,1.57,1.47,1.39,0xa74e9f)
+  lump(-3.27,3.07,6.48,1.02,.56,.41,0x290e2a,.07)
+  lump(-3.28,2.83,6.36,.96,.29,.39,0x83407e,.08)
+  for(const s of [-1,1]){
+    const x=-3.3+s*.48
+    lump(x,3.77,6.24,.52,.307,.24,0x200d22,s*.42)
+    lump(x,3.76,6.025,.304,.144,.095,0xff720d,s*.41,true)
+    lump(x-.05*s,3.72,5.954,.087,.086,.038,0xffbc32,0,true)
+    lump(x,4.07,6.11,.664,.274,.37,0xb958b6,s*.46)
+    lump(-3.31+s*.88,3.39,6.4,.35,.44,.33,0x944098,-s*.39)
+    for(let i=0;i<4;i++){
+      const t=.126+i*.193,tx=-3.3+t*s,ty=3.32+.3*t*t+.055*s
+      shell([[tx,ty+.095,6.024,.075,.062],[tx,ty,5.989,.113,.098,0xffdf78],
+        [tx-.035,ty-.224-.09*(i%2),5.944,.062,.05,gold],[tx-.068,ty-.35-.079*(i%2),5.982,0,0,gold]],'y',5)
+    }
+  }
+  lump(-3.3,3.56,6.035,.3,.197,.206,0x622659)
+  for(const s of [-1,1])lump(-3.3+.113*s,3.53,5.857,.058,.071,.047,0x170b23,s*.5)
+  shell([[-3.28,4.86,7.05,.19,.05],[-3.35,4.7,6.51,.35,.092,lime],
+    [-3.31,4.45,6.04,.23,.067,acid],[-3.38,4.04,5.83,.082,.066,lime]],'z')
+  leak(-3.38,4.11,5.83,.28,.066)
+  lump(-2.97,2.89,5.989,.464,.084,.141,acid,.07,true)
+  leak(-3.18,2.93,5.99,1.14,.119)
+  leak(-2.78,2.97,5.99,.691,.091)
+  // Weight on the rail, with the flood splitting over individual knuckles.
+  shell([[-4.31,3.44,7.04,.94,.92],[-3.93,3.07,6.36,.91,.89,plum],
+    [-3.59,2.42,5.57,1.01,.79,bruise],[-3.34,2.11,4.93,.88,.64,plum],
+    [-3.34,1.92,4.72,.71,.42,shadow]],'z')
+  for(let i=0;i<4;i++){
+    const x=-3.85+.389*i
+    shell([[x,2.41,4.99,.14,.19],[x+.03,2.26,4.78,.25,.36,plum],
+      [x+.09,2.01,4.61,.236,.302,bruise],[x+.12,1.61,4.56,.19,.21,shadow]])
+    shell([[x-.23,3.85,6.92,.165,.12],[x-.21,3.66,6.47,.24,.085,lime],
+      [x-.19,3.01,5.54,.106,.088,acid],[x-.114,2.51,4.94,.166,.059,lime],
+      [x-.074,2.21,4.49,.075,.085,acid],[x-.032,1.65,4.44,.054,.052,lime]],'z',6)
+  }
+  // Return spout, with a bright crest and a deep copper catch pan.
+  shell([[2.54,4.96,5.72,.38,.23],[2.53,4.92,5.19,.443,.29,acid],
+    [2.52,4.69,4.65,.434,.284,lime],[2.51,4.39,4.37,.373,.211,lime],
+    [2.5,3.83,4.31,.364,.134,acid]],'z',10)
+  shell([[2.54,3.84,4.78,.69,.69],[2.54,3.68,4.78,.71,.71,0xf46a23],
+    [2.54,3.49,4.78,.381,.381,0x983221],[2.54,3.49,4.78,0,0,0x76221b]],'y',12)
+  leak(2.37,3.87,4.103,.448,.079)
+  for(let i=0;i<11;i++){
+    const z=4.31+i*1.18
+    shell([[-2.69,1.63,z,.062,.24],[-2.46,1.681,z,.073,.196,lime],
+      [-2.31,1.52,z,.102,.147,acid],[-2.235,1.35,z,.072,.111,lime]],'x')
+    leak(-2.226,1.43,z,.32+.42*sin(i*2.1)**2,.105)
+  }
+  for(let i=0;i<8;i++){
+    const z=2.25+1.94*i
+    part('box',-2.176,1.05,z,.139,.92,.147,0x42374c,.251)
+    for(let j=0;j<6;j++){
+      const r=.087+.099*sin(j*2+i)**2,t=z+.21+j*.296,h=.82+.29*sin(i+j*4)**2
+      lump(-2.203,h,t,.082,r,r,j%2?0xb6ec0a:0x8bcd08,0,true)
+      lump(-2.137,h+r*.47,t-r*.16,.024,r*.22,r*.29,0xfaff94,0,true)
+    }
+  }
+  // Wall stock sits between Nightsilk and Galltank, clear of the existing display.
+  for(const z of [5.02,6.59]){
+    part('box',5.683,1.134,z,.17,2.27,1.56,0x63232f)
+    part('box',5.423,.42,z,.76,.84,1.56,0xbb4732)
+    for(const y of [.84,1.49,2.18]){
+      part('box',5.382,y,z,.754,.093,1.56,0xf39249)
+      if(y>2)continue
+      for(let j=0;j<3;j++){
+        const t=z+(j-1)*.471,h=y+.251,c=[0xff971b,0x33ed9a,0xe842cd][j]
+        if(z<6&&y<1&&j<2){
+          part('box',5.33,y+.127,t,.45,.159,.46,0xfbaf23)
+          part('box',5.33,y+.211,t,.38,.016,.39,0x985524)
+          continue
+        }
+        lump(5.282,h,t,.19,.208,.201,c)
+        for(const s of [-1,1]){
+          lump(5.15,h+.039,t-.079+s*.064,.039,.042,.039,0x28112a)
+          lump(5.292,h+.201,t+.092*s,.031,.102,.031,c)
+          lump(5.292,h+.285,t+.092*s,.053,.056,.053,c)
+          lump(5.221,h-.127,t+.152*s,.085,.084,.075,c)
+        }
+      }
+    }
+    for(const s of [-1,1])part('box',5.396,1.503,z+s*.756,.77,1.414,.053,0xc34b40)
+  }
+  const mesh=new T.BufferGeometry()
+  mesh.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  mesh.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  group.add(new T.Mesh(mesh,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
 }

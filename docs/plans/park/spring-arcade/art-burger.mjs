@@ -14,12 +14,13 @@ import wordmarkArt from './logos/dripburger-wordmark.png?inline'
 // Art Room #45 N4: the DRIPBURGER #58 menu photograph (Products 58, NB3 4K 4672 x 3504, 4:3, no lettering in it), runtime copy 512 x 384 (see applied/imgN4.md).
 import menuPhoto from './logos/dripburger-menu.png?inline'
 // Preview F3: Melt House 9:16 cone print (Products 23-24, 288 x 512 runtime copy of the F3 proof; see applied/prevF3.md).
+import meltLogo from './logos/melt-house.png?inline'
 import conePrint from './logos/melthouse-cone-print.png?inline'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
 const BUN='#f0a23e',BUN2='#d98a2c',PATTY='#4a2f2a',CHEESE='#ffc933',LEAF='#7bdc57',BEET='#e0457b',MUSH='#6b4a3a',STEEL='#aebfc4',STEEL2='#2f3a45'
-const BROWN='#4a2118',RED='#c8312a',YEL='#f4b43a',TEAL='#2f8f86',BLUE='#2f6fb0',CHOC='#4b2a1c',WAFFLE='#d9a55a'
+const RED='#c8312a',YEL='#f4b43a',TEAL='#2f8f86',WAFFLE='#d9a55a'
 const JPINK='#ff7fb6',JLILAC='#b48ae6',RUBY='#d6203f',FLAN='#e8a03a',JAM='#c8102e',SKIN='#9fb4ff',MINT='#9ff0d8'
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 const ANG={e:Math.PI/2,w:-Math.PI/2,n:Math.PI,s:0}
@@ -101,34 +102,41 @@ export default function build(){
    return a
  }
  // ---------------------------------------------------------------------------------------------------------
- // The hero burger. Layers are built from the bottom up; gap > 0 floats them apart (the Sky Canteen ceiling stack).
- function burger(x,h,z,r,gap=0,seed=0){
-   let y=h
-   const lay=(t,fn)=>{fn(y+t/2);y+=t+gap}
-   lay(.17*r,m=>S('post',x,m,z,r,.17*r,r,BUN2))                                    // heel
-   lay(.06*r,m=>{S('post',x,m,z,r*.93,.06*r,r*.93,'#ff8f6b')                       // sauce
-     for(let i=0;i<5;i++){const t=i*1.26+seed;S('seed',x+cos(t)*r*.9,m-.01*r,z+sin(t)*r*.9,.1*r,.06*r,.1*r,'#ff8f6b')}})
-   lay(.05*r,m=>S('post',x,m,z,r*.92,.05*r,r*.92,BEET))                            // beet slice
-   lay(.09*r,m=>{S('post',x,m-.02*r,z,r*.8,.04*r,r*.8,'#5bb940')                    // frill
-     for(let i=0;i<12;i++){const t=i*tau/12+seed;S('stone',x+cos(t)*r*.88,m+.02*r*sin(i*2.1),z+sin(t)*r*.88,.2*r,.06*r,.2*r,i%2?LEAF:'#a6ec6a',false,0,t,0)}})
-   lay(.18*r,m=>{S('post',x,m,z,r*.94,.18*r,r*.94,PATTY)                          // black-bean patty
-     for(let i=0;i<9;i++){const t=i*2.4+seed;S('seed',x+cos(t)*r*.6*rnd(i+seed),m+.08*r,z+sin(t)*r*.6*rnd(i+3+seed),.07*r,.04*r,.07*r,i%2?'#2a1b24':'#7a4a3a')}})
-   lay(.04*r,m=>{S('box',x,m,z,r*1.55,.04*r,r*1.55,CHEESE,false,0,.78,0)           // melted cheese with corner drips
-     for(let i=0;i<4;i++){const t=.78+i*Math.PI/2;S('box',x+cos(t)*r*.97,m-.1*r,z+sin(t)*r*.97,.1*r,.2*r,.1*r,CHEESE)}})
-   lay(.18*r,m=>S('post',x,m,z,r*.94,.18*r,r*.94,PATTY))
-   lay(.2*r,m=>{for(let i=0;i<3;i++){const t=i*2.1+seed;S('dome',x+cos(t)*r*.4,m-.1*r,z+sin(t)*r*.4,r*.45,.26*r,r*.45,MUSH)}   // portobello caps
-     S('post',x,m-.08*r,z,r*.5,.06*r,r*.5,'#c9a98a')})
-   lay(.26*r,m=>{for(let i=0;i<16;i++){const t=i*2.4+seed,u=r*.7*rnd(i+seed+7)             // crispy onion strings
-     S('post',x+cos(t)*u,m-.04*r+(i%4)*.04*r,z+sin(t)*u,.035*r,r*.75,.035*r,i%3?'#e89232':'#f4b858',false,rnd(i)*3,t,rnd(i+9)*3)}})
-   lay(.07*r,m=>{S('round',x,m,z,r*.7,.06*r,r*.7,'#ff9a8c')                           // sauce crown and drips
-     for(let i=0;i<6;i++){const t=i*1.05+seed;S('box',x+cos(t)*r*.62,m-.08*r,z+sin(t)*r*.62,.07*r,.2*r,.07*r,'#ff9a8c')}})
-   S('dome',x,y,z,r*1.02,.56*r,r*1.02,BUN)                                               // crown bun
-   for(let i=0;i<18;i++){const t=i*2.4+seed,a=.15+.75*rnd(i+seed+11),rr=r*.95*Math.cos(a)*(.4+.6*rnd(i)),hh=.56*r*Math.sin(a)
-     S('seed',x+cos(t)*rr,y+hh*.97,z+sin(t)*rr,.05*r,.025*r,.05*r,CREAM)}
-   return y+.56*r
+ // Stacked pendant, menu relief and sample on the pickup stand share the same silhouette.
+ function burger(x,h,z,r,lamp=false){
+   const disk=(y,t,d,c,lit=false)=>S('post',x,h+y*r,z,d*r,t*r,d*r,c,lit)
+   disk(.085,.17,1,lamp?'#ddff19':BUN,lamp)
+   if(lamp){
+     disk(-.026,.06,.88,BUN2)
+     disk(-.06,.035,.83,'#fff6ad',true)
+     S('band',x,h-.078*r,z,.84*r,.84*r,r,'#ffec37',true,Math.PI/2)
+   }
+   disk(.23,.11,.89,'#558a20')
+   for(let i=0;i<16;i++){
+     const a=i*tau/16
+     S('box',x+.92*r*cos(a),h+.31*r,z+.92*r*sin(a),.31*r,.14*r,.44*r,i%2?'#b8ee16':'#d3fc23',false,0,a,0)
+     S('tri',x+.99*r*cos(a),h+.37*r,z+.99*r*sin(a),.42*r,.125*r,.16*r,'#c4ef24',false,0,a+Math.PI/2)
+   }
+   disk(.535,.18,.95,'#f11440')
+   disk(.785,.27,.93,'#5a241b')
+   disk(.967,.09,1,'#ffbd09')
+   for(let i=0;i<4;i++){
+     const a=i*tau/4+.16
+     S('tri',x+.942*r*cos(a),h+.958*r,z+.942*r*sin(a),.88*r,.18*r,.15*r,'#ffce0b',false,0,a+Math.PI/2,Math.PI)
+   }
+   disk(1.105,.145,.96,'#b34a16')
+   S('dome',x,h+1.17*r,z,r,.5*r,r,'#ff8b24')
+   for(let i=0;i<10;i++){
+     const a=i*tau/10,d=i%2?.73:.88
+     S('box',x+d*r*cos(a),h+(1.17+.5*Math.sqrt(1-d*d))*r,z+d*r*sin(a),.105*r,.036*r,.067*r,'#ffde79',false,0,a,-.72)
+   }
  }
- // stainless fixtures
- const steel=(x0,x1,h0,h1,z0,z1)=>B(x0,x1,h0,h1,z0,z1,STEEL)
+ const CHERRY='#e21740',PLUM='#381136',SOUR='#d4f518'
+ // Capsule ends with a broad flat front.
+ function slab(x,z0,z1,y,t,d,c){
+   B(x-d/2,x+d/2,y,y+t,z0+d/2,z1-d/2,c)
+   for(const z of [z0+d/2,z1-d/2])S('post',x,y+t/2,z,d/2,t-.002,d/2,c)
+ }
  // =========================================================================================================
  // 1. THE KITCHEN LINE (against the east face of the L4/W wall, x -20.2). Open to the guests, over the counter.
  // =========================================================================================================
@@ -152,15 +160,33 @@ export default function build(){
   // assembly table with ingredient tubs
   B(-20.15,-19.5,0,.9,8.75,10.0,STEEL);B(-20.15,-19.5,.9,.93,8.75,10.0,CREAM)
   ;[LEAF,BEET,MUSH,'#f4b858','#ff9a8c'].forEach((c,i)=>{B(-20.0,-19.65,.93,1.05,8.82+i*.23,8.82+i*.23+.19,c)})
-  // heat-lamp pass rail above the counter back edge, with wrapped burgers waiting
-  for(const z of [5.95,8.1,10.15])rod(-18.4,z,1.1,1.75,.02,STEEL)
-  B(-18.45,-18.35,1.72,1.78,5.9,10.25,ORANGE,true)
-  for(let i=0;i<5;i++){const z=6.3+i*.8
-    B(-18.33,-18.05,1.1,1.32,z-.11,z+.11,i%2?PINK:CYAN)               // paper wrapper
-    S('dome',-18.19,1.32,z,.13,.09,.13,BUN)}
+  // Juice shelf beside the pickup window. Each fruit has a tiny leaf.
+  B(-20.08,-19.4,1.42,1.49,5.91,8.03,CREAM)
+  for(let i=0;i<4;i++){
+    const z=6.2+.47*i,c=[JPINK,LILAC,'#ffdc69',LIME][i]
+    B(-19.92,-19.48,1.49,1.83,z-.2,z+.2,c)
+    S('tri',-19.7,1.83,z,.44,.1,.4,c)
+    B(-19.72,-19.68,1.92,1.95,z-.2,z+.2,c)
+    S('round',-19.473,1.65,z,.016,.095,.086,[RUBY,VIOLET,ORANGE,JAM][i])
+    S('stone',-19.466,1.75,z+.03,.02,.034,.066,TEAL,false,.5)
+  }
+  // Apron and antennae of the little cyclops in the pass.
+  const a=F('e',-18.95,1.55,8.69)
+  a.q('round',0,-.34,0,.22,.26,.16,PINK)
+  a.q('box',0,-.33,.135,.27,.27,.05,CREAM)
+  a.q('round',0,.04,0,.236,.19,.21,CYAN)
+  a.q('round',0,.04,.175,.112,.116,.065,CREAM)
+  a.q('round',.01,.04,.223,.084,.089,.04,INK2)
+  a.q('round',-.016,.075,.26,.022,.022,.012,CREAM,true)
+  for(const d of [-1,1]){
+    beam(a.W(.08*d,.17,0),a.W(.16*d,.33,0),.019,CYAN)
+    a.q('round',.16*d,.33,0,.058,.058,.058,PINK)
+    a.q('round',.21*d,-.32,0,.08,.14,.08,CREAM,false,d*.36)
+  }
   // hood: lower lip with warm light, flue to the ceiling, ingredient chute from the Source Garden
   B(-20.2,-19.0,2.25,2.7,5.9,10.3,STEEL)
-  B(-19.05,-19.0,2.22,2.3,5.9,10.3,ORANGE,true)
+  B(-19.5,-18.95,2.19,2.28,5.9,10.3,CREAM)
+  for(const z of [6.55,7.95,9.35])B(-19.45,-19.08,2.17,2.19,z-.3,z+.3,'#fff19c',true)
   B(-20.2,-19.45,2.7,4.8,7.4,8.6,STEEL)
   B(-20.2,-19.45,4.3,4.4,7.4,8.6,LIME,true)
  }
@@ -169,25 +195,19 @@ export default function build(){
  // =========================================================================================================
  // ---- Dripburger counter z 5.7..10.3 ---------------------------------------------------------------------
  {
-  B(-18.45,-17.55,0,.12,5.7,10.3,INK2)
-  B(-18.45,-17.57,.12,1.06,5.7,10.3,INK)
-  B(-18.55,-17.4,1.06,1.12,5.65,10.35,CREAM)                 // cream laminate top
-  // checkerboard band, the splash page's floor motif
-  for(let i=0;i<29;i++)for(let j=0;j<2;j++)B(-17.575,-17.54,.14+j*.11,.25+j*.11,5.74+i*.158,5.74+(i+1)*.158,(i+j)%2?LIME:VIOLET)
-  const f=F('e',-17.55,0,0)
-  // torn-paper sticker collage on the counter face (hot pink, cream, lime, cyan), taped
-  const collage=[[5.95,.8,.62,.5,PINK,-.05],[6.75,.68,.7,.46,CREAM,.04],[7.55,.78,.62,.5,CYAN,-.03],[8.3,.7,.66,.48,LIME,.05],[9.0,.76,.7,.5,PINK,-.04],[9.85,.7,.5,.46,CREAM,.03]]
-  for(const [z,hh,w,hq,c,tl] of collage)f.q('box',z-5.95+5.95,hh,.02,w,hq,.03,c,false,tl)
-  // printed copy on the stickers
-  f.text('ORDER HERE',6.75,.68,.045,.62,.17,CREAM,INK)
-  f.text('EXTRA SAUCE',8.3,.7,.045,.6,.17,LIME,INK)
-  f.text('STACK IT UP',9.0,.76,.045,.62,.17,PINK,CREAM)
-  f.text('GRILLED HOT',7.55,.78,.045,.58,.15,CYAN,INK)
-  // tape
-  for(const z of [5.95,7.55,9.0])f.q('box',z+.2,1.0,.04,.3,.09,.02,LILAC,false,.35)
-  wink('e',-17.55,.83,10.0,.38,.075)                           // A1 winking alien girl die-cut sticker, bottom-right of the face (top edge 1.02, under the laminate)
+  slab(-18,5.72,10.28,0,.123,.78,PLUM)
+  slab(-18,5.7,10.3,.12,.87,.92,CHERRY)
+  slab(-17.98,5.63,10.37,.99,.13,1.13,CREAM)
+  for(let i=0;i<22;i++)for(let j=0;j<2;j++)B(-17.56,-17.53,.13+j*.143,.273+j*.143,6.02+i*.18,6.2+i*.18,(i+j)%2?SOUR:VIOLET)
+  for(let i=0;i<8;i++){
+    const z=6.25+i*.5
+    for(const [x,h,c] of [[-17.526,.94,'#9c1239'],[-17.49,1,SOUR]])
+      S('tri',x,h,z,.51,.16,.058,c,false,0,Math.PI/2,Math.PI)
+  }
+  B(-17.57,-17.48,.957,.99,6,10,'#99ac10')
+  for(let i=0;i<4;i++)slab(-17.96,5.92,6.46,1.12+i*.063,.06,.38,[JAM,PINK,SOUR,BUN][i])
   // Guest-facing readers. Keep the cyan glass proud of its bezel, with a receipt slot below.
-  for(const z of [6.4,8.7]){
+  for(const z of [6.67,9.34]){
     B(-18.1,-17.85,1.12,1.2,z,z+.3,INK2)
     B(-18.1,-17.88,1.2,1.42,z+.02,z+.28,INK2)
     B(-17.88,-17.872,1.225,1.395,z+.04,z+.26,CYAN,true)
@@ -195,22 +215,26 @@ export default function build(){
     B(-17.842,-17.837,1.155,1.165,z+.07,z+.23,INK2)
   }
   // display: a hero stack on a cake riser, flanked by drink cups
-  S('post',-17.95,1.2,7.95,.32,.16,.32,INK2);S('post',-17.95,1.29,7.95,.36,.03,.36,LIME)
-  burger(-17.95,1.31,7.95,.27,0,2)
-  for(const [z,c] of [[7.3,PINK],[8.6,CYAN]]){S('flute',-17.9,1.26,z,.07,.28,.07,c);S('post',-17.9,1.42,z,.075,.03,.075,CREAM);beam([-17.9,Y+1.38,z],[-17.86,Y+1.62,z+.02],.012,PINK)}
-  // pickup bag stack on the pickup end is handled with the L4/I table below
+  S('post',-18.08,1.22,9.02,.19,.2,.19,PLUM)
+  S('post',-18.08,1.34,9.02,.26,.045,.26,CREAM)
+  burger(-18.08,1.37,9.02,.197)
+  for(const [z,c] of [[7.25,SOUR],[7.58,'#ff1974']]){
+    S('post',-17.9,1.126,z,.14,.012,.14,PLUM)
+    S('flute',-17.9,1.243,z,.12,.23,.12,c,false,Math.PI)
+    S('dome',-17.9,1.36,z,.115,.065,.115,CREAM)
+    beam([-17.9,Y+1.38,z],[-17.9,Y+1.53,z],.014,CREAM)
+  }
  }
- // ---- MELT HOUSE counter z 2.7..5.4, side by side with Dripburger ---------------------------------------------
+ // Melt House
  {
-  B(-18.45,-17.55,0,.12,2.7,5.4,'#3a1a14')
-  B(-18.45,-17.57,.12,1.0,2.7,5.4,RED)
-  B(-18.55,-17.4,1.0,1.06,2.65,5.45,CREAM)
-  // scalloped cream awning-trim along the face (teeth)
-  for(let i=0;i<13;i++)S('half',-17.555,1,2.85+i*.2,.2,.13,.04,CREAM,false,0,Math.PI/2,Math.PI)
-  const f=F('e',-17.55,0,0)
-  f.q('box',4.05,.55,.02,2.5,.3,.03,YEL)                         // golden band
-  f.text('SCOOPS THAT HIT HOME',3.35,.55,.045,1.05,.22,BLUE,CREAM)
-  f.disc(4.8,.5,.03,.17,.03,YEL);f.text('FRESH DAILY',4.8,.5,.065,.3,.07,YEL,BROWN)
+  slab(-18,2.66,5.45,0,.12,.8,PLUM)
+  slab(-18,2.63,5.48,.12,.84,.92,'#c81336')
+  slab(-17.98,2.63,5.48,.96,.1,1.14,CREAM)
+  for(let i=0;i<9;i++){
+    const z=2.97+i*.27
+    S('half',-17.508,.967,z,.283,i%2?.203:.135,.09,'#95142c',false,0,Math.PI/2,Math.PI)
+    S('half',-17.47,.998,z,.283,i%2?.194:.126,.11,CREAM,false,0,Math.PI/2,Math.PI)
+  }
   // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
   ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{
     const z=3.15+i*.52
@@ -218,37 +242,16 @@ export default function build(){
     S('post',-18.17,1.085,z,.2,.01,.2,c)
     S('seed',-18.17,1.09,z,.17,.08,.17,c)
   })
-  // Five individual cone holders on a low teal rail.
-  B(-17.85,-17.61,1.06,1.085,2.81,5.09,TEAL)
   for(let i=0;i<5;i++){
-    const z=2.95+i*.5, x=-17.73
-    S('flute',x,1.14,z,.085,.11,.085,STEEL)
-    S('spire',x,1.22,z,.07,.3,.07,WAFFLE,false,Math.PI,0,0)
-    S('post',x,1.36,z,.085,.07,.085,TEAL)
-    S('seed',x,1.45,z,.1,.1,.1,i%2?CREAM:'#f2d3a4');S('seed',x,1.58,z,.08,.08,.08,CHOC)
-    S('seed',x,1.67,z,.035,.035,.035,RUBY,true)
+    const z=2.96+i*.54,x=-17.73,c=[JLILAC,CREAM,PINK,MINT,'#ffcb17'][i]
+    S('flute',x,1.17,z,.156,.22,.156,'#ffac28',false,Math.PI)
+    S('round',x,1.345,z,.214,.112,.214,c)
+    S('spire',x,1.478,z,.154,.165,.154,c)
   }
-  // Scoop resting beside the rack, handle toward the server.
-  S('seed',-17.65,1.101,5.24,.085,.041,.075,STEEL)
-  beam([-17.69,Y+1.09,5.24],[-17.99,Y+1.09,5.24],.016,STEEL)
-  beam([-17.86,Y+1.09,5.24],[-18.04,Y+1.09,5.24],.03,CHOC)
-  // vertical menu behind the counter (#24 palette: chocolate band, red field, cream wave, teal photo, yellow blob)
-  const m=F('e',-20.155,0,4.05)
-  m.q('box',0,2.0,0,1.5,2.7,.04,RED)
-  m.q('box',0,3.15,.02,1.5,.55,.04,BROWN)
-  m.q('seed',-.05,2.35,.02,.62,.4,.03,YEL);m.q('seed',.38,1.65,.025,.4,.28,.03,YEL)
-  m.q('seed',-.5,1.35,.02,.5,.18,.03,CREAM)                                   // cream wave at the foot
-  // Preview F3 (Art Room #45, f3-products-23-24-melt-house-r1): the 9:16 cone print fills the 1.17 m inset under the logo board, h 1.95..3.12, 0.658 m wide at
-  // its natural aspect. It replaces the old hand-built teal photo, paper frame, faceted cone, drizzle and cherry, so no second scoop sits on the photograph.
-  // The cherry on the #23 logo plane above is untouched. The three price rows below stay live text.
-  decal(conePrint,288,512,'e',-20.155,2.535,4.05,1.17,.062,'melt-house-cone-print')
-  // logo plate (#23 approved as is), top. The approved logo texture (art-logos.mjs, 0.95 x 0.78 m, 4 cm in front of x -20.155)
-  // is the sign: the old oval badge, name sign, ICE CREAM strip and finial are gone, replaced by a clean chocolate board with a cream trim.
-  m.q('box',0,3.72,.055,1.12,.94,.03,CREAM);m.q('box',0,3.72,.075,1.04,.86,.03,BROWN)
-  // menu rows
-  ;[['MELT CUP CLOUD  4',1.62],['MELT CUP VANILLA  4',1.38],['MELT CUP BERRY  4',1.14]].forEach(([t,v])=>m.text(t,-.02,v,.06,1.3,.2,CREAM,BROWN))
-  m.q('box',.45,1.0,.04,.5,.12,.03,BLUE,false,-.1);m.text('SCOOPS THAT HIT HOME',.45,1.0,.06,.48,.1,BLUE,CREAM)
-  // sandwich board along the queue (cone illustration on one leg)
+  B(-20.16,-20,1,3.66,3.15,4.95,CHERRY)
+  decal(meltLogo,256,211,'e',-20,3.61,4.05,1.53,.04,'melt-house-cloud')
+  B(-20,-19.95,1.64,2.78,3.68,4.42,YEL)
+  decal(conePrint,288,512,'e',-20,2.21,4.05,1.07,.07,'melt-house-cone-print')
  }
  // ---- JELLY MILK counter z 0.9..2.5 (nearest the DIN side, next to Melt House) ---------------------------------
  {
@@ -279,45 +282,62 @@ export default function build(){
     S('seed',x,1.2,z,.06,.035,.06,JAM,true)
   }
  }
- // dividers between the three stations (fins carry the brand colour above the counters)
- for(const [z,c] of [[2.6,INK],[5.55,INK]]){B(-18.5,-17.45,0,1.12,z-.025,z+.025,c);B(-18.5,-18.45,1.12,2.2,z-.025,z+.025,c)}
+ // dividers between the three stations below the cream slabs
+ for(const [z,c] of [[2.6,INK],[5.55,INK]]){B(-18.42,-17.75,0,.93,z-.025,z+.025,c)}
  // =========================================================================================================
- // 3. OVERHEAD MENU GANTRY over Dripburger (h 3.05..4.3, faces east) + the Jelly Milk ad + wordmark
+ // 3. OVERHEAD MENU GANTRY over Dripburger (h 2.665..4.75, faces east) + the Jelly Milk ad + wordmark
  // =========================================================================================================
  {
-  for(const z of [5.85,7.2,9.2,10.25])rod(-18.0,z,3.05,4.75,.03,INK2)
-  const panels=[[5.9,7.15,'SIDES',['TWIST FRIES   3','LOADED TWISTS   4'],LIME,INK],[7.25,9.15,'BURGERS',['HOUSE STACK   6','CRUNCH DOUBLE   7'],PINK,CREAM],[9.25,10.25,'DRINKS',['CLOUD FIZZ  2','BLUE POP  2'],CYAN,INK]]
+  for(const z of [6,8.14,10.08])rod(-18.1,z,2.74,4.79,.044,PLUM)
   const g=F('e',-17.93,0,0)
-  for(const [z0,z1,head,rows,hc,hf] of panels){
-    const zc=(z0+z1)/2,w=z1-z0
-    g.q('box',zc,3.68,0,w,1.2,.12,INK)
-    g.q('box',zc,3.68,.07,w-.08,1.12,.02,'#38206a')
-    g.q('box',zc,4.0,.09,w-.1,.26,.03,hc);g.text(head,zc,4.0,.115,Math.min(w-.12,1.15),Math.min(.26,Math.min(w-.12,1.15)/4.4),hc,hf)
-    // The taped relief uses the left half of the middle panel. Keep both
-    // prices to its right and give the bottom row room above the lit edge.
-    const hero=head==='BURGERS', width=hero ? .86 : w-.14
-    rows.forEach((t,i)=>g.text(t,hero?zc+.432:zc,3.595-i*.283,.1,width,Math.min(.23,width/4.4),INK2,CREAM))
-    g.q('box',zc,3.14,.09,w-.14,.04,.02,LIME,true)
+  g.q('box',8,3.52,-.06,4.54,1.71,.2,PLUM)
+  for(let i=0;i<30;i++)for(let j=0;j<2;j++)
+    g.q('box',5.825+i*.15,3.85+j*.135,.053,.15,.135,.022,(i+j)%2?SOUR:VIOLET)
+  g.disc(6.405,4.23,.082,.484,.054,INK2)
+  wink('e',-17.93,4.24,6.405,1.017,.125)
+  dripmark('e',-17.93,4.235,8.54,.93,.126)
+  const panels=[
+   [5.77,7.12,'SIDES',['TWIST FRIES','LOADED TWISTS'],[3,4],SOUR,PLUM],
+   [7.15,9.09,'BURGERS',['HOUSE STACK','CRUNCH DOUBLE'],[6,7],'#ff1967',CREAM],
+   [9.12,10.23,'DROPS',['CLOUD FIZZ','BLUE POP'],[2,2],CYAN,PLUM]]
+  for(const [z0,z1,title,items,prices,color,ink] of panels){
+    const center=(z0+z1)/2,width=z1-z0,hero=title==='BURGERS'
+    g.q('box',center,3.21,.06,width,1.086,.14,'#502151')
+    g.q('box',center,3.21,.14,width-.04,1.032,.036,INK2)
+    // One texture per board, including the tab, divider and aligned prices.
+    const canvas=document.createElement('canvas')
+    const W=canvas.width=Math.round(384*(width-.094)),H=canvas.height=368
+    const a=canvas.getContext('2d'),left=hero?212:19
+    a.fillStyle=PLUM
+    a.fillRect(0,0,W,H)
+    a.fillStyle=color
+    a.fillRect(0,0,W,111)
+    a.textAlign='center'
+    a.fillStyle=ink
+    a.font='900 68px sans-serif'
+    a.fillText(title,W/2,80,W-60)
+    a.fillStyle='#a96a96'
+    a.fillRect(left,228,W-50-left,4)
+    if(hero)a.fillRect(187,138,5,188)
+    a.fillStyle=CREAM
+    a.font='bold 51px sans-serif'
+    items.forEach((label,i)=>{
+      a.textAlign='left'
+      a.fillText(label,left,202+103*i,W-left-84)
+      a.textAlign='right'
+      a.fillText(prices[i],W-18,202+103*i)
+    })
+    a.fillStyle=SOUR
+    a.fillRect(0,H-13,W,13)
+    const map=new T.CanvasTexture(canvas)
+    map.colorSpace=T.SRGBColorSpace
+    map.anisotropy=4
+    const panel=new T.Mesh(new T.PlaneGeometry(width-.094,.965),new T.MeshBasicMaterial({map}))
+    panel.position.copy(V(...g.W(center,3.21,.16)))
+    panel.rotation.y=ANG.e
+    ctx.groups.burger1.add(panel)
   }
-  // burger "photograph": cream polaroid with tape on the hero panel, a real stacked relief inside
-  g.q('box',7.75,3.45,.12,.75,.62,.03,CREAM,false,-.05);g.q('box',7.75,3.52,.145,.67,.5,.03,'#4a2a7a')
-  burger(-17.8,3.34,7.75,.12,0,5)
-  g.q('box',7.4,3.85,.14,.28,.08,.02,LILAC,false,.4)
-  // wordmark above (C1): the DRIPBURGER torn-paper wordmark art at its natural aspect, 0.5 m tall x 1.63 m, centred on the 3.7 x 0.5 m ink
-  // plate (h 4.28..4.78; the Sky Canteen ceiling is 4.8, so the plate cannot grow taller; the art's own lettering band is about 0.25 m).
-  // Lime and violet checker flanks fill the rest of the plate, the splash page's floor motif, and the A1 winking alien girl die-cut
-  // sticker sits at the south end. The earlier canvas lettering (burger2 seat, then the BURGER BAR placeholder) is gone.
-  const w=F('e',-17.93,0,0)
-  w.q('box',8.22,4.52,.06,3.78,.54,.06,PINK,false,.0)
-  w.q('box',8.2,4.53,.1,3.7,.5,.04,INK)
-  for(const [z0,z1] of [[6.45,7.3],[9.1,9.95]])for(let i=0;i<5;i++)for(let j=0;j<3;j++){
-    w.q('box',z0+(i+.5)*(z1-z0)/5,4.53+(j-1)*.15,.115,(z1-z0)/5,.15,.02,(i+j)%2?LIME:VIOLET)
-  }
-  dripmark('e',-17.93,4.53,8.2,.5,.13)
-  wink('e',-17.93,4.53,6.1,.52,.13)
-  // spicy sauce bottle charm hanging from the gantry end
-  beam([-17.9,Y+3.05,10.28],[-17.9,Y+2.85,10.28],.01,PINK)
-  S('flute',-17.9,2.7,10.28,.045,.2,.045,RED);S('post',-17.9,2.82,10.28,.03,.07,.03,LEAF)
+  burger(-17.698,2.914,7.445,.181)
  }
  // N4: the DRIPBURGER menu photograph. A poster panel on the east face of the hood flue (x -19.45, z 7.4..8.6, h 2.76..3.84): the one stretch of the kitchen
  // line that is clear of the hood lip from the dining edge and the queue lane (the back wall above the hood is hidden by the hood below and the gantry
@@ -401,13 +421,14 @@ export default function build(){
  // 5. QUEUE, ORDER AND PICKUP, SANDWICH BOARDS, THE FLOATING STACK
  // =========================================================================================================
  {
-  // lane runner: checker strip on the floor, x -17.4..-16.3, z 0.9..10.9 (the queue stays inside the room, never in the Loop)
-  for(let i=0;i<20;i++)for(let j=0;j<2;j++)B(-17.4+j*.55,-17.4+(j+1)*.55,0,.03,.9+i*.5,.9+(i+1)*.5,(i+j)%2?VIOLET:LIME)
   // stanchions with pink rope along the east edge of the lane, a gap at the head (z 11.2) and the foot (z 0.5)
   const posts=[]
   for(let z=1.0;z<=10.6;z+=1.6)posts.push(z)
-  posts.forEach(z=>{rod(-16.3,z,0,.95,.03,INK2);S('seed',-16.3,.99,z,.06,.06,.06,PINK)})
-  for(let i=1;i<posts.length;i++)beam([-16.3,Y+.88,posts[i-1]],[-16.3,Y+.8,posts[i]],.012,PINK)
+  posts.forEach(z=>{rod(-16.3,z,0,.95,.03,INK2);S('seed',-16.3,.99,z,.084,.084,.084,PINK)})
+  for(let i=1;i<posts.length;i++)for(let k=0;k<4;k++){
+    const point=t=>[-16.3,Y+.876-.063*sin(t*Math.PI),posts[i-1]+1.6*t]
+    beam(point(k/4),point((k+1)/4),.022,PINK,true)
+  }
   // sandwich boards (A-frames, faces to north and south so the queue reads them head-on)
   function aframe(x,z,c,head,sub,kind){
     for(const s of [-1,1]){
@@ -416,7 +437,7 @@ export default function build(){
       f.q('box',0,.58,.0,.56,.92,.03,c,false,0)
       f.text(head,0,.9,.02,.5,.16,INK,CREAM)
       f.text(sub,0,.28,.02,.5,.11,CREAM,INK)
-      if(kind==='stack')burger(x,.4,z+s*.17,.1,0,1)
+      if(kind==='stack')burger(x,.39,z+s*.17,.186)
       if(kind==='melt'){S('spire',x,.45,z+s*.17,.045,.18,.045,WAFFLE,false,Math.PI);S('seed',x,.62,z+s*.17,.07,.07,.07,CREAM);S('seed',x,.72,z+s*.17,.03,.03,.03,RUBY,true)}
       if(kind==='jelly'){S('flute',x,.5,z+s*.17,.05,.17,.05,'#ffc2dc');S('box',x+.1,.43,z+s*.17,.08,.08,.08,RUBY,false,.4,.7,.3)}
     }
@@ -449,11 +470,16 @@ export default function build(){
   rod(-14.1,8.35,4.25,4.78,.025,INK2);rod(-14.1,9.65,4.25,4.78,.025,INK2)
   // the floating Sprout stack: the burger rebuilt in the air above the queue (gallery: look up), exploded, held by lit rods
   // Moved north from z 7.9 to the queue head (burger2 seat, issue 1): at 7.9 it hung exactly between the dining edge and the Dripburger
-  // wordmark and hid its middle. At z 10.55 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
-  const SZ=10.55
-  const top=burger(-16.75,3.45,SZ,.8,.06,0)
-  for(const [dx,dz] of [[-.55,-.55],[.55,.55]])rod(-16.75+dx,SZ+dz,top-.1,4.78,.02,'#3b2a5e')
-  S('band',-16.75,3.36,SZ,.9,.9,2.5,LIME,true,Math.PI/2)
+  // wordmark and hid its middle. At z 10.92 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
+  const SZ=10.92
+  burger(-16.75,2.998,SZ,.944,true)
+  for(const dz of [-.47,.47])rod(-16.75,SZ+dz,4.32,4.8,.034,CHEESE)
+  // Recessed rails above the line, carried on the burgundy beams.
+  for(const z of [2.53,5.53,10.42]){
+    B(-20.12,-16.76,4.55,4.76,z-.14,z+.14,'#ab1234')
+    B(-20.12,-16.76,4.48,4.56,z-.11,z+.11,'#790e2d')
+    B(-20.08,-18.26,4.454,4.48,z-.05,z+.05,'#61ffd1',true)
+  }
  }
  // night: warm glow behind the line, pink halo behind the marquee, lime ring under the stack
  {

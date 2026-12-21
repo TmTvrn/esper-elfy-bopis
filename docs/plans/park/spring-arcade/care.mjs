@@ -3,64 +3,148 @@
 import {ctx,cos,sin,tau} from './model.mjs'
 const pearl='#fff1d2',gold='#ffc778', plum='#54305e',jade='#2a8683',pink='#ff80ae'
 const sail=['#ffbfd3','#ffe395','#e1c5ff']
+import * as T from 'three'
 
-function boat(x,y,z,r,l){
- const {put,beam}=ctx
- for(const s of [-1,1]){
-   put('round',x+s*.29*r,y,z,.55*r,.135*r,.34*r,pink,0,0,s*.32)
-   put('stone',x+s*.61*r,y+.01*r,z,.32*r,.12*r,.32*r,sail[l],0,0,s*.47,true)
+// Batch the cut faces of each installation. Coordinates follow model.mjs.
+const enamel=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+function facets(group){
+ const positions=[],colors=[]
+ function face(c,a,b,d,e){
+   const tint=new T.Color(c)
+   for(const [x,y,z] of e?[a,b,d,a,d,e]:[a,b,d]){
+     positions.push(x,y,-z)
+     colors.push(tint.r,tint.g,tint.b)
+   }
  }
- put('round',x,y+.015*r,z,.41*r,.08*r,.2*r,pearl)
- beam([x,y,z],[x,y+.43*r,z],.028*r,gold)
- put('tri',x+.11*r,y+.095*r,z,.39*r,.34*r,.044*r,sail[l],0,0,.29,true)
- put('round',x,y+.48*r,z,.076*r,.076*r,.076*r,gold,0,0,0,true)
+ face.finish=()=>{
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+   g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+   ctx.groups[group].add(new T.Mesh(g,enamel))
+ }
+ return face
+}
+
+// Petals meet along a folded keel, climbing higher at the prow.
+function boat(face,x,y,z,r,l){
+ const {put}=ctx
+ const point=(t,s,k)=>[x+r*t,y+r*(.45*t**4-.14*t+.19*k-.22),z+r*s*(1-t*t)*[0,.19,.24][k]]
+ for(const s of [-1,1])for(let i=0;i<12;i++){
+   const t=i/6-1,u=(i+1)/6-1
+   for(let k=0;k<2;k++){
+     const a=point(t,s,k),b=point(u,s,k),c=point(u,s,k+1),d=point(t,s,k+1)
+     face(k?'#ed699a':'#ffa376',a,b,c)
+     face(k?(i%2?pink:'#ff95a9'):(i%2?'#ffca86':'#ffdf9b'),a,c,d)
+   }
+   const a=point(t,s,2),b=point(u,s,2)
+   face(sail[l],a,b,[b[0],b[1]-.033*r,b[2]],[a[0],a[1]-.033*r,a[2]])
+ }
+ put('flute',x,y+.136*r,z,.094*r,.327*r,.094*r,gold)
+ put('stone',x,y+.35*r,z,.119*r,.152*r,.119*r,gold,0,0,.27,true)
+ for(const s of [-1,1])put('round',...point(s,s,2),.04*r,.04*r,.04*r,gold)
 }
 
 export function washstand([x,z,w,d],y,l){
- const {box,put,beam}=ctx
- // Pond faces the open north aisle. Reed faces south. Keep taps on the wall
- // side of the bowls. A shallow spine carries the plumbing behind the knee bay.
- const side=x>0?1:-1, at=t=>z+(side===1?t:d-t)
+ const {box,put,beam}=ctx,face=facets('fit'+l)
+ const side=x>0?1:-1,at=t=>z+(side===1?t:d-t)
  box(x+w/2,y+1.23,at(.048),w,2.46,.092,plum)
- box(x+w/2,y+.54,at(.104),w,1.08,.09,jade)
- for(const h of [1.075,2.45])box(x+w/2,y+h,at(.16),w,.04,.036,gold)
+ box(x+w/2,y+2.45,at(.107),w,.026,.025,gold)
  for(let j=0;j<4;j++){
-   const cx=x+j+.5, h=j===0?.75:.85
-   box(cx,y+h-.04,at(.426),.986,.08,.62,jade)
-   put('round',cx,y+h,at(.45),.413,.092,.292,pearl)
-   put('round',cx,y+h+.054,at(.45),.328,.047,.221,'#69d8d1')
-   put('round',cx,y+1.675,at(.129),.4,.525,.053,'#94d3df')
-   put('band',cx,y+1.675,at(.152),.419,.544,.54,gold,0,0,0,true)
-   put('stone',cx-.16,y+1.87,at(.19),.04,.153,.012,pearl,0,0,-.51,true)
-   beam([cx,y+h,at(.212)],[cx,y+h+.26,at(.212)],.024,gold)
-   beam([cx,y+h+.26,at(.212)],[cx,y+h+.235,at(.394)],.024,gold)
-   beam([cx,y+h+.235,at(.394)],[cx,y+h+.185,at(.394)],.024,gold)
-   boat(cx+.31,y+h+.09,at(.27),.161,l)
-   for(let i=0;i<5;i++){
-     const r=.02+i*.005
-     put('round',cx-.38+.37*(i/4)**2,y+1.99+i*.088,at(.196),r,r,r,pearl,0,0,0,true)
+   const cx=x+j+.5,h=j===0?.75:.85,top=y+h
+   // Recess plumbing at the low station for knees.
+   const depth=j===0?.15:.612
+   box(cx,y+h/2,at(depth/2),.998,h,depth,'#163643')
+   for(let i=-4;i<=4;i++)box(cx+i*.11,y+h/2,at(depth),.078,h-.1,.032,'#305263')
+   box(cx,y+.076,at(depth/2+.016),.998,.106,depth+.032,gold)
+   box(cx,top-.046,at(.426),.998,.092,.62,'#267363')
+   // Raised china lip with a recessed jade well and drain.
+   const bowl=(t,r,H)=>[cx+.408*r*cos(t),top+H,at(.461+.253*r*sin(t))]
+   const glass=(t,r,D)=>[cx+.43*r*cos(t),y+1.677+.551*r*sin(t),at(D)]
+   for(let i=0;i<24;i++){
+     const t=i*tau/24,u=(i+1)*tau/24
+     for(const [r,H,R,K,c] of [[1,0,1,.044,'#dab885'],[1,.044,.83,.044,pearl],[.83,.044,.69,.004,i<12?'#388c84':'#58b9a1']])
+       face(c,bowl(t,r,H),bowl(u,r,H),bowl(u,R,K),bowl(t,R,K))
+     face('#83dcc6',bowl(t,.69,.004),bowl(u,.69,.004),bowl(0,0,.004))
+     face(i<12?'#ffce72':'#cb8435',glass(t,1,.16),glass(u,1,.16),glass(u,.91,.16),glass(t,.91,.16))
+     face('#704129',glass(t,1,.16),glass(u,1,.16),glass(u,1,.09),glass(t,1,.09))
+     face(i<12?'#547689':'#527285',glass(t,.92,.151),glass(u,.92,.151),glass(0,0,.151))
+   }
+   face('#86a6b4',...[2,4,14,16].map(i=>glass(i*tau/24,.917,.154)))
+   put('post',cx,top+.007,at(.46),.035,.006,.035,'#357574')
+   beam([cx,top,at(.193)],[cx,top+.269,at(.193)],.034,gold)
+   beam([cx,top+.26,at(.193)],[cx,top+.25,at(.369)],.036,gold)
+   beam([cx,top+.26,at(.369)],[cx,top+.194,at(.396)],.033,gold)
+   put('post',cx+.26,top+.022,at(.24),.053,.044,.053,gold)
+   boat(face,cx+.26,top+.074,at(.24),.143,l)
+   put('flute',cx-.31,top+.108,at(.219),.086,.216,.079,pearl)
+   put('post',cx-.31,top+.24,at(.219),.026,.064,.026,gold)
+   box(cx-.28,top+.276,at(.219),.099,.023,.029,gold)
+   for(let i=-3;i<=3;i++){
+     const r=i===0?.063:.042-.006*Math.abs(i)
+     put('round',...glass(tau/4+i*.273,1.093,.188),r,r,r,pearl,0,0,0,true)
+   }
+   for(let i=1;i<=5;i++){
+     const r=.053-.006*i
+     put('round',cx-side*i*.117,y+2.28+.18*sin(i*.3),at(.18),r,r,r,pearl,0,0,0,true)
    }
  }
+ face.finish()
 }
 
 export function pondCeiling(x,y,z,l,reed){
- const {put}=ctx
- // Seen from below. The perimeter is darker on the smaller/cooler Reed side.
- const pool=reed?'#23657f':'#248ca4'
+ const {put,box,D}=ctx,face=facets('details'+l)
+ const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
+ const nx=Math.round(W),nz=Math.round(H),dx=(W-.38)/nx,dz=(H-.38)/nz
+ for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)
+   box(X+.19+(i+.5)*dx,y+.081,Z+.19+(j+.5)*dz,dx-.006,.006,dz-.006,
+       ['#a9dccc','#b7e4d4','#b0ded0','#a6d9ca'][(i+3*j+i*j)%4])
+ // Keep the latches proud of the door skin and the threshold clear.
+ for(const {k,b:[a,b,w,d],l:level} of D.items){
+   if(level!==l||k!=='stall'||a<X||a>=X+W||b<Z||b>=Z+H)continue
+   const u=a+w/2,v=b+d
+   box(u,y+1.25,v+.006,w-.129,2.15,.013,'#77ab99')
+   for(let i=-1;i<=1;i++)put('stone',u+i*.126,y+1.64-.062*Math.abs(i),v+.022,.084,.149,.018,i?pink:'#ff9bbb',0,0,-i*.88,true)
+   box(a+w-.23,y+1.16,v+.017,.123,.31,.016,'#503334')
+   box(a+w-.23,y+1.16,v+.031,.078,.226,.024,gold)
+ }
+ const water=reed?['#168b9d','#229dad','#2494ad','#30b6b6']:['#14aab3','#20c1bd','#159da9','#35cebf']
  put('post',x,y+3.89,z,3.15,.12,2.51,plum)
- put('post',x,y+3.82,z,2.98,.055,2.36,pool,0,0,0,true)
- put('band',x,y+3.79,z,3,2.38,1.74,gold,tau/4,0,0,true)
- put('band',x,y+3.78,z,1.66,1.22,.6,'#88efeb',tau/4,0,0,true)
- boat(x,y+3.45,z,.67,l)
- for(let j=0;j<7;j++){
-    const t=j*tau/7+.15*l, u=x+2.45*cos(t),v=z+1.87*sin(t)
-    put('round',u,y+3.748,v,.44,.046,.25,'#58c1bc',0,t,0,true)
-    if(j%2===0)for(let s=-1;s<=1;s++)put('stone',u+s*.149,y+3.62,v,.135,.202,.16,s===0?sail[l]:pink,0,t,-.59*s,true)
+ const pool=(i,r,h)=>[x+3*r*cos(i*tau/40),y+h,z+2.38*r*sin(i*tau/40)]
+ const wave=(i,j)=>pool(i+j*.43,j===0?0:j===4?1:j*.25+.062*sin(i*2.3+j),3.798)
+ for(let i=0;i<40;i++){
+   for(let j=0;j<4;j++){
+     const a=wave(i,j),b=wave(i,j+1),c=wave(i+1,j+1),d=wave(i+1,j)
+     face(water[(i+2*j)%4],a,b,c)
+     if(j)face(water[(3*i+j)%4],a,c,d)
+   }
+   for(const [r,h,R,K,c] of [[1.034,3.88,1.034,3.71,'#ffcc69'],[1.034,3.71,.987,3.71,i%5?'#e5a540':'#ffbf5b'],[.987,3.71,.976,3.807,'#a66728']])
+     face(c,pool(i,r,h),pool(i+1,r,h),pool(i+1,R,K),pool(i,R,K))
+   for(const r of [.48,.75])if((i+Math.floor(20*r))%13<9)
+     face('#95f6df',pool(i,r,3.78),pool(i+1,r,3.78),pool(i+1,r+.021,3.78),pool(i,r+.021,3.78))
  }
- for(let j=0;j<19;j++){
-    const t=j*.246, r=.048+.012*(j%4)
-    put('round',x+2.08*cos(t),y+3.59+.11*sin(2*t),z+1.52*sin(t),r,r,r,pearl,0,0,0,true)
+ for(const [i,r] of [[3,.55],[12,.54],[19,.44],[25,.47],[35,.58]]){
+   const [u,h,v]=pool(i,.755,3.754)
+   const leaf=t=>[u+r*cos(t*tau/13+i),h,v+r*.82*sin(t*tau/13+i)]
+   for(let j=1;j<13;j++)face(['#287855','#329469','#3ca672'][Math.floor(j/3)%3],[u,h-.043,v],leaf(j),leaf(j+1))
  }
+ for(const s of [-1,1]){
+   const u=x+s*1.62,v=z+.45*s
+   put('flute',u,y+3.622,v,.142,.259,.141,gold)
+   put('round',u,y+3.416,v,.217,.161,.217,pearl,0,0,0,true)
+   for(let j=0;j<8;j++){
+     const t=j*tau/8
+     put('stone',u+.19*cos(t),y+3.445,v+.19*sin(t),.127,.227,.143,j%2?pink:'#ffafba',0,t,.93,true)
+   }
+ }
+ boat(face,x-.28,y+3.166,z+.06,.887,l)
+ for(const s of [-1,1])put('post',x-.28+s*.56,y+3.57,z+.06,.009,.425,.009,gold)
+ // A rising string ties the nearest porthole to the broken ripple.
+ const [a,b]=D.items.find(i=>i.l===l&&i.k==='basins'&&(i.b[0]<0)===reed).b
+ for(let i=0;i<13;i++){
+   const t=i/12,r=.087-.0046*i
+   put('round',a+.12+(reed?1:-1)*t*.94,y+2.61+1.057*sin(t*1.47),b+(reed?.56:.19)+(reed?1:-1)*t*t*1.39,r,r,r,pearl,0,0,0,true)
+ }
+ face.finish()
 }
 
 // Two guest care suites beside the locker banks. The recessed leaves slide
