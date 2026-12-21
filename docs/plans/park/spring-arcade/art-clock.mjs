@@ -513,7 +513,11 @@ export default function build(){
   for(const [dy,r] of [[.02,.034],[-.065,.024],[-.135,.018]])jewel(f(.98,1.00+dy,.025),r,dy>0?ivory:'#ffaa33')
   const funnel=f(.985,.624)
   bloom(funnel,.418,10)
-  orb(f(.976,.911),.097,'#ff4b19')
+  orb(f(.976,.945),.13,'#ff6a12',hot)
+  for(let i=0;i<9;i++){
+   const a=i*2.4,r=.1+.045*(i%3)
+   gem(f(.98+r*cos(a)*1.5,1.12+.055*i,.04+r*sin(a)),.03,.055,.03,i%3?hot:i%2?ivory:CORAL)
+  }
   for(const i of [-1,0,1])gem(f(.98+.134*i,.969-.042*i*i),.026,.06,.026,hot)
   aura.halo((u,v)=>f(.98+u,1.05+v,.05),.36,'#ff8c28',.34,12)
   aura.halo((u,v)=>f(.985+u,.78+v,.08),.52,'#ff7426',.28,14)
@@ -531,21 +535,36 @@ export default function build(){
    if(i){
     quad(prev(-.143,0),prev(.143,0),at(.143,0),at(-.143,0),'#b63336',.55,.91,.94,.61)
     for(const s of [-1,1]){
-     for(const [x,y,w,c] of [[.14,0,-.055,wine],[.14,.008,-.018,gold],[.115,.074,-.04,gold],[.115,.091,-.02,ivory]]){
+     for(const [x,y,w,c] of [[.14,0,-.055,wine],[.14,.008,-.018,gold],[.115,.1,-.075,gold],[.115,.122,-.024,ivory]]){
       quad(prev(x*s,y),prev(x*s,y+w),at(x*s,y+w),at(x*s,y),c,1.14,.64,.76,1.25)
      }
-     quad(prev(.094*s,.088),prev(.128*s,.088),at(.128*s,.088),at(.094*s,.088),hot)
+     quad(prev(.094*s,.122),prev(.134*s,.122),at(.134*s,.122),at(.094*s,.122),hot)
     }
    }
    if(i%2===0||i===n){
     rod(at(-.154,-.038),at(.154,-.038),.034,gold)
-    for(const s of [-1,1])rod(at(.116*s,-.05),at(.116*s,.088),.026,hot)
+    for(const s of [-1,1])rod(at(.116*s,-.05),at(.116*s,.122),.03,hot)
    }
    if(i%Math.round(spacing/.24)===1){
     if(hang){
      line(sample(8,u=>at(.215*cos(PI*u),.035+.381*sin(PI*u))),.022,hot)
-     rod(at(0,.414),at(0,4.612-p.y),.016)
-     jewel(at(0,.415),.049,hot)
+     // Forked stem: one brass trunk off the hoop crown splits into two arms that foot on a ceiling collar plate.
+     const top=4.655-p.y,gap=top-.414
+     if(gap>.7){
+      const J=at(0,.414+gap*.42)
+      rod(at(0,.414),J,.024,gold)
+      for(const s of [-1,1]){
+       const ceil=[p.x+s*(.1+gap*.1)*lat.x,4.655,p.z+s*(.1+gap*.1)*lat.z]
+       rod(J,ceil,.018,BR)
+       gem(ceil,.07,.025,.07,hot)
+       blade(J,plus(J,[s*lat.x*.27,.15,s*lat.z*.27]),.065,s<0?'#9be34a':'#2fc98f',[0,1,0])
+      }
+      jewel(J,.04,CORAL)
+     }else{
+      rod(at(0,.414),at(0,top),.022,gold)
+      gem(at(0,top),.09,.025,.09,hot)
+     }
+     jewel(at(0,.415),.056,hot)
     }else if(p.x<-34.75){
      rod(at(0,-.025),[-35.4,p.y-.27,p.z],.021)
      rod(at(0,-.025),[-35.4,p.y-.05,p.z],.027)
@@ -555,7 +574,7 @@ export default function build(){
   }
   for(const [u,c,s] of balls){
    const p=cv.getPointAt(u).toArray()
-   orb(plus(p,[0,.191,0]),.145,c,s)
+   orb(plus(p,[0,.218,0]),.172,c,s)
   }
  }
  // The co-op track visits both automata. Return chute rises above it,
@@ -572,8 +591,16 @@ export default function build(){
  box(-29.0,Y(4.592),NZ,4.8,.044,.14,TIM);box(-29.0,Y(4.596),NZ,4.8,.02,.2,BR2)
  orb([-29,4.26,NZ],.141,'#e1a4ff',ivory)
  run([[-33.55,2.39,40.963],[-32.93,2.822,41.95],[-31.84,3.373,43.55],[-30.89,3.84,45.56],[-30.45,3.967,47.46],[-31.45,4.022,48.86],[-33.15,3.92,49.94],[-34.52,3.74,51.45]],{
-    bank:.84,spacing:1.6,hang:true,balls:[[.144,'#1767ff','#7afeff'],[.282,'#31e28b',ivory],[.407,'#9b34ff','#ffb422'],[.533,'#ff4931','#fff176'],[.734,'#18ccc8',ivory]]
+    bank:.84,spacing:1.2,hang:true,balls:[[.06,'#ff9a1f','#fff176'],[.144,'#1767ff','#7afeff'],[.215,'#2ee8b4',ivory],[.282,'#31e28b',ivory],[.345,'#ff4fa8','#ffe3f0'],[.407,'#9b34ff','#ffb422'],[.48,'#ffb52e','#ff4d2e'],[.533,'#ff4931','#fff176'],[.62,'#6b4bff','#9dfcf0'],[.734,'#18ccc8',ivory],[.83,'#ff8a1d','#fff2a8']]
  })
+ // Maintenance: two ceiling service hatches over the S bend, each with brass hinges, a pull ring and a folded drop ladder.
+ for(const [hx,hz] of [[-30.9,45.9],[-31.2,49.6]]){
+  box(hx,Y(4.687),hz,1.0,.03,.8,PLUM2);box(hx,Y(4.67),hz,1.1,.024,.9,BR)
+  for(const s of [-1,1]){box(hx+.18*s,Y(4.654),hz+.18,.04,.03,.04,gold);rod([hx+.46*s,4.66,hz-.4],[hx+.46*s,4.66,hz-.46],.03,gold)}
+  rod([hx-.2,4.652,hz+.3],[hx+.2,4.652,hz+.3],.012,hot);jewel([hx,4.646,hz+.3],.035,hot)
+  for(const s of [-1,1])rod([hx+.28*s,4.66,hz-.22],[hx+.28*s,4.58,hz+.22],.014,gold)
+  for(let i=0;i<4;i++)rod([hx-.28,4.652-.003*i,hz-.15+.1*i],[hx+.28,4.652-.003*i,hz-.15+.1*i],.01,BR)
+ }
  // Cam towers and the twin flower lifts
  for(const [z,r] of [[48.471,.6],[49.728,.581]]){
   const f=face([-35.29,2.046,z])
