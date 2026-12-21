@@ -5,7 +5,7 @@
 import {ctx} from './model.mjs'
 const D=ctx.D
 const INK='#1d1a33', TEXT='#ffe7b0', COURT='#2c5560', COURT_TEXT='#e9fff4'
-const post={Spindle:[-16.4,12.2],Sundial:[17.4,11.2],Seed:[4.2,46.2]}
+const post={Spindle:[-11.2,12.3],Sundial:[17.4,11.2],Seed:[4.2,46.2]}
 const glyph={Spindle:'✦',Sundial:'☼',Seed:'●'}
 // Next landmarks per level, by plan position. Names are the room and show names on the drawings.
 const goals={
