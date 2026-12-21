@@ -180,4 +180,59 @@ function endcap(F,B){
 export default function build(){
  ctx.group('details1')
  endcap(frame(-25.95,16.25,NORTH),Y1)
+ amenities()
+}
+
+// ---- Longest guest walk, level 0 (C22 / #47): north-east corner (39.2, 81.2) round the west side of the spring to the Star Post checkout
+// (-34.8, 0.8), 119.9 m on verify.py's 25 cm grid. Before this pass the walk had no guest bin, recycling, drinking water or extinguisher.
+// Four small wall posts and one east-wall extinguisher fill the measured gaps. Each stands on a solid wall face, 0.45 m deep at most and at
+// least 3 m clear of the walking lane, and none sits on a lift door. Presentation only: no plan.py solid, so verify.py is unchanged.
+//   post  wall face                                  centre (x, z)       faces   route m   contents
+//   A     R3 west screen, west face x 15.0           (15.0, 63.0)        west     37       bins, water, extinguisher, first-aid kit
+//   B     PL-N1 east end, x 3.4                      (3.4, 50.3)         east     49       bins, water, extinguisher
+//   C     PL-W1 north end, z 31.4                    (-22.4, 31.4)       north    80       bins, water, extinguisher, first-aid kit
+//   D     MEP0 riser east face, x -26.6              (-26.6, 14.5)       east     102      bins, water, extinguisher, first-aid kit
+//   E     east shell wall, x 39.85                   (39.85, 69.5)       west     9        extinguisher (between the R3 and R2 runs)
+function amenities(){
+ const {box,put,sign}=ctx
+ ctx.group('amen0')
+ const DIR={S:[0,-1],N:[0,1],E:[1,0],W:[-1,0]}, ANG={S:0,N:PI,E:PI/2,W:-PI/2}
+ const SLATE='#3a3452',AMBER='#f2b53a',GREEN='#2f9e63',MINT='#bff0a0',CREAM='#f3e8cc',STEEL='#cfd6de',BLUE='#2b78c8',RED='#d63a2f',DARK='#16121f',KIT='#1f8a5a'
+ function post(wx,wz,face,t0,parts){
+  const [nx,nz]=DIR[face], tx=-nz, tz=nx, ns=nx!==0
+  // a: along the wall, b: out from the wall, t: offset along the wall, d: offset out from the wall (box centre), y: height of the centre
+  const bx=(t,d,y,a,b,h,c,lit=false)=>{
+   const cx=wx+tx*(t0+t)+nx*d, cz=wz+tz*(t0+t)+nz*d
+   box(cx,y,cz,ns?b:a,h,ns?a:b,c,0,0,0,lit)
+  }
+  const plate=(txt,t,y,w,h,bg,fg)=>sign(txt,wx+tx*(t0+t)+nx*.012,y,wz+tz*(t0+t)+nz*.012,w,h,bg,ANG[face],fg)
+  if(parts.includes('bins')){
+   // general waste: slate body, amber lid, flat slot. Recycling: green body, mint lid, diamond opening.
+   bx(-.9,.25,.45,.5,.42,.9,SLATE);bx(-.9,.25,.93,.54,.46,.07,AMBER);bx(-.9,.47,.7,.34,.03,.1,DARK)
+   bx(-.4,.25,.45,.5,.42,.9,GREEN);bx(-.4,.25,.93,.54,.46,.07,MINT)
+   const cx=wx+tx*(t0-.4)+nx*.47,cz=wz+tz*(t0-.4)+nz*.47
+   put('box',cx,.7,cz,.17,.17,.17,DARK,ns?.785:0,0,ns?0:.785)
+   plate('Bins',-.65,1.28,1.0,.22,SLATE,'#ffdf94')
+  }
+  if(parts.includes('water')){
+   // drinking fountain: cream back plate, steel basin low enough for a seated or child user, spout and a bottle filler above
+   bx(.15,.04,.6,.5,.08,1.2,CREAM);bx(.15,.2,.82,.46,.32,.07,STEEL);bx(.15,.2,.78,.3,.2,.07,'#9ba6b3')
+   bx(.15,.12,.9,.05,.05,.12,STEEL);bx(.15,.08,1.12,.3,.12,.16,BLUE,true)
+   plate('Water',.15,1.5,.8,.2,BLUE,'#ffffff')
+  }
+  if(parts.includes('ext')){
+   if(parts.length===1)bx(.75,.03,1.2,.62,.06,1.5,SLATE)   // lone extinguisher: a slate back plate so it reads on rock or screen
+   bx(.75,.1,1.3,.3,.2,.62,RED);bx(.75,.205,1.3,.3,.01,.1,'#ffffff');bx(.75,.205,1.18,.24,.01,.3,'#8f1f18')
+   plate('Fire',.75,1.82,.6,.22,RED,'#ffffff')
+  }
+  if(parts.includes('kit')){
+   bx(1.2,.07,1.3,.36,.14,.36,KIT);bx(1.2,.145,1.3,.2,.01,.05,'#ffffff');bx(1.2,.145,1.3,.05,.01,.2,'#ffffff')
+   plate('Aid',1.2,1.7,.5,.2,KIT,'#ffffff')
+  }
+ }
+ post(15.0,63.0,'W',0,['bins','water','ext','kit'])
+ post(3.4,50.3,'E',0,['bins','water','ext'])
+ post(-22.4,31.4,'N',0,['bins','water','ext','kit'])
+ post(-26.6,14.5,'E',-.2,['bins','water','ext','kit'])
+ post(39.85,69.5,'W',-.75,['ext'])
 }
