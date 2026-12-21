@@ -3,7 +3,7 @@
 Base: origin/claude/art-preview 7585425f. No source edit: every fix is in forbidden data or `fittings.mjs`. This note, `blk-c08/oversize-audit.tsv` and the shots in `blk-c08/before/` are the handoff for Cloud Astra's A05/A06 stock reconciliation.
 
 ## Method
-Read-only: `stock.json` (drawn face size, run kind, depth, height), `placement-schedule.tsv` (box W x H x D, pitch, round2 target) and the `fittings.mjs` geometry (cubby shelves every (H-kick)/n, glass posts every L/ceil(L/1.2), step blocks). 204 stock rows; 118 have a box dimension over 240 mm (all 118 in the TSV, 95 of them wider than 240).
+Read-only: `stock.json` (drawn face size, run kind, depth, height), `placement-schedule.tsv` (box W x H x D, pitch, round2 target) and the `fittings.mjs` geometry (cubby shelves every (H-kick)/n, glass posts every L/ceil(L/1.2), step blocks). 204 stock rows; 118 have a box dimension over 240 mm (all 118 in the TSV, 110 of them wider than 240).
 
 ## Finding 1: width is not the problem
 Every wide box already has its own pitch (box + 40 mm), so no two boxes overlap (0 overlaps, 0 over run depth, 0 over fixture height, 0 vertical collisions). The checkout rack has one wide pack: Sweet Mycelia 351 mm in a 390 mm slot. 240 mm is only the nominal five-per-1.2 m share. Do not shrink any box graphic.
