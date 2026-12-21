@@ -7,6 +7,7 @@
 // dais under the Calyx Orbit demo at (37.0, 31.7), Plume Shard pad at (39.4, 28.3), chandelier and sign).
 // Counter x 39.1..40.0, z 28.9..33.4, bays from the north end: Glass Grove (z 32.65), Virelight (31.15), Calyx Crystal Cradle (29.65). Aisle in front: 2.1 m to the charm row end (x 37.0), 1.6 m to the island end (x 37.5).
 import * as T from 'three'
+import tideformDial from './logos/tideform-dial.jpg?inline'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
 const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
@@ -179,6 +180,17 @@ export default function build(){
   put('box',TX,BY+.04,TZ,.98,.03,.66,'#1b1f26',new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),t),0,0)
   const P=(a,b,h)=>[TX+a,BY+.06+b*st+h*ct,TZ+b*ct-h*st]       // a along x, b up the slope, h along the surface normal
   for(const [a,b] of [[-.5,-.34],[.5,-.34],[-.5,.34],[.5,.34]])put('box',...P(a,b,.02),.07,.04,.07,BRASS,0,0,0)
+  // N40 (preview): flat top-down dial engraving printed on the slate, natural 1:1 aspect (0.64 m square on the 0.66 m slate depth), sRGB
+  {
+   const dtx=new T.TextureLoader().load(tideformDial,()=>globalThis.study?.draw?.());dtx.colorSpace=T.SRGBColorSpace;dtx.anisotropy=4
+   const dm=new T.Mesh(new T.PlaneGeometry(.64,.64),new T.MeshBasicMaterial({map:dtx}))
+   dm.position.copy(V(TX,BY+.04+.0175*ct,TZ-.0175*st));dm.quaternion.setFromAxisAngle(new T.Vector3(1,0,0),t-PI/2)
+   ctx.groups.jewelry2.add(dm)
+  }
+  // N33 (preview): a small physical ring as merchandise on a plum pad on the table top, east edge, clear of the slate
+  put('box',TX+.545,TY+.808,TZ+.12,.1,.02,.1,PLUM2)
+  put('band',TX+.545,TY+.845,TZ+.12,.03,.03,.012,GOLD,0,PI/2,0)
+  put('seed',TX+.545,TY+.878,TZ+.12,.016,.016,.016,CY2,0,0,0,true)
   // three floating lit rune rings, stepping up and shrinking, with rune ticks and a lit drop in the middle
   for(const [R,h,n] of [[.38,.14,18],[.28,.3,14],[.18,.46,9]]){
    const [cx,cy,cz]=P(0,0,h)
