@@ -1,5 +1,329 @@
 // Art Room (#45) seat: art-skyway. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
+// Opus walkthrough seat B, "Skyway Racer Loop": a miniature die-cast racer circuit in S8 Skyway (level 0, x 26..35.5, z 40..52, ceiling 4.4).
+//
+//  Launch table (SW pocket, user side south)  two decks: low 0.60 m (kid lane) and high 0.85 m (adult lane), start gates, LAP counter
+//  Loop pad (x 26.7..29.0, z 45.5..48.6)      the lanes merge and run through ONE vertical loop, 1.7 m across, hung on a pad at 0.85 m
+//  Climb viaduct (NW niche)                   solid ribbon-on-wall climb to the entrance gantry; nobody walks under the part below 2.4 m
+//  Entrance gantry (z 51.4)                   the track crosses the open front of the room at 2.8..3.1 m, hung from the lid, lit sign above
+//  Banked overhead lap                        NE corner, down the east side above the S8/W wall run, SE corner, west along z 43 (2.8 m)
+//  Dive                                       back down the west edge on a viaduct wall to a catch bowl at kid height (the finish pit)
+//  Night                                      edge lights on every ribbon and a lit floor lane strip from the entrance to the table
+//
+// The ribbon is 0.5 m wide (the brief says about 0.25 m); at 0.25 m the racers cannot be read from the corridor, so the racers are
+// miniatures scaled to about 0.42 m. Clear heights above every walk route are 2.7 m or more. The existing sky hoops
+// (fittings.mjs, y 3.27..4.21 on an oval round (31, 46)) are left alone: every racer and ribbon stays below 3.2 m under them.
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+
+const PI=Math.PI
+const C={road:'#46406e',roadD:'#2a2548',wall:'#3a3163',wallL:'#8a6fd1',orange:'#ff8a2a',yellow:'#ffd23f',lime:'#c9f23a',pink:'#f23d9d',
+ cream:'#fff1c4',ink:'#16141f',blue:'#2f78ff',cyan:'#4fd3ff',silver:'#cfd5e2',red:'#e0261f',mint:'#5be3b0',teal:'#2bb7b0',white:'#f6f2ea'}
+const HW=.25            // ribbon half width
+
+// ---- small vector kit in plan space (x east, y up, z north) ----------------------------------------------------------------
+const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
+const norm=a=>a.clone().normalize()
+const UP=v3(0,1,0)
+
+function lineP(a,b,step=.14){const L=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.max(1,Math.ceil(L/step));return Array.from({length:n},(_,i)=>{const t=(i+1)/n;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]})}
+// clockwise (cw=true) or anticlockwise arc round (cx,cz); angles are plan angles from +x towards +z
+function arcP(cx,cz,R,a0,a1,y0,y1,step=.12){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)*R/step));return Array.from({length:n},(_,i)=>{const t=(i+1)/n,a=a0+(a1-a0)*t;return [cx+R*cos(a),y0+(y1-y0)*t,cz+R*sin(a)]})}
+function splP(pts,step=.13){const c=new T.CatmullRomCurve3(pts.map(p=>v3(...p)),false,'centripetal');const L=c.getLength(),n=Math.ceil(L/step);return Array.from({length:n},(_,i)=>{const p=c.getPoint((i+1)/n);return [p.x,p.y,p.z]})}
+
+// ---- the circuit centreline --------------------------------------------------------------------------------------------------
+// x0 is the loop's entry lane, LD the lateral drift that separates the strands, Z0 the loop's base-line, R its radius
+const X0=27.55, LD=.65, Z0=47.25, R=.85, YB=.92
+function circuit(){
+ const P=[], U=[], seg={}
+ const push=(arr,tag)=>{if(tag)seg[tag]=[P.length];for(const p of arr){P.push(p);U.push(null)}if(tag)seg[tag].push(P.length-1)}
+ // merge: the kid lane (0.66) and the adult lane (0.91) join at the loop entry. The main path starts at the loop lead-in.
+ P.push([X0,YB,46.2]);U.push(null)
+ push(lineP([X0,YB,46.2],[X0,YB,Z0]),'lead')
+ // vertical loop: forward = north, drifting east by LD over the turn; U points to the loop centre
+ {seg.loop=[P.length]
+  const n=Math.ceil(2*PI*R/.1)
+  for(let i=1;i<=n;i++){const t=2*PI*i/n
+   P.push([X0+LD*t/(2*PI),YB+R*(1-cos(t)),Z0+R*sin(t)]);U.push([0,cos(t),-sin(t)])}
+  seg.loop.push(P.length-1)}
+ // climb out of the loop and round the north-west niche up to the gantry
+ push(splP([[X0+LD,YB,Z0],[28.3,.98,47.95],[28.65,1.14,48.85],[29.05,1.48,49.7],[29.65,1.95,50.5],[30.55,2.5,51.1],[31.7,2.84,51.4]]),'climb')
+ push(lineP([31.7,2.84,51.4],[33.6,3.1,51.4]),'gantry')
+ push(arcP(33.6,50.2,1.2,PI/2,0,3.1,3.08),'ne')
+ push(lineP([34.8,3.08,50.2],[34.8,2.8,44.2]),'east')
+ push(arcP(33.6,44.2,1.2,0,-PI/2,2.8,2.82),'se')
+ push(lineP([33.6,2.82,43.0],[27.2,2.86,43.0]),'south')
+ push(arcP(27.2,43.9,.9,-PI/2,-PI,2.86,2.84),'sw')
+ push(lineP([26.3,2.84,43.9],[26.3,.64,49.6],.16),'dive')
+ return {P,U,seg}
+}
+
+// ---- frames: tangent f, surface normal u, lateral axis r (arithmetic cross, = to the right of travel) ---------------------------
+function frames({P,U}){
+ const n=P.length, F=[]
+ for(let i=0;i<n;i++){
+  const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)]
+  const f=norm(v3(b[0]-a[0],b[1]-a[1],b[2]-a[2]))
+  F.push({p:v3(...P[i]),f,u:U[i]?norm(v3(...U[i])):null,k:0})
+ }
+ // signed horizontal curvature, smoothed
+ const k=F.map((q,i)=>{
+  if(q.u)return 0
+  const a=F[Math.max(0,i-2)].f,b=F[Math.min(n-1,i+2)].f,ds=F[Math.max(0,i-2)].p.distanceTo(F[Math.min(n-1,i+2)].p)||1
+  let d=Math.atan2(b.z,b.x)-Math.atan2(a.z,a.x);while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI
+  return d/ds
+ })
+ const ks=k.map((_,i)=>{let s=0,c=0;for(let j=-6;j<=6;j++){const q=k[i+j];if(q!==undefined){s+=q;c++}}return s/c})
+ for(let i=0;i<n;i++){
+  const q=F[i]
+  if(!q.u){
+   const R0=norm(new T.Vector3().crossVectors(UP,q.f)),U0=new T.Vector3().crossVectors(q.f,R0).normalize()
+   const phi=Math.max(-.38,Math.min(.38,ks[i]*.55))
+   q.u=U0.clone().multiplyScalar(cos(phi)).addScaledVector(R0,-sin(phi)).normalize()
+  }
+  q.r=norm(new T.Vector3().crossVectors(q.u,q.f))
+ }
+ return F
+}
+
+// ---- ribbon meshes -----------------------------------------------------------------------------------------------------------
+function sweep(g,F,prof,color,{lit=false,mask=null,from=0,to=F.length-1}={}){
+ const pos=[],idx=[]
+ const m=prof.length
+ for(let i=from;i<=to;i++){const q=F[i];for(const [lat,vert] of prof){const p=q.p.clone().addScaledVector(q.r,lat).addScaledVector(q.u,vert);pos.push(p.x,p.y,-p.z)}}
+ for(let i=0;i<to-from;i++){
+  if(mask&&!mask(i+from))continue
+  for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1;idx.push(a,b,c,b,d,c)}
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals()
+ const mat=lit?new T.MeshBasicMaterial({color,side:T.DoubleSide}):new T.MeshStandardMaterial({color,roughness:.88,flatShading:true,side:T.DoubleSide})
+ const o=new T.Mesh(geo,mat);g.add(o);return o
+}
+const BEAM=[[-HW,0],[HW,0],[HW,-.11],[-HW,-.11],[-HW,0]]
+const KERB=(s)=>[[s*HW,0],[s*(HW-.06),0],[s*(HW-.06),.06],[s*HW,.06],[s*HW,0]]
+const LINE=[[-.012,.004],[.012,.004]]
+const WALL=(s)=>[[s*(HW-.012),.03],[s*(HW-.012),.14]]
+
+function ribbonFull(g,F,from,to,lit=false){
+ sweep(g,F,BEAM,C.road,{from,to})
+ sweep(g,F,[[-HW+.01,-.11],[HW-.01,-.11]],C.roadD,{from,to})
+ for(const s of [-1,1]){
+  sweep(g,F,KERB(s),C.orange,{from,to,mask:i=>(i>>1)%2===0})
+  sweep(g,F,KERB(s),C.yellow,{from,to,mask:i=>(i>>1)%2===1})
+  sweep(g,F,WALL(s),C.wall,{from,to})
+ }
+ sweep(g,F,[[-.012,.006],[.012,.006]],C.lime,{from,to,mask:i=>(i>>2)%3!==2})
+}
+
+// ---- minimal model frame for the racers ------------------------------------------------------------------------------------------
+// place(P,f,u,s) -> K(kind, lx,ly,lz, w,h,d, colour, lit, rx,ry,rz) with x forward, y up, z to the right
+function place(P,f,u,s){
+ const r=norm(new T.Vector3().crossVectors(u,f))
+ const fs=v3(f.x,f.y,-f.z),us=v3(u.x,u.y,-u.z),ws=new T.Vector3().crossVectors(fs,us).normalize()
+ const q0=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(fs,us,ws))
+ return (kind,lx,ly,lz,w,h,d,col,lit=false,rx=0,ry=0,rz=0)=>{
+  const p=P.clone().addScaledVector(f,lx*s).addScaledVector(u,ly*s).addScaledVector(r,lz*s)
+  const ql=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
+  ctx.put(kind,p.x,p.y,p.z,w*s,h*s,d*s,col,q0.clone().multiply(ql),0,0,lit)
+ }
+}
+
+// ---- racers (original miniatures of the kept vehicles) -----------------------------------------------------------------------------
+// Turbo Puff (Pitlane Puff #2): chubby orange hover car, bubble cabin, black visor, white bolt, snail turbo with red fans, cream cone.
+function puff(K){
+ K('box',0,.075,0,.34,.07,.22,'#d9560e')
+ K('round',0,.14,0,.36,.19,.25,C.orange)
+ K('seed',.02,.235,0,.17,.12,.15,C.cream)
+ K('box',.09,.245,0,.04,.05,.15,C.ink)
+ K('box',-.025,.31,0,.07,.014,.03,C.white,true,0,0,.5);K('box',.005,.3,0,.05,.014,.03,C.white,true,0,0,-.5)
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  K('post',sx*.115,.055,sz*.14,.105,.05,.105,C.ink,false,PI/2)
+  K('post',sx*.115,.055,sz*.168,.05,.014,.05,C.silver,false,PI/2)
+ }
+ K('round',-.19,.2,0,.12,.12,.12,C.silver)
+ for(const sz of [-1,1])K('post',-.19,.2,sz*.058,.07,.012,.07,C.red,true,PI/2)
+ K('box',-.145,.2,0,.02,.12,.17,C.red)
+ K('spire',-.28,.17,0,.1,.2,.1,C.cream,false,0,0,PI/2)
+ K('spire',-.34,.17,0,.05,.1,.05,C.red,false,0,0,PI/2)
+}
+// Zoomkin hover scooter: black deck with pointed nose, orange edge lines, blue glow rings, T stem, blue grips.
+function scooter(K){
+ K('box',0,.085,0,.34,.03,.1,C.ink)
+ K('box',.19,.085,0,.075,.03,.075,C.ink,false,0,PI/4,0)
+ for(const sz of [-1,1])K('box',-.005,.103,sz*.047,.36,.008,.012,C.orange,false)
+ K('post',.2,.108,0,.025,.016,.025,C.white,true)
+ for(const sx of [-1,1])K('post',sx*.1,.055,0,.14,.012,.14,C.cyan,true)
+ for(const sx of [-1,1])K('post',sx*.1,.068,0,.07,.018,.07,'#1a4fb0',false)
+ K('post',.13,.26,0,.022,.32,.022,C.ink,false,0,0,.1)
+ K('box',.13,.26,0,.026,.2,.006,C.orange,false,0,0,.1)
+ K('post',.095,.42,0,.02,.19,.02,C.ink,false,PI/2)
+ for(const sz of [-1,1])K('post',.095,.42,sz*.1,.03,.045,.03,C.blue,false,PI/2)
+}
+// Cloud Racers jet: white fuselage, blue canopy, orange tail and wing tips, hovering on a thin pin above the ribbon.
+function jet(K){
+ K('round',0,.2,0,.36,.08,.08,C.white)
+ K('spire',.2,.2,0,.075,.14,.075,C.orange,false,0,0,-PI/2)
+ K('round',.04,.245,0,.09,.05,.055,C.blue)
+ for(const sz of [-1,1]){
+  K('box',-.035,.2,sz*.095,.17,.012,.1,C.white,false,0,sz*.65,0)
+  K('box',-.075,.2,sz*.17,.06,.014,.04,C.orange,false,0,sz*.65,0)
+  K('box',-.15,.215,sz*.05,.09,.012,.06,C.white,false,0,sz*.5,0)
+ }
+ K('box',-.15,.255,0,.09,.09,.012,C.orange,false,0,0,.55)
+ K('post',-.19,.2,0,.055,.025,.055,'#ff5a1c',true,0,0,PI/2)
+ K('post',.0,.1,0,.012,.2,.012,C.silver)
+}
+// Dirt Angel: low chrome hover bike on two inline pads, pink fenders and cowl, checker band, mint alien rider with antennae.
+function angel(K){
+ K('box',0,.105,0,.38,.045,.08,C.silver)
+ for(const sx of [-1,1]){
+  K('round',sx*.14,.125,0,.12,.06,.1,C.pink)
+  K('post',sx*.13,.045,0,.115,.04,.115,C.ink)
+  K('post',sx*.13,.022,0,.13,.014,.13,C.pink,true)
+ }
+ K('round',-.19,.16,0,.12,.08,.1,C.pink)
+ K('dome',.07,.125,0,.12,.08,.085,'#bfeaf5')
+ K('post',.2,.12,0,.03,.03,.03,C.pink,true,0,0,PI/2)
+ for(let i=0;i<9;i++)for(const sz of [-1,1])K('box',-.15+i*.037,.118,sz*.042,.037,.018,.008,i%2?C.pink:C.ink)
+ K('box',-.01,.145,.044,.05,.03,.004,C.white);K('box',-.01,.145,-.044,.05,.03,.004,C.white)
+ // rider: mint skin, pink suit, big dark eyes, antennae with star bulbs, helmet band
+ K('round',-.06,.2,0,.09,.09,.07,C.pink,false,0,0,-.5)
+ K('seed',.0,.285,0,.075,.075,.07,C.mint)
+ K('box',-.002,.318,0,.08,.02,.075,C.pink)
+ for(const sz of [-1,1]){
+  K('seed',.035,.29,sz*.02,.02,.026,.022,C.ink)
+  K('post',.0,.34,sz*.025,.008,.07,.008,C.mint,false,sz*.3)
+  K('seed',.0,.38,sz*.045,.022,.022,.022,C.yellow,true)
+  K('tri',-.04,.285,sz*.045,.03,.045,.01,C.teal,false,0,sz*PI/2)
+ }
+}
+
+// ---- the build --------------------------------------------------------------------------------------------------------------------
 export default function build(){
+ const {put,box,beam,sign,group}=ctx
+ const sk=group('skyway0')
+ const body=circuit(), F=frames(body), S=body.seg
+ const nearest=(x,z,lo=0,hi=F.length-1)=>{let b=lo,d=1e9;for(let i=lo;i<=hi;i++){const q=F[i].p,e=(q.x-x)**2+(q.z-z)**2;if(e<d){d=e;b=i}}return b}
+ const at=(tag,t)=>S[tag][0]+Math.round((S[tag][1]-S[tag][0])*t)
+
+ // ribbon
+ ribbonFull(sk,F,0,F.length-1)
+
+ // -- the launch table (SW pocket): low deck 0.60, high deck 0.85, both z 43.9..45.5 ----------------------------------------------------
+ const TX0=26.7, TX1=29.0, TXM=27.85, TZ0=43.9, TZ1=45.5, PZ1=48.6
+ const deck=(x0,x1,z0,z1,top,legs=true)=>{
+  box((x0+x1)/2,top-.03,(z0+z1)/2,x1-x0,.06,z1-z0,C.wallL)
+  box((x0+x1)/2,top-.1,(z0+z1)/2,x1-x0-.1,.1,z1-z0-.1,C.wall)
+  box((x0+x1)/2,top-.062,z0+.004,x1-x0,.02,.02,C.orange,0,0,0,true)
+  if(legs)for(const sx of [x0+.1,x1-.1])for(const sz of [z0+.1,z1-.1])box(sx,(top-.12)/2,sz,.09,top-.12,.09,C.wall)
+ }
+ deck(TX0,TXM,TZ0,TZ1,.6)
+ deck(TXM,TX1,TZ0,TZ1,.85)
+ // the pad under the loop is solid, at the high deck height
+ box((TX0+TX1)/2,.4,(TZ1+PZ1)/2,TX1-TX0,.8,PZ1-TZ1,C.wall)
+ box((TX0+TX1)/2,.835,(TZ1+PZ1)/2,TX1-TX0+.04,.06,PZ1-TZ1+.04,C.wallL)
+ box((TX0+TX1)/2,.8,PZ1+.02,TX1-TX0,.018,.02,C.orange,0,0,0,true)
+ box(TX1+.02,.8,(TZ1+PZ1)/2,.02,.018,PZ1-TZ1,C.orange,0,0,0,true)
+ // kid lane ramps up onto the pad; the adult lane runs straight in. Both are short ribbons laid in the same road kit.
+ {
+  const lane=(pts)=>{const P=pts,Fq=frames({P,U:P.map(()=>null)});ribbonFull(sk,Fq,0,Fq.length-1)}
+  const kid=[...lineP([27.3,.66,43.95],[27.3,.66,45.1]),...splP([[27.3,.66,45.1],[27.34,.7,45.45],[27.42,.84,45.85],[X0,YB,46.2]])]
+  const adult=[...lineP([28.45,.91,43.95],[28.45,.91,45.1]),...splP([[28.45,.91,45.1],[28.2,.915,45.6],[27.8,.92,46.0],[X0,YB,46.3]])]
+  lane([[27.3,.66,43.9],...kid]);lane([[28.45,.91,43.9],...adult])
+ }
+ // start gates and lights over both lanes
+ for(const [x,y,mid] of [[27.3,.6,0],[28.45,.85,1]]){
+  for(const sx of [-1,1])box(x+sx*.3,y+.22,44.35,.04,.44,.04,C.ink)
+  box(x,y+.45,44.35,.64,.07,.05,C.wall);box(x,y+.45,44.31,.64,.02,.02,C.orange,0,0,0,true)
+  for(let k=0;k<3;k++)put('seed',x-.14+k*.14,y+.38,44.31,.05,.05,.03,['#ff3b30','#ffb800','#34e07a'][k],0,0,0,true)
+ }
+ sign('Low lane',27.3,.44,TZ0-.01,.9,.2,C.wall,0,C.yellow)
+ sign('High lane',28.45,.69,TZ0-.01,.9,.2,C.wall,0,C.yellow)
+ // LAP counter on a stalk between the lanes, facing the person at the table
+ beam([27.88,.85,44.45],[27.88,1.4,44.45],.025,C.ink)
+ box(27.88,1.7,44.45,1.0,.44,.08,C.ink);sign('Lap 03',27.88,1.7,44.405,.9,.34,'#14101f',0,C.lime)
+ sign('Lap 03',27.88,1.7,44.495,.9,.34,'#14101f',PI,C.lime)
+
+ // -- the racers, frozen mid-lap -------------------------------------------------------------------------------------------------------
+ const mount=(i,fn,s=1,lift=.05,roll=0)=>{const q=F[i];fn(place(q.p.clone().addScaledVector(q.u,lift),q.f,q.u,s))}
+ const mountXZ=(x,z,lo,hi,fn,s=1,lift=.05)=>mount(nearest(x,z,lo,hi),fn,s,lift)
+ mount(at('loop',.5),puff,1.15,.02)                        // Turbo Puff upside down at the loop apex
+ // on the table: Pitlane Puff waits in the low lane gate, Dirt Angel in the high lane gate
+ puff(place(v3(27.3,.66,44.15),v3(0,0,1),UP,1.15))
+ angel(place(v3(28.45,.91,44.15),v3(0,0,1),UP,1.15))
+ mount(at('climb',.45),angel,1.15,.04)                        // Dirt Angel on the climb
+ mountXZ(32.4,51.4,S.gantry[0],S.gantry[1],scooter,1.2,.04)   // Zoomkin on the gantry crown
+ mountXZ(33.0,51.4,S.gantry[0],S.gantry[1],jet,1.15,.0)       // Cloud Racers jet over the entrance
+ mount(at('east',.85),jet,1.1,-.06)                            // second jet down the east side
+ mount(at('south',.55),scooter,1.2,.04)                       // Zoomkin on the south leg
+ mount(at('dive',.5),puff,1.15,.03)                           // Turbo Puff dives to the pit
+
+ // -- the viaduct under the low parts of the climb and the dive (solid, so nobody walks under it) -------------------------------------
+ {
+  const colA=[C.wall,'#4a3f7d']
+  const slab=(i0,i1)=>{
+   let acc=0,last=F[i0].p,n=0
+   for(let i=i0;i<=i1;i++){
+    acc+=F[i].p.distanceTo(last);last=F[i].p
+    if(acc<.45&&i!==i0)continue
+    acc=0
+    const q=F[i],h=q.p.y-.12;if(h<.12||h>2.45)continue
+    const yaw=Math.atan2(q.f.x,-q.f.z)
+    put('box',q.p.x,h/2,q.p.z,.3,h,.5,colA[(n++)%2],0,yaw,0)
+   }
+  }
+  slab(S.climb[0]+4,S.climb[1]-6);slab(S.dive[0],S.dive[1]-4)
+  // loop pad struts and the dive's finishing pit
+  const L0=S.loop[0]
+  for(const t of [.25,.75]){const q=F[L0+Math.round((S.loop[1]-L0)*t)];beam([q.p.x,.85,q.p.z],[q.p.x,q.p.y-.1,q.p.z],.025,C.silver)}
+  const PIT=[26.62,50.55]
+  box(PIT[0],.22,PIT[1],1.0,.44,.9,C.wall);box(PIT[0],.455,PIT[1],1.06,.05,.96,C.wallL)
+  put('half',PIT[0],.47,PIT[1],.78,.22,.7,C.orange,0,0,PI)
+  put('half',PIT[0],.455,PIT[1],.62,.1,.56,C.ink)
+  sign('Pit',PIT[0]+.52,.5,PIT[1],.5,.16,C.wall,-PI/2,C.yellow)
+  puff(place(v3(PIT[0],.56,PIT[1]),v3(1,0,0),UP,1.05))
+ }
+
+ // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
+ const hang=(i,x=null)=>{const q=F[i],ya=q.p.y+.04;beam([q.p.x,ya,q.p.z],[q.p.x,4.3,q.p.z],.025,C.silver)}
+ for(const x of [32.0,33.0,34.2])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
+ for(const x of [32.6,30.4,28.9])hang(nearest(x,43.0,S.south[0],S.south[1]))
+ for(const z of [43.4,48.9,50.0]){          // cantilever posts in the free strip behind the S8/W run
+  const q=F[nearest(34.8,z,S.east[0],S.east[1])]
+  beam([35.3,0,q.p.z],[35.3,q.p.y-.16,q.p.z],.05,C.ink);beam([35.3,q.p.y-.16,q.p.z],[34.9,q.p.y-.16,q.p.z],.045,C.ink)
+ }
+ // entrance sign hung above the gantry, readable from the corridor and from the room
+ for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,4.3,51.62],.022,C.silver)}
+ box(33.0,3.82,51.62,2.5,.5,.06,C.ink)
+ sign('Skyway circuit',33.0,3.82,51.65,2.4,.44,C.wall,PI,C.yellow)
+ sign('Skyway circuit',33.0,3.82,51.59,2.4,.44,C.wall,0,C.yellow)
+ box(33.0,3.54,51.62,2.5,.025,.07,C.orange,0,0,0,true)
+
+ // -- the lane strip: painted by day, lit at night --------------------------------------------------------------------------------------
+ const STRIP=[[31.75,52.0],[31.75,44.4],[29.4,44.4]]
+ const stripBoxes=(lit,g)=>{
+  const bx=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.floor(L/.45);for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;
+    const alongZ=Math.abs(z1-z0)>Math.abs(x1-x0);put('box',x,.088,z,alongZ?.2:.3,.014,alongZ?.3:.2,lit?C.lime:'#6f8a24',0,0,0,lit)}}
+  for(let k=0;k<STRIP.length-1;k++)bx(...STRIP[k],...STRIP[k+1])
+ }
+ stripBoxes(false)
+ // night layer
+ const night=group('night0')
+ stripBoxes(true)
+ // lit lane strips: a continuous orange and cyan edge light the whole way round, dashed lime centre line, glowing underside on the gantry
+ for(const sg of [1,-1])sweep(night,F,[[sg*(HW-.065),.072],[sg*(HW-.015),.072]],sg>0?C.orange:C.cyan,{lit:true})
+ sweep(night,F,[[-.02,.012],[.02,.012]],C.lime,{lit:true,mask:i=>(i>>2)%3!==2})
+ {
+  let acc=0,last=F[0].p
+  for(let i=0;i<F.length;i++){
+   acc+=F[i].p.distanceTo(last);last=F[i].p
+   if(acc<.7)continue;acc=0
+   const q=F[i]
+   if(q.p.y<2.5)continue
+   const p=q.p.clone().addScaledVector(q.u,-.14);put('box',p.x,p.y,p.z,.34,.03,.2,C.cyan,0,Math.atan2(q.f.x,-q.f.z),0,true)
+  }
+ }
+ for(const [x,y,z,c,pw,range] of [[33.2,2.4,51.0,'#ffd7a0',3.2,6],[28.3,1.4,46.0,'#c8b2ff',2.6,4],[28.0,.7,43.6,'#ffd7a0',1.6,3.2]]){
+  const l=new T.PointLight(c,pw,range,2);l.position.copy(V(x,y,z));night.add(l)
+ }
+ box(33.0,3.54,51.62,2.5,.03,.08,C.yellow,0,0,0,true)
 }
