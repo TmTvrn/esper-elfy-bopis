@@ -318,4 +318,33 @@ export default function build(){
   const f=frame(nx,L0+.08,nz,PI,1.3); sniffle(f)
   ctx.sign('Sniffle',nx+.2,L0+1.95,nz,.8,.2,'#2a1030',PI/2,'#d8c8ff')
  }
+ familyCues()
+}
+
+// ---- C16 FAMILY ROUTE CUES (level 0): the bright bypass z 52..56 passes the Grin stair foot (x -32..-28, z 56) and the show
+// lets out through the east door (x -20, z 70..72) onto a clear lane beside the theatre wall. Two blade signs over the bypass
+// name the scary show and the straight-on family route (plates start 2.5 m up, so carts and hover traffic pass under); a calm
+// green dash line follows the lane at floor level. The release gets a blade on the theatre wall and the same dash line south.
+export function familyCues(){
+ ctx.group('details0')
+ const GREEN='#6fd6b4', PLUMD='#2c1030'
+ // bypass blades: slim pole against the plinth face, arm over the lane, double-sided plates
+ for(const x of [-36.4,-23.6]){
+  ctx.put('post',x,1.5,55.86,.09,3.0,.09,'#3a2a48',0,0,0,false)
+  ctx.put('box',x,3.28,55.2,.07,.07,1.5,'#3a2a48',0,0,0,false)                      // arm over the lane
+  for(const s of [-1,1]){
+   ctx.sign('Scary show',x+s*.05,3.0,54.9,2.0,.44,'#4a1a3a',s*PI/2,'#ffd27a')
+   ctx.sign('Family route',x+s*.05,2.54,54.9,2.0,.44,'#14504a',s*PI/2,'#c2f7bf')
+  }
+ }
+ // floor guide: dashed green line down the middle of the bypass, 1.1 m dashes on a 2.0 m pitch, then south along the
+ // theatre's east lane so the show-release path joins it
+ for(let x=-38.9;x<-18.4;x+=2.0)ctx.put('box',x,.03,54.1,1.1,.05,.18,GREEN,0,0,0,true)
+ for(let z=68.9;z>55;z-=2.0)ctx.put('box',-18.9,.03,z,.18,.05,1.1,GREEN,0,0,0,true)
+ // release blade: bracket off the theatre east wall, just south of the exit stair, plates facing the stair foot and the lane
+ ctx.put('box',-19.45,3.3,67.4,1.1,.07,.07,'#3a2a48',0,0,0,false)
+ for(const [a,dz] of [[PI,.05],[0,-.05]]){
+  ctx.sign('Show exit',-19.0,3.0,67.4+dz,1.8,.40,'#4a1a3a',a,'#ffd27a')
+  ctx.sign('Family route',-19.0,2.56,67.4+dz,1.8,.40,'#14504a',a,'#c2f7bf')
+ }
 }
