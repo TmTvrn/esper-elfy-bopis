@@ -847,7 +847,7 @@ function dispatchClerk(b,x,k,{patch,offset,rings,pebble,cord,stitch,expression})
      b.quad(bag(s*.139,0,-.116),bag(s*.139,0,.116),bag(s*.124,.261,.031),bag(s*.124,.261,-.031),'#b45f3a')
    }
    compass(b,(u,v,t)=>bag(u,.121+v,.082-v*.322+t),.09,.097,.014)
-   rings(offset(body,.044,1.475,.254),[[0,.081],[.021,.087,bronze],[.039,.08,GOLD],[.054,.029,bronze],[.118,.023,bronze],[.136,.05,amber],[.143,0,shine]],8)
+   rings(offset(body,.044,1.475,.254),[[0,.081],[.021,.087,bronze],[.039,.08,GOLD],[.054,.029,bronze],[.118,.023,bronze],[.136,.05,amber],[.143,0,shine]].map(([y,r,c])=>[y,r,r,c]),8)
  }else if(k===1){
    const reader=(u,v,t=0)=>body(.233+u,1.595+v-.19*t,.303+t+.19*v)
    rings(reader,[[-.118,.041,.04],[0,.044,.039,navy],[.024,.092,.071,rose],[.081,.091,.077,navy],[.112,0,0,azure]],6)
