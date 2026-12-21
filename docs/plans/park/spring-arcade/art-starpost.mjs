@@ -73,7 +73,8 @@ function turn(b,F,profile,n=12){
  const p=([t,r],i)=>F(t,r*cos(i*TAU/n),r*sin(i*TAU/n))
  for(let j=1;j<profile.length;j++)for(let i=0;i<n;i++){
    const a=profile[j-1],c=profile[j],k=.86+.14*cos(i*1.9)+.16*sin(i*TAU/n)
-   b.quad(p(a,i),p(a,i+1),p(c,i+1),p(c,i),c[2],k*.79,k,k*1.16,k)
+   if(a[1])b.tri(p(a,i),p(a,i+1),p(c,i+1),c[2],k*.79,k,k*1.16)
+   if(c[1])b.tri(p(a,i),p(c,i+1),p(c,i),c[2],k*.79,k*1.16,k)
  }
 }
 // Flat painted floor contact shadow (zero height / zero barrier, sits below queue pads).
@@ -144,7 +145,94 @@ function giftBox(b,F,w,h,d,col,rib=GOLD){
  compass(b,(u,v,t)=>F(u,v,hd+.007+t),w*.28,h*.28,.014)
 }
 
+// The departure clock is recessed below the 4.42 m ceiling rails. Three
+// eccentric brass tracks hung from one socket, with a different camber each.
+function orrery(b){
+ const X=-26.65,Z=7.21
+ const hub=(y,x,z)=>[X+x,y,Z+z]
+ const arc=(a,r,y)=>hub(y,3.56*r*cos(a),2.17*r*sin(a))
+ const cobalt='#292361',cream='#fff8d4'
+ const brass=(x,z,y,h,r=.023)=>turn(b,(t,u,v)=>[x+u,t,z+v],[[y,r],[h,r,GOLD]],5)
+ const jewel=(x,y,z,r,c,h=r)=>turn(b,(t,u,v)=>[x+u,y+t,z+v],
+   [[-h,0],[-.42*h,.88*r,c],[.23*h,r,c],[h,0,cream]],7)
+ for(let j=0;j<64;j++){
+   const a=j*TAU/64,e=(j+1)*TAU/64,P=(t,r,y=4.327)=>arc(t,r,y)
+   b.tri(hub(4.3,0,0),P(a,1),P(e,1),['#433889',cobalt,'#3b3779','#201b4b'][j%4],1.68,.42,.7)
+   b.quad(P(a,1),P(e,1),P(e,1,4.51),P(a,1,4.51),PLUM,.52,.58,1.25,1.2)
+   if(j%2===0){
+     const c=a+.041
+     b.quad(P(a,1,4.29),P(c,1,4.29),P(c,1.047,4.29),P(a,1.047,4.29),amber,.54,.86,1.22,1.13)
+     b.quad(P(a,1.047,4.29),P(c,1.047,4.29),P(c,1.047,4.419),P(a,1.047,4.419),GOLD,.59,.67,1.44,1.12)
+   }
+   const star=i=>arc(i*TAU/64,.49+.34*rnd(i),4.298)
+   const [x,y,z]=star(j),r=j%3?.029:.05
+   for(const s of [-1,1])b.tri([x,y,z+s*r],[x-r*.63,y,z],[x+r*.63,y,z],j%3?shine:cream,1,.8,1.44)
+   if(j%5){
+     const [u,v,w]=star(j-1)
+     b.quad([x,y,z],[x+.009,y,z+.009],[u+.009,v,w+.009],[u,v,w],amber)
+   }
+ }
+ const rail=(i,a)=>arc(a,[1,.89,.64,.42][i],[4.291,3.99+.11*cos(a),3.88-.19*cos(a+.35),4.08+.17*sin(a)][i])
+ for(let i=0;i<4;i++){
+   const n=[64,56,48,32][i],w=i?.026:.048,h=i?.033:.067
+   for(let j=0;j<n;j++){
+     const edge=(k,d,t)=>{const [x,y,z]=rail(i,k*TAU/n);return [x+(x-X)*d*w,y+t*h,z+(z-Z)*d*w]}
+     const l=.81+.33*cos(j*1.9)
+     for(const s of [-1,1]){
+       b.quad(edge(j,s,-1),edge(j+1,s,-1),edge(j+1,s,1),edge(j,s,1),s>0?amber:GOLD,l*.53,.81,1.3,l*1.2)
+       b.quad(edge(j,-1,s),edge(j+1,-1,s),edge(j+1,1,s),edge(j,1,s),s<0?shine:bronze,l*.55,l,.86,1.5)
+     }
+     if(i&&j%8===1){
+       const [x,y,z]=rail(i,j*TAU/n)
+       brass(x,z,y,4.324)
+       jewel(x,y-.028,z,.084,cream)
+     }
+   }
+ }
+ // Sun, meridian sockets and chased rays. The tips are set in the plane
+ // of the dial while the centre drops below the tracks for a clear profile.
+ brass(X,Z,3.71,4.39,.134)
+ const ray=(a,r,h)=>hub(h,r*cos(a),r*sin(a))
+ for(let j=0;j<12;j++){
+   const a=j*PI/6,T=ray(a,j%3?.62:1.02,3.835)
+   for(const s of [-1,1]){
+     const p=ray(a+s*.34,.365,3.8)
+     b.tri(T,p,ray(a,.21,3.57),s<0?amber:GOLD,1.34,.68,1.42)
+     b.tri(T,p,ray(a,.18,4),s<0?shine:amber)
+   }
+ }
+ turn(b,hub,[[3.352,0],[3.415,.217,cream],[3.56,.35,'#fff377'],[3.756,.394,GOLD],
+   [3.949,.336,'#ff9d0c'],[4.1,0,amber]],12)
+ // Three satellites ride separate drop pins.
+ const planet=(i,a,r,c,shade,h)=>{
+   const [x,y,z]=rail(i,a)
+   brass(x,z,h,y,.039)
+   const P=(t,u,v)=>[x+u,h+t,z+v]
+   turn(b,P,[[-r,0],[-.76*r,.69*r,shade],[-.25*r,r,c],[.2*r,r,c],[r*.78,.7*r,shade],[r,0,c]],10)
+   return P
+ }
+ const sea=planet(2,3.86,.353,'#0bcaca','#125f89',3.618)
+ turn(b,(y,x,z)=>sea(y-x*.19+z*.14,x,z),[[0,.42],[0,.48,'#ffe2a7'],[0,.583,'#ff9355'],[-.017,.59,CREAM]],28)
+ const moon=planet(3,4.25,.213,'#ff4d78','#a52261',3.74)
+ for(const t of [-.095,0,.095])turn(b,(v,u,w)=>moon(v+w*.18,u,w),[[t,.224],[t+.02,.222,'#ff9a8b']],10)
+ const comet=planet(1,3.36,.121,'#caff44','#39ca88',3.71)
+ for(let j=-1;j<=1;j++)b.tri(comet(j*.065,-.02,-.045),comet(.087+j*.068,-.072,0),comet(.248+j*.17,-.55,.17+j*.077),j?GOLD:'#dcff88',1,1.4,.5)
+ // A foil courier on the south rim. Bow-tied mail rests on the upper wing.
+ const [sx,sy,sz]=rail(1,4.91)
+ brass(sx,sz,3.57,sy,.043)
+ const F=face(sx,3.649,sz,-2.51)
+ turn(b,(t,u,v)=>F(t,u,v),[[-.571,0],[-.407,.13,shine],[-.271,.19,'#22e8f6'],[-.24,.2,GOLD],
+   [.102,.152,deep],[.13,.164,GOLD],[.38,.069,amber],[.49,.096,bronze],[.51,0,'#ff7595']],9)
+ for(const s of [-1,1]){
+   b.tri(F(-.141,0,s*.17),F(.436,.077,s*.464),F(.253,-.037,s*.058),GOLD,1.36,.84,.49)
+   b.tri(F(.157,.03,s*.085),F(.434,.244,s*.131),F(.391,0,s*.04),'#fb4f6a')
+   b.tri(F(.45,.014,s*.06),F(.49,-.034,s*.04),F(.978,.046,.017),s<0?shine:'#ff95dd')
+ }
+ giftBox(b,(u,v,t)=>F(.131+u,.252+v,t),.274,.185,.209,'#fa208d')
+}
+
 function dispatch(b,glass){
+ orrery(b)
  const {box,beam,put,sign}=ctx
  // Keep the openings between the long ceiling luminaires.
  for(let i=0;i<9;i++){
@@ -240,6 +328,7 @@ function dispatch(b,glass){
    }
  }
  conduit([[X,4.12,Z],[-19.42,4.09,9],[-19.37,4.2,10.21],[-19.38,4.05,11.36],[-19.12,3.94,11.98],[-18.43,3.84,12.12],[-15.4,3.8,12.06],[-13.45,3.6,11.9],[-11.44,3.54,11.71],[-10.83,3.83,11.6],[-10.78,4.6,11.6]],.224,48,[6,12,16,23,30,37,45],[[9,'#ff329f'],[14,'#1dcdda'],[20,'#ac45fb'],[27,'#ff5499'],[34,'#52fab5'],[41,'#ff8267']],[[11,'#ff4fa0']])
+ conduit([[-20.84,4.1,6.78],[-21.55,3.914,6.63],[-22.16,3.81,6.98],[-22.76,4.077,7.19],[-23.38,4.16,7.21]],.166,14,[3,8,12],[],[[5,'#ef287a'],[10,'#6f54eb']])
  conduit([[X,4.12,Z],[-20.28,4.07,6.1],[-20.39,4.02,5.1],[-20.68,4.15,4.49],[-20.82,4.6,4.36]],.246,20,[8,16],[],[[11,'#9d32e8']])
  conduit([[-20.37,4.02,5.15],[-20.23,3.59,5.1],[-20.08,3.28,4.72],[-20.08,3.05,4.25],[-20.08,2.91,3.78],[-20.41,2.65,3.38],[-20.45,1.64,3.34]],.155,22,[3,11,16,22],[[7,'#ffac32'],[19,'#1ad5dc']])
 }
@@ -679,11 +768,126 @@ function postmaster(b,glass,prints){
  }
  for(const z of [3.117,5.883])compass(b,shelf(z,.706,.024),.052,.062,.007)
 
+ // Share the swivel joints, miniatures, facial details and the existing
+ // label sheet with the clerks at the west end of this bank.
+ const kit={patch,offset,rings,pebble,cord,stitch,expression,print}
+ for(let k=0;k<4;k++){
+   const x=-30.05+k*2.4
+   dispatchClerk(b,x,k,kit)
+ }
  labels.finish({map:texture})
 }
 
+// Small postal automata on belt-mounted swivel bases. The north-facing
+// side of each mast stays clear of the terminal behind it. At five, the
+// receipt points toward the parcel carrier in visitors.mjs (-25, 8).
+function dispatchClerk(b,x,k,{patch,offset,rings,pebble,cord,stitch,expression}){
+ const navy='#0d2852',azure='#175680',ice='#bafff4',rose='#fb3583'
+ const [skin,light,low,fin,edge]=[
+   ['#68e3dc',ice,'#219797',rose,'#ff8047'],
+   ['#ffda32','#fff4a1','#ed8133','#8b41cb','#ff74e8'],
+   ['#9a97fb','#dedcff','#5857ba','#4b64bf','#93b7ff'],
+   ['#ff644f','#ffbe7a','#d33362','#aa226b','#ffa473']][k]
+ const r=[.237,.243,.277,.222][k],h=[1.831,1.88,1.856,1.807][k]
+ const body=face(x+[.165,-.065,.023,.04][k],0,5.753,[-3.28,-2.62,-3.02,-2.37][k])
+ const tilt=[-.155,.145,-.064,.202][k],dip=[.23,.065,.135,.21][k]
+ const H=(u,v,t=0)=>body(u*cos(tilt)-v*sin(tilt),h+u*sin(tilt)+v*cos(tilt)-dip*t,t+v*dip)
+ rings(body,[[1.211,.123,.131],[1.251,.144,.14,amber],[1.276,.136,.128,shine],
+   [1.315,.133,.12,navy],[h-.311,r,.137,azure],[h-.275,r*.98,.139,navy],
+   [h-.225,.122,.103,azure],[h-.197,.112,.112,GOLD]],8)
+ rings(H,[[-.226,0,0],[-.175,.161,.153,low],[-.096,r*.944,.201,skin],
+   [.042,r,.212,skin],[.144,r*.8,.185,light],[.186,0,0,light]],12)
+ expression(H,r,.207,.211)
+ const hat=(u,v,d=0)=>H(u,v+.157-.1*u,d-.022)
+ rings(hat,[[-.031,0,0],[-.027,.235,.208,navy,.066],[-.01,.235,.21,shine,.065],
+   [0,.195,.187,navy],[.022,.202,.183,GOLD],[.113,.245,.199,azure,-.036],
+   [.124,.236,.189,'#72bcd2',-.035],[.124,0,0,navy]],10)
+ compass(b,offset(hat,0,.071,.18),.061,.064,.021)
+ for(const s of [-1,1]){
+   const flap=body(s*.135,h-.252,.111)
+   b.tri(flap,body(s*.169,h-.306,.116),body(0,h-.453,.158),GOLD,1.41,.63,1.23)
+   b.tri(flap,body(s*.047,h-.285,.12),body(0,h-.439,.161),azure)
+   const fan=(i,d=0)=>H(s*(r*.8+.163*sin(.64+i*.47)),.006+(i-1.45)*[.103,.083,.032,.09][k],-.087-.02*(i%2)+d)
+   for(let j=0;j<4;j++){
+     const root=H(s*.16,-.049,.012),tip=fan(j+.5,.054)
+     b.tri(root,fan(j),tip,j%2?fin:edge,.46,.81,1.36)
+     b.tri(root,tip,fan(j+1),fin,.54,1.51,1)
+     stitch(fan(j),tip,.005,shine)
+   }
+   if(k===2){
+     const feeler=Array.from({length:10},(_,j)=>{const a=j*.59,r=.12-.007*j
+       return [H(s*(.22+r*sin(a)),.252-r*cos(a),-.037+j*.019),.017-j*.0009]})
+     cord(feeler,'#ff8841',5)
+     pebble(H,s*.175,.231,.132,.034,.036,.032,GOLD,5)
+   }
+   if(k===3){
+     const lens=Array.from({length:13},(_,j)=>[H(.094*s+.091*cos(j*PI/6),.087*sin(j*PI/6),.234-s*.026*cos(j*PI/6)),.011])
+     cord(lens,shine,4)
+     stitch(H(s*.181,0,.208),H(s*.231,.006,.022),.01,GOLD)
+   }
+   const hand=body(...[
+     [[-.178,1.39,.251],[.087,1.568,.235]],
+     [[-.25,1.305,.194],[.243,1.503,.275]],
+     [[-.186,1.335,.141],[.191,1.515,.352]],
+     [[-.142,1.439,.242],[.149,1.452,.223]]
+   ][k][s>0?1:0])
+   const elbow=body(.246*s,h-.484,.058)
+   const m=f=>elbow.map((v,j)=>v+(hand[j]-v)*f)
+   cord([[body(.158*s,h-.31,.034),.083],[elbow,.076],[m(.52),.067,azure],
+     [m(.61),.071,shine],[m(.8),.067,GOLD],[hand,.047,skin]],navy,6)
+   const origin=body(0,0),grip=(u,v,d=0)=>body(u,v,d).map((t,j)=>t-origin[j]+hand[j])
+   pebble(grip,0,0,0,.057,.05,.052,skin,6,light)
+   for(let i=0;i<3;i++)pebble(grip,-s*.023,.032-i*.03,.038,.047,.018,.022,skin,5,light)
+ }
+ if(!k){
+   // The clerk is stamping the folded top before the bag comes off the belt.
+   const bag=offset(body,-.048,1.219,.227)
+   for(const s of [-1,1]){
+     b.quad(bag(-.139,0,s*.116),bag(.139,0,s*.116),bag(.124,.261,s*.031),bag(-.124,.261,s*.031),'#ffbd80',.61,.89,1.34,1.15)
+     b.quad(bag(s*.139,0,-.116),bag(s*.139,0,.116),bag(s*.124,.261,.031),bag(s*.124,.261,-.031),'#b45f3a')
+   }
+   compass(b,(u,v,t)=>bag(u,.121+v,.082-v*.322+t),.09,.097,.014)
+   rings(offset(body,.044,1.475,.254),[[0,.081],[.021,.087,bronze],[.039,.08,GOLD],[.054,.029,bronze],[.118,.023,bronze],[.136,.05,amber],[.143,0,shine]],8)
+ }else if(k===1){
+   const reader=(u,v,t=0)=>body(.233+u,1.595+v-.19*t,.303+t+.19*v)
+   rings(reader,[[-.118,.041,.04],[0,.044,.039,navy],[.024,.092,.071,rose],[.081,.091,.077,navy],[.112,0,0,azure]],6)
+   patch(offset(reader,0,.056,.078),.073,.038,bronze)
+   patch(offset(reader,0,.056,.08),.06,.024,'#ff255f')
+   patch(offset(reader,0,.056,.083),.056,.006,CREAM)
+ }else if(k===2){
+   const path=[[.327,1.535],[.393,1.598],[.462,1.609],[.518,1.576],[.558,1.469],[.546,1.39]]
+   const p=(j,s)=>body(.19+s*.073,path[j][1],path[j][0])
+   for(let i=1;i<path.length;i++)b.quad(p(i-1,-1),p(i-1,1),p(i,1),p(i,-1),CREAM,.72,.92,1.18,1.12)
+   for(let i=0;i<4;i++)patch(offset(body,.19,1.466+.023*i,.564-.008*i),i%2?.05:.032,.005,bronze)
+ }else{
+   rings(body,[[1.218,.104,.084,teal,.245],[1.374,.147,.122,'#ed7c49',.245],[1.392,.15,.123,shine,.245]],6)
+   pebble(body,0,1.451,.23,.111,.125,.115,'#1669ce',8,'#58caff')
+   for(const s of [-1,1]){
+     pebble(body,s*.046,1.477,.328,.021,.026,.017,INK)
+     pebble(body,s*.081,1.553,.241,.023,.062,.034,'#6ab8fd',5,ice)
+   }
+ }
+ // Shallow dish with two tokens, slatted conveyor and raised ruby scan plate.
+ const axis=(t,u,v)=>[x-.146+u,t,4.993+v]
+ turn(b,axis,[[1.216,.071],[1.235,.092,amber],[1.244,.089,shine],[1.223,0,bronze]],9)
+ for(const s of [-1,1])turn(b,(t,u,v)=>axis(t,u+.025*s,v),[[1.235,.03],[1.24,.031,GOLD],[1.244,0,s>0?rose:shine]],6)
+ for(let i=0;i<10;i++){
+   const z=5.19+i*.077
+   patch((u,v)=>[x+u,1.215,z+v],.267,.036,i%2?'#333355':'#191633')
+ }
+ for(const [y,w,d,c] of [[1.233,.106,.176,INK],[1.234,.092,.157,'#a01243'],[1.236,.092,.009,'#ff8590']])
+   patch((u,v)=>[x+.067+u,y,4.966+v],w,d,c)
+}
+
 function lane(b,glass,prints,x0,i){
- const {box,put,beam}=ctx,x=x0+.35,px=x0+1.475
+ const {box,put}=ctx,x=x0+.35,px=x0+1.475
+ // Thin carrying handles need four sides, with the ends buried in the rim.
+ const beam=(a,d,r,c)=>{
+   const v=new T.Vector3(...d).sub(new T.Vector3(...a)).normalize()
+   const side=new T.Vector3(1,0,0).cross(v).normalize(),up=side.clone().cross(v)
+   const p=(o,i)=>new T.Vector3(...o).addScaledVector(side,r*sin(i*PI/2)).addScaledVector(up,r*cos(i*PI/2)).toArray()
+   for(let i=0;i<4;i++)b.quad(p(a,i),p(a,i+1),p(d,i+1),p(d,i),c,.8,1,1.31,1)
+ }
  // Painted floor contact shadow under each checkout counter pod (flat inlay, zero barrier).
  shadow(b,x,4.5,.74,3.04,.08)
  // Inset stripes end short of the existing JOIN arrows.
@@ -762,24 +966,21 @@ function lane(b,glass,prints,x0,i){
    box(x,2.53+s*.352,5.456,.735,.022,.182,amber)
    for(const t of [-1,1])put('stone',x+t*.338,2.53+s*.325,5.456,.024,.024,.095,shine,0,0,0,true)
  }
- // Fluted mast pedestal, mid-ring collar, and flared capital socket cradling the sign.
- put('post',x,1.249,5.456,.104,.085,.104,GOLD)
- put('flute',x,1.335,5.456,.085,.095,.085,deep)
- put('post',x,1.78,5.456,.068,.038,.068,amber)
- put('flute',x,2.165,5.456,.088,.085,.088,deep,PI)
- put('post',x,2.21,5.456,.106,.028,.106,GOLD)
- // Glowing emerald star-orb lane beacon finial caged by 4 brass ribs + golden star apex.
- put('post',x,2.872,5.456,.116,.048,.116,bronze)
- put('post',x,2.902,5.456,.108,.018,.108,GOLD)
- put('post',x,2.96,5.456,.088,.11,.088,'#43e963',0,0,0,true)
- put('dome',x,3.012,5.456,.089,.055,.089,'#bcff75',0,0,0,true)
- put('band',x,3.025,5.456,.092,.092,.35,GOLD,PI/2,0,0,true)
- for(let r=0;r<4;r++){
-   const a=r*PI/2+PI/4
-   beam([x+cos(a)*.095,2.895,5.456+sin(a)*.095],[x+cos(a)*.082,3.035,5.456+sin(a)*.082],.012,amber)
+ // Single lathed mast sleeve and cut emerald cabochon. The original
+ // numeral faces, green lamp height and four retaining ribs stay in place.
+ const stem=(t,u,v)=>[x+u,t,5.456+v]
+ turn(b,stem,[[1.207,.104],[1.286,.104,GOLD],[1.299,.087,shine],[1.38,.052,deep]],8)
+ turn(b,stem,[[1.757,.058],[1.795,.058,GOLD]],8)
+ turn(b,stem,[[2.116,.052],[2.194,.095,deep],[2.221,.105,GOLD]],8)
+ turn(b,stem,[[2.851,.116],[2.895,.116,bronze],[2.914,.104,shine],[2.914,.095,GOLD]],8)
+ for(let j=0;j<8;j++){
+   const p=(k,y,r)=>stem(y,r*cos(k*PI/4),r*sin(k*PI/4))
+   const a=p(j,2.914,.094),d=p(j+1,2.914,.094),e=p(j+.5,3.017,.108)
+   b.tri(a,d,e,j%2?'#2ee762':'#aaff23',.52,.88,1.72)
+   b.tri(a,e,p(j-.5,3.017,.108),j%2?'#77ff68':'#22d865')
+   b.tri(e,p(j-.5,3.017,.108),stem(3.127,0,0),j%2?'#cbff47':CREAM,.75,1,1.5)
+   if(j%2)beam(a,p(j,3.016,.105),.009,amber)
  }
- put('spire',x,3.095,5.456,.045,.075,.045,shine,0,0,0,true)
-
  // A curled ticket with separate printed fines, feeding out beside the screen.
  if(i%3===0){
    const paper=[[4.53,1.369],[4.632,1.451],[4.694,1.443],[4.731,1.399],[4.783,1.259],[4.848,1.232],[4.912,1.244]]
@@ -856,7 +1057,10 @@ export default function build(){
  // Local helpers: f = forward from the wall's back plane (west is forward), z = plan north, y = height above the level origin.
  const P=(k,f,y,z,sx,sy,sz,c,rx=0,ry=0,rz=0,lit=false)=>put(k,XB-f,y,z,sx,sy,sz,c,rx,ry,rz,lit)
  // A disc whose axis runs along x (a face plate on a west-facing surface): radius r, thickness t.
- const disc=(f,y,z,r,t,c,lit=false)=>put('post',XB-f,y,z,r,t,r,c,0,0,PI/2,lit)
+ const disc=(f,y,z,r,t,c,lit=false)=>{
+   if(r>.055)return put('post',XB-f,y,z,r,t,r,c,0,0,PI/2,lit)
+   turn(metal,(d,u,v)=>[XB-f-d,y+u,z+v],[[-t/2,r],[t/2,r,c],[t/2+.002,0,c]],7)
+ }
  // Twenty shaded faces per toy, including two softly tinted polar caps.
  const ico=new T.IcosahedronGeometry(1,0).attributes.position
  function ball(f,y,z,r,c){
@@ -936,7 +1140,7 @@ export default function build(){
    else if(sp===1)P('spire',gx,cy+.015,zc,.15,.1,.15,set[0],0,0,0,true)
    else if(sp===2)for(const s of [-.1,0,.1])P('box',gx,cy+.01,zc+s,.07,.06+(s?0:.02),.06,set[2],0,0,0,true)
    else if(sp===3)P('dome',gx,cy-.025,zc,.17,.08,.17,set[3],0,0,0,true)
-   else if(sp===4){P('seed',gx,cy+.01,zc,.07,.06,.07,'#ffffff',0,0,0,true);P('post',gx,cy-.02,zc,.14,.02,.14,set[0],0,0,0,true)}
+   else if(sp===4){ball(gx,cy+.01,zc,.07,'#ffffff');P('post',gx,cy-.02,zc,.14,.02,.14,set[0],0,0,0,true)}
    else for(const s of [-.1,.1]){P('spire',gx,cy+.015,zc+s,.05,.1,.05,set[2],0,0,.0,true)}
  }
  let n=0
@@ -1104,6 +1308,14 @@ export default function build(){
      for(const s of [-1,1])beam([fx+s*.08,Y+1.25,fz],[fx+s*.16,Y+1.55,fz],.015,c)}})
  }
 
+ // The little enamel pins use the same silhouettes at their original
+ // dimensions. Fourteen facets per boss and forty quads per cut brass jump ring.
+ function stud(x,y,z,d,r,h,c){
+   turn(metal,(t,u,v)=>[x+d*t,y+u*r,z+v*h],[[-1,0],[0,1,c],[1,0,c]],7)
+ }
+ function loop(x,y,z,r,c,tilt=0){
+   turn(metal,(t,u,v)=>[x+t,y+u+v*tilt,z+v],[[0,r*.88],[r*.052,r,c],[0,r*1.1,c],[-r*.052,r,c],[0,r*.88,c]],10)
+ }
  // ---------------- S1/I: maker pin, keychain, blind-box and sticker rail ----------------
  const IX=-10.0
  shadow(metal,IX,10,.92,2.04,.09)
@@ -1156,20 +1368,20 @@ export default function build(){
      // Six distinct collectible enamel pins & keychains: eyeball, ringed planet, crescent, alien blob, mini rocket, golden star.
      const px=xb+s*.03, m=k%6
      if(m===0){put('post',px,y+.02,z,.05,.01,.05,'#ffffff',0,0,PI/2,true);put('post',px+s*.006,y+.02,z,.022,.01,.022,INK,0,0,PI/2)}
-     else if(m===1){put('post',px,y+.02,z,.04,.01,.04,'#ff7aa8',0,0,PI/2,true);put('band',px+s*.006,y+.02,z,.055,.055,.055,'#27d6c7',0,PI/2,.4,true)}
+     else if(m===1){put('post',px,y+.02,z,.04,.01,.04,'#ff7aa8',0,0,PI/2,true);loop(px+s*.006,y+.02,z,.055,'#27d6c7',.4)}
      else if(m===2){put('post',px,y+.02,z,.05,.01,.05,'#ffd23a',0,0,PI/2,true);put('post',px+s*.006,y+.03,z+.02,.04,.01,.04,CARD[k%4],0,0,PI/2)}
-     else if(m===3){put('seed',px,y+.02,z,.012,.045,.05,'#7fe030',0,0,0,true);for(const e of [-.015,.015])put('post',px+s*.008,y+.04,z+e,.01,.01,.01,INK,0,0,PI/2)}
+     else if(m===3){stud(px,y+.02,z,.012,.045,.05,'#7fe030');for(const e of [-.015,.015])put('post',px+s*.008,y+.04,z+e,.01,.01,.01,INK,0,0,PI/2)}
      else if(m===4){put('spire',px,y+.035,z,.026,.065,.026,'#ff5478',0,0,0,true);put('box',px,y-.015,z,.014,.03,.042,'#44d8f2',0,0,0,true)}
      else {compass(metal,face(px+s*.004,y+.02,z,s<0?W:PI/2),.052,.052,.01)}
      // Tiny brass keychain ring & colorful dangling charm dot.
-     put('band',px,y-.055,z,.016,.016,.016,GOLD,0,PI/2,0,true)
+     loop(px,y-.055,z,.016,GOLD)
      put('post',px,y-.078,z,.015,.01,.015,CAP[k%6][k%4],0,0,PI/2,true)
    }
    // Sticker sheets + tiny blind-box cubes perched along the brass rail.
    for(let i=0;i<2;i++){
      const z=z0+.17+i*.32
      put('box',xb+s*.02,1.1,z,.012,.15,.26,['#ffe6b0','#d6fbe6','#e8d8ff','#ffd9e6'][(c+i)%4],0,0,0,true)
-     for(let j=0;j<6;j++)put('seed',xb+s*.03,1.1+(j%2?.04:-.04),z-.09+(j>>1)*.09,.01,.025,.025,CAP[(c+j)%6][j%4],0,0,0,true)
+     for(let j=0;j<6;j++)stud(xb+s*.03,1.1+(j%2?.04:-.04),z-.09+(j>>1)*.09,.01,.025,.025,CAP[(c+j)%6][j%4])
    }
  }
 
