@@ -30,7 +30,7 @@ const views={
  'roomVault':['Figure Vault','1',[9,7.65,48.35],[10,9.1,54],73,'Seven lunettes mark the collector editions.'],
  'roomGrin':['Behind the curtain','G',[-38,3.13,80.1],[-30,3.4,79.2],67,'West crossover behind the stage.'],
  'roomGoo':['Return to the pipe','0',[-33,1.68,36],[-34,3.25,24],73,'Reverse view along the dry grating.'],
- 'roomMarket':['Star Post','0',[-19,1.7,11.7],[-21,1.6,4],70,'Ten lanes with independent returns and a shared snack wall.'],
+ 'roomMarket':['Star Post','0',[-24,1.7,9.5],[-8,1.8,6],66,'Ten lanes with independent returns, a capsule-toy wall and the Comet crank machine at the end.'],
  'roomKits':['Relay Works','0',[-9,1.7,70.5],[-12,2.7,75.3],69,'The suspended builder marks the model shop beside Game Night.'],
  'roomCrystal':['Crystal Choir','2',[-32,13.7,36.7],[-32,15.34,44],68,'The ceiling is the inside of a geode.'],
  'roomBath':['Pond','0',[30,1.7,7.9],[26,2,4.2],68,'Pearls ring the basin court.'],
