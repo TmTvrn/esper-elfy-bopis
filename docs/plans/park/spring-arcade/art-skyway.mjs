@@ -101,25 +101,89 @@ function sweep(g,F,prof,color,{lit=false,mask=null,from=0,to=F.length-1}={}){
  const mat=lit?new T.MeshBasicMaterial({color,side:T.DoubleSide}):new T.MeshStandardMaterial({color,roughness:.88,flatShading:true,side:T.DoubleSide})
  const o=new T.Mesh(geo,mat);g.add(o);return o
 }
-const BEAM=[[-HW,0],[HW,0],[HW,-.11],[-HW,-.11],[-HW,0]]
-const KERB=(s)=>[[s*HW,0],[s*(HW-.06),0],[s*(HW-.06),.062],[s*HW,.062],[s*HW,0]]
-const LINE=[[-.012,.004],[.012,.004]]
-const WALL=(s)=>[[s*(HW-.012),.03],[s*(HW-.012),.14]]
-
-function ribbonFull(g,F,from,to,lit=false){
- sweep(g,F,BEAM,C.road,{from,to})
- sweep(g,F,[[-HW+.01,-.11],[HW-.01,-.11]],C.roadD,{from,to})
- // recessed dark central box-girder keel along the ribbon underside for overhead silhouette depth
- sweep(g,F,[[-.08,-.111],[.08,-.111],[.058,-.144],[-.058,-.144]],C.inkL,{from,to})
- for(const s of [-1,1]){
-  sweep(g,F,KERB(s),C.orange,{from,to})
-  // contrasting dark inner guardrail bevel & crisp warm upper trim lip
-  sweep(g,F,[[s*(HW-.066),.002],[s*(HW-.066),.058],[s*(HW-.056),.066]],C.inkL,{from,to})
-  sweep(g,F,[[s*(HW-.046),.066],[s*(HW+.002),.066]],C.amber,{from,to})
-  sweep(g,F,[[s*(HW+.001),-.086],[s*(HW+.001),.085]],C.roadD,{from,to})
-  for(const y of [-.111,.084])sweep(g,F,[[s*(HW+.003),y],[s*(HW+.003),y+.036],[s*(HW-.03),y+.036]],C.orangeH,{from,to,lit:true})
+// Painted surfaces share one opaque buffer. Coordinates remain in plan space until the final write.
+function bodywork(g){
+ const pos=[],rgb=[],idx=[],colors=new Map()
+ function ink(c){
+  if(typeof c!=='string')return c
+  if(!colors.has(c))colors.set(c,new T.Color(c))
+  return colors.get(c)
  }
- sweep(g,F,[[-.012,.006],[.012,.006]],C.lime,{from,to,mask:i=>(i>>2)%3!==2})
+ const tint=(c,f)=>ink(c).clone().multiplyScalar(f)
+ function face(points,...swatches){
+  const n=pos.length/3
+  points.forEach(([x,y,z],i)=>{
+   pos.push(x,y,-z)
+   const {r,g,b}=ink(swatches[i%swatches.length]);rgb.push(r,g,b)
+   if(i>=2)idx.push(n,n+i-1,n+i)
+  })
+ }
+ const around=(n,f)=>Array.from({length:n},(_,i)=>f(i*2*PI/n,i))
+ function band(a,b,c,d=c,shade=0){
+  a.forEach((p,i)=>{
+   const j=(i+1)%a.length,k=1-shade*(.5-.5*cos(2*PI*(i+1)/a.length))
+   const l=tint(c,k),h=tint(d,k)
+   face([p,a[j],b[j],b[i]],l,l,h,h)
+  })
+ }
+ function rod(a,b,r,c,R=r,d=c,n=7,caps=true){
+  const axis=norm(v3(...b).sub(v3(...a))),u=norm(v3().crossVectors(axis,Math.abs(axis.y)<.94?UP:v3(0,0,1))),v=v3().crossVectors(u,axis)
+  const ring=(p,w)=>around(n,t=>v3(...p).addScaledVector(u,w*sin(t)).addScaledVector(v,w*cos(t)).toArray())
+  const m=ring(a,r),l=ring(b,R)
+  band(m,l,c,d,.56)
+  if(caps){face(m,c);face(l,d)}
+ }
+ function oval(x,y,z,w,d,c,n=10){
+  face(around(n,t=>[x+w*cos(t),y,z+d*sin(t)]),c)
+ }
+ function orb(x,y,z,w,h,d,c,top=c,n=8){
+  const ring=(v,s)=>around(n,t=>[x+w*s*cos(t),y+v*h,z+d*s*sin(t)])
+  const a=ring(-.68,.73),b=ring(0,1),e=ring(.7,.72)
+  band(a,b,tint(c,.42),c,.43);band(b,e,c,top,.32)
+  for(let i=0;i<n;i++){
+   face([a[i],a[(i+1)%n],[x,y-h,z]],tint(c,.36))
+   face([e[i],e[(i+1)%n],[x,y+h,z]],top)
+  }
+ }
+ // Clipped corners wrap around to the back, including the shadow edge along the underside.
+ function plate(x,y,z,w,h,d,c,r=.026,bevel=.012){
+  const ring=(a,b,depth)=>[[-a+r,-b],[a-r,-b],[a,-b+r],[a,b-r],[a-r,b],[-a+r,b],[-a,b-r],[-a,-b+r]].map(([u,v])=>[x+u,y+v,z+depth])
+  const a=ring(w/2,h/2,d/2),b=ring(w/2,h/2,-d/2+bevel),f=ring(w/2-bevel,h/2-bevel,-d/2)
+  face(a,tint(c,.67));band(a,b,tint(c,.5),c,.24);band(b,f,c,tint(c,1.45),.55)
+  face(f,...f.map(p=>tint(c,.82+(p[1]-y)/h*.48)))
+ }
+ function finish(){
+  const m=new T.BufferGeometry()
+  m.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  m.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  m.setIndex(idx)
+  const mesh=new T.Mesh(m,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+  mesh.name='Skyway • painted metal and racing silks'
+  g.add(mesh)
+ }
+ return {face,band,around,rod,orb,oval,plate,tint,finish}
+}
+
+// A single chamfered section replaces overlapping guardrails and the coplanar underside.
+// It follows the original bank normals even on the inverted part of the loop.
+function ribbonFull({face},F){
+ const section=[[-.184,0],[-.184,.062],[-.218,.085],[-HW,.085],[-HW,.055],[-HW,-.081],[-HW,-.11],[-.078,-.11],[-.052,-.144],[0,-.144]]
+ const edge=['#19132f','#ffa228','#ffcd54','#ff6512','#272043','#fc6b14','#342358','#1b1639','#14122b']
+ function run(a,b,c,d=c,skip=()=>false){
+  const pt=(q,[r,y])=>q.p.clone().addScaledVector(q.r,r).addScaledVector(q.u,y).toArray()
+  let A=pt(F[0],a),B=pt(F[0],b)
+  for(let i=1;i<F.length;i++){
+   const D=pt(F[i],a),E=pt(F[i],b)
+   if(!skip(i))face([A,B,E,D],c,d,d,c)
+   A=D;B=E
+  }
+ }
+ run([-.184,0],[.184,0],'#19152c','#3f345a')
+ run([-.012,.004],[.012,.004],C.lime,C.lime,i=>(i>>2)%3===2)
+ for(const s of [-1,1]){
+  const profile=section.map(([x,y])=>[x*s,y])
+  edge.forEach((c,i)=>run(profile[i],profile[i+1],c,i===4?'#100e2c':i===6?'#171236':c))
+ }
 }
 
 // ---- minimal model frame for the racers ------------------------------------------------------------------------------------------
@@ -128,7 +192,7 @@ function place(P,f,u,s){
  const r=norm(new T.Vector3().crossVectors(u,f))
  const fs=v3(f.x,f.y,-f.z),us=v3(u.x,u.y,-u.z),ws=new T.Vector3().crossVectors(fs,us).normalize()
  const q0=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(fs,us,ws))
- return (kind,lx,ly,lz,w,h,d,col,lit=false,rx=0,ry=0,rz=0)=>{
+ const K=(kind,lx,ly,lz,w,h,d,col,lit=false,rx=0,ry=0,rz=0)=>{
   const p=P.clone().addScaledVector(f,lx*s).addScaledVector(u,ly*s).addScaledVector(r,lz*s)
   const ql=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
   // K takes overall dimensions. The shared radial primitives use unit radii.
@@ -138,32 +202,44 @@ function place(P,f,u,s){
   }
   ctx.put(kind,p.x,p.y,p.z,w*s,h*s,d*s,col,q0.clone().multiply(ql),0,0,lit)
  }
+ K.point=(x,y,z)=>P.clone().addScaledVector(f,x*s).addScaledVector(u,y*s).addScaledVector(r,z*s).toArray()
+ return K
 }
 
 // ---- racers (original miniatures of the kept vehicles) -----------------------------------------------------------------------------
-// Turbo Puff (Pitlane Puff #2): chubby orange hover car, bubble cabin, black visor, white bolt, snail turbo with red fans, cream cone.
-function puff(K){
- K('box',0,.07,0,.4,.045,.21,C.ink)
- K('round',.015,.13,0,.41,.18,.245,C.orange)
- K('round',-.01,.206,0,.245,.17,.204,C.cream)
- K('round',.038,.211,0,.19,.126,.208,C.ink)
- K('box',.113,.234,0,.015,.022,.123,C.cyan,true,0,0,.42)
- K('box',.192,.078,0,.053,.024,.24,C.red)
+// The silver compressor has a red iris and a tapered stack of cream exhaust ribs.
+function puff(K,p,edition=0){
+ const at=K.point,{rod,face}=p
+ const paint=['#ff7214','#fd4825','#ffc01e','#fe8d18'][edition]
+ K('box',0,.059,0,.36,.036,.186,C.ink)
+ K('round',.01,.119,0,.416,.191,.238,paint)
+ K('round',.069,.172,0,.235,.125,.211,'#230f22')
+ K('box',.123,.219,0,.019,.009,.126,'#d9f9ff',true,0,0,-.38)
  for(const side of [-1,1]){
-  K('box',.18,.132,side*.065,.032,.033,.054,C.white,true,0,side*.29)
-  K('box',0,.121,side*.12,.092,.031,.015,C.cream,false,0,0,.41)
-  K('box',-.144,.207,side*.09,.026,.123,.02,C.red,false,0,0,.3)
-  for(const x of [-.131,.127]){
-   const dia=x<0?.154:.123
-   K('post',x,dia/2,side*.128,dia,.056,dia,C.ink,false,PI/2)
-   K('post',x,dia/2,side*.157,dia*.64,.009,dia*.64,C.silver,false,PI/2)
-   K('post',x,dia/2,side*.163,dia*.36,.006,dia*.36,C.red,false,PI/2)
+  K('round',-.098,.141,.093*side,.21,.082,.064,paint)
+  K('box',.185,.111,.065*side,.026,.024,.049,C.cream,true,0,.23*side)
+  for(const x of [-.119,.119]){
+   const r=x<0?.071:.06
+   rod(at(x,r,side*.073),at(x,r,side*.142),r,'#221727',r,'#302541',10)
+   rod(at(x,r,side*.142),at(x,r,side*.15),r*.67,'#624153',r*.56,C.silver)
+   const star=(t,r0)=>at(x+cos(t)*r*r0,r+sin(t)*r*r0,side*.151)
+   for(let j=0;j<5;j++)face([star(j*1.257,.52),star(j*1.257-2,.19),star(j*1.257+2,.19)],'#ffba37')
   }
  }
- K('box',-.173,.27,0,.078,.025,.304,C.red,false,0,0,-.17)
- K('post',-.19,.165,0,.119,.08,.119,C.silver,false,0,0,PI/2)
- K('spire',-.266,.165,0,.085,.105,.085,C.cream,true,0,0,PI/2)
+ const tail=(x,r=0,t=0)=>at(x,.195+r*cos(t),r*sin(t))
+ rod(tail(-.082),tail(-.202),.076,C.steel,.088,'#ffebdf',12)
+ rod(tail(-.202),tail(-.21),.071,C.ink,.067,'#791122',12)
+ for(let i=0;i<9;i++){
+  const t=i*PI/4.5
+  face([tail(-.212,.022,t),tail(-.212,.063,t+.26),tail(-.212,.064,t+.62)],'#ff4631','#db132a','#ffc47d')
+ }
+ for(let j=0;j<5;j++){
+  const a=-.206-j*.025,r=.048-j*.008
+  rod(tail(a),tail(a-.026),r,'#ffdda2',r*.86,'#fff6cf',8)
+ }
+ if(edition)K('box',-.136,.269,0,.041,.018,.23,[null,C.red,C.cream,C.teal][edition],false,0,0,-.14)
 }
+
 // Zoomkin hover scooter: black deck with pointed nose, orange edge lines, blue glow rings, T stem, blue grips.
 function scooter(K){
  K('box',0,.085,0,.34,.03,.1,C.ink)
@@ -193,33 +269,44 @@ function jet(K){
  K('post',-.19,.2,0,.055,.025,.055,'#ff5a1c',true,0,0,PI/2)
  K('post',.0,.1,0,.012,.2,.012,C.silver)
 }
-// Dirt Angel: low chrome hover bike on two inline pads, pink fenders and cowl, checker band, mint alien rider with antennae.
-function angel(K){
- K('box',0,.105,0,.38,.045,.08,C.silver)
+// Dirt Angel #14 has treaded rollers on the outer edges of its two original hover pads.
+function angel(K,p,road=false){
+ const {rod,face}=p,pt=K.point,c=road?'#df3aff':'#ff258c'
+ K('box',0,.105,0,.38,.05,.092,C.silver)
  for(const sx of [-1,1]){
-  K('round',sx*.14,.125,0,.12,.06,.1,C.pink)
-  K('post',sx*.13,.045,0,.115,.04,.115,C.ink)
-  K('post',sx*.13,.022,0,.13,.014,.13,C.pink,true)
+  K('post',sx*.126,.053,0,.112,.035,.112,C.ink)
+  K('post',sx*.126,.03,0,.124,.013,.124,c,true)
+  K('round',sx*.14,.167,0,.16,.076,.18,c)
+  for(const s of [-1,1]){
+   const x=sx*.131,y=.078,z=.117*s
+   rod(pt(x,y,.08*s),pt(x,y,.154*s),.078,C.ink,.074,'#302342',10)
+   rod(pt(x,y,.154*s),pt(x,y,.16*s),.048,C.steel,.042,c)
+   for(let j=0;j<8;j++){
+    const t=PI*j/4
+    K('box',x+.076*cos(t),y+.076*sin(t),z,.012,.035,.065,'#342944',false,0,0,t)
+   }
+   K('round',x,.17,z,.166,.049,.085,c)
+   rod(pt(x,.067,z),pt(x*.8,.16,z*.44),.012,C.steel,.015,C.white)
+  }
  }
- K('round',-.19,.16,0,.12,.08,.1,C.pink)
- K('dome',.07,.125,0,.12,.08,.085,'#bfeaf5')
- K('post',.2,.12,0,.03,.03,.03,C.pink,true,0,0,PI/2)
- for(let i=0;i<7;i++)for(const sz of [-1,1])K('box',-.126+i*.042,.111,sz*.044,.042,.026,.009,i%2?C.white:C.ink)
- for(const side of [-1,1]){
-  K('box',-.048,.15,side*.053,.062,.104,.039,C.pink,false,0,0,-.55)
-  K('box',.006,.208,side*.048,.136,.038,.035,C.mint,false,0,0,-.27)
-  K('box',.069,.185,side*.048,.045,.047,.049,C.ink)
+ K('round',-.045,.208,0,.115,.135,.113,c,false,0,0,-.5)
+ K('round',0,.297,0,.154,.157,.16,C.white)
+ K('round',.042,.288,0,.123,.112,.157,C.mint)
+ K('post',.082,.209,0,.018,.176,.018,C.ink,false,PI/2)
+ for(const s of [-1,1]){
+  K('round',.087,.29,s*.043,.022,.039,.03,C.ink)
+  rod(pt(-.026,.241,s*.049),pt(.08,.204,s*.082),.018,C.mint,.02,C.mint)
+  rod(pt(-.015,.344,s*.036),pt(-.019,.41,s*.072),.006,C.teal,.004,C.lime)
+  K('round',-.019,.411,s*.072,.028,.028,.028,C.yellow,true)
+  for(let i=0;i<3;i++){
+   const y=.209+i*.025
+   face([pt(-.105,y,s*.052),pt(-.078,y+.024,s*.061),pt(-.145,y+.045+i*.011,s*(.148+.016*i)),pt(-.13,y+.011,s*.118)],'#ff9fce',C.white,C.cream,C.white)
+  }
+  for(let i=0;i<3;i++)K('box',-.18,.081+i*.028,s*(.089-.014*i),.021,.013,.042,i%2?C.white:C.red)
  }
- K('post',.069,.184,0,.021,.143,.021,C.silver,false,PI/2)
- // rider: mint skin, pink suit, big dark eyes, antennae with star bulbs, helmet band
- K('round',-.051,.204,0,.115,.13,.102,C.pink,false,0,0,-.5)
- K('seed',.0,.285,0,.121,.12,.133,C.mint)
- K('box',-.002,.318,0,.115,.026,.124,C.pink)
- for(const sz of [-1,1]){
-  K('seed',.052,.285,sz*.029,.024,.041,.031,C.ink)
-  K('post',.0,.354,sz*.034,.012,.075,.012,C.mint,false,sz*.3)
-  K('seed',.0,.38,sz*.045,.036,.036,.036,C.yellow,true)
-  K('tri',-.04,.285,sz*.045,.03,.045,.01,C.teal,false,0,sz*PI/2)
+ for(let j=0;j<5;j++){
+  const star=(t,r)=>pt(-.079,.303+r*cos(t),r*sin(t)),t=j*PI*.4
+  face([star(t,.047),star(t-2,.021),star(t+2,.021)],C.pink)
  }
 }
 
@@ -242,8 +329,9 @@ function deckChevrons(K,col=C.cyanH,count=2,s=1){
 
 const CEIL=4.42         // seated cleanly into S8 ceiling lid0 (y 4.40..4.59)
 
-function raceDetails(F,S,at){
- const {box,put,beam}=ctx,orange='#ff6616'
+function raceDetails(F,S,at,paint){
+ const {box,put}=ctx,orange='#ff6616'
+ const beam=(a,b,r,c)=>paint.rod(a,b,r,c,r,c,5,false)
  // Side fascia cyan speed arrows with subtle recessed dark backing pads
  for(const [tag,locations] of [
    ['climb',[.17,.49,.76]],['east',[.23,.47,.79]],['dive',[.16,.38]],
@@ -272,7 +360,8 @@ function raceDetails(F,S,at){
      const K=place(p,f,u,1)
      K('box',0,-.142,0,.114,.068,.58,orange)
      K('box',0,-.176,0,.09,.016,.44,C.inkL)
-     K('box',.26,-.12,0,.38,.018,.134,'#18b9e6',true)
+     K('box',.279,-.145,0,.374,.014,.103,'#15dfff',true)
+     K('box',0,-.179,0,.08,.019,.422,'#da4710')
    }
  }
  ribSpan(S.climb[0],S.sw[1])
@@ -322,93 +411,346 @@ function raceDetails(F,S,at){
      put('post',u+dir*.05,p.y,p.z,.034,.033,.034,C.ink,0,0,PI/2)
    }
  }
- // End display (S8/I) and wall shelving bay (S8/W). Crisper sculpted die-cast racers and window/lightning collector packs.
- function racer(K,c){
-   K('box',0,.048,0,.42,.034,.175,C.ink)                               // dark underbody chassis
-   K('round',0,.09,0,.47,.148,.204,c)                                  // sculpted body shell
-   K('box',.205,.058,0,.055,.022,.192,C.ink)                           // front aero splitter
-   K('box',.225,.085,0,.018,.024,.138,C.cyanH,true)                    // glowing front headlight bar
-   K('box',-.22,.085,0,.02,.026,.115,'#ff5a1c',true)                   // rear thruster glow strip
-   K('round',-.025,.144,0,.25,.106,.168,'#95eaff')                     // cockpit glass canopy
-   K('tri',-.14,.122,0,.12,.142,.04,C.yellow,false,0,0,.43)            // swept yellow tail fin
-   for(const x of [-.133,.132]){
-     K('post',x,.055,0,.108,.236,.108,C.ink,false,PI/2)                // tires
-     K('post',x,.055,0,.062,.248,.062,C.silver,false,PI/2)             // silver wheel rim hubs
-   }
+ // Borrow the original R2 canvas materials and the approved Dirt Angel cutout from R1.
+ // These already exist by the time Skyway builds. Share them, including the pending PNG decode.
+ const {rod,face,orb,plate}=paint
+ const marks=ctx.groups.vehicles0?.children??[]
+ function logo(name,x,y,z,w,h,yaw=0){
+  const original=marks.find(o=>o.material?.map&&(name==='Dirt Angel'?o.name==='logo'&&o.position.z< -70:
+   o.geometry.parameters?.width===(name==='Radbug'?3.5:2.95)&&o.position.z< -80))
+  if(!original){ctx.sign(name,x,y,z,w,h,C.ink,yaw,C.cream);return}
+  const o=new T.Mesh(new T.PlaneGeometry(w,h),original.material)
+  o.position.copy(V(x,y,z));o.rotation.y=yaw;o.name='Skyway • '+name;ctx.groups.skyway0.add(o)
  }
- function pack(K){
-   K('box',0,.14,0,.292,.28,.22,'#8235c9')                             // vibrant purple carton body
-   for(const y of [.015,.268])K('box',0,y,0,.298,.028,.226,'#4d2080')  // bevelled top/bottom carton caps
-   K('box',0,.142,.109,.242,.215,.008,'#2c1654')                       // recessed front window/graphic panel
-   for(const dir of [-1,1]){
-     K('box',dir*.038,.144+dir*.042,.115,.165,.048,.01,dir>0?C.yellow:orange,true,0,0,.61)
-   }
-   K('box',.055,.072,.115,.1,.028,.01,C.cyanH,true)                    // mini racer silhouette accent strip
+ // Flame cards in two depths. The tiny car, hubs and turbine stand proud of the die cut.
+ function blister(x,y,z,side=false,edition=0){
+  const a=side?-PI/2:0
+  const pt=(u,v,d=0)=>[x+cos(a)*u+sin(a)*d,y+v,z+sin(a)*u-cos(a)*d]
+  const K=(u,v,d,w,h,l,c)=>box(...pt(u,v,d),w,h,l,c,0,a,0)
+  const disc=(u,v,d,r,c)=>rod(pt(u,v,d),pt(u,v,d+.011),r,c,r*.9,c,8)
+  K(0,0,0,.356,.431,.031,'#ad092e')
+  for(const s of [-1,1]){
+   face([pt(-.182,.124*s,.017),pt(-.122,.236*s,.017),pt(.079,.218*s,.017),pt(.174,.198*s,.017),pt(.169,.123*s,.017)],'#ff600e','#f2162b')
+   face([pt(-.186,.061*s,.018),pt(-.116,.128*s,.018),pt(.126,.072*s,.018)],C.yellow,'#ff380c')
+  }
+  disc(.016,.202,.017,.017,C.ink)
+  logo('Turbo Puff',...pt(.001,.085,.022),.348,.19,a)
+  K(0,-.113,.021,.326,.154,.017,'#65172a')
+  const color=['#ff7813','#ff5310','#ffa915'][edition%3]
+  const shape=(u,v,d,w,h,l,c)=>orb(...pt(u,v,d),side?l:w,h,side?w:l,c,c,6)
+  shape(.028,-.113,.055,.119,.048,.041,color)
+  shape(.063,-.082,.057,.056,.035,.035,'#1e1626')
+  disc(-.036,-.074,.072,.043,C.silver);disc(-.036,-.074,.084,.03,'#e01c15')
+  rod(pt(-.047,-.074,.066),pt(-.144,-.074,.066),.028,'#ffca8f',.006,C.cream)
+  for(const dx of [-.052,.1]){
+   disc(dx,-.149,.073,.038,C.ink);disc(dx,-.149,.084,.02,C.silver)
+  }
+  face([pt(-.151,-.181,.096),pt(-.121,-.034,.094),pt(-.088,-.024,.095),pt(-.114,-.046,.094)],'#ab625a',C.white)
+  face([pt(.034,-.034,.096),pt(.099,-.055,.098),pt(.126,-.104,.096)],'#fff5dc','#aad9ff')
  }
- // S8/I south-facing end display (strictly within S8/I x 30.3..31.2, z 46.18..49.18)
- box(30.75,.083,46.35,.82,.005,.42,C.shadow)                           // floor contact shadow pad
- box(30.75,.14,46.35,.76,.11,.33,C.inkL)                               // grounded plinth kick
- box(30.75,.82,46.505,.74,1.36,.028,'#2b224a')                         // dark recessed backing board
- for(const dx of [-.372,.372])box(30.75+dx,.82,46.35,.048,1.38,.34,'#6d56ab') // framed purple side cheeks
- for(const y of [.45,.74,1.06,1.41]){
-   box(30.75,y,46.345,.72,.036,.316,orange)
-   box(30.75,y+.012,46.186,.72,.016,.016,C.amber,0,0,0,true)           // glowing shelf front trim lip
-   box(30.75,y-.024,46.345,.71,.014,.3,C.ink)                          // under-shelf shadow strip
+ const ix=30.75
+ box(ix,.097,46.358,.854,.026,.329,C.shadow)
+ box(ix,.173,46.349,.793,.124,.316,C.inkL)
+ box(ix,.835,46.434,.836,1.228,.054,'#2a1737')
+ for(const y of [.254,.855,1.329]){
+  box(ix,y,46.337,.846,.054,.311,'#622973')
+  box(ix,y+.007,46.185,.794,.021,.017,C.amber,0,0,0,true)
  }
- for(const d of [-1,1])pack(place(v3(30.84+d*.14,.466,46.337),v3(1,0,0),UP,.87))
- for(const [y,c] of [[.758,C.pink],[1.078,C.cyan],[1.428,C.orange]])racer(place(v3(30.83,y,46.35),v3(-1,0,0),UP,.96),c)
- // S8/W east wall bay visible from artSkywayLaunch (strictly within S8/W x 34.55..35.15, z 42.9..49.1)
- box(34.81,1.535,48.412,.48,.062,1.32,'#6d56ab')                       // upper cabinet cornice header
- box(34.58,1.50,48.412,.024,.016,1.24,C.yellow,0,0,0,true)             // warm under-valence shelf glow strip
- for(const dz of [-.63,.63])box(34.81,.82,48.412+dz,.48,1.46,.052,'#6d56ab') // cabinet vertical side cheeks
- for(let j=0;j<3;j++){
-   const h=.422+j*.374
-   box(34.79,h,48.412,.44,.039,1.236,orange)
-   box(34.57,h+.012,48.412,.018,.018,1.236,C.yellow,0,0,0,true)        // crisp gold shelf lip
-   box(34.79,h-.026,48.412,.42,.014,1.22,C.ink)                        // under-shelf shadow bar
-   for(const d of [-1,0,1]){
-     if(j===1&&d===1)continue
-     // Face local +r westward into the room (-x) so pack graphics & racer profiles face artSkywayLaunch
-     const K=place(v3(34.741,h+.021,48.407+d*.392),v3(0,0,-1),UP,d===j-1?.82:1.12)
-     if(d===j-1)racer(K,[C.orange,C.pink,C.cyan][j])
-     else pack(K)
-   }
+ for(const s of [-1,1]){
+  box(ix+s*.414,.811,46.356,.046,1.105,.256,'#79468e')
+  blister(ix+s*.192,.565,46.297,false,s+1)
+  rod([ix+s*.192,.768,46.415],[ix+s*.192,.768,46.224],.01,C.steel)
  }
+ // West rail carries a second run. Vary the hanging height and leave one open peg.
+ for(let j=0;j<6;j++){
+  const z=46.715+.425*j,h=.71+.035*(j%3)
+  box(30.511,.606,z,.052,.745,.424,'#442350')
+  rod([30.518,h+.202,z],[30.312,h+.202,z],.01,C.silver)
+  if(j!==4)blister(30.418,h,z,true,j)
+ }
+ // Splayed crawler wheels, twin-stick handset and coil-over springs in a cutaway box.
+ plate(ix,1.102,46.403,.802,.423,.069,'#151423')
+ plate(ix,1.478,46.274,.783,.213,.107,'#181021',.061)
+ logo('Radbug',ix,1.48,46.214,.739,.206)
+ const lime='#ccf522',blue='#184aef'
+ for(const s of [-1,1]){
+  const x=ix+s*.371
+  for(let i=0;i<5;i++)box(x,1.399+i*.031,46.246,.053,.016,.061,C.steel,0,0,s*.25)
+  face([[x,1.304,46.191],[x,1.23,46.191],[x-s*.087,1.304,46.191]],s<0?lime:C.pink)
+ }
+ const crawler=place(v3(30.608,1.071,46.375),norm(v3(-.91,0,-.414)),UP,.806)
+ const wheel=crawler.point
+ crawler('box',0,.132,0,.382,.078,.156,blue)
+ crawler('box',-.03,.224,0,.176,.096,.164,C.ink)
+ crawler('box',-.03,.277,0,.146,.024,.177,lime)
+ crawler('box',.211,.129,0,.023,.05,.181,lime)
+ for(const s of [-1,1])for(const t of [-1,1]){
+  const x=t*.142
+  rod(wheel(x,.089,s*.068),wheel(x,.089,s*.154),.089,C.ink,.091,'#2c2432',10)
+  rod(wheel(x,.089,s*.155),wheel(x,.089,s*.162),.055,C.orangeH,.047,C.amber)
+  rod(wheel(x,.089,s*.16),wheel(x,.089,s*.17),.022,C.ink)
+  rod(wheel(x,.176,s*.085),wheel(t*.053-.028,.278,s*.087),.012,C.steel)
+  rod(wheel(x*1.28,.12,s*.09),wheel(x,.208,s*.084),.018,C.red)
+  for(let i=0;i<3;i++)crawler('box',x*(1.25-.08*i),.134+.023*i,s*.093,.049,.011,.039,'#ff4923')
+ }
+ plate(30.998,1.153,46.306,.244,.309,.088,blue)
+ for(const d of [-1,1]){
+  const x=30.998+d*.055
+  rod([x,1.197,46.26],[x,1.197,46.218],.051,C.ink,.045,C.orangeH)
+  rod([x,1.197,46.217],[x,1.197,46.195],.033,C.steel,.031,C.ink)
+  rod([x,1.134,46.251],[x+.024*d,1.08,46.23],.026,C.ink,.023,lime)
+ }
+ // Dirt Angel occupies the northern bay. Twin boxes, a freestanding prototype and a service rail.
+ const wz=48.402
+ box(34.797,1.771,wz,.382,.468,1.265,'#261632')
+ logo('Dirt Angel',34.599,1.772,wz,.829,.446,-PI/2)
+ for(const h of [.306,.731,1.12,1.532]){
+  box(34.803,h,wz,.475,.051,1.289,'#873062')
+  box(34.565,h,wz,.012,.018,1.272,'#ffcf53',0,0,0,true)
+ }
+ for(const s of [-1,1]){
+  const z=wz+s*.303
+  box(34.824,.925,z,.29,.318,.566,s===1?'#bc1675':'#813e91')
+  box(34.672,.917,z,.019,.249,.524,C.ink)
+  logo('Dirt Angel',34.661,.937,z+.132,.246,.133,-PI/2)
+  const K=place(v3(34.622,.813,z-.112),v3(0,0,-1),UP,.6)
+  K('round',0,.105,0,.376,.108,.122,s===1?C.pink:C.coral)
+  K('round',-.016,.204,0,.148,.16,.143,s===1?C.white:C.mint)
+  for(const t of [-1,1]){
+   rod(K.point(.129*t,.064,0),K.point(.129*t,.064,.105),.043,C.ink,.042,C.pink)
+   K('box',t*.119,.17,0,.083,.026,.123,C.cream,false,0,0,t*.36)
+  }
+  box(34.824,.524,wz+s*.426,.246,.29,.331,'#501c50')
+ }
+ for(const s of [-1,1]){
+  const z=wz+.432+s*.074
+  rod([34.695,.521,z],[34.631,.521,z],.074,C.ink)
+  rod([34.631,.521,z],[34.625,.521,z],.042,C.silver)
+ }
+ for(let i=0;i<5;i++)box(34.666,.524,wz-.514+i*.045,.051,.214,.03,C.orangeH)
+ rod([34.986,.639,wz],[34.585,.639,wz],.011,C.silver)
+ angel(place(v3(34.72,1.146,wz),norm(v3(-.43,0,-.903)),UP,.879),paint)
 }
 
-// ---- the build --------------------------------------------------------------------------------------------------------------------
+function launchDeck(p){
+ const {box,sign}=ctx,{rod,face,plate,oval}=p
+ // Apricot light on the west edge, blue falloff under the island. The painted joints sit
+ // between the floor finish and the existing lime navigation dashes.
+ const edge=[26.19,27.38,28.68,29.93,31.35,32.66,34.04,35.31]
+ const color=['#925965','#744875','#544479','#3d3874','#293664','#384081','#29345c','#352350']
+ for(let i=0;i<7;i++)for(let j=0;j<13;j++){
+  const a=edge[i]+.007,b=edge[i+1]-.007,z=40.19+j*.893,t=.72+.18*sin(2.71*i+1.342*j)
+  face([[a,.081,z],[b,.081,z],[b,.081,z+.883],[a,.081,z+.883]],p.tint(color[i],t),p.tint(color[i+1],t),color[i+1],color[i])
+ }
+ const front=(x,y,z,r,c)=>rod([x,y,z],[x,y,z-.019],r,c,r*.93,c,10)
+ const check=(x,y,z,size)=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+  const a=x+(i-2)*size,b=y+j*size
+  face([[a,b,z],[a+size,b,z],[a+size,b+size,z],[a,b+size,z]],(i+j)%2?C.ink:C.cream)
+ }}
+ // Each launcher stands on its own four shoes.
+ for(const [x,y,s] of [[27.275,.6,-1],[28.425,.85,1]]){
+  const h=y-.08
+  for(const u of [-.45,.45])for(const z of [44.026,45.383]){
+   oval(x+u,.089,z,.141,.139,'#120d22')
+   rod([x+u,.089,z],[x+u,.188,z],.116,C.ink,.09,'#4c364e',8)
+   rod([x+u,.182,z],[x+u,h,z],.076,'#512354',.092,'#824676',8)
+   rod([x+u,.178,z],[x+u,.2,z],.091,'#d78052',.08,C.cream,8)
+  }
+  plate(x,(h+.2)/2,44.74,.895,h-.176,1.42,'#472556',.044)
+  plate(x,h-.064,44.674,1.135,.209,1.55,'#65285f',.048,.02)
+  plate(x,y-.048,44.688,1.154,.094,1.6,'#ff6414',.029,.014)
+  box(x,y+.002,44.735,1.053,.006,1.523,'#35203e')
+  const w=s<0?.121:.262,v=.205+w/2
+  plate(x,v,44.018,.554,w,.061,'#190f29')
+  for(let i=0;i<(s<0?2:4);i++){
+   const Y=.229+i*(s<0?.053:.059)
+   plate(x,Y,43.981,.42,.027,.022,'#28edff',.007,.003)
+   box(x,Y+.018,43.969,.445,.013,.022,'#452b48')
+  }
+  const X=x+s*.47
+  front(X,h-.134,43.894,.095,C.ink)
+  front(X,h-.134,43.873,.079,'#ff5311')
+  front(X,h-.134,43.851,.057,'#e20d12')
+  front(X,h-.134,43.829,.035,'#ffda35')
+  check(X,h-.048,43.894,.04)
+  const lx=x-s*.068
+  plate(lx,y-.157,43.876,.867,.212,.052,'#27142f',.021,.007)
+  sign(s<0?'LOW LANE':'HIGH LANE',lx,y-.157,43.848,.806,.193,'#28172f',0,'#ffecb0')
+  for(const u of [-.412,.412])for(const t of [-.076,.076])front(lx+u,y-.157+t,43.85,.012,C.silver)
+  for(const dx of [-.34,.34]){
+   box(x+dx,.237,43.991,.069,.071,.027,C.steel)
+   box(x+dx,.254,43.975,.035,.024,.017,C.cream)
+  }
+  for(const side of [-1,1])box(x+side*.573,y-.077,44.739,.011,.022,1.422,C.cream)
+  const Xb=x+.417,z=44.035,button=s<0?'#00e6ff':'#ff2d91'
+  rod([Xb,y,z],[Xb,y+.042,z],.136,C.ink,.121,'#584257',12)
+  rod([Xb,y+.042,z],[Xb,y+.087,z],.108,button,.094,button,12)
+  const arrow=(u,v)=>[Xb+u,y+.089,z+v]
+  face([arrow(-.066,.006),arrow(0,.072),arrow(.066,.006)],C.white)
+  box(Xb,y+.09,z-.02,.048,.004,.069,C.white,0,0,0,true)
+  const xp=x-.462
+  box(xp,y+.034,44.243,.103,.061,.632,C.ink)
+  box(xp,y+.066,44.243,.049,.007,.564,C.yellow)
+  rod([xp,y+.05,44.066],[xp,y+.144,43.997],.024,C.silver)
+  rod([xp-.049,y+.144,43.997],[xp+.049,y+.144,43.997],.037,C.orange,.037,C.amber)
+ }
+ // Both front and reverse timing faces have a hood and captive bolts.
+ const x=27.88,z=44.45
+ rod([x,.85,z],[x,1.346,z],.039,'#413455',.028,C.silver)
+ for(const s of [-1,1])rod([x,1.303,z],[x+s*.234,1.517,z],.024,C.steel,.021,C.white)
+ plate(x,1.714,z,1.069,.455,.141,'#ff8113',.052,.019)
+ for(const s of [-1,1]){
+  const Z=z+s*.081
+  box(x,1.714,Z,.956,.37,.03,C.ink)
+  sign('LAP 13',x,1.714,Z+s*.017,.948,.365,'#0c1118',s<0?0:PI,'#ceff22')
+  for(const u of [-.479,.479])for(const t of [-.178,.178])front(x+u,1.714+t,Z,.018,C.steel)
+ }
+ box(x,1.944,z, .847,.014,.147,C.amber)
+}
+// Both feet land on the raised room pad. The hand nearest the track shares the paddle's axle.
+function marshal({rod,orb,oval,face,around}){
+ const navy='#392456',dark='#19132c',cream='#ffddad',aqua='#11d4c8',gold='#ffa115',red='#ff5517'
+ for(const s of [-1,1]){
+  const x=26.39+s*.137,z=43.84+s*.164
+  oval(x+.03,.083,z-.025,.186,.158,'#2d203f')
+  oval(x+.018,.084,z-.033,.139,.13,'#18142d')
+  const knee=[x+.07,.44,z-.055]
+  rod([26.38+s*.073,.607,43.847],knee,.098,navy,.072,'#603777')
+  rod(knee,[x,.218,z],.075,navy,.06,dark)
+  orb(x+.103,.428,z-.095,.073,.085,.059,red,gold)
+  rod([x,.227,z],[x+.02,.312,z],.091,'#523348',.103,'#967072')
+  orb(x+.032,.183,z-.037,.14,.097,.118,red,cream)
+  rod([x+.04,.085,z-.036],[x+.04,.134,z-.036],.144,dark,.146,'#433149',9)
+ }
+ const waist=[26.365,.63,43.846],neck=[26.485,.952,43.861]
+ rod(waist,neck,.147,'#d98d6d',.171,'#fff2c8',9)
+ rod([26.354,.577,43.845],[26.386,.666,43.845],.157,'#a62516',.161,red,10)
+ rod([26.426,.678,43.716],[26.536,.936,43.717],.032,navy)
+ orb(26.427,.621,43.692,.047,.036,.02,gold,cream)
+ rod([26.315,.579,43.715],[26.315,.579,43.641],.076,dark,.079,navy,10)
+ rod([26.315,.579,43.64],[26.315,.579,43.63],.058,C.steel,.055,cream)
+ rod([26.315,.579,43.624],[26.34,.621,43.624],.007,C.red)
+ for(const s of [-1,1])face([[26.498,.84,43.69],[26.498+s*.054,.885,43.69],[26.498+s*.012,.875,43.69]],C.silver,C.white,C.cream)
+ // Check sleeve bands, gauntlets and gripping fingers.
+ const near=[26.813,.748,43.998],far=[26.105,1.025,43.639]
+ for(const [a,b,h] of [[[26.55,.877,43.897],[26.658,.786,43.94],near],[[26.372,.877,43.742],[26.191,.918,43.655],far]]){
+  rod(a,b,.09,'#ffbb85',.083,cream)
+  const to=t=>v3(...a).lerp(v3(...b),t).toArray()
+  const ring=t=>around(10,u=>v3(...to(t)).addScaledVector(norm(v3(...b).sub(v3(...a)).cross(UP)),.092*sin(u)).addScaledVector(UP,.094*cos(u)).toArray())
+  for(let j=0;j<2;j++){
+   const m=ring(.49+.22*j),l=ring(.71+.22*j)
+   m.forEach((v,i)=>face([v,m[(i+1)%10],l[(i+1)%10],l[i]],(i+j)%2?cream:dark))
+  }
+  rod(b,h,.074,navy,.046,'#69448c')
+  orb(...h,.067,.076,.061,'#db9776',C.cream)
+  for(let j=-1;j<=1;j++)orb(h[0]+(h===near?j*.033:0),h[1]+(h===far?j*.031:0),h[2]-.043,.031,.026,.026,'#ffbc94',C.white,6)
+ }
+ const flag=(i,j)=>[26.149-.032*j-.089*i, .921+.104*j+.038*i,43.631+.029*sin(i*1.49)-.033*i]
+ rod(flag(0,0),flag(0,5.2),.014,navy,.01,gold)
+ for(let j=1;j<5;j++)for(let i=0;i<5;i++)
+  face([flag(i,j),flag(i+1,j),flag(i+1,j+1),flag(i,j+1)],(i+j)%2?'#181224':'#ffe9bf',(i+j)%2?'#36203a':'#fff8df')
+ // A tilted head with nested tail fins. Point the visor a little to the right of the viewer.
+ const pt=(u,v,w)=>[26.496+.87*u+.493*w,1.145+v-.095*u,43.828+.493*u-.87*w]
+ for(const s of [-1,1])for(let i=0;i<2;i++){
+  const a=pt(s*.113,.01+i*.069,-.043),b=pt(s*(.266+i*.04),.029+i*.098,-.142),c=pt(s*(.35+i*.025),.053+i*.134,-.178)
+  rod(a,b,.095,'#027a97',.048,aqua,6)
+  rod(b,c,.048,'#bef11c',.002,'#f9ff89',6)
+ }
+ orb(...pt(0,0,0),.226,.202,.197,'#0cc4c0','#7effdb',12)
+ for(let i=-1;i<=1;i++){
+  const u=i*.108,v=.02-.025*i*i,w=.192-.026*i*i
+  orb(...pt(u,v,w),.036,.065,.036,'#17132b','#3a2546')
+  orb(...pt(u-.005,v+.023,w+.033),.011,.016,.011,C.white,C.white,6)
+  if(i)orb(...pt(i*.164,-.049,.132),.037,.013,.019,'#ff7d42',C.yellow,6)
+ }
+ face([pt(-.078,-.065,.191),pt(.061,-.074,.193),pt(.024,-.13,.165),pt(-.036,-.125,.165)],'#271525')
+ face([pt(-.053,-.109,.179),pt(.018,-.103,.182),pt(.023,-.13,.172),pt(-.035,-.125,.172)],'#ff4974')
+ rod(pt(0,.13,0),pt(0,.193,0),.195,navy,.166,'#ff8735',10)
+ orb(...pt(0,.186,.119),.218,.032,.149,red,'#ffba21')
+ const ant=[[0,.18,0],[-.038,.271,-.009],[-.094,.33,-.018],[-.174,.34,-.016],[-.226,.321,-.015]]
+ ant.slice(1).forEach((b,i)=>rod(pt(...ant[i]),pt(...b),.011,i%2?gold:C.cream,.01,C.cream,5))
+ orb(...pt(...ant.at(-1)),.039,.039,.039,red,C.yellow)
+}
+// Split meteor, double-sided so the face also reads on the way in from the gantry.
+function meteor({around,rod,face,band}){
+ const x=27.31,y=3.052,z=45.382
+ const shape=(i,r,d)=>[x+r*cos(i*PI/8),y+r*sin(i*PI/8),z+d]
+ const bore=(r,d)=>around(16,(_,i)=>shape(i,r,d))
+ face(bore(.361,0),'#ff9018','#ffd62b')
+ let rock
+ for(const s of [-1,1]){
+  const outer=around(16,(t,i)=>shape(i,.59+.07*sin(i*7.4),s*(.208+.067*cos(t*4))))
+  const lip=bore(.376,s*.273)
+  band(outer,lip,'#62306f','#ff8436',.55)
+  band(lip,bore(.36,s*.225),'#ffc826','#fff697')
+  band(bore(.36,s*.225),bore(.36,0),'#ff9f14','#ff6111',.3)
+  band(bore(.361,s*.032),bore(.352,0),'#ffd344','#fff8ab')
+  if(rock)band(outer,rock,'#8645bf','#3e2162',.36)
+  rock=outer
+  for(let i=0;i<16;i++){
+   const r=(u,v)=>shape(i+u,.352,s*v)
+   for(const [a,b,c,d] of [[0,0,0,.088],[0,.088,.5,.156],[.5,.156,1,.088]])
+    rod(r(a,b),r(c,d),.004,'#ffdd6a',.004,'#fff471',3,false)
+  }
+ }
+ for(const [u,v,r] of [[-.89,-.04,.122],[-.722,.274,.056],[.55,.434,.05],[1.52,-.12,.081],[-.76,-.326,.078]]){
+  ctx.put('stone',x+u,y+v,z-.04,r*1.4,r,r,'#9547ac',0,.6,.4)
+ }
+ const shelf=[[-.65,-.23,-.34,.1],[-.272,-.38,-.556,.27],[.28,-.357,-.645,.36],[.72,-.258,-.514,.324],[1.237,-.14,-.392,.232],[1.62,-.043,-.16,.093]]
+ const rings=shelf.map(([u,h,l,r])=>around(8,t=>[x+u,y+(h+l)/2+(h-l)*.5*cos(t),z-.13+r*sin(t)]))
+ for(let i=1;i<rings.length;i++){
+  const a=rings[i-1],b=rings[i]
+  for(let j=0;j<8;j++){
+   const k=(j+1)%8
+   face([a[j],b[j],a[k]],['#ffa74d','#9e4880','#56306d','#ff7033','#de4121','#4e215f','#934190','#ff9360'][j],'#612967','#421d58')
+   face([b[j],a[k],b[k]],j===4?'#ff9329':'#381945',j===7?'#ee8175':'#8e4193','#603070')
+  }
+ }
+ face(rings[0],'#53255e');face(rings.at(-1),'#773082')
+ for(const u of [-.35,1.14])rod([x+u,y+(u>0?-.162:.33),z],[x+u,CEIL,z],.011,C.steel)
+ // The blade has a central ridge, two long forked tips and a cutout grin.
+ const p=(u,v,d)=>[x+u,y+v,z-.595+d]
+ const hull=[[-.134,-.171],[.38,.234],[.41,.17],[.775,.334],[1.166,.436],[.82,.135],[1.31,.226],[.742,-.058],[.659,-.042],[.48,-.184],[.009,-.285]]
+ for(const s of [-1,1]){
+  const pt=(u,v,r=0)=>p(u,v,s*(.098+r))
+  hull.forEach(([a,b],i)=>{
+   const [c,d]=hull[(i+1)%hull.length]
+   const blue=i>=3&&i<=7
+   face([pt(a,b),pt(c,d),pt(.49,.039,.059)],blue?'#a517ff':'#ff1399',blue?'#00edff':'#ff79c4',blue?'#3517c9':'#c70868')
+   if(s<0)face([pt(a,b),pt(c,d),p(c,d,.098),p(a,b,.098)],'#571c97','#3d116f')
+  })
+  const mark=(a,c,d=c,h=.067)=>face(a.map(([u,v])=>pt(u,v,h)),c,d)
+  mark([[.039,-.066],[.373,.206],[.321,.108],[.712,.167],[.508,.016],[.198,-.031]],'#401143')
+  mark([[.194,.022],[.327,.128],[.298,.074],[.604,.117],[.472,.053],[.269,.021]],'#ffff43','#ff9819',.071)
+  mark([[-.076,-.166],[.642,-.028],[.475,-.16],[.01,-.267]],'#22102d')
+  for(let j=0;j<5;j++){
+   const a=.012+.107*j,b=-.163+.021*j
+   mark([[a,b],[a+.095,b+.018],[a+.033,b-.076]],'#83eaff',C.white,.072)
+  }
+  mark([[1.278,.35],[1.618,.47],[1.427,.232],[1.43,.354]],'#ffa500','#fff587')
+  mark([[.79,.272],[1.43,.344],[1.403,.363]],'#ff4b20',C.yellow)
+ }
+ for(let j=0;j<8;j++)ctx.box(26.57+j*1.18,4.362,46,.114,.075,11.25,'#312044')
+}
+
 export default function build(){
  const {put,box,beam,sign,group}=ctx
- const sk=group('skyway0')
+ const sk=group('skyway0'),paint=bodywork(sk)
  const body=circuit(), F=frames(body), S=body.seg
  const nearest=(x,z,lo=0,hi=F.length-1)=>{let b=lo,d=1e9;for(let i=lo;i<=hi;i++){const q=F[i].p,e=(q.x-x)**2+(q.z-z)**2;if(e<d){d=e;b=i}}return b}
  const at=(tag,t)=>S[tag][0]+Math.round((S[tag][1]-S[tag][0])*t)
 
  // ribbon
- ribbonFull(sk,F,0,F.length-1)
- raceDetails(F,S,at)
+ ribbonFull(paint,F)
+ launchDeck(paint);marshal(paint);meteor(paint)
+ raceDetails(F,S,at,paint)
 
  // -- the launch table (SW pocket): low deck 0.60, high deck 0.85, both z 43.9..45.5 ----------------------------------------------------
  const TX0=26.7, TX1=29.0, TXM=27.85, TZ0=43.9, TZ1=45.5, PZ1=48.6
  // Painted dark contact shadow skirt grounded cleanly on the S8 floor pad (y=0.08), clear of the aisle lane strip (x>=29.4)
  box((TX0+TX1)/2,.0825,(TZ0+PZ1)/2,TX1-TX0+.18,.005,PZ1-TZ0+.18,'#231c42')
  box((TX0+TX1)/2,.0845,(TZ0+TZ1)/2,TX1-TX0-.04,.005,TZ1-TZ0-.04,C.shadow)
- const deck=(x0,x1,z0,z1,top,legs=true)=>{
-  box((x0+x1)/2,top-.03,(z0+z1)/2,x1-x0,.06,z1-z0,C.wallL)
-  box((x0+x1)/2,top-.1,(z0+z1)/2,x1-x0-.1,.1,z1-z0-.1,C.wall)
-  // Crisp bright orange perimeter bevel rim + dark recessed shadow reveal under the deck overhang
-  box((x0+x1)/2,top-.022,z0-.006,x1-x0+.02,.038,.034,C.orangeH,0,0,0,true)
-  box((x0+x1)/2,top-.054,z0+.004,x1-x0,.022,.028,C.ink)
-  box(x0-.004,top-.022,(z0+z1)/2,.028,.038,z1-z0,C.orangeH,0,0,0,true)
-  if(legs)for(const sx of [x0+.1,x1-.1])for(const sz of [z0+.1,z1-.1]){
-   box(sx,(top-.12)/2,sz,.09,top-.12,.09,C.wall)
-   box(sx,(top-.12)/2,sz-.042,.064,top-.14,.014,C.wallM)               // sculpted front leg pilaster rib
-   box(sx,.102,sz,.128,.044,.128,C.ink)                                // grounded dark base plinth shoe
-   box(sx,.085,sz,.22,.006,.22,C.shadowD)                              // tight leg contact shadow pad
-  }
- }
- deck(TX0,TXM,TZ0,TZ1,.6)
- deck(TXM,TX1,TZ0,TZ1,.85)
+
  // Keep the low lane above the leading edge of the solid loop pad.
  box((TX0+TX1)/2,.4,(TZ1+PZ1)/2,TX1-TX0,.8,PZ1-TZ1,C.wall)
  box((TX0+TX1)/2,.835,(TZ1+PZ1)/2,TX1-TX0+.04,.06,PZ1-TZ1+.04,C.wallL)
@@ -416,7 +758,7 @@ export default function build(){
  box(TX1+.02,.8,(TZ1+PZ1)/2,.02,.018,PZ1-TZ1,C.orange,0,0,0,true)
  // kid lane ramps up onto the pad; the adult lane runs straight in. Both are short ribbons laid in the same road kit.
  {
-  const lane=(pts)=>{const P=pts,Fq=frames({P,U:P.map(()=>null)});ribbonFull(sk,Fq,0,Fq.length-1)}
+  const lane=(pts)=>{const P=pts,Fq=frames({P,U:P.map(()=>null)});ribbonFull(paint,Fq)}
   const kid=[...lineP([27.3,.66,43.95],[27.3,.66,44.76]),...splP([[27.3,.66,44.76],[27.3,.78,45.1],[27.32,.92,45.48],[27.42,.92,45.85],[X0,YB,46.2]])]
   const adult=[...lineP([28.45,.91,43.95],[28.45,.91,45.1]),...splP([[28.45,.91,45.1],[28.2,.915,45.6],[27.8,.92,46.0],[X0,YB,46.3]])]
   lane([[27.3,.66,43.9],...kid]);lane([[28.45,.91,43.9],...adult])
@@ -425,9 +767,9 @@ export default function build(){
   box(27.31,.695,45.39,.3,.19,.14,C.wall)
  }
  // Sculpted bevelled metallic launch-chute side rails, recessed glowing cyan/amber deck chevrons, and tactile launch triggers/levers
- for(const [x,deckY,roadY,z1,chevCol,team,trigX,btnCol,knobCol] of [
-   [27.3,.6,.66,44.96,C.amber,C.orange,27.71,C.cyanH,C.yellow],
-   [28.45,.85,.91,45.06,C.cyanH,C.pink,28.86,C.lime,C.orange]
+ for(const [x,deckY,roadY,z1,chevCol] of [
+   [27.3,.6,.66,44.96,C.cyanH],
+   [28.45,.85,.91,45.06,C.cyanH]
  ]){
   const z0=43.92, len=z1-z0, zc=(z0+z1)/2
   for(const s of [-1,1]){
@@ -441,24 +783,14 @@ export default function build(){
   }
   // Recessed glowing cyan/amber lane chevron inlays ahead of the timing mat (clear of racers)
   deckChevrons(place(v3(x,roadY,44.08),v3(0,0,1),UP,1),chevCol,2,.82)
-  // Tactile kid/adult arcade launch trigger pod & pull-back lever (strictly on launch deck, zero aisle intrusion)
-  const tz=44.03
-  box(trigX,deckY+.029,tz,.18,.058,.2,C.ink)                           // dark control pod base
-  box(trigX,deckY+.055,tz,.186,.012,.206,team,0,0,0,true)              // glowing team trim rim
-  put('box',trigX,deckY+.062,tz,.155,.014,.175,C.steel,-.16,0,0)       // angled metallic faceplate
-  box(trigX-.038,deckY+.068,tz,.024,.014,.095,C.ink)                   // recessed lever track slot
-  beam([trigX-.038,deckY+.062,tz+.018],[trigX-.038,deckY+.175,tz-.032],.011,C.silver) // chrome pull-back lever shaft
-  put('round',trigX-.038,deckY+.185,tz-.036,.032,.032,.032,knobCol)    // tactile spherical lever handle grip
-  put('post',trigX+.04,deckY+.064,tz+.01,.042,.016,.042,C.ink)         // slap-button bezel collar
-  put('dome',trigX+.04,deckY+.071,tz+.01,.035,.032,.035,btnCol,0,0,0,true) // glowing slap-launch dome button
  }
  // Additional clear chute deck chevrons leading into the merge
  deckChevrons(place(v3(27.3,.66,44.89),v3(0,0,1),UP,1),C.cyanH,1,.85)
  deckChevrons(place(v3(28.45,.91,45.22),v3(0,0,1),UP,1),C.amber,2,.85)
  // start gates and hooded starting-tree light housings over both lanes
  for(const [x,y,team,lamps] of [
-   [27.3,.6,C.orange,[C.lime,C.lime,C.lime]],
-   [28.45,.85,C.pink,[C.lime,C.yellow,C.red]]
+   [27.3,.6,C.orange,['#9d2327','#ed9e12','#80ff28']],
+   [28.45,.85,C.pink,['#9d2327','#ed9e12','#80ff28']]
  ]){
   // A green start. Each racer has just crossed the chequered timing mat.
   for(const side of [-1,1]){
@@ -486,33 +818,35 @@ export default function build(){
   for(let i=0;i<6;i++)for(let j=0;j<2;j++)
    box(x+(i-2.5)*.062,y+.069,44.26+j*.062,.062,.006,.062,(i+j)%2?C.ink:C.white)
  }
- for(const [x,y] of [[27.3,.44],[28.45,.69]])box(x,y,TZ0+.016,.96,.22,.044,C.ink)
- sign('Low lane',27.3,.44,TZ0-.01,.9,.2,C.wall,0,C.yellow)
- sign('High lane',28.45,.69,TZ0-.01,.9,.2,C.wall,0,C.yellow)
- // LAP counter on a stalk between the lanes, with hooded telemetry bezel & chrome mounting yokes
- beam([27.88,.85,44.45],[27.88,1.5,44.45],.025,C.ink)
- put('post',27.88,.87,44.45,.058,.034,.058,C.silver)                   // base mounting flange
- put('post',27.88,1.47,44.45,.046,.042,.046,C.silver)                  // upper yoke collar
- box(27.88,1.7,44.45,1.0,.44,.08,C.ink)
- box(27.88,1.93,44.45,1.06,.032,.135,C.inkL)                           // overhanging hooded telemetry visor
- box(27.88,1.478,44.45,.96,.018,.094,C.cyanH,0,0,0,true)               // glowing cyan bottom accent trim
- for(const dx of [-.512,.512])box(27.88+dx,1.7,44.45,.026,.45,.096,C.steel) // metallic side end-caps
- sign('Lap 03',27.88,1.7,44.405,.9,.34,'#14101f',0,C.lime)
- sign('Lap 03',27.88,1.7,44.495,.9,.34,'#14101f',PI,C.lime)
 
  // -- the racers, frozen mid-lap -------------------------------------------------------------------------------------------------------
- const mount=(i,fn,s=1,lift=.05,roll=0)=>{const q=F[i];fn(place(q.p.clone().addScaledVector(q.u,lift),q.f,q.u,s))}
+ const mount=(i,fn,s=1,lift=.05,roll=0)=>{const q=F[i];fn(place(q.p.clone().addScaledVector(q.u,lift),q.f,q.u,s),paint,1)}
  const mountXZ=(x,z,lo,hi,fn,s=1,lift=.05)=>mount(nearest(x,z,lo,hi),fn,s,lift)
  mount(at('loop',.5),puff,1.08,.038)                       // Turbo Puff upside down at the loop apex
  // on the table: Dirt Angel takes a half-length lead over Pitlane Puff
- puff(place(v3(27.3,.66,44.51),v3(0,0,1),UP,1.1))
- angel(place(v3(28.45,.91,44.73),v3(0,0,1),UP,1.15))
+ puff(place(v3(27.3,.66,44.568),v3(0,0,1),UP,1.1),paint)
+ angel(place(v3(28.45,.91,44.692),v3(0,0,1),UP,1.1),paint)
  mount(at('climb',.45),angel,1.15,.04)                        // Dirt Angel on the climb
  mountXZ(32.4,51.4,S.gantry[0],S.gantry[1],scooter,1.2,.04)   // Zoomkin on the gantry crown
  mountXZ(33.0,51.4,S.gantry[0],S.gantry[1],jet,1.15,.0)       // Cloud Racers jet over the entrance
  mount(at('east',.85),jet,1.1,0)                            // second jet down the east side
  mount(at('south',.55),scooter,1.2,.04)                       // Zoomkin on the south leg
- mount(at('dive',.5),puff,1.15,.03)                           // Turbo Puff dives to the pit
+ mount(at('dive',.5),(K,p)=>puff(K,p,2),1.08,.008)                           // Turbo Puff dives to the pit
+
+ // A low finned sprinter on the reverse curve, and a long streamliner on the climb.
+ for(const [i,color,long] of [[at('south',.925),C.lime,false],[at('climb',.864),'#2656ef',true]]){
+  const {p,f,u}=F[i],K=place(p,f,u,1),pt=K.point
+  K('round',0,.112,0,long?.56:.46,.145,.246,color)
+  K('round',-.022,.162,0,.243,.126,.211,'#142041')
+  for(const side of [-1,1]){
+   if(long)paint.rod(pt(-.182,.114,.079*side),pt(-.62,.114,.079*side),.016,C.yellow,.002,C.orangeH,5)
+   else K('tri',-.156,.141,.096*side,.142,.092,.02,C.amber,false,0,0,.44)
+   for(const u of [-.14,.141]){
+    paint.rod(pt(u,.063,side*.094),pt(u,.063,side*.141),.062,C.ink)
+    paint.rod(pt(u,.063,side*.142),pt(u,.063,side*.148),.034,C.silver)
+   }
+  }
+ }
 
  // -- the viaduct under the low parts of the climb and the dive (solid, so nobody walks under it) -------------------------------------
  {
@@ -556,7 +890,7 @@ export default function build(){
   put('half',PIT[0],.47,PIT[1],.78,.22,.7,C.orange,0,0,PI)
   put('half',PIT[0],.455,PIT[1],.62,.1,.56,C.ink)
   sign('Pit',PIT[0]+.51,.26,PIT[1],.65,.18,C.wall,PI/2,C.yellow)
-  puff(place(v3(PIT[0],.56,PIT[1]),v3(1,0,0),UP,1.05))
+  puff(place(v3(PIT[0],.56,PIT[1]),v3(1,0,0),UP,1.05),paint,3)
  }
 
  // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
@@ -613,6 +947,7 @@ export default function build(){
   for(let k=0;k<STRIP.length-1;k++)bx(...STRIP[k],...STRIP[k+1])
  }
  stripBoxes(false)
+ paint.finish()
  // night layer
  const night=group('night0')
  stripBoxes(true)

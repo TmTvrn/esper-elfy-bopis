@@ -34,6 +34,14 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
 fit();boh();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
 signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
 const views={
+ 'artGuestCare':["Guest care · pickup","0",[8.1,1.56,2.69],[10.68,1.65,5.29],68,"Approach the pickup desk from the lockers."],
+ 'bohPickPack':["Crew · packing benches","0",[-57.51,1.56,10.86],[-61,1.91,15.11],66,"Walk from the pick cart park towards the packing line and verification desk."],
+ 'artGameDemo':["Game Night · demo table","0",[0.12,1.61,74.77],[2.54,1.5,71.82],67,"Try the tabletop games opposite Relay Works."],
+ 'bohTableTennis':["Crew · game room","1",[-59.4,7.54,42.13],[-60.46,7.7,46.99],65,"The tennis table on the way to the games wall."],
+ 'artRail':["01 Rail · platform","0",[65.5,1.62,8.2],[67.46,2.25,14.1],66,"At the first stop, beside the Coral entrance."],
+ 'artFigure':["Figure Nook","0",[-5.24,1.42,52.61],[-4.14,1.37,54.76],59,"A small collection opposite the casting counter."],
+ 'artFirstAid':["Guest care · first aid","0",[19.8,1.57,1.28],[19.8,1.56,4.99],72,"The treatment suite east of the parcel hold."],
+ 'artWet':["Underway · lagoon plant","B",[-35,-2.88,20.5],[-30.36,-2.73,24.99],73,"A maintenance point along the wet services route."],
  'artStarPost':["Star Post · numbered tills","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first tills seen from the quick shopping route."],
  'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Take a chilled order from the service hatch to the bay."],
  'artCycles':["Cycles · number fourteen","0",[15.97,1.49,72.05],[19.2,1.5,75.68],69,"The two-wheel demonstration turn, with Skiff Works beyond."],
@@ -170,6 +178,12 @@ const artTour=['artPantryCoolers',
  'artPaper',
  'artCalm',
  'artReed',
+ 'artGuestCare',
+ 'artGameDemo',
+ 'artRail',
+ 'artFigure',
+ 'artFirstAid',
+ 'artWet',
  'artGooQuiver',
  'artGooNightsilk',
  'artGooMondo',
@@ -201,7 +215,7 @@ const artTour=['artPantryCoolers',
  'artDockSweep',
  'artCrewTea',
  'artVeyr']
-const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
+const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohTableTennis','bohPickPack','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
