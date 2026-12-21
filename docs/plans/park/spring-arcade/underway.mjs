@@ -907,10 +907,21 @@ function shiftChange(){
    rect(-.31,.36,.784,1.88,.042,aqua)
    rect(-.31,.05,.784,1.96,.048,'#1cf6eb')
    // Safety-orange shoulder housing, dark gasket & thick beveled brass viewport bezel
-   panel(oct(-.34,1.84,1.94,2.38,.39),.58,.66,hot,.09)
+   {
+     const o=oct(-.34,1.84,1.94,2.38,.39),win=oct(-.34,1.85,1.38,1.93,.30),at=(q,v)=>q.map(([u,h])=>[u,h,v])
+     join(at(o,.12),at(o,.58),i=>i%3===0?light(hot,.3):i%3===1?hot:shade(hot,.3))
+     join(at(o,.58),at(win,.58),i=>i<3||i>6?light(hot,.2):shade(hot,.12))
+   }
    for(const s of [-1,1])rod([-.34+s*.92,.82,.58],[-.34+s*.92,2.86,.58],.045,cobalt,6)
-   panel(oct(-.34,1.85,1.74,2.21,.34),.618,.075,dark,.07)
-   panel(oct(-.34,1.85,1.62,2.12,.34),.682,.095,brass,.085)
+   // Open window frames (solid panels here used to hide the whole chamber): dark collar, then brass bezel ring
+   {
+     const win=oct(-.34,1.85,1.38,1.93,.30),dk=oct(-.34,1.85,1.74,2.21,.34),br=oct(-.34,1.85,1.62,2.12,.34)
+     const at=(q,v)=>q.map(([u,h])=>[u,h,v])
+     join(at(dk,.618),at(win,.618),i=>i%2?shade(dark,.1):dark)
+     join(at(dk,.618),at(br,.618),i=>shade(dark,.2))
+     join(at(br,.618),at(br,.682),i=>i<4?light(brass,.25):shade(brass,.25))
+     join(at(br,.682),at(win,.682),i=>i%2?light(brass,.35):brass)
+   }
    // Recessed 3D octagonal bioluminescent specimen/coolant chamber (v = .30 back -> .68 front)
    const gOuter=oct(-.34,1.85,1.38,1.93,.30)
    const gBack=oct(-.34,1.85,1.20,1.74,.27)
@@ -983,7 +994,7 @@ function shiftChange(){
      gem(bu,bh,bv,br,i%3?'#b4ffff':'#56fff6',1.08)
    }
    // Translucent octagonal glass front pane + specular diagonal streaks (glassBuckets -> shellB)
-   gFront(gOuter,.685,['#68ffff','#38f2ea','#1cd0de','#18a8ce','#24d4e0','#52fff8','#20c0d8','#46f8f0'])
+   gFront(gOuter,.685,['#3ad8f0','#1cb8d4','#0f8ec0','#0c72b4','#14a0c8','#30d8f0','#1090c0','#28c8e0'])
    gFront([[-.84,2.52],[-.66,2.52],[-.02,1.22],[-.18,1.22]],.690,'#f2ffff')
    gFront([[-.42,2.62],[-.31,2.62],[.14,1.64],[.04,1.64]],.690,'#d4ffff')
    // Crisp aqua rim lines + 16 sculpted 3D brass hex bolts around viewport bezel
