@@ -147,7 +147,7 @@ function chromabyte(F,B){
  // header board on two back posts and a small lit trefoil topper (kept under the lintel that crosses the plaza)
  for(const s of [-1,1])beam([cx+.46,B,cz+s*(L/2+.1)],[cx+.46,B+2.62,cz+s*(L/2+.1)],.035,INK)
  sign('Chromabyte',cx+.44,B+2.4,cz,L+.2,.44,POUCH,W,CREAM)
- sign('Tricolor crisps',cx+.43,B+2.04,cz,1.1,.2,DEEP,W,GOLD)
+ // burger2 seat (issue 4): the second header tier 'Tricolor crisps' under the Chromabyte board is gone; one tier per bay.
  box(cx+.45,B+2.66,cz,.04,.06,L+.3,GLOW,0,0,0,true)
  ball(cx+.44,B+2.93,cz-.14,.15,.15,.15,GREEN,true)
  ball(cx+.44,B+2.93,cz+.14,.15,.15,.15,GOLD,true)
@@ -328,8 +328,16 @@ function cooler(F,B,len,kind){
  box(0,B+1.95,0,d,.1,len,PLUM)
  for(const z of [-len/2,len/2])box(0,B+1.0,z,d,1.9,.06,PLUM)
  box(d/2-.02,B+1.0,0,.04,1.9,len,'#3a2230')
- box(d/2-.045,B+1.0,0,.012,1.78,len-.1,'#cdeff2',0,0,0,true)
- for(const y of [.62,1.12,1.62])box(0,B+y,0,d-.1,.025,len-.1,'#c3ccd6')
+ // burger2 seat (issue 4): the lit back used to be pale blue-white and read as a white void at cart eye. It is now a coloured lit panel
+ // (teal behind the Bloom Tonic / Fireroot cooler, violet behind Cap Fizz / Moonmilk / Petalwhip), split into two lit bands so it
+ // reads as a glowing back wall, with an ivory glow strip on each shelf's front edge and darker shelf boards.
+ const BACK=kind==='tonic'?['#1f9a8c','#31bfae']:['#6a3590','#8a50b0']
+ box(d/2-.045,B+.9,0,.012,1.0,len-.1,BACK[0],0,0,0,true)
+ box(d/2-.045,B+1.58,0,.012,.76,len-.1,BACK[1],0,0,0,true)
+ for(const y of [.62,1.12,1.62]){
+  box(0,B+y,0,d-.1,.025,len-.1,'#8c7fa3')
+  box(-d/2+.045,B+y+.008,0,.012,.014,len-.14,'#fff1c4',0,0,0,true)
+ }
  const n=(p)=>Math.floor((len-.4)/p)
  if(kind==='tonic'){
   // Bloom Tonic (#2): peach-pink bottle, pink label, petals floating in the drink, top two shelves
@@ -617,7 +625,7 @@ function drinks(F,B){
  box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
  box(.0,B+.9,0,.03,1.8,.03,'#3a2230')                                                // divider between the two halves
  // ---- Sunpogo cooler section, lit pale back and glowing shelf edges
- box(.235,B+.88,-.9,.01,.8,1.7,'#9fe6ff',0,0,0,true)
+ box(.235,B+.88,-.9,.01,.8,1.7,'#2fb3b6',0,0,0,true)      // burger2 seat: coloured lit back, not a pale void
  for(const y of [.45,.85,1.2])box(-.27,B+y,-.9,.012,.012,1.7,'#46dff0',0,0,0,true)
  for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(F,-.16+row*.1,B+y+.016,-1.72+i*.12+row*.06,i%3)
  for(let i=0;i<3;i++)box(-.03,B+.45+.1,-1.55+i*.57,.3,.2,.5,SUN3[i][1])
@@ -643,7 +651,7 @@ function drinks(F,B){
 
 // ---------------------------------------------------------------------------------------------------------------
 export default function build(){
- const {group,box,put,beam,sign}=ctx
+ const {group,box,put,beam,sign}=ctx, col=frame(0,0,0).col
  group('details1')
  const A=frame(0,0,0)
  const SOUTH=PI/2, NORTH=-PI/2, EAST=PI
@@ -681,21 +689,55 @@ export default function build(){
    put('tri',x,y-.3,zr-.02,.3,.3,.02,[TEAL,IVORY,ORANGE][i%3],PI,0,0)
   }
   sign('Pantry Row',-22.1,y+.32,zr-.03,2.8,.5,'#7a3a6a',0,'#ffe7b0')
-  sign('Packaged food and drink',-22.1,y+.0,zr-.03,2.2,.22,'#36ae97',0,'#fff1c4')
+  // burger2 seat (issue 4): the 'Packaged food and drink' sub-tier under the rail sign is gone; the mast banners carry that line.
   box(-22.1,y+.58,zr-.03,2.9,.03,.04,TEAL,0,0,0,true)                                        // lit underline for night
-  // back row: one long plate standing on the cooler tops, facing the Loop north. It sits below the burger marquee (2.7 m).
-  for(const x of [-24.8,-21.9])box(x,Y1+2.1,12.45,.05,.1,.05,INK)
-  sign('Pantry Row',-23.35,Y1+2.35,12.45,3.0,.5,'#7a3a6a',PI,'#ffe7b0')
+  // burger2 seat (issue 4): the long back-row "Pantry Row" plate and its two posts are removed (one fixture out for the grown-right-here
+  // wall that goes in at the west end). Each cooler keeps its own Bottles / Chilled header, so the back row has one tier.
   // mast at the east end: two tiers, east/west on top, north/south below, a lit finial
-  const mx=-17.62, mz=15.25
+  // burger2 seat (issue 1): set back from (-17.62, 15.25) to (-17.8, 16.3), 1 m further north, just east of the drinks bay end. Seen from the
+  // dining edge (x -12.5) it now sits further round to the side of the PETALSTACK counter, and its banner is 2.2 m (was 2.6) wide.
+  const mx=-17.8, mz=16.3
   beam([mx,Y1,mz],[mx,Y1+5.3,mz],.035,INK)
   const bn=(ang,x,yy,z,w,h)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat('pr-banner',512,176,prBanner));o.position.copy(V(x,yy,z));o.rotation.y=ang;ctx.groups.details1.add(o)}
-  bn(PI/2,mx+.04,Y1+4.5,mz,2.6,.9);bn(-PI/2,mx-.04,Y1+4.5,mz,2.6,.9)
-  box(mx,Y1+4.5,mz,.05,.9,2.6,'#3a2230')
-  box(mx,Y1+4.97,mz,.07,.04,2.6,TEAL,0,0,0,true)                                             // lit top edge
+  bn(PI/2,mx+.04,Y1+4.5,mz,2.2,.76);bn(-PI/2,mx-.04,Y1+4.5,mz,2.2,.76)
+  box(mx,Y1+4.5,mz,.05,.76,2.2,'#3a2230')
+  box(mx,Y1+4.9,mz,.07,.04,2.2,TEAL,0,0,0,true)                                             // lit top edge
   sign('Pantry Row',mx,Y1+3.5,mz+.04,2.0,.4,'#7a3a6a',PI,'#ffe7b0')   // north face
   sign('Pantry Row',mx,Y1+3.5,mz-.04,2.0,.4,'#7a3a6a',0,'#ffe7b0')    // south face
   box(mx,Y1+3.5,mz,2.0,.4,.06,'#3a2230')
   put('seed',mx,Y1+5.38,mz,.1,.1,.1,ORANGE,0,0,0,true)
+ }
+
+ // ---- "Grown right here": a small grow-tower wall at the west end of the shopping aisle (burger2 seat, issue 4) ----------------------
+ // The aisle dead-ends at the east face of the MEP0 riser (x -26.6, z 13..16), which was a bare navy wall. A shallow wall of three grow
+ // towers (x -26.6..-26.1) answers "where do meals come from?" with a zero-suffering cue, echoing the burger place's Source Garden on
+ // the roof of the Plant kitchen. It keeps Pantry Row's plum, teal and ivory, with natural leaf greens and orange bulbs: no lime or hot pink.
+ // The aisle stays 1.6 m wide (z 13.2..14.8); it is only 0.5 m shorter at the west end.
+ {
+  const X=-26.6, z0=13.3, z1=14.7, zc=14.0
+  box(X+.02,Y1+1.9,zc,.04,3.5,1.55,'#2a1830')                                           // dark frame against the riser
+  box(X+.045,Y1+1.75,zc,.012,2.5,1.4,'#2f9d78',0,0,0,true)                              // lit leaf-green back panel
+  box(X+.05,Y1+2.9,zc,.012,.3,1.4,'#7fd8a0',0,0,0,true)                                 // lighter band at the top so it glows upward
+  box(X+.27,Y1+.28,zc,.5,.56,z1-z0+.1,'#5a2c47')                                        // plum planter trough
+  box(X+.27,Y1+.58,zc,.56,.05,z1-z0+.16,TEAL)                                           // teal rim
+  box(X+.27,Y1+.6,zc,.46,.03,z1-z0,'#4a3326')                                           // soil
+  const tower=(z,k)=>{
+   const H=3.1
+   col(X+.27,Y1+.62,z,.05,H-.62,'#fff2cd',true)                                        // lit ivory column
+   for(let t=0;t<4;t++){
+    const y=Y1+1.05+t*.58, r=.21
+    put('post',X+.27,y,z,r,.04,r,TEAL); put('post',X+.27,y+.035,z,r*.88,.03,r*.88,'#5a3b2f')
+    for(let q=0;q<6;q++){const a=q*tau/6+t+k,lr=r*.78
+     put('stone',X+.27+cos(a)*lr,y+.13,z+sin(a)*lr,.085,.09+.03*((q+t+k)%3),.085,['#4fae5a','#86cf63','#2f8f6a'][(q+t)%3])}
+   }
+   put('seed',X+.27,Y1+H+.1,z,.07,.07,.07,ORANGE,0,0,0,true)
+  }
+  ;[13.62,14.0,14.38].forEach((z,k)=>tower(z,k))
+  for(let q=0;q<9;q++)put('stone',X+.4+((q*.37)%.2),Y1+.68,z0+.05+q*.16,.09,.09,.09,['#4fae5a','#86cf63','#2f8f6a'][q%3])   // trough greens
+  box(X+.3,Y1+3.62,zc,.06,.36,1.5,'#7a3a6a')
+  sign('Grown right here',X+.335,Y1+3.62,zc,1.42,.32,'#7a3a6a',PI/2,'#ffe7b0')
+  box(X+.3,Y1+3.3,zc,.06,.2,.95,TEAL)
+  sign('Plants only',X+.335,Y1+3.3,zc,.9,.16,'#36ae97',PI/2,'#fff1c4')
+  box(X+.3,Y1+3.84,zc,.07,.03,1.5,TEAL,0,0,0,true)                                      // lit top edge for night
  }
 }

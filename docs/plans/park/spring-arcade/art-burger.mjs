@@ -43,6 +43,33 @@ export default function build(){
      W
    }
  }
+ // Canvas plate for the PETALSTACK gantry lettering. Width and height match the plane's aspect, text is fitted to the width.
+ const marks=new Map()
+ function wordmark(f,x,h,z,n,wu,wv){
+   const key='petalstack-gantry'
+   if(!marks.has(key)){
+     const cw=1792,ch=Math.round(cw*wv/wu),cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+     const a=cv.getContext('2d'),str='PETALSTACK',font='"Arial Black","Arial Rounded MT Bold",Impact,sans-serif'
+     a.fillStyle=INK;a.fillRect(0,0,cw,ch)
+     let px=ch*.9;a.font=`900 ${px}px ${font}`
+     const sp=px*.04,wd=[...str].map(c=>a.measureText(c).width+sp),tot=wd.reduce((u,v)=>u+v,0)-sp
+     if(tot>cw*.94){px*=cw*.94/tot;a.font=`900 ${px}px ${font}`;for(let i=0;i<wd.length;i++)wd[i]=a.measureText(str[i]).width+px*.04}
+     const t2=wd.reduce((u,v)=>u+v,0)-px*.04
+     a.textBaseline='middle';a.textAlign='left';a.lineJoin='round'
+     for(const [dx,dy,fill] of [[px*.045,px*.045,PINK],[0,0,LIME]]){
+       let X=(cw-t2)/2
+       ;[...str].forEach((c,i)=>{
+         if(fill===LIME){a.lineWidth=px*.08;a.strokeStyle=INK2;a.strokeText(c,X,ch*.53)}
+         a.fillStyle=fill;a.fillText(c,X+dx,ch*.53+dy);X+=wd[i]
+       })
+     }
+     const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
+     marks.set(key,new T.MeshBasicMaterial({map:tex}))
+   }
+   const nn=NRM[f],X=x+nn[0]*n,Z=z+nn[1]*n
+   const o=new T.Mesh(new T.PlaneGeometry(wu,wv),marks.get(key));o.position.copy(V(X,Y+h,Z));o.rotation.y=ANG[f]
+   ctx.groups.burger1.add(o)
+ }
  // ---------------------------------------------------------------------------------------------------------
  // Alien girl "Pip": periwinkle skin, two antenna bobbles, jelly topknot, big glossy eyes, rosy cheeks, tongue-out wink.
  // Replaces the smiley on the #58 splash (sticker) and fronts the Jelly Milk ad (portrait with cup).
@@ -263,13 +290,14 @@ export default function build(){
   g.q('box',7.75,3.45,.12,.75,.62,.03,CREAM,false,-.05);g.q('box',7.75,3.52,.145,.67,.5,.03,'#4a2a7a')
   burger(-17.8,3.34,7.75,.12,0,5)
   g.q('box',7.4,3.85,.14,.28,.08,.02,LILAC,false,.4)
-  // wordmark above, with offset shadow plate, crown and alien sticker
+  // wordmark above: re-lettered (burger2 seat, Opus walkthrough issue 1). The old sign() lettering was about 0.16 m tall, so from the
+  // dining edge (6 m) it was a smudge. This plate is 3.5 x 0.46 m with chunky lime letters about 0.33 m tall, an ink outline and a pink
+  // offset shadow, drawn on a canvas that matches the plane's aspect so nothing is stretched. Ink, lime and pink only.
   const w=F('e',-17.93,0,0)
-  w.q('box',8.0,4.5,.06,3.0,.5,.06,PINK,false,.015)
-  w.q('box',8.02,4.52,.1,2.7,.46,.04,INK)
-  w.text('PETALSTACK',8.02,4.52,.125,2.3,.4,INK,LIME)
-  pip('e',-17.88,4.52,6.62,.32)
-  w.q('box',9.6,4.52,.1,.7,.12,.03,LIME,false,.0);w.text('PLANT BURGERS',9.6,4.52,.125,.66,.11,LIME,INK)
+  w.q('box',8.22,4.52,.06,3.78,.54,.06,PINK,false,.0)
+  w.q('box',8.2,4.53,.1,3.7,.5,.04,INK)
+  wordmark('e',-17.93,4.53,8.2,.125,3.56,.46)
+  pip('e',-17.88,4.52,6.1,.27)
   // spicy sauce bottle charm hanging from the gantry end
   beam([-17.9,Y+3.05,10.28],[-17.9,Y+2.85,10.28],.01,PINK)
   S('flute',-17.9,2.7,10.28,.045,.2,.045,RED);S('post',-17.9,2.82,10.28,.03,.07,.03,LEAF)
@@ -365,27 +393,38 @@ export default function build(){
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.text('ORDER HERE',0,1.93,.01,.95,.2,PINK,CREAM)}
   B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
-  // pickup (the L4/I table at x -15.45..-14.55, z 8..10): separate from ordering. Gantry, ready lights, numbered bags
-  for(const z of [7.85,10.15])rod(-15.0,z,0,2.6,.04,INK)
-  B(-15.2,-14.8,2.5,2.75,7.8,10.2,INK)
-  for(const [f,x] of [['w',-15.205],['e',-14.795]]){const k=F(f,x,0,9.0);k.text('PICKUP',0,2.62,.012,1.2,.24,LIME,INK)}
-  for(let i=0;i<3;i++){B(-15.21,-15.2,2.2,2.45,8.2+i*.55,8.65+i*.55,ORANGE,true);B(-14.8,-14.79,2.2,2.45,8.2+i*.55,8.65+i*.55,ORANGE,true)}
-  for(let i=0;i<4;i++){const z=8.25+i*.45;B(-15.25,-14.95,.9,1.18,z,z+.3,i%2?CREAM:'#ffe6f0');B(-15.25,-14.95,1.18,1.22,z,z+.3,LIME)}
+  // pickup (the L4/I table at x -15.45..-14.55, z 8..10): separate from ordering. Burger2 seat, issue 1: the old two-post gantry
+  // (a 2.4 m wide header at 2.5..2.75 m with orange ready lights on its east face) stood in the sightline from the dining edge to the
+  // PETALSTACK wordmark. It is now a single-post blade at the north end of the table (z 10.15; a post at z 7.9 split the wordmark in the dining-edge view), 1 m across and edge-on from the east, so it
+  // reads from the lane (both faces, north and south) and from the Loop but hides nothing behind it. Bags lie flat at 0.9..1.0 m.
+  rod(-15.0,10.15,0,2.2,.04,INK)
+  B(-15.5,-14.5,2.19,2.81,10.12,10.18,INK)                                     // the blade, 0.06 m thick, edge-on from the east
+  for(const f of ['s','n']){
+    const k=F(f,-15.0,0,10.15)
+    k.text('PICKUP',0,2.65,.035,.92,.26,LIME,INK)
+    for(let i=-1;i<=1;i++)k.q('box',i*.3,2.36,.04,.2,.1,.02,ORANGE,true)       // ready lights, now on the blade
+  }
+  for(let i=0;i<4;i++){const z=8.25+i*.45;B(-15.25,-14.95,.9,.96,z,z+.3,i%2?CREAM:'#ffe6f0');B(-15.25,-14.95,.96,.99,z,z+.3,LIME)}
   S('seed',-15.0,.97,9.85,.07,.05,.07,LEAF,true)
   // tray-slide on the east side toward DIN with a "now serving" board visible from the tables
-  const ns=F('e',-14.1,0,9.0);ns.q('box',0,2.4,0,1.0,.5,.05,INK);ns.text('NOW SERVING',0,2.4,.04,.9,.2,INK,LIME)
-  rod(-14.1,8.6,0,2.2,.03,INK2);rod(-14.1,9.4,0,2.2,.03,INK2)
+  // Hung from the ceiling (burger2 seat, issue 1): it used to stand on two posts at 2.15..2.65 m, right in the sightline from the
+  // dining edge to the PETALSTACK wordmark. Now 3.75..4.3 m, double-sided, on two short ceiling rods; nothing below 3.7 m remains here.
+  for(const [f,x] of [['e',-14.1],['w',-14.1]]){const ns=F(f,x,0,9.0);ns.q('box',0,4.02,0,1.5,.56,.05,INK);ns.text('NOW SERVING',0,4.02,.04,1.36,.3,INK,LIME)}
+  rod(-14.1,8.35,4.25,4.78,.025,INK2);rod(-14.1,9.65,4.25,4.78,.025,INK2)
   // the floating Sprout stack: the burger rebuilt in the air above the queue (gallery: look up), exploded, held by lit rods
-  const top=burger(-16.75,3.45,7.9,.8,.06,0)
-  for(const [dx,dz] of [[-.55,-.55],[.55,.55]])rod(-16.75+dx,7.9+dz,top-.1,4.78,.02,'#3b2a5e')
-  S('band',-16.75,3.36,7.9,.9,.9,2.5,LIME,true,Math.PI/2)
+  // Moved north from z 7.9 to the queue head (burger2 seat, issue 1): at 7.9 it hung exactly between the dining edge and the PETALSTACK
+  // wordmark and hid its middle. At z 10.55 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
+  const SZ=10.55
+  const top=burger(-16.75,3.45,SZ,.8,.06,0)
+  for(const [dx,dz] of [[-.55,-.55],[.55,.55]])rod(-16.75+dx,SZ+dz,top-.1,4.78,.02,'#3b2a5e')
+  S('band',-16.75,3.36,SZ,.9,.9,2.5,LIME,true,Math.PI/2)
  }
  // night: warm glow behind the line, pink halo behind the marquee, lime ring under the stack
  {
   group('night1')
   B(-34.3,-22.9,2.7,2.75,11.18,11.24,PINK,true)
   B(-34.3,-22.9,3.96,4.0,11.16,11.24,LIME,true)                    // lime lit top edge: the marquee reads from the Loop at night
-  S('post',-16.75,.04,7.9,.95,.01,.95,'#ffd9a0',true)
+  S('post',-16.75,.04,10.4,.95,.01,.95,'#ffd9a0',true)
   S('post',-17.0,.04,3.9,.9,.01,.9,'#ffb2c8',true)
   group('burger1')
  }
