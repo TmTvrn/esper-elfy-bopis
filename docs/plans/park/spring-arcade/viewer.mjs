@@ -187,7 +187,7 @@ let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=
 castReady().then(()=>{dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
-const visible=visibleInstances(ctx.instances)
+const visible=visibleInstances(ctx.instances,world)
 const paint=()=>renderer.render(world,cam)
 const draw=()=>{cam.updateMatrixWorld();visible(cam,paint);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west

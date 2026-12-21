@@ -21,12 +21,13 @@ function batch(mesh) {
  const color=instanceColor.clone().setUsage(DynamicDrawUsage)
  const indices=new Uint32Array(count)
  let last=0
- function filter(frustum){
+ function filter(frustum,slabs){
    let n=0,changed=false
    for(let i=0;i<count;i++){
      sphere.center.fromArray(bounds,4*i)
      sphere.radius=bounds[4*i+3]
      if(!frustum.intersectsSphere(sphere))continue
+     if(slabs && slabs.blocked(sphere.applyMatrix4(mesh.matrixWorld)))continue
      if(indices[n]!==i||n>=last){
        indices[n]=i
        matrix.copyAt(n,instanceMatrix,i)
@@ -55,24 +56,90 @@ function batch(mesh) {
  return {mesh,filter,restore}
 }
 
-export function visibleInstances(meshes){
+export function visibleInstances(meshes,scene){
+ const slabs=scene && slabTest(scene)
  const batches=meshes.filter(m=>m.count>=32 && !m.material.transparent).map(batch)
  const active=[],projection=new Matrix4(),clip=new Matrix4(),frustum=new Frustum()
  return function draw(camera,render){
    projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
    try{
+     slabs?.begin(camera)
      for(const b of batches){
        const m=b.mesh
        if(!m.visible||!m.parent.visible)continue
        clip.multiplyMatrices(projection,m.matrixWorld)
        frustum.setFromProjectionMatrix(clip)
        active.push(b)
-       b.filter(frustum)
+       b.filter(frustum,slabs)
      }
      return render()
    }finally{
+     slabs?.end()
      for(const b of active)b.restore()
      active.length=0
    }
  }
+}
+
+// Project the boundary of each solid rectangle away from the eye. Only skip
+// objects whose entire sphere is behind one rectangle, never a union across a
+// stair or the open Spring. Distances use WebGL world coordinates (north is -z).
+function slabTest(scene){
+ const slabs=[], active=[], leaves=[], hidden=[]
+ const inside=new Frustum(),clip=new Matrix4(),inset=new Matrix4().makeScale(1.13,1.13,1)
+ const sphere=new Sphere()
+ scene.traverse(o=>{
+   if(o.userData.slab){
+     for(const [x,z,w,d] of o.userData.slab){
+       if(w>.1 && d>.1)slabs.push({o,y:o.position.y+.18,left:x+.01,right:x+w-.01,south:-z-d+.01,north:-z-.01,area:w*d})
+     }
+   }else if(o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !o.children.length && o.frustumCulled && !o.morphTargetInfluences){
+     leaves.push(o)
+   }
+ })
+ slabs.sort((a,b)=>b.area-a.area)
+ function blocked(s){
+   const {x,y,z}=s.center,r=s.radius+.001
+   // Preserve edge samples under multisample antialiasing. A tighter
+   // inner frustum keeps even partially clipped props in the draw.
+   for(let i=0;i<4;i++)if(inside.planes[i].distanceToPoint(s.center)<=r)return false
+   for(let i=0;i<active.length;i++){
+     const p=active[i],t=p.sign*(y-p.y)
+     if(t<=r)continue
+     if(x-p.left <= t*p.lo+r*p.ln || p.right-x <= t*p.hi+r*p.hn)continue
+     if(z-p.south > t*p.so+r*p.sn && p.north-z > t*p.no+r*p.nn)return true
+   }
+   return false
+ }
+ function begin(camera){
+   if(!camera.isPerspectiveCamera)return
+   clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).premultiply(inset)
+   inside.setFromProjectionMatrix(clip)
+   const m=camera.matrixWorld.elements,x=m[12],y=m[13],z=m[14]
+   // A slab inside the near-clip pyramid may be invisible. Reject it.
+   const inv=camera.projectionMatrixInverse.elements
+   const nearRadius=camera.near*Math.hypot(Math.abs(inv[0])+Math.abs(inv[12]),Math.abs(inv[5])+Math.abs(inv[13]),1)
+   for(const p of slabs){
+     const d=Math.abs(y-p.y)
+     if(d<nearRadius+.4 || !p.o.visible || !p.o.parent.visible || !p.o.layers.test(camera.layers))continue
+     p.sign=y<p.y?1:-1
+     p.lo=(p.left-x)/d;p.hi=(x-p.right)/d
+     p.so=(p.south-z)/d;p.no=(z-p.north)/d
+     p.ln=Math.hypot(1,p.lo);p.hn=Math.hypot(1,p.hi)
+     p.sn=Math.hypot(1,p.so);p.nn=Math.hypot(1,p.no)
+     active.push(p)
+   }
+   if(!active.length)return
+   for(const o of leaves){
+     if(!o.visible||!o.parent?.visible)continue
+     if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere()
+     sphere.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld)
+     if(blocked(sphere)){o.visible=false;hidden.push(o)}
+   }
+ }
+ function end(){
+   for(const o of hidden)o.visible=true
+   active.length=hidden.length=0
+ }
+ return {blocked,begin,end}
 }

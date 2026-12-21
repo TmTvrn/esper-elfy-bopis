@@ -281,6 +281,9 @@ function deck(l){
         }
       }
       const mesh=new T.Mesh(cut,m);mesh.rotation.x=-Math.PI/2;mesh.position.y=h-.36;mesh.name='floor';g.add(mesh)
+      // Only the solid part of the slab can hide stock. Leave the full square
+      // around the shader-cut atrium unoccluded, including the curved edges.
+      mesh.userData.slab=l==='1'||l==='2'?cutRects([[i,j,r,s]],[[-14.2,13.8,28.4,28.4]]):[[i,j,r,s]]
    }
  })
 }
