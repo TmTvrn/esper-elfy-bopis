@@ -43,7 +43,7 @@ const views={
  'roomKitchen':['Crew kitchen','1',[-41.2,7.65,3],[-48,7,3.7],69,'32 chairs beside the staff kitchen. Choose Sit to take a seat.'],
  'roomLock':['Crew changing','1',[-51,7.65,25],[-62,7.2,25],70,'Changing rooms and showers on the crew side of the Loop.'],
  'roomUnder':['Underway','B',[-26,-2.85,21],[0,-2.85,20],72,'Tide Way east: the pipe gallery, water point and bollard lane under the spring.'],
- 'roomSpindle':['Spindle court','0',[-20,1.62,4],[-11.2,2.5,12.3],62,'The finger post names the court and points to the next landmarks.'],
+ 'roomSpindle':['Spindle court','0',[-20,1.62,4],[-12.4,2.5,12.3],62,'The finger post names the court and points to the next landmarks.'],
  'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
  'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.'],
  // Back of house (boh overhaul). Framed on the room coordinates and boh.mjs ANCHOR, not on props, so the shots survive other seats' edits.
