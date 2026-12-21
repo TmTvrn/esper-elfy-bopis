@@ -547,16 +547,18 @@ function sipzipKiosk(F,B){
    const u=front?[.087,.184,.407][t]+i*[.211,.221,.181][t]:[.117,.195,.698][t]+(i-(t?3:4))*.217
    const d=front?[.543,.45,.346][t]-.031*(i-1)**2:[.084,.108,.064][t]
    const h=y+.04,[c,pale,cap]=SZ[k]
+   // Per-colourway silhouettes (tall slim, squat wide, standard) so the tower reads as individually designed bottles.
+   const hs=[1.06,1,.9,1.05,.94,1.03][k], rs=[.92,1,1.12,.94,1.08,1.02][k]
    lathe(u,h+.001,d,[[0,0,'#4e225b'],[0,.084,'#945582'],[0,.118,'#e4bad5']],10,.88)
-   lathe(u,h+.002,d,[[0,.062,c],[.017,.087,pale],[.035,.088,c],[.207,.088,c],[.212,.088,ICE],[.217,.088,c],[.257,.087,pale],[.284,.055,pale],[.296,.055,c],[.298,.065,'#4d2349'],[.303,.069,pale],[.337,.068,c],[.347,.06,pale],[.347,0,c]],10,1,.18)
+   lathe(u,h+.002,d,[[0,.062,c],[.017,.087,pale],[.035,.088,c],[.207,.088,c],[.212,.088,ICE],[.217,.088,c],[.257,.087,pale],[.284,.055,pale],[.296,.055,c],[.298,.065,'#4d2349'],[.303,.069,pale],[.337,.068,c],[.347,.06,pale],[.347,0,c]].map(([y_,r_,c_])=>[y_*hs,r_*rs,c_]),10,1,.18)
    if(front)hose([[u-.05,h+.05,d+.074,0],[u-.052,h+.145,d+.078,.007],[u-.05,h+.24,d+.074,.005],[u-.042,h+.272,d+.06,0]],ICE,4)
-   if(cap==='loop')hose([[u-.029,h+.342,d,.009],[u-.029,h+.389,d,.01],[u-.014,h+.412,d,.01],[u+.023,h+.421,d,.01],[u+.046,h+.409,d,.009],[u+.047,h+.381,d,.009],[u+.021,h+.349,d,.009]],c,6)
-   else hose([[u,h+.342,d,.017],[u,h+.388,d,.014],[u+.018,h+.407,d,.014],[u+(cap==='spout'?.045:.08),h+.43,d,.014],[u+(cap==='spout'?.045:.08),h+.432,d,.009,'#3f1e54']],c,7)
+   if(cap==='loop')hose([[u-.029,h+.342*hs,d,.009],[u-.029,h+.389*hs,d,.01],[u-.014,h+.412*hs,d,.01],[u+.023,h+.421*hs,d,.01],[u+.046,h+.409*hs,d,.009],[u+.047,h+.381*hs,d,.009],[u+.021,h+.349*hs,d,.009]],c,6)
+   else hose([[u,h+.342*hs,d,.017],[u,h+.388*hs,d,.014],[u+.018,h+.407*hs,d,.014],[u+(cap==='spout'?.045:.08),h+.43*hs,d,.014],[u+(cap==='spout'?.045:.08),h+.432*hs,d,.009,'#3f1e54']],c,7)
    // Slightly slanted silk grip around each flask, with a molded charm & distinct colorway icon hanging off the near end.
    for(let j=0;j<3;j++)hose(Array.from({length:11},(_,l)=>{
     const a=tau*l/10;return [u+.09*sin(a),h+.16+.049*sin(a)+.011*j,d+.09*cos(a),.007]
    }),['#dfafd8','#fff5e9','#ffdee5'][j],4)
-   const cu=u-.038, cy=h+.12, cd=d+.087
+   const cu=u-.038, cy=h+.12, cd=d+.087*Math.max(1,rs)+.004
    gem(cu,cy,cd,.033,.042,.01,ICE,'#f9be90',8)
    if(k===0)hose([[cu,cy-.022,cd+.012,0],[cu,cy-.01,cd+.012,.015],[cu,cy+.005,cd+.012,.012],[cu,cy+.024,cd+.012,0]],c,5)        // cyan water drop
    else if(k===3)hose([[cu+.008,cy+.024,cd+.012,.005],[cu-.011,cy+.003,cd+.012,.007],[cu+.011,cy-.003,cd+.012,.007],[cu-.008,cy-.024,cd+.012,.005]],c,4) // orange bolt
@@ -1031,7 +1033,8 @@ function bay2(F,B){
 // Slim shelf unit 3.6 m long and 0.6 m deep, level with the cookie bay, so it keeps the 2.4 m lane clear. West half is
 // a lit cooler section for Sunpogo, east half a vial rack for Sporesip. lz -1.8..0 Sunpogo, lz 0.05..1.8 Sporesip.
 const SUN3=[ // [top colour, base colour, mid band]
- ['#6b2fb0','#2f1170','#4a1f8e'],['#37c97d','#0f6b45','#1f9a60'],['#ff7a2b','#a8340f','#e0561d']]
+ ['#6b2fb0','#2f1170','#4a1f8e'],['#37c97d','#0f6b45','#1f9a60'],['#ff7a2b','#a8340f','#e0561d'],
+ ['#ff3fa0','#8a1458','#d02580'],['#22c8f0','#0e5f86','#1a9ac4'],['#ffd21f','#a86a08','#e0a812']]
 // The east side is especially visible from the tower. Flutes and stitched teal edging continue
 // along both gondolas, keeping the bottom shelf and its product labels accessible.
 function cabinet(F,B,canopy=false){
@@ -1150,6 +1153,19 @@ function sodaWorks(B){
  // High siphon over the cookie bay, fixed to the header rail at both ends.
  hose([[1.155,2.9,0,.037,pink],[1.155,3.028,0,.036,pinkHi],[1.055,3.132,0,.036,pink],[.877,3.15,0,.036,pinkHi],[.715,3.081,-.04,.036,pink],[.694,3,-.39,.036,pinkHi]],pink)
  ctx.beam([-23.83,B+3,16.25],[-23.83,B+3,15.85],.047,BRASS)
+ // Third syrup flask, a glowing mint-teal vessel, continues the orange siphon along the rail so the rig reads as a run of different brews.
+ hose([[5.83,3,0,.045,orange],[6.02,3.07,0,.042,orgHi],[6.5,3.07,0,.042,orange],[6.75,3.02,0,.04,'#aaffee'],[6.75,2.94,0,.04,'#19d4c0']],orange)
+ collar(6.1,3.07,0,.075)
+ {const u=6.75
+  lathe(u,2.176,0,[[0,.21,'#512654'],[.036,.242,'#8b3d4b'],[.059,.245,BRASS],[.069,.234,'#ffeb82'],[.08,.18,'#3e273e'],[.102,.18,'#0d7f78'],[.165,.25,'#19d4c0'],[.296,.29,'#19d4c0'],[.342,.29,'#aaffee'],[.356,.29,'#fff7d1'],[.368,.29,'#865986'],[.487,.257,'#ba81bc'],[.574,.17,'#eebcf5'],[.594,.102,'#ffe0fe'],[.664,.106,'#9364c5'],[.665,.141,COPPER],[.728,.142,BRASS],[.751,.131,'#ffe370'],[.751,0,COPPER]],14,.92,.2)
+  ctx.beam([-18-u,B+2.91,16.25],[-18-u,B+3.0,15.85],.014,BRASS)
+  for(let i=0;i<12;i++){const a=i*2.4,h=.161+(i%6)*.031,r=.011+(i%3)*.007;gem(u+.205*sin(a),2.176+h,.265-.09*sin(a)**2,r,r,r,'#fffecb','#aaffee',6)}
+  fruit(u+.02,2.58,-.34,.15,2)}
+ // Rising bubbles above every flask: tiny six-sided gems merged into the same mesh, so no extra draw call.
+ for(const [u,c] of [[1.155,'#ffd4eb'],[2.63,'#ffefa6'],[6.75,'#aaffee'],[-.2,'#ffd4eb']])for(let i=0;i<7;i++){
+  const a=i*2.1,r=.018+(i%3)*.011
+  gem(u+.09*sin(a),3.12+i*.075,.05*cos(a)-(u<0?.3:0),r,r,r,'#f4fdff',c,6)
+ }
  S.finish('Pantry Row • juice siphons')
 }
 
@@ -1168,7 +1184,7 @@ function sunCan(S,u,y,d,k){
  hose([[u-.028,y+.147,f,.006],[u+.028,y+.147,f,.006]],IVORY,4)
 }
 function vial(S,u,y,d,k,s=1){
- const {lathe,hose,star}=S,c=['#c64cff','#ff3f8e','#ffd21f','#ff8a1f','#5df050'][k%5],r=.039*s,h=.14*s
+ const {lathe,hose,star}=S,c=['#c64cff','#ff3f8e','#ffd21f','#ff8a1f','#5df050','#33d6ff','#ff5a3c'][k%7],r=.039*s,h=.14*s
  lathe(u,y,d,[[0,r*.78,'#4d2044'],[h*.054,r,BRASS],[h*.16,r,c],[h*.21,r*1.03,'#a9deff'],[h*.26,r*1.03,'#5d287c'],[h*.57,r*1.03,'#b231c2'],[h*.63,r,'#d8faff'],[h*.73,r,c],[h*.815,r*.48,c],[h*.85,r*.48,ICE],[h*.86,r*.66,COPPER],[h*.98,r*.66,BRASS],[h,r*.51,'#ffefad'],[h,0,BRASS]],8,1,.1)
  if(d<.05)return
  const f=d+r*1.06
@@ -1191,7 +1207,7 @@ function drinks(F,B){
  // ---- Sunpogo cooler section, lit pale back and glowing shelf edges
  box(.235,B+.88,-.9,.01,.8,1.7,'#2fb3b6',0,0,0,true)      // burger2 seat: coloured lit back, not a pale void
  for(const y of [.45,.85,1.2])box(-.27,B+y,-.9,.012,.012,1.7,'#46dff0',0,0,0,true)
- for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(S,1.72-i*.12-row*.06,y+.016,.16-row*.1,i%3)
+ for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(S,1.72-i*.12-row*.06,y+.016,.16-row*.1,(i+row*2+(y>1?1:0))%6)
  // Three colorful stacked Sunpogo drink carriers on the lower shelf with wrap labels, brass corner trims & peeking can tops
  for(let i=0;i<3;i++){
   const cz=-1.55+i*.57, [top,base,mid]=SUN3[i]
@@ -1275,7 +1291,7 @@ export default function build(){
   }
   for(let i=0;i<17;i++){
    const x=x0+.25+i*.48
-   put('tri',x,y-.3,zr-.02,.3,.3,.02,[TEAL,IVORY,ORANGE][i%3],PI,0,0)
+   put('tri',x,y-.3,zr-.02,.3,.3,.02,[TEAL,'#ff4fa8',IVORY,ORANGE,'#8a4cf0','#ffd23f'][i%6],PI,0,0)
    for(const s of [-1,1])put('stone',x+s*.11,y-.01,zr-.015,.014,.018,.014,BRASS)
   }
   sign('Pantry Row',-22.1,y+.32,zr-.03,2.8,.5,'#7a3a6a',0,'#ffe7b0')
