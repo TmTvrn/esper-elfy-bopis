@@ -22,7 +22,12 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import basementLockup from './logos/basement-ufo-lockup.jpg?inline'
 import blinkInsert from './logos/blinkcase-insert.jpg?inline'
+import badAppleArch from './logos/prevf4-badapple-arch.png?inline'
+import charmInset from './logos/prevn37-charmstorm-inset.jpg?inline'
 const PI=Math.PI
+// Preview toggles (claude/art-preview): set false to restore the original blockout.
+const PREV_F4=true    // F4 Bad Apple print in the arch (false = the old pending-face panel)
+const PREV_N37=true   // N37 r2 Charmstorm Studio inset print (false = the old canvas lettering)
 let GROUP='curio2'   // Opal Atelier content is level 2; the Goo Sluice block switches to curio0 and the Grin logo to curio1 (viewer deck cut uses the suffix)
 
 // ---- canvas plates: cached multi-colour lettering, drawn on transparent canvases -------------------------------------
@@ -255,7 +260,11 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    const [X,Y,Z]=at(u,h,v),o=new T.Mesh(new T.PlaneGeometry(w,w/asp),new T.MeshBasicMaterial({map:tex(url)}))
    o.position.copy(V(X,Y,Z));o.rotation.y=ry;ctx.groups[GROUP].add(o)
   }
-  return {at,part,box,ball,disc,rod,col,ring,plate,img,label,tube,ry}
+  const imgA=(url,asp,u,h,v,w)=>{
+   const [X,Y,Z]=at(u,h,v),o=new T.Mesh(new T.PlaneGeometry(w,w/asp),new T.MeshBasicMaterial({map:tex(url),transparent:true,alphaTest:.5}))
+   o.position.copy(V(X,Y,Z));o.rotation.y=ry;ctx.groups[GROUP].add(o)
+  }
+  return {at,part,box,ball,disc,rod,col,ring,plate,img,imgA,label,tube,ry}
  }
  // Opal Atelier pedestal: dark body, pale top slab, a lit trim strip and a name plate on the front.
  function ped(f,w,d,body,trim,name,hp=.5){
@@ -277,8 +286,11 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   f.box(0,1.55,-.32,3.4,2.1,.14,'#5a2a90')                                       // purple tray board
   for(const [h,w,hh] of [[2.12,3.1,.74],[1.52,2.0,.5],[.93,3.1,.6]])f.box(0,h,-.24,w,hh,.04,'#18b4b2')   // three teal lanes
   f.box(0,2.46,-.2,3.0,.03,.03,'#ff4fa0')                                        // pink cord
+  if(PREV_N37)f.img(charmInset,1248/832,0,1.55,-.2,3.1)                             // N37 r2 inset print (3.1 x 2.07 m, natural 3:2) over the tray board
+  else{
   f.plate('charmstorm',1500,200,charmstormLetters,0,2.1,-.19,3.0,.62)
   f.plate('studio',720,120,studioTiles,0,1.52,-.19,1.9,.32)
+  }
   // lower lane: pink rope with the bead run, one loose glitter bead in its pocket
   f.box(-.3,.93,-.17,2.4,.07,.05,'#ff4fa0')
   f.box(.95,.93,-.17,.28,.07,.05,'#b8bfcb')                                     // silver rope end
@@ -427,10 +439,13 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   const AU=.12
   f.box(AU,1.3,-.1,.76,1.5,.05,'#f3e9d2');f.part('half',AU,2.05,-.1,.76,.4,.05,'#f3e9d2')
   f.box(AU,1.3,-.07,.66,1.48,.03,'#1a1020');f.part('half',AU,2.04,-.07,.66,.34,.03,'#1a1020')
-  f.ball(AU,1.58,-.03,.2,.24,.05,'#b98a4a',false,'stone');f.ball(AU-.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone');f.ball(AU+.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone')
-  for(const s of [-1,1])f.ball(AU+s*.07,1.56,.01,.03,.012,.01,'#ffd21a',true)
-  f.box(AU,1.22,-.02,.5,.4,.03,'#3a2a44');f.box(AU-.16,1.22,0,.1,.38,.02,'#7a3a5a');f.box(AU+.0,1.22,0,.1,.38,.02,'#2a1a30');f.box(AU+.16,1.22,0,.1,.38,.02,'#7a3a5a')   // striped top
-  f.label('(face pending)',AU,.78,-.04,.6,.14,'#1a1020','#ffd98a')
+  if(PREV_F4)f.imgA(badAppleArch,186/512,AU,1.47,-.04,.66)               // F4 r1 print: plum cap 0.14 m, 1.68 m portrait, arch-masked (0.66 x 1.82 m)
+  else{
+    f.ball(AU,1.58,-.03,.2,.24,.05,'#b98a4a',false,'stone');f.ball(AU-.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone');f.ball(AU+.1,1.74,-.03,.1,.14,.04,'#8a6a34',false,'stone')
+    for(const s of [-1,1])f.ball(AU+s*.07,1.56,.01,.03,.012,.01,'#ffd21a',true)
+    f.box(AU,1.22,-.02,.5,.4,.03,'#3a2a44');f.box(AU-.16,1.22,0,.1,.38,.02,'#7a3a5a');f.box(AU+.0,1.22,0,.1,.38,.02,'#2a1a30');f.box(AU+.16,1.22,0,.1,.38,.02,'#7a3a5a')   // striped top
+    f.label('(face pending)',AU,.78,-.04,.6,.14,'#1a1020','#ffd98a')
+  }
   // pendant stand: three bitten-fruit pendants on chains
   f.col(.84,.5,-.05,.016,1.5,'#d9a63a');f.box(.8,1.98,-.05,.36,.03,.03,'#d9a63a')
   for(const [u,L] of [[.68,.62],[.8,.8],[.92,.62]]){
