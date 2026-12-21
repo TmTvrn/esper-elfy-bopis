@@ -6,13 +6,21 @@ import * as T from 'three'
 import {ctx,V} from './model.mjs'
 const D=ctx.D
 const INK='#1d1a33', TEXT='#ffe7b0', COURT='#2c5560', COURT_TEXT='#e9fff4'
-const post={Spindle:[-11.2,12.3],Sundial:[17.4,11.2],Seed:[4.2,46.2]}
+// Spindle moved 1.2 m west: the staff trolley and figure at (-11, 13..14) stood against the north face of the old spot.
+const post={Spindle:[-12.4,12.3],Sundial:[17.4,11.2],Seed:[4.2,46.2]}
 const glyph={Spindle:'✦',Sundial:'☼',Seed:'●'}
 // Next landmarks per level, by plan position. Names are the room and show names on the drawings.
 const goals={
  '0':[['Tidekeeper',0,28],['Goo Sluice',-34,22],['Grin Theatre',-30,58],['Star Post',-17,1.4],['Fossil Dig',-11,57],['Skiff Works',27,56],['Train',38.6,18],['Exit',0,1.4]],
  '1':[['Tidekeeper',0,28],['Canopy dining',3,4],['Clock Garden',-31,45],['Midway',33,29],['Figure Vault',10,52],['Listening Room',-13,60]],
  '2':[['Tidekeeper',0,28],['High Orchard',30,43],['Crystal Choir',-31,44],['Cloud Room',-33,26],['Opal Atelier',33,29],['Paper houses',0,4]]
+}
+// Utilities the maps already show. Fingers point along the walk guests actually take (verify.py grid, 1 m body): the lift landings on the
+// Tide plaza side of each lift; Pond is entered from the north, round the stair and riser, so its target is that corner (27.3, 15.7)
+// and not the stair refuge, which is a dead end behind the stalls; Reed is entered from the south.
+const utilities={
+ WC:[[27.3,15.7],[-20,40.6]],
+ LIFTS:[[-19.9,28],[19.9,28],[0,47.9]]
 }
 // The same colour and silhouette repeat at each landing. A visitor can follow
 // the crown from another approach, then use the small map at child eye level.
@@ -46,6 +54,10 @@ function courtMap(group,l,px,y,pz,face){
  }
  disc(X(0),Z(28),73,'#267584');disc(X(0),Z(28),61,INK)
  text('TIDE',X(0),Z(28),24,TEXT)
+ // The way in, between Star Post and Guest care: first thing a new arrival looks for on the plan.
+ {const u=X(0),v=Z(.1),k=face
+  g.fillStyle=gold;g.fillRect(u-34,v-4,68,8)
+  text('ENTRANCE',u,v-k*14,15,gold,74)}
  for(const item of D.items)if(item.l===l&&item.k==='lift'&&item.tag.startsWith('PL-')){
    const [x,z,w,d]=item.b
    g.fillStyle=mint;g.fillRect(X(x+w/2)-7,Z(z+d/2)-7,14,14)
@@ -58,14 +70,14 @@ function courtMap(group,l,px,y,pz,face){
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  const panel=new T.Mesh(new T.PlaneGeometry(.756,.882),new T.MeshBasicMaterial({map}))
  panel.rotation.y=face===1?0:Math.PI
- panel.position.copy(V(px,y+1.225,pz-.111*face))
+ panel.position.copy(V(px,y+1.125,pz-.111*face))
  group.add(panel)
 }
 // Reader faces plan north on the south face and plan south on the north face.
 // Some offline viewers lack diagonal arrow glyphs. Use a shaft and a
-// triangular tip, snapped to eight directions in the horizontal plan.
+// triangular tip, snapped to sixteen directions in the horizontal plan (at most 11 degrees off).
 function arrow(dx,dz,px,h,pz,face){
- const angle=Math.round(Math.atan2(dx,dz)*4/Math.PI)*Math.PI/4
+ const angle=Math.round(Math.atan2(dx,dz)*8/Math.PI)*Math.PI/8
  const x=px-face*.84,z=pz-face*.093
  const vx=Math.sin(angle),vy=Math.cos(angle)*face, rotation=-Math.atan2(vx,vy)
  ctx.box(x-vx*.03,h-vy*.03,z,.036,.135,.012,TEXT,0,0,rotation,true)
@@ -88,7 +100,7 @@ export function signs(){
     box(px,y+1.8,pz,.16,3.6,.16,INK)
     put('post',px,y+.17,pz,.28,.34,.28,COURT)
     put('post',px,y+.34,pz,.265,.045,.265,light,0,0,0,true)
-    box(px,y+1.225,pz,.79,.93,.215,light)
+    box(px,y+1.125,pz,.79,.93,.215,light)
     for(const face of [1,-1])courtMap(court,l,px,y,pz,face)
     // Edge-on, the spindle, sun and open seed still have different profiles.
     const cy=y+3.99
@@ -109,15 +121,21 @@ export function signs(){
     // Court plate: glyph, name and level, read from both sides.
     const head=`${glyph[name]||''} ${name} court · ${'SLA'[+l]}${l}`
     for(const face of [1,-1])sign(head,px,y+3.42,pz-face*.09,2.3,.5,COURT,face>0?0:Math.PI,COURT_TEXT)
-    // Four nearest-first fingers per face, excluding the court it stands in.
-    const list=goals[l].map(([n,gx,gz])=>[n,gx-px,gz-pz,Math.hypot(gx-px,gz-pz)])
-       .filter(g=>g[3]>6).sort((a,b)=>a[3]-b[3])
+    // Three nearest landmarks, then the nearest WC and the nearest lifts, always in that order at the bottom.
+    // Utilities are never filtered by distance: a lift 4 m away still needs its finger.
+    const dist=(gx,gz)=>Math.hypot(gx-px,gz-pz)
+    const list=goals[l].map(([n,gx,gz])=>[n,gx-px,gz-pz,dist(gx,gz)])
+       .filter(g=>g[3]>6).sort((a,b)=>a[3]-b[3]).slice(0,3)
+    for(const [n,targets] of Object.entries(utilities)){
+       const [gx,gz]=targets.reduce((a,b)=>dist(...b)<dist(...a)?b:a)
+       list.push([n,gx-px,gz-pz,dist(gx,gz)])
+    }
     for(const face of [1,-1]){
-       list.slice(0,4).forEach(([n,dx,dz],i)=>{
-          const h=y+2.95-i*.343
-          if(face===1)box(px,h,pz,2.02,.31,.155,INK)
+       list.forEach(([n,dx,dz],i)=>{
+          const h=y+2.97-i*.3
+          if(face===1)box(px,h,pz,2,.28,.155,INK)
           arrow(dx,dz,px,h,pz,face)
-          sign(n,px+.154*face,h,pz-face*.09,1.7,.31,INK,face>0?0:Math.PI,TEXT)
+          sign(n,px+.22*face,h,pz-face*.09,1.54,.28,INK,face>0?0:Math.PI,TEXT)
        })
     }
  }
