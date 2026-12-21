@@ -988,8 +988,27 @@ export default function build(){
        rect(-65.35+b*1.2,17.45,-64.2+b*1.2,17.95,Y,2.4,WOOD[b%3])
        for(let j=0;j<4;j++)for(let k=0;k<5;k++)box(-65.15+b*1.2+k*.19,Y+.45+j*.55,17.5,.12,.4,.04,['#ff7583','#5fc9bf','#f6aa53','#b898d8','#fff1c4'][(j*5+k+b)%5])
     }
-    for(const [x,z,ry] of [[-64.4,15.9,.6],[-62.6,15.6,-.5]]){
-       box(x,Y+.27,z,.85,.45,.8,'#658591',0,ry,0);box(x-.15*sin(ry),Y+.65,z+.28,.85,.6,.16,'#7ba1ac',0,ry,0);put('round',x,Y+.55,z,.3,.1,.28,PEACH,0,ry)
+    // [s04-07] Two designed reading armchairs (shell, seat, timber feet), a striped pouf and a woven rug.
+    function armchair(x,z,ry,hue){
+       const L=(lx,ls)=>[x+lx*cos(ry)+ls*sin(ry),z+lx*sin(ry)-ls*cos(ry)]
+       const at=(lx,ls,h,w,hh,d,c,rx=0,rz=0,lit=false)=>{const [px,pz]=L(lx,ls);put('round',px,Y+h,pz,w,hh,d,c,rx,ry,rz,lit)}
+       const shell=['#5b4a8d','#3f6e86'][hue], arm=['#7a66b4','#59a0a0'][hue], seat=['#ff9a62','#ffc66e'][hue], pil=['#e76c6e','#9c96dc'][hue]
+       for(const sx of [-1,1])for(const sl of [-1,1]){const [px,pz]=L(sx*.34,sl*.28);put('post',px,Y+.09,pz,.045,.18,.045,'#8a4a32');put('post',px,Y+.012,pz,.05,.025,.05,'#f2b25c')}
+       const [bx,bz]=L(0,0);box(bx,Y+.26,bz,.86,.2,.78,shell,0,ry,0)
+       at(0,.04,.42,.4,.1,.36,seat)
+       at(0,-.31,.74,.43,.36,.1,shell,-.18)
+       at(0,-.34,.98,.3,.07,.07,arm)
+       for(const sx of [-1,1]){at(sx*.43,0,.5,.1,.18,.36,arm);at(sx*.43,.3,.6,.07,.07,.07,'#ffd180')}
+       at(.17,-.1,.62,.17,.15,.07,pil,-.5,.2)
+       const [hx2,hz2]=L(0,-.4);halo(hx2,1.0,hz2,.18,.16,'#ffaa56',0,0)
+    }
+    armchair(-64.0,15.2,.55,0);armchair(-62.45,15.55,-.45,1)
+    // striped pouf with brass band, woven round rug beneath the pair
+    {
+       const px=-63.25,pz=14.55
+       for(const [r,c] of [[.5,'#2f2552'],[.45,'#6b4f8f'],[.34,'#e89a62'],[.22,'#3d6e78'],[.1,'#ffd08a']])disc(px,.007+r*.01,pz,r*3,r*2.4,c,c,14)
+       put('post',px,Y+.2,pz,.22,.3,.22,'#b97fd0');put('post',px,Y+.22,pz,.225,.05,.225,'#f4ba5e');put('post',px,Y+.12,pz,.225,.07,.225,'#ffb27a')
+       put('round',px,Y+.38,pz,.21,.07,.21,'#e7a8e8')
     }
     beam([-61.3,Y,16.9],[-61.3,Y+1.7,16.9],.025,BARK);put('dome',-61.3,Y+1.7,16.9,.3,.22,.3,PEACH,0,0,0,true)
     // moss wall on the north return
@@ -1015,6 +1034,40 @@ export default function build(){
        }
        put('post',x,Y+dropH,z,.14,.06,.14,'#f0b364',0,0,0,true)
        put('stone',x,Y+dropH-.04,z,.07,.045,.07,'#ffe5a2',0,0,0,true)
+    }
+    // [s04-07] Trailing ivy off each acoustic petal: tapered stems with folded diamond leaves.
+    for(const [x,z,r,dropH] of [[-63.5,11,1.58,4.62],[-56,5,1.8,4.58],[-62,3.5,1.4,4.62],[-55.6,14.6,1.6,4.6],[-62.7,15.6,1.25,4.64],[-58.8,7.5,1.34,4.55]])
+       for(let i=0;i<4;i++){
+          const a=TAU*(i+.3*rnd(x+i))/4+x, vx=x+cos(a)*r*.9, vz=z+sin(a)*r*.74, len=.5+.55*rnd(i+z)
+          stem([[vx,dropH+.25,vz,.014],[vx+.05,dropH+.25-len*.5,vz+.03,.01],[vx+.02,dropH+.25-len,vz-.02,.006]],['#365f4f','#4f8f6a','#9bd28a'],3)
+          for(let k=0;k<4;k++){
+             const h=dropH+.2-len*(.15+k*.22), px=vx+.03*k*.5, c=k%2?'#7cc27a':'#b8e08f'
+             tri([px,h,vz],[px+.1,h-.05,vz+.04],[px,h-.14,vz],'#2d6b55',c,'#4a9a6c')
+             tri([px,h,vz],[px-.1,h-.07,vz-.04],[px,h-.14,vz],'#2d6b55',c,'#4a9a6c')
+          }
+       }
+    // soft fireflies drifting between trunk and pool (tiny lit stones, no light cost)
+    for(let i=0;i<46;i++)put('stone',-64+9*rnd(i*3+1),Y+.9+2.6*rnd(i*3+2),4.5+11*rnd(i*3+3),.022,.022,.022,i%3?'#ffe8a0':'#9ff0d8',0,0,0,true)
+    // tea trolley and blanket cubby against the west hedge, near the left doorway
+    {
+       const tx=-64.65,tz=11.3
+       rect(tx-.3,tz-.7,tx+.3,tz+.7,Y,.04,'#8a4a32');rect(tx-.3,tz-.7,tx+.3,tz+.7,Y+.6,.04,'#b9824f');rect(tx-.3,tz-.7,tx+.3,tz+.7,Y+1.2,.04,'#d19a62')
+       for(const sx of [-1,1])for(const sz of [-1,1])box(tx+sx*.27,Y+.62,tz+sz*.67,.04,1.24,.04,'#6e4630')
+       for(let i=0;i<4;i++){const c=['#e76c6e','#f6c46d','#9c96dc','#5fc9bf'][i];box(tx,Y+.07+.065*i,tz-.35,.5,.06,.5,c,0,.1*i,0)}
+       for(let i=0;i<3;i++)box(tx,Y+.67+.065*i,tz-.4,.5,.06,.46,['#ffb27a','#7fa398','#ff8b66'][i],0,-.08*i,0)
+       put('round',tx,Y+1.4,tz+.2,.14,.12,.12,'#3eb5a8');put('post',tx,Y+1.54,tz+.2,.05,.06,.05,'#ffe8b8')
+       put('stone',tx,Y+1.62,tz+.2,.03,.03,.03,'#f4ba5e')
+       for(const [dz,c] of [[-.35,'#ffb27a'],[-.1,'#9c96dc'],[.38,'#ff8478']]){put('post',tx,Y+1.28,tz+dz,.05,.08,.05,c);put('post',tx,Y+.68,tz+dz*.7,.05,.08,.05,c)}
+       halo(tx,1.5,tz+.2,.22,.2,'#ffaa56',0,0)
+    }
+    // sleeping three-lobed seed pennants hung over the pool and the daybeds
+    for(const [x,z] of [[-60.4,6.0],[-57.4,6.3],[-63.9,13.3],[-61.2,15.2]]){
+       const top=CEIL-Y
+       stem([[x,top,z,.01],[x,top-.7,z,.01]],['#8a5a3a'],3)
+       for(let i=0;i<3;i++){const a=i*TAU/3+x;const u=polar(x,top-.82,z,.12,a),v=polar(x,top-1.12,z,.05,a+.3)
+          tri([x,top-.7,z],u,polar(x,top-.82,z,.12,a+TAU/3),'#ffd7a0',['#ff8f5c','#ffb878','#f0728a'][i],'#ffc67a')
+          tri(u,v,polar(x,top-.82,z,.12,a+TAU/3),'#ff8f5c','#ffe39a','#e0587a')}
+       halo(x,top-.95,z,.2,.2,'#ffaa56',0,0)
     }
     well(-62.5,4,1.8,1.4,'#b6a98f',false);well(-56.4,3.6,1.8,1.4,'#b6a98f',false)
     for(let i=0;i<9;i++)disc(-57.5+.25*sin(i*1.3),.009,16.4-i*1.05,.34,.3,'#817396','#61547a',9)
