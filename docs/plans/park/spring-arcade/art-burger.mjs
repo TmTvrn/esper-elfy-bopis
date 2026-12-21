@@ -11,6 +11,8 @@ import {V,ctx,cos,sin,plant,tau} from './model.mjs'
 // stickers are NOT used (see applied/imgA1.md).
 import alienArt from './logos/dripburger-alien-wink.png?inline'
 import wordmarkArt from './logos/dripburger-wordmark.png?inline'
+// Art Room #45 N4: the DRIPBURGER #58 menu photograph (Products 58, NB3 4K 4672 x 3504, 4:3, no lettering in it), runtime copy 512 x 384 (see applied/imgN4.md).
+import menuPhoto from './logos/dripburger-menu.png?inline'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
@@ -293,6 +295,20 @@ export default function build(){
   // spicy sauce bottle charm hanging from the gantry end
   beam([-17.9,Y+3.05,10.28],[-17.9,Y+2.85,10.28],.01,PINK)
   S('flute',-17.9,2.7,10.28,.045,.2,.045,RED);S('post',-17.9,2.82,10.28,.03,.07,.03,LEAF)
+ }
+ // N4: the DRIPBURGER menu photograph. A poster panel on the east face of the hood flue (x -19.45, z 7.4..8.6, h 2.76..3.84): the one stretch of the kitchen
+ // line that is clear of the hood lip from the dining edge and the queue lane (the back wall above the hood is hidden by the hood below and the gantry
+ // above) and sits at the dining-edge sightline's own z (8.5). Nothing existing moves. The photo is the hero image only: it carries no lettering, so the live
+ // headings and prices stay on the gantry boards and nothing is printed twice. 1.04 x 0.78 m is its natural 4:3. The checker foot (the splash page's
+ // floor motif) sits outside the photo, and a pink paper shadow plate and a lit lime top edge frame it so it holds at night.
+ {
+  const a=F('e',-19.45,0,8.0)
+  a.q('box',0,3.30,.015,1.2,1.08,.03,PINK)                          // paper shadow plate, the width of the flue
+  a.q('box',0,3.29,.04,1.14,1.02,.02,INK)
+  a.q('box',0,3.34,.055,1.1,.84,.01,CREAM)                          // mat
+  for(let i=0;i<10;i++)a.q('box',-.495+i*.11,2.85,.06,.11,.1,.01,i%2?LIME:VIOLET)   // checker foot, outside the photo
+  a.q('box',0,3.79,.06,1.14,.025,.02,LIME,true)                     // lit top edge
+  decal(menuPhoto,512,384,'e',-19.45,3.34,8.0,.78,.07,'dripburger-menu-photo')
  }
  // JELLY MILK ad: alien girl, glossy lettering, ruby gummy, flan with red jam, pudding cup (replaces the web ad, no site elements)
  {
