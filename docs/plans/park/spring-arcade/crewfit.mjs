@@ -289,9 +289,9 @@ export default function build(){
      bx(xc-.14,xc+.14,Y+.745,Y+.76,29.1,29.4,INK)
      for(const [zf,d] of [[28.98,-1],[29.52,1]])bx(xc-.17,xc+.17,Y+.36,Y+.5,zf+(d>0?0:-.01),zf+(d>0?.01:0),[SUN,CORAL,TEAL2][i])
   }
-  for(const x of [-51.75,-50.15])bx(x-.025,x+.025,Y+.74,Y+1.6,29.2,29.3,STEEL)
-  bx(-51.8,-50.1,Y+1.5,Y+1.6,29.18,29.32,AQUAD)
-  sign('Towels in',-50.95,Y+1.55,29.17,1.5,.3,AQUAD,0,WHITE);sign('Towels in',-50.95,Y+1.55,29.33,1.5,.3,AQUAD,PI,WHITE)
+  for(const x of [-51.75,-50.15])bx(x-.02,x+.02,Y+.74,Y+.98,29.2,29.3,STEEL)
+  bx(-51.6,-50.3,Y+.9,Y+1.0,29.18,29.32,AQUAD)
+  sign('Towels in',-50.95,Y+.95,29.17,1.2,.18,AQUAD,0,WHITE);sign('Towels in',-50.95,Y+.95,29.33,1.2,.18,AQUAD,PI,WHITE)
   // modesty baffle inside the shower entrance: frosted panel on feet, 2.1 m clear on both sides of the open door
   bx(-49.55,-49.5,Y+.2,Y+1.75,24.7,25.9,MIST);bx(-49.58,-49.47,Y+1.75,Y+1.8,24.65,25.95,AQUAD);bx(-49.58,-49.47,Y+.15,Y+.2,24.65,25.95,AQUAD)
   for(const z of [24.68,25.92])bx(-49.7,-49.35,Y,Y+.04,z-.05,z+.05,AQUAD),bx(-49.57,-49.48,Y,Y+1.8,z-.03,z+.03,AQUAD)
