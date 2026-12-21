@@ -1,6 +1,5 @@
 import * as THREE from 'three'
-import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import mabURL from '../../../../art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb?url&inline'
+import {placeCast} from './park-cast.mjs'
 
 // Local metres. The south wall is z=0. The viewer maps plan north into world space.
 const pi = Math.PI
@@ -58,7 +57,7 @@ function workshop(group) {
   return {bulb, box, rod, curve, ring, finish}
 }
 
-export async function theatre(group) {
+export function theatre(group) {
   const {bulb, box, rod, curve, ring, finish} = workshop(group)
   const centre = 1.45
   const sides = [-1, 1]
@@ -263,10 +262,7 @@ export async function theatre(group) {
   finish()
 
   // The one-metre R3 GLB faces +Z. Cancel the hall's north-axis reflection.
-  const {scene: mab} = await new GLTFLoader().loadAsync(mabURL)
-  mab.scale.set(3.5,3.5,-3.5)
-  mab.position.set(centre,1.185,15.95)
-  group.add(mab)
+  placeCast(group,'mab_milktooth',vec([centre,1.185,15.95]),[3,3.5,1.2],0,true)
 }
 
 export function sluice(group) {

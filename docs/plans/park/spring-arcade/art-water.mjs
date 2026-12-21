@@ -14,6 +14,7 @@
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
 // Tumbletub is replaced by "Puddlepuff"; the radiation trefoil of the old Slime Division logo is replaced by a spiral gauge.
 import * as T from 'three'
+import {placeCast} from './park-cast.mjs'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 
 const PI=Math.PI
@@ -336,12 +337,10 @@ export default function build(){
  const XW=-26.62, ZB=46.75, XB=-38.5, ZBK=39.84                       // wall face, bench centre along the wall, authoring origin
  const R=(x,z)=>[XW+(z-ZBK), ZB-(x-XB)]
  const lbox=(x,y,z,w,h,d,c,lit=false)=>{const [X,Z]=R(x,z);put('box',X,y,Z,d,h,w,c,0,0,0,lit)}
- const lcol=(x,y,z,r,h,c)=>{const [X,Z]=R(x,z);col(X,y,Z,r,h,c)}
  const lball=(x,y,z,rx,ry,rz,c,lit=false,kind='round')=>{const [X,Z]=R(x,z);put(kind,X,y,Z,rz,ry,rx,c,0,0,0,lit)}
  const lbeam=(a,b,r,c)=>{const [X1,Z1]=R(a[0],a[2]),[X2,Z2]=R(b[0],b[2]);beam([X1,a[1],Z1],[X2,b[1],Z2],r,c)}
  const ltube=(pts,r,c,lit=false,sm=false)=>tube(pts.map(([x,y,z])=>{const [X,Z]=R(x,z);return [X,y,Z]}),r,c,lit,sm)
  const lplate=(key,cw,ch,draw,x,y,z,w,h)=>{const [X,Z]=R(x,z);return plate(key,cw,ch,draw,X,y,Z,w,h,Wd)}
- const lM=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const [X,Z]=R(x,z);return M(geo,mat,X,y,Z,sx,sy,sz)}
  const BZ=39.4, BT=F+.8
  // lab bench: steel top, black body, orange hazard kick
  lbox(-38.5,BT-.04,BZ,2.2,.07,.88,'#aeb6c2')
@@ -350,16 +349,9 @@ export default function build(){
  // header: the Slime Division logo, kept as drawn, trefoil swapped for a spiral gauge
  lplate('slimediv',1024,640,(a,w,h)=>slimeDivision(a,w,h),-38.5,F+3.55,ZBK-.02,1.9,1.19)
  // hero: Jellykeep, a translucent jelly creature with a key, boot and coins sealed inside
- const jelly=new T.LatheGeometry([[.001,0],[.3,0],[.31,.03],[.29,.08],[.25,.3],[.2,.5],[.12,.62],[.001,.66]].map(([x,y])=>new T.Vector2(x,y)),22)
- const jx=-39.0, jz=BZ+.02
- lM(jelly,glass('#9af040',.52),jx,BT,jz)
- lcol(jx,BT,jz,.33,.025,'#1b1030')
- lbeam([jx-.06,BT+.34,jz-.05],[jx+.1,BT+.42,jz-.05],.012,'#ffc61a');lball(jx+.14,BT+.43,jz-.05,.04,.04,.012,'#ffc61a');lball(jx-.08,BT+.34,jz-.05,.03,.03,.012,'#ffc61a')
- lbox(jx-.11,BT+.1,jz-.02,.07,.17,.09,'#7a4a22');lbox(jx-.06,BT+.04,jz-.02,.16,.07,.09,'#7a4a22')
- for(const [dx,dy,dz] of [[.08,.08,.02],[.12,.05,-.04],[.04,.04,.08],[.14,.12,.05]]){const [X,Z]=R(jx+dx,jz+dz);put('post',X,BT+dy,Z,.04,.012,.04,'#ffc61a')}
- lball(jx-.09,BT+.48,jz-.2,.065,.065,.065,'#ffffff',false,'seed');lball(jx-.09,BT+.48,jz-.255,.03,.03,.03,'#0b1a40',false,'seed')
- lball(jx+.09,BT+.42,jz-.215,.05,.05,.05,'#ffffff',false,'seed');lball(jx+.09,BT+.42,jz-.258,.024,.024,.024,'#0b1a40',false,'seed')
- ltube([[jx-.12,BT+.26,jz-.25],[jx-.05,BT+.22,jz-.27],[jx+.04,BT+.23,jz-.265],[jx+.11,BT+.28,jz-.24]],.012,'#2d5a0f',false,true)
+ const [jx,jz]=R(-39.22,BZ+.02)
+ col(jx,BT,jz,.33,.025,'#1b1030')
+ placeCast(G,'jellykeep',V(jx,BT+.025,jz),[.64,.72,.64],Wd)
  // new pack: the Stretch Pot. A squat square tub, ribbed black lid with a yellow pull-ring, label on the front
  const pot=(x,y,z,slime,flavour,fc)=>{
   lbox(x,y+.085,z,.2,.17,.2,slime)
@@ -367,13 +359,12 @@ export default function build(){
   lbox(x,y+.185,z,.215,.04,.215,'#14101f')
   const [X,Z]=R(x,z);put('band',X,y+.215,Z,.045,.045,.045,'#ffd21a',E,0,0)
  }
- lbox(-38.07,BT+.045,BZ,1.0,.09,.46,'#2b2250');lbox(-38.07,BT+.1,BZ+.2,1.0,.2,.22,'#2b2250')
+ lbox(-38.32,BT+.045,BZ,1.0,.09,.46,'#2b2250');lbox(-38.32,BT+.1,BZ+.2,1.0,.2,.22,'#2b2250')
  const flav=[['#a4f01c','JELLYKEEP','#ff9a1f'],['#8a3fe0','QUIVER GLOP','#ff9a1f'],['#ff4fa0','PINK POUR','#ffd21a'],['#2fd0e8','COOL CHILL','#ff9a1f']]
- for(let i=0;i<4;i++){pot(-38.42+i*.23,BT+.2,BZ+.2,...flav[i]);pot(-38.42+i*.23,BT+.09,BZ-.06,...flav[(i+1)%4])}
+ for(let i=0;i<4;i++){pot(-38.67+i*.23,BT+.2,BZ+.2,...flav[i]);pot(-38.67+i*.23,BT+.09,BZ-.06,...flav[(i+1)%4])}
  // Quiver Glop pack character: a pink comma-creature spilling from a bucket
- lcol(-37.52,BT,BZ-.05,.09,.15,'#8a5a30');lcol(-37.52,BT+.1,BZ-.05,.095,.012,'#c89a60')
- ltube([[-37.52,BT+.12,BZ-.05],[-37.5,BT+.36,BZ-.05],[-37.44,BT+.5,BZ-.04],[-37.34,BT+.52,BZ-.04],[-37.32,BT+.42,BZ-.04]],.035,'#ff4f98',false,true)
- lball(-37.32,BT+.4,BZ-.075,.03,.03,.03,'#ffffff',false,'seed');lball(-37.32,BT+.4,BZ-.1,.015,.015,.015,'#0b1a40',false,'seed')
+ const [qx,qz]=R(-37.61,BZ-.11)
+ placeCast(G,'jelly_gardener',V(qx,BT,qz),[.38,.52,.39],Wd)
  // stretch gauge: a ruler rail, and one slime strand pulled from an open pot up to the hook
  lbox(-37.45,BT+.55,BZ+.32,.06,1.1,.04,'#aeb6c2')
  for(let i=0;i<10;i++)lbox(-37.415,BT+.1+i*.1,BZ+.32,.012,.05,.03,i%2?'#ffd21a':'#1b1030')
