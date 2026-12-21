@@ -168,17 +168,17 @@ function thrum(F,lz0,lz1,B){
  // middle shelf: hero bottle in the centre, honey vials on both sides
  thrumBottle(F,lc,B+.716)
  for(let i=0;i<4;i++)for(const s of [-1,1])vialH(F,-.04,B+.716,lc+s*(.24+i*.06),[HONEY,'#ffb02a',HONEY2,'#ffc531'][i%4],1.0)
- // lower shelf: cream case with three vials in slots (#81) and two jars with gold lids
- box(-.03,B+.35+.016+.1,lc,.26,.2,.3,CREAM); box(-.0,B+.35+.016+.1,lc,.28,.18,.26,'#e4cc98')
- ;[['#f4a0b4',-.09],['#ffc531',0],['#f06a1a',.09]].forEach(([c,dz])=>vialH(F,-.07,B+.35+.07,lc+dz,c,1.05))
- box(-.17,B+.35+.016+.1,lc+.19,.012,.2,.15,CREAM,0,.7,0)                           // the open door
- ball(-.2,B+.35+.016+.1,lc+.26,.01,.012,.01,GOLD)
- for(const s of [-1,1]){
-  const z=lc+s*.5
-  col(-.04,B+.35+.016,z,.07,.1,HONEY2); col(-.04,B+.35+.116,z,.075,.025,GOLD); ball(-.04,B+.35+.16,z,.015,.018,.015,GOLD)
-  box(-.11,B+.35+.065,z,.004,.07,.09,CREAM)
+ // lower shelf: one cream riser carrying the three #81 vials, faces forward (they used to stand inside a solid case, buried), and the two gold-lid
+ // jars grouped side by side next to it. The open-door wedge that hid the front is gone.
+ const sh=B+.35+.016, rz=lc-.33
+ box(-.05,sh+.03,rz,.2,.06,.4,CREAM); box(-.05,sh+.065,rz,.2,.01,.42,'#e4cc98')
+ ;[['#f4a0b4',-.12],['#ffc531',0],['#f06a1a',.12]].forEach(([c,dz])=>vialH(F,-.08,sh+.07,rz+dz,c,1.05))
+ for(const dz of [.1,.32]){
+  const z=lc+dz
+  col(-.05,sh,z,.075,.1,HONEY2); col(-.05,sh+.1,z,.08,.025,GOLD); ball(-.05,sh+.145,z,.015,.018,.015,GOLD)
+  box(-.125,sh+.055,z,.004,.07,.09,CREAM)
  }
- // creature on the hood, header plate above
+// creature on the hood, header plate above
  thrumCreature(F,lc,B+1.45)
  plate('snk-thrum',512,150,thrumPlate,.118,B+2.2,lc,Math.min(w,1.3),.36)
 }

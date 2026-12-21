@@ -199,11 +199,44 @@ export default function build(){
  for(let i=0;i<3;i++)put('band',sx+(i-1)*.08,WLO+.006,LZ0+.22+i*.04,.07+i*.03,.07+i*.03,.5,PEARL,PI/2,0,0,true)
 
  // =====================================================================================================================
- // Ripples on the lagoon and shelf (flat lit rings, pale so they read in grayscale)
+ // Ripples, broken island shoreline foam & directional wake helpers (flat lit pale foam, zero z-fighting above water)
  // =====================================================================================================================
- for(const [x,z,r] of [[IX,IZ,.40],[IX,IZ,.50],[-31.15,44.78,.12],[-30.55,44.9,.10],[-29.2,44.9,.12],[-29.05,44.5,.09]])
-   put('band',x,WLO+.006,z,r,r*.68,.1,PEARL,PI/2,0,0,true)
- for(const [x,z,r] of [[-30.9,43.85,.09],[-29.6,43.82,.11]])put('band',x,WHI+.01,z,r,r,.1,PEARL,PI/2,0,0,true)
+ const FOAM='#f6fffe', FOAM2='#d4fff4', FOAM3='#b0f4e6'
+ const lagoonBounds=[X0+.12,X1-.12,LZ0+.12,LZ1-.12]
+ const shelfBounds=[X0+.09,X1-.09,SZ0+.08,SZ1-.08]
+ // Clip a horizontal foam ribbon to the pool inner bounds so wakes and shore arcs never poke into table rims
+ const foamStrip=(x0,z0,x1,z1,y,w,th,c,b)=>{
+   let t0=0, t1=1, dx=x1-x0, dz=z1-z0
+   for(const [p,q] of [[-dx,x0-b[0]],[dx,b[1]-x0],[-dz,z0-b[2]],[dz,b[3]-z0]]){
+     if(Math.abs(p)<1e-6){if(q<0)return}
+     else{const r=q/p; if(p<0){if(r>t1)return; if(r>t0)t0=r} else {if(r<t0)return; if(r<t1)t1=r}}
+   }
+   const ax=x0+t0*dx, az=z0+t0*dz, bx=x0+t1*dx, bz=z0+t1*dz
+   const len=Math.hypot(bx-ax,bz-az)
+   if(len<.012)return
+   box((ax+bx)/2,y,(az+bz)/2,len,th,w,c,0,Math.atan2(bz-az,bx-ax),0,true)
+ }
+ // Tapered broken foam arc around an elliptical shore contour (alternating 0.25 mm y-stagger prevents chord-join z-fighting)
+ const shoreArc=(cx,cz,rx,rz,rot,a0,a1,segs,y,w,th,c)=>{
+   const ca=cos(rot), sa=sin(rot)
+   const ep=a=>{const lx=rx*cos(a), lz=rz*sin(a); return [cx+lx*ca-lz*sa, cz+lx*sa+lz*ca]}
+   for(let i=0;i<segs;i++){
+     const p0=ep(a0+(a1-a0)*i/segs), p1=ep(a0+(a1-a0)*(i+1)/segs)
+     const taper=(i===0||i===segs-1)?.68:1
+     foamStrip(p0[0],p0[1],p1[0],p1[1],y+(i%2)*.00025,w*taper,th,c,lagoonBounds)
+   }
+ }
+ // Tidekeeper island broken pale-foam shoreline arcs (water top is WLO+.002; glow plane is WLO+.010 -> sit cleanly at +.009..+.011 m above water)
+ for(const [a0,a1,n] of [[-2.35,-1.25,5],[-.62,.35,5],[.65,1.55,4],[2.55,3.55,5]])
+   shoreArc(IX,IZ,.372,.312,.4,a0,a1,n,WLO+.0124,.020,.0022,FOAM)
+ for(const [a0,a1,n] of [[-1.70,-.82,4],[-.18,.62,4],[1.30,2.05,4],[2.88,3.72,4]])
+   shoreArc(IX,IZ,.435,.348,.4,a0,a1,n,WLO+.0112,.013,.0018,FOAM3)
+ // Wet foam collars hugging the two protruding shore rocks (NW pink rock & SE teal rock)
+ shoreArc(IX-.30,IZ+.12,.092,.080,.5,1.35,3.20,4,WLO+.0126,.016,.0022,FOAM)
+ shoreArc(IX+.29,IZ-.14,.082,.070,1.2,-2.55,-.75,4,WLO+.0126,.016,.0022,FOAM)
+ // Subtle ambient rings in open lagoon corners (clear of boat wakes)
+ for(const [x,z,r] of [[-30.55,44.9,.10],[-29.2,44.9,.12]])
+   put('band',x,WLO+.008,z,r,r*.68,.1,PEARL,PI/2,0,0,true)
 
  // =====================================================================================================================
  // Tidekeeper island
@@ -285,10 +318,11 @@ export default function build(){
    put('round',x,WLO+.015,z,r*2,.05,r*2,PEARL)
    put('seed',x-r*.3,WLO+.04,z-r*.3,r*.9,r*.7,r*.9,'#ffffff',0,0,0,true)
  })
- // petal boat: curved petal hull, cream cup, little sail, lantern. h = heading
+ // petal boat: curved petal hull, cream cup, little sail, lantern, plus swept bow-wave & directional V-wake. h = heading
  const boat=(x,y,z,h,c,sail,lantern=true)=>{
+   const fx=cos(h), fz=sin(h), px=-fz, pz=fx
    put('round',x,y+.018,z,.22,.038,.10,c,0,h,0)
-   put('round',x+cos(h)*.10,y+.026,z+sin(h)*.10,.07,.028,.05,c,0,h,0)             // raised prow
+   put('round',x+fx*.10,y+.026,z+fz*.10,.07,.028,.05,c,0,h,0)                     // raised prow
    put('round',x,y+.034,z,.14,.03,.062,'#fff0d8',0,h,0)                           // cup
    // Broadside to the Sluice, with a contrasting folded edge and seed finial.
    const tip=[x,y+.245,z],fold=[x,y+.054,z-.03]
@@ -297,6 +331,26 @@ export default function build(){
    ripple(x,y+.012,z,.146,.01,PEARL,h)
    put('seed',x,y+.245,z,.032,.032,.032,AMBER,0,0,0,true)
    if(lantern)put('seed',x-cos(h)*.085,y+.058,z-sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
+   // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons
+   // Shelf WATER pad top is WHI+.006 (glow WHI+.010); Lagoon WATER pad top is WLO+.002 (glow WLO+.010)
+   const b=y===WHI?shelfBounds:lagoonBounds
+   const wy=y===WHI?WHI+.0138:WLO+.0124, wy2=y===WHI?WHI+.0124:WLO+.0112
+   const pt=(f,s)=>[x+f*fx+s*px, z+f*fz+s*pz]
+   for(const s of [-1,1]){
+     const d=s>0?.00025:0                                                         // 0.25 mm port/starboard stagger prevents apex z-fighting
+     const [bf0,bf1]=[pt(.132,s*.014),pt(.032,s*.062)]                            // swept bow-wave cheek foam
+     foamStrip(bf0[0],bf0[1],bf1[0],bf1[1],wy+d,.014,.0022,FOAM,b)
+     const [mh0,mh1]=[pt(.025,s*.064),pt(-.075,s*.074)]                           // hull-side foam edge
+     foamStrip(mh0[0],mh0[1],mh1[0],mh1[1],wy2+d,.012,.0018,FOAM2,b)
+     const [vw0,vw1]=[pt(-.060,s*.068),pt(-.185,s*.118)]                          // inner diverging V-wake arm
+     foamStrip(vw0[0],vw0[1],vw1[0],vw1[1],wy+d,.015,.0022,FOAM2,b)
+     const [ow0,ow1]=[pt(-.195,s*.123),pt(-.305,s*.168)]                          // outer diverging V-wake arm
+     foamStrip(ow0[0],ow0[1],ow1[0],ow1[1],wy2+d,.012,.0018,FOAM3,b)
+     const [c10,c11]=[pt(-.125,s*.005),pt(-.185,s*.066)]                          // primary stern V-chevron
+     foamStrip(c10[0],c10[1],c11[0],c11[1],wy+d,.013,.0022,FOAM,b)
+     const [c20,c21]=[pt(-.215,s*.008),pt(-.275,s*.088)]                          // secondary trailing V-chevron
+     foamStrip(c20[0],c20[1],c21[0],c21[1],wy2+d,.011,.0018,FOAM3,b)
+   }
  }
  boat(-30.85,WHI,43.86,.3,PINK,'#ff5266')                  // shelf: easy reach for the wheelchair side
  boat(-29.45,WHI,43.96,-.4,AMBER,'#ffe278')

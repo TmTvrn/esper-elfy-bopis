@@ -10,6 +10,8 @@
 //  A4 High Orchard (level 2)    #400 TUGGLE telekinesis toy, east of the Updraft Sky Seeds table (#398)       (33.0, 42.12)
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import gpArt from './logos/prevn46-glideprints-backdrop.jpg?inline'      // N46 Neon study, 2:1 crop
+import moteArt from './logos/prevn47-moteray-wave.jpg?inline'            // N47 Neon study, 3:1 upward-biased crop
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -19,7 +21,12 @@ const X3=new T.Vector3(1,0,0), Y3=new T.Vector3(0,1,0), Z3=new T.Vector3(0,0,1)
 
 // ---- canvas plates --------------------------------------------------------------------------------------------------
 const mats=new Map()
+const imgLoader=new T.TextureLoader()
 function canvasMat(key,cw,ch,draw){
+ if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
+  const t=imgLoader.load(draw,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:T.DoubleSide}))
+ }
  if(!mats.has(key)){
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
   draw(cv.getContext('2d'),cw,ch)
@@ -218,7 +225,7 @@ export default function build(){
   const {K,M,TU,mesh,plate,cone,ring}=g
   K('box',0,.25,0,4.6,.5,1.3,'#4a3a6a');K('box',0,.5,0,4.68,.04,1.38,'#c9b8ff')
   K('box',0,.06,-.67,4.6,.08,.04,'#ff5fa8',true)
-  plate('moteback',1024,384,moterayBack,0,1.3,.64,4.5,1.5,0)                       // faces the walk (south); sits against the wall
+  plate('moteback',768,256,moteArt,0,1.3,.64,4.5,1.5,0)                       // faces the walk (south); sits against the wall
   plate('motehead',640,160,moterayHeader,-.5,2.45,.6,2.3,.58,0)
   plate('motefront',512,96,moterayHeader,-1.2,.25,-.7,1.3,.26,0)
   // --- the gun, drawn about 1.4 m long (1.4x), barrel axis u 1.0, muzzle at f -.37
@@ -323,7 +330,7 @@ export default function build(){
   const g=rig('toys40',33.0,F0,68.1)
   const {K,M,mesh,plate,ring}=g
   K('box',0,.11,0,3.3,.22,1.6,'#1f2433');for(const sd of [-1,1]){K('box',0,.225,sd*.79,3.34,.03,.05,'#38c8ff',true);K('box',sd*1.645,.225,0,.05,.03,1.6,'#38c8ff',true)}
-  plate('gpprint',1024,512,glidePrint,0,1.45,1.68,3.7,1.85,0)
+  plate('gpprint',512,256,gpArt,0,1.45,1.68,3.7,1.85,0)
   M([-1.7,0,1.62],[-1.7,2.4,1.62],.06,'#1f2433');M([1.7,0,1.62],[1.7,2.4,1.62],.06,'#1f2433')
   plate('gpplate',512,128,glidePlate,0,.12,-.82,1.5,.3,0)
   // the board: whole-assembly rig banked and pitched, hovering at u .92

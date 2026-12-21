@@ -326,36 +326,58 @@ const PINKS=[['#d04f78','#ff9ab0'],['#e0607f','#ffa8b4'],['#ee7090','#ffb8b0'],[
 // ---- pose 1: hover-unload over the apron --------------------------------------------------------
 // Plan seat: the viaduct crosses the apron at y 10.6-11.8 (train envelope to y 15.5), so the hull centre rides at y 23 and its
 // bottom stays above 17.5. The bow faces west-south-west so the tentacles come down on the open side of the track
-// (x < -97), beside the swept envelope rather than across it.
+// (x < -97), beside the swept envelope rather than across it; two front hoist/guide tentacles reach underneath the viaduct
+// (y <= 8.6, clear of the 9.6 m envelope soffit) to grip the hanging pallet over the hover pad at ANCHOR.hover (-91, 70).
 const HOVER=[-91,23,70]
 function hover(){
  const base=HOVER,yaw=3.4
  const P=pose('tanglefinHover',base,yaw,-.03,.025);void 0
  hull(P,{finDroop:-.28,look:[.5,-.6,-.2]})
- const hv=[cos(yaw),sin(yaw)],g=(x,z)=>0
+ const hv=[cos(yaw),sin(yaw)],g=(x,z)=>.04
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
- // pallets: three held in the air, one being set down, and the earlier ones already stacked on the apron
+ // pallets: three held in the air, one being set down flush on the apron (y 0.04), and three stacked in the clear west pocket
  const hold=[
    {c:[-103.6,13.6,62.6],yaw:.45,sz:[3,2.1,2.1],col:'#3d8f9e',n:3},
    {c:[-107.4,8.4,58.2],yaw:-.5,sz:[2.6,2,2.2],col:'#e08a3e',n:3},
-   {c:[-100.6,3.4,60.6],yaw:.15,sz:[3.2,2.2,2.2],col:'#b98a52',n:3},
+   {c:[-103.0,5.2,69.8],yaw:.18,sz:[3.0,2.1,2.1],col:'#b98a52',n:3},
  ]
- const set={c:[-105.6,1.35,66.4],yaw:-.2,sz:[3.2,2.4,2.2],col:'#8a5aa8'}
+ // runner bottom is c[1] - sz[1]/2 - 0.42; set c[1] = 1.66 so runners sit flush on apron TOP.A = 0.04 (lid top = 2.97)
+ const set={c:[-105.6,1.66,66.4],yaw:-.2,sz:[3.2,2.4,2.2],col:'#8a5aa8'}
  for(const h of hold)crate(h.c,h.yaw,h.sz,h.col)
  crate(set.c,set.yaw,set.sz,set.col)
- crate([-109.2,1.3,60.6],.1,[3,2.2,2.2],'#b98a52');crate([-109.2,3.65,60.6],.2,[2.6,2.1,2],'#3d8f9e')
- crate([-110,1.2,64.2],-.3,[2.4,2,2],'#e08a3e')
+ // grounded west-apron stacks clear of dock.mjs cargo pods (z <= 63.5) and gate house (x <= -109): runner bottom = 0.04 / 2.77
+ crate([-106.8,1.56,73.6],.1,[3,2.2,2.2],'#b98a52');crate([-106.8,4.24,73.6],.2,[2.6,2.1,2],'#3d8f9e')
+ crate([-103.8,1.46,74.2],-.25,[2.4,2,2],'#e08a3e')
  let t=0
  for(const h of hold)for(let k=0;k<h.n;k++){
    const r=mouth(.8+rnd(t)*2.2,t*2.3+1)
    limb(P.M,wrap(r,h,{loops:.9+.35*k,side:k%2?1:-1,ph:t,sag:1}),taper(.5-.04*k,.35),ramp(PINKS[k][0],PINKS[k][1],1),{seg:8})
    t++
  }
- for(let k=0;k<2;k++){
-   const r=mouth(1.5+k,k*3.3+.4)
-   const top=[set.c[0]+(k?-.5:.7),set.c[1]+set.sz[1]/2+.35,set.c[2]+(k?.6:-.6)]
-   const mid=[(r[0]+top[0])/2+1,(r[1]+top[1])/2+1.2,(r[2]+top[2])/2]
-   addTube(P.M,[r,[r[0]*.7+mid[0]*.3,r[1]*.7+mid[1]*.3,r[2]*.7+mid[2]*.3],mid,[top[0]+.4,top[1]+1.6,top[2]],top,[top[0]-.4,top[1]+.3,top[2]+.6*(k?-1:1)],[top[0]-.1,top[1]+.45,top[2]+.9*(k?-1:1)]],taper(.56,.5),ramp(PINKS[k][0],PINKS[k][1]))
+ // two front tentacles gripping and setting down the west-apron crate (`set`, lid top y = 2.97) with flush tip contact
+ {const sc=cos(set.yaw),ss=sin(set.yaw),spt=(lx,ly,lz)=>[set.c[0]+lx*sc-lz*ss,set.c[1]+ly,set.c[2]+lx*ss+lz*sc]
+  const r0=mouth(1.5,.5),r1=mouth(2.2,-2.5)
+  const mid0=[(r0[0]+set.c[0])/2+.6,(r0[1]+set.c[1])/2+1.2,(r0[2]+set.c[2])/2-.6]
+  const mid1=[(r1[0]+set.c[0])/2+.4,(r1[1]+set.c[1])/2+1.0,(r1[2]+set.c[2])/2+.8]
+  limb(P.M,[r0,[r0[0]*.68+mid0[0]*.32,r0[1]*.68+mid0[1]*.32,r0[2]*.68+mid0[2]*.32],mid0,
+    spt(2.05,1.8,-.65),spt(1.86,.45,-.55),spt(1.76,1.36,-1.24),spt(1.12,1.48,-.75),spt(.55,1.46,-.35)],
+    taper(.52,.52),ramp(PINKS[0][0],PINKS[0][1]),{seg:8},.15)
+  limb(P.M,[r1,[r1[0]*.68+mid1[0]*.32,r1[1]*.68+mid1[1]*.32,r1[2]*.68+mid1[2]*.32],mid1,
+    spt(-.15,2.0,1.55),spt(-.40,.50,1.36),spt(-1.30,1.38,1.32),spt(-.95,1.48,.72),spt(-.45,1.46,.30)],
+    taper(.50,.52),ramp(PINKS[1][0],PINKS[1][1]),{seg:8},.15)
+ }
+ // two front tentacles reaching cleanly beneath the viaduct (x <= -98.2 while y > 9.2, then y <= 8.6 under the 9.6 m soffit)
+ // to hoist and steady dock.mjs's hanging pallet on the hover pad NW slot (-92.45, y 2.6..4.0, 71.4; sling apex y = 8.0)
+ {const px=ANCHOR.hover[0]-1.45,pz=ANCHOR.hover[2]+1.4
+  const rH=mouth(1.8,-1.9),rG=mouth(2.1,-2.35)
+  // hoist tentacle coiling directly around the four coral sling straps at (-92.45, 8.0, 71.4)
+  limb(P.M,[rH,[-101.0,16.6,69.5],[-99.6,12.2,70.6],[-98.2,8.65,71.35],[-95.2,8.15,71.50],
+    [px-.40,8.05,pz+.05],[px,8.00,pz-.22],[px+.23,7.82,pz],[px,7.64,pz+.22],[px-.19,7.52,pz]],
+    taper(.46,.55),ramp(PINKS[2][0],PINKS[2][1],1.1),{seg:8},.14)
+  // guide tentacle steadying the coral spreader bar (y = 4.70) with tip sucker resting flush on pallet wrap top (y = 4.00)
+  limb(P.M,[rG,[-101.4,15.6,69.2],[-100.1,10.6,70.3],[-98.2,7.20,71.10],[-95.4,5.75,71.45],
+    [px-1.00,4.95,pz+.15],[px-.57,4.68,pz-.18],[px-.33,4.24,pz-.28],[px-.07,4.13,pz-.14]],
+    taper(.42,.55),ramp(PINKS[3][0],PINKS[3][1],1.1),{seg:8},.13)
  }
  // idle bundle: thick roots, long slow droops, tips curled back under
  for(let i=0;i<26;i++){
@@ -373,6 +395,8 @@ function hover(){
  shadow(sg,P.o[0]+3*cos(yaw),P.o[2]+3*sin(yaw),17,8.5,yaw,.08,.5)
  for(const h of hold)shadow(sg,h.c[0],h.c[2],2.6,2.1,h.yaw,.075,.3)
  shadow(sg,set.c[0],set.c[2],2.8,2.2,set.yaw,.075,.5)
+ shadow(sg,-106.8,73.6,2.5,2.0,.1,.075,.45)
+ shadow(sg,-103.8,74.2,2.1,1.9,-.25,.075,.45)
  // night: warm belly lamps and a work-light cone onto the apron
  const n=ctx.group('nightTanglefin')
  const spr=new T.SpriteMaterial({map:glowTex(),blending:T.AdditiveBlending,transparent:true,depthWrite:false})
@@ -388,19 +412,86 @@ function hover(){
 // ---- pose 2: water-landed in the freight basin --------------------------------------------------
 function water(){
  const [wx,wy,wz]=ANCHOR.water,yaw=-Math.PI/2
- const P=pose('tanglefinWater',[wx,wy+2.7,wz],yaw,0,.015);void 0
- hull(P,{finDroop:.55,steam:true,look:[1,-.5,-.3]})
- // quay edge is the basin's south side (z 80); water -0.6
- const g=(x,z)=>{const k=sstep(79.2,81.2,z);return .05*(1-k)+(-.55)*k}
- // waterline: foam rim, dark skirt, brass fender and rings of ripples
- const c=[wx,wy,wz]
- ctx.put('seed',c[0],wy-.06,c[2]+1.8,6.9,.14,10.8,'#d9f7f1',0,0,0)
- ctx.put('seed',c[0],wy+.04,c[2]+1.8,6.1,.3,9.5,'#17403c',0,0,0)
- const flat=q_(Math.PI/2,0,0)
- for(const [i,s] of [1.25,1.5,1.85,2.3].entries())
-   ctx.put('band',c[0],wy+.03,c[2]+1.8,7*s,10.6*s,2+i,i%2?'#bfeee6':'#8fd9d2',flat,0,0)
- for(const [i,s] of [1.1,1.4].entries())ctx.put('band',c[0]+(i?-3:2),wy+.03,c[2]-11-i*2.4,3.4*s,2.4*s,2,'#bfeee6',flat,0,0)
- // front mass spilling over the quay edge, curled on the water
+ // Basin nominal surface WY = -0.60, deep water = -0.58, hull-shade disc under (-132, 96) tops at -0.475.
+ // Hull centre at wy + 3.0 = +2.40 seats main hull bottom at -2.50 (1.90 m draft below WY), keeps lower portholes dry
+ // (centres +0.40, rims -0.02), and lets the side fins (finDroop 0.10) skim the waterline as buoyant stabilisers.
+ const hullY=wy+3.0,surfTop=wy+.125
+ const P=pose('tanglefinWater',[wx,hullY,wz],yaw,0,.015);void 0
+ hull(P,{finDroop:.10,steam:true,look:[1,-.5,-.3]})
+ // Ground/water envelope for crawling tentacles: south quay (z <= 80, y 0.02), working pontoon (x -141.5..-120.5, z 82.2..84.8, y 0.10), water (-0.48)
+ const g=(x,z)=>{
+   const q=1-sstep(79.6,80.6,z)
+   const p=sstep(-142.2,-141.2,x)*(1-sstep(-120.8,-119.8,x))*sstep(81.7,82.4,z)*(1-sstep(84.5,85.2,z))
+   return -.48+q*(.02-(-.48))+(1-q)*p*(.10-(-.48))
+ }
+ // Waterline displacement collar + low-poly contact ripple rings hugging the exact hull cross-section at surfTop (-0.475).
+ {const yw=surfTop-hullY,ells=[...HE,{c:[-2.5,-2.9,0],r:[9,2.8,5.3]}],N=44
+  const ringY=(x,z)=>{const u=Math.hypot((x-wx)/16.12,(z-wz)/10.4);const t=sstep(.99,1.08,u);return (surfTop+.01)*(1-t)+(wy+.03)*t}
+  const basePts=[]
+  for(let i=0;i<N;i++){
+    const a=i/N*tau,dx=cos(a),dz=sin(a)
+    let best=0
+    for(const {c,r} of ells){
+      const f2=1-((yw-c[1])/r[1])**2;if(f2<=0)continue
+      const ox=-1.5-c[0],A=(dx/r[0])**2+(dz/r[2])**2,B=2*ox*dx/r[0]**2,C=(ox/r[0])**2-f2
+      const disc=B*B-4*A*C;if(disc>0)best=Math.max(best,(-B+Math.sqrt(disc))/(2*A))
+    }
+    const lx=-1.5+best*dx,lz=best*dz
+    basePts.push([wx+lz,wz-lx])
+  }
+  const nrm=basePts.map((p,i)=>{
+    const a=basePts[(i+N-1)%N],b=basePts[(i+1)%N],tx=b[0]-a[0],tz=b[1]-a[1],l=Math.hypot(tx,tz)||1
+    let nx=tz/l,nz=-tx/l
+    if(nx*(p[0]-wx)+nz*(p[1]-(wz+1.5))<0){nx=-nx;nz=-nz}
+    return [nx,nz]
+  })
+  const addStrip=(grp,rings,mat,name,zMin=-999)=>{
+    const pos=[],col=[],idx=[],R=rings.length
+    for(let i=0;i<N;i++)for(let j=0;j<R;j++){
+      const {off,yfn,c}=rings[j],m=1+.05*sin(i/N*tau*5+j)
+      const x=basePts[i][0]+nrm[i][0]*off*m,z=basePts[i][1]+nrm[i][1]*off*m,y=yfn(x,z)
+      const v=V(x,y,z);pos.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b)
+    }
+    for(let i=0;i<N;i++){
+      const ni=(i+1)%N
+      if(basePts[i][1]+nrm[i][1]*rings[R-1].off<zMin||basePts[ni][1]+nrm[ni][1]*rings[R-1].off<zMin)continue
+      for(let j=0;j<R-1;j++){
+        const a=i*R+j,b=ni*R+j,c=i*R+j+1,d=ni*R+j+1
+        idx.push(a,c,b,b,c,d)
+      }
+    }
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+    geo.setAttribute('color',new T.Float32BufferAttribute(col,3))
+    geo.setIndex(idx);geo.computeVertexNormals()
+    const mesh=new T.Mesh(geo,mat);mesh.name=name;grp.add(mesh)
+  }
+  const wg=ctx.group(P.name)
+  // 1) Low-poly beveled displacement collar: bright foam meniscus cresting at -0.40 and tapering smoothly into the basin
+  addStrip(wg,[
+    {off:-.30,yfn:()=>surfTop+.12,c:new T.Color('#f4fffc')},
+    {off:.16,yfn:()=>surfTop+.075,c:new T.Color('#e6fcf7')},
+    {off:.68,yfn:(x,z)=>ringY(x,z)+.004,c:new T.Color('#b8f0e6')},
+    {off:1.25,yfn:()=>wy+.01,c:new T.Color('#5ec4bc')},
+  ],new T.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.04,emissive:'#0d4245',emissiveIntensity:.35,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),'waterCollar')
+  // 2) Subtle flat waterline contact ripple rings right at basin surface (+0.01 m, zero z-fighting), broken at the pontoon
+  const ripMat=(op)=>new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:op,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5})
+  addStrip(wg,[
+    {off:1.15,yfn:ringY,c:new T.Color('#e4fcf7')},
+    {off:1.55,yfn:ringY,c:new T.Color('#a6e8df')},
+  ],ripMat(.78),'waterRippleInner',85.1)
+  addStrip(wg,[
+    {off:2.05,yfn:ringY,c:new T.Color('#c8f6ee')},
+    {off:2.38,yfn:ringY,c:new T.Color('#86d8d0')},
+  ],ripMat(.52),'waterRippleOuter',85.2)
+  // 3) Small contact rings where the outer bow tentacles touch open water flanking the pontoon
+  const bowRip=new T.MeshBasicMaterial({color:'#d8faf2',transparent:true,opacity:.65,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5})
+  for(const [rx,rz,r0,r1] of [[wx-4.5,86.6,.9,1.2],[wx+4.2,86.6,.85,1.15]]){
+    const m=new T.Mesh(new T.RingGeometry(r0,r1,16),bowRip)
+    m.rotation.x=-Math.PI/2;m.position.copy(V(rx,ringY(rx,rz),rz));m.name='bowRipple';wg.add(m)
+  }
+ }
+ // front mass spilling over the pontoon & quay edge, curled on the water
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
  for(let i=0;i<24;i++){
    const r=mouth(.4+rnd(i+9)*2.8,i*2.4)
@@ -411,13 +502,13 @@ function water(){
    const r=P.W([-13.3,-1+rnd(i)*1.2,(rnd(i+4)-.5)*3.2])
    limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*1.1,L:7+rnd(i+6)*6,th0:.2,th1:.7,curl:2,wob:.4,ph:i,rad:.3,g,lay:true,planCurl:(i%2?1:-1)*5,n:28}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,i%2?'#f0c0ee':K.pink3,1.3))
  }
- // two gangway tentacles from the port hatches to the east quay (x -116..-114, per the basin seat), with brass rails
- for(const [k,[lx,qx,qz]] of [[7,-115.2,87.4],[0.5,-114.8,95]].entries()){
-   const zs=surf(lx,-.9).z,hp=P.W([lx,-.9,zs+.2]),h2=P.W([lx,-.9,zs+1.2]),tgt=[qx,.2,qz]
+ // two gangway tentacles from the port hatches to clear slots on the east quay (avoiding piles at 84.5/87.5/96.5/99.5 & bollards at 89/95/101)
+ for(const [k,[lx,qx,qz]] of [[7,-114.6,86.2],[-1.5,-114.6,98.0]].entries()){
+   const zs=surf(lx,-.9).z,hp=P.W([lx,-.9,zs+.2]),h2=P.W([lx,-.9,zs+1.2]),tgt=[qx,.22,qz]
    P.put('post',[lx,-.9,zs],[1.35,.5,1.35],K.brassD,[Math.PI/2,0,0])
    P.put('post',[lx,-.9,zs+.15],[1.05,.5,1.05],K.dark,[Math.PI/2,0,0])
-   const mid=[(h2[0]+tgt[0])/2,.95-.25*k,(h2[1]*0+h2[2]+tgt[2])/2]
-   const pts=[hp,h2,[h2[0]+1.8,h2[1]+.1,h2[2]-.3*(k?-1:1)],mid,[tgt[0]-1.6,.55,tgt[2]+.1],tgt,[tgt[0]+1.6,.12,tgt[2]-.1]]
+   const mid=[(h2[0]+tgt[0])/2,1.08-.12*k,(h2[2]+tgt[2])/2]
+   const pts=[hp,h2,[h2[0]+1.8,h2[1]-.05,h2[2]-.2*(k?-1:1)],mid,[tgt[0]-1.6,.56,tgt[2]+.1],tgt,[tgt[0]+1.4,.12,tgt[2]-.08]]
    addTube(P.M,pts,s=>.95*(1-.35*s),ramp(K.pink3,K.pink,1),{flat:.5,seg:10})
    for(const off of [-.9,.9]){
      const r=pts.map(p=>[p[0],p[1]+1.05,p[2]+off*.9])
@@ -425,9 +516,9 @@ function water(){
      for(const i of [1,2,3,5]){ctx.beam([pts[i][0],pts[i][1]+.4,pts[i][2]+off*.9],r[i],.07,K.brassD)}
    }
  }
- // pallets waiting on the quay beside the hull's reach
- crate([wx-5.5,.9,77.4],.25,[3,2,2.1],'#e08a3e');crate([wx+1,.9,77.8],-.1,[2.8,2,2.2],'#3d8f9e')
- crate([wx+1,2.95,77.8],.2,[2.4,1.9,1.9],'#8a5aa8')
+ // pallets waiting on the south quay beside the hull's reach (seated flush at y 0.01, clear of basin.mjs tugger, planters and bollards)
+ crate([-124.8,1.43,78.2],.15,[2.6,2,2],'#e08a3e');crate([-121.6,1.43,77.6],-.08,[2.4,2,2],'#3d8f9e')
+ crate([-121.6,3.86,77.6],.14,[2.1,1.8,1.8],'#8a5aa8')
  flush(P)
  const n=ctx.group('nightTanglefin')
  const spr=new T.SpriteMaterial({map:glowTex(),blending:T.AdditiveBlending,transparent:true,depthWrite:false})

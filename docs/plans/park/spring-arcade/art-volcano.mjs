@@ -48,7 +48,7 @@ function orient(ax,ay){
 }
 
 export default function build(){
- const {put,group,sign}=ctx
+ const {put,beam,group,sign}=ctx
  group('volcano2')
  const pick=(a,i)=>a[Math.floor(rnd(i)*a.length)%a.length]
  // stone: dimensions are full widths; sits on the floor (or on y0 above it).
@@ -60,59 +60,295 @@ export default function build(){
  const SC=1.22
  const loc=(u,w)=>[CX+SC*(u*cos(TH)+w*sin(TH)),CZ+SC*(u*sin(TH)-w*cos(TH))]   // u right of the front face, w out of it
  const BY=.5
- const cube=(u,y,w,sw,sh,sd,c,lit=false,ryo=0)=>{const [x,z]=loc(u,w);put('box',x,FY+BY+(y-BY)*SC,z,sw*SC,sh*SC,sd*SC,c,0,TH+ryo,0,lit)}
+ const Q_TH=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),TH)
+ const qLoc=(rx=0,ry=0,rz=0)=>Q_TH.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)))
+ const pt3=(u,v,w)=>{const [x,z]=loc(u,w);return [x,FY+BY+v*SC,z]}
+ const vBox=(u,v,w,sw,sh,sd,c,lit=false,rx=0,ry=0,rz=0)=>{const [x,y,z]=pt3(u,v,w);put('box',x,y,z,sw*SC,sh*SC,sd*SC,c,rx||ry||rz?qLoc(rx,ry,rz):Q_TH,0,0,lit)}
+ const vPut=(kind,u,v,w,sw,sh,sd,c,lit=false,rx=0,ry=0,rz=0)=>{const [x,y,z]=pt3(u,v,w);put(kind,x,y,z,sw*SC,sh*SC,sd*SC,c,rx||ry||rz?qLoc(rx,ry,rz):Q_TH,0,0,lit)}
  // Outcrop pedestal: a ring of broken basalt with glowing seams between the blocks.
  for(let i=0;i<9;i++){
   const a=i/9*tau+.3,r=.62+.12*rnd(i+3),px=CX+cos(a)*r,pz=CZ+sin(a)*r
   stone(px,pz,.62+.2*rnd(i),.36+.2*rnd(i+9),.6+.15*rnd(i+5),pick(ROCK,i),a)
-  put('box',CX+cos(a+.35)*(r+.1),FY+.04,CZ+sin(a+.35)*(r+.1),.55,.03,.045,SEAM,0,-(a+.35)+Math.PI/2,0,true)
+  put('box',CX+cos(a+.35)*(r+.1),FY+.04,CZ+sin(a+.35)*(r+.1),.58,.034,.065,i%2?'#ff7a00':'#ff5500',0,-(a+.35)+Math.PI/2,0,true)
  }
  put('post',CX,FY+.26,CZ,.82,.5,.82,'#241e2a')
- put('post',CX,FY+.2,CZ,.5,.4,.5,HOT,0,0,0,true)                  // a hot core under the block, only seen through the seams
- const i3=v=>v>0?LAVA:HOT
- // Cube body (reference #329: a lumpy basalt chest 1.3 : 1.0 : 1.1) with a lava window in the top.
+ put('post',CX,FY+.2,CZ,.5,.4,.5,'#ffbb22',0,0,0,true)              // a hot core under the block, only seen through the seams
 
- cube(0,BY+.5,0,1.28,1.0,1.08,'#2d2833')
- for(const sx of [-1,1])for(const sw of [-1,1])for(const sy of [0,1]){          // eight corner lumps
-  const [x,z]=loc(sx*.62,sw*.52);stone(x,z,(.34+.06*rnd(sx*3+sw+sy*7))*SC,.3*SC,.34*SC,pick(ROCK,sx+sw*2+sy*5),sx+sw,BY+(sy?.98:.18)*SC-.15)
+ // Unmarked Lava Vault (N53, exact 1.55 x 1.20 x 1.30 m footprint; strictly zero lettering, numerals or signage).
+ const OBS='#1c1a20', OBS2='#25222a', OBS3='#302c36', PIT='#110f14'
+ const MET0='#2c2b35', MET1='#434452', MET2='#5e6072', MET3='#7c7f94', BRASS='#b89652', BRASS2='#e0bc72'
+ const MAGMA='#ff5500', MAGMA_HI='#ff7a00', MAGMA_HOT='#ffbb22', MAGMA_GLOW='#ffe066', MAGMA_CORE='#fff08a'
+ const BOUNCE='#b84800', BOUNCE_HI='#ff6e14'
+
+ // Local vault group matching vBox/vPut coordinates for metallic PBR drums/latch and additive molten crown effects.
+ const vaultGrp=new T.Group()
+ vaultGrp.position.copy(V(CX,FY+BY,CZ));vaultGrp.quaternion.copy(Q_TH);vaultGrp.scale.setScalar(SC)
+ add('volcano2',vaultGrp)
+ const mSteel0=new T.MeshStandardMaterial({color:'#343642',emissive:'#140b08',emissiveIntensity:.16,roughness:.44,metalness:.55})
+ const mSteel1=new T.MeshStandardMaterial({color:'#525566',emissive:'#1d0f0a',emissiveIntensity:.20,roughness:.38,metalness:.58})
+ const mSteel2=new T.MeshStandardMaterial({color:'#707488',emissive:'#26140c',emissiveIntensity:.24,roughness:.32,metalness:.60})
+ const mSteel3=new T.MeshStandardMaterial({color:'#9297af',emissive:'#30190f',emissiveIntensity:.28,roughness:.28,metalness:.62})
+ const mPit=new T.MeshStandardMaterial({color:'#121016',roughness:.78,metalness:.12})
+ const gBox=(u,v,w,sw,sh,sd,m,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(new T.BoxGeometry(sw,sh,sd),m);o.position.set(u,v,w);if(rx||ry||rz)o.rotation.set(rx,ry,rz);vaultGrp.add(o);return o}
+ const gCyl=(u,v,w,r,h,m,rx=0,ry=0,rz=0,seg=18)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,seg),m);o.position.set(u,v,w);if(rx||ry||rz)o.rotation.set(rx,ry,rz);vaultGrp.add(o);return o}
+ const gTor=(u,v,w,r,tr,m,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(new T.TorusGeometry(r,tr,8,28),m);o.position.set(u,v,w);if(rx||ry||rz)o.rotation.set(rx,ry,rz);vaultGrp.add(o);return o}
+
+ // Inner sealed obsidian core so no daylight leaks through the recessed bays.
+ vBox(0,.48,-.02,1.0,.78,.84,PIT)
+
+ // Rounded heavy pitted-basalt perimeter rails (front, back, sides) framing deep recessed panels.
+ for(const sw of [-1,1]){
+  vBox(0,.90,sw*.45,.94,.16,.17,OBS2)                             // top front/back basalt brow
+  vBox(0,.96,sw*.41,.90,.06,.14,OBS3)                             // upper brow bevel
+  vBox(0,.945,sw*.485,.88,.08,.08,OBS,false,sw*Math.PI/4)         // rounded top brow chamfer
+  vBox(0,.075,sw*.45,.94,.15,.17,OBS)                             // bottom front/back sill
+  vBox(0,.035,sw*.48,.88,.07,.07,OBS,false,-sw*Math.PI/4)         // lower sill chamfer
  }
- for(const sx of [-1,1]){const [x,z]=loc(sx*.64,0);stone(x,z,.26*SC,.9*SC,.3*SC,'#2f2935',0,BY+.04);stone(x,z,.3*SC,.12*SC,.9*SC,'#3b3341',0,BY+.9*SC)}
- for(const sw of [-1,1]){const [x,z]=loc(0,sw*.55);stone(x,z,1.1*SC,.14*SC,.3*SC,'#352d3c',TH,BY+.88*SC)}
- for(let i=0;i<8;i++){const [x,z]=loc((rnd(i)-.5)*1.1,.54+.02);put('post',x,FY+BY+(.2+rnd(i+4)*.6)*SC,z,.035,.012,.035,'#1c1722',Math.PI/2,TH)}   // pits
- // Top: dark rim round a glowing window with a crystal.
- for(const [u,w,sw,sd] of [[0,.46,1.0,.16],[0,-.46,1.0,.16],[.52,0,.16,.76],[-.52,0,.16,.76]])cube(u,BY+1.03,w,sw,.07,sd,'#3b3341')
- cube(0,BY+1.015,0,.9,.03,.72,LAVA,true)
- cube(0,BY+1.035,0,.62,.03,.46,HOT,true)
- {const [x,z]=loc(0,0);put('stone',x,FY+BY+1.25*SC,z,.2,.24,.17,CORE,.3,.7,.2,true);put('stone',x+.16,FY+BY+1.15*SC,z-.04,.1,.14,.1,'#ffd25a',0,1,.4,true)}
- for(let i=0;i<10;i++){const [x,z]=loc((rnd(i+20)-.5)*.8,(rnd(i+30)-.5)*.6);put('seed',x+(rnd(i+9)-.5)*.3,FY+BY+1.5+i*.3,z,.032,.032,.032,i%3?HOT:CORE,0,0,0,true)}   // rising sparks
- // Front: a hatch plate with two drum reels (no lettering), glowing lamps and hinge posts.
- cube(0,BY+.32,.545,.84,.46,.05,'#4a4350')
- cube(0,BY+.32,.57,.78,.4,.02,'#38313e')
- for(const sx of [-1,1])cube(sx*.4,BY+.32,.58,.05,.46,.06,HOT,true)
- for(const sx of [-.17,.17]){
-  const [x,z]=loc(sx,.6);put('post',x,FY+BY+.3*SC,z,.16*SC,.16*SC,.16*SC,'#1d1a22',0,TH,Math.PI/2)
-  cube(sx*.85,BY+.3,.68,.1,.13,.02,sx<0?SEAM:CORE,true)                                    // lit glyph bars on the reels
-  cube(sx*.85,BY+.45,.64,.16,.02,.02,HOT,true)
- }
- for(const sx of [-1,1]){const [x,z]=loc(sx*.36,.64);put('seed',x,FY+BY+.15*SC,z,.06,.06,.06,LAVA,0,0,0,true)}   // lamps
- cube(0,BY+.58,.6,.84,.04,.03,HOT,true);cube(0,BY+.06,.6,.84,.03,.03,HOT,true)            // amber bands
- for(const [u,y] of [[-.66,BY+.28],[-.66,BY+.72]]){const [x,z]=loc(u,.5);put('post',x,FY+BY+(y-BY)*SC,z,.04,.16*SC,.04,'#1d1a22')}   // hinge knuckles
- // Front seams above and below the hatch plate.
- for(const [u,y,sw,sh] of [[-.45,.64,.04,.2],[-.37,.74,.18,.04],[-.28,.8,.04,.16],[.15,.62,.04,.26],[.25,.76,.2,.04],[.35,.8,.04,.16],[.45,.66,.14,.04],[.0,.07,.04,.2]])cube(u,BY+y,.55,sw,sh,.03,u>0?LAVA:HOT,true)
- // Glowing seams in the basalt: stepped cracks down both flanks and across the back.
  for(const sx of [-1,1]){
-  const zz=[[.0,.62,.04,.3],[.12,.5,.2,.04],[.22,.38,.04,.24],[.12,.24,.18,.04],[.0,.18,.04,.22]]
-  for(const [w0,y0,sw,sh] of zz)cube(sx*.655,y0+BY,(w0-.1)*sx*.9,.03,sh+.001,sw+.001,i3(sx),true)
-  for(const [w0,y0,sw,sh] of [[-.25,.55,.04,.26],[-.15,.42,.2,.04],[-.05,.3,.04,.22]])cube(sx*.655,y0+BY,w0+.3*sx,.03,sh,sw,HOT,true)
+  vBox(sx*.55,.90,0,.17,.16,.76,OBS2)                             // top side basalt rim
+  vBox(sx*.51,.96,0,.14,.06,.74,OBS3)                             // top side rim bevel
+  vBox(sx*.585,.945,0,.08,.08,.72,OBS,false,0,0,-sx*Math.PI/4)    // rounded top-side chamfer
+  vBox(sx*.55,.075,0,.17,.15,.76,OBS)                             // bottom side sill
+  vBox(sx*.58,.035,0,.07,.07,.72,OBS,false,0,0,sx*Math.PI/4)      // lower side chamfer
+  for(const sw of [-1,1]){
+   vBox(sx*.55,.49,sw*.45,.17,.68,.17,OBS2)                       // vertical basalt corner pillars
+   vBox(sx*.568,.49,sw*.468,.135,.64,.075,OBS,false,0,sx*sw*Math.PI/4)  // 45° beveled corner spine
+   for(const v of [.28,.69])vBox(sx*.572,v,sw*.472,.15,.11,.085,OBS3,false,0,sx*sw*Math.PI/4)   // stepped corner armor ribs
+  }
  }
- for(const [u,y,sw,sh] of [[-.3,.35,.04,.4],[-.2,.55,.2,.04],[-.1,.7,.04,.2],[.25,.3,.04,.3],[.35,.45,.2,.04]])cube(u,BY+y,-.555,sw,sh,.03,i3(u>0?1:-1),true)
+ // Eight rounded stepped beveled corner armor bumpers + organic volcanic rock facets & pores.
+ for(const sx of [-1,1])for(const sw of [-1,1])for(const sy of [0,1]){
+  const vc=sy?.875:.105
+  vBox(sx*.545,vc,sw*.445,.185,.185,.185,OBS2)
+  vBox(sx*.56,sy?.86:.12,sw*.46,.175,.19,.11,OBS,false,0,sx*sw*Math.PI/4)
+  vPut('round',sx*.535,vc,sw*.435,.115,.108,.115,sy?OBS2:OBS,false,sx*.3,sw*.5,sy*.4)
+ }
+ for(let i=0;i<16;i++){                                           // low-relief volcanic obsidian roughness on outer basalt rails & pillars
+  const side=i%4, t=(rnd(i+61)-.5)*.82, top=i<8
+  if(side===0)vPut('stone',t,top?.935:.065,.518,.075,.055,.028,OBS2,false,rnd(i),rnd(i+2),rnd(i+4))
+  else if(side===1)vPut('stone',t,top?.935:.065,-.518,.075,.055,.028,OBS,false,rnd(i),rnd(i+2),rnd(i+4))
+  else if(side===2)vPut('stone',(top?-1:1)*.615,i%8<4?.935:.065,t*.78,.028,.055,.075,OBS2,false,rnd(i),rnd(i+2),rnd(i+4))
+  else vPut('stone',(top?-1:1)*.595,.22+rnd(i+67)*.54,(i%8<4?-1:1)*.485,.042,.075,.042,OBS2,false,rnd(i),rnd(i+2),rnd(i+4))
+ }
+ for(let i=0;i<28;i++){                                           // dark volcanic basalt pits across brows and corner pillars
+  const m=i%4, p=.015+.016*rnd(i+71), sgn=i%8<4?-1:1
+  if(m===0)vPut('post',(rnd(i+1)-.5)*1.05,sgn<0?.88+rnd(i+2)*.09:.06+rnd(i+2)*.07,.536,p,.012,p,PIT,false,Math.PI/2)
+  else if(m===1)vPut('post',sgn*(.54+rnd(i+3)*.07),.16+rnd(i+4)*.68,.536,p,.012,p,PIT,false,Math.PI/2)
+  else if(m===2)vPut('post',sgn*.636,.16+rnd(i+5)*.68,(i%16<8?-1:1)*(.41+rnd(i+6)*.07),p,.012,p,PIT,false,0,0,Math.PI/2)
+  else vPut('post',(rnd(i+7)-.5)*1.05,.988,sgn*(.41+rnd(i+8)*.08),p,.012,p,PIT)
+ }
+
+ // Vertical recessed dark metallic side panels (left & right flanks) and recessed rear armor plate.
+ for(const sx of [-1,1]){
+  vBox(sx*.495,.485,0,.03,.66,.70,PIT)                            // deep side recess
+  for(const v of [.775,.195])vBox(sx*.515,v,0,.035,.052,.50,MET2) // top/bottom frame rails
+  for(const w of [-.305,.305])vBox(sx*.515,.485,w,.035,.48,.052,MET2)  // front/rear frame rails
+  for(const sw of [-1,1])for(const sy of [-1,1]){
+   vBox(sx*.515,.485+sy*.262,sw*.278,.036,.048,.092,MET2,false,sw*sy*Math.PI/4)  // octagonal corner chamfers
+   vPut('post',sx*.535,.485+sy*.252,sw*.266,.016,.012,.016,MET3,false,0,0,Math.PI/2)
+  }
+  vBox(sx*.52,.485,0,.032,.48,.46,MET1)                           // central recessed side armor plate
+  for(const w of [-.14,.14])vBox(sx*.534,.485,w,.016,.38,.032,MET2)
+  vBox(sx*.534,.485,0,.01,.36,.038,MET0)
+  vBox(sx*.508,.814,0,.024,.024,.54,MAGMA_HI,true)                // warm magma glow inside recessed side panel gap
+  vBox(sx*.508,.156,0,.024,.020,.48,MAGMA,true)
+  for(const sw of [-1,1])vBox(sx*.508,.485,sw*.345,.020,.54,.018,BOUNCE,true)
+ }
+ vBox(0,.485,-.44,.82,.64,.04,PIT)                                // rear recessed armored hatch plate (unmarked)
+ vBox(0,.485,-.462,.72,.54,.032,MET1)
+ for(const v of [.755,.215])vBox(0,v,-.472,.68,.045,.032,MET2)
+ for(const u of [-.34,.34])vBox(u,.485,-.472,.045,.50,.032,MET2)
+ for(const u of [-.16,.16])vBox(u,.485,-.478,.035,.42,.02,MET2)
+ vBox(0,.795,-.458,.68,.020,.018,BOUNCE_HI,true)                  // warm inner back-glow along rear recess top/bottom
+ vBox(0,.175,-.458,.68,.018,.018,BOUNCE,true)
+
+ // Front face: deep recessed dark metallic mechanical hatch (STRICTLY unmarked — zero letters, digits or glyphs).
+ vBox(0,.49,.42,.86,.68,.04,PIT)                                  // deep recessed dark hatch cavity
+ vBox(0,.49,.445,.78,.60,.03,MET0)                                // recessed metallic backing plate
+ // Subtle warm emissive bounce strips tucked inside the recessed hatch bezel perimeter.
+ vBox(0,.828,.460,.74,.018,.020,BOUNCE_HI,true)
+ vBox(0,.154,.460,.74,.016,.020,BOUNCE,true)
+ vBox(-.440,.635,.458,.015,.28,.018,BOUNCE,true)
+ vBox(.440,.635,.458,.015,.38,.018,BOUNCE_HI,true)
+ // Bolted octagonal perimeter hatch frame.
+ for(const v of [.795,.185]){
+  vBox(0,v,.47,.64,.055,.045,MET2)
+  vBox(0,v,.492,.62,.022,.014,MET3)
+ }
+ for(const u of [-.405,.405]){
+  vBox(u,.49,.47,.055,.45,.045,MET2)
+  vBox(u,.49,.492,.022,.43,.014,MET3)
+ }
+ for(const sx of [-1,1])for(const sy of [-1,1]){                  // 45° chamfered corner frame bridges + hex socket bolts
+  vBox(sx*.362,.49+sy*.265,.47,.12,.055,.045,MET2,false,0,0,-sx*sy*Math.PI/4)
+  vBox(sx*.355,.49+sy*.258,.466,.09,.09,.036,MET1)
+  vPut('post',sx*.358,.49+sy*.262,.496,.022,.016,.022,MET3,false,Math.PI/2)
+  vPut('post',sx*.358,.49+sy*.262,.505,.011,.006,.011,PIT,false,Math.PI/2)
+ }
+ for(const u of [-.22,.22])for(const v of [.795,.185])vPut('post',u,v,.496,.011,.01,.011,MET3,false,Math.PI/2)
+ // Horizontal stepped divider bar separating upper latch clamp from lower drum recess.
+ vBox(0,.465,.474,.74,.042,.04,MET2)
+ vBox(0,.465,.496,.48,.024,.016,MET3)
+ for(const u of [-.18,.18])vPut('post',u,.465,.505,.01,.008,.01,MET0,false,Math.PI/2)
+
+ // Left vertical spring-coil hinge (upper/lower knuckles + central steel pin + exposed vertical brass spring coil).
+ vBox(-.455,.465,.462,.085,.39,.04,PIT)
+ for(const vc of [.605,.325]){                                    // upper and lower hinge knuckle assemblies
+  vBox(-.492,vc,.474,.055,.135,.068,MET1)
+  vBox(-.415,vc,.494,.052,.11,.034,MET2)
+  for(const dv of [-.036,.036]){
+   vBox(-.455,vc+dv,.492,.088,.042,.072,MET2)
+   vPut('post',-.455,vc+dv,.514,.026,.084,.026,MET3,false,0,0,Math.PI/2)
+  }
+ }
+ vPut('post',-.455,.465,.51,.014,.35,.014,MET0)                   // central vertical hinge pin
+ for(const v of [.535,.395])vPut('post',-.455,v,.51,.028,.024,.028,BRASS)
+ for(let i=0;i<8;i++)vPut('band',-.455,.415+i*.0143,.51,.029,.029,.16,i%2?BRASS2:BRASS,false,Math.PI/2,0,.08)
+
+ // Right-edge mechanical catch clasp bridging hatch edge to basalt pillar.
+ vBox(.462,.465,.485,.082,.145,.058,MET1)
+ for(const u of [.448,.482])vBox(u,.465,.508,.022,.12,.044,MET2)
+ vBox(.465,.465,.52,.054,.028,.03,MET3)
+
+ // Upper hatch zone: sculptural abstract metallic steel X-clamp, circular lock ring & side lock shields (zero text/numerals).
+ for(let k=0;k<12;k++){                                           // segmented machined circular lock ring
+  const a=k/12*tau
+  gBox(cos(a)*.12,.635+sin(a)*.12,.476,.032,.072,.028,k%2?mSteel2:mSteel1,0,0,a)
+ }
+ gTor(0,.635,.49,.122,.010,mSteel3)
+ gTor(0,.635,.484,.074,.008,mSteel1)
+ for(const s of [-1,1]){                                          // crossed diagonal X-clamp straps & clevis tips
+  const rz=s*Math.PI/4
+  gBox(0,.635,.494,.064,.305,.032,mSteel2,0,0,rz)
+  for(const e of [-1,1])gBox(e*.024*.707,.635+e*s*.024*.707,.508,.012,.29,.016,mSteel3,0,0,rz)
+  for(const sy of [-1,1]){
+   const tu=-s*sy*.132*.707, tv=.635+sy*.132*.707
+   gBox(tu,tv,.506,.078,.044,.036,mSteel3,0,0,rz)
+   gCyl(tu,tv,.525,.011,.008,mPit,Math.PI/2,0,0,10)
+  }
+ }
+ gCyl(0,.635,.504,.054,.034,mSteel2,Math.PI/2,0,0,16)             // central X-clamp hub boss
+ gCyl(0,.635,.52,.03,.014,mSteel3,Math.PI/2,0,0,14)
+ gCyl(0,.635,.528,.014,.006,mPit,Math.PI/2,0,0,10)
+ for(const sx of [-1,1]){                                         // symmetrical side sliding lock bars & armor shields
+  gBox(sx*.175,.635,.484,.18,.042,.032,mSteel2)
+  gBox(sx*.175,.635,.50,.155,.016,.016,mSteel3)
+  gBox(sx*.285,.635,.478,.14,.205,.034,mSteel2)
+  gBox(sx*.285,.635,.494,.094,.145,.014,mSteel0)
+  gBox(sx*.295,.635,.502,.054,.084,.026,mSteel3)
+  gBox(sx*.295,.635,.515,.042,.016,.01,mSteel0)
+  for(const sy of [-1,1])gCyl(sx*.285,.635+sy*.082,.496,.01,.008,mSteel3,Math.PI/2,0,0,10)
+ }
+
+ // Lower hatch recess: two heavy unmarked metallic knurled turning drums on a horizontal axle + warm inner bay bounce strips.
+ vBox(0,.325,.428,.72,.215,.082,PIT)                              // deep lower drum recess cavity
+ vBox(0,.325,.446,.66,.085,.010,BOUNCE,true)                      // subtle warm emissive back-glow behind the drums
+ vBox(0,.325,.451,.58,.024,.008,BOUNCE_HI,true)
+ vBox(0,.432,.456,.64,.014,.016,BOUNCE_HI,true)                   // subtle warm bounce along top/bottom/side drum bay lips
+ vBox(0,.232,.456,.64,.014,.016,BOUNCE,true)
+ for(const sx of [-1,1])vBox(sx*.352,.325,.455,.014,.17,.016,BOUNCE,true)
+ gBox(0,.22,.462,.68,.024,.065,mSteel1)                           // lower recess sill
+ gCyl(0,.325,.482,.028,.62,mSteel0,0,0,Math.PI/2,14)              // continuous horizontal axle
+ gCyl(0,.325,.482,.082,.026,mPit,0,0,Math.PI/2,16)                // narrow center gap between drums
+ for(const sx of [-1,1]){
+  gBox(sx*.295,.325,.472,.112,.122,.044,mSteel2)                  // left/right bearing housing brackets
+  gCyl(sx*.305,.325,.494,.042,.03,mSteel3,Math.PI/2,0,0,14)
+  gCyl(sx*.305,.325,.508,.022,.012,mSteel1,Math.PI/2,0,0,12)
+  gCyl(sx*.305,.325,.515,.01,.006,mPit,Math.PI/2,0,0,10)
+  // Heavy unmarked metallic steel drum barrel + center shoulder + outer knurled grip collar.
+  gCyl(sx*.108,.325,.482,.092,.174,mSteel1,0,0,Math.PI/2,20)
+  gCyl(sx*.022,.325,.482,.096,.016,mSteel2,0,0,Math.PI/2,20)
+  gCyl(sx*.186,.325,.482,.097,.014,mSteel3,0,0,Math.PI/2,20)
+  gCyl(sx*.212,.325,.482,.102,.044,mSteel2,0,0,Math.PI/2,20)
+  gCyl(sx*.236,.325,.482,.088,.008,mSteel0,0,0,Math.PI/2,18)
+  for(let k=0;k<24;k++){                                          // 3D radial knurl grip ridges around each outer collar
+   const a=k/24*tau
+   gBox(sx*.212,.325+cos(a)*.103,.482+sin(a)*.103,.041,.011,.008,k%2?mSteel3:mSteel2,a)
+  }
+ }
+
+ // Bright unlit self-illuminated magma seams (~1.8x wider outer #ff5500 glow + outward-offset #ffe066/#fff08a incandescent core)
+ // wrapping proudly across all four faces, corner bevel cracks, hatch fissures and right into the molten top well.
+ const outN=(u,v,w)=>{
+  let nx=Math.abs(u)>.52?Math.sign(u):0, ny=v>.93?1:0, nz=Math.abs(w)>.43?Math.sign(w):0
+  if(!nx&&!ny&&!nz){nx=u;ny=v-.5;nz=w}
+  const l=Math.hypot(nx,ny,nz)||1
+  return [nx/l,ny/l,nz/l]
+ }
+ const vein=(pts,r0=.021,r1=.013,core=MAGMA_CORE,glow=MAGMA)=>{
+  for(let i=0;i<pts.length-1;i++){
+   const p0=pts[i], p1=pts[i+1], a=pt3(...p0), b=pt3(...p1)
+   if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<1e-4)continue
+   const t=(i+.5)/(pts.length-1), r=r0+(r1-r0)*t, off=r*.60
+   const n0=outN(...p0), n1=outN(...p1)
+   const ca=pt3(p0[0]+n0[0]*off,p0[1]+n0[1]*off,p0[2]+n0[2]*off)
+   const cb=pt3(p1[0]+n1[0]*off,p1[1]+n1[1]*off,p1[2]+n1[2]*off)
+   beam(a,b,r,glow,true)
+   beam(ca,cb,r*.50,core,true)
+   if(i>0)vPut('seed',p0[0]+n0[0]*off,p0[1]+n0[1]*off,p0[2]+n0[2]*off,r*.50,r*.50,r*.50,core,true)
+  }
+ }
+ // Front brow, branching upper fissures, right/left hatch cracks & lower sill cracks climbing into the top well.
+ vein([[.18,.975,.34],[.23,.996,.44],[.26,.96,.536],[.22,.89,.544],[.20,.825,.536]],.022,.015)
+ vein([[.22,.89,.544],[.06,.918,.544],[-.12,.885,.544],[-.24,.955,.536],[-.22,.995,.44],[-.18,.975,.34]],.018,.014,MAGMA_GLOW,MAGMA_HI)
+ vein([[.42,.60,.506],[.49,.62,.544],[.57,.65,.536],[.63,.64,.49],[.644,.62,.42]],.020,.014)
+ vein([[-.45,.38,.520],[-.51,.47,.542],[-.50,.62,.544],[-.53,.75,.542],[-.54,.88,.532],[-.48,.988,.45],[-.36,.975,.32]],.021,.014)
+ vein([[.14,.01,.525],[.17,.07,.544],[.13,.13,.544],[.16,.18,.520]],.020,.013)
+ vein([[-.26,.01,.525],[-.22,.08,.544],[-.25,.15,.540],[-.21,.18,.515]],.018,.012,MAGMA_GLOW,MAGMA_HI)
+ vein([[.42,.31,.516],[.50,.27,.544],[.58,.22,.530],[.644,.20,.44]],.018,.013,MAGMA_GLOW,MAGMA)
+ // Left flank, right flank & rear basalt pillar & brow veins climbing into the top molten well.
+ vein([[-.644,.04,.40],[-.646,.18,.44],[-.644,.38,.40],[-.646,.56,.44],[-.644,.78,.42],[-.61,.92,.36],[-.51,.992,.28],[-.38,.975,.22]],.021,.014)
+ vein([[-.644,.88,.32],[-.646,.91,.04],[-.644,.86,-.28]],.017,.013,MAGMA_GLOW,MAGMA_HI)
+ vein([[-.644,.08,-.40],[-.646,.30,-.44],[-.644,.54,-.40],[-.644,.78,-.43],[-.56,.985,-.34],[-.40,.975,-.22]],.019,.013,MAGMA_GLOW,MAGMA)
+ vein([[.644,.05,.40],[.646,.22,.43],[.644,.44,.44],[.646,.62,.42],[.625,.84,.40],[.54,.992,.31],[.40,.975,.22]],.022,.015)
+ vein([[.644,.86,.34],[.646,.90,.10],[.646,.87,-.14],[.644,.89,-.34]],.018,.014,MAGMA_GLOW,MAGMA_HI)
+ vein([[.644,.08,.18],[.646,.11,-.05],[.644,.07,-.26]],.016,.012,MAGMA_GLOW,MAGMA)
+ vein([[.644,.10,-.40],[.646,.34,-.44],[.644,.58,-.41],[.61,.86,-.36],[.48,.992,-.26],[.38,.975,-.20]],.020,.013,MAGMA_GLOW,MAGMA)
+ vein([[-.48,.04,-.532],[-.52,.24,-.544],[-.48,.48,-.544],[-.53,.72,-.544],[-.47,.92,-.525],[-.38,.992,-.38],[-.30,.975,-.28]],.020,.014)
+ vein([[.50,.08,-.536],[.47,.34,-.544],[.53,.58,-.544],[.48,.84,-.540],[.38,.992,-.38],[.30,.975,-.28]],.019,.013,MAGMA_GLOW,MAGMA)
+ vein([[-.24,.90,-.544],[.02,.87,-.544],[.24,.92,-.542],[.22,.992,-.40],[.18,.975,-.30]],.018,.013,MAGMA_GLOW,MAGMA_HI)
+ vein([[.12,.01,-.525],[.15,.08,-.544],[.11,.14,-.540]],.018,.012,MAGMA_GLOW,MAGMA)
+
+ // Top face: blazing glowing molten crystal well + raised glowing lava meniscus dome + rising flame wisps/embers + warm additive rim-spill halo.
+ for(const [u,w,sw,sd] of [[0,.37,.84,.08],[0,-.37,.84,.08],[.44,0,.08,.68],[-.44,0,.08,.68]])vBox(u,.955,w,sw,.075,sd,OBS)
+ for(const sx of [-1,1])for(const sw of [-1,1])vBox(sx*.39,.955,sw*.32,.14,.075,.07,OBS,false,0,sx*sw*Math.PI/4)
+ vBox(0,.938,0,.84,.036,.68,MAGMA,true)
+ vBox(0,.958,0,.76,.034,.60,MAGMA_HI,true)
+ vBox(0,.974,0,.62,.030,.46,MAGMA_HOT,true)
+ vBox(0,.988,0,.42,.026,.30,MAGMA_CORE,true)
+ // Raised glowing lava meniscus dome & faceted incandescent crystal peaks proud of the basalt collar (visible from eye level across the room).
+ {
+  const domeO=new T.Mesh(new T.SphereGeometry(1,22,12,0,tau,0,Math.PI/2),new T.MeshBasicMaterial({color:'#ff6a00'}))
+  domeO.position.set(0,.975,0);domeO.scale.set(.39,.14,.31);vaultGrp.add(domeO)
+  const domeI=new T.Mesh(new T.SphereGeometry(1,20,12,0,tau,0,Math.PI/2),new T.MeshBasicMaterial({color:'#ffbb22'}))
+  domeI.position.set(0,.992,0);domeI.scale.set(.29,.13,.22);vaultGrp.add(domeI)
+  // Subtle warm additive magma rim glow spilling slightly over the top collar + crown halo.
+  const rimSpill=new T.Mesh(new T.CylinderGeometry(.48,.55,.088,24,1,true),new T.MeshBasicMaterial({color:'#ff6e14',transparent:true,opacity:.34,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+  rimSpill.position.set(0,1.015,0);rimSpill.scale.set(1,1,.82);vaultGrp.add(rimSpill)
+  const rimCap=new T.Mesh(new T.CylinderGeometry(.46,.52,.042,24),new T.MeshBasicMaterial({color:'#ff8c1a',transparent:true,opacity:.26,depthWrite:false,blending:T.AdditiveBlending}))
+  rimCap.position.set(0,1.008,0);rimCap.scale.set(1,1,.80);vaultGrp.add(rimCap)
+  const crownGlow=new T.Mesh(new T.SphereGeometry(1,20,12,0,tau,0,Math.PI/2),new T.MeshBasicMaterial({color:'#ffaa22',transparent:true,opacity:.36,depthWrite:false,blending:T.AdditiveBlending}))
+  crownGlow.position.set(0,.995,0);crownGlow.scale.set(.44,.22,.35);vaultGrp.add(crownGlow)
+ }
+ vPut('stone',0,1.078,0,.175,.105,.138,MAGMA_CORE,true,.18,.55,.12)    // central incandescent meniscus peak
+ vPut('stone',.16,1.045,-.06,.105,.068,.085,MAGMA_GLOW,true,-.1,1.1,.25)
+ vPut('stone',-.15,1.042,.07,.098,.064,.082,MAGMA_HOT,true,.2,-.7,-.15)
+ // Warm rising flame tongues & bright unlit ember particles above the molten meniscus.
+ for(const [u,v,w,r,h,c,rx,rz] of [[0,1.16,0,.055,.22,MAGMA_CORE,.08,-.06],[.12,1.14,.05,.045,.19,MAGMA_HOT,-.12,.14],[-.13,1.15,-.04,.048,.20,MAGMA_HI,.15,-.10],[.05,1.12,-.12,.038,.16,MAGMA,-.10,-.16],[-.06,1.13,.11,.040,.17,MAGMA_GLOW,.14,.08]]){
+  vPut('spire',u,v,w,r,h,r,c,true,rx,0,rz)
+ }
+ for(let i=0;i<24;i++){
+  const r=.011+.012*rnd(i+81)
+  vPut('seed',(rnd(i+20)-.5)*.78,1.06+rnd(i+25)*.82,(rnd(i+30)-.5)*.62,r,r,r,i%3===0?MAGMA_CORE:i%3===1?'#ffaa22':MAGMA,true)
+ }
+
  // Cracks radiating from the pedestal to the path, and the heat plume above.
  for(let i=0;i<6;i++){
   const a=-.6+i*.62+.2*rnd(i),r0=.95,len=.7+.5*rnd(i+1)
-  put('box',CX+cos(a)*(r0+len/2),FY+.015,CZ+sin(a)*(r0+len/2),len,.02,.05+.03*rnd(i+2),i%2?HOT:SEAM,0,-a,0,true)
+  put('box',CX+cos(a)*(r0+len/2),FY+.016,CZ+sin(a)*(r0+len/2),len,.024,.072+.035*rnd(i+2),i%2?MAGMA_HOT:MAGMA,0,-a,0,true)
  }
  const [tx,tz]=loc(0,0)
- for(let i=0;i<3;i++)shimmer(tx,FY+BY+1.3*SC,tz,i*Math.PI/3+.3,.8,2.8,i*1.7)
+ for(let i=0;i<3;i++)shimmer(tx,FY+BY+1.08*SC,tz,i*Math.PI/3+.3,.74,2.2,i*1.7)
 
  // ================= WALKING PATH =================
  // A flush lava-rock walkway: dark crust border, a glowing crack layer, basalt column tops set over it with gaps.
@@ -281,9 +517,10 @@ export default function build(){
 
  // ================= NIGHT =================
  group('night2')
- pool(CX,CZ,2.6,'255,120,40');pool(CX+1.5,CZ-1.0,1.4,'255,170,60')
- light(CX,FY+BY+2.0,CZ,7,7)
- column(tx,FY+BY+1.3,tz,.4,.12,2.6,.12)
+ pool(CX,CZ,2.8,'255,120,40');pool(CX+1.5,CZ-1.0,1.6,'255,170,60')
+ light(CX,FY+BY+2.0,CZ,9.5,8.5,'#ff8830')
+ {const [fx,fz]=loc(0,1.35);light(fx,FY+BY+.75,fz,5.0,4.8,'#ff9a4a')}
+ column(tx,FY+BY+1.25,tz,.48,.18,2.8,.18,'#ff8e38')
  for(const [x,z] of [[22.9,32.9],[19.4,31.5],[17.1,28.8],[17.3,25.9]])pool(x,z,1.7,'255,110,40')
  light(22.6,FY+.7,32.8,3.5,5);light(17.1,FY+.9,28.5,4.5,6);light(17.4,FY+.9,25.6,3.5,4.5)
  for(const [x,z] of puffs)pool(x,z,.8,'255,150,90')

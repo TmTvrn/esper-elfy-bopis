@@ -13,8 +13,9 @@ import jellykeep from '../../../../art-source/shelf-atlas/display-lab/studies/ne
 import dame_clast from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_clast/dame_clast.glb?url&inline'
 
 import jelly_gardener from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jelly_gardener/jelly_gardener.glb?url&inline'
+import spout_tortoise from '../../../../art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb?url&inline'
 
-const models={jelly_gardener, mab_milktooth, seam_stalker, madam_lining, frill_gulper, apron_ghoul, maw_maiden, ribcage_brute, jellykeep, dame_clast}
+const models={jelly_gardener, spout_tortoise, mab_milktooth, seam_stalker, madam_lining, frill_gulper, apron_ghoul, maw_maiden, ribcage_brute, jellykeep, dame_clast}
 
 const loader=new GLTFLoader(), cache=new Map(), pending=[]
 export const castReady=()=>Promise.all(pending)

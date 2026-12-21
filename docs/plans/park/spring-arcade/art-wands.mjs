@@ -214,13 +214,15 @@ export default function build(){
   put('box',39.55,TOP+.032,37.18,.86,.012,1.6,'#6a2c5c')                    // velvet deck
   put('box',39.1,FY+.04,37.18,.02,.04,1.55,'#ffcf6a',0,0,0,true)             // lit gold toe strip
   // the trio-case lid as a fluted velvet fan behind the wands, with copper ribs and a copper rim
-  put('half',39.9,TOP+.04,37.18,1.62,.92,.05,'#5a1f4d',0,PI/2,0)
-  for(let k=-4;k<=4;k++){const a=k*PI/10;beam([39.88,TOP+.05,37.18],[39.88,TOP+.05+.86*cos(a),37.18+.8*sin(a)],.007,COPPER)}
-  for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.88,TOP+.05+.88*sin(a),37.18+.81*cos(a),.014,.014,.014,COPPER2)}
-  // back of the case lid (it faces north in the court, toward the aisle by the doorway): a lit gold rim and a name plate so the back reads as finished
-  for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.935,TOP+.05+.9*sin(a),37.18+.8*cos(a),.016,.016,.016,GOLD,0,0,0,true)}
-  label('Core Pulse','#1a0c2a','#ffd98a',39.94,TOP+.4,37.18,1.1,.2,PI/2)
-  label('Core Pulse wands · Aster','#2a1540','#ffd98a',39.94,TOP+.18,37.18,1.0,.1,PI/2)
+  // prevNjewel: lid lowered to 0.57 m and narrowed to 1.3 m (was 0.92 x 1.62) so it no longer screens Aster from the east aisle
+  const LH=.62,LW=.8
+  put('half',39.9,TOP+.04,37.18,1.62*LW,.92*LH,.05,'#5a1f4d',0,PI/2,0)
+  for(let k=-4;k<=4;k++){const a=k*PI/10;beam([39.88,TOP+.05,37.18],[39.88,TOP+.05+.86*LH*cos(a),37.18+.8*LW*sin(a)],.007,COPPER)}
+  for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.88,TOP+.05+.88*LH*sin(a),37.18+.81*LW*cos(a),.014,.014,.014,COPPER2)}
+  // back of the case lid (it faces north in the court, toward Aster): a lit gold rim and a name plate so the back reads as finished
+  for(let k=0;k<=12;k++){const a=k*PI/12;put('seed',39.935,TOP+.05+.9*LH*sin(a),37.18+.8*LW*cos(a),.016,.016,.016,GOLD,0,0,0,true)}
+  label('Core Pulse','#1a0c2a','#ffd98a',39.94,TOP+.3,37.18,.72,.13,PI/2)
+  label('Core Pulse wands · Aster','#2a1540','#ffd98a',39.94,TOP+.13,37.18,.8,.08,PI/2)
   // tilted tops: each wand leans west by t
   const t=.17,D=[-sin(t),cos(t),0]
   const wand=(i,kind)=>{

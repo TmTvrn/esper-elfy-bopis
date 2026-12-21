@@ -83,16 +83,18 @@ export default function build(){
  // =======================================================================================================
  function forklift(x,z,a,{y=0,fh=.2,load=0,stripe=N.red,no='1',kind='stack'}={}){
   const f=frame(x,z,a,y)
-  // chassis and wheels
+  // chassis, axles and wheels (front tyre r .46 at y .46, rear tyre r .36 at y .36 -> dead flush at y0)
   f.b(-.3,.42,0,2.2,.3,.9,N.steel)
   f.b(-.35,.3,0,1.9,.1,1.0,N.steelD)
+  f.wz(.62,.46,0,.09,1.38,N.steelD);f.k('round',.62,.46,0,.14,.14,.18,N.steelD)  // front drive axle & diff
+  f.wz(-.82,.36,0,.07,1.18,N.steelD)                                             // rear steer axle
   for(const s of [-1,1]){
-   // front tyre r .46, blue hub, five bolts, tread groove
-   f.wz(.62,.46,s*.68,.46,.34,N.tyre);f.wz(.62,.46,s*.68,.47,.06,'#0b0c10')
-   f.wz(.62,.46,s*.69,.28,.37,N.blue);f.wz(.62,.46,s*(.68+.19),.12,.03,N.chrome)
-   for(let i=0;i<5;i++){const t=i*PI*2/5;f.k('seed',.62+.2*cos(t),.46+.2*sin(t),s*.865,.028,.028,.02,N.blueD)}
-   // rear tyre
-   f.wz(-.82,.36,s*.58,.36,.3,N.tyre);f.wz(-.82,.36,s*.59,.2,.33,N.blue);f.wz(-.82,.36,s*.755,.08,.03,N.chrome)
+   // front tyre r .46 (split shoulders + recessed center groove r .44 -> exact bottom y0 + 0.00), blue hub, five bolts
+   f.wz(.62,.46,s*.58,.46,.14,N.tyre);f.wz(.62,.46,s*.78,.46,.14,N.tyre);f.wz(.62,.46,s*.68,.44,.065,'#0b0c10')
+   f.wz(.62,.46,s*.69,.28,.37,N.blue);f.wz(.62,.46,s*.875,.12,.03,N.chrome)
+   for(let i=0;i<5;i++){const t=i*PI*2/5;f.k('seed',.62+.2*cos(t),.46+.2*sin(t),s*.875,.026,.026,.018,N.blueD)}
+   // rear tyre r .36 -> exact bottom y0 + 0.00
+   f.wz(-.82,.36,s*.58,.36,.3,N.tyre);f.wz(-.82,.36,s*.59,.2,.33,N.blue);f.wz(-.82,.36,s*.76,.08,.03,N.chrome)
    // fenders and steps
    f.b(.62,1.0,s*.7,1.15,.09,.4,N.yellow);f.b(1.17,.92,s*.7,.08,.22,.4,N.yellow)
    f.b(-.02,.56,s*.67,.7,.06,.3,N.steelD)
@@ -100,40 +102,54 @@ export default function build(){
   // counterweight and hood (yellow), with vents and tail lamps
   f.b(-.92,.9,0,1.15,.8,1.3,N.yellow);f.b(-.92,1.33,0,1.17,.07,1.32,N.yellowD)
   f.b(-1.5,.9,0,.06,.5,1.0,N.steelD)
-  for(const i of [0,1,2])f.b(-.92-.0,1.375,-.3+.3*i,.9,.012,.07,N.steelD)
+  for(const i of [0,1,2])f.b(-.92,1.375,-.3+.3*i,.9,.012,.07,N.steelD)
   for(const s of [-1,1])f.k('seed',-1.54,.98,s*.45,.07,.06,.05,N.red,true)
-  f.b(-.03,.66,0,.9,.34,1.26,N.yellow)         // mid body between the axles
+  f.b(-.03,.66,0,.9,.34,1.26,N.yellow)         // mid body between the axles (top y .83)
+  f.b(.02,.845,0,.72,.03,1.04,N.steelD)        // cab footplate mat (top y_foot = .86)
   f.b(.62,.82,0,.5,.62,.98,N.steel)            // dark cowl at the mast
-  // cab: four pillars, glass, rounded roof, seat and wheel
-  for(const sx of [-.62,.3])for(const s of [-1,1])f.b(sx,1.78,s*.5,.09,1.0,.09,N.steelD)
-  f.b(-.16,1.78,0,.78,.96,.9,N.glass)
-  f.b(-.64,1.75,0,.14,.92,1.0,N.steel)
-  f.k('half',-.16,2.27,0,1.12,.3,1.2,N.steel)
-  f.b(-.35,1.38,0,.5,.14,.56,'#25262e');f.b(-.55,1.7,0,.1,.55,.54,'#25262e')
-  f.b(.12,1.55,0,.07,.5,.07,N.steelD);f.cy(.04,1.8,0,.17,.05,N.steelD)
-  f.m([-.3,2.55,0],[-.3,2.7,0],.025,N.steelD);f.k('seed',-.3,2.74,0,.1,.08,.1,N.orange,true)
-  // blue fuel knob on the left, brand and number on both flanks
-  f.wz(-.45,.98,.66,.22,.14,N.blue);f.wz(-.45,.98,.74,.25,.04,N.blueD)
+  f.b(.28,1.10,0,.24,.48,.96,N.steel)          // front dash/console grounded on footplate
+  // open-sided ROPS cab: grounded pillars, front & rear glass, rounded roof, seat, tilted wheel & mast levers
   for(const s of [-1,1]){
-   f.plate(kind==='stack'?'Stack Shift':'Stack Shift',-.05,.68,s*.633,.78,.2,N.navy,N.cream,s)
-   f.plate(no,.28,.68,s*.633,.18,.2,N.yellow,N.ink,s,{upper:false})
+   f.b(.3,1.57,s*.5,.09,1.42,.09,N.steelD)     // front ROPS pillars grounded to footplate y .86
+   f.b(-.62,1.79,s*.5,.09,.98,.09,N.steelD)    // rear ROPS pillars grounded on counterweight hood y 1.30
+   f.b(-.16,2.24,s*.5,1.0,.08,.09,N.steelD)    // upper roof rails
   }
-  // mast: two outer channels with a yellow edge, inner rails, braces, amber lamps
+  f.b(.29,1.82,0,.03,.88,.92,N.glass)          // front windshield
+  f.b(-.60,1.82,0,.03,.86,.92,N.glass)         // rear cab window
+  f.k('half',-.16,2.27,0,1.12,.3,1.2,N.steel)
+  f.b(-.34,1.08,0,.34,.44,.42,N.steelD)        // seat pedestal grounded on footplate y .86
+  f.b(-.34,1.36,0,.48,.12,.54,'#25262e');f.b(-.54,1.68,0,.1,.54,.52,'#25262e')
+  // steering wheel at y 1.88 (1.02 m above footplate y .86) and right-hand mast control levers (1.01-1.04 m above footplate)
+  f.m([.24,1.24,.06],[.06,1.86,.06],.032,N.steelD)
+  f.k('post',.04,1.88,.06,.18,.035,.18,N.steelD,false,.42);f.k('post',.04,1.89,.06,.06,.045,.06,N.blue,false,.42)
+  f.b(.18,1.38,-.28,.18,.12,.22,N.steelD)
+  f.m([.18,1.42,-.24],[.08,1.88,-.24],.014,N.chrome);f.k('seed',.08,1.90,-.24,.032,.045,.032,N.yellow)
+  f.m([.18,1.42,-.33],[.10,1.85,-.33],.014,N.chrome);f.k('seed',.10,1.87,-.33,.032,.045,.032,N.orange)
+  f.m([-.3,2.55,0],[-.3,2.7,0],.025,N.steelD);f.k('seed',-.3,2.74,0,.1,.08,.1,N.orange,true)
+  // blue fuel knob on the left, proud Stack Shift brand & number on both counterweight flanks + rear counterweight face
+  f.wz(-.40,1.00,.66,.12,.12,N.blue);f.wz(-.40,1.00,.72,.14,.035,N.blueD)
+  for(const s of [-1,1]){
+   f.plate(kind==='stack'?'Stack Shift':'Stack Shift',-1.10,1.04,s*.668,.68,.22,N.navy,N.cream,s)
+   f.plate(no,-.65,1.04,s*.668,.18,.22,N.yellow,N.ink,s,{upper:false})
+  }
+  f.plate('Stack Shift · '+no,-1.548,.96,0,.72,.20,N.navy,N.cream,2,{upper:false,font:.54})
+  // mast: two outer channels with a yellow edge, full-height inner rails, braces, amber lamps
   for(const s of [-1,1]){
    f.b(1.0,1.5,s*.36,.22,2.4,.14,'#454a57');f.b(1.116,1.5,s*.36,.016,2.4,.16,N.yellow);f.b(1.0,1.5,s*.442,.2,2.4,.012,N.yellow)
-   f.b(1.14,1.92,s*.3,.08,2.3,.1,N.steelD)
+   f.b(1.14,1.655,s*.3,.08,2.75,.1,N.steelD)
    f.m([.5,.7,s*.3],[.92,1.12,s*.3],.04,N.chrome)
   }
   f.b(1.0,2.66,0,.2,.12,.9,N.steel);f.b(1.0,.98,0,.18,.1,.9,N.steel);f.b(1.0,.36,0,.2,.14,.94,N.steel)
   f.b(1.06,2.92,0,.24,.2,.6,'#454a57');f.b(1.19,2.92,0,.015,.22,.62,N.yellow)
   for(const yy of [.95,1.45,1.95])for(const s of [-1,1])f.k('seed',1.0,yy,s*.456,.055,.055,.035,N.amber,true)
   f.m([1.06,.4,0],[1.06,fh+.9,0],.035,N.chrome)
-  // carriage on the rails, backrest and two forks
-  f.b(1.26,fh+.42,0,.07,.84,1.0,N.steel)
+  // carriage on the rails (roller brackets + backplate + backrest + grounded forks with bottom at y0 + fh)
+  for(const s of [-1,1])for(const dy of [.18,.66])f.b(1.20,fh+dy,s*.3,.10,.14,.09,N.steelD)
+  f.b(1.26,fh+.44,0,.07,.80,1.0,N.steel)
   for(const zz of [-.4,-.2,0,.2,.4])f.b(1.31,fh+.6,zz,.04,.62,.05,N.steelD)
   f.b(1.31,fh+.93,0,.05,.05,1.0,N.steelD)
   for(const s of [-1,1]){
-   f.b(1.33,fh+.2,s*.34,.08,.4,.16,'#555a66');f.b(1.9,fh+.03,s*.34,1.34,.06,.16,'#555a66');f.b(2.6,fh+.022,s*.34,.18,.04,.1,'#555a66')
+   f.b(1.33,fh+.22,s*.34,.08,.44,.16,'#555a66');f.b(1.9,fh+.03,s*.34,1.34,.06,.16,'#555a66');f.b(2.6,fh+.02,s*.34,.18,.04,.12,'#555a66')
   }
   // load: navy pallet, four layers of silver slabs with purple corners, red strap and an orange pull loop
   if(load){
@@ -175,36 +191,37 @@ export default function build(){
   return f
  }
  // charge post with a yellow cable that droops to a socket on the truck (end = world [x,y,z])
- function chargePost(x,z,a,end){
-  const f=frame(x,z,a)
+ function chargePost(x,z,a,end,y0=0){
+  const f=frame(x,z,a,y0)
   f.b(0,.62,0,.3,1.24,.24,N.tealD);f.b(0,1.26,0,.34,.08,.28,N.steelD)
   f.b(.13,1.0,0,.02,.3,.18,N.ink);f.b(.135,1.05,0,.01,.12,.14,N.green,true)
   f.b(.13,.7,0,.02,.1,.16,N.cream);f.k('seed',.12,.9,.0,.04,.04,.02,N.amber,true)
   f.b(0,.04,0,.5,.08,.5,N.steelD)
   f.k('seed',0,1.34,0,.1,.08,.1,N.green,true)
   const [px,pz]=f.P(.16,0)
-  tube([[px,.78,pz],[(px+end[0])/2,.12,(pz+end[2])/2],[end[0]+(px-end[0])*.1,.3,end[2]],end],.03,N.yellow,false,true)
+  tube([[px,y0+.78,pz],[(px+end[0])/2,y0+.16,(pz+end[2])/2],[end[0]+(px-end[0])*.1,y0+.32,end[2]],end],.03,N.yellow,false,true)
  }
 
  // ---- the three forklifts on the apron (group Site, like the rest of the apron)
  use('Site')
- // (a) just through the 2 · Scan arch on the pallet road, carrying a silver-slab pallet to berth door 3
- forklift(-74.1,77.0,0,{y:.12,fh:.82,load:4,stripe:N.red,no:'21'})
- // (b) parked at a charge point at the south margin of the apron, west of the dock face, nose to the pad
- {const bx=-96.2,bz=57.1,bw=4.8,bd=2.7,top=.135
-  pad([bx,bz,bw,bd],.1,.035,'#33385e')
-  tape(bx+.06,bz+.06,bw-.12,bd-.12,top+.006,N.yellow,.1)
+ // (a) just through the 2 · Scan arch on the pallet road (TOP.Z2 = .09), carrying a silver-slab pallet to berth door 3
+ forklift(-74.1,77.0,0,{y:.09,fh:.82,load:4,stripe:N.red,no:'21'})
+ // (b) parked at a charge point at the south margin of the apron (TOP.A = .04), west of the dock face, forks grounded
+ {const bx=-96.2,bz=57.1,bw=4.8,bd=2.7,apronY=.04,top=.115
+  pad([bx,bz,bw,bd],apronY,top-apronY,'#33385e')
+  tape(bx+.06,bz+.06,bw-.12,bd-.12,top+.012,N.yellow,.1)
   for(let i=0;i<8;i++)pad([bx+.35+i*.55,bz+bd-.08,.3,.05],top,.012,N.green,true) // charge-state strip along the north kerb
-  pad([bx+bw-.5,bz+.12,.2,bd-.24],top,.07,N.yellow)                                // wheel stop at the east end
-  floorLabel('Lift charge',bx+1.7,top+.012,bz+bd/2+.02,2.4,.6,'#1b3a46',N.cream,PI)
-  const f=forklift(bx+bw/2-.15,bz+bd/2,PI,{y:top,fh:.05,load:0,no:'22'})
-  chargePost(bx+bw+.4,bz+bd/2-.7,PI,[bx+bw/2-.15+1.55,top+.98,bz+bd/2+.45])
+  pad([bx+bw-.35,bz+.12,.2,bd-.24],top,.07,N.yellow)                               // wheel stop at the east end
+  floorLabel('Lift charge',bx+1.65,top,bz+bd/2,2.2,.44,'#1b3a46',N.cream,PI)
+  const cx=bx+bw/2+.35,cz=bz+bd/2
+  const f=forklift(cx,cz,PI,{y:top,fh:0,load:0,no:'22'})
+  chargePost(bx+bw+.4,cz-.7,PI,[cx+1.52,top+.68,cz-.42],apronY)
   // a tiny sign pole for the bay and a sleeping amber beacon
-  beam([bx+.25,0,bz-.3],[bx+.25,2.3,bz-.3],.05,N.ink)
+  beam([bx+.25,apronY,bz-.3],[bx+.25,2.3,bz-.3],.05,N.ink)
   labelPlane('Charge · lifts',bx+.25,2.5,bz-.3,1.5,.36,N.tealD,N.cream,0)
  }
- // (c) at berth 4, bringing a frost-class pallet toward door 4, forks raised
- forklift(-75.0,80.6,.12,{y:.12,fh:1.2,load:'icespore',stripe:'#7b6cff',no:'23'})
+ // (c) at berth 4 (TOP.B1 = .08), bringing a frost-class pallet toward door 4, forks raised
+ forklift(-75.0,80.6,.12,{y:.08,fh:1.2,load:'icespore',stripe:'#7b6cff',no:'23'})
 
  // =======================================================================================================
  // 2. SWEEPVOLT (Vehicles #35). Charcoal scrubber-dryer with a yellow swoosh and a big SV, parked in a
@@ -212,10 +229,13 @@ export default function build(){
  // =======================================================================================================
  function sweepvolt(x,z,a,y0,{plug=null}={}){
   const f=frame(x,z,a,y0)
+  // rear axle & axle mounts + rear wheels (r .20 at y .20 -> dead flush at y0)
+  f.wz(-.42,.20,0,.032,.76,N.steelD)
   for(const s of [-1,1]){
-   f.wz(-.42,.2,s*.37,.2,.12,'#26282d');f.wz(-.42,.2,s*.38,.1,.13,'#6d7380');f.wz(-.42,.2,s*.45,.04,.03,N.chrome)
-   f.k('box',.0,.62,s*.336,.86,.035,.02,N.yellow,false,-.5)          // swoosh, upper stroke
-   f.b(.12,.47,s*.336,.62,.03,.02,N.yellow)                            // swoosh, lower stroke
+   f.b(-.42,.24,s*.26,.08,.08,.06,N.steelD)
+   f.wz(-.42,.20,s*.37,.20,.12,'#26282d');f.wz(-.42,.20,s*.38,.10,.13,'#6d7380');f.wz(-.42,.20,s*.45,.04,.03,N.chrome)
+   f.b(-.14,.385,s*.334,.82,.024,.012,N.yellow)                        // lower trim stripe, below labels
+   f.k('box',.12,.76,s*.334,.30,.035,.012,N.yellow,false,.55)          // upper diagonal swoosh, clear of SV badge
   }
   f.b(-.04,.3,0,1.08,.12,.62,'#1e2025')
   f.b(-.14,.68,0,.9,.64,.66,N.char)
@@ -223,16 +243,29 @@ export default function build(){
   f.b(.3,.55,0,.34,.42,.5,N.char);f.b(.2,1.07,0,.3,.07,.42,N.charL)
   f.k('seed',.47,.5,0,.045,.04,.09,'#ffb23a',true)
   f.k('seed',-.62,.4,-.18,.03,.03,.04,N.red,true)
+  // proud side & front labels (16 mm off tank/cowl, completely clear of wheels & swoosh)
   for(const s of [-1,1]){
-   f.plate('SV',-.15,.78,s*.338,.42,.26,N.char,'#e6e9ef',s,{font:.8})
-   f.plate('SweepVolt SV-42',.0,.4,s*.338,.56,.1,N.yellow,N.ink,s,{upper:false,font:.58})
+   f.plate('SV',-.26,.80,s*.346,.36,.24,N.char,'#e6e9ef',s,{font:.8})
+   f.plate('SweepVolt SV-42',.02,.48,s*.346,.48,.11,N.yellow,N.ink,s,{upper:false,font:.58})
   }
-  // push handle and corrugated hose
-  f.m([-.52,.95,-.26],[-.8,1.15,-.26],.03,N.steelD);f.m([-.52,.95,.26],[-.8,1.15,.26],.03,N.steelD);f.m([-.8,1.15,-.3],[-.8,1.15,.3],.03,N.yellow)
-  f.tube([[-.5,.96,.2],[-.7,1.0,.26],[-.86,.8,.27],[-.86,.5,.24],[-.66,.33,.18]],.05,N.tyre,false,true)
-  // brush deck: housing, yellow bristle ring, motor cap, squeegee roller
-  f.cy(.64,.16,0,.46,.2,'#16171b');f.cy(.64,.065,0,.48,.1,N.yellow);f.cy(.64,.3,0,.2,.08,N.steelD)
-  f.wx(.32,.14,.4,.07,.18,N.steelL)
+  f.plate('SweepVolt',.486,.66,0,.38,.11,N.yellow,N.ink,0,{upper:false,font:.6})
+  // ergonomic operator push handle at y 1.00 m above local floor + dead-man bail, corrugated vacuum hose tucked to squeegee
+  for(const s of [-1,1]){
+   f.m([-.54,.82,s*.25],[-.82,1.00,s*.26],.026,N.steelD)
+   f.m([-.82,1.00,s*.20],[-.78,1.035,s*.20],.012,N.chrome)
+  }
+  f.m([-.82,1.00,-.28],[-.82,1.00,.28],.028,N.yellow)
+  f.m([-.78,1.035,-.20],[-.78,1.035,.20],.012,N.chrome)
+  f.tube([[-.52,.88,.14],[-.64,.82,.16],[-.68,.50,.14],[-.66,.22,.06],[-.66,.09,0]],.036,N.tyre,false,true)
+  // brush deck: yellow bristles grounded at y 0.00 (h .10 at y .05), housing, motor cap, bracketed wall-guard roller
+  f.cy(.64,.17,0,.46,.16,'#16171b');f.cy(.64,.05,0,.48,.10,N.yellow);f.cy(.64,.29,0,.20,.08,N.steelD)
+  f.b(.38,.15,.36,.14,.04,.10,N.steelD);f.cy(.36,.15,.43,.06,.05,N.steelL)
+  // trailing rear squeegee blade (bottom y 0.00) & twin guide caster wheels (r .045 at y .045 -> bottom y 0.00)
+  for(const s of [-1,1]){
+   f.m([-.52,.24,s*.18],[-.66,.08,s*.18],.02,N.steelD)
+   f.wz(-.69,.045,s*.33,.045,.035,'#26282d');f.b(-.68,.065,s*.33,.03,.04,.05,N.steelD)
+  }
+  f.b(-.66,.08,0,.06,.04,.74,N.steelL);f.b(-.66,.03,0,.025,.06,.72,N.tyre)
   if(plug)f.tube(plug,.018,N.orange,false,true)
  }
  // a floor-care wall: sink, mops, bucket and a wet-floor A-frame. u runs along the wall, wall face at zw, facing south.
@@ -284,38 +317,41 @@ export default function build(){
  }
 
  // ---- dock station: NW corner of the receiving hall (group shell0, level 0 cut). North wall inner face is z 84.0.
+ //      Unload pad is TOP.I1 = .105 (z 71.1..83.6); Door 4 leveller ends at z 82.8. Bay mat bridges z 82.82..83.94 to I2 = .130.
  use('shell0')
- {const zw=83.97,y0=.12,zc=83.0
-  tape(-64.2,82.45,2.2,1.2,.14,N.yellow,.08)
-  sweepvolt(-63.4,zc,0,.14,{plug:[[-.85,.33,.0],[-1.1,.05,.2],[-1.35,.03,.5],[-1.5,.9,.95]]})
-  pad([-64.2,82.45,.18,1.2],.14,.07,N.yellow)                                      // wheel stop
+ {const zw=83.97,y0=.105,matTop=.130,zc=83.38
+  pad([-64.2,82.82,2.2,1.12],.055,matTop-.055,'#2b3342')                             // grounded floor-care bay mat (top .130)
+  tape(-64.2,82.82,2.2,1.12,matTop+.012,N.yellow,.07)
+  sweepvolt(-63.22,zc,0,matTop,{plug:[[-.59,.38,.22],[-.74,.10,.42],[-.90,.04,.54],[-1.05,.85,.60]]})
+  pad([-64.2,82.82,.18,1.12],matTop,.07,N.yellow)                                    // wheel stop grounded on bay mat
+  pad([-61.75,83.32,1.5,.65],.055,y0-.055,'#3b4352')                                 // sink leveling pad flush with I1 = .105
   sinkBench(-61.0,zw,y0)
   mopRack(-59.85,zw,y0,2)
-  bucket(-59.75,82.85,.13,.3)
-  wetFloor(-61.4,82.4,.13,.5)
+  bucket(-59.75,82.85,y0,.3)
+  wetFloor(-61.4,82.25,y0,.5)
   // sign over the bay and two wall-mounted tube lights
   labelPlane('Floor care  ·  SV-42',-62.0,3.3,83.9,2.6,.45,'#262042',N.yellow,0,{font:.6})
   for(const x of [-63.0,-60.6])box(x,2.95,83.88,1.5,.08,.14,N.cream,0,0,0,true)
-  pool(-62.0,.14,82.9,1.9,'255,225,150',1.6,1)
-  floorLabel('Floor care',-62.8,.152,82.2,1.8,.34,N.ink,N.yellow,0)
+  pool(-62.0,matTop+.005,83.1,1.9,'255,225,150',1.6,1)
+  floorLabel('Floor care',-62.0,y0,82.62,1.5,.32,N.ink,N.yellow,0)
  }
 
  // ---- Underway station: the dock lobby pocket (x -48..-38, z 57..64), north wall, clear of every lane.
- //      Bay 1 (between pilasters x -47.7 and -42.3): the machine and the sink. Bay 2: mops, bucket, wet-floor sign.
+ //      Floor surface is slabB top = Y0B (-4.50). Bay 1: machine & sink. Bay 2: mops, bucket, wet-floor sign.
  use('shellB')
- {const zw=63.67,yb=Y0B+.04
+ {const zw=63.67,yb=Y0B
   tape(-47.5,61.55,2.55,1.5,yb+.012,N.yellow,.08)
   pad([-47.5,61.55,.2,1.5],yb,.08,N.yellow)
-  sweepvolt(-46.15,62.3,0,yb,{plug:[[-.85,.33,.0],[-1.1,.05,.2],[-1.0,.03,.7],[-.6,.9,1.0]]})
-  floorLabel('SweepVolt bay',-46.2,yb+.014,60.95,2.1,.34,N.ink,N.yellow,0)
-  sinkBench(-43.5,zw,Y0B)
+  sweepvolt(-46.15,62.3,0,yb,{plug:[[-.59,.38,.22],[-.75,.10,.60],[-.75,.04,1.15],[-.65,.85,1.46]]})
+  floorLabel('SweepVolt bay',-46.2,yb,60.95,2.1,.34,N.ink,N.yellow,0)
+  sinkBench(-43.5,zw,yb)
   // yellow column guards on both pilasters, a "Floor care" plate and a lit hazard stripe
-  for(const px of [-48,-42])striped(px,Y0B,63.6,.66,1.2,.2)
-  labelPlane('Floor care  ·  SV-42',-45.0,Y0B+2.95,63.78,2.4,.42,'#262042',N.yellow,0,{font:.6})
+  for(const px of [-48,-42])striped(px,yb,63.6,.66,1.2,.2)
+  labelPlane('Floor care  ·  SV-42',-45.0,yb+2.95,63.78,2.4,.42,'#262042',N.yellow,0,{font:.6})
   // bay 2
-  mopRack(-40.4,zw,Y0B,3)
-  bucket(-39.4,62.6,Y0B+.04,-.4)
-  wetFloor(-40.9,61.5,Y0B+.04,.4)
+  mopRack(-40.4,zw,yb,3)
+  bucket(-39.4,62.6,yb,-.4)
+  wetFloor(-40.9,61.5,yb,.4)
   // supplies shelf: grey and yellow bins, spray bottles
   box(-38.75,Y0B+1.1,62.4,.5,.04,1.8,N.steelL);box(-38.75,Y0B+.6,62.4,.5,.04,1.8,N.steelL)
   for(const z of [61.7,62.5])put('box',-38.75,Y0B+.76,z,.38,.28,.5,N.yellow)
@@ -327,7 +363,7 @@ export default function build(){
   use('lidB')
   for(const x of [-45.5,-40.5]){box(x,Y0B+3.78,62.8,1.8,.06,.2,N.cream,0,0,0,true);beam([x-.7,Y0B+3.78,62.8],[x-.7,Y0B+4.0,62.8],.012,N.steelD);beam([x+.7,Y0B+3.78,62.8],[x+.7,Y0B+4.0,62.8],.012,N.steelD)}
   use('shellB')
-  pool(-44.5,yb+.02,62.4,2.4,'255,225,150',1.4,.9)
+  pool(-44.5,yb+.01,62.4,2.4,'255,225,150',1.4,.9)
  }
 
  // =======================================================================================================

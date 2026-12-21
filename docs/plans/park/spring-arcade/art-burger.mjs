@@ -235,6 +235,12 @@ export default function build(){
     S('half',-17.508,.967,z,.283,i%2?.203:.135,.09,'#95142c',false,0,Math.PI/2,Math.PI)
     S('half',-17.47,.998,z,.283,i%2?.194:.126,.11,CREAM,false,0,Math.PI/2,Math.PI)
   }
+  const f=F('e',-17.55,0,0)
+  f.q('box',4.05,.36,.02,2.5,.3,.03,YEL)                         // golden band, lowered so the price plates sit under the scalloped trim
+  f.text('SCOOPS THAT HIT HOME',3.35,.36,.045,1.05,.22,BLUE,CREAM)
+  f.disc(4.8,.33,.03,.17,.03,YEL);f.text('FRESH DAILY',4.8,.33,.065,.3,.07,YEL,BROWN)
+  // Prices on the counter face, below the golden band: the wall menu rows sit behind the cone rack and read hidden from queue and cart eye.
+  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,.7,.045,.78,.2,CREAM,BROWN))
   // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
   ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{
     const z=3.15+i*.52

@@ -161,7 +161,7 @@ export function guestSuite([x,z,w,d],y,h,tag){
     box(side,y+h/2,v,.1,h,d,wall)
     box(side-s*.065,y+.25,v,.05,.48,d,edge)
     const leaf=(w-1.5)/2
-    box(u+s*(w-leaf)/2,y+1.11,z+.068,leaf,2.22,.124,edge)
+    box(u+s*(w-leaf)/2,y+1.11,z+.068,leaf,2.22,.124,aid?edge:'#5c4d86')
     box(u+s*.805,y+1.11,z+.018,.072,2.22,.034,accent,0,0,0,true)
     box(u+s*.88,y+1.04,z+.004,.03,.35,.028,gold)
  }
@@ -169,6 +169,12 @@ export function guestSuite([x,z,w,d],y,h,tag){
  box(u,y+(h+2.22)/2,z+.07,w,h-2.22,.14,edge)
  sign(tag,u,y+2.585,z-.006,2.07,.437,edge,0,accent)
  box(u,y+h-.058,v,w,.115,d,edge)
+ // Threshold cue: a lit lintel bar and a colour mat tell the two doors apart at a glance. The Calm
+ // lamp is warm and sits inside the head so the room reads as lit and occupied-friendly, not shut.
+ box(u,y+2.215,z-.012,1.5,.04,.03,accent,0,0,0,true)
+ box(u,y+.011,z-.5,1.9,.012,.9,aid?'#2a9a92':'#a9703f')
+ box(u,y+.019,z-.5,1.5,.008,.7,aid?'#b4f9da':'#f7c695',0,0,0,true)
+ if(!aid)box(u,y+2.17,z+.55,1.3,.03,.9,'#f7c695',0,0,0,true)
  // Offset the rest surface from the door. A curtain stacks on the head side.
  if(aid){
    box(x+.75,y+.291,v+.27,.72,.56,1.92,edge)

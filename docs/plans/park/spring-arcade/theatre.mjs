@@ -63,6 +63,7 @@ export function theatre(group) {
   const centre = 1.45
   const sides = [-1, 1]
   const silk = 0xffc850, jade = 0x70f7c6
+  const velvetDark = 0x160712, velvetDeep = 0x280a1c, steel = 0x2b3648, ivory = 0xe9d0a2
 
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
@@ -83,6 +84,8 @@ export function theatre(group) {
   for (const s of sides) for (const z of [1.4, 3.9, 6.4, 8.9, 11.4]) {
     if (s > 0 && z > 7) continue
     rod(gold, [9.72*s,2.3,z], [9.72*s,7.25,z], .1, .075)
+    rod(iron, [9.72*s,4.1,z], [9.6*s,4.1,z], .04)
+    bulb(gold, [9.6*s,3.92,z], .09, .05, .09)
     bulb(gilt, [9.6*s,4.1,z], .11, .16, .11)
     bulb(gold, [9.62*s,2.3,z], .16, .1, .16)
     if (z < 11) {
@@ -97,20 +100,62 @@ export function theatre(group) {
     const a = i*pi/6, ex = Math.max(-9.5, Math.min(9.5, 13*Math.sin(a))), ez = Math.max(.6, Math.min(12.2, 6.5 + 13*Math.cos(a)))
     curve(i%2 ? garnet : cherry, [[0,7.38,6.5],[ex*.5,6.75,6.5+(ez-6.5)*.5],[ex,7.4,ez]], .3)
   }
-  // Fringed valance on both sides of the forked mask, the top edge of the reveal frame.
+  // Overhead stage fly-batten spanning the rigging gallery above Devoura's mask crown.
+  rod(iron, [-9.3,7.34,15.88], [9.3,7.34,15.88], .06)
+  for (let x = -7.2; x <= 7.25; x += 2.4) rod(gold, [x-.08,7.34,15.88], [x+.08,7.34,15.88], .082)
+  // Fringed valance on both sides of the forked mask, anchored to twin iron proscenium rails.
   for (const s of sides) {
+    rod(iron, [2.25*s,7.42,14.22], [9.85*s,7.42,14.22], .055)
+    rod(iron, [2.25*s,7.18,14.22], [9.85*s,7.18,14.22], .034)
     for (let i = 0; i < 4; i++) {
       const x0 = 2.4 + i*1.9
       curve(i%2 ? garnet : cherry, [[x0*s,7.45,14.1],[(x0+.95)*s,6.75,14.05],[(x0+1.9)*s,7.45,14.1]], .3)
       curve(gold, [[x0*s,7.15,13.8],[(x0+.95)*s,6.42,13.76],[(x0+1.9)*s,7.15,13.8]], .045)
       for (let k = 1; k < 5; k++) bulb(gold, [(x0+k*.38)*s,6.62-.18*Math.sin(k*pi/5),13.74], .045, .12, .045)
     }
-    // Rigging pulleys above the wings, the overhead hint of a working stage.
-    ring(iron, [(8.6)*s,6.6,15.9], .55, .09)
-    bulb(gold, [(8.6)*s,6.6,15.9], .14)
-    rod(iron, [(8.6)*s,6.05,15.9], [(8.6)*s,1.2,15.9], .022)
-    bulb(iron, [(8.6)*s,1.15,15.9], .16, .3, .16)
+    // Forged valance hanger brackets and C-clamps at each swag peak.
+    for (let i = 0; i <= 4; i++) {
+      const xb = (2.4 + i*1.9)*s
+      rod(iron, [xb,7.16,14.22], [xb,7.46,14.22], .04)
+      rod(gold, [xb,7.36,14.22], [xb,7.34,13.96], .038)
+      bulb(gold, [xb,7.34,13.92], .068)
+    }
+    // Proscenium canister spotlight clamped below the valance rail (stays below the bypass grazing line).
+    const sx = centre + s*3.75, sy = 6.68, sz = 14.32
+    rod(iron, [sx,7.18,14.22], [sx,sy+.14,sz], .032)
+    box(gold, [sx,7.18,14.22], .11, .11, .11)
+    const sDir = vec([centre - sx, 2.7 - sy, 15.95 - sz]).normalize()
+    const sBack = vec([sx, sy, sz]).addScaledVector(sDir, -.22).toArray()
+    const sFront = vec([sx, sy, sz]).addScaledVector(sDir, .20).toArray()
+    const sRim = vec([sx, sy, sz]).addScaledVector(sDir, .23).toArray()
+    rod(steel, sBack, sFront, .125, .14)
+    rod(gold, sFront, sRim, .148, .155)
+    bulb(amber, sRim, .095)
+    // Spoked rigging pulleys and counterweight arbors above the wings.
+    const wx = 8.6*s
+    ring(iron, [wx,6.6,15.9], .55, .09)
+    for (let k = 0; k < 6; k++) {
+      const a = k*pi/3
+      rod(steel, [wx,6.6,15.9], [wx + .52*Math.cos(a), 6.6 + .52*Math.sin(a), 15.9], .026)
+    }
+    rod(iron, [wx,6.6,15.9], [wx,7.4,15.9], .055)
+    bulb(gold, [wx,6.6,15.9], .14)
+    rod(iron, [wx,6.05,15.9], [wx,1.2,15.9], .024)
+    for (const dz of [-.14, .14]) rod(steel, [wx,7.2,15.9+dz], [wx,.6,15.9+dz], .014)
+    for (let k = 0; k < 4; k++) box(k%2 ? iron : steel, [wx, 1.15 + k*.18, 15.9], .34, .13, .28)
+    box(gold, [wx, 1.88, 15.9], .36, .06, .3)
+    bulb(iron, [wx,1.02,15.9], .16, .2, .16)
   }
+  // Secondary spoked fly-sheave wheel in the stage-right wing (clear of the left Split Guardian).
+  ring(iron, [7.35,6.92,15.82], .42, .07)
+  for (let k = 0; k < 6; k++) {
+    const a = k*pi/3
+    rod(steel, [7.35,6.92,15.82], [7.35 + .39*Math.cos(a), 6.92 + .39*Math.sin(a), 15.82], .02)
+  }
+  rod(iron, [7.35,6.92,15.82], [7.35,7.42,15.86], .045)
+  bulb(gold, [7.35,6.92,15.82], .11)
+  rod(iron, [7.35,7.32,15.82], [8.6,7.12,15.9], .02)
+  rod(iron, [7.35,6.52,15.82], [8.6,6.12,15.9], .018)
 
 
   // Reveal flat 2.2 m inside the south aperture. With the admission curtain open, the bright
@@ -144,8 +189,15 @@ export function theatre(group) {
     const h = .6 - i*.15
     box(gold, [-8.45,h/2,18.1+i*.31], 1.65,h,.31)
   }
+  // Back drape with a deepened central velvet cavity so Mab's pale head and crown pop cleanly.
+  rod(iron, [centre-6.4,7.28,17.55], [centre+6.4,7.28,17.55], .055)
   for (let i = -15; i <= 15; i++) {
-    bulb(i%2 ? cherry : 0x380f23, [centre+i*.4,3.98,17.65], .34,3.5,.24)
+    const d = Math.abs(i)
+    const c = d <= 6 ? (i%2 ? velvetDeep : velvetDark)
+      : d <= 10 ? (i%2 ? 0x380f23 : velvetDeep)
+      : (i%2 ? cherry : 0x380f23)
+    bulb(c, [centre+i*.4,3.98,17.65], .34,3.5,.24)
+    if (i%2 === 0) bulb(gold, [centre+i*.4,7.26,17.44], .048)
   }
   bulb(cherry, [centre,.28,16.52], 6.75,.28,1.85)
   const rim = i => [centre + 6.7*Math.sin(i), 16.52 - 1.79*Math.cos(i)]
@@ -154,6 +206,7 @@ export function theatre(group) {
     const a = i*pi/24, b = (i+1)*pi/24
     const [x,z] = rim(a), [u,v] = rim(b)
     rod(garnet,[x,.3,z+.27],[u,.3,v+.27],.3)
+    rod(ink,[x,.03,z-.01],[u,.03,v-.01],.04)
     rod(gold,lip(a),lip(b),.065)
     rod(gold,[x,.07,z],[u,.07,v],.05)
     // Paired segments form a scalloped brass arcade around the elliptical apron.
@@ -162,19 +215,36 @@ export function theatre(group) {
       const step=pi/24
       curve(gold,[trim(a,.08),trim(a+step*.43,.39),trim(b,.49),
         trim(b+step*.57,.39),trim(b+step,.08)],.034)
+      bulb(gold, trim(b, .51), .055)
       box(gilt,trim(a,.34),.21,.21,.075,pi/4)
       box(red,[x,.34,z-.11],.155,.155,.06,pi/4)
     }
   }
-  // Six wind-up jaws across the footlights.
+  // Six wind-up jaws across the footlights, mounted in brass-and-iron footlight housings.
   for (let i = -2.5; i < 3; i++) {
     const [x,z] = rim(i*.28)
-    rod(gold,[x,.54,z],[x,.74,z],.2,.09)
+    rod(iron,[x,.54,z],[x,.59,z],.245,.235)
+    for (let b = 0; b < 4; b++) bulb(gold, [x + .2*Math.cos(b*pi/2+.4), .59, z + .2*Math.sin(b*pi/2+.4)], .024)
+    rod(gold,[x,.58,z],[x,.74,z],.2,.09)
+    // Footlight reflector scoop and warm filament bar aimed upstage toward Mab.
+    box(iron, [x,.64,z+.18], .52, .15, .14)
+    box(gold, [x,.72,z+.16], .50, .04, .12)
+    box(amber, [x,.68,z+.245], .40, .06, .04)
+    bulb(amber, [x,.89,z+.02], .14, .055, .08)
     for (const d of sides) {
       bulb(red,[x,.89+d*.115,z], .33,.095,.2, d*.17)
       for(let k=-2;k<=2;k++) box(bone,[x+k*.107,.89+d*(.052+k*.017),z-.19], .094,.075,.063)
     }
+    // Articulated jaw hinge clevis and attached wind-up key shaft.
+    box(iron, [x-.27,.89,z], .09, .14, .12)
+    bulb(gold, [x-.29,.89,z-.05], .042)
+    bulb(iron, [x+.26,.8,z], .062)
+    rod(gold, [x+.22,.8,z], [x+.295,.8,z], .024)
     ring(gold,[x+.37,.8,z],.082,.026)
+    if (i < 2.4) {
+      const [nx, nz] = rim((i+1)*.28)
+      rod(iron, [x,.6,z+.24], [nx,.6,nz+.24], .026)
+    }
   }
   // Flat panels share the house's two colour batches. The ridges are real cuts,
   // so the pleats also read from the sides of the aisle.
@@ -242,8 +312,25 @@ export function theatre(group) {
       panel(velvet[i],fold(i,j),fold(i,j+1),fold(i+1,j+1),fold(i+1,j))
     }
     const joint=point(2.76,6.19,15.37), wrist=point(5.42,6.69,15.39)
-    rod(ink,point(.8,6.64,15.35),joint,.189,.136,7)
+    const shoulder=point(.8,6.64,15.35)
+    rod(ink,shoulder,joint,.189,.136,7)
     rod(ink,joint,wrist,.148,.084,7)
+    // Fit collars and turnbuckles along the lifted arm and its two hoists.
+    const along=(a,b,t)=>vec(a).lerp(vec(b),t).toArray()
+    rod(iron,along(shoulder,joint,.20),along(shoulder,joint,.31),.24,.21)
+    rod(steel,point(1.28,6.31,15.39),point(2.72,6.04,15.39),.045)
+    rod(gold,point(1.98,6.18,15.39),point(2.2,6.14,15.39),.062)
+    for(const t of [.32,.72]){
+      rod(gold,along(shoulder,joint,t-.02),along(shoulder,joint,t+.02),.23-.07*t)
+      rod(gold,along(joint,wrist,t-.018),along(joint,wrist,t+.018),.175-.06*t)
+    }
+    rod(gold,along(joint,wrist,.86),along(joint,wrist,.91),.117)
+    for(const [anchor,x] of [[joint,3.22],[wrist,5.4]]){
+      const batten=point(x,7.34,15.88)
+      rod(iron,anchor,batten,.018)
+      rod(gold,along(anchor,batten,.46),along(anchor,batten,.66),.04)
+    }
+    bulb(iron,point(2.76,6.19,15.45),.237,.227,.14)
     bulb(gold,joint,.2)
     bulb(gilt,point(2.76,6.19,15.18),.065)
     bulb(ink,wrist,.28,.151,.16)
@@ -251,6 +338,12 @@ export function theatre(group) {
       const x=5.28+i*.108
       curve(ink,[point(x,6.69,15.34),point(x+.22,6.56+i*.05,15.18),point(x+.24,6.36+i*.047,15.14)],.051)
     }
+    // Hidden jaw-arch linkage strut behind the shoulder collar.
+    rod(iron, point(.85,5.92,15.92), point(2.15,5.24,15.88), .055)
+    bulb(gold, point(2.15,5.24,15.86), .09)
+    // Gold bullion hem trim and tassels grounding Devoura's outer skirt onto the stage.
+    curve(gold, [point(5.08,.76,15.58), point(5.82,.70,15.72), point(6.58,.76,15.88)], .052)
+    for (let k = 0; k < 5; k++) bulb(gold, point(5.26 + k*.31, .64, 15.62 + k*.06), .042, .10, .042)
     for (const [x,y] of [[3.92,5.03],[4.96,3.71],[5.65,2.26]]) {
       bulb(ink,point(x,y,15.39),.74,.41,.13)
       bulb(0xff7817,point(x,y,15.27),.47,.28,.105)
@@ -264,6 +357,7 @@ export function theatre(group) {
     }
     const gum=(t,z)=>point(5.08*Math.sin(t),.62+5.19*Math.cos(t),z)
     const arch=Array.from({length:15},(_,i)=>gum(i*pi/28,15.68))
+    curve(velvetDark,arch.map(([x,y,z])=>[x,y,z+.24]),.44)
     curve(garnet,arch,.325)
     curve(gold,arch.map(([x,y,z])=>[x,y,z-.31]),.084)
     for(let i=0; i<7; i++) {
@@ -277,14 +371,16 @@ export function theatre(group) {
       for(let k=0;k<6;k++){
         const n=(k+1)%6
         panel([0xc08669,0xbb8566,0xd59973,0xffc494,0xffdbab,0xc68a68][k],root[k],root[n],bevel[n],bevel[k])
-        panel(k===4?bone:0xffda99,bevel[k],bevel[n],tooth(.03,length,15.18))
+        panel(k===4?bone:ivory,bevel[k],bevel[n],tooth(.03,length,15.18))
       }
+      bulb(garnet,tooth(0,-.08,15.53),.35,.24,.21,-s*t)
       box(gold,tooth(0,-.065,15.35),.86,.133,.64,-s*t)
       bulb(gilt,gum((i+1)*pi/14,15.23),.054)
     }
     // Knife-pleated ruff, then a folded crimson mask with curled temple horns.
     for(let i=0;i<11;i++){
       const corner=k=>point(1.11*Math.sin(k*.18),6.6-.81*Math.cos(k*.18),k%2?15.14:15.46)
+      if(i%2) bulb(gilt,corner(i),.042)
       panel(i%2?0xffbf49:0xc4812c,point(0,6.53,15.05),corner(i),corner(i+1))
     }
     const chin=point(0,6.31,14.94), bridge=point(0,7.1,14.67)
@@ -300,8 +396,21 @@ export function theatre(group) {
     for(const [z,c,w,k] of [[14.71,gold,.175,1],[14.63,ink,.144,.87],[14.57,amber,.114,.76],[14.52,ink,.032,.6]])
       bulb(c,[x,y,z],w,h*k,.061,a)
   }
+  // Concealed overhead pin-spot canister tucked inside the upper mouth apex, aimed down at Mab's turntable.
+  rod(iron, [centre,6.08,16.12], [centre,5.94,16.06], .045)
+  rod(steel, [centre,5.96,16.06], [centre,5.74,16.04], .14, .16)
+  rod(gold, [centre,5.75,16.04], [centre,5.70,16.04], .165, .17)
+  bulb(0xfffbd9, [centre,5.70,16.04], .11, .04, .11)
+
+
   // Leave the spindle and spot on stage. Cabinet 13 supplies the performer.
-  rod(gold,[centre,.57,15.95],[centre,1.1,15.95],1.43,1.27,32)
+  rod(iron,[centre,.56,15.95],[centre,.64,15.95],1.48,1.45,32)
+  rod(gold,[centre,.64,15.95],[centre,1.1,15.95],1.43,1.27,32)
+  for (let i = 0; i < 12; i++) {
+    const a = i*pi/6
+    rod(steel, [centre + 1.40*Math.cos(a), .64, 15.95 + 1.40*Math.sin(a)], [centre + 1.26*Math.cos(a), 1.09, 15.95 + 1.26*Math.sin(a)], .028)
+    bulb(gilt, [centre + 1.27*Math.cos(a), 1.125, 15.95 + 1.27*Math.sin(a)], .042)
+  }
   rod(silk,[centre,1.1,15.95],[centre,1.17,15.95],1.25,1.25,32)
   rod(0xfffbd9,[centre,1.17,15.95],[centre,1.185,15.95],.92,.92,32)
 
@@ -345,12 +454,76 @@ export function theatre(group) {
   }
   box(ink,doll(2.44,2.75,16),.057,.77,.08,-.52)
   for (let i=-3;i<=3;i++) bulb(bone,doll(2.44+.054*i,2.75+.089*i,15.94),.035)
-  // Brass palm, centred in a 1.2 m bay.
-  rod(cherry,[-4.2,0,12.6],[-4.2,.85,12.6],.55,.35)
-  rod(gold,[-4.2,.8,12.6],[-4.2,.9,12.6],.4)
+  // Brass palm activator pedestal, centred in its 1.2 m bay.
+  rod(gold,[-4.2,0,12.6],[-4.2,.09,12.6],.58,.55)
+  rod(cherry,[-4.2,.09,12.6],[-4.2,.85,12.6],.53,.35)
+  rod(gold,[-4.2,.8,12.6],[-4.2,.9,12.6],.41,.38)
+  rod(iron,[-4.2,.9,12.6],[-4.2,.95,12.6],.24,.20)
+  rod(amber,[-4.2,.925,12.6],[-4.2,.955,12.6],.225,.225,24)
   bulb(gilt,[-4.2,1.08,12.6],.18,.2,.1)
   for(let i=-2;i<=2;i++) rod(gilt,[-4.2,1.09,12.6],[-4.2+i*.14,1.5-i*i*.058,12.55],.055,.036)
+  // Enamel tooth crest on the south face of the activator drum.
+  bulb(gold, [-4.2,.46,12.14], .17, .22, .05)
+  bulb(bone, [-4.2,.50,12.09], .10, .10, .035)
+  for (const s of sides) rod(bone, [-4.2+s*.04, .47, 12.09], [-4.2+s*.055, .34, 12.09], .042, .016)
   finish()
+
+  // Soft additive downlight shaft and turntable stage pool behind/under Mab so her dark
+  // bodice and red shoes separate at night while her pale head pops against the deep upper cavity.
+  if (typeof document !== 'undefined') {
+    const beamCv = document.createElement('canvas')
+    beamCv.width = 128; beamCv.height = 256
+    const bctx = beamCv.getContext('2d')
+    const vGrad = bctx.createLinearGradient(0, 0, 0, 256)
+    vGrad.addColorStop(0.0, 'rgba(255, 212, 130, 0.0)')
+    vGrad.addColorStop(0.10, 'rgba(255, 212, 130, 0.08)')
+    vGrad.addColorStop(0.45, 'rgba(255, 194, 102, 0.11)')
+    vGrad.addColorStop(0.76, 'rgba(255, 186, 92, 0.24)')
+    vGrad.addColorStop(0.94, 'rgba(255, 180, 84, 0.18)')
+    vGrad.addColorStop(1.0, 'rgba(255, 180, 84, 0.0)')
+    bctx.fillStyle = vGrad
+    bctx.fillRect(0, 0, 128, 256)
+    // Soft horizontal bell falloff widening smoothly from the upper pin-spot to the turntable.
+    bctx.globalCompositeOperation = 'destination-in'
+    for (let y = 0; y < 256; y++) {
+      const t = y / 255, half = 16 + 44 * t
+      const hGrad = bctx.createLinearGradient(64 - half, 0, 64 + half, 0)
+      hGrad.addColorStop(0, 'rgba(255,255,255,0)')
+      hGrad.addColorStop(0.35, 'rgba(255,255,255,0.85)')
+      hGrad.addColorStop(0.5, 'rgba(255,255,255,1)')
+      hGrad.addColorStop(0.65, 'rgba(255,255,255,0.85)')
+      hGrad.addColorStop(1, 'rgba(255,255,255,0)')
+      bctx.fillStyle = hGrad
+      bctx.fillRect(0, y, 128, 1)
+    }
+    const beamTex = new THREE.CanvasTexture(beamCv)
+    beamTex.colorSpace = THREE.SRGBColorSpace
+    const beamMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.2, 4.65),
+      new THREE.MeshBasicMaterial({map: beamTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide})
+    )
+    beamMesh.position.set(centre, 3.45, 16.58)
+    group.add(beamMesh)
+
+    const poolCv = document.createElement('canvas')
+    poolCv.width = 128; poolCv.height = 128
+    const pctx = poolCv.getContext('2d')
+    const pGrad = pctx.createRadialGradient(64, 64, 10, 64, 64, 64)
+    pGrad.addColorStop(0, 'rgba(255, 206, 118, 0.26)')
+    pGrad.addColorStop(0.55, 'rgba(255, 178, 86, 0.14)')
+    pGrad.addColorStop(1, 'rgba(255, 160, 70, 0)')
+    pctx.fillStyle = pGrad
+    pctx.fillRect(0, 0, 128, 128)
+    const poolTex = new THREE.CanvasTexture(poolCv)
+    poolTex.colorSpace = THREE.SRGBColorSpace
+    const poolMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(2.1, 24),
+      new THREE.MeshBasicMaterial({map: poolTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2})
+    )
+    poolMesh.rotation.x = -pi / 2
+    poolMesh.position.set(centre, 0.585, 15.95)
+    group.add(poolMesh)
+  }
 
   // The one-metre R3 GLB faces +Z. Cancel the hall's north-axis reflection.
   placeCast(group,'mab_milktooth',vec([centre,1.185,15.95]),[3,3.5,1.2],0,true)

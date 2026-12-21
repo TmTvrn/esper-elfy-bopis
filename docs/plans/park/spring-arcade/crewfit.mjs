@@ -247,7 +247,11 @@ export default function build(){
      bx(x-.05,x-.012,Y+.05,Y+2.06,21,29.8,back)
      beam([x-.07,Y+1.62,21.2],[x-.07,Y+1.62,29.6],.025,STEEL)
      for(let i=0;i<19;i++)bx(x-.12,x-.06,Y+1.57,Y+1.62,21.3+i*.44,21.34+i*.44,AMBER)
-     for(let i=0;i<5;i++){const z=21.6+rnd(k*9+i)*7.6;put('round',x-.15,Y+1.28,z,.08,.17,.07,JEWEL[(i+k)%7])}
+     for(let i=0;i<5;i++){
+        const z=21.6+rnd(k*9+i)*7.6
+        // each bag hangs from a hook on its own strap
+        beam([x-.1,Y+1.6,z],[x-.15,Y+1.43,z],.012,INK);put('round',x-.15,Y+1.28,z,.08,.17,.07,JEWEL[(i+k)%7])
+     }
      // shoe tray under the bench side
      bx(x-.22,x-.05,Y+.08,Y+.12,21.2,29.6,'#46506e')
   }
@@ -279,6 +283,18 @@ export default function build(){
   bx(-52.6,-50.2,Y,Y+.02,23.7,26.4,'#2b2f4a')
   for(let i=0;i<7;i++)bx(-52.5+i*.33,-52.4+i*.33,Y+.02,Y+.03,23.8,26.3,'#3b4064')
   for(let i=0;i<3;i++){bx(-51.7+i*.5,-51.3+i*.5,Y,Y+.7,29.0,29.5,[AQUA,AQUA2,WHITE][i]);bx(-51.72+i*.5,-51.28+i*.5,Y+.7,Y+.74,28.98,29.52,AQUAD)}
+  // each towel bin gets a dark return slot, a colour band and a header that reads from both sides
+  for(let i=0;i<3;i++){
+     const xc=-51.5+i*.5
+     bx(xc-.14,xc+.14,Y+.745,Y+.76,29.1,29.4,INK)
+     for(const [zf,d] of [[28.98,-1],[29.52,1]])bx(xc-.17,xc+.17,Y+.36,Y+.5,zf+(d>0?0:-.01),zf+(d>0?.01:0),[SUN,CORAL,TEAL2][i])
+  }
+  for(const x of [-51.75,-50.15])bx(x-.02,x+.02,Y+.74,Y+.98,29.2,29.3,STEEL)
+  bx(-51.6,-50.3,Y+.9,Y+1.0,29.18,29.32,AQUAD)
+  sign('Towels in',-50.95,Y+.95,29.17,1.2,.18,AQUAD,0,WHITE);sign('Towels in',-50.95,Y+.95,29.33,1.2,.18,AQUAD,PI,WHITE)
+  // modesty baffle inside the shower entrance: frosted panel on feet, 2.1 m clear on both sides of the open door
+  bx(-49.55,-49.5,Y+.2,Y+1.75,24.7,25.9,MIST);bx(-49.58,-49.47,Y+1.75,Y+1.8,24.65,25.95,AQUAD);bx(-49.58,-49.47,Y+.15,Y+.2,24.65,25.95,AQUAD)
+  for(const z of [24.68,25.92])bx(-49.7,-49.35,Y,Y+.04,z-.05,z+.05,AQUAD),bx(-49.57,-49.48,Y,Y+1.8,z-.03,z+.03,AQUAD)
   bx(-52.6,-52.2,Y+.43,Y+.5,26.8,28.6,AQUA2);for(const z of [26.9,28.5])bx(-52.55,-52.5,Y,Y+.43,z,z+.05,AQUAD)
   // universal change room (blue wheel badge, fold-down bench, hoist track, open door leaf)
   bx(-52.12,-52.04,Y,Y+2.5,20.1,22.5,MIST);bx(-50.2,-50.12,Y,Y+2.5,20.1,22.5,MIST);bx(-52.12,-50.12,Y,Y+2.5,20.04,20.12,MIST)

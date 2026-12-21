@@ -120,14 +120,26 @@ function flat(kind,x,top,z,w,len,c,dir=0,lit=false,t=.012){
  const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),dir-Math.PI/2).multiply(qx)
  ctx.put(kind,x,top-t/2,z,w,len,t,c,q,0,0,lit)
 }
-// Guest walk: a green strip along the north edge of the drive lane (z -22.9..-21.4) from the lane mouth to the Walk at x -8,
+// Guest walk: a green strip along the north edge of the drive lane (z -22.9..-21.4) from the lane mouth towards the Walk at x -8,
 // with a zebra mid-lot for the south row. Cars stay inside their stalls, so the strip, the zebra and the Walk are never blocked.
+// The portal pier at x -11.7..-8.3 (model.mjs, z -23.3..-20.8) stands on the strip's line, and the rock bank starts at z -18.3. The strip
+// therefore bends north-east at x -16 (45 degrees), crosses the empty 5 m stall G16 and runs through the 2.5 m gap between the pier and the
+// rock at z -19.55, then meets the Walk at x -8. Every piece of the path is clear of the pier, the rock and the cars.
 function guestWalk(){
  const {pad,box,beam,sign}=ctx, [mx0,mx1,mz0,mz1]=ctx.D.site.Motor, lz=ctx.D.site.Road
  const y0=-22.9, w=1.5, x0=mx0+1.2
- pad([x0,y0,mx1-x0,w],0,.03,'#3da476')
- pad([x0,y0,mx1-x0,.1],.03,.012,'#fff1c4');pad([x0,y0+w-.1,mx1-x0,.1],.03,.012,'#fff1c4')
- for(let x=x0+3;x<mx1-2;x+=6)flat('tri',x,.05,y0+w/2,.7,.95,'#fff1c4',0)
+ const bendA=-16, bendC=-13.4, zA=y0+w/2, zC=-19.55, green='#3da476', cream='#fff1c4'
+ const rise=zC-zA, run=bendC-bendA, len=Math.hypot(run,rise), dir=Math.atan2(rise,run)
+ // west run, the 45 degree link and the short east run: slightly overlapped so there is no notch at the outside corners
+ pad([x0,y0,bendA+.7-x0,w],0,.03,green)
+ pad([x0,y0,bendA-x0,.1],.03,.012,cream);pad([x0,y0+w-.1,bendA-x0,.1],.03,.012,cream)
+ flat('box',(bendA+bendC)/2,.034,(zA+zC)/2,w,len+1.1,green,dir)
+ for(const s of [-1,1])flat('box',(bendA+bendC)/2-s*Math.sin(dir)*(w/2-.05),.04,(zA+zC)/2+s*Math.cos(dir)*(w/2-.05),.1,len,cream,dir)
+ pad([bendC-.7,zC-w/2,mx1-bendC+.7,w],0,.03,green)
+ pad([bendC,zC-w/2,mx1-bendC,.1],.03,.012,cream);pad([bendC,zC+w/2-.1,mx1-bendC,.1],.03,.012,cream)
+ for(let x=x0+3;x<bendA-1;x+=6)flat('tri',x,.05,zA,.7,.95,cream,0)
+ flat('tri',(bendA+bendC)/2,.05,(zA+zC)/2,.7,.95,cream,dir)
+ flat('tri',-10.6,.05,zC,.7,.95,cream,0)
  // zebra across the lane, centre of the lot
  for(let i=0;i<7;i++)pad([-36-.0+i*.9-.45,-29,.5,6.1],0,.032,'#fff1c4')
  // lane-mouth gantry (below the rail, y 6.6): posts either side, one banner each way
@@ -162,7 +174,16 @@ function guestWalk(){
  for(const z of [lz[2]-.5,lz[3]+.5])pad([gx-.35,z-.35,.7,.7],0,.04,honey)
  box(gx,3.55,(lz[2]+lz[3])/2,.3,.5,lz[3]-lz[2]+1.4,'#434766')
  sign('Guest parking  ·  hover bays',gx-.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',-Math.PI/2,'#fff1c4')
- sign('Entrance  ▶',gx+.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',Math.PI/2,'#fff1c4')
+ // Read from the lot, facing west, the entrance is behind the reader: an arrow would point north.
+ sign('Guest entrance is behind you  ·  green walk east',gx+.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',Math.PI/2,'#fff1c4')
+ // Returning guests walk south down the Walk: the portal lintel (y 3.2..3.54, z -23.5..-20.5) carries the way back to the lot, facing north.
+ // Facing south, the lot is on the reader's right.
+ sign('Guest parking  ▶',-5.2,2.95,-20.45,3.2,.5,'#145a66',Math.PI,'#fff1c4')
+ // One post at the bend names the way from both directions. The plates are beside the walk, not over it.
+ const px=bendA-.6, pz=-24.7
+ box(px,1.2,pz,.14,2.4,.14,'#434766')
+ for(const [text,face] of [['Entrance  ·  follow the green walk',-1],['Guest parking  ·  follow the green walk',1]])
+   sign(text,px+face*.09,2.0,pz,2.9,.52,'#145a66',face*Math.PI/2,'#fff1c4')
 }
 // Stall centres come from layout.json (D.stalls). The lot has two rows of 15 on a 3 m pitch either side of the drive lane z -29..-21.
 export default function build(){

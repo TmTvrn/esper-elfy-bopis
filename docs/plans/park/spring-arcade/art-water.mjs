@@ -14,6 +14,8 @@
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
 // Tumbletub is replaced by "Puddlepuff"; the radiation trefoil of the old Slime Division logo is replaced by a spiral gauge.
 import * as T from 'three'
+import puddleArt from './logos/prevn32-puddlepuff-wall.jpg?inline'      // N32 Neon study, 2.56:1 crop
+import tripleArt from './logos/prevn31-triple-spray-box.jpg?inline'     // N31 Neon study, box-front label
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import {placeCast} from './park-cast.mjs'
 
@@ -23,7 +25,12 @@ const NAVY='#13306a', NAVY2='#1b3a86', LIME='#7fe030', SKY='#4fb4f0', WHITE='#f4
 
 // ---- canvas plates ------------------------------------------------------------------------------------------------
 const mats=new Map()
+const imgLoader=new T.TextureLoader()
 function canvasMat(key,cw,ch,draw,alpha=true){
+ if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
+  const t=imgLoader.load(draw,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
+ }
  if(!mats.has(key)){
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
   draw(cv.getContext('2d'),cw,ch)
@@ -185,6 +192,32 @@ export default function build(){
  const sph=new T.SphereGeometry(1,18,12), cube=new T.BoxGeometry(1,1,1), cyl=new T.CylinderGeometry(1,1,1,24)
  const glass=(c,o=.4)=>new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,roughness:.12,depthWrite:false,side:T.DoubleSide})
  const gloss=(c)=>new T.MeshStandardMaterial({color:c,roughness:.28})
+ const foamMat=new T.MeshBasicMaterial({color:'#eefcff',transparent:true,opacity:.86,side:T.DoubleSide,depthWrite:false})
+ const rippleMat=new T.MeshBasicMaterial({color:'#d6f7ff',transparent:true,opacity:.74,side:T.DoubleSide,depthWrite:false})
+ // Lightweight horizontal ripple & foam strips (y = 0, upward normals, placed +0.005..0.011 m proud of water)
+ function crescentGeo(R,w,arc,segs=14){
+  const pos=[],idx=[]
+  for(let i=0;i<=segs;i++){
+   const t=i/segs, a=(t-.5)*arc, hw=w*.5*sin(t*PI), ca=cos(a), sa=sin(a)
+   pos.push((R-hw)*ca,0,(R-hw)*sa, (R+hw)*ca,0,(R+hw)*sa)
+   if(i<segs){const k=i*2;idx.push(k,k+2,k+1, k+1,k+2,k+3)}
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setIndex(idx);g.computeVertexNormals();return g
+ }
+ function ovalFoamGeo(rx,rz,w,segs=32){
+  const pos=[],idx=[]
+  for(let i=0;i<=segs;i++){
+   const t=i/segs, a=t*tau, wi=w*(.72+.28*sin(a*5)), ca=cos(a), sa=sin(a)
+   pos.push((rx-wi)*ca,0,(rz-wi)*sa, rx*ca,0,rz*sa)
+   if(i<segs){const k=i*2;idx.push(k,k+2,k+1, k+1,k+2,k+3)}
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setIndex(idx);g.computeVertexNormals();return g
+ }
+ const ringFoamGeo=(R,w,segs=24)=>ovalFoamGeo(R+w*.5,R+w*.5,w,segs)
  const col=(x,y,z,r,h,c,lit=false)=>put('post',x,y+h/2,z,r,h,r,c,0,0,0,lit)
  const ball=(x,y,z,rx,ry,rz,c,lit=false,kind='round')=>put(kind,x,y,z,rx,ry,rz,c,0,0,0,lit)
  const E=PI/2, S=0, N=PI, Wd=-PI/2            // sign angles: faces east, south, north, west
@@ -200,20 +233,35 @@ export default function build(){
 
  // ---- Splash Targets table and basin --------------------------------------------------------------------------------
  const TT=F+.7
- box(-34.96,TT-.03,ZC,1.0,.06,2.4,NAVY)                                              // table top
- box(-34.47,TT-.3,ZC,.03,.5,2.34,NAVY2)                                              // front skirt
- box(-34.455,TT-.02,ZC,.02,.03,2.42,LIME,0,0,0,true)                                 // lime trim under the top lip
- for(const sz of [-1,1]){box(-35.42,F+.35,ZC+sz*1.12,.07,.7,.07,'#0b2150');box(-34.52,F+.35,ZC+sz*1.12,.07,.7,.07,'#0b2150')}
- box(-34.98,F+.14,ZC,.9,.03,2.2,'#0b2150')                                           // low stretcher shelf
- plate('skirt',1024,160,(a,w,h)=>header(a,w,h,'SPLASH TARGETS','#9cf03a','#0b2150','#ffffff','TIP THEM BACK WITH THE WATER GUN'),-34.45,F+.37,ZC,2.0,.31,E)
- // basin: plastic tray with a lipped front bump where the gun sits
+ box(-34.96,TT-.025,ZC,1.0,.05,2.4,NAVY)                                              // open-edge table top (0.65 m clear underneath)
+ box(-34.455,TT-.02,ZC,.02,.03,2.42,LIME,0,0,0,true)                                  // lime trim under the open front lip
+ box(-35.12,F+.36,ZC,.03,.58,2.24,NAVY2)                                              // recessed modesty panel (0.64 m deep knee clearance)
+ for(const sz of [-1,1]){box(-35.42,F+.325,ZC+sz*1.12,.07,.65,.07,'#0b2150');box(-34.56,F+.325,ZC+sz*1.12,.07,.65,.07,'#0b2150')}
+ box(-35.30,F+.14,ZC,.24,.03,2.2,'#0b2150')                                           // rear stretcher rail (clear of front footrests)
+ plate('skirt',1024,160,(a,w,h)=>header(a,w,h,'SPLASH TARGETS','#9cf03a','#0b2150','#ffffff','TIP THEM BACK WITH THE WATER GUN'),-35.10,F+.38,ZC,2.0,.31,E)
+ // basin: open-top navy tray with a 4-sided rim lip so the water & ripples read cleanly
  const BY=TT
  box(-34.97,BY+.02,ZC,.84,.04,2.1,NAVY2)
  for(const sz of [-1,1])box(-34.97,BY+.1,ZC+sz*1.03,.86,.16,.05,NAVY2)
- box(-35.39,BY+.1,ZC,.05,.16,2.1,NAVY2);box(-34.55,BY+.1,ZC,.05,.16,2.1,NAVY2)
- box(-34.97,BY+.185,ZC,.88,.02,2.16,'#27489c')                                       // lighter lip
- box(-34.97,BY+.095,ZC,.76,.01,1.98,SKY,0,0,0,true)                                  // water
- for(const [dz,dx,r] of [[-.5,.1,.06],[.55,-.1,.05],[.1,.05,.04]])put('post',-34.97+dx,BY+.1,ZC+dz,r,.012,r,'#d8f6ff',0,0,0,true)   // ripples
+ box(-35.39,BY+.1,ZC,.05,.16,2.01,NAVY2);box(-34.55,BY+.1,ZC,.05,.16,2.01,NAVY2)
+ for(const sz of [-1,1])box(-34.97,BY+.185,ZC+sz*1.03,.90,.02,.08,'#27489c')          // north/south lighter rim lips
+ box(-35.385,BY+.185,ZC,.07,.02,1.98,'#27489c');box(-34.555,BY+.185,ZC,.07,.02,1.98,'#27489c')   // west/east lighter rim lips
+ const SWY=BY+.1
+ box(-34.97,BY+.095,ZC,.76,.01,1.98,SKY,0,0,0,true)                                   // water (top at SWY)
+ // subtle directional crescent ripples & pale-foam edges inside the basin (+0.005..0.011 m proud of SWY)
+ for(const [x,z,w,d] of [[-35.335,ZC,.022,1.92],[-34.605,ZC,.022,1.92],[-34.97,ZC-.975,.74,.022],[-34.97,ZC+.975,.74,.022]])
+  M(new T.PlaneGeometry(w,d),foamMat,x,SWY+.005,z,1,1,1,-PI/2,0,0)
+ M(crescentGeo(.074,.014,3.2,14),foamMat,-34.62,SWY+.006,ZC,1,1,1,0,PI,0)             // foam collar on water side of gun post
+ M(crescentGeo(.12,.011,1.7,12),rippleMat,-34.62,SWY+.008,ZC,1,1,1,0,PI,0)
+ for(const [R,w,arc,dy] of [[.14,.016,2.2,.007],[.22,.013,1.8,.009],[.30,.010,1.4,.011]])
+  M(crescentGeo(R,w,arc,14),rippleMat,-35.20,SWY+dy,ZC,1,1,1,0,0,0)                   // concentric wake from middle target splash
+ for(const [x,z,R,w,arc,ry,dy] of [
+  [-35.20,ZC-.72,.11,.014,2.0,.1,.007],
+  [-35.20,ZC-.72,.18,.010,1.4,.2,.009],
+  [-35.16,ZC+.68,.12,.011,1.5,-.25,.007],
+  [-34.92,ZC-.36,.10,.010,1.4,-.5,.008],
+  [-34.90,ZC+.38,.11,.010,1.4,.45,.008]
+ ])M(crescentGeo(R,w,arc,12),rippleMat,x,SWY+dy,z,1,1,1,0,ry,0)
  // water gun on a lime swivel at the front, aiming at the middle target
  col(-34.62,BY+.04,ZC,.06,.16,LIME);col(-34.62,BY+.2,ZC,.075,.03,'#0b2150')
  beam([-34.5,BY+.31,ZC],[-35.0,BY+.38,ZC],.04,NAVY2)
@@ -310,24 +358,66 @@ export default function build(){
   const [ux,uy,uz]=B(.225,0,0);put('post',ux,uy,uz,.085,.04,.085,cap,PI/2,0,0)
   for(const [a,c] of [[0,'#2a7bff'],[2.1,LIME],[4.2,'#ff4a3a']]){const [nx,ny,nz]=B(.255,.035*sin(a+.6),.035*cos(a+.6));put('post',nx,ny,nz,.018,.04,.018,c,PI/2,0,0)}
  }
+ // N31 boxed Triple Spray stock: three flat boxes down each side of the blasters, the package illustration on every front
+ for(const zb of [ZN-.6,ZN+.6])for(let r=0;r<3;r++){
+  const yb=F+1.2+r*.32
+  put('box',WALL+.11,yb,zb,.08,.2,.31,'#1d5fd0')
+  const l=new T.Mesh(new T.PlaneGeometry(.3,.2),canvasMat('triplebox',256,171,tripleArt));l.position.copy(V(WALL+.152,yb,zb));l.rotation.y=E;G.add(l)
+ }
  blaster(WALL+.14,F+1.15,ZN,['#2a6fd6',LIME,'#ff8a1f'])
  blaster(WALL+.14,F+1.47,ZN,['#ff8a1f','#2a7bff','#7fe030'])
  blaster(WALL+.14,F+1.79,ZN,['#7a4ce0',LIME,'#ff8a1f'])
  for(let i=0;i<3;i++){beam([WALL+.07,F+1.07+i*.32,ZN-.22],[WALL+.12,F+1.07+i*.32,ZN-.22],.008,'#e8e8f0');beam([WALL+.07,F+1.07+i*.32,ZN+.14],[WALL+.12,F+1.07+i*.32,ZN+.14],.008,'#e8e8f0')}
 
  // ---- Puddlepuff float-ring tub (Tumbletub #196 style, new name and symbol) -----------------------------------------------
- box(WALL+.33,F+.3,ZN,.65,.6,1.65,NAVY)                                              // stand
- box(WALL+.67,F+.52,ZN,.025,.05,1.62,LIME,0,0,0,true)
- plate('puddle-stand',768,112,(a,w,h)=>header(a,w,h,'PUDDLEPUFF','#ffffff','#2f8fd0','#ffffff'),WALL+.665,F+.3,ZN,1.2,.17,E)
- const TY=F+.6
- put('post',WALL+.33,TY+.1,ZN,.29,.2,.72,'#9be7d0')                                  // oval mint tub
- put('post',WALL+.33,TY+.1015,ZN,.255,.205,.685,'#6fd6ee')                          // water
- const ring=(c,R,t)=>new T.TorusGeometry(R,t,12,28)
- for(const [c,z] of [['#ffc61a',49.56],['#2f7be8',49.95],['#9a6cf0',50.34]])M(ring(c,.13,.045),gloss(c),WALL+.33,TY+.21,z,1,1,1,PI/2,0,0)
- M(sph,gloss('#ffb420'),WALL+.33,TY+.28,50.64,.1,.1,.1)
- M(ring('#8fe8ff',.17,.025),gloss('#8fe8ff'),WALL+.33,TY+.28,50.64,1,1,1,PI/2+.35,0,.2)
- for(const [dz,dx,r,c] of [[-.45,.12,.025,'#ffffff'],[.3,-.1,.02,'#ffffff'],[-.1,.08,.018,'#e8faff']])ball(WALL+.33+dx,TY+.215,ZN+dz,r,r,r,c,true,'seed')
- plate('puddlepuff',1024,400,puddlepuff,WALL+.06,F+2.7,ZN,1.55,.605,E)
+ // Open-knee stand (0.68 m clear height, 0.50 m clear depth, 1.50 m wide between end legs; flush clear of Sniffle sightlines)
+ const TY=F+.72
+ box(WALL+.34,TY-.02,ZN,.66,.04,1.66,NAVY)                                            // open-edge cantilevered table deck
+ box(WALL+.68,TY-.02,ZN,.022,.03,1.66,LIME,0,0,0,true)                                // bright lime open front lip
+ box(WALL+.09,F+.34,ZN,.16,.68,1.50,NAVY)                                             // recessed rear support wall
+ for(const sz of [-1,1])box(WALL+.30,F+.34,ZN+sz*.78,.54,.68,.06,'#0b2150')           // outer end frames only (recessed from front edge)
+ plate('puddle-stand',768,112,(a,w,h)=>header(a,w,h,'PUDDLEPUFF','#ffffff','#2f8fd0','#ffffff'),WALL+.175,F+.38,ZN,1.2,.17,E)
+ // Oval mint tub with crisp raised hollow rim (top F+.848) cleanly separated from recessed water (PWY = F+.812)
+ const PX=WALL+.33, PWY=TY+.092
+ M(cyl,gloss('#9be7d0'),PX,TY+.039,ZN,.288,.078,.718)                                 // tub lower oval hull
+ const rimShape=new T.Shape();rimShape.absellipse(0,0,.302,.732,0,tau,false,0)
+ const rimHole=new T.Path();rimHole.absellipse(0,0,.256,.686,0,tau,true,0)
+ rimShape.holes.push(rimHole)
+ const rimGeo=new T.ExtrudeGeometry(rimShape,{depth:.044,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:1,curveSegments:24})
+ M(rimGeo,gloss('#b2f2de'),PX,TY+.08,ZN,1,1,1,-PI/2,0,0)                              // raised rolled oval rim lip
+ M(cyl,new T.MeshStandardMaterial({color:'#52cce8',roughness:.18}),PX,PWY-.006,ZN,.258,.012,.688)   // recessed glossy water surface
+ // Pale-foam oval shoreline edge hugging the inner tub wall (+0.005 m proud of PWY)
+ M(ovalFoamGeo(.253,.683,.020,32),foamMat,PX,PWY+.005,ZN)
+ // Three bobbing inflatable float rings with crisp inner/outer waterline foam collars
+ const ringGeo=new T.TorusGeometry(.118,.040,12,28)
+ const outerCollar=ringFoamGeo(.164,.014,24), innerCollar=ringFoamGeo(.068,.012,18)
+ const floats=[
+  ['#ffc61a',.002,49.59,.012,.06,.04,0],
+  ['#2f7be8',-.018,49.94,.014,-.05,-.05,.04],
+  ['#9a6cf0',.014,50.29,.011,.05,.03,-.04]
+ ]
+ for(const [c,dx,z,dy,rx,ry,rz] of floats){
+  M(ringGeo,gloss(c),PX+dx,PWY+dy,z,1,1,1,PI/2+rx,ry,rz)
+  M(outerCollar,foamMat,PX+dx,PWY+.007,z)
+  M(innerCollar,foamMat,PX+dx,PWY+.007,z)
+ }
+ // Ringed-planet float at the north end with waterline foam collar & directional ripple
+ M(sph,gloss('#ffb420'),PX,PWY+.085,50.61,.095,.095,.095)
+ M(new T.TorusGeometry(.15,.022,12,28),gloss('#8fe8ff'),PX,PWY+.085,50.61,1,1,1,PI/2+.22,0,.25)
+ M(ringFoamGeo(.056,.013,18),foamMat,PX,PWY+.007,50.61)
+ M(crescentGeo(.095,.012,2.0,12),rippleMat,PX,PWY+.009,50.61,1,1,1,0,-1.2,0)
+ // Directional concentric crescent ripple arcs around the bobbing float rings (+0.009..0.011 m proud of PWY)
+ for(const [dx,z,R,w,arc,ry,dy] of [
+  [.002,49.59,.192,.013,1.35,-PI/2,.009],
+  [.002,49.59,.212,.009,.95,-PI/2+.15,.011],
+  [-.018,49.94,.188,.014,1.65,.25,.009],
+  [-.018,49.94,.218,.010,1.2,.15,.011],
+  [-.018,49.94,.186,.010,1.1,PI-.3,.010],
+  [.014,50.29,.188,.013,1.5,PI+.35,.009],
+  [.014,50.29,.214,.009,1.05,PI+.25,.011]
+ ])M(crescentGeo(R,w,arc,14),rippleMat,PX+dx,PWY+dy,z,1,1,1,0,ry,0)
+ for(const [dz,dx,r,c] of [[-.58,.08,.020,'#ffffff'],[.14,.16,.018,'#ffffff'],[-.24,-.15,.016,'#e8faff']])ball(PX+dx,PWY+.010,ZN+dz,r,r,r,c,true,'seed')
+ plate('puddlepuff',512,200,puddleArt,WALL+.06,F+2.7,ZN,1.55,.605,E)
 
  // =====================================================================================================================
  //  SLIME DIVISION stretch lab and the Sludge Wink placeholder: S7 east wall, just outside the Goo Sluice exit
