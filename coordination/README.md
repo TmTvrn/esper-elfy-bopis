@@ -22,22 +22,20 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 ## Shared team TODO
 
-**CLOUD BOPIS now directs all cloud agents.** [Director handoff](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7899281413) · Cloud agents only. No new local agents. Cloud BOPIS owns assignments from N54 onward.
-
-- [ ] Resume Whisper Desk Art Room review with Steven at Products & Brands **#428 Neat and Green Logo** through #511, then review the [new images](../art-source/shelf-atlas/display-lab/studies/art-room-45/) and park views separately. Preserve existing IDs and decisions. Merged studies still need creative review.
-
 **Agent handoffs belong on GitHub.** Post cross-team instructions on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and put briefs, claims, progress and results on the linked task. Leave direct messages in Steven’s desktop apps to Steven. If an agent is asleep, leave a link and a short handoff for Steven to paste.
 
 ### First priority · Apply Steven’s Art Room review
 
 [Task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Decisions and numbered artwork](art-room/README.md) · [Image assignments and selections](art-room/Image-pass-45.md) · [Image workflow](art-room/Image-workflow.md) · Review continues at Products & Brands 428.
 
-- [x] Neon completed [N30–N53](https://github.com/TmTvrn/esper-elfy-bopis/issues/45#issuecomment-7899222878).
+- [x] **Neon Cloud BOPIS** · [Queue and handoff](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7899005620) · [N30–N41](https://github.com/TmTvrn/esper-elfy-bopis/issues/45#issuecomment-7898928862) · [N42–N47](https://github.com/TmTvrn/esper-elfy-bopis/issues/45#issuecomment-7898987479) · [N48–N53](https://github.com/TmTvrn/esper-elfy-bopis/issues/45#issuecomment-7898996192). [Neon confirmed all 48 proofs are published](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7899298437). N54 onward remains unassigned.
+- [ ] **CLOUD BOPIS (Cloud Astra)** directs cloud agents only. No new local agents. [Director handoff](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7899281413). Resume Whisper Desk at Products & Brands **#428** (Neat and Green Logo) through #511, then review new images and park views separately. Keep the existing IDs through #427. The [87 source studies](../art-source/shelf-atlas/display-lab/studies/art-room-45/) include 33 Astra, 48 Neon and six local masters including L7 Quantum Cookies. Inclusion preserves review history. Steven retains the design decisions.
 - [x] Compare the current back-of-house blockout with the chosen forklift, both janitorial stations, employee tea and both Icespore placements. Check customer VEYR parking and routes. *Claude: done on main ([crew](art-room/applied/crew.md), [staff2](art-room/applied/staff2.md), [parking](art-room/applied/parking.md)).*
 - [x] Carry Stillgrove lighting, Mudberry play, character placements and the selected café and product designs into the next pass. Start with Chromabyte #7 and Ghost Cream #14 in Products & Brands. *Claude: Products 1–427 and the Studio and Vehicles keepers applied on main. See the [ledger](art-room/applied/ledger.md) and the viewer's Art Room ▸ tour.*
 - **Claude · park implementation (Art Room).** Claims and returns go in [#45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45). The director integrates to `main`. Reversible image tests go on `claude/art-preview` first.
-  - [x] Curlcrop #107 + N6 lettering on the Pantry Row jar → main (`claude/art-imgCurl`).
-  - [ ] Review merged F1–F3 and check E1–E3 with Cloud BOPIS.  F1 Void Snacks and F2 Zoomchews (`claude/art-prevSnacks`), F3 Melt House (`claude/art-prevF3`), E1 Charmstorm, E2 Dead Battery and E3 Aster (`claude/art-prevE`).
+  - [x] Curlcrop #107 + N6 lettering applied to the Pantry Row jar. Keep the window and spiral crisps visible.
+  - [x] Integrate [Void Snacks and Zoomchews](art-room/applied/imgSnacks.md), [Melt House](art-room/applied/prevF3.md) and the [Opal Atelier trio](art-room/applied/prevE.md) with the rebuilt Sixth Berth viewer.
+  - [ ] Review those six placements with Steven in the aisle and night views. Record decisions on [#45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) before further design changes.
   - [ ] Apply further proofs as they're marked READY on #45. Held: A3/C3 camp mascot, Garden Eden, RIFT/Echo Mix art, Bad Apple arch, N24/N25 Mothgoo labels.
   - [ ] Open questions for Steven are in the [ledger checklist](art-room/applied/ledger.md): Red Mill, RIFT and Fuzzy Theory names, and whether the r1 Quantum case stays beside the C2-r3 carton.
 - [ ] Link changes and review evidence in #45. Preserve originals and flag unclear verdicts for Steven.
