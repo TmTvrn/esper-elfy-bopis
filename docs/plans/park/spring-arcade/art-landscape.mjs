@@ -219,16 +219,16 @@ export default function build(){
  const zc=(k,x)=>ZS[k]+.2*sin((x-XW)*.8+k*1.7)
  const gaps=[[8,9.2],[12,13.2],[8.6,9.8]]
  const sand=['#c97054','#d9815a','#e5916a','#c76252','#d8816d','#ed9d76'],caps=['#ffdfac','#ffd0a0','#fff0cd','#ffc091']
- // Raked caps with worn-off corners. The side of each stone darkens at the joint below it.
+ // Raked caps with worn-off corners, warm cream bevel rims, and crisp under-lip shadow ledges.
  function flag(x,y,z,w,h,d,a,top,base='#df8e6c'){
-  const p=local([x,y,z],a),u=w/2,v=d/2,r=Math.min(.046,u*.22,v*.22)
-  if(h<=.05||z>51.8||x<9){
+  const p=local([x,y,z],a),u=w/2,v=d/2,r=Math.min(.05,u*.24,v*.24)
+  if(h<=.042||z>51.92){
    const corner=j=>[j%4===0||j%4===3?-u:u,j%4<2?v:-v]
    for(let i=0;i<4;i++){
     const [s,t]=corner(i),[b,c]=corner(i+1)
     quad(p(s,-h,t),p(b,-h,c),p(b,0,c),p(s,0,t),base,top,.74)
-    quad(p(s,0,t),p(b,0,c),p(b*.94,.018,c*.94),p(s*.94,.018,t*.94),top,'#fff0c5')
-    tri(p(0,.018),p(b*.94,.018,c*.94),p(s*.94,.018,t*.94),top,top,top,.93+.07*sin(i))
+    quad(p(s,0,t),p(b,0,c),p(b*.93,.02,c*.93),p(s*.93,.02,t*.93),top,'#fff3cf')
+    tri(p(0,.02),p(b*.93,.02,c*.93),p(s*.93,.02,t*.93),top,top,top,.93+.07*sin(i))
    }
    return
   }
@@ -236,15 +236,114 @@ export default function build(){
   rim.forEach(([s,t],i)=>{
    const [b,c]=rim[(i+1)%8]
    const A=p(s,0,t),B=p(b,0,c)
-   const C=p(b*.94,.018,c*.94),D=p(s*.94,.018,t*.94)
-   quad(p(s,-h,t),p(b,-h,c),B,A,base,top,.64+.18*cos(i*1.9))
-   quad(A,B,C,D,top,'#fff0c5',.87+.13*sin(i*1.6))
-   tri(p(0,.018),C,D,top,top,top,.96+.04*sin(i*2.2))
+   const C=p(b*.93,.022,c*.93),D=p(s*.93,.022,t*.93)
+   quad(p(s,-h,t),p(b,-h,c),B,A,base,top,.62+.2*cos(i*1.9))
+   quad(A,B,C,D,top,'#fff4d0',.88+.12*sin(i*1.6))
+   tri(p(0,.022),C,D,top,top,top,.96+.04*sin(i*2.2))
+   if(h>=.065)quad(p(s*.92,-h-.014,t*.92),p(b*.92,-h-.014,c*.92),p(b,-h,c),p(s,-h,t),'#4e2137','#7b3944',.78)
   })
  }
  function guide(p){
   gem(p,.082,.027,.055,'#ffb72a',6,sun)
   gem(offset(p,0,-.012,0),.064,.022,.044,sun,5,'#ffffff')
+ }
+ // Sculpted mossy crevice wedge tucked into horizontal masonry seams and coping corners.
+ function creviceMoss(p,w,h,d,a=0,tone=0){
+  const f=local(p,a)
+  const cols=[['#467c32','#8cc638','#d7f04c'],['#1c6e69','#3ac2a8','#88f2d4'],['#6e982c','#b7de3b','#f3f974']][tone%3]
+  for(let i=0;i<3;i++){
+   const u=(i-1)*w*.34,s=1-.18*Math.abs(i-1)
+   gem(f(u,h*.45*s,d*.25),w*.38*s,h*.75*s,d*.65*s,cols[0],5,cols[1])
+   tri(f(u-w*.22,h*.35,d*.5),f(u+w*.22,h*.35,d*.5),f(u,h*1.15*s,d*.18),cols[1],cols[2],cols[2])
+  }
+ }
+ // Painted contact shadow strip on the floor or stone coping.
+ function shadowStrip(x0,z0,x1,z1,y,w,c='#54273a'){
+  const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz)||1,nx=-dz/l*w,nz=dx/l*w
+  quad([x0,y,z0],[x1,y,z1],[x1+nx,y,z1+nz],[x0+nx,y,z0+nz],c,'#8b4c57',.88)
+ }
+ // Flush brass route diamond inlaid into the warm Attic plaza floor (zero walkway obstruction).
+ function routeDiamond(x,z,r=.11){
+  const y=.009,o=r*1.18
+  for(let i=0;i<4;i++){
+   const a=i*PI/2,b=a+PI/2
+   const A=[x+cos(a)*r,y+.003,z+sin(a)*r],B=[x+cos(b)*r,y+.003,z+sin(b)*r]
+   const Ao=[x+cos(a)*o,y,z+sin(a)*o],Bo=[x+cos(b)*o,y,z+sin(b)*o]
+   quad(Ao,Bo,B,A,'#5a2d36','#b8712c')
+   tri([x,y+.006,z],A,B,i%2?sun:gold,gold,i<2?sun:'#d98c2e')
+  }
+ }
+ // Shallow botanical reflecting pool with beveled stone coping, submerged pebbles and sunlit turquoise-gold facets.
+ function waterPool(x0,x1,z0,z1,y){
+  const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,rim=.075
+  // Beveled stone curb framing the shallow basin.
+  flag(cx,y+.006,z0,w+rim,.055,rim*1.4,0,caps[2],'#c97352')
+  flag(cx,y+.006,z1,w+rim,.055,rim*1.4,0,caps[0],'#c97352')
+  flag(x0,y+.006,cz,rim*1.4,.055,d,0,caps[1],'#c97352')
+  flag(x1,y+.006,cz,rim*1.4,.055,d,0,caps[3],'#c97352')
+  // Deep shaded teal-indigo bed + submerged pebbles.
+  const bx0=x0+rim*.5,bx1=x1-rim*.5,bz0=z0+rim*.5,bz1=z1-rim*.5
+  quad([bx0,y-.032,bz0],[bx1,y-.032,bz0],[bx1,y-.032,bz1],[bx0,y-.032,bz1],'#0d3b4d','#196678')
+  for(let i=0;i<5;i++){
+   const px=bx0+(bx1-bx0)*(.18+.64*rnd(i*13+x0*7)),pz=bz0+(bz1-bz0)*(.18+.64*rnd(i*19+z0*5))
+   gem([px,y-.024,pz],.045+.025*rnd(i),.016,.038,i%2?'#d69462':'#388c8c',5,'#ffe2a6')
+  }
+  // Multi-faceted water surface: turquoise shade to luminous aqua with diagonal golden sun shimmer.
+  const nx=4,nz=3,wy=y-.006
+  for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){
+   const u0=bx0+(bx1-bx0)*ix/nx,u1=bx0+(bx1-bx0)*(ix+1)/nx
+   const v0=bz0+(bz1-bz0)*iz/nz,v1=bz0+(bz1-bz0)*(iz+1)/nz
+   const sunBand=(ix+iz)%3===1
+   const cA=sunBand?'#78f0dc':'#1d8f9d',cB=sunBand?'#ffeaa2':'#48d8d0'
+   tri([u0,wy,v0],[u1,wy,v0],[u1,wy,v1],cA,cB,sunBand?'#fff6cc':'#6df0e4',.94)
+   tri([u0,wy,v0],[u1,wy,v1],[u0,wy,v1],cA,sunBand?'#ffe394':'#2ea9b4',cA,.9)
+  }
+ }
+ // Carved brass-lipped stone weir spilling a faceted cascading water sheet onto the tier below.
+ function waterSpill(x,zTop,yTop,zBot,yBot,w){
+  // Carved sandstone + brass spill lip.
+  flag(x,yTop-.008,zTop+.02,w+.12,.048,.16,0,caps[2],'#b96548')
+  quad([x-w*.52,yTop+.012,zTop-.04],[x+w*.52,yTop+.012,zTop-.04],[x+w*.48,yTop+.016,zTop+.06],[x-w*.48,yTop+.016,zTop+.06],gold,sun)
+  // Arched faceted water ribbon (4 vertical bands with white foam crest & aqua shimmer).
+  const segs=4
+  for(let i=0;i<segs;i++){
+   const t0=i/segs,t1=(i+1)/segs
+   const y0=yTop-(yTop-yBot)*t0*t0,y1=yTop-(yTop-yBot)*t1*t1
+   const za=zTop+(zBot-zTop)*t0,zb=zTop+(zBot-zTop)*t1
+   const wa=w*(.48+.08*sin(t0*PI)),wb=w*(.48+.08*sin(t1*PI))
+   quad([x-wa,y0,za],[x+wa,y0,za],[x+wb,y1,zb],[x-wb,y1,zb],i===0?'#f6fff9':i===segs-1?'#d9fff7':'#52e6de',i%2?'#92f7ed':'#fff8df',.96)
+   // Vertical specular streak down center of cascade.
+   quad([x-wa*.28,y0,za-.004],[x+wa*.28,y0,za-.004],[x+wb*.24,y1,zb-.004],[x-wb*.24,y1,zb-.004],'#ffffff','#b8fff6',1)
+  }
+  // Foaming splash ring on the receiving pool surface.
+  for(let i=0;i<8;i++){
+   const a=i*PI/4,b=a+PI/4,r1=w*.42,r2=w*.78
+   tri([x,yBot+.004,zBot],[x+cos(a)*r1,yBot+.005,zBot+sin(a)*r1*.65],[x+cos(b)*r1,yBot+.005,zBot+sin(b)*r1*.65],'#ffffff','#e4fff9','#fff7da')
+   quad([x+cos(a)*r1,yBot+.004,zBot+sin(a)*r1*.65],[x+cos(b)*r1,yBot+.004,zBot+sin(b)*r1*.65],[x+cos(b)*r2,yBot+.002,zBot+sin(b)*r2*.65],[x+cos(a)*r2,yBot+.002,zBot+sin(a)*r2*.65],'#b6fbf2','#47d8d2',.85)
+  }
+ }
+ // Bespoke Esper Elfy standing amber garden lantern on a hooked copper-bronze botanical stem.
+ function lantern(x,y,z,h=.52,yaw=1.05){
+  const f=local([x,y,z],yaw)
+  shade([x,y+.005,z],.17,.14,'#472235')
+  // Beveled dark-teal & brass plinth foot.
+  loft([[0,.11,'#5e2c33'],[.04,.095,green],[.075,.075,gold],[.095,.052,sun]].map(([dy,r,c])=>[f(0,dy),r,r,c]),6)
+  // Hooked fluted bronze stem curving gently forward toward the steps/pool.
+  line([f(0,.08),f(0,h*.55,-.02),f(0,h*.92,.01),f(0,h*1.04,.08),f(0,h*.94,.16)],.018,'#9d5232',6)
+  gem(f(0,h*.55,-.02),.03,.022,.03,gold,6,sun)
+  blade(f(0,h*.82,-.01),yaw+PI,.13,.08,.038,jade,'#d7f661',.03)
+  // Hanging 6-sided faceted bronze cage + celadon cap + glowing lit amber core.
+  const c=f(0,h*.74,.16)
+  rod(f(0,h*.94,.16),offset(c,0,.11,0),.008,gold,.008,4)
+  loft([[.12,0,gold],[.095,.095,jade],[.07,.125,green],[.055,.11,gold]].map(([dy,r,col])=>[offset(c,0,dy,0),r,r,col]),6)
+  loft([[-.085,.075,gold],[-.125,.055,green],[-.155,0,gold]].map(([dy,r,col])=>[offset(c,0,dy,0),r,r,col]),6)
+  for(let i=0;i<6;i++){
+   const a=i*PI/3,ux=cos(a)*.082,uz=sin(a)*.082
+   rod(offset(c,ux,.065,uz),offset(c,ux*.88,-.085,uz*.88),.006,gold,.005,3)
+  }
+  gem(c,.056,.078,.056,'#ffaa22',6,sun)
+  chip(c,.054,.074,.054,AMBER,yaw,0,true)
+  chip(offset(c,0,.012,0),.034,.044,.034,sun,yaw+.5,0,true)
  }
  for(let k=0;k<3;k++){
   const height=(k+1)/2,[xa,xb]=gaps[k],xm=(xa+xb)/2
@@ -257,8 +356,12 @@ export default function build(){
      const [bx,,bz]=p(j?.012:0,0,0)
      block(bx,height-.407+j*.21,bz,w+.006,.205,.39,sand[(i+2*j+k)%6],a)
     }
+    // Recessed horizontal mortar shadow seam + mossy crevice strata between riser courses.
+    quad(p(-w*.49,-.308,.198),p(w*.49,-.308,.198),p(w*.49,-.291,.198),p(-w*.49,-.291,.198),'#522436','#6e3240')
     flag(x,height-.018,z,w-.003,.075,.46,a,caps[(i+2*k)%4])
     if(i%2===0)guide(p(0,-.107,.223))
+    if((i+k)%2===1)creviceMoss(p((i%3-1)*.11,-.302,.206),.19,.042,.075,a,i+k)
+    if((i+k*2)%3===0)creviceMoss(p(w*.34,-.096,.218),.14,.034,.065,a,i+k+1)
    }
   }
   // The fill starts behind the risers, including inside each stair cut.
@@ -291,10 +394,12 @@ export default function build(){
      if(!n){
       const tint=j===0?'#854344':'#b75b4e'
       quad([u,y,a],[u,y,b-.008],[u,y+.235,b-.008],[u,y+.235,a],tint,col,.9+.1*sin(i*9+j))
+      if(near&&j>0)quad([u+.001,y-.006,a],[u+.001,y-.006,b-.008],[u+.001,y+.006,b-.008],[u+.001,y+.006,a],'#4e2135','#6d323e')
       for(let f=0;f<5;f++){
        const v=[u+.002,y+.025+.165*rnd(f+j*20+i),a+.04+(b-a-.08)*rnd(f*7+i*11+j)]
        tri(v,offset(v,0,.019,.018),offset(v,0,.004,.036),f%2?'#a95048':'#ffb985')
       }
+      if(near&&j<=1&&(i+k)%2===0)creviceMoss([u+.008,y+.012,(a+b)/2],.16,.032,.05,PI/2,i+j+k)
      }
      a=b;i++
     }
@@ -303,6 +408,12 @@ export default function build(){
    for(let i=0;i<count;i++)flag(x,h-.018,za+d*(i+.5),.46,.072,d-.006,0,caps[(i+k)%4])
   }
  }
+ // Grounded painted floor contact shadows along the east and south terrace masonry footings + inlaid brass route diamonds.
+ shadowStrip(13.86,47.92,13.86,52.08,.006,.34,'#4d2236')
+ shadowStrip(13.86,48.02,7.55,48.02,.006,-.32,'#4d2236')
+ for(let i=0;i<6;i++)routeDiamond(14.38,47.42+i*.86,.105)
+ for(let i=0;i<4;i++)routeDiamond(15.22,48.12+i*.94,.11)
+ for(let i=0;i<5;i++)routeDiamond(10.65+i*.78,46.12,.095)
  for(let i=0;i<10;i++){
   const x=XW+.3+i*.6
   for(let j=0;j<5;j++)block(x+(j%2?.065:0),j*.285+.14,BACK,.595,.28,.38,sand[(i+j*3)%6])
@@ -313,20 +424,48 @@ export default function build(){
   for(let i=0;i<=n;i++){
    const x=a+(b-a)*i/n
    if(k<2&&x>gaps[k+1][0]&&x<gaps[k+1][1])continue
-   flag(x,(k+1)*.5-.018,z+.05*sin(i*1.3),.448,.05,.49,.06*sin(i),caps[(i+k)%4])
+   const overPool=(k===0&&x>10.65&&x<11.72)||(k===1&&x>10.68&&x<11.82)
+   flag(x,(k+1)*.5-(overPool?-.006:.018),z+.05*sin(i*1.3),.448,.055,.49,.06*sin(i),caps[(i+k)%4])
   }
  }
- // Three miniature fruit in the recessed east return, ribbed in alternating enamel and shadow.
+ // Three-tier shallow reflecting pools & cascading water steps descending diagonally from the twisted tree's skylight.
+ waterPool(10.96,11.66,50.34,50.68,1.50)
+ waterSpill(11.30,50.34,1.49,50.14,.99,.24)
+ waterPool(10.74,11.76,49.42,50.22,1.00)
+ waterSpill(11.24,49.42,.99,49.18,.49,.26)
+ waterPool(10.72,11.64,48.36,49.18,.50)
+ waterSpill(10.88,48.36,.49,48.14,.15,.20)
+ // Ground-level stone catch basin (clear of Plant Room tiles x>=11.2 and Tier 0 stairs x<=9.2).
+ block(10.83,.061,47.98,.72,.122,.48,sand[1])
+ shade([10.83,.005,47.98],.44,.32,'#492134')
+ waterPool(10.50,11.16,47.76,48.20,.16)
+ creviceMoss([10.52,.17,47.78],.18,.045,.08,.4,0)
+ creviceMoss([11.15,.17,47.82],.16,.042,.08,-.3,1)
+ // Four glowing amber botanical garden lanterns framing the terrace corners, stairs and reflecting cascade.
+ lantern(13.52,.50,48.16,.48,.92)
+ lantern(11.96,1.00,49.48,.52,1.15)
+ lantern(9.56,1.50,50.62,.56,.85)
+ lantern(10.18,0,47.82,.64,1.02)
+ glow(11.24,FY+.55,48.82,1.55)
+ glow(13.52,FY+.65,48.16,1.15)
+ // Three miniature fruit in the recessed east return, warmly backlit inside an amber-glowing carved stone alcove.
+ quad([13.662,.51,49.19],[13.662,.51,50.28],[13.662,.955,50.28],[13.662,.955,49.19],'#7d3136','#ffc74d',1)
+ quad([13.662,.955,49.19],[13.662,.955,50.28],[13.86,.955,50.28],[13.86,.955,49.19],'#ffdc7a','#fff5be',1)
+ quad([13.662,.51,49.19],[13.86,.51,49.19],[13.86,.955,49.19],[13.662,.955,49.19],'#6d2c3a','#e08a42',.92)
+ quad([13.662,.51,50.28],[13.662,.955,50.28],[13.86,.955,50.28],[13.86,.51,50.28],'#6d2c3a','#e08a42',.92)
+ block(13.73,.944,49.735,.12,.024,1.04,gold,0,true)
  for(let i=0;i<3;i++){
   const z=49.375+i*.356,c=['#c4589f','#ffbb15','#ff493f'][i],edge=['#732953','#cc6812','#ac1734'][i]
   const row=[[.53,0],[.553,.083],[.631,.12],[.713,.1],[.797,.045],[.85,0]]
   block(13.78,.514,z,.28,.045,.329,'#ed9260')
+  shade([13.779,.538,z],.13,.13,'#582136')
   loft(row.map(([h,r])=>[[13.779,h,z],r,r,c]),16,0,[edge,c,c,c])
   for(let j=0;j<8;j++){
    const p=(h,r)=>[13.779+cos(j*PI/4)*r,h,z+sin(j*PI/4)*r]
    for(let q=1;q<row.length-1;q++)rod(p(...row[q]),p(...row[q+1]),.006,edge,.004,3)
   }
-  guide([13.785,.894,z])
+  rod([13.779,.845,z],[13.785,.872,z],.009,gold,.005,4)
+  guide([13.785,.904,z])
  }
  // Cast enamel shield. The crest is modelled in relief, as is the bevel round the plate.
  const plaque=local([13.857,.836,51.18],PI/2)
@@ -383,34 +522,56 @@ export default function build(){
    gem(q,s,s,s,'#ff9216',7,sun);chip(offset(q,s*.83,s*.4,-s*.2),s*.24,s*.26,s*.2,sun,0,0,true)
   }
  }
- // Two ribbons of copper grow apart around a skylight before exchanging sides.
+ // Two fluted ribbons of copper bark bow wide around an open almond skylight before exchanging sides into arched bough windows.
  const tree=local([11.2,1.46,51],1.02)
- const bark=['#963f35','#cd6140','#f8975c','#ad4933','#723043','#582239','#b95440','#ea8052','#763046','#522238','#bd5144','#e0764b']
+ shade(tree(0,.015,0),.95,.75,'#4b2334')
+ const bark=['#963f35','#d46542','#ff9d62','#ad4933','#6d2c40','#501e36','#bd5641','#f28755','#712d44','#4c1e34','#c55645','#e67b4d']
  for(const s of [-1,1]){
-  const trunk=[[0,.16,.1,.47],[.24,.12,.13,.385],[.57,.07,.13,.297],[.96,.296,.12,.244],[1.32,.384,.05,.221],[1.62,.266,-.08,.197],[1.98,-.018,-.18,.187],[2.26,-.23,-.19,.173],[2.74,-.5,-.16,.135],[3.32,-.59,-.26,.082],[3.6,-.77,-.33,0]]
-  loft(trunk.map(([h,u,d,r])=>[tree(s*u,h,d*s),r,r,ink]),12,.24*s,bark)
+  const trunk=[[0,.18,.08,.44],[.28,.16,.10,.36],[.64,.24,.10,.27],[1.04,.52,.07,.22],[1.42,.58,.02,.20],[1.78,.42,-.04,.185],[2.12,.10,-.08,.175],[2.42,-.18,-.09,.16],[2.86,-.48,-.07,.13],[3.42,-.62,-.16,.085],[3.72,-.80,-.22,0]]
+  loft(trunk.map(([h,u,d,r])=>[tree(s*u,h,d*s),r,r,ink]),12,.26*s,bark)
+  // Flared sculptural root buttresses gripping the upper terrace stone and spring basin.
   for(let i=0;i<3;i++){
-   const a=(i-1)*.81+(s===1?.4:PI+.4)
-   loft([[-.01,.76,.165],[.09,.64,.154],[.26,.41,.169],[.65,.106,.18]].map(([h,r,w])=>[tree(r*cos(a),h,r*.74*sin(a)),w,w,'#cb6641']),6,.2,['#733041','#e37748','#a0433b'])
+   const a=(i-1)*.84+(s===1?.38:PI+.38)
+   loft([[-.01,.82,.155],[.10,.66,.15],[.28,.43,.165],[.68,.12,.175]].map(([h,r,w])=>[tree(r*cos(a),h,r*.74*sin(a)),w,w,'#cb6641']),6,.2,['#6f2d3e','#e87c4b','#a0433b'])
   }
-  const i=s>0?4:7,[h,u,d,r]=trunk[i]
-  const band=q=>[tree(s*(u-q*.51),h+q,s*d),r+.025,r+.025,gold]
-  loft([band(-.051),band(.018),[...band(.043).slice(0,3),sun]],12,.03)
+  // Polished brass graft rings accenting the spiraling almond window and upper crossover.
+  for(const idx of s>0?[4,6]:[3,7]){
+   const [h,u,d,r]=trunk[idx]
+   const band=q=>[tree(s*(u-q*.42),h+q,s*d),r+.028,r+.028,gold]
+   loft([band(-.048),band(.012),[...band(.044).slice(0,3),sun]],12,.03)
+  }
  }
- // Each bough forks under a distinct overlapping fan. Gaps admit sky around the hanging seeds.
+ // Graceful arched sculptural boughs sweep outward from the twisted knot, leaving wide sky sightlines between lobes.
  const leaves=[['#087d71','#b5ed61'],['#21648b','#58dec5'],['#25875b','#f3fb64'],['#423264','#9658af'],['#057c93','#73ee93']]
- const fans=[[-1.61,2.84,.22,1.09],[1.38,3.12,-.38,1.02],[-.41,3.03,1.01,.99],[.44,3.55,-1.02,1.31],[.03,3.88,.06,1.46],[-1.11,3.62,-.51,1.1],[1.21,3.91,.39,1.18],[-.25,4.46,-.01,.89]]
+ const fans=[
+  [-1.92,2.92,.26,1.14], // far left-lower shelf
+  [1.72,3.18,-.32,1.08], // far right-lower shelf (stays south of z=54)
+  [-.72,3.18,1.05,.96],  // left-front mid shelf
+  [.72,3.62,-.96,1.18],  // right-back high shelf
+  [.06,4.28,.08,1.38],   // lifted central crown arch (opens sculptural sky window beneath!)
+  [-1.34,3.88,-.42,1.12],// upper left canopy shelf
+  [1.36,4.08,.36,1.16],  // upper right canopy shelf
+  [-.22,4.78,.02,.92]    // crown crest
+ ]
  fans.forEach(([u,h,d,r],i)=>{
-  const a=tree(u,h,d),b=tree(u*.61,h-.32,d*.78)
-  rod(tree(u*.11,2.03,0),b,.156,'#9f493f',.094,7);rod(b,a,.101,'#c06241',.05)
-  for(let j=0;j<9;j++){
-   const angle=j*tau/9+i*1.95
-   blade(offset(a,0,.072*(j%3),0),angle,r*(.89+.32*rnd(i*6+j)),r*(.12-.43*rnd(i*7+j)),.418*r,...leaves[(j+i*4)%5],r*.35)
+  const rootU=Math.sign(u||1)*.18,rootH=h>3.7?2.55:2.18
+  const p0=tree(rootU,rootH,d*.18)
+  const p1=tree(u*.44,rootH+(h-rootH)*.42+.18,d*.48)
+  const p2=tree(u*.76,h-.16,d*.78)
+  const a=tree(u,h,d)
+  rod(p0,p1,.142,'#8d3e38',.105,7)
+  rod(p1,p2,.108,'#b7583e',.074,6)
+  rod(p2,a,.076,'#d16f48',.044,5)
+  for(let j=0;j<8;j++){
+   const angle=j*tau/8+i*1.95
+   blade(offset(a,0,.068*(j%3),0),angle,r*(.86+.3*rnd(i*6+j)),r*(.14-.38*rnd(i*7+j)),.405*r,...leaves[(j+i*4)%5],r*.34)
   }
  })
- curl(tree(-1.91,2.89,.38),1.02+PI,.94,.72,.28)
- curl(tree(-1.23,2.75,.85),1.25+PI,.49,.47,.165)
- curl(tree(1.68,3.17,-.31),1.11,.83,.61,.24)
+ // Four iconic ribbed spiral curl loops framing the outer wind-swept canopy silhouette.
+ curl(tree(-2.08,2.96,.36),1.02+PI,.98,.74,.29)
+ curl(tree(-1.32,2.86,.88),1.26+PI,.52,.49,.17)
+ curl(tree(1.88,3.24,-.28),1.11,.85,.62,.24)
+ curl(tree(-.92,3.96,-.36),1.02+PI,.62,.52,.19)
  function pendant(p,d,kind){
   const f=local(p),q=f(0,-d)
   line([p,f(.095,-.047),f(.072,-.143),f(0,-.19),q],.015,gold,4)
@@ -426,6 +587,7 @@ export default function build(){
    const b=kind===2?.29:.211
    gem(a(0,-.237),.125,.214,.124,'#ffad39',7,sun)
    gem(a(.008,-.255,.103),.088,.136,.078,rose,7,'#fff1ac')
+   chip(a(.01,-.24,.12),.042,.056,.038,sun,0,0,true)
    for(const s of [-1,1]){
     const arc=[[0,0],[.15,-.16],[b,-.279],[b*.88,-.411],[kind===2?b*1.15:.04,-.498]]
     for(let j=1;j<arc.length;j++){
@@ -441,24 +603,31 @@ export default function build(){
    rod(a(s*.044,y),v,.006,gold,.003,3);gem(v,.022,.039,.022,gold,5,sun)
   }
  }
- for(const [i,u,h,d,drop,kind] of [[0,-1.91,2.77,.34,.57,1],[0,-1.23,2.78,.68,1.09,2],[0,-1.64,2.6,-.45,1.21,0],[2,-.61,2.94,1.12,.66,0],[1,.96,2.93,-.13,1.37,0],[1,1.87,3.03,-.48,.69,1],[6,2.01,3.44,.14,.89,0]]){
+ // Hang living seed gardens along the outer branch arcs with wide breathing room around the central skylight window.
+ for(const [i,u,h,d,drop,kind] of [[0,-2.08,2.82,.34,.60,1],[0,-1.38,2.84,.72,1.12,2],[0,-1.76,2.68,-.42,1.18,0],[2,-.82,3.04,1.12,.68,0],[1,1.16,3.02,-.16,1.32,0],[1,1.98,3.12,-.42,.68,1],[6,2.04,3.62,.14,.92,0]]){
   const anchor=tree(u,h,d)
   rod(tree(...fans[i]),anchor,.045,'#b36537',.024)
   pendant(anchor,drop,kind)
  }
  glow(11.2,FY+1.55,50.8,2.1)
- // Plant Room #129. A locking foot and painted mountain band on fired clay.
+ // Plant Room #129. A locking foot with brass clasp, painted mountain band on fired clay and glowing amber dew-loops.
  const pot=local([12.35,0,47.1],1.44)
  for(let i=0;i<4;i++)for(let j=0;j<3;j++)block(11.5+i*.6,.015,46.45+j*.6,.588,.03,.588,['#cb704d','#aa443a','#df8659'][(i+j)%3])
- shade(pot(0,.032),.68,.55,'#793532')
+ shade(pot(0,.032),.74,.62,'#5e2630')
  loft([[.034,.38,'#873733'],[.054,.443,'#ca762c'],[.115,.443,gold],[.138,.416,green],[.28,.537,'#136963'],[.29,.541,'#af3540'],[.471,.517,'#e86240'],[.505,.536,'#ff9256'],[.551,.522,'#e65835'],[.56,.469,'#ff9661'],[.485,.452,'#712932'],[.505,0,'#522939']].map(([y,r,c])=>[pot(0,y),r,r,c]),20)
+ // Sculpted triangular brass locking clasp on the camera-facing foot collar.
+ {
+  const c0=pot(0,.038,.455),cL=pot(-.105,.128,.455),cR=pot(.105,.128,.455),cM=pot(0,.095,.495)
+  tri(c0,cL,cM,'#b56522',gold,sun);tri(c0,cM,cR,'#9c501c',sun,gold);tri(cL,cR,cM,gold,sun,'#fff6c8')
+  gem(pot(0,.088,.502),.024,.024,.016,ink,5,gold)
+ }
  for(let i=0;i<20;i++){
   const p=(j,e)=>pot(.545*cos(j*tau/20),.306+.07*(j%2)+e,.545*sin(j*tau/20))
   quad(p(i,0),p(i+1,0),p(i+1,.038),p(i,.038),'#ffb163','#fff3cd')
   const a=i*2.4,r=.12+.282*rnd(i)
   chip(pot(cos(a)*r,.512,sin(a)*r),.073,.045,.068,sand[i%6],a)
  }
- for(const [u,h,d,phi,w,v,b,beads] of [[-.08,.974,.005,4.59,.5,.59,.168,true],[.033,1.41,-.052,1.34,.54,.765,.198,true],[.15,.89,.18,1.47,.492,.509,.16,false]]){
+ for(const [u,h,d,phi,w,v,b,beads] of [[-.08,.974,.005,4.59,.5,.59,.168,true],[.033,1.41,-.052,1.34,.54,.765,.198,true],[.15,.89,.18,1.47,.492,.509,.16,true]]){
   const p=pot(u,h,d)
   line([pot(0,.495),pot(.014,.705),p],.043,'#c9822f',7)
   loft([-.05,.025].map(q=>[offset(p,0,q,0),.068,.068,q>0?sun:gold]),9)
@@ -472,7 +641,10 @@ export default function build(){
  const arc=Array.from({length:17},(_,i)=>hoop(.95*cos(i*PI/16),1.72+.98*sin(i*PI/16)))
  line([hoop(.95,.18),...arc,hoop(-.95,.18)],.032,'#ffbc40',7)
  for(const i of [2,5,8,11,14])gem(arc[i],.06,.061,.056,'#df8233',6,sun)
- for(const s of [-1,1])loft([[.03,.132,'#633233'],[.256,.086,'#a85328'],[.264,.099,gold],[.31,.099,sun],[.313,0,gold]].map(([h,r,c])=>[hoop(.95*s,h),r,r,c]),8)
+ for(const s of [-1,1]){
+  shade(hoop(.95*s,.031),.2,.17,'#552330')
+  loft([[.03,.132,'#633233'],[.256,.086,'#a85328'],[.264,.099,gold],[.31,.099,sun],[.313,0,gold]].map(([h,r,c])=>[hoop(.95*s,h),r,r,c]),8)
+ }
  glow(12.35,FY+.04,47.1,1.1)
  // The first seed. Heads and hands are tilted towards the petal trail.
  function eye(f,u,y,d,r,border='#fcfbd8',pupil=ink,du=0){
@@ -603,7 +775,7 @@ export default function build(){
   const [x,y,z]=post(0,0,.035)
   sign('ROOT TO CANOPY',x,FY+y,z,.917,.187,green,1.06,'#ffe1a2')
  }
- // Alternate pleated violet plants, sulphur cushions, blue moss and the tall coral forks.
+ // Alternate pleated violet plants, sulphur cushions, blue moss, coral forks, citron domes, star blossoms and terracotta alcove pots.
  function tuft(x,y,z,r,k){
   const p=[x,y,z]
   shade(offset(p,0,.004,0),r*.93,r*.7,'#48263b')
@@ -620,6 +792,63 @@ export default function build(){
    else chip(offset(p,r*.51*cos(a),r1*.38,r*.42*sin(a)),r1*.548,r1*.692,r1*.417,k===1?['#d8f136','#a5d615','#eeeb47'][i%3]:['#279dbc','#47dacc','#59c0e6'][i%3],a,.43)
   }
  }
+ // Sculptural polygonal citron-lime botanical cushion (echoing the faceted green domes on the sunlit stone ledges).
+ function cushion(x,y,z,r){
+  const p=[x,y,z]
+  shade([x,y+.004,z],r*1.12,r*.92,'#462236')
+  loft([[0,r*.98,'#1c6b5a'],[r*.24,r*1.04,'#6eb52c'],[r*.52,r*.76,'#c5e83a'],[r*.68,r*.28,'#eefb68'],[r*.74,0,'#fff8a8']].map(([dy,rad,col])=>[[x,y+dy,z],rad,rad*.92,col]),8,.22,['#2d8a4e','#9fd936','#e2f754','#68b031'])
+  for(let i=0;i<6;i++){
+   const a=i*PI/3+.25
+   blade([x+cos(a)*r*.75,y+.02,z+sin(a)*r*.75],a,r*.55,r*.28,r*.22,'#1e766b','#96e86b',r*.06)
+  }
+ }
+ // Alien 5-petal ivory-gold star blossoms on slender jade stems.
+ function starBloom(x,y,z,r){
+  shade([x,y+.004,z],r*.85,r*.65,'#482337')
+  for(let b=0;b<3;b++){
+   const ang=b*2.15+x*3,dist=r*(.28+.24*(b%2)),h=r*(.75+.38*(b===1?1:0))
+   const bx=x+cos(ang)*dist,bz=z+sin(ang)*dist
+   rod([x,y,z],[bx,y+h,bz],.012,'#349b63',.008,4)
+   blade([x,y+.02,z],ang+.5,r*.52,r*.35,r*.14,green,'#8be25d',r*.08)
+   const top=[bx,y+h,bz]
+   for(let j=0;j<5;j++){
+    const a=j*tau/5+b,p1=offset(top,cos(a)*r*.28,r*.06,sin(a)*r*.28)
+    const pL=offset(top,cos(a-.45)*r*.12,r*.02,sin(a-.45)*r*.12),pR=offset(top,cos(a+.45)*r*.12,r*.02,sin(a+.45)*r*.12)
+    tri(top,pL,p1,'#ffe9a8','#fffdf2','#ffffff');tri(top,p1,pR,'#ffd97d','#ffffff','#fff7dc')
+   }
+   gem(offset(top,0,r*.05,0),r*.08,r*.08,r*.08,gold,5,sun)
+  }
+ }
+ // Sculpted miniature terracotta nursery pot with cream slip chevron, painted contact shadow and vibrant alien flora.
+ function terraPot(x,y,z,r=.10,variant=0){
+  const p=[x,y,z]
+  shade([x,y+.004,z],r*1.28,r*1.05,'#4c2235')
+  loft([[0,r*.68,'#7a312c'],[r*.45,r*.82,green],[r*.55,r*.86,'#b33c38'],[r*1.18,r*1.04,'#e26c44'],[r*1.32,r*1.08,'#ff9a60'],[r*1.36,r*.92,'#5d272d'],[r*1.15,0,'#45212c']].map(([dy,rad,c])=>[[x,y+dy,z],rad,rad,c]),10)
+  for(let i=0;i<10;i++){
+   const a=i*tau/10,b=(i+1)*tau/10,ry=y+r*(.82+.12*(i%2)),ry2=y+r*(.82+.12*((i+1)%2))
+   quad([x+cos(a)*r*.98,ry,z+sin(a)*r*.98],[x+cos(b)*r*.98,ry2,z+sin(b)*r*.98],[x+cos(b)*r*.99,ry2+r*.12,z+sin(b)*r*.99],[x+cos(a)*r*.99,ry+r*.12,z+sin(a)*r*.99],'#ffb66a','#fff3cc')
+  }
+  const top=[x,y+r*1.25,z]
+  if(variant===0){
+   rod(top,offset(top,0,r*.9,0),r*.12,jade,r*.08,4)
+   blade(offset(top,0,r*.6,0),x*2,r*1.35,r*.95,r*.45,jade,'#d7fa5a',r*.35)
+   blade(offset(top,0,r*.4,0),x*2+PI,r*1.15,r*.75,r*.38,'#158c7e','#8bf38d',r*.28)
+   gem(offset(top,0,r*1.05,0),r*.22,r*.22,r*.22,'#ff9b24',6,sun)
+  }else if(variant===1){
+   for(let i=0;i<6;i++)blade(top,i*PI/3+z,r*1.25,r*(.95+.25*(i%2)),r*.42,i%2?'#892872':'#c44aa0',i%2?'#ff84cf':'#ffb3d9',r*.2)
+   gem(offset(top,0,r*.3,0),r*.24,r*.3,r*.24,rose,6,sun)
+  }else if(variant===2){
+   line([top,offset(top,r*.2,r*.8,0),offset(top,-r*.1,r*1.45,0)],r*.09,'#b8682e',4)
+   gem(offset(top,-r*.1,r*1.65,0),r*.34,r*.42,r*.34,'#ff8c1e',7,sun)
+   chip(offset(top,-r*.1,r*1.72,0),r*.16,r*.2,r*.16,sun,0,0,true)
+  }else{
+   for(let i=0;i<5;i++){
+    const a=i*tau/5
+    chip(offset(top,cos(a)*r*.42,r*.35,sin(a)*r*.42),r*.42,r*.55,r*.38,i%2?'#29a9c4':'#57e5d2',a,.35)
+   }
+   gem(offset(top,0,r*.85,0),r*.24,r*.34,r*.24,'#ff5174',6,'#ffd59b')
+  }
+ }
  for(const [x,z,y,r,k] of [
   [13.445,48.632,.46,.203,0],[13.384,48.959,.46,.158,3],[13.214,49.102,.46,.167,2],
   [13.483,49.768,.96,.216,1],[13.441,50.109,.96,.174,0],[13.226,49.781,.96,.27,2],
@@ -627,10 +856,20 @@ export default function build(){
   [12.628,51.417,1.46,.211,1],[11.491,51.649,1.46,.151,2],[10.16,50.886,1.46,.187,0],
   [9.951,50.416,1.46,.124,1],[8.303,50.49,1.46,.384,2],[8.14,50.996,1.46,.261,1],
   [7.86,49.963,.96,.225,0],[8.36,49.682,.96,.268,1],[9.766,49.659,.96,.133,3],
-  [11.603,50.174,.96,.157,0],[11.255,50.161,.96,.14,3],[11.634,48.512,.46,.169,0],
-  [10.193,48.513,.46,.168,3],[9.655,48.56,.46,.149,2],[9.944,49.136,.46,.136,1]
+  [11.84,50.16,.96,.157,0],[10.64,50.15,.96,.14,3],[11.74,48.46,.46,.169,0],
+  [10.193,48.513,.46,.168,3],[9.655,48.56,.46,.149,2],[9.944,49.136,.46,.136,1],
+  [13.98,48.16,0,.22,0]
  ])tuft(x,y,z,r,k)
- // Trail map and specimen window on the existing north face of the ridge screen.
+ // Sculptural citron dome cushions & alien white-gold star blossoms across the terraces and foreground plinth.
+ for(const [x,y,z,r] of [[13.28,1.00,50.08,.25],[12.56,1.00,49.68,.21],[10.88,1.50,51.48,.22],[10.22,.50,48.72,.18]])cushion(x,y,z,r)
+ for(const [x,y,z,r] of [[13.94,0,48.42,.24],[13.96,0,48.80,.18],[13.38,1.00,49.42,.16],[12.78,1.50,50.48,.16],[10.42,0,48.02,.17]])starBloom(x,y,z,r)
+ // Terracotta nursery pots tucked into the terrace alcoves + a second curious Pod Guard seed sprite on Tier 0.
+ for(const [x,y,z,r,v] of [
+  [13.38,.50,48.52,.11,0],[13.18,.50,48.36,.09,2],[9.54,.50,48.38,.10,1],[9.78,.50,48.42,.085,3],
+  [13.06,1.00,50.14,.105,1],[12.82,1.00,50.22,.09,0],[10.02,1.00,49.38,.10,2],[12.86,1.50,51.42,.11,3]
+ ])terraPot(x,y,z,r,v)
+ bean([13.06,.50,48.56],1.18,.095,true)
+ // Trail map and backlit specimen window on the existing north face of the ridge screen.
  for(let i=0;i<9;i++){
   const x=6.84+i*.66,h=2.46+.56*sin(i*2.3)
   const p=(u,y,d=0)=>[x+u,y,45.56+d]
@@ -643,12 +882,14 @@ export default function build(){
   if(i%2===0)block(x+.328,.104,45.694,.495,.041,.058,'#5ffae8',0,true)
  }
  block(10.98,1.285,45.718,2.21,.776,.036,ink)
+ quad([9.90,.92,45.742],[12.06,.92,45.742],[12.06,1.66,45.742],[9.90,1.66,45.742],'#6a293c','#ffba4a',.96)
  for(const y of [.9,1.68])block(10.98,y,45.807,2.235,.043,.21,gold)
  for(let i=0;i<5;i++){
   const p=[10.136+.419*i,.948,45.845]
   gem(p,.164,.071,.124,gold)
   rod(p,offset(p,0,.277,0),.013,jade)
   gem(offset(p,0,.31,0),.073,.135,.074,[rose,jade,gold,'#ad51da','#ff7547'][i],7,sun)
+  chip(offset(p,0,.34,.06),.026,.038,.024,sun,0,0,true)
   for(const s of [-1,1])line([offset(p,s*.149,0,0),offset(p,s*.149,.39,0),offset(p,s*.089,.487,0),offset(p,0,.514,0)],.013,gold,4)
  }
  line([[11.97,2.09,45.75],[11.46,2.09,45.75],[10.594,2.416,45.75],[11.356,2.716,45.75],[10.681,3.086,45.75]],.018,gold)
@@ -656,7 +897,7 @@ export default function build(){
   const x=10.681+.221*sin(i*PI/3)
   gem([x,3.195+.164*cos(i*PI/3),45.751],.051,.068,.041,sun,5)
  }
- // A short receding rhythm of hanging lanterns on the underside of the deck.
+ // A receding rhythm of hanging lanterns, copper root ceiling inlay tendrils and hanging floral baskets under the deck.
  for(let i=0;i<5;i++){
   const x=11.62-i*1.41,z=46.818+i*.14
   const p=[x,4.703,z]
@@ -668,32 +909,51 @@ export default function build(){
    tri(lower,v(j),v(j+1),sun,j%2?'#268979':'#99d498',jade)
   }
   pendant(p,.493+.162*(i%2),i%3===1?0:1)
+  // Sweeping copper root tendrils weaving along the underside between adjacent ceiling brackets.
+  if(i<4){
+   const nx=x-1.41,nz=z+.14
+   line([[x,4.89,z-.887],[(x+nx)/2,4.96,z-.42],[nx,4.89,nz-.887]],.024,'#c96c3a',5)
+   line([[x,4.89,z-.887],[(x+nx)/2+.15,4.93,z+.05],[nx,4.89,nz]],.018,'#9d4b34',4)
+  }
+  // Hanging terracotta floral baskets alternating along the ceiling walkway rhythm.
+  if(i<3){
+   const bx=x-.68,bz=z-.22,by=4.18-.14*(i%2)
+   rod([bx,4.95,bz],[bx,by+.22,bz],.014,gold,.012,4)
+   loft([[0,.08,gold],[.12,.18,'#b54537'],[.18,.21,'#e67346'],[.20,.16,'#52222c']].map(([dy,rad,c])=>[[bx,by+dy,bz],rad,rad,c]),8)
+   for(let k=0;k<5;k++){
+    const a=k*tau/5+i
+    blade([bx+cos(a)*.14,by+.18,bz+sin(a)*.14],a,.28,-.22,.09,k%2?jade:'#5cb543','#d4f966',.06)
+    gem([bx+cos(a)*.13,by+.24,bz+sin(a)*.13],.045,.055,.045,k%2?rose:'#ffad39',5,sun)
+   }
+  }
  }
- // One vertex-colour draw for all the small carved details, with no extra lights.
- const carved=new T.BufferGeometry()
- carved.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
- carved.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
- const grove=new T.Mesh(carved,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
- grove.name='Drifting Terrace · copper grove'
- add('landscape2',grove)
 
  // 4. SEED DUTY (#139): a nursery table in front of the lowest terrace. A shield-shaped green sign with a brass sprout roundel and
- //    a red "Seed duty" ribbon; a tray of seedling pots; and the seed sprite on the run (an original alien seed with leaf-tops).
+ //    a red "Seed duty" ribbon; terracotta pots with colorful alien seedlings; stacked spare pots; painted floor contact shadow;
+ //    and a faceted Pod Guard seed sprite on the run (merged into grove to save 4 tube draw calls).
  //    The armoured Pod Guard himself stands in the A4 north bay (art-garden.mjs); this piece carries the rest of the scene.
  // =====================================================================================================================
  {
-  const tx=8.9,tz=47.05,ty=FY+.72
+  const tx=8.9,tz=47.05,ty=FY+.72,ly=.72
+  shade([tx,.006,tz],1.06,.56,'#4d2336')
   put('box',tx,ty-.03,tz,1.7,.07,.7,STONE[2]);put('box',tx,ty+.01,tz,1.74,.03,.74,BRASS)
-  for(const [sx,sz] of [[-.75,-.28],[.75,-.28],[-.75,.28],[.75,.28]])put('box',tx+sx,FY+.34,tz+sz,.1,.68,.1,'#6a4a2a')
-  put('box',tx,FY+.16,tz,1.5,.05,.6,'#6a4a2a')
-  // tray of clay pots with seedlings
-  put('box',tx+.15,ty+.05,tz,1.1,.08,.5,'#5d4129')
-  for(let i=0;i<5;i++){
-   const x=tx-.25+i*.22,z=tz+(i%2?.1:-.1)
-   put('flute',x,ty+.18,z,.075,.15,.075,CLAY);put('round',x,ty+.28,z,.05,.03,.05,'#4a3320')
-   put('spire',x,ty+.35,z,.025,.17,.025,LEAFG[i%4],0,0,.0);put('round',x-.04,ty+.43,z,.05,.015,.035,LEAFG[(i+1)%4],0,0,.5);put('round',x+.04,ty+.43,z,.05,.015,.035,LEAFG[(i+2)%4],0,0,-.5)
+  for(const [sx,sz] of [[-.75,-.28],[.75,-.28],[-.75,.28],[.75,.28]]){
+   put('box',tx+sx,FY+.34,tz+sz,.1,.68,.1,'#6a4a2a')
+   shade([tx+sx,.008,tz+sz],.12,.12,'#3c1a2d')
+   loft([[0,.075,gold],[.08,.075,'#a35927'],[.11,.068,sun]].map(([dy,r,c])=>[[tx+sx,dy,tz+sz],r,r,c]),6)
   }
-  // shield sign on two posts: dark green shield with brass rim, the sprout roundel and the red ribbon
+  put('box',tx,FY+.16,tz,1.5,.05,.6,'#6a4a2a')
+  // Lower nursery shelf: stacked terracotta pots & a copper watering flask.
+  for(const [dx,dz,r,v] of [[-.48,-.06,.085,0],[-.26,.08,.08,1],[.12,-.04,.09,3],[.44,.06,.08,2]])terraPot(tx+dx,.185,tz+dz,r,v)
+  loft([[.19,.09,'#8d3f2e'],[.26,.11,'#d4733d'],[.36,.07,gold],[.42,.04,sun]].map(([y,r,c])=>[[tx-.06,y,tz+.12],r,r,c]),8)
+  line([[tx-.02,.28,tz+.12],[tx+.14,.34,tz+.12],[tx+.20,.38,tz+.12]],.016,gold,4)
+  // Tabletop bevelled seedling propagation tray with 6 detailed terracotta pots & colorful alien sprouts.
+  put('box',tx+.06,ty+.05,tz,1.22,.08,.52,'#5d4129')
+  for(let i=0;i<6;i++){
+   const px=tx-.42+i*.19,pz=tz+(i%2?.11:-.11)
+   terraPot(px,ly+.088,pz,.068,i%4)
+  }
+  // Shield sign on two posts: dark green shield with faceted brass rim, the sprout roundel and the red ribbon.
   for(const dx of [-.68,.68])beam([tx+dx,FY+.7,tz+.3],[tx+dx,FY+2.3,tz+.3],.03,'#4a3a22')
   put('box',tx,FY+1.9,tz+.28,1.5,.62,.06,'#1f5a3b');put('box',tx,FY+1.9,tz+.25,1.58,.7,.05,BRASS)
   put('tri',tx,FY+1.43,tz+.28,1.2,.5,.06,'#1f5a3b',0,0,PI);put('tri',tx,FY+1.41,tz+.25,1.3,.56,.05,BRASS,0,0,PI)
@@ -701,15 +961,22 @@ export default function build(){
   put('seed',tx,FY+1.62,tz+.16,.012,.05,.012,'#6aa84a');put('round',tx-.045,FY+1.72,tz+.16,.05,.012,.03,'#8fc04b',0,0,.5);put('round',tx+.045,FY+1.72,tz+.16,.05,.012,.03,'#8fc04b',0,0,-.5)
   sign('Seed duty',tx,FY+1.95,tz+.2,1.2,.28,'#b3232f',0,'#f6e7c8')
   sign('Pod guard',tx,FY+2.2,tz+.2,.9,.2,'#1f5a3b',0,'#e8c25a')
-  // the seed sprite: a bean body, two leaf tops, wide eyes, arms thrown up, root legs mid-stride, on the table's east end
-  const sx=tx+.62,sy=ty+.2
-  put('seed',sx,sy+.17,tz,.14,.2,.12,'#c79255');put('round',sx-.05,sy+.43,tz,.07,.02,.045,'#6aa84a',0,0,.6);put('round',sx+.05,sy+.43,tz,.07,.02,.045,'#8fc04b',0,0,-.6)
-  for(const e of [-1,1]){put('seed',sx+e*.05,sy+.2,tz-.1,.04,.045,.02,'#fff1c4');put('seed',sx+e*.05,sy+.2,tz-.115,.018,.02,.01,'#241a1a')}
-  put('seed',sx,sy+.1,tz-.11,.03,.02,.01,'#241a1a')
-  tube([[sx-.13,sy+.2,tz],[sx-.22,sy+.3,tz],[sx-.25,sy+.4,tz]],.012,'#a67840',false,true);tube([[sx+.13,sy+.2,tz],[sx+.22,sy+.28,tz],[sx+.26,sy+.38,tz]],.012,'#a67840',false,true)
-  tube([[sx-.05,sy+.02,tz],[sx-.12,sy-.05,tz],[sx-.2,sy-.04,tz]],.012,'#a67840',false,true);tube([[sx+.05,sy+.02,tz],[sx+.04,sy-.07,tz],[sx+.1,sy-.09,tz]],.012,'#a67840',false,true)
+  // Upgraded faceted Pod Guard seed sprite mid-stride on the table's east end (with twin leaf ears, brass sash badge and contact shadow).
+  const sx=tx+.66,sz=tz-.02
+  bean([sx,ly+.028,sz],.62,.145,true)
+  // Tiny dark-green & brass Pod Guard duty sash on the sprite's chest.
+  gem([sx+.03,ly+.16,sz-.11],.042,.042,.024,green,6,gold)
+  gem([sx+.03,ly+.16,sz-.125],.02,.02,.015,sun,5)
   glow(tx,FY+.05,tz,1.2)
  }
+
+ // One vertex-colour draw for all the small carved details (terraces, pools, lanterns, tree, flora & Seed Duty nursery), with no extra lights.
+ const carved=new T.BufferGeometry()
+ carved.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ carved.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ const grove=new T.Mesh(carved,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ grove.name='Drifting Terrace · copper grove'
+ add('landscape2',grove)
 
  // =====================================================================================================================
  // 6. YARD SOLUTIONS tree silhouette (#152): a tall slender tree as the focal point of a small seating ring at the west end of the nook,

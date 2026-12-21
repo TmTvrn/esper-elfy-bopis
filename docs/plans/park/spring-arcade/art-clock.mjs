@@ -150,7 +150,75 @@ function foundry(){
   hoop((a,b)=>f(a,b,.038),r*.19,r*.162,hot,10)
   gem(f(0,0,.06),r*.104,r*.104,r*.104,'#fd4c62')
  }
- return {tri,quad,finish,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,marble,bloom,wheel}
+ function escWheel(f,r,n=12,phase=0,tone=BR){
+  const at=(a,b,d=0)=>f(...polar(a,b*r),d)
+  hoop(f,r*.88,r*.11,tone,n*2);hoop((u,v)=>f(u,v,.01),r*.42,r*.07,gold,n)
+  for(let i=0;i<n;i++){
+   const a=phase+i*TAU/n,da=TAU/n
+   tri(at(a,.86),at(a+da*.42,.86),at(a+da*.68,1.14),hot,.55,.85,1.25)
+   if(i%3===0)rod(at(a,.12),at(a,.84),r*.038,tone)
+  }
+  hoop((u,v)=>f(u,v,.024),r*.17,r*.14,hot,8)
+  gem(f(0,0,.038),r*.085,r*.085,r*.085,CORAL)
+ }
+ function archPanel(f,w,h,core='#ffa948',edge='#2e1538'){
+  const hw=w*.5,hh=h*.5
+  const c=[f(-hw,-hh),f(hw,-hh),f(hw,hh),f(-hw,hh)]
+  const mid=f(0,hh*.08,.006)
+  for(let i=0;i<4;i++)tri(mid,c[i],c[(i+1)%4],i%2?core:'#ffbf64',.95,.22,.22)
+  for(let i=0;i<4;i++)rod(c[i],c[(i+1)%4],.014,BR2)
+  const iw=hw*.82,ih=hh*.82
+  const ic=[f(-iw,-ih,.009),f(iw,-ih,.009),f(iw,ih,.009),f(-iw,ih,.009)]
+  for(let i=0;i<4;i++)rod(ic[i],ic[(i+1)%4],.009,gold)
+  hoop((u,v)=>f(u,v+hh*.06,.012),Math.min(iw,ih)*.72,.016,BR,14)
+  for(let i=0;i<6;i++){
+   const a=i*PI/3,rr=Math.min(iw,ih)*.68
+   rod(f(0,hh*.06,.011),f(rr*cos(a),hh*.06+rr*sin(a),.011),.008,BR2)
+  }
+  quad(f(-hw,-hh,-.004),f(hw,-hh,-.004),f(hw,hh,-.004),f(-hw,hh,-.004),edge,.7,.7,.9,.9)
+ }
+ function brassKey(f,s,ang=0){
+  const rot=(u,v,d=0)=>f(u*cos(ang)-v*sin(ang),u*sin(ang)+v*cos(ang),d)
+  for(const j of [-1,1])hoop((u,v)=>rot(u+j*s*.95,v+s*.36),s*1.04,s*.42,hot,8)
+  hoop((u,v)=>rot(u,v-s*.12,.01),s*.42,s*.24,gold,8)
+  rod(rot(0,0),rot(0,-s*1.65),s*.24,gold)
+  gem(rot(0,-s*.12,.02),s*.24,s*.24,s*.24,ivory)
+ }
+ function shadowPatch(p,rx,rz,c='#2b1734',n=12){
+  const [x,h,z]=p
+  for(let i=0;i<n;i++){
+   const a=j=>[x+cos(j*TAU/n)*rx,h,z+sin(j*TAU/n)*rz]
+   tri(p,a(i),a(i+1),c,.42,1,1)
+  }
+ }
+ return {tri,quad,finish,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,marble,bloom,wheel,escWheel,archPanel,brassKey,shadowPatch}
+}
+// Merged additive vertex-colored glow builder (outer vertices fade cleanly to 0,0,0).
+function glow(){
+ const xyz=[],rgb=[],col=new T.Color()
+ function pt([x,h,z],c,l){xyz.push(x,Y(h),-z);col.set(c).multiplyScalar(l).toArray(rgb,rgb.length)}
+ function tri(a,b,c,t,i,j,k){pt(a,t,i);pt(b,t,j);pt(c,t,k)}
+ function halo(f,r,c,intensity=.32,n=14){
+  const o=f(0,0)
+  for(let i=0;i<n;i++){
+   const a=i*TAU/n,b=(i+1)*TAU/n
+   tri(o,f(r*cos(a),r*sin(a)),f(r*cos(b),r*sin(b)),c,intensity,0,0)
+  }
+ }
+ function shaft(topA,topB,botA,botB,c,intensity=.16){
+  const tMid=mix(topA,topB,.5),bMid=mix(botA,botB,.5)
+  tri(tMid,topA,botA,c,intensity,0,0);tri(tMid,botA,bMid,c,intensity,0,0)
+  tri(tMid,bMid,botB,c,intensity,0,0);tri(tMid,botB,topB,c,intensity,0,0)
+ }
+ function finish(group='clock1'){
+  if(!xyz.length)return
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}))
+  m.name='Clock Garden Glow · '+group;ctx.group(group).add(m)
+ }
+ return {halo,shaft,finish}
 }
 // Soft gear-shaped light, additive: the "gear shadow" thrown by the Loopworks wheels at night.
 let gearMat
@@ -206,11 +274,90 @@ export default function build(){
 
  // ====================================================================================================================
 
- const metal=foundry()
- const {tri,quad,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,marble:orb,bloom,wheel}=metal
+ const metal=foundry(),aura=glow()
+ const {tri,quad,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,marble:orb,bloom,wheel,escWheel,archPanel,brassKey,shadowPatch}=metal
  const CX=-33.6,CZ=40.5,WX=-35.16,NZ=51.5
  const jewel=(p,r,c)=>gem(p,r,r,r,c)
  const ring=(p,r,w,c,n=12)=>hoop((u,v)=>plus(p,[u,0,v]),r,w,c,n)
+
+ // ====================================================================================================================
+ // MID-DISTANCE & BACKGROUND WALL HOROLOGY (strictly flush against walls, well behind marble tracks & automata)
+ // ====================================================================================================================
+ {
+  // West wall: x = -35.395..-35.35 (marble tracks sit at x = -35.16 ± 0.154 -> back edge -35.314, >= 3.6 cm clearance).
+  const wRibs=[43.1,44.6,46.1,47.6,49.1,50.6,51.75]
+  for(const z of wRibs){
+   rod([-35.374,1.02,z],[-35.374,4.28,z],.017,BR)
+   gem([-35.368,1.06,z],.04,.07,.13,gold);gem([-35.368,4.24,z],.045,.08,.14,hot)
+  }
+  for(let i=0;i<wRibs.length-1;i++){
+   const zMid=(wRibs[i]+wRibs[i+1])*.5,span=wRibs[i+1]-wRibs[i]-.22
+   archPanel(face([-35.394,1.62,zMid]),span,.98,'#ffaa48')
+   archPanel(face([-35.394,3.92,zMid]),span*.94,.58,'#ffbe5c')
+   hoop(face([-35.376,3.56,zMid]),span*.5,.046,BR,14,0,PI)
+   jewel([-35.368,3.56+span*.5,zMid],.044,hot)
+   aura.halo(face([-35.356,1.68,zMid]),.62,'#ffae42',.14,12)
+   aura.halo(face([-35.356,3.94,zMid]),.52,'#ffc964',.13,12)
+  }
+  // Master horizontal brass drive shaft & upper escapement rail (flush at x = -35.36)
+  rod([-35.36,1.58,43.35],[-35.36,1.58,51.48],.024,gold)
+  rod([-35.36,3.92,43.3],[-35.36,3.92,51.52],.018,BR)
+  for(const z of [43.85,45.35,46.85,48.35,49.85,51.18]){
+   escWheel(face([-35.358,3.92,z]),.21,12,.4*z,gold)
+   gem([-35.352,1.58,z],.032,.07,.06,BR2)
+  }
+  // Interlocking background wall gears, escapements & mounted brass keys
+  for(const [z,h,r,n,esc] of [
+   [43.85,1.82,.39,14,false],[44.32,1.48,.21,10,true],
+   [45.32,1.72,.44,16,false],[46.62,1.86,.46,16,false],[46.16,1.50,.23,10,true],
+   [49.10,1.54,.30,12,false],[49.10,2.48,.25,10,true],
+   [51.24,1.66,.27,12,false],[51.24,2.58,.33,14,false]
+  ]){
+   const wf=face([-35.355,h,z])
+   if(esc)escWheel(wf,r,n,.5*z,gold)
+   else wheel(wf,r,n,.45*z)
+  }
+  // Delicate recessed wall pendulum & escapement anchor behind Tick-Top's bell (Bay 1)
+  {
+   const pf=face([-35.356,1.94,45.88])
+   hoop(pf,.15,.03,hot,10,.2,PI-.2)
+   rod(pf(0,0),pf(.06,-.52),.013,gold)
+   hoop((u,v)=>pf(.06+u,-.56+v,.006),.088,.082,hot,12)
+   jewel(pf(.06,-.56,.014),.036,CORAL)
+  }
+  // Mounted wall wind-up keys on brass escutcheon rings
+  for(const [z,h,s,ang] of [[43.75,3.16,.14,-.35],[46.30,2.02,.105,.42],[44.36,3.76,.095,.25],[48.38,3.78,.095,-.28]]){
+   const kf=face([-35.356,h,z])
+   hoop(kf,s*1.25,.028,BR2,12)
+   brassKey(kf,s,ang)
+  }
+  // North wall: z = 51.72..51.68 (Track 3 runs at z = 51.5, back edge 51.654; Seed Clock blades reach 51.61).
+  const nRibs=[-35.38,-34.0,-32.6,-31.28]
+  for(const x of nRibs){
+   rod([x,1.02,51.715],[x,4.28,51.715],.017,BR)
+   gem([x,1.06,51.705],.13,.07,.04,gold);gem([x,4.24,51.705],.14,.08,.045,hot)
+  }
+  for(let i=0;i<nRibs.length-1;i++){
+   const xMid=(nRibs[i]+nRibs[i+1])*.5,span=nRibs[i+1]-nRibs[i]-.2
+   archPanel(dial([xMid,2.30,51.72]),span,2.35,'#ffae4c')
+   hoop(dial([xMid,3.55,51.70]),span*.48,.044,BR,14,0,PI)
+   aura.halo(dial([xMid,2.45,51.68]),.82,'#ffb448',.16,12)
+  }
+  // NW corner gear train linking Silica's trunnion stand into the North Seed Clock
+  for(const [x,h,r,n,esc] of [[-34.72,2.24,.40,14,false],[-34.44,1.56,.25,10,true],[-34.56,2.94,.28,12,false]]){
+   const nf=dial([x,h,51.685])
+   if(esc)escWheel(nf,r,n,.6*x,gold)
+   else wheel(nf,r,n,.5*x)
+  }
+  brassKey(dial([-31.82,1.62,51.68]),.115,.32)
+  // East wall: flush backlit panels & drive rod behind Loopworks wheel train (clear of Station 4 & glass chute)
+  for(const z of [43.0,45.0,47.0,49.0]){
+   archPanel((u,v,d=0)=>[-26.312-d,3.25+v,z-u],1.66,1.82,'#ffa644')
+  }
+  rod([-26.33,3.25,42.5],[-26.33,3.25,49.2],.022,BR)
+  for(const z of [42.05,44.0,46.0,48.0,50.0,51.7])rod([-26.31,2.2,z],[-26.31,4.28,z],.015,BR)
+ }
+
  // Wheel train above the existing east wall run. Apertures alternate open and enamel.
  for(const [z,h,r,n] of [[43.4,3.3,.94,20],[45.1,3.3,.65,14],[46.15,3.95,.45,10],[46.1,2.65,.42,10],[47.2,3.8,.56,12],[48.4,3.1,.72,16]]){
   const f=(u,v,d=0)=>[-26.39-d,h+v,z-u]
@@ -233,38 +380,54 @@ export default function build(){
   }
   hoop(g,1.014,.035,hot,36)
   hoop((u,v)=>g(u,v,.01),.626,.023,gold,24)
+  hoop((u,v)=>g(u,v,.012),.34,.018,BR,18)
   for(let i=0;i<12;i++){
    const a=i*TAU/12,pt=(r,d)=>g(...polar(a,r),d)
+   rod(pt(.16,.016),pt(.61,.016),.009,BR)
    blade(pt(.62,.028),pt(.986,.028),.115,gold,[0,0,-1])
    blade(pt(.675,.06),pt(.955,.06),.095,ivory,[0,0,-1])
-   jewel(pt(.58,.028),.027,hot)
+   jewel(pt(.58,.028),.027,hot);jewel(pt(.34,.022),.019,ivory)
   }
   for(const [a,r] of [[.89,.84],[3.48,.66]]){
    rod(g(0,0,.09),g(...polar(a,r),.09),.043,gold)
    blade(g(...polar(a,.15),.105),g(...polar(a,r),.105),.125,'#ffb832',[0,0,-1])
+   rod(g(...polar(a,.18),.118),g(...polar(a,r*.92),.118),.012,ivory)
   }
   hoop((u,v)=>g(u,v,.132),.154,.095,hot,14)
   jewel(g(0,0,.15),.106,'#ef164e');jewel(g(-.034,.046,.235),.026,ivory)
-  // Waxing crescent pendulum, actually open between the cusps.
+  aura.halo((u,v)=>g(u,v,.06),.55,'#ffbc58',.18,14)
+  // Waxing crescent pendulum, actually open between the cusps, with escapement crown & warm glow.
+  escWheel(dial([-31.53,3.98,51.50]),.19,10,.2,hot)
   rod([-31.53,3.98,51.48],[-31.59,2.96,51.21],.027)
+  for(let k=1;k<=5;k++)jewel(mix([-31.53,3.98,51.48],[-31.59,2.96,51.21],k/6),.036,k%2?hot:gold)
   const cres=(i,r)=>[-31.59+.26*cos(i*PI/14),2.98-r*sin(i*PI/14),51.21]
   for(let i=0;i<14;i++){
    if(i<13)tri(cres(i,.26),cres(i+1,.26),cres(i+1,.065),hot,.65,.63,1.4)
    if(i>0)tri(cres(i,.26),cres(i+1,.065),cres(i,.065),hot,.65,1.4,1.22)
   }
+  line(sample(14,t=>[-31.59+.255*cos(t*PI),2.98-.068*sin(t*PI),51.19]),.012,ivory,4)
   jewel([-31.56,3.42,51.34],.083,TEAL)
+  aura.halo(dial([-31.59,2.96,51.40]),.78,'#ffd070',.34,16)
  }
  // Silica tips in the arched trunnion stand at the corner.
  {
   const f=face([-35.08,2.41,50.601])
   const tilt=(u,v,d=0)=>f(.86*u+.51*v,.86*v-.51*u,d)
   hoop(f,.487,.084,hot,16,0,PI)
+  // Arch crest finial & geared trunnion pivot rings
+  blade(f(0,.48,.02),f(0,.70,.02),.072,hot,[1,0,0])
   for(const s of [-1,1]){
+   blade(f(.06*s,.49,.01),f(.18*s,.62,.01),.042,gold,[1,0,0])
    rod(f(.45*s,-1.384),f(.45*s,0),.048)
    rod(f(.46*s,0),f(.064*s,0),.024)
+   hoop((u,v)=>f(.45*s+u,v,.032),.098,.024,gold,10)
    jewel(f(.443*s,0,.03),.072,hot)
+   shadowPatch([-35.08,1.036,50.601+.45*s],.14,.14,'#291532')
   }
   lathe(null,[[-.47,0],[-.46,.218,hot],[-.36,.218,gold],[-.32,.175,hot],[-.22,.166,'#76fff2'],[0,.044,'#94ffe1'],[.22,.177,'#8ef6e5'],[.33,.17,'#f9c66a'],[.37,.216,hot],[.465,.208,gold],[.47,0,hot]],10,tilt)
+  // Flowing golden sand stream inside waist & bright cut-glass glints
+  rod(tilt(0,.30,.04),tilt(0,-.30,.04),.016,hot)
+  rod(tilt(0,.22,.055),tilt(0,-.20,.055),.007,ivory)
   for(const s of [-1,1]){
    rod(tilt(.134*s,.3,.124),tilt(0,0,.048),.012,ivory)
    rod(tilt(.134*s,-.3,.124),tilt(0,0,.048),.012,ivory)
@@ -272,6 +435,7 @@ export default function build(){
    rod([x,h,z],[x,h-.26,z],.009)
    gem([x,h-.28,z],.04,.086,.04,s<0?CORAL:TEAL)
   }
+  aura.halo(tilt,.44,'#7cfce8',.22,12)
   const head=tilt(0,.646)
   gem(head,.204,.192,.21,'#6df1d9')
   for(const s of [-1,1]){
@@ -283,12 +447,15 @@ export default function build(){
  // The one-note launch. Strong fluting draws the eye into the screw lift.
  const mast=(u,h,v=0)=>[CX+v,h,CZ+u]
  lathe(mast(0,0),[[0,.394],[.07,.409,gold],[.105,.371,hot],[.16,.326,BR2],[.57,.212,'#1b8e93'],[.616,.255,gold],[.686,.242,hot],[.72,.107,BR2],[2.48,.086,gold],[2.55,.13,hot],[2.586,0,gold]],14)
+ // Scalloped brass gear-flange foot & corkscrew ratchet collar
  for(let i=0;i<14;i++){
   const a=i*TAU/14
   const r=(s,h)=>mast(s*cos(a),h,s*sin(a))
   rod(r(.33,.135),r(.216,.578),.014,gold)
   blade(r(.34,.119),r(.32,.289),.055,hot,[sin(a),0,cos(a)])
+  gem(r(.425,.055),.038,.05,.038,gold)
  }
+ ring(mast(0,.96),.24,.045,hot,16)
  for(let i=0;i<11;i++)block(CX+.091,.755+.159*i,CZ,.07,.06,.14,i%2?hot:BR)
  jewel(mast(0,2.603),.117,hot)
  const rack=face([-33.55,1.74,39.978])
@@ -300,6 +467,8 @@ export default function build(){
   const t=['#51cafa','#bce841','#ffd334','#ff535a','#e86cff'][i]
   lathe(rack(x,lo,.188),[[0,.046],[.035,.052,hot],[-.3-lo,.052,t,1.62],[-.267-lo,.054,gold]],7)
   rod(rack(x,lo+.055,.239),rack(x,-.327,.239),.008,t)
+  rod(rack(x+.018,lo+.07,.244),rack(x+.018,-.33,.244),.006,ivory)
+  jewel(rack(x,-.275,.188),.032,hot);jewel(rack(x,lo+.02,.188),.028,gold)
  }
  rod(mast(0,.633,.12),rack(-.172,-1.06,.32),.02)
  line(sample(30,t=>rack(-.172-.153*t+.043*cos(t*TAU*5),-1.06+.384*t,.32+.04*sin(t*TAU*5))),.015,hot)
@@ -324,7 +493,9 @@ export default function build(){
   }
   for(let i=0;i<8;i++){
    const a=i*PI/8
-   blade(f(0,.862,-.031),f(.384*cos(a),.27+.13*sin(a),-.24*sin(a)-.075),.114,i%2?'#a0405b':'#712746')
+   const tip=f(.384*cos(a),.27+.13*sin(a),-.24*sin(a)-.075)
+   blade(f(0,.862,-.031),tip,.114,i%2?'#a0405b':'#712746')
+   if(i%2===0)rod(f(.14*cos(a),.83,-.03),tip,.008,gold)
   }
   lathe(f(0,0),[[.33,.072],[.47,.145,TEAL],[.574,.104,'#52f6ed'],[.631,.123,BR],[.831,.155,TEAL],[.898,.165,wine],[.94,.062,hot],[1.09,.056,TEAL]],9)
   orb(f(0,1.284),.263,'#46c9c6','#ff463f')
@@ -338,10 +509,14 @@ export default function build(){
   for(let i=0;i<3;i++)rod(f(i*.044,.49,.163),f(.041+i*.044,.718,.124),.021,[gold,CORAL,'#6abaff'][i])
   rod(f(.091,1.114,.156),f(.966,1.075,.031),.021,hot)
   gem(f(.978,1.064,.021),.082,.071,.132,'#ff650d')
+  // Glowing molten glass drips falling into the trumpet throat
+  for(const [dy,r] of [[.02,.034],[-.065,.024],[-.135,.018]])jewel(f(.98,1.00+dy,.025),r,dy>0?ivory:'#ffaa33')
   const funnel=f(.985,.624)
   bloom(funnel,.418,10)
   orb(f(.976,.911),.097,'#ff4b19')
   for(const i of [-1,0,1])gem(f(.98+.134*i,.969-.042*i*i),.026,.06,.026,hot)
+  aura.halo((u,v)=>f(.98+u,1.05+v,.05),.36,'#ff8c28',.34,12)
+  aura.halo((u,v)=>f(.985+u,.78+v,.08),.52,'#ff7426',.28,14)
   rod(mast(0,2.39),plus(funnel,[0,-.214,0]),.055)
  }
 
@@ -404,7 +579,13 @@ export default function build(){
   const f=face([-35.29,2.046,z])
   wheel(f,r,14,z>49?PI/14:0)
   lathe([-35.128,1.026,z],[[0,.247],[.06,.259,gold],[.122,.339,hot],[.157,.339,BR2]],12)
+  shadowPatch([-35.128,1.035,z],.34,.38,'#281430')
   rod(f(0,-.94,.085),f(0,0,.085),.061)
+  // Ornate brass A-frame cheek struts & bearing rivets anchoring wheel shafts
+  for(const s of [-1,1]){
+   rod(f(.26*s,-.98,.08),f(.05*s,-.12,.085),.022,BR)
+   jewel(f(.22*s,-.92,.11),.028,hot)
+  }
   for(const a of [.58,3.71]){
    const p=f(...polar(a,r*.855),.255)
    rod(f(...polar(a,r*.855)),p,.04)
@@ -412,12 +593,27 @@ export default function build(){
    orb(plus(p,[0,.143,0]),.114,z>49?'#ff3665':'#389aff')
   }
  }
+ // Glowing miniature violet-gold lotus crest tucked between the twin cam wheels (below Track 3)
+ {
+  const lp=[-35.12,2.56,49.10]
+  rod([-35.18,1.04,49.10],plus(lp,[0,-.12,0]),.022,BR)
+  shadowPatch([-35.18,1.035,49.10],.11,.11,'#281430')
+  bloom(lp,.175,6)
+  orb(plus(lp,[0,.105,0]),.074,'#c26cff',ivory)
+  aura.halo(face(plus(lp,[.06,.06,0])),.28,'#ff9ce4',.20,10)
+ }
  // Tick-Top. The seesaw under the spring throws a coral hammer into the bell.
  {
   const p=face([-35.11,1.034,44.68])
+  shadowPatch([-35.11,1.035,44.68],.31,.33,'#281430')
+  shadowPatch([-35.04,1.035,44.68+.424],.12,.12,'#281430')
+  shadowPatch([-35.11,1.035,44.68+1.21],.24,.24,'#281430')
   line(sample(32,t=>p(.124*sin(TAU*4*t),.05+.475*t,.124*cos(TAU*4*t))),.031,hot)
   lathe(p(0,0),[[0,.259],[.063,.235,gold],[.094,0,hot]],10)
   lathe(p(0,.421),[[0,.069],[.109,.218,hot],[.184,.342,'#14d6d1'],[.267,.37,'#ff4a57'],[.3,.36,hot],[.397,.205,TEAL],[.452,.124,wine],[.463,0,hot]],12)
+  // Crisp concentric enamel & gold spinner bands + bottom brass finial tip
+  ring(p(0,.605),.368,.022,ivory,16);ring(p(0,.722),.374,.024,hot,16)
+  jewel(p(0,.395),.048,gold)
   key((a,b)=>p(a-.281,b+.906,-.084),.112)
   for(const s of [-1,1]){
    const q=p(.093*s,.91,.11)
@@ -427,8 +623,13 @@ export default function build(){
   bloom(p(0,1.041,-.069),.162)
   rod(p(0,.478,.137),p(.916,.307,.145),.043,TEAL)
   rod(p(.424,.003,.137),p(.424,.417,.137),.059)
+  // Miniature brass ratchet gear on the seesaw pivot fulcrum
+  escWheel((u,v,d=0)=>p(.424+u,.39+v,.178+d),.105,10,.3,hot)
   jewel(p(.909,.303,.149),.097,CORAL)
+  // Brass bell with arched yoke frame & shiny specular glint
+  hoop((u,v)=>p(1.21+u,.62+v),.26,.032,BR,12,0,PI)
   lathe(p(1.21,.288),[[0,.211],[.052,.225,hot],[.346,.131,gold],[.41,.067,hot],[.63,.031,gold]],9)
+  rod(p(1.21,.34,.20),p(1.21,.64,.12),.01,ivory)
   rod(p(1.21,.908),p(1.21,.908,-.28),.05)
   jewel(p(1.21,.265),.081,CORAL)
   for(let i=-1;i<=1;i++)rod(p(1.45,.341),p(1.58,.341+i*.114),.014,ivory)
@@ -439,22 +640,39 @@ export default function build(){
   block(-35.166,1.38,47.32,.492,.07,1.336,BR)
   for(const u of [-1,0,1]){
    const q=f(.392*u,.038,u?.122:-.14),k=f(.34*u,.292,u?.138:-.09),hip=f(.13*u,.685)
+   shadowPatch([q[0],1.418,q[2]],.15,.15,'#3b2218')
    lathe(q,[[-.04,.135],[.031,.133,gold],[.074,.082,hot]],8)
    rod(q,k,.065);rod(k,hip,.065,'#7a4174')
    for(let i=0;i<5;i++)rod(mix(k,hip,.12+i*.17),mix(k,hip,.204+i*.17),.089,'#e99ad4')
    jewel(k,.086,BR)
   }
   lathe(f(0,0),[[.559,.144],[.63,.255,hot],[.73,.32,'#a766df'],[.964,.312,'#cd8df5'],[1.057,.224,'#bc84ea'],[1.104,.099,hot],[1.11,0,wine]],9)
+  // Sculpted brass dome chimney crown & vent collar on lantern head
+  lathe(f(0,1.08),[[0,.175],[.04,.185,gold],[.09,.125,BR2],[.14,.14,hot],[.175,0,gold]],8)
+  ring(f(0,.73),.328,.024,gold,14);ring(f(0,.97),.318,.024,hot,14)
   for(const u of [-1,1]){
    const g=(x,y)=>f(x+u*.136,y+.843,.299)
    hoop(g,.128,.121,'#f79735',8);hoop((a,b)=>plus(g(a,b),[.012,0,0]),.098,.099,ivory,8)
    for(const s of [-1,1])rod(g(-.069*s,-.069),g(.069*s,.069),.011,BR2)
+   aura.halo((a,b)=>plus(g(a,b),[.03,0,0]),.26,'#ffd978',.24,10)
+  }
+  // Secondary stubby brass balance arm with miniature pressure gauge on right flank
+  {
+   const sh=f(.22,.82,.04),el=f(.42,.74,.10),dialP=f(.44,.86,.13)
+   rod(sh,el,.036,BR);jewel(el,.048,hot)
+   hoop((u,v)=>plus(dialP,[.01,v,u]),.082,.078,ivory,10)
+   hoop((u,v)=>plus(dialP,[.015,v,u]),.088,.02,gold,10)
+   rod(plus(dialP,[.02,0,0]),plus(dialP,[.02,.048,.03]),.009,wine)
   }
   key((u,v)=>f(u+.11,v+1.279),.131)
   const cup=f(-.536,.697)
   rod(f(-.185,.785),cup,.055)
+  jewel(f(-.36,.74),.055,hot)
   ring(cup,.187,.027,hot);ring(plus(cup,[0,-.153,0]),.121,.027,hot)
-  for(let i=0;i<8;i++)rod(plus(cup,[.17*cos(i*PI/4),0,.17*sin(i*PI/4)]),plus(cup,[.109*cos((i+1)*PI/4),-.153,.109*sin((i+1)*PI/4)]),.014,hot)
+  for(let i=0;i<8;i++){
+   rod(plus(cup,[.17*cos(i*PI/4),0,.17*sin(i*PI/4)]),plus(cup,[.109*cos((i+1)*PI/4),-.153,.109*sin((i+1)*PI/4)]),.014,hot)
+   rod(plus(cup,[.17*cos(i*PI/4),0,.17*sin(i*PI/4)]),plus(cup,[.109*cos((i-1)*PI/4),-.153,.109*sin((i-1)*PI/4)]),.01,gold)
+  }
   orb(plus(cup,[0,.072,0]),.124,'#ff6c12')
  }
 
@@ -474,6 +692,7 @@ export default function build(){
   block(x,.207,z,.876,.019,1.925,'#c86239')
   // The Turning Tree retail carton already stands on the far corner of
   // the top. Wrap its three exposed faces and give it a punched gold sprig.
+  shadowPatch([-31.047,1.015,46.57],.19,.24,'#1c4f4c')
   block(-31.047,1.204,46.57,.303,.391,.397,'#12635c')
   for(const h of [1.038,1.356,1.39])block(-31.047,h,46.57,.308,.015,.403,hot)
   for(const side of [-1,1])block(-31.047,1.207,46.57+.179*side,.31,.326,.021,'#e79934')
@@ -493,8 +712,8 @@ export default function build(){
    for(const h of [.209,.812])block(x+.429*s,h,z+.962*t,.073,.056,.104,gold)
   }
   label(logo(windwonder),1.168,.389,-30.249,.891,z,'Windwonder')
-  // Each boxed figure occupies a different window. Emerald surveyor, red
-  // spinning bell and blue spring-footed observatory with an open wind key.
+  // Each boxed figure occupies a different window with an individualized silhouette:
+  // 0: Emerald Surveyor Bot, 1: Crimson Pagoda Bell Automaton, 2: Cobalt Tripod Observatory Bot.
   for(let i=0;i<3;i++){
    const zz=z+.566*(i-1),c=['#0fa286','#dd3f35','#525be1'][i]
    const f=face([-30.435,.43,zz])
@@ -506,28 +725,70 @@ export default function build(){
     block(-30.403,.632+.193*s,zz,.18,.038,.526,c)
     block(-30.311,.632+.193*s,zz,.009,.012,.481,hot)
     blade(f(.223*s,.381,.126),f(.109*s,.376,.126),.024,hot)
+    blade(f(.215*s,.04,.124),f(.14*s,.045,.124),.018,gold)
    }
-   key((u,v)=>f(.114+u,v+.29,.045),.046)
-   const j=i===0
-   lathe(f(-.021,0),[[.086,.058],[.114,.116,gold],[.143,.121,hot],[.224,i===1?.051:.098,j?'#3aedbe':i===1?'#ff534b':'#978dff'],[.267,.043,c],[.286,0,hot]],7)
-   for(const s of [-1,1]){
-    rod(f(.055*s,.039),f(.062*s,.12),.013,gold)
-    gem(f(.055*s,.038),.038,.022,.036,hot)
-    jewel(f(.045*s-.025,.188,.086),.02,ivory)
+   hoop((u,v)=>f(u,v+.24,.118),.185,.014,gold,12,.15,PI-.15)
+   shadowPatch([-30.41,.461,zz],.075,.11,'#140b1d')
+   if(i===0){
+    // Emerald Surveyor Bot: plump dome torso, top antenna finial, twin wide eyes, splayed brass feet & right-side key
+    lathe(f(-.02,.02),[[.065,.045],[.095,.108,'#2be3b8'],[.155,.118,'#3aedbe'],[.208,.092,gold],[.242,.056,hot],[.265,0,gold]],9)
+    rod(f(-.02,.26),f(-.02,.328),.011,hot);jewel(f(-.02,.338),.024,ivory)
+    ring(f(-.02,.155),.121,.015,hot,12)
+    for(const s of [-1,1]){
+     rod(f(-.02+.055*s,.038),f(-.02+.064*s,.112),.013,gold)
+     gem(f(-.02+.058*s,.036),.042,.022,.042,hot)
+     rod(f(-.02+.105*s,.168),f(-.02+.152*s,.128,.025),.011,gold)
+     jewel(f(-.02+.158*s,.124,.028),.022,hot)
+     jewel(f(-.02+.042*s,.184,.095),.024,ivory);jewel(f(-.02+.042*s,.184,.114),.011,ink)
+    }
+    brassKey((u,v,d=0)=>f(.13+u,.22+v,.03+d),.042,-.18)
+   }else if(i===1){
+    // Crimson Pagoda Bell Automaton: tall stepped red cone bell, golden porthole eye, pointed spire finial & key
+    lathe(f(-.02,.02),[[.042,.118,gold],[.065,.112,'#f2433c'],[.135,.094,'#ff5648'],[.152,.102,hot],[.228,.062,'#dd3530'],[.252,.068,gold],[.308,.024,hot],[.342,0,ivory]],9)
+    for(const s of [-1,1])gem(f(-.02+.062*s,.036),.032,.024,.034,hot)
+    const ph=(u,v,d=0)=>f(-.02+u,.162+v,.088+d)
+    hoop(ph,.044,.014,hot,10);hoop((u,v)=>ph(u,v,-.004),.034,.032,ink,10)
+    jewel(ph(.006,.008,.01),.015,ivory)
+    brassKey((u,v,d=0)=>f(.125+u,.225+v,.035+d),.043,.15)
+   }else{
+    // Cobalt Tripod Observatory Bot: fluted saucer parasol skirt, 3 spring tripod legs, big twin brass owl goggles
+    lathe(f(-.02,.02),[[.115,.134,hot],[.132,.138,'#7b74f0'],[.182,.102,'#9c93ff'],[.218,.048,gold],[.232,0,hot]],10)
+    for(let k=0;k<3;k++){
+     const a=k*TAU/3+.3,lx=-.02+.082*cos(a),ld=.058*sin(a)
+     line(sample(14,t=>f(lx+.012*cos(t*TAU*3),.035+.10*t,ld+.012*sin(t*TAU*3))),.009,gold)
+     gem(f(lx,.034,ld),.028,.02,.028,hot)
+    }
+    for(const s of [-1,1]){
+     const g=(u,v,d=0)=>f(-.02+.054*s+u,.268+v,.058+d)
+     hoop(g,.046,.042,hot,10);hoop((u,v)=>g(u,v,.006),.031,.03,ivory,8)
+     jewel(g(0,0,.014),.013,ink)
+    }
+    brassKey((u,v,d=0)=>f(.132+u,.24+v,.032+d),.044,-.28)
    }
-   if(i===2)for(const s of [-1,1])jewel(f(.057*s-.015,.28,.052),.044,hot)
   }
-  // Side escapement serves as the clock medallion viewed from the entrance.
+  // Side escapement serves as the clock medallion viewed from the entrance, framed in an ornate brass bezel plaque.
   const end=dial([x,.592,46.29])
+  quad(end(-.38,-.34,-.012),end(.38,-.34,-.012),end(.38,.32,-.012),end(-.38,.32,-.012),'#3a1936',.85,.85,1.05,1.05)
+  for(const [a,b] of [[[-.38,-.34],[.38,-.34]],[[.38,-.34],[.38,.32]],[[.38,.32],[-.38,.32]],[[-.38,.32],[-.38,-.34]]]){
+   rod(end(a[0],a[1],-.004),end(b[0],b[1],-.004),.014,gold)
+  }
+  for(const sx of [-1,1])for(const sy of [-1,1])blade(end(.36*sx,.30*sy,.004),end(.25*sx,.20*sy,.004),.024,hot,[0,0,-1])
   hoop(end,.296,.286,jade,20);hoop((a,b)=>end(a,b,.01),.303,.028,hot,20)
-  for(let i=0;i<12;i++)jewel(end(...polar(i*PI/6,.229),.015),.022,hot)
+  hoop((a,b)=>end(a,b,.006),.336,.024,BR,20)
+  for(let i=0;i<12;i++){
+   const a=i*PI/6
+   jewel(end(...polar(a,.229),.015),.022,hot)
+   gem(end(...polar(a,.342),.006),.024,.024,.018,gold)
+  }
   for(const a of [1.47,-.5])rod(end(0,0,.016),end(...polar(a,.186),.016),.014,ivory)
-  // Windup Envoy. Antique iron, vermilion lamellar coat and lit spring barrel.
+  jewel(end(0,0,.024),.034,'#ef164e')
+  // Windup Envoy. Antique iron, vermilion lamellar coat, armored pauldrons and lit spring barrel.
   const f=face([-30.51,1.013,46.831])
   foot(f(0,.002),.159,'#306055',1.55)
   const iron='#65526a'
   for(const s of [-1,1]){
    const p=f(.143*s,s===1?.098:.044,s*.041)
+   shadowPatch([p[0],1.015,p[2]],.09,.08,'#1b4c49')
    rod(f(.051*s,.206),p,.054,iron,6)
    block(p[0],p[1],p[2],.149,.084,.116,'#ae292c')
    block(p[0]+.054,p[1]-.026,p[2],.049,.031,.123,BR)
@@ -535,8 +796,15 @@ export default function build(){
    rod(f(.108*s,.336),elbow,.048,iron,6)
    rod(elbow,hand,.052,wine,6);jewel(hand,.059,iron)
    jewel(f(.117*s,.338,.074),.032,hot)
+   // Layered vermilion-and-gold shoulder pauldrons & helmet ear-bolts
+   quad(f(.09*s,.385,.085),f(.22*s,.325,.085),f(.22*s,.325,-.085),f(.09*s,.385,-.085),'#e93836',1.1,.8,.65,.95)
+   rod(f(.22*s,.325,.085),f(.22*s,.325,-.085),.011,gold)
+   jewel(f(.124*s,.456,0),.026,gold)
   }
   lathe(f(0,0),[[.139,.079],[.175,.171,gold],[.319,.127,iron],[.352,.143,hot],[.379,.119,iron],[.487,.1,'#958090'],[.528,.061,iron],[.544,.05,gold],[.601,.033,wine],[.622,0,hot]],8)
+  // Helmet crest ridge & visor rim
+  blade(f(0,.56,.03),f(0,.67,.03),.032,hot,[1,0,0])
+  rod(f(-.09,.512,.118),f(.09,.512,.118),.012,gold)
   key((u,v)=>f(u-.178,.512+v,-.088),.074)
   for(let i=1;i<=7;i++){
    const a=TAU*i/8
@@ -553,20 +821,42 @@ export default function build(){
   hoop((u,v)=>f(u,v+.256,.177),.085,.082,ink,8)
   hoop((u,v)=>f(u,v+.256,.18),.081,.014,gold,8)
   line(sample(23,t=>f(.052*cos(t*TAU*3),.206+.091*t,.184+.014*sin(t*TAU*3))),.014,'#ffb412')
-  // Enamel crescent and a sleeping seed, geared to the Envoy's right hand.
+  aura.halo((u,v)=>f(u,v+.256,.205),.22,'#ffb438',.28,12)
+  // Enamel crescent and sleeping seed cluster, geared to the Envoy's right hand.
   const g=face([-30.495,1.018,47.476])
+  shadowPatch([-30.495,1.015,47.476],.19,.20,'#1b4c49')
   lathe(g(0,0),[[0,.168],[.036,.149,gold],[.063,.059,hot]],10)
-  for(const s of [-1,1])blade(g(0,.065),g(.206*s,.241),.079,'#e02b51',[0,1,0])
+  ring(g(0,.032),.174,.018,hot,14)
+  for(const s of [-1,1]){
+   blade(g(0,.065),g(.206*s,.241),.079,'#e02b51',[0,1,0])
+   rod(g(.02*s,.07,.03),g(.19*s,.235,.045),.009,gold)
+  }
   line(sample(14,t=>g(.193*cos(t*PI),.239-.149*sin(t*PI),.05)),.014,hot)
   gem(g(0,.156),.077,.071,.121,'#ff9328');blade(g(0,.193),g(.11,.261),.036,hot)
+  for(const [du,dv,c] of [[-.07,.165,'#ffb842'],[.072,.17,'#ff6b3d'],[0,.215,ivory]])jewel(g(du,dv,.022),.034,c)
+  aura.halo((u,v)=>g(u,v+.18,.07),.24,'#ff9b38',.24,10)
   rod(f(.275,.331,.058),g(-.168,.198,.048),.011)
   key((u,v)=>g(u+.223,.147+v,.018),.036)
+  // Brass Turning Tree in planter pot with miniature gear emblem on front face
   const tree=face([-30.592,1.014,47.989])
+  shadowPatch([-30.592,1.015,47.989],.15,.15,'#1b4c49')
   lathe(tree(0,0),[[0,.112],[.14,.13,'#bb6339'],[.175,.139,gold],[.179,0,ink]],9)
+  escWheel((u,v,d=0)=>tree(u,.092+v,.132+d),.062,10,.2,hot)
   rod(tree(0,.128),tree(.018,.417),.018)
   for(const s of [-1,0,1]){
    const a=s===0?1.85:s===1?.73:2.57,p=tree(.013,.24+(1-Math.abs(s))*.138)
    line(sample(14,t=>plus(p,[.02*sin(TAU*t),.237*cos(t*PI)*sin(a)*.5+.117*sin(a)+.055*sin(TAU*t)*cos(a),.12*(1+cos(t*PI))*cos(a)-.055*sin(TAU*t)*sin(a)])),.013,hot)
+   rod(p,plus(p,[.01,.20*sin(a),.17*cos(a)]),.008,ivory)
+  }
+  // Tiny countertop bench stories: stray brass key, watchmaker's oiler, coiled spring & pocket cog
+  {
+   shadowPatch([-30.90,1.015,47.20],.12,.09,'#1b4c49')
+   const flat=(x0,z0)=>(u,v,d=0)=>[x0+v,1.022+d,z0+u]
+   brassKey(flat(-30.90,47.20),.044,.52)
+   shadowPatch([-30.95,1.015,47.76],.13,.16,'#1b4c49')
+   escWheel(flat(-30.92,47.66),.068,10,.3,gold)
+   lathe([-30.97,1.014,47.82],[[0,.042],[.055,.046,gold],[.085,.018,hot],[.13,.007,ivory]],8)
+   line(sample(22,t=>[-30.89+.042*cos(t*TAU*3),1.02+.028*t,47.87+.042*sin(t*TAU*3)]),.007,hot)
   }
  }
 
@@ -580,23 +870,83 @@ export default function build(){
   block(-34.847,.529,z-.524,.104,.746,.097,'#772c50')
   hoop((u,v)=>[-34.781,.583+v,z+u],.504,.033,BR,10,.35,PI-.35)
   jewel([-34.777,.715,z-.529],.039,hot)
-  for(let i=0;i<5;i++){
-   const zz=z+.181*(i-2),c=[CORAL,TEAL,'#838aff','#ffc63e','#ef5dff'][(i+j)%5]
-   if(j%3===1){
-    block(-34.816,.378,zz,.09,.389,.161,c)
-    block(-34.767,.379,zz,.012,.288,.126,ink)
-    key((a,b)=>[-34.75,.411+b,zz+a],.031)
-    jewel([-34.759,.308,zz],.048,c)
-   }else{
-    const r=.562-.111*((i+j)%2)
-    lathe([-34.818,.173,zz],[[0,.071],[.052,.078,gold],[r,.078,c],[r+.047,.069,hot]],6)
-    for(let k=0;k<3;k++)jewel([-34.763,.297+.123*k,zz],.061,k===1?ivory:c)
-    rod([-34.734,.257,zz-.046],[-34.734,r+.141,zz-.046],.008,ivory)
+  jewel([-34.775,.895,z],.034,gold)
+  // Painted recessed shelf contact shadow along each cubby floor
+  quad([-34.87,.171,z-.47],[-34.75,.171,z-.47],[-34.75,.171,z+.47],[-34.87,.171,z+.47],ink,.35,.75,.75,.35)
+  if(j<=1){
+   // Cubbies 0-1: tall glowing glass marble jars sorted by color with cork/brass lids & specular streaks
+   const pal=j===0?['#ff4b45','#ffaa34','#2fd8f5','#35d98a','#c46cff']:['#31c8f7','#4be08a','#ffd144','#ff5c8a','#6f83ff']
+   for(let i=0;i<5;i++){
+    const zz=z+.182*(i-2),c=pal[i],r=.56-.08*(i%2)
+    lathe([-34.818,.173,zz],[[0,.071],[.052,.078,gold],[r,.078,c],[r+.045,.072,hot],[r+.075,.052,TIM2]],7)
+    for(let k=0;k<4;k++)jewel([-34.765,.245+.095*k,zz+((k%2?1:-1)*.018)],.052,k===2?ivory:c)
+    rod([-34.736,.23,zz-.042],[-34.736,r+.145,zz-.042],.007,ivory)
    }
+  }else if(j===2){
+   // Cubby 2 (below left MARBLE FALLS): stacked miniature curved crimson-and-brass starter track bridges
+   for(const s of [-1,1]){
+    const cz=z+.23*s
+    for(const dh of [0,.12]){
+     hoop((u,v)=>[-34.795,.18+dh+v,cz+u],.19,.036,'#c7383b',12,.12,PI-.12)
+     hoop((u,v)=>[-34.775,.18+dh+v,cz+u],.198,.014,hot,12,.12,PI-.12)
+    }
+    orb([-34.775,.21,cz],.048,s<0?TEAL:CORAL,ivory)
+   }
+  }else if(j===3){
+   // Cubby 3 (below right MARBLE FALLS): watchmaker's velvet risers with standing brass wind-up keys & mini bells
+   for(let i=0;i<4;i++){
+    const zz=z+.21*(i-1.5),bh=.06+.03*(i%2)
+    block(-34.805,.173+bh*.5,zz,.11,bh,.16,wine)
+    if(i%2===0){
+     brassKey((u,v,d=0)=>[-34.765+d,.35+bh+v,zz+u],.042,i===0?-.15:.15)
+    }else{
+     lathe([-34.79,.175+bh,zz],[[0,.068],[.025,.074,hot],[.135,.042,gold],[.18,.018,hot]],8)
+     jewel([-34.79,.365+bh,zz],.024,CORAL)
+    }
+   }
+  }else if(j===4){
+   // Cubby 4: row of colorful miniature enamel wind-up capsule bots with eyes & keys
+   for(let i=0;i<5;i++){
+    const zz=z+.181*(i-2),c=[CORAL,TEAL,'#838aff','#ffc63e','#ef5dff'][i]
+    lathe([-34.81,.173,zz],[[0,.062],[.04,.072,gold],[.19,.072,c],[.27,.058,c],[.31,0,hot]],7)
+    for(const s of [-1,1])jewel([-34.742,.36,zz+.024*s],.014,ivory)
+    brassKey((u,v,d=0)=>[-34.77+d,.42+v,zz+.06+u],.026,.2)
+   }
+  }else if(j===5){
+   // Cubby 5: stacked brass-cornered collector cases & rolled cream/teal clockwork blueprint scrolls
+   for(const s of [-1,1]){
+    const cz=z+.22*s
+    for(let k=0;k<2;k++){
+     const h0=.24+.19*k
+     block(-34.81,h0,cz,.12,.15,.36,k===0?'#6a2a4c':'#1a6a68')
+     block(-34.748,h0+.055,cz,.014,.024,.36,hot)
+     jewel([-34.742,h0,cz],.024,gold)
+    }
+   }
+   for(let k=0;k<3;k++)rod([-34.82,.56+.045*k,z-.35],[-34.77,.56+.045*k,z+.35],.022,k===1?TEAL:ivory)
+  }else if(j===6){
+   // Cubby 6: miniature brass balance scale flanked by coiled mainsprings & marble specimen tubes
+   rod([-34.80,.173,z],[-34.80,.58,z],.016,gold)
+   rod([-34.79,.54,z-.22],[-34.79,.54,z+.22],.013,hot)
+   for(const s of [-1,1]){
+    rod([-34.79,.54,z+.20*s],[-34.79,.34,z+.20*s],.007,gold)
+    lathe([-34.79,.33,z+.20*s],[[0,.068],[.03,.072,hot],[.035,0,BR2]],8)
+    orb([-34.785,.38,z+.20*s],.038,s<0?CORAL:TEAL,ivory)
+    line(sample(18,t=>[-34.79+.038*cos(t*TAU*3),.19+.16*t,z+.38*s+.038*sin(t*TAU*3)]),.009,hot)
+   }
+  }else{
+   // Cubby 7: clockwork botany shelf — tiny potted brass gear-sprouts & miniature golden oiler
+   for(let i=0;i<3;i++){
+    const zz=z+.24*(i-1)
+    lathe([-34.80,.173,zz],[[0,.065],[.11,.078,'#c6653d'],[.135,.084,gold]],7)
+    rod([-34.80,.28,zz],[-34.80,.48+.05*(i%2),zz],.012,gold)
+    escWheel(face([-34.785,.50+.05*(i%2),zz]),.072,8,.4*i,i===1?TEAL:hot)
+   }
+   lathe([-34.78,.173,z+.38],[[0,.045],[.07,.05,gold],[.11,.02,hot],[.17,.008,ivory]],7)
   }
  }
  label(logo(falls),2.33,2.33*400/1254,-34.676,.835,46.433,'Marble Falls')
- // Bent nameplate with its own raised rim and outlined gold inscription.
+ // Bent nameplate with its own raised rim, golden sunburst escapement crest and outlined inscription.
  {
   const cv=document.createElement('canvas');cv.width=640;cv.height=136
   const a=cv.getContext('2d')
@@ -616,24 +966,39 @@ export default function build(){
    const p=[-35.063,3.031,46.357+2.01*s]
    blade(p,plus(p,[.021,.167+j*.167,(.52-.15*j)*s]),.094,hot)
   }
+  // Golden sunburst escapement crest crowning the CLOCK GARDEN nameplate
+  const crest=face([-35.06,3.74,46.357])
+  escWheel(crest,.21,12,.15,hot)
+  blade(crest(0,.04,.02),crest(0,.36,.02),.095,'#ff6e38',[1,0,0])
+  for(const s of [-1,1]){
+   blade(crest(.08*s,.03,.02),crest(.32*s,.22,.02),.072,gold,[1,0,0])
+   brassKey((u,v,d=0)=>crest(.52*s+u,-.03+v,d),.062,.35*s)
+  }
+  jewel(crest(0,.05,.045),.055,ivory)
  }
  // Pocket gardens at the ends of the run and the foot of the seed clock.
  for(const [x,h,z,r] of [[-35.089,1.034,43.514,.902],[-35.144,1.034,48.039,.363],[-35.13,1.034,51.235,.411],[-31.728,.941,51.476,.671],[-34.361,.941,51.578,.657]]){
   const north=z>51.4
   if(north){
+   shadowPatch([x,.014,z-.06],.48,.28,'#4e2136')
    block(x,.48,z,.791,.914,.395,'#813e56')
    block(x,.889,z,.814,.075,.411,BR)
+   block(x,.09,z,.816,.055,.412,BR2)
   }
   for(let i=0;i<19;i++){
    const a=i*2.4,b=r*(.56+.491*sin(i*2.17)),height=r*(.751+.692*cos(i*6.023))
    const p=[x,h,z],q=plus(p,[(north?.58:.296)*b*cos(a),height,(north?.308:.602)*b*sin(a)])
    blade(p,q,r*.137,['#a1cf35','#15bd77','#dfea44','#7360cc','#db399b','#59c95b'][i%6],north?[0,0,-1]:[1,0,0])
-   if(i%6===0)jewel(q,.068*r,'#ffc65b')
+   if(i%6===0){
+    jewel(q,.068*r,'#ffc65b')
+    escWheel(north?dial(q):face(q),.11*r,8,i,hot)
+   }
   }
  }
  // A miniature Turning Tree tucked in front of the lift frame.
  {
   const f=face([-34.931,1.036,50.355])
+  shadowPatch([-34.931,1.035,50.355],.14,.14,'#281430')
   lathe(f(0,0),[[0,.093],[.134,.123,'#ca693d'],[.165,.133,hot],[.169,0,ink]],8)
   rod(f(0,.147),f(.012,.492),.021)
   for(const s of [-1,0,1]){
@@ -645,7 +1010,7 @@ export default function build(){
  sign('Turning Tree',-34.683,Y(.788),50.355,.78,.169,'#1b3a2f',PI/2,'#bff5c0')
 
  // Baked raking light in the tile corners. Offset pools pick up the skylights,
- // punched gears and the kick on the front of the lacquer counter.
+ // punched gears, painted contact shadows and the warm kick around the lacquer counter.
  {
   const nx=16,nz=22,sx=9.09/nx,sz=12.602/nz
   function light(x,z){
@@ -665,15 +1030,21 @@ export default function build(){
   block(-30.75,.001,45.5,9.106,.004,12.61,'#823951')
   for(const [x,z,r,t] of [[-32.95,44.4,1.55,12],[-31.2,42.21,1.01,10],[-30.2,44.7,.74,8]]){
    const f=(u,v)=>[x+u,.01,z+v*.76+u*.18]
-   hoop(f,r,.063,'#efa270',30)
+   hoop(f,r,.063,'#e79b6b',30)
    for(let i=0;i<t;i++){
     const a=i*TAU/t,p=(a,b)=>f(...polar(a,r*b))
-    quad(p(a-.12,.81),p(a+.081,.81),p(a+.008,.23),p(a-.108,.24),'#ffd294',.71,.8,1.31,.96)
-    quad(p(a-.088,1),p(a+.068,1),p(a+.078,1.137),p(a-.09,1.137),'#ffb467',.94,1.3,.89,.82)
+    quad(p(a-.12,.81),p(a+.081,.81),p(a+.008,.23),p(a-.108,.24),'#f6c388',.71,.8,1.22,.92)
+    quad(p(a-.088,1),p(a+.068,1),p(a+.078,1.137),p(a-.09,1.137),'#efa963',.9,1.22,.85,.8)
    }
   }
-  block(-30.75,.014,47.32,1.154,.005,2.211,'#723850')
+  // Painted contact shadow grounding the full length of the West Marble Falls counter
+  quad([-34.86,.013,43.06],[-34.56,.013,43.06],[-34.56,.013,51.76],[-34.86,.013,51.76],'#3b1c30',.45,1,1,.45)
+  // Windwonder counter grounded contact mat + warm amber kick glow along both East & South bases
+  block(-30.75,.014,47.32,1.154,.005,2.211,'#622f46')
   block(-30.243,.019,47.32,.182,.006,1.902,'#ffb051')
+  block(-30.75,.019,46.27,.86,.006,.16,'#ffb051')
+  aura.halo((u,v)=>[-30.16+u*.55,.024,47.32+v*1.15],1.0,'#ffae42',.22,14)
+  aura.halo((u,v)=>[-30.75+u*.62,.024,46.18+v*.42],1.0,'#ffae42',.18,12)
   for(const [x,z,r] of [[CX,CZ,.577],[-27.25,50.7,.454]]){
    foot([x,.018,z],r,'#733c45',1.16)
    ring([x,.021,z],r*.932,.027,hot,20)
@@ -686,9 +1057,10 @@ export default function build(){
    }
   }
  }
- // Gilded leaf vault. Keep the roof geometry with lid1 for plan cuts.
+ // Gilded leaf & brass horology vault. Keep the roof geometry with lid1 for plan cuts.
  {
-  const roof=foundry()
+  group('lid1')
+  const roof=foundry(),lidGlow=glow()
   for(let i=0;i<3;i++)for(let j=0;j<4;j++){
    const x=-33.88+3.13*i,z=40.667+j*3.185
    const p=[x,4.562,z]
@@ -698,23 +1070,66 @@ export default function build(){
      return [x+1.568*r*u,4.287+.227*Math.abs(cos(a*2)),z+1.594*r*v]
     }
     const a=k*PI/4,q=edge(a),b=edge(a+PI/4)
-    roof.tri(p,q,b,k%2?'#165058':'#143642',.96,.37,.72)
-    roof.rod(p,q,.03,k%2?'#98532b':'#69391f')
-    roof.rod(q,b,.043,'#b4672e')
-    const s=(a,r,h)=>[x+r*cos(a),h,z+r*sin(a)]
-    roof.blade(s(a,.021,4.409),s(a,.805,4.505),.173,k%2?'#ffd676':'#ff9f38',[0,-1,0])
-    roof.rod(s(a+.39,.05,4.389),s(a+.39,.786,4.497),.019,gold)
+    // Rich emerald-teal vaulted coffer panels
+    roof.tri(p,q,b,k%2?'#134e57':'#0f313d',1.02,.32,.66)
+    // Deepened layered brass horology vault ribs (bronze shadow + gilded brass ridge)
+    roof.rod(p,q,.042,'#5d2c1b')
+    roof.rod(plus(p,[0,-.022,0]),plus(q,[0,-.022,0]),.028,k%2?gold:BR)
+    roof.rod(q,b,.054,'#6d341c')
+    roof.rod(plus(q,[0,-.025,0]),plus(b,[0,-.025,0]),.034,gold)
+    // Backlit glowing stained-glass petal skylight wedges + dark brass muntins
+    const s=(ang,rr,h)=>[x+rr*cos(ang),h,z+rr*sin(ang)]
+    roof.tri([x,4.525,z],s(a,.82,4.505),s(a+PI/4,.82,4.505),k%2?ivory:'#ffd470',1.18,.82,.82)
+    roof.blade(s(a,.021,4.409),s(a,.805,4.505),.173,k%2?'#ffe28a':'#ffaa40',[0,-1,0])
+    roof.rod(s(a+.39,.05,4.389),s(a+.39,.786,4.497),.022,BR2)
+    roof.gem(s(a,.84,4.47),.045,.045,.045,hot)
    }
-   roof.hoop((u,v)=>[x+u,4.488,z+v],.839,.049,hot,16)
+   // Ornate double brass skylight bezel & central ceiling rosette boss
+   roof.hoop((u,v)=>[x+u,4.494,z+v],.88,.045,BR2,16)
+   roof.hoop((u,v)=>[x+u,4.482,z+v],.839,.054,hot,16)
+   roof.hoop((u,v)=>[x+u,4.385,z+v],.16,.12,gold,10)
+   roof.gem([x,4.365,z],.095,.07,.095,ivory)
+   // Corner gear-rosette bosses where vault ribs meet
+   for(const sx of [-1,1])for(const sz of [-1,1]){
+    roof.hoop((u,v)=>[x+1.568*sx+u,4.27,z+1.594*sz+v],.15,.08,gold,10)
+   }
+   // Soft warm golden skylight halo beneath each petal skylight
+   lidGlow.halo((u,v)=>[x+u,4.36,z+v],1.32,'#ffc762',.24,14)
+  }
+  // Gentle feathered skylight sunbeam curtains angling softly down into the upper hall (clear of tracks)
+  for(const [x,z] of [[-33.88,43.85],[-33.88,47.04],[-30.75,43.85]]){
+   lidGlow.shaft([x-.55,4.38,z-.45],[x+.55,4.38,z+.45],[x-.95,2.75,z-.75],[x+.35,2.75,z+.35],'#ffd278',.11)
+  }
+  // Coiled emerald-and-brass clockspring volute scroll tucked under the upper-left ceiling vault (well above tracks)
+  {
+   const v0=face([-32.58,3.96,39.58])
+   const spiral=sample(34,t=>{
+    const ang=t*TAU*2.15,rr=.05+.29*(1-t)
+    return v0(rr*cos(ang),rr*sin(ang),0)
+   })
+   roof.line(spiral,.036,'#198b78',6)
+   roof.line(sample(34,t=>{
+    const ang=t*TAU*2.15,rr=.05+.322*(1-t)
+    return v0(rr*cos(ang),rr*sin(ang),.012)
+   }),.018,hot,4)
+   for(let i=0;i<10;i++){
+    const t=i/10,ang=t*TAU*2.15,rr=.05+.29*(1-t)
+    roof.rod(v0(rr*cos(ang),rr*sin(ang),-.038),v0(rr*cos(ang),rr*sin(ang),.038),.012,gold)
+   }
+   roof.rod([-32.58,4.38,39.58],v0(.28,.12,0),.02,gold)
   }
   roof.finish('lid1')
+  lidGlow.finish('lid1')
   group('clock1')
   for(const [x,z] of [[-32.757,42.52],[-34.287,49.12],[-29.43,48.995],[-33.927,45.871]]){
    for(const s of [-1,0,1]){
     const p=[x+.112*s,3.949+.245*Math.abs(s),z+.246*s]
     rod([x,4.551,z],p,.013,gold)
     lathe(p,[[-.182,.015],[-.048,.133,'#ff60ae'],[.064,.141,'#ff3493',1.57],[.141,.061,'#c63389'],[.174,0,hot]],7)
+    ring(plus(p,[0,.01,0]),.152,.018,hot,10);ring(plus(p,[0,.145,0]),.074,.02,gold,8)
     jewel(plus(p,[0,-.189,0]),.047,hot)
+    jewel(plus(p,[.12,.01,0]),.026,ivory)
+    aura.halo(face(plus(p,[.08,.01,0])),.38,'#ff6ab8',.22,12)
    }
   }
  }
@@ -783,6 +1198,7 @@ export default function build(){
  // NIGHT: gear-shadow light across the aisle floor and the west panel, warm cove strips, glowing marbles
  // ====================================================================================================================
  metal.finish()
+ aura.finish('clock1')
  group('night1')
  shadow(-29.1,FL+.02,45.4,1.55,.2,'floor');shadow(-28.2,FL+.02,47.9,.95,.5,'floor');shadow(-29.9,FL+.02,43.2,1.05,.9,'floor')
  shadow(-30.2,FL+.02,50.2,.8,.1,'floor')
