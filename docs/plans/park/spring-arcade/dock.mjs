@@ -346,7 +346,7 @@ function dockInterior(e){
  const {I1,I2,I3}=TOP
  // The room now starts at z 60; z 56-60 belongs to the freight lift tower, so nothing of mine stands there.
  // ---- Floor zoning: zones answer "where does this carton go next". Colour = state of the carton.
- slab([-64.6,60.3,20.2,23.4],I1,'#566d86')                     // dock field, a notch darker than the building field
+ slab([-64.6,60.3,20.2,23.4],TOP.B1,'#566d86')                     // dock field, a notch darker than the building field
  slab([-64.6,71.1,5.2,12.5],I1,'#1b6a74')                      // unload pads at the doors: teal
  slab([-59.3,64.6,1.9,19.2],I1,'#2d3a5e')                      // inbound aisle
  slab([-59.3,64.6,.1,19.2],I2,K.teal);slab([-57.5,64.6,.1,19.2],I2,K.teal)
@@ -618,7 +618,7 @@ function dug(e){
  // ---- The team's room (shell0): flow 1 stage, 2 pack, 3 verify, 4 hand off.
  to('shell0')
  const {I1,I2,I3}=TOP
- slab([-65.1,.6,15.4,24.8],I1,'#586f86')
+ slab([-65.1,.6,15.4,24.8],TOP.B1,'#586f86')
  slab([-64.8,1.2,8.2,7.0],I1,'#1d6a73')                                        // pick cart park
  slab([-64.8,9.6,7.6,9.2],I1,'#2a4c7c')                                        // packing
  slab([-64.8,20.4,6.8,5.0],I1,'#4a3f78')                                       // team base
