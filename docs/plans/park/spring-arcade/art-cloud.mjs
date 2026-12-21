@@ -244,36 +244,82 @@ function babyPanel(){
 }
 
 // ---- Products 312 and 314: Nibbin soft rubber dishware ----------------------------------------------------------------------
-// A bowl is an upturned hemisphere (the dome shape flipped over) in two shells, so the inside shows a second colour. Deeper scoop than the
-// shallow bowls of Products 312: depth is 0.85 of the radius.
-function bowl(x,y,z,r,outer,inner,deep=.85,base=true){
- put('dome',x,y,z,r,r*deep,r,outer,PI,0,0)
- put('dome',x,y+.012,z,r*.9,r*deep*.9,r*.9,inner,PI,0,0)
- if(base)put('post',x,y-r*deep*.98,z,r*.45,.02,r*.45,outer)
+// imgB45 (Local Astra's B5 master, Products 312-314): remodelled to the feeding set in the box art. One big green deep-scoop bowl with the asymmetrical
+// rim (high on the left, scooping low to the right, opening toward the shopper) on a wide suction foot with a pull tab, and three nested bowls in
+// salmon, purple and yellow stepping up out of each other, with a salmon scoop spoon in front. Soft rubber, solid colour inside and out (the inside only a
+// shade deeper), thick rounded lips. Dishware, not a toy. The header wordmark is spaced and coloured after the #312 lettering.
+const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
+const deeper=c=>new T.Color(c).multiplyScalar(.8)
+// A bowl is an upturned hemisphere (the dome flipped over) in two shells. (x, z) is the centre of its rim and yr the height of that centre; tilt is an extra
+// rotation (applied after the flip) that leans the opening. The lip is a soft torus on the rim, in the outer colour.
+function bowl(x,yr,z,r,col,deep=.85,tilt=null){
+ const flip=qx(PI),q=tilt?tilt.clone().multiply(flip):flip,ql=tilt?tilt.clone().multiply(qx(PI/2)):qx(PI/2)
+ put('dome',x,yr,z,r,r*deep,r,col,q,0,0)
+ put('dome',x,yr+.004,z,r*.94,r*deep*.94,r*.94,deeper(col),q,0,0)
+ put('band',x,yr,z,r*.985,r*.985,r*.985,col,ql,0,0)
 }
 function nibbin(){
  const px=-37.4, pz=19.5
  put('box',px,y0(.17),pz,2.4,.34,1.5,NP)                                    // purple plinth
  put('box',px,y0(.36),pz,2.2,.04,1.3,'#a98ae0')
  const T0=y0(.38)
- // Stacking tower on the left: four deep bowls in yellow, green, salmon and cream, each a little smaller than the one below.
- const tower=[[.22,NG,NC],[.19,NS,NY],[.16,NY,NG],[.13,NC,NS]]
- let y=T0+.2
- for(const [r,o,i] of tower){bowl(px-.75,y,pz,r*1.35,o,i);y+=.1}
- // A row of three feeding bowls with a wide rim, one with a yellow ball (Products 314 bottom-right card).
- bowl(px-.15,T0+.2,pz-.3,.27,NG,NY);blob(px-.15,T0+.14,pz-.3,.12,.12,.12,NY)
- bowl(px+.45,T0+.2,pz-.25,.26,NS,NC)
- bowl(px+.9,T0+.2,pz+.2,.24,NY,NP)
- // Rounded scoop spoons and a plate lying on the plinth.
- put('post',px+.1,T0+.025,pz+.35,.28,.05,.28,NC)
- put('post',px+.1,T0+.06,pz+.35,.2,.03,.2,NS)
- loop([[px+.55,T0+.04,pz+.45],[px+.78,T0+.05,pz+.45],[px+.95,T0+.07,pz+.45]],.03,NG,false)
- blob(px+1.0,T0+.075,pz+.45,.07,.04,.06,NG)
- // Header: Nibbin on a cream sign facing south, to the doorway, and a small card on the plinth face.
- ctx.sign('Nibbin',px,y0(1.45),pz-.7,1.6,.34,NC,0,NG)
- ctx.beam([px-.7,y0(.4),pz-.7],[px-.7,y0(1.3),pz-.7],.02,NY);ctx.beam([px+.7,y0(.4),pz-.7],[px+.7,y0(1.3),pz-.7],.02,NS)
+ // The hero scoop bowl, left. Rim radius .37, depth .98 of it, leaning left-high (rz -.22) and toward the cart (rx +.24).
+ {
+  const hx=px-.55, hz=pz+.05, r=.37, deep=.98, bottom=T0+.075
+  const tilt=qz(-.22).multiply(qx(.24))
+  const off=new T.Vector3(0,r*deep,0).applyQuaternion(tilt)                  // from the bowl's lowest point up to the centre of its rim
+  bowl(hx+off.x,bottom+off.y,hz-off.z,r,NG,deep,tilt)
+  // suction foot: a wide thin disc, a short neck, and a pull tab at the front left edge
+  put('post',hx,T0+.012,hz,.3,.024,.3,'#27826d')
+  put('post',hx,T0+.05,hz,.16,.055,.16,NG)
+  put('box',hx-.2,T0+.012,hz-.26,.09,.022,.06,NG,0,-.55,0)
+ }
+ // The nested trio, right: each bowl steps up out of the one below. Salmon outermost, purple inside it, yellow inside that.
+ {
+  const tx=px+.55, tz=pz+.05
+  bowl(tx,T0+.27,tz,.31,NS,.88)
+  bowl(tx,T0+.35,tz+.015,.245,NP,.88)
+  bowl(tx,T0+.42,tz+.03,.185,NY,.88)
+ }
+ // The scoop spoon in front, salmon: a rounded bowl on a flat soft handle.
+ {
+  const sx=px-.15, sz=pz-.4
+  blob(sx,T0+.026,sz,.1,.024,.125,NS)
+  blob(sx,T0+.04,sz,.074,.014,.098,deeper(NS))
+  blob(sx+.3,T0+.022,sz,.27,.018,.05,NS)
+  blob(sx+.56,T0+.022,sz,.06,.018,.06,NS)
+ }
+ // Header: the Nibbin wordmark facing south, to the doorway. Chunky rounded letters in the #312 colours, set tight so neighbours nearly touch, on cream
+ // with the box art's blue and salmon corner blobs and a small stack of three bowls before the N.
+ wordmark(px,y0(1.48),pz-.7,1.6,.4)
+ ctx.beam([px-.7,y0(.4),pz-.7],[px-.7,y0(1.28),pz-.7],.02,NY);ctx.beam([px+.7,y0(.4),pz-.7],[px+.7,y0(1.28),pz-.7],.02,NS)
  pool(px,y0(.03),pz,2.0,1.6,'255,205,130')
  glow(px,y0(1.2),pz,4,4.5)
+}
+function wordmark(x,y,z,w,h){
+ const cw=1024,ch=Math.round(cw*h/w),cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+ const a=cv.getContext('2d')
+ a.fillStyle=NC;a.fillRect(0,0,cw,ch)
+ a.fillStyle='#4a86d6';a.beginPath();a.ellipse(0,0,cw*.2,ch*.52,0,0,PI/2);a.lineTo(0,0);a.fill()
+ a.fillStyle=NS;a.beginPath();a.ellipse(cw,0,cw*.17,ch*.5,0,PI/2,PI);a.lineTo(cw,0);a.fill()
+ a.lineWidth=ch*.03;a.strokeStyle='#2e9b82';a.strokeRect(ch*.03,ch*.03,cw-ch*.06,ch-ch*.06)
+ // bowl-stack mark: cream, salmon and green pills
+ const bx=cw*.075,by=ch*.62
+ for(const [c,k] of [[NG,0],[NS,1],[NC,2]]){a.fillStyle=c;a.strokeStyle='#3a2a4a';a.lineWidth=5;a.beginPath();a.ellipse(bx,by-k*ch*.1,cw*.05-k*4,ch*.07,0,0,PI*2);a.fill();a.stroke()}
+ const word=[['N',NY],['i',NS],['b',NG],['b','#4a86d6'],['i',NP],['n','#8fd6b5']]
+ const size=ch*.88
+ a.font=`900 ${size}px "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif`;a.textBaseline='alphabetic';a.lineJoin='round'
+ const track=-size*.045,ws=word.map(([c])=>a.measureText(c).width)
+ const total=ws.reduce((p,v)=>p+v,0)+track*(word.length-1)
+ let px=cw*.57-total/2
+ for(let i=0;i<word.length;i++){
+  a.lineWidth=size*.07;a.strokeStyle='#3a2a4a';a.strokeText(word[i][0],px,ch*.8)
+  a.fillStyle=word[i][1];a.fillText(word[i][0],px,ch*.8);px+=ws[i]+track
+ }
+ const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}))
+ m.position.copy(V(x,y,z));add('cloud2',m)
 }
 
 // ---- Products 303: Fuzzy Theory plush --------------------------------------------------------------------------------------------
