@@ -13,6 +13,8 @@
 // Charmstorm promo panel: x 26.1..26.4, z 31.5..32.9 (faces west to the cart lifts), 1.2 m west of the Charmstorm board (x 27.55).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import charmstormPromo from './logos/charmstorm-promo.png?inline'
+import deadbatteryLogo from './logos/deadbattery-logo.png?inline'
 const PI=Math.PI
 const FY=12.08
 const PLUM='#3b1f55',PLUM2='#2a1540',PLUM3='#5b2a6e',COPPER='#c8764a',COPPER2='#e3a173',CREAM='#f3e9d2',PEARL='#f6ead8',GOLD='#d9a63a',MINT='#cdeee0'
@@ -60,6 +62,23 @@ export default function build(){
   a.fillStyle=bg;a.fillRect(0,0,cw,ch);a.fillStyle=fg;a.fillRect(5,5,3,ch-10);a.fillRect(cw-8,5,3,ch-10)
   a.font=font+' '+Math.round(ch*.58)+'px sans-serif';a.textAlign='center';a.textBaseline='middle';a.fillText(txt,cw/2,ch*.54,cw*.9)
  },x,y,z,w,h,ry)
+ // textured plane from an inlined PNG (same method as art-logos.mjs): natural aspect, sRGB, MeshBasicMaterial, transparent where the PNG is
+ const loader=new T.TextureLoader(),texs=new Map()
+ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
+ function imgPlate(url,aspect,x,y,z,w,h,ry=WEST){
+  if(Math.abs(w/h-aspect)>.01)throw Error('imgPlate would stretch '+url.slice(0,20))
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex(url),transparent:true,alphaTest:.02}))
+  m.position.copy(V(...tp(x,y,z)));m.rotation.y=ry+(TF?TF.th:0);own().add(m);return m
+ }
+ // pleated lathe (gown): profile [[height above y0, radius],...] from the hem up; alternate sides sink/rise by pl for velvet pleats
+ function gownLathe(cx,y0,cz,prof,col,n=16,pl=.06){
+  const pos=[],idx=[],R=prof.length
+  for(let i=0;i<R;i++)for(let k=0;k<n;k++){const a=k/n*2*PI,r=prof[i][1]*(1+(k%2?pl:-pl)*(i===R-1?.2:1));pos.push(r*cos(a),prof[i][0],-r*sin(a))}
+  for(let i=0;i<R-1;i++)for(let k=0;k<n;k++){const a=i*n+k,b=i*n+(k+1)%n,c=(i+1)*n+k,d=(i+1)*n+(k+1)%n;idx.push(a,c,b,b,c,d)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals()
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:col,roughness:.89,flatShading:true,side:T.DoubleSide}))
+  m.position.copy(V(...tp(cx,y0,cz)));m.rotation.y=TF?TF.th:0;own().add(m);return m
+ }
  const pool=(x,y,z,r,rgba)=>{
   const cv=document.createElement('canvas');cv.width=cv.height=128
   const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
@@ -97,59 +116,81 @@ export default function build(){
   put('band',cx,yD,cz,.45,.45,.45,'#ffd98a',PI/2,0,0,true)
   put('band',cx,FY+.03,cz,.46,.46,.46,AMETHL,PI/2,0,0,true)
   for(let k=0;k<18;k++){const a=k*PI/9;put('seed',cx+.47*cos(a),FY+.07,cz+.47*sin(a),.014,.014,.014,k%2?WARM:'#ffffff',0,0,0,true)}
-  // gown: bell skirt, copper hem ring, velvet bodice, copper belt with a lit moonstone
-  put('flute',cx,yD+.43,cz,.36,.86,.36,PLUM3)
-  put('band',cx,yD+.05,cz,.36,.36,.36,COPPER,PI/2,0,0)
-  put('band',cx,yD+.2,cz,.325,.325,.325,COPPER2,PI/2,0,0)
-  put('flute',cx,yD+1.13,cz,.2,.56,.2,'#7a3a86')
-  put('post',cx,yD+.92,cz,.21,.055,.21,COPPER)
-  put('seed',cx-.205,yD+.92,cz,.036,.036,.036,'#e8f0ff',0,0,0,true)
-  // two small copper slippers
-  for(const s of [-1,1])put('stone',cx-.3,yD+.03,cz+s*.12,.07,.035,.04,COPPER)
-  // neck, pearl-petal ruff (six petals) and head
-  put('post',cx,yD+1.46,cz,.04,.2,.04,MINT)
-  for(let k=0;k<6;k++){const a=k*PI/3;put('stone',cx+.11*cos(a),yD+1.43+(k%2)*.012,cz+.11*sin(a),.07,.02,.045,PEARL,0,-a,.28*(k%2?-1:1))}
-  put('seed',cx,yD+1.72,cz,.15,.21,.15,'#f1e4f6')
-  put('seed',cx-.02,yD+1.62,cz,.12,.1,.12,'#f6eaf6')                       // soft pearly chin
+  // E3 (preview): remodelled from the Aster master (e3-products-273-274-aster-r1). Scale 1.6 mm per master pixel, centre line on the dais axis.
+  // Local frame: she faces west, her wand arm is north (+z, the viewer's left), her open palm south (-z, the viewer's right).
+  const GOWN='#701d5a',GOWN2='#82256b',JADE='#6af2b5',xf=cx-.02
+  // pleated bell gown: lathe profile [height above dais, radius], 16 sides with alternating pleat depth, hem flush with the 0.45 m dais
+  gownLathe(cx,yD,cz,[[0,.435],[.12,.41],[.3,.36],[.55,.285],[.85,.18],[1.1,.105],[1.27,.085]],GOWN,16,.07)
+  put('band',cx,yD+.02,cz,.44,.44,.44,COPPER,PI/2,0,0)              // thin copper hem
+  put('band',cx,yD+.2,cz,.39,.39,.39,COPPER2,PI/2,0,0)
+  for(const s of [-1,1])put('stone',cx-.3,yD+.03,cz+s*.12,.075,.035,.04,COPPER)        // tiny copper slippers
+  // short empire bodice, puffed shoulders, copper belt with a lit moonstone
+  put('seed',cx,yD+1.35,cz,.085,.075,.115,GOWN2)
+  for(const s of [-1,1])put('seed',cx,yD+1.38,cz+s*.19,.07,.065,.075,GOWN2)
+  put('post',cx,yD+1.27,cz,.098,.032,.098,COPPER)
+  put('seed',cx-.095,yD+1.27,cz,.032,.032,.034,'#fff3fb',0,0,0,true)
+  // long thin neck under a broad pearl-petal collar (two scalloped rings)
+  put('post',xf,yD+1.44,cz,.03,.14,.03,MINT)
+  for(const [r,y,n] of [[.105,1.43,9],[.075,1.455,7]])for(let k=0;k<n;k++){const a=k*2*PI/n+(r<.1?.3:0);put('seed',cx+r*cos(a),yD+y,cz+r*sin(a),.085,.016,.05,k%2?PEARL:'#fff1e4',0,-a,.12*(k%2?-1:1))}
+  // head: big pearl-lilac egg (round cranium, soft chin), glossy violet almond eyes, teal crescent, cheek dots, small smile, petal crest
+  put('seed',xf,yD+1.72,cz,.17,.215,.2,'#f1e4f6')
+  put('seed',xf-.01,yD+1.85,cz,.15,.1,.17,'#f6eaf8')
+  put('seed',xf-.03,yD+1.58,cz,.11,.1,.12,'#f1e4f6')
   for(const s of [-1,1]){
-   put('seed',cx-.128,yD+1.72,cz+s*.068,.046,.062,.03,'#ffffff')          // big glossy eyes: white, violet iris, pupil, two highlights
-   put('seed',cx-.142,yD+1.718,cz+s*.066,.034,.05,.02,'#7a45c8')
-   put('seed',cx-.153,yD+1.716,cz+s*.066,.02,.033,.012,PLUM2)
-   put('seed',cx-.162,yD+1.74,cz+s*.058,.009,.011,.008,'#ffffff',0,0,0,true)
-   put('seed',cx-.16,yD+1.7,cz+s*.074,.005,.006,.005,'#ffffff',0,0,0,true)
-   put('seed',cx-.12,yD+1.63,cz+s*.1,.03,.013,.03,'#ff9fc4')           // cheek blush
-   // antennae: copper stalks curving back, with violet lit bulbs
-   const p=[[cx+.02,yD+1.88,cz+s*.06],[cx+.1,yD+2.06,cz+s*.14],[cx+.09,yD+2.16,cz+s*.25]]
-   tube(p,.007,COPPER,false,true)
-   put('seed',cx+.09,yD+2.19,cz+s*.26,.038,.038,.038,AMETHL,0,0,0,true)
+   const ez=cz+s*.088,ex=xf-.13
+   put('seed',ex,yD+1.74,ez,.03,.082,.062,'#ffffff',s*.28,0,0)
+   put('seed',ex-.014,yD+1.735,ez+s*.004,.026,.07,.052,'#5a2a9a',s*.28,0,0)
+   put('seed',ex-.026,yD+1.73,ez+s*.006,.018,.052,.036,'#2a1040',s*.28,0,0)
+   put('seed',ex-.04,yD+1.775,ez-s*.008,.011,.014,.011,'#ffffff',0,0,0,true)
+   put('seed',ex-.036,yD+1.69,ez+s*.02,.006,.008,.006,'#ffffff',0,0,0,true)
+   for(const [dz,dy] of [[.13,-.07],[.145,-.09],[.12,-.095]])put('seed',xf-.14,yD+1.72+dy,cz+s*dz,.008,.008,.008,'#ff9fc4')    // cheek dots
+   // two copper antennae, long and wide, with big violet glass bulbs
+   const p=[[xf+.02,yD+1.93,cz+s*.05],[xf+.03,yD+2.08,cz+s*.14],[xf+.02,yD+2.16,cz+s*.25],[xf+.02,yD+2.17,cz+s*.32]]
+   tube(p,.0065,COPPER,false,true)
+   put('seed',xf+.02,yD+2.18,cz+s*.335,.056,.056,.056,'#8b4ad8',0,0,0,true)
+   put('seed',xf+.0,yD+2.2,cz+s*.325,.014,.014,.014,'#f0e0ff',0,0,0,true)
   }
-  for(const k of [-2,-1,0,1,2])put('seed',cx-.145,yD+1.6+.006*k*k,cz+k*.014,.006,.006,.006,'#d9507c')   // smile
-  for(const s of [-1,1])put('spire',cx+.03,yD+1.9,cz+s*.07,.022,.1,.022,PEARL,0,0,s*.35)   // petal crest
-  put('seed',cx-.145,yD+1.85,cz,.011,.028,.008,'#38e6ff',0,0,0,true)      // teal crescent mark
-  // right arm (north) raised, holding the ribbon baton
-  const sh=[cx,yD+1.32,cz+.17],el=[cx-.16,yD+1.17,cz+.28],hd=[cx-.3,yD+1.4,cz+.22]
-  put('seed',...sh,.06,.05,.05,PLUM3)
-  beam(sh,el,.024,MINT);beam(el,hd,.022,MINT);put('seed',...hd,.03,.03,.03,MINT)
-  const dir=[-.25,.9,.1],n=Math.hypot(...dir),dn=dir.map(v=>v/n)
-  const at=s=>[hd[0]+dn[0]*s,hd[1]+dn[1]*s,hd[2]+dn[2]*s]
-  beam(at(-.1),at(.5),.017,COPPER);beam(at(.18),at(.26),.021,COPPER2)
-  beam(at(.5),at(.62),.022,'#3b1d5a');put('seed',...at(.64),.027,.034,.027,AMETHL,0,0,0,true)
-  for(const f of [-1,0,1])beam(hd,[hd[0]-.05,hd[1]+.04,hd[2]+f*.03+.02],.006,MINT)    // fingers
-  // ribbon of light from the baton tip, up over her head and east to the west end of the Core Pulse counter (world coordinates), with sparkles
-  const tw=tp(...at(.66))
-  const rib=[tw,[tw[0]+.2,tw[1]+.38,tw[2]-.06],[tw[0]+.62,tw[1]+.42,tw[2]-.16],[tw[0]+.95,tw[1]+.12,tw[2]-.4],[34.62,FY+1.72,31.3]]
-  rawTube(rib,.011,'#c9a0ff',true,true)
-  for(const t of [.12,.25,.38,.5,.62,.75,.9]){const i=t*(rib.length-1),a=Math.floor(i),b=Math.min(a+1,rib.length-1),f=i-a
-   rawPut('seed',rib[a][0]+(rib[b][0]-rib[a][0])*f,rib[a][1]+(rib[b][1]-rib[a][1])*f+.05,rib[a][2]+(rib[b][2]-rib[a][2])*f,.018,.018,.018,t>.5?WARM:'#ffffff',0,0,0,true)}
-  // left arm (south), palm up, with a floating pearl-petal flower (the Aster Duet disc)
-  const sh2=[cx,yD+1.32,cz-.17],el2=[cx-.12,yD+1.1,cz-.3],hd2=[cx-.3,yD+1.2,cz-.32]
-  put('seed',...sh2,.06,.05,.05,PLUM3)
-  beam(sh2,el2,.024,MINT);beam(el2,hd2,.022,MINT);put('seed',...hd2,.03,.018,.03,MINT)
-  for(const f of [-1,0,1])beam(hd2,[hd2[0]-.07,hd2[1]+.01,hd2[2]+f*.035],.006,MINT)
-  for(const f of [-1,0,1])put('seed',hd2[0]-.075,hd2[1]+.01,hd2[2]+f*.035,.009,.009,.009,'#5cf0c0',0,0,0,true)
-  const fc=[hd2[0]-.02,hd2[1]+.26,hd2[2]]
-  for(let k=0;k<5;k++){const a=k*2*PI/5;put('seed',fc[0]+.055*cos(a),fc[1],fc[2]+.055*sin(a),.045,.012,.032,PEARL,0,-a,0,true)}
-  put('seed',...fc,.02,.02,.02,AMETHL,0,0,0,true)
+  for(const k of [-2,-1,0,1,2])put('seed',xf-.15,yD+1.6+.006*k*k,cz+k*.014,.007,.007,.007,'#d9507c')   // smile
+  for(let k=0;k<5;k++){const a=-.5+k*.25;put('spire',xf+.03,yD+1.96,cz+a*.2,.03,.13-.025*Math.abs(k-2),.03,k%2?PEARL:'#fff1e4',0,0,-a*1.2)}    // petal crest, five cream petals
+  put('seed',xf-.148,yD+1.88,cz,.011,.034,.016,'#38e6ff',0,0,0,true)      // teal crescent mark
+  // wand arm (north): puffed sleeve to a bell cuff, pearl hand gripping the copper wand, which leans out toward the shopper side
+  {
+   const S=[cx,yD+1.36,cz+.2],E=[cx-.1,yD+1.04,cz+.15],W=[xf-.22,yD+1.2,cz+.3]
+   beam(S,E,.05,GOWN2);seg('flute',W,E,.095,GOWN2)                           // bell sleeve, wide at the wrist
+   const H=[cx-.3,yD+1.27,cz+.31]
+   beam(W,H,.028,MINT);put('seed',...H,.04,.045,.038,'#f0e6f4')
+   const B=[cx-.3,yD+1.1,cz+.26],Tp=[cx-.3,yD+1.95,cz+.47]
+   const at=f=>B.map((v,i)=>v+(Tp[i]-v)*f)
+   seg('post',at(0),at(.7),.034,'#f6ead8')                                   // pearl grip
+   seg('post',at(-.02),at(.06),.042,COPPER)                                  // copper end cap
+   seg('post',at(.66),at(.72),.045,COPPER2)                                  // collar ring
+   seg('flute',at(.9),at(.7),.082,COPPER)                                    // flared copper cup
+   seg('spire',at(.86),at(1.02),.04,AMETHL,true)                              // amethyst crystal, lit
+   seg('post',at(.18),at(.5),.012,COPPER2)                                   // fine copper inlay
+   for(const f of [-1,0,1])beam(H,[H[0]-.05,H[1]+.01+.02*f,H[2]+f*.035+.012],.011,MINT)
+   for(const f of [-1,0,1])put('seed',H[0]-.055,H[1]+.01+.02*f,H[2]+f*.035+.012,.014,.014,.014,JADE,0,0,0,true)    // jade fingertips
+   // ribbon of light: from the crystal tip, over both antennae, down to the floating blossom
+   const tw=a=>tp(...a)
+   const rib=[tw(at(1.02)),tw([cx-.3,yD+2.2,cz+.58]),tw([cx-.22,yD+2.43,cz+.38]),tw([cx-.12,yD+2.53,cz+.08]),tw([cx-.12,yD+2.5,cz-.22]),tw([cx-.1,yD+2.32,cz-.5]),tw([cx-.06,yD+2.02,cz-.62]),tw([cx-.04,yD+1.83,cz-.6])]
+   rawTube(rib,.011,'#c9a0ff',true,true)
+   for(const t of [.1,.2,.3,.4,.5,.6,.7,.8,.9]){const i=t*(rib.length-1),a=Math.floor(i),b=Math.min(a+1,rib.length-1),f=i-a
+    rawPut('seed',rib[a][0]+(rib[b][0]-rib[a][0])*f,rib[a][1]+(rib[b][1]-rib[a][1])*f+.05,rib[a][2]+(rib[b][2]-rib[a][2])*f,.018,.018,.018,t>.5?WARM:'#ffffff',0,0,0,true)}
+  }
+  // open-palm arm (south): puffed sleeve, fan cuff, long translucent hand with three jade-tipped fingers, blossom floating clear above
+  {
+   const S=[cx,yD+1.36,cz-.2],E=[cx-.08,yD+1.2,cz-.34],W=[cx-.12,yD+1.45,cz-.47]
+   beam(S,E,.05,GOWN2);seg('flute',W,E,.1,GOWN2)
+   const P=[cx-.12,yD+1.52,cz-.6]
+   beam(W,P,.026,MINT);put('seed',...P,.05,.014,.06,'#e6f6ee')                // palm, facing up
+   for(const f of [-1,0,1]){const tipz=P[2]-.19-.01*(f===0),tipx=P[0]-f*.055,tipy=P[1]+.03
+    beam(P,[tipx,tipy,tipz],.012,MINT)
+    put('seed',tipx,tipy,tipz,.016,.014,.02,JADE,0,0,0,true)}                  // jade fingertips (bigger and greener for aisle distance)
+   beam(P,[P[0]-.07,P[1]+.02,P[2]+.05],.011,MINT)                              // thumb
+   // pearl blossom, about 0.2 m across, floating 0.2 m over the palm; nothing between it and the hand (the dark gap)
+   const fc=[P[0]-.01,P[1]+.24,P[2]-.04]
+   for(let k=0;k<7;k++){const a=k*2*PI/7;put('seed',fc[0]+.06*cos(a),fc[1]+.012*(k%2),fc[2]+.06*sin(a),.065,.014,.036,k%2?'#f8d6ea':PEARL,0,-a,.28,true)}
+   put('seed',...fc,.032,.03,.032,WARM,0,0,0,true)
+  }
   // name card on the dais lip
   label('Aster','#2a1540','#ffd98a',39.12,FY+.19,cz,.5,.1,WEST)
   // night: violet pool at the dais and a soft light at the alien
@@ -306,44 +347,66 @@ export default function build(){
   put('box',39.55,FY+.4,Z,.9,.8,1.16,'#2a1540')
   put('box',39.52,LY-.02,Z,.5,.04,1.16,'#1a0c2a')
   put('box',39.1,FY+.04,Z,.02,.04,1.1,'#7bff3a',0,0,0,true)
-  // alien: wrinkled head leaning on the left hand, big sleepy amber eyes under heavy lids, no mouth, dark bun, gold hoops
-  const hx=39.7,hy=LY+.36,hz=Z-.02
-  put('stone',hx,hy,hz,.14,.2,.19,'#8a58a8',0,0,.14)
-  for(const [dy,s] of [[-.06,.17],[-.01,.16],[.05,.14]])put('stone',hx-.06,hy+dy,hz,.07,.026,s,'#6e3f8e')     // wrinkle pillows
-  put('stone',hx-.08,hy-.1,hz-.03,.07,.07,.1,'#7a4a98')                                                     // jowl
-  for(const s of [-1,1]){
-   put('seed',hx-.115,hy+.03,hz+s*.065,.03,.034,.03,'#ffb34d',0,0,0,true)
-   put('seed',hx-.14,hy+.03,hz+s*.065,.012,.018,.012,'#2a1540')
-   put('dome',hx-.11,hy+.04,hz+s*.065,.036,.032,.036,'#7a4a98',0,0,-PI/2.4)                                 // heavy upper lid
-   put('seed',hx,hy+.0,hz+s*.19,.013,.013,.013,GOLD)
+  // E2 (preview): the #227 creature rebuilt from the E2 master. A wide, wrinkled, bun-topped head (about twice as wide as tall) rests on the
+  // left hand; THREE heavy-lidded amber eyes in a row (the master and #227 both have three) roll toward the Last Bar; small flat frown; wiry
+  // hair loops, a beaded strand and gold hoops. Two arms only.
+  const hx=39.66,hy=LY+.33,hz=Z
+  put('stone',hx,hy,hz,.13,.125,.25,'#9a68b8',0,0,.06)
+  for(const s of [-1,1])put('stone',hx-.04,hy-.05,hz+s*.17,.09,.1,.1,'#9060b0')                               // cheek masses
+  put('stone',hx-.07,hy-.115,hz-.06,.07,.06,.12,'#9060b0')                                                      // sagging jowl
+  for(let k=0;k<3;k++)put('seed',hx-.105+k*.003,hy+.048+k*.03,hz,.045,.013,.215-k*.02,k%2?'#a574c4':'#9060b0') // stacked brow ridges
+  for(let k=0;k<3;k++)put('seed',hx-.11,hy-.04-k*.028,hz,.05,.013,.2-k*.03,k%2?'#a574c4':'#9060b0')            // lower folds
+  for(const dz of [-.115,0,.115]){
+   const ez=hz+dz
+   put('seed',hx-.108,hy+.008,ez,.024,.02,.042,'#f4d8c8')                                                    // eyeball
+   put('seed',hx-.124,hy+.012,ez+.014,.013,.016,.016,'#ffb34d',0,0,0,true)                                 // amber iris, rolled toward the charger (+z)
+   put('seed',hx-.133,hy+.013,ez+.019,.006,.008,.008,'#2a1540')                                              // pupil
+   put('seed',hx-.115,hy+.031,ez,.03,.012,.046,'#8a58a8')                                                    // heavy upper lid
+   put('seed',hx-.113,hy-.013,ez,.026,.008,.043,'#8050a0')                                                   // lower lid
   }
-  for(const [a,r] of [[0,.1],[1.4,.09],[2.8,.08]])tube([[hx+.08,hy+.18,hz],[hx+.1+r*.3,hy+.3,hz+sin(a)*.08],[hx+.07,hy+.36,hz+cos(a)*.1]],.011,'#3a2150',false,true)
-  put('seed',hx+.1,hy+.3,hz,.07,.06,.07,'#3a2150')
+  for(const k of [-2,-1,0,1,2])put('seed',hx-.128,hy-.085-.007*Math.abs(k),hz+k*.016,.006,.006,.006,'#2a1540') // small flat frown
+  // hair: a dark mass across the crown, a big bun, wiry loops and a beaded strand on the north side; gold hoops
+  put('seed',hx+.01,hy+.1,hz,.12,.035,.23,'#3a2150')
+  put('seed',hx+.075,hy+.2,hz+.02,.11,.075,.11,'#3a2150')
+  for(let i=0;i<9;i++){const a=i*.75;tube([[hx+.06,hy+.16,hz+.02],[hx+.1,hy+.3+.03*(i%3),hz+.14*cos(a)+.02],[hx+.05+.05*sin(a),hy+.26+.05*(i%2),hz+.28*cos(a)]],.005,'#4a2a5e',false,true)}
+  ;[['#ffb347',0],['#7bff3a',1],['#ff4fb8',2],['#6ad8ff',3],['#ffd84a',4],['#c56bff',5]].forEach(([c,i])=>put('seed',hx-.07,hy+.02-i*.04,hz+.255+.006*i,.014,.014,.014,c))
+  for(const s of [-1,1])put('seed',hx-.02,hy-.04,hz+s*.265,.013,.013,.013,GOLD)
   // neck chain with a heart, tie-dye tank and lime sleeve with black hearts
   put('stone',hx+.06,LY+.1,hz,.16,.21,.25,'#c04b8a')
   put('stone',hx+.04,LY+.06,hz+.06,.1,.12,.12,'#e0608a')
-  for(let k=0;k<9;k++){const a=-1.1+k*.28;put('seed',hx-.1,LY+.2-.04*Math.abs(Math.sin(a*1.4)),hz+.1*Math.sin(a*2.2),.008,.008,.008,GOLD)}
-  put('stone',hx-.105,LY+.1,hz,.014,.02,.014,'#ff4fb8',0,0,0,true)
-  // left arm (south): lime sleeve from the shoulder along the ledge, hand under the chin
-  const s1=[hx+.05,LY+.2,hz-.18],e1=[hx-.08,LY+.03,hz-.3],h1=[hx-.1,LY+.24,hz-.07]
+  put('stone',hx+.03,LY+.08,hz-.1,.08,.1,.1,'#8a3a9a')
+  for(let k=0;k<9;k++){const a=-1.1+k*.28;put('seed',hx-.1,LY+.15-.04*Math.abs(Math.sin(a*1.4)),hz+.1*Math.sin(a*2.2),.008,.008,.008,GOLD)}
+  put('stone',hx-.105,LY+.045,hz,.014,.02,.014,'#ff4fb8',0,0,0,true)
+  // left arm (south): lime sleeve along the ledge, hand curled under the chin
+  const s1=[hx+.05,LY+.2,hz-.2],e1=[hx-.08,LY+.03,hz-.34],h1=[hx-.1,hy-.115,hz-.17]
   beam(s1,e1,.048,'#c8d93a');beam(e1,h1,.044,'#c8d93a')
   put('stone',...h1,.04,.04,.05,'#8a58a8')
-  for(const f of [-1,0,1])beam(h1,[h1[0]-.05,h1[1]+.03,h1[2]+.025+f*.03],.011,'#8a58a8')
-  for(const [x,y,z] of [[hx-.1,LY+.07,hz-.25],[hx-.08,LY+.02,hz-.2],[hx-.09,LY+.12,hz-.14]])put('seed',x-.04,y,z,.009,.009,.009,'#1a1a1a')
-  // right arm (north) raised to hold the device, lime sleeve with black hearts
-  const s2=[hx+.05,LY+.2,hz+.17],e2=[hx-.1,LY+.05,hz+.28],h2=[hx-.1,LY+.3,hz+.3]
+  for(const f of [-1,0,1])beam(h1,[h1[0]-.05,h1[1]+.035,h1[2]+.025+f*.03],.011,'#8a58a8')
+  for(const [x,y,z] of [[hx-.1,LY+.07,hz-.3],[hx-.08,LY+.02,hz-.25],[hx-.09,LY+.12,hz-.2]])put('seed',x-.04,y,z,.009,.009,.009,'#1a1a1a')
+  // right arm (north) raised to hold the device out beside the face, lime sleeve with black hearts
+  const dx=hx-.17,dy=LY+.36,dz=hz+.4,bx=dx+.03
+  const s2=[hx+.05,LY+.2,hz+.2],e2=[hx-.1,LY+.05,hz+.44],h2=[bx-.04,dy-.1,dz+.085]
   beam(s2,e2,.048,'#c8d93a');beam(e2,h2,.044,'#c8d93a')
-  put('stone',...h2,.04,.04,.045,'#8a58a8')
-  // the Last Bar pocket charger, 2.6x real, held beside the face
+  // the Last Bar pocket charger, 2.6x real, held beside the face. Thick rounded rubber shell (hot pink, opaque like the master), a lighter
+  // front lip, a dark meter window with five glossy bars (red at the top down to green), two flat plug blades and a seam.
   {
-   const dx=hx-.17,dy=LY+.38,dz=hz+.3
-   put('box',dx+.03,dy,dz,.07,.27,.17,'#ff4fb8')                                   // body
-   put('box',dx+.03,dy+.15,dz,.05,.03,.12,'#a31e78')                                // top cap
-   for(const s of [-1,1])put('box',dx+.03,dy+.185,dz+s*.035,.012,.04,.018,'#d8dde8')   // flat plug blades
-   put('box',dx-.0035,dy-.01,dz,.012,.215,.13,'#14081f')                            // dark meter window
-   ;['#5cff3a','#b8f23a','#ffd23a','#ff8a2a','#ff3a3a'].forEach((c,i)=>put('box',dx-.012,dy-.085+i*.044,dz,.01,.03,.1,c,0,0,0,true))
-   put('seed',dx-.012,dy+.108,dz,.01,.01,.01,'#ffffff',0,0,0,true)
-   beam([dx+.05,dy-.1,dz-.06],[dx+.05,dy-.02,dz+.04],.008,'#ffe94a',true)           // a small bolt on the back
+   const PK='#ff4fb8',PK2='#ff86cf'
+   put('box',bx,dy,dz,.07,.25,.11,PK)
+   for(const s of [-1,1]){put('post',bx,dy,dz+s*.055,.035,.25,.035,PK);put('post',bx,dy,dz+s*.092,.004,.22,.004,PK2)}
+   put('seed',bx,dy+.125,dz,.036,.016,.092,PK);put('seed',bx,dy-.125,dz,.036,.016,.092,PK)
+   put('box',bx,dy+.15,dz,.05,.02,.09,'#a31e78')                                      // plug neck
+   for(const s of [-1,1])put('box',bx,dy+.19,dz+s*.035,.008,.06,.018,'#d8dde8')        // two flat blades
+   put('box',bx-.036,dy,dz,.006,.225,.15,PK2)                                          // front lip
+   put('box',bx-.041,dy-.004,dz,.006,.195,.098,'#14081f')                              // meter window
+   ;['#5cff3a','#b8f23a','#ffd23a','#ff8a2a','#ff2a2a'].forEach((c,i)=>{
+    put('box',bx-.046,dy-.074+i*.037,dz,.006,.029,.08,c,0,0,0,true)
+    put('box',bx-.0495,dy-.074+i*.037+.009,dz,.003,.006,.06,'#ffffff',0,0,0,i<4)})    // gloss strip on each bar
+   put('box',bx-.0485,dy+.074,dz,.003,.034,.088,'#ff6a6a',0,0,0,true)                  // the last bar glows hardest
+   put('box',bx,dy-.02,dz+.0,.073,.004,.112,'#ffb0e0')                                 // seam around the shell
+   beam([bx+.04,dy-.1,dz-.06],[bx+.04,dy-.02,dz+.04],.008,'#ffe94a',true)             // small bolt on the back
+   // purple hand gripping the lower edge, fingers across the lip
+   put('stone',bx-.03,dy-.1,dz+.097,.032,.05,.034,'#8a58a8')
+   for(const [i,y] of [[0,-.125],[1,-.1],[2,-.075]])beam([bx-.03,dy+y,dz+.095],[bx-.05,dy+y+.004,dz+.03-.0*i],.011,'#8a58a8')
    pool(dx-.4,FY+.06,Z,.9,rgba(120,255,80))
    lamp(dx-.2,dy,dz,'#c6ff9a',1.6,2.6)
    own()
@@ -355,20 +418,8 @@ export default function build(){
   put('box',39.648,LY+.07,Z-.45,.008,.03,.04,'#3a1a1a')
   put('box',39.648,LY+.115,Z-.45,.008,.03,.04,'#3a1a1a')
   label('Last Bar pocket charger','#1a0c2a','#c6ff9a',39.095,FY+.52,Z,1.05,.12,WEST)
-  // #228 logo: battery row from green to red over bubbly DEAD, BATTERY and SOCIETY
-  plate('dbs',640,360,(a,w,h)=>{
-   const bat=[['#4cff3a',1],['#bff23a',.8],['#ffd23a',.6],['#ff8a2a',.4],['#ff3a3a',.2]]
-   bat.forEach(([c,f],i)=>{const x=60+i*108,y=22+i*6
-    a.fillStyle='#1a1a1a';a.fillRect(x,y,70,100);a.fillRect(x+22,y-10,26,12)
-    a.fillStyle='#333';a.fillRect(x+6,y+6,58,88);a.fillStyle=c;a.fillRect(x+8,y+8+84*(1-f),54,84*f)})
-   a.font='bold 150px Verdana, sans-serif';a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
-   const g=a.createLinearGradient(0,150,w,150);g.addColorStop(0,'#4cff3a');g.addColorStop(.5,'#ffd23a');g.addColorStop(1,'#ff3a3a')
-   a.lineWidth=18;a.strokeStyle='#14081f';a.strokeText('DEAD',w/2,185,w*.9);a.fillStyle=g;a.fillText('DEAD',w/2,185,w*.9)
-   a.font='bold 92px Verdana, sans-serif';a.strokeText('BATTERY',w/2,277,w*.95);a.fillStyle='#ffffff';a.fillText('BATTERY',w/2,277,w*.95)
-   a.fillStyle='#14081f';a.beginPath();a.roundRect(130,318,380,36,18);a.fill();a.strokeStyle='#4cff3a';a.lineWidth=4;a.stroke()
-   a.fillStyle='#ffffff';a.font='bold 28px Verdana, sans-serif';a.fillText('S O C I E T Y',w/2,337,340)
-   a.fillStyle='#ffd23a';a.beginPath();a.moveTo(30,330);a.lineTo(70,330);a.lineTo(50,300);a.closePath();a.fill()
-  },39.9,FY+2.05,Z,1.0,.56,WEST)
+  // #228: the real logo (E2 note: use the original P228 for production fidelity), alpha-cropped, 256 px long side, natural aspect
+  imgPlate(deadbatteryLogo,256/158,39.9,FY+2.05,Z,.92,.92*158/256,WEST)
  }
  clr()
 
@@ -384,74 +435,12 @@ export default function build(){
   put('box',PX-.0,YB+H+.03,PZ,.12,.06,W+.1,'#ff4fa3')
   put('box',PX-.04,YB+H+.03,PZ,.02,.04,W+.04,'#ff9ad0',0,0,0,true)
   for(const z of [PZ-.55,PZ+.55]){put('box',PX-.12,FY+.06,z,.4,.12,.12,'#3b1f55');put('box',PX-.1,YB+.25,z,.04,.36,.08,'#3b1f55')}
-  plate('cs-panel',512,900,(a,w,h)=>{
-   let g=a.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2b0f66');g.addColorStop(1,'#4a1a9a');a.fillStyle=g;a.fillRect(0,0,w,h)
-   // teal blob behind the subject and an orange shard (#211 palette)
-   a.fillStyle='#35b6c9';a.beginPath();a.moveTo(30,640);a.bezierCurveTo(10,380,120,230,260,250);a.bezierCurveTo(400,230,500,380,482,640);a.closePath();a.fill()
-   a.fillStyle='#ff7a1f';a.beginPath();a.moveTo(40,520);a.lineTo(150,300);a.lineTo(170,520);a.closePath();a.fill()
-   a.fillStyle='#5a2fc8';for(let k=0;k<24;k++){a.beginPath();a.arc(40+(k*97)%440,700+(k*53)%170,3+k%4*2,0,PI*2);a.fill()}
-   // logo: bubbly candy lettering with the studio chips (#210/#211)
-   const cols=['#ff4fa3','#31d6c4','#ffd84a','#ff7a1f','#9b6cff','#7bff3a','#ff4fa3','#31d6c4','#ffd84a','#ff7a1f'],word='Charmstorm'
-   a.font='bold 74px Verdana, sans-serif';a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
-   for(let i=0;i<word.length;i++){const x=40+i*43.5,y=82+Math.sin(i*.9)*9;a.lineWidth=14;a.strokeStyle='#14081f';a.strokeText(word[i],x,y,48);a.fillStyle=cols[i];a.fillText(word[i],x,y,48)}
-   a.fillStyle='#ffffff';a.strokeStyle='#14081f';a.lineWidth=5
-   'studio'.split('').forEach((c,i)=>{const x=150+i*40;a.beginPath();a.arc(x,150,19,0,PI*2);a.fill();a.stroke();a.fillStyle='#14081f';a.font='bold 26px Verdana';a.fillText(c,x,151);a.fillStyle='#ffffff'})
-   // SHOP CHARMS pill, starburst, tagline blobs, headline
-   a.fillStyle='#7bff3a';a.beginPath();a.roundRect(30,196,150,34,17);a.fill();a.fillStyle='#14081f';a.font='bold 18px Verdana';a.fillText('SHOP CHARMS',105,214)
-   a.fillStyle='#ff7a1f';a.beginPath();for(let k=0;k<24;k++){const r=k%2?58:84,an=k*PI/12;a.lineTo(410+r*Math.cos(an),290+r*Math.sin(an))}a.closePath();a.fill()
-   a.fillStyle='#14081f';a.font='bold italic 19px Verdana';['CUSTOMIZE','YOUR STYLE','START NOW'].forEach((t,i)=>a.fillText(t,410,262+i*28,110))
-   a.fillStyle='#7bff3a';a.beginPath();a.roundRect(12,470,178,76,34);a.fill()
-   a.fillStyle='#14081f';a.font='bold 18px Verdana';a.fillText('BEADS, CHARMS',101,497,160);a.fillText('+ GOOD VIBES.',101,521,160)
-   a.font='bold italic 84px Verdana, sans-serif';a.lineWidth=16;a.strokeStyle='#8a1560'
-   a.strokeText('MAKE YOUR',w/2,745,w*.96);a.fillStyle='#ff4fa3';a.fillText('MAKE YOUR',w/2,745,w*.96)
-   a.font='bold italic 140px Verdana, sans-serif';a.lineWidth=20
-   a.strokeText('STORM',w/2,845,w*.96);a.fillStyle='#ff7ac0';a.fillText('STORM',w/2,845,w*.96)
-   a.fillStyle='rgba(255,255,255,.45)';a.beginPath();a.ellipse(120,790,34,12,-.5,0,PI*2);a.fill()
-  },PX-.045,YB+H/2,PZ,W,H,WEST)
-  // 3D alien girl in front of the print: mint skin, two lilac pom-pom buns with star pins, big violet eyes (one winking), pointed
-  // ears, black and lime striped top, hand on cheek, bead bracelets
-  {
-   const hx=PX-.14,hy=hc(410),hz=zc(256)
-   const SK='#6fe0c9'
-   put('seed',hx,hy,hz,.14,.17,.15,SK)
-   put('seed',hx-.02,hy-.07,hz,.11,.1,.12,'#7fe8d2')
-   for(const s of [-1,1]){
-    put('seed',hx+.01,hy+.2,hz+s*.14,.075,.075,.075,'#b36bff')                         // pom-pom buns
-    put('seed',hx+.01,hy+.2,hz+s*.14,.05,.05,.05,'#d4a8ff')
-    put('seed',hx-.06,hy+.22,hz+s*.16,.016,.016,.01,'#ffd83a',0,0,0,true)             // star pins
-    put('spire',hx,hy+.0,hz+s*.16,.025,.1,.025,SK,0,0,s*1.2)                          // pointed ears
-    put('seed',hx-.12,hy-.05,hz+s*.1,.028,.014,.028,'#ff8ab8')                        // blush
-   }
-   put('seed',hx-.135,hy+.02,hz+.065,.035,.047,.022,'#4a1a9a')                         // open eye (viewer's right is south)
-   put('seed',hx-.153,hy+.035,hz+.06,.011,.013,.01,'#ffffff',0,0,0,true)
-   put('box',hx-.14,hy+.02,hz-.065,.01,.012,.065,'#14081f',0,0,-.2)                    // winking eye
-   put('seed',hx-.16,hy-.075,hz+.005,.012,.008,.03,'#e8456a')                          // smile
-   put('seed',hx-.14,hy+.12,hz,.014,.014,.014,'#ff4fa3',0,0,0,true)                    // forehead gem
-   // shoulders and stripes
-   for(let k=0;k<9;k++)put('box',hx+.02,hy-.3-k*.035,hz,.14,.035,.56-k*.012,k%2?'#1a1a1a':'#b6e02a')    // striped top, tapering to the ledge
-   put('seed',hx+.02,hy-.28,hz+.3,.06,.05,.06,'#1a1a1a');put('seed',hx+.02,hy-.28,hz-.3,.06,.05,.06,'#b6e02a')
-   put('post',hx,hy-.22,hz,.045,.14,.045,SK)
-   // hand on cheek, forearm down to the ledge, bracelets
-   const hand=[hx-.12,hy-.04,hz-.18],elb=[hx-.17,hc(600),hz-.3]
-   put('seed',...hand,.04,.045,.035,SK);beam(hand,elb,.028,SK)
-   for(const [t,c] of [[.5,'#ff4fa3'],[.64,'#ffd84a'],[.78,'#31d6c4'],[.9,'#ff7a1f']]){
-    const p=[hand[0]+(elb[0]-hand[0])*t,hand[1]+(elb[1]-hand[1])*t,hand[2]+(elb[2]-hand[2])*t]
-    put('seed',...p,.036,.036,.036,c)}
-   put('seed',hand[0]-.03,hand[1]+.04,hand[2]+.01,.01,.01,.01,'#14081f')
-  }
-  // ledge with letter cubes (G, L), chrome and candy beads and a smiley charm
-  put('box',PX-.1,hc(612),PZ,.22,.04,W,'#8a3ac8')
-  put('box',PX-.205,hc(612),PZ,.01,.045,W,'#ff4fa3',0,0,0,true)
-  for(const [z,c,ch] of [[PZ+.12,'#ff4fa3','G'],[PZ-.1,'#31d6c4','L']]){
-   put('box',PX-.1,hc(612)+.095,z,.13,.13,.13,c)
-   plate('cube'+ch,128,128,(a,w,h)=>{a.fillStyle=c;a.fillRect(0,0,w,h);a.fillStyle='#fff';a.font='bold 96px Verdana';a.textAlign='center';a.textBaseline='middle';a.fillText(ch,64,70)},PX-.168,hc(612)+.095,z,.12,.12,WEST)
-  }
-  for(const [z,c,r] of [[PZ+.28,'#cfd6e6',.04],[PZ-.28,'#ff7a1f',.035],[PZ+.38,'#9b6cff',.03],[PZ-.36,'#ffd84a',.045],[PZ+.02,'#cfd6e6',.03]])put('seed',PX-.14,hc(612)+.02+r,z,r,r,r,c)
-  put('seed',PX-.15,hc(612)+.07,PZ-.5,.04,.04,.015,'#ffd84a',0,0,0,true)
-  beam([PX-.15,hc(612)+.03,PZ+.55],[PX-.18,hc(612)+.12,PZ+.48],.006,'#7bff3a')
-  // butterfly charm and lightning bolt, as in #211
-  put('seed',PX-.14,hc(612)+.07,PZ+.58,.035,.03,.02,'#c9b8ff',0,0,0.4,true)
-  put('box',PX-.14,hc(612)+.07,PZ+.25,.012,.05,.02,'#ffd84a',0,0,.4,true)
+  // E1 (preview): the campaign master replaces the drawn backdrop AND the 3D girl, so there is one girl only. The 992 x 1586 master is
+  // fitted to the 512 px width (819 px high) and the ink-violet field is extended 40/41 px above and below to fill the 512 x 900 panel;
+  // the beaded lettering and MAKE YOUR STORM sit fully inside the picture, nothing is cropped or stretched.
+  imgPlate(charmstormPromo,512/900,PX-.012,YB+H/2,PZ,W,H,WEST)
+  // low lit toe strip along the foot of the panel, in the print's fuchsia
+  put('box',PX-.02,YB+.03,PZ,.04,.03,W-.1,'#ff4fa3',0,0,0,true)
   lamp(PX-.7,FY+1.9,PZ,'#ffb0ec',2.2,4)
   pool(PX-.55,FY+.06,PZ,1.1,rgba(255,110,200))
  }
