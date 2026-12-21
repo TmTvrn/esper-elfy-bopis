@@ -27,9 +27,9 @@ function frame(nx,y0,nz,th=0){
  const ball=(lx,ly,lz,a,b,d,col,lit=false,kind='round')=>put(kind,lx,ly,lz,a,b,d,col,0,0,0,lit)
  const beam=(a,b,r,col,lit=false)=>{const [x1,z1]=P(a[0],a[2]),[x2,z2]=P(b[0],b[2]);ctx.beam([x1,y0+a[1],z1],[x2,y0+b[1],z2],r,col,lit)}
  const sign=(str,lx,ly,lz,w,h,bg,fg)=>{const [X,Z]=P(lx,lz);ctx.sign(str,X,y0+ly,Z,w,h,bg,PI/2+th,fg)}
- const plate=(key,cw,ch,draw,lx,ly,lz,w,h)=>{
+ const plate=(key,cw,ch,draw,lx,ly,lz,w,h,rx=0,ry2=0,rz=0)=>{
   const [X,Z]=P(lx,lz), o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw))
-  o.position.set(X,y0+ly,-Z);o.rotation.y=PI/2+th;ctx.groups.workshop0.add(o)
+  o.position.set(X,y0+ly,-Z);o.quaternion.copy(Q(rx,ry2,rz));ctx.groups.workshop0.add(o)
  }
  return {put,box,cyl,ball,beam,sign,plate,P}
 }
@@ -102,12 +102,39 @@ function mechanicLogo(a,cw,ch){
  a.fillStyle='#46c3d1';a.beginPath();a.ellipse(150,98,60,34,0,PI,0);a.fill()
  a.fillStyle='#ffe9a0';a.fillRect(210,110,110,50);a.fillStyle='#d23a35';a.fillRect(226,132,26,26);a.fillRect(258,132,26,26)
  a.fillStyle='#17181c';for(const x of [120,330]){a.beginPath();a.arc(x,196,32,0,PI*2);a.fill()}
- a.fillStyle='#f4b81f';for(const x of [120,330]){a.beginPath();a.arc(x,196,13,0,PI*2);a.fill()}
+ a.strokeStyle='#ff8a24';a.lineWidth=8;for(const x of [120,330]){a.beginPath();a.arc(x,196,21,0,PI*2);a.stroke()}
+ a.fillStyle='#ffaa38';for(const x of [120,330]){a.beginPath();a.arc(x,196,8,0,PI*2);a.fill()}
  a.font='italic 900 110px Impact,"Arial Black",sans-serif';a.textBaseline='alphabetic'
  a.lineWidth=10;a.lineJoin='round';a.strokeStyle='#f4b81f';a.fillStyle='#f4ead0'
  a.strokeText('THE MOBILE',430,150,560);a.fillText('THE MOBILE',430,150,560)
  a.font='italic 900 120px Impact,"Arial Black",sans-serif'
  a.strokeText('MECHANIC',60,310,900);a.fillText('MECHANIC',60,310,900)
+}
+// Lifted gull-wing roof lid graphic (Vehicles #45 wrench lettering on metallic charcoal lid, zero Earth van grilles/badges).
+function mechanicLidLogo(a,cw,ch){
+ const g=a.createLinearGradient(0,0,0,ch);g.addColorStop(0,'#4e5864');g.addColorStop(1,'#363d46')
+ a.fillStyle=g;a.fillRect(0,0,cw,ch)
+ a.fillStyle='#247f8c';a.fillRect(0,0,cw,26)
+ a.strokeStyle='#232830';a.lineWidth=10;a.strokeRect(5,5,cw-10,ch-10)
+ for(const [rx,ry] of [[28,46],[cw-28,46],[28,ch-28],[cw-28,ch-28]]){a.fillStyle='#8c96a1';a.beginPath();a.arc(rx,ry,9,0,PI*2);a.fill()}
+ // open-end wrench framing the right side + ratchet bar underneath the lettering
+ a.fillStyle='#f4b81f';a.fillRect(104,264,740,56)
+ a.beginPath();a.arc(870,175,86,0,PI*2);a.fill()
+ a.fillStyle='#c3cad2';a.fillRect(114,274,720,36)
+ a.fillStyle='#8c96a1';a.fillRect(114,292,720,14)
+ a.fillStyle='#c3cad2';a.beginPath();a.arc(870,175,74,0,PI*2);a.fill()
+ a.fillStyle='#3c434d';a.beginPath();a.arc(902,175,40,0,PI*2);a.fill();a.fillRect(900,150,90,50)
+ // socket head on the left end of the ratchet bar
+ a.fillStyle='#c3cad2';a.fillRect(72,262,64,60);a.fillStyle='#5c6470';a.fillRect(82,272,44,40)
+ a.lineJoin='round';a.textBaseline='alphabetic'
+ a.fillStyle='#f4b81f';a.fillRect(58,54,132,46)
+ a.font='italic 900 38px Impact,"Arial Black",sans-serif';a.fillStyle='#17181c';a.fillText('THE',76,90)
+ a.font='italic 900 104px Impact,"Arial Black",sans-serif'
+ a.lineWidth=14;a.strokeStyle='#f4b81f';a.fillStyle='#17181c';a.strokeText('MOBILE',206,128,570)
+ a.lineWidth=6;a.strokeStyle='#17181c';a.fillStyle='#f4ead0';a.strokeText('MOBILE',206,128,570);a.fillText('MOBILE',206,128,570)
+ a.font='italic 900 132px Impact,"Arial Black",sans-serif'
+ a.lineWidth=16;a.strokeStyle='#f4b81f';a.strokeText('MECHANIC',76,246,740)
+ a.lineWidth=7;a.strokeStyle='#17181c';a.fillStyle='#f4ead0';a.strokeText('MECHANIC',76,246,740);a.fillText('MECHANIC',76,246,740)
 }
 
 // ---- demo table ---------------------------------------------------------------------------------------------------------
@@ -263,48 +290,191 @@ function salvageTruck(F){
 
 // ---- 4. Mobile Mechanic (Studio #141 / Vehicles #43, #44 rework, #45 logo keep) -------------------------------------------
 function mobileMechanic(F){
- const {box,cyl,ball,beam,sign,put}=F
- // alien pod van: low wedge nose, bubble canopy, fat orb wheels, a glowing underside and a tendril antenna
- box(0,.06,0,.46,.035,.2,C.chr)
- box(-.14,.125,0,.16,.12,.2,C.chr2)
- put('saw',-.22,.085,0,.1,.08,.2,C.chr2)
- ball(-.15,.175,0,.075,.055,.1,'#46c3d1',false,'dome')
- box(.205,.125,0,.05,.12,.2,C.chr2)
- box(.205,.19,0,.06,.012,.2,C.teal)
- box(0,.04,0,.44,.012,.17,C.org,0,0,0,true)
- for(const lx of [-.19,.13])for(const lz of [-.108,.108]){
-  cyl(lx,.05,lz,.05,.05,'z',C.blk);cyl(lx,.05,lz+Math.sign(lz)*.026,.03,.012,'z',C.teal)
-  cyl(lx,.05,lz+Math.sign(lz)*.033,.015,.008,'z',C.org,true)
+ const {box,cyl,ball,beam,put,plate}=F
+ const BODY='#444c56', BODYDK='#282d35', BODYHI='#646e7b', TEAL='#247f8c'
+ const ORG='#ff7c1a', ORGGL='#ffae38', WARM='#ffe8a2', LIME='#8eff30', LIMEC='#e6ffc0'
+ // sculpted alien pod van lower chassis, step running boards & glowing orange underbody
+ box(-.09,.068,0,.50,.034,.21,BODYDK)
+ box(-.09,.042,0,.38,.010,.13,ORG,0,0,0,true)
+ box(-.05,.010,.03,.24,.003,.17,'#ff9436',0,0,0,true)          // soft warm-orange underbody bounce on mat
+ for(const sz of [-1,1]){
+  box(-.055,.052,sz*.118,.21,.015,.034,BODYDK)                 // side running board step
+  box(-.055,.064,sz*.110,.19,.010,.018,TEAL)                   // teal sill trim accent
+  box(-.055,.038,sz*.116,.195,.009,.016,ORGGL,0,0,0,true)      // glowing orange underbody strip
  }
- // hazard stripe above the sill
- for(let i=0;i<7;i++)box(-.2+i*.065,.085,.101,.03,.012,.004,i%2?C.blk:C.yel)
- // the open service side: back wall, lamps, socket shelf, red drawers
- box(.055,.135,-.088,.245,.12,.02,C.chr)
- box(.055,.08,-.0,.245,.012,.17,C.chr)
- for(const lx of [-.01,.115])box(lx,.255,.0,.03,.007,.014,'#ffe9a0',0,0,0,true)
- box(.055,.172,-.062,.245,.012,.05,C.chr2)
- for(let i=0;i<4;i++)cyl(-.0+i*.045,.19,-.062,.012,.03+i*.004,'y',C.sil)
- cyl(.188,.19,-.062,.01,.05,'x',C.sild);box(.2,.19,-.062,.02,.02,.02,C.sild)
- for(let i=0;i<3;i++)box(.0+i*.065,.105,-.055,.056,.035,.05,C.red)
- // the raised teal roof lid
- box(.055,.246,.0,.27,.016,.21,C.teal,-.4)
- for(const lx of [-.06,.17])beam([lx,.082,.09],[lx,.205,.098],.004,C.sil)
- // fold-out bay: charcoal deck, hazard front edge, folded legs and the name plate
- box(.055,.075,.16,.26,.012,.14,'#3a3f47')
- box(.055,.065,.232,.26,.03,.012,C.chr2)
- sign('Mobile Mechanic',.055,.065,.239,.25,.026,C.chr2,C.ivo)
- for(const sx of [-1,1])beam([.055+sx*.115,.07,.225],[.055+sx*.13,.0,.25],.006,C.sild)
- // reworked yellow part: a three legged alien clamp holding a glowing lime orb
- for(let i=0;i<3;i++){const t=PI/2+i*PI*2/3,fx=.055+cos(t)*.05,fz=.165+sin(t)*.05
-  beam([fx,.081,fz],[.055,.17,.165],.008,C.yel);box(fx,.084,fz,.022,.012,.022,C.org)}
- ball(.055,.185,.165,.022,.022,.022,'#c8f060',true,'seed')
- // wrench clipped to the cab side
- box(-.215,.155,.106,.018,.2,.008,C.sil)
- box(-.215,.265,.106,.05,.045,.008,C.sil);box(-.215,.275,.11,.02,.024,.008,C.chr2)
- box(-.215,.14,.108,.03,.012,.012,'#3b6fd0');box(-.215,.19,.108,.03,.012,.012,'#3b6fd0')
- // antenna tendril
- beam([.2,.2,-.06],[.215,.36,-.06],.005,C.teal);ball(.215,.37,-.06,.014,.014,.014,C.org,true,'seed')
- sign('Bolt Crew',-.07,.145,.103,.08,.022,C.navy,C.yel)
+ // smooth alien wedge nose & front cab (zero Earth van grilles or maker badges)
+ box(-.24,.095,0,.22,.068,.215,BODY)
+ box(-.325,.072,0,.095,.042,.195,BODYDK)                       // sculpted lower chin bumper
+ put('saw',-.29,.092,0,.15,.078,.205,BODY)                     // tapered wedge nose cowl
+ box(-.275,.118,0,.12,.024,.19,BODYHI,0,0,.36)                 // smooth nose hood bevel
+ for(const sz of [-1,1]){
+  box(-.322,.098,sz*.084,.048,.018,.024,'#d8f6ff',0,sz*-.28,.22,true) // sleek ice-blue alien LED headlights
+  ball(-.338,.069,sz*.082,.011,.009,.011,ORGGL,true,'seed')           // amber corner fog pips
+  box(-.135,.142,sz*.113,.042,.026,.012,TEAL)                         // teal front flank intake accent
+ }
+ // clear bubble canopy over wedge nose & visible cockpit interior (seats + glowing cyan holo-dash)
+ ball(-.195,.140,0,.145,.118,.104,'#9ccadc',false,'dome')
+ ball(-.248,.140,0,.095,.052,.094,'#b6deee',false,'round')
+ for(const sz of [-1,1]){
+  beam([-.31,.112,sz*.096],[-.165,.248,sz*.095],.008,BODYDK)   // curved canopy A-pillar frame
+  box(-.145,.148,sz*.042,.042,.068,.038,BODYDK,0,0,-.14)       // cab bucket seat
+ }
+ box(-.225,.134,0,.048,.028,.125,BODYDK,0,0,-.25)              // cockpit dash
+ box(-.220,.148,0,.018,.022,.085,'#48e8ff',0,0,-.25,true)      // glowing cyan holo-console inside cab
+ // cab B-pillar bulkhead, roof crest & glowing amber roof beacon
+ box(-.090,.165,0,.042,.182,.226,BODY)
+ for(const sz of [-1,1])box(-.090,.140,sz*.115,.044,.024,.008,TEAL)
+ box(-.135,.252,0,.098,.026,.196,BODY)
+ box(-.145,.270,0,.032,.017,.056,'#ffaa30',0,0,0,true)         // glowing amber roof beacon
+ // curved glowing-tip tendril antenna arching forward from cab roof
+ beam([-.165,.264,0],[-.178,.312,0],.006,BODYDK)
+ beam([-.178,.312,0],[-.210,.356,0],.005,BODYDK)
+ beam([-.210,.356,0],[-.250,.383,0],.005,BODYDK)
+ beam([-.250,.383,0],[-.286,.393,0],.005,BODYDK)
+ ball(-.294,.395,0,.013,.010,.010,ORGGL,true,'seed')
+ ball(-.300,.396,0,.007,.007,.007,'#fff2a8',true,'seed')
+ // rear body bulkhead, curved shoulders, roof hinge spine & vertical red tail lights
+ box(.148,.165,0,.052,.184,.226,BODY)
+ for(const sz of [-1,1]){
+  box(.148,.138,sz*.115,.054,.024,.008,TEAL)
+  box(.176,.142,sz*.096,.010,.066,.022,'#e22a24',0,0,0,true)   // rear LED tail lights
+ }
+ box(.028,.260,0,.245,.022,.092,BODYDK)                        // roof spine carrying gull-wing hinges
+ // chunky round wheels with glowing orange rims, off-road treads & riveted fender flares
+ for(const lx of [-.202,.082]){
+  for(const sz of [-1,1]){
+   // sculpted wheel arch flare + silver rivets
+   for(let i=0;i<5;i++){
+    const a=PI*.15+i*PI*.7/4
+    box(lx+cos(a)*.074,.068+sin(a)*.074,sz*.120,.034,.016,.042,BODYDK,0,0,a-PI/2)
+    ball(lx+cos(a)*.079,.068+sin(a)*.079,sz*.138,.004,.004,.004,C.sil)
+   }
+   // chunky treaded dark tyre
+   const wz=sz*.126
+   cyl(lx,.068,wz,.060,.054,'z',C.blk)
+   for(let i=0;i<10;i++){
+    const t=i*PI/5
+    box(lx+cos(t)*.058,.068+sin(t)*.058,wz,.013,.014,.052,'#202228',0,0,t)
+   }
+   // glowing hot-orange outer rim ring + recessed dark dish + lug bolts + glowing orange hub core
+   const fo=wz+sz*.027
+   put('band',lx,.068,fo,.043,.043,.075,ORG,0,0,0,true)
+   cyl(lx,.068,wz+sz*.022,.037,.012,'z',BODYDK)
+   put('band',lx,.068,fo+sz*.002,.015,.015,.055,ORGGL,0,0,0,true)
+   for(let i=0;i<6;i++){
+    const t=i*PI/3
+    ball(lx+cos(t)*.026,.068+sin(t)*.026,fo+sz*.002,.004,.004,.004,C.sil)
+   }
+  }
+ }
+ // sculpted silver open-end/box-end wrench clipped vertically to viewer-facing cab B-pillar
+ box(-.094,.168,.126,.017,.118,.008,C.sil)
+ box(-.094,.168,.130,.007,.086,.004,C.sild)                    // recessed wrench handle flute
+ box(-.106,.234,.126,.014,.032,.009,C.sil,0,0,.32)             // left jaw prong
+ box(-.082,.234,.126,.014,.032,.009,C.sil,0,0,-.32)            // right jaw prong
+ box(-.094,.222,.126,.036,.016,.009,C.sil)                     // jaw neck
+ cyl(-.094,.104,.126,.016,.009,'z',C.sil)                      // box-end ring
+ cyl(-.094,.104,.128,.008,.010,'z',BODYDK)                     // box-end cutout
+ box(-.094,.154,.130,.028,.018,.014,ORG)                       // orange mounting clip over teal pillar trim
+ // ---- warm-lit open service interior (socket shelf, red tool drawers, pegboard & hanging tools) ----
+ box(.028,.078,0,.20,.010,.20,BODYDK)                          // diamond-plate workshop floor
+ box(.028,.165,-.098,.20,.174,.014,'#20242c')                  // perforated pegboard back wall
+ // warm interior ceiling LED lamps + vertical warm rear bulkhead light bar
+ for(const lx of [-.015,.072])box(lx,.247,-.028,.052,.008,.018,WARM,0,0,0,true)
+ box(.120,.152,.016,.008,.088,.016,WARM,0,0,0,true)
+ // red tool drawer cabinets with stacked drawers, dark seams & silver pull handles
+ box(-.008,.112,-.054,.118,.066,.068,BODYDK)
+ box(-.008,.148,-.054,.122,.010,.072,C.sild)                   // main workbench countertop
+ for(const dx of [-.036,.020])for(let r=0;r<3;r++){
+  const dy=.090+r*.020
+  box(dx,dy,-.018,.050,.016,.008,C.red)
+  box(dx,dy+.004,-.012,.030,.003,.004,C.sil)
+ }
+ box(.086,.106,-.058,.052,.052,.058,BODYDK)                    // secondary right tool chest
+ box(.086,.135,-.058,.056,.008,.062,C.sild)
+ for(let r=0;r<2;r++){
+  const dy=.094+r*.022
+  box(.086,dy,-.027,.044,.017,.008,C.red)
+  box(.086,dy+.004,-.021,.026,.003,.004,C.sil)
+ }
+ // socket shelf on workbench top: 5 graduated shiny silver sockets + compact vise
+ for(let i=0;i<5;i++){
+  const sx=-.050+i*.021, sh=.018+i*.003
+  cyl(sx,.153+sh/2,-.042,.0075,sh,'y',C.sil)
+  cyl(sx,.153+sh+.001,-.042,.0045,.003,'y',BODYDK)
+ }
+ box(.086,.146,-.050,.028,.016,.024,BODYHI)                    // compact bench vise
+ // upper pegboard shelf + hanging row of silver wrenches + yellow cordless power drill + rear-wall screwdrivers
+ box(.042,.180,-.076,.134,.008,.032,BODYHI)
+ for(let i=0;i<7;i++){
+  const wx=-.004+i*.016, wl=.040+(i%3)*.005
+  box(wx,.214,-.086,.005,wl,.004,C.sil)
+  cyl(wx,.214+wl/2,-.086,.0055,.005,'z',C.sil)
+ }
+ // yellow & black cordless power drill docked on left pegboard
+ box(-.042,.206,-.074,.032,.016,.014,C.yel)                    // drill motor body
+ cyl(-.022,.206,-.074,.006,.014,'x',C.blk)                     // drill chuck
+ box(-.046,.192,-.074,.010,.022,.011,C.yel,0,0,-.18)           // drill grip
+ box(-.048,.180,-.074,.020,.008,.014,C.blk)                    // battery pack
+ // racked screwdrivers on inner rear bulkhead
+ for(let i=0;i<3;i++){
+  box(.116,.156,-.042-i*.014,.006,.026,.006,C.sil)
+  box(.116,.174,-.042-i*.014,.008,.014,.008,C.yel)
+ }
+ // ---- lifted dual gull-wing roof lids (viewer-side lid carries #45 Mobile Mechanic wrench lettering) ----
+ // near (viewer-facing) gull-wing lid
+ for(const hx of [-.032,.088]){
+  cyl(hx,.262,.042,.012,.024,'x',BODYDK)                       // roof hinge knuckle
+  beam([hx,.256,.038],[hx,.294,.084],.004,C.sil)               // lift strut
+ }
+ box(.028,.309,.075,.232,.014,.115,BODY,-.96)                  // upper curved gull-wing shoulder
+ box(.028,.344,.100,.230,.010,.022,TEAL,-.96)                  // teal lid crown accent
+ box(.028,.312,.140,.235,.108,.014,BODY,-.65)                  // angled outer display lid flap
+ plate('mm-lid',1024,380,mechanicLidLogo,.028,.3175,.1472,.222,.098,-.65,0,0)
+ // far (-lz) lifted gull-wing lid completing the twin gull-wing alien workshop silhouette
+ box(.028,.309,-.075,.232,.014,.115,BODY,.96)
+ box(.028,.344,-.100,.230,.010,.022,TEAL,.96)
+ box(.028,.312,-.140,.235,.108,.014,BODY,.65)
+ box(.028,.364,-.106,.042,.016,.024,'#ffaa30',0,0,0,true)      // far-lid amber marker beacon
+ // ---- rear fold-out hazard-striped service bay deck + articulated gunmetal 3-prong clamp holding glowing lime orb ----
+ box(.285,.086,0,.215,.014,.204,'#3a404a')                     // fold-out service bay deck
+ for(let i=0;i<5;i++)box(.215+i*.038,.094,0,.008,.003,.175,BODYDK) // deck tread ribs
+ // yellow-and-black hazard-striped edges along front (+lz) and rear (+lx) perimeter of fold-out deck
+ for(let i=0;i<9;i++)box(.192+i*.024,.082,.105,.022,.016,.007,i%2?C.blk:C.yel)
+ for(let i=0;i<8;i++)box(.394,.082,-.088+i*.025,.007,.016,.022,i%2?C.blk:C.yel)
+ // angled folding support legs & stabilizer bar resting squarely on the table mat
+ for(const sz of [-1,1]){
+  beam([.352,.080,sz*.082],[.368,.012,sz*.090],.008,BODYDK)
+  box(.368,.011,sz*.090,.026,.008,.026,BODYDK)
+ }
+ beam([.360,.046,-.086],[.360,.046,.086],.006,BODYHI)
+ // articulated gunmetal robotic arm + 3-prong clamp (replaces old little yellow claw arm)
+ cyl(.206,.100,0,.026,.018,'y',BODYDK)                         // deck turntable base
+ cyl(.206,.112,0,.018,.012,'y',BODYHI)
+ beam([.206,.114,0],[.254,.234,0],.014,BODYHI)                 // lower articulated arm
+ cyl(.254,.234,0,.018,.032,'z',BODYDK);cyl(.254,.234,.018,.008,.008,'z',C.sil) // elbow hinge
+ beam([.254,.234,0],[.315,.206,0],.012,BODYHI)                 // forearm
+ // curved hydraulic power hose arching over the elbow
+ beam([.216,.182,0],[.248,.264,0],.005,C.blk)
+ beam([.248,.264,0],[.292,.254,0],.005,C.blk)
+ beam([.292,.254,0],[.315,.214,0],.005,C.blk)
+ cyl(.315,.194,0,.018,.024,'y',BODYDK)                         // wrist clamp collar
+ cyl(.315,.184,0,.022,.008,'y',BODYHI)
+ // articulated 3-prong clamp cradling the glowing lime orb
+ for(let i=0;i<3;i++){
+  const t=PI/6+i*2*PI/3
+  const p0=[.315+cos(t)*.016,.184,sin(t)*.016]
+  const p1=[.315+cos(t)*.045,.160,sin(t)*.045]
+  const p2=[.315+cos(t)*.033,.124,sin(t)*.033]
+  beam(p0,p1,.008,BODYHI)
+  ball(p1[0],p1[1],p1[2],.009,.009,.009,BODYDK)
+  beam(p1,p2,.007,BODYDK)
+  ball(p2[0],p2[1],p2[2],.007,.007,.007,C.sil)
+ }
+ // glowing lime energy orb suspended cleanly inside the 3-prong clamp + deck bounce glow
+ ball(.315,.142,0,.034,.034,.034,LIME,true,'seed')
+ ball(.315,.142,0,.020,.020,.020,LIMEC,true,'seed')
+ cyl(.315,.094,0,.046,.003,'y','#6ce026',true)
 }
 
 // ---- 5. Link Kit (Studio #139 / Vehicles #55 rework, #56 keep-preferred) ------------------------------------------------------

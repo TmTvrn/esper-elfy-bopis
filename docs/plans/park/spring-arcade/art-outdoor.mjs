@@ -1,17 +1,30 @@
 // Art Room (#45) seat: art-outdoor. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
 // Decisions carried here (coordination/art-room/applied/outdoor.md), all on level 2 (Attic floor y 12.08) in and beside High Orchard A4:
-//   088-089  Twinmoon Ridge (was "Arrowhead Ranch"): plum wall panel, gold alien-steed emblem, lens-shaped inset window, gold steed statue.
+//   088-089  Twinmoon Ridge (was "Arrowhead Ranch"): plum wall panel with N14 emblem & N19 dusk lens window, sculpted brushed-gold N39 alien steed statue.
 //   090-094  Fuzzwick Provisions (was "Buck Wild Provisions"): fluffy alien mascot placeholder, nose pod, spoon and sack, skillet nap, alien provisions.
-//   098-099  Rootlight bloom bench (flower display) and a leaf-badge placeholder for the Earth Love silhouette (name, flower and trowel pending).
+//   098-099  Rootlight bloom bench (flower display) and Loamlight Gardens N17 cut-out leaf badge on pole with glowing golden root accents.
 //   103      Frond spiral planter (spiral geometry of the fern logo). The #102 Glowcurl wall puzzle is retired: it was never built.
 //   104-106  Tallymark Press (was "Field Office Press"): small magazine rack with the stacked masthead, red band and offset shadow.
 // Rough blocking: flat colours and simple primitives. Everything is in group 'outdoor2' (a level-2 group, so deck cuts keep it).
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import twinmoonEmblem from './logos/twinmoon-emblem.png?inline'
+import twinmoonDusk from './logos/twinmoon-dusk.png?inline'
+import loamlightBadge from './logos/loamlight-badge.png?inline'
 
 const FY=12.08, PI=Math.PI, GN='outdoor2'
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
-const PLUM='#2a1a3d', GOLD='#d9a93c', CREAM='#e8d6a8', IRON='#1f2024', WOOD='#c79a62'
+const PLUM='#2a1a3d', PLUM_N14='#2e192c', GOLD='#d9a93c', CREAM='#e8d6a8', IRON='#1f2024', WOOD='#c79a62'
+const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
+function imgTex(url){
+ if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+ return imgTexs.get(url)
+}
+function imgMat(url,side=T.FrontSide,alphaTest=.02){
+ const k=url+'|'+side+'|'+alphaTest
+ if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:alphaTest>0,alphaTest,side}))
+ return imgMats.get(k)
+}
 
 // Local frame at plan point (x,y,z), yaw a as sign() uses it: faces plan (sin a, -cos a), local right (cos a, sin a).
 const frame=(x,y,z,a)=>{const s=sin(a),c=cos(a);return (u,v=0,w=0)=>[x+u*c+w*s,y+v,z+u*s-w*c]}
@@ -56,96 +69,225 @@ function lens(w,h,n=18,seed=3){
  return [...R,...L.reverse().slice(1,-1)]
 }
 
-// ---- The alien steed (replaces the horse of #89): unit space, x toward the head, y up. Body centre at the origin, hooves at y -1.
-// Original design: a swan neck, two swept horns ending in rings, a ridge of dorsal fins, stilt legs with backward knees,
-// ribbon mane and a forked ribbon tail. Used for the emblem, the painted scene and the gold statue.
-const ST={
- ell:[[0,0,.56,.27,0],[.3,.02,.3,.28,0],[.8,1.04,.2,.1,-.35]],
- str:[
-  [.2,[[.34,.12],[.5,.5],[.46,.85],[.62,1.0]]],                                       // neck
-  [.045,[[.7,1.1],[.55,1.28],[.36,1.3],[.24,1.18]]],[.045,[[.74,1.1],[.62,1.34],[.46,1.42],[.36,1.36]]],   // horns
-  [.05,[[.32,.22],[.2,.6],[.2,.95],[.38,1.08]]],[.04,[[.28,.3],[.06,.62],[.08,.9]]],   // mane ribbons
-  [.075,[[.36,-.1],[.3,-.5],[.44,-.82],[.4,-1]]],[.065,[[.28,-.12],[.18,-.5],[.3,-.84],[.26,-1]]],      // forelegs
-  [.075,[[-.38,-.05],[-.58,-.42],[-.4,-.8],[-.44,-1]]],[.065,[[-.3,-.08],[-.46,-.45],[-.28,-.82],[-.3,-1]]], // hind legs
-  [.06,[[-.55,.05],[-.8,0],[-1,-.2],[-1.1,-.5]]],[.06,[[-.55,.08],[-.85,.2],[-1.05,.12],[-1.2,-.05]]]   // forked tail
- ],
- dots:[[.24,1.18,.05],[.36,1.36,.05],[-1.1,-.5,.07],[-1.2,-.05,.07]],                   // horn rings and tail tufts
- fins:[[-.42,.24],[-.3,.26],[-.18,.27],[-.06,.27],[.06,.26]]                           // dorsal fins: base x, base y
-}
-function steed2d(a,ox,oy,s,col){
- const P=(x,y)=>[ox+x*s,oy-y*s]
- a.fillStyle=a.strokeStyle=col;a.lineCap=a.lineJoin='round'
- for(const [cx,cy,rx,ry,rot] of ST.ell){a.beginPath();a.ellipse(...P(cx,cy),rx*s,ry*s,-rot,0,tau);a.fill()}
- for(const [w,pts] of ST.str){
-   const q=pts.map(p=>P(...p));a.lineWidth=w*s;a.beginPath();a.moveTo(...q[0])
-   for(let i=1;i<q.length-1;i++)a.quadraticCurveTo(...q[i],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2)
-   a.lineTo(...q[q.length-1]);a.stroke()
+// Smooth elliptical loft along a CatmullRomCurve3 using parallel transport; radFn(t) returns [rNormal, rBinormal].
+function loft(pts,radFn,segs,rSegs,material,ref=[0,0,1]){
+ const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)))
+ const pos=[],idx=[]
+ let prevB=new T.Vector3(...ref).normalize()
+ for(let i=0;i<=segs;i++){
+   const t=i/segs,p=curve.getPoint(t),T0=curve.getTangent(t).normalize()
+   const B=prevB.clone().addScaledVector(T0,-prevB.dot(T0))
+   if(B.lengthSq()<1e-6)B.set(0,0,1).cross(T0)
+   if(B.lengthSq()<1e-6)B.set(1,0,0).cross(T0)
+   B.normalize();prevB=B
+   const N=new T.Vector3().crossVectors(B,T0).normalize()
+   const [rn,rb]=radFn(t)
+   for(let j=0;j<=rSegs;j++){
+     const ang=j/rSegs*tau,ca=cos(ang),sa=sin(ang)
+     pos.push(p.x+N.x*rn*ca+B.x*rb*sa,p.y+N.y*rn*ca+B.y*rb*sa,p.z+N.z*rn*ca+B.z*rb*sa)
+   }
  }
- for(const [x,y,r] of ST.dots){a.beginPath();a.arc(...P(x,y),r*s,0,tau);a.fill()}
- for(const [x,y] of ST.fins){a.beginPath();a.moveTo(...P(x,y));a.lineTo(...P(x+.05,y+.17));a.lineTo(...P(x+.12,y));a.closePath();a.fill()}
+ const stride=rSegs+1
+ for(let i=0;i<segs;i++)for(let j=0;j<rSegs;j++){
+   const a=i*stride+j,b=(i+1)*stride+j,c=(i+1)*stride+j+1,d=i*stride+j+1
+   idx.push(a,d,b,b,d,c)
+ }
+ const p0=curve.getPoint(0),p1=curve.getPoint(1)
+ const i0=pos.length/3;pos.push(p0.x,p0.y,p0.z)
+ const i1=pos.length/3;pos.push(p1.x,p1.y,p1.z)
+ for(let j=0;j<rSegs;j++){idx.push(i0,j+1,j);idx.push(i1,segs*stride+j,segs*stride+j+1)}
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setIndex(idx);g.computeVertexNormals()
+ return new T.Mesh(g,material)
 }
-// 3D steed, side-on: local frame (x,y,z) is the body centre, yaw a, scale s metres per unit; the head is toward local +u.
-function steed3d(x,y,z,a,s,c){
- const {put,tube}=ctx,L=frame(x,y,z,a)
- const P=(px,py,w=0)=>L(px*s,py*s,w*s)
- for(const [cx,cy,rx,ry,rot] of ST.ell)put('round',...P(cx,cy),rx*s,ry*s,.2*s,c,0,a,rot)
- for(const [w,pts] of ST.str)tube(pts.map(p=>P(...p)),w*s*.5,c,false,true)
- for(const [px,py,r] of ST.dots)put('seed',...P(px,py),r*s,r*s,r*s,c)
- for(const [fx,fy] of ST.fins)put('spire',...P(fx+.06,fy+.07),.06*s,.1*s,.03*s,c,0,a,0)
- put('seed',...P(.84,1.08,.17),.025*s*1.6,.025*s*1.6,.01*s*3,'#fff1c4',0,a,0,true)       // third eye catches the light
+
+// ---- N39 Twinmoon Steed Sculpture (brushed-gold alien quadruped): local origin at plinth cap centre (feet on y=0),
+//      facing local +u (head forward), +v up, +w viewer flank. Zero horse ears/muzzle/hooves:
+//      sweeping crescent cranial head sail, recurved plated swan neck, paired open orbital gold ring horns,
+//      high finned arched dorsal back ridge, 4 slender articulated stilt legs with 3-toed webbed fan feet, 5-strand ribbon tail.
+function steed3d(x,y,z,a){
+ const g=new T.Group();g.position.copy(V(x,y,z));g.rotation.y=a;ctx.groups[GN].add(g)
+ const goldMain=new T.MeshStandardMaterial({color:'#d8b054',roughness:.34,metalness:.28,emissive:'#3b2809',emissiveIntensity:.22,side:T.DoubleSide})
+ const goldDark=new T.MeshStandardMaterial({color:'#a47e32',roughness:.44,metalness:.24,emissive:'#261805',emissiveIntensity:.18,side:T.DoubleSide})
+ const goldBright=new T.MeshStandardMaterial({color:'#f2cb68',roughness:.24,metalness:.34,emissive:'#4e360c',emissiveIntensity:.28,side:T.DoubleSide})
+ const eyeMat=new T.MeshStandardMaterial({color:'#231710',roughness:.5})
+ const browGlow=new T.MeshBasicMaterial({color:'#fff0b8'})
+ const add=(geo,m,px=0,py=0,pz=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{
+   const o=new T.Mesh(geo,m);o.position.set(px,py,pz);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);g.add(o);return o
+ }
+ const rod=(pA,pB,r0,r1,m,seg=8)=>{
+   const A=new T.Vector3(...pA),B=new T.Vector3(...pB),d=B.clone().sub(A),L=d.length()
+   const o=new T.Mesh(new T.CylinderGeometry(r1,r0,L,seg),m)
+   o.position.copy(A).add(B).multiplyScalar(.5)
+   o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())
+   g.add(o);return o
+ }
+
+ // 1. Lean sculpted alien torso: muscular haunches, tucked waist, deep proud chest
+ const torsoPts=[[-.25,.545,0],[-.15,.565,0],[-.02,.525,0],[.11,.51,0],[.21,.515,0]]
+ const sq=v=>v*v
+ g.add(loft(torsoPts,t=>{
+   const end=Math.sin(PI*Math.pow(t,.85)),haunch=Math.exp(-sq((t-.22)/.18)),chest=Math.exp(-sq((t-.80)/.20)),waist=1-.28*Math.exp(-sq((t-.50)/.16))
+   const rn=(.042+.054*end)*waist+.026*haunch+.038*chest
+   const rb=(.034+.046*end)*waist+.020*haunch+.028*chest
+   return [rn,rb]
+ },24,14,goldMain))
+ const bossGeo=new T.SphereGeometry(1,12,10)
+ for(const s of [-1,1]){
+   add(bossGeo,goldMain,.185,.49,s*.056,0,0,.22,.068,.082,.042)      // sculpted shoulder deltoid
+   add(bossGeo,goldMain,-.185,.51,s*.056,0,0,-.25,.072,.086,.044)    // sculpted thigh haunch
+ }
+
+ // 2. Recurved plated swan neck (S-curve) with ribbed throat armor plates and nape chevrons
+ const neckPts=[[.19,.52,0],[.265,.615,0],[.235,.74,0],[.228,.84,0],[.295,.895,0],[.355,.86,0]]
+ g.add(loft(neckPts,t=>[.066-.028*t,.055-.023*t],22,12,goldMain))
+ const neckCurve=new T.CatmullRomCurve3(neckPts.map(p=>new T.Vector3(...p)))
+ const plateGeo=new T.TorusGeometry(1,.18,6,14,PI*1.15)
+ const napeGeo=new T.ConeGeometry(.012,.032,5)
+ for(let k=0;k<11;k++){
+   const t=.08+k*.076,p=neckCurve.getPoint(t),T0=neckCurve.getTangent(t).normalize()
+   const N=new T.Vector3(0,0,1).cross(T0).normalize()                // +N points to back/nape, -N points to anterior throat
+   const r=.062-.025*t
+   const pl=new T.Mesh(plateGeo,k%2?goldDark:goldBright)
+   const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),T0)
+   pl.position.copy(p).addScaledVector(N,-r*.18)
+   pl.quaternion.copy(q)
+   // Rotate half-torus in ring plane so arc hugs anterior throat (-N)
+   const localMinusN=N.clone().negate().applyQuaternion(q.clone().invert())
+   pl.rotateZ(Math.atan2(localMinusN.y,localMinusN.x)-PI*.575)
+   pl.scale.set(r*1.04,r*1.04,r*.9)
+   g.add(pl)
+   if(k>=1&&k<=9){
+     const sp=new T.Mesh(napeGeo,goldBright)
+     sp.position.copy(p).addScaledVector(N,r*1.05)
+     sp.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),N.clone().addScaledVector(T0,-.45).normalize())
+     g.add(sp)
+   }
+ }
+
+ // 3. Sleek alien visor/beak cranium (zero horse ears, zero horse muzzle)
+ const headPts=[[.31,.89,0],[.37,.855,0],[.415,.795,0],[.43,.738,0],[.412,.698,0]]
+ g.add(loft(headPts,t=>[.046*(1-.74*t*t),.035*(1-.76*t*t)],14,10,goldMain))
+ const cheekGeo=new T.SphereGeometry(1,10,8)
+ for(const s of [-1,1]){
+   add(cheekGeo,goldDark,.365,.83,s*.027,0,s*.18,-.6,.038,.016,.010) // swept cheek armor flange
+   add(cheekGeo,eyeMat,.385,.822,s*.028,0,s*.2,-.55,.018,.006,.005)  // recessed alien eye slit
+ }
+ add(bossGeo,browGlow,.396,.842,0,0,0,0,.008,.013,.007)              // luminous forehead jewel
+
+ // 4. Sweeping crescent cranial head sail arching far back over the swan neck
+ const sailPts=[[.40,.835,0],[.375,.918,0],[.29,.99,0],[.17,1.028,0],[.045,1.008,0],[-.058,.952,0]]
+ g.add(loft(sailPts,t=>{
+   const s=Math.sin(PI*Math.pow(t,.72))
+   return [.014+.046*s*(1-.35*t),.021*(1-.88*t)+.002]
+ },20,10,goldMain))
+ g.add(loft([[.39,.86,0],[.355,.948,0],[.275,1.022,0],[.165,1.055,0],[.042,1.026,0],[-.058,.955,0]],t=>[.007*(1-.7*t),.005*(1-.7*t)],18,6,goldBright))
+
+ // 5. Paired open orbital gold ring horns (TorusGeometry) emerging from the temples/brow
+ const ringGeo=new T.TorusGeometry(.068,.0092,10,28,PI*1.82)
+ const sockGeo=new T.SphereGeometry(.016,10,8)
+ for(const s of [-1,1]){
+   add(ringGeo,goldBright,.336,.968,s*.028,s*.24,s*.18,-.38)
+   add(sockGeo,goldDark,.348,.904,s*.024)
+ }
+
+ // 6. High finned arched dorsal back ridge: scalloped metallic fin web + 11 swept burnished spines
+ const NFIN=11,fBase=[],fTip=[]
+ for(let k=0;k<NFIN;k++){
+   const f=k/(NFIN-1),u0=.135-f*.36,v0=.572+.024*Math.sin(PI*f)
+   const h=.075+.145*Math.sin(PI*Math.pow(f,.58))*(1-.36*f),du=-.042-.034*f
+   fBase.push([u0,v0-.018]);fTip.push([u0+du,v0+h])
+   rod([u0,v0-.022,0],[u0+du*1.06,v0+h*1.05,0],.0085,.002,goldBright,7)
+ }
+ const finSh=new T.Shape()
+ finSh.moveTo(fBase[0][0],fBase[0][1])
+ for(let k=1;k<NFIN;k++)finSh.lineTo(fBase[k][0],fBase[k][1])
+ finSh.lineTo(fTip[NFIN-1][0],fTip[NFIN-1][1])
+ for(let k=NFIN-2;k>=0;k--){
+   const [tx1,ty1]=fTip[k+1],[tx0,ty0]=fTip[k]
+   finSh.quadraticCurveTo((tx1+tx0)*.5,(ty1+ty0)*.5-.026,tx0,ty0)
+ }
+ finSh.closePath()
+ const finGeo=new T.ExtrudeGeometry(finSh,{depth:.012,bevelEnabled:false});finGeo.translate(0,0,-.006)
+ g.add(new T.Mesh(finGeo,goldMain))
+
+ // 7. Four slender articulated stilt legs terminating in wide 3-toed webbed fan feet (zero hooves)
+ const jointGeo=new T.SphereGeometry(.018,10,8),spurGeo=new T.ConeGeometry(.0075,.026,6)
+ const webSh=new T.Shape()
+ webSh.moveTo(-.018,0);webSh.lineTo(.082,-.048);webSh.quadraticCurveTo(.066,-.018,.094,0)
+ webSh.quadraticCurveTo(.066,.018,.082,.048);webSh.closePath()
+ const webGeo=new T.ExtrudeGeometry(webSh,{depth:.010,bevelEnabled:false})
+ webGeo.rotateX(-PI/2)                                               // lay webbed fan flat on y=0..0.010, pointing +u
+ function addLeg(hip,mid1,joint,ankle){
+   g.add(loft([hip,mid1,joint],t=>[.044*(1-.62*t),.034*(1-.56*t)],12,9,goldMain))
+   g.add(loft([joint,ankle],t=>[.016-.004*t+.006*t*t,.015-.004*t+.006*t*t],10,8,goldMain))
+   add(jointGeo,goldBright,...joint)
+   add(spurGeo,goldDark,joint[0]-.014,joint[1]+.004,joint[2],0,0,1.15)
+   add(spurGeo,goldDark,ankle[0]-.013,ankle[1]+.012,ankle[2],0,0,1.25,.8,.8,.8)
+   const [fx,,fz]=ankle
+   add(bossGeo,goldMain,fx,.030,fz,0,0,0,.022,.024,.022)             // flared ankle hub
+   add(webGeo,goldDark,fx,.001,fz)                                   // sculpted 3-toed webbed membrane flush on plinth
+   for(const ang of [-.52,0,.52]){                                   // 3 splayed bony toes
+     rod([fx,.030,fz],[fx+cos(ang)*.095,.006,fz+sin(ang)*.095],.0085,.0032,goldBright,6)
+   }
+   rod([fx,.028,fz],[fx-.048,.006,fz],.0075,.003,goldMain,6)         // rear stabilizing heel toe
+ }
+ addLeg([.18,.49,.072],[.155,.36,.082],[.17,.22,.088],[.16,.042,.095])     // front-left (viewer side)
+ addLeg([.18,.49,-.072],[.225,.36,-.080],[.265,.22,-.088],[.29,.042,-.095])// front-right (stride forward)
+ addLeg([-.185,.51,.072],[-.235,.37,.082],[-.31,.23,.088],[-.32,.042,.095])// hind-left (viewer side)
+ addLeg([-.18,.51,-.072],[-.145,.37,-.080],[-.21,.23,-.088],[-.17,.042,-.095])// hind-right
+
+ // 8. Multi-strand flowing ribbon tail (5 sinuous tapered metallic ribbons)
+ const tailStrands=[
+   [goldBright,[[-.235,.545,0],[-.32,.51,.015],[-.41,.41,.030],[-.50,.40,.020],[-.59,.36,.010]],.016,.007],
+   [goldMain,  [[-.235,.545,0],[-.33,.48,-.018],[-.43,.37,-.035],[-.52,.33,-.022],[-.61,.27,-.010]],.015,.006],
+   [goldBright,[[-.235,.542,0],[-.31,.44,.008],[-.39,.34,.015],[-.48,.29,.005],[-.57,.23,.020]],.014,.006],
+   [goldMain,  [[-.235,.540,0],[-.29,.43,.045],[-.36,.32,.068],[-.43,.26,.058],[-.49,.21,.072]],.012,.005],
+   [goldDark,  [[-.235,.540,0],[-.30,.45,-.042],[-.38,.35,-.062],[-.45,.29,-.052],[-.52,.25,-.068]],.012,.005]
+ ]
+ for(const [m,pts,rn0,rb0] of tailStrands){
+   g.add(loft(pts,t=>[rn0*(1-.86*t)+.0018,rb0*(1-.82*t)+.0012],18,7,m))
+ }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 088-089  TWINMOON RIDGE (was Arrowhead Ranch). polish2: moved from the A4 south-west wall to the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza.
-//   Plum panel z 36.65-39.35, y +1.6..+3.8, no outer vector outline. Viewer's left (east): emblem, name, tag line.
-//   Viewer's right (west, towards the Mudberry yard): a lens-shaped window onto the steed at a rail fence under twin moons.
-//   The gold steed statue stands on a plinth in front of the east half.
+//   Plum panel z 36.65-39.35, y +1.6..+3.8, no outer vector outline. Viewer's left (north): N14 emblem, name, tag line.
+//   Viewer's right (south): a lens-shaped window displaying the N19 dusk steed scene under twin moons.
+//   The brushed-gold N39 alien steed statue stands on its low plum plinth in front of the emblem half.
 // ---------------------------------------------------------------------------------------------------------------------
 function twinmoon(){
- const {put,box,sign}=ctx
+ const {put,sign}=ctx
  const PX=20.55,PY=FY+2.7,PZ=38.0,A=-PI/2,F=frame(PX,PY,PZ,A)    // polish2: on the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza
- put('box',...F(0,0,0),2.7,2.2,.1,PLUM,0,A,0)
+ put('box',...F(0,0,0),2.7,2.2,.1,PLUM_N14,0,A,0)
  const WIN=[.65,.06],WW=1.12,WH=1.84,win=lens(WW,WH)
- plate('twinmoon-face',1350,1100,(a,w,h)=>{
-   a.fillStyle=PLUM;a.fillRect(0,0,w,h)
-   // grain, so the plum does not read as a flat slab
-   for(let i=0;i<500;i++){a.fillStyle=i%2?'rgba(255,255,255,.025)':'rgba(0,0,0,.06)';a.fillRect(rnd(i)*w,rnd(i+500)*h,2+rnd(i+9)*5,2+rnd(i+90)*5)}
-   const path=(cx,cy,pw,ph,pts)=>{a.beginPath();pts.forEach(([u,v],i)=>{const X=cx+u/WW*pw,Y=cy-v/WH*ph;i?a.lineTo(X,Y):a.moveTo(X,Y)});a.closePath()}
-   // emblem: a cream-gold lens with the steed's head and horns cut out in plum
-   const ec=[330,300],ep=lens(.5,.75,18,5),emb=()=>path(ec[0],ec[1],500*WW,500*WH,ep)
-   a.save();emb();a.fillStyle=CREAM;a.fill();a.clip()
-   steed2d(a,225,431,170,'#2a1740');a.restore()
-   emb();a.strokeStyle=GOLD;a.lineWidth=5;a.stroke()
-   a.fillStyle='#f4e7c3';a.font='bold 112px Georgia, serif';a.textAlign='center';a.textBaseline='middle'
-   a.letterSpacing='6px';a.fillText('TWINMOON',330,650,560)
-   a.fillStyle=GOLD;a.font='bold 78px Georgia, serif';a.letterSpacing='34px';a.fillText('RIDGE',344,760)
-   a.fillStyle=GOLD;for(const x of [92,568]){a.beginPath();a.moveTo(x,760);a.lineTo(x+(x<300?44:-44),744);a.lineTo(x+(x<300?44:-44),776);a.fill()}   // barbs flank the word
-   a.fillStyle=CREAM;a.font='34px Georgia, serif';a.letterSpacing='5px';a.fillText('TRAIL SHELTERS  ·  FIELD GEAR',330,870,520)
-   // inset window: dusk sky, twin crescent moons, canyon arches, rail fence, the steed in a gold rim light
-   const [wcx,wcy]=[(WIN[0]+1.35)*500,(1.1-WIN[1])*500],wx=wcx-WW*250,wy=wcy-WH*250,ww=WW*500,wh=WH*500
-   a.save();path(wcx,wcy,ww,wh,win);a.clip()
-   const sky=a.createLinearGradient(0,wy,0,wy+wh*.7);sky.addColorStop(0,'#34296e');sky.addColorStop(.5,'#8b5aa3');sky.addColorStop(1,'#f3a76a')
-   a.fillStyle=sky;a.fillRect(wx,wy,ww,wh)
-   for(const [mx,my,r] of [[wcx-90,wy+170,34],[wcx+30,wy+250,22]]){a.fillStyle='#f6edd6';a.beginPath();a.arc(mx,my,r,0,tau);a.fill();a.fillStyle='#5a3f8f';a.beginPath();a.arc(mx+r*.45,my-r*.2,r*.92,0,tau);a.fill()}
-   a.fillStyle='#7a4458';a.beginPath();a.moveTo(wx,wy+wh*.66);a.lineTo(wx+ww*.2,wy+wh*.5);a.lineTo(wx+ww*.42,wy+wh*.5);a.lineTo(wx+ww*.5,wy+wh*.58);a.lineTo(wx+ww*.78,wy+wh*.55);a.lineTo(wx+ww,wy+wh*.46);a.lineTo(wx+ww,wy+wh*.8);a.lineTo(wx,wy+wh*.8);a.fill()
-   a.fillStyle='#552c4a';a.fillRect(wx+ww*.05,wy+wh*.6,ww*.3,wh*.2);a.fillRect(wx+ww*.65,wy+wh*.56,ww*.3,wh*.24)
-   a.fillStyle='#c9885f';a.beginPath();a.arc(wx+ww*.2,wy+wh*.68,ww*.07,PI,0);a.fill();a.beginPath();a.arc(wx+ww*.8,wy+wh*.66,ww*.07,PI,0);a.fill()   // arches
-   a.fillStyle='#a85a3a';a.fillRect(wx,wy+wh*.74,ww,wh*.3);a.fillStyle='#7a3d34';a.fillRect(wx,wy+wh*.9,ww,wh*.2)
-   a.strokeStyle='#3d2438';a.lineWidth=9;for(const y of [.77,.82])a.strokeRect(wx-20,wy+wh*y,ww+40,0.1)
-   a.lineWidth=12;for(let i=0;i<5;i++){a.beginPath();a.moveTo(wx+ww*(.04+i*.23),wy+wh*.74);a.lineTo(wx+ww*(.04+i*.23),wy+wh*.88);a.stroke()}
-   steed2d(a,wcx+8,wy+wh*.62,168,GOLD);steed2d(a,wcx,wy+wh*.63,168,'#24142f')
-   a.restore()
- },...F(0,0,.053),2.7,2.2,A)
- // gold trim ring round the window: two stacked outlines, proud of the face
+ // Seamless dark plum backing matching N14 emblem border so the square emblem floats with zero edge seam
+ plate('twinmoon-bg',512,416,(a,w,h)=>{
+   a.fillStyle=PLUM_N14;a.fillRect(0,0,w,h)
+   for(let i=0;i<320;i++){a.fillStyle=i%2?'rgba(255,255,255,.018)':'rgba(0,0,0,.045)';a.fillRect(rnd(i)*w,rnd(i+500)*h,2+rnd(i+9)*4,2+rnd(i+90)*4)}
+ },...F(0,0,.052),2.7,2.2,A)
+ // Left half: N14 Twinmoon Ridge emblem (256x256, 1:1 natural aspect, zero stretching)
+ const embM=new T.Mesh(new T.PlaneGeometry(1.36,1.36),imgMat(twinmoonEmblem,T.FrontSide,0))
+ embM.position.copy(V(...F(-.66,.02,.056)));embM.rotation.y=A;ctx.groups[GN].add(embM)
+ // Right half: N19 dusk scene clipped cleanly to the crystal lens opening with natural 170/256 cover UVs (zero stretching)
+ const winSh=new T.Shape();win.forEach(([u,v],i)=>i?winSh.lineTo(u,v):winSh.moveTo(u,v));winSh.closePath()
+ const winGeo=new T.ShapeGeometry(winSh)
+ const wp=winGeo.attributes.position,wuv=winGeo.attributes.uv,duskW=WH*(170/256)
+ for(let i=0;i<wp.count;i++)wuv.setXY(i,.5+wp.getX(i)/duskW,.5+wp.getY(i)/WH)
+ wuv.needsUpdate=true
+ const duskM=new T.Mesh(winGeo,imgMat(twinmoonDusk,T.FrontSide,0))
+ duskM.position.copy(V(...F(WIN[0],WIN[1],.056)));duskM.rotation.y=A;ctx.groups[GN].add(duskM)
+ // gold trim ring round the window: proud of the face
  slab(win.map(([u,v])=>[u*1.09+WIN[0],v*1.06+WIN[1]]),.05,GOLD,...F(0,0,.05),A,win.map(([u,v])=>[u+WIN[0],v+WIN[1]]).reverse())
  // panel edge trim: a thin brass lip on the top edge only (the outline of #88 is dropped)
  put('box',...F(0,1.12,.01),2.74,.04,.14,GOLD,0,A,0)
  // polish2: a plum skirt under the panel (y 0.1 to 1.5) is the dark ground the gold steed reads against; the bare lavender screen matched its grey value
  put('box',...F(0,-1.85,.0),2.7,1.5,.1,'#3a2352',0,A,0);put('box',...F(0,-1.1,.0),2.74,.04,.12,GOLD,0,A,0)
- // hero steed: gold statue on a plum stone plinth in front of the emblem half, head west
+ // hero steed: sculpted N39 brushed-gold alien statue on the existing low plum plinth in front of the emblem half
  const G=frame(PX,FY,PZ,A),top=FY+.4,SU=-.6,SW=1.0                // statue: u -.6 (the emblem half), 1.0 m in front of the panel
  put('box',...G(SU,.2,SW),.95,.4,.7,'#4a3260',0,A,0);put('box',...G(SU,top-FY+.01,SW),1.0,.04,.75,GOLD,0,A,0)
- steed3d(...G(SU,top-FY+.46,SW),A,.46,'#e2b54a')
+ steed3d(...G(SU,top-FY+.03,SW),A)
  sign('Twinmoon Ridge',...G(SU,.2,SW+.355),.82,.15,PLUM,A,CREAM)       // on the plinth's front face (it faced into the plinth before polish2)
  // a rail fence stub between the statue and the screen echoes the window
  for(const du of [-.55,0,.55])put('post',...G(SU+du,.28,.25),.025,.28,.025,'#c9a24a')
@@ -276,15 +418,27 @@ function plants(){
  beam([27.95,FY+.62,45.35],[27.95,FY+.92,45.35],.017,'#8b8b94');put('tri',27.95,FY+.6,45.35,.08,.14,.012,'#a6a6af',0,A,0)
  sign('Rootlight',27.33,FY+.3,46.1,1.1,.2,'#2f6c4f',A,'#ffe9a8')
  DX=.8;DZ=-5.8
- // ---- #99 leaf badge placeholder: silhouette only (a curled leaf, a flower at top right, a tool at top left, a banner, roots)
- const bx=27.8,bz=47.15,by=FY+2.15,B=frame(bx-.06,by,bz,A)
- beam([bx,FY+.05,bz],[bx,by+.5,bz],.035,'#5a4a2a')
- const leaf=lens(.9,1.3,16,7).map(([u,v])=>[u+.12*(v+.65)*(v+.65)*.5,v])
- slabS(leaf,.05,'#1f5a35',...B(0,0,0),A);slabS(leaf.map(([u,v])=>[u*.86,v*.9]),.015,'#2d6e46',...B(0,0,.05),A)
- put('round',...B(.13,.3,.075),.15,.15,.025,'#ec4c9c',0,A,0);put('seed',...B(.13,.3,.09),.05,.05,.03,'#ff9a2f',0,A,0,true)
- beam(B(-.32,.18,.07),B(-.2,.4,.07),.02,'#8b8b94');put('tri',...B(-.36,.1,.07),.1,.16,.012,'#a6a6af',0,A,.5)
- sign('Name pending',...B(0,-.16,.07),.66,.13,'#e9dbb5',A,'#2a1d18')
- for(const dx of [-.14,0,.14])beam(B(dx,-.34,.06),B(dx*1.7,-.52,.06),.012,AMB_ROOT)
+ // ---- #99 Loamlight Gardens pole badge (N17): crisp two-sided cut-out curled-leaf sign + glowing golden root accents
+ const bx=27.8,bz=47.15,by=FY+2.15,C=frame(bx,by,bz,A)
+ beam([bx,FY+.05,bz],[bx,by+.36,bz],.035,'#5a4a2a')
+ put('post',bx,FY+.09,bz,.075,.1,.075,'#b88b3a');put('post',bx,by-.63,bz,.052,.05,.052,'#c89a42')
+ const bGeo=new T.PlaneGeometry(1.32*170/256,1.32),bMat=imgMat(loamlightBadge,T.FrontSide,.15)
+ for(const [dw,yaw] of [[.042,A],[-.042,A+PI]]){
+   const m=new T.Mesh(bGeo,bMat);m.position.copy(V(...sh(C(0,0,dw))));m.rotation.y=yaw;ctx.groups[GN].add(m)
+ }
+ // Subtle glowing golden root tendrils emerging from beneath the badge and twining softly down the pole
+ const roots=[
+   [C(-.06,-.50,.052),C(-.11,-.64,.065),C(-.04,-.77,.055),C(.06,-.90,.040)],
+   [C(.05,-.52,.050),C(.12,-.66,.058),C(.08,-.80,.025),C(-.02,-.93,-.040)],
+   [C(-.02,-.56,-.050),C(-.09,-.70,-.062),C(-.03,-.84,-.045),C(.05,-.95,.030)],
+   [C(.07,-.54,-.048),C(.14,-.68,-.054),C(.07,-.82,-.038),C(.13,-.91,-.055)],
+   [C(0,-.58,.048),C(-.04,-.72,.068),C(-.12,-.83,.058)]
+ ]
+ for(let i=0;i<roots.length;i++){
+   tube(roots[i],i<2?.011:.0085,i%2?AMB_ROOT:'#ffd275',true,true)
+   const tip=roots[i][roots[i].length-1]
+   put('seed',...tip,.017,.017,.017,'#ffe49c',0,0,0,true)
+ }
  DX=-.6;DZ=-3.7
  // ---- #103 frond spiral planter: a bark drum carrying a lid tilted 32 degrees towards the threshold, three turns of fronds
  //      swept along a spiral on dark soil, amber core. Tilting lets the spiral read from cart height.
