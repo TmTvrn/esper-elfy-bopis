@@ -288,50 +288,88 @@ export default function build(){
     beam([-17.9,Y+1.38,z],[-17.9,Y+1.53,z],.014,CREAM)
   }
  }
- // Melt House. Local points below are [across the counter (north), height above L4, east].
+ // Melt House & Jelly Milk showcase. Local points below are [across the counter (north), height above L4, east].
  {
-  // One opaque, hand-lit batch for the folded sugar, cut glass, enamel and merchandise.
-  // Each section carries its own rim and bounce colours so even the tiny bottles read at night.
-  const vertices=[],colours=[],palette=new Map()
+  // Three tight vertex-color batches: opaque shop/showcase (burger1), expressive scoop artist (people1),
+  // and one shared RGBA translucent glass/crystal gleam batch (burger1). Total delta vs Pass 1: +2 draw calls.
+  const opaque={p:[],c:[]},cast={p:[],c:[]},glaze={p:[],c:[]},palette=new Map()
+  let dst=opaque
   const tint=(c,k=1)=>{
     if(!palette.has(c))palette.set(c,new T.Color(c))
     const {r,g,b}=palette.get(c)
-    return [r*k,g*k,b*k]
+    return [Math.min(1,r*k),Math.min(1,g*k),Math.min(1,b*k)]
   }
   function tri(a,b,c,ca,cb=ca,cc=ca,k=1){
     for(const [p,col] of [[a,ca],[b,cb],[c,cc]]){
-      vertices.push(p[2],Y+p[1],-p[0])
-      colours.push(...tint(col,k))
+      dst.p.push(p[2],Y+p[1],-p[0])
+      dst.c.push(...tint(col,k))
     }
   }
   function quad(a,b,c,d,lo,hi=lo,k=1){
     tri(a,b,c,lo,lo,hi,k)
     tri(a,c,d,lo,hi,hi,k*.92)
   }
+  function gtri(a,b,c,ca,aa,cb=ca,ab=aa,cc=ca,ac=aa){
+    for(const [p,col,al] of [[a,ca,aa],[b,cb,ab],[c,cc,ac]]){
+      glaze.p.push(p[2],Y+p[1],-p[0])
+      glaze.c.push(...tint(col,1),al)
+    }
+  }
+  function gquad(a,b,c,d,lo,alo,hi=lo,ahi=alo){
+    gtri(a,b,c,lo,alo,lo,alo,hi,ahi)
+    gtri(a,c,d,lo,alo,hi,ahi,hi,ahi)
+  }
   const loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
-  function join(a,b,lo,hi=lo,shade=true){
+  function join(a,b,lo,hi=lo,shade=true,lift=0){
     for(let i=0,n=a.length;i<n;i++){
-      const j=(i+1)%n,k=shade?.79+.26*cos(i*tau/n+.6):1
+      const j=(i+1)%n,k=shade?.78+.26*cos(i*tau/n+.55)+lift:1
       quad(a[i],a[j],b[j],b[i],lo,hi,k)
     }
   }
-  function cap(pts,p,c){
-    pts.forEach((a,i)=>tri(a,pts[(i+1)%pts.length],p,c,c,c,i%2?.96:1))
+  function cap(pts,p,c,k=1){
+    pts.forEach((a,i)=>tri(a,pts[(i+1)%pts.length],p,c,c,c,k*(i%2?.95:1.02)))
   }
   // Spun profiles, with optional sideways offsets for the curled tips and tilted cap.
-  function spin(u,h,x,n,rows,closed=false){
+  function spin(u,h,x,n,rows,closed=false,shade=true){
     let prev
     rows.forEach(([dy,r,c,du=0,dx=0,depth=r],i)=>{
       const ring=loop(n,a=>[u+du+r*sin(a),h+dy,x+dx+depth*cos(a)])
-      if(i)join(prev,ring,rows[i-1][2],c)
+      if(i)join(prev,ring,rows[i-1][2],c,shade)
       if(i===rows.length-1||(!i&&closed))cap(ring,[u+du,h+dy,x+dx],c)
       prev=ring
     })
   }
   function gem([u,h,x],w,t,d,c,shine=c,n=6){
     const ring=loop(n,a=>[u+w*sin(a),h,x+d*cos(a)])
-    cap(ring,[u,h-t,x],c)
-    ring.forEach((v,i)=>tri(v,ring[(i+1)%n],[u,h+t,x],c,c,shine,.8+.22*cos(i*tau/n)))
+    cap(ring,[u,h-t,x],c,.88)
+    ring.forEach((v,i)=>tri(v,ring[(i+1)%n],[u,h+t,x],c,c,shine,.82+.24*cos(i*tau/n)))
+  }
+  function star3d([u,h,x],ro,ri,d,c,shine,rot=0){
+    const ring=loop(10,(a,i)=>{const r=i%2?ri:ro;return [u+r*sin(a+rot),h+r*cos(a+rot),x]})
+    const front=[u,h,x+d],back=[u,h,x-d]
+    ring.forEach((v,i)=>{
+      const nxt=ring[(i+1)%10]
+      tri(v,nxt,front,i%2?c:shine,i%2?shine:c,shine,i%2?.96:1.08)
+      tri(nxt,v,back,c,c,c,.78)
+    })
+  }
+  function sphereFac([u,h,x],ru,rh,rx,cLo,cMid,cHi,segs=10,rings=5,tiltU=0,tiltX=0){
+    const cu=cos(tiltU),su=sin(tiltU),cx=cos(tiltX),sx=sin(tiltX)
+    const pt=(du,dh,dx)=>{
+      const h1=dh*cx-dx*sx,x1=dh*sx+dx*cx
+      return [u+du*cu-h1*su,h+du*su+h1*cu,x+x1]
+    }
+    let prev
+    for(let r=0;r<=rings;r++){
+      const phi=r*Math.PI/rings,sp=sin(phi),cp=cos(phi)
+      const col=r<=1?cHi:r>=rings-1?cLo:cMid
+      if(r===0){prev=pt(0,rh,0);continue}
+      if(r===rings){cap(prev,pt(0,-rh,0),cLo,.9);break}
+      const ring=loop(segs,a=>pt(ru*sp*sin(a),rh*cp,rx*sp*cos(a)))
+      if(r===1)ring.forEach((v,i)=>tri(prev,v,ring[(i+1)%segs],cHi,col,col,.92+.14*cos(i*tau/segs)))
+      else join(prev,ring,r===2?cHi:cMid,col)
+      prev=ring
+    }
   }
   // Parallel-transport the narrow piping around bends to avoid twists at the verticals.
   function pipe(points,r,c,n=5){
@@ -348,17 +386,18 @@ export default function build(){
       previous=ring
     })
   }
-  const brass='#ffb442',lemon='#fff49a',rose='#ff4062',wine='#620e36',cocoa='#49182a',aqua='#69efe0',silver='#dce5f3'
+  const brass='#ffb442',brassHi='#ffe896',lemon='#fff49a',rose='#ff4062',wine='#620e36',cocoa='#49182a',aqua='#69efe0',silver='#dce5f3'
   const f=F('e',-17.55,0,0)
-  // Closed bullnose counter. A single shell replaces overlapping cylinders in every layer.
+  // Closed bullnose counter with stepped brass plinth moldings and crisp faceted crimson body panels.
   const outline=(h,r,x=-18)=>loop(16,(a,i)=>{
     const t=(i%8)*Math.PI/7+(i<8?0:Math.PI)
     return [(i<8?5.02:3.09)+r*sin(t),h,x+r*cos(t)]
   })
-  const body=[[.004,.535,'#481431'],[.008,.535,'#66213d'],[.015,.412,'#251025'],[.088,.408,'#47163d'],
-    [.097,.42,brass],[.119,.46,'#5c0a29'],[.35,.46,'#9a0b2d'],[.83,.46,'#e9193e'],[.965,.46,'#7c0b2c'],
-    [.968,.535,'#932849'],[.987,.563,'#e99983'],[1,.567,'#74547a'],[1.013,.568,'#ffe6c4'],
-    [1.042,.568,'#fff4d8'],[1.06,.537,'#ffc999']]
+  const body=[[.003,.56,'#340e27'],[.008,.54,'#5c1b39'],[.015,.414,'#210c24'],[.085,.41,'#47163d'],
+    [.095,.425,brass],[.106,.43,brassHi],[.118,.46,'#5c0a29'],[.134,.466,'#7d0b2c'],
+    [.35,.462,'#9c0b2e'],[.83,.462,'#e9193e'],[.962,.462,'#7c0b2c'],
+    [.968,.535,'#932849'],[.987,.563,'#e99983'],[1,.567,'#74547a'],[1.013,.569,'#ffe6c4'],
+    [1.042,.569,'#fff4d8'],[1.06,.537,'#ffc999']]
   let prior
   body.forEach(([h,r,c],i)=>{
     const line=outline(h,r,h>.965?-17.98:-18)
@@ -366,6 +405,13 @@ export default function build(){
     if(i===body.length-1)cap(line,[4.05,h,-17.98],'#ffe4c8')
     prior=line
   })
+  // Low-poly crimson diamond facet relief across the front counter apron (below the gold band and flanks).
+  for(let i=0;i<10;i++){
+    const u0=2.76+i*.258,u1=u0+.258,um=(u0+u1)/2,xf=-17.535
+    tri([u0,.135,xf],[u1,.135,xf],[um,.33,xf+.008],i%2?'#8c0c2d':'#b31136','#d61a3f','#e8244a')
+    tri([u0,.135,xf],[um,.33,xf+.008],[u0,.33,xf],i%2?'#6d0826':'#8d0e2f','#b81438','#9e1033')
+    tri([u1,.135,xf],[u1,.33,xf],[um,.33,xf+.008],i%2?'#b81438':'#780929','#a51234','#d91f44')
+  }
   B(-17.6,-17.584,.042,.08,2.9,5.2,'#877696')
   // Back of the dipping fridge. Flush drawers, cool air slots, recessed grips.
   for(let i=0;i<3;i++){
@@ -376,39 +422,78 @@ export default function build(){
     B(-18.497,-18.49,.768,.79,z-.16,z+.16,brass)
     if(i===2)for(let j=0;j<5;j++)B(-18.486,-18.48,.28+j*.068,.306+j*.068,z-.22,z+.22,INK2)
   }
+  // Nine sculpted cream-and-peach counter scallops with warm ridges, deep undersides and tiny gold cusp beads.
   for(let i=0;i<9;i++){
     const u=2.97+i*.27
     const fan=(x,y,r)=>Array.from({length:7},(_,j)=>[u+.135*cos(j*Math.PI/6),y-r*sin(j*Math.PI/6),x])
-    const edge=fan(-17.454,.984,i%2?.196:.168),shade=fan(-17.53,.945,i%2?.215:.186)
+    const edge=fan(-17.450,.986,i%2?.198:.172),shade=fan(-17.532,.942,i%2?.220:.192)
     for(let j=0;j<6;j++){
-      tri(...shade.slice(j,j+2),[u,.964,-17.53],wine)
-      quad(shade[j],shade[j+1],edge[j+1],edge[j],'#9e183a','#dd785d')
-      tri(edge[j],edge[j+1],[u,1.022,-17.439],j<3?'#ffcfb6':'#ffe8c8','#fff4e4','#ffe0b7')
+      tri(...shade.slice(j,j+2),[u,.964,-17.532],wine)
+      quad(shade[j],shade[j+1],edge[j+1],edge[j],'#8f1234','#e38564')
+      tri(edge[j],edge[j+1],[u,1.024,-17.434],j<3?'#ffcfb2':'#ffecd0','#fff8ea','#ffe0b4')
     }
+    gem([u-.135,.978,-17.448],.011,.011,.009,brass,lemon,5)
   }
-  // Original face copy and elevated rail. Keep the lettering proud of the metal dividers.
-  f.q('box',4.05,.505,.017,2.55,.348,.042,wine)
-  f.q('box',4.05,.505,.035,2.5,.30,.022,'#ec8a21',true)
-  for(const h of [.365,.647])f.q('box',4.05,h,.049,2.5,.015,.012,lemon,true)
-  f.q('box',3.39,.505,.055,1.117,.257,.025,brass)
+  gem([2.97+8*.27+.135,.978,-17.448],.011,.011,.009,brass,lemon,5)
+  // Original face copy and elevated rail. Keep all lettering proud and unobstructed.
+  f.q('box',4.05,.505,.017,2.58,.368,.044,wine)
+  f.q('box',4.05,.505,.034,2.52,.314,.024,'#e4811d',true)
+  // Faceted golden mosaic sheen across the front golden band behind the two plaques.
+  for(let i=0;i<8;i++){
+    const u0=2.81+i*.31,u1=u0+.31,um=(u0+u1)/2,xg=-17.503
+    tri([u0,.356,xg],[u1,.356,xg],[um,.654,xg+.004],i%2?'#e07b15':'#f6a026','#ffbe3b','#ffdc6e')
+    tri([u0,.356,xg],[um,.654,xg+.004],[u0,.654,xg],i%2?'#f49c24':'#d97114','#ffca48','#f29620')
+    tri([u1,.356,xg],[u1,.654,xg],[um,.654,xg+.004],i%2?'#cf6a12':'#ee931f','#f8ae2d','#ffd661')
+  }
+  for(const h of [.348,.662])f.q('box',4.05,h,.048,2.56,.020,.018,brass,true)
+  for(const h of [.362,.648])f.q('box',4.05,h,.053,2.52,.011,.010,lemon,true)
+  for(const u of [2.78,5.32])f.q('box',u,.505,.048,.024,.334,.020,brass,true)
+  f.q('box',3.39,.505,.054,1.132,.272,.026,brass)
+  f.q('box',3.39,.505,.057,1.106,.246,.018,CREAM)
   f.text('SCOOPS THAT HIT HOME',3.39,.505,.061,1.075,.22,BLUE,CREAM)
-  f.q('box',4.87,.505,.055,.547,.16,.017,'#b56a1d')
+  f.q('box',4.87,.505,.054,.552,.168,.018,'#b56a1d')
+  // Pointed gold chevron end-caps flanking FRESH DAILY (matching 08.png lozenge).
+  for(const s of [-1,1]){
+    const ux=4.87+s*.274,tip=4.87+s*.342,xb=-17.484
+    tri([ux,.432,xb],[ux,.578,xb],[tip,.505,xb],'#f7d05c','#fff09a','#ffe586')
+  }
   f.text('FRESH DAILY',4.87,.505,.061,.52,.128,'#ffe586',BROWN)
-  f.q('box',4.05,1.135,.143,2.655,.17,.086,cocoa)
-  for(const h of [1.055,1.217])f.q('box',4.05,h,.187,2.66,.019,.027,brass,true)
+  // Elevated chocolate-and-brass menu rail with 3 real prices preserved intact.
+  f.q('box',4.05,1.135,.143,2.675,.178,.088,cocoa)
+  for(const h of [1.048,1.222])f.q('box',4.05,h,.189,2.68,.022,.030,brass,true)
+  for(const h of [1.056,1.228])f.q('box',4.05,h,.199,2.66,.009,.010,brassHi,true)
   for(const u of [2.73,3.624,4.476,5.37]){
-    f.q('box',u,1.135,.19,.028,.175,.032,brass,true)
-    for(const h of [1.078,1.195])gem([u,h,-17.341],.009,.009,.007,cocoa,lemon)
+    f.q('box',u,1.135,.192,.030,.184,.034,brass,true)
+    for(const h of [1.076,1.196])gem([u,h,-17.338],.010,.010,.008,cocoa,lemon)
   }
   ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,1.135,.18,.8,.144,'#502123',CREAM))
+  // Foreground Melt House stanchion jewel finials (z 2.6, 4.2, 5.8) + golden hanging ice-cream spoon charm on close post (z 4.2).
+  for(const zs of [2.6,4.2,5.8]){
+    sphereFac([zs,.99,-16.3],.093,.093,.093,'#9e0c56','#ff3d9c','#ffbae2',10,5)
+    gem([zs,1.032,-16.222],.024,.024,.014,'#ffd8f0','#ffffff',5)
+    spin(zs,.858,-16.3,10,[[0,.048,'#b56a1d'],[.018,.053,brass],[.036,.048,brassHi],[.046,.044,'#a86018']])
+  }
+  // Tiny hanging golden spoon-shaped queue charm dangling from the brass collar of the foreground stanchion (z 4.2).
+  {
+    const zs=4.2,xs=-16.3
+    const ringPts=loop(8,a=>[zs+.062+.014*cos(a),.864+.014*sin(a),xs+.018])
+    pipe([...ringPts,ringPts[0]],.0045,brassHi,4)
+    pipe([[zs+.062,.850,xs+.022],[zs+.064,.775,xs+.025],[zs+.064,.715,xs+.026]],[.0055,.0065,.0085],brass,5)
+    sphereFac([zs+.064,.684,xs+.028],.022,.038,.014,'#b86d16',brass,lemon,8,4)
+    gem([zs+.068,.694,xs+.041],.008,.015,.005,lemon,'#ffffff',4)
+    // Velvet rope brass end-clasps flanking the z=4.2 & z=2.6 collars
+    for(const zc of [2.6,4.2])for(const s of [-1,1])
+      pipe([[zc+s*.05,.874,xs],[zc+s*.105,.872,xs]],[.028,.025],brass,7)
+  }
   // Souvenir seals repeat on each demonstration cuff, the take-home packs and the handoff cup.
   const flavour=['#834fdf','#592028','#db0b43','#009aa4','#ff6e06']
   const sleeve=['#c198ff','#ffda91','#ff76b1','#5debcc','#ffce30']
   function seal(u,h,x,r,i){
     const p=(a,b,d=0)=>[u+a*r,h+b*r,x+d*r]
-    cap(loop(9,t=>p(sin(t),cos(t))),p(0,0,.08),'#fff5cc')
+    cap(loop(10,t=>p(1.12*sin(t),1.12*cos(t),-.02)),p(0,0,.02),brass)
+    cap(loop(9,t=>p(sin(t),cos(t))),p(0,0,.08),'#fff7d6')
     const c=flavour[i]
-    if(i===0||i===3)pipe([[.77,-.1],[.58,.13],[.39,.04],[.28,.46],[-.16,.59],[-.54,.34],[-.61,-.13],[-.34,-.48],[.04,-.4],[.2,-.16],[.03,.11],[-.21,0]].map(([a,b])=>p(a,b,.14)),.12*r,c,3)
+    if(i===0||i===3)pipe([[.77,-.1],[.58,.13],[.39,.04],[.28,.46],[-.16,.59],[-.54,.34],[-.61,-.13],[-.34,-.48],[.04,-.4],[.2,-.16],[.03,.11],[-.21,0]].map(([a,b])=>p(a,b,.14)),.125*r,c,3)
     else if(i===1){
       gem(p(0,.21,.1),r*.7,r*.47,r*.22,c)
       gem(p(.17,-.21,.1),r*.24,r*.54,r*.19,c)
@@ -416,67 +501,123 @@ export default function build(){
       for(const [a,b] of [[-.36,-.21],[.36,-.21],[0,.36]])gem(p(a,b,.13),r*.37,r*.37,r*.22,c,rose)
     }else for(let j=0;j<6;j++)tri(p(0,0,.13),p(.78*sin(j*tau/6),.78*cos(j*tau/6),.13),p(.78*sin(j*tau/6+.83),.78*cos(j*tau/6+.83),.13),c)
   }
+  // Five sculpted alien ice-cream servings on illuminated brass coaster rings.
   const cream=[
-    ['#6840b8','#bf8eff','#efe3ff','#b4f4ff'],['#d17d58','#ffe1a9','#ffffed','#fff5cc'],
-    ['#a40758','#ff338c','#ffa6dc','#ffe1f2'],['#096c84','#4de4c0','#bcffe1','#fffddf'],
-    ['#ee6d0a','#ffc00a','#fff48d','#fffde9']]
+    ['#683cc4','#c290ff','#f1e4ff','#c4f6ff'],
+    ['#c97b56','#ffe3ad','#fffdf0','#fff7d6'],
+    ['#a10658','#ff2e8d','#ff9ed8','#ffe4f5'],
+    ['#096c84','#46e6c2','#beffe4','#f7ffdf'],
+    ['#eb6808','#ffc40c','#fff282','#fffde8']]
   const X=-17.779
   for(let i=0;i<5;i++){
-    const u=2.965+.516*i,h=[1.119,1.132,1.12,1.116,1.119][i],x=X
+    const u=2.965+.516*i,h=[1.122,1.136,1.124,1.119,1.123][i],x=X
     const [low,base,high,ice]=cream[i]
-    spin(u,1.061,x,12,[[0,.232,'#b95649'],[.006,.214,cocoa],[h-1.08,.214,PLUM],[h-1.067,.213,brass],[h-1.061,.189,ice]])
-    spin(u,h,x,12,[[0,.099,'#934115'],[.125,.142,'#d7710f'],[.17,.161,'#ffb339'],[.187,.179,'#9d431a'],[.201,.176,brass]])
-    // A single tessellated waffle skin with sunk, toasted diamonds between raised ribs.
+    // Illuminated brass coaster ring stand with warm backlit waist glow and mirror-gold bevel lip.
+    spin(u,1.061,x,14,[[0,.240,'#4e1129'],[.006,.226,cocoa],[.018,.220,PLUM],
+      [h-1.084,.222,'#ffe282'],[h-1.074,.226,brass],[h-1.066,.218,brassHi],[h-1.061,.188,ice]])
+    // Crisp pleated golden waffle cup + crenellated upper waffle lip.
+    spin(u,h,x,12,[[0,.098,'#85360d'],[.125,.142,'#d9710e'],[.17,.162,'#ffb73d'],[.190,.182,'#963e15'],[.206,.180,brass]])
     const w=(a,y,k=0)=>[u+(.102+y*.355+k)*sin(a),h+y,x+(.102+y*.355+k)*cos(a)]
     const t=tau/12
     for(let j=0;j<12;j++){
       const a=j*t
       for(const s of [-1,1]){
-        const p=w(a,.101,.008),b=w(a+s*t/2,.149,.009),d=w(a,.19,.009)
-        tri(p,b,w(a+s*t/2,.101),'#ffde6a','#ffae26','#a0400b')
-        tri(p,w(a,.149),b,'#ffce54','#aa470e','#ffe48a')
-        tri(b,w(a,.149),d,'#ffc941','#ae5010','#ffd55c')
-        tri(b,d,w(a+s*t/2,.19),'#ffde6a','#ffae26','#a0400b')
+        const p=w(a,.100,.010),b=w(a+s*t/2,.149,.011),d=w(a,.193,.011)
+        tri(p,b,w(a+s*t/2,.100),'#ffe478','#ffb228','#8a3307')
+        tri(p,w(a,.149),b,'#ffd358','#943a09','#ffea94')
+        tri(b,w(a,.149),d,'#ffca3f','#9c400b','#ffdc66')
+        tri(b,d,w(a+s*t/2,.193),'#ffe478','#ffb228','#8a3307')
       }
+      // Scalloped toasted waffle crown tooth around upper rim
+      const tip=w(a+t/2,.214,.012),l0=w(a,.193,.010),r0=w(a+t,.193,.010)
+      tri(l0,r0,tip,'#e88e1d','#ffca4c','#fff09a')
     }
-    spin(u,h,x,12,[[.012,.114,flavour[i]],[.025,.121,sleeve[i]],[.09,.144,sleeve[i]],[.104,.147,high]])
-    seal(u+.012,h+.058,x+.145,.055,i)
-    // The three overlapping lips of the piped cream are lifted on opposite sides
-    // of the cone. Revolving flutes pull the final edge into a hooked point.
-    const shape=[[.177,.132,low],[.195,.196,base],[.226,.222,high],[.273,.205,base],
-      [.308,.146,low],[.307,.18,base],[.34,.19,ice],[.39,.147,base],[.411,.102,low],
-      [.421,.126,base],[.449,.113,high],[.487,.066,base],[.518,.034,high],[.558,.003,ice]]
+    // Color-keyed enamel/paper souvenir cuff with gilded bands and embossed seal.
+    spin(u,h,x,12,[[.009,.113,brass],[.018,.117,flavour[i]],[.028,.123,sleeve[i]],[.090,.145,sleeve[i]],[.102,.149,high],[.109,.147,brass]])
+    seal(u+.012,h+.059,x+.147,.057,i)
+    // Dramatic 16-row faceted three-tier soft-serve swirl with deep helical flutes & appetizing warm top highlights.
+    const shape=[
+      [.182,.148,low],[.197,.208,base],[.216,.234,high],[.244,.228,ice],
+      [.276,.206,base],[.304,.152,low],[.310,.192,base],[.342,.202,high],
+      [.376,.176,ice],[.406,.116,low],[.418,.140,base],[.448,.124,high],
+      [.484,.080,ice],[.516,.045,high],[.548,.018,ice],[.572,.003,'#ffffff']]
     let ring
     const twist=i===2?-1:1
     shape.forEach(([y,r,c],j)=>{
-      const curl=Math.max(0,(j-10)/3),b=i*1.3+j*.31*twist
-      const next=loop(12,(a,k)=>{
-        const rad=r*(k%2?.936:1.033)
-        return [u+sin(a+b)*rad+curl*curl*[-.077,.035,.066,-.051,.052][i],
-          h+y+.023*sin(a+b-j*.39+i)*Math.min(1,r*10)+curl*[.022,.004,.012,-.006,.013][i],
-          x+cos(a+b)*rad+.023*curl]
+      const curl=Math.max(0,(j-11)/4),b=i*1.3+j*.32*twist
+      const next=loop(14,(a,k)=>{
+        const rad=r*(k%2?.905:1.068)
+        return [u+sin(a+b)*rad+curl*curl*[-.088,.042,.072,-.058,.062][i],
+          h+y+.025*sin(a+b-j*.42+i)*Math.min(1,r*9)+curl*[.026,.008,.016,-.004,.018][i],
+          x+cos(a+b)*rad+.028*curl]
       })
-      if(j)join(ring,next,shape[j-1][2],c)
+      if(j)join(ring,next,shape[j-1][2],c,true,j>9?.10:j>4?.05:0)
       ring=next
     })
+    // Appetizing warm top-east specular glint strip along the upper swirl crest.
+    gem([u+.045,h+.445,x+.112],.014,.032,.010,ice,'#ffffff',4)
     const p=(du,dy,dx)=>[u+du,h+dy,x+dx]
-    if(!i){
-      const loopPts=loop(10,a=>p(.085+.064*sin(a),.482+.062*cos(a),.066))
-      pipe([...loopPts,loopPts[0]],.009,'#a9eaff')
-      gem(p(.156,.492,.061),.024,.025,.024,'#f6c1ff','#ffffff',8)
+    if(i===0){
+      // Cloud (violet swirl): airy crystalline sugar loop + faceted golden star topper + pearly bead.
+      const loopPts=loop(10,a=>p(.082+.064*sin(a),.488+.062*cos(a),.068))
+      pipe([...loopPts,loopPts[0]],.0095,'#b5f2ff')
+      star3d(p(.084,.548,.092),.062,.027,.020,brass,lemon,.28)
+      gem(p(.162,.472,.064),.024,.026,.024,'#f8c6ff','#ffffff',8)
     }else if(i===1){
-      pipe([[.014,.486,.034],[.066,.45,.096],[.094,.401,.123],[.111,.344,.161],[.135,.277,.165],[.146,.218,.165],[.139,.166,.143]].map(v=>p(...v)),[.014,.035,.046,.037,.023,.018,.012],cocoa,7)
-      gem(p(.14,.159,.148),.027,.044,.024,cocoa,'#b85530')
-      for(const [a,b,d] of [[-.073,.31,.175],[-.112,.404,.078]])gem(p(a,b,d),.043,.04,.032,'#411327','#aa5129')
+      // Vanilla (cream-vanilla): thick chocolate wave + crisp diagonal chocolate wafer crisp + ruby berry drizzle.
+      pipe([[.014,.498,.034],[.068,.458,.098],[.098,.405,.128],[.116,.346,.168],[.140,.276,.174],[.150,.216,.172],[.142,.166,.148]].map(v=>p(...v)),[.014,.036,.048,.039,.024,.019,.013],cocoa,7)
+      gem(p(.143,.158,.154),.028,.046,.026,cocoa,'#c46237')
+      // Crisp diagonal chocolate wafer biscuit tucked into the upper left swirl
+      const wf=(s,t,d)=>p(-.055-.085*s+.034*t,.435+.092*s+.032*t,.058+.028*t+d)
+      quad(wf(0,-1,.011),wf(1,-1,.011),wf(1,1,.011),wf(0,1,.011),'#5e251a','#964329')
+      quad(wf(0,1,-.011),wf(1,1,-.011),wf(1,-1,-.011),wf(0,-1,-.011),'#3d1414','#5e251a')
+      quad(wf(0,1,.011),wf(1,1,.011),wf(1,1,-.011),wf(0,1,-.011),'#c97b38','#f2b45e')
+      quad(wf(1,-1,.011),wf(1,1,.011),wf(1,1,-.011),wf(1,-1,-.011),'#c97b38','#f2b45e')
+      for(let g=0;g<3;g++)pipe([wf(.2+g*.26,-.8,.014),wf(.2+g*.26,.8,.014)],.005,'#d68d42',4)
+      // Delicate ruby berry drizzle streak + dark hexagonal cocoa chips
+      pipe([[.005,.465,.072],[-.068,.415,.134],[-.122,.345,.168],[-.136,.265,.176]].map(v=>p(...v)),[.008,.015,.017,.011],'#c90e3e',5)
+      for(const [a,b,d] of [[-.076,.305,.184],[-.114,.404,.088],[.042,.268,.205]])gem(p(a,b,d),.042,.038,.030,'#411327','#b85b30')
+    }else if(i===2){
+      // Berry (hot-pink dome/swirl): taut glossy garnet syrup ribbon + faceted ruby berry-jewels & jewel crystal accents.
+      const jam='#cb0039'
+      pipe([[.024,.485,.062],[.088,.442,.098],[.106,.408,.128],[.046,.372,.194],[-.072,.334,.186],[-.140,.294,.152],[-.182,.241,.128],[-.174,.18,.096]].map(v=>p(...v)),[.009,.019,.025,.024,.025,.021,.015,.006],jam)
+      gem(p(-.174,.18,.096),.017,.031,.017,jam,ice)
+      pipe([p(-.104,.328,.178),p(-.130,.266,.182),p(-.112,.198,.174)],.008,jam)
+      for(const [a,b,d,col,sh] of [
+        [.122,.302,.158,'#d60b45','#ff9ec8'],[-.098,.434,.092,'#c7083e','#ffc4df'],
+        [.164,.362,.028,'#e01450','#ffd1e6'],[.025,.458,.128,'#ff3888','#ffffff'],
+        [-.042,.242,.210,brass,lemon],[.088,.224,.194,'#ff66b2','#ffffff']])
+        gem(p(a,b,d),col===brass?.020:.036,col===brass?.022:.040,.030,col,sh,5)
+    }else if(i===3){
+      // Mint (mint-turquoise swirl): sweeping teal glaze ribbon + sculpted faceted lemon wedge!
+      const jam='#006a8f'
+      pipe([[.024,.484,.062],[.086,.442,.098],[.104,.406,.128],[.045,.372,.192],[-.070,.334,.184],[-.138,.294,.152],[-.180,.241,.128],[-.172,.18,.096]].map(v=>p(...v)),[.009,.018,.024,.023,.024,.020,.014,.006],jam)
+      gem(p(-.172,.18,.096),.017,.030,.017,jam,ice)
+      // Faceted lemon wedge tucked into the upper right fold (golden rind arc, cream pith, citrus segments).
+      const lc=p(.108,.418,.098)
+      const rim=Array.from({length:7},(_,k)=>{const a=-.35+k*Math.PI/6;return [lc[0]+.088*cos(a),lc[1]+.088*sin(a),lc[2]+.026*sin(a)]})
+      const inner=Array.from({length:7},(_,k)=>{const a=-.35+k*Math.PI/6;return [lc[0]+.072*cos(a),lc[1]+.072*sin(a),lc[2]+.021*sin(a)]})
+      for(let k=0;k<6;k++){
+        const f0=[rim[k][0],rim[k][1],rim[k][2]+.018],f1=[rim[k+1][0],rim[k+1][1],rim[k+1][2]+.018]
+        const b0=[rim[k][0],rim[k][1],rim[k][2]-.018],b1=[rim[k+1][0],rim[k+1][1],rim[k+1][2]-.018]
+        quad(b0,b1,f1,f0,'#e8a800','#ffe438')
+        quad([inner[k][0],inner[k][1],inner[k][2]+.018],[inner[k+1][0],inner[k+1][1],inner[k+1][2]+.018],f1,f0,'#fff8d6','#fff09e')
+        tri(lc,[inner[k][0],inner[k][1],inner[k][2]+.018],[inner[k+1][0],inner[k+1][1],inner[k+1][2]+.018],k%2?'#ffdd2e':'#fff178','#ffe854','#fff7b2')
+      }
+      gem(p(-.082,.422,.118),.020,.022,.016,'#8affea','#ffffff',5)
     }else{
-      const jam=['','','#cb0039','#006489','#ff9912'][i]
-      pipe([[.024,.474,.061],[.086,.435,.095],[.102,.402,.124],[.045,.369,.186],[-.069,.333,.177],[-.135,.294,.146],[-.177,.241,.123],[-.17,.18,.093]].map(v=>p(...v)),[.008,.018,.023,.022,.024,.02,.014,.005],jam)
-      gem(p(-.17,.18,.093),.016,.029,.016,jam,ice)
-      if(i===2)pipe([p(-.1,.327,.171),p(-.127,.267,.176),p(-.109,.2,.168)],.007,jam)
-      if(i!==3)for(const [a,b,d] of [[.119,.298,.151],[-.095,.43,.084],[.16,.36,.018]])gem(p(a,b,d),.039,.042,.035,jam,ice,5)
+      // Mango (sunny golden mango-custard swirl): amber glaze ribbon + ruby berry crown jewel + citrus glass flakes.
+      const jam='#f5820a'
+      pipe([[.024,.485,.062],[.088,.442,.098],[.106,.408,.128],[.046,.372,.194],[-.072,.334,.186],[-.140,.294,.152],[-.182,.241,.128],[-.174,.18,.096]].map(v=>p(...v)),[.009,.018,.024,.023,.024,.020,.014,.006],jam)
+      gem(p(-.174,.18,.096),.017,.030,.017,jam,ice)
+      // Faceted ruby berry crown nestled near the golden peak + tiny mint calyx leaf
+      sphereFac(p(-.038,.525,.095),.044,.048,.044,'#8f0628','#e61248','#ff8ab8',8,4)
+      gem(p(-.022,.545,.134),.012,.014,.008,'#ffd6e8','#ffffff',4)
+      tri(p(-.038,.568,.095),p(-.078,.588,.105),p(-.028,.592,.068),'#22a86b','#6ff29d','#b2ffbe')
+      for(const [a,b,d] of [[.122,.302,.158],[-.102,.430,.092],[.162,.362,.024]])gem(p(a,b,d),.040,.044,.034,jam,lemon,5)
     }
   }
-  // Set the original die-cut and the 9:16 print into their own clear recesses.
+  // Red Melt House tower + gilded crimson-and-cream scalloped canopy crown framing the intact Melt House logo & cone print.
   B(-20.19,-20.12,.98,4.42,3.09,5.01,'#7a0c24')
   B(-20.16,-20,1,4.39,3.15,4.95,CHERRY)
   for(const [z0,z1] of [[3.13,3.19],[4.91,4.97]])B(-20.02,-19.97,1.04,4.37,z0,z1,'#a3102e')
@@ -484,19 +625,45 @@ export default function build(){
     const u=3.151+i*.199
     quad([u,1,-19.994],[u+.199,1,-19.994],[u+.199,4.39,-19.994],[u,4.39,-19.994],i%2?'#700831':'#860825',i%2?'#e61f30':'#c80a23')
   }
+  // Gilded crimson-and-cream arched canopy crown crowning the Melt House red tower (clear behind meltLogo).
+  {
+    const crown=Array.from({length:17},(_,j)=>{
+      const a=-Math.PI*.48+j*Math.PI*.96/16
+      return [4.05+1.06*sin(a),3.66+1.02*cos(a),-19.982]
+    })
+    const front=crown.map(([u,h])=>[u,h,-19.835])
+    const creamRim=Array.from({length:17},(_,j)=>{
+      const a=-Math.PI*.48+j*Math.PI*.96/16,sc=j%2?.045:0
+      return [4.05+(1.01-sc)*sin(a),3.66+(0.97-sc)*cos(a),-19.825]
+    })
+    for(let j=0;j<16;j++){
+      quad(crown[j],crown[j+1],front[j+1],front[j],j%2?'#a30d2d':'#d91c3e',j%2?'#ff3652':'#b81232')
+      quad(front[j],front[j+1],creamRim[j+1],creamRim[j],'#ffe8c2','#fff9e6')
+    }
+    pipe(front,.022,brass,6)
+  }
+  // Double-stepped gilded medallion halo behind the intact Melt House die-cut logo.
+  const medOuter=loop(36,a=>{
+    const s=.92+.040*cos(10*a)
+    return [4.05+1.11*s*sin(a),3.608+.93*s*cos(a),-19.990]
+  })
   const medallion=loop(36,a=>{
     const s=.88+.035*cos(8*a)
-    return [4.05+1.07*s*sin(a),3.608+.89*s*cos(a),-19.986]
+    return [4.05+1.07*s*sin(a),3.608+.89*s*cos(a),-19.983]
   })
-  cap(medallion,[4.05,3.61,-19.979],'#fd953d')
+  cap(medOuter,[4.05,3.61,-19.986],brass)
+  cap(medallion,[4.05,3.61,-19.978],'#fda242')
+  pipe([...medallion,medallion[0]],.016,brassHi,4)
   decal(meltLogo,256,211,'e',-20,3.61,4.05,1.53,.04,'melt-house-cloud')
+  // Stepped gilded frame around the intact cone advertisement print.
   B(-20,-19.95,1.64,2.78,3.68,4.42,YEL)
   B(-19.96,-19.942,1.66,2.76,3.72,4.38,BROWN)
-  for(const [h0,h1] of [[2.755,2.805],[1.615,1.665]])B(-19.96,-19.922,h0,h1,3.65,4.45,brass,true)
-  for(const [z0,z1] of [[3.65,3.715],[4.385,4.45]])B(-19.96,-19.922,1.665,2.755,z0,z1,brass,true)
+  for(const [h0,h1] of [[2.755,2.812],[1.608,1.665]])B(-19.96,-19.918,h0,h1,3.645,4.455,brass,true)
+  for(const [z0,z1] of [[3.645,3.715],[4.385,4.455]])B(-19.96,-19.918,1.665,2.755,z0,z1,brass,true)
+  for(const [h0,h1] of [[2.798,2.816],[1.606,1.622]])B(-19.92,-19.908,h0,h1,3.65,4.45,brassHi,true)
   decal(conePrint,288,512,'e',-20,2.21,4.05,1.07,.07,'melt-house-cone-print')
-  for(const u of [3.677,4.423])for(const h of [1.641,2.78])gem([u,h,-19.918],.02,.02,.015,'#c77418',lemon)
-  // The cut folds wrap round to a violet underside. The high span passes behind the crest.
+  for(const u of [3.677,4.423])for(const h of [1.641,2.78])gem([u,h,-19.912],.024,.024,.018,'#c77418',lemon)
+  // Sweeping overhanging teal-and-cream & crimson folded decorative drapes with gold cut-edge trim.
   const folds=[
     [.1,3.68,-17.96,.44],[.43,3.77,-17.79,.58],[.86,3.57,-17.82,.59],[1.26,3.35,-17.97,.48],
     [1.62,3.58,-18.21,.67],[1.93,3.99,-18.53,.73],[2.25,3.82,-18.73,.61],
@@ -505,26 +672,31 @@ export default function build(){
     [4.54,4.48,-19.77,.43],[4.91,4.18,-19.68,.48],[5.245,3.88,-19.61,.61],
     [5.38,3.56,-19.58,.48],[5.31,3.24,-19.59,.46],[5.08,3.005,-19.62,.38],
     [4.79,2.786,-19.71,.3],[4.57,2.53,-19.85,.07]]
-  const glaze=['#149eaa','#73eedf','#fff6d2','#ffab78','#ff2745','#af052f',brass,'#61246a','#341142','#207688']
+  const glazeCol=['#119aa8','#7cf4e6','#fff8db','#ffae7a','#ff2445','#aa042c',brass,'#652470','#310f42','#1c788a']
   const flute=[[.48,-.34],[.49,.04],[.17,.29],[-.06,.41],[-.16,.38],[-.38,.13],[-.48,.01],[-.52,-.03],[-.32,-.37],[.06,-.46]]
   let previous
+  const lowerTrim=[]
   folds.forEach(([u,h,x,w],i)=>{
     const a=folds[Math.max(0,i-1)],b=folds[Math.min(folds.length-1,i+1)]
     const angle=Math.atan2(b[1]-a[1],b[0]-a[0])
     const ring=flute.map(([y,d])=>[u-w*y*sin(angle),h+w*y*cos(angle),x+w*(d+y*.46*sin(i*1.21))])
+    lowerTrim.push(ring[6])
     if(i)for(let j=0;j<ring.length;j++){
       const k=(j+1)%ring.length
-      quad(previous[j],ring[j],ring[k],previous[k],glaze[j],j===6?lemon:glaze[k],.87+.17*cos(i*1.53+j*.32))
+      quad(previous[j],ring[j],ring[k],previous[k],glazeCol[j],j===6?lemon:glazeCol[k],.88+.18*cos(i*1.53+j*.32))
     }
     if(!i||i===folds.length-1)cap(ring,[u,h,x],brass)
     previous=ring
   })
+  // Gleaming gilded cord piping tracing the sweeping lower cut-edge of the decorative drape.
+  pipe(lowerTrim,.016,brassHi,4)
   for(const i of [1,5,7,10,14,16]){
     const [u,h,x]=folds[i]
     pipe([[u,h,x],[u,4.75,x]],.024,cocoa)
+    spin(u,h+.04,x,8,[[0,.042,brass],[.03,.036,brassHi]])
   }
-  // Jewel pendants, cut in two opposing fans. A hot core, tinted rim and sharp exterior catchlight.
-  const glass=[['#ae0064','#ff50cb','#ffc7ff'],['#d23b10','#ffac09','#fff795'],['#0c499b','#35cdef','#bdfffb']]
+  // Dangling iridescent faceted crystal drop-pendants with fluted brass sockets, incandescent cores & crystal prism halos.
+  const glass=[['#a60062','#ff47c8','#ffd6ff'],['#cf380e','#ffb00a','#fff8a0'],['#0b4899','#35d2f2','#c8fffc']]
   for(const [u,h,x,r,n] of [
     [.28,3.28,-17.89,.107,0],[.69,3.19,-17.89,.074,1],[1.02,3.05,-17.95,.135,0],
     [1.39,3.01,-18.07,.088,1],[1.67,3.04,-18.25,.099,2],[1.96,3.42,-18.52,.067,1],
@@ -532,81 +704,137 @@ export default function build(){
     [5.19,3.34,-19.53,.092,1],[5.48,3.14,-19.46,.097,2],[5.67,3.29,-19.52,.072,0]]){
     const [s,m,l]=glass[n]
     const top=folds.reduce((p,q)=>Math.abs(q[0]-u)<Math.abs(p[0]-u)?q:p)
-    pipe([[top[0],top[1],top[2]],[u,top[1]-.03,x],[u,h,x]],.012,'#d57824',4)
-    spin(u,h,x,7,[[-2.95*r,.04*r,l],[-2.39*r,.828*r,m],[-1.72*r,r,l],[-1.04*r,.71*r,m],[-.42*r,.32*r,s],[-.37*r,.47*r,lemon],[0,.34*r,brass]])
-    gem([u-.37*r,h-1.75*r,x+.93*r],.154*r,.47*r,.1*r,l,'#ffffff',4)
-    gem([u+.39*r,h-2.23*r,x+.82*r],.17*r,.18*r,.08*r,'#ffffff',l,4)
+    pipe([[top[0],top[1],top[2]],[u,top[1]-.03,x],[u,h+.03,x]],.012,'#d57824',4)
+    // Fluted brass socket & faceted 8-sided iridescent crystal bulb
+    spin(u,h,x,8,[
+      [-3.05*r,.03*r,'#ffffff'],[-2.42*r,.86*r,m],[-1.72*r,1.03*r,l],
+      [-1.02*r,.72*r,m],[-.44*r,.31*r,s],[-.36*r,.50*r,brassHi],
+      [-.18*r,.44*r,brass],[.02*r,.36*r,'#c9731a'],[.16*r,.20*r,brassHi]])
+    // Crisp white specular facet ribbons & warm incandescent glint
+    gem([u-.36*r,h-1.72*r,x+.95*r],.16*r,.50*r,.10*r,l,'#ffffff',4)
+    gem([u+.38*r,h-2.22*r,x+.84*r],.18*r,.20*r,.09*r,'#ffffff',l,4)
+    gem([u,h-1.82*r,x+.78*r],.22*r,.24*r,.12*r,lemon,'#ffffff',5)
+    // Iridescent translucent outer crystal facet veil on the hero pendants (shared glaze batch)
+    if(r>=.09){
+      const oRing=loop(8,a=>[u+1.16*r*sin(a),h-1.72*r,x+1.16*r*cos(a)])
+      const oTip=[u,h-3.16*r,x],oNeck=[u,h-.48*r,x]
+      oRing.forEach((v,k)=>{
+        const nxt=oRing[(k+1)%8]
+        gtri(v,nxt,oTip,l,.22,m,.18,'#ffffff',.34)
+        gtri(nxt,v,oNeck,m,.16,l,.20,s,.08)
+      })
+    }
   }
-  // Cocoa wafer cheek and two carved almond pockets of sugar crystal.
+  // Cocoa wafer cheek and three carved almond pockets of sparkling candy-geode amethyst crystal.
   B(-20.17,-20.03,1.075,3.66,2.612,3.14,cocoa)
   for(let j=0;j<5;j++)for(const s of [-1,1])pipe([[2.63,1.32+j*.43,-20.023],[3.15,1.32+j*.43+s*.35,-20.023]],.017,'#a54a30',4)
   for(const [u,h,w] of [[3.085,2.31,.47],[4.767,2.32,.265],[3.05,2.85,.307]]){
     const pt=(a,b,d)=>[u+a*w,h+.2*a*w+b*w,-19.971+d]
     const arc=loop(12,a=>pt(cos(a),.86*sin(a)*Math.abs(sin(a)),.04))
-    cap(arc,pt(0,0,.049),'#330c3b')
-    pipe([...arc,arc[0]],.029,brass)
+    cap(arc,pt(0,0,.049),'#2c0936')
+    pipe([...arc,arc[0]],.031,brass)
     for(let j=-2;j<=2;j++){
       const t=j*.3,b=-.694+t*t
       const p=pt(t,b,.095)
-      gem(p,.206*w,.16*w,.098,'#a12984','#ff8acd')
+      gem(p,.206*w,.16*w,.098,'#a12984','#ffa8df')
       const edge=loop(5,a=>[p[0]+sin(a)*w*.177,p[1]+.06,p[2]+cos(a)*.069])
-      const tip=pt(t*1.07,b+.96-.39*Math.abs(t)+.16*sin(j*2),.063)
-      for(let k=1;k<5;k++)tri(edge[k],edge[(k+1)%5],tip,j%2?'#b332d6':'#ff45c0','#ae2ae6','#ffa9d4')
-      tri(edge[0],edge[1],tip,'#ffd8ab','#ff85c4','#941aaf')
+      const tip=pt(t*1.07,b+.98-.39*Math.abs(t)+.16*sin(j*2),.072)
+      for(let k=1;k<5;k++)tri(edge[k],edge[(k+1)%5],tip,j%2?'#bd34e0':'#ff47c4','#b42eed','#ffc2e4')
+      tri(edge[0],edge[1],tip,'#fff0cc','#ff98d2','#9e1ec2')
     }
   }
-  // A deep fluted cabinet stops short of the cooking line. Trays nest on top,
-  // snap-lid tubs below and folded carry cartons between, with one sold out.
+  // Warm backlit arched back-wall tub shelves (top: nested scalloped cups, mid: gable carry cartons, bottom: snap-lid tubs).
   B(-20.19,-20.055,1.095,3.049,5.005,5.817,INK2)
-  const arch=Array.from({length:11},(_,j)=>[5.416+.41*cos(j*Math.PI/10),2.76+.394*sin(j*Math.PI/10),-19.848])
-  pipe([[5.826,1.1,-19.848],...arch,[5.006,1.1,-19.848]],.026,brass)
-  cap(arch,[5.416,2.76,-19.86],cocoa)
-  S('post',-19.794,2.859,5.419,.111,.026,.111,lemon,true)
+  // Warm golden-amber radial backlit backplate inside the arched alcove (matching 08.png's glowing arch spotlight).
+  const arch=Array.from({length:13},(_,j)=>[5.416+.41*cos(j*Math.PI/12),2.76+.394*sin(j*Math.PI/12),-19.848])
+  pipe([[5.826,1.1,-19.848],...arch,[5.006,1.1,-19.848]],.028,brass)
+  // Inner glowing dome gradient inside the arch crown
+  for(let j=0;j<12;j++)tri([arch[j][0],arch[j][1],-20.04],[arch[j+1][0],arch[j+1][1],-20.04],[5.416,2.76,-20.04],'#8f3224','#b34a24','#ffcf6e')
+  quad([5.02,1.12,-20.04],[5.81,1.12,-20.04],[5.81,2.76,-20.04],[5.02,2.76,-20.04],'#3e1532','#8a3529')
+  // Fluted brass arch keystone & overhead arch downlight lens
+  gem([5.416,3.16,-19.84],.055,.042,.034,brass,lemon,6)
+  S('post',-19.794,2.875,5.419,.122,.028,.122,lemon,true)
   for(let row=0;row<3;row++){
     const h=1.51+row*.409
     B(-20.06,-19.644,h-.047,h,5,5.831,cocoa)
-    B(-19.656,-19.63,h-.034,h,5,5.831,brass,true)
-    B(-19.994,-19.698,h-.053,h-.032,5.06,5.77,'#ffce75',true)
+    B(-19.656,-19.628,h-.036,h+.004,5,5.831,brass,true)
+    B(-19.634,-19.622,h-.012,h+.004,5.01,5.82,brassHi,true)
+    B(-19.994,-19.698,h-.054,h-.032,5.06,5.77,'#ffd985',true)
     for(let j=0;j<3;j++){
       const z=5.147+j*.264,x=-19.79
       const c=sleeve[j],k=flavour[j]
-      spin(z,h+.002,x,7,[[0,.115,wine]])
+      spin(z,h+.002,x,7,[[0,.116,wine]])
       if(row===1){
-        if(j===2)continue
+        if(j===2){
+          // Vacant sold-out spot with tiny brass shelf tag & subtle coaster mark
+          B(-19.634,-19.622,h-.032,h-.010,z-.038,z+.038,CREAM)
+          continue
+        }
+        // Faceted gable-top take-home carry carton with pitched cream flap & arched cut-out handle
         B(x-.102,x+.102,h+.005,h+.215,z-.111,z+.111,c)
-        B(x-.111,x+.111,h+.17,h+.198,z-.114,z+.114,cream[j][2])
-        pipe([[z-.088,h+.2,x],[z-.064,h+.301,x],[z+.066,h+.301,x],[z+.088,h+.2,x]],.022,c)
-        seal(z,h+.094,x+.104,.064,j)
+        quad([z-.111,h+.215,x+.102],[z+.111,h+.215,x+.102],[z+.092,h+.272,x+.022],[z-.092,h+.272,x+.022],cream[j][2],'#fff9e6')
+        quad([z-.111,h+.215,x-.102],[z+.111,h+.215,x-.102],[z+.092,h+.272,x-.022],[z-.092,h+.272,x-.022],c,cream[j][2])
+        pipe([[z-.082,h+.255,x],[z-.056,h+.318,x],[z+.056,h+.318,x],[z+.082,h+.255,x]],.020,c,5)
+        seal(z,h+.098,x+.105,.065,j)
       }else{
-        spin(z,h,x,9,[[.007,.075,k],[.147,.106,c],[.175,.108,CREAM],[.193,.109,k]])
-        seal(z,h+.089,x+.098,.058,j)
+        spin(z,h,x,9,[[.007,.076,k],[.148,.108,c],[.176,.110,CREAM],[.196,.111,k]])
+        seal(z,h+.092,x+.101,.059,j)
         if(row===2){
+          // Nested pleated scalloped souvenir cups stacked 3-high on the top shelf
           for(let m=0;m<2;m++){
-            const ring=loop(12,(a,i)=>[z+.116*sin(a),h+.229+.058*m+(i%2?.016:0),x+.116*cos(a)])
+            const ring=loop(12,(a,i)=>[z+.118*sin(a),h+.230+.058*m+(i%2?.018:0),x+.118*cos(a)])
             join(loop(12,a=>[z+.094*sin(a),h+.178+.058*m,x+.094*cos(a)]),ring,k,m?c:lemon)
-            cap(ring,[z,h+.199+.058*m,x],wine)
+            cap(ring,[z,h+.200+.058*m,x],wine)
           }
         }
       }
     }
   }
-  // Four steel bain-marie wells with clipped covers, a spoon rinse and rest.
+  // Recessed stainless dipping deck + 4 steel bain-marie wells + tidy chilled topping bowls + brass waffle-cone dispenser + spoon rinse cup.
+  B(-18.42,-18.02,1.055,1.072,2.92,4.96,'#bac8d4')
+  B(-18.43,-18.01,1.066,1.076,2.91,4.97,'#e8f1f8')
   for(let j=0;j<4;j++){
     const z=3.15+j*.525,x=-18.239
-    spin(z,1.061,x,10,[[0,.219,STEEL2],[.031,.211,silver],[.034,.187,CREAM],[.02,.17,INK2]])
-    if(j%2)spin(z,1.081,x,9,[[.001,.161,cream[j][0]],[.016,.156,cream[j][1]],[.048,.073,cream[j][2]]])
+    spin(z,1.062,x,10,[[0,.219,STEEL2],[.031,.211,silver],[.035,.188,CREAM],[.020,.170,INK2]])
+    if(j%2)spin(z,1.082,x,9,[[.001,.161,cream[j][0]],[.018,.156,cream[j][1]],[.052,.076,cream[j][2]]])
     else{
-      spin(z,1.092,x,9,[[0,.187,'#9392a4'],[.022,.169,silver],[.035,.038,'#abacc6']])
-      pipe([[z,1.125,x],[z,1.16,x]],.028,brass)
+      spin(z,1.093,x,9,[[0,.188,'#9392a4'],[.022,.170,silver],[.036,.038,'#d7dfed']])
+      pipe([[z,1.125,x],[z,1.162,x]],.028,brass)
     }
   }
-  spin(2.85,1.061,-18.107,9,[[0,.074,STEEL2],[.145,.092,silver],[.158,.081,INK2]])
-  for(let i=-1;i<=1;i++){
-    const p=[2.85+.073*i,1.334+.042*cos(i*3),-18.125+.037*i]
-    pipe([[2.85,1.14,-18.125],p],.009,brass)
-    gem(p,.024,.042,.015,STEEL,silver)
+  // Tidy chilled topping bowls (ruby berries, golden mango cubes, dark chocolate crisps) beside the scooper.
+  for(let i=0;i<3;i++){
+    const z=4.98+i*.14,x=-18.30
+    spin(z,1.062,x,9,[[0,.052,STEEL2],[.054,.068,silver],[.064,.064,'#f0f6fc'],[.052,.056,INK2]])
+    const topCol=[['#c90e3e','#ff6ba8'],['#eb7a08','#ffe366'],['#451828','#9c4b2d']][i]
+    for(let k=0;k<4;k++){
+      const a=k*tau/4+i*.6
+      gem([z+.024*sin(a),1.124+(k%2)*.010,x+.024*cos(a)],.019,.017,.019,topCol[0],topCol[1],5)
+    }
+    pipe([[z+.01,1.115,x-.01],[z+.048,1.185,x-.025]],.006,brass,4)
   }
-  // The till tucks inside the curved end, facing the queue, with a curling chit.
+  // Sleek brass waffle-cone dispenser at the south-west counter edge (clear of Serve 0 and Jelly Milk case).
+  {
+    const uc=2.81,xc=-18.21
+    spin(uc,1.062,xc,10,[[0,.095,'#9e5516'],[.024,.090,brass],[.044,.082,brassHi],[.052,.072,'#6b3510']])
+    // Stacked golden waffle cones visible inside the glass tube
+    for(let k=0;k<5;k++)spin(uc,1.12+k*.062,xc,9,[[0,.022,'#9c4010'],[.085,.058,'#f2a832'],[.098,.062,'#ffdf78']])
+    // Vertical brass guide rods & domed brass cap
+    for(const a of [.6,2.7,4.8])pipe([[uc+.076*sin(a),1.10,xc+.076*cos(a)],[uc+.076*sin(a),1.50,xc+.076*cos(a)]],.008,brass,4)
+    spin(uc,1.495,xc,10,[[0,.084,brass],[.025,.088,brassHi],[.055,.046,brass],[.080,.018,lemon]])
+    // Translucent glass dispenser cylinder (shared glaze batch)
+    const cBot=loop(10,a=>[uc+.070*sin(a),1.11,xc+.070*cos(a)])
+    const cTop=loop(10,a=>[uc+.070*sin(a),1.50,xc+.070*cos(a)])
+    for(let k=0;k<10;k++)gquad(cBot[k],cBot[(k+1)%10],cTop[(k+1)%10],cTop[k],k===2?'#ffffff':'#d6f8ff',k===2?.48:.16,'#ffffff',k===2?.52:.14)
+  }
+  // Stainless spoon rinse cup with gleaming spoons tucked beside the scooper & behind the till (matching 08.png).
+  spin(5.42,1.062,-18.17,9,[[0,.068,STEEL2],[.148,.084,silver],[.162,.074,INK2]])
+  for(let i=-1;i<=1;i++){
+    const p=[5.42+.055*i,1.318+.036*cos(i*2.6),-18.18+.030*i]
+    pipe([[5.42,1.14,-18.18],p],.0085,silver,4)
+    gem(p,.022,.038,.014,silver,'#ffffff')
+  }
+  // Angled checkout till tucked inside the north curved end, facing the queue, with glowing buttons and curling chit.
   B(-18.068,-17.742,1.06,1.151,5.252,5.481,PLUM)
   S('box',-17.926,1.196,5.362,.34,.094,.225,brass,false,0,0,-.5)
   S('box',-17.901,1.228,5.362,.315,.053,.217,INK,false,0,0,-.5)
@@ -614,92 +842,173 @@ export default function build(){
   B(-17.753,-17.729,1.101,1.127,5.3,5.418,INK2)
   const ticket=[[1.115,-17.729],[1.134,-17.672],[1.122,-17.635],[1.081,-17.617],[1.066,-17.57]]
   for(let i=1;i<ticket.length;i++)quad([5.31,...ticket[i-1]],[5.408,...ticket[i-1]],[5.408,...ticket[i]],[5.31,...ticket[i]],'#fff5da')
-  // Scoop artist. The mantle and feet carry through to the back, where the apron ties.
-  const U=5.282,D=-18.746,skin='#3ab5bd',dark='#173359'
-  const p=(a,h,d)=>[U+a,h,D+d]
-  for(const s of [-1,1]){
-    pipe([p(.086*s,.77,0),p(.105*s,.39,-.045),p(.108*s,.104,.02)],[.078,.059,.047],dark,7)
-    spin(U+s*.108,.02,D+.04,8,[[0,.086,PLUM,0,0,.14],[.049,.095,dark,0,0,.149],[.13,.057,skin,0,-.022]])
+
+  // ---- EXPRESSIVE SKY-BLUE ALIEN ICE-CREAM SCOOPER (routed to people1 group!) ----
+  dst=cast
+  {
+    const U=5.282,D=-18.746,skin='#42c4d4',skinHi='#8cf4ee',skinLo='#1e7c96',dark='#173359'
+    const p=(a,h,d)=>[U+a,h,D+d]
+    // Legs & boots
+    for(const s of [-1,1]){
+      pipe([p(.086*s,.77,0),p(.105*s,.39,-.045),p(.108*s,.104,.02)],[.078,.059,.047],dark,7)
+      spin(U+s*.108,.02,D+.04,8,[[0,.086,PLUM,0,0,.14],[.049,.095,dark,0,0,.149],[.13,.057,skin,0,-.022]])
+    }
+    // Crisp pastel collared shirt + pleated crimson/berry apron + tie bow + brass spoon clasp
+    spin(U,.55,D,10,[[0,.22,wine],[.033,.232,brass],[.087,.220,RUBY],[.44,.148,wine],[.63,.164,rose],[.774,.208,CREAM],[.824,.082,'#fff3d4']],true)
+    // Pleated crimson apron front facets & crisp pastel collar lapels
+    for(let j=-2;j<=2;j++)tri(p(j*.066,.612,.232-.02*j*j),p(j*.066+.052,.612,.220-.022*j*j),p(j*.047,1.024,.152-.012*j*j),rose,RUBY,wine)
+    for(const s of [-1,1]){
+      // Crisp pointed pastel cream collar lapels framing the neck
+      tri(p(0,1.33,.132),p(s*.138,1.29,.122),p(s*.065,1.22,.166),'#fffaf0',CREAM,'#ffe5c4')
+      // Back apron bow & red shoulder straps with crisp cream trim piping
+      pipe([p(0,1,-.146),p(s*.112,1.053,-.144),p(s*.06,.971,-.157),p(0,1,-.146),p(s*.084,.794,-.223)],.019,CREAM)
+      pipe([p(.158*s,1.318,.067),p(.092*s,1.2,.155),p(.074*s,1.091,.152)],.025,RUBY)
+      pipe([p(.144*s,1.314,.078),p(.082*s,1.202,.162),p(.066*s,1.094,.160)],.008,CREAM,4)
+    }
+    // Gleaming brass spoon clasp pin on the apron bib
+    pipe([p(-.038,1.156,.172),p(.044,1.236,.178)],.013,brass)
+    gem(p(.048,1.242,.180),.028,.038,.020,brass,lemon)
+    pipe([p(0,1.327,.036),p(0,1.508,.071)],.072,skin)
+    // Sky-blue dewdrop alien head with twin sculpted side ear-fin lobes
+    spin(U,1.397,D+.065,12,[[0,.074,skinLo,.053],[.078,.184,skin,.025],[.208,.256,skin],
+      [.330,.242,skinHi,-.034,-.032],[.414,.174,aqua,-.088,-.076],[.468,.086,'#c8fff2',-.166,-.107],[.480,.010,skin,-.258,-.142]],true)
+    for(const s of [-1,1]){
+      sphereFac(p(.220*s,1.552,.038),.088,.098,.086,skinLo,skin,skinHi,8,4)
+      gem(p(.258*s,1.576,.082),.022,.028,.014,skinHi,'#ffffff',4)
+    }
+    // Midnight crescent face mask sculpted cleanly inside cast (zero burger1 dependency!)
+    sphereFac(p(.046,1.578,.244),.184,.154,.094,'#140a26','#211338','#352059',12,6,-.22,.28)
+    // Wide sparkling amber-gold almond eyes with luminous irises & twin white star catchlights
+    for(const [a,h,d,w,tilt] of [[-.014,1.576,.334,.064,-.26],[.158,1.542,.312,.042,.22]]){
+      sphereFac(p(a,h,d),w,.036,.022,'#e68a00','#ffcc14','#fff799',8,4,tilt,.18)
+      gem(p(a+.012,h+.010,d+.020),.019,.020,.010,'#fffde0','#ffffff',4)
+      gem(p(a-.014,h-.008,d+.018),.010,.010,.008,'#ffffff','#fff49a',4)
+    }
+    // Hovering glassy freckles & warm welcoming smile
+    gem(p(-.174,1.561,.255),.018,.020,.016,lemon,'#ffffff')
+    gem(p(-.136,1.531,.259),.012,.013,.012,brass,lemon)
+    pipe([p(.032,1.474,.278),p(.078,1.460,.282),p(.118,1.474,.276)],.008,'#ff7fa8',4)
+    // Crisp folded pastel ivory soda-jerk service cap with crimson stripe
+    spin(U-.125,1.798,D+.031,8,[[0,.114,'#a33829'],[.044,.138,CREAM,-.01],[.062,.132,rose,-.026],
+      [.142,.188,'#fffdf0',-.052],[.184,.116,'#ffe1bd',-.070]],true)
+    gem(p(-.118,1.862,.146),.016,.016,.012,brass,lemon,5)
+    // Welcoming arms, gleaming silver hinged ice-cream scoop with white sparkle star, and berry souvenir cup
+    const hand=p(.064,1.352,.397),cup=p(.208,1.171,.44),bowl=p(.202,1.456,.470)
+    for(const s of [-1,1]){
+      const elbow=p(.243*s,s<0?1.113:1.026,.204)
+      pipe([p(.143*s,1.312,.008),p(.21*s,1.216,.091),elbow],[.086,.082,.050],'#ffe6bc',7)
+      pipe([elbow,s<0?p(-.174,1.163,.304):p(.266,1.064,.358),s<0?hand:cup],[.043,.045,.032],skin,7)
+    }
+    pipe([p(.008,1.314,.371),bowl],.015,brass)
+    pipe([hand,p(.088,1.404,.416),p(.136,1.434,.442)],.012,silver)
+    gem(p(.139,1.412,.455),.031,.031,.022,brass,lemon)
+    for(let j=0;j<2;j++)pipe([hand,p(.061+j*.035,1.382,.412),p(.047+j*.04,1.368,.428)],.014,aqua)
+    spin(bowl[0],bowl[1],bowl[2],10,[[-.048,.075,'#f5f0ff'],[-.031,.079,'#565071'],[.032,.064,silver],[.052,.030,'#ffffff']],true)
+    // Gleaming metallic 4-point highlight sparkle on the silver scoop
+    gem(p(.216,1.482,.532),.012,.046,.009,'#ffffff')
+    gem(p(.216,1.482,.532),.044,.010,.009,'#fffbe0')
+    // Souvenir berry cup held in left hand with freshly scooped pink berry ball
+    spin(cup[0],cup[1],cup[2],10,[[0,.066,flavour[2]],[.14,.101,sleeve[2]],[.158,.107,CREAM]],true)
+    seal(cup[0],cup[1]+.083,cup[2]+.094,.041,2)
+    spin(cup[0],1.358,cup[2]+.026,10,[[0,.052,RUBY],[.020,.074,PINK],[.058,.072,'#ffd0ec'],[.082,.038,rose]],true)
+    gem(p(.224,1.414,.510),.012,.016,.008,'#ffe6f5','#ffffff',4)
   }
-  spin(U,.55,D,10,[[0,.22,wine],[.033,.23,brass],[.087,.218,RUBY],[.44,.146,wine],[.63,.161,rose],[.774,.203,CREAM],[.819,.074,'#ffce85']],true)
-  for(let j=-2;j<=2;j++)tri(p(j*.066,.612,.231-.02*j*j),p(j*.066+.051,.612,.219-.022*j*j),p(j*.047,1.021,.15-.012*j*j),rose,RUBY,wine)
-  for(const s of [-1,1]){
-    pipe([p(0,1,-.146),p(s*.112,1.053,-.144),p(s*.06,.971,-.157),p(0,1,-.146),p(s*.084,.794,-.223)],.019,CREAM)
-    pipe([p(.157*s,1.318,.067),p(.091*s,1.2,.152),p(.073*s,1.091,.148)],.024,RUBY)
+
+  // ---- JELLY MILK COUNTER & ILLUMINATED GLASS PASTRY/PARFAIT SHOWCASE (z 0.9..2.5) ----
+  dst=opaque
+  {
+    B(-18.54,-17.46,0,.007,.82,2.58,'#36152f')                             // painted floor contact shadow
+    B(-18.45,-17.55,0,.12,.9,2.5,'#4a2f6a')
+    B(-18.46,-17.54,.007,.036,.89,2.51,INK2)                               // recessed plinth toe-kick
+    B(-17.55,-17.534,.044,.080,.98,2.42,'#877696')                         // brushed steel kickplate rail
+    B(-18.46,-17.54,.108,.126,.89,2.51,brass)                              // gilded counter base molding trim
+    B(-18.45,-17.57,.12,.95,.9,2.5,JPINK)
+    B(-18.55,-17.4,.95,1.0,.85,2.55,CREAM)
+    B(-17.42,-17.392,.962,.986,.85,2.55,'#dce6eb')                         // chrome counter edge rail
+    const jf=F('e',-17.55,0,0)
+    jf.q('box',1.7,.5,.014,1.55,.38,.034,'#7a4ec2')                        // beveled outer lavender molding
+    jf.q('box',1.7,.5,.024,1.5,.34,.03,JLILAC)
+    jf.q('box',1.7,.325,.036,1.52,.016,.014,'#d9c4ff')                     // plaque lower catchlight rail
+    jf.text('JELLY MILK',1.7,.5,.045,1.1,.24,JLILAC,CREAM)
+    // Five glowing brass-bezeled warm sconce bubbles along the pink counter fascia (matching 08.png)
+    for(let i=0;i<5;i++){
+      const zb=1.06+i*.32
+      jf.disc(zb,.845,.026,.076,.024,brass)
+      jf.q('seed',zb,.845,.046,.056,.056,.028,'#fff4c2',true)
+    }
+    // Illuminated brass-framed beveled glass pastry/parfait showcase (z 0.95..2.45, h 1.00..1.98)
+    const u0=.95,u1=2.45,xb=-18.39,xf=-17.64,xt=-17.84,h0=1.00,h1=1.78,h2=1.96
+    // Warm sunlit peach-to-rose backlit interior back panel + frosted marble base deck
+    quad([u0,h0+.04,xb+.01],[u1,h0+.04,xb+.01],[u1,h2-.02,xb+.01],[u0,h2-.02,xb+.01],'#d98aa8','#ffdfc4')
+    B(-18.41,-17.62,1.0,1.045,.94,2.46,'#ffe8d4')
+    B(-17.63,-17.61,1.005,1.045,.94,2.46,brass,true)
+    // Mitered golden brass showcase frame posts, chamfered front-top struts & glowing top cornice
+    for(const u of [u0,u1]){
+      pipe([[u,h0+.02,xb],[u,h2,xb],[u,h2,xt],[u,h1,xf],[u,h0+.02,xf],[u,h0+.02,xb]],.026,brass,6)
+      pipe([[u,h1,xf+.012],[u,h2,xt+.012]],.011,brassHi,4)
+    }
+    pipe([[u0,h2,xb],[u1,h2,xb]],.026,brass,6)
+    pipe([[u0,h2,xt],[u1,h2,xt]],.028,brassHi,6)
+    pipe([[u0,h1,xf],[u1,h1,xf]],.024,brassHi,6)
+    // Warm glowing top interior LED strip & backlit brass-trimmed shelves
+    B(-18.28,-17.90,1.925,1.958,.99,2.41,'#fff2b2',true)
+    for(const [hh,fx] of [[1.29,-17.69],[1.56,-17.74]]){
+      B(-18.36,fx,hh,hh+.022,.98,2.42,'#ffe9cc')
+      B(fx-.02,fx+.006,hh-.004,hh+.024,.97,2.43,brass,true)
+      B(-18.30,fx-.04,hh-.016,hh,.99,2.41,'#ffdf96',true)
+    }
+    // Three delectable showcase rows aligned at the glass (top: layered Jelly Milk parfaits, mid: ruby gummies, bottom: golden flan).
+    for(let i=0;i<5;i++){
+      const z=1.18+i*.26,xTop=-17.92,xMid=-17.86,xBot=-17.85
+      // Top shelf: multi-tier glowing pink/peach layered Jelly Milk parfait cup + ruby pearls + domed lid + striped straw
+      spin(z,1.584,xTop,10,[
+        [0,.052,'#c71e63'],[.038,.058,'#e6347e'],
+        [.044,.060,'#ffb88c'],[.098,.068,'#ffd0a6'],
+        [.104,.070,'#ff87be'],[.156,.076,'#ffc4e2'],
+        [.162,.079,'#fff8eb'],[.178,.082,CREAM]])
+      // Tiny glowing berry jelly pearls peeking through the lower cup face
+      for(const du of [-.028,0,.028])gem([z+du,1.612,xTop+.056],.011,.011,.008,'#ff3885','#ffe0f0',4)
+      // Domed frosted parfait lid with highlight ring & angled pink-and-cream straw
+      spin(z,1.762,xTop,10,[[0,.082,'#ffe4f2'],[.032,.072,'#fff5fb'],[.058,.044,'#ffffff'],[.066,.024,'#e8d4ff']])
+      pipe([[z,1.815,xTop],[z+.018,1.868,xTop+.024],[z+.036,1.918,xTop+.048]],.0085,PINK,5)
+      pipe([[z+.010,1.844,xTop+.013],[z+.024,1.884,xTop+.032]],.0095,CREAM,5)
+      // Middle shelf: tilted jewel ruby gummy cubes on crisp cream-gold mini trays with bright specular facets
+      spin(z,1.314,xMid,8,[[0,.084,brass],[.008,.080,CREAM]])
+      S('box',xMid,1.405,z,.134,.134,.134,RUBY,false,.38,.72,.28)
+      gem([z+.024,1.445,xMid+.074],.020,.026,.012,'#ff7ca0','#ffffff',4)
+      gem([z-.022,1.385,xMid+.072],.014,.014,.010,'#ff4a7c','#ffc4d8',4)
+      // Bottom shelf: squat golden-caramel puddings (flan) on scalloped cream porcelain plates with glossy ruby caps
+      spin(z,1.046,xBot,10,[[0,.108,brass],[.010,.116,CREAM],[.020,.104,'#fffaf0']])
+      spin(z,1.064,xBot,10,[[0,.088,'#d6841c'],[.058,.084,FLAN],[.102,.074,'#ffcf59'],[.110,.076,'#a30b29'],[.128,.068,JAM],[.144,.044,'#ff3b5c']])
+      gem([z+.024,1.196,xBot+.046],.014,.010,.008,'#ff9eb2','#ffffff',4)
+    }
+    // Translucent beveled glass enclosure panes + crisp GameCube diagonal specular reflection ribbons (shared glaze batch).
+    gquad([u0+.02,h0+.04,xf],[u1-.02,h0+.04,xf],[u1-.02,h1,xf],[u0+.02,h1,xf],'#d8f6ff',.13,'#fff8eb',.18)
+    gquad([u0+.02,h1,xf],[u1-.02,h1,xf],[u1-.02,h2,xt],[u0+.02,h2,xt],'#ffffff',.22,'#d4f4ff',.16)
+    gquad([u0,h0+.04,xb],[u0,h0+.04,xf],[u0,h1,xf],[u0,h1,xb],'#cceeff',.14,'#fff4e0',.16)
+    gquad([u1,h0+.04,xf],[u1,h0+.04,xb],[u1,h1,xb],[u1,h1,xf],'#cceeff',.14,'#fff4e0',.16)
+    // Diagonal crisp white/aqua specular glass glints across the front and chamfered top glass
+    for(const [ua,ub,al] of [[1.10,1.22,.52],[1.26,1.31,.38],[1.88,1.98,.46],[2.18,2.24,.34]]){
+      gquad([ua,h0+.09,xf+.004],[ub,h0+.09,xf+.004],[ub+.16,h1-.03,xf+.004],[ua+.16,h1-.03,xf+.004],'#ffffff',al,'#e0fbff',al*.85)
+      gquad([ua+.16,h1+.01,xf-.007],[ub+.16,h1+.01,xf-.007],[ub+.21,h2-.01,xt+.016],[ua+.21,h2-.01,xt+.016],'#ffffff',al*1.1,'#fff9e6',al*.9)
+    }
   }
-  pipe([p(-.037,1.157,.168),p(.042,1.234,.174)],.013,brass)
-  gem(p(.045,1.24,.175),.026,.036,.018,brass,lemon)
-  pipe([p(0,1.327,.036),p(0,1.508,.071)],.074,skin)
-  // Dewdrop profile sweeps back into a fin, its midnight face pitches down to the spoon.
-  spin(U,1.397,D+.065,12,[[0,.072,dark,.053],[.077,.18,skin,.025],[.207,.252,skin],
-    [.329,.239,'#71dcd4',-.034,-.032],[.414,.172,aqua,-.088,-.076],[.466,.084,'#bdffec',-.166,-.107],[.478,.009,skin,-.258,-.142]],true)
-  for(const s of [-1,1])S('round',D+.037,1.55,U+.214*s,.088,.096,.088,TEAL)
-  S('round',D+.249,1.58,U+.046,.094,.152,.187,'#211332',true,-.27,.16,-.31)
-  for(const [a,h,d,w] of [[-.01,1.577,.337,.057],[.161,1.539,.311,.034]]){
-    S('round',D+d,h,U+a,.019,.033,w,'#ffb700',true,-.32)
-    gem(p(a+.01,h+.006,d+.017),.017,.015,.008,'#fffab5','#ffffff')
+
+  // Emit the three tight BufferGeometry meshes: opaque Melt House + showcase, people1 scooper, and RGBA glassware.
+  const emit=(batch,targetGroup,name,isGlaze=false)=>{
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',new T.Float32BufferAttribute(batch.p,3))
+    g.setAttribute('color',new T.Float32BufferAttribute(batch.c,isGlaze?4:3))
+    const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:isGlaze,depthWrite:!isGlaze})
+    if(isGlaze)mat.forceSinglePass=true
+    const m=new T.Mesh(g,mat)
+    m.name=name
+    targetGroup.add(m)
   }
-  gem(p(-.174,1.561,.255),.017,.019,.016,lemon)
-  gem(p(-.136,1.531,.259),.011,.012,.012,brass)
-  pipe([p(.035,1.47,.274),p(.081,1.461,.274),p(.11,1.47,.272)],.007,wine)
-  spin(U-.125,1.798,D+.031,8,[[0,.113,'#a33829'],[.044,.135,CREAM,-.01],[.061,.129,rose,-.026],
-    [.139,.185,'#fffbea',-.05],[.181,.113,'#ffcca9',-.069]],true)
-  // A forked grip, thumb lever and bright ratchet on a hinged disher above a berry cup.
-  const hand=p(.064,1.352,.397),cup=p(.208,1.171,.44),bowl=p(.202,1.454,.469)
-  for(const s of [-1,1]){
-    const elbow=p(.243*s,s<0?1.113:1.026,.204)
-    pipe([p(.143*s,1.312,.008),p(.21*s,1.216,.091),elbow],[.084,.08,.048],'#ffdda5',7)
-    pipe([elbow,s<0?p(-.174,1.163,.304):p(.266,1.064,.358),s<0?hand:cup],[.042,.044,.031],skin,7)
-  }
-  pipe([p(.008,1.314,.371),bowl],.014,brass)
-  pipe([hand,p(.088,1.404,.416),p(.136,1.432,.441)],.011,silver)
-  gem(p(.139,1.411,.453),.029,.029,.021,brass,lemon)
-  for(let j=0;j<2;j++)pipe([hand,p(.061+j*.035,1.382,.412),p(.047+j*.04,1.368,.428)],.014,aqua)
-  spin(bowl[0],bowl[1],bowl[2],9,[[-.048,.073,'#eee5fa'],[-.031,.077,'#565071'],[.031,.061,silver],[.049,.028,'#ffffff']],true)
-  gem(p(.216,1.478,.528),.011,.04,.008,'#ffffff')
-  gem(p(.216,1.478,.528),.039,.009,.008,'#fffacd')
-  spin(cup[0],cup[1],cup[2],9,[[0,.065,flavour[2]],[.14,.099,sleeve[2]],[.156,.105,CREAM]],true)
-  seal(cup[0],cup[1]+.083,cup[2]+.092,.04,2)
-  spin(cup[0],1.358,cup[2]+.026,9,[[0,.049,RUBY],[.018,.071,PINK],[.057,.068,'#ffc5e6'],[.078,.036,rose]],true)
-  const mesh=new T.BufferGeometry()
-  mesh.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
-  mesh.setAttribute('color',new T.Float32BufferAttribute(colours,3))
-  const sculpture=new T.Mesh(mesh,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
-  sculpture.name='Melt House • folded sugar, sample counter and scoop artist'
-  ctx.groups.burger1.add(sculpture)
- }
- // ---- JELLY MILK counter z 0.9..2.5 (nearest the DIN side, next to Melt House) ---------------------------------
- {
-  B(-18.54,-17.46,0,.007,.82,2.58,'#36152f')                             // painted floor contact shadow
-  B(-18.45,-17.55,0,.12,.9,2.5,'#4a2f6a')
-  B(-18.46,-17.54,.007,.036,.89,2.51,INK2)                               // recessed plinth toe-kick
-  B(-17.55,-17.534,.044,.080,.98,2.42,'#877696')                         // brushed steel kickplate rail
-  B(-18.45,-17.57,.12,.95,.9,2.5,JPINK)
-  B(-18.55,-17.4,.95,1.0,.85,2.55,CREAM)
-  B(-17.42,-17.392,.962,.986,.85,2.55,'#dce6eb')                         // chrome counter edge rail
-  const f=F('e',-17.55,0,0)
-  f.q('box',1.7,.5,.02,1.5,.34,.03,JLILAC)
-  f.text('JELLY MILK',1.7,.5,.045,1.1,.24,JLILAC,CREAM)
-  for(let i=0;i<5;i++)f.q('seed',1.0+i*.35,.85,.04,.06,.06,.03,i%2?CREAM:'#ffd0e4')    // glossy bubble row
-  // chilled glass case on the top: lit interior, brass frame, three shelves
-  B(-18.4,-17.65,1.0,1.04,.95,2.45,'#d7e8f2')
-  B(-18.4,-18.35,1.0,1.95,.95,2.45,'#86c6d6',true)
-  for(const z of [.95,2.4])B(-18.4,-17.65,1.0,1.95,z,z+.05,'#f8cc73')
-  for(const hh of [1.29,1.56])B(-18.4,-17.65,hh,hh+.025,.95,2.45,'#f8cc73')
-  B(-18.4,-17.65,1.93,1.99,.95,2.45,'#f8cc73')
-  // Align the three rows at the glass. Leave space for the straws under the canopy.
-  for(let i=0;i<5;i++){
-    const z=1.18+i*.26, x=-17.83
-    S('flute',x,1.685,z,.07,.2,.07,'#ffc2dc',false,Math.PI)
-    S('post',x,1.8,z,.075,.03,.075,JLILAC)
-    beam([x,Y+1.8,z],[x+.05,Y+1.9,z+.03],.01,PINK)
-    S('box',x,1.43,z,.14,.14,.14,RUBY,false,.4,.7,.3)
-    S('seed',x+.07,1.46,z,.016,.012,.022,'#ff7a90',true)
-    S('post',x,1.05,z,.116,.02,.116,CREAM)
-    S('post',x,1.11,z,.1,.1,.1,FLAN)
-    S('post',x,1.17,z,.1,.02,.1,'#f6c866')
-    S('seed',x,1.2,z,.06,.035,.06,JAM,true)
-  }
+  emit(opaque,ctx.groups.burger1,'Melt House • folded sugar, sample counter and pastry case')
+  emit(cast,group('people1'),'Melt House • scoop artist')
+  group('burger1')
+  emit(glaze,ctx.groups.burger1,'Melt House • showcase glass and crystal gleam',true)
  }
  // dividers between the three stations below the cream slabs
  for(const [z,c] of [[2.6,INK],[5.55,INK]]){B(-18.42,-17.75,0,.93,z-.025,z+.025,c)}
