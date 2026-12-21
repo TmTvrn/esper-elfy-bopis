@@ -132,8 +132,8 @@ for l in '012':
             for i in range(5):add(l,'stall',[x+.3+i*1.38,z+.25,1.35,2.4],2.3,'CARE')
             add(l,'stall',[x+.3,z+3.9,2.2,2.4],2.3,'CARE')
             add(l,'change',[x+5,z+3.9,3.8,3.5],2.5,'CARE')
-            add(l,'stall',[x+.3,z+8.8,2.2,2.4],2.3,'CARE')
-            add(l,'basins',[x+5,z+8,4,.75],1,'CARE')
+            add(l,'stall',[x+.3,z+8.2,2.2,2.4],2.3,'CARE')   # door at z 10.6: 1.4 m clear of the MEP riser (z 12)
+            add(l,'basins',[x+5,z+9,4,.75],1,'CARE')   # 1.6 m in front of the family-change door (z 7.4)
             continue
         for i in range(7):add(l,'stall',[x+.3+min(i,5)*1.38+max(i-5,0)*2.25,z+.25,1.35 if i<5 else 2.2,2.4],2.3,'CARE')
         add(l,'basins',[x+.5,z+4.8,4,.75],1,'CARE')
