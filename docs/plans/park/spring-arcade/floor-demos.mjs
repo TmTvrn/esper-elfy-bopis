@@ -42,8 +42,8 @@ export function twoPlayer(x,y,z){
  ctx.sign('Two Player',x,y+1.33,z+.316,2.19,.43,ink,Math.PI,cream)
 }
 
-// GX / set-board. The weighted pods of Balance Tree face the pull-heart
-// track of Bloom Turbo. Low rim, open long sides, two distinct silhouettes.
+// GX / set-board. The two wheels of the Sector 13 vault show the solution
+// from lockworks-feature.js. Preserve the low rim and both approaches.
 export function gameNight(x,y,z){
  const {box,put,beam,sign}=ctx
  for(const s of [-1,1]){
@@ -67,17 +67,26 @@ export function gameNight(x,y,z){
  const bx=x+.674
  box(bx,y+.96,z,1.18,.092,1.27,plum)
  for(const s of [-1,1]){
-   const u=bx+s*.234
-   for(let i=0;i<7;i++)box(u,y+1.013,z-.434+i*.141,.38,.028,.115,i%2?'#b995df':'#8151b5')
-   for(let i=0;i<4;i++)box(u+(i-1.5)*.096,y+1.02,z+.506,.096,.038,.091,i%2?ink:cream)
-   put('round',u,y+1.103,z+.212*s,.104,.112,.072,s>0?gold:teal)
-   put('round',u+.063,y+1.185,z+.212*s,.067,.027,.045,'#8ee35c',0,0,.64)
-   put('round',bx+s*.067,y+1.058,z-.526,.088,.057,.077,red)
- }
- for(const s of [-1,1]){
+   const side=z+s*.246
+   box(bx,y+1.243,side,1.04,.478,.492,ink)
+   box(bx,y+1.49,side,1.09,.058,.508,'#ff8b12')
+   for(const k of [-1,1]){
+      const u=bx+k*.238
+      put('post',u,y+1.238,z+s*.52,.197,.086,.197,gold,Math.PI/2)
+      put('post',u,y+1.238,z+s*.572,.159,.029,.159,plum,Math.PI/2)
+      for(let i=0;i<10;i++){
+         const a=tau*i/10
+         box(u+.18*sin(a),y+1.238+.18*cos(a),z+s*.566,.012,.022,.012,ink,0,0,-a)
+      }
+      const digit=k===s?'1':'3'
+      box(u-.033*s,y+1.238,z+s*.596,.023,.176,.018,cream,0,0,0,true)
+      if(digit==='3')for(const j of [-1,0,1])
+         box(u,y+1.238+j*.078,z+s*.596,.103,.02,.018,cream,0,0,0,true)
+      else box(u-.014*s,y+1.309,z+s*.596,.06,.026,.018,cream,0,0,0,true)
+   }
     const h=y+.794,v=z+.784*s
     sign('Balance Tree',t,h,v,1.13,.2,ink,s<0?0:Math.PI,gold)
-    sign('Bloom Turbo',bx,h,v,1.11,.2,ink,s<0?0:Math.PI,'#ffaad3')
+    sign('Sector 13',bx,h,v,1.11,.2,ink,s<0?0:Math.PI,'#ffaad3')
  }
 }
 
