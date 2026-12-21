@@ -76,6 +76,58 @@ function shade(x,y,z,r,d,c='#443451'){
 function jewel(x,y,z,r,h,c,lit=true){
  turn(x,y,z,[[-h,0,lit?SUN:BRONZE],[0,r,c],[h*.52,r*.7,c],[h,0,CREAM]],5,lit?fire:tint)
 }
+// Zero-draw-call faceted tube swept into tint/fire for ropes, rails, bridge arches and stalks.
+function sculptTube(pts,rfn,cfn,seg=6,smooth=true,draw=tint){
+ const curve=smooth?new T.CatmullRomCurve3(pts.map(p=>V(...p))):new T.CurvePath()
+ if(!smooth)for(let i=1;i<pts.length;i++)curve.add(new T.LineCurve3(V(...pts[i-1]),V(...pts[i])))
+ const steps=Math.max(4,smooth?pts.length*4:pts.length*2),rings=[]
+ let nrm=null
+ for(let i=0;i<=steps;i++){
+   const s=i/steps,p=curve.getPointAt(s),t=curve.getTangentAt(s)
+   if(!nrm){const ref=Math.abs(t.y)>.92?new T.Vector3(1,0,0):new T.Vector3(0,1,0);nrm=ref.sub(t.clone().multiplyScalar(ref.dot(t))).normalize()}
+   else nrm=nrm.sub(t.clone().multiplyScalar(nrm.dot(t))).normalize()
+   const b=new T.Vector3().crossVectors(t,nrm),r=typeof rfn==='function'?rfn(s):rfn,ring=[]
+   for(let k=0;k<seg;k++){
+     const a=k*tau/seg,o=nrm.clone().multiplyScalar(cos(a)*r).addScaledVector(b,sin(a)*r)
+     const c=typeof cfn==='function'?cfn(s,k,o.y/(r||1)):cfn
+     ring.push([[p.x+o.x,p.y+o.y,-(p.z+o.z)],c])
+   }
+   rings.push(ring)
+ }
+ for(let i=1;i<rings.length;i++)for(let k=0;k<seg;k++){
+   const k1=(k+1)%seg,[p0,c0]=rings[i-1][k],[p1,c1]=rings[i-1][k1],[p2,c2]=rings[i][k1],[p3,c3]=rings[i][k]
+   draw([p0,p1,p2,p3],[c0,c1,c2,c3])
+ }
+}
+// Chunky spiral mooring rope coil seated flush on deck (0 extra draw calls).
+function ropeCoil(x,y,z,rOuter=.36,turns=3.5,rTube=.042,colA='#ffd469',colB='#c77c30'){
+ shade(x,y+.006,z,rOuter+.06,rOuter+.06,'#322347')
+ for(let layer=0;layer<2;layer++){
+   const pts=[],n=Math.round(turns*14),r0=layer?.11:.09,r1=layer?rOuter*.76:rOuter
+   for(let i=0;i<=n;i++){
+     const s=i/n,a=s*turns*tau+layer*.8,r=r0+(r1-r0)*s
+     pts.push([x+cos(a)*r,y+rTube*(.85+layer*1.35)+.006*sin(a*3),z+sin(a)*r])
+   }
+   sculptTube(pts,rTube,(s,k,ny)=>((Math.floor(s*turns*12)+k)%2)?(ny>0?colA:colB):(ny>0?'#ffea9e':'#a86424'),5,true)
+ }
+}
+// Bulged low-poly wooden harbor barrel with brass hoops (0 extra draw calls).
+function barrel(x,y,z,r=.28,h=.68,body='#8c4e3c',hoop=GOLD,lid='#c99062'){
+ shade(x,y+.008,z,r*1.16,r*1.16,'#342449')
+ const dk='#5a312c',md='#a56348'
+ turn(x,y,z,[[0,0,dk],[0,r*.84,dk],[.08*h,r*.92,body],[.13*h,r*.96,hoop],[.19*h,r*.96,BRONZE],[.48*h,r*1.04,md],[.54*h,r*1.06,hoop],[.60*h,r*1.04,body],[.84*h,r*.93,hoop],[.90*h,r*.88,dk],[h,r*.86,body],[h,r*.75,dk],[.94*h,r*.74,lid],[.94*h,0,lid]],9)
+}
+// Low sculpted plum-and-brass harbor lantern bollard (0 extra draw calls).
+function lanternBollard(x,y,z,glowCol=MINT){
+ shade(x,y+.008,z,.32,.32,'#342449')
+ turn(x,y,z,[[0,.24,INK],[.11,.22,BRONZE],[.16,.18,GOLD],[.22,.14,PLUM],[.56,.13,PLUM],[.62,.19,BRONZE],[.67,.2,GOLD],[.69,.15,INK]],8)
+ turn(x,y,z,[[.69,.12,glowCol],[.84,.145,'#fffbd6'],[.96,.12,glowCol]],6,fire)
+ for(let i=0;i<4;i++){
+   const a=i*tau/4+tau/8
+   beam([x+.145*cos(a),y+.67,z+.145*sin(a)],[x+.145*cos(a),y+.99,z+.145*sin(a)],.022,BRONZE)
+ }
+ turn(x,y,z,[[.97,.21,GOLD],[1.02,.23,CORAL],[1.14,.14,CORAL],[1.19,0,SUN]],8)
+}
 // Small markers use five-sided cut glass instead of full UV spheres.
 function reduced(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false){
  if(kind==='seed'&&w<=.26)return jewel(x,y,z,w,h,c,lit)
@@ -94,21 +146,24 @@ function slab(axis,a0,a1,c,w,y0,y1,th,col){
 
 // ---------------------------------------------------------------- water
 function water(){
- // A loose lattice, densest near the launches. Blend out the depth field into
- // turquoise sandbanks and cut two shaded corridors under the gangways.
+ // A crystalline low-poly mosaic: jewel-teal shallows, faceted checker depth shifts,
+ // peacock shadows beneath the hull & gangways, and warm segmented porthole reflections.
  const clamp=v=>Math.min(1,Math.max(0,v))
- const cell=(x,z,id)=>{
+ const cell=(x,z,id,checker)=>{
    const edge=Math.min(x-X0,X1-x,z-Z0,Z1-z)
-   const depth=clamp((edge-1.2+.43*sin(1.7*x+z))/7)
-   const under=clamp((1.36-Math.hypot((x-HX)/6.6,(z-HZ-1.5)/12))*3)
-   const bridge=x<-114.1&&x>-128&&Math.min(Math.abs(z-86.2+(x+114.6)*.21),Math.abs(z-98-(x+114.6)*.04))<1.05
-   const base=new T.Color('#29e6d0').lerp(new T.Color('#03779e'),depth).lerp(new T.Color('#093957'),under)
-   base.lerp(new T.Color('#173967'),bridge?.64:edge<.7?.48:0)
-   return {p:[x,WY,z],c:base.multiplyScalar(.62+.68*rnd(id))}
+   const depth=clamp((edge-1.1+.45*sin(1.6*x+z))/6.8)
+   const under=clamp((1.38-Math.hypot((x-HX)/6.7,(z-HZ-1.5)/12.2))*3)
+   const bridge=x<-114.1&&x>-128&&Math.min(Math.abs(z-86.2+(x+114.6)*.21),Math.abs(z-98-(x+114.6)*.04))<1.12
+   const shallow=clamp((2.8-Math.min(X1-x,Math.abs(z-84.8)))/2.8)
+   const base=new T.Color('#2ef0db').lerp(new T.Color('#047da8'),depth).lerp(new T.Color('#073254'),under)
+   base.lerp(new T.Color('#5efce5'),shallow*.22)
+   base.lerp(new T.Color('#163464'),bridge?.66:edge<.7?.46:0)
+   const facet=(checker?.93:1.07)*(.68+.58*rnd(id))
+   return {p:[x,WY,z],c:base.multiplyScalar(facet)}
  }
  const grid=Array.from({length:41},(_,j)=>Array.from({length:34},(_,i)=>{
    const id=i+41*j
-   return cell(X0+BW*i/33+(i&&i<33?(rnd(id+11)-.5)*.58:0),Z0+BD*j/40+(j&&j<40?(rnd(id+255)-.5)*.35:0),id)
+   return cell(X0+BW*i/33+(i&&i<33?(rnd(id+11)-.5)*.54:0),Z0+BD*j/40+(j&&j<40?(rnd(id+255)-.5)*.34:0),id,(i+j)%2)
  }))
  for(let j=1;j<grid.length;j++)for(let i=1;i<grid[j].length;i++){
    const v=[grid[j-1][i-1],grid[j-1][i],grid[j][i],grid[j][i-1]]
@@ -118,41 +173,78 @@ function water(){
  const channel=[[Z1,-124.5,-117.5],[118,-124.5,-117.5],[125,-123.7,-116.6],[132,-123.2,-116.3],[138.5,-121.8,-117.2]]
  for(let j=1;j<channel.length;j++)for(let i=0;i<4;i++){
    const at=(n,k)=>{const [z,l,r]=channel[n];return [l+(r-l)*k/4,WY,z]}
-   const c=['#2ebabb','#1492af','#075582','#1393a3','#4eebc0']
+   const c=['#34d4ca','#149ab8','#075684','#1398ac','#5cf2ca']
    tint([at(j-1,i),at(j-1,i+1),at(j,i+1),at(j,i)],[c[i],c[i+1],c[i+1],c[i]])
  }
- // Pennant-shaped reflected facets. Align their longest axes across the view.
+ // Pennant-shaped reflected facets aligned across the camera sightline.
  function flash(x,z,w,d,col,y=.017,draw=tint){
    const pt=(u,v)=>[x+.57*u-.82*v,WY+y,z+.82*u+.57*v]
    draw([pt(-w,0),pt(-.11*w,d),pt(.6*w,.33*d),pt(w,-.24*d),pt(-.25*w,-d)],col)
  }
- for(let i=0;i<540;i++){
+ for(let i=0;i<580;i++){
    const x=X0+1+rnd(521+i)*34,z=Z0+1+rnd(1960+i)*30
    if(Math.hypot((x-HX)/5.1,(z-HZ-1.5)/10)<1)continue
-   const c=['#1298aa','#22d6cf','#136788','#33c1d1','#237fa5','#0e537c','#57e8d5'][i%7]
-   flash(x,z,.15+rnd(i)*.61,.03+rnd(i+90)*.14,c,.006+.006*rnd(i))
-   if(i%6===0)flash(x+.09,z-.15,.08+rnd(i)*.28,.029,i%12?'#8af4e5':'#e5ffff',.022,fire)
+   const c=['#12a6b8','#29e6dc','#126a8f','#38ccd9','#2386ad','#0d527d','#66f2df'][i%7]
+   flash(x,z,.16+rnd(i)*.62,.032+rnd(i+90)*.14,c,.006+.006*rnd(i))
+   if(i%5===0)flash(x+.09,z-.15,.09+rnd(i)*.3,.03,i%10?'#94f8eb':'#eeffff',.022,fire)
  }
- for(let i=0;i<31;i++)flash(-120+rnd(i)*2-1,113+i*.78,.35+rnd(i),.06,i%3?'#5bdacf':'#cdf8ca')
- // Each streak follows a line from the actual brass rim to the east quay.
+ // Graphic sunlit aqua diamond tiles in the near foreground lagoon (between Quib's launch and the near gangway).
+ for(let i=0;i<36;i++){
+   const x=-121.5+rnd(i+701)*7.0,z=82.0+rnd(i+809)*8.5
+   if(Math.hypot(x+119.2,z-83.6)<1.6)continue
+   flash(x,z,.32+rnd(i+911)*.46,.14+rnd(i+947)*.18,i%3?'#1fd6cb':i%2?'#0a8aaa':'#59f2df',.011)
+ }
+ for(let i=0;i<38;i++)flash(-120.5+rnd(i)*2.4-1.2,113+i*.68,.38+rnd(i),.065,i%3?'#60e4d6':'#d8fcd4',.018,i%4?tint:fire)
+ // Warm segmented honey-amber reflections from Tanglefin's three portholes dancing toward the east quay.
  for(const [x,z] of [[-127,92],[-126,96.6],[-126,101]]){
-   for(let i=0;i<24;i++){
-     const t=.054+i*.021, u=x+(-110.8-x)*t, v=z+(81.5-z)*t
-     const w=.17+.39*rnd(i+z),a=(rnd(i+x)-.5)*.53
-     flash(u+a,v+a,w*1.36,.14,i%3?'#ab8765':'#de9453',.025)
-     if(i%6!==0)flash(u+a,v+a,w,.095,i%4?'#ffcb40':'#fffab3',.031+.001*i,fire)
+   for(let i=0;i<30;i++){
+     const t=.042+i*.0195, u=x+(-110.8-x)*t, v=z+(81.5-z)*t
+     const w=(.22+.46*rnd(i+z))*(1-.28*t), a=(rnd(i+x)-.5)*.48
+     flash(u+a,v+a,w*1.48,.16,i%3?'#c97b38':'#e8923f',.025)
+     if(i%5!==0)flash(u+a,v+a,w*1.08,.105,i%4?'#ffc938':'#fffab8',.032+.001*i,fire)
+     if(i%3===0)flash(u+a*.4,v+a*.4,w*.56,.055,'#fffee0',.038+.001*i,fire)
    }
  }
+ // Soft coral-rose bounce reflections beneath both pink gangways & lavender glint beneath Quib's tender.
+ for(const [z0,z1] of [[86.2,89.0],[98.0,97.5]]){
+   for(let i=0;i<16;i++){
+     const t=.08+i*.054, u=-114.6+(-126.5+114.6)*t, v=z0+(z1-z0)*t+(rnd(i+z0)-.5)*.65
+     flash(u,v,.26+.28*rnd(i+41),.085,i%2?'#cf5e85':'#f28da4',.019)
+   }
+ }
+ for(let i=0;i<12;i++){
+   const u=-119.2+(rnd(i+301)-.5)*2.2, v=83.6+(rnd(i+331)-.5)*3.4
+   flash(u,v,.24+.22*rnd(i+351),.075,i%3?'#7a57b2':'#ffcf54',.02,i%4===0?fire:tint)
+ }
+ // Scalloped waterline foam edging along the Berth 6 pontoon & east quay pilings.
+ for(let i=0;i<26;i++){
+   const fx=-141.2+i*.82
+   flash(fx,84.88+(i%2)*.06,.34,.065,i%2?'#dcfef8':'#8cebe0',.028,fire)
+ }
+ for(let i=0;i<16;i++){
+   const fz=84.2+i*1.65
+   flash(-114.28,fz,.14,.28,i%2?'#ccfbf4':'#78e4dc',.026,fire)
+ }
 }
-function wake(x,z,r,d,angle=0){
+function wake(x,z,r,d,angle=0,bow=false){
  for(let k=0;k<2;k++)for(let i=0;i<32;i++){
-   if(rnd(i+k*45+x)<.25+k*.31)continue
+   if(rnd(i+k*45+x)<.2+k*.28)continue
    const p=(n,m)=>{
      const a=n*tau/32,u=(r+m)*cos(a),v=(d+m)*sin(a)
      return [x+cos(angle)*u-sin(angle)*v,WY+.048+k*.006,z+sin(angle)*u+cos(angle)*v]
    }
-   const m=k*.37+.04*sin(i*1.4)
-   fire([p(i,m),p(i+.4,m+.08),p(i+1.1,m),p(i+.55,m-.037)],k?'#9deedf':'#edfff9')
+   const m=k*.42+.045*sin(i*1.4)
+   fire([p(i,m),p(i+.42,m+.095),p(i+1.15,m),p(i+.55,m-.038)],k?'#8ef2e5':'#f4fffc')
+ }
+ if(bow){
+   const c=cos(angle),s=sin(angle)
+   const pt=(u,v)=>[x+c*u-s*v,WY+.056,z+s*u+c*v]
+   for(const dir of [-1,1]){
+     for(let i=0;i<6;i++){
+       const u=r*.92-i*.36, v=dir*(d*.42+i*.22)
+       fire([pt(u+.18,v-.05*dir),pt(u-.16,v+.12*dir),pt(u-.34,v+.04*dir),pt(u-.04,v-.10*dir)],i<3?'#ffffff':'#9cf5ea')
+     }
+   }
  }
 }
 
@@ -226,62 +318,79 @@ function pallet(x,y,z,cols,rot=0,n=2){
 }
 // Fin-crested port crew. Local u is forward, v is across the shoulders.
 function crew(x,y,z,a,role,scale=1){
- const courier=role==='courier',marshal=role==='marshal',s=scale
+ const courier=role==='courier',marshal=role==='marshal',steward=role==='steward',s=scale
  const at=(u,h,v)=>[x+s*(cos(a)*u-sin(a)*v),y+s*h,z+s*(sin(a)*u+cos(a)*v)]
  const dot=(kind,u,h,v,w,b,d,c,rz=0,lit=false)=>put(kind,...at(u,h,v),w*s,b*s,d*s,c,0,a,rz,lit)
  const rod=(p,q,w,c,lit=false)=>beam(at(...p),at(...q),w*s,c,lit)
- const skin=courier?'#5cdaff':marshal?'#dd85e5':'#83ecd0'
- const fin=courier?'#3262c6':marshal?'#a543bd':'#147885'
- const coat=courier?'#35519f':marshal?'#ff7516':'#b8355c'
- if(!courier)shade(x,y+.004,z,.35*s,.31*s)
+ const skin=courier?'#58d8ff':marshal?'#df84e8':'#e2a6f2'
+ const fin=courier?'#2556c4':marshal?'#9c38b8':'#ff7fb8'
+ const coat=courier?'#7e244c':marshal?'#ff7414':'#f3e0c2'
+ if(!courier)shade(x,y+.004,z,.36*s,.32*s)
  for(const d of [-1,1]){
-   const u=d*(courier?.157:.073),h=courier&&d<0?.064:0
-   rod([0,.47,d*.112],[u,h+.09,d*.139],.087,INK)
-   dot('round',u+.041,h+.072,d*.14,.155,.091,.104,INK)
-   const elbow=[courier?-d*.08:.066,.685,d*.302]
-   const hand=courier?[d*.194,.526,d*.315]:marshal?[.25,.97+d*.1,d*.47]:[.24,.856+d*.38,d*.45]
+   const u=d*(courier?.175:.073),h=courier&&d<0?.075:0
+   rod([0,.47,d*.112],[u,h+.095,d*.139],.088,INK)
+   dot('post',u*.75,h+.19,d*.136,.098,.055,.098,GOLD)
+   dot('round',u+.045,h+.072,d*.14,.16,.092,.106,INK)
+   const elbow=[courier?-d*.11:.066,.685,d*.308]
+   const hand=courier?[d*.215,.515,d*.325]:marshal?[.25,.98+d*.11,d*.48]:[.31,.92+d*.18,d*.49]
    rod([0,.826,d*.19],elbow,.084,coat)
-   rod(elbow,hand,.069,courier?skin:PLUM)
-   dot('stone',...hand,.097,.103,.091,skin)
+   rod(elbow,hand,.068,courier?skin:steward?coat:PLUM)
+   dot('stone',...hand,.098,.104,.092,skin)
    if(marshal){
-     const end=[.39,hand[1]+.42,d*.6]
-     rod(hand,end,.035,'#beff54',true)
-     rod(hand,[.3,hand[1]+.12,d*.51],.055,INK)
-     dot('stone',...end,.047,.061,.047,CREAM,0,true)
+     const end=[.41,hand[1]+.44,d*.62]
+     rod(hand,end,.038,'#d0ff4e',true)
+     rod(hand,[.31,hand[1]+.13,d*.52],.056,INK)
+     jewel(...at(...end),.065*s,.085*s,'#f4ff9c',true)
    }
  }
- turn(x,y,z,[[.31*s,0,INK],[.31*s,.287*s,INK],[.37*s,.286*s,GOLD],[.41*s,.273*s,coat],[.84*s,.19*s,coat],[.92*s,.135*s,PLUM]],10)
- dot('round',0,.875,0,.25,.107,.265,courier?'#ca2955':PLUM)
- dot('round',.034,1.135,0,.311,.314,.321,skin)
+ turn(x,y,z,[[.30*s,0,INK],[.30*s,.292*s,INK],[.37*s,.292*s,GOLD],[.42*s,.278*s,coat],[.84*s,.196*s,coat],[.92*s,.138*s,steward?GOLD:PLUM]],10)
+ dot('round',0,.885,0,.256,.108,.272,courier?'#b82452':steward?GOLD:PLUM)
+ dot('round',.034,1.14,0,.314,.318,.324,skin)
  for(const d of [-1,1]){
-   dot('round',.216,1.153,d*.225,.088,.123,.063,INK)
-   dot('stone',.25,1.211,d*.26,.027,.032,.024,CREAM,0,true)
-   dot('stone',.212,1.026,d*.21,.062,.021,.031,'#ff95a2')
+   dot('round',.218,1.158,d*.225,.089,.125,.064,INK)
+   dot('stone',.252,1.216,d*.26,.028,.033,.025,CREAM,0,true)
+   dot('stone',.212,1.03,d*.21,.064,.022,.032,'#ff95a2')
  }
- for(let j=0;j<3;j++){
-   const v=(j-1)*.159,dy=j===1?.145:0
-   const l=at(-.09,1.32+dy,v-.1),r=at(-.09,1.32+dy,v+.1),m=at(-.389,1.31+dy,v),t=at(-.632+Math.abs(v)*.78,1.108+dy,v*1.52),b=at(-.16,1.083,v)
-   for(const side of [l,r]){
-     tint([side,m,t,b],[skin,skin,fin,fin])
-     tint([side,m,at(.1,1.317,v)],[skin,fin,CREAM])
+ if(steward){
+   // Friendly twin swept axolotl ear-frills and a third bright brow eye for the hatch steward.
+   dot('round',.27,1.26,0,.052,.058,.045,INK)
+   dot('stone',.295,1.275,0,.018,.02,.018,CREAM,0,true)
+   for(const d of [-1,1])for(let k=0;k<3;k++){
+     const ey=1.08+k*.105
+     tint([at(.02,ey,d*.28),at(-.08,ey+.05,d*.50),at(-.14,ey-.03,d*.46),at(.0,ey-.05,d*.28)],[skin,fin,'#ffc4df',skin])
+   }
+   dot('round',.04,1.435,0,.24,.082,.265,CORAL)
+   dot('stone',.21,1.395,0,.13,.032,.21,GOLD)
+ }else{
+   for(let j=0;j<3;j++){
+     const v=(j-1)*.162,dy=j===1?.155:0
+     const l=at(-.09,1.33+dy,v-.1),r=at(-.09,1.33+dy,v+.1),m=at(-.405,1.32+dy,v),t=at(-.665+Math.abs(v)*.78,1.105+dy,v*1.55),b=at(-.16,1.085,v)
+     for(const side of [l,r]){
+       tint([side,m,t,b],[skin,skin,fin,fin])
+       tint([side,m,at(.11,1.325,v)],[skin,fin,CREAM])
+     }
    }
  }
  if(courier){
-   rod([-.17,.878,-.14],[-.277,.572,.147],.03,SUN)
-   dot('box',-.258,.53,.052,.168,.315,.413,'#e8781b')
-   dot('box',-.289,.619,.052,.144,.173,.437,GOLD)
-   badge(at,-.37,.597,.052,.142,CREAM)
-   tint([at(-.15,.91,.14),at(-.53,.54,.206),at(-.64,.349,.113),at(-.28,.402,-.08)],['#ff6d7f','#c83162','#ffaf42','#9d2855'])
+   // Cross-body strap, saffron leather satchel with beveled flap & buckle, and fluttering gold-trimmed cape.
+   rod([-.16,.89,-.15],[-.277,.58,.152],.032,SUN)
+   dot('box',-.26,.525,.052,.175,.32,.42,'#e8781b')
+   dot('box',-.294,.622,.052,.148,.182,.448,GOLD)
+   dot('box',-.36,.535,.052,.042,.085,.09,SUN)
+   badge(at,-.375,.60,.052,.145,CREAM)
+   tint([at(-.15,.91,.15),at(-.54,.54,.23),at(-.68,.335,.13),at(-.29,.395,-.09)],['#b02b58','#8c204b','#d43d67','#6c1a40'])
+   tint([at(-.15,.91,-.15),at(-.50,.56,-.20),at(-.62,.37,-.12),at(-.28,.405,.04)],['#9a2450','#751b42','#b8325b','#5b1636'])
+   tint([at(-.68,.335,.13),at(-.62,.37,-.12),at(-.57,.42,-.10),at(-.63,.385,.12)],[GOLD,SUN,GOLD,BRONZE])
+   dot('round',-.15,.89,.13,.065,.065,.065,GOLD)
+   dot('round',-.15,.89,-.13,.065,.065,.065,GOLD)
  }else if(marshal){
-   for(const d of [-1,1])rod([-.156,.815,d*.123],[-.252,.496,d*.047],.026,SUN,true)
- }else{
-   dot('round',.05,1.441,0,.26,.092,.285,PLUM)
-   dot('stone',.237,1.401,0,.154,.036,.237,GOLD)
+   for(const d of [-1,1])rod([-.156,.82,d*.125],[-.255,.49,d*.048],.028,SUN,true)
+   dot('box',.19,.62,0,.09,.07,.16,GOLD)
  }
 }
 function boarding(){
  // Follow the existing living bridges without replacing their geometry. Each
- // sole plate rests on the crest of the tapered tentacle, inside the rails.
+ // timber-and-coral deck plate rests on the crest of the tentacle with double brass rails and side lanterns.
  for(const [k,lx,qz,zs] of [[0,7,86.2,4.30668],[1,-1.5,98,6.07626]]){
    const hx=-132+(zs+1.2)*cos(.015)+.9*sin(.015),hz=96-lx,hy=2.4-.9*cos(.015)+(zs+1.2)*sin(.015)
    const pts=[[hx-1,hy-.015,hz],[hx,hy,hz],[hx+1.8,hy-.05,hz+(k?.2:-.2)],[(hx-114.6)/2,1.08-.12*k,(hz+qz)/2],[-116.2,.56,qz+.1],[-114.6,.22,qz],[-113.2,.12,qz-.08]]
@@ -292,58 +401,98 @@ function boarding(){
    }
    for(let i=0;i<36;i++){
      const t=.03+i*.97/36,b=t+.97/36
-     tint([deck(t,-.76),deck(b,-.76),deck(b,.76),deck(t,.76)],['#ff829d','#ffb19a','#ff7090','#ed628a'])
-     for(const d of [-1,1])tint([deck(t,.71*d),deck(b,.71*d),deck(b,.76*d),deck(t,.76*d)],GOLD)
-     tint([deck(t,-.57,.007),deck(t+.004,-.57,.007),deck(t+.004,.57,.007),deck(t,.57,.007)],'#b73b63')
+     const cA=i%2?'#ff86a0':'#ff7392', cB=i%2?'#ffad99':'#f5688c'
+     tint([deck(t,-.76),deck(b,-.76),deck(b,.76),deck(t,.76)],[cA,cB,cA,'#e85d84'])
+     for(const d of [-1,1]){
+       tint([deck(t,.70*d),deck(b,.70*d),deck(b,.77*d),deck(t,.77*d)],GOLD)
+       // Timber-and-bronze beveled side skirt along each edge of the coral gangplank.
+       tint([deck(t,.77*d,0),deck(b,.77*d,0),deck(b,.79*d,-.14),deck(t,.79*d,-.14)],[BRONZE,TIM[1],TIM[0],TIM[0]])
+     }
+     tint([deck(t,-.59,.008),deck(t+.0045,-.59,.008),deck(t+.0045,.59,.008),deck(t,.59,.008)],'#a9325a')
+   }
+   // Continuous lower brass mid-rail completing the double brass handrail along both gangways.
+   for(const d of [-.81,.81]){
+     const midPts=pts.slice(1,6).map(([px,py,pz])=>[px,py+.66,pz+d])
+     sculptTube(midPts,.042,(s,idx,ny)=>ny>0?SUN:GOLD,5,true)
    }
    for(const i of [1,2,3,5]){
      const [px,py,pz]=pts[i]
      for(const d of [-.81,.81]){
        const p=pz+d
-       turn(px,py,p,[[.22,.072,BRONZE],[.405,.137,GOLD],[.534,.095,SUN],[.547,0,GOLD]],6)
-       if(i!==2){
-         turn(px,py,p,[[.98,.091,BRONZE],[1.075,.142,GOLD],[1.115,.138,SUN]],7)
-         jewel(px,py+1.174,p,.131,.153,'#57ffe4')
+       turn(px,py,p,[[.22,.075,BRONZE],[.405,.142,GOLD],[.54,.10,SUN],[.56,0,GOLD]],6)
+       turn(px,py,p,[[.62,.092,BRONZE],[.66,.106,GOLD],[.70,.092,BRONZE]],6)
+       // Ornate brass side lantern gallery + glowing faceted mint crystal on every stanchion.
+       turn(px,py,p,[[.97,.094,BRONZE],[1.06,.148,GOLD],[1.11,.155,SUN],[1.13,.11,BRONZE]],7)
+       jewel(px,py+1.195,p,.136,.162,'#57ffe4')
+       for(let m=0;m<4;m++){
+         const ma=m*tau/4+tau/8
+         beam([px+.12*cos(ma),py+1.09,p+.12*sin(ma)],[px+.10*cos(ma),py+1.31,p+.10*sin(ma)],.015,BRONZE)
        }
+       turn(px,py+1.31,p,[[0,.12,GOLD],[.045,.075,SUN],[.08,0,BRONZE]],6)
      }
    }
    for(const d of [-1,1]){
      const z=qz+d*.81
-     turn(-114.6,.015,z,[[0,.22,BRONZE],[.18,.192,GOLD],[.23,.125,SUN],[.55,.111,BRONZE]],6)
-     beam([-114.6,1.27,z],[-113.27,1.133,z-.08],.052,GOLD)
-     beam([-113.27,1.133,z-.08],[-113.27,.06,z-.08],.062,BRONZE)
-     turn(-113.27,0,z-.08,[[0,.178,BRONZE],[.161,.152,GOLD],[.191,.069,SUN]],6)
+     turn(-114.6,.015,z,[[0,.235,BRONZE],[.18,.20,GOLD],[.24,.13,SUN],[.55,.114,BRONZE]],6)
+     beam([-114.6,1.27,z],[-113.27,1.133,z-.08],.054,GOLD)
+     beam([-114.6,.86,z],[-113.27,.74,z-.08],.040,GOLD)
+     beam([-113.27,1.133,z-.08],[-113.27,.06,z-.08],.064,BRONZE)
+     turn(-113.27,0,z-.08,[[0,.19,BRONZE],[.165,.158,GOLD],[.198,.075,SUN]],6)
+     turn(-113.27,1.13,z-.08,[[0,.09,BRONZE],[.055,.108,GOLD],[.105,.065,SUN],[.13,0,GOLD]],6)
    }
-   slab('x',-113.2,-112.53,qz-.08,1.5,.438,.025,.05,CORAL)
-   for(let j=0;j<4;j++)box(-112.53,.025,qz-.58+j*.33,.18,.025,.144,GOLD)
+   // Riveted brass docking threshold shoe + coral ramp + 3 golden directional boarding triangles on the quay.
+   slab('x',-113.2,-112.53,qz-.08,1.52,.438,.025,.055,CORAL)
+   box(-113.18,.44,qz-.08,.12,.04,1.56,GOLD)
+   for(let j=0;j<3;j++){
+     const tz=qz-.44+j*.36, tx=-112.42
+     tint([[tx+.22,.024,tz-.12],[tx+.22,.024,tz+.12],[tx-.06,.024,tz]],[GOLD,GOLD,SUN])
+   }
    if(!k){
      const t=.731
-     tint([deck(t-.018,-.17,.012),deck(t+.014,-.119,.012),deck(t+.046,.307,.012),deck(t+.021,.477,.012),deck(t-.015,.246,.012)],'#913359')
+     tint([deck(t-.018,-.17,.012),deck(t+.014,-.119,.012),deck(t+.046,.307,.012),deck(t+.021,.477,.012),deck(t-.015,.246,.012)],'#8d2e55')
      crew(...deck(t,.16,.019),Math.PI-.24,'courier',.91)
      crew(...deck(.048,-.538,.009),-.48,'steward',.674)
    }
  }
 }
 function freight(){
- // Folded crown on the existing east-quay tree. The fruit hangs clear of
- // the boarding approach and frames the right corner of the landing view.
- const root=[-111.7,4.19,86]
- for(let i=0;i<6;i++){
-   const a=1.87+i*.518
+ // Overhanging right-side alien palm/fern canopy framing the top-right viewport corner,
+ // with 9 multi-segment serrated petrol-blue fronds, lime-gold veins & 5 hanging golden teardrop lanterns.
+ const root=[-111.7,4.35,86.0]
+ turn(-111.55,2.2,86.18,[[0,.34,INK],[.8,.29,PLUM],[1.7,.25,'#6b4464'],[2.25,.28,BRONZE]],7)
+ const fronds=[
+   [1.75,1.98,3.62,.36],[1.92,2.28,3.20,.44],[2.10,2.18,3.52,.42],
+   [2.28,2.08,3.06,.45],[2.46,1.88,3.46,.40],[2.62,1.58,3.82,.34],
+   [1.82,1.76,4.22,.34],[2.18,1.92,4.10,.38],[2.52,1.66,4.26,.34]
+ ]
+ for(let i=0;i<fronds.length;i++){
+   const [a,L,tipY,hw]=fronds[i]
    const p=(r,h,w=0)=>[root[0]+r*cos(a)-w*sin(a),h,root[2]+r*sin(a)+w*cos(a)]
-   const ridge=p(1.12,4.02),tip=p(1.88+.18*sin(i),2.74+.28*cos(i*3))
+   const p0=p(.05,root[1]), p1=p(L*.38,root[1]+.14), p2=p(L*.72,(root[1]+tipY)*.54), tip=p(L,tipY)
    for(const v of [-1,1]){
-     const edge=p(1.15,3.73,v*.419)
-     tint([root,ridge,tip,edge],['#198f88','#057b84','#164057',v===1?'#085970':'#0a3e55'])
-     tint([ridge,tip,p(1.103,4,v*.031)],['#d8ed66','#a2fc73','#63cd98'])
-     tint([edge,tip,p(1.136,3.741,v*.389)],['#ffd65b','#b0ea85','#62a387'])
+     const e1=p(L*.36,root[1]-.02,v*hw*.88), e2=p(L*.68,(root[1]+tipY)*.48,v*hw), e3=p(L*.86,tipY+.24,v*hw*.48)
+     const cBase=v===1?'#0e7f84':'#0b5e70', cMid=v===1?'#1a9b8e':'#0e6f7b', cTip='#133f58'
+     tint([p0,p1,e1],['#1ea590',cMid,cBase])
+     tint([p1,p2,e2,e1],[cMid,'#0f8286',cBase,'#0b4d63'])
+     tint([p2,tip,e3,e2],['#0d7780',cTip,'#0a485f',cBase])
+     // Luminous lime-yellow midrib spine & angled lateral leaf veins.
+     tint([p0,p1,p(L*.38,root[1]+.12,v*.032)],['#d8f668','#aef970','#57c894'])
+     tint([p1,p2,p(L*.72,(root[1]+tipY)*.52,v*.028)],['#e0f86c','#b8fb72','#5fd096'])
+     tint([p2,tip,p(L*.72,(root[1]+tipY)*.52,v*.022)],['#c8f56a','#89e88c','#50b890'])
+     tint([p1,e1,p(L*.41,root[1]+.02,v*hw*.82)],['#d9f56a','#ffdf68','#7cc98a'])
+     tint([p2,e2,p(L*.71,(root[1]+tipY)*.46,v*hw*.92)],['#c9f268','#ffd75e','#58b288'])
    }
-   if(i===1||i===4){
-     const [u,,w]=p(.825,0)
-     const h=i===1?2.873:3.195
-     beam([u,4.045,w],[u,h,w],.014,BRONZE)
-     jewel(u,h,w,.111,.228,GOLD)
-   }
+ }
+ // Five staggered glowing golden teardrop seed-lanterns dangling from the overhanging canopy.
+ const lanterns=[
+   [1.92,1.42,3.18,.125,.26],[2.12,1.48,2.92,.135,.28],[2.30,1.22,3.44,.118,.24],
+   [2.48,1.34,3.12,.122,.25],[2.05,1.02,3.58,.112,.22]
+ ]
+ for(const [a,r,h,jr,jh] of lanterns){
+   const u=root[0]+r*cos(a), w=root[2]+r*sin(a)
+   beam([u,root[1]-.08,w],[u,h+jh*.85,w],.014,BRONZE)
+   turn(u,h+jh*.78,w,[[0,.072,BRONZE],[.04,.082,GOLD],[.08,.035,SUN]],6)
+   jewel(u,h,w,jr,jh,'#ffd344',true)
  }
  // Painted hand-off box and the last few inches of the transfer. The lifting
  // curl belongs to the load, and tucks into the open bow behind the pontoon.
@@ -353,13 +502,28 @@ function freight(){
    box(x,.116,z+d*.74,2.1,.012,.092,GOLD)
  }
  shade(x,.126,z,1.01,.619)
- tube([[-131.92,1.74,84.46],[-130.12,2.32,84.29],[-129.33,1.94,83.66],[-128.51,.766,83.63],[-127.93,.413,83.63],[-126.3,.414,83.64],[-126.054,.499,83.64]],.264,'#ff7997',false,true)
+ sculptTube([[-131.92,1.74,84.46],[-130.12,2.32,84.29],[-129.33,1.94,83.66],[-128.51,.766,83.63],[-127.93,.413,83.63],[-126.3,.414,83.64],[-126.054,.499,83.64]],s=>.29*(1-.16*s),(s,k,ny)=>ny>0?'#ff86a4':'#d4537b',7,true)
  for(let i=0;i<6;i++)put('stone',-130.28+i*.263,2.018-i*i*.049,83.999-.131*i,.112,.135,.111,'#ffc5a3')
  pallet(x,.681,z,['#ff801e',TEAL],0,3)
  crew(-125.29,.119,82.927,2.37,'marshal',1.07)
- // Berth plate sits on the pontoon fascia below the skiff's boarding lip.
+ // Low 4-wheeled brass-and-plum harbor parcel cart queued on Berth 6 pontoon with two strapped turquoise hardcases.
+ {const cx=-129.8,cz=83.45,cy=.1
+  shade(cx,cy+.01,cz,1.15,.65,'#352447')
+  box(cx,cy+.22,cz,1.95,.10,1.02,'#5e4378')
+  box(cx,cy+.27,cz,2.02,.04,1.08,GOLD)
+  for(const dx of [-.72,.72])for(const dz of [-.48,.48]){
+    put('post',cx+dx,cy+.11,cz+dz,.12,.09,.12,INK,Math.PI/2)
+    put('post',cx+dx,cy+.11,cz+dz,.06,.11,.06,GOLD,Math.PI/2)
+  }
+  parcel(cx-.44,cy+.29,cz,.82,.46,.82,TEAL)
+  parcel(cx+.44,cy+.29,cz,.82,.42,.82,'#19b5c4')
+ }
+ // Berth plate sits on the pontoon fascia below the skiff's boarding lip, plus corner amber beacon bollard.
  box(-120.45,-.168,83.5,.089,.418,1.461,GOLD)
+ for(const dy of [-.16,.16])for(const dz of [-.66,.66])put('round',-120.40,-.168+dy,83.5+dz,.03,.03,.03,SUN)
  sign('Berth 6',-120.396,-.168,83.5,1.376,.356,INK,Math.PI/2,SUN)
+ turn(-120.72,.1,84.52,[[0,.15,INK],[.18,.13,PLUM],[.26,.16,GOLD],[.32,.11,BRONZE]],7)
+ jewel(-120.72,.52,84.52,.13,.15,SUN,true)
  // A compact roller gantry above the collection bay on the freight side.
  for(const u of [-146.87,-140.6]){
    box(u,2.258,77.75,.234,4.586,.26,PLUM)
@@ -380,25 +544,49 @@ function freight(){
  for(const d of [-1,1])beam([ax+d*.193,4.1,77.75],[ax+d*.59,2.698,77.75],.032,INK)
  box(ax,2.65,77.75,1.317,.127,.637,BRONZE)
  parcel(ax,2.044,77.75,1.192,.583,.608,TEAL)
- // Boarding trim and flush inset flags. Leave a continuous light edge between
- // the readers and both landings. Pile 84.5 doubles as the launch's line post.
+ // Boarding trim and chamfered plum-lavender stone flags along the east quay.
  for(let i=0;i<28;i++){
-   box(-113.116,.011,84.515+i,1.688,.015,.952,i%3===1?'#ad8392':'#876482')
-   box(-114,.028,84.515+i,.084,.012,.979,GOLD)
+   const tz=84.515+i
+   box(-113.116,.011,tz,1.688,.015,.948,i%3===1?'#ae8494':i%2?'#92708f':'#815e80')
+   box(-114,.028,tz,.092,.016,.976,GOLD)
+   tint([[-113.94,.021,tz-.48],[-112.28,.021,tz-.48],[-112.28,.021,tz-.45],[-113.94,.021,tz-.45]],'#4c3661')
  }
+ // Stout plum-and-brass quay bollards; pile 84.5 doubles as Quib's mooring bollard with wound line & chunky coil.
  for(const az of [84.5,87.5,96.5,99.5]){
-   turn(-114.3,0,az,[[-.43,.191,INK],[.056,.237,PLUM],[.133,.244,INK],[.196,.205,BRONZE],[.252,.211,GOLD],[.55,.203,PLUM],[.573,.257,BRONZE],[.659,.26,SUN],[.762,.141,PLUM],[.78,0,PLUM]],9)
-   band(-114.3,.292,az,.224,.029,SUN)
+   shade(-114.3,.012,az,.36,.36,'#332347')
+   turn(-114.3,0,az,[[-.43,.195,INK],[.04,.27,BRONZE],[.12,.255,GOLD],[.18,.235,INK],[.24,.215,BRONZE],[.28,.22,GOLD],[.56,.208,PLUM],[.59,.265,BRONZE],[.67,.268,SUN],[.77,.148,PLUM],[.80,0,PLUM]],9)
+   band(-114.3,.295,az,.228,.03,SUN)
  }
- rope(-113.885,84.21,.228,GOLD)
+ // Three braided turns wrapped snugly around the near bollard + chunky spiral mooring coil beside its foot.
+ for(let w=0;w<3;w++){
+   const wp=[],wy=.31+w*.072
+   for(let j=0;j<=12;j++){const a=j*tau/12;wp.push([-114.3+.235*cos(a),wy+.018*sin(a),84.5+.235*sin(a)])}
+   sculptTube(wp,.036,(s,k,ny)=>ny>0?'#ffdc7a':'#bf762c',5,true)
+ }
+ ropeCoil(-114.05,.018,84.68,.37,3.5,.042)
+ // Quay-side brass horn cleats along the east coping edge (clear of both gangway mouths).
+ cleat(-114.0,QY+.02,85.15,Math.PI/2)
+ cleat(-114.0,QY+.02,91.2,Math.PI/2)
+ // Two compact teal scan/wayfinding posts beside the gangway landings.
  for(const az of [88.49,100.55]){
    const u=-113.637
-   shade(u,.027,az,.336,.312)
-   turn(u,0,az,[[.03,.279,BRONZE],[.14,.223,GOLD],[.193,.187,INK],[.665,.147,PLUM],[.713,.217,GOLD],[1.11,.21,BLUE],[1.19,.246,GOLD],[1.23,.201,SUN],[1.262,0,BRONZE]],8)
-   box(u+.176,.91,az,.125,.388,.512,TEAL)
-   box(u+.244,.91,az,.042,.341,.456,'#124063')
-   badge((u,h,v)=>[u,h,v],u+.269,.916,az,.181,'#89ffe8')
+   shade(u,.027,az,.35,.32)
+   turn(u,0,az,[[.03,.285,BRONZE],[.14,.23,GOLD],[.195,.19,INK],[.665,.15,PLUM],[.715,.225,GOLD],[1.11,.215,BLUE],[1.19,.255,GOLD],[1.235,.208,SUN],[1.27,0,BRONZE]],8)
+   box(u+.176,.91,az,.13,.395,.52,TEAL)
+   box(u+.246,.91,az,.042,.345,.46,'#113f63')
+   box(u+.176,1.125,az,.15,.045,.55,GOLD)
+   badge((u,h,v)=>[u,h,v],u+.272,.916,az,.185,'#92ffea')
+   jewel(u+.08,1.29,az,.055,.065,SUN,true)
  }
+ // Quay-side stacked crates, banded barrels, coiled line & brass lantern bollard tucked clear of the walking lane.
+ parcel(-112.42,.015,90.35,.78,.54,.78,'#15a8b8')
+ parcel(-112.40,.57,90.38,.56,.38,.56,'#ff8224')
+ barrel(-112.32,.015,91.38,.29,.70,'#8d503d',GOLD,'#cb9264')
+ barrel(-112.26,.015,92.04,.26,.64,'#754238',BRONZE,'#bd845a')
+ ropeCoil(-112.82,.018,91.85,.24,2.5,.032)
+ lanternBollard(-112.58,.015,93.4,MINT)
+ barrel(-112.48,.015,103.9,.28,.68,'#8d503d',GOLD,'#cb9264')
+ parcel(-112.45,.015,104.8,.76,.52,.76,CORAL)
  for(const [u,v,c] of [[-116.2,85.4,MINT],[-116,106.6,CORAL],[-147.8,108.6,MINT]])wake(u,v,.875,.862)
 }
 function quay(){
@@ -526,12 +714,15 @@ function quay(){
  sign('Freight basin',-119,3.4,Z0-4.9,4.8,1.05,'#251e40',0,AMB)
 }
 function lamp(x,z,ry){
- const dx=ry?-1:0,dz=ry?0:1,u=x+dx,w=z+dz
- turn(x,0,z,[[-.051,.211,INK],[.38,.178,PLUM],[.436,.139,GOLD],[.495,.09,BRONZE],[4.12,.084,INK],[4.248,.127,PLUM],[4.325,0,GOLD]],7)
- beam([x,4.2,z],[u,4.52,w],.072,PLUM)
- beam([x,3.94,z],[x+dx*.46,4.332,z+dz*.46],.036,BRONZE)
- turn(u,4.362,w,[[-.226,0,SUN],[-.116,.213,'#fff299'],[.093,.246,'#fffbd1']],9,fire)
- turn(u,4.36,w,[[.076,0,BRONZE],[.076,.377,GOLD],[.115,.39,BRONZE],[.263,.244,PLUM],[.32,.07,'#ff7086'],[.41,0,GOLD]],9)
+ const dx=ry?-1:0,dz=ry?0:1,u=x+dx*1.08,w=z+dz*1.08
+ shade(x,.012,z,.29,.29,'#312145')
+ turn(x,0,z,[[-.05,.24,INK],[.12,.22,BRONZE],[.18,.20,GOLD],[.46,.18,PLUM],[.54,.145,GOLD],[.60,.095,BRONZE],[2.35,.092,PLUM],[2.42,.125,GOLD],[2.48,.088,BRONZE],[4.16,.086,INK],[4.32,.135,PLUM],[4.42,0,GOLD]],8)
+ beam([x,4.24,z],[u,4.58,w],.075,PLUM)
+ beam([x,3.88,z],[x+dx*.56,4.38,z+dz*.56],.038,BRONZE)
+ sculptTube([[x+dx*.14,3.72,z+dz*.14],[x+dx*.42,4.08,z+dz*.42],[x+dx*.74,4.42,z+dz*.74]],.026,GOLD,5,true)
+ // Bright frosted warm honey-amber globe + wide scalloped plum-and-coral hood with gold rim.
+ turn(u,4.39,w,[[-.265,0,GOLD],[-.22,.135,'#ffd85a'],[-.10,.255,'#fff4a3'],[.10,.272,'#fffce0']],10,fire)
+ turn(u,4.39,w,[[.085,0,BRONZE],[.085,.425,GOLD],[.125,.44,BRONZE],[.28,.275,PLUM],[.34,.095,'#ff6d85'],[.44,0,GOLD]],10)
 }
 function planter(x,z){
  box(x,QY*.5+.2,z,3.4,.75,1.2,ST[2]);box(x,QY*.5+.62,z,3.5,.12,1.3,ST[4])
@@ -598,6 +789,7 @@ function parasol(x,z,h,hue,y=0){
  const r=h*.505,top=y+h-.32
  // Fan trusses spread radially from the dark plum centre to a scalloped valance.
  turn(x,0,z,[[-.43,.67,INK],[.34,.62,PLUM],[.45,.5,GOLD],[top-2.32,.29,INK],[top-1.83,.37,PLUM],[top-1.63,.44,GOLD],[top-.16,.77,BRONZE],[top+.4,.77,INK]],9)
+ turn(x,top-.36*r,z,[[0,.38,GOLD],[.18,.68,SUN],[.36,.28,'#fff4b8']],9,fire)
  const n=12
  for(let j=0;j<n;j++){
    const a=tau*j/n, b=a+tau/n
@@ -614,7 +806,7 @@ function parasol(x,z,h,hue,y=0){
    if(j%2===0){
      const [u,v,w]=p(a,.886,-.169)
      box(u,v+.06*r,w,.034,.24*r,.034,BRONZE)
-     jewel(u,v-.08*r,w,.179,.356,j%4?GOLD:'#ff9155')
+     jewel(u,v-.08*r,w,.185,.37,j%4?GOLD:'#ff9155')
    }
  }
  turn(x,top,z,[[.31*r,.32*r,lo],[.419*r,.19*r,cloth],[.442*r,0,hi]],12)
@@ -701,23 +893,94 @@ function breakwater(){
  }
  box(-139,3.0,Z1+1.5,24.5,.16,1.7,TIM[2]);box(-139,3.0,Z1+1.5,24.5,.18,.22,CORAL)
  for(let x=-151;x<-127;x+=2.3){beam([x,2.94,Z1+.7],[x,3.8,Z1+.7],.05,TIM[0])}
- tube([[-151,3.75,Z1+.7],[-127,3.75,Z1+.7]],.03,CREAM)
- // lighthouse at the head: striped shaft, flared corbel supporting the gallery, amber lantern, coral cap
+ sculptTube([[-151,3.75,Z1+.7],[-127,3.75,Z1+.7]],.032,CREAM,5,false)
+ // Lighthouse / watchtower at the breakwater head (kept at exact LHX/LHZ & y~14.2 lantern for bohlook.mjs).
  const lx=-125.7,lz=Z1+2, b0=2.9
  rock(lx,lz,3.7,3.7,4.0,{y0:-1.1,n:5})
- put('flute',lx,b0+.5,lz,2.8,1.0,2.8,ST[3],DIP)
- for(let i=0;i<8;i++)put('flute',lx,b0+1.5+i*1.05,lz,2.15-i*.08,1.05,2.15-i*.08,i%2?CORAL:CREAM)
+ turn(lx,b0,lz,[[0,2.85,INK],[.55,2.75,ST[2]],[.95,2.52,ST[4]],[1.08,2.28,GOLD]],10)
+ for(let i=0;i<8;i++){
+   const y=b0+1.5+i*1.05, r=2.15-i*.08, stripe=i%2?'#eb4b5b':'#fff2cf'
+   put('flute',lx,y,lz,r,1.06,r,stripe)
+ }
+ // Two warm recessed shaft portholes facing south-east toward the basin camera.
+ for(const [wy,ang] of [[b0+4.6,-.68],[b0+7.8,-.52]]){
+   const px=lx+1.82*cos(ang), pz=lz+1.82*sin(ang)
+   put('round',px,wy,pz,.28,.34,.28,BRONZE,0,-ang)
+   put('round',lx+1.94*cos(ang),wy,lz+1.94*sin(ang),.18,.24,.12,'#ffd868',0,-ang,0,true)
+ }
  const t0=b0+1.5+8*1.05
- put('flute',lx,12.53,lz,2.52,.58,2.52,ST[3],Math.PI);put('post',lx,12.5,lz,1.38,.62,1.38,CREAM)
- put('flute',lx,t0+.14,lz,2.6,.28,2.6,ST[0]);put('post',lx,t0+.4,lz,2.45,.1,2.45,TIM[1])
- for(let i=0;i<10;i++){const a=i*tau/10;beam([lx+2.3*cos(a),t0+.4,lz+2.3*sin(a)],[lx+2.3*cos(a),t0+1.2,lz+2.3*sin(a)],.04,CREAM)}
- put('post',lx,t0+1.3,lz,1.1,1.8,1.1,'#ffdba0',0,0,0,true)
- for(let i=0;i<6;i++){const a=i*tau/6;beam([lx+1.1*cos(a),t0+.4,lz+1.1*sin(a)],[lx+1.1*cos(a),t0+2.2,lz+1.1*sin(a)],.07,'#3b3358')}
- put('dome',lx,t0+2.2,lz,1.7,1.1,1.7,CORAL);put('spire',lx,t0+3.6,lz,.14,1.5,.14,CREAM);put('seed',lx,t0+4.4,lz,.22,.22,.22,MINT,0,0,0,true)
+ // Flared sculpted corbel brackets + banded gallery deck + continuous circular balustrade railing.
+ turn(lx,12.15,lz,[[0,1.52,ST[2]],[.42,2.15,ST[3]],[.72,2.58,GOLD],[.95,2.64,PLUM],[1.06,2.52,TIM[1]]],12)
+ for(let i=0;i<8;i++){
+   const a=i*tau/8
+   beam([lx+1.55*cos(a),12.1,lz+1.55*sin(a)],[lx+2.42*cos(a),t0+.15,lz+2.42*sin(a)],.09,GOLD)
+ }
+ const railPts=[]
+ for(let i=0;i<=12;i++){
+   const a=i*tau/12
+   railPts.push([lx+2.36*cos(a),t0+1.18,lz+2.36*sin(a)])
+   if(i<12)beam([lx+2.36*cos(a),t0+.36,lz+2.36*sin(a)],[lx+2.36*cos(a),t0+1.2,lz+2.36*sin(a)],.045,CREAM)
+ }
+ sculptTube(railPts,.048,GOLD,5,true)
+ // Bright warm honey-amber Fresnel lantern room, dark plum mullions, ribbed coral dome & glowing mint finial.
+ turn(lx,t0+.42,lz,[[0,1.12,'#ffb83c'],[.45,1.16,'#ffe17a'],[1.25,1.16,'#fff4b8'],[1.76,1.10,'#ffc44a']],12,fire)
+ for(let i=0;i<6;i++){const a=i*tau/6;beam([lx+1.18*cos(a),t0+.38,lz+1.18*sin(a)],[lx+1.18*cos(a),t0+2.24,lz+1.18*sin(a)],.072,INK)}
+ turn(lx,t0+2.18,lz,[[0,1.88,GOLD],[.12,1.92,'#eb4b5b'],[.72,1.35,'#ff6b72'],[1.18,.48,CORAL],[1.32,0,SUN]],10)
+ for(let i=0;i<8;i++){const a=i*tau/8;beam([lx+1.82*cos(a),t0+2.24,lz+1.82*sin(a)],[lx+.2*cos(a),t0+3.36,lz+.2*sin(a)],.036,GOLD)}
+ put('spire',lx,t0+3.72,lz,.15,1.55,.15,CREAM)
+ jewel(lx,t0+4.55,lz,.26,.30,MINT,true)
  // east arm: a short stub grounded below WY with the starboard light and a mint lantern post
  for(let z=Z1+.4;z<Z1+7;z+=2.8)rock(-114.4+R(),z,2.8,2.6,3.3+R()*.7,{y0:-1.1,n:5})
  box(-114.3,2.5,Z1+3.2,1.5,.14,7,TIM[2])
  beam([-114.95,1.4,Z1+6.2],[-114.95,6.8,Z1+6.2],.1,CREAM);put('seed',-114.95,7.0,Z1+6.2,.34,.38,.34,MINT,0,0,0,true);put('dome',-114.95,7.35,Z1+6.2,.55,.3,.55,CORAL)
+ // Distant gold-edged arched harbor bridge spanning the entrance canal (z=119.5, clear of buoys at z=117 and z=131).
+ {const bz=119.5, xL=-126.4, xR=-115.0, xm=(xL+xR)/2, half=(xR-xL)/2
+  const archY=u=>2.15+3.15*(1-u*u), deckY=u=>4.85+.82*(1-u*u)
+  for(const dz of [-.85,.85]){
+    const aPts=[], dPts=[], rTop=[], rMid=[]
+    for(let i=0;i<=12;i++){
+      const u=-1+2*i/12, bx=xm+u*half
+      aPts.push([bx,archY(u),bz+dz])
+      dPts.push([bx,deckY(u),bz+dz])
+      rTop.push([bx,deckY(u)+.95,bz+dz])
+      rMid.push([bx,deckY(u)+.52,bz+dz])
+      if(i>0&&i<12&&i%2===0){
+        beam([bx,archY(u),bz+dz],[bx,deckY(u),bz+dz],.065,BRONZE)
+        beam([bx,deckY(u),bz+dz],[bx,deckY(u)+.96,bz+dz],.048,GOLD)
+      }
+    }
+    sculptTube(aPts,.14,(s,k,ny)=>ny>0?SUN:GOLD,6,true)
+    sculptTube(dPts,.09,PLUM,5,true)
+    sculptTube(rTop,.048,GOLD,5,true)
+    sculptTube(rMid,.032,BRONZE,5,true)
+  }
+  for(let i=0;i<12;i++){
+    const u0=-1+2*i/12, u1=-1+2*(i+1)/12, x0=xm+u0*half, x1=xm+u1*half
+    const y0=deckY(u0), y1=deckY(u1)
+    tint([[x0,y0,bz-.88],[x1,y1,bz-.88],[x1,y1,bz+.88],[x0,y0,bz+.88]],i%2?['#8c6b8e','#73537d','#73537d','#8c6b8e']:['#73537d','#8c6b8e','#8c6b8e','#73537d'])
+  }
+  for(const u of [-.66,-.33,0,.33,.66]){
+    const bx=xm+u*half, by=deckY(u)+1.16
+    jewel(bx,by,bz-.85,.13,.17,SUN,true)
+  }
+  for(const [ax,aw] of [[xL,1.6],[xR,1.6]]){
+    box(ax,2.5,bz,aw,4.4,2.4,ST[2]);box(ax,4.75,bz,aw+.25,.28,2.6,GOLD)
+  }
+ }
+ // Tiny charming canal tugboat gliding beneath the arched harbor bridge toward the basin.
+ {const tx=-120.6, tz=121.5
+  wake(tx,tz,1.35,.68,-Math.PI/2,true)
+  turn(tx,WY+.02,tz,[[0,.72,INK],[.26,.84,PLUM],[.48,.92,CORAL],[.56,.96,CREAM],[.62,.80,TIM[1]]],8)
+  box(tx,WY+.98,tz,1.05,.72,1.25,PLUM)
+  box(tx,WY+1.38,tz,1.16,.12,1.36,CORAL)
+  box(tx,WY+1.04,tz-.64,.76,.34,.06,'#ffe17a',0,0,0,true)
+  for(const dx of [-.54,.54])box(tx+dx,WY+1.04,tz,.06,.32,.78,'#ffcf58',0,0,0,true)
+  beam([tx,WY+1.4,tz+.28],[tx,WY+2.28,tz+.36],.14,INK)
+  put('post',tx,WY+2.05,tz+.34,.16,.14,.16,GOLD)
+  jewel(tx,WY+1.82,tz-.42,.10,.13,SUN,true)
+  put('stone',tx+.12,WY+2.65,tz+.55,.22,.18,.22,'#f6f0f8')
+  put('stone',tx+.26,WY+3.08,tz+.86,.30,.24,.30,'#e8e6f5')
+ }
  // sea arch across the channel: a natural gate grounded below WY that squeezes the view, then opens to the lit horizon (guide §2)
  const az=126.5
  for(const [cx,w] of [[-126.4,3.4],[-115.3,3.0]]){
@@ -730,7 +993,7 @@ function breakwater(){
  put('flute',-120.9,6.5,az,5.2,.25,2.3,'#241d38') // undercut: dark shadow under the lintel
  for(let i=0;i<7;i++){
    const x=-123.9+i*.95
-   tube([[x,7.3,az-1.3],[x+.2*sin(i*2),5.3-R()*1.6,az-1.5],[x+.1,3.8+R()*1.4,az-1.5]],.04,LEAF[0][(i%3)],false,true)
+   sculptTube([[x,7.3,az-1.3],[x+.2*sin(i*2),5.3-R()*1.6,az-1.5],[x+.1,3.8+R()*1.4,az-1.5]],.042,LEAF[0][(i%3)],4,true)
  }
 }
 
@@ -754,40 +1017,51 @@ function badge(at,u,h,v,s,colour=SUN){
 }
 function pilot(x,z){
  const y=.24
- // Quib's stubby feet, ballast bottles, brass seal and diamond-shaped crown.
+ // Quib's six stubby arms/legs, riveted brass dome collar, ballast bottles & lavender diamond head.
  for(let i=0;i<6;i++){
    const a=i*tau/6
-   const next=polar(x,y+.045,z,a,.47)
-   beam(polar(x,y+.2,z,a,.2),next,.069,'#e192eb')
+   const reach=i===0||i===5?.52:.47, lift=i===0||i===5?.11:.045
+   const next=polar(x,y+lift,z,a,reach)
+   beam(polar(x,y+.2,z,a,.2),next,.072,'#e396ee')
+   put('round',...next,.068,.062,.068,'#f2b5fa')
  }
- for(const v of [-.15,.15])put('stone',x-.35,y+.34,z+v,.13,.23,.12,BLUE)
- turn(x,y,z,[[.09,0,INK],[.14,.42,BRONZE],[.23,.46,GOLD],[.28,.4,SUN],[.28,0,BRONZE]],12)
- put('post',x,y+.35,z,.064,.2,.064,PLUM)
- turn(x,y,z,[[.36,0,PLUM],[.45,.18,'#9a60cf'],[.7,.31,'#cc81df'],[.91,.27,'#ed9af5'],[1.18,.105,'#ffc3fc'],[1.21,0,'#ffe1fa']],10)
+ for(const v of [-.15,.15]){
+   put('stone',x-.35,y+.34,z+v,.13,.24,.12,BLUE)
+   put('post',x-.35,y+.54,z+v,.055,.07,.055,GOLD)
+ }
+ turn(x,y,z,[[.09,0,INK],[.13,.43,BRONZE],[.22,.48,GOLD],[.28,.41,SUN],[.29,0,BRONZE]],12)
+ for(let i=0;i<8;i++){
+   const a=i*tau/8
+   put('round',...polar(x,y+.245,z,a,.455),.032,.032,.032,SUN)
+ }
+ put('post',x,y+.35,z,.068,.2,.068,PLUM)
+ turn(x,y,z,[[.36,0,PLUM],[.45,.19,'#9e63d4'],[.7,.32,'#cf84e3'],[.92,.28,'#ef9ef8'],[1.19,.11,'#ffc6fc'],[1.23,0,'#ffe5fb']],10)
  for(const s of [-1,1]){
-   put('stone',x-.05,y+1.115,z+s*.16,.093,.102,.085,'#de96ff')
+   put('stone',x-.04,y+1.12,z+s*.17,.098,.108,.088,'#e29cff')
    const a=.16+s*.74
-   put('round',...polar(x,y+.734,z,a,.297),.079,.111,.094,'#130e2a',0,a)
-   put('stone',...polar(x,y+.778,z,a,.37),.036,.04,.038,'#ffffff',0,0,0,true)
+   put('round',...polar(x,y+.734,z,a,.304),.084,.118,.096,'#110c26',0,a)
+   put('stone',...polar(x,y+.782,z,a,.38),.038,.044,.04,'#ffffff',0,0,0,true)
+   put('stone',...polar(x,y+.695,z,a+.08*s,.37),.019,.02,.019,'#d4f7ff',0,0,0,true)
+   put('stone',...polar(x,y+.61,z,a+.12*s,.31),.042,.024,.03,'#ff9ac2')
  }
- const glass=new T.MeshBasicMaterial({color:'#9ddcff',transparent:true,opacity:.17,depthWrite:false})
- const r=.66,cy=y+.777
+ const glass=new T.MeshBasicMaterial({color:'#a4e2ff',transparent:true,opacity:.18,depthWrite:false})
+ const r=.67,cy=y+.78
  mesh(new T.SphereGeometry(r,18,11,0,tau,0,2.49),glass,x,cy,z)
- // Broken luminous reflections follow the glass curvature, clear of the eyes.
- for(const [a,b,w,t] of [[-1.54,-.56,.06,.75],[-1.2,-.71,.03,.89],[.54,1.45,.026,1.39],[-1.68,-1.53,.19,1.83]]){
+ // Crisp curved specular highlights along the glossy bubble helmet, clear of Quib's eyes.
+ for(const [a,b,w,t] of [[-1.54,-.56,.065,.74],[-1.2,-.71,.032,.88],[.54,1.45,.028,1.38],[-1.68,-1.52,.19,1.83]]){
    const f=(az,el)=>polar(x,cy+(r+.006)*cos(el),z,az,(r+.006)*sin(el))
    for(let i=0;i<6;i++){
      const lo=a+(b-a)*i/6,hi=a+(b-a)*(i+1)/6
-     fire([f(lo,t-w),f(hi,t-w),f(hi,t+w),f(lo,t+w)],i<3?'#fffefa':'#baeeff')
+     fire([f(lo,t-w),f(hi,t-w),f(hi,t+w),f(lo,t+w)],i<3?'#ffffff':'#b8f0ff')
    }
  }
 }
 function skiff(x,z,rot,col=MINT){
  const c=cos(rot),s=sin(rot),quib=col==='#9a8bd0'
  const at=(u,h,v=0)=>[x+c*u-s*v,WY+h,z+s*u+c*v]
- // Raked transom, planing chine, turned-up stem, ivory fender and inset deck.
+ // Raked transom, planing chine with aqua water-bounce, turned-up stem, ivory fender & planked timber deck.
  const hull=[[-1.98,.19,.23],[-1.63,.63,.13],[-.95,.83,.06],[.8,.79,.025],[1.55,.54,.105],[2.1,0,.26]]
- const course=[[-.35,.51,'#20234a'],[.11,.98,quib?'#62429a':BLUE],[.49,1,col],[.53,1.05,GOLD],[.67,1.02,CREAM],[.7,.81,'#fff8da'],[.64,.79,TIM[0]]]
+ const course=[[-.35,.51,'#1e4268'],[.08,.97,quib?'#583d96':BLUE],[.49,1,quib?'#9474d1':col],[.535,1.06,GOLD],[.68,1.03,'#fff6d8'],[.71,.82,'#fffbe6'],[.64,.79,TIM[0]]]
  for(let i=1;i<hull.length;i++){
    const pt=(k,j,dir)=>{const [u,w,h]=hull[k],[v,f]=course[j];return at(u,v+h,dir*f*w)}
    for(let j=1;j<course.length;j++)for(const dir of [-1,1]){
@@ -801,27 +1075,48 @@ function skiff(x,z,rot,col=MINT){
  }
  for(const u of [-.95,-.44,.04,.52])box(...at(u,.723),.45,.05,1.17,TIM[2],0,rot)
  for(const u of [-1.14,.73])box(...at(u,.791),.22,.09,1.14,TIM[3],0,rot)
- wake(x,z,2.19,.89,rot)
+ wake(x,z,2.19,.89,rot,quib)
  const mast=quib?1.39:.84
- beam(at(mast,.67),at(mast,2.51),.035,BRONZE)
- const flag=(u,h)=>at(u,h,.025*sin(u*5))
- tint([flag(mast,2.39),flag(mast-1.04,2.07),flag(mast,1.77)],quib?'#ff3d49':PLUM)
- const flagPlane=(d,h,u)=>at(u,h,.025*sin(u*5)+d)
- badge(flagPlane,-.03,2.075,mast-.32,.23,CREAM)
- jewel(...at(mast,2.56),.104,.127,GOLD)
- beam(at(1.65,.64),at(1.9,1),.047,BRONZE)
- jewel(...at(1.9,1.06),.113,.12,SUN)
+ beam(at(mast,.67),at(mast,2.54),.038,BRONZE)
+ turn(...at(mast,.74),[[0,.10,INK],[.05,.09,GOLD],[.09,.055,BRONZE]],7)
+ // Two-panel fluttering triangular pennant with crisp cream winged-droplet emblem.
+ const fColA=quib?'#ef3545':PLUM, fColB=quib?'#c42138':'#3d2458'
+ const flag=(u,h)=>at(u,h,.045*sin((mast-u)*4.2))
+ tint([flag(mast,2.42),flag(mast-.52,2.24),flag(mast-.52,1.92),flag(mast,1.76)],[fColA,fColB,fColB,fColA])
+ tint([flag(mast-.52,2.24),flag(mast-1.08,2.08),flag(mast-.52,1.92)],[fColB,fColA,fColB])
+ const flagPlane=(d,h,u)=>at(u,h,.045*sin((mast-u)*4.2)+d)
+ badge(flagPlane,-.034,2.085,mast-.34,.235,CREAM)
+ badge(flagPlane,.034,2.085,mast-.34,.235,CREAM)
+ jewel(...at(mast,2.60),.108,.135,GOLD)
+ beam(at(1.65,.64),at(1.9,1.02),.048,BRONZE)
+ jewel(...at(1.9,1.08),.118,.13,SUN)
  if(quib){
    const [px,,pz]=at(-.51,0)
    pilot(px,pz)
-   turn(...at(.68,.8,-.2),[[0,.19,INK],[.09,.21,GOLD],[.12,.16,PLUM],[.35,.16,INK],[.39,.22,GOLD],[.42,0,SUN]],9)
+   // Miniature brass helm wheel & compass binnacle right in front of Quib.
+   beam(at(.02,.74,0),at(-.08,1.12,0),.042,BRONZE)
+   turn(...at(-.08,1.10,0),[[0,.10,BRONZE],[.04,.12,GOLD],[.08,.07,TEAL]],8)
+   band(...at(-.14,1.14,0),.18,.024,GOLD,true,rot+Math.PI/2)
+   // Chunky brass-and-plum bow capstan with wound golden mooring rope turns.
+   turn(...at(.68,.8,-.2),[[0,.195,INK],[.09,.215,GOLD],[.12,.165,PLUM],[.35,.165,INK],[.39,.225,GOLD],[.43,0,SUN]],9)
+   for(let w=0;w<3;w++){
+     const cp=[]
+     for(let j=0;j<=10;j++){const a=j*tau/10;cp.push(at(.68+.185*cos(a),.94+w*.055,-.2+.185*sin(a)))}
+     sculptTube(cp,.024,'#ffcf59',4,true)
+   }
+   // Fore & aft brass horn cleats on the gunwale.
+   cleat(...at(1.18,.72,-.50),rot);cleat(...at(-1.12,.72,.56),rot)
+   // Stern teal stowage crate, stowed luminous aqua float & brass stern lantern.
    box(...at(-1.48,.935),.46,.29,.53,TEAL,0,rot)
    box(...at(-1.48,.945),.13,.31,.55,GOLD,0,rot)
+   put('round',...at(-1.42,.88,-.42),.16,.15,.16,MINT)
+   band(...at(-1.42,.88,-.42),.17,.022,CORAL,true,rot)
    beam(at(.17,.73,.07),at(.11,1.17,.06),.045,BRONZE)
    put('round',...at(.11,1.2,.06),.09,.09,.09,CORAL)
    const side=(d,h,u)=>at(u,h,-d)
-   badge(side,.841,.354,-.08,.295)
-   tube([at(1.2,.815,-.54),[-117.1,-.32,84.6],[-115.45,-.18,84.55],[-114.32,.27,84.5]],.037,'#ffbc57',false,true)
+   badge(side,.848,.354,-.08,.305)
+   // Braided golden mooring line arcing smoothly from Quib's bow cleat to the quay bollard at 84.5 (0 extra draw calls).
+   sculptTube([at(1.2,.82,-.52),[-117.1,-.30,84.6],[-115.45,-.16,84.55],[-114.32,.34,84.5]],.040,(t,k,ny)=>((Math.floor(t*22)+k)%2)?(ny>0?'#ffdd78':'#be742c'):(ny>0?'#ffb842':'#9a5820'),5,true)
  }else{
    box(...at(-.41,.95),.73,.4,.89,PLUM,0,rot)
    box(...at(-.41,1.18),.76,.13,.94,GOLD,0,rot)
