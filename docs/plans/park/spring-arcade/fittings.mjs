@@ -878,7 +878,7 @@ function choir(){
  cg.setAttribute('position',new THREE.Float32BufferAttribute(pos3,3))
  cg.setAttribute('color',new THREE.Float32BufferAttribute(col3,3))
  cg.computeVertexNormals()
- const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.35,metalness:.08,emissive:'#2c2c3a',side:THREE.DoubleSide}),crystals.length)
+ const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.35,metalness:.08,emissive:'#1c1c2a',side:THREE.DoubleSide}),crystals.length)
  const o=new THREE.Object3D()
  crystals.forEach(([x,y,z,r,h,ry,c],i)=>{
     o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(r,h,r);o.updateMatrix()
