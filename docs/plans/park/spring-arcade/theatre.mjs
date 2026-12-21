@@ -766,10 +766,6 @@ export function sluice(group) {
   box(iron,[0,.012,10],3.55,.024,16)
   for(let i=0;i<96;i++) box(teal,[0,.029,2.08+i/6],3.5,.011,.092)
   for(let i=-7;i<=7;i++) box(teal,[i*.24,.035,10],.042,.009,16)
-  for(let i=0;i<5;i++) for(const s of sides) {
-    const z=3+i*3.3
-    for(const offset of [0,.15]) rod(0xf5982a,[s*.62,.067,z+offset],[0,.067,z+.45+offset],.08,.08,6)
-  }
 
   // Pipe ribs tighten from 4.64 m pitch to 1.35 m. Their ends turn into the side mains.
   const ribs = [2.53,7.17,9.9,12.65,14.75,16.25,17.6]
