@@ -2030,6 +2030,23 @@ function hoverGear(g){
  }
  const quad=(a,b,c,d,...cols)=>face([a,b,c,d],...cols)
  const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
+ // Additive glow strips (one merged mesh): colour fades to black, so rings, cones and floor pools read as light without any sorting.
+ const gp=[],gc=[],gi=[]
+ const glowQuad=(a,b,c,d,ca,cb)=>{
+  const o=gp.length/3,A=paint(ca),B=paint(cb)
+  for(const [q,k] of [[a,A],[b,A],[c,B],[d,B]]){gp.push(q[0],q[1],-q[2]);gc.push(k.r,k.g,k.b)}
+  gi.push(o,o+1,o+2,o,o+2,o+3)
+ }
+ const halo=(P,r0,r1,col,n=22,y=0)=>{
+  const at=(r,t)=>P(r*cos(t),y,r*sin(t))
+  for(let i=0;i<n;i++){const t=tau*i/n,u=tau*(i+1)/n;glowQuad(at(r0,t),at(r0,u),at(r1,u),at(r1,t),col,'#000000')}
+ }
+ const cone=(x,y0,z,r0,y1,r1,col,n=10)=>{
+  for(let i=0;i<n;i++){
+   const t=tau*i/n,u=tau*(i+1)/n
+   glowQuad([x+r0*cos(t),y0,z+r0*sin(t)],[x+r0*cos(u),y0,z+r0*sin(u)],[x+r1*cos(u),y1,z+r1*sin(u)],[x+r1*cos(t),y1,z+r1*sin(t)],col,'#000000')
+  }
+ }
  function belt(a,b,col,hi=col,shine=0){
   for(let i=0;i<a.length;i++){
    const j=(i+1)%a.length,m=1-shine*(1+cos(tau*(i+.5)/a.length))*.5
@@ -2105,6 +2122,17 @@ function hoverGear(g){
    f.K('seed',2.291*cos(t),.395,2.291*sin(t),.030,.022,.030,cream)
   }
  }
+ // Stage-lamp bollards along the back half of the deck (front stays clear for Chrome Fang, the SW step stays open): faceted gem on a brass collar.
+ for(let k=0;k<5;k++){
+  const t=k*PI/4+.0,rr=2.16,bx=rr*cos(t),bz=rr*sin(t),gem=[GL,'#ff5ce6',gold,lime,'#9451ec'][k]
+  bar(f.W(bx,.364,bz),f.W(bx,.60,bz),.065,CHINE,.05,6)
+  bar(f.W(bx,.58,bz),f.W(bx,.64,bz),.085,gold,.07,6)
+  lens(f.W,bx,.74,bz,.095,.1,.095,gem,6,cream)
+  halo((u,h,v)=>f.W(bx+u,.372,bz+v),.12,.62,gem,12)
+ }
+ // Wide soft pools of light on the floor ring the stage, so it reads as the big lit centre of the room.
+ halo((u,h,v)=>f.W(u,.1,v),2.46,3.5,'#0e3a44',40)
+ halo((u,h,v)=>f.W(u,.1,v),3.5,4.3,'#2a1c0c',40)
  // Chunky faceted metallic shield surround cleanly BEHIND Chrome Fang (z >= 61.38, leaving z = 61.35 logo 100% unobstructed!).
  {
   const cf=(u,v,d)=>[CX+u,.79+v,61.385+d]
@@ -2251,6 +2279,20 @@ function hoverGear(g){
   bar(rotor(0,.073,0),rotor(0,-.103,0),.117,gold,.127,8)
   bar(rotor(0,.073,0),rotor(0,.128,0),.096,cream,.022,8)
   bar(rotor(0,-.102,0),rotor(0,-.146,0),.084,orange,.028,8)
+  halo((u,h,v)=>rotor(u,h-.03,v),.56,1.1,s<0?'#ff3cc8':'#2cd8ff',24)
+  // Second pair of glowing rings: two smaller lift fans out on each side of the cockpit, so the racer reads as a four-ring flyer.
+  {
+   const q=(u,h,v)=>P(.12+u,h-.03,s*1.02+v)
+   rim(q,[[.20,-.03],[.20,.05,ice,GL],[.25,.085,cream],[.37,.065,orange,red],[.395,0,red],[.35,-.06,'#cb1c40',red],[.20,-.03,GL,ice]],16)
+   for(let j=0;j<3;j++){
+    const t=j*tau/3+.4
+    quad(q(.05*cos(t),.02,.05*sin(t)),q(.2*cos(t-.12),.015,.2*sin(t-.12)),q(.2*cos(t+.12),.015,.2*sin(t+.12)),q(.05*cos(t+.4),.02,.05*sin(t+.4)),violet,'#f2b2ff',blue,violet)
+   }
+   bar(q(0,.07,0),q(0,-.08,0),.06,gold,.065,8)
+   bar(P(.12,-.02,s*.3),q(-.22*0,-.0,-s*.2),.034,STEEL,.03,5)
+   bar(P(.12,.02,s*.26),P(.12,.02,s*.66),.026,gold,.022,5)
+   halo(q,.33,.72,s<0?'#2cd8ff':'#ff3cc8',18)
+  }
   const [x,y,z]=foil(.09,.07,1.117)
   bar([x,y,z],[x,8.18,z],.015,'#97a1b2')
   bar([x,y-.055,z],[x,y+.087,z],.051,gold)
@@ -2753,6 +2795,13 @@ function hoverGear(g){
   }
   bar([x,5.581,64],[x,8.185,64],.053,petrol)
   bar([x,5.52,64],[x,5.74,64],.26,gold,.22,8)
+  // Faceted crystal drop under each lamp (amber core above, jewel tint below), plus a warm falling cone of light.
+  for(let i=0;i<8;i++){
+   const a0=i*PI/4,a1=a0+PI/4
+   face([bulb(0,3.52,0),bulb(.2*cos(a0),3.9,.2*sin(a0)),bulb(.2*cos(a1),3.9,.2*sin(a1))],'#ffffff',i%2?hi:cream,i%2?cream:c)
+  }
+  cone(x,3.88,64,.3,.4,1.5,j%2?'#3a2410':'#34200e',10)
+  if(j>1)halo((u,h,v)=>[x+u,.4,64+v],.4,1.5,j%2?'#2c1a0a':'#34200c',16,0)
  }
  // Rear roof truss, angled flank rafters & colorful racing pennants (center x 30.8..35.2 stays 100% open for CRAWLER CANYON!).
  for(const h of [4.71,5.021])box(32.87,h,68.626,13.8,.084,.133,petrol)
@@ -2819,6 +2868,15 @@ function hoverGear(g){
  const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
  mesh.name='R3 · Skiff Works · banking school'
  g.add(mesh)
+ {
+  const ggeo=new T.BufferGeometry()
+  ggeo.setAttribute('position',new T.Float32BufferAttribute(gp,3))
+  ggeo.setAttribute('color',new T.Float32BufferAttribute(gc,3))
+  ggeo.setIndex(gi)
+  const glow=new T.Mesh(ggeo,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+  glow.name='R3 · Skiff Works · lamp and rotor glow'
+  g.add(glow)
+ }
  // One merged translucent additive mesh (+1 draw call) for warm apricot diagonal skylight sun-shafts from upper right.
  {
   const sp=[],sc=[],si=[]
