@@ -91,7 +91,38 @@ export function washstand([x,z,w,d],y,l){
  face.finish()
 }
 
+// Pond has no door of its own. Guests walk in from the north aisle through the 3.2 m channel between the
+// MEP riser (x 26.6 to 28.6) and the south-east freight lift (x 31.8 to 35), over the orange freight stage.
+// Sign that channel at both approaches and on its walls, and close the 0.75 m crevice between the stair
+// foot and the first stall, which otherwise reads as the doorway (the teal ST-P pad is only the stair landing).
+function pondWayIn(y){
+ const {box,sign}=ctx
+ const ink='#54305e',gold='#ffc778',jade='#287875'
+ sign('\u2190 WC',27.6,y+2.3,15.07,1.8,.4,ink,Math.PI,pearl)
+ sign('WC \u2192',33.4,y+2.3,15.07,1.8,.4,ink,Math.PI,pearl)
+ sign('WC \u2193',28.67,y+2.2,13.5,1.7,.4,ink,Math.PI/2,pearl)
+ sign('WC \u2193',31.73,y+2.2,13.5,1.7,.4,ink,-Math.PI/2,pearl)
+ for(const [px,rot] of [[27.6,0],[33.4,0]])box(px,y+2.3,15.045,1.9,.46,.02,gold,0,rot,0,true)
+ // Closed end: a full-height panel in the stall colour, capped and skirted like the stall fronts.
+ box(26.42,y+1.15,11.3,.8,2.3,.1,jade)
+ box(26.42,y+2.31,11.3,.84,.05,.14,ink)
+ box(26.42,y+.06,11.3,.84,.12,.14,ink)
+}
+
+// Reed is the same plan turned round: the way in is the 3.4 m channel (z 44.6 to 48) between the screen
+// and the MEP2 riser / north-west lift, reached from the east. Nothing named it, and the channel ends in the
+// plain east face of the family cubicle. Name the end of the channel, and the riser and screen along it.
+function reedWayIn(y){
+ const {box,sign}=ctx
+ const ink='#54305e',gold='#ffc778'
+ sign('\u2190 WC',-14.13,y+2.1,46.95,1.4,.42,ink,Math.PI/2,pearl)
+ box(-14.15,y+2.1,46.95,.02,.5,1.5,gold,0,0,0,true)
+ sign('\u2190 WC',-6.3,y+2.3,47.93,1.8,.4,ink,0,pearl)
+ sign('WC \u2190',-11,y+2.3,44.62,1.8,.4,ink,Math.PI,pearl)
+}
+
 export function pondCeiling(x,y,z,l,reed){
+ if(reed)reedWayIn(y);else pondWayIn(y)
  const {put,box,D}=ctx,face=facets('details'+l)
  const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
  const nx=Math.round(W),nz=Math.round(H),dx=(W-.38)/nx,dz=(H-.38)/nz
