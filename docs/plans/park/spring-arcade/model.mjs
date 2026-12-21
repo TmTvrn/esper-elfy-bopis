@@ -1018,11 +1018,26 @@ export function spring(){
    put('seed',x+.15,8.9,23.58,.22,.29,.18,C[4],0,0,0,true)
  }
  put('seed',0,6.49,25.08,.79,.68,.6,C[6],0,0,0,true)
+ // The village's gold seed boats pass either side of the Keeper's
+ // cheeks. Their coral passengers share the central figure's eye motif.
+ for(const side of [-1,1]){
+   for(let i=0;i<3;i++){
+     const x=side*(5.1+i*.85),y=8.9-i*1.39,z=26+i*.43
+     put('stone',x,y,z,1.21,.47,.59,i===1?'#e55c92':'#faaa39',0,.12*side,-side*.10)
+     put('round',x,y+.38,z,.47,.57,.42,i===1?'#f3bb41':'#ff8199')
+     for(const k of [-1,1])put('seed',x+k*.165,y+.45,z-.39,.058,.085,.04,'#382252')
+     for(const k of [-1,1])put('stone',x+k*.8,y+.19,z,.49,.17,.26,'#ffcf65',0,0,k*.52)
+     beam([x,y+.83,z],[x,13.8,z],.014,'#e6b970')
+   }
+   for(let i=0;i<3;i++)put('stone',side*(1.73+.38*i),6.73+.21*i,24.96+.15*i,.13,.21,.12,'#ffb57b',0,0,-side*.48)
+ }
  put('band',0,8.7,28.4,5.6,5.6,4,C[6])
  put('spire',0,12.31,28,1.45,3.1,1.45,C[6])
  for(let i=0;i<22;i++){
     let a=tau*i/22, y=15.41+.56*sin(3*a)
     put('stone',...p(a,6,y),1.54,.93,1.21,C[1])
+    put('round',...p(a,6,y+.42),1.38,.36,1.23,i%2?'#4bb582':'#8ec452')
+    for(const k of [-1,1])put('stone',...p(a+k*.13,6,y+.77),.42,.72,.38,k>0?'#f478ac':'#ffb944',0,a,k*.34)
     put('post',...p(a,6,y+1.1),.66,1.55,.66,C[3])
     put('spire',...p(a,6,y+2.43),1.03,1.6,1.03,[C[1],C[7],C[5]][i%3])
     put('seed',...p(a,6,y+1.15),.21,.32,.72,C[6],0,0,0,true)

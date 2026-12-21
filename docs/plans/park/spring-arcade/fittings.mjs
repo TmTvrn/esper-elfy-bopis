@@ -682,7 +682,7 @@ function scenic(){
     for(let i=0;i<7;i++){
        let a=i*.87+j
        put('stone',30+2.75*cos(a),17.44+.35*sin(a),z+.5*sin(a),.89,.36,.45,i%2?'#66b68e':'#5a864f',.2,a,.4)
-       put('round',30+2.75*cos(a),16.94+.35*sin(a),z+.5*sin(a),.32,.49,.32,jewel[(i+j)%7])
+       put('round',30+2.75*cos(a),16.94+.35*sin(a),z+.5*sin(a),.32,.49,.32,['#ec7640','#d05427','#f2994f'][(i+j)%3])
     }
  }
 
@@ -755,6 +755,18 @@ function choir(){
     const t=tau*i/count
     return [-31+(3.59+r)*cos(t),17.59+.15*sin(3*t),44+(5.28+r)*sin(t)]
  }
+ // A fractured violet sounding board behind the chimes. Outer plates
+ // dip toward the brass ring, leaving the inner facets visibly recessed.
+ for(let j=0;j<20;j++){
+   const t=tau*j/20
+   for(let k=0;k<2;k++){
+     const x=-31+(k?3.74:1.92)*cos(t), z=44+(k?5.42:2.81)*sin(t)
+     put('stone',x,k?17.93:18.04,z,1.59,k?.53:.36,1.74,
+       (k?['#563481','#432675','#65469a']:['#352557','#352a62','#423077'])[j%3],0,t,.14*sin(3*t))
+   }
+   const [x,,z]=pos(j*2,.62)
+   put('spire',x,17.39,z,.23,.54+.28*sin(t*5),.23,'#9665bf',Math.PI,t,.12)
+ }
  for(let i=0;i<count;i++){
    const [x,y,z]=pos(i),t=tau*i/count
    const len=.65+.56*(1+cos(4*t+.34)), c=notes[i%notes.length]
@@ -762,7 +774,10 @@ function choir(){
    for(const k of [-1,1])beam(pos(i,k*.115),pos(i+1,k*.115),.034,'#ffd281',true)
    if(i%5===0)beam([x,y,z],[x,18,z],.039,'#deb474')
    put('post',x,y-.12,z,.191,.146,.191,'#f6af62')
-   put('post',x,y-len/2-.081,z,.142,len-.174,.142,c)
+   put('post',x,y-len/2-.081,z,.158,len-.174,.158,c)
+   put('post',x,y-.21,z,.17,.055,.17,'#281d4e')
+   put('post',x,y-len+.045,z,.162,.045,.162,'#ffe2ab',0,0,0,true)
+   put('spire',x,y-len-.22,z,.105,.2,.105,c,Math.PI,0,0,true)
    put('spire',x,y-len-.067,z,.142,.146,.142,'#ffe7ba',Math.PI)
    for(const k of [-1,1])beam([x,y-.19,z+k*.141],[x,y-len+.014,z+k*.141],.019,i%4?c:ivory,true)
  }
