@@ -397,14 +397,37 @@ export default function build(){
   d.pl('awtag',384,128,awTag,.22,.605,.1,.3,.1)
   // winding stone path across the top, leading toward the robot
   for(let i=0;i<5;i++){const a=-.32+i*.14,dd=.12+i*.1+sin(i*1.3)*.05;d.b(a,dd+.05,.63,.15,.14,.012,'#d8d2c0')}
-  // the robot (about 3x toy scale): round orange pod, brass lens, three purple wheels, antenna
-  const A=.08,D=.4,Y=.66,k=1.5
-  d.s('round',A,D,Y+.16*k,.16*k,.13*k,.15*k,'#e8751a')
-  d.s('round',A,D,Y+.11*k,.165*k,.03*k,.155*k,'#ff9a2a',true)
-  d.s('seed',A,D+.14*k,Y+.17*k,.06*k,.06*k,.03*k,'#2a2418');d.s('seed',A,D+.165*k,Y+.17*k,.04*k,.04*k,.02*k,'#e6a83a',true);d.s('seed',A-.012*k,D+.18*k,Y+.18*k,.012*k,.012*k,.008*k,'#ffffff')
-  d.p(A+.1*k,D,Y+.28*k,.008*k,.1*k,'#2a2418');d.s('seed',A+.1*k,D,Y+.4*k,.022*k,.022*k,.022*k,'#e6a83a',true)
-  for(const s of [-1,1]){d.p(A+s*.14*k,D+.02*k,Y+.01,.05*k,.07*k,'#5a3a78');d.s('seed',A+s*.18*k,D+.02*k,Y+.045*k,.012*k,.012*k,.012*k,'#d8d2c0')}
-  d.p(A,D+.16*k,Y+.01,.04*k,.06*k,'#5a3a78')
+  // N50 remodel (geometry, Neon study as the modelling reference; #294 proportions kept): a tall egg-like orange shell on a low belly with a delicate lit
+  // amber seam, a small brass monocular lens, a short bulb antenna, and THREE ribbed plum wheels: 1 front, 2 rear (as #294; Neon reversed this).
+  // The pod is turned a quarter toward the viewer. Local axes: l across, f forward, y up from the moss (0.64 m). k scales the whole pod.
+  const k=1.1,A=.04,D=.3,G=.64,T=.85,FA=-sin(T),FD=cos(T),RA=cos(T),RD=sin(T)
+  const L=(l,f,y)=>[A+k*(l*RA+f*FA),D+k*(l*RD+f*FD),G+k*y]
+  const SH='#e8751a', BELLY='#c95f10', BRASS2='#c9a24a', PLUM='#4a2a62', RIB='#6b4688'
+  d.s('seed',...L(0,0,.17),.2*k,.075*k,.2*k,BELLY)                                     // belly, clear of the moss
+  d.s('dome',...L(0,0,.17),.195*k,.27*k,.195*k,SH)                                      // tall egg-like upper shell
+  d.s('seed',...L(-.05,-.03,.33),.09*k,.08*k,.09*k,'#f58a2c')                           // soft shoulder highlight
+  d.p(L(0,0,0)[0],L(0,0,0)[1],G+.163*k,.205*k,.014*k,'#ffb830',true)                    // amber seam, lit
+  // monocular: slim brass tube set into the front of the shell, dark amber glass at its end
+  d.bm(...L(0,.13,.27),...L(0,.25,.29),.04*k,BRASS2);d.bm(...L(0,.225,.285),...L(0,.255,.29),.052*k,'#8a6a22')
+  d.s('seed',...L(0,.262,.292),.03*k,.03*k,.018*k,'#3a2410');d.s('seed',...L(0,.272,.294),.019*k,.019*k,.01*k,'#e6a83a',true)
+  // antenna: brass collar, springy black stalk, warm bulb
+  d.s('seed',...L(.05,-.06,.435),.03*k,.012*k,.03*k,BRASS2)
+  d.tb([L(.05,-.06,.44),L(.05,-.05,.5),L(.065,-.03,.545),L(.09,-.01,.57)],.007,'#1c1820',false,true)
+  d.s('seed',...L(.09,-.01,.585),.02*k,.02*k,.02*k,'#ffd27a',true)
+  // wheels: ribbed plum tyres (core + raised rings), brass hubs, brass struts to the belly. Rear pair at l = +-.21, front single wheel on a short fork.
+  const R=.075
+  const wheel=(l,f,w)=>{
+    const hw=w/2
+    d.bm(...L(l-hw,f,R),...L(l+hw,f,R),R*k*.93,PLUM)
+    for(const o of [-.7,-.25,.25,.7])d.bm(...L(l+o*hw,f,R),...L(l+o*hw+.014,f,R),R*k,RIB)
+    d.bm(...L(l-hw-.012,f,R),...L(l+hw+.012,f,R),.03*k,BRASS2)
+  }
+  for(const sg of [-1,1]){
+    wheel(sg*.21,-.1,.07)
+    d.bm(...L(sg*.13,-.1,.13),...L(sg*.18,-.1,R),.011*k,BRASS2)
+  }
+  wheel(0,.27,.06)
+  for(const sg of [-1,1])d.bm(...L(sg*.04,.12,.13),...L(sg*.045,.27,R),.011*k,BRASS2)
  }
 
  // =====================================================================================================================

@@ -395,54 +395,67 @@ function pillowFort(){
 }
 
 // ---- Products 333: Soft Apocalypse soft blocks ------------------------------------------------------------------------------
-// Four soft letter blocks, S O F T, in charcoal felt with raised felt letters. The F is the fix Steven asked for: a tall stem with a long top arm
-// and a SHORTER middle arm, an empty lower right, no bottom arm, and a grille plate sitting under the middle arm, so it cannot be read as an E.
-// Spikes become soft grey rubber cones for play and the lime slime is felt drips. Blocks are 0.52 m. The sign plate is the display name only.
-const FELT='#5a5a6c', LIME='#b6e633', SILV='#cfcfd8'
-function letterBlock(cx,y,cz,s,ch){
- put('box',cx,y,cz,s,s,s,FELT)
- const fz=cz-s/2-.012*s
- const L=(u,v,w,h,c,lit=false)=>put('box',cx+u*s,y+v*s,fz,w*s,h*s,.07*s,c,0,0,0,lit)
- const R=(u,v,w,h,c)=>put('box',cx+u*s,y+v*s,fz-.012*s,w*s,h*s,.05*s,c)
+// N49 remodel (geometry, Neon study as the modelling reference): a level row of four SEPARATE charcoal felt cubes, 0.70 m each with 0.10 m air gaps
+// (4 x 0.70 + 3 x 0.10 = 3.1 m, the plinth length). High-relief cushion letters S O F T swept from round strokes: orange S with a black star, violet O with a
+// lime drip, cobalt F (long top bar, SHORTER middle bar, lower right empty so it cannot read as E) and a red T with a round stitched patch. Soft felt cones at the
+// corners, varied per cube. No base lettering, no metal, no fifth cube.
+const FELT='#4d4d5a', LIME='#b6e633'
+const curvePts=(pts,n)=>new T.CatmullRomCurve3(pts.map(([u,v])=>new T.Vector3(u,v,0))).getPoints(n).map(p=>[p.x,p.y])
+function letterBlock(cx,y,cz,s,ch,k){
+ // body: three overlapping boxes give chamfered, pillowy edges
+ const e=.07*s
+ put('box',cx,y,cz,s,s-e,s-e,FELT);put('box',cx,y,cz,s-e,s,s-e,FELT);put('box',cx,y,cz,s-e,s-e,s,FELT)
+ const fz=cz-s/2
+ const P=(u,v)=>[cx+u*s,y+v*s,fz]
+ const stroke=(pts,r,c,zo=0)=>{
+    const Q=(a,b)=>{const p=P(a,b);p[2]-=zo*s;return p}
+    for(let i=0;i<pts.length;i++){
+       const [a,b]=pts[i];put('seed',...Q(a,b),r*s,r*s,r*s*.9,c)
+       if(i)ctx.beam(Q(...pts[i-1]),Q(a,b),r*s,c)
+    }
+ }
+ const pd=(u,v,w,h,c,rz=0,zo=.02)=>{const [x,yy,z]=P(u,v);put('box',x,yy,z-zo*s,w*s,h*s,.05*s,c,0,0,rz)}
+ // stitched piping: a pale dashed line just inside the face edge
+ for(let i=-6;i<=6;i++){const u=i*.065;for(const v of [-.455,.455])pd(u,v,.035,.012,'#b8b8c4');for(const sg of [-1,1])pd(sg*.455,u,.012,.035,'#b8b8c4')}
+ const R=.085
  if(ch==='S'){
     const C='#f2761f'
-    L(0,.27,.62,.16,C);L(0,0,.62,.16,C);L(0,-.27,.62,.16,C);L(-.2,.14,.2,.3,C);L(.2,-.14,.2,.3,C)
-    L(-.2,.14,.1,.1,'#1c1c24')                                                  // black four-point star pad
-    for(const [u,v] of [[-.3,.43],[-.18,.46]])put('spire',cx+u*s,y+v*s,cz-s*.2,.1*s,.18*s,.1*s,'#b9b9c4')
-    L(-.35,-.05,.12,.24,LIME);L(.36,.42,.14,.06,LIME)                            // drips
+    stroke(curvePts([[.2,.27],[.04,.34],[-.14,.29],[-.2,.15],[-.1,.03],[.1,-.05],[.2,-.17],[.13,-.3],[-.05,-.35],[-.22,-.27]],26),R,C)
+    for(const [w,h,r] of [[.2,.04,0],[.2,.04,Math.PI/2],[.12,.03,Math.PI/4],[.12,.03,-Math.PI/4]])pd(-.2,.17,w,h,'#101018',r,.1)   // black four-point star
  }else if(ch==='O'){
     const C='#8a3fc4'
-    L(0,.27,.62,.16,C);L(0,-.27,.62,.16,C);L(-.22,0,.18,.5,C);L(.22,0,.18,.5,C)
-    L(0,.02,.26,.26,'#b07ae0')                                                   // crumpled lump
-    R(0,-.2,.14,.16,'#d8cfae');L(0,-.2,.07,.045,'#3aa88a',true)                   // the little eye tag
-    L(.14,.5,.26,.06,LIME);L(.2,.43,.06,.14,LIME)
+    stroke(curvePts([[0,.34],[.19,.26],[.24,0],[.19,-.26],[0,-.34],[-.19,-.26],[-.24,0],[-.19,.26],[0,.34]],30),R,C)
+    put('seed',...P(0,-.02),.14*s,.17*s,.07*s,'#b07ae0');put('seed',...P(.04,.03),.08*s,.09*s,.09*s,'#c69cf0');put('seed',...P(-.05,-.07),.07*s,.07*s,.08*s,'#9a5cd0')   // crumpled lump in the hole
+    pd(-.03,-.23,.12,.06,'#e2d8bc')                                                                                        // small woven tag at the foot of the hole
+    stroke([[.15,.33],[.16,.24],[.15,.14]],.04,LIME,.07);put('seed',P(.15,.1)[0],P(.15,.1)[1],fz-.07*s,.065*s,.075*s,.05*s,LIME)                      // lime drip over the rim
  }else if(ch==='F'){
     const C='#2e57d8'
-    L(-.2,0,.17,.62,C);L(.05,.27,.5,.15,C);L(0,.02,.3,.13,C)                      // stem, long top arm, SHORT middle arm
-    R(.08,-.24,.22,.14,SILV);R(.08,-.24,.14,.05,'#3a3a44')                        // grille plate under the middle arm, not a foot
-    R(.2,.1,.1,.1,SILV);L(.2,.1,.06,.06,'#ffffff')                               // pearl porthole
-    for(const v of [.04,-.04,-.12])R(-.2,v-.06,.03,.05,'#1c1c24')                  // slashed vents on the stem
+    stroke([[-.17,-.33],[-.17,.33]],R,C);stroke([[-.17,.33],[.22,.33]],R,C)                                               // stem and a LONG top bar
+    stroke([[-.17,.02],[.08,.02]],R,C)                                                                                    // SHORT middle bar; lower right left empty
+    for(const v of [-.12,-.2,-.28])pd(-.17,v,.09,.026,'#0e0e16',.7)                                                       // embroidered slashed vents on the stem
  }else{
     const C='#d62b2b'
-    L(0,.27,.66,.17,C);L(0,-.04,.2,.56,C);L(0,.02,.5,.14,C)
-    L(0,.02,.12,.12,'#101018')                                                   // stitched black button
-    L(.28,-.3,.22,.06,LIME,true)
-    for(const [u,v] of [[.38,.3],[.4,.12]])put('spire',cx+u*s,y+v*s,cz-s*.1,.09*s,.2*s,.09*s,'#b9b9c4',0,0,-.9)
+    stroke([[-.25,.3],[.25,.3]],R,C);stroke([[0,.3],[0,-.34]],R,C)
+    for(const v of [.1,-.05,-.2])pd(0,v,.012,.12,'#a01c1c')                                                               // corduroy ribs
+    put('seed',P(0,.3)[0],P(0,.3)[1],fz-.07*s,.085*s,.085*s,.05*s,'#101018')                                                                  // round black patch
+    for(let i=0;i<10;i++){const a=i*tau/10;pd(cos(a)*.115,.3+sin(a)*.115,.03,.025,'#d8d2c0',a,.09)}                          // stitched edge
  }
+ // soft felt cones at the corners; count, size, lean and tone vary per cube so the row does not look machine-stamped
+ const corners=[[-1,1],[1,1],[-1,-1],[1,-1]]
+ corners.forEach(([sx,sy],i)=>{
+    if((k===1&&i===3)||(k===3&&i===0))return
+    const h=(.15+.1*rnd(k*7+i+1))*s, r=(.055+.03*rnd(k*3+i+9))*s, lean=(rnd(k*5+i+2)-.5)*.5, up=.25+.35*rnd(k*11+i+4)
+    const q=.40, shade=['#8f8f9e','#9a9aa8','#85859a','#a2a2b0'][(k+i)%4]
+    put('spire',cx+sx*q*s,y+sy*q*s,fz-h/2+.01,r,h,r,shade,Math.PI/2-sy*up,0,-sx*(.25+lean))
+ })
 }
 function softApocalypse(){
- const cx=-29.2, cz=31.6, s=.7
- put('box',cx,y0(.28),cz,3.1,.56,1.0,'#4a4a5a')                                    // low felt plinth, like the sofa-shaped case in the art
+ const cx=-29.2, cz=31.6, s=.7, gap=.1
+ put('box',cx,y0(.28),cz,3.1,.56,1.0,'#4a4a5a')                                    // low felt plinth (unchanged footprint)
  put('box',cx,y0(.62),cz+.35,3.1,.1,.3,'#3c3c4a')
- ctx.sign('Apocalypse',cx,y0(.3),cz-.52,2.4,.3,SILV,0,'#2b2b33')
- for(const [i,ch] of [...'SOFT'].entries())letterBlock(cx-1.12+i*.75,y0(.56+s/2+.02),cz-.05,s,ch)
- // Loose play blocks and a stack on a pastel mat, in front of the plinth.
- const bx=-29.6, bz=29.0
- blob(bx,y0(.025),bz,1.35,.025,.8,'#d9ecd2')
- for(const [dx,dz,c,y2] of [[-.55,.0,'#f2761f',0],[.2,.1,'#8a3fc4',0],[.7,-.2,'#2e57d8',0],[.2,.1,'#d62b2b',1],[-.2,-.4,'#d62b2b',0]]){
-    const sz=.45;put('box',bx+dx,y0(sz/2+y2*sz),bz+dz,sz,sz,sz,c,0,dx*.8,0)
-    blob(bx+dx+.1,y0(sz+y2*sz+.01),bz+dz,.1,.03,.07,LIME)
- }
+ for(let i=0;i<4;i++)letterBlock(cx-1.2+i*(s+gap),y0(.56+s/2+.015),cz-.1,s,'SOFT'[i],i)
+ // A pastel mat on the floor in front of the plinth (the loose play cubes that stood on it are gone: four cubes only).
+ blob(-29.6,y0(.025),29.0,1.35,.025,.8,'#d9ecd2')
  pool(cx,y0(.03),cz-.6,1.6,.9,'255,190,130')
 }
 
@@ -452,6 +465,7 @@ function nightPit(){
  pool(cx,y0(.14),cz,2.4,1.95,'255,185,110')
  spot([cx,y0(3.3),cz-1.2],[cx,y0(1.2),cz+1.4],20,.5,9,'#ffd9b0')
  glow(cx,y0(1.1),cz,3.2,5.5)
+ spot([-29.2,y0(2.3),28.9],[-29.2,y0(.95),31.5],9,.62,6,'#ffd9b0')                  // soft key light on the four felt cubes
  for(const [x,z] of [[-33.0,22.0],[-28.7,22.4]]){
     blob(x,y0(.62),z,.07,.08,.07,'#ffe6a8',true)                                   // low lamps on the rim: warm glass in a cloud cap
     blob(x,y0(.55),z,.15,.07,.15,WHITE)
