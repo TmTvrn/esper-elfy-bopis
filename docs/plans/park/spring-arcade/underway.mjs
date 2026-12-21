@@ -755,41 +755,49 @@ function bench(x0,x1,z0,z1,S,faceN=true){
  for(const [a,b] of long?[[x0+.15,z0+.1],[x1-.15,z0+.1]]:[[x0+.1,z0+.15],[x0+.1,z1-.15]])bx(a-.05,a+.05,b-.05,b+.05,0,.22,'#444b5e')
 }
 
-// Spine Street at the plaza. All the enamel, painted illumination and glass share
-// vertex colours. Keep the roof and staff in their own switchable deck groups.
+// Spine Street at the plaza. Pass 2 sculptural low-poly pass: all opaque enamel,
+// painted illumination and characters merge into one vertex-colored mesh per deck
+// group (shellB, lidB, peopleB), plus one translucent glass mesh each for shellB
+// and lidB (+2 draw calls total, zero sprites). Keep tugger and walk lanes 100% clear.
 function shiftChange(){
- const buckets=new Map(),colors=new Map()
- const dark='#18162c',iron='#353552',blue='#2450bd',gold='#ffc236',hot='#ff681f',red='#eb3340',aqua='#32fff4',milk='#fffad5'
+ const buckets=new Map(),glassBuckets=new Map(),colors=new Map()
+ const dark='#18162c',iron='#353552',blue='#2450bd',cobalt='#356df2',gold='#ffc236',brass='#f0a82e',hot='#ff681f',red='#eb3340',aqua='#32fff4',milk='#fffad5'
  const shade=(c,t)=>mix(c,'#161331',t),light=(c,t)=>mix(c,'#fff6de',t)
  const tau=2*PI,ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
  function local(x,z,a=0,group='shellB',base=0){
    grp(group)
    if(!buckets.has(group))buckets.set(group,{p:[],c:[]})
-   const {p,c}=buckets.get(group),co=cos(a),si=sin(a)
-   function point([u,h,v],color){
+   const co=cos(a),si=sin(a)
+   function pushTo(map,g,[u,h,v],color){
+     if(!map.has(g))map.set(g,{p:[],c:[]})
+     const {p,c}=map.get(g)
      p.push(x+co*u+si*v,Y0+h+base,-z-si*u+co*v)
      if(!colors.has(color))colors.set(color,new T.Color(color))
      const rgb=colors.get(color);c.push(rgb.r,rgb.g,rgb.b)
    }
-   function face(q,col){
-     const add=i=>point(q[i],Array.isArray(col)?col[i]:col)
+   function faceTo(map,q,col){
+     const add=i=>pushTo(map,group,q[i],Array.isArray(col)?col[i]:col)
      for(let i=1;i<q.length-1;i++){add(0);add(i);add(i+1)}
    }
+   const face=(q,col)=>faceTo(buckets,q,col)
+   const gFace=(q,col)=>faceTo(glassBuckets,q,col)
    const front=(pts,v,col)=>face(pts.map(([u,h])=>[u,h,v]),col)
+   const gFront=(pts,v,col)=>gFace(pts.map(([u,h])=>[u,h,v]),col)
    const floor=(pts,h,col)=>face(pts.map(([u,v])=>[u,h,v]),col)
-   const join=(A,B,col)=>{
+   const join=(A,B,col,isGlass=false)=>{
+     const fn=isGlass?gFace:face
      for(let i=0;i<A.length;i++){
        const j=(i+1)%A.length
-       face([A[i],A[j],B[j],B[i]],typeof col==='function'?col(i):col)
+       fn([A[i],A[j],B[j],B[i]],typeof col==='function'?col(i):col)
      }
    }
    // Loft convex panels with a dark return and a bevel tapering to the front.
    function panel(q,v,d,col,b=0){
      const mid=k=>q.reduce((t,r)=>t+r[k],0)/q.length
-     const u=mid(0),h=mid(1),back=q.map(([x,y])=>[x,y,v-d]),rim=q.map(([x,y])=>[x,y,v-b*.25])
+     const u=mid(0),h=mid(1),back=q.map(([px,py])=>[px,py,v-d]),rim=q.map(([px,py])=>[px,py,v-b*.25])
      face(back,shade(col,.38))
      join(back,rim,i=>shade(col,.28+.15*sin(i*2)))
-     const edge=q.map(([x,y])=>[x+(u-x)*b,y+(h-y)*b,v])
+     const edge=q.map(([px,py])=>[px+(u-px)*b,py+(h-py)*b,v])
      if(b)join(rim,edge,i=>q[i][1]>h?light(col,.36):shade(col,.18))
      face(edge,edge.map(t=>t[1]>h?col:shade(col,.23)))
    }
@@ -801,10 +809,14 @@ function shiftChange(){
      front([[u-w/2,h-H/2],[u+w/2,h-H/2],[u+w/2,h+H/2],[u-w/2,h+H/2]],v,col)
    }
    const disc=(u,h,v,r,col,n=12,ry=r)=>front(ring(n,t=>[u+cos(t)*r,h+sin(t)*ry]),v,col)
-   function rod(A,B,r,col,n=6,R=r,cap=true){
+   function frameAxes(A,B){
      const axis=new T.Vector3(...B).sub(new T.Vector3(...A)).normalize()
      const U=new T.Vector3(0,Math.abs(axis.y)>.95?0:1,Math.abs(axis.y)>.95?1:0).cross(axis).normalize()
      const W=axis.clone().cross(U)
+     return {axis,U,W}
+   }
+   function rod(A,B,r,col,n=6,R=r,cap=true){
+     const {U,W}=frameAxes(A,B)
      const loop=(O,l)=>ring(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
      const P=loop(A,r),Q=loop(B,R)
      join(P,Q,i=>{
@@ -813,381 +825,749 @@ function shiftChange(){
      })
      if(cap){face(P,shade(col,.2));face(Q,light(col,.12))}
    }
+   function gRod(A,B,r,col=aqua,n=10,R=r){
+     const {U,W}=frameAxes(A,B)
+     const loop=(O,l)=>ring(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
+     const P=loop(A,r),Q=loop(B,R)
+     join(P,Q,i=>{
+       const k=cos(tau*(i+.5)/n-.45)
+       const hi=k>.74?'#ecffff':k>.25?light(col,.32):shade(col,.18)
+       return [hi,hi,light(hi,.16),light(hi,.16)]
+     },true)
+   }
+   // Bolted iron + brass pipe flange collar with 8 sculpted hex bolt heads.
+   function flange(O,dir,r,bolts=8){
+     const d=new T.Vector3(...dir).normalize()
+     const P=t=>[O[0]+d.x*t,O[1]+d.y*t,O[2]+d.z*t]
+     rod(P(-.085),P(.085),r*1.2,iron,10)
+     rod(P(-.046),P(.046),r*1.27,brass,10)
+     const U=new T.Vector3(0,Math.abs(d.y)>.95?0:1,Math.abs(d.y)>.95?1:0).cross(d).normalize()
+     const W=d.clone().cross(U)
+     for(let i=0;i<bolts;i++){
+       const t=tau*i/bolts,bx0=O[0]+r*1.12*(U.x*sin(t)+W.x*cos(t)),by0=O[1]+r*1.12*(U.y*sin(t)+W.y*cos(t)),bz0=O[2]+r*1.12*(U.z*sin(t)+W.z*cos(t))
+       rod([bx0-d.x*.102,by0-d.y*.102,bz0-d.z*.102],[bx0+d.x*.102,by0+d.y*.102,bz0+d.z*.102],r*.105,gold,6)
+     }
+   }
+   // Faceted 3D octahedron gem (bubbles, rivets, glowing fruit buds).
+   function gem(u,h,v,r,col,sy=1){
+     const top=[u,h+r*sy,v],bot=[u,h-r*sy,v]
+     const eq=[[u+r,h,v],[u,h,v+r],[u-r,h,v],[u,h,v-r]]
+     for(let i=0;i<4;i++){
+       const j=(i+1)%4
+       face([top,eq[i],eq[j]],[light(col,.48),col,light(col,.2)])
+       face([bot,eq[j],eq[i]],[shade(col,.32),col,shade(col,.18)])
+     }
+   }
+   // Sculpted 3D V-folded low-poly alien leaf blade with luminous tip.
+   function leaf(A,M,B,w,c0,c1,c2){
+     const ax=new T.Vector3(B[0]-A[0],B[1]-A[1],B[2]-A[2]).normalize()
+     const s=new T.Vector3(0,1,0).cross(ax)
+     if(s.lengthSq()<.01)s.set(1,0,0)
+     s.normalize().multiplyScalar(w)
+     const L=[M[0]-s.x,M[1]-s.y-.04,M[2]-s.z],R=[M[0]+s.x,M[1]+s.y-.04,M[2]+s.z]
+     const mid=[M[0],M[1]+.055,M[2]]
+     face([A,L,mid],[c0,shade(c1,.16),light(c1,.18)])
+     face([A,mid,R],[c0,light(c1,.22),c1])
+     face([L,B,mid],[shade(c1,.12),c2,light(c1,.2)])
+     face([mid,B,R],[light(c1,.24),light(c2,.16),c1])
+   }
    const tube=(pts,r,col,n=6)=>{for(let i=1;i<pts.length;i++)rod(pts[i-1],pts[i],r,col,n)}
    const cyl=(u,h,v,r,H,col,n=8,R=r)=>rod([u,h-H/2,v],[u,h+H/2,v],r,col,n,R)
    function oval(u,h,v,w,H,d,col,n=7){
      const row=(y,s)=>ring(n,t=>[u+w*cos(t)*s,h+H*y,v+d*sin(t)*s])
      const a=row(-.51,.78),b=row(.27,1),e=row(.81,.61)
-     join(a,b,i=>[shade(col,.56),shade(col,.56),shade(col,.12),col])
-     join(b,e,i=>[shade(col,.15),col,light(col,.36),light(col,.22)])
+     join(a,b,()=>[shade(col,.52),shade(col,.52),shade(col,.12),col])
+     join(b,e,()=>[shade(col,.14),col,light(col,.36),light(col,.22)])
      for(let i=0;i<n;i++){
-       face([a[i],a[(i+1)%n],[u,h-H,v]],shade(col,.56))
-       face([e[i],e[(i+1)%n],[u,h+H,v]],light(col,.32))
+       face([a[i],a[(i+1)%n],[u,h-H,v]],shade(col,.52))
+       face([e[i],e[(i+1)%n],[u,h+H,v]],light(col,.34))
      }
    }
    function pool(u,h,v,w,d,col,edge,n=12){
      const q=ring(n,t=>[u+w*cos(t),h,v+d*sin(t)])
      for(let i=0;i<n;i++)face([[u,h,v],q[i],q[(i+1)%n]],[col,edge,edge])
    }
-   return {face,front,floor,panel,oct,box,rect,disc,rod,tube,cyl,oval,pool}
+   return {face,gFace,front,gFront,floor,join,panel,oct,box,rect,disc,rod,gRod,flange,gem,leaf,tube,cyl,oval,pool}
  }
- // Cutaway on the west end of the lagoon plant's existing north return.
+
+ // 1) CENTRAL JUNCTION HERO COLUMN: bioluminescent cyan specimen/coolant tank,
+ //    sculpted jellyfish/fluid core + folded skiff, brass viewport, dials & red handwheel.
  {
-   const {panel,oct,rect,disc,rod,tube,front,cyl,face}=local(-37.68,27.23,-.93)
-   panel(oct(0,1.94,2.53,3.61,.28),.11,.55,iron,.06)
-   panel(oct(0,.46,2.68,.81,.12),.61,.87,'#39448d',.1)
-   panel(oct(-.31,.22,2.21,.41,.11),.77,1.1,'#247395',.16)
-   rect(-.31,.36,.783,1.81,.034,aqua)
-   panel(oct(-.34,1.84,1.89,2.34,.38),.58,.65,hot,.08)
-   panel(oct(-.34,1.85,1.72,2.19,.33),.615,.07,dark,.07)
-   panel(oct(-.34,1.85,1.60,2.1,.34),.67,.07,gold,.08)
-   const glass=oct(-.34,1.85,1.37,1.92,.30)
-   front(glass,.678,['#39eff1','#2fead5','#0d838d','#006698','#0a4380','#159eae','#08416e','#0d698d'])
-   // Blades, countershaded faces on the twisted water ribbon and a folded skiff.
-   for(let i=0;i<6;i++){
-     const a=i*PI/3
-     const pt=(t,r)=>[-.34+r*cos(t),1.35+r*sin(t)]
-     front([pt(a,.055),pt(a+.3,.41),pt(a+.69,.44),pt(a+.85,.24)],.691,['#d77419','#ffe857',milk,gold])
+   const {panel,oct,rect,disc,rod,gRod,flange,gem,tube,front,gFront,cyl,face,join,oval}=local(-37.68,27.23,-.93)
+   // Rear structural pier armor with crisp cobalt-blue corner ribs & gold trim collars
+   panel(oct(0,1.94,2.56,3.62,.28),.11,.56,iron,.06)
+   for(const s of [-1,1]){
+     panel(oct(s*1.19,1.92,.22,3.44,.04),.22,.46,cobalt,.08)
+     rect(s*1.19,1.92,.228,.06,3.12,gold)
    }
-   disc(-.34,1.35,.70,.13,'#dd6b27');disc(-.34,1.35,.705,.083,milk,8)
+   // Indigo riveted waist plinth & glowing cyan-teal flared foot
+   panel(oct(0,.46,2.70,.82,.13),.61,.88,'#354296',.11)
+   rect(0,.84,.618,2.34,.045,gold)
+   panel(oct(-.31,.20,2.26,.40,.11),.77,1.12,'#196e94',.16)
+   rect(-.31,.36,.784,1.88,.042,aqua)
+   rect(-.31,.05,.784,1.96,.048,'#1cf6eb')
+   // Safety-orange shoulder housing, dark gasket & thick beveled brass viewport bezel
+   panel(oct(-.34,1.84,1.94,2.38,.39),.58,.66,hot,.09)
+   for(const s of [-1,1])rod([-.34+s*.92,.82,.58],[-.34+s*.92,2.86,.58],.045,cobalt,6)
+   panel(oct(-.34,1.85,1.74,2.21,.34),.618,.075,dark,.07)
+   panel(oct(-.34,1.85,1.62,2.12,.34),.682,.095,brass,.085)
+   // Recessed 3D octagonal bioluminescent specimen/coolant chamber (v = .30 back -> .68 front)
+   const gOuter=oct(-.34,1.85,1.38,1.93,.30)
+   const gBack=oct(-.34,1.85,1.20,1.74,.27)
+   front(gBack,.30,['#09567c','#0f8b9d','#12bac0','#0b789a','#063d69','#0b6d90','#094d78','#0c8a9e'])
+   // Subtle backlit vertical coolant ribs & luminous aqua core behind the fluid
+   for(let i=-2;i<=2;i++)rect(-.34+i*.22,1.85,.308,.032,1.52,i===0?'#6afffa':'#1ad6d8')
+   disc(-.34,1.92,.314,.52,'#26f5ea',10,.68)
+   disc(-.34,1.92,.320,.30,'#a2ffff',8,.40)
+   join(
+     gBack.map(([u,h])=>[u,h,.30]),
+     gOuter.map(([u,h])=>[u,h,.68]),
+     i=>i<2||i>5?['#0a728e','#1095a6','#3cf8f0','#2be6e2']:['#085278','#0b6b8d','#22d6d8','#15b3c4']
+   )
+   // Sculpted 3D 6-blade golden turbine impeller at tank bottom (v = .47)
+   cyl(-.34,1.25,.47,.16,.18,'#b55519',10)
+   for(let i=0;i<6;i++){
+     const a=i*PI/3,a1=a+.44
+     const b0=[-.34+.11*cos(a),1.25+.11*sin(a),.43]
+     const b1=[-.34+.46*cos(a+.18),1.25+.46*sin(a+.18),.55]
+     const b2=[-.34+.49*cos(a1+.22),1.25+.49*sin(a1+.22),.49]
+     const b3=[-.34+.16*cos(a1),1.25+.16*sin(a1),.40]
+     face([b0,b1,b2,b3],['#d46d18','#ffe85c',milk,gold])
+     // Thickness rim on leading edge
+     face([b1,b2,[b2[0],b2[1],b2[2]-.045],[b1[0],b1[1],b1[2]-.045]],['#fff6c4',gold,'#c46212','#d9781a'])
+   }
+   rod([-.34,1.25,.34],[-.34,1.25,.56],.13,'#dd6b27',10)
+   disc(-.34,1.25,.568,.086,milk,8)
+   // 3D helical bioluminescent cyan coolant vortex ribbon spiraling in full depth (v = .40..62)
    let last
-   for(let i=0;i<=23;i++){
-     const t=i/23,h=.94+t*1.82,a=t*8.4-.74,u=-.35+.445*sin(a)
-     const row=[-.09,-.048,-.019,.09].map(dx=>[u+dx,h,.715+.018*cos(a)])
+   for(let i=0;i<=26;i++){
+     const t=i/26,h=.96+t*1.82,ang=t*8.8-.72,u=-.34+.44*sin(ang),vz=.50+.11*cos(ang)
+     const row=[-.11,-.052,-.018,.105].map(dx=>[u+dx,h,vz+dx*.18])
      if(last)for(let j=0;j<3;j++){
-       const col=['#0dc9de','#fbffff',aqua][j],edge=['#4cfeff','#beffff','#17c3bc'][j]
-       face([last[j],last[j+1],row[j+1],row[j]],[col,edge,edge,col])
+       const cA=['#0bc4da','#f8ffff',aqua][j],cB=['#58ffff','#c4ffff','#17c9c2'][j]
+       face([last[j],last[j+1],row[j+1],row[j]],[cA,cB,cB,cA])
      }
      last=row
    }
-   front([[-.49,1.97],[.07,1.94],[-.02,1.84],[-.39,1.86]],.75,['#ff90e4','#fff6ee','#951c85','#f4238a'])
-   front([[-.17,2],[-.17,2.38],[-.44,2.01]],.751,['#ff38a6','#ffe5fc','#ff289f'])
-   front([[-.13,2.31],[-.12,2],[.05,1.99]],.752,'#ff79de')
-   for(let i=0;i<16;i++){
-     const u=-.34+.55*sin(i*13.77),h=1.17+1.38*(i%9)/9,r=.018+.032*(i%3)/2
-     disc(u,h,.74,r,'#92ffff',6);disc(u+.007,h-.008,.742,r*.63,'#169ca8',6)
-   }
-   for(const u of [-.97,.284])rect(u,1.85,.757,.016,1.27,'#adffff')
-   for(const [u,h] of oct(-.34,1.85,1.51,2.005,.33))disc(u,h,.69,.041,STEEL,6)
-   panel([[-1.28,2.82],[-1.26,3.13],[-.65,3.63],[.2,3.63],[.58,3.26],[1.18,3.08],[1.25,2.8]],.54,.77,hot,.13)
-   for(const [h,r,H,c] of [[3.65,.49,.18,dark],[3.79,.42,.2,hot],[3.91,.51,.12,iron]])cyl(-.29,h,.07,r,H,c,10)
-   for(const [u,h,r,s] of [[.79,2.48,.353,1],[1.075,1.99,.246,-1]]){
-     rod([u,h,.1],[u,h,.46],r,dark,12)
-     disc(u,h,.465,r*.93,gold);disc(u,h,.47,r*.81,'#ffeec3')
-     for(let i=0;i<7;i++){
-       const a=(i-3)*.59
-       disc(u+.687*r*sin(a),h+.687*r*cos(a),.475,r*.052,iron,4)
+   // Sculpted bioluminescent jellyfish / fluid core floating in upper-left of tank
+   {
+     const ju=-.54,jh=2.24,jv=.49
+     // Faceted glowing dome bell with scalloped skirt
+     const bellRim=ring(8,t=>[ju+.20*cos(t),jh-.05+.025*sin(t*4),jv+.14*sin(t)])
+     const bellMid=ring(8,t=>[ju+.16*cos(t),jh+.09,jv+.11*sin(t)])
+     const bellTop=[ju,jh+.19,jv]
+     join(bellRim,bellMid,i=>i%2?['#38fff6','#8cffff','#d8ffff','#52fff4']:['#20d8e6','#68f8ff','#b2ffff','#3aeef4'])
+     for(let i=0;i<8;i++)face([bellMid[i],bellMid[(i+1)%8],bellTop],['#82ffff','#d4ffff','#ffffff'])
+     // Radiant pink-gold glowing nucleus under the bell
+     gem(ju,jh+.03,jv,.075,'#ff7ce0',1.15)
+     // 4 undulating luminous tendrils trailing down into the vortex
+     for(let k=0;k<4;k++){
+       const a=k*PI/2+.3,tu=ju+.09*cos(a),tv=jv+.06*sin(a)
+       tube([[tu,jh-.04,tv],[tu+.05*sin(k+1),jh-.22,tv+.02],[tu-.04*cos(k),jh-.39,tv-.01],[tu+.03,jh-.52,tv]],.016,k%2?'#88ffff':'#ff9ce8',5)
      }
-     front([[u-.035,h+s*.032],[u+.035,h-s*.029],[u+s*r*.485,h+r*.48]],.48,dark)
-     disc(u,h,.49,r*.115,dark,7)
    }
-   panel(oct(.75,1.63,.65,.34,.067),.43,.36,gold,.14)
-   for(let i=0;i<3;i++)rect(.75,1.54+i*.087,.44,.4+.04*i,.054,dark)
-   rod([.93,1.05,.11],[.93,1.05,.6],.145,gold)
-   const wheel=ring(14,t=>[.93+.402*cos(t),1.05+.402*sin(t),.63])
-   tube([...wheel,wheel[0]],.058,red,5)
-   for(let i=0;i<5;i++)rod([.93,1.05,.63],[.93+.4*cos(i*tau/5),1.05+.4*sin(i*tau/5),.63],.039,red,5)
-   disc(.93,1.05,.693,.095,red,8);disc(.93,1.05,.697,.051,STEEL,6)
-   tube([[.76,.57,.56],[.76,.57,.84],[.86,.44,.92],[.86,.18,.92]],.105,'#18cdd5',8)
-   cyl(.86,.18,.92,.17,.2,iron);cyl(.86,.29,.92,.15,.058,gold)
-   rect(-.34,.56,.622,.338,.318,COOL);rect(-.34,.56,.626,.252,.252,blue)
-   for(const u of [-1.15,-.72,.12,.47])disc(u,.53,.625,.054,STEEL,6)
+   // Iconic 3D folded magenta origami sailboat riding the cyan vortex (upper-right of tank)
+   {
+     const su=-.14,sh=1.90,sv=.56
+     // 3D faceted hull
+     face([[su-.26,sh+.06,sv],[su+.20,sh+.04,sv],[su+.12,sh-.06,sv+.05],[su-.18,sh-.05,sv+.05]],['#ff90e4','#fff6ee','#a41e8e','#f4238a'])
+     face([[su-.26,sh+.06,sv],[su-.18,sh-.05,sv+.05],[su-.15,sh-.04,sv-.05]],['#ff75d8','#9e1b85','#721466'])
+     face([[su+.20,sh+.04,sv],[su+.12,sh-.06,sv+.05],[su+.10,sh-.05,sv-.05]],['#ffe0f8','#c22296','#851672'])
+     // Twin angled folded triangular sails catching cyan light
+     face([[su-.03,sh+.08,sv+.01],[su-.03,sh+.46,sv],[su-.26,sh+.09,sv-.02]],['#ff38a6','#ffe8fd','#ff289f'])
+     face([[su+.01,sh+.39,sv+.02],[su+.01,sh+.08,sv+.01],[su+.19,sh+.07,sv-.01]],['#ff94e8','#ff4ec2','#d81f92'])
+   }
+   // 20 3D faceted polygonal bubbles rising at varied depths inside the tank
+   for(let i=0;i<20;i++){
+     const bu=-.34+.52*sin(i*11.37),bh=1.08+1.52*((i*7)%19)/19,bv=.39+.22*((i*5)%7)/7,br=.019+.036*(i%4)/3
+     gem(bu,bh,bv,br,i%3?'#b4ffff':'#56fff6',1.08)
+   }
+   // Translucent octagonal glass front pane + specular diagonal streaks (glassBuckets -> shellB)
+   gFront(gOuter,.685,['#68ffff','#38f2ea','#1cd0de','#18a8ce','#24d4e0','#52fff8','#20c0d8','#46f8f0'])
+   gFront([[-.84,2.52],[-.66,2.52],[-.02,1.22],[-.18,1.22]],.690,'#f2ffff')
+   gFront([[-.42,2.62],[-.31,2.62],[.14,1.64],[.04,1.64]],.690,'#d4ffff')
+   // Crisp aqua rim lines + 16 sculpted 3D brass hex bolts around viewport bezel
+   for(const u of [-.98,.29])rect(u,1.85,.694,.018,1.28,'#beffff')
+   for(const [u,h] of oct(-.34,1.85,1.52,2.01,.33))rod([u,h,.665],[u,h,.715],.042,gold,6)
+   for(const [u,h] of [[-.76,2.85],[.08,2.85],[-.76,.85],[.08,.85]])rod([u,h,.665],[u,h,.715],.042,STEEL,6)
+   // Riveted safety-orange octagonal shoulder cupola + brass crown collar + overhead manifold neck
+   panel([[-1.30,2.82],[-1.27,3.16],[-.64,3.66],[.22,3.66],[.62,3.28],[1.20,3.10],[1.27,2.80]],.55,.78,hot,.13)
+   for(let i=0;i<5;i++){
+     const ru=-.88+i*.32
+     rod([ru,2.86,.56],[ru*.65-.12,3.58,.46],.032,brass,6)
+   }
+   for(const [h,r,H,c] of [[3.66,.52,.18,dark],[3.80,.46,.22,hot],[3.93,.56,.14,iron],[3.71,.55,.06,gold]])cyl(-.29,h,.07,r,H,c,10)
+   // Two expressive analog pressure dial gauges with brass bezels, red danger arcs, needles & copper tubes
+   for(const [u,h,r,s] of [[.79,2.48,.365,1],[1.08,1.98,.255,-1]]){
+     rod([u,h,.08],[u,h,.47],r,dark,12)
+     rod([u,h,.43],[u,h,.495],r*1.04,brass,12)
+     disc(u,h,.498,r*.92,gold,12)
+     disc(u,h,.503,r*.81,'#fff2cc',12)
+     // Red-orange high-pressure zone arc on right quadrant of dial
+     for(let k=0;k<3;k++){
+       const a0=.25+k*.42,a1=a0+.38
+       front([[u+r*.62*sin(a0),h+r*.62*cos(a0)],[u+r*.76*sin(a0),h+r*.76*cos(a0)],[u+r*.76*sin(a1),h+r*.76*cos(a1)],[u+r*.62*sin(a1),h+r*.62*cos(a1)]],.506,k===2?red:hot)
+     }
+     // 9 crisp radial tick marks
+     for(let i=0;i<9;i++){
+       const a=(i-4)*.52,ca=cos(a),sa=sin(a),r0=i%2?r*.60:r*.54,r1=r*.75
+       rod([u+r0*sa,h+r0*ca,.508],[u+r1*sa,h+r1*ca,.508],r*.026,iron,4)
+     }
+     // Expressive tapered needle with crimson counterweight tail
+     front([[u-.036,h+s*.034],[u+.036,h-s*.030],[u+s*r*.54,h+r*.48]],.514,dark)
+     front([[u+.024,h-s*.022],[u-.024,h+s*.024],[u-s*r*.20,h-r*.18]],.514,red)
+     disc(u,h,.520,r*.115,brass,8);disc(u,h,.524,r*.06,dark,6)
+     // Subtle glass highlight wedge on dial
+     gFront([[u-r*.48,h+r*.52],[u-r*.12,h+r*.66],[u+r*.32,h+r*.12],[u-r*.08,h-.06]],.528,'#ffffff')
+     // Copper capillary tube into side wall
+     tube([[u,h-r*.95,.28],[u-.12,h-r*1.12,.22],[.42,h-r*1.12,.22]],.026,brass,5)
+   }
+   // Curved friendly-face louver grille ("smile") in chamfered gold frame
+   panel(oct(.75,1.62,.68,.36,.07),.44,.38,brass,.14)
+   for(let i=0;i<3;i++){
+     rect(.75,1.52+i*.092,.448,.42+.045*i,.056,dark)
+     rect(.75,1.495+i*.092,.454,.41+.045*i,.014,gold)
+   }
+   // Chunky red 5-spoke shutoff handwheel valve with brass packing bonnet & finger grips
+   cyl(.93,1.05,.18,.19,.18,cobalt,8)
+   rod([.93,1.05,.14],[.93,1.05,.52],.15,brass,6)
+   rod([.93,1.05,.50],[.93,1.05,.65],.105,iron,8)
+   const wheel=ring(16,t=>[.93+.415*cos(t),1.05+.415*sin(t),.65])
+   tube([...wheel,wheel[0]],.062,red,6)
+   for(let i=0;i<5;i++){
+     const ang=i*tau/5
+     rod([.93,1.05,.65],[.93+.41*cos(ang),1.05+.41*sin(ang),.65],.042,red,6)
+     gem(.93+.44*cos(ang),1.05+.44*sin(ang),.65,.046,'#ff5454')
+   }
+   disc(.93,1.05,.714,.102,red,8);disc(.93,1.05,.720,.056,gold,6)
+   // Glowing curved turquoise overflow return glass pipe with brass flanges & cyan flow rings
+   tube([[.76,.57,.56],[.76,.57,.85],[.86,.44,.93],[.86,.18,.93]],.072,'#62ffff',8)
+   gRod([.76,.57,.56],[.76,.57,.85],.115,aqua,10)
+   gRod([.76,.57,.85],[.86,.44,.93],.115,aqua,10)
+   gRod([.86,.44,.93],[.86,.18,.93],.115,aqua,10)
+   for(const [u,h,v] of [[.76,.57,.74],[.82,.49,.90],[.86,.34,.93]])gem(u,h,v,.032,'#e2ffff')
+   cyl(.86,.16,.93,.19,.20,iron,10);cyl(.86,.27,.93,.175,.065,gold,10)
+   rod([.76,.57,.53],[.76,.57,.62],.145,gold,8)
+   // SPINE 1 cobalt square emblem & bolted rivets on lower base
+   rect(-.34,.56,.622,.36,.34,COOL);rect(-.34,.56,.627,.265,.265,blue)
+   for(const u of [-1.15,-.72,.12,.47])rod([u,.53,.61],[u,.53,.65],.052,STEEL,6)
  }
 
- // Main, sight sections and service lines. Keep the Spine and plaza headers clear.
+ // 2) OVERHEAD SPINE 1 / UTILIDOR GLOWING GANTRY TRUSS, TRANSLUCENT TURQUOISE
+ //    GLASS COOLANT CONDUITS, BOLTED BRASS FLANGES, PRESSURE VALVES & AMBER TASK BARS (lidB)
  {
-   const {rod,tube,box,front,disc,rect,face}=local(0,0,0,'lidB')
-   const main=(x0,x1,h,z,r,c)=>{
-     rod([x0,h,-z],[x1,h,-z],r,c,10)
-     for(const x of [x0+.035,x1-.035]){
-       rod([x-.055,h,-z],[x+.055,h,-z],r*1.17,iron,10)
-       rod([x-.032,h,-z],[x+.032,h,-z],r*1.22,gold,10)
+   const {rod,gRod,flange,gem,tube,box,front,face,gFace}=local(0,0,0,'lidB')
+   // Reusable translucent turquoise glass sight-conduit segment with glowing flow rings,
+   // 3D bubbles, optional directional arrow, and twin bolted iron/brass pipe flanges.
+   const sightSpan=(A,B,r,arrowFace=null)=>{
+     const vA=new T.Vector3(...A),vB=new T.Vector3(...B),d=vB.clone().sub(vA),len=d.length(),dir=d.clone().normalize()
+     flange(A,[dir.x,dir.y,dir.z],r,8)
+     flange(B,[dir.x,dir.y,dir.z],r,8)
+     const inset=p=>[vA.x+dir.x*p,vA.y+dir.y*p,vA.z+dir.z*p]
+     // Inner luminous teal-cyan core stream
+     rod(inset(.06),inset(len-.06),r*.48,'#14c8cf',8)
+     // 4 glowing aqua pressure flow rings spaced along the glass tube
+     for(let i=1;i<=4;i++){
+       const s=.18+(len-.36)*(i-.5)/4
+       rod(inset(s-.024),inset(s+.024),r*.76,'#8affff',10)
      }
-     if(c===blue)return
-     const v=-z+r*1.004
-     rect((x0+x1)/2,h+.026,v,x1-x0-.2,.028,aqua)
-     for(let i=0;i<7;i++){
-       const u=x0+.24+(x1-x0-.48)*i/6
-       disc(u,h+r*.55*sin(i*1.7),v,.028+i%3*.013,'#d3ffff',6)
+     // 12 3D faceted polygonal bubbles suspended in the coolant stream
+     const U=new T.Vector3(0,Math.abs(dir.y)>.95?0:1,Math.abs(dir.y)>.95?1:0).cross(dir).normalize()
+     const W=dir.clone().cross(U)
+     for(let i=0;i<12;i++){
+       const s=.20+(len-.40)*(i+.5)/12,ang=i*2.15,rad=r*(.38+.32*(i%3)/2)
+       const p=inset(s)
+       gem(p[0]+rad*(U.x*cos(ang)+W.x*sin(ang)),p[1]+rad*(U.y*cos(ang)+W.y*sin(ang)),p[2]+rad*(U.z*cos(ang)+W.z*sin(ang)),r*(.12+.07*(i%3)),i%2?'#e2ffff':'#66fff8')
      }
-     const m=(x0+x1)/2
-     front([[m-.07,h+.093],[m+.084,h],[m-.07,h-.093]],v+.007,milk)
+     // Optional glowing flow arrow floating inside the sight glass
+     if(arrowFace==='S'){
+       const m=inset(len*.5),vz=m[2]+r*.82
+       front([[m[0]-.24,m[1]+.026],[m[0]+.04,m[1]+.026],[m[0]+.04,m[1]-.026],[m[0]-.24,m[1]-.026]],vz,milk)
+       front([[m[0]+.02,m[1]+.095],[m[0]+.20,m[1]],[m[0]+.02,m[1]-.095]],vz,milk)
+     }else if(arrowFace==='W'){
+       const m=inset(len*.5),vx=m[0]-r*.82
+       face([[vx,m[1]+.026,m[2]-.24],[vx,m[1]+.026,m[2]+.06],[vx,m[1]-.026,m[2]+.06],[vx,m[1]-.026,m[2]-.24]],milk)
+       face([[vx,m[1]+.095,m[2]+.04],[vx,m[1],m[2]+.22],[vx,m[1]-.095,m[2]+.04]],milk)
+     }
+     // Outer translucent turquoise glass cylinder jacket (glassBuckets -> lidB)
+     gRod(inset(.05),inset(len-.05),r*.98,aqua,10)
    }
-   for(const [x0,x1,c] of [[-48,-45.9,blue],[-45.9,-44.38,'#11bec8'],[-44.38,-41.1,blue],[-41.1,-39.5,'#12adbf'],[-39.5,-38,blue]])main(x0,x1,3.66,25.64,.25,c)
-   tube([[-38,3.66,-25.64],[-37.72,3.66,-25.94],[-37.72,3.66,-27.43]],.25,blue,9)
-   tube([[-37.73,3.62,-27.44],[-37.73,3.62,-24.7],[-38.24,3.62,-24.18],[-38.24,3.62,-18.42]],.275,blue,9)
-   for(const z of [19,21,22.7,24.84,26.46]){
-     rod([z<24?-38.24:-37.73,3.62,-z-.07],[z<24?-38.24:-37.73,3.62,-z+.07],.31,gold,10)
+   // Left-of-SPINE-1 Hero Conduit (aligned directly left of SPINE 1 sign, clear of text!)
+   rod([-47.9,3.45,-27.92],[-45.72,3.45,-27.92],.23,blue,10)
+   sightSpan([-45.72,3.45,-27.92],[-44.24,3.45,-27.92],.23,'S')
+   // Stepped cobalt gantry beam & truss brackets framing SPINE 1 and UTILIDOR (cleanly above signs h>=3.60)
+   box(-42.6,3.78,-28.18,10.6,.34,.32,blue)
+   box(-42.6,3.59,-28.18,10.6,.05,.38,cobalt)
+   for(const x of [-46.8,-44.2,-41.4,-38.6]){
+     box(x,3.82,-28.18,.18,.42,.42,iron)
+     box(x,3.62,-28.18,.22,.07,.44,brass)
    }
-   for(const [z,h,r,c] of [[24.62,3.82,.125,hot],[24.26,3.78,.092,'#ed5230'],[24.01,3.65,.058,gold],[30.36,3.45,.083,hot],[30.63,3.46,.055,gold],[35.5,3.53,.13,blue]]){
-     rod([-48,h,-z],[-37.65,h,-z],r,c,7)
-     rod([-37.65,h,-z],[-37.65,4,-z],r,c,7)
-     for(let x=-47;x<-38;x+=2.85)rod([x,h,-z],[x+.105,h,-z],r*1.32,iron,6)
+   // Foreground overhead coolant main (z = 25.64, h = 3.68) with translucent sight glass
+   rod([-48,3.68,-25.64],[-45.9,3.68,-25.64],.24,blue,10)
+   sightSpan([-45.9,3.68,-25.64],[-44.38,3.68,-25.64],.24,'S')
+   rod([-44.38,3.68,-25.64],[-41.1,3.68,-25.64],.24,blue,10)
+   sightSpan([-41.1,3.68,-25.64],[-39.5,3.68,-25.64],.24,'S')
+   rod([-39.5,3.68,-25.64],[-38.0,3.68,-25.64],.24,blue,10)
+   tube([[-38.0,3.68,-25.64],[-37.72,3.68,-25.94],[-37.72,3.68,-27.43]],.24,blue,9)
+   // RIGHT-SIDE HERO COOLANT CONDUIT bursting out of Hero Pump cupola -> huge sight glass -> arrowed blue main!
+   tube([[-37.62,3.34,-26.95],[-37.54,3.52,-26.62],[-37.50,3.60,-26.25]],.26,blue,10)
+   sightSpan([-37.50,3.60,-26.25],[-37.50,3.60,-24.25],.26,'W')
+   rod([-37.50,3.60,-24.25],[-37.50,3.60,-18.4],.26,blue,10)
+   flange([-37.50,3.60,-21.7],[0,0,1],.26,8)
+   flange([-37.50,3.60,-19.4],[0,0,1],.26,8)
+   // Crisp white stenciled directional flow arrow on the cobalt pipe's west flank (z = 23.1)
+   face([[-37.77,3.645,-23.52],[-37.77,3.645,-23.02],[-37.77,3.555,-23.02],[-37.77,3.555,-23.52]],milk)
+   face([[-37.77,3.72,-23.04],[-37.77,3.60,-22.74],[-37.77,3.48,-23.04]],milk)
+   // Branching safety-orange steam manifold radiating from Hero Pump crown across upper ceiling
+   tube([[-37.95,3.92,-27.15],[-38.9,3.92,-27.15],[-39.6,3.92,-26.3],[-41.6,3.92,-26.3]],.15,hot,8)
+   tube([[-37.95,3.92,-27.15],[-36.6,3.92,-27.15],[-35.4,3.88,-26.4],[-32.0,3.88,-26.4]],.15,hot,8)
+   tube([[-37.95,3.92,-27.15],[-37.95,3.92,-25.0],[-36.9,3.84,-24.1]],.13,hot,8)
+   for(const [px,py,pz,dx,dz] of [[-38.9,3.92,-27.15,1,0],[-36.6,3.92,-27.15,1,0],[-35.4,3.88,-26.4,1,0]])flange([px,py,pz],[dx,0,dz],.15,6)
+   // Overhead tangerine steam, yellow air & cobalt utility lines with bolted collars + pressure valves
+   for(const [z,h,r,c] of [[24.62,3.82,.125,hot],[24.26,3.78,.092,'#ed5230'],[24.01,3.65,.058,gold],[27.42,3.18,.062,gold],[30.36,3.45,.083,hot],[30.63,3.46,.055,gold],[35.5,3.53,.13,blue]]){
+     const xEnd=z===27.42?-44.3:-37.65
+     rod([-48,h,-z],[xEnd,h,-z],r,c,7)
+     if(z!==27.42)rod([xEnd,h,-z],[xEnd,4,-z],r,c,7)
+     for(let lx=-47;lx<xEnd-.4;lx+=2.6)rod([lx,h,-z],[lx+.11,h,-z],r*1.36,iron,6)
    }
-   for(const x of [-46.52,-43.68,-40.74,-39.33]){
-     box(x,3.965,-31.1,.115,.135,16.2,iron)
-     for(const z of [24.4,25.65,30.5,35.5])box(x,3.76,-z,.078,.51,.089,iron)
+   // Overhead mini pressure valves (brass stem + red wheel) hanging from pipes
+   for(const [vx,vh,vz] of [[-44.6,3.18,-27.42],[-39.8,3.65,-24.01],[-36.1,3.37,-25.2],[-35.48,3.37,-22.4]]){
+     rod([vx,vh,vz],[vx,vh-.22,vz],.028,brass,6)
+     const vw=ring(10,t=>[vx+.13*cos(t),vh-.22,vz+.13*sin(t)])
+     tube([...vw,vw[0]],.022,red,5)
+     gem(vx,vh-.22,vz,.038,gold)
    }
-   for(const x of [-36.1,-35.48,-35.14,-33.88,-32.1]){
-     const c=x===-36.1?hot:x===-35.48?gold:x===-32.1?blue:'#be5238'
-     rod([x,3.37,-27.76],[x,3.37,-18.3],.105,c,7)
-     for(const z of [20.3,23.6,26.68])rod([x,3.37,-z-.08],[x,3.37,-z+.08],.14,iron,7)
+   // Ceiling hanger girders & bolted saddle straps
+   for(const gx of [-46.52,-43.68,-40.74,-39.33]){
+     box(gx,3.965,-31.1,.12,.14,16.2,iron)
+     for(const gz of [24.4,25.65,27.9,30.5,35.5])box(gx,3.76,-gz,.082,.52,.092,iron)
    }
-   for(const [i,[x,z,h]] of [[-44.1,26.52,3.76],[-40.36,25,3.48],[-46.31,30.5,3.2],[-43,32.7,3.43],[-41,36.3,3.57],[-46.5,38.6,3.44],[-34.48,24,3.16],[-31.4,21,3.12],[-37.3,21.9,3.32]].entries()){
-     box(x,h,-z,1.19,.15,.48,iron)
-     box(x,(h+4)/2,-z,.16,4-h,.16,dark)
-     for(const s of [-1,1])face([[x-.515,h-.08,-z+s*.027],[x+.515,h-.08,-z+s*.027],[x+.515,h-.08,-z+s*.176],[x-.515,h-.08,-z+s*.176]],i%5===1?'#d7ffff':'#ffdc89')
+   // Right-bay longitudinal orange, yellow & cobalt service pipes over the SweepVolt bay
+   for(const [rx,rh,rr,rc] of [[-36.1,3.36,.115,hot],[-35.48,3.34,.072,gold],[-35.02,3.44,.095,'#be5238'],[-33.88,3.36,.105,hot],[-32.1,3.38,.12,blue]]){
+     rod([rx,rh,-27.76],[rx,rh,-18.3],rr,rc,7)
+     for(const rz of [20.3,23.6,26.68]){
+       rod([rx,rh,-rz-.08],[rx,rh,-rz+.08],rr*1.34,iron,7)
+       rod([rx,rh,-rz-.04],[rx,rh,-rz+.04],rr*1.40,brass,7)
+     }
    }
-   // Layered amber arcs under the existing saucer.
+   // Warm amber soffit task light bars (beveled dark housing, bright louvered amber bars & soft glow skirt)
+   const lamps=[
+     [-44.1,26.52,3.76,0],[-40.36,25.0,3.48,0],[-46.31,30.5,3.20,0],
+     [-43.0,32.7,3.43,0],[-41.0,36.3,3.57,0],[-46.5,38.6,3.44,0],
+     [-34.48,24.0,3.16,0],[-31.4,21.0,3.12,0],[-37.3,21.9,3.32,1],[-33.2,26.6,3.18,0]
+   ]
+   for(const [lx,lz,lh,cool] of lamps){
+     box(lx,lh,-lz,1.24,.15,.50,iron)
+     box(lx,lh-.06,-lz,1.28,.04,.54,cool?'#45608a':brass)
+     box(lx,(lh+4)/2,-lz,.14,4-lh,.14,dark)
+     const cBar=cool?'#e0ffff':'#ffdc7a',cCore=cool?'#ffffff':'#fff5cc'
+     for(const s of [-1,1]){
+       face([[lx-.54,lh-.082,-lz+s*.03],[lx+.54,lh-.082,-lz+s*.03],[lx+.54,lh-.082,-lz+s*.19],[lx-.54,lh-.082,-lz+s*.19]],[cBar,cCore,cBar,cCore])
+     }
+     // Subtle translucent light halo bar underneath each task fixture
+     gFace([[lx-.58,lh-.105,-lz-.22],[lx+.58,lh-.105,-lz-.22],[lx+.58,lh-.105,-lz+.22],[lx-.58,lh-.105,-lz+.22]],cool?'#8cf8ff':'#ffbe55')
+   }
+   // Warm Crew Desk circular rotunda canopy: layered violet/rose fascia, radial glowing amber light ribs & central peach oculus!
    const ringAt=(r,t,y)=>[-33.5+r*cos(t),y,-34+r*.64*sin(t)]
    for(let i=0;i<30;i++){
-     const a=tau*i/30,b=a+tau/30
-     face([ringAt(8.59,a,3.22),ringAt(8.59,b,3.22),ringAt(8.59,b,3.31),ringAt(8.59,a,3.31)],i%3?'#955c98':'#ffcaed')
-     if(i%2)face([ringAt(8.2,a,3.19),ringAt(8.2,b,3.19),ringAt(7.71,b,3.19),ringAt(7.71,a,3.19)],'#ffce85')
+     const a0=tau*i/30,b0=a0+tau/30
+     face([ringAt(8.62,a0,3.21),ringAt(8.62,b0,3.21),ringAt(8.62,b0,3.34),ringAt(8.62,a0,3.34)],i%3?'#8b5598':'#ffd6f2')
+     if(i%2)face([ringAt(8.25,a0,3.18),ringAt(8.25,b0,3.18),ringAt(7.65,b0,3.18),ringAt(7.65,a0,3.18)],['#ffb85c','#ffe6a4','#ffd278','#ffb85c'])
+   }
+   // 10 radial glowing warm amber soffit light strips pointing into the central oculus
+   for(let i=0;i<10;i++){
+     const a0=tau*i/10,da=.075
+     face([ringAt(7.45,a0-da,3.17),ringAt(7.45,a0+da,3.17),ringAt(3.15,a0+da*1.3,3.15),ringAt(3.15,a0-da*1.3,3.15)],['#ff9838','#ff9838','#fff1b8','#fff1b8'])
+   }
+   for(let i=0;i<18;i++){
+     const a0=tau*i/18,b0=a0+tau/18
+     face([ringAt(2.85,a0,3.13),ringAt(2.85,b0,3.13),ringAt(1.75,b0,3.11),ringAt(1.75,a0,3.11)],['#ff943a','#ff943a','#fff2c4','#fff2c4'])
    }
  }
- // A finned crew. The lead wears a headset, the floorkeeper has a coral crest.
+
+ // 3) EXPRESSIVE SCULPTED ALIEN HEAD HELPER (lavender driver, mint tech, apricot dispatcher)
  function head(f,x,h,v,r,c,dir,kind){
-   const {oval,disc,rod}=f
-   oval(x,h,v,r,r*.85,r*.88,c,9)
+   const {oval,disc,rod,front}=f
+   oval(x,h,v,r,r*.86,r*.90,c,10)
+   const tipCol=kind===1?'#ff4f73':kind===2?hot:'#f28eff'
    for(let i=0;i<(kind===2?5:3);i++){
-     const a=.04+i*.4,dx=dir*r*cos(a),dy=r*sin(a)
-     const A=[x-dx*.48,h+dy*.56,v],B=[x-1.48*dx,h+dy*1.31,v],C=[x-1.99*dx,h+dy*1.56-.065,v]
-     rod(A,B,r*.34,c,5,r*.24);rod(B,C,r*.24,kind===1?'#ff5d70':kind===2?hot:c,5,.005)
+     const ang=.02+i*(kind===2?.34:.42),dx=dir*r*cos(ang),dy=r*sin(ang)
+     const A=[x-dx*.46,h+dy*.54,v],B=[x-1.52*dx,h+dy*1.36,v],C=[x-2.08*dx,h+dy*1.64-.06,v]
+     rod(A,B,r*.35,c,6,r*.24);rod(B,C,r*.24,tipCol,6,.012)
    }
+   // Glossy dark oval eyes with twin crisp catchlights
    for(const s of [-1,1]){
-     const u=x+r*(s*.4+dir*.24),d=v+r*(s===dir?.73:.897)
-     oval(u,h+.02,d,.215*r,.32*r,.102*r,dark,6)
-     disc(u-.013,h+.037,d+.102*r,.062*r,COOL,5)
+     const u=x+r*(s*.39+dir*.23),d=v+r*(s===dir?.74:.90)
+     oval(u,h+.025,d,.225*r,.33*r,.108*r,dark,7)
+     disc(u-.014,h+.045,d+.106*r,.072*r,COOL,6)
+     disc(u+.018,h-.015,d+.106*r,.036*r,'#9cf8ff',5)
    }
+   // Cheerful friendly smile
+   const mu=x+dir*r*.16,mv=v+r*.88
+   front([[mu-r*.22,h-r*.26],[mu+r*.22,h-r*.26],[mu+r*.12,h-r*.38],[mu-r*.12,h-r*.38]],mv,kind===0?'#6e286b':'#422040')
+   front([[mu-r*.16,h-r*.27],[mu+r*.16,h-r*.27],[mu+r*.10,h-r*.31],[mu-r*.10,h-r*.31]],mv+.006,milk)
+   // Driver headset with glowing gold earcup and curved boom mic
    if(kind===0){
-     disc(x-dir*r*.8,h-.022,v+.14,.089,iron);disc(x-dir*r*.8,h-.022,v+.15,.056,gold)
-     rod([x-dir*r*.8,h-.022,v+.153],[x,h-.11,v+.26],.014,dark,5)
+     rod([x-dir*r*.82,h-.02,v+.08],[x-dir*r*.82,h+.52*r,v],.028,iron,5)
+     disc(x-dir*r*.84,h-.02,v+.14,.096,iron,10);disc(x-dir*r*.84,h-.02,v+.152,.062,gold,8)
+     rod([x-dir*r*.84,h-.02,v+.155],[x+dir*r*.05,h-.16,v+.28],.016,dark,5)
+     disc(x+dir*r*.06,h-.16,v+.285,.028,gold,6)
    }
  }
- // The dispatched tug and two individually latched trailers fit the original 1.8 x 5.6 m bay.
+
+ // 4) LEFT TUGGER TRAIN, COLORFUL FREIGHT CARTS & CHEERFUL ALIEN DRIVER
+ //    Tucked cleanly inside dedicated charging bay x in [-47.4, -45.6], z in [30.6, 36.2] (100% clear of tugger lane!)
  {
-   const x=-46.23,z=32.99
-   const {box,panel,oct,rod,disc,cyl,front,pool}=local(x,z)
-   pool(0,.13,0,.71,1.09,'#0d0d25','#36394c')
+   const x=-46.12,z=33.10
+   const {box,panel,oct,rod,disc,cyl,front,pool,rect,gem}=local(x,z)
+   pool(0,.13,0,.74,1.12,'#0d0d25','#36394c')
    const wheels=(h,v,r)=>{for(const s of [-1,1]){
-     rod([s*.345,h,v],[s*.54,h,v],r,dark,10)
-     rod([s*.54,h,v],[s*.553,h,v],r*.65,STEEL,8)
-     rod([s*.553,h,v],[s*.566,h,v],r*.38,iron,8)
+     rod([s*.34,h,v],[s*.545,h,v],r,dark,10)
+     rod([s*.545,h,v],[s*.56,h,v],r*.66,STEEL,8)
+     rod([s*.56,h,v],[s*.572,h,v],r*.38,cobalt,8)
    }}
-   for(const v of [-.57,.52])wheels(.34,v,.217)
-   box(0,.44,0,.94,.23,1.61,iron)
-   panel(oct(0,.737,1.04,.55,.11),.88,.65,'#ff4927',.09)
-   panel(oct(0,.445,1.14,.228,.041),.966,.22,iron,.06)
+   for(const v of [-.57,.52])wheels(.34,v,.22)
+   box(0,.44,0,.96,.24,1.62,iron)
+   // Sculpted beveled vermilion nose cowl & apron
+   panel(oct(0,.74,1.06,.56,.11),.89,.66,'#ff4a26',.10)
+   rect(0,.76,.895,.36,.16,cobalt)
+   rect(0,.76,.90,.22,.10,gold)
+   // Chunky hazard-striped front bumper
+   panel(oct(0,.445,1.16,.235,.042),.97,.22,iron,.06)
    for(let i=0;i<4;i++){
-     const u=-.5+i*.255
-     front([[u,.36],[u+.14,.36],[u+.248,.53],[u+.108,.53]],.97,gold)
+     const u=-.51+i*.255
+     front([[u,.36],[u+.14,.36],[u+.25,.53],[u+.11,.53]],.976,gold)
    }
+   // Bright inset warm rectangular headlamps + side fenders + canopy posts
    for(const s of [-1,1]){
-     panel(oct(.315*s,.762,.32,.235,.046),.92,.058,dark)
-     front(oct(.315*s,.762,.257,.176,.039),.924,milk)
-     box(.478*s,.7,-.43,.105,.34,.72,'#ff522d')
-     for(const v of [-.713,.428])rod([s*.43,.54,v],[s*.43,1.97,v],.028,STEEL,5)
+     panel(oct(.32*s,.765,.33,.24,.048),.925,.06,dark)
+     front(oct(.32*s,.765,.265,.18,.04),.930,milk)
+     front(oct(.32*s,.765,.16,.11,.025),.934,'#fff49e')
+     box(.485*s,.70,-.43,.11,.35,.74,'#ff522d')
+     box(.495*s,.52,0,.06,.06,1.45,gold)
+     for(const v of [-.71,.43]){
+       rod([s*.43,.54,v],[s*.43,1.97,v],.030,STEEL,6)
+       rod([s*.43,1.80,v],[s*.31,1.94,v],.020,gold,5)
+     }
    }
-   box(0,.79,-.34,.7,.154,.61,iron);box(0,1.065,-.666,.64,.63,.105,iron)
-   rod([0,.864,.38],[0,1.24,.15],.034,dark)
-   rod([-.27,1.24,.15],[.27,1.24,.15],.031,iron)
-   panel([[-.611,1.91],[.611,1.91],[.611,1.98],[.417,2.16],[-.417,2.16],[-.611,1.98]],.638,1.54,gold,.075)
-   cyl(0,2.175,-.14,.132,.076,dark);cyl(0,2.272,-.14,.115,.146,'#ff821d',8,.069)
-   disc(0,2.267,-.037,.053,milk,6)
+   // Driver seat, glowing cyan dash screen & faceted 10-segment steering wheel
+   box(0,.79,-.34,.72,.16,.62,iron);box(0,1.07,-.67,.66,.64,.11,iron)
+   rect(0,1.06,.24,.28,.16,aqua)
+   rod([0,.86,.38],[0,1.24,.15],.034,dark,6)
+   const sw=ring(10,t=>[.19*cos(t),1.24+.16*sin(t),.15-.06*sin(t)])
+   for(let i=0;i<10;i++)rod(sw[i],sw[(i+1)%10],.024,dark,5)
+   rod([-.18,1.24,.15],[.18,1.24,.15],.020,STEEL,5)
+   // Butter-yellow beveled roof canopy + glowing amber beacon
+   panel([[-.62,1.91],[.62,1.91],[.62,1.99],[.42,2.17],[-.42,2.17],[-.62,1.99]],.64,1.56,gold,.08)
+   cyl(0,2.18,-.14,.14,.08,dark,10);cyl(0,2.28,-.14,.12,.15,'#ff841d',8,.072)
+   gem(0,2.30,-.04,.065,milk,1.1)
+   // Two articulated freight wagons with colorful lidded totes, steel grab bars, mustard straps & toy/square decals
    for(let i=0;i<2;i++){
-     const v=-1.449-i*1.144
-     pool(0,.13,v,.59,.57,dark,'#37384b')
-     for(const q of [-.329,.329])wheels(.265,v+q,.14)
-     box(0,.423,v,.97,.145,1.015,'#6a4685')
-     box(0,.406,v+.58,.095,.086,.304,STEEL)
+     const v=-1.45-i*1.15
+     pool(0,.13,v,.60,.58,dark,'#37384b')
+     for(const q of [-.33,.33])wheels(.265,v+q,.142)
+     box(0,.425,v,.98,.15,1.02,'#6b458a')
+     box(0,.41,v+.58,.10,.09,.31,STEEL)
      for(let j=0;j<=i;j++){
-       const h=.704+.435*j,c=[['#1ac9b8'],['#eb357c','#ff774b']][i][j]
-       box(0,h,v,.833,.377,.936,c);box(0,h+.187,v,.86,.071,.973,shade(c,.24))
+       const h=.705+.435*j,c=[['#19cbb9'],['#eb357c','#ff774b']][i][j]
+       box(0,h,v,.84,.38,.94,c);box(0,h+.19,v,.87,.075,.98,shade(c,.24))
        for(const s of [-1,1]){
-         box(s*.446,h+.058,v,.055,.044,.41,STEEL)
-         box(s*.449,h,v+.28,.05,.411,.073,gold)
-         box(s*.425,h-.046,v-.291,.03,.198,.19,CREAM)
-         box(s*.444,h-.046,v-.291,.015,.139,.131,blue)
+         box(s*.45,h+.06,v,.055,.045,.42,STEEL)
+         box(s*.455,h,v+.28,.05,.415,.075,gold)
+         // Destination crate sticker: SPINE blue square + charming smiling green/pink toy icon
+         box(s*.43,h-.04,v-.26,.03,.21,.22,CREAM)
+         box(s*.45,h-.04,v-.26,.016,.145,.15,j===0&&i===0?'#4fe08c':blue)
+         box(s*.458,h-.02,v-.26,.01,.05,.09,j===0&&i===0?dark:COOL)
        }
      }
    }
-   // Cable runs to a socket on the rear wagon, along the buried charge rail.
-   rod([-.46,.62,-2.87],[-.95,.742,-2.96],.034,aqua)
+   // Charging cable tucked cleanly from rear wagon to west charging post
+   rod([-.46,.62,-2.87],[-1.05,.74,-2.96],.034,aqua,6)
+   // Cheerful Lavender Alien Driver (peopleB) in cobalt jacket, gold patch & saffron lap belt
    const f=local(x,z,0,'peopleB')
-   f.oval(.067,1.17,-.333,.289,.414,.214,blue)
-   f.rod([-.151,1.36,-.217],[.256,.984,-.132],.045,gold)
+   f.oval(.065,1.17,-.33,.295,.42,.22,blue,9)
+   f.disc(.20,1.24,-.11,.068,gold,8)
+   f.rod([-.15,1.37,-.21],[.26,.98,-.13],.048,gold,6)
    for(const s of [-1,1]){
-     f.rod([s*.188+.063,1.27,-.305],[s*.22,1.205,.073],.095,blue,6,.069)
-     f.oval(s*.22,1.24,.144,.085,.074,.086,'#c893ff',5)
+     f.rod([s*.19+.06,1.27,-.30],[s*.20,1.22,.08],.095,cobalt,6,.070)
+     f.oval(s*.19,1.24,.145,.085,.075,.086,'#cf9bff',6)
    }
-   head(f,.1,1.598,-.29,.265,'#c384ff',1,0)
+   head(f,.10,1.60,-.29,.27,'#c486ff',1,0)
  }
- // SweepVolt in the plant-room recess, with its brush facing the open apron.
+
+ // 5) RIGHT SERVICE BAY: SWEEPVOLT SV-42 FLOOR-SCRUBBER + MINT CREW TECHNICIAN
+ //    + CUTE COMPACT YELLOW/NAVY COMPANION SERVICE BOT + WALL CHARGE DOCK
  {
    const x=-36.95,z=24.03,a=-1.27
-   const {panel,rod,disc,rect,front,pool,tube,cyl,floor,box}=local(x,z,a,'shellB',.083)
-   const H=.008
-   floor([[-1.31,-.71],[1.02,-.71],[1.02,.69],[-1.31,.69]],H,'#474663')
-   for(const s of [-1,1])floor([[-1.31,s*.72],[1.05,s*.72],[1.05,s*.647],[-1.31,s*.647]],.011,gold)
-   pool(-.14,.014,0,1.16,.663,'#100d22','#474663')
+   const {panel,rod,disc,rect,front,pool,tube,cyl,floor,box,gem}=local(x,z,a,'shellB',.083)
+   floor([[-1.32,-.72],[1.04,-.72],[1.04,.70],[-1.32,.70]],.008,'#474663')
+   for(const s of [-1,1])floor([[-1.32,s*.73],[1.06,s*.73],[1.06,s*.65],[-1.32,s*.65]],.011,gold)
+   // Clean-swept gleaming arc on the floor right in front of the yellow brush deck
+   pool(.62,.012,0,.76,.56,'#7a87a8','#474663',14)
+   pool(-.14,.014,0,1.18,.67,'#100d22','#474663')
+   // Chunky rear wheels with alloy rims
    for(const s of [-1,1]){
-     rod([-.214,.226,s*.229],[-.214,.226,s*.405],.21,dark,10)
-     rod([-.214,.226,s*.406],[-.214,.226,s*.421],.145,'#848591',10)
-     rod([-.214,.226,s*.42],[-.214,.226,s*.445],.103,iron,8)
+     rod([-.214,.226,s*.229],[-.214,.226,s*.408],.215,dark,10)
+     rod([-.214,.226,s*.408],[-.214,.226,s*.424],.148,'#8c92a4',10)
+     rod([-.214,.226,s*.424],[-.214,.226,s*.448],.096,gold,8)
    }
-   cyl(.537,.082,0,.465,.129,gold,16,.4);cyl(.537,.214,0,.42,.14,dark,14,.39)
-   cyl(.537,.292,0,.334,.037,STEEL,12)
-   panel([[-.421,.39],[.15,.294],[.75,.411],[.76,.62],[.62,.945],[.414,1.094],[-.23,1.167],[-.355,1.082]],.34,.68,'#646176',.105)
-   tube([[-.246,1.088,.351],[-.127,.66,.351],[.69,.51,.351]],.028,gold,5)
-   for(const s of [-1,1])tube([[-.25,1.06,s*.216],[-.47,1.24,s*.216],[-.65,1.24,s*.216]],.046,dark)
-   rod([-.64,1.24,-.25],[-.64,1.24,.25],.045,iron)
-   tube([[-.33,1,.31],[-.526,.82,.31],[-.63,.56,.31],[-.611,.35,.31],[-.428,.31,.31]],.052,dark,7)
-   for(let j=0;j<4;j++)disc(-.539-.022*j,.781-.062*j,.365,.038,GRAPH,6,.014)
-   // Nested SV badge, cut from silver and golden enamel.
+   // Revolving lemon-yellow bristle deck with 14 angled bristle tufts & steel splash hood
+   cyl(.54,.082,0,.47,.132,gold,16,.41)
+   for(let i=0;i<14;i++){
+     const ang=tau*i/14
+     rod([.54+.41*cos(ang),.14,.41*sin(ang)],[.54+.48*cos(ang+.08),.02,.48*sin(ang+.08)],.036,i%2?'#ffe44d':'#e6a818',5)
+   }
+   cyl(.54,.215,0,.425,.142,'#262c44',14,.395)
+   cyl(.54,.295,0,.34,.04,STEEL,12)
+   // Deep navy-graphite beveled humpback shell with bold yellow wraparound trim
+   panel([[-.425,.39],[.15,.294],[.755,.411],[.765,.625],[.625,.95],[.415,1.10],[-.235,1.175],[-.36,1.085]],.345,.69,'#3a4160',.105)
+   tube([[-.25,1.09,.355],[-.13,.66,.355],[.70,.51,.355]],.032,gold,6)
+   // Dual push handles, yellow grip sleeves & cyan battery charge bar
+   for(const s of [-1,1])tube([[-.25,1.06,s*.22],[-.47,1.24,s*.22],[-.65,1.24,s*.22]],.046,dark,6)
+   rod([-.64,1.24,-.25],[-.64,1.24,.25],.046,iron,8)
+   rod([-.64,1.24,-.21],[-.64,1.24,-.06],.052,gold,6)
+   rod([-.64,1.24,.06],[-.64,1.24,.21],.052,gold,6)
+   rect(-.45,1.21,.22,.16,.055,aqua)
+   // Ribbed black vacuum hose with collar rings
+   tube([[-.33,1.0,.31],[-.53,.82,.31],[-.63,.56,.31],[-.61,.35,.31],[-.43,.31,.31]],.054,dark,7)
+   for(let j=0;j<5;j++)disc(-.52-.022*j,.80-.064*j,.368,.040,'#636c82',6,.016)
+   // Nested silver & golden enamel SV badge
    const sv=[[.253,.989],[.026,.989],[-.026,.951],[-.034,.857],[.128,.826],[.105,.796],[-.05,.796],[-.078,.739],[.17,.739],[.214,.781],[.22,.864],[.05,.899],[.067,.93],[.225,.93]]
-   for(const [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])front([sv[i],sv[j],sv[13-j],sv[13-i]],.358,COOL)
-   front([[.244,.94],[.313,.94],[.348,.811],[.289,.74]],.36,gold)
-   front([[.289,.74],[.377,.74],[.558,.94],[.471,.94]],.36,gold)
-   rect(.678,.579,.354,.14,.062,'#fff37b')
-   box(-.505,.091,0,.13,.15,.8,gold)
+   for(const [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])front([sv[i],sv[j],sv[13-j],sv[13-i]],.362,COOL)
+   front([[.244,.94],[.313,.94],[.348,.811],[.289,.74]],.365,gold)
+   front([[.289,.74],[.377,.74],[.558,.94],[.471,.94]],.365,gold)
+   // Glowing amber nose headlight & wheel chock
+   rect(.68,.58,.358,.15,.07,'#fff37b')
+   box(-.505,.091,0,.135,.155,.80,gold)
+   // Grounded yellow/navy charging pedestal with lightning badge & coiled aqua lead beside SweepVolt
+   box(-.55,.06,-.92,.40,.12,.34,'#242942')
+   box(-.55,.64,-.92,.16,1.18,.16,iron)
+   box(-.55,1.22,-.92,.36,.46,.18,'#2b3352')
+   rect(-.55,1.22,-.82,.22,.28,gold)
+   front([[-.52,1.32],[-.61,1.21],[-.54,1.21],[-.58,1.11],[-.48,1.23],[-.55,1.23]],-.81,dark)
+   tube([[-.55,.99,-.88],[-.68,.78,-.82],[-.50,.66,-.76],[-.64,.52,-.70],[-.48,.48,-.45]],.026,aqua,6)
+   // Mint-Green Crew Technician with coral-tipped head fins, plum overalls & orange safety yoke (peopleB)
    const f=local(x,z,a,'peopleB',.083)
    for(const s of [-1,1]){
      const u=-.965+s*.155
-     f.oval(u,.138,s*.172,.221,.139,.122,dark)
-     f.rod([u-.046,.212,s*.172],[-.992,.934,s*.145],.127,'#9a4477',6,.154)
-     f.cyl(u-.034,.366,s*.172,.146,.094,'#e7749e')
+     f.oval(u,.14,s*.172,.225,.142,.125,dark,8)
+     f.box(u,.04,s*.172,.38,.045,.20,gold)
+     f.rod([u-.046,.215,s*.172],[-.992,.936,s*.145],.130,'#9a4477',7,.156)
+     f.cyl(u-.034,.37,s*.172,.148,.098,'#ee7aa4',8)
    }
-   f.rod([-.999,.797,0],[-.762,1.401,0],.249,'#96376f',8,.226)
-   f.rod([-.822,1.252,0],[-.772,1.392,0],.245,hot,7)
+   f.rod([-.999,.80,0],[-.762,1.405,0],.252,'#96376f',9,.228)
+   f.rod([-.822,1.255,0],[-.772,1.396,0],.248,hot,8)
+   f.disc(-.77,1.28,.24,.062,gold,7)
    for(const s of [-1,1]){
-     f.rod([-.82,1.327,s*.172],[-.659,1.222,s*.23],.102,blue,6,.079)
-     f.oval(-.624,1.259,s*.23,.089,.072,.074,'#80ffd6')
+     f.rod([-.82,1.33,s*.172],[-.659,1.225,s*.23],.104,cobalt,6,.080)
+     f.oval(-.624,1.26,s*.23,.090,.074,.076,'#80ffd6',6)
    }
-   head(f,-.653,1.61,.017,.281,'#66e7c7',1,1)
+   head(f,-.653,1.615,.017,.284,'#66e7c7',1,1)
+ }
+ // Cute compact yellow/navy companion floor-care/tool-caddy service bot parked cleanly in the right bay apron
+ {
+   const {panel,oct,cyl,rod,disc,rect,pool,gem}=local(-34.15,23.25,-.58,'shellB',.083)
+   pool(0,.01,0,.58,.48,'#100d22','#474663',10)
+   // Stubby wheel pods & navy lower chassis skirt
+   for(const s of [-1,1]){
+     rod([s*.28,.12,-.04],[s*.38,.12,-.04],.115,dark,8)
+     rod([s*.38,.12,-.04],[s*.395,.12,-.04],.065,gold,6)
+   }
+   cyl(0,.10,.14,.28,.09,gold,12,.25)
+   panel(oct(0,.28,.66,.26,.08),.28,.56,'#24325e',.08)
+   // Cheerful rounded yellow dome body + dark visor screen with two glowing cyan LED eyes & smile
+   panel(oct(0,.56,.62,.36,.12),.26,.50,gold,.10)
+   panel(oct(0,.57,.44,.22,.06),.28,.05,dark,.05)
+   for(const s of [-1,1])disc(s*.11,.60,.286,.048,aqua,8)
+   rect(0,.51,.286,.14,.024,'#7effdf')
+   // Top blinking beacon antenna + tidy rear tool pocket with a mini cyan spray bottle
+   rod([0,.74,-.04],[0,.92,-.04],.018,STEEL,5)
+   gem(0,.95,-.04,.045,'#ff7f38')
+   cyl(-.12,.79,-.16,.05,.14,'#39c6cb',6)
+   cyl(.11,.80,-.16,.04,.16,hot,6)
  }
 
- // Transfer wall at the bend. Its security mirror and mascot face approaching traffic.
+ // 6) TRANSFER WALL, FRIENDLY MURAL EMBLEM & WARMED CREW LOUNGE DOORWAY BACKDROP
  function emblem(f,u,h,v,r){
-   const {disc,front}=f
-   disc(u,h,v,r,gold,16)
-   disc(u,h,v+.006,r*.813,dark,16)
+   const {disc,front,rod}=f
+   disc(u,h,v,r,milk,16)
+   disc(u,h,v+.006,r*.81,dark,16)
    for(const s of [-1,1]){
-     disc(u+s*r*.306,h+r*.244,v+.011,.122*r,milk,7,.19*r)
-     disc(u+s*r*.306,h+r*.241,v+.014,.058*r,dark,5,.121*r)
+     disc(u+s*r*.30,h+r*.24,v+.012,.13*r,milk,8,.195*r)
+     disc(u+s*r*.30,h+r*.23,v+.016,.06*r,dark,6,.12*r)
    }
-   front([[u-.52*r,h],[u+.52*r,h],[u+.32*r,h-.4*r],[u,h-.49*r],[u-.32*r,h-.4*r]],v+.018,gold)
+   front([[u-.52*r,h],[u+.52*r,h],[u+.34*r,h-.41*r],[u,h-.50*r],[u-.34*r,h-.41*r]],v+.018,milk)
+   // 10 crisp gear teeth + 5 bright golden sunburst spark rays above the mascot
    for(let i=0;i<10;i++){
      const t=i*tau/10,p=(a,s)=>[u+r*s*cos(a),h+r*s*sin(a)]
-     front([p(t,.949),p(t+.25,.949),p(t+.25,1.124),p(t,1.124)],v,gold)
+     front([p(t,.94),p(t+.26,.94),p(t+.26,1.14),p(t,1.14)],v,milk)
    }
-   front([[u-1.55*r,h-.977*r],[u-.64*r,h-.869*r],[u+.555*r,h-1.144*r],[u+1.251*r,h-.851*r],[u+.522*r,h-1.41*r]],v+.027,['#aaffff',aqua,'#49c0ff',aqua,'#368ad4'])
+   for(let i=0;i<5;i++){
+     const a=.55+i*.50
+     rod([u+r*1.26*cos(a),h+r*1.26*sin(a),v+.01],[u+r*1.52*cos(a),h+r*1.52*sin(a),v+.01],r*.045,gold,4)
+   }
+   // Luminous layered turquoise wave curl beneath the gear mascot
+   front([[u-1.56*r,h-.98*r],[u-.62*r,h-.84*r],[u+.56*r,h-1.12*r],[u+1.26*r,h-.82*r],[u+.52*r,h-1.42*r]],v+.027,['#c2ffff',aqua,'#49c4ff',aqua,'#2c86db'])
  }
  {
    const f=local(-43.5,39.59)
-   const {rect,disc,front,panel,oct}=f
+   const {rect,disc,front,panel,oct,cyl,leaf,gem}=f
    for(let i=0;i<6;i++){
-     const u=-3.75+i*1.5,c=i%2?'#373e81':'#313871'
-     rect(u,1.971,.011,1.486,3.51,[dark,iron,c,'#232557'])
-     if(i%2)front([[u-.39,3.526],[u+.394,3.526],[u+1.053,.976],[u-1,.976]],.017,['#96536a','#744567',iron,c])
-     rect(u,3.59,.052,.79,.078,WARM)
-     rect(u,.47,.048,1.5,.159,gold)
+     const u=-3.75+i*1.5,c=i%2?'#323c84':'#2b3472'
+     rect(u,1.97,.011,1.49,3.52,[dark,iron,c,'#202458'])
+     if(i%2)front([[u-.40,3.54],[u+.40,3.54],[u+1.06,.96],[u-1.02,.96]],.018,['#b36368','#874d68',iron,c])
+     rect(u,3.60,.054,.84,.084,'#ffd684')
+     rect(u,.47,.050,1.50,.16,gold)
    }
-   emblem(f,-1.1,1.897,.082,.893)
+   // Friendly gear-and-wave mural emblem + 3 bold yellow directional chevrons
+   emblem(f,-1.10,1.90,.084,.90)
    for(let i=0;i<3;i++){
-     const u=.321+i*.573
-     for(const s of [-1,1])front([[u,1.743],[u-.422,1.743+s*.58],[u-.063,1.743+s*.58],[u+.374,1.743]],.075,gold)
+     const u=.32+i*.57
+     for(const s of [-1,1])front([[u,1.74],[u-.42,1.74+s*.58],[u-.06,1.74+s*.58],[u+.37,1.74]],.078,gold)
    }
-   panel(oct(3.345,1.298,1.478,2.484,.122),.061,.054,blue,.096)
-   rect(3.845,1.266,.081,.112,.335,gold)
-   for(let i=0;i<4;i++)rect(3.32,2.89+i*.115,.064,1.065,.079,dark)
-   for(const [r,v,c] of [[.841,.051,hot],[.751,.06,dark],[.681,.077,'#6f8cce']])disc(-3.464,2.662,v,r,c,16)
-   front([[-4.03,2.421],[-3.485,2.715],[-3.001,2.314],[-3.42,2.053]],.086,['#5c51a0',milk,'#c15269',dark])
-   rect(-3.415,2.759,.097,.894,.061,COOL)
+   // Warmed Crew Lounge / Service doorway with glowing amber transom & flanking potted glowing greenery
+   rect(3.345,1.34,.025,1.72,2.68,'#ffcf7c')
+   panel(oct(3.345,1.30,1.48,2.48,.12),.064,.055,cobalt,.096)
+   rect(3.345,2.62,.072,1.40,.14,'#ffe7a8')
+   rect(3.345,1.58,.075,.34,.36,gold)
+   rect(3.85,1.27,.085,.11,.34,gold)
+   for(let i=0;i<4;i++)rect(3.32,2.92+i*.115,.066,1.08,.078,dark)
+   // Potted glowing alien foliage tucked flush on both sides of doorway (v <= .22, zero lane intrusion!)
+   for(const pu of [2.28,4.34]){
+     cyl(pu,.25,.16,.20,.46,'#854b44',8)
+     for(let i=0;i<5;i++){
+       const ang=-.6+i*.32
+       leaf([pu,.47,.16],[pu+.20*sin(ang),.82+.08*(i%2),.18+.05*cos(ang)],[pu+.34*sin(ang),1.10+.10*(i%2),.20],.11,'#1e766e','#49d494','#ffbe7a')
+     }
+     gem(pu,.95,.20,.052,'#ffe07a')
+   }
+   // Chunky orange-framed convex safety mirror reflecting the curved tunnel
+   for(const [r,v,c] of [[.85,.052,hot],[.76,.062,dark],[.69,.078,'#6c8fd4']])disc(-3.46,2.66,v,r,c,16)
+   front([[-4.03,2.42],[-3.48,2.72],[-3.00,2.31],[-3.42,2.05]],.087,['#5c51a0',milk,'#d1576c',dark])
+   rect(-3.41,2.76,.098,.90,.064,COOL)
  }
- // Warm transfer bench and charging cupboard in the service recess.
+
+ // 7) RIGHT FAR SERVICE BAY: warm coral-lit freight shutter, latched totes, sink & mop rack
  {
    const {box,rect,front,rod,panel,oct,tube}=local(-28.68,24.15,-PI/2)
    for(const s of [-1,1]){
      const u=1.53*s
-     rect(u,1.73,.004,3.046,3.33,[iron,dark,'#a76355','#ff9852'])
-     panel(oct(u,2.946,2.972,.783,.037),.755,.715,'#514666',.075)
+     rect(u,1.73,.004,3.05,3.34,[iron,dark,'#bd6f55','#ffa45c'])
+     panel(oct(u,2.95,2.98,.79,.037),.76,.72,'#514666',.075)
      for(let i=0;i<7;i++){
-       const a=u-1.428+.391*i
-       front([[a,2.69],[a+.231,2.69],[a+.493,3.201],[a+.262,3.201]],.769,gold)
+       const a0=u-1.43+.39*i
+       front([[a0,2.69],[a0+.23,2.69],[a0+.49,3.20],[a0+.26,3.20]],.772,gold)
      }
-     rect(u,2.465,.707,1.464,.095,milk)
+     rect(u,2.465,.71,1.52,.10,milk)
    }
-   for(const u of [-3,0,3])box(u,1.612,.35,.125,3.21,.811,iron)
+   for(const u of [-3,0,3])box(u,1.61,.35,.13,3.22,.82,iron)
    for(let i=0;i<3;i++){
-     const h=.312+i*.689
-     box(-1.55,h,.416,2.34,.092,.72,iron)
+     const h=.312+i*.69
+     box(-1.55,h,.42,2.36,.092,.72,iron)
      for(const u of [-2.09,-.96]){
-       box(u,h+.307,.435,.893,.484,.613,i%2?'#ea4872':'#e85644')
-       box(u,h+.552,.439,.945,.107,.653,gold)
-       rect(u,h+.365,.754,.31,.082,dark)
+       box(u,h+.31,.435,.90,.485,.615,i%2?'#ef4a7a':'#f05d48')
+       box(u,h+.555,.44,.95,.108,.655,gold)
+       rect(u,h+.365,.756,.32,.084,dark)
+       rect(u,h+.365,.762,.20,.042,CREAM)
      }
    }
-   box(1.21,.885,.411,1.64,.31,.702,STEEL)
-   tube([[.94,1.042,.389],[.94,1.645,.389],[1.097,1.808,.389],[1.413,1.808,.389],[1.561,1.646,.389],[1.561,1.385,.389]],.035,STEEL)
-   rod([1.561,1.49,.389],[1.561,1.383,.389],.058,gold)
-   for(const u of [.51,1.92])box(u,.466,.61,.072,.842,.084,iron)
-   for(const u of [2.28,2.631]){
-     rod([u,.45,.418],[u,2.17,.418],.034,gold)
-     rod([u,.198,.418],[u,.541,.418],.153,milk,7,.069)
+   box(1.21,.885,.41,1.66,.31,.71,STEEL)
+   tube([[.94,1.04,.39],[.94,1.65,.39],[1.10,1.81,.39],[1.41,1.81,.39],[1.56,1.65,.39],[1.56,1.39,.39]],.036,STEEL)
+   rod([1.56,1.49,.39],[1.56,1.38,.39],.06,gold,6)
+   for(const u of [.51,1.92])box(u,.466,.61,.074,.845,.086,iron)
+   for(const u of [2.28,2.63]){
+     rod([u,.45,.42],[u,2.18,.42],.034,gold,6)
+     rod([u,.20,.42],[u,.54,.42],.155,milk,7,.07)
    }
  }
- // Crew desk and bench, retaining the plan's terminal, sign and planting.
+
+ // 8) CREW DESK, APRICOT DISPATCHER, GLOWING GREENERY PLANTERS, MASCOT BENCH & ROUTE MURAL
  {
    const f=local(-38.4,35.39)
-   const {panel,oct,rect,disc,box,cyl}=f
-   panel(oct(0,.568,2.387,.951,.102),.143,.174,'#49467a',.088)
-   emblem(f,-.15,.583,.155,.32)
-   rect(0,1.033,.167,2.38,.075,'#ffbd77')
-   for(const u of [-1.068,1.068])rect(u,.56,.167,.046,.689,hot)
-   for(const u of [.634,.861,1.084]){
-     box(u,1.265,-.135,.189,.29,.151,CREAM)
-     rect(u,1.327,-.048,.117,.033,hot)
-     disc(u,1.216,-.045,.027,iron,6)
+   const {panel,oct,rect,disc,box,cyl,gem}=f
+   panel(oct(0,.57,2.40,.96,.10),.145,.176,'#444682',.09)
+   emblem(f,-.15,.585,.158,.325)
+   rect(0,1.035,.17,2.40,.08,'#ffc47c')
+   for(const u of [-1.07,1.07])rect(u,.56,.17,.048,.70,hot)
+   // Glowing cyan crew terminal screen on left of counter
+   box(-.92,1.27,-.18,.38,.30,.08,iron)
+   rect(-.92,1.27,-.135,.32,.22,'#5efff6')
+   // Shift card racks, lidded crew drink & tiny matching toy tugger on counter
+   for(const u of [.63,.86,1.08]){
+     box(u,1.265,-.135,.19,.29,.15,CREAM)
+     rect(u,1.33,-.048,.12,.035,hot)
+     disc(u,1.22,-.045,.028,iron,6)
    }
-   cyl(-.312,1.224,-.109,.075,.209,'#ed557c');cyl(-.312,1.346,-.109,.087,.049,CREAM)
-   box(-.824,1.214,-.131,.278,.131,.189,hot)
-   box(-.824,1.323,-.131,.269,.059,.18,gold)
-   for(const u of [-.909,-.735])disc(u,1.177,-.021,.049,dark,7)
+   cyl(-.28,1.22,-.11,.075,.21,'#ed557c',8);cyl(-.28,1.35,-.11,.088,.05,CREAM,8)
+   box(-.58,1.20,-.08,.26,.12,.18,hot);box(-.58,1.30,-.08,.25,.055,.17,gold)
+   for(const u of [-.66,-.50])disc(u,1.16,.02,.045,dark,7)
+   // Exuberant Apricot Alien Dispatcher waving a glowing golden paddle (peopleB)
    const d=local(-38.4,35.39,0,'peopleB')
-   d.oval(.573,1.34,-.726,.297,.413,.228,blue)
-   d.rod([.72,1.33,-.71],[1.068,1.575,-.482],.092,blue,7,.061)
-   d.rod([1.068,1.522,-.482],[1.151,1.94,-.473],.024,hot)
-   d.oval(1.14,1.86,-.482,.118,.164,.07,gold)
-   d.disc(1.14,1.87,-.397,.083,milk,8,.121)
-   head(d,.542,1.689,-.726,.251,'#ffb060',-1,2)
+   d.oval(.57,1.34,-.72,.30,.42,.23,cobalt,9)
+   d.rod([.72,1.33,-.71],[1.07,1.58,-.48],.092,cobalt,7,.062)
+   d.rod([1.07,1.52,-.48],[1.15,1.95,-.47],.026,hot,6)
+   d.oval(1.14,1.87,-.48,.128,.175,.074,gold,8)
+   d.disc(1.14,1.88,-.392,.092,milk,8,.132)
+   head(d,.54,1.69,-.72,.256,'#ffb060',-1,2)
  }
+ // Plush coral Crew Lounge bench with discarded smiling yellow mascot head + headphones
  {
-   const f=local(-33.676,32.76,-.69)
-   f.oval(0,.948,0,.38,.377,.344,gold)
-   emblem(f,0,.977,.316,.293)
-   for(const s of [-1,1])f.oval(s*.343,.878,.059,.117,.142,.142,iron)
- }
- for(const z of [30.3,38.1]){
-   const {rod,box}=local(-33.4,z)
-   box(0,.524,.905,4.2,.074,.068,hot)
-   for(let i=0;i<9;i++){
-     const u=-1.71+.427*i,h=1.538+.616*(1+sin(i*6.889+z)),v=.532+.116*sin(i)
-     const c=['#49a97a','#57df96','#258691'][i%3]
-     rod([u,.523,v],[u,h*.733,v],.044,c,5,.311)
-     rod([u,h*.733,v],[u+.068,h,v],.311,c,5,.077)
-     rod([u+.068,h,v],[u+.083,h+.166,v],.077,'#ffb684',5,.006)
+   const f=local(-33.68,32.76,-.69)
+   f.panel(f.oct(0,.50,2.24,.22,.05),.30,.64,'#e86f8c',.08)
+   f.oval(0,.95,0,.39,.385,.35,gold,10)
+   emblem(f,0,.98,.32,.295)
+   for(const s of [-1,1]){
+     f.oval(s*.35,.88,.06,.12,.148,.148,iron,7)
+     f.disc(s*.39,.88,.14,.065,gold,6)
    }
  }
- // Adjacent surfaces meet below the existing four-millimetre road paint.
+ // Warm Crew Lounge route & shape mural board tucked cleanly behind the bench & planters
+ {
+   const {panel,oct,rect,disc,front,rod}=local(-31.6,34.9,-.78)
+   panel(oct(0,1.96,2.45,1.52,.08),.12,.10,'#5d4b7a',.07)
+   rect(0,1.96,.128,2.24,1.32,'#f7f1e2')
+   rect(0,2.67,.14,1.65,.09,'#ffe08e')
+   // Connecting grey route lines + 6 colorful sector geometric chips (triangle, square, circle, diamond, star)
+   rod([-.72,2.22,.135],[.74,2.22,.135],.018,'#9ea8be',4)
+   rod([-.56,1.68,.135],[.62,1.68,.135],.018,'#9ea8be',4)
+   rod([0,2.22,.135],[0,1.68,.135],.018,'#9ea8be',4)
+   front([[-.88,2.04],[-.56,2.04],[-.72,2.38]],.142,red)
+   rect(0,2.22,.142,.28,.28,cobalt)
+   disc(.74,2.22,.142,.15,gold,10)
+   front([[-.70,1.68],[-.56,1.84],[-.42,1.68],[-.56,1.52]],.142,'#46cf74')
+   disc(0,1.68,.142,.14,'#a366eb',8)
+   front([[.46,1.54],[.78,1.54],[.62,1.86]],.142,'#ff6699')
+ }
+ // Sculpted glowing alien greenery in both Crew Lounge planters (folded jade leaves + luminous peach tips!)
+ for(const z of [30.3,38.1]){
+   const {rod,box,leaf,gem}=local(-33.4,z)
+   box(0,.52,.905,4.22,.08,.075,hot)
+   box(0,.58,.915,4.10,.03,.04,'#ffd888')
+   for(let i=0;i<9;i++){
+     const u=-1.72+.43*i,h=1.48+.66*(1+sin(i*6.89+z)),v=.52+.12*sin(i)
+     const c0=['#1d6e68','#278b6e','#195b70'][i%3],c1=['#46c486','#62e59a','#30a8ab'][i%3]
+     // Faceted folded jade crystal-tree crown with luminous warm-peach tips
+     rod([u,.52,v],[u,h*.72,v],.05,c0,5,.33)
+     rod([u,h*.72,v],[u+.06,h,v],.33,c1,5,.08)
+     rod([u+.06,h,v],[u+.08,h+.19,v],.08,'#ffbe86',5,.008)
+     // Side splayed folded blades & glowing peach/lemon fruit buds
+     for(const sd of [-1,1]){
+       leaf([u,.68,v],[u+sd*.24,h*.62,v+.12],[u+sd*.42,h*.82,v+.16],.14,c0,c1,'#ffd294')
+     }
+     if(i%2===0)gem(u+.08,h+.21,v,.06,'#ffe696',1.2)
+   }
+ }
+
+ // 9) JUNCTION FLOOR REFLECTIONS, BOLLARDS & CRISPLY GROUNDED SHADOWS
+ //    All flush/below the existing +4 mm road paint so lanes & markings stay 100% crisp.
  {
    const {pool,floor,cyl}=local(0,0)
-   const road='#393950',path='#b5bddc',slate='#54516d'
+   const road='#393950',path='#b8c0e0',slate='#54516d'
    const paving=(x0,x1,z0,z1,y,c)=>floor([[x0,-z0],[x1,-z0],[x1,-z1],[x0,-z1]],y,c)
    for(let i=0;i<10;i++){
-     const z=22+i*1.48,glow=i%3?'#4a435e':'#695165'
+     const z=22+i*1.48,glow=i%3?'#4a435e':'#705468'
      paving(-44.466,-41.724,z,z+1.48,.128,[road,glow,road,road])
-     paving(-41.29,-39.74,z,Math.min(36.2,z+1.463),.129,[path,light(path,.19),path,'#8b9bc9'])
+     paving(-41.29,-39.74,z,Math.min(36.2,z+1.463),.129,[path,light(path,.20),path,'#8999cb'])
      if(i%2)for(const u of [-43.852,-42.41])paving(u,u+.046,z+.14,z+1.31,.129,'#4a435a')
    }
    for(const [x,z,w,d] of [[-39.592,22,1.59,13.37],[-38,18.2,9.14,9.69],[-38,28.5,9.16,6.84],[-45.56,28,1.02,8.52]]){
@@ -1195,26 +1575,34 @@ function shiftChange(){
      paving(x,x+w,z,z+d,y,'#302e46')
      for(let i=0;i<w;i+=1.52)for(let j=0;j<d;j+=1.54){
        const k=sin(i+2*j)*.5+.5
-       paving(x+i,x+Math.min(w,i+1.501),z+j,z+Math.min(d,j+1.522),y+.001,[slate,mix(slate,'#806374',.51*k),mix(slate,'#676d8a',k),slate])
+       paving(x+i,x+Math.min(w,i+1.501),z+j,z+Math.min(d,j+1.522),y+.001,[slate,mix(slate,'#826476',.52*k),mix(slate,'#686f8e',k),slate])
      }
    }
-   for(const z of [26.7,33.7])for(const s of [-1,1]){
+   // Paired cobalt 3-toe alien bootprints along the pedestrian walkway
+   for(const z of [26.7,30.2,33.7])for(const s of [-1,1]){
      const x=-40.5+s*.26,v=-z-(s>0?.35:0)
-     floor(ring(9,t=>[x+.115*cos(t),v+.154*sin(t)]),.14,blue)
-     for(const j of [-1,0,1])floor(ring(6,t=>[x+.084*j+.037*cos(t),v-.203+.041*sin(t)]),.14,blue)
+     floor(ring(9,t=>[x+.115*cos(t),v+.154*sin(t)]),.14,cobalt)
+     for(const j of [-1,0,1])floor(ring(6,t=>[x+.084*j+.037*cos(t),v-.203+.041*sin(t)]),.14,cobalt)
    }
-   pool(-38.14,.093,-26.677,1.44,1.15,'#15c9cb',slate)
-   pool(-38.543,.096,-35.278,1.53,.843,'#db845e',slate)
+   // Radiant cyan hero-pump bounce pool, warm Crew Desk glow pool & right shutter amber bounce
+   pool(-38.05,.094,-26.68,1.85,1.42,'#1df4ec',slate,14)
+   pool(-38.12,.096,-26.68,.92,.72,'#88ffff','#1df4ec',12)
+   pool(-38.54,.096,-35.28,1.72,.96,'#e89262',slate,12)
+   pool(-30.10,.091,-24.60,1.65,1.55,'#d47f5a',slate,12)
+   // Foreground cobalt bollards with bolted flange collars, white reflective band, chamfered lemon caps & long cast shadows
    for(let i=0;i<5;i++){
      const z=24.2+i*2.4
-     cyl(-41.5,.304,-z,.144,.071,'#213e93')
-     cyl(-41.5,.405,-z,.093,.175,blue)
-     cyl(-41.5,1.273,-z,.098,.096,gold,8,.064)
-     floor([[-41.43,-z-.073],[-41.43,-z+.072],[-40.47,-z+.661],[-40.415,-z+.555]],.142,['#485788','#596190','#9daacf','#a1acd2'])
-     for(const s of [-1,1])cyl(-41.5+s*.098,.356,-z-.053,.019,.04,STEEL,5)
+     cyl(-41.5,.306,-z,.148,.076,'#1f3c96',8)
+     cyl(-41.5,.410,-z,.095,.18,cobalt,8)
+     cyl(-41.5,1.276,-z,.102,.10,gold,8,.066)
+     floor([[-41.43,-z-.075],[-41.43,-z+.075],[-40.42,-z+.68],[-40.36,-z+.56]],.142,['#465688','#586192','#9ca9cf','#a2add4'])
+     for(const s of [-1,1])cyl(-41.5+s*.10,.36,-z-.054,.020,.042,STEEL,5)
    }
+   // Flush drain grate slots along the tugger siding
    for(let i=0;i<5;i++)paving(-45.49,-44.816,31.79+i*.101,31.838+i*.101,.099,dark)
  }
+
+ // Flush merged vertex-color meshes: 1 opaque per group (shellB, lidB, peopleB) + 1 translucent glass each for shellB & lidB
  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
  for(const [group,{p,c}] of buckets){
    const geometry=new T.BufferGeometry()
@@ -1222,6 +1610,15 @@ function shiftChange(){
    geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
    const mesh=new T.Mesh(geometry,material)
    mesh.name='Spine Street · shift change'
+   grp(group).add(mesh)
+ }
+ const glassMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.36,depthWrite:false,side:T.DoubleSide})
+ for(const [group,{p,c}] of glassBuckets){
+   const geometry=new T.BufferGeometry()
+   geometry.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))
+   const mesh=new T.Mesh(geometry,glassMat)
+   mesh.name='Spine Street · glass'
    grp(group).add(mesh)
  }
  grp('shellB')
@@ -1324,6 +1721,8 @@ function night(){
  }
  for(const [kind,x,z,face,w] of PORTALS){const fr=F(x,z,face);fr.b(0,L0+.03,.75,w+.5,.02,.9,'#fff1c0',true)}
  for(const [cx,cz] of [[-31.2,35.3]])ctx.put('post',cx,Y0+L0+.09,cz,.9,.02,.9,'#ffe2a6',0,0,0,true)
+ ctx.put('post',-38.05,Y0+.10,26.68,1.35,.018,1.35,'#48fff6',0,0,0,true)
+ ctx.put('post',-38.54,Y0+.10,35.28,1.15,.018,1.15,'#ffcf86',0,0,0,true)
 }
 // The three ground layers in site() are 520 and 300 m boxes that run straight through the Underway at 2.2 to 4 m above its
 // floor, so every ceiling would read as soil. After the batches are built, split each layer around the Underway footprint.

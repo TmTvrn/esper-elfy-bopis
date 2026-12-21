@@ -379,11 +379,13 @@ function dockInterior(e){
  for(const [x,id,name,c] of lanes){
    slab([x-1.1,66.9,2.2,12.8],I1,'#195f43');slab([x-1.1,66.9,.1,12.8],I2,'#c3f343');slab([x+1,66.9,.1,12.8],I2,'#c3f343')
    slab([x-1.1,66.9,2.2,.4],I2,c)
-   for(let z=71.5;z<79;z+=3.2)arrow(x,I2+.01,z,Math.PI/2,'#c3f343',.55)
+   for(let z=68.6;z<79;z+=3.1)arrow(x,I2+.01,z,Math.PI/2,'#c3f343',.58)
    box(x,3.85,66.85,2.15,.55,.14,K.ink2)
    put('round',x+.9,3.85,66.77,.09,.09,.04,id==='C4'?K.green:K.amber,0,0,0,true)
    sign(`${id} · ${name}`,x-.14,3.85,66.77,1.78,.4,'#1f3a28',0,c)
  }
+ // Bolted steel panel seam strips across the slate dividers between green lanes (I1 sits 25 mm above TOP.B1).
+ for(const x of [-54.4,-51.4,-48.4])for(let z=68.0;z<79.5;z+=2.75)slab([x-.36,z,.72,.08],I1,'#3a4663',.02)
  receiving(e,G)
  // release aisle to BACK and the OPS lifts
  slab([-57,80,12.5,2],I1,'#35603a');slab([-57,80,12.5,.1],I2,K.lime);slab([-57,81.9,12.5,.1],I2,K.lime)
@@ -502,17 +504,17 @@ function dockInterior(e){
 // Dark lower rings give the small objects reflected violet from the floor, even at night.
 function receiving(e,G){
  const {sign,TOP:{I1}}=e
- const ink='#201833',navy='#25225a',plum='#7c3264',rose='#fa3974',gold='#ffaf19',sun='#ffe66c',orange='#ef6624',cream='#fff5cc',mint='#96ffdf',aqua='#1dcabb',ocean='#106084',steel='#939ddd',paper='#fff1da'
+ const ink='#201833',navy='#25225a',plum='#7c3264',rose='#fa3974',gold='#ffaf19',sun='#ffe66c',orange='#ef6624',cream='#fff5cc',mint='#96ffdf',aqua='#1dcabb',ocean='#106084',steel='#939ddd',paper='#fff1da',cobalt='#2464cc',sky='#6fd6ff',lime='#b8f542'
  const both=[-1,1],verts=[],colors=[],wash=[],tints=[],palette=new Map()
  function rgb(c){
    if(typeof c!=='string')return c
    if(!palette.has(c))palette.set(c,new T.Color(c).toArray())
    return palette.get(c)
  }
- const tone=(c,k)=>rgb(c).map(v=>v*k)
+ const tone=(c,k)=>rgb(c).map(v=>Math.min(1,v*k))
  const plus=(a,b,t=1)=>a.map((q,i)=>q+b[i]*t)
  const mix=(a,b,t)=>plus(a,plus(b,a,-1),t)
- const norm=a=>a.map(v=>v/Math.hypot(...a))
+ const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
  const cross=([i,j,k],[x,y,z])=>[j*z-k*y,k*x-i*z,i*y-j*x]
  function tri(a,b,c,A,B=A,C=A){
    verts.push(...a,...b,...c);colors.push(...rgb(A),...rgb(B),...rgb(C))
@@ -554,18 +556,34 @@ function receiving(e,G){
    cap(l,tone(c,.5));cap(h,c)
  }
  function pipe(path,r,c){for(let i=1;i<path.length;i++)bar(path[i-1],path[i],r,c)}
+ // Faceted chain of alternating flat/edge oval links along a->b for crane hoists.
+ function chain(a,b,n,r,c,hi=steel){
+   for(let i=0;i<n;i++){
+     const p=mix(a,b,i/n),q=mix(a,b,(i+1)/n),m=mix(p,q,.5),odd=i%2
+     block(m[0],m[1],m[2],odd?r*1.9:r*.95,Math.hypot(...plus(q,p,-1))*.92,odd?r*.95:r*1.9,odd?c:tone(c,.8),odd?hi:c,r*.28)
+   }
+ }
  function block(x,y,z,w,h,d,c,hi=tone(c,1.2),bevel=0){
    const X=w/2,Z=d/2,b=bevel
    const pts=b?[[-X+b,-Z],[X-b,-Z],[X,-Z+b],[X,Z-b],[X-b,Z],[-X+b,Z],[-X,Z-b],[-X,-Z+b]]:[[-X,-Z],[X,-Z],[X,Z],[-X,Z]]
    const p=pts.map(([u,v])=>[x+u,y-h/2,z+v]),q=p.map(v=>plus(v,[0,h,0]))
    join(p,q,c,hi);cap(p,tone(c,.4));cap(q,hi)
  }
+ // Winged diamond freight emblem facing east (+x) or south/north (dir on z).
  function badge(x,y,z,s){
    const gem=(dx,r,c)=>quad([x+dx,y+r*s,z],[x+dx,y,z+s*r],[x+dx,y-r*s,z],[x+dx,y,z-s*r],c,c,tone(c,.57),c)
-   gem(0,.95,ink);gem(.003,.81,gold);gem(.006,.69,navy);gem(.009,.52,mint)
+   gem(0,.95,ink);gem(.004,.81,gold);gem(.008,.69,navy);gem(.012,.52,mint)
    for(const side of both)for(let i=0;i<3;i++){
      const a=y+(.35-i*.32)*s
-     bar([x,a,z+side*s*(.68+.1*(1-i))],[x,a+s*.09,z+side*s*(2.05-.25*i)],s*.115,mint,.009)
+     bar([x+.004,a,z+side*s*(.68+.1*(1-i))],[x+.004,a+s*.09,z+side*s*(2.05-.25*i)],s*.115,mint,.009)
+   }
+ }
+ function badgeZ(x,y,z,s,dir=-1){
+   const gem=(dz,r,c)=>quad([x,y+r*s,z+dz],[x+s*r,y,z+dz],[x,y-r*s,z+dz],[x-s*r,y,z+dz],c,c,tone(c,.57),c)
+   gem(0,.95,ink);gem(dir*.004,.81,gold);gem(dir*.008,.69,navy);gem(dir*.012,.52,mint)
+   for(const side of both)for(let i=0;i<3;i++){
+     const a=y+(.35-i*.32)*s
+     bar([x+side*s*(.68+.1*(1-i)),a,z+dir*.005],[x+side*s*(2.05-.25*i),a+s*.09,z+dir*.005],s*.115,mint,.009)
    }
  }
  function overlay(pts,c,alpha){
@@ -577,6 +595,17 @@ function receiving(e,G){
    const p=ring(x,y,z,w,d,1,12)
    for(let i=0;i<p.length;i++)overlay([[x,y,z],p[i],p[(i+1)%p.length]],c,[a,0,0])
  }
+ function glowDisc(x,y,z,u,v,axis,c,a=.42){
+   const p=ring(x,y,z,u,v,axis,10)
+   for(let i=0;i<p.length;i++)overlay([[x,y,z],p[i],p[(i+1)%p.length]],c,[a,0,0])
+ }
+ function lightCone(x,y,z,r0,r1,h,c,a=.15){
+   const top=ring(x,y,z,r0,r0,1,8),bot=ring(x,y-h,z,r1,r1,1,8)
+   for(let i=0;i<8;i++){
+     const j=(i+1)%8
+     overlay([top[i],top[j],bot[j],bot[i]],c,[a,a,0,0])
+   }
+ }
  function flush(){
    for(const [p,c,fade] of [[verts,colors,false],[wash,tints,true]]){
      const g=new T.BufferGeometry()
@@ -587,8 +616,11 @@ function receiving(e,G){
    }
  }
 
- // Bridge crane parks outside the rectangular roof opening (east limit x -60.5).
- // Both tackle points and the light cans stay above the open berth lintels.
+ // ======================================================================================================
+ // 1. HERO OVERHEAD GANTRY CRANE, CEILING LIGHT BARS & UPPER-LEFT MEZZANINE
+ //    Bridge crane parks outside the rectangular roof opening (east limit x -60.5).
+ //    Both tackle points and the light cans stay well above the open berth lintels.
+ // ======================================================================================================
  const X=-62.04,Z=74.85
  block(-63.55,10.75,73.6,.7,.56,19.6,ink,'#485088')
  block(-63.28,10.46,73.6,.3,.09,19.65,plum,steel)
@@ -598,7 +630,46 @@ function receiving(e,G){
    drum(-62.71,11.06,Z+s*1.25,.32,.22,navy,0)
    drum(-62.58,11.06,Z+s*1.25,.17,.07,sun,0)
  }
- // Gradient panels, a narrow service balcony, three supply risers and clerestory lights.
+ // Warm industrial ceiling light bars: continuous west hatch-edge bar & runway soffit bars + portal rib strips.
+ block(-60.62,12.02,73.5,.34,.18,19.4,navy,'#4c5690')
+ block(-60.62,11.89,73.5,.2,.08,19.1,gold,cream)
+ for(let z=65.2;z<=81.8;z+=4.15)glowDisc(-60.56,11.83,z,.65,1.8,1,'#ffe98c',.22)
+ for(const z of [67.8,73.6,79.4]){
+   block(-62.52,11.34,z,.24,.14,4.4,ink,navy)
+   block(-62.52,11.24,z,.14,.06,4.15,gold,cream)
+ }
+ for(const [z,xa,xb] of [[64.5,-64.4,-51.2],[82.5,-64.4,-54.6]]){
+   const xm=(xa+xb)/2,w=xb-xa
+   block(xm,12.14,z,w,.16,.28,ink,navy)
+   block(xm,12.02,z,w-.4,.06,.16,gold,cream)
+ }
+ // Upper-left stepped indigo mezzanine girder, warm under-beam light bars, amber-railed catwalk & skylight struts.
+ block(-55.2,5.42,63.76,18.6,.68,.56,ink,'#434b86')
+ block(-55.2,5.82,63.78,18.6,.12,.68,'#3a3e78',steel)
+ block(-55.2,5.04,63.78,18.6,.1,.62,'#282252','#575c96')
+ for(const x of [-46.3,-51.4,-58.0,-64.2]){
+   block(x,4.45,63.58,.32,2.45,.34,ink,'#484f86')
+   bar([x,4.18,63.65],[x+.55,5.02,63.82],.06,navy)
+   bar([x,5.78,63.65],[x,7.78,63.58],.11,'#3b427a')
+ }
+ for(const x of [-48.5,-55.1,-61.7]){
+   block(x,4.93,63.94,3.5,.11,.24,ink,navy)
+   block(x,4.85,63.95,3.26,.055,.15,gold,cream)
+   glowDisc(x,4.8,63.98,1.5,.45,1,'#ffe480',.24)
+ }
+ block(-56.8,6.12,63.36,14.8,.16,1.12,ink,'#473c7a')
+ for(let x=-64.0;x<=-49.6;x+=1.44)block(x,6.65,63.88,.055,1.02,.055,orange,gold)
+ for(const y of [6.65,7.14])block(-56.8,y,63.88,14.6,.055,.065,gold,sun)
+ block(-56.8,7.78,63.58,15.0,.46,.42,ink,'#4c5492')
+ for(let x=-63.5;x<=-50.5;x+=2.6){
+   bar([x,7.95,63.52],[x+1.3,9.65,63.48],.075,'#355078')
+   bar([x+1.3,9.65,63.48],[x+2.6,7.95,63.52],.075,'#4776a8')
+ }
+ // Soft honey-gold diagonal daylight shafts slanting from the upper-left clerestory across the hall.
+ for(const [x0,z0,w] of [[-58.6,64.2,1.9],[-53.6,64.2,2.2]]){
+   overlay([[x0,10.2,z0],[x0+w,10.2,z0],[x0+w+3.2,.18,z0+5.8],[x0+3.2,.18,z0+5.8]],'#ffe685',[.11,.08,0,0])
+ }
+ // Gradient west-wall panels, high service balcony, three supply risers and clerestory lights.
  for(let i=0;i<9;i++){
    const z=64.75+2.25*i
    block(-64.96,9.16,z,.06,6.73,2.235,i%2?'#135160':'#104355','#21204c')
@@ -615,110 +686,170 @@ function receiving(e,G){
    pipe([[-64.55,2.7,z],[-64.55,7.4,z],[-64.55,8.15,z+.48],[-64.55,9.96,z+.48]],.15,[plum,'#9d3883','#5b4c92'][i])
    for(const y of [4.34,5.12,7.21])drum(-64.55,y,z,.235,.14,y===5.12?gold:plum)
  }
- // Two parallel tapered trusses, offset chords and full-depth triangular ties.
+ // Two parallel tapered yellow steel trusses, bolted gussets, twin winches, chains & spotlight cones.
  for(const s of both){
    const end=s<0?65.46:81.69,H=s<0?8.88:9.25
    const point=(t,top,dx)=>[X+dx,(top?8.42:7.18)*(1-t)+(H+(top?.2:-.26))*t,Z+s*1.93+(end-Z-s*1.93)*t]
    for(const dx of [-.38,.38]){
      for(const top of [0,1]){
-       bar(point(0,top,dx),point(1,top,dx),.115,top?gold:orange,.13)
-       if(dx>0)bar(point(0,top,dx+.132),point(1,top,dx+.132),.057,top?sun:gold,.014)
+       bar(point(0,top,dx),point(1,top,dx),.12,top?gold:orange,.135)
+       if(dx>0)bar(point(0,top,dx+.136),point(1,top,dx+.136),.062,top?sun:gold,.016)
      }
-     for(let i=0;i<7;i++)bar(point(i/7,i%2,dx),point((i+1)/7,1-i%2,dx),.102,dx>0?gold:plum,.09)
+     for(let i=0;i<7;i++)bar(point(i/7,i%2,dx),point((i+1)/7,1-i%2,dx),.108,dx>0?gold:plum,.092)
    }
    for(let i=0;i<7;i++){
-     const a=point(i/7,i%2,-.45),b=point(i/7,i%2,.45)
-     bar(a,b,.055,navy);drum(b[0]+.09,b[1],b[2],.063,.07,plum,0,6)
+     const a=point(i/7,i%2,-.45),b=point(i/7,i%2,.45),m=point(i/7,i%2,.48)
+     bar(a,b,.055,navy)
+     // Bolted steel gusset plate + sun-gold rivet head at every outer truss node.
+     block(m[0]+.02,m[1],m[2],.055,.26,.28,navy,plum,.04)
+     drum(m[0]+.075,m[1],m[2],.07,.065,gold,0,6)
      if(i===3||i===5){
        const [,h,z]=point(i/7,0,0)
-       drum(X,h-.27,z,.36,.29,navy);drum(X,h-.445,z,.32,.07,sun)
+       drum(X,h-.27,z,.38,.3,navy);drum(X,h-.45,z,.33,.075,sun)
+       glowDisc(X+.04,h-.49,z,.52,.52,1,sun,.36)
+       lightCone(X,h-.49,z,.32,1.15,2.45,'#ffe894',.13)
      }
    }
+   // Hydraulic pivot knuckle & angled rose-gold damper bracing boom shoulder to armor collar.
    const z=Z+2.03*s
-   drum(X,7.94,z,.69,1.35,plum,0);drum(X+.71,7.94,z,.48,.16,rose,0)
-   drum(X+.84,7.94,z,.24,.14,gold,0);drum(X+.92,7.94,z,.108,.06,sun,0,6)
-   // Capstan and the layered spool of red webbing.
-   drum(X,H,end,.57,1.95,ink,2)
-   for(let i=-5;i<=5;i++)drum(X,H,end+i*.14,.645,.115,i%2?rose:plum,2)
+   drum(X,7.94,z,.71,1.38,plum,0);drum(X+.72,7.94,z,.5,.17,rose,0)
+   drum(X+.85,7.94,z,.26,.15,gold,0);drum(X+.94,7.94,z,.115,.065,sun,0,6)
+   bar([X+.56,8.56,Z+s*1.82],[X+.48,8.12,Z+s*2.95],.075,rose)
+   bar([X+.58,8.58,Z+s*1.76],[X+.52,8.32,Z+s*2.42],.095,gold)
+   // End capstan winch drum with layered crimson-rose webbing coils & warm warning lamp.
+   drum(X,H,end,.57,1.98,ink,2)
+   for(let i=-5;i<=5;i++)drum(X,H,end+i*.14,.66,.118,i%2?rose:plum,2)
    for(const side of both){
-     drum(X,H,end+.83*side,.78,.25,navy,2)
-     drum(X,H,end+1.04*side,.71,.19,gold,2)
-     drum(X,H,end+1.15*side,.4,.09,orange,2)
-     drum(X,H,end+1.24*side,.18,.11,ink,2,6)
+     drum(X,H,end+.84*side,.81,.26,navy,2)
+     drum(X,H,end+1.05*side,.73,.2,gold,2)
+     drum(X,H,end+1.16*side,.42,.095,orange,2)
+     drum(X,H,end+1.25*side,.19,.11,ink,2,6)
    }
-   block(X,H-.7,end,.97,.44,1.12,orange,gold,.09)
-   drum(X,H-.91,end,.24,1.07,plum,0)
-   drum(X+.59,H-.91,end,.13,.14,sun,0)
+   orb(X+.56,H+.58,end,.11,.13,.11,gold,cream,6)
+   glowDisc(X+.62,H+.58,end,.24,.24,0,sun,.4)
+   block(X,H-.72,end,1.02,.46,1.18,orange,gold,.1)
+   drum(X,H-.93,end,.25,1.1,plum,0);drum(X+.6,H-.93,end,.14,.14,sun,0)
+   // Left hoist: twin-sheave hook block, twin cables + segmented steel chain lifting 5 ribbed brass counterweight discs.
    if(s<0){
-     drum(X,7.42,end,.13,1.34,orange)
-     for(const y of [7.64,7.18,6.79,6.17,5.55]){
-       drum(X,y,end,y>7?.23:.86,.36,'#b45422')
-       drum(X,y+.12,end,y>7?.25:.88,.16,gold)
-       if(y<7)drum(X,y-.15,end,.8,.055,sun)
+     block(X,8.02,end,.66,.44,.74,navy,gold,.08)
+     for(const dz of [-.2,.2]){
+       bar([X,H-.85,end+dz],[X,7.95,end+dz],.034,steel)
+       drum(X,8.0,end+dz,.21,.12,gold,0,8)
      }
-     drum(X,6.1,end,.42,1.61,orange)
+     chain([X,7.8,end],[X,7.1,end],5,.062,steel,cream)
+     drum(X,7.06,end,.3,.22,navy,0,8)
+     for(const y of [7.62,7.14,6.74,6.12,5.50]){
+       drum(X,y,end,y>7?.26:.88,.36,'#b45422')
+       drum(X,y+.12,end,y>7?.28:.91,.16,gold)
+       if(y<7)drum(X,y-.15,end,.82,.06,sun)
+     }
+     drum(X,6.05,end,.44,1.62,orange)
    }
  }
- // Enamel housing with a tilted faceted bezel and a glass smile.
- block(X,7.82,Z,1.41,1.59,3.91,orange,gold,.24)
- block(X,8.47,Z,1.56,.51,4.89,ocean,aqua,.25)
- block(X,7.04,Z,1.57,.91,4.61,'#c24a24',gold,.26)
- block(X+.78,7.05,Z,.14,.75,4.14,navy,ocean)
- sign('Receiving',X+.863,7.05,Z,4.04,.7,'#09546c',Math.PI/2,cream)
- for(const s of [-1,0,1]){
-   drum(X,6.51,Z+s*1.81,.3,.3,navy);drum(X,6.335,Z+s*1.81,.265,.065,sun)
+ // Central enamel housing, scalloped teal shoulder pauldrons, armored backlit RECEIVING nameplate & winged crest.
+ block(X,7.82,Z,1.44,1.62,3.95,orange,gold,.24)
+ block(X,8.49,Z,1.6,.54,4.96,ocean,aqua,.26)
+ for(const s of both){
+   block(X+.22,8.62,Z+s*1.86,1.2,.44,1.06,ocean,mint,.16)
+   drum(X+.84,8.62,Z+s*1.82,.14,.1,gold,0,6)
  }
- badge(X+.944,7.97,Z,.55)
+ block(X,7.04,Z,1.6,.94,4.66,'#c24a24',gold,.26)
+ // Armored gold frame + corner hex bolts + glowing cyan backlit rim around RECEIVING nameplate.
+ block(X+.78,7.05,Z,.16,.84,4.34,orange,gold,.06)
+ block(X+.835,7.05,Z,.06,.78,4.2,'#46f4f0',mint)
+ block(X+.845,7.05,Z,.06,.73,4.12,navy,ocean)
+ for(const sy of both)for(const sz of both)drum(X+.895,7.05+sy*.35,Z+sz*2.08,.065,.07,gold,0,6)
+ sign('Receiving',X+.892,7.05,Z,4.04,.68,'#09546c',Math.PI/2,cream)
+ glowDisc(X+.908,7.05,Z,2.25,.55,0,'#54f4ff',.16)
+ for(const s of [-1,0,1]){
+   drum(X,6.5,Z+s*1.81,.32,.32,navy);drum(X,6.32,Z+s*1.81,.28,.07,sun)
+   glowDisc(X+.05,6.28,Z+s*1.81,.52,.52,1,sun,.4)
+   lightCone(X,6.28,Z+s*1.81,.3,1.25,2.7,'#ffe892',.15)
+ }
+ block(X+.82,7.97,Z,.22,.92,2.45,orange,gold,.1)
+ badge(X+.955,7.97,Z,.57)
+ // Charming smiling navy-and-gold robot trolley face with rotary ear-pods, gold crown crest & glowing expression.
  const head=(u,v,t=0)=>[X+.87+.32*v+.09*u+t,9.19+v,Z+u]
  const bezel=(w,h,t)=>Array.from({length:16},(_,i)=>head(w*cos(i*tau/16),h*sin(i*tau/16),t))
- const a=bezel(1.55,.87,-1.43),b=bezel(1.78,.98,-.16),d=bezel(1.62,.86,.04),g=bezel(1.46,.742,.08)
+ const a=bezel(1.58,.89,-1.43),b=bezel(1.82,1.01,-.16),d=bezel(1.66,.88,.04),g=bezel(1.49,.76,.085)
  cap(a,navy);join(a,b,plum,orange);join(b,d,gold,sun);join(d,g,orange,gold)
- for(let i=0;i<16;i++)tri(head(0,0,.082),g[i],g[(i+1)%16],'#0b122a','#221e52','#212666')
+ for(let i=0;i<16;i++)tri(head(0,0,.087),g[i],g[(i+1)%16],'#0b122a','#1e1c4e','#1d2666')
+ // Crown fin & glowing mint brow jewel on top of robot head.
+ block(X+.98,10.24,Z,.44,.22,.94,orange,gold,.06)
+ orb(X+1.22,10.28,Z,.08,.11,.14,mint,cream,6)
+ // Rotary temple ear-pods, glowing oval eyes + halos, rosy cheek pips & luminous curved mint smile.
  for(const s of both){
-   orb(...head(s*.68,.035,.115),.11,.24,.21,cream,'#ffffff',9)
-   for(const t of [-1,1])drum(...head(s*1.29,t*.56,.02),.058,.065,plum,0,6)
+   drum(...head(s*1.85,0,-.45),.38,.28,plum,2,8)
+   drum(...head(s*1.99,0,-.45),.26,.14,gold,2,8)
+   drum(...head(s*2.07,0,-.45),.13,.08,aqua,2,6)
+   const ep=head(s*.68,.04,.12)
+   orb(...ep,.12,.26,.23,cream,'#ffffff',9)
+   glowDisc(ep[0]+.04,ep[1],ep[2],.38,.36,0,'#fff8c4',.35)
+   orb(...head(s*1.02,-.2,.105),.04,.08,.11,rose,'#ff9ec2',6)
+   for(const t of [-1,1])drum(...head(s*1.32,t*.57,.02),.065,.07,plum,0,6)
  }
- for(let i=-4;i<4;i++)bar(head(i*.11,-.41+i*i*.01,.14),head((i+1)*.11,-.41+(i+1)**2*.01,.14),.052,mint,.053)
- quad(head(0,.66,.112),head(.22,.44,.112),head(0,.19,.112),head(-.22,.44,.112),cream,mint,aqua,mint)
+ for(let i=-4;i<4;i++)bar(head(i*.12,-.42+i*i*.012,.145),head((i+1)*.12,-.42+(i+1)**2*.012,.145),.058,mint,.058)
+ glowDisc(...head(0,-.34,.15),.62,.24,0,mint,.28)
+ quad(head(0,.68,.115),head(.24,.44,.115),head(0,.19,.115),head(-.24,.44,.115),cream,mint,aqua,mint)
 
- // A sealed cold pod, rigged to all four corners of a slatted tray.
+ // Right hoist: twin-sheave pulley block, twin cables + segmented center chain, spreader bar & banded teal freight crate.
  const Q=81.69
+ block(X,8.32,Q,.68,.46,.92,navy,gold,.09)
+ for(const dz of [-.28,.28]){
+   bar([X,9.25-.85,Q+dz],[X,8.35,Q+dz],.034,steel)
+   drum(X,8.32,Q+dz,.21,.12,gold,0,8)
+ }
+ chain([X,8.12,Q],[X,7.52,Q],5,.06,steel,cream)
+ block(X,7.48,Q,.34,.18,1.94,orange,gold,.04)
+ for(const s of both)drum(X,7.48,Q+s*.88,.14,.22,navy,0,6)
  for(let i=-3;i<=3;i++)block(X,5.09,Q+.429*i,1.98,.13,.35,navy,steel)
  for(const side of both){
    block(X+.96*side,5.11,Q,.13,.28,3.18,orange,gold)
    block(X,5.11,Q+1.49*side,2,.28,.16,orange,sun)
    for(const s of both){
-     const stud=[X+.91*side,5.25,Q+1.38*s],corner=[X+.74*side,6.41,Q+1.21*s]
-     bar(stud,corner,.055,rose);bar(corner,[X+side*.12,8.31,Q],.053,rose)
-     orb(...corner,.118,.115,.115,rose,cream)
-     drum(X+.6*side,4.97,Q+.91*s,.2,.055,sun)
+     const stud=[X+.91*side,5.25,Q+1.38*s],corner=[X+.76*side,6.44,Q+1.22*s],sp=[X+side*.14,7.45,Q+s*.86]
+     bar(stud,corner,.056,rose);bar(corner,sp,.054,rose)
+     orb(...corner,.125,.12,.12,rose,cream)
+     // Chamfered gold corner bumper on the hoisted freight crate.
+     block(X+.84*side,6.32,Q+1.32*s,.22,.26,.22,orange,sun,.04)
+     drum(X+.6*side,4.97,Q+.91*s,.21,.06,sun)
+     glowDisc(X+.6*side,4.92,Q+.91*s,.38,.38,1,sun,.28)
    }
  }
  block(X,5.8,Q,1.78,1.1,2.8,ocean,'#20e4cf',.25)
  block(X,6.4,Q,1.59,.21,2.62,aqua,mint,.24)
- block(X,6.54,Q,1.14,.15,2.23,orange,gold,.18)
+ block(X,6.55,Q,1.14,.16,2.23,orange,gold,.18)
  for(const s of both){
-   block(X+s*.91,5.56,Q,.065,.087,2.69,rose)
-   for(const z of [-.96,-.51,.51,.96])bar([X+s*.932,5.22,Q+z*1.15],[X+s*.932,6.41,Q+z],.045,rose)
-   block(X,5.56,Q+1.41*s,1.46,.09,.046,rose)
+   block(X+s*.91,5.56,Q,.07,.09,2.7,rose)
+   block(X+s*.91,6.08,Q,.06,.075,2.7,gold)
+   for(const z of [-.96,-.51,.51,.96])bar([X+s*.935,5.22,Q+z*1.15],[X+s*.935,6.42,Q+z],.046,rose)
+   bar([X+s*.935,5.28,Q-.98],[X+s*.935,6.34,Q-.05],.032,rose)
+   bar([X+s*.935,5.28,Q+.98],[X+s*.935,6.34,Q+.05],.032,rose)
+   block(X,5.56,Q+1.41*s,1.46,.09,.05,rose)
  }
- badge(X+.958,5.98,Q,.36)
+ badge(X+.962,5.96,Q,.38)
+ badgeZ(X,5.96,Q-1.425,.32,-1)
 
- // The same printed artwork wraps the case and its individual crimped packets.
- const cv=document.createElement('canvas');cv.width=384;cv.height=256
- const a2=cv.getContext('2d'),bg=a2.createLinearGradient(0,0,120,256)
- bg.addColorStop(0,'#461673');bg.addColorStop(.72,'#a022ac');bg.addColorStop(1,'#341162')
- a2.fillStyle=bg;a2.fillRect(0,0,384,256)
+ // ======================================================================================================
+ // 2. RIGHT FOREGROUND STACKED PALLETS, QUANTUM COOKIES MASTER CASE & TINY YELLOW AUTONOMOUS PALLET/FORK-BOT
+ // ======================================================================================================
+ const cv=document.createElement('canvas');cv.width=512;cv.height=340
+ const a2=cv.getContext('2d'),bg=a2.createLinearGradient(0,0,170,340)
+ bg.addColorStop(0,'#3e106c');bg.addColorStop(.68,'#a31eb4');bg.addColorStop(1,'#2d0d5a')
+ a2.fillStyle=bg;a2.fillRect(0,0,512,340)
  function spot(u,v,r,c){a2.fillStyle=c;a2.beginPath();a2.arc(u,v,r,0,tau);a2.fill()}
- for(let i=0;i<35;i++)spot(e.rnd(i)*384,e.rnd(i+71)*256,1+(i%4),sun)
- a2.fillStyle=rose;a2.beginPath();a2.moveTo(0,256);a2.quadraticCurveTo(106,133,344,174);a2.quadraticCurveTo(158,168,65,256);a2.fill()
- a2.save();a2.rotate(-.13);a2.font='italic 900 55px sans-serif';a2.fillStyle=cream
- a2.shadowColor=ink;a2.shadowOffsetY=6;a2.fillText('QUANTUM',5,83,254);a2.fillText('COOKIES',16,142,209);a2.restore()
- spot(292,189,71,ink);spot(292,189,65,gold)
- a2.lineWidth=10;a2.strokeStyle='#c34e22';a2.beginPath()
- for(let j=0;j<90;j++){const r=j*.68;a2.lineTo(292+r*cos(j*.2),189+r*sin(j*.2))}a2.stroke()
- for(const [u,v] of [[262,124],[312,96],[356,133]]){
-   spot(u,v,26,gold);spot(u,v,21,cream);spot(u-3,v+2,14,aqua);spot(u-5,v+3,10,ink);spot(u-10,v-2,5,cream)
+ for(let i=0;i<46;i++)spot(e.rnd(i)*512,e.rnd(i+71)*340,1.4+(i%4)*1.2,i%5?sun:'#9cfaff')
+ a2.fillStyle=rose;a2.beginPath();a2.moveTo(0,340);a2.quadraticCurveTo(142,175,456,230);a2.quadraticCurveTo(212,222,86,340);a2.fill()
+ a2.fillStyle=gold;a2.beginPath();a2.moveTo(0,322);a2.quadraticCurveTo(145,205,436,246);a2.quadraticCurveTo(210,235,58,340);a2.fill()
+ a2.save();a2.rotate(-.13);a2.font='italic 900 72px sans-serif';a2.lineWidth=11;a2.strokeStyle=ink;a2.lineJoin='round'
+ a2.strokeText('QUANTUM',10,112,334);a2.strokeText('COOKIES',24,188,278)
+ a2.fillStyle=cream;a2.fillText('QUANTUM',10,112,334);a2.fillStyle=sun;a2.fillText('COOKIES',24,188,278);a2.restore()
+ spot(388,252,92,ink);spot(388,252,84,gold)
+ a2.lineWidth=13;a2.strokeStyle='#c54b20';a2.beginPath()
+ for(let j=0;j<90;j++){const r=j*.88;a2.lineTo(388+r*cos(j*.2),252+r*sin(j*.2))}a2.stroke()
+ for(const [u,v,c] of [[342,238,rose],[416,220,aqua],[366,286,plum],[428,274,cream],[388,252,rose]])spot(u,v,7,c)
+ for(const [u,v] of [[348,164],[415,128],[472,174]]){
+   spot(u,v,34,gold);spot(u,v,28,cream);spot(u-4,v+2,19,aqua);spot(u-6,v+3,13,ink);spot(u-13,v-3,6,cream)
  }
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  const packets=[],packetUV=[]
@@ -735,91 +866,148 @@ function receiving(e,G){
    }
    for(let i=0;i<2;i++)block(x+.003,y-h*(.22+.12*i),z-.05*w,.005,h*.055,(.67-i*.22)*w,navy)
  }
+ function ticketZ(x,y,z,w=.34,h=.24,dir=-1){
+   quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],paper)
+   for(let j=0;j<13;j++){
+     const u=x+w*(j-6.5)*.06,d=w*(j%3?.018:.04)
+     quad([u,y-.06*h,z+dir*.003],[u+d,y-.06*h,z+dir*.003],[u+d,y+.34*h,z+dir*.003],[u,y+.34*h,z+dir*.003],ink)
+   }
+   for(let i=0;i<2;i++)block(x-.04*w,y-h*(.22+.12*i),z+dir*.004,(.65-i*.22)*w,h*.055,.005,navy)
+ }
+ // Three framed handling pictograms (up-arrows, fragile chalice, umbrella) on carton front (+x).
+ function pictograms(x,y,z){
+   for(let idx=0;idx<3;idx++){
+     const cz=z+idx*.155
+     block(x,y,cz,.008,.16,.132,ink)
+     block(x+.003,y,cz,.008,.138,.11,'#e2a366')
+     if(idx===0){
+       for(const s of [-.024,.024]){
+         block(x+.007,y-.012,cz+s,.008,.07,.014,ink)
+         tri([x+.012,y+.052,cz+s],[x+.012,y+.014,cz+s-.022],[x+.012,y+.014,cz+s+.022],ink)
+       }
+       block(x+.007,y-.052,cz,.008,.012,.082,ink)
+     }else if(idx===1){
+       block(x+.007,y+.026,cz,.008,.044,.054,ink)
+       block(x+.007,y-.018,cz,.008,.046,.014,ink)
+       block(x+.007,y-.048,cz,.008,.012,.058,ink)
+     }else{
+       tri([x+.012,y+.052,cz],[x+.012,y+.006,cz-.046],[x+.012,y+.006,cz+.046],ink)
+       block(x+.007,y-.02,cz,.008,.052,.014,ink)
+       block(x+.007,y-.046,cz+.012,.008,.012,.026,ink)
+     }
+   }
+ }
  function shipment(x,z,y,type,strap){
    const top=y+1.395
    if(y<1)shade(x,z,.99,.79,y+.006)
-   // Full depth runners leave two slots for forks entering from the east.
+   // Full depth slatted timber pallet leaving two clean fork-entry channels.
    for(const k of [-1,0,1])block(x,y+.058,z+k*.43,1.17,.116,.11,'#633143','#cd7b40')
-   for(let i=-2;i<=2;i++)block(x+.236*i,y+.137,z,.22,.042,1,'#9d5734','#ffbe68')
+   for(let i=-2;i<=2;i++){
+     block(x+.236*i,y+.137,z,.22,.042,1,'#9d5734','#ffbe68')
+     for(const sz of [-.42,.42])block(x+.236*i,y+.159,z+sz,.024,.006,.024,ink)
+   }
    if(type==='frost'){
      block(x,y+.562,z,1.14,.812,.95,'#14386d','#11b8bc',.071)
      block(x,y+.97,z,1.17,.153,.98,'#7ed4e2','#f3ffff',.084)
      for(const s of both){
-       block(x,y+.55,z+s*.382,1.174,.76,.054,ocean,aqua)
-       block(x,y+.881,z+s*.306,1.21,.186,.081,navy,steel)
-       block(x+.61,y+.873,z+s*.306,.034,.071,.06,gold)
+       block(x,y+.55,z+s*.382,1.174,.76,.056,ocean,aqua)
+       block(x,y+.881,z+s*.306,1.215,.186,.084,navy,steel)
+       block(x+.614,y+.873,z+s*.306,.038,.075,.064,gold,sun)
+       for(const t of both)block(x+t*.54,y+.56,z+s*.45,.12,.82,.12,navy,steel,.03)
      }
      for(let i=0;i<6;i++){
-       const t=i*tau/6,p=[x+.58,y+.562,z],q=plus(p,[0,.228*sin(t),.228*cos(t)])
-       bar(p,q,.016,paper)
-       for(const s of both)bar(mix(p,q,.63),plus(q,[0,.06*cos(t)*s,-.06*sin(t)*s]),.011,paper)
+       const t=i*tau/6,p=[x+.585,y+.562,z],q=plus(p,[0,.24*sin(t),.24*cos(t)])
+       bar(p,q,.018,paper)
+       for(const s of both)bar(mix(p,q,.63),plus(q,[0,.064*cos(t)*s,-.064*sin(t)*s]),.012,paper)
      }
+     badgeZ(x,y+.56,z-.48,.11,-1)
      for(const a of [-1,0,1])for(const b of both){
-       drum(x+a*.31,y+1.178,z+b*.182,.145,.26,a===1?gold:'#ff8133',1,6)
-       drum(x+a*.31,y+1.327,z+b*.182,.091,.075,rose,1,6)
+       drum(x+a*.31,y+1.178,z+b*.182,.148,.265,a===1?gold:'#ff8833',1,6)
+       drum(x+a*.31,y+1.33,z+b*.182,.094,.076,rose,1,6)
      }
+     glowDisc(x+.52,y+1.22,z,.46,.22,0,sun,.2)
      for(const s of both){
-       block(x,y+1.194,z+s*.35,1.036,.048,.046,gold)
-       block(x+s*.489,y+1.194,z,.05,.048,.74,gold)
-       for(const t of both)block(x+s*.49,y+1.22,z+t*.35,.046,.35,.046,sun)
+       block(x,y+1.194,z+s*.35,1.036,.05,.048,gold,sun)
+       block(x+s*.489,y+1.194,z,.052,.05,.74,gold,sun)
+       for(const t of both)block(x+s*.49,y+1.22,z+t*.35,.048,.355,.048,sun)
      }
      return
    }
    const cookie=type==='cookies',split=y+(cookie?.928:.756)
    block(x,(y+.158+split)/2,z,1.14,split-y-.158,.939,'#b46b44','#ffbd72',.028)
-   block(x,split,z,1.18,.079,.976,strap,tone(strap,1.58))
-   for(const s of both)for(const t of both)block(x+s*.552,split,z+t*.436,.1,.126,.13,'#db6c1a',sun,.025)
+   block(x,split,z,1.185,.084,.982,strap,tone(strap,1.58))
+   for(const s of both)for(const t of both)block(x+s*.556,split,z+t*.442,.11,.134,.136,'#db6c1a',sun,.028)
    if(cookie){
      block(x,split+.335,z,1.11,.59,.934,'#5f156f','#b72ac2')
-     wrapper(x+.56,split+.335,z,.918,.583)
+     block(x,split+.61,z,1.04,.06,.86,ink,'#2b0d42') // dark carton interior recess around foil packets
+     wrapper(x+.562,split+.335,z,.918,.583)
      for(const s of both){
-       block(x,split+.321,z+s*.472,1.13,.559,.021,'#d88448','#ffc375')
-       bar([x,split+.6,z+s*.467],[x,split+.834,z+s*.574],.012,'#ffba76',.53)
-       bar([x+s*.553,split+.61,z],[x+s*.628,split+.704,z],.013,'#ea965c',.464)
+       block(x,split+.321,z+s*.472,1.13,.559,.022,'#d88448','#ffc375')
+       bar([x,split+.6,z+s*.467],[x,split+.842,z+s*.582],.013,'#ffba76',.535)
+       bar([x+s*.553,split+.61,z],[x+s*.632,split+.712,z],.014,'#ea965c',.468)
      }
+     ticketZ(x+.18,split+.34,z-.486,.42,.26,-1)
+     badgeZ(x+.04,y+.66,z-.475,.105,-1)
      for(let j=0;j<3;j++)for(let k=-1;k<=1;k++){
-       const u=x+.351-j*.339,v=split+.671+j*.049,w=z+k*.286
-       block(u,v,w,.14,.225,.256,plum,'#e853ec',.024)
-       wrapper(u+.073,v,w,.244,.204)
-       block(u,v+.129,w,.055,.037,.254,rose,'#ff97fe')
+       const u=x+.351-j*.339,v=split+.675+j*.05,w=z+k*.286
+       block(u,v,w,.144,.23,.258,plum,'#ef5cf4',.026)
+       wrapper(u+.075,v,w,.244,.204)
+       block(u,v+.132,w,.058,.038,.256,rose,'#ff9efe')
      }
-     badge(x+.58,y+.721,z+.075,.094)
-     ticket(x+.58,y+.56,z-.238,.253,.274)
-     for(let j=0;j<2;j++){
-       const a=z+.18+j*.124
-       block(x+.575,y+.336,a,.012,.135,.021,ink)
-       tri([x+.585,y+.456,a],[x+.585,y+.388,a-.042],[x+.585,y+.388,a+.042],ink)
-     }
-     // Label applicator rides the margin of the skid, between the rails.
+     badge(x+.58,y+.725,z+.075,.1)
+     ticket(x+.58,y+.56,z-.238,.256,.278)
+     pictograms(x+.574,y+.345,z+.06)
+     // Cute tiny yellow autonomous pallet/fork-bot rolling cleanly beside the pallet margin!
      const m=x+.383,n=z-.789
-     shade(m,n,.46,.38)
+     shade(m,n,.48,.4)
+     // Four chunky violet-indigo wheels with bright silver rims & axle caps + compact fenders.
      for(const u of both)for(const v of both){
-       drum(m+.14*u,y+.103,n+.133*v,.103,.102,ink,0,8)
-       drum(m+.206*u,y+.103,n+.133*v,.059,.032,steel,0,8)
+       drum(m+.145*u,y+.103,n+.135*v,.103,.104,ink,0,8)
+       drum(m+.21*u,y+.103,n+.135*v,.064,.034,steel,0,8)
+       drum(m+.228*u,y+.103,n+.135*v,.028,.018,sun,0,6)
+       block(m+.145*u,y+.21,n+.135*v,.11,.035,.18,navy,plum)
      }
-     block(m,y+.283,n,.39,.213,.344,orange,gold,.048)
-     badge(m+.204,y+.286,n,.068)
-     drum(m,y+.414,n,.097,.09,navy)
-     block(m,y+.506,n+.062,.276,.173,.295,orange,sun,.036)
-     block(m+.134,y+.513,n+.062,.047,.132,.266,navy,ink,.023)
-     for(const k of both)orb(m+.165,y+.532,n+.062+.072*k,.013,.023,.02,cream)
-     pipe([[m+.167,y+.504,n+.019],[m+.167,y+.485,n+.063],[m+.167,y+.504,n+.105]],.009,mint)
-     drum(m,y+.513,n-.125,.02,.29,ink);orb(m,y+.677,n-.125,.05,.062,.05,gold,cream)
-     pipe([[m+.11,y+.361,n+.127],[m+.29,y+.363,n+.287],[x+.647,y+.526,z-.268]],.034,navy)
-     block(x+.625,y+.534,z-.263,.081,.087,.145,plum,steel)
-     bar([x+.582,y+.429,z-.239],[x+.632,y+.361,z-.239],.007,paper,.117)
+     // Twin compact steel pallet fork-tines tucked along the lower front chassis facing the skid.
+     block(m,y+.13,n+.19,.34,.06,.06,navy,steel)
+     for(const u of [-.105,.105])block(m+u,y+.056,n+.28,.046,.024,.28,steel,paper)
+     // Sunny yellow chamfered body with glowing cyan charge bar, winged badge & corner rivets.
+     block(m,y+.286,n,.405,.218,.355,orange,gold,.052)
+     block(m+.205,y+.22,n,.022,.034,.22,aqua,mint)
+     badge(m+.212,y+.292,n,.072)
+     badgeZ(m,y+.292,n-.184,.064,-1)
+     // Swivel neck & chunky beveled screen head with glowing cream eyes, mint smile & beacon antenna.
+     drum(m,y+.418,n,.1,.092,navy)
+     block(m,y+.515,n+.058,.29,.182,.31,orange,sun,.042)
+     block(m+.138,y+.52,n+.058,.052,.14,.276,navy,ink,.025)
+     for(const k of both){
+       const ex=m+.172,ey=y+.54,ez=n+.058+.076*k
+       orb(ex,ey,ez,.016,.029,.025,cream,'#ffffff',6)
+       glowDisc(ex+.008,ey,ez,.05,.05,0,'#fff8c0',.45)
+     }
+     pipe([[m+.174,y+.506,n+.012],[m+.174,y+.486,n+.058],[m+.174,y+.506,n+.104]],.011,mint)
+     drum(m,y+.525,n-.128,.021,.3,ink)
+     orb(m,y+.695,n-.128,.056,.068,.056,gold,'#ffffff',7)
+     glowDisc(m+.01,y+.695,n-.128,.14,.14,0,sun,.48)
+     // Two-segment articulated navy/steel arm with round elbow & gripper pressing curled barcode ticket.
+     const sh=[m+.115,y+.362,n+.13],el=[m+.275,y+.402,n+.275],wr=[x+.642,y+.528,z-.268]
+     bar(sh,el,.034,navy);drum(...el,.048,.055,gold,0,6);bar(el,wr,.03,steel)
+     block(x+.626,y+.534,z-.263,.086,.09,.152,plum,steel,.018)
+     bar([x+.582,y+.429,z-.239],[x+.634,y+.358,z-.239],.008,paper,.12)
      return
    }
-   const icy=type==='ice',c=icy?'#5884ac':'#cf7244',hi=icy?'#e7ffff':'#ffcf86'
-   block(x,(split+.042+top)/2,z,1.145,top-split-.042,.945,c,hi,.03)
-   block(x,top-.052,z,1.153,.097,.96,icy?ocean:'#de9956',hi,.043)
+   const icy=type==='ice'||type==='cold',c=icy?'#5884ac':'#cf7244',hi=icy?'#e7ffff':'#ffcf86'
+   block(x,(split+.042+top)/2,z,1.145,top-split-.042,.945,c,hi,.032)
+   block(x,top-.052,z,1.158,.1,.964,icy?ocean:'#de9956',hi,.045)
    for(const s of both){
-     block(x,(top+y+.158)/2,z+s*.315,1.184,top-y-.158,.058,icy?steel:orange,icy?paper:gold)
-     block(x+.595,split+.136,z+s*.315,.039,.073,.084,navy,steel)
+     block(x,(top+y+.158)/2,z+s*.315,1.188,top-y-.158,.062,icy?steel:orange,icy?paper:gold)
+     block(x+.598,split+.136,z+s*.315,.042,.078,.088,navy,steel)
+     block(x+s*.36,(top+y+.158)/2,z,.056,top-y-.158,.976,icy?aqua:rose,icy?mint:orange)
    }
-   block(x,top-.0265,z,.14,.053,.97,strap)
+   block(x,top-.0265,z,.145,.055,.976,strap)
    ticket(x+.584,top-.305,z)
-   badge(x+.581,y+.472,z,.122)
+   ticketZ(x-.14,top-.3,z-.48,.3,.2,-1)
+   badge(x+.583,y+.472,z,.126)
+   badgeZ(x+.18,y+.472,z-.478,.11,-1)
    for(let k=0;k<6;k++)block(x+.06*k-.28,top-.279,z-.48,.025,.164,.009,ink)
  }
  shipment(-49.9,73.6,I1,'cookies','#783fd1')
@@ -838,150 +1026,287 @@ function receiving(e,G){
  print.name='Quantum Cookies · master case and packets'
  G.add(print)
 
- // The inspector leans west to sight along the scanner. Their coworker holds the little
- // engine clear of the carton. Reflective strips sit proud of their overalls.
+ // ======================================================================================================
+ // 3. TWO DISTINCT UNIFORMED ALIEN DOCK WORKERS + DISTANT MARSHALING SPOTTER
+ //    Coral inspector (petal crest, cobalt coveralls, yellow X-harness, scanner pistol);
+ //    Lanky jade unpacker (glowing mint antennae, teal vest, elbow gloves lifting toy locomotive);
+ //    Lime spotter (saffron vest, twin glowing marshaling wands).
+ // ======================================================================================================
  function handler(x,z,inspect,spotter=false){
-   const skin=inspect?'#f05177':spotter?'#7ccc51':'#25bfae',shine=inspect?'#ffb989':mint,coat=inspect?'#2262bc':spotter?orange:'#0a8396'
-   const h=inspect?1.69:1.83
-   shade(x,z,.52,.44,.145)
+   const skin=inspect?'#f05177':spotter?'#7ccc51':'#25bfae',shine=inspect?'#ffb989':mint,coat=inspect?cobalt:spotter?orange:'#0a8396'
+   const h=inspect?1.69:spotter?1.76:1.85
+   shade(x,z,.54,.46,.145)
+   // Chunky boots with yellow trim & knee guards on coveralls.
    for(const s of both){
      const u=x+s*.128
-     block(u,.216,z-.049,.193,.209,.315,ink,navy,.036)
-     bar([u,.285,z],[u+s*.012,.784,z],.093,'#424581')
-     drum(u,.358,z,.114,.059,gold,1,6)
+     block(u,.216,z-.049,.2,.215,.325,ink,navy,.038)
+     block(u,.12,z-.049,.212,.042,.335,'#35305a',steel)
+     bar([u,.285,z],[u+s*.012,.784,z],.095,inspect?'#2554b5':'#3b467a')
+     drum(u,.355,z,.118,.062,gold,1,6)
+     if(inspect)block(u,.58,z-.082,.12,.14,.065,navy,steel,.02)
    }
-   const lo=ring(x,.687,z,.298,.213,1,8),hi=ring(x-.045,1.33,z-.066,.237,.177,1,8)
+   // Torso & hi-vis reflective belt + crisp X-pattern harness straps (front & back).
+   const lo=ring(x,.687,z,inspect?.305:.275,.215,1,8),hi=ring(x-.045,1.335,z-.066,inspect?.248:.22,inspect?.184:.165,1,8)
    join(lo,hi,navy,coat);cap(hi,coat)
-   drum(x,.875,z-.01,.294,.065,sun,1,8,.23)
-   for(const s of both){
-     bar([x+s*.16,.9,z+.157],[x-.062-s*.16,1.33,z+.074],.028,gold,.039)
-     const goal=spotter?[x+.53*s,1.56+s*.121,z-.135]:inspect?[x-.444+.123*s,1.354,z-.48+.081*s]:[x-.22+.193*s,1.662,z-.915]
-     const joint=spotter||inspect?[x+s*.332,1.032,z-.201]:[x+s*.28,1.251,z-.535]
-     bar([x-.046+s*.185,1.271,z-.046],joint,.102,coat)
-     bar(joint,goal,.075,navy)
-     orb(...goal,.094,.084,.09,skin,shine)
-     if(spotter)bar(goal,plus(goal,[s*.087,.326,0]),.03,gold)
-   }
-   block(x+.184,.813,z+.165,.108,.238,.094,ink,plum)
-   block(x+.197,.96,z+.159,.016,.111,.021,ink)
-   drum(x-.05,1.393,z-.104,.131,.25,skin)
-   const cx=x-.148,cz=z-.166
-   orb(cx,h,cz,.298,.262,.28,skin,shine,9)
+   drum(x,.875,z-.01,.305,.072,sun,1,8,.238)
    if(inspect){
+     for(const s of both)block(x+s*.23,.85,z+.06,.11,.13,.09,navy,gold,.02) // yellow-trimmed tool pouches
+   }
+   for(const s of both){
+     bar([x+s*.165,.9,z+.164],[x-.058-s*.165,1.335,z+.082],.03,gold,.042)
+     bar([x+s*.15,.9,z-.16],[x-.05-s*.15,1.32,z-.17],.028,sun,.038)
+     const goal=spotter?[x+.54*s,1.58+s*.125,z-.14]:inspect?(s<0?[-49.31,1.35,64.93]:[-49.18,1.35,64.86]):[-53.72+s*.19,1.67,64.48]
+     const joint=spotter?[x+s*.35,1.12,z-.18]:inspect?[x-.08+s*.24,1.08,z-.28]:[x+s*.27,1.25,z-.52]
+     bar([x-.046+s*.19,1.275,z-.046],joint,.104,coat)
+     if(inspect)drum(...mix([x-.046+s*.19,1.275,z-.046],joint,.62),.116,.07,sun,1,6) // short sleeve cuff trim
+     bar(joint,goal,.078,inspect?skin:navy) // coral bare forearms vs jade dark elbow gloves
+     orb(...goal,.095,.085,.092,inspect?skin:navy,inspect?shine:steel)
+     if(spotter){
+       const tip=plus(goal,[s*.095,.36,0])
+       bar(goal,tip,.032,gold)
+       orb(...tip,.05,.065,.05,sun,cream,6)
+       glowDisc(tip[0]+.04,tip[1],tip[2],.24,.24,0,sun,.45)
+     }
+   }
+   // Hip radio with glowing green LED & whip antenna.
+   block(x+.186,.815,z+.172,.112,.242,.098,ink,plum,.02)
+   orb(x+.196,.905,z+.224,.02,.02,.02,lime,cream,5)
+   block(x+.198,.97,z+.165,.017,.135,.022,ink)
+   drum(x-.05,1.395,z-.104,.132,.255,skin)
+   const cx=x-.148,cz=z-.166
+   orb(cx,h,cz,inspect?.306:.278,inspect?.268:.292,inspect?.286:.268,skin,shine,9)
+   if(inspect){
+     // Lush 3-fin swept-back coral petal crest with sunlit peach tips.
      for(let j=-1;j<=1;j++){
-       const p=[cx+.026,h+.16,cz+j*.098],q=[cx+.233,h+.39-.04*j*j,cz+j*.16]
-       const m=mix(p,q,.47)
+       const p=[cx+.02,h+.155,cz+j*.102],q=[cx+.275,h+.44-.045*j*j,cz+j*.18]
+       const m=mix(p,q,.48)
        for(const s of both){
-         const r=plus(m,[s*.103,-s*.059,0]),v=plus(m,[0,0,.072*s])
+         const r=plus(m,[s*.115,-s*.065,0]),v=plus(m,[0,0,.078*s])
          tri(p,r,v,rose,skin,shine);tri(q,r,v,shine,skin,shine)
-         tri(p,r,plus(m,[0,0,-s*.072]),rose,skin,skin);tri(q,r,plus(m,[0,0,-s*.072]),shine,skin,skin)
+         tri(p,r,plus(m,[0,0,-s*.078]),rose,skin,skin);tri(q,r,plus(m,[0,0,-s*.078]),shine,skin,skin)
        }
      }
+   }else if(spotter){
+     for(const s of both){
+       bar([cx+.18*s,h+.08,cz],[cx+.32*s,h+.22,cz+.05],.038,skin)
+       orb(cx+.32*s,h+.22,cz+.05,.055,.055,.055,lime,cream,6)
+     }
    }else for(const s of both){
-     const t=[cx+.159*s,h+.446,cz-.054]
-     bar([cx+.113*s,h+.16,cz],t,.02,skin)
-     orb(...t,.063,.071,.063,mint,cream)
+     const mid=[cx+.135*s,h+.33,cz-.02],t=[cx+.185*s,h+.485,cz-.062]
+     bar([cx+.105*s,h+.18,cz],mid,.022,skin);bar(mid,t,.02,skin)
+     orb(...t,.068,.076,.068,mint,'#ffffff',7)
+     glowDisc(t[0]+.02,t[1],t[2],.16,.16,0,mint,.42)
    }
+   // Three expressive glossy alien eyes with crisp white catchlights.
    for(const j of [-1,0,1]){
-     const t=-2.64+j*.76,p=[cx+.259*cos(t),h+.038-.056*j*j,cz+.26*sin(t)]
-     orb(...p,.099,.115,.088,paper,cream)
-     orb(...plus(p,[-.065,-.01,-.014]),.049,.066,.067,ink)
-     orb(...plus(p,[-.081,.017,.035]),.022,.021,.022,cream)
+     const t=-2.64+j*.76,p=[cx+.264*cos(t),h+.04-.056*j*j,cz+.264*sin(t)]
+     orb(...p,.102,.118,.09,paper,cream)
+     orb(...plus(p,[-.066,-.01,-.014]),.052,.068,.069,ink)
+     orb(...plus(p,[-.083,.02,.036]),.025,.024,.025,'#ffffff')
    }
  }
  handler(-48.9,65.5,true)
  handler(-53.5,65.5,false)
  handler(-57,72.4,false,true)
- // Deep drawer bays, amber grips, back boards, spanner silhouettes & task lamps.
- for(const [x,hue,lamp] of [[-48.5,'#4158c8','#ffd782'],[-55.1,'#176a81','#ffd479'],[-61.7,'#ae1555','#ff4da1']]){
+
+ // ======================================================================================================
+ // 4. LEFT WORK-STATION LINE: GLOWING HEADER LIGHTBOXES, ORGANIZED PEGBOARDS & BENCHTOP STORIES
+ // ======================================================================================================
+ const stations=[
+   [-48.5,'#355ad6','#6fd6ff','#ffe08a','inspect'],
+   [-55.1,'#147a87','#5affdc','#ffd980','unpack'],
+   [-61.7,'#b51458','#ff5aa8','#ff5ca8','reject']
+ ]
+ for(const [x,hue,glow,lamp,role] of stations){
+   // Recessed drawer bays with chunky amber handles & dark toe-kick plinth.
+   block(x,.13,64.12,4.34,.08,.12,ink,navy)
    for(let i=-2;i<=2;i++)for(const y of [.362,.726]){
-     block(x+i*.837,y,64.181,.796,.324,.077,navy,hue,.027)
-     block(x+i*.837,y+.068,64.248,.339,.067,.067,orange,gold)
+     block(x+i*.837,y,64.181,.796,.324,.078,navy,hue,.028)
+     block(x+i*.837,y+.068,64.25,.35,.07,.07,orange,gold,.014)
    }
-   block(x,1.982,62.65,4.33,1.865,.102,navy,'#67568c')
+   // Glowing beveled header lightbox frame, LED edge bars & angled hazard end-tab on far/right end (x-2.18).
+   block(x,3.68,64.08,4.52,.72,.14,ink,navy,.03)
+   block(x,4.03,64.15,4.48,.055,.16,glow,cream)
+   block(x,3.33,64.15,4.48,.055,.16,glow,cream)
+   for(const s of both)block(x+2.21*s,3.68,64.15,.08,.68,.16,orange,gold)
+   if(role!=='reject'){
+     const hx=x-2.18
+     block(hx,3.68,64.185,.34,.64,.05,ink,navy)
+     for(let k=-2;k<=2;k++)bar([hx-.11,3.46+k*.11,64.215],[hx+.11,3.62+k*.11,64.215],.034,role==='inspect'?gold:rose,.016)
+   }
+   // Sculpted hooded under-header warm task-light canopy & soft warm light pool on the bench.
+   block(x,3.16,63.84,4.46,.16,.58,ink,hue,.04)
+   block(x,3.05,63.86,4.12,.06,.42,lamp,cream)
+   glowDisc(x,3.0,63.88,1.9,.55,1,lamp,.26)
+   // Organized perforated pegboard with station-specific faceted tools, clipboards, tape rolls & shelves.
+   block(x,1.982,62.65,4.34,1.87,.105,navy,'#5f5288',.02)
+   for(const py of [1.48,1.96,2.44])block(x,py,62.71,4.1,.025,.02,ink) // pegboard rail tracks
    block(x,2.962,62.679,4.48,.145,.351,ink,hue)
    block(x,2.88,62.724,4.06,.052,.277,lamp,cream)
-   block(x,3.134,64.014,4.66,.082,.248,hue,lamp)
-   for(let j=-3;j<=3;j++){
-     const u=x+j*.512,k=[aqua,steel,gold,rose][(j+4)%4]
-     block(u,2.214,62.74,.084,.44+(j%2)*.12,.08,ink,k)
-     for(const s of both)bar([u,2.401,62.75],[u+s*.092,2.543,62.75],.032,k)
-     block(u,1.911,62.76,.131,.167,.09,k)
+   if(role==='inspect'){
+     // Assorted wrenches & calipers (left half), yellow tape roll, hanging manifest clipboard & spare scanner holster.
+     for(let j=0;j<4;j++){
+       const u=x-1.65+j*.46,k=[sky,gold,rose,steel][j],len=.42+(j%2)*.14
+       block(u,2.18,62.75,.075,len,.065,ink,k)
+       for(const s of both)bar([u,2.18+len*.46,62.76],[u+s*.088,2.18+len*.68,62.76],.03,k)
+       drum(u,2.18-len*.52,62.76,.075,.055,k,2,6)
+     }
+     drum(x+.25,2.24,62.77,.17,.08,gold,2,10);drum(x+.25,2.24,62.82,.085,.04,ink,2,8) // inspection tape roll
+     block(x+.88,2.15,62.75,.38,.52,.04,cobalt,sky,.02) // hanging manifest clipboard
+     block(x+.88,2.13,62.78,.31,.42,.02,paper,cream)
+     block(x+.88,2.39,62.79,.16,.065,.04,gold,sun)
+     for(let l=0;l<4;l++)block(x+.88,2.26-l*.07,62.8,.22,.018,.012,navy)
+     block(x+1.52,2.16,62.76,.22,.34,.14,ocean,aqua,.03) // spare scanner holster
+     block(x+1.52,2.32,62.78,.14,.12,.16,navy,sky)
+     block(x+1.15,1.52,62.82,1.15,.055,.22,navy,steel) // wall parts tray
+     for(let p=0;p<3;p++)drum(x+.82+p*.32,1.62,62.82,.085,.14,[gold,rose,aqua][p],1,6)
+   }else if(role==='unpack'){
+     for(let j=0;j<4;j++){
+       const u=x-1.6+j*.45,k=[aqua,gold,orange,steel][j],len=.38+((j+1)%2)*.14
+       block(u,2.2,62.75,.072,len,.062,ink,k)
+       for(const s of both)bar([u,2.2+len*.44,62.76],[u+s*.08,2.2+len*.64,62.76],.028,k)
+     }
+     for(const [dx,c] of [[.26,gold],[.66,'#9e42e8']]){
+       drum(x+dx,2.24,62.77,.15,.075,c,2,10);drum(x+dx,2.24,62.815,.075,.04,ink,2,8)
+     }
+     block(x+1.22,2.16,62.75,.36,.48,.04,ocean,mint,.02) // unpacking checklist clipboard
+     block(x+1.22,2.14,62.78,.28,.38,.02,paper,cream)
+     block(x+1.22,2.37,62.79,.14,.06,.04,gold,sun)
+     block(x+.7,1.52,62.82,1.3,.055,.24,navy,aqua) // small wall shelf with spare toy parts
+     orb(x+.36,1.65,62.82,.09,.09,.09,rose,cream,6)
+     block(x+.74,1.64,62.82,.22,.16,.14,gold,sun,.02)
+     drum(x+1.12,1.64,62.82,.095,.07,cobalt,2,8)
+   }else{
+     for(let j=-2;j<=2;j++){
+       const u=x+j*.62,k=j%2?rose:gold
+       block(u,2.18,62.75,.12,.38,.05,ink,k,.015)
+       drum(u,2.42,62.76,.05,.04,steel,2,6)
+     }
+     block(x+1.2,1.8,62.76,.36,.46,.04,plum,rose,.02)
+     block(x+1.2,1.78,62.79,.28,.36,.02,paper)
    }
    for(const s of both){
-     bar([x+s*2.063,2.82,62.66],[x+s*2.063,3.236,64.05],.042,gold)
-     block(x+2.11*s,3.65,64.146,.075,.568,.104,gold)
+     bar([x+s*2.063,2.82,62.66],[x+s*2.063,3.236,64.05],.044,gold)
    }
-   shade(x,63.65,2.32,1.22,1.063,lamp,.46)
+   shade(x,63.65,2.36,1.25,1.063,lamp,.48)
  }
- // Inspection lamp on a pantograph, cyan barcode fan and pistol.
+ // 4 • INSPECT benchtop: taped parcel, twin-strut brass pantograph magnifier with warm ring-light,
+ // cyan barcode fan, battered thermos with crane sticker, digital scale & mini toy starfighter tray.
  const parcel=-49.774
- block(parcel,1.278,64.007,.693,.445,.523,'#c97444','#ffc974',.035)
- ticket(parcel+.352,1.298,64.08,.276,.195)
- pipe([[-50.446,1.05,63.878],[-50.446,2.121,63.878],[-50.12,2.414,63.91],[-49.83,2.026,63.97]],.035,gold)
- for(const [x,y] of [[-50.446,2.121],[-50.12,2.414]])drum(x,y,63.93,.094,.16,navy,2,8)
- const lens=ring(-49.775,1.946,64.005,.349,.277,1,14).map(([x,y,z])=>[x,y+.53*(x+49.775),z])
- pipe([...lens,lens[0]],.04,steel)
- overlay(lens,'#40f2ff',.27)
- bar([-49.308,1.325,64.943],[-49.308,1.433,64.852],.044,ink)
- bar([-49.308,1.433,64.952],[-49.331,1.404,64.69],.062,navy)
- block(-49.333,1.401,64.681,.093,.047,.028,mint)
- overlay([[-49.33,1.407,64.68],[parcel+.36,1.23,64.061],[parcel+.36,1.366,64.162]],'#4cffff',[.87,.18,.42])
- drum(-50.151,1.298,64.222,.095,.5,ocean)
- drum(-50.151,1.565,64.222,.073,.073,ink)
- // Parcel printer and continuous ticket roll. Toy is held by the rear coupler.
- block(-55.66,1.28,63.974,.633,.449,.615,navy,steel,.07)
- block(-55.66,1.367,64.29,.461,.068,.039,ink)
- const roll=[[-55.66,1.377,64.297],[-55.66,1.344,64.507],[-55.66,1.152,64.53],[-55.66,1.017,64.471]]
+ block(parcel,1.278,64.007,.7,.45,.53,'#c97444','#ffc974',.036)
+ block(parcel,1.506,64.007,.71,.014,.095,'#8744d6','#b97aff') // purple seam tape across carton top
+ ticket(parcel+.356,1.298,64.08,.28,.198)
+ for(const dz of [-.045,.045]){
+   pipe([[-50.446,1.05,63.878+dz],[-50.446,2.12,63.878+dz],[-50.12,2.42,63.91+dz],[-49.82,2.02,63.97+dz]],.026,gold)
+ }
+ drum(-50.446,1.09,63.878,.15,.08,navy,1,8)
+ for(const [x,y] of [[-50.446,2.12],[-50.12,2.42]])drum(x,y,63.92,.1,.2,navy,2,8),drum(x,y,64.03,.055,.04,gold,2,6)
+ const lens=ring(-49.775,1.946,64.005,.365,.29,1,14).map(([x,y,z])=>[x,y+.53*(x+49.775),z])
+ pipe([...lens,lens[0]],.045,steel)
+ pipe([...lens.map(p=>plus(p,[0,-.038,0])),plus(lens[0],[0,-.038,0])],.022,sun) // glowing ring-light underside
+ overlay(lens,'#40f2ff',.3)
+ // Chunky teal-and-navy barcode pistol scanner + layered cyan laser scan fan hitting the barcode!
+ bar([-49.308,1.325,64.943],[-49.308,1.438,64.848],.046,ink)
+ bar([-49.308,1.438,64.956],[-49.332,1.404,64.685],.065,ocean)
+ block(-49.334,1.401,64.676,.098,.05,.03,mint)
+ glowDisc(-49.334,1.401,64.655,.09,.07,2,'#66ffff',.65)
+ overlay([[-49.33,1.407,64.67],[parcel+.364,1.21,64.02],[parcel+.364,1.385,64.17]],'#4cffff',[.88,.22,.46])
+ overlay([[-49.33,1.407,64.67],[parcel+.366,1.28,64.04],[parcel+.366,1.32,64.15]],'#c8ffff',[.92,.55,.65])
+ // Battered teal flask with tiny smiling crane emblem sticker.
+ drum(-50.151,1.298,64.222,.098,.5,ocean)
+ drum(-50.151,1.568,64.222,.075,.076,ink)
+ drum(-50.151,1.34,64.315,.055,.018,gold,2,8);drum(-50.151,1.34,64.326,.04,.012,navy,2,8)
+ // Compact digital bench scale & tiny faceted teal/gold toy starfighter being inspected on the right side of the bench.
+ block(-47.55,1.11,63.76,.56,.11,.48,navy,steel,.03)
+ block(-47.55,1.175,63.76,.46,.024,.38,steel,paper)
+ block(-47.55,1.12,64.01,.28,.065,.025,ink);block(-47.55,1.12,64.026,.22,.04,.012,mint)
+ block(-48.5,1.50,63.4,.36,.12,.22,ocean,aqua,.03)
+ for(const s of both)bar([-48.5,1.51,63.4+s*.1],[-48.62,1.48,63.4+s*.28],.032,gold)
+ orb(-48.36,1.56,63.4,.08,.065,.07,sun,cream,6)
+
+ // 3 • UNPACK benchtop: label printer on steel pedestal with cyan LCD & cascading barcode ticket roll,
+ // open carton filler, and jewel-colored toy locomotive with cowcatcher, headlamp & brass bands!
+ block(-55.66,.58,64.22,.56,.94,.48,navy,'#4b4e84',.03) // steel pedestal stand beside bench drawers
+ block(-55.66,1.28,63.974,.64,.455,.62,navy,steel,.072)
+ block(-55.66,1.41,64.292,.28,.12,.03,ink);block(-55.66,1.41,64.31,.23,.085,.014,sky)
+ orb(-55.44,1.41,64.305,.026,.026,.02,lime,cream,5)
+ block(-55.66,1.325,64.29,.465,.055,.04,ink)
+ const roll=[[-55.66,1.34,64.298],[-55.66,1.31,64.51],[-55.66,1.12,64.535],[-55.66,.96,64.47]]
  for(let i=1;i<roll.length;i++){
    const a=roll[i-1],b=roll[i]
-   quad(plus(a,[.126,0,0]),plus(a,[-.126,0,0]),plus(b,[-.126,0,0]),plus(b,[.126,0,0]),paper,tone(paper,.86),paper,paper)
+   quad(plus(a,[.13,0,0]),plus(a,[-.13,0,0]),plus(b,[-.13,0,0]),plus(b,[.13,0,0]),paper,tone(paper,.86),paper,paper)
  }
- for(const y of [1.23,1.27,1.312])block(-55.66,y,64.542,.197,.013,.015,navy)
- block(-53.751,1.706,64.351,.748,.125,.29,plum,rose)
- drum(-53.84,1.855,64.353,.151,.493,aqua,0)
- block(-53.522,1.921,64.352,.235,.392,.326,plum,rose,.033)
- block(-53.522,2.14,64.352,.277,.056,.378,gold)
- block(-53.532,1.988,64.525,.136,.125,.021,navy)
- drum(-53.949,2.058,64.35,.055,.178,navy);drum(-53.949,2.134,64.35,.096,.062,gold)
- for(const s of both)for(const u of [-.25,0,.25]){
-   drum(-53.751+u,1.633,64.351+s*.167,.094,.068,navy,2,8)
-   drum(-53.751+u,1.633,64.351+s*.207,.051,.021,sun,2,8)
+ for(const y of [1.26,1.21,1.16,1.08])block(-55.66,y,64.544,.2,.015,.015,ink)
+ // Jewel-colored toy train engine lifted clear of the open carton.
+ block(-53.751,1.706,64.351,.77,.128,.296,plum,rose,.02)
+ drum(-53.845,1.86,64.353,.154,.505,aqua,0)
+ for(const bx of [-53.98,-53.72])drum(bx,1.86,64.353,.162,.042,gold,0,10) // brass boiler bands
+ drum(-53.78,2.04,64.353,.072,.09,gold,1,8) // brass steam dome
+ drum(-54.105,1.87,64.353,.088,.045,gold,0,8);orb(-54.135,1.87,64.353,.022,.06,.06,cream,'#ffffff',6) // headlamp
+ // Faceted golden cowcatcher at the locomotive nose.
+ tri([-54.24,1.64,64.353],[-54.12,1.64,64.21],[-54.12,1.77,64.353],orange,gold,sun)
+ tri([-54.24,1.64,64.353],[-54.12,1.77,64.353],[-54.12,1.64,64.495],orange,sun,gold)
+ block(-53.52,1.926,64.352,.242,.4,.332,plum,rose,.034)
+ block(-53.52,2.148,64.352,.286,.06,.386,gold,sun,.02)
+ block(-53.53,1.995,64.528,.145,.13,.022,navy);block(-53.53,1.995,64.542,.11,.095,.012,mint)
+ drum(-53.955,2.065,64.35,.058,.185,navy);drum(-53.955,2.145,64.35,.104,.065,gold)
+ for(const s of both){
+   for(const u of [-.25,0,.25]){
+     drum(-53.751+u,1.633,64.351+s*.169,.096,.07,navy,2,8)
+     drum(-53.751+u,1.633,64.351+s*.21,.054,.024,sun,2,8)
+   }
+   bar([-54.0,1.633,64.351+s*.22],[-53.5,1.633,64.351+s*.22],.016,gold) // wheel connecting rod
  }
- // The cage's east-facing sign remains readable from the clean lanes.
+
+ // Quarantine cage: east-facing sign, glowing rooftop warning beacon, cracked leaking crate & alien ooze glow.
  block(-59.62,2.929,67.51,.102,.637,3.61,plum,rose)
  sign('Quarantine',-59.559,2.94,67.51,3.48,.578,'#b71057',Math.PI/2,cream)
- for(const z of [66.05,68.99])drum(-59.6,3.309,z,.128,.196,rose)
- for(let i=0;i<4;i++)orb(-60.212,.288+i*.249,67.968,.092,.21,.11,'#a3df26',sun)
- block(-60.27,1.272,67.951,.763,.481,.864,'#c16032',gold,.062)
- for(const z of [67.633,68.257])block(-60.27,1.274,z,.78,.51,.076,plum,rose)
- drum(-60.26,.147,67.88,.559,.035,'#a8e743',1,9,.724)
- shade(-60.03,66.3,2.52,3.21,.159,rose,.33)
+ for(const z of [66.05,68.99])drum(-59.6,3.309,z,.132,.2,rose),glowDisc(-59.55,3.35,z,.24,.24,0,rose,.45)
+ glowDisc(-62.0,3.22,67.5,.88,.88,0,'#ff4a7e',.42)
+ for(let i=0;i<4;i++)orb(-60.212,.288+i*.249,67.968,.098,.215,.115,'#a6eb28',sun)
+ block(-60.27,1.272,67.951,.768,.485,.868,'#c16032',gold,.062)
+ bar([-60.62,1.53,67.95],[-59.9,1.64,67.95],.038,'#d68348',.42) // cracked ajar crate lid
+ for(const z of [67.633,68.257])block(-60.27,1.274,z,.785,.515,.078,plum,rose)
+ tri([-59.87,1.39,67.95],[-59.87,1.18,67.82],[-59.87,1.18,68.08],gold,orange,orange) // hazard warning triangle
+ drum(-60.26,.147,67.88,.58,.035,'#a8e743',1,9,.74)
+ shade(-60.26,67.88,.85,.95,.152,'#a8f542',.38)
+ shade(-60.03,66.3,2.52,3.21,.159,rose,.35)
 
- // Jamb buffers sit entirely on the solid piers, with no loss of opening width.
+ // ======================================================================================================
+ // 5. WEST WALL DOORS 3 & 4: JAMB BUFFERS, ROLL-UP SHUTTERS, PIER CONTROL KIOSK & FLOOR SUNBEAMS
+ // ======================================================================================================
+ // Wall-mounted dock control kiosk on the solid pier between Door 3 (<=75.8) and Door 4 (>=78.2).
+ block(-64.78,1.02,77.0,.14,1.82,.16,navy,steel)
+ block(-64.72,1.76,77.0,.24,.66,.58,ink,navy,.04)
+ block(-64.59,1.83,77.0,.03,.34,.42,ocean,'#6bf7ff')
+ glowDisc(-64.56,1.83,77.0,.3,.25,0,'#6bf7ff',.32)
+ orb(-64.58,1.58,76.88,.035,.045,.045,rose,cream,6)
+ orb(-64.58,1.58,77.12,.035,.045,.045,lime,cream,6)
  for(const z of [73.5,80.5]){
    for(const s of both){
      const u=z+s*2.675
      block(-64.888,2.451,u,.212,4.88,.333,ink,navy)
      for(let i=0;i<8;i++)bar([-64.762,.25+.573*i,u-.116],[-64.762,.533+.573*i,u+.116],.097,gold,.029)
-     drum(-64.756,5.42,z+s*1.52,.214,.158,navy,0)
-     drum(-64.662,5.42,z+s*1.52,.135,.074,s>0?'#ff366b':'#4effa1',0)
+     drum(-64.756,5.42,z+s*1.52,.218,.16,navy,0)
+     const lc=s>0?'#ff366b':'#4effa1'
+     drum(-64.662,5.42,z+s*1.52,.138,.076,lc,0)
+     glowDisc(-64.61,5.42,z+s*1.52,.36,.36,0,lc,.42)
    }
    for(let i=0;i<5;i++)block(-65.51,3.383+i*.28,z,.061,.256,4.768,'#514070','#949bd2')
    block(-65.498,3.293,z,.102,.071,4.8,navy,orange)
    for(let i=-4;i<=4;i++)block(-63.564,.133,z+.496*i,1.417,.008,.032,navy)
  }
- // Window light falls diagonally across the cage. Open triangular shadow between chords.
+ // Window light falls diagonally across the cage. Open triangular truss shadow between chords.
  const sunP=(x,u)=>[x,.148,68.84+(x+56)*.295+u]
- for(const [a,b,l,r] of [[-2,-1,0,.34],[-1,1.48,.34,.28],[1.48,2,.28,0]]){
+ for(const [a,b,l,r] of [[-2,-1,0,.35],[-1,1.48,.35,.29],[1.48,2,.29,0]]){
    overlay([sunP(-56,a),sunP(-56,b),sunP(-47,b),sunP(-47,a)],'#ffdd62',[l,r,r,l])
  }
- for(const u of [-.61,.57])overlay([sunP(-56,u-.077),sunP(-47,u-.077),sunP(-47,u+.077),sunP(-56,u+.077)],ink,.43)
+ for(const u of [-.61,.57])overlay([sunP(-56,u-.077),sunP(-47,u-.077),sunP(-47,u+.077),sunP(-56,u+.077)],ink,.44)
  for(let i=0;i<9;i++){
    const x=-56+i,u=i%2?.555:-.555
-   overlay([sunP(x-.103,u),sunP(x+.103,u),sunP(x+1.1,-u),sunP(x+.9,-u)],ink,.42)
+   overlay([sunP(x-.103,u),sunP(x+.103,u),sunP(x+1.1,-u),sunP(x+.9,-u)],ink,.43)
  }
- shade(X,Q,1.71,1.86,.166)
+ shade(X,Q,1.74,1.88,.166)
  shade(-57,72.44,1.03,.48,.148)
  flush()
 }
