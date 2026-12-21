@@ -7,7 +7,7 @@ import {ctx,cos,sin} from './model.mjs'
 const ink='#14121c',gun='#2c2b36',steel='#9aa3b8'
 // Colourways: body, trim, eye/pad glow, seat. Spread in value so they separate in grayscale as well as colour.
 export const WAYS={
- night:{body:'#4a4a58',trim:'#f0b848',glow:'#ffb040',seat:'#f08a2a'},   // the source art: gunmetal, amber, orange seats
+ night:{body:'#5c6078',trim:'#f0b848',glow:'#ffb040',seat:'#f08a2a'},   // the source art: gunmetal, amber, orange seats
  frost:{body:'#dfe6f5',trim:'#8aa0cf',glow:'#7fe3ff',seat:'#3b4a8c'},
  moss: {body:'#2d8a72',trim:'#d8f07a',glow:'#b6ff5a',seat:'#f4efc0'},
  berry:{body:'#c2306d',trim:'#ffd0e0',glow:'#ffb040',seat:'#2a2438'},
@@ -96,7 +96,9 @@ function rig(art,cx,cz,a=0,s=1,hero=false){
 const type={
  V:['00264660'],E:['60000666','0353'],Y:['003360','3336'],R:['06005061532356'],
  S:['600003636606'],C:['60000666'],O:['105061655616050110'],U:['000516566560'],T:['0060','3036'],
- G:['60501001051656656333'],0:['105061655616050110'],7:['006026']
+ G:['60501001051656656333'],0:['105061655616050110'],7:['006026'],
+ 1:['1230','3036'],2:['006063030666'],3:['00606606','2363'],4:['000363','5056'],5:['600003636606'],
+ 6:['600006666303'],8:['0060660600','0363'],9:['630300606606']
 }
 function inlay(f,word,point,size,col,slant=.24){
  for(let j=0;j<word.length;j++)for(const path of type[word[j]]){
@@ -181,7 +183,7 @@ function lamp(f,z,w,sharp){
  }
 }
 
-function scout(f,w,sharp){
+function scout(f,w,sharp,idx=0){
  const {hero,hull,rod,line,jewel,face,tri,turn,pool}=f
  const B=w.body,A=w.trim,S=sharp?gun:w.seat
  pool(0,0,2.08,1.18,'#150c26','#4a3b5e')
@@ -281,6 +283,36 @@ function scout(f,w,sharp){
  const driver=sharp?0:.4
  rod([.312,1.23,driver],[.033,1.456,driver],.041,ink)
  line([[-.029,1.574,driver-.187],[.018,1.428,driver-.129],[.018,1.428,driver+.129],[-.029,1.574,driver+.187]],.038,gun)
+ if(!hero){
+   // Sky glint across the hood, so every model has a glossy shoulder under the sun.
+   tri([.5,1.337,-.26],[.88,1.337,-.02],[.64,1.337,-.06],'#a8dcff','#ffffff','#7ab6e8')
+   tri([.78,1.337,.08],[1.0,1.337,.26],[.62,1.337,.27],'#ffffff','#bfe6ff','#8cc4ee')
+   const side=idx%2?1:-1, m=(x,y,z)=>[x,y,z*side]
+   if(sharp){
+     // Single-seat interceptor: twin swept tail fins with lit tips and a glowing spine strip.
+     for(const t of sides){
+       const g=(x,y,z)=>[x,y,z*t]
+       tri(g(-.82,1.165,.84),g(-1.72,1.165,.84),g(-2.12,1.86,.9),A,B,w.glow)
+       tri(g(-.82,1.165,.84),g(-1.5,1.62,.86),g(-2.12,1.86,.9),B,w.glow,'#ffffff')
+       jewel(g(-2.14,1.9,.9),.05,.1,.05,w.glow,'#ffffff',4)
+     }
+   }else{
+     // Family car: a pennant mast with a lit finial, a lit bead rail along the roof tube and two wrapped parcels on the tray.
+     const top=m(-1.45,2.7,.55)
+     rod(m(-1.45,1.17,.55),top,.025,pewter,.02,4)
+     tri(top,shift(top,-.7,-.16,0),shift(top,-.42,-.5,0),w.trim,w.glow,A)
+     tri(shift(top,-.42,-.5,0),shift(top,-.7,-.16,0),shift(top,-.95,-.45,0),w.glow,'#ffffff',w.trim)
+     jewel(shift(top,0,.1,0),.06,.11,.06,w.glow,'#ffffff',5)
+     for(const t of sides)for(let i=0;i<6;i++){
+       const k=i/5, [x,y,z]=[-1+1.504*k,2.136-.074*k,t*.488]
+       jewel([x,y+.045,z],.035,.05,.035,i%2?w.glow:'#ffffff',cream,4)
+     }
+     for(const [x,z,hh,c1,c2] of [[-1.28,-.18,.3,w.glow,w.trim],[-1.36,.24,.22,w.trim,w.seat]]){
+       hull([[1.2,x,.2,.19,c1,z],[1.2+hh*.9,x,.2,.19,c1,z],[1.2+hh,x,.15,.15,c2,z]],.22)
+       line([[x-.2,1.2+hh*.95,z],[x+.2,1.2+hh*.95,z]],.02,gold,3)
+     }
+   }
+ }
  if(!hero)return
  // Amber steering yoke grips and sculpted cockpit instrument binnacle with glowing pips.
  for(const t of sides)rod([-.029,1.574,driver+t*.187],[.005,1.472,driver+t*.148],.044,gold,.044,5)
@@ -497,6 +529,23 @@ function commuter(f,id){
  }
 }
 // Violet slate, countersunk docking studs, paired guide lamps, curb planters and flush bay seams.
+// Colour-coded bay markings: a lit dash line down both stall edges and a lane-end plaque with the stall number.
+// Painted flat on the slate; nothing rises above 0.1 m, so lanes, crossing and walks stay clear.
+function bayMarks(f,key,x,X,z,Z,south){
+ const {face,tri,line}=f, w=BAY[key]||{body:'#575a8c',trim:'#ffc75a',glow:'#ffefb8'}
+ const d=south?-1:1, e=south?Z:z
+ for(const u of [x+.2,X-.2])for(let t=.95;t<5.2;t+=.85){
+   const a=e+d*t,b=e+d*(t+.5)
+   face([u-.045,.068,a],[u+.045,.068,a],[u+.045,.068,b],[u-.045,.068,b],w.glow,w.trim)
+ }
+ const cx=(x+X)/2, r=1.12, q=(u,v)=>[cx+(south?-u:u),.071,e+d*(.12+v)]
+ // Octagonal plaque, trim border, deep indigo field.
+ const oct=[[-r,.14],[-r+.14,0],[r-.14,0],[r,.14],[r,.66],[r-.14,.8],[-r+.14,.8],[-r,.66]]
+ for(let i=1;i<oct.length-1;i++)tri(q(...oct[0]),q(...oct[i]),q(...oct[i+1]),'#1f1740','#2b2150','#241a48')
+ line(oct.concat([oct[0]]).map(([u,v])=>q(u,v)),.022,w.trim,4)
+ const num=key.length*9-3, size=.074
+ inlay(f,key,(u,v)=>{const P=q(u-num*size/2,.62-v);P[1]=.095;return P},size,w.glow,0)
+}
 function parkingCourt(art,D){
  const f=rig(art,0,0),{face,turn,tri,line,hull}=f
  for(const [key,[x,X,z,Z]] of Object.entries(D.stalls)){
@@ -519,15 +568,10 @@ function parkingCourt(art,D){
      hull([[.04,(x+X)/2,1.22,.19,'#2e1e42',z-.16],[.18,(x+X)/2,1.16,.15,'#574372',z-.16],[.22,(x+X)/2,1.08,.11,'#8a70a6',z-.16]],.22)
      face([x+.45,.224,z-.19],[X-.45,.224,z-.19],[X-.45,.224,z-.13],[x+.45,.224,z-.13],gold,cream)
    }
+   bayMarks(f,key,x,X,z,Z,south)
    const v=south?Z-.151:z+.151
    face([x+.384,.065,v-.02],[X-.384,.065,v-.02],[X-.384,.065,v+.02],[x+.384,.065,v+.02],'#2ec9cc','#9affea')
    if(hero){
-     const stencil=(u,v)=>[-32.49-u,.067,-29.322-.96*v]
-     // Subtle recessed plaque, crisp octagonal border and high-contrast G07 inlay.
-     const outline=[[-.07,-.068],[.858,-.068],[.93,.012],[.93,.208],[.858,.288],[-.07,.288],[-.134,.208],[-.134,.012],[-.07,-.068]]
-     face(stencil(-.12,-.06),stencil(.91,-.06),stencil(.91,.28),stencil(-.12,.28),'#4d4470','#574d7c')
-     inlay(f,'G07',stencil,.035,'#ffe8c8',0)
-     line(outline.map(([u,w])=>stencil(u,w)),.013,'#e8c5ba',4)
      // Three sculpted 4-petal coral blossom clusters fallen between G06's golden prow and G07's hover glow.
      for(const [bx,bz,rot,sc] of [[-31.16,-31.22,.4,1],[-31.04,-30.82,1.1,.92],[-31.28,-30.46,.8,1.08]]){
        for(let p=0;p<4;p++){
@@ -741,6 +785,12 @@ function verge(art,D){
  }
 }
 
+// Stall, model, colourway for the eight VEYRs. Bay markings and cars share the colourway.
+const PLAN=[
+['G04',11,'night'],['G07',10,'night'],['G10',11,'violet'],['G13',10,'moss'],
+  ['G19',10,'berry'],['G22',11,'tide'],['G25',10,'sun'],['G28',11,'frost']
+]
+const BAY=Object.fromEntries(PLAN.map(([k,,way])=>[k,WAYS[way]]))
 // Painted wayfinding on the lot lane. Flat shapes lie on the ground; dir is radians in plan (0 east, pi/2 north).
 const qx=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,0))
 function flat(kind,x,top,z,w,len,c,dir=0,lit=false,t=.012){
@@ -830,17 +880,14 @@ export default function build(){
  }
  farTraveler(art)
  art.finish('Guest court · commuter pods and docking lights')
- const plan=[ // stall, model, colourway
-  ['G04',11,'night'],['G07',10,'night'],['G10',11,'violet'],['G13',10,'moss'],
-  ['G19',10,'berry'],['G22',11,'tide'],['G25',10,'sun'],['G28',11,'frost']
- ]
+ const plan=PLAN
  plan.forEach(([k,model,way],i)=>{
    const [x,X,z,Z]=D.stalls[k], w=WAYS[way]
    const south=Z<-25                      // both rows park nose toward the lane, so the faces look across it
    const jitter=(((i*37)%11)-5)/5         // -1..1, fixed
    const yaw=(south?Math.PI/2:-Math.PI/2)+jitter*.03
    const f=rig(art,(x+X)/2+jitter*.04,(z+Z)/2+(south?.15:-.15),yaw,1.05,k==='G07')
-   scout(f,w,model===11)
+   scout(f,w,model===11,i)
    if(f.hero){
      family(f)
      art.finish('VEYR · G07 and G04')
