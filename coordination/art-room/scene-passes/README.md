@@ -28,3 +28,5 @@ Use the files under docs/plans/park/spring-arcade. Measure triangle and call cha
 | 09 | artSkywayLaunch | artEmberPeak |
 
 The low basin stays. Keep the Dripburger girl beside the name. Preserve the existing Radbug mark and the true SipZip character. Frame Mab with the mask and velvet. Gloxnor’s hands and teeth should read independently.
+
+[Set 03 · new target images and camera positions](03/README.md)
