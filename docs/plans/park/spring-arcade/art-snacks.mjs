@@ -16,6 +16,7 @@
 //   rules out the east end of the row, beside the Spindle screen, which is inside 21 m.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import curlLabelArt from './logos/curlcrop-label.png?inline'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d', DARK='#3a2230'
 const Y1=ctx.D.levels['1']+.08
@@ -279,8 +280,8 @@ function zoomchews(F,lz0,lz1,B){
 
 // ---- Curlcrop (Products #107; #108 Forest Gut is retired) -------------------------------------------------------------
 // Neon's jar, kept: green and gold, the gold spiral on the lid and down the green freshness seal, the seal sliding into the
-// U-shaped cutout of the paper wrap. Redrawn: the type (a heavy gold wordmark whose O is the spiral, a spaced "spiral crisps" line
-// and a small plant-grown line) and the crisps, now coral, magenta, amber, cream and teal so they read against the green wrap.
+// U-shaped cutout of the paper wrap. The label is now Local Astra's N6 NB3 lettering panel (logos/curlcrop-label.png, no bottom slogan);
+// the cutout, foil seal and lid spiral stay separate geometry. Redrawn: the crisps, now coral, magenta, amber, cream and teal so they read against the green wrap.
 // Built as a hero: a 0.5 m clear jar on a round plum plinth at the east end of the snack gondola.
 const CG='#2f4a2a', CGOLD='#e0b040', CRISP=['#ff6a3d','#e8408a','#ffb42a','#f6ecd0','#2bc4b4']
 function spiralMark(a,cx,cy,R,lw){
@@ -288,23 +289,10 @@ function spiralMark(a,cx,cy,R,lw){
  for(let t=0;t<=3.2*PI*2;t+=.1){const r=R*t/(3.2*PI*2),x=cx+r*cos(t),y=cy+r*sin(t);t?a.lineTo(x,y):a.moveTo(x,y)}
  a.stroke()
 }
-function curlLabel(a,w,h){
- a.fillStyle=CG;a.fillRect(0,0,w,h)
- a.strokeStyle=CGOLD;a.lineWidth=3;a.strokeRect(10,10,w-20,h-20)
- // wordmark: C U R L C R [spiral] P, one heavy gold line
- a.fillStyle=CGOLD;a.textBaseline='middle';a.textAlign='left';a.font='900 82px "Arial Black","Trebuchet MS",Verdana,sans-serif'
- const parts=['CURLCR','','P'], wd=[a.measureText('CURLCR').width,78,a.measureText('P').width], tot=wd[0]+wd[1]+wd[2], k=Math.min(1,(w-60)/tot)
- let x=(w-tot*k)/2
- a.save();a.translate(x,h*.34);a.scale(k,1);a.fillText('CURLCR',0,0);a.restore();x+=wd[0]*k
- spiralMark(a,x+wd[1]*k/2,h*.34,34,9);x+=wd[1]*k
- a.save();a.translate(x,h*.34);a.scale(k,1);a.fillText('P',0,0);a.restore()
- a.font='700 38px "Trebuchet MS",Verdana,sans-serif';a.textAlign='center'
- if(a.letterSpacing!==undefined)a.letterSpacing='10px'
- a.fillText('SPIRAL CRISPS',w/2,h*.58,w-60)
- a.fillRect(60,h*.7,w-120,3)
- if(a.letterSpacing!==undefined)a.letterSpacing='4px'
- a.font='600 26px "Trebuchet MS",Verdana,sans-serif'
- a.fillText('PLANT-GROWN · CRUNCH IN A CURL',w/2,h*.82,w-70)
+let curlTex
+function curlTexture(){
+ if(!curlTex){curlTex=new T.TextureLoader().load(curlLabelArt,()=>globalThis.study?.draw?.());curlTex.colorSpace=T.SRGBColorSpace;curlTex.anisotropy=4}
+ return curlTex
 }
 function sealSpiral(a,w,h){a.fillStyle=CG;a.fillRect(0,0,w,h);spiralMark(a,w/2,h/2,w*.32,6)}
 function curlcrop(F,B){
@@ -336,7 +324,9 @@ function curlcrop(F,B){
  mesh(new T.Mesh(new T.CylinderGeometry(r+.006,r+.006,.14,16,1,true),wrapM),0,y0+.19,0)
  mesh(new T.Mesh(new T.CylinderGeometry(r+.006,r+.006,.1,16,1,true,front+gap/2,tau-gap),wrapM),0,y0+.31,0)
  col(0,y0+.26,0,r+.007,.004,CGOLD)                                                 // gold edge at the cutout floor
- plate('snk-curl-label',480,420,curlLabel,-(r+.016),y0+.19,0,.17,.15)
+ {  // N6 lettering panel (Products #107, NB3 4K, centre-cropped to the label's 17:15): flat plane over the wrap strip below the cutout
+  const lab=new T.Mesh(new T.PlaneGeometry(.17,.15),new T.MeshBasicMaterial({map:curlTexture()}));lab.rotation.y=W;mesh(lab,-(r+.016),y0+.19,0)
+ }
  // gold lid and the green seal: over the lid, down the front, ending inside the cutout
  col(0,y0+H,0,r+.012,.07,'#d8a838'); col(0,y0+H+.07,0,r+.004,.012,'#f0c860')
  box(0,y0+H+.0825,0,.12+r*2,.006,.07,CG)                                           // strip across the lid top
