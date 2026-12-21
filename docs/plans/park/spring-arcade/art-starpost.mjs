@@ -159,6 +159,30 @@ export default function build(){
  for(const z of [4.15,7.85])P('box',.3,(TOP+.06+3.38)/2,z,.05,3.38-TOP-.06,.05,PLUM)
  sign('Comet capsules',XB-.3,3.8,6,4.0,.875,'#2a1550',W,'#fff0a6')
 
+ // ---------------- Queue entrance and service end of the ten lanes ----------------
+ // Floor inlays and overhead tabs only: nothing stands in the lanes. The north end of each queue pad (z 10.8) takes gold
+ // chevrons pointing south and a hanging JOIN tab; the south end below each till (z 3) takes a mint PAY bar with a token ring.
+ const LX=[-35.2,-32.8,-30.4,-28.0,-25.6,-23.2,-20.8,-18.4,-16.0,-13.6]
+ const PAD=Y+.035
+ LX.forEach((x0,i)=>{
+   const px=x0+1.475                                     // queue pad centre (pad x0+.8 .. x0+2.15)
+   // entrance: ink plate with two chevrons whose points face the till
+   box(px,PAD+.004,10.45,1.25,.008,.7,INK)
+   for(const zz of [10.62,10.3])for(const s of [-1,1])
+     box(px+s*.24,PAD+.012,zz+.09,.5,.008,.09,GOLD,0,s*.7,0,true)
+   // overhead tab, hung on two fine wires from the ceiling
+   const hx=px
+   for(const s of [-1,1])beam([hx+s*.4,3.3,10.55],[hx+s*.4,4.5,10.55],.012,PLUM)
+   sign('Join',hx,3.1,10.55,1.0,.34,INK,PI,GOLD)
+   // service end: mint bar and token ring just past the till, facing the Pay exit
+   const sx=x0+1.075
+   box(sx,PAD+.004,2.35,1.7,.008,.62,INK)
+   box(sx,PAD+.012,2.12,1.5,.008,.07,'#38efd2',0,0,0,true)
+   box(sx,PAD+.012,2.58,1.5,.008,.07,'#38efd2',0,0,0,true)
+   put('post',sx,PAD+.012,2.35,.17,.008,.17,GOLD,0,0,0,true)
+   put('post',sx,PAD+.016,2.35,.09,.008,.09,INK)
+ })
+
  // ---------------- S1/I: maker pin and sticker rail ----------------
  const IX=-10.0
 
