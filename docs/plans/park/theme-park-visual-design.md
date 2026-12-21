@@ -85,8 +85,8 @@ These choices govern the current study, [the Sixth Berth](spring-arcade/README.m
 - **Food court (Steven, Art Room review):** all packaged food and drink sits together in Pantry Row, a small food court beside the Sky Canteen and Canopy dining. Jelly Milk and the Melt House ice cream stand side by side with the vegetarian burger counter. Star Post carries no food. SipZip bottles are reusable water bottles shown with the outdoor gear and near the café.
 - **One jewelry section** in the Opal Atelier: the Calyx pieces, the Plume Shard pins, the wands and the Core Pulse family stand together.
 - **Soft-vinyl rooms** are named Figure Vault and Figure Nook. BOPIS sells no vinyl records.
-- **Listening Room** becomes a small alien sound garden of a few original instruments, with listening shells (director's call under Steven's "use your best judgment"; see the [instruments review](../../coordination/art-room/applied/instruments-review.md)).
-- **Art Room review:** Steven's numbered notes in [coordination/art-room](../../coordination/art-room/README.md) are permanent and read-only. What has been applied, and what is still open, is tracked in its [ledger](../../coordination/art-room/applied/ledger.md).
+- **Listening Room** becomes a small alien sound garden of a few original instruments, with listening shells (director's call under Steven's "use your best judgment"; see the [instruments review](../../../coordination/art-room/applied/instruments-review.md)).
+- **Art Room review:** Steven's numbered notes in [coordination/art-room](../../../coordination/art-room/README.md) are permanent and read-only. What has been applied, and what is still open, is tracked in its [ledger](../../../coordination/art-room/applied/ledger.md).
 
 ### What to test before choosing a plan
 
