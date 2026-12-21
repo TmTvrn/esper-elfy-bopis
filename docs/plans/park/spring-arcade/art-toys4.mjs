@@ -1756,6 +1756,6 @@ export default function build(){
    mat.forceSinglePass=true
    mesh(geo,mat,0,0,0,1,1,1).name=i?'Tuggle • lift scatter':'Tuggle • enamel and courier'
   })
-  pool('night2',33.0,F2+.02,42.1,1.4,LIME,.22);lamp('night2',33.3,F2+1.4,42.1,'#d8ff6a',2.5,4)
+  pool('night2',33.0,F2+.02,42.1,1.4,lime,.22);lamp('night2',33.3,F2+1.4,42.1,'#d8ff6a',2.5,4)
  }
 }
