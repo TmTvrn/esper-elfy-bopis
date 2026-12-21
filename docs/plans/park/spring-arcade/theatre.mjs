@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {placeCast} from './park-cast.mjs'
 
 // Local metres. The south wall is z=0. The viewer maps plan north into world space.
 const pi = Math.PI
@@ -60,7 +61,7 @@ export function theatre(group) {
   const {bulb, box, rod, curve, ring, finish} = workshop(group)
   const centre = 1.45
   const sides = [-1, 1]
-  const cheek = 0xffbfa0, silk = 0xffc850, jade = 0x70f7c6
+  const silk = 0xffc850, jade = 0x70f7c6
 
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
@@ -154,7 +155,15 @@ export function theatre(group) {
     rod(garnet,[x,.3,z+.27],[u,.3,v+.27],.3)
     rod(gold,lip(a),lip(b),.065)
     rod(gold,[x,.07,z],[u,.07,v],.05)
-    bulb(gilt, [x,.32,z-.02], .075,.135,.055)
+    // Paired segments form a scalloped brass arcade around the elliptical apron.
+    if (i%2===0) {
+      const trim = (t,y) => [rim(t)[0],y,rim(t)[1]-.055]
+      const step=pi/24
+      curve(gold,[trim(a,.08),trim(a+step*.43,.39),trim(b,.49),
+        trim(b+step*.57,.39),trim(b+step,.08)],.034)
+      box(gilt,trim(a,.34),.21,.21,.075,pi/4)
+      box(red,[x,.34,z-.11],.155,.155,.06,pi/4)
+    }
   }
   // Six wind-up jaws across the footlights.
   for (let i = -2.5; i < 3; i++) {
@@ -215,48 +224,10 @@ export function theatre(group) {
   bulb(gilt,[centre,6.92,14.72],.083,.23,.07)
 
 
-  // Mab Milktooth. All points on her split porcelain face share a cocked head axis.
-  // Lifted 0.3 m on a taller spindle so her shoes clear the heads of the row in front.
-  const lift = .3, doll = (x,y,z=15.95) => [centre+x,y+(y>.6?lift:0),z]
-  rod(gold,doll(0,.57),doll(0,.8),1.43,1.27,32)
-  rod(silk,doll(0,.8),doll(0,.87),1.25,1.25,32)
-  // Pale follow-spot pool keeps her red shoes readable after dark and in grey.
-  rod(0xfffbd9,doll(0,.87),doll(0,.885),.92,.92,32)
-  const face = (x,y,d=0) => doll(.39+.92*x+.39*y,3.41-.39*x+.92*y,15.8-d)
-  for (const s of sides) {
-    const hip=doll(.15*s,1.93), knee=doll(.18*s-.18,1.52), foot=doll(.27*s-.29,1.07)
-    rod(cheek,hip,knee,.092)
-    rod(cheek,knee,foot,.081)
-    bulb(bone,knee,.106)
-    bulb(red,foot,.19,.16,.31)
-    bulb(gold,doll(.27*s-.29,1.15,15.73),.069)
-    bulb(cheek,face(s*.35,0),.41,.72,.51,-.41)
-    bulb(0xe15a55,face(s*.42,-.016,.46),.193,.19,.09)
-    bulb(jade,face(s*.42,0,.5),.155,.155,.073)
-    bulb(ink,face(s*.42,0,.58),.043)
-    bulb(bone,face(s*.44,.05,.62),.036)
-    bulb(silk,face(s*.7,.5),.28,.106,.15,-.38+s*.56)
-    rod(silk,face(s*.61,.5),face(s*1.12,.04),.105,.01)
-    bulb(bone,face(s*.61,.49,.1),.109)
-    for(let i=-4;i<=4;i++) box(bone,face(s*.054,i*.126,.285),.093,.103,.097,-.41)
-  }
-  bulb(ink,face(0,0,.14),.127,.66,.148,-.41)
-  for (let i=-1;i<=1;i++) rod(gilt,face(.15*i,.59),face(.27*i,.96-.1*Math.abs(i)),.153,.01)
-  rod(silk,doll(0,1.86),doll(.04,2.35),.5,.2)
-  rod(red,doll(.04,2.3),doll(.1,2.68),.2,.28)
-  for(let i=-4;i<=4;i++) rod(i%2 ? gilt : gold,doll(.04,2.32),doll(.11*i,1.89,15.51+i*i*.02),.036,.074)
-  ring(gold,doll(-1.19,3.41,15.68),.44,.053,.46)
-  for(let i=0;i<8;i++) {
-    const t=i*pi/4
-    bulb(bone,doll(-1.19+.44*Math.cos(t),3.41+.21*Math.sin(t),15.68),.043,.11,.058)
-  }
-  for(const s of sides) {
-    const elbow=doll(.59*s,2.39), hand=doll(1.18*s,s<0?2.97:2.21,15.68)
-    rod(cheek,doll(.19*s,2.56),elbow,.106,.071)
-    rod(cheek,elbow,hand,.069,.052)
-    bulb(cheek,hand,.12)
-    for(let i=0;i<4;i++) rod(cheek,hand,doll(1.4*s-.054*i,hand[1]+.07*i,15.68),.037,.026)
-  }
+  // Leave the spindle and spot on stage. Cabinet 13 supplies the performer.
+  rod(gold,[centre,.57,15.95],[centre,1.1,15.95],1.43,1.27,32)
+  rod(silk,[centre,1.1,15.95],[centre,1.17,15.95],1.25,1.25,32)
+  rod(0xfffbd9,[centre,1.17,15.95],[centre,1.185,15.95],.92,.92,32)
 
   // Split guardian, and the smaller face peeking out at the right wing.
   ring(ink,[-6.89,2.91,15.52],2.56,.33)
@@ -273,6 +244,7 @@ export function theatre(group) {
       curve(0x594661,[[a,4.45,15.47],[a+s*.1,4.48-i*.15,14.95],[a+s*.17,4.06-i*.22,14.89]],.074)
     }
   }
+  const doll = (x,y,z) => [centre+x,y+.3,z]
   curve(0x536234,[doll(5.14,.61,16.8),doll(4.27,1.3,16.8),doll(3.55,2.44,16.65),doll(2.58,2.86,16.34)],.19)
   bulb(0x9b9050,doll(2.44,2.75,16.35),.41,.48,.34,-.52)
   for (const s of sides) {
@@ -288,6 +260,9 @@ export function theatre(group) {
   bulb(gilt,[-4.2,1.08,12.6],.18,.2,.1)
   for(let i=-2;i<=2;i++) rod(gilt,[-4.2,1.09,12.6],[-4.2+i*.14,1.5-i*i*.058,12.55],.055,.036)
   finish()
+
+  // The one-metre R3 GLB faces +Z. Cancel the hall's north-axis reflection.
+  placeCast(group,'mab_milktooth',vec([centre,1.185,15.95]),[3,3.5,1.2],0,true)
 }
 
 export function sluice(group) {

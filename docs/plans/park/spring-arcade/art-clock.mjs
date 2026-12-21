@@ -202,11 +202,37 @@ export default function build(){
    tube(helix(cx,cz,.09,h0+.1,h0+.55,0,PI*12,48),.013,BR,false,true)
    put('flute',cx,Y(h0+.64),cz,.27,.12,.27,TEAL);put('flute',cx,Y(h0+.75),cz,.19,.11,.19,CORAL);put('flute',cx,Y(h0+.85),cz,.12,.1,.12,CREAM)
    put('dome',cx,Y(h0+.88),cz,.11,.1,.11,BR,PI,0,0)               // catch cup (marble enters from the south rail at 2.0 m)
-   box(cx,Y(h0+.35),cz+.3,.03,.03,.14,BR2)                          // wind key
-   put('post',cx,Y(h0+.35),cz+.4,.08,.02,.08,AMB,qOrient([1,0,0],[0,0,1]),0,0,true)
-   put('post',cx,Y(h0+.35),cz+.4,.045,.03,.045,CORAL,qOrient([1,0,0],[0,0,1]))
-   // lit eye dial on the belly and a pull-cord to the rail
-   disc(cx+.14,Y(h0+.35),cz,.07,.02,[1,0,0],AMB,true)
+   // Freeze the rebound. The spring collar pulls the short end up, driving the
+   // long arm down onto the bell. A winding key faces the aisle on the pivot.
+   const face=-35.0,pivot=45.06,bell=45.91
+   put('post',cx,Y(1.51),cz,.12,.07,.12,BR2)
+   beam([cx,Y(1.51),cz],[face,Y(1.51),cz],.04,BR)
+   beam([face,Y(1.04),pivot],[face,Y(1.43),pivot],.055,TIM)
+   plank([face,Y(1.51),cz],[face,Y(1.33),45.57],.055,.078,TEAL)
+   disc(face,Y(1.51),cz,.052,.07,[1,0,0],CORAL)
+   disc(face,Y(1.43),pivot,.12,.09,[1,0,0],PLUM2)
+   disc(face+.05,Y(1.43),pivot,.07,.05,[1,0,0],BR)
+   for(const side of [-1,1]){
+     const loop=pivot+side*.125
+     for(let j=0;j<8;j++){
+       const point=a=>[face+.06,Y(1.43+.108*sin(a)),loop+.108*cos(a)]
+       beam(point(j*PI/4),point((j+1)*PI/4),.023,RAIL,true)
+     }
+   }
+   // Offset the hammer back into the plane of the flared lip.
+   beam([face,Y(1.33),45.57],[cx,Y(1.33),45.57],.04,BR)
+   put('round',cx,Y(1.33),45.57,.11,.11,.11,CORAL)
+   box(cx,Y(2.03),bell,.48,.08,.14,TIM)
+   put('post',cx,Y(1.94),bell,.045,.18,.045,BR2)
+   put('dome',cx,Y(1.74),bell,.145,.16,.145,BR)
+   put('flute',cx,Y(1.54),bell,.23,.4,.23,BR)
+   put('post',cx,Y(1.35),bell,.235,.055,.235,RAIL,0,0,0,true)
+   put('post',cx,Y(1.31),bell,.21,.035,.21,PLUM)
+   put('round',cx,Y(1.26),bell,.082,.09,.082,CORAL)
+   for(const angle of [-.55,0,.55]){
+     const ray=r=>[cx,Y(1.35+r*sin(angle)),bell+r*cos(angle)]
+     beam(ray(.28),ray(.42),.019,CREAM,true)
+   }
  }
  track([[WX,2.04,44.9],[WX,2.35,45.4],[WX,2.55,46.2],[WX,2.3,46.65]],{w:.16,wall:['x',-35.41]})
  // ---- Station 2 "Cog Strider": three legs, a cog torso, a lantern head and a basket arm that lifts the marble

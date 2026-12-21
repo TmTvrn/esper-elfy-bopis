@@ -2,6 +2,7 @@ import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
 import {boh} from './boh.mjs'
+import {castReady} from './park-cast.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
@@ -170,6 +171,7 @@ for(const [k,v] of Object.entries(levels)){
  views['deck'+k]=[v,k,[b[0]+(k==='G'?7:22),b[1]+(k==='G'?34:k==='2'?96:123),b[2]-(k==='G'?13:49)],b,55,'Cutaway    /    Drag to orbit. Scroll to inspect.']
 }
 let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
+castReady().then(()=>{dirty=true})
 const draw=()=>{cam.updateMatrixWorld();renderer.render(world,cam);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.

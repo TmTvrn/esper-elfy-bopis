@@ -140,6 +140,27 @@ export default function build(){
    const px=1.94,top=fh+.06
    for(const zz of [-.4,0,.4])f.b(px,top+.05,zz,1.1,.1,.12,N.navy)
    for(let i=0;i<6;i++)f.b(px-.45+i*.18,top+.12,0,.14,.04,1.0,N.navyL)
+   if(load==='icespore'){
+    // Frozen supply for Icespore. Four mushroom-shaped cartridges sit in a
+    // slotted transit rack, with a violet retaining rim under the caps.
+    const base=top+.14,ice='#8fdcff',violet='#4a3fb8'
+    f.b(px,base+.11,0,1,.22,.96,violet)
+    for(const i of [-1,1]){
+     for(const j of [-1,1]){
+      const x=px+i*.23,z=j*.22
+      f.cy(x,base+.39,z,.155,.34,ice)
+      f.cy(x,base+.56,z,.13,.1,N.cream)
+      f.k('round',x,base+.68,z,.21,.16,.21,stripe)
+      f.k('round',x,base+.78,z,.105,.09,.105,'#90faff',true)
+      f.b(px+i*.46,base+.32,j*.44,.06,.4,.06,violet)
+     }
+     f.b(px,base+.47,i*.45,1,.09,.06,stripe)
+     f.b(px+i*.46,base+.47,0,.06,.09,.84,stripe)
+     f.plate('Icespore',px,base+.11,i*.483,.92,.18,violet,N.cream,i)
+    }
+    f.plate('Icespore',px+.503,base+.11,0,.9,.18,violet,N.cream,0)
+    return f
+   }
    const lay=Math.max(1,load)
    for(let l=0;l<lay;l++){
     const yy=top+.14+.11+l*.22
@@ -183,7 +204,7 @@ export default function build(){
   labelPlane('Charge · lifts',bx+.25,2.5,bz-.3,1.5,.36,N.tealD,N.cream,0)
  }
  // (c) at berth 4, bringing a frost-class pallet toward door 4, forks raised
- forklift(-75.0,80.6,.12,{y:.12,fh:1.2,load:2,stripe:'#7b6cff',no:'23'})
+ forklift(-75.0,80.6,.12,{y:.12,fh:1.2,load:'icespore',stripe:'#7b6cff',no:'23'})
 
  // =======================================================================================================
  // 2. SWEEPVOLT (Vehicles #35). Charcoal scrubber-dryer with a yellow swoosh and a big SV, parked in a
