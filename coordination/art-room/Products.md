@@ -404,3 +404,30 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 398 | [Updraft · Sky Seeds](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg>) | Neon |  |
 | 399 | [Jireh Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo.png>) | Astra |  |
 | 400 | [Jireh Logo Lift](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo-lift.png>) | Astra |  |
+| 401 | [Keepsake Scenes](<../../art-source/shelf-atlas/display-lab/prints/vendors/keepsake-scenes.webp>) | Project |  |
+| 402 | [Keepsakes](<../../art-source/shelf-atlas/display-lab/prints/vendors/keepsakes.webp>) | Project |  |
+| 403 | [Turning light tiles](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png>) | Astra |  |
+| 404 | [Kiln And Line Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-logo.png>) | Astra |  |
+| 405 | [Kiln And Line Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/kiln-and-line/kiln-and-line-scene.png>) | Astra |  |
+| 406 | [Lanternlift](<../../art-source/shelf-atlas/display-lab/studies/astra/production/scouting/lanternLift.webp>) | Astra |  |
+| 407 | [Lift Load Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lift-load/lift-load-logo.png>) | Astra |  |
+| 408 | [Lint Lift](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/lint-lift.webp>) | Project |  |
+| 409 | [Moonmilk · night shakes](<../../art-source/shelf-atlas/display-lab/studies/astra/production/moonmilk/little-dipper.png>) | Astra |  |
+| 410 | [Lk Automotive Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lk-automotive/lk-automotive-logo.png>) | Astra |  |
+| 411 | [Lobby Post](<../../art-source/shelf-atlas/display-lab/prints/vendors/lobby-post.webp>) | Project |  |
+| 412 | [Crown chimes](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png>) | Astra |  |
+| 413 | [Lord Of The Dings Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lord-of-the-dings/lord-of-the-dings-logo.png>) | Astra |  |
+| 414 | [Lumina Dental Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumina-dental/lumina-dental-logo.png>) | Astra |  |
+| 415 | [Prismelt · twin ice](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg>) | Neon |  |
+| 416 | [Lumnal Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumnal/lumnal-logo.png>) | Astra |  |
+| 417 | [Coral enamel](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/02-mab-coral-enamel/02-mab-coral-enamel_master.png>) | Neon |  |
+| 418 | [Latch pocket hideout](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg>) | Neon |  |
+| 419 | [Matts Garage Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/matts-garage/matts-garage-logo.png>) | Astra |  |
+| 420 | [Cargo Sling](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg>) | Neon |  |
+| 421 | [Men Over Boys Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/men-over-boys/men-over-boys-logo.png>) | Astra |  |
+| 422 | [Walk-through rock entrance](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/mikes-hidden-workshop/mikes-hidden-workshop_master.jpg>) | Neon |  |
+| 423 | [Mikes Garage Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mikes-garage/mikes-garage-logo.png>) | Astra |  |
+| 424 | [Milktooth Ring](<../../art-source/shelf-atlas/display-lab/prints/vendors/milktooth-ring.webp>) | Project |  |
+| 425 | [Monster Maker](<../../art-source/shelf-atlas/display-lab/prints/vendors/monster-maker.webp>) | Project |  |
+| 426 | [Moon Sign](<../../art-source/shelf-atlas/display-lab/prints/vendors/moon-sign.webp>) | Project |  |
+| 427 | [Reversible flock roller](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png>) | Astra |  |
