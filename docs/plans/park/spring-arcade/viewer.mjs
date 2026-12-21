@@ -184,7 +184,7 @@ for(const [k,v] of Object.entries(levels)){
  views['deck'+k]=[v,k,[b[0]+(k==='G'?7:22),b[1]+(k==='G'?34:k==='2'?96:123),b[2]-(k==='G'?13:49)],b,55,'Cutaway    /    Drag to orbit. Scroll to inspect.']
 }
 let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
-castReady().then(()=>{dirty=true})
+const ready=castReady().then(()=>{dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
 const visible=visibleInstances(ctx.instances,world)
@@ -381,4 +381,4 @@ function grinTest(solid){
 }
 // Texture callbacks call study.draw() in bursts while the offline art decodes.
 // Queue one frame in tick. Proofs use settings(), which still draws synchronously.
-window.study={eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
