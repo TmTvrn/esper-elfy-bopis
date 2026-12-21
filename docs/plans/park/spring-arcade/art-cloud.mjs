@@ -291,6 +291,58 @@ function canopy(fabric){
     }
     cord(along(5,t=>[x+.05*(t-.5),y-.025-.018*sin(PI*t),z-.158]),.007,INK,4)
  }
+ // Little sprout plushies perched on the canopy tier rims (each its own colour, face count and leaf shape), plus faceted hanging moon gems.
+ {
+    const SPC=[['#ff86ba','#ffc6e0'],['#ffd05a','#fff0b0'],['#8ce0be','#d8f8ea'],['#b9a0f4','#e6dcff'],['#ffab84','#ffe0c8'],['#7fcfe8','#d8f2fb']]
+    function sprout(x,y,z,k,r=.17){
+       const [lo,hi]=SPC[k%6]
+       orb([x,y,z],r,r*.92,r*.88,lo,hi,8)
+       const f=z-r*.82
+       const eyes=[[[-.28,.12],[.28,.12]],[[0,.1]],[[-.34,.1],[0,.2],[.34,.1]],[[-.26,.16],[.3,.06]]][k%4]
+       for(const [u,v] of eyes){
+          bead([x+u*r,y+v*r,f-.004],r*.2,r*.23,r*.12,'#331c39',6)
+          bead([x+u*r+r*.06,y+v*r+r*.08,f-.018],r*.07,r*.07,r*.05,WHITE,4)
+       }
+       for(const s of [-1,1])bead([x+s*r*.58,y-r*.16,f-.002],r*.17,r*.1,r*.08,'#ff7b96',5)
+       if(k%3===1)cord(along(4,t=>[x+r*.2*(t-.5),y-r*.2-r*.07*sin(PI*t),f-.01]),.006,INK,4)
+       else bead([x,y-r*.17,f-.004],r*.1,r*.07,r*.06,'#7a2a4a',5)
+       const top=y+r*.88
+       if(k%3===0){ // paired round leaves
+          for(const d of [-1,1]){cord([[x,top-.02,z],[x+.09*d*r/.17,top+r*.55,z]],.014,'#8fa844',4);put('round',x+.115*d*r/.17,y0(top+r*.68),z,.098*r/.17,.05*r/.17,.048*r/.17,k%2?'#c1e466':'#8fdc78',0,0,d*.46)}
+       }else if(k%3===1){ // one big curled leaf
+          cord(along(7,t=>[x+.03*sin(t*PI),top-.02+.4*r*t*1.9,z]),.014,'#8fa844',4)
+          put('round',x+.06,y0(top+r*.9),z,.12*r/.17,.06*r/.17,.05*r/.17,'#b0e86a',0,0,.5)
+       }else{ // bud on a curled stalk
+          cord(along(8,t=>[x+.09*sin(t*PI*1.4),top-.02+r*1.2*t,z]),.013,'#8fa844',4)
+          bead([x+.09*sin(1.4*PI),top+r*1.2,z],.036,.044,.036,'#ffd2e0',6)
+          put('round',x-.07,y0(top+r*.55),z,.07,.035,.04,'#a8e060',0,0,.4)
+       }
+    }
+    // Rim sprouts: on the south-facing edge of the upper tiers, a ring of five and four, each a different colour.
+    let n=0
+    for(const [radius,count,y,w,h] of [[3.49,8,3.99,1.32,.86],[2.41,7,3.36,1.15,.79]]){
+       for(let i=0;i<count;i++){
+          const a=tau*i/count+.13
+          const th=-PI/2+(i%2?.42:-.38)
+          const qx=cx+radius*cos(a),qy=y+.11*sin(3*a),qz=cz+radius*sin(a)
+          if(sin(a)>.45)continue                      // keep them on the south and flanks where the eye looks up at the rim
+          sprout(qx+w*.9*cos(th),qy+h*.9+.1,qz+w*.94*.9*sin(th),n++,.2+.05*rnd(n*5))
+       }
+    }
+    for(const [x,z] of [[-34.78,20.9],[-31.36,20.95],[-27.94,20.85]])sprout(x,4.62+.58,z,n++,.22)
+    // Faceted hanging moon gems on twin gold cords, clear of the pit, Pellune and the 2.2 m headroom line.
+    for(const [mx,my,mz,r,yaw,flip] of [[cx-2.35,2.95,cz-1.15,.3,-.3,1],[cx+2.35,3.0,cz-1.1,.28,.3,-1],[cx+.0,2.52,cz+.75,.24,0,1]]){
+       for(const d of [-.05,.05])cord([[mx+d,Math.min(my+r+1.2,4.0),mz],[mx+d*.4,my+r*.95,mz]],.008,GOLD,4)
+       bead([mx,my+r*1.02,mz],.028,.04,.028,'#82dcb0',6)
+       orb([mx,my,mz],r,r,r,'#ffe9b8','#d8c2f4',10)
+       crescent(fabric,(u,v,w)=>{
+          const a=flip*(u-.17)*r*.82,b=(w+.98)*r
+          return [mx+a*cos(yaw)-b*sin(yaw),my+v*r*.79,mz-a*sin(yaw)-b*cos(yaw)]
+       })
+       bead([mx,my-r-.04,mz],.03,.04,.03,GOLD,6)
+       star([mx,my-r-.15,mz],.06,.02,'#fff2a6',yaw,5)
+    }
+ }
  // Original light anchors. Inset the warm crescent into a multi-tone glowing rose-glass orb.
  for(const [x,z,s,flip] of [[-33.6,22,.9,1],[-28,23.2,.75,-1],[-30.9,25.3,.8,1]]){
     const y=2.44,r=.275*s
@@ -605,6 +657,101 @@ function moonCases(fabric){
  // Upper shadowboxes house five distinct miniature character plushies.
  const coats=['#9e86e6','#97d7b9','#f494b6','#8eb6ee','#f8a484']
  const inks=['#6c4ea8','#308d87','#ca507e','#5a54a8','#c45d62']
+ // Ten original alien plushies: every slot gets its own anatomy (jelly dome, stalk eyes, spiral horns, frill, cyclops, mohawk pear,
+ // wing-ears, three lobes, ring with a floating eye, twin heads). Faces look west into the room; u is along the wall, v up, d out.
+ const ALC=['#a78df0','#7fd8bd','#f58db0','#ffcf4a','#86d6a0','#ff9a52','#8fb4f5','#f26f8f','#c8e84f','#d9a6f0']
+ const ALA=['#e5dcff','#2fb48a','#c8325f','#ff8a2a','#7a3fb0','#2fb8a8','#f58db0','#ffd35a','#5a8a1a','#7a58c8']
+ function alien(pt,k,cy){
+    const c=ALC[k],a=ALA[k]
+    const B=(u,v,d,ru,rv,rd,col,n=8)=>bead(pt(u,v,d),rd,rv,ru,col,n)
+    const O=(u,v,d,ru,rv,rd,col,top,n=10)=>orb(pt(u,v,d),rd,rv,ru,col,top,n)
+    const eye=(u,v,s=.04,d=.31,iris=GOLD)=>{
+       B(u,v,d,s,s*1.12,.02,iris,6);B(u,v,d+.016,s*.62,s*.72,.014,'#221634',6);B(u+s*.22,v+s*.3,d+.03,s*.22,s*.22,.006,WHITE,5)
+    }
+    const blush=(u,v)=>B(u,v,.3,.03,.02,.014,'#ff7f98',5)
+    const smile=(u,v,w=.05,d=.33)=>cord(along(6,t=>pt(u+w*(t-.5)*2,v-.022*sin(PI*t),d)),.009,INK,4)
+    switch(k){
+    case 0:{ // jelly dome with five trailing tendrils
+       O(0,cy+.04,.21,.2,.15,.11,'#cbb9ff','#f1ecff')
+       for(let j=-2;j<=2;j++){
+          cord(along(6,t=>pt(j*.075+.025*sin(t*6+j),cy-.02-.2*t,.28-.03*t)),.013,c,4)
+          B(j*.075,cy-.2,.27,.02,.02,.02,a,5)
+       }
+       eye(-.065,cy+.05,.036);eye(.065,cy+.05,.036);B(0,cy+.14,.28,.02,.02,.012,GOLD,5);smile(0,cy-.01,.03);blush(-.12,cy);blush(.12,cy)
+       break}
+    case 1:{ // teal blob on three eyestalks
+       O(0,cy,.21,.18,.15,.11,c,'#d5f6e8')
+       for(const [u,h,r,du] of [[-.1,.27,.036,-.05],[0,.33,.044,0],[.1,.24,.032,.05]]){
+          cord(along(5,t=>pt(u+du*t,cy+.1+h*t*.7,.2+.06*t)),.014,a,4)
+          B(u+du,cy+.1+h*.7,.26,r,r*1.1,.04,'#fff4dc',7);B(u+du,cy+.1+h*.7,.298,r*.55,r*.6,.012,'#221634',5)
+       }
+       smile(0,cy-.04,.06);B(-.09,cy-.15,.25,.05,.03,.06,a,5);B(.09,cy-.15,.25,.05,.03,.06,a,5)
+       break}
+    case 2:{ // blush alien with curled spiral horns and happy closed eyes
+       O(0,cy,.21,.18,.17,.11,c,'#ffd8e6')
+       for(const s of [-1,1]){
+          cord(along(12,t=>pt(s*(.07+.1*sin(t*PI*1.15)),cy+.12+.2*t,.2+.05*t)),.022,'#f6dc7a',5)
+          B(s*.07,cy+.32,.23,.025,.025,.025,'#2fdaa6',5)
+          cord(along(5,t=>pt(s*.085+.048*(t-.5),cy+.05+.024*sin(PI*t),.322)),.012,INK,4)
+          blush(s*.13,cy-.03)
+       }
+       B(0,cy-.06,.3,.014,.016,.02,'#ff6f8c',5);cord(along(5,t=>pt(.05*(t-.5),cy-.1-.012*sin(PI*t),.33)),.009,INK,4)
+       break}
+    case 3:{ // yellow frilled with scalloped skirt and fan crest
+       O(0,cy,.21,.16,.16,.1,c,'#fff0a8')
+       for(let j=0;j<9;j++){const u=-.18+j*.045;B(u,cy-.13,.24,.04,.03,.06,j%2?'#ff9c3a':'#ff7a52',6)}
+       for(let j=-2;j<=2;j++)B(j*.05,cy+.19+.02*(2-Math.abs(j)),.2,.026,.07+.02*(2-Math.abs(j)),.03,j%2?'#ff9c3a':'#ff6f7a',6)
+       eye(-.06,cy+.04,.034);eye(.06,cy+.04,.034);B(0,cy-.04,.3,.04,.028,.02,'#8e2a3a',6);B(0,cy-.03,.31,.024,.012,.016,'#ff8aa0',5);blush(-.11,cy-.03);blush(.11,cy-.03)
+       break}
+    case 4:{ // mint cyclops with a star antenna and tiny arms
+       O(0,cy,.21,.17,.16,.11,c,'#e1fbe9')
+       B(0,cy+.04,.3,.075,.085,.025,'#fff8ea',8);B(0,cy+.04,.322,.048,.054,.014,'#6f48c8',7);B(0,cy+.04,.334,.026,.03,.01,'#221634',6);B(.014,cy+.06,.342,.01,.01,.006,WHITE,5)
+       cord(along(6,t=>pt(.03*sin(t*3),cy+.14+.16*t,.2)),.011,a,4);star(pt(.03*sin(3),cy+.33,.2),.04,.012,GOLD,PI/2,5)
+       for(const s of [-1,1]){B(s*.19,cy-.01,.24,.05,.032,.04,c,6);B(s*.23,cy+.03,.24,.03,.03,.03,'#ffd1bf',5);B(s*.09,cy-.17,.27,.05,.025,.06,a,5)}
+       smile(0,cy-.07,.045)
+       break}
+    case 5:{ // orange pear with a teal mohawk and three mismatched eyes
+       O(0,cy-.04,.21,.19,.12,.11,c,'#ffd2a2');O(0,cy+.1,.21,.12,.1,.09,c,'#ffd8b0')
+       for(let j=-2;j<=2;j++){const h=.09+.04*(2-Math.abs(j));panel([pt(j*.036-.02,cy+.18,.2),pt(j*.036+.02,cy+.18,.2),pt(j*.036+.01,cy+.18+h,.2),pt(j*.036-.01,cy+.18+h,.2)],j%2?'#2fb8a8':'#1f8ea0',.7,1.1)}
+       eye(0,cy+.14,.03);eye(-.08,cy+.07,.044);eye(.085,cy+.08,.024)
+       cord([pt(-.08,cy-.01,.33),pt(-.045,cy-.04,.335),pt(-.015,cy-.01,.335),pt(.015,cy-.04,.335),pt(.045,cy-.01,.335),pt(.08,cy-.04,.33)],.009,'#6a2e2a',4)
+       break}
+    case 6:{ // periwinkle with big round wing-ears and fan antennae
+       O(0,cy,.21,.14,.16,.1,c,'#e0ebff')
+       for(const s of [-1,1]){
+          B(s*.19,cy+.06,.18,.09,.12,.02,'#a2bff8',9);B(s*.19,cy+.06,.2,.055,.08,.014,'#f9b4cf',8)
+          for(const f of [-1,0,1])cord(along(4,t=>pt(s*(.05+.04*f*t),cy+.15+.16*t+.01*f,.22)),.008,a,4)
+          B(s*.09,cy+.3,.22,.02,.02,.02,GOLD,5)
+          eye(s*.055,cy+.05,.032);blush(s*.1,cy-.04)
+       }
+       B(0,cy-.01,.31,.014,.01,.018,a,5);smile(0,cy-.07,.03)
+       break}
+    case 7:{ // rose three-lobed body with a leaf sprout and a wink
+       O(0,cy+.07,.21,.13,.12,.1,c,'#ffc2d0');O(-.1,cy-.07,.22,.1,.1,.09,'#ff8aa6','#ffd0dc',8);O(.1,cy-.07,.22,.1,.1,.09,'#ffa0b6','#ffd8e0',8)
+       cord(along(4,t=>pt(.02*sin(t*3),cy+.17+.1*t,.2)),.014,'#8fa844',4)
+       for(const s of [-1,1])B(s*.07,cy+.29,.2,.065,.03,.04,'#a8e060',6)
+       eye(-.04,cy+.1,.034);cord(along(5,t=>pt(.05+.05*(t-.5),cy+.1+.018*sin(PI*t),.325)),.012,INK,4)
+       smile(0,cy+.03,.035);blush(-.1,cy+.04);blush(.1,cy+.04)
+       break}
+    case 8:{ // lime ring body, an eye floating in the hole on thin spokes
+       cord(along(14,t=>pt(.15*cos(t*tau),cy+.01+.15*sin(t*tau),.24)),.055,c,6)
+       cord(along(14,t=>pt(.15*cos(t*tau),cy+.01+.15*sin(t*tau),.28)),.012,a,4)
+       for(const j of [0,1,2,3])cord([pt(.15*cos(j*PI/2),cy+.01+.15*sin(j*PI/2),.24),pt(0,cy+.01,.26)],.007,a,4)
+       B(0,cy+.01,.26,.065,.07,.04,'#fff8ea',8);B(0,cy+.01,.295,.04,.045,.014,'#d94c8a',7);B(0,cy+.01,.307,.02,.024,.008,'#221634',6)
+       for(const j of [-1,0,1])B(j*.07,cy+.2+.015*(1-j*j),.24,.02,.045+.02*(1-j*j),.03,'#f08a3a',5)
+       break}
+    default:{ // lavender twin-head
+       O(0,cy-.06,.21,.19,.1,.1,c,'#f0dcff')
+       for(const [s,r] of [[-1,.1],[1,.085]]){
+          O(s*.09,cy+.08,.22,r,r*1.05,.09,s<0?'#d9a6f0':'#e8b6f4','#f8e8ff',8)
+          eye(s*.09,cy+.09,s<0?.04:.03,.31,s<0?GOLD:'#7ae0c8')
+          B(s*.09,cy+.02,.31,.016,.012,.014,'#ff7f98',5)
+       }
+       cord(along(5,t=>pt(.2,cy+.1+.12*t,.2)),.011,a,4);B(.2,cy+.22,.2,.026,.026,.026,'#ffb27a',5)
+       star(pt(0,cy+.2,.22),.045,.014,GOLD,PI/2,5);B(-.13,cy-.12,.25,.035,.025,.05,a,5);B(.13,cy-.12,.25,.035,.025,.05,a,5)
+       break}
+    }
+ }
  function sample(z,y,i,boxed){
     const c=coats[i],ink=inks[i]
     const pt=(u,v,d)=>E(z+u,y+v,d)
@@ -621,36 +768,7 @@ function moonCases(fabric){
           const size=j?.042:.072
           put('box',X-.35,y0(y+.064),z+j*.115,.011,size,size,GOLD,PI/4)
        }
-       // Distinct ear silhouettes per boxed plushie (rings, sprout leaves, bunny hoops, crescent horn).
-       for(const s of [-1,1]){
-          if(i===2){
-             cord(along(10,t=>pt(s*.13+.07*cos(t*tau),.45+.095*sin(t*tau),.24)),.028,c,5)
-          }else{
-             cord(along(11,t=>pt(s*.119+.078*cos(t*tau),.452+.081*sin(t*tau),.24)),.026,c,5)
-             bead(pt(s*.119,.456,.245),.025,.026,.025,i===0?'#2fdaa6':GOLD,5)
-          }
-       }
-       if(i===1)for(const s of [-1,1])put('round',X-.24,y0(y+.49),z+s*.055,.035,.045,.075,'#b8e468',0,0,s*.4)
-       if(i===3)star(pt(0,.50,.25),.055,.018,GOLD,PI/2,5)
-       bead(pt(0,.259,.211),.114,.192,.2,c,10)
-       bead(pt(0,.156,.294),.029,.081,.122,i===2?'#ffe0ec':'#ffd1bf')
-       if(i===0||i===4)star(pt(0,.18,.328),.036,.012,'#ffe99c',PI/2,5)
-       if(i===2){
-          // Smiling blush plush with closed curved '^ ^' eyes and rosy cheeks (matches 05.png right upper bay).
-          for(const s of [-1,1]){
-             cord(along(5,t=>pt(s*.085+.048*(t-.5),.335+.024*sin(PI*t),.334)),.012,INK,4)
-             bead(pt(s*.135,.285,.315),.016,.02,.034,'#ff6f8c',6)
-          }
-          cord(along(5,t=>pt(.055*(t-.5),.285-.016*sin(PI*t),.34)),.01,INK,4)
-       }else{
-          const eyes=i===4?[[-.075,.32],[.075,.32]]:[[0,.363],[.077,.297],[-.077,.297]]
-          for(const [u,v] of eyes){
-             bead(pt(u,v,.323),.019,.046,.046,GOLD,6)
-             bead(pt(u,v,.343),.01,.028,.026,'#221634',6)
-             bead(pt(u+.009,v+.01,.354),.005,.009,.009,WHITE,5)
-          }
-          if(i===1||i===4)for(const s of [-1,1])bead(pt(s*.125,.255,.318),.014,.018,.028,'#ff8399',5)
-       }
+       alien(pt,i,.27)
     }else{
        const jCols=['#97d7b9','#ffbe48','#f28fb4','#ab93ed','#f68f73']
        const jInks=['#c49464','#8e68b4','#9c68a4','#6f559e','#b46874']
@@ -661,18 +779,7 @@ function moonCases(fabric){
           cord(along(6,t=>pt(k*.115+.06*(t-.5),.04+.17*t,.345-.018*k*k)),.009,'#e8be8c',4)
        }
        bead(pt(0,.239,.21),.146,.065,.355,jc,12)
-       orb(pt(0,.33,.21),.127,.214,.257,jc,'#fff0e4',10)
-       for(let j=-2;j<=2;j++)bead(pt(j*.11,.293,.275-.013*j*j),.065,.062,.064,jc,6)
-       if(i===4)for(const s of [-1,1])put('round',X-.23,y0(y+.54),z+s*.05,.028,.038,.062,'#b8e468',0,0,s*.4)
-       for(const s of [-1,1]){
-          if(i===2)cord(along(5,t=>pt(s*.088+.051*(t-.5),.404-.025*sin(PI*t),.339)),.013,INK)
-          else{
-             bead(pt(s*.087,.399,.33),.025,.05,.048,'#2c132c')
-             bead(pt(s*.087+.01,.419,.351),.013,.016,.016,WHITE,5)
-          }
-          bead(pt(s*.144,.341,.316),.017,.02,.035,'#ff8190',6)
-       }
-       cord(along(6,t=>pt(.075*(t-.5),.35-.026*sin(PI*t),.344)),.01,INK,4)
+       alien(pt,i+5,.34)
     }
  }
  for(const [z,r,h,count] of [[24.28,1.69,2.36,3],[27.42,1.38,2.16,2]]){
