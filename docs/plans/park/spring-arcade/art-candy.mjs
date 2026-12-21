@@ -1,168 +1,124 @@
 // Art Room (#45) seat: art-candy. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
 // Presentation only: nothing here touches the schedule, stock.json or the stock IDs.
 //
-// Products #403 "Kiln and Line", light tiles -> hard sugar candies. Steven: preserve the shapes, the translucency and the
-// swirls of colour suspended inside, keep the logo design but change the wording, replace the wooden pedestal with candy
-// packaging, and place the sweets beside Quantum Cookies #44-47 and the jam display (all packaged food lives in Pantry Row).
-//
-// The brand is "Twirl & Tide" (provisional name from Local Astra's #45 dispatch; the logo keeps the flowing cream plaque with cobalt and
-// amber edges, the ink lettering and the gold-edged wavy window of the artwork's carton). Final art will come as an image, so the
-// carton face (boxFace) and the plaque (logoPlaque) are single canvas plates that can be swapped for a texture; no wood, no glass.
+// Sugar Comets (Products #403, Image pass #45 C4, Steven: "Sugar Comets is cool", KEEP). The earlier A4 proof was put on hold
+// (it recalled a detergent-pod brand) and nothing from it remains: no name, no packaging, no blue-and-amber gel tiles. The endcap keeps its
+// place and footprint and is rebuilt from the C4 r2 master (c4-products-403-sugar-comets-r2.png, on the review branch astra/art-room-45-proofs):
+// thin pulled-sugar comets with a faceted raspberry head and a long twisted tail streaked raspberry, gold and cream, some in clear twist
+// wrappers, one snapped in two with hard facets and splinters. The carton face is Local Astra's native 4K straight-on face
+// (products-403-sugar-comets-face-nb3-4k-r1.jpg on codex/art-room-45-nb3, 5120 x 3200), cropped to the box face (the slightly dark left edge is gone) and
+// downscaled to logos/sugar-comets-face.png (512 x 334 px, 256-colour PNG, natural 1.533 aspect). The printed sweets in its comet-shaped window are
+// CUT OUT of the alpha and the wrapped comets are modelled behind it, so nothing is printed twice. The face is the backing panel and the retail cartons'
+// face (the small cartons get a lit amber window with two flat streaks). All packaged
+// food lives in Pantry Row (art-products.mjs).
 //
 //   Candy endcap: x -26.45..-25.45, z 15.95..16.55 (level 1, floor y 6.08), faces north into the through lane. It is a shelf
 //   extension of the cookie, mint and pantry bay, flush with the bay's west end (bay x -25.4..-21.8), so Quantum Cookies
-//   (pouch at x -24.9) are next door and the snack and jam gondola (x -24.4..-22.4) is across the back. It has the bay's depth
+//   (case at x -25.0..-24.3) are next door and the snack and jam gondola (x -24.4..-22.4) is across the back. It has the bay's depth
 //   (0.6 m), so the lane stays 1.85 m at x -26.05 (z 16.55..18.4 to the Spark Twist plinth) and the 1.6 m shopping aisle
 //   (z 13.2..14.8) is untouched. West of the Chromabyte platform (x -25.95) is a dead-end pocket against the lift riser
 //   (x -26.6), so nothing walks through the spot.
-//     The unit is 1.1 m high (the bay is 1.42 m) so the hero tiles sit at cart eye height (1.03 m).
-//     bottom shelf loose candies  cream paper tray of leaning tiles in seven colourways
-//     middle shelf retail boxes   dark teal window boxes, one swirl colour each
-//     upper shelf  display tiles  four mid-size tiles leaning on cream wrapper stands
-//     top          hero box       the dark teal box of the artwork as a backing panel: wavy gold window, warm glow, the logo
-//                                 plaque, two translucent sugar tiles (blue ribbon, amber spiral) standing in a cream paper candy tray
-//                                 with twist wrappers in place of the wooden pedestal
+//     The unit is 1.1 m high (the bay is 1.42 m) so the hero pieces sit at cart eye height (1.03 m).
+//     bottom shelf  crimson-and-gold striped paper tray heaped with wrapped comets
+//     middle shelf  four retail cartons with the Sugar Comets face and an amber lit window
+//     upper shelf   six loose comets lying on a cream stand
+//     top           the carton face as the backing panel with wrapped comets modelled in its window; in front a snapped comet on gold parchment
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from './model.mjs'
+import {V,ctx,cos,sin} from './model.mjs'
+import cartonArt from './logos/sugar-comets-face.png?inline'
 
 const PI=Math.PI, NORTH=-PI/2, W=-PI/2
 const Y1=ctx.D.levels['1']+.08
-const PLUM='#9b4964', TEAL='#36ae97', DARK='#3a2230', IVORY='#fff2cd', BOX='#10303a', PAPER='#fff2d8', GOLD='#e8c66a'
+const PLUM='#9b4964', TEAL='#36ae97', DARK='#3a2230', PAPER='#fff2d8', GOLDP='#e8c66a'
+const CRIM='#7a1230', RASP='#d9283c', ROSE='#e0457b', GOLD='#ffb02e', CREAM='#fff0c8', ICE='#eaf7ff'
+const CARTON_ASPECT=512/334                                  // the face art, natural aspect
+// the printed window of the face (comet-shaped cut-out in the art's alpha), as fractions of the face: x 0.0385..0.965, y 0.332..0.973
+const WIN={x0:.0385,x1:.965,y0:.3324,y1:.9732}
+
+const loader=new T.TextureLoader(), textures=new Map()
+function texture(url){                                      // decoding is asynchronous: ask the viewer for another frame on arrival
+ if(!textures.has(url)){
+  const t=loader.load(url,()=>globalThis.study?.draw?.())
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
+ }
+ return textures.get(url)
+}
 
 // A frame places geometry authored around a local origin (front faces -x, back +x, lz across; viewer's left is +lz when the
 // unit faces north) at plan (nx, nz) turned phi radians anticlockwise seen from above.
 function frame(nx,nz,phi){
  const c=cos(phi), s=sin(phi), qY=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),phi)
  const P=(lx,lz)=>[nx+lx*c-lz*s, nz+lx*s+lz*c]
- const face=Math.atan2(-c,s)                                    // three.js yaw that turns a +Z-facing plate to the unit's front
  const put=(kind,x,y,z,w,h,d,col,rx=0,ry=0,rz=0,lit=false)=>{
   const [X,Z]=P(x,z)
-  const ql=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
+  const ql=rx?.isQuaternion?rx:new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
   ctx.put(kind,X,y,Z,w,h,d,col,qY.clone().multiply(ql),0,0,lit)
  }
  const box=(x,y,z,w,h,d,col,rx,ry,rz,lit)=>put('box',x,y,z,w,h,d,col,rx,ry,rz,lit)
  const sign=(str,x,y,z,w,h,col,angle,fg)=>{const [X,Z]=P(x,z);ctx.sign(str,X,y,Z,w,h,col,angle+phi,fg)}
- const col=(x,y,z,r,h,c,lit=false)=>put('post',x,y+h/2,z,r,h,r,c,0,0,0,lit)       // y is the bottom
- const discX=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,0,0,PI/2,lit)      // disc facing the front
- const plate=(key,cw,ch,draw,x,y,z,w,h)=>{
-  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw))
-  o.position.copy(V(X,y,Z));o.rotation.y=face;ctx.groups.details1.add(o)
+ const beam=(a,b,r,col,lit=false)=>{const [x1,z1]=P(a[0],a[2]),[x2,z2]=P(b[0],b[2]);ctx.beam([x1,a[1],z1],[x2,b[1],z2],r,col,lit)}
+ // the carton art, a flat plane on the front (natural aspect: pass the width, the height follows)
+ const face=(x,y,z,w)=>{
+  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,w/CARTON_ASPECT),new T.MeshBasicMaterial({map:texture(cartonArt),transparent:true,alphaTest:.5}))
+  o.position.copy(V(X,y,Z));o.rotation.y=W+phi;ctx.groups.details1.add(o)
  }
- // a candy tile (group built in its own XY plane, normal +Z) standing at local (x,y,z): tilt leans the top away from the front
- const tile=(x,y,z,o)=>{
-  const g=candy(o), [X,Z]=P(x,z)
-  g.position.copy(V(X,y,Z));g.rotation.order='YXZ';g.rotation.set(o.tilt??-.1,face+(o.yaw||0),o.roll||0)
-  ctx.groups.details1.add(g)
- }
- return {put,box,sign,col,discX,plate,tile,P,phi}
+ return {put,box,sign,face,beam}
 }
 
-// ---- canvas plates ----------------------------------------------------------------------------------------------
-const mats=new Map()
-function canvasMat(key,cw,ch,draw){
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t}))
+// ---- comets --------------------------------------------------------------------------------------------------------
+// plan direction (local lx, y, lz) -> the quaternion that turns a +Y cone apex that way
+const UP=new T.Vector3(0,1,0)
+const aim=(dx,dy,dz)=>new T.Quaternion().setFromUnitVectors(UP,new T.Vector3(dx,dy,-dz).normalize())
+const unit=(dx,dy,dz)=>{const l=Math.hypot(dx,dy,dz);return [dx/l,dy/l,dz/l]}
+// a sugar comet: faceted raspberry head at (x, y, z), tail running len metres along (dx, dy, dz) with gold and cream streaks.
+// wrapped: a clear twist wrapper flared at each end.
+function comet(F,x,y,z,dir,len,r,wrapped=false,head=RASP,lit=false){
+ const {put}=F, [dx,dy,dz]=unit(...dir), q=aim(dx,dy,dz)
+ const at=(t,oy=0)=>[x+dx*t,y+dy*t+oy,z+dz*t]
+ put('stone',x,y,z,r*1.05,r*.95,r*1.05,head,0,0,0,lit)                                           // faceted head
+ put('stone',x,y+r*.35,z,r*.55,r*.45,r*.55,'#ff8a96',0,0,0,true)                       // a bright facet catching the light
+ let p=at(len*.42);put('spire',p[0],p[1],p[2],r*.85,len*.84,r*.85,RASP,q,0,0,lit)               // the tail, tapering to a point
+ p=at(len*.4,-r*.42);put('spire',p[0]-r*.12,p[1],p[2],r*.5,len*.78,r*.5,GOLD,q,0,0,lit)               // gold streak
+ p=at(len*.38,r*.38);put('spire',p[0]-r*.2,p[1],p[2],r*.36,len*.7,r*.36,CREAM,q,0,0,lit)             // cream streak
+ if(wrapped){
+  p=at(-r*1.8);put('spire',p[0],p[1],p[2],r*.9,r*1.4,r*.9,ICE,q,0,0,true)            // clear twist at the head end
+  p=at(len*.95);put('spire',p[0],p[1],p[2],r*.55,r*1.0,r*.55,ICE,aim(-dx,-dy,-dz),0,0,true) // and at the tail tip
  }
- return mats.get(key)
 }
-// a closed wobbling rounded rectangle: the "poured" outline of the plaque and the box window
-function wavy(a,x0,y0,x1,y1,amp,waves,r=34){
- const pts=[], n=120
- const edge=(t,ax,ay,bx,by,nx,ny,ph)=>{const w=Math.sin(t*PI*waves+ph)*amp;return [ax+(bx-ax)*t+nx*w,ay+(by-ay)*t+ny*w]}
- for(let i=0;i<n;i++)pts.push(edge(i/n,x0+r,y0,x1-r,y0,0,1,0))
- for(let i=0;i<n/3;i++){const q=i/(n/3)*PI/2;pts.push([x1-r+Math.sin(q)*r,y0+r-Math.cos(q)*r])}
- for(let i=0;i<n;i++)pts.push(edge(i/n,x1,y0+r,x1,y1-r,-1,0,1.3))
- for(let i=0;i<n/3;i++){const q=i/(n/3)*PI/2;pts.push([x1-r+Math.cos(q)*r,y1-r+Math.sin(q)*r])}
- for(let i=0;i<n;i++)pts.push(edge(i/n,x1-r,y1,x0+r,y1,0,-1,2.1))
- for(let i=0;i<n/3;i++){const q=i/(n/3)*PI/2;pts.push([x0+r-Math.sin(q)*r,y1-r+Math.cos(q)*r])}
- for(let i=0;i<n;i++)pts.push(edge(i/n,x0,y1-r,x0,y0+r,1,0,.4))
- for(let i=0;i<n/3;i++){const q=i/(n/3)*PI/2;pts.push([x0+r-Math.cos(q)*r,y0+r-Math.sin(q)*r])}
- a.beginPath();pts.forEach(([x,y],i)=>i?a.lineTo(x,y):a.moveTo(x,y));a.closePath()
+// a four-point gold sugar sparkle facing the front
+function spark(F,x,y,z,s){
+ const {box,put}=F
+ box(x,y,z,.004,s,.004,'#ffd25a',0,0,0,true); box(x,y,z,.004,.004,s,'#ffd25a',0,0,0,true)
+ put('seed',x,y,z,.006,.006,.006,'#fff6d8',0,0,0,true)
 }
-// Twirl & Tide: the flowing cream plaque with cobalt and amber sugar edges and ink lettering, stacked as in the artwork's logo
-function logoPlaque(a,x0,y0,x1,y1){
- a.save()
- wavy(a,x0,y0,x1,y1,10,6,40);a.fillStyle='#fff3d6';a.fill();a.clip()
- const blob=(x,y,rx,ry,c)=>{a.fillStyle=c;a.beginPath();a.ellipse(x,y,rx,ry,.3,0,tau);a.fill()}
- blob(x0+4,y0+110,34,70,'#e58a14');blob(x1-2,y0+200,28,90,'#1f4fd8');blob(x0+10,y1-130,30,60,'#e58a14')
- blob(x1-6,y1-90,40,80,'#e58a14');blob(x0+20,y0+300,26,70,'#2a5be0');blob(x1-30,y0+30,60,30,'#2a5be0')
- a.fillStyle='rgba(255,255,255,.55)';for(const [x,y,r] of [[x0+60,y0+40,7],[x1-70,y0+310,6],[x0+44,y1-70,6]]){a.beginPath();a.arc(x,y,r,0,tau);a.fill()}
- a.restore()
- wavy(a,x0,y0,x1,y1,10,6,40);a.strokeStyle='#15110f';a.lineWidth=5;a.stroke()
- const cx=(x0+x1)/2
- a.textAlign='center';a.textBaseline='middle';a.fillStyle='#15110f'
- a.font='italic 700 112px Georgia,"Times New Roman",serif';a.fillText('Twirl',cx,y0+112,x1-x0-60)
- a.fillStyle='#d9780b';a.font='italic 700 120px Georgia,serif';a.fillText('&',cx+4,y0+228)
- a.fillStyle='#15110f';a.font='italic 700 112px Georgia,serif';a.fillText('Tide',cx,y0+348,x1-x0-50)
- a.font='700 30px "Trebuchet MS",Verdana,sans-serif';a.fillText('SUGAR WORKS',cx,y0+436,x1-x0-70)
-}
-// the artwork's box face: dark teal card, gold-rimmed wavy window glowing amber, the plaque on the left
-function boxFace(a,w,h){
- a.fillStyle=BOX;a.fillRect(0,0,w,h)
- a.fillStyle='rgba(255,255,255,.06)';a.fillRect(0,0,w,10);a.fillRect(0,0,10,h)
- logoPlaque(a,40,60,350,h-60)
- // window
- wavy(a,402,52,w-40,h-52,15,5,60)
- const g=a.createRadialGradient(660,400,20,650,330,360);g.addColorStop(0,'#fff0c2');g.addColorStop(.45,'#ffc15a');g.addColorStop(1,'#9c4f12')
- a.fillStyle=g;a.fill();a.save();a.clip()
- a.lineWidth=9;a.lineCap='round'
- a.strokeStyle='rgba(60,120,255,.6)';a.beginPath();a.moveTo(420,200);a.quadraticCurveTo(540,130,620,250);a.stroke()
- a.beginPath();a.moveTo(460,120);a.quadraticCurveTo(520,220,610,230);a.stroke()
- a.strokeStyle='rgba(255,150,30,.7)';a.lineWidth=11
- for(const [x,y,x2,y2,cx,cy] of [[600,90,880,230,780,100],[520,300,880,150,700,160],[560,480,880,330,800,420]]){a.beginPath();a.moveTo(x,y);a.quadraticCurveTo(cx,cy,x2,y2);a.stroke()}
- a.restore()
- wavy(a,402,52,w-40,h-52,15,5,60);a.strokeStyle=GOLD;a.lineWidth=7;a.stroke()
-}
-
-// ---- candy tiles --------------------------------------------------------------------------------------------------
-// Hard sugar candies: a rounded-square shell of pale translucent sugar (lit pale body, bevelled edges) with colour swirls
-// suspended inside: a bright flat-shaded ribbon or spiral that shows through the shell, a white glint and a few bubbles.
-const SWIRL={blue:'#2257ff',amber:'#ff9a14',rose:'#ff4a8a',jade:'#10c79c',violet:'#8a4dff',lime:'#8fdc2a',cyan:'#38d4ff'}
-const TINT={blue:'#dbeaff',amber:'#fff0cf',rose:'#ffe2ec',jade:'#d8f8ee',violet:'#ebe0ff',lime:'#edfbd0',cyan:'#dbf6ff'}
-const cache=new Map()
-const memo=(k,f)=>{if(!cache.has(k))cache.set(k,f());return cache.get(k)}
-const shellMat=k=>memo('sm'+k,()=>new T.MeshStandardMaterial({color:TINT[k],flatShading:true,transparent:true,opacity:.4,roughness:.2,emissive:TINT[k],emissiveIntensity:.3,depthWrite:false,side:T.DoubleSide}))
-const swirlMat=k=>memo('sw'+k,()=>new T.MeshBasicMaterial({color:SWIRL[k]}))
-const whiteMat=memo('wh',()=>new T.MeshBasicMaterial({color:'#ffffff'}))
-const shellGeo=()=>memo('sg',()=>{            // unit square (1 x 1 x .24) with rounded corners and a bevel
- const r=.2, h=.5-r, s=new T.Shape()
- s.moveTo(-h,-.5);s.lineTo(h,-.5);s.absarc(h,-h,r,-PI/2,0);s.lineTo(.5,h);s.absarc(h,h,r,0,PI/2);s.lineTo(-h,.5);s.absarc(-h,h,r,PI/2,PI);s.lineTo(-.5,-h);s.absarc(-h,-h,r,PI,PI*1.5)
- const g=new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelThickness:.05,bevelSize:.025,bevelSegments:1,curveSegments:4})
- g.translate(0,0,-.07);return g
-})
-// swirl paths in tile units (-.5..+.5): 'wave' is the blue S ribbon, 'spiral' the amber curl, 'loop' a figure of two arcs
-function swirlPts(kind){
- if(kind==='wave')return [[-.38,.3],[-.22,.2],[-.08,.06],[.06,-.1],[.2,-.24],[.36,-.3]]
- if(kind==='loop')return [[-.3,-.2],[-.18,.1],[0,.3],[.18,.1],[.1,-.12],[-.05,-.04],[.04,.08]]
- const pts=[];for(let i=0;i<=22;i++){const a=i/22*PI*3.3, r=.04+.3*i/22;pts.push([.02+Math.cos(a)*r*.92,.03+Math.sin(a)*r])};return pts
-}
-const tubeGeo=(kind,rad)=>memo('tg'+kind+rad,()=>{
- const c=new T.CatmullRomCurve3(swirlPts(kind).map(([x,y])=>new T.Vector3(x,y,0)))
- return new T.TubeGeometry(c,kind==='spiral'?50:24,rad,5,false)
-})
-const bubbleGeo=()=>memo('bg',()=>new T.SphereGeometry(1,6,5))
-// o: {w,h,t,kind:'wave'|'spiral'|'loop', a:colour key, b:optional second colour key, bubbles}
-function candy(o){
- const w=o.w, h=o.h??w, g=new T.Group(), k=o.a, sw=o.kind||'wave'
- const shell=new T.Mesh(shellGeo(),shellMat(k));shell.scale.set(w,h,w*(o.t??1));shell.renderOrder=2;g.add(shell)
- const ribbon=new T.Mesh(tubeGeo(sw,sw==='spiral'?.06:.1),swirlMat(k));ribbon.scale.set(w,h,w*.7);g.add(ribbon)
- if(o.b){
-  const r2=new T.Mesh(tubeGeo(sw==='wave'?'loop':'wave',.03),swirlMat(o.b));r2.scale.set(w*.9,h*.9,w*.5);r2.position.set(w*.03,-h*.03,w*.01);g.add(r2)
- }
- const glint=new T.Mesh(new T.PlaneGeometry(.045*w,.3*h),whiteMat);glint.position.set(-.32*w,.12*h,w*.12*(o.t??1)+.001);glint.rotation.z=.12;g.add(glint)
- if(w>.1)for(const [bx,by,br] of [[.3,.3,.028],[.22,-.34,.02],[-.2,-.28,.022],[.34,-.05,.016]]){
-  const b=new T.Mesh(bubbleGeo(),whiteMat);b.scale.setScalar(br*w*1.5);b.position.set(bx*w,by*h,w*.03);g.add(b)
- }
- return g
+// the snapped comet from the master, lying on the shelf along lz: head to the viewer's left, a gap of hard facets with pulled-sugar threads
+function snapped(F,x,y,z,k=1){
+ const {put,beam}=F, r=.062*k
+ const q=aim(0,0,-1)
+ put('stone',x,y+r*.9,z+.33*k,r*1.05,r*.95,r*1.05,RASP)                              // head
+ put('stone',x,y+r*1.3,z+.33*k,r*.55,r*.4,r*.55,'#ff8a96',0,0,0,true)
+ put('flute',x,y+r*.9,z+.2*k,r*.82,.3*k,r*.82,RASP,q)                                  // left half, narrowing to the break
+ put('flute',x-r*.1,y+r*.55,z+.2*k,r*.5,.27*k,r*.5,GOLD,q)
+ put('flute',x-r*.12,y+r*1.2,z+.2*k,r*.35,.24*k,r*.35,CREAM,q)
+ // right half: the tail from the break to a lifted point
+ put('flute',x,y+r*.82,z-.115*k,r*.7,.14*k,r*.7,RASP,aim(0,0,1))
+ const t=aim(0,.12,-1)
+ put('spire',x,y+r*.84,z-.26*k,r*.7,.3*k,r*.7,RASP,t)
+ put('spire',x-r*.1,y+r*.55,z-.26*k,r*.42,.27*k,r*.42,GOLD,t)
+ put('spire',x-r*.12,y+r*1.1,z-.26*k,r*.3,.24*k,r*.3,CREAM,t)
+ put('spire',x,y+r*1.1,z-.43*k,r*.18,.08*k,r*.18,GOLD,aim(0,.7,-1))                    // the lifted tip
+ // snapped faces: jagged cream and gold facets
+ for(const [dz,dy,c,s] of [[.018,.9,CREAM,.4],[.02,.55,GOLD,.34],[.016,1.2,'#ffe2a0',.3],[.024,.8,CREAM,.26]])put('stone',x,y+r*dy,z+dz*k,r*s,r*s*1.3,r*s,c,0,0,0,true)
+ for(const [dz,dy,c,s] of [[-.032,.85,CREAM,.36],[-.03,.55,GOLD,.3],[-.04,1.15,'#ffe2a0',.28]])put('stone',x,y+r*dy,z+dz*k,r*s,r*s*1.3,r*s,c,0,0,0,true)
+ for(const dy of [.6,.85,1.1])beam([x,y+r*dy,z+.03*k],[x,y+r*dy*.97,z-.03*k],.0025,'#fff6e0',true)    // pulled-sugar threads across the gap
+ for(const [dx2,dz,c] of [[-.05,.0,RASP],[.04,.03,GOLD],[-.02,-.07,CREAM],[.06,-.04,'#ff8a96'],[-.07,.06,GOLD],[.02,.08,RASP]])
+  put('tri',x+dx2*k,y+.008,z+dz*k,.014,.012,.012,c,0,dx2*40,0)                         // splinters on the parchment
 }
 
 // ---- the candy endcap ----------------------------------------------------------------------------------------------
 function endcap(F,B){
- const {box,put,sign,col,discX,plate,tile}=F
- const L=1.0, D=.6, TOP=1.1, S=[.3,.57,.84]                                          // top slab at 1.1 m so cart eye (1.03 m) sees the hero tiles
+ const {box,put,sign,face}=F
+ const L=1.0, D=.6, TOP=1.1, S=[.3,.57,.84]                                          // top slab at 1.1 m so cart eye (1.03 m) sees the hero pieces
  box(0,B+.15,0,D,.3,L,PLUM)
  box(D/2-.03,B+(TOP-.03)/2,0,.06,TOP-.03,L,DARK)
  for(const s of [-1,1])box(0,B+(TOP-.03)/2,s*(L/2-.025),D,TOP-.03,.05,PLUM)
@@ -170,56 +126,55 @@ function endcap(F,B){
  box(0,B+TOP-.025,0,D+.06,.05,L+.06,TEAL)
  box(-.31,B+TOP-.05,0,.01,.014,L-.05,'#ffc766',0,0,0,true)                           // warm lit edge under the top
  box(.235,B+.68,0,.01,.62,L-.12,'#c98a3c',0,0,0,true)                                // glow behind the shelves
- // bottom shelf (low, seen from above): cream paper tray of loose candies, seven colourways in two leaning rows, three twists
+ // bottom shelf (seen from above): crimson-and-gold striped paper tray heaped with wrapped comets
  {
   const m=B+S[0]+.015
   box(-.03,m,0,.36,.025,.9,PAPER)
-  box(-.2,m+.012,0,.01,.03,.9,TEAL)                                                   // tray lip stripe
-  const mk=['blue','amber','rose','jade','violet','cyan','lime']
-  for(let i=0;i<7;i++)tile(-.1,m+.058,.37-i*.123,{w:.1,a:mk[i],kind:['wave','spiral','loop'][i%3],tilt:-.14,yaw:(i%2?.18:-.18)})
-  for(let i=0;i<6;i++)tile(.05,m+.07,.31-i*.123,{w:.11,a:mk[(i+3)%7],b:i%2?mk[(i+1)%7]:undefined,kind:['spiral','wave','loop'][i%3],tilt:-.2,yaw:(i%2?-.14:.14)})
+  for(let i=0;i<12;i++)box(-.213,m+.016,.4125-i*.075,.012,.04,.075,i%2?GOLDP:CRIM)    // striped front wall
+  box(-.213,m+.04,0,.012,.008,.9,'#fff6e0')
+  for(let i=0;i<4;i++)comet(F,-.1,m+.036,.4-i*.22+(i%2?.02:0),[0,.02,-1],.2,.026,true,i%2?RASP:ROSE)
+  for(let i=0;i<4;i++)comet(F,.0,m+.07,-.36+i*.22,[0,.02,1],.2,.027,true,i%2?ROSE:RASP)
+  for(let i=0;i<3;i++)comet(F,.09,m+.1,.28-i*.25,[.1,.02,-1],.2,.028,true,i%2?RASP:ROSE)
+  for(const [z,y] of [[.34,.12],[-.12,.16],[-.38,.12]])spark(F,-.18,m+y,z,.04)
  }
- sign('Hard sugar candies',-.31,B+S[0]+.0,0,.86,.05,BOX,W,'#ffd27a')
- // middle shelf: retail boxes, the dark teal window box of the artwork, one colourway each
- ;['blue','amber','rose','jade','violet'].forEach((k,i)=>{
-  const z=-.4+i*.2, y=B+S[1]+.015
-  box(-.04,y+.085,z,.08,.17,.13,BOX)
-  box(-.083,y+.085,z,.006,.1,.09,'#ffc766',0,0,0,true)                              // the lit window
-  discX(-.088,y+.085,z,.036,.006,SWIRL[k],true)
-  box(-.084,y+.158,z,.008,.022,.11,PAPER)
-  box(-.084,y+.017,z,.008,.02,.11,GOLD)
- })
- sign('Twirl & Tide',-.31,B+S[1]-.03,0,.86,.05,BOX,W,'#ffd27a')
- // upper shelf: four mid-size tiles leaning on cream wrapper stands
+  // middle shelf: four retail cartons wearing the face art; the cut-out window shows a lit amber back with two flat streaks
+ for(const z of [-.345,-.115,.115,.345]){
+  const y=B+S[1]+.015, fw=.186, fh=fw/CARTON_ASPECT, yc=y+.07, wz=(WIN.x1-WIN.x0)*fw, wh=(WIN.y1-WIN.y0)*fh
+  const cz=z+(.5-(WIN.x0+WIN.x1)/2)*fw, cy=yc+(.5-(WIN.y0+WIN.y1)/2)*fh
+  box(.0,yc,z,.06,.14,.19,CRIM)
+  box(-.0306,cy,cz,.002,wh*.9,wz*.9,'#b4601c',0,0,0,true)
+  box(-.0312,cy-.004,cz,.002,.007,wz*.6,RASP,.3,0,0,true); box(-.0312,cy+.012,cz+.01,.002,.005,wz*.5,GOLD,.3,0,0,true)
+  face(-.0325,yc,z,fw)
+ }
+ sign('Wrapped comets',-.31,B+S[1]-.03,0,.86,.05,CRIM,W,'#ffd27a')
+ // upper shelf: six loose comets lying in two rows on a cream stand, heads alternating, tails trailing
  {
   const u=B+S[2]+.015
-  ;[['blue','wave','amber'],['amber','spiral',null],['rose','loop','cyan'],['jade','wave','lime']].forEach(([k,kind,b],i)=>{
-   const z=.3-i*.2
-   box(-.06,u+.012,z,.12,.024,.15,PAPER); box(-.118,u+.012,z,.006,.02,.15,GOLD)
-   tile(-.05,u+.024+.085,z,{w:.17,a:k,b,kind,tilt:-.16,yaw:(i%2?-.3:.3)})
-  })
-  sign('Swirl tiles',-.31,B+S[2]-.03,0,.86,.05,BOX,W,'#ffd27a')
+  box(.0,u+.04,0,.2,.08,.84,PAPER); box(-.102,u+.015,0,.006,.025,.84,GOLDP)
+  for(let i=0;i<3;i++){
+   comet(F,-.07,u+.115,.36-i*.27+(i%2?.0:.03),[0,.12,-1],.24,.034,false,i%2?ROSE:RASP)
+   comet(F,.03,u+.13,-.36+i*.27-(i%2?.0:.03),[0,.12,1],.24,.034,false,i%2?RASP:ROSE)
+  }
  }
- // top: the artwork's box as a backing panel (face plate with window and plaque), hero tiles standing in a cream candy tray
- const T0=B+TOP, PW=.96, PH=.6
- box(.2,T0+PH/2,0,.12,PH,PW,BOX)
- box(.2,T0+PH+.012,0,.13,.024,PW+.03,'#0b222a')
- box(.145,T0+PH/2,PW/2+.002,.12,PH,.006,'#0b222a');box(.145,T0+PH/2,-PW/2-.002,.12,PH,.006,'#0b222a')
- plate('twirl-box',960,600,boxFace,.137,T0+PH/2,0,PW-.02,PH-.02)
- // cream paper candy tray in place of the wooden pedestal: scalloped front, teal and gold stripes, two slots
- box(.0,T0+.02,-.18,.3,.04,.62,PAPER)
- box(-.151,T0+.03,-.18,.006,.025,.6,TEAL); box(-.153,T0+.012,-.18,.008,.012,.6,GOLD)
- for(let i=0;i<9;i++)put('post',-.155,T0+.02,-.18-.28+i*.07,.022,.04,.022,PAPER,0,0,0)
- box(.0,T0+.042,-.07,.012,.006,.2,BOX); box(.03,T0+.042,-.28,.012,.006,.2,BOX)
- // the two hero tiles: the blue ribbon in front on the viewer's left (+z), the amber spiral behind it, both turned a little
- tile(-.01,T0+.04+.15,-.07,{w:.3,a:'blue',b:'amber',kind:'wave',tilt:-.12,yaw:.32})
- tile(.075,T0+.04+.17,-.30,{w:.34,a:'amber',kind:'spiral',tilt:-.1,yaw:-.18})
- // twist-wrapped candies in the tray front, wrapper ends folded each side
- ;[['amber',-.4],['blue',-.22],['rose',-.04]].forEach(([k,z])=>{
-  const y=T0+.066, x=-.11
-  put('seed',x,y,z,.04,.026,.026,SWIRL[k],0,0,0,true)
-  for(const s of [-1,1])put('spire',x,y,z+s*.05,.022,.04,.022,'#fff6e0',s*PI/2,0,0,true)
+ sign('Sugar Comets',-.31,B+S[2]-.03,0,.86,.05,CRIM,W,'#ffd27a')
+ // top: the carton face as the backing panel (natural aspect) with the wrapped comets modelled in its window, a snapped comet on gold parchment in front
+ const T0=B+TOP, PW=.96, PH=.55, FW=.84, HF=FW/CARTON_ASPECT, yc=T0+PH/2
+ for(const s of [-1,1])box(.2,yc,s*(FW/2+.03),.12,PH,.06,CRIM)                           // margins beside the face
+ box(.2,T0+PH+.012,0,.13,.024,PW+.03,DARK)
+ box(.145,yc,PW/2+.002,.12,PH,.006,DARK);box(.145,yc,-PW/2-.002,.12,PH,.006,DARK)
+ box(.25,yc,0,.03,PH,FW,'#4a1008')                                                       // back wall of the window well
+ const wz=(WIN.x1-WIN.x0)*FW, wh=(WIN.y1-WIN.y0)*HF
+ box(.232,yc+(.5-(WIN.y0+WIN.y1)/2)*HF,(.5-(WIN.x0+WIN.x1)/2)*FW,.004,wh,wz,'#a85418',0,0,0,true)   // warm glow behind the sweets
+ face(.137,yc,0,FW)
+ // wrapped comets lying in the window: [head, tail] in the 1280 x 800 reference of the master (face crop x 74..1216, y 32..778)
+ const win=(xs,ys)=>[(.5-(xs-74)/1142)*FW, yc+(.5-(ys-32)/746)*HF]
+ ;[[[262,690],[690,598],.04,.185,RASP],[[520,432],[940,372],.038,.17,ROSE],[[792,488],[1090,488],.034,.2,RASP],[[400,566],[640,530],.03,.2,ROSE]].forEach(([h,t,r,x,hc])=>{
+  const [hz,hy]=win(...h),[tz,ty]=win(...t)
+  comet(F,x,hy,hz,[0,ty-hy,tz-hz],Math.hypot(ty-hy,tz-hz),r,true,hc,true)    // lit: the window is a warm well
  })
+ box(-.06,T0+.02,0,.42,.04,.84,'#f1d9a0')
+ snapped(F,-.08,T0+.04,.0,1.0)
+ for(const [z,y] of [[.42,.08],[-.42,.1],[.34,.3]])spark(F,-.16,T0+y,z,.05)
 }
 
 export default function build(){
