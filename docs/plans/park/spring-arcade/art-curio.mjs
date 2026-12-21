@@ -292,65 +292,381 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  // CHARM ROW (z 31.3), north of the knit-rail island, in front of the charm run (A1/W)
  // ======================================================================================================================
 
- // ---- #37 Charmstorm Studio (keep): the whole board is the display. Lanes of teal in a purple tray, lettered charms on a cord.
+ // ---- #37 Charmstorm Studio. One vertex-colour batch for the bead bar, one for its matching dress-up samples.
  {
   const f=frame(29.25,FY,31.3,SOUTH)
-  ped(f,3.4,1.1,'#4a1f7a','#ff4fb0','Charmstorm Studio')
-  f.box(0,1.55,-.32,3.4,2.1,.14,'#5a2a90')                                       // purple tray board
-  for(const [h,w,hh] of [[2.12,3.1,.74],[1.52,2.0,.5],[.93,3.1,.6]])f.box(0,h,-.24,w,hh,.04,'#18b4b2')   // three teal lanes
-  // N05c: brushed-silver & dark-plum velvet contrast bezel + 10 mm perimeter standoffs framing the N37 r2 inset print cleanly
-  f.box(0,1.55,-.218,3.20,2.16,.008,SILVER)
-  f.box(0,1.55,-.211,3.15,2.11,.008,'#200e38')
-  for(const u of [-1.52,0,1.52])for(const h of [.58,2.52])standoff(f,u,h,-.22,.010,.012)
-  f.box(0,2.46,-.186,3.0,.028,.024,'#ff4fa0')                                    // pink cord proud of inset plane
-  for(const s of [-1,1])standoff(f,s*1.48,2.46,-.20,.012,.012)                   // grommet standoffs for cord ends
-  if(PREV_N37)f.img(charmInset,1248/832,0,1.55,-.2,3.1)                             // N37 r2 inset print (3.1 x 2.07 m, natural 3:2) over the tray board
-  else{
-  for(const u of [-1.35,0,1.35])standoff(f,u,2.1,-.22,.012,.012)
-  for(const u of [-.85,.85])standoff(f,u,1.52,-.22,.012,.012)
-  f.plate('charmstorm',1500,200,charmstormLetters,0,2.1,-.19,3.0,.62)
-  f.plate('studio',720,120,studioTiles,0,1.52,-.19,1.9,.32)
+  ped(f,3.4,1.1,'#441357','#ff4fb0','Charmstorm Studio')
+  const plum='#271036',mulberry='#691350',pink='#ff258a',blush='#ff99de',lilac='#ba76ff',aqua='#22ecff',
+    sea='#008593',lime='#d5ff14',gold='#ffa826',honey='#ffe569',white='#fff9de',peach='#ffad9d',night='#140d2f'
+  const confetti=[pink,aqua,honey,lilac,lime,white],tau=2*PI
+  const xyz=[],rgb=[],paints=new Map()
+  const tri=(a,b,c,A,B=A,C=A)=>{
+   xyz.push(...a,...b,...c)
+   for(const tint of [A,B,C]){
+    if(!paints.has(tint))paints.set(tint,new T.Color(tint))
+    const col=paints.get(tint)
+    rgb.push(col.r,col.g,col.b)
+   }
   }
-  // lower lane: pink rope with the bead run on tapered risers + wall tie-bars so beads clear the backing board by 12-15 mm
-  for(const u of [-1.48,1.05]){
-   riser(f,u,.56,.90,-.05,.016,SILVER,GOLD2)
-   f.disc(u,.93,-.125,.011,.15,STEEL)
-   f.disc(u,.93,-.196,.024,.008,SILVER)
+  const quad=(a,b,c,d,A,B=A,C=B,D=A)=>{tri(a,b,c,A,B,C);tri(c,d,a,C,D,A)}
+  const ring=(n,point)=>Array.from({length:n},(_,i)=>point(i*tau/n,i))
+  const around=(ps,fn)=>ps.forEach((p,i)=>fn(p,ps[(i+1)%ps.length],i,(i+1)%ps.length))
+  const band=(a,b,c,d=c,closed=true)=>around(a,(p,q,i,j)=>{if(closed||j)quad(p,q,b[j],b[i],c,c,d,d)})
+  const fan=(o,ps,c,d=c)=>around(ps,(p,q,i)=>tri(o,p,q,c,Array.isArray(d)?d[i%d.length]:d,Array.isArray(d)?d[(i+1)%d.length]:d))
+  const face=(x,y,z)=>(u=0,h=0,v=0)=>[x+u,y+h,z+v]
+  const top=(x,y,z)=>(u=0,h=0,v=0)=>[x+u,y+v,z-h]
+  const oval=(p,w,h,d=0,n=12)=>ring(n,t=>p(w*cos(t),h*sin(t),d))
+  const star=(p,r,c=gold,n=5)=>fan(p(0,0,.14*r),ring(n*2,(t,i)=>p(r*sin(t)*(i%2?.42:1),r*cos(t)*(i%2?.42:1))),white,c)
+  const jewel=(p,w,h,d,c,lo,hi=white,n=8)=>{
+   const ridge=oval(p,w,h,0,n),cap=oval(p,w*.72,h*.72,d*.72,n)
+   fan(p(0,0,-d),ridge,lo,c)
+   around(ridge,(a,b,i,j)=>quad(a,b,cap[j],cap[i],lo,c,i<n/2?hi:c,i<n/2?c:lo))
+   fan(p(0,0,d),cap,c,[c,hi,hi,c,c,lo,c,c])
   }
-  f.box(-.3,.93,-.05,2.4,.065,.045,'#ff4fa0')
-  f.box(.95,.93,-.05,.28,.065,.045,'#b8bfcb')                                     // silver rope end
-  f.ball(-1.28,.95,-.05,.24,.22,.135,'#9a5fe0',false,'round')                     // fuzzy pom (15 mm clear of inset)
-  f.rod(-.88,.93,-.05,.14,.34,'#c9d2e4')                                          // chrome bead
-  f.rod(-.5,.93,-.05,.135,.3,'#58d8d4')                                           // teal gel bead
-  f.rod(-.14,.93,-.05,.135,.3,'#f48ac0')                                          // confetti bead
-  f.rod(.24,.93,-.05,.14,.34,'#7ee02a')                                           // check bead
-  for(const u of [-1.08,-.69,-.32,.05,.44])f.rod(u,.93,-.05,.075,.02,SILVER)      // slim silver bead spacer collars
-  // loose glitter bead pocket: velvet-rimmed bezel + 10 mm standoff + tapered riser under the gold bead
-  f.disc(1.2,.93,-.196,.24,.008,SILVER)
-  f.disc(1.2,.93,-.189,.225,.012,'#0e8a86')
-  standoff(f,1.2,.93,-.183,.010,.014)
-  riser(f,1.2,.56,.79,-.04,.014,SILVER,GOLD2)
-  f.rod(1.2,.93,-.04,.135,.30,'#ffd21a')
-  for(const [u,h,w,hh] of [[-1.6,2.5,.3,.2],[1.6,.74,.3,.2]])f.ball(u,h,-.18,w,hh,.036,'#ff3f9f',false,'round')   // slime splats
-  f.ball(-1.2,2.5,-.18,.07,.05,.03,'#ff3f9f')
-  // loose letter charms on a dark-plum velvet runner with metallic bezels, 10 mm standoffs, and tapered risers (no slab clipping)
-  f.box(-.35,.564,.22,2.30,.008,.34,SILVER)
-  f.box(-.35,.573,.22,2.24,.014,.30,'#200e38')
-  ;['#f06bb0','#3ad6d0','#ffd21a','#9a5fe0','#7ee02a','#ff9a3c'].forEach((c,i)=>{
-   const u=-1.2+i*.34,ch=i%2?.74:.71,roll=i%2?.2:-.15
-   riser(f,u,.58,ch-.08,.17,.013,SILVER,GOLD2)
-   f.box(u,ch,.164,.234,.234,.008,SILVER,roll)                                    // silver backing bevel
-   f.box(u,ch,.172,.222,.222,.012,'#1b0d30',roll)                                 // dark velvet contrast bezel
-   standoff(f,u,ch,.178,.010,.012)                                                // 10 mm physical shadow gap
-   f.box(u,ch,.238,.2,.2,.10,c,roll)
-  })
-  // cord roll seated cleanly on a velvet disc pad + twin tapered cradle risers + metallic spool flanges
-  f.col(1.1,.56,.3,.17,.010,SILVER);f.col(1.1,.57,.3,.155,.012,'#200e38')
+  const rim=(p,w,h,d,c,edge,n=12)=>{
+   const hi=oval(p,w,h,d,n)
+   band(oval(p,w,h,0,n),hi,edge,c)
+   fan(p(0,0,d),hi,c)
+  }
+  const strip=(p,w,h,cut)=>[[-w+cut,h],[w-cut,h],[w,h-cut],[w,-h+cut],[w-cut,-h],[-w+cut,-h],[-w,-h+cut],[-w,h-cut]].map(([u,v])=>p(u,v))
+  function finishBatch(name){
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+   const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+   mesh.position.copy(V(...f.at(0,0,0)))
+   mesh.name=name
+   ctx.groups[GROUP].add(mesh)
+   xyz.length=rgb.length=0
+  }
+  f.box(0,1.55,-.32,3.4,2.1,.14,'#481451')
+  // Stepped lacquer, silver shadow gap, rose-gold bezel and five warm recessed lamps.
+  const frameRim=(w,h,z)=>strip(face(0,1.55,z),w,h,.042)
+  const molding=[[1.70,1.08,-.26,plum],[1.70,1.08,-.13,mulberry],[1.674,1.067,-.102,pink],
+    [1.63,1.06,-.102,plum],[1.62,1.056,-.111,white],[1.608,1.05,-.112,gold],[1.542,1.015,-.116,'#190d32'],[1.529,1.006,-.198,'#19506a']]
+  for(let i=1;i<molding.length;i++){
+   const prev=molding[i-1],next=molding[i]
+   band(frameRim(...prev),frameRim(...next),prev[3],next[3])
+  }
+  for(let k=-2;k<=2;k++){
+   const p=top(k*.626,2.57,-.155)
+   rim(p,.055,.032,-.014,gold,plum)
+   fan(p(0,0,-.018),oval(p,.043,.027,-.016),white,'#fff0bd')
+  }
+  // N37 r2. Cut each letter out of the existing artwork in texture space, then lift the
+  // same UVs onto a raised cap. The negative spaces and drop shadows stay in their wells.
+  if(PREV_N37){
+   const logo=[],uv=[],holes=[],paper=[[0,0],[512,0],[512,341],[0,341]]
+   const world=([x,y],v)=>[(x/512-.5)*3.1,1.55+(.5-y/341)*3.1/1.5,v]
+   const cap=(contour,v,cutouts=[])=>{
+    const points=contour.concat(...cutouts),vec=ps=>ps.map(([x,y])=>new T.Vector2(x,y))
+    for(const ids of T.ShapeUtils.triangulateShape(vec(contour),cutouts.map(vec)))for(const i of ids){
+     const pt=points[i]
+     logo.push(...world(pt,v));uv.push(pt[0]/512,1-pt[1]/341)
+    }
+   }
+   function lift(c,points,depth=.037){
+    const ps=Array.from({length:points.length/2},(_,i)=>points.slice(i*2,i*2+2))
+    holes.push(ps)
+    cap(ps,-.2+depth)
+    const skirt=ps.map(p=>world(p,-.2)),edge=ps.map(p=>world(p,-.2+depth))
+    around(skirt,(a,b,i,j)=>{
+     const t=edge[j][0]-edge[i][0]
+     quad(a,b,edge[j],edge[i],'#131637','#053b50',t>.005?c:plum,c)
+    })
+   }
+   lift(pink,[98,73,80,75,69,81,67,98,73,104,80,103,91,96,99,100,99,119,89,131,70,135,52,130,39,117,32,99,34,81,43,63,57,51,76,44,93,45,101,54],.05)
+   lift(lilac,[102,121,103,57,109,46,120,44,127,50,125,80,138,81,145,91,146,121,141,128,129,128,124,122,120,131,108,130],.048)
+   lift(aqua,[148,83,154,71,168,67,181,71,187,88,195,115,190,122,180,121,162,125,151,118,148,105,154,95,169,89,166,80,156,90])
+   lift(SILVER,[181,67,190,60,201,64,210,59,221,62,223,71,216,77,208,75,215,116,211,122,201,122,190,78])
+   lift(honey,[219,111,226,74,234,66,244,70,257,67,271,70,278,79,276,117,269,124,260,120,258,102,254,121,245,123,240,115,237,99,233,121,225,122])
+   lift(pink,[282,77,289,60,312,55,321,65,320,77,310,78,304,82,318,92,324,106,319,120,301,127,281,119,281,106,287,104,303,111,298,101,281,92])
+   lift(pink,[324,62,331,60,333,48,343,48,346,60,352,62,352,73,344,76,344,108,351,117,345,125,331,124,326,111,328,76,323,75])
+   lift(blush,[348,96,354,79,367,69,383,73,391,88,391,110,382,122,364,125,352,118])
+   lift(lime,[392,70,395,60,407,59,413,66,423,61,431,66,430,82,414,85,412,118,406,126,395,122])
+   lift(honey,[421,116,434,71,448,65,455,69,465,65,475,69,483,68,488,80,487,116,481,126,467,122,464,101,458,124,448,125,445,102,436,122,428,124])
+   for(const [x,y,w,h,c,style] of [[155,180,26,26,white,0],[207,180,24,23,pink,1],[256,182,22,22,aqua,2],[304,178,19,23,SILVER,2],[347,178,19,25,lilac,0],[393,180,23,24,gold,0]]){
+    const pts=style===2?strip(face(x,y,0),w,h,4).map(p=>p.slice(0,2)):ring(style?20:14,t=>{
+     const r=style?1-.135*(1-cos(5*t)):1
+     return [x+w*r*sin(t),y-h*r*cos(t)]
+    })
+    lift(c,pts.flat(),.042)
+   }
+   cap(paper,-.2,holes)
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(logo,3))
+   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+   const inset=new T.Mesh(geo,new T.MeshBasicMaterial({map:tex(charmInset),side:T.DoubleSide}))
+   inset.position.copy(V(...f.at(0,0,0)))
+   inset.name='Charmstorm Studio · die-cut letter tray'
+   ctx.groups[GROUP].add(inset)
+   // Cord follows the printed sag. Flared silver clasps bridge the drop to the raised tiles.
+   const cord=[[91,131],[110,144],[126,146],[159,148],[208,149],[255,151],[304,149],[347,146],[392,147],[410,141],[425,129]]
+   const rope=(dy,v)=>cord.map(([x,y])=>world([x,y+dy],v))
+   band(rope(-2.9,-.199),rope(-.8,-.18),pink,blush,false)
+   band(rope(-.8,-.18),rope(2.8,-.199),pink,'#830047',false)
+   for(const [x,y] of cord.slice(3,9)){
+    const p=face(...world([x,y+3],-.156))
+    band(oval(p,.021,.052),oval(p,.009,.037,.008),STEEL,white)
+   }
+  }else{
+   f.box(0,1.55,-.225,3.1,2.07,.04,'#18b4b2')
+   f.plate('charmstorm',1500,200,charmstormLetters,0,2.1,-.19,3.0,.62)
+   f.plate('studio',720,120,studioTiles,0,1.52,-.19,1.9,.32)
+  }
+  // Real bored beads. Radial sections carry the colour changes on the chrome and checker.
+  const bead=(x,y,z,l,r,profile,n=10)=>{
+   const layer=([u,s])=>ring(n,t=>[x+u*l,y+r*cos(t)*s,z+r*sin(t)*s])
+   around(profile,(a,b,j)=>{
+    const outer=layer(a),inner=layer(b)
+    around(outer,(p,q,k,m)=>{
+     const c=Array.isArray(a[2])?a[2][k%a[2].length]:a[2],d=a[3]||c
+     quad(p,q,inner[m],inner[k],c,d,d,c)
+    })
+   })
+  }
+  const shell=(c,hi,lo)=>[[-1,.32,lo,hi],[-1,.74,c,hi],[-.63,1,[hi,c,lo,c,c,hi,c,lo,c,hi],c],[.63,1,hi,c],[1,.74,c,lo],[1,.32,night]]
+  const chrome=[white,'#abdbed','#4b4b70',white,SILVER,'#493659',SILVER,white,'#6e6092',SILVER]
+  const cordSection=[[-1,1,['#fff6eb','#ff78cf',pink,'#a0054a','#790349',pink]],[1,1,plum],[1,.3,plum],[-1,.3,plum]]
+  for(const u of [-1.48,.93,1.2]){
+   const p=face(u,.93,-.198)
+   rim(p,.087,.087,.018,gold,plum)
+   rim(face(u,.93,-.179),.057,.057,.013,plum,white)
+   f.disc(u,.93,-.112,.016,.137,STEEL)
+   riser(f,u,.566,u>1?.797:.904,-.05,.013,SILVER,GOLD2)
+  }
+  bead(-.29,.93,-.05,1.193,.038,cordSection,6)
+  bead(.917,.93,-.05,.054,.041,[[-1,1,chrome],[.7,1,white],[1,.7,SILVER],[1,.1,plum],[-1,.1,night]])
+  bead(-1.28,.93,-.05,.183,.144,shell('#9737d8','#eea0ff','#551783'),14)
+  for(let k=0;k<62;k++){
+   const t=k*2.4,x=-1.28+.115*sin(k*3.7)
+   const tuft=(u,t,r)=>[x+u,.93+r*cos(t),-.05+r*sin(t)]
+   tri(tuft(-.027,t-.09,.14),tuft(.022,t+.14,.139),tuft(.004,t,.16),lilac,'#79169e','#f3aeff')
+  }
+  bead(-.929,.93,-.05,.118,.136,[[-1,.34,chrome],[-1,.85,white],[-.83,1,chrome],[-.6,1,'#5a3862'],[-.54,1,chrome],[.72,1,white],[1,.81,chrome],[1,.34,night]])
+  bead(-.596,.93,-.05,.171,.142,shell('#03dfeb','#c0fff1','#006583'),8)
+  for(const x of [-1.074,-.772,-.404,.021,.46]){
+   bead(x,.93,-.05,.016,.069,shell(gold,white,'#b63718'),8)
+  }
+  const heart=(p,r)=>{
+   const outline=[[0,-1],[-.86,-.12],[-1,.41],[-.72,.82],[-.32,.88],[0,.56],[.32,.88],[.72,.82],[1,.41],[.86,-.12]]
+   const contour=(s,v)=>outline.map(([x,y])=>p(x*r*s,y*r*s,v*r))
+   const front=contour(.78,.59),mid=contour(1,0)
+   band(contour(.75,-.52),mid,mulberry,pink)
+   fan(p(0,0,-.79*r),contour(.75,-.52),pink,mulberry)
+   around(mid,(a,b,i,j)=>quad(a,b,front[j],front[i],mulberry,pink,blush,i%2?white:pink))
+   fan(p(0,0,.81*r),front,'#f70055',[pink,blush,'#cc0370',white,blush])
+  }
+  heart(face(-.192,.933,-.05),.176)
+  const apple=['#72da00','#eeff78'],pear=['#cfff1a','#359000']
+  bead(.245,.93,-.05,.174,.143,[[-1,.32,gold,honey],[-1,.75,apple],[-.74,.96,pear],[-.26,1,apple],[.26,1,pear],[.74,.96,apple],[1,.75,honey],[1,.32,night]],12)
+  bead(1.2,.93,-.05,.136,.137,[[-1,.4,chrome],[-1,.72,gold,honey],[-.7,1,[gold,honey,'#ff7609'],honey],[.68,1,honey,gold],[1,.75,honey],[1,.4,'#591638']])
+  for(let j=0;j<9;j++){
+   const a=j*2.4
+   star((u=0,h=0,d=0)=>[1.059-d,.93+.076*cos(a)+u,-.05+.076*sin(a)+h],.014,j%2?white:'#ff8202',4)
+  }
+  // Pearl worktop, edged gold, with a darker contact strip in the shadow of the board.
+  const shellPink=['#ffb8b5','#f186aa','#ffded4','#ffa1ce','#f8cfef','#e8b1ff']
+  for(let k=0;k<19;k++){
+   const x=-1.74+k*3.48/19,X=x+3.48/19,t=shellPink[k%6],v=shellPink[(k+2)%6]
+   quad([x,.561,-.17],[X,.561,-.17],[X,.561,.59],[x,.561,.59],'#63104d','#942055',t,v)
+   quad([x,.561,.59],[X,.561,.59],[X,.512,.59],[x,.512,.59],t,v,'#c34f9b',peach)
+   quad([x,.513,.59],[X,.513,.59],[X,.5,.59],[x,.5,.59],white,peach,gold,gold)
+  }
+  // Six fitted trinket hollows. Lean them into the aisle and towards the approaching guest,
+  // keeping even the raised back edges lower than the chord of the bead run.
+  for(let k=0;k<6;k++){
+   const x=-1.285+k*.372,c=confetti[k]
+   const p=(u=0,h=0,d=0)=>[x+.914*u+.295*h-.28*d,.68+.665*h+.747*d,.334+.408*u-.683*h+.61*d]
+   const edge=strip(p,.176,.162,.043)
+   band(edge,edge.map(([u,y,v])=>[u,.563,v]),'#b14183',plum)
+   const bevel=strip((u,h)=>p(u,h,.013),.156,.145,.038)
+   band(edge,bevel,mulberry,blush)
+   const seat=oval(p,.142,.131,-.014,8)
+   band(bevel,oval(p,.144,.132,.014,8),mulberry,plum)
+   band(oval(p,.144,.132,.014,8),seat,'#973f82',night)
+   fan(p(0,0,-.014),seat,mulberry,plum)
+   const slot=(u,h,d)=>(a=0,b=0,v=0)=>p(u+a,h+b,d+v)
+   fan(p(0,-.139,.018),oval(slot(0,-.139,.018),.033,.018,0,8),night,plum)
+   if(k<2){
+    // Two matching bracelet packs stand on the near end, wrapped around a padded card.
+    for(let i=0;i<11;i++){
+     const a=i*tau/11
+     jewel(slot(.103*cos(a),.1*sin(a),.012),.032,.033,.025,confetti[(i+k)%6],plum,white,5)
+    }
+    if(k)heart(slot(0,0,.012),.059)
+    else star(slot(0,0,.013),.067,honey)
+   }else if(k===2){
+    rim(slot(0,-.019,-.012),.109,.089,.038,gold,mulberry)
+    rim(slot(0,-.019,.026),.092,.076,.005,plum,honey)
+    const lid=(a=0,b=0,d=0)=>p(a,.105+.68*b,.093+.73*b+d)
+    rim(lid,.101,.071,.01,honey,gold)
+    fan(lid(0,0,.012),oval(lid,.089,.06,.011),mulberry,plum)
+    star(slot(0,-.019,.034),.075,honey)
+    for(const s of [-1,1])fan(p(s*.013,-.013,.048),oval(slot(s*.013,-.013,.048),.006,.009,0,5),night)
+    tri(p(-.012,-.027,.05),p(0,-.034,.05),p(.013,-.026,.05),plum)
+   }else if(k===3){
+    for(const s of [-1,1]){
+     const bolt=slot(s*.057,0,.037)
+     band(oval(bolt,.021,.021),oval(bolt,.014,.014),gold,white)
+     const pts=[[-.03,.076],[.033,.082],[.004,.017],[.04,.02],[-.017,-.098],[-.006,-.009],[-.044,-.013]]
+     const boltEdge=(r,d)=>pts.map(([u,h])=>bolt(u*r,h*r,d))
+     band(boltEdge(1,0),boltEdge(.85,.017),gold,white)
+     fan(bolt(0,.003,.018),boltEdge(.85,.017),'#ff5a00',gold)
+     const hook=slot(s*.057,.094,.042)
+     band(oval(hook,.022,.03),oval(hook,.014,.022,.003),gold,white)
+    }
+   }else if(k===4){
+    const handle=slot(0,.049,.024)
+    band(oval(handle,.067,.069),oval(handle,.054,.056,.009),gold,honey)
+    const bag=(r,d)=>strip(slot(0,-.024,d),.1*r,.07*r,.021)
+    band(bag(1,.008),bag(.86,.046),gold,pink)
+    fan(p(0,-.024,.048),bag(.86,.046),blush,pink)
+    heart(slot(0,-.023,.055),.05)
+   }else for(let i=0;i<5;i++){
+    const t=i*tau/5,q=slot(.076*sin(t),.076*cos(t),0)
+    rim(q,.042,.041,.024,aqua,sea,8)
+    for(const s of [-1,1])fan(q(s*.012,0,.026),oval(q,.006,.006,.026,4).map(([x,y,z])=>[x+s*.011,y,z+s*.005]),night)
+   }
+  }
+  // The spool remains functional. Its stand now carries a small chain of sample charms.
+  rim(top(1.13,.562,.311),.202,.178,.014,plum,gold)
   for(const s of [-1,1]){
-   riser(f,1.1+s*.09,.582,.69,.3,.011,SILVER,GOLD2)
-   f.rod(1.1+s*.105,.72,.3,.125,.012,SILVER)
+   riser(f,1.13+s*.09,.576,.69,.311,.011,SILVER,GOLD2)
+   bead(1.13+s*.11,.722,.311,.016,.13,shell(SILVER,white,'#755783'))
   }
-  f.rod(1.1,.72,.3,.115,.2,'#ff4fa0')
+  bead(1.13,.722,.311,.1,.109,shell(pink,blush,mulberry))
+  for(const u of [1.28,1.52])riser(f,u,.562,1.132,.18,.01,gold,GOLD2)
+  f.rod(1.4,1.13,.18,.009,.263,gold)
+  for(let k=0;k<5;k++){
+   const p=face(1.4+.064*sin(tau*k/5),1.059+.064*cos(tau*k/5),.18)
+   jewel(p,.036,.036,.028,confetti[k],mulberry)
+  }
+  heart(face(1.4,.923,.18),.08)
+  finishBatch('Charmstorm · enamel, gel, chrome and six velvet scoops')
+
+  // Matching charm samples on the north face of the wardrobe. Keep the pink oval itself
+  // and set a shallow compact inside its edge. All additions stop before z 29.45.
+  const north=(x,y,z)=>(u=0,h=0,d=0)=>[x-29.25-u,y+h,31.3-z-d]
+  const lid=north(29.1,1.92,29.052)
+  band(oval(lid,.297,.296),oval(lid,.268,.268,.024),pink,blush)
+  band(oval(lid,.268,.268,.024),oval(lid,.256,.256,.026),gold,white)
+  fan(lid(0,0,.026),oval(lid,.256,.256,.026),'#8450d5',plum)
+  for(let k=0;k<12;k++)star(north(29.1+.212*sin(k*2.4),1.92+.219*cos(k*2.4),29.081),k%3?.016:.036,honey,4)
+  // Low relief outfit cards leave the existing mirror borders visible between collections.
+  for(let k=0;k<5;k++){
+   const x=28.977+.666*k,c=[lilac,honey,pink,aqua,'#ff6b29'][k],p=north(x,1.04,29.401)
+   const card=(w,h,d)=>strip((u,v)=>p(u,v,d),w,h,.061)
+   const outer=card(.307,.55,0)
+   fan(p(),outer,plum)
+   band(outer,card(.29,.529,.008),pink,gold)
+   band(card(.29,.529,.008),card(.26,.498,.009),honey,mulberry)
+   for(const h of [-.468,-.094,.45])quad(p(-.26,h,.011),p(.26,h,.011),p(.26,h+.026,.011),p(-.26,h+.026,.011),gold,peach,white,honey)
+   const hook=north(x,1.433,29.416)
+   band(oval(hook,.046,.059),oval(hook,.034,.047,.005),gold,white)
+   for(const s of [-1,1]){
+    quad(p(0,.345,.012),p(s*.19,.26,.012),p(s*.17,.14,.017),p(0,.11,.02),white,c,c,mulberry)
+    jewel(north(x+s*.112,.768,29.424),.083,.115,.017,k%2?lilac:pink,plum,blush,6)
+   }
+   for(let j=0;j<6;j++){
+    const u=j-3
+    quad(p(u*.039,.162,.025),p((u+1)*.039,.162,.025),p((u+1)*.071,-.025-.025*(j%2),.03),p(u*.071,-.024-.025*((j+1)%2),.03),mulberry,c,j%2?c:white,c)
+   }
+   star(north(x,1.203,29.438),.061,gold)
+  }
+  for(let i=0;i<2;i++){
+   const opal=i===1,X=opal?30.41:29.36,Z=opal?29.155:29.217,S=opal?.83:1
+   const dx=opal?.258:.416,dz=Math.sqrt(1-dx*dx),skin=opal?'#f7d7fc':'#73ffd0',shade=opal?'#9655c4':'#078e95'
+   // Local positive u points towards the right-hand end of the compact, d towards the guest.
+   // The wardrobe mirrors rise 20 cm above the cabinet. Bring the boots above their rim
+   // on the two stepped bases so they remain in view from the low, west approach.
+   const point=(u,h,d)=>[X-29.25+S*(dx*u-dz*d),1.85+S*h,31.3-Z+S*(dz*u+dx*d)]
+   const doll=(x,y,z)=>(u=0,h=0,d=0)=>point(x+u,y+h,z+d)
+   const gem=(x,y,z,w,h,d,c,lo=plum,n=8)=>jewel(doll(x,y,z),w,h,d,c,lo,white,n)
+   const base=top(X-29.25,1.6,31.3-Z)
+   rim(base,.226,.159,.194,mulberry,plum)
+   rim(top(X-29.25,1.794,31.3-Z),.222,.154,.035,blush,pink)
+   rim(top(X-29.25,1.829,31.3-Z),.21,.152,.019,gold,plum)
+   fan(base(0,0,.25),oval(base,.188,.132,.25),plum,'#a74b7d')
+   for(const s of [-1,1]){
+    gem(s*.058,.127,0,.037,.111,.047,skin,shade)
+    gem(s*.062,.049,.018,.052,.052,.078,opal?gold:'#9d1abd')
+    star(doll(s*.061,.067,.082),.022,honey)
+    if(opal){
+     tri(point(s*.06,.303,-.046),point(s*.16,.159,-.046),point(s*.048,.108,.06),white,aqua,shade)
+    }
+   }
+   const pleats=(y,r)=>ring(12,(t,k)=>point(r*sin(t),y-.026*(k%2),r*cos(t)))
+   const hem=pleats(.197,.161),waist=pleats(.249,.073)
+   band(hem,pleats(.172,.142),gold,opal?white:'#ff6704')
+   around(hem,(a,b,j,k)=>quad(a,b,waist[k],waist[j],j%2?white:mulberry,opal?aqua:pink,opal?'#3777e0':pink,j%2?blush:plum))
+   const shirt=(h,r)=>ring(8,t=>point(sin(t)*r,h,cos(t)*r))
+   for(let j=0;j<4;j++){
+    const c=opal?(j<3?aqua:gold):(j%2?night:lime)
+    band(shirt(.231+j*.028,.071+j*.006),shirt(.259+j*.028,.077+j*.006),c,j%2?plum:c)
+   }
+   star(doll(0,.283,.092),.052,opal?gold:honey)
+   // A raised forearm with stacked bangles and a matching loose star charm.
+   for(const s of [-1,1]){
+    const wave=(opal?-1:1)===s,hand=doll(s*(wave?.226:.156),wave?.414:.218,.069)
+    gem(s*.09,.297,.004,.053,.052,.052,opal?gold:lime)
+    const wrist=(d,r)=>ring(6,t=>point(s*(.092+d*(wave?.136:.065))+r*cos(t)*.65,.301+d*(wave?.114:-.084)+r*cos(t)*(wave?-.76*s:.76*s),.009+d*.06+r*sin(t)))
+    band(wrist(0,.034),wrist(1,.027),shade,skin)
+    jewel(hand,.034,.037,.038,skin,shade)
+    if(wave){
+     for(let k=0;k<4;k++)band(wrist(.37+.126*k,.045),wrist(.485+.126*k,.045),confetti[k],k%2?gold:white)
+     star(doll(s*.174,.352,.098),.036,honey)
+     if(opal)for(let k=-2;k<=2;k++){
+      const t=k*.34-.35,c=[pink,gold,lime,aqua,lilac][k+2]
+      const a=hand(),b=hand(.156*sin(t),.156*cos(t)),l=hand(.094*sin(t-.18),.094*cos(t-.18)),r=hand(.094*sin(t+.18),.094*cos(t+.18))
+      tri(a,l,b,shade,c,white);tri(a,r,b,c,white,c)
+     }
+    }
+   }
+   // Cut cheeks and a broad forehead, with the eyes set on their own sculpted surface.
+   const profile=[[.338,.047,.061],[.393,.139,.123],[.486,.171,.141],[.558,.136,.116],[.59,.057,.069]]
+   const head=([h,w,d])=>ring(12,t=>point(w*sin(t),h,d*cos(t)))
+   for(let k=1;k<profile.length;k++){
+    const lo=head(profile[k-1]),hi=head(profile[k])
+    around(lo,(a,b,j,l)=>quad(a,b,hi[l],hi[j],k===1?shade:skin,k===1?shade:skin,k>2&&j%3===0?white:skin,k===4?white:skin))
+   }
+   fan(point(0,.603,0),head(profile[4]),white,skin)
+   fan(point(0,.341,0),head(profile[0]),shade)
+   for(const s of [-1,1]){
+    const eye=doll(.071*s,.455,.13)
+    if(s<0||opal){
+     const iris=opal?gold:'#89227f',height=opal?.026:.054
+     jewel(eye,.047,height,.017,plum,night,night)
+     gem(s*.071,.451,.147,.03,height*.73,.007,iris,night)
+     gem(s*.068,.457,.153,.018,height*.49,.005,night,night,6)
+     fan(eye(-.01,.012,.032),oval(eye,.011,.012,.033,4).map(([x,y,z])=>[x-.004,y+.012,z-.009]),white)
+    }else{
+     tri(eye(-.044,-.014,.012),eye(.006,.017,.013),eye(.052,.007,.009),night)
+     tri(eye(.006,.017,.013),eye(.052,.007,.009),eye(.064,.035,.008),night)
+    }
+    gem(s*.102,.412,.104,.025,.011,.008,blush,pink,6)
+    if(!opal){
+     const tip=point(s*.228,.498,0),ear=point(s*.145,.473,.04)
+     tri(ear,tip,point(s*.157,.402,.042),white,skin,shade)
+     tri(ear,point(s*.207,.483,.01),point(s*.162,.429,.038),pink,white,blush)
+     gem(s*.14,.552,-.038,.093,.098,.088,'#8421ce',mulberry,10)
+     star(doll(s*.148,.572,.048),.043,honey)
+     const root=point(s*.035,.561,.055),bend=point(s*.068,.666,.034),end=point(s*.117,.688,.023)
+     quad(root,point(s*.047,.561,.06),point(s*.077,.66,.037),bend,skin,shade,white,skin)
+     tri(bend,point(s*.077,.66,.037),end,white,skin,honey)
+     gem(s*.117,.688,.023,.019,.019,.02,honey,gold,6)
+    }
+   }
+   tri(point(-.035,.399,.13),point(.035,.4,.13),point(.002,.373,.119),plum,night,pink)
+   if(opal){
+    const crest=[[.0,.535,.014],[.088,.635,-.043],[.182,.585,-.052],[.203,.354,-.063]]
+    const section=([u,h,v],k)=>ring(6,t=>point(u+.052*cos(t),h+.045*sin(t)*k,v+.054*sin(t)))
+    for(let k=1;k<3;k++)band(section(crest[k-1],k-1),section(crest[k],k),k===1?skin:aqua,white)
+    fan(point(...crest[3]),section(crest[2],2),shade,[skin,white,lilac,aqua])
+    for(let k=-1;k<=1;k++)gem(k*.027,.536-.018*Math.abs(k),.133,.009,.011,.009,gold)
+   }
+  }
+  finishBatch('Charmstorm · compact and dress-up charms')
  }
 
  // ---- #39 / #244-245 / #358 Static Bloom ear cuffs. jewelry3 seat: Products #358 is the A+ preferred version, grouped with Products #244-245 and Studio #39

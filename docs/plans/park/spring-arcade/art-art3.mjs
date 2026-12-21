@@ -566,11 +566,6 @@ function rackInk(g,w,h,k){
 // ================================================================================================================
 // UNDERSTONE: Riftwick pocket (#322, key removed), Amber Forge (#337), the Bench (#339).
 // ================================================================================================================
-const COP='#c46f3c', AMBER='#ffb02e', RED='#d8281c', VIO='#9b4bd8'
-function crystal(f,x,y,z,h,r,col=VIO,tip='#e3b8ff',lean=0){
- f.K('spire',x,y+h/2,z,r,h,r,col,0,0,lean,false)
- f.K('spire',x-sin(lean)*h*.4,y+h*.88,z,r*.4,h*.26,r*.4,tip,0,0,lean,true)
-}
 // Local material & frame-space helpers for Riftwick (N44) and Rotten Glitch (N45)
 const pmatCache=new Map()
 function pmat(key,make){if(!pmatCache.has(key))pmatCache.set(key,make());return pmatCache.get(key)}
@@ -585,261 +580,473 @@ function extrudeCentered(pts,depth,bv=0,bevelSegments=2,holes=[]){
  const o=bv?{depth:Math.max(depth-2*bv,.001),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelOffset:-bv,bevelSegments,curveSegments:4}:{depth,bevelEnabled:false,curveSegments:4}
  const g=new T.ExtrudeGeometry(sh,o); g.translate(0,0,bv-depth/2); return g
 }
-function gemSpire(parent,x,y,z,h,r,rotX=0,rotZ=0,matOuter,matCore){
- const g=new T.Group(); g.position.set(x,y,z); g.rotation.set(rotX,0,rotZ)
- const bodyH=h*.62, tipH=h*.38
- const body=new T.Mesh(new T.CylinderGeometry(r*.92,r*.72,bodyH,6),matOuter); body.position.y=bodyH/2; g.add(body)
- const tip=new T.Mesh(new T.ConeGeometry(r*.92,tipH,6),matOuter); tip.position.y=bodyH+tipH/2; g.add(tip)
- const coreB=new T.Mesh(new T.CylinderGeometry(r*.45,r*.32,bodyH*.85,6),matCore); coreB.position.y=bodyH*.48; g.add(coreB)
- const coreT=new T.Mesh(new T.ConeGeometry(r*.45,tipH*.72,6),matCore); coreT.position.y=bodyH*.9+tipH*.32; g.add(coreT)
- parent.add(g); return g
-}
-function copperClaw(parent,x,y,z,rotX,matCop,matJoint){
- const g=new T.Group(); g.position.set(x,y,z); g.rotation.x=rotX
- const wrist=new T.Mesh(new T.SphereGeometry(.025,12,10),matCop); g.add(wrist)
- const cap=new T.Mesh(new T.CylinderGeometry(.014,.014,.054,12),matJoint); cap.rotation.z=PI/2; g.add(cap)
- const prong=[[0.004,-0.014],[0.036,-0.006],[0.056,0.018],[0.054,0.052],[0.034,0.074],[0.020,0.065],[0.034,0.044],[0.034,0.020],[0.018,0.004],[0.004,0.002]]
- const prongL=prong.map(([u,v])=>[-u,v]).reverse()
- for(const pts of [prong,prongL]){
-  const m=new T.Mesh(extrudeCentered(pts,.026,.0045,2),matCop)
-  m.rotation.y=-PI/2; g.add(m)
- }
- parent.add(g); return g
-}
-// Riftwick (N44): asymmetric dark slate wedge head, sweeping amethyst crest + side crystal cluster, 4 glowing amber eyes
-// looking toward the crystal under a curved copper brow bar, mint zigzag grin, coiled red spring neck, copper wire arms
-// tucked inside the 1.2 m plinth (left holds translucent amethyst, right is an empty open two-prong claw — no gold key),
-// faceted purple stone base and 4 stone feet tipped with glowing teal toes.
-function riftwick(f){
- const root=localGroup(f)
- const mSlate=pmat('rw-slate',()=>new T.MeshStandardMaterial({color:'#2c435b',roughness:.76,metalness:.06,flatShading:true}))
- const mSlateHi=pmat('rw-slate-hi',()=>new T.MeshStandardMaterial({color:'#385672',roughness:.72,metalness:.08,flatShading:true}))
- const mSlateVio=pmat('rw-slate-vio',()=>new T.MeshStandardMaterial({color:'#533886',roughness:.68,metalness:.06,flatShading:true}))
- const mCrestTeal=pmat('rw-crest-t',()=>new T.MeshStandardMaterial({color:'#2f6378',roughness:.58,metalness:.10,flatShading:true}))
- const mCrestVio=pmat('rw-crest-v',()=>new T.MeshStandardMaterial({color:'#7f36d8',emissive:'#381072',emissiveIntensity:.38,roughness:.38,metalness:.08,flatShading:true}))
- const mCrestLip=pmat('rw-crest-l',()=>new T.MeshBasicMaterial({color:'#b962ff'}))
- const mBasePad=pmat('rw-pad',()=>new T.MeshStandardMaterial({color:'#3b3e4c',roughness:.82,metalness:.04,flatShading:true}))
- const mStoneP=pmat('rw-stone-p',()=>new T.MeshStandardMaterial({color:'#4c2f78',roughness:.68,metalness:.06,flatShading:true}))
- const mStoneP2=pmat('rw-stone-p2',()=>new T.MeshStandardMaterial({color:'#5e3d90',roughness:.64,metalness:.06,flatShading:true}))
- const mWell=pmat('rw-well',()=>new T.MeshStandardMaterial({color:'#221238',roughness:.85}))
- const mTealToe=pmat('rw-teal',()=>new T.MeshStandardMaterial({color:'#26e6d2',emissive:'#18b8a8',emissiveIntensity:.65,roughness:.24,flatShading:true}))
- const mTealHi=pmat('rw-teal-hi',()=>new T.MeshBasicMaterial({color:'#7afff0'}))
- const mCoil=pmat('rw-coil',()=>new T.MeshStandardMaterial({color:'#e32818',emissive:'#420703',emissiveIntensity:.22,roughness:.22,metalness:.08}))
- const mCoilIn=pmat('rw-coil-in',()=>new T.MeshStandardMaterial({color:'#7d1109',roughness:.55}))
- const mCop=pmat('rw-cop',()=>new T.MeshStandardMaterial({color:'#d27642',emissive:'#2f1204',emissiveIntensity:.16,roughness:.26,metalness:.42}))
- const mCopDk=pmat('rw-cop-dk',()=>new T.MeshStandardMaterial({color:'#8f4820',roughness:.38,metalness:.38}))
- const mGem=pmat('rw-gem',()=>new T.MeshStandardMaterial({color:'#ab40f4',emissive:'#6818b8',emissiveIntensity:.58,roughness:.14,metalness:.06,transparent:true,opacity:.78,flatShading:true}))
- const mGemCore=pmat('rw-gem-core',()=>new T.MeshBasicMaterial({color:'#f6c2ff'}))
- const mAmber=pmat('rw-amber',()=>new T.MeshBasicMaterial({color:'#ffb61c'}))
- const mAmberHi=pmat('rw-amber-hi',()=>new T.MeshBasicMaterial({color:'#ffe86e'}))
- const mPupil=pmat('rw-pupil',()=>new T.MeshStandardMaterial({color:'#360c47',roughness:.22,metalness:.1}))
- const mWhite=pmat('rw-white',()=>new T.MeshBasicMaterial({color:'#ffffff'}))
- const mMint=pmat('rw-mint',()=>new T.MeshBasicMaterial({color:'#96ffdc'}))
- const mMintRim=pmat('rw-mint-r',()=>new T.MeshBasicMaterial({color:'#28c49a'}))
-
- // Chiseled dark slate base slab resting cleanly on plinth y = 0
- const pad=new T.Mesh(new T.CylinderGeometry(.31,.33,.022,8),mBasePad)
- pad.position.y=.011; pad.rotation.y=PI/8; pad.scale.set(.86,1,1.02); root.add(pad)
-
- // Faceted purple stone cup (waisted octagon + dark well for the red spring)
- const cupLo=new T.Mesh(new T.CylinderGeometry(.198,.154,.068,8),mStoneP); cupLo.position.y=.184; cupLo.rotation.y=PI/8; root.add(cupLo)
- const cupHi=new T.Mesh(new T.CylinderGeometry(.162,.198,.072,8),mStoneP2); cupHi.position.y=.254; cupHi.rotation.y=PI/8; root.add(cupHi)
- const cupWell=new T.Mesh(new T.CylinderGeometry(.128,.128,.024,8),mWell); cupWell.position.y=.282; cupWell.rotation.y=PI/8; root.add(cupWell)
-
- // Four splayed dark-purple stone feet tipped with glowing teal toes (3 fanned across front + 1 rear support)
- for(const ang of [-1.18,0,1.18,PI-.32]){
-  const legG=new T.Group(); legG.rotation.y=-ang
-  // Faceted purple stone strut angling outward from cup down to ankle
-  const strut=new T.Mesh(new T.CylinderGeometry(.044,.054,.215,6),mStoneP2)
-  strut.position.set(-.175,.118,0); strut.rotation.z=-.72; legG.add(strut)
-  // Faceted glowing teal wedge toe cap planted flush on the slate pad at y = 0.02
-  const toe=new T.Mesh(new T.CylinderGeometry(.032,.058,.044,6),mTealToe)
-  toe.position.set(-.248,.042,0); toe.scale.set(1.18,1,.92); legG.add(toe)
-  const toeCap=new T.Mesh(new T.CylinderGeometry(.024,.034,.012,6),mTealHi)
-  toeCap.position.set(-.252,.064,0); toeCap.scale.set(1.15,1,.88); legG.add(toeCap)
-  // Small facet bevel bridge at knee
-  const knee=new T.Mesh(new T.BoxGeometry(.055,.052,.062),mStoneP)
-  knee.position.set(-.14,.175,0); knee.rotation.z=-.35; legG.add(knee)
-  root.add(legG)
- }
-
- // Stacked coiled red spring neck: glossy 3.6-turn helical TubeGeometry + dark inner core
- const coilPts=[]
- for(let i=0;i<=64;i++){
-  const t=i/64, a=t*TAU*3.6+.55, r=.098+.024*sin(t*PI)
-  coilPts.push(new T.Vector3(-cos(a)*r,.276+t*.292,sin(a)*r+.007*sin(t*TAU)))
- }
- const coil=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coilPts),96,.035,10,false),mCoil)
- root.add(coil)
- const coilCore=new T.Mesh(new T.CylinderGeometry(.064,.068,.27,10),mCoilIn); coilCore.position.y=.42; root.add(coilCore)
-
- // Sculptural asymmetric dark slate wedge head (front face at gx ≈ -0.113, viewer's left = -gz, right = +gz)
- const headPts=[
-  [0,.555],[.145,.588],[.265,.668],[.355,.788],[.335,.830],[.185,.898],
-  [.015,.926],[-.145,.916],[-.272,.942],[-.338,.812],[-.288,.682],[-.152,.585]
- ]
- const headMesh=new T.Mesh(extrudeCentered(headPts,.255,.046,1),mSlate)
- headMesh.rotation.y=-PI/2; headMesh.position.set(.015,0,0); root.add(headMesh)
- // Overhanging chiseled slate brow shelf / right eave jutting slightly forward over the eyes
- const eavePts=[[-.295,.852],[-.12,.892],[.05,.904],[.22,.876],[.372,.792],[.332,.842],[.175,.912],[-.01,.936],[-.265,.948]]
- const eave=new T.Mesh(extrudeCentered(eavePts,.165,.028,1),mSlateHi)
- eave.rotation.y=-PI/2; eave.position.set(-.052,0,0); root.add(eave)
- // Subtle violet-lit left cheek facet echoing N44's amethyst rim
- const cheekPts=[[-.336,.810],[-.272,.932],[-.22,.895],[-.275,.790],[-.248,.675],[-.288,.682]]
- const cheek=new T.Mesh(extrudeCentered(cheekPts,.155,.02,1),mSlateVio)
- cheek.rotation.y=-PI/2; cheek.position.set(-.018,0,0); root.add(cheek)
-
- // Sweeping amethyst-slate wave crest on viewer's left (-gz)
- const crestOuter=[[-.32,.83],[-.395,.935],[-.365,1.035],[-.295,1.115],[-.205,1.162],[-.235,1.072],[-.175,1.005],[-.02,.942],[.04,.918],[-.18,.905],[-.275,.922]]
- const crestT=new T.Mesh(extrudeCentered(crestOuter,.155,.024,1),mCrestTeal)
- crestT.rotation.y=-PI/2; crestT.position.set(.02,0,0); root.add(crestT)
- const crestInner=[[-.362,.865],[-.368,.955],[-.302,1.045],[-.208,1.155],[-.242,1.062],[-.182,.995],[-.04,.945],[-.225,.918],[-.298,.932]]
- const crestV=new T.Mesh(extrudeCentered(crestInner,.115,.018,1),mCrestVio)
- crestV.rotation.y=-PI/2; crestV.position.set(-.012,0,0); root.add(crestV)
- const lipPts=[new T.Vector3(-.06,.895,-.358),new T.Vector3(-.055,.975,-.342),new T.Vector3(-.048,1.075,-.275),new T.Vector3(-.04,1.155,-.208)]
- root.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(lipPts),18,.011,6,false),mCrestLip))
-
- // Side amethyst crystal cluster on viewer's right crown (+gz)
- const nest=new T.Mesh(new T.CylinderGeometry(.062,.076,.024,7),mSlateHi)
- nest.position.set(-.035,.898,.162); nest.rotation.x=.22; root.add(nest)
- gemSpire(root,-.038,.896,.162,.152,.033,.08,.04,mGem,mGemCore)
- gemSpire(root,-.030,.888,.205,.102,.024,.44,.06,mGem,mGemCore)
- gemSpire(root,-.042,.894,.118,.086,.021,-.36,.08,mGem,mGemCore)
-
- // One sleek curved copper brow bar spanning all 4 eyes
- const browPts=[]
- for(let i=0;i<=16;i++){
-  const t=i/16, u=-.248+t*.462, v=.802+.064*sin(t*PI)+t*.024
-  browPts.push(new T.Vector3(-.130-.028*sin(t*PI),v,u))
- }
- const brow=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(browPts),24,.0165,8,false),mCop)
- brow.scale.set(1,.72,1); brow.position.y=.235; root.add(brow)
-
- // Four glowing amber eyes (varying sizes, inner pupils looking down-left toward the crystal!)
- const eyes=[[-.202,.726,.084,.074],[-.080,.742,.122,.106],[.064,.748,.116,.112],[.178,.748,.078,.080]]
- for(const [u,v,w,h] of eyes){
-  const rx=Math.min(w,h)*.32, ex=-.122-.014*(1-Math.abs(u)/.24)
-  // Rounded-rect copper bezel frame seated cleanly into the slate face
-  const bezel=new T.Mesh(extrudeCentered(rrect(-w/2,w/2,-h/2,h/2,rx),.044,.007,2),mCop)
-  bezel.rotation.y=-PI/2; bezel.position.set(ex,v,u); root.add(bezel)
-  // Glowing golden-amber lens + warm top specular glow
-  const iw=w*.78, ih=h*.76
-  const iris=new T.Mesh(extrudeCentered(rrect(-iw/2,iw/2,-ih/2,ih/2,rx*.7),.022,.005,2),mAmber)
-  iris.rotation.y=-PI/2; iris.position.set(ex-.015,v,u); root.add(iris)
-  const glow=new T.Mesh(extrudeCentered(rrect(-iw*.38,iw*.38,-ih*.34,ih*.34,rx*.45),.008,.002,1),mAmberHi)
-  glow.rotation.y=-PI/2; glow.position.set(ex-.024,v+ih*.12,u); root.add(glow)
-  const hlBar=new T.Mesh(new T.BoxGeometry(.005,ih*.14,iw*.46),mWhite)
-  hlBar.position.set(ex-.029,v+ih*.26,u+iw*.04); root.add(hlBar)
-  // Dark plum pupil shifted down-left (-u, -v) looking toward the held amethyst crystal
-  const pu=u-w*.16, pv=v-h*.09, pr=Math.min(w,h)*.24
-  const pupil=new T.Mesh(new T.SphereGeometry(pr,12,10),mPupil)
-  pupil.scale.set(.48,1.08,1); pupil.position.set(ex-.026,pv,pu); root.add(pupil)
-  const dot=new T.Mesh(new T.SphereGeometry(pr*.30,8,6),mWhite)
-  dot.position.set(ex-.036,pv+pr*.36,pu-pr*.28); root.add(dot)
- }
-
- // Glowing mint zigzag crack grin carved directly on the dark slate chin
- const grinPts=[
-  new T.Vector3(-.115,.652,-.140),new T.Vector3(-.120,.634,-.090),new T.Vector3(-.121,.644,-.045),
-  new T.Vector3(-.122,.620,.000),new T.Vector3(-.121,.636,.048),new T.Vector3(-.119,.648,.096),
-  new T.Vector3(-.115,.660,.142)
- ]
- const grinPath=new T.CurvePath()
- for(let i=1;i<grinPts.length;i++) grinPath.add(new T.LineCurve3(grinPts[i-1],grinPts[i]))
- root.add(new T.Mesh(new T.TubeGeometry(grinPath,24,.0072,6,false),mMint))
- const grinBack=new T.Mesh(new T.TubeGeometry(grinPath,24,.0115,6,false),mMintRim)
- grinBack.position.x=.004; root.add(grinBack)
-
- // Copper wire arms tucked strictly inside the 1.2 m plinth footprint (NO gold key!)
- // Viewer's left arm (-gz): curves down-out and up into two-prong claw cradling glowing translucent amethyst
- const armLPts=[
-  new T.Vector3(.01,.44,-.095),new T.Vector3(-.02,.365,-.185),new T.Vector3(-.068,.335,-.265),
-  new T.Vector3(-.108,.382,-.318),new T.Vector3(-.118,.438,-.328)
- ]
- const armLCurve=new T.CatmullRomCurve3(armLPts)
- root.add(new T.Mesh(new T.TubeGeometry(armLCurve,24,.0185,10,false),mCop))
- for(const t of [.25,.5,.75]){
-  const p=armLCurve.getPoint(t), tan=armLCurve.getTangent(t)
-  const band=new T.Mesh(new T.CylinderGeometry(.022,.022,.010,10),mCopDk)
-  band.position.copy(p); band.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tan); root.add(band)
- }
- copperClaw(root,-.118,.448,-.330,-.14,mCop,mCopDk)
- gemSpire(root,-.118,.468,-.336,.182,.038,-.20,.08,mGem,mGemCore)
-
- // Viewer's right arm (+gz): loops forward across the spring to an EMPTY open two-prong copper claw framing the crystal
- const armRPts=[
-  new T.Vector3(.01,.455,.095),new T.Vector3(.00,.435,.215),new T.Vector3(-.052,.398,.275),
-  new T.Vector3(-.132,.384,.235),new T.Vector3(-.168,.392,.145)
- ]
- const armRCurve=new T.CatmullRomCurve3(armRPts)
- root.add(new T.Mesh(new T.TubeGeometry(armRCurve,24,.0185,10,false),mCop))
- for(const t of [.25,.5,.75]){
-  const p=armRCurve.getPoint(t), tan=armRCurve.getTangent(t)
-  const band=new T.Mesh(new T.CylinderGeometry(.022,.022,.010,10),mCopDk)
-  band.position.copy(p); band.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tan); root.add(band)
- }
- copperClaw(root,-.170,.394,.138,-PI/2-.08,mCop,mCopDk)
-}
-function rockLump(x,z,s,col='#3b3550',ry=0){ctx.group('art30');ctx.put('stone',x,L0+.1+s*.4,z,s,s*.8,s*.95,col,0,ry,0,false)}
+// The shop is drawn in metres from its south wall. +u runs to the
+// visitor's right, +d approaches the aisle. One two-sided vertex-colour
+// batch for the cut rock, lacquer, tools and baked pools of reflected light.
 function understone(){
- const z0=57.6, z1=58.8, X0=-1.6, X1=2.0
- ctx.group('art30')
- // lit amber-brown backdrop against the south pocket (continues the cradle's backdrop), butting the cradle at x 2.1
- ctx.put('box',(X0+X1)/2,L0+1.2,z0-.06,X1-X0,2.2,.06,'#7a4f2a',0,0,0,true)
- ctx.put('box',(X0+X1)/2,L0+.05,(z0+z1)/2,X1-X0,.1,z1-z0,'#2b2a3c',0,0,0,false)             // rock base slab
- ctx.put('box',(X0+X1)/2,L0+.105,z1+.005,X1-X0,.012,.012,'#ffb02e',0,0,0,true)             // lit amber edge
- // ---- Amber Forge (#337): stone bench with a glowing amber slab, plaques on a rack, crystals, a lava trickle ----
- {
-  const f=frame(-1.05,L0+.1,z1,-PI/2,1)
-  f.B(.5,.27,0,.7,.54,.85,'#4a4560'); f.B(.5,.56,0,.78,.08,.95,'#3a3650')
-  f.B(.5,.61,.03,.5,.04,.55,AMBER,true); f.B(.5,.635,.03,.4,.012,.45,'#ffe28a',true)
-  f.L([.35,.9,-.35],[.46,.66,-.05],.014,COP); f.B(.46,.66,-.05,.03,.03,.1,COP)                           // forge fork
-  f.L([.18,.62,.26],[.4,.64,.06],.012,COP)
-  for(const [z,y] of [[-.28,0],[0,.04],[.28,0]]){                                                          // framed amber plaques on the rack
-   f.B(.86,.98+y,z,.04,.34,.24,COP); f.B(.84,.98+y,z,.03,.27,.17,AMBER,true)
+ const group=ctx.group('art30'), pos=[], rgb=[], inks=new Map()
+ const plum=['#251339','#55316b','#8750a8','#472961','#2e1e4d','#634591']
+ const slate=['#20213e','#484b72','#8399b7','#495071','#2b2945','#242039']
+ const copper=['#692633','#af4528','#ff9952','#ffe28d','#ce613c','#84362b']
+ const gold=['#8a391f','#e7902e','#fff7ae','#ffd352','#cf7022','#8f3b25']
+ const red=['#770826','#ba081c','#ff2219','#ff8450','#f32013','#89041b']
+ const aqua=['#175066','#1ab7b7','#96fff9','#45e5d6','#19718e','#104557']
+ const amethyst=['#512285','#ab37da','#ffa4ff','#a16cff','#6e29b3','#481464']
+ const cherry=['#660d43','#ff2168','#ffbdca','#ff7389','#b02a68','#951043']
+ const fire=['#fa5a11','#ffa718','#fffac1','#ffed61','#ff9833','#dd4214']
+ const oak=['#512131','#864023','#f9a151','#ca7035','#9a4b27','#673326']
+ const ink='#18132c', mint='#9effef'
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,TAU*i/n))
+ const color=(c,i)=>Array.isArray(c)?c[(i+c.length)%c.length]:c
+ function vertex(p,c){
+  if(!inks.has(c))inks.set(c,new T.Color(c).toArray())
+  pos.push(...p);rgb.push(...inks.get(c))
+ }
+ function tri(a,b,c,x,y=x,z=x){vertex(a,x);vertex(b,y);vertex(c,z)}
+ function quad(a,b,c,d,x,y=x,z=x,w=z){tri(a,b,c,x,y,z);tri(c,d,a,z,w,x)}
+ function join(a,b,p,q=p,closed=true){
+  for(let i=0;i<a.length-(closed?0:1);i++){
+   const j=(i+1)%a.length
+   quad(a[i],a[j],b[j],b[i],color(p,i),color(p,i),color(q,i),color(q,i))
   }
-  f.B(.86,.78,0,.05,.04,.9,'#4a4560')
-  for(const [x,z,h] of [[.2,-.36,.2],[.2,.38,.28],[.75,.37,.16]]){f.K('spire',x,.6+h/2,z,.045,h,.045,'#ffa726',0,0,0,true)}
-  for(let i=0;i<10;i++) f.B(-.1,.01,-.45+i*.1+.0,.07,.012,.11,'#ff6a1a',true,0)                                   // lava trickle at the base front
-  for(let i=0;i<10;i++) f.B(-.1-.02*sin(i),.012,-.45+i*.1,.04,.014,.09,'#ffd23a',true)
-  f.sign('Amber Forge',-.1,.56,0,.62,.1,'#2b2a3c','#ffb02e',-PI/2)
  }
- // ---- the Bench (#339): workbench with the hammer, star key, claw ring and compass medallion ----
- {
-  const f=frame(.1,L0+.1,z1,-PI/2,1), TOPY=.86
-  f.B(.45,TOPY-.03,0,.85,.06,1.0,'#7a4b30'); f.B(.45,TOPY-.09,0,.8,.08,.94,'#5d3822')
-  for(const [x,z] of [[.06,-.45],[.06,.45],[.84,-.45],[.84,.45]]) f.B(x,.4,z,.06,.8,.06,'#5d3822')
-  f.B(.9,1.12,0,.04,.7,1.0,'#40506d')                                                                       // back board
-  for(let i=0;i<5;i++){ f.B(.86,1.3,-.38+i*.19,.03,.05,.03,'#e0b040'); f.B(.86,1.2,-.38+i*.19,.02,.15,.02,'#e0b040'); f.B(.86,1.12,-.36+i*.19,.02,.05,.07,'#e0b040') }   // key rack, so the key stays available
-  f.B(.86,1.36,0,.04,.02,1.0,COP)
-  // star-headed gold key lying flat
-  const kx=.5, kz=.3, ky=TOPY+.012
-  f.ring(kx,ky,kz-.12,.075,.016,'#e0b040',false,5); f.L([kx,ky,kz-.05],[kx,ky,kz+.3],.018,'#e0b040'); f.B(kx+.035,ky,kz+.26,.07,.02,.04,'#e0b040'); f.B(kx+.035,ky,kz+.2,.05,.02,.035,'#e0b040')
-  // hammer: stone head, amber ends, red coil neck, copper grip
-  f.B(.2,ky+.04,-.36,.1,.09,.2,'#5b6a7c'); for(const z of [-.48,-.24]) f.B(.2,ky+.04,z,.11,.1,.05,AMBER,true)
-  for(let i=0;i<4;i++) f.R(.2,ky+.04,-.2+i*.04,.032,.032,.015,RED)
-  f.L([.2,ky+.04,-.12],[.2,ky+.03,.1],.017,COP)
-  // claw ring with an amethyst
-  f.ring(.5,ky+.01,-.03,.065,.017,'#2a8f8f',false,12); f.B(.5,ky+.07,-.03,.04,.03,.06,COP); crystal(f,.5,ky+.07,-.03,.06,.025,VIO,'#e3b8ff')
-  for(const z of [-.075,.015]) f.B(.5,ky+.075,z,.025,.045,.02,COP,false,z<0?.4:-.4)
-  // compass medallion standing on a pad, flanked by crystals
-  f.B(.68,ky+.03,.0,.2,.04,.25,'#4a4560'); f.D(.68,ky+.17,.0,.095,.035,COP); f.D(.662,ky+.17,.0,.07,.012,'#fff2d0',true); f.B(.652,ky+.17,.0,.008,.012,.075,'#1fd0c0',true,.5)
-  f.C(.68,ky+.05,.0,.018,.04,COP); crystal(f,.62,ky+.05,-.12,.1,.025,VIO,'#e3b8ff'); crystal(f,.62,ky+.05,.12,.12,.028,VIO,'#e3b8ff')
-  f.sign('The Bench',-.02,.5,0,.6,.1,'#40506d','#ffd68a',-PI/2)
+ function fan(a,b,p,q=color(p,0)){
+  a.forEach((v,i)=>tri(v,a[(i+1)%a.length],b,color(p,i),color(p,i),q))
  }
- // ---- Riftwick on a crystal plinth, beside the Deep Glow cradle ----
- {
-  const cx=1.35, cz=(z0+z1)/2
-  ctx.put('box',cx,L0+.23,cz,1.2,.26,1.1,'#2b2540',0,0,0,false)
-  ctx.put('box',cx,L0+.365,cz,1.22,.014,1.12,'#25d0c0',0,0,0,true)
-  rockLump(.85,58.5,.2,'#3b3550',.3); rockLump(1.88,58.35,.17,'#3b3550',1)
-  const f=frame(cx,L0+.38,cz,-PI/2,1.15)
-  riftwick(f)
-  crystal(f,-.3,0,-.4,.34,.05,'#8f45d8','#7ff0ff',.1); crystal(f,-.36,0,-.3,.22,.04,'#b06ae8','#7ff0ff',-.2)
-  crystal(f,-.28,0,.4,.3,.05,'#8f45d8','#7ff0ff',-.1); crystal(f,-.38,0,.32,.2,.035,'#c88af0','#7ff0ff',.25)
-  ctx.sign('Riftwick',cx,L0+2.02,z0-.0,1.5,.34,'#3a2370',PI,'#ffe14a')
-  ctx.sign('Rocks • Crystals • Minerals',cx,L0+1.7,z0-.0,1.7,.16,'#2b2a3c',PI,'#ffb02e')
+ const rim=(u,v,d,w,h,n=8,r=0)=>seq(n,(i,a)=>[u+w*cos(a+r),v+h*sin(a+r),d])
+ const base=(u,v,d,w,l,n=8,r=0)=>seq(n,(i,a)=>[u+w*cos(a+r),v,d+l*sin(a+r)])
+ const bevel=(u,v,w,h,t)=>[[-w+t,-h],[w-t,-h],[w,-h+t],[w,h-t],[w-t,h],[-w+t,h],[-w,h-t],[-w,-h+t]].map(([x,y])=>[u+x,v+y])
+ const profile=(points,d)=>points.map(([x,y])=>[x,y,d])
+ const top=(points,y)=>points.map(([x,z])=>[x,y,z])
+ function box(x,y,z,w,h,l,p,b=0){
+  const rect=b?bevel(x,z,w/2,l/2,b):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+w*i/2,z+l*j/2])
+  const a=top(rect,y-h/2),c=top(rect,y+h/2)
+  join(a,c,color(p,0),color(p,4))
+  if(b){fan(c,[x,y+h/2,z],color(p,3),color(p,2));fan(a,[x,y-h/2,z],color(p,0))}
+  else {quad(...c,color(p,4),color(p,4),color(p,2),color(p,3));quad(...a,color(p,0))}
  }
+ function face(u,y,d,w,h,r,p,t=.025,n=8){
+  const a=rim(u,y,d,w,h,n,r), b=rim(u,y,d-t,w*1.1,h*1.1,n,r)
+  join(b,a,p);fan(a,[u,y,d+.003],color(p,3),color(p,2));fan(b,[u,y,d-t],color(p,0))
+ }
+ // Swept tubes share the same six painted facets, even on the helix.
+ function line(points,r,p,n=6,ends=false){
+  let prev, tangent
+  for(let i=0;i<points.length;i++){
+   const pt=new T.Vector3(...points[i])
+   const axis=new T.Vector3(...points[Math.min(i+1,points.length-1)]).sub(new T.Vector3(...points[Math.max(0,i-1)])).normalize()
+   tangent??=Math.abs(axis.z)>.94?new T.Vector3(0,1,0):new T.Vector3(0,0,1)
+   const side=new T.Vector3().crossVectors(tangent,axis).normalize()
+   tangent=new T.Vector3().crossVectors(axis,side)
+   const row=seq(n,(j,a)=>pt.clone().addScaledVector(tangent,r*cos(a-PI*.8)).addScaledVector(side,r*sin(a-PI*.8)).toArray())
+   if(prev)join(prev,row,p)
+   if(ends&&(!i||i===points.length-1))fan(row,points[i],color(p,3))
+   prev=row
+  }
+ }
+ const rod=(a,b,r,p)=>line([a,b],r,p,6,true)
+ function gem(u,v,d,h,r,p=amethyst,s=0,tip='#e8e7ff'){
+  const lo=base(u,v,d,r*.62,r*.64,6,.35), hi=base(u+s*.67,v+h*.67,d,r,r*.86,6,.35)
+  join(lo,hi,[p[0],p[4],p[5],p[0],p[1],p[5]],p)
+  fan(hi,[u+s,v+h,d],p,tip)
+  tri(hi[1],hi[0],[u+s*.27,v+h*.23,d+r*.79],p[2],p[1],p[4])
+  tri(hi[1],[u+s,v+h,d],[u+s*.58-r*.23,v+h*.68,d+r],tip,tip,p[2])
+ }
+ function cluster(x,y,z,h,p,tilt=1){
+  gem(x,y,z,h,h*.19,p,.1*h*tilt,mint)
+  gem(x-.13*h,y,z+.085*h,h*.68,h*.17,p,-h*.23,mint)
+  gem(x+.13*h,y,z+.115*h,h*.49,h*.14,p,h*.16)
+ }
+ function label(str,x,y,z,w,h,bg='#291634',fg='#ffe6aa'){
+  const rect=bevel(x,y,w/2,h/2,Math.min(.045,h*.18))
+  join(profile(rect,z-.065),profile(rect,z),copper)
+  const edge=profile(rect,z), inner=profile(bevel(x,y,w/2-.014,h/2-.014,.018),z+.009)
+  join(edge,inner,['#713331','#a84c2a','#fa9a4a','#ffe19e','#ffbf6e','#ffcc89','#bc5e38','#702331'])
+  fan(inner,[x,y,z+.009],bg)
+  ctx.sign(str,1.35-x,L0+y,57.6+z+.011,w-.058,h-.03,bg,PI,fg)
+ }
+ // Mounting slab with two different mineral sprays, a recessed turquoise
+ // band and a dark chisel-cut tile under the splayed feet.
+ box(1.15,.05,.6,3.6,.1,1.2,['#190f21','#493449','#644259','#39283b','#39213c'])
+ box(1.15,.09,1.2,3.6,.033,.009,'#fb6120')
+ box(1.15,.098,1.208,3.6,.013,.008,'#ffe28b')
+ box(0,.18,.6,1.19,.16,1.09,slate,.06)
+ box(0,.262,.6,1.2,.03,1.095,'#34ffff',.06)
+ box(0,.319,.6,1.22,.09,1.12,['#166276',ink,'#58c1be','#375e78','#353256'],.064)
+ box(0,.379,.645,.86,.03,.81,slate,.08)
+ for(const s of [-1,1]){
+  cluster(s*.493,.364,.965,s<0?.284:.236,amethyst,s)
+  gem(s*.56,.364,.841,.18,.033,aqua,-s*.022)
+ }
+ fan(base(0,.395,.695,.4,.31,10),[0,.395,.695],['#3e536a','#355168','#343e59'],ink)
+ for(const a of [-1.23,0,1.23,PI]){
+  const foot=(r,y,b)=>[r*sin(a)+b*cos(a),y,.65+r*cos(a)-b*sin(a)]
+  const row=(r,y,w,l)=>[foot(r-l,y,-w),foot(r-l,y,w),foot(r+l,y,w),foot(r+l,y,-w)]
+  const sole=row(.282,.396,.065,.068), toe=row(.269,.45,.053,.062), knee=row(.195,.535,.06,.046), mount=row(.143,.612,.05,.05)
+  join(sole,toe,aqua);join(toe,knee,[ink,'#472771','#7650b2','#332053']);join(knee,mount,plum)
+  tri(toe[2],toe[3],sole[2],'#b7ffef','#2af6d4','#00acae')
+ }
+ const cup=(y,r)=>base(0,y,.65,r,r,8,PI/8)
+ join(cup(.528,.171),cup(.598,.229),plum)
+ join(cup(.598,.229),cup(.682,.191),['#9152c9','#6e3d99','#b378ef','#593674','#7650b2'])
+ join(cup(.682,.191),cup(.684,.142),'#ba74ff');fan(cup(.684,.142),[0,.684,.65],ink)
+ rod([0,.668,.65],[-.023,1.05,.65],.049,slate)
+ rod([0,.665,.65],[-.01,.824,.65],.064,copper)
+ // A continuous open 3.5-turn spring. The offset in its axis inclines
+ // the head without closing the air gaps on the compressed side.
+ const coil=seq(57,i=>{
+  const t=i/56,a=t*PI*7-.7
+  return [.124*sin(a)-.035*t,.689+.347*t-.008*sin(a),.65+.124*cos(a)]
+ })
+ line(coil,.038,['#72031f','#d50c1d','#fc2316','#ff6940','#fff3b9','#fb281c','#bd0610','#650722'],8)
+ // Chiselled face, lifted quiff and three separate amethyst points.
+ const contour=[[-.451,1.29],[-.34,1.388],[-.17,1.396],[.043,1.459],[.224,1.405],[.379,1.313],[.32,1.266],[.268,1.142],[.111,1.061],[.002,.991],[-.169,1.041],[-.32,1.111]]
+ const cut=(scale,z)=>contour.map(([x,y],i)=>[x*scale,1.237+(y-1.237)*scale,z+.019*sin(i*3.4)])
+ const back=cut(.82,.468), belt=cut(1.08,.625), front=cut(1,.772), inset=cut(.85,.803)
+ join(back,belt,slate);fan(back,[-.03,1.26,.415],slate)
+ join(belt,front,['#488598','#6d4c98','#445786','#7194b8','#89acbd','#1f1a3e','#1f465f','#ff9b65','#22445c','#4f3673','#543584','#422268'])
+ join(front,inset,['#374960','#253658','#495c7f','#577798','#4b5382','#212435','#155976','#147485','#234866','#135364','#283656','#2d4058'])
+ fan(inset,[-.012,1.19,.819],['#1d274e','#252037','#181328','#171e31','#171a32','#1a3141','#234961','#1c5261','#1c4855','#242a51','#252348','#1d2e47'],'#1b2340')
+ const outer=[[-.398,1.176,.65],[-.501,1.315,.634],[-.43,1.488,.652],[-.342,1.558,.65],[-.231,1.621,.66]]
+ const fold=[[-.397,1.237,.761],[-.43,1.39,.774],[-.344,1.484,.761],[-.285,1.529,.733],[-.231,1.621,.674]]
+ const curl=[[-.33,1.273,.766],[-.29,1.36,.808],[-.147,1.372,.79],[-.27,1.485,.782],[-.225,1.616,.693]]
+ join(outer,fold,['#1c314b','#286580','#3b7993','#8976d3'],['#513393','#397193','#8051d3','#e980ff'],false)
+ join(fold,curl,['#281449','#462678','#9555f7','#b362fd'],['#482572','#7443c9','#4b2981','#f685ff'],false)
+ const aft=outer.map(([x,y,z])=>[x+.054,y-.042,z-.128])
+ join(outer,aft,slate,plum,false)
+ for(let i=0;i<4;i++)quad(curl[i],curl[i+1],aft[i+1],aft[i],plum[i],plum[i+1],slate[i])
+ tri(curl[2],curl[3],[-.052,1.402,.648],'#962ffb','#8137b5','#473679')
+ gem(.125,1.417,.666,.165,.054,amethyst,.029)
+ gem(.181,1.398,.682,.119,.04,amethyst,.059)
+ gem(.099,1.414,.703,.097,.036,amethyst,-.044)
+ line([[-.324,1.301,.833],[-.162,1.364,.855],[.001,1.392,.86],[.122,1.39,.844],[.234,1.35,.832]],.018,copper,6,true)
+ for(const [x,w] of [[-.257,.115],[-.109,.163],[.073,.164],[.218,.115]]){
+  const y=1.245+x*.112,z=.856-.055*Math.abs(x)
+  const eye=(k,d)=>profile(bevel(x,y,w*k*.5,w*k*.464,w*k*.132),d)
+  join(eye(1,.786),eye(1,z-.012),'#592022')
+  join(eye(1,z-.012),eye(.884,z),['#ff9a56','#97452e','#b55124','#ffe5ac','#ff9c54','#ffdc7e','#ad4e31'])
+  join(eye(.884,z),eye(.78,z+.002),'#7f2410')
+  fan(eye(.78,z+.002),[x,y-.018,z+.011],['#fff379','#ffd82c','#ffad0a','#eb7507','#e96909','#ff9505','#ffcc13','#ffe65b'],'#fff031')
+  const px=x+w*.168,py=y-.074*w
+  face(px,py,z+.021,w*.154,w*.213,0,['#180724','#591233','#241331','#2d0926'],.012)
+  face(px+.052*w,py+w*.102,z+.026,w*.046,w*.047,0,'#fffddd',.004,5)
+ }
+ const smile=[[-.186,1.126,.825],[-.147,1.109,.827],[-.126,1.119,.828],[-.072,1.088,.831],[-.037,1.101,.833],[.001,1.089,.831],[.102,1.132,.828],[.119,1.13,.826],[.164,1.158,.826]]
+ line(smile,.011,'#199d91',4);line(smile.map(([x,y,z])=>[x,y,z+.006]),.007,'#caffae',4)
+ // The right arm rises free of the cheek. Each jaw is a curved
+ // crescent around a copper pin, with the crystal between the left pair.
+ function arm(path,angle){
+  line(path,.026,copper)
+  for(let i=1;i<path.length-1;i++){
+   const p=path[i], q=path[i+1].map((v,j)=>p[j]+.13*(v-p[j]))
+   rod(p,q,.029,i%2?gold:'#753026')
+  }
+  const [x,y,z]=path.at(-1)
+  const jaw=(u,v,d)=>[x+u*cos(angle)+v*sin(angle),y+v*cos(angle)-u*sin(angle),z+d]
+  for(const s of [-1,1]){
+   const a=[[0,.0],[.065,.009],[.096,.059],[.082,.125],[.045,.161]]
+   const b=[[.0,.018],[.036,.042],[.057,.068],[.058,.112],[.04,.154]]
+   const edge=(pts,d)=>pts.map(([u,v])=>jaw(u*s,v,d))
+   join(edge(a,.024),edge(b,.027),copper,gold,false)
+   join(edge(a,-.021),edge(b,-.021),copper,copper,false)
+   for(const row of [a,b])join(edge(row,-.021),edge(row,.024),copper,copper,false)
+  }
+  face(x,y,z+.033,.039,.038,0,copper,.069)
+  face(x,y,z+.041,.022,.022,0,gold,.009,6)
+ }
+ arm([[-.099,.881,.653],[-.183,.836,.69],[-.222,.781,.705],[-.29,.759,.733],[-.348,.789,.749],[-.379,.847,.76]],-.39)
+ gem(-.397,.894,.759,.19,.06,amethyst,-.078,'#fff8ff')
+ arm([[.091,.901,.643],[.201,.882,.661],[.295,.902,.712],[.366,.963,.745],[.394,1.028,.766],[.436,1.072,.767]],.35)
+ // Oak trestle bench. The brass-shod feet straddle the open knee space.
+ for(const x of [.796,1.698])for(const z of [.397,1.105]){
+  box(x,.479,z,.105,.74,.119,oak,.011)
+  for(const y of [.164,.843])box(x,y,z,.138,.123,.145,copper,.011)
+  face(x,.843,z+.084,.023,.023,PI/4,gold,.02,4)
+ }
+ box(1.25,.783,.748,.885,.136,.632,oak)
+ box(1.25,.781,1.077,.37,.088,.04,oak)
+ line([[1.194,.783,1.096],[1.194,.763,1.124],[1.306,.763,1.124],[1.306,.783,1.096]],.013,gold)
+ box(1.25,.908,.748,1.104,.102,.862,oak,.036)
+ for(let j=0;j<3;j++)box(1.25,.961,.441+.291*j,1.05,.005,.008,'#77362c')
+ label('The Bench',1.25,.629,1.102,.711,.179)
+ for(const x of [1,1.5])box(x,.698,1.075,.027,.117,.024,copper)
+ // Chamfered plaques of dark malachite slope into the light, providing
+ // separated silhouettes for the mallet, compass, ring and key.
+ const tray=(x,z,h=.0)=>[x,1.006+(.997-z)*.235+h,z]
+ for(const x of [.914,1.245,1.576]){
+  const edge=bevel(x,.774,.16,.365,.021)
+  const plane=edge.map(([u,v])=>tray(u,v))
+  join(top(edge,.962),plane,ink,'#127b84')
+  fan(plane,tray(x,.774),['#1c6969','#197988','#184563','#1e7886'],'#143751')
+  line([plane[1],plane[0]],.006,gold)
+ }
+ const handle=(t,h=.048,dx=0)=>tray(.863+.147*t+dx,.693+.405*t-.082*dx,h)
+ line([handle(0),handle(.55),handle(.78,.038),handle(1,.04)],.026,copper)
+ rod(handle(.93,.036),handle(1.014,.036),.034,gold)
+ for(let i=0;i<5;i++)rod(handle(.19+i*.072),handle(.232+i*.072),.036,i===0?gold:red)
+ const hammer=(t)=>tray(.877+t,.69-.62*t,.085)
+ rod(hammer(-.106),hammer(.106),.081,slate)
+ for(const s of [-1,1]){
+  rod(hammer(s*.088),hammer(s*.117),.072,gold)
+  rod(hammer(s*.118),hammer(s*.13),.056,fire)
+ }
+ face(.904,1.167,.772,.046,.042,PI/4,gold,.031,4)
+ // Hollow four-point star head, inset star, shoulder, stem and two teeth.
+ const key=(a,b,h=.024)=>tray(1.539+.895*a+.447*b,.718-.447*a+.895*b,h)
+ const star=(r,h)=>seq(8,(i,a)=>key(cos(a)*r*(i%2?1:.51),sin(a)*r*(i%2?1:.51),h))
+ for(const r of [.16,.088])join(star(r,.006),star(r,.048),copper)
+ join(star(.16,.049),star(.131,.051),gold);join(star(.131,.051),star(.088,.049),'#ffd442',gold)
+ join(star(.16,.006),star(.088,.006),'#994122')
+ rod(key(0,.073),key(0,.39),.026,gold)
+ rod(key(0,.123),key(0,.165),.04,gold)
+ for(const b of [.273,.352])rod(key(0,b),key(.084,b),.021,gold)
+ // Claw-set amethyst ring. Through-hole, open jaws and turquoise shank.
+ box(1.214,1.013,1.032,.151,.031,.073,aqua)
+ line(seq(13,i=>[1.214+.062*cos(i*TAU/12),1.079+.061*sin(i*TAU/12),1.034]),.014,aqua)
+ for(const s of [-1,1]){
+  line([[1.214+s*.044,1.115,1.039],[1.214+s*.076,1.162,1.039],[1.214+s*.06,1.19,1.039]],.012,copper)
+  face(1.214+s*.063,1.15,1.057,.016,.015,0,gold,.029,6)
+ }
+ fan(rim(1.214,1.174,1.049,.062,.037,6),[1.214,1.174,1.084],amethyst,'#ffb1ff')
+ // Compass pedestal, bowed red spring, brass winding loop and dial.
+ box(1.249,1.149,.542,.267,.056,.122,slate,.022)
+ for(const s of [-1,1]){
+  cluster(1.249+s*.113,1.173,.531,.131,amethyst,s)
+  box(1.249+s*.072,1.129,.612,.051,.041,.083,aqua,.01)
+ }
+ line(seq(15,i=>[1.249+.127*cos(PI+i*PI/14),1.28+.093*sin(PI+i*PI/14),.599+.014*cos(i*PI)]),.021,red)
+ line(seq(11,i=>[1.249+.032*cos(i*TAU/10),1.433+.042*sin(i*TAU/10),.574]),.011,gold)
+ face(1.249,1.323,.617,.113,.113,0,copper,.112,14)
+ face(1.249,1.323,.626,.09,.09,0,'#ffebbd',.013,14)
+ for(let i=0;i<12;i++){
+  const mark=r=>[1.249+cos(i*PI/6)*r,1.323+sin(i*PI/6)*r,.632]
+  const [x,y,z]=mark(.083),dx=.005*sin(i*PI/6),dy=.005*cos(i*PI/6)
+  tri(mark(.065),[x+dx,y-dy,z],[x-dx,y+dy,z],ink)
+ }
+ quad([1.198,1.269,.637],[1.23,1.341,.637],[1.3,1.388,.637],[1.264,1.309,.637],'#063e51','#1deddb','#06454b','#089f90')
+ face(1.249,1.323,.644,.016,.016,0,gold,.012)
+ // Recessed pegboard, five hooks, jeweller's clamp, hanging files.
+ box(1.264,1.283,.261,1.049,.76,.071,['#1a1023',ink,'#5d4772','#513856','#342b49'],.029)
+ box(1.264,1.638,.304,1.044,.043,.03,copper)
+ for(let i=0;i<5;i++){
+  const x=.83+.134*i
+  face(x,1.556,.333,.035,.035,0,gold,.043,6)
+  line([[x,1.556,.324],[x,1.394,.327],[x,1.377,.362],[x,1.414,.38]],.012,gold)
+ }
+ line([[1.679,1.58,.343],[1.607,1.588,.343],[1.566,1.556,.343],[1.566,1.49,.343],[1.606,1.47,.343],[1.677,1.47,.343]],.017,copper)
+ rod([1.66,1.436,.341],[1.66,1.534,.341],.01,gold)
+ for(const x of [1.541,1.691]){
+  face(x,1.39,.322,.024,.024,0,gold,.026,6)
+  box(x,1.348,.339,.024,.075,.029,copper)
+  box(x,1.225,.342,.056,.185,.025,slate)
+  for(let j=0;j<4;j++)quad([x-.028,1.157+j*.04,.356],[x+.027,1.182+j*.04,.356],[x+.027,1.188+j*.04,.356],[x-.028,1.163+j*.04,.356],'#b7abb0')
+ }
+ // Articulated lamp with a spun copper shade and cream glass bulb.
+ const joints=[[1.756,1.312,.396],[1.963,1.61,.461],[1.637,1.86,.581],[1.571,1.718,.628]]
+ line(joints,.025,copper)
+ for(const [x,y,z] of joints.slice(0,3)){
+  face(x,y,z+.042,.047,.047,0,gold,.077)
+  face(x,y,z+.055,.023,.023,0,copper,.019)
+ }
+ join(base(1.572,1.749,.628,.056,.058),base(1.554,1.629,.645,.142,.14),copper,gold)
+ fan(base(1.554,1.629,.645,.142,.14),[1.554,1.581,.646],fire,'#fffcc3')
+ // Amber Forge. Its narrow glowing channel drops behind the apron
+ // and turns across the toe kick. The entire furnace stays on the slab.
+ box(2.399,.401,.642,.933,.573,.706,['#27152b',ink,'#805665','#744964','#463246'],.07)
+ box(2.399,.641,.684,1.027,.123,.874,['#33172c',ink,'#e29464','#965758','#71546c'],.057)
+ for(const x of [2.026,2.785])box(x,.203,.688,.153,.201,.742,slate,.034)
+ for(const [d,r,c] of [[1.003,.065,'#36162e'],[1.013,.045,'#ff4c15'],[1.032,.019,'#ffec65']]){
+  line([[2.116,.179,d],[2.54,.179,d],[2.627,.197,d],[2.627,.535,d]],r,c,5)
+ }
+ label('Amber Forge',2.385,.476,1.069,.876,.19)
+ const slab=(w,l,y)=>top(bevel(2.361,.798,w,l,.029),y)
+ join(slab(.344,.235,.701),slab(.331,.222,.731),'#bb1f0c','#ff9b19')
+ join(slab(.331,.222,.731),slab(.316,.209,.754),fire,'#fff377')
+ fan(slab(.316,.209,.754),[2.325,.82,.817],['#fffe9f','#ff7f0d','#ffdb43','#ffe49e','#ff940e'],'#fffcd3')
+ for(let i=0;i<3;i++)tri([2.255+i*.1,.778,.943],[2.263+i*.1,.779,.932],[2.31+i*.1,.778,.936],'#fffeea')
+ // A broad fork rests across the near corner of the hot slab.
+ rod([1.983,.758,.681],[2.164,.799,.865],.017,copper)
+ for(const s of [-1,1])line([[2.164,.799,.865],[2.186+s*.041,.793,.89-s*.038],[2.322+s*.039,.782,1.024-s*.038]],.011,gold)
+ box(2.38,.799,.379,.963,.19,.184,slate,.026)
+ box(2.38,.902,.372,.989,.039,.217,copper,.03)
+ // Arched, clipped and octagonal sample panes. Each has real thickness,
+ // a refracted inner bevel and tiny inclusions suspended in honey glass.
+ const samples=[
+  [[-.117,-.159],[.117,-.159],[.117,.044],[.091,.127],[0,.202],[-.091,.127],[-.117,.044]],
+  bevel(0,0,.119,.162,.046),bevel(0,0,.132,.132,.079)]
+ samples.forEach((outline,i)=>{
+  const u=2.055+.318*i, v=[1.085,1.087,1.057][i]
+  const pane=(k,d)=>outline.map(([x,y])=>[u+x*k,v+y*k,d])
+  join(pane(1,.301),pane(1,.402),'#64302f',copper)
+  fan(pane(1,.301),[u,v,.298],copper)
+  join(pane(1,.402),pane(.914,.42),gold)
+  join(pane(.914,.42),pane(.79,.417),'#76321e')
+  join(pane(.79,.417),pane(.661,.438),fire,['#ffda26','#ff980d','#ffc73b','#fffbe1'])
+  fan(pane(.661,.438),[u+.029,v+.025,.444],['#ffdc20','#fc8322','#faa013','#ffca52','#ffde80','#ea6911'],'#ff8c02')
+  quad([u-.063,v+.032,.445],[u+.027,v+.094,.445],[u+.049,v+.087,.445],[u-.067,v-.008,.445],'#ffe973','#ffffb3','#ffd347','#ffba18')
+  for(let j=0;j<4;j++){
+   const x=u+.046*sin(2.1*j+i),y=v-.062+.035*cos(j*3.88+i)
+   tri([x-.009,y,.446],[x+.012,y+.004,.446],[x+.001,y+.021,.446],'#fff58c')
+  }
+ })
+ // Sliding vise, two separate jaws, spindle and pivoted lever.
+ box(2.757,.743,.824,.217,.081,.226,slate,.023)
+ for(const z of [.736,.897]){
+  box(2.744,.836,z,.155,.117,.063,slate,.008)
+  box(2.742,.894,z,.181,.033,.083,copper,.012)
+ }
+ rod([2.665,.8,.947],[2.885,.8,.947],.021,gold)
+ rod([2.828,.799,.85],[2.893,1.118,.828],.018,copper)
+ face(2.893,1.118,.87,.051,.051,0,gold,.078)
+ // Broken basalt behind the signs, cut deeply around the turquoise
+ // geode. No wall extends across the sightline to the far wrench rack.
+ box(1.15,1.2,-.06,3.6,2.2,.06,'#241531')
+ const stone=['#2c1b48','#552861','#5d3775','#643766','#422146','#402852','#8d456d','#392246']
+ const random=i=>{const r=sin(i*71.729)*3524.128;return r-Math.floor(r)}
+ function crag(x,y,z,w,h,l,p=stone){
+  const row=(d,k)=>seq(7,(i,a)=>[x+w*k*cos(a)*(1+random(i+x)*.14),y+h*k*sin(a)*(1+random(i+y)*.14),d+.06*l*sin(a*3)])
+  const a=row(z-l,1),b=row(z,.8)
+  join(a,b,p);fan(b,[x+w*.16,y+h*.16,z+l*.17],p,color(p,0))
+  fan(a,[x,y,z-l],p)
+ }
+ for(let j=0;j<5;j++)for(let i=0;i<9;i++){
+  const x=-2.903+.673*i+(j%2)*.144
+  if(j<3&&Math.abs(x)<.615)continue
+  const y=.494+j*.682
+  crag(x,y,x<-.75?.053:.12,.512,.539,.145+(j>2?.125:0))
+ }
+ const hollow=(k,d)=>seq(16,(i,a)=>[k*(.812+.044*sin(i*5))*cos(a),.999+k*.842*sin(a),d+.018*sin(i*7)])
+ const tide=['#1a636e','#195569','#144462','#0f273d','#102335','#15293a','#142638','#174856','#146674','#179184','#2fa9a2','#3fd4b2','#67dbb8','#29a2a2','#1d918d','#258694']
+ fan(hollow(.79,.058),[.045,.864,.008],tide,'#0a273b')
+ join(hollow(.79,.058),hollow(.87,.164),tide,['#185569','#154858','#19606c','#163547'])
+ join(hollow(.87,.164),hollow(1,.212),['#26516b','#234a67','#283750','#2b5066','#227979'],stone)
+ join(hollow(1,.212),hollow(1.09,.098),stone)
+ // Lettering stays above the quiff, isolated from both lamps.
+ label('Riftwick',0,2.041,.32,1.523,.36,'#371750','#ffdc63')
+ label('Rocks • Crystals • Minerals',0,1.753,.318,1.563,.166,'#251831','#ffda86')
+ for(const s of [-1,1]){
+  face(s*.767,2.035,.359,.092,.092,0,copper,.151)
+  line(seq(21,i=>[s*(.787-.117*i/20+.048*sin(i*.94)),2.098-.199*i/20+.035*sin(i*.94),.393+.047*cos(i*.94)]),.019,copper,5)
+ }
+ cluster(.013,2.185,.364,.194,amethyst)
+ function lamp(x,y,z){
+  box(x,y+.106,z-.128,.164,.258,.071,copper,.025)
+  line([[x,y+.18,z-.126],[x,y+.215,z],[x,y+.139,z+.061]],.021,copper)
+  const bell=(h,r)=>base(x,y+h,z+.061,r,r,6)
+  join(bell(.151,.037),bell(.09,.111),copper)
+  join(bell(.09,.09),bell(-.048,.082),fire,'#fffd99')
+  join(bell(-.048,.111),bell(-.092,.036),copper)
+  for(let i=0;i<6;i++)rod(bell(.09,.09)[i],bell(-.048,.082)[i],.007,copper)
+  gem(x,y-.085,z+.061,-.073,.031,fire,0,'#ffda71')
+ }
+ lamp(-.987,1.947,.299);lamp(.992,1.947,.321)
+ // A turquoise seam, copper conduit, hanging mineral lanterns and the
+ // lapidary's high sorting trays under the existing cave lip.
+ for(let i=0;i<11;i++){
+  const u=-.548+.14*i
+  gem(u,2.248,.18,.421+random(i)*.884,.169,aqua,.139*sin(i),mint)
+ }
+ for(let i=0;i<10;i++){
+  const x=-3.19+.604*i
+  crag(x,3.435,.446,.555,.663+.254*sin(i),.516)
+  if(Math.abs(x)>.819)crag(x,2.78,.344,.524,.381,.393,plum)
+ }
+ for(const [x,y,z,h] of [[-.942,3.094,.559,.619],[-.79,3.191,.455,.457],[1.448,3.07,.653,.447],[1.721,3.08,.468,.737],[-2.681,2.987,.555,.411]]){
+  gem(x,y,z,-h,h*.213,cherry,.035,'#ffe66a')
+  gem(x+.025,y-h*.64,z+.031,-h*.362,h*.13,fire,0,'#fff5ac')
+ }
+ line([[-1.685,3.25,.441],[-1.617,2.599,.479],[-1.41,2.429,.45],[-1.144,2.469,.389],[-1.036,2.776,.391],[-.676,2.683,.423],[-.415,2.878,.406],[-.31,3.357,.347]],.043,copper)
+ line([[-3.265,2.765,.459],[-2.879,2.626,.481],[-2.353,2.579,.443],[-2.25,2.441,.466],[-1.917,2.555,.47],[-1.693,2.6,.459]],.025,fire,4)
+ box(.812,2.433,.349,1.11,.126,.384,slate,.034)
+ for(let j=0;j<3;j++){
+  const x=.446+.354*j
+  box(x,2.515,.348,.346,.057,.282,copper,.014)
+  for(let i=0;i<5;i++)cluster(x+.101*cos(i*2.4),2.532,.342+.092*sin(i*2.4),.088+.109*random(i+3*j),[amethyst,aqua,cherry][j])
+ }
+ // Deep Glow's original cast and gold nameplate remain on their own
+ // cradle. Stepped specimen ledges span the empty space behind them.
+ for(const y of [1.016,1.472])box(-1.941,y,.206,1.936,.079,.319,plum,.044)
+ for(let i=0;i<3;i++){
+  const x=-1.227-.349*i
+  box(x,1.244,.221,.306,.375,.202,plum,.016)
+  const window=rim(x,1.245,.326,.131,.153,4)
+  join(window,rim(x,1.245,.333,.11,.129,4),gold)
+  fan(rim(x,1.245,.333,.11,.129,4),[x,1.244,.338],ink)
+  fan(rim(x,1.232,.343,.081,.055,8),[x,1.223,.349],plum)
+  for(const s of [-1,1]){
+   face(x+.034*s,1.232,.357,.012,.019,0,'#ffe06a',.016,4)
+   tri([x+s*.066,1.277,.345],[x+s*.09,1.334,.345],[x,1.275,.345],'#fb82ff','#fddeff','#9a26ed')
+  }
+ }
+ cluster(-1.435,1.509,.235,.292,cherry)
+ cluster(-1.913,1.509,.247,.355,aqua)
+ for(const s of [-1,1])rod([-2.447,1.507,.265],[-2.447+s*.155,1.678,.282],.02,gold)
+ const agate=(r,d)=>seq(15,(i,a)=>[-2.447+.286*r*cos(a)*(1+.093*sin(i*4)),1.711+.167*r*sin(a)*(1+.118*sin(i*3.43)),d])
+ join(agate(1,.155),agate(1,.321),gold)
+ const bands=['#653048','#ff948d','#ffda9c','#bb3876','#ff8c96','#fae29f']
+ bands.forEach((c,i)=>join(agate(1-i*.14,.322),agate(.86-i*.14,.322),c))
+ fan(agate(.16,.322),[-2.447,1.712,.336],cherry,'#fff597')
+ for(const [x,z,h] of [[-.93,.504,.791],[-.826,.769,.536],[-1.021,.657,.414]])cluster(x,.233,z,h,amethyst)
+ box(-2.39,2.061,.091,2.271,.425,.072,plum,.035)
+ label('Deep Glow',-2.404,2.063,.208,1.891,.347,'#381955','#ffda63')
+ // Branching faults, pierced brace and hatch fit over the east face of
+ // the existing buttress. The dark foot and the tool-wall gap are retained.
+ const post=pos.length
+ for(let i=0;i<4;i++){
+  crag(2.21,.402+.668*i,2.932,.354,.402,.23,['#322140','#4b284d','#542950','#2d1a3c','#372142','#251b35'])
+  crag(2.433,.388+.649*i,2.91,.157,.39,.22,['#392243','#291635','#432349','#302038'])
+ }
+ box(2.224,.939,2.925,.749,.31,.32,plum,.048)
+ box(2.269,.953,3.106,.523,.185,.021,copper)
+ const band=[[2.043,.879],[2.149,1.025],[2.27,.879],[2.371,1.025],[2.489,.879]]
+ for(let i=0;i<3;i++)tri(...band.slice(i,i+3).map(([x,y])=>[x,y,3.119]),ink)
+ for(const x of [2.05,2.463])face(x,.951,3.156,.072,.071,0,copper,.055,6)
+ face(2.081,.32,2.99,.141,.132,PI/8,copper,.149)
+ face(2.081,.32,2.998,.095,.088,PI/8,ink,.014)
+ for(const y of [.295,.348])box(2.081,y,3.003,.18,.012,.012,gold)
+ const crack=[[2.024,1.251,2.987],[2.11,1.39,2.987],[2.167,1.424,2.987],[2.184,1.532,2.987],[2.32,1.572,2.987],[2.447,1.751,2.987]]
+ line(crack,.044,ink,5)
+ for(const i of [0,1,4,5]){
+  const [x,y,z]=crack[i]
+  gem(x-.01,y-.029,z+.035,.106,.027,cherry,.036,'#ffb58e')
+ }
+ face(2.176,1.491,3.026,.082,.067,0,ink,.051)
+ for(const s of [-1,1]){
+  face(2.176+s*.03,1.493,3.034,.019,.023,0,'#ffeb67',.01)
+  face(2.174+s*.03,1.491,3.04,.01,.012,0,ink,.006)
+ }
+ // Rotate the relief onto the exposed east side of the original pier.
+ for(let j=post;j<pos.length;j+=3){
+  const u=pos[j],d=pos[j+2]
+  pos[j]=4.96-d
+  pos[j+2]=2.901+(u-2.224)
+ }
+ // Flush, staggered basalt with local mineral reflections baked at
+ // vertices and a darker field in the buttress's shadow.
+ const floorTone=(u,d,k)=>{
+  const c=new T.Color(['#34263d','#483656','#3b314e','#4c3854'][k%4])
+  for(const [x,z,glow] of [[-.06,1.28,'#238997'],[2.255,1.213,'#d86840'],[-1.947,1.24,'#8a499c'],[1.663,2.709,'#21182d']]){
+   c.lerp(new T.Color(glow),Math.exp(-((x-u)**2*2.85+(z-d)**2*1.98)))
+  }
+  return '#'+c.getHexString()
+ }
+ for(let i=0;i<9;i++)for(let j=0;j<4;j++){
+  const u=-3.247+i*.75+.284*(j%2),d=1.579+j*.761
+  const k=i*7+j*3, r=.034+.094*random(k)
+  const row=top(bevel(u,d,.371,.376,r),.005)
+  row.forEach((a,n)=>{
+   const b=row[(n+1)%8]
+   tri(a,b,[u,.005,d],floorTone(a[0],a[2],k),floorTone(b[0],b[2],k),floorTone(u,d,k+1))
+  })
+  if(k%3)quad(row[1],row[2],[u+.36,.005,d-.376+r],[u+.366-r,.005,d-.367],'#83525a','#74465d')
+ }
+ const mesh=new T.BufferGeometry()
+ mesh.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ mesh.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ const display=new T.Mesh(mesh,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
+ display.position.copy(V(1.35,L0,57.6));display.rotation.y=PI
+ display.name='Understone • Riftwick and the Amber Forge'
+ group.add(display)
 }
 
 // ================================================================================================================

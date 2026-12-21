@@ -42,24 +42,24 @@ function star(a,cx,cy,r,r2,pts=5,rot=-PI/2){a.beginPath();for(let i=0;i<pts*2;i+
 function bolt(a,x,y,s,c,o='#14101e'){a.beginPath();a.moveTo(x+.1*s,y-.5*s);a.lineTo(x-.28*s,y+.06*s);a.lineTo(x-.02*s,y+.06*s);a.lineTo(x-.14*s,y+.52*s);a.lineTo(x+.3*s,y-.1*s);a.lineTo(x+.04*s,y-.1*s);a.closePath();a.fillStyle=c;a.fill();if(o){a.lineWidth=s*.07;a.strokeStyle=o;a.lineJoin='round';a.stroke()}}
 
 // ---- Nightcrawler Club (#286-287, B1 master): the logo and MOTHGOO lettering are cropped runtime PNGs (see build()); the creature is rebuilt
-// from the master with an original alien glyph on its left wing in place of the master's skull. The pot and pack labels below stay drawn in code.
+// from the master with the skull and lightning wing marks. The pot and pack labels below stay drawn in code.
 // Product labels: a goo pot top and the blister card art.
 function ncFace(a,W,H){
- a.fillStyle='#34156b';a.fillRect(0,0,W,H)
- a.fillStyle='#8a3fe6';a.beginPath();a.ellipse(W/2,H*.62,W*.3,H*.28,0,0,tau);a.fill()
- a.strokeStyle='#b6f23a';a.lineWidth=H*.03;a.stroke()
+ a.fillStyle='#34156b';a.beginPath();a.arc(W/2,H*.5,W*.47,0,tau);a.fill()
+ a.strokeStyle='#ccff39';a.lineWidth=H*.016;a.stroke()
+ for(let i=0;i<2;i++){
+  star(a,W*.5,H*.52,W*(i?.333:.4),W*(i?.243:.284),13,PI/2)
+  a.fillStyle=i?'#a433cc':'#611281';a.fill()
+ }
+ a.fillStyle='#d9ff2a';a.beginPath();a.arc(W*.793,H*.236,H*.059,0,tau);a.fill()
  for(const [dx,dy,r] of [[-.12,.5,.07],[.12,.5,.07],[0,.42,.1]]){a.fillStyle='#d8ff3c';a.beginPath();a.arc(W*(.5+dx),H*dy,H*r,0,tau);a.fill();a.fillStyle='#14101e';a.fillRect(W*(.5+dx)-1.5,H*dy-H*r*.7,3,H*r*1.4)}
  a.strokeStyle='#b6f23a';a.lineWidth=H*.025;for(const s of [-1,1]){a.beginPath();a.moveTo(W*(.5+s*.1),H*.34);a.quadraticCurveTo(W*(.5+s*.2),H*.14,W*(.5+s*.3),H*.12);a.stroke()}
- a.fillStyle='#b6f23a';a.font=`900 ${H*.13}px ${BLACK}`;a.textAlign='center';a.fillText('MOTHGOO',W/2,H*.93,W*.9)
+ a.fillStyle='#260c39';a.fillRect(0,H*.77,W,H*.22)
 }
 function ncCard(a,W,H){      // the master's blister card: plum card, lime keyline, crescent, stars, dripping title, clear moth blister, lime MOTHGOO
  a.fillStyle='#2a0b52';rr(a,0,0,W,H,H*.04);a.fill();a.strokeStyle='#b6f23a';a.lineWidth=H*.012;rr(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.03);a.stroke()
  a.fillStyle='#d8ff6a';for(const [x,y] of [[.15,.2],[.85,.17],[.8,.34],[.18,.35]])star(a,W*x,H*y,H*.018,H*.006,4),a.fill()
- a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${H*.115}px ${FONT}`
- a.strokeStyle='#b6f23a';a.lineWidth=H*.02;a.strokeText('Nightcrawler',W/2,H*.11,W*.9);a.fillStyle='#8a3fe6';a.fillText('Nightcrawler',W/2,H*.11,W*.9)
- a.fillStyle='#4a2c62';rr(a,W*.3,H*.19,W*.4,H*.06,H*.01);a.fill();a.fillStyle='#b6f23a';a.font=`900 ${H*.05}px ${FONT}`;a.fillText('Club',W/2,H*.222)
  a.strokeStyle='rgba(220,200,255,.7)';a.lineWidth=H*.008;a.beginPath();a.moveTo(W*.3,H*.3);a.bezierCurveTo(W*.1,H*.3,W*.02,H*.5,W*.06,H*.68);a.bezierCurveTo(W*.1,H*.8,W*.3,H*.82,W*.5,H*.78);a.bezierCurveTo(W*.7,H*.82,W*.9,H*.8,W*.94,H*.68);a.bezierCurveTo(W*.98,H*.5,W*.9,H*.3,W*.7,H*.3);a.bezierCurveTo(W*.6,H*.34,W*.4,H*.34,W*.3,H*.3);a.stroke()
- a.fillStyle='#b6f23a';a.font=`900 ${H*.085}px ${BLACK}`;a.fillText('MOTHGOO',W/2,H*.9,W*.86)
 }
 // Footprints for the floor trail: two lime rings.
 function prints(a,W,H){a.strokeStyle='#c8ff3c';a.lineWidth=H*.11;for(const x of [.3,.7]){a.beginPath();a.ellipse(W*x,H/2,W*.17,H*.3,0,0,tau);a.stroke()}}
@@ -201,12 +201,10 @@ function header(a,W,H,txt,fg,bg,rim,sub){
 
 export default function build(){
  const {put,box,beam,tube}=ctx
- const geoSph=new T.SphereGeometry(1,18,12), geoCube=new T.BoxGeometry(1,1,1), geoCone=new T.ConeGeometry(1,1,16,1,true)
- const glass=(c,o=.35)=>new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,roughness:.12,depthWrite:false,side:T.DoubleSide})
+ const geoCone=new T.ConeGeometry(1,1,16,1,true)
  const glow=(c,o=.3)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide})
  let G
  const lvl=k=>{G=ctx.group(k);return G}
- const M=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.copy(V(x,y,z));m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);G.add(m);return m}
  // A cone from base centre (a) up to its apex (b), open ended: used for light beams.
  const cone=(a,b,r,mat)=>{
   const u=V(...b).sub(V(...a)),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u.clone().normalize())
@@ -232,7 +230,6 @@ export default function build(){
    tb:(pts,r,c,lit,smooth)=>tube(pts.map(([a,d,y])=>[X(a,d),fy+y,Z(a,d)]),r,c,lit,smooth),
    cn:(a0,d0,y0,a1,d1,y1,r,mat)=>cone([X(a0,d0),fy+y0,Z(a0,d0)],[X(a1,d1),fy+y1,Z(a1,d1)],r,mat)}
  }
- const LIME='#b6f23a', PUR='#8a3fe6', DPUR='#34156b', NIGHT='#1d0d3d'
  // Placements (plan metres; face = the way the viewer looks away from the wall, E/W/N/S)
  const PEP={x:24.75,z:36.25,face:'S'}, ARCH={x:17.4,z:3.1,face:'N'}, DOODLE={x:-12.05,z:54.56,face:'S'}   /* moved north to the S2/W run front so it no longer hides the Print Shop art counter */, GHOUL={x:-4.55,z:75.2,face:'W'}
  const CLOUD={x:32.85,z:41.2,face:'S'}, ROCK={x:32.95,z:79.1,face:'S'}, ODD={x:-3.83,z:66.7,face:'E',y:2.0}
@@ -244,116 +241,393 @@ export default function build(){
  // =====================================================================================================================
  lvl('toys30')
  {
-  const d=disp(-28.0,34.0,'E',F0)
-  d.b(0,0,.25,3.0,.06,2.8,'#2a1258')                                                  // purple card backboard
-  d.b(0,.02,.2,3.04,.1,.06,DPUR);d.b(0,.02,3.0,3.04,.1,.06,DPUR)                       // top and bottom rails
-  d.b(0,.07,2.97,3.0,.03,.03,LIME,true)                                               // UV lime strip along the top
-  d.b(0,.075,1.965,1.94,.02,.97,'#2a0b52')                                            // card-coloured backing under the logo
-  d.pl2(mgLogo,0,.09,2.45,1.9,1.9*252/512)                                             // #287 logo art (cropped from the B1 master), natural aspect
-  // plinth and the creature
-  d.b(0,.1,0,1.1,.75,.62,'#2a1258');d.b(0,.1,.62,1.16,.8,.05,'#3e1c80')
-  d.b(0,.5,.12,1.04,.02,.05,LIME,true)
-  d.b(0,.485,.235,.98,.01,.25,'#1d0d3d');d.b(0,.482,.225,1.0,.006,.27,PUR)               // MOTHGOO lettering plate (plum, violet rim)
-  d.pl2(mgWord,0,.495,.36,.9,.9*55/256)                                                 // #286 MOTHGOO bubble lettering, natural aspect
-
-  // ---- the Mothgoo creature, rebuilt from the B1 master (blister card art). Built in a local frame: x = a (along the wall), y = height
-  // above the floor tile, z = d (out from the wall). One master pixel is MS metres; (px, py) are master pixels, so the model reads like the art:
-  // a clear clamshell outline, translucent purple wings with lime feather stripes, drips and veins, an alien glyph (not a skull) on the left wing,
-  // a lime lightning bolt on the right, a fluffy three-eyed purple ruff, a pale segmented abdomen and feathered lime antennae with a lure bulb.
-  {
-   const MS=.00141, Y0=.70, D0=.2
-   const px=x=>(x-512)*MS, py=y=>Y0+(1260-y)*MS
-   const root=new T.Group();root.position.copy(V(d.X(0,0),F0,d.Z(0,0)));root.rotation.y=d.ang;G.add(root)
-   const L=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);root.add(m);return m}
-   const gl=(c,o,em,ei=.55)=>new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,roughness:.25,emissive:em,emissiveIntensity:ei,depthWrite:false,side:T.DoubleSide})
-   const bas=(c,o=1)=>new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1,side:T.DoubleSide})
-   const wingM=gl('#8a3fe6',.7,'#4a14a0'), foreM=gl('#5c22b0',.78,'#3a0f80'), clearM=gl('#e2d4ff',.12,'#8a6ad0',.2), bodyM=gl('#e4f58a',.82,'#8aa818'), ruffM=gl('#b46cf0',.92,'#6a2cc0')
-   const limeM=bas('#b6f23a'), limeHi=bas('#e8ff5a'), blk=bas('#14101e'), rimM=bas('#c58bff',.85), haloM=bas('#b6f23a',.28), bubM=bas('#f4ecff',.38)
-   const sph=geoSph
-   // smooth closed outline through master pixels (mirrored for the right-hand side), as a 2D point list in the local x,y plane
-   const outline=(pts,sd,n=90)=>{const c=new T.CatmullRomCurve3(pts.map(([x,y])=>new T.Vector3(px(sd<0?x:1024-x),py(y),0)),true,'centripetal');return c.getPoints(n).slice(0,-1)}
-   const fill=(pts2,mat,z)=>{const sh=new T.Shape(pts2.map(p=>new T.Vector2(p.x,p.y)));const m=new T.Mesh(new T.ShapeGeometry(sh),mat);m.position.z=z;root.add(m);return m}
-   const rim=(pts2,r,mat,z)=>{const c=new T.CatmullRomCurve3(pts2.map(p=>new T.Vector3(p.x,p.y,z)),true);const m=new T.Mesh(new T.TubeGeometry(c,pts2.length*2,r,5,true),mat);root.add(m);return m}
-   const rod=(pts,r,mat,z,n=24)=>{const c=new T.CatmullRomCurve3(pts.map(([x,y,zz=0])=>new T.Vector3(px(x),py(y),z+zz)));const m=new T.Mesh(new T.TubeGeometry(c,n,r,6,false),mat);root.add(m);return c}
-   // 1. clear clamshell: the blister silhouette around the whole creature, a faint pane with a lilac rim
-   const shellHalf=[[330,525],[245,555],[205,660],[135,775],[62,900],[48,1050],[72,1190],[170,1282],[330,1288],[430,1252],[512,1238]]
-   const shellL=outline(shellHalf.concat(shellHalf.slice(0,-1).reverse().map(([x,y])=>[1024-x,y]),[[512,612]]),-1,160)
-   fill(shellL,clearM,D0-.05);rim(shellL,.006,rimM,D0-.05)
-   // 2. wings, one per side: main membrane, darker inner forewing, lime feather stripes, drips, bubbles, glyph or bolt
-   const mainW=[[440,765],[340,742],[235,770],[145,845],[88,945],[72,1048],[88,1140],[135,1178],[215,1165],[300,1172],[372,1135],[418,1030],[442,900]]
-   const foreW=[[440,785],[395,800],[318,880],[285,990],[300,1085],[345,1115],[390,1050],[425,930]]
-   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647
-   for(const sd of [-1,1]){
-    const X=x=>px(sd<0?x:1024-x), sgn=sd<0?1:-1
-    const mp=outline(mainW,sd);fill(mp,wingM,D0);rim(mp,.007,rimM,D0+.004)
-    const fp=outline(foreW,sd,60);fill(fp,foreM,D0+.02);rim(fp,.004,rimM,D0+.024)
-    // veins: lilac ribs fanning from the shoulder
-    for(const [ex,ey] of [[130,900],[110,1010],[170,1120],[300,1140],[240,830]])rod([[sd<0?440:584,790],[sd<0?(440+ex)/2:1024-(440+ex)/2,(790+ey)/2-14],[sd<0?ex:1024-ex,ey]],.0035,rimM,D0+.012,12)
-    // lime feather stripes: two fanned rows of four slanted ovals
-    for(const [row,cy] of [[0,968],[1,1064]])for(let i=0;i<4;i++){
-     const cx=165+i*42+row*-8, lean=-.5*sgn
-     L(sph,limeM,X(cx),py(cy+(i%2)*6-i*3),D0+.03,.02,.05,.004,0,0,lean)
-     L(sph,limeHi,X(cx),py(cy-(row?8:12)+(i%2)*6-i*3),D0+.032,.004,.024,.004,0,0,lean)}
-    // drips: lime teardrops hanging below the lower edge
-    for(const [dx,dy,len] of [[128,1176,64],[205,1170,38],[330,1170,56],[385,1130,26]]){
-     const top=py(dy-6),bot=py(dy+len)
-     L(new T.CylinderGeometry(.007,.012,top-bot,6),limeM,X(dx),(top+bot)/2,D0+.03)
-     L(sph,limeM,X(dx),bot+.004,D0+.03,.019,.027,.016)
-     L(sph,limeHi,X(dx)+.004*sgn,bot+.01,D0+.04,.005,.008,.004)}
-    // bubbles beaded on the membrane
-    for(let i=0;i<16;i++){const bx=90+rnd()*300,by=1030+rnd()*130,r=(3+rnd()*5)*MS*1.4;L(sph,bubM,X(bx),py(by),D0+.035,r,r,r*.6)}
+  const d=disp(-28,34,'E',F0)
+  const ink='#120820',grape='#5d1c88',uv='#c46aff',acid='#c8ff07',lemon='#faff53',pearl='#fffde9',gold='#ff932d'
+  const sides=[-1,1]
+  // Local metres (across, up, out). Bake the blacklight and tinted reflection bands into
+  // indexed facets. The wet shells and soft light have their own shared passes.
+  const batch=()=>({p:[],c:[],i:[]}),solid=batch(),glass=batch(),light=batch(),colors=new Map()
+  function vertex(b,[x,y,z],c){
+   if(!colors.has(c))colors.set(c,new T.Color(c))
+   const shade=colors.get(c)
+   b.c.push(shade.r,shade.g,shade.b)
+   return b.p.push(x,y,z)/3-1
+  }
+  function face(points,c,b=solid){
+   const ids=points.map((p,i)=>vertex(b,p,Array.isArray(c)?c[i]:c))
+   for(let i=2;i<ids.length;i++)b.i.push(ids[0],ids[i-1],ids[i])
+  }
+  function join(b,a,r){
+   for(let i=0;i<a.length;i++){
+    const j=(i+1)%a.length
+    b.i.push(a[i],a[j],r[j],a[i],r[j],r[i])
    }
-   // alien glyph on the LEFT wing (in place of the master's skull): a round lime head, three dark eyes, two curled antennae, three tendrils
-   {const gx=px(292),gy=py(872)
-    L(sph,limeM,gx,gy,D0+.04,.047,.05,.01);L(sph,limeM,gx,gy-.052,D0+.04,.03,.02,.008)
-    for(const [ex,ey,r] of [[-.02,.004,.0085],[.02,.004,.0085],[0,.026,.0095]])L(sph,blk,gx+ex,gy+ey,D0+.052,r,r*1.3,.004)
-    for(const s2 of [-1,1]){const c=new T.CatmullRomCurve3([new T.Vector3(gx+s2*.022,gy+.044,D0+.042),new T.Vector3(gx+s2*.045,gy+.07,D0+.042),new T.Vector3(gx+s2*.07,gy+.062,D0+.042)]);root.add(new T.Mesh(new T.TubeGeometry(c,8,.0045,5,false),limeM))}
-    for(const dx of [-.02,0,.02]){L(new T.CylinderGeometry(.004,.007,.04,5),limeM,gx+dx,gy-.082,D0+.04)}}
-   // lime lightning bolt on the RIGHT wing
-   {const bx=px(1024-292),by=py(862),b=new T.Shape();[[.012,.07],[-.035,-.005],[-.004,-.005],[-.02,-.07],[.034,.012],[.004,.012]].forEach(([x,y],i)=>i?b.lineTo(bx+x*1.2,by+y*1.2):b.moveTo(bx+x*1.2,by+y*1.2))
-    const m=new T.Mesh(new T.ShapeGeometry(b),limeHi);m.position.z=D0+.04;root.add(m)}
-   // 3. pale segmented abdomen (translucent lime) with a bright core, and curling goo tendril legs
-   {const hw=[92,100,100,92,78,56];for(let i=0;i<6;i++)L(sph,bodyM,px(512),py(885+i*56),D0+.07,hw[i]*MS,33*MS,40*MS)
-    L(sph,haloM,px(512),py(1030),D0+.1,.055,.2,.03)
-    for(let i=0;i<10;i++){const r=(4+rnd()*4)*MS*1.4;L(sph,bubM,px(450+rnd()*124),py(900+rnd()*270),D0+.115,r,r,r)}
-    const legs=[[[446,925],[412,955],[392,1010],[392,1085]],[[452,985],[425,1030],[420,1100],[432,1150]],[[470,1030],[455,1090],[470,1150],[480,1195]]]
-    for(const sd of [-1,1])for(const lg of legs){const pts=lg.map(([x,y])=>[sd<0?x:1024-x,y,.09]);rod(pts,.0085,gl('#dff27a',.86,'#7a9a10'),D0,16);const e=pts[pts.length-1];L(sph,bas('#d5ee6a'),px(e[0]),py(e[1]),D0+.09,.012,.012,.012)}}
-   // 4. head: fluffy purple ruff, three vertical-slit lime eyes, lilac muzzle
-   {const cx=px(512),cy=py(725)
-    for(let i=0;i<12;i++){const an=i*tau/12;L(sph,ruffM,cx+sin(an)*.1,cy+cos(an)*.09,D0+.1,.037,.032,.03,0,0,-an)}
-    L(sph,gl('#9f4fe0',.95,'#5a1ca8'),cx,cy,D0+.125,.1,.09,.04)
-    L(sph,gl('#c9a0ff',.95,'#8a5ad8'),px(508),py(776),D0+.17,.044,.03,.022);L(sph,gl('#c9a0ff',.95,'#8a5ad8'),px(509),py(800),D0+.17,.016,.036,.012)
-    for(const [ex,ey,r] of [[458,732,1],[512,720,1.1],[560,740,1]]){const e=L(sph,limeHi,px(ex),py(ey),D0+.19,.024*r,.032*r,.012);L(new T.BoxGeometry(1,1,1),blk,px(ex),py(ey),D0+.2,.004,.04*r,.004)}
-    // fluff tufts on the ruff
-    for(let i=0;i<7;i++){const an=-1.2+i*.4;L(sph,ruffM,cx+sin(an)*.115,cy+.07+cos(an)*.06,D0+.11,.022,.022,.02)}}
-   // 5. feathered lime antennae; the right one dips into a glowing lure bulb
-   {const frond=(pts,tip)=>{const c=rod(pts,.007,bas('#9fdc2a'),D0+.1,24)
-     const n=9;for(let k=1;k<=n;k++){const t=k/(n+1)*.97,p=c.getPoint(t),tg=c.getTangent(t),ang=Math.atan2(tg.y,tg.x),len=(1-.45*t)*.095
-      for(const s2 of [-1,1])L(sph,bas(k%2?'#b6f23a':'#a2dc2a'),p.x+cos(ang+s2*.95)*len*.5,p.y+sin(ang+s2*.95)*len*.5,p.z,len*.5,.0048,.003,0,0,ang+s2*.95)}
-     return c}
-    frond([[440,648],[385,602],[318,582],[266,596]]);frond([[586,648],[645,600],[712,570],[742,590]])
-    rod([[712,570],[748,580],[760,612],[748,650]],.0035,bas('#9fdc2a'),D0+.1,12)
-    L(sph,haloM,px(742),py(670),D0+.11,.058,.058,.05);L(sph,limeHi,px(742),py(670),D0+.115,.034,.04,.03)}
-   // low lip on the plinth edge keeps the goo from sliding off
-   d.b(0,.47,.67,1.16,.02,.05,'#c8ced6')
+  }
+  const circle=(n,f)=>Array.from({length:n},(_,i)=>f(cos(tau*i/n),sin(tau*i/n),i))
+  const paint=(x,y,z,w,h,c,flat=false,b=light)=>{
+   const center=vertex(b,[x,y,z],c)
+   const ring=circle(12,(u,v)=>vertex(b,flat?[x+w*u,y,z+h*v]:[x+w*u,y+h*v,z],0))
+   for(let i=0;i<12;i++)b.i.push(center,ring[i],ring[(i+1)%12])
+  }
+  // Rounded cabochons with a dark equator, one reflected stripe and a bright crown.
+  function gem(x,y,z,w,h,t,c,edge=ink,n=7,b=solid){
+   const rim=circle(n,(u,v)=>vertex(b,[x+w*u,y+h*v,z],edge))
+   const cap=circle(n,(u,v)=>vertex(b,[x+w*.66*u,y+h*.66*v,z+t*.74],v>.7&&u<0?pearl:c))
+   join(b,rim,cap)
+   const top=vertex(b,[x,y,z+t],c),back=vertex(b,[x,y,z-t*.62],edge)
+   for(let i=0;i<n;i++)b.i.push(cap[i],cap[(i+1)%n],top,rim[(i+1)%n],rim[i],back)
+  }
+  const spot=(x,y,z,w,h,c,n=7)=>face(circle(n,(u,v)=>[x+u*w,y+v*h,z]),c)
+  const panel=(x,y,z,w,h,a,b=a)=>face([[x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z]],[a,a,b,b])
+  const box=(x,y,z,w,h,t,c)=>d.b(x,z,y,w,t,h,c,true)
+  const starLamp=(x,y,z,r,c)=>{
+   for(const s of sides)face([[x,y+r*s,z],[x-r*.18,y,z],[x,y-r*.16*s,z],[x+r*.18,y,z]],c)
+   face([[x-r,y,z],[x,y+r*.18,z],[x+r,y,z],[x,y-r*.18,z]],c)
+   paint(x,y,z+.002,r*2.7,r*2.7,'#8c4027')
+  }
+  // An enamel pipe, cable or riveted rim swept along the panel, with a single shared
+  // section at each bend. Variable radius lets the same extrusion form tensioned drops.
+  function pipe(path,z,r,c,n=7,b=solid){
+   let prev
+   path.forEach(([x,y,m=1],i)=>{
+    const p=path[Math.max(0,i-1)],q=path[Math.min(path.length-1,i+1)],a=Math.atan2(q[1]-p[1],q[0]-p[0])
+    const ring=circle(n,(u,v,k)=>vertex(b,[x-sin(a)*r*m*u,y+cos(a)*r*m*u,z+r*m*v],Array.isArray(c)?c[k%c.length]:c))
+    if(prev)join(b,prev,ring)
+    prev=ring
+   })
+  }
+  function lathe(x,y,z,profile,n=9,b=solid){
+   let prev
+   for(const [dy,r,c] of profile){
+    const ring=circle(n,(u,v,k)=>vertex(b,[x+r*u,y+dy,z+r*v],Array.isArray(c)?c[k%c.length]:c))
+    if(prev)join(b,prev,ring)
+    prev=ring
+   }
+  }
+  function petal(x,y,z,X,Y,w,base,mid,tip){
+   const a=Math.atan2(Y-y,X-x),u=w*sin(a),v=-w*cos(a)
+   const p=[x,y,z],q=[X,Y,z+w*.22],m=[x*.49+X*.51,y*.49+Y*.51,z+w*.84]
+   for(const s of sides){
+    const e=[x*.53+X*.47+s*u,y*.53+Y*.47+s*v,z+w*.12]
+    face([p,e,m],[base,s<0?base:mid,mid])
+    face([q,e,m],[tip,s<0?base:mid,mid])
+    face([p,e,q],[base,base,tip])
+   }
+  }
+  function drip(x,y,z,r,h){
+   lathe(x,y,z,[[0,r*1.42,'#628804'],[-h*.27,r*.42,'#99c800'],[-h*.67,r*.49,acid],[-h+r*.2,r,'#bcf504'],[-h-r*.58,r*.72,lemon],[-h-r*.82,0,acid]],7)
+   spot(x-r*.25,y-h+r*.13,z+r,r*.23,r*.35,pearl,5)
+  }
+  function bubble(x,y,z,r,c='#c4ef32'){
+   gem(x,y,z,r,r,r*.43,'#215381',c,10,glass)
+   const arc=(a,len,radius,thickness,col)=>pipe(Array.from({length:7},(_,i)=>[x+radius*cos(a+i*len/6),y+radius*sin(a+i*len/6),i===0||i===6?.18:1]),z+.26*r,thickness,col,4)
+   arc(3.2,2.78,r*.95,r*.036,c)
+   arc(.36,2.28,r*.95,r*.029,'#5bcce0')
+   arc(1.68,.83,r*.79,r*.055,'#d9fffb')
+   spot(x+r*.41,y-r*.54,z+.42*r,r*.11,r*.07,lemon,5)
+   spot(x-r*.62,y+r*.24,z+.42*r,r*.053,r*.07,pearl,4)
   }
 
-  // product line left: Mothgoo pots on two wall shelves
-  for(const y of [.85,1.3]){d.b(-1.1,.2,y,.8,.3,.03,'#3e1c80');d.b(-1.1,.07,y-.1,.8,.02,.1,DPUR);d.b(-1.1,.35,y,.8,.02,.03,LIME,true)
-   for(let i=0;i<3;i++){const a=-1.35+i*.25;d.p(a,.22,y+.03,.075,.085,PUR);d.p(a,.22,y+.115,.08,.025,LIME);d.pl('ncface',256,256,ncFace,a,.3,y+.075,.11,.11)}}
-  d.pl('ncshelfl',640,100,(a,w,h)=>header(a,w,h,'GLOW GOO POTS','#b6f23a','#1d0d3d','#8a3fe6'),-1.1,.33,1.62,.8,.12)
-  // product line right: blister wing packs on a peg rail with a creature in each
-  d.b(1.1,.04,.95,.85,.03,.03,'#c8ced6');d.b(1.1,.04,1.45,.85,.03,.03,'#c8ced6')
-  for(const y of [.95,1.45])for(let i=0;i<3;i++){const a=.83+i*.27
-   d.pl('nccard',256,384,ncCard,a,.1,y+.03,.24,.36)
-   for(const sd of [-1,1]){d.s('round',a+sd*.052,.13,y+.01,.05,.045,.012,'#8a45e8');d.s('seed',a+sd*.055,.14,y,.012,.026,.006,LIME,true);d.s('seed',a+sd*.04,.14,y+.025,.01,.02,.006,LIME,true)}
-   d.s('round',a,.14,y,.016,.042,.014,'#e4f58a',true);d.s('round',a,.14,y+.045,.018,.016,.014,'#8a45e8');d.s('seed',a,.16,y+.047,.008,.01,.004,'#e8ff5a',true)
-   M(geoCube,glass('#e2d4ff',.2),d.X(a,.165),F0+y+.01,d.Z(a,.165),.006,.17,.16)      // clear blister over the moth
-   d.b(a,.05,y+.33,.02,.03,.04,'#c8ced6')}
-  d.pl('ncshelfr',640,100,(a,w,h)=>header(a,w,h,'WING PACKS','#b6f23a','#1d0d3d','#8a3fe6'),1.1,.08,1.9,.8,.12)
-  // creepy floor trail: lime double-ring footprints wander from the concourse to the plinth
+  // The three-metre cabinet and original B1 marks retain their dimensions and datum.
+  box(0,.03,.019,3,3.02,.045,'#260e43')
+  panel(0,.09,.044,2.98,2.9,'#140827','#401256')
+  for(const s of sides){
+   box(1.5*s,.05,.052,.045,2.96,.07,'#451368')
+   panel(1.482*s,.25,.09,.009,2.7,'#5f347b','#d952ee')
+   for(const y of [.115,3.025])gem(1.438*s,y,.107,.032,.032,.022,gold,'#512112')
+  }
+  for(const y of [.035,2.99])box(0,y,.06,3.06,y<1?.13:.071,.09,'#661580')
+  panel(0,2.965,.107,3.033,.04,'#89c70a',acid)
+  box(0,1.965,.075,1.94,.97,.02,'#2a0b52')
+  d.pl2(mgLogo,0,.09,2.45,1.9,1.9*252/512)
+  for(const [x,y,r] of [[-1.15,2.73,.05],[-1.05,2.31,.028],[1.08,2.56,.044],[1.29,2.75,.026],[1.18,2.25,.029]])starLamp(x,y,.105,r,'#ffdd9b')
+  box(0,-.077,.233,1.1,.697,.483,'#2e104d')
+  box(0,.62,.27,1.16,.072,.46,'#571565')
+  panel(0,.627,.503,1.16,.064,'#5d1763','#cb45df')
+  panel(0,.12,.512,1.04,.05,'#94ca06',lemon)
+  panel(0,.225,.486,1,.27,'#852da2','#cc50c9')
+  panel(0,.235,.49,.98,.25,ink)
+  d.pl2(mgWord,0,.495,.36,.9,.9*55/256)
+  for(const s of sides)gem(s*.539,.665,.506,.025,.026,.019,gold,'#61172e')
+  paint(0,1.37,.05,.975,.72,'#7115ec')
+  paint(0,1.61,.051,.64,.36,'#7018ea')
+  paint(0,.695,.34,.53,.145,'#7537be',true)
+  paint(0,.696,.36,.22,.115,'#b9981c',true)
+
+  // B1 silhouette: separated hindwing and curled forewing, two banks of luminous
+  // windows, viscous lower edge and the opposite skull / bolt marks. No hero blister.
+  for(const s of sides){
+   const side=pts=>pts.map(([x,y,r])=>[s*x,y,r])
+   const wing=(outline,cx,cy,z,center)=>{
+    const pts=outline.map(([x,y,c])=>[x*s,y,z,c])
+    for(let i=0;i<pts.length;i++){
+     const a=pts[i],b=pts[(i+1)%pts.length]
+     face([a,b,[s*cx,cy,z+.047]],[a[3],b[3],center])
+     face([a,b,[s*cx,cy,z-.058]],[grape,grape,ink])
+     face([[a[0]+s*.024,a[1]-.054,.054],[b[0]+s*.024,b[1]-.054,.054],[s*cx,cy,.054]],'#220938')
+    }
+    pipe(side([...outline,outline[0]].map(([x,y])=>[x,y])),z,.009,['#61186e',uv,'#dd75fa','#551260'],5)
+   }
+   wing([[.063,1.444,grape],[.307,1.38,grape],[.468,1.279,uv],[.572,1.157,grape],[.608,1.008,grape],[.596,.907,grape],[.554,.847,acid],[.51,.898,grape],[.446,.823,acid],[.324,.897,grape],[.267,.867,acid],[.183,.975,grape],[.08,1.215,grape]],.365,1.078,.193,'#190721')
+   wing([[.079,1.48,grape],[.243,1.455,grape],[.4,1.361,grape],[.527,1.235,uv],[.574,1.129,grape],[.476,1.162,grape],[.356,1.117,grape],[.277,1.151,grape],[.207,1.237,grape]],.333,1.296,.25,'#1a061e')
+   for(const path of [[[.088,1.447],[.169,1.269],[.234,1.103],[.391,.893]],[[.246,1.115],[.341,1.024],[.433,1.044],[.529,1.064],[.59,.996]]])pipe(side(path),.246,.012,[ink,'#a23bcb',grape,'#270c41'],5)
+   pipe(side([[.228,1.454,.12],[.341,1.399],[.427,1.327,.17]]),.269,.007,'#ffd4fc',4)
+   for(let row=0;row<2;row++)for(let k=0;k<4;k++){
+    const x=.298+row*.039+k*.054,y=1.149-row*.108+k*.011
+    petal(x*s,y,.256,(x+.029+.008*k)*s,y-.077+.011*Math.abs(k-1.8),.023,'#718908',acid,lemon)
+   }
+   for(const [x,y,r,h] of [[.553,.867,.02,.054],[.443,.86,.03,.102],[.267,.89,.019,.054]])drip(x*s,y,.207,r,h)
+   for(const [x,y,r] of [[.435,1.231,.013],[.35,.934,.012],[.517,.939,.016],[.3,1.341,.009],[.55,.978,.008]])gem(s*x,y,.301,r,r,.006,'#531576','#ece7a1',6)
+   // The soft, jointed legs bend forward over the luminous belly.
+   for(const [y,x] of [[1.221,.108],[1.049,.149]]){
+    pipe(side([[x-.04,y+.032],[x,y+.01],[x+.015,y-.027],[x-.004,y-.067],[x+.031,y-.106],[x+.025,y-.142]]),.37,.017,['#928312','#fffba3','#d9ea49','#6c9516'],6)
+    gem((x+.025)*s,y-.142,.37,.022,.024,.019,acid,'#7a941a')
+   }
+  }
+  gem(-.362,1.274,.307,.064,.061,.014,acid,'#aacc02',10)
+  for(const s of sides)spot(-.362+s*.026,1.274,.324,.019,.023,ink)
+  for(const x of [-.391,-.362,-.333])pipe([[x,1.243],[x-.009,x===-.362?1.183:1.196]],.314,.009,acid,5)
+  face([[.395,1.361,.309],[.306,1.261,.309],[.39,1.274,.309]],[lemon,acid,lemon])
+  face([[.324,1.189,.31],[.416,1.293,.31],[.349,1.283,.31]],[lemon,acid,acid])
+  for(const [i,w] of [.154,.163,.151,.12,.081,.044].entries()){
+   const y=1.208-.074*i
+   gem(0,y,.292,w,.087,.078,i<2?'#dace58':lemon,i<3?'#79671b':'#9fbc00',12)
+   gem(0,y,.295,w+.008,.092,.087,lemon,'#fffdd9',10,glass)
+   const x=w*(i%2?.36:-.34)
+   gem(x,y-.02,.371,.013,.012,.006,'#c2ca2d','#ffffbe',6)
+  }
+  paint(0,.917,.4,.225,.183,'#6f8e00')
+  // Three layers of pointed locks plus paired combs and a bent lure.
+  for(const s of sides){
+   const comb=[[.079,1.531],[.135,1.65],[.226,1.735],[.316,1.767],[.413,1.754]]
+   pipe(comb.map(([x,y])=>[s*x,y]),.307,.011,['#75800a',lemon,'#bcef32','#4b5312'])
+   for(let k=0;k<10;k++){
+    const t=(k+.4)/10,x=.119+.287*t,y=1.622+.302*t-.169*t*t
+    petal(x*s,y,.304,(x+.026)*s,y+.069-.043*t,.012,'#623a57','#c1db1c',lemon)
+    petal(x*s,y,.305,(x+.075-.037*t)*s,y-.039,.014,'#492457','#8fbb04',acid)
+   }
+   for(const [X,Y,w] of [[.279,1.514,.046],[.327,1.44,.05],[.294,1.365,.059],[.234,1.312,.055],[.144,1.266,.062],[.055,1.239,.059]])
+    petal(s*.049,1.472,.351,s*X,Y,w,'#3d0752','#8a19aa','#ff6be8')
+   for(const [X,Y] of [[.211,1.57],[.246,1.491],[.215,1.394],[.168,1.33],[.098,1.292]])
+    petal(.028*s,1.482,.392,X*s,Y,.048,'#280339','#ad1cc6','#ff84ec')
+  }
+  petal(0,1.429,.397,0,1.226,.082,'#450968','#ca34da','#ff8ded')
+  petal(-.073,1.499,.382,.042,1.617,.064,'#4c086a','#b128ba','#ff9aec')
+  pipe([[.406,1.756],[.446,1.731],[.458,1.689],[.447,1.655]],.312,.009,acid)
+  gem(.447,1.607,.314,.06,.065,.052,lemon,'#70a900',10)
+  paint(.447,1.61,.371,.109,.118,'#929200')
+  for(const [x,y,r] of [[-.114,1.457,.051],[.114,1.457,.051],[0,1.504,.068]]){
+   gem(x,y,.412,r*1.26,r*1.34,.036,'#2c083c','#68188b',10)
+   gem(x,y,.447,r,r*1.087,.034,lemon,'#94d900',12)
+   spot(x,y,.483,r*.191,r*.861,ink,8)
+   spot(x-r*.22,y+r*.52,.486,r*.157,r*.205,pearl)
+  }
+
+  // Hand-sized stock. The pull tabs, lid flutes, fill lines and hooks are actual
+  // profiles so the silhouettes also hold up when approaching down the aisle.
+  // Four instanced planes share the original two logo maps and both printed stocks.
+  function printsOf(mat,count){
+   const marks=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,count)
+   marks.position.copy(V(-28,F0,34))
+   marks.rotation.y=E
+   G.add(marks)
+   let index=0
+   return (x,y,z,w,h)=>marks.setMatrixAt(index++,new T.Matrix4().makeScale(w,h,1).setPosition(x,y,z))
+  }
+  const potFace=printsOf(canvasMat('ncface',192,192,ncFace),6),card=printsOf(canvasMat('nccard',192,288,ncCard),6)
+  const title=printsOf(new T.MeshBasicMaterial({map:texture(mgLogo)}),6),word=printsOf(new T.MeshBasicMaterial({map:texture(mgWord)}),12)
+  const flavors=['#9be916','#ab2bd9','#ff7318','#1aeccc','#f5dcff','#ff2786']
+  for(const [row,y] of [1.3,.85].entries()){
+   box(-1.1,y,.2,.8,.03,.3,grape)
+   panel(-1.1,y,.356,.8,.035,'#97cc0a',acid)
+   box(-1.1,y-.028,.177,.64,.022,.073,'#ffb231')
+   paint(-1.1,y-.05,.059,.44,.151,'#a63815')
+   for(const s of sides)gem(-1.1+.37*s,y+.016,.364,.014,.014,.008,gold,ink)
+   for(let i=0;i<3;i++){
+    const j=row*3+i,x=-1.35+i*.25,h=y+.032,z=.22,c=flavors[j],cap=i===0?'#88d913':'#bc40de'
+    paint(x,h+.001,z,.122,.112,'#33104e',true)
+    lathe(x,h,z,[[0,.068,ink],[.022,.094,grape],[.111,.094,c],[.139,.092,c],[.145,.091,pearl],[.15,0,c]],10)
+    lathe(x,h,z,[[.005,.085,uv],[.025,.104,pearl],[.144,.104,pearl],[.172,.07,uv]],10,glass)
+    lathe(x,h,z,[[.157,.072,ink],[.178,.082,grape],[.209,.082,[cap,grape]],[.217,.07,cap],[.218,0,cap]],14)
+    pipe([[x+.073,h+.163],[x+.098,h+.152],[x+.106,h+.119],[x+.095,h+.111]],z,.007,lemon,5)
+    if(j===1)starLamp(x,h+.239,z,.031,'#ffcd13')
+    if(j===5)lathe(x,h,z,[[.21,.055,uv],[.246,.02,'#ff87ec'],[.255,0,grape]])
+    if(j===0||j===3)gem(x,h+.22,z,.025,.018,.024,acid,ink)
+    for(let k=0;k<3;k++){
+     const xp=x-.068+k*.065,yp=h+.113+.013*(k%2)
+     if(j===1)starLamp(xp,yp,z+.084,.011,lemon)
+     else gem(xp,yp,z+.089,.01,.012,.007,j===4?ink:c,pearl,5)
+    }
+    if(j===3||j===5)pipe([[x-.08,h+.102],[x-.019,h+.137],[x+.044,h+.119],[x+.081,h+.131]],z+.093,.005,j===3?acid:grape,4)
+    potFace(x,h+.069,z+.105,.138,.132)
+    word(x,h+.019,z+.108,.123,.123*55/256)
+   }
+  }
+  for(const [row,y] of [1.45,.95].entries()){
+   box(1.1,y+.167,.066,.83,.029,.025,'#774481')
+   for(let i=0;i<3;i++){
+    const x=.83+i*.27,h=y+.03,z=.141,c=['#af33e0','#1fff8a','#ff9416','#ff3ab7','#1fd8fa','#ffee0c'][i+row*3]
+    box(x,h-.18,z-.009,.238,.36,.014,'#451662')
+    card(x,h,z,.24,.36)
+    title(x,h+.101,z+.004,.166,.166*252/512)
+    word(x,h-.138,z+.004,.199,.199*55/256)
+    spot(x,h+.156,z+.002,.03,.01,ink)
+    box(x,h+.151,.132,.016,.014,.128,'#b788c6')
+    pipe([[x,h+.152],[x+.009,h+.179]],.196,.008,['#743c48',pearl,gold],5)
+    gem(x+.009,h+.179,.196,.011,.01,.01,gold,ink,5)
+    for(const s of sides){
+     gem(x+.047*s,h-.018,.172,.051,.06,.018,c,ink)
+     for(let k=0;k<3;k++)petal(x+.024*s,h,.192,x+(.042+.021*k)*s,h-.054+.011*k,.009,c,lemon,c)
+     spot(x+.074*s,h+.015,.193,.008,.009,lemon,5)
+    }
+    gem(x,h-.019,.198,.021,.055,.012,lemon,c)
+    gem(x,h+.024,.205,.031,.023,.013,c,grape)
+    for(const s of [-1,0,1])spot(x+s*.015,h+(s?.024:.033),.219,.005,.007,lemon,5)
+    gem(x,h-.018,.164,.112,.093,.076,'#b4cdff','#deabff',10,glass)
+    pipe([[x-.104,h-.022,.15],[x-.097,h+.013],[x-.079,h+.032],[x-.048,h+.041,.16]],.223,.004,pearl,4)
+   }
+  }
+  for(const [x,y,z,name,key] of [[-1.1,1.674,.33,'GLOW GOO POTS','ncshelfl'],[1.1,1.9,.118,'WING PACKS','ncshelfr']]){
+   box(x,y-.067,(.05+z)/2,.803,.13,z-.055,'#38104a')
+   d.pl(key,512,80,(a,w,h)=>header(a,w,h,name,acid,ink,'#ad4fbd'),x,z,y,.8,.12)
+   for(const s of sides)gem(x+.377*s,y,z+.007,.014,.017,.009,gold,ink,6)
+  }
+
+  // Two glazed hatchery bays on the S3 screen. Everything below head height
+  // is low relief against the wall. The orange crew pad stays in its original bounds.
+  const blue=['#07172f','#153f65','#5894bb','#235474','#101732','#3e2852','#181328','#161c2b']
+  const plum=['#400d5b','#9e2dc9','#ea77d9','#7e229d','#351035','#3c0d47','#311b3a','#55265d']
+  const brass=['#5c1b23','#e8781b','#fff698','#f75418','#972724','#4b1718','#451323','#723528']
+  function wheel(x,y,z,r){
+   const ring=circle(16,(u,v)=>[x+r*u,y+r*v])
+   pipe([...ring,ring[0]],z,r*.138,plum,8)
+   for(let i=0;i<3;i++){
+    const a=tau*i/3+.38
+    pipe([[x,y],[x+r*cos(a),y+r*sin(a)]],z,.027,plum,8)
+   }
+   gem(x,y,z,r*.3,r*.3,.043,grape,ink)
+   gem(x,y,z+.041,r*.137,r*.137,.023,gold,'#7b3909')
+  }
+  for(const s of sides){
+   const X=x=>s*x,flip=pts=>pts.map(([x,y,r])=>[X(x),y,r])
+   for(let i=0;i<3;i++){
+    const x=X(2.045+i*1.04)
+    panel(x,-.075,.012,1.028,3.86,'#14142e','#153d50')
+    panel(x,2.989,.019,1.017,.023,'#081728')
+   }
+   const rim=flip([[1.923,.129],[1.798,.629],[1.611,.819],[1.611,2.096],[2.157,2.655],[3.716,2.81],[4.517,2.187],[4.517,.13],[1.923,.129]])
+   for(let i=1;i<rim.length;i++){
+    const a=rim[i-1],b=rim[i]
+    face([[a[0],a[1],.026],[b[0],b[1],.026],[X(3.07),1.42,.026]],[a[1]<.75?'#437314':'#0e3f46',b[1]<.75?'#437314':'#0e3f46','#060d28'])
+   }
+   pipe(rim,.069,.064,blue,8)
+   pipe(rim,.105,.042,plum,8)
+   for(const [x,y] of rim)gem(x,y,.152,.023,.024,.015,gold,'#45203e')
+   pipe(flip([[3.86,.133],[3.702,.873],[3.835,1.493],[3.683,2.789]]),.072,.043,blue,8)
+   box(X(3.048),-.068,.055,3.05,.196,.105,'#3d145e')
+   panel(X(3.048),.077,.116,3.05,.047,'#722692','#ce7aef')
+   for(let k=0;k<6;k++)gem(X(1.73+k*.51),.03,.133,.03,.029,.015,gold,ink)
+   paint(X(2.914),.267,.04,1.11,.514,'#769513')
+   for(const [x,y,h] of [[2.391,2.641,.226],[2.58,2.663,.119],[3.506,2.754,.352],[4.22,2.36,.239]])drip(X(x),y,.092,.033,h)
+   // Suspended cage worklight and its baked radial throw
+   const x=X(1.931),y=s<0?2.811:2.981
+   box(x,y,.115,.042,.396,.063,'#182037')
+   lathe(x,y,.194,[[-.115,.137,ink],[-.098,.17,gold],[-.065,.174,'#ffce47'],[.047,.172,'#ffecab'],[.075,.199,'#883a22'],[.119,.135,'#20223d']],10)
+   for(const dx of [-.122,0,.122])pipe([[x+dx*.83,y-.1],[x+dx,y-.033],[x+dx*.89,y+.071]],.373,.009,'#711e0f',5)
+   box(x,y-.034,.378,.339,.014,.014,'#692128')
+   paint(x,y,.384,.393,.306,'#9b4a0d')
+   paint(x,y-.126,.042,.601,.743,'#7c3c0e')
+   pipe(flip([[.041,3.722],[.315,3.403],[.576,3.356],[.991,3.56],[1.487,3.517],[1.976,3.311],[2.489,3.261],[2.956,3.398],[3.642,3.286],[4.532,3.614]]),.148,.111,s===1?plum:blue,8)
+   for(const x of [.441,1.376,2.253,3.694])pipe(flip([[x,3.42-.133*(x>2)],[x+.036,3.429-.133*(x>2)]]),.148,.146,brass,8)
+  }
+  // Pressure nozzle with one drawn-out drop, a rising chain and a low agitator.
+  pipe([[-4.553,3.084],[-3.75,3.21],[-3.433,3.152],[-3.184,3.003],[-3.065,2.77]],.237,.174,plum,8)
+  lathe(-3.06,2.683,.223,[[0,.162,ink],[.047,.226,brass],[.102,.214,blue],[.164,.201,blue],[.197,.235,brass],[.249,.193,blue]],12)
+  drip(-3.06,2.69,.224,.083,.371)
+  wheel(-2.667,.494,.143,.325)
+  for(const [x,y,r] of [[-2.474,.5,.117],[-2.291,.738,.16],[-2.098,1.063,.201],[-1.955,1.369,.086],[-2.237,1.567,.079],[-3.095,.647,.078],[-3.252,.882,.164],[-3.516,1.199,.238],[-3.32,1.622,.112],[-3.647,1.963,.287],[-4.073,.34,.116],[-2.743,1.694,.451]])bubble(x,y,.146,r)
+  // The right-hand return is clear over a narrow ribbon of flowing goo.
+  const ret=[[2.145,3.668],[2.343,3.288],[2.392,2.93],[2.413,2.666],[2.527,2.432],[2.723,2.286],[3.089,2.192],[3.436,1.994],[3.963,1.635],[4.517,1.555]]
+  pipe(ret,.194,.155,['#beeccc','#43a8da','#abdeba','#76daba'],8,glass)
+  pipe(ret.map(([x,y])=>[x+.015,y-.06]),.2,.064,['#547a18','#96ce04','#a7e912','#43842b'],7)
+  for(const o of [-1,1])pipe(ret.map(([x,y],i)=>[x+o*Math.max(0,.14-i*.022),y+o*Math.min(.14,i*.024)]),.209,.012,'#84bac4',4)
+  for(const [x,y,r] of [[2.4,2.764,.075],[2.461,2.548,.048],[2.745,2.289,.094],[2.933,2.218,.055],[3.328,.348,.127],[2.643,.327,.076],[3.032,.636,.093]])bubble(x,y,.257,r)
+  for(const [x,y] of [[2.379,3.051],[2.398,2.884],[4.245,1.603]])pipe([[x,y],[x+.005,y-.074]],.2,.193,brass,8)
+  wheel(3.33,2.052,.365,.292)
+  drip(2.723,2.191,.216,.028,.201)
+  box(3.006,.909,.147,2.187,.22,.231,'#251a3c')
+  box(3.006,1.115,.149,2.27,.061,.248,'#91228e')
+  for(let j=0;j<7;j++){
+   const x=1.976+j*.292
+   face([[x,.925,.266],[x+.126,.925,.266],[x+.249,1.107,.266],[x+.122,1.107,.266]],['#ad4522','#ad4522',gold,gold])
+  }
+  for(const [x,h] of [[2.523,.327],[2.678,.128],[3.565,.166]])drip(x,1.175,.283,.03,h)
+
+  function glop(x,y,r,c,edge,flip=1){
+   const z=.234
+   spot(x,y-.019,.096,r*1.17,r*.93,'#08142b')
+   gem(x,y,z,r,r*.84,.076,c,edge,10)
+   for(const [u,v] of [[-.94,-.27],[.91,-.27],[-.74,.34],[.69,.43],[-.31,.82],[.18,.84]]){
+    const X=x+u*r*1.22,Y=y+v*r*1.22*flip
+    pipe([[x+u*r*.66,y+v*r*.61*flip],[X,Y]],z+.016,r*.119,[edge,c,c,edge],5)
+    gem(X,Y,z+.021,r*.17,r*.171,.028,c,edge,6)
+   }
+   for(const s of flip<0?[0]:sides){
+    const X=x+s*r*.41,Y=y+(flip<0?-.331:.657)*r
+    gem(X,Y,z+.068,r*.296,r*.309,.037,'#ecffb8',edge,8)
+    spot(X-s*r*.063,Y,z+.108,r*.13,r*.16,ink)
+    spot(X-s*r*.063-r*.048,Y+r*.07,z+.109,r*.043,r*.043,pearl,4)
+   }
+   spot(x,y-.18*r*flip,z+.084,.61*r,.34*r,ink,10)
+   for(const u of [-.39,-.115,.164,.372]){
+    const X=x+r*u,Y=y+r*(.113-u*u)*flip
+    face([[X-r*.081,Y,z+.09],[X+r*.081,Y,z+.09],[X,Y-r*.165*flip,z+.09]],pearl)
+   }
+  }
+  glop(-2.743,1.69,.226,'#fd8218','#a73518',-1)
+  starLamp(-2.67,1.157,.256,.124,'#eb67ff')
+  glop(2.373,1.363,.211,'#12ebba','#00685f')
+  glop(3.478,1.305,.161,'#fd44b0','#9f137e')
+  pipe([[2.45,1.319,1.8],[2.77,1.239,.88],[2.989,1.225,.69],[3.392,1.284,1.5]],.329,.024,['#649202',acid,lemon,'#86b208'])
+  // A matte ledge at the foot of the screen, a dry tile apron and the original
+  // 2.4 x 1.8 m orange crew marking (-26.8,32). All inlays remain below 0.13 m.
+  const tile=(x,z,w,h,y,c)=>face([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],c)
+  for(let i=-4;i<4;i++)for(let j=0;j<3;j++){
+   const x=1.14*i,z=j*.857
+   tile(x,z,1.14,.857,.001,'#130f29')
+   tile(x+.007,z+.011,1.126,.835,.003,['#282643','#302e57','#494266','#333157'])
+   tile(x+.013,z+.821,1.113,.009,.004,'#7c759e')
+   tile(x+.035,z+.037,.041,.036,.005,'#9781a5')
+  }
+  tile(-4.56,.856,9.12,.056,.006,'#0e1527')
+  tile(-4.56,.865,9.12,.013,.007,'#8387ac')
+  for(const x of [-3.141,-1.12,0,1.063,2.686])paint(x,.009,.514,.666,.502,Math.abs(x)>2?'#3e661e':x===0?'#685e0a':'#8822ab',true)
+  tile(-2,1.2,1.8,2.4,.038,'#693235')
+  tile(-1.966,1.234,1.732,2.332,.04,'#ffc322')
+  tile(-1.942,1.258,1.684,2.284,.041,'#fb751d')
+  for(let i=0;i<8;i++){
+   const x=-1.906+i*.187
+   for(let j=0;j<3;j++){
+    const z=1.308+j*.748
+    face([[x,.043,z],[x+.052,.043,z],[x+.306,.043,z+.624],[x+.254,.043,z+.624]],['#b44518','#ff9733','#ffc263','#af3d11'])
+   }
+  }
   for(const [a,dd,sp] of [[.9,2.2,.5],[.55,1.95,-.3],[.5,1.7,.4],[.2,1.5,-.4],[.25,1.25,.3],[0,1.05,-.2]])
-   d.fl('ncprints',256,128,prints,a,dd,.012,.4,.22,sp+(d.ang===E?PI/2:0))
+   d.fl('ncprints',256,128,prints,a,dd,.012,.4,.22,sp+PI/2)
+
+  for(const [b,name,opts] of [[solid,'Hatchery',{}],[glass,'Gel shells',{transparent:true,opacity:.19,depthWrite:false}],[light,'Blacklight',{transparent:true,blending:T.AdditiveBlending,depthWrite:false}]]){
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(b.c,3))
+   geo.setIndex(b.i)
+   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,...opts})
+   mat.forceSinglePass=true
+   const mesh=new T.Mesh(geo,mat)
+   mesh.name='Mothgoo · '+name
+   mesh.position.copy(V(-28,F0,34))
+   mesh.rotation.y=E
+   G.add(mesh)
+  }
  }
 
  // =====================================================================================================================

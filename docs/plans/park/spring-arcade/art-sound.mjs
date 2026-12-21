@@ -749,75 +749,380 @@ export default function build(){
  // Station at (-16.2, 77.3), facing south: backdrop panel 1.39 m south of the north run L2/W (z 79.05), 1.28 m clear of the felt fins (x -18.41).
  // =====================================================================================================
  {
-  const f=frame(-16.2,Y1,77.3,-PI/2)
-  const H=.7,PLUM='#3a1550'
-  f.part('box',0,.35,0,1.2,.7,.8,PLUM)
-  f.part('box',0,.705,0,1.22,.03,.82,'#f4dfc0')
-  for(const [u,c] of [[-.45,PINK],[-.15,YEL],[.15,AQUA],[.45,VIO]])f.part('box',u,.6,.401,.22,.03,.006,c,0,0,true)
-  sign('Pixel Pod',...f.at(0,.4,.402),.9,.17,PLUM,f.ry,'#fff1c8')
-  // the #79 charging disc: a glowing teal ring and pink core set into the plinth top, right front
-  f.part('post',.42,.724,.24,.11,.012,.11,'#2a0f3d')
-  f.part('band',.42,.735,.24,.105,.105,.3,AQUA,0,PI/2,true)
-  f.part('seed',.42,.738,.24,.05,.016,.05,PINK,0,0,0,true)
-  // backdrop and the candy-tube wordmark, two rows inside a thin orbit with three candy points
-  f.part('box',0,1.85,-.34,1.8,2.3,.04,'#2a0f3d')
-  const LET={
-   T:[[[0,1],[1,1]],[[.5,1],[.5,0]]],A:[[[0,0],[.5,1],[1,0]],[[.2,.38],[.8,.38]]],
-   F:[[[1,1],[0,1],[0,0]],[[0,.55],[.75,.55]]],Y:[[[0,1],[.5,.5],[1,1]],[[.5,.5],[.5,0]]],
-   C:[[[1,.85],[.7,1],[.3,1],[0,.75],[0,.25],[.3,0],[.7,0],[1,.15]]],I:[[[.5,1],[.5,0]]],
-   R:[[[0,0],[0,1]],[[0,1],[.7,1],[1,.78],[.7,.52],[0,.52]],[[.45,.52],[1,0]]],
-   U:[[[0,1],[0,.25],[.3,0],[.7,0],[1,.25],[1,1]]]}
-  const SMOOTH={C:[0],R:[1],U:[0]}
-  const CAND=[PINK,YEL,AQUA,VIO,'#b8ff4a']
-  const word=(str,u0,h0,cw,chh,v)=>{
-   [...str].forEach((ch,i)=>{
-    const col=CAND[i%5],ux=u0+i*(cw+.06)
-    LET[ch].forEach((pts,si)=>{
-     const sm=(SMOOTH[ch]||[]).includes(si)
-     const P=pts.map(([x,y])=>f.at(ux+x*cw,h0+y*chh,v))
-     tube(P,.026,col,true,sm)
-     for(const p of (sm?[P[0],P[P.length-1]]:P))put('seed',...p,.03,.03,.03,col,0,0,0,true)
-    })
-   })
+  const f=frame(-16.2,Y1,77.3,-PI/2),ink='#240f31',cream='#ffefc2'
+  const beats=['#ff318e','#ffc711','#17efff','#ca59ff']
+  const vertex=(x,h,v,c,k=1,a=1)=>pt(f.at(x,h,v),c,k,a)
+  const line=(p,r,c=gold)=>wire(p.map(b=>f.at(...b)),r,c)
+  const row=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+  const tile=(x,y,v,w,h,c,top=c)=>{
+   const p=(i,j)=>vertex(x+i*w*.5,y+j*h*.5,v,j>0?top:c)
+   face(p(-1,-1),p(1,-1),p(1,1),p(-1,1))
   }
-  word('TAFFY',-.545,2.55,.17,.25,-.3)
-  word('CIRCUIT',-.775,2.15,.17,.25,-.3)
-  f.part('seed',-.8,2.85,-.31,.03,.03,.03,PINK,0,0,true)
-  f.part('seed',.82,2.9,-.31,.03,.03,.03,AQUA,0,0,true)
-  f.part('seed',.1,1.95,-.31,.03,.03,.03,'#b8ff4a',0,0,true)
-  put('band',...f.at(0,2.45,-.31),.86,.52,.02,VIO,0,f.ry,0,true)
-  // shell
-  f.part('seed',-.24,H+.03,0,.055,.04,.055,'#ffb0d8')
-  f.part('seed',.24,H+.03,0,.055,.04,.055,'#ffb0d8')
-  f.part('box',0,H+.31,0,.72,.5,.28,'#ff8a66')
-  f.part('half',0,H+.56,0,.72,.26,.28,'#ff9a78')
-  f.part('box',0,H+.31,.141,.66,.46,.012,'#ff9378')
-  f.part('box',-.365,H+.34,.02,.016,.26,.1,AQUA,0,0,true)
-  f.part('box',0,H+.17,.152,.62,.15,.02,'#ff9a3c')
-  f.part('box',-.14,H+.17,.168,.12,.04,.02,'#9ee832')
-  f.part('box',-.14,H+.17,.168,.04,.12,.02,'#9ee832')
-  put('post',...f.at(.2,H+.17,.17),.062,.05,.062,'#2a5bff',qy(f.ry).multiply(qx(PI/2)))
-  f.part('seed',-.29,H+.33,.15,.02,.02,.02,'#2a5bff')
-  const sx=.06,sy=H+.55
-  put('post',...f.at(sx,sy,.15),.22,.04,.22,'#0b0b12',qy(f.ry).multiply(qx(PI/2)))
-  for(const [r,c] of [[.245,'#c9a2ff'],[.236,'#8fffe0'],[.227,'#ffb0e0']])f.part('band',sx,sy,.172,r,r,.03,c,0,0,true)
-  for(const [i,c] of [[0,'#ff3fc8'],[1,YEL],[2,AQUA]])f.part('box',sx-.09+i*.06,sy,.18,.042,.042,.012,c,0,0,true)
-  for(const [u,h,w,hh] of [[0,.025,.05,.008],[0,-.025,.05,.008],[-.025,0,.008,.05],[.025,0,.008,.05]])f.part('box',sx+.09+u*.85,sy+h*.85,.18,w*.85,hh*.85,.012,'#8a4dff',0,0,true)
-  // clear loop with beads
-  for(const u of [-.2,.2])f.part('post',u,H+.77,0,.036,.05,.036,'#241528')
-  const LP=[[-.2,H+.78],[-.3,H+.98],[-.18,H+1.2],[.08,H+1.27],[.3,H+1.15],[.44,H+1.0]]
-  tube(LP.map(([u,h])=>f.at(u,h,0)),.022,'#b8f2ff',false,true)
-  const cv=new T.CatmullRomCurve3(LP.map(([u,h])=>new T.Vector3(u,h,0)))
-  for(const [t,c] of [[.5,'#ff4fb0'],[.65,YEL],[.8,AQUA]]){const p=cv.getPoint(t);f.part('seed',p.x,p.y,0,.075,.075,.075,c)}
-  f.part('seed',.55,H+.94,0,.075,.075,.075,'#8a3dff')
-  f.part('box',.5,H+1.1,0,.012,.07,.012,YEL,0,.0,true)
-  f.part('box',.58,H+1.08,0,.012,.07,.012,YEL,-.5,0,true)
-  // Echo Mix snap socket on the pod's east side, with a mini shell docked
-  const fe=frame(-16.2,Y1,77.3,0)
-  fe.part('post',0,H+.3,.37,.1,.03,.1,'#8a8aa8',0,PI/2)
-  fe.part('band',0,H+.3,.39,.1,.1,.3,COB,0,0,true)
-  const ds=fe.plane(0,H+.3,.4,0)
-  spiralShell(ds,0,0,.01,.5)
+  // Stacked contours in the panel plane. Sloping shoulders catch a peach
+  // bounce from below and a cooler, very narrow highlight on top.
+  function relief(x,y,path,layers){
+   let last
+   for(const [s,v,c] of layers){
+    const ring=path.map(([u,h])=>vertex(x+s*u,y+s*h,v,c,.84+.18*sin(Math.atan2(h,u)-.42)))
+    if(last)join(last,ring)
+    else for(let i=1;i<ring.length-1;i++)face(ring[0],ring[i],ring[i+1])
+    last=ring
+   }
+   for(let i=1;i<last.length-1;i++)face(last[0],last[i],last[i+1])
+  }
+  const cut=(w,h,r)=>[[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r],[w-r,h],[-w+r,h],[-w,h-r],[-w,-h+r]]
+  function dial(x,y,n,sections){
+   let last
+   for(const [r,v,c,teeth=0] of sections){
+    const ring=row(n,(a,j)=>{
+     const d=r+(j%2)*teeth
+     return vertex(x+d*cos(a),y+d*sin(a),v,Array.isArray(c)?c[j%c.length]:c,.79+.2*sin(a-.57)+.13*cos(4*a))
+    })
+    if(last)join(last,ring)
+    last=ring
+   }
+   for(let i=1;i<n-1;i++)face(last[0],last[i],last[i+1])
+  }
+  function glow(x,y,v,w,h,c,k){
+   const edge=row(12,a=>vertex(x+w*cos(a),y+h*sin(a),v,c,1,0))
+   for(let i=0;i<12;i++)face(vertex(x,y,v,c,1,k),edge[i],edge[(i+1)%12])
+  }
+  // The pedestal stays 1.22 × .82. Side stages hang off the existing
+  // signboard, so no new furniture projects into the west approach.
+  f.part('box',0,.35,0,1.2,.7,.8,'#411539')
+  f.part('box',0,.695,0,1.22,.05,.82,'#ffc786',0,0,true)
+  tile(0,.38,.401,1.2,.57,'#230e2e','#561747')
+  tile(0,.695,.411,1.22,.05,'#e38057',cream)
+  for(const s of [-1,1])f.part('box',s*.585,.392,.402,.009,.54,.01,'#a85168')
+  relief(0,.39,cut(.48,.111,.025),[[1,.405,'#260a20'],[1,.418,'#a5596a'],[.972,.43,'#57193d']])
+  sign('Pixel Pod',...f.at(0,.39,.432),.86,.16,'#52193e',f.ry,cream)
+  beats.forEach((c,i)=>{
+   const x=-.45+i*.3
+   tile(x,.594,.403,.247,.06,ink)
+   tile(x,.594,.405,.218,.036,c)
+   tile(x,.607,.406,.207,.005,'#fff1d8')
+   glow(x,.594,.407,.187,.079,c,.56)
+  })
+  const onStand=(u,v,n,profile)=>turned(-16.2+u,6.72,77.3-v,n,profile)
+  pool(-16.2,6.722,77.3,.59,.36,'#671d43',.91)
+  for(const x of [-.24,.24])for(const z of [-.09,.09]){
+   pool(...f.at(x,.723,z),.13,.081,'#411036',.95,8)
+   onStand(x,z,8,[[.059,0,'#953058'],[.064,.014,'#ff9eb8'],[.06,.035,'#ffccbf'],[.047,.049,'#b43051']])
+  }
+  onStand(.42,.265,16,[[.117,0,ink],[.117,.015,'#126080'],[.105,.023,'#72ffff'],[.093,.023,'#0ddce5'],[.084,.011,ink],[.056,.011,ink],[.047,.025,'#c7206e'],[.027,.037,'#ff409e'],[0,.039,'#ff9fbd']])
+  pool(...f.at(.42,.722,.265),.175,.14,'#23fcff',.68)
+  // Mulberry felt panel. The enamel drawing follows the master in its
+  // own 1536 × 1024 art coordinates, with raised terminal studs and planets.
+  relief(0,1.85,cut(.9,1.15,.029),[[.995,-.36,'#501e4b'],[1,-.347,'#aa446a'],[1,-.325,'#763050'],[.99,-.317,'#350e32']])
+  const logo=(x,y)=>[(x-768)*.00115,2.512-(y-466)*.00110]
+  const letters=[
+   ['#ff377c','M285 299H486 M351 299Q393 299 393 350V453',290,300,YEL],
+   ['#ff8c00','M502 454L577 318Q599 276 623 318L687 454 M545 399H658',596,397,'#00a2ff'],
+   ['#009fff','M744 454V350Q744 294 795 294H858 M749 372H852',774,364,YEL],
+   ['#ff5798','M927 454V351Q927 294 978 294H1041 M931 382H1070',960,375,'#00dea7'],
+   ['#a9e900','M1114 295L1197 386L1280 295M1197 381V454',1197,382,PINK],
+   ['#bf81ff','M361 543C117 499 135 751 376 687',220,669,YEL],
+   ['#00dfa4','M449 544V695',449,544,PINK],
+   ['#ffbd00','M527 698V584Q527 543 567 543H607C676 543 664 614 609 614H560L661 698',565,614,'#00acff'],
+   ['#ff5d97','M847 546C684 500 682 737 857 693',764,609,'#00dea7'],
+   ['#17baff','M928 547V637C928 728 1062 724 1062 637V547',1061,595,YEL],
+   ['#aa6cff','M1151 544V696',1151,544,PINK],
+   ['#ff8412','M1234 544H1365M1292 548V698',1292,575,'#00abff']
+  ]
+  plate(...f.at(0,2.512,-.303),1.7664,1.1264,0,'taffy enamel',(a,w,h)=>{
+   a.scale(w/1536,h/1024);a.translate(0,46)
+   a.lineCap='round';a.lineJoin='round'
+   const stroke=(path,c,width,dy=0)=>{
+    a.save();a.translate(0,dy);a.lineWidth=width;a.strokeStyle=c
+    a.stroke(new Path2D(path));a.restore()
+   }
+   const rainbow=a.createLinearGradient(120,400,1400,400)
+   ;['#ff61ad','#a482ff','#ff689d','#ffe747','#60ffbf','#25afff','#ffeb24'].forEach((c,i)=>rainbow.addColorStop(i/6,c))
+   const orbit='M215 659C-442 441 1561 -132 1351 342C1186 661 257 957 248 728 M1157 161C1730 131 1278 534 1112 545'
+   a.shadowBlur=13;a.shadowColor='#fd648e'
+   stroke(orbit,rainbow,29);a.shadowBlur=0;stroke(orbit,'#fff9df',5,-6)
+   for(const [d,k] of [[115,-.1],[102,1],[82,2],[65,3],[39,4],[10,5]]){
+    for(const [c,path] of letters){
+     stroke(path,k<0?'#791c48':k===1?'#fff4d9':k===2?'#922247':k===3?c:k===4?'#ffffff3d':'#fff5edc0',d,k<0?9:k===4?-8:k===5?-21:0)
+    }
+   }
+   stroke('M285 299H344Q395 299 395 344V414M596 397Q700 397 722 470M449 544V658M565 614L664 653M764 609H888Q942 609 963 663M1151 544V658M1292 575V682','#fff8d9',14)
+   for(const [c,d] of [['#fffbe2',22],[YEL,10]])stroke('M1197 382Q1196 442 1141 454Q1061 468 1061 595',c,d)
+  })
+  for(const [,,x,y,c] of letters)dial(...logo(x,y),8,[[.038,-.305,'#a64c51'],[.035,-.29,'#fffaec'],[.026,-.286,cream],[.021,-.276,c],[.014,-.268,c]])
+  for(const [x,y,r,c] of [[206,428,.05,PINK],[413,808,.055,'#a8fd0a'],[1173,167,.078,AQUA]]){
+   const [u,h]=logo(x,y)
+   dial(u,h,12,[[r,-.305,'#ff8a8d'],[r*.92,-.282,'#ffeca9'],[r*.82,-.254,c],[r*.52,-.237,c],[r*.33,-.23,'#f2ffff']])
+   glow(u,h,-.281,r*2.1,r*2.1,c,.48)
+  }
+  for(let i=0;i<4;i++){
+   const [x,y]=logo(1292,129),a=i*PI/2
+   const star=(d,b,c)=>vertex(x+d*cos(b),y+d*sin(b),-.275,c)
+   face(star(0,0,cream),star(.015,a-.79,cream),star(.064,a,PINK),star(.015,a+.79,cream))
+  }
+  // Two halves of the injection-moulded arch. The uninterrupted seam
+  // continues around the rear sound grille.
+  const arch=[[-.292,-.38],[.292,-.38],[.344,-.36],[.375,-.303]]
+  for(let i=0;i<=12;i++)arch.push([.325*cos(i*PI/12),.112+.273*sin(i*PI/12)])
+  arch.push([-.375,-.303],[-.344,-.36])
+  relief(0,1.14,arch,[[.9,-.164,'#fd704c'],[.98,-.151,'#ff9962'],[1,-.12,'#fa4c36'],[1,-.032,'#ff995e'],[.975,-.024,'#9f203a'],[.975,-.016,'#7d1f43'],[1,-.01,'#ffbd84'],[1,.11,'#ff612f'],[.982,.139,'#ff9c4e'],[.938,.152,'#fff1bc'],[.922,.153,'#ff7449'],[.89,.161,'#ff976b']])
+  for(let i=-4;i<=4;i++){
+   const l=.15+.18*cos(i*.42)
+   tile(0,1.22+i*.042,-.166,l,.022,'#751b3b','#381333')
+   tile(0,1.225+i*.042,-.168,l*.88,.005,beats[(i+4)%4])
+  }
+  for(const s of [-1,1]){
+   // Recessed east cartridge mount and west light pipe follow the taper.
+   const q=qz(s*.104).multiply(qy(s*PI/2))
+   for(const [v,w,h,d,c] of [[.356,.067,.147,.022,'#a8164f'],[.364,.055,.134,.022,VIO],[.376,.048,.12,.017,'#0467ba'],[.381,.035,.11,.02,AQUA],[.396,.016,.082,.007,'#cefffb']]){
+    put('round',...f.at(s*v,1.061,.038),w,h,d,c,q,0,0,true)
+   }
+  }
+  // Clipped Echo Mix shell sits on the right, with the coil turned
+  // partly toward the player so the whorl is also visible head-on.
+  const echo=frame(-15.82,7.074,77.26,-.76)
+  echo.part('post',0,0,.006,.109,.074,.109,'#613765',0,PI/2)
+  echo.part('post',0,0,.046,.102,.031,.102,'#ffddba',0,PI/2,true)
+  echo.part('post',0,0,.064,.09,.01,.09,'#145bc8',0,PI/2,true)
+  wire(row(21,(_,j)=>{
+   const a=j*.55,r=.086-.0039*j
+   return echo.at(r*cos(a),r*sin(a),.078)
+  }),.012,['#ff8e69','#ffbe86','#fffbed','#ffffef','#eca371'])
+  echo.part('round',0,0,.077,.028,.028,.016,'#ff9937',0,0,true)
+  // Recessed controls, travel shadow under the plus, milled tempo wheel.
+  relief(0,.906,cut(.299,.113,.036),[[1.04,.162,'#941539'],[1.02,.17,'#ffd288'],[1,.174,'#a83216'],[.96,.183,'#ff7413']])
+  const cross=[[-1,-.26],[-.91,-.38],[-.38,-.38],[-.38,-.91],[-.26,-1],[.26,-1],[.38,-.91],[.38,-.38],[.91,-.38],[1,-.26],[1,.26],[.91,.38],[.38,.38],[.38,.91],[.26,1],[-.26,1],[-.38,.91],[-.38,.38],[-.91,.38],[-1,.26]]
+  let pad
+  for(const [r,v,c] of [[.097,.184,ink],[.089,.191,'#333715'],[.085,.21,'#729402'],[.082,.231,'#edff66'],[.074,.235,'#bcf500']]){
+   const band=cross.map(([x,y])=>vertex(-.121+x*r,.906+y*r,v,c,.88+.2*y))
+   if(pad)join(pad,band)
+   pad=band
+  }
+  for(let i=0;i<pad.length;i++)face(pad[i],pad[(i+1)%pad.length],vertex(-.121,.906,.235,'#e1fd0f'))
+  for(const u of [-.252,.016])dial(u,.906,8,[[.015,.184,'#ac3820'],[.01,.194,'#ffce68']])
+  dial(.154,.906,24,[[.1,.184,'#e74226'],[.094,.197,'#ffd870'],[.088,.198,ink],[.079,.2,'#11295f',.006],[.079,.242,['#114ed2','#073b80'],.006],[.074,.254,'#77cbff'],[.068,.259,'#007bff']])
+  dial(.163,.958,8,[[.009,.26,'#fffef1']])
+  for(let i=0;i<9;i++){
+   const a=.18+i*.349
+   f.part('box',.154+.102*cos(a),.906+.102*sin(a),.194,.006,i%2?.009:.015,.004,cream,a-PI/2,0,true)
+  }
+  dial(-.259,1.066,10,[[.025,.162,'#a62247'],[.021,.172,'#ffe4a0'],[.018,.181,'#034cc4'],[.01,.185,'#008cff']])
+  tile(-.264,1.073,.186,.007,.006,'#ecffff')
+  // Sliced opalescent ring. Glints and a cell lattice over ink glass,
+  // three lit 4 × 3 blocks and one empty violet outline.
+  const sx=.022,sy=1.265
+  const opal=['#ff69c2','#e480ff','#a193ff','#64dfff','#fff7bd','#ffae61','#ff87c8']
+  dial(sx,sy,32,[[.257,.162,'#aa3044'],[.252,.176,'#ffa768'],[.246,.193,opal],[.234,.206,'#fff5ce'],[.229,.207,opal.slice().reverse()],[.222,.207,'#5b204b'],[.213,.199,'#120817']])
+  for(let i=-11;i<=11;i++){
+   const d=.018*i,w=2*Math.sqrt(.044-d*d)
+   tile(sx+d,sy,.2,.003,w,'#312431')
+   tile(sx,sy+d,.2,w,.003,'#312431')
+  }
+  for(let i=0;i<4;i++){
+   const x=sx-.144+.096*i,c=beats[i]
+   glow(x,sy,.205,.084,.08,c,.42)
+   for(let a=0;a<4;a++)for(let b=0;b<(i===3?5:3);b++){
+    if(i<3)tile(x+(a-1.5)*.018,sy+(b-1)*.022,.204,.015,.019,c,[PINK,'#fff964','#93ffff'][i])
+    else if(a===0||a===3||b===0||b===4)tile(x+(a-1.5)*.022,sy+(b-2)*.0165,.204,.009,.009,c,'#f2beff')
+   }
+  }
+  for(let i=0;i<5;i++){
+   const p=(a,r,alpha)=>vertex(sx+r*cos(a),sy+r*sin(a),.206,'#dbf9ff',1,alpha)
+   const a=1.83+i*.138
+   face(p(a,.184,i*.12),p(a,.202,.3),p(a+.138,.202,.13),p(a+.138,.184,.21))
+  }
+  // The sound beads have an axial tunnel, with both lips and inner
+  // walls present. The unthreaded fourth turns its bore to the shopper.
+  const track=new T.CatmullRomCurve3([[-.193,1.465],[-.251,1.648],[-.156,1.805],[.051,1.902],[.255,1.896],[.433,1.818]].map(([x,y])=>new T.Vector3(x,y,0)))
+  line(track.getPoints(15).map(p=>p.toArray()),.022,['#c6fafd','#fff9dc','#ffabfd','#896ade','#56adf0','#ffe89f','#fec2ed'])
+  for(const s of [-1,1])turned(...f.at(.193*s,1.465,0),10,[[.044,-.063,'#cc2841'],[.045,.018,'#ff8681'],[.04,.026,'#ffdae7'],[.024,.026,'#ffbda4'],[.023,.019,ink],[0,.019,ink]])
+  function bead(i,x,y,z,theta,phi){
+   const d=new T.Vector3(cos(theta)*cos(phi),sin(theta),-sin(phi)*cos(theta))
+   const up=new T.Vector3(-cos(phi)*sin(theta),cos(theta),sin(phi)*sin(theta))
+   const nose=new T.Vector3(sin(phi),0,cos(phi)),center=new T.Vector3(x,y,z)
+   const c=beats[i],light=['#ff9dce','#ffef77','#88ffff','#eea4ff'][i]
+   let last
+   for(const [u,r,col] of [[-.068,.026,ink],[-.073,.028,light],[-.072,.04,c],[-.039,.066,c],[0,.078,light],[.04,.064,c],[.072,.038,c],[.073,.026,light],[.068,.026,ink],[-.068,.026,ink]]){
+    const ring=row(10,a=>{
+     const p=center.clone().addScaledVector(d,u).addScaledVector(nose,r*cos(a)).addScaledVector(up,r*sin(a))
+     return vertex(...p.toArray(),col,.7+.28*sin(a)+.22*cos(3*a+.4))
+    })
+    if(last)join(last,ring)
+    last=ring
+   }
+   f.part('stone',x-.016,y+.046,z+.055,.021,.011,.008,'#fffaf5',.18,0,true)
+  }
+  for(const [i,t] of [.46,.63,.8].entries()){
+   const p=track.getPointAt(t),d=track.getTangentAt(t)
+   bead(i,p.x,p.y,0,Math.atan2(d.y,d.x),0)
+  }
+  bead(3,.53,1.796,.015,.08,.715)
+  for(const s of [-1,1])f.part('box',.553+s*.039,1.919,.01,.018,.076,.012,'#ffed55',-.38-s*.26,0,true)
+  // Recessed score on the left and return side of the signboard.
+  // Each trace sits in a dark bed. The unplayed voice is a dotted rest.
+  for(let i=0;i<4;i++){
+   const h=1.861-i*.151,c=beats[i]
+   const score=i===0?[[0,0],[.18,0],[.18,1],[.37,1],[.37,0],[.58,0],[.58,1],[.79,1],[.79,0],[1,0]]
+    :i===1?[[0,0],[.25,1],[.25,0],[.5,1],[.5,0],[.75,1],[.75,0],[1,1]]
+    :Array.from({length:17},(_,j)=>[j/16,.5-.5*cos(j*PI/4)])
+   for(const v of [-.308,-.38]){
+    const x=v>-.35?-.645:0,w=v>-.35?.343:1.05
+    tile(x,h,v,w+.047,.128,'#240c26','#361338')
+    for(const s of [-1,1])f.part('stone',x+s*(w*.5+.008),h,v+.003,.014,.014,.014,'#ffc883')
+    if(i===3){
+     for(let k=-3;k<=3;k++)f.part('stone',x+k*w*.132,h,v,.011,.011,.011,c,0,0,true)
+    }else line(score.map(([a,b])=>[x+w*(a-.5),h+.068*(b-.5),v]),.008,[c,c,'#fff6de',c,c])
+    glow(x,h,v+.002,w*.68,.079,c,.31)
+   }
+  }
+  // Four pop-up bandmates in two short bellows trays. Keep each winding
+  // key inboard of the panel edge and the front corner charger clear.
+  const jewel=(x,y,v,w,h,d,c,a=0)=>f.part('stone',x,y,v,w,h,d,c,a,0,true)
+  for(const s of [-1,1]){
+   f.part('box',s*.654,.877,-.177,.482,.091,.278,'#5e2249')
+   f.part('box',s*.654,.925,-.177,.485,.015,.278,'#e98760',0,0,true)
+   f.part('box',s*.654,.935,-.171,.451,.011,.239,'#280d33')
+   for(const u of [.47,.81])f.part('box',s*u,.802,-.23,.048,.246,.041,'#843650',0,-.78)
+  }
+  const eye=(x,y,z,shut)=>{
+   if(shut)line([[x-.014,y+.005,z],[x,y-.004,z],[x+.013,y+.004,z]],.004,[ink,ink,ink])
+   else {tile(x,y,z,.022,.029,'#42133a','#1c0d28');tile(x+.004,y+.006,z+.001,.006,.009,cream)}
+  }
+  for(const [i,x] of [-.772,-.538,.537,.769].entries()){
+   const y=[1.13,1.161,1.179,1.052][i],v=-.162,c=beats[i]
+   const lift=[.071,.122,.078,.042][i]
+   pool(...f.at(x,.943,v),.112,.11,c,.94,8)
+   onStand(x,v,6,[[.084,.221,'#ff783d'],[.082,.231,cream],[.051,.236,'#fa4b60'],[.089,.231+lift*.24,c],[.054,.231+lift*.47,'#b63445'],[.086,.231+lift*.74,c],[.051,.231+lift*.91,'#8d374b'],[.09,.231+lift,'#ffce6d'],[0,.231+lift,ink]])
+   if(i===0||i===3){
+    const s=i===0?-1:1
+    line([[x+s*.066,y,v],[x+s*.096,y,v]],.008)
+    for(const b of [-1,1])line(row(7,t=>[x+s*(.098+.016*cos(t)),y+b*.016+.016*sin(t),v]).concat([[x+s*.114,y+b*.016,v]]),.005)
+   }
+   if(i===0){
+    for(const s of [-1,1]){
+     line([[x+.026*s,y-.044,v],[x+.047*s,y-.083+s*.012,v+.02]],.009)
+     jewel(x+.045*s,y-.085+s*.016,v+.033,.042,.031,.054,s<0?PINK:'#ff7a44',.3)
+    }
+    relief(x,y,cut(.078,.063,.012),[[.88,-.224,'#8a1544'],[1,-.205,'#ff639d'],[1,-.112,'#ff1877'],[.91,-.101,'#ffa2bc'],[.87,-.099,c]])
+    jewel(x,y+.066,v,.012,.017,.012,YEL)
+    tile(x,y-.024,-.094,.026,.012,ink)
+    tile(x+.005,y-.021,-.093,.009,.007,cream)
+   }else if(i===1){
+    turned(...f.at(x,y,v),7,[[.047,-.089,'#b65d34'],[.059,-.081,'#ffcf57'],[.008,-.031,'#e58b16'],[.08,.052,'#ffe049'],[.073,.059,cream],[0,.059,'#b14c27']])
+    for(const s of [-1,1]){
+     const u=x+s*.089,h=y+.024+s*.042
+     line([[x+s*.024,y,v],[u,y-.036,v],[u,h,v+.034]],.006)
+     f.part('post',u,h,v+.034,.051,.012,.051,'#ffbd1c',s*.7,.83,true)
+     jewel(u,h,v+.06,.022,.022,.02,cream)
+    }
+   }else if(i===2){
+    line(row(19,(_,j)=>[x+.043*cos(j),1.031+j*.005,v+.031*sin(j)]),.009,silver)
+    const zig=[[-.084,.043],[-.045,-.006],[0,.046],[.045,-.006],[.084,.043]]
+    const band=(h,z,col)=>zig.map(([u,b])=>vertex(x+u,y+b+h,z,col))
+    const bottom=band(-.064,-.113,'#0585a5'),top=band(0,-.113,'#6effea')
+    join(bottom,top,false);join(top,band(0,-.204,'#13dccd'),false)
+    join(bottom,band(-.064,-.204,'#145379'),false)
+    join(band(-.064,-.204,'#137d8e'),band(0,-.204,c),false)
+    for(const s of [-1,1])f.part('box',x+.026*s,y+.086,v,.011,.038,.011,YEL,-s*.35,0,true)
+   }else{
+    const ring=(w,h,z,c)=>cut(w,h,.011).map(([a,b])=>vertex(x+a,y+b,z,c))
+    const o=ring(.084,.057,-.097,'#d988ff'),hole=ring(.059,.027,-.097,'#a541f4')
+    join(o,hole);join(o,ring(.084,.057,-.223,'#6639b8'));join(hole,ring(.059,.027,-.223,'#4c1482'))
+    join(ring(.084,.057,-.223,VIO),ring(.059,.027,-.223,'#943ddb'))
+   }
+   for(const s of [-1,1])eye(x+s*.034,y+[.007,.024,-.029,-.04][i],[-.095,-.089,-.109,-.092][i],i>=2)
+  }
+  // A visitor balanced on the same countertop. The arm bends round the
+  // shell to one end of the cross without hiding the dial or matrix.
+  const mint='#87ddb2',boot='#907eee'
+  const pebble=(x,y,z,w,h,d,c,a=0)=>f.part('round',x,y,z,w,h,d,c,a)
+  for(const s of [-1,1]){
+   const u=-.528+s*.025,v=.306+s*.049
+   pool(...f.at(u,.723,v),.089,.059,'#481533',.84,8)
+   pebble(u,.755,v,.06,.036,.044,boot)
+   line([[u,.764,v],[u+.014,.821,v],[u+.058,.839,v]],.022,['#533484','#8264c5','#d7acff','#9979fa'])
+   for(let j=0;j<2;j++)onStand(u+.007,v,6,[[.027,.063+j*.018,'#60389d'],[.031,.071+j*.018,'#eda9ff']])
+  }
+  pebble(-.448,.872,.31,.086,.109,.073,'#ff644c',-.57)
+  pebble(-.418,.934,.316,.089,.036,.079,'#ff9246',-.45)
+  pebble(-.391,1.014,.304,.111,.106,.088,mint,-.22)
+  for(let i=0;i<3;i++){
+   const q=i-1
+   const a=vertex(-.356,1.073,.335,'#c1a1ff'),b=vertex(-.481,1.015+.035*q,.351,'#50288f')
+   const tip=vertex(-.629+.036*q,1.11+.094*q,.325,'#de80ff')
+   const ridge=vertex(-.515,1.116+.067*q,.373,'#774bee'),cap=vertex(-.483,1.136+.055*q,.277,'#8d9fff')
+   face(a,b,ridge);face(b,tip,ridge);face(a,cap,ridge);face(ridge,cap,tip)
+   face(a,cap,b);face(b,cap,tip)
+  }
+  pebble(-.323,1.032,.364,.04,.057,.022,'#5b233c',.14)
+  pebble(-.321,1.032,.371,.036,.051,.02,'#ffb731',.14)
+  jewel(-.306,1.034,.385,.019,.039,.014,'#3d112b')
+  jewel(-.31,1.052,.399,.008,.011,.006,'#fffff2')
+  line([[-.331,.98,.353],[-.313,.973,.348],[-.301,.982,.344]],.003,[ink,ink,ink])
+  for(const s of [-1,1]){
+   const v=.314+s*.052
+   pebble(-.419,.888,v,.042,.045,.037,'#f99237')
+   line([[-.407,.894,v],[-.355,.84,v],s>0?[-.238,.9,.291]:[-.336,.749,.255]],.026,['#64b49c','#c1ffbd','#92f9ad','#66b691','#428578'])
+  }
+  pebble(-.327,.749,.257,.053,.023,.037,mint)
+  pebble(-.227,.901,.276,.043,.029,.029,mint)
+  for(let j=-1;j<=1;j++)pebble(-.193,.903+j*.016,.25+Math.abs(j)*.012,.033,.012,.014,mint,.19*j)
+  // Spare loop pegs above the Crown Chimes hooks, then a small tryout
+  // shelf under the existing pack faces. Keep everything within L2/W.
+  for(let j=0;j<3;j++){
+   const x=-2.015+.353*j
+   f.part('box',x,1.914,-2.115,.024,.024,.395,'#ba7130')
+   line(row(15,a=>[x+.152*cos(a),1.759+.16*sin(a),-1.961]).concat([[x+.152,1.759,-1.961]]),.012,silver)
+   jewel(x,1.915,-1.92,.037,.036,.038,YEL)
+   for(let i=-1;i<=1;i++)jewel(x+.152*sin(i*.62),1.759-.16*cos(i*.62),-1.961,.052,.054,.055,beats[(j+i+1)%4])
+   f.part('box',x,1.976,-1.873,.207,.021,.095,cream,0,0,true)
+  }
+  const shelf=(u,h,w)=>{
+   f.part('box',u,h-.038,-2.03,w,.076,.55,'#733550')
+   tile(u,h-.015,-1.753,w,.023,'#c26550','#ffca76')
+  }
+  shelf(1.953,.462,1.245)
+  // Pocket recorder sample cartons, then two spiral refill cards.
+  for(let i=0;i<5;i++){
+   const x=1.481+i*.236
+   f.part('box',x,.683,-1.914,.206,.44,.142,i<3?'#622354':'#31204a')
+   tile(x,.829,-1.84,.187,.089,'#ba3d78','#662952')
+   tile(x,.808,-1.835,.105,.012,cream)
+   if(i<3){
+    tile(x,.605,-1.838,.14,.133,'#ef4915','#ff9b67')
+    dial(x,.671,8,[[.071,-1.838,'#ffac6a'],[.052,-1.83,VIO],[.047,-1.825,ink]])
+    for(let j=0;j<4;j++)tile(x+(j-1.5)*.019,.67,-1.824,.014,.012,beats[j])
+    for(const s of [-1,1])jewel(x+s*.04,.568,-1.83,.017,.017,.01,s<0?LIME:COB)
+    for(let j=-1;j<2;j++)jewel(x+j*.041,.761-.011*j*j,-1.826,.019,.021,.02,beats[j+1])
+   }else{
+    dial(x,.655,10,[[.088,-1.844,'#e2a761'],[.078,-1.814,'#7b5ef9'],[.068,-1.801,'#12409a']])
+    line(row(14,(_,k)=>[x+(.068-k*.004)*cos(.84*k),.655+(.068-k*.004)*sin(.84*k),-1.791]),.008,silver)
+   }
+  }
+  // A triangular string synth and pair of faceted hand drums in the
+  // open pegboard recesses beside the last reserved pitch.
+  shelf(3.656,.703,1.697)
+  const keys=[[2.951,.831,-1.945],[3.217,1.465,-1.945],[3.562,1.012,-1.945],[2.951,.831,-1.945]]
+  line(keys,.023)
+  for(let j=0;j<3;j++)jewel(...keys[j],.042,.042,.04,beats[j])
+  for(let i=1;i<9;i++){
+   const t=i/9,u=2.951+.611*t,top=t<.435?.831+1.455*t:1.465-.803*(t-.435)
+   line([[u,.831+.181*t,-1.945],[u,top,-1.945]],.006,[cream,YEL,'#ffe0a8'])
+  }
+  f.part('post',3.137,.79,-1.945,.021,.177,.021,'#d5732c')
+  jewel(3.523,1.008,-1.914,.094,.087,.09,VIO)
+  line(row(13,a=>[3.523+.13*cos(a),1.008+.031*cos(a)+.045*sin(a),-1.914+.105*sin(a)]),.009)
+  for(const s of [-1,1]){
+   const x=4.103+s*.176
+   turned(...f.at(x,.703,-2.057),9,[[.113,0,'#551237'],[.127,.046,'#ff964c'],[.148,.189,'#b042f2',.015],[.151,.317+s*.028,'#542079'],[.165,.339+s*.028,'#ffa043'],[.151,.36+s*.028,cream],[.132,.364+s*.028,'#afd620'],[0,.364+s*.028,'#428f44']])
+   line([[x-.108,.734,-1.827],[x+.081,.736,-1.827]],.013)
+   jewel(x+.093,.745,-1.827,.039,.039,.039,LIME)
+  }
+  for(const x of [1.609,2.251,3.261,4.111]){
+   f.part('box',x,1.977,-1.911,.382,.034,.2,'#713758')
+   f.part('box',x,1.954,-1.911,.272,.013,.136,'#ffe3a3',0,0,true)
+   glow(x,1.799,-2.2,.394,.417,'#ff972a',.47)
+  }
  }
 
  // =====================================================================================================

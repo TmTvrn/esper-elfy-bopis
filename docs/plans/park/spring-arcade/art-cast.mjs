@@ -12,6 +12,7 @@
 //  UNDERSTONE (level 0)            Deep Glow cradle against the south wall pocket, x 2.1..5.4, z 57.5..59.0: Shardling, Dame Clast, Vug.
 //  AGATE LAGOON (level 0)          Sniffle's walnut cabinet at the west end of the aisle, x -35.3..-34.5, z 47.5..49.0.
 import {placeCast} from './park-cast.mjs'
+import cabinetLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cabinet-13.webp?url&inline'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
@@ -138,12 +139,457 @@ function sniffle(f){
  for(const [z,y,c] of [[-.05,.58,'#ffd0f0'],[.0,.72,'#d0fff0'],[.05,.84,'#fff2c0']]) {S(-.1,y,z,.022,'#eaffff',true);S(-.1,y,z,.012,c,true)}
 }
 
-// The little oxblood trinket cupboard with a pair of yellow almond eyes peeking out (Cabinet 13 wordmark motif).
-function cupboard(f){
- const {B,R,S,K}=f
- B(0,.2,0,.24,.4,.2,'#7a1c22'); B(-.11,.2,0,.02,.34,.17,'#4a0e14'); K('tri',0,.4,0,.26,.08,.22,'#7a1c22')
- for(const z of [-1,1]){R(-.115,.26,z*.045,.012,.014,.028,'#ffe040',true);R(-.125,.26,z*.045,.004,.02,.006,INK)}
- S(-.12,.12,.0,.014,GOLD)
+// Cabinet 13. The original GLB carries the eleven eye settings, vacant socket,
+// pendant and embroidered reverse. Bake a warm key and violet edge into this
+// instance only. Its geometry attributes and all four maps stay shared.
+function lightLining({child}){
+ child.traverse(o=>{
+  if(!o.isMesh)return
+  const source=o.geometry, {position:p,normal:n}=source.attributes
+  const geo=new T.BufferGeometry(), rgb=new Float32Array(3*p.count)
+  for(const [name,attribute] of Object.entries(source.attributes))geo.setAttribute(name,attribute)
+  geo.setIndex(source.index)
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=n.getX(i),v=n.getY(i),w=n.getZ(i)
+   const edge=(1-Math.abs(w))**2, key=Math.max(0,.7*w+.5*v-.26*u)
+   const amber=Math.max(0,1-Math.hypot(x+.04,y-.594,z-.205)*11)
+   const silk=x>.11 && y<.79 && z>-.018
+   const fill=silk?1.28:.92
+   rgb.set([fill+1.38*key+edge*1.8+amber*5,
+            fill+.99*key+edge*.66+amber*2.7,
+            fill+1.3*key+edge*(silk?1:5)+Math.max(0,-v)*1.4],3*i)
+  }
+  geo.setAttribute('color',new T.BufferAttribute(rgb,3))
+  o.geometry=geo
+  o.material=o.material.clone()
+  o.material.vertexColors=true
+ })
+}
+
+// One opaque painted mesh for the cabinet, island, lamps and floor. Local +Z
+// faces the spectator. Frames turn the same little fittings into the wall run.
+function liningCounter(){
+ const group=ctx.groups.detailsG, figure=new T.Group()
+ figure.addEventListener('childadded',lightLining)
+ group.add(figure)
+ placeCast(figure,'madam_lining',V(-36.97,G+.244,68.62),[1.14,1.25,.88],.1)
+ const pos=[],rgb=[],index=[],colors=new Map(), sides=[-1,1]
+ const gold=0xffb940,light=0xffec9e,bronze=0x9e4122,ink=0x170b22,berry=0x8f1543,
+       wine=0x47112d,red=0xd32f46,plum=0x712050,iris=0xe26fff,night=0x080415
+ function shade(c,f=1){
+  if(!colors.has(c))colors.set(c,new T.Color(c))
+  return colors.get(c).clone().multiplyScalar(f)
+ }
+ function face(points,c,tones){
+  const j=pos.length/3
+  points.forEach((p,i)=>{
+   pos.push(...p)
+   const t=Array.isArray(c)?c[i]:c
+   rgb.push(...(t.isColor?t:shade(t,tones?.[i]??1)).toArray())
+   if(i>1)index.push(j,j+i-1,j+i)
+  })
+ }
+ const base=(x,y,z)=>[x,y,z]
+ function local(p,x,y,z,turn=0,tilt=0){
+  const c=cos(turn),s=sin(turn),a=cos(tilt),b=sin(tilt)
+  return (u,v,w)=>{
+   const h=a*u-b*v
+   return p(x+c*h+s*w,y+b*u+a*v,z+c*w-s*h)
+  }
+ }
+ function panel(p,x,y,z,w,h,c,t=[.48,.72,1.18,1]){
+  const a=w/2,b=h/2
+  face([p(x-a,y-b,z),p(x+a,y-b,z),p(x+a,y+b,z),p(x-a,y+b,z)],c,t)
+ }
+ // Fluted, bevelled carcases. The same profile gives the plinth its cut corners.
+ function slab(p,x,y,z,w,h,d,c,b=0,cap=true){
+  const a=w/2,r=d/2
+  const ring=b?[[a-b,r],[-a+b,r],[-a,r-b],[-a,b-r],[b-a,-r],[a-b,-r],[a,b-r],[a,r-b]]
+              :[[a,r],[-a,r],[-a,-r],[a,-r]]
+  const lower=ring.map(([u,v])=>p(x+u,y-h/2,z+v)),upper=ring.map(([u,v])=>p(x+u,y+h/2,z+v))
+  for(let i=0;i<ring.length;i++){
+   const j=(i+1)%ring.length,s=(i%2&&b)?1.15:(i===0?.9:.58)
+   face([lower[i],lower[j],upper[j],upper[i]],c,[s*.6,s*.4,s,s*1.4])
+  }
+  if(cap)face(upper,c)
+ }
+ function cut(p,x,y,z,w,h,d,c){
+  const l=p(x-w,y,z),r=p(x+w,y,z),a=p(x,y+h,z),b=p(x,y-h,z)
+  for(const s of sides){
+   const center=p(x,y,z+s*d)
+   face([a,l,center],c,[1.32,1,1.55])
+   face([a,r,center],c,[1.25,.5,.87])
+   face([b,l,center],c,[.22,.7,.95])
+   face([b,r,center],c,[.27,.41,.57])
+   if(!d)break
+  }
+ }
+ function stroke(p,pts,w,c){
+  for(let i=1;i<pts.length;i++){
+   const [x,y,z]=pts[i-1],[a,b,d]=pts[i],t=w/Math.hypot(a-x,b-y),u=(y-b)*t,v=(a-x)*t
+   face([p(x-u,y-v,z),p(a-u,b-v,d),p(a+u,b+v,d),p(x+u,y+v,z)],c,[.54,.78,1.6,1.25])
+  }
+ }
+ function eye(p,x,y,z,r,col){
+  cut(p,x,y,z,r,r*.94,.47*r,gold)
+  cut(p,x,y,z+r*.28,r*.86,r*.76,.45*r,col)
+  cut(p,x,y,z+r*.72,.145*r,.63*r,.05*r,night)
+  cut(p,x-r*.3,y+r*.32,z+r*.62,.13*r,.16*r,0,0xffffff)
+ }
+ function peep(p,x,y,z,r){
+  for(const s of sides){
+   const q=local(p,x+s*r*1.37,y+s*r*.28,z,0,s*.58)
+   face([q(-r,0,0),q(-r*.42,.48*r,0),q(.35*r,.47*r,0),q(r,0,0),q(.1*r,-.49*r,0)],0xfffa18,[.74,1.1,1.1,.75,1.3])
+  }
+ }
+ function loop(p,x,y,z,r,w,c){
+  const points=Array.from({length:9},(_,i)=>[x+r*cos(i*PI/4),y+r*sin(i*PI/4),z])
+  stroke(p,points,w,c)
+ }
+ function hinge(p,x,y,z,r){
+  slab(p,x,y,z,.46*r,r,.34*r,gold)
+  for(const s of sides)slab(p,x,y+s*r*.42,z,.59*r,.1*r,.47*r,light)
+ }
+ function pull(p,x,y,z,r){
+  cut(p,x,y,z,r,r*.74,.42*r,bronze)
+  for(const s of sides)cut(p,x+s*r*.65,y+.1*r,z+.38*r,r*.37,r*.46,r*.25,gold)
+  cut(p,x,y,z+.54*r,r*.35,r*.55,r*.23,light)
+ }
+ // Low base remains within the original 1.26 m square. Skirt reaches the
+ // actual Grin floor (76 mm below the common shop-fitting datum).
+ const floor=-.073
+ slab(base,0,.07,0,1.19,.28,1.19,wine,.05,false)
+ for(const [y,w,h,c] of [[-.036,1.224,.069,berry],[.006,1.213,.011,bronze],[.195,1.216,.018,bronze],[.216,1.25,.026,gold],[.2365,1.218,.015,0xac5536]]){
+  slab(base,0,y,0,w,h,w,c,.057)
+ }
+ // Satin diamonds pick up the three footlights, with dark contact under the heels.
+ for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
+  if((i+j)%2)continue
+  const x=i*.105,z=j*.105
+  const corners=[[x-.104,z],[x,z-.104],[x+.104,z],[x,z+.104]].map(([a,b])=>[Math.max(-.576,Math.min(.576,a)),Math.max(-.576,Math.min(.576,b))])
+  const tones=corners.map(([a,b])=>{
+   const spot=Math.exp(-22*(b-.47)**2)*(1.2+.65*cos(a*16))
+   const ao=Math.min(1,.24+2.8*Math.hypot(a+.06,b+.09),.16+3.3*Math.hypot(a+.47,b-.34))
+   return ao*(.68+.24*cos(8*a+6*b)+spot)
+  })
+  face(corners.map(([a,b])=>[a,.245,b]),i%2?0xe18735:0xb75a2a,tones)
+ }
+ for(const [x,z,w,d] of [[-.445,.354,.131,.102],[-.064,-.043,.067,.047],[.026,-.16,.058,.043],[-.218,-.049,.084,.068]]){
+  face(Array.from({length:8},(_,i)=>[x+w*cos(i*PI/4),.246,z+d*sin(i*PI/4)]),0x502034)
+ }
+ for(let i=0;i<4;i++){
+  const p=local(base,0,0,0,i*PI/2)
+  if(i===0){
+   panel(p,0,.104,.598,1.038,.176,gold)
+   panel(p,0,.104,.601,1.017,.155,ink)
+   ctx.sign('Madam Lining',-37,G+.104,67.896,.994,.147,'#380e2a',0,'#ffdc81')
+  }else{
+   for(const x of [-.347,0,.347]){
+    panel(p,x,.104,.598,.324,.148,berry)
+    panel(p,x,.104,.601,.301,.13,wine)
+    pull(p,x,.106,.603,.037)
+   }
+  }
+  for(const s of sides)cut(p,s*.536,.105,.599,.024,.072,.014,gold)
+ }
+ for(const x of [-.37,0,.37]){
+  slab(base,x,.254,.51,.109,.019,.078,bronze,.022)
+  slab(base,x,.27,.51,.09,.017,.066,gold,.019)
+  cut(base,x,.28,.51,.038,.023,.031,0xfffacc)
+ }
+ // An S-shaped stack of drawers leans across the left front corner. The feet,
+ // open spare-eye drawer and hinge pins are solid on the return walk too.
+ const toy=local(base,-.458,.245,.344,.24)
+ for(const s of sides)for(const t of sides){
+  const q=local(toy,.087*s,0,.061*t,0,.29*s)
+  cut(q,0,.037,0,.02,.04,.017,gold)
+  slab(q,0,.012,0,.037,.016,.035,bronze)
+ }
+ function drawer(x,y,tilt,open){
+  const p=local(toy,x,y,0,0,tilt)
+  slab(p,0,0,0,.215,.115,.157,berry,.014)
+  for(const s of sides){
+   slab(p,0,s*.055,0,.227,.013,.165,s>0?red:plum,.012)
+   slab(p,0,s*.059,0,.222,.004,.168,s>0?gold:iris,.012)
+  }
+  panel(p,0,0,.079,.176,.09,night)
+  const z=open?.17:.091
+  if(open){
+   slab(p,0,-.034,.126,.162,.012,.1,plum)
+   for(const s of sides)slab(p,s*.08,-.004,.125,.011,.068,.086,red)
+   eye(p,0,.023,.103,.044,0x38cfff)
+  }
+  slab(p,0,-.004,z,.186,.083,.014,gold)
+  panel(p,0,-.004,z+.008,.175,.073,berry)
+  pull(p,0,0,z+.011,.025)
+  for(const s of sides)cut(p,s*.073,0,z+.01,.005,.013,.003,light)
+ }
+ drawer(.012,.114,.10,true)
+ drawer(-.019,.26,.023,false)
+ for(const [x,y] of [[-.012,.19],[.006,.352]]){
+  cut(toy,x,y,0,.084,.073,.06,bronze)
+  cut(toy,x,y,.033,.043,.046,.044,red)
+ }
+ const head=local(toy,.024,.482,0,0,.204)
+ slab(head,0,0,0,.214,.226,.162,wine,.012)
+ panel(head,0,.002,.082,.191,.206,night)
+ for(const s of sides){
+  slab(head,s*.1,0,.084,.019,.22,.023,berry)
+  slab(head,0,s*.108,0,.245,.018,.205,red,.012)
+  slab(head,0,s*.116,0,.248,.005,.206,s>0?gold:iris,.012)
+ }
+ peep(head,.031,.014,.085,.022)
+ const door=local(head,-.103,-.002,.096,-.69)
+ slab(door,.054,0,0,.108,.205,.021,gold)
+ panel(door,.054,0,.012,.097,.194,berry)
+ cut(door,.084,.002,.014,.013,.019,.016,light)
+ for(const s of sides){
+  hinge(head,-.106,s*.073,.095,.048)
+  stroke(door,[[.024,s*.032,.014],[.018,s*.075,.014],[.064,s*.079,.014],[.054,s*.057,.014],[.041,s*.068,.014]],.0035,gold)
+ }
+ for(const s of sides){
+  const crest=[[0,.191],[.052,.141],[.103,.153],[.135,.115]]
+  for(let j=1;j<crest.length;j++){
+   const [a,b]=crest[j-1],[u,v]=crest[j]
+   face([head(s*a,b,.094),head(s*u,v,.094),head(s*u,v,-.085),head(s*a,b,-.085)],red)
+   for(const z of [-.085,.094]){
+    const rim=[head(s*a,b,z),head(s*u,v,z)]
+    if(v>.115)rim.push(head(s*u,.115,z))
+    face([...rim,head(s*a,.115,z)],berry)
+   }
+  }
+  stroke(head,[[0,.165,.096],[s*.05,.128,.096],[s*.096,.137,.096]],.005,gold)
+ }
+ cut(head,0,.15,.098,.017,.03,.011,light)
+ // The brass arm points at the real chain eye. Leave space for the dangling
+ // glass between the two bows of the key and the fingertip.
+ const arm=[[-.373,.642,.379],[-.293,.56,.36],[-.193,.63,.323],[-.153,.836,.289],[-.108,.903,.255]]
+ stroke(base,arm,.009,gold)
+ for(const [x,y,z] of arm)cut(base,x,y,z,.018,.019,.017,light)
+ for(const s of sides)loop(base,-.108+s*.016,.903,.26,.016,.004,gold)
+ const cast=local(base,.03,.244,-.12,.1)
+ stroke(cast,[[-.198,.857,.268],[-.061,.758,.265]],.0035,light)
+ cut(cast,-.05,.742,.272,.009,.021,.003,ink)
+ cut(cast,-.06,.755,.275,.005,.006,.002,0xffffff)
+ // Pinpricks on the curved glass, never in the second row's open socket.
+ for(let j=0;j<4;j++)for(let i=0;i<3;i++)if(i!==1||j!==1){
+  const x=.221+.104*i-.011*j,y=.767-.11*j+.013*i,z=.013+.024*i+.012*j
+  cut(cast,x-.01,y+.008,z+.021,.004,.005,.002,0xfffce6)
+ }
+ // The final 1.54 m of L1/W is empty beyond the last scheduled portrait.
+ // All display stock stays behind the -39.05 pick line. Keep its brass stile
+ // at z 68.32 as the division between the reveal cartons and the pendant rack.
+ const wall=local(base,-2.05,0,-.6,PI/2)
+ function rail(x,y,w,c=wine){
+  slab(wall,x,y,-.343,w,.047,.672,c,.023)
+  panel(wall,x,y,-.004,w-.032,.034,[bronze,bronze,gold,light])
+  for(let i=0;i<3;i++){
+   const a=x+(i-1)*w*.315
+   panel(wall,a,y-.01,-.002,.082,.023,0xffcb7b)
+   panel(wall,a,y-.011,0,.05,.005,berry)
+  }
+ }
+ // Blue satin interiors shaded under each shelf. Pools of warm light near the stock.
+ function recess(x,y,w,h){
+  panel(wall,x,y,-.62,w,h,[0x1f1546,0x16102e,0x164557,0x2a8195])
+  for(let i=0;i<3;i++){
+   const a=x+(i-1)*w*.316
+   face([wall(a-w*.15,y-h*.46,-.617),wall(a+w*.15,y-h*.46,-.617),
+         wall(a+.03,y+h*.46,-.617),wall(a-.03,y+h*.46,-.617)],[0x13112e,0x1a1239,0x36909f,0x226077])
+   slab(wall,a,y+h*.5-.027,-.18,.074,.014,.084,0xffed98)
+  }
+ }
+ const shelves=[[.218,.92,.355,1.24],[.757,.731,.619,.86],[1.334,.665,.403,.65],[1.334,1.285,.403,.53],[.757,1.36,.619,.383]]
+ for(const [x,y,w] of [[.764,.297,1.47],[.757,1.16,.643],[1.334,1.01,.446],[.764,1.58,1.47]])rail(x,y,w)
+ for(const [x,y,w,h] of shelves)recess(x,y,w,h)
+ for(const x of [.031,.42,1.094,1.561]){
+  // The first stile belongs at the near edge of the bay, the middle
+  // wraps the existing brass rod. Outer cheek closes the north return.
+  slab(wall,x,1.06,-.319,.061,2.006,.629,berry,.013)
+  panel(wall,x,1.06,-.002,.037,1.91,[wine,plum,red,wine])
+  for(const y of [.32,1.38,1.859])hinge(wall,x,y,.003,.102)
+ }
+ // The pediment rises in three lobes with gilt returns and an actual
+ // approved Cabinet 13 enamel on the face.
+ slab(wall,.768,1.839,-.229,1.506,.502,.45,wine,.027)
+ const scroll=[[-.039,2.099,-.009],[.035,2.169,-.009],[.163,2.116,-.009],[.399,2.11,-.009],
+               [.623,2.18,-.009],[.791,2.235,-.009],[1.024,2.122,-.009],[1.235,2.089,-.009],[1.459,2.125,-.009],[1.55,2.19,-.009]]
+ for(let i=1;i<scroll.length;i++){
+  const [a,b]=scroll[i-1],[x,y]=scroll[i]
+  face([wall(a,2.015,-.003),wall(x,2.015,-.003),wall(x,y,-.003),wall(a,b,-.003)],[wine,wine,berry,red])
+  face([wall(a,b,-.003),wall(x,y,-.003),wall(x,y,-.43),wall(a,b,-.43)],plum)
+ }
+ for(const [s,w,c] of [[.025,.042,berry],[.002,.011,gold]])
+  stroke(wall,scroll.map(([x,y])=>[x,y-s,.009-s*.25]),w,c)
+ const enamel=new T.TextureLoader().load(cabinetLogo,()=>globalThis.study?.draw?.())
+ enamel.colorSpace=T.SRGBColorSpace
+ enamel.anisotropy=4
+ const badge=new T.Mesh(new T.PlaneGeometry(1.456,.511),new T.MeshBasicMaterial({map:enamel,alphaTest:.36}))
+ badge.position.copy(V(-39.036,G+1.842,68.688))
+ badge.rotation.y=PI/2
+ badge.name='Cabinet 13'
+ group.add(badge)
+ // Small apothecary drawers. A pair of yellow eyes looks over the tray rim.
+ for(let i=0;i<5;i++){
+  const a=.16+i*.301
+  slab(wall,a,.166,-.198,.294,.216,.358,wine,.009)
+  panel(wall,a,.157,-.017,.279,.159,gold)
+  panel(wall,a,.157,-.015,.266,.148,berry)
+  if(i===1){
+   panel(wall,a,.188,-.012,.237,.116,night)
+   peep(wall,a,.199,-.009,.029)
+   slab(wall,a,.126,-.002,.248,.089,.055,red)
+  }
+  cut(wall,a,i===1?.126:.154,i===1?.026:-.012,.036,.044,.016,gold)
+ }
+ // A real tray with an inset tiny Lady and peekaboo cupboard, not a printed figure.
+ function theatrePack(q){
+  slab(q,0,.39,-.13,.601,.78,.058,0x47133b)
+  panel(q,0,.39,-.099,.55,.715,[0x421d47,0x2b1732,0x402047,0x5a3975])
+  for(const s of sides){
+   slab(q,s*.285,.39,0,.039,.78,.284,berry)
+   slab(q,0,.384+s*.368,0,.579,.046,.284,plum)
+   panel(q,s*.275,.386,.143,.017,.754,gold)
+   panel(q,0,.386+s*.372,.143,.544,.012,light)
+   const profile=local(q,s*.305,.41,0,s*PI/2)
+   cut(profile,0,.14,0,.107,.114,.01,0x341733)
+   cut(profile,0,.14,.009,.094,.038,.008,0xe9a0de)
+   for(const k of sides)eye(profile,k*.066,.14,.017,.019,light)
+   for(const k of sides){
+    face([q(s*.277,.389+k*.367,.148),q(s*.168,.389+k*.367,.148),q(s*.277,.389+k*.254,.148)],gold)
+    cut(q,s*.25,.389+k*.334,.149,.015,.022,.007,berry)
+   }
+  }
+  const tiny=local(q,.054,.056,.003,0,.042)
+  slab(tiny,0,.281,0,.348,.452,.126,ink,.032)
+  slab(tiny,-.054,.278,.041,.066,.429,.067,red)
+  slab(tiny,.098,.271,.076,.171,.363,.034,gold)
+  for(let i=0;i<12;i++){
+   const x=.048+i%3*.051,y=.394-.072*Math.floor(i/3)
+   cut(tiny,x,y,.096,.023,.023,.011,[0xa7eb35,red,light,0x3381ed,night,bronze,red,0xa7eb35,0x3381ed,bronze,light,red][i])
+  }
+  const brow=local(tiny,-.031,.547,.08,0,.154)
+  slab(brow,0,0,0,.35,.085,.088,0xe99be4,.026)
+  for(const s of sides){
+   eye(brow,s*.139,.002,.046,.03,light)
+   slab(tiny,-.047+s*.027,.027,.021,.031,.065,.053,ink)
+  }
+  const mini=local(q,-.17,.189,.061,0,.096)
+  slab(mini,0,0,0,.128,.23,.099,red)
+  panel(mini,0,.044,.051,.109,.104,night)
+  peep(mini,0,.046,.054,.016)
+  pull(mini,0,-.055,.052,.018)
+  cut(q,.225,.095,.15,.057,.072,.024,gold)
+  cut(q,.225,.095,.177,.03,.046,.009,light)
+  // Two short diagonal highlights over the open window.
+  for(const x of [.119,.158])stroke(q,[[x,.707,.149],[x+.081,.603,.149]],.004,0xffddb5)
+ }
+ theatrePack(local(wall,.757,.321,-.215,-.078))
+ function card(p,w,h,col,jewel){
+  const q=(u,v,z)=>p(u*w,v*h,z)
+  slab(q,0,.46,0,.96,.84,.022,col)
+  slab(q,0,.922,0,.61,.133,.02,col)
+  panel(q,0,.932,.012,.31,.042,night)
+  panel(q,0,.429,.013,.811,.663,[wine,plum,ink,berry])
+  for(const s of sides)stroke(q,[[s*.23,.759,.015],[0,.568,.019]],.013,gold)
+  eye(p,0,h*.406,.02,w*.368,jewel)
+  cut(q,0,.079,.016,.141,.042,.01,light)
+ }
+ const jewel=[0xffa92e,0x70eeff,0xea3e70,0x95ec61,0xbf83ff]
+ for(let i=0;i<3;i++)card(local(wall,1.194+i*.14,1.034,-.086,-.12),.128,.45,i%2?0xdcef60:0xca8eee,jewel[i])
+ for(let i=0;i<5;i++)card(local(wall,.51+i*.124,1.186,-.091,-.13),.113,.311,i%2?red:0x8fdbe8,jewel[4-i])
+ rail(.228,.91,.354)
+ for(let i=0;i<2;i++)card(local(wall,.146+i*.163,.934,-.083,-.145),.147,.51,i?0xafe76f:0xa671de,jewel[i])
+ // A mint concertina with a red wind-up key, and an open rose-cut jewel cradle.
+ const chatter=local(wall,.254,.32,-.22,-.14)
+ slab(chatter,0,.027,0,.224,.054,.147,bronze,.022)
+ for(let i=0;i<3;i++){
+  const q=local(chatter,0,.094+i*.164,0,0,.035*(i-1))
+  for(const s of sides){
+   const lip=local(q,-.096,.051,0,0,s*.31)
+   slab(lip,.105,0,0,.235,.046,.121,0x76edbb,.016)
+   panel(lip,.105,-s*.016,.062,.22,.015,red)
+   for(let j=0;j<5;j++)cut(lip,.06+.034*j,-s*.033,.049,.014,.019,.015,light)
+  }
+ }
+ slab(chatter,-.132,.089,.018,.124,.012,.023,gold)
+ for(const s of sides)loop(chatter,-.203,.089+.028*s,.018,.03,.009,red)
+ const cradle=local(wall,1.325,.32,-.185,-.235)
+ slab(cradle,0,.058,0,.272,.081,.197,berry,.028)
+ slab(cradle,0,.103,0,.273,.016,.201,gold,.024)
+ slab(cradle,0,.206,-.087,.265,.202,.044,0xef629c,.016)
+ panel(cradle,0,.21,-.064,.224,.16,plum)
+ for(const s of sides)cut(cradle,.083*s,.022,0,.025,.021,.035,gold)
+ for(let i=0;i<3;i++){
+  const q=local(cradle,(i-1)*.072,.142+.037*(i%2),.033)
+  cut(q,0,0,0,.053,.064,.05,0xff75c4)
+  eye(q,0,0,.047,.028,jewel[i])
+ }
+ // The two portrait rows keep their original faces and labels. Use the free
+ // strip directly below and above them as a continuation of the shop case.
+ for(const [x,y,h] of [[-.57,.403,.383],[-.57,1.504,.497]]){
+  recess(x,y,1.112,h)
+  rail(x,y-h/2,1.135)
+  for(let j=0;j<6;j++){
+   const q=local(wall,-1.04+j*.176,y-h/2+.024,-.124,-.17)
+   if(y<1)card(q,.149,.304,j%2?0x94d8f4:0xcf80d8,jewel[j%5])
+   else{
+    slab(q,0,.193,0,.157,.386,.192,j%2?plum:berry)
+    panel(q,0,.209,.098,.126,.268,ink)
+    eye(q,0,.228,.101,.052,jewel[(j+2)%5])
+    panel(q,0,.081,.101,.112,.012,gold)
+   }
+  }
+ }
+ // Cut crystal drops over the case, kept high above the aisle.
+ for(const [i,x] of [1.48,1.961,2.571,3.464].entries()){
+  const y=[2.38,2.19,2.621,2.48][i]
+  const p=local(wall,x,y,.31+i*.083,-.71)
+  slab(p,0,(7.48-y)*.5,0,.013,7.48-y,.013,bronze)
+  cut(p,0,0,0,.105,.178,.1,i%2?0xff4899:0x45d5fb)
+  slab(p,0,.137,0,.092,.037,.093,gold,.02)
+  cut(p,0,.007,.098,.021,.071,.016,0xfff7cf)
+ }
+ // Flush marquetry across the nook. Sample the same reflected pools at
+ // adjacent vertices so the colour moves continuously over the parquet.
+ const tile=(x,z,even)=>{
+  const col=shade(even?0x33162e:0x24122b)
+  for(const [a,b,w,h,c] of pools){
+   const strength=Math.exp(-(((a-x)/w)**2+((b-z)/h)**2))
+   col.add(shade(c,strength))
+  }
+  const edge=Math.max(Math.abs(x),Math.abs(z))
+  return col.multiplyScalar(Math.min(1,.18+Math.max(0,edge-.55)*2.95))
+ }
+ const pools=[[-1.79,.12,.39,2.28,0x843451],[-1.25,-.27,.22,1.73,0x342671],[.215,1.14,.27,.55,0x822e2a],
+              [.925,-1.02,1.12,.64,0x9e193f],[1.25,.38,.49,.59,0x451f69],[.92,1.244,.35,.268,0x9f4724]]
+ const step=.215
+ for(let j=-11;j<=12;j++)for(let i=-9;i<=9;i++)if(!((i+j)%2)){
+  const x=i*step,z=j*step
+  const verts=[[x-step,floor,z],[x,floor,z+step],[x+step,floor,z],[x,floor,z-step]]
+  face(verts,verts.map(([a,,b])=>tile(a,b,i%2)))
+ }
+ for(const r of [1.445,1.506]){
+  for(let i=0;i<44;i++){
+   const arc=(k,u)=>[u*cos(k*PI/22),floor+.0016,u*sin(k*PI/22)]
+   const shine=.54+.51*cos(i*.43)**4
+   face([arc(i,r),arc(i+1,r),arc(i+1,r+.018),arc(i,r+.018)],0xce8242,[shine,.7*shine,.47*shine,.68*shine])
+  }
+ }
+ // Single angled gobo in the aisle, painted into the finish.
+ const gobo=(x,y,z)=>[.934+x+.34*y,floor+.002+z,1.185-.34*x+y]
+ const line=[[-.294,0,0],[-.13,.136,0],[.032,.164,0],[.167,.106,0],[.294,0,0]]
+ for(const s of sides)stroke(gobo,line.map(([x,y,z])=>[x,s*y,z]),.015,0xe59849)
+ cut(gobo,0,0,.001,.114,.145,0,0xffac51)
+ cut(gobo,0,0,.002,.027,.118,0,0x5b1f36)
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ geo.setIndex(index)
+ const shop=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ shop.name='Cabinet 13 • trinket shop'
+ shop.position.copy(V(-37,G,68.5))
+ group.add(shop)
 }
 
 // ================================================================================================================
@@ -261,12 +707,7 @@ export default function build(){
   })
  }
  // ---- Cabinet 13: Madam Lining beside the L1/W run (z 62.5..69.5), run face x -39.05; aisle to the seats x -34.7 ---------
- {
-  plinth(-37.0,G,68.5,1.2,1.2,.22,'#4a2d22','#d9a441')
-  placeCast(ctx.groups.detailsG,'madam_lining',V(-37,G+.244,68.4),[1.14,1.25,.88])
-  const c=frame(-37.4,G+.22,69.0,PI/2,1.0); cupboard(c)
-  ctx.sign('Madam Lining',-37.0,G+.1,67.87,1.0,.16,'#2a1030',0,'#e0aa35')
- }
+ liningCounter()
 
  // ---- GOO SLUICE (level 0): east wall, x -29.0..-28.15 ---------------------------------------------------------------
  ctx.group('details0')

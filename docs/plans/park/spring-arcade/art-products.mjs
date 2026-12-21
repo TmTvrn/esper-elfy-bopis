@@ -223,6 +223,14 @@ function gondola(F,B){
   discX(-.03-r-.01,B+1.6,z,.05,.01,'#27a39a',true)
   sign('Citralore',-.03-r-.01,B+1.5,z,.27,.06,'#f7a48c',W,'#7a2f3a')
  }
+ const clips=coldCase(F,B)
+ for(const [z,i] of [[-.5,6],[.15,7]]){
+  clips.decal(i*4,-z,1.429,.346,.541,.111)
+  clips.decal(i===6?59:60,-z,1.718,.216,.104,.106)
+ }
+ clips.panel(0,1.398,.331,L+.06,.06,'#8a4238','#ffd66b')
+ clips.panel(0,1.955,.078,L,.028,'#ff8242','#ffe6ad')
+ clips.finish('Preserves • prices and seals')
  blueberry(F,B)
  // header
  box(.1,B+2.12,0,.04,.34,L,'#3a2230')
@@ -235,18 +243,31 @@ function ghost(F,B){
  const {box,put,beam,sign,col}=F
  const WH='#f6f1fa', LAV='#bfa0e3', LAV2='#d9c2f2'
  box(0,B+.003,0,1.06,.006,2.16,'#241638')
- box(0,B+.46,0,.9,.78,2.0,WH)
+ const C=coldCase(F,B)
+ box(0,B+.344,0,.9,.533,2.0,WH)
  box(-.04,B+.06,0,.8,.1,1.9,'#8e77b8')
- box(0,B+.8,0,.96,.07,2.06,LAV)
- box(0,B+.62,0,.78,.06,1.88,'#5a4a86')
- for(const s of [-1,1])for(let i=0;i<6;i++){
-  const x=s*.2, z=-.75+i*.3
-  put('flute',x,B+.68,z,.085,.14,.085,WH,PI,0,0)
-  col(x,B+.745-.015,z,.09,.03,LAV); col(x,B+.775-.015,z,.065,.03,LAV2)
-  put('spire',x,B+.865,z,.04,.1,.04,LAV)
-  put('seed',x-.082,B+.7,z-.02,.008,.014,.008,'#1a1626'); put('seed',x-.082,B+.7,z+.02,.008,.014,.008,'#1a1626')
+ C.lid(63,0,.614,0,1.97,.854,'#48988d')
+ for(const s of [-1,1]){
+  C.bar(0,.728,s*.415,2,.231,.065,WH)
+  C.bar(0,.856,s*.415,2,.027,.064,'#6acfc3',true)
+  C.bar(s*.964,.741,0,.078,.254,.837,WH)
+  for(let i=0;i<6;i++){
+   const x=s*.186,z=-.75+i*.3
+   put('flute',x,B+.693,z,.122,.155,.122,WH,PI,0,0)
+   col(x,B+.757,z,.126,.033,LAV)
+   C.decal(62,-z,.69,.114-x,.126)
+   C.lid(61,-z,.792,-x,.216)
+  }
+  for(const k of [-1,1])C.bar(s*.732+k*.089,.898,.356,.027,.091,.036,IVORY)
+  C.bar(s*.732,.95,.356,.207,.03,.042,IVORY)
+  C.bar(s*.467,.867,0,.909,.024,.027,'#8eddcc',true)
+  for(const d of [-.391,.391])C.bar(s*.471,.861,d,.91,.021,.025,IVORY)
+  C.lid(58,s*.82,.87,-.266,.115)
  }
- box(0,B+.865,-.5,.84,.025,.95,'#cdeff2'); box(.02,B+.9,.5,.84,.025,.95,'#cdeff2')
+ // Two shallow iced sliders. The actual shelf and cups show through the glazing.
+ const glass=new T.Mesh(new T.PlaneGeometry(.818,1.87),new T.MeshBasicMaterial({color:'#a7fff9',opacity:.21,transparent:true,depthWrite:false}))
+ glass.rotation.x=-PI/2;F.mesh(glass,0,B+.853,0)
+ C.finish('Ghost Cream • freezer stock')
  sign('Ghost Cream',-.485,B+.42,0,1.0,.2,WH,W,'#2b2340')
  // giant cup hung from the header rail on a short arm (rail is 0.6 m behind the chest)
  const hy=B+1.78
@@ -646,66 +667,309 @@ function dailyPour(F,B){
  sign('Daily Pour',-.024,B+1.95,0,.86,.24,'#f08a32',W+PI,'#2c1a3a')
 }
 
-// ---- Bottled-drink coolers: a plum cabinet, open front, lit pale back. kind picks the stock ---------------------
-function cooler(F,B,len,kind){
- const {box,put,sign,col,ball}=F
- const d=.8
- box(0,B+.003,0,d+.14,.006,len+.14,'#241638')
- box(0,B+.05,0,d,.1,len,'#5a2c47')
- box(0,B+1.95,0,d,.1,len,PLUM)
- for(const z of [-len/2,len/2])box(0,B+1.0,z,d,1.9,.06,PLUM)
- box(d/2-.02,B+1.0,0,.04,1.9,len,'#3a2230')
- // burger2 seat (issue 4): the lit back used to be pale blue-white and read as a white void at cart eye. It is now a coloured lit panel
- // (teal behind the Bloom Tonic / Fireroot cooler, violet behind Cap Fizz / Moonmilk / Petalwhip), split into two lit bands so it
- // reads as a glowing back wall, with an ivory glow strip on each shelf's front edge and darker shelf boards.
- const BACK=kind==='tonic'?['#1f9a8c','#31bfae']:['#6a3590','#8a50b0']
- box(d/2-.045,B+.9,0,.012,1.0,len-.1,BACK[0],0,0,0,true)
- box(d/2-.045,B+1.58,0,.012,.76,len-.1,BACK[1],0,0,0,true)
- for(const y of [.62,1.12,1.62]){
-  box(0,B+y,0,d-.1,.025,len-.1,'#8c7fa3')
-  box(-d/2+.045,B+y+.008,0,.012,.014,len-.14,'#fff1c4',0,0,0,true)
- }
- const n=(p)=>Math.floor((len-.4)/p)
- if(kind==='tonic'){
-  // Bloom Tonic (#2): peach-pink bottle, pink label, petals floating in the drink, top two shelves
-  for(const y of [1.12,1.62])for(let i=0,m=n(.245);i<=m;i++){
-   const z=-len/2+.22+i*.245, x=.12
-   col(x,B+y+.014,z,.04,.17,'#f4a58d'); col(x,B+y+.06,z,.0415,.08,'#ffd6e6')
-   col(x,B+y+.185,z,.016,.09,'#dff4f0'); col(x,B+y+.275,z,.021,.015,'#e8e8f0')
-   put('stone',x,B+y+.1,z,.015,.012,.015,i%2?'#ff7aa8':'#a98be8')
+// The cold wall uses one small print sheet. Each mark sits on its own pack or clip.
+// Prices follow coordination/vendor/stock/inventory.tsv (the products table shows units).
+const coldTags=[['Cap Fizz',2],['Moonmilk',6],['Petalwhip',5],['Bloom Tonic',2],['Fireroot',7],['Prismmilk',2],['Bluebellion',8],['Citralore',9]]
+function coldPrint(a){
+ const oval=(x,y,w,h,c,r=0)=>{a.fillStyle=c;a.beginPath();a.ellipse(x,y,w,h,r,0,tau);a.fill()}
+ const line=(c,w,...pts)=>{a.strokeStyle=c;a.lineWidth=w;a.beginPath();pts.forEach(([x,y],i)=>i?a.lineTo(x,y):a.moveTo(x,y));a.stroke()}
+ const word=(s,x,y,h,w,c,face='sans-serif')=>{a.font='900 '+h+'px '+face;a.fillStyle=c;a.fillText(s,x,y,w)}
+ const tile=(i,f)=>{a.save();a.translate((i%8)*64,Math.floor(i/8)*64);f();a.restore()}
+ a.textAlign='center';a.textBaseline='middle';a.lineCap='round';a.lineJoin='round'
+ coldTags.forEach(([label,price],i)=>tile(i*4,()=>{
+  a.fillStyle='#ffbc69';a.beginPath();a.roundRect(3,3,250,58,18);a.fill()
+  a.fillStyle='#fff1d5';a.beginPath();a.roundRect(6,6,244,51,16);a.fill()
+  word(label,94,34,39,160,'#41152e')
+  line('#b45b0c',5,[181,32],[195,14],[209,32],[195,50],[181,32])
+  oval(195,31,8,12,'#ffaf19');oval(193,27,3,6,'#fffbc2')
+  word(price,229,34,45,31,'#381433')
+ }))
+ ;['CHILLED','BOTTLES','PRISMMILK'].forEach((name,i)=>tile(32+i*4,()=>{
+  const g=a.createLinearGradient(0,0,0,64)
+  g.addColorStop(0,'#208b91');g.addColorStop(.64,'#114861');g.addColorStop(1,'#146773')
+  a.fillStyle=g;a.fillRect(1,1,254,62)
+  word(name,129,37,51,211,'#160e32','serif');word(name,128,33,51,211,IVORY,'serif')
+  for(const x of [14,242]){line(BRASS,6,[x,20],[x,45]);line(IVORY,4,[x-5,32],[x+5,32])}
+ }))
+ for(let i=0;i<4;i++)tile(44+i,()=>{
+  a.strokeStyle=ICE;a.lineWidth=3.8
+  for(let k=0;k<=i;k++){
+   const r=18-k*4
+   a.beginPath();a.moveTo(32,6+k*4)
+   a.bezierCurveTo(32-r*1.9,42,32-r,37+r,32,37+r)
+   a.bezierCurveTo(32+r,37+r,32+r*1.9,42,32,6+k*4);a.stroke()
   }
-  // Fireroot (#12-13): clear tub of red strips, kraft sleeve, clear lid
-  for(let i=0,m=n(.28);i<=m;i++){
-   const z=-len/2+.25+i*.28, x=.1
-   col(x,B+.636,z,.09,.11,'#d4442b'); col(x,B+.66,z,.094,.05,'#c9a26c'); col(x,B+.746,z,.092,.02,'#f2f4f4')
+ })
+ for(let i=0;i<4;i++)tile(48+i,()=>{
+  oval(32,32,30,30,'#ffc36e');oval(32,32,29,29,'#191b46')
+  line('#b57796',1,[7,24],[17,13],[39,9],[53,23],[55,45],[35,57],[13,47],[7,24])
+  for(const [x,y] of [[7,24],[17,13],[39,9],[53,23],[55,45],[35,57],[13,47],[22,53],[22,11]])oval(x,y,1.8,1.8,IVORY)
+  oval(32,32,17,18,IVORY)
+  if(i<3)oval(38+6*i,26,16-2*i,17,'#191b46')
+  line(IVORY,2,[42,17],[42,25]);line(IVORY,2,[38,21],[46,21])
+ })
+ tile(52,()=>{
+  oval(32,32,29,30,'#92e1d1')
+  for(let i=0;i<6;i++){
+   const t=tau*i/6
+   oval(32+cos(t)*22,32+sin(t)*22,4,10,'#fff8d6',t+.4)
+   oval(32+cos(t)*14,32+sin(t)*14,9,10,'#d52368',t)
   }
- }
- if(kind==='moon'){
-  // Cap Fizz (#31): amber ridged bottle, cream wrap label, mushroom-cap closure with blue gills
-  for(let i=0,m=n(.26);i<=m;i++){
-   const z=-len/2+.22+i*.26, x=.12
-   col(x,B+1.62+.014,z,.046,.05,'#c9731f'); col(x,B+1.62+.06,z,.04,.13,'#d98a2b'); col(x,B+1.62+.12,z,.0415,.07,'#f1e1c0')
-   col(x,B+1.62+.19,z,.017,.08,'#c9731f')
-   put('dome',x,B+1.62+.27,z,.042,.03,.042,'#e8553a'); col(x,B+1.62+.265,z,.03,.008,'#3a8ff0')
-   put('seed',x-.05,B+1.62+.16,z,.01,.01,.01,'#ffd23a',0,0,0,true)
+  for(let j=0;j<3;j++)line('#ffb1c4',2,...Array.from({length:18},(_,i)=>{
+   const r=i+2,t=i*.16+j*tau/3;return [32+cos(t)*r,32+sin(t)*r]
+  }))
+  oval(50,47,5,8,IVORY,.5)
+ })
+ for(let i=0;i<2;i++)tile(53+i,()=>{
+  const c=i?'#db2637':'#fb9a14'
+  word('Cap',31,15,24,50,'#652334','serif')
+  word('Fizz',32,34,23,50,'#652334','serif')
+  a.fillStyle=c;a.fillRect(4,44,56,16)
+  word(i?'Spice':'Honey',32,53,14,51,'white')
+ })
+ tile(55,()=>{
+  for(const s of [-1,1]){
+   oval(32+s*10,40,7,18,'#1bb593',s*.9)
+   oval(32+s*10,22,8,15,'#aa3f91',s*.7)
   }
-  // Moonmilk (#29-30): crescent vessel, dusty rose with a navy shadow, milk from a pointed tip
-  for(let i=0,m=n(.3);i<=m;i++){
-   const z=-len/2+.25+i*.3, x=.1
-   put('seed',x,B+1.12+.09,z,.07,.09,.07,'#c98a85'); put('seed',x-.025,B+1.12+.1,z+.032,.065,.085,.065,'#27254f')
-   put('spire',x,B+1.12+.19,z-.04,.015,.07,.015,'#f0e0c8',0,0,.8)
-   col(x,B+1.12+.0,z,.05,.015,'#f0e0c8')
-  }
-  // Petalwhip (#36): glass jar of speckled pink, fill level high, white lid; refrigerated
-  for(let i=0,m=n(.3);i<=m;i++){
-   const z=-len/2+.25+i*.3, x=.1
-   col(x,B+.62+.014,z,.075,.11,'#ff7eb0'); put('seed',x-.03,B+.62+.1,z+.02,.008,.008,.008,'#1a1626')
-   col(x,B+.62+.125,z,.08,.025,'#fbfbfb')
-  }
- }
- sign(kind==='tonic'?'Bottles':'Chilled',-d/2-.01,B+2.15,0,Math.min(len-.2,2.2),.3,'#36ae97',W,'#fff1c4')
+  oval(32,21,9,16,'#ff8e20');oval(30,19,3,9,'#fff4a7')
+ })
+ tile(56,()=>{
+  oval(32,32,22,28,'#ffcf83')
+  for(let i=0;i<3;i++)line(i===1?'#fb6430':'#b32f17',5,[19+i*10,46],[25+i*10,35],[19+i*10,25],[25+i*10,15])
+ })
+ tile(57,()=>{word('3°',33,35,42,50,INK)})
+ tile(58,()=>{for(let j=0;j<6;j++){
+  const t=j*tau/6
+  line(IVORY,3,[32,32],[32+cos(t)*26,32+sin(t)*26])
+  for(const s of [-1,1])line(IVORY,3,[32+cos(t)*14,32+sin(t)*14],[32+cos(t+s*.34)*21,32+sin(t+s*.34)*21])
+ }})
+ tile(59,()=>line('#ffde3f',9,[39,7],[20,33],[42,29],[26,56]))
+ tile(60,()=>{for(let j=0;j<8;j++)line(IVORY,2,[32,32],[32+cos(j*PI/4)*20,32+sin(j*PI/4)*20])
+  line('#ffdf7b',5,...Array.from({length:28},(_,i)=>[32+cos(i*.26)*(18+i*.35),32+sin(i*.26)*(18+i*.35)]))
+ })
+ tile(61,()=>line('#fff4cf',4,...Array.from({length:45},(_,i)=>[32+cos(i*.38)*i*.6,32+sin(i*.38)*i*.6])))
+ tile(62,()=>{
+  oval(32,33,20,24,'#fff8df')
+  for(const s of [-1,1]){oval(32+s*9,29,3,5,INK);oval(32+s*14,38,4,2,'#ff91bb')}
+  oval(32,38,3,3,INK)
+ })
+ tile(63,()=>{a.fillStyle='white';a.fillRect(1,1,62,62)})
 }
 
+// u runs right when facing a fixture, d towards the guest. Flat returns and printed
+// facets share a mesh. The north-facing stock uses the same enamel kit as SipZip.
+function coldCase(F,B){
+ const pos=[],uv=[],rgb=[],idx=[],pigments=new Map()
+ const vertex=([u,y,d],c,s,t)=>{
+  if(!pigments.has(c))pigments.set(c,new T.Color(c))
+  const {r,g,b}=pigments.get(c)
+  pos.push(-d,y,u);rgb.push(r,g,b);uv.push(s/8,1-t/8)
+ }
+ function quad(p,q,r,s,c,h=c,id=63){
+  const n=pos.length/3,x=id%8+.04,y=Math.floor(id/8)+.04,right=x+(id<44?3.92:.92)
+  vertex(p,c,x,y+.92);vertex(q,c,right,y+.92);vertex(r,h,right,y);vertex(s,h,x,y)
+  idx.push(n,n+1,n+2,n,n+2,n+3)
+ }
+ function panel(u,y,d,w,h,ink,top=ink,id=63,tilt=0){
+  const a=cos(tilt)*w/2,b=sin(tilt)*w/2
+  quad([u-a,y-h/2,d+b],[u+a,y-h/2,d-b],[u+a,y+h/2,d-b],[u-a,y+h/2,d+b],ink,top,id)
+ }
+ const decal=(i,u,y,d,w,h=w,tilt=0)=>panel(u,y,d,w,h,ICE,ICE,i,tilt)
+ const lid=(i,u,y,d,w,h=w,c=ICE)=>quad([u-w/2,y,d+h/2],[u+w/2,y,d+h/2],[u+w/2,y,d-h/2],[u-w/2,y,d-h/2],c,c,i)
+ const bar=(u,y,d,w,h,l,c,lit=false)=>F.box(-d,B+y,-u,l,h,w,c,0,0,0,lit)
+ function finish(name){
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx)
+  const m=canvasMat('pantry-cold-prints',512,512,coldPrint)
+  m.vertexColors=true;m.alphaTest=.3;m.side=T.DoubleSide
+  const o=new T.Mesh(g,m);o.name=name;F.mesh(o,0,B,0)
+ }
+ return {bar,quad,panel,decal,lid,finish}
+}
+
+// Front stock has separate moulded feet, collars and seals. Shadow stock omits
+// the hidden mouldings, using a reduced profile behind the same silhouettes.
+function chilledPack(S,C,id,u,y,d,k,rear){
+ const {lathe,gem,star}=S,{lid,decal}=C
+ const turn=(rings,n=8,depth=1,shine=.1)=>lathe(u,y,d,rings,rear?5:n,depth,rear?.02:shine)
+ const label=(i,r,h,w,l=w)=>decal(i,u-r*.55,y+h,d+r*.84,w,l,-.58)
+ if(!rear)lid(63,u,y+.001,d,.227,.214,'#4d244c')
+ if(id===0){
+  const hot=(k>>1)%2,c=hot?'#cd1728':'#ef681c',amber=hot?'#fa4b19':'#ffae16'
+  turn(rear?[[0,.087,c],[.195,.096,amber],[.27,.042,c],[.288,.11,'#42e4ff'],[.354,0,c]]:
+   [[0,.075,'#682221'],[.023,.094,amber],[.063,.085,c],[.07,.092,IVORY],[.187,.096,'#fffad5'],[.195,.092,amber],
+    [.235,.044,c],[.27,.041,BRASS],[.274,.061,'#21439b'],[.282,.1,'#11d8ff'],[.298,.113,c],[.323,.105,c],[.349,.069,hot?'#ff4940':'#ff9925'],[.356,0,'#ffd984']])
+  if(!rear){
+   label(53+hot,.096,.127,.141,.125)
+   for(const j of [-1,0,1])star(u-.052+j*.031,y+.31+.006*j,d+.098+.015*j,.009,IVORY,4)
+  }
+ }else if(id===1){
+  // Offset neck and pearl feet. Waxing phases repeat down the gravity lane.
+  turn(rear?[[.015,.09,'#76366a'],[.18,.132,'#482767'],[.28,.045,'#ab677c',.042],[.356,0,IVORY]]:
+   [[.014,.075,'#82406a'],[.056,.128,'#ca6c82'],[.164,.14,'#ff9a96'],[.23,.114,'#c86a86',.018],
+    [.279,.046,'#ffa59c',.044],[.3,.05,BRASS,.044],[.31,.041,IVORY,.044],[.35,.024,'#ffdb94',.02],[.379,0,IVORY,-.032]],9,.78)
+  if(!rear){
+   for(const s of [-1,1])gem(u+.066*s,y+.023,d+.045,.021,.023,.026,IVORY,'#de9768',6)
+   gem(u-.048,y+.144,d+.054,.113,.124,.079,'#25294b','#d18484',9)
+   decal(48+Math.min(3,k>>1),u-.055,y+.15,d+.139,.211,.235,-.14)
+  }
+ }else if(id===2){
+  turn(rear?[[0,.123,'#9b2964'],[.2,.13,'#e4739d'],[.26,.105,'#fff0f2'],[.27,0,'#eba4bb']]:
+   [[0,.113,'#9c1e59'],[.024,.138,'#ff9bab'],[.065,.14,'#e53675'],[.067,.142,'#298a95'],[.153,.142,'#a1f8cf'],
+    [.16,.14,'#ff6496'],[.202,.136,'#ff9db0'],[.225,.105,'#f5538c'],[.232,.112,'#d6b2c8'],[.267,.112,ICE],[.268,0,IVORY]],9)
+  if(!rear){
+   label(52,.143,.117,.172,.164);lid(52,u,y+.27,d,.177)
+   for(let i=0;i<5;i++)star(u-.08+.03*i,y+.178+.014*sin(i*3.8),d+.141-.026*(i===0),.004,'#b72360',3,.77)
+  }
+ }else if(id===3){
+  const pink=k%4<2?'#f53c74':'#ff8165'
+  turn(rear?[[0,.079,'#a22662'],[.203,.076,pink],[.26,.032,IVORY],[.34,.035,'#ff9759'],[.358,0,BRASS]]:
+   [[0,.064,'#fb674e'],[.022,.082,'#ffa0be'],[.066,.079,pink],[.151,.079,'#ffd1b6'],[.21,.078,'#ff678c'],[.25,.034,'#ffd2cf'],
+    [.29,.029,'#ffccc9'],[.294,.041,BRASS],[.307,.041,'#ffeba9'],[.337,.044,pink],[.365,0,'#ffe581']],7)
+  if(!rear){
+   label(55,.079,.12,.124,.15)
+   for(const s of [-1,1])gem(u+s*.035,y+.184+.013*s,d+.073,.02,.011,.004,s>0?'#b447ac':'#ffa8b8',IVORY,4)
+  }
+ }else{
+  turn(rear?[[0,.1,'#a02821'],[.196,.12,'#d86e38'],[.216,0,IVORY]]:
+   [[0,.102,'#a42b1e'],[.045,.111,'#fa5035'],[.049,.111,'#a96135'],[.133,.116,'#f5bd7c'],[.135,.116,'#bd2314'],[.198,.12,'#ff7951'],[.2,.125,'#c1dbe7'],[.218,.125,ICE],[.219,0,'#eda486']])
+  if(!rear){
+   label(56,.117,.09,.109,.1)
+   label(56,.123,.169,.077,.058)
+  }
+ }
+}
+
+function coldCrown(S,C,len,tonic){
+ const {gem,star,hose,lathe}=S,{bar,panel,decal}=C
+ const w=tonic?1.75:1.44
+ bar(0,2.126,.225,len-.045,.316,.254,'#195460')
+ panel(0,2.126,.354,len-.07,.32,'#09203b','#157581')
+ bar(0,2.13,.36,w+.05,.328,.027,BRASS,true)
+ decal(tonic?36:32,0,2.13,.376,w,.296)
+ panel(0,1.964,.387,len,.033,'#a34334','#ffdc7a')
+ for(const s of [-1,1]){
+  const z=s*(len/2-.02)
+  panel(z,1.03,.383,.101,1.846,'#241b3c','#633452')
+  for(const j of [-1,0,1])panel(z+.033*j,1.025,.385,.012,1.84,'#814951',j?'#f8b164':'#c17a83')
+  for(const y of [.12,1.91])bar(z,y,.362,.119,.048,.062,BRASS,true)
+  for(let j=0;j<3;j++){
+   const t=s*(w/2+.012)
+   hose([[t,2,.349,.01],[t+s*(.13+.07*j),2.06+.062*j,.365,.073],[z-s*.04,2.07+.135*j,.352,0]],['#55bdad','#4bbdd8','#99efcd'][j],5,.3)
+  }
+  for(const j of [0,1,2]){
+   const u=s*(w*.4-j*.09)
+   lathe(u,1.947,.353,[[-.067+.015*j,0,'#9b99ff'],[0,.029,ICE]],5)
+  }
+ }
+ gem(-len/2+.022,1.69,.352,.094,.094,.038,INK,BRASS)
+ decal(58,-len/2+.022,1.69,.396,.155)
+ gem(-len/2+.022,1.49,.36,.081,.081,.033,IVORY,BRASS)
+ decal(57,-len/2+.022,1.49,.395,.125)
+ for(let j=-4;j<=4;j++)gem(j*.16,2.26,.185,.107,.102+.044*cos(j*2),.09,'#73eafb','#29789b',5)
+ // The copper feed follows the cabinet, leaving the roof and cross-aisle views open.
+ const span=len/2-.079
+ hose([[-span,2.16,.045,.036],[-span,2.612,.045,.036],[-span+.194,2.817,.045,.039],
+  [0,2.876,.045,.044],[span-.194,2.817,.045,.039],[span,2.612,.045,.036],[span,2.16,.045,.036]],'#ea843d',6)
+ for(const s of [-1,1]){
+  const p=s*span*.731
+  hose([[p,2.834,.045,.011],[p,2.622,.045,.011]],BRASS,4)
+  lathe(p,2.619,.045,[[-.127,0,'#ff8a26'],[-.01,.094,'#fff485'],[.021,.115,BRASS],[.065,.055,'#733759'],[.09,0,BRASS]],6)
+ }
+ if(tonic)for(let j=-3;j<=3;j++){
+  const p=j*.257
+  C.quad([p-.007,2.604,.064],[p+.007,2.604,.064],[p+.106,2.84,.064],[p-.106,2.84,.064],['#ee6044','#21b0ac',IVORY][(j+3)%3],'#ffd797')
+ }
+ if(tonic)return
+ // A temperature-reading glacier droplet peers over the copper return.
+ const u=-.25
+ hose([[u+.13,2.34,.18,.024],[u+.338,2.398,.2,.035],[u+.367,2.562,.2,.03]],'#bc83eb',6)
+ hose([[u+.322,2.406,.226,.011],[u+.352,2.505,.23,.011]],'#ff255c',5)
+ gem(u+.367,2.562,.2,.053,.053,.04,'#dfa8ff','#7359b5')
+ lathe(u,2.22,.168,[[0,.176,'#007cc0'],[.098,.278,'#77d5fa'],[.237,.212,'#98f4ff'],[.302,.102,'#e2f8ff',-.035],[.426,0,'#76caff',-.086]],12,.63,.14)
+ for(let j=-1;j<2;j++){
+  const x=u+.109*j,z=.334-.026*Math.abs(j)
+  gem(x,2.392-.021*Math.abs(j),z,.042,.053,.028,'#211744','#2f84c4')
+  gem(x-.01,2.413-.021*Math.abs(j),z+.025,.013,.016,.004,ICE,ICE,6)
+ }
+ for(const s of [-1,1]){
+  gem(u+s*.183,2.337,.296,.045,.026,.018,'#ffbe64','#ff7067',7)
+  gem(u+s*.156,2.298,.343,.052,.033,.03,ICE,'#68bdde',7)
+ }
+ gem(u,2.32,.347,.046,.032,.013,'#34133e')
+ gem(u,2.305,.361,.029,.012,.005,'#f35e8a')
+ star(u-.157,2.464,.28,.031,ICE,4)
+}
+
+function cooler(F,B,len,kind){
+ const [x,z]=F.P(0,0),S=enamelShop(x,B,z),C=coldCase(F,B)
+ const {bar,panel,decal,lid}=C,{gem,star,hose}=S,tonic=kind==='tonic'
+ bar(0,.004,0,len,.008,.8,'#251635')
+ bar(0,.091,0,len,.17,.77,'#512343')
+ bar(0,1.94,0,len,.08,.77,'#6e2d44')
+ for(const s of [-1,1])bar(s*len/2,1,0,.056,1.894,.758,'#6f364d')
+ bar(0,1,-.377,len,1.9,.04,'#38223d')
+ coldCrown(S,C,len,tonic)
+ for(let j=0;j<3;j++){
+  const y=1.515-j*.513,id=tonic?(j===2?4:3):j
+  const cool=tonic?'#36ebc6':['#a670ff','#ee85f7','#68ead0'][j]
+  panel(0,y+.217,-.35,len-.06,.446,cool,tonic?'#102d44':'#271439')
+  bar(0,y-.029,.012,len-.06,.055,.704,'#5c3860')
+  lid(63,0,y,.013,len-.07,.695,tonic?'#74bcab':'#976390')
+  panel(0,y-.031,.366,len-.05,.065,'#883b37','#ffd670')
+  panel(0,y-.017,.368,len-.065,.027,'#ffc6a3',ICE)
+  const n=[8,7,7,12,10][id],pitch=(len-.17)/n
+  for(let i=0;i<n;i++){
+   const u=(i-(n-1)/2)*pitch
+   chilledPack(S,C,id,u,y,-.17,i,true)
+   if(id===1&&i===4){
+    for(const s of [-1,1])bar(u+s*.137,y+.032,.129,.01,.059,.437,'#a4e2ef',true)
+    for(let q=0;q<5;q++)bar(u,y+.015,.012+q*.019,.114,.028,.009,'#85d5ec')
+   }else chilledPack(S,C,id,u,y,.186,i,false)
+  }
+  const t=tonic?-.23:-.235+.115*j
+  decal(id*4,t,y-.036,.395,.692,.145)
+  // Three distinct die-cut shelf companions, attached beside the price clips.
+  const u=t-.421,h=y+.005
+  if(id===0){
+   for(const s of [-1,1]){
+    hose([[u+s*.024,h-.01,.383,.007],[u+s*.042,h-.035,.383,.008],[u+s*.054,h-.04+s*.023,.383,.011]],'#ffb135',4)
+    gem(u+s*.057,h+.014,.383,.012,.014,.012,'#ff6242')
+   }
+   gem(u,h+.024,.363,.049,.052,.019,'#ffcb34','#f06b22')
+   S.lathe(u,h+.058,.374,[[0,.088,'#e64027'],[.039,.05,'#ff9536'],[.043,0,BRASS]],7,.21)
+   for(const s of [-1,1])gem(u+s*.018,h+.025,.385,.007,.012,.006,INK,INK,5)
+  }else if(id===1){
+   gem(u,h+.015,.354,.082,.076,.038,'#ca8eff','#6852c0')
+   hose([[u+.058,h+.06,.357,.032],[u-.014,h+.095,.358,.045],[u-.073,h+.088,.371,.018],[u-.1,h+.039,.375,0]],'#6133b8',6,.54)
+   for(const s of [-1,1])hose([[u+.032*s-.014,h+.024,.391,.004],[u+.032*s,h+.017,.391,.004],[u+.032*s+.014,h+.024,.391,.004]],INK,4)
+   star(u-.089,h+.038,.39,.018,BRASS,4)
+  }else if(id===2){
+   for(let n=0;n<6;n++)gem(u+.056*cos(n*PI/3),h+.047*sin(n*PI/3),.345,.032,.034,.023,'#ffb4c2','#cf3875',6)
+   gem(u,h,.36,.052,.05,.028,'#ff8db1','#ff5860')
+   for(const s of [-1,1])gem(u+s*.02,h+.004,.388,.007,.011,.006,INK,INK,5)
+   hose([[u-.058,h-.045,.389,.007],[u+.089,h+.03,.389,.006]],BRASS,5)
+   gem(u+.096,h+.042,.39,.019,.026,.006,IVORY,BRASS,6)
+  }else decal(id===3?55:56,u,h,.388,.155)
+ }
+ // Folded reserve cartons sit inside the drawer recess, behind its pull.
+ const count=tonic?6:5,w=(len-.16)/count
+ for(let i=0;i<count;i++){
+  const u=(i-(count-1)/2)*w,d=i===2?.341:.297
+  bar(u,.279,d-.143,w-.014,.197,.285,tonic?'#bc7455':'#eb8197')
+  panel(u,.347,d,w-.014,.115,tonic?'#f99c58':'#ff9aad',IVORY)
+  panel(u,.36,d+.004,.143,.029,'#602641')
+  panel(u,.223,d+.004,w-.013,.056,'#357577','#71b395')
+  decal(tonic?56:52,u,.257,d+.006,.134)
+ }
+ for(const s of [-1,1])for(let k=0;k<6;k++)panel(s*(len*.24+k*.032),.093,.388,.016,.078,'#181331')
+ bar(0,.102,.376,.261,.038,.045,BRASS,true)
+ star(-.234,.095,.39,.037,'#ffe161',4)
+ S.finish('Cold wall • '+kind);C.finish('Cold wall prints • '+kind)
+}
 
 // ---- Blueberry Current (Products #164; #163 and #165 retired): an alien gel snack, not a swim school -----------------------
 // #164 gives the starting point: glossy cobalt lettering with teal waves, purple berry blobs, a coral tail and gold and violet
@@ -797,26 +1061,40 @@ function prismmilk(F,B){
  // Softly lit recessed violet-teal back bands so the four-drink carriers gleam from Pantry Row
  box(d/2-.035,B+.62,0,.012,.92,w-.12,'#2a4a8a',0,0,0,true)
  box(d/2-.035,B+1.46,0,.012,.86,w-.12,'#466bc0',0,0,0,true)
- for(const cz of [-.31,.31])for(let t=0;t<4;t++){
-  const y=B+.18+t*.45
-  box(-.02,y,cz,.36,.02,.56,'#cdeff2')                                    // clear carrier tray
-  box(-.19,y+.075,cz,.012,.13,.56,'#cdeff2',0,0,0,true)
-  box(-.19,y+.012,cz,.014,.014,.56,BRASS)                                 // brass tray rim
-  beam([-.02,y+.185,cz-.24],[-.02,y+.185,cz+.24],.008,BRASS)              // arched carrier handle bar
-  for(const s of [-1,1])beam([-.02,y+.02,cz+s*.24],[-.02,y+.185,cz+s*.24],.008,TEAL)
-  COL.forEach((c,i)=>{
-   const z=cz-.21+i*.14
-   box(-.02,y+.02,z,.3,.012,.1,c,0,0,0,true)                             // glowing base
-   col(-.02,y+.012,z,.035,.105,c,true)
-   col(-.02,y+.07,z,.0365,.028,'#fff4dc')
-   col(-.02,y+.115,z,.018,.028,'#ffffff'); col(-.02,y+.142,z,.022,.018,c)
-  })
+ const [X,Z]=F.P(0,0),S=enamelShop(X,B,Z),C=coldCase(F,B)
+ const foot=['#1038c9','#6405d2','#ff5614','#f91074'],cap=['#a1faff','#e9c2ff','#ffe5b8','#ffc1d9']
+ for(const side of [-1,1])for(let t=0;t<4;t++){
+  const u=side*.307,y=.17+t*.454
+  C.bar(u,y,.082,.608,.042,.405,'#76486d')
+  C.panel(u,y,.287,.604,.045,'#ab4e3b','#ffcb6e')
+  C.bar(u,y+.039,.144,.585,.036,.211,'#b6e0ee')
+  C.panel(u,y+.047,.252,.577,.047,'#777de0',ICE)
+  S.hose([[u-.281,y+.037,.136,.012],[u-.281,y+.351,.136,.012,'#e6a1fb'],[u-.262,y+.39,.136,.014,ICE],
+   [u-.224,y+.406,.136,.013,'#f0b857'],[u+.228,y+.406,.136,.014,'#9eeef8'],[u+.263,y+.392,.136,.013,'#ffafdc'],
+   [u+.281,y+.35,.136,.014,ICE],[u+.281,y+.038,.136,.014,'#b376ff']],'#5fd8ef',5)
+  for(let i=0;i<4;i++){
+   const p=u+(i-1.5)*.134
+   C.lid(63,p,y+.059,.148,.133,.202,COL[i])
+   C.panel(p,y+.072,.253,.132,.029,COL[i],cap[i])
+   S.lathe(p,y+.059,.145,[[0,.05,cap[i]],[.019,.061,foot[i]],[.134,.061,COL[i]],[.184,.058,cap[i]],
+    [.22,.038,cap[i]],[.239,.038,'#996584'],[.246,.044,IVORY],[.276,.044,ICE],[.278,0,'#ffffff']],8,1,.21)
+   C.decal(44+i,p-.011,y+.173,.208,.068,.082,-.17)
+   S.star(p-.037,y+.223,.192,.01,ICE,4,.24,1.65)
+   S.gem(p,y+.4,.15,.032,.009,.006,IVORY,COL[i],5)
+  }
+  C.decal(20,u+.018,y+.034,.291,.339,.074)
+  // Little prism cutout with two bright eyes, edged by the four reflected beams.
+  for(let i=0;i<4;i++)C.quad([u-.203,y+.036,.279],[u-.144,y+.01+i*.013,.279],[u-.144,y+.023+i*.013,.279],[u-.203,y+.044,.279],COL[i],cap[i])
+  S.star(u-.202,y+.05,.28,.063,BRASS,4,.54)
+  S.gem(u-.202,y+.05,.286,.037,.032,.012,'#21123e','#793586',7)
+  for(const s of [-1,1])S.gem(u-.202+s*.015,y+.055,.301,.007,.011,.004,'#71fdff',ICE,5)
  }
+ C.decal(40,0,2.25,.318,w,.3)
+ S.finish('Prismmilk • graduated flights');C.finish('Prismmilk • drop marks')
  // Framed Prismmilk header (exact spelling preserved) on both north and south faces
  box(0,B+2.25,0,d+.02,.34,w+.06,'#1c4f5c')
  box(0,B+2.43,0,d+.04,.028,w+.08,BRASS)
  box(0,B+2.07,0,d+.04,.024,w+.08,COPPER)
- sign('Prismmilk',-d/2-.015,B+2.25,0,w,.3,'#2d8f9a',W,'#e9fbff')
  // Back face (C07): guests walking Pantry Row from the south met a blank maroon slab. Repeat the header and the four
  // flavour colours on the back panel (its face is at x d/2+.02) so the unit reads from both lanes.
  sign('Prismmilk',d/2+.03,B+2.25,0,w,.3,'#2d8f9a',W+PI,'#e9fbff')
@@ -1314,19 +1592,38 @@ export default function build(){
   box(X+.27,Y1+.28,zc,.5,.56,z1-z0+.1,'#5a2c47')                                        // plum planter trough
   box(X+.27,Y1+.58,zc,.56,.05,z1-z0+.16,TEAL)                                           // teal rim
   box(X+.27,Y1+.6,zc,.46,.03,z1-z0,'#4a3326')                                           // soil
-  const tower=(z,k)=>{
-   const H=3.1
-   col(X+.27,Y1+.62,z,.05,H-.62,'#fff2cd',true)                                        // lit ivory column
-   for(let t=0;t<4;t++){
-    const y=Y1+1.05+t*.58, r=.21
-    put('post',X+.27,y,z,r,.04,r,TEAL); put('post',X+.27,y+.035,z,r*.88,.03,r*.88,'#5a3b2f')
-    for(let q=0;q<6;q++){const a=q*tau/6+t+k,lr=r*.78
-     put('stone',X+.27+cos(a)*lr,y+.13,z+sin(a)*lr,.085,.09+.03*((q+t+k)%3),.085,['#4fae5a','#86cf63','#2f8f6a'][(q+t)%3])}
-   }
-   put('seed',X+.27,Y1+H+.1,z,.07,.07,.07,ORANGE,0,0,0,true)
+  const G=coldCase(frame(X,zc,PI),Y1)
+  G.panel(0,1.96,.055,1.41,2.79,'#196860','#132139')
+  for(const s of [-1,1]){
+   G.bar(s*.753,1.95,.237,.042,3.69,.123,'#753647')
+   G.panel(s*.753,1.97,.301,.019,3.64,'#c36338','#ffcb6f')
+   for(let i=0;i<4;i++)G.panel(s*.47,.18+i*.061,.524,.29,.026,'#1b102d')
   }
-  ;[13.62,14.0,14.38].forEach((z,k)=>tower(z,k))
-  for(let q=0;q<9;q++)put('stone',X+.4+((q*.37)%.2),Y1+.68,z0+.05+q*.16,.09,.09,.09,['#4fae5a','#86cf63','#2f8f6a'][q%3])   // trough greens
+  G.decal(55,0,.29,.526,.378)
+  for(let i=-1;i<=1;i++){
+   const u=i*.439,z=zc+u
+   G.panel(u,1.965,.062,.39,2.64,'#214558','#20927e')
+   G.bar(u,1.873,.265,.064,2.55,.071,IVORY,true)
+   G.bar(u+.104,1.856,.21,.016,2.51,.019,'#65efce',true)
+   for(let t=0;t<5;t++){
+    const y=.59+t*.561
+    if(t){
+     put('flute',X+.27,Y1+y,z,.205,.074,.205,'#318374',PI)
+     G.panel(u,y,.478,.313,.03,'#fd9234','#fff2b4')
+    }
+    for(const s of [-1,1])for(let n=0;n<3;n++){
+     const a=u+s*(.052+n*.065),h=y+.402-n*.072+.028*sin(t*6+i+n),b=.39-n*.022
+     const p=[u,y+.04,b],q=[a,h,b-.027],r=[a-s*.062,h-.062,b+.046],v=[a+s*.021,h-.104,b],m=[a-s*.103,h-.114,b]
+     G.quad(p,v,q,r,'#084356','#9ade65');G.quad(p,r,q,m,'#066666','#49d299')
+    }
+    put('stone',X+.41,Y1+y+.225,z,.061,.114,.058,'#ff9620',0,0,0,true)
+    G.panel(u,y+.236,.464,.016,.088,'#ffc921',IVORY)
+   }
+   put('round',X+.274,Y1+3.211,z,.102,.098,.102,'#ffa042',0,0,0,true)
+   G.panel(u,3.221,.377,.043,.051,'#fff8bf')
+   G.bar(u,3.326,.27,.169,.037,.159,BRASS)
+  }
+  G.finish('Grown right here • blossom towers')
   box(X+.3,Y1+3.62,zc,.06,.36,1.5,'#7a3a6a')
   sign('Grown right here',X+.335,Y1+3.62,zc,1.42,.32,'#7a3a6a',PI/2,'#ffe7b0')
   box(X+.3,Y1+3.84,zc,.07,.03,1.5,TEAL,0,0,0,true)                                      // lit top edge for night
