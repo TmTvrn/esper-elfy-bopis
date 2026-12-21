@@ -39,6 +39,8 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 
 [Set 06 · crew life, arrival service, dining and the family bypass](06/README.md)
 
+[Set 07 · six grins, a portal, alien provisions and the race table](07/README.md)
+
 ## One offline comparison
 
 Run the following from the repository root after downloading the contact sheets via Git LFS.
