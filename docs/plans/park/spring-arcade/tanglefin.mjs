@@ -9,7 +9,7 @@ import {V,ctx,cos,sin,tau} from './model.mjs'
 import {ANCHOR} from './boh.mjs'
 
 // 60 / 30 / 10: green and teal hull, pink tentacles and sacs, amber light and orange eyes.
-const K={hull:'#2f6f58',hullD:'#1d4a42',hullL:'#4a9a72',keel:'#173836',brass:'#d9ab5b',brassD:'#a47a3c',iron:'#2a2c3d',
+const K={hull:'#137061',hullD:'#103e48',hullL:'#48a882',keel:'#132b3a',brass:'#ffc046',brassD:'#bb6925',iron:'#2a2c3d',
  pink:'#ff8fa8',pink2:'#f2708f',pink3:'#ffb4a6',lilac:'#cf8fd0',lilac2:'#a77fd6',orange:'#ff8a3a',orangeD:'#d9622b',
  cream:'#fbe6d3',amber:'#ffb845',glow:'#ffe3a1',dark:'#2a1426',maw:'#40142a',sac:'#f6d3b6',fin:'#5db596',finD:'#2f7a68',
  steam:'#efe5ea',wood:'#b8905c',woodD:'#8a6a42'}
@@ -20,7 +20,7 @@ const faceQ=n=>new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.
 
 // ---- one merged, vertex-coloured mesh per pose for every tentacle and stalk ---------------------
 const mesher=()=>({pos:[],col:[],idx:[],n:0})
-function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.55}={}){
+function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.7}={}){
  const curve=new T.CatmullRomCurve3(pts.map(p=>V(...p)),false,'centripetal')
  const N=Math.max(8,Math.ceil(curve.getLength()/step)),base=M.n
  let nrm=null
@@ -31,7 +31,7 @@ function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.55}={}){
    const b=new T.Vector3().crossVectors(t,nrm),r=rfn(s),c=cfn(s)
    for(let k=0;k<seg;k++){
      const a=k/seg*tau,o=nrm.clone().multiplyScalar(cos(a)*r*flat).addScaledVector(b,sin(a)*r)
-     M.pos.push(p.x+o.x,p.y+o.y,p.z+o.z);M.col.push(c.r,c.g,c.b)
+     M.pos.push(p.x+o.x,p.y+o.y,p.z+o.z);const h=.87+.26*o.y/r;M.col.push(c.r*h,c.g*h,c.b*h)
    }
  }
  for(let i=0;i<N;i++)for(let k=0;k<seg;k++){
@@ -45,11 +45,11 @@ function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.55}={}){
 }
 const ramp=(a,b,p=1.6)=>{const A=new T.Color(a),B=new T.Color(b);return s=>A.clone().lerp(B,Math.pow(s,p))}
 const taper=(r,k=.8)=>s=>r*Math.pow(1-s,k)+.05
-const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#3a1228'})
+const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#141127'})
 // A tentacle tube with a small lit bulb at the tip: reads as a sucker pad by day and a glow-tip at night.
 function limb(M,pts,rfn,cfn,opt,bulb=.22){
  addTube(M,pts,rfn,cfn,opt)
- const t=pts[pts.length-1];if(bulb)ctx.put('seed',t[0],t[1],t[2],bulb,bulb,bulb,'#ffb0c8',0,0,0,true)
+ const t=pts[pts.length-1];if(bulb)ctx.put('round',t[0],t[1],t[2],bulb,bulb,bulb,'#ffb0c8',0,0,0,true)
 }
 function flush(P){
  const g=new T.BufferGeometry(),M=P.M
@@ -93,49 +93,150 @@ function top(x,z=0){
  for(const {c,r} of HE){const a=(x-c[0])/r[0],b=z/r[2],k=1-a*a-b*b;if(k>0)y=Math.max(y,c[1]+r[1]*Math.sqrt(k))}
  return y
 }
-function section(x){
- let best={cy:0,ry:0,rz:0}
- for(const {c,r} of HE){const a=(x-c[0])/r[0];if(Math.abs(a)>=1)continue;const f=Math.sqrt(1-a*a);if(r[1]*f>best.ry)best={cy:c[1],ry:r[1]*f,rz:r[2]*f}}
- return best
+// Lightweight ruled surfaces for enamel, rolled brass edges and fins. All three
+// materials on the airframe share the same vertex-coloured draw with its feelers.
+function sheet(P,n,m,vertex,closed=false){
+ const M=P.M,base=M.n,stride=closed?n:n+1
+ for(let j=0;j<=m;j++)for(let i=0;i<stride;i++){
+   const [p,c]=vertex(i/n,j/m,j),[x,y,z]=P.W(p),t=c.isColor?c:new T.Color(c)
+   M.pos.push(x,y,-z);M.col.push(t.r,t.g,t.b);M.n++
+   if(j&&i<n){
+     const a=base+stride*(j-1)+i,b=base+stride*(j-1)+(i+1)%stride
+     M.idx.push(a,b,a+stride,b,b+stride,a+stride)
+   }
+ }
 }
-// Round window: brass bezel, lit glass, a brighter core. Lit parts read in grey as the lightest value on the hull.
+function enamel(P,[x,y,z],[rx,ry,rz],shade,base,high,n=24){
+ const low=ramp(shade,base,.86),sky=ramp(base,high,1.6)
+ sheet(P,n,12,(u,v)=>{
+   const a=tau*u,b=(v-.5)*Math.PI,h=sin(b)
+   return [[x+rx*cos(a)*cos(b),y+ry*h,z+rz*sin(a)*cos(b)],h<0?low(1+h):sky(h)]
+ },true)
+}
+// Sweep a rolled hoop over the two intersecting lobes. The tapered sidewalls
+// follow the actual hull at each station, including the join below the bow.
+function harness(P,x,width,brass){
+ const profile=[[-.6,-.08,K.keel],[-.58,.11,K.brassD],[-.43,.23,K.brass],[.4,.23,'#ffc44a'],[.58,.11,K.brassD],[.6,-.08,K.keel]]
+ const edge=(x,a,d)=>{
+   let r=0
+   for(const {c,r:[rx,ry,rz]} of HE){
+     const f=(x-c[0])/rx,A=(sin(a)/ry)**2+(cos(a)/rz)**2,B=sin(a)*c[1]/ry**2
+     const D=B*B+A*(1-f*f-(c[1]/ry)**2)
+     if(D>0)r=Math.max(r,(B+Math.sqrt(D))/A)
+   }
+   return [x,(r+d)*sin(a),(r+d)*cos(a)]
+ }
+ sheet(P,28,5,(u,v,j)=>{
+   const [dx,d,c]=profile[j]
+   return [edge(x+dx*width,tau*u,d),brass?c:j===2?'#379888':'#12464c']
+ },true)
+ if(brass)for(let i=0;i<10;i++){
+   const a=(i+.4)*tau/10,q=faceQ([0,sin(a),cos(a)])
+   P.put('post',edge(x,a,.24),[.37,.14,.37],'#a5531e',q)
+   P.put('post',edge(x,a,.35),[.29,.18,.29],'#ffcf56',q)
+ }
+}
 function port(P,x,y,side,r,core=true){
  const s=surf(x,y,side);if(!s)return
- const nq=faceQ(s.n),at=d=>[x+s.n[0]*d,y+s.n[1]*d,s.z+s.n[2]*d]
- P.put('post',at(.02),[r*1.3,.42,r*1.3],K.brassD,nq)
- P.put('post',at(.2),[r,.42,r],K.amber,nq,true)
- if(core)P.put('post',at(.32),[r*.52,.4,r*.52],K.glow,nq,true)
+ const at=d=>[x+s.n[0]*d,y+s.n[1]*d,s.z+s.n[2]*d]
+ const n=core?[s.n[0]-.24,s.n[1]*.55,s.n[2]]:s.n,nq=faceQ(n)
+ const disk=(d,k,w,col,lit=false)=>P.put('post',at(d),[k*r,w,k*r],col,nq,lit)
+ if(!core){disk(.08,1.25,.32,K.brassD);disk(.25,.77,.14,K.amber,true);return}
+ disk(.13,1.23,.92,'#192d3c')
+ disk(.54,1.17,.54,'#ad5923');disk(.76,1.08,.33,K.brass)
+ disk(.915,.87,.12,'#a9571e');disk(.98,.78,.09,'#ffb525',true)
+ disk(1.025,.59,.06,'#ffeb88',true)
+ // A projecting brow, so the glass remains legible from below.
+ const rim=t=>{
+   const v=new T.Vector3(t*r,0,side*(.93+.34*(1-t*t))*r).applyQuaternion(nq)
+   const [a,b,c]=at(.85)
+   return [a+v.x,b+v.y,c-v.z]
+ }
+ P.tube([-.76,-.4,0,.4,.76].map(rim),s=>.1+.155*sin(s*Math.PI),ramp('#3d2530','#674038'),{seg:6})
 }
-function pod(P,x,y,side,r){
- const s=surf(x,y,side);if(!s)return
- P.put('seed',[x+s.n[0]*r*.5,y+s.n[1]*r*.5,s.z+s.n[2]*r*.5],[r,r*.85,r],K.orange)
- P.put('seed',[x+s.n[0]*r*1.3,y+s.n[1]*r*1.3,s.z+s.n[2]*r*1.3],[r*.4,r*.4,r*.4],K.amber,0,true)
+function flipper(P,side,droop){
+ const tip=(u,v)=>{
+   const bend=sin(v*Math.PI),w=(4.8+1.7*bend)*(1-v**2.3)
+   return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v),side*(4.05+9.2*v)]
+ }
+ const underside=ramp('#074458','#4ab0a2'),top=ramp('#11695d','#9af5b8')
+ for(const k of [-1,1])sheet(P,12,10,(t,v)=>{
+   const u=t*2-1,p=tip(u,v)
+   p[1]+=k*.22*(1-u*u)*(1-v)
+   return [p,(k<0?underside:top)(Math.max(0,1-Math.abs(u)**4-v**6))]
+ })
+ for(let i=-4;i<=4;i++){
+   const pts=Array.from({length:7},(_,j)=>tip(i/4,j/6))
+   P.tube(pts,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),ramp('#123242','#117168'),{seg:5,step:1.15})
+ }
+}
+// The paddle shaft sits diagonally across the stern so both the slipway
+// and the apron see through its spokes. All dimensions refer to that shaft.
+function paddle(P){
+ const a=-.85,R=3.56,angle=q_(0,a,0)
+ const loc=(x,y,z)=>[-11.7+x*cos(a)-z*sin(a),8.25+y,1.85+x*sin(a)+z*cos(a)]
+ const spoke=(t,r,z)=>loc(cos(t)*r,sin(t)*r,z)
+ const axle=angle.clone().multiply(q_(Math.PI/2))
+ for(const side of [-1,1]){
+   const z=side*1.18
+   sheet(P,32,4,(u,v,j)=>{
+     const [r,d,c]=[[R-.29,-.13,'#9d3f23'],[R,-.13,'#ed8022'],[R+.07,.1,'#ffb325'],[R-.26,.14,'#ff7922'],[R-.29,-.13,'#a23d1d']][j]
+     return [spoke(tau*u,r,z+side*d),c]
+   },true)
+   for(let i=0;i<10;i++){
+     const t=(i+.15)*tau/10
+     P.beam(spoke(t-.27,.7,z),spoke(t,3.4,z),.125,'#f9972b')
+     P.put('round',spoke(t,R-.12,z+side*.16),[.18,.18,.18],K.brass)
+     if(side<0){
+       const q=angle.clone().multiply(q_(0,0,t-.32))
+       P.put('box',spoke(t,2.85,0),[1.25,.25,2.26],'#126563',q)
+       P.put('box',spoke(t-.055,3.34,0),[.3,.37,2.3],'#46baa2',q)
+     }
+   }
+   for(const d of [-1,1]){
+     const foot=loc(d*1.95,0,side*1.7)
+     foot[0]=Math.max(-12.3,foot[0]);foot[1]=Math.max(1.3,top(foot[0],foot[2])-.1)
+     P.beam(loc(0,0,side*1.68),foot,.29,K.iron)
+     P.put('post',foot,[.49,.55,.49],K.brassD)
+   }
+   P.put('post',loc(0,0,1.45*side),[.9,.65,.9],K.brassD,axle)
+   P.put('post',loc(0,0,1.81*side),[.72,.21,.72],K.brass,axle)
+   P.put('post',loc(0,0,2*side),[.28,.38,.28],K.iron,axle)
+ }
+ P.put('post',loc(0,0,0),[.51,3.35,.51],K.brass,axle)
+}
+function bridge(P,X,y){
+ // Two rails around the bridge, with a ladder down the port side.
+ for(let i=0;i<14;i++){
+   const t=i/14*tau,at=(a,h)=>[X+3.62*cos(a),y+h,3.62*sin(a)]
+   P.beam(at(t,0),at(t,1.02),.07,K.brassD)
+   for(const h of [.4,1])P.beam(at(t,h),at(t+tau/14,h),.065,K.brass)
+ }
+ for(const dx of [-.36,.36])P.beam([X+dx,y-3.2,-3.65],[X+dx,y+1,-3.65],.085,K.brass)
+ for(let i=0;i<9;i++)P.beam([X-.36,y-3+i*.43,-3.65],[X+.36,y-3+i*.43,-3.65],.073,K.brass)
+ // Small windsock mast on the far wing
+ const x=-6.25,z=2.1
+ P.beam([x,4,z],[x,14.2,z],.09,K.iron)
+ P.put('round',[x,14.27,z],[.2,.22,.2],K.amber,0,true)
+ sheet(P,5,1,(u,v)=>[[x-2.7*u,13.45+(v-.5)*1.65*(1-u),z+2.4*u+.3*sin(u*tau)],v?'#ff927d':'#ef3057'])
 }
 function eye(P,c,r,look,iris=K.orange){
  const l=Math.hypot(...look),d=look.map(v=>v/l)
- P.put('seed',c,[r,r,r],K.cream)
- P.put('seed',c.map((v,i)=>v+d[i]*r*.55),[r*.62,r*.62,r*.62],iris)
- P.put('seed',c.map((v,i)=>v+d[i]*r*.92),[r*.3,r*.3,r*.3],K.dark)
+ P.put('round',c,[r,r,r],K.cream)
+ P.put('round',c.map((v,i)=>v+d[i]*r*.55),[r*.62,r*.62,r*.62],iris)
+ P.put('round',c.map((v,i)=>v+d[i]*r*.92),[r*.3,r*.3,r*.3],K.dark)
 }
 
 function hull(P,o={}){
  const {finDroop=-.3,steam=true,look=[1,-.4,.2]}=o
- // body: two overlapping bulbs, a darker belly and a keel
- P.put('seed',[-3.5,.4,0],[10.2,5.3,6.4],K.hull)
- P.put('seed',[2.5,-.4,0],[8.2,4.4,5.2],K.hull)
- P.put('seed',[-2.5,-2.9,0],[9,2.8,5.3],K.hullD)
- P.put('box',[-1,-5.0,0],[17,.5,1.6],K.keel)
- P.put('box',[-12.2,-.5,0],[1.6,2,1.4],K.hullD)
- P.put('seed',[-13.4,.2,0],[2.2,2.6,2.2],K.hullL) // stern knuckle
- // panel bands with riveted rows
- for(const [i,x] of [-11,-8.2,-5.4,-2.6,.2,3,5.8].entries()){
-   const s=section(x),brass=i%2===0
-   P.put('band',[x,s.cy,0],[s.rz*1.035,s.ry*1.035,brass?26:40],brass?K.brass:K.hullL,[0,Math.PI/2,0])
-   if(brass)for(let a=0;a<22;a++){
-     const t=a/22*tau
-     for(const dx of [-.62,.62])P.put('seed',[x+dx,s.cy+s.ry*1.04*sin(t),s.rz*1.04*cos(t)],[.14,.14,.14],K.brassD)
-   }
- }
+ // Enamel gradients stay attached to these same hull profiles in all three poses.
+ for(const [i,{c,r}] of HE.entries())enamel(P,c,r,'#102838',i?'#16636a':'#137264',i?'#48b4a4':'#64cda2')
+ enamel(P,[-2.5,-2.9,0],[9,2.8,5.3],'#11233b','#143c49','#2e7763')
+ P.put('box',[-1,-5,0],[17,.5,1.6],K.keel)
+ P.put('box',[1,-5.29,0],[12,.33,1.32],'#223047')
+ enamel(P,[-13.05,.2,0],[2.74,2.42,2.5],'#173641','#206c61','#60c59c',16)
+ for(const x of [-11.6,-7.53,-2.86,1.83,6.35])harness(P,x,x===-11.6?1.05:.73,true)
+ for(const x of [-9.55,8.72])harness(P,x,.58,false)
  // bow collar: a wide flared throat tipped down, ringed with bands and lipped in pink
  const A=[cos(.3),-sin(.3),0],M=[12,-1.6,0],cq=q_(0,0,Math.PI/2-.3),R0=3.6
  const at=t=>[M[0]-A[0]*t,M[1]-A[1]*t,0]
@@ -156,23 +257,21 @@ function hull(P,o={}){
    port(P,-5,1.6,side,1.45);port(P,-.6,.9,side,1.7);port(P,4,.3,side,1.45)
    for(let x=-11;x<=8;x+=2.2)port(P,x,-2,side,.42,false)
    for(let x=-10;x<=7;x+=2.5)if(Math.abs(x+.6)>3)port(P,x,3.3,side,.34,false)
-   for(const [x,y,r] of [[-8,0,.55],[7,-.2,.5],[-2.5,-1.1,.5],[2,-1.5,.5],[9.2,1.2,.45]])pod(P,x,y,side,r)
  }
- // lift: float bladders strapped to the flanks, swept fins and a tail
- for(const side of [-1,1])for(const [x,y,r] of [[-9.5,2.4,1.7],[-5.6,3.8,1.9],[-1.2,4.0,1.8],[3,3.4,1.5]]){
-   const s=surf(x,y,side);if(!s)continue
-   const c=[x+s.n[0]*r*.38,y+s.n[1]*r*.38,s.z+s.n[2]*r*.38]
-   P.put('seed',c,[r*1.15,r*.85,r*.85],i_(x)?K.sac:K.pink3)
-   P.put('band',[c[0],c[1],c[2]],[r*.88,r*.9,16],K.brassD,[0,Math.PI/2,0])
- }
+ // Cantilevered saddles sit just above the brows and grip each melon
+ // with a broad leather cinch. The undersides fall into plum shadow.
  for(const side of [-1,1]){
-   const rx=side>0?-Math.PI/2+finDroop:Math.PI/2-finDroop
-   P.put('half',[-4.2,-2.4,side*4.6],[8,6.4,.4],K.fin,q_(0,.28*side,0).multiply(q_(rx)))
-   P.put('half',[-4.2,-2.38,side*4.6],[5.4,4.2,.46],K.finD,q_(0,.28*side,0).multiply(q_(rx)))
-   P.put('half',[-12.3,.6,side*1.2],[4,3.4,.3],K.fin,q_(0,.15*side,0).multiply(q_(side>0?-Math.PI/2+.1:Math.PI/2-.1)))
+   for(const [x,y,r] of [[-8.15,3.61,2.02],[-3.48,4.52,2.1],[1.12,4.25,1.83],[5.32,3.22,1.54]]){
+     const z=side*(surf(x,y-1.1)?.z||3.32)
+     P.put('round',[x,y-.58*r,z],[1.02*r,.37*r,.76*r],'#523437')
+     enamel(P,[x,y,z],[1.18*r,.89*r,.88*r],'#9b4355','#ff967c','#ffe3ac',16)
+     sheet(P,16,3,(u,v,j)=>{
+       const [dx,k,c]=[[-.26,.87,'#804022'],[-.23,.913,'#f3a044'],[.22,.913,'#da7b2e'],[.26,.87,'#643022']][j]
+       return [[x+dx*r,y+k*r*sin(tau*u),z+k*r*cos(tau*u)],c]
+     },true)
+   }
+   flipper(P,side,finDroop)
  }
- P.put('saw',[-11.6,4.9,0],[-4.2,4.2,.35],K.finD)
- P.put('saw',[-11.3,5.0,0],[-2.8,2.8,.45],K.fin)
  // belly cargo hatch and work lamp
  P.put('box',[1.5,-4.6,0],[5.2,.35,3.2],K.keel)
  P.put('box',[1.5,-4.82,0],[3.6,.2,2],K.amber,0,true)
@@ -183,36 +282,28 @@ function hull(P,o={}){
  for(const [r,h,c] of tiers){P.put('post',[X,y+h/2,0],[r,h,r],c);lv.push(y);y+=h}
  for(let a=0;a<8;a++){
    const t=a/8*tau+.2
-   P.put('box',[X+3.32*cos(t),lv[1]+1.35,3.32*sin(t)],[.34,1.5,1],K.amber,[0,Math.PI/2+t,0],true)
-   if(a%2===0)P.put('box',[X+2.52*cos(t+.4),lv[3]+1.1,2.52*sin(t+.4)],[.3,1.1,.8],K.glow,[0,Math.PI/2+t+.4,0],true)
+   P.put('box',[X+3.24*cos(t),lv[1]+1.28,3.24*sin(t)],[.34,1.55,1.66],K.amber,[0,t,0],true)
+   if(a%2===0)P.put('box',[X+2.52*cos(t+.4),lv[3]+1.1,2.52*sin(t+.4)],[.28,1.25,1.28],K.glow,[0,t+.4,0],true)
  }
  for(let a=0;a<6;a++){
    const t=a/6*tau
    P.put('box',[X+3.95*cos(t),lv[2]+.52,3.95*sin(t)],[.55,.45,.55],K.brass,[0,Math.PI/2+t,0])
-   P.put('spire',[X+2.5*cos(t+.5),lv[4]+1.2,2.5*sin(t+.5)],[.5,2.4,.5],K.brassD)
+   P.put('box',[X+1.69*cos(t+.5),lv[5]+.75,1.69*sin(t+.5)],[.17,1.13,1.06],K.amber,[0,t+.5,0],true)
  }
- P.put('spire',[X,y+1.9,0],[2,3.8,2],K.orangeD)
+ P.put('spire',[X,y+1.9,0],[2.4,3.8,2.4],'#de5e23')
+ P.put('flute',[X,y+.67,0],[2.52,1.36,2.52],K.orange)
  P.put('band',[X,y+.3,0],[1.95,1.95,26],K.brass,[Math.PI/2,0,0])
  P.put('spire',[X,y+4.9,0],[.3,2.8,.3],K.brassD)
- P.put('seed',[X,y+6.5,0],[.5,.5,.5],K.orange)
- P.put('seed',[X,y+6.5,0],[.24,.24,.24],K.amber,0,true)
+ P.put('round',[X,y+6.5,0],[.5,.5,.5],K.orange)
+ P.put('round',[X,y+6.5,0],[.24,.24,.24],K.amber,0,true)
  // chimneys with flared lips and steam
- for(const [x,z,h] of [[-6.2,1.9,3.8],[-6.9,-.1,3.1],[-6.2,-2,3.5]]){
+ for(const [x,z,h] of [[1.72,1.52,5.9],[2.48,.11,5.56],[1.98,-1.52,6.56]]){
    const b=top(x,z)-.3
    P.put('post',[x,b+h/2,z],[.42,h,.42],K.iron,[0,0,.1])
    P.put('flute',[x-.2,b+h+.1,z],[.72,.7,.72],K.iron,[Math.PI,0,.1])
    P.put('band',[x-.1,b+h*.55,z],[.46,.46,10],K.brass,[Math.PI/2,0,.1])
-   if(steam)for(let i=0;i<3;i++)P.put('round',[x-.9-i*1.3,b+h+1.2+i*.8,z+.15*i],[.5+i*.3,.42+i*.25,.5+i*.3],K.steam)
+   if(steam)for(let i=0;i<3;i++)P.put('round',[x+.55+i*1.36,b+h+1.39+i*1.06,z-.84*i],[.68+i*.39,.7+i*.37,.71+i*.34],i===0?'#d6c2e6':'#fffaf9')
  }
- // paddle wheel on a trestle at the stern
- const hx=-10,hy=8.3
- P.put('post',[hx,hy,0],[.55,3.6,.55],K.brass,[Math.PI/2,0,0])
- for(const z of [-1.5,1.5]){
-   P.put('band',[hx,hy,z],[3.3,3.3,8],K.brass)
-   for(let a=0;a<8;a++){const t=a/8*tau;P.beam([hx,hy,z],[hx+3.3*cos(t),hy+3.3*sin(t),z],.1,K.brassD)}
- }
- for(let a=0;a<8;a++){const t=a/8*tau+.2;P.put('box',[hx+3.05*cos(t),hy+3.05*sin(t),0],[1,.16,3.2],K.orangeD,[0,0,t])}
- for(const z of [-2.4,2.4]){P.beam([hx,hy,z*.6],[hx+1.8,top(hx+1.8,z)-.2,z*1.3],.17,K.iron);P.beam([hx,hy,z*.6],[hx-1.6,top(hx-1.6,z)-.2,z*1.3],.17,K.iron)}
  // eye stalks (merged tubes) and a pair of aft booms
  const orange=ramp(K.orangeD,K.orange)
  P.tube([[9.8,2.6,1.9],[11.2,5.1,2.5],[13.4,6.6,3.6],[14.8,6.5,4.8],[15.3,5.1,5.2]],s=>.32-.1*s,orange)
@@ -221,37 +312,43 @@ function hull(P,o={}){
  eye(P,[3.1,10.0,-3.5],.9,look,K.pink2)
  P.tube([[-4.3,3,3.8],[-4.6,5.2,4.9],[-3.9,7.2,5.4]],s=>.24-.06*s,orange)
  eye(P,[-3.8,7.6,5.4],.62,look,K.orange)
- for(const side of [-1,1]){
-   P.tube([[-10.5,.2,side*4.6],[-12.6,1.6,side*6.4],[-15.2,2.2,side*7.2],[-16.8,1.7,side*7.4]],s=>.62-.22*s,ramp(K.hullL,K.orangeD))
-   P.put('seed',[-17,1.6,side*7.4],[1,1,1],K.orange)
-   P.put('seed',[-17.7,1.6,side*7.4],[.55,.55,.55],K.amber,0,true)
+ // A staggered pair of amber lens stalks. Their lit domes point astern.
+ for(const [i,y] of [1.62,4.48].entries()){
+   const x=-19.5-i*.5,z=5.45+i*1.97
+   P.tube([[-10,1.05,2.45-i*3.2],[-12.1,1.21+i*.7,3.13],[-15.73,y-.2,z-.8],[x+1,y+.32,z],[x,y,z]],s=>.46-.18*s,ramp('#813431','#ff872a'))
+   P.put('round',[x,y,z],[1.03,.96,.96],K.orangeD)
+   P.put('round',[x-.56,y,z-.16],[.88,.8,.8],K.amber,0,true)
+   P.put('round',[x-1.1,y+.12,z-.34],[.4,.46,.44],K.glow,0,true)
  }
+ paddle(P)
+ bridge(P,X,lv[2]+.14)
  lookout(P)
 }
-const i_=x=>Math.floor(x*.7)%2===0
 
 // ---- the lookout: an original alien "peeper" on a spring neck, tripod legs, three eyes and a pennant ----
 function lookout(P){
- const S=1.4,bx=4.5,bz=1.1,by=top(bx,bz)-.05
+ const S=1.48,bx=-6.2,bz=-.1,by=7.3
+ P.put('post',[bx,by-.16,bz],[1.87,.38,1.87],K.iron)
+ P.put('post',[bx,by-1,bz],[.65,2,.65],K.hullD)
  const at=(x,y,z=0)=>[bx+x*S,by+y*S,bz+z*S]
  const pp=(kind,l,s,c,rot,lit)=>P.put(kind,l,s.map(v=>v*S),c,rot,lit)
  for(let i=0;i<3;i++){
    const t=i/3*tau+.5,fx=cos(t)*1.05,fz=sin(t)*1.05
    P.beam(at(0,1,0),at(fx,.1,fz),.1*S,K.orangeD)
-   pp('seed',at(fx,.1,fz),[.3,.16,.3],K.brass)
+   pp('round',at(fx,.1,fz),[.3,.16,.3],K.brass)
  }
- pp('seed',at(0,1.55),[.68,.78,.68],K.orange)
- pp('seed',at(.3,1.4),[.42,.52,.46],K.cream)
+ pp('round',at(0,1.55),[.68,.78,.68],K.orange)
+ pp('round',at(.3,1.4),[.42,.52,.46],K.cream)
  for(let i=0;i<7;i++)pp('post',at(.05*i*i*.18,2.1+i*.2),[i%2?.2:.3,.13,i%2?.2:.3],i%2?K.pink2:K.orange)
- pp('seed',at(.4,3.7),[.64,.56,.62],K.orange)
- for(const [x,y,z] of [[.85,4.2,.45],[.85,4.2,-.45],[.45,4.65,0]]){
+ pp('round',at(.4,3.7),[.64,.56,.62],K.orange)
+ for(const [x,y,z] of [[-.18,4.19,.72],[.44,4.45,.08],[.82,4.15,-.74]]){
    P.beam(at(.4,3.8,0),at(x-.15,y-.1,z),.06*S,K.orangeD)
-   eye(P,at(x,y,z),.3*S,[1,-.1,z],K.pink2)
+   eye(P,at(x,y,z),.4*S,[-1,-.2,-.35],K.amber)
  }
  for(const [i,rx] of [-.9,-.45,0,.45,.9].entries())
    pp('tri',at(-.1,3.95,rx*.5),[.5,1.0,.1],i%2?K.fin:K.pink,q_(rx*.5,0,.55))
  P.beam(at(.45,4.2,0),at(.2,5.35,0),.04*S,K.brassD)
- pp('seed',at(.2,5.45),[.2,.2,.2],K.amber,0,true)
+ pp('round',at(.2,5.45),[.2,.2,.2],K.amber,0,true)
  P.tube([at(.3,1.9,.6),at(.8,2.2,.95),at(1.1,2.6,.9)],s=>(.1-.03*s)*S,ramp(K.orangeD,K.orange))
  P.beam(at(1.1,1.5,.9),at(1.1,3.7,.9),.04*S,K.brass)
  pp('tri',at(1.1,3.2,.9),[.6,1.0,.04],K.pink,[0,0,-Math.PI/2])
@@ -279,28 +376,53 @@ function crawl(root,o){
  }
  return pts
 }
-function wrap(root,cr,{loops=1.1,side=1,ph=0,sag=.6}={}){
- const [cx,cy,cz]=cr.c,[sx,sy,sz]=cr.sz,yw=cr.yaw
- const ring=(a,lift)=>{
-   const c=cos(a),s=sin(a),x=(sx/2+.34)*Math.sign(c)*Math.abs(c)**.5,z=(sz/2+.34)*Math.sign(s)*Math.abs(s)**.5
-   return [cx+x*cos(yw)-z*sin(yw),cy+lift,cz+x*sin(yw)+z*cos(yw)]
+// Insulated cases on two-way fork skids. Their three-drop stencil also
+// marks the travelling hoist at the receiving hall.
+function drops(x,y,z,yaw,s){
+ for(const k of [-1,0,1]){
+   const xx=x+cos(yaw)*k*.36*s,zz=z+sin(yaw)*k*.36*s
+   ctx.put('round',xx,y,zz,.126*s,.14*s,.042*s,'#fff5bf',0,yaw,0,true)
+   ctx.put('tri',xx,y+.035*s,zz,.235*s,.305*s,.05*s,'#fff5bf',0,yaw,0,true)
  }
- const a0=Math.atan2(root[2]-cz,root[0]-cx)-yw,K8=Math.round(8*loops)
- const e=ring(a0,sy*.2),dx=e[0]-root[0],dy=e[1]-root[1],dz=e[2]-root[2],len=Math.hypot(dx,dz)||1
- const pts=[root,[root[0]+dx*.38-dz/len*sag*sin(ph),root[1]+dy*.38,root[2]+dz*.38+dx/len*sag*sin(ph)],[root[0]+dx*.74,root[1]+dy*.76-.2,root[2]+dz*.74]]
- for(let j=0;j<=K8;j++)pts.push(ring(a0+side*j*Math.PI/4,sy*(.2+.3*j/K8)))
- const ae=a0+side*(K8+1.4)*Math.PI/4
- pts.push(ring(ae,sy/2+.5),ring(ae+side*.9,sy/2+.95))
- return pts
 }
-// Pallet: wooden deck and runners, a cardboard-coloured crate, two straps and a lid.
-function crate(c,yaw,sz,col,strap='#3b2a45'){
- const [x,y,z]=c,[w,h,d]=sz,put=ctx.put
- put('box',x,y-h/2-.08,z,w+.3,.14,d+.3,K.wood,0,yaw,0)
- for(const k of [-1,0,1])put('box',x+k*(w/2-.2)*cos(yaw),y-h/2-.28,z+k*(w/2-.2)*sin(yaw),.3,.28,d+.3,K.woodD,0,yaw,0)
- put('box',x,y,z,w,h,d,col,0,yaw,0)
- for(const k of [-1,1])put('box',x,y+k*h*.27,z,w+.07,.2,d+.07,strap,0,yaw,0)
- put('box',x,y+h/2+.05,z,w+.12,.12,d+.12,'#e6c89a',0,yaw,0)
+function crate(c,yaw,sz,col,strap='#392745'){
+ const [x,y,z]=c,[w,h,d]=sz,u=cos(yaw),v=sin(yaw),b=h*.5
+ const box=(dx,dy,dz,W,H,D,color)=>ctx.box(x+dx*u-dz*v,y+dy,z+dx*v+dz*u,W,H,D,color,0,yaw)
+ box(0,-b-.08,0,w+.36,.16,d+.36,'#ed9b39')
+ box(0,-b-.36,0,w+.36,.12,d+.36,'#bd6525')
+ for(const k of [-1,0,1])box(k*(w/2-.17),-b-.24,0,.32,.2,d+.23,'#7b422b')
+ const high=new T.Color(col).lerp(new T.Color('#fffcc0'),.34)
+ box(0,-.1,0,w,h-.2,d,col)
+ box(0,-b+.08,0,w+.07,.15,d+.07,new T.Color(col).multiplyScalar(.48))
+ box(0,b-.28,0,w+.11,.14,d+.11,strap)
+ box(0,b-.09,0,w+.18,.29,d+.18,high)
+ box(0,b+.07,0,w-.06,.08,d-.08,col)
+ for(const k of [-1,1]){
+   box(k*w*.339,.05,0,.177,h+.16,d+.22,strap)
+   for(const j of [-1,1]){
+     box(k*w*.339,b-.34,j*(d*.5+.12),.26,.28,.1,'#ffd675')
+     box(k*w*.339,b-.34,j*(d*.5+.18),.12,.125,.026,strap)
+   }
+   const thickness=d*.5+.018
+   drops(x-k*v*thickness,y-.15,z+k*u*thickness,yaw,Math.min(1.43,w*.39))
+ }
+}
+// Each long arm branches at the lifting bar. Its paired peach fingertips
+// curl over the rim with enough opening to see the straps through them.
+function carry(P,root,h,i){
+ const [x,y,z]=h.c,[w,b,d]=h.sz,u=cos(h.yaw),v=sin(h.yaw)
+ const at=(dx,dy,dz)=>[x+dx*u-dz*v,y+b/2+dy,z+dx*v+dz*u],knuckle=at(0,.57,0)
+ const path=[root,...h.arc,knuckle]
+ const berry=ramp('#a5245d','#ff738c',.68)
+ addTube(P.M,path,s=>.96-.28*s+.06*cos(2*tau*s+i),berry,{seg:10,step:.46})
+ ctx.put('round',...knuckle,.83,.62,.8,'#ff8990')
+ for(const k of [-1,1]){
+   const w2=w*.5
+   const pts=[knuckle,at(k*w2*.68,.63,.05),at(k*(w2+.12),.32,.04),at(k*(w2+.29),-.22,-.04),at(k*(w2+.19),-.67,-.09)]
+   addTube(P.M,pts,s=>.54-.23*s,ramp('#fc6988','#ffcc9e'),{seg:8,step:.31})
+   ctx.put('round',...pts[4],.31,.39,.46,'#ffc894')
+   for(const f of [.49,.78])ctx.put('round',...at(k*w2*f,.27,d*.14),.3,.26,.28,'#ffdcac')
+ }
 }
 let shadowTex
 function shadow(grp,x,z,rx,rz,yaw,y=.07,op=.5){
@@ -321,7 +443,7 @@ const glowTex=()=>{
  g.addColorStop(0,'rgba(255,200,120,.9)');g.addColorStop(.4,'rgba(255,170,80,.35)');g.addColorStop(1,'rgba(255,150,60,0)')
  a.fillStyle=g;a.fillRect(0,0,64,64);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t
 }
-const PINKS=[['#d04f78','#ff9ab0'],['#e0607f','#ffa8b4'],['#ee7090','#ffb8b0'],['#cf5a8f','#ff9cc0']]
+const PINKS=[['#b82558','#ff9797'],['#ee407e','#ff9ca2'],['#f5306a','#ffb69a'],['#cb2262','#ff8ebd']]
 
 // ---- pose 1: hover-unload over the apron --------------------------------------------------------
 // Plan seat: the viaduct crosses the apron at y 10.6-11.8 (train envelope to y 15.5), so the hull centre rides at y 23 and its
@@ -333,27 +455,26 @@ function hover(){
  const base=HOVER,yaw=3.4
  const P=pose('tanglefinHover',base,yaw,-.03,.025);void 0
  hull(P,{finDroop:-.28,look:[.5,-.6,-.2]})
- const hv=[cos(yaw),sin(yaw)],g=(x,z)=>.04
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
  // pallets: three held in the air, one being set down flush on the apron (y 0.04), and three stacked in the clear west pocket
+ // Keep the three lifted cases west of the track bend. The left case
+ // clears the south screen and the right one stays above the tote return.
  const hold=[
-   {c:[-103.6,13.6,62.6],yaw:.45,sz:[3,2.1,2.1],col:'#3d8f9e',n:3},
-   {c:[-107.4,8.4,58.2],yaw:-.5,sz:[2.6,2,2.2],col:'#e08a3e',n:3},
-   {c:[-103.0,5.2,69.8],yaw:.18,sz:[3.0,2.1,2.1],col:'#b98a52',n:3},
+   {c:[-97.1,15.1,53.55],yaw:-.67,sz:[4.1,2.95,2.96],col:'#ff713d',
+     arc:[[-101.8,18.25,62.55],[-99.5,18.63,56.5],[-97.6,18.39,54.2]]},
+   {c:[-103.8,12.98,61.36],yaw:-.89,sz:[4.3,3.1,3.16],col:'#06c6c6',
+     arc:[[-103,18.2,65.56],[-104.31,17.38,62.4]]},
+   {c:[-106.9,15.49,72.05],yaw:-.79,sz:[3.81,2.72,2.94],col:'#ffb424',
+     arc:[[-104.85,19.52,69.38],[-106.8,19.24,71.5]]}
  ]
  // runner bottom is c[1] - sz[1]/2 - 0.42; set c[1] = 1.66 so runners sit flush on apron TOP.A = 0.04 (lid top = 2.97)
- const set={c:[-105.6,1.66,66.4],yaw:-.2,sz:[3.2,2.4,2.2],col:'#8a5aa8'}
+ const set={c:[-105.6,1.66,66.4],yaw:-.2,sz:[3.2,2.4,2.2],col:'#ffb037'}
  for(const h of hold)crate(h.c,h.yaw,h.sz,h.col)
  crate(set.c,set.yaw,set.sz,set.col)
  // grounded west-apron stacks clear of dock.mjs cargo pods (z <= 63.5) and gate house (x <= -109): runner bottom = 0.04 / 2.77
  crate([-106.8,1.56,73.6],.1,[3,2.2,2.2],'#b98a52');crate([-106.8,4.24,73.6],.2,[2.6,2.1,2],'#3d8f9e')
  crate([-103.8,1.46,74.2],-.25,[2.4,2,2],'#e08a3e')
- let t=0
- for(const h of hold)for(let k=0;k<h.n;k++){
-   const r=mouth(.8+rnd(t)*2.2,t*2.3+1)
-   limb(P.M,wrap(r,h,{loops:.9+.35*k,side:k%2?1:-1,ph:t,sag:1}),taper(.5-.04*k,.35),ramp(PINKS[k][0],PINKS[k][1],1),{seg:8})
-   t++
- }
+ hold.forEach((h,i)=>carry(P,mouth(2.14,[1.96,3.07,4.25][i]),h,i))
  // two front tentacles gripping and setting down the west-apron crate (`set`, lid top y = 2.97) with flush tip contact
  {const sc=cos(set.yaw),ss=sin(set.yaw),spt=(lx,ly,lz)=>[set.c[0]+lx*sc-lz*ss,set.c[1]+ly,set.c[2]+lx*ss+lz*sc]
   const r0=mouth(1.5,.5),r1=mouth(2.2,-2.5)
@@ -379,15 +500,21 @@ function hover(){
     [px-1.00,4.95,pz+.15],[px-.57,4.68,pz-.18],[px-.33,4.24,pz-.28],[px-.07,4.13,pz-.14]],
     taper(.42,.55),ramp(PINKS[3][0],PINKS[3][1],1.1),{seg:8},.13)
  }
- // idle bundle: thick roots, long slow droops, tips curled back under
- for(let i=0;i<26;i++){
-   const r=mouth(.4+rnd(i+9)*2.7,i*2.4)
-   limb(P.M,crawl(r,{az:yaw+(rnd(i)-.5)*1.1,L:11+rnd(i+3)*11,th0:.2+rnd(i+5)*.4,th1:1.35+rnd(i)*.15,curl:3.8+rnd(i+7)*2.4,wob:.6,ph:i*1.7,rad:.5-.12*rnd(i+2),g}),taper(.5-.12*rnd(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
+ // Keep open sky between the lifting arms. Two free feelers on each side
+ // frame the racks; another pair approaches from above the set-down case.
+ for(const [i,pts] of [
+   [[-105.4,19,62.9],[-106.7,18.5,59.55],[-106.95,16.82,58.24],[-106.22,16.12,58.53]],
+   [[-105.6,18.3,67.76],[-109.8,16.35,68.48],[-110.5,12.7,69.8],[-109.3,11.91,70.75]],
+   [[-103.96,18.27,69.15],[-104.2,15.44,71.18],[-102.58,14.19,71.52],[-102.35,14.7,71.88]],
+   [[-104.1,19.22,69.92],[-105.81,17.9,74.48],[-105.9,14.3,76],[-106.58,13.5,75.3]]
+ ].entries()){
+   limb(P.M,[mouth(2.8,1.1+i*1.7),...pts],taper(.54,.73),ramp(PINKS[i][0],PINKS[i][1],.85),{seg:7,step:.55})
  }
- // trailing aft tentacles in lilac and pink
- for(let i=0;i<9;i++){
-   const r=P.W([-13.3,-.6+rnd(i)*1.4,(rnd(i+4)-.5)*3.6])
-   limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*.9,L:6+rnd(i+6)*5,th0:.05,th1:1.1,curl:4.6,wob:.5,ph:i,rad:.3,g}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,i%2?'#f0c0ee':K.pink3,1.3))
+ // Rose filaments sweep out of the stern knuckle in distinct staggered arcs.
+ for(let i=0;i<6;i++){
+   const j=i/5
+   const pts=[[-14.32,.25,0],[-16.52,.35+.48*sin(i*1.7),j*2-.37],[-18.82,-.21+i*.14,j*4-.74],[-20.75+.96*sin(i*1.6),-2.4+.97*cos(i*2.1),j*6.01-1.26]]
+   limb(P.M,pts.map(P.W),taper(.33,.68),ramp('#e33276','#ffa6b7',1),{seg:7,step:.48},.245)
  }
  flush(P)
  // contact shadows: a soft disc under the hull, smaller ones under every pallet
@@ -493,12 +620,12 @@ function water(){
  }
  // front mass spilling over the pontoon & quay edge, curled on the water
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
- for(let i=0;i<24;i++){
+ for(let i=0;i<17;i++){
    const r=mouth(.4+rnd(i+9)*2.8,i*2.4)
    limb(P.M,crawl(r,{az:yaw+(rnd(i)-.5)*1.5,L:11+rnd(i+3)*10,th0:.15+rnd(i+5)*.3,th1:.8,curl:2,wob:.45,ph:i*1.7,rad:.46-.1*rnd(i+2),g,lay:true,planCurl:(rnd(i+8)>.5?1:-1)*(4.2+rnd(i)*1.6),turn:(rnd(i+11)-.5)*.5,n:46,u0:.6}),taper(.46-.1*rnd(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
  }
  // aft tentacles floating, a little lilac
- for(let i=0;i<8;i++){
+ for(let i=0;i<6;i++){
    const r=P.W([-13.3,-1+rnd(i)*1.2,(rnd(i+4)-.5)*3.2])
    limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*1.1,L:7+rnd(i+6)*6,th0:.2,th1:.7,curl:2,wob:.4,ph:i,rad:.3,g,lay:true,planCurl:(i%2?1:-1)*5,n:28}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,i%2?'#f0c0ee':K.pink3,1.3))
  }
@@ -533,17 +660,156 @@ function flight(){
  const yaw=.1,P=pose('tanglefinFlight',[-166,47,63],yaw,-.07,.12);void 0
  hull(P,{finDroop:-.4,steam:false,look:[1,-.1,0]})
  const g=()=>-99,mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
- for(let i=0;i<30;i++){
+ for(let i=0;i<13;i++){
    const r=mouth(.4+rnd(i+9)*2.6,i*2.4)
    limb(P.M,crawl(r,{az:yaw+(rnd(i)-.5)*.9,L:10+rnd(i+3)*9,th0:-.05+rnd(i+5)*.3,th1:2.2+rnd(i)*.4,curl:3.2,u0:.65,wob:.5,ph:i*1.7,rad:.5-.12*rnd(i+2),g,n:36}),taper(.5-.12*rnd(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
  }
- for(let i=0;i<8;i++){
+ for(let i=0;i<6;i++){
    const r=P.W([-13.3,-.6+rnd(i)*1.4,(rnd(i+4)-.5)*3.6])
    limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*.6,L:7+rnd(i+6)*6,th0:-.1,th1:.5,curl:4,wob:.5,ph:i,rad:.3,g}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,K.pink3,1.3))
  }
  flush(P)
 }
 
+// Receiving side, fitted to the open hatch, trolley and parapet of
+// model.mjs dockHall. Keep all new parts with their cutaway groups.
+function receiving(){
+ const {box,beam,put,group}=ctx
+ const ink='#292c4b',steel='#43506b',jade='#17454e',gold='#ffa42a',burnt='#b94721',saffron='#ff7c17'
+ const roller=(x,y,z,r,l,col)=>put('post',x,y,z,r,l,r,col,Math.PI/2)
+ group('shell0')
+ // Recessed shutters, roller drives and tied return lines on the north wall.
+ // Keep the full length of the original luminous slit exposed.
+ for(let i=0;i<=5;i++){
+   const x=-63.2+i*3.5
+   for(const dx of [-.26,.26]){
+     box(x+dx,6.06,85.09,.13,12.05,.22,jade)
+     box(x+dx,6.03,85.22,.074,11.97,.045,'#458075')
+   }
+   box(x,11.99,85.27,.89,1.01,.5,jade)
+   box(x,10.32,85.25,.77,.32,.45,ink)
+   box(x,5.52,85.24,.76,.28,.42,ink)
+   if(i===5)continue
+   const cx=x+1.75
+   box(cx,7.54,84.49,2.79,5.88,.14,'#121e35')
+   for(const side of [-1,1]){
+     const xp=cx+.649*side
+     box(xp,7.45,84.61,1.24,5.46,.16,'#26515a')
+     for(const sy of [-1,1])beam([cx+side*1.21,7.5+sy*2.56,84.72],[cx+side*.13,7.5,84.72],.061,'#58918b')
+     box(xp,7.49,84.72,1.22,.13,.13,jade)
+     roller(cx+side*1.05,10.07,84.81,.275,.36,ink)
+   }
+   for(const [t,len,r,c] of [[0,2.66,.157,ink],[0,.65,.174,'#68ada1'],[-1,.48,.22,K.brassD],[1,.48,.22,K.brassD],[-.72,.1,.202,K.brass],[.72,.1,.202,K.brass]]){
+     put('post',cx+t,10.11,85,r,len,r,c,0,0,Math.PI/2)
+   }
+   box(cx,12.1,84.73,1.42,.34,.62,ink)
+   box(cx,12.04,85.08,1.14,.16,.095,burnt)
+   box(cx,12.05,85.14,.89,.11,.037,'#ffcd50',0,0,0,true)
+ }
+ box(-54.55,5.46,85.03,20.55,.24,1.21,steel)
+ for(const h of [5.86,6.44])box(-54.55,h,85.62,20.55,.082,.08,gold)
+ for(let i=0;i<=10;i++)box(-64.8+i*2.05,5.98,85.64,.085,1.05,.09,ink)
+ group('roof')
+ // Parapet service bridge with spill rail and a flexible power umbilical.
+ box(-54.68,13.59,83.31,18.52,.18,1.48,steel)
+ for(let i=0;i<=11;i++){
+   const x=-63.91+i*1.68
+   box(x,13.31,83.2,.15,.61,1.15,ink)
+   box(x,14.06,84.17,.091,.91,.095,K.brassD)
+   box(x,13.65,84.37,.28,.24,.14,K.brass)
+ }
+ for(const h of [13.99,14.48])box(-54.67,h,84.18,18.55,.07,.08,gold)
+ const line=[[-63.7,15.32,83.09],[-63.78,15.24,83.97],[-63.76,14.84,84.52],[-63.64,13.69,84.77],[-63.34,13.18,84.84],[-62.86,13.16,84.84],[-62.47,13.52,84.83],[-62.25,14.51,84.48]]
+ roller(-63.7,15.32,83.19,.39,1.1,ink)
+ for(let i=1;i<line.length;i++){
+   beam(line[i-1],line[i],.133,i%2?'#ae4748':'#803752')
+   beam(line[i-1],line[i].map((v,k)=>v*.21+line[i-1][k]*.79),.158,i%2?gold:ink)
+ }
+ // Deep open web below the existing bridge beam. The drum traverses
+ // both rails and four guide lines terminate on the original skid.
+ for(const z of [72.5,75.5]){
+   box(-54.5,19.12,z,19.61,.25,.52,burnt)
+   box(-54.5,19.28,z,19.61,.105,.55,saffron)
+   box(-54.5,20.87,z,19.61,.17,.88,gold)
+   for(let k=0;k<22;k++){
+     const x=-64.3+(k+.5)*19.6/22
+     box(x,19.78,z,.21,1.51,.41,k%2?saffron:'#de5a20',0,0,k%2?.705:-.705)
+   }
+   for(const x of [-55.47,-53.53]){
+     roller(x,20.91,z,.34,1.06,ink)
+     roller(x,20.91,z,.212,1.14,gold)
+   }
+   for(const x of [-64.01,-44.99])box(x,20.02,z,.53,1.83,.95,'#d96521')
+ }
+ box(-54.5,20.21,76,2.61,1.46,.47,steel)
+ box(-54.5,20.28,76.26,2.21,1.03,.14,ink)
+ drops(-54.5,20.18,76.36,0,1.52)
+ roller(-54.5,19.32,75.73,.43,1.03,burnt)
+ roller(-54.5,19.32,75.82,.31,1.08,gold)
+ for(const k of [-1,1])for(const j of [-1,1]){
+   const x=-54.5+k*1.44,z=74+j*1.26
+   beam([-54.5+k*.83,19.81,74+j*1.32],[x,15.83,z],.052,ink)
+   box(x,15.78,z,.23,.34,.19,gold)
+   box(x,15.67,z,.32,.19,.23,ink)
+ }
+ box(-54.5,15.62,74,3.14,.21,2.82,ink)
+ box(-54.5,15.68,74,3.18,.115,2.85,gold)
+ for(const [k,h,c] of [[-1,.9,'#16bcbc'],[1,1.2,gold]]){
+   const x=-54.5+k*.69
+   box(x,15.81+h*.5,74.66,1.31,h+.06,1.31,c)
+   box(x,15.83+h,74.66,1.36,.15,1.36,'#ffca5c')
+   for(const j of [-1,1])box(x+j*.45,15.85+h*.5,74.66,.084,h+.19,1.4,ink)
+   drops(x,15.76+h*.44,75.34,0,.65)
+ }
+ // Pilot lights on the upper corners stand clear of the hatch leaves.
+ for(const x of [-64.08,-44.93]){
+   roller(x,20,82.16,.38,.68,burnt)
+   put('round',x,20,82.57,.29,.29,.2,K.glow,0,0,0,true)
+ }
+ group('peopleRoof')
+ dispatch(-53.3,-1,'#bb5eec','#7537af',true)
+ dispatch(-57.52,1,'#41daca','#197d8d',false)
+}
+function dispatch(x,f,skin,shadow,wave){
+ // The two dockhands face one another, their fin crests swept back.
+ const {put,beam}=ctx
+ const pt=(u,h,d=0)=>[x+f*u,13.69+h,83.36+d]
+ const part=(kind,u,h,d,w,b,z,c,roll=0)=>put(kind,...pt(u,h,d),w,b,z,c,0,0,f*roll)
+ const ball=(u,h,d,w,b,z,c)=>part('round',u,h,d,w,b,z,c)
+ const limb=(a,b,r,c)=>beam(pt(...a),pt(...b),r,c)
+ const ink='#26203e',gold='#ff9e12'
+ for(const k of [-1,1]){
+   limb([k*.13,.62],[k*.18,.13],.104,'#40306d')
+   ball(k*.19+.035,.093,.025,.17,.102,.19,ink)
+   part('post',k*.17,.2,0,.12,.068,.12,gold)
+ }
+ part('flute',0,.8,0,.34,.66,.25,gold)
+ part('post',0,.62,0,.329,.088,.255,'#fff7be')
+ part('post',0,1.12,0,.217,.122,.199,ink)
+ for(let k=0;k<3;k++){
+   const u=-.19-k*.012,h=1.42+k*.132
+   ball(u-.17,h-.066,.01,.37,.11,.128,k?skin:shadow,.44-k*.36)
+ }
+ ball(.047,1.43,0,.427,.37,.344,skin)
+ for(const d of [-.2,.2]){
+   ball(.34,1.465,d,.118,.153,.09,ink)
+   ball(.393,1.527,d+.06,.042,.045,.027,'#fffad0')
+ }
+ limb([-.2,1.02,.03],[-.39,.77,.14],.095,ink)
+ limb([-.39,.77,.14],[-.5,.68,.28],.096,shadow)
+ ball(-.49,.69,.28,.117,.127,.1,skin)
+ const tip=wave?[.75,1.51,.14]:[.45,1.02,.26]
+ limb([.18,1.01,.1],[.5,1.09,.2],.106,ink)
+ limb([.47,1.08,.2],tip,.087,shadow)
+ ball(...tip,.126,.15,.115,skin)
+ if(wave){
+   for(const u of [.67,.77,.87])limb([.75,1.57,.14],[u,1.74-.18*Math.abs(u-.77),.13],.046,skin)
+ }else{
+   part('box',.54,1.18,.085,.08,.41,.44,ink,-.27)
+   part('box',.49,1.21,.085,.063,.32,.4,'#61f8d8',-.27)
+ }
+}
+
 export default function build(){
- hover();water();flight()
+ hover();water();flight();receiving()
 }
