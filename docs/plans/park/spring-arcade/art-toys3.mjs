@@ -8,6 +8,9 @@ import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import mgLogo from './logos/mothgoo-logo.png?inline'
 import mgWord from './logos/mothgoo-word.png?inline'
+import gpHead from './logos/ghoulpatrol-header.jpg?inline'      // N42, Neon study, O ring recentred to 65%/72%
+import dvLid from './logos/doodlevolt-lid.jpg?inline'           // N43, 2.44:1
+import pmHead from './logos/peppermoon-header.jpg?inline'       // N51, 2:1
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -358,7 +361,7 @@ export default function build(){
   d.p(0,.3,0,.3,.05,VEL);d.p(0,.3,.05,.22,.03,'#5a1030')                                 // velvet base disc
   d.p(0,.3,.08,.022,1.62,BRASS)                                                          // brass pole
   d.b(0,.3,1.72,.82,.05,.46,NAVY);d.b(0,.3,1.72,.86,.03,.5,'#0c1233')                   // header board (faces the aisle)
-  d.pl('pmlogo',1024,512,pmLogo,0,.34,1.95,.8,.4)
+  d.pl2(pmHead,0,.34,1.95,.8,.4)
   // tiny daypack on a ledge, with the charm dangling from its zip pull
   d.b(0,.3,.82,.56,.04,.36,'#d8c9a8')                                                    // ledge
   d.b(0,.3,.86,.26,.14,.3,'#2c4aa0');d.b(0,.3,.86,.2,.03,.16,'#3a5cc0');d.b(0,.3,.97,.14,.03,.16,'#3a5cc0')
@@ -417,7 +420,7 @@ export default function build(){
   d.b(0,.84,.2,1.4,.02,.04,'#ffcf1a',true)
   // open case: tray flat on the counter, lid standing up behind with the logo inside
   d.b(0,.4,.67,1.28,.6,.1,BK);d.b(0,.4,.77,1.2,.5,.02,'#22222c')
-  d.b(0,.12,.77,1.28,.04,.62,BK);d.pl('dvlogo',1024,420,dvLogo,0,.145,1.08,1.22,.5)
+  d.b(0,.12,.77,1.28,.04,.62,BK);d.pl2(dvLid,0,.145,1.08,1.22,.5)
   for(const a of [-.45,.45])d.b(a,.13,.77,.1,.05,.03,GOLD)                                  // hinges
   for(const [a,c] of [[-.58,'#ec3f9a'],[.58,'#2e6af0']]){d.b(a,.16,1.32,.1,.05,.08,c)}         // torn paper corners
   d.b(-.6,.7,.78,.07,.07,.01,'#25a2f4');d.b(.6,.7,.78,.07,.07,.01,'#2cbf4a')
@@ -453,7 +456,7 @@ export default function build(){
   d.b(0,.36,.1,1.34,.02,.05,PURP);d.b(0,.36,2.15,1.34,.02,.05,PURP);d.b(-.645,.36,.1,.05,.02,2.1,PURP);d.b(.645,.36,.1,.05,.02,2.1,PURP)   // purple outline
   d.b(0,.375,.1,1.34,.01,.015,'#8ef02a',true);d.b(0,.375,2.2,1.34,.01,.015,'#8ef02a',true)  // lime edge lines
   d.b(0,.14,1.0,.3,.02,.55,'#14101e')                                                    // hang tab shadow
-  d.pl('gplogo',1024,640,gpLogo,0,.4,1.7,1.12,.7)
+  d.pl2(gpHead,0,.4,1.7,1.12,.7)
   // clear tray with the purple track map and the revealed ghost
   d.b(0,.34,.52,1.0,.12,.66,'#1a1030');d.b(0,.4,.52,.96,.02,.62,'#241446')
   for(const [a0,y0,a1,y1] of [[-.4,.74,-.1,.62],[-.1,.62,.2,.8],[.2,.8,.42,.64],[.42,.64,.1,.56],[-.4,.74,-.38,.96]])d.bm(a0,.41,y0,a1,.41,y1,.012,'#6a2bb8')
