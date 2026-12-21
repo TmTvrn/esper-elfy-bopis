@@ -36,3 +36,15 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 [Set 04 · arrival, rail, freight and staff areas](04/README.md)
 
 [Set 05 · nine close encounters with the merchandise](05/README.md)
+
+## One offline comparison
+
+Run the following from the repository root after downloading the contact sheets via Git LFS.
+
+```sh
+node coordination/art-room/scene-passes/compare.mjs > /tmp/wonder-wheel-review.html
+```
+
+With no arguments the file includes all numbered sets. Add one or more set numbers after the script name to keep downloads small. Select a camera to compare the original, GPT Image study and any rendered passes available for it. Use the left and right selectors to compare two passes. An absent tab means the matching contact sheet has not been supplied yet.
+
+The full studies are the numbered PNGs. The offline comparison embeds only the JPEG grids and works without a server. Add a Claude grid to the matching set as `claude.jpg` when it uses the same 3 × 3 camera order.
