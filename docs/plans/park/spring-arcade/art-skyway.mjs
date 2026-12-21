@@ -108,9 +108,9 @@ function ribbonFull(g,F,from,to,lit=false){
  sweep(g,F,BEAM,C.road,{from,to})
  sweep(g,F,[[-HW+.01,-.11],[HW-.01,-.11]],C.roadD,{from,to})
  for(const s of [-1,1]){
-  sweep(g,F,KERB(s),C.orange,{from,to,mask:i=>(i>>1)%2===0})
-  sweep(g,F,KERB(s),C.yellow,{from,to,mask:i=>(i>>1)%2===1})
-  sweep(g,F,WALL(s),C.wall,{from,to})
+  sweep(g,F,KERB(s),C.orange,{from,to})
+  sweep(g,F,[[s*(HW+.001),-.086],[s*(HW+.001),.085]],C.roadD,{from,to})
+  for(const y of [-.111,.084])sweep(g,F,[[s*(HW+.003),y],[s*(HW+.003),y+.036],[s*(HW-.03),y+.036]],'#ff6919',{from,to,lit:true})
  }
  sweep(g,F,[[-.012,.006],[.012,.006]],C.lime,{from,to,mask:i=>(i>>2)%3!==2})
 }
@@ -216,6 +216,85 @@ function angel(K){
  }
 }
 
+// The same arrow stencil appears on the deck fascia and the two outward
+// faces of the rail. Local X follows the racer, including through the banks.
+function arrows(K,side,s){
+ for(let i=-1;i<=1;i++)for(const dir of [-1,1])
+   K('box',i*.112*s,dir*.033*s,side,.037*s,.095*s,.011,'#24e4ff',true,0,0,dir*.62)
+}
+
+function raceDetails(F,S,at){
+ const {box,put,beam}=ctx,orange='#ff6616'
+ for(const [tag,locations] of [
+   ['climb',[.17,.49,.76]],['east',[.23,.47,.79]],['dive',[.16,.38]],
+   ['south',[.28,.58,.86]],['ne',[.44]],['gantry',[.34]]
+ ])for(const t of locations){
+   const {p,f,u}=F[at(tag,t)]
+   const K=place(p,f,u,1)
+   for(const dir of [-1,1])arrows(K,dir*.257,1)
+ }
+ for(let i=S.ne[0];i<S.sw[1];i+=5){
+   const {p,f,u}=F[i],K=place(p,f,u,1)
+   K('box',0,-.139,0,.11,.066,.57,orange)
+   K('box',.26,-.116,0,.4,.016,.128,'#139bc7',true)
+ }
+ // Faceted pendants tilt about the diagonal of the ceiling bay.
+ for(const [x,y,z,r,c] of [[28.53,3.82,47.05,.69,orange],[29.99,3.6,46.94,.8,C.cyan],[31.51,3.72,47.45,.62,C.pink]]){
+   const pt=i=>{
+     const a=i*PI/5
+     return [x+r*cos(a),y+r*(.25*cos(a)-.16*sin(a)),z+r*.83*sin(a)]
+   }
+   for(let i=0;i<10;i++){
+     beam(pt(i),pt(i+1),.031,c,true)
+     if(i===1||i===6){
+       const [u,h,v]=pt(i)
+       beam(pt(i),[u,4.39,v],.012,C.silver)
+     }
+   }
+ }
+ // Ribbed apron stops above the floor and follows the existing pad edge.
+ box(28.935,.44,44.71,.109,.61,1.55,C.wall)
+ box(28.997,.814,46.25,.044,.054,4.69,orange,0,0,0,true)
+ for(let j=0;j<9;j++)box(29.006,.455,45.54+j*.37,.047,.654,.117,'#514284')
+ arrows(place(v3(29.007,.46,44.66),v3(0,0,1),UP,2.65),0,1)
+ for(const t of [.25,.75]){
+   const {p}=F[at('loop',t)]
+   for(const dir of [-1,1]){
+     const u=p.x+dir*.295
+     box(u,p.y,p.z,.084,.141,.122,C.silver)
+     beam([u,p.y,p.z],[u+dir*.21,.86,p.z+(t<.5?-.28:.28)],.027,C.silver)
+     put('post',u+dir*.05,p.y,p.z,.034,.033,.034,C.ink,0,0,PI/2)
+   }
+ }
+ // End display and pegboard extension. The swept fin is shared by all
+ // three sample colours and the boxes carry a two-tone lightning flash.
+ function racer(K,c){
+   K('round',0,.085,0,.47,.15,.204,c)
+   K('round',-.03,.14,0,.25,.107,.169,'#95eaff')
+   K('tri',-.14,.12,0,.12,.141,.04,C.yellow,false,0,0,.43)
+   for(const x of [-.133,.132])K('post',x,.055,0,.106,.236,.106,C.ink,false,PI/2)
+ }
+ function pack(K){
+   K('box',0,.14,0,.292,.28,.22,'#923bd2')
+   for(const dir of [-1,1]){
+     K('box',dir*.04,.14+dir*.042,.113,.167,.052,.009,dir>0?C.yellow:orange,true,0,0,.61)
+   }
+ }
+ for(const y of [.45,.74,1.06,1.41])box(30.75,y,46.345,.72,.036,.316,orange)
+ for(const d of [-1,1])pack(place(v3(30.84+d*.14,.466,46.337),v3(1,0,0),UP,.87))
+ for(const [y,c] of [[.758,C.pink],[1.078,C.cyan]])racer(place(v3(30.83,y,46.35),v3(-1,0,0),UP,.99),c)
+ for(let j=0;j<3;j++){
+   const h=.422+j*.374
+   box(34.79,h,48.412,.44,.039,1.236,orange)
+   for(const d of [-1,0,1]){
+     if(j===1&&d===1)continue
+     const K=place(v3(34.741,h+.021,48.407+d*.392),v3(0,0,1),UP,d===j-1?.78:1.12)
+     if(d===j-1)racer(K,[C.orange,C.pink,C.cyan][j])
+     else pack(K)
+   }
+ }
+}
+
 // ---- the build --------------------------------------------------------------------------------------------------------------------
 export default function build(){
  const {put,box,beam,sign,group}=ctx
@@ -226,13 +305,14 @@ export default function build(){
 
  // ribbon
  ribbonFull(sk,F,0,F.length-1)
+ raceDetails(F,S,at)
 
  // -- the launch table (SW pocket): low deck 0.60, high deck 0.85, both z 43.9..45.5 ----------------------------------------------------
  const TX0=26.7, TX1=29.0, TXM=27.85, TZ0=43.9, TZ1=45.5, PZ1=48.6
  const deck=(x0,x1,z0,z1,top,legs=true)=>{
   box((x0+x1)/2,top-.03,(z0+z1)/2,x1-x0,.06,z1-z0,C.wallL)
   box((x0+x1)/2,top-.1,(z0+z1)/2,x1-x0-.1,.1,z1-z0-.1,C.wall)
-  box((x0+x1)/2,top-.062,z0+.004,x1-x0,.02,.02,C.orange,0,0,0,true)
+  box((x0+x1)/2,top-.062,z0+.004,x1-x0,.045,.027,C.orange,0,0,0,true)
   if(legs)for(const sx of [x0+.1,x1-.1])for(const sz of [z0+.1,z1-.1])box(sx,(top-.12)/2,sz,.09,top-.12,.09,C.wall)
  }
  deck(TX0,TXM,TZ0,TZ1,.6)
@@ -257,10 +337,10 @@ export default function build(){
   // A green start. Each racer has just crossed the chequered timing mat.
   for(const side of [-1,1]){
    box(x+side*.307,y+.355,45.09,.068,.71,.085,C.ink)
-   box(x+side*.307,y+.35,45.04,.04,.62,.018,team,0,0,0,true)
+   box(x+side*.307,y+.35,45.04,.064,.62,.022,team,0,0,0,true)
   }
-  box(x,y+.72,45.09,.72,.164,.09,C.ink)
-  for(let k=0;k<3;k++)put('post',x-.11+k*.11,y+.72,45.03,.043,.04,.043,C.lime,PI/2,0,0,true)
+  box(x,y+.72,45.09,.72,.195,.09,C.ink)
+  for(let k=0;k<3;k++)put('post',x-.124+k*.124,y+.72,45.019,.057,.064,.057,k===2&&team===C.pink?C.red:C.lime,PI/2,0,0,true)
   for(const side of [-1,1])for(let i=0;i<2;i++)for(let j=0;j<2;j++)
    box(x+side*(.226+.08*i),y+.68+j*.08,45.04,.08,.08,.015,(i+j)%2?team:C.white)
   for(let i=0;i<6;i++)for(let j=0;j<2;j++)
@@ -299,6 +379,7 @@ export default function build(){
     acc=0
     const q=F[i],h=q.p.y-.12;if(h<.12||h>2.45)continue
     const yaw=Math.atan2(q.f.x,-q.f.z)
+    put('box',q.p.x+q.r.x*.15,h/2,q.p.z+q.r.z*.15,.074,h,.118,'#584890',0,yaw,0)
     put('box',q.p.x,h/2,q.p.z,.3,h,.5,colA[(n++)%2],0,yaw,0)
    }
   }
@@ -338,6 +419,7 @@ export default function build(){
  const hang=i=>{
   const {p,r,u}=F[i],saddle=p.clone().addScaledVector(u,-.125)
   const [a,b]=[-1,1].map(side=>saddle.clone().addScaledVector(r,side*(HW+.055)))
+  place(p,F[i].f,u,1)('box',0,-.15,0,.162,.084,.695,'#ff6415')
   beam(a.toArray(),b.toArray(),.024,C.silver)
   for(const side of [-1,1]){
    const edge=side<0?a:b
@@ -365,7 +447,7 @@ export default function build(){
  }
  // entrance sign hung above the gantry, readable from the corridor and from the room
  for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,CEIL,51.62],.022,C.silver);put('post',x,4.39,51.62,.045,.04,.045,C.ink)}
- box(33.0,3.82,51.62,2.5,.5,.06,C.ink)
+ box(33.0,3.82,51.62,2.58,.554,.06,'#ff6815',0,0,0,true)
  sign('Skyway circuit',33.0,3.82,51.656,2.4,.44,C.wall,PI,C.yellow)
  sign('Skyway circuit',33.0,3.82,51.584,2.4,.44,C.wall,0,C.yellow)
  box(33.0,3.54,51.62,2.5,.025,.07,C.orange,0,0,0,true)

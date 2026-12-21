@@ -43,6 +43,110 @@ export default function build(){
  // Sizes below are diameters for round/seed/stone (the unit meshes are radius 1) and for the width and depth of flute/post.
  const put=(k,x,y,z,w,h,d,...r)=>k==='round'||k==='seed'||k==='stone'?rawPut(k,x,y,z,w/2,h/2,d/2,...r):k==='flute'||k==='post'?rawPut(k,x,y,z,w/2,h,d/2,...r):rawPut(k,x,y,z,w,h,d,...r)
  const g=group('lagoon0')
+ // Faceted cut stone, foliage and inlays share one vertex-coloured batch. Each
+ // triangle receives a fixed value so the thin veins stay visible in shade.
+ const vertices=[], colours=[]
+ function face(a,b,c,ink,value=1){
+   const col=new T.Color(ink).multiplyScalar(value)
+   for(const [x,y,z] of [a,b,c]){vertices.push(x,y,-z);colours.push(col.r,col.g,col.b)}
+ }
+ const quad=(a,b,c,d,ink,v=1)=>{face(a,b,c,ink,v);face(a,c,d,ink,v*.9)}
+ // A folded seam running across the ceiling, returning down the west wall.
+ const arch=[[-35.32,.09,43.2],[-35.18,.65,43.31],[-35.33,1.48,43.6],[-35.13,2.26,43.94],[-34.72,2.71,44.18],[-34.23,2.92,44.51],[-33.55,3.15,44.84],[-32.73,3.09,45.04],[-32.25,2.89,45.15],[-31.63,2.93,45.36],[-31.18,2.76,45.39],[-30.5,2.91,45.45],[-29.69,2.8,45.39],[-29.12,2.93,45.28],[-28.64,2.86,45.12],[-27.96,3.07,44.86],[-27.3,2.93,44.54],[-26.71,2.58,44.08],[-26.15,2.23,43.4]]
+ const strata=['#266275','#47b5a3','#183650','#eb7870','#ffad73','#a04470','#50285b','#9754ac','#533377','#27204a','#40316a','#231e43']
+ let prev
+ for(let j=0;j<=strata.length;j++){
+   const row=arch.map(([x,y,z],i)=>{
+     const offset=j*(.102+.028*cos(i*1.6+j*.33))+(j>8?(j-8)*.37:0)
+     return [Math.max(-35.39,Math.min(-26.1,x+(i<5?-1:i>15?1:0)*offset*.55)),
+       Math.min(4.63,y+offset*(i<3?.08:1)),Math.max(42.12,z-.14*j+.09*sin(i*3+j*2))]
+   })
+   if(j)for(let i=1;i<row.length;i++)quad(prev[i-1],prev[i],row[i],row[i-1],strata[j-1],.82+.19*sin(i*2+j))
+   prev=row
+ }
+ function crystal(x,y,z,h,tilt){
+   const ring=(i,t,r)=>[x+tilt*t+h*r*cos(i*tau/5),y+h*t,z+h*r*sin(i*tau/5)]
+   for(let i=0;i<5;i++){
+     const a=ring(i,.7,.235),b=ring(i+1,.7,.235)
+     quad(ring(i,0,.19),ring(i+1,0,.19),b,a,'#c369ff',.48+i*.16)
+     face(a,b,ring(0,1,0),'#f3a4ff',.5+i*.17)
+   }
+ }
+ function spray(x,y,z,r,drop=false){
+   for(let i=0;i<8;i++){
+     const a=i*2.4+z, l=r*(.77+.2*sin(i*7)),d=drop?-.95:.55
+     const point=(t,w,h)=>[x+(drop?1:.25)*l*(cos(a)*t-sin(a)*w),y+l*h,z+l*(sin(a)*t+cos(a)*w)]
+     const root=point(0,0,0),ridge=point(.47,0,d*.5+.19),tip=point(1,0,d-.5-.25*sin(i))
+     for(const s of [-1,1]){
+       const edge=point(.5,s*.23,d*.5+.06),c=['#40895b','#bccf38','#76bb41','#e0da49'][i%4]
+       face(root,ridge,edge,c,s>0?.67:.95);face(ridge,tip,edge,c,s>0?.82:1.12)
+     }
+   }
+   for(let i=0;i<3;i++){
+     const px=x+r*(i-1)*(drop?.34:.12),py=y-r*(drop?1+i*.34:.25+.12*i)
+     beam([x,y,z],[px,py,z-.04],r*.024,'#829436')
+     put('round',px,py,z-.04,r*.26,r*.29,r*.26,'#ff98ad')
+     put('stone',px-r*.045,py+r*.055,z-.04-r*.11,r*.08,r*.08,r*.08,PEARL,0,0,0,true)
+   }
+ }
+ for(const [x,y,z,r] of [[-32.8,3.25,44.76,.39],[-28.2,3.26,44.5,.5],[-26.98,2.93,44.26,.35],[-33.5,3.21,44.56,.26]])spray(x,y,z,r,true)
+ for(const [x,y,z] of [[-33.67,2.94,43.85],[-27.45,2.81,43.95],[-35,.15,43.9],[-26.5,2.37,43.7]]){
+   put('stone',x,y,z,1.04,.52,.51,'#52336d',0,.2,.15)
+   for(let i=-1;i<=1;i++)crystal(x+i*.19,y,z-.21,.52-.14*Math.abs(i),.19*i)
+ }
+ // West-wall cutaway. A narrow relief above Splash Targets with a distant
+ // headland, stilt cabanas and a closer pair of fruiting trees.
+ const wall=-35.31
+ let last=F
+ for(const [h,c] of [[.84,'#137e9b'],[1.35,'#2cced2'],[1.75,'#7eeedf'],[1.98,'#ccfaff'],[2.58,'#76daff'],[4.25,'#409fef']]){
+   box(wall,(h+last)/2,46.56,.022,h-last,8.72,c,0,0,0,true)
+   last=h
+ }
+ for(let i=0;i<34;i++){
+   const z=42.62+i*.246
+   put('stone',wall+.02,1.77,z,.075,.4+.56*(1+sin(i*1.1))*.5,1.1,i%2?'#3296ad':'#57b4c1',0,0,0,true)
+   put('stone',wall+.05,1.78,z,.065,.17+.25*(1+sin(i*2))*.5,.58,i%2?'#369476':'#5cc693',0,0,0,true)
+   box(wall+.03,1.04+.68*(.5+.5*sin(i*13)),z,.01,.018,.16+.3*cos(i)**2,i%3?MINT:PEARL,0,0,0,true)
+ }
+ for(const [z,r] of [[44.1,.46],[46.3,.32],[47,.24],[49.78,.6]]){
+   box(wall+.099,1.735,z,.13,.055,r*2.2,PEACH)
+   for(let k=-2;k<=2;k++)beam([wall+.14,1.64,z+k*r*.42],[wall+.14,1.75+r*.8,z+k*r*.42],.013,PEARL,true)
+   put('dome',wall+.11,1.75+r*.8,z,.12,r*.62,r,'#ff6699',0,0,0,true)
+   box(wall+.11,1.75+r*.8,z,.245,.037,r*2,'#ffc0c1',0,0,0,true)
+ }
+ for(const [z,s,r] of [[43.32,1,.69],[47.24,1,.62],[48.65,-1,.49],[45.4,-1,.39]]){
+   let p=[wall+.11,1.74,z]
+   for(let i=1;i<=6;i++){
+     const q=[wall+.11,1.74+i*r*.28,z+s*r*(i/6)**2]
+     beam(p,q,r*(.091-i*.006),i%2?'#915451':'#ad6750');p=q
+   }
+   spray(...p,r)
+ }
+ // Glazed sky reflections inside the Villa's existing rolled window lips.
+ for(const s of [-1,1]){
+   for(const [dx,h,v,w,r] of [[0,1.15,.258,.207,.137],[-.311,.941,.203,.106,.103],[.311,.941,.203,.106,.103],[-.268,1.191,.187,.064,.078],[.268,1.191,.187,.064,.078]])
+     put('round',-33.08+dx,F+h,43.35+s*(v+.052),w*1.46,r*1.44,.015,dx?'#2458bf':'#139fc7')
+   const x=-32.316+s*.08
+   put('round',x,F+.699,43.39,.19,.19,.101,'#fa2845')
+   put('round',x,F+.716,43.335,.031,.031,.014,'#ff9397')
+   put('round',x,F+.647,43.31,.169,.057,.151,'#ff485a')
+   put('round',-32.316+s*.183,F+.649,43.317,.074,.158,.209,'#df2340')
+ }
+ // Broken arcs tessellated directly into the dry floor and the water.
+ function ripple(x,y,z,r,width,c,phase=0){
+   const p=(i,d)=>[x+d*cos(i*tau/24+phase),y,z+d*sin(i*tau/24+phase)]
+   for(let i=0;i<24;i++)if(i%8!==0)quad(p(i,r),p(i+1,r),p(i+1,r+width),p(i,r+width),c)
+ }
+ for(const [i,[x,z,r]] of [[-31.47,42.18,.094],[-31.17,42.39,.142],[-30.72,42.69,.155],[-30.25,42.99,.14],[-29.94,43.31,.083]].entries()){
+   ripple(x,F+.008,z,r*1.7,.019,'#73e4e3',i*.31)
+   put('post',x,F+.006,z,r*2,.012,r*2,'#fff4d8')
+   put('post',x,F+.013,z,r*1.7,.003,r*1.7,'#fff6de',0,0,0,true)
+ }
+ for(const [x,z,r] of [[-31.32,43.84,.118],[-30.52,43.78,.066],[-30.2,43.92,.075],[-29.03,43.85,.062]]){
+   put('round',x,WHI+.026,z,r*1.8,.083,r*1.8,PEARL)
+   for(const k of [1.23,1.65])ripple(x,WHI+.012,z,r*k,.009,'#edfffa',k)
+ }
+
 
  // =====================================================================================================================
  // Table body
@@ -221,10 +325,12 @@ export default function build(){
    put('round',x+fx*.10,y+.026,z+fz*.10,.07,.028,.05,c,0,h,0)                     // raised prow
    put('round',x,y+.034,z,.14,.03,.062,'#fff0d8',0,h,0)                           // cup
    // Broadside to the Sluice, with a contrasting folded edge and seed finial.
-   put('tri',x,y+.044,z,.14,.16,.012,sail,0,h)
-   beam([x-.07*fx,y+.044,z-.07*fz],[x,y+.204,z],.007,INDIGO)
-   put('seed',x,y+.204,z,.032,.032,.032,AMBER,0,0,0,true)
-   if(lantern)put('seed',x-fx*.085,y+.058,z-fz*.085,.04,.045,.04,AMBER,0,0,0,true)
+   const tip=[x,y+.245,z],fold=[x,y+.054,z-.03]
+   for(const k of [-1,1])face(tip,fold,[x+k*.109*cos(h),y+.054,z+k*.109*sin(h)],sail,k>0?.74:1.14)
+   beam([x,y+.033,z],tip,.005,INDIGO)
+   ripple(x,y+.012,z,.146,.01,PEARL,h)
+   put('seed',x,y+.245,z,.032,.032,.032,AMBER,0,0,0,true)
+   if(lantern)put('seed',x-cos(h)*.085,y+.058,z-sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
    // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons
    // Shelf WATER pad top is WHI+.006 (glow WHI+.010); Lagoon WATER pad top is WLO+.002 (glow WLO+.010)
    const b=y===WHI?shelfBounds:lagoonBounds
@@ -246,8 +352,8 @@ export default function build(){
      foamStrip(c20[0],c20[1],c21[0],c21[1],wy2+d,.011,.0018,FOAM3,b)
    }
  }
- boat(-30.85,WHI,43.86,.3,PINK,CORAL)                  // shelf: easy reach for the wheelchair side
- boat(-29.45,WHI,43.96,-.4,AMBER,'#fff0d8')
+ boat(-30.85,WHI,43.86,.3,PINK,'#ff5266')                  // shelf: easy reach for the wheelchair side
+ boat(-29.45,WHI,43.96,-.4,AMBER,'#ffe278')
  boat(-31.3,WLO,44.9,.7,CORAL,'#fff0d8')
  boat(-29.25,WLO,44.4,-.8,PEACH,PINK)
  boat(-30.7,WLO,44.52,1.9,'#c8b3ff','#fff0d8')
@@ -257,6 +363,10 @@ export default function build(){
  // =====================================================================================================================
  // Ripple panel, hung at 3.6 m
  // =====================================================================================================================
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(colours,3))
+ g.add(new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})))
  const PW=3.3, PD=1.8, PCY=3.6, PCZ=44.3, tilt=-.17               // north edge lower so the face tips toward the Sluice exit
  const ceil=F+4.64
  const yS=PCY+PD/2*Math.sin(-tilt), yN=PCY-PD/2*Math.sin(-tilt)
@@ -307,7 +417,7 @@ export default function build(){
    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t
  }
  const light=mkLight(true), floorLight=mkLight(false)
- const lightMat=new T.MeshBasicMaterial({map:floorLight,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
+ const lightMat=new T.MeshBasicMaterial({map:floorLight,transparent:true,opacity:.25,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
  const floorPool=new T.Mesh(new T.PlaneGeometry(4.6,3.3),lightMat)
  floorPool.rotation.x=-PI/2;floorPool.position.copy(V(CX,F+.012,43.7));floorPool.name='lagoonLightPool';g.add(floorPool)
  const surf=new T.Mesh(new T.PlaneGeometry(W-.3,LZ1-LZ0-.25),new T.MeshBasicMaterial({map:light,transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3}))

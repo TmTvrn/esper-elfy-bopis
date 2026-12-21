@@ -1,0 +1,119 @@
+key	name	run	kind	face_y_mm	facings	box_whd_mm	pitch_per_facing_mm	width_over_240_mm	h_or_d_over_240_mm	structural_finding	suggested_bay	round2_target
+pogoform-play-furniture	Pogoform Play Furniture	A3/I	fort-platform	100	1	1800x600x900	1800	1560	660	seated under table slab (visible from edges only)	see note	A3/pogoform/1 @850
+root-rising-grove	Root & Rising • Play rug	A3/I	fort-platform	100	1	1400x500x500	1400	1160	260	seated under table slab (visible from edges only)	see note	A3/readingroom/1 @850
+grins-maw_maiden	Madame Devoura	L1/W	gallery-glass	150	1	660x760x710	660	420	520	front brass post at [1180] mm crosses the box	stay in L1/W; re-seat x to bay centre 1.765 (clear of post 1.183)	L1/grins/1 @150
+grins-mab_milktooth	Mab Milktooth	L1/W	gallery-glass	970	1	660x760x710	660	420	520	front brass post at [1180] mm crosses the box	stay in L1/W; re-seat x to bay centre 1.765 (clear of post 1.183)	L1/grins/2 @970
+zipzap-camp-goods-foldout	ZipZap Camp	A4/I	seed-table	400	3	600x400x300	620	360	160	seated under table slab (visible from edges only)	see note	A4/terrain/1 @500
+pond-dewdrop_minnow	Dewdrop Minnow	L5/W	stepped-glass	1200	2	500x540x450	515	260	300	depth 450 mm enters step block (top 1300 mm); depth 450 mm enters step block (top 1600 mm)	S7/W tide-ledge row 1.0 x 0.04-1.12 (two 500 mm slots); round2 already targets S7/pondpals	S7/pondpals/2 @1100
+pond-drip_harpist	Drizzle Bead	L5/W	stepped-glass	1200	1	500x540x450	500	260	300	front brass post at [1212] mm crosses the box; depth 450 mm enters step block (top 1300 mm); depth 450 mm enters step block (top 1600 mm)	S7/I hull-tray row 1.0 x 0.04-1.08; round2 already targets S7/pondpals/1	S7/pondpals/1 @500
+oddbean-learning-goods-slider-panel	Oddbean Learning Goods	S6/W	soft-cubby	1000	1	417x538x227	417	177	298	pierces cubby shelf at [1308] mm (cell clear 396 mm); crosses cubby divider at [448] mm	S6/I nest-table row 1.0, x 0.04-1.0 (free 5.5 m; open, no shelf planes)	S6/firstcrack/2 @1100
+peppermoon-crescent-light	Peppermoon Crescent Light	A3/W	moon-cubby	1000	1	400x323x200	400	160	83	pierces cubby shelf at [1308] mm (cell clear 396 mm); crosses cubby divider at [889] mm	A3/E pillow-bin row 0.35 (400 mm crosses a 0.889 divider)	A3/pillowforts/2 @1100
+fuzzy-theory-plush-and-clip	Fuzzy Theory Plush & Clip	S6/W	soft-cubby	1000	1	329x330x227	329	89	90	pierces cubby shelf at [1308] mm (cell clear 396 mm)	S6/I nest-table row 1.0 (or S6/E plush-bin row 1.0)	S6/firstcrack/1 @500
+tideform-makers	Tideform	S2/I	ink-tray	400	3	300x300x80	320	60	60	seated under table slab (visible from edges only)	see note	S2/inkmaze/2 @1100
+foamline	Foamline	S6/W	soft-cubby	1000	1	300x271x370	300	60	130	crosses cubby divider at [897] mm	S6/I nest-table row 1.0 (370 mm deep; also crosses a cubby divider at 0.897)	S6/softcourse/1 @500
+rotten-cherry-arcade-mystery-pack	Rotten Glitch Arcade	L1/I	oddity-tray	400	3	300x330x100	320	60	90	seated under table slab (visible from edges only)	see note	L1/curiopacks/2 @1100
+ember-glass-grove	Ember Glass • Lantern	A3/W	moon-cubby	1000	1	300x450x300	300	60	210	pierces cubby shelf at [1308] mm (cell clear 396 mm); crosses cubby divider at [1333] mm	A3/E pillow-bin row 0.35 free 2.35 m, or A3/I fort-platform top row 1.0	A3/readingroom/1 @500
+phantom-picnic-pouch	Phantom Picnic	A3/W	moon-cubby	1000	2	250x330x227	265	10	90	pierces cubby shelf at [1308] mm (cell clear 396 mm); crosses cubby divider at [444] mm	A3/E pillow-bin row 0.35 (two 265 mm facings, 330 mm tall pierces shelf 1.308)	A3/pillowforts/1 @500
+zoomkin	Zoomkin	R3/I	skiff-cradle	1000	1	1000x400x300	1000	760	160	fits pitch, no structural clash	stay	R3/glidebay/2 @1100
+arc-forge	Arc Forge	R3/I	skiff-cradle	1000	1	800x300x280	800	560	60	fits pitch, no structural clash	stay	R3/glidebay/1 @500
+arrowhead-ranch-trail-shelter	Fold-out Shelter	A4/W	trail-hooks	1000	1	700x450x300	700	460	210	fits pitch, no structural clash	stay	A4/fieldclub/1 @500
+grins-frill_gulper	Mirebelly	L1/W	gallery-glass	150	1	660x760x710	660	420	520	fits pitch, no structural clash	stay	L1/grins/1 @150
+grins-ribcage_brute	Gorehusk	L1/W	gallery-glass	150	1	660x760x710	660	420	520	fits pitch, no structural clash	stay	L1/grins/1 @150
+grins-seam_stalker	Hushlurk	L1/W	gallery-glass	970	1	660x760x710	660	420	520	fits pitch, no structural clash	stay	L1/grins/2 @970
+grins-apron_ghoul	Tallowgob	L1/W	gallery-glass	970	1	660x760x710	660	420	520	fits pitch, no structural clash	stay	L1/grins/2 @970
+basement-ufo-star-jacket	Basement UFO Star Jacket	A1/I	wardrobe	350	1	600x1000x100	600	360	760	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+cloudberry-rain-loop-cape	Cloudberry Rain Loop Cape	A1/I	wardrobe	350	1	600x1100x100	600	360	860	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+odd-orchid-apparel-sorbet	Odd Orchid Sorbet Sweater	A1/I	wardrobe	350	1	600x1100x150	600	360	860	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+odd-orchid-apparel-heart	Odd Orchid Heart Sweater	A1/I	wardrobe	350	1	600x1100x150	600	360	860	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+fern-spiral-grove	Glowcurl • Wall puzzle	A3/E	pillow-bin	350	1	600x560x80	600	360	320	fits pitch, no structural clash	stay	A3/readingroom/2 @1100
+packier-expedition-pack	Packier Expedition Pack	A4/W	trail-hooks	350	1	600x1100x150	600	360	860	fits pitch, no structural clash	stay	A4/knitrail/1 @420
+rift-drums	Rift Echo Drums	L2/E	pod-bin	1000	2	540x540x240	555	300	300	fits pitch, no structural clash	stay	L2/pocketjam/1 @500
+gunkworks-kit	Gunkworks Kit	S3/W	rock-ledge	1000	3	500x540x450	520	260	300	fits pitch, no structural clash	stay	S3/gunkworks/1 @500
+mondomold	Mondomold	S3/W	rock-ledge	1000	3	500x540x450	520	260	300	fits pitch, no structural clash	stay	S3/monstermaker/2 @1100
+sludge-wink	Sludge Wink Kit	S3/I	slime-vat	1000	3	500x540x450	520	260	300	fits pitch, no structural clash	stay	S3/goowells/2 @1100
+mutation-station	Mutation Station	S3/E	flask-tower	1000	1	500x540x450	500	260	300	fits pitch, no structural clash	stay	S3/monstermaker/1 @500
+riftwick-box	Riftwick	S5/I	repair-bench	1000	3	500x540x450	520	260	300	fits pitch, no structural clash	stay	S5/riftwick/2 @1100
+geode-gazestone	Gazestone	SD/W	strata-ledge	1000	2	500x540x450	515	260	300	fits pitch, no structural clash	stay	S5/deepglow/1 @500
+geode-sulkstone	Sulkstone	SD/W	strata-ledge	1000	2	500x540x450	515	260	300	fits pitch, no structural clash	stay	S5/deepglow/2 @1100
+geode-quakebelly	Quakebelly	SD/I	dig-tray	1000	2	500x540x450	515	260	300	fits pitch, no structural clash	stay	S5/deepglow/2 @1100
+geode-corona	Corona	SD/E	geode-bin	1000	2	500x540x450	515	260	300	fits pitch, no structural clash	stay	S5/deepglow/1 @500
+tide-triple	Triple Spray	S7/I	hull-tray	1000	2	500x300x150	515	260	60	fits pitch, no structural clash	stay	S7/boatyard/1 @500
+coat-field-folding-room	Folding Paint Room	G1/I	builder-bench	1000	3	500x400x120	520	260	160	fits pitch, no structural clash	stay	S5/coatroom/1 @500
+finders-and-keepers	Finders and Keepers	GX/I	box-table	1000	3	500x540x450	520	260	300	fits pitch, no structural clash	stay	A2/finders/2 @1100
+pond-drowned_bather_3d	Drowned Bather	L6/E	release-glass	1200	1	500x540x450	500	260	300	fits pitch, no structural clash	stay	S7/pondpals/2 @1100
+bohemian-blends-hangtag	Bohemian Blends Wrap	A1/I	wardrobe	350	1	500x900x80	500	260	660	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+velvet-zip-letter-pockets	Velvet Zip Letter Pockets	A1/I	wardrobe	350	1	500x900x80	500	260	660	fits pitch, no structural clash	stay	A1/knitrail/1 @420
+rooms-on-a-reel	Rooms on a Reel	A3S/W	townhouse-wall	1000	2	500x540x450	515	260	300	fits pitch, no structural clash	stay	A3/reelroom/2 @1100
+tide-racer	Sail Racer	S7/W	tide-ledge	1000	2	468x400x200	483	228	160	fits pitch, no structural clash	stay	S7/boatyard/1 @500
+bloblight-lamp-pair	BlobLight Lamp Pair	A3/I	fort-platform	1000	1	428x533x300	428	188	293	fits pitch, no structural clash	stay	A3/pillowforts/1 @500
+echo-pulse	Echo Pulse	L2/W	spectrum-peg	1000	1	420x420x160	420	180	180	fits pitch, no structural clash	stay	L2/patchjam/1 @500
+noahs-ark-terrace	Drifting Terrace	A4/I	seed-table	1000	1	420x300x240	420	180	60	fits pitch, no structural clash	stay	A4/gardenbench/1 @500
+baby-muscles-grip-rattle	Baby Muscles Grip Rattle	S6/I	nest-table	1000	1	417x538x227	417	177	298	fits pitch, no structural clash	stay	S6/firstcrack/2 @1100
+nibbin-letter-board	Nibbin Letter Board	S6/E	plush-bin	1000	1	417x538x227	417	177	298	fits pitch, no structural clash	stay	S6/firstcrack/1 @500
+bramblepop	Bramblepop	S6/E	plush-bin	1000	1	417x538x227	417	177	298	fits pitch, no structural clash	stay	S6/softcourse/2 @1100
+mobile-mechanic	Mobile Mechanic	S5/E	kit-stack	1000	2	400x300x160	415	160	60	fits pitch, no structural clash	stay	S5/gearbench/1 @500
+tide-spray	Splash Targets	S7/W	tide-ledge	1000	2	400x400x150	415	160	160	fits pitch, no structural clash	stay	S7/boatyard/2 @1100
+yard-solutions-turning-tree	Turning Tree	L3/I	orbit-table	1000	1	400x400x300	400	160	160	fits pitch, no structural clash	stay	A4/stillgrove/1 @500
+clearspace-grove	Halo Stack • Color mobile	A4/W	trail-hooks	1000	1	400x120x400	400	160	160	fits pitch, no structural clash	stay	A4/lampstudio/1 @500
+hanson-field-cart	Field Cart	A4/W	trail-hooks	1000	3	400x300x250	420	160	60	fits pitch, no structural clash	stay	A4/terrain/2 @1100
+garden-eden	Garden Eden	A4/I	seed-table	1000	1	400x300x400	400	160	160	fits pitch, no structural clash	stay	A4/stillgrove/2 @1100
+elk-and-bear-garden-kit	Lantern Terrace	A4/I	seed-table	1000	3	400x400x300	420	160	160	fits pitch, no structural clash	stay	A4/terrain/1 @500
+tide-rings	Float Rings	S7/W	tide-ledge	1000	2	399x453x150	414	159	213	fits pitch, no structural clash	stay	S7/boatyard/2 @1100
+precision-finish-craft-paints	Model Paints	G1/I	builder-bench	1000	3	360x200x197	380	120	0	fits pitch, no structural clash	stay	S5/coatroom/2 @1100
+vibrance-balance-tree	Balance Tree	GX/E	card-bin	1000	1	360x480x200	360	120	240	fits pitch, no structural clash	stay	A4/seedgames/2 @1100
+mudberry-garden-club-clay-letters	Clay Letter Bed	A4/W	trail-hooks	1000	3	360x240x120	380	120	0	fits pitch, no structural clash	stay	A4/gardenbench/2 @1100
+relax-ripple	Stillgrove Ripple	A4/E	pack-stand	1000	3	360x300x200	380	120	60	fits pitch, no structural clash	stay	A4/sproutlab/1 @500
+ravine-club-trail-pack	Canyon Daypack	A4/W	trail-hooks	1000	3	350x450x150	370	110	210	fits pitch, no structural clash	stay	A4/trailmap/1 @500
+taffy-pod	Pixel Pod	L2/W	spectrum-peg	1000	3	340x206x80	360	100	0	fits pitch, no structural clash	stay	G1/pocketjam/2 @1100
+plushtosh-pillow-wrap	Plushtosh Pillow Wrap	A3/I	fort-platform	1000	1	338x330x227	338	98	90	fits pitch, no structural clash	stay	A3/pillowforts/2 @1100
+snugbug-nook	Snugbug Home	A3/E	pillow-bin	1000	1	338x330x227	338	98	90	fits pitch, no structural clash	stay	A3/pillowforts/1 @500
+tom-neff-tile-mist-alcove	Misting Alcove	A4/W	trail-hooks	1000	1	330x425x250	330	90	185	fits pitch, no structural clash	stay	A4/stillgrove/1 @500
+drop-wall	Drop Wall	L3/W	gear-wall	1000	3	323x271x370	343	83	130	fits pitch, no structural clash	stay	S5/gearbench/1 @500
+doodlevolt-stroke-kit	Three Stroke Kit	S2/W	print-peg	1000	3	300x300x60	320	60	60	fits pitch, no structural clash	stay	S2/waxworks/1 @500
+think-drip-makers	Think Drip	S2/W	print-peg	1000	3	300x300x50	320	60	60	fits pitch, no structural clash	stay	S2/inkmaze/1 @500
+dirt-angel-14	Dirt Angel #14	S8/W	racer-peg	1000	3	300x280x30	320	60	40	fits pitch, no structural clash	stay	S8/traildeck/1 @500
+ghoul-patrol-searchlight	Ghoul Patrol	G1/E	console-tower	1000	2	300x300x100	315	60	60	fits pitch, no structural clash	stay	G1/pocketduo/2 @1100
+sector-13-puzzle-vault	Sector 13	GX/W	game-wall	1000	1	300x300x120	300	60	60	fits pitch, no structural clash	stay	A2/lockworks/2 @1100
+cryptid-department-evidence	Cryptid Department	L1/I	oddity-tray	1000	2	300x250x150	315	60	10	fits pitch, no structural clash	stay	L1/curiopacks/1 @500
+crown-chimes	Crown Chimes	L2/W	spectrum-peg	1000	3	300x540x120	320	60	300	fits pitch, no structural clash	stay	L2/pocketjam/1 @500
+fix-flow	Echo Mix	L2/I	rhythm-table	1000	2	300x300x120	315	60	60	fits pitch, no structural clash	stay	L2/patchjam/2 @1100
+ribbon-vase	Wildflower Frequency	L2/I	rhythm-table	1000	1	300x540x300	300	60	300	fits pitch, no structural clash	stay	L2/pocketjam/2 @1100
+charmstorm-letter-studio	Charmstorm Studio	A1/W	fashion-rail	1000	1	300x200x80	300	60	0	fits pitch, no structural clash	stay	A1/charmbar/2 @1100
+matts-latch-hideout	Latch Pocket Hideout	A2/W	puzzle-wall	1000	1	300x300x150	300	60	60	fits pitch, no structural clash	stay	A2/lockworks/1 @500
+renewal-portal	Renewal Turn Gate	A2/I	trick-table	1000	1	300x330x200	300	60	90	fits pitch, no structural clash	stay	A2/lockworks/1 @500
+kiln-and-line-light-tiles	Turning Light Tiles	A3S/I	miniature-table	1000	3	300x300x80	320	60	60	fits pitch, no structural clash	stay	S5/coatroom/1 @500
+abes-habitat-tiles	Archways Tiles	A3S/E	tile-peg	1000	3	300x300x80	320	60	60	fits pitch, no structural clash	stay	A4/terrain/2 @1100
+earth-love-rootlight	Rootlight	A4/W	trail-hooks	1000	3	300x360x160	320	60	120	fits pitch, no structural clash	stay	A4/sproutlab/1 @500
+spartan-pod-guard	Pod Guard	A4/I	seed-table	1000	3	300x380x160	320	60	140	fits pitch, no structural clash	stay	A4/sproutlab/2 @1100
+prana-pulse-grove	Pulse Garden • Rhythm lamp	A4/I	seed-table	1000	1	300x500x300	300	60	260	fits pitch, no structural clash	stay	A4/lampstudio/1 @500
+plant-room-trail-display	Specimen Window	A4/E	pack-stand	1000	1	300x450x300	300	60	210	fits pitch, no structural clash	stay	A4/stillgrove/2 @1100
+wingman-pilot-duo	Wingman Pilot Duo	L5/E	pose-tower	1200	3	292x278x30	312	52	38	fits pitch, no structural clash	stay	A4/updraft/2 @1100
+fuzion-core	Phase Core	G1/W	kit-wall	1000	3	290x280x30	310	50	40	fits pitch, no structural clash	stay	G1/powerbay/1 @500
+buck-wild-camp-kitchen	Flipstone Kitchen	A4/W	trail-hooks	1000	3	279x315x150	299	39	75	fits pitch, no structural clash	stay	A4/fieldclub/2 @1100
+melt-cloud	Melt Cup Cloud	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+melt-vanilla	Melt Cup Vanilla	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+melt-berry	Melt Cup Berry	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+ring-mint	Ring Cup Mint	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+ring-cobalt	Ring Cup Cobalt	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+ring-pearl	Ring Cup Pearl	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/pour/1 @840
+riot-house	House Stack	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-double	Crunch Double	L4/W	menu-wall	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-fries	Twist Fries	L4/I	service-table	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-loaded	Loaded Twists	L4/I	service-table	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-cloud	Cloud Fizz	L4/I	service-table	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-pop	Blue Pop	L4/I	service-table	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-jelly	Jelly Milk	L4/E	order-kiosk	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+riot-heart	Jelly Pudding	L4/E	order-kiosk	900	1	260x330x20	260	20	90	fits pitch, no structural clash	stay	L4/foodline/1 @840
+jireh-updraft	Updraft Sky Seeds	A4/W	trail-hooks	1000	1	258x330x250	258	18	90	fits pitch, no structural clash	stay	A4/updraft/1 @500
+junk-ops-rock-drop	Pop Ops Rock Drop	A4/I	seed-table	1000	1	258x330x250	258	18	90	fits pitch, no structural clash	stay	A4/updraft/2 @1100
+junk-ops-cloud-stack	Pop Ops Cloud Stack	A4/E	pack-stand	1000	1	258x330x250	258	18	90	fits pitch, no structural clash	stay	A4/updraft/1 @500
+hazard-berry-charm-set	Hazard Pulse	L1/I	oddity-tray	1000	1	250x330x250	250	10	90	fits pitch, no structural clash	stay	L1/curiopacks/2 @1100
+clickle-grabber	Clickle Grabber	S5/W	tool-peg	1000	3	242x330x227	262	2	90	fits pitch, no structural clash	stay	S5/gearbench/2 @1100
+tide-stencil	Stencils	S4/W	blister-peg	1000	3	220x300x40	240	0	60	fits pitch, no structural clash	stay	S7/boatyard/2 @1100
+campoodle-nesting-flask	Map Flask & Mug	A4/I	seed-table	1000	3	220x315x90	240	0	75	fits pitch, no structural clash	stay	A4/fieldclub/2 @1100
+velvet-comet-orbit-pouch	Velvet Comet Pouch	A1/W	fashion-rail	1000	1	201x300x91	201	0	60	fits pitch, no structural clash	stay	A1/charmbar/2 @1100
+windveil-makers	Windveil • Folding fan	A1/W	fashion-rail	1000	3	200x480x40	220	0	240	fits pitch, no structural clash	stay	A1/windveil/1 @500
+bunker-boy-trail-beacon	Clip-on Beacon	A4/W	trail-hooks	1000	3	200x300x40	220	0	60	fits pitch, no structural clash	stay	A4/fieldclub/2 @1100
+nightcrawler-field-lamp	After-dark Lamp	A4/E	pack-stand	1000	3	200x315x200	220	0	75	fits pitch, no structural clash	stay	A4/trailmap/2 @1100
+chargepoint-duo	Power Duo	G1/W	kit-wall	1000	3	180x260x40	200	0	20	fits pitch, no structural clash	stay	G1/powerbay/2 @1100
+lk-link-kit	Link Kit	S5/I	repair-bench	1000	3	170x300x110	190	0	60	fits pitch, no structural clash	stay	S5/gearbench/2 @1100

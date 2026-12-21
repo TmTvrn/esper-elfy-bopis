@@ -183,6 +183,25 @@ export default function build(){
    put('post',sx,PAD+.016,2.35,.09,.008,.09,INK)
  })
 
+ // ---------------- Pay exit cue (x -20..-14, z 0..3) ----------------
+ // Paid guests leave south through this bay. A lit blade sign hangs over the bay and reads from both sides of the pay strip, a header
+ // reads from the tills, and three lit mint chevrons on the floor point at the door. All overhead (y >= 2.85) or inlaid flat: no barrier.
+ const EXX=-17
+ for(const s of [-1,1])beam([EXX+s*1.3,3.3,1.0],[EXX+s*1.3,3.95,1.0],.012,PLUM)
+ put('box',EXX,3.05,1.0,.06,.52,2.6,PLUM)                                   // blade core between the two faces
+ sign('Exit',EXX-.04,3.05,1.0,2.3,.44,'#12504c',W,'#c2f7bf')                 // seen from the west tills
+ sign('Exit',EXX+.04,3.05,1.0,2.3,.44,'#12504c',PI/2,'#c2f7bf')              // seen from till 10 and the east end
+ sign('Exit',EXX,2.9,2.7,2.6,.4,'#12504c',PI,'#c2f7bf')                      // header facing the tills
+ for(const zz of [2.2,1.55,.9])for(const s of [-1,1])
+   box(EXX+s*.26,Y+.012,zz+.09,.6,.008,.1,'#38efd2',0,s*.7,0,true)
+ // Staged queue burst for review shots only (STARPOST_BURST=1 at build time): low-poly alien queue figures, never visible by default.
+ if(typeof process!=='undefined'&&process.env&&process.env.STARPOST_BURST==='1'){
+   LX.forEach((x0,i)=>{for(let k=0;k<4;k++){
+     const fx=x0+1.475+(rnd(i*9+k)-.5)*.5, fz=6.6+k*1.05, c=['#ff9ec0','#8affc0','#8ad0ff','#ffc070','#c8a8ff'][(i+k)%5]
+     put('box',fx,Y+.45,fz,.42,.9,.3,c);put('seed',fx,Y+1.08,fz,.2,.2,.2,c)
+     for(const s of [-1,1])beam([fx+s*.08,Y+1.25,fz],[fx+s*.16,Y+1.55,fz],.015,c)}})
+ }
+
  // ---------------- S1/I: maker pin and sticker rail ----------------
  const IX=-10.0
 
@@ -235,6 +254,29 @@ export default function build(){
  put('post',SX+.42,Y+.95,SZ-.2,.025,1.9,.025,'#d9e4f2')                    // mast with the plate
  sign('SipZip',SX+.4,Y+1.7,SZ-.2,.9,.3,'#12061f',-3*PI/4,'#18c8e8')
  sign('Water bottles',SX+.4,Y+1.45,SZ-.2,.8,.14,'#ffffff',-3*PI/4,'#2a0f4a')
+
+ // ---------------- Quick-grab tower (S1/E): west face dressed for the queue ----------------
+ // fittings.mjs faces the tower's stock east, toward the capsule wall, so from the till lanes it read as a bare orange frame.
+ // A plum back panel and three lit ledges on its west face carry abstract impulse packs, grouped one category per row
+ // (sweets, mints, chews), with a header. Decor only: no stock, run size or footprint changes (tower x -10.3..-9.7, z 2.5..3.5).
+ {
+   const TX=-10.3, TZ=3.0
+   put('box',TX-.02,Y+.95,TZ,.03,1.22,.9,'#3b2554')                            // back panel inside the frame posts
+   put('box',TX-.03,Y+1.58,TZ,.012,.05,.9,GOLD,0,0,0,true)                      // lit top edge
+   sign('Quick grabs',TX-.045,Y+1.74,TZ,.86,.2,'#2a1550',W,'#fff0a6')
+   const ROWS=[['#ff7aa8','#ffe0ee'],['#2fe0c8','#d8fff6'],['#ffb03a','#fff0c8']]
+   ROWS.forEach(([c1,c2],r)=>{
+     const yl=Y+.52+r*.4
+     put('box',TX-.12,yl,TZ,.2,.04,.86,'#241040')                               // ledge
+     put('box',TX-.225,yl+.005,TZ,.016,.03,.86,GOLD,0,0,0,true)                  // lit front lip
+     for(let i=0;i<4;i++){
+       const z=TZ+(i-1.5)*.2
+       put('box',TX-.11,yl+.14,z,.07,.24,.17,i%2?c2:c1,0,0,.06)                // pack leaning on the panel
+       put('box',TX-.148,yl+.17,z,.012,.06,.14,INK)                            // label window
+       put('box',TX-.15,yl+.09,z,.012,.03,.12,i%2?c1:c2,0,0,0,true)             // category stripe
+     }
+   })
+ }
 
  // ---------------- Night: warm pools on the floor in front of the wall, the island and the bottle spot ----------------
  group('night0')

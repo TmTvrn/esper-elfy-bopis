@@ -1,51 +1,50 @@
 # Shopping the Sixth Berth
 
-**All 25 departments carry inventory.** The [placement schedule](placement-schedule.tsv) redistributes 24 products across departments while preserving the same 204 IDs, 690 units and 10,171 in play money. At opening, **304 units face guests**, 82 sit behind them and 304 remain in reserve. The [fixture model](stock.json) also shows empty samples, art panels and trial cartons. Only the stock ledger carries a price.
+The [placement schedule](placement-schedule.tsv) keeps **204 product IDs and 690 historical units**. Fourteen retired products account for 50 units. Their historical capacities remain in the ledger, with zero units placed. The current assortment has **190 active products and 640 units** across shelves, claim counters and menus. There are 289 units in front, 73 behind and 278 in reserve. Samples, study art and the cast add no sale units.
 
 ## What a guest finds
 
 - **Build at Relay Works.** Follow Robots 05 to Model Kits 13. The 10 m G1 wall includes a walking robot study (023-03), a crane truck, N.E.O and Robot Commander. Compare the box shapes at 1 m, then turn to the 6 m workbench for Model Paints and Folding Paint Room. Reserve a staff-controlled cutting and assembly demonstration there. Paint and equipment can sell today. A boxed mecha kit still needs a product ID, packaging and approval. Understone keeps repair parts, Fossil Dig gets Building Sets 14 and the four Deep Glow geodes.
-- **Play together.** Game Night sells Balance Tree, Bloom Turbo, Sector 13 and Finders and Keepers by the table. Tide Maze and Splash Targets stay with water play. Pixel Pod rejoins the other three pocketjam instruments in L2. Clock Garden pairs Drop Wall and Turning Tree with the escapement.
-- **Collect on the Loop.** A stencil pack is the takeaway at the S4 preview. L5 has two 6 m stepped cases with character packs at 1.2 m and a Pilot Duo endcap. Round the corner to L6 for Dawn, Tide and Dusk Prisms and the Drowned Bather. Its seven 1.2 m windows show study cards at 1, 1.35 and 1.7 m. Reserve lit brass frames, dark backs and glare checks for detailing. Rotate a cleared original through each window. These are real collector purchases alongside studies. No existing inventory record proves a new soft-vinyl edition or bespoke adult figure line. Those lines still need commissioning.
-- **Follow the thread upstairs.** Opal pairs an 11 m fashion wall with a 9 m wardrobe rail. The dome at 06 holds a blank for the adult fin couturier (R05-08). The four macabre scents are a deliberate opt-in cross-sell at the scent endcap, away from soft play, with no scare imagery. Paper Houses combines Rooms on a Reel with light tiles and building tiles. Its 14 m street wall and 10 m island take the Tiny Batch, Block Party and Heritage Manor study shapes. The Cloud Room carries the large furniture and rug samples.
-- **Make a short trip.** The Star Post upper dry decks are fully stocked. A10 and B16–20 are six lower trial positions. Sunspill, Mintkind, Solarchew and Zoomchews move up. Keep Sweet Mycelia upright in B11 on a 390 mm pitch for its 351 mm front. The two Void variants, Sunpogo 2×2 blocks, five Sporesip flavours and separate freezer retain their original envelopes. Use the dry return for maker stories. Rotate one sample at a time through a fit and allergy review before opening a new slot. Fourteen makers can grow to twenty only after six new approvals.
+- **Play together.** Game Night sells Balance Tree, Sector 13 and Finders and Keepers by the table. Tide Maze and Splash Targets stay with water play. Pixel Pod rejoins the other three pocketjam instruments in L2. Clock Garden pairs Drop Wall and Turning Tree with the escapement.
+- **Collect on the Loop.** L5 has Dewdrop Minnow and Drizzle Bead on the wall and Wingman Pilot Duo on the endcap. Drowned Bather is the only active sale line in L6. Dawn, Tide and Dusk Prisms moved to the Opal jewelry counter at A1/J.
+- **Follow the thread upstairs.** Opal combines a wardrobe rail, wall accessories and the jewelry counter. Keep the macabre scents on the optional route, away from soft play. Paper Houses pairs a lit miniature street with building tiles and the Cloud Room carries large furniture and rug samples.
+- **Make a short trip.** Star Post keeps six lower trial slots at A10 and B16–20. Check the current fixture before placing snacks. Pantry Row on the Loop now holds 48 product lines. Give one-off brands a shared shelf. Keep chilled and frozen storage separate.
 
 ## Fixture and unit budget
 
-The 75 runs occupy **236.09 m²**. Each row counts its three single-sided runs once, including empty growth space. The area is the whole rectangular host in [plan.py](plan.py), including any play, show or queue. Density is run metres per 100 m². Reserve includes kitchen portions.
+The viewer's 75 standard runs have 1,106 display positions. The schedule adds 57 product entries at four separately drawn fixtures, including Pantry Row, the jewelry counter, the goo case and the orchard drink tower. The table includes both kinds of placement. Standard run metres exclude these four display envelopes. Room area covers the whole rectangular host, including circulation. Pantry Row has no separate room rectangle. Reserve includes menu portions.
 
-| Zone | m² | Run m | Density | IDs | Front | Behind | Reserve | Units |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| S1 | 356.25 | 12 | 3.4 | 38 | 47 | 20 | 39 | 106 |
-| S2 | 28 | 5.5 | 19.6 | 5 | 15 | 18 | 5 | 38 |
-| S3 | 288 | 10 | 3.5 | 5 | 13 | 0 | 15 | 28 |
-| S4 | 28 | 4 | 14.3 | 1 | 3 | 0 | 1 | 4 |
-| S5 | 143 | 14 | 9.8 | 5 | 13 | 6 | 5 | 24 |
-| SD | 182 | 12 | 6.6 | 4 | 8 | 0 | 4 | 12 |
-| S6 | 224 | 22 | 9.8 | 7 | 9 | 1 | 6 | 16 |
-| S7 | 95 | 14 | 14.7 | 8 | 17 | 0 | 8 | 25 |
-| S8 | 114 | 10 | 8.8 | 1 | 3 | 2 | 1 | 6 |
-| G1 | 192 | 18 | 9.4 | 6 | 17 | 2 | 6 | 25 |
-| GX | 144 | 14 | 9.7 | 4 | 8 | 2 | 4 | 14 |
-| R1 | 96 | 7 | 7.3 | 1 | 2 | 0 | 1 | 3 |
-| R2 | 204 | 12 | 5.9 | 1 | 2 | 0 | 1 | 3 |
-| R3 | 350 | 12 | 3.4 | 3 | 3 | 1 | 7 | 11 |
-| L1 | 440 | 10 | 2.3 | 11 | 12 | 2 | 23 | 37 |
-| L2 | 240 | 10 | 4.2 | 7 | 14 | 3 | 7 | 24 |
-| L3 | 123.5 | 7 | 5.7 | 2 | 4 | 0 | 2 | 6 |
-| L4 | 264 | 11 | 4.2 | 25 | 0 | 0 | 96 | 96 |
-| L5 | 161.5 | 14 | 8.7 | 3 | 6 | 0 | 3 | 9 |
-| L6 | 88 | 17.4 | 19.8 | 4 | 7 | 0 | 3 | 10 |
-| A1 | 168 | 23 | 13.7 | 21 | 27 | 2 | 21 | 50 |
-| A2 | 152 | 10 | 6.6 | 2 | 2 | 0 | 2 | 4 |
-| A3 | 266 | 22 | 8.3 | 9 | 8 | 0 | 13 | 21 |
-| A3S | 285 | 26 | 9.1 | 3 | 8 | 6 | 3 | 17 |
-| A4 | 161.5 | 19 | 11.8 | 28 | 56 | 17 | 28 | 101 |
-| **All** | **4,793.75** | **335.9** | **7.0** | **204** | **304** | **82** | **304** | **690** |
+| Zone | Room m² | Standard run m | Active IDs | Front | Behind | Reserve | Units |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S1 | 356.25 | 12 | 0 | 0 | 0 | 0 | 0 |
+| S2 | 28 | 5.5 | 5 | 15 | 18 | 5 | 38 |
+| S3 | 288 | 10 | 5 | 13 | 1 | 13 | 27 |
+| S4 | 28 | 4 | 1 | 3 | 0 | 1 | 4 |
+| S5 | 143 | 14 | 4 | 11 | 6 | 4 | 21 |
+| SD | 182 | 16.5 | 4 | 8 | 0 | 4 | 12 |
+| S6 | 224 | 22 | 6 | 6 | 0 | 5 | 11 |
+| S7 | 95 | 14 | 5 | 11 | 0 | 5 | 16 |
+| S8 | 114 | 11.2 | 1 | 3 | 2 | 1 | 6 |
+| G1 | 192 | 18 | 6 | 17 | 2 | 6 | 25 |
+| GX | 144 | 14 | 3 | 5 | 0 | 3 | 8 |
+| R1 | 96 | 7 | 0 | 0 | 0 | 0 | 0 |
+| R2 | 204 | 12 | 0 | 0 | 0 | 0 | 0 |
+| R3 | 350 | 12 | 2 | 0 | 0 | 6 | 6 |
+| L1 | 440 | 10 | 11 | 12 | 2 | 23 | 37 |
+| L2 | 240 | 16 | 6 | 12 | 3 | 6 | 21 |
+| L3 | 123.5 | 10 | 2 | 4 | 0 | 2 | 6 |
+| L4 | 264 | 10.7 | 14 | 0 | 0 | 36 | 36 |
+| L5 | 161.5 | 14 | 3 | 6 | 0 | 3 | 9 |
+| L6 | 88 | 17.4 | 1 | 1 | 0 | 0 | 1 |
+| A1 | 168 | 23 | 22 | 32 | 2 | 22 | 56 |
+| A2 | 152 | 13 | 2 | 2 | 0 | 2 | 4 |
+| A3 | 266 | 22 | 9 | 8 | 0 | 13 | 21 |
+| A3S | 285 | 26 | 3 | 8 | 6 | 3 | 17 |
+| A4 | 161.5 | 19 | 27 | 55 | 12 | 27 | 94 |
+| PR | — | 0 | 48 | 57 | 19 | 88 | 164 |
+| **All** | **4793.75** | **353.3** | **190** | **289** | **73** | **278** | **640** |
 
-The [review](../claude-floorplan-review/merch.md) proposed 10 m per 100 m² outside shows. Excluding checkout, canteen, theatre, sluice and the three test courses leaves 261.9 m in 2,795.5 m², **9.37 m per 100 m²**. The shortfall is 17.65 m. Keep the current play and circulation clearances for testing. A1, A3, A3S and S6 together have 93 m of fixtures, 52 visible units and 943 m². G1, GX, R1–3, S5, SD and S8 have 99 m, 56 visible units and 1,425 m². Merchandise exposure is close. The vehicles still take more space. Review the balance at seated eye height before extending a rack.
-
-Of the 168 shelf products, 29 have two visible units, 49 have three and three have four. The other 87 have one. Eleven claims use sample volume and all sellable copies stay in OPS. A3/I protects a 1.8 × 0.6 × 0.9 m Pogoform sample and a sideways 1.4 × 0.5 × 0.5 m rug. R3/I holds Arc Forge and Zoomkin, A4 holds the packed shelter, and L1/W preserves the six Grins and Cabinet 13 order. The 25 canteen cards represent menu choices. Kitchen packaging, including the larger Melt Cloud carton, stays off the menu fixture.
+The active assortment contains 165 shelf products, 11 claim lines and 14 menu choices. On the shelves, 92 products have one visible copy, 25 have two, 45 have three and three have four. Keep the trial spaces available for fit tests. Retired IDs and linked portrait cards must never create another sale.
 
 ## Read a location
 
@@ -57,10 +56,25 @@ For Mab, read `L1/W` at 1,080 mm along and 970 mm up. The first `OPS5.1@2240x1` 
 
 ## OPS and growth
 
-- **208 units in OPS**, 96 kitchen portions. Ten 5 × 1 m banks have three tiers in 2.7 m, with 100 mm clear at both ends. Separate IDs by lane, allow 40 mm per copy in width and depth and fold tall garments once. Store all 11 claim lines at ground level. Nine banks reach a maximum lane end of 3,340 mm. Keep bank 10 clear for intake. Validate load, team lifts, wrapping and safe upper-tier retrieval before service.
-- **154 online IDs** draw only from OPS. Stop listing a key when the last reserve is committed. The 22 cold checkout IDs and three singletons have no reserve. The 25 kitchen choices need a host. No public shelf picks for web orders.
+- **242 units in OPS** and 36 kitchen portions make up the reserve. Use the reserve slots in the current schedule. Check weight and upper-tier reach separately.
+- **152 online IDs** draw from OPS. Stop listing a key when the last reserve is committed. Of the other active IDs, 24 are closed online and 14 need a host. No public shelf picks for web orders.
 - **100 trial fronts** use 20 m on two decks at a 400 mm pitch. Hold 6 m each at A1/W and G1/W and 2 m plus 6 m at L5/I and L6/I. Those give 30 fashion, 30 mecha and 40 collector places. A blank measures 360 × 500 × 240 mm. Larger packages take multiple pitches or a new shelf spacing. No units or replenishment are implied.
 - Receive at DOCK, measure at OPS10, then test the assigned insert. Record a unique source key, rights owner, intended use, master path, width, height, depth, orientation, weight and proposed quantity before release. At that blank size, bank 10 fits 12 lanes per tier × 3 tiers × 3 copies deep, **36 distinct keys and 108 copies**. Batch the 100 trials and rotate overflow. A sellable release requires measured clearance, a unique inventory entry and a new reserve calculation.
+
+## Cast reuse before remodeling
+
+The [454-model lookup](cast-reuse.tsv) joins the [roster](../../../../art-source/shelf-atlas/display-lab/casting/roster.tsv) to the [Display Lab inventory](../../../../coordination/vendor/roster/inventory.tsv) and the park schedule by model ID. The preview column is based on the [shared registry at 7585425f](https://github.com/TmTvrn/esper-elfy-bopis/blob/7585425f/docs/plans/park/spring-arcade/park-cast.mjs). Paths start in the [display lab](../../../../art-source/shelf-atlas/display-lab/README.md). All 361 Gallery IDs have 640 × 640 JPEGs. The other 93 have no Gallery image.
+
+| Action | Models | Next check |
+|---|---:|---|
+| In preview | 11 | Check the existing sculpt at every stage and retail scale. |
+| Reuse check | 263 | A single-model GLB exists. Check for an intentional portrait or an existing appearance elsewhere before fitting it. |
+| Fit study | 4 | Compare Chandelurk, Gourdmaestro, Edgewright and Husklimit against the pack at shelf and hand scale. Keep the original until review. |
+| Inspect custom | 104 | Review the existing custom source and preserve moving parts. |
+| Inspect packed | 41 | Check the original in its assembled context before extracting anything. |
+| Off floor | 31 | Preserve 16 reserves, nine attached parts and six held parts. |
+
+Within each group the lookup sorts by Display Lab appearances and then largest display height. Those measurements help prioritize inspection. They do not measure screen coverage in the park. Start with Crinkleton and Snickerling, each with seven lab appearances. Preserve the 410 portrait and 13 linked positions unless their placement changes are reviewed.
 
 ## Art boundaries
 

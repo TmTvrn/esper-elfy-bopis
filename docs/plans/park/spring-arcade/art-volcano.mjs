@@ -528,5 +528,18 @@ export default function build(){
  light(VX,FY+H+.5,VZ,10,9);light(VX,FY+1.0,VZ+2.0,4.5,4);light(VX+2.1,FY+1.1,VZ,3,4)
  column(VX,FY+H,VZ,.55,.2,3.4,.13)
  pool(17.6,36.0,1.4,'160,200,255',FY+.02)    // the Bramblepop trail catches a little moonlight-cool fill
+
+ // ================= SPRING RAMP INNER RAIL (C12 ramp walk) =================
+ // The Spring's inner handrail (model.mjs spring(): r 11.17, 1.05 m above the deck) is a lit saturated orange cylinder, which is
+ // exactly cart eye height (1.03 m): walking either way it is a bright orange slash across the whole inside half of the view and
+ // swamps the signs and the Seed court behind it. This cream sleeve (r .052 over the .045 rail, same samples, same chords) turns it
+ // into the same pale rail as the outer side. Footprint, slope and rail height are untouched. Cleaner fix for the model owner:
+ // make that beam C[3] in spring() and delete this block.
+ group('spring')
+ const hx=ctx.helix
+ for(let k=1;k<hx.length;k++){
+  const q=p=>[p[1]*11.17/12.5,p[2]+1.05,28+(p[3]-28)*11.17/12.5]
+  beam(q(hx[k-1]),q(hx[k]),.052,'#ecd1a5')
+ }
  group('volcano2')
 }

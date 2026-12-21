@@ -1,0 +1,455 @@
+action	model	name	park_fixture	kind	lab_displays	lab_max_m	lab_pickable	lab_windows	reference	model_or_study	triangles
+fit study	chandelurk	Chandelurk	A3S/I	Gallery	2	0.854	2	0	casting/refs/chandelurk.jpg	studies/neon/vendor-art/sculpts/chandelurk/chandelurk.glb	1096
+fit study	gourdmaestro	Gourdmaestro	G1/W	Gallery	2	0.773	2	0	casting/refs/gourdmaestro.jpg	studies/neon/vendor-art/sculpts/gourdmaestro/gourdmaestro.glb	1064
+fit study	edgewright	Edgewright	L5/W	Gallery	1	0.551	1	0	casting/refs/edgewright.jpg	studies/neon/vendor-art/sculpts/edgewright/edgewright.glb	1132
+fit study	husklimit	Husklimit	L5/W	Gallery	1	0.512	1	0	casting/refs/husklimit.jpg	studies/neon/vendor-art/sculpts/husklimit/husklimit.glb	1088
+reuse check	crinkleton	Crinkleton	G1/I	Gallery	7	1.222	7	0	casting/refs/crinkleton.jpg	studies/neon/batch-4/crinkleton/crinkleton_b4.glb	3116
+reuse check	snickerling	Snickerling	A3/I	Gallery	7	1.101	7	0	casting/refs/snickerling.jpg	studies/neon/vendor-art/sculpts/snickerling/snickerling.glb	2456
+reuse check	orbitot	Orbitot	A3/I	Gallery	6	1.664	7	1	casting/refs/orbitot.jpg	studies/neon/vendor-art/sculpts/orbitot/orbitot.glb	3360
+reuse check	sporelight_drifter	Sporelight Drifter	A3S/I	Gallery	6	1.599	6	0	casting/refs/sporelight_drifter.jpg	studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb	2436
+reuse check	pipkin_wisp	Pipkin Wisp	A3/I	Gallery	6	1.327	6	0	casting/refs/pipkin_wisp.jpg	studies/neon/vendor-art/sculpts/pipkin_wisp/pipkin_wisp.glb	1852
+reuse check	patchgrowl	Patchgrowl	A3/I	Gallery	5	1.931	5	0	casting/refs/patchgrowl.jpg	studies/neon/vendor-art/sculpts/patchgrowl/patchgrowl.glb	3320
+reuse check	lanterngrin	Lanterngrin	A3/I	Gallery	5	1.842	5	0	casting/refs/lanterngrin.jpg	studies/neon/vendor-art/sculpts/lanterngrin/lanterngrin.glb	3236
+reuse check	tidebauble	Tidebauble	S7/I	Gallery	5	0.874	6	1	casting/refs/tidebauble.jpg	studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb	2292
+reuse check	maw_chest	Trunkle	A2/I	Gallery	4	1.795	4	0	casting/refs/maw_chest.jpg	studies/neon/vendor-art/sculpts/maw_chest/maw_chest.glb	2446
+reuse check	neon_box	Buzzglow	G1/I	Gallery	4	1.521	5	1	casting/refs/neon_box.jpg	studies/neon/vendor-art/sculpts/neon_box/neon_box.glb	3198
+reuse check	scoreblaze	Scoreblaze	G1/E	Gallery	4	1.302	5	1	casting/refs/scoreblaze.jpg	studies/neon/batch-5/scoreblaze/scoreblaze_b5.glb	2536
+reuse check	frost_puff	Isolde Coldfire	S7/I	Gallery	4	1.294	4	0	casting/refs/frost_puff.jpg	studies/neon/vendor-art/sculpts/frost_puff/frost_puff.glb	3276
+reuse check	boggleflop	Boggleflop	L6/W	Gallery	4	1.111	4	0	casting/refs/boggleflop.jpg	studies/neon/vendor-art/sculpts/boggleflop/boggleflop.glb	2164
+reuse check	chromadrift	Chromadrift	S8/I	Gallery	4	1.09	4	0	casting/refs/chromadrift.jpg	studies/neon/vendor-art/sculpts/chromadrift/chromadrift.glb	1940
+reuse check	gem_grinner	Puffpet	A2/I	Gallery	4	1.074	4	0	casting/refs/gem_grinner.jpg	studies/neon/vendor-art/sculpts/gem_grinner/gem_grinner.glb	2484
+reuse check	goggle_strider	Periscout	S5/I	Gallery	3	1.734	3	0	casting/refs/goggle_strider.jpg	studies/neon/vendor-art/sculpts/goggle_strider/goggle_strider.glb	2608
+reuse check	prism_titan	Bow Spectra	A2/I	Gallery	3	1.635	3	0	casting/refs/prism_titan.jpg	studies/neon/vendor-art/sculpts/prism_titan/prism_titan.glb	3272
+reuse check	drip_harpist	Drizzle Bead	L5/W	Gallery	3	1.563	3	0	casting/refs/drip_harpist.jpg	studies/neon/vendor-art/sculpts/drip_harpist/drip_harpist.glb	3132
+reuse check	orbit_raver	Lux Tripwire	S6/I	Gallery	3	1.541	3	0	casting/refs/orbit_raver.jpg	studies/neon/batch-5/orbit-raver/orbit_raver_b5.glb	4212
+reuse check	rollergeist	Rollergeist	R2/I	Gallery	3	1.444	5	2	casting/refs/rollergeist.jpg	studies/neon/vendor-art/sculpts/rollergeist/rollergeist.glb	2080
+reuse check	clown_stack	Vault and Tumble	A3/I	Gallery	3	1.243	3	0	casting/refs/clown_stack.jpg	studies/neon/vendor-art/sculpts/clown_stack/clown_stack.glb	3488
+reuse check	harvester_3d	The Harvester	G1/I	boss/companion	3	1.123	3	0	-	studies/astra/local-sculpts/companions/harvester_3d/shelf.glb	11631
+reuse check	ronin_rewind_3d	Rogue Rewind	G1/I	boss/companion	3	1.003	3	0	-	studies/astra/local-sculpts/companions/ronin_rewind_3d/shelf.glb	7594
+reuse check	madame_perigee_3d	Madame Perigee, the Astrolabe Witch	A2/E	boss/companion	3	0.763	3	0	-	studies/astra/local-sculpts/companions/madame_perigee_3d/shelf.glb	7862
+reuse check	hazard_ogre	Snorkmaw	L5/I	Gallery	3	0.748	2	0	casting/refs/hazard_ogre.jpg	studies/neon/vendor-art/sculpts/hazard_ogre/hazard_ogre.glb	3204
+reuse check	ouroboros_engine_3d	The Tailbiter Engine	R2/I	boss/companion	3	0.694	2	0	-	studies/astra/local-sculpts/companions/ouroboros_engine_3d/shelf.glb	1918
+reuse check	moon_harlequin	Lullabane	A3/I	Gallery	2	2.148	2	0	casting/refs/moon_harlequin.jpg	studies/neon/batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb	3992
+reuse check	jelly_ballerina	Countess Driftbell	S7/I	Gallery	2	1.494	2	0	casting/refs/jelly_ballerina.jpg	studies/neon/vendor-art/sculpts/jelly_ballerina/jelly_ballerina.glb	3378
+reuse check	porthole_golem	Groundkeep	S7/I	Gallery	2	1.446	2	0	casting/refs/porthole_golem.jpg	studies/neon/vendor-art/sculpts/porthole_golem/porthole_golem.glb	2256
+reuse check	copycat_marcel_3d	Copycat Mirro	A3/W	boss/companion	2	1.413	2	0	-	studies/astra/local-sculpts/companions/copycat_marcel_3d/shelf.glb	6808
+reuse check	quillbreach	Quillbreach	L6/W	Gallery	2	1.058	3	1	casting/refs/quillbreach.jpg	studies/neon/vendor-art/sculpts/quillbreach/quillbreach.glb	1940
+reuse check	thornwail	Thornwail	A3S/I	Gallery	2	1.018	2	0	casting/refs/thornwail.jpg	studies/neon/batch-4/thornwail/thornwail_b4.glb	4340
+reuse check	nova_twinkle	Nova Twinkle	A1/I	Gallery	2	1.006	2	0	casting/refs/nova_twinkle.jpg	studies/neon/vendor-art/sculpts/nova_twinkle/nova_twinkle.glb	2658
+reuse check	proof	Proof	A3S/I	Gallery	2	0.918	2	0	casting/refs/proof.jpg	studies/neon/vendor-art/sculpts/proof/proof.glb	1884
+reuse check	petal_piper	Tally Bloom	A4/I	Gallery	2	0.907	2	0	casting/refs/petal_piper.jpg	studies/neon/vendor-art/sculpts/petal_piper/petal_piper.glb	3452
+reuse check	lord_gullet	Lord Gullet	L1/W	Gallery	2	0.883	2	0	casting/refs/lord_gullet.jpg	studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008
+reuse check	dinner_server	Dinner Server	A3S/I	Gallery	2	0.881	2	0	casting/refs/dinner_server.jpg	studies/neon/vendor-art/sculpts/dinner_server/dinner_server.glb	1332
+reuse check	rift_brute	Brand Harrow	L5/I	Gallery	2	0.873	2	0	casting/refs/rift_brute.jpg	studies/neon/vendor-art/sculpts/rift_brute/rift_brute.glb	3328
+reuse check	tundra_belle	Tundra Belle	A1/I	Gallery	2	0.869	3	1	casting/refs/tundra_belle.jpg	studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb	4390
+reuse check	jelly_diva	Madame Aspic	A1/I	Gallery	2	0.841	2	0	casting/refs/jelly_diva.jpg	studies/neon/vendor-art/sculpts/jelly_diva/jelly_diva.glb	3406
+reuse check	palm_sentinel	Palmscope	G1/I	Gallery	2	0.831	2	0	casting/refs/palm_sentinel.jpg	studies/neon/vendor-art/sculpts/palm_sentinel/palm_sentinel.glb	2212
+reuse check	ring_matron	Contessa Ballast	A1/I	Gallery	2	0.823	2	0	casting/refs/ring_matron.jpg	studies/neon/vendor-art/sculpts/ring_matron/ring_matron.glb	3386
+reuse check	ser_aurelian_3d	Ser Aurelian, the Half-Gilt Duelist	L5/W	boss/companion	2	0.818	2	0	-	studies/astra/local-sculpts/companions/ser_aurelian_3d/shelf.glb	4384
+reuse check	viper_diva	Miss Venin	A1/I	Gallery	2	0.793	2	0	casting/refs/viper_diva.jpg	studies/neon/vendor-art/sculpts/viper_diva/viper_diva.glb	3424
+reuse check	captain_brine_maw	Captain Brine Maw	S7/W	Gallery	2	0.779	2	0	casting/refs/captain_brine_maw.jpg	studies/neon/vendor-art/sculpts/captain_brine_maw/captain_brine_maw.glb	2440
+reuse check	old_fathom	Old Fathom	S7/W	Gallery	2	0.779	2	0	casting/refs/old_fathom.jpg	studies/neon/vendor-art/sculpts/old_fathom/old_fathom.glb	1758
+reuse check	dame_thornveil	Dame Thornveil	A1/I	Gallery	2	0.772	2	0	casting/refs/dame_thornveil.jpg	studies/neon/vendor-art/sculpts/dame_thornveil/dame_thornveil.glb	2800
+reuse check	pledge_link	Pledge Link	L5/W	Gallery	2	0.763	2	0	casting/refs/pledge_link.jpg	studies/neon/vendor-art/sculpts/pledge_link/pledge_link.glb	2484
+reuse check	prisma_donna	Prisma Donna	A1/I	Gallery	2	0.761	2	0	casting/refs/prisma_donna.jpg	studies/neon/vendor-art/sculpts/prisma_donna/prisma_donna.glb	1154
+reuse check	bubble_wisp	Lather Brill	S7/I	Gallery	2	0.727	2	0	casting/refs/bubble_wisp.jpg	studies/neon/vendor-art/sculpts/bubble_wisp/bubble_wisp.glb	3516
+reuse check	rivet_brute	Coverbreaker	L5/I	Gallery	2	0.727	2	0	casting/refs/rivet_brute.jpg	studies/neon/vendor-art/sculpts/rivet_brute/rivet_brute.glb	3632
+reuse check	gorm_the_guzzler	Gorm the Guzzler	L1/W	Gallery	2	0.703	2	0	casting/refs/gorm_the_guzzler.jpg	studies/neon/vendor-art/sculpts/gorm_the_guzzler/gorm_the_guzzler.glb	1980
+reuse check	nod_corker	Nod Corker	S6/I	Gallery	2	0.699	3	1	casting/refs/nod_corker.jpg	studies/neon/vendor-art/sculpts/nod_corker/nod_corker.glb	1982
+reuse check	nacrelle	Nacrelle	A1/I	Gallery	2	0.682	3	1	casting/refs/nacrelle.jpg	studies/neon/vendor-art/sculpts/nacrelle/nacrelle.glb	2684
+reuse check	vertex_bruiser	Vertex Bruiser	G1/I	Gallery	2	0.619	2	0	casting/refs/vertex_bruiser.jpg	studies/neon/vendor-art/sculpts/vertex_bruiser/vertex_bruiser.glb	672
+reuse check	perfumoan	Perfumoan	A1/I	Gallery	2	0.607	3	1	casting/refs/perfumoan.jpg	studies/neon/vendor-art/sculpts/perfumoan/perfumoan.glb	1560
+reuse check	lintel_ajar	Lintel Ajar	A2/E	Gallery	2	0.595	2	0	casting/refs/lintel_ajar.jpg	studies/neon/vendor-art/sculpts/lintel_ajar/lintel_ajar.glb	2004
+reuse check	eclipse_heart_3d	The Eclipse Heart	A2/E	boss/companion	2	0.585	2	0	-	studies/astra/local-sculpts/companions/eclipse_heart_3d/shelf.glb	10943
+reuse check	vesper_maw_3d	The Vesper Maw	A2/W	boss/companion	2	0.573	2	0	-	studies/astra/local-sculpts/companions/vesper_maw_3d/shelf.glb	7369
+reuse check	lantern_jackal	Lurklimb	R2/I	Gallery	2	0.57	2	0	casting/refs/lantern_jackal.jpg	studies/neon/vendor-art/sculpts/lantern_jackal/lantern_jackal.glb	2402
+reuse check	rivet_warden	Rivet Warden	G1/I	Gallery	2	0.535	2	0	casting/refs/rivet_warden.jpg	studies/neon/vendor-art/sculpts/rivet_warden/rivet_warden.glb	1792
+reuse check	unborn_sun_3d	The Unborn Sun	A2/E	boss/companion	2	0.524	2	0	-	studies/astra/local-sculpts/companions/unborn_sun_3d/shelf.glb	6097
+reuse check	chalkfiend	Chalkfiend	L6/W	Gallery	1	2.404	1	0	casting/refs/chalkfiend.jpg	studies/neon/vendor-art/sculpts/chalkfiend/chalkfiend.glb	2584
+reuse check	hush_behind	Hush-Behind	L1/W	Gallery	1	1.671	1	0	casting/refs/hush_behind.jpg	studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb	5108
+reuse check	rain_belle	Pluvia Grey	A1/I	Gallery	1	1.432	1	0	casting/refs/rain_belle.jpg	studies/neon/vendor-art/sculpts/rain_belle/rain_belle.glb	3488
+reuse check	jet_knuckle	Dahl Ironbloom	L5/I	Gallery	1	1.357	2	1	casting/refs/jet_knuckle.jpg	studies/neon/vendor-art/sculpts/jet_knuckle/jet_knuckle.glb	3322
+reuse check	scrivener_3d	The Scrivener	S2/W	boss/companion	1	1.174	1	0	-	studies/astra/local-sculpts/companions/scrivener_3d/shelf.glb	8142
+reuse check	icebox_gran_3d	Grandma Freezerburn	S7/W	boss/companion	1	1.154	1	0	-	studies/astra/local-sculpts/companions/icebox_gran_3d/shelf.glb	3330
+reuse check	sommelier_3d	The Decanter	A3S/I	boss/companion	1	1.119	2	1	-	studies/astra/local-sculpts/companions/sommelier_3d/shelf.glb	10762
+reuse check	kiln_cantor_3d	The Kiln Warbler	G1/I	boss/companion	1	1.058	1	0	-	studies/astra/local-sculpts/companions/kiln_cantor_3d/shelf.glb	5620
+reuse check	vitreel	Vitreel	A2/I	Gallery	1	1.044	1	0	casting/refs/vitreel.jpg	studies/neon/batch-4/vitreel/vitreel_b4.glb	3016
+reuse check	idol_head_3d	Grand Idol Thrum · Head	GX/I	boss/companion	1	1.022	1	0	-	studies/astra/local-sculpts/companions/idol_head_3d/shelf.glb	4277
+reuse check	wheelward	Wheelward	A2/I	Gallery	1	1.022	1	0	casting/refs/wheelward.jpg	studies/neon/vendor-art/sculpts/wheelward/wheelward.glb	2256
+reuse check	dome_mech	Pilot Mite	G1/I	Gallery	1	0.997	1	0	casting/refs/dome_mech.jpg	studies/neon/vendor-art/sculpts/dome_mech/dome_mech.glb	3392
+reuse check	tithe_magnate	Tithe Magnate	L3/I	Gallery	1	0.997	1	0	casting/refs/tithe_magnate.jpg	studies/neon/vendor-art/sculpts/tithe_magnate/tithe_magnate.glb	2156
+reuse check	knuckle_vesper	Knuckle Vesper	L5/W	Gallery	1	0.986	2	1	casting/refs/knuckle_vesper.jpg	studies/neon/vendor-art/sculpts/knuckle_vesper/knuckle_vesper.glb	2182
+reuse check	abbot_barnacle_3d	Brinekeeper Barnacle	G1/W	boss/companion	1	0.979	1	0	-	studies/astra/local-sculpts/companions/abbot_barnacle_3d/shelf.glb	17632
+reuse check	sever_3d	Sever	S7/W	boss/companion	1	0.974	1	0	-	studies/astra/local-sculpts/companions/sever_3d/shelf.glb	3313
+reuse check	proprietress_3d	The Proprietress	S7/W	boss/companion	1	0.971	1	0	-	studies/astra/local-sculpts/companions/proprietress_3d/shelf.glb	17654
+reuse check	brunhilde_3d	Dame Clarion	G1/W	boss/companion	1	0.961	1	0	-	studies/astra/local-sculpts/companions/brunhilde_3d/shelf.glb	5172
+reuse check	maestro	Maestra Crescendo	G1/I	Gallery	1	0.928	1	0	casting/refs/maestro.jpg	studies/neon/vendor-art/sculpts/maestro/maestro.glb	3312
+reuse check	pallbearers_3d	The Pallbearers	L1/W	boss/companion	1	0.926	1	0	-	studies/astra/local-sculpts/companions/pallbearers_3d/shelf.glb	12540
+reuse check	wickerwight	Wickerwight	S2/I	Gallery	1	0.906	1	0	casting/refs/wickerwight.jpg	studies/neon/vendor-art/sculpts/wickerwight/wickerwight.glb	3152
+reuse check	cutter_kites_twin_3d	The Cutter Kites · Violet Eye	S8/I	boss/companion	1	0.905	1	0	-	studies/astra/local-sculpts/companions/cutter_kites_twin_3d/shelf.glb	2678
+reuse check	abbess_sere	Abbess Sere	L6/W	Gallery	1	0.877	1	0	casting/refs/abbess_sere.jpg	studies/neon/vendor-art/sculpts/abbess_sere/abbess_sere.glb	1382
+reuse check	weeping_palm_3d	The Weeping Frond	A4/W	boss/companion	1	0.868	1	0	-	studies/astra/local-sculpts/companions/weeping_palm_3d/shelf.glb	11793
+reuse check	palmseer	Palmseer	A2/I	Gallery	1	0.844	2	1	casting/refs/palmseer.jpg	studies/neon/vendor-art/sculpts/palmseer/palmseer.glb	1864
+reuse check	storm_imp	Galeherd Oss	L5/I	Gallery	1	0.837	2	1	casting/refs/storm_imp.jpg	studies/neon/vendor-art/sculpts/storm_imp/storm_imp.glb	3602
+reuse check	frostbyte_3d	Frostbyte	S7/W	boss/companion	1	0.833	1	0	-	studies/astra/local-sculpts/companions/frostbyte_3d/shelf.glb	5019
+reuse check	grin_wraith	Clasp Umber	L1/W	Gallery	1	0.832	1	0	casting/refs/grin_wraith.jpg	studies/neon/vendor-art/sculpts/grin_wraith/grin_wraith.glb	3630
+reuse check	tail_twins	Gemini Rakk	G1/I	Gallery	1	0.818	1	0	casting/refs/tail_twins.jpg	studies/neon/vendor-art/sculpts/tail_twins/tail_twins.glb	3608
+reuse check	ion_gremlin_3d	The Ion Gremlin	G1/I	boss/companion	1	0.817	2	1	-	studies/astra/local-sculpts/companions/ion_gremlin_3d/shelf.glb	5794
+reuse check	lady_gloss_3d	Lady Gloss	A1/I	boss/companion	1	0.816	1	0	-	studies/astra/local-sculpts/companions/lady_gloss_3d/shelf.glb	2984
+reuse check	lumi_velvet	Lumi Velvet	A3/I	Gallery	1	0.816	2	1	casting/refs/lumi_velvet.jpg	studies/neon/vendor-art/sculpts/lumi_velvet/lumi_velvet.glb	2172
+reuse check	lantern_vow	Lantern Vow	S7/W	Gallery	1	0.809	1	0	casting/refs/lantern_vow.jpg	studies/neon/vendor-art/sculpts/lantern_vow/lantern_vow.glb	2162
+reuse check	redline_lurker	Redline Lurker	G1/I	Gallery	1	0.804	2	1	casting/refs/redline_lurker.jpg	studies/neon/vendor-art/sculpts/redline_lurker/redline_lurker.glb	2752
+reuse check	longsight	Longsight	A4/E	Gallery	1	0.796	2	1	casting/refs/longsight.jpg	studies/neon/vendor-art/sculpts/longsight/longsight.glb	1438
+reuse check	anchor_annie_3d	Anchor Annie	S7/W	boss/companion	1	0.79	1	0	-	studies/astra/local-sculpts/companions/anchor_annie_3d/shelf.glb	8907
+reuse check	keg_bruiser	Stave Rumble	G1/I	Gallery	1	0.79	1	0	casting/refs/keg_bruiser.jpg	studies/neon/vendor-art/sculpts/keg_bruiser/keg_bruiser.glb	3484
+reuse check	zippermaw	Zippermaw	L6/W	Gallery	1	0.79	2	1	casting/refs/zippermaw.jpg	studies/neon/vendor-art/sculpts/zippermaw/zippermaw.glb	3064
+reuse check	brazier_knight_3d	The Brazier Knight	G1/W	boss/companion	1	0.789	1	0	-	studies/astra/local-sculpts/companions/brazier_knight_3d/shelf.glb	6290
+reuse check	mercury_juggler	Argent Drover	G1/I	Gallery	1	0.786	1	0	casting/refs/mercury_juggler.jpg	studies/neon/vendor-art/sculpts/mercury_juggler/mercury_juggler.glb	3304
+reuse check	stock_still	Stock Still	S6/I	Gallery	1	0.785	2	1	casting/refs/stock_still.jpg	studies/astra/local-sculpts/gallery/stock_still/stock_still.glb	4490
+reuse check	gullet_chemist	Vintner Sour	S3/I	Gallery	1	0.779	1	0	casting/refs/gullet_chemist.jpg	studies/neon/vendor-art/sculpts/gullet_chemist/gullet_chemist.glb	3512
+reuse check	tide_reeler	Brimwinder Lull	S7/I	Gallery	1	0.776	1	0	casting/refs/tide_reeler.jpg	studies/neon/vendor-art/sculpts/tide_reeler/tide_reeler.glb	2958
+reuse check	tollmother_gong	Tollmother Gong	G1/W	Gallery	1	0.776	1	0	casting/refs/tollmother_gong.jpg	studies/neon/vendor-art/sculpts/tollmother_gong/tollmother_gong.glb	2024
+reuse check	prism_heddle	Prism Heddle	A1/I	Gallery	1	0.774	1	0	casting/refs/prism_heddle.jpg	studies/neon/vendor-art/sculpts/prism_heddle/prism_heddle.glb	2440
+reuse check	encore	Encore	G1/W	Gallery	1	0.771	1	0	casting/refs/encore.jpg	studies/neon/vendor-art/sculpts/encore/encore.glb	2252
+reuse check	snowglobe_oracle_3d	The Frostglass Oracle	S7/W	boss/companion	1	0.76	1	0	-	studies/astra/local-sculpts/companions/snowglobe_oracle_3d/shelf.glb	10840
+reuse check	thunderbell_3d	The Thunderbell	G1/W	boss/companion	1	0.758	1	0	-	studies/astra/local-sculpts/companions/thunderbell_3d/shelf.glb	7402
+reuse check	gale_warden_3d	The Gale Warden	S8/I	boss/companion	1	0.754	1	0	-	studies/astra/local-sculpts/companions/gale_warden_3d/shelf.glb	9374
+reuse check	cinder_imp	Rook Emberfang	G1/I	Gallery	1	0.753	1	0	casting/refs/cinder_imp.jpg	studies/neon/vendor-art/sculpts/cinder_imp/cinder_imp.glb	2462
+reuse check	plumb_deepwell	Plumb Deepwell	L3/I	Gallery	1	0.75	2	1	casting/refs/plumb_deepwell.jpg	studies/neon/vendor-art/sculpts/plumb_deepwell/plumb_deepwell.glb	2054
+reuse check	ricketback	Ricketback	L6/W	Gallery	1	0.749	1	0	casting/refs/ricketback.jpg	studies/neon/vendor-art/sculpts/ricketback/ricketback.glb	1924
+reuse check	quakewright_3d	The Quakewright	SD/I	boss/companion	1	0.746	2	1	-	studies/astra/local-sculpts/companions/quakewright_3d/shelf.glb	9283
+reuse check	tonguesling	Tonguesling	L6/W	Gallery	1	0.735	1	0	casting/refs/tonguesling.jpg	studies/neon/vendor-art/sculpts/tonguesling/tonguesling.glb	1584
+reuse check	captain_sump_3d	Captain Sump	S7/W	boss/companion	1	0.733	1	0	-	studies/astra/local-sculpts/companions/captain_sump_3d/shelf.glb	6808
+reuse check	trice_fulgur	Trice Fulgur	G1/W	Gallery	1	0.724	1	0	casting/refs/trice_fulgur.jpg	studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb	3508
+reuse check	kiki_voltage	Kiki Voltage	A1/I	Gallery	1	0.711	1	0	casting/refs/kiki_voltage.jpg	studies/neon/vendor-art/sculpts/kiki_voltage/kiki_voltage.glb	1994
+reuse check	nebulurk	Nebulurk	A3/I	Gallery	1	0.709	2	1	casting/refs/nebulurk.jpg	studies/neon/vendor-art/sculpts/nebulurk/nebulurk.glb	2060
+reuse check	mira_shoal	Mira Shoal	A1/I	Gallery	1	0.701	1	0	casting/refs/mira_shoal.jpg	studies/astra/local-sculpts/gallery/mira_shoal/mira_shoal.glb	6688
+reuse check	ranger_gecko	Moplurk	A4/I	Gallery	1	0.699	1	0	casting/refs/ranger_gecko.jpg	studies/neon/batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb	3456
+reuse check	lucky_bull_3d	The Lucky Bull	G1/I	boss/companion	1	0.698	1	0	-	studies/astra/local-sculpts/companions/lucky_bull_3d/shelf.glb	5927
+reuse check	whorl_soot	Whorl Soot	G1/W	Gallery	1	0.698	1	0	casting/refs/whorl_soot.jpg	studies/neon/vendor-art/sculpts/whorl_soot/whorl_soot.glb	2336
+reuse check	bishop_bubblegulp_3d	Baron Bubblegulp	S7/W	boss/companion	1	0.697	1	0	-	studies/astra/local-sculpts/companions/bishop_bubblegulp_3d/shelf.glb	7305
+reuse check	clover_dell	Clover Dell	A1/I	Gallery	1	0.695	1	0	casting/refs/clover_dell.jpg	studies/neon/vendor-art/sculpts/clover_dell/clover_dell.glb	2232
+reuse check	truffle_dot	Truffle Dot	A1/I	Gallery	1	0.692	1	0	casting/refs/truffle_dot.jpg	studies/neon/vendor-art/sculpts/truffle_dot/truffle_dot.glb	1972
+reuse check	smoulderjaw	Smoulderjaw	L6/W	Gallery	1	0.691	2	1	casting/refs/smoulderjaw.jpg	studies/neon/vendor-art/sculpts/smoulderjaw/smoulderjaw.glb	1556
+reuse check	tide_contessa_3d	The Tide Countess	A1/E	boss/companion	1	0.691	1	0	-	studies/astra/local-sculpts/companions/tide_contessa_3d/shelf.glb	8683
+reuse check	bell_jester	Gallowsprig	A3/I	Gallery	1	0.69	1	0	casting/refs/bell_jester.jpg	studies/neon/vendor-art/sculpts/bell_jester/bell_jester.glb	2972
+reuse check	bijou_elytra	Bijou Elytra	A1/I	Gallery	1	0.688	1	0	casting/refs/bijou_elytra.jpg	studies/neon/vendor-art/sculpts/bijou_elytra/bijou_elytra.glb	2760
+reuse check	brood_heart_3d	The Brood Heart	A4/W	boss/companion	1	0.683	1	0	-	studies/astra/local-sculpts/companions/brood_heart_3d/shelf.glb	37972
+reuse check	zip_zephyr_3d	Zip Zephyr	S8/I	boss/companion	1	0.679	1	0	-	studies/astra/local-sculpts/companions/zip_zephyr_3d/shelf.glb	4098
+reuse check	dune_riddle	Dune Riddle	L3/I	Gallery	1	0.674	1	0	casting/refs/dune_riddle.jpg	studies/neon/vendor-art/sculpts/dune_riddle/dune_riddle.glb	2634
+reuse check	lumen_dabb	Lumen Dabb	S5/I	Gallery	1	0.67	1	0	casting/refs/lumen_dabb.jpg	studies/astra/local-sculpts/gallery/lumen_dabb/lumen_dabb.glb	6506
+reuse check	triplicant	Triplicant	A3/I	Gallery	1	0.668	1	0	casting/refs/triplicant.jpg	studies/neon/vendor-art/sculpts/triplicant/triplicant.glb	1106
+reuse check	lady_nimbus_3d	Lady Nimbus	S8/I	boss/companion	1	0.667	1	0	-	studies/astra/local-sculpts/companions/lady_nimbus_3d/shelf.glb	7259
+reuse check	knotwright_belay	Knotwright Belay	L5/W	Gallery	1	0.662	1	0	casting/refs/knotwright_belay.jpg	studies/neon/vendor-art/sculpts/knotwright_belay/knotwright_belay.glb	2408
+reuse check	mother_drain_3d	Little Mother Drain	S7/W	boss/companion	1	0.658	1	0	-	studies/astra/local-sculpts/companions/mother_drain_3d/shelf.glb	6332
+reuse check	gloamstitch	Gloamstitch	A1/I	Gallery	1	0.654	1	0	casting/refs/gloamstitch.jpg	studies/neon/vendor-art/sculpts/gloamstitch/gloamstitch.glb	1938
+reuse check	gutterwick	Gutterwick	A3/I	Gallery	1	0.653	1	0	casting/refs/gutterwick.jpg	studies/neon/vendor-art/sculpts/gutterwick/gutterwick.glb	1746
+reuse check	spiral_stitcher	Hexgrin	A2/I	Gallery	1	0.647	1	0	casting/refs/spiral_stitcher.jpg	studies/neon/vendor-art/sculpts/spiral_stitcher/spiral_stitcher.glb	2608
+reuse check	cone_tusker	Lodecone	S2/I	Gallery	1	0.646	1	0	casting/refs/cone_tusker.jpg	studies/neon/batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb	2846
+reuse check	murk_peddle	Murk Peddle	L6/W	Gallery	1	0.639	1	0	casting/refs/murk_peddle.jpg	studies/neon/vendor-art/sculpts/murk_peddle/murk_peddle.glb	2448
+reuse check	frizz_carder	Frizz Carder	S5/I	Gallery	1	0.636	1	0	casting/refs/frizz_carder.jpg	studies/neon/vendor-art/sculpts/frizz_carder/frizz_carder.glb	3108
+reuse check	senna_prick	Senna Prick	A1/I	Gallery	1	0.631	1	0	casting/refs/senna_prick.jpg	studies/neon/vendor-art/sculpts/senna_prick/senna_prick.glb	2608
+reuse check	mudmaw	Mudmaw	S3/E	Gallery	1	0.623	1	0	casting/refs/mudmaw.jpg	studies/neon/vendor-art/sculpts/mudmaw/mudmaw.glb	1818
+reuse check	festival_herald	Festival Herald	G1/W	Gallery	1	0.619	2	1	casting/refs/festival_herald.jpg	studies/neon/vendor-art/sculpts/festival_herald/festival_herald.glb	2032
+reuse check	slyburrow	Slyburrow	A3/I	Gallery	1	0.617	1	0	casting/refs/slyburrow.jpg	studies/neon/vendor-art/sculpts/slyburrow/slyburrow.glb	2386
+reuse check	tracewalker	Tracewalker	G1/I	Gallery	1	0.606	2	1	casting/refs/tracewalker.jpg	studies/neon/vendor-art/sculpts/tracewalker/tracewalker.glb	2056
+reuse check	deepvein_kol	Deepvein Kol	S5/I	Gallery	1	0.604	2	1	casting/refs/deepvein_kol.jpg	studies/neon/vendor-art/sculpts/deepvein_kol/deepvein_kol.glb	1960
+reuse check	hark_ninefold	Hark Ninefold	G1/W	Gallery	1	0.602	1	0	casting/refs/hark_ninefold.jpg	studies/neon/vendor-art/sculpts/hark_ninefold/hark_ninefold.glb	3388
+reuse check	dispensary_kiosk	Dispensary Kiosk	L6/W	Gallery	1	0.601	1	0	casting/refs/dispensary_kiosk.jpg	studies/neon/vendor-art/sculpts/dispensary_kiosk/dispensary_kiosk.glb	2412
+reuse check	bulwark_3d	The Bulwark	G1/W	boss/companion	1	0.595	1	0	-	studies/astra/local-sculpts/companions/bulwark_3d/shelf.glb	3669
+reuse check	widow_cake_3d	The Widow Cake	L1/W	boss/companion	1	0.595	1	0	-	studies/astra/local-sculpts/companions/widow_cake_3d/shelf.glb	15201
+reuse check	yolk	Yolk	A4/W	Gallery	1	0.591	2	1	casting/refs/yolk.jpg	studies/neon/vendor-art/sculpts/yolk/yolk.glb	2444
+reuse check	quillon_hush	Quillon Hush	L6/W	Gallery	1	0.589	1	0	casting/refs/quillon_hush.jpg	studies/neon/vendor-art/sculpts/quillon_hush/quillon_hush.glb	1812
+reuse check	gear_widow	Matron Caliper	L6/W	Gallery	1	0.588	1	0	casting/refs/gear_widow.jpg	studies/neon/vendor-art/sculpts/gear_widow/gear_widow.glb	3508
+reuse check	antennarch	Antennarch	A3/I	Gallery	1	0.577	1	0	casting/refs/antennarch.jpg	studies/neon/vendor-art/sculpts/antennarch/antennarch.glb	1380
+reuse check	cutter_kites_3d	The Cutter Kites · Cyan Eye	S8/I	boss/companion	1	0.577	1	0	-	studies/astra/local-sculpts/companions/cutter_kites_3d/shelf.glb	2678
+reuse check	collarvent	Collarvent	L5/E	Gallery	1	0.575	1	0	casting/refs/collarvent.jpg	studies/neon/vendor-art/sculpts/collarvent/collarvent.glb	1056
+reuse check	hexbloom	Hexbloom	L5/W	Gallery	1	0.575	1	0	casting/refs/hexbloom.jpg	studies/neon/vendor-art/sculpts/hexbloom/hexbloom.glb	1440
+reuse check	shadow_twin	Antecedent	L1/W	Gallery	1	0.575	1	0	casting/refs/shadow_twin.jpg	studies/neon/vendor-art/sculpts/shadow_twin/shadow_twin.glb	2762
+reuse check	the_soak_3d	The Soak	S7/W	boss/companion	1	0.575	1	0	-	studies/astra/local-sculpts/companions/the_soak_3d_trill/shelf.glb	7229
+reuse check	bastion_wall_3d	The Bastion Jaw · Fortress Wall	L5/W	boss/companion	1	0.574	1	0	-	studies/astra/local-sculpts/companions/bastion_wall_3d/shelf.glb	4908
+reuse check	lather	Lather	S7/W	Gallery	1	0.574	1	0	casting/refs/lather.jpg	studies/neon/batch-5/lather/lather_b5.glb	3984
+reuse check	the_ladder_3d	The Ladder	S8/I	boss/companion	1	0.573	1	0	-	studies/astra/local-sculpts/companions/the_ladder_3d/shelf.glb	10105
+reuse check	hornwhisper	Hornwhisper	G1/E	Gallery	1	0.56	1	0	casting/refs/hornwhisper.jpg	studies/neon/vendor-art/sculpts/hornwhisper/hornwhisper.glb	1384
+reuse check	kuro_one_stroke	Kuro One-Stroke	L5/W	Gallery	1	0.559	1	0	casting/refs/kuro_one_stroke.jpg	studies/neon/vendor-art/sculpts/kuro_one_stroke/kuro_one_stroke.glb	1544
+reuse check	thunder_yob	Thunder Yob	G1/W	Gallery	1	0.557	1	0	casting/refs/thunder_yob.jpg	studies/neon/vendor-art/sculpts/thunder_yob/thunder_yob.glb	2308
+reuse check	attendant_3d	The Attendant	L6/W	boss/companion	1	0.555	1	0	-	studies/astra/local-sculpts/companions/attendant_3d/shelf.glb	9713
+reuse check	hollow_dray	Hollow Dray	L5/W	Gallery	1	0.555	1	0	casting/refs/hollow_dray.jpg	studies/neon/vendor-art/sculpts/hollow_dray/hollow_dray.glb	2040
+reuse check	sclera_magus_3d	The Sclera Seer	L1/W	boss/companion	1	0.549	1	0	-	studies/astra/local-sculpts/companions/sclera_magus_3d/shelf.glb	6752
+reuse check	scythe_dancer	Hairsbreadth	L5/I	Gallery	1	0.548	1	0	casting/refs/scythe_dancer.jpg	studies/neon/vendor-art/sculpts/scythe_dancer/scythe_dancer.glb	2540
+reuse check	mimeograph	Mimeograph	L6/W	Gallery	1	0.547	1	0	casting/refs/mimeograph.jpg	studies/neon/vendor-art/sculpts/mimeograph/mimeograph.glb	2300
+reuse check	tessel_morrow	Tessel Morrow	L1/W	Gallery	1	0.547	1	0	casting/refs/tessel_morrow.jpg	studies/neon/vendor-art/sculpts/tessel_morrow/tessel_morrow.glb	1734
+reuse check	cinder_voe	Cinder Voe	L5/W	Gallery	1	0.545	1	0	casting/refs/cinder_voe.jpg	studies/neon/vendor-art/sculpts/cinder_voe/cinder_voe.glb	1828
+reuse check	ice_maw	Rimefang	S7/I	Gallery	1	0.545	1	0	casting/refs/ice_maw.jpg	studies/neon/vendor-art/sculpts/ice_maw/ice_maw.glb	3242
+reuse check	spore_abbot_3d	The Spore Elder	A4/W	boss/companion	1	0.544	1	0	-	studies/astra/local-sculpts/companions/spore_abbot_3d/shelf.glb	7377
+reuse check	pell_gutterlight	Pell Gutterlight	L6/W	Gallery	1	0.542	1	0	casting/refs/pell_gutterlight.jpg	studies/neon/vendor-art/sculpts/pell_gutterlight/pell_gutterlight.glb	1784
+reuse check	chrome_splat	Mercurial	S2/I	Gallery	1	0.54	2	1	casting/refs/chrome_splat.jpg	studies/neon/vendor-art/sculpts/chrome_splat/chrome_splat.glb	1924
+reuse check	maul_granite	Maul Granite	L5/W	Gallery	1	0.54	1	0	casting/refs/maul_granite.jpg	studies/neon/vendor-art/sculpts/maul_granite/maul_granite.glb	1876
+reuse check	ossuary_vane	Ossuary Vane	L5/W	Gallery	1	0.539	1	0	casting/refs/ossuary_vane.jpg	studies/neon/vendor-art/sculpts/ossuary_vane/ossuary_vane.glb	2208
+reuse check	stitched_seraph_3d	The Stitched Sentinel	L1/W	boss/companion	1	0.539	1	0	-	studies/astra/local-sculpts/companions/stitched_seraph_3d/shelf.glb	4447
+reuse check	cram_yearn	Cram Yearn	G1/W	Gallery	1	0.537	1	0	casting/refs/cram_yearn.jpg	studies/neon/vendor-art/sculpts/cram_yearn/cram_yearn.glb	2426
+reuse check	thermal_brute	Embersight	A2/I	Gallery	1	0.537	1	0	casting/refs/thermal_brute.jpg	studies/neon/vendor-art/sculpts/thermal_brute/thermal_brute.glb	3472
+reuse check	strawhollow	Strawhollow	A3/I	Gallery	1	0.532	1	0	casting/refs/strawhollow.jpg	studies/neon/vendor-art/sculpts/strawhollow/strawhollow.glb	2808
+reuse check	hushblade	Hushblade	L5/W	Gallery	1	0.531	1	0	casting/refs/hushblade.jpg	studies/neon/vendor-art/sculpts/hushblade/hushblade.glb	1872
+reuse check	hollow_courier_3d	The Hollow Courier	L6/W	boss/companion	1	0.53	1	0	-	studies/astra/local-sculpts/companions/hollow_courier_3d/shelf.glb	4058
+reuse check	horned_hulk	Brood and Bairn	L5/I	Gallery	1	0.529	1	0	casting/refs/horned_hulk.jpg	studies/neon/vendor-art/sculpts/horned_hulk/horned_hulk.glb	3200
+reuse check	chochin_3d	The Lanternbloom	L6/W	boss/companion	1	0.527	1	0	-	studies/astra/local-sculpts/companions/chochin_3d/shelf.glb	3874
+reuse check	forecaster	Forecaster	S7/E	Gallery	1	0.523	1	0	casting/refs/forecaster.jpg	studies/astra/local-sculpts/gallery/forecaster/forecaster.glb	2901
+reuse check	pilot_quib_3d	Pilot Quib	G1/W	boss/companion	1	0.521	2	1	-	studies/astra/local-sculpts/companions/pilot_quib_3d/shelf.glb	3659
+reuse check	hoarfrost_pane	Hoarfrost Pane	L5/W	Gallery	1	0.51	1	0	casting/refs/hoarfrost_pane.jpg	studies/neon/vendor-art/sculpts/hoarfrost_pane/hoarfrost_pane.glb	1646
+reuse check	wardenmoss	Wardenmoss	L5/I	Gallery	1	0.507	1	0	casting/refs/wardenmoss.jpg	studies/neon/vendor-art/sculpts/wardenmoss/wardenmoss.glb	3060
+reuse check	boss_glower	Boss Glower	R2/I	Gallery	1	0.506	1	0	casting/refs/boss_glower.jpg	studies/neon/vendor-art/sculpts/boss_glower/boss_glower.glb	1942
+reuse check	little_tubbs_3d	Little Tubbs	G1/W	boss/companion	1	0.505	1	0	-	studies/astra/local-sculpts/companions/little_tubbs_3d/shelf.glb	3375
+reuse check	arc_welder	Arc Welter	G1/I	Gallery	1	0.504	1	0	casting/refs/arc_welder.jpg	studies/neon/vendor-art/sculpts/arc_welder/arc_welder.glb	3016
+reuse check	ash_cartographer_3d	The Ash Cartographer	G1/W	boss/companion	1	0.504	2	1	-	studies/astra/local-sculpts/companions/ash_cartographer_3d/shelf.glb	3748
+reuse check	scrapjaw	Scrapjaw	R2/I	Gallery	1	0.504	1	0	casting/refs/scrapjaw.jpg	studies/neon/vendor-art/sculpts/scrapjaw/scrapjaw.glb	2536
+reuse check	scrollforge	Scrollforge	G1/I	Gallery	1	0.504	1	0	casting/refs/scrollforge.jpg	studies/neon/vendor-art/sculpts/scrollforge/scrollforge.glb	3080
+reuse check	magma_boulder	Cindermaw	S5/I	Gallery	1	0.497	1	0	casting/refs/magma_boulder.jpg	studies/neon/vendor-art/sculpts/magma_boulder/magma_boulder.glb	2290
+reuse check	kintsuga	Kintsuga	L5/I	Gallery	1	0.494	1	0	casting/refs/kintsuga.jpg	studies/neon/vendor-art/sculpts/kintsuga/kintsuga.glb	2382
+reuse check	thornwire_3d	Thornwire	G1/W	boss/companion	1	0.493	1	0	-	studies/astra/local-sculpts/companions/thornwire_3d/shelf.glb	8372
+reuse check	ozeki_kappa_3d	The Brimdish Brawler	L5/W	boss/companion	1	0.489	1	0	-	studies/astra/local-sculpts/companions/ozeki_kappa_3d/shelf.glb	8298
+reuse check	tollmaster	Tollmaster	R2/I	Gallery	1	0.487	1	0	casting/refs/tollmaster.jpg	studies/neon/vendor-art/sculpts/tollmaster/tollmaster.glb	2108
+reuse check	kaiser_unbroken	Kaiser Unbroken	L5/W	Gallery	1	0.484	1	0	casting/refs/kaiser_unbroken.jpg	studies/neon/vendor-art/sculpts/kaiser_unbroken/kaiser_unbroken.glb	1776
+reuse check	bin_brawler	Crushbin	R2/I	Gallery	1	0.481	1	0	casting/refs/bin_brawler.jpg	studies/neon/batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb	3524
+reuse check	dame_pitch	Dame Pitch	L1/W	Gallery	1	0.481	1	0	casting/refs/dame_pitch.jpg	studies/astra/local-sculpts/dame_pitch/dame_pitch.glb	10370
+reuse check	flesh_cabinet	Dreadhinge	L1/W	Gallery	1	0.475	1	0	casting/refs/flesh_cabinet.jpg	studies/neon/vendor-art/sculpts/flesh_cabinet/flesh_cabinet.glb	2540
+reuse check	granny_tatter	Granny Tatter	L1/W	Gallery	1	0.475	1	0	casting/refs/granny_tatter.jpg	studies/astra/local-sculpts/granny_tatter/granny_tatter.glb	5782
+reuse check	matron_clutch	Matron Clutch	L1/W	Gallery	1	0.475	1	0	casting/refs/matron_clutch.jpg	studies/astra/local-sculpts/matron_clutch/matron_clutch.glb	11046
+reuse check	grin_sack	Grinlump	G1/I	Gallery	1	0.474	1	0	casting/refs/grin_sack.jpg	studies/neon/vendor-art/sculpts/grin_sack/grin_sack.glb	2260
+reuse check	polewrack	Polewrack	G1/E	Gallery	1	0.469	1	0	casting/refs/polewrack.jpg	studies/neon/vendor-art/sculpts/polewrack/polewrack.glb	2092
+reuse check	dreamdoor	Dreamdoor	A3/I	Gallery	1	0.466	1	0	casting/refs/dreamdoor.jpg	studies/neon/vendor-art/sculpts/dreamdoor/dreamdoor.glb	2608
+reuse check	nightgrin	Nightgrin	A3/I	Gallery	1	0.466	1	0	casting/refs/nightgrin.jpg	studies/neon/vendor-art/sculpts/nightgrin/nightgrin.glb	2768
+reuse check	pompom_pyra_3d	Pom-Pom Pyra	L5/W	boss/companion	1	0.466	1	0	-	studies/astra/local-sculpts/companions/pompom_pyra_3d/shelf.glb	6314
+reuse check	swarmhusk	Swarmhusk	S3/E	Gallery	1	0.466	2	1	casting/refs/swarmhusk.jpg	studies/neon/vendor-art/sculpts/swarmhusk/swarmhusk.glb	1848
+reuse check	wickwarden_tallow	Wickwarden Tallow	A3/I	Gallery	1	0.466	1	0	casting/refs/wickwarden_tallow.jpg	studies/neon/vendor-art/sculpts/wickwarden_tallow/wickwarden_tallow.glb	2876
+reuse check	keening_slab	Keening Slab	G1/E	Gallery	1	0.465	2	1	casting/refs/keening_slab.jpg	studies/neon/vendor-art/sculpts/keening_slab/keening_slab.glb	1928
+reuse check	star_gloom	Smudgehex	A3/I	Gallery	1	0.464	1	0	casting/refs/star_gloom.jpg	studies/neon/vendor-art/sculpts/star_gloom/star_gloom.glb	2492
+reuse check	tolling_hollow_3d	The Tolling Hollow	G1/W	boss/companion	1	0.464	1	0	-	studies/astra/local-sculpts/companions/tolling_hollow_3d/shelf.glb	9861
+reuse check	strutcrest	Strutcrest	L5/I	Gallery	1	0.462	1	0	casting/refs/strutcrest.jpg	studies/neon/vendor-art/sculpts/strutcrest/strutcrest.glb	2016
+reuse check	stripe_grinner	Skewshade	L1/W	Gallery	1	0.452	1	0	casting/refs/stripe_grinner.jpg	studies/neon/batch-3/stripe-grinner/stripe_grinner_b3.glb	2020
+reuse check	kilnmouth	Kilnmouth	G1/E	Gallery	1	0.449	1	0	casting/refs/kilnmouth.jpg	studies/neon/vendor-art/sculpts/kilnmouth/kilnmouth.glb	1504
+reuse check	kindlejaw	Kindlejaw	G1/W	Gallery	1	0.449	1	0	casting/refs/kindlejaw.jpg	studies/neon/vendor-art/sculpts/kindlejaw/kindlejaw.glb	2576
+reuse check	rope_pudding	Swellcap	A3/I	Gallery	1	0.449	1	0	casting/refs/rope_pudding.jpg	studies/neon/vendor-art/sculpts/rope_pudding/rope_pudding.glb	1660
+reuse check	smogtusk	Smogtusk	G1/E	Gallery	1	0.449	1	0	casting/refs/smogtusk.jpg	studies/neon/vendor-art/sculpts/smogtusk/smogtusk.glb	1716
+reuse check	leechbloom	Leechbloom	A4/I	Gallery	1	0.446	1	0	casting/refs/leechbloom.jpg	studies/neon/vendor-art/sculpts/leechbloom/leechbloom.glb	2152
+reuse check	spore_piper	Sowerby Drift	A4/I	Gallery	1	0.446	1	0	casting/refs/spore_piper.jpg	studies/neon/vendor-art/sculpts/spore_piper/spore_piper.glb	3398
+reuse check	tar_glutton	Pitch Glug	S3/I	Gallery	1	0.443	1	0	casting/refs/tar_glutton.jpg	studies/neon/vendor-art/sculpts/tar_glutton/tar_glutton.glb	3536
+reuse check	flask_imp	Vesselwraith	S3/I	Gallery	1	0.442	1	0	casting/refs/flask_imp.jpg	studies/neon/vendor-art/sculpts/flask_imp/flask_imp.glb	3348
+reuse check	murmur	Murmur	L1/W	Gallery	1	0.442	1	0	casting/refs/murmur.jpg	studies/astra/local-sculpts/murmur/murmur.glb	3178
+reuse check	shalegrin	Shalegrin	S6/I	Gallery	1	0.442	1	0	casting/refs/shalegrin.jpg	studies/neon/vendor-art/sculpts/shalegrin/shalegrin.glb	2996
+reuse check	cube_savant	Vessa Quell	A2/I	Gallery	1	0.431	1	0	casting/refs/cube_savant.jpg	studies/neon/vendor-art/sculpts/cube_savant/cube_savant.glb	2584
+reuse check	hexblight_totem	Hexblight Totem	GX/I	Gallery	1	0.43	1	0	casting/refs/hexblight_totem.jpg	studies/neon/vendor-art/sculpts/hexblight_totem/hexblight_totem.glb	2032
+reuse check	slate_porter	Batten Squall	SD/I	Gallery	1	0.43	1	0	casting/refs/slate_porter.jpg	studies/neon/vendor-art/sculpts/slate_porter/slate_porter.glb	2730
+reuse check	chitinarch	Chitinarch	S7/I	Gallery	1	0.421	1	0	casting/refs/chitinarch.jpg	studies/neon/vendor-art/sculpts/chitinarch/chitinarch.glb	2772
+reuse check	shield_hulk	Bulwark Oom	L5/I	Gallery	1	0.421	1	0	casting/refs/shield_hulk.jpg	studies/neon/vendor-art/sculpts/shield_hulk/shield_hulk.glb	2784
+reuse check	plank_surveyor	Level Dawn	S2/I	Gallery	1	0.418	1	0	casting/refs/plank_surveyor.jpg	studies/neon/vendor-art/sculpts/plank_surveyor/plank_surveyor.glb	2644
+reuse check	hatchlantern	Hatchlantern	L1/W	Gallery	1	0.417	1	0	casting/refs/hatchlantern.jpg	studies/astra/local-sculpts/gallery/hatchlantern/hatchlantern.glb	5306
+reuse check	brother_null	Brother Null	L3/I	Gallery	1	0.414	1	0	casting/refs/brother_null.jpg	studies/neon/vendor-art/sculpts/brother_null/brother_null.glb	1996
+reuse check	roe	Roe	L3/E	Gallery	1	0.414	1	0	casting/refs/roe.jpg	studies/neon/batch-5/roe/roe_b5.glb	4210
+reuse check	proctor_ashlar	Proctor Ashlar	L5/W	Gallery	1	0.409	1	0	casting/refs/proctor_ashlar.jpg	studies/astra/local-sculpts/gallery/proctor_ashlar/proctor_ashlar.glb	4218
+reuse check	calla_stare	Calla Stare	L1/W	Gallery	1	0.407	1	0	casting/refs/calla_stare.jpg	studies/astra/local-sculpts/calla_stare/calla_stare.glb	5272
+reuse check	lank	Lank	L6/W	Gallery	1	0.407	1	0	casting/refs/lank.jpg	studies/astra/local-sculpts/lank/lank.glb	5912
+reuse check	barbel_sage	Elder Nub	A4/I	Gallery	1	0.399	1	0	casting/refs/barbel_sage.jpg	studies/neon/vendor-art/sculpts/barbel_sage/barbel_sage.glb	2838
+reuse check	cap_ronin	Capblade	A4/I	Gallery	1	0.399	1	0	casting/refs/cap_ronin.jpg	studies/neon/vendor-art/sculpts/cap_ronin/cap_ronin.glb	2020
+reuse check	tendril_plait	Tendril Plait	A4/W	Gallery	1	0.399	1	0	casting/refs/tendril_plait.jpg	studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb	2528
+reuse check	voidwell	Voidwell	GX/I	Gallery	1	0.398	1	0	casting/refs/voidwell.jpg	studies/neon/vendor-art/sculpts/voidwell/voidwell.glb	1656
+reuse check	sphinxrechaun_3d	The Riddlehoard	A2/W	boss/companion	1	0.396	1	0	-	studies/astra/local-sculpts/companions/sphinxrechaun_3d/shelf.glb	11709
+reuse check	polisher	Polisher	S7/E	Gallery	1	0.389	1	0	casting/refs/polisher.jpg	studies/neon/vendor-art/sculpts/polisher/polisher.glb	1964
+reuse check	plague_cherubs_3d	The Plague Puffs	L6/W	boss/companion	1	0.387	1	0	-	studies/astra/local-sculpts/companions/plague_cherubs_3d/shelf.glb	4947
+reuse check	saint_rime_3d	Elder Rime	S7/W	boss/companion	1	0.379	1	0	-	studies/astra/local-sculpts/companions/saint_rime_3d/shelf.glb	9226
+reuse check	el_dorado_3d	The Molten Minstrel	G1/W	boss/companion	1	0.352	1	0	-	studies/astra/local-sculpts/companions/el_dorado_3d/shelf.glb	6378
+reuse check	gildgrin	Gildgrin	GX/I	Gallery	1	0.31	1	0	casting/refs/gildgrin.jpg	studies/neon/vendor-art/sculpts/gildgrin/gildgrin.glb	1828
+reuse check	hivelancer	Hivelancer	GX/I	Gallery	1	0.31	1	0	casting/refs/hivelancer.jpg	studies/neon/vendor-art/sculpts/hivelancer/hivelancer.glb	1916
+reuse check	acolyte_nil_3d	Novice Nil	L6/W	boss/companion	1	0.246	1	0	-	studies/astra/local-sculpts/companions/acolyte_nil_3d/shelf.glb	3316
+reuse check	grinning_pyrocumulus_3d	The Grinning Pyrocumulus	S7/W	boss/companion	0	0.991	1	1	-	studies/astra/local-sculpts/companions/grinning_pyrocumulus_3d/shelf.glb	20908
+reuse check	silt_mender	Silt Mender	S6/I	Gallery	0	0.824	2	2	casting/refs/silt_mender.jpg	studies/neon/vendor-art/sculpts/silt_mender/silt_mender.glb	2038
+reuse check	stitchmirth	Stitchmirth	L1/W	Gallery	0	0.611	1	1	casting/refs/stitchmirth.jpg	studies/neon/vendor-art/sculpts/stitchmirth/stitchmirth.glb	1776
+reuse check	rimebellow	Rimebellow	S7/I	Gallery	0	0.602	1	1	casting/refs/rimebellow.jpg	studies/neon/vendor-art/sculpts/rimebellow/rimebellow.glb	1680
+reuse check	lurkgrin	Lurkgrin	L1/W	Gallery	0	0.526	1	1	casting/refs/lurkgrin.jpg	studies/neon/vendor-art/sculpts/lurkgrin/lurkgrin.glb	1628
+inspect custom	globbo_prime	Globbo Prime	L5/I	Gallery	11	1.562	11	0	casting/refs/globbo_prime.jpg	floor/globbo-cast.js	-
+inspect custom	voltkin	Voltkin	L5/I	Gallery	9	1.809	9	0	casting/refs/voltkin.jpg	floor/volt-cast.js	-
+inspect custom	stumbleshanks	Stumbleshanks	A3/I	Gallery	8	1.389	8	0	casting/refs/stumbleshanks.jpg	floor/stumbleshanks-cast.js	-
+inspect custom	mendmoss	Mendmoss	S6/I	Gallery	6	1.476	6	0	casting/refs/mendmoss.jpg	floor/mendmoss-cast.js	-
+inspect custom	galaxy_stirrer	Eddy Spiral	A3/I	Gallery	5	1.759	6	1	casting/refs/galaxy_stirrer.jpg	floor/eddy-cast.js	-
+inspect custom	dewdrop_minnow	Dewdrop Minnow	L5/W	Gallery	5	1.221	5	0	casting/refs/dewdrop_minnow.jpg	floor/dewdrop-minnow-cast.js	-
+inspect custom	thumbsquish	Thumbsquish	L6/W	Gallery	4	2.472	4	0	casting/refs/thumbsquish.jpg	floor/thumb-cast.js	-
+inspect custom	busling	Busling	R2/I	Gallery	4	1.561	5	1	casting/refs/busling.jpg	floor/busling-cast.js	-
+inspect custom	twitchbit	Twitchbit	G1/E	Gallery	4	1.363	5	1	casting/refs/twitchbit.jpg	floor/twitchbit-cast.js	-
+inspect custom	springjeer	Springjeer	L6/W	Gallery	4	1.207	4	0	casting/refs/springjeer.jpg	floor/springjeer-cast.js	-
+inspect custom	mitt_bolide	Mitt Bolide	S6/I	Gallery	3	2.442	3	0	casting/refs/mitt_bolide.jpg	floor/mitt-bolide-cast.js	-
+inspect custom	potbloom	Potbloom	A4/I	Gallery	3	1.724	3	0	casting/refs/potbloom.jpg	floor/potbloom-cast.js	-
+inspect custom	kettle_sen	Kettle Sen	A3S/I	Gallery	3	1.684	3	0	casting/refs/kettle_sen.jpg	floor/kettle-sen-cast.js	-
+inspect custom	lustre_wane	Lustre Wane	S6/I	Gallery	3	1.628	3	0	casting/refs/lustre_wane.jpg	floor/lustre-wane-cast.js	-
+inspect custom	thunderbud	Thunderbud	S7/W	Gallery	3	1.574	3	0	casting/refs/thunderbud.jpg	floor/thunderbud-cast.js	-
+inspect custom	gauge_boiler	Gaugewright	S5/I	Gallery	3	1.566	4	1	casting/refs/gauge_boiler.jpg	floor/gauge-cast.js	-
+inspect custom	garden_sentry	Garden Sentry	A4/I	Gallery	3	1.344	3	0	casting/refs/garden_sentry.jpg	floor/garden-sentry-cast.js	-
+inspect custom	seedsage	Seedsage	A3S/I	Gallery	3	1.315	3	0	casting/refs/seedsage.jpg	floor/seedsage-cast.js	-
+inspect custom	windup_envoy	Windup Envoy	L3/I	Gallery	3	1.139	4	1	casting/refs/windup_envoy.jpg	floor/windup-envoy-cast.js	-
+inspect custom	nacre	Nacre	A1/I	Gallery	2	2.049	2	0	casting/refs/nacre.jpg	floor/nacre-cast.js	-
+inspect custom	ragebark	Ragebark	L5/W	Gallery	2	1.871	2	0	casting/refs/ragebark.jpg	floor/ragebark-cast.js	-
+inspect custom	lode_bristle	Lode Bristle	L5/W	Gallery	2	1.81	2	0	casting/refs/lode_bristle.jpg	floor/lode-bristle-cast.js	-
+inspect custom	magma_ladler	Scoria Dipp	G1/I	Gallery	2	1.74	2	0	casting/refs/magma_ladler.jpg	floor/scoria-cast.js	-
+inspect custom	amethyst_crawler	Shardling	S5/I	Gallery	2	1.609	2	0	casting/refs/amethyst_crawler.jpg	floor/shardling.js	-
+inspect custom	patinaut	Patinaut	S7/I	Gallery	2	1.594	2	0	casting/refs/patinaut.jpg	floor/patina-cast.js	-
+inspect custom	countess_carbuncle	Countess Carbuncle	L6/W	Gallery	2	1.583	2	0	casting/refs/countess_carbuncle.jpg	floor/countess-carbuncle-cast.js	-
+inspect custom	overcharge	Overcharge	L5/I	Gallery	2	1.578	2	0	casting/refs/overcharge.jpg	floor/overcharge-cast.js	-
+inspect custom	lady_aloft	Lady Aloft	A3S/I	Gallery	2	1.469	2	0	casting/refs/lady_aloft.jpg	floor/lady-aloft-cast.js	-
+inspect custom	keybrat	Keybrat	A2/E	Gallery	2	1.447	2	0	casting/refs/keybrat.jpg	floor/keybrat-cast.js	-
+inspect custom	peony	Peony	A4/W	Gallery	2	1.373	2	0	casting/refs/peony.jpg	floor/peony-cast.js	-
+inspect custom	gloaming_daub	Gloaming Daub	S2/E	Gallery	2	1.281	3	1	casting/refs/gloaming_daub.jpg	floor/gloaming-daub-cast.js	-
+inspect custom	mountain_pell	Mountain Pell	A4/E	Gallery	2	1.219	2	0	casting/refs/mountain_pell.jpg	floor/mountain-pell-cast.js	-
+inspect custom	valet_sine	Valet Sine	A3S/I	Gallery	2	1.194	2	0	casting/refs/valet_sine.jpg	floor/valet-sine-cast.js	-
+inspect custom	brack	Brack	S7/W	Gallery	2	1.169	2	0	casting/refs/brack.jpg	floor/brack-cast.js	-
+inspect custom	mirrorwight	Mirrorwight	A3S/I	Gallery	2	1.161	2	0	casting/refs/mirrorwight.jpg	floor/mirrorwight-cast.js	-
+inspect custom	comethorn	Comethorn	A3/I	Gallery	2	1.153	2	0	casting/refs/comethorn.jpg	floor/comethorn-cast.js	-
+inspect custom	huskwing	Huskwing	A3S/I	Gallery	2	1.132	2	0	casting/refs/huskwing.jpg	floor/huskwing-cast.js	-
+inspect custom	sidelong	Sidelong	A3S/I	Gallery	2	1.132	2	0	casting/refs/sidelong.jpg	floor/sidelong-cast.js	-
+inspect custom	amber_spile	Amber Spile	A4/W	Gallery	2	1.107	2	0	casting/refs/amber_spile.jpg	floor/amber-spile-cast.js	-
+inspect custom	papier	Papier	A3/E	Gallery	2	1.082	2	0	casting/refs/papier.jpg	floor/papier-cast.js	-
+inspect custom	aegis_maru	Aegis Maru	S7/W	Gallery	2	1.035	2	0	casting/refs/aegis_maru.jpg	floor/aegis-maru-cast.js	-
+inspect custom	settee_snarl	Settee Snarl	A3S/I	Gallery	2	1.033	2	0	casting/refs/settee_snarl.jpg	floor/settee-cast.js	-
+inspect custom	blush	Blush	A1/I	Gallery	2	1.006	2	0	casting/refs/blush.jpg	floor/blush-cast.js	-
+inspect custom	wrack	Wrack	S7/W	Gallery	2	0.976	2	0	casting/refs/wrack.jpg	floor/wrack-cast.js	-
+inspect custom	hypnia_lull	Hypnia Lull	A3S/I	Gallery	2	0.884	2	0	casting/refs/hypnia_lull.jpg	floor/hypnia-lull-cast.js	-
+inspect custom	pith	Pith	A3S/I	Gallery	2	0.855	2	0	casting/refs/pith.jpg	floor/pith-cast.js	-
+inspect custom	puffclock	Puffclock	A4/W	Gallery	2	0.828	2	0	casting/refs/puffclock.jpg	floor/puffclock-cast.js	-
+inspect custom	must	Must	A3S/I	Gallery	2	0.818	2	0	casting/refs/must.jpg	floor/must-cast.js	-
+inspect custom	polyp	Polyp	S7/W	Gallery	2	0.761	2	0	casting/refs/polyp.jpg	floor/polyp-cast.js	-
+inspect custom	resin	Resin	A4/W	Gallery	2	0.613	2	0	casting/refs/resin.jpg	floor/resin-cast.js	-
+inspect custom	brittle	Brittle	A3S/I	Gallery	2	0.598	2	0	casting/refs/brittle.jpg	floor/brittle-cast.js	-
+inspect custom	curdle	Curdle	A3S/I	Gallery	2	0.565	2	0	casting/refs/curdle.jpg	floor/curdle-cast.js	-
+inspect custom	twinsprout	Twinsprout	L6/W	Gallery	1	1.969	1	0	casting/refs/twinsprout.jpg	floor/twinsprout-cast.js	-
+inspect custom	stringfellow	Stringfellow	A3/I	Gallery	1	1.328	2	1	casting/refs/stringfellow.jpg	floor/stringfellow-cast.js	-
+inspect custom	vug	Vug	S5/I	Gallery	1	1.211	1	0	casting/refs/vug.jpg	floor/vug-cast.js	-
+inspect custom	lucky_sevenfold	Lucky Sevenfold	GX/I	Gallery	1	1.117	1	0	casting/refs/lucky_sevenfold.jpg	floor/lucky-sevenfold-cast.js	-
+inspect custom	meridian_ask	Meridian Ask	R2/I	Gallery	1	1.097	2	1	casting/refs/meridian_ask.jpg	floor/meridian-ask-cast.js	-
+inspect custom	gatemaw	Gatemaw	GX/I	Gallery	1	1.09	1	0	casting/refs/gatemaw.jpg	floor/gatemaw-cast.js	-
+inspect custom	fleece_cumula	Fleece Cumula	A3/I	Gallery	1	1.053	1	0	casting/refs/fleece_cumula.jpg	floor/fleece-cumula-cast.js	-
+inspect custom	phial	Phial	L3/I	Gallery	1	1.019	1	0	casting/refs/phial.jpg	floor/phial-cast.js	-
+inspect custom	mirageleaf	Mirageleaf	A2/E	Gallery	1	0.891	1	0	casting/refs/mirageleaf.jpg	floor/mirageleaf-cast.js	-
+inspect custom	sillage	Sillage	A1/I	Gallery	1	0.862	2	1	casting/refs/sillage.jpg	floor/sillage-cast.js	-
+inspect custom	rime	Rime	A1/I	Gallery	1	0.845	1	0	casting/refs/rime.jpg	floor/rime-cast.js	-
+inspect custom	verdigris	Verdigris	G1/W	Gallery	1	0.804	2	1	casting/refs/verdigris.jpg	floor/verdigris-cast.js	-
+inspect custom	dozer	Dozer	A3/I	Gallery	1	0.801	2	1	casting/refs/dozer.jpg	floor/dozer-cast.js	-
+inspect custom	chrysalis	Chrysalis	A4/W	Gallery	1	0.793	1	0	casting/refs/chrysalis.jpg	floor/chrysalis-cast.js	-
+inspect custom	puddle	Puddle	S7/W	Gallery	1	0.786	1	0	casting/refs/puddle.jpg	floor/puddle-cast.js	-
+inspect custom	wave_sprite	Drainspout	S7/I	Gallery	1	0.779	1	0	casting/refs/wave_sprite.jpg	floor/wave-cast.js	-
+inspect custom	veil	Veil	A1/I	Gallery	1	0.778	1	0	casting/refs/veil.jpg	floor/veil-cast.js	-
+inspect custom	silica	Silica	L3/E	Gallery	1	0.756	1	0	casting/refs/silica.jpg	floor/silica-cast.js	-
+inspect custom	lumen	Lumen	A3/E	Gallery	1	0.697	1	0	casting/refs/lumen.jpg	floor/lumen-cast.js	-
+inspect custom	coma	Coma	A3/W	Gallery	1	0.679	1	0	casting/refs/coma.jpg	floor/coma-cast.js	-
+inspect custom	geyser	Geyser	S7/W	Gallery	1	0.627	1	0	casting/refs/geyser.jpg	floor/geyser-cast.js	-
+inspect custom	opaline	Opaline	A1/I	Gallery	1	0.623	1	0	casting/refs/opaline.jpg	floor/opaline-cast.js	-
+inspect custom	vitra	Vitra	L6/W	Gallery	1	0.609	1	0	casting/refs/vitra.jpg	floor/vitra-cast.js	-
+inspect custom	mistral	Mistral	S7/W	Gallery	1	0.578	1	0	casting/refs/mistral.jpg	floor/mistral-cast.js	-
+inspect custom	brine	Brine	S7/W	Gallery	1	0.57	1	0	casting/refs/brine.jpg	floor/brine-cast.js	-
+inspect custom	fulgur	Fulgur	S7/W	Gallery	1	0.554	1	0	casting/refs/fulgur.jpg	floor/fulgur-cast.js	-
+inspect custom	lagoon	Lagoon	S7/W	Gallery	1	0.548	1	0	casting/refs/lagoon.jpg	floor/lagoon-cast.js	-
+inspect custom	lac	Lac	S2/E	Gallery	1	0.541	1	0	casting/refs/lac.jpg	floor/lac-cast.js	-
+inspect custom	plasmo	Plasmo	S3/W	Gallery	1	0.512	1	0	casting/refs/plasmo.jpg	floor/plasmo-cast.js	-
+inspect custom	wax_wailer	Drippet	L1/W	Gallery	1	0.505	1	0	casting/refs/wax_wailer.jpg	floor/drippet.js	-
+inspect custom	globule	Globule	S3/W	Gallery	1	0.503	1	0	casting/refs/globule.jpg	floor/globule-cast.js	-
+inspect custom	spume	Spume	S7/W	Gallery	1	0.492	2	1	casting/refs/spume.jpg	floor/spume-cast.js	-
+inspect custom	chew	Chew	S3/W	Gallery	1	0.473	1	0	casting/refs/chew.jpg	floor/chew-cast.js	-
+inspect custom	fangvial	Fangvial	S3/E	Gallery	1	0.469	1	0	casting/refs/fangvial.jpg	floor/fangvial-cast.js	-
+inspect custom	ember_wick	Ember Wick	A3/E	Gallery	1	0.466	1	0	casting/refs/ember_wick.jpg	floor/ember-wick-cast.js	-
+inspect custom	foxfire	Foxfire	A3/E	Gallery	1	0.466	1	0	casting/refs/foxfire.jpg	floor/foxfire-cast.js	-
+inspect custom	fume	Fume	A3/W	Gallery	1	0.466	1	0	casting/refs/fume.jpg	floor/fume-cast.js	-
+inspect custom	glim	Glim	A3/E	Gallery	1	0.466	1	0	casting/refs/glim.jpg	floor/glim-cast.js	-
+inspect custom	nebula	Nebula	A3/W	Gallery	1	0.466	1	0	casting/refs/nebula.jpg	floor/nebula-cast.js	-
+inspect custom	selene	Selene	A3/E	Gallery	1	0.466	1	0	casting/refs/selene.jpg	floor/selene-cast.js	-
+inspect custom	cinderling	Cinderling	A4/W	Gallery	1	0.465	2	1	casting/refs/cinderling.jpg	floor/cinderling-cast.js	-
+inspect custom	stamen	Stamen	A4/W	Gallery	1	0.446	1	0	casting/refs/stamen.jpg	floor/stamen-cast.js	-
+inspect custom	dribble	Dribble	L1/W	Gallery	1	0.442	1	0	casting/refs/dribble.jpg	floor/dribble-cast.js	-
+inspect custom	sniffle	Sniffle	S7/W	Gallery	1	0.442	1	0	casting/refs/sniffle.jpg	floor/sniffle-cast.js	-
+inspect custom	bubblepox	Bubblepox	S3/E	Gallery	1	0.435	1	0	casting/refs/bubblepox.jpg	floor/bubblepox-cast.js	-
+inspect custom	corona	Corona	SD/E	Gallery	1	0.417	1	0	casting/refs/corona.jpg	floor/corona-cast.js	-
+inspect custom	gazestone	Gazestone	SD/W	Gallery	1	0.417	1	0	casting/refs/gazestone.jpg	floor/gazestone-cast.js	-
+inspect custom	quakebelly	Quakebelly	SD/I	Gallery	1	0.417	1	0	casting/refs/quakebelly.jpg	floor/quakebelly-cast.js	-
+inspect custom	sulkstone	Sulkstone	SD/W	Gallery	1	0.417	1	0	casting/refs/sulkstone.jpg	floor/sulkstone-cast.js	-
+inspect custom	cinder_maud	Cinder Maud	G1/W	Gallery	1	0.407	1	0	casting/refs/cinder_maud.jpg	floor/cinder-maud-cast.js	-
+inspect custom	blot	Blot	S2/E	Gallery	1	0.402	2	1	casting/refs/blot.jpg	floor/blot-cast.js	-
+inspect custom	bell_crawler	Ashen Tollbeast	L1/W	Gallery	1	0.379	1	0	casting/refs/bell_crawler.jpg	floor/bell-cast.js	-
+inspect packed	cerebrax_3d	The Magnificent Cerebrax	G1/W	boss/companion	3	1.313	4	1	-	scenery/loop.glb	14917
+inspect packed	molting_saint_3d	The Molting Monarch	L6/W	boss/companion	2	1.744	2	0	-	scenery/loop.glb	11716
+inspect packed	hushkeeper	Hushkeeper	A3S/I	Gallery	2	1.028	2	0	casting/refs/hushkeeper.jpg	scenery/attic.glb	1492
+inspect packed	lamplighter_3d	The Lamplighter	A2/E	boss/companion	2	0.905	2	0	-	scenery/attic.glb	5616
+inspect packed	icebox_cubey_3d	Cubey	S7/W	boss/companion	2	0.731	2	0	-	scenery/station.glb	916
+inspect packed	peacekeeper	Peacekeeper	G1/W	Gallery	2	0.535	3	1	casting/refs/peacekeeper.jpg	scenery/loop.glb	1628
+inspect packed	anubis_3d	The Gravehost	G1/W	boss/companion	1	1.436	1	0	-	scenery/loop.glb	6900
+inspect packed	maestro_ohm_3d	Conductor Ohm	G1/W	boss/companion	1	0.984	1	0	-	scenery/station.glb	9420
+inspect packed	clerk_of_rime_3d	The Clerk of Rime	S7/W	boss/companion	1	0.902	1	0	-	scenery/station.glb	12388
+inspect packed	icebox_papa_3d	Papa Fridge	S7/W	boss/companion	1	0.897	1	0	-	scenery/station.glb	4679
+inspect packed	midas_jinn_3d	The Gilt Wraith	GX/I	boss/companion	1	0.883	2	1	-	scenery/attic.glb	12333
+inspect packed	gigawatt_gail_3d	Gigawatt Gail	G1/W	boss/companion	1	0.881	1	0	-	scenery/loop.glb	6466
+inspect packed	drowned_bather_3d	The Drowned Bather	L6/E	boss/companion	1	0.817	2	1	-	scenery/station.glb	11781
+inspect packed	madame_vesper_3d	Madame Vesper	G1/W	boss/companion	1	0.808	1	0	-	scenery/loop.glb	7322
+inspect packed	loomwife	Loomwife	A3/I	Gallery	1	0.774	1	0	casting/refs/loomwife.jpg	scenery/attic.glb	1684
+inspect packed	siphon_3d	Siphon	S7/W	boss/companion	1	0.771	1	0	-	scenery/loop.glb	2400
+inspect packed	frostwire	Frostwire	S7/W	Gallery	1	0.752	1	0	casting/refs/frostwire.jpg	scenery/station.glb	1406
+inspect packed	four_phases_3d	The Four Phases	A3/W	boss/companion	1	0.738	2	1	-	scenery/loop.glb	4218
+inspect packed	rattlecage	Rattlecage	L1/W	Gallery	1	0.68	1	0	casting/refs/rattlecage.jpg	scenery/attic.glb	1784
+inspect packed	foresight	Foresight	A2/I	Gallery	1	0.649	1	0	casting/refs/foresight.jpg	scenery/attic.glb	1128
+inspect packed	scrivenfang	Scrivenfang	S2/I	Gallery	1	0.646	2	1	casting/refs/scrivenfang.jpg	scenery/station.glb	902
+inspect packed	frostine	Frostine	S7/W	Gallery	1	0.563	1	0	casting/refs/frostine.jpg	scenery/attic.glb	1698
+inspect packed	frostlung	Frostlung	S7/E	Gallery	1	0.53	1	0	casting/refs/frostlung.jpg	scenery/attic.glb	1630
+inspect packed	taper_3d	Taper, the Living Wick	L6/W	boss/companion	1	0.527	1	0	-	scenery/loop.glb	6880
+inspect packed	grimhood	Grimhood	L1/W	Gallery	1	0.516	1	0	casting/refs/grimhood.jpg	scenery/loop.glb	728
+inspect packed	bellowcone	Bellowcone	L5/W	Gallery	1	0.512	1	0	casting/refs/bellowcone.jpg	scenery/loop.glb	1636
+inspect packed	hornbloom	Hornbloom	L5/W	Gallery	1	0.512	1	0	casting/refs/hornbloom.jpg	scenery/loop.glb	704
+inspect packed	limiterbound	Limiterbound	L5/I	Gallery	1	0.512	1	0	casting/refs/limiterbound.jpg	scenery/loop.glb	1120
+inspect packed	puffprefect	Puffprefect	L5/W	Gallery	1	0.512	1	0	casting/refs/puffprefect.jpg	scenery/loop.glb	1662
+inspect packed	static_prefect	Static Prefect	L5/E	Gallery	1	0.512	1	0	casting/refs/static_prefect.jpg	scenery/loop.glb	1400
+inspect packed	broadcast_totem	Broadcast Totem	G1/W	Gallery	1	0.479	1	0	casting/refs/broadcast_totem.jpg	scenery/loop.glb	1692
+inspect packed	dream_physician	Dream Physician	S8/I	Gallery	1	0.479	1	0	casting/refs/dream_physician.jpg	scenery/loop.glb	1572
+inspect packed	lampstalker	Lampstalker	A3/I	Gallery	1	0.466	1	0	casting/refs/lampstalker.jpg	scenery/station.glb	1344
+inspect packed	transit_wanderer	Transit Wanderer	R2/I	Gallery	1	0.464	1	0	casting/refs/transit_wanderer.jpg	scenery/station.glb	1468
+inspect packed	stalkeye	Stalkeye	A4/E	Gallery	1	0.446	1	0	casting/refs/stalkeye.jpg	scenery/attic.glb	518
+inspect packed	dozepod	Dozepod	L5/E	Gallery	1	0.413	1	0	casting/refs/dozepod.jpg	scenery/loop.glb	1504
+inspect packed	lullacoon	Lullacoon	L5/W	Gallery	1	0.413	1	0	casting/refs/lullacoon.jpg	scenery/loop.glb	932
+inspect packed	fadefrond	Fadefrond	A4/E	Gallery	1	0.399	1	0	casting/refs/fadefrond.jpg	scenery/attic.glb	1156
+inspect packed	tetherburr	Tetherburr	A4/E	Gallery	1	0.399	1	0	casting/refs/tetherburr.jpg	scenery/attic.glb	888
+inspect packed	hourgourd	Hourgourd	GX/I	Gallery	1	0.357	1	0	casting/refs/hourgourd.jpg	scenery/attic.glb	1167
+inspect packed	loungelev	Loungelev	A3S/I	Gallery	0	0.46	2	2	casting/refs/loungelev.jpg	scenery/attic.glb	1216
+in preview	jellykeep	Jellykeep	S3/E	Gallery	3	0.927	3	0	casting/refs/jellykeep.jpg	studies/neon/vendor-art/sculpts/jellykeep/jellykeep.glb	3084
+in preview	mab_milktooth	Mab Milktooth	L1/W	Gallery	2	1.13	2	0	casting/refs/mab_milktooth.jpg	studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb	4204
+in preview	apron_ghoul	Tallowgob	L1/W	Gallery	2	0.807	2	0	casting/refs/apron_ghoul.jpg	studies/neon/vendor-art/sculpts/apron_ghoul/apron_ghoul.glb	2854
+in preview	seam_stalker	Hushlurk	L1/W	Gallery	2	0.805	2	0	casting/refs/seam_stalker.jpg	studies/neon/round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb	1382
+in preview	jelly_gardener	Quiver Glop	S3/I	Gallery	1	0.836	1	0	casting/refs/jelly_gardener.jpg	studies/neon/vendor-art/sculpts/jelly_gardener/jelly_gardener.glb	3414
+in preview	dame_clast	Dame Clast	S5/I	Gallery	1	0.509	2	1	casting/refs/dame_clast.jpg	studies/neon/vendor-art/sculpts/dame_clast/dame_clast.glb	1616
+in preview	madam_lining	Madam Lining	L1/W	Gallery	1	0.481	1	0	casting/refs/madam_lining.jpg	studies/astra/local-sculpts/madam_lining/madam_lining.glb	8814
+in preview	frill_gulper	Mirebelly	L1/W	Gallery	1	0.442	1	0	casting/refs/frill_gulper.jpg	studies/neon/vendor-art/sculpts/frill_gulper/frill_gulper.glb	2724
+in preview	ribcage_brute	Gorehusk	L1/W	Gallery	1	0.442	1	0	casting/refs/ribcage_brute.jpg	studies/neon/vendor-art/sculpts/ribcage_brute/ribcage_brute.glb	2580
+in preview	spout_tortoise	Galltank	S3/I	Gallery	1	0.434	1	0	casting/refs/spout_tortoise.jpg	studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb	3824
+in preview	maw_maiden	Madame Devoura	L1/W	Gallery	1	0.407	1	0	casting/refs/maw_maiden.jpg	studies/neon/vendor-art/sculpts/maw_maiden/maw_maiden.glb	3202
+off floor	tolling_hollow_small_3d	The Tolling Hollow · Small Bell	off floor	part	5	0.352	5	0	-	-	-
+off floor	idol_hand_3d	Grand Idol Thrum · Hand	off floor	part	2	0.596	2	0	-	studies/astra/local-sculpts/companions/idol_hand_3d/shelf.glb	1348
+off floor	ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	off floor	part	1	1.828	1	0	-	studies/astra/local-sculpts/companions/ouroboros_engine_rail_3d/shelf.glb	2664
+off floor	lady_gloss_glass_3d	Lady Gloss · Reflection	off floor	part	1	0.522	1	0	-	studies/astra/local-sculpts/companions/lady_gloss_glass_3d/shelf.glb	4730
+off floor	el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	off floor	part	1	0.469	2	1	-	-	-
+off floor	sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	off floor	part	1	0.426	1	0	-	-	-
+off floor	anchor_annie_ball_3d	Anchor Annie · Cannonball	off floor	part	1	0.387	1	0	-	studies/astra/local-sculpts/companions/anchor_annie_ball_3d/shelf.glb	3637
+off floor	brood_pod_3d	The Brood Heart · Larva Pod	off floor	part	1	0.184	1	0	-	-	-
+off floor	drain_wyrm_3d	The Drain Wyrm · Head	off floor	part	0	0.754	1	1	-	studies/astra/local-sculpts/companions/drain_wyrm_3d/shelf.glb	2848
+off floor	ampoulord	Ampoulord	off floor	Gallery	0	0	0	0	casting/refs/ampoulord.jpg	-	-
+off floor	ashpyre	Ashpyre	off floor	Gallery	0	0	0	0	casting/refs/ashpyre.jpg	-	-
+off floor	bastion_brow_3d	The Bastion Jaw · Brow	off floor	part	0	0	0	0	-	-	-
+off floor	bastion_jaw_3d	The Bastion Jaw · Fang Gate	off floor	part	0	0	0	0	-	-	-
+off floor	bastion_tusk_3d	The Bastion Jaw · Tusk	off floor	part	0	0	0	0	-	-	-
+off floor	bogcradle	Bogcradle	off floor	Gallery	0	0	0	0	casting/refs/bogcradle.jpg	-	-
+off floor	bone_cannon	Gristlegun	off floor	Gallery	0	0	0	0	casting/refs/bone_cannon.jpg	-	-
+off floor	cerebrelle	Cerebrelle	off floor	Gallery	0	0	0	0	casting/refs/cerebrelle.jpg	-	-
+off floor	doctor_suture	Doctor Suture	off floor	Gallery	0	0	0	0	casting/refs/doctor_suture.jpg	-	-
+off floor	dreamgnaw	Dreamgnaw	off floor	Gallery	0	0	0	0	casting/refs/dreamgnaw.jpg	-	-
+off floor	oil_saint	Lachrymose	off floor	Gallery	0	0	0	0	casting/refs/oil_saint.jpg	-	-
+off floor	ossiflare	Ossiflare	off floor	Gallery	0	0	0	0	casting/refs/ossiflare.jpg	-	-
+off floor	pallbearers_coffin_3d	The Pallbearers · Seed Casket	off floor	part	0	0	0	0	-	-	-
+off floor	plasmorrow	Plasmorrow	off floor	Gallery	0	0	0	0	casting/refs/plasmorrow.jpg	-	-
+off floor	pore_golem	Miasmox	off floor	Gallery	0	0	0	0	casting/refs/pore_golem.jpg	-	-
+off floor	pulse_orderly	Asystole	off floor	Gallery	0	0	0	0	casting/refs/pulse_orderly.jpg	-	-
+off floor	rustgnaw	Rustgnaw	off floor	Gallery	0	0	0	0	casting/refs/rustgnaw.jpg	-	-
+off floor	sommelier_head_3d	The Decanter · Skull Stopper	off floor	part	0	0	0	0	-	-	-
+off floor	spike_heart	Arcwick	off floor	Gallery	0	0	0	0	casting/refs/spike_heart.jpg	-	-
+off floor	strop	Strop	off floor	Gallery	0	0	0	0	casting/refs/strop.jpg	-	-
+off floor	syringeal	Syringeal	off floor	Gallery	0	0	0	0	casting/refs/syringeal.jpg	-	-
+off floor	widow_cake_wheel_3d	The Widow Cake · Rolling Tier	off floor	part	0	0	0	0	-	-	-
