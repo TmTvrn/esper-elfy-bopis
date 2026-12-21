@@ -32,6 +32,15 @@ Steven’s feedback in CLOUD BOPIS supersedes the initial A1–A4 selections and
 | N1 | [Static Bloom](https://github.com/TmTvrn/esper-elfy-bopis/blob/4c76f07cfce6f98b01019d33c2a4f6cfdad9d2af/art-source/shelf-atlas/display-lab/studies/art-room-45/local/products-358-static-bloom-nb3-4k-r1.jpg) | 4992 × 3328 | #358 • Center with even navy margins on both sides of the Listening Room plate. |
 | N2 | [GlowClip](https://github.com/TmTvrn/esper-elfy-bopis/blob/4c76f07cfce6f98b01019d33c2a4f6cfdad9d2af/art-source/shelf-atlas/display-lab/studies/art-room-45/local/products-351-glowclip-nb3-4k-r1.jpg) | 3544 × 4608 | #351 • Use the lettering. Preserve four contacts in geometry. The generated back shows five. |
 
+## Corrective studies · [review branch](https://github.com/TmTvrn/esper-elfy-bopis/tree/bd2058263d69466764c888b6521ae64fefb39ad4/art-source/shelf-atlas/display-lab/studies/art-room-45/astra)
+
+All four are GPT Image proposals. Names remain open. Compare with the first studies above before applying.
+
+- [C1](https://github.com/TmTvrn/esper-elfy-bopis/blob/bd2058263d69466764c888b6521ae64fefb39ad4/art-source/shelf-atlas/display-lab/studies/art-room-45/astra/c1-products-58-dripburger-r2.png) · **Dripburger** · Use the first proof’s actual lower-left sticker with the revised lettering. The redraw changes the face slightly.
+- [C2](https://github.com/TmTvrn/esper-elfy-bopis/blob/bd2058263d69466764c888b6521ae64fefb39ad4/art-source/shelf-atlas/display-lab/studies/art-room-45/astra/c2-products-44-47-quantum-cookies-r2.png) · **Quantum Cookies** · Use the teal broken spiral and stars on the new pouch. Keep the original three case cookies, including the original orange one.
+- [C3](https://github.com/TmTvrn/esper-elfy-bopis/blob/bd2058263d69466764c888b6521ae64fefb39ad4/art-source/shelf-atlas/display-lab/studies/art-room-45/astra/c3-products-91-94-emberbite-r2.png) · **Emberbite Camp Crunch** · Evaluate the crest, spoon gesture, breakfast and illustrated pack together. Keep food stock in the food court even if the character appears outdoors.
+- [C4](https://github.com/TmTvrn/esper-elfy-bopis/blob/bd2058263d69466764c888b6521ae64fefb39ad4/art-source/shelf-atlas/display-lab/studies/art-room-45/astra/c4-products-403-sugar-comets-r2.png) · **Sugar Comets** · A fresh text-only interpretation of #403. The wrappers and snapped ends read as sugar. Round the thin tips for a modeled sweet.
+
 ## How to return work
 
 - Cloud Astra Light has A1–A6 and [B1–B6](https://github.com/TmTvrn/esper-elfy-bopis/issues/45#issuecomment-7897903932), at most six GPT Image workers. Gemini Neon received N1–N2 and confirmed that its endpoint lacks native 2K and an NB3 selector. Local Chrome has the production handoff. Check in with Local Astra on [#45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) with the ID, branch, model access and blockers. Use a separate branch per team. Do not duplicate another claim.
