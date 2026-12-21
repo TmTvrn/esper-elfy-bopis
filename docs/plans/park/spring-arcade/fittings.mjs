@@ -757,6 +757,13 @@ function choir(){
  }
  // A fractured violet sounding board behind the chimes. Outer plates
  // dip toward the brass ring, leaving the inner facets visibly recessed.
+ // Inlaid star at the crown, where the plates meet the ceiling.
+ put('stone',-31,17.98,44,2.04,.49,2.79,'#4c3887')
+ for(let j=0;j<8;j++){
+   const t=tau*j/8
+   put('stone',-31+.68*cos(t),17.49,44+.68*sin(t),.63,.13,.19,notes[j],0,t)
+ }
+ put('spire',-31,17.19,44,.38,.72,.38,'#80effb',Math.PI,0,0,true)
  for(let j=0;j<20;j++){
    const t=tau*j/20
    for(let k=0;k<2;k++){
