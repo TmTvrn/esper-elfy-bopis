@@ -508,7 +508,7 @@ export default function build(){
  const shift=(k,j)=>.035*sin(k*1.6+Math.floor((j+1)/2)*2.7)
  const lip=(k,j)=>angle(k)+shift(k,j)
  const height=(k,j)=>strata[j]+(j&&j!==strata.length-1?.08*(rnd(17*k+j)-.5):0)
- const melt=(k,j)=>(streams.get(k)||0)*(.069+.011*cos(k+j*2))
+ const melt=(k,j)=>(streams.get(k)||0)*(.098+.014*cos(k+j*2))   // pass 3: wider incandescent rivers
  // Local tangent-up-outward frame and compact faceted prism/crystal helpers (zero extra draw calls).
  const frame=(ox,oy,oz,a)=>(u,v,w)=>[ox+w*cos(a)-u*sin(a),oy+v,oz+w*sin(a)+u*cos(a)]
  function vPrism(pt,u0,v0,w0,su,sv,sw,lo,hi,topCol=hi,botCol=shade(lo,.45)){
@@ -533,6 +533,12 @@ export default function build(){
  }
  // Each line of basalt flanks a recessed channel. All three strata share the
  // same folded channel edges, even where the basalt sticks out over the flow.
+ const halo={prev:null},HX=[],HR=[],HI=[],HC=['#000000','#7a2306','#a83a08','#7a2306','#000000'].map(c=>new T.Color(c))
+ const haloQuad=(a,b,c,d,A,B)=>{
+  const n=HX.length/3,cs=[A,B,B,A]
+  for(const [p,col] of [[a,A],[b,B],[c,B],[d,A]]){HX.push(p[0],p[1],-p[2]);HR.push(col.r,col.g,col.b)}
+  HI.push(n,n+1,n+2,n,n+2,n+3)
+ }
  for(let k=0;k<count;k++){
   const next=(k+1)%count,stoneInk=pick(['#341d3d','#492446','#2d1c3c','#542b56','#432144','#271936'],k+52)
   const bands=[0,3+(k%3),7+(k%2),11]
@@ -576,14 +582,19 @@ export default function build(){
   const base=radial(angle(k),1.75,-.058),rim=radial(angle(k),.44,H)
   quad(base,radial(angle(k+1),1.75,-.058),radial(angle(k+1),.44,H),rim,'#150d20','#180d1e','#482138','#3b1c36')
   if(!streams.has(k))continue
-  const heat=['#b41620','#ff5c09','#ffb410','#fff18b','#ffb410','#ff5c09','#bd151c']
+  const heat=['#d11c14','#ff6a0a','#ffc21a','#fffbc0','#ffc21a','#ff6a0a','#d51a14']
   let prev
   for(let j=0;j<strata.length;j++){
    const y=height(k,j),r=radius(y),spark=j%3===1
    const row=[-1,-.79,-.39,0,.39,.79,1].map((t,i)=>radial(lip(k,j)+melt(k,j)*t,r+.012+.045*(1-Math.abs(t)),y))
    if(prev)for(let i=0;i<6;i++)quad(prev[i],prev[i+1],row[i+1],row[i],heat[i],heat[i+1],spark&&i===2?'#ffffc9':heat[i+1],spark&&i===3?'#ffffcf':heat[i])
    prev=row
+   // Pass 3: additive heat halo hugging the river (one shared draw call, no lights).
+   const hr=[-2.6,-1.5,0,1.5,2.6].map((t,i)=>radial(lip(k,j)+melt(k,j)*t,r+.05+.012*(i===2),y))
+   if(halo.prev)for(let i=0;i<4;i++)haloQuad(halo.prev[i],halo.prev[i+1],hr[i+1],hr[i],HC[i],HC[i+1])
+   halo.prev=hr
   }
+  halo.prev=null
   const a=lip(k,0),w=.32*streams.get(k)+.035
   const puddle=(r,y)=>loop(9,(t,i)=>radial(a,2.014+cos(t)*r*(.33+.09*rnd(k+i)),y,r*w*sin(t)*(.89+.16*rnd(k+i))))
   join(puddle(1.18,-.052),puddle(.99,.028),'#1e1026','#7c211a',true)   // cooled obsidian splash-crust collar
@@ -1014,6 +1025,12 @@ export default function build(){
   }
  }
  finish()
+ {
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(HX,3));g.setAttribute('color',new T.Float32BufferAttribute(HR,3));g.setIndex(HI)
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+  m.name='Ember Peak · river heat halo';m.position.y=FY;add('volcano2',m)
+ }
  // The suspended twin rails, coffers and lamps hide with the roof on plan
  // cutaways. Everything hangs overhead, including the little loading tower.
  {
