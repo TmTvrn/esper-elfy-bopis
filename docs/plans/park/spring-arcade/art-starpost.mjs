@@ -183,6 +183,25 @@ export default function build(){
    put('post',sx,PAD+.016,2.35,.09,.008,.09,INK)
  })
 
+ // ---------------- Pay exit cue (x -20..-14, z 0..3) ----------------
+ // Paid guests leave south through this bay. A lit blade sign hangs over the bay and reads from both sides of the pay strip, a header
+ // reads from the tills, and three lit mint chevrons on the floor point at the door. All overhead (y >= 2.85) or inlaid flat: no barrier.
+ const EXX=-17
+ for(const s of [-1,1])beam([EXX+s*1.3,3.3,1.0],[EXX+s*1.3,3.95,1.0],.012,PLUM)
+ put('box',EXX,3.05,1.0,.06,.52,2.6,PLUM)                                   // blade core between the two faces
+ sign('Exit',EXX-.04,3.05,1.0,2.3,.44,'#12504c',W,'#c2f7bf')                 // seen from the west tills
+ sign('Exit',EXX+.04,3.05,1.0,2.3,.44,'#12504c',PI/2,'#c2f7bf')              // seen from till 10 and the east end
+ sign('Exit',EXX,2.9,2.7,2.6,.4,'#12504c',PI,'#c2f7bf')                      // header facing the tills
+ for(const zz of [2.2,1.55,.9])for(const s of [-1,1])
+   box(EXX+s*.26,Y+.012,zz+.09,.6,.008,.1,'#38efd2',0,s*.7,0,true)
+ // Staged queue burst for review shots only (STARPOST_BURST=1 at build time): low-poly alien queue figures, never visible by default.
+ if(typeof process!=='undefined'&&process.env&&process.env.STARPOST_BURST==='1'){
+   LX.forEach((x0,i)=>{for(let k=0;k<4;k++){
+     const fx=x0+1.475+(rnd(i*9+k)-.5)*.5, fz=6.6+k*1.05, c=['#ff9ec0','#8affc0','#8ad0ff','#ffc070','#c8a8ff'][(i+k)%5]
+     put('box',fx,Y+.45,fz,.42,.9,.3,c);put('seed',fx,Y+1.08,fz,.2,.2,.2,c)
+     for(const s of [-1,1])beam([fx+s*.08,Y+1.25,fz],[fx+s*.16,Y+1.55,fz],.015,c)}})
+ }
+
  // ---------------- S1/I: maker pin and sticker rail ----------------
  const IX=-10.0
 
