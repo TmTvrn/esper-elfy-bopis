@@ -23,17 +23,6 @@ export default function build(){
  const {put,box,beam,tube,sign,group}=ctx
  const add=(name,m)=>{ctx.groups[name].add(m)}
 
- // ---- flat strap ribbon (a leaf): points along the leaf, width along wdir, built as a double-sided strip ---------------
- function ribbon(name,pts,wd,col,wdir){
-  const w=V(...wdir).normalize(),P=pts.map(p=>V(...p)),pos=[],idx=[]
-  P.forEach((p,i)=>{
-   const k=1-Math.abs(i/(P.length-1)*2-1)*.45,s=wd*k/2
-   pos.push(p.x-w.x*s,p.y-w.y*s,p.z-w.z*s,p.x+w.x*s,p.y+w.y*s,p.z+w.z*s)
-   if(i)idx.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i)
-  })
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals()
-  add(name,new T.Mesh(g,new T.MeshStandardMaterial({color:col,flatShading:true,roughness:.89,side:T.DoubleSide})))
- }
  // ---- additive glow pool for the night layer ---------------------------------------------------------------------
  let poolMat
  const disc=new T.CircleGeometry(1,24)
@@ -163,131 +152,531 @@ export default function build(){
  //    Three stepped, curving stone terraces (0.5 m a tier) with a zig-zag path of steps, mossy shrubs, grass tufts, walnut niches
  //    and the #122 broad twisted tree on the top bed. The Noah's Ark hull, post and lettering are left behind.
  // =====================================================================================================================
+ // Three courses rise by half a metre each. Local y is above the Attic floor.
  group('landscape2');group('nightL2');group('landscape2')
- const XW=7.6,XE=13.6, ZS=[48.3,49.4,50.5], HS=[.5,1.0,1.5], BACK=51.75, AMP=.2
- const zc=(k,x)=>ZS[k]+AMP*sin((x-XW)*.8+k*1.7)
- const gaps=[[8.0,9.2],[12.0,13.2],[8.6,9.8]]
- const inGap=(k,x)=>x>gaps[k][0]-.05&&x<gaps[k][1]+.05
- // retaining walls: courses of blocks following the curve, with a rolled coping stone
- for(let k=0;k<3;k++){
-  const courses=Math.round(HS[k]/.25)
-  for(let x=XW+.3,i=0;x<XE;x+=.6,i++){
-   if(inGap(k,x))continue
-   const z=zc(k,x),ang=Math.atan2(zc(k,x+.1)-zc(k,x-.1),.2)
-   for(let c=0;c<courses;c++)put('box',x+(c%2?.2:0),FY+(c+.5)*HS[k]/courses,z,.62,HS[k]/courses+.002,.42,STONE[(i*3+c*2+k)%5],0,ang,0)
-   put('round',x,FY+HS[k]+.03,z,.34,.08,.27,STONE[0],0,ang,0)
+ const ink='#311635',gold='#ffb53b',sun='#fff2a5',green='#0d4949',jade='#29bc94',rose='#ff4585'
+ const plus=([x,y,z],[a,b,c])=>[x+a,y+b,z+c]
+ const offset=([x,y,z],a,b,c)=>[x+a,y+b,z+c]
+ // The instruments, characters and fruit have a local right, up, forward frame.
+ const local=([x,y,z],angle=1.09)=>(u,h,d=0)=>[x+cos(angle)*u+sin(angle)*d,y+h,z+sin(angle)*u-cos(angle)*d]
+ const xyz=[],rgb=[],paints=new Map()
+ function pigment(c,k){
+  if(!paints.has(c))paints.set(c,new T.Color(c))
+  const v=paints.get(c)
+  rgb.push(v.r*k,v.g*k,v.b*k)
+ }
+ function tri(a,b,c,A,B=A,C=B,f=1){
+  for(const p of [a,b,c])xyz.push(p[0],FY+p[1],-p[2])
+  pigment(A,f);pigment(B,f);pigment(C,f)
+ }
+ function quad(a,b,c,d,A,B=A,f=1){
+  tri(a,b,c,A,A,B,f);tri(a,c,d,A,B,B,f)
+ }
+ function facet(p,q,r,s,c,d=c){
+  tri(p,q,r,c,d,d,.75);tri(p,r,s,c,d,d)
+ }
+ // Baked radial shading with a warm rim. Each ring can move and taper independently.
+ function loft(rows,n=8,twist=0,palette=null){
+  let prev
+  rows.forEach(([p,r,d,c],j)=>{
+   const ring=Array.from({length:n},(_,i)=>offset(p,r*cos(i*tau/n+twist*j),0,d*sin(i*tau/n+twist*j)))
+   if(prev)ring.forEach((a,i)=>{
+    const b=(i+1)%n,t=(i+.5)*tau/n+twist*j,shade=.77+.23*cos(t+.85)
+    const k=palette?.[i%palette.length],A=k||rows[j-1][3],B=k||c
+    if(rows[j-1][1])tri(prev[i],prev[b],ring[b],A,A,B,shade)
+    if(r)tri(prev[i],ring[b],a,A,B,B,shade*.96)
+   })
+   prev=ring
+  })
+ }
+ function gem(p,w,h,d,c,n=7,cap=c){
+  if(n<7||Math.max(w,h,d)<.027){
+   loft([[offset(p,0,-h,0),0,0,c],[p,w,d,c],[offset(p,0,h,0),0,0,cap]],Math.min(5,n))
+   return
+  }
+  loft([[offset(p,0,-h,0),0,0,ink],[offset(p,0,-h*.42,0),w*.9,d*.9,c],[offset(p,0,h*.35,0),w,d,c],[offset(p,0,h,0),0,0,cap]],n,.12)
+ }
+ function rod(a,b,r,c,s=r,n=5){
+  if(r<.019)n=3
+  const v=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
+  const u=new T.Vector3().crossVectors(v,Math.abs(v.y)<.9?QY:QZ).normalize()
+  const w=new T.Vector3().crossVectors(v,u)
+  const at=(p,i,f)=>plus(p,u.clone().multiplyScalar(f*cos(tau*i/n)).addScaledVector(w,f*sin(tau*i/n)).toArray())
+  for(let i=0;i<n;i++)quad(at(a,i,r),at(a,i+1,r),at(b,i+1,s),at(b,i,s),c,c,.7+.3*cos(i*tau/n))
+ }
+ function line(pts,r,c,n=5){
+  for(let i=1;i<pts.length;i++)rod(pts[i-1],pts[i],r,c,r,n)
+ }
+ function shade([x,y,z],w,d,c='#502840'){
+  for(let i=0;i<10;i++){
+   const a=t=>[x+cos(t*tau/10)*w,y,z+sin(t*tau/10)*d]
+   tri([x,y,z],a(i),a(i+1),c)
   }
  }
- // soil beds (per-slice so they follow the curve), a darker mulch at the back of each
- for(let k=0;k<3;k++)for(let x=XW+.3;x<XE;x+=.6){
-  const z0=zc(k,x),z1=k<2?zc(k+1,x):BACK-.05,h=HS[k]-.05
-  put('box',x,FY+h/2,(z0+z1)/2,.62,h,z1-z0,k===2?'#5d4129':'#6d5a3b')
-  put('box',x,FY+h+.005,(z0+z1)/2+.1,.62,.012,(z1-z0)-.2,k%2?'#7a5f3c':'#58603a')
+ const block=(x,y,z,w,h,d,c,angle=0,lit=false)=>box(x,FY+y,z,w,h,d,c,0,angle,0,lit)
+ const chip=(p,w,h,d,c,angle=0,roll=0,lit=false)=>put('stone',p[0],FY+p[1],p[2],w,h,d,c,0,angle,roll,lit)
+ const XW=7.6,XE=13.6, ZS=[48.3,49.4,50.5], BACK=51.85
+ const zc=(k,x)=>ZS[k]+.2*sin((x-XW)*.8+k*1.7)
+ const gaps=[[8,9.2],[12,13.2],[8.6,9.8]]
+ const sand=['#c97054','#d9815a','#e5916a','#c76252','#d8816d','#ed9d76'],caps=['#ffdfac','#ffd0a0','#fff0cd','#ffc091']
+ // Raked caps with worn-off corners. The side of each stone darkens at the joint below it.
+ function flag(x,y,z,w,h,d,a,top,base='#df8e6c'){
+  const p=local([x,y,z],a),u=w/2,v=d/2,r=Math.min(.046,u*.22,v*.22)
+  if(h<=.05||z>51.8||x<9){
+   const corner=j=>[j%4===0||j%4===3?-u:u,j%4<2?v:-v]
+   for(let i=0;i<4;i++){
+    const [s,t]=corner(i),[b,c]=corner(i+1)
+    quad(p(s,-h,t),p(b,-h,c),p(b,0,c),p(s,0,t),base,top,.74)
+    quad(p(s,0,t),p(b,0,c),p(b*.94,.018,c*.94),p(s*.94,.018,t*.94),top,'#fff0c5')
+    tri(p(0,.018),p(b*.94,.018,c*.94),p(s*.94,.018,t*.94),top,top,top,.93+.07*sin(i))
+   }
+   return
+  }
+  const rim=[[-u+r,-v],[u-r,-v],[u,-v+r],[u,v-r],[u-r,v],[-u+r,v],[-u,v-r],[-u,-v+r]]
+  rim.forEach(([s,t],i)=>{
+   const [b,c]=rim[(i+1)%8]
+   const A=p(s,0,t),B=p(b,0,c)
+   const C=p(b*.94,.018,c*.94),D=p(s*.94,.018,t*.94)
+   quad(p(s,-h,t),p(b,-h,c),B,A,base,top,.64+.18*cos(i*1.9))
+   quad(A,B,C,D,top,'#fff0c5',.87+.13*sin(i*1.6))
+   tri(p(0,.018),C,D,top,top,top,.96+.04*sin(i*2.2))
+  })
  }
- // end walls (stepped) and the high back wall that faces the train platform
+ function guide(p){
+  gem(p,.082,.027,.055,'#ffb72a',6,sun)
+  gem(offset(p,0,-.012,0),.064,.022,.044,sun,5,'#ffffff')
+ }
  for(let k=0;k<3;k++){
-  const za=ZS[k],zb=k<2?ZS[k+1]:BACK
-  for(const x of [XW-.05,XE+.05]){put('box',x,FY+HS[k]/2,(za+zb)/2,.4,HS[k],zb-za+.4,STONE[(k+(x>XW?2:0))%5]);put('box',x,FY+HS[k]+.03,(za+zb)/2,.46,.06,zb-za+.44,STONE[0])}
- }
- for(let x=XW+.3,i=0;x<XE;x+=.6,i++){
-  for(let c=0;c<6;c++)put('box',x+(c%2?.2:0),FY+(c+.5)*.25,BACK+.1,.62,.252,.4,STONE[(i+c*2)%5])
-  put('round',x,FY+1.53,BACK+.1,.34,.08,.27,STONE[0])
- }
- // Three equal rises per tier. Keep the tread caps seated even on the upper beds.
- for(let k=0;k<3;k++){
-  const [xa,xb]=gaps[k],xm=(xa+xb)/2,w=xb-xa-.05,lo=HS[k]-.5
+  const height=(k+1)/2,[xa,xb]=gaps[k],xm=(xa+xb)/2
+  for(const [left,right] of [[XW,xa],[xb,XE]]){
+   const count=Math.ceil((right-left)/.64),w=(right-left)/count
+   for(let i=0;i<count;i++){
+    const x=left+(i+.5)*w,z=zc(k,x),a=Math.atan2(zc(k,x+w/2)-zc(k,x-w/2),w)
+    const p=local([x,height,z],a)
+    for(let j=0;j<2;j++){
+     const [bx,,bz]=p(j?.012:0,0,0)
+     block(bx,height-.407+j*.21,bz,w+.006,.205,.39,sand[(i+2*j+k)%6],a)
+    }
+    flag(x,height-.018,z,w-.003,.075,.46,a,caps[(i+2*k)%4])
+    if(i%2===0)guide(p(0,-.107,.223))
+   }
+  }
+  // The fill starts behind the risers, including inside each stair cut.
+  for(const [a,b] of [[XW,xa],[xa,xb],[xb,XE]]){
+   const n=Math.ceil((b-a)/.64),w=(b-a)/n
+   for(let i=0;i<n;i++){
+    const x=a+(i+.5)*w,z0=a===xa?zc(k,xm)+.167:zc(k,x),z1=k===2?BACK:zc(k+1,x)+.22
+    block(x,(height-.04)/2,(z0+z1)/2,w+.001,height-.04,z1-z0,k===2?'#694336':'#603d43')
+   }
+  }
   for(let i=0;i<3;i++){
-   const z=zc(k,xm)-.68+i*.34,top=lo+(i+1)/6
-   put('box',xm,FY+(lo+top)/2,z,w,top-lo,.34,STONE[3])
-   put('box',xm,FY+top+.005,z,w,.01,.34,STONE[2])
-   put('box',xm,FY+top-.025,z-.17,w-.06,.035,.01,BRASS)
+   const z=zc(k,xm)-.68+i*.34,top=height-.5+(i+1)/6
+   block(xm,top-.102,z,1.19,.205,.34,'#ce7954')
+   flag(xm,top-.018,z,1.195,.045,.343,0,caps[i])
+   block(xm,top-.054,z-.174,1.14,.024,.01,gold,0,true)
+   for(const dx of [-.535,.535])block(xm+dx,top-.053,z-.181,.056,.025,.012,sun,0,true)
   }
  }
- // path flagstones: bed 0 west-to-east, bed 1 back east-to-west, bed 2 up to the tree
- const PATHS=[[[8.6,48.85],[9.8,48.9],[11.0,48.82],[12.3,48.95]],[[12.6,49.95],[11.4,50.05],[10.2,49.95],[9.2,50.05]],[[9.2,51.0],[9.9,51.0]]]
- PATHS.forEach((pp,k)=>{
-  for(let s=0;s<pp.length-1;s++){
-   const [x0,z0]=pp[s],[x1,z1]=pp[s+1],n=Math.max(2,Math.round(Math.hypot(x1-x0,z1-z0)/.42))
-   for(let i=s?1:0;i<=n;i++){const t=i/n;put('box',x0+(x1-x0)*t,FY+HS[k]-.03,z0+(z1-z0)*t,.4,.05,.32,STONE[(i+s+k)%5],0,rnd(i+s*7)*.5-.25,0)}
-  }
- })
- // planting: mossy shrubs and grass tufts in every bed, kept off the path
- const pathZ=(k,x)=>{const pp=PATHS[k];for(let s=0;s<pp.length-1;s++)if(x>=Math.min(pp[s][0],pp[s+1][0])&&x<=Math.max(pp[s][0],pp[s+1][0]))return pp[s][1]+(pp[s+1][1]-pp[s][1])*(x-pp[s][0])/(pp[s+1][0]-pp[s][0]);return 99}
- let j=0
- for(let k=0;k<3;k++)for(let x=XW+.55;x<XE-.2;x+=.75){
-  const z0=zc(k,x),z1=k<2?zc(k+1,x):BACK,jx=x+(rnd(j+1)-.5)*.3
-  for(const side of [0,1]){
-   const z=side?z1-.28-rnd(j+3)*.12:z0+.28+rnd(j+5)*.12
-   if(k===2&&x>10&&x<12.4&&side)continue                                  // tree
-   if(Math.abs(z-pathZ(k,jx))<.3||(k===2&&side===0&&jx<10.3&&jx>8.8))continue
-   if(inGap(k,jx)&&side===0)continue
-   const y=FY+HS[k]-.04,r=.2+.16*rnd(j+9),shr=rnd(j+11)>.45
-   if(shr){put('round',jx,y+r*.55,z,r*1.1,r*.8,r,MOSS[j%3]);put('round',jx+r*.4,y+r*.35,z+r*.2,r*.6,r*.45,r*.55,LEAFG[j%4])}
-   else for(let q=0;q<5;q++)put('spire',jx+cos(q*1.26)*.07,y+.17,z+sin(q*1.26)*.07,.04,.36+.1*rnd(j+q),.04,LEAFG[(j+q)%4],0.0,0,(q-2)*.14)
-   j++
+ for(let k=0;k<3;k++){
+  const za=[47.96,49.18,50.29][k],zb=[49.18,50.29,52.05][k],h=(k+1)/2
+  for(const x of [7.55,13.65]){
+   const near=x>10
+   for(let j=0;j<=k*2+1;j++){
+    let a=za,i=0
+    while(a<zb-.01){
+     const b=Math.min(zb,a+(i===0&&j%2?.34:.61))
+     const n=k===1&&near&&j>=2
+     const col=sand[(i+2*j+k)%6],u=x+(near?.201:-.201),y=.247*j
+     block(x-(n?.095:0),y+.12,(a+b)/2,n?.21:.4,.239,b-a-.009,n?'#703348':col)
+     if(!n){
+      const tint=j===0?'#854344':'#b75b4e'
+      quad([u,y,a],[u,y,b-.008],[u,y+.235,b-.008],[u,y+.235,a],tint,col,.9+.1*sin(i*9+j))
+      for(let f=0;f<5;f++){
+       const v=[u+.002,y+.025+.165*rnd(f+j*20+i),a+.04+(b-a-.08)*rnd(f*7+i*11+j)]
+       tri(v,offset(v,0,.019,.018),offset(v,0,.004,.036),f%2?'#a95048':'#ffb985')
+      }
+     }
+     a=b;i++
+    }
+   }
+   const count=Math.ceil((zb-za)/.52),d=(zb-za)/count
+   for(let i=0;i<count;i++)flag(x,h-.018,za+d*(i+.5),.46,.072,d-.006,0,caps[(i+k)%4])
   }
  }
- // walnut niches along the lowest wall (the three seeds in the render), set into a recess
- for(const x of [10.0,10.65,11.3]){
-  const z=zc(0,x)-.14
-  put('box',x,FY+.27,z,.36,.3,.12,'#3a2c20');put('seed',x,FY+.27,z-.05,.14,.12,.1,'#a8683a')
+ for(let i=0;i<10;i++){
+  const x=XW+.3+i*.6
+  for(let j=0;j<5;j++)block(x+(j%2?.065:0),j*.285+.14,BACK,.595,.28,.38,sand[(i+j*3)%6])
+  flag(x,1.482,BACK,.595,.079,.42,0,caps[i%4])
  }
- // Drifting Terrace plate on a cut stone at the west end of the lowest wall, facing the plaza.
+ for(const [k,a,b,z] of [[0,8.6,12.58,48.9],[1,9.15,12.65,49.98],[2,9.2,10.03,51.02]]){
+  const n=Math.round((b-a)/.45)
+  for(let i=0;i<=n;i++){
+   const x=a+(b-a)*i/n
+   if(k<2&&x>gaps[k+1][0]&&x<gaps[k+1][1])continue
+   flag(x,(k+1)*.5-.018,z+.05*sin(i*1.3),.448,.05,.49,.06*sin(i),caps[(i+k)%4])
+  }
+ }
+ // Three miniature fruit in the recessed east return, ribbed in alternating enamel and shadow.
+ for(let i=0;i<3;i++){
+  const z=49.375+i*.356,c=['#c4589f','#ffbb15','#ff493f'][i],edge=['#732953','#cc6812','#ac1734'][i]
+  const row=[[.53,0],[.553,.083],[.631,.12],[.713,.1],[.797,.045],[.85,0]]
+  block(13.78,.514,z,.28,.045,.329,'#ed9260')
+  loft(row.map(([h,r])=>[[13.779,h,z],r,r,c]),16,0,[edge,c,c,c])
+  for(let j=0;j<8;j++){
+   const p=(h,r)=>[13.779+cos(j*PI/4)*r,h,z+sin(j*PI/4)*r]
+   for(let q=1;q<row.length-1;q++)rod(p(...row[q]),p(...row[q+1]),.006,edge,.004,3)
+  }
+  guide([13.785,.894,z])
+ }
+ // Cast enamel shield. The crest is modelled in relief, as is the bevel round the plate.
+ const plaque=local([13.857,.836,51.18],PI/2)
+ const rim=[[-.757,.307],[-.56,.403],[-.25,.468],[.25,.468],[.56,.403],[.757,.307],[.757,-.282],[.38,-.428],[0,-.559],[-.38,-.428],[-.757,-.282]]
+ for(let i=0;i<rim.length;i++){
+  const [a,b]=rim[i],[c,d]=rim[(i+1)%rim.length]
+  const point=(u,h)=>plaque(u*.951,h*.929,.044)
+  quad(plaque(a,b),plaque(c,d),point(c,d),point(a,b),'#ac572b',gold)
+  tri(plaque(0,0,.044),point(a,b),point(c,d),'#123639','#115049','#10433f')
+ }
+ for(const s of [-1,1])for(const t of [-1,1])gem(plaque(.678*s,.236*t,.057),.025,.025,.025,gold,5,sun)
+ for(const s of [-1,0,1]){
+  const p=t=>plaque(.144*s*sin(t/2)+.054*sin(t),-.353+(.19-.095*Math.abs(s))*sin(t/2)-.034*s*sin(t),.067)
+  line(Array.from({length:11},(_,i)=>p(i*tau/10)),.011,gold,4)
+ }
+ gem(plaque(0,-.399,.067),.025,.047,.023,gold,7,sun)
+ {
+  const cv=document.createElement('canvas');cv.width=512;cv.height=144
+  const a=cv.getContext('2d')
+  a.textBaseline='middle';a.textAlign='center'
+  for(const shadow of [true,false]){
+   a.fillStyle=shadow?'#361922':'#ffedba'
+   a.font='bold 56px serif'
+   ;[...'STILLGROVE'].forEach((ch,i)=>{
+    const f=i-4.5;a.save();a.translate(256+f*47,34+f*f*1.47+(shadow?5:0));a.rotate(f*.061)
+    a.fillText(ch,0,0,47);a.restore()
+   })
+   a.font='bold 47px serif';a.fillText('Drifting Terrace',256,shadow?116:112,455)
+  }
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  const m=new T.Mesh(new T.PlaneGeometry(1.346,.426),new T.MeshBasicMaterial({map:t,alphaTest:.36,side:T.DoubleSide}))
+  m.position.copy(V(13.911,FY+.932,51.18));m.rotation.y=PI/2;add('landscape2',m)
+ }
  put('stone',7.95,FY+.3,47.55,.5,.38,.34,STONE[2]);put('box',7.95,FY+.42,47.37,.6,.5,.06,STONE[0])
  sign('Drifting Terrace',7.95,FY+.46,47.33,.58,.3,'#e6d8bb',0,'#33503a')
- // The #122 tree: twin twisted trunks with a flared base, four reaching boughs and a broad layered canopy (3.4 m wide).
- {
-  const tx=11.2,tz=51.0,y0=FY+1.5
-  put('flute',tx,y0+.3,tz,.5,.6,.5,BARK);put('flute',tx+.2,y0+.2,tz-.15,.26,.4,.26,BARKD);put('flute',tx-.22,y0+.18,tz+.12,.22,.36,.22,BARKD)
-  tube([[tx,y0+.5,tz],[tx-.18,y0+1.1,tz-.12],[tx+.15,y0+1.7,tz+.05],[tx-.05,y0+2.3,tz]],.19,BARK,false,true)
-  tube([[tx+.12,y0+.5,tz-.05],[tx+.3,y0+1.0,tz+.1],[tx+.0,y0+1.6,tz-.1],[tx+.25,y0+2.2,tz-.05]],.13,BARKD,false,true)
-  const tips=[[-1.3,2.9,-.35],[1.4,3.0,-.2],[-.5,3.4,.45],[.9,3.3,.4]]
-  for(const [dx,dy,dz] of tips)tube([[tx,y0+2.1,tz],[tx+dx*.5,y0+dy-.5,tz+dz*.5],[tx+dx,y0+dy,tz+dz]],.07,BARK,false,true)
-  const blobs=[[0,3.9,0,1.5,.85],[-1.25,3.45,-.3,1.05,.62],[1.35,3.5,-.2,1.1,.62],[-.4,3.55,.6,1.0,.6],[.9,3.6,.55,.95,.58],[0,4.45,-.1,.9,.55],[-.9,4.2,.2,.8,.5],[.85,4.15,0,.85,.5]]
-  blobs.forEach(([dx,dy,dz,r,h],i)=>put('round',tx+dx,y0+dy,tz+dz,r,h,r*.9,LEAFG[i%4]))
-  // Amber seeds in parted husks echo the lanterns in High Orchard.
-  for(const [dx,dy,dz] of tips){
-   const x=tx+dx,y=y0+dy-.38,z=tz+dz
-   beam([x,y+.38,z],[x,y+.11,z],.016,BARKD)
-   put('stone',x,y,z,.105,.18,.105,AMBER,0,0,0,true)
-   for(const s of [-1,1])put('stone',x,y+.07,z+s*.1,.11,.2,.055,LEAFG[0],s*.45)
-  }
-  put('round',tx+1.0,y0+.1,tz-.4,.26,.16,.2,STONE[3]);put('round',tx-.9,y0+.08,tz-.3,.22,.14,.18,STONE[2])
-  glow(tx,FY+1.55,tz-.2,2.1)
+ // Faceted leaves are folded up the midrib. The underside picks up the violet light below the canopy.
+ function blade(p,a,l,rise,w,c,tip,arch=.12){
+  const f=local(p,a),k=rise*.52+arch
+  const r=f(l*.46,k+.15*w),t=f(l,rise),L=f(l*.48,k,-w),R=f(l*.48,k,w)
+  tri(p,L,r,green,c,tip);tri(p,r,R,ink,c,c);tri(L,r,t,c,tip,tip);tri(r,R,t,c,c,tip,.77)
+  const v=f(.44*l,k-.35*w)
+  tri(p,L,v,ink,c,green,.63);tri(p,v,R,ink,green,c,.83)
+  tri(L,v,t,c,ink,tip,.86);tri(v,R,t,green,c,tip,.62)
  }
-
- // =====================================================================================================================
- // 3. PLANT ROOM plant (#129) in a terracotta alcove at the east end of the terrace: arching strap leaves that curl back on
- //    themselves, each carrying small amber cups, one dripping; a thin brass arch frames it (the render's arch, with no sign).
- // =====================================================================================================================
- {
-  const px=12.35,pz=47.1
-  for(let i=0;i<4;i++)for(let m=0;m<3;m++)put('box',11.5+i*.6,FY+.015,46.45+m*.6,.57,.03,.57,['#c5714a','#b8663a','#cf7e57'][(i+m)%3])
-  put('round',px,FY+.28,pz,.52,.28,.52,CLAY);put('post',px,FY+.5,pz,.46,.04,.46,'#9a5530');put('post',px,FY+.5,pz,.4,.045,.4,'#3a281d')
-  const leaves=[ // azimuth, the curl in (outward u, height y) pairs
-   [0.55,[[.02,.5],[.1,1.0],[.3,1.5],[.62,1.82],[.92,1.7],[.98,1.35]]],
-   [2.6,[[.02,.5],[.12,.95],[.4,1.3],[.75,1.5],[.98,1.32],[.92,1.0]]],
-   [4.5,[[.0,.5],[.0,1.1],[.12,1.65],[.45,1.95],[.8,1.85],[.9,1.5]]]]
-  leaves.forEach(([phi,pp],li)=>{
-   const pts=pp.map(([u,y])=>[px+cos(phi)*u,FY+.5+y,pz+sin(phi)*u*.8])
-   pts.unshift([px,FY+.51,pz])
-   ribbon('landscape2',pts,.3,['#8aa83c','#6f9a2f','#9bb946'][li],[-sin(phi),0,cos(phi)])
-   for(const i of [3,4,5]){const p=pts[i];put('dome',p[0],p[1]+.03,p[2],.07,.05,.07,'#5e8a32');put('seed',p[0],p[1]+.07,p[2],.04,.04,.04,AMBER,0,0,0,true)}
-  })
-  beam([px+.98*cos(.55),FY+.5+1.35,pz+.98*sin(.55)*.8],[px+.98*cos(.55),FY+.5+1.05,pz+.98*sin(.55)*.8],.006,'#5a4a2a')
-  put('seed',px+.98*cos(.55),FY+.5+1.0,pz+.98*sin(.55)*.8,.04,.065,.04,AMBER,0,0,0,true)
-  // Face the brass frame toward the east approach, with both feet on the tile.
-  const arch=(u,h)=>[px-.46+.63*u,FY+h,pz-.06+.77*u]
-  const framePts=[[-.95,0],[-.95,1.8],[-.5,2.5],[0,2.7],[.5,2.5],[.95,1.8],[.95,0]]
-  tube(framePts.map(([u,h])=>arch(u,h)),.036,BRASS,false,true)
+ function curl(p,dir,w,h,breadth,beads=false){
+  const f=local(p,dir),pairs=[[0,0],[.25,.09],[.61,.14],[.86,.23],[1,.42],[.98,.66],[.84,.85],[.61,.99],[.36,.99],[.14,.86],[.024,.66],[-.028,.42],[0,0]]
+  const at=(i,j)=>f(w*pairs[i][0],h*pairs[i][1]+.014*cos(j*PI),breadth*(j/4-1)*(.47+.53*sin(i*PI/12))+.095*w*sin(i*tau/12))
+  for(let i=1;i<=12;i++)for(let j=0;j<8;j++){
+   const tint=k=>k<4?'#def751':k<8?'#59b872':'#149984'
+   quad(at(i-1,j),at(i-1,j+1),at(i,j+1),at(i,j),j===0?'#fff692':tint(i-1),j===0?'#dafa75':tint(i),j%2?.67:1)
+  }
+  if(beads)for(const [i,s] of [[1,.039],[2,.069],[3,.05]]){
+   const q=offset(at(i,4),0,s,0)
+   gem(q,s,s,s,'#ff9216',7,sun);chip(offset(q,s*.83,s*.4,-s*.2),s*.24,s*.26,s*.2,sun,0,0,true)
+  }
+ }
+ // Two ribbons of copper grow apart around a skylight before exchanging sides.
+ const tree=local([11.2,1.46,51],1.02)
+ const bark=['#963f35','#cd6140','#f8975c','#ad4933','#723043','#582239','#b95440','#ea8052','#763046','#522238','#bd5144','#e0764b']
+ for(const s of [-1,1]){
+  const trunk=[[0,.16,.1,.47],[.24,.12,.13,.385],[.57,.07,.13,.297],[.96,.296,.12,.244],[1.32,.384,.05,.221],[1.62,.266,-.08,.197],[1.98,-.018,-.18,.187],[2.26,-.23,-.19,.173],[2.74,-.5,-.16,.135],[3.32,-.59,-.26,.082],[3.6,-.77,-.33,0]]
+  loft(trunk.map(([h,u,d,r])=>[tree(s*u,h,d*s),r,r,ink]),12,.24*s,bark)
+  for(let i=0;i<3;i++){
+   const a=(i-1)*.81+(s===1?.4:PI+.4)
+   loft([[-.01,.76,.165],[.09,.64,.154],[.26,.41,.169],[.65,.106,.18]].map(([h,r,w])=>[tree(r*cos(a),h,r*.74*sin(a)),w,w,'#cb6641']),6,.2,['#733041','#e37748','#a0433b'])
+  }
+  const i=s>0?4:7,[h,u,d,r]=trunk[i]
+  const band=q=>[tree(s*(u-q*.51),h+q,s*d),r+.025,r+.025,gold]
+  loft([band(-.051),band(.018),[...band(.043).slice(0,3),sun]],12,.03)
+ }
+ // Each bough forks under a distinct overlapping fan. Gaps admit sky around the hanging seeds.
+ const leaves=[['#087d71','#b5ed61'],['#21648b','#58dec5'],['#25875b','#f3fb64'],['#423264','#9658af'],['#057c93','#73ee93']]
+ const fans=[[-1.61,2.84,.22,1.09],[1.38,3.12,-.38,1.02],[-.41,3.03,1.01,.99],[.44,3.55,-1.02,1.31],[.03,3.88,.06,1.46],[-1.11,3.62,-.51,1.1],[1.21,3.91,.39,1.18],[-.25,4.46,-.01,.89]]
+ fans.forEach(([u,h,d,r],i)=>{
+  const a=tree(u,h,d),b=tree(u*.61,h-.32,d*.78)
+  rod(tree(u*.11,2.03,0),b,.156,'#9f493f',.094,7);rod(b,a,.101,'#c06241',.05)
+  for(let j=0;j<9;j++){
+   const angle=j*tau/9+i*1.95
+   blade(offset(a,0,.072*(j%3),0),angle,r*(.89+.32*rnd(i*6+j)),r*(.12-.43*rnd(i*7+j)),.418*r,...leaves[(j+i*4)%5],r*.35)
+  }
+ })
+ curl(tree(-1.91,2.89,.38),1.02+PI,.94,.72,.28)
+ curl(tree(-1.23,2.75,.85),1.25+PI,.49,.47,.165)
+ curl(tree(1.68,3.17,-.31),1.11,.83,.61,.24)
+ function pendant(p,d,kind){
+  const f=local(p),q=f(0,-d)
+  line([p,f(.095,-.047),f(.072,-.143),f(0,-.19),q],.015,gold,4)
+  for(let i=0;i<3;i++)gem(f(0,-.22-(d-.22)*i/3),.032,.044,.032,i===1?jade:gold,4,sun)
+  const a=local(q)
+  if(kind===0){
+   // Little stepped islands of schist in a green saucer.
+   loft([[-.188,0,gold],[-.146,.135,green],[-.03,.301,jade],[0,.319,gold],[.011,.316,sun],[.034,.24,'#779d36'],[.095,.135,'#ccdf54'],[.096,0,'#addc44']].map(([y,r,c])=>[a(0,y),r,r,c]),10)
+   for(const s of [-1,1])line([a(0,.25),a(.275*s,.041),a(.298*s,.002)],.009,gold,3)
+   line([a(-.067,.056),a(-.104,.161),a(.027,.25),a(-.014,.352)],.023,'#84413b')
+   for(const [x,y] of [[-.017,.34],[.09,.235],[-.152,.213]])gem(a(x,y),.117,.071,.095,'#98c53a',6,'#ffef6a')
+  }else{
+   const b=kind===2?.29:.211
+   gem(a(0,-.237),.125,.214,.124,'#ffad39',7,sun)
+   gem(a(.008,-.255,.103),.088,.136,.078,rose,7,'#fff1ac')
+   for(const s of [-1,1]){
+    const arc=[[0,0],[.15,-.16],[b,-.279],[b*.88,-.411],[kind===2?b*1.15:.04,-.498]]
+    for(let j=1;j<arc.length;j++){
+     const pt=(i,u)=>a((arc[i][0]+.032*Math.abs(u))*s,arc[i][1],u*(i===0?.026:.136))
+     for(const u of [-1,1])quad(pt(j-1,u),pt(j-1,0),pt(j,0),pt(j,u),j===1?green:jade,j===4?'#cefc47':green,u<0?.7:1)
+     rod(pt(j-1,1),pt(j,1),.008,gold,.008,3)
+    }
+   }
+  }
+  for(const s of [-1,0,1]){
+   const y=kind?-.406:-.142
+   const v=a(s*.09,y-.155-.055*(s===0))
+   rod(a(s*.044,y),v,.006,gold,.003,3);gem(v,.022,.039,.022,gold,5,sun)
+  }
+ }
+ for(const [i,u,h,d,drop,kind] of [[0,-1.91,2.77,.34,.57,1],[0,-1.23,2.78,.68,1.09,2],[0,-1.64,2.6,-.45,1.21,0],[2,-.61,2.94,1.12,.66,0],[1,.96,2.93,-.13,1.37,0],[1,1.87,3.03,-.48,.69,1],[6,2.01,3.44,.14,.89,0]]){
+  const anchor=tree(u,h,d)
+  rod(tree(...fans[i]),anchor,.045,'#b36537',.024)
+  pendant(anchor,drop,kind)
+ }
+ glow(11.2,FY+1.55,50.8,2.1)
+ // Plant Room #129. A locking foot and painted mountain band on fired clay.
+ const pot=local([12.35,0,47.1],1.44)
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++)block(11.5+i*.6,.015,46.45+j*.6,.588,.03,.588,['#cb704d','#aa443a','#df8659'][(i+j)%3])
+ shade(pot(0,.032),.68,.55,'#793532')
+ loft([[.034,.38,'#873733'],[.054,.443,'#ca762c'],[.115,.443,gold],[.138,.416,green],[.28,.537,'#136963'],[.29,.541,'#af3540'],[.471,.517,'#e86240'],[.505,.536,'#ff9256'],[.551,.522,'#e65835'],[.56,.469,'#ff9661'],[.485,.452,'#712932'],[.505,0,'#522939']].map(([y,r,c])=>[pot(0,y),r,r,c]),20)
+ for(let i=0;i<20;i++){
+  const p=(j,e)=>pot(.545*cos(j*tau/20),.306+.07*(j%2)+e,.545*sin(j*tau/20))
+  quad(p(i,0),p(i+1,0),p(i+1,.038),p(i,.038),'#ffb163','#fff3cd')
+  const a=i*2.4,r=.12+.282*rnd(i)
+  chip(pot(cos(a)*r,.512,sin(a)*r),.073,.045,.068,sand[i%6],a)
+ }
+ for(const [u,h,d,phi,w,v,b,beads] of [[-.08,.974,.005,4.59,.5,.59,.168,true],[.033,1.41,-.052,1.34,.54,.765,.198,true],[.15,.89,.18,1.47,.492,.509,.16,false]]){
+  const p=pot(u,h,d)
+  line([pot(0,.495),pot(.014,.705),p],.043,'#c9822f',7)
+  loft([-.05,.025].map(q=>[offset(p,0,q,0),.068,.068,q>0?sun:gold]),9)
+  curl(p,phi,w,v,b,beads)
+ }
+ const drip=pot(.486,.862,.191)
+ rod(pot(.486,.963,.191),drip,.009,gold,.004,3)
+ gem(drip,.036,.064,.036,'#ff8511',7,sun)
+ // Hoop follows the existing two anchor points. It stays behind the leaves from the east.
+ const hoop=local([11.89,0,47.04],.885)
+ const arc=Array.from({length:17},(_,i)=>hoop(.95*cos(i*PI/16),1.72+.98*sin(i*PI/16)))
+ line([hoop(.95,.18),...arc,hoop(-.95,.18)],.032,'#ffbc40',7)
+ for(const i of [2,5,8,11,14])gem(arc[i],.06,.061,.056,'#df8233',6,sun)
+ for(const s of [-1,1])loft([[.03,.132,'#633233'],[.256,.086,'#a85328'],[.264,.099,gold],[.31,.099,sun],[.313,0,gold]].map(([h,r,c])=>[hoop(.95*s,h),r,r,c]),8)
+ glow(12.35,FY+.04,47.1,1.1)
+ // The first seed. Heads and hands are tilted towards the petal trail.
+ function eye(f,u,y,d,r,border='#fcfbd8',pupil=ink,du=0){
+  gem(f(u,y,d),r,r*1.08,r*.78,border,8,'#ffffff')
+  gem(f(u+du,y+.12*r,d+.54*r),r*.74,r*.9,r*.57,pupil,7,'#313568')
+  chip(f(u+du-.21*r,y+.55*r,d+1.05*r),.22*r,.25*r,.21*r,'#fffbea',0,0,true)
+ }
+ function bean(p,a,r,ears){
+  const f=local(p,a),at=(x,y,z=0)=>f(x*r,y*r,z*r)
+  shade(at(0,.002),r*1.12,r*.77)
+  gem(at(0,1.04),r,r*1.04,r*.91,'#ff9956',10,'#fff0a1')
   for(const s of [-1,1]){
-   put('flute',...arch(.95*s,.16),.12,.26,.12,'#874423')
-   put('post',...arch(.95*s,.29),.084,.045,.084,BRASS)
+   gem(at(.4*s,.19,.17),.213*r,.207*r,.29*r,'#9d442c',6,'#ed9443')
+   eye(f,.375*s*r,1.43*r,.754*r,.246*r)
+   line([at(s*.7,.8),at(s*1.14,1.03,.071),at(s*1.19,s>0?1.77:1.18,.182)],.094*r,'#ff9c59')
+   gem(at(s*1.19,s>0?1.77:1.18,.182),r*.156,r*.186,r*.142,'#ffd482',5,sun)
+   if(ears)blade(at(.18*s,1.87),a+(s===1?0:PI),r*.76,r*(.38+.16*s),r*.25,'#7fc82e','#fcff51',r*.27)
   }
-  glow(px,FY+.04,pz,1.1)
+  if(!ears)eye(f,0,1.5*r,.839*r,.217*r)
+  gem(at(0,.941,.943),.163*r,.226*r,.074*r,ink,7,'#3b1122')
  }
+ bean(pot(.363,.556,.283),1.25,.112,true)
+ // Tally Bloom, the petal piper. Bell cape, brass monocles, notched pipe and a bandolier of reeds.
+ {
+  const f=local([10.45,1.50,50.33],1.72)
+  shade(f(0,.004),.304,.156)
+  const pear='#c4d753',cape='#832457'
+  for(const [u,d] of [[-.143,.046],[.118,.094],[.009,-.12]]){
+   rod(f(u,.026,d),f(u,.217,d),.018,pear,.058);gem(f(u,.031,d),.03,.034,.039,ink,5)
+  }
+  loft([[.099,.087,'#97752a'],[.177,.194,'#e1b649'],[.308,.218,pear],[.502,.118,pear],[.537,.033,sun]].map(([y,r,c])=>[f(0,y),r,r*.88,c]),10)
+  rod(f(0,.453),f(-.043,.789),.053,pear,.034)
+  for(let i=0;i<12;i++){
+   const b=(j,k)=>f(cos(j*tau/12)*(k?.121:.277),k?.556:.347+sin(j*tau/12)*.072+.038*(j%2),k?.124*sin(j*tau/12):.24*sin(j*tau/12)-.091)
+   quad(b(i,0),b(i+1,0),b(i+1,1),b(i,1),i%2?'#510f43':cape,'#dc5782')
+  }
+  loft([[f(0,.488),.092,.092,cape],[f(0,.617),.125,.117,'#da5687'],[f(0,.618),.061,.06,ink]],9)
+  for(let j=0;j<12;j++){
+   const p=(i,v)=>f(.226*cos(i*tau/12),.284+.099*cos(i*tau/12)+v,.201*sin(i*tau/12))
+   quad(p(j,0),p(j+1,0),p(j+1,.075),p(j,.075),'#ffd7ab','#fff4de')
+   if(j>0&&j<6)rod(p(j,-.018),p(j,.065),.012,'#ac4a2e',.015)
+  }
+  gem(f(.014,.503,.139),.042,.046,.052,gold,6,sun)
+  const head=(u,h,d)=>f(u-.045,.8+h+.26*u+.21*d,d)
+  loft([[f(-.046,.733),.046,.052,pear],[f(-.047,.795),.217,.153,'#d5df63'],[f(-.047,.822),.193,.148,sun],[f(-.047,.845),0,0,sun]],12)
+  for(const s of [-1,1]){
+   const r=s<0?.085:.048
+   gem(head(.091*s,.067,.043),r*1.11,r*1.11,r*.98,'#ad5929',10,'#ffd87e')
+   gem(head(.091*s,.075,.064),r,r*.97,r*.965,'#594674',9,'#fff1b7')
+   gem(head(.09*s,.075+r*.42,.061+r*.84),.017,.019,.016,'#ffffff',5)
+   const hand=s<0?f(.147,.705,.248):f(.374,.63,.059)
+   line([f(s*.102,.428,.076),f(s*.227,.485,.164),hand],.033,pear,7)
+   gem(hand,.047,.05,.043,'#e8e67c',7,sun)
+  }
+  gem(head(.028,-.031,.144),.041,.017,.011,ink)
+  const pipe=t=>f(.145+t*.176,.7+.373*t,.25)
+  rod(pipe(-.17),pipe(1),.013,gold,.01)
+  for(let i=1;i<7;i++)gem(pipe(i/7),.014,.009,.014,'#71253c',4)
+  for(const [u,h,d] of [[.368,.693,.07],[.478,.779,.077],[.504,.902,.076],[.451,1.017,.124],[.339,1.151,.052],[.128,1.236,.013],[-.036,1.262,.11]]){
+   const p=f(u,h,d)
+   facet(offset(p,-.068,-.036,0),offset(p,0,.024,-.022),offset(p,.057,.046,.018),offset(p,-.012,-.026,.027),rose,'#ffc7eb')
+  }
+ }
+ // A resting traveller and the three-eyed seedling.
+ {
+  const f=local([12.34,1.501,50.665],.7),blue='#5472d8',vest='#ff9b15'
+  shade(f(0,.006),.31,.213)
+  gem(f(.156,.37,-.144),.213,.229,.151,'#814034',7,'#fe944d')
+  for(const y of [.3,.487])rod(f(.099,y,-.126),f(.361,y,-.126),.071,'#dc7840',.071,8)
+  gem(f(0,.251),.22,.237,.203,blue,9,'#a3b2fb')
+  gem(f(0,.353),.209,.184,.198,vest,9,'#ffdd3f')
+  gem(f(-.053,.577,.052),.198,.186,.183,blue,9,'#7bc8fb')
+  for(const s of [-1,1]){
+   eye(f,-.068+.077*s,.61,.202,.051,'#e7fcee',ink,-.011)
+   blade(f(-.057,.724,.025),s>0?1.02:3.92,.124,.159,.035,'#12c9dc','#d4ffff',.045)
+   const hand=f(s<0?-.356:.078,.212,.324)
+   line([f(.165*s,.397,.071),f(.199*s,.285,.171),hand],.056,blue)
+   gem(hand,.067,.05,.072,blue,6,'#8fbcff')
+   rod(f(.091*s,.109),f(.154*s,.083,.262),.078,blue,.069)
+   gem(f(.153*s,.079,.266),.074,.068,.091,'#23214b',6,'#404780')
+  }
+  gem(f(-.073,.523,.217),.047,.031,.025,ink)
+  gem(f(-.082,.507,.231),.022,.012,.017,rose)
+  bean([11.894,1.501,50.372],.86,.175,false)
+ }
+ // Folded ear sails and a little green-handled sample of the same hillside.
+ {
+  const f=local([10.42,1.003,49.151],1.65),lilac='#d98cde'
+  shade(f(0,.003),.264,.109)
+  gem(f(0,.146),.125,.171,.111,'#b15b85',7,'#ff918e')
+  rod(f(0,.23),f(-.04,.533),.037,lilac,.027)
+  gem(f(-.048,.588),.134,.104,.117,lilac,9,'#ffc3e9')
+  for(const s of [-1,1]){
+   eye(f,-.026+s*.06,.617,.094,.036,'#fff1cf','#1d2448',.007)
+   for(let j=0;j<3;j++)facet(f(.05*s-.031,.63),f(.185*s-.05,.681-j*.045,.052),f((.33-.055*j)*s-.05,.63-j*.085,-.046),f(.133*s-.05,.523,.042),'#81398a',j%2?'#ff689f':'#ffbcdd')
+   const foot=f(.395+.051*s,-.36,.24+s*.056)
+   line([f(0,.067,.049*s),f(.262,.166,.085*s+.068),foot],.045,lilac,6)
+   gem(foot,.094,.044,.054,'#652451',6,rose)
+   line([f(.084*s,.237),f(.117*s,.134,.119),f(.283,.293,.11*s+.095)],.027,lilac)
+  }
+  gem(f(-.029,.552,.11),.042,.012,.012,ink)
+  gem(f(.3,.324,.083),.122,.053,.095,green,7,gold)
+  line([f(.191,.346,.084),f(.235,.478,.084),f(.358,.471,.084),f(.408,.365,.084)],.015,jade)
+  gem(f(.318,.39,.129),.06,.041,.05,'#bdee34',5,sun)
+ }
+ // #141 remains a single study specimen. The open lip faces the guest at the end of the wall.
+ {
+  const f=local([13,1.469,51.05],.86)
+  loft([[0,0,.138],[-.084,.358,.099],[.042,.873,.082],[.124,1.152,.075],[0,1.48,.082]].map(([u,y,r])=>[f(u,y),r,r,ink]),7,.24,['#64303a','#d57038','#ac453c'])
+  gem(f(0,1.77),.397,.384,.397,'#ff6e16',12,'#ffb133')
+  const lip=(a,r,t)=>f(r*cos(a),1.77+r*sin(a),t)
+  for(let j=0;j<12;j++){
+   const a=j*PI/6,b=a+PI/6
+   tri(lip(a,.228,.388),lip(b,.228,.388),lip(a,0,.403),'#742524',ink,'#341020')
+   quad(lip(a,.222,.389),lip(b,.222,.389),lip(b,.197,.46),lip(a,.197,.46),'#80202e','#d24b16')
+   if(j%2===0){
+    const pts=[lip(a-PI/6,.212,.445),lip(a,.409,.393),lip(b,.212,.445),lip(a,.245,.249)]
+    pts.forEach((p,i)=>tri(p,pts[(i+1)%4],lip(a,.264,.528),i%2?'#ef3925':'#a5222b','#ff5a33','#ff9b3a'))
+   }
+  }
+  rod(f(0,1.986,.458),f(0,1.755,.458),.009,gold)
+  gem(f(0,1.718,.462),.065,.099,.064,'#ff9b11',8,sun)
+  gem(f(0,1.708,.502),.037,.058,.037,sun,6,'#ffffff')
+  blade(f(0,2.07),1.12,.396,.199,.118,green,'#aeda3c')
+  const post=local([13.466,2.204,50.733],1.06)
+  rod([13.466,1.457,50.733],post(0,0),.025,'#69343b')
+  block(13.466,2.204,50.733,.961,.222,.063,gold,1.06)
+  const [x,y,z]=post(0,0,.035)
+  sign('ROOT TO CANOPY',x,FY+y,z,.917,.187,green,1.06,'#ffe1a2')
+ }
+ // Alternate pleated violet plants, sulphur cushions, blue moss and the tall coral forks.
+ function tuft(x,y,z,r,k){
+  const p=[x,y,z]
+  shade(offset(p,0,.004,0),r*.93,r*.7,'#48263b')
+  if(k===2){
+   const f=local(p)
+   rod(p,f(0,r*1.67),.021,'#ff3858',.034)
+   for(const s of [-1,1]){
+    line([f(0,r*.69),f(r*s*.456,r*.86),f(r*s*.456,r*1.44)],.028,'#ff4961')
+    gem(f(r*s*.456,r*1.445),.034,.042,.034,'#ff8376',5,sun)
+   }
+  }else for(let i=0;i<(k===0?7:5);i++){
+   const a=i*2.4+k,r1=r*(.62+.38*rnd(i+37*x))
+   if(k===0)blade(p,a,r1*.8,r1*(.68+.131*i),r*.243,i%2?'#85266e':'#b94398',i%2?'#ff7fca':'#f88a9b',r*.121)
+   else chip(offset(p,r*.51*cos(a),r1*.38,r*.42*sin(a)),r1*.548,r1*.692,r1*.417,k===1?['#d8f136','#a5d615','#eeeb47'][i%3]:['#279dbc','#47dacc','#59c0e6'][i%3],a,.43)
+  }
+ }
+ for(const [x,z,y,r,k] of [
+  [13.445,48.632,.46,.203,0],[13.384,48.959,.46,.158,3],[13.214,49.102,.46,.167,2],
+  [13.483,49.768,.96,.216,1],[13.441,50.109,.96,.174,0],[13.226,49.781,.96,.27,2],
+  [12.983,50.598,1.46,.222,0],[13.463,50.99,1.46,.231,0],[13.325,51.473,1.46,.217,3],
+  [12.628,51.417,1.46,.211,1],[11.491,51.649,1.46,.151,2],[10.16,50.886,1.46,.187,0],
+  [9.951,50.416,1.46,.124,1],[8.303,50.49,1.46,.384,2],[8.14,50.996,1.46,.261,1],
+  [7.86,49.963,.96,.225,0],[8.36,49.682,.96,.268,1],[9.766,49.659,.96,.133,3],
+  [11.603,50.174,.96,.157,0],[11.255,50.161,.96,.14,3],[11.634,48.512,.46,.169,0],
+  [10.193,48.513,.46,.168,3],[9.655,48.56,.46,.149,2],[9.944,49.136,.46,.136,1]
+ ])tuft(x,y,z,r,k)
+ // Trail map and specimen window on the existing north face of the ridge screen.
+ for(let i=0;i<9;i++){
+  const x=6.84+i*.66,h=2.46+.56*sin(i*2.3)
+  const p=(u,y,d=0)=>[x+u,y,45.56+d]
+  for(const s of [-1,1]){
+   const b=s<0?0:.65
+   tri(p(.36,h,.15),p(b,0),p(.36,0,.077),'#973a60',ink,'#59204c')
+   tri(p(.36,h,.15),p(b,0),p(b,4.14),'#813057','#3f1e44','#451934')
+   tri(p(.36,h,.15),p(.36,4.14,.073),p(b,4.14),'#843667','#371b3c','#572049')
+  }
+  if(i%2===0)block(x+.328,.104,45.694,.495,.041,.058,'#5ffae8',0,true)
+ }
+ block(10.98,1.285,45.718,2.21,.776,.036,ink)
+ for(const y of [.9,1.68])block(10.98,y,45.807,2.235,.043,.21,gold)
+ for(let i=0;i<5;i++){
+  const p=[10.136+.419*i,.948,45.845]
+  gem(p,.164,.071,.124,gold)
+  rod(p,offset(p,0,.277,0),.013,jade)
+  gem(offset(p,0,.31,0),.073,.135,.074,[rose,jade,gold,'#ad51da','#ff7547'][i],7,sun)
+  for(const s of [-1,1])line([offset(p,s*.149,0,0),offset(p,s*.149,.39,0),offset(p,s*.089,.487,0),offset(p,0,.514,0)],.013,gold,4)
+ }
+ line([[11.97,2.09,45.75],[11.46,2.09,45.75],[10.594,2.416,45.75],[11.356,2.716,45.75],[10.681,3.086,45.75]],.018,gold)
+ for(let i=0;i<6;i++){
+  const x=10.681+.221*sin(i*PI/3)
+  gem([x,3.195+.164*cos(i*PI/3),45.751],.051,.068,.041,sun,5)
+ }
+ // A short receding rhythm of hanging lanterns on the underside of the deck.
+ for(let i=0;i<5;i++){
+  const x=11.62-i*1.41,z=46.818+i*.14
+  const p=[x,4.703,z]
+  rod([x,7.589,z],p,.021,'#bc652e')
+  const lower=[x,4.392,z-.887]
+  rod([x,7.589,z-.887],lower,.026,'#8e4e33')
+  for(let j=0;j<8;j++){
+   const v=q=>[x+.411*cos(q*PI/4),4.882,z-.887+.447*sin(q*PI/4)]
+   tri(lower,v(j),v(j+1),sun,j%2?'#268979':'#99d498',jade)
+  }
+  pendant(p,.493+.162*(i%2),i%3===1?0:1)
+ }
+ // One vertex-colour draw for all the small carved details, with no extra lights.
+ const carved=new T.BufferGeometry()
+ carved.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ carved.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ const grove=new T.Mesh(carved,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ grove.name='Drifting Terrace · copper grove'
+ add('landscape2',grove)
 
- // =====================================================================================================================
  // 4. SEED DUTY (#139): a nursery table in front of the lowest terrace. A shield-shaped green sign with a brass sprout roundel and
  //    a red "Seed duty" ribbon; a tray of seedling pots; and the seed sprite on the run (an original alien seed with leaf-tops).
  //    The armoured Pod Guard himself stands in the A4 north bay (art-garden.mjs); this piece carries the rest of the scene.
@@ -320,23 +709,6 @@ export default function build(){
   tube([[sx-.13,sy+.2,tz],[sx-.22,sy+.3,tz],[sx-.25,sy+.4,tz]],.012,'#a67840',false,true);tube([[sx+.13,sy+.2,tz],[sx+.22,sy+.28,tz],[sx+.26,sy+.38,tz]],.012,'#a67840',false,true)
   tube([[sx-.05,sy+.02,tz],[sx-.12,sy-.05,tz],[sx-.2,sy-.04,tz]],.012,'#a67840',false,true);tube([[sx+.05,sy+.02,tz],[sx+.04,sy-.07,tz],[sx+.1,sy-.09,tz]],.012,'#a67840',false,true)
   glow(tx,FY+.05,tz,1.2)
- }
-
- // =====================================================================================================================
- // 5. HELD #141 "Root to canopy": one placeholder sapling at the top bed's east end. An orange spherical mouth (a round pod with
- //    a dark open mouth ringed by petals) with a small lantern hanging inside. Marked HELD on a stake; not a decision.
- // =====================================================================================================================
- {
-  const hx=13.0,hz=51.05,y0=FY+1.5
-  tube([[hx,y0,hz],[hx-.1,y0+.5,hz],[hx+.08,y0+1.0,hz],[hx,y0+1.5,hz-.05]],.07,BARK,false,true)
-  const py=y0+1.75
-  put('seed',hx,py,hz-.05,.38,.38,.38,'#ff7a1a')
-  put('post',hx,py-.02,hz-.4,.2,.1,.2,'#2a130a',PI/2)                       // the open mouth, facing the plaza
-  for(let i=0;i<6;i++){const t=i/6*tau;put('tri',hx+cos(t)*.22,py-.02+sin(t)*.22,hz-.4,.17,.17,.05,'#e85d0c',0,0,t-PI/2)}
-  beam([hx,py+.1,hz-.3],[hx,py-.12,hz-.32],.006,'#5a4a2a');put('seed',hx,py-.18,hz-.33,.05,.06,.05,AMBER,0,0,0,true)
-  put('seed',hx-.4,py+.35,hz,.09,.09,.09,'#6aa84a');put('round',hx+.4,py+.3,hz,.18,.07,.12,LEAFG[2],0,0,.4)
-  beam([hx+.5,FY+1.5,hz-.4],[hx+.5,FY+2.15,hz-.4],.02,'#6a4a2a')
-  sign('Held . Root to canopy',hx+.5,FY+2.22,hz-.43,.8,.18,'#33503a',0,'#ffd9a0')
  }
 
  // =====================================================================================================================
