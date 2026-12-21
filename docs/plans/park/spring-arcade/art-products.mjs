@@ -19,6 +19,7 @@
 //  The vegetarian burger place (Sprout Riot, Melt House, Jelly Milk) belongs to the burger seat (art-burger.mjs), not this file.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import quantumCarton from './logos/quantum-carton.png?inline'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d'
 const Y1=ctx.D.levels['1']+.08
@@ -45,9 +46,30 @@ function frame(nx,nz,phi){
   const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw))
   o.position.copy(V(X,y,Z));o.rotation.y=angle+phi;ctx.groups.details1.add(o)
  }
- return {put,box,beam,sign,col,discX,ball,mesh,plate,P}
+ // A flat image face (transparent PNG, ?inline data URI, natural aspect) on a pack, facing the authored front like plate().
+ const face=(url,x,y,z,w,h)=>{
+  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture(url),transparent:true,alphaTest:.02}))
+  o.position.copy(V(X,y,Z));o.rotation.y=W+phi;ctx.groups.details1.add(o)
+ }
+ // a smooth tube through local points [x, y, z]
+ const tubeP=(pts,r,c,lit=false,smooth=true)=>ctx.tube(pts.map(([x,y,z])=>{const [X,Z]=P(x,z);return [X,y,Z]}),r,c,lit,smooth)
+ // an Archimedean spiral of local points around (cx, cy, cz): flat on a top face ('up') or standing on the front ('front')
+ const spiral=(cx,cy,cz,rMax,turns,plane,rMin=.006)=>Array.from({length:Math.ceil(turns*9)+1},(_,i,n)=>{
+  const t=i/Math.ceil(turns*9), th=t*turns*tau, r=rMin+(rMax-rMin)*t
+  return plane==='up'?[cx+cos(th)*r,cy,cz+sin(th)*r]:[cx,cy+sin(th)*r,cz+cos(th)*r]
+ })
+ return {put,box,beam,sign,col,discX,ball,mesh,plate,face,tubeP,spiral,P}
 }
 const W=-PI/2   // sign angle that faces the authored front (west)
+// Image faces load asynchronously, so ask the viewer for another frame when one arrives.
+const loader=new T.TextureLoader(), textures=new Map()
+function texture(url){
+ if(!textures.has(url)){
+  const t=loader.load(url,()=>globalThis.study?.draw?.())
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
+ }
+ return textures.get(url)
+}
 
 // ---- canvas plates: logos with a different colour per letter, cached like sign() does ---------------------------------
 const mats=new Map()
@@ -524,33 +546,109 @@ function solarchew(F,B){
  box(-.305,B+.41,-.9,.02,.06,1.5,SOL.indigo); sign('Solarchew',-.317,B+.41,-.9,1.4,.06,SOL.indigo,W,'#ffd23a')
 }
 
+// ---- Quantum Cookies carton (C2-r3): printed face with three cut-out windows over modelled cookies ----------------------------------
+// Windows as fractions of the art (centre x, centre y from the top, width, height) and the cookie behind each.
+const QWIN=[[.52,.164,.299,.287,'#1fb0a0','teal'],[.258,.53,.289,.261,'#c4175f','rasp'],[.783,.53,.275,.253,'#f39a2b','tang']]
+const QASPECT=384/347
+// F: frame; lzc: centre across the bay; yb: base height; Wc: face width (height follows the art); detail: modelled domes, spirals and stars,
+// else flat coloured discs (the small stock cartons).
+function carton(F,lzc,yb,Wc,detail){
+ const {box,put,face,tubeP,spiral}=F, Hc=Wc/QASPECT
+ put('tri',-.012,yb-.003,lzc,Wc*.975,Hc*.98,.05,'#b9a8e8',0,PI/2,0)                // the iridescent side edge, just showing round the face
+ put('tri',.0,yb,lzc,Wc*.93,Hc*.94,.06,'#1c2060',0,PI/2,0)                         // the navy body, front at x -.03 (the windows are .035 deep)
+ face(quantumCarton,-.0665,yb+Hc/2,lzc,Wc,Hc)
+ for(const [fx,fy,fw,fh,col,k] of QWIN){
+  const z=lzc+(.5-fx)*Wc, y=yb+(1-fy)*Hc, rz=fw*Wc/2*.97, ry=fh*Hc/2*.97
+  put('post',-.034,y,z,ry,.004,rz,'#14184a',0,0,PI/2)                              // the well floor
+  if(!detail){put('post',-.045,y,z,ry*.9,.004,rz*.9,col,0,0,PI/2,true);continue}
+  put('dome',-.034,y,z,ry*.93,.03,rz*.93,col,0,0,PI/2,true)                         // the cookie (self-lit, it sits in a deep well), apex toward the guest at x -.064
+  const r=Math.min(rz,ry)
+  tubeP(spiral(-.0625,y,z,r*.74,2.2,'front'),.0032,k==='teal'?'#8ff0df':k==='rasp'?'#ff7aa8':'#ffcf6a',true,true)
+  if(k==='rasp'){for(let i=0;i<10;i++){const a=i*2.4,rr=r*(.3+.1*(i%5));put('seed',-.063,y+Math.sin(a)*rr,z+Math.cos(a)*rr,.004,.012,.006,'#f0b93a',0,0,a)}}
+  else for(let i=0;i<5;i++){const a=i*1.3+(k==='tang'?.7:0),rr=r*(.5+.2*(i%2));const sy=y+Math.sin(a)*rr*(ry/rz),sz=z+Math.cos(a)*rr
+   box(-.0635,sy,sz,.003,.018,.005,'#fff06a',0,0,0,true);box(-.0635,sy,sz,.003,.005,.018,'#fff06a',0,0,0,true);box(-.0635,sy,sz,.003,.012,.004,'#fff06a',PI/4,0,0,true)}
+ }
+}
+
 // ---- Cookie, mint and pantry bay (faces the through lane): Quantum Cookies #44/#45/#102, Mintkind #25, Red Mill #50,
 // Rootkind #53/#54, Sapstone broth #55 -------------------------------------------------------------------------------
 function bay2(F,B){
- const {box,put,sign,col,discX,ball,beam}=F
+ const {box,put,sign,col,discX,ball,beam,face,tubeP,spiral}=F
  const L=3.6, D=.6
  box(0,B+.15,0,D,.3,L,PLUM)
  box(D/2-.03,B+.9,0,.06,1.8,L,'#3a2230')
  for(const s of [-1,1])box(0,B+.9,s*(L/2-.025),D,1.8,.05,PLUM)
  for(const y of [.45,.85,1.2])box(-.02,B+y,0,D-.1,.03,L-.1,'#c3ccd6')
  box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
- // Quantum Cookies: purple pouch with the creature and swirl, the cutout card with the creature peeking over it, unusual colours
+ // Quantum Cookies (Products #44-47, Image pass #45 A2 and C2-r3). Two pieces from Astra's masters:
+ //  - the display case from products-44-47-quantum-cookies-r1.png: one violet tray with two wells (teal star-sprinkled swirl cookie, crimson cookie with
+ //    gold grain) and the orange third cookie in the cutout, all on one plinth, with the translucent creature (chip pupils, startled mouth, coral fans,
+ //    pearl antennae) peeking over the cutout. Exactly three portions.
+ //  - the retail pack from c2-products-44-47-quantum-cookies-r3.png (Steven: "that quantum cookies is great"): ONE rounded-triangular navy carton with a
+ //    flat base and three genuinely clear orbital windows (turquoise top, raspberry lower left, tangerine lower right), the creature in the centre, the
+ //    sweeping gold "Quantum" and turquoise "COOKIES". It replaces the old pouch. The art (logos/quantum-carton.png, 384 x 347 px, 186 KB) is only the
+ //    PRINTED areas, squared up from the 3/4 view, with the three windows cut out of its alpha; the cookies seen through them are modelled behind
+ //    (spiral and star design), so nothing is printed twice. The older pouch art (r1/r2) is retired.
+ // Cookies outside the case are teal spiral cookies with embedded sugar stars (the C2 design); nothing has a chocolate-chip look.
  {
-  const z0=-1.3, SW=['#2bc4b4','#e0307f','#ff9a3a','#8d5cf0']
-  box(-.02,B+1.42+.25,z0-.18,.12,.5,.32,'#3a1a78')
-  box(-.085,B+1.42+.1,z0-.18,.012,.16,.24,'#2bc4b4'); box(-.088,B+1.42+.3,z0-.18,.012,.2,.24,'#e0307f'); box(-.09,B+1.42+.2,z0-.18,.012,.05,.2,'#ff9a3a')
-  ball(-.092,B+1.42+.26,z0-.18,.012,.07,.09,'#7ec7ff',false,'seed')
-  for(const s of [-1,1]){put('seed',-.098,B+1.42+.285,z0-.18+s*.032,.01,.026,.026,'#ffffff');put('seed',-.106,B+1.42+.285,z0-.18+s*.032,.006,.013,.013,'#4a2a18')}
-  sign('Quantum Cookies',-.087,B+1.42+.45,z0-.18,.26,.07,'#3a1a78',W,'#ffe7b0')
-  box(-.02,B+1.42+.3,z0+.28,.05,.6,.6,'#3a1a78')                                  // cutout card
-  discX(-.05,B+1.42+.3,z0+.28,.22,.02,SW[0]); discX(-.054,B+1.42+.3,z0+.28,.15,.02,SW[1]); discX(-.058,B+1.42+.3,z0+.28,.08,.02,SW[2])
-  for(const [dy,dz] of [[.12,-.04],[-.08,.12],[.03,.09],[-.12,-.08]])put('seed',-.062,B+1.42+.3+dy,z0+.28+dz,.014,.022,.022,'#3a2010')
-  ball(-.04,B+1.42+.66,z0+.28,.05,.07,.09,'#7ec7ff',false,'seed')                  // creature over the card edge
-  for(const s of [-1,1]){put('seed',-.09,B+1.42+.68,z0+.28+s*.035,.012,.025,.025,'#ffffff');put('seed',-.1,B+1.42+.68,z0+.28+s*.035,.006,.012,.012,'#4a2a18')}
-  for(const s of [-1,0,1]){beam([-.03,B+1.42+.72,z0+.28+s*.035],[-.03,B+1.42+.8,z0+.28+s*.07],.006,'#e8c8ff');ball(-.03,B+1.42+.81,z0+.28+s*.07,.014,.014,.014,'#ffd23a',true,'seed')}
-  // three-cookie pack (Studio #102): one tray, exactly three single-portion cookies in unusual colours
-  box(-.03,B+.85+.03,z0,.2,.03,.62,'#3a1a78')
-  SW.slice(0,3).forEach((c,i)=>{put('post',-.03,B+.85+.06,z0-.2+i*.2,.075,.03,.075,c);for(const [a,b2] of [[.02,.02],[-.025,.01],[.0,-.03]])put('seed',-.03+a,B+.85+.08,z0-.2+i*.2+b2,.01,.008,.01,'#3a2010')})
+  const YT=B+1.445, VIO='#5a28a8', DEEP='#3a1670', TEALC='#1fb0a0', CRIM='#c4175f', ORG='#f39a2b', CHIP='#5a2aa8'
+  carton(F,-.80,YT,.44,true)                                                    // the retail carton, lz -1.02..-.58
+  // plinth and tray: wells at lz -1.14 (teal) and -1.32 (crimson), cutout card at lz -1.60
+  box(-.015,YT+.02,-1.40,.21,.04,.70,DEEP)
+  box(-.015,YT+.055,-1.24,.21,.07,.37,VIO)
+  box(-.119,YT+.092,-1.24,.012,.012,.37,'#7a46cc')                               // lit front lip
+  for(const z of [-1.14,-1.32])box(-.015,YT+.092,z,.17,.006,.165,DEEP)             // well floors
+  box(-.015,YT+.1,-1.23,.17,.03,.012,VIO)                                         // divider
+  // teal swirl cookie with sugar stars
+  put('dome',-.015,YT+.09,-1.14,.075,.045,.075,TEALC)
+  tubeP(spiral(-.015,YT+.136,-1.14,.062,2.2,'up'),.006,'#8ff0df',false,true)
+  for(const [dx,dz] of [[-.04,.03],[.03,.05],[.04,-.03],[-.02,-.05],[.0,.0]]){
+   box(-.015+dx,YT+.128,-1.14+dz,.03,.004,.012,'#f6e35a',0,0,0,true); box(-.015+dx,YT+.128,-1.14+dz,.012,.004,.03,'#f6e35a',0,0,0,true)}
+  // crimson cookie with gold grain
+  put('dome',-.015,YT+.09,-1.32,.075,.045,.075,CRIM)
+  tubeP(spiral(-.015,YT+.136,-1.32,.062,2.2,'up'),.006,'#ff7aa8',false,true)
+  for(let i=0;i<9;i++){const a=i*2.4,r=.02+.014*(i%5);put('seed',-.015+cos(a)*r,YT+.128,-1.32+sin(a)*r,.011,.005,.0055,'#f0b93a',0,a,0)}
+  // cutout card, attached to the plinth, with the orange third cookie standing in the hole
+  box(.01,YT+.2,-1.60,.03,.32,.30,'#3d1a7a')
+  box(.0,YT+.065,-1.60,.05,.05,.30,DEEP)
+  box(-.0065,YT+.07,-1.60,.004,.016,.24,'#ff8a2a'); box(-.0065,YT+.1,-1.64,.004,.012,.2,'#1fb5c0')
+  discX(-.002,YT+.2,-1.60,.112,.02,CHIP)                                       // collar of the hole
+  discX(-.012,YT+.2,-1.60,.088,.03,ORG)
+  tubeP(spiral(-.0275,YT+.2,-1.60,.07,2.1,'front'),.006,'#ffcf6a',false,true)
+  for(const [dy,dz] of [[.05,.035],[-.04,.05],[.0,-.04],[-.055,-.025],[.06,-.03]])put('spire',-.036,YT+.2+dy,-1.60+dz,.013,.026,.013,CHIP,0,0,PI/2)
+  // the translucent creature over the cutout: lilac body, big cream eyes with dark chip pupils, startled mouth, coral fans, pearl antennae
+  {
+   const cy=YT+.345, cz=-1.60
+   put('round',.005,cy,cz,.05,.075,.10,'#8f84ff'); put('round',-.005,cy+.035,cz,.045,.04,.08,'#b9a3ff')
+   for(const s of [-1,1]){
+    put('seed',-.045,cy+.01,cz+s*.04,.017,.034,.034,'#fff3e0')
+    put('seed',-.058,cy+.005,cz+s*.04,.008,.019,.019,'#3a1a14'); put('seed',-.066,cy+.014,cz+s*.034,.003,.006,.006,'#ffffff',0,0,0,true)
+    for(let k=-1;k<=1;k++)put('tri',-.01,cy+.0+k*.012,cz+s*(.11+Math.abs(k)*.0),.045,.11,.012,['#ff7a8a','#ff9d5c','#ff5fa8'][k+1],0,PI/2,s*(1.1+k*.35))
+    beam([-.01,cy+.03,cz+s*.15],[-.025,cy+.075,cz+s*.19],.003,'#ffc0ff'); put('seed',-.025,cy+.078,cz+s*.19,.011,.011,.011,'#fbeaff',0,0,0,true)
+    box(-.05,cy-.065,cz+s*.035,.014,.07,.016,'#9b87ff')                         // hands over the rim of the cutout
+   }
+   put('seed',-.05,cy-.03,cz,.009,.017,.012,'#d94f9a')                          // the little startled mouth
+   for(let k=-1;k<=1;k++){beam([0,cy+.07,cz+k*.012],[-.01,cy+.14,cz+k*.03],.003,'#ffc0ff');put('seed',-.01,cy+.145,cz+k*.03,.012,.012,.012,'#fbeaff',0,0,0,true)}
+  }
+  // lower shelf: stock cartons and a sampler plate of teal star cookies
+  for(let i=0;i<3;i++)carton(F,-1.68+i*.17,B+.865,.15,false)
+  // loose cookies outside the case follow the master's case cookies: bright teal spiral with embedded yellow sugar stars (the C2 spiral-cookie design),
+  // three whole and one broken in two with crumbs, on a cream sampler plate. No dark chips anywhere.
+  put('post',-.04,B+.865+.01,-.93,.15,.02,.15,'#fff2cd')
+  const cookie=(x,z,r,rot)=>{
+   const y=B+.865+.02
+   put('dome',x,y,z,r,r*.55,r,TEALC)
+   tubeP(spiral(x,y+r*.55,z,r*.78,2.1,'up'),.0045,'#8ff0df',false,true)
+   for(let k=0;k<4;k++){const a=rot+k*1.6,rr=r*(.35+.18*(k%2));const sx=x+cos(a)*rr,sz=z+sin(a)*rr
+    box(sx,y+r*.5,sz,.02,.004,.007,'#f6e35a',0,a,0,true);box(sx,y+r*.5,sz,.007,.004,.02,'#f6e35a',0,a,0,true)}
+  }
+  cookie(-.07,-.99,.05,0); cookie(-.1,-.88,.05,1.1); cookie(.0,-.84,.05,2.3)
+  for(const s of [-1,1]){                                                               // the broken one: two crescents and a few crumbs
+   put('dome',-.01,B+.865+.02,-.985+s*.03,.05,.03,.026,TEALC,0,0,s*.0)
+   box(-.01,B+.865+.045,-.985+s*.03,.03,.004,.012,'#f6e35a',0,s*.5,0,true)
+  }
+  for(const [dx,dz] of [[.03,-.985],[.06,-.96],[.05,-1.03]])put('seed',dx,B+.865+.025,dz,.007,.005,.007,TEALC)
+  sign('Quantum Cookies',-.29,B+.8,-1.28,.9,.06,'#3a1a78',W,'#ffe7b0')
  }
  // Mintkind (#25): sliding metal tins on a glass display platform, a leaf mint showing in the open slot
  box(-.02,B+.85+.02,-.12,.36,.02,1.0,'#a9f0e0',0,0,0,true)
@@ -710,8 +808,8 @@ export default function build(){
 
  // ---- "Grown right here": a small grow-tower wall at the west end of the shopping aisle (burger2 seat, issue 4) ----------------------
  // The aisle dead-ends at the east face of the MEP0 riser (x -26.6, z 13..16), which was a bare navy wall. A shallow wall of three grow
- // towers (x -26.6..-26.1) answers "where do meals come from?" with a zero-suffering cue, echoing the burger place's Source Garden on
- // the roof of the Plant kitchen. It keeps Pantry Row's plum, teal and ivory, with natural leaf greens and orange bulbs: no lime or hot pink.
+ // towers (x -26.6..-26.1) answers "where do meals come from?", echoing the burger place's Source Garden on
+ // the kitchen roof. It keeps Pantry Row's plum, teal and ivory, with natural leaf greens and orange bulbs: no lime or hot pink.
  // The aisle stays 1.6 m wide (z 13.2..14.8); it is only 0.5 m shorter at the west end.
  {
   const X=-26.6, z0=13.3, z1=14.7, zc=14.0
@@ -736,8 +834,6 @@ export default function build(){
   for(let q=0;q<9;q++)put('stone',X+.4+((q*.37)%.2),Y1+.68,z0+.05+q*.16,.09,.09,.09,['#4fae5a','#86cf63','#2f8f6a'][q%3])   // trough greens
   box(X+.3,Y1+3.62,zc,.06,.36,1.5,'#7a3a6a')
   sign('Grown right here',X+.335,Y1+3.62,zc,1.42,.32,'#7a3a6a',PI/2,'#ffe7b0')
-  box(X+.3,Y1+3.3,zc,.06,.2,.95,TEAL)
-  sign('Plants only',X+.335,Y1+3.3,zc,.9,.16,'#36ae97',PI/2,'#fff1c4')
   box(X+.3,Y1+3.84,zc,.07,.03,1.5,TEAL,0,0,0,true)                                      // lit top edge for night
  }
 }
