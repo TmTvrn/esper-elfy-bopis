@@ -7,10 +7,25 @@
 // Details: coordination/art-room/applied/sound2.md (and sound.md for the first pass).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import echoDrum from './logos/echopulse-drum.png?inline'
+import staticBloom from './logos/staticbloom-logo.png?inline'
+import glowWord from './logos/glowclip-wordmark.png?inline'
+import glowDuo from './logos/glowclip-powerduo.png?inline'
 const PI=Math.PI
 const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
 const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
 const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+// imgB45 runtime art (downscaled copies in ./logos/, inlined as data URIs): decoding is asynchronous, so ask the viewer for one more frame on arrival.
+const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
+function imgTex(url){
+ if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+ return imgTexs.get(url)
+}
+function imgMat(url,side=T.FrontSide){
+ const k=url+side
+ if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:true,alphaTest:.02,side}))
+ return imgMats.get(k)
+}
 export default function build(){
  const {put,sign,group,tube,beam}=ctx
  // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 = east, anticlockwise to north).
@@ -378,10 +393,11 @@ export default function build(){
 
  // =====================================================================================================
  // ECHO PULSE (Products #281, active again; #282 retired) and EFFECTS DIAL (Products #283) -- music2 seat.
- // Echo Pulse: an alien drum for the bohemian music corner of the north run L2/W. The rawhide skin, surf wave, kraft tag and typed lettering are gone.
- // A pearl membrane takes a multicoloured psychedelic wave that wraps the whole head. Shown in its TAP state: rings of light lift off the head (static).
+ // Echo Pulse: an alien drum for the bohemian music corner of the north run L2/W. The rawhide skin, surf wave and kraft tag are gone.
+ // imgB45 (Local Astra's B4 master): the head now carries the master's carved copper rim with its ECHO PULSE lettering and rope lashings, flowing glass
+ // ribbons with waveform pulses and three touch centres. Shown in its TAP state: rings of light lift off the teal touch centre (static).
  //   Station at (-10.9, 77.3), facing south, mirrored from the Taffy pod. Plinth 1.8 x 1.0 m (x -11.8..-10.0, z 76.8..77.8), top y 6.37.
- //   Head 0.92 m across (about 2.3x), tilted back 29 degrees to face a cart. 1.25 m to the run L2/W (z 79.05); open on the other three sides.
+ //   Head 0.94 m across (about 2.3x), tilted back 29 degrees to face a cart. 1.25 m to the run L2/W (z 79.05); open on the other three sides.
  // Effects dial: #283's slim device (knurled dial, bars, power ring, cable, hanging blister card) kept whole in its own small display beside Echo Mix.
  //   The Fix & Flow wordmark and scene are gone; the card carries the Echo Mix spiral badge and "Effects Dial". Plinth (-8.2, 70.0), 0.53 m east of Echo Mix, 0.55 m from the east wall.
  // =====================================================================================================
@@ -403,67 +419,56 @@ export default function build(){
   const m=new T.Mesh(new T.TorusGeometry(rad,tube,6,72),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}))
   m.position.copy(V(...pl.P(a,b,c)));m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
  }
- // The psychedelic wave head: wobbling concentric bands in a hot-to-cool cycle, outlined in cream, with three curling crest arms. No lettering.
- const waveHead=(a,cw,ch)=>{
-  const cx=cw/2,cy=ch/2,R=cw/2
-  a.clearRect(0,0,cw,ch);a.save();a.beginPath();a.arc(cx,cy,R-1,0,tau);a.clip()
-  const N=17
-  for(let i=0;i<N;i++){
-   const r0=R*(1.04-i/N)
-   a.beginPath()
-   for(let t=0;t<=tau+.05;t+=.035){
-    const r=r0*(1+.09*Math.sin(4*t+i*.7)+.035*Math.sin(7*t-i*.9))
-    t?a.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t)):a.moveTo(cx+r,cy)
-   }
-   a.closePath();a.fillStyle=PAL8[(i*3+i%2)%8];a.fill();a.lineWidth=3;a.strokeStyle='rgba(255,246,225,.85)';a.stroke()
-  }
-  for(let k=0;k<3;k++){
-   a.beginPath()
-   for(let s=0;s<=1;s+=.01){
-    const th=k*tau/3+3.4*s+.22*Math.sin(15*s),r=R*(.12+.82*s)
-    s?a.lineTo(cx+r*Math.cos(th),cy+r*Math.sin(th)):a.moveTo(cx+r*Math.cos(th),cy+r*Math.sin(th))
-   }
-   a.lineCap='round';a.strokeStyle=['#fff3d6','#2a1a5e','#fff3d6'][k];a.lineWidth=R*.07;a.stroke()
-   a.strokeStyle=PAL8[(k*3+2)%8];a.lineWidth=R*.035;a.stroke()
-  }
-  a.beginPath();a.arc(cx,cy,R*.09,0,tau);a.fillStyle='#fff8e8';a.fill();a.lineWidth=4;a.strokeStyle='#2a1a5e';a.stroke()
-  a.restore();a.lineWidth=5;a.strokeStyle='#2a1a5e';a.beginPath();a.arc(cx,cy,R-3,0,tau);a.stroke()
+ // An image plane on a frame plane pl (same placement as tplate): the runtime copy of an approved master, natural aspect, no stretching.
+ function iplate(f,pl,tilt,a,b,c,w,h,url){
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),imgMat(url,T.DoubleSide));m.position.copy(V(...pl.P(a,b,c)))
+  m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
  }
+ // ECHO PULSE as redrawn from Local Astra's B4 master (imgB45): a carved copper-wood rim with the ECHO PULSE lettering and cream rope lashings,
+ // and a skin of flowing glass ribbons with waveform pulses and THREE touch centres (teal upper right, orange left, magenta lower right), each a
+ // pearl bead in concentric rings. The head is the master's own drum art (384 px disc, logos/echopulse-drum.png); the rim, bead relief, lashing knots,
+ // body and legs are modelled round it. The tap state is the same static rings of light, now rising from the teal touch centre.
  {
   const f=frame(-10.9,Y1,77.3,-PI/2)
-  const TILT=-.5,R=.46,BODY='#47328c'
+  const TILT=-.5,R=.47,WOOD='#5a3016',COPPER='#b8702a',ROPE='#ead7a6'
+  // touch centres in head-plane metres (a right, b up), measured on the master as fractions of the rim radius
+  const TOUCH=[[.38*R,.45*R,'#aef8ff',AQUA],[-.59*R,.04*R,'#ffd2a0',TAN],[.21*R,-.46*R,'#ffb6ff',PINK]]
   // plinth: oatmeal, pale in grayscale, with a rainbow dash trim and a plain name plate
   f.part('box',0,.18,0,1.8,.36,1.0,'#e8d6b8')
   f.part('box',0,.05,0,1.86,.1,1.06,'#b79a74')
   f.part('box',0,.365,0,1.82,.03,1.02,'#f7ecd6')
   for(let i=0;i<9;i++)f.part('box',-.8+i*.2,.27,.501,.15,.035,.006,PAL8[i%8],0,0,true)
   sign('Echo Pulse',...f.at(0,.13,.502),1.0,.15,'#e8d6b8',f.ry,'#3a2858')
-  // the hero drum: root legs, indigo body, amber hoop, petal lugs, pearl skin with the wave
+  // the hero drum: root legs, wood body, copper hoop, rope lashings, and the master's head art
   const h=f.plane(0,1.0,-.1,TILT)
   const lg=(u,v0)=>beam(f.at(u*1.25,.39,v0),h.P(u,-.34,-.1),.03,'#6b3b4f')
   lg(-.34,.12);lg(.34,.12)
   beam(f.at(0,.39,-.4),h.P(0,.05,-.16),.03,'#6b3b4f')
-  h.p('post',0,0,-.08,R,.16,R,BODY,0,false,PI/2)
-  h.p('post',0,0,-.015,R*1.05,.035,R*1.05,'#ffb35a',0,false,PI/2)
-  h.p('post',0,0,.006,R*.985,.012,R*.985,'#fdf3dc',0,false,PI/2)
-  for(let k=0;k<16;k++){
-   const an=k*tau/16+.1,c=[CORAL,YEL,AQUA,VIO][k%4]
-   h.p('stone',R*1.1*cos(an),R*1.1*sin(an),-.06,.05,.045,.05,c)
+  h.p('post',0,0,-.08,R*.97,.16,R*.97,WOOD,0,false,PI/2)
+  h.p('post',0,0,-.012,R*1.0,.04,R*1.0,COPPER,0,false,PI/2)
+  for(let k=0;k<14;k++){
+   const an=k*tau/14+.2
+   h.p('stone',R*1.0*cos(an),R*1.0*sin(an),-.01,.022,.034,.02,ROPE,an)
   }
-  tplate(f,h,TILT,0,0,.014,R*1.97,R*1.97,'ep-head',waveHead)
-  // TAP state: a bright contact flare and two ripples on the skin, then five rings of light lifting off and widening, fading as they rise
-  h.p('seed',0,0,.03,.06,.06,.03,'#ffffff',0,true)
-  lightRing(f,h,TILT,0,0,.022,.12,.011,'#ffffff',.95)
-  lightRing(f,h,TILT,0,0,.022,.24,.009,'#fff6d6',.8)
-  const RING=[[.07,.36,.024,AQUA,.95],[.2,.46,.02,'#7dffb0',.8],[.35,.57,.017,YEL,.62],[.53,.69,.014,PINK,.45],[.74,.82,.011,VIO,.3]]
-  for(const [c,r,t,col,op] of RING)lightRing(f,h,TILT,0,0,c,r,t,col,op)
+  iplate(f,h,TILT,0,0,.012,R*2,R*2,echoDrum)
+  // three pearl beads, one in each touch centre, with a faint halo so the centres read at night and in grayscale
+  for(const [a,b,pearl,col] of TOUCH){
+   h.p('seed',a,b,.03,.034,.034,.026,pearl,0,true)
+   lightRing(f,h,TILT,a,b,.016,.1,.005,col,.7)
+  }
+  // TAP state: a bright contact flare and two ripples on the teal touch centre, then five rings of light lifting off and widening, fading as they rise
+  const [ta,tb]=TOUCH[0]
+  h.p('seed',ta,tb,.05,.035,.035,.02,'#ffffff',0,true)
+  lightRing(f,h,TILT,ta,tb,.022,.09,.008,'#ffffff',.95)
+  lightRing(f,h,TILT,ta,tb,.022,.18,.007,'#fff6d6',.8)
+  const RING=[[.07,.27,.018,AQUA,.95],[.2,.35,.015,'#7dffb0',.8],[.35,.43,.013,YEL,.62],[.53,.52,.011,PINK,.45],[.74,.61,.009,VIO,.3]]
+  for(const [c,r,t,col,op] of RING)lightRing(f,h,TILT,ta,tb,c,r,t,col,op)
   // two idle stock-size drums on the plinth: no rings, so the tap reads as the event
   for(const u of [-.68,.68]){
    const m=f.plane(u,.38,.14,TILT),r=.16
-   m.p('post',0,.17,-.05,r,.06,r,BODY,0,false,PI/2)
-   m.p('post',0,.17,-.012,r*1.06,.02,r*1.06,'#ffb35a',0,false,PI/2)
-   m.p('post',0,.17,.004,r*.985,.008,r*.985,'#fdf3dc',0,false,PI/2)
-   tplate(f,m,TILT,0,.17,.01,r*1.97,r*1.97,'ep-head',waveHead)
+   m.p('post',0,.17,-.05,r,.06,r,WOOD,0,false,PI/2)
+   m.p('post',0,.17,-.012,r*1.03,.02,r*1.03,COPPER,0,false,PI/2)
+   iplate(f,m,TILT,0,.17,.01,r*2,r*2,echoDrum)
    m.p('stone',0,.0,-.07,.2,.06,.1,'#6b3b4f')
   }
   // floor ripples: the tap travels into the room
@@ -604,31 +609,14 @@ export default function build(){
   // logo plate on a two-post chrome mast, readable from the south and from the north
   const LZ=CZ+.6
   for(const s of [-1,1])beam([CX+s*.62,FL+TOP,LZ-.02],[CX+s*.62,FL+1.8,LZ-.02],.022,CHR2)
-  const logo=(a,cw,ch)=>{
-   const r=ch*.12
-   a.fillStyle='#0b0f3a';a.beginPath();a.roundRect(0,0,cw,ch,r);a.fill()
-   a.lineWidth=ch*.025;a.strokeStyle='#ff3a7a';a.beginPath();a.roundRect(ch*.03,ch*.03,cw-ch*.06,ch-ch*.06,r*.8);a.stroke()
-   // comet swoosh and red ball
-   a.lineCap='round';a.strokeStyle=LIM;a.lineWidth=ch*.035
-   for(let k=0;k<3;k++){a.beginPath();a.moveTo(cw*(.5+k*.02),ch*(.2+k*.035));a.quadraticCurveTo(cw*.7,ch*(.1+k*.03),cw*.86,ch*(.12+k*.02));a.stroke()}
-   const g0=a.createRadialGradient(cw*.88,ch*.13,0,cw*.88,ch*.13,ch*.075);g0.addColorStop(0,'#ffb08a');g0.addColorStop(1,'#ff3a2a')
-   a.fillStyle=g0;a.beginPath();a.arc(cw*.88,ch*.14,ch*.07,0,tau);a.fill()
-   // STATIC: chrome italic with a red hairline through it
-   a.save();a.transform(1,0,-.22,1,ch*.1,0)
-   a.font=`900 italic ${Math.round(ch*.34)}px sans-serif`;a.textAlign='center';a.textBaseline='middle'
-   const gc=a.createLinearGradient(0,ch*.28,0,ch*.5);gc.addColorStop(0,'#ffffff');gc.addColorStop(.5,'#aab2bc');gc.addColorStop(1,'#eef2f6')
-   a.fillStyle='#2a3050';a.fillText('STATIC',cw/2+4,ch*.4+5,cw*.86)
-   a.fillStyle=gc;a.fillText('STATIC',cw/2,ch*.4,cw*.86)
-   a.fillStyle='#ff3a2a';a.fillRect(cw*.1,ch*.405,cw*.8,ch*.014)
-   // Bloom: fat lime italic
-   a.font=`900 italic ${Math.round(ch*.46)}px sans-serif`
-   a.fillStyle='#4f6a00';a.fillText('Bloom',cw/2+4,ch*.73+5,cw*.84)
-   a.fillStyle=LIM;a.fillText('Bloom',cw/2,ch*.73,cw*.84)
-   a.restore()
+  // imgB45 (N1, Products #358 master): the approved STATIC / Bloom emblem, centred on the 17:11 plate with even navy margins (27 px each side, 39 px top and bottom
+  // of the 512 px copy), the same art on both faces so it reads from the south and the north. Backing is the master's own navy.
+  const sbPlane=ang=>{
+   const m=new T.Mesh(new T.PlaneGeometry(1.7,1.1),imgMat(staticBloom,T.FrontSide))
+   m.position.copy(V(CX,FL+2.3,ang?LZ+.015:LZ));m.rotation.y=ang;G1.add(m)
   }
-  plate(CX,FL+2.3,LZ,1.7,1.1,0,'sb-logo',logo)
-  plate(CX,FL+2.3,LZ+.015,1.7,1.1,PI,'sb-logo',logo)
-  put('box',CX,FL+2.3,LZ+.007,1.72,1.12,.012,'#0b0f3a')
+  sbPlane(0);sbPlane(PI)
+  put('box',CX,FL+2.3,LZ+.007,1.72,1.12,.012,'#0d103a')
  }
  {
   // CHARGEPOINT POWER DUO: the Chargepoint pack kept whole, front and back face, on its blister card. Faces west into the room.
@@ -645,13 +633,14 @@ export default function build(){
    a.fillStyle='#14372e';a.fillRect(0,0,cw,ch)
    a.fillStyle='#2fe02a';a.beginPath();a.moveTo(0,ch*.62);a.lineTo(0,ch*.8);a.lineTo(cw,ch*.4);a.lineTo(cw,ch*.22);a.closePath();a.fill()
    a.fillStyle='#0a1c17';a.beginPath();a.roundRect(cw*.4,ch*.02,cw*.2,ch*.028,6);a.fill()
-   a.font=`900 italic ${Math.round(ch*.075)}px sans-serif`;a.textBaseline='middle';a.textAlign='left'
-   a.fillStyle='#ffffff';a.fillText('Glow',cw*.12,ch*.12,cw*.5)   // renamed from a real company's name; placeholder
-   a.fillStyle=GREEN;a.fillText('Clip',cw*.12+a.measureText('Glow').width,ch*.12,cw*.4)
-   a.font=`900 ${Math.round(ch*.062)}px sans-serif`;a.textAlign='center';a.fillStyle='#ffffff';a.fillText('POWER DUO',cw/2,ch*.935,cw*.8)
+   // the GlowClip wordmark and POWER DUO are the N2 master's art (imgB45), laid over the card below
    a.fillStyle='#1f7a1c'
    for(let i=0;i<16;i++)a.fillRect(cw*(.08+i*.056),ch*.975,3,ch*.02)
   })
+  // imgB45 (N2, Products #351 master): only the GlowClip wordmark (clip emblem and lettering) and the POWER DUO line, natural aspect, transparent. The devices
+  // stay modelled below; the master's blister, devices and card are not printed again.
+  iplate(f,pl,TL,0,1.144,.0232,.72,.72*86/351,glowWord)
+  iplate(f,pl,TL,0,.0845,.0232,.6,.6*41/237,glowDuo)
   // clear blister round both devices
   const GL='#cfeee8'
   for(const [a,b,w,hh] of [[0,.2,.92,.02],[0,1.03,.92,.02],[-.46,.615,.02,.85],[.46,.615,.02,.85],[0,.615,.02,.85]])pl.p('box',a,b,.04,w,hh,.03,GL)
