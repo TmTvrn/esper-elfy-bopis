@@ -2,7 +2,7 @@
 
 [Priority task #45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) · [Shared team TODO](../README.md#shared-team-todo)
 
-**Checkpoint through Products & Brands 330.** The next image is 331. Each batch restarts numbering. Use the links below to match a decision to the exact image. The review covers 546 positions with some repeat comparisons. Silence and unclear recordings leave the choice open.
+**Checkpoint through Products & Brands 370.** The next image is 371. Each batch restarts numbering. Use the links below to match a decision to the exact image. The review covers 586 positions with some repeat comparisons. Silence and unclear recordings leave the choice open.
 
 [Image production workflow](Image-workflow.md) · Use up to four or five reference images when useful. No minimum applies.
 
@@ -23,6 +23,7 @@
 | Dock and garden | Develop #113 as a hover cart for the dock. Group Ravine Club and Packier near Mudberry. Place #111 and #146 in jewelry. | [107–147](Products-107-147.md) |
 | Seating and goo displays | Use the slender tree from #152 in a seating nook. Place Asphalt Jelly #155 in the goo area. | [148–157](Products-148-157.md) |
 | Retail graphics | Prioritize Chrome Fang #213 for kids’ vehicles and Charmstorm #211 for promotional signage. | [210–280](Products-210-280.md) |
+| Product displays | Lead with Static Bloom #358 in music or electronics. Group cloak #368 and wands in jewelry. Explore pillow forts #331–332 beside soft wedges. | [331–370](Products-331-370.md) |
 | Garden path | Explore a lava-rock path with glowing mist near Ravine Club and Mudberry, leading toward a possible volcano. Display the Lava Cube #329 here. | [317–330](Products-317-330.md) |
 | Toys and baby goods | Display a working Cloud Stack #306 beside boxed stock. Group Baby Muscles #296 and Nibbin #312 near plush. Place Oddbean #315 beside the boxed-C building toys. | [281–312](Products-281-312.md), [313–316](Products-313-316.md) |
 | Characters and graphics | Preserve selected character elements even when a surrounding design is rejected. Sunpogo is a mascot candidate. Keep the Esper Elfy logo out of park branding. | [Early review](001-061.md) · [Character and product details](101-114.md) |
@@ -33,4 +34,4 @@ Later comparisons refine earlier calls. Favor Vehicles #58 for Clickle and #18 f
 
 - [Studio Masters artwork](Studio.md) — [1–61](001-061.md), [62–68](062-068.md), [69–74](069-074.md), [75–80](075-080.md), [81–86](081-086.md), [87–90](087-090.md), [91–100](091-100.md), [101–114](101-114.md), [115–133](115-133.md), [134–135](134-135.md), [136–149](136-149.md)
 - [Vehicles & Workshop artwork](Vehicles.md) — [1–39](Vehicles-01-39.md), [40–67](Vehicles-40-67.md)
-- [Products & Brands artwork](Products.md) — [1–8](Products-001-008.md), [9–16](Products-009-016.md), [17–21](Products-017-021.md), [22–26](Products-022-026.md), [27–43](Products-027-043.md), [44–58](Products-044-058.md), [59–79](Products-059-079.md), [80–106](Products-080-106.md), [107–147](Products-107-147.md), [148–157](Products-148-157.md), [158–180](Products-158-180.md), [181–209](Products-181-209.md), [210–280](Products-210-280.md), [281–312](Products-281-312.md), [313–316](Products-313-316.md), [317–330](Products-317-330.md)
+- [Products & Brands artwork](Products.md) — [1–8](Products-001-008.md), [9–16](Products-009-016.md), [17–21](Products-017-021.md), [22–26](Products-022-026.md), [27–43](Products-027-043.md), [44–58](Products-044-058.md), [59–79](Products-059-079.md), [80–106](Products-080-106.md), [107–147](Products-107-147.md), [148–157](Products-148-157.md), [158–180](Products-158-180.md), [181–209](Products-181-209.md), [210–280](Products-210-280.md), [281–312](Products-281-312.md), [313–316](Products-313-316.md), [317–330](Products-317-330.md), [331–370](Products-331-370.md)

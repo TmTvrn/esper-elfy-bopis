@@ -334,3 +334,43 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 328 | [Scribblepop Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-scene.png>) | Astra |  |
 | 329 | [Vault 13](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg>) | Neon |  |
 | 330 | [Sector 13 Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sector-13/sector-13-logo.png>) | Astra |  |
+| 331 | [Nest of nap cushions](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png>) | Neon |  |
+| 332 | [Snugbug Home Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/snugbug-home/snugbug-home-logo.png>) | Astra |  |
+| 333 | [Four noisy blocks](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png>) | Astra |  |
+| 334 | [Soft Apocalypse Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/soft-apocalypse/soft-apocalypse-logo.png>) | Astra |  |
+| 335 | [Wingman pilots](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png>) | Astra |  |
+| 336 | [Wingman Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/wingman/wingman-logo.png>) | Astra |  |
+| 337 | [Amber Forge](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/amber-forge.webp>) | Project |  |
+| 338 | [Basalt Lock](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/basalt-lock.webp>) | Project |  |
+| 339 | [Bench](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/bench.webp>) | Project |  |
+| 340 | [Boatyard Currents](<../../art-source/shelf-atlas/display-lab/prints/vendors/boatyard-currents.webp>) | Project |  |
+| 341 | [Stepping stone trail](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png>) | Astra |  |
+| 342 | [Bramblepop Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bramblepop/bramblepop-scene.png>) | Astra |  |
+| 343 | [Breakaway wall](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg>) | Neon |  |
+| 344 | [Break Form Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/break-form/break-form-logo.png>) | Astra |  |
+| 345 | [Break Form Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/break-form/break-form-scene.png>) | Astra |  |
+| 346 | [Clip-on trail beacon](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg>) | Neon |  |
+| 347 | [Bunker Boy Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bunker-boy/bunker-boy-scene.png>) | Astra |  |
+| 348 | [C And B Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/c-and-b/c-and-b-logo.png>) | Astra |  |
+| 349 | [Orbit Loom · cord kit](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png>) | Astra |  |
+| 350 | [Ceremonia Dust Pouch](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ceremonia-dust/ceremonia-dust-pouch.png>) | Astra |  |
+| 351 | [Pocket power pair](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png>) | Astra |  |
+| 352 | [Chargepoint Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chargepoint/chargepoint-scene.png>) | Astra |  |
+| 353 | [Halo Stack · color mobile](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg>) | Neon |  |
+| 354 | [Clearspace Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clearspace/clearspace-logo.png>) | Astra |  |
+| 355 | [Clock Bath](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/clock-bath.webp>) | Project |  |
+| 356 | [Coil Room](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/coil-room.webp>) | Project |  |
+| 357 | [Coil Tide](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/coil-tide.webp>) | Project |  |
+| 358 | [Light-up ear cuffs](<../../art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png>) | Astra |  |
+| 359 | [Coral Dentistry Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/coral-dentistry/coral-dentistry-logo.png>) | Astra |  |
+| 360 | [Counter Paper](<../../art-source/shelf-atlas/display-lab/prints/vendors/counter-paper.webp>) | Project |  |
+| 361 | [Crew Post](<../../art-source/shelf-atlas/display-lab/prints/vendors/crew-post.webp>) | Project |  |
+| 362 | [Heart lock](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png>) | Astra |  |
+| 363 | [Crush Protocol Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/crush-protocol/crush-protocol-logo.png>) | Astra |  |
+| 364 | [A case of missing footprints](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png>) | Astra |  |
+| 365 | [Cryptid Department Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cryptid-department/cryptid-department-logo.png>) | Astra |  |
+| 366 | [Dream Works Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dream-works/dream-works-logo.png>) | Astra |  |
+| 367 | [Duetprints](<../../art-source/shelf-atlas/display-lab/prints/vendors/duetprints.webp>) | Project |  |
+| 368 | [Eclipse Atelier · cloak](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png>) | Astra |  |
+| 369 | [Eclipse Atelier Poster](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/eclipse-atelier/eclipse-atelier-poster.png>) | Astra |  |
+| 370 | [Ember Run](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/ember-run.webp>) | Project |  |
