@@ -246,7 +246,7 @@ for k,runs in stock.items():
         if k=='S3':u,v,vertical=-28.7,[23,28,31.5][i],True
         if k=='L1':u,v,vertical=-39.45,[66,71,73][i],True
         if k=='S1':u,v,vertical=[-7.5,-10,-10][i],[6,10,3][i],True
-        if k=='L4':u,v,vertical=[-20.5,-15,-15][i],[6,9,2][i],True
+        if k=='L4':u,v,vertical=[-20.5,-15,-15][i],[6,11.1,2][i],True
         if k in ('S2','S4'):u,v,vertical=[x+2,x+5,x+5][i],[z+3.2,z+2.9,z+.8][i],False
         if k=='A3S':u+=[-10,6,0][i]
         if k=='L6' and i==2:v=z+2

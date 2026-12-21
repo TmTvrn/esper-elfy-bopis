@@ -27,7 +27,7 @@ R3 6 4 2 shell-peg skiff-cradle launch-tower
 L1 7 2 1 gallery-glass oddity-tray scare-peg
 L2 11 3 2 spectrum-peg rhythm-table pod-bin
 L3 7 2 1 gear-wall orbit-table pendulum-stand
-L4 8 2 1 menu-wall service-table order-kiosk
+L4 8 1.7 1 menu-wall service-table order-kiosk
 L5 6 6 2 stepped-glass stepped-glass pose-tower
 L6 8.4 6 3 lunette-glass edition-glass release-glass
 A1 11 9 3 fashion-rail wardrobe scent-peg
