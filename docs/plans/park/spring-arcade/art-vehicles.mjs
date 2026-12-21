@@ -502,7 +502,8 @@ export default function build(){
  const f=rig(30.8,Y2,40.9,0,1)
  const top=slab(f,0,0,3.0,1.4,.46,'#2b2540','#f4ecd8','#8ee32e')
  // Rock Drop left, Updraft right; both authored front at +lz and shown facing south (the walk-in side of the table).
- rockDrop(rig(30.1,Y2+top,40.9,0,1.0,{mirror:true}),g2)
+ // Rock Drop moved beside Radbug in R2 (Products #307, toys3 seat); this half of the table now holds Updraft and its neighbours only.
+ // rockDrop(rig(30.1,Y2+top,40.9,0,1.0,{mirror:true}),g2)
  updraft(rig(31.75,Y2+top,40.9,0,1.0,{mirror:true}),g2)
- ctx.sign('Pop Ops · Updraft',30.8,Y2+.2,40.9-.76,2.4,.2,'#2b2540',0,'#f4ecd8')
+ ctx.sign('Updraft Sky Seeds',30.8,Y2+.2,40.9-.76,2.4,.2,'#2b2540',0,'#f4ecd8')
 }
