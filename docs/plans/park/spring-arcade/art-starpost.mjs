@@ -236,6 +236,29 @@ export default function build(){
  sign('SipZip',SX+.4,Y+1.7,SZ-.2,.9,.3,'#12061f',-3*PI/4,'#18c8e8')
  sign('Water bottles',SX+.4,Y+1.45,SZ-.2,.8,.14,'#ffffff',-3*PI/4,'#2a0f4a')
 
+ // ---------------- Quick-grab tower (S1/E): west face dressed for the queue ----------------
+ // fittings.mjs faces the tower's stock east, toward the capsule wall, so from the till lanes it read as a bare orange frame.
+ // A plum back panel and three lit ledges on its west face carry abstract impulse packs, grouped one category per row
+ // (sweets, mints, chews), with a header. Decor only: no stock, run size or footprint changes (tower x -10.3..-9.7, z 2.5..3.5).
+ {
+   const TX=-10.3, TZ=3.0
+   put('box',TX-.02,Y+.95,TZ,.03,1.22,.9,'#3b2554')                            // back panel inside the frame posts
+   put('box',TX-.03,Y+1.58,TZ,.012,.05,.9,GOLD,0,0,0,true)                      // lit top edge
+   sign('Quick grabs',TX-.045,Y+1.74,TZ,.86,.2,'#2a1550',W,'#fff0a6')
+   const ROWS=[['#ff7aa8','#ffe0ee'],['#2fe0c8','#d8fff6'],['#ffb03a','#fff0c8']]
+   ROWS.forEach(([c1,c2],r)=>{
+     const yl=Y+.52+r*.4
+     put('box',TX-.12,yl,TZ,.2,.04,.86,'#241040')                               // ledge
+     put('box',TX-.225,yl+.005,TZ,.016,.03,.86,GOLD,0,0,0,true)                  // lit front lip
+     for(let i=0;i<4;i++){
+       const z=TZ+(i-1.5)*.2
+       put('box',TX-.11,yl+.14,z,.07,.24,.17,i%2?c2:c1,0,0,.06)                // pack leaning on the panel
+       put('box',TX-.148,yl+.17,z,.012,.06,.14,INK)                            // label window
+       put('box',TX-.15,yl+.09,z,.012,.03,.12,i%2?c1:c2,0,0,0,true)             // category stripe
+     }
+   })
+ }
+
  // ---------------- Night: warm pools on the floor in front of the wall, the island and the bottle spot ----------------
  group('night0')
  const cv=document.createElement('canvas');cv.width=cv.height=128
