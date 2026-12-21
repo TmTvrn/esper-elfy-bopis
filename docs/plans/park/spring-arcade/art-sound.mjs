@@ -260,7 +260,9 @@ export default function build(){
    if(Math.hypot(X-GX,Math.max(0,Math.abs(z+.25-GZ)-.25))<2.38)continue
    const p=(u,v,c,off=0,dx=0)=>{
     const Z=z+.5*u,t=Z*1.66+idx*.72
-    const low=8.63+.18*sin(t)+.065*cos(2*t)+.055*sin(Z*.91)
+    // Lift the scallops into a shallow pocket above the suspended turntable.
+    const relief=Math.max(0,Math.min(1,(1.68-Math.abs(Z-68.7))*2,(1.86-Math.abs(X+10))*2))
+    const low=(8.63+.18*sin(t)+.065*cos(2*t)+.055*sin(Z*.91))*(1-relief)+9.12*relief
     return pt([X+dx+.2*sin(t*.53)+v*.095,low+(9.18-low)*v+off,Z],c,.85+.14*cos(t))
    }
    const shade=indigo?'#5c4c96':'#a63a64',top=indigo?'#312154':'#521b42',holeIn=indigo?'#20143c':'#38102d'
@@ -276,6 +278,20 @@ export default function build(){
    })
    join(ring,hole)
    join(hole,holeBack)
+   // Sequenced cells sit inside the punched felt. Leave the tail of each wave dark.
+   if(z>=66.9&&z<72.4&&idx!==2&&(idx<4||z>=70.4)){
+    const step=(j+idx*2)%10
+    if(step<7){
+     const hue=['#ff9633','#ff692a','#ffc02a','#355aff','#46baff','#18e2cf','#7fff91'][step]
+     const lens=(r,d)=>holeBack.map((_,k)=>{
+      const a=k*PI/4-3*PI/4
+      return p(.5+r*.275*cos(a)*(1-.42*sin(a)),.49+r*.315*sin(a),r===1?hue:k<4?'#fff9a9':hue,0,d)
+     })
+     const rim=lens(.74,.025)
+     join(lens(1,.048),rim)
+     for(let k=1;k<7;k++)face(rim[0],rim[k],rim[k+1])
+    }
+   }
    // Two-plane faceted peach-to-gold piping along the undulating lower crest
    face(p(0,0,'#f6766a'),p(1,0,'#f6766a'),p(1,0,'#ffb876',-.018,.012),p(0,0,'#ffb876',-.018,.012))
    face(p(0,0,'#ffb876',-.018,.012),p(1,0,'#ffb876',-.018,.012),p(1,0,'#ffe098',-.026,.042),p(0,0,'#ffe098',-.026,.042))
@@ -631,9 +647,149 @@ export default function build(){
  }
 
  // =====================================================================================================
+ // Echo Pulse. Cut profiles in the local face plane, including countersunk
+ // speaker cones and radial highlights. All use the room's two colour batches.
+ const inkPulse='#211132',brassPulse='#ffad47',ivoryPulse='#fff3cf'
+ const sequence=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,tau*i/n))
+ function press(P,x,y,N,rows){
+  let prev
+  for(const [r,z,c] of rows){
+   const ring=sequence(N,(i,a)=>pt(P(x+r*cos(a),y+r*sin(a),z),typeof c==='string'?c:c[i%c.length],.83+.17*sin(a+.5)))
+   if(prev)for(let i=0;i<N;i++){
+    const j=(i+1)%N
+    if(r)face(prev[i],prev[j],ring[j],ring[i])
+    else face(prev[i],prev[j],ring[i])
+   }
+   prev=ring
+  }
+ }
+ function enamel(P,poly,back,front,c,edge){
+  const a=poly.map(([x,y])=>pt(P(x,y,back),inkPulse))
+  const b=poly.map(([x,y])=>pt(P(x,y,front-.013),edge))
+  const d=poly.map(([x,y])=>pt(P(.95*x,.95*y,front),c,.84+.58*y))
+  join(a,b);join(b,d)
+  for(let i=1;i<a.length-1;i++){
+   face(a[0],a[i],a[i+1]); face(d[0],d[i],d[i+1])
+  }
+ }
+ // A needle riding a rippled 45, viewed from below. The approved drum
+ // artwork remains planar in the centre, free of the bent outer grooves.
+ {
+  const f=frame(-10,8.705,68.78,-1.95),tilt=1.106,disc=f.plane(0,0,0,tilt),P=disc.P
+  const plum='#301044',ruby='#e51f3e',rose='#ff867d',mint='#26efdb'
+  const vinyl=(r,h,c)=>sequence(48,(i,a)=>{
+   const b=Math.max(0,(r-.46)/.46),flare=b*b*Math.max(0,cos(a-.35))
+   const sheen=Math.pow(Math.max(0,cos(6*a-.7)),5)
+   const col=c||(['#cd47ff','#28cda7','#2958d7'][Math.floor(i/8)%3])
+   return pt(P(r*cos(a),r*sin(a)+flare*.045,h+.085*flare),col,c?.87+.2*sin(3*a):.074+.78*sheen)
+  })
+  let prev=vinyl(.462,.004,brassPulse)
+  for(const [r,h,c] of [[.49,.003,plum],[.529,.01],[.54,.008,plum],[.62,.01],[.628,.012,'#461074'],[.707,.008],[.716,.008,plum],[.816,.009],[.835,.007,'#301347'],[.869,.012],[.88,.018,ruby],[.912,.012,rose],[.919,-.021,ruby],[.91,-.053,'#780f37'],[.816,-.057,plum],[.18,-.063,'#471450'],[.18,-.091,brassPulse],[.017,-.091,'#733453']]){
+   const ring=vinyl(r,h,c)
+   join(prev,ring);prev=ring
+  }
+  press(P,0,0,40,[[.493,.004,'#854320'],[.476,.023,'#ffd578'],[.451,.021,'#7e391f'],[0,.016,'#471e33']])
+  iplate(f,disc,tilt,0,0,.026,.94,.94,echoDrum)
+  for(const [x,y,c] of [[-.26,.015,'#ff8326'],[.171,.195,mint],[.095,-.21,'#ff70ed']]){
+   press(P,x,y,10,[[.032,.026,c],[.023,.045,ivoryPulse],[0,.054,'#ffffff']])
+  }
+  const pivot=P(.69,.43,.11)
+  wire([pivot,P(.83,.38,.15),P(.89,.22,.15),P(.61,-.14,.146),P(.54,-.35,.133),P(.4,-.405,.14)],.046,gold)
+  for(const [x,y] of [[.69,.43],[.4,-.405]])press(P,x,y,8,[[.066,.017,'#844425'],[.069,.144,brassPulse],[.044,.171,ivoryPulse],[0,.183,mint]])
+  wire([P(.4,-.405,.14),P(.36,-.455,.107)],.034,silver)
+  press(P,.36,-.455,6,[[.034,.106,'#ffa5ff'],[0,.015,'#6bfbff']])
+  // The mounts seat on the back of the sloped record.
+  for(const [u,v] of [[0,0],[-.46,-.27],[.48,-.32]]){
+   const [x,y,z]=f.at(u,0,v)
+   turned(x,y,z,8,[[.046,.5*v,'#a54724'],[.037,.412,brassPulse],[.11,.431,'#9f4928'],[.105,.47,'#f9c675']])
+  }
+  for(const side of [-1,1]){
+   const large=side<0,X=large?-11.03:-8.86,Z=large?68.99:68.72,Y=large?8.53:8.48
+   const cab=frame(X,Y,Z,large?-1.79:-2.35),box=cab.plane(0,0,0,.29)
+   const rot=large?-.135:-.175,S=large?1:.77
+   const C=(x,y,z)=>box.P((x*cos(rot)-y*sin(rot))*S,(y*cos(rot)+x*sin(rot))*S,z*S)
+   const axle=large?-.095:.09
+   const [ax,,az]=cab.at(axle,0,-.055)
+   turned(ax,Y,az,8,[[.102,.115,'#673044'],[.088,.198,'#ffd36b'],[.022,.211,'#843519'],[.022,9.12-Y,brassPulse],[.102,9.138-Y,'#ffbd57'],[.102,9.19-Y,'#773237']])
+   wire([cab.at(-.17*side,0,-.1),f.at(.53*side,-.192,-.19),f.at(.3*side,0,-.07)],.046,gold)
+   const records=large?[[.276,'#ff7120'],[.405,mint],[.504,ruby]]:[[.301,'#ff5122'],[.43,'#d153ff']]
+   for(const [h,col] of records){
+    const R=large?.183:.159
+    turned(ax,Y+h,az,14,[[.039,.022,'#5e212d'],[.039,-.026,'#ffd591'],[.078,-.026,brassPulse],[R,-.019,col,.008],[R,.011,col],[R-.012,.024,'#ffe9a5'],[.039,.022,col]])
+   }
+   enamel(C,[[-.35,-.08],[-.37,.107],[-.253,.224],[.224,.23],[.34,.106],[.329,-.21],[-.228,-.224]],-.126,.072,'#53264b','#e78549')
+   for(let i=0;i<4;i++){
+    const y=-.093+i*.055
+    wire([C(side*.324,y,-.11),C(side*.35,y,.044)],.013,gold)
+   }
+   if(large){
+    for(const [x,y,r] of [[-.153,.068,.154],[.137,.052,.126]]){
+     press(C,x,y,14,[[r,.072,inkPulse],[r,.114,'#ed9449'],[r*.89,.123,'#ffe592'],[r*.81,.108,'#093b59'],[r*.68,.113,mint],[r*.39,.082,'#067c89'],[r*.34,.127,'#082c40'],[0,.149,'#031832']])
+     press(C,x-.017,y+.021,6,[[.015,.146,'#7eeaff'],[0,.153,ivoryPulse]])
+    }
+    // Wide scalloped piano grin with raised black accidentals.
+    for(let i=0;i<7;i++){
+     const x=(i-3)*.062,y=-.186+1.13*x*x
+     const a=(u,v,c)=>pt(C(x+u,y+v+2*x*u,.098),c)
+     face(a(-.03,0,'#ffba70'),a(.03,0,'#ffba70'),a(.028,.095,ivoryPulse),a(-.028,.095,ivoryPulse))
+     if(i!==2&&i<6)wire([C(x+.03,y+.054,.111),C(x+.03,y+.098,.111)],.012,[inkPulse,inkPulse,'#492c41',inkPulse])
+    }
+   }else{
+    press(C,-.035,-.047,14,[[.157,.072,inkPulse],[.165,.117,'#9b204b'],[.158,.18,'#fd4087'],[.128,.206,'#ff9eaf'],[.079,.16,'#fa1a77'],[.052,.084,'#650733'],[0,.08,'#280d35']])
+    for(const s of [-1,1]){
+     const x=-.035+s*.124
+     wire([C(x-.085,.133,.093),C(x,.179,.109),C(x+.085,.14,.093)],.028,silver)
+     press(C,x,.105,8,[[.038,.072,inkPulse],[.03,.119,brassPulse],[0,.126,'#ffffae']])
+    }
+   }
+   for(const x of [-.251,.253])press(C,x,-.14,6,[[.019,.071,'#b9692d'],[0,.101,ivoryPulse]])
+  }
+ }
+ // Turbine, nova, spiral, folding pod and the two wired demo variants.
+ // The loose editions and the small reliefs on their matching cartons
+ // share the same headband silhouette and cup profile at different scales.
+ const phones=[
+  ['#65fed3','#ff4a39','#ffbf72','#714951'],['#3844a4','#263db2','#ffe95b','#23365c'],
+  ['#ffa668','#ff6c9d','#fff6d9','#ab315e'],['#ccfc43','#c7eb27','#faffb4','#443655'],
+  ['#ff9122','#f65519','#ffe258','#29182c'],['#f0f6ff','#3855ed','#fffbee','#292255']
+ ]
+ function headSet(origin,id,k,relief=false){
+  const [band,cup,glint,pad]=phones[id]
+  const P=(x,y,z)=>origin(x*k,y*k*(id===3?.71:1),z*k*(relief?.21:1))
+  const arch=(v,r)=>sequence(relief?7:11,i=>{
+   const a=PI*i/(relief?6:10)
+   return P(.128*cos(a),.045+r*sin(a),v)
+  })
+  wire(arch(0,.266),k*.017,[pad,band,ivoryPulse,band])
+  if(id===0&&!relief)wire(arch(-.048,.251),.011*k,[band,'#e7fff7',band,'#249d8b'])
+  for(const side of [-1,1]){
+   const x=side*.112
+   wire([P(x,.011,0),P(side*.129,.066,0),P(side*.119,.132,0)],k*.014,[cup,glint,band,pad])
+   if(id===2&&!relief)for(let j=0;j<3;j++)wire([P(x-.013,.083+j*.022,.01),P(x+.025,.083+j*.022,.01)],k*.007,gold)
+   const shell=relief?[[.078,-.012,pad],[.068,.052,cup],[0,.07,glint]]:
+    [[.055,-.064,pad],[.079,-.022,pad],[.082,.016,cup],[.073,.06,glint],[.07,.064,cup],[.044,.073,cup],[0,.078,pad]]
+   press(P,x,0,relief?7:10,shell)
+   if(!relief)press(P,x,0,8,[[.055,-.064,pad],[.041,-.071,'#312442'],[0,-.047,inkPulse]])
+   if(!relief&&id<2){
+    for(let i=0;i<10;i++){
+     const a=tau*i/10,r=id===1&&i%2===0?.091:.064
+     const v=(a,r,c)=>pt(P(x+r*cos(a),r*sin(a),.087-.18*r),c)
+     face(v(a,.008,glint),v(a+.16,r,glint),v(a+.53,r,id?COB:'#c81f30'))
+    }
+   }else if(!relief&&id===2){
+    wire(sequence(15,i=>P(x+.004*i*cos(i*.74),.004*i*sin(i*.74),.082)),.005*k,[glint,ivoryPulse,glint])
+   }else if(!relief)press(P,x,0,8,[[.042,.078,glint],[.03,.082,cup],[0,.086,band]])
+  }
+ }
  // Recessed cubbies under the display tops, with a short run of
  // staggered cartons and a folded two-colour groove wrapping the front and west side cheek.
  function sampleShelf(f,W,H,D){
+  pool(...f.at(0,.102,D*.52),W*.76,.45,'#ff7c2a',.53)
+  for(const side of [-1,1]){
+   f.part('box',0,H-.017,side*D*.502,W+.014,.029,.019,'#ffe6b9')
+   f.part('box',0,.146,side*D*.52,W+.024,.014,.012,'#ffac82',0,0,true)
+   f.part('box',side*.5*W,.149,0,.03,.026,D+.04,'#ffa169')
+  }
   const v=D/2
   f.part('box',0,H/2,-.138,W,H,D-.276,'#ded3e5')
   f.part('box',0,.055,0,W+.046,.11,D+.032,'#6c557e')
@@ -681,7 +837,7 @@ export default function build(){
   plate(...f.at(0,1.58,-.308),.96,.26,f.ry,'echo-head',(a,cw,ch)=>{
    a.fillStyle=CH;a.fillRect(0,0,cw,ch)
    spiralInk(a,ch*.52,ch*.5,ch*.34,ch*.075)
-   a.fillStyle='#e8ecf2';a.font=`900 ${Math.round(ch*.5)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
+   a.fillStyle='#fff2ce';a.font=`900 ${Math.round(ch*.64)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
    a.fillText('ECHO MIX',ch*1.06,ch*.52,cw-ch*1.15)
   })
   // clear blister: a pale rounded frame round the shell
@@ -698,11 +854,10 @@ export default function build(){
   for(const s of [-1,1])deck.p('box',s*.344,0,.008,.026,.356,.082,'#462d4e')
   deck.p('box',0,0,.036,.64,.316,.012,'#1e1b35')
   // Silver rotary jog-dial with glowing aqua collar and brass indicator cap
-  deck.p('band',-.197,.005,.048,.094,.094,.26,AQUA,0,true)
   deck.p('post',-.197,.005,.057,.086,.055,.086,'#98a0ae',0,false,PI/2)
   deck.p('post',-.197,.005,.09,.067,.018,.067,'#e4e7e5',0,false,PI/2)
-  deck.p('box',-.197,.045,.102,.014,.041,.01,'#ff8a1f',0,true)
-  const pads=[AQUA,COB,YEL,PINK,CORAL,LIME,TAN,AMETH]
+  deck.p('box',-.197,.045,.105,.014,.041,.01,'#ff8a1f',0,true)
+  const pads=[PINK,COB,YEL,AQUA,CORAL,LIME,TAN,AMETH]
   for(let i=0;i<8;i++){
    const a=-.044+.094*(i%4),b=-.087+.087*(i>>2)
    deck.p('box',a,b,.051,.083,.075,.036,pads[i])
@@ -713,18 +868,60 @@ export default function build(){
   // Coiled/looped neon patch cable with gold jack collars
   deck.p('post',.233,.088,.06,.02,.03,.02,'#e2a23c',0,false,PI/2)
   wire([deck.P(.233,.088,.071),f.at(.25,1.08,.11),f.at(.30,1.17,.08),f.at(.42,1.24,.02),f.at(.45,1.16,-.17),f.at(.42,1.1,-.292)],.015,['#fcd039','#d6ff38','#ffffc2','#d58528'])
-  const hook=f.at(-.404,1.295,-.064)
-  wire([f.at(-.404,1.295,-.31),hook],.025,gold)
-  f.part('seed',-.404,1.295,-.052,.03,.03,.026,'#ffca56')
-  wire(Array.from({length:15},(_,i)=>f.at(-.404+.118*cos(i*PI/14),1.165+.162*sin(i*PI/14),-.088)),.019,['#493757','#f0e2d6','#ffbf37','#322742'])
-  for(const s of [-1,1]){
-   f.part('round',-.404+s*.11,1.14,-.088,.054,.084,.066,'#2a2042')
-   f.part('round',-.404+s*.132,1.143,-.054,.048,.07,.056,COB)
-   f.part('band',-.404+s*.132,1.143,-.018,.044,.056,.18,AQUA,0,0,true)
-   f.part('stone',-.404+s*.132,1.143,-.003,.034,.045,.014,TAN)
+  // Both earpieces hang from the original bridge, outside the shell.
+  for(const side of [-1,1]){
+   const u=side*.343
+   wire([f.at(u,1.398,-.27),f.at(u,1.398,-.064),f.at(u,1.428,-.055)],.018,gold)
+   const pair=frame(...f.at(u,1.126,-.114),side<0?-1.91:-1.64)
+   headSet(pair.at,side<0?4:5,.84)
+   const curl=sequence(25,(i)=>f.at(u+side*.101+.023*cos(i*1.09),1.052-.193*i/24,-.097+.022*sin(i*1.09)))
+   wire([...curl,f.at(u+side*.079,.837,.023),f.at(u+side*.052,.835,.076)],.009,side<0?gold:['#132399','#29d6ff','#94ffff','#1548ce'])
   }
-  // Curled headphone audio lead dropping neatly to the plinth jack
-  wire([f.at(-.51,1.07,-.06),f.at(-.52,.97,-.02),f.at(-.46,.88,.04),f.at(-.40,.84,.08)],.009,['#85e83a','#d8ff58','#ffffb8','#4a8c28'])
+  // Mirror-polished platter sectors, small gain switches, trim and a bright pressed pad.
+  press(deck.P,-.197,.005,20,[[.097,.048,'#faad3a'],[.098,.054,'#9cdbff'],[.085,.08,inkPulse],[.073,.098,['#657298','#dde0ea','#fff8f1','#929acc','#72738a']],[0,.102,'#fffaf0']])
+  for(let i=0;i<3;i++){
+   const x=-.244+i*.042
+   press(deck.P,x,-.119,6,[[.016,.042,'#87503d'],[.012,.056,ivoryPulse],[0,.061,ivoryPulse]])
+   wire([deck.P(x,-.119,.054),deck.P(x,-.116+i*.006,.089)],.006,silver)
+  }
+  for(const side of [-1,1])wire([deck.P(side*.332,-.168,.054),deck.P(side*.332,.167,.054)],.007,gold)
+  const tap=deck.P(.238,-.087,.076)
+  deck.p('box',.238,-.087,.077,.064,.047,.004,'#91ffff',0,true)
+  pool(...f.at(.2,.825,.26),.183,.19,'#26fff5',.55)
+  // A three-eyed music fan perched on the outer corner of the demo.
+  // The final joint shares its coordinates with the front right pad.
+  const fan=frame(-9.184,Y1,69.957,-2.12),A=fan.at
+  const citrus=['#cc3b31','#ff922a','#ffda41','#ffaa2b','#cb4422']
+  turned(...A(-.062,.817,-.027),10,[[.09,0,'#202039'],[.126,.075,'#08646b'],[.137,.107,'#164256'],[.143,.115,'#168c8b'],[.14,.173,'#06455b'],[.147,.182,'#25a1a3'],[.149,.24,'#0b405b'],[.166,.278,'#208889'],[.134,.325,'#124354'],[.072,.374,'#072f42']])
+  wire([A(-.068,.855,.074),A(-.056,1.039,.127),A(-.119,1.15,.099)],.012,gold)
+  press(A,.013,1.056,9,[[.048,.105,brassPulse],[.037,.124,inkPulse],[.023,.127,brassPulse],[0,.129,'#b04722']])
+  wire([A(-.17,1.075,.014),A(-.218,1.123,.166),A(-.174,1.108,.262)],.057,['#0f2638','#286576','#34a788','#034055'])
+  const palm=A(-.174,1.105,.268)
+  wire([palm,A(-.137,1.059,.314),tap],.028,citrus)
+  put('round',...palm,.065,.058,.054,'#ff9a24')
+  put('stone',...tap,.026,.022,.024,'#9bff91',0,0,0,true)
+  wire([A(.053,1.094,.007),A(.196,1.088,.084),A(.227,1.265,.044)],.047,['#10233d','#25818e','#0a4c6b','#104b51'])
+  turned(...A(0,1.352,0),14,[[0,-.19,'#b92732'],[.139,-.153,'#f6552f'],[.207,-.075,'#ff7724'],[.225,.038,'#ffac23'],[.192,.132,'#ffca32'],[.127,.176,'#ffe750'],[0,.198,'#fff3a2']])
+  // A tilted brow, cheek dimples and a curved open mouth.
+  for(const i of [-1,0,1]){
+   const x=i*.117,y=1.39+.036*i-.024*i*i,z=i?.19:.226
+   press(A,x,y,10,[[.058,z-.041,'#e26820'],[.054,z+.003,'#ffdd84'],[.047,z+.017,'#951665'],[.04,z+.03,'#3b0d52'],[0,z+.041,'#160829']])
+   fan.part('stone',x-.015,y+.017,z+.038,.014,.014,.008,'#fffbe0',0,0,true)
+  }
+  const grin=(x,y,c)=>pt(A(x,1.306+y+.28*x,.217-1.45*x*x),c)
+  const smile=sequence(8,i=>.108*(2*i/7-1))
+  const arc=(h,c)=>smile.map(x=>grin(x,h+.046*(x/.108)**2,c))
+  join(arc(.008,inkPulse),arc(-.037,'#620b37'),false)
+  join(arc(-.037,'#ff4372'),arc(-.065,'#ff797e'),false)
+  for(const side of [-1,1]){
+   const u=-.059+side*.048
+   wire([A(u,1.5,.077),A(u-.035,1.596,.106),A(u-.088,1.668,.116)],.011,gold)
+   fan.part('stone',u-.088,1.668,.116,.024,.036,.025,side<0?PINK:YEL,.42,0,true)
+   press(A,side*.212,1.328+side*.048,10,[[.087,-.058,'#072536'],[.102,.005,'#132238'],[.089,.076,'#eee0ff'],[.074,.104,COB],[.06,.122,'#515597'],[0,.126,'#99dcff']])
+  }
+  wire(sequence(13,i=>A(.236*cos(i*PI/12),1.355+.235*sin(i*PI/12)+.042*cos(i*PI/12),-.03)),.025,silver)
+  wire([A(.227,1.245,.047),A(.239,1.307,.135),A(.213,1.365,.148)],.033,citrus)
+  fan.part('stone',.229,1.32,.132,.058,.062,.045,'#ffae28',0,0,true)
   // Tiny front-left counter shelf story: brass tuning fork, translucent aqua sound-vial & colorful wave tent card
   f.part('box',-.44,.836,.27,.11,.028,.085,'#35234a')
   wire([f.at(-.465,.85,.27),f.at(-.465,.905,.27)],.007,gold)
@@ -1518,7 +1715,7 @@ export default function build(){
   tplate(f,pl,TL,0,.72,.0195,.7,.14,'dial-head',(a,cw,ch)=>{
    a.fillStyle=CH;a.fillRect(0,0,cw,ch)
    spiralInk(a,ch*.52,ch*.5,ch*.34,ch*.075)
-   a.fillStyle='#e8ecf2';a.font=`900 ${Math.round(ch*.42)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
+   a.fillStyle='#fff2ce';a.font=`900 ${Math.round(ch*.57)}px sans-serif`;a.textAlign='left';a.textBaseline='middle'
    a.fillText('EFFECTS DIAL',ch*1.05,ch*.52,cw-ch*1.15)
   })
   tplate(f,pl,TL,0,.05,.0195,.5,.06,'dial-foot',(a,cw,ch)=>{
@@ -1535,31 +1732,42 @@ export default function build(){
   pl.p('box',-.14,B,.067,.27,.15,.01,DARK)
   for(const k of [-1,0,1])pl.p('box',-.235,B+k*.042,.075,.065,.014,.008,COB,0,true)
   pl.p('post',-.12,B,.082,.066,.025,.066,STEEL,0,false,PI/2)
-  for(let k=0;k<14;k++){const an=k*tau/14;pl.p('seed',-.12+.07*cos(an),B+.07*sin(an),.074,.008,.008,.008,'#8f98a6')}
-  pl.p('box',-.12,B+.03,.097,.008,.03,.006,TAN,0,true)
-  pl.p('band',-.12,B,.076,.078,.078,.3,COB,0,true)
+  press(pl.P,-.12,B,16,[[.078,.073,AQUA],[.07,.09,['#242340','#b5aed0']],[.06,.101,['#545371','#dfedff','#8a8ea6','#fdf7ef']],[0,.103,'#dddfee']])
+  pl.p('box',-.12,B+.03,.106,.008,.03,.006,TAN,0,true)
   pl.p('box',.1,B+.01,.067,.15,.095,.008,'#232536')
   for(const k of [-1,0,1])pl.p('box',.075,B+.01+k*.028,.074,.07,.013,.006,COB,0,true)
   for(const k of [-.5,.5])pl.p('box',.145,B+.01+k*.03,.074,.04,.013,.006,TAN,0,true)
   pl.p('post',.225,B+.01,.07,.036,.012,.036,DARK,0,false,PI/2)
-  pl.p('band',.225,B+.01,.078,.04,.04,.3,TAN,0,true)
+  press(pl.P,.225,B+.01,12,[[.039,.078,TAN],[.031,.079,YEL],[.026,.079,'#242037'],[0,.079,DARK]])
   // the flowing light pipe that crosses the slab: cobalt, then tangerine
   const SP=[[-.01,.51],[.01,.49],[.04,.44],[.09,.405],[.16,.395],[.22,.4],[.26,.39]]
-  tube(SP.slice(0,4).map(([a,b])=>pl.P(a,b,.072)),.007,COB,true,true)
-  tube(SP.slice(3).map(([a,b])=>pl.P(a,b,.072)),.007,TAN,true,true)
+  wire(SP.slice(0,4).map(([a,b])=>pl.P(a,b,.084)),.012,[COB,AQUA,COB,COB])
+  wire(SP.slice(3).map(([a,b])=>pl.P(a,b,.084)),.012,[TAN,YEL,TAN,TAN])
   // the cable in its own cavity, ending in a ringed plug
   const CB=[[-.22,.12],[-.31,.17],[-.31,.25],[-.2,.28],[-.06,.2],[.04,.13],[.14,.16],[.2,.2]]
-  tube(CB.map(([a,b])=>pl.P(a,b,.05)),.014,'#6a6590',false,true)
+  pl.p('box',0,.198,.03,.698,.179,.011,'#0d1230')
+  wire(CB.map(([a,b])=>pl.P(a,b,.054)),.012,['#2f7059',LIME,'#dfff99','#92dd2f'])
+  const scope=sequence(19,i=>pl.P(-.3+i*.027,.197+.028*sin(i*1.42)*(.6+.4*cos(i*.6)),.069))
+  wire(scope,.008,['#20bbde','#acfffc','#33fff6'])
   pl.p('post',.26,.2,.05,.034,.1,.034,'#4a4668',PI/2)
   pl.p('post',.225,.2,.05,.038,.012,.038,'#aeb6c4',PI/2)
   pl.p('post',.3,.2,.05,.04,.012,.04,LIME,PI/2,true)
-  // Tiny readable counter stories on the open front corners of the Effects Dial plinth
-  f.part('post',-.28,.658,.18,.048,.016,.048,'#d9953e')
-  turned(...f.at(-.28,.706,.18),7,[[.038,-.04,'#6b1d45'],[.048,-.005,'#f04578'],[.036,.038,'#ff98b6'],[0,.048,'#ffe3ee']])
-  f.part('round',-.28,.716,.22,.014,.016,.012,'#190c22')
-  f.part('stone',-.275,.722,.232,.005,.005,.005,'#fffbe0',0,0,true)
-  wire([f.at(-.28,.75,.18),f.at(-.28,.785,.18)],.005,gold)
-  wire([f.at(-.302,.82,.18),f.at(-.296,.788,.18),f.at(-.28,.78,.18),f.at(-.264,.788,.18),f.at(-.258,.82,.18)],.005,gold)
+  // A sprung one-footed partner squashes the red button on the demo ledge.
+  const push=f.at(-.252,.65,.145)
+  turned(...push,12,[[.078,0,inkPulse],[.08,.024,'#84432e'],[.066,.033,brassPulse],[.052,.038,'#fe262d'],[.055,.075,'#ff3349'],[.044,.083,'#ff7969'],[0,.084,'#ffcdc1']])
+  const sprite=frame(...push,-2.32),S=sprite.at
+  const helix=sequence(19,i=>S(-.051*i/18+.032*cos(i*PI/3),.084+i*.009,.032*sin(i*PI/3)))
+  wire(helix,.011,silver)
+  sprite.part('stone',0,.096,0,.053,.02,.043,'#aa78ef')
+  turned(...S(-.058,.32,0),9,[[0,-.099,'#443584'],[.071,-.074,'#7049af'],[.103,-.012,'#ac77fd'],[.1,.046,'#dba0ff'],[.056,.09,'#fec3ff'],[0,.1,'#fff6ff']])
+  for(const i of [-1,1]){
+   const x=-.058+i*.038
+   wire([S(x,.38,.015),S(x+i*.038,.437+i*.021,.018)],.008,gold)
+   sprite.part('stone',x+i*.038,.437+i*.021,.018,.016,.021,.016,PINK,0,0,true)
+   wire([S(x-.019,.338,.098),S(x,.359,.102),S(x+.018,.339,.098)],.008,[inkPulse,inkPulse,inkPulse])
+  }
+  press(S,-.058,.298,9,[[.035,.092,inkPulse],[.03,.1,'#300837'],[0,.103,'#990f46']])
+  sprite.part('stone',-.055,.28,.107,.024,.011,.006,CORAL,0,0,true)
   f.part('box',.27,.66,.18,.11,.022,.068,'#3a2748')
   for(const [du,c] of [[-.028,AQUA],[.028,TAN]]){
    f.part('post',.27+du,.702,.18,.019,.064,.019,c,0,0,true)
@@ -1706,47 +1914,106 @@ export default function build(){
    latch(a0)
   }
  }
- // A nesting rack below L2/I plus bespoke miniature shelf stories along the clear front lip.
- // All scheduled top faces (centre line v in [-0.15, +0.15]) remain completely clear.
+ // L2/I. The stock system places the top pitches at v=.45, with
+ // their full depth extending to v=.15. Keep the miniature instruments
+ // on the rear pick side and fit the wearable samples to the pack fronts.
  {
   const f=frame(-13,FL,70,-PI/2)
   f.part('box',0,.134,0,2.8,.066,.74,'#5b3457')
   f.part('box',0,.165,0,2.78,.014,.731,'#ad7393')
   f.part('box',0,.925,.38,2.7,.014,.022,'#ffdf98',0,0,true)
-  const lidCol=['#ffbe6b','#86b8ff','#ff8fb8','#6be6d2']
-  for(let i=0;i<7;i++){
-   const u=(i-3)*.375,h=.29+.12*rnd(i)
-   const c=['#ca536d','#6564b0','#ea9140','#327b90'][i%4]
-   f.part('box',u,.172+.5*h,0,.325,h,.47,c)
-   f.part('box',u,.172+h,0,.34,.04,.488,lidCol[i%4])
-   f.part('box',u,.172+h*.22,.238,.305,.028,.01,lidCol[(i+2)%4])
-   for(let j=0;j<5;j++)f.part('box',u+(j-2)*.044,.17+h*.58,.24,.022,h*(.18+.35*rnd(i*5+j)),.012,'#fff192',0,0,true)
+  const packs=['#e84653','#392998','#ec7549','#117673','#a62868','#51327c','#fd8f2e']
+  const stripe=(u,y,z,w,c,t)=>{
+   const path=[[-.49,.03],[-.23,.026],[.12,.068],[.3,.083],[.49,.076]]
+   const edge=d=>path.map(([a,b])=>pt(f.at(u+a*w,y+b+d,z),c))
+   join(edge(t),edge(t+.015),false)
   }
+  // Alternating graphic spines and moulded fronts below the rail.
+  for(let i=0;i<7;i++){
+   const u=(i-3)*.375,h=.357+.075*rnd(i),id=i>>1
+   const c=packs[i],trim=phones[id][0]
+   f.part('box',u,.172+.5*h,0,.339,h,.493,c)
+   f.part('box',u,.172+h,0,.34,.025,.497,trim)
+   for(const side of [-1,1]){
+    const B=frame(...f.at(u,.172,side*.25),side===1?-PI/2:PI/2)
+    if(i%2===0){
+     headSet((x,y,z)=>B.at(x,y+.117,z+.009),id,.762,true)
+     B.part('box',0,.027,.008,.29,.026,.008,trim)
+    }else{
+     for(let j=0;j<5;j++){
+      const height=[.089,.154,.119,.175,.097][j]
+      B.part('box',(j-2)*.049,.164+height/2,0,.026,height,.009,ivoryPulse,0,0,true)
+     }
+    }
+   }
+   if(i%2){stripe(u,.174,.253,.338,trim,0);stripe(u,.174,.253,.338,'#ffdb81',.03)}
+  }
+  for(const side of [-1,1]){
+   f.part('box',0,.948,side*.44,2.97,.084,.026,'#57264d')
+   f.part('box',0,.986,side*.445,2.97,.013,.025,'#ffb66d')
+   f.part('box',0,.131,side*.396,2.85,.084,.06,'#4c214a')
+   for(let i=0;i<4;i++)f.part('box',side*(1.336-.046*i),.135,.431,.024,.048,.008,brassPulse,0,0,true)
+  }
+  // Original pitch centres and heights of the scheduled front packs.
+  for(const [i,u] of [-1.2875,-.9725,-.62,-.25,.15,.55,.95].entries()){
+   const id=Math.max(0,i-3),w=i<3?.288:.341,h=i<2?.28:i===2?.512:.435
+   const [band,cup,shine,pad]=phones[id]
+   const bg=i<3?packs[i]:pad
+   f.part('box',u,1.012+h/2,.449,w,h,.013,bg)
+   f.part('box',u,1.011+h,.453,w,.012,.012,band,0,0,true)
+   f.part('box',u-w*.47,1.01+h/2,.456,.016,h,.008,shine)
+   if(i<3){
+    stripe(u,1.023,.46,w,'#fff28d',0);stripe(u,1.023,.46,w,band,.031)
+    for(let j=0;j<4;j++)f.part('box',u-.075+j*.044,1+h*.668,.46,.021,h*[.2,.32,.15,.255][j],.008,'#ffec86',0,0,true)
+    continue
+   }
+   const y=id===3?1.133:1.144
+   const P=(x,h,v)=>f.at(u+x,y+h,.488+v)
+   f.part('box',u,1.021,.451,.275,.034,.117,'#472641')
+   f.part('box',u,1.042,.462,.23,.012,.091,brassPulse)
+   if(id===3){
+    f.part('box',u,1.143,.464,.296,.228,.054,'#663579',0,-.17)
+    f.part('box',u,1.071,.497,.305,.063,.145,cup)
+   }else wire([P(0,-.098,-.014),P(0,.235,-.014)],.012,gold)
+   headSet(P,id,.807)
+   const tag=u+.126
+   wire([P(.094,-.048,.04),f.at(tag,1.011,.523),f.at(tag+.016,.969,.528)],.005,gold)
+   f.part('box',tag,.957,.531,.068,.094,.01,band,.21,0,true)
+   for(let j=-1;j<=1;j++)f.part('box',tag+j*.014,.957,.538,.006,j?.024:.049,.005,inkPulse)
+  }
+  const tie=sequence(22,i=>f.at(-1.213+.186*cos(i*.299),.916+.037*sin(i*.598),.467+.011*sin(i*.299)))
+  wire(tie,.009,['#871334','#ff4e80','#fff2bb','#e62f67'])
+  f.part('box',-1.208,.914,.471,.037,.088,.032,brassPulse)
+  // The harp and globe are visible through the side of the rack.
   // Tiny bowed harp in the free strip behind the rightmost pack (sculpted soundbox + tuning pegs + aqua orb).
-  const harp=(u,h)=>f.at(1.19+u,1+h,-.11)
-  f.part('box',1.19,1.028,-.11,.36,.058,.28,'#422a4e')
-  f.part('box',1.19,1.064,-.11,.31,.03,.23,'#8d4f42')
+  const harp=(u,h)=>f.at(1.19+u,1+h,-.22)
+  f.part('box',1.19,1.028,-.22,.36,.058,.28,'#422a4e')
+  f.part('box',1.19,1.064,-.22,.31,.03,.23,'#8d4f42')
   wire([harp(-.05,.07),harp(-.228,.388),harp(.02,.475),harp(.165,.524),harp(.06,.07)],.022,gold)
   for(let i=0;i<6;i++){
    const u=-.184+i*.061
    wire([harp(u,.396+i*.023),harp(u*.32,.077)],.006,i%2?silver:gold)
-   f.part('seed',1.19+u,1.41+i*.023,-.11,.014,.014,.014,'#ffdf78')
+   f.part('stone',1.19+u,1.41+i*.023,-.22,.014,.014,.014,'#ffdf78')
   }
-  f.part('round',1.355,1.524,-.11,.044,.044,.044,AQUA,0,0,true)
-  // 1) Mini Orbital Chime Astrolabe Globe (matches 02.png beside the harp, clear front strip v = +0.26)
+  f.part('round',1.355,1.524,-.22,.044,.044,.044,AQUA,0,0,true)
+  // 1) Mini Orbital Chime Astrolabe Globe beside the harp
   {
-   const u=.76,v=.26
+   const u=.76,v=-.26
    f.part('post',u,1.022,v,.1,.044,.1,'#4d305c')
    f.part('post',u,1.052,v,.068,.018,.068,'#e5a244')
    f.part('post',u,1.115,v,.018,.11,.018,'#c88438')
    turned(...f.at(u,1.21,v),10,[[0,-.085,'#19486a'],[.075,-.04,'#2a7ca6'],[.085,.02,'#48c4d8'],[.05,.075,'#a8f8ff'],[0,.085,'#e0ffff']])
    f.part('band',u,1.21,v,.125,.125,.24,'#f0b84a',.38,.42)
    f.part('band',u,1.21,v,.11,.11,.22,'#ffe184',-.52,.8)
-   f.part('seed',u+.105,1.26,v+.03,.024,.024,.024,CORAL,0,0,true)
+   f.part('stone',u+.105,1.26,v+.03,.024,.024,.024,CORAL,0,0,true)
   }
-  // 2) Miniature Candy Desktop Synth Keyboard (matches 02.png centre-front of L2/I, v = +0.28)
+ }
+ // The remaining instruments present their controls to the north aisle.
+ {
+  const f=frame(-13,FL,70,PI/2)
+  // 2) Miniature Candy Desktop Synth Keyboard
   {
-   const u=.18,v=.28
+   const u=-.18,v=.28
    f.part('box',u,1.045,v,.52,.09,.22,'#472c5e')
    f.part('box',u,1.095,v,.5,.02,.2,'#f2e5d4')
    f.part('box',u,1.155,v-.055,.46,.11,.09,'#6d4588')
@@ -1757,13 +2024,13 @@ export default function build(){
    for(const i of [0,1,3,4,5,7])f.part('box',u-.175+i*.05,1.118,v+.026,.024,.022,.048,'#2c1b40')
    // Arched golden harmonic crown & twin candy rotary knobs
    wire([f.at(u-.13,1.205,v-.055),f.at(u-.07,1.285,v-.055),f.at(u,1.315,v-.055),f.at(u+.07,1.285,v-.055),f.at(u+.13,1.205,v-.055)],.014,gold)
-   f.part('seed',u,1.315,v-.055,.026,.026,.026,CORAL,0,0,true)
+   f.part('stone',u,1.315,v-.055,.026,.026,.026,CORAL,0,0,true)
    f.part('post',u-.19,1.16,v-.002,.022,.024,.022,PINK,0,PI/2)
    f.part('post',u+.19,1.16,v-.002,.022,.024,.022,LIME,0,PI/2)
   }
-  // 3) Brushed-brass rack of 5 Mini Translucent Sound-Vials (v = +0.30)
+  // 3) Brushed-brass rack of 5 Mini Translucent Sound-Vials
   {
-   const u=-.38,v=.30
+   const u=.38,v=.30
    f.part('box',u,1.022,v,.34,.044,.11,'#4a2f56')
    f.part('box',u,1.046,v,.32,.012,.095,'#e2a046')
    const vCols=[CORAL,YEL,AQUA,AMETH,LIME]
@@ -1771,28 +2038,27 @@ export default function build(){
     const vu=u-.12+i*.06,vh=.085+.025*(i%3)
     f.part('post',vu,1.052+vh/2,v,.022,vh,.022,vCols[i],0,0,true)
     f.part('post',vu,1.052+vh+.01,v,.026,.018,.026,'#f0b84e')
-    f.part('seed',vu,1.052+vh+.024,v,.016,.014,.016,'#fff5d2')
+    f.part('stone',vu,1.052+vh+.024,v,.016,.014,.016,'#fff5d2')
    }
   }
-  // 4) Pocket Rhythm Pod Duo & Colorful Wave Display Card (v = +0.30)
+  // 4) Pocket Rhythm Pod Duo & Colorful Wave Display Card
   {
-   const u=-.82,v=.30
+   const u=.82,v=.30
    // Coral-mint pocket rhythm pod tilted on a tiny stand
    f.part('box',u-.11,1.02,v,.12,.04,.09,'#3a2548')
    const p1=f.plane(u-.11,1.09,v,-.35)
    p1.p('box',0,0,0,.11,.12,.032,'#ff7e5c')
    p1.p('half',0,.06,0,.11,.045,.032,'#ff9878')
    p1.p('post',0,.03,.02,.032,.012,.032,'#131024',0,false,PI/2)
-   p1.p('band',0,.03,.024,.036,.036,.28,AQUA,0,true)
+   press(p1.P,0,.03,9,[[.036,.024,AQUA],[.029,.026,'#302042'],[0,.026,inkPulse]])
    p1.p('box',-.024,-.028,.02,.024,.024,.012,LIME,0,true)
-   p1.p('seed',.028,-.028,.02,.016,.016,.012,YEL,0,true)
+   p1.p('stone',.028,-.028,.02,.016,.016,.012,YEL,0,true)
    // Cobalt-tangerine mini spiral pod beside it
    f.part('box',u+.04,1.02,v,.11,.04,.09,'#3a2548')
    const p2=f.plane(u+.04,1.085,v,-.38)
    p2.p('post',0,0,0,.056,.03,.056,'#eee5f6',0,false,PI/2)
-   p2.p('band',0,0,.018,.044,.044,.3,COB,0,true)
-   p2.p('band',0,0,.022,.026,.026,.3,TAN,0,true)
-   p2.p('seed',0,0,.026,.014,.014,.014,'#fff4c2',0,true)
+   press(p2.P,0,0,10,[[.044,.023,COB],[.034,.024,ivoryPulse],[.026,.026,TAN],[0,.029,TAN]])
+   p2.p('stone',0,0,.026,.014,.014,.014,'#fff4c2',0,true)
    // Colorful geometric wave display card
    const wc=f.plane(u+.17,1.068,v+.02,-.24)
    wc.p('box',0,0,0,.11,.115,.014,'#251b3d')
@@ -1800,9 +2066,9 @@ export default function build(){
    wc.p('box',0,0,.009,.082,.018,.006,YEL,0,true)
    wc.p('box',0,-.026,.009,.082,.016,.006,AQUA,0,true)
   }
-  // 5) Playful Alien Acoustic Chime-Sprite Figurine on a brass disc plinth (v = +0.30)
+  // 5) Playful Alien Acoustic Chime-Sprite Figurine on a brass disc plinth
   {
-   const u=-1.24,v=.30
+   const u=1.24,v=.30
    f.part('post',u,1.018,v,.082,.036,.082,'#462a52')
    f.part('post',u,1.04,v,.074,.012,.074,'#e8a846')
    turned(...f.at(u,1.115,v),8,[[.048,-.068,'#1d5e66'],[.068,-.018,'#68ba2e'],[.062,.042,'#d4f03a'],[.024,.074,'#f8ff9e'],[0,.076,'#d4f03a']])
@@ -1814,7 +2080,7 @@ export default function build(){
    f.part('stone',u+.006,1.14,v+.076,.007,.007,.007,'#fffbe4',0,0,true)
    wire([f.at(u,1.185,v),f.at(u,1.23,v)],.007,gold)
    wire([f.at(u-.03,1.28,v),f.at(u-.024,1.236,v),f.at(u,1.224,v),f.at(u+.024,1.236,v),f.at(u+.03,1.28,v)],.007,gold)
-   f.part('seed',u+.06,1.095,v+.048,.024,.024,.024,CORAL,0,0,true)
+   f.part('stone',u+.06,1.095,v+.048,.024,.024,.024,CORAL,0,0,true)
   }
  }
  // Publish two batches. Alpha is per vertex, so all the soft-edged washes
