@@ -1011,6 +1011,38 @@ export function crewFeast(){
     for(const s of [-1,0,1])line([[x-.045,1.915,z-.492],[x+s*.06,1.85,z-.492],[x+.072,1.805,z-.474]],.007,silk,cream,4)
  }
 
+ // ======================================================================================
+ // 9. SERVERY SEED-POD CHANDELIER: faceted pod, orbiting fruit lanterns, brass ring, four cables
+ // ======================================================================================
+ {
+    const cx=-46.4, cz=5.55, cy=3.72
+    // Four taut cables to ceiling hooks, joined by a brass hoop that carries the satellites.
+    const hoop=Array.from({length:13},(_,i)=>[cx+.98*cos(tau*i/12),cy+.5,cz+.98*sin(tau*i/12)])
+    line(hoop,.02,brass,gold,4)
+    for(let i=0;i<4;i++){
+       const a=tau*(i+.5)/4, p=[cx+.98*cos(a),cy+.5,cz+.98*sin(a)]
+       rod(p,[cx+.3*cos(a),5.08,cz+.3*sin(a)],.014,brass,gold)
+       gem(cx+.3*cos(a),5.04,cz+.3*sin(a),.05,.035,.05,bark,brass,silk,5)
+    }
+    // Central cut-crystal pod with a crown and finial, hung on a short stem.
+    rod([cx,cy+.62,cz],[cx,5.08,cz],.02,brass,gold)
+    lantern(cx,cy,cz,.46,.62)
+    // Six satellite fruit lanterns on curved arms, alternating peach and hot-pink, with leaf tassels.
+    for(let i=0;i<6;i++){
+       const a=tau*i/6, x=cx+.98*cos(a), z=cz+.98*sin(a), h=cy-.22-.1*(i%2)
+       line([[cx,cy+.26,cz],[cx+.5*cos(a),cy+.5,cz+.5*sin(a)],[x,cy+.5,z],[x,h+.3,z]],.014,brass,silk,4)
+       lantern(x,h,z,.17,.25,i%2===0)
+       blade([x,h+.4,z],[x+.3*cos(a),h+.02,z+.3*sin(a)],[.02,.05,.02],[0,-.04,0],teal,i%2?'#66cc28':jade,lime)
+    }
+    // Hanging jewelled drops under the pod.
+    for(let i=0;i<5;i++){
+       const a=tau*i/5, x=cx+.22*cos(a), z=cz+.22*sin(a)
+       rod([x,cy-.62,z],[x,cy-.9-.12*(i%2),z],.008,brass,gold)
+       gem(x,cy-1.0-.12*(i%2),z,.06,.08,.06,berry,'#ff8c32',silk,5)
+    }
+    shadow(cx,.02,cz,.8,.8,.14)
+ }
+
  // One opaque draw each for fittings and workers. Only glass, steam and
  // soft pools of shade need blending. No point lights or additional textures.
  function flush(data,group,name,fade=false){
