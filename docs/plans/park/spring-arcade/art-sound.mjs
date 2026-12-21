@@ -671,7 +671,7 @@ export default function build(){
    capsule(a0,B+.02,.26,.62,.088,'#23272a',.012)
    for(const s of [-1,1])pl.p('box',a0+s*.07,B+.15,.1,.05,.34,.03,BLK)
    pl.p('box',a0,B-.03,.1,.19,.05,.03,BLK)
-   for(let k=0;k<5;k++)pl.p('seed',a0+(k-2)*.03,B-.12,.1,.011,.017,.011,GOLD)
+   for(let k=0;k<4;k++)pl.p('seed',a0+(k-1.5)*.03,B-.12,.1,.011,.017,.011,GOLD)
    latch(a0)
   }
  }
