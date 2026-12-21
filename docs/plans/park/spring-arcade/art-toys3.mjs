@@ -24,7 +24,7 @@ function canvasMat(key,cw,ch,draw,alpha=true){
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
   draw(cv.getContext('2d'),cw,ch)
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
+  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}))
  }
  return mats.get(key)
 }
@@ -365,11 +365,11 @@ export default function build(){
   const d=disp(PEP.x,PEP.z,PEP.face,F2)
   const VEL='#7a1a3a', CREAM='#f4ead2', BRASS='#c9a24a', NAVY='#16224f'
   d.p(0,.3,0,.3,.05,VEL);d.p(0,.3,.05,.22,.03,'#5a1030')                                 // velvet base disc
-  d.p(0,.3,.08,.022,1.62,BRASS)                                                          // brass pole
+  d.p(0,.3,.08,.022,1.645,BRASS)                                                         // brass pole (seated into header at 1.72)
   d.b(0,.3,1.72,.82,.05,.46,NAVY);d.b(0,.3,1.72,.86,.03,.5,'#0c1233')                   // header board (faces the aisle)
   d.pl2(pmHead,0,.34,1.95,.8,.4)
   // tiny daypack on a ledge, with the charm dangling from its zip pull
-  d.b(0,.3,.82,.56,.04,.36,'#d8c9a8')                                                    // ledge
+  d.b(0,.3,.82,.56,.36,.04,'#d8c9a8')                                                    // ledge (0.82..0.86, supports daypack and lower charm)
   d.b(0,.3,.86,.26,.14,.3,'#2c4aa0');d.b(0,.3,.86,.2,.03,.16,'#3a5cc0');d.b(0,.3,.97,.14,.03,.16,'#3a5cc0')
   d.b(-.1,.3,.9,.025,.14,.2,'#0c1233');d.b(.1,.3,.9,.025,.14,.2,'#0c1233')              // straps
   d.b(0,.3,1.12,.08,.03,.02,'#0c1233')
@@ -388,6 +388,7 @@ export default function build(){
   for(const [a,y] of [[-.28,1.52],[.28,1.38],[0,1.22]]){d.bm(0,.3,y+.02,a,.3,y+.02,.012,BRASS);d.s('seed',a,.3,y+.02,.02,.02,.02,BRASS);charm(a,.3,y)}
   d.s('seed',0,.3,1.725,.03,.03,.03,BRASS)
   charm(-.12,.38,.82)
+  d.bm(0,.3,.28,0,.495,.28,.01,BRASS)                                                    // standoff rod supporting front placard
   d.pl('pmplate',640,110,(a,w,h)=>header(a,w,h,'BACKPACK CHARMS','#f4ead2','#4a1f4a','#c0305a','MOON LIGHT AND STAR TAG'),0,.5,.28,.6,.1)
  }
 
@@ -397,16 +398,16 @@ export default function build(){
  // =====================================================================================================================
  {
   const d=disp(ARCH.x,ARCH.z,ARCH.face,F2)
-  d.b(0,.3,0,.9,.6,.56,'#6e707a');d.b(0,.3,.56,.96,.66,.05,'#4a4c56')                   // stone plinth
-  d.b(0,.3,.61,.9,.58,.02,'#7ab648')                                                      // moss top
-  d.pl('awword',768,160,awWord,0,.605,.28,.8,.17)
-  d.pl('awtag',384,128,awTag,.22,.605,.1,.3,.1)
-  // winding stone path across the top, leading toward the robot
-  for(let i=0;i<5;i++){const a=-.32+i*.14,dd=.12+i*.1+sin(i*1.3)*.05;d.b(a,dd+.05,.63,.15,.14,.012,'#d8d2c0')}
+  d.b(0,.3,0,.9,.6,.56,'#6e707a');d.b(0,.3,.56,.96,.66,.05,'#4a4c56')                   // stone plinth (body 0..0.56, front d=0.60; cap 0.56..0.61, front d=0.63)
+  d.b(0,.3,.61,.9,.58,.02,'#7ab648')                                                      // moss top (0.61..0.63; top surface = 0.63 m)
+  d.b(0,.604,.205,.75,.008,.15,'#2b2f38');d.pl('awword',768,160,awWord,0,.612,.28,.8,.17)
+  d.b(.22,.604,.058,.27,.008,.084,'#c8c2b4');d.pl('awtag',384,128,awTag,.22,.612,.1,.3,.1)
+  // winding stone path across the top (0.63..0.642), staying inside the moss and clear of the grounded wheels
+  for(let i=0;i<5;i++){const a=-.32+i*.14,dd=.12+i*.1+sin(i*1.3)*.05;d.b(a,dd+.05,.63,.15,.12,.012,'#d8d2c0')}
   // N50 remodel (geometry, Neon study as the modelling reference; #294 proportions kept): a tall egg-like orange shell on a low belly with a delicate lit
   // amber seam, a small brass monocular lens, a short bulb antenna, and THREE ribbed plum wheels: 1 front, 2 rear (as #294; Neon reversed this).
-  // The pod is turned a quarter toward the viewer. Local axes: l across, f forward, y up from the moss (0.64 m). k scales the whole pod.
-  const k=1.1,A=.04,D=.3,G=.64,T=.85,FA=-sin(T),FD=cos(T),RA=cos(T),RD=sin(T)
+  // The pod is turned a quarter toward the viewer. Local axes: l across, f forward, y up from the moss (0.63 m top; G=0.628 gives 2 mm tread bite). k scales the whole pod.
+  const k=1.1,A=.04,D=.3,G=.628,T=.85,FA=-sin(T),FD=cos(T),RA=cos(T),RD=sin(T)
   const L=(l,f,y)=>[A+k*(l*RA+f*FA),D+k*(l*RD+f*FD),G+k*y]
   const SH='#e8751a', BELLY='#c95f10', BRASS2='#c9a24a', PLUM='#4a2a62', RIB='#6b4688'
   d.s('seed',...L(0,0,.17),.2*k,.075*k,.2*k,BELLY)                                     // belly, clear of the moss
@@ -420,20 +421,30 @@ export default function build(){
   d.s('seed',...L(.05,-.06,.435),.03*k,.012*k,.03*k,BRASS2)
   d.tb([L(.05,-.06,.44),L(.05,-.05,.5),L(.065,-.03,.545),L(.09,-.01,.57)],.007,'#1c1820',false,true)
   d.s('seed',...L(.09,-.01,.585),.02*k,.02*k,.02*k,'#ffd27a',true)
-  // wheels: ribbed plum tyres (core + raised rings), brass hubs, brass struts to the belly. Rear pair at l = +-.21, front single wheel on a short fork.
+  // wheels: ribbed plum tyres (core + symmetric raised rings), brass hubs + axle pins, grounded contact shadow collars on the 0.63 m moss deck,
+  // and brass struts/fork joining hubs cleanly to the belly. Rear pair at l = +-.21, front single wheel on a braced fork.
   const R=.075
   const wheel=(l,f,w)=>{
-    const hw=w/2
+    const hw=w/2,[wa,wd]=L(l,f,0),rPad=hw*k+.0055
+    d.p(wa,wd,.63,rPad,.0035,'#3f6324')                                                 // outer compressed-moss shadow collar
+    d.p(wa,wd,.6305,rPad-.01,.004,'#263c16')                                            // inner tyre contact occlusion pad
     d.bm(...L(l-hw,f,R),...L(l+hw,f,R),R*k*.93,PLUM)
-    for(const o of [-.7,-.25,.25,.7])d.bm(...L(l+o*hw,f,R),...L(l+o*hw+.014,f,R),R*k,RIB)
-    d.bm(...L(l-hw-.012,f,R),...L(l+hw+.012,f,R),.03*k,BRASS2)
+    for(const o of [-.68,-.23,.23,.68])d.bm(...L(l+o*hw-.006,f,R),...L(l+o*hw+.006,f,R),R*k,RIB)
+    d.bm(...L(l-hw-.016,f,R),...L(l+hw+.016,f,R),.03*k,BRASS2)
+    d.bm(...L(l-hw-.02,f,R),...L(l+hw+.02,f,R),.015*k,'#8a6a22')
   }
   for(const sg of [-1,1]){
     wheel(sg*.21,-.1,.07)
-    d.bm(...L(sg*.13,-.1,.13),...L(sg*.18,-.1,R),.011*k,BRASS2)
+    d.bm(...L(sg*.11,-.09,.145),...L(sg*.162,-.1,R),.013*k,BRASS2)
+    d.s('seed',...L(sg*.135,-.095,.122),.022*k,.018*k,.022*k,'#8a6a22')                 // belly strut socket collar
+    d.s('seed',...L(sg*.162,-.1,R),.022*k,.022*k,.022*k,BRASS2)                         // inner hub axle knuckle
   }
   wheel(0,.27,.06)
-  for(const sg of [-1,1])d.bm(...L(sg*.04,.12,.13),...L(sg*.045,.27,R),.011*k,BRASS2)
+  for(const sg of [-1,1]){
+    d.bm(...L(sg*.042,.11,.14),...L(sg*.046,.27,R),.011*k,BRASS2)
+    d.s('seed',...L(sg*.046,.27,R),.018*k,.018*k,.018*k,BRASS2)                         // front fork axle boss
+  }
+  d.bm(...L(-.043,.155,.123),...L(.043,.155,.123),.01*k,BRASS2)                         // front fork cross-brace
  }
 
  // =====================================================================================================================
@@ -446,7 +457,7 @@ export default function build(){
   const d=disp(DOODLE.x,DOODLE.z,DOODLE.face,F0-.16)
   const BK='#121218', GOLD='#d4a21a'
   d.b(0,.4,0,1.34,.8,.62,'#2c2c36');d.b(0,.4,.62,1.4,.86,.05,'#1b1b24')                 // counter plinth
-  d.b(0,.84,.2,1.4,.02,.04,'#ffcf1a',true)
+  d.b(0,.81,.2,1.4,.02,.04,'#ffcf1a',true)
   // open case: tray flat on the counter, lid standing up behind with the logo inside
   d.b(0,.4,.67,1.28,.6,.1,BK);d.b(0,.4,.77,1.2,.5,.02,'#22222c')
   d.b(0,.12,.77,1.28,.04,.62,BK);d.pl2(dvLid,0,.145,1.08,1.22,.5)
@@ -459,17 +470,17 @@ export default function build(){
   d.bm(-.55,.3,.82,-.12,.3,.82,.034,GOLD);d.bm(-.12,.3,.82,-.03,.3,.82,.034,'#c98f12');d.s('spire',-.0,.3,.82,.034,.09,.034,'#b07a10',false,[0,0,-PI/2])
   d.bm(-.5,.3,.857,-.2,.3,.857,.01,'#ff8a1a',true)
   // marker: gold barrel, black grip, orange chisel tip, cap clip
-  d.bm(-.55,.5,.82,-.12,.5,.82,.032,GOLD);d.bm(-.12,.5,.82,-.02,.5,.82,.032,'#14101e');d.b(.04,.5,.82,.08,.05,.04,'#ff8a1a');d.b(-.4,.5,.855,.2,.012,.012,'#ffcf1a',true)
+  d.bm(-.55,.5,.82,-.12,.5,.82,.032,GOLD);d.bm(-.12,.5,.82,-.02,.5,.82,.032,'#14101e');d.b(.04,.5,.8,.08,.05,.04,'#ff8a1a');d.b(-.4,.5,.855,.2,.012,.012,'#ffcf1a',true)
   d.bm(-.55,.5,.82,-.5,.5,.82,.037,'#9a6f10')
   // brush: wooden handle with a hole, silver ferrule, white bristles
-  d.bm(-.55,.7,.82,-.2,.7,.82,.026,'#c68b4a');d.bm(-.2,.7,.82,-.1,.7,.82,.03,'#c8ced6');d.b(-.04,.7,.82,.1,.05,.05,'#f4f4f0');d.s('seed',-.5,.7,.82,.018,.018,.018,'#14101e')
-  // torn swatches on the right
-  for(const [i,k] of [[0,'crown'],[1,'check'],[2,'wash']])d.fl('dvsw'+k,256,128,(a,w,h)=>dvSwatch(a,w,h,k),.48,.2+i*.2+.1,.785,.34,.14,0)
+  d.bm(-.55,.7,.82,-.2,.7,.82,.026,'#c68b4a');d.bm(-.2,.7,.82,-.1,.7,.82,.03,'#c8ced6');d.b(-.04,.7,.795,.1,.05,.05,'#f4f4f0');d.s('seed',-.5,.7,.82,.018,.018,.018,'#14101e')
+  // torn swatches on the right (flush on inner tray top 0.79)
+  for(const [i,k] of [[0,'crown'],[1,'check'],[2,'wash']])d.fl('dvsw'+k,256,128,(a,w,h)=>dvSwatch(a,w,h,k),.48,.2+i*.2+.1,.794,.34,.14,0)
   // three strokes rise out of the tool tips, like a drawing taking off
   d.tb([[-.02,.3,.85],[.05,.3,1.02],[-.1,.28,1.16],[.08,.25,1.3],[.0,.22,1.44]],.024,'#ffcf1a',true,true)
   d.tb([[.02,.5,.85],[.08,.46,1.0],[.0,.4,1.08],[.1,.34,1.18],[.02,.3,1.28],[.12,.26,1.36]],.024,'#ff8a1a',true,false)
   d.tb([[.1,.7,.85],[.2,.6,.98],[.34,.52,1.08],[.3,.4,1.22],[.18,.34,1.34]],.03,'#2e6af0',true,true)
-  d.pl('dvplate',640,110,(a,w,h)=>header(a,w,h,'THREE STROKE KIT','#ffcf1a','#121218','#ec3f9a','CRAYON  MARKER  BRUSH'),0,.655,.45,.9,.15)
+  d.pl('dvplate',640,110,(a,w,h)=>header(a,w,h,'THREE STROKE KIT','#ffcf1a','#121218','#ec3f9a','CRAYON  MARKER  BRUSH'),0,.812,.45,.9,.15)
  }
 
  // =====================================================================================================================
@@ -518,11 +529,12 @@ export default function build(){
   // base: octagonal steel plinth, star button on the face, crank on the side
   d.p(0,.4,.82,.3,.1,CH);d.p(0,.4,.92,.26,.05,'#2a2a30')
   for(let i=0;i<8;i++){const an=i*tau/8+PI/8;d.s('box',.285*sin(an),.4+.285*cos(an),.86,.12,.1,.08,'#5a5a66',false,[0,-an,0])}
-  d.p(0,.67,.94,.085,.045,'#a31717');d.p(0,.67,.975,.07,.025,RED)
+  d.p(0,.67,.82,.085,.165,'#a31717');d.p(0,.67,.975,.07,.025,RED)
   d.fl('postar',128,128,poStarTop,0,.67,1.002,.14,.14)
-  d.p(.28,.4,.94,.03,.1,'#2a2a30')
+  d.p(.28,.4,.9,.03,.14,'#2a2a30')
   d.bm(.3,.4,1.0,.43,.4,.9,.014,'#c8ced6');d.s('seed',.44,.4,.9,.035,.035,.035,'#e03030')            // crank arm and knob, mid turn
-  // the stack: nine red rings, half extended
+  // the stack: nine red rings on an inner bellows core, half extended
+  d.p(0,.4,.97,.115,.49,'#7a1010')
   for(let i=0;i<9;i++){const y=.99+i*.052;d.p(0,.4,y,.17,.035,i%2?DRED:RED)}
   d.p(0,.4,1.46,.19,.05,'#2a2a30')
   // three glowing rings travelling up the column
@@ -586,14 +598,16 @@ export default function build(){
   d.bm(LE[0],.29,LE[1],RE[0],.29,RE[1],.017,GREY);d.s('seed',PV[0],.31,PV[1],.032,.032,.02,'#8f98ab');d.s('seed',LE[0],.31,LE[1],.022,.022,.015,'#8f98ab');d.s('seed',RE[0],.31,RE[1],.022,.022,.015,'#8f98ab')
   // lime scoop cup, raised well off the base (underside .16+ above it), linked to the lever's left end; it tips with the lever
   const CC=[LE[0]-.05,LE[1]+.1]
-  d.bm(LE[0],.24,LE[1],CC[0]+.02,.2,CC[1]-.05,.014,GREY)
+  d.bm(LE[0],.29,LE[1],CC[0]+.02,.2,CC[1]-.05,.014,GREY)
   d.s("dome",CC[0],.17,CC[1],.17,.13,.15,LIMEB,false,[PI,0,-(phi-.15)*.6]);d.s('seed',CC[0],.17,CC[1]-.003,.15,.014,.13,LIMED,false,[0,0,-(phi-.15)*.6])
   // red accordion mast and the smiling star
   const MA=RE[0]+.0,MY=RE[1]+.0
   d.p(MA,.2,.67,.085,.2,LIMEB);d.p(MA,.2,.67,.11,.03,LIMED)
+  d.bm(RE[0],.29,RE[1],MA,.2,MY,.012,GREY)                                                     // lever-to-mast clevis pin
   const nd=6,sp=STAR_UP?.036:.021
   for(let i=0;i<nd;i++)d.p(MA,.2,MY+.02+i*sp,.075-.006*(i%2),.016,'#d82a2a')
   const SY=MY+.02+nd*sp+.12
+  d.p(MA,.2,.85,.032,SY-.88,'#a31717')                                                         // inner accordion mast core from base to star stem
   d.p(MA,.2,SY-.1,.03,.07,'#d82a2a')
   d.pl('posmile',256,256,poSmileStar,MA,.215,SY,.25,.25)
   d.pl('posmile',256,256,poSmileStar,MA,.19,SY,.25,.25)

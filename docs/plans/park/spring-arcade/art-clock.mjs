@@ -61,9 +61,50 @@ function gear(ax,cx,h,cz,r,teeth,thick,c,jewel=true,phase=0){
  if(jewel)ctx.put('seed',cx+(ax==='x'?-.012:0),y,cz+(ax==='z'?-.012:0),r*.075,r*.075,r*.075,AMB,0,0,0,true)
 }
 
+// Orientation aligning a torus ('band', hole along local +Z) perpendicular to a plan-space tangent.
+function qAxisZ(tan){
+ const z=V(...tan).normalize()
+ const x=new T.Vector3().crossVectors(new T.Vector3(0,1,0),z)
+ if(x.lengthSq()<1e-4)x.set(1,0,0)
+ x.normalize()
+ const y=new T.Vector3().crossVectors(z,x).normalize()
+ return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))
+}
+// Wall bracket: horizontal brass arm plus downward diagonal knee brace from under the rail to a wall plane.
+function wallBracket(p,ax,val,drop=.28){
+ const {beam,put}=ctx,pp=[p[0],p[1]-.02,p[2]]
+ const q=ax==='x'?[val,p[1]-.02,p[2]]:[p[0],p[1]-.02,val]
+ beam(pp,q,.014,BR2)
+ beam(pp,[q[0],q[1]-drop,q[2]],.012,BR2)
+ put('seed',pp[0],pp[1],pp[2],.024,.018,.024,BR2)
+}
+// Overhead stirrup-yoke hanger for the arc across the west aisle: clears rails and marble, anchors to ceiling soffit.
+function arcHanger(P,i,w,topH=4.62){
+ const {beam,put}=ctx,p=P[i]
+ const t=P[Math.min(P.length-1,i+1)].clone().sub(P[Math.max(0,i-1)]).normalize()
+ const lat=new T.Vector3().crossVectors(t,new T.Vector3(0,1,0)).normalize(),s=w/2+.045
+ const L0=[p.x+lat.x*s,p.y-.025,p.z+lat.z*s],R0=[p.x-lat.x*s,p.y-.025,p.z-lat.z*s]
+ const L1=[L0[0],p.y+.17,L0[2]],R1=[R0[0],p.y+.17,R0[2]],top=[p.x,p.y+.27,p.z]
+ beam(L0,R0,.012,BR2);put('seed',L0[0],L0[1],L0[2],.022,.022,.022,BR2);put('seed',R0[0],R0[1],R0[2],.022,.022,.022,BR2)
+ beam(L0,L1,.009,BR);beam(R0,R1,.009,BR);beam(L1,top,.009,BR);beam(R1,top,.009,BR)
+ put('post',top[0],top[1],top[2],.024,.045,.024,BR2)
+ beam(top,[p.x,Y(topH+.04),p.z],.012,BR)
+ put('post',p.x,Y(topH),p.z,.055,.035,.055,BR2)
+}
+// Twin-rod saddle hanger for the hung north-opening bridge: sits flush under the timber bed, clears rails and marble.
+function bridgeHanger(P,i,w,topH=4.64){
+ const {beam,put}=ctx,p=P[i]
+ const t=P[Math.min(P.length-1,i+1)].clone().sub(P[Math.max(0,i-1)]).normalize()
+ const lat=new T.Vector3().crossVectors(t,new T.Vector3(0,1,0)).normalize(),s=w/2+.045,c=s+.025
+ const L0=[p.x+lat.x*s,p.y-.025,p.z+lat.z*s],R0=[p.x-lat.x*s,p.y-.025,p.z-lat.z*s]
+ beam(L0,R0,.013,BR2);put('seed',L0[0],L0[1],L0[2],.024,.024,.024,BR2);put('seed',R0[0],R0[1],R0[2],.024,.024,.024,BR2)
+ beam(L0,[L0[0],Y(topH+.03),L0[2]],.011,BR);beam(R0,[R0[0],Y(topH+.03),R0[2]],.011,BR)
+ plank([p.x+lat.x*c,Y(4.615),p.z+lat.z*c],[p.x-lat.x*c,Y(4.615),p.z-lat.z*c],.055,.035,BR2)
+}
+
 // Rail: two brass rails over a timber bed, following a smooth path of [x, h, z]; optional brackets to a wall plane.
 function track(pts,{w=.17,rail=.02,wall=null,gap=.9,bed=TIM2}={}){
- const {tube,beam}=ctx
+ const {tube}=ctx
  const cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],Y(p[1]),p[2])),false,'centripetal')
  const n=Math.max(6,Math.ceil(cv.getLength()/.28)),P=cv.getPoints(n)
  const L=[],R=[]
@@ -77,11 +118,9 @@ function track(pts,{w=.17,rail=.02,wall=null,gap=.9,bed=TIM2}={}){
    let acc=gap*.5
    for(let i=1;i<n;i++){
      acc+=P[i].distanceTo(P[i-1]);if(acc<gap)continue;acc=0
-     const p=P[i],[ax,val]=wall,pp=[p.x,p.y-.02,p.z]
-     const q=ax==='x'?[val,p.y-.02,p.z]:[p.x,p.y-.02,val]
+     const p=P[i],[ax,val]=wall
      if(Math.abs((ax==='x'?p.x:p.z)-val)>.7)continue
-     beam(pp,q,.014,BR2)
-     beam([...pp].map((v,k)=>k===1?v-.28:v),q.map((v,k)=>k===1?v-.02:v),.012,BR2)   // diagonal brace under the arm
+     wallBracket([p.x,p.y,p.z],ax,val)
    }
  }
  return P
@@ -185,16 +224,24 @@ export default function build(){
  const hx=helix(CX,CZ,.3,1.0,2.4,0,PI*3,26)
  tube(hx,.03,BR,false,true);tube(helix(CX,CZ,.3,1.0,2.4,0,PI*3,26).map(p=>[CX+(p[0]-CX)*.78,p[1]+.05,CZ+(p[2]-CZ)*.78]),.012,BR,false,true)
  for(let i=1;i<hx.length;i+=3)beam([CX,hx[i][1],CZ],hx[i],.008,BR2)
+ // Launch cup arm and braced takeoff bracket anchoring the corkscrew-to-arc junction to the chime mast.
+ beam([CX,Y(.98),CZ],[CX+.3,Y(.98),CZ],.012,BR2);put('post',CX,Y(.98),CZ,.05,.035,.05,BR2)
+ put('post',CX,Y(2.38),CZ,.058,.05,.058,BR2);put('post',CX,Y(2.12),CZ,.052,.04,.052,BR2)
+ beam([CX,Y(2.38),CZ],[CX-.3,Y(2.38),CZ],.016,BR2);beam([CX,Y(2.12),CZ],[CX-.3,Y(2.38),CZ],.013,BR2)
+ put('seed',CX-.3,Y(2.38),CZ,.036,.028,.036,BR2)
  put('seed',CX+.3,Y(.98),CZ,.1,.045,.1,BR2)
  marble(CX+.3,1.09,CZ,'#74ffec')                                   // marble 1: launch
  const arcEnd=[-35.2,2.62,43.3]
  const arc=track([[CX-.3,2.4,CZ],[-34.3,2.42,41.4],[-34.9,2.5,42.4],arcEnd],{w:.17})
+ for(const i of [4,8])arcHanger(arc,i,.17)
 
  // ====================================================================================================================
  // WEST RUN along the stair wall (x -35.2, within 0.3 m of the panel), through two wind-up toy stations.
  // ====================================================================================================================
  const WX=-35.2
  track([arcEnd,[WX,2.35,43.85],[WX,2.04,44.3]],{w:.16,wall:['x',-35.41]})
+ wallBracket([arcEnd[0],Y(arcEnd[1]),arcEnd[2]],'x',-35.41)
+ wallBracket([WX,Y(2.04),44.28],'x',-35.41)
  // ---- Station 1 "Tick-Top": a spring-legged top that bounces each marble up to the next rail
  {
    const cx=-35.17,cz=44.65,h0=1.0
@@ -237,6 +284,7 @@ export default function build(){
    }
  }
  track([[WX,2.04,44.9],[WX,2.35,45.4],[WX,2.55,46.2],[WX,2.3,46.65]],{w:.16,wall:['x',-35.41]})
+ wallBracket([WX,Y(2.07),44.95],'x',-35.41);wallBracket([WX,Y(2.31),46.62],'x',-35.41)
  // ---- Station 2 "Cog Strider": three legs, a cog torso, a lantern head and a basket arm that lifts the marble
  {
    const cx=-35.17,cz=47.35,h0=1.4
@@ -252,6 +300,7 @@ export default function build(){
    put('post',cx,Y(h0+.98),cz+.3,.06,.02,.06,AMB,qOrient([1,0,0],[0,0,1]),0,0,true)   // wind key
  }
  track([[WX,2.1,47.0],[WX,2.55,47.8],[WX,3.05,48.7],[WX,3.35,49.9],[WX,3.55,50.9],[-35.0,3.68,51.4],[-34.6,3.72,51.5]],{w:.16,wall:['x',-35.41]})
+ wallBracket([WX,Y(2.1),47.0],'x',-35.41,.26)
 
  // ---- Optional companion: a small Turning Tree mechanism sample for the L3/I stock ("beside the marble clock")
  {
@@ -273,6 +322,7 @@ export default function build(){
  // ====================================================================================================================
  const NZ=51.5
  track([[-34.6,3.72,NZ],[-34.0,3.76,NZ],[-33.3,3.86,NZ],[-32.5,4.0,NZ],[-31.4,4.2,NZ]],{w:.16,wall:['z',51.81]})
+ wallBracket([-34.6,Y(3.72),NZ],'z',51.81);wallBracket([-31.4,Y(4.2),NZ],'z',51.81)
  {
    // a brass crescent bob swings from a pivot on the panel and nudges the rail's tipping lever
    const pv=[-32.95,Y(4.12),51.69],L=1.0,an=.44,bob=[pv[0]+L*sin(an),pv[1]-L*cos(an),51.69]
@@ -282,12 +332,9 @@ export default function build(){
    beam([bob[0]-.05,bob[1]+.28,51.62],[-32.5,Y(3.97),NZ],.012,BR2)   // trip rod up to the rail lever
    put('seed',-32.5,Y(4.02),NZ,.045,.045,.045,CORAL)
  }
- // bridge across the north opening, hung from the ceiling on brass rods
+ // bridge across the north opening, hung from the ceiling on twin brass rods cradling the timber bed
  const bridge=track([[-31.4,4.2,NZ],[-30.2,4.17,NZ],[-29.0,4.08,NZ],[-27.8,3.94,NZ],[-26.65,3.74,51.45]],{w:.24,rail:.024})
- for(const x of [-30.4,-28.9,-27.5]){
-   const t=(x+31.4)/4.75,h=4.2-.46*t*t*.9
-   beam([x,Y(h+.07),NZ],[x,FL+4.7,NZ],.012,BR);put('seed',x,Y(h+.09),NZ,.035,.03,.035,BR2)
- }
+ for(const i of [4,9,14])bridgeHanger(bridge,i,.24)
  box(-29.0,Y(4.64),NZ,4.8,.06,.14,TIM);box(-29.0,Y(4.64),NZ,4.8,.02,.2,BR2)           // ceiling batten the rods hang from
  marble(-29.0,4.17,NZ,CREAM)                                      // marble 3: crossing
 
@@ -308,15 +355,29 @@ export default function build(){
    disc(-26.335,Y(3.45),bz+.25,.1,.03,[1,0,0],BR2);put('seed',-26.35,Y(3.45),bz+.25,.03,.03,.03,AMB,0,0,0,true)   // wind key plate
    // glass chute from the bloom, hugging the east post and falling to the bowl
    const chute=[[-26.6,3.38,51.05],[-26.58,3.1,50.85],[-26.55,2.5,50.62],[-26.55,1.9,50.4],[-26.62,1.4,50.28],[-26.85,1.05,50.3],[-27.1,.96,50.45]]
+   const chuteCv=new T.CatmullRomCurve3(chute.map(p=>new T.Vector3(p[0],Y(p[1]),p[2])))
    tube(chute.map(p=>[p[0],Y(p[1]),p[2]]),.045,GLASS,false,true)
    box(-26.25,Y(1.32),50.45,.07,2.64,.45,TIM)
+   // Bloom exit ferrule and shelf pass-through grommet with back-plate bracket.
+   put('band',-26.6,Y(3.38),51.05,.056,.056,.28,BR,qAxisZ(chuteCv.getTangent(0).toArray()))
+   put('band',-26.58,Y(3.1),50.85,.058,.058,.32,BR,PI/2,0,0)
+   beam([-26.3,Y(3.1),50.85],[-26.525,Y(3.1),50.85],.016,BR2)
    for(const [x,h,z] of chute.slice(2,5)){
-     beam([-26.25,Y(h),z],[x,Y(h),z],.018,BR2)
+     beam([-26.25,Y(h),z],[x+.056,Y(h),z],.018,BR2)
      put('band',x,Y(h),z,.061,.061,.26,BR,PI/2,0,0)
    }
+   // Catch-bowl rim cradle supporting the lower chute bend and brass nozzle lip at the mouth.
+   const rimP=chuteCv.getPoint(.924),rimT=chuteCv.getTangent(.924)
+   put('band',rimP.x,rimP.y,rimP.z,.056,.056,.28,BR,qAxisZ(rimT.toArray()))
+   beam([rimP.x,Y(.82),rimP.z],[rimP.x,rimP.y-.052,rimP.z],.014,BR2)
+   put('seed',rimP.x,Y(.82),rimP.z,.03,.024,.03,BR2)
+   put('band',-27.1,Y(.96),50.45,.05,.05,.26,BR,qAxisZ(chuteCv.getTangent(1).toArray()))
    marble(-26.55,2.05,50.45,'#c9a0ff')                              // marble 4: in the chute
-   // bridge's last rail runs into the bloom
+   // bridge's last rail runs into the bloom, anchored at the east gallery panel clear of the wind key plate
    track([[-26.65,3.74,51.45],[-26.56,3.55,51.25],[bx,bh+.08,bz]],{w:.15})
+   beam([-26.65,Y(3.72),51.45],[-26.28,Y(3.72),51.45],.014,BR2)
+   beam([-26.65,Y(3.72),51.45],[-26.28,Y(3.44),51.62],.012,BR2)
+   put('seed',-26.65,Y(3.72),51.45,.024,.018,.024,BR2)
  }
  // catch bowl at child height (rim 0.82 m) on a pedestal, with a lit pearl at its heart
  {

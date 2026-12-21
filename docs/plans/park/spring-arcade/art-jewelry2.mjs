@@ -45,6 +45,23 @@ export default function build(){
  const f=frame(WALL,FY,CZ,PI)
  const BAY=[-1.5,0,1.5]                       // bay centres along u (Glass Grove, Virelight, Crystal Cradle), bays 1.5 m wide
  const DECK=.86                               // case floor
+ const UP=new T.Vector3(0,1,0)
+ // Tapered cylinder (flute) between two world points: radius r at a, tapering cleanly to 0.62*r at b.
+ function taperBeam(a,b,r,c,lit=false){
+  const u=V(...b).sub(V(...a)),len=u.length()
+  if(len<1e-5)return
+  const dir=u.clone().normalize()
+  const q=dir.y<-.9999?qz(PI):new T.Quaternion().setFromUnitVectors(UP,dir)
+  put('flute',(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,len,r,c,q,0,0,lit)
+ }
+ // Sculpted tapered stanchion in a face frame: stepped brass foot, tapered fluted shaft, flared capital, optional finial bead.
+ function stanchion(fr,u,h0,h1,v,r,col,cap=false){
+  const foot=.022,neck=.026,shaft=Math.max(.02,h1-h0-foot-neck)
+  fr.part('post',u,h0+foot/2,v,r*1.35,foot,r*1.35,GOLD2)
+  fr.part('flute',u,h0+foot+shaft/2,v,r,shaft,r,col)
+  fr.part('flute',u,h1-neck/2,v,r*1.05,neck,r*1.05,GOLD2,PI)
+  if(cap)fr.part('seed',u,h1+.009,v,r*.9,r*.9,r*.9,col)
+ }
 
  // ---- Counter, back panel and sign -----------------------------------------------------------------------------
  f.part('box',0,1.3,.05,L+.2,2.6,.1,PLUM2)                                    // back panel on the wall
@@ -52,41 +69,53 @@ export default function build(){
  f.part('box',0,2.28,.1,L-.1,.5,.03,'#1a0c2a')                                // dark header plate
  f.part('box',0,2.28,.12,L-.2,.02,.02,GOLD,0,0,true)
  sign('Jewelry',...f.at(0,2.3,.13),2.8,.42,'#1a0c2a',f.ry,'#ffd98a')
+ // recessed gold-beveled gallery backings per bay so jewelry silhouettes pop off the plum wall
+ for(const u of BAY){
+  f.part('box',u,1.46,.103,1.34,1.12,.012,GOLD2)
+  f.part('box',u,1.46,.107,1.28,1.06,.012,'#1f1035')
+ }
  f.part('box',0,.425,.45,L,.85,.9,PLUM)                                       // counter body
  f.part('box',0,.12,.905,L-.1,.05,.01,'#ffcf6a',0,0,true)                      // lit gold trim at the toe
  f.part('box',0,.855,.45,L+.04,.04,.94,GOLD)                                  // gold top rim
  f.part('box',0,DECK+.005,.45,L-.06,.01,.84,CREAM)                            // cream felt deck
- // glass case frames: gold posts at the bay joints and a top rail front and back (the glass itself is left clear)
+ // glass case frames: sculpted tapered gold stanchions at the bay joints and clean cross rails (front rail omitted for cart-height sightlines)
  for(let i=0;i<=3;i++){
   const u=-L/2+.03+i*(L-.06)/3
-  for(const v of [.06,.86])f.part('box',u,(DECK+1.25)/2,v,.035,1.25-DECK,.035,GOLD)
+  for(const v of [.06,.86])stanchion(f,u,DECK,1.25,v,.017,GOLD,v>.5)
+  f.part('box',u,1.25,.46,.024,.024,.8,GOLD)                                 // cross rails aligned to bay joints so displays stay unobstructed
  }
- f.part('box',0,1.25,.06,L,.035,.035,GOLD)                                    // back top rail only, so the front stays open at cart height
- for(let i=0;i<3;i++)f.part('box',-L/2+.03+(i+.5)*(L-.06)/3,1.25,.46,.03,.03,.8,GOLD)   // short cross rails
- // bay name plates on the counter front
- for(const [u,name,bg,fg] of [[BAY[0],'Glass Grove','#efe3c8','#7a5a1c'],[BAY[1],'Virelight','#0b2f33','#ffd98a'],[BAY[2],'Calyx Prisms','#2a1540','#ffd98a']])
-  sign(name,...f.at(u,.5,.912),1.1,.24,bg,f.ry,fg)
+ f.part('box',0,1.25,.06,L,.028,.028,GOLD)                                    // back top rail only, so the front stays open at cart height
+ // bay name plates on the counter front with brass backing bevels
+ for(const [u,name,bg,fg] of [[BAY[0],'Glass Grove','#efe3c8','#7a5a1c'],[BAY[1],'Virelight','#0b2f33','#ffd98a'],[BAY[2],'Calyx Prisms','#2a1540','#ffd98a']]){
+  f.part('box',u,.5,.904,1.15,.28,.012,GOLD2)
+  f.part('box',u,.5,.907,1.12,.25,.01,GOLD)
+  sign(name,...f.at(u,.5,.913),1.1,.24,bg,f.ry,fg)
+ }
 
  // ---- Bay A: Glass Grove light tree (#111) ------------------------------------------------------------------------
  // Gold stem, gold branches and crystal leaves that glow (lit). The tree stands on the case top, as in the image, with the
- // wooden parts tray inside the case below. About 1.0 m tall, 1.8x the real light tree so it reads at cart height.
+ // wooden parts tray angled inside the case below. About 1.0 m tall, 1.8x the real light tree so it reads at cart height.
  {
   const u0=BAY[0],H0=1.27
+  for(const v of [.28,.64])f.part('box',u0,1.245,v,1.46,.02,.02,GOLD2)       // twin bearer rails spanning Bay A joints under the pad
+  f.part('box',u0,H0-.014,.46,.72,.016,.72,GOLD2)                             // brass bevel under the pad
   f.part('box',u0,H0-.01,.46,.7,.03,.7,CREAM)                                 // pad closing the case top under the tree
-  f.part('post',u0,H0+.025,.46,.46,.04,.46,GOLD)                              // gold foot
-  f.part('post',u0,H0+.06,.46,.32,.035,.32,GOLD2)
+  f.part('box',u0,H0+.008,.46,.6,.012,.6,PLUM2)                               // dark velvet inlay so the gold foot pops cleanly
+  f.part('post',u0,H0+.026,.46,.22,.028,.22,GOLD)                             // stepped circular gold foot (radius 0.22 m = 0.44 m across)
+  f.part('flute',u0,H0+.056,.46,.16,.036,.16,GOLD2)                           // tapered upper plinth
+  f.part('flute',u0,H0+.09,.46,.06,.04,.06,GOLD)                              // stem root collar
   const at=(du,hh)=>f.at(u0+du,H0+.07+hh,.46)
-  const br=(a,b,r=.014)=>beam(at(...a),at(...b),r,GOLD)
-  br([0,0],[0,.36],.022)                                                      // stem
+  const br=(a,b,r=.015)=>taperBeam(at(...a),at(...b),r,GOLD)
+  br([0,0],[0,.36],.026)                                                      // tapered main stem
   const prim=[[-.36,.66],[.38,.64],[-.17,.86],[.2,.9],[-.02,.98],[-.5,.5],[.52,.48]]
-  for(const p of prim)br([0,.34],p)
+  for(const p of prim)br([0,.34],p,.015)
   const leaves=[]
   for(const [pu,ph] of prim){
    const n=pu===-.02?3:2
    for(let k=0;k<=n;k++){
     const a=(k/n-.5)*2.1+(pu<-.1?-.5:pu>.1?.5:0)                              // leaf angles off vertical
     const lu=pu+sin(a)*.13,lh=ph+cos(a)*.13
-    br([pu,ph],[lu*.8+pu*.2,lh*.8+ph*.2],.008)
+    br([pu,ph],[lu*.8+pu*.2,lh*.8+ph*.2],.009)
     leaves.push([lu,lh,a])
    }
   }
@@ -95,60 +124,96 @@ export default function build(){
    const [x,y,z]=[X,Y,Z]
    put('seed',x,y,z,.05,.14,.05,i%4===1?WARM:ICE,qy(f.ry).multiply(qz(-a)),0,0,true)
   })
-  put('seed',...at(-.02,1.1),.07,.17,.07,'#ffffff',qy(f.ry),0,0,true)             // tall crown crystal
-  // parts tray inside the case: oak tray with twelve leaf crystals, three gold branch pieces and the foot disc
-  const tu=u0-.05,tv=.46
-  f.part('box',tu,DECK+.03,tv,.72,.05,.48,OAK)
-  f.part('box',tu,DECK+.058,tv,.66,.012,.42,OAK2)
-  for(let r=0;r<3;r++)for(let c=0;c<4;c++)f.part('seed',tu-.27+c*.1,DECK+.085,tv+.12-r*.1,.05,.025,.075,ICE,0,0,true)
-  for(let k=0;k<3;k++)f.part('post',tu+.2+k*.045,DECK+.09,tv-.04,.014,.13,.014,GOLD,PI/2-.25-k*.08)
-  f.part('post',tu+.22,DECK+.09,tv-.15,.14,.02,.14,GOLD)
+  put('flute',...at(-.02,1.01),.032,.045,.032,GOLD2,qy(f.ry).multiply(qz(PI)),0,0)  // small calyx cup under the crown crystal
+  put('seed',...at(-.02,1.1),.07,.17,.07,'#ffffff',qy(f.ry),0,0,true)               // tall crown crystal
+  // angled parts tray inside the case: oak tray with contrasting navy-velvet liner, physical standoffs, 12 leaf crystals, 3 tapered gold branches and foot disc
+  const tu=u0-.02,tv=.48
+  f.part('box',tu,DECK+.025,tv+.06,.66,.05,.32,PLUM2)                         // low velvet cradle base
+  f.part('box',tu,DECK+.006,tv+.06,.68,.012,.34,GOLD2)                        // brass base trim
+  for(const du of [-.24,.24])stanchion(f,tu+du,DECK,DECK+.22,tv-.15,.016,GOLD2)   // twin tapered brass riser props behind the angled tray
+  const tr=f.plane(tu,DECK+.155,tv,-1.08),tp=tr.p
+  tp('box',0,0,0,.74,.48,.034,OAK)                                            // oak tray body
+  for(const sb of [-1,1])tp('box',0,sb*.225,.022,.74,.03,.02,OAK2)            // top/bottom oak bevel rims
+  for(const sa of [-1,1])tp('box',sa*.355,0,.022,.03,.42,.02,OAK2)            // left/right oak bevel rims
+  tp('box',0,0,.017,.68,.42,.008,'#dfd0ae')                                   // champagne inner bevel
+  tp('box',0,0,.021,.65,.39,.012,'#1b1738')                                   // contrasting dark navy-velvet liner
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+   const la=-.255+c*.098,lb=.11-r*.105
+   tp('post',la,lb,.032,.008,.016,.008,GOLD2,0,false,PI/2)                    // physical brass standoff pin
+   tp('seed',la,lb,.046,.038,.062,.02,ICE,0,true)                             // twelve glowing leaf crystals
+  }
+  for(let k=0;k<3;k++){
+   const ba=.17+k*.052,bb=.07
+   tp('box',ba,bb,.03,.014,.14,.008,'#2c2552',-.18-k*.07)                     // velvet cradle channel
+   tp('flute',ba,bb,.043,.011,.135,.011,GOLD,-.18-k*.07)                      // three tapered gold branch pieces
+  }
+  tp('post',.21,-.1,.031,.082,.012,.082,PLUM2,0,false,PI/2)                   // dark velvet standoff ring
+  tp('post',.21,-.1,.042,.075,.016,.075,GOLD,0,false,PI/2)                    // gold foot disc (radius 0.075 m = 0.15 m across)
+  tp('flute',.21,-.1,.054,.048,.014,.048,GOLD2,0,false,PI/2)                  // stepped foot boss
  }
 
  // ---- Bay B: Virelight brooch with its glow (#146) --------------------------------------------------------------
  // Round brooch: gold knurled rim, black lacquer face, a ring of 16 lit teal beads round a lit teal moonstone, and 18 fine gold
- // circuit spokes ending in beads. A gold triangle sits at the foot of the rim and a small gold loop at the side. It lies on dark
- // teal velvet in a gold tray tilted toward the shopper, with a lit teal pool under it. About 0.5 m across, 4x the real brooch.
+ // circuit spokes ending in beads. A gold triangle sits at the foot of the rim and a small gold loop at the side. It rests on dark
+ // teal velvet in a beveled gold tray on a grounded brass easel tilted toward the shopper, lifted on a brass standoff over a lit teal pool.
  {
-  const u0=BAY[1],pl=f.plane(u0,DECK+.23,.46,-.85),p=pl.p
-  p('box',0,0,0,.82,.6,.03,GOLD)                                              // gold tray
-  p('box',0,0,.018,.76,.54,.02,'#0b4a4a')                                      // dark teal velvet
-  p('post',0,0,.032,.68,.008,.68,'#0f8f88',0,true,PI/2)                        // lit teal pool: the glow outside the rim
-  p('post',0,0,.05,.52,.06,.52,GOLD,0,false,PI/2)                               // knurled gold rim
-  for(let k=0;k<36;k++){const a=k*PI/18;p('box',.26*cos(a),.26*sin(a),.05,.035,.012,.04,GOLD2,a)}   // knurl teeth
-  p('post',0,0,.062,.43,.05,.43,'#0b0d12',0,false,PI/2)                         // black lacquer face
-  p('seed',0,0,.095,.09,.09,.05,'#3fffe6',0,true)                               // moonstone, lit
-  p('seed',0,0,.08,.125,.125,.03,'#0f8f88',0,true)
-  for(let k=0;k<16;k++){const a=k*PI/8;p('seed',.1*cos(a),.1*sin(a),.09,.022,.022,.015,'#5dfff0',0,true)}   // lit bead ring
+  const u0=BAY[1]
+  // grounded easel base and twin tapered brass support struts under the tilted tray
+  f.part('box',u0,DECK+.008,.55,.8,.014,.36,GOLD2)
+  f.part('box',u0,DECK+.022,.55,.76,.032,.32,'#082c2e')
+  for(const du of [-.26,.26])stanchion(f,u0+du,DECK,DECK+.29,.31,.017,GOLD2)
+  f.part('box',u0,DECK+.15,.31,.52,.018,.018,GOLD)                            // horizontal brass stretcher bar
+  const pl=f.plane(u0,DECK+.215,.49,-.94),p=pl.p
+  p('box',0,0,0,.84,.64,.032,GOLD)                                            // gold tray base
+  for(const sb of [-1,1])p('box',0,sb*.305,.022,.84,.03,.022,GOLD2)           // raised beveled gold gallery lip
+  for(const sa of [-1,1])p('box',sa*.405,0,.022,.03,.58,.022,GOLD2)
+  p('box',0,0,.018,.78,.58,.012,'#d8c89e')                                    // contrasting champagne inner bevel
+  p('box',0,0,.024,.74,.54,.018,'#083c3e')                                    // deep teal velvet cushion
+  p('post',0,0,.035,.265,.008,.265,'#0f8f88',0,true,PI/2)                     // lit teal pool: the glow outside the rim (radius 0.265 m)
+  p('flute',0,0,.049,.11,.026,.11,GOLD2,0,false,PI/2)                         // tapered brass physical standoff lifting brooch off the velvet
+  p('post',0,0,.072,.235,.044,.235,GOLD,0,false,PI/2)                         // knurled gold rim (diameter 0.47 m, ~0.5 m across)
+  for(let k=0;k<36;k++){const a=k*PI/18;p('box',.24*cos(a),.24*sin(a),.074,.03,.011,.036,GOLD2,a)}   // knurl teeth proud of rim
+  p('post',0,0,.084,.195,.032,.195,'#0b0d12',0,false,PI/2)                    // black lacquer face
+  p('seed',0,0,.114,.078,.078,.042,'#3fffe6',0,true)                          // moonstone, lit
+  p('seed',0,0,.102,.105,.105,.026,'#0f8f88',0,true)
+  for(let k=0;k<16;k++){const a=k*PI/8;p('seed',.095*cos(a),.095*sin(a),.109,.019,.019,.014,'#5dfff0',0,true)}   // lit bead ring
   for(let k=0;k<18;k++){
-   const a=k*PI/9+.1,r=.16
-   p('box',r*cos(a),r*sin(a),.09,.075,.006,.006,GOLD,a)
-   p('seed',.2*cos(a),.2*sin(a),.09,.016,.016,.012,GOLD)                  // spoke end bead
+   const a=k*PI/9+.1,r=.148
+   p('box',r*cos(a),r*sin(a),.106,.068,.006,.006,GOLD,a)
+   p('seed',.184*cos(a),.184*sin(a),.108,.014,.014,.011,GOLD)                 // spoke end bead
   }
-  p('tri',0,-.285,.065,.06,.06,.02,GOLD,PI)                                   // gold triangle at the foot of the rim
-  p('band',.29,-.2,.055,.07,.07,.05,GOLD,0,false,0)                           // side loop
+  p('tri',0,-.258,.074,.056,.056,.02,GOLD,PI)                                 // gold triangle at the foot of the rim
+  p('band',.255,-.175,.07,.062,.062,.045,GOLD,0,false,0)                      // side loop
  }
 
  // ---- Bay C: Calyx Crystal Cradle with the Dawn, Tide and Dusk Prisms ------------------------------------------------
  // After the cradle display (studies/astra/production/store/cradle.webp): a plum plinth with gold trim, cream cartons with a
- // window onto a faceted egg crystal, one colour per carton: Dawn amber, Tide teal, Dusk violet. Two rows, the back one on a step.
+ // beveled velvet shadow-box window onto a faceted egg crystal on a brass standoff cradle: Dawn amber, Tide teal, Dusk violet.
  {
   const u0=BAY[2],CRY=[['Dawn','#ff9a3c'],['Tide','#2fd1c4'],['Dusk','#9a5cf0']]
   f.part('box',u0,DECK+.04,.46,1.4,.07,.74,PLUM2)
   f.part('box',u0,DECK+.078,.46,1.42,.015,.76,GOLD)
-  f.part('box',u0,DECK+.11,.28,1.34,.05,.34,PLUM)                             // step for the back row
+  f.part('box',u0,DECK+.088,.61,1.34,.008,.32,'#261440')                      // velvet front deck runner
+  f.part('box',u0,DECK+.162,.27,1.34,.155,.34,PLUM)                           // elevated velvet step so the back row reads clearly over the front
+  f.part('box',u0,DECK+.162,.442,1.34,.15,.01,'#1d1033')                      // deep velvet front fascia on step
+  f.part('box',u0,DECK+.243,.27,1.36,.014,.36,GOLD)                           // gold lip on step
   CRY.forEach(([name,col],i)=>{
    const u=u0-.46+i*.46
-   for(const [v,h0,sc] of [[.62,DECK+.085,1],[.27,DECK+.16,.9]]){
-    const w=.38*sc,hh=.5*sc,d=.3*sc,cy=h0+hh/2
+   for(const [v,h0,sc] of [[.61,DECK+.09,.92],[.27,DECK+.25,.88]]){
+    const w=.38*sc,hh=.45*sc,d=.28*sc,cy=h0+hh/2
     f.part('box',u,cy,v,w,hh,d,CREAM)
-    f.part('box',u,cy+.02*sc,v+d/2+.002,w-.1*sc,hh-.2*sc,.012,'#26194a')      // window
-    f.part('box',u,h0+.05*sc,v+d/2+.004,w-.1*sc,.04*sc,.012,GOLD)             // gold label band
-    f.part('box',u,h0+.12*sc,v+d/2+.015,.2*sc,.06*sc,.12*sc,'#e8ddc4')        // small white base
-    f.part('stone',u,h0+.27*sc,v+d/2+.015,.18*sc,.24*sc,.12*sc,col)           // faceted egg crystal in the window
-    f.part('seed',u,h0+.3*sc,v+d/2+.08*sc,.03*sc,.03*sc,.02*sc,'#ffffff',0,0,true)   // one lit facet glint
+    f.part('box',u,cy+.025*sc,v+d/2+.002,w-.07*sc,hh-.16*sc,.01,GOLD2)        // outer gold window bezel
+    f.part('box',u,cy+.025*sc,v+d/2+.006,w-.09*sc,hh-.18*sc,.01,'#e8ddc4')    // champagne inner reveal
+    f.part('box',u,cy+.025*sc,v+d/2+.01,w-.115*sc,hh-.205*sc,.01,'#160d30')   // deep midnight velvet shadow-box backing
+    f.part('box',u,h0+.042*sc,v+d/2+.006,w-.09*sc,.036*sc,.012,GOLD)          // gold label band
+    f.part('box',u,h0+.102*sc,v+d/2+.042*sc,.17*sc,.042*sc,.085*sc,'#e8ddc4') // stepped cream plinth projecting forward
+    f.part('flute',u,h0+.142*sc,v+d/2+.054*sc,.04*sc,.042*sc,.04*sc,GOLD2,PI) // tapered brass standoff cup holding the prism proud of backing
+    f.part('stone',u,h0+.245*sc,v+d/2+.058*sc,.082*sc,.115*sc,.068*sc,col)    // faceted egg crystal, cleanly framed in the window
+    f.part('seed',u,h0+.245*sc,v+d/2+.105*sc,.028*sc,.034*sc,.018*sc,col,0,0,true)           // colored crystal core glint
+    f.part('seed',u+.024*sc,h0+.285*sc,v+d/2+.115*sc,.02*sc,.02*sc,.014*sc,'#ffffff',0,0,true) // crisp specular facet glint
    }
-   sign(name,...f.at(u,DECK+.045,.835),.34,.07,'#2a1540',f.ry,'#ffd98a')
+   f.part('box',u,DECK+.045,.829,.37,.092,.01,GOLD2)                          // brass backing bevel behind plinth sign
+   sign(name,...f.at(u,DECK+.045,.836),.34,.07,'#2a1540',f.ry,'#ffd98a')
   })
  }
 
@@ -168,10 +233,15 @@ export default function build(){
   c2.shadowBlur=6;c2.font='bold 34px Georgia,serif';c2.textAlign='center';c2.fillText('TIDEFORM',128,236)
   const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace
   const mat=new T.MeshBasicMaterial({map:tx,side:T.DoubleSide})
-  // table body: wood top, iron corner posts, an open lower shelf
+  // table body: wood top, sculpted tapered iron corner legs with brass ferrules, an open lower shelf
   put('box',TX,TY+.77,TZ,1.2,.06,.8,TB2)
   put('box',TX,TY+.73,TZ,1.14,.04,.74,IRON)
-  for(const sx of [-1,1])for(const sz of [-1,1])put('box',TX+sx*.56,TY+.38,TZ+sz*.36,.05,.74,.05,IRON)
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+   const lx=TX+sx*.56,lz=TZ+sz*.36
+   put('flute',lx,TY+.39,lz,.028,.66,.028,IRON,0,0,PI)                        // tapered leg, wider at apron and slim toward floor
+   put('post',lx,TY+.03,lz,.02,.06,.02,BRASS)                                 // brass foot ferrule
+   put('post',lx,TY+.715,lz,.03,.025,.03,IRON)                                // top apron collar
+  }
   put('box',TX,TY+.22,TZ,1.12,.04,.7,TB);put('box',TX,TY+.5,TZ,1.12,.03,.7,TB)
   put('box',TX,TY+.36,TZ-.35,1.1,.5,.02,'#2a1a10')
   // sloped slate base with brass corners, rising to the north (tilt t)
@@ -187,10 +257,12 @@ export default function build(){
    dm.position.copy(V(TX,BY+.04+.0175*ct,TZ-.0175*st));dm.quaternion.setFromAxisAngle(new T.Vector3(1,0,0),t-PI/2)
    ctx.groups.jewelry2.add(dm)
   }
-  // N33 (preview): a small physical ring as merchandise on a plum pad on the table top, east edge, clear of the slate
-  put('box',TX+.545,TY+.808,TZ+.12,.1,.02,.1,PLUM2)
-  put('band',TX+.545,TY+.845,TZ+.12,.03,.03,.012,GOLD,0,PI/2,0)
-  put('seed',TX+.545,TY+.878,TZ+.12,.016,.016,.016,CY2,0,0,0,true)
+  // N33 (preview): physical ring merchandise on a brass-beveled plum pad with tapered velvet ring cone riser, east edge, clear of the slate
+  put('box',TX+.545,TY+.804,TZ+.12,.112,.012,.112,BRASS)
+  put('box',TX+.545,TY+.814,TZ+.12,.096,.016,.096,PLUM2)
+  put('flute',TX+.545,TY+.838,TZ+.12,.018,.038,.018,CREAM)                    // contrasting tapered cream-velvet cone riser
+  put('band',TX+.545,TY+.855,TZ+.12,.03,.03,.012,GOLD,0,PI/2,0)
+  put('seed',TX+.545,TY+.888,TZ+.12,.016,.016,.016,CY2,0,0,0,true)
   // three floating lit rune rings, stepping up and shrinking, with rune ticks and a lit drop in the middle
   for(const [R,h,n] of [[.38,.14,18],[.28,.3,14],[.18,.46,9]]){
    const [cx,cy,cz]=P(0,0,h)
@@ -199,11 +271,15 @@ export default function build(){
    for(let k=0;k<n;k++){const a=k*2*PI/n+h*3;const [x,y,z]=P(R*.95*cos(a),R*.95*sin(a),h);put('seed',x,y,z,.014,.014,.014,k%2?'#ffffff':CY2,0,0,0,true)}
   }
   {const [x,y,z]=P(0,0,.06);put('stone',x,y,z,.05,.09,.05,CY2,0,0,0,true)}
-  // iron post on the west side with an arm over the table, and the hanging sign
-  put('box',TX-.66,TY+1.4,TZ,.05,2.8,.05,IRON)
-  put('box',TX-.2,TY+2.75,TZ,1.0,.05,.05,IRON)
-  put('box',TX-.5,TY+2.6,TZ,.04,.28,.04,IRON,0,0,PI/4)
-  for(const u of [-.42,.42])put('box',TX+u,TY+2.66,TZ,.012,.18,.012,IRON)
+  // sculpted tapered iron sign stanchion on the west side with an arm over the table, and the hanging sign
+  put('flute',TX-.66,TY+.1,TZ,.052,.2,.052,IRON)                              // flared iron base foot
+  put('post',TX-.66,TY+.205,TZ,.036,.02,.036,BRASS)                           // brass base collar
+  put('flute',TX-.66,TY+1.49,TZ,.032,2.56,.032,IRON)                          // tapered wrought-iron shaft
+  put('post',TX-.66,TY+2.76,TZ,.03,.04,.03,BRASS)                             // upper brass collar
+  put('seed',TX-.66,TY+2.81,TZ,.024,.03,.024,BRASS)                           // top brass finial
+  put('box',TX-.2,TY+2.75,TZ,1.0,.042,.042,IRON)
+  put('box',TX-.5,TY+2.6,TZ,.034,.28,.034,IRON,0,0,PI/4)
+  for(const u of [-.42,.42])put('flute',TX+u,TY+2.66,TZ,.009,.18,.009,IRON)
   const sg=new T.Mesh(new T.PlaneGeometry(.88,.88),mat);sg.position.copy(V(TX,TY+2.15,TZ));ctx.groups.jewelry2.add(sg)
   put('box',TX,TY+2.15,TZ+.021,.94,.94,.03,'#14171c')
   for(const sx of [-1,1])for(const sy of [-1,1])put('seed',TX+sx*.43,TY+2.15+sy*.43,TZ-.04,.014,.014,.01,BRASS)
@@ -234,6 +310,7 @@ export default function build(){
   put('post',39.4,FY+.025,28.3,.6,.05,.6,PLUM2)
   put('post',39.4,FY+.052,28.3,.56,.012,.56,CREAM)
   put('band',39.4,FY+.05,28.3,.6,.6,.6,'#ffd98a',PI/2,0,0,true)
+  put('band',39.4,FY+.012,28.3,.605,.605,.605,GOLD2,PI/2,0,0,false)            // low brass chamfer ring echoing the dais
   // crystal chandelier over the dais: two gold rings, 32 hanging crystals and a tall crown crystal, hung from the ceiling on three strands
   put('post',DX,CEIL-.03,DZ,.2,.06,.2,GOLD)
   put('band',DX,CY,DZ,1.1,1.1,1.1,GOLD,PI/2,0,0,false)
@@ -257,12 +334,17 @@ export default function build(){
   beam([DX,CEIL-.05,DZ],[DX,CY+.05,DZ],.012,GOLD)
   put('stone',DX,CY-.12,DZ,.13,.3,.13,'#ffffff',0,0,0,true)
   for(let k=0;k<6;k++){const a=k*PI/3,x=DX+.24*cos(a),z=DZ+.24*sin(a);put('stone',x,CY-.02-(k%2)*.06,z,.04,.1,.04,HUE[k%4],0,a,0,true)}
-  // hanging sign over the south side of the court, two faces, on two gold rods
+  // hanging sign over the south side of the court, two faces, on two gold rods with sculpted tapered collars
   // (jewelry3: widened to 3.4 m and centred on x 36.1 so it spans the Core Pulse counter and the Calyx dais)
   const SX=36.1
   for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',SX,FY+2.2,30.2+dz,3.4,.5,'#2a1540',ry,'#ffd98a')
-  for(const u of [-1.55,1.55]){beam([SX+u,FY+2.45,30.2],[SX+u,CEIL-.05,30.2],.01,GOLD)}
+  for(const u of [-1.55,1.55]){
+   beam([SX+u,FY+2.45,30.2],[SX+u,CEIL-.05,30.2],.01,GOLD)
+   put('flute',SX+u,CEIL-.11,30.2,.032,.12,.032,GOLD2,0,0,PI)                 // tapered ceiling bell collar
+   put('flute',SX+u,FY+2.52,30.2,.024,.09,.024,GOLD2)                         // tapered lower rod socket
+  }
   put('box',SX,FY+2.47,30.2,3.5,.04,.06,GOLD)
+  for(const s of [-1,1])put('seed',SX+s*1.76,FY+2.47,30.2,.032,.032,.032,GOLD2)
   // crystal mobile over the wand pair (jewelry3): a smaller sister of the chandelier at (34.65, 31.75), same height, with a lit crown drop,
   // and two garlands of lit beads that swag between the two rings, so Calyx, Core Pulse and Aster read as one lit canopy
   const MX=34.65,MZ=31.75,MR=.62
@@ -325,12 +407,34 @@ export default function build(){
    e.part('half',-.02,1.5,.43,.17,.12,.025,'#10302f')                                       // fan clasp: teal-black vanes round a rose jewel on a gold hook
    e.part('seed',-.02,1.5,.46,.025,.025,.02,'#ff8fb0',0,0,true)
    e.part('box',.06,1.5,.45,.12,.012,.012,GOLD)
-   // accessories on a velvet tray, jewelry at 2x: fan clasp | eclipse hoop pendant | crescent pin
-   e.part('box',0,.31,.34,1.3,.02,.42,'#1b1830')
-   e.part('half',-.42,.35,.4,.2,.14,.03,'#10302f'); e.part('seed',-.42,.345,.42,.03,.03,.025,'#ff8fb0',0,0,true); e.part('box',-.36,.34,.41,.16,.015,.015,GOLD)
-   e.part('post',0,.42,.3,.012,.2,.012,GOLD)
-   e.part('band',0,.52,.34,.11,.11,.5,'#fff0c8',0,0,true); e.part('band',-.07,.5,.345,.07,.07,.5,BRASS); e.part('band',.07,.5,.345,.07,.07,.5,BRASS)
-   e.part('band',.42,.4,.38,.1,.1,.6,BRASS); e.part('post',.46,.4,.4,.09,.025,.09,'#1b1830',0,PI/2)   // crescent pin: a brass ring with a velvet bite
+   // accessories on a brass-beveled velvet tray with angled contrast risers and tapered stand (jewelry at 2x): fan clasp | eclipse hoop pendant | crescent pin
+   e.part('box',0,.308,.36,1.34,.016,.46,BRASS)                                             // brass outer bevel frame
+   e.part('box',0,.316,.36,1.28,.02,.4,'#1b1830')                                           // deep indigo-velvet tray
+   for(const sv of [-1,1])e.part('box',0,.327,.36+sv*.215,1.34,.014,.022,GOLD2)             // front/back gallery lips
+   for(const su of [-1,1])e.part('box',su*.655,.327,.36,.022,.014,.42,GOLD2)                // left/right gallery lips
+   // 1. Fan clasp on angled ivory-linen velvet wedge easel (high contrast behind dark teal-black vanes)
+   e.part('flute',-.42,.385,.41,.011,.125,.011,GOLD2,0,.35)                                 // tapered brass easel prop
+   const e1=e.plane(-.42,.395,.47,-.62)
+   e1.p('box',0,0,0,.28,.19,.014,BRASS); e1.p('box',0,0,.008,.25,.16,.012,IVORY)
+   e1.p('post',0,-.01,.02,.01,.016,.01,GOLD2,0,false,PI/2)                                  // physical brass standoff peg
+   e1.p('half',0,-.06,.032,.19,.13,.028,'#10302f')
+   e1.p('seed',0,-.015,.046,.028,.028,.022,'#ff8fb0',0,true)
+   e1.p('box',.055,-.02,.04,.13,.014,.014,GOLD)
+   // 2. Eclipse hoop pendant on sculpted tapered brass necklace stand with angled plum contrast card
+   e.part('post',0,.332,.495,.058,.016,.058,GOLD2)
+   e.part('flute',0,.435,.495,.015,.195,.015,GOLD)                                          // tapered brass riser stem
+   e.part('box',0,.535,.495,.1,.012,.012,BRASS)
+   const e2=e.plane(0,.495,.46,-.16)
+   e2.p('box',0,0,0,.25,.18,.01,BRASS); e2.p('box',0,0,.006,.225,.155,.008,'#e5d6b6'); e2.p('box',0,0,.011,.205,.135,.01,'#24143c')
+   e.part('band',0,.505,.515,.105,.105,.5,'#fff0c8',0,0,true)
+   e.part('band',-.065,.485,.52,.068,.068,.5,BRASS); e.part('band',.065,.485,.52,.068,.068,.5,BRASS)
+   // 3. Crescent pin on angled plum velvet pin card with champagne bevel and physical standoffs
+   e.part('flute',.42,.385,.41,.011,.125,.011,GOLD2,0,.35)                                  // tapered brass easel prop
+   const e3=e.plane(.42,.395,.47,-.62)
+   e3.p('box',0,0,0,.26,.19,.014,BRASS); e3.p('box',0,0,.007,.23,.16,.01,'#e5d6b6'); e3.p('box',0,0,.012,.205,.135,.012,'#1b1830')
+   e3.p('post',-.025,0,.024,.007,.018,.007,GOLD2,0,false,PI/2)                              // physical brass standoff
+   e3.p('band',-.01,0,.038,.085,.085,.6,BRASS)
+   e3.p('post',.025,0,.042,.075,.022,.075,'#1b1830',0,false,PI/2)                           // crescent pin velvet bite
    // night: a warm-white wash on the plinth and wall from the lit hoop
    const pe=new T.PointLight('#ffe7c2',3,4,2);pe.position.copy(V(32.6,FY+1.7,32.6));group('night2');ctx.groups.night2.add(pe);group('jewelry2')
   }
@@ -363,5 +467,37 @@ export default function build(){
    for(let k=0;k<14;k++){const a=rnd()*2*PI,rr=1.2+rnd()*.9;put('seed',DX+rr*cos(a),FY+.05+rnd()*.12,DZ+rr*sin(a),.02,.02,.02,k%2?ROSE:'#ffffff',0,0,0,true)}
   }
   group('jewelry2')
+ }
+
+ // =====================================================================================================================
+ // SCENT ROW OPT-IN BOUNDARY TRIM (N05b). Keeps the macabre/dark-pop scent zone (Chrome Fang, Odd Orchid, Velvet Chainsaw,
+ // Velvet Comet at x 27.0..35.3, z 24.9..26.1, plus Bad Apple tucked at x 35.5..37.5, z 23.7..24.7) visually framed off
+ // from the bright jewelry court and central aisle (z 26.16..28.55 remains 2.39 m wide; all east/west aisles stay 100% open).
+ // =====================================================================================================================
+ {
+  const DARK='#1a0f22'
+  // Flush inlaid floor threshold mats (12 mm tall, fully rollable) delineating the opt-in scent bays & Bad Apple frontage corner
+  put('box',31.16,FY+.005,25.49,8.36,.01,1.4,GOLD2)
+  put('box',31.16,FY+.006,25.49,8.26,.012,1.3,DARK)
+  put('box',36.5,FY+.005,24.2,2.08,.01,1.2,GOLD2)
+  put('box',36.5,FY+.006,24.2,1.98,.012,1.1,DARK)
+  // Low-profile architectural rear divider trim flush along the north back of the four scent pedestals (z 26.14, h 0.56 m)
+  put('box',31.16,FY+.28,26.14,8.24,.54,.034,DARK)
+  put('box',31.16,FY+.565,26.14,8.28,.028,.048,GOLD2)
+  put('box',31.16,FY+.025,26.14,8.28,.035,.042,GOLD2)
+  // Five sculpted tapered brass divider stanchions strictly at row ends and inter-pedestal gaps (zero walkway intrusion)
+  for(const sx of [27.06,28.95,31.05,33.35,35.26]){
+   put('post',sx,FY+.02,26.14,.028,.04,.028,GOLD2)
+   put('flute',sx,FY+.37,26.14,.022,.66,.022,GOLD)
+   put('flute',sx,FY+.715,26.14,.02,.03,.02,GOLD2,0,0,PI)
+   put('seed',sx,FY+.74,26.14,.018,.018,.018,GOLD)
+  }
+  // Slim parting trim tucked inside the 0.17 m back-to-back seam between Bad Apple (z <= 24.74) and Static Bloom (z >= 24.91)
+  put('box',36.5,FY+.28,24.825,1.96,.54,.03,DARK)
+  put('box',36.5,FY+.565,24.825,2.0,.026,.044,GOLD2)
+  for(const sx of [35.54,37.46]){
+   put('flute',sx,FY+.34,24.825,.018,.62,.018,GOLD)
+   put('seed',sx,FY+.665,24.825,.016,.016,.016,GOLD2)
+  }
  }
 }

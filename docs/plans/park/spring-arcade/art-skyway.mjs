@@ -248,6 +248,9 @@ export default function build(){
   const kid=[...lineP([27.3,.66,43.95],[27.3,.66,44.76]),...splP([[27.3,.66,44.76],[27.3,.78,45.1],[27.32,.92,45.48],[27.42,.92,45.85],[X0,YB,46.2]])]
   const adult=[...lineP([28.45,.91,43.95],[28.45,.91,45.1]),...splP([[28.45,.91,45.1],[28.2,.915,45.6],[27.8,.92,46.0],[X0,YB,46.3]])]
   lane([[27.3,.66,43.9],...kid]);lane([[28.45,.91,43.9],...adult])
+  // ramp risers grounding the rising kid lane cleanly onto the low launch deck (y 0.60)
+  box(27.3,.65,45.18,.3,.1,.12,C.wall)
+  box(27.31,.695,45.39,.3,.19,.14,C.wall)
  }
  // start gates and lights over both lanes
  for(const [x,y,team] of [[27.3,.6,C.orange],[28.45,.85,C.pink]]){
@@ -300,9 +303,27 @@ export default function build(){
    }
   }
   slab(S.climb[0]+4,S.climb[1]-6);slab(S.dive[0],S.dive[1]-4)
-  // loop pad struts and the dive's finishing pit
-  const L0=S.loop[0]
-  for(const t of [.25,.75]){const q=F[L0+Math.round((S.loop[1]-L0)*t)];beam([q.p.x,.85,q.p.z],[q.p.x,q.p.y-.1,q.p.z],.025,C.silver)}
+  // loop pad A-frame / portal strut collars gripping the outer underside, grounded on the loop pad (y 0.865)
+  {
+   // North flank (t=0.25): angled A-frame grounded on the loop pad, clear of the climb ribbon
+   const qN=F[at('loop',.25)], sN=qN.p.clone().addScaledVector(qN.u,-.125)
+   let [aN,bN]=[-1,1].map(s=>sN.clone().addScaledVector(qN.r,s*(HW+.055)))
+   if(aN.x>bN.x)[aN,bN]=[bN,aN]
+   beam(aN.toArray(),bN.toArray(),.024,C.silver)
+   box(sN.x,sN.y,sN.z,.56,.09,.05,C.ink)
+   const fN=[[27.18,.865,48.46],[28.08,.865,48.46]]
+   beam(fN[0],aN.toArray(),.022,C.silver);beam(fN[1],bN.toArray(),.022,C.silver)
+   beam([(fN[0][0]+aN.x)/2,(fN[0][1]+aN.y)/2,(fN[0][2]+aN.z)/2],[(fN[1][0]+bN.x)/2,(fN[1][1]+bN.y)/2,(fN[1][2]+bN.z)/2],.018,C.silver)
+   for(const [fx,fy,fz] of fN)box(fx,fy+.015,fz,.12,.03,.12,C.ink)
+   // South flank (t=0.75): splayed portal frame straddling the merging lanes on the loop pad
+   const qS=F[at('loop',.75)], sS=qS.p.clone().addScaledVector(qS.u,-.125)
+   const topW=[27.22,sS.y,sS.z], topE=[28.42,sS.y,sS.z]
+   const fS=[[27.05,.865,46.08],[28.55,.865,46.08]]
+   beam(topW,topE,.024,C.silver)
+   box(sS.x,sS.y,sS.z,.56,.09,.05,C.ink)
+   beam(fS[0],topW,.022,C.silver);beam(fS[1],topE,.022,C.silver)
+   for(const [fx,fy,fz] of fS)box(fx,fy+.015,fz,.12,.03,.12,C.ink)
+  }
   const PIT=[26.62,50.55]
   box(PIT[0],.22,PIT[1],1.0,.44,.9,C.wall);box(PIT[0],.455,PIT[1],1.06,.05,.96,C.wallL)
   put('half',PIT[0],.47,PIT[1],.78,.22,.7,C.orange,0,0,PI)
@@ -312,21 +333,38 @@ export default function build(){
  }
 
  // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
- // Paired rods pick up the underside, leaving the racing line clear.
+ // Paired ceiling hangers embed cleanly into the S8 ceiling lid (y 4.40), stepping clear of banked walls before rising.
+ const CEIL=4.42
  const hang=i=>{
   const {p,r,u}=F[i],saddle=p.clone().addScaledVector(u,-.125)
   const [a,b]=[-1,1].map(side=>saddle.clone().addScaledVector(r,side*(HW+.055)))
   beam(a.toArray(),b.toArray(),.024,C.silver)
-  for(const edge of [a,b])beam(edge.toArray(),[edge.x,4.3,edge.z],.018,C.silver)
+  for(const side of [-1,1]){
+   const edge=side<0?a:b
+   const lug=u.y>0?p.clone().addScaledVector(u,.15).addScaledVector(r,side*(HW+.055)):edge
+   if(u.y>0)beam(edge.toArray(),lug.toArray(),.018,C.silver)
+   const tx=Math.max(26.14,Math.min(35.36,lug.x)),tz=Math.max(40.14,Math.min(51.86,lug.z))
+   beam(lug.toArray(),[tx,CEIL,tz],.018,C.silver)
+   put('post',tx,4.39,tz,.042,.04,.042,C.ink)
+  }
  }
- for(const x of [32.0,33.36,34.2])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
- for(const x of [32.6,30.4,28.9])hang(nearest(x,43.0,S.south[0],S.south[1]))
- for(const z of [43.4,48.9,50.0]){          // cantilever posts in the free strip behind the S8/W run
-  const q=F[nearest(34.8,z,S.east[0],S.east[1])]
-  beam([35.3,0,q.p.z],[35.3,q.p.y-.16,q.p.z],.05,C.ink);beam([35.3,q.p.y-.16,q.p.z],[34.9,q.p.y-.16,q.p.z],.045,C.ink)
+ hang(at('loop',.5))
+ for(const x of [31.8,33.55])hang(nearest(x,51.4,S.gantry[0],S.gantry[1]))
+ hang(at('ne',.5))
+ hang(at('se',.5))
+ for(const x of [32.6,30.4,28.9,27.45])hang(nearest(x,43.0,S.south[0],S.south[1]))
+ hang(at('sw',.5))
+ hang(nearest(26.3,44.35,S.dive[0],S.dive[1]))
+ for(const z of [50.0,48.1,46.2,44.3]){   // slim tapered cantilever pylons in the free perimeter strip behind S8/W
+  const q=F[nearest(34.8,z,S.east[0],S.east[1])],armY=q.p.y-.125,h=armY-.16
+  box(35.32,.12,q.p.z,.16,.08,.22,C.wall)
+  put('flute',35.32,.16+h/2,q.p.z,.062,h,.062,C.ink)
+  beam([35.32,armY,q.p.z],[34.56,armY,q.p.z],.038,C.ink)
+  box(34.8,armY+.012,q.p.z,.54,.026,.1,C.silver)
+  beam([35.32,armY-.44,q.p.z],[34.84,armY-.02,q.p.z],.024,C.silver)
  }
  // entrance sign hung above the gantry, readable from the corridor and from the room
- for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,4.3,51.62],.022,C.silver)}
+ for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,CEIL,51.62],.022,C.silver);put('post',x,4.39,51.62,.045,.04,.045,C.ink)}
  box(33.0,3.82,51.62,2.5,.5,.06,C.ink)
  sign('Skyway circuit',33.0,3.82,51.656,2.4,.44,C.wall,PI,C.yellow)
  sign('Skyway circuit',33.0,3.82,51.584,2.4,.44,C.wall,0,C.yellow)

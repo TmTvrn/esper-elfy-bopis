@@ -84,17 +84,32 @@ function canopy(){
        puff(x,y0(cy),z,r,col,i+R*10,.6,und)
     }
  }
+ // Gentle layered cloud-edge scallop wisps along the pit canopy overhang for softer child-height upward sightlines (all above 2.65 m).
+ for(let i=0;i<8;i++){
+    const a=i/8*tau+.22, x=cx+cos(a)*2.12, z=cz+sin(a)*1.82
+    puff(x,y0(3.48),z,.54,i%2?'#fff2f7':'#fff8ec',40+i,.52,i%2?'#f3d9e6':'#f7e5cc')
+ }
+ for(let i=0;i<5;i++){
+    const a=i/5*tau+.55, x=cx+cos(a)*.86, z=cz+sin(a)*.74
+    puff(x,y0(2.96),z,.44,'#ffffff',62+i,.48,'#fbf0db')
+ }
  puff(cx,y0(3.25),cz,1.0,'#ffffff',77,.62,'#faead0')
  // Hanging cords tie the steps to the soffit so the canopy reads as hung rather than floating.
  for(let i=0;i<6;i++){
     const a=i/6*tau+.4, x=cx+cos(a)*3.3, z=cz+sin(a)*2.9
     ctx.beam([x,y0(5.6),z],[x,y0(4.2),z],.012,'#d8c9ee')
  }
- // Crescent moon lamps hang under the second step on the east and west, clear of the doorway sightline.
- for(const [mx,mz,s] of [[-33.6,22.0,.9],[-28.0,23.2,.75],[-30.9,25.3,.8]]){
-    ctx.beam([mx,y0(4.0),mz],[mx,y0(2.65),mz],.01,'#d8c9ee')
-    blob(mx,y0(2.38),mz,.28*s,.28*s,.06,'#ffe08a',true)
-    blob(mx+.1*s,y0(2.42),mz-.03,.27*s,.27*s,.07,'#f6dfe9')
+ // Sculpted 3D crescent moon lamps hang under the second step on the east, west and north, clear of the doorway sightline (all >= 2.30 m).
+ for(const [mx,mz,s,flip] of [[-33.6,22.0,.9,1],[-28.0,23.2,.75,-1],[-30.9,25.3,.8,1]]){
+    const my=y0(2.44), mr=.24*s
+    ctx.beam([mx,y0(4.0),mz],[mx,my+mr*.95,mz],.01,'#d8c9ee')
+    for(let i=0;i<=8;i++){
+       const f=i/8, a=-PI*.72+f*PI*1.44, taper=Math.sin(f*PI)
+       const r=(.028+.068*taper)*s
+       blob(mx+flip*cos(a)*mr,my+sin(a)*mr,mz,r,r,r*.78,'#ffe08a',true)
+    }
+    ctx.beam([mx+flip*.05*s,my+mr*.94,mz],[mx+flip*.05*s,my+mr*.12,mz],.005,'#e8d8b8')
+    blob(mx+flip*.05*s,my+mr*.10,mz,.042*s,.042*s,.024*s,'#fff4c2',true)
  }
 }
 
@@ -103,31 +118,60 @@ function pit(){
  // A big soft rug under the whole den, then the pit floor lower than the rim so the pit reads as a hollow.
  put('post',cx,y0(.02),cz,3.1,.04,2.6,'#efe3fb')
  put('post',cx,y0(.07),cz,1.85,.12,1.45,'#fdf1d6')
- // Rim: a ring of bolsters. The south arc is left open for the cushion steps, the north side is the plush throne.
+ // Rim: a grounded ring of bolsters nestled onto the rug (bottom 0.03, top 0.43), plus soft inner tuck-pillows.
+ // The south arc is left open for the cushion steps, the north side is the plush throne.
  const n=20
  for(let i=0;i<n;i++){
     const t=i/n*tau, ds=Math.abs(((t+PI/2+PI)%tau)-PI)       // angular distance from due south (t=-PI/2)
     const dn=Math.abs(((t-PI/2+PI)%tau)-PI)
     if(ds<.5||dn<.55)continue
     const x=cx+cos(t)*1.92, z=cz+sin(t)*1.5
-    blob(x,y0(.27),z,.3,.2,.3,[BLUSH,LAV,BUTTER,MINT][i%4])
+    blob(x,y0(.23),z,.3,.2,.3,[BLUSH,LAV,BUTTER,MINT][i%4])
+    if(i%2===0){
+       const ix=cx+cos(t)*1.62, iz=cz+sin(t)*1.24
+       blob(ix,y0(.18),iz,.22,.09,.22,[CREAM,MINT,BLUSH,LAV][(i/2)%4],false,'round')
+    }
  }
- // Cushion steps on the south side: two stepped slabs, deeper at the bottom.
- blob(cx,y0(.07),cz-1.55,1.1,.1,.34,'#f9c9cf')
- blob(cx,y0(.17),cz-1.25,.8,.1,.3,'#e6dcfa')
- // Soft headboard behind the throne: a pale arch that gives the plush a light backdrop in grayscale, as the armchair does in the cloud-room art.
- blob(cx,y0(1.0),cz+1.72,1.25,1.0,.22,'#fff6e6')
- blob(cx-.95,y0(.85),cz+1.62,.4,.8,.24,'#f9dfe9');blob(cx+.95,y0(.85),cz+1.62,.4,.8,.24,'#e6dcfa')
- // Throne cushion for Pellune on the north rim.
- blob(cx,y0(.25),cz+1.3,.95,.25,.55,CREAM)
- blob(cx-.62,y0(.42),cz+1.5,.34,.32,.34,BLUSH)
- blob(cx+.62,y0(.42),cz+1.5,.34,.32,.34,BUTTER)
- // Floor cushions and a few soft stars inside the pit.
+ // Cushion steps on the south side: two grounded, gently rounded steps welcoming small children into the pit.
+ blob(cx,y0(.09),cz-1.60,1.08,.07,.32,'#f9c9cf',false,'round')
+ blob(cx,y0(.15),cz-1.26,.82,.08,.28,'#e6dcfa',false,'round')
+ blob(cx-.96,y0(.13),cz-1.42,.24,.10,.22,BUTTER,false,'round')
+ blob(cx+.96,y0(.13),cz-1.42,.24,.10,.22,MINT,false,'round')
+ // Soft headboard behind the throne: a pale cloud-scallop arch that gives Pellune a light backdrop in grayscale, grounded cleanly on the rug.
+ blob(cx,y0(1.0),cz+1.72,1.22,1.0,.22,'#fff6e6')
+ blob(cx-.95,y0(.82),cz+1.62,.4,.8,.24,'#f9dfe9');blob(cx+.95,y0(.82),cz+1.62,.4,.8,.24,'#e6dcfa')
+ blob(cx-.54,y0(1.74),cz+1.70,.36,.28,.18,'#fff8ec');blob(cx+.54,y0(1.74),cz+1.70,.36,.28,.18,'#fff8ec')
+ blob(cx,y0(1.88),cz+1.72,.44,.24,.18,'#fffaf0')
+ blob(cx-.84,y0(.36),cz+1.48,.28,.22,.24,'#f9dfe9',false,'round');blob(cx+.84,y0(.36),cz+1.48,.28,.22,.24,'#e6dcfa',false,'round')
+ // Grounded plush throne seat for Pellune on the north rim, with a soft front lip supporting her legs and feet.
+ put('post',cx,y0(.20),cz+1.26,.88,.40,.54,CREAM)
+ blob(cx,y0(.40),cz+1.24,.92,.10,.58,'#fff4df')
+ blob(cx,y0(.28),cz+.76,.66,.16,.22,'#f9dfe9')
+ blob(cx-.64,y0(.40),cz+1.46,.34,.28,.34,BLUSH)
+ blob(cx+.64,y0(.40),cz+1.46,.34,.28,.34,BUTTER)
+ // Grounded tufted floor cushions inside the pit (bottom 0.12 nestled on pit floor 0.13).
  const cu=[[-.9,-.25,LAV],[.85,-.3,MINT],[.1,.35,BLUSH],[-.55,.55,BUTTER],[.95,.45,'#fbd9c8']]
- for(const [dx,dz,c] of cu)put('post',cx+dx,y0(.19),cz+dz,.36,.14,.36,c)
- blob(cx+.2,y0(.34),cz-.6,.2,.12,.2,'#ffe9a6')
- // Two stacked story books beside the steps.
- put('box',cx+1.4,y0(.1),cz-1.1,.34,.06,.26,'#e7a6b8',0,.3,0);put('box',cx+1.4,y0(.16),cz-1.1,.3,.06,.24,'#a9c9e6',0,-.2,0)
+ for(const [dx,dz,c] of cu){
+    put('post',cx+dx,y0(.17),cz+dz,.35,.10,.35,c)
+    blob(cx+dx,y0(.23),cz+dz,.34,.065,.34,c,false,'round')
+    blob(cx+dx,y0(.292),cz+dz,.042,.015,.042,WHITE)
+ }
+ // Soft 5-point star pillow and crescent cuddle pillow grounded cleanly on the pit floor.
+ {const sx=cx+.22, sz=cz-.56
+  blob(sx,y0(.185),sz,.15,.065,.15,'#ffe9a6',false,'round')
+  for(let i=0;i<5;i++){const a=i/5*tau+.3;blob(sx+cos(a)*.14,y0(.175),sz+sin(a)*.14,.095,.055,.095,'#ffe9a6',false,'round')}
+  blob(cx-.36,y0(.18),cz-.76,.22,.06,.14,LAV,false,'round');blob(cx-.50,y0(.175),cz-.66,.15,.055,.13,LAV,false,'round')
+ }
+ // Two stacked story books grounded cleanly on the pit floor near the SE entry (clear of rim bolsters).
+ put('box',cx+.92,y0(.16),cz-.84,.34,.06,.26,'#e7a6b8',0,.3,0)
+ put('box',cx+.92,y0(.16),cz-.84,.35,.042,.245,WHITE,0,.3,0)
+ put('box',cx+.92,y0(.215),cz-.84,.30,.05,.23,'#a9c9e6',0,-.2,0)
+ put('box',cx+.92,y0(.215),cz-.84,.31,.034,.215,WHITE,0,-.2,0)
+ // Grounded daytime housings for the two low rim lamps, seated directly atop the west and east rim bolsters.
+ for(const [lx,lz] of [[cx-1.92,cz],[cx+1.92,cz]]){
+    blob(lx,y0(.44),lz,.14,.06,.14,WHITE)
+    blob(lx,y0(.52),lz,.068,.076,.068,'#fff0c8')
+ }
 }
 
 // Pellune: tall fuzzy periwinkle egg, three stacked amber eyes, hoop ears with dangling jade beads, a lighter belly, a long reaching arm
@@ -160,29 +204,38 @@ function pellune(px,ty,pz){
  blob(px-.55,ty+.5,pz-.1,.13,.3,.14,PERI)
  loop([[px+.5,ty+.72,pz-.1],[px+.7,ty+.55,pz-.42],[px+.62,ty+.28,pz-.8]],.09,PERI)
  blob(px+.62,ty+.26,pz-.83,.1,.08,.1,PERI2)
- // Legs forward over the rim and three toes on each foot.
+ // Legs seated cleanly on the throne cushion and front lip, with three toes on each foot.
  for(const s of [-1,1]){
-    blob(px+s*.28,ty+.12,pz-.55,.17,.14,.34,PERI)
-    for(const t of [-1,0,1])blob(px+s*.28+t*.07,ty+.07,pz-.87,.05,.045,.055,PERI2)
+    blob(px+s*.28,ty+.08,pz-.48,.17,.13,.32,PERI)
+    for(const t of [-1,0,1])blob(px+s*.28+t*.07,ty+.045,pz-.78,.05,.045,.055,PERI2)
  }
  // A soft tail curl behind her for the silhouette from the east.
  blob(px,ty+.2,pz+.52,.2,.2,.18,PERI)
 }
 
 function nooks(){
- // Three nooks along the west edge of the room, openings 1.2 m, each with a back felt panel, a puff roof and a cushion.
+ // Three nooks along the west edge of the room, openings 1.2 m, each with a back felt panel, a cloud roof and a grounded floor cushion.
  const zs=[28.9,31.2,33.5], bcol=[BLUSH,LAV,MINT]
  for(const [i,z] of zs.entries()){
     const xb=-39.9
     put('box',xb,y0(1.0),z,.1,2.0,2.0,bcol[i])                                  // back panel, 2.0 tall
     for(const dz of [-1.0,1.0])put('box',-39.2,y0(.6),z+dz*.95,1.4,1.2,.12,CREAM)  // side walls 1.2 high (a 0.1 gap shared between neighbours)
-    puff(-39.2,y0(1.38),z,.78,WHITE,100+i,.38)                                    // roof puff, underside at 1.2 m
     put('box',-39.2,y0(1.22),z,1.35,.08,1.9,bcol[(i+1)%3])                         // roof board
-    blob(-39.2,y0(.14),z,.55,.12,.6,'#fdf1d6')                                      // floor cushion
-    blob(-39.45,y0(.34),z+.3,.2,.16,.2,BUTTER)
-    put('box',-39.5,y0(.1),z-.5,.3,.05,.22,'#a9c9e6',0,.2,0);put('box',-39.5,y0(.15),z-.5,.26,.05,.2,'#e7a6b8',0,-.15,0)
-    blob(-39.7,y0(.75),z,.09,.09,.09,'#ffe08a',true)                                // low reading lamp
-    pool(-39.1,y0(.03)+.0,z,1.2,1.0,'255,190,120')
+    puff(-39.2,y0(1.48),z,.76,WHITE,100+i,.32)                                     // roof puff seated cleanly atop roof board (no underside poke-through)
+    for(const dz of [-.52,0,.52])blob(-38.52,y0(1.25),z+dz,.14,.11,.30,WHITE)      // gentle cloud valance edge along child-height opening
+    // Grounded plush floor mat, backrest bolster and throw pillow.
+    put('post',-39.2,y0(.06),z,.56,.12,.62,'#fdf1d6')
+    blob(-39.2,y0(.12),z,.55,.07,.61,'#fdf1d6',false,'round')
+    blob(-39.72,y0(.28),z,.14,.18,.48,bcol[(i+2)%3],false,'round')
+    blob(-39.46,y0(.25),z+.30,.20,.13,.20,BUTTER,false,'round')
+    // Stacked picture books grounded cleanly on the floor beside the cushion.
+    put('box',-39.42,y0(.025),z-.72,.3,.05,.22,'#a9c9e6',0,.2,0)
+    put('box',-39.42,y0(.07),z-.72,.26,.04,.2,'#e7a6b8',0,-.15,0)
+    // Low reading lamp mounted on a cloud wall-sconce backplate (no floating bulb).
+    blob(-39.83,y0(.78),z,.05,.12,.16,WHITE)
+    ctx.beam([-39.84,y0(.78),z],[-39.71,y0(.78),z],.014,'#d8c9ee')
+    blob(-39.69,y0(.78),z,.085,.085,.085,'#ffe08a',true)
+    pool(-39.1,y0(.03),z,1.2,1.0,'255,190,120')
     glow(-39.3,y0(.9),z,2.6,3.2)
  }
 }
@@ -357,105 +410,146 @@ const SAGE='#a9c49a', SKY='#a9c9ea', GING='#f5d56a', CORAL='#f4a090', CORD='#2f5
 function pillowFort(){
  const x0=-36.2, x1=-32.0, z0=29.4, z1=32.8, xm=(x0+x1)/2, cols=[SAGE,SKY,GING,CORAL,CREAM,LAV]
  let k=0
- const cush=(x,y,z,w,d)=>{blob(x,y,z,w/2,.17,d/2,cols[k++%cols.length],false,'round')}
+ const cush=(x,y,z,w,d)=>{blob(x,y,z,w/2,.19,d/2,cols[k++%cols.length],false,'round')}
+ // Three tightly-stacked grounded courses of plump quilted cushions (bottom 0.00, top 1.06) so the fort reads as real pillows, not a rigid box.
  for(const row of [0,1,2]){
-    const y=y0(.2+row*.4), off=row%2?.28:0
-    for(let x=x0+.3+off;x<=x1-.25;x+=.58){                           // north wall
-       cush(x,y,z1-.28,.62,.56)
+    const y=y0(.19+row*.34), off=row%2?.24:0
+    for(let x=x0+.32+off;x<=x1-.26;x+=.52){                           // north wall
+       cush(x,y,z1-.28,.64,.58)
     }
-    for(let z=z0+.35+off;z<=z1-.5;z+=.58){                           // west and east walls
-       cush(x0+.28,y,z,.56,.62);cush(x1-.28,y,z,.56,.62)
+    for(let z=z0+.32+off;z<=z1-.48;z+=.52){                           // west and east walls
+       cush(x0+.28,y,z,.58,.64);cush(x1-.28,y,z,.58,.64)
     }
-    for(let x=x0+.3+off;x<=xm-.8;x+=.58)cush(x,y,z0+.28,.62,.56)      // south wall, left of the door
-    for(let x=xm+.8+off;x<=x1-.25;x+=.58)cush(x,y,z0+.28,.62,.56)     // south wall, right of the door (door gap 1.4 m centred on the fort)
+    for(let x=x0+.32+off;x<=xm-.82;x+=.52)cush(x,y,z0+.28,.64,.58)    // south wall, left of the door
+    for(let x=xm+.82+off;x<=x1-.26;x+=.52)cush(x,y,z0+.28,.64,.58)    // south wall, right of the door (door gap 1.4 m centred on the fort)
  }
- // Quilted wall cores behind the cushions so the fort reads as a continuous enclosure from the aisle.
+ // Slim interior quilted backing core so the fort feels enclosed without burying the cushion silhouettes.
  const core='#e4d8f8'
- put('box',xm,y0(.55),z1-.3,x1-x0-.1,1.1,.4,core);put('box',x0+.3,y0(.55),(z0+z1)/2,.4,1.1,z1-z0-.1,core);put('box',x1-.3,y0(.55),(z0+z1)/2,.4,1.1,z1-z0-.1,core)
- put('box',(x0+xm-.7)/2,y0(.55),z0+.3,xm-.7-x0,1.1,.4,core);put('box',(x1+xm+.7)/2,y0(.55),z0+.3,x1-xm-.7,1.1,.4,core)
- // Gingham blanket roof with white stripes and a pennant.
- put('box',(x0+x1)/2,y0(1.22),(z0+z1)/2,x1-x0+.3,.07,z1-z0+.3,'#f8e08a')
- for(let i=0;i<6;i++)put('box',x0+.35+i*.7,y0(1.265),(z0+z1)/2,.18,.02,z1-z0+.3,'#fff6dc')
- for(let i=0;i<4;i++)put('box',(x0+x1)/2,y0(1.268),z0+.25+i*.8,x1-x0+.3,.02,.14,'#fff6dc')
- ctx.beam([(x0+x1)/2,y0(1.25),(z0+z1)/2],[(x0+x1)/2,y0(1.95),(z0+z1)/2],.02,'#bda88a')
- put('box',(x0+x1)/2+.2,y0(1.86),(z0+z1)/2,.4,.22,.02,CORAL)
- // Inside: the blue corduroy sofa with a yellow arch back, three scatter cushions and a lit lamp.
+ put('box',xm,y0(.48),z1-.30,x1-x0-.42,.96,.20,core)
+ put('box',x0+.30,y0(.48),(z0+z1)/2,.20,.96,z1-z0-.42,core)
+ put('box',x1-.30,y0(.48),(z0+z1)/2,.20,.96,z1-z0-.42,core)
+ put('box',(x0+xm-.72)/2,y0(.48),z0+.30,xm-.72-x0-.18,.96,.20,core)
+ put('box',(x1+xm+.72)/2,y0(.48),z0+.30,x1-xm-.72-.18,.96,.20,core)
+ // Gingham blanket roof seated cleanly on top of the cushion walls (y 1.06..1.12) with soft draped blanket eaves and pennant.
+ put('box',(x0+x1)/2,y0(1.09),(z0+z1)/2,x1-x0+.28,.06,z1-z0+.28,'#f8e08a')
+ for(let i=0;i<6;i++)put('box',x0+.35+i*.7,y0(1.126),(z0+z1)/2,.18,.018,z1-z0+.28,'#fff6dc')
+ for(let i=0;i<4;i++)put('box',(x0+x1)/2,y0(1.129),z0+.25+i*.8,x1-x0+.28,.018,.14,'#fff6dc')
+ for(let x=x0+.1;x<=x1-.1;x+=.52){blob(x,y0(1.07),z0-.12,.28,.055,.10,'#f8e08a');blob(x,y0(1.07),z1+.12,.28,.055,.10,'#f8e08a')}
+ for(let z=z0+.1;z<=z1-.1;z+=.52){blob(x0-.12,y0(1.07),z,.10,.055,.28,'#f8e08a');blob(x1+.12,y0(1.07),z,.10,.055,.28,'#f8e08a')}
+ ctx.beam([(x0+x1)/2,y0(1.11),(z0+z1)/2],[(x0+x1)/2,y0(1.86),(z0+z1)/2],.02,'#bda88a')
+ put('box',(x0+x1)/2+.2,y0(1.77),(z0+z1)/2,.4,.22,.02,CORAL)
+ // Inside: grounded blue corduroy sofa (bottom 0.00) with yellow arch back, scatter cushions and hung warm lantern.
  const sx=xm, sz=z1-.95
- put('box',sx,y0(.3),sz,1.5,.4,.6,CORD);put('box',sx-.78,y0(.4),sz,.2,.6,.6,CORD);put('box',sx+.78,y0(.4),sz,.2,.6,.6,CORD)
- put('dome',sx,y0(.5),sz+.25,.82,.6,.12,GING,0,0,0)
- blob(sx-.45,y0(.62),sz-.05,.2,.18,.1,SAGE,false,'round');blob(sx,y0(.62),sz-.05,.2,.16,.1,SKY,false,'round');blob(sx+.45,y0(.62),sz-.05,.2,.18,.1,GING,false,'round')
- blob(x1-.75,y0(.75),z0+.9,.08,.08,.08,'#ffe08a',true)
- pool(sx,y0(.04),(z0+z1)/2,1.7,1.3,'255,195,120');glow(sx,y0(1.0),(z0+z1)/2,3,4)
+ put('box',sx,y0(.20),sz,1.5,.40,.60,CORD);put('box',sx-.78,y0(.30),sz,.20,.60,.60,CORD);put('box',sx+.78,y0(.30),sz,.20,.60,.60,CORD)
+ put('dome',sx,y0(.40),sz+.25,.82,.56,.12,GING,0,0,0)
+ blob(sx-.45,y0(.52),sz-.04,.2,.14,.1,SAGE,false,'round');blob(sx,y0(.52),sz-.04,.2,.13,.1,SKY,false,'round');blob(sx+.45,y0(.52),sz-.04,.2,.14,.1,GING,false,'round')
+ ctx.beam([x1-.75,y0(1.07),z0+.9],[x1-.75,y0(.82),z0+.9],.008,'#d8c9ee')
+ blob(x1-.75,y0(.81),z0+.9,.11,.045,.11,WHITE)
+ blob(x1-.75,y0(.75),z0+.9,.075,.075,.075,'#ffe08a',true)
+ pool(sx,y0(.04),(z0+z1)/2,1.7,1.3,'255,195,120');glow(sx,y0(.92),(z0+z1)/2,3,4)
  // The nest at the door: nap cushions on a quilted rug, the sleepy moon pillow curled round it.
  blob(xm,y0(.03),28.85,1.5,.03,.5,'#e6dcfa')
  for(const [dx,dz,c] of [[-.4,.1,CORAL],[.4,.2,SAGE],[0,-.2,GING],[-.8,.5,SKY]])blob(xm+dx,y0(.15),28.85+dz*.5,.34,.14,.3,c,false,'round')
  blob(xm-1.8,y0(.2),28.95,.75,.2,.3,SKY,false,'round');blob(xm-1.2,y0(.22),28.7,.45,.2,.28,SKY,false,'round')
- for(const [ex,ez] of [[xm-2.0,29.0],[xm-1.25,28.75]])loop([[ex-.1,y0(.38),ez-.2],[ex,y0(.34),ez-.23],[ex+.1,y0(.38),ez-.2]],.01,'#2a3c66',false)
- ctx.sign('Pillow Forts',sx,y0(1.75),z0-.12,1.5,.34,CREAM,0,CORD)
+ for(const [ex,ez] of [[xm-2.0,29.0],[xm-1.25,28.75]])loop([[ex-.1,y0(.33),ez-.18],[ex,y0(.30),ez-.21],[ex+.1,y0(.33),ez-.18]],.01,'#2a3c66',false)
+ // Banner tied to the blanket roof edge on two slender dowel posts (no floating sign).
+ ctx.beam([sx-.64,y0(1.10),z0-.12],[sx-.64,y0(1.56),z0-.12],.016,'#bda88a')
+ ctx.beam([sx+.64,y0(1.10),z0-.12],[sx+.64,y0(1.56),z0-.12],.016,'#bda88a')
+ ctx.sign('Pillow Forts',sx,y0(1.66),z0-.12,1.5,.34,CREAM,0,CORD)
 }
 
 // ---- Products 333: Soft Apocalypse soft blocks ------------------------------------------------------------------------------
-// N49 remodel (geometry, Neon study as the modelling reference): a level row of four SEPARATE charcoal felt cubes, 0.70 m each with 0.10 m air gaps
-// (4 x 0.70 + 3 x 0.10 = 3.1 m, the plinth length). High-relief cushion letters S O F T swept from round strokes: orange S with a black star, violet O with a
-// lime drip, cobalt F (long top bar, SHORTER middle bar, lower right empty so it cannot read as E) and a red T with a round stitched patch. Soft felt cones at the
-// corners, varied per cube. No base lettering, no metal, no fifth cube.
+// N49/N04a: a level row of four SEPARATE rounded charcoal felt cubes, 0.70 m each with 0.10 m air gaps (4 x 0.70 + 3 x 0.10 = 3.1 m,
+// the plinth length), seated dead flush on the upholstered plinth. High-relief cushion letters S O F T swept from round strokes:
+// orange S with embroidered black star, violet O with lime drip and woven eye tag, bright cobalt F (long top bar, SHORTER middle bar,
+// empty lower right so it cannot read as E, surface slashed vents) and red T with stitched round button patch and corduroy ribs.
+// Soft felt corner cones varied per cube; clean readable 'Soft Apocalypse' plinth front card (preserving held name awaiting Steven).
 const FELT='#4d4d5a', LIME='#b6e633'
 const curvePts=(pts,n)=>new T.CatmullRomCurve3(pts.map(([u,v])=>new T.Vector3(u,v,0))).getPoints(n).map(p=>[p.x,p.y])
 function letterBlock(cx,y,cz,s,ch,k){
- // body: three overlapping boxes give chamfered, pillowy edges
- const e=.07*s
- put('box',cx,y,cz,s,s-e,s-e,FELT);put('box',cx,y,cz,s-e,s,s-e,FELT);put('box',cx,y,cz,s-e,s-e,s,FELT)
+ // True rounded soft-play cube: three orthogonal face slabs plus 12 rounded edge rolls and 8 corner cushions (outer size s, flush bottom at y - s/2).
+ const r=.055*s, h=s/2-r
+ put('box',cx,y,cz,s,s-2*r,s-2*r,FELT);put('box',cx,y,cz,s-2*r,s,s-2*r,FELT);put('box',cx,y,cz,s-2*r,s-2*r,s,FELT)
+ for(const a of [-1,1])for(const b of [-1,1]){
+    ctx.beam([cx-h,y+a*h,cz+b*h],[cx+h,y+a*h,cz+b*h],r,FELT)
+    ctx.beam([cx+a*h,y-h,cz+b*h],[cx+a*h,y+h,cz+b*h],r,FELT)
+    ctx.beam([cx+a*h,y+b*h,cz-h],[cx+a*h,y+b*h,cz+h],r,FELT)
+    for(const c of [-1,1])put('seed',cx+a*h,y+b*h,cz+c*h,r,r,r,FELT)
+ }
  const fz=cz-s/2
  const P=(u,v)=>[cx+u*s,y+v*s,fz]
- const stroke=(pts,r,c,zo=0)=>{
+ const stroke=(pts,rad,c,zo=0)=>{
     const Q=(a,b)=>{const p=P(a,b);p[2]-=zo*s;return p}
     for(let i=0;i<pts.length;i++){
-       const [a,b]=pts[i];put('seed',...Q(a,b),r*s,r*s,r*s*.9,c)
-       if(i)ctx.beam(Q(...pts[i-1]),Q(a,b),r*s,c)
+       const [a,b]=pts[i];put('seed',...Q(a,b),rad*s,rad*s,rad*s*.9,c)
+       if(i)ctx.beam(Q(...pts[i-1]),Q(a,b),rad*s,c)
     }
  }
- const pd=(u,v,w,h,c,rz=0,zo=.02)=>{const [x,yy,z]=P(u,v);put('box',x,yy,z-zo*s,w*s,h*s,.05*s,c,0,0,rz)}
- // stitched piping: a pale dashed line just inside the face edge
- for(let i=-6;i<=6;i++){const u=i*.065;for(const v of [-.455,.455])pd(u,v,.035,.012,'#b8b8c4');for(const sg of [-1,1])pd(sg*.455,u,.012,.035,'#b8b8c4')}
+ const pd=(u,v,w,ht,c,rz=0,zo=.02)=>{const [x,yy,z]=P(u,v);put('box',x,yy,z-zo*s,w*s,ht*s,.04*s,c,0,0,rz)}
+ const st=(u,v,w,ht,c,rz=0,zo=.006)=>{const [x,yy,z]=P(u,v);put('box',x,yy,z-zo*s,w*s,ht*s,.014*s,c,0,0,rz)}
+ // Tailored soft-play piping welt and crisp thin whipstitch seams just inside the rounded front face, plus subtle side seams.
+ const wCol='#626274'
+ ctx.beam(P(-.42,.42),P(.42,.42),.008*s,wCol);ctx.beam(P(-.42,-.42),P(.42,-.42),.008*s,wCol)
+ ctx.beam(P(-.42,-.42),P(-.42,.42),.008*s,wCol);ctx.beam(P(.42,-.42),P(.42,.42),.008*s,wCol)
+ for(const sg of [-1,1])ctx.beam([cx+sg*h,y+s/2,cz-h],[cx+sg*h,y+s/2,cz+h],.007*s,wCol)
+ for(let i=-5;i<=5;i++){
+    const u=i*.074
+    for(const v of [-.42,.42])st(u,v,.036,.011,'#c6c6d4')
+    for(const sg of [-1,1])st(sg*.42,u,.011,.036,'#c6c6d4')
+ }
  const R=.085
  if(ch==='S'){
     const C='#f2761f'
     stroke(curvePts([[.2,.27],[.04,.34],[-.14,.29],[-.2,.15],[-.1,.03],[.1,-.05],[.2,-.17],[.13,-.3],[-.05,-.35],[-.22,-.27]],26),R,C)
-    for(const [w,h,r] of [[.2,.04,0],[.2,.04,Math.PI/2],[.12,.03,Math.PI/4],[.12,.03,-Math.PI/4]])pd(-.2,.17,w,h,'#101018',r,.1)   // black four-point star
+    for(const [w,ht,ang] of [[.155,.034,0],[.155,.034,Math.PI/2],[.095,.026,Math.PI/4],[.095,.026,-Math.PI/4]])st(-.15,.19,w,ht,'#12121e',ang,.084) // embroidered black four-point star
+    stroke([[.19,.33],[.21,.25]],.032,LIME,.065);put('seed',P(.21,.21)[0],P(.21,.21)[1],fz-.065*s,.044*s,.052*s,.038*s,LIME) // subtle lime bead drip
  }else if(ch==='O'){
     const C='#8a3fc4'
     stroke(curvePts([[0,.34],[.19,.26],[.24,0],[.19,-.26],[0,-.34],[-.19,-.26],[-.24,0],[-.19,.26],[0,.34]],30),R,C)
-    put('seed',...P(0,-.02),.14*s,.17*s,.07*s,'#b07ae0');put('seed',...P(.04,.03),.08*s,.09*s,.09*s,'#c69cf0');put('seed',...P(-.05,-.07),.07*s,.07*s,.08*s,'#9a5cd0')   // crumpled lump in the hole
-    pd(-.03,-.23,.12,.06,'#e2d8bc')                                                                                        // small woven tag at the foot of the hole
-    stroke([[.15,.33],[.16,.24],[.15,.14]],.04,LIME,.07);put('seed',P(.15,.1)[0],P(.15,.1)[1],fz-.07*s,.065*s,.075*s,.05*s,LIME)                      // lime drip over the rim
+    put('seed',...P(0,-.02),.14*s,.17*s,.07*s,'#b07ae0');put('seed',...P(.04,.03),.08*s,.09*s,.09*s,'#c69cf0');put('seed',...P(-.05,-.07),.07*s,.07*s,.08*s,'#9a5cd0') // crumpled lump in the hole
+    pd(-.02,-.23,.13,.07,'#e2d8bc',0,.03)                                                                                                      // small woven tag at the foot of the hole
+    st(-.02,-.23,.056,.026,'#3a2a4a',0,.056);st(-.02,-.23,.026,.022,JADE,0,.062)                                                               // embroidered jade eye on woven tag
+    stroke([[.15,.33],[.16,.24],[.15,.14]],.04,LIME,.07);put('seed',P(.15,.1)[0],P(.15,.1)[1],fz-.07*s,.065*s,.075*s,.05*s,LIME)               // lime drip over the rim
  }else if(ch==='F'){
-    const C='#2e57d8'
-    stroke([[-.17,-.33],[-.17,.33]],R,C);stroke([[-.17,.33],[.22,.33]],R,C)                                               // stem and a LONG top bar
-    stroke([[-.17,.02],[.08,.02]],R,C)                                                                                    // SHORT middle bar; lower right left empty
-    for(const v of [-.12,-.2,-.28])pd(-.17,v,.09,.026,'#0e0e16',.7)                                                       // embroidered slashed vents on the stem
+    const C='#3a6ff2'                                                                                                                          // punchy cobalt for clear day/night/grayscale contrast
+    stroke([[-.19,-.33],[-.19,.33]],R,C);stroke([[-.19,.33],[.24,.33]],R,C)                                                                    // stem and LONG top bar
+    stroke([[-.19,.03],[.10,.03]],R,C)                                                                                                         // clearly SHORTER middle bar; lower right completely empty (unambiguously F, never E)
+    for(const v of [-.11,-.19,-.27])st(-.19,v,.095,.024,'#12121e',.68,.084)                                                                    // surface embroidered slashed vents on the stem
  }else{
     const C='#d62b2b'
     stroke([[-.25,.3],[.25,.3]],R,C);stroke([[0,.3],[0,-.34]],R,C)
-    for(const v of [.1,-.05,-.2])pd(0,v,.012,.12,'#a01c1c')                                                               // corduroy ribs
-    put('seed',P(0,.3)[0],P(0,.3)[1],fz-.07*s,.085*s,.085*s,.05*s,'#101018')                                                                  // round black patch
-    for(let i=0;i<10;i++){const a=i*tau/10;pd(cos(a)*.115,.3+sin(a)*.115,.03,.025,'#d8d2c0',a,.09)}                          // stitched edge
+    for(const v of [.10,-.05,-.20])st(0,v,.012,.11,'#961818',0,.082)                                                                           // surface corduroy ribs
+    put('seed',P(0,.3)[0],P(0,.3)[1],fz-.068*s,.082*s,.082*s,.042*s,'#101018')                                                                 // round black patch
+    for(let i=0;i<10;i++){const a=i*tau/10;st(cos(a)*.098,.3+sin(a)*.098,.028,.020,'#ded8c8',a,.084)}                                           // stitched edge hugging button
  }
- // soft felt cones at the corners; count, size, lean and tone vary per cube so the row does not look machine-stamped
+ // Soft felt cones sewn into the rounded corners; count, size, lean and tone vary per cube so the row does not look machine-stamped.
  const corners=[[-1,1],[1,1],[-1,-1],[1,-1]]
  corners.forEach(([sx,sy],i)=>{
     if((k===1&&i===3)||(k===3&&i===0))return
-    const h=(.15+.1*rnd(k*7+i+1))*s, r=(.055+.03*rnd(k*3+i+9))*s, lean=(rnd(k*5+i+2)-.5)*.5, up=.25+.35*rnd(k*11+i+4)
-    const q=.40, shade=['#8f8f9e','#9a9aa8','#85859a','#a2a2b0'][(k+i)%4]
-    put('spire',cx+sx*q*s,y+sy*q*s,fz-h/2+.01,r,h,r,shade,Math.PI/2-sy*up,0,-sx*(.25+lean))
+    const ht=(.15+.09*rnd(k*7+i+1))*s, rad=(.052+.026*rnd(k*3+i+9))*s, lean=(rnd(k*5+i+2)-.5)*.45, up=.25+.32*rnd(k*11+i+4)
+    const q=.385, shade=['#8f8f9e','#9a9aa8','#85859a','#a2a2b0'][(k+i)%4]
+    put('spire',cx+sx*q*s,y+sy*q*s,fz-ht/2+.035,rad,ht,rad,shade,Math.PI/2-sy*up,0,-sx*(.25+lean))
  })
 }
 function softApocalypse(){
  const cx=-29.2, cz=31.6, s=.7, gap=.1
- put('box',cx,y0(.28),cz,3.1,.56,1.0,'#4a4a5a')                                    // low felt plinth (unchanged footprint)
- put('box',cx,y0(.62),cz+.35,3.1,.1,.3,'#3c3c4a')
- for(let i=0;i<4;i++)letterBlock(cx-1.2+i*(s+gap),y0(.56+s/2+.015),cz-.1,s,'SOFT'[i],i)
- // A pastel mat on the floor in front of the plinth (the loose play cubes that stood on it are gone: four cubes only).
- blob(-29.6,y0(.025),29.0,1.35,.025,.8,'#d9ecd2')
+ // Low charcoal felt plinth (unchanged 3.1 x 1.0 m footprint, top 0.56) on a 5 cm recessed shadow toe-kick, with upholstered welt trim and flush-grounded backstop rail.
+ put('box',cx,y0(.025),cz,3.02,.05,.92,'#343442')
+ put('box',cx,y0(.305),cz,3.1,.51,1.0,'#4a4a5a')
+ ctx.beam([cx-1.55,y0(.558),cz-.50],[cx+1.55,y0(.558),cz-.50],.014,'#646476')
+ for(const sg of [-1,1])ctx.beam([cx+sg*1.55,y0(.558),cz-.50],[cx+sg*1.55,y0(.558),cz+.50],.014,'#646476')
+ put('box',cx,y0(.62),cz+.39,3.1,.12,.22,'#3c3c4a')                                 // flush on plinth top (y 0.56..0.68), clear behind blocks
+ ctx.beam([cx-1.55,y0(.68),cz+.28],[cx+1.55,y0(.68),cz+.28],.014,'#58586a')
+ // Subtle stitched colour-accent felt tabs along lower plinth hem echoing the four letters.
+ for(const [dx,col] of [[-1.12,'#f2761f'],[-.40,'#8a3fc4'],[.40,'#3a6ff2'],[1.12,'#d62b2b']])put('box',cx+dx,y0(.085),cz-.505,.32,.034,.014,col)
+ // Clean readable plinth front card (preserving held name 'Soft Apocalypse' awaiting Steven — no rename).
+ put('box',cx,y0(.31),cz-.504,1.32,.31,.016,'#dcd3c2')
+ ctx.sign('Soft Apocalypse',cx,y0(.31),cz-.514,1.24,.27,'#f5efe2',0,'#2c253a')
+ // Four soft blocks seated DEAD FLUSH on the plinth top (bottom y0(.56), back z 31.83 clear of backstop at 31.88).
+ for(let i=0;i<4;i++)letterBlock(cx-1.2+i*(s+gap),y0(.56+s/2),cz-.12,s,'SOFT'[i],i)
+ // Quilted pastel floor mat in front of the plinth (unchanged footprint, four display cubes only).
+ blob(-29.6,y0(.014),29.0,1.40,.014,.85,'#f4efe2')
+ blob(-29.6,y0(.024),29.0,1.34,.022,.79,'#d9ecd2')
  pool(cx,y0(.03),cz-.6,1.6,.9,'255,190,130')
 }
 
@@ -465,10 +559,10 @@ function nightPit(){
  pool(cx,y0(.14),cz,2.4,1.95,'255,185,110')
  spot([cx,y0(3.3),cz-1.2],[cx,y0(1.2),cz+1.4],20,.5,9,'#ffd9b0')
  glow(cx,y0(1.1),cz,3.2,5.5)
- spot([-29.2,y0(2.3),28.9],[-29.2,y0(.95),31.5],9,.62,6,'#ffd9b0')                  // soft key light on the four felt cubes
- for(const [x,z] of [[-33.0,22.0],[-28.7,22.4]]){
-    blob(x,y0(.62),z,.07,.08,.07,'#ffe6a8',true)                                   // low lamps on the rim: warm glass in a cloud cap
-    blob(x,y0(.55),z,.15,.07,.15,WHITE)
+ spot([-29.2,y0(2.3),28.9],[-29.2,y0(.90),31.4],9,.62,6,'#ffd9b0')                  // soft key light on the four felt cubes and front card
+ for(const [x,z] of [[cx-1.92,cz],[cx+1.92,cz]]){
+    blob(x,y0(.52),z,.074,.082,.074,'#ffe6a8',true)                                // glowing warm glass inside the grounded daytime rim-lamp caps
+    glow(x,y0(.64),z,1.4,2.8)
     pool(x,y0(.04),z,1.0,1.0,'255,185,110')
  }
 }
@@ -478,7 +572,7 @@ export default function build(){
  group('night2');group('cloud2')
  canopy()
  pit()
- pellune(PIT.x,y0(.5),PIT.z+1.35)
+ pellune(PIT.x,y0(.44),PIT.z+1.30)
  nooks()
  nests()
  babyPanel()
