@@ -654,6 +654,15 @@ function scentSalon(floor){
   quad([-w,.561,-.6],[w,.561,-.6],[w,.561,.61],[-w,.561,.61],tone,'#f2ac92',cream,'#ffb8a2')
  }
 
+ // Flush mosaic of tiny enamel diamonds in the aisle floor leading the eye along the counter fronts. Painted only, no relief.
+ offset=0
+ for(let i=0;i<22;i++){
+  const cx=-5.0+i*.4,c=[[ '#c2336a','#ff8aa8'],['#3ec9b4','#bff8ea'],['#f0a22a','#ffe08a'],['#7a4ad8','#cdb0ff']][i%4]
+  quad([cx-.17,.012,1.12],[cx,.012,.9],[cx+.17,.012,1.12],[cx,.012,1.34],c[0],c[1],c[0],'#fff4d6')
+  tri([cx+.17,.012,1.12],[cx+.23,.012,.94],[cx+.23,.012,1.3],gold,cream,cream)
+ }
+ cord([[-5.2,.016,.78],[3.35,.016,.78]],.008,[bronze,bronze,gold,gold])
+ cord([[-5.2,.016,1.46],[3.35,.016,1.46]],.008,[bronze,bronze,gold,gold])
  // Chrome Fang (far-left bay): grounded collar, faceted sapphire-chrome rim ribs (clear of approved
  // Chrome Fang lettering) and a miniature indigo-velvet tester tray with cobalt vials & blotter cup.
  offset=-4.3
@@ -749,8 +758,8 @@ function scentSalon(floor){
  cord([[-2.71,3.66,-.49],[-2.48,3.72,-.49],[-2.34,3.81,-.48]],.046)
  cut(-2.34,3.81,-.48,.062,.075,.062,metal,ferrule,8,0,-1.1)
  // Opalescent silk ribbons arching cleanly ABOVE the BOHEMIAN BLENDS sightline so every letter stays 100% clear.
- silk([[-2.37,3.81,-.48],[-1.76,3.88,-.38],[-1.05,4.16,-.2],[.12,4.28,.02],[1.24,4.12,-.1],[2.25,3.62,-.36],[2.95,3.72,-.18],[3.32,4.24,.04]],44,.26,-1.65)
- silk([[-1.94,3.44,-.41],[-1.52,3.78,-.32],[-1.32,3.48,-.24],[-1.68,3.34,-.4],[-1.84,3.64,-.54],[-1.58,4.08,-.48],[-.92,4.22,-.42]],28,.115,.6)
+ silk([[-2.37,3.81,-.48],[-1.76,3.96,-.34],[-1.05,4.34,.1],[.12,4.5,.34],[1.24,4.36,.12],[2.25,3.7,-.3],[2.95,3.74,-.18],[3.32,4.24,.04]],44,.2,-1.65)
+ silk([[-2.1,3.4,-.41],[-1.84,3.74,-.32],[-1.64,3.44,-.24],[-1.96,3.3,-.4],[-2.18,3.62,-.5],[-1.9,4.0,-.46],[-1.5,4.2,-.4]],28,.105,.6)
  silk([[2.55,3.62,-.26],[2.06,3.52,-.22],[1.85,3.96,-.48],[2.68,4.24,-.46],[3.58,3.78,-.16],[4.18,4.12,-.24]],31,.195,.1)
  // Hanging faceted crystal pendants on beaded brass chains (strictly flanking BOHEMIAN BLENDS; zero text obstruction).
  for(const [x,y,z,r,p] of [[-3.25,2.47,-.49,.088,sea],[-1.55,3.24,-.26,.086,grape],[-1.13,2.84,-.03,.118,pearl],[1.62,3.36,.16,.094,rose],[1.88,2.89,-.05,.14,violet],[2.38,3.28,-.18,.088,pearl],[2.83,2.69,-.35,.099,rose],[3.43,3.13,-.25,.134,sea]]){
@@ -764,6 +773,37 @@ function scentSalon(floor){
   star(x-r*.58,y-.16*r,z+r*.66,r*.44,4,[p[2],p[3],snow,snow])
  }
  for(const [x,y] of [[-2.81,3.78],[-1.94,3.25],[2.05,3.63],[3.13,3.81]])cord([[x,y,-.49],[x,4.52,-.49]],.009)
+ // Individually shaped hanging flacons on brass chains at staggered heights, each its own silhouette, colour and stopper.
+ // They stay beyond the sign's side margins so BOHEMIAN BLENDS keeps a clear read from both eye heights.
+ const honey=['#6d2a06','#e8851a','#ffd166','#fff2c4'],coral=['#7e1426','#ff5444','#ffa56c','#ffe6cf'],mint=['#0b4f4a','#2fcfb0','#9ffbe4','#f3fffa']
+ const gourd=[[0,0],[.07,.5],[.2,.92],[.38,1],[.52,.78],[.6,.3],[.68,.15],[1,.13]]
+ const slab=[[0,0],[0,.92],[.08,1],[.84,1],[.96,.88],[1,.34],[1,0]]
+ const vial=[[0,0],[.06,.7],[.14,1],[.8,1],[.9,.66],[1,.5],[1,0]]
+ const urn=[[0,0],[.1,.62],[.3,.84],[.46,.5],[.6,.62],[.82,1],[1,.5]]
+ function flacon(x,y,z,r,body,p,kind){
+  const topY=Math.min(5.02,4.46+(z+.56)*.35)
+  cord([[x,y+r*3.3,z],[x,topY,z]],.008)
+  for(let cy=y+r*3.9;cy<topY-.14;cy+=.24)stud(x,cy,z,.016,.02)
+  cut(x,y+r*3.0,z,r*.5,r*.3,r*.5,metal,ferrule,7)
+  if(kind==='gourd'){
+   cut(x,y,z,r*1.1,r*2.7,r*1.1,p,body,9,.5)
+   cord([[x,y+r*2.6,z],[x+r*.45,y+r*3.3,z+r*.2],[x+r*.1,y+r*3.9,z]],.012,metal)
+  }else if(kind==='slab'){
+   cut(x,y,z,r*1.15,r*2.4,r*.62,p,body,4)
+   cut(x,y+r*2.4,z,r*.5,r*.46,r*.38,metal,ferrule,4)
+  }else if(kind==='vial'){
+   cut(x,y,z,r*.82,r*2.9,r*.82,p,body,6,.35)
+   cut(x,y+r*2.9,z,r*.42,r*.4,r*.42,metal,ferrule,6)
+  }else{
+   cut(x,y,z,r*1.25,r*2.7,r*1.25,p,body,10,.9)
+   cut(x,y+r*2.7,z,r*.36,r*.5,r*.36,metal,ferrule,6)
+  }
+  star(x-r*.42,y+r*1.3,z+r*.9,r*.4,4,[p[2],p[3],snow,snow])
+ }
+ for(const [x,y,z,r,body,p,kind] of [
+  [-4.55,2.95,-.1,.085,gourd,coral,'gourd'],[-4.0,3.3,.06,.075,slab,mint,'slab'],[-3.85,2.75,-.26,.07,vial,honey,'vial'],
+  [-4.95,3.35,-.35,.08,urn,violet,'urn'],[3.7,3.05,.04,.08,urn,honey,'urn'],[4.15,3.4,-.12,.075,gourd,mint,'gourd'],
+  [4.45,2.9,-.3,.072,slab,grape,'slab'],[3.9,3.75,-.3,.065,vial,coral,'vial']])flacon(x,y,z,r,body,p,kind)
  // BOHEMIAN BLENDS south-face arched dark-plum & brass cartouche molding + hanging amber spiral charm (zero north spill).
  for(const s of [-1,1]){
   const arc=Array.from({length:15},(_,i)=>[.8+2.05*(i-7)/7,4.25+s*(.613+.135*sin(PI*i/14)),-3.42])

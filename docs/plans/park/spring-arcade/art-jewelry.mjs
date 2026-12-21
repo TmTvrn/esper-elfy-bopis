@@ -435,7 +435,9 @@ function atelier(floor){
    const t=i/12,spread=.37+.63*sin(.46+2.25*t)
    const z=24.98+9.4*t+.22*sin(k*1.58)*sin(PI*t)
    const x=axis+width*(k/6)*spread+.14*sin(2*PI*t+j)
-   const y=5.035-(.28+.56*sin(PI*t))*(k%2?.59:1)*sin(PI*t)-.18*sin(PI*k/6)
+   // The three folds that cross the BOHEMIAN BLENDS sign (z 28.9, x 31..35) lift into the vault there so the lettering is unobstructed.
+   const lift=j>=1&&j<=3?1-.92*Math.exp(-(((t-.42)/.15)**2)):1
+   const y=5.035-(.28+.56*sin(PI*t))*(k%2?.59:1)*sin(PI*t)*lift-.18*sin(PI*k/6)*lift
    return [x,y,z]
   }
   for(let i=0;i<12;i++)for(let k=0;k<6;k++){
