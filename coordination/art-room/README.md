@@ -4,7 +4,7 @@
 
 **Checkpoint through Products & Brands 427.** The next image is 428. Each batch restarts numbering. Use the links below to match a decision to the exact image. The review covers 643 positions with some repeat comparisons. Silence and unclear recordings leave the choice open.
 
-[Image production workflow](Image-workflow.md) · Use up to four or five reference images when useful. No minimum applies.
+[First image pass and selected masters](Image-pass-45.md) · [Image production workflow](Image-workflow.md) · Use up to four or five reference images when useful. No minimum applies.
 
 ## What to carry into the next pass
 
