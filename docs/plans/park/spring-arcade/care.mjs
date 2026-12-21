@@ -27,65 +27,167 @@ function facets(group){
 
 // Petals meet along a folded keel, climbing higher at the prow.
 function boat(face,x,y,z,r,l){
- const {put}=ctx
- const point=(t,s,k)=>[x+r*t,y+r*(.45*t**4-.14*t+.19*k-.22),z+r*s*(1-t*t)*[0,.19,.24][k]]
+ const {put}=ctx,hero=r>.4
+ const W=[0,.14,.235,.27],H=[0,.105,.23,.35]
+ const point=(t,s,k,o=0)=>[x+r*t,y+r*(.45*t**4-.14*t+H[k]-.22),z+r*s*((1-t*t)*W[k]+o)]
+ const tierC=[['#ffb46e','#ffd68a','#ffa166'],['#f77a9b','#ff97b0','#ef6d91'],['#dc5489','#f26ea0','#cf4a7e']]
  for(const s of [-1,1])for(let i=0;i<12;i++){
    const t=i/6-1,u=(i+1)/6-1
-   for(let k=0;k<2;k++){
+   for(let k=0;k<3;k++){
      const a=point(t,s,k),b=point(u,s,k),c=point(u,s,k+1),d=point(t,s,k+1)
-     face(k?'#ed699a':'#ffa376',a,b,c)
-     face(k?(i%2?pink:'#ff95a9'):(i%2?'#ffca86':'#ffdf9b'),a,c,d)
+     face(tierC[k][0],a,b,c)
+     face(tierC[k][i%2?1:2],a,c,d)
    }
-   const a=point(t,s,2),b=point(u,s,2)
-   face(sail[l],a,b,[b[0],b[1]-.033*r,b[2]],[a[0],a[1]-.033*r,a[2]])
+   const a=point(t,s,3),b=point(u,s,3)
+   face(sail[l],a,b,[b[0],b[1]-.034*r,b[2]],[a[0],a[1]-.034*r,a[2]])
+   if(hero){
+     // Slim brass gunwale cap and V-profile lower keel spine.
+     const ag=[a[0],a[1]+.012*r,a[2]],bg=[b[0],b[1]+.012*r,b[2]]
+     face('#ffd97c',a,b,bg,ag)
+     const k0=point(t,s,0,.020),k1=point(u,s,0,.020),kd0=point(t,0,0),kd1=point(u,0,0)
+     kd0[1]-=.014*r;kd1[1]-=.014*r
+     face(i%2?'#ffd270':'#d89438',kd0,kd1,k1,k0)
+   }
  }
- put('flute',x,y+.136*r,z,.094*r,.327*r,.094*r,gold)
- put('stone',x,y+.35*r,z,.119*r,.152*r,.119*r,gold,0,0,.27,true)
- for(const s of [-1,1])put('round',...point(s,s,2),.04*r,.04*r,.04*r,gold)
+ if(hero){
+   // Overlapping sculpted outer coral/peach petal fins and seam-aligned curved brass keel ribs.
+   for(const s of [-1,1]){
+     for(let p=0;p<5;p++){
+       const tc=-.68+p*.34,tl=tc-.152,tr=tc+.152
+       const baseL=point(tl,s,0,.018),baseR=point(tr,s,0,.018)
+       const midL=point(tl*.94,s,1,.036),midR=point(tr*.94,s,1,.036)
+       const tip=point(tc,s,3,.058)
+       tip[1]+=.035*r
+       face(p%2?'#ffa874':'#ffc27e',baseL,baseR,midR,midL)
+       face(p%2?'#f7749c':'#ff8ead',midL,midR,tip)
+     }
+     for(const tc of [-.51,-.17,.17,.51]){
+       const t=tc-.018,u=tc+.018
+       for(let k=0;k<3;k++){
+         const a=point(t,s,k,.022),b=point(u,s,k,.022),c=point(u,s,k+1,.022),d=point(t,s,k+1,.022)
+         face(k===0?'#c9832c':k===1?'#eeb048':'#ffda7d',a,b,c,d)
+       }
+     }
+   }
+   // Curled golden prow scroll at the high end (t = -1) and finial bead at stern (t = 1).
+   const prow=point(-1,0,3)
+   put('round',prow[0]-.03*r,prow[1]+.03*r,z,.046*r,.046*r,.046*r,'#ffd372',0,0,0,true)
+   put('round',prow[0]-.008*r,prow[1]+.078*r,z,.034*r,.034*r,.034*r,gold,0,0,0,true)
+   put('round',prow[0]+.032*r,prow[1]+.072*r,z,.024*r,.024*r,.024*r,'#ffe59c',0,0,0,true)
+   const stern=point(1,0,3)
+   put('round',stern[0]+.015*r,stern[1]+.012*r,z,.038*r,.038*r,.038*r,gold,0,0,0,true)
+   // Sculpted golden lotus-bird mast ornament on a stepped brass pedestal.
+   put('post',x,y+.02*r,z,.12*r,.05*r,.12*r,'#c9842c')
+   put('flute',x,y+.16*r,z,.092*r,.28*r,.092*r,'#e5a43e')
+   put('round',x,y+.34*r,z,.108*r,.128*r,.108*r,'#ffd574',0,0,0,true)
+   put('stone',x-.02*r,y+.45*r,z,.078*r,.088*r,.078*r,'#ffe699',0,0,.32,true)
+   put('spire',x-.085*r,y+.475*r,z,.034*r,.085*r,.034*r,gold,0,0,1.25,true)
+ }else{
+   put('flute',x,y+.136*r,z,.094*r,.327*r,.094*r,gold)
+   put('stone',x,y+.35*r,z,.119*r,.152*r,.119*r,gold,0,0,.27,true)
+   for(const s of [-1,1])put('round',...point(s,s,3),.04*r,.04*r,.04*r,gold)
+ }
 }
 
 export function washstand([x,z,w,d],y,l){
  const {box,put,beam}=ctx,face=facets('fit'+l)
  const side=x>0?1:-1,at=t=>z+(side===1?t:d-t)
+ // Plum backsplash wall with recessed dark-plum border and stepped brass cap.
  box(x+w/2,y+1.23,at(.048),w,2.46,.092,plum)
- box(x+w/2,y+2.45,at(.107),w,.026,.025,gold)
+ box(x+w/2,y+2.42,at(.098),w,.052,.016,'#3d2047')
+ box(x+w/2,y+2.455,at(.110),w+.02,.028,.034,'#e3a23d')
+ box(x+w/2,y+2.473,at(.116),w+.028,.014,.026,'#ffdc82')
+ for(const ex of [x+.022,x+w-.022])box(ex,y+1.23,at(.098),.044,2.42,.016,'#3d2047')
  for(let j=0;j<4;j++){
    const cx=x+j+.5,h=j===0?.75:.85,top=y+h
-   // Recess plumbing at the low station for knees.
+   // Recess plumbing at the low station (j=0) for clear wheelchair/cart knee clearance.
    const depth=j===0?.15:.612
    box(cx,y+h/2,at(depth/2),.998,h,depth,'#163643')
-   for(let i=-4;i<=4;i++)box(cx+i*.11,y+h/2,at(depth),.078,h-.1,.032,'#305263')
-   box(cx,y+.076,at(depth/2+.016),.998,.106,depth+.032,gold)
-   box(cx,top-.046,at(.426),.998,.092,.62,'#267363')
-   // Raised china lip with a recessed jade well and drain.
+   // Dark contact-shadow reveal beneath the counter overhang and wainscoting flutes.
+   box(cx,top-.102,at(depth/2+.014),.998,.022,depth+.028,'#0d232d')
+   const fluteH=h-.286,fluteY=y+.174+fluteH/2
+   for(let i=-4;i<=4;i++){
+     box(cx+i*.11,fluteY,at(depth),.074,fluteH,.030,i%2?'#2c4e60':'#365d70')
+     box(cx+i*.11,fluteY,at(depth+.015),.030,fluteH-.02,.008,'#457084')
+   }
+   // Tiered brushed-brass kick-trim plinth strictly flush to each station's depth.
+   box(cx,y+.089,at(depth/2+.018),.998,.012,depth+.036,'#59381d')
+   box(cx,y+.125,at(depth/2+.017),.998,.062,depth+.034,'#df9c38')
+   box(cx,y+.165,at(depth/2+.020),.998,.018,depth+.040,'#ffd778')
+   // Subtle painted contact shadows on floor tiles (flush at y+.0855, zero physical step).
+   box(cx,y+.0855,at(depth+.055),.998,.002,.09,'#7ab5a7')
+   if(j===0)box(cx,y+.0852,at(.44),.998,.002,.52,'#8dc5b7')
+   // Teal-jade counter slab with bright front bevel and backsplash cove trim.
+   box(cx,top-.046,at(.426),.998,.092,.62,'#247367')
+   box(cx,top-.009,at(.738),.998,.018,.014,'#349082')
+   box(cx,top+.018,at(.108),.998,.036,.028,'#1b5750')
+   box(cx,top+.039,at(.106),.998,.010,.018,'#e5a643')
+   // Sculpted warm-ceramic basin bowl with recessed jade well & brass drain,
+   // plus stepped riveted brass porthole mirror with graduated glass & specular streaks.
    const bowl=(t,r,H)=>[cx+.408*r*cos(t),top+H,at(.461+.253*r*sin(t))]
    const glass=(t,r,D)=>[cx+.43*r*cos(t),y+1.677+.551*r*sin(t),at(D)]
    for(let i=0;i<24;i++){
-     const t=i*tau/24,u=(i+1)*tau/24
-     for(const [r,H,R,K,c] of [[1,0,1,.044,'#dab885'],[1,.044,.83,.044,pearl],[.83,.044,.69,.004,i<12?'#388c84':'#58b9a1']])
-       face(c,bowl(t,r,H),bowl(u,r,H),bowl(u,R,K),bowl(t,R,K))
-     face('#83dcc6',bowl(t,.69,.004),bowl(u,.69,.004),bowl(0,0,.004))
-     face(i<12?'#ffce72':'#cb8435',glass(t,1,.16),glass(u,1,.16),glass(u,.91,.16),glass(t,.91,.16))
-     face('#704129',glass(t,1,.16),glass(u,1,.16),glass(u,1,.09),glass(t,1,.09))
-     face(i<12?'#547689':'#527285',glass(t,.92,.151),glass(u,.92,.151),glass(0,0,.151))
+     const t=i*tau/24,u=(i+1)*tau/24,topHalf=i<12
+     for(const [r,H,R,K,c] of [
+       [1.02,.003,1,.038,'#bfa073'],
+       [1,.038,.94,.052,'#f2dcb4'],
+       [.94,.052,.84,.050,'#fff5de'],
+       [.84,.050,.78,.032,'#e0ca9f'],
+       [.78,.032,.64,.006,topHalf?'#348982':'#53b6a0']
+     ])face(c,bowl(t,r,H),bowl(u,r,H),bowl(u,R,K),bowl(t,R,K))
+     face(topHalf?'#7ad9c4':'#8ee5d1',bowl(t,.64,.006),bowl(u,.64,.006),bowl(0,0,.004))
+     // Stepped brass porthole bezel with outer shadow halo & inner dark reveal.
+     for(const [r,D,R,E,c] of [
+       [1.055,.098,1.02,.098,'#3a1f45'],
+       [1.02,.098,1.02,.154,'#784623'],
+       [1.02,.154,.962,.168,topHalf?'#ffd377':'#d89236'],
+       [.962,.168,.91,.156,topHalf?'#ffe69c':'#b87429'],
+       [.91,.156,.91,.148,'#54331b']
+     ])face(c,glass(t,r,D),glass(u,r,D),glass(u,R,E),glass(t,R,E))
+     // Graduated mirror glass tint from sky-aqua top to deep slate-teal bottom.
+     const gc=i>=2&&i<10?'#6a95a6':i<12?'#5a8395':i<20?'#486b7e':'#517588'
+     face(gc,glass(t,.912,.148),glass(u,.912,.148),glass(0,0,.148))
    }
-   face('#86a6b4',...[2,4,14,16].map(i=>glass(i*tau/24,.917,.154)))
-   put('post',cx,top+.007,at(.46),.035,.006,.035,'#357574')
-   beam([cx,top,at(.193)],[cx,top+.269,at(.193)],.034,gold)
-   beam([cx,top+.26,at(.193)],[cx,top+.25,at(.369)],.036,gold)
-   beam([cx,top+.26,at(.369)],[cx,top+.194,at(.396)],.033,gold)
-   put('post',cx+.26,top+.022,at(.24),.053,.044,.053,gold)
-   boat(face,cx+.26,top+.074,at(.24),.143,l)
+   // Two crisp diagonal specular bevel streaks across each mirror.
+   face('#98bdc9',...[1.6,3.8,13.6,15.8].map(i=>glass(i*tau/24,.902,.151)))
+   face('#c7e3ea',...[4.3,5.1,16.3,17.1].map(i=>glass(i*tau/24,.902,.151)))
+   // Twelve subtle brass porthole rivets around each stepped bezel.
+   for(let i=0;i<12;i++){
+     const t=i*tau/12
+     put('round',...glass(t,.985,.170),.016,.016,.012,i<6?'#ffe390':'#e2a13e')
+   }
+   // Concentric brass drain ring & dark center.
+   put('post',cx,top+.007,at(.46),.042,.005,.042,gold)
+   put('post',cx,top+.009,at(.46),.024,.005,.024,'#245859')
+   // Arched brass gooseneck tap with deck escutcheon, lever handle & aerator collar.
+   put('post',cx,top+.012,at(.185),.048,.024,.048,'#c9842c')
+   put('post',cx,top+.030,at(.185),.034,.016,.034,gold)
+   beam([cx,top+.065,at(.185)],[cx-.068,top+.085,at(.195)],.014,'#ffe088')
+   put('round',cx-.072,top+.087,at(.196),.016,.016,.016,gold)
+   const tapPts=[
+     [cx,top+.03,at(.185)],[cx,top+.21,at(.185)],[cx,top+.285,at(.225)],
+     [cx,top+.295,at(.305)],[cx,top+.255,at(.372)],[cx,top+.192,at(.394)]
+   ]
+   for(let k=0;k<tapPts.length-1;k++)beam(tapPts[k],tapPts[k+1],.024,k<1?'#e3a23d':'#ffd272')
+   for(let k=2;k<=4;k++)put('round',...tapPts[k],.025,.025,.025,'#ffd87d')
+   put('post',cx,top+.188,at(.396),.028,.016,.028,'#c9842c')
+   // Mini petal soap boat & sculpted ceramic soap pump.
+   put('post',cx+.26,top+.012,at(.24),.062,.024,.062,'#c9842c')
+   put('post',cx+.26,top+.032,at(.24),.044,.028,.044,gold)
+   boat(face,cx+.26,top+.076,at(.24),.143,l)
    put('flute',cx-.31,top+.108,at(.219),.086,.216,.079,pearl)
-   put('post',cx-.31,top+.24,at(.219),.026,.064,.026,gold)
-   box(cx-.28,top+.276,at(.219),.099,.023,.029,gold)
+   put('post',cx-.31,top+.216,at(.219),.052,.018,.052,'#e2c69c')
+   put('post',cx-.31,top+.244,at(.219),.024,.062,.024,'#e3a23d')
+   box(cx-.28,top+.278,at(.219),.096,.020,.026,'#ffd87d')
+   // Graduated pearl crown arching each porthole and ascending garland toward the low basin.
+   const crownScale=1+.08*(3-j)
    for(let i=-3;i<=3;i++){
-     const r=i===0?.063:.042-.006*Math.abs(i)
-     put('round',...glass(tau/4+i*.273,1.093,.188),r,r,r,pearl,0,0,0,true)
+     const r=(i===0?.066:.043-.006*Math.abs(i))*crownScale
+     put('round',...glass(tau/4+i*.273,1.095,.188),r,r,r,i===0?'#fff8e6':pearl,0,0,0,true)
    }
    for(let i=1;i<=5;i++){
-     const r=.053-.006*i
-     put('round',cx-side*i*.117,y+2.28+.18*sin(i*.3),at(.18),r,r,r,pearl,0,0,0,true)
+     const r=(.054-.006*i)*(j===0?1.08:1)
+     put('round',cx-side*i*.117,y+2.28+.18*sin(i*.3)+(j===0?.018*i:0),at(.182),r,r,r,i%2?'#fff6de':pearl,0,0,0,true)
    }
  }
  face.finish()
@@ -127,53 +229,148 @@ export function pondCeiling(x,y,z,l,reed){
  const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
  const nx=Math.round(W),nz=Math.round(H),dx=(W-.38)/nx,dz=(H-.38)/nz
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)
-   box(X+.19+(i+.5)*dx,y+.081,Z+.19+(j+.5)*dz,dx-.006,.006,dz-.006,
-       ['#a9dccc','#b7e4d4','#b0ded0','#a6d9ca'][(i+3*j+i*j)%4])
+   box(X+.19+(i+.5)*dx,y+.081,Z+.19+(j+.5)*dz,dx-.010,.006,dz-.010,
+       ['#a8dbcb','#b8e5d5','#b0ded0','#a4d8c9'][(i+3*j+i*j)%4])
  // Keep the latches proud of the door skin and the threshold clear.
  for(const {k,b:[a,b,w,d],l:level} of D.items){
    if(level!==l||k!=='stall'||a<X||a>=X+W||b<Z||b>=Z+H)continue
    const u=a+w/2,v=b+d
-   box(u,y+1.25,v+.006,w-.129,2.15,.013,'#77ab99')
-   for(let i=-1;i<=1;i++)put('stone',u+i*.126,y+1.64-.062*Math.abs(i),v+.022,.084,.149,.018,i?pink:'#ff9bbb',0,0,-i*.88,true)
-   box(a+w-.23,y+1.16,v+.017,.123,.31,.016,'#503334')
-   box(a+w-.23,y+1.16,v+.031,.078,.226,.024,gold)
+   // Crisp sage-mint stall door leaf with inset bevel panel & dark-teal bottom rail.
+   box(u,y+1.21,v+.006,w-.132,2.08,.013,'#7eae9e')
+   box(u,y+1.52,v+.014,w-.26,1.08,.005,'#8bbba9')
+   box(u,y+.21,v+.014,w-.134,.075,.010,'#245963')
+   // Dark-teal vertical frame pilasters over divider edges (clear doorway) & headrail moulding.
+   for(const px of [a+.035,a+w-.035]){
+     box(px,y+1.15,v+.012,.072,2.30,.044,'#194354')
+     box(px,y+.0855,v+.045,.12,.002,.08,'#7fb8aa')
+   }
+   box(u,y+2.285,v+.014,w,.075,.048,'#153948')
+   box(u,y+2.244,v+.018,w-.13,.016,.016,'#e6a742')
+   // Five-petal luminous lotus-crest badge with warm golden base bud.
+   put('stone',u,y+1.66,v+.024,.062,.148,.016,'#ffa8c8',0,0,0,true)
+   for(const s of [-1,1]){
+     put('stone',u+s*.092,y+1.615,v+.022,.054,.128,.015,pink,0,0,-s*.56,true)
+     put('stone',u+s*.152,y+1.565,v+.020,.042,.092,.014,'#e06291',0,0,-s*1.04,true)
+   }
+   put('round',u,y+1.545,v+.027,.028,.022,.014,'#ffe088',0,0,0,true)
+   // Stepped dark-bronze & brushed-brass latch escutcheon.
+   box(a+w-.23,y+1.16,v+.017,.126,.316,.016,'#40292b')
+   box(a+w-.23,y+1.16,v+.029,.084,.236,.018,'#e3a23d')
+   box(a+w-.23,y+1.14,v+.041,.042,.148,.014,'#ffdb7e')
+   box(a+w-.23,y+1.245,v+.040,.034,.026,.010,'#6ce6d4',0,0,0,true)
  }
- const water=reed?['#168b9d','#229dad','#2494ad','#30b6b6']:['#14aab3','#20c1bd','#159da9','#35cebf']
- put('post',x,y+3.89,z,3.15,.12,2.51,plum)
+ // Radially graduated translucent-look aqua/teal ceiling pond.
+ const waterRings=reed
+   ?[['#3fd0cc','#34c3c3','#4adbd4'],['#26adc0','#1fa2b6','#2fbac6'],['#1a8fa8','#1e99b0','#16849d'],['#12708a','#167a94','#0f657e']]
+   :[['#58e8df','#41d8d3','#6df0e4'],['#29c9c5','#1ebbc0','#3ad6cd'],['#17a4b0','#1eb2ba','#1496a5'],['#107e8f','#158c9b','#0e7284']]
+ put('post',x,y+3.89,z,3.18,.12,2.54,plum)
  const pool=(i,r,h)=>[x+3*r*cos(i*tau/40),y+h,z+2.38*r*sin(i*tau/40)]
- const wave=(i,j)=>pool(i+j*.43,j===0?0:j===4?1:j*.25+.062*sin(i*2.3+j),3.798)
+ const wave=(i,j)=>pool(i+j*.43,j===0?0:j===4?1:j*.25+.058*sin(i*2.3+j),3.802+(j>0&&j<4?.007*sin(i*.9+j*1.7):0))
  for(let i=0;i<40;i++){
    for(let j=0;j<4;j++){
      const a=wave(i,j),b=wave(i,j+1),c=wave(i+1,j+1),d=wave(i+1,j)
-     face(water[(i+2*j)%4],a,b,c)
-     if(j)face(water[(3*i+j)%4],a,c,d)
+     const pal=waterRings[j]
+     face(pal[(i+j)%3],a,b,c)
+     if(j)face(pal[(2*i+j+1)%3],a,c,d)
    }
-   for(const [r,h,R,K,c] of [[1.034,3.88,1.034,3.71,'#ffcc69'],[1.034,3.71,.987,3.71,i%5?'#e5a540':'#ffbf5b'],[.987,3.71,.976,3.807,'#a66728']])
-     face(c,pool(i,r,h),pool(i+1,r,h),pool(i+1,R,K),pool(i,R,K))
-   for(const r of [.48,.75])if((i+Math.floor(20*r))%13<9)
-     face('#95f6df',pool(i,r,3.78),pool(i+1,r,3.78),pool(i+1,r+.021,3.78),pool(i,r+.021,3.78))
+   // Multi-stepped beveled brass pond rim moulding with dark plum outer shadow.
+   for(const [r,h,R,K,c] of [
+     [1.075,3.875,1.042,3.875,'#3a1f45'],
+     [1.042,3.875,1.048,3.795,'#d99636'],
+     [1.048,3.795,1.036,3.708,i%4?'#ffd06c':'#ffe18c'],
+     [1.036,3.708,.990,3.700,i%5?'#e6a53f':'#ffcb66'],
+     [.990,3.700,.976,3.760,'#b06e28'],
+     [.976,3.760,.974,3.805,'#6c4625']
+   ])face(c,pool(i,r,h),pool(i+1,r,h),pool(i+1,R,K),pool(i,R,K))
+   // Glowing pearl studs spaced along the beveled brass rim soffit.
+   if(i%2===0){
+     const [px,py,pz]=pool(i+.5,1.014,3.694),pr=i%4===0?.035:.025
+     put('round',px,py,pz,pr,pr*.75,pr,i%4===0?'#fff7e0':pearl,0,0,0,true)
+   }
+   // Three layered concentric translucent-look aqua shimmer rings.
+   for(const [r,wR,hR,c,mod,cut] of [
+     [.33,.024,3.770,'#cdfef4',11,7],
+     [.54,.022,3.776,'#98f7e6',13,9],
+     [.78,.018,3.782,'#5de3d7',15,9]
+   ])if((i+Math.floor(18*r))%mod<cut)
+     face(c,pool(i,r,hR),pool(i+1,r,hR),pool(i+1,r+wR,hR),pool(i,r+wR,hR))
  }
- for(const [i,r] of [[3,.55],[12,.54],[19,.44],[25,.47],[35,.58]]){
-   const [u,h,v]=pool(i,.755,3.754)
-   const leaf=t=>[u+r*cos(t*tau/13+i),h,v+r*.82*sin(t*tau/13+i)]
-   for(let j=1;j<13;j++)face(['#287855','#329469','#3ca672'][Math.floor(j/3)%3],[u,h-.043,v],leaf(j),leaf(j+1))
+ // Warm sunlit glow reflections on the water directly above the boat & lotus lanterns.
+ const bx=x-.28,bz=z+.06
+ for(const [gx,gz,rx,rz,gc] of [[bx,bz,.72,.38,'#7cf2e2'],[x-1.62,z-.45,.42,.36,'#8cf3e6'],[x+1.62,z+.45,.42,.36,'#8cf3e6']]){
+   for(let j=0;j<10;j++){
+     const t0=j*tau/10,t1=(j+1)*tau/10
+     face(gc,[gx,y+3.786,gz],[gx+rx*cos(t0),y+3.786,gz+rz*sin(t0)],[gx+rx*cos(t1),y+3.786,gz+rz*sin(t1)])
+   }
  }
+ // Two-ring cupped emerald/jade lily pads with V-notches and painted water contact shadows.
+ for(const [i,rad,r,big] of [[3,.755,.56,true],[12,.745,.55,true],[19,.755,.45,true],[25,.755,.48,true],[35,.745,.58,true],[6,.68,.26,false],[15,.67,.25,false],[32,.69,.27,false]]){
+   const [u,h,v]=pool(i,rad,3.752)
+   const su=u+(u-x)*.04,sv=v+(v-z)*.04
+   const leaf=(t,sc=1,dh=0)=>[u+r*sc*cos(t*tau/13+i),h+dh,v+r*sc*.82*sin(t*tau/13+i)]
+   const shad=t=>[su+r*1.04*cos(t*tau/13+i),y+3.790,sv+r*1.04*.82*sin(t*tau/13+i)]
+   const cols=big?['#216b4c','#2e8b62','#3da36e','#4cb479']:['#277957','#34966a','#45ae77','#55be82']
+   for(let j=1;j<13;j++){
+     face('#0b5d6c',[su,y+3.790,sv],shad(j),shad(j+1))
+     if(big){
+       const m0=leaf(j,.56,-.012),m1=leaf(j+1,.56,-.012)
+       face(cols[j%2],[u,h-.038,v],m0,m1)
+       face(cols[2+(j%2)],m0,m1,leaf(j+1,1,0),leaf(j,1,0))
+     }else{
+       face(cols[j%3],[u,h-.024,v],leaf(j,1,0),leaf(j+1,1,0))
+     }
+   }
+ }
+ // Two tiered glowing lotus pendant lanterns with brass canopy rosettes & gold finials.
  for(const s of [-1,1]){
    const u=x+s*1.62,v=z+.45*s
-   put('flute',u,y+3.622,v,.142,.259,.141,gold)
-   put('round',u,y+3.416,v,.217,.161,.217,pearl,0,0,0,true)
+   put('post',u,y+3.775,v,.16,.042,.16,'#d99535')
+   put('flute',u,y+3.625,v,.118,.265,.118,'#f2b850')
+   put('round',u,y+3.42,v,.215,.165,.215,'#fff5d8',0,0,0,true)
+   put('round',u,y+3.31,v,.046,.046,.046,'#ffd97a',0,0,0,true)
    for(let j=0;j<8;j++){
      const t=j*tau/8
-     put('stone',u+.19*cos(t),y+3.445,v+.19*sin(t),.127,.227,.143,j%2?pink:'#ffafba',0,t,.93,true)
+     put('stone',u+.20*cos(t),y+3.46,v+.20*sin(t),.132,.232,.146,j%2?'#f778a6':'#ffa3be',0,t,.98,true)
+   }
+   for(let j=0;j<6;j++){
+     const t=j*tau/6+.26
+     put('stone',u+.13*cos(t),y+3.395,v+.13*sin(t),.095,.168,.105,j%2?'#ffc6d8':'#ffe2c8',0,t,.68,true)
    }
  }
- boat(face,x-.28,y+3.166,z+.06,.887,l)
- for(const s of [-1,1])put('post',x-.28+s*.56,y+3.57,z+.06,.009,.425,.009,gold)
- // A rising string ties the nearest porthole to the broken ripple.
+ // Floating sculpted petal-keel boat suspended by slim brass wires & anchor collars.
+ boat(face,bx,y+3.166,bz,.887,l)
+ for(const s of [-1,1]){
+   put('post',bx+s*.56,y+3.57,bz,.009,.43,.009,gold)
+   put('round',bx+s*.56,y+3.78,bz,.022,.016,.022,'#ffd87d',0,0,0,true)
+ }
+ // Delicate cascading pearl-trail rising from the low accessible basin upward to the boat,
+ // transitioning into a swirling aqua-and-pearl shimmer ribbon orbiting the floating hull.
  const [a,b]=D.items.find(i=>i.l===l&&i.k==='basins'&&(i.b[0]<0)===reed).b
- for(let i=0;i<13;i++){
-   const t=i/12,r=.087-.0046*i
-   put('round',a+.12+(reed?1:-1)*t*.94,y+2.61+1.057*sin(t*1.47),b+(reed?.56:.19)+(reed?1:-1)*t*t*1.39,r,r,r,pearl,0,0,0,true)
+ const dir=reed?1:-1
+ for(let i=0;i<15;i++){
+   const t=i/14,r=.090-.0042*i
+   const px=a+.12+dir*(t*.86+.14*sin(t*Math.PI))
+   const py=y+2.56+1.14*sin(t*1.48)
+   const pz=b+(reed?.56:.19)+dir*t*t*1.32
+   put('round',px,py,pz,r,r,r,i%3===0?'#fff9ea':pearl,0,0,0,true)
+   if(i>2&&i%2===0){
+     const sr=.018+.005*sin(i)
+     put('round',px+dir*.09,py-.04,pz+dir*.05,sr,sr,sr,'#c6fff4',0,0,0,true)
+   }
+ }
+ // Swirling pearl-and-aqua shimmer ribbon curving around the boat beneath the pond surface.
+ const swirlPt=(k,dr=0)=>{
+   const t=k/18,ang=1.50+t*4.50,rad=1.02+.22*sin(t*Math.PI)+dr
+   return [bx+rad*1.28*cos(ang),y+3.745+.024*sin(t*Math.PI),bz+rad*.82*sin(ang)]
+ }
+ for(let k=0;k<18;k++){
+   const a0=swirlPt(k,0),a1=swirlPt(k+1,0),b1=swirlPt(k+1,.055),b0=swirlPt(k,.055)
+   face(k%2?'#c5fff4':'#8cf6e6',a0,a1,b1,b0)
+   if(k%2===0){
+     const pr=.034-.0012*k
+     const [sx,sy,sz]=swirlPt(k,.026)
+     put('round',sx,sy-.012,sz,pr,pr,pr,k%4===0?'#fff7e2':'#d4fff6',0,0,0,true)
+   }
  }
  face.finish()
 }

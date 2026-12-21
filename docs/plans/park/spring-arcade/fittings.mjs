@@ -748,45 +748,123 @@ function bubbleVilla(x,y,z){
 // Long notes descend from the wave, with a second, quieter brass line above.
 // The longest pipe ends at or above 15.52, 3.44 m clear of the finished floor.
 function choir(){
- const {put,beam}=ctx
- const notes=['#937bea','#79baff','#35dded','#8cf5dd','#ffe289','#ff9a4d','#ff628c','#e47edb']
- const count=40
+ const {box,put,beam}=ctx
+ // Alternating dark-light-dark N15 prism cadence (adjacent pipe ΔL* 49.1–71.2)
+ // keeps chimes crisp against both the dark geode vault and A3 Cloud Room canopy.
+ const notes=['#3b2078','#78e8f8','#1c3c7a','#ffea94','#521b5e','#7ef5dc','#751b42','#f09ef2']
+ const count=40, cavity='#140a29', bezel='#24153d', spine='#23163b'
+ const brassRail='#ebae3d', brassCap='#f2bc4e', brassHi='#ffe28a'
+ const pt=(rx,rz,t,y)=>[-31+rx*cos(t),y,44+rz*sin(t)]
  const pos=(i,r=0)=>{
     const t=tau*i/count
     return [-31+(3.59+r)*cos(t),17.59+.15*sin(3*t),44+(5.28+r)*sin(t)]
  }
- // A fractured violet sounding board behind the chimes. Outer plates
- // dip toward the brass ring, leaving the inner facets visibly recessed.
- // Inlaid star at the crown, where the plates meet the ceiling.
- put('stone',-31,17.98,44,2.04,.49,2.79,'#4c3887')
- for(let j=0;j<8;j++){
-   const t=tau*j/8
-   put('stone',-31+.68*cos(t),17.49,44+.68*sin(t),.63,.13,.19,notes[j],0,t)
+ // Recessed dark obsidian coffer seals the ceiling underside inside the geode vault.
+ put('post',-31,17.985,44,4.42,.03,6.50,cavity)
+ // Three concentric stepped violet-amethyst geode strata tiers + outer vaulted cavern lip.
+ const strata=[
+    [12,1.52,2.22,t=>17.95+.03*cos(3*t),.74,.16,1.06,['#3a1f6b','#4d2d8a','#311a5c']],
+    [16,2.58,3.76,t=>17.89+.05*sin(3*t+.4),.86,.20,1.28,['#5f3aa6','#764dc4','#4d2c8c','#885fd6']],
+    [20,3.62,5.28,t=>17.88+.11*sin(3*t),.68,.18,1.38,['#4e2c8a','#6a42b3','#3d2170','#7e54c9']],
+    [20,4.10,6.00,t=>17.71+.08*sin(3*t),.36,.33,1.46,['#3e2073','#5b359e','#2f1759','#764bc2']],
+ ]
+ for(const [n,rx,rz,fy,sx,sy,sz,cols] of strata){
+    for(let j=0;j<n;j++){
+       const t=tau*j/n
+       put('stone',-31+rx*cos(t),fy(t),44+rz*sin(t),sx,sy,sz,cols[j%cols.length],.15*sin(2*t),t,.14*cos(3*t))
+    }
  }
- put('spire',-31,17.19,44,.38,.72,.38,'#80effb',Math.PI,0,0,true)
+ // Outer faceted amethyst crystal teeth tucked into the vaulted perimeter rim.
  for(let j=0;j<20;j++){
-   const t=tau*j/20
-   for(let k=0;k<2;k++){
-     const x=-31+(k?3.74:1.92)*cos(t), z=44+(k?5.42:2.81)*sin(t)
-     put('stone',x,k?17.93:18.04,z,1.59,k?.53:.36,1.74,
-       (k?['#563481','#432675','#65469a']:['#352557','#352a62','#423077'])[j%3],0,t,.14*sin(3*t))
-   }
-   const [x,,z]=pos(j*2,.62)
-   put('spire',x,17.39,z,.23,.54+.28*sin(t*5),.23,'#9665bf',Math.PI,t,.12)
+    const t=tau*j/20
+    put('spire',-31+4.12*cos(t),17.34+.06*sin(3*t),44+6.02*sin(t),.21,.36+.16*sin(5*t),.21,
+       j%2?'#9b6ee0':'#3d1e73',Math.PI,t,.14)
  }
+ // Dark recessed cavity shadow rings between strata tiers + inlaid gold acoustic trim rings.
+ const grooves=[
+    [1.04,1.48,()=>17.77,.052,false],
+    [2.04,2.98,t=>17.71+.02*sin(3*t),.062,true],
+    [3.12,4.56,t=>17.65+.06*sin(3*t),.068,true],
+ ]
+ for(let j=0;j<20;j++){
+    const t0=tau*j/20, t1=tau*(j+1)/20
+    for(const [rx,rz,fy,rad,trim] of grooves){
+       beam(pt(rx,rz,t0,fy(t0)),pt(rx,rz,t1,fy(t1)),rad,cavity,true)
+       if(trim)beam(pt(rx,rz,t0,fy(t0)-.06),pt(rx,rz,t1,fy(t1)-.06),.021,'#f4c25e',true)
+    }
+ }
+ // Twelve inlaid gold/brass acoustic rib spokes radiating from the central rosette to the chime rail.
+ for(let j=0;j<12;j++){
+    const t=tau*j/12, main=j%2===0
+    const p0=pt(.84,1.20,t,17.62)
+    const p1=pt(2.04,2.98,t,17.64+.02*sin(3*t))
+    const p2=pt(3.12,4.56,t,17.58+.06*sin(3*t))
+    const p3=pt(3.59,5.28,t,17.59+.15*sin(3*t))
+    const pts=[p0,p1,p2,p3]
+    for(let s=0;s<3;s++){
+       const a=pts[s], b=pts[s+1]
+       beam([a[0],a[1]+.03,a[2]],[b[0],b[1]+.03,b[2]],.040,'#180d30')
+       beam(a,b,main?.027:.019,main?'#f6c963':'#e0a538',true)
+    }
+    put('post',p1[0],p1[1]-.01,p1[2],.065,.045,.065,brassHi,0,0,0,true)
+    put('post',p2[0],p2[1]-.01,p2[2],.072,.048,.072,brassHi,0,0,0,true)
+ }
+ // Central glowing crystal rosette medallion: stepped dark/brass bezel, 8 alternating crystal petals, diamond finial.
+ put('post',-31,17.74,44,.98,.12,1.40,'#1a0e33')
+ put('post',-31,17.66,44,.88,.07,1.26,brassRail)
+ put('post',-31,17.62,44,.83,.024,1.19,brassHi,0,0,0,true)
+ put('post',-31,17.59,44,.74,.07,1.06,bezel)
+ for(let j=0;j<8;j++){
+    const t=tau*j/8, bright=j%2===0
+    const px=-31+.56*cos(t), pz=44+.80*sin(t)
+    if(bright){
+       put('stone',px,17.53,pz,.26,.09,.14,notes[(j+1)%8],0,t,.18,true)
+       box(-31+.36*cos(t),17.54,44+.50*sin(t),.10,.06,.08,brassCap,0,t)
+    }else{
+       put('stone',px,17.54,pz,.24,.11,.15,notes[j-1],0,t,-.14)
+    }
+ }
+ put('flute',-31,17.50,44,.34,.09,.34,brassCap)
+ put('post',-31,17.43,44,.29,.065,.29,bezel)
+ put('post',-31,17.38,44,.26,.035,.26,'#fff0b3',0,0,0,true)
+ put('flute',-31,17.27,44,.23,.20,.23,'#7ef2ff',Math.PI,0,0,true)
+ put('spire',-31,17.07,44,.145,.24,.145,'#e0fcff',Math.PI,Math.PI/8,0,true)
+ // Forty tuned crystal chime pendants hung from an arched brushed-brass suspension rail with crisp shackles.
  for(let i=0;i<count;i++){
-   const [x,y,z]=pos(i),t=tau*i/count
-   const len=.65+.56*(1+cos(4*t+.34)), c=notes[i%notes.length]
-   beam([x,y,z],pos(i+1),.108,'#563279')
-   for(const k of [-1,1])beam(pos(i,k*.115),pos(i+1,k*.115),.034,'#ffd281',true)
-   if(i%5===0)beam([x,y,z],[x,18,z],.039,'#deb474')
-   put('post',x,y-.12,z,.191,.146,.191,'#f6af62')
-   put('post',x,y-len/2-.081,z,.158,len-.174,.158,c)
-   put('post',x,y-.21,z,.17,.055,.17,'#281d4e')
-   put('post',x,y-len+.045,z,.162,.045,.162,'#ffe2ab',0,0,0,true)
-   put('spire',x,y-len-.22,z,.105,.2,.105,c,Math.PI,0,0,true)
-   put('spire',x,y-len-.067,z,.142,.146,.142,'#ffe7ba',Math.PI)
-   for(const k of [-1,1])beam([x,y-.19,z+k*.141],[x,y-len+.014,z+k*.141],.019,i%4?c:ivory,true)
+    const [x,y,z]=pos(i), [nxp,nyp,nzp]=pos(i+1), t=tau*i/count
+    const ang=Math.atan2(5.28*cos(t),-3.59*sin(t)), even=i%2===0
+    const len=.65+.56*(1+cos(4*t+.34)), c=notes[i%notes.length]
+    const c2=even?mix(c,'#160a2c',.22):mix(c,'#ffffff',.18)
+    // Arched suspension rail: dark obsidian structural spine + dual brushed-brass track bars + specular lip.
+    beam([x,y+.04,z],[nxp,nyp+.04,nzp],.078,spine)
+    for(const k of [-1,1]){
+       const a=pos(i,k*.088), b=pos(i+1,k*.088)
+       beam([a[0],a[1]-.005,a[2]],[b[0],b[1]-.005,b[2]],.044,brassRail)
+       const ah=pos(i,k*.105), bh=pos(i+1,k*.105)
+       beam([ah[0],ah[1]+.025,ah[2]],[bh[0],bh[1]+.025,bh[2]],.018,brassHi,true)
+    }
+    // Vertical brass ceiling anchor rods with dark stone escutcheons (every 2nd chime).
+    if(i%2===0){
+       beam([x,y+.04,z],[x,17.98,z],.026,'#e2aa42')
+       put('post',x,17.78,z,.082,.055,.082,spine)
+    }
+    // Crisp mechanical mounting shackle, clevis neck, sculpted brass crown cap, and #24153d bezel collar.
+    box(x,y-.015,z,.26,.095,.24,'#f0b646',0,ang)
+    put('post',x,y-.088,z,.072,.065,.072,'#d4962c')
+    put('flute',x,y-.140,z,.192,.065,.192,brassCap)
+    put('post',x,y-.172,z,.196,.018,.196,'#ffe394',0,0,0,true)
+    put('post',x,y-.215,z,.174,.076,.174,bezel)
+    // Upper internal gleam ring separating dark bezel from crystal shaft.
+    put('post',x,y-.262,z,.158,.024,.158,even?'#ffe8a8':'#e6a83c',0,0,0,even)
+    // Interlocking 45-degree faceted crystal prism body + inward-facing luminous specular ridge.
+    const topBody=y-.270, botBody=y-len+.020, bodyH=topBody-botBody, midBody=(topBody+botBody)/2
+    box(x,midBody,z,.218,bodyH,.218,c,0,ang)
+    box(x,midBody,z,.212,bodyH-.008,.212,c2,0,ang+Math.PI/4)
+    const rx=-cos(t), rz=-sin(t)
+    beam([x+rx*.144,topBody-.02,z+rz*.144],[x+rx*.144,botBody+.02,z+rz*.144],even?.017:.013,even?ivory:'#ffffff',true)
+    // Lower warm internal gleam ring + crisp tapered crystal point (alternating bright/dark for N15 contrast).
+    put('post',x,botBody-.012,z,.158,.032,.158,even?'#ffe8a8':'#e8a83c',0,0,0,true)
+    put('spire',x,botBody-.155,z,.152,.265,.152,even?ivory:bezel,Math.PI,ang,0,even)
  }
 }
 

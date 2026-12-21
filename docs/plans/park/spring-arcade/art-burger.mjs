@@ -106,30 +106,56 @@ export default function build(){
  // Stacked pendant, menu relief and sample on the pickup stand share the same silhouette.
  function burger(x,h,z,r,lamp=false){
    const disk=(y,t,d,c,lit=false)=>S('post',x,h+y*r,z,d*r,t*r,d*r,c,lit)
-   disk(.085,.17,1,lamp?'#ddff19':BUN,lamp)
+   disk(.085,.17,1,lamp?'#d8fa1b':BUN,lamp)
    if(lamp){
-     disk(-.026,.06,.88,BUN2)
-     disk(-.06,.035,.83,'#fff6ad',true)
-     S('band',x,h-.078*r,z,.84*r,.84*r,r,'#ffec37',true,Math.PI/2)
+     // Sculpted toasted bottom-bun bevel & recessed neon-rimmed glowing lamp core
+     disk(-.012,.042,.95,'#e59822')
+     disk(-.042,.048,.89,BUN2)
+     disk(-.068,.032,.82,'#fff7b8',true)
+     S('band',x,h-.074*r,z,.84*r,.84*r,r,'#ffec37',true,Math.PI/2)
+     S('band',x,h-.056*r,z,.91*r,.91*r,r,'#d88c14',false,Math.PI/2)
+     disk(.175,.042,.93,'#4a7d18')
    }
    disk(.23,.11,.89,'#558a20')
    for(let i=0;i<16;i++){
-     const a=i*tau/16
-     S('box',x+.92*r*cos(a),h+.31*r,z+.92*r*sin(a),.31*r,.14*r,.44*r,i%2?'#b8ee16':'#d3fc23',false,0,a,0)
-     S('tri',x+.99*r*cos(a),h+.37*r,z+.99*r*sin(a),.42*r,.125*r,.16*r,'#c4ef24',false,0,a+Math.PI/2)
+     const a=i*tau/16,w=lamp?.02*(i%2?1:-1):0
+     S('box',x+.92*r*cos(a),h+(.31+w)*r,z+.92*r*sin(a),.31*r,.14*r,.44*r,i%2?'#b8ee16':'#d4fc24',false,0,a,0)
+     S('tri',x+.995*r*cos(a),h+(.368+w)*r,z+.995*r*sin(a),.42*r,.135*r,.16*r,i%2?'#c4ef24':'#dcf936',false,0,a+Math.PI/2)
    }
-   disk(.535,.18,.95,'#f11440')
-   disk(.785,.27,.93,'#5a241b')
-   disk(.967,.09,1,'#ffbd09')
+   if(lamp)disk(.45,.04,.94,'#9e0e2d')
+   disk(.535,.175,.955,'#f11440')
+   if(lamp)disk(.625,.032,.93,'#ff476b')
+   if(lamp)disk(.668,.055,.91,'#381510')
+   disk(.785,.255,.935,'#5a241b')
+   if(lamp)disk(.902,.042,.92,'#753124')
+   if(lamp)disk(.932,.036,.985,'#d98d06')
+   disk(.972,.088,1.005,'#ffbd09')
    for(let i=0;i<4;i++){
      const a=i*tau/4+.16
-     S('tri',x+.942*r*cos(a),h+.958*r,z+.942*r*sin(a),.88*r,.18*r,.15*r,'#ffce0b',false,0,a+Math.PI/2,Math.PI)
+     if(lamp)S('tri',x+.928*r*cos(a),h+.952*r,z+.928*r*sin(a),.90*r,.27*r,.14*r,'#d98d06',false,0,a+Math.PI/2,Math.PI)
+     S('tri',x+.952*r*cos(a),h+.964*r,z+.952*r*sin(a),.88*r,lamp?.255*r:.20*r,.15*r,'#ffce0b',false,0,a+Math.PI/2,Math.PI)
    }
-   disk(1.105,.145,.96,'#b34a16')
+   if(lamp){
+     // Secondary molten cheddar drips between the four corner folds
+     for(let i=0;i<4;i++){
+       const a=(i+.5)*tau/4+.16
+       S('tri',x+.948*r*cos(a),h+.962*r,z+.948*r*sin(a),.46*r,.165*r,.13*r,'#ffc714',false,0,a+Math.PI/2,Math.PI)
+     }
+   }
+   disk(1.088,.11,.965,'#b34a16')
+   if(lamp)disk(1.158,.062,.99,'#dc6c19')
    S('dome',x,h+1.17*r,z,r,.5*r,r,'#ff8b24')
+   if(lamp)S('dome',x,h+1.43*r,z,.68*r,.248*r,.68*r,'#ffa338')
    for(let i=0;i<10;i++){
      const a=i*tau/10,d=i%2?.73:.88
      S('box',x+d*r*cos(a),h+(1.17+.5*Math.sqrt(1-d*d))*r,z+d*r*sin(a),.105*r,.036*r,.067*r,'#ffde79',false,0,a,-.72)
+   }
+   if(lamp){
+     // Inner toasted sesame seed ring across the upper dome crown
+     for(let i=0;i<6;i++){
+       const a=i*tau/6+.31,d=.44
+       S('box',x+d*r*cos(a),h+(1.17+.5*Math.sqrt(1-d*d))*r,z+d*r*sin(a),.095*r,.032*r,.06*r,'#ffe696',false,0,a,-.42)
+     }
    }
  }
  const CHERRY='#e21740',PLUM='#381136',SOUR='#d4f518'
@@ -162,7 +188,10 @@ export default function build(){
   B(-20.15,-19.5,0,.9,8.75,10.0,STEEL);B(-20.15,-19.5,.9,.93,8.75,10.0,CREAM)
   ;[LEAF,BEET,MUSH,'#f4b858','#ff9a8c'].forEach((c,i)=>{B(-20.0,-19.65,.93,1.05,8.82+i*.23,8.82+i*.23+.19,c)})
   // Juice shelf beside the pickup window. Each fruit has a tiny leaf.
+  B(-20.16,-20.09,1.12,2.18,5.96,8.08,'#8f7b9e')                         // soft mauve back panel behind juice shelf
+  B(-20.08,-19.44,1.385,1.42,5.94,8.02,'#4a2854')                        // baked under-shelf shadow strip
   B(-20.08,-19.4,1.42,1.49,5.91,8.03,CREAM)
+  for(const z of [6.05,7.92])B(-20.06,-19.48,1.26,1.42,z-.02,z+.02,STEEL2)
   for(let i=0;i<4;i++){
     const z=6.2+.47*i,c=[JPINK,LILAC,'#ffdc69',LIME][i]
     B(-19.92,-19.48,1.49,1.83,z-.2,z+.2,c)
@@ -171,6 +200,17 @@ export default function build(){
     S('round',-19.473,1.65,z,.016,.095,.086,[RUBY,VIOLET,ORANGE,JAM][i])
     S('stone',-19.466,1.75,z+.03,.02,.034,.066,TEAL,false,.5)
   }
+  // Dark-plum architectural pass pilasters & recessed pass-through window frame behind the cyclops
+  for(const [z0,z1] of [[5.80,5.98],[10.18,10.36]]){
+    B(-19.92,-18.96,1.12,2.22,z0,z1,PLUM)
+    B(-19.04,-18.94,1.12,2.22,z0+.025,z1-.025,'#57265e')
+  }
+  B(-19.34,-19.22,1.12,2.17,8.08,8.18,'#421d47')                         // pass window left jamb
+  B(-19.34,-19.22,1.12,2.17,9.98,10.08,'#421d47')                        // pass window right jamb
+  B(-19.34,-19.22,2.07,2.17,8.08,10.08,'#421d47')                        // pass window lintel
+  B(-19.26,-19.20,1.12,2.09,8.16,8.20,'#d4cde0')                         // crisp inner window trim
+  B(-19.26,-19.20,1.12,2.09,9.96,10.00,'#d4cde0')
+  B(-19.26,-19.20,2.05,2.09,8.16,10.00,'#d4cde0')
   // Apron and antennae of the little cyclops in the pass.
   const a=F('e',-18.95,1.55,8.69)
   a.q('round',0,-.34,0,.22,.26,.16,PINK)
@@ -184,10 +224,18 @@ export default function build(){
     a.q('round',.16*d,.33,0,.058,.058,.058,PINK)
     a.q('round',.21*d,-.32,0,.08,.14,.08,CREAM,false,d*.36)
   }
-  // hood: lower lip with warm light, flue to the ceiling, ingredient chute from the Source Garden
-  B(-20.2,-19.0,2.25,2.7,5.9,10.3,STEEL)
-  B(-19.5,-18.95,2.19,2.28,5.9,10.3,CREAM)
-  for(const z of [6.55,7.95,9.35])B(-19.45,-19.08,2.17,2.19,z-.3,z+.3,'#fff19c',true)
+  // hood: stepped brushed-steel & plum cornice, warm under-hood lights in brass bezels, flue to ceiling
+  B(-20.2,-18.98,2.26,2.70,5.84,10.34,'#8c879f')
+  B(-20.2,-19.04,2.70,2.77,5.90,10.28,'#574e70')                         // chamfered upper hood crown
+  B(-19.05,-18.95,2.65,2.705,5.84,10.34,'#d2dae3')                       // brushed chrome top fascia rail
+  B(-19.04,-18.95,2.26,2.30,5.84,10.34,'#5d5575')                        // lower hood shadow bevel
+  B(-19.55,-18.92,2.19,2.27,5.82,10.36,CREAM)
+  B(-18.93,-18.905,2.212,2.242,5.82,10.36,'#dbe5eb')                     // chrome front lip bead
+  B(-19.95,-18.96,2.166,2.192,5.92,10.26,'#3a193e')                      // dark recessed under-hood baffle
+  for(const z of [6.55,7.95,9.35]){
+    B(-19.50,-19.04,2.158,2.174,z-.34,z+.34,'#d4a259')                   // brass trim bezel around each light
+    B(-19.45,-19.08,2.152,2.168,z-.3,z+.3,'#fff19c',true)
+  }
   B(-20.2,-19.45,2.7,4.8,7.4,8.6,STEEL)
   B(-20.2,-19.45,4.3,4.4,7.4,8.6,LIME,true)
  }
@@ -196,10 +244,22 @@ export default function build(){
  // =========================================================================================================
  // ---- Dripburger counter z 5.7..10.3 ---------------------------------------------------------------------
  {
+  slab(-18,5.60,10.40,0,.007,1.08,'#36152f')                             // painted floor contact shadow
   slab(-18,5.72,10.28,0,.123,.78,PLUM)
+  slab(-18,5.70,10.30,.007,.032,.81,INK2)                                // recessed plinth shadow toe-kick
+  B(-17.61,-17.592,.042,.082,6.04,9.96,'#877696')                        // brushed steel kickplate rail
+  slab(-18,5.71,10.29,.104,.022,.86,'#5c0820')                           // body-to-plinth overhang shadow reveal
   slab(-18,5.7,10.3,.12,.87,.92,CHERRY)
   slab(-17.98,5.63,10.37,.99,.13,1.13,CREAM)
+  slab(-17.98,5.622,10.378,1.046,.024,1.146,'#dce6eb')                   // sculpted chrome counter bullnose
+  slab(-17.98,5.626,10.374,1.028,.018,1.140,'#8d9ca6')                   // lower chrome shadow bevel
+  // Recessed checkerboard skirt with molded plum frame & top catchlight
+  B(-17.555,-17.522,.118,.134,5.99,10.01,PLUM)
+  B(-17.555,-17.522,.414,.440,5.99,10.01,PLUM)
+  B(-17.532,-17.518,.436,.448,5.99,10.01,'#d8c8de')
+  for(const [z0,z1] of [[5.99,6.022],[9.978,10.01]])B(-17.555,-17.522,.118,.440,z0,z1,PLUM)
   for(let i=0;i<22;i++)for(let j=0;j<2;j++)B(-17.56,-17.53,.13+j*.143,.273+j*.143,6.02+i*.18,6.2+i*.18,(i+j)%2?SOUR:VIOLET)
+  B(-17.55,-17.524,.945,.99,5.98,10.02,'#690822')                        // deep shadow cove behind lime zig-zag
   for(let i=0;i<8;i++){
     const z=6.25+i*.5
     for(const [x,h,c] of [[-17.526,.94,'#9c1239'],[-17.49,1,SOUR]])
@@ -216,7 +276,9 @@ export default function build(){
     B(-17.842,-17.837,1.155,1.165,z+.07,z+.23,INK2)
   }
   // display: a hero stack on a cake riser, flanked by drink cups
+  S('post',-18.08,1.132,9.02,.225,.024,.225,'#cfdce3')                   // chrome pedestal foot
   S('post',-18.08,1.22,9.02,.19,.2,.19,PLUM)
+  S('post',-18.08,1.335,9.02,.272,.014,.272,'#e8b954')                   // brass cake plate rim
   S('post',-18.08,1.34,9.02,.26,.045,.26,CREAM)
   burger(-18.08,1.37,9.02,.197)
   for(const [z,c] of [[7.25,SOUR],[7.58,'#ff1974']]){
@@ -228,21 +290,35 @@ export default function build(){
  }
  // Melt House
  {
+  slab(-18,2.55,5.56,0,.007,1.08,'#36152f')                              // painted floor contact shadow
   slab(-18,2.66,5.45,0,.12,.8,PLUM)
+  slab(-18,2.64,5.47,.007,.032,.83,INK2)                                 // recessed plinth shadow toe-kick
+  B(-17.60,-17.584,.042,.080,2.90,5.20,'#877696')                        // brushed steel kickplate rail
+  slab(-18,2.65,5.46,.102,.022,.87,'#5c0820')                            // body-to-plinth overhang shadow reveal
   slab(-18,2.63,5.48,.12,.84,.92,'#c81336')
   slab(-17.98,2.63,5.48,.96,.1,1.14,CREAM)
+  slab(-17.98,2.622,5.488,1.006,.022,1.154,'#dce6eb')                    // sculpted chrome counter edge
+  slab(-17.98,2.626,5.484,.988,.018,1.148,'#9ea9b0')                     // subtle steel under-bevel
+  B(-17.55,-17.515,.91,.96,2.80,5.30,'#6c0a20')                          // deep awning shadow cove
   for(let i=0;i<9;i++){
     const z=2.97+i*.27
     S('half',-17.508,.967,z,.283,i%2?.203:.135,.09,'#95142c',false,0,Math.PI/2,Math.PI)
     S('half',-17.47,.998,z,.283,i%2?.194:.126,.11,CREAM,false,0,Math.PI/2,Math.PI)
+    S('half',-17.452,1.006,z,.245,i%2?.152:.094,.036,'#fff8ea',false,0,Math.PI/2,Math.PI)
   }
   const f=F('e',-17.55,0,0)
+  // Molded crimson & brass borders framing the golden band (clear of all face copy)
+  B(-17.55,-17.515,.644,.666,2.78,5.32,'#7d0c24')
+  B(-17.55,-17.515,.334,.356,2.78,5.32,'#7d0c24')
   f.q('box',4.05,.5,.02,2.5,.28,.03,YEL)                         // golden band on the counter face
   f.text('SCOOPS THAT HIT HOME',3.35,.5,.045,1.05,.21,BLUE,CREAM)
   f.disc(4.8,.48,.03,.16,.03,YEL);f.text('FRESH DAILY',4.8,.48,.065,.29,.07,YEL,BROWN)
   // Prices on the counter face, below the golden band: the wall menu rows sit behind the cone rack and read hidden from queue and cart eye.
   // Price rail on the counter-top lip (x -17.4, top 1.06). The queue rope (x -16.3, ~0.85 m) is 1.25 m in front of the counter face, so it projects
   // across any price on the face from either cart or standing eye; above the counter top the prices clear the rope from both.
+  f.q('box',4.05,1.218,.162,2.66,.018,.042,'#d49d46')                    // brass top lip above price rail (clear of text)
+  f.q('box',4.05,1.057,.162,2.66,.018,.042,BROWN)                        // chocolate base rail below price rail
+  for(const u of [2.725,5.375])f.q('box',u,1.138,.162,.026,.176,.042,BROWN)
   f.q('box',4.05,1.135,.16,2.62,.15,.03,CREAM)
   ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,1.135,.18,.8,.13,BROWN,CREAM))
   // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
@@ -252,22 +328,37 @@ export default function build(){
     S('post',-18.17,1.085,z,.2,.01,.2,c)
     S('seed',-18.17,1.09,z,.17,.08,.17,c)
   })
+  const hi=['#d3b4ff','#fff9eb','#ff79bd','#c2fae8','#ffe15c']
   for(let i=0;i<5;i++){
     const z=2.96+i*.54,x=-17.73,c=[JLILAC,CREAM,PINK,MINT,'#ffcb17'][i]
+    S('post',x,1.066,z,.114,.014,.114,PLUM)                              // cone display base ring
     S('flute',x,1.17,z,.156,.22,.156,'#ffac28',false,Math.PI)
+    S('post',x,1.258,z,.158,.018,.158,'#b56910')                         // toasted waffle lip shadow
+    S('post',x,1.278,z,.168,.024,.168,'#e6901c')                         // waffle rim collar
     S('round',x,1.345,z,.214,.112,.214,c)
-    S('spire',x,1.478,z,.154,.165,.154,c)
+    S('round',x,1.425,z,.166,.088,.166,hi[i])                            // sculpted mid soft-serve swirl tier
+    S('spire',x,1.505,z,.136,.155,.136,c)
   }
+  // Stepped burgundy backdrop & recessed molded frame around the cone print
+  B(-20.19,-20.12,.98,3.72,3.09,5.01,'#7a0c24')
   B(-20.16,-20,1,3.66,3.15,4.95,CHERRY)
+  for(const [z0,z1] of [[3.13,3.19],[4.91,4.97]])B(-20.02,-19.97,1.04,3.64,z0,z1,'#a3102e')
   decal(meltLogo,256,211,'e',-20,3.61,4.05,1.53,.04,'melt-house-cloud')
   B(-20,-19.95,1.64,2.78,3.68,4.42,YEL)
+  B(-19.96,-19.942,1.66,2.76,3.72,4.38,BROWN)                            // recessed dark shadow mat behind print
+  for(const [h0,h1] of [[2.755,2.805],[1.615,1.665]])B(-19.96,-19.922,h0,h1,3.65,4.45,'#f6c858')
+  for(const [z0,z1] of [[3.65,3.715],[4.385,4.45]])B(-19.96,-19.922,1.665,2.755,z0,z1,'#f6c858')
   decal(conePrint,288,512,'e',-20,2.21,4.05,1.07,.07,'melt-house-cone-print')
  }
  // ---- JELLY MILK counter z 0.9..2.5 (nearest the DIN side, next to Melt House) ---------------------------------
  {
+  B(-18.54,-17.46,0,.007,.82,2.58,'#36152f')                             // painted floor contact shadow
   B(-18.45,-17.55,0,.12,.9,2.5,'#4a2f6a')
+  B(-18.46,-17.54,.007,.036,.89,2.51,INK2)                               // recessed plinth toe-kick
+  B(-17.55,-17.534,.044,.080,.98,2.42,'#877696')                         // brushed steel kickplate rail
   B(-18.45,-17.57,.12,.95,.9,2.5,JPINK)
   B(-18.55,-17.4,.95,1.0,.85,2.55,CREAM)
+  B(-17.42,-17.392,.962,.986,.85,2.55,'#dce6eb')                         // chrome counter edge rail
   const f=F('e',-17.55,0,0)
   f.q('box',1.7,.5,.02,1.5,.34,.03,JLILAC)
   f.text('JELLY MILK',1.7,.5,.045,1.1,.24,JLILAC,CREAM)
@@ -298,11 +389,26 @@ export default function build(){
  // 3. OVERHEAD MENU GANTRY over Dripburger (h 2.665..4.75, faces east) + the Jelly Milk ad + wordmark
  // =========================================================================================================
  {
-  for(const z of [6,8.14,10.08])rod(-18.1,z,2.74,4.79,.044,PLUM)
+  for(const z of [6,8.14,10.08]){
+    rod(-18.1,z,2.74,4.79,.044,PLUM)
+    S('post',-18.1,4.39,z,.078,.045,.078,'#d4a259')                      // brass gantry collar
+    S('post',-18.1,4.76,z,.092,.04,.092,INK2)                            // ceiling mount escutcheon
+  }
   const g=F('e',-17.93,0,0)
+  g.q('box',8,3.52,-.15,4.62,1.79,.08,INK2)                              // stepped rear chassis shadow rim
   g.q('box',8,3.52,-.06,4.54,1.71,.2,PLUM)
+  // Bottom chrome/brass soffit fascia rail & recessed warm under-menu cove glow strip
+  g.q('box',8,2.635,.01,4.58,.055,.28,'#4c2159')
+  g.q('box',8,2.635,.155,4.58,.022,.018,'#d9b56c')
+  g.q('box',8,2.604,.03,4.38,.018,.08,'#ffe699',true)
+  // Side bevel pilasters framing the gantry edges
+  for(const u of [5.71,10.29]){
+    g.q('box',u,3.50,.01,.055,1.74,.24,INK2)
+    g.q('box',u,3.50,.135,.022,1.72,.018,'#85539c')
+  }
   for(let i=0;i<30;i++)for(let j=0;j<2;j++)
     g.q('box',5.825+i*.15,3.85+j*.135,.053,.15,.135,.022,(i+j)%2?SOUR:VIOLET)
+  g.disc(6.405,4.23,.062,.518,.032,'#5a2666')                            // outer medallion shadow ring
   g.disc(6.405,4.23,.082,.484,.054,INK2)
   wink('e',-17.93,4.24,6.405,1.017,.125)
   dripmark('e',-17.93,4.235,8.54,.93,.126)
@@ -311,12 +417,18 @@ export default function build(){
    [7.15,9.09,'BURGERS',['HOUSE STACK','CRUNCH DOUBLE'],[6,7],'#ff1967',CREAM],
    [9.12,10.23,'DROPS',['CLOUD FIZZ','BLUE POP'],[2,2],CYAN,PLUM]]
   for(const [z0,z1,title,items,prices,color,ink] of panels){
-    const center=(z0+z1)/2,width=z1-z0,hero=title==='BURGERS'
+    const center=(z0+z1)/2,width=z1-z0,cw=width-.094,hero=title==='BURGERS'
     g.q('box',center,3.21,.06,width,1.086,.14,'#502151')
     g.q('box',center,3.21,.14,width-.04,1.032,.036,INK2)
+    // Recessed 4-sided bezel frame strictly outside the canvas face (zero overlap with menu copy)
+    g.q('box',center,3.722,.165,width-.014,.042,.032,'#4a1d54')
+    g.q('box',center,3.744,.172,width-.02,.012,.012,'#9a68ad')
+    g.q('box',center,2.698,.165,width-.014,.042,.032,'#2d0f36')
+    g.q('box',center,2.720,.174,cw+.004,.01,.01,'#d8b467')
+    for(const s of [-1,1])g.q('box',center+s*(cw/2+.020),3.21,.165,.036,1.045,.032,'#3d1646')
     // One texture per board, including the tab, divider and aligned prices.
     const canvas=document.createElement('canvas')
-    const W=canvas.width=Math.round(384*(width-.094)),H=canvas.height=368
+    const W=canvas.width=Math.round(384*cw),H=canvas.height=368
     const a=canvas.getContext('2d'),left=hero?212:19
     a.fillStyle=PLUM
     a.fillRect(0,0,W,H)
@@ -342,7 +454,7 @@ export default function build(){
     const map=new T.CanvasTexture(canvas)
     map.colorSpace=T.SRGBColorSpace
     map.anisotropy=4
-    const panel=new T.Mesh(new T.PlaneGeometry(width-.094,.965),new T.MeshBasicMaterial({map}))
+    const panel=new T.Mesh(new T.PlaneGeometry(cw,.965),new T.MeshBasicMaterial({map}))
     panel.position.copy(V(...g.W(center,3.21,.16)))
     panel.rotation.y=ANG.e
     ctx.groups.burger1.add(panel)
@@ -366,7 +478,9 @@ export default function build(){
  // JELLY MILK ad: alien girl, glossy lettering, ruby gummy, flan with red jam, pudding cup (replaces the web ad, no site elements)
  {
   const a=F('e',-20.145,0,1.7)
+  a.q('box',0,2.3,-.03,1.72,2.32,.04,INK2)                               // stepped outer shadow backing
   a.q('box',0,2.3,0,1.6,2.2,.04,'#4a1d6b')
+  a.q('box',0,3.44,.015,1.66,.10,.07,JPINK)                              // pink top cornice cap
   a.q('seed',-.15,3.1,.02,.75,.55,.03,JPINK);a.q('seed',.5,1.85,.02,.5,.4,.03,YEL)                // colour blobs behind
   a.q('half',-.05,2.0,.05,1.0,.75,.04,CREAM)                                                      // arch window
   a.q('box',-.05,2.0,.05,1.0,.01,.04,CREAM)
@@ -434,7 +548,15 @@ export default function build(){
   // stanchions with pink rope along the east edge of the lane, a gap at the head (z 11.2) and the foot (z 0.5)
   const posts=[]
   for(let z=1.0;z<=10.6;z+=1.6)posts.push(z)
-  posts.forEach(z=>{rod(-16.3,z,0,.95,.03,INK2);S('seed',-16.3,.99,z,.084,.084,.084,PINK)})
+  posts.forEach(z=>{
+    S('post',-16.3,.0035,z,.145,.007,.145,'#36152f')                     // painted floor contact shadow
+    S('post',-16.3,.024,z,.112,.034,.112,INK2)                           // weighted stanchion base disc
+    S('post',-16.3,.048,z,.058,.018,.058,'#c8d6de')                      // chrome base collar
+    rod(-16.3,z,0,.95,.03,INK2)
+    S('post',-16.3,.876,z,.042,.024,.042,'#f2c155')                      // brass rope collar
+    S('post',-16.3,.922,z,.046,.022,.046,'#d8e3e8')                      // chrome finial neck ring
+    S('seed',-16.3,.99,z,.084,.084,.084,PINK)
+  })
   for(let i=1;i<posts.length;i++)for(let k=0;k<4;k++){
     const point=t=>[-16.3,Y+.876-.063*sin(t*Math.PI),posts[i-1]+1.6*t]
     beam(point(k/4),point((k+1)/4),.022,PINK,true)
@@ -445,10 +567,14 @@ export default function build(){
   // at every height) and the sub-line is one or two lines, 0.12 m each at v .30 / .18, so it reads at cart eye. Footprint (0.62 x 0.24) is unchanged.
   function aframe(x,z,c,head,sub,kind){
     const lines=Array.isArray(sub)?sub:[sub]
+    B(x-.34,x+.34,0,.007,z-.21,z+.21,'#36152f')                          // painted floor contact shadow
+    S('box',x,1.062,z,.64,.045,.24,PINK)                                 // sculpted pink top hinge cap
+    B(x-.26,x+.26,.16,.19,z-.13,z+.13,INK2)                              // lower stay bar between legs
     for(const s of [-1,1]){
       S('box',x,.55,z+s*.12,.62,1.0,.04,INK2,false,s*.06,0,0)
       const f=F(s>0?'n':'s',x,0,z+s*.17)
       f.q('box',0,.58,.0,.56,.92,.03,c,false,0)
+      for(const e of [-1,1])f.q('box',e*.29,.58,.004,.024,.94,.036,PINK) // crisp outer edge rails (clear of text)
       f.text(head,0,.9,.02,.5,.16,INK,CREAM)
       lines.forEach((t,i)=>f.text(t,0,lines.length>1?.30-i*.13:.24,.02,.5,.12,CREAM,INK))
       if(kind==='stack')burger(x,.4,z+s*.19,.186)
@@ -460,6 +586,7 @@ export default function build(){
   aframe(-15.75,5.2,JLILAC,'JELLY MILK',['PUDDING','GUMMY  CUP'],'jelly')
   aframe(-15.75,3.2,RED,'MELT HOUSE',['SCOOPS THAT','HIT HOME'],'melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
+  B(-15.38,-14.62,0,.007,1.42,2.58,'#36152f')                            // painted floor contact shadow
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.text('ORDER HERE',0,1.93,.01,.95,.2,PINK,CREAM)}
   B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
@@ -490,12 +617,22 @@ export default function build(){
   // wordmark and hid its middle. At z 10.92 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
   const SZ=10.92
   burger(-16.75,2.998,SZ,.944,true)
-  for(const dz of [-.47,.47])rod(-16.75,SZ+dz,4.32,4.8,.034,CHEESE)
-  // Recessed rails above the line, carried on the burgundy beams.
-  for(const z of [2.53,5.53,10.42]){
-    B(-20.12,-16.76,4.55,4.76,z-.14,z+.14,'#ab1234')
-    B(-20.12,-16.76,4.48,4.56,z-.11,z+.11,'#790e2d')
-    B(-20.08,-18.26,4.454,4.48,z-.05,z+.05,'#61ffd1',true)
+  for(const dz of [-.47,.47]){
+    rod(-16.75,SZ+dz,4.32,4.8,.034,CHEESE)
+    S('post',-16.75,4.50,SZ+dz,.068,.05,.068,'#d98d06')                  // toasted brass bun-top mounting collar
+    S('post',-16.75,4.535,SZ+dz,.054,.022,.054,'#ffde79')
+    S('post',-16.75,4.77,SZ+dz,.09,.05,.09,PLUM)                         // ceiling mount escutcheon
+  }
+  B(-16.86,-16.64,4.72,4.80,SZ-.54,SZ+.54,'#790e2d')                     // pendant ceiling canopy boss
+  B(-16.80,-16.70,4.704,4.722,SZ-.42,SZ+.42,'#61ffd1',true)              // matching mint-cyan canopy strip
+  // Recessed chrome-trimmed soffit fascia rails above the line, carried on the burgundy beams.
+  for(const z of [2.53,4.03,5.53,10.42]){
+    const hw=z===10.42?.125:.15
+    B(-20.12,-16.62,4.55,4.78,z-hw,z+hw,'#ab1234')
+    B(-20.12,-16.66,4.485,4.555,z-(hw-.03),z+(hw-.03),'#640b24')
+    B(-20.10,-16.85,4.478,4.492,z-.082,z-.054,'#c7b8c9')                 // brushed chrome soffit trim flanges
+    B(-20.10,-16.85,4.478,4.492,z+.054,z+.082,'#c7b8c9')
+    B(-20.08,-17.05,4.456,4.482,z-.048,z+.048,'#61ffd1',true)            // recessed mint-cyan light cove
   }
  }
  // c35 (dining pass): TRAY RETURN for the guest canteen. There was none: a guest finishing at the Canopy dining tables had nowhere to take the trays.
@@ -505,6 +642,7 @@ export default function build(){
  {
   group('burger1')
   const X0=-13.0,X1=-12.4,Z0=7.8,Z1=9.0,xm=(X0+X1)/2,zm=(Z0+Z1)/2
+  B(X0-.06,X1+.06,0,.007,Z0-.06,Z1+.06,'#36152f')                        // painted floor contact shadow
   for(const x of [X0+.03,X1-.03])for(const z of [Z0+.03,Z1-.03])rod(x,z,0,2.2,.022,INK2)
   for(const h of [.28,.6,.92])B(X0,X1,h,h+.035,Z0,Z1,h===.92?CREAM:TEAL)
   B(X0,X1,0,.06,Z0,Z1,INK2)
