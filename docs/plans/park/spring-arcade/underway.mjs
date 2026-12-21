@@ -638,6 +638,11 @@ function tugger(x,z,dir,cars=3,body='#ffcc33',k=0){
    const c1=JEWEL[(i+k)%7],c2=JEWEL[(i+k+3)%7]
    f.b(0,.5,v0,.62,.3,.92,c1);f.b(0,.67,v0,.66,.05,.96,mix(c1,'#000',.3))
    if((i+k)%3)f.b(0,.88,v0,.62,.3,.92,c2),f.b(0,1.05,v0,.66,.05,.96,mix(c2,'#000',.3))
+   // Grab bars on both long sides of each tote, on short stubs, so a hand has somewhere to go (inside the .8 m wagon width)
+   for(const sd of [-1,1])for(const [h,top] of (i+k)%3?[[.5,.31],[.88,.31]]:[[.5,.31]]){
+     f.b(sd*.355,h+.02,v0,.03,.04,.5,STEEL)
+     for(const sz of [-1,1])f.b(sd*.325,h+.02,v0+sz*.2,.03,.04,.04,STEEL)
+   }
  }
 }
 function mirror(x,z,h=2.55,r=.3){
