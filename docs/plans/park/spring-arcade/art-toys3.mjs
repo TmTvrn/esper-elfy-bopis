@@ -1,5 +1,531 @@
 // Art Room (#45) seat: art-toys3. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
+// Products #286-287 Nightcrawler Club, #291-293 Peppermoon, #294-295 Archways, #298-300 Doodlevolt, #304-305 Ghoul Patrol,
+// #306 Pop Ops Cloud Stack, #307 Pop Ops Rock Drop and #315-316 Oddbean Learning Goods.
+// Groups are named by level: toys30 (y 0), toys31 (y 6, unused), toys32 (y 12.08). Rough blockout: flat colours, primitives and
+// canvas plates drawn in code (no source image is copied). Presentation only: no layout.json item, stock row or schedule row is touched.
+// Original names and art only: no humans, no Earth animals, no real marks, the Esper Elfy logo stays out.
 import * as T from 'three'
-import {V,ctx,cos,sin} from './model.mjs'
+import {V,ctx,cos,sin,tau} from './model.mjs'
+
+const PI=Math.PI
+const LV=ctx.D.levels
+const F0=LV['0']+.08, F2=LV['2']+.08
+const E=PI/2, S=0, N=PI, W=-PI/2            // plate angles: faces east, south, north, west
+
+// ---- canvas plates -------------------------------------------------------------------------------------------------
+const mats=new Map()
+function canvasMat(key,cw,ch,draw,alpha=true){
+ if(!mats.has(key)){
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
+  draw(cv.getContext('2d'),cw,ch)
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
+ }
+ return mats.get(key)
+}
+const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
+const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
+const SERIF='Georgia,"Times New Roman",serif'
+const rr=(a,x,y,w,h,r)=>{a.beginPath();a.moveTo(x+r,y);a.arcTo(x+w,y,x+w,y+h,r);a.arcTo(x+w,y+h,x,y+h,r);a.arcTo(x,y+h,x,y,r);a.arcTo(x,y,x+w,y,r);a.closePath()}
+function star(a,cx,cy,r,r2,pts=5,rot=-PI/2){a.beginPath();for(let i=0;i<pts*2;i++){const rad=i%2?r2:r,an=rot+i*PI/pts;a.lineTo(cx+rad*cos(an),cy+rad*sin(an))};a.closePath()}
+function bolt(a,x,y,s,c,o='#14101e'){a.beginPath();a.moveTo(x+.1*s,y-.5*s);a.lineTo(x-.28*s,y+.06*s);a.lineTo(x-.02*s,y+.06*s);a.lineTo(x-.14*s,y+.52*s);a.lineTo(x+.3*s,y-.1*s);a.lineTo(x+.04*s,y-.1*s);a.closePath();a.fillStyle=c;a.fill();if(o){a.lineWidth=s*.07;a.strokeStyle=o;a.lineJoin='round';a.stroke()}}
+
+// ---- Nightcrawler Club (#287 logo: purple dripping letters edged in lime, wooden CLUB sign, crescent, stars). The skull moth is
+// replaced by an original alien glyph with three eyes; the paw print is dropped.
+function ncLogo(a,W,H){
+ const g=a.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d0d3d');g.addColorStop(1,'#34156b');a.fillStyle=g;rr(a,0,0,W,H,H*.04);a.fill()
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.012;rr(a,H*.03,H*.03,W-H*.06,H-H*.06,H*.03);a.stroke()
+ for(const [x,y,r] of [[.08,.12,5],[.9,.1,6],[.2,.55,4],[.93,.5,4],[.5,.07,4],[.7,.16,3],[.12,.85,4],[.9,.85,5]]){a.fillStyle='#d8ff6a';star(a,W*x,H*y,r*1.6,r*.55,4);a.fill()}
+ // crescent
+ a.fillStyle='#c8ff3c';a.beginPath();a.arc(W*.13,H*.2,H*.12,0,tau);a.fill();a.fillStyle='#24104a';a.beginPath();a.arc(W*.155,H*.17,H*.105,0,tau);a.fill()
+ // dripping title
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ a.font=`900 ${H*.34}px ${FONT}`
+ a.strokeStyle='#0d0620';a.lineWidth=H*.1;a.strokeText('Nightcrawler',W*.5,H*.4,W*.88)
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.045;a.strokeText('Nightcrawler',W*.5,H*.4,W*.88)
+ a.fillStyle='#8a3fe6';a.fillText('Nightcrawler',W*.5,H*.4,W*.88)
+ a.fillStyle='rgba(255,255,255,.22)';a.fillRect(W*.1,H*.27,W*.8,H*.02)
+ for(const [x,l] of [[.14,.1],[.24,.17],[.33,.08],[.44,.15],[.53,.09],[.63,.18],[.72,.1],[.81,.14],[.88,.08]]){
+  a.fillStyle='#b6f23a';rr(a,W*x,H*.55,W*.014,H*l,W*.007);a.fill();a.beginPath();a.arc(W*x+W*.007,H*(.55+l),W*.012,0,tau);a.fill()}
+ // wooden hanging sign
+ a.strokeStyle='#c9a35a';a.lineWidth=H*.012;a.beginPath();a.moveTo(W*.4,H*.58);a.lineTo(W*.4,H*.68);a.moveTo(W*.6,H*.58);a.lineTo(W*.6,H*.68);a.stroke()
+ a.fillStyle='#4a2c62';rr(a,W*.3,H*.68,W*.4,H*.2,H*.02);a.fill();a.strokeStyle='#7a5a8e';a.lineWidth=H*.012;a.stroke()
+ a.fillStyle='#b6f23a';a.font=`900 ${H*.16}px ${FONT}`;a.fillText('Club',W*.5,H*.79,W*.34)
+ a.fillRect(W*.37,H*.865,W*.26,H*.012)
+ // alien glyph: three eyes over a round body with two feathered antennae
+ const gx=W*.84,gy=H*.72
+ a.fillStyle='#8a3fe6';a.strokeStyle='#b6f23a';a.lineWidth=H*.012
+ for(const s of [-1,1]){a.beginPath();a.ellipse(gx+s*H*.12,gy-H*.02,H*.11,H*.065,s*.5,0,tau);a.fill();a.stroke();bolt(a,gx+s*H*.12,gy-H*.02,H*.1,'#c8ff3c',null)}
+ a.beginPath();a.ellipse(gx,gy,H*.05,H*.075,0,0,tau);a.fillStyle='#5a22a8';a.fill();a.stroke()
+ for(const [dx,r] of [[-.022,.012],[.022,.012],[0,.017]]){a.fillStyle='#d8ff3c';a.beginPath();a.arc(gx+dx*H*2,gy-H*.03+(dx?0:-H*.012),H*r*1.6,0,tau);a.fill()}
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.01;for(const s of [-1,1]){a.beginPath();a.moveTo(gx+s*H*.02,gy-H*.07);a.quadraticCurveTo(gx+s*H*.06,gy-H*.15,gx+s*H*.1,gy-H*.16);a.stroke()}
+ // mushrooms
+ for(const [x,y,s] of [[.09,.78,1],[.15,.82,.7]]){a.fillStyle='#d8ff3c';a.fillRect(W*x-3,H*y,6,H*.06*s);a.fillStyle='#9d4cf0';a.beginPath();a.ellipse(W*x,H*y,H*.045*s,H*.03*s,0,PI,tau);a.fill()}
+}
+// Product labels: a goo pot top and the blister card art.
+function ncFace(a,W,H){
+ a.fillStyle='#34156b';a.fillRect(0,0,W,H)
+ a.fillStyle='#8a3fe6';a.beginPath();a.ellipse(W/2,H*.62,W*.3,H*.28,0,0,tau);a.fill()
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.03;a.stroke()
+ for(const [dx,dy,r] of [[-.12,.5,.07],[.12,.5,.07],[0,.42,.1]]){a.fillStyle='#d8ff3c';a.beginPath();a.arc(W*(.5+dx),H*dy,H*r,0,tau);a.fill();a.fillStyle='#14101e';a.fillRect(W*(.5+dx)-1.5,H*dy-H*r*.7,3,H*r*1.4)}
+ a.strokeStyle='#b6f23a';a.lineWidth=H*.025;for(const s of [-1,1]){a.beginPath();a.moveTo(W*(.5+s*.1),H*.34);a.quadraticCurveTo(W*(.5+s*.2),H*.14,W*(.5+s*.3),H*.12);a.stroke()}
+ a.fillStyle='#b6f23a';a.font=`900 ${H*.13}px ${BLACK}`;a.textAlign='center';a.fillText('MOTHGOO',W/2,H*.93,W*.9)
+}
+function ncCard(a,W,H){
+ a.fillStyle='#1d0d3d';rr(a,0,0,W,H,H*.04);a.fill();a.strokeStyle='#b6f23a';a.lineWidth=H*.015;rr(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.03);a.stroke()
+ a.fillStyle='#b6f23a';a.font=`900 ${H*.12}px ${FONT}`;a.textAlign='center';a.textBaseline='middle'
+ a.fillText('Nightcrawler',W/2,H*.12,W*.86)
+ a.fillStyle='#d8ff3c';a.font=`900 ${H*.08}px ${BLACK}`;a.fillText('CLUB',W/2,H*.23)
+ a.fillStyle='#b6f23a';a.font=`700 ${H*.06}px ${FONT}`;a.fillText('MOTHGOO WING PACK',W/2,H*.93,W*.9)
+}
+// Footprints for the floor trail: two lime rings.
+function prints(a,W,H){a.strokeStyle='#c8ff3c';a.lineWidth=H*.11;for(const x of [.3,.7]){a.beginPath();a.ellipse(W*x,H/2,W*.17,H*.3,0,0,tau);a.stroke()}}
+
+// ---- Peppermoon (#292 logo: cream script on plum, navy moon disc, crimson poppy, stars) -------------------------------
+function pmLogo(a,W,H){
+ a.clearRect(0,0,W,H)
+ a.fillStyle='#4a1f4a';rr(a,W*.03,H*.2,W*.94,H*.62,H*.1);a.fill()
+ a.fillStyle='#16224f';a.beginPath();a.arc(W*.5,H*.3,H*.28,0,tau);a.fill()
+ a.fillStyle='#f4ead2';a.beginPath();a.arc(W*.58,H*.27,H*.2,0,tau);a.fill();a.fillStyle='#16224f';a.beginPath();a.arc(W*.65,H*.24,H*.19,0,tau);a.fill()
+ a.fillStyle='#f4ead2';star(a,W*.46,H*.22,H*.08,H*.015,4);a.fill()
+ a.fillStyle='#c0305a';for(let i=0;i<6;i++){a.beginPath();a.ellipse(W*.35+H*.1*cos(i),H*.28+H*.1*sin(i),H*.09,H*.065,i,0,tau);a.fill()}
+ a.fillStyle='#4a1f4a';a.beginPath();a.arc(W*.35,H*.28,H*.03,0,tau);a.fill()
+ for(const [x,y] of [[.06,.5],[.94,.5],[.22,.15],[.8,.1]]){a.fillStyle='#d83a6e';star(a,W*x,H*y,H*.06,H*.015,4);a.fill()}
+ a.fillStyle='#f4ead2';a.font=`italic 700 ${H*.46}px ${SERIF}`;a.textAlign='center';a.textBaseline='middle';a.fillText('Peppermoon',W*.5,H*.6,W*.88)
+ a.fillStyle='#c0305a';a.fillRect(W*.2,H*.84,W*.6,H*.012)
+}
+function starTag(a,W,H){
+ a.fillStyle='#8a6a2e';a.beginPath();a.arc(W/2,H/2,W*.48,0,tau);a.fill();a.fillStyle='#c9a24a';a.beginPath();a.arc(W/2,H/2,W*.42,0,tau);a.fill()
+ a.fillStyle='#8a6a2e';star(a,W/2,H/2,W*.36,W*.08,8);a.fill();a.fillStyle='#e8c870';star(a,W/2,H/2,W*.3,W*.07,8);a.fill()
+}
+
+// ---- Archways (#294): chunky lime lettering, stone outline ----------------------------------------------------------
+function awWord(a,W,H){
+ a.fillStyle='#2b2f38';rr(a,0,0,W,H,H*.2);a.fill()
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${H*.66}px ${BLACK}`
+ a.strokeStyle='#14161c';a.lineWidth=H*.16;a.strokeText('ARCHWAYS',W/2,H*.52,W*.92);a.fillStyle='#a8dd2a';a.fillText('ARCHWAYS',W/2,H*.52,W*.92)
+ a.fillStyle='rgba(255,255,255,.28)';a.fillRect(W*.06,H*.26,W*.88,H*.04)
+}
+function awTag(a,W,H){a.fillStyle='#e8e4d8';rr(a,0,0,W,H,H*.2);a.fill();a.fillStyle='#2b2f38';a.font=`900 ${H*.3}px ${FONT}`;a.textAlign='center';a.textBaseline='middle';a.fillText('ROLLER BOT',W/2,H*.35,W*.9);a.font=`700 ${H*.2}px ${FONT}`;a.fillStyle='#e8751a';a.fillText('follows the path',W/2,H*.7,W*.9)}
+
+// ---- Doodlevolt (#298/#299: black case, graffiti letters in every colour, lightning O, crown doodle) ------------------
+function dvLogo(a,W,H){
+ a.fillStyle='#0b0b10';a.fillRect(0,0,W,H)
+ const cols=['#2e6af0','#ff7a1a','#25a2f4','#ec3f9a','#ffcf1a','#f0f0e0','#2cbf4a','#ff4f7b','#f5c01a']
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ const str='Doodlevolt',n=str.length
+ a.font=`900 ${H*.5}px ${FONT}`
+ let x=W*.07;const wd=[...str].map(c=>a.measureText(c).width);const tot=wd.reduce((u,v)=>u+v,0),k=Math.min(1,W*.86/tot);if(k<1){a.font=`900 ${H*.5*k}px ${FONT}`;for(let i=0;i<n;i++)wd[i]*=k}
+ x=(W-wd.reduce((u,v)=>u+v,0))/2
+ ;[...str].forEach((c,i)=>{const cx=x+wd[i]/2,cy=H*.5+((i%3)-1)*H*.025;a.save();a.translate(cx,cy);a.rotate(((i*5)%7-3)*.03)
+  a.strokeStyle='#0b0b10';a.lineWidth=H*.12;a.strokeText(c,0,0);a.strokeStyle='#f0f0e0';a.lineWidth=H*.05;a.strokeText(c,0,0);a.fillStyle=cols[i%cols.length];a.fillText(c,0,0);a.restore();x+=wd[i]})
+ bolt(a,W*.55,H*.45,H*.62,'#ffb31a','#0b0b10')
+ // crown doodle and splatter
+ a.strokeStyle='#ffcf1a';a.lineWidth=H*.025;a.lineCap='round';a.beginPath();a.moveTo(W*.22,H*.22);a.lineTo(W*.235,H*.1);a.lineTo(W*.26,H*.18);a.lineTo(W*.285,H*.07);a.lineTo(W*.31,H*.18);a.lineTo(W*.335,H*.1);a.lineTo(W*.35,H*.22);a.stroke()
+ for(const [px,py,r,c] of [[.1,.2,5,'#ff7a1a'],[.9,.3,6,'#ec3f9a'],[.15,.72,6,'#25a2f4'],[.85,.75,5,'#2cbf4a'],[.5,.1,4,'#ffcf1a'],[.7,.9,4,'#ff7a1a']]){a.fillStyle=c;a.beginPath();a.arc(W*px,H*py,r,0,tau);a.fill()}
+ a.fillStyle='#f0f0e0';a.font=`italic 700 ${H*.11}px ${FONT}`;a.fillText('Art Supplies',W*.55,H*.88,W*.4)
+ a.strokeStyle='#ffcf1a';a.lineWidth=H*.02;a.beginPath();a.moveTo(W*.3,H*.94);a.quadraticCurveTo(W*.55,H*.9,W*.85,H*.94);a.stroke()
+}
+function dvSwatch(a,W,H,kind){
+ a.fillStyle='#0f0f14';a.fillRect(0,0,W,H)
+ if(kind==='crown'){a.strokeStyle='#ffcf1a';a.lineWidth=H*.07;a.lineCap='round';a.lineJoin='round';a.beginPath();a.moveTo(W*.3,H*.7);a.lineTo(W*.3,H*.3);a.lineTo(W*.4,H*.5);a.lineTo(W*.5,H*.2);a.lineTo(W*.6,H*.5);a.lineTo(W*.7,H*.3);a.lineTo(W*.7,H*.7);a.closePath();a.stroke()}
+ else if(kind==='check'){bolt(a,W*.5,H*.5,H*.9,'#ff8a1a',null);a.strokeStyle='#ff8a1a';a.lineWidth=H*.06;a.lineCap='round';a.beginPath();a.moveTo(W*.2,H*.5);a.lineTo(W*.35,H*.72);a.lineTo(W*.8,H*.25);a.stroke()}
+ else{a.fillStyle='#1d3fd0';a.fillRect(0,H*.1,W,H*.8);a.strokeStyle='#f0f0f0';a.lineWidth=H*.07;a.lineCap='round';for(let i=0;i<5;i++){a.beginPath();a.moveTo(W*.1,H*(.3+i*.1));a.quadraticCurveTo(W*.5,H*(.2+i*.12),W*.92,H*(.35+i*.09));a.stroke()}}
+}
+
+// ---- Ghoul Patrol (#304 logo: white ghost-shaped letters with lime drips on top, orange PATROL with a green eye for the O) --
+function gpLogo(a,W,H){
+ a.clearRect(0,0,W,H)
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ a.font=`900 ${H*.46}px ${FONT}`
+ a.strokeStyle='#5a1da0';a.lineWidth=H*.13;a.strokeText('GHOUL',W*.5,H*.3,W*.86);a.strokeStyle='#14101e';a.lineWidth=H*.07;a.strokeText('GHOUL',W*.5,H*.3,W*.86)
+ a.fillStyle='#f4f4f0';a.fillText('GHOUL',W*.5,H*.3,W*.86)
+ for(const [x,l] of [[.2,.1],[.34,.16],[.5,.09],[.68,.14],[.8,.08]]){a.fillStyle='#8ef02a';rr(a,W*x,H*.42,W*.022,H*l,W*.011);a.fill();a.beginPath();a.arc(W*x+W*.011,H*(.42+l),W*.017,0,tau);a.fill()}
+ a.font=`italic 900 ${H*.42}px ${FONT}`
+ a.strokeStyle='#14101e';a.lineWidth=H*.12;a.strokeText('PATR',W*.34,H*.72,W*.5);a.strokeText('L',W*.84,H*.72,W*.16)
+ a.fillStyle='#ff7a1a';a.fillText('PATR',W*.34,H*.72,W*.5);a.fillText('L',W*.84,H*.72,W*.16)
+ // the O is an eye
+ a.fillStyle='#ff7a1a';a.beginPath();a.arc(W*.65,H*.72,H*.19,0,tau);a.fill();a.fillStyle='#f4f4f0';a.beginPath();a.arc(W*.65,H*.72,H*.135,0,tau);a.fill()
+ a.fillStyle='#2fcf4a';a.beginPath();a.arc(W*.65,H*.75,H*.085,0,tau);a.fill();a.fillStyle='#0b0b10';a.beginPath();a.arc(W*.65,H*.76,H*.04,0,tau);a.fill()
+ for(const [x,y] of [[.06,.28],[.94,.3]]){a.fillStyle='#f4f4f0';a.beginPath();a.arc(W*x,H*y,H*.07,PI,tau);a.lineTo(W*x+H*.07,H*y+H*.1);a.lineTo(W*x,H*y+H*.06);a.lineTo(W*x-H*.07,H*y+H*.1);a.closePath();a.fill()}
+}
+// Night Sweep, redrawn: lime stencil capitals on a purple scanner strip with sweep ticks (replaces the plain white caps on grey).
+function nsPlate(a,W,H){
+ a.fillStyle='#14101e';rr(a,0,0,W,H,H*.2);a.fill();a.strokeStyle='#8ef02a';a.lineWidth=H*.06;rr(a,H*.05,H*.05,W-H*.1,H-H*.1,H*.16);a.stroke()
+ a.fillStyle='#8ef02a';a.font=`900 ${H*.5}px ${BLACK}`;a.textAlign='center';a.textBaseline='middle';a.fillText('NIGHT SWEEP',W*.5,H*.46,W*.8)
+ a.fillStyle='#5a1da0';for(let i=0;i<30;i++)a.fillRect(W*.09+i*W*.027,H*.78,W*.012,i%5===0?H*.14:H*.08)
+}
+function gpGhost(a,W,H){
+ a.clearRect(0,0,W,H);const g=a.createRadialGradient(W/2,H*.4,2,W/2,H*.5,W*.5);g.addColorStop(0,'rgba(220,255,200,.95)');g.addColorStop(1,'rgba(120,255,90,.0)')
+ a.fillStyle=g;a.beginPath();a.arc(W/2,H*.45,W*.46,0,tau);a.fill()
+ a.fillStyle='#e8ffd8';a.beginPath();a.moveTo(W*.2,H*.9);a.lineTo(W*.2,H*.4);a.bezierCurveTo(W*.2,H*.1,W*.8,H*.1,W*.8,H*.4);a.lineTo(W*.8,H*.9)
+ for(let i=0;i<4;i++)a.quadraticCurveTo(W*(.8-i*.15-.075),H*(i%2?.8:1),W*(.8-i*.15-.15),H*.9);a.closePath();a.fill()
+ a.fillStyle='#1b3a22';a.beginPath();a.ellipse(W*.4,H*.42,W*.06,H*.09,0,0,tau);a.fill();a.beginPath();a.ellipse(W*.6,H*.42,W*.06,H*.09,0,0,tau);a.fill();a.beginPath();a.ellipse(W*.5,H*.62,W*.05,H*.07,0,0,tau);a.fill()
+}
+
+// ---- Pop Ops (#306/#307: cracked cream POP, red or lime OPS with a star in the O, steel sub-plate) ---------------------
+function poLogo(a,W,H,sub,ops,oplate='#16224a'){
+ a.clearRect(0,0,W,H)
+ a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+ a.font=`900 ${H*.52}px ${BLACK}`
+ a.strokeStyle='#14101e';a.lineWidth=H*.12;a.strokeText('POP',W*.27,H*.34,W*.46);a.fillStyle='#efe4cc';a.fillText('POP',W*.27,H*.34,W*.46)
+ a.strokeStyle=oplate;a.lineWidth=H*.12;a.strokeText('OPS',W*.73,H*.34,W*.46);a.strokeStyle='#14101e';a.lineWidth=H*.12;a.strokeText('OPS',W*.73,H*.34,W*.46);a.fillStyle=ops;a.fillText('OPS',W*.73,H*.34,W*.46)
+ // crack lines and the star in the first O of OPS
+ a.strokeStyle='rgba(60,40,20,.55)';a.lineWidth=2.5;a.beginPath();a.moveTo(W*.1,H*.2);a.lineTo(W*.16,H*.34);a.lineTo(W*.13,H*.46);a.moveTo(W*.3,H*.15);a.lineTo(W*.33,H*.3);a.stroke()
+ a.fillStyle='#14101e';star(a,W*.545,H*.34,H*.09,H*.035,5);a.fill()
+ a.fillStyle='#16224a';rr(a,W*.2,H*.66,W*.6,H*.24,H*.05);a.fill();a.strokeStyle='#8f98ab';a.lineWidth=H*.025;a.stroke()
+ a.fillStyle='#efe4cc';a.font=`900 ${H*.15}px ${BLACK}`;a.fillText(sub,W*.5,H*.78,W*.54)
+}
+function poStarTop(a,W,H){a.clearRect(0,0,W,H);a.fillStyle='#8a1010';a.beginPath();a.arc(W/2,H/2,W*.48,0,tau);a.fill();a.fillStyle='#e03030';a.beginPath();a.arc(W/2,H/2,W*.42,0,tau);a.fill();a.fillStyle='#ffd23a';star(a,W/2,H/2,W*.3,W*.12,5);a.fill()}
+function poStarBall(a,W,H){a.clearRect(0,0,W,H);a.fillStyle='#9be02a';star(a,W/2,H/2,W*.48,W*.2,5);a.fill();a.strokeStyle='#4a7a10';a.lineWidth=W*.04;a.lineJoin='round';a.stroke()}
+function poPlacard(a,W,H){
+ a.fillStyle='#16224a';rr(a,0,0,W,H,H*.12);a.fill();a.strokeStyle='#e03030';a.lineWidth=H*.05;a.stroke()
+ a.fillStyle='#efe4cc';a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*.28}px ${BLACK}`;a.fillText('WORKING SAMPLE',W/2,H*.3,W*.9)
+ a.font=`700 ${H*.17}px ${FONT}`;a.fillStyle='#ffd23a';a.fillText('1 CRANK THE STACK DOWN   2 PRESS THE STAR',W/2,H*.6,W*.94)
+ a.fillStyle='#8f98ab';a.fillText('STAND CLEAR, IT POPS UP',W/2,H*.83,W*.9)
+}
+
+// ---- Oddbean Learning Goods (#315): cream tray, each letter a different tactile slider ------------------------------
+function obPanel(a,W,H){
+ a.fillStyle='#efe6d0';rr(a,0,0,W,H,H*.05);a.fill();a.strokeStyle='#d8cdb0';a.lineWidth=H*.02;a.stroke()
+ a.fillStyle='#f6efdc';rr(a,W*.04,H*.2,W*.92,H*.44,H*.04);a.fill()
+ const L=[['O','#7a2f84'],['d','#1a9c8c'],['d','#f26a1f'],['b','#2a5ad6'],['e','#f5c21a'],['a','#d83a62'],['n','#1a9c8c']]
+ a.textAlign='center';a.textBaseline='alphabetic';a.lineJoin='round';a.font=`900 ${H*.4}px ${FONT}`
+ L.forEach(([c,col],i)=>{const x=W*(.13+i*.123);a.strokeStyle='rgba(0,0,0,.25)';a.lineWidth=H*.04;a.strokeText(c,x+3,H*.6+3);a.fillStyle=col;a.fillText(c,x,H*.6);a.strokeStyle='rgba(255,255,255,.4)';a.lineWidth=H*.01;a.strokeText(c,x-2,H*.585)})
+ // slider slots and beads
+ for(const [x,c] of [[.1,'#f5c21a'],[.23,'#f26a1f'],[.36,'#d83a62'],[.49,'#2a5ad6'],[.62,'#d83a62'],[.75,'#f26a1f'],[.88,'#f5c21a']]){a.fillStyle='rgba(0,0,0,.18)';rr(a,W*x-4,H*.26,8,H*.3,4);a.fill();a.fillStyle=c;a.beginPath();a.arc(W*x,H*(.32+((x*13)%.1)*2),H*.04,0,tau);a.fill()}
+ a.fillStyle='#f6efdc';rr(a,W*.05,H*.72,W*.9,H*.2,H*.1);a.fill();a.strokeStyle='#d8cdb0';a.stroke()
+ const cols=['#7a2f84','#1a9c8c','#f26a1f','#2a5ad6','#f5c21a','#d83a62']
+ a.font=`900 ${H*.11}px ${FONT}`;a.textBaseline='middle';a.textAlign='left'
+ const str='LEARNING GOODS';let tw=0;const ws=[...str].map(c=>a.measureText(c).width+H*.012);tw=ws.reduce((u,v)=>u+v,0);let x=W*.5-tw/2+W*.03;[...str].forEach((c,k)=>{a.fillStyle=cols[k%6];a.fillText(c,x,H*.82);x+=ws[k]})
+ a.fillStyle='#1a9c8c';a.beginPath();a.arc(W*.1,H*.82,H*.05,0,tau);a.fill();a.fillStyle='#f26a1f';a.beginPath();a.arc(W*.1,H*.82,H*.028,0,tau);a.fill()
+ a.fillStyle='#7a2f84';a.beginPath();a.arc(W*.9,H*.82,H*.045,0,tau);a.fill();a.fillStyle='#f5c21a';a.beginPath();a.arc(W*.9,H*.82,H*.022,0,tau);a.fill()
+}
+
+// ---- small plates and headers -----------------------------------------------------------------------------------------
+function header(a,W,H,txt,fg,bg,rim,sub){
+ a.fillStyle=bg;rr(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
+ a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*(sub?.5:.62)}px ${BLACK}`
+ a.fillText(txt,W*.5,H*(sub?.38:.52),W*.9)
+ if(sub){a.font=`700 ${H*.22}px ${FONT}`;a.fillStyle=rim;a.fillText(sub,W*.5,H*.76,W*.9)}
+}
+
 export default function build(){
+ const {put,box,beam,tube}=ctx
+ const geoSph=new T.SphereGeometry(1,18,12), geoCube=new T.BoxGeometry(1,1,1), geoCone=new T.ConeGeometry(1,1,16,1,true)
+ const glass=(c,o=.35)=>new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,roughness:.12,depthWrite:false,side:T.DoubleSide})
+ const glow=(c,o=.3)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide})
+ let G
+ const lvl=k=>{G=ctx.group(k);return G}
+ const M=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.copy(V(x,y,z));m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);G.add(m);return m}
+ // A cone from base centre (a) up to its apex (b), open ended: used for light beams.
+ const cone=(a,b,r,mat)=>{
+  const u=V(...b).sub(V(...a)),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u.clone().normalize())
+  const m=new T.Mesh(geoCone,mat);m.position.copy(V(...a.map((v,i)=>(v+b[i])/2)));m.scale.set(r,u.length(),r);m.quaternion.copy(q);G.add(m);return m}
+ const plate=(key,cw,ch,draw,x,y,z,w,h,angle)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw));o.position.copy(V(x,y,z));o.rotation.y=angle;G.add(o);return o}
+ const flat=(key,cw,ch,draw,x,y,z,w,h,spin=0)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat(key,cw,ch,draw));o.position.copy(V(x,y,z));o.rotation.set(-PI/2,0,spin);G.add(o);return o}
+ // A display frame: local a runs to the viewer's right along the wall, d runs out from the wall, y is height above the floor fy.
+ function disp(ox,oz,face,fy){
+  const sw=face==='E'||face==='W'
+  const X=(a,d)=>face==='E'?ox+d:face==='W'?ox-d:face==='N'?ox-a:ox+a
+  const Z=(a,d)=>face==='E'?oz+a:face==='W'?oz-a:face==='N'?oz+d:oz-d
+  const ang={E,W,N,S}[face]
+  return {X,Z,ang,fy,
+   b:(a,d,y,wa,wd,h,c,lit=false)=>box(X(a,d),fy+y+h/2,Z(a,d),sw?wd:wa,h,sw?wa:wd,c,0,0,0,lit),
+   p:(a,d,y,r,h,c,lit=false)=>put('post',X(a,d),fy+y+h/2,Z(a,d),r,h,r,c,0,0,0,lit),                 // upright cylinder from y up
+   s:(kind,a,d,y,rx,ry,rz,c,lit=false,rot=[0,0,0])=>put(kind,X(a,d),fy+y,Z(a,d),sw?rz:rx,ry,sw?rx:rz,c,rot[0],rot[1],rot[2],lit),
+   bm:(a0,d0,y0,a1,d1,y1,r,c,lit=false)=>beam([X(a0,d0),fy+y0,Z(a0,d0)],[X(a1,d1),fy+y1,Z(a1,d1)],r,c,lit),
+   w:(a,d,y)=>[X(a,d),fy+y,Z(a,d)],
+   pl:(key,cw,ch,draw,a,d,y,w,h)=>plate(key,cw,ch,draw,X(a,d),fy+y,Z(a,d),w,h,ang),
+   fl:(key,cw,ch,draw,a,d,y,w,h,spin=0)=>flat(key,cw,ch,draw,X(a,d),fy+y,Z(a,d),w,h,spin),
+   tb:(pts,r,c,lit,smooth)=>tube(pts.map(([a,d,y])=>[X(a,d),fy+y,Z(a,d)]),r,c,lit,smooth),
+   cn:(a0,d0,y0,a1,d1,y1,r,mat)=>cone([X(a0,d0),fy+y0,Z(a0,d0)],[X(a1,d1),fy+y1,Z(a1,d1)],r,mat)}
+ }
+ const LIME='#b6f23a', PUR='#8a3fe6', DPUR='#34156b', NIGHT='#1d0d3d'
+ // Placements (plan metres; face = the way the viewer looks away from the wall, E/W/N/S)
+ const PEP={x:24.75,z:36.25,face:'S'}, ARCH={x:17.4,z:3.1,face:'N'}, DOODLE={x:-12,z:53.45,face:'S'}, GHOUL={x:-4.55,z:75.2,face:'W'}
+ const CLOUD={x:32.85,z:41.2,face:'S'}, ROCK={x:32.95,z:79.1,face:'S'}, ODD={x:-3.83,z:66.7,face:'E',y:2.0}
+
+ // =====================================================================================================================
+ //  #286-287 NIGHTCRAWLER CLUB: Mothgoo, a goo creature replaces the flashlight. Level 0, outside the Goo Sluice.
+ //  East exterior face of the sluice screen (x -28.15), facing east into the concourse, z 32.5..35.5. Back to back with the
+ //  Mutation Station wall display (interior side), so the goo area reads through the wall.
+ // =====================================================================================================================
+ lvl('toys30')
+ {
+  const d=disp(-28.0,34.0,'E',F0)
+  d.b(0,0,.25,3.0,.06,2.8,'#2a1258')                                                  // purple card backboard
+  d.b(0,.02,.2,3.04,.1,.06,DPUR);d.b(0,.02,3.0,3.04,.1,.06,DPUR)                       // top and bottom rails
+  d.b(0,.07,2.97,3.0,.03,.03,LIME,true)                                               // UV lime strip along the top
+  d.pl('nclogo',1024,512,ncLogo,0,.075,2.25,2.1,1.05)
+  // plinth and the creature
+  d.b(0,.1,0,1.1,.75,.62,'#2a1258');d.b(0,.1,.62,1.16,.8,.05,'#3e1c80')
+  d.b(0,.5,.12,1.04,.02,.05,LIME,true)
+  d.pl('ncplinth',512,110,(a,w,h)=>header(a,w,h,'MOTHGOO','#b6f23a','#1d0d3d','#8a3fe6','NIGHTCRAWLER CLUB GLOW CREATURE'),0,.505,.36,.96,.22)
+  const A=0,D=.46,Y=.67
+  d.s('round',A,D,Y+.01,.46,.045,.4,'#4b1f8a')                                         // goo pool
+  d.s('round',A+.3,D+.12,Y+.015,.12,.03,.1,'#4b1f8a');d.s('round',A-.32,D-.1,Y+.015,.1,.025,.09,'#4b1f8a')
+  d.s('round',A,D,Y+.27,.23,.29,.21,'#8a45e8')                                        // body
+  d.s('round',A,D+.1,Y+.22,.15,.2,.12,'#c49bff',true)                                       // pale belly
+  for(let i=0;i<9;i++){const an=i*tau/9;d.s('stone',A+.19*sin(an),D+.1*cos(an)+.03,Y+.44,.065,.05,.06,i%2?'#d8ff6a':'#b6f23a',true)}   // ruff
+  d.s('round',A,D,Y+.62,.17,.15,.15,'#8a45e8')                                        // head
+  for(const [dx,dy,r] of [[0,.03,.06],[-.1,-.02,.045],[.1,-.02,.045]]){                // three eyes
+   d.s('seed',A+dx,D+.13,Y+.64+dy,r,r*1.2,r*.6,'#e8ff5a',true)
+   d.b(A+dx,D+.19,Y+.64+dy-r,.012,.01,r*2,'#14101e')}
+  d.p(A,D+.1,Y+.5,.06,.012,'#14101e')
+  // wings: two goo membranes, each three overlapping lobes edged in lime, lightning on the face
+  for(const s of [-1,1]){
+   for(const [da,dy,w2,h2] of [[.28,.42,.26,.2],[.43,.62,.22,.22],[.34,.2,.2,.14]]){
+    d.s('round',A+s*da,D-.02,Y+dy,w2,h2,.035,LIME,true)
+    d.s('round',A+s*da,D,Y+dy,w2*.9,h2*.88,.03,'#7a3fd8',true)}
+   d.bm(A+s*.2,D+.04,Y+.5,A+s*.38,D+.04,Y+.62,.012,'#e8ff5a',true);d.bm(A+s*.38,D+.04,Y+.62,A+s*.3,D+.04,Y+.52,.012,'#e8ff5a',true);d.bm(A+s*.3,D+.04,Y+.52,A+s*.46,D+.04,Y+.7,.012,'#e8ff5a',true)
+   for(let k=0;k<3;k++)d.s('seed',A+s*(.5-k*.09),D-.02,Y+.1-k*.02,.018,.05,.018,LIME,true)       // drips from the wing edges
+  }
+  // feathered antennae, the left one ends in a glowing lure bulb
+  d.bm(A-.06,D+.02,Y+.74,A-.22,D+.04,Y+.9,.012,LIME);d.bm(A+.06,D+.02,Y+.74,A+.2,D+.04,Y+.88,.012,LIME)
+  for(let k=0;k<5;k++){const t=.2+k*.16;for(const s of [-1,1])d.s('stone',A-.06-.16*t+s*.035,D+.03,Y+.74+.16*t,.014,.04,.006,'#d8ff6a')}
+  d.s('seed',A-.23,D+.04,Y+.93,.045,.045,.045,'#e8ff5a',true)
+  d.s('seed',A-.23,D+.04,Y+.93,.075,.075,.075,'#b6f23a',true)
+  // five dripping tendril legs back into the pool
+  for(let i=0;i<5;i++){const an=-.9+i*.45;d.bm(A+.12*sin(an),D+.06*cos(an),Y+.12,A+.34*sin(an),D+.16*cos(an)+.02,Y+.03,.025,'#8a45e8');d.s('seed',A+.34*sin(an),D+.16*cos(an)+.02,Y+.03,.035,.03,.035,'#8a45e8')}
+  // clear UV dome over nothing: a rail on the plinth edge keeps hands off the goo
+  d.b(-.58,.75,.67,.02,.02,.28,'#c8ced6');d.b(.58,.75,.67,.02,.02,.28,'#c8ced6');d.b(0,.75,.95,1.18,.02,.02,'#c8ced6')
+
+  // product line left: Mothgoo pots on two wall shelves
+  for(const y of [.85,1.3]){d.b(-1.1,.2,y,.8,.3,.03,'#3e1c80');d.b(-1.1,.07,y-.1,.8,.02,.1,DPUR);d.b(-1.1,.35,y,.8,.02,.03,LIME,true)
+   for(let i=0;i<3;i++){const a=-1.35+i*.25;d.p(a,.22,y+.03,.075,.085,PUR);d.p(a,.22,y+.115,.08,.025,LIME);d.pl('ncface',256,256,ncFace,a,.3,y+.075,.11,.11)}}
+  d.pl('ncshelfl',640,100,(a,w,h)=>header(a,w,h,'GLOW GOO POTS','#b6f23a','#1d0d3d','#8a3fe6'),-1.1,.33,1.62,.8,.12)
+  // product line right: blister wing packs on a peg rail with a creature in each
+  d.b(1.1,.04,.95,.85,.03,.03,'#c8ced6');d.b(1.1,.04,1.45,.85,.03,.03,'#c8ced6')
+  for(const y of [.95,1.45])for(let i=0;i<3;i++){const a=.8+i*.3
+   d.pl('nccard',256,384,ncCard,a,.1,y+.03,.24,.36)
+   d.s('round',a,.13,y+.1,.045,.04,.03,'#8a45e8');d.s('seed',a,.16,y+.12,.012,.012,.008,'#e8ff5a',true);d.s('round',a-.06,.13,y+.12,.04,.03,.01,LIME);d.s('round',a+.06,.13,y+.12,.04,.03,.01,LIME)
+   d.b(a,.05,y+.33,.02,.03,.04,'#c8ced6')}
+  d.pl('ncshelfr',640,100,(a,w,h)=>header(a,w,h,'WING PACKS','#b6f23a','#1d0d3d','#8a3fe6'),1.1,.08,1.9,.8,.12)
+  // creepy floor trail: lime double-ring footprints wander from the concourse to the plinth
+  for(const [a,dd,sp] of [[.9,2.2,.5],[.55,1.95,-.3],[.5,1.7,.4],[.2,1.5,-.4],[.25,1.25,.3],[0,1.05,-.2]])
+   d.fl('ncprints',256,128,prints,a,dd,.012,.4,.22,sp+(d.ang===E?PI/2:0))
+ }
+
+ // =====================================================================================================================
+ //  #291-293 PEPPERMOON: a dangling backpack charm (#292 logo kept, #293 retired). Level 2 (Attic), by the backpacks.
+ //  A small charm tower: a mini navy daypack with the velvet moon charm clipped to its zip pull, more charms on arms above.
+ // =====================================================================================================================
+ lvl('toys32')
+ {
+  const d=disp(PEP.x,PEP.z,PEP.face,F2)
+  const VEL='#7a1a3a', CREAM='#f4ead2', BRASS='#c9a24a', NAVY='#16224f'
+  d.p(0,.3,0,.3,.05,VEL);d.p(0,.3,.05,.22,.03,'#5a1030')                                 // velvet base disc
+  d.p(0,.3,.08,.022,1.62,BRASS)                                                          // brass pole
+  d.b(0,.3,1.72,.82,.05,.46,NAVY);d.b(0,.3,1.72,.86,.03,.5,'#0c1233')                   // header board (faces the aisle)
+  d.pl('pmlogo',1024,512,pmLogo,0,.34,1.95,.8,.4)
+  // tiny daypack on a ledge, with the charm dangling from its zip pull
+  d.b(0,.3,.82,.56,.04,.36,'#d8c9a8')                                                    // ledge
+  d.b(0,.3,.86,.26,.14,.3,'#2c4aa0');d.b(0,.3,.86,.2,.03,.16,'#3a5cc0');d.b(0,.3,.97,.14,.03,.16,'#3a5cc0')
+  d.b(-.1,.3,.9,.025,.14,.2,'#0c1233');d.b(.1,.3,.9,.025,.14,.2,'#0c1233')              // straps
+  d.b(0,.3,1.12,.08,.03,.02,'#0c1233')
+  d.s('seed',0,.38,1.0,.012,.012,.012,BRASS)
+  // charm builder: velvet pouch, cream crescent light, brass clip and star medallion on a chain
+  const charm=(a,dd,y)=>{
+   d.s('seed',a,dd,y-.02,.012,.018,.012,BRASS)                                          // clip
+   d.bm(a,dd,y-.03,a,dd,y-.11,.004,BRASS)
+   d.s('round',a,dd,y-.2,.075,.085,.075,VEL);d.s('round',a,dd,y-.21,.06,.075,.06,'#a02a52')     // pouch
+   // crescent: a cream disc with the pouch colour biting a round bite out of it
+   d.s('seed',a,dd+.058,y-.2,.056,.056,.02,'#fff1c4',true);d.s('seed',a+.022,dd+.07,y-.195,.05,.05,.02,'#8a2040')
+   d.s('seed',a+.018,dd+.07,y-.2,.016,.016,.01,'#ffd68a',true)                          // warm glow in the hollow
+   d.bm(a,dd,y-.28,a,dd,y-.34,.004,BRASS)
+   d.pl('pmstar',128,128,starTag,a,dd+.012,y-.39,.1,.1)
+  }
+  for(const [a,y] of [[-.28,1.52],[.28,1.38],[0,1.22]]){d.bm(0,.3,y+.02,a,.3,y+.02,.012,BRASS);d.s('seed',a,.3,y+.02,.02,.02,.02,BRASS);charm(a,.3,y)}
+  d.s('seed',0,.3,1.725,.03,.03,.03,BRASS)
+  charm(-.12,.38,.82)
+  d.pl('pmplate',640,110,(a,w,h)=>header(a,w,h,'BACKPACK CHARMS','#f4ead2','#4a1f4a','#c0305a','MOON LIGHT AND STAR TAG'),0,.5,.28,.6,.1)
+ }
+
+ // =====================================================================================================================
+ //  #294-295 ARCHWAYS: the small roller robot cropped from the tiles scene, standalone on a plinth (#295 badge is reference only).
+ //  Level 2, Paper houses (A3S) beside the Archways tile peg (A3S/E).
+ // =====================================================================================================================
+ {
+  const d=disp(ARCH.x,ARCH.z,ARCH.face,F2)
+  d.b(0,.3,0,.9,.6,.56,'#6e707a');d.b(0,.3,.56,.96,.66,.05,'#4a4c56')                   // stone plinth
+  d.b(0,.3,.61,.9,.58,.02,'#7ab648')                                                      // moss top
+  d.pl('awword',768,160,awWord,0,.605,.28,.8,.17)
+  d.pl('awtag',384,128,awTag,.22,.605,.1,.3,.1)
+  // winding stone path across the top, leading toward the robot
+  for(let i=0;i<5;i++){const a=-.32+i*.14,dd=.12+i*.1+sin(i*1.3)*.05;d.b(a,dd+.05,.63,.15,.14,.012,'#d8d2c0')}
+  // the robot (about 3x toy scale): round orange pod, brass lens, three purple wheels, antenna
+  const A=.08,D=.4,Y=.66,k=1.5
+  d.s('round',A,D,Y+.16*k,.16*k,.13*k,.15*k,'#e8751a')
+  d.s('round',A,D,Y+.11*k,.165*k,.03*k,.155*k,'#ff9a2a',true)
+  d.s('seed',A,D+.14*k,Y+.17*k,.06*k,.06*k,.03*k,'#2a2418');d.s('seed',A,D+.165*k,Y+.17*k,.04*k,.04*k,.02*k,'#e6a83a',true);d.s('seed',A-.012*k,D+.18*k,Y+.18*k,.012*k,.012*k,.008*k,'#ffffff')
+  d.p(A+.1*k,D,Y+.28*k,.008*k,.1*k,'#2a2418');d.s('seed',A+.1*k,D,Y+.4*k,.022*k,.022*k,.022*k,'#e6a83a',true)
+  for(const s of [-1,1]){d.p(A+s*.14*k,D+.02*k,Y+.01,.05*k,.07*k,'#5a3a78');d.s('seed',A+s*.18*k,D+.02*k,Y+.045*k,.012*k,.012*k,.012*k,'#d8d2c0')}
+  d.p(A,D+.16*k,Y+.01,.04*k,.06*k,'#5a3a78')
+ }
+
+ // =====================================================================================================================
+ //  #298-300 DOODLEVOLT: the opening black case kept (colours, logo, torn-paper swatches). The drawing tools inside are refined:
+ //  crayon, marker and brush each get a lightning inlay and leave a glowing stroke in the air. #299 and #300 are retired.
+ //  Level 0, Print Shop (S2), beside the Doodlevolt peg run (S2/W).
+ // =====================================================================================================================
+ lvl('toys30')
+ {
+  const d=disp(DOODLE.x,DOODLE.z,DOODLE.face,F0-.16)
+  const BK='#121218', GOLD='#d4a21a'
+  d.b(0,.4,0,1.34,.8,.62,'#2c2c36');d.b(0,.4,.62,1.4,.86,.05,'#1b1b24')                 // counter plinth
+  d.b(0,.84,.2,1.4,.02,.04,'#ffcf1a',true)
+  // open case: tray flat on the counter, lid standing up behind with the logo inside
+  d.b(0,.4,.67,1.28,.6,.1,BK);d.b(0,.4,.77,1.2,.5,.02,'#22222c')
+  d.b(0,.12,.77,1.28,.04,.62,BK);d.pl('dvlogo',1024,420,dvLogo,0,.145,1.08,1.22,.5)
+  for(const a of [-.45,.45])d.b(a,.13,.77,.1,.05,.03,GOLD)                                  // hinges
+  for(const [a,c] of [[-.58,'#ec3f9a'],[.58,'#2e6af0']]){d.b(a,.16,1.32,.1,.05,.08,c)}         // torn paper corners
+  d.b(-.6,.7,.78,.07,.07,.01,'#25a2f4');d.b(.6,.7,.78,.07,.07,.01,'#2cbf4a')
+  // slots in the tray, one per tool
+  for(const y of [.2,.4,.6])d.b(-.22,y+.1,.78,.74,.14,.012,'#0a0a0e')
+  // crayon: paper wrap, cone tip, volt inlay
+  d.bm(-.55,.3,.82,-.12,.3,.82,.034,GOLD);d.bm(-.12,.3,.82,-.03,.3,.82,.034,'#c98f12');d.s('spire',-.0,.3,.82,.034,.09,.034,'#b07a10',false,[0,0,-PI/2])
+  d.bm(-.5,.3,.857,-.2,.3,.857,.01,'#ff8a1a',true)
+  // marker: gold barrel, black grip, orange chisel tip, cap clip
+  d.bm(-.55,.5,.82,-.12,.5,.82,.032,GOLD);d.bm(-.12,.5,.82,-.02,.5,.82,.032,'#14101e');d.b(.04,.5,.82,.08,.05,.04,'#ff8a1a');d.b(-.4,.5,.855,.2,.012,.012,'#ffcf1a',true)
+  d.bm(-.55,.5,.82,-.5,.5,.82,.037,'#9a6f10')
+  // brush: wooden handle with a hole, silver ferrule, white bristles
+  d.bm(-.55,.7,.82,-.2,.7,.82,.026,'#c68b4a');d.bm(-.2,.7,.82,-.1,.7,.82,.03,'#c8ced6');d.b(-.04,.7,.82,.1,.05,.05,'#f4f4f0');d.s('seed',-.5,.7,.82,.018,.018,.018,'#14101e')
+  // torn swatches on the right
+  for(const [i,k] of [[0,'crown'],[1,'check'],[2,'wash']])d.fl('dvsw'+k,256,128,(a,w,h)=>dvSwatch(a,w,h,k),.48,.2+i*.2+.1,.785,.34,.14,0)
+  // three strokes rise out of the tool tips, like a drawing taking off
+  d.tb([[-.02,.3,.85],[.05,.3,1.02],[-.1,.28,1.16],[.08,.25,1.3],[.0,.22,1.44]],.024,'#ffcf1a',true,true)
+  d.tb([[.02,.5,.85],[.08,.46,1.0],[.0,.4,1.08],[.1,.34,1.18],[.02,.3,1.28],[.12,.26,1.36]],.024,'#ff8a1a',true,false)
+  d.tb([[.1,.7,.85],[.2,.6,.98],[.34,.52,1.08],[.3,.4,1.22],[.18,.34,1.34]],.03,'#2e6af0',true,true)
+  d.pl('dvplate',640,110,(a,w,h)=>header(a,w,h,'THREE STROKE KIT','#ffcf1a','#121218','#ec3f9a','CRAYON  MARKER  BRUSH'),0,.655,.45,.9,.15)
+ }
+
+ // =====================================================================================================================
+ //  #304-305 GHOUL PATROL: keep the logo, the purple outline and the green ghost reveal. New: the eye in the PATROL O looks down as
+ //  a spotlight, the packaging is redrawn on black with a lime scanner strip and a new NIGHT SWEEP plate. #305 retired.
+ //  Level 0, Relay Works (G1), beside the Pocket Arcade console tower (G1/E).
+ // =====================================================================================================================
+ {
+  const d=disp(GHOUL.x,GHOUL.z,GHOUL.face,F0)
+  const BK='#0b0b10', PURP='#6a2bb8'
+  d.b(-.2,.3,0,.2,.3,.1,'#1a1224');d.b(.2,.3,0,.2,.3,.1,'#1a1224')                       // feet
+  d.b(0,.3,.1,1.3,.1,2.1,BK)                                                             // black card board
+  d.b(0,.36,.1,1.34,.02,.05,PURP);d.b(0,.36,2.15,1.34,.02,.05,PURP);d.b(-.645,.36,.1,.05,.02,2.1,PURP);d.b(.645,.36,.1,.05,.02,2.1,PURP)   // purple outline
+  d.b(0,.375,.1,1.34,.01,.015,'#8ef02a',true);d.b(0,.375,2.2,1.34,.01,.015,'#8ef02a',true)  // lime edge lines
+  d.b(0,.14,1.0,.3,.02,.55,'#14101e')                                                    // hang tab shadow
+  d.pl('gplogo',1024,640,gpLogo,0,.4,1.7,1.12,.7)
+  // clear tray with the purple track map and the revealed ghost
+  d.b(0,.34,.52,1.0,.12,.66,'#1a1030');d.b(0,.4,.52,.96,.02,.62,'#241446')
+  for(const [a0,y0,a1,y1] of [[-.4,.74,-.1,.62],[-.1,.62,.2,.8],[.2,.8,.42,.64],[.42,.64,.1,.56],[-.4,.74,-.38,.96]])d.bm(a0,.41,y0,a1,.41,y1,.012,'#6a2bb8')
+  for(const [a,y] of [[-.4,.74],[-.1,.62],[.2,.8],[.42,.64]])d.s('seed',a,.41,y,.02,.02,.02,'#b894ff',true)
+  d.s('seed',-.28,.41,.7,.014,.014,.014,'#8ef02a',true)
+  d.bm(-.4,.41,.74,-.1,.41,.62,.014,'#8ef02a',true)
+  d.pl('gpghost',256,256,gpGhost,-.26,.43,.8,.32,.32)
+  // the eye in the O: white ball with an orange lid ring, green iris looking down, beam to the tray
+  const EX=.168,EY=1.548
+  d.s('seed',EX,.46,EY,.095,.095,.06,'#f4f4f0')
+  d.p(EX,.44,EY-.12,.12,.02,'#ff7a1a')
+  d.s('seed',EX-.02,.51,EY-.04,.05,.05,.02,'#2fcf4a',true);d.s('seed',EX-.025,.525,EY-.05,.025,.025,.012,BK)
+  d.b(EX,.5,EY+.06,.2,.03,.02,'#ff7a1a')
+  d.cn(-.3,.43,.86,EX-.02,.5,EY-.05,.4,glow('#8ef02a',.2))
+  d.cn(-.3,.43,.86,EX-.02,.5,EY-.05,.24,glow('#d8ffa8',.14))
+  d.pl('gpns',640,130,nsPlate,0,.42,.5,.96,.2)
+ }
+
+ // =====================================================================================================================
+ //  #306 POP OPS CLOUD STACK: a WORKING SAMPLE beside the boxed stock. Crank down compresses the red bellows stack; pressing the
+ //  star releases it upward in a burst of particles. Blockout: one frame mid-release, the stack half extended, particles frozen.
+ //  Level 2, High Orchard (A4), by the A4/E pack stand where the boxed Cloud Stack sits.
+ // =====================================================================================================================
+ lvl('toys32')
+ {
+  const d=disp(CLOUD.x,CLOUD.z,CLOUD.face,F2)
+  const CH='#43434d', RED='#e02a2a', DRED='#a31717'
+  d.b(0,.4,0,.9,.7,.78,'#16224a');d.b(0,.4,.78,.96,.76,.04,'#8f98ab');d.b(0,.04,.04,.9,.04,.7,'#e03030')    // sample table
+  d.pl('poplate',768,200,poPlacard,0,.775,.38,.84,.22)
+  // base: octagonal steel plinth, star button on the face, crank on the side
+  d.p(0,.4,.82,.3,.1,CH);d.p(0,.4,.92,.26,.05,'#2a2a30')
+  for(let i=0;i<8;i++){const an=i*tau/8+PI/8;d.s('box',.285*sin(an),.4+.285*cos(an),.86,.12,.1,.08,'#5a5a66',false,[0,-an,0])}
+  d.p(0,.67,.94,.085,.045,'#a31717');d.p(0,.67,.975,.07,.025,RED)
+  d.fl('postar',128,128,poStarTop,0,.67,1.002,.14,.14)
+  d.p(.28,.4,.94,.03,.1,'#2a2a30')
+  d.bm(.3,.4,1.0,.43,.4,.9,.014,'#c8ced6');d.s('seed',.44,.4,.9,.035,.035,.035,'#e03030')            // crank arm and knob, mid turn
+  // the stack: nine red rings, half extended
+  for(let i=0;i<9;i++){const y=.99+i*.052;d.p(0,.4,y,.17,.035,i%2?DRED:RED)}
+  d.p(0,.4,1.46,.19,.05,'#2a2a30')
+  // three glowing rings travelling up the column
+  for(const y of [1.18,1.36,1.58]){d.s('band',0,.4,y,.27,.27,.27,'#ffb02a',true,[PI/2,0,0])}
+  // frozen burst: dark rock puffs and ember sparks flung up and out, no mushroom cap
+  const rock=['#34343c','#46464f','#2a2a30']
+  for(let i=0;i<16;i++){const an=i*2.399,r=.1+.5*((i*37)%10)/10,h=1.62+.62*((i*53)%10)/10+.35*(1-r/.6)
+   d.s('stone',r*sin(an),.4+r*cos(an),h,.05+.04*((i*7)%4)/4,.045+.03*((i*5)%4)/4,.05,rock[i%3],false,[i,i*.7,0])}
+  for(let i=0;i<14;i++){const an=i*2.1+.4,r=.15+.6*((i*29)%10)/10,h=1.55+.8*((i*41)%10)/10
+   d.s('seed',r*sin(an),.4+r*cos(an),h,.02,.02,.02,i%3?'#ff9a2a':'#ffd23a',true)}
+  for(let i=0;i<6;i++){const an=i*PI/3;d.bm(.12*sin(an),.4+.12*cos(an),1.5,.5*sin(an),.4+.5*cos(an),1.82,.006,'#ffb02a',true)}  // speed streaks
+  d.bm(0,.4,1.5,0,.4,2.05,.008,'#ffb02a',true)
+ }
+
+ // =====================================================================================================================
+ //  #307 POP OPS ROCK DROP: place near Radbug in Crawler Canyon (R2). Navy box art and logo kept, the orange track and the cracked
+ //  rock ball with the lime star kept. The black foam mushroom cloud is replaced: the ball drops down the track into the lime
+ //  star port and bursts up as a splash of alien crystals. Level 0.
+ //  (The A4 Pop Ops table made by art-vehicles.mjs still carries the old Rock Drop half; polish2 should remove that half.)
+ // =====================================================================================================================
+ lvl('toys30')
+ {
+  const d0=disp(ROCK.x,ROCK.z,ROCK.face,F0), K=.88                                       // squeezed across the width: the R2/I island is 0.02 m west of the full-width box
+  const d={ang:d0.ang,
+   b:(a,dd,y,wa,wd,h,c,l)=>d0.b(a*K,dd,y,wa*K,wd,h,c,l), p:(a,dd,y,r,h,c,l)=>d0.p(a*K,dd,y,r,h,c,l),
+   s:(kind,a,dd,y,rx,ry,rz,c,l,rot)=>d0.s(kind,a*K,dd,y,rx*K,ry,rz,c,l,rot), bm:(a0,d_0,y0,a1,d1,y1,r,c,l)=>d0.bm(a0*K,d_0,y0,a1*K,d1,y1,r,c,l),
+   pl:(key,cw,ch,draw,a,dd,y,w,h)=>d0.pl(key,cw,ch,draw,a*K,dd,y,w*K,h), fl:(key,cw,ch,draw,a,dd,y,w,h,sp)=>d0.fl(key,cw,ch,draw,a*K,dd,y,w*K,h,sp),
+   tb:(pts,r,c,l,sm)=>d0.tb(pts.map(([a,dd,y])=>[a*K,dd,y]),r,c,l,sm)}
+  const NAVY='#16224a', ORANGE='#ff7a1a'
+  d.b(0,.5,0,1.9,.9,.5,'#5b4a40');d.b(0,.5,.5,1.96,.96,.05,'#3a2e28')                     // canyon-rock plinth
+  d.b(0,.5,.55,1.8,.8,.02,'#7a6a5e')
+  d.b(0,.08,.55,1.9,.04,1.85,NAVY);d.b(0,.07,.55,1.96,.02,.04,'#8f98ab')                 // navy backboard (the box lid)
+  d.pl('porock',1024,400,(a,w,h)=>poLogo(a,w,h,'ROCK DROP','#9be02a'),-.4,.1,2.2,1.1,.43)
+  // clear window ring (lime hoop from the box art)
+  d.tb(Array.from({length:21},(_,i)=>{const t=PI*.15+i*PI*1.1/20;return [-.1+.56*cos(t),.13,1.5+.52*sin(t)]}),.016,'#a8dd2a',false,true)
+  // descending orange track: two rails with ties, high on the left and sloping to the star port on the right
+  const T0=[-.82,2.0],T1=[.2,.78]
+  for(const dd of [.11,.2]){d.bm(T0[0],dd,T0[1],T1[0],dd,T1[1],.018,ORANGE,true)}
+  for(let i=0;i<8;i++){const t=i/7,a=T0[0]+(T1[0]-T0[0])*t,y=T0[1]+(T1[1]-T0[1])*t;d.b(a,.155,y-.02,.025,.12,.015,'#ff9a4a')}
+  for(const [a,y0,h] of [[-.7,1.1,.75],[-.42,.9,.9],[-.14,.62,.9]]){d.bm(a,.11,y0+h-.05,a,.11,.62,.014,'#ff9a4a');d.bm(a+.1,.11,y0+h-.12,a,.11,.62,.014,'#ff9a4a')}   // trestle
+  // the rock ball with its lime star, mid roll
+  const BA=-.28,BY=1.51
+  d.s('stone',BA,.2,BY+.1,.13,.13,.13,'#4a4a52',false,[.3,.5,.2]);d.s('round',BA,.2,BY+.1,.125,.125,.125,'#5a5a64')
+  d.fl('postarball',128,128,poStarBall,BA,.33,BY+.1,.12,.12,0)
+  d.pl('postarball',128,128,poStarBall,BA,.335,BY+.1,.14,.14)
+  for(let i=0;i<4;i++)d.s('seed',BA-.2-i*.07,.2,BY+.17+i*.025,.016-i*.003,.016-i*.003,.016-i*.003,'#ffb02a',true)   // motion beads
+  // lime launcher block with the star port, a chrome crank lever, a stub of red spring
+  d.b(.58,.2,.76,.8,.4,.14,'#a8dd2a');d.b(.58,.2,.9,.7,.34,.06,'#8bc01c')
+  d.b(.58,.2,.74,.84,.44,.03,'#6a9a14')
+  d.p(.42,.2,.96,.14,.04,'#2a3a10');d.p(.42,.2,.98,.1,.02,'#0b0b10')                       // star port well
+  d.bm(.72,.34,1.0,.9,.34,1.1,.016,'#c8ced6');d.s('seed',.91,.34,1.1,.03,.03,.03,'#c8ced6')
+  for(let i=0;i<4;i++)d.p(.84,.2,.96+i*.03,.065,.02,'#e03030')
+  // crystal splash bursting up from the port: tall central shard, a crown of tilted shards, flung droplets
+  const CR=['#3fe0ff','#ff5fa8','#b6f23a','#ffb02a','#a070ff','#3fe0ff']
+  d.s('spire',.42,.2,1.14,.07,.26,.07,'#8fefff',false,[0,0,0]);d.s('spire',.42,.2,1.16,.04,.2,.04,'#e8ffff',true)
+  for(let i=0;i<10;i++){const an=i*tau/10
+   d.s('spire',.42+.05*sin(an),.2+.05*cos(an),1.06,.035,.15+.04*(i%3),.035,CR[i%6],true);   // base cluster
+   d.bm(.42+.06*sin(an),.2+.06*cos(an),1.0,.42+.3*sin(an),.2+.3*cos(an),1.3+.1*(i%3),.012,CR[i%6],true)
+   d.s('spire',.42+.3*sin(an),.2+.3*cos(an),1.34+.1*(i%3),.032,.1,.032,CR[i%6],true)}
+  for(let i=0;i<14;i++){const an=i*2.4,r=.1+.5*((i*31)%10)/10,h=1.2+.7*((i*17)%10)/10;d.s('seed',.42+r*sin(an),.2+r*cos(an),h,.018,.018,.018,CR[i%6],true)}
+ }
+
+ // =====================================================================================================================
+ //  #315 ODDBEAN LEARNING GOODS: the letter-slider panel, beside the building toys identified by a boxed C. "Clickworks" is not in
+ //  the schedule; the match is Clickle (Clickle Grabber, the C-shaped pack on the Bolt Crew workshop table 6, z 66.70). Kept as a panel
+ //  (#316 logo retired). Level 0, Understone (S5), east face of the west screen (x -3.9), hung above the Clickle table back panel.
+ // =====================================================================================================================
+ {
+  const d=disp(ODD.x,ODD.z,ODD.face,F0)
+  d.b(0,.02,ODD.y,1.28,.04,.74,'#efe6d0');d.b(0,.0,ODD.y-.02,1.34,.02,.78,'#d8cdb0')
+  d.pl('obpanel',1024,576,obPanel,0,.045,ODD.y+.37,1.2,.675)
+  // tactile sliders standing proud of the tray: a bead on each letter slot
+  for(const [a,y,c] of [[-.45,.45,'#f5c21a'],[-.27,.52,'#f26a1f'],[-.09,.43,'#d83a62'],[.1,.5,'#2a5ad6'],[.28,.44,'#d83a62'],[.46,.52,'#f26a1f']]){
+   d.s('seed',a,.07,ODD.y+y,.028,.028,.02,c);d.s('seed',a-.002,.08,ODD.y+y+.005,.01,.01,.006,'#ffffff')}
+  d.s('seed',-.52,.075,ODD.y+.38,.045,.045,.03,'#f26a1f')                                  // the spinner bead in the first O
+  d.pl('obplate',640,100,(a,w,h)=>header(a,w,h,'LETTER SLIDERS','#7a2f84','#efe6d0','#1a9c8c','ODDBEAN LEARNING GOODS'),0,.05,ODD.y-.14,.7,.11)
+ }
 }
