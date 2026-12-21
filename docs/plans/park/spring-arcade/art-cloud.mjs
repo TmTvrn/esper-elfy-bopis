@@ -12,6 +12,7 @@
 // edge, nest rims along the stock runs and warm low lamps for night.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+import bmLetters from './logos/babymuscles-lettering.jpg?inline'   // N52, 7:4 cream field with navy BABY / MUSCLES
 
 const FY=12.08
 const PI=Math.PI
@@ -225,8 +226,8 @@ function babyMuscles(cx,cy,cz,s){
  loop(arc,.05*s,BG)
  B('box',-.3,-.22,.18,.03,.03,.14,'#fff8e8',false);B('box',.28,-.22,.18,.03,.03,.14,'#fff8e8',false)
  // Title. The sign plane faces +z (south) at angle 0, so turn it to face east.
- ctx.sign('Baby',...X(.2,.5,.03),.54*s,.16*s,CARD,PI/2,NAVY)
- ctx.sign('Muscles',...X(.2,.35,.03),.54*s,.16*s,CARD,PI/2,NAVY)
+ {const t=new T.TextureLoader().load(bmLetters,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  const o=new T.Mesh(new T.PlaneGeometry(.54*s,.54*s*4/7),new T.MeshBasicMaterial({map:t}));o.position.copy(V(...X(.2,.425,.03)));o.rotation.y=PI/2;add('cloud2',o)}
 }
 function babyPanel(){
  const xb=-39.92, zc=22.6
