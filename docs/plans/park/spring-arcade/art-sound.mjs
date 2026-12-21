@@ -538,7 +538,7 @@ export default function build(){
  //   red bead, crown knob, red-bolt cuff with a stability hook) on chrome cradles, a chrome charging case with an open bloom lid and lime slots,
  //   and the STATIC / Bloom logo plate on a mast (both sides). Drum centre (-11.0, 73.6), radius 0.85, top y 6.62. 2.3 m from the island L2/I,
  //   2.35 m from the Echo Pulse plinth, 1.5 m from the Chargepoint plinth.
- // CHARGEPOINT POWER DUO (Products #351, keep the pack, both faces; #352 retired): a 1.0 x 1.3 m blister card with the front face (key-ring glow, latch)
+ // GLOWCLIP POWER DUO (Products #351 Chargepoint, renamed because Chargepoint is a real company, keep the pack, both faces; #352 retired): a 1.0 x 1.3 m blister card with the front face (key-ring glow, latch)
  //   and the back face (clip rails, gold pins, latch) of the battery pack side by side, on a pale plinth at the east wall beside the Effects Dial.
  //   Plinth centre (-8.2, 71.7), x -8.6..-7.8, z 71.1..72.3, faces west. 0.83 m north of the Effects Dial plinth, 0.8 m from the east wall.
  // Details: coordination/art-room/applied/electro.md.
@@ -646,8 +646,8 @@ export default function build(){
    a.fillStyle='#2fe02a';a.beginPath();a.moveTo(0,ch*.62);a.lineTo(0,ch*.8);a.lineTo(cw,ch*.4);a.lineTo(cw,ch*.22);a.closePath();a.fill()
    a.fillStyle='#0a1c17';a.beginPath();a.roundRect(cw*.4,ch*.02,cw*.2,ch*.028,6);a.fill()
    a.font=`900 italic ${Math.round(ch*.075)}px sans-serif`;a.textBaseline='middle';a.textAlign='left'
-   a.fillStyle='#ffffff';a.fillText('Charge',cw*.12,ch*.12,cw*.5)
-   a.fillStyle=GREEN;a.fillText('Point',cw*.12+a.measureText('Charge').width,ch*.12,cw*.4)
+   a.fillStyle='#ffffff';a.fillText('Glow',cw*.12,ch*.12,cw*.5)   // renamed from a real company's name; placeholder
+   a.fillStyle=GREEN;a.fillText('Clip',cw*.12+a.measureText('Glow').width,ch*.12,cw*.4)
    a.font=`900 ${Math.round(ch*.062)}px sans-serif`;a.textAlign='center';a.fillStyle='#ffffff';a.fillText('POWER DUO',cw/2,ch*.935,cw*.8)
    a.fillStyle='#1f7a1c'
    for(let i=0;i<16;i++)a.fillRect(cw*(.08+i*.056),ch*.975,3,ch*.02)
