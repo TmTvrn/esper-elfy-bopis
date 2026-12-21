@@ -25,3 +25,7 @@ Open the [offline walkthrough](../../../../docs/plans/park/spring-arcade/Sixth-B
 Each edit starts with a [rendered view](inputs.jpg) and four project images. [Prompts and reference paths](prompts.txt) record the inputs. These images are proposals. Keep actual product marks, shelf counts, clearance and sight lines authoritative in implementation. In particular check spelling on Pantry Row, pad count in the Listening Room, and vehicle scale in Crawler Canyon. The checkout capture predates the latest departure signs.
 
 ![Nine GPT Image concepts](concepts.jpg)
+
+## Checks
+
+The WebGL smoke test loaded 99 view entries and 1,106 merchandise placements across 75 runs. It checked finite geometry and instance transforms. The free camera does not certify aisle accessibility or pedestrian clearance.
