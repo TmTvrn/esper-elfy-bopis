@@ -38,6 +38,35 @@ export function stockControl(){
    }
    out=old
  }
+ function glowDisc(f,r,col,k=.42,n=12,d=0){
+   const old=out;out=veil
+   for(let i=0;i<n;i++){
+     vertex(f(0,0,d),col,k)
+     for(const j of [i,i+1])vertex(f(r*cos(j*tau/n),r*sin(j*tau/n),d),col,0)
+   }
+   out=old
+ }
+ function shadowBand(x,X,y,z,Z,col=ink,k=.46,edge=0){
+   const old=out;out=veil
+   const m=(z+Z)/2
+   if(edge){
+     // Gradient from full alpha at z to 0 at Z
+     vertex([x,y,z],col,k);vertex([X,y,z],col,k);vertex([X,y,Z],col,0)
+     vertex([X,y,Z],col,0);vertex([x,y,Z],col,0);vertex([x,y,z],col,k)
+   }else{
+     for(const [a,b,A,B] of [[z,m,0,k],[m,Z,k,0]]){
+       vertex([x,y,a],col,A);vertex([X,y,a],col,A);vertex([X,y,b],col,B)
+       vertex([X,y,b],col,B);vertex([x,y,b],col,B);vertex([x,y,a],col,A)
+     }
+   }
+   out=old
+ }
+ function footShadow(x,y,z,rx,rz,col=ink){
+   for(let i=0;i<10;i++){
+     const a=i*tau/10,b=(i+1)*tau/10
+     tri([x,y,z],[x+rx*cos(a),y,z+rz*sin(a)],[x+rx*cos(b),y,z+rz*sin(b)],col,'#39345a','#39345a')
+   }
+ }
  // Turn a profile in an arbitrary local frame. The bright planes break up
  // into alternating copper and amber on the corrugated edges of the readers.
  function lathe(f,profile,n=10){
@@ -93,99 +122,171 @@ export function stockControl(){
    patch(f,x,y,w,h,d,cream)
    for(let i=0;i<12;i++)patch(f,x+w*(i-5.5)/14,y,w*(i%3?.033:.069),h*.7,d+.003,ink)
  }
+
  // Rubber tiles carry the route paint above the .08 m raised OPS floor.
+ // Keep the 1.8 m cart lane (z 41.1..42.9, x -58..-44.2) completely clear.
  const floor=.085, tile=(x,X,y,z,Z,c,C=c)=>quad([x,y,z],[X,y,z],[X,y,Z],[x,y,Z],c,C,C,c)
  for(let i=0;i<10;i++)for(let j=0;j<5;j++){
    const x=-57+1.28*i,z=37.6+1.16*j
-   tile(x,x+1.278,floor,z,z+1.158,['#615c83','#656387','#645e85'][(3*j+i+j*j)%3],j===3?'#82779b':'#716a8a')
+   const cool=i>6?'#504b72':i>4?'#58537a':['#615c83','#656387','#645e85'][(3*j+i+j*j)%3]
+   const hi=j===3?(i>6?'#6b6288':'#82779b'):(i>6?'#5b557c':'#716a8a')
+   tile(x,x+1.278,floor,z,z+1.158,cool,hi)
  }
+ // Flush metal threshold sill with recessed fasteners
  tile(-57.01,-56.91,.089,37.8,43.42,steel,chrome)
+ tile(-56.91,-56.89,.088,37.8,43.42,navy)
  for(let i=0;i<18;i++)tile(-56.99,-56.966,.091,37.87+i*.31,37.9+i*.31,navy)
- for(const z of [41.1,42.9])for(let x=-56.89;x<-45.4;x+=.82)tile(x,x+.47,.091,z-.045,z+.045,gold,lemon)
- for(const x of [-56.1,-54.4,-52.7,-49.6,-46.65])for(const s of S)
-   quad([x,.092,42],[x-.26,.092,42+s*.37],[x-.44,.092,42+s*.37],[x-.18,.092,42],lemon,lemon,gold,gold)
- for(const z of [41.55,42.41])for(let i=0;i<8;i++){
-   const p=(j,b)=>[-56.75+j*.34,.087,z+.24*cos(j*.35)+b]
-   quad(p(i,0),p(i+1,0),p(i+1,.014),p(i,.014),'#615779')
+ // Bold dashed butter-yellow lane edges (z 41.1 & 42.9) and east-pointing chevrons
+ for(const z of [41.1,42.9])for(let x=-56.89;x<-44.9;x+=.82){
+   tile(x-.01,x+.48,.09,z-.054,z+.054,'#3e365b')
+   tile(x,x+.47,.092,z-.046,z+.046,gold,lemon)
  }
- pool(-51.7,.09,38.49,3.9,1.1);pool(-54.2,.09,38.34,.85,1.25)
- // Twin reader heads swivel toward the approach. Keep the noses canted
- // into the same envelope as the rubber stops, especially at the north post.
+ for(const x of [-56.1,-54.45,-52.8,-50.9,-48.9,-46.9]){
+   for(const s of S){
+     quad([x+.03,.091,42],[x-.27,.091,42+s*.41],[x-.48,.091,42+s*.41],[x-.18,.091,42],'#393154')
+     quad([x,.093,42],[x-.28,.093,42+s*.39],[x-.46,.093,42+s*.39],[x-.18,.093,42],lemon,lemon,gold,gold)
+   }
+ }
+ // Subtle wheel-rub tracks along the clear 1.8 m lane
+ for(const z of [41.55,42.41])for(let i=0;i<16;i++){
+   const p=(j,b)=>[-56.75+j*.74,.087,z+.16*cos(j*.45)+b]
+   quad(p(i,0),p(i+1,0),p(i+1,.022),p(i,.022),'#534b6d')
+ }
+ // Baked architectural contact shadows & deep-background lighting rhythm on the floor
+ shadowBand(-56.95,-46.0,.09,43.52,42.94,ink,.62,1)
+ shadowBand(-56.7,-44.4,.09,38.28,39.28,ink,.55,1)
+ pool(-51.7,.091,38.49,3.9,1.05,ink,.72);pool(-54.2,.091,38.34,.85,1.25,ink,.75)
+ pool(-46.65,.091,38.55,2.2,.95,ink,.68)
+ // Receding alternating truss shadow bands & warm overhead pendant light pools down the lane
+ for(const x of [-53.1,-49.3,-45.8])shadowBand(x-.65,x+.65,.089,39.4,43.2,ink,.26)
+ for(const x of [-54.8,-51.1,-47.35,-44.65])pool(x,.09,42.0,1.15,.95,lemon,x>-48?.18:.14)
+
+ // Hero tangerine/steel SCAN IN portal arch (gx = -55.2).
+ // North post boot stays strictly north of z = 42.9; south post stays south of z = 41.1.
  const gx=-55.2
  for(const s of S){
    const z=s===1?40.155:43.105, mid=z+.027
-   pool(gx,.093,z,.75,.62);pool(gx-.31,.094,z,.74,.39,wave,.35)
+   pool(gx,.093,z,.82,.64,ink,.82);pool(gx-.34,.094,z,.78,.42,wave,.38)
+   // Heavy rubber base pad + flared marigold crash boot (strictly clear of z 41.1..42.9)
    const boot=(u,v,t)=>[gx+u,v,mid+t*(s===1?1:.61)]
-   lathe(boot,[[.088,.36,ink],[.164,.36,navy],[.173,.36,copper],[.33,.311,gold],[.4,.264,lemon],[.4,0,orange]],8)
+   lathe(boot,[[.086,.372,black],[.118,.370,ink],[.168,.362,navy],[.179,.360,copper],
+     [.338,.312,gold],[.406,.264,lemon],[.422,.23,orange],[.422,0,copper]],8)
+   for(const a of [0,1,2,3])gem(boot(.34*cos(a*tau/4+.4),.13,.34*sin(a*tau/4+.4)),.02,.024,.02,ink,steel,chrome,4)
+   // Corrugated dark rubber ribs & inner petrol channel
    for(let i=0;i<16;i++){
      const y=.48+i*.174
      box(gx,y,z+s*.135,.335,.131,.074,i%2?'#413855':'#443950')
      box(gx,y+.054,z+s*.169,.344,.012,.014,steel)
    }
    box(gx,1.81,z-s*.152,.31,2.84,.045,petrol)
+   // Inner-aisle diagonal hazard plate on boot
+   const inner=frame(gx,0,mid,s===1?0:Math.PI)
+   patch(inner,0,.25,.26,.105,s===1?.342:.215,orange,lemon)
+   for(let i=-1;i<=1;i++){
+     const u=i*.078, dep=s===1?.345:.218
+     quad(inner(u-.04,.2,dep),inner(u,.2,dep),inner(u+.04,.3,dep),inner(u,.3,dep),ink,ink,navy,navy)
+   }
    for(const dir of S){
      const f=frame(gx,0,z,dir*Math.PI/2)
      patch(f,0,1.84,.295,2.87,.164,navy,petrol)
      patch(f,-s*dir*.13,1.85,.018,2.84,.166,steel)
-     for(const y of [.62,2.89])patch(f,0,y,.18,.022,.169,chrome)
-     casework(f,0,3.36,.14,.46,.34,.063,.082,copper,orange,lemon)
-     casework(f,0,3.574,.197,.524,.447,.083,.05,navy,s===1?petrol:orange,gold)
-     if(s===1)stamp(f,0,3.58,.249,.211)
+     for(const y of [.62,2.89])patch(f,0,y,.18,.024,.169,chrome)
+     // Upper beveled apricot shoulder & riveted corner knuckle
+     casework(f,0,3.36,.14,.48,.36,.066,.086,copper,orange,lemon)
+     casework(f,0,3.58,.197,.545,.465,.088,.055,navy,s===1?petrol:orange,gold)
+     // Corner amber clearance lamp
+     gem(f(-s*dir*.21,3.74,.255),.024,.024,.018,copper,orange,lemon,5)
+     if(s===1)stamp(f,0,3.585,.255,.22)
      else{
-       for(let i=-1;i<=1;i++)patch(f,.064*i,3.59,.036,.162,.249,ink,plum)
-       barcode(f,-.11,3.424,.249,.126,.059)
+       for(let i=-1;i<=1;i++)patch(f,.064*i,3.595,.036,.168,.255,ink,plum)
+       barcode(f,-.11,3.428,.255,.126,.059)
      }
+     // Jointed tangerine/copper fairing cuffs with service latches
      for(const y of [1.19,2.12]){
-       casework(f,0,y,.153,.39,.305,.072,.073,copper,orange,lemon)
-       for(const u of [-.116,.116])gem(f(u,y,.227),.013,.021,.021,navy,chrome)
+       casework(f,0,y,.153,.405,.315,.075,.078,copper,orange,lemon)
+       for(const u of [-.118,.118])gem(f(u,y,.234),.014,.022,.022,navy,chrome)
      }
+     // Large gimballed circular lime-opal laser iris scanner
      const pivot=frame(gx+dir*.24,1.653,z+(s===1?.02:.17),dir*(s===1?2.39:.67))
      const axial=(u,h,v)=>pivot(u,v,h)
-     lathe(axial,[[-.105,.285,ink],[.001,.35,petrol],[.053,.346,steel],[.075,.304,ink],
-       [.111,.291,copper],[.158,.286,lemon],[.177,.252,orange],[.17,.23,copper],[.197,.21,lemon],
-       [.199,.191,ink],[.193,.179,'#61d75d'],[.214,.158,'#d9ff3a'],[.216,.137,'#58c641'],
-       [.229,.108,'#ddff68'],[.264,.067,'#ffffbb'],[.272,0,white]],14)
+     lathe(axial,[[-.105,.29,ink],[.001,.362,petrol],[.053,.355,steel],[.075,.31,ink],
+       [.111,.296,copper],[.158,.29,lemon],[.177,.255,orange],[.17,.232,copper],[.197,.214,lemon],
+       [.199,.194,ink],[.193,.182,'#61d75d'],[.214,.16,'#d9ff3a'],[.216,.138,'#58c641'],
+       [.229,.11,'#ddff68'],[.264,.068,'#ffffbb'],[.275,0,white]],14)
+     // Radial neon-lime lens glow halo in veil
+     glowDisc(pivot,.46,'#8aff4a',.34,12,.21)
+     glowDisc(pivot,.28,'#dcff82',.42,10,.25)
      for(let j=0;j<8;j++){
        const a=tau*j/8
-       gem(pivot(.32*cos(a),.32*sin(a),.056),.015,.015,.015,ink,chrome,white,4)
+       gem(pivot(.328*cos(a),.328*sin(a),.058),.016,.016,.016,ink,chrome,white,4)
      }
      for(const h of [-1,1]){
-       tri(pivot(-.128,h*.295,.062),pivot(.128,h*.295,.062),pivot(0,h*.48,.062),wave,ice,white)
-       patch(f,dir*s*.117,1.65+h*.697,.032,.37,.176,wave,ice)
+       tri(pivot(-.132,h*.3,.064),pivot(.132,h*.3,.064),pivot(0,h*.49,.064),wave,ice,white)
+       patch(f,dir*s*.117,1.65+h*.697,.034,.38,.178,wave,ice)
      }
-     if(s===1){
-       const tick=frame(gx+dir*.232,1.65,z-.14,dir*.95)
-       casework(tick,0,0,0,.236,.265,.04,.13,ink,'#08513c',petrol)
-       line([tick(-.078,.002,.139),tick(-.024,-.062,.139),tick(.08,.07,.139)],.022,'#9dff42',white)
+     // Glowing emerald-green checkmark reader on the NORTH (left) post, clear of z 42.9
+     if(s===-1){
+       const tick=frame(gx+dir*.245,1.65,z+.15,dir*.92)
+       casework(tick,0,0,0,.255,.28,.044,.135,ink,'#0a6d48','#26c97a')
+       patch(tick,0,0,.19,.215,.137,'#0d8c52','#2ee87c')
+       line([tick(-.074,.005,.143),tick(-.022,-.06,.143),tick(.08,.072,.143)],.024,'#c4ff58',white)
+       glowDisc(tick,.24,'#4dff88',.28,10,.146)
+     }else{
+       // Compact telemetry status strip on south post outer flank
+       const tel=frame(gx+dir*.235,1.65,z-.16,dir*2.25)
+       casework(tel,0,0,0,.18,.22,.032,.1,ink,navy,petrol)
+       patch(tel,0,.04,.11,.035,.103,wave,ice)
+       patch(tel,0,-.03,.11,.028,.103,gold,lemon)
      }
-     // Diagonal rubber inserts over a flat, amber scuff plate.
-     patch(f,0,.25,.32,.105,.348,orange,lemon)
+     // Bold diagonal hazard stripes over amber scuff plate on approach faces
+     patch(f,0,.255,.335,.115,.35,orange,lemon)
      for(let i=-1;i<=1;i++){
-       const u=i*.092
-       quad(f(u-.05,.2,.351),f(u,.2,.351),f(u+.05,.3,.351),f(u,.3,.351),ink,ink,navy,navy)
+       const u=i*.096
+       quad(f(u-.052,.2,.353),f(u,.2,.353),f(u+.052,.31,.353),f(u,.31,.353),ink,ink,navy,navy)
      }
    }
  }
+ // Beveled tangerine & gold header frame centered cleanly on the SCAN IN plaque (z 41.645)
  for(const s of S){
-   for(const y of [3.333,3.747])box(gx+s*.211,y,41.55,.016,.055,2.31,orange)
-   for(const z of [40.425,42.675])box(gx+s*.211,3.54,z,.015,.39,.05,gold)
+   for(const y of [3.33,3.752])box(gx+s*.211,y,41.645,.022,.058,2.34,orange)
+   for(const z of [40.475,42.815])box(gx+s*.211,3.54,z,.022,.42,.058,gold)
  }
- box(gx,3.261,41.55,.26,.027,2.43,ink)
+ // Chamfered top crown cap & overhead yellow warning beacon
+ box(gx,3.808,41.645,.42,.056,2.85,petrol)
+ box(gx,3.842,41.645,.34,.024,2.45,copper)
+ {
+   const bf=frame(gx,3.854,41.645,W)
+   lathe(bf,[[0,.12,navy],[.032,.115,steel],[.042,.092,copper],[.052,.088,orange],
+     [.115,.084,gold],[.152,.062,lemon],[.172,0,white]],10)
+   glowDisc(frame(gx-.11,3.95,41.645,W),.34,lemon,.38,10,0)
+   for(const dz of [-.75,.75])box(gx,3.868,41.645+dz,.11,.028,.14,lemon,0,0,0,true)
+ }
+ // Under-header glowing cyan reader teeth
+ box(gx,3.261,41.645,.27,.028,2.46,ink)
  for(let i=0;i<10;i++){
-   const z=40.46+i*.241
-   box(gx,3.238,z,.192,.032,.196,wave)
-   box(gx,3.22,z,.155,.009,.17,ice,0,0,0,true)
+   const z=40.55+i*.243
+   box(gx,3.238,z,.195,.034,.198,wave)
+   box(gx,3.218,z,.158,.011,.172,ice,0,0,0,true)
  }
- // Cyan light veil. The thin fan only crosses the parcel end of the opening.
+ // Layered translucent cyan scan-curtain veil fanning onto the incoming carton
  out=veil
- for(const d of [-.033,.032]){
-   for(const [p,a] of [[[gx+d,3.213,42.48],.22],[[gx+d,3.213,42.78],.45],[[-55.73+d,.55,43.16],.05],
-                        [[gx+d,3.213,42.48],.22],[[-55.73+d,.55,43.16],.05],[[-55.73+d,.55,42.68],.13]])vertex(p,'#35fff3',a)
+ for(const [d,aScale] of [[-.042,.85],[0,1.0],[.042,.85]]){
+   for(const [p,a] of [
+     [[gx+d,3.213,42.44],.24*aScale],[[gx+d,3.213,42.84],.52*aScale],[[-55.74+d,.52,43.18],.06*aScale],
+     [[gx+d,3.213,42.44],.24*aScale],[[-55.74+d,.52,43.18],.06*aScale],[[-55.74+d,.52,42.66],.16*aScale],
+     [[gx+d,3.213,42.72],.48*aScale],[[gx+d,3.213,42.84],.56*aScale],[[-55.62+d,.66,43.16],.24*aScale],
+     [[gx+d,3.213,42.72],.48*aScale],[[-55.62+d,.66,43.16],.24*aScale],[[-55.62+d,.66,43.02],.20*aScale]
+   ])vertex(p,'#35fff3',a)
  }
+ // Subtle inner laser sweep fan from left iris across the carton
+ for(const [p,a] of [
+   [[gx-.16,1.65,43.02],.44],[[-55.62,.82,43.14],.22],[[-55.62,.52,43.14],.18],
+   [[gx-.16,1.65,43.02],.44],[[-55.62,.52,43.14],.18],[[-55.44,.58,43.06],.12]
+ ])vertex(p,'#6cff9c',a)
  out=solid
 
- // Four screen prints share one atlas. Keep the Daily Pour wordmark and
- // copper-lipped cobalt bowl consistent with the Pantry Row stand.
+ // Four screen prints share one atlas (zero extra draw calls). Keep the Daily Pour
+ // wordmark, BLUE COFFEE line and hollow ring-foot cup consistent with 03.png.
  function art(){
    const cv=document.createElement('canvas');cv.width=640;cv.height=448
    const a=cv.getContext('2d')
@@ -195,29 +296,34 @@ export function stockControl(){
    for(let j=0;j<4;j++){
      a.save();a.translate(j%2*320,Math.floor(j/2)*224)
      const grad=a.createLinearGradient(0,0,100,224)
-     grad.addColorStop(0,['#efac79','#40155b','#da2831','#83ba29'][j])
-     grad.addColorStop(.48,['#ffd098','#852180','#ff5b39','#d4f64c'][j])
-     grad.addColorStop(1,['#efa473','#471449','#af1a37','#a5d431'][j])
+     grad.addColorStop(0,['#f0ad78','#381054','#da2831','#83ba29'][j])
+     grad.addColorStop(.48,['#ffd39e','#7d1e7f','#ff5b39','#d4f64c'][j])
+     grad.addColorStop(1,['#eb9e69','#411145','#af1a37','#a5d431'][j])
      a.fillStyle=grad;a.fillRect(0,0,320,224)
+     // Crisp kraft tape seam & subtle border framing
+     a.fillStyle='rgba(25,22,47,0.14)';a.fillRect(0,0,320,7);a.fillRect(0,217,320,7)
      if(!j){
-       text('The',36,52,'italic bold 35px serif',ink,90)
-       for(const [t,y] of [['Daily',110],['Pour',166]])text(t,23,y,'bold 82px serif',ink,155)
-       text('R I N G   C U P S',25,197,'bold 13px sans-serif',ink,160)
-       oval(248,195,29,6,blue);oval(248,159,37,37,'#4173ad');oval(248,154,34,33,'#82b8ea')
-       oval(248,157,19,20,'#ffbc83')
-       oval(248,96,48,38,blue);oval(248,92,46,34,'#8fc3f4')
-       a.fillStyle='#fec793';a.fillRect(191,43,112,50)
-       oval(248,92,48,11,cream);oval(248,91,44,9,copper);oval(248,94,42,6,blue)
-       poly('#173a9b',[224,0],[244,37],[247,96],[251,96],[254,35],[271,0])
+       text('The',34,50,'italic bold 36px serif',ink,90)
+       for(const [t,y] of [['Daily',108],['Pour',164]])text(t,22,y,'bold 82px serif',ink,158)
+       text('B L U E   C O F F E E',25,197,'bold 14px sans-serif',ink,165)
+       oval(248,195,30,6,blue);oval(248,159,38,38,'#3765a6');oval(248,154,34,33,'#85bcf0')
+       oval(248,157,19,20,'#ffbe86')
+       oval(248,96,49,38,blue);oval(248,92,46,34,'#93c8f8')
+       a.fillStyle='#fec996';a.fillRect(191,43,112,50)
+       oval(248,92,49,11,cream);oval(248,91,45,9,copper);oval(248,94,42,6,blue)
+       poly('#143596',[224,0],[244,37],[247,96],[251,96],[254,35],[271,0])
+       poly('#6fb7ff',[241,0],[248,37],[249,88],[251,37],[257,0])
        for(let i=0;i<2;i++)poly(blue,[265+i*29,224],[279+i*29,224],[320,167+i*31],[320,151+i*31])
      }else if(j===1){
-       text('CHROMABYTE',18,63,'italic 900 50px sans-serif',cream,283)
-       for(const [x,y,c,C] of [[235,128,blue,ice],[82,130,orange,lemon],[122,84,orange,pink],[180,100,blue,ice],[203,71,'#e00071','#ffa4ed']]){
-         poly(c,[x,y],[x+17,y+43],[129,211],[x-24,y+45])
-         poly(C,[x,y],[x-3,y+45],[129,211],[x-24,y+45])
-         poly(cream,[x,y],[x+17,y+43],[x+9,y+37],[x-24,y+45])
+       // CHROMABYTE crystal shard artwork
+       poly('rgba(145,255,252,0.12)',[140,224],[235,62],[300,224])
+       text('CHROMABYTE',16,62,'italic 900 50px sans-serif',cream,288)
+       for(const [x,y,c,C] of [[242,126,blue,ice],[82,130,orange,lemon],[122,82,'#ff4d2e',pink],[182,98,'#1b87e6',ice],[208,68,'#e00071','#ffb5f2']]){
+         poly(c,[x,y],[x+18,y+44],[136,212],[x-25,y+46])
+         poly(C,[x,y],[x-2,y+46],[136,212],[x-25,y+46])
+         poly(cream,[x,y],[x+18,y+44],[x+9,y+37],[x-25,y+46])
        }
-       for(const [x,y] of [[32,120],[61,78],[280,104],[222,188],[74,186]])poly(lemon,[x-10,y],[x-2,y-2],[x,y-15],[x+2,y-2],[x+12,y],[x+2,y+2],[x,y+15],[x-2,y+2])
+       for(const [x,y] of [[32,120],[61,78],[280,104],[222,188],[74,186],[262,158]])poly(lemon,[x-11,y],[x-2,y-2],[x,y-16],[x+2,y-2],[x+13,y],[x+2,y+2],[x,y+16],[x-2,y+2])
      }else if(j===2){
        poly(lemon,[0,151],[230,32],[166,158],[0,216])
        oval(162,123,83,78,ink);oval(162,118,76,71,cream);oval(162,107,70,67,petrol)
@@ -244,7 +350,7 @@ export function stockControl(){
  function print(f,w,h,i){
    const save=out;out=out===crew?held:prints
    for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){
-     vertex(f((u-.5)*w,(v-.5)*h),white,v?.95:.81)
+     vertex(f((u-.5)*w,(v-.5)*h),white,v?.96:.82)
      out.uv.push((i%2+.007+.986*u)/2,(1-Math.floor(i/2)+.007+.986*v)/2)
    }
    out=save
@@ -257,42 +363,59 @@ export function stockControl(){
    lathe(p,[[.138,.031,blue],[.156,.075,'#6694de'],[.189,.093,lilac],[.212,.098,cream],[.212,.09,orange],[.193,.086,blue],[.165,0,navy]],11)
    if(crack)line([p(-.021,.212,.096),p(.01,.184,.093),p(-.01,.177,.087),p(.018,.152,.074)],.005,ink)
  }
+
+ // Left steel racking banks (i = 0..4) receding to the far bay door
  for(let i=0;i<5;i++){
    const x=-56.5+2.42*i
-   pool(x,.09,43.36,1.03,.51)
-   for(const dx of [-.482,.482])box(x+dx,1.35,43.42,.062,2.54,.066,petrol)
+   pool(x,.091,43.36,1.12,.56,ink,.82)
+   for(const dx of [-.482,.482]){
+     box(x+dx,1.35,43.42,.066,2.56,.07,petrol)
+     // Base footplate & steel flange bolts
+     box(x+dx,.108,43.41,.11,.045,.11,navy)
+     if(i<3)for(const y of [.16,1.03,1.90])gem([x+dx,y-.038,43.36],.014,.014,.012,ink,chrome,white,4)
+   }
+   // Subtle turquoise/amber bay indicator lamp atop far rack ends
+   if(i>0)box(x-.482,2.66,43.42,.044,.044,.044,i%2?lemon:ice,0,0,0,true)
    for(let tier=0;tier<3;tier++){
      const y=.16+tier*.87
-     box(x,y-.039,43.393,1.025,.1,.054,navy)
-     box(x,y-.083,43.363,.99,.009,.016,steel)
-     for(const dx of [-.32,.32])box(x+dx,y-.097,43.401,.19,.013,.071,lemon,0,0,0,true)
+     box(x,y-.039,43.393,1.03,.1,.056,navy)
+     box(x,y-.083,43.363,.995,.011,.018,steel)
+     for(const dx of [-.32,.32])box(x+dx,y-.097,43.401,.21,.014,.072,lemon,0,0,0,true)
+     // Warm under-shelf light bounce card across top of bins/cartons
+     if(tier>0&&i<3)pool(x,y-.17,43.48,.42,.18,lemon,.18)
      if(!i||tier===1)ctx.sign('W-0'+(1+i*2)+'-'+('CBA'[tier]),x-.251,y-.034,43.36,.34,.084,gold,0,ink)
      for(const face of [0,W,Math.PI/2]){
        const f=frame(x,y+.35,43.9,face), d=face?.481:.477
        const pl=(u,v,w,h,dep,a,b)=>patch(f,u,v,w,h,d+dep,a,b)
        const index=(i+tier)%4
        if(tier===0){
-         pl(0,0,.943,.694,0,'#b85a10','#ffcc34')
-         pl(0,.208,.944,.038,.002,copper,orange)
-         pl(0,.25,.944,.055,.004,gold,lemon)
+         // Bright yellow heavy ribbed storage bins with recessed hand-grip & charcoal latches
+         pl(0,0,.943,.694,0,'#b85a10','#ffd23b')
+         pl(0,-.31,.943,.075,.002,'#7c3a0b','#a85212')
+         pl(0,.208,.944,.04,.002,copper,orange)
+         pl(0,.252,.944,.058,.004,gold,lemon)
          for(const u of [-.385,.385,-.18,.18]){
-           pl(u,-.065,.04,.54,.003,orange,lemon)
-           pl(u-.02,-.065,.011,.54,.005,copper)
+           pl(u,-.065,.042,.54,.003,orange,lemon)
+           pl(u-.021,-.065,.012,.54,.005,copper)
          }
-         pl(0,.149,.295,.131,.006,copper,gold)
-         pl(0,.165,.258,.085,.008,ink)
-         for(const u of [-.352,.352])pl(u,.253,.086,.09,.01,navy,steel)
+         pl(0,.149,.305,.136,.006,copper,gold)
+         pl(0,.165,.26,.088,.008,ink)
+         for(const u of [-.352,.352]){
+           pl(u,.253,.09,.094,.01,navy,steel)
+           pl(u,.238,.055,.024,.013,ink)
+         }
          barcode(f,.285,-.245,d+.011,.193,.086)
        }else if(tier===1&&i>0){
+         // Turquoise pick trays with gleaming blue ring cups & collectible bots peeking out
          pl(0,0,.942,.693,0,petrol,'#185369')
          pl(0,-.155,.923,.389,.002,'#147889',mint)
-         pl(0,.029,.94,.039,.005,wave,ice)
+         pl(0,.029,.94,.04,.005,wave,ice)
          pl(0,-.027,.22,.065,.008,ink)
          barcode(f,0,-.188,d+.006,.264,.084)
          if(face===0||i===1){
            for(const u of [-.28,0,.28]){
              const p=(a,b,c=0)=>f(u+a,.033+b,d+.007+c)
-             if(i===1)cup(p,1.23)
+             if(i===1)cup(p,1.24)
              else{
                const color=[orange,blue,pink][i-2]
                gem(p(0,.109,.01),.093,.099,.045,navy,color,lemon,5)
@@ -314,70 +437,153 @@ export function stockControl(){
          }
        }
      }
+     // Deep-background top-shelf variety cartons on banks 2..4 for rich receding skyline
+     if(tier===2&&i>=1){
+       const cTop=[plum,'#e3488a',gold,orange][i-1]
+       const hTop=[.36,.44,.32,.40][i-1]
+       box(x+.04,y+.7+hTop/2,44.15,.82,hTop,.78,cTop)
+       box(x+.04,y+.7+hTop+.01,44.15,.83,.03,.12,lemon)
+     }
      if(!i){
-       box(x-.5,y-.045,45.88,.042,.096,4.99,petrol)
+       box(x-.5,y-.045,45.88,.044,.098,4.99,petrol)
        for(let j=1;j<5;j++){
          const f=frame(x-.481,y+.353,43.9+j,W)
          if(tier===2||tier===1&&j===2)print(f,.932,.683,(j+tier)%4)
-         else{
+         else if(tier===1&&(j===1||j===3)){
+           // Turquoise pick trays with blue ring cups peeking out on foreground west rack face
+           patch(f,0,-.15,.925,.385,0,'#147889',mint)
+           patch(f,0,.032,.94,.04,.005,wave,ice)
+           patch(f,0,-.025,.21,.062,.008,ink)
+           barcode(f,0,-.185,.006,.24,.078)
+           for(const u of [-.27,0,.27])cup((a,b,c=0)=>f(u+a,.04+b,.02+c),1.15)
+         }else{
            patch(f,0,0,.934,.685,0,tier?petrol:copper,tier?mint:gold)
-           patch(f,0,.192,.932,.03,.004,lemon)
+           patch(f,0,.192,.932,.034,.004,lemon)
            patch(f,0,.123,.273,.071,.004,ink)
            barcode(f,.195,-.176,.005,.225,.108)
          }
          box(x-.51,y-.095,43.9+j,.048,.014,.49,lemon,0,0,0,true)
        }
+       // Hanging clipboard manifests with metallic spring clip, hook & cast shadow
        if(tier>0){
-         const f=frame(x-.518,y-.23,43.46,W)
-         patch(f,0,0,.172,.27,0,'#d8b8ad',cream)
-         patch(f,0,.129,.09,.044,.003,ink,steel)
-         for(let j=0;j<5;j++)patch(f,0,.077-.036*j,.128,.019,.004,[plum,orange,steel,wave,steel][j])
+         const f=frame(x-.522,y-.23,43.46,W)
+         patch(f,.014,-.014,.182,.284,-.006,ink)
+         patch(f,0,0,.176,.276,0,'#c6a39a',cream)
+         patch(f,0,-.006,.152,.222,.002,white)
+         patch(f,0,.132,.094,.048,.004,navy,chrome)
+         line([f(-.024,.152,.006),f(0,.196,.006),f(.024,.152,.006)],.006,steel,chrome)
+         for(let j=0;j<5;j++){
+           patch(f,-.016,.076-.036*j,.092,.018,.004,[plum,orange,steel,wave,gold][j])
+           patch(f,.048,.076-.036*j,.026,.018,.004,j%2?mint:pink)
+         }
        }
      }
    }
  }
 
+ // Distant autonomous flatbed parcel tug staged in the deep north bay past Rack 4.
+ // Footprint z ∈ [43.03, 43.53] stays strictly clear of the 1.8 m cart lane (z 41.1..42.9).
+ {
+   const tx=-45.65, tz=43.28, tf=frame(tx,0,tz,0)
+   pool(tx,.092,tz,.62,.38,ink,.82)
+   pool(tx-.54,.092,tz,.38,.22,ice,.32)
+   // Four chunky caster wheels with gold hubs
+   for(const sx of [-.32,.32])for(const sz of [-.20,.20]){
+     lathe((u,h,v)=>[tx+sx+u,.165+v,tz+sz+h],[[-.035,0,gold],[-.032,.068,ink],[.032,.068,navy],[.035,0,gold]],8)
+   }
+   // Orange beveled flatbed chassis with petrol bumper trim
+   box(tx,.265,tz,.88,.085,.48,orange)
+   box(tx,.23,tz,.92,.038,.50,petrol)
+   // Glowing cyan front navigation sensor bar & rear push-bar hoop
+   box(tx-.465,.265,tz,.022,.042,.36,ice,0,0,0,true)
+   line([[tx+.42,.30,tz-.20],[tx+.42,.82,tz-.20],[tx+.42,.82,tz+.20],[tx+.42,.30,tz+.20]],.02,steel,chrome)
+   // Amber rear status beacon
+   gem([tx+.42,.87,tz],.036,.042,.036,copper,gold,lemon,6)
+   // Loaded cargo: printed Daily Pour carton + bright yellow tote + violet parcel
+   const cf=frame(tx-.14,.53,tz,W)
+   box(tx-.14,.53,tz,.44,.44,.42,'#f2a86f')
+   print((u,v)=>cf(u,v,.224),.42,.40,0)
+   box(tx+.22,.46,tz,.28,.30,.38,gold)
+   box(tx+.22,.62,tz,.29,.032,.40,lemon)
+   box(tx+.22,.72,tz,.24,.18,.32,plum)
+ }
+
  // Shutter on the west return of OPS0, leaving the south lift door free.
  for(let j=0;j<23;j++){
    const y=.23+.171*j
-   patch(frame(-44.202,y,42,W),0,0,3.38,.17,0,'#22203d','#51456a')
+   patch(frame(-44.202,y,42,W),0,0,3.38,.17,0,j%2?'#22203d':'#2a264a','#51456a')
  }
- stamp(frame(-44.216,1.93,42,W),0,0,0,1.22)
+ stamp(frame(-44.216,1.93,42,W),0,0,0,1.24)
+ // Recessed overhead roller hood & amber bay header beacon
+ box(-44.32,4.08,42,.34,.32,3.56,navy)
+ box(-44.49,3.96,42,.04,.07,3.38,petrol)
+ box(-44.50,4.08,42,.03,.08,1.15,lemon,0,0,0,true)
+ // Twin illuminated jamb safety columns with warm amber halos
  for(const s of S){
-   box(-44.22,2.05,42+s*1.603,.113,3.86,.17,petrol)
-   for(const y of [.62,3.23])box(-44.285,y,42+s*1.603,.032,.43,.104,lemon,0,0,0,true)
+   const jz=42+s*1.603
+   box(-44.22,2.05,jz,.13,3.88,.19,petrol)
+   box(-44.27,.38,jz,.14,.58,.22,navy)
+   for(const y of [.64,3.24]){
+     box(-44.30,y,jz,.048,.48,.115,gold)
+     box(-44.325,y,jz,.026,.42,.088,lemon,0,0,0,true)
+     glowDisc(frame(-44.34,y,jz,W),.46,orange,.32,10,0)
+   }
  }
- pool(-44.74,.09,42,.54,2.14,orange,.22)
+ pool(-44.74,.091,42,.68,2.24,orange,.30)
+ shadowBand(-44.72,-44.20,.09,40.3,43.7,ink,.42)
+
+ // Glowing violet/magenta connecting corridor glimpse south of the bay door (z 38.9..40.0)
+ {
+   const cz=39.48
+   box(-44.22,1.38,cz-.54,.14,2.62,.12,petrol)
+   box(-44.22,1.38,cz+.54,.14,2.62,.12,petrol)
+   box(-44.24,2.68,cz,.18,.16,1.22,navy)
+   patch(frame(-44.19,1.38,cz,W),0,0,.96,2.52,0,'#4f1f6e','#c850d6')
+   patch(frame(-44.20,1.42,cz,W),0,0,.58,2.24,0,'#7b2ea3','#ff8cf0')
+   box(-44.27,2.56,cz,.04,.06,.92,'#ff9cf4',0,0,0,true)
+   pool(-44.65,.091,cz,.68,.62,'#d45cff',.32)
+ }
+
+ // Overhead indigo ceiling trusses, purlins & receding warm industrial pendant rows
  for(const x of [-54.9,-51.12,-47.37,-44.59]){
    box(x,4.51,41.4,.124,.112,8.78,'#383364')
    for(let j=0;j<10;j++){
      rod([x,j%2?4.54:5.18,37.1+j*.86],[x,j%2?5.18:4.54,37.96+j*.86],.068,navy,'#433e78',.059,4)
+   }
+   // Twin industrial linear warm-amber pendant fixtures suspended below each truss
+   for(const pz of [39.6,42.3]){
+     for(const dz of [-.75,.75])rod([x,4.36,pz+dz],[x,4.52,pz+dz],.018,steel,navy)
+     box(x,4.35,pz,.22,.07,1.88,petrol)
+     box(x,4.305,pz,.14,.032,1.76,orange)
+     box(x,4.285,pz,.10,.022,1.68,lemon,0,0,0,true)
    }
  }
  for(const z of [38,40.7,43.29,45.8])box(-50.6,4.64,z,12.6,.136,.119,navy)
  box(-50.61,4.09,44.8,12.63,.17,.136,petrol)
  box(-50.61,4.034,44.724,12.63,.025,.026,orange)
  for(const x of [-56.1,-53,-49,-45])rod([x,4.12,44.8],[x,5.18,44.8],.05,steel,navy)
- // Pneumatic return, from the label bench to the lift diverter.
+
+ // Pneumatic return tube overhead on the right, from label bench to lift diverter
  for(const z of [37.42,37.744])rod([-54.4,3.21,z],[-44.7,3.21,z],.014,lilac)
  out=veil
  for(let i=0;i<10;i++){
    const a=tau*i/10,b=tau*(i+1)/10
    for(const [x,t] of [[-54.41,a],[-44.7,a],[-44.7,b],[-54.41,a],[-44.7,b],[-54.41,b]])
-     vertex([x,3.21+.174*sin(t),37.58+.174*cos(t)],i===1?ice:lilac,i===1?.5:.14)
+     vertex([x,3.21+.174*sin(t),37.58+.174*cos(t)],i===1?ice:i===2?'#99b2ff':lilac,i===1?.56:i===2?.24:.15)
  }
  out=solid
  for(let i=0;i<6;i++){
    const x=-54.4+i*1.92
-   rod([x,3.21,37.58],[x+.11,3.21,37.58],.194,copper,lemon,.194,9)
+   rod([x,3.21,37.58],[x+.12,3.21,37.58],.196,copper,lemon,.196,9)
    if(i===5)continue
-   lathe((u,h,v)=>[x+h,3.21+u,37.58+v],[[.47,0,orange],[.53,.118,lemon],[.6,.118,gold],
-     [.61,.12,blue],[.96,.12,i%2?pink:wave],[.97,.118,gold],[1.04,.11,lemon],[1.1,0,orange]],8)
+   lathe((u,h,v)=>[x+h,3.21+u,37.58+v],[[.45,0,orange],[.52,.12,lemon],[.6,.12,gold],
+     [.61,.122,blue],[.96,.122,i%2?pink:wave],[.97,.12,gold],[1.05,.112,lemon],[1.12,0,orange]],8)
  }
  box(-54.51,3.12,37.528,.32,.58,.45,navy)
  box(-44.545,3.22,37.521,.4,.66,.49,petrol)
  for(const x of [-54.51,-44.545])rod([x,2.08,37.52],[x,3,37.52],.128,petrol,steel)
- // Shaded packing cubbies above the QA return. The name plate stays clear.
+
+ // Shaded packing cubbies above the QA return. The STOCK CONTROL plaque stays clear.
  box(-51.57,2.51,37.422,4.38,.856,.112,plum)
  for(let j=0;j<3;j++)box(-51.57,2.108+.399*j,37.545,4.38,.05,.39,navy)
  for(let j=0;j<11;j++){
@@ -390,34 +596,75 @@ export function stockControl(){
      patch(frame(x+.215,y,37.741,Math.PI),0,0,.185,.057,0,chrome)
    }
  }
+ // Articulated task lamps with warm translucent downward light cones
  for(const x of [-52.22,-50.26]){
    line([[x,2.18,37.81],[x,2.68,37.84],[x-.252,2.79,38.42],[x-.252,2.67,38.45]],.032,ink,gold)
    gem([x,2.68,37.84],.075,.075,.075,copper,orange)
    lathe(frame(x-.252,2.63,38.45),[[-.146,0,white],[-.146,.191,lemon],[-.12,.2,gold],[.035,.094,petrol],[.065,0,ink]])
-   pool(x-.25,1.108,38.28,.49,.3,lemon,.32)
+   pool(x-.25,1.108,38.28,.54,.34,lemon,.36)
+   out=veil
+   for(let i=0;i<8;i++){
+     const a=i*tau/8,b=(i+1)*tau/8
+     vertex([x-.252+.16*cos(a),2.49,38.45+.16*sin(a)],lemon,.24)
+     vertex([x-.252+.46*cos(a),1.15,38.30+.34*sin(a)],lemon,0)
+     vertex([x-.252+.46*cos(b),1.15,38.30+.34*sin(b)],lemon,0)
+   }
+   out=solid
  }
+ // Dressed counter cabinet fronts
  for(let i=0;i<6;i++){
    const f=frame(-53.09+i*.594,.57,38.455,Math.PI)
    patch(f,0,0,.583,.91,0,navy,'#454267')
    patch(f,0,.31,.217,.032,.002,chrome)
  }
+ // Illuminated STOCK CONTROL desktop monitors (dressing crewfit terminals at -52.7, -51.3)
+ for(const [mx,accent] of [[-52.7,ice],[-51.3,mint]]){
+   // Beveled sun-hood around monitor bezel
+   box(mx,1.635,38.07,.62,.028,.12,petrol)
+   for(const s of S)box(mx+s*.305,1.41,38.07,.026,.45,.11,petrol)
+   // Crisp illuminated screen UI panel & status LEDs
+   box(mx,1.41,38.112,.51,.33,.008,'#134866',0,0,0,true)
+   box(mx-.12,1.50,38.118,.21,.035,.006,accent,0,0,0,true)
+   box(mx+.11,1.50,38.118,.15,.035,.006,lemon,0,0,0,true)
+   for(let k=0;k<3;k++)box(mx-.05+k*.03,1.41-.06*k,38.118,.34-.06*k,.022,.006,k===1?gold:accent,0,0,0,true)
+   gem([mx+.24,1.235,38.11],.012,.012,.012,mint,white,white,4)
+   pool(mx,1.109,38.28,.36,.22,accent,.22)
+ }
+ // Colorful desktop clipboard, yellow tape dispenser & shipping sticker stack
+ {
+   const cf=frame(-53.02,1.114,38.34,.24)
+   patch((u,v,d)=>cf(u,d,v),0,0,.20,.27,0,copper,'#cf8456')
+   patch((u,v,d)=>cf(u,d,v),0,-.006,.165,.22,.005,white)
+   patch((u,v,d)=>cf(u,d,v),0,.12,.085,.032,.009,navy,chrome)
+   for(let j=0;j<4;j++)patch((u,v,d)=>cf(u,d,v),-.01,.06-.042*j,.115,.018,.008,[wave,pink,gold,mint][j])
+   // Yellow tape dispenser & colorful sticker pad
+   box(-52.32,1.145,38.37,.13,.075,.062,gold)
+   box(-52.27,1.135,38.37,.04,.04,.054,ink)
+   for(let k=0;k<3;k++)box(-52.18,1.112+k*.009,38.40,.085,.008,.07,[pink,lemon,ice][k])
+ }
+ // Red pallet jack (sculpted hydraulic head, chrome piston & forks)
  for(const s of S){
-   box(-54.2+s*.205,.146,38.605,.12,.039,.756,steel)
+   box(-54.2+s*.205,.146,38.605,.12,.042,.78,steel)
+   box(-54.2+s*.205,.169,38.605,.09,.008,.72,chrome)
    rod([-54.2+s*.226,.31,38.115],[-54.2,.65,37.93],.055,copper,'#ff4733')
  }
- // Rejected cup and raised dial with a fine red needle.
+ box(-54.2,.27,37.96,.52,.22,.36,'#e3362b')
+ rod([-54.2,.36,37.96],[-54.2,.58,37.94],.045,steel,chrome)
+ // Rejected cracked cup in coral tray & raised glowing dial scale with red needle
  box(-53.233,1.119,38.26,.373,.038,.423,'#e63d55')
  for(const s of S){
    box(-53.233+s*.181,1.155,38.26,.022,.065,.432,pink)
    box(-53.233,1.155,38.26+s*.204,.372,.065,.021,orange)
  }
  cup(frame(-53.227,1.14,38.254,W-.24),1.17,true)
+ // Raised scale dial bezel & luminous lemon dial face
+ lathe(frame(-52.0,1.145,38.25),[[0,.165,petrol],[.022,.158,navy],[.026,.132,lemon],[.027,0,cream]],12)
  for(let j=0;j<11;j++){
    const a=j*tau/11
-   rod([-52+.095*cos(a),1.164,38.25+.095*sin(a)],[-52+.118*cos(a),1.164,38.25+.118*sin(a)],.005,navy)
+   rod([-52+.095*cos(a),1.174,38.25+.095*sin(a)],[-52+.118*cos(a),1.174,38.25+.118*sin(a)],.005,navy)
  }
- rod([-52,1.165,38.25],[-52.061,1.165,38.18],.008,'#dc3230')
- // Open padded shipper and waiting sealed order.
+ rod([-52,1.176,38.25],[-52.061,1.176,38.18],.009,'#dc3230')
+ // Open padded shipper with two blue ring cups & waiting sealed order
  {
    const f=frame(-51.665,1.105,38.29,W)
    box(-51.665,1.154,38.29,.42,.104,.394,'#725675')
@@ -425,16 +672,20 @@ export function stockControl(){
      box(-51.665+s*.208,1.209,38.29,.026,.207,.416,'#ec9559')
      box(-51.665,1.209,38.29+s*.197,.418,.207,.027,'#ffba73')
      quad(f(s*.205,.2,-.21),f(s*.205,.2,.21),f(s*.31,.294,.21),f(s*.31,.294,-.21),orange,gold,cream,gold)
-     cup(frame(-51.665+s*.095,1.203,38.29,W),.9)
+     cup(frame(-51.665+s*.095,1.203,38.29,W),.92)
    }
    stamp(f,0,.116,.224,.104)
    box(-52.498,1.224,38.302,.35,.248,.328,'#faac65')
    box(-52.498,1.354,38.302,.066,.005,.325,copper)
    print(frame(-52.677,1.224,38.302,W),.326,.241,0)
  }
- // Hover courier, suspended on the short guide rail over bank one.
+
+ // Hovering emerald/copper Tanglefin freight courier on the overhead guide rail
  {
    const f=frame(-55.99,3.48,44.8,-.43)
+   // Rail trolley clamp gripping the guide rail at y = 4.09
+   box(-55.99,4.06,44.8,.28,.13,.22,navy)
+   box(-55.99,4.03,44.71,.22,.05,.04,lemon,0,0,0,true)
    lathe(f,[[-.271,0,ink],[-.239,.279,petrol],[-.104,.425,'#087361'],[.05,.466,'#16816a'],
      [.135,.427,'#14a97d'],[.22,.31,'#68e5a4'],[.271,0,'#138263']],12)
    lathe(f,[[.216,.123,copper],[.307,.112,lemon],[.324,.07,gold],[.481,.069,copper],[.486,.148,steel],[.544,.159,navy]])
@@ -451,6 +702,7 @@ export function stockControl(){
      }
      const port=(u,h,v)=>f(s*h,v,u)
      lathe(port,[[.352,.183,ink],[.428,.18,copper],[.473,.16,lemon],[.497,.128,orange],[.494,.11,ink],[.508,.085,gold],[.534,0,white]],9)
+     glowDisc((u,v,d)=>f(s*(.54+d),v,u),.22,lemon,.32,10,0)
      for(let i=0;i<5;i++)gem(f(s*(.06+i*.066),.079,.444-.024*i),.015,.014,.015,copper,gold,lemon,4)
      const gripper=[f(.083*s,-.084,.386),f(.22*s,-.169,.49),f(.299*s,-.31,.467),f(.244*s,-.385,.43),f(.189*s,-.414,.48)]
      line(gripper,.034,'#c71e7b',pink)
@@ -458,65 +710,81 @@ export function stockControl(){
    }
    casework(f,0,-.508,.19,.531,.266,.029,.262,'#a55a3a','#f9b577',gold)
    for(const u of [-.169,.169])patch(f,u,-.51,.028,.249,.456,navy)
-   stamp(f,0,-.502,.456,.132)
+   stamp(f,0,-.502,.456,.134)
  }
 
- // The one-wheel sorter. Keep the held case and brow sticker with the pose
- // when figures are hidden in the viewer.
+ // Cute autonomous blueberry/yellow one-wheel sorter-bot & incoming Daily Pour carton.
+ // Kept in crew/held so figures toggle cleanly, staying clear of z 41.1..42.9.
  out=crew
  {
    const f=frame(-55.927,.087,43.179,-.37)
+   footShadow(-55.927,.091,43.179,.34,.25,ink)
    const axle=(u,h,v)=>f(h,.197+u,v)
-   lathe(axle,[[-.142,0,orange],[-.14,.148,gold],[-.11,.19,navy],[.086,.197,ink],[.127,.174,navy],[.147,.14,gold],[.147,0,copper]],12)
+   lathe(axle,[[-.146,0,orange],[-.142,.152,gold],[-.112,.194,navy],[.088,.199,ink],[.129,.176,navy],[.148,.144,gold],[.15,0,copper]],12)
    for(let j=0;j<12;j++){
      const a=tau*j/12
-     line([axle(.185*cos(a),-.11,.185*sin(a)),axle(.189*cos(a+.18),0,.189*sin(a+.18)),axle(.185*cos(a),.11,.185*sin(a))],.013,'#504563')
+     line([axle(.19*cos(a),-.112,.19*sin(a)),axle(.196*cos(a+.18),0,.196*sin(a+.18)),axle(.19*cos(a),.112,.19*sin(a))],.015,'#504563','#7a7091')
    }
-   casework(f,0,.441,-.117,.286,.245,.054,.237,ink,blue,steel)
-   casework(f,0,.697,-.095,.515,.377,.09,.224,navy,blue,lilac)
-   casework(f,0,.699,.127,.442,.305,.071,.046,ink,'#fff562',petrol)
+   // Blueberry torso with yellow collar trim
+   casework(f,0,.441,-.117,.292,.248,.056,.24,ink,blue,gold)
+   casework(f,0,.697,-.095,.52,.382,.092,.226,navy,blue,lilac)
+   // Yellow brow trim strip & bright pale-lemon face visor
+   patch(f,0,.892,.36,.032,.13,gold,lemon)
+   casework(f,0,.699,.127,.448,.31,.072,.048,ink,'#fff562',petrol)
    for(const s of S){
-     line([f(s*.135,.751,.18),f(s*.068,.706,.18),f(s*.115,.655,.18)],.017,ink)
-     gem(f(s*.244,.684,-.038),.065,.091,.093,copper,orange,lemon)
-     gem(f(s*.293,.684,-.038),.031,.058,.06,petrol,wave,ice)
+     // Cheeky sideways > < pixel eyes
+     line([f(s*.138,.754,.182),f(s*.066,.708,.182),f(s*.118,.656,.182)],.018,ink)
+     gem(f(s*.248,.684,-.038),.068,.094,.096,copper,orange,lemon)
+     gem(f(s*.300,.684,-.038),.034,.062,.064,petrol,wave,ice)
    }
-   line([f(-.072,.879),f(-.125,1.013),f(-.232,1.019)],.017,copper,gold)
-   gem(f(-.232,1.019),.044,.044,.044,gold,lemon,white)
-   barcode(f,.019,.854,.146,.15,.071)
+   // Happy little pixel smile curve
+   line([f(-.048,.618,.182),f(0,.602,.182),f(.048,.618,.182)],.012,ink)
+   line([f(-.072,.879),f(-.125,1.018),f(-.238,1.026)],.018,copper,gold)
+   gem(f(-.238,1.026),.048,.048,.048,gold,lemon,white)
+   barcode(f,.022,.858,.148,.154,.074)
+   // Held Daily Pour carton angled into the cyan scan curtain
    const carton=frame(-55.595,.655,43.123,-.475)
    casework(carton,0,0,-.103,.38,.286,.018,.202,copper,'#ffa56d',lemon)
    print((u,v)=>carton(u,v,.101),.363,.267,0)
+   stamp((u,v,d)=>carton(.192,v,u),0,0,.002,.082)
    barcode((u,v,d)=>carton(u,.144,-v),0,0,0,.187,.091)
    for(const s of S){
      const elbow=f(s*.15,.364,.126), wrist=carton(s*.178,-.072,.052)
      rod(f(s*.14,.453,.05),elbow,.046,navy,lilac)
      rod(elbow,wrist,.048,blue,lilac)
-     gem(elbow,.053,.053,.053,ink,steel)
-     gem(wrist,.053,.055,.053,copper,orange,lemon)
-     line([carton(s*.163,.007,.112),carton(s*.207,-.064,.102),carton(s*.151,-.113,.111)],.019,orange,lemon)
+     gem(elbow,.054,.054,.054,ink,steel)
+     gem(wrist,.054,.056,.054,copper,orange,lemon)
+     line([carton(s*.163,.007,.112),carton(s*.207,-.064,.102),carton(s*.151,-.113,.111)],.02,orange,lemon)
    }
  }
+
+ // Two separated, expressive alien clerks at the STOCK CONTROL counter (people group):
+ // Tall coral/orchid-crested supervisor (east, x -50.68) & squat 3-eyed mint clerk (west, x -52.95).
  for(const tall of [true,false]){
-   const x=tall?-51.07:-52.27,z=tall?38.79:38.888
+   const x=tall?-50.68:-52.95, z=tall?38.76:38.74
    const f=frame(x,0,z,W), skin=tall?'#ff62b4':mint, shade=tall?'#a12d8e':'#128f83', light=tall?'#ffaddd':'#c1ffd1'
-   const y=tall?2.042:1.713, shoulder=tall?1.623:1.396
+   const y=tall?2.04:1.62, shoulder=tall?1.62:1.32
+   footShadow(x,.091,z,.28,.26,ink)
    for(const s of S){
      gem(f(s*.12,.167,.039),.166,.083,.093,ink,petrol)
-     rod(f(s*.12,.17),f(s*.105,.884),.062,petrol,navy,.107,6)
+     rod(f(s*.12,.17),f(s*.105,.86),.062,petrol,navy,.107,6)
    }
-   lathe(f,[[.704,.208,ink],[.879,tall?.188:.25,navy],[1.058,.208,petrol],[shoulder-.13,.236,navy],[shoulder,.173,steel],[shoulder+.05,.109,gold]])
-   for(const s of S)line([f(.083*s,1.14,.186),f(.121*s,shoulder-.13,.19),f(.137*s,shoulder,.099)],.012,gold,lemon)
-   stamp(f,0,shoulder-.161,.24,.094)
-   gem(f(-.157,shoulder-.099,.193),.02,.033,.032,copper,orange,cream)
+   lathe(f,[[.704,.208,ink],[.879,tall?.188:.246,navy],[1.058,.208,petrol],[shoulder-.13,.236,navy],[shoulder,.173,steel],[shoulder+.05,.109,gold]])
+   // Bright butter-yellow apron piping, winged badge & personal enamel pins
+   for(const s of S)line([f(.083*s,1.12,.186),f(.121*s,shoulder-.13,.19),f(.137*s,shoulder,.099)],.014,gold,lemon)
+   stamp(f,0,shoulder-.161,.242,.096)
+   gem(f(-.157,shoulder-.099,.195),.022,.034,.032,copper,orange,cream)
+   gem(f(.148,shoulder-.115,.198),.018,.024,.024,wave,ice,white)
    rod(f(0,shoulder+.034),f(.06,y-.072,.057),.085,shade,skin,.074)
    gem(f(.053,y,.057),.198,.231,tall?.194:.263,shade,skin,light,9)
    const mouth=f(.13,y-.089,.225)
-   gem(mouth,.02,.042,.069,plum,black)
-   gem(f(.13,y-.105,.24),.017,.017,.046,orange,pink)
+   gem(mouth,.022,.044,.074,plum,black)
+   gem(f(.13,y-.105,.242),.018,.018,.048,orange,pink)
    if(tall){
-     for(let j=0;j<4;j++){
-       const p=[f(.06,y+.14),f(-.048,y+.302-j*.051,-.08),f(-.226,y+.299-j*.078,-.113),f(-.33,y+.227-j*.115),f(-.393,y+.278-j*.133,.056)]
-       for(let k=1;k<5;k++)rod(p[k-1],p[k],[0,.081,.074,.05,.036][k],shade,skin,[0,.074,.05,.036,.005][k])
+     // Swept 5-tendril coral/orchid ribbon crest
+     for(let j=0;j<5;j++){
+       const p=[f(.06,y+.14),f(-.045,y+.315-j*.046,-.078),f(-.228,y+.312-j*.072,-.115),f(-.335,y+.235-j*.105),f(-.402,y+.282-j*.124,.058)]
+       for(let k=1;k<5;k++)rod(p[k-1],p[k],[0,.078,.070,.048,.034][k],shade,j%2?'#ff78a2':skin,[0,.070,.048,.034,.005][k])
      }
      for(const s of S){
        const u=.059+s*.097
@@ -525,13 +793,19 @@ export function stockControl(){
        gem(f(u+.02,y+.042,.251),.012,.015,.015,white)
        line([f(u-.051,y+.096,.215),f(u+.005,y+.123,.213),f(u+.07,y+.104,.209)],.014,plum)
      }
-     line([f(-.131,y+.023,.068),f(-.105,y+.094,.228),f(.059,y+.07,.291)],.012,copper,gold)
-     lathe((u,h,v)=>f(.166+u,y+.056+v,h),[[.243,.114,copper],[.262,.12,lemon],[.288,.106,orange],[.304,.092,cream],[.297,.08,orange]],12)
-     gem(f(.201,y+.105,.309),.012,.022,.019,cream,white)
-     cup((u,v,d)=>f(.394+u,1.619+v,.21+d),1.28)
+     // Hinged twin-lens brass & glowing amber inspection goggles on brow
+     line([f(-.131,y+.025,.068),f(-.105,y+.105,.228),f(.19,y+.095,.275)],.013,copper,gold)
+     for(const u of [.03,.175]){
+       lathe((a,h,b)=>f(u+a,y+.072+b,h),[[.232,.094,copper],[.254,.102,lemon],[.282,.088,orange],[.296,.074,cream],[.29,.064,gold]],12)
+       gem(f(u+.024,y+.105,.302),.011,.02,.018,cream,white)
+     }
+     // Blue ring-foot cup held aloft for inspection
+     cup((u,v,d)=>f(.38+u,1.62+v,.22+d),1.28)
    }else{
-     lathe((u,h,v)=>f(u-.045,y+.154+h-.2*u,v-.052),[[0,.244,copper],[.02,.247,gold],[.121,.192,orange],[.172,.074,gold],[.182,0,copper]],9)
-     gem(f(.18,y+.122,-.077),.173,.037,.191,copper,orange,gold)
+     // Sideways tangerine cap with gold brim & star button
+     lathe((u,h,v)=>f(u-.045,y+.154+h-.2*u,v-.052),[[0,.246,copper],[.02,.25,gold],[.124,.195,orange],[.174,.076,gold],[.184,0,copper]],9)
+     gem(f(.185,y+.122,-.077),.178,.038,.194,copper,orange,gold)
+     gem(f(-.045,y+.34,-.052),.03,.024,.03,gold,lemon,white,6)
      for(let i=-1;i<=1;i++){
        const u=i*.155+.036,h=y+(i?.046:.134)
        gem(f(u,h,.218),.092,.109,.107,shade,mint,light)
@@ -539,10 +813,9 @@ export function stockControl(){
        gem(f(u+.005,h+.033,.334),.021,.026,.024,white)
        gem(f(u+.045,h-.024,.331),.009,.011,.013,ice)
      }
-     // A duplicate roll on the back of the near CR terminal feeds the
-     // label into this worker's hand, alongside the existing desk printer.
-     casework(f,.427,1.212,-.075,.21,.22,.045,.162,navy,petrol,steel)
-     const paper=[[.4,1.301,.079],[.39,1.426,.138],[.366,1.475,.229],[.342,1.451,.324],[.326,1.369,.381]]
+     // Desktop label printer feeding a curling white barcode ribbon into the mint clerk's hand
+     casework(f,.41,1.19,-.065,.21,.22,.045,.162,navy,petrol,steel)
+     const paper=[[.385,1.28,.085],[.375,1.40,.144],[.352,1.445,.234],[.328,1.422,.328],[.312,1.34,.384]]
      for(let j=1;j<paper.length;j++){
        const p=(k,s)=>f(paper[k][0]+s*.065,paper[k][1],paper[k][2])
        quad(p(j-1,-1),p(j-1,1),p(j,1),p(j,-1),cream,cream,white,white)
@@ -550,14 +823,15 @@ export function stockControl(){
      }
    }
    for(const s of S){
-     const a=f(s*.159,shoulder-.049,.047),b=f(s*.201,shoulder-.263,.242)
-     const hand=tall?f(s<0?.298:.472,s<0?1.69:1.738,s<0?.276:.158):f(s<0?.309:.403,s<0?1.383:1.304,s<0?.387:.106)
+     const a=f(s*.159,shoulder-.049,.047),b=f(s*.201,shoulder-.25,.24)
+     const hand=tall?f(s<0?.29:.465,s<0?1.685:1.735,s<0?.28:.16):f(s<0?.295:.39,s<0?1.35:1.275,s<0?.385:.11)
      rod(a,b,.066,skin,shade,.054,7);gem(a,.082,.092,.076,shade,skin,light)
      rod(b,hand,.059,shade,light,.037,6);gem(b,.057,.064,.063,shade,skin)
      gem(hand,.057,.063,.066,shade,skin,light)
      for(let j=-1;j<=1;j++)gem(add(hand,[-.022,j*.03,-s*.039]),.038,.017,.04,skin,light,light,5)
    }
  }
+
  function flush(group,data,name,map=null){
    const geom=new T.BufferGeometry()
    geom.setAttribute('position',new T.Float32BufferAttribute(data.p,3))
