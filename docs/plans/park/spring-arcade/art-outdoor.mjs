@@ -1,7 +1,7 @@
 // Art Room (#45) seat: art-outdoor. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
 // Decisions carried here (coordination/art-room/applied/outdoor.md), all on level 2 (Attic floor y 12.08) in and beside High Orchard A4:
 //   088-089  Twinmoon Ridge (was "Arrowhead Ranch"): plum wall panel with N14 emblem & N19 dusk lens window, sculpted brushed-gold N39 alien steed statue.
-//   090-094  Fuzzwick Provisions (was "Buck Wild Provisions"): fluffy alien mascot placeholder, nose pod, spoon and sack, skillet nap, alien provisions.
+//   090-094  Fuzzwick Provisions (was "Buck Wild Provisions"): camp cook, nose pod, spoon and sack, skillet nap, alien provisions.
 //   098-099  Rootlight bloom bench (flower display) and Loamlight Gardens N17 cut-out leaf badge on pole with glowing golden root accents.
 //   103      Frond spiral planter (spiral geometry of the fern logo). The #102 Glowcurl wall puzzle is retired: it was never built.
 //   104-106  Tallymark Press (was "Field Office Press"): small magazine rack with the stacked masthead, red band and offset shadow.
@@ -298,33 +298,384 @@ function twinmoon(){
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// 090-094  FUZZWICK PROVISIONS (was Buck Wild Provisions). Camp pantry table at x 29.3-31.9, z 38.0-38.8 (just north of the
-//   Adventure Club tent, Canyon Daypack and SipZip). Mascot placeholder stands at its west end (28.95, 38.4; polish2 moved it 0.45 m east so the bonsai plaque is clear).
-// ---------------------------------------------------------------------------------------------------------------------
-const FUR='#f1dfbf', FUR2='#fff3d6', SADDLE='#6d8fa6', TEAL='#5ee6d3', AMB='#ffb845'
+// 090–094  FUZZWICK PROVISIONS. Cook, pantry and the little expedition sharing the threshold stone.
+// Most of the cloth, fruit, utensils and stitches are drawn in one batch. The two-sided
+// fabric has baked highlights at each crown and cool occlusion colours along the seams.
+const AMB='#ffb845'
 function fuzzwick(){
- const {put,tube,beam,sign}=ctx
- // ---- the mascot: fluffy alien, crossed eyes on the nose pod (#91), spoon across the muzzle and a sack on the head (#94)
- const A=PI,F=frame(28.95,FY,38.4,A),R=(k,u,v,w,rx,ry,rz,c,lit=false,rot=0)=>put(k,...F(u,v,w),rx,ry,rz,c,0,A,rot,lit)
- for(const s of [-1,1]){R('round',s*.2,.07,.07,.14,.08,.17,FUR);R('round',s*.38,.6,.24,.1,.12,.1,FUR2)}                      // feet, paws
- R('round',0,.6,0,.42,.5,.36,FUR);R('round',0,.5,.2,.3,.36,.2,FUR2);R('round',-.02,.84,-.12,.3,.2,.2,SADDLE)                  // body, belly, saddle
- R('round',0,1.25,0,.4,.34,.34,FUR);R('round',-.12,1.4,-.1,.22,.12,.2,SADDLE)                                                 // head, cap patch
- for(const s of [-1,1])R('round',s*.28,1.15,.15,.2,.17,.2,FUR)                                                                // cheeks
- R('round',0,1.15,.33,.17,.13,.17,FUR2)                                                                                       // muzzle
- R('seed',0,1.31,.5,.07,.045,.05,AMB,true)                                                                                    // glow-bean nose pod
- for(const s of [-1,1]){
-   R('seed',s*.15,1.39,.3,.09,.1,.04,'#fffaf0')                                                                               // eye whites
-   R('seed',s*.105,1.345,.335,.04,.04,.03,'#1b1020')                                                                          // pupils turned in and down: cross-eyed on the nose
-   tube([F(s*.2,1.5,0),F(s*.28,1.7,-.02),F(s*.4,1.92,-.02),F(s*.46,2.1,-.02)],.035,FUR,false,true)                           // antenna tufts for ears
-   R('seed',s*.46,2.12,-.02,.065,.065,.065,TEAL,true)
+ const {put,beam,sign}=ctx
+ const ink='#241529',ivory='#fff1cc',copper='#b64921',gold='#ffba47',glint='#fffda1',jade='#187975',navy='#192345',fire='#81ffff'
+ const solid=[[],[]],glass=[[],[]],colors=new Map()
+ let local,batch=solid
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+ function col(c){
+   if(typeof c!=='string')return c
+   if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
+   return colors.get(c)
  }
- beam(F(-.52,1.09,.45),F(.5,1.09,.45),.016,'#b8743a');R('round',.62,1.09,.45,.1,.075,.02,'#b8743a')                          // wooden spoon in the grin
- R('box',0,1.07,.48,.2,.012,.02,'#3b1d2e')
- R('round',0,1.73,0,.2,.17,.17,'#e8d9b0');R('round',0,1.9,0,.07,.07,.07,'#e8d9b0');R('seed',.03,1.82,.12,.04,.04,.04,'#d97a2b')   // sack, knot, twine
- for(let k=0;k<14;k++){const t=k/14*tau;R('round',cos(t)*.44,1.0+rnd(k)*.5+sin(t)*.05,sin(t)*.25,.1,.09,.1,k%3?FUR:FUR2)}      // fluff
- sign('Fuzzwick · mascot placeholder',...F(0,.2,.4),.9,.15,'#2a1a3d',A,'#ffe9a8')
+ function tri(a,b,c,i,j=i,k=i){
+   for(const p of [a,b,c]){
+     const [x,y,z]=local(...p)
+     batch[0].push(x,y,-z)
+   }
+   batch[1].push(...col(i),...col(j),...col(k))
+ }
+ function patch(a,b,c,d,i,j=i,k=i,l=i){tri(a,b,c,i,j,k);tri(a,c,d,i,k,l)}
+ function rod(a,b,r,c,q=r,n=5){
+   const t=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
+   const u=new T.Vector3(Math.abs(t.y)>.9?1:0,Math.abs(t.y)>.9?0:1,0).cross(t).normalize(),v=t.clone().cross(u)
+   function end(p,R,j){return p.map((x,i)=>x+R*(cos(j*tau/n)*u.getComponent(i)+sin(j*tau/n)*v.getComponent(i)))}
+   for(let j=0;j<n;j++){
+     const shade=col(c).map(x=>x*(.77+.26*cos(j*tau/n)))
+     patch(end(a,r,j),end(a,r,j+1),end(b,q,j+1),end(b,q,j),shade)
+   }
+ }
+ const cord=(p,r,c,n=4)=>p.slice(1).forEach((b,i)=>rod(p[i],b,r,c,r,n))
+ function stitch(a,b,n,c=ivory,r=.004){
+   for(let i=0;i<n;i++)rod(mix(a,b,(i+.15)/n),mix(a,b,(i+.72)/n),r,c,r,3)
+ }
+ // Revolved rings. Each section gives height, width, depth, dye and optional centre offset.
+ function shape(x,y,z,profile,n=9,flute=0){
+   let last,previousWidth
+   for(const [h,w,d,c,dx=0,dz=0] of profile){
+     const ring=Array.from({length:n},(_,i)=>{
+       const a=tau*i/n,k=1+(i%2)*flute
+       return [[x+dx+sin(a)*k*w,y+h,z+dz+cos(a)*k*d],col(c).map(v=>v*(.82+.18*cos(a+.78)+.025*sin(a*3)))]
+     })
+     if(last)for(let i=0;i<n;i++){
+       const j=(i+1)%n,[a,A]=last[i],[b,B]=last[j],[p,P]=ring[i],[q,Q]=ring[j]
+       if(previousWidth)tri(a,b,p,A,B,P)
+       if(w)tri(p,b,q,P,B,Q)
+     }
+     last=ring;previousWidth=w
+   }
+ }
+ function bean(x,y,z,w,h,d,c,n=8){
+   const lo=mix(col(c).map(t=>t*.48),col(ink),.24),hi=mix(col(c),col(ivory),.13)
+   if(Math.max(w,h,d)<.038)return shape(x,y,z,[[-h,0,0,lo],[-h*.27,w,d,c],[.62*h,.79*w,.79*d,c],[h,0,0,hi]],5)
+   shape(x,y,z,[[-h,0,0,lo],[-h*.53,.88*w,.88*d,lo],[h*.16,w,d,c],[h*.77,w*.7,d*.7,c],[h,0,0,hi]],n)
+ }
+ function jewel(x,y,z,r,h,c,tip=glint){
+   if(r<.04)return shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[h,0,0,tip]],5)
+   shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[.63*h,.74*r,.74*r,mix(col(c),col(tip),.48)],[h,0,0,c]],6)
+ }
+ function oval(x,y,z,w,h,c,up=false,n=12){
+   const point=a=>up?[x+w*cos(a),y,z+h*sin(a)]:[x+w*cos(a),y+h*sin(a),z]
+   for(let i=0;i<n;i++)tri([x,y,z],point(tau*i/n),point(tau*(i+1)/n),c)
+ }
+ function hoop(x,y,z,w,h,r,c,up=false,n=12){
+   cord(Array.from({length:n+1},(_,i)=>up?[x+w*cos(i*tau/n),y,z+h*sin(i*tau/n)]:[x+w*cos(i*tau/n),y+h*sin(i*tau/n),z]),r,c)
+ }
+ function spark(x,y,z,r,c){
+   for(const s of [-1,1])for(const q of [-1,1])patch([x,y,z],[x+r*s,y,z],[x+r*.29*s,y+r*.31*q,z],[x,y+r*1.27*q,z],c)
+ }
+ function spoon(x,y,z,s){
+   bean(x,y,z,.13*s,.04*s,.092*s,'#853415')
+   hoop(x,y+.018*s,z,.12*s,.087*s,.009*s,gold,true)
+   for(let i=-1;i<=1;i++)jewel(x+.052*s*i,y+(.053-.009*i*i)*s,z+.018*i*s,.033*s,.039*s,i?'#ff9d0a':'#ffec36')
+ }
+ function peak(x,y,z,s){
+   tri([x-s,y,z],[x+s,y,z],[x,y+1.07*s,z],ivory)
+   tri([x-.83*s,y+.06*s,z+.002],[x+.83*s,y+.06*s,z+.002],[x,y+.96*s,z+.002],navy)
+   cord([[x-.55*s,y+.26*s,z+.005],[x-.13*s,y+.68*s,z+.005],[x+.1*s,y+.44*s,z+.005],[x+.27*s,y+.54*s,z+.005],[x+.51*s,y+.25*s,z+.005]],s*.071,gold)
+ }
+ // Zip-out field mat, warm inner canvas and padded rain fly. The back edge at z 38.65
+ // clears the flower stem. Two recessed brackets bed the platform into the stone.
+ const tent=frame(25.59,13.19,39.19,PI)
+ local=tent
+ function block(x,y,z,w,h,d,c){put('box',...local(x,y,z),w,h,d,c)}
+ block(0,-.045,-.24,2.22,.08,.6,'#472134')
+ block(0,-.01,-.24,2.21,.02,.6,navy)
+ // The tray chamfer preserves the sightline to the Turning Tree plaque.
+ const lip=[[-1.105,0,.06],[-.891,0,.48],[1.105,0,.48],[1.105,0,.06]]
+ const foot=lip.map(([x,y,z])=>[x,-.085,z])
+ patch(...lip,navy);patch(...foot,'#472134')
+ for(let j=0;j<3;j++)patch(lip[j],lip[j+1],foot[j+1],foot[j],navy,navy,'#783e28','#472134')
+ for(const s of [-1,1])block(.75*s,-.16,-.22,.14,.27,.44,'#7b462e')
+ const apex=[0,.9,.05],rear=[0,.86,-.54]
+ for(const s of [-1,1]){
+   const hem=[s*1.09,.004,.06],back=[s*1.09,.004,-.54],mid=[s*.58,.385,.04],tie=[s*.51,.465,.095]
+   tri(rear,[0,0,-.54],back,'#ae542d','#552136','#622336')
+   rod(rear,back,.016,copper)
+   const rim=[apex,mid,hem]
+   for(let i=0;i<2;i++){
+     const a=rim[i],b=rim[i+1]
+     // A separate inner skin catches the light of the lanterns.
+     const at=(p,z,h)=>[p[0],p[1]+h,z]
+     for(let j=0;j<5;j++){
+       const z=-.54+.116*j,k=j%2?.014:0
+       patch(at(a,z,k),at(b,z,k),at(b,z+.116,.014-k),at(a,z+.116,.014-k),'#263973','#13193c','#34477a',j%2?'#6774aa':'#304990')
+       patch(at(a,z,-.029),at(b,z,-.029),at(b,z+.116,-.029),at(a,z+.116,-.029),'#de8144','#672836','#7d3343','#ffa24c')
+     }
+     rod(a,b,.029,'#fc6523',.026,7)
+     stitch(at(a,.044,.048),at(b,.044,.048),11,ivory,.006)
+     const fold=i?[s*.904,.006,.097]:[s*.22,.592,.088]
+     tri(a,b,fold,'#fff3c6','#edb377','#b65c32')
+     tri(a,fold,tie,'#ffdeb3','#ce8156','#fff0ce')
+     tri(b,tie,fold,'#af5132','#ffdc9c','#fff6ce')
+     rod(fold,tie,.021,ivory,.036)
+   }
+   cord([apex,[s*.224,.586,.103],tie,[s*.915,.005,.098]],.011,'#e09757')
+   rod([s*.451,.408,.104],[s*.558,.513,.104],.024,copper)
+   bean(...tie,.045,.038,.046,'#ff952a')
+   for(const j of [0,1])rod(tie,[s*(.523+j*.065),.345+j*.018,.132],.008,gold,.016)
+   stitch([s*1.047,.009,-.51],[s*1.047,.009,.06],10,ivory,.006)
+   stitch([s*1.047,.009,.06],[s<0?-.86:1.047,.009,.45],6,ivory,.006)
+   rod(back,hem,.017,copper)
+ }
+ rod(rear,apex,.033,'#fd8725')
+ stitch([-.86,.009,.445],[1.04,.009,.445],31,ivory,.006)
+ rod([-.891,.008,.474],[1.09,.008,.474],.012,'#834426')
+ // A pool of aqua bounce painted into the mat below the projector.
+ for(let i=0;i<16;i++){
+   const edge=a=>[.015+.46*cos(a),.002,.115+.29*sin(a)]
+   tri([.015,.002,.115],edge(i*tau/16),edge((i+1)*tau/16),'#27e8ee',navy,navy)
+ }
+ for(const [x,z,w,d] of [[-.28,-.1,.26,.2],[.34,-.04,.21,.15],[-.746,.092,.24,.28],[.013,.21,.183,.148],[-.13,.373,.217,.064],[.53,.309,.15,.096]])oval(x,.004,z,w,d,'#100f2c',true)
+ // Patchwork explorer. Two short tufted colour patches in the hood, star
+ // catchlights in inset button eyes, four little teeth and a tied kerchief.
+ local=frame(...tent(-.277,0,-.134),PI-.32)
+ bean(0,.185,0,.165,.185,.133,'#349ccc',10)
+ bean(0,.168,.079,.131,.11,.09,'#a236c1')
+ for(const s of [-1,1]){
+   bean(s*.12,.075,.074,.092,.084,.108,s<0?'#184cd2':'#ff7a2d')
+   bean(s*.138,.476,-.02,.063,.068,.065,s<0?'#008899':'#ff4275')
+   stitch([s*.113,.492,.039],[s*.161,.509,.031],3,ivory,.0035)
+ }
+ bean(-.181,.193,.014,.065,.113,.082,'#a0bd10')
+ rod([.141,.204,0],[.236,.282,.04],.064,'#72b81b',.052,7)
+ bean(.235,.28,.045,.061,.064,.055,'#c3da24')
+ rod([.203,.216,.046],[.291,.378,.081],.009,'#6a3517',.012)
+ spoon(.303,.377,.09,.51)
+ bean(0,.366,-.003,.199,.157,.153,'#ff6922',12)
+ bean(0,.357,.057,.18,.117,.121,ivory,12)
+ for(let i=-4;i<=4;i++)bean(i*.038,.45-.003*i*i,.125-.003*i*i,.027,.026,.029,i%2?'#ff8912':'#ed5315',6)
+ for(const s of [-1,1]){
+   bean(s*.086,.374,.16,.045,.051,.021,'#180e25')
+   spark(s*.086,.377,.183,.028,s>0?'#ff94ae':'#e5ff4b')
+   oval(s*.086-.014,.4,.182,.005,.006,'#fff')
+   cord([[s*.155,.284,.036],[s*.115,.266,.126],[0,.238,.178]],.029,'#b42031',6)
+   stitch([s*.115,.276,.155],[0,.25,.204],5,gold)
+   tri([0,.231,.175],[s*.079,.157,.161],[s*.057,.235,.17],'#e23239',copper,'#fd6845')
+ }
+ bean(0,.236,.207,.032,.032,.013,gold)
+ spark(0,.237,.223,.021,ivory)
+ oval(0,.338,.179,.051,.019,ink)
+ for(const i of [-1.5,-.5,.5,1.5])bean(i*.021,.34+.002*i*i,.182,.0097,.01,.005,ivory,5)
+ // Star navigator. Embroidered front and back fan stitched together at the points.
+ local=frame(...tent(.345,0,-.06),PI+.37)
+ const ray=(i,scale=1,z=0)=>{const a=i*PI/5+.18,r=(i%2?.123:.224)*scale;return [r*sin(a),.235+r*cos(a),z]}
+ for(let i=0;i<10;i++){
+   const a=ray(i),b=ray(i+1)
+   tri(a,b,[0,.235,.109],i%2?'#8e328c':'#762584','#54226b','#d64ab4')
+   tri(a,b,[0,.235,-.079],'#772c84','#3b1757','#9d449a')
+   stitch(ray(i,.88,.018),ray(i+1,.88,.018),5,gold,.0034)
+   if(i%2)continue
+   const [x,y,z]=a
+   bean(x,y,z,.022,.021,.022,gold,6)
+   shape(x,y,z,[[-.076,0,0,copper],[-.067,.038,.03,'#ff9732'],[-.016,.015,.013,gold],[0,0,0,copper]],8,.21)
+ }
+ bean(0,.26,.093,.118,.108,.048,ink,10)
+ bean(0,.26,.103,.102,.093,.045,ivory,10)
+ hoop(0,.26,.128,.104,.098,.009,'#ff7c91')
+ bean(-.028,.263,.141,.055,.073,.022,'#08dacf')
+ bean(-.037,.265,.157,.031,.059,.011,ink)
+ oval(-.052,.292,.169,.011,.016,ivory)
+ rod([-.127,.113,.086],[.14,.156,.086],.026,'#bdc822')
+ bean(.03,.14,.11,.032,.032,.014,gold)
+ for(const s of [-1,1])bean(.071*s,.057,.07,.064,.054,.065,'#963886')
+ // Compass with a recessed dial, brass lip, index and split needle.
+ bean(-.145,.178,.104,.066,.056,.048,'#862686')
+ oval(-.178,.188,.157,.068,.063,'#2a2138')
+ hoop(-.178,.188,.158,.068,.063,.009,gold)
+ for(let i=0;i<8;i++){
+   const pt=r=>[-.178+cos(i*PI/4)*r,.188+sin(i*PI/4)*r,.159]
+   rod(pt(.044),pt(.054),.003,ivory)
+ }
+ for(const s of [-1,1])tri([-.191,.196,.161],[-.165,.18,.161],[-.178+s*.032,.188+s*.044,.161],s<0?ivory:'#ff4222')
+ jewel(-.178,.188,.165,.01,.01,gold)
+ // Quilted sleeping bag around a yawning saffron concertina.
+ local=tent
+ const orange='#ff6a13'
+ bean(-.72,.175,.044,.179,.155,.116,orange,10)
+ bean(-.72,.175,.09,.161,.141,.109,'#164b94',10)
+ hoop(-.72,.175,.163,.143,.119,.012,'#294cb4')
+ for(let i=0;i<3;i++)bean(-.721+(i%2)*.016,.118+i*.056,.16,.089,.042,.065,i===1?'#ff9810':'#ffc719')
+ for(const s of [-1,1])cord([[-.716+.029*s,.237,.226],[-.716+.046*s,.23,.219],[-.716+.063*s,.239,.21]],.005,ink)
+ oval(-.715,.224,.227,.008,.005,ink)
+ for(let i=0;i<4;i++){
+   const z=.193+.053*i,x=-.721+i*.031
+   bean(x,.071,z,.173,.058,.066,i%2?orange:'#eb4514',10)
+   for(let j=-1;j<2;j++)bean(x+.093*j,.108,z,.068,.04,.055,i%2?'#fa5b17':'#ff7514',6)
+ }
+ peak(-.614,.07,.413,.056)
+ // A concertina-folded route sheet, with the same three paths on the field guide roll.
+ function map(x,y,z,w,h){
+   const pt=(i,v)=>[x+i*w/4,y+h*v,z+(i%2)*.019-v*.028]
+   for(let i=0;i<4;i++)patch(pt(i,0),pt(i+1,0),pt(i+1,1),pt(i,1),'#d0995d','#ddbd83',i%2?'#ffcb76':ivory,'#ffe0a1')
+   for(let j=0;j<3;j++)cord(Array.from({length:5},(_,i)=>{
+     const p=pt(i,.18+j*.28+.126*sin(i*2+j));p[2]+=.004;return p
+   }),.005,['#42ae81','#1682e9','#f6561b'][j])
+ }
+ map(-.646,.137,.31,.176,.116)
+ bean(-.635,.164,.326,.023,.029,.018,'#126adc')
+ bean(-.464,.163,.319,.023,.027,.018,'#126adc')
+ rod([-.31,.065,.364],[.071,.065,.364],.053,'#e6c38e',.053,10)
+ for(const x of [-.25,.018]){
+   rod([x-.021,.065,.364],[x+.021,.065,.364],.058,copper,.058,10)
+   block(x,.061,.423,.036,.025,.009,gold)
+ }
+ map(-.222,.026,.427,.204,.084)
+ for(const x of [-.312,.072])bean(x,.065,.364,.008,.051,.051,ivory)
+ // Olive flask, braided leather holster and a hinged seed sampler.
+ shape(-.843,0,.332,[[0,0,0,ink],[.012,.085,.067,'#783622'],[.056,.088,.07,copper],[.067,.085,.069,gold],[.071,.084,.069,'#6b7f22'],[.18,.084,.069,'#9ea52f'],[.207,.044,.044,'#d4c33b'],[.219,.044,.044,gold],[.224,.052,.052,ink],[.251,.052,.052,'#535414'],[.253,0,0,'#8e902a']],8)
+ peak(-.843,.083,.405,.055)
+ hoop(-.844,.254,.332,.031,.026,.009,gold)
+ cord([[-.895,.21,.347],[-.943,.163,.353],[-.914,.084,.373]],.01,copper)
+ block(.423,.036,.319,.274,.067,.153,'#635022')
+ block(.423,.071,.319,.266,.009,.15,gold)
+ block(.423,.133,.247,.272,.142,.019,'#695825')
+ block(.423,.133,.26,.247,.116,.01,'#33281e')
+ spark(.423,.137,.268,.034,gold)
+ for(let i=-1;i<=1;i++){
+   const x=.423+.082*i
+   oval(x,.078,.319,.038,.052,ink,true)
+   jewel(x,.104,.319,.028,.05,['#fa8a13',ivory,'#ff3b9b'][i+1])
+ }
+ block(.423,.048,.4,.062,.038,.012,gold)
+ // Three-footed field projector. The opaque core, outlines and scan rings
+ // remain legible through the translucent blue facets without a point light.
+ local=frame(...tent(.012,0,.191),PI)
+ for(let i=0;i<3;i++){
+   const t=i*tau/3
+   rod([.12*sin(t),.048,.12*cos(t)],[.173*sin(t),.014,.173*cos(t)],.02,gold,.025,5)
+ }
+ shape(0,0,0,[[.005,0,0,ink],[.009,.154,.154,'#743824'],[.046,.154,.154,'#cd691d'],[.06,.148,.148,gold],[.06,.123,.123,glint],[.057,.116,.116,jade],[.059,0,0,fire]],16)
+ for(const [x,z,h,q] of [[-.055,0,.208,-.051],[.053,.006,.18,.042],[0,-.035,.281,.012],[.014,.035,.124,-.03]]){
+   const a=[x*.37,.06,z],b=[x+q*.41,.065+h*.47,z+.018],c=[x+q,.06+h,z],d=[x*.62,.066+h*.57,z-.04]
+   batch=glass
+   patch(a,b,c,d,'#fff','#00d4ed','#45ffff','#008abf')
+   tri(a,c,[x,.15,z+.04],fire,'#5dffff','#03bfbf')
+   batch=solid
+   cord([a,b,c,d,a],.0028,fire,3)
+   jewel(x*.61,.11,z,.027,.051,'#17fffd','#fff')
+ }
+ for(const y of [.087,.154])hoop(0,y,0,.132,.132,.0033,fire,true,18)
+ for(let i=0;i<7;i++)put('box',...local(.1*sin(i*9),.238+i*.028,.05*cos(i*4)),.012,.015,.012,fire,0,0,0,true)
+ // Fuzzwick turns toward the tiny expedition, keeping the lantern nose prominent.
+ local=frame(28.95,FY,38.4,PI+1.07)
+ const felt='#ffe1af',hem='#dca575',russet='#ae3517'
+ oval(0,.009,0,.45,.37,'#38233a',true)
+ shape(0,0,0,[[.065,0,0,ink],[.09,.414,.343,'#965938'],[.15,.456,.369,ivory],[.194,.442,.36,hem],[.23,.461,.38,ivory],[.69,.321,.279,hem],[.89,.336,.324,felt],[1.175,.187,.17,ivory],[1.18,0,0,hem]],18,.083)
+ for(const s of [-1,1]){
+   bean(.216*s,.083,.129,.158,.082,.202,felt)
+   rod([s*.231,.943,0],[s*.418,.807,.196],.144,felt,.116,8)
+   rod([s*.418,.807,.196],[s*.342,.94,.355],.119,felt,.105,8)
+   rod([s*.367,.905,.329],[s*.342,.94,.355],.111,hem,.116,8)
+   bean(s*.337,.971,.385,.104,.112,.095,ivory)
+   bean(s*.27,.991,.414,.058,.061,.049,felt)
+ }
+ // Embroidered apron, belt, canted ladle pin.
+ patch([-.247,.307,.399],[.248,.307,.399],[.196,.685,.342],[-.196,.685,.342],russet,copper,hem,gold)
+ patch([-.213,.335,.407],[.222,.335,.407],[.184,.681,.351],[-.172,.681,.351],'#f1b85f','#ffe3ad',felt,hem)
+ stitch([-.202,.356,.414],[.207,.356,.414],9,russet,.009)
+ for(const s of [-1,1]){
+   stitch([.2*s,.36,.414],[.171*s,.65,.369],7,copper,.006)
+   tri([0,.453,.406],[.109*s,.559,.387],[.038*s,.538,.393],jade,'#8fba33','#438029')
+ }
+ rod([0,.426,.41],[.003,.581,.385],.009,jade)
+ hoop(0,.698,0,.369,.371,.039,russet,true,16)
+ hoop(0,.712,0,.376,.383,.009,gold,true,16)
+ rod([-.15,.691,.394],[-.193,.461,.453],.02,copper)
+ bean(-.197,.476,.463,.074,.072,.033,copper)
+ hoop(-.197,.476,.487,.065,.066,.009,gold)
+ spark(-.176,.5,.501,.023,glint)
+ // Stepped cheek fans are folded over the shoulders. Feelers grow behind the sack.
+ bean(0,1.347,0,.405,.343,.325,felt,12)
+ for(const s of [-1,1]){
+   for(let j=0;j<3;j++){
+     const x=s*(.314+j*.053),y=1.474-j*.124,z=.018+j*.025
+     shape(x,y,z,[[-.143,0,0,hem],[-.081,.118,.148,jade,.036*s],[-.061,.128,.154,'#62b8a5',.043*s],[.016,.146,.146,ivory],[.12,.068,.098,felt,-.038*s],[.133,0,0,ivory,-.038*s]],8)
+   }
+   // The near feeler leans forward over the brow so the pantry name reads from the aisle.
+   const tip=s<0?[-.204,2.127,.158]:[.461,2.127,.011]
+   cord(s<0?[[-.184,1.53,.138],[-.234,1.764,.165],[-.238,2.007,.16],tip]:
+     [[.186,1.53,-.031],[.282,1.776,-.023],[.435,2.009,-.01],tip],.041,felt,7)
+   bean(...tip,.079,.084,.079,'#63ffcc')
+   spark(tip[0]-.012,2.149,tip[2]+.082,.026,'#f4ffe3')
+ }
+ bean(0,1.321,.139,.357,.252,.21,ivory,12)
+ for(const s of [-1,1]){
+   bean(s*.129,1.395,.305,.079,.082,.044,'#d79859')
+   bean(s*.12,1.398,.329,.07,.076,.043,'#fff8e6')
+   bean(s*.096,1.384,.361,.059,.065,.044,ink)
+   oval(s*.098-.012,1.41,.407,.013,.016,'#fff')
+   for(let i=0;i<3;i++)oval(s*(.19+.025*i),1.306,.327-.01*i,.01,.006,'#ed7e66')
+ }
+ jewel(0,1.307,.396,.079,.081,'#ff9a0e')
+ spark(-.022,1.328,.471,.022,ivory)
+ cord([[-.114,1.255,.344],[-.063,1.213,.354],[.05,1.209,.354],[.108,1.241,.337]],.011,'#6a291d')
+ rod([-.465,1.171,.404],[.37,1.258,.388],.014,'#76371e',.02,7)
+ spoon(.426,1.267,.391,1.05)
+ // Drawstring sack, brass toggles and an open packet held to the dish.
+ shape(0,1.713,0,[[-.122,0,0,hem],[-.069,.192,.151,hem],[.026,.189,.157,felt],[.186,.054,.062,hem],[.249,.105,.084,ivory],[.253,0,0,hem]],12,.23)
+ hoop(0,1.883,0,.087,.077,.016,russet,true)
+ for(const s of [-1,1]){
+   const end=[s*.079,1.77+.023*s,.167]
+   rod([0,1.881,.079],end,.011,russet)
+   jewel(...end,.027,.038,gold)
+ }
+ spoon(.397,1.054,.479,1.03)
+ shape(-.273,1.039,.443,[[-.053,0,0,copper],[-.042,.067,.045,copper],[.092,.068,.047,jade,.021],[.108,.072,.048,gold,.021],[.109,0,0,ink,.021]],6)
+ for(let i=-1;i<2;i++)jewel(-.251+i*.031,1.158,.443,.022,.03,'#ffa70f')
+ // A second ripening fork follows the Orchard's existing split fruit, on its
+ // aisle side. Leaf vanes and rind facets catch the amber light of the seed.
+ local=frame(30.02,15.53,38.12,PI)
+ const branch=[[-2.66,1.86,-.46],[-1.51,1.37,-.11],[-.46,.98,.06],[.018,.549,.014],[.808,.83,.04],[1.37,.782,-.08],[2.026,.923,-.06],[2.69,1.43,-.52]]
+ for(let i=1;i<branch.length;i++){
+   const a=branch[i-1],b=branch[i]
+   rod(a,b,.121-.009*i,'#762332',.112-.009*i,7)
+   rod(a.map((p,j)=>p+[0,-.061,.049][j]),b.map((p,j)=>p+[0,-.052,.042][j]),.028,'#e2661e',.024)
+ }
+ // Three peel segments around a suspended faceted heart.
+ const anchor=[.018,.532,.014]
+ rod(anchor,[.018,.361,.014],.082,copper,.119,9)
+ hoop(.018,.376,.014,.138,.123,.016,gold,true)
+ for(let i=0;i<3;i++){
+   const a=i*tau/3-.28,pt=(r,y,t=0)=>[sin(a+t)*r,y,-cos(a+t)*r]
+   for(const s of [-1,1]){
+     const u=pt(.469,.178),v=pt(.671,-.084),w=pt(.714,-.536)
+     const p=pt(.42,.113,.71*s),q=pt(.603,-.127,.59*s)
+     tri([0,.39,0],u,p,'#ffc754','#ef4721','#ff8256')
+     patch(u,v,q,p,'#ff9a4a','#ba220f','#e64712','#ff6545')
+     tri(v,w,q,'#d34313','#ffa21b','#b71206')
+     cord([[0,.394,0],p,q,w],.01,'#ffc737')
+     tri([0,.38,0],p,[0,.233,0],'#99212b',gold,'#b22c18')
+   }
+ }
+ jewel(.02,-.063,.259,.217,.484,'#ffbf00','#fffdb1')
+ spark(-.06,.044,.465,.067,'#fffbd9')
+ for(const [j,x,y,z,r,pink] of [[2,-.79,.13,.27,.193,1],[4,.822,-.061,.014,.255,1],[4,1.236,-.099,.135,.113,0],[5,1.712,.238,.157,.096,1],[6,2.643,.115,.06,.248,0],[6,2.969,.426,.173,.117,1],[7,3.599,.038,-.276,.223,0],[7,3.946,.012,-.362,.102,1],[7,4.332,.694,-.317,.154,1]]){
+   const stem=[x,y+1.11*r,z],joint=branch[j]
+   cord([joint,[.46*x+.54*joint[0],.4*y+.6*joint[1]+.062,z-.036],stem],.018,'#c0661e')
+   shape(x,y,z,[[-1.31*r,0,0,pink?'#ffc2a1':glint],[-.414*r,.78*r,.78*r,pink?'#f92766':'#ff8714'],[.39*r,r,r,pink?'#ff638b':'#fc4531'],[.89*r,.631*r,.631*r,pink?'#ab1953':'#a92b12'],[1.1*r,0,0,gold]],8)
+   rod(stem,[x,y+.85*r,z],.023,gold,.511*r)
+   cord([[x-.48*r,y+.588*r,z+.72*r],[x-.49*r,y+.182*r,z+.81*r],[x-.303*r,y-.55*r,z+.633*r],[x,y-1.31*r,z]],.006,pink?'#ffb7b7':'#ffef74',3)
+ }
+ for(let i=0;i<13;i++){
+   const a=branch[2+Math.floor(i/3)],s=i%2?1:-1,l=.56+.48*rnd(i)
+   const tip=[a[0]+s*l,a[1]-.24-.46*rnd(i+8),a[2]+.23+.33*rnd(i+22)],m=mix(a,tip,.49)
+   m[2]+=.154
+   for(const f of [-1,1]){
+     const p=[m[0]+s*.1*f,m[1]+.215*f,m[2]-.139]
+     tri(a,m,p,'#173741',f>0?'#63a742':'#16725c','#175e4c')
+     tri(m,p,tip,f>0?'#77a940':'#287a60','#0a3d3d',f>0?'#9db93c':'#15938a')
+   }
+   cord([a,m,tip],.009,'#dac144',3)
+   if(i%4===0)jewel(tip[0],tip[1]-.043,tip[2],.024,.053,'#5edacc','#fffcc0')
+ }
  // ---- camp pantry table: 2.6 m long, wood top, dark body, back board on two posts
- const T0=frame(30.6,FY,38.4,A),TB=(k,u,v,w,rx,ry,rz,c,lit=false)=>put(k,...T0(u,v,w),rx,ry,rz,c,0,A,0,lit)
+ const A=PI,T0=frame(30.6,FY,38.4,A),TB=(k,u,v,w,rx,ry,rz,c,lit=false)=>put(k,...T0(u,v,w),rx,ry,rz,c,0,A,0,lit)
  TB('box',0,.4,0,2.5,.8,.8,'#3b2a33');TB('box',0,.83,0,2.6,.06,.9,WOOD)
  // Two-faced board (polish3): the plate material is double sided, so the single plane showed mirrored text to anyone south of the table
  // (the official High Orchard view stands south of it). Each face is its own plane, 3 cm apart, turned to read from its own side.
@@ -332,35 +683,64 @@ function fuzzwick(){
    a.fillStyle='#1d1a1a';a.fillRect(0,0,w,h);a.strokeStyle='#e5472b';a.lineWidth=10;a.strokeRect(14,14,w-28,h-28);a.strokeStyle=GOLD;a.lineWidth=4;a.strokeRect(30,30,w-60,h-60)
    a.fillStyle='#f4e9cc';a.textAlign='center';a.textBaseline='middle';a.font='bold 140px Georgia, serif';a.letterSpacing='4px';a.fillText('FUZZWICK',w/2,112,880)
    a.fillStyle='#c9c4b4';a.font='bold 60px Georgia, serif';a.letterSpacing='22px';a.fillText('PROVISIONS',w/2+8,208,760)
- },...T0(0,1.8,dw),2.1,.62,yaw)
+ },...T0(-.217,1.94,dw),1.94,.56,yaw)
  board('fuzzwick-board',-.38,A)                  // north face, reads from the camp row and the atrium
  board('fuzzwick-board-back',-.41,A+PI)          // south face, reads from the threshold and the official High Orchard view
- put('box',...T0(0,1.8,-.395),2.12,.64,.02,'#1d1a1a',0,A,0)   // thin dark core between the faces
- for(const u of [-1.0,1.0])beam(T0(u,.83,-.38),T0(u,1.5,-.38),.025,'#3b2a33')
- // Emberbean jars (alien "coffee"): glowing ember-orange beans, black lid with a red band
- for(const [u,i] of [[-1.0,0],[-.76,1],[-.52,2]]){
-   TB('post',u,.99,0,.11,.26,.11,'#bfe6e6');TB('post',u,.97,0,.09,.2,.09,i%2?'#ff5d3a':'#ff9a2e',true)
-   TB('post',u,1.14,0,.115,.04,.115,'#1c1c24');TB('post',u,1.07,0,.118,.012,.118,'#e5472b')
-   TB('box',u,1.0,.12,.12,.09,.01,'#f4e9cc')
+ put('box',...T0(-.217,1.94,-.395),1.96,.58,.02,'#1d1a1a',0,A,0)   // thin dark core between the faces
+ for(const u of [-.917,.917])beam(T0(u-.217,.83,-.38),T0(u-.217,1.68,-.38),.025,'#3b2a33')
+ // Pantry bins, two samples of the trail pack, rolled Swirlcrumb loaves.
+ local=T0
+ block(0,.743,.409,2.51,.042,.028,gold)
+ for(let i=0;i<3;i++){
+   const x=-.3+i*.31
+   shape(x,0,.079,[[.865,0,0,ink],[.878,.128,.128,copper],[1.106,.126,.126,'#703340'],[1.139,.104,.104,'#ffa053'],[1.144,0,0,ink]],8)
+   for(let j=0;j<13;j++){
+     const a=2.4*j
+     jewel(x+.121*sin(a),.919+.066*(j%3),.079+.121*cos(a),.039,.055,['#fc2c14','#f6820c','#c534ec'][i],['#ffb72a',glint,'#ffa5fa'][i])
+   }
+   TB('post',x,1.167,.079,.13,.068,.13,IRON)
+   hoop(x,1.137,.079,.128,.128,.011,'#fa3d21',true)
+   rod([x-.071,.908,.205],[x-.071,1.121,.205],.006,ivory)
  }
- sign('Emberbean',...T0(-.76,.96,.14),.5,.11,'#1d1a1a',A,'#ffb845')
- // Swirlcrumb loaves (alien "bread"): lilac loaves scored with a spiral, in a wicker basket
- TB('post',-.05,.89,0,.3,.07,.3,'#a8793d')
- for(const [u,w,r] of [[-.2,-.06,0],[.04,.05,.5],[.02,-.1,-.4]]){
-   TB('round',u,.98,w,.17,.08,.09,'#d7c3f0');TB('round',u,1.02,w,.12,.04,.065,'#b79ae0')
-   tube([T0(u-.1,1.06,w),T0(u-.04,1.09,w+.03),T0(u+.04,1.09,w-.03),T0(u+.1,1.06,w)],.007,'#fff6e0',false,true)
+ sign('Emberbean',...T0(0,.743,.452),.49,.091,'#381d20',A,AMB)
+ shape(-.845,.867,.158,[[0,0,0,copper],[.008,.227,.19,'#8a341f'],[.152,.308,.25,'#d88432'],[.157,0,0,'#482032']],10)
+ for(let i=0;i<3;i++)hoop(-.845,.904+i*.054,.158,.248+i*.03,.209+i*.022,.007,'#ffbe6a',true)
+ for(let i=0;i<3;i++){
+   const x=-.849+(i-1)*.149,y=1.077+i%2*.042,z=.228-(i%2)*.163
+   bean(x,y,z,.116,.084,.095,'#c079ed')
+   cord(Array.from({length:15},(_,j)=>[x+.005*j*sin(j),y+.003*j*cos(j),z+.085-.0015*j]),.007,'#ffdcfd',3)
  }
- sign('Swirlcrumb',...T0(-.05,.86,.31),.46,.1,'#1d1a1a',A,'#d7c3f0')
+ sign('Swirlcrumb',...T0(-.845,.743,.452),.46,.091,'#381d20',A,'#e2beff')
+ for(const [x,c] of [[-1.033,jade],[-.627,'#b34021']]){
+   block(x,1.136,-.229,.358,.511,.244,c)
+   block(x,1.062,-.094,.301,.278,.092,'#8e4927')
+   rod([x-.187,1.371,-.097],[x+.187,1.371,-.097],.087,c,.087,9)
+   for(const s of [-1,1]){
+     block(x+.119*s,1.218,.001,.029,.424,.024,'#632720')
+     block(x+.119*s,1.254,.019,.061,.045,.015,gold)
+   }
+   peak(x,1.014,-.035,.085)
+ }
+ const FUR=felt,FUR2=ivory,SADDLE='#6d8fa6'
  // the skillet nap (#93, fixed): one clear pose. The body fills the pan, the head rests on the front rim, one paw hangs over it
  // and the other tucks under the chin, the tail curls round the back, a sack for a pillow. Handle points to the viewer's right.
  TB('post',.75,.9,0,.3,.06,.3,IRON);TB('post',.75,.935,0,.26,.04,.26,'#33343b');beam(T0(1.02,.93,0),T0(1.28,.95,0),.028,IRON);TB('round',1.31,.95,0,.04,.04,.04,IRON)
  TB('round',.75,1.0,-.02,.2,.1,.17,FUR);TB('round',.72,1.08,-.08,.13,.04,.12,SADDLE)
  TB('round',.88,.99,.04,.1,.05,.07,'#e2cf9a')
  TB('round',.7,1.04,.2,.13,.11,.12,FUR);TB('round',.7,1.0,.26,.07,.05,.06,FUR2)
- TB('seed',.7,1.075,.3,.03,.02,.02,AMB,true)
- for(const s of [-1,1]){TB('box',.7+s*.055,1.08,.31,.05,.01,.01,'#2a1740');tube([T0(.7+s*.1,1.12,.18),T0(.7+s*.14,1.22,.15),T0(.7+s*.2,1.3,.15)],.014,FUR,false,true)}
+ TB('stone',.7,1.075,.3,.03,.02,.02,AMB,true)
+ for(const s of [-1,1]){TB('box',.7+s*.055,1.08,.31,.05,.01,.01,'#2a1740');cord([[.7+s*.1,1.12,.18],[.7+s*.14,1.22,.15],[.7+s*.2,1.3,.15]],.014,FUR)}
  TB('round',.62,.95,.33,.07,.04,.055,FUR2);TB('round',.82,.93,.3,.05,.035,.05,FUR2)
- tube([T0(.58,.98,-.12),T0(.5,1.0,-.15),T0(.46,1.04,-.08)],.025,'#6d8fa6',false,true)
+ cord([[.58,.98,-.12],[.5,1.0,-.15],[.46,1.04,-.08]],.025,'#6d8fa6')
+ for(const [vertices,tints] of [solid,glass]){
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(tints,3))
+   const translucent=vertices===glass[0]
+   const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:translucent,opacity:translucent?.6:1,depthWrite:!translucent}))
+   mesh.name=translucent?'Fuzzwick · projector':'Fuzzwick · pantry, expedition and lanterns'
+   ctx.groups[GN].add(mesh)
+ }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

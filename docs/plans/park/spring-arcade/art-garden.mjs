@@ -598,12 +598,12 @@ export default function build(){
  // --- Hero plant at the threshold: the giant yellow flower rising from the "Stem & Soil" stone with a soil cutaway.
  {
    const bx=24.55,bz=38.4
-   put('stone',bx,Y+.55,bz,2.5,1.2,1.5,STONE[0],0,.3,0)
+   put('stone',bx,Y+.55,bz,2.5,.64,1.5,STONE[0],0,.3,0)
    put('stone',bx+.9,Y+.3,bz+.8,.9,.6,.8,STONE[1],0,.9,0);put('stone',bx-1.0,Y+.28,bz-.5,.8,.55,.7,STONE[2])
    sign('Stem & Soil',bx-.58,Y+.78,bz-.72,2.0,.52,'#e6d8bb',-Math.PI/4,'#2a1d18')
    box(bx-.56,Y+.36,bz-.73,1.7,.34,.05,'#b4562a');box(bx-.56,Y+.36,bz-.77,1.78,.4,.04,BRASS)
    for(let r=0;r<7;r++){const a=-2.3+r*.34;tube([[bx-.56+cos(a)*.06,Y+.4,bz-.76],[bx-.56+cos(a)*.3,Y+.3,bz-.78],[bx-.56+cos(a)*.6,Y+.22,bz-.77+sin(a)*.04]],.012,'#f2b36a',false,true)}
-   const stem=[[bx+.1,Y+1.15,bz+.1],[bx+.3,Y+2.0,bz+.0],[bx+.1,Y+3.0,bz-.2],[bx-.3,Y+3.7,bz-.5]]
+   const stem=[[bx+.1,Y+.98,bz+.1],[bx+.3,Y+2.0,bz+.0],[bx+.1,Y+3.0,bz-.2],[bx-.3,Y+3.7,bz-.5]]
    tube(stem,.06,'#3a8b4a',false,true)
    // N18a: lift and tuck the threshold leaves above 2.25 m cart/guest headroom (min y 14.46 m) while keeping them anchored into the stem spline.
    for(const [ox,oy,oz,s,a] of [[.25,2.42,-.07,.9,0.25],[.23,2.56,-.10,1.1,2.85]])
