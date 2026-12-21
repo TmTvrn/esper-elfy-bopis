@@ -20,6 +20,7 @@ const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
 const BUN='#f0a23e',BUN2='#d98a2c',PATTY='#4a2f2a',CHEESE='#ffc933',LEAF='#7bdc57',BEET='#e0457b',MUSH='#6b4a3a',STEEL='#aebfc4',STEEL2='#2f3a45'
+const BLUE='#2265a5',BROWN='#622d22'
 const RED='#c8312a',YEL='#f4b43a',TEAL='#2f8f86',WAFFLE='#d9a55a'
 const JPINK='#ff7fb6',JLILAC='#b48ae6',RUBY='#d6203f',FLAN='#e8a03a',JAM='#c8102e',SKIN='#9fb4ff',MINT='#9ff0d8'
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -236,11 +237,14 @@ export default function build(){
     S('half',-17.47,.998,z,.283,i%2?.194:.126,.11,CREAM,false,0,Math.PI/2,Math.PI)
   }
   const f=F('e',-17.55,0,0)
-  f.q('box',4.05,.36,.02,2.5,.3,.03,YEL)                         // golden band, lowered so the price plates sit under the scalloped trim
-  f.text('SCOOPS THAT HIT HOME',3.35,.36,.045,1.05,.22,BLUE,CREAM)
-  f.disc(4.8,.33,.03,.17,.03,YEL);f.text('FRESH DAILY',4.8,.33,.065,.3,.07,YEL,BROWN)
+  f.q('box',4.05,.5,.02,2.5,.28,.03,YEL)                         // golden band on the counter face
+  f.text('SCOOPS THAT HIT HOME',3.35,.5,.045,1.05,.21,BLUE,CREAM)
+  f.disc(4.8,.48,.03,.16,.03,YEL);f.text('FRESH DAILY',4.8,.48,.065,.29,.07,YEL,BROWN)
   // Prices on the counter face, below the golden band: the wall menu rows sit behind the cone rack and read hidden from queue and cart eye.
-  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,.7,.045,.78,.2,CREAM,BROWN))
+  // Price rail on the counter-top lip (x -17.4, top 1.06). The queue rope (x -16.3, ~0.85 m) is 1.25 m in front of the counter face, so it projects
+  // across any price on the face from either cart or standing eye; above the counter top the prices clear the rope from both.
+  f.q('box',4.05,1.135,.16,2.62,.15,.03,CREAM)
+  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,1.135,.18,.8,.13,BROWN,CREAM))
   // Keep the dipping wells behind the display. The steel rims sit below the ice cream.
   ;[CREAM,'#f2a9c4','#6b4030','#9fe0c0'].forEach((c,i)=>{
     const z=3.15+i*.52
@@ -414,7 +418,7 @@ export default function build(){
   }
   dripmark('n',-28.6,3.34,11.12,.96,.19)
   for(const [u,c] of [[-2.2,PINK],[-.7,LIME],[.8,PINK],[2.3,LIME]])n.q('box',u,3.98,.16,.5,.28,.03,c,false,.15)   // crown of paper tabs
-  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE GRILLED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // Dripburger palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
+  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE ROASTED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // Dripburger palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
   n.q('box',3.85,3.3,.14,1.75,.42,.04,CREAM,false,-.04);n.text('STACKED HIGH',3.85,3.3,.17,1.65,.37,CREAM,INK)
   // alien sticker at the left end and a big burger relief at the right end
   wink('n',-28.6-5.4,3.4,11.3,.95,.0);wink('n',-28.6+5.4,3.4,11.3,.95,.0)
@@ -449,7 +453,7 @@ export default function build(){
     }
   }
   aframe(-16.9,11.2,INK,'DRIPBURGER','HOUSE STACKS','stack')
-  aframe(-15.75,5.2,JLILAC,'JELLY MILK','FLAN  GUMMY  CUP','jelly')
+  aframe(-15.75,5.2,JLILAC,'JELLY MILK','PUDDING  GUMMY  CUP','jelly')
   aframe(-15.75,3.2,RED,'MELT HOUSE','SCOOPS THAT HIT HOME','melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
