@@ -181,11 +181,16 @@ function fuzzwick(){
  // ---- camp pantry table: 2.6 m long, wood top, dark body, back board on two posts
  const T0=frame(30.6,FY,38.4,A),TB=(k,u,v,w,rx,ry,rz,c,lit=false)=>put(k,...T0(u,v,w),rx,ry,rz,c,0,A,0,lit)
  TB('box',0,.4,0,2.5,.8,.8,'#3b2a33');TB('box',0,.83,0,2.6,.06,.9,WOOD)
- plate('fuzzwick-board',1024,300,(a,w,h)=>{
+ // Two-faced board (polish3): the plate material is double sided, so the single plane showed mirrored text to anyone south of the table
+ // (the official High Orchard view stands south of it). Each face is its own plane, 3 cm apart, turned to read from its own side.
+ const board=(key,dw,yaw)=>plate(key,1024,300,(a,w,h)=>{
    a.fillStyle='#1d1a1a';a.fillRect(0,0,w,h);a.strokeStyle='#e5472b';a.lineWidth=10;a.strokeRect(14,14,w-28,h-28);a.strokeStyle=GOLD;a.lineWidth=4;a.strokeRect(30,30,w-60,h-60)
    a.fillStyle='#f4e9cc';a.textAlign='center';a.textBaseline='middle';a.font='bold 140px Georgia, serif';a.letterSpacing='4px';a.fillText('FUZZWICK',w/2,112,880)
    a.fillStyle='#c9c4b4';a.font='bold 60px Georgia, serif';a.letterSpacing='22px';a.fillText('PROVISIONS',w/2+8,208,760)
- },...T0(0,1.8,-.38),2.1,.62,A)
+ },...T0(0,1.8,dw),2.1,.62,yaw)
+ board('fuzzwick-board',-.38,A)                  // north face, reads from the camp row and the atrium
+ board('fuzzwick-board-back',-.41,A+PI)          // south face, reads from the threshold and the official High Orchard view
+ put('box',...T0(0,1.8,-.395),2.12,.64,.02,'#1d1a1a',0,A,0)   // thin dark core between the faces
  for(const u of [-1.0,1.0])beam(T0(u,.83,-.38),T0(u,1.5,-.38),.025,'#3b2a33')
  // Emberbean jars (alien "coffee"): glowing ember-orange beans, black lid with a red band
  for(const [u,i] of [[-1.0,0],[-.76,1],[-.52,2]]){
@@ -313,11 +318,40 @@ const AMB_ROOT='#f2b36a'
 //   on the lower step. The pack front keeps #134's signature: a cobalt river that is also the zipper, from a dark arch to the pull.
 //   The ZipZap fold-out campsite hangs on the east face of the Ridge screen (x 21.3, z 37.0-38.4, y +1.1..+2.0), facing east.
 // ---------------------------------------------------------------------------------------------------------------------
+// The #134 Ravine Club daypack, shared with the garden seat's trail-wall camp (polish3): body, lower pocket, olive base, handle, straps,
+// side pockets, strata ridges, the cobalt river that is also the zipper (dark arch to pull) and the little river patch. s scales the pack;
+// a is the plan yaw as sign() uses it (PI faces north, -PI/2 faces west).
+export function daypack(x,y,z,s,c1,c2,c3,A=PI){
+ const {put,tube}=ctx,RIV='#1f7ad8'
+ const L=frame(x,y,z,A),W=(u,v)=>.2*s*Math.sqrt(Math.max(0,1-(u/(.3*s))**2-((v-.5*s)/(.45*s))**2))
+ put('round',...L(0,.5*s,0),.3*s,.45*s,.2*s,c1,0,A,0)
+ put('round',...L(0,.22*s,.1*s),.26*s,.19*s,.13*s,c2,0,A,0);put('round',...L(0,.07*s,.02*s),.28*s,.08*s,.19*s,c3,0,A,0)
+ tube([L(-.08*s,.9*s,0),L(-.08*s,1.03*s,0),L(.08*s,1.03*s,0),L(.08*s,.9*s,0)],.018*s,c3,false,true)
+ for(const k of [-1,1]){
+   tube([L(k*.13*s,.85*s,-.15*s),L(k*.2*s,.5*s,-.27*s),L(k*.12*s,.1*s,-.17*s)],.022*s,c3,false,true)
+   put('round',...L(k*.3*s,.27*s,0),.06*s,.15*s,.13*s,c3,0,A,0)
+ }
+ for(const [v0,k] of [[.74,0],[.58,1],[.4,2]]){
+   const pts=[];for(let i=0;i<=6;i++){const u=(-.24+i*.08)*s,v=(v0+.04*sin(i*1.1+k*2))*s;pts.push(L(u,v,W(u,v)+.01*s))}
+   tube(pts,.013*s,k===2?'#c0561f':'#f08a3c',false,true)
+ }
+ const rv=[[-.12,.83],[.06,.73],[-.09,.62],[.08,.5],[.15,.36],[.2,.23]].map(([u,v])=>L(u*s,v*s,W(u*s,v*s)+.014*s))
+ tube(rv,.019*s,RIV,false,true)
+ put('round',...L(-.13*s,.85*s,W(-.13*s,.85*s)+.01*s),.045*s,.05*s,.01*s,'#14142a',0,A,0)               // the dark arch the river leaves
+ put('box',...L(.2*s,.2*s,W(.2*s,.2*s)+.025*s),.03*s,.055*s,.012*s,'#c9ccd2',0,A,0)                        // zipper pull
+ tube([L(.2*s,.19*s,W(.2*s,.2*s)+.03*s),L(.22*s,.1*s,W(.2*s,.2*s)+.05*s)],.007*s,'#efe0c0',false,true)
+ put('round',...L(-.08*s,.12*s,.19*s),.05*s,.03*s,.01*s,'#8a8a2a',0,A,0)                                   // the little river patch
+}
+
 function packs(){
  const {put,box,tube,beam,sign}=ctx,A=PI,F=frame(22.15,FY,36.5,A)
  const OR='#e8731f',RUST='#9c3a20',OLIVE='#6b6b2f',RIV='#1f7ad8'
  // navy stand, canyon strata bands and the cobalt river down the back panel
  put('box',...F(0,1.3,.04),1.4,2.6,.08,'#1b2a4a',0,A,0)
+ // polish3, grayscale: a pale sand canvas board and cream trim on the stand, behind the packs. The black-outlined cobalt P and the orange packs
+ // were dark on dark navy; the pack colours are unchanged, only what they stand against is lighter.
+ put('box',...F(0,.87,.092),1.3,1.14,.02,'#e6dab4',0,A,0);put('box',...F(0,1.46,.1),1.34,.03,.03,'#efe3c4',0,A,0)
+ for(const sx of [-1,1])put('box',...F(sx*.67,.87,.1),.03,1.2,.03,'#efe3c4',0,A,0)
  const bands=[[2.3,'#e88a3c'],[2.12,'#d9702a'],[1.94,'#c0561f'],[1.76,RUST],[1.58,'#7a2a1c']]
  bands.forEach(([h,c],k)=>{
    const top=[];for(let i=0;i<=12;i++)top.push([-.66+i*.11,h+.07*sin(i*.9+k*1.7)])
@@ -333,29 +367,8 @@ function packs(){
  // stepped plinth in canyon sandstone
  put('box',...F(0,.11,.55),1.4,.22,.9,'#c0561f',0,A,0);put('box',...F(0,.33,.45),1.1,.22,.55,'#d9702a',0,A,0)
  put('box',...F(0,.225,1.01),1.42,.03,.03,GOLD,0,A,0)
- // a pack: body, lower pocket, olive base, handle, straps, side pockets, strata ridges, river zipper and pull. s scales the pack.
- function pack(x,y,z,s,c1,c2,c3){
-   const L=frame(x,y,z,A),W=(u,v)=>.2*s*Math.sqrt(Math.max(0,1-(u/(.3*s))**2-((v-.5*s)/(.45*s))**2))
-   put('round',...L(0,.5*s,0),.3*s,.45*s,.2*s,c1,0,A,0)
-   put('round',...L(0,.22*s,.1*s),.26*s,.19*s,.13*s,c2,0,A,0);put('round',...L(0,.07*s,.02*s),.28*s,.08*s,.19*s,c3,0,A,0)
-   tube([L(-.08*s,.9*s,0),L(-.08*s,1.03*s,0),L(.08*s,1.03*s,0),L(.08*s,.9*s,0)],.018*s,c3,false,true)
-   for(const k of [-1,1]){
-     tube([L(k*.13*s,.85*s,-.15*s),L(k*.2*s,.5*s,-.27*s),L(k*.12*s,.1*s,-.17*s)],.022*s,c3,false,true)
-     put('round',...L(k*.3*s,.27*s,0),.06*s,.15*s,.13*s,c3,0,A,0)
-   }
-   for(const [v0,k] of [[.74,0],[.58,1],[.4,2]]){
-     const pts=[];for(let i=0;i<=6;i++){const u=(-.24+i*.08)*s,v=(v0+.04*sin(i*1.1+k*2))*s;pts.push(L(u,v,W(u,v)+.01*s))}
-     tube(pts,.013*s,k===2?'#c0561f':'#f08a3c',false,true)
-   }
-   const rv=[[-.12,.83],[.06,.73],[-.09,.62],[.08,.5],[.15,.36],[.2,.23]].map(([u,v])=>L(u*s,v*s,W(u*s,v*s)+.014*s))
-   tube(rv,.019*s,RIV,false,true)
-   put('round',...L(-.13*s,.85*s,W(-.13*s,.85*s)+.01*s),.045*s,.05*s,.01*s,'#14142a',0,A,0)               // the dark arch the river leaves
-   put('box',...L(.2*s,.2*s,W(.2*s,.2*s)+.025*s),.03*s,.055*s,.012*s,'#c9ccd2',0,A,0)                        // zipper pull
-   tube([L(.2*s,.19*s,W(.2*s,.2*s)+.03*s),L(.22*s,.1*s,W(.2*s,.2*s)+.05*s)],.007*s,'#efe0c0',false,true)
-   put('round',...L(-.08*s,.12*s,.19*s),.05*s,.03*s,.01*s,'#8a8a2a',0,A,0)                                   // the little river patch
- }
- pack(...F(0,.44,.3),1.0,OR,RUST,OLIVE)
- pack(...F(-.46,.22,.72),.55,RUST,'#7a2a1c',OLIVE)
+ daypack(...F(0,.44,.3),1.0,OR,RUST,OLIVE)
+ daypack(...F(-.46,.22,.72),.55,RUST,'#7a2a1c',OLIVE)
  // Packier P pack (#126): a cobalt P with a black outline, lime patch, orange strap and buckled pouch
  const P=frame(22.15-.42,FY+.22,36.5+.72,A),sc=.85,[px,,pz]=P(0,0,0)
  const Po=[[-.3,0],[-.02,0],[-.02,.3],[.12,.3],[.27,.38],[.32,.55],[.27,.72],[.12,.8],[-.22,.8],[-.3,.74]].map(([u,v])=>[u*sc,v*sc])
@@ -373,9 +386,10 @@ function packs(){
  // ---- #153-154 ZipZap fold-out campsite: a navy pouch opened flat like a book, with a zip border, olive carry loops,
  //      a quilted tent, orange sleeping bag, olive bottle, brass compass, three stitched trails, ring trees, a stone arch and pods.
  const Z=frame(21.3,FY+1.55,37.7,PI/2),ZA=PI/2,Zp=(k,u,v,w,rx,ry,rz,c,lit=false,rot=0)=>put(k,...Z(u,v,w),rx,ry,rz,c,0,ZA,rot,lit)
+ Zp('box',0,0,.005,1.62,1.12,.02,'#efe3c4')                                                                                  // polish3: cream mat behind the navy pouch (grayscale edge)
  Zp('box',0,0,.02,1.5,1.0,.04,'#1b2a4a')
- for(const [u,v,w,h] of [[-.7,0,.02,.9],[.7,0,.02,.9]])Zp('box',u,v,.04,.025,h,.01,'#0b0b14')
- beam(Z(-.72,.46,.045),Z(.72,.46,.045),.008,'#0b0b14');beam(Z(-.72,-.46,.045),Z(.72,-.46,.045),.008,'#0b0b14');Zp('box',0,0,.045,.012,.9,.01,'#0b0b14')
+ for(const [u,v,w,h] of [[-.7,0,.02,.9],[.7,0,.02,.9]])Zp('box',u,v,.04,.025,h,.01,'#efe3c4')
+ beam(Z(-.72,.46,.045),Z(.72,.46,.045),.008,'#efe3c4');beam(Z(-.72,-.46,.045),Z(.72,-.46,.045),.008,'#efe3c4');Zp('box',0,0,.045,.012,.9,.01,'#efe3c4')   // zip border in cream (was near-black)
  for(const s of [-1,1]){tube([Z(s*.75,.3,.02),Z(s*.88,.2,.02),Z(s*.88,-.2,.02),Z(s*.75,-.3,.02)],.03,'#7f8a35',false,true);Zp('box',s*.75,.38,.05,.05,.08,.02,'#ff7a1a')}
  Zp('round',-.5,.04,.08,.1,.25,.05,'#f0742a',false,-.55);Zp('round',-.62,.22,.09,.075,.08,.045,'#2a62d0')                              // sleeping bag and blue hood
  Zp('tri',-.2,.12,.12,.34,.24,.24,'#1f3f8a');Zp('tri',-.2,.12,.2,.22,.17,.02,'#efe3c4')                                                  // tent: navy roof, cream front
