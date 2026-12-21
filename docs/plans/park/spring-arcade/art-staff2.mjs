@@ -384,6 +384,7 @@ export default function build(){
   for(let i=0;i<6;i++)for(let j=0;j<2;j++){
    const o=(i+.5)/6,cx=b12[0]+b12[2]*o,cy=(j+.5)*1.4/2,dw=b12[2]/6-.07
    ctx.box(cx,cy,zf+.04,dw,.7-.07,.02,'#f7cf4a')
+   ctx.box(cx,cy+.2,zf+.05,dw*.7,.11,.012,'#2a2242')                  // ink backing so the scan window keeps contrast in grayscale (C37)
    ctx.box(cx,cy+.2,zf+.056,dw*.62,.07,.012,'#6ff0e6',0,0,0,true)
    ctx.box(cx+dw*.34,cy-.12,zf+.056,.05,.14,.016,'#2a2242')
   }
