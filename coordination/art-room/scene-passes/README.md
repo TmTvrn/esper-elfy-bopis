@@ -41,6 +41,8 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 
 [Set 07 · six grins, a portal, alien provisions and the race table](07/README.md)
 
+[Set 08 · backstage, night slime, sound, gifts and the crew gate](08/README.md)
+
 ## One offline comparison
 
 Run the following from the repository root after downloading the contact sheets via Git LFS.
