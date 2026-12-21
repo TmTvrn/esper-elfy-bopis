@@ -466,11 +466,185 @@ export default function build(){
     const lg=new T.Mesh(new T.PlaneGeometry(1.5,.88),new T.MeshBasicMaterial({map:tex}))
     lg.position.copy(V(-28.17,2.7,30.0));lg.rotation.y=-Math.PI/2;G.add(lg)
   }
+  // ======================================================================================================
+  // N14: TRACE GOO DRIP FROM SUSPENDED FIGURE / OVERHEAD LEAKS TO COLLECTORS & DRY ROUTE
+  // Every settled residue element sits directly beneath a gravity drip path in theatre.mjs (sluice) or
+  // the Nightsilk overhead pipe weep, keeping the amber dry grating walkway (local x -1.775..+1.775,
+  // amber guides |x| 1.745..1.935) 100% clean, obvious, and slip-free.
+  // ======================================================================================================
+  {
+    group('goo0')
+    const slimeGlossM=std(0x6bd826,{roughness:.08,emissive:0x265c0a,emissiveIntensity:.26,envMapIntensity:1.05})
+    const slimeAcidM=std(0xb9f536,{roughness:.06,emissive:0x62a810,emissiveIntensity:.42,envMapIntensity:1.15})
+    const slimeDeepM=std(0x1f6e38,{roughness:.09,emissive:0x0b2e16,emissiveIntensity:.18,envMapIntensity:.95})
+    const tealEdgeM=std(0x28c7b8,{roughness:.08,emissive:0x10544e,emissiveIntensity:.28,envMapIntensity:1.1})
+    const brassLipM=std(0xd49b46,{roughness:.24,metalness:.82,envMapIntensity:1.25})
+    const amberDryM=std(0xffc24d,{roughness:.28,emissive:0xc97b18,emissiveIntensity:.28,envMapIntensity:.65})
+    const drainIronM=std(0x0c141d,{roughness:.55,metalness:.35,envMapIntensity:.5})
+
+    const coneG=new T.ConeGeometry(1,1,8)
+    const ringG=new T.TorusGeometry(1,.16,6,20)
+    const ringThinG=new T.TorusGeometry(1,.09,6,24)
+
+    // Settled catchment meniscus puddle + raised rim collar (optional central splash crown for heavy falls).
+    const splashPool=(lx,ly,lz,r,matPool,matRim,crown=false)=>{
+      const [X,,Z]=L(lx,0,lz)
+      M(cyl,matPool,X,ly,Z,r,.016,r)
+      M(ringThinG,matRim,X,ly+.009,Z,r*.94,r*.94,r*.42,PI/2)
+      if(crown){
+        M(ringG,matRim,X,ly+.014,Z,r*.46,r*.46,r*.34,PI/2)
+        M(sph,matRim,X,ly+.021,Z,r*.18,r*.11,r*.18)
+      }
+    }
+    // Hanging lip-drip icicle with glossy top cling collar and terminal droplet bead.
+    const lipIcicle=(lx,lyTop,lz,len,r,matStem,matTip)=>{
+      const [X,,Z]=L(lx,0,lz)
+      M(sph,matStem,X,lyTop,Z,r*1.45,r*.72,r*1.45)
+      M(coneG,matStem,X,lyTop-len*.5,Z,r,len,r,PI)
+      M(sph,matTip,X,lyTop-len,Z,r*.75,r*1.05,r*.75)
+    }
+
+    // 1. GLOXNOR (suspended/braced overhead figure, theatre.mjs L606-698) -> WEST GREEN COLLECTOR TANK (y 1.335).
+    // Braced left-hand runoff fingers (z 4.53), forearm drip (-3.64, 4.96), jaw/chin/crown drools (z 6.12..6.28),
+    // and west flank cascades (-4.37, -4.00 at z 6.19).
+    for(const [lx,lz,r,crown] of [
+      [-3.57,4.53,.17,false],[-3.26,4.53,.18,false],[-2.94,4.53,.17,false],[-2.63,4.53,.16,false],
+      [-3.64,4.96,.24,true],
+      [-3.67,6.28,.21,false],[-3.32,6.28,.28,true],[-2.97,6.28,.22,false],[-3.06,6.12,.24,true],
+      [-4.37,6.19,.24,false],[-4.00,6.19,.22,false]
+    ]) splashPool(lx,1.343,lz,r,slimeGlossM,slimeAcidM,crown)
+
+    // Gloxnor cheek drip (-2.56, 3.45 -> 2.48, 6.21) hits the upper rust/iron tank rail (x -2.51..-2.47, y 1.60/1.48),
+    // wraps a glossy rim splash collar, hangs lip icicles inboard into the tank, and pools directly below at y 1.343.
+    {
+      const [rx,,rz]=L(-2.51,0,6.21)
+      M(sph,slimeGlossM,rx,1.628,rz,.095,.055,.15)
+      M(sph,slimeAcidM,rx+.02,1.535,rz,.085,.065,.13)
+      lipIcicle(-2.57,1.47,6.17,.135,.028,slimeGlossM,slimeAcidM)
+      lipIcicle(-2.55,1.48,6.26,.105,.022,slimeGlossM,slimeAcidM)
+      splashPool(-2.58,1.343,6.21,.22,slimeGlossM,slimeAcidM,true)
+    }
+
+    // 2. OVERHEAD CUT-PIPE LEAK (2.54, 5.12, 5.79) -> RAISED CATCH BASIN (2.54, 3.80, 4.78) -> WEST TANK DUMP (-3.64, 9.42).
+    // Brimming glossy meniscus inside the raised catch basin + east-rim (collector-side, x >= 2.92) splash collars & icicles.
+    splashPool(2.54,3.848,4.64,.44,slimeGlossM,slimeAcidM,true)
+    for(const [ang,len,r] of [[-.28,.19,.03],[.12,.25,.034],[.46,.22,.028],[.68,.33,.036]]){
+      const lx=2.54+.655*cos(ang), lz=4.78+.655*sin(ang)
+      const [X,,Z]=L(lx,0,lz)
+      M(sph,slimeGlossM,X,3.808,Z,.062,.038,.072)
+      lipIcicle(lx,3.79,lz,len,r,slimeGlossM,slimeAcidM)
+    }
+    // Traced basin-rim overflow drip at (3.05, 5.20) clears the z=4.3 crossing plate (ends z 4.75) and lands directly
+    // inside the east Nightsilk collector trough (x 2.30..3.60), >1.0 m clear of the dry walkway.
+    {
+      const [dx,,dz]=L(3.05,0,5.20)
+      M(sph,slimeAcidM,dx,2.22,dz,.042,.072,.042)
+      splashPool(3.05,.448,5.20,.16,slimeGlossM,slimeAcidM,true)
+    }
+    // Copper return dump into west green tank (-3.64, 2.66 -> 1.29, 9.42): prominent glossy catchment splash collar.
+    splashPool(-3.64,1.344,9.42,.46,slimeGlossM,slimeAcidM,true)
+    for(const [dx,dz,r] of [[.44,-.20,.055],[-.38,.32,.048],[.24,.45,.044]]){
+      const [X,,Z]=L(-3.64+dx,0,9.42+dz)
+      M(sph,slimeAcidM,X,1.348,Z,r,.022,r)
+    }
+
+    // 3. WEST TANK RECEDING FALLS (x -2.95), WALL SPOUTS (z 11.5, 13.9, 16.3) & RIB RIM DRIPS (x -2.60).
+    // Radii at z 11.9 (0.19) and z 13.6 (0.17) stay cleanly clear of Quiver Glop's plinth (z 12.10..13.42 at x -2.95).
+    for(const [lz,r] of [[9.9,.34],[11.9,.19],[13.6,.17],[15.0,.30],[16.15,.28],[17.1,.26]]){
+      splashPool(-2.95,1.343,lz,r,slimeGlossM,slimeAcidM,true)
+    }
+    for(const lz of [11.5,13.9,16.3]){
+      splashPool(-2.88,1.343,lz,.26,slimeGlossM,slimeAcidM,true)
+      splashPool(-3.28,1.343,lz-.15,.15,slimeGlossM,slimeAcidM,false)
+    }
+    // Rib edge drips over the west tank top rail (skip z=12.73 directly beside Quiver Glop's plinth & front sign).
+    for(const lz of [2.61,7.25,9.98,14.83,16.33,17.68]){
+      const [rx,,rz]=L(-2.51,0,lz)
+      M(sph,slimeGlossM,rx,1.622,rz,.075,.042,.11)
+      M(sph,slimeGlossM,rx+.03,1.505,rz,.065,.045,.095)
+      lipIcicle(-2.55,1.46,lz,.13,.024,slimeGlossM,slimeAcidM)
+      splashPool(-2.60,1.343,lz,.18,slimeGlossM,slimeAcidM,false)
+    }
+    // West tank lower copper-pipe weep icicles (x -2.23, y 0.50) & subtle edge-catch droplets tucked into the tank-foot
+    // drain slot at x -2.085 (strictly WEST of the brass drain-lip curb x -2.021..-2.069, zero intrusion on dry lane).
+    for(const [lz,len] of [[2.65,.15],[4.60,.17],[6.25,.16],[10.05,.14],[15.35,.15]]){
+      lipIcicle(-2.23,.505,lz,len,.022,slimeGlossM,slimeAcidM)
+      const [ex,,ez]=L(-2.085,0,lz)
+      M(cyl,slimeDeepM,ex,.014,ez,.024,.012,.085)
+      M(sph,slimeAcidM,ex,.021,ez,.016,.01,.045)
+    }
+
+    // 4. EAST OVERHEAD PIPE WEEP (x 3.45) -> NIGHTSILK TROUGH RIM SPLASH COLLARS, LIP ICICLES & RECESSED EAST DRAIN.
+    // East chrome lip splash collars, inboard hanging lip icicles & outer meniscus rings at each weep strand z.
+    for(const lz of [2.9,5.0,8.1,11.4,12.6,14.8]){
+      const [lx,,lzp]=L(3.54,0,lz)
+      M(sph,gooM,lx,.454,lzp,.078,.038,.125)
+      glint(lx-.025,.478,lzp-.02,.042,.01,.028,TEAL,.2)
+      lipIcicle(3.48,.438,lz,.048,.018,gooM,tealEdgeM)
+      const [mx,,mz]=L(3.41,0,lz)
+      M(ringThinG,gooM,mx,.446,mz,.24,.24,.10,PI/2)
+      M(sph,gooM,mx,.456,mz,.048,.032,.048)
+    }
+    // Continuous black-goo stream impact collar at (3.30, 8.8).
+    {
+      const [sx,,sz]=L(3.30,0,8.8)
+      M(ringG,gooM,sx,.454,sz,.22,.22,.16,PI/2)
+      M(ringThinG,tealEdgeM,sx,.451,sz,.30,.30,.08,PI/2)
+    }
+    // Recessed east collector drain channel between east rust curb (x 2.075) and Nightsilk plinth (x 2.30), z 2.35..14.55.
+    // Stays cleanly south of the sump base (z 14.6) and skips slats under the three crossing plates (z 4.3, 9.9, 13.6).
+    {
+      const [dx,,dz]=L(2.185,0,8.45)
+      M(cube,drainIronM,dx,.009,dz,.21,.018,12.2)
+      for(let z=2.5;z<=14.4;z+=.28){
+        if((z>3.8&&z<4.8)||(z>9.4&&z<10.4)||(z>13.1&&z<14.1))continue
+        const [gx,,gz]=L(2.185,0,z)
+        M(cube,drainIronM,gx,.020,gz,.19,.008,.065)
+      }
+    }
+    // West trough lip over-spill collars (under crest curls z 6.95, 7.45 and mid-run z 11.4), outer plinth icicles,
+    // and settled catchment meniscus puddles inside the recessed east drain gutter (x 2.21, >= 0.14 m east of brass lip).
+    for(const [lz,len] of [[6.95,.19],[7.45,.15],[11.4,.17]]){
+      const [wx,,wz]=L(2.34,0,lz)
+      M(sph,gooM,wx,.452,wz,.07,.034,.115)
+      lipIcicle(2.285,.415,lz,len,.021,gooM,tealEdgeM)
+      lipIcicle(2.285,.412,lz+.08,len*.72,.016,gooM,gooM)
+      splashPool(2.21,.015,lz,.078,gooM,tealEdgeM,false)
+    }
+    // Settled green edge-catch puddle in the recessed east drain channel near the overhead catch basin (z 5.18).
+    splashPool(2.20,.015,5.18,.072,slimeDeepM,slimeAcidM,false)
+
+    // 5. UNMISTAKABLE DRY ROUTE FRAMING: brushed brass drain-lip separators along the outer rust curbs (|x| 2.045)
+    // and clean warm-amber dry-edge highlight strips hugging the outer grating edge (|x| 1.755).
+    // Full length z 2.05..17.95 on west side; east side stops cleanly before the sump base (z 14.55 outer / 14.95 inner).
+    {
+      const [wlx,,wlz]=L(-2.045,0,10.0)
+      M(cube,brassLipM,wlx,.044,wlz,.048,.024,15.9)
+      const [wdx,,wdz]=L(-1.755,0,10.0)
+      M(cube,amberDryM,wdx,.041,wdz,.026,.012,15.9)
+
+      const [elx,,elz]=L(2.045,0,8.30)
+      M(cube,brassLipM,elx,.044,elz,.048,.024,12.5)
+      const [edx,,edz]=L(1.755,0,8.50)
+      M(cube,amberDryM,edx,.041,edz,.026,.012,12.9)
+    }
+  }
   // Night: teal curb edges along the black goo trough, plus subtle night-readability eye/constellation glints and local accents.
   {
     const gn=group('night0')
     const [X,,Z]=L(cx,0,8.75)
     for(const s of [-1,1])put('box',X+s*.63,.43,Z,.025,.02,13.0,0x2fd0c0,0,0,0,true)
+    // N14 night dry-route vs. wet-collector contrast: crisp warm-amber grating edge filaments + subtle west-tank splash glints.
+    {
+      const [wnx,,wnz]=L(-1.758,0,10.0)
+      put('box',wnx,.049,wnz,.014,.008,15.8,0xffbe4a,0,0,0,true)
+      const [enx,,enz]=L(1.758,0,8.50)
+      put('box',enx,.049,enz,.014,.008,12.8,0xffbe4a,0,0,0,true)
+      for(const [lx,lz,r] of [[-3.64,9.42,.42],[-2.58,6.21,.20],[-3.32,6.28,.25],[-2.95,9.9,.31],[-2.95,11.9,.18],[-2.95,13.6,.16],[-2.95,15.0,.27]]){
+        const [gx,,gz]=L(lx,0,lz)
+        put('band',gx,1.356,gz,r,r,.24,0x9ef532,PI/2,0,0,true)
+      }
+    }
     // Nightsilk crest & sump rim teal night highlights
     const [wx,,wz]=L(2.95,0,7.0)
     put('seed',wx+.12,1.19,wz,.18,.025,.04,'#4fe6d4',0,-.2,0,true)

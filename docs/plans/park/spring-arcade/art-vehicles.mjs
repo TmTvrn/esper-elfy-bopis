@@ -405,22 +405,90 @@ function turboPuff(g){
 function radbug(g){
  const BL='#2349e8', LIME='#b8ff2a', OR='#ff8a1c', RED='#e8212a'
  const CX=35.55, CZ=78.30, YAW=-1.15, TOP=.48
- // Grounded stepped canyon-rock terrace aligned to the crawler footprint so every treaded pod sits dead-flush at y = TOP.
+ // Grounded stepped canyon-rock terrace aligned to the crawler footprint (exact top at y = TOP = 0.48),
+ // with a recessed 0.52 m child climb-on stair notch carved strictly inside the SW (-lz) flank (zero aisle protrusion!).
  const G=rig(CX,0,CZ,YAW,1)
- G.K('box',0,.14,0,2.30,.28,1.82,'#47415b')
- G.K('box',0,.34,0,2.18,.14,1.72,'#5d5573')
- G.K('box',0,.43,0,2.08,.10,1.62,'#4f4864')   // exact top at 0.43 + 0.05 = 0.48
+ // Bottom tier (y = 0..0.28), notched at lx in [-0.26, +0.26], lz in [-0.91, -0.66] for the 0.18 m lower climb-on step
+ G.K('box',0,.14,.125,2.30,.28,1.57,'#47415b')
+ for(const sx of [-1,1])G.K('box',sx*.705,.14,-.785,.89,.28,.25,'#47415b')
+ // Middle tier (y = 0.27..0.41), notched at lx in [-0.26, +0.26], lz in [-0.86, -0.46] for the 2-riser climb-on landing
+ G.K('box',0,.34,.20,2.18,.14,1.32,'#5d5573')
+ for(const sx of [-1,1])G.K('box',sx*.675,.34,-.66,.83,.14,.40,'#5d5573')
+ // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
+ G.K('box',0,.43,.175,2.08,.10,1.27,'#4f4864')
+ for(const sx of [-1,1])G.K('box',sx*.65,.43,-.635,.78,.10,.35,'#4f4864')
  const boulders=[
   [-1.02,.18,.68,.42,.22,.36,'#6d6580'],[1.00,.18,-.64,.40,.22,.34,'#7a7290'],
   [-1.00,.16,-.68,.38,.20,.34,'#5f5873'],[1.02,.16,.66,.40,.20,.36,'#58516c'],
-  [0,.15,-.92,.58,.18,.22,'#665e7a'],[0,.15,.92,.56,.18,.22,'#5d5573']
+  [0,.15,.92,.56,.18,.22,'#5d5573']                                          // SW mid-side boulder replaced by recessed climb-on step
  ]
  for(const [x,y,z,rx,ry,rz,c] of boulders)G.K('stone',x,y,z,rx,ry,rz,c)
+ // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
+ // Step 1: h = 0.18 m (w = 0.52 m, d = 0.25 m); Step 2: h = 0.34 m (+0.16 m riser, d = 0.24 m) -> +0.14 m onto 0.48 m terrace deck
+ G.K('box',0,.09,-.785,.52,.18,.25,'#252332')                                 // step 1 dark basalt-steel riser block
+ G.K('box',0,.183,-.785,.50,.012,.23,'#171620')                               // step 1 non-slip rubber tread
+ G.K('box',0,.186,-.90,.52,.018,.026,LIME)                                    // step 1 bright lime bullnose front edge
+ G.K('box',0,.164,-.906,.48,.014,.012,LIME,true)                              // step 1 lit under-nosing guide strip
+ for(let i=0;i<3;i++)G.K('box',0,.190,-.855+i*.065,.44,.008,.022,i===1?OR:LIME) // step 1 high-contrast non-slip grip stripes
+ G.K('box',0,.17,-.57,.52,.34,.22,'#252332')                                  // step 2 riser block
+ G.K('box',0,.343,-.57,.50,.012,.22,'#171620')                                // step 2 non-slip rubber tread
+ G.K('box',0,.346,-.67,.52,.018,.026,LIME)                                    // step 2 bright lime bullnose front edge
+ G.K('box',0,.324,-.676,.48,.014,.012,LIME,true)                              // step 2 lit under-nosing guide strip
+ for(let i=0;i<3;i++)G.K('box',0,.350,-.625+i*.055,.44,.008,.022,i===1?OR:LIME) // step 2 high-contrast non-slip grip stripes
+ G.K('box',0,.485,-.42,.48,.012,.14,'#171620');G.K('box',0,.488,-.46,.50,.016,.024,LIME) // top deck landing threshold pad
+ // Low child-height twin grab-rail handhold loops flanking the step cheeks (y = 0.76..0.90 m, strictly inside lz >= -0.88)
+ for(const sx of [-1,1]){
+  G.K('post',sx*.25,.20,-.84,.045,.04,.045,GUN)
+  G.K('post',sx*.25,.49,-.48,.045,.04,.045,GUN)
+  G.TU([[sx*.25,.18,-.84],[sx*.25,.72,-.84],[sx*.25,.77,-.78],[sx*.25,.89,-.54],[sx*.25,.88,-.48],[sx*.25,.48,-.48]],.022,LIME,false,true)
+  G.M([sx*.25,.44,-.84],[sx*.25,.58,-.48],.014,GUN)                           // mid-height stiffening rail
+  G.M([sx*.25,.79,-.74],[sx*.25,.87,-.58],.028,OR)                            // tactile high-vis orange child grip sleeve
+ }
  // Crawler rig anchored squarely on top of the rock terrace (y_local = 0 => y_world = 0.48).
  const B=rig(CX,TOP,CZ,YAW,1), {K,M}=B
+ // Rugged faceted wheel-chock rock cradle & heavy steel skid track locking all 4 tyres onto the basalt terrace
+ // Heavy steel longitudinal skid channel rails under left (+lz) & right (-lz) tyre tracks (right outer rail breaks cleanly around step notch)
+ for(const sz of [-1,1]){
+  // continuous inboard runner rail
+  K('box',0,.028,sz*.385,2.06,.056,.052,GUN);K('box',0,.058,sz*.385,2.04,.012,.032,STEEL)
+  // outboard runner rail (full-length on north +lz side; split into fore/aft wheel cradles around the SW climb-on notch on -lz side)
+  if(sz>0){
+   K('box',0,.028,.735,2.06,.056,.052,GUN);K('box',0,.058,.735,2.04,.012,.032,STEEL)
+  }else{
+   for(const sx of [-1,1]){
+    K('box',sx*.65,.028,-.735,.76,.056,.052,GUN);K('box',sx*.65,.058,-.735,.74,.012,.032,STEEL)
+    K('box',sx*.275,.040,-.735,.035,.065,.065,OR)                             // bolted orange end-cap flanking step notch
+   }
+  }
+  // serrated steel skid cross-cleats under each tyre track & faceted steel/orange end skid bumpers
+  for(const cx of [-.86,-.66,-.46,.46,.66,.86])K('box',cx,.012,sz*.56,.055,.024,.34,'#3a3c4a')
+  for(const ex of [-1,1]){
+   K('box',ex*1.03,.042,sz*.56,.055,.084,.42,GUN)
+   K('box',ex*1.05,.046,sz*.56,.022,.056,.34,OR)
+   for(const dz of [-.17,.17])K('seed',ex*1.02,.072,sz*.56+dz,.024,.024,.024,STEEL)
+  }
+ }
+ // Heavy bolted cross-ties & faceted central basalt/steel rock-crest spine (low y <= 0.11, keeping 0.69 m belly daylight!)
+ for(const cx of [-.66,.66]){
+  K('box',cx,.022,0,.11,.044,1.46,GUN);K('box',cx,.046,0,.07,.012,1.38,'#4f5466')
+ }
+ K('box',0,.022,.165,.12,.044,1.17,GUN)                                       // center cross-tie stops cleanly behind step landing
+ for(const [rx,rz,sw,sh,sd] of [[-.32,0,.38,.10,.30],[.02,.06,.44,.11,.34],[.36,-.02,.36,.09,.28]]){
+  K('stone',rx,sh*.52,rz,sw*.55,sh*.65,sd*.55,'#433d57')
+ }
+ // 8 angled faceted wedge wheel-chock pockets (fore & aft of every tyre, hugging R = 0.38 tread cleanly without clipping)
+ const chock=(lx,lz,dir)=>{
+  const cx=lx+dir*.28, ry=dir>0?0:PI
+  K('saw',cx,.012,lz,.20,.19,.36,GUN,false,0,ry,0)                            // rugged faceted steel wedge chock
+  K('saw',cx+dir*.012,.024,lz,.16,.15,.375,'#3f4354',false,0,ry,0)            // faceted cheek reinforcement rib
+  K('box',cx+dir*.096,.106,lz,.024,.15,.30,OR)                                // high-vis hazard-orange outer vertical chock face
+  K('box',cx+dir*.108,.106,lz,.012,.05,.24,LIME)                              // bright lime alignment stripe
+  for(const dz of [-.185,.185])K('box',cx+dir*.04,.065,lz+dz,.11,.10,.028,STEEL) // bolted lateral tyre clamp gussets
+ }
  // 4 rugged treaded/articulated portal pods: outer tread radius = 0.35 + 0.03 = 0.38, center y = 0.38 => bottom flush at y = 0.00!
  const pod=(lx,lz)=>{
   const s=Math.sign(lz)
+  chock(lx,lz,1);chock(lx,lz,-1)
   K('post',lx,.38,lz,.35,.30,.35,'#1b1a20',false,PI/2)
   for(let i=0;i<12;i++){
    const t=i*PI/6
@@ -608,6 +676,27 @@ function turboShift(g){
  sg.K('box',0,.13,.04,1.94,.22,.05,'#08070c')
  for(const sx of [-1,1])sg.M([sx*.82,.13,.06],[sx*.82,.13,.22],.025,GUN)
  ctx.sign('Turbo Shift  ·  Hover trike',25.1,.13,77.02,1.88,.18,'#08070c',0,'#d9ff2e')
+ // Compact child climb-on step & grab-rail landing tucked into the SE drum flank (-38 deg):
+ // Strictly inside X <= 26.32 (drum east edge) & Z >= 77.27 (0.25 m north of front sign), zero aisle protrusion!
+ // Step height = 0.16 m (w = 0.48 m, d = 0.24 m), splitting the 0.28 m drum into a 0.16 m + 0.12 m climb straight to the kid footwell.
+ const ST=rig(25.1,0,78.3,-38*PI/180,1)
+ ST.K('box',1.24,.08,0,.24,.16,.48,'#251e34')                                 // low 0.16 m step plinth tucked flush into drum rim
+ ST.K('box',1.24,.164,0,.22,.010,.46,'#171522')                               // non-slip dark rubber tread pad
+ ST.K('box',1.35,.166,0,.026,.018,.48,LIME)                                   // bright lime bullnose front edge
+ ST.K('box',1.358,.145,0,.012,.014,.44,CY,true)                               // lit cyan under-nosing guide light
+ for(let i=0;i<3;i++)ST.K('box',1.18+i*.06,.170,0,.022,.008,.40,i===1?PK:CY)  // high-contrast non-slip tread grip stripes
+ // Matching non-slip top deck landing mat guiding feet onto the trike starboard footwell
+ ST.K('box',1.03,.285,0,.30,.010,.46,'#171522')
+ ST.K('box',1.17,.288,0,.026,.014,.46,LIME)
+ for(let i=0;i<3;i++)ST.K('box',.95+i*.07,.292,0,.020,.007,.38,i===1?LIME:CY)
+ // Twin compact child-height grab-rail handhold loops (y = 0.66..0.78 m, clear of trike bumper by 0.28 m)
+ for(const sz of [-1,1]){
+  ST.K('post',1.32,.18,sz*.22,.038,.04,.038,GUN)
+  ST.K('post',.98,.30,sz*.22,.038,.04,.038,GUN)
+  ST.TU([[1.32,.16,sz*.22],[1.32,.62,sz*.22],[1.27,.67,sz*.22],[1.03,.77,sz*.22],[.98,.75,sz*.22],[.98,.28,sz*.22]],.020,PK,false,true)
+  ST.M([1.32,.40,sz*.22],[.98,.50,sz*.22],.013,GUN)
+  ST.M([1.23,.69,sz*.22],[1.07,.75,sz*.22],.026,LIME)                         // high-vis lime child grip sleeve
+ }
 }
 
 // ===== R3 · Hover gear demo (Vehicles #18 Arc Forge, #21 Zoomkin, #23 Cloud Racers) ============================================================
@@ -666,16 +755,61 @@ function hoverGear(g){
   J.K('box',-.27,.10,0,.14,.16,.024,'#ff7a2a',false,0,0,-.30)
   J.K('seed',-.34,0,0,.045,.045,.045,'#5cf0ff',true)
  }
- // Arc Forge hoverboard (#18) — Left takeoff riser: lifted & banked toward the guest, clear of Chrome Fang & inside stage rim
+ // Sleek curved maritime-aerodynamic swept hull-cradle (curved twin keel ribs, flared chine pads, boat-bow keel shoe & dorsal hydrofoil)
+ // Stark contrast to Radbug's rugged faceted wheel-chock rock cradle: smooth curved nautical lines matching the skiff/hover silhouette.
+ const HULL='#202d4a', CHINE='#172036'
+ const hullCradle=(baseRig,craftRig,h,halfLen,chineZ,accent)=>{
+  const {K:BK,TU:BTU}=baseRig, {K:CK,TU:CTU}=craftRig
+  // Tapered boat-bow keel plinth shoe + glowing waterline loop flush on the stage deck
+  BK('round',0,.022,0,halfLen+.20,.028,.22,HULL)
+  BK('round',halfLen+.10,.020,0,.16,.024,.12,STEEL)
+  BK('round',-halfLen-.10,.020,0,.14,.022,.10,HULL)
+  const wloop=[]
+  for(let i=0;i<=20;i++){const t=i*2*PI/20;wloop.push([cos(t)*(halfLen+.18),.024,sin(t)*(.20-Math.abs(cos(t))*.06)])}
+  BTU(wloop,.012,accent,true,true)
+  // Curved twin keel ribs sweeping from bow shoe up along the hull belly to the stern shoe (steel outer rib + lit keel pinstripe)
+  for(const sz of [-1,1]){
+   const keelPts=[
+    baseRig.W(halfLen+.14,.032,sz*.05),
+    baseRig.W(halfLen*.56,h*.30,sz*.13),
+    craftRig.W(halfLen*.76,-.082,sz*(chineZ-.025)),
+    craftRig.W(0,-.118,sz*(chineZ-.055)),
+    craftRig.W(-halfLen*.76,-.082,sz*(chineZ-.025)),
+    baseRig.W(-halfLen*.56,h*.26,sz*.13),
+    baseRig.W(-halfLen-.14,.032,sz*.05)
+   ]
+   ctx.tube(keelPts,.034,STEEL,false,true)
+   const innerPts=[
+    baseRig.W(halfLen+.06,.042,sz*.03),
+    baseRig.W(halfLen*.48,h*.32,sz*.09),
+    craftRig.W(halfLen*.68,-.102,sz*(chineZ-.055)),
+    craftRig.W(0,-.135,sz*(chineZ-.08)),
+    craftRig.W(-halfLen*.68,-.102,sz*(chineZ-.055)),
+    baseRig.W(-halfLen*.48,h*.28,sz*.09),
+    baseRig.W(-halfLen-.06,.042,sz*.03)
+   ]
+   ctx.tube(innerPts,.022,HULL,false,true)
+   ctx.tube([keelPts[1],keelPts[2],keelPts[3],keelPts[4],keelPts[5]],.011,GL,true,true)
+  }
+  // Swept curved dorsal hydrofoil spine tying the deck keel shoe cleanly into the craft underside
+  ctx.tube([baseRig.W(-.18,.035,0),baseRig.W(-.08,h*.44,0),craftRig.W(.06,-.115,0)],.042,HULL,false,true)
+  ctx.tube([baseRig.W(-.10,.045,0),baseRig.W(0,h*.46,0),craftRig.W(.14,-.105,0)],.014,GL,true,true)
+  // Two transverse curved U-hull ribs + 4 sculpted flared chine pads hugging the craft's port & starboard hull chines
+  for(const lx of [halfLen*.70,-halfLen*.70]){
+   CTU([[lx,-.025,-chineZ-.035],[lx,-.088,-chineZ*.62],[lx,-.125,0],[lx,-.088,chineZ*.62],[lx,-.025,chineZ+.035]],.026,HULL,false,true)
+   for(const sz of [-1,1]){
+    CK('box',lx,-.042,sz*(chineZ+.02),.34,.040,.13,CHINE,false,sz*.44,0,0)     // cushioned flared maritime chine pad
+    CK('box',lx,-.056,sz*(chineZ+.028),.36,.020,.145,STEEL,false,sz*.44,0,0)  // polished curved chine backing shell
+    CK('box',lx,-.018,sz*(chineZ+.072),.32,.016,.024,accent,true,sz*.44,0,0)  // glowing flared chine edge lip
+   }
+  }
+ }
+ // Arc Forge hoverboard (#18) — Left swept hull-cradle: lifted & banked toward the guest, clear of Chrome Fang & inside stage rim
  {
   const AX=-1.35, AZ=-.55, AY=1.02
-  // slim tapered takeoff pedestal & lit lime deck halo flush on the stage
-  K('post',AX,.014,AZ,.36,.024,.36,'#1f232c')
-  K('band',AX,.026,AZ,.32,.32,.22,'#b8ff2a',true,PI/2)
-  K('flute',AX,.46,AZ,.075,.88,.075,'#2b2d3c')
-  M([AX,.86,AZ],[AX-.14,AY-.06,AZ+.06],.024,STEEL)
-  M([AX,.86,AZ],[AX+.14,AY-.04,AZ-.06],.024,STEEL)
+  const AC=rig(CX+AX,top,CZ+AZ,-.35,1)
   const A=rig(CX+AX,top+AY,CZ+AZ,-.35,1.02,{roll:.42,pitch:.14}), {K:AK,M:AM}=A
+  hullCradle(AC,A,AY,.48,.24,'#b8ff2a')
   const dia=(lx,w,y,col,lit=false)=>AK('box',lx,y,0,w,.02,w,col,lit,0,PI/4,0)
   dia(.72,.5,.0,STEEL);dia(.72,.44,.025,'#1b1b22');dia(-.72,.4,0,STEEL);dia(-.72,.34,.025,'#1b1b22')
   AK('box',0,.0,0,1.5,.05,.5,STEEL);AK('box',0,.03,0,1.5,.03,.43,'#1b1b22')
@@ -685,16 +819,12 @@ function hoverGear(g){
   for(const [x,z] of [[.2,.19],[.2,-.19],[-.6,.12],[-.6,-.12],[.75,0]])AK('seed',x,.062,z,.02,.02,.02,STEEL)
   AK('post',0,-.045,0,.36,.025,.28,'#b8ff2a',true)                            // integrated under-deck hover thruster flush to belly
  }
- // Zoomkin hover scooter (#21) — Right takeoff riser: lifted & angled clearly above Chrome Fang and inside stage rim
+ // Zoomkin hover scooter (#21) — Right swept hull-cradle: lifted & angled clearly above Chrome Fang and inside stage rim
  {
   const ZX=1.35, ZZ=-.55, ZY=.80
-  // slim tapered takeoff pedestal & lit blue deck halo flush on the stage
-  K('post',ZX,.014,ZZ,.36,.024,.36,'#1f232c')
-  K('band',ZX,.026,ZZ,.32,.32,.22,'#2f7bff',true,PI/2)
-  K('flute',ZX,.36,ZZ,.075,.68,.075,'#2b2d3c')
-  M([ZX,.66,ZZ],[ZX-.16,ZY-.03,ZZ-.05],.024,STEEL)
-  M([ZX,.66,ZZ],[ZX+.16,ZY-.05,ZZ+.05],.024,STEEL)
+  const ZC=rig(CX+ZX,top,CZ+ZZ,PI+.35,1)
   const Z=rig(CX+ZX,top+ZY,CZ+ZZ,PI+.35,1.02,{roll:-.24,pitch:.12}), {K:ZK,M:ZM}=Z
+  hullCradle(ZC,Z,ZY,.42,.20,'#2f7bff')
   ZK('box',0,0,0,1.3,.07,.4,'#14141c');ZK('box',.7,0,0,.3,.07,.3,'#14141c',false,0,PI/4,0)
   ZK('box',-.7,.04,0,.14,.04,.36,'#14141c',false,0,0,.4)
   ZK('box',0,.042,.185,1.2,.015,.024,'#ff5a1f',true);ZK('box',0,.042,-.185,1.2,.015,.024,'#ff5a1f',true)
@@ -703,6 +833,44 @@ function hoverGear(g){
   ZM([.5,.04,0],[.36,1.14,0],.04,'#14141c');ZM([.52,.04,.04],[.38,1.14,.04],.014,'#ff5a1f',true)
   ZM([.36,1.14,-.32],[.36,1.14,.32],.035,'#14141c')
   for(const sx of [-1,1])ZM([.36,1.14,sx*.2],[.36,1.14,sx*.34],.058,'#2a6cff')
+ }
+ // Central low maritime skiff demo hull-cradle deck pad (lx in [-0.58, +0.58], lz in [-1.44, -0.44], clear of Chrome Fang & totem)
+ {
+  const {TU}=B
+  K('round',0,.028,-.94,.46,.032,.52,HULL)                                    // sculpted maritime hull-floor deck base
+  K('box',0,.052,-.94,.56,.014,.64,'#171b28')                                 // non-slip stand-on skiff demo pad
+  for(let i=0;i<3;i++)K('box',0,.062,-1.14+i*.20,.38-i*.04,.008,.026,GL,true) // aqua deck grip stripes
+  for(const sx of [-1,1]){
+   // curved twin keel gunwales sweeping from pointed south prow (-1.44) to stern (-0.44)
+   TU([[0,.055,-1.44],[sx*.30,.12,-1.28],[sx*.46,.16,-.94],[sx*.36,.13,-.58],[sx*.16,.07,-.44]],.032,STEEL,false,true)
+   TU([[0,.035,-1.42],[sx*.28,.07,-1.26],[sx*.42,.10,-.94],[sx*.33,.08,-.60],[sx*.14,.04,-.46]],.014,GL,true,true)
+   // flared port & starboard maritime chine bolster pads
+   K('box',sx*.47,.12,-.94,.16,.042,.54,CHINE,false,0,0,sx*.42)
+   K('box',sx*.53,.155,-.94,.03,.020,.50,GL,true,0,0,sx*.42)
+  }
+ }
+ // Child climb-on step & grab-rail landing on the SW skiff demo edge (-132 deg):
+ // Strictly inside drum bounding envelope (X: 31.05..31.75 inside 30.66..35.34; Z: 61.28..61.96 inside 61.06..65.74 & 0.27 m north of front sign).
+ // Step height = 0.18 m (w = 0.68 m, d = 0.30 m), splitting the 0.36 m stage into two equal 0.18 m child steps with zero aisle encroachment!
+ {
+  const ST=rig(CX,0,CZ,-132*PI/180,1)
+  ST.K('box',2.39,.09,0,.30,.18,.68,HULL)                                     // 0.18 m low maritime boarding step
+  ST.K('box',2.39,.185,0,.28,.012,.64,'#171b28')                              // dark non-slip grip tread
+  ST.K('box',2.53,.188,0,.028,.018,.68,GL)                                    // bright aqua bullnose front edge
+  ST.K('box',2.542,.165,0,.012,.016,.62,GL,true)                              // lit aqua under-nosing guide light
+  for(let i=0;i<4;i++)ST.K('box',2.30+i*.062,.192,0,.022,.008,.56,i%2?'#b8ff2a':GL) // high-contrast non-slip tread stripes
+  // Matching stage-top non-slip landing mat guiding children straight onto the skiff demo deck
+  ST.K('box',2.10,.365,0,.36,.010,.64,'#171b28')
+  ST.K('box',2.27,.368,0,.028,.016,.66,GL)
+  for(let i=0;i<3;i++)ST.K('box',2.00+i*.09,.372,0,.022,.008,.54,i===1?'#b8ff2a':GL)
+  // Twin low child-height curved grab-rail handhold loops (y = 0.72..0.90 m, 0.78 m clear of Arc Forge & 0.65 m clear of Chrome Fang)
+  for(const sz of [-1,1]){
+   ST.K('post',2.48,.20,sz*.31,.042,.04,.042,HULL)
+   ST.K('post',2.02,.38,sz*.31,.042,.04,.042,HULL)
+   ST.TU([[2.48,.18,sz*.31],[2.48,.68,sz*.31],[2.42,.73,sz*.31],[2.08,.89,sz*.31],[2.02,.87,sz*.31],[2.02,.36,sz*.31]],.022,GL,false,true)
+   ST.M([2.48,.44,sz*.31],[2.02,.60,sz*.31],.014,STEEL)
+   ST.M([2.34,.77,sz*.31],[2.16,.85,sz*.31],.028,'#b8ff2a')                   // high-vis lime child grip sleeve
+  }
  }
  // Grounded front stage sign with backing bar & mounting brackets into the drum (no floating sign ends)
  const sg=rig(CX,0,CZ-2.36,0,1)
