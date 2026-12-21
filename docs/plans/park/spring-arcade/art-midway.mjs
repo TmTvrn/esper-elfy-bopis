@@ -112,14 +112,14 @@ export default function build(){
  // brass drive shaft along the front, with three small gears: the power for the whole band
  fS.part('post',0,.09,3.35,.04,6.9,.04,BRASS,PI/2)
  for(const u of [-3.0,-.75,1.5,3.1])gear(fS,u,.13,3.35,.2,8,BRASS,AMETH)
- // backdrop: plum panel on the wall with big brass gears, a lit rail and two lit pillars with globes
- fS.part('box',0,1.5,.02,7.6,2.2,.04,PLUM)
- fS.part('box',0,2.57,.05,7.6,.06,.05,'#ffb845',0,0,true)
- gear(fS,-2.35,1.55,.08,.62,14,BRASS,TAN)
- gear(fS,-1.0,1.35,.08,.5,12,COPPER,TURQ)
- gear(fS,.55,1.6,.08,.82,18,BRASS,'#ffd43a')
- gear(fS,2.2,1.4,.08,.55,12,COPPER,PINK)
- gear(fS,3.1,1.9,.08,.38,10,BRASS,LIME)
+ // backdrop: plum panel proud of the north return wall (z 34.82) with big brass gears, a lit rail and two lit pillars with globes
+ fS.part('box',0,1.5,.072,7.6,2.2,.02,PLUM)
+ fS.part('box',0,2.57,.095,7.6,.06,.05,'#ffb845',0,0,true)
+ gear(fS,-2.35,1.55,.115,.62,14,BRASS,TAN)
+ gear(fS,-1.0,1.35,.115,.5,12,COPPER,TURQ)
+ gear(fS,.55,1.6,.115,.82,18,BRASS,'#ffd43a')
+ gear(fS,2.2,1.4,.115,.55,12,COPPER,PINK)
+ gear(fS,3.1,1.9,.115,.38,10,BRASS,LIME)
  for(const s of [-1,1]){
   fS.part('box',s*3.78,1.7,.3,.28,3.4,.28,PLUM2)
   fS.part('box',s*3.78,1.7,.46,.1,3.2,.05,'#ffb845',0,0,true)
@@ -148,60 +148,106 @@ export default function build(){
   for(let i=0;i<12;i++){const z=bz-1.25+i*.23;put('seed',bx-.07,FL+ST+2.92,z,.035,.035,.035,[YEL,PINK,AQUA][i%3],0,0,0,true);put('seed',bx-.07,FL+ST+1.98,z,.035,.035,.035,[AQUA,YEL,PINK][i%3],0,0,0,true)}
  }
 
- // ---- Automatons. Shared body: bell skirt, brass belt, enamel barrel torso, chest dial, shoulder knuckles and a wind-up key on the back.
- // Original clockwork aliens: no faces, only lens eyes, antennae and keys. o.head picks the silhouette; o.dy lifts the whole figure (bandleader's plate).
+ // Linear interpolation between two 3D points.
+ const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
+ // ---- Automatons. Shared body: stepped brass gear turret seated on the deck, bell skirt, brass belt, enamel barrel torso, chest dial, shoulder knuckles and wind-up key.
+ // Original clockwork aliens: no faces, only lens eyes, antennae/crests and keys. o.dy staggers turret height; o.yaw turns toward the instrument; o.lean tilts the torso forward.
  function bot(u,v,o){
-  const c=o.c,c2=o.c2||c,t=o.t||BRASS,e=o.e||YEL,dy=o.dy||0
-  const P=(k,uu,h,vv,...r)=>fS.part(k,uu,h+dy,vv,...r)
-  if(!dy){
-   P('post',u,.02,v,.52,.04,.52,BRASS2)                     // gear plate at its feet
-   for(let k=0;k<12;k++){const a=k*tau/12;P('box',u+.55*cos(a),.03,v+.55*sin(a),.1,.05,.06,BRASS2,0,0,0)}
+  const c=o.c,c2=o.c2||c,t=o.t||BRASS,e=o.e||YEL,dy=o.dy||0,yaw=o.yaw||0,lean=o.lean||0
+  const baseH=.04+dy,R=o.podium?.7:.52,nt=o.podium?14:12
+  // Stepped clockwork gear turret grounded solidly on the stage deck (h 0..baseH) with radial teeth.
+  fS.part('post',u,baseH/2,v,R,baseH,R,BRASS2)
+  for(let k=0;k<nt;k++){
+   const a=k*tau/nt
+   put('box',...fS.at(u+(R+.038)*cos(a),baseH/2,v+(R+.038)*sin(a)),o.podium?.13:.11,baseH*.9,o.podium?.08:.06,BRASS2,0,-a,0)
   }
-  P('flute',u,.24,v,.36,.44,.36,t)
-  P('post',u,.47,v,.32,.045,.32,'#6b4318')
-  P('round',u,.86,v,.33,.42,.3,c)
-  P('post',u,.68,v,.29,.045,.29,t)
-  P('post',u,.9,v+.27,.1,.03,.1,t,0,PI/2)
-  P('post',u,.9,v+.285,.075,.03,.075,e,0,PI/2,true)
-  for(const s of [-1,1])P('seed',u+s*.33,1.1,v,.11,.11,.11,t)
-  P('post',u,1.22,v,.08,.12,.08,'#4a3320')
-  // key on the back
-  P('post',u,.95,v-.3,.03,.16,.03,BRASS,0,PI/2)
-  for(const s of [-1,1])P('round',u+s*.12,.95,v-.42,.1,.07,.025,o.k||t)
-  // heads
-  const hh=1.32
+  fS.part('post',u,baseH+.008,v,R*.86,.016,R*.86,BRASS)
+  // Local rotated frame on top of the gear turret so body, key, head and shoulders turn smoothly together.
+  const fb=frame(...fS.at(u,baseH,v),-PI/2+yaw)
+  fb.part('post',0,.025,0,.38,.04,.38,'#6b4318')                // brass mounting collar overlapping the gear plate
+  fb.part('flute',0,.23,0,.36,.44,.36,t)
+  fb.part('post',0,.46,lean*.2,.32,.045,.32,'#6b4318')
+  fb.part('round',0,.85,lean*.6,.33,.42,.3,c,0,lean*.6)
+  fb.part('post',0,.67,lean*.4,.29,.045,.29,t,0,lean*.4)
+  fb.part('post',0,.89,.27+lean*.7,.1,.03,.1,t,0,PI/2+lean*.5)
+  fb.part('post',0,.89,.285+lean*.7,.075,.03,.075,e,0,PI/2+lean*.5,true)
+  for(const s of [-1,1])fb.part('seed',s*.33,1.09,lean,.11,.11,.11,t)
+  fb.part('post',0,1.21,lean,.08,.12,.08,'#4a3320')
+  // wind-up key on the back
+  fb.part('post',0,.94,-.3+lean*.6,.03,.16,.03,BRASS,0,PI/2)
+  for(const s of [-1,1])fb.part('round',s*.12,.94,-.42+lean*.6,.1,.07,.025,o.k||t)
+  // heads and musical crest silhouettes
+  const hh=1.31,hv=lean
   if(o.head==='dome'){
-   P('dome',u,hh,v,.27,.24,.27,c2)
-   P('post',u,hh+.04,v,.28,.07,.28,'#241438')
-   P('seed',u,hh+.06,v+.22,.1,.1,.06,e,0,0,true)
-  }else if(o.head==='bean'){
-   P('round',u,hh+.14,v,.26,.3,.25,c2)
-   for(const s of [-1,0,1])P('seed',u+s*.1,hh+.2,v+.2,.065,.065,.04,e,0,0,true)
-  }else if(o.head==='bullet'){
-   P('round',u,hh+.2,v,.2,.38,.2,c2)
-   for(let i=0;i<3;i++)P('post',u,hh+.02+i*.17,v,.215,.025,.215,t)
-   P('seed',u,hh+.2,v+.17,.09,.09,.06,e,0,0,true)
-  }else if(o.head==='box'){
-   P('box',u,hh+.14,v,.5,.38,.4,c2)
+   fb.part('dome',0,hh,hv,.27,.24,.27,c2)
+   fb.part('post',0,hh+.04,hv,.28,.07,.28,'#241438')
+   fb.part('seed',0,hh+.06,hv+.22,.1,.1,.06,e,0,0,true)
+   // brass synth ear-cups and crest fin so the silhouette reads crisply above the Taffy pod
    for(const s of [-1,1]){
-    P('box',u+s*.13,hh+.18,v+.205,.14,.05,.02,e,0,0,true)
-    P('seed',u+s*.2,hh+.01,v+.2,.025,.025,.025,t)
+    fb.part('post',s*.28,hh+.09,hv,.09,.06,.09,t,PI/2)
+    fb.part('seed',s*.32,hh+.09,hv,.04,.04,.04,e,0,0,true)
+   }
+   fb.part('box',0,hh+.27,hv-.02,.045,.15,.22,t)
+   fb.part('seed',0,hh+.34,hv+.05,.04,.04,.04,e,0,0,true)
+  }else if(o.head==='bean'){
+   fb.part('round',0,hh+.14,hv,.26,.3,.25,c2)
+   fb.part('post',0,hh-.01,hv,.23,.035,.23,t)
+   for(const s of [-1,0,1])fb.part('seed',s*.1,hh+.2,hv+.2,.065,.065,.04,e,0,0,true)
+  }else if(o.head==='bullet'){
+   fb.part('round',0,hh+.2,hv,.2,.38,.2,c2)
+   for(let i=0;i<3;i++)fb.part('post',0,hh+.02+i*.17,hv,.215,.025,.215,t)
+   fb.part('seed',0,hh+.2,hv+.17,.09,.09,.06,e,0,0,true)
+   // brass acoustic finial ring crowning the tall bullet head above the yoke
+   beam(fb.at(0,hh+.38,hv),fb.at(0,hh+.52,hv),.018,t)
+   fb.part('band',0,hh+.49,hv,.11,.11,1.6,t)
+   fb.part('seed',0,hh+.55,hv,.05,.05,.05,e,0,0,true)
+  }else if(o.head==='box'){
+   fb.part('box',0,hh+.14,hv,.5,.38,.4,c2)
+   for(const s of [-1,1]){
+    fb.part('box',s*.13,hh+.18,hv+.205,.14,.05,.02,e,0,0,true)
+    fb.part('seed',s*.2,hh+.01,hv+.2,.025,.025,.025,t)
+    // angled brass percussionist crest horns
+    beam(fb.at(s*.2,hh+.33,hv),fb.at(s*.32,hh+.49,hv+.04),.018,t)
+    put('seed',...fb.at(s*.32,hh+.51,hv+.04),.048,.048,.048,e,0,0,0,true)
    }
   }else{ // spire: the bandleader
-   P('round',u,hh+.1,v,.25,.2,.23,c2)
-   P('spire',u,hh+.34,v,.19,.4,.19,c)
-   P('seed',u,hh+.14,v+.2,.1,.1,.06,e,0,0,true)
-   P('seed',u,hh+.58,v,.06,.06,.06,e,0,0,true)
+   fb.part('round',0,hh+.1,hv,.25,.2,.23,c2)
+   fb.part('post',0,hh+.19,hv,.29,.035,.29,t)                  // crisp brass drum-major cap brim
+   fb.part('spire',0,hh+.35,hv,.19,.38,.19,c)
+   fb.part('seed',0,hh+.13,hv+.2,.1,.1,.06,e,0,0,true)
+   fb.part('seed',0,hh+.57,hv,.065,.065,.065,e,0,0,true)
+   // brass bandleader shoulder epaulettes
+   for(const s of [-1,1]){
+    fb.part('box',s*.34,1.19,hv,.17,.045,.15,t,-s*.2)
+    fb.part('seed',s*.42,1.15,hv,.035,.035,.035,YEL,0,0,true)
+   }
   }
-  if(o.ant){for(const s of [-1,1]){beam(fS.at(u+s*.12,hh+dy+.38,v),fS.at(u+s*.2,hh+dy+.6,v),.012,t);P('seed',u+s*.2,hh+.62,v,.045,.045,.045,e,0,0,true)}}
+  if(o.ant){
+   // graceful arched lyre antennae
+   for(const s of [-1,1]){
+    tube([fb.at(s*.11,hh+.34,hv),fb.at(s*.24,hh+.45,hv+.02),fb.at(s*.27,hh+.58,hv+.04)],.014,t,false,true)
+    put('seed',...fb.at(s*.27,hh+.6,hv+.04),.048,.048,.048,e,0,0,0,true)
+   }
+  }
+  return {shL:fb.at(.33,1.09,lean),shR:fb.at(-.33,1.09,lean)}
  }
- // Arms: shoulder knuckle at (u+s*.33, 1.1, v) to a hand point; hands are knuckle mitts. A brass elbow in the middle.
- function arm(u,v,s,hand,col=BRASS,mallet=null,dy=0){
-  const sh=fS.at(u+s*.33,1.1+dy,v),hd=fS.at(hand[0],hand[1]+dy,hand[2]),el=[(sh[0]+hd[0])/2,(sh[1]+hd[1])/2-.08,(sh[2]+hd[2])/2]
-  beam(sh,el,.045,col);beam(el,hd,.04,col)
-  put('seed',...el,.06,.06,.06,BRASS2)
-  put('seed',...hd,.075,.075,.075,'#3a2850')
-  if(mallet){const m=fS.at(mallet[0],mallet[1]+dy,mallet[2]);beam(hd,m,.018,'#e8dcc6');put('seed',...m,.06,.06,.06,mallet[3]||PINK,0,0,0,true)}
+ // Articulated clockwork limb: explicit 3D shoulder, elbow and hand points, wrist cuff ring, knuckle mitt, optional mallet/baton.
+ function limb(sh,el,hd,col=BRASS,mallet=null){
+  beam(sh,el,.046,col);beam(el,hd,.04,col)
+  put('seed',...el,.062,.062,.062,BRASS2)
+  beam(lerp3(el,hd,.76),lerp3(el,hd,.9),.056,BRASS2)
+  put('seed',...hd,.078,.078,.078,'#3a2850')
+  if(mallet){
+   const m=mallet.tip
+   beam(hd,m,mallet.r||.018,'#e8dcc6')
+   if(mallet.star){
+    for(const roll of [0,PI/2])put('round',...m,.045,.17,.045,YEL,0,0,roll,true)
+    put('round',...m,.17,.045,.045,YEL,0,0,0,true)
+    put('seed',...m,.068,.068,.068,CREAM,0,0,0,true)
+   }else{
+    put('seed',...m,.06,.06,.06,mallet.col||PINK,0,0,0,true)
+   }
+  }
  }
  // Plate on a tilted plane face pl (from frame f), at plane coords (a,b,c).
  const ppl=(f,pl,tilt,a,b,c,w,h,key,paint)=>plateQ(...pl.P(a,b,c),w,h,qy(f.ry).multiply(qx(tilt)),key,paint)
@@ -224,9 +270,11 @@ export default function build(){
    tube(Pp,.01,'#cdeff1',false,true)
    for(let k=0;k<7;k++){const t=.25+k/7*.75,s=.03+.025*t;put('seed',...pt(t),s,s,s,k%3?col:'#fff1e8',0,0,0,true)}
   }
-  bot(-2.0,.6,{c:TEAL,c2:'#d7fff6',e:AQUA,head:'bean',ant:true,k:PINK})
-  arm(-2.0,.6,-1,[-2.3,.5,1.35],BRASS,[-2.3,.05,1.35,PINK])
-  arm(-2.0,.6,1,[-1.5,1.25,1.0])
+  // Turned toward the fountain tree: west mallet strikes the northeast coral pad while the east mallet lifts high to chime the glowing tendrils.
+  const {shR,shL}=bot(-2.02,.68,{c:TEAL,c2:'#d7fff6',e:AQUA,head:'bean',ant:true,k:PINK,dy:.08,yaw:-.34,lean:.06})
+  const padA=7*tau/8+.2,padTip=fS.at(U+.74*cos(padA),.11,Vv+.74*sin(padA))
+  limb(shR,fS.at(-2.46,.92,.96),fS.at(-2.26,.56,1.12),BRASS,{tip:padTip,col:PINK})
+  limb(shL,fS.at(-1.68,1.48,.96),fS.at(-2.02,1.62,1.28),BRASS,{tip:fS.at(-2.36,1.82,1.46),col:AQUA})
  }
  // ---- 2. Taffy Circuit pod player: a 1.0 m coral pod on a brass tripod, tilted back 23 degrees; lime cross pad, blue dial, bead loop with a fourth bead sliding on.
  {
@@ -245,10 +293,15 @@ export default function build(){
   put('seed',L[0],L[1]-.34,L[2],.06,.06,.06,PINK,0,0,0,true)
   const Lb=(du,dh)=>{const p=fS.at(U+.66+du,.9+dh,Vv-.05);put('seed',...p,.06,.06,.06,du>0?AQUA:YEL,0,0,0,true)}
   Lb(-.28,-.1);Lb(.28,-.1)
-  put('seed',...fS.at(U+.66+.18,.9+.26,Vv-.05),.06,.06,.06,VIO,0,0,0,true)
-  bot(-1.45,.7,{c:CORAL,c2:'#ffd7a8',e:PINK,head:'dome',t:BRASS,k:YEL})
-  arm(-1.45,.7,1,[-1.0,1.1,1.3])
-  arm(-1.45,.7,-1,[-1.95,1.0,1.05])
+  const bead4=fS.at(U+.66+.18,.9+.26,Vv-.05)
+  put('seed',...bead4,.06,.06,.06,VIO,0,0,0,true)
+  // Raised on a 0.18 m turret so the synth-crowned dome head clears the pod; west hand taps the lime cross pad, east arm lifts to slide the 4th violet bead.
+  const {shR,shL}=bot(-1.24,.82,{c:CORAL,c2:'#ffd7a8',e:PINK,head:'dome',t:BRASS,k:YEL,dy:.18,yaw:.16,lean:.08})
+  const padContact=pl.P(-.24,-.3,.2)
+  limb(shR,fS.at(-1.76,1.2,1.38),fS.at(-1.46,.98,1.94),BRASS)
+  beam(fS.at(-1.46,.98,1.94),padContact,.02,BRASS)
+  limb(shL,fS.at(-.56,1.54,1.22),fS.at(-.32,1.24,1.66),BRASS)
+  beam(fS.at(-.32,1.24,1.66),bead4,.02,COPPER)
  }
  // ---- 3. Echo Mix shell horn (east end): a 1.2 m spiral shell of pearl chambers on a brass yoke, a cobalt-to-tangerine light pipe, a silver dial.
  {
@@ -263,9 +316,18 @@ export default function build(){
   for(const s of [-1,1]){beam(fS.at(U+s*.7,.0,Vv-.1),fS.at(U+s*.68,1.75,Vv-.1),.04,BRASS);put('seed',...fS.at(U+s*.68,1.77,Vv-.1),.07,.07,.07,BRASS)}
   beam(fS.at(U-.68,1.77,Vv-.1),fS.at(U+.68,1.77,Vv-.1),.03,BRASS)
   fS.part('box',U,.06,Vv-.1,1.7,.1,.5,BRASS2)
-  bot(3.3,.55,{c:COB,c2:'#c9dcff',e:TAN,head:'bullet',t:BRASS,k:TAN})
-  arm(3.3,.55,-1,[U+.55,1.15,Vv-.1],COPPER)
-  arm(3.3,.55,1,[3.7,1.2,.8])
+  // Upper shell brass tuning valve and a curved copper echo horn rising out of the shell's east flank into the player's raised grip.
+  const valve=fS.at(3.12,1.48,1.62)
+  beam(fS.at(3.04,1.52,1.68),valve,.024,BRASS);put('seed',...valve,.055,.055,.055,TAN,0,0,0,true)
+  const hGrip=fS.at(3.6,1.64,1.3),hNeck=fS.at(3.55,1.8,1.45),hBell=fS.at(3.48,1.98,1.62)
+  tube([fS.at(3.52,1.22,1.66),fS.at(3.62,1.44,1.46),hGrip,hNeck],.028,COPPER,false,true)
+  const hDir=V(...hNeck).sub(V(...hBell)).normalize()
+  const hQ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),hDir)
+  put('flute',...lerp3(hNeck,hBell,.5),.15,V(...hNeck).distanceTo(V(...hBell)),.15,BRASS,hQ,0,0)
+  put('seed',...hBell,.09,.09,.09,TAN,0,0,0,true)
+  const {shR,shL}=bot(3.35,.72,{c:COB,c2:'#c9dcff',e:TAN,head:'bullet',t:BRASS,k:TAN,dy:.14,yaw:-.24,lean:.06})
+  limb(shR,fS.at(2.86,1.34,1.22),fS.at(3.1,1.48,1.56),COPPER)
+  limb(shL,fS.at(3.74,1.38,1.02),hGrip,COPPER)
  }
  // ---- 4. RIFT stone drums: a pale limestone boulder carrying three domed pucks with green leaf skins (centre 1.6x), lilac slabs behind, a lime crack of light.
  {
@@ -284,25 +346,17 @@ export default function build(){
    fS.part('box',U+s*.7,.8,Vv-.85,.5,1.35,.16,'#b9a6d8',s*.25,-.05*s)
    tube([fS.at(U+s*.5,.12,Vv-.76),fS.at(U+s*.57,.5,Vv-.76),fS.at(U+s*.47,.85,Vv-.76),fS.at(U+s*.57,1.25,Vv-.76)],.014,LIME,true)
   }
-  bot(U,.45,{c:'#6a3fa8',c2:'#cdbdf0',e:LIME,head:'box',t:BRASS,k:LIME})
-  // Catch the upbeat on one side, with the other mallet just touching the skin.
-  arm(U,.45,-1,[U-.44,1.35,1.15],BRASS,[U-.71,1.74,1.35,LIME])
-  arm(U,.45,1,[U+.46,.95,1.2],BRASS,[U+.46,.7,1.71,LIME])
+  // Raised on a 0.20 m drum riser and leaning in: high upbeat mallet on the west side, crisp flared-elbow strike contacting the east green drum skin.
+  const {shR,shL}=bot(U,.65,{c:'#6a3fa8',c2:'#cdbdf0',e:LIME,head:'box',t:BRASS,k:LIME,dy:.2,lean:.09})
+  limb(shR,fS.at(U-.58,1.56,.96),fS.at(U-.44,1.66,1.24),BRASS,{tip:fS.at(U-.66,2.04,1.44),col:LIME})
+  limb(shL,fS.at(U+.64,1.28,.98),fS.at(U+.48,1.04,1.3),BRASS,{tip:pl.P(.46,0,.27),col:LIME})
  }
- // ---- 5. The bandleader: tall spire head on a raised brass gear plate at front centre, baton arm up with a lit star tip, welcome arm out.
+ // ---- 5. The bandleader: tall spire head on a raised brass gear plate at front centre, articulated baton arm up with a lit star tip, sweeping cue arm out.
  {
-  const U=.1,Vv=2.85,dy=.2
-  fS.part('post',U,.1,Vv,.7,.2,.7,BRASS2)
-  for(let k=0;k<14;k++){const a=k*tau/14;fS.part('box',U+.74*cos(a),.1,Vv+.74*sin(a),.13,.18,.09,BRASS2,a)}
-  fS.part('post',U,.205,Vv,.6,.012,.6,BRASS)
-  bot(U,Vv,{c:'#ffb02e',c2:'#fff0c8',e:PINK,head:'spire',t:BRASS,k:PINK,dy})
-  const sh=fS.at(U+.33,1.1+dy,Vv),hd=fS.at(U+.7,1.8,Vv+.2),tip=fS.at(U+1.12,2.18,Vv+.25)
-  beam(sh,hd,.045,BRASS);put('seed',...hd,.08,.08,.08,'#3a2850')
-  beam(hd,tip,.024,CREAM)
-  for(const roll of [0,PI/2])put('round',...tip,.045,.16,.045,YEL,0,0,roll,true)
-  put('seed',...tip,.068,.068,.068,CREAM,0,0,0,true)
-  const w1=fS.at(U-.33,1.1+dy,Vv),w2=fS.at(U-.85,1.25,Vv+.35)
-  beam(w1,w2,.045,BRASS);put('seed',...w2,.08,.08,.08,'#3a2850')
+  const U=.1,Vv=2.85
+  const {shR,shL}=bot(U,Vv,{c:'#ffb02e',c2:'#fff0c8',e:PINK,head:'spire',t:BRASS,k:PINK,dy:.2,lean:.03,podium:true})
+  limb(shL,fS.at(U+.58,1.52,Vv+.13),fS.at(U+.66,1.88,Vv+.27),BRASS,{tip:fS.at(U+1.06,2.24,Vv+.37),r:.024,star:true})
+  limb(shR,fS.at(U-.66,1.18,Vv+.19),fS.at(U-.88,1.48,Vv+.49),BRASS)
  }
 
  // =====================================================================================================
@@ -382,47 +436,67 @@ export default function build(){
   // the host: frame at ring centre, facing the lifts (west, a little south of north: toward (26,28.5))
   const th=Math.atan2(28.5-HZ,26-HX),f=frame(HX,FL,HZ,th)
   const TEAL2='#22b8aa',LIL='#c9a8ff'
-  for(const s of [-1,1]){
-   f.part('flute',s*.17,.18,0,.16,.36,.16,s>0?CORAL:'#fff1c4')                   // striped bell boots
-   f.part('post',s*.17,.22,0,.165,.05,.165,s>0?'#fff1c4':CORAL)
-   f.part('post',s*.17,.36,0,.16,.03,.16,'#3a2850')                               // boot-top seam
-   f.part('round',s*.17,.62,0,.17,.3,.17,TEAL2)                                  // puffy legs
+  // Grounded contrapposto mascot stance: thick dark-plum soles flush on the ring disc (h 0.028) with forward-pointing toe domes and striped bell boots.
+  for(const [s,fu,fv] of [[-1,-.19,.08],[1,.18,-.04]]){
+   f.part('post',fu,.055,fv+.04,.185,.054,.23,'#241438')                           // rubber mascot sole seated on ring
+   f.part('dome',fu,.075,fv+.12,.165,.13,.17,s>0?CORAL:'#fff1c4')                  // forward toe cap
+   f.part('flute',fu,.23,fv,.16,.32,.16,s>0?CORAL:'#fff1c4')                       // striped bell boots
+   f.part('post',fu,.25,fv,.165,.05,.165,s>0?'#fff1c4':CORAL)
+   f.part('post',fu,.39,fv,.16,.032,.16,'#3a2850')                                 // boot-top seam
+   f.part('round',s*.16,.65,fv*.5,.17,.3,.17,TEAL2)                                // puffy legs
   }
-  f.part('round',0,1.0,0,.4,.46,.36,TEAL2)                                         // big belly suit body
-  f.part('post',0,.82,0,.35,.04,.35,'#3a2850')                                      // belt seam
-  f.part('post',0,1.34,0,.2,.06,.2,'#3a2850')
-  f.part('band',0,1.4,0,.26,.26,3.0,CORAL,0,PI/2)                                  // neck ruffle ring: the neck seam
-  f.part('box',.0,1.05,.355,.015,.62,.02,TAN)                                       // front zip line
-  for(let i=0;i<10;i++)f.part('box',.0,.78+i*.055,.36,.09,.012,.02,'#fff1c4')
-  f.part('box',.31,1.02,.2,.012,.5,.12,'#ffb02e')                                    // side seam stitched panel (right)
-  f.part('box',-.31,1.02,.2,.012,.5,.12,'#ffb02e')
-  f.part('box',0,1.12,-.35,.02,.7,.02,TAN)                                         // back zip
-  f.part('box',0,1.0,-.37,.05,.09,.02,YEL)                                          // pull tab
-  f.part('box',-.14,1.2,.325,.16,.12,.03,'#1c1230')                                 // ventilation grille on the chest
-  for(let i=0;i<4;i++)f.part('box',-.14,1.16+i*.03,.34,.14,.01,.01,TEAL2)
-  // head: big pale dome, two big stalk eyes, mesh smile panel, a chin seam, three bobbles
-  f.part('round',0,1.78,0,.38,.4,.36,LIL)
-  f.part('post',0,1.52,0,.3,.03,.3,'#3a2850')                                       // chin seam
+  f.part('round',.01,1.0,0,.4,.46,.36,TEAL2)                                       // big belly suit body
+  f.part('post',.01,.82,0,.35,.04,.35,'#3a2850')                                   // belt seam
+  f.part('post',.01,1.34,0,.2,.06,.2,'#3a2850')
+  f.part('band',.01,1.4,0,.26,.26,3.0,CORAL,0,PI/2)                                // neck ruffle ring: the neck seam
+  f.part('box',.01,1.05,.355,.015,.62,.02,TAN)                                     // front zip line
+  for(let i=0;i<10;i++)f.part('box',.01,.78+i*.055,.36,.09,.012,.02,'#fff1c4')
+  f.part('box',.32,1.02,.2,.012,.5,.12,'#ffb02e')                                  // side seam stitched panel (right)
+  f.part('box',-.3,1.02,.2,.012,.5,.12,'#ffb02e')
+  f.part('box',.01,1.12,-.35,.02,.7,.02,TAN)                                       // back zip
+  f.part('box',.01,1.0,-.37,.05,.09,.02,YEL)                                       // pull tab
+  f.part('box',-.13,1.2,.325,.16,.12,.03,'#1c1230')                                // ventilation grille on the chest
+  for(let i=0;i<4;i++)f.part('box',-.13,1.16+i*.03,.34,.14,.01,.01,TEAL2)
+  // head: playfully tilted big pale dome, two big eyes, mesh smile panel, a chin seam, three springy bobbles
+  const ht=-.085,hcs=cos(ht),hsn=sin(ht)
+  const hp=(lu,lh,lv)=>[.01+lu*hcs-(lh-1.52)*hsn,1.52+lu*hsn+(lh-1.52)*hcs,lv]
+  f.part('round',...hp(0,1.78,0),.38,.4,.36,LIL,ht)
+  f.part('post',.01,1.52,0,.3,.03,.3,'#3a2850')                                    // chin seam
   for(const s of [-1,1]){
-   f.part('seed',s*.16,1.95,.3,.1,.1,.06,'#ffffff');f.part('seed',s*.16,1.95,.345,.05,.05,.03,'#1c1230')
-   beam(f.at(s*.14,2.12,.0),f.at(s*.32,2.42,.0),.014,CORAL);put('seed',...f.at(s*.32,2.45,0),.06,.06,.06,s>0?PINK:YEL,0,0,0,true)
+   f.part('seed',...hp(s*.16,1.95,.3),.1,.1,.06,'#ffffff',ht);f.part('seed',...hp(s*.16,1.95,.345),.05,.05,.03,'#1c1230',ht)
+   tube([f.at(...hp(s*.14,2.11,0)),f.at(...hp(s*.26,2.28,.02)),f.at(...hp(s*.36,2.42,.04))],.015,CORAL,false,true)
+   put('seed',...f.at(...hp(s*.37,2.45,.04)),.062,.062,.062,s>0?PINK:YEL,0,0,0,true)
   }
-  beam(f.at(0,2.14,0),f.at(0,2.46,0),.014,CORAL);put('seed',...f.at(0,2.5,0),.06,.06,.06,AQUA,0,0,0,true)
-  for(let i=0;i<9;i++){const x=-.17+i*.0425,y=1.7-.09*(1-((x/.17)**2))*-1;f.part('box',x,1.68+.07*((x/.17)**2),.37,.05,.06,.03,'#1c1230');f.part('box',x,1.68+.07*((x/.17)**2),.386,.03,.04,.01,'#8a7ab0')}   // curved mesh smile panel
-  for(const s of [-1,1])f.part('seed',s*.2,1.76,.34,.045,.045,.02,PINK)               // cheek dots
-  // arms wide to welcome, mitt hands with three fingers, cuffs and straps at the wrists
-  for(const s of [-1,1]){
-   const sh=f.at(s*.4,1.25,0),hd=f.at(s*.86,1.85,.18)
-   beam(sh,hd,.1,TEAL2);put('seed',...sh,.13,.13,.13,TEAL2)
-   const cu=f.at(s*.8,1.76,.16);put('post',...cu,.1,.07,.1,'#3a2850',0,0,0);put('box',...f.at(s*.8,1.76,.27),.15,.04,.03,YEL)
-   for(const k of [-1,0,1])put('seed',...f.at(s*.9+k*.04,1.93+(k?0:.04),.2),.045,.05,.045,CORAL)
-   put('seed',...hd,.1,.1,.1,CORAL)
+  tube([f.at(...hp(0,2.14,0)),f.at(...hp(.04,2.31,.02)),f.at(...hp(.06,2.47,.03))],.015,CORAL,false,true)
+  put('seed',...f.at(...hp(.06,2.51,.03)),.062,.062,.062,AQUA,0,0,0,true)
+  for(let i=0;i<9;i++){
+   const x=-.17+i*.0425,yy=1.68+.07*((x/.17)**2)
+   f.part('box',...hp(x,yy,.37),.05,.06,.03,'#1c1230',ht)
+   f.part('box',...hp(x,yy,.386),.03,.04,.01,'#8a7ab0',ht)                         // curved mesh smile panel
   }
+  for(const s of [-1,1])f.part('seed',...hp(s*.2,1.76,.34),.045,.045,.02,PINK,ht)  // cheek dots
+  // lively asymmetrical greeting arms: high joyful wave on +u side, open inviting gesture on -u side, forearm-aligned wrist cuffs and splayed coral mitts
+  const v3=(a,b)=>[b[0]-a[0],b[1]-a[1],b[2]-a[2]]
+  const unit3=v=>{const l=Math.hypot(...v)||1;return [v[0]/l,v[1]/l,v[2]/l]}
+  const add3=(a,b,sc=1)=>[a[0]+b[0]*sc,a[1]+b[1]*sc,a[2]+b[2]*sc]
+  const uAxis=unit3(v3(f.at(0,0,0),f.at(1,0,0)))
+  function jArm(sh,el,hd,spread,thumbDir){
+   beam(sh,el,.095,TEAL2);beam(el,hd,.088,TEAL2)
+   put('seed',...sh,.13,.13,.13,TEAL2);put('seed',...el,.105,.105,.105,TEAL2)
+   beam(lerp3(el,hd,.7),lerp3(el,hd,.86),.098,'#3a2850')                           // forearm-aligned wrist cuff
+   beam(lerp3(el,hd,.75),lerp3(el,hd,.82),.106,YEL)                                // yellow wrist strap
+   put('seed',...hd,.105,.105,.09,CORAL)
+   const d=unit3(v3(el,hd))
+   for(const k of [-1,0,1])put('seed',...add3(add3(hd,d,.105+(k?0:.022)),spread,k*.052),.044,.048,.044,CORAL)
+   put('seed',...add3(add3(hd,d,.03),thumbDir,.095),.044,.044,.044,CORAL)
+  }
+  jArm(f.at(.39,1.24,.02),f.at(.74,1.44,.1),f.at(.86,1.94,.2),uAxis,[-uAxis[0],-uAxis[1],-uAxis[2]])
+  jArm(f.at(-.39,1.22,.02),f.at(-.68,1.06,.14),f.at(-.64,1.32,.48),uAxis,[0,1,0])
   // lanyard and staff badge on the chest: lime strap, white badge with a tick and a red edge
-  beam(f.at(-.1,1.3,.31),f.at(0,.95,.37),.012,LIME);beam(f.at(.1,1.3,.31),f.at(0,.95,.37),.012,LIME)
-  f.part('box',0,.88,.385,.2,.14,.02,'#ffffff')
-  f.part('box',0,.93,.395,.2,.035,.012,'#e53b4f')
-  facePlate(f,0,.86,.398,.17,.08,'badge',(a,w,h)=>{a.fillStyle='#fff';a.fillRect(0,0,w,h);a.fillStyle='#1c1230';a.font=`900 ${Math.round(h*.7)}px sans-serif`;a.textAlign='center';a.textBaseline='middle';a.fillText('STAFF',w/2,h/2,w*.9)})
+  beam(f.at(-.09,1.3,.31),f.at(.01,.95,.37),.012,LIME);beam(f.at(.11,1.3,.31),f.at(.01,.95,.37),.012,LIME)
+  f.part('box',.01,.88,.385,.2,.14,.02,'#ffffff')
+  f.part('box',.01,.93,.395,.2,.035,.012,'#e53b4f')
+  facePlate(f,.01,.86,.398,.17,.08,'badge',(a,w,h)=>{a.fillStyle='#fff';a.fillRect(0,0,w,h);a.fillStyle='#1c1230';a.font=`900 ${Math.round(h*.7)}px sans-serif`;a.textAlign='center';a.textBaseline='middle';a.fillText('STAFF',w/2,h/2,w*.9)})
 
   // meet-here sign west of the ring: a round lit disc on a post, with a "costumed staff" plaque
   {
@@ -448,21 +522,83 @@ export default function build(){
    for(const s of [-1,1])w.part('seed',s*.07,1.4,.15,.04,.04,.03,'#1c1230')
    beam(w.at(-.1,1.22,.1),w.at(0,.95,.19),.01,'#fff');beam(w.at(.1,1.22,.1),w.at(0,.95,.19),.01,'#fff')
    w.part('box',0,.9,.215,.12,.08,.015,'#fff');w.part('box',0,.93,.225,.12,.025,.01,'#e53b4f')
-   beam(w.at(-.25,1.12,0),w.at(-.35,.85,.15),.04,'#3a3a6a');beam(w.at(.25,1.12,0),w.at(.3,1.0,.3),.04,'#3a3a6a')
-   w.part('box',.3,1.0,.38,.2,.28,.02,'#ffd43a')
+   // articulated arms: right arm gestures politely toward Jinglebop's ring entrance; left arm holds the clipboard with schedule sheet
+   beam(w.at(-.24,1.12,0),w.at(-.34,.96,.08),.04,'#3a3a6a');beam(w.at(-.34,.96,.08),w.at(-.42,1.08,.28),.036,'#3a3a6a')
+   put('seed',...w.at(-.42,1.08,.28),.046,.046,.046,'#8fe4d8')
+   beam(w.at(.24,1.12,0),w.at(.3,.94,.12),.04,'#3a3a6a');beam(w.at(.3,.94,.12),w.at(.28,1.02,.32),.036,'#3a3a6a')
+   put('seed',...w.at(.28,1.02,.32),.046,.046,.046,'#8fe4d8')
+   w.part('box',.28,1.05,.37,.21,.28,.02,'#ffd43a',0,-.15)
+   w.part('box',.28,1.04,.385,.17,.22,.008,'#ffffff',0,-.15)
+   w.part('box',.28,1.165,.366,.08,.03,.024,BRASS2,0,-.15)
    for(const s of [-1,1]){beam(w.at(s*.08,1.55,0),w.at(s*.18,1.8,0),.012,'#2e1747');put('seed',...w.at(s*.18,1.82,0),.045,.045,.045,s>0?PINK:YEL,0,0,0,true);w.part('box',s*.19,1.42,0,.04,.16,.12,'#8fe4d8')}
    w.part('seed',0,1.42,.16,.05,.05,.03,'#ffffff')
   }
  }
- // backstage entry: a staff-only door in the north screen wall at the west end of the stage, with an amber door lamp
+ // =====================================================================================================
+ // PERFORMER ENTRANCE: timber-and-brass stage-door arch with gathered velvet curtains, porthole swing doors, warm flanking sconces and threshold mat.
+ // Mounted proud of the north return wall (south face z 34.82) on the bandstand's west flank (x 26.02..27.46); clear walk-through width 1.14 m (>= 1.1 m).
+ // =====================================================================================================
  {
-  const fd=frame(26.95,FL,34.9,-PI/2)
-  fd.part('box',0,1.1,-.03,1.05,2.25,.08,'#240f3a')
-  fd.part('box',0,1.1,.02,.88,2.1,.04,'#3b2058')
-  fd.part('box',.3,1.05,.05,.07,.16,.04,BRASS)
-  fd.part('box',0,2.28,.05,1.0,.2,.06,PLUM)
-  facePlate(fd,0,2.28,.082,.92,.16,'staff',marquee('STAFF ONLY','#e53b4f','#ffffff','#ffffff'))
-  fd.part('seed',0,2.5,.06,.07,.07,.05,'#ffb845',0,0,true)
+  const fd=frame(26.74,FL,34.82,-PI/2),TIMB='#5b3120',VELV='#8a1d4b',VELV2='#631236'
+  // Recessed backstage shadow box, warm corridor transom glow, and double swing doors with amber portholes
+  fd.part('box',0,1.22,.016,1.32,2.44,.03,'#170a28')
+  fd.part('box',0,2.35,.04,1.2,.05,.02,'#ffcf82',0,0,true)
+  for(const s of [-1,1]){
+   fd.part('box',s*.305,1.15,.046,.59,2.28,.036,'#3b1c54')                        // swing-door leaf
+   fd.part('box',s*.305,.62,.066,.46,.72,.016,'#28103c')                          // lower recessed panel
+   fd.part('box',s*.305,.16,.068,.54,.22,.016,BRASS2)                             // brass kick plate
+   fd.part('box',s*.305,1.02,.082,.38,.045,.035,BRASS)                            // brass push bar
+   fd.part('post',s*.3,1.62,.066,.13,.024,.13,BRASS,0,PI/2)                       // porthole bezel
+   fd.part('post',s*.3,1.62,.076,.098,.02,.098,'#ffd588',0,PI/2,true)             // warm backstage porthole glow
+  }
+  fd.part('box',0,1.15,.068,.02,2.28,.02,'#170a28')                               // centre meeting stile
+  // Heavy timber-and-brass jamb pilasters (inner structural width 1.24 m, outer 1.44 m: x 26.02..27.46)
+  for(const s of [-1,1]){
+   fd.part('box',s*.67,1.2,.11,.1,2.4,.22,TIMB)
+   fd.part('box',s*.67,.08,.125,.13,.16,.25,BRASS2)                               // grounded brass plinth shoe
+   fd.part('box',s*.67,.17,.12,.115,.03,.24,BRASS)
+   fd.part('box',s*.67,1.24,.222,.026,1.94,.014,BRASS)                            // front brass inlay
+   fd.part('box',s*.67,2.36,.135,.14,.1,.27,BRASS)                                // capital bracket
+  }
+  // Timber-and-brass stage-door lintel (h 2.36..2.60) with PERFORMERS · STAFF marquee, crowned by arched brass pediment (h 2.60..2.96)
+  fd.part('box',0,2.48,.12,1.48,.24,.24,TIMB)
+  fd.part('box',0,2.36,.24,1.48,.03,.03,BRASS)
+  fd.part('box',0,2.6,.24,1.48,.03,.03,BRASS)
+  fd.part('box',0,2.48,.225,1.32,.21,.05,PLUM)
+  facePlate(fd,0,2.48,.254,1.24,.17,'staff',marquee('PERFORMERS · STAFF','#7a183a','#ffd43a','#ffb845'))
+  fd.part('half',0,2.6,.12,1.44,.36,.2,PLUM)
+  for(let k=0;k<11;k++){
+   const a=.1+(PI-.2)*k/10
+   fd.part('box',.7*cos(a),2.6+.36*sin(a),.22,.16,.05,.04,BRASS,Math.atan2(-.36*cos(a),.7*sin(a)))
+  }
+  for(let k=0;k<7;k++){
+   const a=.2+(PI-.4)*k/6
+   fd.part('seed',.61*cos(a),2.6+.3*sin(a),.235,.032,.032,.032,k%2?YEL:'#ffcf78',0,0,true)
+  }
+  fd.part('seed',0,2.99,.2,.065,.065,.065,'#ffb845',0,0,true)                     // arch crown beacon
+  // Gathered velvet backstage curtains tucked tight against the jambs (inner edges +/- 0.57 -> clear width 1.14 m) + scalloped valance
+  fd.part('post',0,2.33,.18,.024,1.28,.024,BRASS,PI/2)
+  for(const s of [-1,1]){
+   fd.part('post',s*.605,1.18,.14,.036,2.28,.055,VELV)
+   fd.part('post',s*.632,1.18,.185,.032,2.28,.045,VELV2)
+   fd.part('box',s*.615,1.12,.17,.085,.045,.11,BRASS)                             // brass tie-back cinch
+   fd.part('seed',s*.595,1.06,.21,.028,.04,.028,'#ffb845',0,0,true)               // gold tassel tip
+  }
+  for(let i=0;i<5;i++)fd.part('half',-.48+i*.24,2.33,.19,.24,.11,.045,i%2?VELV2:VELV,PI)
+  // Two warm backstage wall sconces flanking the stage-door arch (clear of the west stage pillar at x 27.48)
+  for(const s of [-1,1]){
+   fd.part('box',s*.65,2.0,.225,.07,.13,.02,BRASS2)
+   beam(fd.at(s*.65,2.0,.23),fd.at(s*.65,2.06,.3),.014,BRASS)
+   fd.part('post',s*.65,2.04,.3,.05,.025,.05,BRASS2)
+   fd.part('seed',s*.65,2.11,.3,.062,.076,.062,'#ffd480',0,0,true)
+   fd.part('spire',s*.65,2.2,.3,.078,.055,.078,BRASS2)
+  }
+  // Thin cart-safe backstage threshold mat & brass threshold bar guiding performers cleanly onto the floor
+  fd.part('box',0,.007,.05,1.24,.014,.08,BRASS)
+  fd.part('box',0,.006,.45,1.36,.012,.76,'#24113a')
+  fd.part('box',0,.013,.81,1.36,.008,.045,BRASS)
+  for(const s of [-1,1])fd.part('box',s*.66,.013,.45,.045,.008,.76,BRASS)
+  for(const vv of [.28,.45,.62])fd.part('box',0,.013,vv,1.18,.006,.045,VELV)
  }
 
  // =====================================================================================================
@@ -512,9 +648,9 @@ export default function build(){
   // greeter ring
   pool(30.4,26.9,2.4,'255,200,120');pool(30.4,26.9,1.5,'255,110,190')
   lamp(30.4,8.2,26.9,'#ffe2b8',10,6)
-  // lobby edge and the blade sign
-  pool(27.6,29.2,2.0,'255,190,110')
-  lamp(27.9,8.6,32.6,'#ffd9a0',6,5)
+  // lobby edge, performer stage-door sconces and the blade sign
+  pool(27.6,29.2,2.0,'255,190,110');pool(26.74,34.2,1.5,'255,185,95')
+  lamp(27.9,8.6,32.6,'#ffd9a0',6,5);lamp(26.74,8.2,34.3,'#ffcf80',6,4.5)
  }
  group('midway1')
 }

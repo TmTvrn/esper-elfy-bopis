@@ -34,8 +34,8 @@ export function sec(x,z){
 const tint=s=>mix('#ebe5d6',s.c,.2)
 // ---- Lane rectangles [x0,x1,z0,z1]: south, north and west come from layout.json (plan seat); the spine jogs are ours --
 const rects=(k,p)=>D.items.filter(i=>i.l==='B'&&i.k===k&&(!p||i.p===p)).map(i=>[i.b[0],i.b[0]+i.b[2],i.b[1],i.b[1]+i.b[3]])
-const SPINE_TUG=[[-44.6,-38,11,14],[-44.6,-41.6,14,37],[-48,-44.6,24,27],[-47.9,-41.6,37,40],[-47.9,-44.95,40,54.8],[-52,-47.9,51.8,54.8],[-47.9,-35.5,52.05,54.8]]
-const SPINE_PED=[[-41.4,-38,16.2,18],[-41.4,-39.6,14,36.6],[-44.85,-44.15,40.3,52]]
+const SPINE_TUG=[[-44.6,-40,11,14],[-40,-38,9,14],[-44.6,-41.6,14,37],[-48,-44.6,24,27],[-47.9,-41.6,37,40],[-47.9,-44.95,40,54.8],[-52,-47.9,51.8,54.8],[-47.9,-35.5,52.05,54.8]]
+const SPINE_PED=[[-41.4,-38,16.2,18],[-41.4,-39.6,16.2,36.2],[-44.78,-44.15,40.3,52]]
 const SPUR_TUG=[[11.85,13.85,54.8,70.4]]
 const SPUR_PED=[[8.15,9.9,57,62],[8.15,11.4,66.2,70.4]]
 const TUG=[...rects('lane','TUG'),...SPINE_TUG,...SPUR_TUG]
@@ -186,7 +186,7 @@ function walls(){
  }
 }
 // ---- Floors: tugger lane, walking lane, kerbs, bollards, sector stripes and thresholds ---------------------------
-const CURBS=[[-35.5,35.5,54.8,55.2],[-35.5,35.5,51.45,51.8],[-70,-48,27.05,27.75],[-41.6,-41.4,14,36.6],[-45.05,-44.85,40.3,52]]
+const CURBS=[[-35.5,35.5,54.8,55.2],[-35.5,35.5,51.45,51.8],[-70,-48.7,27.05,27.75],[-41.6,-41.4,16.4,35.8],[-44.95,-44.78,41.0,51.4]]
 const ZEBRA=[[-37.6,-35.6,9,12,'x'],[35.8,37.8,9,12,'x'],[-39.6,-36.6,52.05,54.8,'x'],[11.85,13.85,55.2,57,'z']]
 const hit=(r,x,z,m=0)=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m
 // Visible stretches of one side of a lane rectangle: skip where another lane takes the edge.
@@ -227,12 +227,14 @@ function cutZebra([x0,x1,z0,z1],long){
 function lanes(){
  grp('shellB')
  const H=L0
+ // Mask straight centre dashes where +4 mm turning-clearance chevrons occupy the junction asphalt.
+ const turnMasked=(mx,mz)=>(mx>-48.1&&mx<-37.9&&mz>8.9&&mz<17.2)||(mx>-51.2&&mx<-41.4&&mz>23.8&&mz<44.5)||(mx>-48.1&&mx<-39.8&&mz>49.2&&mz<55.0)
  for(const r of TUG){
    const [x0,x1,z0,z1]=r
    bx(x0,x1,z0,z1,H,H+.012,GRAPH)
    for(const w of ['S','N','W','E'])side(r,w,TUG,.12,H+.012,H+.024,YEL)
-   if((x1-x0)>(z1-z0)){if(z1-z0>2.5)for(let t=x0+.8;t<x1-1;t+=2.4)bx(t,t+1.1,(z0+z1)/2-.04,(z0+z1)/2+.04,H+.012,H+.022,CREAM)}
-   else if(x1-x0>2.5)for(let t=z0+.8;t<z1-1;t+=2.4)bx((x0+x1)/2-.04,(x0+x1)/2+.04,t,t+1.1,H+.012,H+.022,CREAM)
+   if((x1-x0)>(z1-z0)){if(z1-z0>2.5)for(let t=x0+.8;t<x1-1;t+=2.4)if(!turnMasked(t+.55,(z0+z1)/2))bx(t,t+1.1,(z0+z1)/2-.04,(z0+z1)/2+.04,H+.012,H+.022,CREAM)}
+   else if(x1-x0>2.5)for(let t=z0+.8;t<z1-1;t+=2.4)if(!turnMasked((x0+x1)/2,t+.55))bx((x0+x1)/2-.04,(x0+x1)/2+.04,t,t+1.1,H+.012,H+.022,CREAM)
  }
  for(const r of PED){
    const [x0,x1,z0,z1]=r,S=sec((x0+x1)/2,(z0+z1)/2),long=(x1-x0)>(z1-z0)
@@ -256,8 +258,85 @@ function lanes(){
    const [x,z,w,d]=i.b,S=sec(x+w/2,z+d/2)
    bx(x,x+w,z-.08,z+d+.08,H,H+.03,S.c)
  }
- // a hatched shared zone where the spine tugger jog meets the plaza walk
- for(let t=-47.9;t<-39.8;t+=.9)ctx.put('box',t+.45,Y0+H+.03,38.1,.22,.01,4.0,YEL,0,0,0)
+ // ---- Crisp +4 mm proud turning-clearance markings (top at H+0.016, zero z-fighting on H+0.012 asphalt) ----
+ const MK_Y=Y0+H+.014, MK_T=.004
+ const dashLine=(x0,z0,x1,z1,step=.85,fill=.58,w=.10,col=YEL)=>{
+   const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),ang=Math.atan2(dz,dx)
+   for(let s=0;s<len-.12;s+=step){
+     const l=Math.min(step*fill,len-s),m=s+l/2
+     ctx.put('box',x0+dx/len*m,MK_Y,z0+dz/len*m,l,MK_T,w,col,0,ang,0)
+   }
+ }
+ const arcDash=(cx,cz,r,a0,a1,n,w=.10,col=YEL)=>{
+   for(let i=0;i<n;i++){
+     const s=a0+(a1-a0)*(i+.16)/n,e=a0+(a1-a0)*(i+.84)/n,m=(s+e)/2
+     const L=2*r*Math.sin(Math.abs(e-s)/2),tan=m+(a1>a0?PI/2:-PI/2)
+     ctx.put('box',cx+r*cos(m),MK_Y,cz+r*sin(m),L,MK_T,w,col,0,tan,0)
+   }
+ }
+ // Split-nose V-chevron: two non-overlapping arms so zero coplanar faces ever z-fight.
+ const chevron=(x,z,ang,span=1.08,w=.13,col=CREAM)=>{
+   const L=span*.54,off=L/2+w*.48
+   for(const sd of [-1,1]){
+     const arm=ang+sd*(PI-.66)
+     ctx.put('box',x+cos(arm)*off,MK_Y,z+sin(arm)*off,L,MK_T,w,col,0,arm,0)
+   }
+ }
+ // 1) Spine Street x Utilidor Plaza S-jog (reads clearly from bohUnderwayJunction beside both tucked parking bays)
+ dashLine(-44.25,27.5,-44.25,35.4,.85,.58,.10,YEL)
+ dashLine(-41.95,27.5,-41.95,35.4,.85,.58,.10,YEL)
+ arcDash(-44.8,35.8,2.85,.05,1.32,6,.10,YEL)
+ arcDash(-44.6,40.9,2.95,PI+.05,PI+1.15,6,.10,YEL)
+ dashLine(-44.25,35.6,-45.55,37.8,.7,.56,.10,YEL)
+ dashLine(-44.05,38.65,-45.25,40.8,.7,.56,.10,YEL)
+ dashLine(-45.25,41.2,-45.25,43.8,.8,.56,.10,YEL)
+ dashLine(-47.55,41.2,-47.55,43.8,.8,.56,.10,YEL)
+ for(const [x,z,a] of [[-43.1,28.0,PI/2],[-43.1,30.2,PI/2],[-43.1,32.4,PI/2],[-43.1,34.6,PI/2],[-43.35,36.4,2.05],[-44.55,37.9,2.25],[-45.85,39.3,1.95],[-46.4,41.4,PI/2],[-46.4,43.3,PI/2]])chevron(x,z,a,1.08,.13,CREAM)
+ // Clean pedestrian crossing bars along the north Plaza threshold (clear of S-curve chevrons, kerb and Crew desk)
+ for(let t=-43.7;t<-41.6;t+=.55)bx(t,t+.26,39.15,39.78,H+.012,H+.016,CREAM)
+ // 2) Spine Street x Tide Way SW 90-degree turning envelope (keeps clear of ST-SW portal pad z<=10.37 and ZEBRA[0])
+ arcDash(-41.0,14.5,3.25,PI+.05,1.5*PI-.05,7,.10,YEL)
+ arcDash(-41.0,14.5,.95,PI+.05,1.5*PI-.05,4,.10,YEL)
+ dashLine(-40.6,13.45,-38.3,12.15,.65,.56,.10,YEL)
+ dashLine(-40.6,11.25,-38.2,10.6,.65,.56,.10,YEL)
+ for(const [x,z,a] of [[-43.1,15.8,-PI/2],[-42.75,13.3,-.95],[-41.2,12.15,-.3],[-39.0,11.45,0],[-34.2,11.15,0]])chevron(x,z,a,1.02,.12,CREAM)
+ // 3) Spine Street x Crew Row West T-turn
+ dashLine(-50.6,24.35,-44.55,24.35,.85,.58,.10,YEL)
+ dashLine(-50.6,26.65,-44.55,26.65,.85,.58,.10,YEL)
+ for(const [x,z,a] of [[-49.6,25.5,0],[-47.4,25.5,0],[-45.2,25.5,0],[-43.1,26.2,PI/2]])chevron(x,z,a,1.02,.12,CREAM)
+ // 4) Tide Way passing & recessed cart-bay pullout envelope (reads clearly from roomUnder and bohUnderway)
+ for(const x of [-32,-28,-24,-14.5,-10.5,-6.5,-2.5,1.5,5.5,9.5,13.5])chevron(x,11.2,PI,.78,.11,CREAM)
+ for(const x of [-29.8,-27.0,-16.5,-6.5,-2.5,2.5,6.5,10.5,14.5])chevron(x,9.8,0,.78,.11,CREAM)
+ for(const [a,b] of [[-31,-26],[-9,-4],[20,25]]){
+   dashLine(a+.28,9.26,b-.28,9.26,.72,.6,.09,YEL)
+   ctx.put('box',a+.08,MK_Y,9.44,.24,MK_T,.09,YEL,0,PI/4,0)
+   ctx.put('box',b-.08,MK_Y,9.44,.24,MK_T,.09,YEL,0,-PI/4,0)
+ }
+ // 5) Spine North x Works Walk / Dock Lobby NW turning envelope (west of ZEBRA[2])
+ arcDash(-44.8,51.7,2.75,PI-.05,PI/2+.05,6,.10,YEL)
+ arcDash(-44.8,51.7,.55,PI-.05,PI/2+.05,3,.09,YEL)
+ for(const [x,z,a] of [[-46.4,50.6,PI/2],[-46.0,52.7,.85],[-44.0,53.4,0],[-41.5,53.4,0]])chevron(x,z,a,1.02,.12,CREAM)
+ // ---- Dedicated recessed parking & charging bays off the active Spine turning corridor ----
+ function chargeBay(x0,x1,z0,z1,open,S,bx0,bz0){
+   bx(x0,x1,z0,z1,.082,H+.012,'#343c4c')
+   const w=.09,i=.03
+   if(open!=='W')bx(x0+i,x0+i+w,z0+i,z1-i,H+.012,H+.016,YEL)
+   if(open!=='E')bx(x1-i-w,x1-i,z0+i,z1-i,H+.012,H+.016,YEL)
+   const sx0=open==='W'?x0+i:x0+i+w+.02, sx1=open==='E'?x1-i:x1-i-w-.02
+   if(open!=='S')bx(sx0,sx1,z0+i,z0+i+w,H+.012,H+.016,YEL)
+   if(open!=='N')bx(sx0,sx1,z1-i-w,z1-i,H+.012,H+.016,YEL)
+   // Open-entry dashed threshold and sector-colour bay corner ticks (+4 mm proud, non-overlapping)
+   if(open==='E')dashLine(x1-i-w/2,z0+.35,x1-i-w/2,z1-.35,1.05,.62,w,YEL)
+   if(open==='W')dashLine(x0+i+w/2,z0+.22,x0+i+w/2,z1-.22,.62,.62,w,YEL)
+   const tx0=open==='W'?sx0+.16:sx0+.08
+   for(const tz of [z0+.24,z1-.24])bx(tx0,tx0+.46,tz-.04,tz+.04,H+.012,H+.016,S.c)
+   // Charging bollard tucked cleanly inside the bay corner
+   bx(bx0-.12,bx0+.12,bz0-.12,bz0+.12,0,1.05,'#2c3446')
+   bx(bx0-.10,bx0+.10,bz0-.14,bz0-.10,.58,.94,'#6df0a0',true)
+   bx(bx0-.10,bx0+.10,bz0-.10,bz0+.10,1.05,1.10,'#6df0a0',true)
+ }
+ chargeBay(-47.4,-45.6,30.6,36.2,'E',SPINE,-47.18,35.95)
+ chargeBay(-40.5,-38.2,37.9,39.45,'W',SPINE,-38.40,39.20)
  // raised kerbs and bollards
  for(const [x0,x1,z0,z1] of CURBS){
    const long=(x1-x0)>(z1-z0)
@@ -268,6 +347,20 @@ function lanes(){
      for(let t=a+.6;t<b-.3;t+=2.4)long?bollard(t,(z0+z1)/2,S,1,.26):bollard((x0+x1)/2,t,S,1,.26)
    }
  }
+ // Beveled/chamfered kerb noses at the five trimmed turn apexes (stepped heights -> zero z-fighting)
+ const kerbNose=(x,z,len,wd,ang,S)=>{
+   ctx.put('box',x,Y0+.128,z,len,.256,wd,'#d7dce2',0,ang,0)
+   ctx.put('box',x,Y0+.270,z,len,.028,wd*.78,YEL,0,ang,0)
+   ctx.put('box',x,Y0+.14,z,len*.55,.08,wd+0.014,INK,0,ang,0)
+   const tx=x+cos(ang)*len/2, tz=z+sin(ang)*len/2
+   ctx.put('post',tx,Y0+.142,tz,wd/2,.284,wd/2,YEL)
+   ctx.put('post',tx,Y0+.288,tz,wd*.32,.012,wd*.32,S.c)
+ }
+ kerbNose(-48.38,27.42,.72,.24,PI/4,CREW)      // Crew Row x Spine NW chamfer
+ kerbNose(-41.39,16.29,.30,.18,-PI/4,SPINE)    // Spine x Tide Way SW chamfer
+ kerbNose(-41.39,35.91,.30,.18,PI/4,SPINE)     // Spine x Plaza jog south chamfer
+ kerbNose(-44.76,40.89,.30,.16,-PI/4,SPINE)    // Spine x Plaza jog north chamfer
+ kerbNose(-44.76,51.51,.30,.16,PI/4,SPINE)     // Spine North x Works Walk chamfer
  for(let t=57.8;t<62;t+=2.4)bollard(11.6,t,SEED)
  for(let t=66.6;t<70.2;t+=2.4)bollard(11.6,t,SEED)
  // the south island: raised median that carries the lift cores, hazard-striped edges, doors face the tugger lane
@@ -573,13 +666,13 @@ const BOARDS=[[-47.85,14.5,'E',-43,13],[-69.85,21,'E',-66,25.5],[-28.1,34,'W',-3
 const streetAt=(S,x,z)=>S===TIDE&&x>=0?'Orchard Row':S===WORKS&&x>=0?'Clock Lane':S.street
 const GATES=[
  ['z',0,13.5,8.8,TIDE,TIDE,'Tide Way','Orchard Row'],['z',0,52,9.6,WORKS,WORKS,'Works Walk','Clock Lane'],
- ['z',-38.6,14.5,6.6,SPINE,TIDE],['z',-38.2,54.9,4.0,SPINE,WORKS],['z',-48.5,23.6,12.4,CREW,SPINE],['x',11,57.7,5.6,WORKS,SEED]
+ ['z',-38.45,13.5,8.8,SPINE,TIDE,null,null,[1.0,4.25]],['z',-35.4,54.2,5.4,SPINE,WORKS],['z',-48.5,23.6,12.4,CREW,SPINE],['x',11,57.7,5.9,WORKS,SEED]
 ]
-function gate([axis,x,z,len,before,after,sb,sa]){
+function gate([axis,x,z,len,before,after,sb,sa,pillars]){
  const half=len/2,along=t=>axis==='z'?[x,z+t]:[x+t,z]
  grp('shellB')
- for(const sd of [-1,1]){
-   const [px,pz]=along(sd*(half-.15))
+ for(const off of pillars??[-(half-.15),half-.15]){
+   const [px,pz]=along(off)
    bx(px-.15,px+.15,pz-.15,pz+.15,0,3.95,mix('#d9d2c0','#2c3446',.5));bx(px-.2,px+.2,pz-.2,pz+.2,0,.2,'#2c3446')
  }
  grp('lidB')
@@ -720,14 +813,29 @@ function props(){
    const lead=[[x+.92,.6,z],[x+1.08,.54,z],[x+1.34,.32,z+.22],[x1-.56,.69,z1-.225],[x1-.42,.79,z1-.225]]
    ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.038,'#39c6cb',false,true)
  }
- // trains on the lanes
- tugger(-20,9.9,'E',3,'#ffcc33',0);tugger(18,11.2,'W',4,'#39c6cb',1)
+ // Parked vehicles tucked cleanly inside dedicated recessed charging bays (full turning room beside them)
+ tugger(-46.5,34.8,'N',2,'#ff8063',6)
+ {
+   const nose=F(-46.5,35.58,'N'),post=F(-47.06,35.95,'E')
+   nose.d(0,.6,.025,.11,.06,INK);nose.d(0,.6,.085,.07,.09,YEL);post.d(0,.79,.02,.09,.07,STEEL)
+   const lead=[[-46.5,.6,35.66],[-46.68,.48,35.78],[-46.92,.44,35.88],[-47.04,.79,35.95]]
+   ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.035,'#39c6cb',false,true)
+ }
+ tugger(-39.52,38.68,'W',0,'#39c6cb',9)
+ {
+   const tail=F(-38.70,38.68,'E'),post=F(-38.40,39.08,'S')
+   tail.d(0,.56,.02,.10,.06,INK);tail.d(0,.56,.075,.065,.08,YEL);post.d(0,.79,.02,.09,.07,STEEL)
+   const lead=[[-38.64,.56,38.68],[-38.52,.44,38.84],[-38.44,.60,38.98],[-38.40,.79,39.08]]
+   ctx.tube(lead.map(([px,h,pz])=>[px,Y0+h,pz]),.035,'#39c6cb',false,true)
+ }
+ // active trains on the straightaways, pulled clear of every turning junction and niche opening
+ tugger(-10.2,9.9,'E',2,'#ffcc33',0);tugger(18,11.2,'W',4,'#39c6cb',1)
  tugger(-22,52.6,'E',3,'#ffcc33',2);tugger(26,54.0,'W',3,'#ff8063',3)
- tugger(-60,25.0,'E',2,'#ffcc33',4);tugger(-53,26.2,'W',3,'#39c6cb',5)
- tugger(-43.1,20,'N',2,'#ff8063',6);tugger(-46.4,47,'S',3,'#ffcc33',7)
+ tugger(-60,25.0,'E',2,'#ffcc33',4);tugger(-56.2,26.15,'W',2,'#39c6cb',5)
+ tugger(-46.4,45.0,'S',2,'#ffcc33',7)
  tugger(12.85,62.5,'N',2,'#ad73db',8)
- // mirror domes at blind corners
- for(const [x,z] of [[-37.7,18.15],[-31.8,47.2],[8.2,57.2],[13.8,57.2],[-38.2,40.6],[-47.6,42.4],[-47.7,24.1]])mirror(x,z)
+ // mirror domes at blind corners (tucked clear of active tugger turning sweeps)
+ for(const [x,z] of [[-37.7,18.15],[-31.8,47.2],[8.2,57.2],[13.8,57.2],[-38.2,40.6],[-47.78,42.4],[-48.0,23.4]])mirror(x,z)
 }
 // ---- Night: LED lines on kerbs, island and walls, so the lanes read in the dark (guide §12) -------------------------
 function night(){

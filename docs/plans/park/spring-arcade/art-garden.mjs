@@ -134,14 +134,19 @@ export default function build(){
 
  // --- Focused lighting (§12 feature layer): a track of small brass downlights on the glazed lantern edge and wall,
  // each aimed at one piece of stone or stock. By day they read as brass cans; the Night button shows the cones and pools.
+ // N18a: mount the wall-wash cans on a ceiling-hung brass rail above the undulating stone cap (max y 15.96) and Ravine Club spires (top 16.03).
+ beam([34.98,Y+4.24,38.0],[34.98,Y+4.24,48.9],.03,BRASS)
+ for(const z of [38.2,41.2,45.7,48.7])beam([34.98,18.34,z],[34.98,Y+4.24,z],.014,BRASS)
  for(let i=0;i<8;i++){
    const z=38.2+i*1.5
-   can(34.98,Y+3.78,z,35.13,Y+1.9,z,26,.5)
+   beam([34.98,Y+4.24,z],[34.98,Y+4.10,z],.016,BRASS)
+   can(34.98,Y+4.10,z,35.13,Y+1.9,z,26,.5)
    glow(35.14,Y+2.4,z,.85,true)
  }
  for(const [x,z,tx,tz] of [[33.7,40,32.5,40.4],[33.7,44,32.9,44],[33.7,47,33.2,49.6]])can(x,18.05,z,tx,Y+.6,tz,30,.8)
- // Brass track beams carrying the cans.
+ // Brass track beams carrying the cans, hung cleanly from the lid2 soffit (y 18.30).
  beam([33.6,18.2,37.2],[33.6,18.2,47.3],.04,BRASS)
+ for(const z of [37.6,40.8,44.0,47.0])beam([33.6,18.34,z],[33.6,18.2,z],.018,BRASS)
  for(const z of [40,44,47])beam([33.6,18.2,z],[33.7,18.05,z],.02,BRASS)
  // --- Daylight (§12 base layer): two slanted shafts from the lantern, falling south-west to north-east like the sun.
  shaft('garden2',[28.3,19.4,39.5],[31.2,Y+.05,42.2],1.1,1.5,'#fff0b8',.055)
@@ -156,7 +161,9 @@ export default function build(){
    for(let r=0;r<7;r++){const a=-2.3+r*.34;tube([[bx-.56+cos(a)*.06,Y+.4,bz-.76],[bx-.56+cos(a)*.3,Y+.3,bz-.78],[bx-.56+cos(a)*.6,Y+.22,bz-.77+sin(a)*.04]],.012,'#f2b36a',false,true)}
    const stem=[[bx+.1,Y+1.15,bz+.1],[bx+.3,Y+2.0,bz+.0],[bx+.1,Y+3.0,bz-.2],[bx-.3,Y+3.7,bz-.5]]
    tube(stem,.06,'#3a8b4a',false,true)
-   for(const [s,a] of [[.9,0.2],[1.1,2.9]])tube([[bx+.2,Y+1.6+s*.2,bz],[bx+.2+cos(a)*.6,Y+1.7+s*.3,bz+sin(a)*.6],[bx+.2+cos(a)*1.2,Y+1.55+s*.2,bz+sin(a)*1.2+.3]],.04,DKGREEN,false,true)
+   // N18a: lift and tuck the threshold leaves above 2.25 m cart/guest headroom (min y 14.46 m) while keeping them anchored into the stem spline.
+   for(const [ox,oy,oz,s,a] of [[.25,2.42,-.07,.9,0.25],[.23,2.56,-.10,1.1,2.85]])
+     tube([[bx+ox,Y+oy,bz+oz],[bx+ox+cos(a)*.45,Y+oy+.18*s,bz+oz+sin(a)*.45],[bx+ox+cos(a)*.82,Y+oy+.08*s,bz+oz+sin(a)*.82+.12]],.04,DKGREEN,false,true)
    // blossom: a ring of petals facing south-west, black centre
    const c=[bx-.3,Y+3.7,bz-.5],n=[-.55,.2,-.8]
    const ux=[-n[2],0,n[0]],q=(a,r)=>[c[0]+ux[0]*cos(a)*r,c[1]+sin(a)*r*.9,c[2]+ux[2]*cos(a)*r]
@@ -164,18 +171,23 @@ export default function build(){
    put('round',...c,.24,.24,.24,'#241a1a')
    put('seed',...c,.12,.12,.12,'#ffb845',0,0,0,true)
  }
- // --- Canopy (§5 layer 2): copper seed lanterns on cords from the lantern frame, each with a collar of amber drips.
- for(let i=0;i<7;i++){
-   const x=26.9+rnd(i+20)*5.6,z=38.2+i*1.35,y=15.6+rnd(i)*1.6,s=.28+.14*rnd(i+4)
-   beam([x,18.35,z],[x,y+s,z],.012,'#5a4a2a')
-   // Copper husks split to expose the same amber seed as the camp lantern.
-   put('stone',x,y-s*.25,z,s*.63,s*1.14,s*.63,'#ffbd58',0,i,0,true)
-   put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
-   for(let k=0;k<4;k++){
-     const a=i+k*tau/4,dx=cos(a),dz=sin(a)
-     put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,COPPER,0,a,.27)
-     put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,AMBER,0,0,0,true)
-   }
+ // --- Canopy (§5 layer 2): copper seed lanterns on cords from the skylight frame mullions (x 28.33, 30.67; y 19.79–20.10),
+ // staggered in the open bays between the four arched boughs (z 37.6, 40.3, 43.0, 45.7) so zero cords float and no fruit/signs are obscured.
+ {
+   const m1=26+7/3, m2=26+14/3
+   const lanterns=[[m1,17.05,38.85,.36],[m2,17.40,39.20,.34],[m1,17.30,41.55,.38],[m2,16.85,41.85,.35],[m1,17.00,44.20,.37],[m2,17.35,44.55,.36],[m1,17.20,46.85,.35]]
+   lanterns.forEach(([x,y,z,s],i)=>{
+     put('post',x,19.78,z,.055,.04,.055,BRASS)
+     beam([x,19.86,z],[x,y+s,z],.012,'#5a4a2a')
+     // Copper husks split to expose the same amber seed as the camp lantern.
+     put('stone',x,y-s*.25,z,s*.63,s*1.14,s*.63,'#ffbd58',0,i,0,true)
+     put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
+     for(let k=0;k<4;k++){
+       const a=i+k*tau/4,dx=cos(a),dz=sin(a)
+       put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,COPPER,0,a,.27)
+       put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,AMBER,0,0,0,true)
+     }
+   })
  }
  // --- Terrace stage and display islands in the north bay (z 49–52): Drifting Terrace garden, Pod Guard, Rootlight.
  // Drifting Terrace (057): a stepped brick terrace under Glowcurl with a looped bonsai, downlit.
@@ -206,7 +218,7 @@ export default function build(){
  // Rootlight (056): a tall leaf-shaped glass case, soil line, glowing magenta flower above and amber roots below.
  {
    const rx=34.0,rz=50.5
-   blk(rx,Y,rz,1.1,.6,.8,STONE[1]);box(rx,Y+.62,rz,1.14,.05,.84,BRASS)
+   blk(rx,Y,rz,1.1,.6,.8,STONE[1]);box(rx,Y+.62,rz,1.14,.05,.84,BRASS);put('post',rx,Y+.69,rz,.22,.12,.22,BRASS)
    put('round',rx,Y+1.9,rz,.62,1.2,.38,'#2f6c4f');put('round',rx,Y+1.9,rz-.12,.5,1.08,.3,'#101a1a')
    put('seed',rx,Y+1.35,rz-.2,.34,.3,.1,'#4a3020');put('seed',rx,Y+2.3,rz-.2,.32,.3,.08,'#e23c9a',0,0,0,true)
    for(let k=0;k<5;k++)beam([rx,Y+1.35,rz-.22],[rx+(k-2)*.14,Y+.95,rz-.22],.012,AMBER,true)
@@ -305,16 +317,18 @@ export default function build(){
    for(const s of [-1,1])put('post',rx+s*.3,Y+.13,rz,.12,.08,.12,'#2d2a3a',0,0,Math.PI/2)
  }
  // Archways green forms with teal orbs (058): lime tendrils with a glass orb, replacing trees along the north and west edges.
- for(const [x,z,h,s] of [[14.9,46.4,2.6,1],[24.2,46.5,2.2,-1],[14.9,41.0,1.8,1],[23.4,40.9,2.0,-1]]){
+ // N18a: tuck the north-east tendril inside Mudberry's east rim (x 23.65 < X1 23.8) so it seats on the mud pad and keeps the 2 m walkway clear.
+ for(const [x,z,h,s] of [[14.9,46.4,2.6,1],[23.65,46.85,2.2,-1],[14.9,41.0,1.8,1],[23.4,40.9,2.0,-1]]){
    tube([[x,Y+.1,z],[x+s*.15,Y+h*.35,z],[x-s*.1,Y+h*.7,z+.05],[x+s*.25,Y+h*.95,z+.05],[x+s*.55,Y+h*.85,z]],.09,'#b4d62e',false,true)
    put('seed',x+s*.02,Y+h*.5,z-.12,.17,.17,.17,'#27c4c9',0,0,0,true)
  }
  // Hero plant (§5 layer 6): a big terracotta pot with a looped scroll plant, amber beads on the rim, at the east gate.
- put('flute',23.1,Y+.4,46.3,.5,.8,.5,'#b5683d');scrollPlant(23.1,Y+.85,46.3,2.0,LEAF2,LEAF,true,1.2)
- // Canopy (layer 2): berry pods on cords from the Attic ceiling over the yard.
+ put('flute',23.1,Y+.4,46.3,.5,.8,.5,'#b5683d');scrollPlant(23.1,Y+.78,46.3,2.0,LEAF2,LEAF,true,1.2)
+ // Canopy (layer 2): berry pods on cords anchored into the Attic roof soffit (y 19.67) over the play yard,
+ // lifted and held south of the Mudberry Garden Club banner (z 46.15, y 16.55–17.51) for clear cart and standing sightlines.
  for(let i=0;i<8;i++){
-   const x=15.2+i*1.15,z=42.2+3.6*rnd(i+11),y=16.2+rnd(i+3)*1.0,s=.26+.1*rnd(i+8)
-   beam([x,19.62,z],[x,y+s,z],.012,'#5a4a2a');put('seed',x,y,z,s,s*1.1,s,CLAY[(i+3)%8])
+   const x=15.2+i*1.15,z=41.4+2.8*rnd(i+11),y=17.6+rnd(i+3)*.75,s=.26+.1*rnd(i+8)
+   beam([x,19.70,z],[x,y+s,z],.012,'#5a4a2a');put('seed',x,y,z,s,s*1.1,s,CLAY[(i+3)%8])
    for(let k=0;k<3;k++)put('seed',x+cos(k*2.1)*s*.8,y+s*.4,z+sin(k*2.1)*s*.8,.07,.07,.07,BEAD[(i+k)%5])
  }
  // Air: pollen beads. Night: a warm base pool for the yard and a feature light on the letters.

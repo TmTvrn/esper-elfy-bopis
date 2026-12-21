@@ -76,7 +76,7 @@ export default function build(){
  const tote=(x,y,z,col=K.teal,a=0,w=.6,d=.4)=>{box(x,y+.15,z,w,.3,d,col,0,a,0);box(x,y+.31,z,w*.92,.04,d*.92,K.ink2,0,a,0)}
  function pallet(cx,cz,a,{y=0,cls=K.amber,h=1.6,seed=1,wrap=true}={}){
    const f=frame(cx,cz,a)
-   f.B(0,y+.07,0,1.2,.05,1,K.wood);for(const z of [-.4,0,.4])f.B(0,y+.025,z,1.2,.05,.1,'#6b5240')
+   f.B(0,y+.08,0,1.2,.06,1,K.wood);for(const z of [-.4,0,.4])f.B(0,y+.025,z,1.2,.05,.1,'#6b5240')
    const n=Math.max(1,Math.round(h/.42)),pal=['#d9a468','#c98f55','#e6c08a','#9fc0d6','#d8b27c']
    for(let l=0;l<n;l++)for(const s of [-1,1]){
      f.B(s*.29,y+.1+.42*l+.21,0,.56,.4,.92,pal[(seed+l*2+(s>0?1:0))%pal.length])
@@ -221,7 +221,8 @@ function apron(e){
   const t=new T.CanvasTexture(cv),m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}))
   m.rotation.x=-Math.PI/2;m.scale.set(e.H?30:30,17,1);m.position.copy(V(PX-3,TOP.Z3+.1,PZ+2));m.name='hullShadow';G.add(m)}
  // ---- Pallets just landed, one hanging on its straps, a crew of three guiding it down.
- pallet(PX-1.45,PZ-1.4,0,{cls:K.amber,h:1.5,seed:1});pallet(PX+1.45,PZ-1.4,.1,{cls:K.ice,h:1.8,seed:2});pallet(PX+1.45,PZ+1.4,-.08,{cls:K.frost,h:1.2,seed:3})
+ {const py=TOP.Z3+.04
+  pallet(PX-1.45,PZ-1.4,0,{y:py,cls:K.amber,h:1.5,seed:1});pallet(PX+1.45,PZ-1.4,.1,{y:py,cls:K.ice,h:1.8,seed:2});pallet(PX+1.45,PZ+1.4,-.08,{y:py,cls:K.frost,h:1.2,seed:3})}
  {const x=PX-1.45,z=PZ+1.4,y=2.6
   pallet(x,z,.2,{y,cls:K.amber,h:1.3,seed:4})
   for(const [sx,sz] of [[-.55,-.45],[.55,-.45],[-.55,.45],[.55,.45]])beam([x+sx,y+1.8,z+sz],[x+sx*.2,y+5.4,z+sz*.2],.03,K.coral)
@@ -281,22 +282,33 @@ function apron(e){
  // ---- Berths: each is a colour of its own, a number, bumpers, door lights and a pylon.
  const berths=[[57,62,'1','Returns out',K.mag,'#6e1040'],[64,69,'2','Waste',K.brown,'#5a3d25'],[71,76,'3','Inbound',K.teal,'#16626d'],[78,83,'4','Inbound',K.teal,'#16626d']]
  for(const [z0,z1,n,role,col,deep] of berths){
-   const zm=(z0+z1)/2
+   const zm=(z0+z1)/2, openDoor=n==='3'||n==='4'
    slab([-83.85,z0+.15,13.7,z1-z0-.3],TOP.B1,deep)
    for(const z of [z0+.08,z1-.28])slab([-83.9,z,13.8,.2],TOP.B2,K.cream)
    slab([-84,z0,.5,z1-z0],TOP.B2,col)
    hazard(-71.6,z0+.15,1.2,z1-z0-.3,TOP.B2,K.amber,K.ink,1)
-   for(const dz of [-1.6,1.6]){box(-70.35,.18,zm+dz,.5,.36,.9,K.ink);box(-70.35,.38,zm+dz,.5,.04,.9,K.amber)}
+   if(openDoor){
+     // Open loader doors 3 & 4: mount jamb bumpers outside the 4.50 m clear opening and clear of door chevrons.
+     for(const z of [z0-.16,z1+.16]){box(-66.2,.7,z,.24,.9,.26,K.ink);box(-66.33,.7,z,.04,.82,.2,K.amber)}
+     // Illuminated exterior berth/door plate on the west dock header (clear of y 4.80 lintel, y 5.68 trim, and SWV z<=72).
+     box(-66.29,5.24,zm,.08,.66,2.66,K.ink2)
+     box(-66.3,5.59,zm,.1,.04,2.7,K.teal,0,0,0,true);box(-66.3,4.89,zm,.1,.04,2.7,K.teal,0,0,0,true)
+     sign(`Berth ${n}  ·  Door ${n}`,-66.345,5.24,zm,2.48,.54,'#103e47',-Math.PI/2,K.cream)
+   }else{
+     for(const dz of [-1.6,1.6]){box(-70.35,TOP.B1+.18,zm+dz,.5,.36,.9,K.ink);box(-70.35,TOP.B1+.38,zm+dz,.5,.04,.9,K.amber)}
+   }
    flatLabel(n,-79.5,TOP.B2,zm,2.8,2.8,deep,K.cream)
-   flatLabel(role,-76,TOP.B2,zm-1.6,4.2,.8,deep,col==='#ff3d85'?K.cream:K.cream)
-   // pylon sign at the berth head, door light pole at the building
-   for(const dz of [-1.3,1.3])beam([-84.45,0,zm+dz],[-84.45,3.5,zm+dz],.06,K.ink)
-   sign(`Berth ${n}  ·  ${role}`,-84.5,3.55,zm,3.3,.62,deep,-Math.PI/2,K.cream)
-   box(-84.5,3.55,zm,.05,.74,3.5,col)
-   const lx=-71.2,lz=z0-.28
-   beam([lx,0,lz],[lx,3.3,lz],.055,K.ink);box(lx,3.4,lz,.3,.5,.3,K.ink2);put('seed',lx,3.52,lz+.17,.09,.09,.04,K.green,0,0,0,true);put('seed',lx,3.3,lz+.17,.09,.09,.04,K.red,0,0,0,true)
-   // wheel-stops are the bumpers; a lit floodlight bar on the door lintel pole
-   box(lx,3.75,lz,.9,.12,.2,K.cream,0,0,0,true)
+   flatLabel(role,-76,TOP.B2,zm-1.6,4.2,.8,deep,K.cream)
+   // Raised berth head pylon (clear headroom 3.74 m above berth slab, 3.38 m span) with outward & inward plates proud of bezel.
+   for(const dz of [-1.75,1.75])beam([-84.45,0,zm+dz],[-84.45,4.35,zm+dz],.06,K.ink)
+   box(-84.45,4.25,zm,.08,.78,3.6,K.ink2)
+   box(-84.45,4.65,zm,.1,.05,3.64,col,0,0,0,true);box(-84.45,3.85,zm,.1,.05,3.64,col,0,0,0,true)
+   sign(`Berth ${n}  ·  ${role}`,-84.505,4.25,zm,3.3,.62,deep,-Math.PI/2,K.cream)
+   sign(`Berth ${n}  ·  ${role}`,-84.395,4.25,zm,3.3,.62,deep,Math.PI/2,K.cream)
+   // Door light pole placed clear of the z=77 pallet road & Door 4 turning pocket (Berth 4 pole sits north at z1+0.35).
+   const lx=-71.2,lz=n==='4'?z1+.35:z0-.32
+   beam([lx,0,lz],[lx,3.65,lz],.055,K.ink);box(lx,3.75,lz,.3,.5,.3,K.ink2);put('seed',lx-.17,3.87,lz,.04,.09,.09,K.green,0,0,0,true);put('seed',lx-.17,3.65,lz,.04,.09,.09,K.red,0,0,0,true)
+   box(lx,4.1,lz,.9,.12,.2,K.cream,0,0,0,true)
  }
  // Berth 1: a hover-van, rear to the dock. Berth 2: waste skip on the berth (see waste()).
  {const f=frame(-77.4,59.6,0)
@@ -307,13 +319,14 @@ function apron(e){
   for(const z of [-.6,.6])f.K('seed',-4.9,1.0,z,.12,.12,.12,K.cream,true)
   f.B(0,.28,0,7.0,.14,2.25,K.ink)
   for(let i=0;i<4;i++)f.B(-2.4+i*1.6,.13,0,.5,.22,2.6,K.teal,true)}
- crew(-73.3,59.4,Math.PI,K.mag,{skin:1,tool:2});pallet(-72.4,58.6,0,{cls:K.mag,h:1.2,seed:7})
- // ---- Scan arch over the pallet road, in the stations' common sign style.
+ crew(-73.3,59.4,Math.PI,K.mag,{skin:1,tool:2});pallet(-72.4,58.6,0,{y:TOP.B1,cls:K.mag,h:1.2,seed:7})
+ // ---- Scan arch over the pallet road, sized for Stack Shift forklift clearance (3.61 m clear headroom, 2.56 m between posts).
  {const x=-77.2
-  for(const z of [75.75,78.25]){box(x,1.8,z,.34,3.6,.34,K.tealD);slab([x-.4,z-.4,.8,.8],TOP.Z3,K.amber)}
-  box(x,3.55,77,.45,.4,2.9,K.tealD);box(x,3.32,77,.2,.06,2.7,K.cream,0,0,0,true)
-  sign('2 · Scan',x-.26,3.95,77,2.2,.5,K.tealX,-Math.PI/2,K.cream);sign('2 · Scan',x+.26,3.95,77,2.2,.5,K.tealX,Math.PI/2,K.cream)
-  put('seed',x,3.1,77,.16,.1,.16,K.cream,0,0,0,true)}
+  for(const z of [75.55,78.45]){box(x,2.025,z,.34,4.05,.34,K.tealD);slab([x-.32,z-.32,.64,.64],TOP.Z3,K.amber)}
+  box(x,4.05,77,.45,.4,3.3,K.tealD);box(x,3.82,77,.2,.06,2.9,K.cream,0,0,0,true)
+  box(x,4.46,77,.44,.54,2.48,K.ink2)
+  sign('2 · Scan',x-.24,4.46,77,2.4,.5,K.tealX,-Math.PI/2,K.cream);sign('2 · Scan',x+.24,4.46,77,2.4,.5,K.tealX,Math.PI/2,K.cream)
+  put('seed',x,3.76,77,.14,.06,.14,K.cream,0,0,0,true)}
  // Station signs along the line, one family: 1 Unload at the pad, 2 Scan, then 3 Unpack, 4 Inspect inside.
  {beam([-85.2,0,73],[-85.2,3.9,73],.05,K.ink);sign('1 · Unload',-85.2,4.2,73,2.3,.52,K.tealX,-Math.PI/2,K.cream);sign('1 · Unload',-85.15,4.2,73,2.3,.52,K.tealX,Math.PI/2,K.cream)}
  // Tuggers waiting at the pad, one hauling a train east on the road.
@@ -324,14 +337,14 @@ function apron(e){
  // Safety rails and bollards at the south edge, dock face and the pad's south margin.
  rail(-111.9,55.9,-86,55.9,{c:K.orange})
  for(let x=-83;x<-70.5;x+=4.2)bollard(x,55.8,K.amber,.9)
- for(const z of [62.9,69.9,76.0,83.5])bollard(-70.5,z,K.amber,.95)
+ for(const z of [62.9,69.9,83.6])bollard(-70.5,z,K.amber,.95)
  // Screening and planting along the road edge (guide section 15): alien shrubs hide the car park behind the rail.
  for(let i=0;i<9;i++)plant(-110+i*3.3,0,54.8,1.0+.35*rnd(i),i%2?1:0)
  for(let i=0;i<8;i++)plant(-110+i*3.2,0,85.4,1.4+.4*rnd(i+9),i%3)
  // Props that tell stories: a spill kit, a safety eyewash, a shift board, wheel chocks and a squashed tote.
  box(-83.4,.6,60.4,.5,1.2,.4,K.red);box(-83.4,1.35,60.4,.56,.12,.46,K.cream)
  box(-86.6,.7,60.5,.1,1.4,.9,K.teal);sign('Shift board',-86.6,1.5,60.5,.9,.3,K.ink,-Math.PI/2,K.amber)
- for(let i=0;i<3;i++)put('tri',-74.9,0,77.1-.5*i+.5,.3,.2,.3,K.amberD)
+ for(let i=0;i<3;i++)put('tri',-74.6,TOP.B1,57.55+.4*i,.3,.2,.3,K.amberD)
  tote(-92.5,.0,79.2,K.coral,.4)
 }
 
@@ -360,22 +373,24 @@ function dockInterior(e){
  for(let x=-47.5;x>-62;x-=3)chevron(x,I2+.012,64.75,Math.PI,K.cream,.45)
  // Clean lanes in the east cage: one per temperature class, ready lamps at the heads.
  const lanes=[[-55.9,'C1','Ambient',K.amber],[-52.9,'C2','Chilled',K.ice],[-49.9,'C3','Frozen',K.frost],[-46.9,'C4','Free',K.lime]]
- // A single crossbar leaves the four lane centres open for pallet traffic.
- for(const x of [-57,-54.4,-51.4,-48.4,-45.4])beam([x,I1,66.85],[x,3.26,66.85],.045,K.steelD)
- box(-51.2,3.28,66.85,11.7,.13,.16,K.ink2)
+ // A single crossbar leaves the four lane centres open for pallet traffic (3.47 m clear headroom above I1).
+ for(const x of [-57,-54.4,-51.4,-48.4,-45.4])beam([x,I1,66.85],[x,4.18,66.85],.045,K.steelD)
+ box(-51.2,4.2,66.85,11.7,.13,.16,K.ink2)
  for(const [x,id,name,c] of lanes){
    slab([x-1.1,66.9,2.2,12.8],I1,'#35603a');slab([x-1.1,66.9,.1,12.8],I2,K.lime);slab([x+1,66.9,.1,12.8],I2,K.lime)
    slab([x-1.1,66.9,2.2,.4],I2,c)
    for(let z=71.5;z<79;z+=3.2)arrow(x,I2+.01,z,Math.PI/2,K.lime,.55)
-   box(x,2.95,66.85,2.15,.55,.14,K.ink2)
-   put('seed',x+.9,2.95,66.77,.09,.09,.04,id==='C4'?K.green:K.amber,0,0,0,true)
-   sign(`${id} · ${name}`,x-.14,2.95,66.77,1.78,.4,'#1f3a28',0,c)
+   box(x,3.85,66.85,2.15,.55,.14,K.ink2)
+   put('seed',x+.9,3.85,66.77,.09,.09,.04,id==='C4'?K.green:K.amber,0,0,0,true)
+   sign(`${id} · ${name}`,x-.14,3.85,66.77,1.78,.4,'#1f3a28',0,c)
  }
- for(const [x,z,cl,s] of [[-55.9,73.6,K.amber,1],[-55.9,76.6,K.amber,2],[-52.9,73.6,K.ice,3],[-49.9,73.6,K.frost,4]])pallet(x,z,0,{y:I1,cls:cl,h:1.2+.4*rnd(s),seed:s+5})
+ // Clean-lane pallets grounded flush on I1 (0.105 m); C1 north slot carries a flush 2-tier stack (0.105..2.895 m).
+ for(const [x,z,cl,h,s] of [[-55.9,73.6,K.amber,1.3,1],[-55.9,76.6,K.amber,1.26,2],[-52.9,73.6,K.ice,1.35,3],[-52.9,76.6,K.ice,1.3,6],[-49.9,73.6,K.frost,1.6,4],[-49.9,76.6,K.frost,1.26,7]])pallet(x,z,0,{y:I1,cls:cl,h,seed:s+5})
+ pallet(-55.9,76.6,.02,{y:I1+1.395,cls:K.amber,h:1.26,seed:14})
  // release aisle to BACK and the OPS lifts
  slab([-57,80,12.5,2],I1,'#35603a');slab([-57,80,12.5,.1],I2,K.lime);slab([-57,81.9,12.5,.1],I2,K.lime)
  for(let x=-55;x<-45;x+=2.8)chevron(x,I2+.012,81,0,K.cream,.9)
- sign('Clean stock  ▶  OPS lifts',-44.2,3.6,81,3.6,.62,'#1f3a28',-Math.PI/2,K.lime)
+ sign('Clean stock  ▶  OPS lifts',-44.44,3.6,81,3.6,.62,'#1f3a28',-Math.PI/2,K.lime)
  hazard(-45,79.9,.7,2.2,I2,K.amber,K.ink,1)
  rail(-57,66.9,-57,79.7,{c:K.teal,step:2.3,h:1.1})
  // The freight lift tower sits on the south wall: a sign and a hazard apron on its north face.
@@ -401,23 +416,27 @@ function dockInterior(e){
   box(x0+w/2,hh+.62,z0+d/2,1.0,.05,.05,K.amber,0,0,0,true)
   sign('Quarantine',-62.65,3.35,z0-.2,3.6,.75,K.magD,Math.PI,K.cream)
   sign('Damaged  ·  returns  ·  hold',-62.65,2.88,z0-.19,3.6,.3,K.ink,Math.PI,K.mag)
-  pallet(-63.3,68.2,.3,{cls:K.mag,h:1.2,seed:9,wrap:false})
+  pallet(-63.3,68.2,.3,{y:I1,cls:K.mag,h:1.2,seed:9,wrap:false})
   box(-61.0,.3,67.0,.9,.6,.8,'#c98f55',.2,.5,.15);box(-61.9,.25,68.6,.8,.5,.7,'#d9a468',-.2,1.1,.1);box(-60.5,.2,68.9,.7,.4,.7,'#e6c08a',.1,.2,-.3)
   box(-63.7,.12,66.4,1.2,.05,.2,K.wood,0,.5,.08);box(-62.9,.1,66.0,1.0,.04,.2,K.wood,0,-.4,0)
   put('post',-62.2,I2+.01,66.9,.9,.02,.7,'#9cf26e',0,0,0,true)
-  tote(-61.4,0,66.2,K.coral,.6,.6,.4)
+  tote(-61.4,I1,66.2,K.coral,.6,.6,.4)
   box(-64.1,1.1,68.9,.04,.6,.8,K.cream);box(-64.05,1.15,68.9,.04,.3,.5,K.red)
  }
- // ---- Receiving at the west doors (berths 3 and 4): levellers, hazard edges, door lights, pallets landed.
+ // ---- Receiving at the west doors (berths 3 and 4): levellers, flush lintel headers & plates above y 4.80 m, clear loader throats.
  for(const [z0,z1,n] of [[71.2,75.8,'3'],[78.2,82.8,'4']]){
    const zm=(z0+z1)/2
    slab([-64.7,z0,1.9,z1-z0],I2,K.steel);hazard(-64.7,z0,.5,z1-z0,I3,K.amber,K.ink,1)
-   box(-64.55,5.1,zm,.2,.5,.9,K.ink2);put('seed',-64.43,5.2,zm-.18,.09,.09,.04,K.green,0,0,0,true);put('seed',-64.43,5.2,zm+.18,.09,.09,.04,K.red,0,0,0,true)
-   sign(`Door ${n}`,-64.78,4.5,zm,1.6,.38,K.ink2,Math.PI/2,K.teal)
+   box(-64.94,4.92,zm,.12,.24,4.8,K.ink2);box(-64.875,4.83,zm,.02,.06,4.6,K.amber,0,0,0,true)
+   box(-64.94,5.42,zm,.1,.6,2.3,K.ink2)
+   box(-64.92,5.74,zm,.1,.04,2.34,K.teal,0,0,0,true);box(-64.92,5.1,zm,.1,.04,2.34,K.teal,0,0,0,true)
+   sign(`Door ${n}  ·  Berth ${n}`,-64.875,5.42,zm,2.12,.48,'#103e47',Math.PI/2,K.cream)
+   box(-64.9,6.04,zm,.2,.38,.86,K.ink2);put('seed',-64.79,6.04,zm-.18,.04,.09,.09,K.green,0,0,0,true);put('seed',-64.79,6.04,zm+.18,.04,.09,.09,K.red,0,0,0,true)
  }
- for(const [x,z,cl,s] of [[-62.4,73.3,K.amber,11],[-61.0,74.7,K.ice,12],[-62.4,80.0,K.frost,13],[-62.4,81.6,K.amber,14],[-60.6,80.8,K.ice,15]])pallet(x,z,rnd(s)*.2,{cls:cl,h:1.4+.5*rnd(s),seed:s})
- {const f=frame(-61.2,76.7,.4);f.B(0,.1,0,1.1,.06,.5,K.red);f.B(-.5,.35,0,.06,.5,.4,K.red);f.M([-.5,.5,0],[-.95,1.0,0],.03,K.ink)} // hand pallet jack
- for(const [x,z,a,s] of [[-60.5,72.7,Math.PI,1],[-60.5,79.4,0,0]])crew(x,z,a,K.lime,{skin:s,tool:s?1:2})
+ // Stage landed receiving pallets on the pier island between Doors 3 & 4 (grounded on I1, clear of both open door lanes & turning radii).
+ for(const [x,z,cl,h,s] of [[-63.7,76.95,K.amber,1.3,11],[-62.2,76.95,K.ice,1.6,12]])pallet(x,z,0,{y:I1,cls:cl,h,seed:s})
+ {const f=frame(-60.6,76.95,0);f.B(0,I1+.05,0,1.1,.06,.5,K.red);f.B(-.5,I1+.3,0,.06,.5,.4,K.red);f.M([-.5,I1+.45,0],[-.95,I1+.95,0],.03,K.ink)} // hand pallet jack
+ for(const [x,z,a,s] of [[-60.3,71.55,Math.PI/2,1],[-60.2,77.95,Math.PI/2,0]])crew(x,z,a,K.lime,{y:I1,skin:s,tool:s?1:2})
  // ---- South intake tables. The three prep footprints end at z 64.4.
  // Keep the work at the staffed edge, with the hood supported from the rear.
  const top=1.05
@@ -454,12 +473,13 @@ function dockInterior(e){
  beam([-48.5,3.2,63.4],[-48.5,2.6,63.4],.035,K.steelD)
  box(-48.5,2.5,63.4,.3,.2,.3,K.ink2)
  put('seed',-48.5,2.38,63.4,.08,.04,.08,K.red,0,0,0,true)
- // Scan gate across the inbound aisle: the same arch as the apron, same colour (one rule for every checkpoint).
+ // Scan gate across the inbound aisle: sized for Stack Shift clearance (3.515 m clear headroom above I1, 2.24 m clear width).
  {const z=70.2
-  for(const x of [-59.45,-57.35]){box(x,1.75,z,.3,3.5,.3,K.tealD);slab([x-.35,z-.35,.7,.7],I3,K.amber)}
-  box(-58.4,3.5,z,2.5,.34,.4,K.tealD);box(-58.4,3.28,z,2.2,.06,.16,K.cream,0,0,0,true)
-  sign('2 · Scan',-58.4,3.9,z-.22,2.2,.5,K.tealX,0,K.cream);sign('2 · Scan',-58.4,3.9,z+.22,2.2,.5,K.tealX,Math.PI,K.cream)
-  for(const x of [-59.0,-57.8])put('seed',x,2.8,z,.12,.1,.12,K.cream,0,0,0,true)}
+  for(const x of [-59.65,-57.15]){box(x,1.975,z,.26,3.95,.26,K.tealD);slab([x-.28,z-.28,.56,.56],I3,K.amber)}
+  box(-58.4,3.95,z,2.86,.34,.4,K.tealD);box(-58.4,3.75,z,2.4,.06,.16,K.cream,0,0,0,true)
+  box(-58.4,4.35,z,2.28,.54,.4,K.ink2)
+  sign('2 · Scan',-58.4,4.35,z-.22,2.2,.5,K.tealX,0,K.cream);sign('2 · Scan',-58.4,4.35,z+.22,2.2,.5,K.tealX,Math.PI,K.cream)
+  for(const x of [-59.0,-57.8])put('seed',x,3.68,z,.1,.06,.1,K.cream,0,0,0,true)}
  // Totes that go home: roll cages at the east end beside the lift, cardboard going to the baler chute at the west wall.
  for(let i=0;i<3;i++)rollCage(-45.1,61.6+i*1.05,Math.PI/2,{cls:[K.sky,K.teal,K.lime][i],n:2})
  {const f=frame(-62.8,70.4,0)
@@ -510,7 +530,10 @@ function waste(e){
   for(let i=0;i<3;i++)f.B(-1.4+i*.3,.4,-.96,.1,.5,.04,K.cream)
   put('seed',-1.9,2.3,0,.12,.1,.12,K.amber,0,0,0,true)}
  sign('Baler',-76.1,2.9,67.45,1.4,.34,K.brownD,Math.PI,K.cream)
- for(let i=0;i<3;i++){const y=.1+i*.82;pallet(-72.9,67.0,0,{h:.01,cls:K.brown,seed:1,wrap:false});box(-72.9,y+.55+.1*0,67.0,1.2,.78,1.1,'#caa06a');box(-72.9,y+.55,67.0,1.22,.06,1.12,K.ink);box(-72.9,y+.3,67.0,1.22,.06,1.12,K.ink)}
+ // Three strapped cardboard bales stacked flush on one wooden pallet grounded on TOP.B1 (0.08..2.46 m), clear of model.mjs pallet at (-72.6, 67.5).
+ {const bx=-72.8,bz=65.1,y0=TOP.B1
+  box(bx,y0+.075,bz,1.24,.05,1.14,K.wood);for(const dz of [-.42,0,.42])box(bx,y0+.025,bz+dz,1.24,.05,.1,'#6b5240')
+  for(let i=0;i<3;i++){const by=y0+.1+i*.76;box(bx,by+.38,bz,1.2,.76,1.1,'#caa06a');box(bx,by+.54,bz,1.22,.05,1.12,K.ink);box(bx,by+.22,bz,1.22,.05,1.12,K.ink)}}
  // Stream bins by colour, wheeled, with lids: cardboard, plastics, organics, general, trays.
  ;[[K.brown,0],[K.sky,1],[K.lime,2],[K.slateD,3],[K.frost,4]].forEach(([c,i])=>{
    const x=-83.3+i*1.0,z=65.35
@@ -571,8 +594,12 @@ function dug(e){
    put('saw',-75.9,y+.12,z0+3.9,10.6,.7,7.8,'#6b7096')
    box(-81.28,y,z0+3.9,.1,.5,7.8,c);box(-81.3,y,z0+3.9,.06,.3,7.5,c,0,0,0,true)
    for(const j of [0,1]){
-     const zm=z0+1.9+j*4
-     sign(`Bay ${k*2+j+1}`,-81.36,y-.62,zm,2.1,.52,'#251e40',-Math.PI/2,c)
+     const zm=z0+1.9+j*4, sy=y-.54
+     for(const dz of [-.92,.92])beam([-81.3,sy+.3,zm+dz],[-81.3,y-.24,zm+dz],.022,K.steelD)
+     box(-81.3,sy,zm,.08,.6,2.24,K.ink2)
+     box(-81.3,sy+.31,zm,.1,.04,2.28,c,0,0,0,true);box(-81.3,sy-.31,zm,.1,.04,2.28,c,0,0,0,true)
+     sign(`Bay ${k*2+j+1}`,-81.355,sy,zm,2.1,.5,'#1a1533',-Math.PI/2,c)
+     sign(`Bay ${k*2+j+1}`,-81.245,sy,zm,2.1,.5,'#1a1533',Math.PI/2,c)
    }
    for(const z of [z0-.1,z0+7.9])for(const x of [-71.3,-80.6])beam([x,0,z],[x,y-.12,z],.09,K.steelD)
    for(let x=-79.4;x<-71.5;x+=2.6)box(x,y-.14,z0+3.9,.5,.05,7.0,'#ffe9bb',0,0,0,true)
@@ -694,7 +721,7 @@ function dug(e){
 // the paths between stations, a teal landing ring as the landmark, and colour accents on the cage and bays.
 // ======================================================================================================
 function nightLayer(e){
- const {to,pool,K,H}=e
+ const {to,box,pool,K,H}=e
  let g=to('nightSite')
  const [PX,,PZ]=H
  // Landmark: the pad ring glows teal; beacons throw amber halos.
@@ -704,15 +731,40 @@ function nightLayer(e){
  for(const [x,z] of [[-84.3,63],[-84.3,70],[-84.3,78.5],[-97.5,60.4],[-98.8,70],[-91,79.2],[-108,79.3],[-104.5,60]])pool(g,x,0,z,6.5,'225,240,255')
  for(let x=-82;x<-68;x+=4.5)pool(g,x,.0,77,2.0,'255,190,110')
  for(let x=-108;x<-90;x+=4.4)pool(g,x,0,82,2.0,'255,190,110')
- // Accent: berth colours on the dock face, door lights.
- for(const [z,rgb] of [[59.5,'255,61,133'],[66.5,'200,130,70'],[73.5,'47,196,178'],[80.5,'47,196,178']])pool(g,-72,0,z,3.6,rgb,1.5,1)
- // Drive Up: warm pools under each canopy pair, coloured heads at the bay posts, amber on the hold stalls.
- for(let k=0;k<4;k++)pool(g,-75.8,0,k*8+4,5.6,['47,196,178','255,184,69','255,117,131','90,169,255'][k],1.4,1.4)
- for(let i=0;i<8;i++)pool(g,-72.5,1.2,i*4+2,1.3,'255,230,170')
+ // Accent: berth colours on the dock face, door lights, and crisp lit night bezels on berth & exterior door plates.
+ for(const [z,rgb,col] of [[59.5,'255,61,133',K.mag],[66.5,'200,130,70',K.amber],[73.5,'47,196,178',K.teal],[80.5,'47,196,178',K.teal]]){
+   pool(g,-72,0,z,3.6,rgb,1.5,1)
+   for(const dz of [-1.83,1.83])box(-84.45,4.25,z+dz,.12,.84,.05,col,0,0,0,true)
+   box(-84.515,4.69,z,.04,.04,3.72,K.cream,0,0,0,true)
+ }
+ for(const zm of [73.5,80.5]){
+   for(const dz of [-1.36,1.36])box(-66.31,5.24,zm+dz,.1,.74,.05,K.cream,0,0,0,true)
+   box(-66.35,5.635,zm,.04,.04,2.78,K.cream,0,0,0,true)
+ }
+ // Drive Up: warm pools under each canopy pair, lit bay-plate & post bezels, amber on the hold stalls.
+ const dugCol=[K.teal,K.amber,K.coral,K.sky]
+ for(let k=0;k<4;k++){
+   const y=3.7-(k%2)*.35, sy=y-.54, c=dugCol[k]
+   pool(g,-75.8,0,k*8+4,5.6,['47,196,178','255,184,69','255,117,131','90,169,255'][k],1.4,1.4)
+   for(const j of [0,1]){
+     const zm=k*8+2+j*4
+     for(const dz of [-1.15,1.15])box(-81.3,sy,zm+dz,.12,.66,.05,c,0,0,0,true)
+     box(-81.36,sy+.35,zm,.04,.035,2.34,K.cream,0,0,0,true)
+   }
+ }
+ for(let i=0;i<8;i++){
+   const zm=i*4+2
+   pool(g,-72.5,1.2,zm,1.3,'255,230,170')
+   for(const dy of [-.255,.255])box(-72.5,.64+dy,zm,.32,.035,.48,K.cream,0,0,0,true)
+ }
  for(let z=10.5;z<21;z+=3)pool(g,-91,0,z,1.8,'255,184,69')
  pool(g,-84.2,0,25,5,'225,240,255');pool(g,-84.2,0,10,5,'225,240,255');pool(g,-91.2,0,30.5,2.5,'255,190,110')
  g=to('night0')
- // Dock interior: cool white at the pads and lane, a magenta wash on the quarantine cage, lime down the clean lanes.
+ // Dock interior: cool white at the pads and lane, lit night bezels on interior Door 3 & 4 plates, magenta on quarantine, lime on clean lanes.
+ for(const zm of [73.5,80.5]){
+   for(const dz of [-1.18,1.18])box(-64.92,5.42,zm+dz,.1,.68,.05,K.cream,0,0,0,true)
+   box(-64.87,5.785,zm,.04,.04,2.42,K.cream,0,0,0,true)
+ }
  for(const [x,z] of [[-62,74],[-62,81],[-54,65.8],[-47,65.8],[-55.9,74],[-49.9,74]])pool(g,x,0,z,4.6,'225,240,255')
  pool(g,-62,0,67.5,4.0,'255,61,133',1.2,1.1)
  for(const x of [-55.9,-52.9,-49.9,-46.9])pool(g,x,0,72,2.2,'166,224,91',1,2.6)

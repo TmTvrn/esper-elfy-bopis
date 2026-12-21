@@ -274,6 +274,19 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   if(name)f.label(name,0,hp*.52,d/2+.014,Math.min(w-.3,1.9),.26)
  }
  const FY=12.08,SOUTH=-PI/2,NORTH=PI/2
+ // N05c helpers: crisp physical standoffs (6-14 mm) and tapered riser stanchions in any face frame f.
+ const SILVER='#d2d9df',STEEL='#8a95a1',GOLD='#d9a63a',GOLD2='#b98425',PLUM_BACK='#241330',PLUM_DEEP='#170d20',SHADOW='#0e0914'
+ function standoff(f,u,h,vBack,gap=.01,r=.012,rim=SILVER){
+  f.disc(u,h,vBack+.0015,r*1.45,.003,rim)                                         // flanged washer on backing
+  f.disc(u,h,vBack+gap*.5,r,gap,SHADOW)                                           // dark standoff post creating physical shadow gap
+  f.disc(u,h,vBack+gap-.0015,r*1.25,.003,rim)                                     // front collar under mounted piece
+ }
+ function riser(f,u,h0,h1,v,r=.016,col=SILVER,footCol=GOLD2){
+  const foot=.016,cap=.018,shaft=Math.max(.02,h1-h0-foot-cap)
+  f.col(u,h0,v,r*1.55,foot,footCol)                                               // stepped base foot
+  f.part('flute',u,h0+foot+shaft/2,v,r,shaft,r,col)                               // tapered fluted shaft
+  f.part('flute',u,h1-cap/2,v,r*1.12,cap,r*1.12,footCol,PI)                       // flared upper capital
+ }
 
  // ======================================================================================================================
  // CHARM ROW (z 31.3), north of the knit-rail island, in front of the charm run (A1/W)
@@ -285,27 +298,59 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   ped(f,3.4,1.1,'#4a1f7a','#ff4fb0','Charmstorm Studio')
   f.box(0,1.55,-.32,3.4,2.1,.14,'#5a2a90')                                       // purple tray board
   for(const [h,w,hh] of [[2.12,3.1,.74],[1.52,2.0,.5],[.93,3.1,.6]])f.box(0,h,-.24,w,hh,.04,'#18b4b2')   // three teal lanes
-  f.box(0,2.46,-.2,3.0,.03,.03,'#ff4fa0')                                        // pink cord
+  // N05c: brushed-silver & dark-plum velvet contrast bezel + 10 mm perimeter standoffs framing the N37 r2 inset print cleanly
+  f.box(0,1.55,-.218,3.20,2.16,.008,SILVER)
+  f.box(0,1.55,-.211,3.15,2.11,.008,'#200e38')
+  for(const u of [-1.52,0,1.52])for(const h of [.58,2.52])standoff(f,u,h,-.22,.010,.012)
+  f.box(0,2.46,-.186,3.0,.028,.024,'#ff4fa0')                                    // pink cord proud of inset plane
+  for(const s of [-1,1])standoff(f,s*1.48,2.46,-.20,.012,.012)                   // grommet standoffs for cord ends
   if(PREV_N37)f.img(charmInset,1248/832,0,1.55,-.2,3.1)                             // N37 r2 inset print (3.1 x 2.07 m, natural 3:2) over the tray board
   else{
+  for(const u of [-1.35,0,1.35])standoff(f,u,2.1,-.22,.012,.012)
+  for(const u of [-.85,.85])standoff(f,u,1.52,-.22,.012,.012)
   f.plate('charmstorm',1500,200,charmstormLetters,0,2.1,-.19,3.0,.62)
   f.plate('studio',720,120,studioTiles,0,1.52,-.19,1.9,.32)
   }
-  // lower lane: pink rope with the bead run, one loose glitter bead in its pocket
-  f.box(-.3,.93,-.17,2.4,.07,.05,'#ff4fa0')
-  f.box(.95,.93,-.17,.28,.07,.05,'#b8bfcb')                                     // silver rope end
-  f.ball(-1.28,.95,-.1,.24,.22,.2,'#9a5fe0',false,'round')                        // fuzzy pom
-  f.rod(-.88,.93,-.1,.15,.34,'#c9d2e4')                                          // chrome bead
-  f.rod(-.5,.93,-.1,.14,.3,'#58d8d4')                                            // teal gel bead
-  f.rod(-.14,.93,-.1,.14,.3,'#f48ac0')                                           // confetti bead
-  f.rod(.24,.93,-.1,.15,.34,'#7ee02a')                                           // check bead
-  f.disc(1.2,.93,-.2,.22,.03,'#0e8a86')
-  f.rod(1.2,.93,-.1,.15,.32,'#ffd21a')
-  for(const [u,h,w,hh] of [[-1.6,2.5,.3,.2],[1.6,.58,.3,.2]])f.ball(u,h,-.2,w,hh,.06,'#ff3f9f',false,'round')   // slime splats
-  f.ball(-1.2,2.5,-.2,.07,.05,.04,'#ff3f9f')
-  // loose letter charms and a cord roll on the counter
-  ;['#f06bb0','#3ad6d0','#ffd21a','#9a5fe0','#7ee02a','#ff9a3c'].forEach((c,i)=>f.box(-1.2+i*.34,.64,.18,.2,.2,.14,c,(i%2?.2:-.15)))
-  f.rod(1.1,.62,.3,.12,.2,'#ff4fa0')
+  // lower lane: pink rope with the bead run on tapered risers + wall tie-bars so beads clear the backing board by 12-15 mm
+  for(const u of [-1.48,1.05]){
+   riser(f,u,.56,.90,-.05,.016,SILVER,GOLD2)
+   f.disc(u,.93,-.125,.011,.15,STEEL)
+   f.disc(u,.93,-.196,.024,.008,SILVER)
+  }
+  f.box(-.3,.93,-.05,2.4,.065,.045,'#ff4fa0')
+  f.box(.95,.93,-.05,.28,.065,.045,'#b8bfcb')                                     // silver rope end
+  f.ball(-1.28,.95,-.05,.24,.22,.135,'#9a5fe0',false,'round')                     // fuzzy pom (15 mm clear of inset)
+  f.rod(-.88,.93,-.05,.14,.34,'#c9d2e4')                                          // chrome bead
+  f.rod(-.5,.93,-.05,.135,.3,'#58d8d4')                                           // teal gel bead
+  f.rod(-.14,.93,-.05,.135,.3,'#f48ac0')                                          // confetti bead
+  f.rod(.24,.93,-.05,.14,.34,'#7ee02a')                                           // check bead
+  for(const u of [-1.08,-.69,-.32,.05,.44])f.rod(u,.93,-.05,.075,.02,SILVER)      // slim silver bead spacer collars
+  // loose glitter bead pocket: velvet-rimmed bezel + 10 mm standoff + tapered riser under the gold bead
+  f.disc(1.2,.93,-.196,.24,.008,SILVER)
+  f.disc(1.2,.93,-.189,.225,.012,'#0e8a86')
+  standoff(f,1.2,.93,-.183,.010,.014)
+  riser(f,1.2,.56,.79,-.04,.014,SILVER,GOLD2)
+  f.rod(1.2,.93,-.04,.135,.30,'#ffd21a')
+  for(const [u,h,w,hh] of [[-1.6,2.5,.3,.2],[1.6,.74,.3,.2]])f.ball(u,h,-.18,w,hh,.036,'#ff3f9f',false,'round')   // slime splats
+  f.ball(-1.2,2.5,-.18,.07,.05,.03,'#ff3f9f')
+  // loose letter charms on a dark-plum velvet runner with metallic bezels, 10 mm standoffs, and tapered risers (no slab clipping)
+  f.box(-.35,.564,.22,2.30,.008,.34,SILVER)
+  f.box(-.35,.573,.22,2.24,.014,.30,'#200e38')
+  ;['#f06bb0','#3ad6d0','#ffd21a','#9a5fe0','#7ee02a','#ff9a3c'].forEach((c,i)=>{
+   const u=-1.2+i*.34,ch=i%2?.74:.71,roll=i%2?.2:-.15
+   riser(f,u,.58,ch-.08,.17,.013,SILVER,GOLD2)
+   f.box(u,ch,.164,.234,.234,.008,SILVER,roll)                                    // silver backing bevel
+   f.box(u,ch,.172,.222,.222,.012,'#1b0d30',roll)                                 // dark velvet contrast bezel
+   standoff(f,u,ch,.178,.010,.012)                                                // 10 mm physical shadow gap
+   f.box(u,ch,.238,.2,.2,.10,c,roll)
+  })
+  // cord roll seated cleanly on a velvet disc pad + twin tapered cradle risers + metallic spool flanges
+  f.col(1.1,.56,.3,.17,.010,SILVER);f.col(1.1,.57,.3,.155,.012,'#200e38')
+  for(const s of [-1,1]){
+   riser(f,1.1+s*.09,.582,.69,.3,.011,SILVER,GOLD2)
+   f.rod(1.1+s*.105,.72,.3,.125,.012,SILVER)
+  }
+  f.rod(1.1,.72,.3,.115,.2,'#ff4fa0')
  }
 
  // ---- #39 / #244-245 / #358 Static Bloom ear cuffs. jewelry3 seat: Products #358 is the A+ preferred version, grouped with Products #244-245 and Studio #39
@@ -318,31 +363,44 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   const f=frame(36.5,FY,25.5,NORTH)
   ped(f,2.2,1.1,'#14264d','#ff2a4a','Static Bloom')
   const PT=.56,VEL='#2a2a78',VEL2='#35358f',CHR='#dfe4ea'
+  f.part('post',0,PT+.012,0,.99,.024,.47,CHR)                                     // brushed-chrome base bezel on slab
   f.part('post',0,PT+.09,0,.96,.18,.44,'#1f1f66')                                  // low oval flocked plinth
+  f.part('post',0,PT+.178,0,.93,.012,.42,STEEL)                                   // subtle metallic lip rim
   f.part('post',0,PT+.185,0,.9,.012,.4,VEL)
   f.part('post',0,PT+.19,.04,.2,.01,.11,'#ff3a2a',0,0,true)                        // the red and lime caustic kiss on the velvet
   f.part('post',-.55,PT+.19,.1,.18,.01,.08,'#c8ff2a',0,0,true)
   f.part('post',.55,PT+.19,.1,.18,.01,.08,'#c8ff2a',0,0,true)
-  // two flared ear fins, flocked deep purple-blue, mirror images, tips curling outward
+  // two flared ear fins, flocked deep purple-blue, mirror images, tips curling outward, seated in chrome collars
   for(const s of [-1,1]){
+   f.part('post',s*.45,PT+.196,-.14,.18,.024,.14,STEEL)
    f.part('spire',s*.5,PT+.19+.4,-.14,.36,.8,.13,VEL,s*.3)
    f.part('spire',s*.7,PT+.19+.72,-.14,.18,.4,.11,VEL2,s*.85)
   }
-  // the cuffs: chrome teardrop rim, smoke-violet canopy, three lime fibre-optic fins fanning to a coral bead, silver thumbwheel, red bolt on the strap, open clip
+  // the cuffs: mounted on tapered chrome risers + dark-ink velvet contrast bezels + 12 mm physical standoffs
   for(const s of [-1,1]){
    const cu=s*.5,ch=PT+.38,cv=.26
+   riser(f,cu,PT+.185,ch-.11,cv-.096,.018,CHR,STEEL)                              // tapered chrome riser stanchion from plinth
+   f.part('seed',cu,ch,cv-.098,.35,.21,.010,CHR)                                  // chrome outer bevel backing
+   f.part('seed',cu,ch,cv-.090,.33,.195,.012,'#0e1033')                           // deep-ink velvet contrast bezel
+   standoff(f,cu,ch,cv-.082,.012,.016,CHR)                                        // 12 mm physical shadow standoff to cuff rim
    f.part('seed',cu,ch,cv,.3,.17,.07,CHR)                                           // chrome rim
-   f.part('seed',cu,ch,cv+.025,.26,.135,.06,'#4b2f84')                              // smoke-violet crystal canopy
-   for(let k=-1;k<=1;k++)f.part('box',cu-s*.02,ch+k*.045,cv+.075,.27,.016,.012,'#c8ff2a',-s*k*.2,0,true)   // three lime fins, fanned
-   f.part('seed',cu-s*.2,ch-.01,cv+.08,.05,.05,.04,'#ff5a3a',0,0,true)             // coral bead at the narrow tip
+   f.part('seed',cu,ch,cv+.025,.26,.135,.056,'#4b2f84')                             // smoke-violet crystal canopy
+   for(let k=-1;k<=1;k++){
+    standoff(f,cu+s*.08,ch+k*.03,cv+.078,.008,.006,STEEL)                          // 8 mm micro-standoffs lifting lime fins clear of canopy
+    f.part('box',cu-s*.02,ch+k*.045,cv+.092,.27,.016,.012,'#c8ff2a',-s*k*.2,0,true)   // three lime fins, fanned proud
+   }
+   f.part('seed',cu-s*.2,ch-.01,cv+.096,.05,.05,.04,'#ff5a3a',0,0,true)            // coral bead at the narrow tip
    f.part('post',cu+s*.1,ch+.16,cv,.045,.05,.045,'#c9ced6')                         // fluted silver thumbwheel
    f.part('box',cu+s*.4,ch,cv-.015,.3,.075,.03,CHR)                                 // spring strap
-   f.part('tri',cu+s*.38,ch,cv+.005,.07,.11,.02,'#ff2a2a',-s*.4,0,true)             // red enamel bolt
+   standoff(f,cu+s*.38,ch+.035,cv,.006,.007,STEEL)                                  // 6 mm bolt standoff proud of strap
+   f.part('tri',cu+s*.38,ch,cv+.012,.07,.11,.016,'#ff2a2a',-s*.4,0,true)            // red enamel bolt
    f.part('band',cu+s*.6,ch-.03,cv-.04,.13,.13,.7,CHR)                              // open padded clip
   }
-  // logo badge on a slim post at the back: STATIC in chrome italics over lime Bloom, with the comet; hot-red lit rim
-  f.col(0,PT+.18,-.42,.03,.9,'#8a95a1')
+  // logo badge on twin tapered chrome risers at the back: dark-navy rear housing + 10 mm corner standoffs for STATIC/Bloom plate
+  for(const s of [-1,1])riser(f,s*.55,PT+.18,1.68,-.45,.022,STEEL,CHR)
+  f.box(0,2.2,-.474,2.06,1.12,.016,'#141c38')                                     // clean dark-navy matte rear housing (zero red spill south)
   f.box(0,2.2,-.45,2.04,1.1,.04,'#ff2a5a',0,true)
+  for(const u of [-.94,.94])for(const h of [1.74,2.66])standoff(f,u,h,-.43,.010,.014,CHR)
   f.plate('staticlogo',900,470,staticLogo,0,2.2,-.42,1.96,1.02)
  }
 
@@ -351,31 +409,60 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   const f=frame(32.4,FY,31.3,SOUTH)
   ped(f,2.2,1.1,'#1c1250','#b78cff','blinkcase')
   f.box(0,1.6,-.45,2.2,2.3,.06,'#2a1a7a')                                       // indigo backdrop
+  // N05c: slim metallic bezel + 6 mm corner standoffs behind the N41 ink insert (unoccluded)
+  f.box(-.1,1.75,-.419,1.32,1.955,.006,SILVER)
+  for(const u of [-.72,.52])for(const h of [.82,2.68])standoff(f,u,h,-.421,.006,.009)
   f.img(blinkInsert,832/1248,-.1,1.75,-.415,1.27)                                  // N41 ink insert (wordmark top, quiet violet centre for the modelled bag and charms, lime drip low right)
-  for(let i=0;i<5;i++)f.box(-.8+i*.4,.62,-.4,.34,.07,.04,['#ff7ad0','#ffd24a','#6ae0ff','#b78cff','#8dffb0'][i],0,true)
-  // bag
-  f.ball(-.28,.98,-.05,.66,.44,.34,'#b79af2',false,'round')
+  for(let i=0;i<5;i++){
+   const u=-.8+i*.4
+   f.box(u,.62,-.419,.385,.108,.004,SILVER)                                       // metallic outer trim
+   f.box(u,.62,-.415,.37,.095,.008,'#130b34')                                     // dark-indigo velvet bezel
+   standoff(f,u,.62,-.411,.010,.011)                                              // 10 mm standoff
+   f.box(u,.62,-.389,.34,.07,.024,['#ff7ad0','#ffd24a','#6ae0ff','#b78cff','#8dffb0'][i],0,true)
+  }
+  // bag: seated cleanly on a stepped velvet & silver oval display riser cushion (no slab clipping)
+  f.part('post',-.28,.568,-.05,.56,.016,.28,SILVER)
+  f.part('post',-.28,.586,-.05,.52,.022,.25,'#170d3e')
+  f.ball(-.28,1.04,-.05,.66,.44,.34,'#b79af2',false,'round')
   const rnd=rng(40),pastel=['#dccbff','#f7bde8','#bfe3ff','#ffd9f6','#cfc0ff']
-  for(let k=0;k<17;k++){const a=rnd()*6.28,r=Math.sqrt(rnd())*.82,u=-.28+cos(a)*r*.52,h=.98+sin(a)*r*.32;f.ball(u,h,.27-(r*r)*.07,.09+rnd()*.07,.09+rnd()*.06,.04,pastel[k%5])}
-  for(let k=-8;k<=8;k++){const u=-.28+k*.07,h=1.22+.07*(1-(k/8)**2);f.box(u,h,.24,.045,.03,.05,k%2?'#d2d9df':'#8a95a1',0,false)}
-  f.box(-.28,1.24,.18,1.1,.025,.04,'#6a46b8')                                    // zip opening
-  f.box(.42,1.17,.27,.07,.16,.05,'#e6ebf5')                                       // slider
-  f.ring(.42,1.06,.27,.05,3,'#d2d9df')
-  // hero charm: planet and stars in a clear oval, hung from a silver arm
-  f.col(.96,.5,-.1,.016,2.2,'#d2d9df')
+  for(let k=0;k<17;k++){const a=rnd()*6.28,r=Math.sqrt(rnd())*.82,u=-.28+cos(a)*r*.52,h=1.04+sin(a)*r*.32;f.ball(u,h,.27-(r*r)*.07,.09+rnd()*.07,.09+rnd()*.06,.04,pastel[k%5])}
+  for(let k=-8;k<=8;k++){const u=-.28+k*.07,h=1.28+.07*(1-(k/8)**2);f.box(u,h,.24,.045,.03,.05,k%2?'#d2d9df':'#8a95a1',0,false)}
+  f.box(-.28,1.30,.18,1.1,.025,.04,'#6a46b8')                                    // zip opening
+  f.box(.42,1.23,.27,.07,.16,.05,'#e6ebf5')                                       // slider
+  f.ring(.42,1.12,.27,.05,3,'#d2d9df')
+  // hero charm: planet and stars in a clear oval, hung from a tapered riser stanchion + forward cantilever arm
+  f.col(.96,.56,-.1,.09,.016,SILVER);f.col(.96,.576,-.1,.075,.014,'#170d3e')
+  riser(f,.96,.59,2.70,-.1,.020,SILVER,STEEL)
   f.box(.84,2.7,-.1,.26,.03,.03,'#d2d9df')
-  f.ball(.72,1.95,.04,.34,.54,.07,'#eadcff')
-  f.ball(.72,1.95,.0,.37,.57,.05,'#f6b8ee')
+  f.box(.72,2.7,-.02,.028,.028,.18,'#d2d9df')                                    // forward cantilever arm connecting to zipper pull
+  f.ball(.72,2.7,.07,.022,.022,.022,SILVER)
+  f.ball(.72,1.95,-.018,.385,.585,.032,SILVER)                                   // brushed-silver outer contrast bezel
+  f.ball(.72,1.95,.005,.37,.57,.045,'#f6b8ee')
+  standoff(f,.72,1.95,.022,.010,.018)                                            // 10 mm internal shadow standoff
+  f.ball(.72,1.95,.052,.34,.54,.065,'#eadcff')
   f.ring(.72,2.56,.06,.05,3,'#d2d9df')
   f.col(.72,2.56,.06,.008,.14,'#d2d9df')
-  f.ball(.72,2.09,.1,.16,.16,.08,'#f08cd6')
-  f.ring(.72,2.09,.12,.27,2,'#e6ebf5',false,1.1,.3)
-  for(let k=0;k<18;k++){const a=rnd()*6.28,r=Math.sqrt(rnd());f.part('tri',.72+cos(a)*r*.2,1.55+Math.abs(sin(a))*r*.12,.1,.085,.085,.03,['#ff7ad0','#6ae0ff','#ffd24a','#b78cff','#8dffb0'][k%5],rnd()*3)}   // N36: stars pile in the lower arc
+  f.ball(.72,2.09,.112,.16,.16,.075,'#f08cd6')
+  f.ring(.72,2.09,.13,.27,2,'#e6ebf5',false,1.1,.3)
+  for(let k=0;k<18;k++){const a=rnd()*6.28,r=Math.sqrt(rnd());f.part('tri',.72+cos(a)*r*.2,1.55+Math.abs(sin(a))*r*.12,.11,.085,.085,.03,['#ff7ad0','#6ae0ff','#ffd24a','#b78cff','#8dffb0'][k%5],rnd()*3)}   // N36: stars pile in the lower arc
   f.box(.72,2.72,.06,.07,.1,.04,'#8a5cd8')                                         // N36 violet zipper pull
   f.ball(.72,2.64,.07,.035,.11,.025,'#c4cad4');f.ring(.72,2.6,.07,.03,2,'#c4cad4',false,0,0)   // N36 lobster clip
-  // three small round charms on a rail
+  // three small round charms on a wall-bracketed rail, each with a dark-indigo velvet bezel + silver rim + 10 mm standoff
   f.rod(-.28,2.16,-.2,.012,1.0,'#d2d9df')                                          // N41: rail lowered 0.14 m so it clears the wordmark band
-  ;[[-.6,'#6ae0ff'],[-.28,'#ff7ad0'],[.04,'#ffd24a']].forEach(([u,c])=>{f.col(u,1.92,-.2,.008,.24,'#d2d9df');f.ball(u,1.82,-.2,.1,.1,.03,c);f.ball(u,1.82,-.17,.06,.06,.03,'#f0e6ff')})
+  for(const u of [-.76,.20]){
+   f.disc(u,2.16,-.31,.011,.22,SILVER)                                           // horizontal wall-mount standoff arms
+   f.disc(u,2.16,-.415,.026,.008,SILVER);f.ball(u,2.16,-.2,.018,.018,.018,SILVER)
+  }
+  ;[[-.6,'#6ae0ff'],[-.28,'#ff7ad0'],[.04,'#ffd24a']].forEach(([u,c])=>{
+   f.ring(u,2.16,-.2,.024,2.4,SILVER)
+   f.col(u,1.93,-.2,.008,.23,'#d2d9df')
+   f.ring(u,1.93,-.2,.022,2.2,SILVER)
+   f.disc(u,1.82,-.228,.128,.006,SILVER)                                         // metallic contrast bezel
+   f.disc(u,1.82,-.221,.120,.008,'#130b34')                                      // dark velvet contrast disc
+   standoff(f,u,1.82,-.217,.010,.012)                                            // 10 mm physical shadow gap
+   f.ball(u,1.82,-.187,.1,.1,.022,c)
+   f.ball(u,1.82,-.164,.06,.06,.024,'#f0e6ff')
+  })
   // atelier seat (#204-206): a small gel-phone platform after the style of #206. A round iridescent stage on the plinth with three puffy gel-covered
   // phones (pink heart, lavender bubbles, lime star), a rainbow "pop" bubble on the backdrop, a tall "joy" at the left edge and the lime gel
   // puddle at the lower right. The oval planet charm above stays #204 / Studio #40; #205 (the logo) stays reference.
@@ -384,15 +471,25 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   f.ring(.5,.68,.26,.37,3,'#9ee8ff',true,PI/2,0)
   f.ring(.5,.72,.26,.37,3,'#ffb3ec',false,PI/2,0)
   ;[[.34,'#ff9ac4',.2,'#ff5f9e'],[.5,'#b9a0ff',.0,'#9a7af0'],[.66,'#c8ff6a',-.2,'#8fd62a']].forEach(([u,c,lean,k])=>{
-   f.box(u,.88,.22,.1,.3,.04,'#2a1a5a',lean)                                     // the phone
-   f.ball(u,.88,.255,.062,.17,.03,c,false,'round',lean)                           // puffy gel cover
+   riser(f,u,.705,.82,.185,.010,SILVER,'#9a7af0')                                // tapered chrome easel riser to stage top
+   f.box(u,.735,.215,.105,.012,.04,SILVER,lean)                                  // chrome easel cradle lip
+   f.box(u,.88,.192,.112,.312,.010,SILVER,lean)                                  // slim metallic contrast bezel
+   standoff(f,u,.88,.197,.008,.010)                                              // 8 mm physical standoff
+   f.box(u,.88,.222,.1,.3,.034,'#2a1a5a',lean)                                   // the phone
+   f.ball(u,.88,.255,.062,.17,.03,c,false,'round',lean)                          // puffy gel cover
    f.ball(u-.02,.96,.275,.02,.02,.015,k)
-   f.ball(u,.85,.275,.03,.03,.015,'#ffffff',true,'seed')                          // heart / bubble / star glint
+   f.ball(u,.85,.275,.03,.03,.015,'#ffffff',true,'seed')                         // heart / bubble / star glint
   })
-  f.ball(.9,.62,.38,.12,.02,.09,'#9be82a',false,'seed')                           // green gel puddle, lower right
-  f.ball(.86,.64,.4,.04,.03,.03,'#c8ff6a')
-  f.plate('pop',360,160,popWord,.5,1.2,-.38,.8,.34)
-  f.plate('joy',160,420,joyWord,-1.02,1.5,-.4,.3,.8)
+  f.ball(.9,.578,.38,.12,.02,.09,'#9be82a',false,'seed')                         // green gel puddle grounded on counter
+  f.ball(.86,.594,.4,.04,.03,.03,'#c8ff6a')
+  // "pop" mounted on 14 mm silver standoffs + slim bar (keeps N41 lime drip completely unoccluded); "joy" on velvet bezel + 10 mm standoffs
+  for(const u of [.16,.84])standoff(f,u,1.20,-.415,.014,.011)
+  f.box(.5,1.20,-.396,.70,.014,.008,SILVER)
+  f.plate('pop',360,160,popWord,.5,1.2,-.382,.8,.34)
+  f.box(-1.02,1.5,-.413,.33,.83,.008,SILVER)
+  f.box(-1.02,1.5,-.408,.31,.81,.008,'#130b34')
+  for(const h of [1.18,1.82])standoff(f,-1.02,h,-.404,.010,.010)
+  f.plate('joy',160,420,joyWord,-1.02,1.5,-.392,.3,.8)
  }
 
  // ======================================================================================================================
@@ -424,6 +521,12 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  {
   const f=frame(36.5,FY,24.2,SOUTH)
   ped(f,2.0,1.0,'#1c1226','#c8ff2a','Bad Apple')
+  // N05c opt-in boundary screen along north back edge (z 24.65): dark-plum matte + brass exterior shields bright jewelry court & Static Bloom seam
+  f.box(0,1.52,-.45,1.96,1.92,.036,PLUM_BACK)
+  f.box(0,1.52,-.43,1.88,1.84,.008,PLUM_DEEP)
+  f.box(0,1.52,-.471,1.76,1.72,.008,'#1b0e26')
+  for(const h of [.64,2.40])f.box(0,h,-.473,1.82,.016,.008,GOLD2)
+  for(const u of [-.90,.90])f.box(u,1.52,-.473,.016,1.78,.008,GOLD2)
   const PU='#8a2fd0',PU2='#6e22b0',GR='#8ad82a',GR2='#6cb81e',FU=-.55,FH=1.06
   f.ball(FU,FH-.1,0,.3,.26,.26,PU);f.ball(FU-.2,FH-.12,.02,.22,.24,.22,PU2);f.ball(FU+.2,FH-.12,.02,.22,.24,.22,PU2)      // lower lobes, purple
   f.ball(FU,FH+.16,0,.28,.2,.24,GR);f.ball(FU-.17,FH+.14,.02,.2,.19,.2,GR2);f.ball(FU+.17,FH+.14,.02,.2,.19,.2,GR2)         // upper lobes, green
@@ -433,7 +536,8 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   f.box(FU-.18,FH-.12,.24,.16,.05,.02,'#f2c49a',.6);f.box(FU-.18,FH-.12,.245,.16,.05,.02,'#f2c49a',-.6)   // plaster
   f.ball(FU+.38,FH-.26,.1,.03,.07,.03,'#b6ff3a',true)                                // lime drip
   f.col(FU,FH+.32,0,.014,.2,'#d9a63a');f.ball(FU+.14,FH+.54,0,.14,.04,.08,'#9be82a',false,'seed',.5)   // stem and leaf
-  f.ring(FU,FH+.04,0,.62,2.2,'#c8ff2a',true,1.32,.22)                                // lime orbit, as the reworked fruit had
+  f.ring(FU,FH+.04,.04,.46,2.2,'#c8ff2a',true,1.24,.22)                              // lime orbit contained strictly within alcove & clear of north screen
+  f.box(FU,.72,.292,.62,.31,.008,PLUM_DEEP);f.box(FU,.57,.294,.62,.01,.01,GOLD2)     // opaque backing behind double-sided name plate
   f.plate('badapple',420,230,nameWord('Bad Apple','#ffffff'),FU,.72,.3,.6,.3)
   // arch panel: PLACEHOLDER for the alien girl (a crystal-shard head and two glowing slit eyes), cream frame, dark glass
   const AU=.12
@@ -452,8 +556,9 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    f.box(u,1.98-L/2,-.05,.006,L,.006,'#d2d9df')
    f.ball(u,1.98-L-.04,-.05,.045,.05,.03,PU);f.ball(u,1.98-L+.01,-.05,.035,.025,.025,GR)
   }
-  // on the plinth: hair clips and striped arm warmers
-  for(const [u,c] of [[.2,'#c8ff2a'],[.34,'#8a2fd0'],[.48,'#ff3fa8']]){f.box(u,.64,.32,.11,.025,.04,'#d2d9df',.3);f.ball(u,.66,.34,.03,.03,.02,c,true)}
+  // on the plinth: hair clips grounded on a velvet display tray + striped arm warmers
+  f.box(.34,.565,.32,.46,.01,.16,GOLD2);f.box(.34,.575,.32,.44,.014,.14,PLUM_DEEP)
+  for(const [u,c] of [[.2,'#c8ff2a'],[.34,'#8a2fd0'],[.48,'#ff3fa8']]){f.col(u,.582,.32,.01,.012,STEEL);f.box(u,.604,.32,.11,.022,.04,'#d2d9df',.3);f.ball(u,.622,.34,.03,.03,.02,c,true)}
   for(let k=0;k<6;k++)f.rod(.56+k*.045,.6,.3,.04,.045,k%2?'#16101e':'#b85a8a')
   for(let k=0;k<6;k++)f.rod(.56+k*.045,.6,.18,.04,.045,k%2?'#16101e':'#b85a8a')
  }
@@ -506,8 +611,19 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   f.box(0,.65,0,1.85,.3,.9,'#120c14')
   f.box(0,.81,0,1.68,.02,.72,'#7a1038')                                          // maroon velvet tray
   f.box(0,1.6,-.42,1.85,1.6,.12,'#120c14',0)                                     // lid, standing open
-  f.plate('chainsaw',1100,620,chainsaw,0,1.85,-.35,1.75,.96)
-  f.plate('chainsaw',1100,620,chainsaw,0,1.85,-.49,1.75,.96,true)   // the lid's back, facing the main aisle, in correct (unmirrored) lettering
+  f.plate('chainsaw',1100,620,chainsaw,0,1.85,-.35,1.75,.96)                     // full Chainsaw interior graphic facing south inside opt-in scent row
+  // N05c: quiet dark-plum matte rear lid exterior + subtle brass hinge & inlay trim facing north (z ~ 25.99) toward bright Jewelry Court
+  f.box(0,1.6,-.484,1.78,1.52,.012,PLUM_BACK)                                    // dark-plum matte rear lid panel
+  f.box(0,1.6,-.491,1.56,1.30,.008,'#1b0e26')                                    // recessed matte inner field
+  for(const h of [.94,2.26])f.box(0,h,-.493,1.60,.014,.006,GOLD2)                // subtle horizontal brass inlay trim
+  for(const u of [-.79,.79])f.box(u,1.6,-.493,.014,1.34,.006,GOLD2)              // subtle vertical brass inlay trim
+  for(const u of [-.79,.79])for(const h of [.94,2.26])f.disc(u,h,-.496,.012,.006,GOLD)
+  f.box(0,.67,-.456,1.78,.22,.012,PLUM_BACK)                                     // matching dark-plum rear case fascia
+  for(const u of [-.66,0,.66]){                                                  // three architectural brass butt hinges along rear seam
+   f.rod(u,.80,-.490,.014,.11,GOLD)                                              // hinge knuckle barrel
+   f.box(u,.86,-.488,.085,.10,.012,GOLD2)                                        // upper lid hinge leaf
+   f.box(u,.73,-.462,.085,.12,.038,GOLD2)                                        // lower case hinge leaf
+  }
   for(let k=-8;k<=8;k++)f.part('tri',k*.108,.84,-.35,.07,.07,.02,'#ff3f99',0,0)  // pink zigzag trim
   f.rod(0,1.14,-.2,.018,1.8,'#d9a63a')                                           // gold rail
   for(const s of [-1,1])f.ball(s*.9,1.14,-.2,.05,.05,.05,'#d9a63a')
@@ -548,28 +664,46 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  }
 
  // ---- #79 Bohemian Blends iridescent serif (salvage-element: the lettering only; the product stays open).
- //      A two-faced hanging plate over the knit-rail island, on brass posts at both ends of the island.
+ //      Framed strictly within the opt-in scent bay width (x 30.96..35.04) over the knit-rail island: full iridescent
+ //      lettering faces south into the opt-in scent row; north exterior uses quiet dark-plum matte + brass trim (zero Jewelry Court spill).
  {
-  const top=FY+1.6                                                               // island top
+  const f=frame(33,FY,29,SOUTH)
   // Raised from 3.7 to 4.25 m (fixpass): from the scent-row frontage the Velvet Chainsaw lid and sign stood in front of it and buried the lettering.
-  for(const u of [29.0,37.0])ctx.beam([u,top,29],[u,FY+4.25,29],.03,'#d9a63a')
-  for(const [th,v] of [[SOUTH,.07],[NORTH,.07]]){
-   const f=frame(33,FY,29,th)
-   f.box(0,4.25,0,4.0,1.2,.1,'#14061a')
-   f.plate('bohemian',1200,380,bohemian,0,4.25,v,3.92,1.12)
+  for(const s of [-1,1]){
+   riser(f,s*2.04,1.6,4.88,0,.032,GOLD,GOLD2)                                     // tapered brass portal posts aligned to sign edges (west of Jewelry Court)
+   f.ball(s*2.04,4.91,0,.042,.042,.042,GOLD)
   }
+  for(const h of [3.64,4.86])f.box(0,h,0,4.14,.036,.12,GOLD2)                    // horizontal brass header & sill bars tying sign to posts
+  f.box(0,4.25,0,4.0,1.2,.1,'#14061a')                                           // single solid sign housing
+  for(const u of [-1.88,1.88])for(const h of [3.76,4.74])standoff(f,u,h,.05,.012,.014,GOLD)
+  f.plate('bohemian',1200,380,bohemian,0,4.25,.064,3.92,1.12)                    // south face: full Bohemian Blends lettering inside scent row
+  // north exterior: quiet dark-plum matte panel + slim brushed-brass inlay trim facing bright Jewelry Court
+  f.box(0,4.25,-.056,3.88,1.08,.012,PLUM_BACK)
+  f.box(0,4.25,-.062,3.68,.88,.006,'#1b0e26')
+  for(const h of [3.81,4.69])f.box(0,h,-.064,3.72,.014,.006,GOLD2)
+  for(const u of [-1.84,1.84])f.box(u,4.25,-.064,.014,.92,.006,GOLD2)
  }
 
  // ---- #207 Bohemian Blends tag (atelier seat): the printed hang tag grouped with the #79 lettering plate. An orange-to-magenta tag with the purple and gold
- //      spiral, brass eyelet and two cords, hung under the plate on its centre line at (33, 29), facing both aisles. #208 is retired.
- for(const [th,v] of [[SOUTH,.07],[NORTH,.07]]){
-  const f=frame(33,FY,29,th)
-  const TH=FY+2.4
-  f.box(0,2.4,.02,.8,1.1,.03,'#ff6a1a');f.box(0,2.12,.02,.8,.55,.031,'#e8307a');f.box(0,2.62,.02,.8,.35,.031,'#ff8a1a')
-  for(const s of [-1,1])f.box(s*.36,2.9,.02,.12,.12,.032,'#14061a',s*.78)
-  f.plate('bohspiral',360,360,bohemianSpiral,0,2.34,.045,.56,.56)
-  f.ring(0,2.88,.04,.05,2,'#d9a63a')
-  for(const s of [-1,1])f.box(s*.05,3.3,.02,.01,.7,.01,'#d9a63a',s*.04)        // cords up to the plate (raised with it)
+ //      spiral, brass eyelet and two cords, hung under the plate on its centre line at (33, 29), facing south into the opt-in scent row with a quiet
+ //      dark-plum matte & brass north backing toward the bright Jewelry Court. #208 is retired.
+ {
+  const f=frame(33,FY,29,SOUTH)
+  f.box(0,2.4,0,.82,1.12,.036,PLUM_BACK)                                         // solid dark-plum matte tag core
+  for(const s of [-1,1])f.box(s*.36,2.9,0,.12,.12,.042,'#14061a',s*.78)          // mitered top corners
+  // south face: clean non-overlapping magenta-to-amber bands + 10 mm standoff spiral inside opt-in scent row
+  f.box(0,2.125,.022,.78,.55,.008,'#e8307a')
+  f.box(0,2.525,.022,.78,.25,.008,'#ff6a1a')
+  f.box(0,2.80,.022,.78,.30,.008,'#ff8a1a')
+  for(const s of [-1,1])f.box(s*.36,2.9,.025,.12,.12,.01,'#14061a',s*.78)
+  standoff(f,0,2.34,.026,.010,.014,GOLD)
+  f.plate('bohspiral',360,360,bohemianSpiral,0,2.34,.038,.56,.56)
+  f.ring(0,2.88,.032,.05,2,GOLD)
+  // north face: quiet dark-plum matte + hairline brass border facing bright Jewelry Court (zero bright orange/magenta spill)
+  f.box(0,2.4,-.021,.74,1.02,.008,'#1b0e26')
+  for(const h of [1.89,2.91])f.box(0,h,-.025,.76,.012,.006,GOLD2)
+  for(const u of [-.37,.37])f.box(u,2.4,-.025,.012,1.04,.006,GOLD2)
+  for(const s of [-1,1])f.box(s*.05,3.27,0,.012,.74,.012,GOLD,s*.04)             // twin brass cords up to #79 bottom header bar
  }
 
  // ---- #201-203 Basement UFO saucer jacket (atelier seat). Placement-schedule says Dress Circle knit rail (A1/I), so the hero form stands against the
