@@ -11,6 +11,9 @@ import {V,ctx,cos,sin,tau} from './model.mjs'
 import twinmoonEmblem from './logos/twinmoon-emblem.png?inline'
 import twinmoonDusk from './logos/twinmoon-dusk.png?inline'
 import loamlightBadge from './logos/loamlight-badge.png?inline'
+import tallymark72 from './logos/tallymark-72.png?inline'
+import tallymark73 from './logos/tallymark-73.png?inline'
+import tallymark74 from './logos/tallymark-74.png?inline'
 
 const FY=12.08, PI=Math.PI, GN='outdoor2'
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -254,7 +257,7 @@ function steed3d(x,y,z,a){
 // ---------------------------------------------------------------------------------------------------------------------
 // 088-089  TWINMOON RIDGE (was Arrowhead Ranch). polish2: moved from the A4 south-west wall to the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza.
 //   Plum panel z 36.65-39.35, y +1.6..+3.8, no outer vector outline. Viewer's left (north): N14 emblem, name, tag line.
-//   Viewer's right (south): a lens-shaped window displaying the N19 dusk steed scene under twin moons.
+//   Viewer's right (south): a lens-shaped window displaying the pure N19 twilight canyon & twin-arch landscape under twin moons (zero equine figure; the 3D N39 gold steed stands on the plinth).
 //   The brushed-gold N39 alien steed statue stands on its low plum plinth in front of the emblem half.
 // ---------------------------------------------------------------------------------------------------------------------
 function twinmoon(){
@@ -366,23 +369,16 @@ function fuzzwick(){
 //   its black card with red and blue offset shadows; the person and the creature of #104 and #106 are left out.
 // ---------------------------------------------------------------------------------------------------------------------
 function tallymark(){
- const {put,beam,box}=ctx,A=-PI/2,F=frame(20.3,FY,36.5,A)           // polish2: on the plaza beside the Twinmoon panel, facing west
- const cover=(i)=>(a,w,h)=>{
-   a.fillStyle='#0b0b0d';a.fillRect(0,0,w,h)
-   a.fillStyle='#1d4fe0';a.fillRect(14,14,w-14,h-14);a.fillStyle='#f0391f';a.fillRect(0,0,w-14,h-14);a.fillStyle='#f4efe3';a.fillRect(6,6,w-26,h-26)
-   a.fillStyle='#111113';a.fillRect(12,12,w-38,h*.46)
-   a.fillStyle='#f4efe3';a.textAlign='left';a.textBaseline='alphabetic';a.font='bold 66px Georgia, serif';a.fillText('Tally',26,72);a.fillText('mark',26,132)
-   a.fillStyle=['#f0391f','#f7c21e','#35b8b0'][i%3];a.fillRect(12,h*.46+12,w-38,h*.2)
-   a.fillStyle='#111113';a.font='italic bold 62px Georgia, serif';a.fillText('Press',w*.34,h*.46+h*.15+14)
-   a.fillStyle='#c9c6bf';a.fillRect(12,h*.66+12,w-38,h*.34-30)
-   for(let k=0;k<4;k++){a.fillStyle=`rgb(${190-k*45},${190-k*45},${190-k*45})`;a.fillRect(26+k*26,h*.66+28,26,24)}
-   a.strokeStyle='#111113';a.lineWidth=3;a.beginPath();a.arc(w-70,h*.66+44,16,0,tau);a.moveTo(w-94,h*.66+44);a.lineTo(w-46,h*.66+44);a.moveTo(w-70,h*.66+20);a.lineTo(w-70,h*.66+68);a.stroke()
-   a.fillStyle='#111113';a.font='bold 20px sans-serif';a.fillText('No. '+(72+i),w-110,h-28)
- }
+ const {beam,box}=ctx,A=-PI/2,F=frame(20.3,FY,36.5,A)               // polish2: on the plaza beside the Twinmoon panel, facing west
+ const covers=[tallymark72,tallymark73,tallymark74]
+ const coverGeo=new T.PlaneGeometry(.22,.3)
  box(...F(0,.03,.02),.86,.06,.5,'#222226');for(const u of [-.36,.36])beam(F(u,.04,-.02),F(u,1.42,-.02),.016,'#222226')
  for(const [t,v] of [[0,1.0],[1,.7],[2,.4]]){
    box(...F(0,v-.015,.07),.8,.03,.1,'#222226')
-   for(let k=0;k<3;k++)plate('tally-'+(k+t)%3,240,320,cover((k+t)%3),...F(-.25+.25*k,v+.15,.08),.22,.3,A,-.18)
+   for(let k=0;k<3;k++){
+     const m=new T.Mesh(coverGeo,imgMat(covers[(k+t)%3],T.DoubleSide,0))
+     m.position.copy(V(...F(-.25+.25*k,v+.15,.08)));m.rotation.order='YXZ';m.rotation.set(-.18,A,0);ctx.groups[GN].add(m)
+   }
  }
  plate('tally-head',512,120,(a,w,h)=>{a.fillStyle='#111113';a.fillRect(0,0,w,h);a.fillStyle='#f0391f';a.fillRect(w*.58,0,w*.42,h);a.fillStyle='#f4efe3';a.textBaseline='middle';a.font='bold 68px Georgia, serif';a.fillText('Tallymark',16,h/2,280)
    a.fillStyle='#111113';a.font='italic bold 68px Georgia, serif';a.fillText('Press',w*.62,h/2,170)},...F(0,1.52,0),.74,.17,A)

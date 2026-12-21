@@ -3,8 +3,45 @@
 // The sluice is built in theatre.mjs at plan (-34,0,18): local sluice x/z + (-34, +18) = plan. Authored in sluice-local metres via L().
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import {placeCast} from './park-cast.mjs'
+import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import spoutTortoiseUrl from '../../../../art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb?url&inline'
+import asphaltInsertUrl from './logos/asphalt-jelly-insert.png?inline'
+import blueBasinBackUrl from './logos/blue-basin-backplate.png?inline'
+import gunkPortholeUrl from './logos/gunkworks-porthole.png?inline'
+import blackLagoonUrl from './logos/black-lagoon-goo.png?inline'
 
 const L=(x,y,z)=>[x-34,y,z+18]
+
+const imgLoader=new T.TextureLoader(), imgTexs=new Map(), imgMats=new Map()
+function imgTex(url){
+  if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+  return imgTexs.get(url)
+}
+function imgMat(url,side=T.DoubleSide,alphaTest=0){
+  const k=url+'|'+side+'|'+alphaTest
+  if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:alphaTest>0,alphaTest,side}))
+  return imgMats.get(k)
+}
+
+const gltfLoader=new GLTFLoader()
+let spoutPromise=null
+function placeSpoutTortoise(parent,base,[w,h,d],yaw=0){
+  if(!spoutPromise)spoutPromise=gltfLoader.loadAsync(spoutTortoiseUrl)
+  spoutPromise.then(({scene})=>{
+    const model=scene.clone()
+    const bounds=new T.Box3().setFromObject(model,true)
+    const size=bounds.getSize(new T.Vector3()), centre=bounds.getCenter(new T.Vector3())
+    const scale=Math.min(w/size.x,h/size.y,d/size.z)
+    if(!(scale>0 && Number.isFinite(scale))) return
+    model.scale.set(scale,scale,scale)
+    model.rotation.y=yaw
+    centre.y=bounds.min.y
+    model.position.copy(base).sub(centre.multiply(model.scale).applyAxisAngle(new T.Vector3(0,1,0),yaw))
+    parent.add(model)
+    globalThis.study?.draw?.()
+  })
+}
 
 // A small sky/softbox cube map so glossy black and chrome have something to reflect. Dark, with bright strips,
 // so the goo stays black and only the edges and crests flash.
@@ -309,27 +346,21 @@ export default function build(){
   }
 
   // ======================================================================================================
-  // #12 QUIVER GLOP (keep, goo area only): a pink jelly comma rising from a hooped bucket on the green tank brim.
+  // #12 QUIVER GLOP (keep, goo area only): Neon low-poly jelly_gardener sculpt on the green tank brim between the two green falls.
   // ======================================================================================================
   {
     const [X,,Z]=L(-4.35,0,12.8)
-    // Bucket: tapered wood body, two iron hoops, pink pool in the mouth.
-    put('post',X,1.5,Z,.64,.36,.64,0x8a5a36)
-    for(const y of [1.38,1.62])put('post',X,y,Z,.68,.05,.68,0x5b6b7a)
-    M(cyl,pinkM,X,1.69,Z,.27,.03,.27)
-    // The tail climbs out of the bucket and hooks over between the two green falls; the head faces the walk (+x).
-    const tail=[[-4.35,1.75,12.8],[-4.3,2.2,13.0],[-4.3,2.7,13.2],[-4.3,3.15,13.1],[-4.3,3.42,12.75],[-4.3,3.3,12.45]].map(p=>L(...p))
-    ooze(tail,.17,.27,pinkM,40)
-    const [hx,hy,hz]=L(-4.3,3.2,12.45)
-    M(sph,pinkM,hx,hy,hz,.38,.4,.38)
-    M(sph,eyeM,hx+.31,hy+.12,hz-.13,.13,.13,.13);M(sph,eyeM,hx+.28,hy+.13,hz+.15,.11,.11,.11)
-    put('seed',hx+.43,hy+.12,hz-.13,.05,.065,.05,'#7a1040');put('seed',hx+.38,hy+.13,hz+.15,.042,.055,.042,'#7a1040')
-    M(sph,pinkLtM,hx+.1,hy+.33,hz,.13,.05,.11)                             // gloss on the crown
-    glint(hx+.2,hy+.27,hz-.24,.07,.045,.035,CHROME)
-    // Drips and a wobble bead keep it "quivering".
-    for(const [dz,dy,r] of [[-.35,2.75,.055],[-.5,2.35,.045],[.3,2.0,.05]]){
-      const [dx,,dzz]=L(-4.3,0,12.8+dz);M(sph,pinkM,dx,dy,dzz,r,r*1.6,r)
+    // Grounded hooped timber brim pad on the tank surface + glossy cranberry-pink jelly splash & drips.
+    put('post',X,1.33,Z,.76,.06,.76,0x5b6b7a)
+    put('post',X,1.35,Z,.7,.04,.7,0x8a5a36)
+    M(cyl,pinkM,X,1.375,Z,.32,.015,.32)
+    M(new T.TorusGeometry(.36,.024,8,28),pinkM,X,1.38,Z,1,1,1,Math.PI/2)
+    for(const [dz,dy,r] of [[-.42,2.75,.05],[-.52,2.35,.04],[.38,2.05,.045]]){
+      const [dx,,dzz]=L(-4.2,0,12.8+dz);M(sph,pinkM,dx,dy,dzz,r,r*1.55,r)
     }
+    glint(X+.26,1.42,Z-.22,.08,.025,.05,CHROME)
+    // Wired from park-cast.mjs (zero new GLB bytes): faces east (+x) directly toward the Sluice walk & camera.
+    placeCast(G,'jelly_gardener',V(X,1.36,Z),[1.35,2.15,.9],Math.PI/2)
     // Little name stake, facing the walk.
     const [sx,,sz]=L(-3.55,0,12.8)
     put('post',sx,1.6,sz,.05,.6,.05,0xb0743d)
@@ -337,43 +368,23 @@ export default function build(){
   }
 
   // ======================================================================================================
-  // #14 GALLTANK (keep, Gloop display toy): copper tortoise tank with a glass dome of green goo, four taps and a
-  // brass neck that pours into a beaker. Stands in the 1 m pocket between the W and I runs (plan x -29..-28.15, z 25.5..26.5).
+  // #14 GALLTANK (keep, Gloop display toy): Neon Batch-3 polished spout_tortoise_b3_v2 GLB pouring into a glass beaker.
+  // Stands in the 1 m pocket between the W and I runs (plan x -29..-28.15, z 25.5..26.5).
   // ======================================================================================================
   {
-    const cx=-28.58, cz=25.97, brass=0xb0743d, cop=0xb86a3c, gilt=0xffbc53, lime=0x86e22a
-    // legs and feet
-    for(const sx of [-1,1])for(const sz of [-1,1]){
-      put('box',cx+sx*.17,.13,cz+sz*.2,.07,.28,.07,brass,.0,0,sx*.25)
-      put('box',cx+sx*.19,.025,cz+sz*.2,.15,.05,.12,brass)
-    }
-    put('post',cx,.3,cz,.5,.14,.62,cop)                                 // belly band
-    put('post',cx,.4,cz,.54,.06,.66,0x7e4426)                           // rivet course
-    put('post',cx,.46,cz,.46,.12,.58,cop)
-    // glass dome over a goo reservoir
-    put('post',cx,.5,cz,.4,.1,.5,lime,0,0,0,false)
-    M(dome,glassM,cx,.48,cz,.23,.3,.29)
-    M(dome,greenM,cx,.46,cz,.21,.1,.27)
-    for(const [dx,dz,r] of [[-.05,-.08,.02],[.06,.05,.026],[0,.11,.018]])M(sph,pinkLtM,cx+dx,.58,cz+dz,r,r,r)
-    glint(cx-.05,.7,cz-.05,.06,.015,.03,CHROME)
-    // four taps on the aisle side, each with a lime drip
-    for(let i=0;i<4;i++){
-      const z=cz-.2+i*.133
-      put('post',cx-.3,.3,z,.045,.06,.045,gilt,0,0,Math.PI/2)
-      put('post',cx-.34,.26,z,.04,.06,.04,gilt)
-      put('seed',cx-.34,.2,z,.018,.035,.018,'#86e22a',0,0,0,true)
-    }
-    // neck: rises at the north end, elbows west, pours into a beaker
-    const nx=cx-.02, nz=cz+.33, bright=0xd9a441
-    put('post',nx,.56,nz,.13,.62,.13,bright)
-    put('post',nx,.88,nz,.17,.06,.17,gilt)
-    put('post',nx-.1,.95,nz+.02,.13,.24,.13,bright,0,0,1.25)
-    put('post',nx-.21,.93,nz+.02,.19,.07,.19,gilt)
-    M(sph,greenM,nx-.21,.58,nz+.02,.03,.34,.03)                         // the stream
-    // beaker on the floor
-    const bx=nx-.2
-    M(new T.CylinderGeometry(1,.9,1,16,1,true),glassM,bx,.12,nz+.02,.09,.24,.09)
-    M(cyl,greenM,bx,.07,nz+.02,.08,.12,.08)
+    const cx=-28.60, cz=25.97, yaw=-Math.PI*.36
+    // Low dark-iron & brass-rimmed floor pad inside the 1 m pocket.
+    put('box',cx,.02,cz,.78,.04,.9,0x14202e)
+    put('box',cx,.042,cz,.8,.012,.92,0xb0743d)
+    // Wired locally via GLTFLoader + ?url&inline (spout_tortoise_b3_v2.glb, 2.0 MB); 3/4 pose faces west-southwest toward aisle.
+    placeSpoutTortoise(G,V(cx,.04,cz),[.8,.9,.86],yaw)
+    // Pouring lime ooze stream from the raised spout mouth down into the glass beaker at the pocket edge.
+    const sx=cx+.404*sin(yaw), sz=cz-.404*cos(yaw)
+    const bx=cx+.45*sin(yaw), bz=cz-.45*cos(yaw)
+    ooze([[sx,.72,sz],[bx,.44,bz],[bx,.14,bz]],.026,.02,greenM,14)
+    glint(sx-.02,.64,sz-.02,.025,.08,.02,CHROME)
+    M(new T.CylinderGeometry(1,.9,1,16,1,true),glassM,bx,.12,bz,.09,.24,.09)
+    M(cyl,greenM,bx,.07,bz,.08,.12,.08)
     // wall-mounted header on the east wall behind it, facing west
     ctx.sign('GALLTANK',-28.17,1.22,cz,.9,.2,'#0f2a3a',-Math.PI/2,'#c8ff5a')
   }
@@ -410,13 +421,21 @@ export default function build(){
       const z=cz-.36+i*.18
       put('stone',cx,.676,z,.24,.022,.15,0x121216);put('stone',cx+.02,.676,z+.04,.16,.022,.1,0x121216);put('stone',cx-.02,.676,z-.045,.15,.022,.09,0x121216)
     }
-    put('box',cx-.18,.62,cz,.045,.09,.16,0xffc61a)                          // yellow clasp
+    put('box',cx-.18,.62,cz,.045,.09,.16,0xffc61a)                          // yellow clasp (separate 3D geometry)
     put('box',cx-.2,.62,cz,.02,.05,.1,0xe0a000)
-    // clear hinged lid, fully raised on the east edge
-    const lid=new T.MeshStandardMaterial({color:0xdff3f8,transparent:true,opacity:.3,roughness:.05,envMap:env,envMapIntensity:1.2,depthWrite:false,side:T.DoubleSide})
-    M(cube,lid,cx+.2,.8,cz,.02,.36,.92,0,0,-.2)
-    M(cube,lid,cx+.2,.99,cz,.04,.03,.94,0,0,-.2)                            // top rim
+    // N54 Asphalt Jelly printed insert card tucked directly behind the physical clear hinged lid
+    {
+      const backer=new T.MeshStandardMaterial({color:0x1b1c22,roughness:.85})
+      M(cube,backer,cx+.228,.805,cz,.012,.355,.9,0,0,-.2)
+      const ins=new T.Mesh(new T.PlaneGeometry(.52,.34),imgMat(asphaltInsertUrl,T.DoubleSide))
+      ins.position.copy(V(cx+.214,.805,cz));ins.rotation.order='ZYX';ins.rotation.set(0,-PI/2,-.2);G.add(ins)
+    }
+    // clear hinged lid, fully raised on the east edge (separate physical transparent pane & rims in front of the N54 insert)
+    const lid=new T.MeshStandardMaterial({color:0xdff3f8,transparent:true,opacity:.26,roughness:.05,envMap:env,envMapIntensity:1.2,depthWrite:false,side:T.DoubleSide})
+    M(cube,lid,cx+.196,.8,cz,.018,.36,.92,0,0,-.2)
+    M(cube,lid,cx+.202,.99,cz,.04,.03,.94,0,0,-.2)                          // top rim
     M(cube,lid,cx+.17,.62,cz,.05,.03,.94)                                   // hinge rim
+    put('box',cx+.232,.99,cz,.03,.032,.14,0xffc61a,0,0,-.2)                 // yellow clasp catch on the lid rim
     // logo header on the east wall: black asphalt-aggregate ASPHALT over five-colour gel JELLY
     const cv=document.createElement('canvas');cv.width=512;cv.height=300
     const a=cv.getContext('2d');a.textAlign='center';a.textBaseline='middle'
@@ -434,11 +453,25 @@ export default function build(){
     const lg=new T.Mesh(new T.PlaneGeometry(1.5,.88),new T.MeshBasicMaterial({map:tex}))
     lg.position.copy(V(-28.17,2.7,30.0));lg.rotation.y=-Math.PI/2;G.add(lg)
   }
-  // Night: a teal edge line along the black goo curb, nothing else.
+  // Night: teal curb edges along the black goo trough, plus subtle night-readability eye/constellation glints and local accents.
   {
     const gn=group('night0')
     const [X,,Z]=L(cx,0,8.75)
     for(const s of [-1,1])put('box',X+s*.63,.43,Z,.025,.02,13.0,0x2fd0c0,0,0,0,true)
+    // Nightsilk crest & sump rim teal night highlights
+    const [wx,,wz]=L(2.95,0,7.0)
+    put('seed',wx+.12,1.19,wz,.18,.025,.04,'#4fe6d4',0,-.2,0,true)
+    const [px2,,pz2]=L(2.93,0,16.3)
+    put('band',px2,.46,pz2,.78,.78,.28,'#2fd0c0',PI/2,0,0,true)
+    // Black Lagoon / Nightsilk specimen case night eyes, under-glow nodes & soft teal fill
+    put('band',-28.7,1.115,19.78,.11,.11,.45,'#48f5e0',PI/2,0,0,true)
+    put('seed',-28.72,1.125,19.78,.024,.014,.024,'#ffffff',0,0,0,true)
+    for(const [dx,dz] of [[-.22,-.18],[.22,-.18],[-.22,.18],[.22,.18]])put('seed',-28.7+dx,.905,19.78+dz,.032,.012,.032,'#46f2de',0,0,0,true)
+    const lCase=new T.PointLight('#46e8d6',2.6,4.5,2);lCase.position.copy(V(-29.15,1.45,19.78));gn.add(lCase)
+    // Soft night rim accents on Quiver Glop (west tank) and Gunkworks porthole
+    const [qx,,qz]=L(-3.85,0,12.8)
+    const lQuiv=new T.PointLight('#ff7ab8',2.4,4.8,2);lQuiv.position.copy(V(qx,2.55,qz));gn.add(lQuiv)
+    const lGunk=new T.PointLight('#9bff2a',1.8,3.6,2);lGunk.position.copy(V(-36.25,1.3,38.55));gn.add(lGunk)
     group('goo0')
   }
   // ======================================================================================================
@@ -488,63 +521,85 @@ export default function build(){
     const rr=rng(158)
 
     // ====================================================================================================
-    // #158-159 BLACK LAGOON tin. Keep the #158 logo LOOK, retire the radio treatment (#159). The case has a clear dome so the black
-    // goo shows, and the goo is faintly aware: an eye-like swirl on the crown, one tendril reaching for the glass, faint glints.
-    // Tied to the Nightsilk channel: it stands at the trough head, beside the NIGHTSILK header, and is poured from the same goo.
-    // Plan: plinth x -29.16..-28.24, z 19.32..20.24; walk to the trough curb (x -30.4) is 1.24 m; wall slip-cover disc at x -28.22.
+    // #158-159 BLACK LAGOON / NIGHTSILK specimen case (N21). Keep the #158 logo LOOK, retire the radio treatment (#159).
+    // Collectible hinged glass specimen case on the same plinth footprint (1.24 m collector clearance to the trough curb
+    // at x -30.4 preserved): riveted gunmetal base, front hinged latches, rear hinges, clear glass walls & lid, living
+    // black goo with aware teal-iris eye swirl, reaching tendril, teal constellation nodes & floor uplights, plus framed N21 plaque.
     // ====================================================================================================
     {
-      const f=frame(-28.7,0,19.78,PI,1.15)       // front faces west, toward the entrance; u runs south; the whole tin is 1.15 scale
+      const f=frame(-28.7,0,19.78,PI,1.15)       // front faces west, toward the entrance; u runs south; 1.15 scale
       const kk=f.k
       f.box(0,.3,0,.8,.6,.8,'#0b1118')
       f.box(0,.62,0,.86,.04,.86,'#8fa2ad')
       f.box(0,.075,.402,.62,.03,.01,'#2fd0c0',0,true)                                  // teal edge, same as the Nightsilk curb
       ctx.sign('NIGHTSILK TIN',-29.173,.33*kk,19.78,.62*kk,.17*kk,'#05070c',-PI/2,'#dff7f5')
-      // tin: matte black ribbed body, chrome rim, goo, clear dome
-      f.col(0,.64,0,.42,.17,'#0d1218')
-      f.col(0,.7,0,.427,.014,'#222c36');f.col(0,.75,0,.427,.014,'#222c36')
-      f.mesh(torusG,chromeM,0,.815,0,.42,.42,.42,flatQ)
-      f.mesh(cyl,gooM,0,.795,0,.4,.02,.4)
-      f.mesh(sph,gooM,0,.79,0,.34,.17,.34)
-      f.mesh(sph,gooM,-.2,.8,-.1,.15,.09,.15)
-      f.mesh(sph,gooM,.18,.8,.2,.13,.08,.13)
-      // the eye: a teal iris ring and a chrome pupil in a swirl, two chrome lids; no more than a hint
-      f.mesh(torusG,chromeM,0,.968,0,.1,.1,.1,flatQ)
-      f.part('band',0,.972,0,.115,.115,.115,'#35e8d4',0,PI/2,true)
-      f.mesh(sph,chromeM,0,.968,0,.04,.018,.04)
-      for(const [r,a0,arc] of [[.17,.2,2.4],[.17,PI+.2,2.4],[.24,1.6,2.0],[.3,4.2,1.8]])
-        f.mesh(new T.TorusGeometry(r,.014,6,28,arc),chromeM,0,.935-.04*(r-.17),0,1,1,1,flatQ.clone().multiply(qz(a0)))
-      put('seed',...f.at(.015,.98,.02),.014*kk,.008*kk,.014*kk,'#ffffff',0,0,0,true)             // the glint in the pupil
-      // the tendril: grows from the mound and reaches for the glass, towards whoever walks in
-      {
-        ooze([[.12,.84,.14],[.16,.92,.2],[.2,.99,.27],[.21,1.04,.33]].map(p=>f.at(...p)),.05*kk,.022*kk,gooM,20)
-        const [X,Y,Z]=f.at(.21,1.045,.345);M(sph,gooM,X,Y,Z,.032*kk,.04*kk,.032*kk)
-        const [X2,Y2,Z2]=f.at(.2,1.0,.36);M(sph,gooM,X2,Y2-.02*kk,Z2,.012*kk,.02*kk,.012*kk)           // a bead let go
+      // Collectible hinged specimen case: riveted gunmetal base tray, corner posts, top hinged collar, front clasps & rear hinges
+      const GUN='#1b222a', GUN2='#2d3742', BRASS='#b08d57'
+      f.box(0,.71,0,.68,.14,.56,GUN)                                                   // heavy gunmetal base
+      f.box(0,.775,0,.7,.02,.58,GUN2)                                                  // lower glass gasket rim
+      for(const su of [-1,1])for(const sv of [-1,1]){
+        f.box(su*.32,.96,sv*.26,.04,.38,.04,GUN2)                                      // four corner pillars
+        f.ball(su*.33,.67,sv*.27,.014,.014,.014,BRASS)                                 // brass corner rivets
+        f.ball(su*.33,1.13,sv*.27,.014,.014,.014,BRASS)
       }
-      // faint glints on the surface: teal and pink specks only
-      for(let i=0;i<9;i++){
-        const a=rr()*PI*2,r=.07+.25*rr(),y=.79+.17*Math.sqrt(Math.max(0,1-(r/.34)**2))+.006
-        put('seed',...f.at(cos(a)*r,y,sin(a)*r),.011*kk,.006*kk,.011*kk,i%3?'#46e8d6':'#ff5aa8',0,0,0,true)
+      for(let i=0;i<3;i++)for(const su of [-1,1])f.box(su*.342,.69+i*.022,0,.01,.01,.16,'#090d12') // side vent louvers
+      // top hinged lid collar, two front hinged metallic latches (+v) and two rear hinges (-v)
+      for(const sv of [-1,1])f.box(0,1.14,sv*.26,.7,.045,.045,GUN2)
+      for(const su of [-1,1])f.box(su*.32,1.14,0,.045,.045,.56,GUN2)
+      for(const su of [-.17,.17]){
+        f.box(su,1.12,.286,.065,.11,.028,'#495564')                                    // front hinged clasp body
+        f.box(su,1.08,.296,.042,.04,.018,BRASS)                                        // brass latch tab
+        f.box(su,1.145,-.282,.075,.04,.032,'#495564')                                  // rear hinge knuckle
       }
-      glint(...f.at(-.1,.953,-.16),.12*kk,.012*kk,.02*kk,CHROME,0,.3)
-      // clear dome on a chrome collar
-      f.mesh(dome,domeM,0,.82,0,.41,.3,.41)
-      f.mesh(torusG,lidM,0,.82,0,.415,.415,.415,flatQ)
-      // slip cover: the printed lid stands on the wall behind, lettering facing the entrance (#158 look)
+      // Living black goo inside the glass case: glossy poured volume, undulating wave crests & wall drips
+      f.mesh(cube,gooM,0,.86,0,.6,.14,.48)
+      f.mesh(sph,gooM,0,.86,0,.28,.12,.22)
+      f.mesh(sph,gooM,-.16,.88,.08,.14,.08,.12)
+      f.mesh(sph,gooM,.17,.87,-.09,.13,.075,.11)
+      for(const [du,dh,dv,r] of [[-.22,.89,.2,.055],[.14,.9,.2,.05],[0,.87,.21,.065],[-.08,.91,-.18,.055]]){
+        f.mesh(sph,gooM,du,dh,dv,r,r*.85,r*.65)
+      }
+      // Aware teal-iris chrome eye swirl on the crown + reaching tendril toward the front glass
+      f.mesh(torusG,chromeM,0,.968,0,.095,.095,.095,flatQ)
+      f.part('band',0,.972,0,.11,.11,.11,'#35e8d4',0,PI/2,true)
+      f.mesh(sph,chromeM,0,.968,0,.038,.018,.038)
+      for(const [r,a0,arc] of [[.155,.2,2.4],[.155,PI+.2,2.4],[.22,1.6,2.0]])
+        f.mesh(new T.TorusGeometry(r,.013,6,28,arc),chromeM,0,.94-.035*(r-.155),0,1,1,1,flatQ.clone().multiply(qz(a0)))
+      put('seed',...f.at(.015,.98,.02),.014*kk,.008*kk,.014*kk,'#ffffff',0,0,0,true)   // pupil catchlight
       {
-        const x=-28.225,y=2.0,z=19.78
-        put('post',x+.035,y,z,.67,.05,.67,'#0b0e13',0,0,PI/2)
-        const lid=new T.Mesh(new T.CircleGeometry(.64,56),plateMat('tinlid',1024,1024,tinLid))
+        ooze([[.1,.86,.1],[.15,.94,.16],[.18,1.01,.21],[.19,1.05,.245]].map(p=>f.at(...p)),.045*kk,.02*kk,gooM,18)
+        const [X,Y,Z]=f.at(.19,1.055,.252);M(sph,gooM,X,Y,Z,.028*kk,.035*kk,.028*kk)
+      }
+      // Subtle teal constellation nodes + fine glowing filaments & 4 cyan under-glow uplights inside the living goo
+      const nodes=[[-.2,.85,.235],[-.11,.9,.238],[-.02,.86,.236],[.08,.91,.237],[.18,.87,.235],[.12,.83,.236],[-.14,.83,.236]]
+      for(const [u,h,v] of nodes)put('seed',...f.at(u,h,v),.011*kk,.011*kk,.011*kk,'#4ef5e2',0,0,0,true)
+      for(const [a,b] of [[0,1],[1,2],[2,3],[3,4],[2,5],[1,6]]){
+        ctx.tube([f.at(...nodes[a]),f.at(...nodes[b])],.0035*kk,'#2ed8c8',true,false)
+      }
+      for(const [u,v] of [[-.2,-.15],[.2,-.15],[-.2,.15],[.2,.15]])put('seed',...f.at(u,.788,v),.022*kk,.008*kk,.022*kk,'#46f2de',0,0,0,true)
+      glint(...f.at(-.1,.955,-.12),.11*kk,.012*kk,.02*kk,CHROME,0,.3)
+      // Clear glass case walls & clear top lid
+      for(const sv of [-1,1])f.mesh(cube,domeM,0,.96,sv*.262,.62,.35,.012)
+      for(const su of [-1,1])f.mesh(cube,domeM,su*.32,.96,0,.012,.35,.5)
+      f.mesh(cube,domeM,0,1.142,0,.62,.012,.5)
+      // Framed N21 collectible key-art plaque & #158 slip-cover disc on the east wall behind the case
+      {
+        const x=-28.225,z=19.78
+        put('box',x+.022,1.42,z,.024,.52,.76,'#111820')
+        const art=new T.Mesh(new T.PlaneGeometry(.72,.48),imgMat(blackLagoonUrl,T.DoubleSide))
+        art.position.copy(V(x,1.42,z));art.rotation.y=-PI/2;G.add(art)
+        const y=2.28
+        put('post',x+.035,y,z,.57,.05,.57,'#0b0e13',0,0,PI/2)
+        const lid=new T.Mesh(new T.CircleGeometry(.54,56),plateMat('tinlid',1024,1024,tinLid))
         lid.position.copy(V(x,y,z));lid.rotation.y=-PI/2;G.add(lid)
-        const rim=new T.Mesh(new T.TorusGeometry(.66,.026,8,56),chromeM);rim.position.copy(V(x-.005,y,z));rim.rotation.y=-PI/2;G.add(rim)
+        const rim=new T.Mesh(new T.TorusGeometry(.56,.024,8,56),chromeM);rim.position.copy(V(x-.005,y,z));rim.rotation.y=-PI/2;G.add(rim)
       }
     }
 
     // ====================================================================================================
     // #160 BLUE BASIN pocket tide puzzle: keep the pack, minor refinement. A hero box on a plinth on the east side of Agate Lagoon
     // (S7), by the S7/I island that holds its stock. Plan: x -27.53..-26.6, z 47.95..49.65, back to the east wall.
-    // Refinements: a clear cover over the window, a tide-gauge scale along the frame, a stronger token and a brighter water
-    // floor. The two orange corner tiles, the stepped walls and the white goal pocket are kept.
+    // Refinements: N55 blue-basin-backplate art under the physical 3D stepped walls & orange token, clear cover, tide gauge.
     // ====================================================================================================
     {
       const f=frame(-27.05,0,48.8,PI)           // front faces west; u runs south
@@ -559,12 +614,21 @@ export default function build(){
       f.box(0,1.5675,BV,1.5,.035,.1,NAVY)
       f.box(-.68,1.26,BV,.14,.58,.1,NAVY);f.box(.68,1.26,BV,.14,.58,.1,NAVY)
       f.box(0,1.26,BV-.04,1.22,.58,.02,'#060b16')                                     // the dark cut-out behind the window
-      // cream stadium frame and the water floor
+      // cream stadium frame, water floor, and N55 caustic backplate mapped cleanly inside the stadium cavity under the 3D channels/token
       const FV=BV+.012
       f.box(0,1.26,FV,.62,.5,.03,CREAM);for(const s of [-1,1])f.disc(s*.31,1.26,FV,.25,.03,CREAM)
       f.box(0,1.26,FV+.014,.62,.4,.02,WATER);for(const s of [-1,1])f.disc(s*.31,1.26,FV+.014,.2,.02,WATER)
-      const wr=rng(160)                                                              // lighter caustic strokes on the water
-      for(let i=0;i<22;i++)f.box((wr()-.5)*.92,1.26+(wr()-.5)*.34,FV+.026,.05+.07*wr(),.006,.004,'#8fe0ff',wr()*PI)
+      {
+        const st=new T.Shape()
+        st.absarc(.31,0,.198,-PI/2,PI/2,false)
+        st.absarc(-.31,0,.198,PI/2,PI*1.5,false)
+        st.closePath()
+        const sg=new T.ShapeGeometry(st,24)
+        const pos=sg.attributes.position, uv=sg.attributes.uv
+        for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+.508)/1.016,(pos.getY(i)+.198)/.396)
+        uv.needsUpdate=true
+        f.mesh(sg,imgMat(blueBasinBackUrl,T.DoubleSide),0,1.26,FV+.026,1,1,1)
+      }
       // stepped walls: [u, hangs from top or stands on the bottom, length, step side]
       for(const [u,from,len,side] of [[-.2,'top',.2,1],[.02,'bot',.22,-1],[.22,'top',.2,1],[.24,'bot',.12,-1],[-.4,'bot',.14,1]]){
         const hTop=1.26+.2,hBot=1.26-.2,top=from==='top'
@@ -621,9 +685,9 @@ export default function build(){
 
     // ====================================================================================================
     // #171-174 GUNKWORKS. Keep the little gunk creature (#171), redesign its packaging, refine the logo (#173); #172 retired, #174 is a
-    // reference only. New pack: a purple lab crate with a bubble window, a hazard-stripe band, a carry handle and the refined logo.
-    // The creature stands beside it at 1.3 scale, piped to a lime beaker. West outfall room: bench x -36.5..-35.0, z 36.85..39.35, the
-    // front faces west (towards Mondomold, 1.24 m aisle); a two-faced logo header on the back faces the walk.
+    // reference only. New pack: a purple lab crate with a bubble window (N56 porthole art inside metallic bezel), a hazard-stripe band,
+    // a carry handle and the refined logo. The creature stands beside it at 1.3 scale, piped to a lime beaker. West outfall room:
+    // bench x -36.5..-35.0, z 36.85..39.35, the front faces west (towards Mondomold, 1.24 m aisle); two-faced logo header on back.
     // ====================================================================================================
     {
       const f=frame(-35.75,0,38.1,PI)           // front faces west; u runs south
@@ -635,17 +699,22 @@ export default function build(){
       f.plate('gunkhead',1600,660,gunkHead,0,2.14,-.775,2.1,.87,true)
       f.tube([[-1.2,2.7,-.7],[-.4,2.74,-.7],[.4,2.74,-.7],[1.2,2.7,-.7]],.045,'#ff7a1a')
       for(const s of [-1,1]){f.disc(s*1.12,2.3,-.7,.11,.03,'#d8d2b0');f.disc(s*1.12,2.3,-.68,.12,.02,'#6b7480')}
-      // the crate: purple body, steel studs, hazard band, bubble window, logo band, handle
+      // the crate: purple body, steel studs, hazard band, N56 circular porthole window, logo band, handle
       const CV=0,CU=-.45
       f.box(CU,1.21,CV,1.0,.86,.6,PURP);f.box(CU,1.67,CV,1.04,.06,.64,'#2a1450')
       for(const su of [-1,1])for(const sh of [.82,1.6])f.box(CU+su*.5,sh,CV+.3,.07,.07,.07,'#9aa5b0')
       for(let k=0;k<14;k++)f.box(CU-.455+k*.07,.86,CV+.303,.035,.07,.01,k%2?'#ff7a1a':'#150a22')
       f.plate('gunkword',1600,440,gunkWord,CU,1.5,CV+.304,.94,.26)
       f.plate('gunkstrip',1000,150,gunkStrip,CU,.96,CV+.304,.7,.1)
-      f.disc(CU,1.14,CV+.304,.22,.012,'#150a22')
-      f.disc(CU,1.14,CV+.31,.19,.012,'#2b6d12',true)
-      f.mesh(dome,domeM,CU,1.14,CV+.31,.21,.21,.2,qx(PI/2))
-      f.mesh(torusG,lidM,CU,1.14,CV+.312,.215,.215,.215)
+      f.disc(CU,1.14,CV+.304,.225,.012,'#150a22')
+      // N56 sleepy-alien porthole vignette recessed inside the physical metallic bezel & clear bubble glass dome
+      f.mesh(new T.CircleGeometry(.202,48),imgMat(gunkPortholeUrl,T.DoubleSide),CU,1.14,CV+.315,1,1,1)
+      f.mesh(dome,domeM,CU,1.14,CV+.316,.208,.208,.14,qx(PI/2))
+      f.mesh(torusG,lidM,CU,1.14,CV+.317,.216,.216,.216)
+      for(let k=0;k<8;k++){
+        const a=k*PI/4
+        f.ball(CU+cos(a)*.216,1.14+sin(a)*.216,CV+.326,.012,.012,.01,'#c8d2dc')       // metallic porthole bezel bolts
+      }
       f.tube([[CU-.45,1.71,0],[CU-.38,1.84,0],[CU-.2,1.9,0],[CU-.02,1.84,0],[CU+.05,1.71,0]],.034,'#ff7a1a')
       for(const [du,len] of [[-.47,.1],[.46,.13]])f.ball(CU+du,1.62-len*.7,CV+.31,.03,len,.025,LIME)
       // the gunk creature (#171 kept): an alien blob, olive and mottled with a pink belly, teal crown plates, sleepy eyes, tongue out
@@ -666,7 +735,6 @@ export default function build(){
         B(.29,.22,0,.045,.04,.04,'#8d98a4')                                              // side port
       }
       creature(.5,.8,0,1.3)
-      creature(CU,.97,.4,.4)                    // a small one in the bubble window
       // piped to a lime beaker with a purple spatula
       f.tube([[.9,1.08,0],[1.0,1.12,0],[1.06,1.1,0],[1.06,1.0,0]],.03,'#cfe8e8')
       f.col(1.06,.8,0,.13,.22,'#7ed321');f.ball(1.06,1.0,0,.115,.03,.115,'#b6ff3a')

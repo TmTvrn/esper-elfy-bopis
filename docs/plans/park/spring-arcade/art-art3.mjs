@@ -549,24 +549,40 @@ function understone(){
 // A stepped purple glass chip with orange traces, a dark screen with one yellow pixel eye and a red pixel grin, silver legs.
 // ================================================================================================================
 function glitch(f){
- const root=localGroup(f), U=.043, TILT=.18, PIVY=.125
- const mShell=pmat('rg-shell',()=>new T.MeshStandardMaterial({color:'#9b3df5',emissive:'#46128e',emissiveIntensity:.42,roughness:.14,metalness:.08,transparent:true,opacity:.66}))
- const mCore=pmat('rg-core',()=>new T.MeshStandardMaterial({color:'#4a1288',emissive:'#260652',emissiveIntensity:.42,roughness:.34,metalness:.05}))
- const mRim=pmat('rg-rim',()=>new T.MeshStandardMaterial({color:'#b860ff',emissive:'#5a1ca8',emissiveIntensity:.35,roughness:.18,metalness:.10,transparent:true,opacity:.82}))
- const mScreen=pmat('rg-scr',()=>new T.MeshStandardMaterial({color:'#08060e',roughness:.08,metalness:.22}))
- const mSheen=pmat('rg-sheen',()=>new T.MeshBasicMaterial({color:'#4c3f6e',transparent:true,opacity:.24}))
- const mEye=pmat('rg-eye',()=>new T.MeshBasicMaterial({color:'#fff238'}))
- const mEyeGlow=pmat('rg-eye-g',()=>new T.MeshBasicMaterial({color:'#ffbb16'}))
- const mRedOut=pmat('rg-red-o',()=>new T.MeshBasicMaterial({color:'#dc0e32'}))
- const mRed=pmat('rg-red',()=>new T.MeshBasicMaterial({color:'#ff2448'}))
- const mRedHot=pmat('rg-red-h',()=>new T.MeshBasicMaterial({color:'#ffa4b2'}))
- const mIC=pmat('rg-ic',()=>new T.MeshStandardMaterial({color:'#191722',roughness:.58,metalness:.08}))
- const mGold=pmat('rg-gold',()=>new T.MeshStandardMaterial({color:'#eca934',emissive:'#3d2404',emissiveIntensity:.22,roughness:.24,metalness:.44}))
- const mSilver=pmat('rg-silv',()=>new T.MeshStandardMaterial({color:'#d4dbe4',emissive:'#242933',emissiveIntensity:.16,roughness:.22,metalness:.46}))
+ const root=localGroup(f), U=.043, TILT=.18, RISER=.12, PIVY=.125
+ const mShell=pmat('rg-shell',()=>new T.MeshStandardMaterial({color:'#a84dff',emissive:'#7b2cbf',emissiveIntensity:.85,roughness:.14,metalness:.06,transparent:true,opacity:.70}))
+ const mTier=pmat('rg-tier',()=>new T.MeshStandardMaterial({color:'#c06cff',emissive:'#8c32e6',emissiveIntensity:.92,roughness:.15,metalness:.06,transparent:true,opacity:.78}))
+ const mCore=pmat('rg-core',()=>new T.MeshStandardMaterial({color:'#d075ff',emissive:'#9d34ff',emissiveIntensity:1.0,roughness:.26,metalness:.04}))
+ const mBacklight=pmat('rg-back',()=>new T.MeshBasicMaterial({color:'#d87eff'}))
+ const mRim=pmat('rg-rim',()=>new T.MeshStandardMaterial({color:'#d28aff',emissive:'#9333ea',emissiveIntensity:.90,roughness:.16,metalness:.08,transparent:true,opacity:.88}))
+ const mScreen=pmat('rg-scr',()=>new T.MeshStandardMaterial({color:'#06040c',roughness:.08,metalness:.20}))
+ const mSheen=pmat('rg-sheen',()=>new T.MeshBasicMaterial({color:'#5d4b88',transparent:true,opacity:.22}))
+ const mEye=pmat('rg-eye',()=>new T.MeshBasicMaterial({color:'#ffef4a'}))
+ const mEyeGlow=pmat('rg-eye-g',()=>new T.MeshBasicMaterial({color:'#ffb81c'}))
+ const mRedOut=pmat('rg-red-o',()=>new T.MeshBasicMaterial({color:'#c90e3a'}))
+ const mRed=pmat('rg-red',()=>new T.MeshBasicMaterial({color:'#ff2e55'}))
+ const mRedHot=pmat('rg-red-h',()=>new T.MeshBasicMaterial({color:'#ff9eb0'}))
+ const mIC=pmat('rg-ic',()=>new T.MeshStandardMaterial({color:'#161420',roughness:.54,metalness:.10}))
+ const mGold=pmat('rg-gold',()=>new T.MeshStandardMaterial({color:'#ffbe3b',emissive:'#d99b1e',emissiveIntensity:.45,roughness:.22,metalness:.38}))
+ const mSilver=pmat('rg-silv',()=>new T.MeshStandardMaterial({color:'#e0e6f0',emissive:'#3b4458',emissiveIntensity:.28,roughness:.22,metalness:.46}))
+ const mLedCyan=pmat('rg-led-c',()=>new T.MeshBasicMaterial({color:'#3cf6ff'}))
+ const mLedLime=pmat('rg-led-l',()=>new T.MeshBasicMaterial({color:'#a8ff3e'}))
+ const mRiserLo=pmat('rg-rlo',()=>new T.MeshStandardMaterial({color:'#141028',emissive:'#221242',emissiveIntensity:.30,roughness:.46,metalness:.18}))
+ const mRiserHi=pmat('rg-rhi',()=>new T.MeshStandardMaterial({color:'#1c1636',emissive:'#2e1658',emissiveIntensity:.35,roughness:.38,metalness:.20}))
+ const mRiserPad=pmat('rg-rpad',()=>new T.MeshStandardMaterial({color:'#0f0c1e',roughness:.52,metalness:.15}))
+ const mRiserGlow=pmat('rg-rglow',()=>new T.MeshBasicMaterial({color:'#b84dff'}))
+ const mRiserGlowHi=pmat('rg-rglow2',()=>new T.MeshBasicMaterial({color:'#d470ff'}))
+
+ // Sleek dark stepped arcade pedestal riser (+0.18 m world height inside the existing 0.9 m plinth footprint)
+ const riserLo=new T.Mesh(new T.BoxGeometry(.54,.064,.58),mRiserLo); riserLo.position.y=.032; root.add(riserLo)
+ const riserTrimLo=new T.Mesh(new T.BoxGeometry(.556,.008,.596),mRiserGlow); riserTrimLo.position.y=.062; root.add(riserTrimLo)
+ const riserHi=new T.Mesh(new T.BoxGeometry(.42,.056,.48),mRiserHi); riserHi.position.y=.092; root.add(riserHi)
+ const riserTrimHi=new T.Mesh(new T.BoxGeometry(.436,.008,.496),mRiserGlowHi); riserTrimHi.position.y=.118; root.add(riserTrimHi)
+ const riserPad=new T.Mesh(new T.BoxGeometry(.40,.004,.46),mRiserPad); riserPad.position.y=.119; root.add(riserPad)
 
  // Tilted microchip housing sub-group (sly clockwise lean toward viewer's right: +gz)
  const body=new T.Group()
- body.position.set(0,PIVY,0); body.rotation.x=TILT; root.add(body)
+ body.position.set(0,RISER+PIVY,0); body.rotation.x=TILT; root.add(body)
 
  // Multi-tier chunky stepped translucent-purple microchip housing (real 3D pixel depth)
  const scaleU=pts=>pts.map(([u,v])=>[u*U,v*U])
@@ -578,49 +594,52 @@ function glitch(f){
  const shell=new T.Mesh(extrudeCentered(outerPts,.126,.008,2),mShell)
  shell.rotation.y=-PI/2; body.add(shell)
 
- // Inset solid deep-violet inner core so the translucent shell shows real internal thickness
+ // Bright emissive neon-purple/magenta inner core + self-lit backlight spine so the translucent steps glow vividly day & night
  const innerPts=scaleU([
   [-2.6,.65],[2.8,.65],[2.8,1.5],[3.6,1.5],[3.6,2.7],[4.1,2.7],[4.1,5.7],[3.4,5.7],[3.4,7.7],[2.6,7.7],
   [2.6,11.5],[2.2,11.5],[2.2,9.2],[-2.2,9.2],[-2.2,8.2],[-3.2,8.2],[-3.2,6.6],[-4.1,6.6],
   [-4.1,3.1],[-3.4,3.1],[-3.4,1.5],[-2.6,1.5]
  ])
- const core=new T.Mesh(extrudeCentered(innerPts,.070,.005,1),mCore)
- core.rotation.y=-PI/2; core.position.x=.008; body.add(core)
+ const core=new T.Mesh(extrudeCentered(innerPts,.074,.005,1),mCore)
+ core.rotation.y=-PI/2; core.position.x=.006; body.add(core)
+ const backLit=new T.Mesh(extrudeCentered(innerPts,.044,.003,1),mBacklight)
+ backLit.rotation.y=-PI/2; backLit.position.x=.010; backLit.scale.set(.92,.92,1); body.add(backLit)
 
  // Raised front stepped pixel plateau giving multi-tier 3D face depth
  const tierPts=scaleU([
   [-2.8,.45],[3,.45],[3,1.4],[3.9,1.4],[3.9,6],[3.3,6],[3.3,8],[2.7,8],[2.7,9.5],
   [-2.5,9.5],[-2.5,8.4],[-3.5,8.4],[-3.5,6.8],[-4.3,6.8],[-4.3,2.9],[-3.5,2.9],[-3.5,1.4],[-2.8,1.4]
  ])
- const tier=new T.Mesh(extrudeCentered(tierPts,.018,.004,2),mShell)
+ const tier=new T.Mesh(extrudeCentered(tierPts,.018,.004,2),mTier)
  tier.rotation.y=-PI/2; tier.position.x=-.060; body.add(tier)
 
- // Glossy black recessed screen face + raised translucent purple bezel + 1 bright yellow square pixel eye
- const su=.25*U, sv=5.4*U, sw=3.85*U, sh=3.85*U
- const scrRim=new T.Mesh(extrudeCentered(rrect(-2.22*U,2.22*U,-2.22*U,2.22*U,.30*U),.022,.004,2,[rrect(-1.96*U,1.96*U,-1.96*U,1.96*U,.24*U)]),mRim)
+ // Glossy black recessed screen face + raised glowing purple bezel + enlarged self-lit yellow square pixel eye
+ const su=.28*U, sv=5.55*U, sw=4.05*U, sh=4.00*U
+ const scrRim=new T.Mesh(extrudeCentered(rrect(-2.28*U,2.28*U,-2.25*U,2.25*U,.30*U),.022,.004,2,[rrect(-2.02*U,2.02*U,-1.98*U,1.98*U,.24*U)]),mRim)
  scrRim.rotation.y=-PI/2; scrRim.position.set(-.068,sv,su); body.add(scrRim)
  const scr=new T.Mesh(extrudeCentered(rrect(-sw/2,sw/2,-sh/2,sh/2,.24*U),.014,.003,2),mScreen)
  scr.rotation.y=-PI/2; scr.position.set(-.064,sv,su); body.add(scr)
- const sheen=new T.Mesh(new T.BoxGeometry(.002,sh*.22,sw*.52),mSheen)
- sheen.position.set(-.0715,sv+sh*.28,su+sw*.14); sheen.rotation.x=-.35; body.add(sheen)
- // 1 bright yellow square pixel eye on viewer's right inside the black screen
- const eu=su+1.04*U, ev=sv-.12*U
- const eyeGlow=new T.Mesh(new T.BoxGeometry(.005,1.24*U,1.24*U),mEyeGlow); eyeGlow.position.set(-.0725,ev,eu); body.add(eyeGlow)
- const eye=new T.Mesh(new T.BoxGeometry(.006,1.06*U,1.06*U),mEye); eye.position.set(-.0745,ev,eu); body.add(eye)
+ const sheen=new T.Mesh(new T.BoxGeometry(.002,sh*.20,sw*.48),mSheen)
+ sheen.position.set(-.0715,sv+sh*.31,su-sw*.10); sheen.rotation.x=-.35; body.add(sheen)
+ // 1 enlarged (~1.6x) pure self-lit bright yellow square pixel eye with warm halo bevel on viewer's right inside screen
+ const eu=su+.82*U, ev=sv-.05*U
+ const eyeGlow=new T.Mesh(new T.BoxGeometry(.006,1.92*U,1.92*U),mEyeGlow); eyeGlow.position.set(-.0725,ev,eu); body.add(eyeGlow)
+ const eye=new T.Mesh(new T.BoxGeometry(.007,1.68*U,1.68*U),mEye); eye.position.set(-.0755,ev,eu); body.add(eye)
 
- // 6-pixel crooked glowing red smile across the translucent purple housing directly below the black screen
- const smile=[[-2.25,2.75],[-1.35,2.02],[-.45,1.48],[.50,1.46],[1.40,1.98],[2.25,2.58]]
+ // 6-pixel crooked glowing neon-red/coral LED smile (~1.5x bolder & wider) across lower translucent housing
+ const smile=[[-2.75,2.72],[-1.68,1.98],[-.58,1.40],[.55,1.38],[1.62,1.94],[2.62,2.62]]
  for(const [u,v] of smile){
-  const g0=new T.Mesh(new T.BoxGeometry(.005,.82*U,.82*U),mRedOut); g0.position.set(-.071,v*U,u*U); body.add(g0)
-  const g1=new T.Mesh(new T.BoxGeometry(.006,.66*U,.66*U),mRed); g1.position.set(-.073,v*U,u*U); body.add(g1)
-  const g2=new T.Mesh(new T.BoxGeometry(.005,.36*U,.36*U),mRedHot); g2.position.set(-.0745,v*U,u*U); body.add(g2)
+  const g0=new T.Mesh(new T.BoxGeometry(.007,1.04*U,1.04*U),mRedOut); g0.position.set(-.0725,v*U,u*U); body.add(g0)
+  const g1=new T.Mesh(new T.BoxGeometry(.008,.92*U,.92*U),mRed); g1.position.set(-.0755,v*U,u*U); body.add(g1)
+  const g2=new T.Mesh(new T.BoxGeometry(.005,.50*U,.50*U),mRedHot); g2.position.set(-.0782,v*U,u*U); body.add(g2)
  }
 
- // Surface-mount black IC chips with metallic silver pins on all 4 sides
- const icChip=(u,v,sz)=>{
+ // Surface-mount black IC chips with metallic silver pins on all 4 sides + crisp tiny glowing status LEDs
+ const icChip=(u,v,sz,ledMat)=>{
   const g=new T.Group(); g.position.set(-.075,v*U,u*U)
   g.add(new T.Mesh(new T.BoxGeometry(.020,sz*U,sz*U),mIC))
   const top=new T.Mesh(new T.BoxGeometry(.006,sz*.84*U,sz*.84*U),mIC); top.position.x=-.011; g.add(top)
+  const led=new T.Mesh(new T.BoxGeometry(.006,sz*.18*U,sz*.18*U),ledMat); led.position.set(-.0145,sz*.24*U,-sz*.24*U); g.add(led)
   for(const k of [-.33,-.11,.11,.33]){
    const pV=new T.Mesh(new T.BoxGeometry(.012,sz*.22*U,.007),mSilver)
    pV.position.set(.003,sz*.56*U,k*sz*U); g.add(pV)
@@ -631,37 +650,42 @@ function glitch(f){
   }
   body.add(g)
  }
- icChip(-2.65,7.65,1.62)
- icChip(3.15,2.65,1.38)
+ icChip(-2.90,7.75,1.48,mLedCyan)
+ icChip(3.62,4.05,1.24,mLedLime)
 
- // Gold SMD rectangular components above screen + silver SMD capacitor below right IC
- for(const [u,v] of [[-.45,9.08],[-.35,8.44]]){
+ // Gold SMD rectangular components above screen + silver SMD capacitor + glowing cyan/lime status LEDs
+ for(const [u,v,ledMat] of [[-.45,9.08,mLedCyan],[-.35,8.44,mLedLime]]){
   const smd=new T.Mesh(new T.BoxGeometry(.014,.36*U,1.02*U),mGold); smd.position.set(-.074,v*U,u*U); body.add(smd)
   for(const s of [-1,1]){
    const cap=new T.Mesh(new T.BoxGeometry(.015,.38*U,.14*U),mSilver); cap.position.set(-.074,v*U,(u+s*.48)*U); body.add(cap)
   }
+  const led=new T.Mesh(new T.BoxGeometry(.006,.18*U,.24*U),ledMat); led.position.set(-.0815,v*U,u*U); body.add(led)
  }
- const smdS=new T.Mesh(new T.BoxGeometry(.014,.52*U,.52*U),mSilver); smdS.position.set(-.074,1.62*U,2.35*U); body.add(smdS)
+ const smdS=new T.Mesh(new T.BoxGeometry(.014,.50*U,.50*U),mSilver); smdS.position.set(-.074,1.36*U,2.90*U); body.add(smdS)
+ const smdSLed=new T.Mesh(new T.BoxGeometry(.006,.20*U,.20*U),mLedCyan); smdSLed.position.set(-.0815,1.36*U,2.90*U); body.add(smdSLed)
 
- // Metallic gold PCB circuit traces with 45° routing bends + silver solder beads + gold terminal rings
+ // Brightened metallic gold PCB circuit traces with 45° routing bends + silver solder beads + glowing status LEDs
  const trace=pts=>{
   const cp=new T.CurvePath()
   for(let i=1;i<pts.length;i++) cp.add(new T.LineCurve3(new T.Vector3(-.0705,pts[i-1][1]*U,pts[i-1][0]*U),new T.Vector3(-.0705,pts[i][1]*U,pts[i][0]*U)))
-  body.add(new T.Mesh(new T.TubeGeometry(cp,pts.length*6,.0040,6,false),mGold))
+  body.add(new T.Mesh(new T.TubeGeometry(cp,pts.length*6,.0048,6,false),mGold))
  }
- trace([[-2.85,6.8],[-2.85,6.1],[-3.75,5.2],[-3.75,3.8],[-3.0,3.05],[-3.0,1.25],[-1.75,.95],[-.45,.72]])
- trace([[-2.30,6.8],[-2.30,5.4],[-3.10,4.6],[-2.60,3.9],[-2.60,1.65],[-2.05,1.15]])
+ trace([[-2.90,6.9],[-2.90,6.1],[-3.75,5.2],[-3.75,3.8],[-3.35,3.15],[-3.35,1.25],[-1.95,.82],[-.45,.66]])
+ trace([[-2.40,6.9],[-2.40,5.4],[-3.20,4.6],[-3.20,3.8]])
  trace([[-2.55,9.08],[-1.05,9.08],[1.25,9.08]])
- trace([[-2.55,8.44],[-.90,8.44],[2.45,8.44],[3.45,7.45],[3.45,5.0],[3.85,4.6],[3.85,3.45]])
- trace([[3.05,1.95],[2.35,1.62],[1.90,.82],[1.05,.82]])
- for(const [u,v] of [[-2.55,9.08],[-3.75,4.55],[-3.10,4.6],[-3.0,2.0],[3.45,7.45],[4.05,3.55],[1.90,.82],[1.20,.82]]){
+ trace([[-2.55,8.44],[-.90,8.44],[2.45,8.44],[3.45,7.45],[3.45,5.0]])
+ trace([[3.45,3.25],[2.90,1.36],[2.10,.76],[1.05,.76]])
+ for(const [u,v] of [[-2.55,9.08],[-3.20,4.6],[-3.35,2.0],[2.10,.76],[1.20,.76]]){
   const via=new T.Mesh(new T.SphereGeometry(.0095,10,8),mSilver); via.position.set(-.072,v*U,u*U); body.add(via)
  }
- for(const [u,v] of [[-.45,.72],[1.25,9.08],[.25,9.08]]){
-  const pad=new T.Mesh(new T.TorusGeometry(.009,.0032,6,12),mGold); pad.rotation.y=PI/2; pad.position.set(-.072,v*U,u*U); body.add(pad)
+ for(const [u,v,ledMat] of [[-3.75,4.55,mLedLime],[3.45,7.45,mLedCyan]]){
+  const nodeLed=new T.Mesh(new T.SphereGeometry(.0105,10,8),ledMat); nodeLed.position.set(-.0735,v*U,u*U); body.add(nodeLed)
+ }
+ for(const [u,v] of [[-.45,.66],[1.25,9.08],[.25,9.08]]){
+  const pad=new T.Mesh(new T.TorusGeometry(.0095,.0034,6,12),mGold); pad.rotation.y=PI/2; pad.position.set(-.072,v*U,u*U); body.add(pad)
  }
 
- // Four sturdy bent metallic silver microchip-pin legs with clean ground contact at y = 0.000
+ // Four sturdy bent metallic silver microchip-pin legs planted cleanly on top of the stepped arcade riser (y = RISER)
  const legs=[[-3.35,.85,-.016,-.10],[-1.55,.10,-.006,-.04],[1.35,.10,.006,.04],[2.85,.10,.016,.10]]
  for(const [ua,va,zOff,yaw] of legs){
   const yTop=PIVY+(va*U)*cos(TILT)-(ua*U)*sin(TILT)
@@ -671,7 +695,7 @@ function glitch(f){
    [-.104,0],[-.032,0],[-.026,yTop-.036],[.022,yTop-.002]
   ]
   const leg=new T.Mesh(extrudeCentered(pinPts,.030,.0025,2),mSilver)
-  leg.position.set(0,0,zTop+zOff); leg.rotation.y=yaw; root.add(leg)
+  leg.position.set(0,RISER,zTop+zOff); leg.rotation.y=yaw; root.add(leg)
  }
 }
 function rotten(){
