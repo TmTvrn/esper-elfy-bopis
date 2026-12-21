@@ -1184,6 +1184,57 @@ function office(){
  box(-107.2,.08,110.2,.7,.46,.7,ST[2]);beam([-107.2,-.15,110.2],[-107.2,.62,110.2],.07,'#3b3358')
  tube([[mx,10.8,mz],[-107.2,.54,110.2]],.025,CREAM)
 }
+// ---------------------------------------------------------------- pass 3: sparkle, bunting, spare buoys, sister carrier (all in the two shared draws)
+function star(x,z,r,col,y=WY+.05){
+ const q=(a,b)=>[x+a,y,z+b]
+ fire([q(-r,0),q(0,r*.22),q(r,0),q(0,-r*.22)],col)
+ fire([q(0,-r*.7),q(r*.2,0),q(0,r*.7),q(-r*.2,0)],col)
+}
+function bunting(a,b,n,sag=.55){
+ const p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-sag*4*t*(1-t),a[2]+(b[2]-a[2])*t]
+ sculptTube([p(0),p(.25),p(.5),p(.75),p(1)],.02,INK,4,true)
+ const cols=[CORAL,MINT,AMB,'#b78cf0','#fff1c4']
+ for(let i=0;i<n;i++){
+   const t0=(i+.2)/n,t1=(i+.8)/n,tm=(t0+t1)/2,P0=p(t0),P1=p(t1),Pm=p(tm)
+   tint([P0,P1,[Pm[0],Pm[1]-.42,Pm[2]]],cols[i%5])
+ }
+}
+function sister(x,y,z){ // a small airborne sister carrier far off, trailing pink tendrils
+ turn(x,y,z,[[-.9,0,'#2d6a58'],[-.6,1.8,'#2f8f7c'],[0,3.2,'#4fc7a0'],[.7,2.4,'#8fe6b8'],[1.1,0,'#d9ffd0']],9,tint)
+ turn(x,y,z,[[-.2,3.22,GOLD],[-.1,3.28,BRONZE],[.02,3.2,GOLD]],9)
+ for(let i=0;i<4;i++){
+   const w=-1.9+i*1.25
+   fire([[x+w-.18,y,z-3.15],[x+w+.18,y,z-3.15],[x+w+.14,y+.34,z-3.17],[x+w-.14,y+.34,z-3.17]],'#ffd77a')
+ }
+ for(const s of [-1,1])sculptTube([[x+s*1.2,y-.6,z],[x+s*1.9,y-3,z+1],[x+s*1.1,y-5.5,z-.5],[x+s*1.7,y-7.5,z+.4]],t=>.22*(1-t)+.04,'#ff8fb0',5,true)
+ sculptTube([[x,y-.8,z+1],[x-.4,y-3.4,z+1.5],[x+.3,y-5.8,z+1.2]],t=>.2*(1-t)+.04,'#f26b95',5,true)
+}
+function life(){
+ // sharp four-point glints scattered over the open water, clear of the gangway spans and the hull shadow
+ for(let i=0;i<70;i++){
+   const x=X0+2+rnd(i+4001)*33,z=Z0+2+rnd(i+4101)*28
+   if(Math.hypot((x-HX)/6.5,(z-HZ-1.5)/11.5)<1)continue
+   if(Math.abs(z-86.5+(x+114.6)*.2)<1.4&&x<-114&&x>-128)continue
+   if(Math.abs(z-98)<1.4&&x<-114&&x>-128)continue
+   star(x,z,.34+rnd(i+4201)*.5,i%3?'#e6fffb':i%2?'#fff3b0':'#9ff6ff',WY+.045+.001*(i%5))
+ }
+ // spare buoys in the calm pocket between the two spans, and tiny round floats near the pontoon
+ for(const [x,z,c] of [[-118.4,92.6,MINT],[-122.4,93.8,CORAL],[-117.2,95.4,AMB]])buoy(x,z,c)
+ for(const [x,z,c] of [[-135.5,88.2,CORAL],[-139,88.8,MINT],[-143,87.6,AMB]]){
+   put('round',x,WY+.1,z,.3,.24,.3,c);put('band',x,WY+.12,z,.32,.32,1,CREAM,Math.PI/2)
+   star(x+.35,z-.2,.2,'#ffffff')
+ }
+ // bunting strung between the quay lamps (globe height 4.4)
+ const lg=[-146.5,-137,-127.5,-120]
+ for(let i=1;i<lg.length;i++)bunting([lg[i-1]+0,4.3,Z0+.5],[lg[i],4.3,Z0+.5],9)
+ const zl=[92.2,102.5,109]
+ for(let i=1;i<zl.length;i++)bunting([X1-.8,4.3,zl[i-1]],[X1-.8,4.3,zl[i]],8)
+ // lantern bollards, a rope coil and barrels on the east quay apron
+ lanternBollard(X1+1,QY,94.2,CORAL);lanternBollard(X1+1,QY,100.5,MINT)
+ ropeCoil(X1+1.1,QY+.02,97.3,.34)
+ barrel(X1+1.2,QY,90.9,.27,.62);barrel(X1+1.62,QY,91.25,.25,.58,'#7a4d3e',CORAL)
+ sister(-170,29.5,83)
+}
 function props(){
  for(const [x,z,c] of [[-148,84.15,CORAL],[-147.8,108.6,MINT],[-116,106.6,CORAL],[-116.2,85.4,MINT]])buoy(x,z,c)
  // channel gates: port and starboard pairs, then a far pair beyond the arch
@@ -1229,7 +1280,7 @@ export default function build(){
  ;({put,box,pad,beam,tube,sign}=ctx);k=0
  ctx.group('Basin')
  tint=surfaces('Harbour enamel');fire=surfaces('Glints and beacons',true);put=reduced
- water();quay();boarding();freight();bank();breakwater();office();props()
+ water();quay();boarding();freight();bank();breakwater();office();props();life()
  tint.flush();fire.flush();put=ctx.put
  night()
 }
