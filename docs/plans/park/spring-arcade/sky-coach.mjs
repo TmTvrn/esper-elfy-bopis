@@ -94,6 +94,18 @@ export function skyCoach(){
        panel(x,y-.03,-.45,4.02,3.55,berry,'#321c44')
        // Warm glowing tangerine-to-amber interior backdrop behind glazed gallery windows.
        panel(x,y+.11,-.49,3.68,2.92,'#3c225a','#e88044')
+       // Lit glazing: warm sky-to-honey upper panes, bronze mullions and a little silhouette in some bays.
+       panel(x,y+.62,-.53,3.64,1.62,'#ff9a48','#ffe49a')
+       for(let m=-2;m<=2;m++)panel(x+m*.91,y+.6,-.56,.07,1.62,bronze,gilt)
+       panel(x,y+.78,-.57,3.66,.07,bronze,gilt)
+       if((j+row)%2===0){
+         const hx=x+((j*3+row)%3-1)*1.2
+         tri([hx-.3,y-.1,-.6],[hx+.3,y-.1,-.6],[hx,y+.5,-.6],berry,'#5a2a5c',berry)
+         band(hx,y+.62,-.61,.2,.23,.23,ink,'#3a2150',8)
+         tri([hx-.17,y+.78,-.62],[hx-.1,y+1.08,-.62],[hx-.03,y+.8,-.62],ink)
+         tri([hx+.03,y+.8,-.62],[hx+.1,y+1.08,-.62],[hx+.17,y+.78,-.62],ink)
+         band(hx-.08,y+.65,-.63,.04,.05,.05,lit,lit,5);band(hx+.08,y+.65,-.63,.04,.05,.05,lit,lit,5)
+       }
        panel(x,y+1.6,-.59,4.22,.28,gilt,sun)
        // Sculpted glowing honey teardrop pendant lantern suspended from each bay arch center!
        panel(x,y+1.3,-.68,.06,.48,bronze,gilt)
